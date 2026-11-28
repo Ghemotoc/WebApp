@@ -2028,6 +2028,46 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   }
 }
 
+/* A play in the reader (LAYOUTS-3; board B16-ReaderPlay): the editor's names column and
+   directions (lib/playScript.ts gives the reader's text the same classes), with the lines at the
+   reader's own text size and spacing (Aa) instead of the editor's fixed sizes, and 16 px between
+   speeches. The direction that opens a scene (`tmc-play-setting`) is centred, without the indent. */
+.tmc-chapter-text--reader.tmc-play > * + * {
+  margin-top: 16px;
+}
+.tmc-chapter-text--reader.tmc-play .tmc-play-say {
+  font-size: inherit;
+  line-height: inherit;
+}
+.tmc-chapter-text--reader.tmc-play .tmc-play-who {
+  line-height: inherit;
+}
+/* The indent is set again here: a paragraph with a comment marker sits in a row whose
+   `.tmc-paragraph-row > p { margin: 0 }` would otherwise win. */
+.tmc-chapter-text--reader.tmc-play .tmc-play-direction {
+  margin-left: var(--play-who);
+  font-size: 0.95em;
+  line-height: inherit;
+}
+.tmc-chapter-text.tmc-play .tmc-play-direction.tmc-play-setting {
+  margin-left: 0;
+  text-align: center;
+  opacity: 1;
+}
+
+/* A cast member's name in the Characters box and panel (LAYOUTS-3, board B16): drawn like a
+   speaker's name in the play, Inter 600 13 px capitals in the heading colour. */
+.tmc-play-cast-name {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--heading);
+  overflow-wrap: anywhere;
+}
+
 /* Story Atlas (S1-E17-06): the words-against-target bar. The track is the control border colour
    (at least 3:1 against the card, WCAG 1.4.11) and the fill is plum ink; the percentage is also
    written beside it, so the bar never carries the meaning alone. */

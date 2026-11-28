@@ -37,7 +37,7 @@ import type { ReaderChapter } from '../api/chapter';
 import type { StoryPageData } from '../api/storyPage';
 import { useAfterFirstPaint } from '../hooks/useAfterFirstPaint';
 import { useIsWideReader } from '../hooks/useIsWideReader';
-import { useReaderTools } from '../hooks/useReaderTools';
+import { useReaderTools, type ReaderTools } from '../hooks/useReaderTools';
 import { useReadingLook } from '../hooks/useReadingLook';
 import { useReadingProgress } from '../hooks/useReadingProgress';
 import { useRecordRead } from '../hooks/useRecordRead';
@@ -49,6 +49,7 @@ import { minutesLeft } from '../lib/readingTimeLeft';
 import { toSharedChapter } from '../lib/toSharedChapter';
 
 import { ChapterBar } from './ChapterBar';
+import { chapterCharactersPanelId } from './ChapterCharactersControl';
 import { chapterContentsPanelId } from './ChapterContentsControl';
 import { readingSettingsPanelId } from './ReadingSettingsControl';
 import { ChapterComments } from './ChapterComments';
@@ -83,8 +84,14 @@ const ChapterContentsPlace = lazy(async () => {
   return { default: module.ChapterContentsPlace };
 });
 
+/** Characters' place, fetched when Characters is first pressed (the same budget; LAYOUTS-3). */
+const ChapterCharactersPlace = lazy(async () => {
+  const module = await import('./ChapterCharactersPlace');
+  return { default: module.ChapterCharactersPlace };
+});
+
 /**
- * The open bar panel, Contents or Reading settings, in its place (the side column from 1280 px,
+ * The open bar panel, Characters, Contents or Reading settings, in its place (the side column from 1280 px,
  * the bottom sheet below), or nothing while neither is open. While a place's file loads, an empty
  * stand-in carries the panel's id, so the button's aria-controls never points at nothing (axe:
  * aria-valid-attr-value).
@@ -98,6 +105,18 @@ function ToolPanel(props: {
 }) {
   const { chapter, story, screen } = props;
   const { tools, look, isWide } = screen;
+  if (tools.isCharactersOpen) {
+    return (
+      <Suspense fallback={<div id={chapterCharactersPanelId} hidden />}>
+        <ChapterCharactersPlace
+          isInSideColumn={isWide}
+          cast={chapter.playCast}
+          language={chapter.story.languageCode}
+          onClose={tools.closeCharacters}
+        />
+      </Suspense>
+    );
+  }
   if (tools.isContentsOpen) {
     return (
       <Suspense fallback={<div id={chapterContentsPanelId} hidden />}>
@@ -380,6 +399,28 @@ function useChapterScreen(chapter: ReaderChapter) {
 }
 
 /**
+ * What the chapter bar's buttons show and do: Aa, Contents and, for a play, Characters.
+ *
+ * @param chapter - the chapter being read
+ * @param tools - the reader's panels (useReaderTools)
+ * @returns each button's state, or null to leave it out
+ */
+function useBarControls(chapter: ReaderChapter, tools: ReaderTools) {
+  // Aa for everyone: a reader's settings go to the account, a visitor's stay in this browser
+  // (BOOKS B04, user story 2.4).
+  const aa = { isOpen: tools.isSettingsOpen, onToggle: tools.toggleSettings };
+  // Contents only when there is more than one chapter to list (user story 2.2).
+  const contents =
+    chapter.total > 1 ? { isOpen: tools.isContentsOpen, onToggle: tools.toggleContents } : null;
+  // Characters only for a play with a cast (LAYOUTS-3; board B16).
+  const characters =
+    chapter.layout === 'play' && chapter.playCast.length > 0
+      ? { isOpen: tools.isCharactersOpen, onToggle: tools.toggleCharacters }
+      : null;
+  return { aa, contents, characters };
+}
+
+/**
  * Renders the chapter; `spot` is the shared passage, if any (S1-E4-11).
  *
  * @returns the bar, the row with the paper and its side column, and the floating parts
@@ -405,12 +446,7 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
       <SideAdvert chapter={chapter} />
     </ReaderSideColumn>
   ) : null;
-  // Aa for everyone: a reader's settings go to the account, a visitor's stay in this browser
-  // (BOOKS B04, user story 2.4).
-  const aa = { isOpen: tools.isSettingsOpen, onToggle: tools.toggleSettings };
-  // Contents only when there is more than one chapter to list (user story 2.2).
-  const contents =
-    chapter.total > 1 ? { isOpen: tools.isContentsOpen, onToggle: tools.toggleContents } : null;
+  const { aa, contents, characters } = useBarControls(chapter, tools);
   return (
     <>
       <title>
@@ -421,6 +457,7 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
         minutesLeft={screen.barMinutes}
         settings={aa}
         contents={contents}
+        characters={characters}
       />
       <ParagraphCommentsContext.Provider value={tools.paragraphComments}>
         <ReaderRow side={side}>

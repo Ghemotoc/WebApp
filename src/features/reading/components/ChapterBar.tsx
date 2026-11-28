@@ -20,7 +20,9 @@
  * Where it sits: sticky, under the website's top bar from 1024 px; on phones and tablets it is
  * the only bar while reading (the shell draws no header of its own, useReaderOwnsHeader), 12 px
  * from each edge and clear of the notch.
- * Who uses it: ChapterReaderPage. What it calls:
+ * A play with a cast (LAYOUTS-3; board B16-ReaderPlay) adds Characters, the people button,
+ * before Contents (ChapterCharactersControl).
+ * Who uses it: ChapterReaderPage. What it calls: ChapterCharactersControl,
  * ChapterContentsControl, ReadingSettingsControl and ReadInSwitch; the rest are links.
  */
 import { useTranslation } from 'react-i18next';
@@ -31,6 +33,10 @@ import { usePageOwnsNarrowHeader } from '@/app/shell/pageHeaderContext';
 import type { ReaderChapter } from '../api/chapter';
 import { chapterPlaceText } from '../lib/chapterPlace';
 
+import {
+  ChapterCharactersControl,
+  type ChapterCharactersControlProps,
+} from './ChapterCharactersControl';
 import { ChapterContentsControl, type ChapterContentsControlProps } from './ChapterContentsControl';
 import { LazyReadInSwitch } from './LazyReadInSwitch';
 import { BackArrowIcon, ForwardArrowIcon } from './ReaderIcons';
@@ -45,6 +51,8 @@ export interface ChapterBarProps {
   settings: ReadingSettingsControlProps | null;
   /** Contents' state and what it does, or null to leave it out (a story of one chapter). */
   contents?: ChapterContentsControlProps | null;
+  /** Characters' state and what it does, or null to leave it out (anything but a play with a cast). */
+  characters?: ChapterCharactersControlProps | null;
 }
 
 /** The round 44 px quiet icon button's classes, shared by Back. */
@@ -67,11 +75,29 @@ function useMetaLine(chapter: ReaderChapter, minutesLeft: number | null): string
 }
 
 /**
+ * The bar's panel buttons, in the board's order: Characters (a play), Contents, then Aa.
+ *
+ * @param props - each button's state, or null to leave it out
+ * @returns the buttons
+ */
+function PanelButtons(props: Pick<ChapterBarProps, 'settings' | 'contents' | 'characters'>) {
+  const { settings, contents = null, characters = null } = props;
+  return (
+    <>
+      {characters !== null && <ChapterCharactersControl {...characters} />}
+      {contents !== null && <ChapterContentsControl {...contents} />}
+      {settings !== null && <ReadingSettingsControl {...settings} />}
+    </>
+  );
+}
+
+/**
  * Renders the bar.
  *
  * @returns the floating glass bar
  */
-export function ChapterBar({ chapter, minutesLeft, settings, contents = null }: ChapterBarProps) {
+export function ChapterBar(props: ChapterBarProps) {
+  const { chapter, minutesLeft, settings, contents = null, characters = null } = props;
   const { t } = useTranslation('reading');
   const storyAddress = `/s/${chapter.story.slug}`;
   const metaLine = useMetaLine(chapter, minutesLeft);
@@ -109,8 +135,7 @@ export function ChapterBar({ chapter, minutesLeft, settings, contents = null }: 
         <div className="hidden md:block">
           <LazyReadInSwitch editions={chapter.editions} chapterNumber={chapter.number} />
         </div>
-        {contents !== null && <ChapterContentsControl {...contents} />}
-        {settings !== null && <ReadingSettingsControl {...settings} />}
+        <PanelButtons settings={settings} contents={contents} characters={characters} />
         {/* A quiet Next chapter ends the bar from 768 px; phones keep three controls. */}
         {chapter.nextCode !== null && (
           <Link

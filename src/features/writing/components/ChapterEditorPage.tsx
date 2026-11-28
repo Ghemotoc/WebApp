@@ -487,6 +487,7 @@ function EditorSheets(props: {
         title={loaded.title}
         markdown={panels.isPreviewOpen ? loaded.editing.readBody() : ''}
         isPoem={loaded.layout.layout === 'poem'}
+        isPlay={loaded.layout.layout === 'play'}
         language={props.language}
         onClose={() => panels.setPreviewOpen(false)}
       />
