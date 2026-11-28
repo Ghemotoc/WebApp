@@ -4,8 +4,8 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request (the local Supabase is started first).
  * What it proves:
  * - a signed-out visitor reaches the terms, privacy notice and guidelines from the footer, in
- *   Romanian (the draft translation, said so) and in English, with the draft status, the
- *   after-the-test labels and the version history;
+ *   Romanian (the draft translation, said so) and in English, with the draft status and the
+ *   version history, and no drafting notes (AUDIT-1);
  * - after a new important version of the terms, adult_writer sees "We've updated our Terms", can
  *   still read, accepts, and the notice goes;
  * - axe finds no serious issue and nothing scrolls sideways at 390, 768 and 1440 px.

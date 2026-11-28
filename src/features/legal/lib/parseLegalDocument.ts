@@ -9,7 +9,8 @@
  *   **In short** (as on the board)       the short version (a 13-year-old can follow it, DSA Art 14(3))
  *   **Full text**                        the full text
  *   ## Proposed additional sections …   a note introducing sections not on the board yet
- * A section heading ending in {{afterTheInvitedTest}} applies only after the invited test.
+ * A section heading ending in {{afterTheInvitedTest}} applies only after the invited test; the
+ * marker is a drafting note, so it is dropped from the title (AUDIT-1: no drafting notes on the page).
  * What it returns: plain data; the Markdown inside each part is rendered by LegalMarkdown.
  */
 import { afterTheInvitedTestMarker } from './legalMarks';
@@ -19,10 +20,6 @@ export interface LegalSection {
   /** The section number from the heading ("## 6. Ads and sponsors" → 6); null for a note. */
   number: number | null;
   title: string;
-  /** True when the short version says "(proposed)": the section is not on the board yet. */
-  isProposed: boolean;
-  /** True when the whole section applies only after the invited test. */
-  isAfterTheTest: boolean;
   /** Markdown of the short version (empty for a note). */
   shortMarkdown: string;
   /** Markdown of the full text, or of the note itself. */
@@ -39,9 +36,6 @@ export interface ParsedLegalDocument {
 /** The lines that start the short version and the full text, in each language of the drafts. */
 const shortVersionStarts = ['**In short**', '**Pe scurt**'];
 const fullTextStarts = ['**Full text**', '**Text complet**'];
-
-/** Words in the short version's start line that mean "proposed, not on the board yet". */
-const proposedWords = ['(proposed)', '(propus)'];
 
 /**
  * Cuts the body into blocks, one per "## " heading.
@@ -65,18 +59,15 @@ function splitIntoBlocks(bodyMarkdown: string): { heading: string; lines: string
  * Reads a numbered heading such as "6. Ads and sponsors {{afterTheInvitedTest}}".
  *
  * @param heading - the heading text
- * @returns the number (or null), the title and whether the whole section is after the test
+ * @returns the number (or null) and the title, without the drafting marker
  */
-function readHeading(heading: string): {
-  number: number | null;
-  title: string;
-  isAfterTheTest: boolean;
-} {
-  const isAfterTheTest = heading.endsWith(afterTheInvitedTestMarker);
+function readHeading(heading: string): { number: number | null; title: string } {
+  // Step 1: drop the "after the invited test" marker, a note for the drafters only (AUDIT-1).
   const withoutMarker = heading.replace(afterTheInvitedTestMarker, '').trim();
+  // Step 2: split "6. Ads and sponsors" into its number and title.
   const numbered = /^(\d+)\.\s+(.*)$/.exec(withoutMarker);
-  if (numbered === null) return { number: null, title: withoutMarker, isAfterTheTest };
-  return { number: Number(numbered[1]), title: numbered[2] ?? '', isAfterTheTest };
+  if (numbered === null) return { number: null, title: withoutMarker };
+  return { number: Number(numbered[1]), title: numbered[2] ?? '' };
 }
 
 /**
@@ -86,7 +77,7 @@ function readHeading(heading: string): {
  * @returns the section
  */
 function readSection(block: { heading: string; lines: string[] }): LegalSection {
-  const { number, title, isAfterTheTest } = readHeading(block.heading);
+  const { number, title } = readHeading(block.heading);
   const shortIndex = block.lines.findIndex((line) =>
     shortVersionStarts.some((start) => line.startsWith(start)),
   );
@@ -98,18 +89,13 @@ function readSection(block: { heading: string; lines: string[] }): LegalSection 
     return {
       number,
       title,
-      isProposed: false,
-      isAfterTheTest,
       shortMarkdown: '',
       fullMarkdown: block.lines.join('\n').trim(),
     };
   }
-  const shortStartLine = block.lines[shortIndex] ?? '';
   return {
     number,
     title,
-    isProposed: proposedWords.some((word) => shortStartLine.includes(word)),
-    isAfterTheTest,
     shortMarkdown: block.lines
       .slice(shortIndex + 1, fullIndex)
       .join('\n')
