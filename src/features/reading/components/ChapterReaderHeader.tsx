@@ -9,6 +9,8 @@
  * links to the writer's profile once profiles exist (S1-E5-05); until then it is plain text.
  * A translated classic in a story with several languages adds "Translated from <language> by
  * <name>" after the author (TRANSLATE-1b; board TrReader).
+ * A play (LAYOUTS-3; board B16-ReaderPlay) adds " · Play" to the eyebrow and the Characters box
+ * (PlayCastBox) under the meta line, 24 px below it, when the story has a cast.
  * Who uses it: ChapterReaderPage.
  */
 import type { TFunction } from 'i18next';
@@ -20,6 +22,8 @@ import { formatLocalShortDate } from '@/lib/local-time';
 
 import type { ReaderChapter } from '../api/chapter';
 import { chapterPlaceText } from '../lib/chapterPlace';
+
+import { PlayCastBox } from './PlayCastBox';
 
 /** The meta line's parts after "by <name>". */
 function metaParts(chapter: ReaderChapter, language: string, t: TFunction<'reading'>) {
@@ -54,9 +58,13 @@ function metaParts(chapter: ReaderChapter, language: string, t: TFunction<'readi
 export function ChapterReaderHeader({ chapter }: { chapter: ReaderChapter }) {
   const { t, i18n } = useTranslation('reading');
   const parts = metaParts(chapter, i18n.language, t);
+  const isPlay = chapter.layout === 'play';
+  // "Chapter 16 of 16", and for a play " · Play" (board B16).
+  const place = chapterPlaceText(t, chapter.number, chapter.lastChapterNumber);
+  const eyebrow = isPlay ? `${place} · ${t('play.layout')}` : place;
   return (
     <header className="flex flex-col gap-2 pb-8">
-      <Eyebrow>{chapterPlaceText(t, chapter.number, chapter.lastChapterNumber)}</Eyebrow>
+      <Eyebrow>{eyebrow}</Eyebrow>
       <h1
         id="chapter-title"
         lang={chapter.story.languageCode}
@@ -69,6 +77,11 @@ export function ChapterReaderHeader({ chapter }: { chapter: ReaderChapter }) {
         <span className="font-semibold text-ink-heading">{chapter.story.writer.displayName}</span>
         {parts.map((part) => ` · ${part}`).join('')}
       </p>
+      {isPlay && chapter.playCast.length > 0 && (
+        <div className="pt-6">
+          <PlayCastBox cast={chapter.playCast} language={chapter.story.languageCode} />
+        </div>
+      )}
     </header>
   );
 }

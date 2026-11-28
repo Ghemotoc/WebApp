@@ -136,6 +136,37 @@ describe('ChapterText', () => {
     expect(container.querySelector('.tmc-poem')).not.toBeNull();
   });
 
+  it('draws a play with each name in its column and each stage direction in italics', () => {
+    const { container } = render(
+      <ChapterText
+        language="ro"
+        isPlay
+        markdown={
+          '## Act one\n\n### Scene 2\n\n*The lift cage, going down.*\n\n' +
+          '*The cage shudders.*\n\n**MARA:** Eleven. *Twelve.*\n\n**Teo**: You count.\n\n' +
+          'Not a speech, **only** bold.'
+        }
+      />,
+    );
+    // LAYOUTS-3 criterion: a speech is the name, then the line; the colon is still read aloud.
+    const speeches = container.querySelectorAll('p.tmc-play-say');
+    expect(speeches).toHaveLength(2);
+    expect(speeches[0]?.querySelector('.tmc-play-who')?.textContent).toBe('MARA:');
+    expect(speeches[0]?.querySelector('.tmc-play-line')?.textContent).toBe('Eleven. Twelve.');
+    expect(speeches[1]?.querySelector('.tmc-play-who')?.textContent).toBe('Teo:');
+    expect(speeches[1]?.querySelector('.tmc-play-line')?.textContent).toBe('You count.');
+    // The direction straight after the scene heading sets the scene and is centred; the next isn't.
+    const directions = container.querySelectorAll('p.tmc-play-direction');
+    expect(directions).toHaveLength(2);
+    expect(directions[0]).toHaveClass('tmc-play-setting');
+    expect(directions[1]).not.toHaveClass('tmc-play-setting');
+    expect(directions[1]?.querySelector('em')).toBeNull();
+    // Other paragraphs stay plain, and the block numbers stay on every paragraph.
+    expect(screen.getByText(/Not a speech/).tagName).toBe('P');
+    expect(speeches[0]).toHaveAttribute('data-block');
+    expect(container.querySelector('.tmc-play')).not.toBeNull();
+  });
+
   it('draws prose as before, with no stanzas', () => {
     render(<ChapterText language="ro" markdown={'Un rând  \nAltul'} />);
     expect(screen.queryByRole('group')).toBeNull();

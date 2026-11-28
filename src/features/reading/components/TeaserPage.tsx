@@ -58,6 +58,7 @@ function TeaserChapter({ chapter }: { chapter: ReaderChapter }) {
           markdown={chapter.body ?? ''}
           language={chapter.story.languageCode}
           isPoem={chapter.isPoem}
+          isPlay={chapter.layout === 'play'}
           className="tmc-chapter-text--reader"
           pictures={chapter.pictures}
           embeds={chapter.embeds}

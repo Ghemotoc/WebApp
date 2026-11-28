@@ -28911,6 +28911,10 @@ begin
     'needs_adult_answer', awaits_adult_answer,
     -- MUST-2: a poem's lines and stanzas are drawn as written.
     'is_poem', chapter.is_poem,
+    -- LAYOUTS-3: how the chapter is drawn (prose, play or poem), and for a play the story's list
+    -- of characters, shown at the start of the chapter and behind the Characters button.
+    'layout', chapter.layout,
+    'play_cast', case when chapter.layout = 'play' then story.play_cast else '[]'::jsonb end,
     'text_continues', not app_only and not awaits_adult_answer
       and public.word_total(text_to_send) < public.word_total(chapter.published_body),
     'body', text_to_send,
@@ -28929,7 +28933,7 @@ $$;
 ALTER FUNCTION "public"."get_chapter"("story_slug" "text", "chapter_code" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."get_chapter"("story_slug" "text", "chapter_code" "text") IS 'A chapter as readers see it, the teaser for signed-out visitors; null when the reader may not (rating, blocks, deleted, moderated, unpublished) (S1-E4-01a, S1-E4-04, S1-E6-03).';
+COMMENT ON FUNCTION "public"."get_chapter"("story_slug" "text", "chapter_code" "text") IS 'A chapter as readers see it, the teaser for signed-out visitors; null when the reader may not (rating, blocks, deleted, moderated, unpublished). A play also carries its layout and the story''s cast (S1-E4-01a, S1-E4-04, S1-E6-03, LAYOUTS-3).';
 
 
 

@@ -324,6 +324,12 @@
   "poem": {
     "stanza": "Strofa {{number}}"
   },
+  "play": {
+    "characters": "Personaje",
+    "charactersButton": "Personaje",
+    "close": "Închide personajele",
+    "layout": "Teatru"
+  },
   "editions": {
     "translatedFromBy": "Tradus din {{language}} de {{name}}"
   },

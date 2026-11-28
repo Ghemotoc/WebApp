@@ -1,9 +1,10 @@
 /**
- * useReaderTools: which of the reader's panels is open: Contents, Reading settings or a
- * paragraph's comments (story S1-E6-06 for the comments, S1-E4-02 for the settings, user story
- * 2.2 for Contents; bundle CALM-5, design handover Step 4, point 8; board B02).
+ * useReaderTools: which of the reader's panels is open: Contents, Reading settings, a play's
+ * Characters or a paragraph's comments (story S1-E6-06 for the comments, S1-E4-02 for the
+ * settings, user story 2.2 for Contents, LAYOUTS-3 for Characters; bundle CALM-5, design handover
+ * Step 4, point 8; boards B02 and B16).
  *
- * All are closed when a chapter opens. Contents and Reading settings open from the chapter bar
+ * All are closed when a chapter opens. Contents, Reading settings and Characters open from the chapter bar
  * and a paragraph's comments from its count; opening one closes the others, so the side column
  * (from 1280 px) or the bottom sheet (below that) holds one panel at a time. A link such as a
  * notification's "#paragraph-4" is the one way a thread starts open (IDEAS-1e).
@@ -40,10 +41,45 @@ export interface ReaderTools {
   toggleContents: () => void;
   /** Closes Contents. */
   closeContents: () => void;
+  /** True while a play's Characters list is open (LAYOUTS-3). */
+  isCharactersOpen: boolean;
+  /** Opens Characters (closing the other panels), or closes it when open. */
+  toggleCharacters: () => void;
+  /** Closes Characters. */
+  closeCharacters: () => void;
+}
+
+/** The panels that open from the chapter bar; only one at a time. */
+type BarPanel = 'settings' | 'contents' | 'characters';
+
+/**
+ * The bar's panels: which one is open, and the way to open or close each.
+ *
+ * @param closeThread - closes an open paragraph thread when a bar panel opens
+ * @returns the open panel and its toggles
+ */
+function useBarPanels(closeThread: () => void) {
+  const [barPanel, setBarPanel] = useState<BarPanel | null>(null);
+  // Pressing a bar button opens its panel (closing the others and any thread) or closes it.
+  const toggle = useCallback(
+    (panel: BarPanel) => {
+      setBarPanel((open) => (open === panel ? null : panel));
+      closeThread();
+    },
+    [closeThread],
+  );
+  const close = useCallback(() => setBarPanel(null), []);
+  return {
+    barPanel,
+    closeBarPanel: close,
+    toggleSettings: useCallback(() => toggle('settings'), [toggle]),
+    toggleContents: useCallback(() => toggle('contents'), [toggle]),
+    toggleCharacters: useCallback(() => toggle('characters'), [toggle]),
+  };
 }
 
 /**
- * Which panel is open: a stanza's (and at which words), Reading settings or Contents. Opening
+ * Which panel is open: a stanza's (and at which words), or one of the bar's panels. Opening
  * one closes the others (handover point 8; board B02).
  *
  * @param linkedPlace - the thread a link asked to open (IDEAS-1e), or null
@@ -57,38 +93,31 @@ function usePanelState(linkedPlace: ParagraphPlace | null) {
   // Whether the reader opened the thread themselves (not a link), so a thread in the side column
   // takes focus: it sits away from its button (WCAG 2.4.3).
   const [isOpenedByReader, setIsOpenedByReader] = useState(false);
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [isContentsOpen, setIsContentsOpen] = useState(false);
+  const closeThread = useCallback(() => setOpenPlaceNow(null), []);
+  const bar = useBarPanels(closeThread);
+  const { closeBarPanel } = bar;
 
   // Opening one panel closes the others (handover point 8; board B02).
-  const setOpenPlace = useCallback((place: ParagraphPlace | null) => {
-    setIsOpenedByReader(true);
-    setOpenPlaceNow(place);
-    setPanelQuote(null);
-    if (place === null) return;
-    setIsSettingsOpen(false);
-    setIsContentsOpen(false);
-  }, []);
+  const setOpenPlace = useCallback(
+    (place: ParagraphPlace | null) => {
+      setIsOpenedByReader(true);
+      setOpenPlaceNow(place);
+      setPanelQuote(null);
+      if (place === null) return;
+      closeBarPanel();
+    },
+    [closeBarPanel],
+  );
   // READER-SELECT: a stanza's panel at some words (or the whole stanza with null).
-  const openPanel = useCallback((block: number, quote: CommentQuote | null) => {
-    setIsOpenedByReader(true);
-    setOpenPlaceNow(block);
-    setPanelQuote(quote);
-    setIsSettingsOpen(false);
-    setIsContentsOpen(false);
-  }, []);
-  const toggleSettings = useCallback(() => {
-    setIsSettingsOpen((isOpen) => !isOpen);
-    setIsContentsOpen(false);
-    setOpenPlaceNow(null);
-  }, []);
-  const closeSettings = useCallback(() => setIsSettingsOpen(false), []);
-  const toggleContents = useCallback(() => {
-    setIsContentsOpen((isOpen) => !isOpen);
-    setIsSettingsOpen(false);
-    setOpenPlaceNow(null);
-  }, []);
-  const closeContents = useCallback(() => setIsContentsOpen(false), []);
+  const openPanel = useCallback(
+    (block: number, quote: CommentQuote | null) => {
+      setIsOpenedByReader(true);
+      setOpenPlaceNow(block);
+      setPanelQuote(quote);
+      closeBarPanel();
+    },
+    [closeBarPanel],
+  );
 
   return {
     openPlace,
@@ -98,12 +127,7 @@ function usePanelState(linkedPlace: ParagraphPlace | null) {
     hoverKey,
     setHoverKey,
     isOpenedByReader,
-    isSettingsOpen,
-    toggleSettings,
-    closeSettings,
-    isContentsOpen,
-    toggleContents,
-    closeContents,
+    ...bar,
   };
 }
 
@@ -166,11 +190,14 @@ export function useReaderTools(
   ]);
   return {
     paragraphComments,
-    isSettingsOpen: panels.isSettingsOpen,
+    isSettingsOpen: panels.barPanel === 'settings',
     toggleSettings: panels.toggleSettings,
-    closeSettings: panels.closeSettings,
-    isContentsOpen: panels.isContentsOpen,
+    closeSettings: panels.closeBarPanel,
+    isContentsOpen: panels.barPanel === 'contents',
     toggleContents: panels.toggleContents,
-    closeContents: panels.closeContents,
+    closeContents: panels.closeBarPanel,
+    isCharactersOpen: panels.barPanel === 'characters',
+    toggleCharacters: panels.toggleCharacters,
+    closeCharacters: panels.closeBarPanel,
   };
 }
