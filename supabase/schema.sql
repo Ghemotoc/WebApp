@@ -42456,6 +42456,32 @@ COMMENT ON FUNCTION "public"."record_support_event"("target_ticket_id" "uuid", "
 
 
 
+CREATE OR REPLACE FUNCTION "public"."refresh_sitemap_rows"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  address_count integer;
+begin
+  -- Step 1: drop the old copy (inside this transaction; readers still see it until commit).
+  delete from public.sitemap_rows where true;
+  -- Step 2: number the addresses by path, so a book's chapters sit side by side in one file.
+  insert into public.sitemap_rows (position, path, changed_on)
+  select row_number() over (order by entries.path), entries.path, entries.changed_on
+  from public.sitemap_entries() as entries;
+  get diagnostics address_count = row_count;
+  return address_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."refresh_sitemap_rows"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."refresh_sitemap_rows"() IS 'Internal: rebuilds the sitemap copy from sitemap_entries() (SITEMAP-1); pg_cron every hour.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."refresh_story_search_document"("target_story_id" "uuid") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -51145,6 +51171,26 @@ COMMENT ON FUNCTION "public"."signed_up_reader_count"("for_day" "date") IS 'Inte
 
 
 
+CREATE OR REPLACE FUNCTION "public"."sitemap_classic_slugs"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+  select coalesce(jsonb_agg(slugs.slug order by slugs.slug), '[]'::jsonb)
+  from (
+    select distinct substring(rows.path from '^/s/([^/]+)/[^/]+$') as slug
+    from public.sitemap_rows as rows
+    where rows.path ~ '^/s/[^/]+/[^/]+$'
+  ) as slugs;
+$_$;
+
+
+ALTER FUNCTION "public"."sitemap_classic_slugs"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."sitemap_classic_slugs"() IS 'The classics whose chapters the sitemap lists, for robots.txt (SITEMAP-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."sitemap_entries"() RETURNS TABLE("path" "text", "changed_on" "date")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -51250,8 +51296,7 @@ CREATE OR REPLACE FUNCTION "public"."sitemap_entries"() RETURNS TABLE("path" "te
     select '/spaces/' || spaces.slug, spaces.updated_at::date
     from public.spaces
     where public.space_is_searchable(spaces.id)
-  )
-  limit 50000;
+  );
 $$;
 
 
@@ -51259,6 +51304,74 @@ ALTER FUNCTION "public"."sitemap_entries"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."sitemap_entries"() IS 'S1-E11-38: every address search engines may list, with the day it last changed, for /sitemap.xml.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."sitemap_file"("page_number" integer) RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(jsonb_build_object('path', rows.path, 'changed_on', rows.changed_on)
+                            order by rows.position), '[]'::jsonb)
+  from public.sitemap_rows as rows
+  -- The primary key finds the range directly, so each file costs the same however big the site.
+  where rows.position > (page_number - 1) * public.sitemap_page_size()
+    and rows.position <= page_number * public.sitemap_page_size();
+$$;
+
+
+ALTER FUNCTION "public"."sitemap_file"("page_number" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."sitemap_file"("page_number" integer) IS 'The addresses in one sitemap file, as a jsonb array of {path, changed_on} (SITEMAP-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."sitemap_files"() RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  files jsonb;
+begin
+  -- Step 1: a new database has no copy yet; build it once so the sitemap is never empty.
+  if not exists (select 1 from public.sitemap_rows) then
+    perform public.refresh_sitemap_rows();
+  end if;
+  -- Step 2: one entry per file of sitemap_page_size() addresses.
+  select coalesce(jsonb_agg(jsonb_build_object('page', pages.page, 'changed_on', pages.changed_on)
+                            order by pages.page), '[]'::jsonb)
+  into files
+  from (
+    select (rows.position - 1) / public.sitemap_page_size() + 1 as page,
+      max(rows.changed_on) as changed_on
+    from public.sitemap_rows as rows
+    group by 1
+  ) as pages;
+  return files;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."sitemap_files"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."sitemap_files"() IS 'The sitemap index: one {page, changed_on} per sitemap file (SITEMAP-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."sitemap_page_size"() RETURNS integer
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select 10000;
+$$;
+
+
+ALTER FUNCTION "public"."sitemap_page_size"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."sitemap_page_size"() IS 'How many addresses one sitemap file holds (SITEMAP-1).';
 
 
 
@@ -62713,6 +62826,23 @@ The scrambled IP address of a sign-up, under this month''s and last month''s key
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."sitemap_rows" (
+    "position" integer NOT NULL,
+    "path" "text" NOT NULL,
+    "changed_on" "date",
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "sitemap_rows_position_check" CHECK (("position" > 0))
+);
+
+
+ALTER TABLE "public"."sitemap_rows" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."sitemap_rows" IS 'kind: platform. A copy of sitemap_entries(), rebuilt every hour, read through sitemap_file() (SITEMAP-1). Holds only public addresses.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."space_blocks" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -64842,6 +64972,11 @@ ALTER TABLE ONLY "public"."sign_up_ips"
 
 ALTER TABLE ONLY "public"."sign_up_ips"
     ADD CONSTRAINT "sign_up_ips_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."sitemap_rows"
+    ADD CONSTRAINT "sitemap_rows_pkey" PRIMARY KEY ("position");
 
 
 
@@ -71756,6 +71891,13 @@ COMMENT ON POLICY "sign_up_ips_select_moderation" ON "public"."sign_up_ips" IS '
 
 
 
+ALTER TABLE "public"."sitemap_rows" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "sitemap_rows_select_staff" ON "public"."sitemap_rows" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('settings'::"text", 'view'::"text") AS "staff_may"));
+
+
+
 ALTER TABLE "public"."space_blocks" ENABLE ROW LEVEL SECURITY;
 
 
@@ -77942,6 +78084,10 @@ REVOKE ALL ON FUNCTION "public"."record_support_event"("target_ticket_id" "uuid"
 
 
 
+REVOKE ALL ON FUNCTION "public"."refresh_sitemap_rows"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."refresh_story_search_document"("target_story_id" "uuid") FROM PUBLIC;
 
 
@@ -79029,9 +79175,32 @@ REVOKE ALL ON FUNCTION "public"."signed_up_reader_count"("for_day" "date") FROM 
 
 
 
+REVOKE ALL ON FUNCTION "public"."sitemap_classic_slugs"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."sitemap_classic_slugs"() TO "anon";
+GRANT ALL ON FUNCTION "public"."sitemap_classic_slugs"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."sitemap_entries"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."sitemap_entries"() TO "anon";
 GRANT ALL ON FUNCTION "public"."sitemap_entries"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."sitemap_file"("page_number" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."sitemap_file"("page_number" integer) TO "anon";
+GRANT ALL ON FUNCTION "public"."sitemap_file"("page_number" integer) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."sitemap_files"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."sitemap_files"() TO "anon";
+GRANT ALL ON FUNCTION "public"."sitemap_files"() TO "authenticated";
+
+
+
+GRANT ALL ON FUNCTION "public"."sitemap_page_size"() TO "anon";
+GRANT ALL ON FUNCTION "public"."sitemap_page_size"() TO "authenticated";
 
 
 
@@ -80858,6 +81027,11 @@ GRANT SELECT ON TABLE "public"."sign_in_failures" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."sign_up_ips" TO "service_role";
 GRANT SELECT ON TABLE "public"."sign_up_ips" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."sitemap_rows" TO "service_role";
+GRANT SELECT ON TABLE "public"."sitemap_rows" TO "authenticated";
 
 
 

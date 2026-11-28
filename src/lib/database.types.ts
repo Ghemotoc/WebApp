@@ -8232,6 +8232,31 @@ export type Database = {
           },
         ];
       };
+      sitemap_rows: {
+        Row: {
+          changed_on: string | null;
+          created_at: string;
+          path: string;
+          position: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          changed_on?: string | null;
+          created_at?: string;
+          path: string;
+          position: number;
+          updated_at?: string;
+        };
+        Update: {
+          changed_on?: string | null;
+          created_at?: string;
+          path?: string;
+          position?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       space_blocks: {
         Row: {
           blocked_user_id: string;
@@ -17474,6 +17499,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      refresh_sitemap_rows: { Args: Record<PropertyKey, never>; Returns: number };
       refresh_story_search_document: { Args: { target_story_id: string }; Returns: undefined };
       refresh_writer_rank: { Args: { person_id: string }; Returns: undefined };
       register_atlas_picture: { Args: { target_path: string }; Returns: string };
@@ -18236,6 +18262,7 @@ export type Database = {
       signature_json: { Args: { person_id: string }; Returns: Json };
       signature_picture_file_may_go: { Args: { object_name: string }; Returns: boolean };
       signed_up_reader_count: { Args: { for_day: string }; Returns: number };
+      sitemap_classic_slugs: { Args: Record<PropertyKey, never>; Returns: Json };
       sitemap_entries: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -18243,6 +18270,9 @@ export type Database = {
           path: string;
         }[];
       };
+      sitemap_file: { Args: { page_number: number }; Returns: Json };
+      sitemap_files: { Args: Record<PropertyKey, never>; Returns: Json };
+      sitemap_page_size: { Args: Record<PropertyKey, never>; Returns: number };
       snapshot_story_ranks: { Args: Record<PropertyKey, never>; Returns: number };
       space_acts_as_platform: {
         Args: {
