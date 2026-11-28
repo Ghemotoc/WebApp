@@ -15,34 +15,23 @@
  *   number in the text and the note at the foot of the page (board D13, "Word export"); Word
  *   numbers them through the whole file;
  * - anything else (raw HTML, code) becomes plain text, as in the editor's converter.
- * Who calls it: storyToWord(). What it calls: mdast-util-from-markdown and the docx library.
+ * A play's or a poem's pieces (acts, scenes, speeches, directions, stanzas, lines and their
+ * indents) follow their layout's rules in layoutsToWord.ts (LAYOUTS-5); what those rules don't
+ * cover (pictures, cards, lists, quotes) follows the rules above.
+ * Who calls it: storyToWord(). What it calls: mdast-util-from-markdown, inlineToWord(),
+ * layoutBlockToWord() and the docx library.
  */
-import {
-  AlignmentType,
-  ExternalHyperlink,
-  FootnoteReferenceRun,
-  HeadingLevel,
-  ImageRun,
-  Paragraph,
-  TextRun,
-  type ParagraphChild,
-} from 'docx';
+import { AlignmentType, ExternalHyperlink, HeadingLevel, ImageRun, Paragraph, TextRun } from 'docx';
 import { fromMarkdown } from 'mdast-util-from-markdown';
-import type {
-  Link,
-  List,
-  Nodes as MarkdownNode,
-  Paragraph as MarkdownParagraph,
-  PhrasingContent,
-  RootContent,
-} from 'mdast';
+import type { List, Paragraph as MarkdownParagraph, RootContent } from 'mdast';
 
 import { embedIdFromAddress } from '@/lib/chapter-embeds';
 import { takeFootnotes } from '@/lib/chapter-footnotes';
 import { pictureIdFromAddress } from '@/lib/chapter-pictures';
-import { isAllowedLink } from '@/lib/safe-links';
 
-import type { WordAssets, WordLabels } from './wordTypes';
+import { inlineToWord, plainStyle, plainTextOf } from './inlineToWord';
+import { layoutBlockToWord } from './layoutsToWord';
+import type { WordAssets, WordChapterLayout, WordLabels } from './wordTypes';
 
 /** The numbering definitions storyToWord() registers, by name. */
 export const BULLET_LIST_REFERENCE = 'chapter-bullets';
@@ -83,86 +72,6 @@ export function wordFootnoteCollector(): {
       return count;
     },
   };
-}
-
-/** The look of a run of text, carried down through bold, italic and links. */
-interface RunStyle {
-  bold: boolean;
-  italics: boolean;
-  /** Word's character style: "Hyperlink" inside a link, none elsewhere. */
-  characterStyle?: string;
-}
-
-/** Plain text: neither bold nor italic. */
-const plainStyle: RunStyle = { bold: false, italics: false };
-
-/** Text from a node, flattened, for the pieces we don't keep (code, raw HTML). */
-function plainTextOf(node: MarkdownNode): string {
-  if ('value' in node && typeof node.value === 'string') return node.value;
-  if ('children' in node) return node.children.map((child) => plainTextOf(child)).join('');
-  return '';
-}
-
-/** One run of text in the given look. */
-function textRun(text: string, style: RunStyle): TextRun {
-  return new TextRun({
-    text,
-    bold: style.bold,
-    italics: style.italics,
-    style: style.characterStyle,
-  });
-}
-
-/**
- * A link in Word: an allowed address as a real hyperlink, any other keeping only its words.
- *
- * @param node - the Markdown link
- * @param style - the look around it
- * @returns the hyperlink, or the plain runs
- */
-function linkToWord(node: Link, style: RunStyle): ParagraphChild[] {
-  if (!isAllowedLink(node.url)) {
-    // A refused link: the words stay, the address goes.
-    const text = plainTextOf(node);
-    return text === '' ? [] : [textRun(text, style)];
-  }
-  // Word's Hyperlink style gives the words their link colour and underline.
-  const words = inlineToWord(node.children, { ...style, characterStyle: 'Hyperlink' });
-  const children =
-    words.length > 0 ? words : [textRun(node.url, { ...style, characterStyle: 'Hyperlink' })];
-  return [new ExternalHyperlink({ link: node.url, children })];
-}
-
-/**
- * Inline content to Word runs: text with its bold and italic, line breaks and links.
- *
- * @param nodes - the inline Markdown nodes
- * @param style - the look around them
- * @returns the runs and links, in order
- */
-function inlineToWord(nodes: PhrasingContent[], style: RunStyle): ParagraphChild[] {
-  const result: ParagraphChild[] = [];
-  for (const node of nodes) {
-    if (node.type === 'text') {
-      result.push(textRun(node.value, style));
-    } else if (node.type === 'strong') {
-      result.push(...inlineToWord(node.children, { ...style, bold: true }));
-    } else if (node.type === 'emphasis') {
-      result.push(...inlineToWord(node.children, { ...style, italics: true }));
-    } else if (node.type === 'link') {
-      result.push(...linkToWord(node, style));
-    } else if (node.type === 'break') {
-      result.push(new TextRun({ break: 1 }));
-    } else if (node.type === 'footnoteReference') {
-      // A footnote (BOOKS-D05b): Word draws the raised number and puts the note at the page's foot.
-      result.push(new FootnoteReferenceRun(Number(node.identifier)));
-    } else {
-      // A refused link, inline code, raw HTML: the words stay, the rest goes.
-      const text = plainTextOf(node);
-      if (text !== '') result.push(textRun(text, style));
-    }
-  }
-  return result;
 }
 
 /** A chapter picture with its alt text; the alt text alone when it couldn't be loaded. */
@@ -287,16 +196,29 @@ function blockToWord(
     : [new Paragraph({ style: paragraphStyle, children: [new TextRun(text)] })];
 }
 
+/** A prose chapter: no play or poem rules (LAYOUTS-5). */
+const proseLayout: WordChapterLayout = { layout: 'prose', poemAlignment: 'left' };
+
 /**
  * A chapter's stored text as Word paragraphs.
  *
  * @param markdown - the chapter's text
  * @param conversion - the pictures, cards, labels and list counter
+ * @param layout - prose, a play or a poem (LAYOUTS-5); prose when left out
  * @returns the paragraphs, in order
  */
-export function chapterTextToWord(markdown: string, conversion: ChapterConversion): Paragraph[] {
+export function chapterTextToWord(
+  markdown: string,
+  conversion: ChapterConversion,
+  layout: WordChapterLayout = proseLayout,
+): Paragraph[] {
   const tree = fromMarkdown(markdown);
-  // Footnotes become Word's own, numbered through the whole file (BOOKS-D05b).
+  // Step 1: footnotes become Word's own, numbered through the whole file (BOOKS-D05b).
   takeFootnotes(tree, (note) => conversion.addFootnote(note));
-  return tree.children.flatMap((node) => blockToWord(node, conversion));
+  // Step 2: each piece by its layout's rules first (a play's speech, a poem's stanza), then by
+  // the prose rules for anything those don't cover.
+  return tree.children.flatMap(
+    (node, index) =>
+      layoutBlockToWord(node, layout, tree.children[index - 1]) ?? blockToWord(node, conversion),
+  );
 }

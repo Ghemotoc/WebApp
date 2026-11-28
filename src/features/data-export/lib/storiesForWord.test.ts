@@ -27,6 +27,7 @@ function document(): DataExportDocument {
     cover_design: null,
     cover_background: null,
     cover_accent: null,
+    play_cast: [{ name: 'MARA', note: 'sings alto' }, { bad: true }],
   };
   const chapter = {
     story_id: 's1',
@@ -38,6 +39,8 @@ function document(): DataExportDocument {
     first_published_at: '2026-10-01',
     last_published_at: null,
     deleted_at: null,
+    layout: 'prose',
+    poem_alignment: 'left',
   };
   return {
     format: 'data-export/1',
@@ -57,6 +60,8 @@ function document(): DataExportDocument {
           draft_title: 'Doi',
           draft_body: `![Un gard](picture:${shownPicture})`,
           status: 'draft',
+          layout: 'poem',
+          poem_alignment: 'centre',
         },
         { ...chapter, id: 'c1', position: 1, draft_body: 'Text.' },
         { ...chapter, id: 'c3', position: 3, draft_body: 'Șters.', deleted_at: '2026-10-05' },
@@ -90,6 +95,15 @@ describe('wordInputFrom', () => {
     expect(story?.chapters.map((chapter) => chapter.title)).toEqual(['Unu publicat', 'Doi']);
     expect(story?.writerName).toBe('lia');
     expect(story?.userId).toBe('user-1');
+  });
+
+  it("keeps each chapter's layout and the play's well-formed cast (LAYOUTS-5)", () => {
+    const story = wordInputFrom(document(), labels).stories[0]?.story;
+    expect(story?.chapters.map((chapter) => chapter.layout)).toEqual([
+      { layout: 'prose', poemAlignment: 'left' },
+      { layout: 'poem', poemAlignment: 'centre' },
+    ]);
+    expect(story?.playCast).toEqual([{ name: 'MARA', note: 'sings alto' }]);
   });
 
   it('loads only the pictures a chapter shows, and names a card without a title by its link', () => {
