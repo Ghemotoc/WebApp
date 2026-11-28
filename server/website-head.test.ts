@@ -278,6 +278,10 @@ describe('handleWebsitePage', () => {
       '<link rel="alternate" hreflang="en-RO" href="https://example.test/ro/en">',
     );
     expect(html).not.toContain('hreflang="sv-SE"');
+    // Visitors from a country with no market get Romania's English page.
+    expect(html).toContain(
+      '<link rel="alternate" hreflang="x-default" href="https://example.test/ro/en">',
+    );
     expect(html).toContain('<meta property="og:site_name" content="Brand">');
     // The large share picture, shown large on every card (S1-E11-38).
     expect(html).toContain('og:image" content="https://example.test/link-previews/share.png"');
