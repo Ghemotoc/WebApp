@@ -56,11 +56,11 @@ create function pg_temp.sign_in_as(user_id uuid) returns void language sql as $$
 $$;
 select pg_temp.sign_in_as('00000000-0000-4000-8000-000000000009');
 set local role authenticated;
-select ok((select count(*) from public.sitemap_rows) = 25000, 'an admin may read the copy');
+select ok((select count(*) from public.sitemap_rows) = 25000, 'allowed: sitemap_rows_select_staff: an admin may read the copy');
 reset role;
 select pg_temp.sign_in_as('00000000-0000-4000-8000-000000000001');
 set local role authenticated;
-select is((select count(*) from public.sitemap_rows), 0::bigint, 'a member sees none of it');
+select is((select count(*) from public.sitemap_rows), 0::bigint, 'denied: sitemap_rows_select_staff: a member sees none of it');
 reset role;
 
 -- 13. The copy is rebuilt every hour.
