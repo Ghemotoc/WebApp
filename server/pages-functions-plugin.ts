@@ -70,7 +70,7 @@ import { fetchLandingPreview, handleLandingLink, parseLandingAddress } from './l
 import { fetchProfileHead, handleProfilePage, parseProfileAddress } from './profile-head.ts';
 import { fetchSpaceSearchable, handleSpacePage, parseSpaceAddress } from './space-head.ts';
 import { fetchLinkPreview, handleSharedLink, parseSharedAddress } from './link-preview.ts';
-import { fetchSitemapEntries, handleSitemapFiles } from './sitemap.ts';
+import { databaseSitemapHost, handleSitemapFiles, sitemapPageFrom } from './sitemap.ts';
 import {
   fetchWebsiteHead,
   fetchWebsiteMarkets,
@@ -526,22 +526,23 @@ function signedLinkHandlerFor(
  *
  * @param url - the request's address
  * @param environment - the VITE_ values: the local Supabase's address and anon key
- * @returns the function that answers /sitemap.xml or /robots.txt, or null for every other address
+ * @returns the function that answers /sitemap.xml, /sitemaps/<page>.xml or /robots.txt, or null for
+ *   every other address
  */
 function sitemapHandlerFor(
   url: string | undefined,
   environment: Record<string, string>,
 ): FunctionHandler | null {
-  const pathname = (url ?? '').split('?')[0];
-  if (pathname !== '/sitemap.xml' && pathname !== '/robots.txt') return null;
+  const pathname = (url ?? '').split('?')[0] ?? '';
+  const isSitemapFile =
+    pathname === '/sitemap.xml' || pathname === '/robots.txt' || sitemapPageFrom(pathname) !== null;
+  if (!isSitemapFile) return null;
   const settings = {
     supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
     anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
   };
   return async (request) => {
-    const answer = await handleSitemapFiles(request, {
-      findEntries: () => fetchSitemapEntries(settings),
-    });
+    const answer = await handleSitemapFiles(request, databaseSitemapHost(settings));
     return answer ?? new Response('', { status: 404 });
   };
 }
