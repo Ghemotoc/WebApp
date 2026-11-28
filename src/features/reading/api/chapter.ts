@@ -76,6 +76,11 @@ export interface ReaderChapter {
     /** The story's language, for the text's lang attribute (WCAG 3.1.2). */
     languageCode: string;
     writer: { displayName: string; handle: string };
+    /**
+     * True for a public-domain classic (story_classic_author() gave a record). The reader then
+     * leaves out the date the text was loaded, which would read as a publish date (AUDIT-4).
+     */
+    isClassic: boolean;
   };
   /** The chapter's row ID, which the Report button sends (S1-E10-01); never a user ID. */
   id: string;
@@ -150,7 +155,7 @@ interface ChapterRow {
     slug: string;
     title: string;
     language_code: string;
-    writer: { display_name: string; handle: string };
+    writer: { display_name: string; handle: string; classic_author?: unknown };
   };
   id: string;
   code: string;
@@ -208,6 +213,8 @@ function storyFrom(story: ChapterRow['story']): ReaderChapter['story'] {
     title: story.title,
     languageCode: story.language_code,
     writer: { displayName: story.writer.display_name, handle: story.writer.handle },
+    // A classic's record is null for a member's story, and missing from older cached answers.
+    isClassic: story.writer.classic_author !== null && story.writer.classic_author !== undefined,
   };
 }
 

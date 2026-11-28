@@ -36354,6 +36354,43 @@ COMMENT ON FUNCTION "public"."name_matching_words"("name" "text") IS 'The whole 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."name_public_domain_tag"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  public_domain_tag_id uuid;
+  added_count integer;
+begin
+  -- Step 1: find the tag by its normalised Romanian or English name; stop when there is none.
+  select tags.id into public_domain_tag_id
+  from public.tags
+  where tags.normalised_name in (public.normalise_tag('domeniu public'), public.normalise_tag('public domain'))
+  order by tags.created_at
+  limit 1;
+  if public_domain_tag_id is null then
+    return 0;
+  end if;
+
+  -- Step 2: add the missing names. "on conflict do nothing" keeps any name staff already gave it,
+  -- and never takes a name another tag already holds in that language.
+  insert into public.tag_names (tag_id, language_code, name, normalised_name)
+  values (public_domain_tag_id, 'en', 'public domain', public.normalise_tag('public domain')),
+         (public_domain_tag_id, 'ro', 'domeniu public', public.normalise_tag('domeniu public'))
+  on conflict do nothing;
+  get diagnostics added_count = row_count;
+  return added_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."name_public_domain_tag"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."name_public_domain_tag"() IS 'Gives the classics'' public-domain tag its English and Romanian names, so English pages read "public domain" (AUDIT-4).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."name_reserved_reason"("name" "text") RETURNS "text"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -77130,6 +77167,10 @@ REVOKE ALL ON FUNCTION "public"."name_has_listed_word"("name" "text") FROM PUBLI
 
 
 REVOKE ALL ON FUNCTION "public"."name_is_approved"("target_user_id" "uuid", "name_kind" "text", "name" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."name_public_domain_tag"() FROM PUBLIC;
 
 
 
