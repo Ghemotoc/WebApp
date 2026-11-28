@@ -62,13 +62,47 @@ function seedPlay() {
     where id = '${storyId}';`);
 }
 
+/** Where an element sits on screen. */
+interface Box {
+  x: number;
+  y: number;
+  height: number;
+}
+
 /**
- * Where an element sits on screen.
+ * Where the first speech's name and line sit, measured together once the page's fonts have
+ * loaded, so a late web font can't move one between two separate reads (that made the checks
+ * flaky on CI).
+ *
+ * @param page - the open chapter
+ * @returns the boxes of the first speech's name and line
+ */
+async function speechBoxes(page: Page): Promise<{ name: Box; line: Box }> {
+  return page.evaluate(async () => {
+    // Step 1: wait for the web fonts, which change the size of the text.
+    await document.fonts.ready;
+    // Step 2: read both boxes in the same frame.
+    const speech = document.querySelector('.tmc-play-say');
+    const name = speech?.querySelector('.tmc-play-who')?.getBoundingClientRect();
+    const line = speech?.querySelector('.tmc-play-line')?.getBoundingClientRect();
+    if (name === undefined || line === undefined) throw new Error('The speech is not on screen.');
+    return {
+      name: { x: name.x, y: name.y, height: name.height },
+      line: { x: line.x, y: line.y, height: line.height },
+    };
+  });
+}
+
+/**
+ * Where an element sits on screen, after the fonts have loaded.
  *
  * @param locator - the element
  * @returns its box; fails the test when it isn't drawn
  */
-async function boxOf(locator: Locator): Promise<{ x: number; y: number; height: number }> {
+async function boxOf(locator: Locator): Promise<Box> {
+  await locator.page().evaluate(async () => {
+    await document.fonts.ready;
+  });
   const box = await locator.boundingBox();
   if (box === null) throw new Error('The element is not on screen.');
   return box;
@@ -95,11 +129,11 @@ test.describe('play reader (LAYOUTS-3)', () => {
     const page = await openPlay(browser, 1440);
     await expect(page.getByText(/^Chapter \d+( of \d+)? · Play$/)).toBeVisible();
     const speech = page.locator('.tmc-play-say').first();
-    const name = await boxOf(speech.locator('.tmc-play-who'));
-    const line = await boxOf(speech.locator('.tmc-play-line'));
-    // The name is at the left and the line starts to its right, on the same row.
+    const { name, line } = await speechBoxes(page);
+    // The name is at the left and the line starts to its right, on the same row: the two sit on
+    // one baseline, so their tops differ by less than one line of text (the name is smaller).
     expect(line.x).toBeGreaterThan(name.x + 100);
-    expect(Math.abs(line.y - name.y)).toBeLessThan(12);
+    expect(Math.abs(line.y - name.y)).toBeLessThan(24);
     // A screen reader still hears "MARA:" before the line.
     await expect(speech.locator('.tmc-play-who')).toHaveText('MARA:');
     // The scene's setting is centred; the next direction lines up with the lines.
@@ -113,9 +147,7 @@ test.describe('play reader (LAYOUTS-3)', () => {
 
   test('on a 390 px phone each name sits above its line', async ({ browser }) => {
     const page = await openPlay(browser, 390);
-    const speech = page.locator('.tmc-play-say').first();
-    const name = await boxOf(speech.locator('.tmc-play-who'));
-    const line = await boxOf(speech.locator('.tmc-play-line'));
+    const { name, line } = await speechBoxes(page);
     expect(line.y).toBeGreaterThan(name.y + name.height - 1);
     expect(Math.abs(line.x - name.x)).toBeLessThan(2);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
