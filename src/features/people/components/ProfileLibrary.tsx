@@ -54,7 +54,7 @@ function LibraryShelf({ profile }: { profile: WriterProfile }) {
     <div className="flex flex-col gap-3">
       <Shelf
         eyebrow={t('profile.libraryEyebrow')}
-        title={t('profile.libraryHeading', { name: profile.displayName })}
+        title={t('profile.libraryHeading')}
         seeAllHref={listAddress(request)}
         totalCount={list.total}
         items={list.stories.map((story, index) => ({

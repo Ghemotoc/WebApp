@@ -48,7 +48,7 @@ test.describe('the circle colour (G11a, CALM-3)', () => {
 
   test('a member picks, saves and sees the colour of their circle', async ({ browser }) => {
     const page = await openAsTeacher(browser, '/settings#profile');
-    const section = page.getByRole('region', { name: 'Circle colour' });
+    const section = page.getByRole('region', { name: 'Initials colour' });
     const colours = section.getByRole('group', { name: 'Colour for the circle' });
     await expect(colours.getByRole('radio')).toHaveCount(7);
     await expect(colours.getByRole('radio', { checked: true })).toHaveCount(1);
@@ -93,7 +93,7 @@ test.describe('the circle colour (G11a, CALM-3)', () => {
       for (const theme of ['light', 'night'] as const) {
         await test.step(`axe at ${width} px, ${theme}`, async () => {
           await checkScreen(page, { address: '/settings#profile', width, theme, language: 'en' });
-          await expect(page.getByRole('region', { name: 'Circle colour' })).toBeVisible();
+          await expect(page.getByRole('region', { name: 'Initials colour' })).toBeVisible();
         });
       }
     }
