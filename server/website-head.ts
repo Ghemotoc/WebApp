@@ -21,7 +21,8 @@
  * visitor's country from Cloudflare (CF-IPCountry, as for sign-up, S1-E2-10) in that market's
  * first language, or Romania's English page with no market (decided 17 Oct 2026, 19:16), and its
  * canonical link names the address with the place, so search engines list one address per page.
- * Each page also names its other languages and countries (hreflang) for every open market. An
+ * Each page also names its other languages and countries (hreflang) for every open market, plus
+ * x-default for visitors from anywhere else (Romania's English page). An
  * address whose place isn't a market gets noindex.
  * The page's own words (the home page's headline, introduction and reasons, or a help page's
  * title and body) also go into the app's root as real HTML text (GROWTH-1, the SEO review of
@@ -340,7 +341,11 @@ export async function fetchWebsiteMarkets(settings: DatabaseSettings): Promise<W
  * @param markets - the markets list
  * @param origin - the site's origin
  * @param page - the page's own path ("/", "/help/reporting")
- * @returns one alternate per place, the page's own included (as search engines ask)
+ * @returns one alternate per place, the page's own included (as search engines ask), then
+ *   "x-default": the place a visitor from a country with no market of its own is sent to
+ *   (placeForVisitor(), Romania's English page; decided 17 Oct 2026, 19:16), so search engines
+ *   show that page to everyone else (Robert, 28 Nov 2026: many readers come from countries not
+ *   yet open)
  */
 export function pageAlternates(
   markets: WebsiteMarket[],
@@ -356,6 +361,11 @@ export function pageAlternates(
         url: `${origin}${pathAtPlace(place, page)}`,
       });
     }
+  }
+  // The page for everyone else, only when there is a market to send them to.
+  if (alternates.length > 0) {
+    const everyoneElse = placeForVisitor(markets, null, null);
+    alternates.push({ hreflang: 'x-default', url: `${origin}${pathAtPlace(everyoneElse, page)}` });
   }
   return alternates;
 }
