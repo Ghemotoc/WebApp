@@ -39,6 +39,8 @@ const publishedChapter: ReaderChapter = {
   appOnly: false,
   needsAdultAnswer: false,
   isPoem: false,
+  layout: 'prose',
+  playCast: [],
   textContinues: false,
   body: 'Primul paragraf.\n\nAl doilea paragraf.',
   pictures: {},

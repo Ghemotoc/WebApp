@@ -18,8 +18,10 @@
  */
 import { embedViewsFromJson, type EmbedView } from '@/features/embeds/api/embeds';
 import { pictureViewsFromJson, type PictureView } from '@/features/pictures/api/pictures';
+import { chapterLayoutOf, type ChapterLayout } from '@/features/writing/api/chapters';
 import type { Json } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
+import { readStoredCast, type CastMember } from '@/schemas/playCast';
 
 import {
   editionFactsFrom,
@@ -113,6 +115,10 @@ export interface ReaderChapter {
   needsAdultAnswer: boolean;
   /** True when the chapter is a poem: drawn line by line, stanza by stanza (MUST-2). */
   isPoem: boolean;
+  /** How the chapter is drawn: prose, a play (names column, LAYOUTS-3) or a poem. */
+  layout: ChapterLayout;
+  /** For a play, the story's characters in the writer's order (LAYOUTS-3); empty otherwise. */
+  playCast: CastMember[];
   /** The published text as the Markdown subset (ADR 0005), or only its teaser. */
   body: string | null;
   /**
@@ -166,6 +172,9 @@ interface ChapterRow {
   /** CALM-9m: missing from answers saved before it. */
   needs_adult_answer?: boolean;
   is_poem?: boolean;
+  /** LAYOUTS-3: missing from answers saved before it. */
+  layout?: string;
+  play_cast?: Json;
   body: string | null;
   pictures?: Json;
   embeds?: Json;
@@ -228,6 +237,8 @@ function missingChapterFrom(row: MissingChapterRow): ReaderChapter {
     appOnly: false,
     needsAdultAnswer: false,
     isPoem: false,
+    layout: 'prose',
+    playCast: [],
     body: null,
     pictures: {},
     embeds: {},
@@ -326,6 +337,8 @@ function chapterFactsFrom(
     appOnly: row.app_only === true,
     needsAdultAnswer: row.needs_adult_answer === true,
     isPoem: row.is_poem === true,
+    layout: chapterLayoutOf(row.layout),
+    playCast: readStoredCast(row.play_cast),
     textContinues: row.text_continues,
     body: row.body,
   };

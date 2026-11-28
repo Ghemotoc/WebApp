@@ -324,6 +324,12 @@
   "poem": {
     "stanza": "Stanza {{number}}"
   },
+  "play": {
+    "characters": "Characters",
+    "charactersButton": "Characters",
+    "close": "Close characters",
+    "layout": "Play"
+  },
   "editions": {
     "translatedFromBy": "Translated from {{language}} by {{name}}"
   },
