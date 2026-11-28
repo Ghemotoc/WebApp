@@ -33,7 +33,10 @@ const step = ' '.repeat(4);
 
 /** The converter's content for a chapter's text and layout. */
 function contentOf(markdown: string, layout: WordChapterLayout): Record<string, unknown>[] {
-  return chapterTextToPdf(markdown, { assets, labels }, layout) as unknown as Record<string, unknown>[];
+  return chapterTextToPdf(markdown, { assets, labels }, layout) as unknown as Record<
+    string,
+    unknown
+  >[];
 }
 
 /** The words of a piece of content, joined, wherever they sit inside it. */
