@@ -11,19 +11,15 @@
  * Each list hides when it has nobody; with nobody in either, the box is not drawn and the featured
  * story takes the whole width.
  * Who shows it: DiscoverPage, only for someone signed in (a visitor meets the writers as a row of
- * cards). What it calls: useWritersToFollow, useRisingWriters and SuggestedWriterRow.
+ * cards). What it calls: useSuggestedWriters (the two lists, AUDIT-3) and SuggestedWriterRow.
  */
 import { useId } from 'react';
 
 import type { RisingWriter } from '../api/risingWriters';
-import { useRisingWriters } from '../hooks/useRisingWriters';
-import { useWritersToFollow } from '../hooks/useWritersToFollow';
+import { useSuggestedWriters } from '../hooks/useSuggestedWriters';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
 import { SuggestedWriterRow } from './SuggestedWriterRow';
-
-/** How many writers each list shows (board A04 draws three in each). */
-const writersPerList = 3;
 
 /**
  * One small heading with its list, or nothing when the list is empty.
@@ -58,15 +54,9 @@ function WriterList({ title, writers }: { title: string; writers: RisingWriter[]
 export function ReadWritersBox() {
   const { t } = useDiscoveryTranslation();
   const headingId = useId();
-  const toFollow = useWritersToFollow().writers.slice(0, writersPerList);
-  const allRising = useRisingWriters().writers;
-  // Step 1: New and rising leaves out anyone already in To follow this week.
-  const shownHandles = new Set(toFollow.map((writer) => writer.handle));
-  const rising = allRising
-    .filter((writer) => !shownHandles.has(writer.handle))
-    .slice(0, writersPerList);
-  // Step 2: nobody in either list, so no empty box.
-  if (toFollow.length === 0 && rising.length === 0) return null;
+  const { toFollow, rising, hasAny } = useSuggestedWriters();
+  // Nobody in either list, so no empty box.
+  if (!hasAny) return null;
   return (
     <section
       aria-labelledby={headingId}
