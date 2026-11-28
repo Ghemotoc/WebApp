@@ -37,7 +37,8 @@ test('a signed-out visitor opens the terms from the footer, in Romanian, marked 
     page.getByText('Ciornă: un avocat român o verifică înainte de lansare'),
   ).toBeVisible();
   await expect(page.getByText(/Traducerea în română este o ciornă/)).toBeVisible();
-  await expect(page.getByText('După testul cu invitație').first()).toBeVisible();
+  // AUDIT-1: the "after the test" drafting labels no longer show to readers.
+  await expect(page.getByText('După testul cu invitație')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Istoricul versiunilor' })).toBeVisible();
 });
 
