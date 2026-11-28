@@ -7,7 +7,7 @@
  * Settings: VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, the same public values the app is built
  * with (as functions/s/[[path]].ts).
  */
-import { fetchSitemapEntries, handleSitemapFiles } from '../server/sitemap';
+import { databaseSitemapHost, handleSitemapFiles } from '../server/sitemap';
 
 /** What Cloudflare passes to a Pages Function; only these parts are used. */
 interface PagesContext {
@@ -26,9 +26,7 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
     supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
     anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
   };
-  const answer = await handleSitemapFiles(context.request, {
-    findEntries: () => fetchSitemapEntries(settings),
-  });
+  const answer = await handleSitemapFiles(context.request, databaseSitemapHost(settings));
   // This function only runs for its own address, so there is always an answer.
   return answer ?? new Response('', { status: 404 });
 };

@@ -119,6 +119,7 @@
     "pictureMissing": "Imagine: {{alt}}",
     "embedLine": "Muzică sau video: {{title}}",
     "embedMissing": "Un card de muzică sau video care nu mai e disponibil",
+    "characters": "Personaje",
     "storyStatus": {
       "ongoing": "În curs",
       "completed": "Încheiată"

@@ -105,6 +105,7 @@ export type ExportedStory = Pick<
   | 'cover_design'
   | 'cover_background'
   | 'cover_accent'
+  | 'play_cast'
 >;
 
 /** The parts of a chapter row the Word files and the EPUB use. */
@@ -122,6 +123,8 @@ export type ExportedChapter = Pick<
   | 'first_published_at'
   | 'last_published_at'
   | 'deleted_at'
+  | 'layout'
+  | 'poem_alignment'
 >;
 
 /** The parts of a music or video card the Word files use. */

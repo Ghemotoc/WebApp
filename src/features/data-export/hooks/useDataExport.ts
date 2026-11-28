@@ -102,6 +102,7 @@ export function useWordLabels(language?: string): {
     pictureMissing: (alt) => t('word.pictureMissing', { alt }),
     embedLine: (title) => t('word.embedLine', { title }),
     embedMissing: t('word.embedMissing'),
+    characters: t('word.characters'),
   };
   const statusLabels: StatusLabels = {
     story: { ongoing: t('word.storyStatus.ongoing'), completed: t('word.storyStatus.completed') },

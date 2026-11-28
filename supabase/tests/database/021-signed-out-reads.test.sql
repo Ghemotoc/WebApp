@@ -260,6 +260,8 @@ select results_eq(
        ('sign_in_failures', 0::bigint),
        -- Scrambled sign-up IPs: moderation staff only (ADMIN-2f2).
        ('sign_up_ips', 0::bigint),
+       -- The sitemap's hourly copy: visitors read it only through sitemap_file() (SITEMAP-1).
+       ('sitemap_rows', 0::bigint),
        -- Members a space has blocked: its owner and moderators only, through functions (BOOKS-7).
        ('space_blocks', 0::bigint),
        -- Notes with requests to join a space: each writer's own (IDEAS-3d).
