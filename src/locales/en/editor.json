@@ -27,10 +27,20 @@
       "quote": "Ctrl+Shift+9",
       "list": "Ctrl+Shift+8",
       "link": "Ctrl+K",
-      "footnote": "Ctrl+Alt+F"
+      "footnote": "Ctrl+Alt+F",
+      "poemTitle": "Ctrl+Alt+3",
+      "indent": "Tab",
+      "outdent": "Shift+Tab",
+      "stanza": "Enter twice"
     },
     "undo": "Undo",
-    "plan": "Chapter plan"
+    "plan": "Chapter plan",
+    "poemTitle": "Poem title",
+    "indent": "Indent",
+    "outdent": "Outdent",
+    "stanza": "Stanza break",
+    "alignLeft": "Align left",
+    "alignCentre": "Centre"
   },
   "wordCount_one": "{{count}} word",
   "wordCount_few": "{{count}} words",
@@ -412,6 +422,40 @@
     "nameBar": {
       "label": "Characters",
       "add": "Add"
+    }
+  },
+  "poem": {
+    "toolbarLabel": "Formatting, poem layout",
+    "panelTitle": "This poem",
+    "alignment": "Alignment",
+    "alignments": {
+      "left": "Left",
+      "centre": "Centre"
+    },
+    "alignmentFailed": "We couldn’t change the alignment. Try again.",
+    "lines_one": "{{count}} line",
+    "lines_few": "{{count}} lines",
+    "lines_other": "{{count}} lines",
+    "stanzas_one": "{{count}} stanza",
+    "stanzas_few": "{{count}} stanzas",
+    "stanzas_other": "{{count}} stanzas",
+    "words_one": "{{count}} word",
+    "words_few": "{{count}} words",
+    "words_other": "{{count}} words",
+    "keysLabel": "Keys",
+    "keys": {
+      "enter": "new line",
+      "enterTwice": "new stanza",
+      "tab": "indent the line, up to 4 steps",
+      "shiftEnter": "never needed: every Enter is a line",
+      "escape": "then Tab: leave the text"
+    },
+    "keyNames": {
+      "enter": "Enter",
+      "enterTwice": "Enter twice",
+      "tab": "Tab",
+      "shiftEnter": "Shift+Enter",
+      "escape": "Esc"
     }
   }
 }

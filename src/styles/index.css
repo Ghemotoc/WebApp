@@ -1929,11 +1929,76 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   text-align: start;
   overflow-wrap: anywhere;
 }
+/* LAYOUTS-4 (board B17-ReaderPoem): a long line wraps under a 4 em hanging indent (3 em on
+   phones), and an indented line's steps (lib/poemStanzas.ts, `tmc-poem-indent-1` to 4) are 1.5 em
+   each (1.2 em on phones), so the wrapped part still sits under the line's own start. */
+.tmc-chapter-text.tmc-poem {
+  --poem-step: 1.5em;
+  --poem-hang: 4em;
+}
+@media (max-width: 599px) {
+  .tmc-chapter-text.tmc-poem {
+    --poem-step: 1.2em;
+    --poem-hang: 3em;
+  }
+}
 .tmc-chapter-text .tmc-poem-line {
   display: block;
   min-height: 1lh;
-  padding-inline-start: 1.5em;
-  text-indent: -1.5em;
+  padding-inline-start: calc(
+    var(--poem-indent, 0) * var(--poem-step, 1.5em) + var(--poem-hang, 4em)
+  );
+  text-indent: calc(-1 * var(--poem-hang, 4em));
+}
+.tmc-poem-line.tmc-poem-indent-1 {
+  --poem-indent: 1;
+}
+.tmc-poem-line.tmc-poem-indent-2 {
+  --poem-indent: 2;
+}
+.tmc-poem-line.tmc-poem-indent-3 {
+  --poem-indent: 3;
+}
+.tmc-poem-line.tmc-poem-indent-4 {
+  --poem-indent: 4;
+}
+/* The poem column is narrower than prose's 66 characters (board B17's note). */
+.tmc-chapter-text--reader.tmc-poem p {
+  max-width: 56ch;
+}
+/* A centred poem (the "This poem" panel's Centre): every line in the middle, indents ignored. */
+.tmc-chapter-text.tmc-poem--centre p {
+  text-align: center;
+  margin-inline: auto;
+}
+.tmc-chapter-text.tmc-poem--centre .tmc-poem-line {
+  padding-inline-start: 0;
+  text-indent: 0;
+}
+/* A poem title inside the chapter starts another poem (board B17: Literata 600 22/30). */
+.tmc-chapter-text.tmc-poem h3 {
+  margin-bottom: 16px;
+  font-family: var(--font-story);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 30px;
+  color: var(--heading);
+}
+.tmc-chapter-text.tmc-poem--centre h3 {
+  text-align: center;
+}
+/* While writing (board D15), a faint dashed line marks each gap between two stanzas, halfway down
+   the gap; readers never see it. */
+.tmc-chapter-text--editor.tmc-poem .ProseMirror > p + p {
+  position: relative;
+}
+.tmc-chapter-text--editor.tmc-poem .ProseMirror > p + p::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: -8px;
+  border-top: 1px dashed var(--hairline);
+  pointer-events: none;
 }
 
 /* A play in the editor (LAYOUTS-2; board D14-EditorPlay; the reader follows in LAYOUTS-3). Acts

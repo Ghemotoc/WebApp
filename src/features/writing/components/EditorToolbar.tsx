@@ -16,35 +16,51 @@
  * block buttons "Act or scene", "Character", "Line" and "Direction" (pressed for the block with
  * the caret), then fn and Undo; on phones Italic, "Scene", "Name", "Line", "Direction" and Undo.
  * Headings, quotes, lists, links and Insert are left out of a play's bar.
- * Who uses it: EditorToolbarDock. What it calls: ChapterInsertControls and setPlayBlockKind().
+ * In a poem (LAYOUTS-4, board D15) the bar is "Formatting, poem layout": Bold, Italic, Poem title
+ * (H, a level-3 heading that starts another poem in the chapter), Indent, Outdent, Stanza break,
+ * Align left and Centre (pressed for the poem's alignment), Link and fn, then Undo (no Insert); on
+ * phones Italic, Indent, Outdent, Stanza break, Centre, fn and Undo.
+ * Who uses it: EditorToolbarDock. What it calls: ChapterInsertControls, setPlayBlockKind() and
+ * the poem commands (indentPoemLine(), breakPoemStanza()).
  */
 import type { Editor } from '@tiptap/react';
 import { useState, type KeyboardEvent, type ReactNode } from 'react';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 
+import type { PoemAlignmentState } from '../hooks/usePoemAlignment';
+import { breakPoemStanza, indentPoemLine } from '../lib/poemCommands';
 import { setPlayBlockKind, type PlayBlockKind } from '../lib/playCommands';
 
 import { ChapterInsertControls } from './ChapterInsertControls';
 import {
+  AlignCentreIcon,
+  AlignLeftIcon,
   BoldIcon,
   HeadingIcon,
+  IndentIcon,
   ItalicIcon,
   LinkIcon,
   ListIcon,
+  OutdentIcon,
+  PoemTitleIcon,
   QuoteIcon,
+  StanzaIcon,
 } from './EditorToolbarIcons';
 import { useEditorTranslation } from '../registerEditorTranslations';
 
 /** The formatting buttons' keys in the locale file. */
 type FormattingKey = 'bold' | 'italic' | 'heading' | 'quote' | 'list' | 'link' | 'footnote';
 
+/** A poem's own buttons (LAYOUTS-4, board D15). */
+type PoemButtonKey = 'poemTitle' | 'indent' | 'outdent' | 'stanza' | 'alignLeft' | 'alignCentre';
+
 /** The play's block buttons (LAYOUTS-2): an act or scene, a character's name, a line, a direction. */
 type PlayButtonKey = 'act' | 'name' | 'line' | 'direction';
 
 /** One button: its key in the locale file, its icon, what it does and whether it is "on". */
 interface ToolbarAction {
-  key: FormattingKey | PlayButtonKey;
+  key: FormattingKey | PlayButtonKey | PoemButtonKey;
   /** The machine-readable shortcut (aria-keyshortcuts); the title shows the locale's text. */
   keyshortcuts?: string;
   icon: ReactNode;
@@ -72,6 +88,8 @@ export interface EditorToolbarProps {
   playKind: PlayBlockKind | null;
   /** True when the chapter's layout is Play: the bar shows the play's buttons. */
   isPlay: boolean;
+  /** A poem's alignment and its change (LAYOUTS-4), or null when the chapter isn't a poem. */
+  poemAlignment: PoemAlignmentState | null;
 }
 
 /**
@@ -154,15 +172,100 @@ function toolbarActions({ onLink, onFootnote, isFootnoteOpen }: ToolbarOpeners):
       run: (editor) => editor.chain().focus().toggleBulletList().run(),
       isOn: (editor) => editor.isActive('bulletList'),
     },
-    {
-      key: 'link',
-      keyshortcuts: 'Control+K',
-      icon: <LinkIcon />,
-      run: () => onLink(),
-      isOn: (editor) => editor.isActive('link'),
-    },
+    linkAction(onLink),
     footnoteAction({ onFootnote, isFootnoteOpen }),
   ];
+}
+
+/** Link (Ctrl+K), pressed while the caret is in one. */
+function linkAction(onLink: () => void): ToolbarAction {
+  return {
+    key: 'link',
+    keyshortcuts: 'Control+K',
+    icon: <LinkIcon />,
+    run: () => onLink(),
+    isOn: (editor) => editor.isActive('link'),
+  };
+}
+
+/** The poem's line buttons (board D15): Poem title, Indent, Outdent and Stanza break. */
+const poemLineActions: ToolbarAction[] = [
+  {
+    key: 'poemTitle',
+    keyshortcuts: 'Control+Alt+3',
+    icon: <PoemTitleIcon />,
+    run: (editor) => editor.chain().focus().toggleHeading({ level: 3 }).run(),
+    isOn: (editor) => editor.isActive('heading', { level: 3 }),
+    className: 'max-lg:hidden',
+  },
+  {
+    key: 'indent',
+    keyshortcuts: 'Tab',
+    icon: <IndentIcon />,
+    run: (editor) => {
+      editor.commands.focus();
+      indentPoemLine(editor, 1);
+    },
+  },
+  {
+    key: 'outdent',
+    keyshortcuts: 'Shift+Tab',
+    icon: <OutdentIcon />,
+    run: (editor) => {
+      editor.commands.focus();
+      indentPoemLine(editor, -1);
+    },
+  },
+  { key: 'stanza', icon: <StanzaIcon />, run: (editor) => void breakPoemStanza(editor) },
+];
+
+/**
+ * A poem's buttons (board D15). The phone's bar leaves out Bold, Poem title, Align left and Link.
+ *
+ * @param openers - opens the link dialog and the footnote's note
+ * @param alignment - the poem's alignment and its change
+ * @returns the list
+ */
+function poemActions(openers: ToolbarOpeners, alignment: PoemAlignmentState): ToolbarAction[] {
+  return [
+    { ...boldAction, className: 'max-lg:hidden' },
+    italicAction,
+    ...poemLineActions,
+    {
+      key: 'alignLeft',
+      icon: <AlignLeftIcon />,
+      run: () => alignment.change('left'),
+      isOn: () => alignment.alignment === 'left',
+      className: 'max-lg:hidden',
+    },
+    {
+      key: 'alignCentre',
+      icon: <AlignCentreIcon />,
+      run: () => alignment.change('centre'),
+      isOn: () => alignment.alignment === 'centre',
+    },
+    { ...linkAction(openers.onLink), className: 'max-lg:hidden' },
+    footnoteAction(openers),
+  ];
+}
+
+/**
+ * The bar's buttons for the chapter's layout.
+ *
+ * @param props - the toolbar's props
+ * @returns a play's, a poem's or prose's buttons
+ */
+function actionsFor(props: EditorToolbarProps): ToolbarAction[] {
+  if (props.isPlay) return playActions(props, props.playKind);
+  if (props.poemAlignment !== null) return poemActions(props, props.poemAlignment);
+  return toolbarActions(props);
+}
+
+/** The bar's name for screen readers: which layout's formatting it is. */
+function toolbarLabelKey(props: EditorToolbarProps): string {
+  if (props.isPlay) return 'play.toolbarLabel';
+  if (props.poemAlignment !== null) return 'poem.toolbarLabel';
+  return 'toolbar.label';
 }
 
 /** True when the caret's block is of one of these kinds (an act and a scene share one button). */
@@ -236,9 +339,11 @@ function ToolButton(props: {
  * @returns the bar with its buttons
  */
 export function EditorToolbar(props: EditorToolbarProps) {
-  const { editor, chapterId, onOpenPlan, isPlay } = props;
+  const { editor, chapterId, onOpenPlan, isPlay, poemAlignment } = props;
   const { t } = useEditorTranslation();
-  const actions = isPlay ? playActions(props, props.playKind) : toolbarActions(props);
+  const actions = actionsFor(props);
+  // A play's and a poem's phone bars are one line (boards D14 and D15).
+  const isOneLineOnPhones = isPlay || poemAlignment !== null;
   // One tab stop: Tab lands on the remembered button, the arrow keys move along the bar.
   const [focusedIndex, setFocusedIndex] = useState(0);
 
@@ -258,9 +363,9 @@ export function EditorToolbar(props: EditorToolbarProps) {
   return (
     <div
       role="toolbar"
-      aria-label={isPlay ? t('play.toolbarLabel') : t('toolbar.label')}
-      // A play's phone bar is one line (board D14), scrolling sideways if the screen is narrow.
-      className={`box-surface flex items-center gap-1 rounded-full p-1 ${isPlay ? 'flex-wrap max-lg:flex-nowrap max-lg:overflow-x-auto' : 'flex-wrap'}`}
+      aria-label={t(toolbarLabelKey(props))}
+      // Scrolling sideways if the screen is narrow.
+      className={`box-surface flex items-center gap-1 rounded-full p-1 ${isOneLineOnPhones ? 'flex-wrap max-lg:flex-nowrap max-lg:overflow-x-auto' : 'flex-wrap'}`}
     >
       {actions.map((action, index) => (
         <ToolbarActionButton
@@ -274,10 +379,13 @@ export function EditorToolbar(props: EditorToolbarProps) {
       ))}
       <span
         aria-hidden="true"
-        className={`mx-2 h-6 w-px shrink-0 bg-border ${isPlay ? 'max-lg:hidden' : ''}`}
+        className={`mx-2 h-6 w-px shrink-0 bg-border ${isOneLineOnPhones ? 'max-lg:hidden' : ''}`}
       />
-      {/* Insert is for prose and poems: a play has no pictures or cards between its speeches. */}
-      {!isPlay && <ChapterInsertControls editor={editor} chapterId={chapterId} />}
+      {/* Insert is for prose: a play has no pictures or cards between its speeches, and the
+          poem's bar (board D15) goes from fn straight to Undo. */}
+      {!isPlay && poemAlignment === null && (
+        <ChapterInsertControls editor={editor} chapterId={chapterId} />
+      )}
       <ToolButton label={t('toolbar.undo')} onClick={() => editor.chain().focus().undo().run()}>
         <ActionIcon name="undo" size={20} />
       </ToolButton>
@@ -287,6 +395,24 @@ export function EditorToolbar(props: EditorToolbarProps) {
       </ToolButton>
     </div>
   );
+}
+
+/**
+ * An icon button's title: its name, with its keys where it has any ("Indent (Tab)").
+ *
+ * @param t - the editor's translations
+ * @param name - the button's name, or undefined for a word button (named by its words)
+ * @param action - the button
+ * @returns the title, or undefined for a word button
+ */
+function buttonTitle(
+  t: ReturnType<typeof useEditorTranslation>['t'],
+  name: string | undefined,
+  action: ToolbarAction,
+): string | undefined {
+  if (name === undefined) return undefined;
+  if (action.keyshortcuts === undefined && action.key !== 'stanza') return name;
+  return t('toolbar.withShortcut', { name, keys: t(`toolbar.keys.${action.key}`) });
 }
 
 /**
@@ -316,11 +442,7 @@ function ToolbarActionButton(props: {
       type="button"
       // A word button is named by its words; an icon button by its label, with the shortcut.
       aria-label={name}
-      title={
-        name === undefined
-          ? undefined
-          : t('toolbar.withShortcut', { name, keys: t(`toolbar.keys.${action.key}`) })
-      }
+      title={buttonTitle(t, name, action)}
       aria-keyshortcuts={action.keyshortcuts}
       aria-pressed={action.isOn === undefined ? undefined : isOn}
       tabIndex={props.isFocusTarget ? 0 : -1}

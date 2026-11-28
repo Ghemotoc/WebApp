@@ -36,6 +36,7 @@ function renderMarkers(commentsPausedUntil: string | null) {
     isPoem: false,
     layout: 'prose',
     playCast: [],
+    isCentredPoem: false,
     language: 'ro',
     panelQuote: null,
     openPanel: vi.fn(),

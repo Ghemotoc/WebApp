@@ -119,6 +119,8 @@ export interface ReaderChapter {
   layout: ChapterLayout;
   /** For a play, the story's characters in the writer's order (LAYOUTS-3); empty otherwise. */
   playCast: CastMember[];
+  /** True when a poem's lines are centred, indents left out (LAYOUTS-4). */
+  isCentredPoem: boolean;
   /** The published text as the Markdown subset (ADR 0005), or only its teaser. */
   body: string | null;
   /**
@@ -175,6 +177,7 @@ interface ChapterRow {
   /** LAYOUTS-3: missing from answers saved before it. */
   layout?: string;
   play_cast?: Json;
+  poem_alignment?: string;
   body: string | null;
   pictures?: Json;
   embeds?: Json;
@@ -239,6 +242,7 @@ function missingChapterFrom(row: MissingChapterRow): ReaderChapter {
     isPoem: false,
     layout: 'prose',
     playCast: [],
+    isCentredPoem: false,
     body: null,
     pictures: {},
     embeds: {},
@@ -339,6 +343,7 @@ function chapterFactsFrom(
     isPoem: row.is_poem === true,
     layout: chapterLayoutOf(row.layout),
     playCast: readStoredCast(row.play_cast),
+    isCentredPoem: row.poem_alignment === 'centre',
     textContinues: row.text_continues,
     body: row.body,
   };

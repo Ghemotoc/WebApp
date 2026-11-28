@@ -322,7 +322,8 @@
     "backToStory": "Back to the story"
   },
   "poem": {
-    "stanza": "Stanza {{number}}"
+    "stanza": "Stanza {{number}}",
+    "layout": "Poem"
   },
   "play": {
     "characters": "Characters",

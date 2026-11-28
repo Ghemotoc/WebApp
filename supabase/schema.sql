@@ -13105,10 +13105,12 @@ CREATE TABLE IF NOT EXISTS "public"."chapters" (
     "is_last" boolean DEFAULT false NOT NULL,
     "tell_followers" boolean DEFAULT true NOT NULL,
     "layout" "text" DEFAULT 'prose'::"text" NOT NULL,
+    "poem_alignment" "text" DEFAULT 'left'::"text" NOT NULL,
     CONSTRAINT "chapters_code_shape" CHECK (("code" ~ '^[a-z0-9]{8}$'::"text")),
     CONSTRAINT "chapters_draft_title_length" CHECK (("char_length"("draft_title") <= 120)),
     CONSTRAINT "chapters_draft_version_positive" CHECK (("draft_version" >= 1)),
     CONSTRAINT "chapters_layout_known" CHECK (("layout" = ANY (ARRAY['prose'::"text", 'play'::"text", 'poem'::"text"]))),
+    CONSTRAINT "chapters_poem_alignment_known" CHECK (("poem_alignment" = ANY (ARRAY['left'::"text", 'centre'::"text"]))),
     CONSTRAINT "chapters_position_positive" CHECK (("position" >= 1)),
     CONSTRAINT "chapters_published_has_copy" CHECK ((("status" <> 'published'::"public"."chapter_status") OR ("published_body" IS NOT NULL))),
     CONSTRAINT "chapters_scheduled_has_time" CHECK ((("status" <> 'scheduled'::"public"."chapter_status") OR ("scheduled_for" IS NOT NULL))),
@@ -13161,6 +13163,10 @@ COMMENT ON COLUMN "public"."chapters"."tell_followers" IS 'Whether followers hea
 
 
 COMMENT ON COLUMN "public"."chapters"."layout" IS 'How the chapter is written and drawn: prose, play or poem (LAYOUTS-1). A new chapter takes it from the story''s form; the writer changes it with set_chapter_layout(). is_poem follows it.';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."poem_alignment" IS 'How a poem''s lines sit: left (indents kept) or centre (indents ignored), LAYOUTS-4. Set with set_chapter_poem_alignment().';
 
 
 
@@ -28915,6 +28921,8 @@ begin
     -- of characters, shown at the start of the chapter and behind the Characters button.
     'layout', chapter.layout,
     'play_cast', case when chapter.layout = 'play' then story.play_cast else '[]'::jsonb end,
+    -- LAYOUTS-4: a poem's alignment, left or centre (board D15's "This poem" panel).
+    'poem_alignment', chapter.poem_alignment,
     'text_continues', not app_only and not awaits_adult_answer
       and public.word_total(text_to_send) < public.word_total(chapter.published_body),
     'body', text_to_send,
@@ -28933,7 +28941,7 @@ $$;
 ALTER FUNCTION "public"."get_chapter"("story_slug" "text", "chapter_code" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."get_chapter"("story_slug" "text", "chapter_code" "text") IS 'A chapter as readers see it, the teaser for signed-out visitors; null when the reader may not (rating, blocks, deleted, moderated, unpublished). A play also carries its layout and the story''s cast (S1-E4-01a, S1-E4-04, S1-E6-03, LAYOUTS-3).';
+COMMENT ON FUNCTION "public"."get_chapter"("story_slug" "text", "chapter_code" "text") IS 'A chapter as readers see it, the teaser for signed-out visitors; null when the reader may not (rating, blocks, deleted, moderated, unpublished). A play also carries its layout and the story''s cast, a poem its alignment (S1-E4-01a, S1-E4-04, S1-E6-03, LAYOUTS-3, LAYOUTS-4).';
 
 
 
@@ -48350,6 +48358,40 @@ ALTER FUNCTION "public"."set_chapter_order"("story_slug" "text", "chapter_codes"
 
 
 COMMENT ON FUNCTION "public"."set_chapter_order"("story_slug" "text", "chapter_codes" "text"[], "moved_chapter_code" "text") IS 'Reorders the caller''s own story''s live chapters and records it: {outcome: ok | not_active | not_found | wrong_list} (S1-E3-04, GAPS-11).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."set_chapter_poem_alignment"("chapter_code" "text", "alignment" "text") RETURNS "text"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+begin
+  -- Step 1: a signed-in writer, and one of the two alignments.
+  if caller_id is null then
+    raise exception 'Sign in to change a chapter.' using errcode = 'insufficient_privilege';
+  end if;
+  if alignment is null or alignment not in ('left', 'centre') then
+    return 'unknown_alignment';
+  end if;
+  -- Step 2: only their own live chapter.
+  update public.chapters set poem_alignment = alignment, updated_at = now()
+  where chapters.code = chapter_code
+    and chapters.user_id = caller_id
+    and chapters.deleted_at is null;
+  if not found then
+    return 'not_found';
+  end if;
+  return 'ok';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_chapter_poem_alignment"("chapter_code" "text", "alignment" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_chapter_poem_alignment"("chapter_code" "text", "alignment" "text") IS 'Changes the caller''s own chapter''s poem alignment: left or centre (LAYOUTS-4).';
 
 
 
@@ -78646,6 +78688,11 @@ GRANT ALL ON FUNCTION "public"."set_chapter_layout"("chapter_code" "text", "chap
 
 REVOKE ALL ON FUNCTION "public"."set_chapter_order"("story_slug" "text", "chapter_codes" "text"[], "moved_chapter_code" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_chapter_order"("story_slug" "text", "chapter_codes" "text"[], "moved_chapter_code" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."set_chapter_poem_alignment"("chapter_code" "text", "alignment" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_chapter_poem_alignment"("chapter_code" "text", "alignment" "text") TO "authenticated";
 
 
 
