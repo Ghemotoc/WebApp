@@ -27,6 +27,7 @@ const wordLabels: WordLabels = {
   pictureMissing: (alt) => `Picture: ${alt}`,
   embedLine: (title) => `Music or video: ${title}`,
   embedMissing: 'Gone',
+  characters: 'Characters',
 };
 
 /** One story row of the data file. */

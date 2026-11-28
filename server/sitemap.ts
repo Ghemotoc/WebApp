@@ -5,9 +5,14 @@
  * to learn what they may crawl. Both are built on request, so a new story or help page is listed
  * the moment it goes live, and the site's own address is never written into a file (CLAUDE.md:
  * names and domains are settings): every address is the request's own origin plus a path.
- * - /sitemap.xml lists what sitemap_entries() answers: the home page, Discover, the help centre and
- *   its live help pages, live landing pages and public stories, never anything private, unlisted,
- *   class-only, app-only, hidden by a moderator or hidden from search engines by staff.
+ * - /sitemap.xml is a sitemap index (SITEMAP-1, 28 Nov 2026): it points to /sitemaps/1.xml,
+ *   /sitemaps/2.xml and so on, each holding sitemap_page_size() addresses, so the sitemap keeps
+ *   working however many books the site has (Robert, 28 Nov 2026, 19:44 UTC: "it will be even
+ *   larger if it becomes popular"). The addresses are what sitemap_entries() lists: the home page,
+ *   Discover, the help centre and its live help pages, live landing pages and public stories, never
+ *   anything private, unlisted, class-only, app-only, hidden by a moderator or hidden from search
+ *   engines by staff. The database keeps a copy rebuilt every hour (sitemap_rows), so an answer
+ *   never waits for a walk through the whole site.
  * - /robots.txt points to the sitemap and keeps crawlers out of the staff site, the writing
  *   screens and every member's own screens. AI crawlers get a shorter list (GROWTH-4, Robert,
  *   26 Nov 2026, 19:45 to 19:48 UTC): story pages, a classic's chapters but no writer's (20:01
@@ -17,13 +22,14 @@
  *   never listed next to the real site.
  * Who calls it: functions/sitemap.xml.ts and functions/robots.txt.ts on Cloudflare Pages, and
  * server/pages-functions-plugin.ts locally.
- * What it calls: the Supabase REST endpoint /rest/v1/rpc/sitemap_entries with the public anon key,
- * for both files.
+ * What it calls: the Supabase REST endpoints /rest/v1/rpc/sitemap_files, sitemap_file and
+ * sitemap_classic_slugs with the public anon key. Each answers one JSON value, so the database's
+ * limit of 1,000 rows per answer never cuts the list short.
  * Never logged: the request or the visitor (CLAUDE.md rule 12).
  */
 import { escapeHtml, type DatabaseSettings } from './link-preview.ts';
 
-/** One address in the sitemap, as sitemap_entries() answers it. */
+/** One address in the sitemap, as sitemap_file() answers it. */
 export interface SitemapEntry {
   path: string;
   /** The day it last changed ("2026-11-11"), or null when that isn't known. */
@@ -126,25 +132,58 @@ export const aiCrawlerRules = [
   'Allow: /spaces/',
 ] as const;
 
+/** One file in the sitemap index, as sitemap_files() answers it. */
+export interface SitemapFile {
+  /** The file's number, from 1: /sitemaps/<page>.xml. */
+  page: number;
+  /** The newest change of any address in the file ("2026-11-28"), or null when unknown. */
+  changed_on: string | null;
+}
+
 /**
- * Asks the database for the sitemap's addresses.
+ * Calls one of the sitemap's database functions and reads its one JSON answer.
  *
  * @param settings - the Supabase address and public anon key
- * @returns the addresses
+ * @param functionName - sitemap_files, sitemap_file or sitemap_classic_slugs
+ * @param body - the function's inputs
+ * @returns the parsed answer
  * Errors: throws when the database answers with an error or can't be reached.
  */
-export async function fetchSitemapEntries(settings: DatabaseSettings): Promise<SitemapEntry[]> {
-  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/sitemap_entries`, {
+async function callSitemapFunction(
+  settings: DatabaseSettings,
+  functionName: string,
+  body: Record<string, unknown>,
+): Promise<unknown> {
+  const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/${functionName}`, {
     method: 'POST',
     headers: {
       apikey: settings.anonKey,
       Authorization: `Bearer ${settings.anonKey}`,
       'Content-Type': 'application/json',
     },
-    body: '{}',
+    body: JSON.stringify(body),
   });
-  if (!response.ok) throw new Error(`sitemap_entries answered ${response.status}`);
-  return (await response.json()) as SitemapEntry[];
+  if (!response.ok) throw new Error(`${functionName} answered ${response.status}`);
+  return response.json();
+}
+
+/**
+ * How the handler reads the sitemap from the Supabase database (Cloudflare and local alike).
+ *
+ * @param settings - the Supabase address and public anon key
+ * @returns the three reads handleSitemapFiles() needs
+ */
+export function databaseSitemapHost(settings: DatabaseSettings): SitemapHost {
+  return {
+    findFiles: async () =>
+      (await callSitemapFunction(settings, 'sitemap_files', {})) as SitemapFile[],
+    findFile: async (page) =>
+      (await callSitemapFunction(settings, 'sitemap_file', {
+        page_number: page,
+      })) as SitemapEntry[],
+    findClassicSlugs: async () =>
+      (await callSitemapFunction(settings, 'sitemap_classic_slugs', {})) as string[],
+  };
 }
 
 /**
@@ -172,6 +211,39 @@ export function sitemapXml(entries: readonly SitemapEntry[], origin: string): st
 }
 
 /**
+ * Writes the sitemap index: the list of sitemap files (the sitemaps.org format for large sites).
+ *
+ * @param files - the files, from sitemap_files()
+ * @param origin - the site's origin, for example "https://example.com"
+ * @returns the XML text
+ */
+export function sitemapIndexXml(files: readonly SitemapFile[], origin: string): string {
+  const lines = files.map((file) => {
+    const lastModified =
+      file.changed_on === null ? '' : `<lastmod>${escapeHtml(file.changed_on)}</lastmod>`;
+    return `  <sitemap><loc>${escapeHtml(`${origin}/sitemaps/${file.page}.xml`)}</loc>${lastModified}</sitemap>`;
+  });
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...lines,
+    '</sitemapindex>',
+    '',
+  ].join('\n');
+}
+
+/**
+ * The file number in a sitemap file's address: 3 for "/sitemaps/3.xml".
+ *
+ * @param pathname - the request's path
+ * @returns the number, or null when the path isn't a sitemap file's
+ */
+export function sitemapPageFrom(pathname: string): number | null {
+  const match = /^\/sitemaps\/([1-9][0-9]{0,5})\.xml$/.exec(pathname);
+  return match?.[1] === undefined ? null : Number(match[1]);
+}
+
+/**
  * Whether an address is a Cloudflare preview of the site (one pull request's copy), which must
  * never be listed: "<preview>.<project>.pages.dev" has four parts, the real "<project>.pages.dev"
  * three.
@@ -184,28 +256,11 @@ export function isPreviewHost(hostname: string): boolean {
 }
 
 /**
- * The classics whose chapters the sitemap lists, by their slug. Since GROWTH-4 sitemap_entries()
- * lists chapters of public-domain classics only, so every chapter address in it ("/s/<story>/<code>")
- * names a classic.
- *
- * @param entries - what sitemap_entries() answered
- * @returns each classic's slug once, in the order first seen
- */
-export function classicSlugsFrom(entries: SitemapEntry[]): string[] {
-  const slugs = new Set<string>();
-  for (const entry of entries) {
-    const match = /^\/s\/([^/]+)\/[^/]+$/.exec(entry.path);
-    if (match?.[1] !== undefined) slugs.add(match[1]);
-  }
-  return [...slugs];
-}
-
-/**
  * Writes the robots file.
  *
  * @param origin - the site's origin
  * @param hostname - the request's host name, to spot a preview copy
- * @param classicSlugs - the classics whose chapters AI crawlers may read (classicSlugsFrom());
+ * @param classicSlugs - the classics whose chapters AI crawlers may read (sitemap_classic_slugs());
  *   none when the database can't be reached, so only a classic's own page stays open to them
  * @returns the text of robots.txt
  */
@@ -244,59 +299,106 @@ export function robotsTxt(origin: string, hostname: string, classicSlugs: string
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
 export interface SitemapHost {
-  findEntries: () => Promise<SitemapEntry[]>;
+  /** The sitemap index's files (sitemap_files()). */
+  findFiles: () => Promise<SitemapFile[]>;
+  /** The addresses in one file (sitemap_file()); empty past the end. */
+  findFile: (page: number) => Promise<SitemapEntry[]>;
+  /** The classics whose chapters AI crawlers may read (sitemap_classic_slugs()). */
+  findClassicSlugs: () => Promise<string[]>;
+}
+
+/** The headers of an XML answer that caches may keep for an hour (a new page waits that long). */
+const xmlHeaders = {
+  'Content-Type': 'application/xml; charset=utf-8',
+  'Cache-Control': 'public, max-age=3600',
+};
+
+/** The answer when the database can't be reached: crawlers come back later. */
+function comeBackLater(): Response {
+  console.warn('Sitemap: the database could not be reached; crawlers were asked to come back.');
+  return new Response('', { status: 503, headers: { 'Retry-After': '3600' } });
 }
 
 /**
- * Answers GET /sitemap.xml or GET /robots.txt.
+ * Answers GET /robots.txt.
+ *
+ * @param url - the request's address
+ * @param host - how to read the classics' slugs
+ * @returns the robots file; without the classics' chapters when the database can't be reached
+ */
+async function answerRobots(url: URL, host: SitemapHost): Promise<Response> {
+  let classicSlugs: string[] = [];
+  if (!isPreviewHost(url.hostname)) {
+    try {
+      classicSlugs = await host.findClassicSlugs();
+    } catch {
+      console.warn('Robots: the database could not be reached; no classic chapters were opened.');
+    }
+  }
+  return new Response(robotsTxt(url.origin, url.hostname, classicSlugs), {
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600',
+    },
+  });
+}
+
+/**
+ * Answers GET /sitemap.xml, the index of sitemap files.
+ *
+ * @param url - the request's address
+ * @param host - how to read the files
+ * @returns the index; an empty one on a preview copy; 503 when the database can't be reached
+ */
+async function answerIndex(url: URL, host: SitemapHost): Promise<Response> {
+  if (isPreviewHost(url.hostname)) {
+    return new Response(sitemapIndexXml([], url.origin), { headers: xmlHeaders });
+  }
+  try {
+    return new Response(sitemapIndexXml(await host.findFiles(), url.origin), {
+      headers: xmlHeaders,
+    });
+  } catch {
+    return comeBackLater();
+  }
+}
+
+/**
+ * Answers GET /sitemaps/<page>.xml, one file of addresses.
+ *
+ * @param url - the request's address
+ * @param page - the file's number
+ * @param host - how to read the file
+ * @returns the file; 404 past the end or on a preview copy; 503 when the database can't be reached
+ */
+async function answerFile(url: URL, page: number, host: SitemapHost): Promise<Response> {
+  if (isPreviewHost(url.hostname)) return new Response('', { status: 404 });
+  let entries: SitemapEntry[];
+  try {
+    entries = await host.findFile(page);
+  } catch {
+    return comeBackLater();
+  }
+  if (entries.length === 0) return new Response('', { status: 404 });
+  return new Response(sitemapXml(entries, url.origin), { headers: xmlHeaders });
+}
+
+/**
+ * Answers GET /sitemap.xml, GET /sitemaps/<page>.xml or GET /robots.txt.
  *
  * @param request - the incoming GET request
- * @param host - how to read the sitemap's addresses
- * @returns the file; for the sitemap, 503 when the database can't be reached, so crawlers come
- *   back later instead of reading an empty list; null for any other address
+ * @param host - how to read the sitemap from the database
+ * @returns the file; 503 when the database can't be reached, so crawlers come back later instead
+ *   of reading an empty list; null for any other address
  */
 export async function handleSitemapFiles(
   request: Request,
   host: SitemapHost,
 ): Promise<Response | null> {
   const url = new URL(request.url);
-  // Step 1: the robots file. It reads the sitemap's addresses for the classics AI crawlers may
-  // read in full; if the database can't be reached it still answers, with no classic's chapters.
-  if (url.pathname === '/robots.txt') {
-    let classicSlugs: string[] = [];
-    if (!isPreviewHost(url.hostname)) {
-      try {
-        classicSlugs = classicSlugsFrom(await host.findEntries());
-      } catch {
-        console.warn('Robots: the database could not be reached; no classic chapters were opened.');
-      }
-    }
-    return new Response(robotsTxt(url.origin, url.hostname, classicSlugs), {
-      headers: {
-        'Content-Type': 'text/plain; charset=utf-8',
-        'Cache-Control': 'public, max-age=3600',
-      },
-    });
-  }
-  if (url.pathname !== '/sitemap.xml') return null;
-  // Step 2: the sitemap; a preview copy lists nothing.
-  if (isPreviewHost(url.hostname)) {
-    return new Response(sitemapXml([], url.origin), {
-      headers: { 'Content-Type': 'application/xml; charset=utf-8' },
-    });
-  }
-  let entries: SitemapEntry[];
-  try {
-    entries = await host.findEntries();
-  } catch {
-    console.warn('Sitemap: the database could not be reached; crawlers were asked to come back.');
-    return new Response('', { status: 503, headers: { 'Retry-After': '3600' } });
-  }
-  // Step 3: the file, kept for an hour by caches: a new page waits at most that long.
-  return new Response(sitemapXml(entries, url.origin), {
-    headers: {
-      'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'public, max-age=3600',
-    },
-  });
+  if (url.pathname === '/robots.txt') return answerRobots(url, host);
+  if (url.pathname === '/sitemap.xml') return answerIndex(url, host);
+  const page = sitemapPageFrom(url.pathname);
+  if (page !== null) return answerFile(url, page, host);
+  return null;
 }

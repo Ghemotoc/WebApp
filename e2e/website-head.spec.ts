@@ -37,8 +37,14 @@ test('a help page carries its own title and first lines, and an unknown one is n
 test('the sitemap lists public pages on the site’s own address, and the robots file points to it', async ({
   request,
 }) => {
-  // S1-E11-38: built from the database on request.
-  const sitemap = await request.get('/sitemap.xml');
+  // S1-E11-38; SITEMAP-1: /sitemap.xml is an index that points to the files of addresses.
+  const index = await request.get('/sitemap.xml');
+  expect(index.headers()['content-type']).toContain('application/xml');
+  const indexXml = await index.text();
+  expect(indexXml).toContain('<sitemapindex');
+  expect(indexXml).toMatch(/<loc>http:\/\/[^<]+\/sitemaps\/1\.xml<\/loc>/);
+  // The first file holds the addresses, each on the site's own address.
+  const sitemap = await request.get('/sitemaps/1.xml');
   expect(sitemap.headers()['content-type']).toContain('application/xml');
   const xml = await sitemap.text();
   expect(xml).toMatch(/<loc>http:\/\/[^<]+\/help\/getting-started<\/loc>/);

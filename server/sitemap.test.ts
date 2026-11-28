@@ -1,5 +1,6 @@
 /**
- * Tests for the sitemap and the robots file (story S1-E11-38; bundle SEO-1c).
+ * Tests for the sitemap and the robots file (story S1-E11-38; bundle SEO-1c; the index of sitemap
+ * files, SITEMAP-1).
  */
 import { describe, expect, it } from 'vitest';
 
@@ -7,11 +8,14 @@ import {
   handleSitemapFiles,
   isPreviewHost,
   robotsTxt,
+  sitemapIndexXml,
+  sitemapPageFrom,
   sitemapXml,
   type SitemapEntry,
+  type SitemapHost,
 } from './sitemap';
 
-/** A few addresses as sitemap_entries() answers them. */
+/** A few addresses as sitemap_file() answers them. */
 const entries: SitemapEntry[] = [
   { path: '/', changed_on: '2026-11-11' },
   { path: '/help', changed_on: null },
@@ -86,45 +90,102 @@ describe('robotsTxt', () => {
   });
 });
 
+/** A database stand-in with two sitemap files; each read can be made to fail. */
+function hostWith(overrides: Partial<SitemapHost> = {}): SitemapHost {
+  return {
+    findFiles: async () => [
+      { page: 1, changed_on: '2026-11-28' },
+      { page: 2, changed_on: null },
+    ],
+    findFile: async (page) => (page === 1 ? entries : []),
+    findClassicSlugs: async () => ['amintiri-din-copilarie'],
+    ...overrides,
+  };
+}
+
+/** A read that fails, as when the database can't be reached. */
+async function offline(): Promise<never> {
+  throw new Error('offline');
+}
+
+describe('sitemapIndexXml', () => {
+  it('points to each sitemap file on the request’s own origin (SITEMAP-1)', () => {
+    const xml = sitemapIndexXml(
+      [
+        { page: 1, changed_on: '2026-11-28' },
+        { page: 2, changed_on: null },
+      ],
+      'https://example.test',
+    );
+    expect(xml).toContain('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+    expect(xml).toContain(
+      '<sitemap><loc>https://example.test/sitemaps/1.xml</loc><lastmod>2026-11-28</lastmod></sitemap>',
+    );
+    expect(xml).toContain('<sitemap><loc>https://example.test/sitemaps/2.xml</loc></sitemap>');
+  });
+});
+
+describe('sitemapPageFrom', () => {
+  it('reads the file number from a sitemap file’s address and nothing else', () => {
+    expect(sitemapPageFrom('/sitemaps/3.xml')).toBe(3);
+    expect(sitemapPageFrom('/sitemaps/0.xml')).toBeNull();
+    expect(sitemapPageFrom('/sitemaps/abc.xml')).toBeNull();
+    expect(sitemapPageFrom('/sitemap.xml')).toBeNull();
+  });
+});
+
 describe('handleSitemapFiles', () => {
-  it('answers /sitemap.xml as XML from the database', async () => {
-    const response = await handleSitemapFiles(new Request('https://example.test/sitemap.xml'), {
-      findEntries: async () => entries,
-    });
+  it('answers /sitemap.xml with the index of sitemap files', async () => {
+    const response = await handleSitemapFiles(
+      new Request('https://example.test/sitemap.xml'),
+      hostWith(),
+    );
     expect(response?.headers.get('Content-Type')).toBe('application/xml; charset=utf-8');
-    expect(await response?.text()).toContain('<loc>https://example.test/s/statia-meteo</loc>');
+    expect(await response?.text()).toContain('<loc>https://example.test/sitemaps/2.xml</loc>');
+  });
+
+  it('answers a sitemap file with its addresses, and 404 past the end', async () => {
+    const first = await handleSitemapFiles(
+      new Request('https://example.test/sitemaps/1.xml'),
+      hostWith(),
+    );
+    expect(await first?.text()).toContain('<loc>https://example.test/s/statia-meteo</loc>');
+    const past = await handleSitemapFiles(
+      new Request('https://example.test/sitemaps/9.xml'),
+      hostWith(),
+    );
+    expect(past?.status).toBe(404);
   });
 
   it('asks crawlers to come back later when the database can’t be reached', async () => {
-    const response = await handleSitemapFiles(new Request('https://example.test/sitemap.xml'), {
-      findEntries: async () => {
-        throw new Error('offline');
-      },
-    });
-    expect(response?.status).toBe(503);
-    expect(response?.headers.get('Retry-After')).toBe('3600');
+    const index = await handleSitemapFiles(
+      new Request('https://example.test/sitemap.xml'),
+      hostWith({ findFiles: offline }),
+    );
+    expect(index?.status).toBe(503);
+    expect(index?.headers.get('Retry-After')).toBe('3600');
+    const file = await handleSitemapFiles(
+      new Request('https://example.test/sitemaps/1.xml'),
+      hostWith({ findFile: offline }),
+    );
+    expect(file?.status).toBe(503);
   });
 
-  it("opens each classic's chapters to AI crawlers, found from the sitemap (GROWTH-4)", async () => {
-    const response = await handleSitemapFiles(new Request('https://example.test/robots.txt'), {
-      findEntries: async () => [
-        { path: '/s/amintiri-din-copilarie', changed_on: null },
-        { path: '/s/amintiri-din-copilarie/ab12cd34', changed_on: null },
-        { path: '/s/amintiri-din-copilarie/ef56gh78', changed_on: null },
-        { path: '/s/statia-meteo', changed_on: null },
-      ],
-    });
+  it("opens each classic's chapters to AI crawlers, as the database names them (GROWTH-4)", async () => {
+    const response = await handleSitemapFiles(
+      new Request('https://example.test/robots.txt'),
+      hostWith(),
+    );
     const group = groupFor((await response?.text()) ?? '', 'GPTBot');
     expect(group.filter((line) => line === 'Allow: /s/amintiri-din-copilarie/')).toHaveLength(1);
     expect(group).not.toContain('Allow: /s/statia-meteo/');
   });
 
   it("still answers /robots.txt when the database can't be reached", async () => {
-    const response = await handleSitemapFiles(new Request('https://example.test/robots.txt'), {
-      findEntries: async () => {
-        throw new Error('not needed');
-      },
-    });
+    const response = await handleSitemapFiles(
+      new Request('https://example.test/robots.txt'),
+      hostWith({ findClassicSlugs: offline }),
+    );
     expect(response?.headers.get('Content-Type')).toBe('text/plain; charset=utf-8');
     expect(await response?.text()).toContain('Sitemap: https://example.test/sitemap.xml');
   });
@@ -132,12 +193,18 @@ describe('handleSitemapFiles', () => {
   it('lists nothing on a preview copy and leaves other addresses alone', async () => {
     const preview = await handleSitemapFiles(
       new Request('https://abc.project.pages.dev/sitemap.xml'),
-      { findEntries: async () => entries },
+      hostWith(),
     );
-    expect(await preview?.text()).not.toContain('<url>');
-    const other = await handleSitemapFiles(new Request('https://example.test/discover'), {
-      findEntries: async () => entries,
-    });
+    expect(await preview?.text()).not.toContain('<sitemap>');
+    const previewFile = await handleSitemapFiles(
+      new Request('https://abc.project.pages.dev/sitemaps/1.xml'),
+      hostWith(),
+    );
+    expect(previewFile?.status).toBe(404);
+    const other = await handleSitemapFiles(
+      new Request('https://example.test/discover'),
+      hostWith(),
+    );
     expect(other).toBeNull();
   });
 });
