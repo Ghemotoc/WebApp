@@ -31,6 +31,7 @@ const wordLabels: WordLabels = {
   pictureMissing: (alt) => `Imagine: ${alt}`,
   embedLine: (title) => `Muzică sau video: ${title}`,
   embedMissing: 'Dispărut',
+  characters: 'Personaje',
 };
 
 /** The person's data file the fake database answers: one story, one draft chapter, a library. */

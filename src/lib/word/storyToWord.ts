@@ -8,7 +8,8 @@
  * new page, with its title, status and dates and its text. The format rules: the story's language
  * is set on the whole document so Romanian letters (ă, â, î, ș, ț) are read and spell-checked as
  * Romanian; the title is Word's Title and each chapter a Heading 1, so headings are real
- * headings; pictures keep their alt text; music and video are links.
+ * headings; pictures keep their alt text; music and video are links. A play or a poem keeps its
+ * layout (LAYOUTS-5, layoutsToWord.ts), and a play's cast is listed before its first play chapter.
  * Who calls it: src/features/data-export/ (Download my data). What it calls: chapterTextToWord()
  * and the docx library, which builds the file in the browser (ADR 0012).
  */
@@ -31,6 +32,7 @@ import {
   type WordFootnotes,
   wordFootnoteCollector,
 } from './chapterTextToWord';
+import { castToWord } from './layoutsToWord';
 import type {
   WordAssets,
   WordChapter,
@@ -91,14 +93,17 @@ function chapterHeadingText(chapter: WordChapter, labels: WordLabels): string {
 }
 
 /**
- * One chapter: its heading on a new page, its status and dates, then its text.
+ * One chapter: its heading on a new page, its status and dates, then its text (and, before the
+ * story's first play chapter, the cast).
  *
+ * @param cast - the cast's paragraphs for this chapter, or nothing
  * @returns the chapter's paragraphs
  */
 function chapterParagraphs(
   chapter: WordChapter,
   options: StoryToWordOptions,
   conversion: ChapterConversion,
+  cast: Paragraph[],
 ): Paragraph[] {
   const { labels, formatDate } = options;
   const firstPublished =
@@ -119,7 +124,8 @@ function chapterParagraphs(
       children: [new TextRun(chapterHeadingText(chapter, labels))],
     }),
     new Paragraph({ children: [new TextRun({ text: details.join(' · '), italics: true })] }),
-    ...chapterTextToWord(chapter.markdown, conversion),
+    ...cast,
+    ...chapterTextToWord(chapter.markdown, conversion, chapter.layout),
   ];
 }
 
@@ -175,10 +181,14 @@ export async function storyToWord(
     nextListInstance: () => (listCount += 1),
     addFootnote: notes.addFootnote,
   };
-  // Step 2: the opening, then every chapter in order.
+  // Step 2: the opening, then every chapter in order; the cast goes before the first play one.
+  const firstPlay = story.chapters.findIndex((chapter) => chapter.layout?.layout === 'play');
+  const cast = castToWord(story.playCast ?? [], options.labels.characters);
   const children = [
     ...storyOpening(story, options),
-    ...story.chapters.flatMap((chapter) => chapterParagraphs(chapter, options, conversion)),
+    ...story.chapters.flatMap((chapter, index) =>
+      chapterParagraphs(chapter, options, conversion, index === firstPlay ? cast : []),
+    ),
   ];
   // Step 3: the document, in the story's language.
   return wordDocumentBytes({
