@@ -128,12 +128,33 @@ describe('ChapterText', () => {
     );
     // The blank line in a stanza ends it ("  \n  \n" is a paragraph break in Markdown), so
     // the first stanza is two lines; a plain new line still starts a line in the next one.
-    expect(lines).toEqual(['Plouă pe acoperiș,', `${nbsp}${nbsp}încet.`]);
+    // LAYOUTS-4: the spaces become the line's indent step, so a wrapped line hangs under it.
+    expect(lines).toEqual(['Plouă pe acoperiș,', 'încet.']);
+    expect(stanzas[0]?.querySelectorAll('.tmc-poem-line')[1]).toHaveClass('tmc-poem-indent-1');
     const secondLines = [...(stanzas[1]?.querySelectorAll('.tmc-poem-line') ?? [])].map(
       (line) => line.textContent,
     );
     expect(secondLines).toEqual(['Apoi', 'tace.']);
     expect(container.querySelector('.tmc-poem')).not.toBeNull();
+  });
+
+  it('centres a centred poem and leaves its indents out (LAYOUTS-4)', () => {
+    const nbsp = '\u00a0';
+    const { container } = render(
+      <I18nextProvider i18n={createI18n('en')}>
+        <ChapterText
+          language="en"
+          isPoem
+          isCentredPoem
+          markdown={`### Rain\n\nThe rain  \n${nbsp.repeat(8)}came down`}
+        />
+      </I18nextProvider>,
+    );
+    expect(container.querySelector('.tmc-poem.tmc-poem--centre')).not.toBeNull();
+    const lines = [...container.querySelectorAll('.tmc-poem-line')];
+    expect(lines.map((line) => line.textContent)).toEqual(['The rain', 'came down']);
+    expect(container.querySelector('[class*="tmc-poem-indent"]')).toBeNull();
+    expect(screen.getByRole('heading', { level: 3, name: 'Rain' })).toBeInTheDocument();
   });
 
   it('draws a play with each name in its column and each stage direction in italics', () => {

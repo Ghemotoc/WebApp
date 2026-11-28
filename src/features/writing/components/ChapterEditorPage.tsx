@@ -54,6 +54,7 @@ import { useDeviceDraft } from '../hooks/useDeviceDraft';
 import { useFootnoteEditing } from '../hooks/useFootnoteEditing';
 import { useMyStories } from '../hooks/useMyStories';
 import { usePlayCast } from '../hooks/usePlayCast';
+import { usePoemAlignment } from '../hooks/usePoemAlignment';
 import { usePlayCaret } from '../hooks/usePlayCaret';
 import { useRememberedCaret } from '../hooks/useRememberedCaret';
 import type { DeviceDraft } from '../lib/draftStore';
@@ -69,6 +70,7 @@ import { EditorToolbarDock } from './EditorToolbarDock';
 import { LinkDialog } from './LinkDialog';
 import { NewChapterButton } from './NewChapterButton';
 import { PlayCastPanel } from './PlayCastPanel';
+import { PoemPanel } from './PoemPanel';
 import { PlayNameBar } from './PlayNameBar';
 import { PublishPanel } from './PublishPanel';
 import { publishChapterLine } from '../lib/publishChapterLine';
@@ -169,6 +171,8 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
   // A play's cast and caret (LAYOUTS-2, board D14): the Characters panel, the suggested names.
   const playCast = usePlayCast(chapter.story.slug, editing.editor);
   const playCaret = usePlayCaret(editing.editor, layout.layout === 'play');
+  // A poem's alignment (LAYOUTS-4, board D15): Left or Centre.
+  const poemAlignment = usePoemAlignment(chapter);
   /** A title change: keep it and mark the draft as changed. */
   function changeTitle(value: string) {
     setTitle(value);
@@ -193,6 +197,7 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
     footnotes,
     playCast,
     playCaret,
+    poemAlignment,
   };
 }
 
@@ -249,15 +254,15 @@ function EditorDialogs(props: {
 }
 
 /** The editor's open panels: preview, publish, the plan (beside or as a sheet) and focus mode. */
-function usePanels(isPlay: boolean) {
+function usePanels(hasLayoutPanel: boolean) {
   // Manage chapters' More menu opens the preview or the publish panel straight away (board D03).
   const [searchParams] = useSearchParams();
   const [isPreviewOpen, setPreviewOpen] = useState(searchParams.has('preview'));
   const [isPublishOpen, setPublishOpen] = useState(searchParams.has('publish'));
   // "?publish=later" (the Schedule item) opens the dialog on Later.
   const startsLater = searchParams.get('publish') === 'later';
-  // A play opens with its Characters panel and the plan folded to its button (board D14).
-  const [isPlanOpen, setPlanOpen] = useState(!isPlay);
+  // A play or a poem opens with its own panel and the plan folded to its button (boards D14, D15).
+  const [isPlanOpen, setPlanOpen] = useState(!hasLayoutPanel);
   const [isPlanSheetOpen, setPlanSheetOpen] = useState(false);
   const [isFocusMode, setFocusMode] = useState(false);
   return {
@@ -276,6 +281,21 @@ function usePanels(isPlay: boolean) {
 }
 
 /**
+ * The layout's own box: a play's Characters (board D14), a poem's "This poem" (board D15), or
+ * nothing for prose.
+ */
+function LayoutPanel({ loaded }: { loaded: ReturnType<typeof useLoadedEditor> }) {
+  const editor = loaded.editing.editor;
+  if (loaded.layout.layout === 'play') {
+    return <PlayCastPanel editor={editor} cast={loaded.playCast} caret={loaded.playCaret} />;
+  }
+  if (loaded.layout.layout !== 'poem') return null;
+  return (
+    <PoemPanel editor={editor} alignment={loaded.poemAlignment} wordCount={loaded.wordCount} />
+  );
+}
+
+/**
  * The right column from 1024 px: in a play the Characters panel first (board D14), then the
  * chapter's plan (or its button) over Story details.
  */
@@ -291,13 +311,7 @@ function PlanColumn(props: {
   const isWide = useIsWideEditor();
   return (
     <div className="hidden min-w-0 flex-col gap-4 lg:flex">
-      {isWide && loaded.layout.layout === 'play' && (
-        <PlayCastPanel
-          editor={loaded.editing.editor}
-          cast={loaded.playCast}
-          caret={loaded.playCaret}
-        />
-      )}
+      {isWide && <LayoutPanel loaded={loaded} />}
       {isWide && panels.isPlanOpen ? (
         <ChapterPlanPanel
           slug={chapter.story.slug}
@@ -371,6 +385,9 @@ function AboveThePaper(props: {
         </ButtonRow>
       )}
       {layout.hasFailed && <Notice tone="error">{t('layout.failed')}</Notice>}
+      {props.loaded.poemAlignment.hasFailed && (
+        <Notice tone="error">{t('poem.alignmentFailed')}</Notice>
+      )}
     </>
   );
 }
@@ -396,6 +413,7 @@ function PaperColumn(props: {
           onOpenPlan={props.onOpenPlan}
           isPlay={loaded.layout.layout === 'play'}
           playKind={loaded.playCaret.kind}
+          poemAlignment={loaded.layout.layout === 'poem' ? loaded.poemAlignment : null}
           nameBar={
             loaded.layout.layout === 'play' && (
               <PlayNameBar editor={editing.editor} caret={loaded.playCaret} />
@@ -412,6 +430,7 @@ function PaperColumn(props: {
         onTitleBlur={() => void autosave.saveNow()}
         editor={editing.editor}
         layout={loaded.layout}
+        poemAlignment={loaded.poemAlignment.alignment}
         wordCount={loaded.wordCount}
         saveState={autosave.state}
         footnotes={loaded.footnotes}
@@ -448,13 +467,7 @@ function PlanSheet(props: {
       title={t('plan.open')}
     >
       {/* A play's characters come first, as beside the paper (LAYOUTS-2, board D14). */}
-      {panels.isPlanSheetOpen && !isWide && loaded.layout.layout === 'play' && (
-        <PlayCastPanel
-          editor={loaded.editing.editor}
-          cast={loaded.playCast}
-          caret={loaded.playCaret}
-        />
-      )}
+      {panels.isPlanSheetOpen && !isWide && <LayoutPanel loaded={loaded} />}
       {/* Only while open, and only under 1024 px: the side panel uses the same field ids. */}
       {panels.isPlanSheetOpen && !isWide && (
         <ChapterPlanPanel
@@ -487,6 +500,7 @@ function EditorSheets(props: {
         title={loaded.title}
         markdown={panels.isPreviewOpen ? loaded.editing.readBody() : ''}
         isPoem={loaded.layout.layout === 'poem'}
+        isCentredPoem={loaded.poemAlignment.alignment === 'centre'}
         isPlay={loaded.layout.layout === 'play'}
         language={props.language}
         onClose={() => panels.setPreviewOpen(false)}
@@ -548,7 +562,7 @@ function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorSta
   const loaded = useLoadedEditor(chapter, start);
   const conflict = useConflictChoices(loaded);
   const publishing = useChapterPublishing(chapter, loaded.autosave);
-  const panels = usePanels(chapter.layout === 'play');
+  const panels = usePanels(chapter.layout !== 'prose');
   const story = writing.stories.find((candidate) => candidate.slug === chapter.story.slug) ?? null;
   return (
     <>

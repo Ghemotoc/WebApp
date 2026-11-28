@@ -1851,6 +1851,7 @@ export type Database = {
           is_poem: boolean;
           last_published_at: string | null;
           layout: string;
+          poem_alignment: string;
           position: number;
           published_body: string | null;
           published_title: string | null;
@@ -1884,6 +1885,7 @@ export type Database = {
           is_poem?: boolean;
           last_published_at?: string | null;
           layout?: string;
+          poem_alignment?: string;
           position: number;
           published_body?: string | null;
           published_title?: string | null;
@@ -1913,6 +1915,7 @@ export type Database = {
           is_poem?: boolean;
           last_published_at?: string | null;
           layout?: string;
+          poem_alignment?: string;
           position?: number;
           published_body?: string | null;
           published_title?: string | null;
@@ -16328,6 +16331,7 @@ export type Database = {
           is_poem: boolean;
           last_published_at: string | null;
           layout: string;
+          poem_alignment: string;
           position: number;
           published_body: string | null;
           published_title: string | null;
@@ -17180,6 +17184,7 @@ export type Database = {
           is_poem: boolean;
           last_published_at: string | null;
           layout: string;
+          poem_alignment: string;
           position: number;
           published_body: string | null;
           published_title: string | null;
@@ -17218,6 +17223,7 @@ export type Database = {
           is_poem: boolean;
           last_published_at: string | null;
           layout: string;
+          poem_alignment: string;
           position: number;
           published_body: string | null;
           published_title: string | null;
@@ -18027,6 +18033,10 @@ export type Database = {
       set_chapter_order: {
         Args: { chapter_codes: string[]; moved_chapter_code?: string; story_slug: string };
         Returns: Json;
+      };
+      set_chapter_poem_alignment: {
+        Args: { alignment: string; chapter_code: string };
+        Returns: string;
       };
       set_chapter_poem_mode: { Args: { chapter_code: string; poem: boolean }; Returns: string };
       set_character_map_position: {

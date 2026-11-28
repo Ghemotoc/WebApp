@@ -322,7 +322,8 @@
     "backToStory": "Înapoi la poveste"
   },
   "poem": {
-    "stanza": "Strofa {{number}}"
+    "stanza": "Strofa {{number}}",
+    "layout": "Poezie"
   },
   "play": {
     "characters": "Personaje",

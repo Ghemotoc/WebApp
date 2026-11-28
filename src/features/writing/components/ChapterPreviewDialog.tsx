@@ -28,6 +28,8 @@ export interface ChapterPreviewDialogProps {
   markdown: string;
   /** True for a poem, drawn line by line as the reader will see it (MUST-2). */
   isPoem: boolean;
+  /** True for a centred poem (LAYOUTS-4). */
+  isCentredPoem?: boolean;
   /** True for a play, drawn with the names column as the reader will see it (LAYOUTS-3). */
   isPlay?: boolean;
   language: string;
@@ -44,6 +46,7 @@ export function ChapterPreviewDialog({
   title,
   markdown,
   isPoem,
+  isCentredPoem = false,
   isPlay = false,
   language,
   onClose,
@@ -84,6 +87,7 @@ export function ChapterPreviewDialog({
         <ChapterText
           markdown={markdown}
           isPoem={isPoem}
+          isCentredPoem={isCentredPoem}
           isPlay={isPlay}
           language={language}
           className="mx-auto w-full max-w-[680px]"

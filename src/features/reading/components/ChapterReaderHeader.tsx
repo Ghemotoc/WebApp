@@ -10,7 +10,8 @@
  * A translated classic in a story with several languages adds "Translated from <language> by
  * <name>" after the author (TRANSLATE-1b; board TrReader).
  * A play (LAYOUTS-3; board B16-ReaderPlay) adds " · Play" to the eyebrow and the Characters box
- * (PlayCastBox) under the meta line, 24 px below it, when the story has a cast.
+ * (PlayCastBox) under the meta line, 24 px below it, when the story has a cast. A poem (LAYOUTS-4;
+ * board B17-ReaderPoem) adds " · Poem".
  * Who uses it: ChapterReaderPage.
  */
 import type { TFunction } from 'i18next';
@@ -51,6 +52,20 @@ function metaParts(chapter: ReaderChapter, language: string, t: TFunction<'readi
 }
 
 /**
+ * The eyebrow: the chapter's place, and the layout after it for a play or a poem.
+ *
+ * @param place - "Chapter 16 of 16"
+ * @param layout - the chapter's layout
+ * @param t - the reading translations
+ * @returns the eyebrow's words
+ */
+function eyebrowText(place: string, layout: ReaderChapter['layout'], t: TFunction<'reading'>) {
+  if (layout === 'play') return `${place} · ${t('play.layout')}`;
+  if (layout === 'poem') return `${place} · ${t('poem.layout')}`;
+  return place;
+}
+
+/**
  * Renders the header.
  *
  * @returns the header with the H1
@@ -59,9 +74,9 @@ export function ChapterReaderHeader({ chapter }: { chapter: ReaderChapter }) {
   const { t, i18n } = useTranslation('reading');
   const parts = metaParts(chapter, i18n.language, t);
   const isPlay = chapter.layout === 'play';
-  // "Chapter 16 of 16", and for a play " · Play" (board B16).
+  // "Chapter 16 of 16", and for a play " · Play" (board B16), for a poem " · Poem" (board B17).
   const place = chapterPlaceText(t, chapter.number, chapter.lastChapterNumber);
-  const eyebrow = isPlay ? `${place} · ${t('play.layout')}` : place;
+  const eyebrow = eyebrowText(place, chapter.layout, t);
   return (
     <header className="flex flex-col gap-2 pb-8">
       <Eyebrow>{eyebrow}</Eyebrow>

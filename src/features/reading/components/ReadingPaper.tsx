@@ -167,6 +167,7 @@ export function ChapterTextBlock(props: ChapterTextBlockProps) {
           markdown={body}
           language={chapter.story.languageCode}
           isPoem={chapter.isPoem}
+          isCentredPoem={chapter.isCentredPoem}
           isPlay={chapter.layout === 'play'}
           className="tmc-chapter-text--reader"
           pictures={chapter.pictures}

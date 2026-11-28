@@ -114,7 +114,9 @@ test.describe('poem mode (MUST-2)', () => {
     const stanzas = page.getByRole('group', { name: /^Stanza \d$/ });
     await expect(stanzas).toHaveCount(3);
     const firstLines = stanzas.first().locator('.tmc-poem-line');
-    await expect(firstLines).toHaveText(['Plouă pe acoperiș,', `${NBSP.repeat(4)}încet,`]);
+    // The four spaces became the line's first indent step (LAYOUTS-4), drawn by its class.
+    await expect(firstLines).toHaveText(['Plouă pe acoperiș,', 'încet,']);
+    await expect(firstLines.nth(1)).toHaveClass(/tmc-poem-indent-1/);
 
     // The long line wraps under a hanging indent and nothing scrolls sideways.
     const long = page.getByRole('group', { name: 'Stanza 3' }).locator('.tmc-poem-line');

@@ -27,10 +27,20 @@
       "quote": "Ctrl+Shift+9",
       "list": "Ctrl+Shift+8",
       "link": "Ctrl+K",
-      "footnote": "Ctrl+Alt+F"
+      "footnote": "Ctrl+Alt+F",
+      "poemTitle": "Ctrl+Alt+3",
+      "indent": "Tab",
+      "outdent": "Shift+Tab",
+      "stanza": "Enter de două ori"
     },
     "undo": "Anulează",
-    "plan": "Planul capitolului"
+    "plan": "Planul capitolului",
+    "poemTitle": "Titlul poeziei",
+    "indent": "Retrage versul",
+    "outdent": "Scoate retragerea",
+    "stanza": "Strofă nouă",
+    "alignLeft": "Aliniere la stânga",
+    "alignCentre": "Centrat"
   },
   "wordCount_one": "{{count}} cuvânt",
   "wordCount_few": "{{count}} cuvinte",
@@ -412,6 +422,40 @@
     "nameBar": {
       "label": "Personaje",
       "add": "Adaugă"
+    }
+  },
+  "poem": {
+    "toolbarLabel": "Formatare, poezie",
+    "panelTitle": "Această poezie",
+    "alignment": "Aliniere",
+    "alignments": {
+      "left": "Stânga",
+      "centre": "Centrat"
+    },
+    "alignmentFailed": "Nu am putut schimba alinierea. Încearcă din nou.",
+    "lines_one": "{{count}} vers",
+    "lines_few": "{{count}} versuri",
+    "lines_other": "{{count}} de versuri",
+    "stanzas_one": "{{count}} strofă",
+    "stanzas_few": "{{count}} strofe",
+    "stanzas_other": "{{count}} de strofe",
+    "words_one": "{{count}} cuvânt",
+    "words_few": "{{count}} cuvinte",
+    "words_other": "{{count}} de cuvinte",
+    "keysLabel": "Taste",
+    "keys": {
+      "enter": "vers nou",
+      "enterTwice": "strofă nouă",
+      "tab": "retrage versul, până la 4 pași",
+      "shiftEnter": "nu e nevoie: fiecare Enter e un vers",
+      "escape": "apoi Tab: ieși din text"
+    },
+    "keyNames": {
+      "enter": "Enter",
+      "enterTwice": "Enter de două ori",
+      "tab": "Tab",
+      "shiftEnter": "Shift+Enter",
+      "escape": "Esc"
     }
   }
 }
