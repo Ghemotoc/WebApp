@@ -119,6 +119,7 @@
     "pictureMissing": "Picture: {{alt}}",
     "embedLine": "Music or video: {{title}}",
     "embedMissing": "A music or video card that is no longer available",
+    "characters": "Characters",
     "storyStatus": {
       "ongoing": "Ongoing",
       "completed": "Completed"
