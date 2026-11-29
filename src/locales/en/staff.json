@@ -566,6 +566,60 @@
       "noCountry": "Not set",
       "neverUsed": "Not yet",
       "pagerLabel": "Pages of members"
+    },
+    "details": {
+      "heading": "Member details",
+      "labels": {
+        "handle": "Username",
+        "pen_name": "Pen name",
+        "bio": "Bio",
+        "avatar": "Avatar",
+        "country": "Country",
+        "locale": "Language"
+      },
+      "none": "None",
+      "avatarOwn": "A picture or drawn avatar",
+      "avatarInitials": "Initials",
+      "change": "Change",
+      "changeLabel": "Change {{detail}}",
+      "newValue": "New value",
+      "reason": "Reason",
+      "reasonHint": "It goes to the audit log, and the member reads it in a notice.",
+      "explain": {
+        "handle": "A new username for the account. The usual username rules apply; the member may choose again at once.",
+        "pen_name": "A new pen name, or leave the field empty to remove it. The member may choose again at once.",
+        "bio": "The bio the profile shows, at most 300 characters.",
+        "avatar": "Removes the picture or drawn avatar. The profile shows the initials until the member picks a new one.",
+        "country": "The country the account belongs to. Its age rule must allow the member’s age.",
+        "locale": "The language the app and emails use for the account. Only open languages are saved."
+      },
+      "confirm": {
+        "handle": "Save username",
+        "pen_name": "Save pen name",
+        "bio": "Save bio",
+        "avatar": "Remove avatar",
+        "country": "Save country",
+        "locale": "Save language"
+      },
+      "done": "{{detail}} changed. The member has a notice with the reason.",
+      "birthYear": "The year of birth changes only through the age check, with proof.",
+      "failures": {
+        "not_allowed": "This role can’t change member details.",
+        "own_account": "Use Settings for your own account.",
+        "reason_missing": "Write a reason first. It goes to the audit log.",
+        "no_such_account": "There is no such account. Search again.",
+        "unchanged": "That is already the account’s value.",
+        "taken": "Another account has that username, or one that looks the same.",
+        "too_short": "A username needs at least 3 characters.",
+        "too_long": "That is too long.",
+        "spaces": "A username can’t have spaces.",
+        "invisible_characters": "That has invisible characters. Type it again.",
+        "unknown_country": "Pick a country from the list.",
+        "under_country_age": "The member’s age is below that country’s rule.",
+        "unknown_language": "That language isn’t open yet.",
+        "refused": "That wasn’t saved. It breaks a name rule, or a field is missing.",
+        "unreachable": "We couldn’t reach our server. Check your connection and try again."
+      }
     }
   },
   "waitlist": {

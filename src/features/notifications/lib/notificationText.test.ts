@@ -42,6 +42,7 @@ const newChapter: AppNotification = {
   space: null,
   changeRequest: null,
   staffChange: null,
+  profileChange: null,
   dataRequest: null,
   landingPage: null,
   liveSession: null,
@@ -455,6 +456,29 @@ describe('notificationText', () => {
     expect(notificationText(englishT(), shownAgain('cover'), null).what).toBe(
       'readers can see the cover of your story “The Salt Mine Choir” again.',
     );
+  });
+
+  it('a staff change to an account detail says which and why, without naming staff (ADMIN-EDIT)', () => {
+    const changedBio: AppNotification = {
+      ...newChapter,
+      kind: 'profile_changed_by_staff',
+      category: 'staff',
+      actors: [],
+      actorCount: 0,
+      story: null,
+      chapter: null,
+      isRequired: true,
+      profileChange: {
+        detail: 'bio',
+        value: 'A shorter bio.',
+        reason: 'The bio gave a phone number',
+      },
+    };
+    const text = notificationText(englishT(), changedBio, null);
+    expect(text.who).toBe('Moderation team:');
+    expect(text.what).toBe('we changed the bio on this account.');
+    expect(text.quote).toBe('The bio gave a phone number');
+    expect(text.href).toBe('/settings');
   });
 
   it('asking whether a data request was the person’s leads to Settings › Data requests', () => {

@@ -1,0 +1,143 @@
+/**
+ * MemberDetailForm: the small form under one detail's Change button in the "Member details" panel
+ * (bundle ADMIN-EDIT): the new value (a text field, the bio box, or a drop-down for the country
+ * and the language; nothing for the avatar, which goes back to the initials), then the reason and
+ * the confirm and Cancel buttons.
+ *
+ * Who shows it: MemberDetails. What it calls: onSave(change), which useMemberDetails sends to the
+ * database. The reason goes to the audit log and is quoted in the member's notice, so the
+ * explanation says so before staff write it.
+ */
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { Select, type SelectOption } from '@/components/ui/Select';
+import { Textarea } from '@/components/ui/Textarea';
+import { TextInput } from '@/components/ui/TextInput';
+import { ReasonForm } from '@/features/moderation/components/ReasonForm';
+import { countryName } from '@/features/safety/lib/countries';
+import { countryCodes } from '@/lib/country-codes';
+import { interfaceLanguages } from '@/schemas/interfaceLanguages';
+
+import type { MemberDetailChange, MemberDetailName } from '../../api/memberDetails';
+
+/** What the form needs. */
+export interface MemberDetailFormProps {
+  detail: MemberDetailName;
+  /** The value today, which the field starts with (empty for the avatar). */
+  currentValue: string;
+  isBusy: boolean;
+  onSave: (change: MemberDetailChange) => Promise<unknown>;
+  onCancel: () => void;
+}
+
+/**
+ * The countries, named and sorted in the page's language.
+ *
+ * @param language - the page's language
+ * @returns the options
+ */
+function countryOptions(language: string): SelectOption[] {
+  const collator = new Intl.Collator(language);
+  return countryCodes
+    .map((code) => ({ value: code, label: countryName(code, language) }))
+    .sort((first, second) => collator.compare(first.label, second.label));
+}
+
+/**
+ * The interface languages, each named in itself so staff recognise it ("Svenska").
+ * The database refuses a language that isn't open yet.
+ *
+ * @returns the options
+ */
+function languageOptions(): SelectOption[] {
+  return interfaceLanguages.map((code) => ({
+    value: code,
+    label: new Intl.DisplayNames([code], { type: 'language' }).of(code) ?? code,
+  }));
+}
+
+/**
+ * The field for the new value, by detail.
+ *
+ * @returns the field, or null for the avatar
+ */
+function ValueField({
+  detail,
+  value,
+  onChange,
+}: {
+  detail: MemberDetailName;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const { t, i18n } = useTranslation('staff');
+  const id = `member-detail-${detail}`;
+  const label = t('users.details.newValue');
+  if (detail === 'avatar') return null;
+  if (detail === 'bio') {
+    return (
+      <Textarea
+        id={id}
+        label={label}
+        rows={4}
+        maxLength={300}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+      />
+    );
+  }
+  if (detail === 'country' || detail === 'locale') {
+    const options = detail === 'country' ? countryOptions(i18n.language) : languageOptions();
+    return (
+      <Select
+        id={id}
+        label={label}
+        isLabelVisible
+        placement="form"
+        value={value}
+        onChange={onChange}
+        options={options}
+      />
+    );
+  }
+  return (
+    <TextInput
+      id={id}
+      label={label}
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+    />
+  );
+}
+
+/**
+ * Renders the form for one detail.
+ *
+ * @returns the explanation, the value field and the reason form
+ */
+export function MemberDetailForm({
+  detail,
+  currentValue,
+  isBusy,
+  onSave,
+  onCancel,
+}: MemberDetailFormProps) {
+  const { t } = useTranslation('staff');
+  const [value, setValue] = useState(currentValue);
+  return (
+    <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4">
+      <p className="m-0 text-body">{t(`users.details.explain.${detail}`)}</p>
+      <ValueField detail={detail} value={value} onChange={setValue} />
+      <ReasonForm
+        id={`member-detail-reason-${detail}`}
+        label={t('users.details.reason')}
+        hint={t('users.details.reasonHint')}
+        confirmLabel={t(`users.details.confirm.${detail}`)}
+        isBusy={isBusy}
+        onConfirm={(reason) => onSave({ detail, value, reason })}
+        onCancel={onCancel}
+      />
+    </div>
+  );
+}

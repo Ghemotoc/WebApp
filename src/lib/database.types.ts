@@ -6129,6 +6129,7 @@ export type Database = {
           landing_page_id: string | null;
           live_session_id: string | null;
           mail_thread_id: string | null;
+          profile_change_id: string | null;
           read_at: string | null;
           space_id: string | null;
           statement_id: string | null;
@@ -6160,6 +6161,7 @@ export type Database = {
           landing_page_id?: string | null;
           live_session_id?: string | null;
           mail_thread_id?: string | null;
+          profile_change_id?: string | null;
           read_at?: string | null;
           space_id?: string | null;
           statement_id?: string | null;
@@ -6188,6 +6190,7 @@ export type Database = {
           landing_page_id?: string | null;
           live_session_id?: string | null;
           mail_thread_id?: string | null;
+          profile_change_id?: string | null;
           read_at?: string | null;
           space_id?: string | null;
           statement_id?: string | null;
@@ -6266,6 +6269,13 @@ export type Database = {
             columns: ['mail_thread_id'];
             isOneToOne: false;
             referencedRelation: 'moderator_mail_threads';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'notifications_profile_change_id_fkey';
+            columns: ['profile_change_id'];
+            isOneToOne: false;
+            referencedRelation: 'profile_staff_changes';
             referencedColumns: ['id'];
           },
           {
@@ -6688,6 +6698,58 @@ export type Database = {
           },
           {
             foreignKeyName: 'picture_checks_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      profile_staff_changes: {
+        Row: {
+          after_value: string | null;
+          before_value: string | null;
+          changed_by_user_id: string;
+          created_at: string;
+          detail: string;
+          id: string;
+          reason_text: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          after_value?: string | null;
+          before_value?: string | null;
+          changed_by_user_id: string;
+          created_at?: string;
+          detail: string;
+          id?: string;
+          reason_text: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          after_value?: string | null;
+          before_value?: string | null;
+          changed_by_user_id?: string;
+          created_at?: string;
+          detail?: string;
+          id?: string;
+          reason_text?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'profile_staff_changes_changed_by_user_id_fkey';
+            columns: ['changed_by_user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'profile_staff_changes_user_id_fkey';
             columns: ['user_id'];
             isOneToOne: false;
             referencedRelation: 'profiles';
@@ -12448,6 +12510,17 @@ export type Database = {
         Returns: boolean;
       };
       admin_mark_support_spam: { Args: { spam: boolean; ticket_number: number }; Returns: boolean };
+      admin_member_details: {
+        Args: { target_user_id: string };
+        Returns: {
+          bio: string;
+          country_code: string;
+          handle: string;
+          has_own_avatar: boolean;
+          locale: string;
+          pen_name: string;
+        }[];
+      };
       admin_merge_support_tickets: {
         Args: { source_number: number; target_number: number };
         Returns: number;
@@ -12985,6 +13058,15 @@ export type Database = {
           new_status: Database['public']['Enums']['market_status'];
         };
         Returns: Database['public']['Enums']['market_status'];
+      };
+      admin_set_member_detail: {
+        Args: {
+          detail_name: string;
+          new_value: string;
+          reason_given: string;
+          target_user_id: string;
+        };
+        Returns: string;
       };
       admin_set_on_call_shift: {
         Args: {
@@ -14394,6 +14476,7 @@ export type Database = {
       clean_country_codes: { Args: { codes: string[] }; Returns: string[] };
       clean_genre_slugs: { Args: { wanted: string[] }; Returns: string[] };
       clean_mail_text: { Args: { longest: number; raw_text: string }; Returns: string };
+      clean_member_detail: { Args: { detail_name: string; typed_value: string }; Returns: string };
       clean_reading_list_name: { Args: { typed_name: string }; Returns: string };
       clear_map_positions: { Args: { story_slug: string }; Returns: Json };
       clear_my_sign_in_failures: { Args: Record<PropertyKey, never>; Returns: undefined };
@@ -14801,6 +14884,16 @@ export type Database = {
       create_story_character: {
         Args: { character_name: string; character_role: string; story_slug: string };
         Returns: Json;
+      };
+      current_member_detail: {
+        Args: {
+          detail_name: string;
+          profile_row: Omit<
+            Database['public']['Tables']['profiles']['Row'],
+            Database['public']['Tables']['profiles']['ComputedFields']
+          >;
+        };
+        Returns: string;
       };
       custom_role_area_in_reach: {
         Args: { wanted_access: string; wanted_area: string };
@@ -16034,6 +16127,18 @@ export type Database = {
       may_see_case: { Args: { case_is_safeguarding: boolean }; Returns: boolean };
       may_see_march_numbers: { Args: Record<PropertyKey, never>; Returns: boolean };
       may_spotlight_writer: { Args: { person_id: string }; Returns: boolean };
+      member_country_problem: {
+        Args: { candidate: string; target_user_id: string };
+        Returns: string;
+      };
+      member_detail_problem: {
+        Args: { detail_name: string; new_value: string; target_user_id: string };
+        Returns: string;
+      };
+      member_handle_problem: {
+        Args: { candidate: string; target_user_id: string };
+        Returns: string;
+      };
       message_age_group: {
         Args: {
           person: Omit<
@@ -16616,6 +16721,7 @@ export type Database = {
         };
         Returns: Json;
       };
+      notification_profile_change_json: { Args: { change_id: string }; Returns: Json };
       notification_staff_change_json: { Args: { target_revision_id: string }; Returns: Json };
       notify: {
         Args: {
@@ -19504,6 +19610,10 @@ export type Database = {
         Returns: string;
       };
       write_forum_names: { Args: { names: Json; target_forum_id: string }; Returns: undefined };
+      write_member_detail: {
+        Args: { detail_name: string; new_value: string; target_user_id: string };
+        Returns: undefined;
+      };
       write_space_forum_names: {
         Args: { name: string; target_space_id: string };
         Returns: undefined;
@@ -19752,7 +19862,8 @@ export type Database = {
         | 'class_readers_choice'
         | 'comments_resumed'
         | 'story_completed'
-        | 'space_moderator_invited';
+        | 'space_moderator_invited'
+        | 'profile_changed_by_staff';
       picture_kind:
         | 'cover'
         | 'avatar'
@@ -20165,6 +20276,7 @@ export const Constants = {
         'comments_resumed',
         'story_completed',
         'space_moderator_invited',
+        'profile_changed_by_staff',
       ],
       picture_kind: [
         'cover',

@@ -44,6 +44,7 @@ export type NotificationKind =
   | 'class_competition_results'
   | 'class_readers_choice'
   | 'story_changed_by_staff'
+  | 'profile_changed_by_staff'
   | 'data_request_confirm'
   | 'data_request_extended'
   | 'data_request_copy_ready'
@@ -115,6 +116,17 @@ export interface NotificationStaffChange {
   reasonText: string;
 }
 
+/**
+ * Which account detail staff changed, and why (ADMIN-EDIT): the detail's name, the new value (null
+ * for the avatar and an emptied pen name) and the reason the member reads. Never which staff
+ * member made the change.
+ */
+export interface NotificationProfileChange {
+  detail: 'handle' | 'pen_name' | 'bio' | 'avatar' | 'country' | 'locale';
+  value: string | null;
+  reason: string;
+}
+
 /** The data request a notice is about (S1-E11-09). */
 export interface NotificationDataRequest {
   reference: string;
@@ -179,6 +191,8 @@ export interface AppNotification {
   changeRequest: NotificationChangeRequest | null;
   /** What staff changed about the writer's story, for story_changed_by_staff (S1-E11-08). */
   staffChange: NotificationStaffChange | null;
+  /** Which account detail staff changed, for profile_changed_by_staff (ADMIN-EDIT). */
+  profileChange: NotificationProfileChange | null;
   /**
    * The data request a notice is about (S1-E11-09; ADMIN-2c1): its reference, its deadline as
    * yyyy-mm-dd and, after an extension, why the team needs more time.
@@ -256,6 +270,7 @@ interface NotificationRow {
     reason_code: string;
     reason_text: string;
   } | null;
+  profile_change?: NotificationProfileChange | null;
   data_request?: { reference: string; deadline: string; extension_reason: string | null } | null;
   landing_page?: { slug: string; title_ro: string | null; title_en: string | null } | null;
   live_session?: { title_ro: string; title_en: string; starts_at: string } | null;
@@ -301,6 +316,16 @@ function staffChangeOf(row: NotificationRow): NotificationStaffChange | null {
     reasonCode: change.reason_code,
     reasonText: change.reason_text,
   };
+}
+
+/**
+ * A staff change to an account detail in the page's shape (ADMIN-EDIT).
+ *
+ * @param row - the database's row
+ * @returns the change, or null for other kinds and a change record that is gone
+ */
+function profileChangeOf(row: NotificationRow): NotificationProfileChange | null {
+  return row.profile_change ?? null;
 }
 
 /**
@@ -404,6 +429,7 @@ function toNotification(row: NotificationRow): AppNotification {
     space: row.space ?? null,
     changeRequest: changeRequestOf(row),
     staffChange: staffChangeOf(row),
+    profileChange: profileChangeOf(row),
     dataRequest: dataRequestOf(row),
     landingPage: landingPageOf(row),
     liveSession: liveSessionOf(row),
