@@ -1,8 +1,8 @@
 /**
  * ProfileHeader: the top card of the profile (story S1-E5-05; board C04 of the design books,
  * bundle 3 of "Build: the full design as user stories"). On the left: the avatar beside "Writer",
- * the rank and reading level pills, the name as the page's heading and "@handle · Joined May
- * 2026"; then the Teacher and Founding member badges, the bio, the buttons and "Followers are
+ * the rank and reading level pills, the name as the page's heading, the headline under it (C04)
+ * and "@handle · Joined May 2026"; then the website (ProfileWebsite, C04), the Teacher and Founding member badges, the bio, the buttons and "Followers are
  * counted publicly; only <name> sees who they are." On the right, from 1024 px (under a fine line
  * below that): the numbers two by two (ProfileStats).
  *
@@ -40,6 +40,7 @@ import { ProfileAvatar } from './ProfileAvatar';
 import { ProfileFollowersNote } from './ProfileFollowersNote';
 import { ProfileShareButton } from './ProfileShareButton';
 import { ProfileStats } from './ProfileStats';
+import { ProfileWebsite } from './ProfileWebsite';
 import { ReaderLevelPill } from './ReaderLevelPill';
 
 /** The action on the right: Follow for others, "Edit your profile" on one's own. */
@@ -149,6 +150,10 @@ function ProfileIdentity({ profile }: { profile: WriterProfile }) {
         <h1 className="m-0 min-w-0 type-title lg:type-display break-words text-ink-heading">
           {profile.displayName}
         </h1>
+        {/* The headline: one line the person wrote about their work (C04; board C04-Profile). */}
+        {profile.headline !== '' && (
+          <p className="m-0 type-body break-words text-ink">{profile.headline}</p>
+        )}
         <HandleLine profile={profile} />
       </div>
     </div>
@@ -166,6 +171,7 @@ export function ProfileHeader({ profile }: { profile: WriterProfile }) {
     <Card className="relative grid gap-6 p-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-center lg:gap-12 lg:p-8">
       <div className="flex min-w-0 flex-col gap-4">
         <ProfileIdentity profile={profile} />
+        <ProfileWebsite websiteUrl={profile.websiteUrl} />
         {/* The Teacher badge (S1-E2-11 criterion 7) and the founding member badge (WAITLIST-1):
             never when either was given, only that it is. */}
         {(profile.isTeacher || profile.isFoundingMember) && (

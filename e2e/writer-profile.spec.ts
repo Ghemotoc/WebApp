@@ -12,6 +12,8 @@
  *   profile isn't available" on /u/blocker; teacher blocks adult_writer from the dialog, the
  *   story page then disappears for teacher, and Settings' "Blocked accounts" unblocks;
  * - the bio is edited in Settings and shows on the profile;
+ * - the headline and website (C04): saved in Settings, "teacher.example" becomes a link with
+ *   rel="nofollow ugc noopener" that opens in a new tab, and a non-address is refused by the field;
  * - axe in all 12 views (390, 768 and 1440 px, light and night, Romanian and English) of the
  *   profile finds nothing serious and nothing scrolls sideways.
  * Test data: chapters made in SQL on adult_writer's two seed stories (the second made 16+);
@@ -36,7 +38,7 @@ function cleanUp() {
     update public.stories set rating = 'all_ages' where id = '00000000-0000-4000-9000-000000000002';
     delete from public.blocks where user_id = '${teacherId}';
     update public.profiles set bio = '${seedBio}' where id = '${adultWriterId}';
-    update public.profiles set bio = '' where id = '${teacherId}';
+    update public.profiles set bio = '', headline = '', website_url = null where id = '${teacherId}';
     update public.profiles set locale = 'ro'
       where handle in ('adult_writer', 'teacher', 'kid_14_ok', 'blocker', 'blocked');`);
 }
@@ -161,6 +163,32 @@ test.describe('writer profile and blocks (S1-E5-05)', () => {
     await page.getByRole('link', { name: 'See profile' }).click();
     await expect(page.getByText('I teach Romanian and read everything.')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Edit profile' })).toBeVisible();
+    await page.context().close();
+  });
+
+  test('teacher adds a headline and website in Settings and both show on the profile (C04)', async ({
+    browser,
+  }) => {
+    const page = await openAs(browser, 'teacher', '/settings');
+    await page
+      .getByLabel('Headline', { exact: true })
+      .fill('Romanian teacher who reads everything');
+    const website = page.getByLabel('Website', { exact: true });
+    // Anything that isn't a web address is refused beside the field, in plain words.
+    await website.fill('not a website');
+    await page.getByRole('button', { name: 'Save headline and website' }).click();
+    await expect(website).toHaveAccessibleDescription(/isn’t a web address/);
+    // An address typed without https:// is saved with it.
+    await website.fill('teacher.example');
+    await page.getByRole('button', { name: 'Save headline and website' }).click();
+    await expect(page.getByText('Saved.')).toBeVisible();
+    await page.getByRole('link', { name: 'See profile' }).click();
+    await expect(page.getByText('Romanian teacher who reads everything')).toBeVisible();
+    const link = page.getByRole('link', { name: 'teacher.example' });
+    await expect(link).toHaveAttribute('href', 'https://teacher.example');
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', /nofollow ugc noopener/);
+    await expect(page.getByText('(opens in a new tab)')).toBeVisible();
     await page.context().close();
   });
 

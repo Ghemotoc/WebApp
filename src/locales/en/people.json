@@ -42,7 +42,8 @@
     "following": "Following",
     "followersNote": "Followers are counted publicly; only {{name}} sees who they are.",
     "followersNoteMine": "Followers are counted publicly; only you see who they are.",
-    "seeEveryStory": "See every story"
+    "seeEveryStory": "See every story",
+    "opensInNewTab": "(opens in a new tab)"
   },
   "safety": {
     "heading": "Something wrong here?",
@@ -99,7 +100,15 @@
     "blockedEmpty": "You don’t block anyone.",
     "blockedLoadFailed": "We couldn’t load the list. Try again.",
     "unblock": "Unblock",
-    "unblockLabel": "Unblock @{{handle}}"
+    "unblockLabel": "Unblock @{{handle}}",
+    "headlineLabel": "Headline",
+    "headlineHint": "One line under the name, up to {{max}} characters. Everyone sees it on the profile.",
+    "headlineTooLong": "A headline is at most {{max}} characters.",
+    "headlineSave": "Save headline and website",
+    "headlineFailed": "We couldn’t save the headline and website. Try again.",
+    "websiteLabel": "Website",
+    "websiteHint": "A website, such as inkwolf.ro. Everyone sees it on the profile.",
+    "websiteInvalid": "That isn’t a web address we can link to. Try one like inkwolf.ro."
   },
   "readerLevel": {
     "eyebrow": "Reading level",

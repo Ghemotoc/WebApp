@@ -42,7 +42,8 @@
     "following": "Conturi urmărite",
     "followersNote": "Numărul de urmăritori e public; doar {{name}} vede cine sunt.",
     "followersNoteMine": "Numărul de urmăritori e public; doar tu vezi cine sunt.",
-    "seeEveryStory": "Vezi toate poveștile"
+    "seeEveryStory": "Vezi toate poveștile",
+    "opensInNewTab": "(se deschide într-o filă nouă)"
   },
   "safety": {
     "heading": "Ceva nu e în regulă?",
@@ -99,7 +100,15 @@
     "blockedEmpty": "Nu ai blocat pe nimeni.",
     "blockedLoadFailed": "Nu am putut încărca lista. Încearcă din nou.",
     "unblock": "Deblochează",
-    "unblockLabel": "Deblochează @{{handle}}"
+    "unblockLabel": "Deblochează @{{handle}}",
+    "headlineLabel": "Titlu",
+    "headlineHint": "Un rând sub nume, de cel mult {{max}} de caractere. Îl vede oricine pe profil.",
+    "headlineTooLong": "Titlul are cel mult {{max}} de caractere.",
+    "headlineSave": "Salvează titlul și site-ul",
+    "headlineFailed": "Nu am putut salva titlul și site-ul. Încearcă din nou.",
+    "websiteLabel": "Site",
+    "websiteHint": "Un site, de exemplu inkwolf.ro. Îl vede oricine pe profil.",
+    "websiteInvalid": "Nu putem pune un link către această adresă. Încearcă una ca inkwolf.ro."
   },
   "readerLevel": {
     "eyebrow": "Nivel de cititor",
