@@ -76,6 +76,11 @@ export interface ReaderChapter {
     /** The story's language, for the text's lang attribute (WCAG 3.1.2). */
     languageCode: string;
     writer: { displayName: string; handle: string };
+    /**
+     * A public-domain classic (its writer row carries a classic author, S1-E5-06). Classics read
+     * without the copy protection (CLASSIC-COPY; Robert, 28 Nov 2026): the text is free to copy.
+     */
+    isClassic: boolean;
   };
   /** The chapter's row ID, which the Report button sends (S1-E10-01); never a user ID. */
   id: string;
@@ -150,7 +155,8 @@ interface ChapterRow {
     slug: string;
     title: string;
     language_code: string;
-    writer: { display_name: string; handle: string };
+    /** classic_author is set only for a classic; missing from answers saved before it. */
+    writer: { display_name: string; handle: string; classic_author?: unknown };
   };
   id: string;
   code: string;
@@ -208,6 +214,8 @@ function storyFrom(story: ChapterRow['story']): ReaderChapter['story'] {
     title: story.title,
     languageCode: story.language_code,
     writer: { displayName: story.writer.display_name, handle: story.writer.handle },
+    // A classic is the only story whose writer row names a classic author.
+    isClassic: story.writer.classic_author !== null && story.writer.classic_author !== undefined,
   };
 }
 

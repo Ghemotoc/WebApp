@@ -56,6 +56,8 @@ function TeaserChapter({ chapter }: { chapter: ReaderChapter }) {
       <div className={chapter.textContinues ? fadeClass : undefined}>
         <ProtectedChapterText
           markdown={chapter.body ?? ''}
+          // CLASSIC-COPY (Robert, 28 Nov 2026): a public-domain classic copies freely.
+          allowCopy={chapter.story.isClassic}
           language={chapter.story.languageCode}
           isPoem={chapter.isPoem}
           isCentredPoem={chapter.isCentredPoem}
@@ -105,7 +107,8 @@ export function TeaserPage({ chapter }: { chapter: ReaderChapter }) {
         position={1}
         context={{ storySlug: chapter.story.slug, language: chapter.story.languageCode }}
       />
-      <CopyNotice penName={chapter.story.writer.displayName} />
+      {/* The copy notice is for writers' stories only; a classic copies freely (CLASSIC-COPY). */}
+      {!chapter.story.isClassic && <CopyNotice penName={chapter.story.writer.displayName} />}
     </div>
   );
 }

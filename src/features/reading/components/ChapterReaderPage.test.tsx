@@ -20,6 +20,7 @@ const publishedChapter: ReaderChapter = {
     title: 'Stația meteo',
     languageCode: 'ro',
     writer: { displayName: 'Lia Scrie', handle: 'lia' },
+    isClassic: false,
   },
   id: '7d1c5e4a-0000-4000-a000-000000000001',
   code: 'abcdefgh',
