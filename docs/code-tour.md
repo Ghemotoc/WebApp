@@ -1484,7 +1484,9 @@ the server has the text → the device copy is forgotten
 a conflict → "Keep this version" (save over the server's version) or "Compare versions"
   (CompareVersionsDialog: both side by side; "Keep this one" on the other loads it)
 paste → TipTap's transformPastedHTML → lib/pasteCleaning.ts (Word lists, Docs wrappers,
-  headings snapped, scripts and pictures out) → the editor's schema → Markdown on save
+  headings snapped, scripts and pictures out; in a Poem chapter each line's leading tabs and
+  em spaces become indent steps through lib/leadingIndent.ts) → the editor's schema → Markdown
+  on save
 ```
 
 Publishing (S1-E3-03):
