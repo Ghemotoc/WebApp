@@ -225,7 +225,8 @@ function UnderThePaper(props: {
           nextTitle={chapterTitle(story, chapter.nextCode)}
         />
       )}
-      <CopyNotice penName={chapter.story.writer.displayName} />
+      {/* The copy notice is for writers' stories only; a classic copies freely (CLASSIC-COPY). */}
+      {!chapter.story.isClassic && <CopyNotice penName={chapter.story.writer.displayName} />}
       <QuoteShareWatcher chapter={sharedChapter} />
       <CommentSelectionWatcher />
       {hasPainted && <TheRestUnderThePaper chapter={chapter} />}
