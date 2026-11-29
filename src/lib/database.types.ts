@@ -6785,6 +6785,7 @@ export type Database = {
           handle_changed_at: string | null;
           handle_skeleton: string | null;
           handle_slug: string | null;
+          headline: string;
           high_contrast: boolean;
           highest_rank_notified: Database['public']['Enums']['writer_rank'] | null;
           id: string;
@@ -6816,6 +6817,7 @@ export type Database = {
           suggests_from_reading: boolean | null;
           teacher_badge_since: string | null;
           updated_at: string;
+          website_url: string | null;
           age_check_can_ask_manual: boolean | null;
           age_check_can_start_for: boolean | null;
           age_check_threshold_for: number | null;
@@ -6867,6 +6869,7 @@ export type Database = {
           handle_changed_at?: string | null;
           handle_skeleton?: string | null;
           handle_slug?: string | null;
+          headline?: string;
           high_contrast?: boolean;
           highest_rank_notified?: Database['public']['Enums']['writer_rank'] | null;
           id: string;
@@ -6898,6 +6901,7 @@ export type Database = {
           suggests_from_reading?: boolean | null;
           teacher_badge_since?: string | null;
           updated_at?: string;
+          website_url?: string | null;
         };
         Update: {
           adults_may_message?: boolean;
@@ -6926,6 +6930,7 @@ export type Database = {
           handle_changed_at?: string | null;
           handle_skeleton?: string | null;
           handle_slug?: string | null;
+          headline?: string;
           high_contrast?: boolean;
           highest_rank_notified?: Database['public']['Enums']['writer_rank'] | null;
           id?: string;
@@ -6957,6 +6962,7 @@ export type Database = {
           suggests_from_reading?: boolean | null;
           teacher_badge_since?: string | null;
           updated_at?: string;
+          website_url?: string | null;
         };
         Relationships: [
           {
@@ -13745,6 +13751,7 @@ export type Database = {
           handle_changed_at: string | null;
           handle_skeleton: string | null;
           handle_slug: string | null;
+          headline: string;
           high_contrast: boolean;
           highest_rank_notified: Database['public']['Enums']['writer_rank'] | null;
           id: string;
@@ -13776,6 +13783,7 @@ export type Database = {
           suggests_from_reading: boolean | null;
           teacher_badge_since: string | null;
           updated_at: string;
+          website_url: string | null;
         };
         SetofOptions: {
           from: '*';
@@ -15684,6 +15692,7 @@ export type Database = {
       is_personal_email_domain: { Args: { domain: string }; Returns: boolean };
       is_picture_reviewer: { Args: { person_id: string }; Returns: boolean };
       is_popular_in_country: { Args: { country: string }; Returns: boolean };
+      is_profile_website: { Args: { address: string }; Returns: boolean };
       is_school_domain_trusted: { Args: { domain: string }; Returns: boolean };
       is_social_provider: { Args: { provider: string }; Returns: boolean };
       is_staff: {
@@ -16218,6 +16227,7 @@ export type Database = {
           handle_changed_at: string | null;
           handle_skeleton: string | null;
           handle_slug: string | null;
+          headline: string;
           high_contrast: boolean;
           highest_rank_notified: Database['public']['Enums']['writer_rank'] | null;
           id: string;
@@ -16249,6 +16259,7 @@ export type Database = {
           suggests_from_reading: boolean | null;
           teacher_badge_since: string | null;
           updated_at: string;
+          website_url: string | null;
         };
         SetofOptions: {
           from: '*';
@@ -17096,6 +17107,7 @@ export type Database = {
           handle_changed_at: string | null;
           handle_skeleton: string | null;
           handle_slug: string | null;
+          headline: string;
           high_contrast: boolean;
           highest_rank_notified: Database['public']['Enums']['writer_rank'] | null;
           id: string;
@@ -17127,6 +17139,7 @@ export type Database = {
           suggests_from_reading: boolean | null;
           teacher_badge_since: string | null;
           updated_at: string;
+          website_url: string | null;
         }[];
         SetofOptions: {
           from: '*';
@@ -18237,6 +18250,10 @@ export type Database = {
       set_my_birthday: { Args: { wanted_month?: number }; Returns: Json };
       set_my_country: { Args: { country_code: string; region_code?: string }; Returns: Json };
       set_my_handle: { Args: { new_handle: string }; Returns: string };
+      set_my_headline_and_website: {
+        Args: { new_headline: string; new_website: string };
+        Returns: Json;
+      };
       set_my_initials_colour: { Args: { colour: string }; Returns: string };
       set_my_locale: { Args: { new_locale: string }; Returns: string };
       set_my_pen_name: { Args: { new_pen_name: string }; Returns: string };

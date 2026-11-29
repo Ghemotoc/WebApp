@@ -14139,6 +14139,21 @@ COMMENT ON FUNCTION "public"."is_interface_language"("code" "text") IS 'True whe
 
 
 
+CREATE OR REPLACE FUNCTION "public"."is_profile_website"("address" "text") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select address ~* '^https?://[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,}(:[0-9]{1,5})?([/?#][^\s@]*)?$';
+$_$;
+
+
+ALTER FUNCTION "public"."is_profile_website"("address" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_profile_website"("address" "text") IS 'Whether a web address may go on a profile: http or https, a real host, no spaces or user part (C04).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."random_initials_colour"() RETURNS "text"
     LANGUAGE "sql"
     SET "search_path" TO ''
@@ -14213,6 +14228,8 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "confirm_reminder_sent_at" timestamp with time zone,
     "confirm_reminder_claimed_at" timestamp with time zone,
     "confirm_reminder_attempts" integer DEFAULT 0 NOT NULL,
+    "headline" "text" DEFAULT ''::"text" NOT NULL,
+    "website_url" "text",
     CONSTRAINT "profiles_avatar_recipe_shape" CHECK ("public"."avatar_recipe_valid"("avatar_recipe")),
     CONSTRAINT "profiles_bio_length" CHECK (("char_length"("bio") <= 300)),
     CONSTRAINT "profiles_birth_month_is_a_month" CHECK ((("birth_month" >= 1) AND ("birth_month" <= 12))),
@@ -14222,6 +14239,8 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     CONSTRAINT "profiles_colour_mode_known" CHECK (("colour_mode" = ANY (ARRAY['light'::"text", 'night'::"text", 'device'::"text"]))),
     CONSTRAINT "profiles_country_code_is_alpha2" CHECK (("country_code" ~ '^[A-Z]{2}$'::"text")),
     CONSTRAINT "profiles_handle_length" CHECK ((("handle" IS NULL) OR (("char_length"("handle") >= 3) AND ("char_length"("handle") <= 30)))),
+    CONSTRAINT "profiles_headline_length" CHECK (("char_length"("headline") <= 80)),
+    CONSTRAINT "profiles_headline_one_line" CHECK (("headline" !~ '[\r\n]'::"text")),
     CONSTRAINT "profiles_initials_colour_known" CHECK (("initials_colour" = ANY ("public"."initials_colour_names"()))),
     CONSTRAINT "profiles_legal_region_shape" CHECK (("legal_region_code" ~ '^([A-Z0-9]{1,3})?$'::"text")),
     CONSTRAINT "profiles_locale_is_supported" CHECK ("public"."is_interface_language"("locale")),
@@ -14229,7 +14248,8 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     CONSTRAINT "profiles_pen_name_length" CHECK ((("pen_name" IS NULL) OR (("char_length"("pen_name") >= 1) AND ("char_length"("pen_name") <= 50)))),
     CONSTRAINT "profiles_reading_languages_shape" CHECK ((("reading_languages" IS NULL) OR ((("cardinality"("reading_languages") >= 1) AND ("cardinality"("reading_languages") <= 10)) AND ("array_to_string"("reading_languages", ','::"text") ~ '^[a-z]{2,3}(-[A-Z]{2})?(,[a-z]{2,3}(-[A-Z]{2})?)*$'::"text")))),
     CONSTRAINT "profiles_signature_short" CHECK ((("signature" IS NULL) OR ((("char_length"("signature") >= 1) AND ("char_length"("signature") <= 300)) AND ("array_length"("string_to_array"("signature", '
-'::"text"), 1) <= 3))))
+'::"text"), 1) <= 3)))),
+    CONSTRAINT "profiles_website_url_shape" CHECK ((("website_url" IS NULL) OR (("char_length"("website_url") <= 200) AND "public"."is_profile_website"("website_url"))))
 );
 
 
@@ -14430,6 +14450,14 @@ COMMENT ON COLUMN "public"."profiles"."high_contrast" IS 'Whether the member tur
 
 
 COMMENT ON COLUMN "public"."profiles"."confirm_reminder_sent_at" IS 'When the one "confirm your email" reminder left (CONFIRM-1).';
+
+
+
+COMMENT ON COLUMN "public"."profiles"."headline" IS 'One line under the name on the profile, plain text, at most 80 characters; public like the bio (C04).';
+
+
+
+COMMENT ON COLUMN "public"."profiles"."website_url" IS 'The person''s own website, http or https, at most 200 characters; public like the bio (C04).';
 
 
 
@@ -16870,7 +16898,8 @@ CREATE OR REPLACE FUNCTION "public"."case_item_content"("target" "public"."cases
     when 'comment' then (select jsonb_build_object('text', comments.body, 'created_at', comments.created_at)
         from public.comments where comments.id = target.item_id)
     when 'profile' then (select jsonb_build_object('handle', profiles.handle, 'pen_name', profiles.pen_name,
-        'bio', profiles.bio) from public.profiles where profiles.id = target.item_id)
+        'bio', profiles.bio, 'headline', profiles.headline, 'website_url', profiles.website_url)
+        from public.profiles where profiles.id = target.item_id)
     when 'picture' then public.picture_item_content(target.item_id)
     when 'embed' then (select jsonb_build_object('service', chapter_embeds.service,
         'source_url', chapter_embeds.source_url, 'title', chapter_embeds.title,
@@ -26373,7 +26402,7 @@ begin
   update public.profiles
   set deleted_at = coalesce(profiles.deleted_at, now()), birth_year = null, birth_month = null,
       age_checked_at = null, age_check_method = null, pen_name = null, pen_name_changed_at = null,
-      bio = '', birthday_month = null, region_code = null, country_code = null,
+      bio = '', headline = '', website_url = null, birthday_month = null, region_code = null, country_code = null,
       shows_online_status = false, last_active_at = null, marketing_email_opt_in = false,
       teacher_badge_since = null, messages_from = null, profile_visible_to = null
   where profiles.id = target_user_id;
@@ -29410,6 +29439,8 @@ begin
     'display_name', public.display_name(writer.handle, writer.pen_name),
     'pen_name', nullif(btrim(coalesce(writer.pen_name, '')), ''),
     'bio', case when is_open then writer.bio else '' end,
+    'headline', case when is_open then writer.headline else '' end,
+    'website_url', case when is_open then writer.website_url end,
     'joined_at', case when is_open then writer.created_at end,
     'is_limited', not is_open,
     'is_me', is_me,
@@ -49600,6 +49631,48 @@ ALTER FUNCTION "public"."set_my_handle"("new_handle" "text") OWNER TO "postgres"
 
 
 COMMENT ON FUNCTION "public"."set_my_handle"("new_handle" "text") IS 'Saves the signed-in person''s username, or says why not (S1-E2-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."set_my_headline_and_website"("new_headline" "text", "new_website" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  -- A tagline is one line: line breaks become spaces before the rest of the rules.
+  cleaned_headline text := btrim(regexp_replace(
+    public.normalise_romanian_letters(coalesce(new_headline, '')), '\s+', ' ', 'g'));
+  cleaned_website text := nullif(btrim(coalesce(new_website, '')), '');
+begin
+  -- Step 1: only an account that may write (architecture 1.7.8).
+  if not public.is_active_member() then
+    raise exception 'Your account can''t change its profile right now.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: the tagline's length, said plainly (the table's check would say the same).
+  if char_length(cleaned_headline) > 80 then
+    raise exception 'A headline is at most 80 characters.' using errcode = 'check_violation';
+  end if;
+  -- Step 3: "inkwolf.ro" means https://inkwolf.ro; then the address must be a web address.
+  if cleaned_website is not null and cleaned_website !~* '^[a-z][a-z0-9+.-]*:' then
+    cleaned_website := 'https://' || cleaned_website;
+  end if;
+  if cleaned_website is not null
+     and (char_length(cleaned_website) > 200 or not public.is_profile_website(cleaned_website)) then
+    raise exception 'That isn''t a web address we can link to.' using errcode = 'check_violation';
+  end if;
+  -- Step 4: save both.
+  update public.profiles
+  set headline = cleaned_headline, website_url = cleaned_website
+  where profiles.id = (select auth.uid());
+  return jsonb_build_object('headline', cleaned_headline, 'website_url', cleaned_website);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_my_headline_and_website"("new_headline" "text", "new_website" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_my_headline_and_website"("new_headline" "text", "new_website" "text") IS 'Saves the signed-in person''s tagline (at most 80 characters) and website (C04).';
 
 
 
@@ -74613,6 +74686,11 @@ GRANT ALL ON FUNCTION "public"."is_interface_language"("code" "text") TO "authen
 
 
 
+REVOKE ALL ON FUNCTION "public"."is_profile_website"("address" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."is_profile_website"("address" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."random_initials_colour"() FROM PUBLIC;
 
 
@@ -79413,6 +79491,11 @@ GRANT ALL ON FUNCTION "public"."set_my_country"("country_code" "text", "region_c
 
 REVOKE ALL ON FUNCTION "public"."set_my_handle"("new_handle" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_my_handle"("new_handle" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."set_my_headline_and_website"("new_headline" "text", "new_website" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_my_headline_and_website"("new_headline" "text", "new_website" "text") TO "authenticated";
 
 
 
