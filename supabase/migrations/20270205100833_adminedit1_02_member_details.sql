@@ -597,3 +597,54 @@ AS $function$
 $function$
 
 ;
+
+/* ---------- Download my data's register of staff tables ---------- */
+
+/**
+ * data_export_held_tables: redefined in full with profile_staff_changes added. Its user_id is the
+ * member whose detail changed; the member already gets each change, with the detail and the
+ * reason, as a notification that is in their export. Everything else is as migration
+ * 20270205100511 left it.
+ */
+create or replace function public.data_export_held_tables()
+returns table (table_name text, is_included boolean, why_left_out text)
+language sql
+immutable
+set search_path = ''
+as $$
+  values
+    ('abuse_image_evidence', false, 'evidence kept for the police about a suspected child abuse image; handing it out could harm an investigation (GDPR art. 23; lawyer to check)'),
+    ('account_staff_notes', false, 'staff notes can name other people (a reporter, a linked account) or a safeguarding concern, so they are not in the automatic file; when the person asks for their data, staff copy the notes in by hand after taking out other people''s details (GDPR art. 15(4) and art. 23; lawyer to check)'),
+    ('audit_log', false, 'the record of what staff did; the changes it records about the person are in the groups below'),
+    ('brand_assets', false, 'user_id is the staff member who chose a logo, not data about their account'),
+    ('case_account_links', false, 'a moderator''s note that two accounts may be one person, kept to spot banned accounts coming back; telling the person would defeat it (GDPR art. 23; lawyer to check)'),
+    ('case_actions', false, 'user_id is the staff member who decided; the decisions reach the person as statements of reasons, which are included'),
+    ('cases', false, 'open moderation cases; decisions reach the person as statements of reasons, which are included, and an open case may be held back while it is looked into (GDPR art. 23; lawyer to check)'),
+    ('compliance_log_entries', false, 'user_id is the staff member who logged an authority order, not data about their account'),
+    ('copied_work_notes', true, null),
+    ('data_requests', true, null),
+    ('featured_picks', false, 'user_id is the staff member who picked a story for Featured this week, not data about their account; the writer is told by a notification, which is in their export'),
+    ('interface_text_overrides', false, 'user_id is the admin who edited interface text, not data about their account'),
+    ('list_page_backgrounds', false, 'user_id is the admin who chose a genre or tag page background, not data about their account'),
+    ('list_page_lines', false, 'user_id is the admin who wrote the line under a genre or tag page''s title, not data about their account'),
+    ('moderated_items', true, null),
+    ('on_call_rota', true, null),
+    ('profile_staff_changes', false, 'each change staff made to the member''s details reaches them as a notification naming the detail and quoting the reason, which is in their export; the record itself also holds the staff member''s user ID and the old value, which the audit log keeps too'),
+    ('removed_passages', false, 'the exact words staff removed, which may be someone else''s personal data removed to protect them; the removal itself is in story_revisions'),
+    ('safeguarding_referrals', false, 'referrals to the police or a prosecutor; handing them out could harm an investigation (GDPR art. 23; lawyer to check)'),
+    ('sanctions', true, null),
+    ('sign_up_ips', true, null),
+    ('staff_custom_role_areas', false, 'user_id is the admin who set an area in a custom role, not data about their account'),
+    ('staff_custom_role_holders', true, null),
+    ('staff_custom_roles', false, 'user_id is the admin who made the custom role; the roles someone holds are in staff_custom_role_holders'),
+    ('staff_interns', true, null),
+    ('staff_permissions', true, null),
+    ('staff_roles', true, null),
+    ('story_restrictions', true, null),
+    ('story_revisions', true, null),
+    ('writer_follow_picks', false, 'user_id is the admin who put a writer in To follow this week, not data about their account; the writer''s place in the list is shown publicly on the Read page');
+$$;
+
+comment on function public.data_export_held_tables() is
+  'Internal: every staff table with a user_id and whether Download my data''s "held_about_you" includes it, or why not (QA-7, LOGS-1a, LOOK-4a, S1-E11-33, user stories 1.4, 1.6 and 1.9; GDPR art. 15).';
+revoke execute on function public.data_export_held_tables() from public, anon, authenticated;
