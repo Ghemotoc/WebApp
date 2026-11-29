@@ -16,7 +16,12 @@
  * Who uses it: DiscoverPage (each shelf's "View more"), StoryListPage, StoryBreadcrumb, the story
  * page's tags.
  */
-import { storyRatings, type StoryRating } from '@/schemas/story';
+import {
+  storyRatingReasons,
+  storyRatings,
+  type StoryRating,
+  type StoryRatingReason,
+} from '@/schemas/story';
 
 import {
   everyLanguage,
@@ -83,6 +88,21 @@ function setRangeFilters(query: URLSearchParams, request: ListRequest): void {
   if (request.storyLength != null) query.set('length', request.storyLength);
   // S1-E3-01: the Genre filter.
   if (request.genreSlug != null) query.set('genre', request.genreSlug);
+  setReaderChoices(query, request);
+}
+
+/**
+ * Writes "Ratings up to" and "Leave out" into a list's query string, when set (user story 1.5,
+ * board A05): ?upto=13_plus and ?without=drugs,self_harm.
+ *
+ * @param query - the query string being built; changed in place
+ * @param request - the list
+ */
+function setReaderChoices(query: URLSearchParams, request: ListRequest): void {
+  if (request.highestRating != null) query.set('upto', request.highestRating);
+  if (request.leftOutLabels !== undefined && request.leftOutLabels.length > 0) {
+    query.set('without', request.leftOutLabels.join(','));
+  }
 }
 
 /**
@@ -200,6 +220,36 @@ function lengthFrom(value: string | null): StoryLength | null {
 }
 
 /**
+ * "Leave out" from the address (user story 1.5): the known labels in ?without=, in the form's
+ * order; unknown words are dropped.
+ *
+ * @param value - ?without=
+ * @returns the labels to leave out, possibly none
+ */
+function leftOutLabelsFrom(value: string | null): StoryRatingReason[] {
+  const asked = (value ?? '').split(',');
+  return storyRatingReasons.filter((reason) => asked.includes(reason));
+}
+
+/**
+ * "Ratings up to" and "Leave out" from the address, left out entirely when not set, so a list
+ * without them keeps the same request (and the same cached page) as before (user story 1.5).
+ *
+ * @param search - the query string
+ * @returns the choices that are set
+ */
+function readerChoicesFrom(
+  search: URLSearchParams,
+): Pick<ListRequest, 'highestRating' | 'leftOutLabels'> {
+  const highestRating = ratingFrom(search.get('upto'));
+  const leftOutLabels = leftOutLabelsFrom(search.get('without'));
+  return {
+    ...(highestRating === null ? {} : { highestRating }),
+    ...(leftOutLabels.length === 0 ? {} : { leftOutLabels }),
+  };
+}
+
+/**
  * The Genre filter from the address (S1-E3-01): a genre key; anything else counts as no filter.
  * A key that names no genre simply finds no story.
  *
@@ -277,6 +327,8 @@ export function requestFromAddress(
     // User story 1.8: the search's Rating and Length filters, and the Genre filter (S1-E3-01),
     // only when the address has them.
     ...rangeFiltersFrom(search),
+    // User story 1.5: "Ratings up to" and "Leave out", only when the address has them.
+    ...readerChoicesFrom(search),
   };
 }
 

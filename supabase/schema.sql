@@ -16395,7 +16395,7 @@ COMMENT ON FUNCTION "public"."brand_slot_json"("brand_row" "public"."brand_asset
 
 
 
-CREATE OR REPLACE FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text" DEFAULT NULL::"text", "category_slug" "text" DEFAULT NULL::"text", "completion" "public"."completion_status" DEFAULT NULL::"public"."completion_status", "language" "text" DEFAULT NULL::"text", "sort_order" "text" DEFAULT NULL::"text", "page_size" integer DEFAULT 21, "page_offset" integer DEFAULT 0, "popular_in" "text" DEFAULT NULL::"text", "story_rating" "public"."story_rating" DEFAULT NULL::"public"."story_rating", "story_length" "text" DEFAULT NULL::"text", "genre_slug" "text" DEFAULT NULL::"text", "languages_first" "text" DEFAULT NULL::"text") RETURNS "jsonb"
+CREATE OR REPLACE FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text" DEFAULT NULL::"text", "category_slug" "text" DEFAULT NULL::"text", "completion" "public"."completion_status" DEFAULT NULL::"public"."completion_status", "language" "text" DEFAULT NULL::"text", "sort_order" "text" DEFAULT NULL::"text", "page_size" integer DEFAULT 21, "page_offset" integer DEFAULT 0, "popular_in" "text" DEFAULT NULL::"text", "story_rating" "public"."story_rating" DEFAULT NULL::"public"."story_rating", "story_length" "text" DEFAULT NULL::"text", "genre_slug" "text" DEFAULT NULL::"text", "languages_first" "text" DEFAULT NULL::"text", "highest_rating" "public"."story_rating" DEFAULT NULL::"public"."story_rating", "left_out_labels" "public"."story_rating_reason"[] DEFAULT NULL::"public"."story_rating_reason"[]) RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $_$
@@ -16459,6 +16459,10 @@ begin
     where public.story_matches_list_filters(listed_rows.id, listed_rows.rating, story_rating, story_length)
       -- S1-E3-01 (Robert, 26 Nov 2026): one genre, through the GIN index on genre_slugs.
       and (genre_slug is null or listed_rows.genre_slugs @> array[genre_slug])
+      -- User story 1.5 (board A05): a rating no higher than the one picked, and none of the labels
+      -- the reader leaves out.
+      and public.story_passes_reader_choices(listed_rows.rating, listed_rows.rating_reasons,
+                                             highest_rating, left_out_labels)
   ),
   numbered as (
     select listed.id, count(*) over () as list_total, row_number() over (order by
@@ -16515,17 +16519,19 @@ begin
     select count(*) into total
     from public.listed_stories(list_kind, list_key, category_slug, completion, language) as listed_rows
     where public.story_matches_list_filters(listed_rows.id, listed_rows.rating, story_rating, story_length)
-      and (genre_slug is null or listed_rows.genre_slugs @> array[genre_slug]);
+      and (genre_slug is null or listed_rows.genre_slugs @> array[genre_slug])
+      and public.story_passes_reader_choices(listed_rows.rating, listed_rows.rating_reasons,
+                                             highest_rating, left_out_labels);
   end if;
   return jsonb_build_object('total', total, 'stories', page, 'popular_in', ranked_country);
 end;
 $_$;
 
 
-ALTER FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[]) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text") IS 'One page of a story list (Discover shelves, category, tag and See all pages, search) with its total, in the reader''s sort; popular by default, optionally by one country''s ranking, one rating, one length and one genre, optionally with some languages first (S1-E5-01, S1-E5-02, S1-E5-03, MARKETS-2d, user story 1.8, S1-E3-01, CLASSICS-ORDER).';
+COMMENT ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[]) IS 'One page of a story list (Discover shelves, category, tag and See all pages, search) with its total, in the reader''s sort; popular by default, optionally by one country''s ranking, one rating or ratings up to one, one length, one genre and without some labels, optionally with some languages first (S1-E5-01, S1-E5-02, S1-E5-03, MARKETS-2d, user stories 1.5 and 1.8, S1-E3-01, CLASSICS-ORDER).';
 
 
 
@@ -55632,6 +55638,25 @@ COMMENT ON FUNCTION "public"."story_page_chapters"("target_story_id" "uuid", "is
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_passes_reader_choices"("story_row_rating" "public"."story_rating", "story_row_reasons" "public"."story_rating_reason"[], "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[]) RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  -- Step 1: the rating, compared in the enum's own order (youngest first).
+  select (highest_rating is null or story_row_rating <= highest_rating)
+    -- Step 2: no shared label; an empty or missing list leaves nothing out.
+    and (coalesce(cardinality(left_out_labels), 0) = 0
+         or not (coalesce(story_row_reasons, '{}') && left_out_labels));
+$$;
+
+
+ALTER FUNCTION "public"."story_passes_reader_choices"("story_row_rating" "public"."story_rating", "story_row_reasons" "public"."story_rating_reason"[], "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_passes_reader_choices"("story_row_rating" "public"."story_rating", "story_row_reasons" "public"."story_rating_reason"[], "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[]) IS 'Internal: whether a story passes the Ratings up to and Leave out choices of a story list (user story 1.5).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_plan"("story_slug" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -74892,9 +74917,9 @@ REVOKE ALL ON FUNCTION "public"."brand_slot_json"("brand_row" "public"."brand_as
 
 
 
-REVOKE ALL ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text") TO "anon";
-GRANT ALL ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[]) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[]) TO "anon";
+GRANT ALL ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[]) TO "authenticated";
 
 
 
@@ -80246,6 +80271,10 @@ GRANT ALL ON FUNCTION "public"."story_opening_edition"("story_slug" "text") TO "
 
 
 REVOKE ALL ON FUNCTION "public"."story_page_chapters"("target_story_id" "uuid", "is_owner" boolean) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_passes_reader_choices"("story_row_rating" "public"."story_rating", "story_row_reasons" "public"."story_rating_reason"[], "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[]) FROM PUBLIC;
 
 
 

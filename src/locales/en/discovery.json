@@ -94,7 +94,22 @@
     "mostReadIn": "Most read in {{genre}}",
     "genreStories": "{{genre}} stories",
     "tagEmpty": "No stories use #{{tag}} yet",
-    "backToRead": "Back to Read"
+    "backToRead": "Back to Read",
+    "ratingUpTo": "Ratings up to",
+    "upToMyAge": "Up to my age",
+    "ratingUpToHint": "Ratings above your age never show, whatever you pick.",
+    "upToRating": "Up to {{rating}}",
+    "length": "Length",
+    "anyLength": "Any length",
+    "lengths": {
+      "short": "Under 10 chapters",
+      "long": "10 chapters or more"
+    },
+    "leaveOut": "Leave out",
+    "leaveOutHint": "Stories rated 16+ or 18+ for these reasons stay off the list.",
+    "leavingOut_one": "Leaving out {{count}} label",
+    "leavingOut_few": "Leaving out {{count}} labels",
+    "leavingOut_other": "Leaving out {{count}} labels"
   },
   "sort": {
     "relevance": "Best match",

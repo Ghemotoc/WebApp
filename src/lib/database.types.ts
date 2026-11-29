@@ -13697,8 +13697,10 @@ export type Database = {
           category_slug?: string;
           completion?: Database['public']['Enums']['completion_status'];
           genre_slug?: string;
+          highest_rating?: Database['public']['Enums']['story_rating'];
           language?: string;
           languages_first?: string;
+          left_out_labels?: Database['public']['Enums']['story_rating_reason'][];
           list_key?: string;
           list_kind: string;
           page_offset?: number;
@@ -19209,6 +19211,15 @@ export type Database = {
       };
       story_opening_edition: { Args: { story_slug: string }; Returns: Json };
       story_page_chapters: { Args: { is_owner: boolean; target_story_id: string }; Returns: Json };
+      story_passes_reader_choices: {
+        Args: {
+          highest_rating: Database['public']['Enums']['story_rating'];
+          left_out_labels: Database['public']['Enums']['story_rating_reason'][];
+          story_row_rating: Database['public']['Enums']['story_rating'];
+          story_row_reasons: Database['public']['Enums']['story_rating_reason'][];
+        };
+        Returns: boolean;
+      };
       story_plan: { Args: { story_slug: string }; Returns: Json };
       story_plan_chapters: { Args: { plan_story_id: string }; Returns: Json };
       story_plan_visibility: { Args: { story_slug: string }; Returns: Json };
