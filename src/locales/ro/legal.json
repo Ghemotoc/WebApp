@@ -42,13 +42,7 @@
   "fallbackLanguage": "Acest text nu este încă disponibil în limba ta, așa că îl arătăm în engleză.",
   "summaryHeading": "Pe scurt",
   "shortVersion": "Pe scurt",
-  "fullTextDraft": "Text complet · ciornă pentru avocat",
   "fullText": "Text complet",
-  "proposedSection": "Secțiune propusă",
-  "afterTheTest": {
-    "label": "După testul cu invitație",
-    "explanation": "Părțile marcate „După testul cu invitație” descriu lucruri care încep doar după testul cu invitație. Testul este pentru adulții invitați, așa că verificarea vârstei, acordul unui părinte sau tutore și unele funcții nu sunt încă pornite."
-  },
   "history": {
     "heading": "Istoricul versiunilor",
     "item": "Versiunea {{version}} · {{date}}",

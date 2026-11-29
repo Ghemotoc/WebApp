@@ -92,13 +92,15 @@ describe('LegalCentrePage', () => {
     );
   });
 
-  it('marks a line that applies only after the invited test, and explains the label', () => {
+  it('shows no drafting notes: no after-the-test label, explanation or proposed-section tag (AUDIT-1)', () => {
     loadedVersions([version('en')]);
     openLegalCentre('/legal/terms');
-    expect(screen.getByText('After the invited test')).toBeInTheDocument();
-    expect(
-      screen.getByText(/describe things that start only after the invited test/),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/You must be 13 or older\./)).toBeInTheDocument();
+    expect(screen.queryByText('After the invited test')).not.toBeInTheDocument();
+    expect(screen.queryByText(/start only after the invited test/)).not.toBeInTheDocument();
+    expect(screen.queryByText('Proposed section')).not.toBeInTheDocument();
+    expect(screen.queryByText(/draft for lawyer review/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/afterTheInvitedTest/)).not.toBeInTheDocument();
   });
 
   it('highlights a placeholder that is still to be decided', () => {

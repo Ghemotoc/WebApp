@@ -5,7 +5,7 @@
  * What it shows: two columns from a tablet up, as on board J08 (user stories, bundle 10). The main
  * column holds the title and the board's one-line introduction; the status line (draft, version,
  * date, languages); notes when the text is a draft translation, when it is shown in English because
- * the reader's language has none yet, and what "After the invited test" means; the document's own
+ * the reader's language has none yet (drafting notes stay off the page, AUDIT-1); the document's own
  * "In short" in the same tinted box as each section's; then the sections one under another, each
  * with its full text folded. The side column holds the version history and "Questions or a
  * report?". On a phone the side column follows the main one.
@@ -19,7 +19,6 @@ import { brand } from '@/config/brand';
 
 import type { ChosenLegalVersion } from '../lib/chooseLegalVersion';
 import { fillBrandTokens } from '../lib/fillBrandTokens';
-import { afterTheInvitedTestMarker } from '../lib/legalMarks';
 import { formatLegalDate, type LegalDocumentSlug } from '../lib/legalDocumentList';
 import { parseLegalDocument } from '../lib/parseLegalDocument';
 
@@ -102,7 +101,6 @@ export function LegalDocumentView({ documentSlug, chosen }: LegalDocumentViewPro
   // Step 1: fill the brand values, then cut the text into its parts.
   const body = fillBrandTokens(current.body_markdown, brand);
   const parsed = parseLegalDocument(body);
-  const hasAfterTheTestParts = body.includes(afterTheInvitedTestMarker);
   const isDraftTranslation = current.language === 'ro' && !current.is_lawyer_reviewed;
 
   return (
@@ -115,7 +113,6 @@ export function LegalDocumentView({ documentSlug, chosen }: LegalDocumentViewPro
         {/* Notes about the text itself. */}
         {isDraftTranslation && <Notice tone="warning">{t('translationDraft')}</Notice>}
         {chosen.isFallbackLanguage && <Notice tone="info">{t('fallbackLanguage')}</Notice>}
-        {hasAfterTheTestParts && <Notice tone="info">{t('afterTheTest.explanation')}</Notice>}
         {/* The document's own summary, in the tinted box every section's short version uses. */}
         <div className="flex flex-col gap-1 rounded-field bg-tint p-4">
           <h3 className="m-0 type-label font-semibold text-ink-heading">{t('summaryHeading')}</h3>
@@ -125,7 +122,6 @@ export function LegalDocumentView({ documentSlug, chosen }: LegalDocumentViewPro
           <LegalSectionCard
             key={`${section.number ?? 'note'}-${section.title}`}
             section={section}
-            isLawyerReviewed={current.is_lawyer_reviewed}
             textLanguage={current.language}
           />
         ))}

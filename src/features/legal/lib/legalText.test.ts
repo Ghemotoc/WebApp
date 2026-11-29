@@ -58,8 +58,6 @@ describe('parseLegalDocument', () => {
       title: 'Who can join',
       shortMarkdown: '- You must be 13 or older.',
       fullMarkdown: 'The full text.',
-      isProposed: false,
-      isAfterTheTest: false,
     });
   });
 
@@ -67,12 +65,10 @@ describe('parseLegalDocument', () => {
     expect(parsed.sections[1]).toMatchObject({ number: null, shortMarkdown: '' });
   });
 
-  it('reads the Romanian markers, a proposed section and a section that applies after the test', () => {
+  it('reads the Romanian markers and leaves the drafting marker out of the title', () => {
     expect(parsed.sections[2]).toMatchObject({
       number: 9,
       title: 'Your account',
-      isProposed: true,
-      isAfterTheTest: true,
       shortMarkdown: '- Short.',
       fullMarkdown: 'Long.',
     });
