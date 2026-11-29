@@ -442,8 +442,9 @@ test.describe('epic S1-E8 class points journeys (S1-E8-QA2)', () => {
       .getByRole('link', { name: new RegExp(`^${competitionName} ?, Contestant$`) })
       .click();
     const sheet = adult.getByRole('article', { name: 'Certificate' });
-    await expect(sheet.getByText(`“${competitionName}”`, { exact: false }).first()).toBeVisible();
-    await expect(sheet.getByText(/Contestant · \d{4}/)).toBeVisible();
+    // The new sheet (G16): "took part in <competition> with <class>, <month>", the name in bold.
+    await expect(sheet.getByText(/took part in/)).toBeVisible();
+    await expect(sheet.locator('strong', { hasText: competitionName })).toBeVisible();
     await expect(sheet.getByText('teacher', { exact: true })).toBeVisible();
     await adult.context().close();
   });
