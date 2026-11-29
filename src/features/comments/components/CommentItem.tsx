@@ -20,6 +20,7 @@ import { Link } from 'react-router';
 
 import { PersonAvatar } from '@/features/avatars/components/PersonAvatar';
 import type { ChapterAddress } from '@/features/reading/api/likes';
+import { commentElementId } from '@/lib/comment-link';
 import { cn } from '@/lib/utils';
 
 import type { ChapterComment } from '../api/comments';
@@ -118,7 +119,13 @@ function CommentReplies(props: CommentRepliesProps) {
       {comment.replies.length > 0 && (
         <div role="group" aria-label={t('comment.replies', { name })}>
           {comment.replies.map((reply) => (
-            <CommentItem key={reply.id} address={address} comment={reply} isReply />
+            <CommentItem
+              key={reply.id}
+              address={address}
+              comment={reply}
+              isReply
+              isInParagraphThread={props.isInParagraphThread}
+            />
           ))}
         </div>
       )}
@@ -141,6 +148,19 @@ function shownQuote(comment: ChapterComment, isReply: boolean, isQuoteShown: boo
 }
 
 /**
+ * What makes a comment under the chapter a link target (E11): its element ID and a focus it can
+ * take from a script.
+ *
+ * @param comment - the comment
+ * @param isInParagraphThread - true inside a paragraph's thread, which carries neither
+ * @returns the props for its <article>
+ */
+function linkTargetProps(comment: ChapterComment, isInParagraphThread: boolean) {
+  if (isInParagraphThread) return {};
+  return { id: commentElementId(comment.id), tabIndex: -1 };
+}
+
+/**
  * Renders the comment and, for a top-level one, its replies and the reply box.
  *
  * @returns the comment
@@ -160,8 +180,15 @@ export function CommentItem({
   const canReply = !isReply && !isPaused;
   return (
     <article
+      // E11: a link such as "#comment-<id>" brings this comment into view and focuses it. Only the
+      // comments under the chapter carry it: the same comment in an open paragraph thread doesn't,
+      // so an ID is never on the page twice.
+      {...linkTargetProps(comment, isInParagraphThread)}
       aria-label={name}
-      className={cn('flex gap-4', isReply ? 'mt-4 border-t border-hairline pt-4 pl-4' : 'py-4')}
+      className={cn(
+        'flex gap-4 rounded-field',
+        isReply ? 'mt-4 border-t border-hairline pt-4 pl-4' : 'py-4',
+      )}
     >
       {/* 32 px on a comment and a reply alike (CALM-3, design system Avatar/README.md). */}
       <PersonAvatar name={name} handle={comment.author.handle} size="small" />

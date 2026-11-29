@@ -10,7 +10,7 @@
  * CALM-8; the design handover's Step 4, points 5 and 7). No doodles (DoD: none on the reader).
  * Who uses it: src/features/reading/components/ChapterComments.tsx, which fetches this file after
  * the chapter text. What it calls: useChapterComments → chapter_comments(); CommentOrderSelect;
- * CommentComposer; CommentsPausedLine; CommentItem.
+ * CommentComposer; CommentsPausedLine; CommentItem; useLinkedComment (a link to one comment, E11).
  */
 import { useState } from 'react';
 import { Link } from 'react-router';
@@ -24,6 +24,7 @@ import { runningPauseEnd } from '@/lib/comment-pause';
 
 import type { CommentOrder, CommentsPage } from '../api/comments';
 import { useChapterComments } from '../hooks/useChapterComments';
+import { useLinkedComment, type LinkedCommentList } from '../hooks/useLinkedComment';
 import { useCommentsTranslation } from '../registerCommentsTranslations';
 
 import { CommentComposer } from './CommentComposer';
@@ -96,6 +97,22 @@ function CommentEntry({ address, page, pauseEnd }: CommentEntryProps) {
 }
 
 /**
+ * What useLinkedComment needs from the comments (E11).
+ *
+ * @param comments - what useChapterComments answered
+ * @returns whether the first page is in, how many are shown and how to show more
+ */
+function linkedListOf(comments: ReturnType<typeof useChapterComments>): LinkedCommentList {
+  return {
+    isLoaded: comments.firstPage !== null,
+    shownCount: comments.comments.length,
+    hasMore: comments.hasMore,
+    isLoadingMore: comments.isLoadingMore,
+    showMore: comments.showMore,
+  };
+}
+
+/**
  * Renders the section.
  *
  * @param props.address - the chapter the comments are on
@@ -106,6 +123,8 @@ export function CommentsSection({ address }: { address: ChapterAddress }) {
   // Newest first until the reader picks the other order (board B05-ReaderEnd).
   const [order, setOrder] = useState<CommentOrder>('newest');
   const comments = useChapterComments(address, order);
+  // E11: a link such as a notification's "#comment-<id>" opens that comment once it is shown.
+  useLinkedComment(linkedListOf(comments));
   if (comments.loadFailed) return <Notice tone="error">{t('section.loadFailed')}</Notice>;
   const firstPage = comments.firstPage;
   // Grey comment shapes after 300 ms while the first page loads (design books item 15).
