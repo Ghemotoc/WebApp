@@ -2,7 +2,8 @@
  * certificateDate: a date as words in a certificate's language (bundle CLASSES, part e; story
  * S1-E8-12; DoD: dates use locale-aware formatting).
  *
- * Who calls it: CertificateSheet, MyCertificatesPage, PrintedNameForm and VerifyCertificatePage.
+ * Who calls it: CertificateSheet, CertificateSentence, MyCertificatesPage, PrintedNameForm and
+ * VerifyCertificatePage.
  */
 import { writtenLanguageFor } from '@/schemas/interfaceLanguages';
 
@@ -20,6 +21,22 @@ export function certificateDate(isoDate: string, language: CertificateLanguage):
   // English certificates use British dates ("15 June 2027"), like the rest of the interface.
   const locale = language === 'en' ? 'en-GB' : 'ro';
   return new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(new Date(isoDate));
+}
+
+/**
+ * A month and year in a language, such as "noiembrie 2026" or "November 2026": the sheet's sentence
+ * ends with it (board G16, "…with Class 9B, November 2026").
+ *
+ * @param isoDate - the date from the database
+ * @param language - the language to write it in
+ * @returns the month and year as words
+ */
+export function certificateMonth(isoDate: string, language: CertificateLanguage): string {
+  // The same locales as certificateDate, so both dates on a sheet read alike.
+  const locale = language === 'en' ? 'en-GB' : 'ro';
+  return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(
+    new Date(isoDate),
+  );
 }
 
 /**

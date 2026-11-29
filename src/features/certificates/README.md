@@ -16,11 +16,12 @@ Certificate-Participation and Certificate-Winner). Contests (S1-E12-02) will iss
   preview is `CertificateLookPreview.tsx`, since BOOKS-8c). Since G13b the seal shows the cat or the school's crest (`CertificateSeal.tsx`,
   `CertificateSealChoices.tsx`, `CertificateCrestField.tsx`; `api/certificateCrest.ts` and
   `hooks/useCertificateCrest.ts` upload, choose and read it).
-- `lib/certificateDate.ts`: dates in the certificate's language; `lib/pickedResults.ts`: the
+- `lib/certificateDate.ts`: dates (and the sheet's month and year) in the certificate's language; `lib/pickedResults.ts`: the
   teacher's choices as the list the database takes.
 - `components/MyCertificatesPage.tsx` (`/certificates`), `CertificatePage.tsx`
   (`/certificates/:certificateId`) with `PrintedNameForm` and `CertificateSheet` (the A4 page the
-  browser prints or saves as a PDF), `VerifyCertificatePage.tsx` (`/verify`),
+  browser prints or saves as a PDF, drawn to board G16 with `CertificateSentence`, which the
+  teacher's `CertificateLookPreview` shares), `VerifyCertificatePage.tsx` (`/verify`),
   `ClassCertificatesPage.tsx` (`/spaces/:spaceSlug/certificates`) with `ClassResultsForm`, and
   `ClassCertificatesCard` in a class's settings.
 - The staff screen lives with the rest of Schools: `src/features/staff/components/schools/

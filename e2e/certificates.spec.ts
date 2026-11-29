@@ -189,7 +189,7 @@ test.describe('writing certificates (CLASSES-e, S1-E8-12)', () => {
     await expect(page.getByText('Saved.')).toBeVisible();
     const sheet = page.getByRole('article', { name: 'Certificate' });
     await expect(sheet.getByText('Ana Popescu')).toBeVisible();
-    await expect(sheet.getByRole('heading', { name: 'Certificate of achievement' })).toBeVisible();
+    await expect(sheet.getByRole('heading', { name: 'A story well told' })).toBeVisible();
     await expect(sheet.getByText(certificate().code)).toBeVisible();
     // The look the teacher signed with, and a real link to the check page.
     const frame = page.locator('.certificate-sheet');
@@ -204,7 +204,7 @@ test.describe('writing certificates (CLASSES-e, S1-E8-12)', () => {
     await expect(
       page
         .getByRole('article', { name: 'Diplomă' })
-        .getByRole('heading', { name: 'Diplomă de merit' }),
+        .getByRole('heading', { name: 'O poveste bine spusă' }),
     ).toBeVisible();
     await expect(page.getByRole('button', { name: 'Print or save as PDF' })).toBeVisible();
     await page.context().close();
