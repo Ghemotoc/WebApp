@@ -2,14 +2,15 @@
  * ChapterEnd: what follows a chapter's text on the paper (story S1-E4-01a; the simplified design,
  * bundle CALM-5; design handover Step 3, "Reader on wide screens", point 4; board New-Reader).
  *
- * Top row: "End of chapter 14 of 15" (board B02; "End of chapter 14" until the writer marks a
- * last chapter, the CALM-6 rule in lib/chapterPlace.ts) in the meta style on the left and the one main button,
- * "Next: chapter 15", on the right. Under it the quiet Like (S1-E6-03) and "Comment on the
- * chapter", which takes the reader to the comment field under the chapter (it moves focus there),
- * then Share (S1-E4-05, fetched when the row nears the screen) and "Report chapter" (the shared
+ * One row under a hairline, in every reader layout (WIDE-6; board B18, "How it acts" point 7;
+ * Robert, 27 Nov 2026, 18:06 UTC): the quiet Like (S1-E6-03) and "Comment on the chapter", which
+ * takes the reader to the comment field under the chapter (it moves focus there), on the left,
+ * and the one main button, "Next: chapter 15", on the right; on a narrow screen Next wraps to its
+ * own line below. There is no "End of chapter 14 of 15" line any more. Under the row, Share
+ * (S1-E4-05, fetched when the row nears the screen) and "Report chapter" (the shared
  * ReportButton, S1-E10-01, reportable type "chapter" with the chapter's row ID) as text buttons.
- * After the latest chapter: "That's the latest chapter so far." with a way back to the story
- * (and "Next chapter Thursday" while one is scheduled, CALM-6). After the chapter the writer
+ * After the latest chapter: "That's the latest chapter so far." takes Next's place, with a way
+ * back to the story beside Comment (and "Next chapter Thursday" while one is scheduled, CALM-6). After the chapter the writer
  * marked as the last (board B06-ReaderLast; BOOKS B06, user story 2.6): "That's the end of the
  * story." over "Completed · 15 chapters" on the left, and the main button becomes "More by
  * inkwolf", the writer's stories. What next and the More by rows follow under the paper
@@ -53,29 +54,43 @@ function goToCommentField() {
 const mainButton =
   'inline-flex h-11 items-center gap-2 rounded-full button-main px-4 type-body font-semibold no-underline';
 
-/** The top row: where the reader is and the way on (or why there is none yet). */
+/**
+ * The right of the row: Next, or after the latest chapter why there is none yet. The end of a
+ * story has its own row above (StoryEndRow), so nothing here.
+ *
+ * @returns Next, the latest-chapter lines, or nothing
+ */
 function WayOn({ chapter }: { chapter: ReaderChapter }) {
   const { t } = useTranslation('reading');
-  const storyAddress = `/s/${chapter.story.slug}`;
-  // BOOKS B06: the end of the story has a row of its own.
-  if (isStoryEnd(chapter)) return <StoryEndRow chapter={chapter} />;
+  if (isStoryEnd(chapter)) return null;
+  if (chapter.nextCode === null) return <NoNextYet chapter={chapter} />;
   return (
-    <div className="mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-hairline pt-6">
-      <p className="m-0 type-body text-ink-muted">
-        {chapter.lastChapterNumber === null
-          ? t('reader.endOfChapter', { number: chapter.number })
-          : t('reader.endOfChapterOf', {
-              number: chapter.number,
-              total: chapter.lastChapterNumber,
-            })}
-      </p>
-      {chapter.nextCode !== null ? (
-        <Link to={`${storyAddress}/${chapter.nextCode}`} className={mainButton}>
-          {t('reader.readNext', { number: chapter.number + 1 })}
-          <ForwardArrowIcon />
+    <Link to={`/s/${chapter.story.slug}/${chapter.nextCode}`} className={mainButton}>
+      {t('reader.readNext', { number: chapter.number + 1 })}
+      <ForwardArrowIcon />
+    </Link>
+  );
+}
+
+/**
+ * The left of the row: Like and "Comment on the chapter", and after the latest chapter so far a
+ * way back to the story (the end of a story has "More by" instead).
+ *
+ * @returns the quiet buttons
+ */
+function ChapterActions({ chapter }: { chapter: ReaderChapter }) {
+  const { t } = useTranslation('reading');
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <LikeButton address={{ storySlug: chapter.story.slug, chapterCode: chapter.code }} />
+      <button type="button" onClick={goToCommentField} className={quietButton}>
+        <CommentIcon />
+        {t('reader.commentOnChapter')}
+      </button>
+      {chapter.nextCode === null && !isStoryEnd(chapter) && (
+        <Link to={`/s/${chapter.story.slug}`} className={quietButton}>
+          {t('reader.backToStory')}
         </Link>
-      ) : (
-        <NoNextYet chapter={chapter} />
       )}
     </div>
   );
@@ -122,26 +137,24 @@ function NoNextYet({ chapter }: { chapter: ReaderChapter }) {
 /**
  * Renders the end of the chapter.
  *
- * @returns the way on, the quiet buttons, Share and Report, and class points
+ * @returns the row of Like, Comment and Next, then Share and Report, and class points
  */
 export function ChapterEnd({ chapter }: { chapter: ReaderChapter }) {
   const { t } = useTranslation('reading');
-  const storyAddress = `/s/${chapter.story.slug}`;
+  const isEnd = isStoryEnd(chapter);
   return (
     <>
-      <WayOn chapter={chapter} />
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <LikeButton address={{ storySlug: chapter.story.slug, chapterCode: chapter.code }} />
-        <button type="button" onClick={goToCommentField} className={quietButton}>
-          <CommentIcon />
-          {t('reader.commentOnChapter')}
-        </button>
-        {/* After the latest chapter so far, a way back; the end of a story has "More by". */}
-        {chapter.nextCode === null && !isStoryEnd(chapter) && (
-          <Link to={storyAddress} className={quietButton}>
-            {t('reader.backToStory')}
-          </Link>
-        )}
+      {/* BOOKS B06: the end of the story keeps its own row first. */}
+      {isEnd && <StoryEndRow chapter={chapter} />}
+      <div
+        className={
+          isEnd
+            ? 'mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3'
+            : 'mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-hairline pt-6'
+        }
+      >
+        <ChapterActions chapter={chapter} />
+        <WayOn chapter={chapter} />
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
         <ShareButtonWhenNear chapter={toSharedChapter(chapter)} />
