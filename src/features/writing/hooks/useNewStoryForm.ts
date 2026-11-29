@@ -12,6 +12,7 @@
  */
 import { useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams, type NavigateFunction } from 'react-router';
 
 import { requireClient } from '@/features/account/hooks/useMyNames';
@@ -28,19 +29,37 @@ import { toStoryFieldErrors, type StoryAnswers, type StoryFieldErrors } from './
 import { myStoriesKey } from './useMyStories';
 
 /**
- * What the form starts with: Romanian (the first market), no category picked (the writer
+ * The language a new story starts in: the language the writer is using the site in, so a
+ * writer on the English site starts in English (tester feedback, 29 Nov 2026: "The story
+ * language defaulted to Romanian on the UK English site"). Only the base language counts
+ * ("en-GB" becomes "en"), because the story's language list holds ISO 639-1 codes; with no
+ * interface language yet, Romanian (the first market).
+ *
+ * @param interfaceLanguage - i18next's resolved language, such as "en" or "ro"; may be undefined
+ * @returns a two-letter language code
+ */
+export function startingStoryLanguage(interfaceLanguage: string | undefined): string {
+  // Step 1: keep only the part before a region ("en-GB" → "en").
+  const baseLanguage = (interfaceLanguage ?? '').split('-')[0]?.toLowerCase() ?? '';
+  // Step 2: a two-letter code is used as it is; anything else falls back to Romanian.
+  return /^[a-z]{2}$/.test(baseLanguage) ? baseLanguage : 'ro';
+}
+
+/**
+ * What the form starts with: the writer's interface language (startingStoryLanguage()), no category picked (the writer
  * chooses one; Robert, 27 Nov 2026, 18:05 UTC: "It shouldn't be preselected by default"), a
  * fresh story ID, the defaults a new story gets (Ongoing, comments on; S1-E3-05) and no labels
  * ticked (S1-E3-06).
  *
+ * @param languageCode - the story language to start with
  * @returns the empty answers
  */
-function emptyAnswers(): StoryAnswers {
+function emptyAnswers(languageCode: string): StoryAnswers {
   return {
     storyId: crypto.randomUUID(),
     title: '',
     blurb: '',
-    languageCode: 'ro',
+    languageCode,
     // FORMS-1: empty until the writer picks; the schema says "Choose a category" otherwise.
     categorySlug: '',
     tags: [],
@@ -157,7 +176,11 @@ function mistakesIn(
  *   | null), submit, isSubmitting
  */
 export function useNewStoryForm() {
-  const [answers, setAnswers] = useState<StoryAnswers>(emptyAnswers);
+  const { i18n } = useTranslation();
+  // The story starts in the language the writer reads the site in (only on the first render).
+  const [answers, setAnswers] = useState<StoryAnswers>(() =>
+    emptyAnswers(startingStoryLanguage(i18n.resolvedLanguage ?? i18n.language)),
+  );
   const [errors, setErrors] = useState<StoryFieldErrors>({});
   const [formError, setFormError] = useState<'notActive' | 'createFailed' | null>(null);
   const { userId } = useSession();

@@ -113,6 +113,18 @@ test.describe('poem layout (LAYOUTS-4)', () => {
       `### The register\n\nEvery Thursday the cage goes down  \n${NBSP.repeat(4)}and every Thursday I count it:\n\nNobody signed the note.`,
     );
 
+    // The Preview keeps the gap between the two stanzas (tester feedback, 29 Nov 2026: it ran
+    // them into one block, because the paragraph margin beat the gap between blocks).
+    // The editor bar's Preview (the publish panel, which has one too, is closed here).
+    await page.getByRole('button', { name: 'Preview', exact: true }).first().click();
+    const previewStanzas = page.getByRole('dialog').locator('.tmc-poem p');
+    await expect(previewStanzas).toHaveCount(2);
+    const stanzaGap = await previewStanzas
+      .nth(1)
+      .evaluate((stanza) => getComputedStyle(stanza).marginTop);
+    expect(stanzaGap).toBe('18px');
+    await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
+
     // Centre, from the panel: saved, and the bar's Centre shows as pressed.
     await panel.getByText('Centre', { exact: true }).click();
     await expect.poll(() => storedColumn('poem_alignment')).toBe('centre');

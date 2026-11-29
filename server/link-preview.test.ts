@@ -241,6 +241,18 @@ describe('the page a shared link serves', () => {
     );
   });
 
+  it("words a classic in any language but Romanian in English, keeping the book's own language on its title and blurb", async () => {
+    const { html } = await open('/s/statia-meteo', { ...storyPage, languageCode: 'ru' });
+    expect(html).toContain(
+      '<meta name="description" content="Read for free Stația meteo, a mister story by Lia Scrie, on Brand. Bunica notează vremea.">',
+    );
+    expect(html).toContain(
+      '<footer lang="en"><p>Read for free <cite lang="ru">Stația meteo</cite>',
+    );
+    expect(html).toContain('<p lang="ru">Bunica notează vremea.</p>');
+    expect(html).not.toContain('Citește gratuit');
+  });
+
   it('calls a poem a poem, an essay an essay, and adds only "For mature readers" for 18+', async () => {
     const poem = await open('/s/statia-meteo', {
       ...storyPage,
