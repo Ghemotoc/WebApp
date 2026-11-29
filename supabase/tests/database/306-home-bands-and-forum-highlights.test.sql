@@ -15,7 +15,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(15);
+select plan(16);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -46,6 +46,12 @@ select is((select public.cms_home_page_problems(content || jsonb_build_object('f
            where content_kind = 'home_page' and entry_key = 'home' and market_code is null
              and language_code = 'en' and user_id is null),
   '{}'::text[], 'a footer note is no longer checked, as nothing shows it');
+
+-- Tidy-up: an English page that still carries a footer note doesn't hold back a translation
+-- saved without one, so Romanian visitors keep their own page (website_content(), LOCALISE-2).
+select ok(public.cms_is_fully_translated('{"lede": "Publică povești"}'::jsonb,
+  '{"lede": "Publish stories", "footerNote": "A free website"}'::jsonb),
+  'a translation without the retired footer note still counts as fully translated');
 select ok((select bool_and(not (content::text ~* 'parent|părinte|consimț|consent'))
            from public.cms_versions
            where content_kind = 'home_page' and entry_key = 'home' and user_id is null),

@@ -3,6 +3,10 @@
  * follow-up): the home page's "footer note" is no longer shown anywhere since the design footer
  * (NIGHT-2) took the site's line from the locale files, so staff no longer edit it.
  * - cms_home_page_problems(): as in LOOK-3, without the footer note's length check.
+ * - cms_is_fully_translated(): as in LOCALISE-2, and it no longer asks a translation for the
+ *   footer note. Without this, the first Romanian version saved without the note would count as
+ *   unfinished against the English page that still has it, and visitors would get the whole
+ *   English page (found by e2e/epic-s1-e11.spec.ts, journey 2).
  * Saved versions keep whatever note they had: they are history, and the app reads the page without
  * it (src/schemas/websiteContent.ts), so the note simply drops out the next time a version is saved.
  * Who calls it: cms_content_problems(), when staff save or publish a version of the home page.
@@ -66,3 +70,64 @@ $$;
 
 comment on function public.cms_home_page_problems(jsonb) is
   'Internal: the home page''s field checks (S1-E11-06), with the optional "Your rights" card (LOOK-2) and four bands (LOOK-3).';
+
+/**
+ * cms_is_fully_translated: whether a translation leaves nothing to the English page (LOCALISE-2,
+ * unchanged except Step 3).
+ *
+ * @param translation - the translation's content (or one field of it); null when it is missing
+ * @param english_page - the English content of the same entry (or the same field of it); null
+ *   when there is none
+ * @returns true when every text the English page has written is also written in the translation;
+ *   the optional search fields ("search") and the retired footer note ("footerNote") are left out
+ * Where it fits: website_content(), to decide between the translation and the whole English page.
+ * Raises nothing, whatever shape either side has.
+ */
+create or replace function public.cms_is_fully_translated(translation jsonb, english_page jsonb)
+returns boolean
+language plpgsql
+immutable
+set search_path = ''
+as $$
+begin
+  -- Step 1: nothing in English to compare with: nothing is missing.
+  if english_page is null or english_page = 'null'::jsonb then return true; end if;
+  -- Step 2: an English text asks for a text in the translation, unless the English one is empty.
+  if jsonb_typeof(english_page) = 'string' then
+    if btrim(english_page #>> '{}') = '' then return true; end if;
+    return translation is not null
+      and jsonb_typeof(translation) = 'string'
+      and btrim(translation #>> '{}') <> '';
+  end if;
+  -- Step 3: an object is checked field by field. A translation of another shape has no fields.
+  -- The search fields ("search", SEO-1b) are optional extras with defaults of their own, and the
+  -- footer note ("footerNote") is no longer shown or edited (this tidy-up), though older English
+  -- versions still carry it; neither holds a translation back.
+  if jsonb_typeof(english_page) = 'object' then
+    return not exists (
+      select 1
+      from jsonb_each(english_page) as fields (name, english_value)
+      where fields.name not in ('search', 'footerNote')
+        and not public.cms_is_fully_translated(
+        case when jsonb_typeof(translation) = 'object' then translation -> fields.name end,
+        fields.english_value)
+    );
+  end if;
+  -- Step 4: a list is checked item by item, so a shorter translated list is not complete.
+  if jsonb_typeof(english_page) = 'array' then
+    return not exists (
+      select 1
+      from jsonb_array_elements(english_page) with ordinality as items (english_value, place)
+      where not public.cms_is_fully_translated(
+        case when jsonb_typeof(translation) = 'array' then translation -> (items.place - 1)::int end,
+        items.english_value)
+    );
+  end if;
+  -- Step 5: numbers and switches are settings, not words to translate.
+  return true;
+end;
+$$;
+
+comment on function public.cms_is_fully_translated(jsonb, jsonb) is
+  'Internal: true when a translation has every text its English page has, leaving out the search fields and the retired footer note (LOCALISE-2, tidy-up).';
+revoke execute on function public.cms_is_fully_translated(jsonb, jsonb) from public, anon, authenticated;
