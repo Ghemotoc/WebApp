@@ -56,7 +56,8 @@
       "minutes_other": "{{count}} de minute de citit",
       "minutesShort_one": "{{count}} min",
       "minutesShort_few": "{{count}} min",
-      "minutesShort_other": "{{count}} de min"
+      "minutesShort_other": "{{count}} de min",
+      "comingSoon": "Ghidurile de scris apar în curând."
     },
     "tools": {
       "eyebrow": "Instrumente",

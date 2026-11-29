@@ -56,7 +56,8 @@
       "minutes_other": "{{count}} min read",
       "minutesShort_one": "{{count}} min",
       "minutesShort_few": "{{count}} min",
-      "minutesShort_other": "{{count}} min"
+      "minutesShort_other": "{{count}} min",
+      "comingSoon": "Writing guides are coming soon."
     },
     "tools": {
       "eyebrow": "Tools",
