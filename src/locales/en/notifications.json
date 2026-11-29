@@ -109,7 +109,8 @@
     "forumReply_one": "replied in “{{title}}”.",
     "forumReply_few": "replied in “{{title}}”.",
     "forumReply_other": "replied in “{{title}}”.",
-    "assignmentDue": "“{{title}}” is due within a day."
+    "assignmentDue": "“{{title}}” is due within a day.",
+    "staffChangedProfile": "we changed the {{detail}} on this account."
   },
   "grouped": {
     "reactions_one": "{{count}} reaction",
@@ -181,7 +182,8 @@
     "seeMyRank": "See rank",
     "seePrivacy": "See privacy settings",
     "startExploring": "Start exploring",
-    "openThread": "Open the thread"
+    "openThread": "Open the thread",
+    "openSettings": "Open Settings"
   },
   "unread": "Unread",
   "empty": {
@@ -307,5 +309,14 @@
     "writer": "Writer",
     "storyteller": "Storyteller",
     "novelist": "Novelist"
+  },
+  "profileChangeDetails": {
+    "handle": "username",
+    "pen_name": "pen name",
+    "bio": "bio",
+    "avatar": "avatar",
+    "country": "country",
+    "locale": "language",
+    "account": "details"
   }
 }

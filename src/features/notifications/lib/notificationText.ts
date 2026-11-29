@@ -21,6 +21,7 @@ import { homeCommentInvitedText } from './homeCommentInvitedText';
 import { liveSessionSoonText } from './liveSessionSoonText';
 import { rankReachedText } from './rankReachedText';
 import { pictureOpenedText } from './pictureOpenedText';
+import { profileChangeText } from './profileChangeText';
 import { staffChangeText } from './staffChangeText';
 
 /** A row's words and link. */
@@ -703,6 +704,7 @@ const teamTextFor: Partial<
   class_readers_choice: classCompetitionText,
   class_competition_results: classCompetitionText,
   story_changed_by_staff: staffChangeText,
+  profile_changed_by_staff: profileChangeText,
   data_request_confirm: dataRequestNoticeText,
   data_request_extended: dataRequestNoticeText,
   data_request_copy_ready: dataRequestNoticeText,

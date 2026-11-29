@@ -773,7 +773,8 @@ CREATE TYPE "public"."notification_kind" AS ENUM (
     'class_readers_choice',
     'comments_resumed',
     'story_completed',
-    'space_moderator_invited'
+    'space_moderator_invited',
+    'profile_changed_by_staff'
 );
 
 
@@ -7848,6 +7849,36 @@ COMMENT ON FUNCTION "public"."admin_mark_support_spam"("ticket_number" bigint, "
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_member_details"("target_user_id" "uuid") RETURNS TABLE("handle" "text", "pen_name" "text", "bio" "text", "country_code" "text", "locale" "text", "has_own_avatar" boolean)
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: owner, admin, moderator and support, in a staff session.
+  if not public.staff_may('users', 'view') then
+    raise exception 'Only staff with the Users area can read account details.'
+      using errcode = 'insufficient_privilege', hint = 'not_allowed';
+  end if;
+  -- Step 2: the live account's details.
+  return query
+    select profiles.handle, profiles.pen_name, profiles.bio, profiles.country_code, profiles.locale,
+           (profiles.avatar_picture_id is not null or profiles.avatar_recipe is not null)
+    from public.profiles
+    where profiles.id = target_user_id and profiles.deleted_at is null;
+  if not found then
+    raise exception 'There is no such account.' using errcode = 'check_violation', hint = 'no_such_account';
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_member_details"("target_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_member_details"("target_user_id" "uuid") IS 'The account details staff may see and change, never the year of birth (ADMIN-EDIT).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_merge_support_tickets"("source_number" bigint, "target_number" bigint) RETURNS bigint
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -12159,6 +12190,60 @@ ALTER FUNCTION "public"."admin_set_market"("market_country" "text", "new_status"
 
 
 COMMENT ON FUNCTION "public"."admin_set_market"("market_country" "text", "new_status" "public"."market_status", "new_legal_check" "public"."legal_check_status") IS 'Changes a market''s status and legal check; opening is the owner''s; logged (S1-E11-05).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_set_member_detail"("target_user_id" "uuid", "detail_name" "text", "new_value" "text", "reason_given" "text") RETURNS "text"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  cleaned text := public.clean_member_detail(detail_name, new_value);
+  profile_row public.profiles;
+  old_value text;
+  problem text;
+  change_id uuid;
+begin
+  -- Step 1: the shared checks (role, own account, reason, live account), then a known detail.
+  perform public.require_account_action_allowed(target_user_id, reason_given);
+  if detail_name is null or detail_name not in ('handle', 'pen_name', 'bio', 'avatar', 'country', 'locale') then
+    raise exception 'Staff can change the username, pen name, bio, avatar, country and language only.'
+      using errcode = 'invalid_parameter_value', hint = 'unknown_detail';
+  end if;
+  -- Step 2: the value must pass the member's own rules and be a real change.
+  select * into profile_row from public.profiles where profiles.id = target_user_id for update;
+  old_value := public.current_member_detail(profile_row, detail_name);
+  if old_value is not distinct from cleaned then
+    raise exception 'That is already the account''s value.' using errcode = 'check_violation', hint = 'unchanged';
+  end if;
+  problem := public.member_detail_problem(target_user_id, detail_name, cleaned);
+  if problem is not null then
+    raise exception 'That value can''t be saved: %.', problem using errcode = 'check_violation', hint = problem;
+  end if;
+  -- Step 3: save it.
+  perform public.write_member_detail(target_user_id, detail_name, cleaned);
+  -- Step 4: the record, the audit row and the notice, in the same transaction.
+  insert into public.profile_staff_changes (user_id, changed_by_user_id, detail, reason_text, before_value, after_value)
+  values (target_user_id, (select auth.uid()), detail_name, btrim(reason_given), old_value, cleaned)
+  returning id into change_id;
+  perform public.log_staff_action(
+    'account.detail_changed_by_staff', 'profiles', target_user_id::text, target_user_id, btrim(reason_given),
+    jsonb_build_object(detail_name, old_value), jsonb_build_object(detail_name, cleaned));
+  insert into public.notifications (user_id, kind, profile_change_id, is_required)
+  values (target_user_id, 'profile_changed_by_staff', change_id, true);
+  return cleaned;
+exception
+  -- Two saves of look-alike usernames at once: the unique index lets one through.
+  when unique_violation then
+    raise exception 'That username is taken.' using errcode = 'check_violation', hint = 'taken';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_set_member_detail"("target_user_id" "uuid", "detail_name" "text", "new_value" "text", "reason_given" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_set_member_detail"("target_user_id" "uuid", "detail_name" "text", "new_value" "text", "reason_given" "text") IS 'Staff change one account detail with a reason: logged, recorded and the member told (ADMIN-EDIT).';
 
 
 
@@ -21148,6 +21233,27 @@ COMMENT ON FUNCTION "public"."clean_mail_text"("raw_text" "text", "longest" inte
 
 
 
+CREATE OR REPLACE FUNCTION "public"."clean_member_detail"("detail_name" "text", "typed_value" "text") RETURNS "text"
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select case detail_name
+    when 'pen_name' then public.normalise_pen_name(typed_value)
+    when 'bio' then btrim(public.normalise_romanian_letters(coalesce(typed_value, '')))
+    when 'country' then upper(btrim(coalesce(typed_value, '')))
+    when 'avatar' then null
+    else btrim(coalesce(typed_value, ''))
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."clean_member_detail"("detail_name" "text", "typed_value" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."clean_member_detail"("detail_name" "text", "typed_value" "text") IS 'Internal: cleans a detail staff typed the way the member''s own forms do (ADMIN-EDIT).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."clean_reading_list_name"("typed_name" "text") RETURNS "text"
     LANGUAGE "plpgsql" IMMUTABLE
     SET "search_path" TO ''
@@ -23906,6 +24012,29 @@ COMMENT ON FUNCTION "public"."create_story_character"("story_slug" "text", "char
 
 
 
+CREATE OR REPLACE FUNCTION "public"."current_member_detail"("profile_row" "public"."profiles", "detail_name" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case detail_name
+    when 'handle' then profile_row.handle
+    when 'pen_name' then profile_row.pen_name
+    when 'bio' then profile_row.bio
+    when 'country' then profile_row.country_code
+    when 'locale' then profile_row.locale
+    when 'avatar' then case when profile_row.avatar_picture_id is not null then 'picture'
+                            when profile_row.avatar_recipe is not null then 'drawn' end
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."current_member_detail"("profile_row" "public"."profiles", "detail_name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."current_member_detail"("profile_row" "public"."profiles", "detail_name" "text") IS 'Internal: one account detail''s value as a staff change record keeps it (ADMIN-EDIT).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."custom_role_area_in_reach"("wanted_area" "text", "wanted_access" "text") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -24039,6 +24168,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_held_tables"() RETURNS TABLE("t
     ('list_page_lines', false, 'user_id is the admin who wrote the line under a genre or tag page''s title, not data about their account'),
     ('moderated_items', true, null),
     ('on_call_rota', true, null),
+    ('profile_staff_changes', false, 'each change staff made to the member''s details reaches them as a notification naming the detail and quoting the reason, which is in their export; the record itself also holds the staff member''s user ID and the old value, which the audit log keeps too'),
     ('removed_passages', false, 'the exact words staff removed, which may be someone else''s personal data removed to protect them; the removal itself is in story_revisions'),
     ('safeguarding_referrals', false, 'referrals to the police or a prosecutor; handing them out could harm an investigation (GDPR art. 23; lawyer to check)'),
     ('sanctions', true, null),
@@ -33524,6 +33654,93 @@ COMMENT ON FUNCTION "public"."may_spotlight_writer"("person_id" "uuid") IS 'Inte
 
 
 
+CREATE OR REPLACE FUNCTION "public"."member_country_problem"("target_user_id" "uuid", "candidate" "text") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  place jsonb := public.sign_up_country(jsonb_build_object('country', candidate, 'legal_region', ''));
+  profile_row public.profiles;
+begin
+  -- Step 1: a real code.
+  if place ->> 'country' is null then
+    return 'unknown_country';
+  end if;
+  -- Step 2: the country's age rule for this member (S1-E2-10).
+  select * into profile_row from public.profiles where profiles.id = target_user_id;
+  if public.age_rule_outcome(profile_row.birth_year, profile_row.birth_month,
+       place ->> 'country', place ->> 'region') in ('blocked', 'under_minimum') then
+    return 'under_country_age';
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."member_country_problem"("target_user_id" "uuid", "candidate" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."member_country_problem"("target_user_id" "uuid", "candidate" "text") IS 'Internal: the country checks set_my_country() makes, for a country staff pick for a member (ADMIN-EDIT).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."member_detail_problem"("target_user_id" "uuid", "detail_name" "text", "new_value" "text") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if detail_name = 'handle' then
+    return public.member_handle_problem(target_user_id, new_value);
+  elsif detail_name = 'pen_name' then
+    return nullif(public.check_pen_name(new_value), 'ok');
+  elsif detail_name = 'bio' then
+    -- The table's rule (profiles_bio_length), said plainly.
+    return case when char_length(new_value) > 300 then 'too_long' end;
+  elsif detail_name = 'country' then
+    return public.member_country_problem(target_user_id, new_value);
+  elsif detail_name = 'locale' then
+    return case when not public.is_open_interface_language(new_value) then 'unknown_language' end;
+  end if;
+  -- The avatar takes no value: it goes back to the initials.
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."member_detail_problem"("target_user_id" "uuid", "detail_name" "text", "new_value" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."member_detail_problem"("target_user_id" "uuid", "detail_name" "text", "new_value" "text") IS 'Internal: the checks a new account detail must pass before staff save it (ADMIN-EDIT).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."member_handle_problem"("target_user_id" "uuid", "candidate" "text") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  outcome text := public.check_handle(candidate);
+begin
+  -- check_handle() compares against everyone but the caller (here the staff member), so a
+  -- "taken" answer is read again against everyone but the member.
+  if outcome = 'taken' and not exists (
+      select 1 from public.profiles
+      where profiles.handle_skeleton = public.username_skeleton(candidate)
+        and profiles.id <> target_user_id) then
+    return null;
+  end if;
+  return nullif(outcome, 'ok');
+end;
+$$;
+
+
+ALTER FUNCTION "public"."member_handle_problem"("target_user_id" "uuid", "candidate" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."member_handle_problem"("target_user_id" "uuid", "candidate" "text") IS 'Internal: check_handle() for a username staff type for a member, the member''s own name not counted as taken (ADMIN-EDIT).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."message_age_group"("person" "public"."profiles") RETURNS "text"
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
@@ -37016,6 +37233,7 @@ CREATE OR REPLACE FUNCTION "public"."notification_category"("kind" "public"."not
     when 'certificate_issued' then 'staff'
     when 'class_archived' then 'staff'
     when 'story_changed_by_staff' then 'staff'
+    when 'profile_changed_by_staff' then 'staff'
     when 'data_request_confirm' then 'staff'
     when 'data_request_extended' then 'staff'
     when 'data_request_copy_ready' then 'staff'
@@ -37077,7 +37295,8 @@ CREATE TABLE IF NOT EXISTS "public"."notifications" (
     "landing_page_id" "uuid",
     "writer_rank" "public"."writer_rank",
     "live_session_id" "uuid",
-    "forum_thread_id" "uuid"
+    "forum_thread_id" "uuid",
+    "profile_change_id" "uuid"
 );
 
 
@@ -37130,6 +37349,10 @@ COMMENT ON COLUMN "public"."notifications"."live_session_id" IS 'The live sessio
 
 
 COMMENT ON COLUMN "public"."notifications"."forum_thread_id" IS 'The followed forum thread a forum_reply notification is about (GAPS-16a).';
+
+
+
+COMMENT ON COLUMN "public"."notifications"."profile_change_id" IS 'The staff change to account details a profile_changed_by_staff notice is about (ADMIN-EDIT).';
 
 
 
@@ -37348,6 +37571,9 @@ CREATE OR REPLACE FUNCTION "public"."notification_json"("target" "public"."notif
     'writer_rank', case when target.kind = 'rank_reached' then target.writer_rank end,
     'own_handle', case when target.kind = 'rank_reached'
                     then (select profiles.handle from public.profiles where profiles.id = target.user_id) end,
+    -- ADMIN-EDIT: the account detail staff changed, and why.
+    'profile_change', case when target.kind = 'profile_changed_by_staff'
+                        then public.notification_profile_change_json(target.profile_change_id) end,
     'is_required', target.is_required,
     'is_read', target.read_at is not null,
     'at', target.updated_at);
@@ -37358,6 +37584,23 @@ ALTER FUNCTION "public"."notification_json"("target" "public"."notifications") O
 
 
 COMMENT ON FUNCTION "public"."notification_json"("target" "public"."notifications") IS 'Internal: one notification as the screen draws it, never a user ID (S1-E7-01).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."notification_profile_change_json"("change_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object('detail', changes.detail, 'reason', changes.reason_text, 'value', changes.after_value)
+  from public.profile_staff_changes as changes
+  where changes.id = change_id;
+$$;
+
+
+ALTER FUNCTION "public"."notification_profile_change_json"("change_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."notification_profile_change_json"("change_id" "uuid") IS 'Internal: the detail staff changed and why, for the member''s notice (ADMIN-EDIT).';
 
 
 
@@ -59429,6 +59672,43 @@ COMMENT ON FUNCTION "public"."write_forum_names"("target_forum_id" "uuid", "name
 
 
 
+CREATE OR REPLACE FUNCTION "public"."write_member_detail"("target_user_id" "uuid", "detail_name" "text", "new_value" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  needed_before boolean;
+begin
+  if detail_name = 'handle' then
+    update public.profiles set handle = new_value, handle_changed_at = null where profiles.id = target_user_id;
+  elsif detail_name = 'pen_name' then
+    update public.profiles set pen_name = new_value, pen_name_changed_at = null where profiles.id = target_user_id;
+  elsif detail_name = 'bio' then
+    update public.profiles set bio = new_value where profiles.id = target_user_id;
+  elsif detail_name = 'locale' then
+    update public.profiles set locale = new_value where profiles.id = target_user_id;
+  elsif detail_name = 'avatar' then
+    update public.profiles set avatar_picture_id = null, avatar_recipe = null where profiles.id = target_user_id;
+  elsif detail_name = 'country' then
+    -- A consent the old country didn't ask for starts the 14 days' grace (S1-E2-10, as set_my_country()).
+    needed_before := coalesce(public.needs_country_consent(target_user_id), false);
+    update public.profiles set country_code = new_value, legal_region_code = '', country_chosen_at = now()
+      where profiles.id = target_user_id;
+    if public.needs_country_consent(target_user_id) and not needed_before then
+      update public.profiles set consent_grace_until = now() + interval '14 days' where profiles.id = target_user_id;
+    end if;
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."write_member_detail"("target_user_id" "uuid", "detail_name" "text", "new_value" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."write_member_detail"("target_user_id" "uuid", "detail_name" "text", "new_value" "text") IS 'Internal: saves one checked account detail on a member''s profile (ADMIN-EDIT).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."write_space_forum_names"("target_space_id" "uuid", "name" "text") RETURNS "void"
     LANGUAGE "sql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -62388,6 +62668,29 @@ COMMENT ON SEQUENCE "public"."picture_case_reference_seq" IS 'Numbers the pictur
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."profile_staff_changes" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "changed_by_user_id" "uuid" NOT NULL,
+    "detail" "text" NOT NULL,
+    "reason_text" "text" NOT NULL,
+    "before_value" "text",
+    "after_value" "text",
+    "created_at" timestamp with time zone DEFAULT "clock_timestamp"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "profile_staff_changes_detail_is_known" CHECK (("detail" = ANY (ARRAY['handle'::"text", 'pen_name'::"text", 'bio'::"text", 'avatar'::"text", 'country'::"text", 'locale'::"text"]))),
+    CONSTRAINT "profile_staff_changes_reason_is_written" CHECK ((("btrim"("reason_text") <> ''::"text") AND ("char_length"("reason_text") <= 1000)))
+);
+
+
+ALTER TABLE "public"."profile_staff_changes" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."profile_staff_changes" IS 'kind: staff
+Every staff change to a member''s account details: which detail, who, when, the reason and the before and after (ADMIN-EDIT, Robert 28 Nov 2026). Written only by admin_set_member_detail().';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."quote_cards" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -64828,6 +65131,11 @@ ALTER TABLE ONLY "public"."picture_checks"
 
 
 
+ALTER TABLE ONLY "public"."profile_staff_changes"
+    ADD CONSTRAINT "profile_staff_changes_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."profiles"
     ADD CONSTRAINT "profiles_pkey" PRIMARY KEY ("id");
 
@@ -66279,6 +66587,10 @@ CREATE INDEX "notifications_mail_thread_id_fk_idx" ON "public"."notifications" U
 
 
 
+CREATE INDEX "notifications_profile_change_id_fk_idx" ON "public"."notifications" USING "btree" ("profile_change_id");
+
+
+
 CREATE INDEX "notifications_space" ON "public"."notifications" USING "btree" ("space_id") WHERE ("space_id" IS NOT NULL);
 
 
@@ -66332,6 +66644,14 @@ CREATE INDEX "picture_checks_story_id_idx" ON "public"."picture_checks" USING "b
 
 
 CREATE INDEX "picture_checks_user_id_idx" ON "public"."picture_checks" USING "btree" ("user_id", "created_at" DESC);
+
+
+
+CREATE INDEX "profile_staff_changes_changed_by_idx" ON "public"."profile_staff_changes" USING "btree" ("changed_by_user_id");
+
+
+
+CREATE INDEX "profile_staff_changes_user_id_idx" ON "public"."profile_staff_changes" USING "btree" ("user_id", "created_at" DESC);
 
 
 
@@ -67628,6 +67948,10 @@ CREATE OR REPLACE TRIGGER "picture_checks_refuse_user_id_change" BEFORE UPDATE O
 
 
 CREATE OR REPLACE TRIGGER "picture_checks_set_updated_at" BEFORE UPDATE ON "public"."picture_checks" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "profile_staff_changes_set_updated_at" BEFORE UPDATE ON "public"."profile_staff_changes" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
 
@@ -69424,6 +69748,11 @@ ALTER TABLE ONLY "public"."notifications"
 
 
 ALTER TABLE ONLY "public"."notifications"
+    ADD CONSTRAINT "notifications_profile_change_id_fkey" FOREIGN KEY ("profile_change_id") REFERENCES "public"."profile_staff_changes"("id") ON DELETE SET NULL;
+
+
+
+ALTER TABLE ONLY "public"."notifications"
     ADD CONSTRAINT "notifications_space_id_fkey" FOREIGN KEY ("space_id") REFERENCES "public"."spaces"("id") ON DELETE CASCADE;
 
 
@@ -69515,6 +69844,16 @@ ALTER TABLE ONLY "public"."picture_checks"
 
 ALTER TABLE ONLY "public"."picture_checks"
     ADD CONSTRAINT "picture_checks_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."profile_staff_changes"
+    ADD CONSTRAINT "profile_staff_changes_changed_by_user_id_fkey" FOREIGN KEY ("changed_by_user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."profile_staff_changes"
+    ADD CONSTRAINT "profile_staff_changes_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
 
 
 
@@ -71682,6 +72021,17 @@ COMMENT ON POLICY "picture_checks_select_own" ON "public"."picture_checks" IS 'A
 
 
 
+ALTER TABLE "public"."profile_staff_changes" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "profile_staff_changes_select_staff" ON "public"."profile_staff_changes" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('users'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+COMMENT ON POLICY "profile_staff_changes_select_staff" ON "public"."profile_staff_changes" IS 'Allows owner, admin, moderator and support, in a staff session, to read staff changes to account details; nobody else (ADMIN-EDIT).';
+
+
+
 ALTER TABLE "public"."profiles" ENABLE ROW LEVEL SECURITY;
 
 
@@ -73440,6 +73790,11 @@ GRANT ALL ON FUNCTION "public"."admin_mark_support_spam"("ticket_number" bigint,
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_member_details"("target_user_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_member_details"("target_user_id" "uuid") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_merge_support_tickets"("source_number" bigint, "target_number" bigint) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_merge_support_tickets"("source_number" bigint, "target_number" bigint) TO "authenticated";
 
@@ -73978,6 +74333,11 @@ GRANT ALL ON FUNCTION "public"."admin_set_mail_status"("thread_reference" "text"
 
 REVOKE ALL ON FUNCTION "public"."admin_set_market"("market_country" "text", "new_status" "public"."market_status", "new_legal_check" "public"."legal_check_status") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_set_market"("market_country" "text", "new_status" "public"."market_status", "new_legal_check" "public"."legal_check_status") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_set_member_detail"("target_user_id" "uuid", "detail_name" "text", "new_value" "text", "reason_given" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_set_member_detail"("target_user_id" "uuid", "detail_name" "text", "new_value" "text", "reason_given" "text") TO "authenticated";
 
 
 
@@ -75186,6 +75546,10 @@ REVOKE ALL ON FUNCTION "public"."clean_mail_text"("raw_text" "text", "longest" i
 
 
 
+REVOKE ALL ON FUNCTION "public"."clean_member_detail"("detail_name" "text", "typed_value" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."clean_reading_list_name"("typed_name" "text") FROM PUBLIC;
 
 
@@ -75534,6 +75898,10 @@ GRANT ALL ON FUNCTION "public"."create_story"("title" "text", "blurb" "text", "l
 
 REVOKE ALL ON FUNCTION "public"."create_story_character"("story_slug" "text", "character_name" "text", "character_role" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."create_story_character"("story_slug" "text", "character_name" "text", "character_role" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."current_member_detail"("profile_row" "public"."profiles", "detail_name" "text") FROM PUBLIC;
 
 
 
@@ -76876,6 +77244,18 @@ REVOKE ALL ON FUNCTION "public"."may_spotlight_writer"("person_id" "uuid") FROM 
 
 
 
+REVOKE ALL ON FUNCTION "public"."member_country_problem"("target_user_id" "uuid", "candidate" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."member_detail_problem"("target_user_id" "uuid", "detail_name" "text", "new_value" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."member_handle_problem"("target_user_id" "uuid", "candidate" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."message_age_group"("person" "public"."profiles") FROM PUBLIC;
 
 
@@ -77413,6 +77793,10 @@ REVOKE ALL ON FUNCTION "public"."notification_item_json"("case_id" "uuid") FROM 
 
 
 REVOKE ALL ON FUNCTION "public"."notification_json"("target" "public"."notifications") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."notification_profile_change_json"("change_id" "uuid") FROM PUBLIC;
 
 
 
@@ -80402,6 +80786,10 @@ REVOKE ALL ON FUNCTION "public"."write_forum_names"("target_forum_id" "uuid", "n
 
 
 
+REVOKE ALL ON FUNCTION "public"."write_member_detail"("target_user_id" "uuid", "detail_name" "text", "new_value" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."write_space_forum_names"("target_space_id" "uuid", "name" "text") FROM PUBLIC;
 
 
@@ -80995,6 +81383,11 @@ GRANT SELECT ON TABLE "public"."paragraph_shares" TO "authenticated";
 
 
 GRANT UPDATE ON SEQUENCE "public"."picture_case_reference_seq" TO "service_role";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."profile_staff_changes" TO "service_role";
+GRANT SELECT ON TABLE "public"."profile_staff_changes" TO "authenticated";
 
 
 

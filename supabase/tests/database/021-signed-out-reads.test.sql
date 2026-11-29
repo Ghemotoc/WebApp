@@ -224,6 +224,8 @@ select results_eq(
        ('paragraph_shares', 0::bigint),
        ('parental_consents', 0::bigint),
        ('picture_checks', 0::bigint),
+       -- Staff changes to a member's details: staff with the Users area only (ADMIN-EDIT).
+       ('profile_staff_changes', 0::bigint),
        ('profiles', 0::bigint),
        ('public_notices', 0::bigint),
        ('quote_cards', 0::bigint),

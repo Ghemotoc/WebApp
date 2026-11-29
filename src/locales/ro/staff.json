@@ -566,6 +566,60 @@
       "noCountry": "Nesetată",
       "neverUsed": "Încă nu",
       "pagerLabel": "Paginile de membri"
+    },
+    "details": {
+      "heading": "Datele membrului",
+      "labels": {
+        "handle": "Nume de utilizator",
+        "pen_name": "Pseudonim",
+        "bio": "Descriere",
+        "avatar": "Avatar",
+        "country": "Țară",
+        "locale": "Limbă"
+      },
+      "none": "Niciuna",
+      "avatarOwn": "O imagine sau un avatar desenat",
+      "avatarInitials": "Inițiale",
+      "change": "Schimbă",
+      "changeLabel": "Schimbă: {{detail}}",
+      "newValue": "Valoare nouă",
+      "reason": "Motiv",
+      "reasonHint": "Ajunge în jurnalul de audit, iar membrul îl citește într-o notificare.",
+      "explain": {
+        "handle": "Un nume de utilizator nou pentru cont. Se aplică regulile obișnuite; membrul poate alege din nou imediat.",
+        "pen_name": "Un pseudonim nou sau lasă câmpul gol ca să-l elimini. Membrul poate alege din nou imediat.",
+        "bio": "Descrierea afișată pe profil, cel mult 300 de caractere.",
+        "avatar": "Elimină imaginea sau avatarul desenat. Profilul arată inițialele până când membrul alege altul.",
+        "country": "Țara căreia îi aparține contul. Regula de vârstă a țării trebuie să permită vârsta membrului.",
+        "locale": "Limba în care aplicația și emailurile îi vorbesc contului. Se salvează doar limbile deschise."
+      },
+      "confirm": {
+        "handle": "Salvează numele de utilizator",
+        "pen_name": "Salvează pseudonimul",
+        "bio": "Salvează descrierea",
+        "avatar": "Elimină avatarul",
+        "country": "Salvează țara",
+        "locale": "Salvează limba"
+      },
+      "done": "{{detail}}: schimbat. Membrul a primit o notificare cu motivul.",
+      "birthYear": "Anul nașterii se schimbă doar prin verificarea vârstei, cu dovadă.",
+      "failures": {
+        "not_allowed": "Acest rol nu poate schimba datele membrilor.",
+        "own_account": "Folosește Setările pentru contul tău.",
+        "reason_missing": "Scrie întâi un motiv. Ajunge în jurnalul de audit.",
+        "no_such_account": "Contul nu există. Caută din nou.",
+        "unchanged": "Contul are deja această valoare.",
+        "taken": "Alt cont are acest nume de utilizator sau unul care arată la fel.",
+        "too_short": "Un nume de utilizator are cel puțin 3 caractere.",
+        "too_long": "E prea lung.",
+        "spaces": "Un nume de utilizator nu poate avea spații.",
+        "invisible_characters": "Conține caractere invizibile. Scrie-l din nou.",
+        "unknown_country": "Alege o țară din listă.",
+        "under_country_age": "Vârsta membrului e sub regula acelei țări.",
+        "unknown_language": "Limba aceasta nu e încă deschisă.",
+        "refused": "Nu s-a salvat. Încalcă o regulă pentru nume sau lipsește un câmp.",
+        "unreachable": "Nu am putut ajunge la server. Verifică conexiunea și încearcă din nou."
+      }
     }
   },
   "waitlist": {

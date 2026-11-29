@@ -946,6 +946,10 @@ The error page shows the first six characters of the stored row's ID as the code
   │                      admin_account_sanctions(), admin_reveal_email();
   │                      AccountActions → useAccountActions → admin_apply_sanction(),
   │                      admin_reset_pen_name(), admin_sign_out_everywhere(), admin_approve_username();
+  │                      MemberDetails (ADMIN-EDIT) → useMemberDetails → api/memberDetails.ts →
+  │                      admin_member_details() / admin_set_member_detail() (username, pen name, bio,
+  │                      avatar, country, language, with a reason) → profiles + profile_staff_changes
+  │                      + audit_log + a required profile_changed_by_staff notice (never the year of birth);
   │                      AccountNotes (LOGS-1a, every staff member who may open the account) →
   │                      useAccountNotes → api/accountNotes.ts → admin_account_notes() /
   │                      admin_add_account_note() → account_staff_notes (append-only) + audit_log;
