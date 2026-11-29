@@ -91,6 +91,9 @@ export function useChapterEditor({
   const [isLinkDialogOpen, setLinkDialogOpen] = useState(false);
   // A ref, so the extension list (built once) always reaches the latest opener.
   const openLinkDialogRef = useRef(() => setLinkDialogOpen(true));
+  // The chapter's layout for the paste cleaner, kept current on every render.
+  const layoutRef = useRef(layout);
+  layoutRef.current = layout;
   const editor: Editor | null = useEditor({
     extensions: chapterEditorExtensions({ openLinkDialog: () => openLinkDialogRef.current() }),
     content: documentForLayout(initialBody, layout),
@@ -101,8 +104,11 @@ export function useChapterEditor({
         role: 'textbox',
         class: 'mx-auto max-w-[680px]',
       },
-      // Word, Google Docs and web pages: only the allowed formatting survives (S1-E3-02b).
-      transformPastedHTML: cleanPastedHtml,
+      // Word, Google Docs and web pages: only the allowed formatting survives (S1-E3-02b); in a
+      // Poem chapter each line's leading tabs and spaces stay as its indent (tester feedback,
+      // 29 Nov 2026). The layout is read from the ref because this list is built only once.
+      transformPastedHTML: (html) =>
+        cleanPastedHtml(html, { keepsLineIndents: layoutRef.current === 'poem' }),
     },
     onUpdate: onChange,
     onBlur,

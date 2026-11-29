@@ -13,13 +13,13 @@ import wordHtml from '@/test/fixtures/paste/word.html?raw';
 
 import { editorDocumentToMarkdown, type EditorNode } from './chapterMarkdown';
 import { chapterEditorExtensions } from './editorExtensions';
-import { cleanPastedHtml } from './pasteCleaning';
+import { cleanPastedHtml, type PasteCleaningOptions } from './pasteCleaning';
 
 /** Parses HTML the way a paste does (through the editor's schema) and gives the stored Markdown. */
-function markdownAfterPaste(html: string): string {
+function markdownAfterPaste(html: string, options: PasteCleaningOptions = {}): string {
   const editor = new Editor({
     extensions: chapterEditorExtensions({ openLinkDialog: () => undefined }),
-    content: cleanPastedHtml(html),
+    content: cleanPastedHtml(html, options),
   });
   const markdown = editorDocumentToMarkdown(editor.getJSON() as EditorNode);
   editor.destroy();
@@ -82,5 +82,21 @@ describe('cleanPastedHtml', () => {
 
   it('leaves plain paragraphs alone', () => {
     expect(markdownAfterPaste('<p>Unu</p><p>Doi</p>')).toBe('Unu\n\nDoi');
+  });
+
+  it("keeps each line's leading tabs and em spaces as indent steps in a Poem chapter", () => {
+    // Scrivener and Word write an indent as a tab (sometimes in its own span) or as em spaces.
+    const html =
+      '<p>Plouă<br>\t<span>încet,</span><br><span style="mso-tab-count:2">\t\t</span>încet.</p>' +
+      '<p>\u2003Apoi tace.</p>';
+    const step = '\u00a0'.repeat(4);
+    expect(markdownAfterPaste(html, { keepsLineIndents: true })).toBe(
+      `Plouă  \n${step}încet,  \n${step}${step}încet.\n\n${step}Apoi tace.`,
+    );
+  });
+
+  it('does not keep leading blanks in prose, nor the line breaks of the HTML source', () => {
+    expect(markdownAfterPaste('<p>\tUnu</p>')).toBe('Unu');
+    expect(markdownAfterPaste('<p>\n  Unu</p>', { keepsLineIndents: true })).toBe('Unu');
   });
 });

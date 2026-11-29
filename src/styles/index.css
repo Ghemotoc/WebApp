@@ -1452,7 +1452,11 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 .tmc-chapter-text > * + * {
   margin-top: 18px;
 }
-.tmc-chapter-text p {
+/* :where() keeps this rule's weight low, so the 18 px gap between blocks above still reaches
+   paragraphs. Without it the gap lost to this margin wherever no other rule set one, so the
+   editor's preview ran paragraphs, and a poem's stanzas, into one block (tester feedback,
+   29 Nov 2026). */
+:where(.tmc-chapter-text) p {
   margin: 0;
   /* The reader's column sets the story's measure (type-reading 20/34), so its paragraphs fill it
      instead of stopping at the base 66ch. */
