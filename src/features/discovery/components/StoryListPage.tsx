@@ -63,12 +63,37 @@ function UnknownList() {
  * Whether any filter is set, so an empty list can offer to clear them.
  *
  * @param request - the list
- * @returns true when category, status or language narrows it
+ * @returns true when category, status, language, genre, a rating cap, length or a label left out
+ *   narrows it (the last three from user story 1.5)
  */
 function hasFilters(request: ListRequest): boolean {
-  return (
-    request.categorySlug !== null || request.completion !== null || request.languageCode !== null
-  );
+  const narrowsBasics =
+    request.categorySlug !== null || request.completion !== null || request.languageCode !== null;
+  const narrowsChoices =
+    request.genreSlug != null ||
+    request.highestRating != null ||
+    request.storyLength != null ||
+    (request.leftOutLabels?.length ?? 0) > 0;
+  return narrowsBasics || narrowsChoices;
+}
+
+/**
+ * The list with every filter taken away, its sort kept.
+ *
+ * @param request - the list
+ * @returns the same list without filters
+ */
+function withoutFilters(request: ListRequest): ListRequest {
+  return {
+    ...request,
+    categorySlug: null,
+    completion: null,
+    languageCode: null,
+    genreSlug: null,
+    highestRating: null,
+    storyLength: null,
+    leftOutLabels: [],
+  };
 }
 
 /**
@@ -244,9 +269,7 @@ function ListBody({
       <ListResults
         request={request}
         list={list}
-        onClearFilters={() =>
-          onChange({ ...request, categorySlug: null, completion: null, languageCode: null })
-        }
+        onClearFilters={() => onChange(withoutFilters(request))}
       />
     </>
   );

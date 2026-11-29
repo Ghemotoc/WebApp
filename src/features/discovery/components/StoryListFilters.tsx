@@ -6,15 +6,17 @@
  * ("Ongoing and completed · Sorted by: Popular"). The button opens one panel, as on a shop (user
  * story 1.5, which replaces the G7c choice of keeping the filters on the page): the sort first,
  * then Ongoing, Completed or Both, the language, "Popular in" on the Popular list, the genre
- * (S1-E3-01: only genres in use, GenreFilterSelect) and the category chips. A filter the page already is (the category on a category page, the status on
- * Completed) isn't offered. Every change applies at once and goes into the address, so the
- * filtered list can be shared (S1-E5-09, fourth criterion); Done closes the panel.
- * Not yet in the panel: rating up to the reader's age, length and content labels to leave out,
- * which need new browse_stories() filters (a follow-up of user story 1.5).
- * Who uses it: StoryListPage. What it calls: Sheet, useStoryCategories (the categories) and
- * useLanguagesWrittenIn (only the languages stories are written in, S1-E3-01).
+ * (S1-E3-01: only genres in use, GenreFilterSelect), the category chips, then "Ratings up to",
+ * Length and "Leave out" (StoryListReaderChoices, the follow-up of user story 1.5). A filter the
+ * page already is (the category on a category page, the status on Completed) isn't offered.
+ * Every change applies at once and goes into the address, so the filtered list can be shared
+ * (S1-E5-09, fourth criterion); Done closes the panel.
+ * Who uses it: StoryListPage. What it calls: Sheet, useStoryCategories (the categories),
+ * useLanguagesWrittenIn (only the languages stories are written in, S1-E3-01) and
+ * StoryListReaderChoices.
  */
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
@@ -38,6 +40,7 @@ import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
 import { GenreFilterSelect } from './GenreFilterSelect';
 import { PopularInSelect } from './PopularInSelect';
+import { StoryListReaderChoices } from './StoryListReaderChoices';
 
 /** What the filters need. */
 export interface StoryListFiltersProps {
@@ -162,7 +165,7 @@ function SortSelect({ request, sortOrder, onChange }: StoryListFiltersProps) {
 
 /**
  * The fields inside the panel, top to bottom: sort, status, language, "Popular in", genre,
- * category.
+ * category, "Ratings up to", Length and "Leave out".
  *
  * @returns the group of filters
  */
@@ -199,18 +202,39 @@ function FilterFields({
           }
         />
       )}
+      <StoryListReaderChoices request={request} onChange={onChange} />
     </div>
   );
 }
 
 /**
- * The short line beside the button: the status in use, then the sort ("Ongoing and completed ·
- * Sorted by: Popular", board A05).
+ * The parts of the summary line for "Ratings up to", Length and "Leave out", only those in use
+ * (user story 1.5): "Up to 13+", "Under 10 chapters", "Leaving out 2 labels".
+ *
+ * @returns the parts, possibly none
+ */
+function useReaderChoiceParts(request: ListRequest): string[] {
+  const { t } = useDiscoveryTranslation();
+  const { t: tWriting } = useTranslation('writing');
+  const parts: string[] = [];
+  if (request.highestRating != null) {
+    parts.push(t('seeAll.upToRating', { rating: tWriting(`rating.${request.highestRating}`) }));
+  }
+  if (request.storyLength != null) parts.push(t(`seeAll.lengths.${request.storyLength}`));
+  const leftOutCount = request.leftOutLabels?.length ?? 0;
+  if (leftOutCount > 0) parts.push(t('seeAll.leavingOut', { count: leftOutCount }));
+  return parts;
+}
+
+/**
+ * The short line beside the button: the status in use, the sort ("Ongoing and completed ·
+ * Sorted by: Popular", board A05), then any rating cap, length or labels left out.
  *
  * @returns the line's text
  */
 function useFilterSummary({ request, sortOrder }: Omit<StoryListFiltersProps, 'onChange'>) {
   const { t } = useDiscoveryTranslation();
+  const choiceParts = useReaderChoiceParts(request);
   const parts: string[] = [];
   // Step 1: the status, unless the list is Completed already.
   if (request.kind !== 'completed') {
@@ -220,6 +244,8 @@ function useFilterSummary({ request, sortOrder }: Omit<StoryListFiltersProps, 'o
   }
   // Step 2: the sort, always.
   parts.push(t('seeAll.sortedBy', { sort: t(`sort.${sortOrder}`) }));
+  // Step 3: the rating cap, length and labels left out, when set.
+  parts.push(...choiceParts);
   return parts.join(' · ');
 }
 

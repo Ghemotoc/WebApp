@@ -94,7 +94,22 @@
     "mostReadIn": "Cele mai citite în {{genre}}",
     "genreStories": "Povești din {{genre}}",
     "tagEmpty": "Încă nicio poveste nu folosește #{{tag}}",
-    "backToRead": "Înapoi la Citește"
+    "backToRead": "Înapoi la Citește",
+    "ratingUpTo": "Clasificări până la",
+    "upToMyAge": "Până la vârsta mea",
+    "ratingUpToHint": "Clasificările peste vârsta ta nu apar, orice ai alege.",
+    "upToRating": "Până la {{rating}}",
+    "length": "Lungime",
+    "anyLength": "Orice lungime",
+    "lengths": {
+      "short": "Sub 10 capitole",
+      "long": "10 capitole sau mai multe"
+    },
+    "leaveOut": "Lasă deoparte",
+    "leaveOutHint": "Poveștile cu 16+ sau 18+ pentru aceste motive nu apar în listă.",
+    "leavingOut_one": "Fără {{count}} etichetă",
+    "leavingOut_few": "Fără {{count}} etichete",
+    "leavingOut_other": "Fără {{count}} de etichete"
   },
   "sort": {
     "relevance": "Cele mai potrivite",

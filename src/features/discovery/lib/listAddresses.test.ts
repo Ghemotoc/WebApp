@@ -89,6 +89,27 @@ describe('requestFromAddress', () => {
     expect(requestFromAddress('updated', null, search)).toEqual(plainList('updated'));
   });
 
+  it('reads back "Ratings up to" and "Leave out" of a list (user story 1.5)', () => {
+    const request = {
+      ...plainList('updated'),
+      highestRating: '13_plus' as const,
+      leftOutLabels: ['nudity', 'drugs'] as const,
+    };
+    const address = listAddress(request);
+    expect(address).toContain('upto=13_plus');
+    expect(address).toContain('without=nudity%2Cdrugs');
+    const search = new URL(address, 'https://example.test').searchParams;
+    expect(requestFromAddress('updated', null, search)).toEqual({
+      ...request,
+      leftOutLabels: ['nudity', 'drugs'],
+    });
+  });
+
+  it('drops labels it does not know from "Leave out"', () => {
+    const search = new URLSearchParams('without=gore,drugs');
+    expect(requestFromAddress('updated', null, search).leftOutLabels).toEqual(['drugs']);
+  });
+
   it('ignores a rating or length it does not know', () => {
     const search = new URLSearchParams('rating=21_plus&length=medium');
     expect(requestFromAddress('updated', null, search)).toEqual(plainList('updated'));

@@ -1798,7 +1798,7 @@ DiscoverPage
 StoryListPage (listFromParams() picks the list from the address; requestFromAddress() the filters)
   │  StoryListHeader (breadcrumb, title, one line: what the list is · "n stories" · ratings; a deep genre band on a category)
   │  on a genre: "Most read in …" (DiscoverShelf) and the "… stories" heading
-  │  StoryListFilters ("Filter and sort" and a summary line; a Sheet with sort, status, language, category)
+  │  StoryListFilters ("Filter and sort" and a summary line; a Sheet with sort, status, language, genre, category, then StoryListReaderChoices: "Ratings up to", Length and "Leave out", user story 1.5)
   ▼  StoryGrid ("Show 20 more", 20 a page) → useStoryList
 both → api/storyLists.ts → browse_stories(list_kind, list_key, filters, sort_order, page_size, page_offset)
          listed_stories(): published, readable chapter, not moderated, rating_allows(), not is_blocked_with()
