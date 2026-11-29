@@ -23,9 +23,10 @@
  * A play with a cast (LAYOUTS-3; board B16-ReaderPlay) adds Characters, the people button,
  * before Contents (ChapterCharactersControl).
  * From 1280 px the Side panel button sits before Aa (WIDE-1; board B18-ReaderWide): it hides or
- * shows the reader's side column (SidePanelControl).
+ * shows the reader's side column (SidePanelControl, fetched only then through LazySidePanelControl,
+ * so the reader's first download stays within its budget).
  * Who uses it: ChapterReaderPage. What it calls: ChapterCharactersControl,
- * ChapterContentsControl, SidePanelControl, ReadingSettingsControl and ReadInSwitch; the rest
+ * ChapterContentsControl, LazySidePanelControl, ReadingSettingsControl and ReadInSwitch; the rest
  * are links.
  */
 import { useTranslation } from 'react-i18next';
@@ -44,7 +45,8 @@ import { ChapterContentsControl, type ChapterContentsControlProps } from './Chap
 import { LazyReadInSwitch } from './LazyReadInSwitch';
 import { BackArrowIcon, ForwardArrowIcon } from './ReaderIcons';
 import { ReadingSettingsControl, type ReadingSettingsControlProps } from './ReadingSettingsControl';
-import { SidePanelControl, type SidePanelControlProps } from './SidePanelControl';
+import { LazySidePanelControl } from './LazySidePanelControl';
+import type { SidePanelControlProps } from './SidePanelControl';
 
 /** What the bar needs. */
 export interface ChapterBarProps {
@@ -95,7 +97,7 @@ function PanelButtons(
     <>
       {characters !== null && <ChapterCharactersControl {...characters} />}
       {contents !== null && <ChapterContentsControl {...contents} />}
-      {sidePanel !== null && <SidePanelControl {...sidePanel} />}
+      {sidePanel !== null && <LazySidePanelControl {...sidePanel} />}
       {settings !== null && <ReadingSettingsControl {...settings} />}
     </>
   );

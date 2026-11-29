@@ -1,0 +1,9 @@
+{
+  "sidePanel": {
+    "label": "Panou lateral",
+    "show": "Arată",
+    "hide": "Ascunde",
+    "hint": "Despre poveste, note și reclama din casetă",
+    "button": "Ascunde panoul lateral"
+  }
+}

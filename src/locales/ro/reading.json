@@ -282,12 +282,7 @@
     "timeLeftBar": "În bară",
     "timeLeftPage": "Pe pagină",
     "timeLeftHint": "Minute rămase din acest capitol",
-    "moreOptions": "Mai multe opțiuni",
-    "sidePanel": "Panou lateral",
-    "sidePanelShow": "Arată",
-    "sidePanelHide": "Ascunde",
-    "sidePanelHint": "Despre poveste, note și reclama din casetă",
-    "sidePanelButton": "Ascunde panoul lateral"
+    "moreOptions": "Mai multe opțiuni"
   },
   "embed": {
     "removed": "[Scos de echipa de moderare]",

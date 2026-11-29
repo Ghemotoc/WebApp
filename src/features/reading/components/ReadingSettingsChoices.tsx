@@ -24,6 +24,7 @@ import type {
   ReadingTimeLeftPlace,
 } from '../api/readingSettings';
 import { pickPaperForChapter, useChapterPaper } from '../hooks/useChapterPaper';
+import { useReaderWideTranslation } from '../registerReaderWideTranslations';
 
 /** The choices in the board's order. */
 const papers: ReadingPaper[] = ['white', 'sepia', 'grey', 'black'];
@@ -165,21 +166,22 @@ export function TimeLeftChoice({ settings, change }: ChoicesProps) {
  * @returns the Side panel row
  */
 export function SidePanelChoice({ settings, change }: ChoicesProps) {
-  const { t } = useTranslation('reading');
+  // Its text is in the readerWide namespace, which only wide windows fetch (script budget).
+  const { t } = useReaderWideTranslation();
   const options: { value: 'show' | 'hide'; label: string }[] = [
-    { value: 'show', label: t('settings.sidePanelShow') },
-    { value: 'hide', label: t('settings.sidePanelHide') },
+    { value: 'show', label: t('sidePanel.show') },
+    { value: 'hide', label: t('sidePanel.hide') },
   ];
   return (
     <div className={settingsRowClass}>
       <span className="flex flex-col">
         <span aria-hidden="true" className="type-label text-ink-heading">
-          {t('settings.sidePanel')}
+          {t('sidePanel.label')}
         </span>
-        <span className="type-meta text-ink-muted">{t('settings.sidePanelHint')}</span>
+        <span className="type-meta text-ink-muted">{t('sidePanel.hint')}</span>
       </span>
       <SegmentedControl
-        legend={t('settings.sidePanel')}
+        legend={t('sidePanel.label')}
         isLegendVisible={false}
         name="reading-side-panel"
         columns={2}

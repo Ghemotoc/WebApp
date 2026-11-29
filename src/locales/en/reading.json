@@ -282,12 +282,7 @@
     "timeLeftBar": "In the bar",
     "timeLeftPage": "On the page",
     "timeLeftHint": "Minutes left in this chapter",
-    "moreOptions": "More options",
-    "sidePanel": "Side panel",
-    "sidePanelShow": "Show",
-    "sidePanelHide": "Hide",
-    "sidePanelHint": "About this story, notes and the box advert",
-    "sidePanelButton": "Hide the side panel"
+    "moreOptions": "More options"
   },
   "embed": {
     "removed": "[Removed by the moderation team]",
