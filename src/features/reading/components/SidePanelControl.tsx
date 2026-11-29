@@ -11,9 +11,9 @@
  * 1280 px, where there is a side column: ChapterBar leaves it out below that.
  * Who uses it: ChapterBar. What it calls: nothing; it reports presses upwards.
  */
-import { useTranslation } from 'react-i18next';
-
 import { cn } from '@/lib/utils';
+
+import { useReadingSettingsTranslation } from '../registerReadingSettingsTranslations';
 
 import { SidePanelIcon } from './ReaderIcons';
 
@@ -31,11 +31,11 @@ export interface SidePanelControlProps {
  * @returns the Side panel toggle
  */
 export function SidePanelControl({ isShown, onToggle }: SidePanelControlProps) {
-  const { t } = useTranslation('reading');
+  const { t } = useReadingSettingsTranslation();
   return (
     <button
       type="button"
-      aria-label={t('settings.sidePanelButton')}
+      aria-label={t('settings.sidePanel.button')}
       // Pressed means hidden: "Hide the side panel" is on (board B18).
       aria-pressed={!isShown}
       onClick={onToggle}

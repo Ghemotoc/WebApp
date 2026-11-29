@@ -235,59 +235,7 @@
   "settings": {
     "button": "Setări de citire",
     "buttonSample": "Aa",
-    "title": "Setări de citire",
-    "close": "Închide setările de citire",
-    "paper": "Hârtie",
-    "papers": {
-      "white": "Albă",
-      "sepia": "Sepia",
-      "grey": "Gri",
-      "black": "Neagră"
-    },
-    "nightMode": "Mod de noapte",
-    "nightModeHint": "Întunecă toată pagina, cu tot cu hârtie.",
-    "typeface": "Font",
-    "typefaces": {
-      "serif": "Literata",
-      "sans": "Inter",
-      "dyslexia_friendly": "OpenDyslexic",
-      "atkinson_hyperlegible": "Atkinson"
-    },
-    "textSize": "Mărimea textului",
-    "textSizeValue": "{{size}} px",
-    "textSizeFromDevice": "{{size}} px, de pe dispozitiv",
-    "followDevice": "Folosește mărimea dispozitivului",
-    "lineSpacing": "Spațiul dintre rânduri",
-    "spacings": {
-      "compact": "Strâns",
-      "normal": "Normal",
-      "wide": "Larg"
-    },
-    "lineWidth": "Lățimea rândului",
-    "widths": {
-      "narrow": "Îngust",
-      "medium": "Mediu",
-      "wide": "Lat"
-    },
-    "nightByClock": "Noapte după ceas",
-    "nightByClockHint": "Capitolele se deschid pe hârtie neagră între două ore alese de tine, după ceasul acestui dispozitiv.",
-    "nightFrom": "De la",
-    "nightUntil": "Până la",
-    "nightWaiting": "Alege ambele ore. Nimic nu se schimbă până atunci.",
-    "nightNextChapter": "Capitolele deschise între aceste ore apar pe hârtie neagră. O hârtie pe care o alegi tu rămâne până la capitolul următor.",
-    "ruler": "Riglă de citire",
-    "rulerHint": "O bandă discretă urmărește rândul pe care îl citești. Mișcă cursorul peste text sau folosește tastele săgeată sus și jos.",
-    "saveFailed": "Nu am putut salva setările de citire. Se aplică în continuare aici; verifică-ți conexiunea și schimbă din nou o setare ca să încercăm iar.",
-    "timeLeft": "Timp rămas",
-    "timeLeftBar": "În bară",
-    "timeLeftPage": "Pe pagină",
-    "timeLeftHint": "Minute rămase din acest capitol",
-    "moreOptions": "Mai multe opțiuni",
-    "sidePanel": "Panou lateral",
-    "sidePanelShow": "Arată",
-    "sidePanelHide": "Ascunde",
-    "sidePanelHint": "Despre poveste, note și reclama din casetă",
-    "sidePanelButton": "Ascunde panoul lateral"
+    "title": "Setări de citire"
   },
   "embed": {
     "removed": "[Scos de echipa de moderare]",

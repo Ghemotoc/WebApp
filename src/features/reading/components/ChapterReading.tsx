@@ -4,7 +4,7 @@
  * New-PhoneReader).
  *
  * From the top: the chapter bar (ChapterBar), then a row with the chapter on the left and, from
- * 1280 px, the side column "Reading tools" on the right (ReaderSideColumn, 360 px, 48 px apart).
+ * 1280 px, the side column "Reading tools" on the right (ReaderSideColumn through LazyReaderSideColumn, 360 px, 48 px apart).
  * The reader may hide the side column (WIDE-1, board B18-ReaderWide: the Side panel button and
  * the row in Reading settings): the paper then sits in the middle, the panels open under the bar
  * (tmc-reader-popover) and About this story and the box advert follow the comments.
@@ -64,7 +64,7 @@ import { ChapterNavigation } from './ChapterNavigation';
 import { CommentSelectionWatcher } from './CommentSelectionWatcher';
 import { CopyNotice } from './CopyNotice';
 import { AboutThisStory } from './AboutThisStory';
-import { ReaderSideColumn } from './ReaderSideColumn';
+import { LazyReaderSideColumn } from './LazyReaderSideColumn';
 import { AboveText, ChapterTextBlock, ReadingPaper } from './ReadingPaper';
 
 /** Reading settings' place, fetched when Aa is first pressed (the 1,300 KB budget, S1-E4-01b). */
@@ -496,7 +496,7 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
   const { hasText, look, isWide, hasSideColumn, tools, story, hasPainted } = screen;
   const settingsPanel = <ToolPanel chapter={chapter} story={story} screen={screen} />;
   const side = hasSideColumn ? (
-    <ReaderSideColumn
+    <LazyReaderSideColumn
       onThreadSlot={screen.setThreadSlot}
       settings={settingsPanel}
       about={
@@ -508,7 +508,7 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
       }
     >
       <SideAdvert chapter={chapter} />
-    </ReaderSideColumn>
+    </LazyReaderSideColumn>
   ) : null;
   const { aa, contents, characters, sidePanel } = useBarControls(chapter, tools, isWide);
   const railAd = useRailAd(adContextOf(chapter), !hasSideColumn);
