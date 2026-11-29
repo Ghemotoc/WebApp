@@ -9,11 +9,11 @@
  * Both save with the rest of the panel, to the reader's account.
  * Who uses it: ReadingSettingsPanel. What it calls: the panel's change(), nothing else.
  */
-import { useTranslation } from 'react-i18next';
 
 import { TextInput } from '@/components/ui/TextInput';
 
 import type { ReadingSettings } from '../api/readingSettings';
+import { useReadingSettingsTranslation } from '../registerReadingSettingsTranslations';
 
 /** What the fields need. */
 interface ReadingComfortFieldsProps {
@@ -53,7 +53,7 @@ function ComfortCheckbox(props: {
 
 /** The two times, shown while Night by the clock is ticked. */
 function NightHours({ settings, change }: ReadingComfortFieldsProps) {
-  const { t } = useTranslation('reading');
+  const { t } = useReadingSettingsTranslation();
   const isWaiting = settings.nightFrom === null || settings.nightUntil === null;
   return (
     <div className="flex flex-col gap-2 pl-8">
@@ -90,7 +90,7 @@ function NightHours({ settings, change }: ReadingComfortFieldsProps) {
  * @returns the fields
  */
 export function ReadingComfortFields({ settings, change }: ReadingComfortFieldsProps) {
-  const { t } = useTranslation('reading');
+  const { t } = useReadingSettingsTranslation();
   return (
     <>
       <div className="flex flex-col gap-3">

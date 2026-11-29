@@ -11,7 +11,6 @@
  * (a paper picked while Night by the clock decides) and useNightMode (the site's Night mode, the
  * same one as the footer's button).
  */
-import { useTranslation } from 'react-i18next';
 
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Switch } from '@/components/ui/Switch';
@@ -24,7 +23,7 @@ import type {
   ReadingTimeLeftPlace,
 } from '../api/readingSettings';
 import { pickPaperForChapter, useChapterPaper } from '../hooks/useChapterPaper';
-import { useReaderWideTranslation } from '../registerReaderWideTranslations';
+import { useReadingSettingsTranslation } from '../registerReadingSettingsTranslations';
 
 /** The choices in the board's order. */
 const papers: ReadingPaper[] = ['white', 'sepia', 'grey', 'black'];
@@ -50,7 +49,7 @@ export function PaperChoice({
   change,
   chapterCode,
 }: ChoicesProps & { chapterCode: string }) {
-  const { t } = useTranslation('reading');
+  const { t } = useReadingSettingsTranslation();
   const { paper, isClockNight } = useChapterPaper(settings, chapterCode);
   const pick = (picked: ReadingPaper) => {
     // While the clock decides, the pick wins until the next chapter; otherwise it is the usual paper.
@@ -83,7 +82,7 @@ export function PaperChoice({
  * @returns the Night mode row
  */
 export function NightModeRow() {
-  const { t } = useTranslation('reading');
+  const { t } = useReadingSettingsTranslation();
   const { isNightOn, toggle } = useNightMode();
   return (
     <div className="flex items-center justify-between gap-4 border-t border-hairline py-3">
@@ -111,7 +110,7 @@ export function NightModeRow() {
  * @returns the Typeface row
  */
 export function TypefaceChoice({ settings, change }: ChoicesProps) {
-  const { t } = useTranslation('reading');
+  const { t } = useReadingSettingsTranslation();
   return (
     <div className={settingsRowClass}>
       <SegmentedControl
@@ -132,7 +131,7 @@ export function TypefaceChoice({ settings, change }: ChoicesProps) {
  * @returns the Time left row
  */
 export function TimeLeftChoice({ settings, change }: ChoicesProps) {
-  const { t } = useTranslation('reading');
+  const { t } = useReadingSettingsTranslation();
   const options: { value: ReadingTimeLeftPlace; label: string }[] = [
     { value: 'bar', label: t('settings.timeLeftBar') },
     { value: 'page', label: t('settings.timeLeftPage') },
@@ -166,22 +165,21 @@ export function TimeLeftChoice({ settings, change }: ChoicesProps) {
  * @returns the Side panel row
  */
 export function SidePanelChoice({ settings, change }: ChoicesProps) {
-  // Its text is in the readerWide namespace, which only wide windows fetch (script budget).
-  const { t } = useReaderWideTranslation();
+  const { t } = useReadingSettingsTranslation();
   const options: { value: 'show' | 'hide'; label: string }[] = [
-    { value: 'show', label: t('sidePanel.show') },
-    { value: 'hide', label: t('sidePanel.hide') },
+    { value: 'show', label: t('settings.sidePanel.show') },
+    { value: 'hide', label: t('settings.sidePanel.hide') },
   ];
   return (
     <div className={settingsRowClass}>
       <span className="flex flex-col">
         <span aria-hidden="true" className="type-label text-ink-heading">
-          {t('sidePanel.label')}
+          {t('settings.sidePanel.label')}
         </span>
-        <span className="type-meta text-ink-muted">{t('sidePanel.hint')}</span>
+        <span className="type-meta text-ink-muted">{t('settings.sidePanel.hint')}</span>
       </span>
       <SegmentedControl
-        legend={t('sidePanel.label')}
+        legend={t('settings.sidePanel.label')}
         isLegendVisible={false}
         name="reading-side-panel"
         columns={2}

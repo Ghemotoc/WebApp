@@ -13,7 +13,7 @@
  */
 import { cn } from '@/lib/utils';
 
-import { useReaderWideTranslation } from '../registerReaderWideTranslations';
+import { useReadingSettingsTranslation } from '../registerReadingSettingsTranslations';
 
 import { SidePanelIcon } from './ReaderIcons';
 
@@ -31,12 +31,11 @@ export interface SidePanelControlProps {
  * @returns the Side panel toggle
  */
 export function SidePanelControl({ isShown, onToggle }: SidePanelControlProps) {
-  // Its text is in the readerWide namespace, which only wide windows fetch (script budget).
-  const { t } = useReaderWideTranslation();
+  const { t } = useReadingSettingsTranslation();
   return (
     <button
       type="button"
-      aria-label={t('sidePanel.button')}
+      aria-label={t('settings.sidePanel.button')}
       // Pressed means hidden: "Hide the side panel" is on (board B18).
       aria-pressed={!isShown}
       onClick={onToggle}
