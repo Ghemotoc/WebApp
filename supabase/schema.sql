@@ -37622,6 +37622,14 @@ CREATE OR REPLACE FUNCTION "public"."notification_json"("target" "public"."notif
                         and target.kind in ('comment_on_chapter', 'comment_reply', 'comment_reactions')
                         and comments.deleted_at is null
                         and not public.is_moderated_away('comment', comments.id)),
+    -- E11: the comment itself, while it is still up, so the link opens the chapter at that
+    -- comment (or reply) instead of at the top of the comments. Its ID is the comment's, never a
+    -- person's (CLAUDE.md rule 15).
+    'comment_id', (select comments.id from public.comments
+                   where comments.id = target.comment_id
+                     and target.kind in ('comment_on_chapter', 'comment_reply', 'comment_reactions')
+                     and comments.deleted_at is null
+                     and not public.is_moderated_away('comment', comments.id)),
     'decision', case when target.kind = 'moderation_decision' then target.decision end,
     'outcome', case when target.kind = 'report_outcome' then public.report_outcome_of(target.decision) end,
     'statement', (select jsonb_build_object('reference', statements_of_reasons.reference,
@@ -37698,7 +37706,7 @@ $$;
 ALTER FUNCTION "public"."notification_json"("target" "public"."notifications") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."notification_json"("target" "public"."notifications") IS 'Internal: one notification as the screen draws it, never a user ID (S1-E7-01).';
+COMMENT ON FUNCTION "public"."notification_json"("target" "public"."notifications") IS 'Internal: one notification as the screen draws it, never a user ID (S1-E7-01, E11).';
 
 
 

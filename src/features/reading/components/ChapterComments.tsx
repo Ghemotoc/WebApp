@@ -6,13 +6,15 @@
  * when the reader scrolls within about a screen of the end of the chapter (or at once, for a
  * short chapter). So the reader shows the chapter first and stays inside its script budget
  * (40 KB on top of the home page, e2e/reader-performance.spec.ts, S1-E4-01b). An empty marker
- * holds the place until then; a browser without IntersectionObserver gets the comments at once.
+ * holds the place until then; a browser without IntersectionObserver gets the comments at once,
+ * and so does a link to one comment ("#comment-<id>", E11).
  * Who uses it: ChapterReaderPage, under the copy notice and the banner slot (board 3.5).
  * What it calls: useIsNear (src/lib/use-is-near.ts), then
  * src/features/comments/components/CommentsSection.tsx.
  */
-import { lazy, Suspense, useRef } from 'react';
+import { lazy, Suspense, useRef, useState } from 'react';
 
+import { commentIdFromHash } from '@/lib/comment-link';
 import { useIsNear } from '@/lib/use-is-near';
 
 import type { ChapterAddress } from '../api/likes';
@@ -34,9 +36,12 @@ const fetchMargin = '800px';
 export function ChapterComments({ address }: { address: ChapterAddress }) {
   const marker = useRef<HTMLDivElement>(null);
   const isNear = useIsNear(marker, fetchMargin);
+  // E11: a link to one comment ("#comment-<id>", from a notification) needs the comments at once,
+  // so they can scroll to it without the reader scrolling down first.
+  const [isLinked] = useState(() => commentIdFromHash(window.location.hash) !== null);
   return (
     <div ref={marker}>
-      {isNear && (
+      {(isNear || isLinked) && (
         <Suspense fallback={null}>
           <CommentsSection address={address} />
         </Suspense>
