@@ -15,7 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { useShowAfter } from '@/lib/loading/useShowAfter';
 
 import { Eyebrow } from './Eyebrow';
-import { perPageClasses, rowGridClasses } from './shelfRowStyles';
+import { coversInViewClasses, rowGridClasses } from './shelfRowStyles';
 import { ShelfToolbar, type ShelfToolbarPlacement } from './ShelfToolbar';
 
 /** Enough shapes to fill the widest row (5 covers) with the edge of a sixth. */
@@ -33,7 +33,6 @@ export interface PlaceholderShelfProps {
    * chips do on board A01 (Robert's review of 25 Nov 2026).
    */
   toolbarPlacement?: ShelfToolbarPlacement;
-  coversInColumn?: 3 | 4;
 }
 
 /**
@@ -46,7 +45,6 @@ export function PlaceholderShelf({
   eyebrow,
   toolbar,
   toolbarPlacement = 'above',
-  coversInColumn,
 }: PlaceholderShelfProps) {
   const { t } = useTranslation();
   const headingId = useId();
@@ -70,7 +68,7 @@ export function PlaceholderShelf({
       <p className="sr-only">{t('loading.shelf')}</p>
       {/* The shapes take the real row's places; overflow hides the sixth's far edge. */}
       <div aria-hidden="true" className="overflow-hidden">
-        <ul className={`${perPageClasses[coversInColumn ?? 'full']} ${rowGridClasses}`}>
+        <ul className={`${coversInViewClasses} ${rowGridClasses}`}>
           {Array.from({ length: SHAPE_COUNT }, (_, index) => (
             <li key={index} className="flex min-w-0 flex-col gap-2">
               <div className="aspect-[2/3] w-full rounded-cover bg-hairline motion-safe:animate-pulse" />

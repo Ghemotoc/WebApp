@@ -21828,10 +21828,6 @@ begin
     || public.cms_band_problems(page -> 'communityBand', 'communityBand', false)
     || public.cms_band_problems(page -> 'firstStoryBand', 'firstStoryBand', false)
     || public.cms_band_problems(page -> 'appsBand', 'appsBand', false);
-  -- Step 7: the footer note (LOOK-3), optional.
-  if char_length(coalesce(page ->> 'footerNote', '')) > 300 then
-    problems := problems || 'footerNote:too_long'::text;
-  end if;
   return array_remove(problems, null);
 end;
 $$;
@@ -21840,7 +21836,7 @@ $$;
 ALTER FUNCTION "public"."cms_home_page_problems"("page" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."cms_home_page_problems"("page" "jsonb") IS 'Internal: the home page''s field checks (S1-E11-06), with the optional "Your rights" card (LOOK-2), four bands and the footer note (LOOK-3).';
+COMMENT ON FUNCTION "public"."cms_home_page_problems"("page" "jsonb") IS 'Internal: the home page''s field checks (S1-E11-06), with the optional "Your rights" card (LOOK-2) and four bands (LOOK-3).';
 
 
 
@@ -21859,13 +21855,14 @@ begin
       and btrim(translation #>> '{}') <> '';
   end if;
   -- Step 3: an object is checked field by field. A translation of another shape has no fields.
-  -- The search fields ("search": title and description for search engines, SEO-1b) are optional
-  -- extras with defaults of their own, so leaving them empty never holds a translation back.
+  -- The search fields ("search", SEO-1b) are optional extras with defaults of their own, and the
+  -- footer note ("footerNote") is no longer shown or edited (this tidy-up), though older English
+  -- versions still carry it; neither holds a translation back.
   if jsonb_typeof(english_page) = 'object' then
     return not exists (
       select 1
       from jsonb_each(english_page) as fields (name, english_value)
-      where fields.name <> 'search'
+      where fields.name not in ('search', 'footerNote')
         and not public.cms_is_fully_translated(
         case when jsonb_typeof(translation) = 'object' then translation -> fields.name end,
         fields.english_value)
@@ -21890,7 +21887,7 @@ $$;
 ALTER FUNCTION "public"."cms_is_fully_translated"("translation" "jsonb", "english_page" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."cms_is_fully_translated"("translation" "jsonb", "english_page" "jsonb") IS 'Internal: true when a translation has every text its English page has (LOCALISE-2).';
+COMMENT ON FUNCTION "public"."cms_is_fully_translated"("translation" "jsonb", "english_page" "jsonb") IS 'Internal: true when a translation has every text its English page has, leaving out the search fields and the retired footer note (LOCALISE-2, tidy-up).';
 
 
 

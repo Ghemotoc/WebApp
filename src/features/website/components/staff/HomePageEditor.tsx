@@ -155,7 +155,7 @@ function HomeFieldset({
 }
 
 /**
- * The fields under the hero: the sections, then the bands and the footer note (LOOK-3).
+ * The fields under the hero: the sections, then the bands (LOOK-3).
  *
  * @returns the two fieldsets
  */

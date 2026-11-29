@@ -21,7 +21,7 @@ import { useId, useRef, type ReactNode, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Eyebrow } from './Eyebrow';
-import { perPageClasses, rowGridClasses } from './shelfRowStyles';
+import { coversInViewClasses, rowGridClasses } from './shelfRowStyles';
 import { ShelfArrows } from './ShelfArrows';
 import { useShelfScroll } from './useShelfScroll';
 import { ViewMoreCard } from './ViewMoreCard';
@@ -59,12 +59,6 @@ export interface ShelfProps {
    * board New-Home). The caller draws it (a text button).
    */
   headerAction?: ReactNode;
-  /**
-   * How many covers show from 600 px when the row sits in a half-width column (the Home page's
-   * two columns, board New-Home: 3 beside the drafts, 4 beside "Talk about stories"). Phones keep
-   * 2.3. Left out, the row shows 4 from 600 px and 5 from 1024 px.
-   */
-  coversInColumn?: 3 | 4;
 }
 
 /** The scrolling region around the list: no scroll bar, snapping to covers, smooth only with motion. */
@@ -96,13 +90,11 @@ function ShelfRow({
   title,
   items,
   viewMore,
-  perPage,
 }: {
   rowRef: RefObject<HTMLDivElement | null>;
   title: string;
   items: ShelfItem[];
   viewMore?: ReactNode;
-  perPage: keyof typeof perPageClasses;
 }) {
   const { t } = useTranslation();
   return (
@@ -113,7 +105,7 @@ function ShelfRow({
       aria-label={t('shelf.regionLabel', { title })}
       className={regionClasses}
     >
-      <ul className={`${perPageClasses[perPage]} ${rowGridClasses}`}>
+      <ul className={`${coversInViewClasses} ${rowGridClasses}`}>
         {/* Each item is "relative", so nothing absolutely positioned inside a card (a
             screen-reader-only label, a badge) can escape the row and widen the page (17 CHECK). */}
         {items.map((item) => (
@@ -142,7 +134,6 @@ export function Shelf({
   toolbarPlacement = 'above',
   anchorId,
   headerAction,
-  coversInColumn,
 }: ShelfProps) {
   const headingId = useId();
   const rowRef = useRef<HTMLDivElement>(null);
@@ -180,7 +171,6 @@ export function Shelf({
         rowRef={rowRef}
         title={title}
         items={visibleItems}
-        perPage={coversInColumn ?? 'full'}
         viewMore={
           hasMore ? (
             <ViewMoreCard href={seeAllHref} shelfTitle={title} totalCount={listSize} />
