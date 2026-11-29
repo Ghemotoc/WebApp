@@ -1886,6 +1886,31 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
     overflow-y: auto;
     overscroll-behavior: contain;
   }
+  /* WIDE-1 (board B18-ReaderWide): with the side panel hidden, the row is one column and the
+     paper sits in its middle, keeping its own measure. */
+  .tmc-reader-row--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* WIDE-1: with no side column, Reading settings, Contents and Characters open as a small
+     420 px panel under the bar's right end. The holder is sticky and has no height, so it never
+     moves the paper; the panel hangs from it and scrolls inside itself when it is tall. */
+  .tmc-reader-popover {
+    position: sticky;
+    top: calc(var(--reader-bar-top) + 72px);
+    z-index: 19;
+    height: 0;
+    display: flex;
+    /* flex-start, so the panel keeps its own height instead of stretching to the holder's 0. */
+    align-items: flex-start;
+    justify-content: flex-end;
+  }
+  .tmc-reader-popover > * {
+    width: 420px;
+    max-height: calc(100dvh - var(--reader-bar-top) - 88px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-shadow: var(--shadow-card);
+  }
   /* With a paragraph's comments open, the column scrolls with the text, so the comment box
      (lined up with its paragraph by useThreadLevelWithParagraph) stays beside it (CALM-9, B03). */
   .tmc-reader-side:has(> [data-thread-slot]:not(:empty)) {
@@ -1893,6 +1918,13 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
     max-height: none;
     overflow-y: visible;
   }
+}
+/* WIDE-1 (board B18): the chapter bar's "Hide the side panel" toggle, pressed while the side
+   column is hidden, takes the pressed quiet button's reversed fill (see .button-glass above). */
+.tmc-side-panel-toggle[aria-pressed='true'],
+.tmc-side-panel-toggle[aria-pressed='true']:hover {
+  background-color: var(--quiet-pressed-bg, var(--plum-to));
+  color: var(--quiet-pressed-text, var(--on-plum));
 }
 /* The reader's bottom sheet sits on the screen's bottom edge, so it has no bottom edge line (the
    box surface draws all four sides; CALM-7a). */

@@ -1,0 +1,58 @@
+{
+  "settings": {
+    "close": "Close reading settings",
+    "paper": "Paper",
+    "papers": {
+      "white": "White",
+      "sepia": "Sepia",
+      "grey": "Grey",
+      "black": "Black"
+    },
+    "nightMode": "Night mode",
+    "nightModeHint": "Turns the whole page dark, paper included.",
+    "typeface": "Typeface",
+    "typefaces": {
+      "serif": "Literata",
+      "sans": "Inter",
+      "dyslexia_friendly": "OpenDyslexic",
+      "atkinson_hyperlegible": "Atkinson"
+    },
+    "textSize": "Text size",
+    "textSizeValue": "{{size}} px",
+    "textSizeFromDevice": "{{size}} px, from the device",
+    "followDevice": "Use the device’s size",
+    "lineSpacing": "Line spacing",
+    "spacings": {
+      "compact": "Compact",
+      "normal": "Normal",
+      "wide": "Wide"
+    },
+    "lineWidth": "Line width",
+    "widths": {
+      "narrow": "Narrow",
+      "medium": "Medium",
+      "wide": "Wide"
+    },
+    "nightByClock": "Night by the clock",
+    "nightByClockHint": "Chapters open on Black paper between two times you choose, on this device’s clock.",
+    "nightFrom": "From",
+    "nightUntil": "Until",
+    "nightWaiting": "Pick both times. Nothing changes until you do.",
+    "nightNextChapter": "Chapters you open between these times show on Black paper. A paper you pick yourself stays until the next chapter.",
+    "ruler": "Reading ruler",
+    "rulerHint": "A soft band follows the line you’re reading. Move the pointer over the text, or use the Up and Down arrow keys.",
+    "saveFailed": "We couldn’t save your reading settings. They still apply here; check your connection and change one again to retry.",
+    "timeLeft": "Time left",
+    "timeLeftBar": "In the bar",
+    "timeLeftPage": "On the page",
+    "timeLeftHint": "Minutes left in this chapter",
+    "moreOptions": "More options",
+    "sidePanel": {
+      "label": "Side panel",
+      "show": "Show",
+      "hide": "Hide",
+      "hint": "About this story, notes and the box advert",
+      "button": "Hide the side panel"
+    }
+  }
+}

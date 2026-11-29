@@ -11,7 +11,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(13);
+select plan(16);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -61,6 +61,14 @@ select lives_ok($$ select public.save_reading_settings('serif', 24::smallint, 'c
 select is(pg_temp.refusal($$ select public.save_reading_settings('serif', 24::smallint, 'compact', 'wide', 'black',
   false, null, null, false, 'corner') $$),
   '23514', 'the minutes left can only be in the bar or on the page');
+-- WIDE-1: the side panel shows until the reader hides it, and stays hidden on every device.
+select is((select side_panel from public.reading_settings), true,
+  'a reader who never hid the side panel has it beside the paper');
+select lives_ok($$ select public.save_reading_settings('serif', 24::smallint, 'compact', 'wide', 'black',
+  false, null, null, false, 'page', false) $$,
+  'a reader hides the side panel');
+select is((select side_panel from public.reading_settings), false,
+  'the hidden side panel is kept on the account');
 select is(pg_temp.refusal($$ update public.reading_settings set paper = 'white' $$), '42501',
   'the table can''t be written directly, only through save_reading_settings()');
 
