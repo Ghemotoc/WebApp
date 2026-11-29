@@ -31,6 +31,26 @@ export interface PostEditorProps {
   onChange: (value: string) => void;
   /** The refusal about the words, already in the reader's language, or null. */
   problem: string | null;
+  /**
+   * What to know before posting here, under the box (the forum's posting hint, F04; board
+   * F04-NewThread); left out when the forum has none.
+   */
+  hint?: string;
+}
+
+/**
+ * The ids the box points at: the hint when there is one, the note, the counter and the problem.
+ *
+ * @param id - the box's id
+ * @param hasHint - whether the forum has a posting hint
+ * @param hasProblem - whether a refusal is shown
+ * @returns the aria-describedby value
+ */
+function describedByIds(id: string, hasHint: boolean, hasProblem: boolean): string {
+  const parts = [`${id}-help`, `${id}-counter`];
+  if (hasHint) parts.unshift(`${id}-hint`);
+  if (hasProblem) parts.push(`${id}-problem`);
+  return parts.join(' ');
 }
 
 /**
@@ -38,15 +58,13 @@ export interface PostEditorProps {
  *
  * @returns the field group
  */
-export function PostEditor({ id, label, value, onChange, problem }: PostEditorProps) {
+export function PostEditor({ id, label, value, onChange, problem, hint = '' }: PostEditorProps) {
   const { t, i18n } = useForumsTranslation();
   const box = useRef<HTMLTextAreaElement>(null);
   const formatting = usePostFormatting(box, value, onChange, longestPost);
   const limit = new Intl.NumberFormat(i18n.language).format(longestPost);
   const count = new Intl.NumberFormat(i18n.language).format(value.length);
-  const describedBy = [`${id}-help`, `${id}-counter`, problem === null ? '' : `${id}-problem`]
-    .filter((part) => part !== '')
-    .join(' ');
+  const describedBy = describedByIds(id, hint !== '', problem !== null);
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="type-body font-semibold text-ink">
@@ -76,6 +94,11 @@ export function PostEditor({ id, label, value, onChange, problem }: PostEditorPr
           className="block min-h-36 w-full resize-y rounded-b-card border-0 bg-transparent px-4 py-4 font-body type-body leading-normal text-ink"
         />
       </div>
+      {hint !== '' && (
+        <p id={`${id}-hint`} className="m-0 max-w-none type-meta text-ink-muted">
+          {hint}
+        </p>
+      )}
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
         <p id={`${id}-help`} className="m-0 type-meta text-ink-muted">
           {t('editor.help')}

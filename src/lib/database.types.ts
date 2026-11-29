@@ -4188,6 +4188,7 @@ export type Database = {
           id: string;
           language_code: string;
           name: string;
+          posting_hint: string;
           updated_at: string;
         };
         ComputedFields: never;
@@ -4198,6 +4199,7 @@ export type Database = {
           id?: string;
           language_code: string;
           name: string;
+          posting_hint?: string;
           updated_at?: string;
         };
         Update: {
@@ -4207,6 +4209,7 @@ export type Database = {
           id?: string;
           language_code?: string;
           name?: string;
+          posting_hint?: string;
           updated_at?: string;
         };
         Relationships: [
@@ -4712,6 +4715,7 @@ export type Database = {
           level: number;
           parent_id: string | null;
           position: number;
+          post_word_limit: number | null;
           rules_thread_id: string | null;
           slug: string;
           space_id: string | null;
@@ -4727,6 +4731,7 @@ export type Database = {
           level?: number;
           parent_id?: string | null;
           position?: number;
+          post_word_limit?: number | null;
           rules_thread_id?: string | null;
           slug: string;
           space_id?: string | null;
@@ -4741,6 +4746,7 @@ export type Database = {
           level?: number;
           parent_id?: string | null;
           position?: number;
+          post_word_limit?: number | null;
           rules_thread_id?: string | null;
           slug?: string;
           space_id?: string | null;
@@ -15426,6 +15432,8 @@ export type Database = {
         Returns: Json;
       };
       forum_post_wait_minutes: { Args: { author_id: string }; Returns: number };
+      forum_post_word_count: { Args: { post_text: string }; Returns: number };
+      forum_posting_rules: { Args: { forum_slug: string; language_code: string }; Returns: Json };
       forum_quote_json: { Args: { quoted_post_id: string }; Returns: Json };
       forum_quotes_for_reply: {
         Args: { target_thread_id: string; wanted: string[] };

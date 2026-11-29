@@ -38,7 +38,7 @@ export function formLanguages(forum: StaffForum | null): string[] {
  * @returns the form's values
  */
 export function startingValues(forum: StaffForum | null, parentId: string | null): ForumChanges {
-  const emptyName: ForumName = { name: '', description: '' };
+  const emptyName: ForumName = { name: '', description: '', postingHint: '' };
   const names = Object.fromEntries(
     formLanguages(forum).map((code) => [code, forum?.names[code] ?? emptyName]),
   );

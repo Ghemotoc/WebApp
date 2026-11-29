@@ -209,7 +209,8 @@
       "empty": "Write something first.",
       "too_long": "This post is too long. Split it into two posts.",
       "html": "Posts can’t contain HTML tags. Use the simple formatting instead.",
-      "link": "Links must start with http, https or mailto."
+      "link": "Links must start with http, https or mailto.",
+      "too_many_words": "This post has more words than this forum takes. Split it into two posts."
     },
     "too_many_few": "You’ve posted a lot in the last hour. Wait {{count}} minutes and try again.",
     "quote_missing": "A post you quoted isn’t there any more. Remove your quotes and try again.",
