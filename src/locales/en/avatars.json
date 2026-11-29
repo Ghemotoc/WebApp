@@ -157,7 +157,7 @@
     "f4f0ec": "Neutral"
   },
   "initials": {
-    "heading": "Circle colour",
+    "heading": "Initials colour",
     "intro": "The colour of the circle behind the initials. It shows on the profile, beside comments and posts, and in messages until an avatar is saved.",
     "preview": "Others see these initials.",
     "choicesLabel": "Colour for the circle",

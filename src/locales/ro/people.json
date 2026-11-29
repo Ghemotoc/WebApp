@@ -34,7 +34,7 @@
     "youBlockBody": "Nu vă vedeți poveștile unul altuia, iar persoana nu îți poate găsi profilul și nu te poate urmări. Nu i se spune nimic.",
     "limitedNote": "{{name}} arată restul profilului doar unor oameni anume.",
     "libraryEyebrow": "Bibliotecă",
-    "libraryHeading": "Ce are {{name}} în bibliotecă",
+    "libraryHeading": "Pe rafturi",
     "libraryVisibleTo": "Cine vede asta: {{audience}}.",
     "libraryChange": "Schimbă",
     "libraryChangeLabel": "Schimbă cine poate vedea biblioteca",
@@ -84,7 +84,7 @@
     "close": "Închide"
   },
   "settings": {
-    "bioHeading": "Despre tine",
+    "bioHeading": "Titlu și descriere",
     "bioLabel": "Descriere",
     "bioHint": "Cel mult {{max}} de caractere. Apare pe profilul tău, pentru toată lumea.",
     "bioCount": "{{count}} / {{max}}",

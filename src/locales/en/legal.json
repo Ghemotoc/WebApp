@@ -42,13 +42,7 @@
   "fallbackLanguage": "This text isn’t available in your language yet, so it is shown in English.",
   "summaryHeading": "In short",
   "shortVersion": "In short",
-  "fullTextDraft": "Full text · draft for lawyer review",
   "fullText": "Full text",
-  "proposedSection": "Proposed section",
-  "afterTheTest": {
-    "label": "After the invited test",
-    "explanation": "Parts marked “After the invited test” describe things that start only after the invited test. The test is for invited adults, so the age check, a parent’s or guardian’s consent and some features aren’t switched on yet."
-  },
   "history": {
     "heading": "Version history",
     "item": "Version {{version}} · {{date}}",
