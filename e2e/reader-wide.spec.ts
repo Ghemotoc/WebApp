@@ -96,8 +96,11 @@ test.describe('the wide reader (WIDE-1, board B18)', () => {
     expect(paper).not.toBeNull();
     const paperMiddle = (paper?.x ?? 0) + (paper?.width ?? 0) / 2;
     expect(Math.abs(paperMiddle - 720)).toBeLessThan(40);
-    // Step 3: About this story follows the comments, as on a narrower screen.
-    await expect(page.getByRole('heading', { name: 'About this story' })).toBeVisible();
+    // Step 3: About this story is at the end of the chapter, as on a narrower screen (WIDE-4).
+    const endAbout = page.getByTestId('chapter-end-about');
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect(endAbout.getByRole('heading', { name: 'About this story' })).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, 0));
     // Step 4: Aa opens Reading settings under the bar, with the Side panel row at its top.
     await page.getByRole('button', { name: 'Reading settings' }).click();
     const popover = page.locator('.tmc-reader-popover');

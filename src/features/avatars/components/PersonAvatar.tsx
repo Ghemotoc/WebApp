@@ -30,6 +30,8 @@ const sizeClasses = {
   large: 'size-9 type-meta',
   /** 44 px: the profile card at the top of the account menu (DESIGN, Robert, 26 Nov 2026). */
   card: 'size-11 type-body',
+  /** 40 px: the writer in About this story at the end of a chapter (WIDE-4, board B18). */
+  about: 'size-10 type-body',
   xlarge: 'size-12 type-long',
 } as const;
 

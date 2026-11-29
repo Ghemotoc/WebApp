@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next';
 import type { NextChapter } from '../api/chapter';
 import type { StoryPageData } from '../api/storyPage';
 import { nextChapterText } from '../lib/chapterPlace';
+import { wordsSoFar } from '../lib/storyWords';
 
 /** What the facts need. */
 export interface AboutThisStoryProps {
@@ -25,21 +26,6 @@ export interface AboutThisStoryProps {
   chapterTotal: number;
   /** CALM-6: the next scheduled chapter, from the chapter itself; null when none is. */
   nextChapter: NextChapter | null;
-}
-
-/**
- * The words in the published chapters, or null when none says how long it is.
- *
- * @param story - the story page, or null
- * @returns the total, or null
- */
-function wordsSoFar(story: StoryPageData | null): number | null {
-  if (story === null) return null;
-  let total = 0;
-  for (const chapter of story.chapters) {
-    if (chapter.status === 'published' && chapter.wordCount !== null) total += chapter.wordCount;
-  }
-  return total > 0 ? total : null;
 }
 
 /**
