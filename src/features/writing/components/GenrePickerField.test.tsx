@@ -1,6 +1,7 @@
 /**
  * Tests for GenrePickerField (story S1-E3-01): a genre typed in full is added, and the field waits
- * for the list of genres (fixed 28 Nov 2026, found by the S1-E12 epic check).
+ * for the list of genres (fixed 28 Nov 2026, found by the S1-E12 epic check), and the empty field
+ * offers the most common genres while typing searches them all (Robert, 29 Nov 2026).
  */
 import { fireEvent, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -8,11 +9,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
 import type { Genre } from '../api/genres';
+import { useStoryListGenres } from '@/features/discovery/hooks/useStoryListGenres';
+
 import { useGenres } from '../hooks/useGenres';
 
 import { GenrePickerField } from './GenrePickerField';
 
 vi.mock('../hooks/useGenres', () => ({ useGenres: vi.fn() }));
+vi.mock('@/features/discovery/hooks/useStoryListGenres', () => ({ useStoryListGenres: vi.fn() }));
 
 /** The one genre the tests pick. */
 const erotica: Genre = {
@@ -30,6 +34,7 @@ function genresLoaded(genres: Genre[]) {
 describe('GenrePickerField', () => {
   beforeEach(() => {
     genresLoaded([erotica]);
+    vi.mocked(useStoryListGenres).mockReturnValue([]);
   });
 
   it('typing a genre in full adds it', () => {
@@ -49,5 +54,36 @@ describe('GenrePickerField', () => {
     vi.mocked(useGenres).mockReturnValue({ genres: [], isLoaded: false, loadFailed: true });
     renderWithProviders(<GenrePickerField genreSlugs={[]} onChange={vi.fn()} rating="18_plus" />);
     expect(screen.getByRole('combobox')).toBeEnabled();
+  });
+
+  it('the empty field offers the 14 most common genres; typing offers every genre', () => {
+    // Twenty genres, the last one the most used.
+    const many: Genre[] = Array.from({ length: 20 }, (_, index) => ({
+      slug: `genre_${String(index)}`,
+      groupKey: 'fiction',
+      names: { en: `Genre ${String(index)}`, ro: `Gen ${String(index)}` },
+      minimumRating: 'all_ages' as const,
+    }));
+    genresLoaded(many);
+    vi.mocked(useStoryListGenres).mockReturnValue([
+      {
+        slug: 'genre_19',
+        groupKey: 'fiction',
+        names: { en: 'Genre 19', ro: 'Gen 19' },
+        storyCount: 9,
+      },
+    ]);
+    const { container } = renderWithProviders(
+      <GenrePickerField genreSlugs={[]} onChange={vi.fn()} rating="all_ages" />,
+    );
+    const offered = () =>
+      [...container.querySelectorAll('datalist option')].map((option) =>
+        option.getAttribute('value'),
+      );
+    expect(offered()).toHaveLength(14);
+    // The interface opens in Romanian, so the names are the Romanian ones.
+    expect(offered()[0]).toBe('Gen 19');
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'Gen' } });
+    expect(offered()).toHaveLength(20);
   });
 });

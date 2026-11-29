@@ -4,18 +4,22 @@
  *
  * Built like "Set in" (SetInCountriesField, CALM-9): up to three genres as chips, each with a
  * remove button, and a search field whose pop-up list shows the genres that match what is typed.
+ * While the field is empty, the pop-up list offers the 14 most common genres; once the writer
+ * types, it offers every genre that matches (Robert, 29 Nov 2026, 12:58 UTC).
  * Picking one from the list (or typing its full name and pressing Enter) adds it; at three the
  * field closes with a line saying to remove one first. An 18+ genre (erotica) is offered only to
  * adults (the database's genres_select_public), and the field says when the story must be rated
  * 18+ to keep it (set_my_story_genres() refuses it on a younger story).
  * Who uses it: CategoryTagsSection (the new story wizard and story settings).
- * What it calls: hooks/useGenres.ts for the list and lib/genreChoices.ts for the matching.
+ * What it calls: hooks/useGenres.ts for the list, useStoryListGenres() for how common each genre
+ * is, and lib/genreChoices.ts for the matching and the suggestions.
  */
 import { useId, useState, type ChangeEvent, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { CrossIcon } from '@/components/icons/CrossIcon';
 import { SearchInput } from '@/components/ui/SearchInput';
+import { useStoryListGenres } from '@/features/discovery/hooks/useStoryListGenres';
 import { MAXIMUM_GENRES, type StoryRating } from '@/schemas/story';
 
 import type { Genre } from '../api/genres';
@@ -25,6 +29,7 @@ import {
   findGenre,
   genreChoices,
   needsAdultRating,
+  suggestedGenres,
   type GenreChoice,
 } from '../lib/genreChoices';
 
@@ -159,6 +164,9 @@ export function GenrePickerField({
   const choices = genreChoices(genreSlugs, genres, i18n.language);
   const isFull = genreSlugs.length >= MAXIMUM_GENRES;
   const typing = useGenreTyping({ genreSlugs, onChange, choices, isFull });
+  // The empty field offers the most common genres; typing searches every genre on offer.
+  const listedGenres = useStoryListGenres(true);
+  const offered = typing.typed.trim() === '' ? suggestedGenres(choices, listedGenres) : choices;
   const hint = useGenreHint(genreSlugs.length);
   return (
     <div className="flex flex-col gap-3">
@@ -181,7 +189,7 @@ export function GenrePickerField({
         onKeyDown={typing.handleKeyDown}
       />
       <datalist id={listId}>
-        {choices.map((choice) => (
+        {offered.map((choice) => (
           <option key={choice.slug} value={choice.name} />
         ))}
       </datalist>
