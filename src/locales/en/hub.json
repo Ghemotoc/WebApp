@@ -25,7 +25,10 @@
       "enter": "Enter the contest",
       "enterLabel": "Enter the contest: {{name}}",
       "rules": "Rules and prizes",
-      "more": "More contests"
+      "more": "More contests",
+      "emptyHeading": "Contests",
+      "empty": "No contest is open right now. New ones show here.",
+      "moreEmpty": "No other contests open right now."
     },
     "prompt": {
       "eyebrow": "Prompt of the week",
@@ -40,7 +43,8 @@
       "write": "Write from this prompt",
       "another": "Another prompt",
       "writingFrom": "Writing from this prompt",
-      "loadFailed": "We couldn’t load the writing prompt. Check the connection and try again."
+      "loadFailed": "We couldn’t load the writing prompt. Check the connection and try again.",
+      "empty": "A new prompt shows here soon."
     },
     "guides": {
       "eyebrow": "How-to guides",
@@ -52,20 +56,21 @@
       "minutes_other": "{{count}} min read",
       "minutesShort_one": "{{count}} min",
       "minutesShort_few": "{{count}} min",
-      "minutesShort_other": "{{count}} min"
+      "minutesShort_other": "{{count}} min",
+      "comingSoon": "Writing guides are coming soon."
     },
     "tools": {
       "eyebrow": "Tools",
       "atlasTitle": "Story Atlas",
-      "atlasLine": "Plan characters, places and chapters",
+      "atlasLine": "Plan characters, places and the storyline",
       "writeTitle": "Writing",
       "writeLine": "Stories, drafts and statistics",
-      "downloadTitle": "Download stories",
-      "downloadLine": "Word, PDF and EPUB copies",
-      "helpTitle": "Help centre",
-      "helpLine": "Answers to common questions",
+      "downloadTitle": "Export",
+      "downloadLine": "PDF and EPUB of a story",
       "heading": "Tools for the next chapter",
-      "guidesLink": "Guides"
+      "guidesLink": "Guides",
+      "canvaTitle": "Cover in Canva",
+      "canvaLine": "A blank cover-sized design, back in one click"
     },
     "calls": {
       "eyebrow": "Calls for submissions",
@@ -77,22 +82,25 @@
       "openLabel": "{{title}} (opens the organiser’s page in a new tab)",
       "outsideNote": "These calls come from other organisers. Read their rules before sending work.",
       "loadFailed": "We couldn’t load the calls for submissions. Check the connection and try again.",
-      "intro": "Magazines and anthologies looking for writers."
+      "intro": "Magazines and anthologies looking for writers.",
+      "empty": "No calls open right now."
     },
     "week": {
       "eyebrow": "This week",
       "chapters": "Chapters posted",
-      "reads": "Reads",
+      "reads": "New reads",
       "comments": "Comments",
-      "followers": "New followers",
+      "followers": "Followers",
       "fewerThanFive": "fewer than 5",
-      "seeStatistics": "See statistics",
-      "loadFailed": "We couldn’t load this week’s numbers. Check the connection and try again."
+      "seeStatistics": "Every number",
+      "loadFailed": "We couldn’t load this week’s numbers. Check the connection and try again.",
+      "chaptersLine": "in the last 7 days"
     },
     "spotlight": {
       "eyebrow": "Writer of the week",
       "staffPick": "Staff pick",
-      "loadFailed": "We couldn’t load the writer of the week. Check the connection and try again."
+      "loadFailed": "We couldn’t load the writer of the week. Check the connection and try again.",
+      "empty": "No writer of the week yet. Staff pick one each week."
     },
     "invitation": {
       "eyebrow": "Invitation",
@@ -180,7 +188,8 @@
       "remindFailed": "We couldn’t change the reminder. The session may have started. Try again.",
       "loadFailed": "We couldn’t load the live sessions. Check the connection and try again.",
       "kind": "Session",
-      "liveTitle": "Live: {{title}}"
+      "liveTitle": "Live: {{title}}",
+      "empty": "No live sessions planned yet."
     },
     "homeComment": {
       "heading": "The team would like to show this comment on the home page",

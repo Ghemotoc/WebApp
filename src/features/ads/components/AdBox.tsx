@@ -5,7 +5,8 @@
  * creative can leave it out (criterion 3; Q7), the creative, and "Why this ad?" below the box,
  * which opens a short explanation: what about the page the ad matches, and that nothing about the
  * reader was used. The box keeps its format's size (a wide banner at least 120 px tall, 100 px on
- * phones; a portrait or side box only from 1200 px wide; a card the size of a story card), so
+ * phones; a portrait only from 1200 px wide; a side box the width of its column, also only from
+ * 1200 px; a card the size of a story card), so
  * the page doesn't jump when the ad arrives (criterion 9).
  * Who shows it: PageAdSlot. What it calls: AdCreative (HouseAdCreative, SponsorAdCreative from
  * part b3 or NetworkAdCreative from part d) and lib/whyThisAd.ts.
@@ -26,7 +27,8 @@ import { SponsorAdCreative } from './SponsorAdCreative';
 const formatClasses: Record<PageAdSlot['format'], string> = {
   wide: 'w-full max-w-[970px] min-h-[120px] max-[700px]:min-h-[100px] flex-row flex-wrap items-center',
   portrait: 'w-[300px] h-[600px] flex-col items-start',
-  side_box: 'w-[300px] min-h-[250px] flex-col items-start',
+  // A side box fills its column, as board A03 draws the hub's (HUBMATCH, DESIGN, 29 Nov 2026).
+  side_box: 'w-full min-h-[250px] flex-col items-start',
   // A card fills its grid cell like a story card (up to 248 px), so two fit on a phone (G7e).
   list_card: 'w-full max-w-[248px] min-h-[264px] flex-col items-start',
 };

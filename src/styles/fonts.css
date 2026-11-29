@@ -26,6 +26,9 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/playwrite-cu';
 @import '@fontsource-variable/literata';
+/* Literata's italics, for the prompt of the week's quote card (HUBMATCH-1, board A03): without
+   them the browser slants the upright letters instead of using the real italic. */
+@import '@fontsource-variable/literata/wght-italic.css';
 @import '@fontsource/opendyslexic/400.css';
 @import '@fontsource/opendyslexic/400-italic.css';
 @import '@fontsource/opendyslexic/700.css';
