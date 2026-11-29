@@ -7,6 +7,7 @@
  * Literata 600 at 32/38 px (28/34 px on phones), and the meta line "by <pen name> · 9 Oct 2026 ·
  * 3 min read" in 14 px, 32 px above the text. An edited chapter adds "edited <date>" (S1-E3-03, Q10). The pen name
  * links to the writer's profile once profiles exist (S1-E5-05); until then it is plain text.
+ * A classic leaves both dates out: they are when the text was loaded, not published (AUDIT-4).
  * A translated classic in a story with several languages adds "Translated from <language> by
  * <name>" after the author (TRANSLATE-1b; board TrReader).
  * A play (LAYOUTS-3; board B16-ReaderPlay) adds " · Play" to the eyebrow and the Characters box
@@ -39,10 +40,13 @@ function metaParts(chapter: ReaderChapter, language: string, t: TFunction<'readi
       }),
     );
   }
-  if (chapter.publishedAt !== null) {
+  // AUDIT-4: a classic's dates are when we loaded or fixed the text, not when it was published,
+  // so a classic shows neither ("by Charles Dickens · 11 Oct 2026" read as a publish date).
+  const showsDates = !chapter.story.isClassic;
+  if (showsDates && chapter.publishedAt !== null) {
     parts.push(formatLocalShortDate(new Date(chapter.publishedAt), language));
   }
-  if (chapter.editedAt !== null) {
+  if (showsDates && chapter.editedAt !== null) {
     parts.push(
       t('reader.edited', { date: formatLocalShortDate(new Date(chapter.editedAt), language) }),
     );

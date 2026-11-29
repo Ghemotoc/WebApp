@@ -16555,6 +16555,7 @@ export type Database = {
         Returns: boolean;
       };
       name_matching_words: { Args: { name: string }; Returns: string[] };
+      name_public_domain_tag: { Args: Record<PropertyKey, never>; Returns: number };
       name_reserved_reason: { Args: { name: string }; Returns: string };
       name_slug: { Args: { name: string }; Returns: string };
       name_word_check: {

@@ -20,6 +20,7 @@ const publishedChapter: ReaderChapter = {
     title: 'Stația meteo',
     languageCode: 'ro',
     writer: { displayName: 'Lia Scrie', handle: 'lia' },
+    isClassic: false,
   },
   id: '7d1c5e4a-0000-4000-a000-000000000001',
   code: 'abcdefgh',
@@ -195,5 +196,30 @@ describe('a chapter that isn’t in the chosen language yet', () => {
     // No chapter text and no ad on a page with nothing to read.
     expect(container.querySelector('.tmc-chapter-text')).toBeNull();
     expect(container.querySelector('[data-ad]')).toBeNull();
+  });
+});
+
+describe('the date beside the writer (AUDIT-4)', () => {
+  beforeEach(() => {
+    slots = [];
+  });
+
+  it('shows the publish date beside a member writer', () => {
+    chapter = publishedChapter;
+    renderReader();
+    const metaLine = document.querySelector('#chapter-title + p');
+    expect(metaLine?.textContent).toMatch(/2026/);
+  });
+
+  it('leaves the load date out on a classic, so it never reads as a publish date', () => {
+    chapter = {
+      ...publishedChapter,
+      story: { ...publishedChapter.story, isClassic: true },
+      editedAt: '2026-11-01T09:00:00Z',
+    };
+    renderReader();
+    const metaLine = document.querySelector('#chapter-title + p');
+    expect(metaLine?.textContent).not.toMatch(/2026/);
+    expect(metaLine?.textContent).toMatch(/min/);
   });
 });
