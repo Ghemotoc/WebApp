@@ -30,11 +30,14 @@ import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
+import { LazyRailAd } from '@/features/ads/components/LazyRailAd';
 import { useReadingMinutes } from '@/features/reading-habit/hooks/useReadingMinutes';
 import { QuoteShareWatcher } from '@/features/sharing/components/QuoteShareWatcher';
 import { SharedChapterContext } from '@/features/sharing/lib/sharedChapterContext';
 import type { SpotRange } from '@/lib/chapter-blocks';
+import type { AdPageContext } from '@/schemas/ads';
 import { releaseForReader } from '@/lib/readerFirst';
+import { useMinWidth } from '@/lib/useMinWidth';
 
 import type { ReaderChapter } from '../api/chapter';
 import type { StoryPageData } from '../api/storyPage';
@@ -167,6 +170,17 @@ function chapterTitle(story: StoryPageData | null, code: string | null): string 
 }
 
 /**
+ * What the chapter tells its adverts: the story and its language, never anything about the
+ * reader (S1-E12-01).
+ *
+ * @param chapter - the chapter being read
+ * @returns the adverts' context
+ */
+function adContextOf(chapter: ReaderChapter): AdPageContext {
+  return { storySlug: chapter.story.slug, language: chapter.story.languageCode };
+}
+
+/**
  * The 300 × 250 advert: at the foot of the side column from 1280 px, after About this story
  * below that (handover Step 3, point 7).
  *
@@ -177,7 +191,7 @@ function SideAdvert({ chapter }: { chapter: ReaderChapter }) {
     <PageAdSlot
       pageKey="chapter"
       position={2}
-      context={{ storySlug: chapter.story.slug, language: chapter.story.languageCode }}
+      context={adContextOf(chapter)}
       isSpaceReserved={false}
     />
   );
@@ -257,7 +271,7 @@ function TheRestUnderThePaper({ chapter }: { chapter: ReaderChapter }) {
       <PageAdSlot
         pageKey="chapter"
         position={1}
-        context={{ storySlug: chapter.story.slug, language: chapter.story.languageCode }}
+        context={adContextOf(chapter)}
         className="mx-auto mt-8 flex w-full max-w-[760px] justify-center"
       />
       <div className="mx-auto w-full max-w-[760px]">
@@ -268,19 +282,45 @@ function TheRestUnderThePaper({ chapter }: { chapter: ReaderChapter }) {
 }
 
 /**
- * The row of the chapter and, from 1280 px, the side column. The left side is the same element
- * at every width, so crossing 1280 px never redraws the text (the reader's selection and place
- * stay).
+ * The page the advert rails are for, or null where they don't show: below 1000 px, so a phone
+ * asks for nothing, and beside the side column (WIDE-2).
  *
+ * @param chapter - the open chapter
+ * @param hasSideColumn - true while the side column is drawn
+ * @returns the rails' page, or null
+ */
+function useRailContext(chapter: ReaderChapter, hasSideColumn: boolean): AdPageContext | null {
+  const hasRoomForRails = useMinWidth(1000);
+  if (!hasRoomForRails || hasSideColumn) return null;
+  return adContextOf(chapter);
+}
+
+/**
+ * The row of the chapter and, from 1280 px, the side column; without the side column, the two
+ * thin advert rails at its edges once AdSense is live (WIDE-2, board B18: two from about
+ * 1200 px, the right one only from about 1000 px, none below; styles/index.css lays the row out
+ * as a grid only while a rail is drawn). The chapter's own column is the same element at every
+ * width, so crossing 1280 px never redraws the text (the reader's selection and place stay).
+ *
+ * @param props.side - the side column, or null
+ * @param props.railContext - the page for the rails' advert, or null for no rails
  * @returns the row
  */
-function ReaderRow(props: { side: ReactNode; children: ReactNode }) {
-  // WIDE-1: with no side column the row is one column, so the paper sits in the middle.
-  const rowClass = props.side === null ? 'tmc-reader-row tmc-reader-row--single' : 'tmc-reader-row';
+function ReaderRow(props: {
+  side: ReactNode;
+  railContext: AdPageContext | null;
+  children: ReactNode;
+}) {
+  const { side } = props;
+  // The rails show only where there is no side column.
+  const railContext = side === null ? props.railContext : null;
+  const rowClass = side === null ? 'tmc-reader-row tmc-reader-row--single' : 'tmc-reader-row';
   return (
     <div className={`${rowClass} mt-6`}>
+      {railContext !== null && <LazyRailAd context={railContext} side="left" />}
       <div className="flex min-w-0 flex-col">{props.children}</div>
-      {props.side}
+      {side}
+      {railContext !== null && <LazyRailAd context={railContext} side="right" />}
     </div>
   );
 }
@@ -477,6 +517,7 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
     </LazyReaderSideColumn>
   ) : null;
   const { aa, contents, characters, sidePanel } = useBarControls(chapter, tools, isWide);
+  const railContext = useRailContext(chapter, hasSideColumn);
   return (
     <>
       <title>
@@ -493,7 +534,7 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
       {/* WIDE-1: with the side column hidden, the panels open as a small panel under the bar. */}
       {isWide && !hasSideColumn && <div className="tmc-reader-popover">{settingsPanel}</div>}
       <ParagraphCommentsContext.Provider value={tools.paragraphComments}>
-        <ReaderRow side={side}>
+        <ReaderRow side={side} railContext={railContext}>
           <AfterLanguageSwitch chapter={chapter} look={look} />
           <PaperWithText chapter={chapter} spot={props.spot} look={look} track={screen.track} />
           {hasText && <UnderThePaper chapter={chapter} story={story} hasPainted={hasPainted} />}

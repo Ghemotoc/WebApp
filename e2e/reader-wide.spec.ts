@@ -12,7 +12,10 @@
  *   and Show in Reading settings brings the side column back;
  * - at 1100 px there is no side column, so there is no Side panel button and no Side panel row
  *   (the break test);
- * - the hidden reader passes axe and the no-doodles guard.
+ * - the hidden reader passes axe and the no-doodles guard;
+ * - WIDE-2: once AdSense is live, two thin 160 × 600 rails sit beside the paper with the side
+ *   panel hidden (never with it shown), never over the text, and stay in view as the reader
+ *   scrolls; at 1100 px only the right one shows, and at 900 px none.
  * Test data: adult_writer's story "Sala de lectură" with one chapter, read by the support persona
  *   (no other spec keeps reading settings for it). All removed afterwards.
  */
@@ -29,9 +32,18 @@ const readerId = '00000000-0000-4000-8000-000000000011';
 const storySlug = 'reader-wide-e2e';
 const chapterPath = `/s/${storySlug}/lat00001`;
 
-/** Removes the spec's story and the reader's settings. */
+/** Switches the ad network on with a test account, so the rails have an ad (WIDE-2). */
+const networkOnSql = `
+  update public.feature_flags set is_enabled = true where key = 'ad_network';
+  update public.settings set value = '"ca-pub-1234567890123456"'::jsonb where key = 'ad_network_publisher_id';
+  update public.settings set value = '"1234567890"'::jsonb where key = 'ad_network_slot_id';`;
+
+/** Removes the spec's story and the reader's settings, and switches the ad network off. */
 function cleanUp() {
-  runSql(`delete from public.reading_settings where user_id = '${readerId}';
+  runSql(`update public.feature_flags set is_enabled = false where key = 'ad_network';
+    update public.settings set value = '""'::jsonb
+      where key in ('ad_network_publisher_id', 'ad_network_slot_id');
+    delete from public.reading_settings where user_id = '${readerId}';
     delete from public.chapters where code = 'lat00001';
     delete from public.stories where slug = '${storySlug}';
     update public.profiles set locale = 'ro' where handle = 'support';`);
@@ -54,6 +66,10 @@ function seedStory() {
 /** Opens the chapter as the support persona in a fresh browser (a new device) at a width. */
 async function openChapter(browser: Browser, width: number): Promise<Page> {
   const context = await browser.newContext({ viewport: { width, height: 900 } });
+  // Nothing reaches Google from a test: the ad network's script is a stub (as in ad-network.spec).
+  await context.route('https://pagead2.googlesyndication.com/**', (route) =>
+    route.fulfill({ contentType: 'text/javascript', body: '/* stub */' }),
+  );
   // The account's language wins over the browser's, so the reader reads in English here.
   runSql(`update public.profiles set locale = 'en' where handle = 'support';`);
   await useSessionInBrowser(context, (await signInPersona('support')).session);
@@ -75,6 +91,26 @@ function sideColumn(page: Page) {
 /** The bar's "Hide the side panel" toggle. */
 function sidePanelButton(page: Page) {
   return page.getByRole('button', { name: 'Hide the side panel' });
+}
+
+/**
+ * Checks that the left rail ends before the paper starts and the right rail starts after it ends,
+ * so neither covers the text, and that a rail is no wider than 160 px (WIDE-2).
+ *
+ * @param page - the reader, with both rails drawn
+ */
+async function expectRailsBesidePaper(page: Page) {
+  const rails = page.locator('[data-ad="rail"]');
+  const paper = await page.locator('.tmc-reading-page').boundingBox();
+  const left = await rails.first().boundingBox();
+  const right = await rails.last().boundingBox();
+  // Without a box the check can't pass, so a missing element fails here.
+  if (paper === null || left === null || right === null) {
+    throw new Error('a rail or the paper has no box');
+  }
+  expect(left.x + left.width).toBeLessThanOrEqual(paper.x);
+  expect(right.x).toBeGreaterThanOrEqual(paper.x + paper.width);
+  expect(right.width).toBeLessThanOrEqual(160);
 }
 
 test.describe('the wide reader (WIDE-1, board B18)', () => {
@@ -137,6 +173,39 @@ test.describe('the wide reader (WIDE-1, board B18)', () => {
     await expect(sideColumn(again)).toBeVisible();
     await expect(sideColumn(again).getByRole('radio', { name: 'Show' })).toBeChecked();
     await again.context().close();
+  });
+
+  test('once AdSense is live, two thin rails sit beside the paper and stay in view (WIDE-2)', async ({
+    browser,
+  }) => {
+    runSql(networkOnSql);
+    const rails = (page: Page) => page.locator('[data-ad="rail"]');
+    // Step 1: with the side panel shown there are no rails; the side column has its own advert.
+    const page = await openChapter(browser, 1440);
+    await expect(sideColumn(page)).toBeVisible();
+    await expect(rails(page)).toHaveCount(0);
+    // Step 2: hidden, a rail at each edge, each beside the paper and never over it.
+    await sidePanelButton(page).click();
+    await expect(rails(page)).toHaveCount(2);
+    await expect(rails(page).first().getByText('Ad', { exact: true })).toBeVisible();
+    await expectRailsBesidePaper(page);
+    // Step 3: they stay in view as the reader scrolls.
+    await page.mouse.wheel(0, 600);
+    await expect(rails(page).last()).toBeInViewport();
+    const serious = (await new AxeBuilder({ page }).analyze()).violations.filter((violation) =>
+      ['serious', 'critical'].includes(violation.impact ?? ''),
+    );
+    expect(serious).toEqual([]);
+    await page.context().close();
+    // Step 4: at 1100 px only the right rail shows, and at 900 px none (the break test).
+    const laptop = await openChapter(browser, 1100);
+    await expect(rails(laptop).last()).toBeVisible();
+    await expect(rails(laptop).first()).toBeHidden();
+    await laptop.context().close();
+    const narrow = await openChapter(browser, 900);
+    await expect(rails(narrow).last()).toBeHidden();
+    await expect(rails(narrow).first()).toBeHidden();
+    await narrow.context().close();
   });
 
   test('at 1100 px there is no side column, so no Side panel button or row (break test)', async ({
