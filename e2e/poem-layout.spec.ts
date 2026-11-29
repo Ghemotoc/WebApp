@@ -87,6 +87,8 @@ test.describe('poem layout (LAYOUTS-4)', () => {
     await text.click();
     // A poem title first (a level-3 heading), from the bar; Enter leaves it for the first stanza.
     await bar.getByRole('button', { name: 'Poem title' }).click();
+    // The toolbar hands the focus back to the text; wait for it so no key is lost.
+    await expect(text).toBeFocused();
     await page.keyboard.type('The register');
     await page.keyboard.press('Enter');
     await page.keyboard.type('Every Thursday the cage goes down');
@@ -96,6 +98,8 @@ test.describe('poem layout (LAYOUTS-4)', () => {
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.type('and every Thursday I count it:');
     await bar.getByRole('button', { name: 'Stanza break' }).click();
+    // The toolbar hands the focus back to the text; wait for it so no key is lost.
+    await expect(text).toBeFocused();
     await page.keyboard.type('Nobody signed the note.');
 
     // Criterion 2: the panel's count and the paper's foot follow the text.

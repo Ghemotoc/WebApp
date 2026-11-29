@@ -41,7 +41,7 @@
       "saved": "Păstrate pentru mai târziu",
       "finished": "Terminate"
     },
-    "readerLibrary": "Ce are {{name}} în bibliotecă",
+    "readerLibrary": "{{name}}",
     "readerLibraryEyebrow": "Bibliotecă",
     "shared": "Cele mai distribuite săptămâna asta",
     "sharedEyebrow": "Recomandate de cititori"

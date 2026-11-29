@@ -41,7 +41,7 @@
       "saved": "Saved for later",
       "finished": "Finished"
     },
-    "readerLibrary": "{{name}}’s library",
+    "readerLibrary": "{{name}}",
     "readerLibraryEyebrow": "Library",
     "shared": "Most shared this week",
     "sharedEyebrow": "Passed on by readers"

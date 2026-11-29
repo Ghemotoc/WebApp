@@ -154,7 +154,7 @@ test.describe('writer profile and blocks (S1-E5-05)', () => {
 
   test('teacher writes a bio in Settings and it shows on the profile', async ({ browser }) => {
     const page = await openAs(browser, 'teacher', '/settings');
-    const bio = page.getByLabel('Bio');
+    const bio = page.getByLabel('Bio', { exact: true });
     await bio.fill('I teach Romanian and read everything.');
     await page.getByRole('button', { name: 'Save bio' }).click();
     await expect(page.getByText('Saved.')).toBeVisible();

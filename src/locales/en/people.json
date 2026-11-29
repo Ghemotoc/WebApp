@@ -34,7 +34,7 @@
     "youBlockBody": "You don’t see each other’s stories, and they can’t find your profile or follow you. They aren’t told.",
     "limitedNote": "{{name}} shares the rest of their profile with fewer people.",
     "libraryEyebrow": "Library",
-    "libraryHeading": "{{name}}’s library",
+    "libraryHeading": "On the shelves",
     "libraryVisibleTo": "Who can see this: {{audience}}.",
     "libraryChange": "Change",
     "libraryChangeLabel": "Change who can see the library",
@@ -84,7 +84,7 @@
     "close": "Close"
   },
   "settings": {
-    "bioHeading": "About you",
+    "bioHeading": "Headline and bio",
     "bioLabel": "Bio",
     "bioHint": "Up to {{max}} characters. It shows on your profile for everyone.",
     "bioCount": "{{count}} / {{max}}",

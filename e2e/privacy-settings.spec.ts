@@ -159,10 +159,10 @@ test.describe('privacy settings (S1-E13-01)', () => {
     await expect(page.getByText('Everyone can see this library on your profile')).toBeVisible();
     // Step 3: a signed-out visitor sees the shelf on teacher's profile and its See all page.
     const visitor = await openAs(browser, null, '/u/teacher');
-    await expect(visitor.getByRole('heading', { name: 'teacher’s library' })).toBeVisible();
+    await expect(visitor.getByRole('heading', { name: 'On the shelves' })).toBeVisible();
     await expect(visitor.getByRole('link', { name: /Raftul deschis/ })).toBeVisible();
     await visitor.goto('/u/teacher/library');
-    await expect(visitor.getByRole('heading', { name: '@teacher’s library' })).toBeVisible();
+    await expect(visitor.getByRole('heading', { name: '@teacher' })).toBeVisible();
     await expect(visitor.getByRole('link', { name: /Raftul deschis/ })).toBeVisible();
   });
 
