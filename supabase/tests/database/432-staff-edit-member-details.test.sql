@@ -97,7 +97,7 @@ select is(
   (select count(*)::integer from public.profile_staff_changes
    where user_id = '00000000-0000-4000-8000-000000000001'),
   5,
-  'staff read one change record for each detail changed'
+  'allowed: profile_staff_changes_select_staff. Staff read one change record for each detail changed'
 );
 select pg_temp.sign_out();
 
@@ -131,7 +131,7 @@ select ok(
 select is(
   (select count(*)::integer from public.profile_staff_changes),
   0,
-  'a member reads no change records, not even those about their own account'
+  'denied: profile_staff_changes_select_staff. A member reads no change records, not even those about their own account'
 );
 select pg_temp.sign_out();
 
