@@ -6,13 +6,14 @@
  * (ADR 0012), it wraps text, breaks pages and draws pictures and lists, and its Roboto font has
  * every Romanian letter (ă, â, î, ș, ț). Q49 (the PDF tool) is OPEN: this is a proposal, flagged
  * in the pull request, and swapping the library touches only src/lib/pdf/.
- * Who calls it: storyToPdf() and planToPdf(). What it calls: the pdfmake browser build and its
- * font file, each loaded once and then kept.
+ * Who calls it: storyToPdf() and planToPdf(). What it calls: the pdfmake browser build, its
+ * font file and the emoji font (emojiFont.ts), each loaded once and then kept.
  */
 import type { TCreatedPdf, TDocumentDefinitions } from 'pdfmake/interfaces';
 
 /** The parts of pdfmake the builder uses. */
 interface PdfMakeLibrary {
+  addFonts: (fonts: Record<string, Record<string, string>>) => void;
   addVirtualFileSystem: (files: Record<string, string>) => void;
   setUrlAccessPolicy: (callback: (url: string) => boolean) => void;
   createPdf: (definition: TDocumentDefinitions) => TCreatedPdf;
@@ -32,13 +33,18 @@ function unwrapModule<Value>(loaded: unknown): Value {
 /** Loads the library and its fonts, and stops it from fetching anything over the network. */
 async function loadLibrary(): Promise<PdfMakeLibrary> {
   // Step 1: the library and the font file, side by side.
-  const [libraryModule, fontsModule] = await Promise.all([
+  const [libraryModule, fontsModule, emojiModule] = await Promise.all([
     import('pdfmake/build/pdfmake'),
     import('pdfmake/build/vfs_fonts'),
+    import('./emojiFont'),
   ]);
   const library = unwrapModule<PdfMakeLibrary>(libraryModule);
-  // Step 2: the Roboto fonts, which the library uses by default.
+  // Step 2: the Roboto fonts, which the library uses by default, and the emoji font, which
+  // emojiRuns.ts gives every emoji (Roboto has none; tester feedback, 29 Nov 2026).
   library.addVirtualFileSystem(unwrapModule<Record<string, string>>(fontsModule));
+  const emojiFont = emojiModule.emojiFontForPdfMake();
+  library.addVirtualFileSystem(emojiFont.files);
+  library.addFonts(emojiFont.fonts);
   // Step 3: no web addresses at all. Pictures arrive as bytes we already checked, and a link in
   // the text stays a link in the file; nothing is downloaded while the file is built.
   library.setUrlAccessPolicy(() => false);
