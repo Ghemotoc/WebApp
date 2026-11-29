@@ -1606,7 +1606,10 @@ Someone pastes `/s/<story>/<chapter>` into WhatsApp. Two things read it:
        ("Read for free <Title>, a <genre> <type> by <writer>, on <site>." + the blurb) as its
        description and og:description, the title "<Title> by <writer>, <genre>, <site>", JSON-LD
        Book (CreativeWork for poems and essays) plus a BreadcrumbList, hreflang per edition, and
-       the same words as visible text in the page before the app starts. Unlisted and app-only
+       the same words as visible text in the page before the app starts. The words are Romanian
+       for a story in Romanian and English for every other language, with the book's own title
+       and blurb marked lang="<its language>" (isWordedInRomanian(), server/link-preview.ts).
+       Unlisted and app-only
        stories get noindex, no statement and no sitemap row. A story hidden in some countries
        keeps its book page, statement and sitemap row, but its chapters are noindex and never in
        the sitemap, a classic's included (COUNTRY-2, migration 20270205100823).
