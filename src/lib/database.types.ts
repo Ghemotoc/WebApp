@@ -17423,6 +17423,7 @@ export type Database = {
         Args: { chapters_read: number; stories_finished: number };
         Returns: Database['public']['Enums']['reader_level'];
       };
+      reader_rail_ad: { Args: { context?: Json }; Returns: Json };
       reader_reached_chapter: { Args: { target_chapter_id: string }; Returns: boolean };
       reader_visible_story: {
         Args: { story_slug: string };

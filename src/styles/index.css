@@ -1919,6 +1919,36 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
     overflow-y: visible;
   }
 }
+/* WIDE-2 (board B18-ReaderWide): the two thin 160 × 600 advert rails, only where there is no side
+   column and only once AdSense is live (ReaderRow adds them). Each has its own column beside the
+   paper, so a rail never covers the text, and sticks under the chapter bar so it stays in view.
+   None below 1000 px, the right one only from 1000 px, both from 1200 px. */
+.tmc-reader-rail {
+  display: none;
+}
+@media (min-width: 1000px) {
+  .tmc-reader-row.tmc-reader-row--rails {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 160px;
+    align-items: start;
+    gap: 32px;
+  }
+  .tmc-reader-rail--right {
+    display: block;
+    position: sticky;
+    top: calc(var(--reader-bar-top) + 72px);
+  }
+}
+@media (min-width: 1200px) {
+  .tmc-reader-row.tmc-reader-row--rails {
+    grid-template-columns: 160px minmax(0, 1fr) 160px;
+  }
+  .tmc-reader-rail--left {
+    display: block;
+    position: sticky;
+    top: calc(var(--reader-bar-top) + 72px);
+  }
+}
 /* WIDE-1 (board B18): the chapter bar's "Hide the side panel" toggle, pressed while the side
    column is hidden, takes the pressed quiet button's reversed fill (see .button-glass above). */
 .tmc-side-panel-toggle[aria-pressed='true'],
