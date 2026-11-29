@@ -20,6 +20,8 @@
   "addressHint": "Lowercase letters, numbers and hyphens: /forums/first-chapters.",
   "nameIn": "Name in {{language}}",
   "descriptionIn": "Description in {{language}}",
+  "postingHintIn": "Posting hint in {{language}}",
+  "postingHintHint": "Shown under “First post” when someone starts a thread here, such as how many words to post. Up to 200 characters.",
   "languages": {
     "ro": "Romanian",
     "en": "English"
@@ -56,7 +58,8 @@
     "has_children": "Move or remove the forums inside it first.",
     "not_category": "Only a category can be pinned.",
     "reason_empty": "Say why it is removed.",
-    "reason_too_long": "Keep the reason to 300 characters."
+    "reason_too_long": "Keep the reason to 300 characters.",
+    "hint_too_long": "Keep the posting hint to 200 characters."
   },
   "outcomes": {
     "saved": "Saved. The forum index shows it now.",

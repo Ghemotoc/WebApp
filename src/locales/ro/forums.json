@@ -210,7 +210,8 @@
       "empty": "Scrie ceva mai întâi.",
       "too_long": "Mesajul e prea lung. Împarte-l în două mesaje.",
       "html": "Mesajele nu pot conține etichete HTML. Folosește formatarea simplă.",
-      "link": "Linkurile trebuie să înceapă cu http, https sau mailto."
+      "link": "Linkurile trebuie să înceapă cu http, https sau mailto.",
+      "too_many_words": "Mesajul are mai multe cuvinte decât primește acest forum. Împarte-l în două mesaje."
     },
     "quote_missing": "O postare pe care ai citat-o nu mai există. Elimină citatele și încearcă din nou.",
     "quote_too_many": "Poți cita cel mult 10 postări într-un răspuns.",

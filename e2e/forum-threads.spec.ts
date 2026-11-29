@@ -11,6 +11,8 @@
  *   (criteria 1 and 2);
  * - the author edits a post, which then says "Edited"; a moderator can read the earlier version
  *   (criterion 4);
+ * - New thread in First chapters shows the forum's posting hint under "First post", and a post
+ *   over its 2,000 words is refused under the box in plain words (F04);
  * - a signed-out visitor reads the thread and is asked to log in to reply; every post by someone
  *   else has Report; the author deletes their reply and its number stays as "Post deleted";
  * - the forum, the thread and the new-thread page pass axe at 390, 768 and 1440 px, light and
@@ -84,6 +86,23 @@ test.describe('forum threads and posts (FORUMS-1b, S1-E8-02)', () => {
     await expect(postCard(page, 1).getByText('Thread starter')).toBeVisible();
     await expect(postCard(page, 1).locator('strong')).toHaveText('two pages');
     await expect(postCard(page, 1).getByRole('link', { name: 'Link to post #1' })).toBeVisible();
+    await page.context().close();
+  });
+
+  test('First chapters says its posting hint and refuses a post over 2,000 words (F04)', async ({
+    browser,
+  }) => {
+    const page = await openAs(browser, 'adult_writer', '/forums/first-chapters/new');
+    const firstPost = page.getByRole('textbox', { name: 'First post' });
+    // The hint staff wrote for the forum, read with the box by screen readers too.
+    await expect(firstPost).toHaveAccessibleDescription(
+      /In First chapters, post up to 2,000 words at a time/,
+    );
+    await page.getByLabel('Title').fill('Too long a chapter e2e');
+    await firstPost.fill(Array.from({ length: 2001 }, () => 'ab').join(' '));
+    await page.getByRole('button', { name: 'Post the thread' }).click();
+    await expect(page.getByText('This post has more words than this forum takes.')).toBeVisible();
+    await expect(page).toHaveURL(/\/forums\/first-chapters\/new$/);
     await page.context().close();
   });
 

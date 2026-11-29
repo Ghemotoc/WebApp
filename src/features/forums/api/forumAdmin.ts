@@ -14,10 +14,12 @@ import type { AppSupabaseClient } from '@/lib/supabase';
 
 import type { ForumAccent } from './forumIndex';
 
-/** A forum's name and description in one language. */
+/** A forum's name, description and posting hint in one language. */
 export interface ForumName {
   name: string;
   description: string;
+  /** What to know before posting, shown on New thread (F04); empty for none. */
+  postingHint: string;
 }
 
 /** One forum as staff see it. */
@@ -48,7 +50,22 @@ export interface ForumChanges {
 }
 
 /**
- * Reads the names from the database's JSON ({"ro": {"name", "description"}}).
+ * Reads one language's entry; a missing field reads as empty.
+ *
+ * @param entry - {"name", "description", "posting_hint"}
+ * @returns the name, description and posting hint
+ */
+function nameFrom(entry: { [key: string]: Json | undefined }): ForumName {
+  const text = (key: string) => String(entry[key] ?? '');
+  return {
+    name: text('name'),
+    description: text('description'),
+    postingHint: text('posting_hint'),
+  };
+}
+
+/**
+ * Reads the names from the database's JSON ({"ro": {"name", "description", "posting_hint"}}).
  *
  * @param value - the names column
  * @returns the names by language
@@ -58,16 +75,13 @@ function namesFrom(value: Json): Record<string, ForumName> {
   const names: Record<string, ForumName> = {};
   for (const [code, entry] of Object.entries(value)) {
     if (entry === null || typeof entry !== 'object' || Array.isArray(entry)) continue;
-    names[code] = {
-      name: String(entry['name'] ?? ''),
-      description: String(entry['description'] ?? ''),
-    };
+    names[code] = nameFrom(entry);
   }
   return names;
 }
 
 /**
- * Turns the names into plain JSON for the database ({"ro": {"name", "description"}}).
+ * Turns the names into plain JSON for the database ({"ro": {"name", "description", "posting_hint"}}).
  *
  * @param names - the names by language
  * @returns the same names as a JSON object
@@ -76,7 +90,7 @@ function namesAsJson(names: Record<string, ForumName>): Json {
   return Object.fromEntries(
     Object.entries(names).map(([code, entry]) => [
       code,
-      { name: entry.name, description: entry.description },
+      { name: entry.name, description: entry.description, posting_hint: entry.postingHint },
     ]),
   );
 }

@@ -17,7 +17,7 @@ function forum(slug: string, changes: Partial<StaffForum> = {}): StaffForum {
     position: 1,
     isPinned: false,
     accent: 'plum',
-    names: { ro: { name: slug, description: '' } },
+    names: { ro: { name: slug, description: '', postingHint: '' } },
     missingLanguages: ['en'],
     ...changes,
   };
@@ -54,6 +54,6 @@ describe('the staff forum form', () => {
   it('starts a change from the forum’s own values, with the missing language empty', () => {
     const values = startingValues(forums[2] ?? null, null);
     expect(values.slug).toBe('openings');
-    expect(values.names['en']).toEqual({ name: '', description: '' });
+    expect(values.names['en']).toEqual({ name: '', description: '', postingHint: '' });
   });
 });

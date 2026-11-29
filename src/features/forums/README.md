@@ -6,6 +6,8 @@ part a; story S1-E8-01; board 5.1 Forums), and the threads and posts in them (pa
 S1-E8-02; board 5.2 Forum thread).
 
 - `api/forumIndex.ts`: `forum_index()`, the index in one language (anyone).
+- `api/forumPostingRules.ts`, `hooks/useForumPostingRules.ts`: a forum's posting hint and word
+  limit for New thread (F04).
 - `lib/forumTree.ts`: the order (pinned categories first, then by latest activity, Q45), the
   forums inside one forum and the breadcrumb path.
 - `hooks/useForumIndex.ts`: the index, cached per language.

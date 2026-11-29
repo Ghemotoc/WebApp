@@ -1,15 +1,18 @@
 /**
  * NewThreadFields: the fields of New thread as board F04 draws them (bundle BOOKS-7, user story
  * 7.4): the Forum drop-down when the forum is picked on this page, the title with its hint ("Say
- * what the thread is about in a few words.") and the first post with the formatting bar.
+ * what the thread is about in a few words.") and the first post with the formatting bar, with the
+ * forum's posting hint under it ("In First chapters, post up to 2,000 words…", F04).
  *
  * Each field shows what is missing, or the database's refusal, under it.
- * Who uses it: NewThreadForm. What it calls: Select, TextInput and PostEditor.
+ * Who uses it: NewThreadForm. What it calls: Select, TextInput, PostEditor and
+ * useForumPostingRules.
  */
 import { FieldProblem } from '@/components/ui/FieldProblem';
 import { Select, type SelectOption } from '@/components/ui/Select';
 import { TextInput } from '@/components/ui/TextInput';
 
+import { useForumPostingRules } from '../hooks/useForumPostingRules';
 import { useForumsTranslation } from '../registerForumsTranslations';
 
 import { PostEditor } from './PostEditor';
@@ -40,6 +43,8 @@ export function NewThreadFields(props: NewThreadFieldsProps) {
   const { ids, draft, forumSlug, forumChoice, whileEditing, problems } = props;
   const { t } = useForumsTranslation();
   const setTitle = whileEditing(draft.setTitle);
+  // The picked forum's hint, which staff write per language (F04).
+  const postingRules = useForumPostingRules(forumSlug);
   return (
     <>
       {forumChoice !== undefined && (
@@ -76,6 +81,7 @@ export function NewThreadFields(props: NewThreadFieldsProps) {
         value={draft.body}
         onChange={whileEditing(draft.setBody)}
         problem={problems.body}
+        hint={postingRules.hint}
       />
     </>
   );

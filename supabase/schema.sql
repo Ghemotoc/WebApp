@@ -7288,7 +7288,8 @@ begin
   select forums.id, forums.parent_id, forums.level, forums.slug, forums.position, forums.is_pinned,
     forums.accent,
     coalesce((select jsonb_object_agg(forum_names.language_code,
-        jsonb_build_object('name', forum_names.name, 'description', forum_names.description))
+        jsonb_build_object('name', forum_names.name, 'description', forum_names.description,
+          'posting_hint', forum_names.posting_hint))
       from public.forum_names where forum_names.forum_id = forums.id), '{}'::jsonb),
     array(select languages.code from public.languages
       where languages.is_interface and languages.status = 'open' and not exists (
@@ -27843,7 +27844,8 @@ CREATE OR REPLACE FUNCTION "public"."forum_as_json"("target_forum_id" "uuid") RE
     AS $$
   select to_jsonb(forums) - 'created_at' - 'updated_at'
     || jsonb_build_object('names', coalesce((select jsonb_object_agg(forum_names.language_code,
-        jsonb_build_object('name', forum_names.name, 'description', forum_names.description))
+        jsonb_build_object('name', forum_names.name, 'description', forum_names.description,
+          'posting_hint', forum_names.posting_hint))
       from public.forum_names where forum_names.forum_id = forums.id), '{}'::jsonb))
   from public.forums where forums.id = target_forum_id;
 $$;
@@ -27998,6 +28000,9 @@ CREATE OR REPLACE FUNCTION "public"."forum_name_problems"("names" "jsonb") RETUR
     union all
     select given.key || ':description_too_long' from jsonb_each(coalesce(names, '{}')) as given
     where char_length(btrim(coalesce(given.value ->> 'description', ''))) > 200
+    union all
+    select given.key || ':hint_too_long' from jsonb_each(coalesce(names, '{}')) as given
+    where char_length(btrim(coalesce(given.value ->> 'posting_hint', ''))) > 200
   );
 $$;
 
@@ -28309,6 +28314,79 @@ ALTER FUNCTION "public"."forum_post_wait_minutes"("author_id" "uuid") OWNER TO "
 
 
 COMMENT ON FUNCTION "public"."forum_post_wait_minutes"("author_id" "uuid") IS 'Internal: minutes until the author may post in the forums again, 0 when now (S1-E8-02).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."forum_post_word_count"("post_text" "text") RETURNS integer
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(array_length(regexp_split_to_array(btrim(coalesce(post_text, '')), '\s+'), 1), 0)
+    * (btrim(coalesce(post_text, '')) <> '')::integer;
+$$;
+
+
+ALTER FUNCTION "public"."forum_post_word_count"("post_text" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."forum_post_word_count"("post_text" "text") IS 'Internal: the words in a forum post, counted between spaces (F04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."forum_posting_rules"("forum_slug" "text", "language_code" "text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'hint', coalesce((select forum_names.posting_hint from public.forum_names
+      where forum_names.forum_id = forums.id and forum_names.posting_hint <> ''
+      order by (forum_names.language_code = forum_posting_rules.language_code) desc,
+        (forum_names.language_code = 'ro') desc, forum_names.language_code
+      limit 1), ''),
+    'word_limit', forums.post_word_limit)
+  from public.forums
+  where forums.slug = forum_posting_rules.forum_slug
+    and forums.deleted_at is null and forums.space_id is null;
+$$;
+
+
+ALTER FUNCTION "public"."forum_posting_rules"("forum_slug" "text", "language_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."forum_posting_rules"("forum_slug" "text", "language_code" "text") IS 'A forum''s posting hint in one language and its word limit, for New thread (F04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."forum_posts_keep_word_limit"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  word_limit integer;
+begin
+  -- Step 1: the forum's limit, through the post's thread.
+  select forums.post_word_limit into word_limit
+  from public.forum_threads
+  join public.forums on forums.id = forum_threads.forum_id
+  where forum_threads.id = new.thread_id;
+  -- Step 2: no limit, or a deleted post: nothing to check.
+  if word_limit is null or new.deleted_at is not null then
+    return new;
+  end if;
+  -- Step 3: refuse a longer post, in words the editor can show.
+  if public.forum_post_word_count(new.body) > word_limit then
+    raise exception 'A post in this forum is at most % words.', word_limit
+      using errcode = 'check_violation', hint = 'body:too_many_words';
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."forum_posts_keep_word_limit"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."forum_posts_keep_word_limit"() IS 'Trigger: refuses a forum post with more words than its forum takes (F04).';
 
 
 
@@ -59753,13 +59831,15 @@ CREATE OR REPLACE FUNCTION "public"."write_forum_names"("target_forum_id" "uuid"
     LANGUAGE "sql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  insert into public.forum_names (forum_id, language_code, name, description)
+  insert into public.forum_names (forum_id, language_code, name, description, posting_hint)
   select target_forum_id, given.key,
     regexp_replace(btrim(given.value ->> 'name'), '\s+', ' ', 'g'),
-    btrim(coalesce(given.value ->> 'description', ''))
+    btrim(coalesce(given.value ->> 'description', '')),
+    btrim(coalesce(given.value ->> 'posting_hint', ''))
   from jsonb_each(coalesce(names, '{}')) as given
   on conflict on constraint forum_names_one_per_language do update
-    set name = excluded.name, description = excluded.description;
+    set name = excluded.name, description = excluded.description,
+      posting_hint = excluded.posting_hint;
 $$;
 
 
@@ -61952,8 +62032,10 @@ CREATE TABLE IF NOT EXISTS "public"."forum_names" (
     "description" "text" DEFAULT ''::"text" NOT NULL,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "posting_hint" "text" DEFAULT ''::"text" NOT NULL,
     CONSTRAINT "forum_names_description_length" CHECK (("char_length"("description") <= 200)),
-    CONSTRAINT "forum_names_name_length" CHECK ((("char_length"("name") >= 1) AND ("char_length"("name") <= 80)))
+    CONSTRAINT "forum_names_name_length" CHECK ((("char_length"("name") >= 1) AND ("char_length"("name") <= 80))),
+    CONSTRAINT "forum_names_posting_hint_length" CHECK (("char_length"("posting_hint") <= 200))
 );
 
 
@@ -61962,6 +62044,10 @@ ALTER TABLE "public"."forum_names" OWNER TO "postgres";
 
 COMMENT ON TABLE "public"."forum_names" IS 'kind: platform
 A forum''s name and description in one language; staff write one per interface language (FORUMS-1a).';
+
+
+
+COMMENT ON COLUMN "public"."forum_names"."posting_hint" IS 'What to know before posting in this forum, shown under "First post" on New thread; at most 200 characters (F04).';
 
 
 
@@ -62106,10 +62192,12 @@ CREATE TABLE IF NOT EXISTS "public"."forums" (
     "deleted_at" timestamp with time zone,
     "space_id" "uuid",
     "rules_thread_id" "uuid",
+    "post_word_limit" integer,
     CONSTRAINT "forums_level_range" CHECK ((("level" >= 0) AND ("level" <= 2))),
     CONSTRAINT "forums_not_own_parent" CHECK (("parent_id" IS DISTINCT FROM "id")),
     CONSTRAINT "forums_only_categories_pinned" CHECK (((NOT "is_pinned") OR ("parent_id" IS NULL))),
     CONSTRAINT "forums_position_range" CHECK ((("position" >= 0) AND ("position" <= 10000))),
+    CONSTRAINT "forums_post_word_limit_range" CHECK ((("post_word_limit" IS NULL) OR (("post_word_limit" >= 50) AND ("post_word_limit" <= 5000)))),
     CONSTRAINT "forums_slug_format" CHECK ((("slug" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::"text") AND (("char_length"("slug") >= 2) AND ("char_length"("slug") <= 60)))),
     CONSTRAINT "forums_slug_not_reserved" CHECK (("slug" <> ALL (ARRAY['search'::"text", 'new'::"text"]))),
     CONSTRAINT "forums_space_slug" CHECK ((("space_id" IS NULL) = ("slug" !~ '^space-'::"text")))
@@ -62129,6 +62217,10 @@ COMMENT ON COLUMN "public"."forums"."space_id" IS 'The space this hidden forum b
 
 
 COMMENT ON COLUMN "public"."forums"."rules_thread_id" IS 'The thread that holds this forum''s rules, shown in a strip above its other threads (GAPS-9).';
+
+
+
+COMMENT ON COLUMN "public"."forums"."post_word_limit" IS 'The most words one post in this forum may have; null for no limit beyond 20,000 characters (F04).';
 
 
 
@@ -67794,6 +67886,10 @@ CREATE OR REPLACE TRIGGER "forum_post_votes_set_updated_at" BEFORE UPDATE ON "pu
 
 
 CREATE OR REPLACE TRIGGER "forum_posts_follow_on_insert" AFTER INSERT ON "public"."forum_posts" FOR EACH ROW EXECUTE FUNCTION "public"."forum_thread_follow_on_post"();
+
+
+
+CREATE OR REPLACE TRIGGER "forum_posts_keep_word_limit" BEFORE INSERT OR UPDATE OF "body" ON "public"."forum_posts" FOR EACH ROW EXECUTE FUNCTION "public"."forum_posts_keep_word_limit"();
 
 
 
@@ -76600,6 +76696,20 @@ REVOKE ALL ON FUNCTION "public"."forum_post_votes_json"("target" "public"."forum
 
 
 REVOKE ALL ON FUNCTION "public"."forum_post_wait_minutes"("author_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."forum_post_word_count"("post_text" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."forum_posting_rules"("forum_slug" "text", "language_code" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."forum_posting_rules"("forum_slug" "text", "language_code" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."forum_posting_rules"("forum_slug" "text", "language_code" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."forum_posts_keep_word_limit"() FROM PUBLIC;
 
 
 

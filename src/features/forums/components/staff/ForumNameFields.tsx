@@ -1,6 +1,7 @@
 /**
- * ForumNameFields: a forum's name and description in one language, on the staff form (bundle
- * FORUMS-1, part a). Each field says what the database refused ("ro:empty").
+ * ForumNameFields: a forum's name, description and posting hint in one language, on the staff form
+ * (bundle FORUMS-1, part a; the hint since F04, shown under "First post" on New thread). Each field
+ * says what the database refused ("ro:empty").
  *
  * Who shows it: ForumForm, once per language. It calls nothing.
  */
@@ -22,9 +23,9 @@ interface ForumNameFieldsProps {
 }
 
 /**
- * Renders the two fields.
+ * Renders the three fields.
  *
- * @returns a fieldset-like group with the name and the description
+ * @returns a fieldset-like group with the name, the description and the posting hint
  */
 export function ForumNameFields({
   formKey,
@@ -35,9 +36,11 @@ export function ForumNameFields({
 }: ForumNameFieldsProps) {
   const { t } = useTranslation('forumsAdmin');
   const language = t(`languages.${languageCode}`, { defaultValue: languageCode });
-  // A description that is too long is marked on the description; anything else on the name.
-  const nameProblem = problem === 'description_too_long' ? undefined : problem;
-  const descriptionProblem = problem === 'description_too_long' ? problem : undefined;
+  // A description or hint that is too long is marked on that field; anything else on the name.
+  const ownFieldProblems = ['description_too_long', 'hint_too_long'];
+  const nameProblem =
+    problem !== undefined && ownFieldProblems.includes(problem) ? undefined : problem;
+  const problemFor = (field: string) => (problem === field ? t(`problems.${problem}`) : undefined);
   return (
     <div className="flex flex-col gap-3">
       <TextInput
@@ -55,10 +58,18 @@ export function ForumNameFields({
         lang={languageCode}
         value={value.description}
         maxLength={200}
-        errorMessage={
-          descriptionProblem === undefined ? undefined : t(`problems.${descriptionProblem}`)
-        }
+        errorMessage={problemFor('description_too_long')}
         onChange={(event) => onChange({ ...value, description: event.target.value })}
+      />
+      <TextInput
+        id={`forum-${formKey}-${languageCode}-hint`}
+        label={t('postingHintIn', { language })}
+        hint={t('postingHintHint')}
+        lang={languageCode}
+        value={value.postingHint}
+        maxLength={200}
+        errorMessage={problemFor('hint_too_long')}
+        onChange={(event) => onChange({ ...value, postingHint: event.target.value })}
       />
     </div>
   );
