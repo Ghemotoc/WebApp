@@ -321,9 +321,10 @@ test.describe('Contests (S1-E11-15)', () => {
       writer.getByRole('heading', { level: 1, name: 'The trial contest' }),
     ).toBeVisible();
     await expect(writer.getByLabel('Printed name')).toHaveCount(0);
-    await expect(
-      writer.getByText('for winning the writing contest “The trial contest”.'),
-    ).toBeVisible();
+    // The new sheet (G16): "won the writing contest <name>, <month>", the name in bold.
+    const sheet = writer.getByRole('article', { name: 'Certificate' });
+    await expect(sheet.getByText(/won the writing contest/)).toBeVisible();
+    await expect(sheet.locator('strong', { hasText: 'The trial contest' })).toBeVisible();
     // Reduce motion ends every animation at once, so axe measures the colours the screen
     // settles on, not a fade half-way through (as in e2e/support/accessibility.ts; FINAL-1).
     await writer.emulateMedia({ reducedMotion: 'reduce' });
