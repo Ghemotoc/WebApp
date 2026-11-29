@@ -50,6 +50,10 @@ const FIRST_PARAGRAPH_BUDGET_MS = process.env.CI ? 2500 : FIRST_PARAGRAPH_GOAL_M
  * its texts now load only for a story in several languages (LazyReadInSwitch, editions.json), and
  * the parental consent screens' texts (13 KB) load with those screens only (parentConsent.json;
  * the notice under the top bar keeps its lines in account.json).
+ * WIDE-1 (29 Nov 2026): the side panel took it to 1,300.4 KB. The side column and the Side panel
+ * button now load only on windows wide enough to draw them (LazyReaderSideColumn,
+ * LazySidePanelControl), and the Reading settings panel's texts load with the panel
+ * (readingSettings.json; Aa's name and the panel's title stay in reading.json).
  */
 const READER_SCRIPT_BUDGET_KB = 1300;
 

@@ -22,8 +22,12 @@
  * from each edge and clear of the notch.
  * A play with a cast (LAYOUTS-3; board B16-ReaderPlay) adds Characters, the people button,
  * before Contents (ChapterCharactersControl).
+ * From 1280 px the Side panel button sits before Aa (WIDE-1; board B18-ReaderWide): it hides or
+ * shows the reader's side column (SidePanelControl, fetched only then through LazySidePanelControl,
+ * so the reader's first download stays within its budget).
  * Who uses it: ChapterReaderPage. What it calls: ChapterCharactersControl,
- * ChapterContentsControl, ReadingSettingsControl and ReadInSwitch; the rest are links.
+ * ChapterContentsControl, LazySidePanelControl, ReadingSettingsControl and ReadInSwitch; the rest
+ * are links.
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -41,6 +45,8 @@ import { ChapterContentsControl, type ChapterContentsControlProps } from './Chap
 import { LazyReadInSwitch } from './LazyReadInSwitch';
 import { BackArrowIcon, ForwardArrowIcon } from './ReaderIcons';
 import { ReadingSettingsControl, type ReadingSettingsControlProps } from './ReadingSettingsControl';
+import { LazySidePanelControl } from './LazySidePanelControl';
+import type { SidePanelControlProps } from './SidePanelControl';
 
 /** What the bar needs. */
 export interface ChapterBarProps {
@@ -53,6 +59,8 @@ export interface ChapterBarProps {
   contents?: ChapterContentsControlProps | null;
   /** Characters' state and what it does, or null to leave it out (anything but a play with a cast). */
   characters?: ChapterCharactersControlProps | null;
+  /** The side panel's state and its toggle, or null below 1280 px, where there is none (WIDE-1). */
+  sidePanel?: SidePanelControlProps | null;
 }
 
 /** The round 44 px quiet icon button's classes, shared by Back. */
@@ -75,17 +83,21 @@ function useMetaLine(chapter: ReaderChapter, minutesLeft: number | null): string
 }
 
 /**
- * The bar's panel buttons, in the board's order: Characters (a play), Contents, then Aa.
+ * The bar's panel buttons, in the board's order: Characters (a play), Contents, Side panel (from
+ * 1280 px, WIDE-1, board B18), then Aa.
  *
  * @param props - each button's state, or null to leave it out
  * @returns the buttons
  */
-function PanelButtons(props: Pick<ChapterBarProps, 'settings' | 'contents' | 'characters'>) {
-  const { settings, contents = null, characters = null } = props;
+function PanelButtons(
+  props: Pick<ChapterBarProps, 'settings' | 'contents' | 'characters' | 'sidePanel'>,
+) {
+  const { settings, contents = null, characters = null, sidePanel = null } = props;
   return (
     <>
       {characters !== null && <ChapterCharactersControl {...characters} />}
       {contents !== null && <ChapterContentsControl {...contents} />}
+      {sidePanel !== null && <LazySidePanelControl {...sidePanel} />}
       {settings !== null && <ReadingSettingsControl {...settings} />}
     </>
   );
@@ -97,7 +109,7 @@ function PanelButtons(props: Pick<ChapterBarProps, 'settings' | 'contents' | 'ch
  * @returns the floating glass bar
  */
 export function ChapterBar(props: ChapterBarProps) {
-  const { chapter, minutesLeft, settings, contents = null, characters = null } = props;
+  const { chapter, minutesLeft } = props;
   const { t } = useTranslation('reading');
   const storyAddress = `/s/${chapter.story.slug}`;
   const metaLine = useMetaLine(chapter, minutesLeft);
@@ -135,7 +147,7 @@ export function ChapterBar(props: ChapterBarProps) {
         <div className="hidden md:block">
           <LazyReadInSwitch editions={chapter.editions} chapterNumber={chapter.number} />
         </div>
-        <PanelButtons settings={settings} contents={contents} characters={characters} />
+        <PanelButtons {...props} />
         {/* A quiet Next chapter ends the bar from 768 px; phones keep three controls. */}
         {chapter.nextCode !== null && (
           <Link

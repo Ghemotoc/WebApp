@@ -91,3 +91,13 @@ export function CloseIcon() {
     </Frame>
   );
 }
+
+/** A window with a column at its right: the chapter bar's Side panel button (WIDE-1, B18). */
+export function SidePanelIcon() {
+  return (
+    <Frame>
+      <rect x="3" y="4" width="18" height="16" rx="3" />
+      <path d="M15 4v16" />
+    </Frame>
+  );
+}

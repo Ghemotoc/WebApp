@@ -7480,6 +7480,7 @@ export type Database = {
           night_until: string | null;
           paper: Database['public']['Enums']['reading_paper'];
           reading_ruler: boolean;
+          side_panel: boolean;
           text_size: number | null;
           time_left: string;
           updated_at: string;
@@ -7497,6 +7498,7 @@ export type Database = {
           night_until?: string | null;
           paper?: Database['public']['Enums']['reading_paper'];
           reading_ruler?: boolean;
+          side_panel?: boolean;
           text_size?: number | null;
           time_left?: string;
           updated_at?: string;
@@ -7513,6 +7515,7 @@ export type Database = {
           night_until?: string | null;
           paper?: Database['public']['Enums']['reading_paper'];
           reading_ruler?: boolean;
+          side_panel?: boolean;
           text_size?: number | null;
           time_left?: string;
           updated_at?: string;
@@ -17421,6 +17424,7 @@ export type Database = {
         Args: { chapters_read: number; stories_finished: number };
         Returns: Database['public']['Enums']['reader_level'];
       };
+      reader_rail_ad: { Args: { context?: Json }; Returns: Json };
       reader_reached_chapter: { Args: { target_chapter_id: string }; Returns: boolean };
       reader_visible_story: {
         Args: { story_slug: string };
@@ -18113,6 +18117,7 @@ export type Database = {
           wanted_night_until?: string;
           wanted_paper: Database['public']['Enums']['reading_paper'];
           wanted_reading_ruler?: boolean;
+          wanted_side_panel?: boolean;
           wanted_text_size: number;
           wanted_time_left?: string;
         };

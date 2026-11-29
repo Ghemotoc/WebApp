@@ -24,6 +24,7 @@ import { ChoiceChips } from '@/components/ui/ChoiceChips';
 import { cn } from '@/lib/utils';
 
 import type { ReadingLineSpacing, ReadingLineWidth } from '../api/readingSettings';
+import { useIsWideReader } from '../hooks/useIsWideReader';
 import { useReadingSettings } from '../hooks/useReadingSettings';
 
 import { ReadingComfortFields } from './ReadingComfortFields';
@@ -31,12 +32,14 @@ import {
   NightModeRow,
   PaperChoice,
   settingsRowClass,
+  SidePanelChoice,
   TimeLeftChoice,
   TypefaceChoice,
   type ChoicesProps,
 } from './ReadingSettingsChoices';
 import { CloseIcon } from './ReaderIcons';
 import { TextSizeSlider } from './TextSizeSlider';
+import { useReadingSettingsTranslation } from '../registerReadingSettingsTranslations';
 
 /** The choices in the order the panel showed them before BOOKS B04. */
 const spacings: ReadingLineSpacing[] = ['compact', 'normal', 'wide'];
@@ -73,7 +76,7 @@ function optionsFor(values: string[], keyPrefix: string, t: (key: string) => str
  * @returns the disclosure
  */
 function MoreOptions({ settings, change }: ChoicesProps) {
-  const { t } = useTranslation('reading');
+  const { t } = useReadingSettingsTranslation();
   return (
     <details className="border-t border-hairline pt-3">
       <summary className="inline-flex min-h-11 cursor-pointer items-center type-body font-semibold text-link underline">
@@ -102,7 +105,7 @@ function MoreOptions({ settings, change }: ChoicesProps) {
 
 /** The line shown only when the account refused a save; the settings still apply here. */
 function SaveProblem() {
-  const { t } = useTranslation('reading');
+  const { t } = useReadingSettingsTranslation();
   return (
     <p role="alert" className="m-0 border-t border-hairline pt-3 type-meta text-destructive">
       {t('settings.saveFailed')}
@@ -122,8 +125,11 @@ export function ReadingSettingsPanel({
   onClose,
   isInSheet,
 }: ReadingSettingsPanelProps) {
-  const { t } = useTranslation('reading');
+  // The title is Aa's own, so it stays in reading.json; the rest is the panel's namespace.
+  const { t: tReading } = useTranslation('reading');
+  const { t } = useReadingSettingsTranslation();
   const { settings, change, saveFailed } = useReadingSettings();
+  const isWide = useIsWideReader();
   // Opening moves focus to the heading, so the next Tab is inside the panel.
   useEffect(() => {
     document.getElementById(`${id}-title`)?.focus();
@@ -141,7 +147,7 @@ export function ReadingSettingsPanel({
           tabIndex={-1}
           className="m-0 type-subheading text-ink-heading outline-none"
         >
-          {t('settings.title')}
+          {tReading('settings.title')}
         </h2>
         <button
           type="button"
@@ -152,6 +158,8 @@ export function ReadingSettingsPanel({
           <CloseIcon />
         </button>
       </div>
+      {/* WIDE-1: Show or Hide the side column, only where there is one (from 1280 px). */}
+      {isWide && <SidePanelChoice settings={settings} change={change} />}
       <PaperChoice settings={settings} change={change} chapterCode={chapterCode} />
       <NightModeRow />
       <TypefaceChoice settings={settings} change={change} />

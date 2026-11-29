@@ -1,8 +1,9 @@
 /**
  * Reads and saves the reader's reading settings (story S1-E4-02; board 3.5 Reader), with the
  * reading comfort settings of IDEAS-1 part a: Night by the clock (IDEA-20261031-7) and the
- * reading ruler (IDEA-20261031-8), and the Paper of BOOKS B04 (user story 2.4, board
- * B04-ReaderSettings), which replaced the Light, Sepia and Night themes.
+ * reading ruler (IDEA-20261031-8), the Paper of BOOKS B04 (user story 2.4, board
+ * B04-ReaderSettings), which replaced the Light, Sepia and Night themes, and the side panel's
+ * Show or Hide of WIDE-1 (board B18-ReaderWide).
  *
  * Who calls it: hooks/useReadingSettings.ts, for the reader's settings panel and the chapter text.
  * What it calls next: the reading_settings table (the caller's own row only, by row-level
@@ -46,6 +47,11 @@ export interface ReadingSettings {
   readingRuler: boolean;
   /** Where the minutes left show (CALM-5). */
   timeLeft: ReadingTimeLeftPlace;
+  /**
+   * Whether the side column shows beside the paper from 1280 px (WIDE-1, board B18-ReaderWide):
+   * true by default; false centres the paper and opens Reading settings under Aa.
+   */
+  sidePanel: boolean;
 }
 
 /** What a reader has before choosing anything: the database's defaults (reading_settings). */
@@ -62,6 +68,7 @@ export const defaultReadingSettings: ReadingSettings = {
   nightUntil: null,
   readingRuler: false,
   timeLeft: 'bar',
+  sidePanel: true,
 };
 
 /**
@@ -86,7 +93,7 @@ export async function fetchReadingSettings(client: AppSupabaseClient): Promise<R
   const { data, error } = await client
     .from('reading_settings')
     .select(
-      'font, text_size, line_spacing, line_width, paper, night_by_clock, night_from, night_until, reading_ruler, time_left',
+      'font, text_size, line_spacing, line_width, paper, night_by_clock, night_from, night_until, reading_ruler, time_left, side_panel',
     )
     .maybeSingle();
   if (error !== null) throw new Error(`Could not read your reading settings: ${error.message}`);
@@ -103,6 +110,7 @@ export async function fetchReadingSettings(client: AppSupabaseClient): Promise<R
     readingRuler: data.reading_ruler,
     // Anything but 'page' reads as the default, so the bar never loses its minutes by mistake.
     timeLeft: data.time_left === 'page' ? 'page' : 'bar',
+    sidePanel: data.side_panel,
   };
 }
 
@@ -130,6 +138,7 @@ export async function saveReadingSettings(
     wanted_night_until: settings.nightUntil as string,
     wanted_reading_ruler: settings.readingRuler,
     wanted_time_left: settings.timeLeft,
+    wanted_side_panel: settings.sidePanel,
   });
   if (error !== null) throw new Error(`Could not save your reading settings: ${error.message}`);
 }
