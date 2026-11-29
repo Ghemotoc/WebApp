@@ -32,6 +32,7 @@ const newChapter: AppNotification = {
   chapter: { code: 'abc123', title: 'Fifteen', position: 15 },
   commentExcerpt: null,
   commentPlace: null,
+  commentId: null,
   decision: null,
   item: null,
   statement: null,
@@ -97,7 +98,19 @@ describe('notificationText', () => {
     );
   });
 
-  it('a comment on the whole chapter opens the chapter as before', () => {
+  it('a comment on the whole chapter opens the chapter at the comment itself (E11)', () => {
+    const comment: AppNotification = {
+      ...newChapter,
+      kind: 'comment_on_chapter',
+      category: 'replies',
+      commentId: '43600000-0000-4000-8000-0000000000c1',
+    };
+    expect(notificationText(englishT(), comment, null).href).toBe(
+      '/s/salt-mine-choir/abc123#comment-43600000-0000-4000-8000-0000000000c1',
+    );
+  });
+
+  it('a comment that is gone opens the chapter as before', () => {
     const comment: AppNotification = {
       ...newChapter,
       kind: 'comment_on_chapter',

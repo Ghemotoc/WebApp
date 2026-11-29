@@ -173,6 +173,8 @@ export interface AppNotification {
    * changed it, or null for a comment on the whole chapter (IDEAS-1e).
    */
   commentPlace: ParagraphLinkPlace | null;
+  /** The comment itself, while it is still up, so the link opens it (E11); null otherwise. */
+  commentId: string | null;
   decision: ModerationDecision | null;
   /** What a decision was about and where it is. */
   item: { itemType: string; reference: string; address: string | null } | null;
@@ -245,6 +247,7 @@ interface NotificationRow {
   chapter: { code: string; title: string | null; position: number } | null;
   comment_excerpt: string | null;
   comment_place?: ParagraphLinkPlace | null;
+  comment_id?: string | null;
   decision: ModerationDecision | null;
   item: { item_type: string; reference: string; address: string | null } | null;
   statement: { reference: string; action: string } | null;
@@ -396,6 +399,22 @@ function appealOf(row: NotificationRow): NotificationAppeal | null {
 }
 
 /**
+ * The three facts about a row's comment: its first words, where it sits and its ID (E11).
+ *
+ * @param row - the notification as the database answered it
+ * @returns the comment's fields, each null when the row has no comment that is still up
+ */
+function commentFieldsOf(
+  row: NotificationRow,
+): Pick<AppNotification, 'commentExcerpt' | 'commentPlace' | 'commentId'> {
+  return {
+    commentExcerpt: row.comment_excerpt,
+    commentPlace: row.comment_place ?? null,
+    commentId: row.comment_id ?? null,
+  };
+}
+
+/**
  * Turns one row into the page's shape.
  *
  * @param row - the notification as the database answered it
@@ -410,8 +429,7 @@ function toNotification(row: NotificationRow): AppNotification {
     actorCount: row.actor_count,
     story: row.story,
     chapter: row.chapter,
-    commentExcerpt: row.comment_excerpt,
-    commentPlace: row.comment_place ?? null,
+    ...commentFieldsOf(row),
     decision: row.decision,
     item:
       row.item === null

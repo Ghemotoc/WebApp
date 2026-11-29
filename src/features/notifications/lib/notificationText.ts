@@ -8,6 +8,7 @@
  */
 import type { TFunction } from 'i18next';
 
+import { commentHash } from '@/lib/comment-link';
 import { paragraphHash } from '@/lib/paragraph-link';
 
 import type { AppNotification } from '../api/notifications';
@@ -65,15 +66,20 @@ function chapterAddress(notification: AppNotification): string | null {
 /**
  * Where a row about a comment goes: the chapter, opened at the comment's paragraph thread when
  * it was left on a paragraph (IDEAS-1e; idea IDEA-20261031-2), or at "on an earlier version"
- * when the writer has since changed that paragraph.
+ * when the writer has since changed that paragraph; a comment on the whole chapter opens at the
+ * comment itself (E11). A comment that is gone opens the chapter.
  *
  * @param notification - the row
  * @returns the address, or null when the row names no chapter
  */
 function commentAddress(notification: AppNotification): string | null {
   const address = chapterAddress(notification);
-  if (address === null || notification.commentPlace === null) return address;
-  return `${address}${paragraphHash(notification.commentPlace)}`;
+  if (address === null) return null;
+  if (notification.commentPlace !== null) {
+    return `${address}${paragraphHash(notification.commentPlace)}`;
+  }
+  if (notification.commentId === null) return address;
+  return `${address}${commentHash(notification.commentId)}`;
 }
 
 /**
