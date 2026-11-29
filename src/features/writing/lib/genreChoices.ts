@@ -8,7 +8,13 @@
  */
 import type { StoryRating } from '@/schemas/story';
 
-import { genreName, type Genre } from '../api/genres';
+import { genreName, type Genre, type ListedGenre } from '../api/genres';
+
+/**
+ * How many genres the empty field suggests (Robert, 29 Nov 2026, 12:58 UTC: "the 14 most common
+ * genres to pick from, and typing still searches all 170").
+ */
+export const SUGGESTED_GENRE_COUNT = 14;
 
 /** One genre the writer can pick, with its name in the interface language. */
 export interface GenreChoice {
@@ -33,6 +39,28 @@ export function genreChoices(
   return genres
     .filter((genre) => !chosen.includes(genre.slug))
     .map((genre) => ({ slug: genre.slug, name: genreName(genre, language) }));
+}
+
+/**
+ * The genres the empty field offers: the most common ones, by how many stories the writer may see
+ * carry each (story_list_genres()), with the list's own order breaking ties and filling the list
+ * while few stories have genres yet.
+ *
+ * @param choices - the genres on offer (genreChoices()), in the list's order
+ * @param listed - the genres in use with their story counts (useStoryListGenres())
+ * @returns at most SUGGESTED_GENRE_COUNT choices, most common first
+ */
+export function suggestedGenres(
+  choices: readonly GenreChoice[],
+  listed: readonly ListedGenre[],
+): GenreChoice[] {
+  // Step 1: how many stories carry each genre; a genre no story carries counts 0.
+  const storyCounts = new Map(listed.map((genre) => [genre.slug, genre.storyCount]));
+  // Step 2: most common first; a stable sort keeps the list's order between equal counts.
+  const byUse = [...choices].sort(
+    (first, second) => (storyCounts.get(second.slug) ?? 0) - (storyCounts.get(first.slug) ?? 0),
+  );
+  return byUse.slice(0, SUGGESTED_GENRE_COUNT);
 }
 
 /**
