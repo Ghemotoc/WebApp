@@ -78,7 +78,8 @@ export interface ReaderChapter {
     writer: { displayName: string; handle: string };
     /**
      * True for a public-domain classic (story_classic_author() gave a record). The reader then
-     * leaves out the date the text was loaded, which would read as a publish date (AUDIT-4).
+     * leaves out the date the text was loaded, which would read as a publish date (AUDIT-4), and
+     * drops the copy protection, since the text is free to copy (CLASSIC-COPY; Robert, 28 Nov 2026).
      */
     isClassic: boolean;
   };
