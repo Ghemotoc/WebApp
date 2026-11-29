@@ -19,6 +19,7 @@ import { sessionStartParts } from '../lib/sessionTime';
 import { useHubTranslation } from '../registerHubTranslations';
 
 import { HubRows, type HubRow } from './HubRows';
+import { HubEmptySection } from './HubEmptySection';
 
 type Translate = ReturnType<typeof useHubTranslation>['t'];
 
@@ -73,13 +74,22 @@ function sessionRow(
 /**
  * Renders the sessions.
  *
- * @returns the section, or nothing when no session is coming up
+ * @returns the section, or the empty section when no session is coming up
  */
 export function HubSessions() {
   const { t, i18n } = useHubTranslation();
   const state = useHubSessions();
   if (state.loadFailed) return <Notice tone="error">{t('hub.sessions.loadFailed')}</Notice>;
-  if (state.sessions.length === 0) return null;
+  // HUBMATCH-5: with nothing planned the section stays, without the time note or buttons.
+  if (state.sessions.length === 0) {
+    return (
+      <HubEmptySection
+        headingId="hub-sessions-heading"
+        heading={t('hub.sessions.eyebrow')}
+        line={t('hub.sessions.empty')}
+      />
+    );
+  }
   const rows = state.sessions.map((session) => sessionRow(session, state, t, i18n.language));
   return (
     <div id="hub-sessions" className="flex flex-col gap-2">

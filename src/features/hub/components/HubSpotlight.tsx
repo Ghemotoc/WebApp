@@ -16,17 +16,28 @@ import { FollowButton } from '@/features/people/components/FollowButton';
 
 import { useHubSpotlight } from '../hooks/useHubSpotlight';
 import { useHubTranslation } from '../registerHubTranslations';
+import { HubEmptySection } from './HubEmptySection';
 
 /**
  * Renders the card.
  *
- * @returns the section, or nothing when no writer is picked this week
+ * @returns the section, or the empty section when no writer is picked this week
  */
 export function HubSpotlight() {
   const { t, i18n } = useHubTranslation();
   const { spotlight, loadFailed } = useHubSpotlight();
   if (loadFailed) return <Notice tone="error">{t('hub.spotlight.loadFailed')}</Notice>;
-  if (spotlight === null) return null;
+  // HUBMATCH-5: until staff pick a writer, the section stays with one quiet line.
+  if (spotlight === null) {
+    return (
+      <HubEmptySection
+        headingId="hub-spotlight"
+        heading={t('hub.spotlight.eyebrow')}
+        headingStyle="type-subheading"
+        line={t('hub.spotlight.empty')}
+      />
+    );
+  }
   // Staff's line in the interface language.
   const reason = i18n.language === 'ro' ? spotlight.reasonRo : spotlight.reasonEn;
   return (
