@@ -93,6 +93,26 @@ function sidePanelButton(page: Page) {
   return page.getByRole('button', { name: 'Hide the side panel' });
 }
 
+/**
+ * Checks that the left rail ends before the paper starts and the right rail starts after it ends,
+ * so neither covers the text, and that a rail is no wider than 160 px (WIDE-2).
+ *
+ * @param page - the reader, with both rails drawn
+ */
+async function expectRailsBesidePaper(page: Page) {
+  const rails = page.locator('[data-ad="rail"]');
+  const paper = await page.locator('.tmc-reading-page').boundingBox();
+  const left = await rails.first().boundingBox();
+  const right = await rails.last().boundingBox();
+  // Without a box the check can't pass, so a missing element fails here.
+  if (paper === null || left === null || right === null) {
+    throw new Error('a rail or the paper has no box');
+  }
+  expect(left.x + left.width).toBeLessThanOrEqual(paper.x);
+  expect(right.x).toBeGreaterThanOrEqual(paper.x + paper.width);
+  expect(right.width).toBeLessThanOrEqual(160);
+}
+
 test.describe('the wide reader (WIDE-1, board B18)', () => {
   test.beforeAll(seedStory);
   test.afterAll(cleanUp);
@@ -168,12 +188,7 @@ test.describe('the wide reader (WIDE-1, board B18)', () => {
     await sidePanelButton(page).click();
     await expect(rails(page)).toHaveCount(2);
     await expect(rails(page).first().getByText('Ad', { exact: true })).toBeVisible();
-    const paper = await page.locator('.tmc-reading-page').boundingBox();
-    const left = await rails(page).first().boundingBox();
-    const right = await rails(page).last().boundingBox();
-    expect((left?.x ?? 0) + (left?.width ?? 0)).toBeLessThanOrEqual(paper?.x ?? 0);
-    expect(right?.x ?? 0).toBeGreaterThanOrEqual((paper?.x ?? 0) + (paper?.width ?? 0));
-    expect(right?.width ?? 0).toBeLessThanOrEqual(160);
+    await expectRailsBesidePaper(page);
     // Step 3: they stay in view as the reader scrolls.
     await page.mouse.wheel(0, 600);
     await expect(rails(page).last()).toBeInViewport();
