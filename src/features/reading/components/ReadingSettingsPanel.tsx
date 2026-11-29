@@ -24,6 +24,7 @@ import { ChoiceChips } from '@/components/ui/ChoiceChips';
 import { cn } from '@/lib/utils';
 
 import type { ReadingLineSpacing, ReadingLineWidth } from '../api/readingSettings';
+import { useIsWideReader } from '../hooks/useIsWideReader';
 import { useReadingSettings } from '../hooks/useReadingSettings';
 
 import { ReadingComfortFields } from './ReadingComfortFields';
@@ -31,6 +32,7 @@ import {
   NightModeRow,
   PaperChoice,
   settingsRowClass,
+  SidePanelChoice,
   TimeLeftChoice,
   TypefaceChoice,
   type ChoicesProps,
@@ -124,6 +126,7 @@ export function ReadingSettingsPanel({
 }: ReadingSettingsPanelProps) {
   const { t } = useTranslation('reading');
   const { settings, change, saveFailed } = useReadingSettings();
+  const isWide = useIsWideReader();
   // Opening moves focus to the heading, so the next Tab is inside the panel.
   useEffect(() => {
     document.getElementById(`${id}-title`)?.focus();
@@ -152,6 +155,8 @@ export function ReadingSettingsPanel({
           <CloseIcon />
         </button>
       </div>
+      {/* WIDE-1: Show or Hide the side column, only where there is one (from 1280 px). */}
+      {isWide && <SidePanelChoice settings={settings} change={change} />}
       <PaperChoice settings={settings} change={change} chapterCode={chapterCode} />
       <NightModeRow />
       <TypefaceChoice settings={settings} change={change} />

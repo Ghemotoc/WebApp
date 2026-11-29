@@ -1581,6 +1581,8 @@ ChapterReaderPage → useChapter → api/chapter.ts → get_chapter(story_slug, 
   │      the copy notice and the "Share quote" watcher listen from the first paint)
   │  ReaderSideColumn from 1280 px: settings, AboutThisStory, the comment box, the advert
   │  (below 1280 px About and the advert follow the comments; the panels open in ReaderSheet)
+  │  (WIDE-1: SidePanelControl in the bar hides the column; reading_settings.side_panel keeps it;
+  │   hidden, the paper centres and Reading settings opens under the bar, .tmc-reader-popover)
   ▼
 useRecordRead → record_chapter_read(): +1 on today's chapter_reads total, once per tab
 ```

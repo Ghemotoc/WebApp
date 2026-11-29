@@ -156,3 +156,37 @@ export function TimeLeftChoice({ settings, change }: ChoicesProps) {
     </div>
   );
 }
+
+/**
+ * Side panel: Show keeps the side column beside the paper, Hide centres the paper (WIDE-1, board
+ * B18-ReaderWide). It sits at the top of Reading settings and only on a wide screen, where there
+ * is a side column to hide.
+ *
+ * @returns the Side panel row
+ */
+export function SidePanelChoice({ settings, change }: ChoicesProps) {
+  const { t } = useTranslation('reading');
+  const options: { value: 'show' | 'hide'; label: string }[] = [
+    { value: 'show', label: t('settings.sidePanelShow') },
+    { value: 'hide', label: t('settings.sidePanelHide') },
+  ];
+  return (
+    <div className={settingsRowClass}>
+      <span className="flex flex-col">
+        <span aria-hidden="true" className="type-label text-ink-heading">
+          {t('settings.sidePanel')}
+        </span>
+        <span className="type-meta text-ink-muted">{t('settings.sidePanelHint')}</span>
+      </span>
+      <SegmentedControl
+        legend={t('settings.sidePanel')}
+        isLegendVisible={false}
+        name="reading-side-panel"
+        columns={2}
+        options={options}
+        value={settings.sidePanel ? 'show' : 'hide'}
+        onChange={(value) => change({ sidePanel: value === 'show' })}
+      />
+    </div>
+  );
+}
