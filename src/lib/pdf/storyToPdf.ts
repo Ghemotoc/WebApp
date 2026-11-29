@@ -24,6 +24,7 @@ import type {
 } from '@/lib/word/wordTypes';
 
 import { chapterTextToPdf, PDF_STYLES, type PdfChapterConversion } from './chapterTextToPdf';
+import { withEmojiFont } from './emojiRuns';
 import { castToPdf } from './layoutsToPdf';
 import { pdfDocumentBytes } from './loadPdfMake';
 
@@ -66,7 +67,7 @@ function storyOpening(story: WordStory, options: StoryToPdfOptions): Content[] {
   const firstPublished =
     story.firstPublishedAt === null ? labels.notPublishedYet : formatDate(story.firstPublishedAt);
   return [
-    { text: story.title, style: PDF_STYLES.title },
+    { text: withEmojiFont(story.title), style: PDF_STYLES.title },
     { text: labels.byLine(story.writerName), italics: true, margin: [0, 0, 0, 12] },
     pdfDetailLine(labels.userId, story.userId),
     pdfDetailLine(labels.created, formatDate(story.createdAt)),
@@ -111,7 +112,7 @@ function chapterContent(
     details.push(`${labels.lastPublished}: ${formatDate(chapter.lastPublishedAt)}`);
   return [
     {
-      text: chapterHeadingText(chapter, labels),
+      text: withEmojiFont(chapterHeadingText(chapter, labels)),
       style: PDF_STYLES.heading1,
       pageBreak: 'before',
     },

@@ -7,7 +7,7 @@
  *   empty turns it into the gap before a new stanza (a new paragraph). Shift+Enter is a new line
  *   as always. Lists, quotes and headings keep their usual Enter.
  * - Pasted plain text keeps its lines: one line break is a new line, a blank line a new stanza,
- *   and a tab becomes four spaces.
+ *   and a tab or an em space at a line's start becomes one indent step (leadingIndent.ts).
  * - On save, the spaces a line starts with become non-breaking spaces, because Markdown drops
  *   ordinary ones there (keepLineIndents). They read the same everywhere the text is shown.
  * - Tab indents the line one step, up to four, and Shift+Tab takes a step back (LAYOUTS-4, board
@@ -24,6 +24,7 @@ import { Plugin, PluginKey } from '@tiptap/pm/state';
 
 import type { EditorNode } from './chapterMarkdown';
 import { indentPoemLine } from './poemCommands';
+import { leadingBlanksAsIndent } from './leadingIndent';
 
 /** What the extension remembers: whether the chapter being edited is a poem. */
 export interface PoemModeStorage {
@@ -51,7 +52,8 @@ const TAB_AS_SPACES = '    ';
  * @returns a text node, or no node
  */
 function lineNodes(line: string): EditorNode[] {
-  const text = line.replace(/\t/g, TAB_AS_SPACES).replace(/\s+$/, '');
+  // The line's own indent (tabs, em spaces) becomes indent steps; a tab later in it, four spaces.
+  const text = leadingBlanksAsIndent(line).replace(/\t/g, TAB_AS_SPACES).replace(/\s+$/, '');
   return text === '' ? [] : [{ type: 'text', text }];
 }
 

@@ -46,15 +46,21 @@ describe('poemTextToParagraphs', () => {
         content: [
           { type: 'text', text: 'Plouă' },
           { type: 'hardBreak' },
-          { type: 'text', text: '  încet' },
+          { type: 'text', text: `${NBSP.repeat(2)}încet` },
         ],
       },
       { type: 'paragraph', content: [{ type: 'text', text: 'Apoi tace.' }] },
     ]);
   });
 
-  it('turns a tab into four spaces and gives nothing for empty text', () => {
-    expect(poemTextToParagraphs('\tun vers')[0]?.content?.[0]?.text).toBe('    un vers');
+  it('turns a tab or an em space at a line start into one indent step, and gives nothing for empty text', () => {
+    expect(poemTextToParagraphs('\tun vers')[0]?.content?.[0]?.text).toBe(
+      `${NBSP.repeat(4)}un vers`,
+    );
+    expect(poemTextToParagraphs('\u2003\u2003doi')[0]?.content?.[0]?.text).toBe(
+      `${NBSP.repeat(8)}doi`,
+    );
+    expect(poemTextToParagraphs('un\tvers')[0]?.content?.[0]?.text).toBe('un    vers');
     expect(poemTextToParagraphs('  \n \n')).toEqual([]);
   });
 });

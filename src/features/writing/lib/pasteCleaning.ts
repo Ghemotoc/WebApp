@@ -9,12 +9,24 @@
  * - Word's list paragraphs (class MsoListParagraph or style mso-list) become real lists, the
  *   bullet glyph taken off; Google Docs' wrapper (<b style="font-weight:normal">) is unwrapped;
  * - h1 becomes h2 and h4 to h6 become h3 (the chapter's two heading sizes);
- * - non-breaking spaces become spaces.
+ * - non-breaking spaces become spaces, except, in a Poem chapter, the blanks each line starts
+ *   with, which become the poem's indent (tester feedback, 29 Nov 2026; leadingIndent.ts).
  * ProseMirror then parses the result against the editor's schema, which only knows the allowed
  * nodes and marks (bold also from font-weight styles, italic from font-style), so whatever is
  * left over is kept as plain text. The stored Markdown is checked again on save.
  * Who calls it: useChapterEditor, through TipTap's transformPastedHTML.
  */
+
+import { LEADING_BLANKS, leadingBlanksAsIndent } from './leadingIndent';
+
+/** What cleanPastedHtml() may be told about the chapter it pastes into. */
+export interface PasteCleaningOptions {
+  /** True in a Poem chapter: the blanks each line starts with are kept as its indent. */
+  keepsLineIndents?: boolean;
+}
+
+/** Elements that start a new line of text. */
+const LINE_STARTS = 'p, div, li, h2, h3, blockquote, pre, br';
 
 /** Elements removed with everything inside them: nothing of theirs belongs in a chapter. */
 const REMOVED_ENTIRELY =
@@ -133,6 +145,50 @@ function cleanTextNodes(document: Document) {
   }
 }
 
+/** A line break of the HTML source at a text's start, with the plain spaces and tabs around it. */
+const SOURCE_LINE_BREAK = /^[ \t]*[\r\n][ \t\r\n]*/;
+
+/** The text nodes after an element, in document order (for a <br>) or inside it (for a block). */
+function textNodesFrom(start: Element): Text[] {
+  const document = start.ownerDocument;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  walker.currentNode = start;
+  const nodes: Text[] = [];
+  let node = walker.nextNode();
+  while (node instanceof Text) {
+    nodes.push(node);
+    node = walker.nextNode();
+  }
+  return nodes;
+}
+
+/**
+ * Keeps one line's indent: the blank text at the line's start, which may be spread over several
+ * text nodes (Word writes a tab as its own span), becomes non-breaking spaces.
+ *
+ * @param lineStart - the block or <br> the line starts at
+ */
+function keepIndentAt(lineStart: Element) {
+  for (const text of textNodesFrom(lineStart)) {
+    // Step 1: a line break in the HTML source is only how the file was wrapped (Word wraps its
+    // HTML), so it and the blanks around it are not an indent and go.
+    text.data = text.data.replace(SOURCE_LINE_BREAK, '');
+    // Step 2: a node that is empty or only blanks is part of the indent; keep going after it.
+    if (text.data.replace(LEADING_BLANKS, '') === '') {
+      text.data = leadingBlanksAsIndent(text.data);
+      continue;
+    }
+    // Step 3: the first node with words: its leading blanks are the indent's end.
+    text.data = leadingBlanksAsIndent(text.data);
+    return;
+  }
+}
+
+/** In a Poem chapter, every line's leading blanks become its indent. */
+function keepLineIndents(document: Document) {
+  for (const lineStart of document.body.querySelectorAll(LINE_STARTS)) keepIndentAt(lineStart);
+}
+
 /**
  * Whether an attribute survives the clean: a link's address, and the font-weight / font-style
  * styles ProseMirror reads as bold and italic (bold only outside headings).
@@ -153,9 +209,10 @@ function keepsAttribute(element: Element, attribute: Attr, isInHeading: boolean)
  * Cleans pasted HTML.
  *
  * @param html - what the clipboard carried as text/html
+ * @param options - keepsLineIndents for a Poem chapter
  * @returns HTML with only what the editor's schema can keep, ready for ProseMirror to parse
  */
-export function cleanPastedHtml(html: string): string {
+export function cleanPastedHtml(html: string, options: PasteCleaningOptions = {}): string {
   // Step 1: a detached document: nothing in it runs or loads.
   const document = new DOMParser().parseFromString(html, 'text/html');
   // Step 2: out go the parts that can never be chapter text.
@@ -165,7 +222,9 @@ export function cleanPastedHtml(html: string): string {
   unwrapWrappers(document);
   convertWordLists(document);
   snapHeadings(document);
-  // Step 4: every attribute goes except a link's address and the font-weight / font-style
+  // Step 4: in a poem, the tabs and spaces each line starts with are its indent, so they stay.
+  if (options.keepsLineIndents === true) keepLineIndents(document);
+  // Step 5: every attribute goes except a link's address and the font-weight / font-style
   // styles, which ProseMirror reads as bold and italic (that is how Docs marks them).
   // A heading is already bold, so a bold style inside one (Docs writes font-weight:700 on every
   // heading span) would come back as "## **Marți**"; only italic is kept there.

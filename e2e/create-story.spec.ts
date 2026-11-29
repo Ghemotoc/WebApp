@@ -100,11 +100,16 @@ test.describe('create a story (S1-E3-01)', () => {
     await expect(page.getByRole('button', { name: 'Remove Romania' })).toBeVisible();
     await expect(page.getByRole('complementary').getByText('Set in Romania')).toBeVisible();
 
-    // Genres (S1-E3-01): typing a few letters pops up the matching genres; picking one adds it
-    // as a chip. An adult is offered the 18+ genres too.
+    // Genres (S1-E3-01): the empty field offers the 14 most common genres (GENRES, Robert,
+    // 29 Nov 2026); typing a few letters searches every genre, and picking one adds it as a chip.
+    // An adult is offered the 18+ genres too.
     const genreField = page.getByRole('combobox', { name: 'Genres' });
-    await expect(page.locator('datalist option[value="Cosy mystery"]')).toHaveCount(1);
+    const genreListId = await genreField.getAttribute('list');
+    await expect(page.locator(`[id="${String(genreListId)}"] option`)).toHaveCount(14);
+    await genreField.fill('Ero');
     await expect(page.locator('datalist option[value="Erotica"]')).toHaveCount(1);
+    await genreField.fill('Cosy');
+    await expect(page.locator('datalist option[value="Cosy mystery"]')).toHaveCount(1);
     await genreField.fill('Cosy mystery');
     await expect(page.getByRole('button', { name: 'Remove Cosy mystery' })).toBeVisible();
     await expect(page.getByText('1 of 3 genres.', { exact: false })).toBeVisible();
@@ -206,8 +211,13 @@ test.describe('create a story (S1-E3-01)', () => {
     await page.getByRole('textbox', { name: 'Title' }).fill('Fata care repara radiouri (teen)');
     // The genre list has loaded, and holds no 18+ genre for a 17-year-old (genres_select_public).
     await goToNewStoryStep(page, 'Category, tags and setting');
+    // Typing searches every genre the teen may use (the empty field offers only the 14 most common).
+    const teenGenreField = page.getByRole('combobox', { name: 'Genres' });
+    await teenGenreField.fill('Cosy');
     await expect(page.locator('datalist option[value="Cosy mystery"]')).toHaveCount(1);
+    await teenGenreField.fill('Ero');
     await expect(page.locator('datalist option[value="Erotica"]')).toHaveCount(0);
+    await teenGenreField.fill('');
     await goToLastNewStoryStep(page);
     // Every story needs a rating and an AI answer before it saves (S1-E3-06).
     await page.getByRole('radio', { name: 'All ages', exact: true }).click();

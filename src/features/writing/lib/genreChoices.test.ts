@@ -5,7 +5,13 @@ import { describe, expect, it } from 'vitest';
 
 import type { Genre } from '../api/genres';
 
-import { chosenGenreNames, findGenre, genreChoices, needsAdultRating } from './genreChoices';
+import {
+  chosenGenreNames,
+  findGenre,
+  genreChoices,
+  needsAdultRating,
+  suggestedGenres,
+} from './genreChoices';
 
 const genres: Genre[] = [
   {
@@ -76,5 +82,33 @@ describe('needsAdultRating', () => {
 
   it('asks nothing of the other genres', () => {
     expect(needsAdultRating(['epic_fantasy'], genres, 'all_ages')).toBe(false);
+  });
+});
+
+describe('suggestedGenres (Robert, 29 Nov 2026)', () => {
+  const choices = genreChoices([], genres, 'en');
+
+  it('puts the most common genre first and keeps the list order between equal counts', () => {
+    const listed = [
+      {
+        slug: 'science_fiction',
+        groupKey: 'fiction',
+        names: { en: 'Science fiction', ro: 'Științifico-fantastic' },
+        storyCount: 5,
+      },
+    ];
+    expect(suggestedGenres(choices, listed).map((choice) => choice.slug)).toEqual([
+      'science_fiction',
+      'epic_fantasy',
+      'erotica',
+    ]);
+  });
+
+  it('fills the list in its own order while no story has a genre yet', () => {
+    expect(suggestedGenres(choices, []).map((choice) => choice.slug)).toEqual([
+      'epic_fantasy',
+      'science_fiction',
+      'erotica',
+    ]);
   });
 });

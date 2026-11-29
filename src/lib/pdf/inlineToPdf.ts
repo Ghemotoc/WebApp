@@ -10,6 +10,7 @@ import type { Link, Nodes as MarkdownNode, PhrasingContent } from 'mdast';
 
 import { isAllowedLink } from '@/lib/safe-links';
 
+import { withEmojiFont } from './emojiRuns';
 import { PDF_STYLES } from './pdfStyles';
 
 /** The look of a run of text, carried down through bold, italic and links. */
@@ -35,7 +36,8 @@ export function plainTextOf(node: MarkdownNode): string {
 /** One run of text in the given look; inside a link it gets the link style and address. */
 export function textRun(text: string, style: RunStyle): ContentText {
   const shown = style.allCaps === true ? text.toLocaleUpperCase() : text;
-  const run: ContentText = { text: shown, bold: style.bold, italics: style.italics };
+  // An emoji gets the emoji font; the words keep the text font (emojiRuns.ts).
+  const run: ContentText = { text: withEmojiFont(shown), bold: style.bold, italics: style.italics };
   if (style.link !== undefined) {
     run.link = style.link;
     run.style = PDF_STYLES.link;

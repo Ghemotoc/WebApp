@@ -154,6 +154,23 @@ describe('storyToPdf', () => {
     expect(text).toContain('/Lang (ro-RO)');
     expect(text).toContain('/DisplayDocTitle true');
   });
+
+  it("prints a writer's emoji in the emoji font, so they are no longer empty boxes", async () => {
+    const withEmoji: WordStory = {
+      ...story,
+      chapters: story.chapters.map((chapter) => ({
+        ...chapter,
+        markdown: 'Luna \u{1F319} răsare.',
+      })),
+    };
+    const bytes = await storyToPdf(withEmoji, {
+      labels,
+      formatDate: (isoDate) => isoDate.slice(0, 10),
+      assets: { pictures: new Map(), embeds: assets.embeds },
+    });
+    // The font is embedded under its own name (a subset, so a prefix comes first).
+    expect(pdfText(bytes)).toMatch(/\/BaseFont \/[A-Z]{6}\+NotoEmoji/);
+  });
 });
 
 describe('planToPdf', () => {
