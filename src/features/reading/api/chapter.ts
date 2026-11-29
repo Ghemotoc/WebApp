@@ -77,8 +77,9 @@ export interface ReaderChapter {
     languageCode: string;
     writer: { displayName: string; handle: string };
     /**
-     * A public-domain classic (its writer row carries a classic author, S1-E5-06). Classics read
-     * without the copy protection (CLASSIC-COPY; Robert, 28 Nov 2026): the text is free to copy.
+     * True for a public-domain classic (story_classic_author() gave a record). The reader then
+     * leaves out the date the text was loaded, which would read as a publish date (AUDIT-4), and
+     * drops the copy protection, since the text is free to copy (CLASSIC-COPY; Robert, 28 Nov 2026).
      */
     isClassic: boolean;
   };
@@ -155,7 +156,6 @@ interface ChapterRow {
     slug: string;
     title: string;
     language_code: string;
-    /** classic_author is set only for a classic; missing from answers saved before it. */
     writer: { display_name: string; handle: string; classic_author?: unknown };
   };
   id: string;
@@ -214,7 +214,7 @@ function storyFrom(story: ChapterRow['story']): ReaderChapter['story'] {
     title: story.title,
     languageCode: story.language_code,
     writer: { displayName: story.writer.display_name, handle: story.writer.handle },
-    // A classic is the only story whose writer row names a classic author.
+    // A classic's record is null for a member's story, and missing from older cached answers.
     isClassic: story.writer.classic_author !== null && story.writer.classic_author !== undefined,
   };
 }
