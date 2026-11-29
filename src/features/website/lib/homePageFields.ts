@@ -84,11 +84,8 @@ function bandFieldsOf(name: BandName): HomePageField[] {
   ];
 }
 
-/** The bands lower down and the footer note (LOOK-3). Leave a band empty to hide it. */
-export const bandFields: HomePageField[] = [
-  ...bandNames.flatMap((name) => bandFieldsOf(name)),
-  field('footerNote', homePageLimits.footerNote, true),
-];
+/** The bands lower down (LOOK-3). Leave a band empty to hide it. */
+export const bandFields: HomePageField[] = bandNames.flatMap((name) => bandFieldsOf(name));
 
 /**
  * An empty band, so the editor's fields have somewhere to write.
@@ -117,7 +114,6 @@ export function withEveryPart(page: HomePageContent): HomePageContent {
     communityBand: page.communityBand ?? emptyBand('communityBand'),
     firstStoryBand: page.firstStoryBand ?? emptyBand('firstStoryBand'),
     appsBand: page.appsBand ?? emptyBand('appsBand'),
-    footerNote: page.footerNote ?? '',
   };
 }
 
@@ -155,6 +151,5 @@ export function emptyHomePage(): HomePageContent {
     communityBand: emptyBand('communityBand'),
     firstStoryBand: emptyBand('firstStoryBand'),
     appsBand: emptyBand('appsBand'),
-    footerNote: '',
   };
 }

@@ -1,7 +1,7 @@
 -- Database tests for the home page's bands and the forums highlight (bundle LOOK-3; board
 -- Website-Home; Robert's go, 6 Nov 2026).
 -- What it proves:
--- - version 1 of the home page carries the four bands and the footer note in ro and en, all within
+-- - version 1 of the home page carries the four bands in ro and en, all within
 --   their limits, and the March copy says nothing about under-16 consent;
 -- - an empty band passes (it is hidden); a half-written one is refused, field by field;
 -- - public_forum_highlights(), for a visitor: a thread in the platform's forums by an adult who
@@ -15,7 +15,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(14);
+select plan(15);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -34,11 +34,18 @@ grant execute on all functions in schema pg_temp to anon, authenticated;
 select is((select public.cms_home_page_problems(content) from public.cms_versions
            where content_kind = 'home_page' and entry_key = 'home' and market_code is null
              and language_code = 'en' and user_id is null),
-  '{}'::text[], 'version 1 in English has the bands and footer note, all within their limits');
+  '{}'::text[], 'version 1 in English has the bands, all within their limits');
 select is((select public.cms_home_page_problems(content) from public.cms_versions
            where content_kind = 'home_page' and entry_key = 'home' and market_code is null
              and language_code = 'ro' and user_id is null),
   '{}'::text[], 'and in Romanian');
+-- Tidy-up: the footer note is no longer an editor field, so a long one left in a version is no
+-- longer checked.
+select is((select public.cms_home_page_problems(content || jsonb_build_object('footerNote', repeat('a', 301)))
+           from public.cms_versions
+           where content_kind = 'home_page' and entry_key = 'home' and market_code is null
+             and language_code = 'en' and user_id is null),
+  '{}'::text[], 'a footer note is no longer checked, as nothing shows it');
 select ok((select bool_and(not (content::text ~* 'parent|părinte|consimț|consent'))
            from public.cms_versions
            where content_kind = 'home_page' and entry_key = 'home' and user_id is null),

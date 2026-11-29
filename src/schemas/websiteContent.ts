@@ -31,14 +31,13 @@ export const homePageLimits = {
   rightsEyebrow: 30,
   rightsTitle: 60,
   rightsLine: 60,
-  // The four bands lower down and the footer note (LOOK-3).
+  // The four bands lower down (LOOK-3).
   bandEyebrow: 30,
   bandHeading: 60,
   bandLede: 300,
   bandButton: 30,
   bandPointTitle: 60,
   bandPointBody: 200,
-  footerNote: 300,
 } as const;
 
 /**
@@ -121,8 +120,6 @@ export const homePageContentSchema = z.object({
   firstStoryBand: homeBandSchema.optional(),
   /** "Desktop and phone apps come later" (LOOK-3). */
   appsBand: homeBandSchema.optional(),
-  /** The few words about the site in the big footer (LOOK-3). */
-  footerNote: z.string().optional(),
   /** The search and share fields (S1-E11-37). */
   search: pageSearchSchema.optional(),
 });

@@ -21828,10 +21828,6 @@ begin
     || public.cms_band_problems(page -> 'communityBand', 'communityBand', false)
     || public.cms_band_problems(page -> 'firstStoryBand', 'firstStoryBand', false)
     || public.cms_band_problems(page -> 'appsBand', 'appsBand', false);
-  -- Step 7: the footer note (LOOK-3), optional.
-  if char_length(coalesce(page ->> 'footerNote', '')) > 300 then
-    problems := problems || 'footerNote:too_long'::text;
-  end if;
   return array_remove(problems, null);
 end;
 $$;
@@ -21840,7 +21836,7 @@ $$;
 ALTER FUNCTION "public"."cms_home_page_problems"("page" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."cms_home_page_problems"("page" "jsonb") IS 'Internal: the home page''s field checks (S1-E11-06), with the optional "Your rights" card (LOOK-2), four bands and the footer note (LOOK-3).';
+COMMENT ON FUNCTION "public"."cms_home_page_problems"("page" "jsonb") IS 'Internal: the home page''s field checks (S1-E11-06), with the optional "Your rights" card (LOOK-2) and four bands (LOOK-3).';
 
 
 
