@@ -13954,7 +13954,8 @@ CREATE OR REPLACE FUNCTION "public"."ads_are_barred"("context" "jsonb") RETURNS 
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select exists (select 1 from public.spaces
+  select public.is_premium_reader()
+      or exists (select 1 from public.spaces
                  where spaces.slug = context ->> 'space_slug' and spaces.kind = 'class')
       or exists (select 1 from public.stories
                  where stories.slug = context ->> 'story_slug' and stories.class_only);
@@ -13964,7 +13965,7 @@ $$;
 ALTER FUNCTION "public"."ads_are_barred"("context" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."ads_are_barred"("context" "jsonb") IS 'Internal: no ads in a class space or on a class-only story (S1-E12-01, Q70).';
+COMMENT ON FUNCTION "public"."ads_are_barred"("context" "jsonb") IS 'Internal: no ads in a class space, on a class-only story (S1-E12-01, Q70) or for a premium reader (WIDE-3).';
 
 
 
@@ -30742,6 +30743,22 @@ ALTER FUNCTION "public"."is_popular_in_country"("country" "text") OWNER TO "post
 
 
 COMMENT ON FUNCTION "public"."is_popular_in_country"("country" "text") IS 'Internal: whether a country is on the "Popular in" list (MARKETS-2d).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."is_premium_reader"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- No paid plans yet: nobody is premium. A signed-out visitor never is.
+  select auth.uid() is not null and false;
+$$;
+
+
+ALTER FUNCTION "public"."is_premium_reader"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_premium_reader"() IS 'Internal: true when the signed-in reader has premium; false for everyone until paid plans exist (WIDE-3).';
 
 
 
@@ -77058,6 +77075,10 @@ REVOKE ALL ON FUNCTION "public"."is_picture_reviewer"("person_id" "uuid") FROM P
 
 
 REVOKE ALL ON FUNCTION "public"."is_popular_in_country"("country" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."is_premium_reader"() FROM PUBLIC;
 
 
 
