@@ -1099,6 +1099,53 @@
       "line": "Book {{number}} of",
       "read": "Read",
       "booksHeading": "Books, in order"
+    },
+    "items": {
+      "fromSeries": "From the series",
+      "bookOnly": "This book only",
+      "labelPrefix": "Where it belongs:",
+      "filter": {
+        "legend": "Show",
+        "allCharacters": "Everyone in this book",
+        "all": "Everything in this book",
+        "fromSeries": "From the series",
+        "bookOnly": "This book only"
+      },
+      "summaryCharacters_one": "{{count}} character: {{fromSeries}} from {{name}}, {{own}} only in this book. A change to a series character shows in every book.",
+      "summaryCharacters_few": "{{count}} characters: {{fromSeries}} from {{name}}, {{own}} only in this book. A change to a series character shows in every book.",
+      "summaryCharacters_other": "{{count}} characters: {{fromSeries}} from {{name}}, {{own}} only in this book. A change to a series character shows in every book.",
+      "summaryEntries_one": "{{count}} entry: {{fromSeries}} from {{name}}, {{own}} only in this book. A change to a series entry shows in every book.",
+      "summaryEntries_few": "{{count}} entries: {{fromSeries}} from {{name}}, {{own}} only in this book. A change to a series entry shows in every book.",
+      "summaryEntries_other": "{{count}} entries: {{fromSeries}} from {{name}}, {{own}} only in this book. A change to a series entry shows in every book.",
+      "summaryIdeas_one": "{{count}} idea: {{fromSeries}} from {{name}}, {{own}} only in this book. Series ideas show in every book.",
+      "summaryIdeas_few": "{{count}} ideas: {{fromSeries}} from {{name}}, {{own}} only in this book. Series ideas show in every book.",
+      "summaryIdeas_other": "{{count}} ideas: {{fromSeries}} from {{name}}, {{own}} only in this book. Series ideas show in every book.",
+      "noMatch": "Nothing here matches this choice.",
+      "shared_one": "Shared with {{count}} book",
+      "shared_few": "Shared with {{count}} books",
+      "shared_other": "Shared with {{count}} books",
+      "sharedNote": "A change here shows in every book that uses it.",
+      "move": {
+        "button": "Move into the series",
+        "note": "Every book in {{name}} can then use it.",
+        "failed": "That didn’t move. Check your connection and try again.",
+        "moved": "Moved into {{name}}."
+      },
+      "deleteConfirm": "Delete {{name}}? It goes from every book in the series, and this can’t be undone.",
+      "add": {
+        "button": "Add from the series",
+        "lead": "Series items this book doesn’t use yet. Once added, they show here and change with the series.",
+        "none": "This book already uses every series character and Story world entry.",
+        "characters": "Characters",
+        "entries": "Story world",
+        "add": "Add",
+        "addLabel": "Add {{name}}",
+        "madeIn": "Made in {{title}}",
+        "close": "Close",
+        "failed": "That wasn’t added. Check your connection and try again.",
+        "loadFailed": "The series items didn’t load. Check your connection and try again."
+      },
+      "switcherOption": "{{name}} (series)"
     }
   },
   "download": {

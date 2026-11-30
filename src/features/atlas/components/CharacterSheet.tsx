@@ -95,7 +95,11 @@ function SheetStorySections({
         name={character.name}
         fields={cast.fields}
       />
-      <DeleteCharacterSection name={character.name} onDelete={onDelete} />
+      <DeleteCharacterSection
+        name={character.name}
+        isSeriesItem={character.fromSeries}
+        onDelete={onDelete}
+      />
     </>
   );
 }

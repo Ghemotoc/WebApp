@@ -8,9 +8,10 @@
  * sheet) and a meta line with the role in bold and the character in a line. The filter narrows the
  * rows as the writer types, by name or "also known as", without minding accents; nothing found
  * says "No one matches “…”". The open character's row carries aria-current and sits on the tint,
- * so it isn't told by colour alone.
+ * so it isn't told by colour alone. In a book of a series each row ends with "From the series" or
+ * "This book only" (PREMIUM-2b, board E42).
  * Who uses it: CharactersPage. What it calls: lib/castGroups.ts, TextInput, MetaLine and
- * CharacterFace.
+ * CharacterFace and SeriesItemLabel.
  */
 import { Link } from 'react-router';
 
@@ -23,6 +24,7 @@ import { groupCast } from '../lib/castGroups';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { CharacterFace } from './CharacterFace';
+import { SeriesItemLabel } from './SeriesItemLabel';
 
 /** What the list needs. */
 export interface CastListProps {
@@ -35,6 +37,9 @@ export interface CastListProps {
   openCharacterId: string | undefined;
   /** False beside an open sheet, where board E23 draws the list without the filter. */
   showsFilter: boolean;
+  /** True for a book in a series: each row says "From the series" or "This book only", and the
+   * count moves to the line under the series filter (PREMIUM-2b, board E42). */
+  showsSeriesLabels?: boolean;
 }
 
 /** One character's row: the face, the name as a link and the meta line. */
@@ -42,10 +47,12 @@ function CastRow({
   slug,
   character,
   isOpen,
+  showsSeriesLabel,
 }: {
   slug: string;
   character: StoryCharacter;
   isOpen: boolean;
+  showsSeriesLabel: boolean;
 }) {
   const { t } = useAtlasTranslation();
   return (
@@ -71,6 +78,11 @@ function CastRow({
           ]}
         />
       </div>
+      {showsSeriesLabel && (
+        <div className="self-center">
+          <SeriesItemLabel fromSeries={character.fromSeries} />
+        </div>
+      )}
     </li>
   );
 }
@@ -87,6 +99,7 @@ export function CastList({
   onFilterChange,
   openCharacterId,
   showsFilter,
+  showsSeriesLabels = false,
 }: CastListProps) {
   const { t } = useAtlasTranslation();
   // Step 1: a story with no characters yet says how to add the first.
@@ -108,7 +121,9 @@ export function CastList({
           onChange={(event) => onFilterChange(event.target.value)}
         />
       )}
-      <p className="m-0 type-meta">{t('characters.count', { count: characters.length })}</p>
+      {!showsSeriesLabels && (
+        <p className="m-0 type-meta">{t('characters.count', { count: characters.length })}</p>
+      )}
       {shown.length === 0 ? (
         <p className="m-0 type-body text-ink-muted">
           {t('characters.noMatch', { filter: filter.trim() })}
@@ -121,6 +136,7 @@ export function CastList({
               slug={slug}
               character={character}
               isOpen={character.id === openCharacterId}
+              showsSeriesLabel={showsSeriesLabels}
             />
           ))}
         </ul>

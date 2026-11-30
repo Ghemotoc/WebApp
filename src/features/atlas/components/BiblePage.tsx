@@ -8,8 +8,12 @@
  * stories bundle 6, story 6.8, board E27). "New entry" makes an entry and opens it ready to write
  * (?edit). On a phone the contents are their own screen: an open entry hides them and shows
  * "Sections" to go back. Only the writer sees any of it.
+ * For a book in a series (PREMIUM-2b, board E42): "Add from the series" beside New entry, and the
+ * filter (Everything in this book, From the series, This book only) with its count line above
+ * the contents.
  * Who calls it: src/app/router.tsx (loaded only when a writer opens it). What it calls:
- * useStoryBible → story_bible() and the bible functions; useMyStories for the top bar.
+ * useStoryBible → story_bible() and the bible functions; useMyStories for the top bar;
+ * SeriesListTools and AddFromSeriesDialog for the series.
  */
 import { useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
@@ -24,14 +28,17 @@ import { useMyStories } from '@/features/writing/hooks/useMyStories';
 
 import type { StoryBible } from '../api/bible';
 import { useStoryBible } from '../hooks/useStoryBible';
+import { filterBySeries, type SeriesFilter } from '../lib/seriesFilter';
 import { writeAddressFor } from '../lib/writeAddress';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { AtlasPageHeading } from './AtlasPageHeading';
 import { AtlasFrame } from './AtlasFrame';
+import { AddFromSeriesButton } from './AddFromSeriesDialog';
 import { BibleContents } from './BibleContents';
 import { BibleEntryView } from './BibleEntryView';
 import { BibleSectionsManager } from './BibleSectionsManager';
+import { SeriesListTools } from './SeriesListTools';
 
 /** "Sections": on a phone, the way back from an open entry to the list (board E27). */
 function BackToSections({ slug }: { slug: string }) {
@@ -86,6 +93,9 @@ function BibleBody({
   const bibleAddress = `/plan/s/${slug}/world`;
   // Story 6.8: on a phone the sections list is its own screen, so an open entry hides it.
   const contentsClass = entryId === undefined ? 'flex' : 'hidden lg:flex';
+  // PREMIUM-2b: in a book of a series the filter narrows the contents' entries.
+  const [seriesFilter, setSeriesFilter] = useState<SeriesFilter>('all');
+  const shownBible = { ...bible, entries: filterBySeries(bible.entries, seriesFilter) };
 
   /** "New entry in …": makes one with the default title and opens it for writing. */
   async function createEntry(sectionId: string) {
@@ -96,10 +106,22 @@ function BibleBody({
   return (
     // Board E27: a 240 px list beside the entry; 32 px between them, the scale's step under 40.
     <div className="grid items-start gap-8 lg:grid-cols-[240px_minmax(0,1fr)]">
+      {bible.series !== null && (
+        // Across the page's width, like the list it filters; on a phone only with the list.
+        <div className={`${contentsClass} min-w-0 flex-col lg:col-span-2`}>
+          <SeriesListTools
+            kind="entries"
+            seriesName={bible.series.name}
+            items={bible.entries}
+            filter={seriesFilter}
+            onFilterChange={setSeriesFilter}
+          />
+        </div>
+      )}
       <div className={`${contentsClass} min-w-0 flex-col`}>
         <BibleContents
           slug={slug}
-          bible={bible}
+          bible={shownBible}
           openEntryId={entryId}
           onCreateEntry={createEntry}
         />
@@ -161,7 +183,7 @@ function NewEntryButton({
         <ActionIcon name="plus" />
         {t('bible.contents.newEntryName')}
       </Button>
-      <div aria-live="polite" className="basis-full">
+      <div aria-live="polite" className="order-last basis-full">
         {failed && <Notice tone="error">{t('bible.contents.createFailed')}</Notice>}
       </div>
     </>
@@ -199,7 +221,14 @@ export function BiblePage() {
         <>
           <AtlasPageHeading
             title={t('bible.heading')}
-            action={<NewEntryButton slug={storySlug} bible={bible} entryId={entryId} />}
+            action={
+              <>
+                <NewEntryButton slug={storySlug} bible={bible} entryId={entryId} />
+                {bible.series !== null && (
+                  <AddFromSeriesButton storySlug={storySlug} kind="entry" />
+                )}
+              </>
+            }
           />
           <BibleBody slug={storySlug} bible={bible} entryId={entryId} />
         </>

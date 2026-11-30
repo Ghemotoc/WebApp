@@ -7,9 +7,11 @@
  * its state is never told by colour alone) with the "…" More menu on the right. Reading mode shows
  * the tags as one meta line ("#place · #underground"), the text in Literata and the [[links]] as
  * one "Links:" line; editing mode shows BibleEntryEditor. A new entry opens in editing mode.
- * "What readers see" follows, and More holds Delete entry, which asks once.
+ * "What readers see" follows, and More holds Delete entry, which asks once. For a book in a series,
+ * a line under the title says how many books share a series entry, or offers "Move into the
+ * series"; deleting a series entry says it goes from every book (PREMIUM-2b, board E42).
  * Who uses it: BiblePage. What it calls: the save and remove props (useStoryBible), CrossLinkLine,
- * EntryMoreMenu and ItemVisibilityControls.
+ * EntryMoreMenu, ItemVisibilityControls and SeriesShareLine.
  */
 import { useState } from 'react';
 
@@ -26,6 +28,7 @@ import { BibleMarkdown } from './BibleMarkdown';
 import { CrossLinkLine } from './CrossLinkLine';
 import { EntryMoreMenu } from './EntryMoreMenu';
 import { ItemVisibilityControls } from './ItemVisibilityControls';
+import { SeriesShareLine } from './SeriesShareLine';
 
 /** What the view needs. */
 export interface BibleEntryViewProps {
@@ -97,7 +100,7 @@ function EntryTopRow({
           <ActionIcon name="pen" size={16} />
           {t('bible.entry.edit')}
         </Button>
-        <EntryMoreMenu title={entry.title} remove={remove} />
+        <EntryMoreMenu title={entry.title} isSeriesItem={entry.fromSeries} remove={remove} />
       </div>
     </div>
   );
@@ -131,6 +134,7 @@ function EntryReadersSection({ entry }: { entry: BibleEntry }) {
  */
 export function BibleEntryView({ bible, entry, startsEditing, save, remove }: BibleEntryViewProps) {
   const [isEditing, setIsEditing] = useState(startsEditing);
+  const slug = useOpenStorySlug();
   return (
     <article aria-labelledby="atlas-bible-entry-heading" className="flex min-w-0 flex-col gap-4">
       <EntryTopRow
@@ -139,6 +143,15 @@ export function BibleEntryView({ bible, entry, startsEditing, save, remove }: Bi
         isEditing={isEditing}
         onToggle={() => setIsEditing(!isEditing)}
         remove={remove}
+      />
+      {/* A book in a series: "Shared with 2 books", or "Move into the series" (PREMIUM-2b). */}
+      <SeriesShareLine
+        storySlug={slug}
+        series={bible.series}
+        kind="entry"
+        itemId={entry.id}
+        fromSeries={entry.fromSeries}
+        sharedWith={entry.sharedWith}
       />
       {isEditing ? (
         <BibleEntryEditor bible={bible} entry={entry} save={save} />

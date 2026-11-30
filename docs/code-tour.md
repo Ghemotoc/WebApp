@@ -189,6 +189,7 @@ Every section, in the order it was built (QA-5, finding R4). Search this list fo
 - [The trial: Report a bug and computers only (TRIAL-1)](#the-trial-report-a-bug-and-computers-only-trial-1)
 - [One premium check and the free limits (PREMIUM-1)](#one-premium-check-and-the-free-limits-premium-1)
 - [A writer's series (PREMIUM-2a)](#a-writers-series-premium-2a)
+- [Series items shared by the books (PREMIUM-2b)](#series-items-shared-by-the-books-premium-2b)
 - [Download the Atlas (PREMIUM-3)](#download-the-atlas-premium-3)
 
 </details>
@@ -3278,8 +3279,18 @@ story_hidden_here()       stories.hidden_in_countries holds that country; never 
 - The writer's side: `/plan` has "Make a series" (`MakeSeriesDialog` → `MakeSeriesForm`, board E39), which reads `series_suggestions()` (old plans' `story_plans.series_name`, shared by two or more stories) and calls `create_series()`. `/plan/series/:seriesSlug` is `SeriesAtlasPage` (board E40): `series_atlas()`, Earlier and Later (`move_series_book()`), Add a story (`add_series_story()`) and Series settings (`rename_series()`, `set_series_on_reader_page()`, `remove_series_story()`, `delete_series()`). The calls live in `src/features/atlas/api/series.ts` and `hooks/useSeries.ts`; the order of ticked books on the dialog is `lib/seriesOrder.ts`.
 - Premium: making a series and adding a book check `can_use_premium('atlas_series')` (PREMIUM-1); after a downgrade the series stays and its settings still work.
 - The reader's side: `/series/:seriesSlug` is `PublicSeriesPage` (board B20) → `public_series()`, which lists only the books this reader may see (`series_listed_book()`: readable, public, allowed for their age, not by someone blocked), so a reader of 15 never sees a 16+ book there. A story page shows "Book 2 of …" through `StorySeriesLine` → `story_series_line()`.
-- Still to come: the shared Atlas items (PREMIUM-2b), choosing what a joining book brings (2c), and the reader labels, Follow the series and "In every book" (2d).
+- Still to come: choosing what a joining book brings (2c), and the reader labels, Follow the series and "In every book" (2d).
 - Tests: `supabase/tests/database/442-series.test.sql`, `src/features/atlas/lib/seriesOrder.test.ts`, `e2e/atlas-series.spec.ts`.
+
+## Series items shared by the books (PREMIUM-2b)
+
+- Where an item lives: characters, relationships, Story world entries and ideas keep `story_id` as their home book and get a nullable `series_id` (`supabase/migrations/…_premium2b_series_items.sql`). A relationship is a series one when both its people are; a series idea shows in every book.
+- Which books use a series item: `story_series_item_uses` (one row per book and item), which also holds what differs per book: first appearance, "show from" chapter and map place. Owner-read RLS only; every write goes through functions.
+- Reading as one book sees it: `book_characters()`, `book_relationships()`, `book_bible_entries()`, `book_bible_sections()` and `book_ideas()` return the book's own rows plus the series rows it uses, with the per-book details laid on top. `story_cast()`, `story_bible()`, `story_ideas()`, the public plan, search, links and the Atlas download read through them, and add `series`, `from_series` and `shared_with`.
+- Changes: `move_plan_item_to_series()` (Move into the series), `use_series_item()` (Add from the series) and `series_items_to_add()`; both writes check `can_use_premium('atlas_series')`. The per-book writes (`update_story_character`, `set_plan_item_show_from`, `set_character_map_position`, `character_appearances`, `character_mentions`) take `in_story_slug`.
+- Leaving or deleting a series: `remove_series_story()` and `delete_series()` call `release_series_book()`, which gives a leaving book its own copy of every series item it used and moves items whose home book leaves to the next book, so no book loses anything.
+- Screens (board E42): `SeriesItemLabel` ("From the series" or "This book only") on Characters, Relationships, Story world and Ideas; `SeriesListTools` (the filter and count line, `lib/seriesFilter.ts`); `AddFromSeriesDialog`; `SeriesShareLine` ("Shared with 2 books" or Move into the series); the side menu's Series link and the story picker's "(series)" options. Hooks in `hooks/useSeriesItems.ts`, calls in `api/seriesItems.ts`. A whole-series Atlas PDF prints each series item once (`lib/atlasPdfPlan.ts`).
+- Tests: `supabase/tests/database/445-series-atlas.test.sql`, `src/features/atlas/lib/seriesFilter.test.ts`, `src/features/atlas/lib/atlasPdfPlan.test.ts`, `e2e/atlas-series-items.spec.ts`.
 
 ## Download the Atlas (PREMIUM-3)
 

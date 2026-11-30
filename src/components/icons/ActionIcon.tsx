@@ -19,7 +19,8 @@
  * reply's formatting toolbar (GAPS-16b: link, quote, list); Story Atlas's "Category colours"
  * (palette, CALM-9, board E25); and a landing page's steps (target, pen, book; CALM-9, board A10);
  * and Story Atlas's Delete on a note (bin, user stories bundle 6, board E31); and the Marketing
- * page's Download PNG and Download SVG (download, board E32).
+ * page's Download PNG and Download SVG (download, board E32); and the series label on Story Atlas
+ * lists (books, PREMIUM-2b, board E42).
  */
 import type { SVGProps } from 'react';
 
@@ -112,6 +113,15 @@ const drawings = {
     <>
       <path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" />
       <path d="M5 17a3 3 0 0 1 3-3h10" />
+    </>
+  ),
+  // Books on a shelf, two upright and one leaning: "From the series" on Story Atlas lists
+  // (PREMIUM-2b, board E42).
+  books: (
+    <>
+      <path d="M4 4h4v16H4z" />
+      <path d="M10 4h4v16h-4z" />
+      <path d="m16 5.2 3.4-1 3 14.8-3.4 1z" />
     </>
   ),
   // Replies: a speech bubble (bundle G8d).
