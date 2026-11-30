@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { Select } from '@/components/ui/Select';
 import { TextInput } from '@/components/ui/TextInput';
 import { LabelCheckbox } from '@/features/writing/components/LabelCheckbox';
+import { LanguagePicker } from '@/features/writing/components/LanguagePicker';
 import { useStoryFormOptions } from '@/features/writing/hooks/useStoryFormOptions';
 
 import type { StaffStorySettings } from '../../api/staffStories';
@@ -109,14 +110,13 @@ function CategoryAndLanguage({
           label: words.category(category.slug),
         }))}
       />
-      <Select
+      {/* RTL-2: any of 7,863 languages, typed like the writer's own field. */}
+      <LanguagePicker
         id="story-settings-language"
         label={t('stories.languageLabel')}
-        isLabelVisible
-        placement="form"
+        choices={languages}
         value={settings.languageCode}
-        onChange={(value) => onChange({ ...settings, languageCode: value })}
-        options={languages.map((language) => ({ value: language.code, label: language.label }))}
+        onChange={(code) => onChange({ ...settings, languageCode: code })}
       />
     </>
   );

@@ -105,7 +105,7 @@ test.describe('editions of a classic (TRANSLATE-1d)', () => {
       'Public domain (author died 1889)',
     );
     await card.getByRole('button', { name: 'Add an edition' }).click();
-    await card.getByLabel('Language', { exact: true }).selectOption('en');
+    await card.getByLabel('Language', { exact: true }).fill('English (en)');
     await card.getByLabel('Title', { exact: true }).fill(editionTitle);
     await card.getByLabel('Translator', { exact: true }).fill('Ana Vlad');
     await card.getByRole('button', { name: 'Save as draft' }).click();
