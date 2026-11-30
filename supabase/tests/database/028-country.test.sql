@@ -35,10 +35,12 @@ returns jsonb language sql as $$
     'invite_code', invite, 'birth_year', birth_year, 'signup_context', token,
     'accepted_terms_version_id', (select versions.id from public.legal_document_versions as versions
       join public.legal_documents as documents on documents.id = versions.document_id
-      where documents.slug = 'terms' and versions.language = 'en'),
+      where documents.slug = 'terms' and versions.language = 'en'
+        and versions.published_at <= now() order by versions.published_at desc limit 1),
     'accepted_privacy_version_id', (select versions.id from public.legal_document_versions as versions
       join public.legal_documents as documents on documents.id = versions.document_id
-      where documents.slug = 'privacy' and versions.language = 'en')));
+      where documents.slug = 'privacy' and versions.language = 'en'
+        and versions.published_at <= now() order by versions.published_at desc limit 1)));
 $$;
 
 create function pg_temp.sign_up(email text, sign_up_data jsonb)
