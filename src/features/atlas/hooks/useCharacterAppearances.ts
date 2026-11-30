@@ -23,12 +23,12 @@ import {
  * @returns appearances (null when the character isn't the writer's, undefined while loading)
  *   and loadFailed
  */
-export function useCharacterAppearances(characterId: string) {
+export function useCharacterAppearances(characterId: string, storySlug: string) {
   const { userId } = useSession();
   const appearances = useQuery<CharacterAppearance[] | null>({
-    queryKey: characterAppearancesQueryKey(userId, characterId),
+    queryKey: [...characterAppearancesQueryKey(userId, characterId), storySlug],
     enabled: userId !== null && characterId !== '',
-    queryFn: async () => fetchCharacterAppearances(await requireClient(), characterId),
+    queryFn: async () => fetchCharacterAppearances(await requireClient(), characterId, storySlug),
   });
   return { appearances: appearances.data, loadFailed: appearances.isError };
 }

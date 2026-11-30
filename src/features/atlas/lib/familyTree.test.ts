@@ -19,6 +19,7 @@ function link(fromId: string, kind: RelationshipKind, toId: string): CharacterRe
     cousinDegree: null,
     cousinRemoved: null,
     note: '',
+    fromSeries: false,
   };
 }
 

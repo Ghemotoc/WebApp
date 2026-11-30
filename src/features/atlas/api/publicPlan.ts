@@ -201,12 +201,18 @@ async function castFrom(
       firstAppearance: character.first_appearance,
       picture: pictures[character.id] ?? null,
       pictureAlt: character.picture_alt,
+      // The reader's "From the series" label comes with PREMIUM-2d.
+      fromSeries: false,
+      sharedWith: 0,
       // Readers' maps lay themselves out: the writer's card places stay private (G10b2).
     };
   });
   const cast: StoryCast = {
     // Readers never upload, so the picture folder isn't needed.
     storyId: '',
+    storySlug: '',
+    // The series summary is the writer's; readers get theirs in PREMIUM-2d.
+    series: null,
     storyTitle: row.story.title,
     characters,
     // Readers see the shared details in one list, so a detail's place on the writer's sheet is
@@ -232,6 +238,7 @@ async function castFrom(
         cousinDegree: link.cousin_degree,
         cousinRemoved: link.cousin_removed,
         note: '',
+        fromSeries: false,
       };
     }),
     // Readers' maps draw the categories' default colours; the writer's picks stay on their own

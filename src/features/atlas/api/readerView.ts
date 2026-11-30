@@ -126,16 +126,20 @@ export async function saveItemPrivacy(
  * @param client - the shared Supabase client
  * @param itemId - the item
  * @param chapterCode - the chapter readers must reach first, or '' to show it from the start
+ * @param storySlug - the book the writer is in
  * Errors: throws when the database refuses it or can't be reached.
  */
 export async function saveItemShowFrom(
   client: AppSupabaseClient,
   itemId: string,
   chapterCode: string,
+  storySlug: string,
 ): Promise<void> {
+  // The book the writer is in: a series item's chapter is each book's own (PREMIUM-2b).
   const answer = await client.rpc('set_plan_item_show_from', {
     item_id: itemId,
     chapter_code: chapterCode,
+    in_story_slug: storySlug,
   });
   checkedAnswer(answer, 'save the chapter');
 }

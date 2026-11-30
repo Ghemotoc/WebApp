@@ -37,7 +37,7 @@ function useHeaderFacts({
   character,
 }: Pick<CharacterSheetHeaderProps, 'cast' | 'character'>) {
   const { t } = useAtlasTranslation();
-  const { appearances } = useCharacterAppearances(character.id);
+  const { appearances } = useCharacterAppearances(character.id, cast.storySlug);
   // Step 1: the role always leads, in bold.
   const facts: MetaFact[] = [{ text: t(`characters.role.${character.role}`), kind: 'state' }];
   // Step 2: how many chapters the character tells, once there is at least one.

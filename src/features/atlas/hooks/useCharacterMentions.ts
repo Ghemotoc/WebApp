@@ -16,12 +16,12 @@ import { characterMentionsQueryKey, fetchCharacterMentions } from '../api/links'
  * @param characterId - the character's ID
  * @returns mentions (undefined while loading) and loadFailed
  */
-export function useCharacterMentions(characterId: string) {
+export function useCharacterMentions(characterId: string, storySlug: string) {
   const { userId } = useSession();
   const mentions = useQuery({
-    queryKey: characterMentionsQueryKey(userId, characterId),
+    queryKey: [...characterMentionsQueryKey(userId, characterId), storySlug],
     enabled: userId !== null && characterId !== '',
-    queryFn: async () => fetchCharacterMentions(await requireClient(), characterId),
+    queryFn: async () => fetchCharacterMentions(await requireClient(), characterId, storySlug),
   });
   return { mentions: mentions.data, loadFailed: mentions.isError };
 }

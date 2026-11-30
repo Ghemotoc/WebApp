@@ -25,6 +25,7 @@ function link(
     cousinDegree: null,
     cousinRemoved: null,
     note: '',
+    fromSeries: false,
   };
 }
 

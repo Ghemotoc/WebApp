@@ -19,6 +19,7 @@ function saved(fromId: string, kind: RelationshipKind, toId: string): CharacterR
     cousinDegree: null,
     cousinRemoved: null,
     note: '',
+    fromSeries: false,
   };
 }
 

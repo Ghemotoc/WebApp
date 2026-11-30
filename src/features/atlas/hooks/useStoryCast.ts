@@ -45,9 +45,12 @@ export function useStoryCast(slug: string) {
     queryFn: async () => fetchStoryCast(await requireClient(), slug),
   });
 
-  /** Refreshes the cast and the at-a-glance page's cast count. */
+  /**
+   * Refreshes the cast and the at-a-glance page's cast count. Every book's cast is refreshed,
+   * because a series character changes in each book that uses it (PREMIUM-2b).
+   */
   async function refresh() {
-    await queryClient.invalidateQueries({ queryKey });
+    await queryClient.invalidateQueries({ queryKey: storyCastQueryKey(userId, slug).slice(0, 2) });
     await queryClient.invalidateQueries({ queryKey: storyPlanQueryKey(userId, slug) });
   }
 
@@ -60,7 +63,7 @@ export function useStoryCast(slug: string) {
 
   /** Saves one change to one character. */
   async function save(characterId: string, change: CharacterChange) {
-    await saveCharacterChange(await requireClient(), characterId, change);
+    await saveCharacterChange(await requireClient(), characterId, change, slug);
     await refresh();
   }
 

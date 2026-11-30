@@ -2286,3 +2286,84 @@ CREATE OR REPLACE FUNCTION "public"."account_deletion_rules"() RETURNS TABLE("ta
     ('writer_spotlights', 'delete', 1, null),
     ('writing_days', 'delete', 1, null);
 $$;
+
+-- ---------------------------------------------------------------------------------------------
+-- 10. Reader view settings for one book: its series items included (PREMIUM-2b)
+-- ---------------------------------------------------------------------------------------------
+
+CREATE OR REPLACE FUNCTION "public"."story_plan_visibility"("story_slug" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  target_story_id uuid;
+begin
+  if (select auth.uid()) is null then
+    raise exception 'Sign in to see your settings.' using errcode = 'insufficient_privilege';
+  end if;
+  target_story_id := public.my_planned_story_id(story_slug);
+  if target_story_id is null then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  return jsonb_build_object(
+    'outcome', 'ok',
+    'areas', (select to_jsonb(story_plans.public_areas) from public.story_plans
+              where story_plans.story_id = target_story_id),
+    'items', coalesce((
+      select jsonb_object_agg(item.id, jsonb_build_object('is_private', item.is_private,
+          'show_from', (select chapters.code from public.chapters
+                        where chapters.id = item.show_from and chapters.deleted_at is null)))
+      from (
+        select id, is_private, show_from_chapter_id as show_from from public.book_characters(target_story_id)
+        union all
+        select id, is_private, show_from_chapter_id from public.book_relationships(target_story_id)
+        union all
+        select id, is_private, null from public.book_bible_sections(target_story_id)
+        union all
+        select id, is_private, show_from_chapter_id from public.book_bible_entries(target_story_id)
+        union all
+        select id, is_private, show_from_chapter_id from public.story_events where story_id = target_story_id
+      ) as item), '{}'::jsonb),
+    'sheet_parts', coalesce((
+      select jsonb_object_agg(characters.id, to_jsonb(characters.public_sheet_parts))
+      from public.book_characters(target_story_id) as characters), '{}'::jsonb),
+    'chapters', coalesce((
+      select jsonb_agg(jsonb_build_object('code', chapters.code, 'position', chapters.position,
+          'title', chapters.draft_title) order by chapters.position)
+      from public.chapters
+      where chapters.story_id = target_story_id and chapters.deleted_at is null), '[]'::jsonb));
+end;
+$$;
+
+CREATE OR REPLACE FUNCTION "public"."set_character_public_parts"("character_id" "uuid", "parts" "text"[]) RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  target_story_id uuid;
+begin
+  if (select auth.uid()) is null then
+    raise exception 'Sign in to change your settings.' using errcode = 'insufficient_privilege';
+  end if;
+  if public.my_plan_item_kind(character_id) is distinct from 'character' then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  select story_id into target_story_id from public.story_characters where id = character_id;
+  -- Every part is a group or one of this story's own fields.
+  if exists (
+    select 1 from unnest(coalesce(parts, '{}')) as part
+    where part not in ('basics', 'look_and_voice', 'inside', 'in_the_story', 'notes')
+      and not exists (select 1 from public.story_character_fields as fields
+                      where fields.id::text = part
+                        -- A series character may show the own fields of any book that uses it (PREMIUM-2b).
+                        and (fields.story_id = target_story_id or fields.story_id in (
+                          select uses.story_id from public.story_series_item_uses as uses
+                          where uses.item_kind = 'character' and uses.item_id = set_character_public_parts.character_id)))) then
+    raise exception 'Unknown part of a character sheet.' using errcode = 'check_violation', hint = 'unknown_part';
+  end if;
+  update public.story_characters
+  set public_sheet_parts = array(select distinct part from unnest(coalesce(parts, '{}')) as part order by part)
+  where id = character_id;
+  return jsonb_build_object('outcome', 'ok');
+end;
+$$;
