@@ -17,8 +17,17 @@ export interface ReadingHabit {
   /** Days with any reading since Monday, on the reader's clock. */
   daysThisWeek: number;
   minutesToday: number;
+  /** The minutes read on each of the last seven days, oldest first and today last (READSET-2). */
+  lastSevenDays: ReadingDay[];
   /** Under 18 (or age unknown): no reminder between 22:00 and 07:00 (quiet hours, Q50). */
   isUnder18: boolean;
+}
+
+/** One day in the Library's Reading days chart. */
+export interface ReadingDay {
+  /** "YYYY-MM-DD" on the reader's clock. */
+  day: string;
+  minutes: number;
 }
 
 /** What the reader can change. */
