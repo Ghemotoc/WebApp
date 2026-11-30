@@ -121,8 +121,6 @@
     "minutesLeft_other": "{{count}} de minute rămase",
     "edited": "modificat {{date}}",
     "untitled": "Capitol fără titlu",
-    "endOfChapter": "Sfârșitul capitolului {{number}}",
-    "endOfChapterOf": "Sfârșitul capitolului {{number}} din {{total}}",
     "readNext": "Următorul: capitolul {{number}}",
     "latestChapter": "Acesta e cel mai nou capitol de până acum.",
     "endOfStory": "Acesta e sfârșitul poveștii.",
