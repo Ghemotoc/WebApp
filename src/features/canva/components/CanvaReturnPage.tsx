@@ -9,13 +9,13 @@
  * "Back to story settings" is the page's main action.
  * Who shows it: the router. What it calls: useCanvaReturn, CanvaTripPage.
  */
-import { useTranslation } from 'react-i18next';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 
 import { useCanvaReturn, type CanvaReturnState } from '../hooks/useCanvaReturn';
 
 import { CanvaTripPage } from './CanvaTripPage';
+import { useCanvaTranslation } from '@/features/canva/registerCanvaTranslations';
 
 /** The state, the heading and the line for one way back. */
 interface ReturnWords {
@@ -30,21 +30,21 @@ interface ReturnWords {
  * @returns the state above the heading (only while the check runs), the heading and the line
  */
 function useReturnWords(state: CanvaReturnState): ReturnWords {
-  const { t } = useTranslation('writing');
+  const { t } = useCanvaTranslation();
   if (state.kind === 'working') {
-    return { heading: t('canva.working'), line: t('canva.workingLine') };
+    return { heading: t('canva:working'), line: t('canva:workingLine') };
   }
   if (state.kind === 'cancelled') {
-    return { heading: t('canva.cancelledHeading'), line: t('canva.cancelled') };
+    return { heading: t('canva:cancelledHeading'), line: t('canva:cancelled') };
   }
   if (state.kind === 'failed') {
-    return { heading: t('canva.stoppedHeading'), line: t(state.message.key, state.message.values) };
+    return { heading: t('canva:stoppedHeading'), line: t(state.message.key, state.message.values) };
   }
-  if (!state.isChecking) return { heading: t('canva.saved'), line: t('canva.savedVisible') };
+  if (!state.isChecking) return { heading: t('canva:saved'), line: t('canva:savedVisible') };
   return {
-    state: t('canva.waitingCheck'),
-    heading: t('canva.saved'),
-    line: t('canva.savedChecking'),
+    state: t('canva:waitingCheck'),
+    heading: t('canva:saved'),
+    line: t('canva:savedChecking'),
   };
 }
 

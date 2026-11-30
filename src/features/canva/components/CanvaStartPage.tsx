@@ -8,13 +8,13 @@
  * stop the trip and what to do (CanvaStopRows). If the trip stops here, the heading says why.
  * Who shows it: the router. What it calls: useCanvaStart, CanvaTripPage, CanvaStopRows.
  */
-import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
 import { useCanvaStart, type CanvaStartState } from '../hooks/useCanvaStart';
 
 import { CanvaStopRows } from './CanvaStopRows';
 import { CanvaTripPage } from './CanvaTripPage';
+import { useCanvaTranslation } from '@/features/canva/registerCanvaTranslations';
 
 /** The heading and the line for each state of the start. */
 interface StartWords {
@@ -28,17 +28,17 @@ interface StartWords {
  * @returns the heading and the line
  */
 function useStartWords(start: CanvaStartState): StartWords {
-  const { t } = useTranslation('writing');
+  const { t } = useCanvaTranslation();
   if (start.kind === 'signed_out') {
-    return { heading: t('canva.stoppedHeading'), line: t('canva.signedOut') };
+    return { heading: t('canva:stoppedHeading'), line: t('canva:signedOut') };
   }
   if (start.kind === 'not_found') {
-    return { heading: t('canva.stoppedHeading'), line: t('canva.failed.storyNotFound') };
+    return { heading: t('canva:stoppedHeading'), line: t('canva:failed.storyNotFound') };
   }
   if (start.kind === 'failed') {
-    return { heading: t('canva.stoppedHeading'), line: t(start.message.key, start.message.values) };
+    return { heading: t('canva:stoppedHeading'), line: t(start.message.key, start.message.values) };
   }
-  return { heading: t('canva.opening'), line: t('canva.openingLine') };
+  return { heading: t('canva:opening'), line: t('canva:openingLine') };
 }
 
 /**

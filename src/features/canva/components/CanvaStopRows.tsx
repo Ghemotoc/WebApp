@@ -11,10 +11,10 @@
  * config (CLAUDE.md: names and domains are settings, not code).
  */
 import type { ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
 import { brand } from '@/config/brand';
+import { useCanvaTranslation } from '@/features/canva/registerCanvaTranslations';
 
 /** One row: a title, the line under it and, when there is one, its button. */
 function StopRow(props: { title: string; line: string; action?: ReactNode }) {
@@ -35,28 +35,28 @@ function StopRow(props: { title: string; line: string; action?: ReactNode }) {
  * @returns the heading and the two rows
  */
 export function CanvaStopRows() {
-  const { t } = useTranslation('writing');
+  const { t } = useCanvaTranslation();
   return (
     <section aria-labelledby="canva-stop-heading" className="flex flex-col gap-4">
       <h2
         id="canva-stop-heading"
         className="m-0 font-heading type-heading font-bold text-ink-heading"
       >
-        {t('canva.stops.heading')}
+        {t('canva:stops.heading')}
       </h2>
       <ul className="m-0 flex list-none flex-col border-t border-border p-0">
         <StopRow
-          title={t('canva.stops.noAnswer')}
-          line={t('canva.stops.noAnswerLine')}
+          title={t('canva:stops.noAnswer')}
+          line={t('canva:stops.noAnswerLine')}
           action={
             <Button variant="secondary" size="md" onClick={() => window.location.reload()}>
-              {t('canva.stops.tryAgain')}
+              {t('canva:stops.tryAgain')}
             </Button>
           }
         />
         <StopRow
-          title={t('canva.stops.popUps')}
-          line={t('canva.stops.popUpsLine', { site: brand.siteDomain })}
+          title={t('canva:stops.popUps')}
+          line={t('canva:stops.popUpsLine', { site: brand.siteDomain })}
         />
       </ul>
     </section>

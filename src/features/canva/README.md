@@ -21,3 +21,7 @@ straight back (story S1-E3-12; ADR 0009). Off until there is a Canva developer a
 The server side is `server/canva.ts` with `server/canva/` (the real Canva, the stand-in, the
 token encryption and the return-token check). Locally and while `CANVA` isn't "real", the
 stand-in plays Canva's part with its own pages, so nothing leaves our server.
+
+The texts live in `src/locales/<language>/canva.json` and load with these screens only, through
+`registerCanvaTranslations.ts` (`useCanvaTranslation()`), so the chapter reader's first download
+stays inside its script budget (PREMIUM-2c).

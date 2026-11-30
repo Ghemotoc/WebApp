@@ -57,6 +57,9 @@ const FIRST_PARAGRAPH_BUDGET_MS = process.env.CI ? 2500 : FIRST_PARAGRAPH_GOAL_M
  * PREMIUM-2a (30 Nov 2026): the series line and routes took it to 1,301 KB. The Manage chapters
  * texts (5 KB) now load with those screens only (manageChapters.json,
  * src/features/writing/registerManageChaptersTranslations.ts).
+ * PREMIUM-2c (30 Nov 2026): the "a book joins a series" route took it to 1,300.2 KB. The Canva
+ * cover texts (3 KB) now load with those screens only (canva.json,
+ * src/features/canva/registerCanvaTranslations.ts).
  */
 const READER_SCRIPT_BUDGET_KB = 1300;
 
