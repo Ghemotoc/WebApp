@@ -6542,55 +6542,6 @@ export type Database = {
           },
         ];
       };
-      opening_list: {
-        Row: {
-          confirmed_at: string | null;
-          country_code: string;
-          created_at: string;
-          detected_country_code: string | null;
-          email: string;
-          id: string;
-          language: string;
-          open_email_attempts: number;
-          open_email_claimed_at: string | null;
-          open_email_sent_at: string | null;
-          token_hash: string;
-          token_sent_at: string;
-          updated_at: string;
-        };
-        ComputedFields: never;
-        Insert: {
-          confirmed_at?: string | null;
-          country_code: string;
-          created_at?: string;
-          detected_country_code?: string | null;
-          email: string;
-          id?: string;
-          language?: string;
-          open_email_attempts?: number;
-          open_email_claimed_at?: string | null;
-          open_email_sent_at?: string | null;
-          token_hash: string;
-          token_sent_at?: string;
-          updated_at?: string;
-        };
-        Update: {
-          confirmed_at?: string | null;
-          country_code?: string;
-          created_at?: string;
-          detected_country_code?: string | null;
-          email?: string;
-          id?: string;
-          language?: string;
-          open_email_attempts?: number;
-          open_email_claimed_at?: string | null;
-          open_email_sent_at?: string | null;
-          token_hash?: string;
-          token_sent_at?: string;
-          updated_at?: string;
-        };
-        Relationships: [];
-      };
       paragraph_shares: {
         Row: {
           chapter_id: string;
@@ -12937,14 +12888,6 @@ export type Database = {
         };
         Returns: Json;
       };
-      admin_opening_list_counts: {
-        Args: Record<PropertyKey, never>;
-        Returns: {
-          confirmed: number;
-          country_code: string;
-          unconfirmed: number;
-        }[];
-      };
       admin_order_timeline: { Args: { target_case_id: string }; Returns: Json };
       admin_passage_case: {
         Args: { case_reference: string };
@@ -15144,7 +15087,6 @@ export type Database = {
       compute_story_country_scores: { Args: Record<PropertyKey, never>; Returns: number };
       compute_story_pairs: { Args: Record<PropertyKey, never>; Returns: number };
       compute_story_scores: { Args: Record<PropertyKey, never>; Returns: number };
-      confirm_opening_list: { Args: { token: string }; Returns: string };
       confirm_reminder_claim: { Args: { batch_size?: number; worker_key: string }; Returns: Json };
       confirm_reminder_is_due: { Args: { profile_id: string }; Returns: boolean };
       confirm_reminder_mark_sent: {
@@ -16234,7 +16176,6 @@ export type Database = {
         Args: { book_item_id: string; picks: Json; series_item_id: string };
         Returns: undefined;
       };
-      join_opening_list: { Args: { payload: string; signature: string }; Returns: string };
       join_other_items: { Args: { book_id: string; same_name_ids: string[] }; Returns: Json[] };
       join_same_name_characters: {
         Args: { book_id: string; target_series_id: string };
@@ -16362,7 +16303,6 @@ export type Database = {
       latest_place_json: { Args: { target_story_id: string }; Returns: Json };
       launch_task: { Args: Record<PropertyKey, never>; Returns: Json };
       leave_class_competition: { Args: { target_competition_id: string }; Returns: Json };
-      leave_opening_list: { Args: { token: string }; Returns: boolean };
       leave_space: { Args: { slug: string }; Returns: undefined };
       legal_documents_to_accept: {
         Args: { target_user_id: string };
@@ -17354,15 +17294,6 @@ export type Database = {
         Returns: string;
       };
       open_story_languages: { Args: Record<PropertyKey, never>; Returns: string[] };
-      opening_email_worker_claim: {
-        Args: { batch_size?: number; worker_key: string };
-        Returns: Json;
-      };
-      opening_email_worker_mark_sent: {
-        Args: { email_ids: string[]; worker_key: string };
-        Returns: number;
-      };
-      opening_list_token_hash: { Args: { token: string }; Returns: string };
       order_timeline_json: {
         Args: {
           target: Omit<
@@ -17813,7 +17744,6 @@ export type Database = {
       purge_old_reading_minutes: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_staff_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_support_tickets: { Args: Record<PropertyKey, never>; Returns: number };
-      purge_opening_list: { Args: Record<PropertyKey, never>; Returns: number };
       purge_rate_limit_events: { Args: Record<PropertyKey, never>; Returns: number };
       purge_sent_emails: { Args: Record<PropertyKey, never>; Returns: number };
       purge_story_archives: { Args: Record<PropertyKey, never>; Returns: number };
@@ -18605,7 +18535,6 @@ export type Database = {
       run_daily_metrics: { Args: Record<PropertyKey, never>; Returns: number };
       run_email_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_notification_jobs: { Args: Record<PropertyKey, never>; Returns: number };
-      run_opening_email_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_retention_jobs: { Args: Record<PropertyKey, never>; Returns: number };
       run_storage_sweep: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_support_email_worker: { Args: Record<PropertyKey, never>; Returns: boolean };

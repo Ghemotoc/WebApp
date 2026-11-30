@@ -33,7 +33,6 @@ const visitorPages = [
   '/sign-up',
   '/sign-in',
   '/forgot-password',
-  '/not-open',
   '/verify',
   '/discover',
   '/search',

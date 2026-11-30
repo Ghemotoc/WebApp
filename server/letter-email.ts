@@ -4,7 +4,7 @@
  *
  * Why: the Auth and notification emails were drawn in the branded layout first; the rest (parent
  * consent and spotlight, the data request emails to parents, the teacher check, support tickets,
- * the opening list, the waitlist alert, decision emails, and the Contact us and public notice
+ * the waitlist alert, decision emails, and the Contact us and public notice
  * acknowledgements) still went out as plain text only. They all write their email the same way,
  * as lines followed by the sign-off, so one helper turns those same lines into
  * the layout, and the plain text stays exactly as it was for apps that show no HTML.
@@ -16,7 +16,7 @@
  * and decisions) go through withLetterLayout(), which reads the same shape from the finished text:
  * paragraphs split on blank lines, the last one the sign-off.
  * Who calls it: the email builders in server/ (parent-consent, data-request-parent,
- * teacher-check, support-emails, opening-list, waitlist-alerts, decision-emails, contact, notice).
+ * teacher-check, support-emails, waitlist-alerts, decision-emails, contact, notice).
  * What it calls: renderEmailHtml() in server/email-layout.ts.
  */
 import { brandDefaults } from '../src/config/brand';
