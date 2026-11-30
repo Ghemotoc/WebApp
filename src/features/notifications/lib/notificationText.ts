@@ -795,6 +795,8 @@ export function notificationText(
     case 'story_finished':
     case 'story_completed':
       return finishedText(t, notification, base);
+    case 'series_new_book':
+      return seriesBookText(t, notification, base);
   }
   // Step 4: what is left is a new follower (the team's kinds were answered in step 1).
   return followerText(t, notification, ownHandle, base);
@@ -823,6 +825,27 @@ function finishedText(
         story: story?.title ?? '',
       },
     ),
+    actionLabel: story === null ? null : t('actions.openStory'),
+    href: story === null ? null : `/s/${story.slug}`,
+  };
+}
+
+/**
+ * A book joined a series the reader follows ("inkwolf added Lacul de sub Turda to a series
+ * you follow.", series_new_book; PREMIUM-2d). Fixed words with the book's title; the action
+ * opens the book.
+ *
+ * @returns the row's words
+ */
+function seriesBookText(
+  t: TFunction,
+  notification: AppNotification,
+  base: Pick<NotificationText, 'who' | 'quote' | 'grouped'>,
+): NotificationText {
+  const story = notification.story;
+  return {
+    ...base,
+    what: t('what.seriesNewBook', { story: story?.title ?? '' }),
     actionLabel: story === null ? null : t('actions.openStory'),
     href: story === null ? null : `/s/${story.slug}`,
   };

@@ -68,6 +68,7 @@
     "readingReminder": "a few minutes of reading today?",
     "storyFinished": "finished {{story}} and says thank you for writing it.",
     "storyCompleted": "finished {{story}}.",
+    "seriesNewBook": "added {{story}} to a series you follow.",
     "spaceJoinRequest_one": "asked to join {{space}}.",
     "spaceJoinRequest_few": "asked to join {{space}}.",
     "spaceJoinRequest_other": "asked to join {{space}}.",
