@@ -1371,6 +1371,9 @@ const websiteRoutes: RouteObject[] = [
   forwardedPage('/help'),
   forwardedPage('/help/:slug'),
   forwardedPage('/c/:slug'),
+  // About us (bundle ABOUT-1): a landing page staff edit in Website › Landing pages, at /c/about;
+  // the short address forwards there (public/_redirects does the same for a first visit).
+  { path: '/about', element: <Navigate to="/c/about" replace /> },
   // The Legal centre (S1-E14-01): /legal opens the terms; each document has its own address.
   { path: '/legal', element: <Navigate to="/legal/terms" replace /> },
   lazyPage(
