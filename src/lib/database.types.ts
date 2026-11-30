@@ -17150,6 +17150,7 @@ export type Database = {
       plan_story_readable: { Args: { target_story_id: string }; Returns: boolean };
       plan_text: { Args: { raw_text: string }; Returns: string };
       play_cast_problem: { Args: { cast_list: Json }; Returns: string };
+      popular_in_countries_with_members: { Args: Record<PropertyKey, never>; Returns: string[] };
       post_comment: {
         Args: {
           body: string;
