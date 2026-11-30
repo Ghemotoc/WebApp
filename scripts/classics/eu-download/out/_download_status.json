@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T16:11Z",
+ "updated": "2026-11-30T20:16Z",
  "languages": {
   "de": {
    "works": 227,
@@ -19,9 +19,9 @@
   },
   "es": {
    "works": 471,
-   "fetched": 167,
+   "fetched": 460,
    "missing": 11,
-   "not_tried_yet": 293,
+   "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {
     "scan index": 11
@@ -133,12 +133,12 @@
   },
   "fr": {
    "works": 451,
-   "fetched": 146,
-   "missing": 2,
-   "not_tried_yet": 303,
+   "fetched": 335,
+   "missing": 7,
+   "not_tried_yet": 109,
    "errors_logged": 0,
    "missing_reasons": {
-    "scan index": 2
+    "scan index": 7
    }
   },
   "br": {
@@ -434,6 +434,22 @@
    "fetched": 0,
    "missing": 0,
    "not_tried_yet": 2,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "ar": {
+   "works": 115,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 115,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "fa": {
+   "works": 193,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 193,
    "errors_logged": 0,
    "missing_reasons": {}
   }
