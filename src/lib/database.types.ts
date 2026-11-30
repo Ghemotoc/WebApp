@@ -16582,6 +16582,7 @@ export type Database = {
       may_see_case: { Args: { case_is_safeguarding: boolean }; Returns: boolean };
       may_see_march_numbers: { Args: Record<PropertyKey, never>; Returns: boolean };
       may_spotlight_writer: { Args: { person_id: string }; Returns: boolean };
+      member_country_codes: { Args: Record<PropertyKey, never>; Returns: string[] };
       member_country_problem: {
         Args: { candidate: string; target_user_id: string };
         Returns: string;

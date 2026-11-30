@@ -31569,17 +31569,16 @@ CREATE OR REPLACE FUNCTION "public"."is_popular_in_country"("country" "text") RE
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $_$
-  select coalesce((select settings.value ? country from public.settings
-                   where settings.key = 'popular_in_countries'
-                     and jsonb_typeof(settings.value) = 'array'), false)
-    and country ~ '^[A-Z]{2}$';
+  select country ~ '^[A-Z]{2}$'
+    and exists (select 1 from public.member_country_codes() as member_countries (code)
+                where member_countries.code = country);
 $_$;
 
 
 ALTER FUNCTION "public"."is_popular_in_country"("country" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."is_popular_in_country"("country" "text") IS 'Internal: whether a country is on the "Popular in" list (MARKETS-2d).';
+COMMENT ON FUNCTION "public"."is_popular_in_country"("country" "text") IS 'Internal: whether a country is one of the "Popular in" countries, those with a member (MARKETS-2d; Robert, 30 Nov 2026).';
 
 
 
@@ -34668,6 +34667,30 @@ ALTER FUNCTION "public"."may_spotlight_writer"("person_id" "uuid") OWNER TO "pos
 
 
 COMMENT ON FUNCTION "public"."may_spotlight_writer"("person_id" "uuid") IS 'Internal: the one rule for suggesting a writer to strangers: active, switch on, 16+ or 13-15 with the parent''s separate yes (S1-E5-11, S1-E2-03b; Robert, 6 Nov 2026).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."member_country_codes"() RETURNS SETOF "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+  -- A member counts once their email is confirmed and their account isn't deleted; the classics
+  -- account isn't a person, so it never makes a country appear.
+  select distinct profiles.country_code
+  from public.profiles
+  join auth.users on users.id = profiles.id
+  where profiles.country_code ~ '^[A-Z]{2}$'
+    and profiles.deleted_at is null
+    and users.email_confirmed_at is not null
+    and not public.is_classics_account(profiles.id)
+  order by profiles.country_code;
+$_$;
+
+
+ALTER FUNCTION "public"."member_country_codes"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."member_country_codes"() IS 'Internal: every country at least one confirmed member lives in, for "Popular in" (Robert, 30 Nov 2026; MARKETS-2d).';
 
 
 
@@ -40541,36 +40564,15 @@ COMMENT ON FUNCTION "public"."play_cast_problem"("cast_list" "jsonb") IS 'Intern
 CREATE OR REPLACE FUNCTION "public"."popular_in_countries_with_members"() RETURNS SETOF "text"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
-    AS $_$
-  -- Step 1: the countries on the setting, with their place in it so the order is kept.
-  with listed as (
-    select listed_country.code, listed_country.place
-    from public.settings,
-         jsonb_array_elements_text(settings.value) with ordinality as listed_country (code, place)
-    where settings.key = 'popular_in_countries'
-      and jsonb_typeof(settings.value) = 'array'
-  )
-  -- Step 2: keep a country only when a real, confirmed, not deleted member lives there.
-  select listed.code
-  from listed
-  where listed.code ~ '^[A-Z]{2}$'
-    and exists (
-      select 1
-      from public.profiles
-      join auth.users on users.id = profiles.id
-      where profiles.country_code = listed.code
-        and profiles.deleted_at is null
-        and users.email_confirmed_at is not null
-        and not public.is_classics_account(profiles.id)
-    )
-  order by listed.place;
-$_$;
+    AS $$
+  select member_countries.code from public.member_country_codes() as member_countries (code);
+$$;
 
 
 ALTER FUNCTION "public"."popular_in_countries_with_members"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."popular_in_countries_with_members"() IS 'The "Popular in" countries where at least one confirmed member lives: codes only, never counts (Robert, 30 Nov 2026; MARKETS-2d).';
+COMMENT ON FUNCTION "public"."popular_in_countries_with_members"() IS 'The "Popular in" countries: every country where at least one confirmed member lives, codes only, never counts (Robert, 30 Nov 2026; MARKETS-2d).';
 
 
 
@@ -57059,9 +57061,9 @@ CREATE OR REPLACE FUNCTION "public"."story_country_signals"() RETURNS TABLE("sto
     select now() - make_interval(days => public.ranking_setting('ranking_window_days', 60)::integer) as since,
       public.ranking_setting('ranking_half_life_days', 7) as half_life
   ),
+  -- The "Popular in" countries: every country a confirmed member lives in (Robert, 30 Nov 2026).
   countries as (
-    select jsonb_array_elements_text(settings.value) as code from public.settings
-    where settings.key = 'popular_in_countries' and jsonb_typeof(settings.value) = 'array'
+    select member_countries.code from public.member_country_codes() as member_countries (code)
   ),
   readable as materialized (
     select * from public.readable_chapters_for_ranking()
@@ -80259,6 +80261,10 @@ GRANT ALL ON FUNCTION "public"."may_see_march_numbers"() TO "authenticated";
 
 
 REVOKE ALL ON FUNCTION "public"."may_spotlight_writer"("person_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."member_country_codes"() FROM PUBLIC;
 
 
 
