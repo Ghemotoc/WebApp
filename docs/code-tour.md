@@ -1576,11 +1576,12 @@ ChapterReaderPage → useChapter → api/chapter.ts → get_chapter(story_slug, 
   │  ChapterBar (Back to the story, the title, "Chapter n of N · 3 min left", Contents, Aa, Next chapter)
   │  ReadingPaper (the sheet of paper; full width on phones) → ChapterReaderHeader (H1 in Literata)
   │     → ChapterText (the Markdown as HTML, 20 px, 17 px on phones) → ChapterEnd
-  │  ChapterNavigation (Previous, the dots, Next) → the 728 × 90 advert → ChapterComments
+  │  ChapterNavigation (Previous, the dots, Next) → ChapterEndAbout (WIDE-4: About this story,
+  │     the story and the writer with Follow, fetched when near) → the 728 × 90 advert → ChapterComments
   │     (these and About this story wait one frame, useAfterFirstPaint, so the text paints first;
   │      the copy notice and the "Share quote" watcher listen from the first paint)
   │  ReaderSideColumn from 1280 px: settings, AboutThisStory, the comment box, the advert
-  │  (below 1280 px About and the advert follow the comments; the panels open in ReaderSheet)
+  │  (below 1280 px the box advert follows the comments; the panels open in ReaderSheet)
   │  (WIDE-1: SidePanelControl in the bar hides the column; reading_settings.side_panel keeps it;
   │   hidden, the paper centres and Reading settings opens under the bar, .tmc-reader-popover)
   │  (WIDE-2: then RailAd at each edge once AdSense is live, reader_rail_ad(); both from 1200 px,

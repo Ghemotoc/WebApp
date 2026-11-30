@@ -7,12 +7,13 @@
  * 1280 px, the side column "Reading tools" on the right (ReaderSideColumn through LazyReaderSideColumn, 360 px, 48 px apart).
  * The reader may hide the side column (WIDE-1, board B18-ReaderWide: the Side panel button and
  * the row in Reading settings): the paper then sits in the middle, the panels open under the bar
- * (tmc-reader-popover) and About this story and the box advert follow the comments.
+ * (tmc-reader-popover) and the box advert follows the comments.
  * The left side holds the paper (ReadingPaper), the chapter navigation (ChapterNavigation:
  * Previous, the dots and Next), after the latest chapter What next and the More by rows (StoryEnd,
- * BOOKS B06), the 728 × 90 advert (position 1, never inside the text,
- * S1-E4-01b), then the chapter's comments (S1-E6-01). Below 1280 px About this story and the
- * 300 × 250 advert (position 2) follow the comments, and the panels open in the bottom sheet.
+ * BOOKS B06), About this story at the end of every chapter (ChapterEndAbout, WIDE-4), the 728 × 90
+ * advert (position 1, never inside the text, S1-E4-01b), then the chapter's comments (S1-E6-01).
+ * Below 1280 px the 300 × 250 advert (position 2) follows the comments, and the panels open in
+ * the bottom sheet; the side column keeps its own short About this story (AboutThisStory).
  * Each advert is drawn once, in the one place it belongs at this width.
  * Contents (the chapter list, user story 2.2), Reading settings and a paragraph's comments are
  * closed by default and only one is open at a time (useReaderTools); Contents and Reading
@@ -60,10 +61,10 @@ import { chapterCharactersPanelId } from './ChapterCharactersControl';
 import { chapterContentsPanelId } from './ChapterContentsControl';
 import { readingSettingsPanelId } from './ReadingSettingsControl';
 import { ChapterComments } from './ChapterComments';
+import { ChapterEndAboutWhenNear } from './ChapterEndAboutWhenNear';
 import { ChapterNavigation } from './ChapterNavigation';
 import { CommentSelectionWatcher } from './CommentSelectionWatcher';
 import { CopyNotice } from './CopyNotice';
-import { AboutThisStory } from './AboutThisStory';
 import { LazyReaderSideColumn } from './LazyReaderSideColumn';
 import { AboveText, ChapterTextBlock, ReadingPaper } from './ReadingPaper';
 
@@ -71,6 +72,12 @@ import { AboveText, ChapterTextBlock, ReadingPaper } from './ReadingPaper';
 const ReaderToolPlace = lazy(async () => {
   const module = await import('./ReaderToolPlace');
   return { default: module.ReaderToolPlace };
+});
+
+/** About this story in the side column, fetched with the column (the 1,300 KB budget, WIDE-4). */
+const AboutThisStory = lazy(async () => {
+  const module = await import('./AboutThisStory');
+  return { default: module.AboutThisStory };
 });
 
 /** "You stay on chapter n.", fetched only after a change of language (BOOKS B07). */
@@ -198,21 +205,16 @@ function SideAdvert({ chapter }: { chapter: ReaderChapter }) {
 }
 
 /**
- * About this story and the advert, under the comments below 1280 px. From 1280 px the side
- * column places them itself, with the comment box between them (CALM-9, board B03).
+ * The box advert under the comments when there is no side column (below 1280 px, or hidden).
+ * About this story is at the end of the chapter instead (ChapterEndAbout, WIDE-4).
  *
- * @returns the facts and the advert
+ * @returns the advert in its own centred column
  */
-function StoryFacts({ chapter, story }: { chapter: ReaderChapter; story: StoryPageData | null }) {
+function AdvertBelowComments({ chapter }: { chapter: ReaderChapter }) {
   return (
-    <>
-      <AboutThisStory
-        story={story}
-        chapterTotal={chapter.total}
-        nextChapter={chapter.nextChapter}
-      />
+    <div className="mx-auto mt-8 flex w-full max-w-[760px] flex-col gap-6">
       <SideAdvert chapter={chapter} />
-    </>
+    </div>
   );
 }
 
@@ -247,18 +249,20 @@ function UnderThePaper(props: {
       {!chapter.story.isClassic && <CopyNotice penName={chapter.story.writer.displayName} />}
       <QuoteShareWatcher chapter={sharedChapter} />
       <CommentSelectionWatcher />
-      {hasPainted && <TheRestUnderThePaper chapter={chapter} />}
+      {hasPainted && <TheRestUnderThePaper chapter={chapter} story={story} />}
     </>
   );
 }
 
 /**
- * After the latest chapter, What next and the rows (board B06-ReaderLast), then the 728 × 90
- * advert and the comments, drawn once the text has painted.
+ * After the latest chapter, What next and the rows (board B06-ReaderLast), then About this story
+ * (WIDE-4, board B18: after the navigation, before the advert and the comments, fetched when
+ * near), the 728 × 90 advert and the comments, drawn once the text has painted.
  *
- * @returns what follows the latest chapter, the advert and the comments
+ * @returns what follows the latest chapter, About this story, the advert and the comments
  */
-function TheRestUnderThePaper({ chapter }: { chapter: ReaderChapter }) {
+function TheRestUnderThePaper(props: { chapter: ReaderChapter; story: StoryPageData | null }) {
+  const { chapter, story } = props;
   return (
     <>
       {chapter.nextCode === null && (
@@ -268,6 +272,7 @@ function TheRestUnderThePaper({ chapter }: { chapter: ReaderChapter }) {
           </Suspense>
         </div>
       )}
+      <ChapterEndAboutWhenNear story={story} chapterTotal={chapter.total} />
       <PageAdSlot
         pageKey="chapter"
         position={1}
@@ -432,7 +437,7 @@ function useChapterScreen(chapter: ReaderChapter) {
   useEffect(() => {
     if (hasPainted) releaseForReader();
   }, [hasPainted]);
-  // Without the side column (below 1280 px, or hidden), About this story and its advert follow
+  // Without the side column (below 1280 px, or hidden), its box advert follows
   // the comments, once the text has painted.
   const hasFactsBelow = hasText && hasPainted && !hasSideColumn;
   return {
@@ -506,11 +511,13 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
       onThreadSlot={screen.setThreadSlot}
       settings={settingsPanel}
       about={
-        <AboutThisStory
-          story={story}
-          chapterTotal={chapter.total}
-          nextChapter={chapter.nextChapter}
-        />
+        <Suspense fallback={null}>
+          <AboutThisStory
+            story={story}
+            chapterTotal={chapter.total}
+            nextChapter={chapter.nextChapter}
+          />
+        </Suspense>
       }
     >
       <SideAdvert chapter={chapter} />
@@ -538,11 +545,7 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
           <AfterLanguageSwitch chapter={chapter} look={look} />
           <PaperWithText chapter={chapter} spot={props.spot} look={look} track={screen.track} />
           {hasText && <UnderThePaper chapter={chapter} story={story} hasPainted={hasPainted} />}
-          {screen.hasFactsBelow && (
-            <div className="mx-auto mt-8 flex w-full max-w-[760px] flex-col gap-6">
-              <StoryFacts chapter={chapter} story={story} />
-            </div>
-          )}
+          {screen.hasFactsBelow && <AdvertBelowComments chapter={chapter} />}
         </ReaderRow>
       </ParagraphCommentsContext.Provider>
       {!isWide && settingsPanel}

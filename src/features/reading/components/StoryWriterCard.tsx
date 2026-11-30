@@ -11,7 +11,6 @@
  * reads and the categories, useFollow → follow_state() for the follower total, useProfileRank →
  * profile_rank() for the rank. Each part waits quietly for its answer and is left out on an error.
  */
-import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
@@ -20,45 +19,14 @@ import { useForumsTranslation } from '@/features/forums/registerForumsTranslatio
 import { useProfileRank } from '@/features/forums/hooks/useWriterRank';
 import { FollowButton } from '@/features/people/components/FollowButton';
 import { ProfileAvatar } from '@/features/people/components/ProfileAvatar';
-import type { ProfileStory } from '@/features/people/api/writerProfile';
 import { useFollow } from '@/features/people/hooks/useFollow';
 import { useWriterProfile } from '@/features/people/hooks/useWriterProfile';
 
 import type { StoryPageData } from '../api/storyPage';
+import { writesLine } from '../lib/writerCategories';
 
 /** The writer as the story page knows them. */
 type StoryWriter = StoryPageData['writer'];
-
-/**
- * The two categories the writer uses most, most used first.
- *
- * @param stories - the writer's public stories
- * @returns zero, one or two category slugs
- */
-function topCategories(stories: ProfileStory[]): string[] {
-  // Step 1: count the stories in each category.
-  const counts = new Map<string, number>();
-  for (const story of stories) {
-    counts.set(story.categorySlug, (counts.get(story.categorySlug) ?? 0) + 1);
-  }
-  // Step 2: the two biggest; a tie keeps the order the profile lists them in.
-  const ordered = [...counts.entries()].sort((first, second) => second[1] - first[1]);
-  return ordered.slice(0, 2).map(([slug]) => slug);
-}
-
-/**
- * "Writes mystery and fantasy" (board B01), from the writer's categories.
- *
- * @returns the line, or null while the writer has no public story
- */
-function writesLine(stories: ProfileStory[], t: TFunction<'reading'>, language: string) {
-  const names = topCategories(stories).map((slug) =>
-    t(`categories.${slug}`, { ns: 'writing', defaultValue: slug }).toLocaleLowerCase(language),
-  );
-  if (names.length === 0) return null;
-  if (names.length === 1) return t('storyPage.writesOne', { first: names[0] });
-  return t('storyPage.writesTwo', { first: names[0], second: names[1] });
-}
 
 /**
  * "1,284 followers · 19.5k reads": the public totals, each once its answer is in.
