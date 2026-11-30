@@ -12,13 +12,14 @@
 -- - once premium closes, a free writer can't make a series or add a book (hint premium), but can
 --   still rename theirs and read it;
 -- - a series is reportable by a reader who can see it.
--- Personas: adult_writer (…01, seed stories …9000-…01 and …02), teen_17 (…02), kid_14_ok (…03).
+-- Personas: adult_writer (…01, seed stories …9000-…01 and …02), teen_17 (…02), kid_14_ok (…03),
+-- moderator (…10).
 -- Rolled back at the end.
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(28);
+select plan(31);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -82,6 +83,10 @@ select is(public.create_series('The Salt Mine books',
   'the-salt-mine-books', 'a writer makes a series of two of their stories');
 select is((public.series_atlas('the-salt-mine-books') -> 'books' -> 1 ->> 'slug'), 'the-girl-who-fixed-radios-seed02',
   'the series Atlas lists the books in order');
+select is((select count(*)::integer from public.story_series), 1,
+  'allowed: story_series_select_own: the writer reads their own series row');
+select is((select count(*)::integer from public.story_series_stories), 2,
+  'allowed: story_series_stories_select_own: and which of their books are in it');
 select is(pg_temp.refusal($$ select public.create_series('Other', array['00000000-0000-4000-9000-000000000001'::uuid]) $$),
   '23514:in_another_series', 'a story is in one series at most');
 select is(jsonb_array_length(public.series_suggestions()), 0,
@@ -89,14 +94,21 @@ select is(jsonb_array_length(public.series_suggestions()), 0,
 
 -- 3. Another account: no direct reads, no changes to someone's series (denied).
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000002');
-select is((select count(*)::integer from public.story_series), 0, 'nobody reads another writer''s series rows');
-select is((select count(*)::integer from public.story_series_stories), 0, 'nor which books are in it');
+select is((select count(*)::integer from public.story_series), 0,
+  'denied: story_series_select_own: denied: story_series_select_moderators: nobody else reads a writer''s series rows');
+select is((select count(*)::integer from public.story_series_stories), 0,
+  'denied: story_series_stories_select_own: nor which books are in it');
 select is(pg_temp.refusal($$ select public.add_series_story('the-salt-mine-books', '00000000-0000-4000-9442-000000000003') $$),
   '23514:not_found', 'another account can''t add to someone''s series');
 select is(pg_temp.refusal($$ select public.rename_series('the-salt-mine-books', 'Mine now') $$),
   '23514:not_found', 'nor rename it');
 select is(pg_temp.refusal($$ select public.delete_series('the-salt-mine-books') $$),
   '23514:not_found', 'nor delete it');
+
+-- Our moderators read series rows, so a reported series can be judged (rule 6).
+select pg_temp.sign_in('00000000-0000-4000-8000-000000000010');
+select is((select count(*)::integer from public.story_series), 1,
+  'allowed: story_series_select_moderators: our moderators read every series');
 
 -- 4. Readers: the adult sees both books in order, the reader of 15 never sees the 16+ book.
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000002');
