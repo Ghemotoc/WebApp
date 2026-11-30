@@ -71,7 +71,10 @@ async function openReadingSettings(browser: Browser, width = 1440) {
  * @param name - the choice's words
  */
 async function pick(page: Page, name: string) {
-  await page.locator('label[data-segment]').filter({ hasText: new RegExp(`^${name}$`) }).click();
+  await page
+    .locator('label[data-segment]')
+    .filter({ hasText: new RegExp(`^${name}$`) })
+    .click();
   await expect(page.getByRole('radio', { name })).toBeChecked();
 }
 
@@ -97,9 +100,7 @@ test.describe('Settings › Reading (READSET-1)', () => {
     await page.context().close();
   });
 
-  test('Paper and Typeface change the preview and are kept on the account', async ({
-    browser,
-  }) => {
+  test('Paper and Typeface change the preview and are kept on the account', async ({ browser }) => {
     const page = await openReadingSettings(browser);
     const preview = page.getByTestId('reading-preview');
     await pick(page, 'Grey');
