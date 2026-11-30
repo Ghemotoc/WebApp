@@ -36,6 +36,7 @@
     "languageMatches_few": "{{count}} limbi",
     "languageMatches_other": "{{count}} de limbi",
     "languageNoMatch": "Nicio limbă nu se potrivește cu „{{text}}”.",
+    "languageRemove": "Scoate {{language}}",
     "categoryAndTags": "Categorie, etichete și loc",
     "category": "Categorie",
     "tags": "Etichete",

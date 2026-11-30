@@ -16,10 +16,10 @@ import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
-import { Select } from '@/components/ui/Select';
 import { Textarea } from '@/components/ui/Textarea';
 import { TextInput } from '@/components/ui/TextInput';
-import { languageOwnName } from '@/lib/language-names';
+import { LanguagePicker } from '@/features/writing/components/LanguagePicker';
+import type { LanguageChoice } from '@/lib/language-names';
 
 import type { ClassicDetails } from '../../api/classics';
 
@@ -37,7 +37,7 @@ export interface ClassicEditionFormProps {
   formId: string;
   initial: EditionValues;
   /** The languages to offer when adding; null for an existing edition (its language is fixed). */
-  languageChoices: string[] | null;
+  languageChoices: readonly LanguageChoice[] | null;
   isSaving: boolean;
   onSave: (values: EditionValues) => Promise<unknown>;
   onCancel: () => void;
@@ -144,18 +144,13 @@ export function ClassicEditionForm({
   return (
     <form noValidate className="flex flex-col gap-3" onSubmit={handleSubmit}>
       {languageChoices !== null && (
-        <Select
+        // RTL-2: typed from 7,863 languages, like the writer's own language field.
+        <LanguagePicker
           id={`edition-language-${formId}`}
           label={t('classics.editions.form.language')}
-          isLabelVisible
-          placement="form"
+          choices={languageChoices}
           value={values.languageCode}
-          onChange={(value) => update('languageCode', value)}
-          options={languageChoices.map((code) => ({
-            value: code,
-            label: languageOwnName(code),
-            lang: code,
-          }))}
+          onChange={(code) => update('languageCode', code)}
         />
       )}
       <EditionTextFields formId={formId} values={values} onChange={update} />

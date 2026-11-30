@@ -77,7 +77,7 @@ test.describe('create a story (S1-E3-01)', () => {
     // The basics.
     await page.getByRole('textbox', { name: 'Title' }).fill(longTitle);
     await page.getByLabel('Blurb').fill('O vară în atelierul bunicului din Ploiești.');
-    await page.getByLabel('Language of the story').selectOption('ro');
+    await page.getByLabel('Language of the story').fill('Romanian (ro)');
     await expect(page.locator('li[aria-current="step"] h2')).toHaveText('The basics');
 
     // Step 2: category, tags and setting. The basics fold to their summary with a Change button.

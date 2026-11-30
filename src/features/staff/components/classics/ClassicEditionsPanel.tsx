@@ -18,6 +18,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { useStoryFormOptions } from '@/features/writing/hooks/useStoryFormOptions';
+import type { LanguageChoice } from '@/lib/language-names';
 
 import type { ClassicWork } from '../../api/classics';
 import type { ClassicChange } from '../../hooks/useClassics';
@@ -54,7 +55,7 @@ function AddEdition({
   onSaved,
   onCancel,
 }: Omit<ClassicEditionsPanelProps, 'editions'> & {
-  languageChoices: string[];
+  languageChoices: readonly LanguageChoice[];
   onSaved: (storyId: string) => void;
   onCancel: () => void;
 }) {
@@ -63,7 +64,8 @@ function AddEdition({
     return <p className="m-0 text-body">{t('classics.editions.noLanguagesLeft')}</p>;
   }
   const initial: EditionValues = {
-    languageCode: languageChoices[0] ?? '',
+    // RTL-2: the language is typed from 7,863, so none is chosen to start with.
+    languageCode: '',
     title: '',
     blurb: '',
     translatorName: '',
@@ -112,7 +114,7 @@ export function ClassicEditionsPanel({
   const [openPart, setOpenPart] = useState<OpenPart>('none');
   // A classic has one edition per language, so the taken ones are not offered again.
   const taken = [work, ...editions].map((edition) => edition.languageCode);
-  const languageChoices = languages.map(({ code }) => code).filter((code) => !taken.includes(code));
+  const languageChoices = languages.filter(({ code }) => !taken.includes(code));
   const openEdition = editions.find((edition) => edition.storyId === openPart);
   const headingId = `classic-editions-${work.storyId}`;
   return (
