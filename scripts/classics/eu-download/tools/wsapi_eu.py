@@ -52,10 +52,12 @@ def remap(html, page_title, placeholder):
         html = html.replace(f"/wiki/{form}/", "/wiki/" + urllib.parse.quote(page_title.replace(" ", "_")) + "/")
     return html
 
-def parse_batch(host, titles):
-    """Render several pages in one call; returns {title: html} for the pages that exist."""
+def parse_batch(host, titles, placeholder=None):
+    """Render several pages in one call; returns {title: html} for the pages that exist.
+    placeholder: the title the batch is rendered as; by default one beside the pages."""
     # The placeholder sits beside the pages, so "../Sibling" links resolve as they do on each page.
-    placeholder = titles[0].rsplit("/", 1)[0] + "/" + PLACEHOLDER if "/" in titles[0] else PLACEHOLDER
+    if placeholder is None:
+        placeholder = titles[0].rsplit("/", 1)[0] + "/" + PLACEHOLDER if "/" in titles[0] else PLACEHOLDER
     text = "\n".join(f'<div class="ghbatch">{index}</div>\n{{{{:{title}}}}}\n' for index, title in enumerate(titles))
     data = api(host, {"action": "parse", "title": placeholder, "text": text, "contentmodel": "wikitext",
                       "prop": "text", "disablelimitreport": "1"})
@@ -70,13 +72,19 @@ def parse_batch(host, titles):
         out[title] = '<div class="mw-parser-output">' + remap(segment, title, placeholder) + "</div>"
     return out
 
+# Besides "Title/Part", some Wikisources name a work's parts "Title - Part" (fi: "Kalevala - Ensimmäinen
+# runo", 30 Nov 2026). These separators after the work's own title mark one of its parts.
+PART_SEPARATORS = ("/", " - ", " – ", " — ")
+
 def children(host, title, html):
     """This page's own subpages in link order; old-spelling copies skipped when a modern twin exists."""
     soup = BeautifulSoup(html, "lxml")
     subs = []
     for link in soup.select("a[href]"):
         target = link_target(host, link["href"])
-        if target and target.startswith(title + "/") and target not in subs: subs.append(target)
+        if target and target != title and target.startswith(tuple(title + mark for mark in PART_SEPARATORS)) \
+                and target not in subs:
+            subs.append(target)
     modern = {s[:-3] for s in subs if s.endswith("/ВТ")}
     return [s for s in subs if not (s.endswith("/ДО") and s[:-3] in modern)]
 
@@ -122,14 +130,77 @@ def fetch(work_id, host, title, out_dir, author):
     json.dump(record, open(path, "w"), ensure_ascii=False)
     print(f"{work_id}: {main[0]} rev {main[1]} + {len(record['subpages'])} subpages", flush=True)
 
+# A row naming an author's page instead of a work: nothing to download (30 Nov 2026).
+AUTHOR_PAGE = re.compile(r"^(Szerző|Autor|Author|Auteur|Autore|Автор|Аўтар|Հեղինակ|Tekijä|Spisovatel|Avtor|Pisac|Писац|Συγγραφέας):")
+# A ProofreadPage scan index (uk "Індекс:", be "Індэкс:") and the namespace of its pages.
+SCAN_INDEX = re.compile(r"^(Індекс|Індэкс):")
+
+def book_from_scans(host, index_title):
+    """The main-namespace page that shows this scanned book, if one exists.
+
+    Looks at which ordinary pages transclude the index's first pages and returns the shortest such
+    title (the book's top page rather than one chapter), or None."""
+    data = api(host, {"action": "query", "list": "proofreadpagesinindex", "prppiititle": index_title,
+                      "prppiiprop": "title", "prppiilimit": "40"})
+    pages = [p["title"] for p in data.get("query", {}).get("proofreadpagesinindex", [])]
+    if not pages: return None, []
+    found = api(host, {"action": "query", "prop": "transcludedin", "titles": "|".join(pages[:40]),
+                       "tinamespace": "0", "tilimit": "max"})
+    users = {t["title"] for page in found.get("query", {}).get("pages", []) for t in page.get("transcludedin", [])}
+    if not users: return None, pages
+    # The book's top page: the shortest title among the pages that show its scans.
+    return min(users, key=lambda name: (name.count("/"), len(name))), pages
+
+def fetch_index(work_id, host, index_title, out_dir, author):
+    """A scanned book: prefer the ordinary page that already shows it; otherwise read the index's
+    pages in order, ten per call. Transcluding a scan page leaves out its header and footer
+    (they sit in <noinclude>), so only the page body is kept."""
+    path = os.path.join(out_dir, work_id + ".json")
+    if os.path.exists(path): return
+    top, _ = book_from_scans(host, index_title)
+    if top:
+        print(f"{work_id}: {index_title} is shown on {top}", flush=True)
+        return fetch(work_id, host, top, out_dir, author)
+    # Every page of the index, in order (the API pages through long books); pageid 0 means the
+    # scan page was never transcribed.
+    listed, params = [], {"action": "query", "list": "proofreadpagesinindex", "prppiititle": index_title,
+                          "prppiiprop": "ids|title", "prppiilimit": "max"}
+    while True:
+        data = api(host, params)
+        listed += data.get("query", {}).get("proofreadpagesinindex", [])
+        if "continue" not in data: break
+        params = dict(params, **data["continue"])
+    all_pages = [p["title"] for p in listed if p.get("pageid")]
+    # Most Ukrainian indexes are scans with only a few pages typed in (30 Nov 2026): a book with
+    # less than 90% of its pages transcribed would come out with holes, so it is recorded as missing.
+    if not listed or len(all_pages) < 0.9 * len(listed):
+        reason = f"scans mostly not transcribed ({len(all_pages)} of {len(listed)} pages)"
+        json.dump({"title": index_title, "missing": True, "reason": reason}, open(path, "w"))
+        print(f"{work_id}: MISSING {index_title} ({reason})", flush=True); return
+    revid = api(host, {"action": "query", "prop": "revisions", "titles": index_title, "rvprop": "ids"})
+    revid = (revid.get("query", {}).get("pages") or [{}])[0].get("revisions", [{}])[0].get("revid", 0)
+    record = {"host": host, "title": index_title, "revid": revid, "html": "", "subpages": [], "from_scans": True}
+    for start in range(0, len(all_pages), BATCH):
+        batch = all_pages[start:start + BATCH]
+        got = parse_batch(host, batch, placeholder=PLACEHOLDER)
+        for title in batch:
+            if title in got:
+                record["subpages"].append({"title": title, "revid": revid, "html": got[title], "depth": 1})
+    json.dump(record, open(path, "w"), ensure_ascii=False)
+    print(f"{work_id}: {index_title} rev {revid} + {len(record['subpages'])} scan pages", flush=True)
+
 if __name__ == "__main__":
     rows_file, language = sys.argv[1], sys.argv[2]
     out_dir = os.path.join(os.path.dirname(os.path.abspath(rows_file)), "..", "raw", "eu", language)
     os.makedirs(out_dir, exist_ok=True)
     for work_id, host, title, author, _ in json.load(open(rows_file))[language]:
-        if re.match(r"^(Índice|Livre|Llibre|Index|Dizin|Author):", title):
+        if re.match(r"^(Índice|Livre|Llibre|Index|Dizin):", title):
             json.dump({"title": title, "missing": True, "scan_index": True}, open(os.path.join(out_dir, work_id + ".json"), "w")); continue
+        if AUTHOR_PAGE.match(title):
+            json.dump({"title": title, "missing": True, "reason": "an author's page, not a work"},
+                      open(os.path.join(out_dir, work_id + ".json"), "w")); continue
         try:
-            fetch(work_id, host, title, out_dir, author)
+            if SCAN_INDEX.match(title): fetch_index(work_id, host, title, out_dir, author)
+            else: fetch(work_id, host, title, out_dir, author)
         except Exception as error:
             print(f"{work_id}: ERROR {error}", flush=True)
