@@ -117,6 +117,11 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     await expect(page.locator('header').getByText('Chapter 1', { exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { level: 1, name: 'Caietele bunicii' })).toBeVisible();
     await expect(page.getByText('by Lia Scrie · 9 Oct 2026 · 3 min read')).toBeVisible();
+    // The pen name opens the writer's profile (WIDE-5).
+    await expect(page.locator('header').getByRole('link', { name: 'Lia Scrie' })).toHaveAttribute(
+      'href',
+      /^\/u\/[^/]+$/,
+    );
 
     // The text is real HTML, in the story's language.
     const text = page.locator('.tmc-chapter-text');
