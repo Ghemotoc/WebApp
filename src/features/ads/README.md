@@ -30,3 +30,8 @@ non-personalised ad network.
   the campaign's key is sent.
 - `lib/whyThisAd.ts`: the "Why this ad?" sentence from the page's category, tag and language.
 - `registerAdsTranslations.ts`: the `ads` locale namespace (`src/locales/*/ads.json`).
+- `components/RailAd.tsx` (fetched through `LazyRailAd.tsx`), `hooks/useRailAd.ts` and `api/railAds.ts`: the wide reader's two thin
+  160 × 600 advert rails (WIDE-2, board B18-ReaderWide). `reader_rail_ad()` answers the ad
+  network's ad only once AdSense is switched on and set up, and null in a class space, on a
+  story labelled Erotica or for a reader under 16 or of unknown age; a visitor never asks. The
+  rails are not rows of `ad_slots`, so staff can't book them and the page keeps its two slots.

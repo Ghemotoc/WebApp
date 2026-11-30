@@ -13945,7 +13945,8 @@ CREATE OR REPLACE FUNCTION "public"."ads_are_barred"("context" "jsonb") RETURNS 
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select exists (select 1 from public.spaces
+  select public.is_premium_reader()
+      or exists (select 1 from public.spaces
                  where spaces.slug = context ->> 'space_slug' and spaces.kind = 'class')
       or exists (select 1 from public.stories
                  where stories.slug = context ->> 'story_slug' and stories.class_only);
@@ -13955,7 +13956,7 @@ $$;
 ALTER FUNCTION "public"."ads_are_barred"("context" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."ads_are_barred"("context" "jsonb") IS 'Internal: no ads in a class space or on a class-only story (S1-E12-01, Q70).';
+COMMENT ON FUNCTION "public"."ads_are_barred"("context" "jsonb") IS 'Internal: no ads in a class space, on a class-only story (S1-E12-01, Q70) or for a premium reader (WIDE-3).';
 
 
 
@@ -30731,6 +30732,22 @@ COMMENT ON FUNCTION "public"."is_popular_in_country"("country" "text") IS 'Inter
 
 
 
+CREATE OR REPLACE FUNCTION "public"."is_premium_reader"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- No paid plans yet: nobody is premium. A signed-out visitor never is.
+  select auth.uid() is not null and false;
+$$;
+
+
+ALTER FUNCTION "public"."is_premium_reader"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_premium_reader"() IS 'Internal: true when the signed-in reader has premium; false for everyone until paid plans exist (WIDE-3).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."is_school_domain_trusted"("domain" "text") RETURNS boolean
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -41996,6 +42013,42 @@ ALTER FUNCTION "public"."reader_level_from"("chapters_read" integer, "stories_fi
 
 
 COMMENT ON FUNCTION "public"."reader_level_from"("chapters_read" integer, "stories_finished" integer) IS 'The reader level for a number of chapters read and stories finished (G7a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."reader_rail_ad"("context" "jsonb" DEFAULT '{}'::"jsonb") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  clean_context jsonb := coalesce(context, '{}'::jsonb);
+begin
+  -- Step 1: a signed-out visitor never sees an ad (G7e), so the rails stay empty for them.
+  if auth.uid() is null then
+    return null;
+  end if;
+  -- Step 2: the rails are the network's only, so nothing until AdSense is on and set up.
+  if not public.ad_network_is_ready() then
+    return null;
+  end if;
+  -- Step 3: the same bars as every other ad: class spaces and class-only stories (Q70), Erotica
+  -- and readers under 16 or of unknown age (network_ads_barred()).
+  if public.ads_are_barred(clean_context) or public.network_ads_barred(clean_context) then
+    return null;
+  end if;
+  -- Step 4: the account and the ad unit, and nothing about the reader.
+  return jsonb_build_object('key', 'network', 'label', 'ad', 'kind', 'network',
+    'page_slug', null, 'title_ro', null, 'title_en', null,
+    'publisher_id', public.setting_value('ad_network_publisher_id') #>> '{}',
+    'slot_id', public.setting_value('ad_network_slot_id') #>> '{}');
+end;
+$$;
+
+
+ALTER FUNCTION "public"."reader_rail_ad"("context" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") IS 'Public: the ad network''s ad for the wide reader''s two 160 x 600 rails, or null (WIDE-2).';
 
 
 
@@ -77011,6 +77064,10 @@ REVOKE ALL ON FUNCTION "public"."is_popular_in_country"("country" "text") FROM P
 
 
 
+REVOKE ALL ON FUNCTION "public"."is_premium_reader"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."is_school_domain_trusted"("domain" "text") FROM PUBLIC;
 
 
@@ -78657,6 +78714,11 @@ REVOKE ALL ON FUNCTION "public"."readable_chapters_for_ranking"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."reader_level_counts"("person_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") TO "authenticated";
 
 
 
