@@ -5036,6 +5036,7 @@ export type Database = {
           created_at: string;
           expires_at: string;
           id: string;
+          link_code: string | null;
           max_uses: number;
           note: string | null;
           purpose: string;
@@ -5051,6 +5052,7 @@ export type Database = {
           created_at?: string;
           expires_at?: string;
           id?: string;
+          link_code?: string | null;
           max_uses?: number;
           note?: string | null;
           purpose?: string;
@@ -5065,6 +5067,7 @@ export type Database = {
           created_at?: string;
           expires_at?: string;
           id?: string;
+          link_code?: string | null;
           max_uses?: number;
           note?: string | null;
           purpose?: string;
@@ -12442,6 +12445,7 @@ export type Database = {
           created_at: string;
           expires_at: string;
           id: string;
+          link_code: string;
           made_by_handle: string;
           max_uses: number;
           note: string;
@@ -14283,6 +14287,7 @@ export type Database = {
           created_at: string;
           expires_at: string;
           id: string;
+          link_code: string | null;
           max_uses: number;
           note: string | null;
           purpose: string;
@@ -15703,6 +15708,7 @@ export type Database = {
       is_personal_email_domain: { Args: { domain: string }; Returns: boolean };
       is_picture_reviewer: { Args: { person_id: string }; Returns: boolean };
       is_popular_in_country: { Args: { country: string }; Returns: boolean };
+      is_premium_reader: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_profile_website: { Args: { address: string }; Returns: boolean };
       is_school_domain_trusted: { Args: { domain: string }; Returns: boolean };
       is_social_provider: { Args: { provider: string }; Returns: boolean };
@@ -17423,6 +17429,7 @@ export type Database = {
         Args: { chapters_read: number; stories_finished: number };
         Returns: Database['public']['Enums']['reader_level'];
       };
+      reader_rail_ad: { Args: { context?: Json }; Returns: Json };
       reader_reached_chapter: { Args: { target_chapter_id: string }; Returns: boolean };
       reader_visible_story: {
         Args: { story_slug: string };

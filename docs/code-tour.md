@@ -958,7 +958,7 @@ The error page shows the first six characters of the stored row's ID as the code
   │                      /staff/audit-log?target=<user ID>
   ├─ /staff/users/invites  InvitesPage (S1-E11-17), the Users area's second tab (/staff/invites
   │                      redirects): MakeInviteForm → useInviteLinks → api/inviteLinks.ts
-  │                      admin_create_invite() (the code once, hashed in invites) / admin_list_invites()
+  │                      admin_create_invite() (1 to 150; hash + link_code in invites) / admin_list_invites()
   │                      / admin_revoke_invite(); the link is brand.siteUrl + /join/<code> (S1-E2-01)
   └─ /staff/audit-log  AuditLogPage: AuditLogFilters → useAuditLog → api/auditLog.ts
                          admin_search_audit_log() (one page) / admin_export_audit_log() (CSV rows,
@@ -978,7 +978,7 @@ The error page shows the first six characters of the stored row's ID as the code
 audit_log (append-only: no role, the owner included, can change or delete a row)
 ```
 
-Invite links (S1-E11-17): an admin makes a link at /staff/users/invites; sign-up at /join/<code> calls `use_platform_invite()` inside the sign-up transaction, once the new profile exists (one conditional UPDATE, so the last place goes once). The audit log gets `invite.created` and `invite.revoked` from the admin, `invite.redeemed` from the new account (its user ID only) and `invite.used_up` from the system (`audit_log.actor = 'system'`, no user ID), never on behalf of the admin (CTO, 24 Oct 2026).
+Invite links (S1-E11-17): an admin makes a link for 1 to 150 people at /staff/users/invites, and can copy an active link again from the list (`CopyInviteLink`; `admin_list_invites()` returns `invites.link_code` while active, empty for links made before 30 Nov 2026); sign-up at /join/<code> calls `use_platform_invite()` inside the sign-up transaction, once the new profile exists (one conditional UPDATE, so the last place goes once). The audit log gets `invite.created` and `invite.revoked` from the admin, `invite.redeemed` from the new account (its user ID only) and `invite.used_up` from the system (`audit_log.actor = 'system'`, no user ID), never on behalf of the admin (CTO, 24 Oct 2026).
 
 Every staff screen reads and writes only through policies and `admin_*` functions, each of which asks `staff_may()` → `is_staff_session()` (architecture 1.8.1). The menu is built from the same answer, but it is a convenience: the server refuses on its own.
 
@@ -1576,13 +1576,16 @@ ChapterReaderPage → useChapter → api/chapter.ts → get_chapter(story_slug, 
   │  ChapterBar (Back to the story, the title, "Chapter n of N · 3 min left", Contents, Aa, Next chapter)
   │  ReadingPaper (the sheet of paper; full width on phones) → ChapterReaderHeader (H1 in Literata)
   │     → ChapterText (the Markdown as HTML, 20 px, 17 px on phones) → ChapterEnd
-  │  ChapterNavigation (Previous, the dots, Next) → the 728 × 90 advert → ChapterComments
+  │  ChapterNavigation (Previous, the dots, Next) → ChapterEndAbout (WIDE-4: About this story,
+  │     the story and the writer with Follow, fetched when near) → the 728 × 90 advert → ChapterComments
   │     (these and About this story wait one frame, useAfterFirstPaint, so the text paints first;
   │      the copy notice and the "Share quote" watcher listen from the first paint)
   │  ReaderSideColumn from 1280 px: settings, AboutThisStory, the comment box, the advert
-  │  (below 1280 px About and the advert follow the comments; the panels open in ReaderSheet)
+  │  (below 1280 px the box advert follows the comments; the panels open in ReaderSheet)
   │  (WIDE-1: SidePanelControl in the bar hides the column; reading_settings.side_panel keeps it;
   │   hidden, the paper centres and Reading settings opens under the bar, .tmc-reader-popover)
+  │  (WIDE-2: then RailAd at each edge once AdSense is live, reader_rail_ad(); both from 1200 px,
+  │   the right one from 1000 px)
   ▼
 useRecordRead → record_chapter_read(): +1 on today's chapter_reads total, once per tab
 ```
@@ -2937,6 +2940,7 @@ The account gate is the one place minors are held back: while `adults_only` is o
 - The writer ticks the reasons in `RatingReasons` (under the rating chips in `StoryLabelsSection`); `labelRules` in `src/schemas/story.ts` asks for at least one for 16+ and 18+, and picking 18+ with none ticked starts on "Sexual content". Saved through `create_story()` and `update_my_story()`, checked by `check_story_labels()`.
 - Staff change them in `StaffRatingReasons` (Staff › Stories › a story › Settings) through `admin_change_story_settings()`, versioned and logged like any setting.
 - One click on a story page: `page_ads()` → `fill_ad_slot()` asks `network_ads_barred()`; a story with an 18+ genre (the Erotica genres), a reader under 16 or a member whose age isn't known skips the network step, so our own ads fill the slot. The rating reasons no longer bar it (Robert, 27 Nov 2026; AD-GATES, `425-ad-gates.test.sql`). Class spaces have no slot at all (`ads_are_barred()`). Sponsors are not affected.
+- Premium readers (WIDE-3, Robert, 27 Nov 2026): `ads_are_barred()` also asks `is_premium_reader()`, so a premium reader gets no ad of any kind, ours and sponsors' included. Paid plans don't exist yet, so it is false for everyone; the plans story changes only its body (`438-premium-readers-no-ads.test.sql`).
 - Migration `…_sponsors_f_rating_reasons.sql`. Tests: `supabase/tests/database/276-rating-reasons.test.sql`, `src/schemas/story.test.ts`, `src/features/staff/lib/staffStorySettingsDiff.test.ts`.
 
 ## Epic check: banners and sponsor slots (S1-E12-QA)

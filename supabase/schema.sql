@@ -5329,9 +5329,9 @@ begin
   if not public.staff_may('invites', 'act') then
     raise exception 'Only an owner or admin can make invite links.' using errcode = 'insufficient_privilege';
   end if;
-  -- Step 2: the limits (decided 23 Oct 2026, Q12).
-  if admits is null or admits not between 1 and 50 then
-    raise exception 'A link admits between 1 and 50 people.' using errcode = 'check_violation';
+  -- Step 2: the limits (1 to 150 people, Robert 30 Nov 2026; 1 to 90 days, Q12).
+  if admits is null or admits not between 1 and 150 then
+    raise exception 'A link admits between 1 and 150 people.' using errcode = 'check_violation';
   end if;
   if valid_days is null or valid_days not between 1 and 90 then
     raise exception 'A link lasts between 1 and 90 days.' using errcode = 'check_violation';
@@ -5340,15 +5340,15 @@ begin
     raise exception 'The note is at most 80 characters and never an email address.'
       using errcode = 'check_violation';
   end if;
-  -- Step 3: a fresh code, stored only as its hash.
+  -- Step 3: a fresh code: its hash for sign-up, the code itself so the list can show the link.
   new_code := public.generate_invite_code();
-  insert into public.invites (user_id, purpose, code_hash, max_uses, expires_at, note)
+  insert into public.invites (user_id, purpose, code_hash, link_code, max_uses, expires_at, note)
   values (
-    (select auth.uid()), 'platform', public.invite_code_hash(new_code), admits,
+    (select auth.uid()), 'platform', public.invite_code_hash(new_code), new_code, admits,
     now() + make_interval(days => valid_days), trimmed_note
   )
   returning * into new_invite;
-  -- Step 4: the audit row, in the same transaction.
+  -- Step 4: the audit row, in the same transaction (without the code).
   perform public.log_staff_action(
     'invite.created', 'invites', new_invite.id::text, null, null, null,
     jsonb_build_object('admits', admits, 'expires_at', new_invite.expires_at, 'note', trimmed_note)
@@ -5361,7 +5361,7 @@ $$;
 ALTER FUNCTION "public"."admin_create_invite"("admits" integer, "valid_days" integer, "private_note" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_create_invite"("admits" integer, "valid_days" integer, "private_note" "text") IS 'Makes a platform invite link (owner and admin); returns the code once; logged as invite.created (S1-E11-17).';
+COMMENT ON FUNCTION "public"."admin_create_invite"("admits" integer, "valid_days" integer, "private_note" "text") IS 'Makes a platform invite link for 1 to 150 people (owner and admin); logged as invite.created (S1-E11-17; 30 Nov 2026).';
 
 
 
@@ -7310,34 +7310,43 @@ COMMENT ON FUNCTION "public"."admin_list_forums"() IS 'Every live forum with its
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_list_invites"() RETURNS TABLE("id" "uuid", "note" "text", "max_uses" integer, "use_count" integer, "expires_at" timestamp with time zone, "revoked_at" timestamp with time zone, "status" "text", "made_by_handle" "text", "created_at" timestamp with time zone)
+CREATE OR REPLACE FUNCTION "public"."admin_list_invites"() RETURNS TABLE("id" "uuid", "note" "text", "max_uses" integer, "use_count" integer, "expires_at" timestamp with time zone, "revoked_at" timestamp with time zone, "status" "text", "made_by_handle" "text", "created_at" timestamp with time zone, "link_code" "text")
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
 begin
+  -- Step 1: only owner and admin, in a staff session.
   if not public.staff_may('invites', 'view') then
     raise exception 'Only an owner or admin can see invite links.' using errcode = 'insufficient_privilege';
   end if;
+  -- Step 2: each link with its status worked out; the code only while the link still works.
   return query
+    with listed as (
+      select
+        invites.*,
+        case
+          when invites.revoked_at is not null then 'revoked'
+          when invites.use_count >= invites.max_uses then 'used_up'
+          when invites.expires_at <= now() then 'expired'
+          else 'active'
+        end as link_status
+      from public.invites
+      where invites.purpose = 'platform'
+    )
     select
-      invites.id,
-      invites.note,
-      invites.max_uses,
-      invites.use_count,
-      invites.expires_at,
-      invites.revoked_at,
-      case
-        when invites.revoked_at is not null then 'revoked'
-        when invites.use_count >= invites.max_uses then 'used_up'
-        when invites.expires_at <= now() then 'expired'
-        else 'active'
-      end,
+      listed.id,
+      listed.note,
+      listed.max_uses,
+      listed.use_count,
+      listed.expires_at,
+      listed.revoked_at,
+      listed.link_status,
       maker.handle,
-      invites.created_at
-    from public.invites
-    join public.profiles as maker on maker.id = invites.user_id
-    where invites.purpose = 'platform'
-    order by invites.created_at desc;
+      listed.created_at,
+      case when listed.link_status = 'active' then listed.link_code end
+    from listed
+    join public.profiles as maker on maker.id = listed.user_id
+    order by listed.created_at desc;
 end;
 $$;
 
@@ -7345,7 +7354,7 @@ $$;
 ALTER FUNCTION "public"."admin_list_invites"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_list_invites"() IS 'Every platform invite link with its status and maker, never who used it (owner and admin; S1-E11-17).';
+COMMENT ON FUNCTION "public"."admin_list_invites"() IS 'Every platform invite link with its status, maker and, while active, its code; never who used it (owner and admin; S1-E11-17).';
 
 
 
@@ -13945,7 +13954,8 @@ CREATE OR REPLACE FUNCTION "public"."ads_are_barred"("context" "jsonb") RETURNS 
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select exists (select 1 from public.spaces
+  select public.is_premium_reader()
+      or exists (select 1 from public.spaces
                  where spaces.slug = context ->> 'space_slug' and spaces.kind = 'class')
       or exists (select 1 from public.stories
                  where stories.slug = context ->> 'story_slug' and stories.class_only);
@@ -13955,7 +13965,7 @@ $$;
 ALTER FUNCTION "public"."ads_are_barred"("context" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."ads_are_barred"("context" "jsonb") IS 'Internal: no ads in a class space or on a class-only story (S1-E12-01, Q70).';
+COMMENT ON FUNCTION "public"."ads_are_barred"("context" "jsonb") IS 'Internal: no ads in a class space, on a class-only story (S1-E12-01, Q70) or for a premium reader (WIDE-3).';
 
 
 
@@ -20039,6 +20049,7 @@ CREATE TABLE IF NOT EXISTS "public"."invites" (
     "note" "text",
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "link_code" "text",
     CONSTRAINT "invites_purpose_is_known" CHECK (("purpose" = ANY (ARRAY['platform'::"text", 'class_space'::"text"]))),
     CONSTRAINT "invites_space_only_for_class_spaces" CHECK ((("purpose" = 'class_space'::"text") = ("space_id" IS NOT NULL))),
     CONSTRAINT "invites_uses_are_counted" CHECK ((("max_uses" >= 1) AND (("use_count" >= 0) AND ("use_count" <= "max_uses"))))
@@ -20057,11 +20068,15 @@ COMMENT ON COLUMN "public"."invites"."user_id" IS 'Who made the invite (an admin
 
 
 
-COMMENT ON COLUMN "public"."invites"."code_hash" IS 'SHA-256 of the normalised code, in hex; the code itself is shown once and never stored.';
+COMMENT ON COLUMN "public"."invites"."code_hash" IS 'SHA-256 of the normalised code, in hex; sign-up checks this. Platform invites also keep the code in link_code (30 Nov 2026).';
 
 
 
 COMMENT ON COLUMN "public"."invites"."note" IS 'A private note for the admin ("for Ana, beta tester"): a first name or a role only (S1-E11-17).';
+
+
+
+COMMENT ON COLUMN "public"."invites"."link_code" IS 'The code of a platform invite, so owner and admin can copy its link again; null for class codes and for links made before 30 Nov 2026 (only their hash was kept).';
 
 
 
@@ -30728,6 +30743,22 @@ ALTER FUNCTION "public"."is_popular_in_country"("country" "text") OWNER TO "post
 
 
 COMMENT ON FUNCTION "public"."is_popular_in_country"("country" "text") IS 'Internal: whether a country is on the "Popular in" list (MARKETS-2d).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."is_premium_reader"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- No paid plans yet: nobody is premium. A signed-out visitor never is.
+  select auth.uid() is not null and false;
+$$;
+
+
+ALTER FUNCTION "public"."is_premium_reader"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_premium_reader"() IS 'Internal: true when the signed-in reader has premium; false for everyone until paid plans exist (WIDE-3).';
 
 
 
@@ -41996,6 +42027,42 @@ ALTER FUNCTION "public"."reader_level_from"("chapters_read" integer, "stories_fi
 
 
 COMMENT ON FUNCTION "public"."reader_level_from"("chapters_read" integer, "stories_finished" integer) IS 'The reader level for a number of chapters read and stories finished (G7a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."reader_rail_ad"("context" "jsonb" DEFAULT '{}'::"jsonb") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  clean_context jsonb := coalesce(context, '{}'::jsonb);
+begin
+  -- Step 1: a signed-out visitor never sees an ad (G7e), so the rails stay empty for them.
+  if auth.uid() is null then
+    return null;
+  end if;
+  -- Step 2: the rails are the network's only, so nothing until AdSense is on and set up.
+  if not public.ad_network_is_ready() then
+    return null;
+  end if;
+  -- Step 3: the same bars as every other ad: class spaces and class-only stories (Q70), Erotica
+  -- and readers under 16 or of unknown age (network_ads_barred()).
+  if public.ads_are_barred(clean_context) or public.network_ads_barred(clean_context) then
+    return null;
+  end if;
+  -- Step 4: the account and the ad unit, and nothing about the reader.
+  return jsonb_build_object('key', 'network', 'label', 'ad', 'kind', 'network',
+    'page_slug', null, 'title_ro', null, 'title_en', null,
+    'publisher_id', public.setting_value('ad_network_publisher_id') #>> '{}',
+    'slot_id', public.setting_value('ad_network_slot_id') #>> '{}');
+end;
+$$;
+
+
+ALTER FUNCTION "public"."reader_rail_ad"("context" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") IS 'Public: the ad network''s ad for the wide reader''s two 160 x 600 rails, or null (WIDE-2).';
 
 
 
@@ -71911,7 +71978,7 @@ CREATE POLICY "invites_select_admin" ON "public"."invites" FOR SELECT TO "authen
 
 
 
-COMMENT ON POLICY "invites_select_admin" ON "public"."invites" IS 'Allows owner and admin, in a staff session, to read invites (never the codes, stored hashed) (S1-E11-17).';
+COMMENT ON POLICY "invites_select_admin" ON "public"."invites" IS 'Allows owner and admin, in a staff session, to read invites, including the link code of platform invites (S1-E11-17; 30 Nov 2026).';
 
 
 
@@ -77011,6 +77078,10 @@ REVOKE ALL ON FUNCTION "public"."is_popular_in_country"("country" "text") FROM P
 
 
 
+REVOKE ALL ON FUNCTION "public"."is_premium_reader"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."is_school_domain_trusted"("domain" "text") FROM PUBLIC;
 
 
@@ -78657,6 +78728,11 @@ REVOKE ALL ON FUNCTION "public"."readable_chapters_for_ranking"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."reader_level_counts"("person_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") TO "authenticated";
 
 
 

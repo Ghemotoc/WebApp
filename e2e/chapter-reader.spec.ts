@@ -18,6 +18,7 @@
  *   Romanian and English) finds nothing serious; nothing scrolls sideways, down to 320 px.
  * Test data: chapters made in SQL on adult_writer's seed story "Stația meteo"; removed after.
  */
+import AxeBuilder from '@axe-core/playwright';
 import { type Browser, type Locator, type Page } from '@playwright/test';
 import { expect, test } from './support/test';
 
@@ -165,6 +166,46 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     const narrowComment = await boxOf(comment);
     const narrowNext = await boxOf(next);
     expect(narrowNext.y).toBeGreaterThan(narrowComment.y + 20);
+    await page.context().close();
+  });
+
+  test('About this story closes every chapter: the story, the writer and Follow (WIDE-4)', async ({
+    browser,
+  }) => {
+    const page = await openAsPersona(browser, 'teacher', `/s/${slug}/readera1`);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await chapterNav(page).scrollIntoViewIfNeeded();
+    const about = page.getByTestId('chapter-end-about');
+    await expect(about.getByRole('heading', { name: 'About this story' })).toBeVisible();
+    // The story's part: the title and "Story page" open the story, then the facts.
+    await expect(about.getByRole('link', { name: 'Stația meteo' })).toHaveAttribute(
+      'href',
+      `/s/${slug}`,
+    );
+    await expect(about.getByRole('link', { name: 'Story page' })).toHaveAttribute(
+      'href',
+      `/s/${slug}`,
+    );
+    await expect(about.getByText(/2 chapters · .* words so far · Ongoing/)).toBeVisible();
+    // The writer's part: the pen name opens the profile, and a reader can follow.
+    await expect(about.getByRole('link', { name: 'Lia Scrie' })).toHaveAttribute('href', /^\/u\//);
+    await expect(about.getByRole('button', { name: /Follow/ })).toBeVisible();
+    // It sits after the chapter navigation and before the comments.
+    const navBox = await boxOf(chapterNav(page));
+    const aboutBox = await boxOf(about);
+    const commentsBox = await boxOf(page.locator('#comments-heading'));
+    expect(aboutBox.y).toBeGreaterThan(navBox.y);
+    expect(commentsBox.y).toBeGreaterThan(aboutBox.y);
+    // Under 600 px the writer's part stacks below the story's.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await about.scrollIntoViewIfNeeded();
+    const storyLink = await boxOf(about.getByRole('link', { name: 'Story page' }));
+    const writerLink = await boxOf(about.getByRole('link', { name: 'Lia Scrie' }));
+    expect(writerLink.y).toBeGreaterThan(storyLink.y);
+    const serious = (
+      await new AxeBuilder({ page }).include('[data-testid="chapter-end-about"]').analyze()
+    ).violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? ''));
+    expect(serious).toEqual([]);
     await page.context().close();
   });
 
