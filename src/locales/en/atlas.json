@@ -1021,5 +1021,84 @@
   },
   "glance": {
     "editedRecently": "Edited recently"
+  },
+  "series": {
+    "make": "Make a series",
+    "status": {
+      "ongoing": "Ongoing",
+      "completed": "Completed"
+    },
+    "rating": {
+      "all_ages": "All ages",
+      "13_plus": "13+",
+      "16_plus": "16+",
+      "18_plus": "18+"
+    },
+    "bookNumber": "Book {{number}}",
+    "chapters_one": "{{count}} chapter",
+    "chapters_few": "{{count}} chapters",
+    "chapters_other": "{{count}} chapters",
+    "premiumSentence": "Series will be part of premium later.",
+    "premiumNote": "Series are part of premium.",
+    "changeFailed": "That didn't save. Check your connection and try again.",
+    "dialog": {
+      "lead": "Books in a series share one Atlas: a character or place is written once and stays the same in every book.",
+      "name": "Name of the series",
+      "nameHint": "Up to 120 characters. Readers see it on each book and on the series page.",
+      "nameRequired": "Give the series a name.",
+      "nameTooLong": "A series name has up to 120 characters.",
+      "suggestion": "{{count}} plans already call this series “{{name}}”. Their books are ticked below.",
+      "books": "Stories in the series, in order",
+      "booksNote": "Stories you wrote. A story can be in one series.",
+      "booksRequired": "Tick at least one story.",
+      "inOther": "In “{{name}}”",
+      "earlier": "Earlier: {{title}}",
+      "later": "Later: {{title}}",
+      "next": "Next: what the books bring",
+      "cancel": "Cancel",
+      "failed": "The series wasn't made. Check your connection and try again.",
+      "inAnotherSeries": "One of these stories is already in a series."
+    },
+    "atlas": {
+      "documentTitle": "{{name}} · Story Atlas",
+      "eyebrow": "Series",
+      "lead": "One Atlas for every book in the series. Change a series character in any book and every book shows the change.",
+      "addStory": "Add a story",
+      "seriesPage": "Series page",
+      "settings": "Series settings",
+      "books": "Books, in order",
+      "notFound": "There is no such series in your Atlas.",
+      "earlier": "Earlier: {{title}}",
+      "later": "Later: {{title}}"
+    },
+    "add": {
+      "lead": "Choose one of your stories that is in no series yet. It joins at the end.",
+      "none": "None of your stories is free to add: each is in a series already.",
+      "add": "Add",
+      "close": "Close"
+    },
+    "settingsPanel": {
+      "save": "Save name",
+      "saved": "Name saved.",
+      "showToReaders": "Show the series page to readers",
+      "remove": "Take out",
+      "removeLabel": "Take {{title}} out of the series",
+      "removeNote": "A story taken out keeps its own Atlas.",
+      "delete": "Delete the series",
+      "deleteConfirm": "Delete “{{name}}”? The books stay, each a story of its own.",
+      "deleteYes": "Delete",
+      "deleteNo": "Keep it"
+    },
+    "reader": {
+      "by": "A series by",
+      "books_one": "{{count}} book",
+      "books_few": "{{count}} books",
+      "books_other": "{{count}} books",
+      "startReading": "Start reading",
+      "notFound": "This series isn't here. It may be hidden, or its books may not be open to you.",
+      "line": "Book {{number}} of",
+      "read": "Read",
+      "booksHeading": "Books, in order"
+    }
   }
 }

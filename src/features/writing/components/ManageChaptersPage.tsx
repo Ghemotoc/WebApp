@@ -19,7 +19,6 @@
  * list's heading, because the row the writer was on has moved.
  */
 import { useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
@@ -43,6 +42,7 @@ import { MoveChapterDialog } from './MoveChapterDialog';
 import { NewChapterButton } from './NewChapterButton';
 import { RecentlyDeletedChapters } from './RecentlyDeletedChapters';
 import { WritingBreadcrumb } from './WritingBreadcrumb';
+import { useManageChaptersTranslation } from '../registerManageChaptersTranslations';
 
 /** A move waiting for the writer's answer, with what the question says. */
 interface PendingMove {
@@ -53,14 +53,14 @@ interface PendingMove {
 
 /** The header: breadcrumb, "Chapters", the story's title and the three actions. */
 function ManageChaptersHeader({ slug, storyTitle }: { slug: string; storyTitle: string }) {
-  const { t } = useTranslation('writing');
+  const { t } = useManageChaptersTranslation();
   return (
     <header className="flex flex-col gap-4">
       <WritingBreadcrumb
         crumbs={[{ label: t('breadcrumb.writing'), to: '/write' }, { label: storyTitle }]}
       />
       <div className="flex flex-col gap-2">
-        <h1 className="m-0 type-title lg:type-display">{t('manageChapters.heading')}</h1>
+        <h1 className="m-0 type-title lg:type-display">{t('manageChapters:heading')}</h1>
         <p className="m-0 type-body text-ink-muted">{storyTitle}</p>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -68,7 +68,7 @@ function ManageChaptersHeader({ slug, storyTitle }: { slug: string; storyTitle: 
           slug={slug}
           size="lg"
           icon={<ActionIcon name="plus" size={20} />}
-          label={t('manageChapters.newChapter')}
+          label={t('manageChapters:newChapter')}
         />
         <Link
           to={`/write/s/${slug}/settings`}
@@ -80,7 +80,7 @@ function ManageChaptersHeader({ slug, storyTitle }: { slug: string; storyTitle: 
           to={atlasEntryAddress(slug)}
           className={buttonClassName({ variant: 'secondary', size: 'lg' })}
         >
-          {t('manageChapters.chapterBoard')}
+          {t('manageChapters:chapterBoard')}
         </Link>
       </div>
     </header>
@@ -96,7 +96,7 @@ function ManageChaptersHeader({ slug, storyTitle }: { slug: string; storyTitle: 
  * @returns the delete and move questions, the change functions and the heading's ref
  */
 function useChapterQuestions(chapters: ReturnType<typeof useManageChapters>) {
-  const { t } = useTranslation('writing');
+  const { t } = useManageChaptersTranslation();
   const [toDelete, setToDelete] = useState<ManagedChapter | null>(null);
   // A move of a published chapter waits here until the writer answers the question.
   const [pendingMove, setPendingMove] = useState<PendingMove | null>(null);
@@ -108,7 +108,7 @@ function useChapterQuestions(chapters: ReturnType<typeof useManageChapters>) {
     if (needsMoveQuestion(move)) {
       setPendingMove({
         change,
-        title: move.chapter.title || t('manageChapters.untitled'),
+        title: move.chapter.title || t('manageChapters:untitled'),
         newNumber: move.newNumber,
       });
       return;
@@ -135,7 +135,7 @@ function useChapterQuestions(chapters: ReturnType<typeof useManageChapters>) {
 
 /** The numbers, the list, Recently deleted and the questions, once the story is known. */
 function ManageChaptersBody({ story }: { story: MyStory }) {
-  const { t } = useTranslation('writing');
+  const { t } = useManageChaptersTranslation();
   const slug = story.slug;
   const chapters = useManageChapters(slug);
   // All-time numbers from the writer dashboard: the story's reads and each chapter's likes.
@@ -169,7 +169,7 @@ function ManageChaptersBody({ story }: { story: MyStory }) {
         onChange={questions.changeAndRefocus}
       />
       <DeleteChapterDialog
-        title={toDelete === null ? null : toDelete.title || t('manageChapters.untitled')}
+        title={toDelete === null ? null : toDelete.title || t('manageChapters:untitled')}
         onClose={() => setToDelete(null)}
         onConfirm={() => {
           if (toDelete !== null)
@@ -195,14 +195,14 @@ function ManageChaptersBody({ story }: { story: MyStory }) {
  * @returns the screen, a wait, or a plain message
  */
 export function ManageChaptersPage() {
-  const { t } = useTranslation('writing');
+  const { t } = useManageChaptersTranslation();
   const { storySlug = '' } = useParams();
   const writing = useMyStories();
   const story = writing.stories.find((candidate) => candidate.slug === storySlug);
 
   return (
     <PageContainer className="tmc-rise flex flex-col gap-8 pt-8 pb-12">
-      <title>{t('manageChapters.documentTitle')}</title>
+      <title>{t('manageChapters:documentTitle')}</title>
       {writing.isKnown && !writing.isSignedIn && (
         <p className="m-0 text-ink-muted">{t('newStory.signedOut')}</p>
       )}

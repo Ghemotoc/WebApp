@@ -188,6 +188,7 @@ Every section, in the order it was built (QA-5, finding R4). Search this list fo
 - [The simplified design: foundations (CALM-1)](#the-simplified-design-foundations-calm-1)
 - [The trial: Report a bug and computers only (TRIAL-1)](#the-trial-report-a-bug-and-computers-only-trial-1)
 - [One premium check and the free limits (PREMIUM-1)](#one-premium-check-and-the-free-limits-premium-1)
+- [A writer's series (PREMIUM-2a)](#a-writers-series-premium-2a)
 
 </details>
 
@@ -3269,3 +3270,12 @@ story_hidden_here()       stories.hidden_in_countries holds that country; never 
 - The screen side lives in `src/features/premium/` (see its README): `usePremium(feature)` and `useFreeLimit(kind, count)` read `my_premium()` through TanStack Query; `PremiumTestNotice` ("Free while we test") shows beside a premium feature while it is open to all, and `PremiumNote` replaces it once premium closes.
 - The free plan's limits (setting `premium_free_limits`: 5 characters, 30 Story world entries, 10 ideas, 3 groups of details, 3 acts) are checked inside the add functions with `free_limit_reached()`, after an advisory lock on the story so two adds at once can't both slip past. A refused add raises `check_violation` with the hint `free_limit`; `checkedAnswer()` keeps the hint, so `NewCharacterButton`, `BibleContents`, `IdeaQuickAdd`, `AddActForm` and the detail forms (`AddFormMessage`) show `FreeLimitRefusal`. `FreeLimitNotice` above each list says where it stands.
 - Tests: `supabase/tests/database/441-premium-check.test.sql` (open to all, premium closed, kept items still editable, a premium writer), `322-character-details` and `323-plan-acts` (a 13th group and act now save).
+
+## A writer's series (PREMIUM-2a)
+
+- Tables: `story_series` (a writer's series: name up to 120 characters, its own address, whether readers see its page) and `story_series_stories` (which of the writer's stories are in it, in order; a story is in one series at most). Both are in `supabase/migrations/…_premium2a_02_series.sql`, with `story_series` reportable (`reportable_type` 'story_series') and both in Download my data and Delete my account.
+- The writer's side: `/plan` has "Make a series" (`MakeSeriesDialog` → `MakeSeriesForm`, board E39), which reads `series_suggestions()` (old plans' `story_plans.series_name`, shared by two or more stories) and calls `create_series()`. `/plan/series/:seriesSlug` is `SeriesAtlasPage` (board E40): `series_atlas()`, Earlier and Later (`move_series_book()`), Add a story (`add_series_story()`) and Series settings (`rename_series()`, `set_series_on_reader_page()`, `remove_series_story()`, `delete_series()`). The calls live in `src/features/atlas/api/series.ts` and `hooks/useSeries.ts`; the order of ticked books on the dialog is `lib/seriesOrder.ts`.
+- Premium: making a series and adding a book check `can_use_premium('atlas_series')` (PREMIUM-1); after a downgrade the series stays and its settings still work.
+- The reader's side: `/series/:seriesSlug` is `PublicSeriesPage` (board B20) → `public_series()`, which lists only the books this reader may see (`series_listed_book()`: readable, public, allowed for their age, not by someone blocked), so a reader of 15 never sees a 16+ book there. A story page shows "Book 2 of …" through `StorySeriesLine` → `story_series_line()`.
+- Still to come: the shared Atlas items (PREMIUM-2b), choosing what a joining book brings (2c), and the reader labels, Follow the series and "In every book" (2d).
+- Tests: `supabase/tests/database/442-series.test.sql`, `src/features/atlas/lib/seriesOrder.test.ts`, `e2e/atlas-series.spec.ts`.

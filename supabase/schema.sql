@@ -675,7 +675,8 @@ CREATE TYPE "public"."reportable_type" AS ENUM (
     'reading_list',
     'class_point_note',
     'class_teacher_note',
-    'class_competition'
+    'class_competition',
+    'story_series'
 );
 
 
@@ -1562,6 +1563,8 @@ CREATE OR REPLACE FUNCTION "public"."account_deletion_rules"() RETURNS TABLE("ta
     ('story_marketing', 'delete', 1, null),
     ('story_plan_acts', 'delete', 2, null),
     ('story_plans', 'delete', 3, null),
+    ('story_series', 'delete', 2, null),
+    ('story_series_stories', 'delete', 1, null),
     ('story_tags', 'own_step', 0, 'deleted with their story, unless the story is kept for a case'),
     ('teacher_checks', 'delete', 1, null),
     ('topic_follows', 'delete', 1, null),
@@ -2638,6 +2641,32 @@ ALTER FUNCTION "public"."add_reading_minute"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."add_reading_minute"() IS 'Adds one minute of reading to the caller''s day, for their private streak (IDEAS-1b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."add_series_story"("series_slug" "text", "target_story_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  target_series_id uuid := public.my_series_id(series_slug);
+begin
+  if target_series_id is null then
+    raise exception 'There is no such series.' using errcode = 'check_violation', hint = 'not_found';
+  end if;
+  perform public.require_series_premium();
+  perform public.require_free_story(target_story_id);
+  insert into public.story_series_stories (series_id, story_id, user_id, position)
+  values (target_series_id, target_story_id, (select auth.uid()),
+          coalesce((select max(position) from public.story_series_stories where series_id = target_series_id), 0) + 1);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."add_series_story"("series_slug" "text", "target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."add_series_story"("series_slug" "text", "target_story_id" "uuid") IS 'Adds one of the writer''s stories at the end of their series; premium atlas_series (PREMIUM-2a).';
 
 
 
@@ -21379,6 +21408,31 @@ COMMENT ON FUNCTION "public"."clean_reading_list_name"("typed_name" "text") IS '
 
 
 
+CREATE OR REPLACE FUNCTION "public"."clean_series_name"("wanted" "text") RETURNS "text"
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  cleaned text := btrim(coalesce(wanted, ''));
+begin
+  if cleaned = '' then
+    raise exception 'Give the series a name.' using errcode = 'check_violation', hint = 'name_required';
+  end if;
+  if char_length(cleaned) > 120 then
+    raise exception 'A series name has up to 120 characters.' using errcode = 'check_violation', hint = 'name_too_long';
+  end if;
+  return cleaned;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."clean_series_name"("wanted" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."clean_series_name"("wanted" "text") IS 'A series name trimmed, refused when empty or over 120 characters (PREMIUM-2a).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."clear_map_positions"("story_slug" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -23962,6 +24016,48 @@ COMMENT ON FUNCTION "public"."create_reading_list"("list_name" "text") IS 'Makes
 
 
 
+CREATE OR REPLACE FUNCTION "public"."create_series"("series_name" "text", "story_ids" "uuid"[]) RETURNS "text"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  cleaned text;
+  new_series_id uuid;
+  new_slug text;
+  story_index integer;
+begin
+  -- Step 1: a signed-in writer who can use series (PREMIUM-1).
+  if (select auth.uid()) is null then
+    raise exception 'Sign in to make a series.' using errcode = 'insufficient_privilege';
+  end if;
+  perform public.require_series_premium();
+  -- Step 2: a name and at least one book, each the writer's own and in no other series.
+  cleaned := public.clean_series_name(series_name);
+  if coalesce(cardinality(story_ids), 0) = 0 then
+    raise exception 'Choose a story for the series.' using errcode = 'check_violation', hint = 'no_books';
+  end if;
+  -- Step 3: the series, then its books in the order given.
+  new_slug := public.series_slug_for(cleaned);
+  insert into public.story_series (user_id, name, slug)
+  values ((select auth.uid()), cleaned, new_slug)
+  returning id into new_series_id;
+  for story_index in 1 .. cardinality(story_ids) loop
+    perform public.require_free_story(story_ids[story_index]);
+    insert into public.story_series_stories (series_id, story_id, user_id, position)
+    values (new_series_id, story_ids[story_index], (select auth.uid()), story_index);
+  end loop;
+  return new_slug;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."create_series"("series_name" "text", "story_ids" "uuid"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."create_series"("series_name" "text", "story_ids" "uuid"[]) IS 'Makes a series of the writer''s own stories in order; premium atlas_series (PREMIUM-2a, board E39).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."create_space"("name" "text", "description" "text", "rules" "text" DEFAULT ''::"text", "posting" "public"."space_posting" DEFAULT 'members'::"public"."space_posting", "joining" "public"."space_joining" DEFAULT 'approve'::"public"."space_joining", "readers" "public"."space_readers" DEFAULT 'members'::"public"."space_readers", "banner" "public"."space_banner" DEFAULT 'plum'::"public"."space_banner") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -24401,6 +24497,8 @@ CREATE OR REPLACE FUNCTION "public"."data_export_tables"() RETURNS TABLE("table_
     ('story_marketing', true, null),
     ('story_plan_acts', true, null),
     ('story_plans', true, null),
+    ('story_series', true, null),
+    ('story_series_stories', true, null),
     ('story_tags', true, null),
     ('teacher_checks', true, null),
     ('topic_follows', true, null),
@@ -25527,6 +25625,29 @@ ALTER FUNCTION "public"."delete_reading_list"("list_id" "uuid") OWNER TO "postgr
 
 
 COMMENT ON FUNCTION "public"."delete_reading_list"("list_id" "uuid") IS 'Deletes one of the caller''s reading lists; one held by a moderation case is only marked deleted (GAPS-6).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."delete_series"("series_slug" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  target_series_id uuid := public.my_series_id(series_slug);
+begin
+  if target_series_id is null then
+    raise exception 'There is no such series.' using errcode = 'check_violation', hint = 'not_found';
+  end if;
+  -- The books' rows go with the series (on delete cascade); the stories are untouched.
+  delete from public.story_series where id = target_series_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."delete_series"("series_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."delete_series"("series_slug" "text") IS 'Deletes the writer''s series; every book stays as a story of its own (PREMIUM-2a, board E40).';
 
 
 
@@ -34569,6 +34690,48 @@ COMMENT ON FUNCTION "public"."move_chapter_scene"("scene_id" "uuid", "new_positi
 
 
 
+CREATE OR REPLACE FUNCTION "public"."move_series_book"("series_slug" "text", "target_story_id" "uuid", "direction" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  target_series_id uuid := public.my_series_id(series_slug);
+  current_position integer;
+  neighbour_story_id uuid;
+begin
+  -- Step 1: the writer's own series and a book in it.
+  if target_series_id is null or direction not in ('earlier', 'later') then
+    raise exception 'There is no such series.' using errcode = 'check_violation', hint = 'not_found';
+  end if;
+  perform public.renumber_series(target_series_id);
+  select position into current_position from public.story_series_stories
+  where series_id = target_series_id and story_id = target_story_id;
+  if current_position is null then
+    raise exception 'That story is not in this series.' using errcode = 'check_violation', hint = 'not_found';
+  end if;
+  -- Step 2: the neighbour on that side, if there is one, swaps places with it.
+  select story_id into neighbour_story_id from public.story_series_stories
+  where series_id = target_series_id
+    and position = current_position + case when direction = 'earlier' then -1 else 1 end;
+  if neighbour_story_id is null then
+    return;
+  end if;
+  update public.story_series_stories
+  set position = case when story_id = target_story_id
+                      then current_position + case when direction = 'earlier' then -1 else 1 end
+                      else current_position end
+  where series_id = target_series_id and story_id in (target_story_id, neighbour_story_id);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."move_series_book"("series_slug" "text", "target_story_id" "uuid", "direction" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."move_series_book"("series_slug" "text", "target_story_id" "uuid", "direction" "text") IS 'Moves a book one place earlier or later in the writer''s series (PREMIUM-2a, board E40).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."my_account_deletion"() RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -36178,6 +36341,56 @@ ALTER FUNCTION "public"."my_sanctions"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."my_sanctions"() IS 'The caller''s own live sanctions: kind and dates, never the staff note (S1-E10-06).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."my_series"() RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: a signed-in writer.
+  if (select auth.uid()) is null then
+    raise exception 'Sign in to see your series.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: every series of theirs, the books in order (deleted stories left out).
+  return coalesce((
+    select jsonb_agg(jsonb_build_object(
+        'id', series.id, 'slug', series.slug, 'name', series.name,
+        'showsOnReaderPage', series.shows_on_reader_page,
+        'books', coalesce((
+          select jsonb_agg(jsonb_build_object('storyId', stories.id, 'slug', stories.slug,
+              'title', stories.title, 'position', books.position) order by books.position)
+          from public.story_series_stories as books
+          join public.stories on stories.id = books.story_id and stories.deleted_at is null
+          where books.series_id = series.id), '[]'::jsonb))
+      order by lower(series.name))
+    from public.story_series as series
+    where series.user_id = (select auth.uid())), '[]'::jsonb);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."my_series"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_series"() IS 'The signed-in writer''s series with their books in order (PREMIUM-2a; boards E39, E40).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."my_series_id"("series_slug" "text") RETURNS "uuid"
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select story_series.id from public.story_series
+  where story_series.slug = series_slug and story_series.user_id = (select auth.uid());
+$$;
+
+
+ALTER FUNCTION "public"."my_series_id"("series_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_series_id"("series_slug" "text") IS 'The signed-in writer''s own series with this address, or null (PREMIUM-2a).';
 
 
 
@@ -40671,6 +40884,70 @@ COMMENT ON FUNCTION "public"."public_plan_relationships"("target_story_id" "uuid
 
 
 
+CREATE OR REPLACE FUNCTION "public"."public_series"("series_slug" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  target public.story_series;
+  listed_books jsonb;
+begin
+  -- Step 1: a series shown to readers, not hidden by moderators, not by someone blocked.
+  select * into target from public.story_series where story_series.slug = series_slug;
+  if target.id is null or not target.shows_on_reader_page
+     or public.is_moderated_away('story_series', target.id)
+     or public.is_blocked_with(target.user_id) then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  -- Step 2: the books this reader may see, in the writer's order; the book number is its place in
+  -- the whole series, so "Book 2" stays Book 2 even when Book 1 is left out for this reader.
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'storyId', numbered.id, 'slug', numbered.slug, 'title', numbered.title,
+      'bookNumber', numbered.book_number, 'blurb', numbered.blurb,
+      'completionStatus', numbered.completion_status, 'rating', numbered.rating,
+      'genreSlugs', numbered.genre_slugs, 'languageCode', numbered.language_code,
+      -- The cover, shaped as the screens draw it (CALM-4: look and title font).
+      'coverKind', numbered.cover_kind, 'coverStyle', numbered.cover_style,
+      'titleFont', numbered.cover_title_font,
+      'drawnCover', case when numbered.cover_kind = 'drawn' and numbered.cover_design is not null
+                          and numbered.cover_background is not null and numbered.cover_accent is not null
+                         then jsonb_build_object('design', numbered.cover_design,
+                           'background', numbered.cover_background, 'accent', numbered.cover_accent) end,
+      'chapterCount', (select count(*) from public.chapters
+                       where chapters.story_id = numbered.id and chapters.status = 'published'
+                         and chapters.deleted_at is null and chapters.translation_of_chapter_id is null
+                         and not public.is_moderated_away('chapter', chapters.id)))
+      order by numbered.book_number), '[]'::jsonb)
+    into listed_books
+  from (
+    select stories.*, row_number() over (order by books.position)::integer as book_number
+    from public.story_series_stories as books
+    join public.stories on stories.id = books.story_id and stories.deleted_at is null
+    where books.series_id = target.id
+  ) as numbered
+  where public.series_listed_book(numbered.id);
+  if jsonb_array_length(listed_books) = 0 then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  -- Step 3: the page.
+  return jsonb_build_object(
+    'outcome', 'ok',
+    'series', jsonb_build_object('id', target.id, 'slug', target.slug, 'name', target.name),
+    'writer', (select jsonb_build_object('handle', profiles.handle, 'penName', profiles.pen_name)
+               from public.profiles where profiles.id = target.user_id),
+    'books', listed_books,
+    'isMine', target.user_id = (select auth.uid()));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."public_series"("series_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."public_series"("series_slug" "text") IS 'The reader''s series page: the books this reader may see, in order (PREMIUM-2a, board B20).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."publish_chapter"("chapter_code" "text", "as_last" boolean DEFAULT false, "tell_followers" boolean DEFAULT true) RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -44307,6 +44584,32 @@ COMMENT ON FUNCTION "public"."remove_my_quote_card_picture"() IS 'Retires the ca
 
 
 
+CREATE OR REPLACE FUNCTION "public"."remove_series_story"("series_slug" "text", "target_story_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  target_series_id uuid := public.my_series_id(series_slug);
+begin
+  if target_series_id is null then
+    raise exception 'There is no such series.' using errcode = 'check_violation', hint = 'not_found';
+  end if;
+  delete from public.story_series_stories where series_id = target_series_id and story_id = target_story_id;
+  if not found then
+    raise exception 'That story is not in this series.' using errcode = 'check_violation', hint = 'not_found';
+  end if;
+  perform public.renumber_series(target_series_id);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."remove_series_story"("series_slug" "text", "target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."remove_series_story"("series_slug" "text", "target_story_id" "uuid") IS 'A book leaves the writer''s series; the story itself is untouched (PREMIUM-2a, board E40).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."remove_space_member"("slug" "text", "handle" "text", "reason" "text" DEFAULT NULL::"text") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -44553,6 +44856,50 @@ ALTER FUNCTION "public"."rename_plan_act"("story_slug" "text", "act_id" "text", 
 
 
 COMMENT ON FUNCTION "public"."rename_plan_act"("story_slug" "text", "act_id" "text", "act_name" "text") IS 'Renames one of the acts of the caller''s own story plan (GAPS-2a; S1-E17-01).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."rename_series"("series_slug" "text", "new_name" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  target_series_id uuid := public.my_series_id(series_slug);
+begin
+  if target_series_id is null then
+    raise exception 'There is no such series.' using errcode = 'check_violation', hint = 'not_found';
+  end if;
+  update public.story_series set name = public.clean_series_name(new_name) where id = target_series_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."rename_series"("series_slug" "text", "new_name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."rename_series"("series_slug" "text", "new_name" "text") IS 'Renames the writer''s own series; its address stays (PREMIUM-2a, board E40).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."renumber_series"("target_series_id" "uuid") RETURNS "void"
+    LANGUAGE "sql"
+    SET "search_path" TO ''
+    AS $$
+  update public.story_series_stories as books
+  set position = ordered.new_position
+  from (
+    select story_id, row_number() over (order by position, created_at)::integer as new_position
+    from public.story_series_stories where series_id = target_series_id
+  ) as ordered
+  where books.series_id = target_series_id and books.story_id = ordered.story_id
+    and books.position <> ordered.new_position;
+$$;
+
+
+ALTER FUNCTION "public"."renumber_series"("target_series_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."renumber_series"("target_series_id" "uuid") IS 'Numbers a series'' books 1, 2, 3… in their order (PREMIUM-2a).';
 
 
 
@@ -45082,6 +45429,13 @@ begin
         join public.spaces on spaces.id = competitions.space_id
         where is_row_id and competitions.id = item_reference::uuid
           and public.space_may_read(spaces);
+    -- A series (its name) while this reporter may see its page: shown to readers, not hidden by
+    -- moderators, with a book they may see (PREMIUM-2a); its owner is the writer.
+    when 'story_series' then
+      return query
+        select series.id, series.user_id from public.story_series as series
+        where is_row_id and series.id = item_reference::uuid
+          and (public.public_series(series.slug) ->> 'outcome') = 'ok';
   end case;
   if not found then
     raise exception 'There is no such % to report.', item_type using errcode = 'check_violation';
@@ -45202,6 +45556,10 @@ begin
       from public.class_competitions as competitions
       join public.spaces on spaces.id = competitions.space_id
       where competitions.id = item_id;
+    when 'story_series' then
+      select format('Series "%s"', series.name) into summary
+      from public.story_series as series
+      where series.id = item_id;
   end case;
   return coalesce(summary, '(gone)');
 end;
@@ -45668,6 +46026,30 @@ COMMENT ON FUNCTION "public"."require_free_ad_slot"("wanted_slot_key" "text", "f
 
 
 
+CREATE OR REPLACE FUNCTION "public"."require_free_story"("target_story_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" STABLE
+    SET "search_path" TO ''
+    AS $$
+begin
+  if not exists (select 1 from public.stories
+                 where stories.id = target_story_id and stories.user_id = (select auth.uid())
+                   and stories.deleted_at is null) then
+    raise exception 'Only your own stories can be in your series.' using errcode = 'insufficient_privilege';
+  end if;
+  if exists (select 1 from public.story_series_stories where story_series_stories.story_id = target_story_id) then
+    raise exception 'A story can be in one series.' using errcode = 'check_violation', hint = 'in_another_series';
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."require_free_story"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."require_free_story"("target_story_id" "uuid") IS 'Refuses a story that is not the writer''s own, or is already in a series (PREMIUM-2a).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."require_landing_page_staff"() RETURNS "void"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -45896,6 +46278,25 @@ ALTER FUNCTION "public"."require_safety_contacts_staff"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."require_safety_contacts_staff"() IS 'Internal: refuses anyone who may not edit safety contacts (S1-E10-13b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."require_series_premium"() RETURNS "void"
+    LANGUAGE "plpgsql" STABLE
+    SET "search_path" TO ''
+    AS $$
+begin
+  if not public.can_use_premium('atlas_series') then
+    raise exception 'Series are part of premium.' using errcode = 'insufficient_privilege', hint = 'premium';
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."require_series_premium"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."require_series_premium"() IS 'Refuses with hint premium when the writer can''t use series (PREMIUM-1, PREMIUM-2a).';
 
 
 
@@ -48765,6 +49166,133 @@ COMMENT ON FUNCTION "public"."send_unused_account_notice"("target_user_id" "uuid
 
 
 
+CREATE OR REPLACE FUNCTION "public"."series_atlas"("series_slug" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  target_series_id uuid;
+begin
+  -- Step 1: a signed-in writer and their own series.
+  if (select auth.uid()) is null then
+    raise exception 'Sign in to see your series.' using errcode = 'insufficient_privilege';
+  end if;
+  target_series_id := public.my_series_id(series_slug);
+  if target_series_id is null then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  -- Step 2: the series and its books, in order.
+  return (select jsonb_build_object(
+    'outcome', 'ok',
+    'series', jsonb_build_object('id', series.id, 'slug', series.slug, 'name', series.name,
+      'showsOnReaderPage', series.shows_on_reader_page),
+    'books', coalesce((
+      select jsonb_agg(jsonb_build_object(
+          'storyId', stories.id, 'slug', stories.slug, 'title', stories.title,
+          'position', books.position, 'completionStatus', stories.completion_status,
+          'rating', stories.rating,
+          'chapterCount', (select count(*) from public.chapters
+                           where chapters.story_id = stories.id and chapters.deleted_at is null
+                             and chapters.translation_of_chapter_id is null))
+        order by books.position)
+      from public.story_series_stories as books
+      join public.stories on stories.id = books.story_id and stories.deleted_at is null
+      where books.series_id = series.id), '[]'::jsonb))
+    from public.story_series as series where series.id = target_series_id);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."series_atlas"("series_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."series_atlas"("series_slug" "text") IS 'The writer''s series Atlas home: the series and its books in order (PREMIUM-2a, board E40).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."series_listed_book"("target_story_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.plan_story_readable(target_story_id)
+    and exists (select 1 from public.stories
+                where stories.id = target_story_id and stories.visibility = 'public');
+$$;
+
+
+ALTER FUNCTION "public"."series_listed_book"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."series_listed_book"("target_story_id" "uuid") IS 'Whether this reader may see a book listed on a series page: readable, public, allowed for their age (PREMIUM-2a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."series_slug_for"("name" "text") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  base text := left(btrim(regexp_replace(public.name_slug(name), '[^a-z0-9]+', '-', 'g'), '-'), 60);
+  candidate text;
+  attempt integer := 1;
+begin
+  -- Step 1: a name of only marks or one letter still gets an address.
+  base := btrim(base, '-');
+  if char_length(base) < 2 then
+    base := 'series';
+  end if;
+  -- Step 2: the first free one.
+  candidate := base;
+  while exists (select 1 from public.story_series where story_series.slug = candidate) loop
+    attempt := attempt + 1;
+    candidate := base || '-' || attempt;
+  end loop;
+  return candidate;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."series_slug_for"("name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."series_slug_for"("name" "text") IS 'The first free address for a new series (PREMIUM-2a). Called by create_series().';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."series_suggestions"() RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if (select auth.uid()) is null then
+    raise exception 'Sign in to see your series.' using errcode = 'insufficient_privilege';
+  end if;
+  -- One suggestion per name (compared without case or spaces around it), for stories not yet in a
+  -- series; the name is the one the most recently edited plan wrote.
+  return coalesce((
+    select jsonb_agg(jsonb_build_object('name', grouped.name, 'storyIds', grouped.story_ids)
+      order by grouped.name)
+    from (
+      select (array_agg(btrim(plans.series_name) order by plans.updated_at desc))[1] as name,
+        array_agg(plans.story_id order by stories.created_at) as story_ids
+      from public.story_plans as plans
+      join public.stories on stories.id = plans.story_id and stories.deleted_at is null
+      where plans.user_id = (select auth.uid()) and btrim(plans.series_name) <> ''
+        and not exists (select 1 from public.story_series_stories as books where books.story_id = plans.story_id)
+      group by lower(btrim(plans.series_name))
+      having count(*) >= 2
+    ) as grouped), '[]'::jsonb);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."series_suggestions"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."series_suggestions"() IS 'Series names two or more of the writer''s plans already share, to suggest a series (PREMIUM-2a).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."set_adults_may_message"("allowed" boolean) RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -50720,6 +51248,28 @@ ALTER FUNCTION "public"."set_relationship_colour"("story_slug" "text", "category
 
 
 COMMENT ON FUNCTION "public"."set_relationship_colour"("story_slug" "text", "category" "text", "colour" "text") IS 'Saves the colour of one relationship category on one of the caller''s stories (CALM-9, E25).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."set_series_on_reader_page"("series_slug" "text", "is_shown" boolean) RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  target_series_id uuid := public.my_series_id(series_slug);
+begin
+  if target_series_id is null then
+    raise exception 'There is no such series.' using errcode = 'check_violation', hint = 'not_found';
+  end if;
+  update public.story_series set shows_on_reader_page = coalesce(is_shown, true) where id = target_series_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_series_on_reader_page"("series_slug" "text", "is_shown" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_series_on_reader_page"("series_slug" "text", "is_shown" boolean) IS 'Shows or hides the writer''s series page for readers (PREMIUM-2a, board E40).';
 
 
 
@@ -56688,6 +57238,32 @@ ALTER FUNCTION "public"."story_search_texts"("target_story_id" "uuid") OWNER TO 
 
 
 COMMENT ON FUNCTION "public"."story_search_texts"("target_story_id" "uuid") IS 'Internal: every searchable item of one story, with the text to search (S1-E17-30).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."story_series_line"("story_slug" "text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object('seriesSlug', series.slug, 'seriesName', series.name,
+      'bookNumber', (select count(*) from public.story_series_stories as earlier
+                     join public.stories as earlier_stories
+                       on earlier_stories.id = earlier.story_id and earlier_stories.deleted_at is null
+                     where earlier.series_id = series.id and earlier.position <= books.position))
+  from public.stories
+  join public.story_series_stories as books on books.story_id = stories.id
+  join public.story_series as series on series.id = books.series_id
+  where stories.slug = story_slug and stories.deleted_at is null
+    and series.shows_on_reader_page
+    and not public.is_moderated_away('story_series', series.id)
+    and public.series_listed_book(stories.id);
+$$;
+
+
+ALTER FUNCTION "public"."story_series_line"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_series_line"("story_slug" "text") IS '"Book 2 of …" for a story page, when the story is in a series this reader may see (PREMIUM-2a).';
 
 
 
@@ -64240,6 +64816,43 @@ COMMENT ON TABLE "public"."story_search_documents" IS 'kind: platform. Each stor
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."story_series" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "name" "text" NOT NULL,
+    "slug" "text" NOT NULL,
+    "shows_on_reader_page" boolean DEFAULT true NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "story_series_name_check" CHECK (((("char_length"("name") >= 1) AND ("char_length"("name") <= 120)) AND ("name" = "btrim"("name")))),
+    CONSTRAINT "story_series_slug_check" CHECK (("slug" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::"text"))
+);
+
+
+ALTER TABLE "public"."story_series" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."story_series" IS 'kind: user_content; reportable: story_series. A writer''s series of their own stories, sharing one Atlas (PREMIUM-2).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."story_series_stories" (
+    "series_id" "uuid" NOT NULL,
+    "story_id" "uuid" NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "position" integer NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "story_series_stories_position_check" CHECK (("position" >= 1))
+);
+
+
+ALTER TABLE "public"."story_series_stories" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."story_series_stories" IS 'kind: user_action. Which of the writer''s stories are in a series, and in what order (PREMIUM-2).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."story_tags" (
     "story_id" "uuid" NOT NULL,
     "tag_id" "uuid" NOT NULL,
@@ -66079,6 +66692,26 @@ ALTER TABLE ONLY "public"."story_search_documents"
 
 
 
+ALTER TABLE ONLY "public"."story_series"
+    ADD CONSTRAINT "story_series_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."story_series"
+    ADD CONSTRAINT "story_series_slug_key" UNIQUE ("slug");
+
+
+
+ALTER TABLE ONLY "public"."story_series_stories"
+    ADD CONSTRAINT "story_series_stories_pkey" PRIMARY KEY ("series_id", "story_id");
+
+
+
+ALTER TABLE ONLY "public"."story_series_stories"
+    ADD CONSTRAINT "story_series_stories_story_id_key" UNIQUE ("story_id");
+
+
+
 ALTER TABLE ONLY "public"."story_tags"
     ADD CONSTRAINT "story_tags_pkey" PRIMARY KEY ("story_id", "tag_id");
 
@@ -67577,6 +68210,14 @@ CREATE INDEX "story_search_documents_words" ON "public"."story_search_documents"
 
 
 
+CREATE INDEX "story_series_stories_user_id" ON "public"."story_series_stories" USING "btree" ("user_id");
+
+
+
+CREATE INDEX "story_series_user_id" ON "public"."story_series" USING "btree" ("user_id");
+
+
+
 CREATE INDEX "story_tags_tag_id_idx" ON "public"."story_tags" USING "btree" ("tag_id");
 
 
@@ -68874,6 +69515,14 @@ CREATE OR REPLACE TRIGGER "story_search_on_tag_change" AFTER UPDATE OF "name", "
 
 
 CREATE OR REPLACE TRIGGER "story_search_on_tag_name_change" AFTER INSERT OR DELETE OR UPDATE ON "public"."tag_names" FOR EACH ROW EXECUTE FUNCTION "public"."story_search_from_tag"();
+
+
+
+CREATE OR REPLACE TRIGGER "story_series_refuse_user_id_change" BEFORE UPDATE OF "user_id" ON "public"."story_series" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"();
+
+
+
+CREATE OR REPLACE TRIGGER "story_series_set_updated_at" BEFORE UPDATE ON "public"."story_series" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
 
@@ -71016,6 +71665,26 @@ ALTER TABLE ONLY "public"."story_scores"
 
 ALTER TABLE ONLY "public"."story_search_documents"
     ADD CONSTRAINT "story_search_documents_story_id_fkey" FOREIGN KEY ("story_id") REFERENCES "public"."stories"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."story_series_stories"
+    ADD CONSTRAINT "story_series_stories_series_id_fkey" FOREIGN KEY ("series_id") REFERENCES "public"."story_series"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."story_series_stories"
+    ADD CONSTRAINT "story_series_stories_story_id_fkey" FOREIGN KEY ("story_id") REFERENCES "public"."stories"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."story_series_stories"
+    ADD CONSTRAINT "story_series_stories_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."story_series"
+    ADD CONSTRAINT "story_series_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
 
 
 
@@ -73193,6 +73862,24 @@ COMMENT ON POLICY "story_search_documents_select_staff" ON "public"."story_searc
 
 
 
+ALTER TABLE "public"."story_series" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "story_series_select_moderators" ON "public"."story_series" FOR SELECT TO "authenticated" USING ("public"."staff_may"('moderation'::"text", 'view'::"text"));
+
+
+
+CREATE POLICY "story_series_select_own" ON "public"."story_series" FOR SELECT TO "authenticated" USING (("user_id" = ( SELECT "auth"."uid"() AS "uid")));
+
+
+
+ALTER TABLE "public"."story_series_stories" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "story_series_stories_select_own" ON "public"."story_series_stories" FOR SELECT TO "authenticated" USING (("user_id" = ( SELECT "auth"."uid"() AS "uid")));
+
+
+
 ALTER TABLE "public"."story_tags" ENABLE ROW LEVEL SECURITY;
 
 
@@ -73580,6 +74267,11 @@ GRANT ALL ON FUNCTION "public"."add_plan_act"("story_slug" "text", "act_name" "t
 
 REVOKE ALL ON FUNCTION "public"."add_reading_minute"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."add_reading_minute"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."add_series_story"("series_slug" "text", "target_story_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."add_series_story"("series_slug" "text", "target_story_id" "uuid") TO "authenticated";
 
 
 
@@ -76026,6 +76718,10 @@ REVOKE ALL ON FUNCTION "public"."clean_reading_list_name"("typed_name" "text") F
 
 
 
+REVOKE ALL ON FUNCTION "public"."clean_series_name"("wanted" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."clear_map_positions"("story_slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."clear_map_positions"("story_slug" "text") TO "authenticated";
 
@@ -76358,6 +77054,11 @@ GRANT ALL ON FUNCTION "public"."create_reading_list"("list_name" "text") TO "aut
 
 
 
+REVOKE ALL ON FUNCTION "public"."create_series"("series_name" "text", "story_ids" "uuid"[]) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."create_series"("series_name" "text", "story_ids" "uuid"[]) TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."create_space"("name" "text", "description" "text", "rules" "text", "posting" "public"."space_posting", "joining" "public"."space_joining", "readers" "public"."space_readers", "banner" "public"."space_banner") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."create_space"("name" "text", "description" "text", "rules" "text", "posting" "public"."space_posting", "joining" "public"."space_joining", "readers" "public"."space_readers", "banner" "public"."space_banner") TO "authenticated";
 
@@ -76565,6 +77266,11 @@ GRANT ALL ON FUNCTION "public"."delete_plan_act"("story_slug" "text", "act_id" "
 
 REVOKE ALL ON FUNCTION "public"."delete_reading_list"("list_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."delete_reading_list"("list_id" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."delete_series"("series_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."delete_series"("series_slug" "text") TO "authenticated";
 
 
 
@@ -77838,6 +78544,11 @@ GRANT ALL ON FUNCTION "public"."move_chapter_scene"("scene_id" "uuid", "new_posi
 
 
 
+REVOKE ALL ON FUNCTION "public"."move_series_book"("series_slug" "text", "target_story_id" "uuid", "direction" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."move_series_book"("series_slug" "text", "target_story_id" "uuid", "direction" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."my_account_deletion"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_account_deletion"() TO "authenticated";
 
@@ -78086,6 +78797,15 @@ GRANT ALL ON FUNCTION "public"."my_reports"() TO "authenticated";
 
 REVOKE ALL ON FUNCTION "public"."my_sanctions"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_sanctions"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."my_series"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_series"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."my_series_id"("series_slug" "text") FROM PUBLIC;
 
 
 
@@ -78725,6 +79445,12 @@ REVOKE ALL ON FUNCTION "public"."public_plan_relationships"("target_story_id" "u
 
 
 
+REVOKE ALL ON FUNCTION "public"."public_series"("series_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."public_series"("series_slug" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."public_series"("series_slug" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."publish_chapter"("chapter_code" "text", "as_last" boolean, "tell_followers" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."publish_chapter"("chapter_code" "text", "as_last" boolean, "tell_followers" boolean) TO "authenticated";
 
@@ -79221,6 +79947,11 @@ GRANT ALL ON FUNCTION "public"."remove_my_quote_card_picture"() TO "authenticate
 
 
 
+REVOKE ALL ON FUNCTION "public"."remove_series_story"("series_slug" "text", "target_story_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."remove_series_story"("series_slug" "text", "target_story_id" "uuid") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."remove_space_member"("slug" "text", "handle" "text", "reason" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."remove_space_member"("slug" "text", "handle" "text", "reason" "text") TO "authenticated";
 
@@ -79251,6 +79982,15 @@ GRANT ALL ON FUNCTION "public"."rename_character_detail_group"("story_slug" "tex
 
 REVOKE ALL ON FUNCTION "public"."rename_plan_act"("story_slug" "text", "act_id" "text", "act_name" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."rename_plan_act"("story_slug" "text", "act_id" "text", "act_name" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."rename_series"("series_slug" "text", "new_name" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."rename_series"("series_slug" "text", "new_name" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."renumber_series"("target_series_id" "uuid") FROM PUBLIC;
 
 
 
@@ -79374,6 +80114,10 @@ REVOKE ALL ON FUNCTION "public"."require_free_ad_slot"("wanted_slot_key" "text",
 
 
 
+REVOKE ALL ON FUNCTION "public"."require_free_story"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."require_landing_page_staff"() FROM PUBLIC;
 
 
@@ -79412,6 +80156,10 @@ REVOKE ALL ON FUNCTION "public"."require_role_in_reach"("changed_role" "public".
 
 
 REVOKE ALL ON FUNCTION "public"."require_safety_contacts_staff"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."require_series_premium"() FROM PUBLIC;
 
 
 
@@ -79745,6 +80493,24 @@ REVOKE ALL ON FUNCTION "public"."send_unused_account_notice"("target_user_id" "u
 
 
 
+REVOKE ALL ON FUNCTION "public"."series_atlas"("series_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."series_atlas"("series_slug" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."series_listed_book"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."series_slug_for"("name" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."series_suggestions"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."series_suggestions"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."set_adults_may_message"("allowed" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_adults_may_message"("allowed" boolean) TO "authenticated";
 
@@ -80001,6 +80767,11 @@ GRANT ALL ON FUNCTION "public"."set_rank_badge_tags"("story_slug" "text", "tag_n
 
 REVOKE ALL ON FUNCTION "public"."set_relationship_colour"("story_slug" "text", "category" "text", "colour" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_relationship_colour"("story_slug" "text", "category" "text", "colour" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."set_series_on_reader_page"("series_slug" "text", "is_shown" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_series_on_reader_page"("series_slug" "text", "is_shown" boolean) TO "authenticated";
 
 
 
@@ -80858,6 +81629,12 @@ REVOKE ALL ON FUNCTION "public"."story_search_text"("target_story_id" "uuid") FR
 
 
 REVOKE ALL ON FUNCTION "public"."story_search_texts"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_series_line"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."story_series_line"("story_slug" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."story_series_line"("story_slug" "text") TO "authenticated";
 
 
 
@@ -82168,6 +82945,16 @@ GRANT SELECT ON TABLE "public"."story_scores" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."story_search_documents" TO "service_role";
 GRANT SELECT ON TABLE "public"."story_search_documents" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."story_series" TO "service_role";
+GRANT SELECT ON TABLE "public"."story_series" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."story_series_stories" TO "service_role";
+GRANT SELECT ON TABLE "public"."story_series_stories" TO "authenticated";
 
 
 

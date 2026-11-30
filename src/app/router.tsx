@@ -739,6 +739,24 @@ const writeRoutes: RouteObject[] = [
       return { Component: AtlasHomePage };
     },
   },
+  // A writer's series (PREMIUM-2a, board E40): its books in order and its settings.
+  {
+    path: '/plan/series/:seriesSlug',
+    HydrateFallback: () => null,
+    lazy: async () => {
+      const { SeriesAtlasPage } = await import('@/features/atlas/components/SeriesAtlasPage');
+      return { Component: SeriesAtlasPage };
+    },
+  },
+  // The reader's series page (PREMIUM-2a, board B20); a book above the reader's age isn't listed.
+  {
+    path: '/series/:seriesSlug',
+    HydrateFallback: () => null,
+    lazy: async () => {
+      const { PublicSeriesPage } = await import('@/features/atlas/components/PublicSeriesPage');
+      return { Component: PublicSeriesPage };
+    },
+  },
   {
     path: '/plan/s/:storySlug',
     HydrateFallback: () => null,

@@ -7,7 +7,8 @@
  *   - the breadcrumb "Read / Fiction / title" (StoryBreadcrumb);
  *   - the facts line "Completed · Fiction · No AI · 13+ · Web and app" (lib/storyLabelFacts.ts);
  *   - the title in the display style, then "by <name>" as a link to the profile and, for a
- *     translated classic, who translated it, then "Read in [English]" (TRANSLATE-1b; board B09);
+ *     translated classic, who translated it, "Book 2 of <series>" (StorySeriesLine, PREMIUM-2a),
+ *     then "Read in [English]" (TRANSLATE-1b; board B09);
  *   - the numbers as a meta line, reads first (StoryStats, S1-E5-03; reads public since bundle 2);
  *   - where the story ranks, as links (RankBadges: its tags, CMS-1g, and its category, S1-E15-05);
  *   - the blurb, the note on which language is shown (StoryLanguageNote), and the tags as
@@ -40,6 +41,7 @@ import {
   StoryLibraryButton,
   StoryReadButton,
 } from '@/features/library/components/StoryReadingActions';
+import { StorySeriesLine } from '@/features/atlas/components/StorySeriesLine';
 import { FollowButton } from '@/features/people/components/FollowButton';
 import { StoryShareButton } from '@/features/sharing/components/StoryShareButton';
 import type { SharedStory } from '@/features/sharing/lib/sharedStory';
@@ -239,6 +241,8 @@ function StoryTitleBlock({ story }: { story: StoryPageData }) {
           {t('storyPage.by')} <WriterName writer={story.writer} />
         </p>
         <TranslationCredit story={story} />
+        {/* "Book 2 of The Salt Mine books" when the story is in a series (PREMIUM-2a, board B20). */}
+        <StorySeriesLine storySlug={story.slug} />
       </div>
       <ReadInSwitch editions={story.editions} chapterNumber={null} look="field" />
     </>
