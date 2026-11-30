@@ -1416,12 +1416,6 @@ const signInRoutes: RouteObject[] = [
     '/reset-password',
     async () => (await import('@/features/auth/components/ResetPasswordPage')).ResetPasswordPage,
   ),
-  // The links in the "Tell me when you open here" emails already sent: confirm or remove (G5a).
-  // Joining that list ended with the "not open" page on 30 Nov 2026 (MARKETS-3).
-  lazyPage(
-    '/open-here/:action',
-    async () => (await import('@/features/auth/components/OpenHerePage')).OpenHerePage,
-  ),
   // Set up your profile (S1-E2-04, S1-E2-06): the steps after the email is confirmed (and, for
   // under-18s, the age check); names are changed later in Settings.
   lazyPage(

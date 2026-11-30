@@ -183,7 +183,6 @@ Every section, in the order it was built (QA-5, finding R4). Search this list fo
 - [Help threads with an answer, and threads from a chapter passage (IDEAS-3f)](#help-threads-with-an-answer-and-threads-from-a-chapter-passage-ideas-3f)
 - [Handing a space over to a moderator (IDEAS-3e)](#handing-a-space-over-to-a-moderator-ideas-3e)
 - [The waiting list (WAITLIST-1)](#the-waiting-list-waitlist-1)
-- ["Tell me when you open here" (G5a)](#tell-me-when-you-open-here-g5a)
 - [The Writers' hub and Resources (G9a)](#the-writers-hub-and-resources-g9a)
 - [The simplified design: foundations (CALM-1)](#the-simplified-design-foundations-calm-1)
 - [The trial: Report a bug and computers only (TRIAL-1)](#the-trial-report-a-bug-and-computers-only-trial-1)
@@ -3048,15 +3047,6 @@ The account gate is the one place minors are held back: while `adults_only` is o
 - The "confirm your email" reminder (CONFIRM-1; Robert, 27 Nov 2026: one reminder after 7 days, deletion after 30): `run_confirm_reminder_worker()` (pg_cron, hourly at :17) wakes `/api/confirm-reminders` (`functions/api/confirm-reminders.ts`, locally `server/pages-functions-plugin.ts`) while an account is due (`confirm_reminder_is_due()`). `handleConfirmReminders()` in `server/confirm-reminders.ts` claims up to 20 (`confirm_reminder_claim()`), asks Supabase Auth to send each sign-up email again (`POST /auth/v1/resend`, the public key), and marks what left (`confirm_reminder_mark_sent()`, so it never goes twice; at most 3 tries). Auth makes the fresh link and calls the Send Email hook, which words a sign-up email to an account a day or more old as the reminder (`confirmationReminder` in `email.json`, admin-editable) in Romanian for Romania, Moldova or a Romanian account, otherwise English (`reminderLanguageOf()`). Migration `…_confirm1_confirm_reminders.sql`; tests `422-confirm-reminders.test.sql`, `server/confirm-reminders.test.ts`, `server/send-email.test.ts`.
 - The sign-up form and the holding page say "We may ask you to confirm your identity later." (`signUp.waitlist.identityNote`, `waitlist.holding.identityNote`), and Settings › Ways to log in hides its age check line while `adults_only` is on (WAITLIST-2).
 - Migrations `…_waitlist1_01_kinds.sql` and `…_waitlist1_02_waitlist.sql`. Tests: `supabase/tests/database/310-waitlist.test.sql`, `src/features/waitlist/api/waitlist.test.ts`, `src/features/auth/api/signUp.test.ts`, `e2e/waitlist-1.spec.ts`.
-
-## "Tell me when you open here" (G5a)
-
-- Joining ended on 30 Nov 2026, when sign-up opened to every country (MARKETS-3): the `/not-open` page, its form and `POST /api/opening-list` are gone. `join_opening_list()` stays in the database, unused. What follows is for the people already on the list.
-- The links in the emails already sent: `/open-here/:action` (`OpenHerePage`) reads the token after "#", clears it from the address bar, and calls `confirm_opening_list()` or `leave_opening_list()`.
-- Opening a country: `run_opening_email_worker()` (pg_cron, every 5 minutes) wakes `/api/opening-emails` when a confirmed address waits for a country that is now open; `handleOpeningEmails()` claims them (`opening_email_worker_claim()`), sends "We're open in <country>" with a link to sign up, and marks them (`opening_email_worker_mark_sent()`).
-- Clean-up: `purge_opening_list()` (pg_cron, 03:59 UTC) deletes unconfirmed addresses after 7 days and the rest 7 days after their opening email (`opening_list_keep_days`).
-- Staff › Waitlist: `OpeningListCounts` → `api/staffOpeningList.ts` → `admin_opening_list_counts()`: numbers by country, never an address.
-- Migration `…_g5a_opening_list.sql`. Tests: `supabase/tests/database/313-opening-list.test.sql`, `server/opening-list.test.ts`, `e2e/country.spec.ts`.
 
 ## The Writers' hub and Resources (G9a)
 

@@ -24,8 +24,6 @@
  * /api/data-request-parent/… (server/data-request-parent.ts, ADMIN-2c3: the same secret and Mailpit),
  * /api/teacher-check/… (server/teacher-check.ts, S1-E2-11: signed with TEACHER_CHECK_SECRET, the
  * same value the tests put in the local Vault; the link goes to Mailpit) and
- * POST /api/opening-emails (server/opening-list.ts, G5a: the "We're open in <country>" emails to
- * people already on the opening list; the emails go to Mailpit),
  * POST /api/waitlist-alerts (server/waitlist-alerts.ts, WAITLIST-2: one staff email for each new
  * person on the waiting list, with the notification worker's key; the emails go to Mailpit),
  * POST /api/confirm-reminders (server/confirm-reminders.ts, CONFIRM-1: the one "confirm your
@@ -79,7 +77,6 @@ import {
 } from './website-head.ts';
 import { handlePicturePreview } from './picture-preview.ts';
 import { handleNotice } from './notice.ts';
-import { handleOpeningEmails } from './opening-list.ts';
 import { handleWaitlistAlerts } from './waitlist-alerts.ts';
 import { handleConfirmReminders } from './confirm-reminders.ts';
 import {
@@ -348,32 +345,27 @@ function databaseHandlerFor(
         sendEmail: sendWithMailpit('http://127.0.0.1:54324/api/v1'),
       });
   }
-  // The support ticket emails (ADMIN-2h2), shared pictures (IDEAS-2f) and "Tell me when you open
-  // here" (G5a) read the database too.
+  // The support ticket emails (ADMIN-2h2), shared pictures (IDEAS-2f) and the email workers
+  // (WAITLIST-2, CONFIRM-1) read the database too.
   return (
     picturePreviewHandlerFor(url, environment) ??
     supportHandlerFor(url, environment) ??
-    openingListHandlerFor(url, environment)
+    emailWorkerHandlerFor(url, environment)
   );
 }
 
 /**
- * The handlers for the email workers that share the notification worker's settings: the opening
- * emails of "Tell me when you open here" (G5a; joining that list ended on 30 Nov 2026, MARKETS-3),
- * the waiting list's staff emails (WAITLIST-2) and the confirm reminders (CONFIRM-1). All send to
- * Mailpit.
+ * The handlers for the email workers that share the notification worker's settings: the waiting
+ * list's staff emails (WAITLIST-2) and the confirm reminders (CONFIRM-1). Both send to Mailpit.
  *
  * @param url - the request's address
  * @param environment - the VITE_ values
  * @returns the function that answers it, or null for every other address
  */
-function openingListHandlerFor(
+function emailWorkerHandlerFor(
   url: string | undefined,
   environment: Record<string, string>,
 ): FunctionHandler | null {
-  if (url === '/api/opening-emails') {
-    return (request) => handleOpeningEmails(request, notificationEmailOptions(environment));
-  }
   // The staff email for each new person on the waiting list (WAITLIST-2), with the same options.
   if (url === '/api/waitlist-alerts') {
     return (request) => handleWaitlistAlerts(request, notificationEmailOptions(environment));

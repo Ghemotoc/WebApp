@@ -9,18 +9,14 @@
  * - while invite_only and adults_only are on, an invitation works from a closed country too (Q6);
  * - once sign-up is public, a country outside the markets or an unknown one still gets the sign-up
  *   form, because every country is open (Robert, 30 Nov 2026), and an under-16 in a 16-and-over
- *   country (Australia, Q19) is refused with nothing kept;
- * - the links in a "Tell me when you open here" email already sent still put the address on the
- *   list and take it off again (bundle G5, part a; joining the list ended on 30 Nov 2026 with
- *   the "not open" page, MARKETS-3);
- * - the confirm page passes axe and doesn’t scroll sideways at 390, 768 and 1440 px.
+ *   country (Australia, Q19) is refused with nothing kept.
  * How the country is faked: the local server reads an X-Fake-Country header (never on Cloudflare).
  * Test data: synthetic @example.com addresses, removed afterwards; flags and markets are put back.
  */
 import { type Page } from '@playwright/test';
 import { expect, test } from './support/test';
 
-import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
+import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { memberHomeAddressPattern } from './support/homeAddress';
 import { appPathFromEmail, waitForEmail } from './support/mailpit';
@@ -65,21 +61,6 @@ function removeAccount(address: string) {
       and id not in (select user_id from public.audit_log where user_id is not null);
     delete from auth.users where email = '${address}' and id not in (select id from public.profiles);
     update public.invites set use_count = 0 where code_hash = public.invite_code_hash('${workingInvite}');`);
-}
-
-/** A made-up link token for the list test: hex, as the server makes them. */
-const listToken = 'a1b2c3d4e5f60718293a4b5c6d7e8f90';
-
-/**
- * Puts an address on the opening list as if it had asked before 30 Nov 2026, with the token its
- * email carried (joining from the site ended then, MARKETS-3).
- *
- * @param address - the synthetic address
- */
-function putOnOpeningList(address: string) {
-  runSql(`
-    insert into public.opening_list (email, country_code, detected_country_code, language, token_hash)
-    values ('${address}', 'GB', 'GB', 'en', public.opening_list_token_hash('${listToken}'));`);
 }
 
 /** Opens sign-up to the public (after March), or closes it again. */
@@ -183,42 +164,4 @@ test.describe('country from the connection (S1-E2-10)', () => {
       );
     }
   });
-
-  test('the links in a "Tell me when you open here" email confirm the address and take it off', async ({
-    page,
-  }) => {
-    const address = `opening-gb-${Date.now()}@example.com`;
-    putOnOpeningList(address);
-    try {
-      // The confirm link puts the address on the list.
-      await page.goto(`/open-here/confirm#${listToken}`);
-      // The page's main heading, so a failure names what the page said instead.
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('You’re on the list');
-      // The token leaves the address bar once used.
-      await expect(page).toHaveURL(/\/open-here\/confirm$/);
-      expect(
-        runSql(
-          `select (confirmed_at is not null)::text from public.opening_list where email = '${address}'`,
-        ),
-      ).toBe('true');
-
-      // The remove link takes it off again (GDPR art. 7(3)).
-      await page.goto(`/open-here/remove#${listToken}`);
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('You’re off the list');
-      expect(runSql(`select count(*) from public.opening_list where email = '${address}'`)).toBe(
-        '0',
-      );
-    } finally {
-      runSql(`delete from public.opening_list where email = '${address}';`);
-    }
-  });
-
-  for (const view of everyView(['/open-here/confirm'])) {
-    test(`axe: ${view.address} at ${view.width} px, ${view.theme}, ${view.language}`, async ({
-      page,
-    }) => {
-      await page.setExtraHTTPHeaders({ 'X-Fake-Country': 'GB' });
-      await checkScreen(page, view);
-    });
-  }
 });
