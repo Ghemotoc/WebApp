@@ -1146,6 +1146,55 @@
         "loadFailed": "Elementele din serie nu s-au încărcat. Verifică-ți conexiunea și încearcă din nou."
       },
       "switcherOption": "{{name}} (serie)"
+    },
+    "join": {
+      "documentTitle": "Ce aduce {{title}} · Atlasul poveștii",
+      "eyebrow": "Adaugi cartea {{number}} în {{name}}",
+      "heading": "Ce aduce {{title}}",
+      "lead": "Alege pentru fiecare element: îl muți în Atlasul seriei, unde orice carte îl poate folosi, sau îl păstrezi doar în această carte.",
+      "notFound": "Cartea nu e în această serie sau nu există o asemenea serie în Atlasul tău.",
+      "nothing": "{{title}} nu are personaje, intrări în Lumea poveștii sau idei proprii de adus.",
+      "pair": {
+        "heading": "Același nume: {{name}}",
+        "lead": "Seria are deja {{name}}, la fel și această carte. Nimic nu se unește dacă nu alegi asta.",
+        "seriesSide": "În serie (din cartea {{number}})",
+        "bookSide": "În {{title}}",
+        "choiceLegend": "Ce faci",
+        "merge": "Unește-le într-unul",
+        "mergeHint": "În serie rămâne un singur {{name}}. Unde cele două diferă, alegi apoi fiecare rând.",
+        "keepBoth": "Păstrează-le pe amândouă",
+        "keepBothHint": "{{name}} din serie rămâne. Cel din această carte devine „{{newName}}”.",
+        "useSeries": "Folosește-l pe cel din serie aici",
+        "useSeriesHint": "Notițele despre {{name}} din această carte trec la Idei, așa că nu se pierde nimic.",
+        "pickLegend": "{{line}}: care rămâne",
+        "pickSeries": "Seria: {{value}}",
+        "pickBook": "Această carte: {{value}}",
+        "noLines": "Nimic completat încă.",
+        "role": "Rol",
+        "body": "Text",
+        "tags": "Etichete"
+      },
+      "bookName": "{{name}} (cartea {{number}})",
+      "ideaBody": "Notițe despre {{name}} din {{title}}:\n{{lines}}",
+      "others": {
+        "heading": "Alte elemente",
+        "moveEvery": "Mută tot",
+        "keepEvery": "Păstrează tot",
+        "legend": "{{name}}: muți sau păstrezi",
+        "move": "Mută în serie",
+        "keep": "Păstrează în carte",
+        "notYet": "Încă nu e în serie",
+        "bookOnly": "Doar în această carte"
+      },
+      "kind": {
+        "character": "Personaj",
+        "entry": "Lumea poveștii",
+        "idea": "Idee"
+      },
+      "add": "Adaugă în serie",
+      "back": "Înapoi",
+      "stays": "Firul poveștii, planurile capitolelor și pagina de marketing rămân mereu la carte.",
+      "failed": "Cartea nu a fost adăugată. Verifică-ți conexiunea și încearcă din nou."
     }
   },
   "download": {

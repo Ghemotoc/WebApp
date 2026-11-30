@@ -11,7 +11,7 @@
  * Who uses it: CoverSection, only in Story settings and only while canva_covers and
  * picture_uploads are on. What it opens: /canva/start (CanvaStartPage).
  */
-import { useTranslation } from 'react-i18next';
+import { useCanvaTranslation } from '@/features/canva/registerCanvaTranslations';
 
 /**
  * Renders the link and its note.
@@ -20,7 +20,7 @@ import { useTranslation } from 'react-i18next';
  * @returns the link
  */
 export function CanvaCoverLink({ storyId }: { storyId: string }) {
-  const { t } = useTranslation('writing');
+  const { t } = useCanvaTranslation();
   return (
     <div className="flex flex-col gap-2">
       <div>
@@ -30,11 +30,11 @@ export function CanvaCoverLink({ storyId }: { storyId: string }) {
           rel="noopener"
           className="inline-flex min-h-12 flex-wrap items-center gap-x-2 rounded-full button-glass px-6 type-body font-semibold no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus-ring)"
         >
-          {t('canva.design')}
-          <span className="type-meta font-normal text-ink-muted">{t('canva.newTab')}</span>
+          {t('canva:design')}
+          <span className="type-meta font-normal text-ink-muted">{t('canva:newTab')}</span>
         </a>
       </div>
-      <p className="m-0 type-meta text-ink-muted">{t('canva.note')}</p>
+      <p className="m-0 type-meta text-ink-muted">{t('canva:note')}</p>
     </div>
   );
 }

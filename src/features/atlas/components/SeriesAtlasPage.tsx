@@ -7,11 +7,12 @@
  * settings, the private note and the "Free while we test" notice. Then "Books, in order": one card
  * per book with Earlier and Later. Series settings opens the settings box under the books.
  * (The series' shared characters, places and ideas come with PREMIUM-2b.)
+ * Add a story then opens "What <book> brings" for that story (PREMIUM-2c, board E41).
  * Who calls it: src/app/router.tsx. What it calls: useSeriesAtlas → series_atlas() and the series
  * changes, useMyStories for the covers, SeriesBookRow, SeriesAddStoryDialog, SeriesSettings.
  */
 import { useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
@@ -26,6 +27,7 @@ import { useMyStories } from '@/features/writing/hooks/useMyStories';
 
 import type { SeriesAtlas } from '../api/series';
 import { useSeriesAtlas } from '../hooks/useSeries';
+import { joinAddress } from '../lib/seriesJoin';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { SeriesAddStoryDialog } from './SeriesAddStoryDialog';
@@ -120,6 +122,8 @@ function SeriesAtlasBody({
   change: ReturnType<typeof useSeriesAtlas>['change'];
 }) {
   const { t } = useAtlasTranslation();
+  const navigate = useNavigate();
+  const { stories } = useMyStories();
   const [isAdding, setIsAdding] = useState(false);
   const [showsSettings, setShowsSettings] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -149,7 +153,12 @@ function SeriesAtlasBody({
       <SeriesAddStoryDialog
         isOpen={isAdding}
         onClose={() => setIsAdding(false)}
-        addStory={async (storyId) => change((changers) => changers.addStory(storyId))}
+        addStory={async (storyId) => {
+          // The story joins at the end, then "What it brings" lets the writer choose (E41).
+          await change((changers) => changers.addStory(storyId));
+          const added = stories.find((story) => story.id === storyId);
+          if (added !== undefined) await navigate(joinAddress(atlas.series.slug, added.slug));
+        }}
       />
     </>
   );

@@ -15267,6 +15267,55 @@ COMMENT ON FUNCTION "public"."apply_picture_decision"() IS 'Trigger: a decided p
 
 
 
+CREATE OR REPLACE FUNCTION "public"."apply_series_join"("series_slug" "text", "story_slug" "text", "choices" "jsonb") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  found record;
+  choice jsonb;
+  item_story uuid;
+begin
+  -- Step 1: a signed-in writer, their own book in their own series.
+  if (select auth.uid()) is null then
+    raise exception 'Sign in to change your Atlas.' using errcode = 'insufficient_privilege';
+  end if;
+  select * into found from public.join_book_of_series(series_slug, story_slug);
+  if found.book_id is null then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  -- Step 2: anything that changes the series is premium (PREMIUM-1; open to all while we test).
+  if exists (select 1 from jsonb_array_elements(coalesce(choices -> 'items', '[]'::jsonb)) as one
+             where one ->> 'choice' = 'move')
+     or exists (select 1 from jsonb_array_elements(coalesce(choices -> 'same_name', '[]'::jsonb)) as one
+                where one ->> 'choice' <> 'keep_both') then
+    perform public.require_series_premium();
+  end if;
+  -- Step 3: the same-name pairs first, so a renamed or replaced item isn't moved twice.
+  for choice in select value from jsonb_array_elements(coalesce(choices -> 'same_name', '[]'::jsonb)) loop
+    perform public.join_same_name_choice(found.book_id, found.target_series_id, choice);
+  end loop;
+  -- Step 4: the other items the writer moves; the ones they keep need nothing.
+  for choice in select value from jsonb_array_elements(coalesce(choices -> 'items', '[]'::jsonb))
+                where value ->> 'choice' = 'move' loop
+    item_story := public.my_series_item_home(choice ->> 'kind', (choice ->> 'id')::uuid);
+    if item_story is distinct from found.book_id then
+      raise exception 'That item is not in this book.' using errcode = 'check_violation', hint = 'not_this_book';
+    end if;
+    perform public.move_plan_item_to_series(choice ->> 'kind', (choice ->> 'id')::uuid);
+  end loop;
+  return jsonb_build_object('outcome', 'ok');
+end;
+$$;
+
+
+ALTER FUNCTION "public"."apply_series_join"("series_slug" "text", "story_slug" "text", "choices" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."apply_series_join"("series_slug" "text", "story_slug" "text", "choices" "jsonb") IS 'Add to the series: applies the writer''s choices for what a joining book brings, all at once (PREMIUM-2c, board E41).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."apply_support_change"("ticket" "public"."support_tickets", "field" "text", "before_value" "jsonb", "after_value" "jsonb") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -31919,6 +31968,26 @@ COMMENT ON FUNCTION "public"."item_for_public_address"("address" "text") IS 'Int
 
 
 
+CREATE OR REPLACE FUNCTION "public"."join_book_of_series"("series_slug" "text", "story_slug" "text", OUT "book_id" "uuid", OUT "target_series_id" "uuid") RETURNS "record"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select books.story_id, series.id
+  from public.story_series as series
+  join public.story_series_stories as books on books.series_id = series.id
+  where series.slug = join_book_of_series.series_slug
+    and series.user_id = (select auth.uid())
+    and books.story_id = public.my_live_story_id(join_book_of_series.story_slug);
+$$;
+
+
+ALTER FUNCTION "public"."join_book_of_series"("series_slug" "text", "story_slug" "text", OUT "book_id" "uuid", OUT "target_series_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."join_book_of_series"("series_slug" "text", "story_slug" "text", OUT "book_id" "uuid", OUT "target_series_id" "uuid") IS 'Internal: the caller''s book in the caller''s series, by addresses (PREMIUM-2c).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."join_class_competition"("target_competition_id" "uuid") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -31988,6 +32057,60 @@ COMMENT ON FUNCTION "public"."join_class_space"("code" "text") IS 'Joins a class
 
 
 
+CREATE OR REPLACE FUNCTION "public"."join_merge_character"("series_item_id" "uuid", "book_item_id" "uuid", "picks" "jsonb") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  mine public.story_characters;
+  merged_sheet jsonb;
+  sheet_key text;
+begin
+  select * into mine from public.story_characters where id = book_item_id;
+  -- Step 1: start from the series sheet, add the lines only the book has.
+  select mine.sheet || theirs.sheet into merged_sheet
+  from public.story_characters as theirs where theirs.id = series_item_id;
+  -- Step 2: the lines the writer picked from the book.
+  for sheet_key in select key from jsonb_each_text(coalesce(picks, '{}'::jsonb))
+                   where value = 'book' and key like 'sheet.%' loop
+    merged_sheet := merged_sheet || jsonb_build_object(substr(sheet_key, 7), mine.sheet -> substr(sheet_key, 7));
+  end loop;
+  merged_sheet := jsonb_strip_nulls(merged_sheet);
+  -- Step 3: save the merged character; the role comes from the book only when picked.
+  update public.story_characters
+  set sheet = merged_sheet,
+      role = case when picks ->> 'role' = 'book' then mine.role else role end
+  where id = series_item_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."join_merge_character"("series_item_id" "uuid", "book_item_id" "uuid", "picks" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."join_merge_character"("series_item_id" "uuid", "book_item_id" "uuid", "picks" "jsonb") IS 'Internal: Merge into one: the series character takes the lines the writer picked from the book''s (PREMIUM-2c, board E41).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."join_merge_entry"("series_item_id" "uuid", "book_item_id" "uuid", "picks" "jsonb") RETURNS "void"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  update public.story_bible_entries as theirs
+  set body = case when picks ->> 'body' = 'book' then mine.body else theirs.body end,
+      tags = case when picks ->> 'tags' = 'book' then mine.tags else theirs.tags end
+  from public.story_bible_entries as mine
+  where theirs.id = series_item_id and mine.id = book_item_id;
+$$;
+
+
+ALTER FUNCTION "public"."join_merge_entry"("series_item_id" "uuid", "book_item_id" "uuid", "picks" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."join_merge_entry"("series_item_id" "uuid", "book_item_id" "uuid", "picks" "jsonb") IS 'Internal: Merge into one for a Story world entry (PREMIUM-2c, board E41).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."join_opening_list"("payload" "text", "signature" "text") RETURNS "text"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -32039,6 +32162,162 @@ ALTER FUNCTION "public"."join_opening_list"("payload" "text", "signature" "text"
 
 
 COMMENT ON FUNCTION "public"."join_opening_list"("payload" "text", "signature" "text") IS 'Puts an address on the "tell me when you open here" list; only a payload signed by our server (G5a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."join_other_items"("book_id" "uuid", "same_name_ids" "uuid"[]) RETURNS SETOF "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  (select jsonb_build_object('kind', 'character', 'id', id, 'name', name)
+   from public.story_characters
+   where story_id = book_id and series_id is null and not (id = any(same_name_ids))
+   order by name)
+  union all
+  (select jsonb_build_object('kind', 'entry', 'id', id, 'name', title)
+   from public.story_bible_entries
+   where story_id = book_id and series_id is null and not (id = any(same_name_ids))
+   order by title)
+  union all
+  (select jsonb_build_object('kind', 'idea', 'id', id, 'name', body)
+   from public.story_ideas
+   where story_id = book_id and series_id is null
+   order by created_at);
+$$;
+
+
+ALTER FUNCTION "public"."join_other_items"("book_id" "uuid", "same_name_ids" "uuid"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."join_other_items"("book_id" "uuid", "same_name_ids" "uuid"[]) IS 'Internal: a joining book''s own items that have no same-name partner in the series (PREMIUM-2c, board E41).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."join_same_name_characters"("book_id" "uuid", "target_series_id" "uuid") RETURNS SETOF "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'kind', 'character',
+    'book_item', jsonb_build_object('id', mine.id, 'name', mine.name, 'role', mine.role, 'sheet', mine.sheet),
+    'series_item', jsonb_build_object('id', match.id, 'name', match.name, 'role', match.role,
+      'sheet', match.sheet, 'book_number', match.position))
+  from public.story_characters as mine
+  cross join lateral (
+    select theirs.id, theirs.name, theirs.role, theirs.sheet, books.position
+    from public.story_characters as theirs
+    join public.story_series_stories as books
+      on books.story_id = theirs.story_id and books.series_id = target_series_id
+    where theirs.series_id = target_series_id and theirs.story_id <> book_id
+      and lower(btrim(theirs.name)) = lower(btrim(mine.name))
+    order by books.position, theirs.created_at
+    limit 1) as match
+  where mine.story_id = book_id and mine.series_id is null
+  order by mine.name;
+$$;
+
+
+ALTER FUNCTION "public"."join_same_name_characters"("book_id" "uuid", "target_series_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."join_same_name_characters"("book_id" "uuid", "target_series_id" "uuid") IS 'Internal: a joining book''s characters with the same name as a series character (PREMIUM-2c, board E41).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."join_same_name_choice"("book_id" "uuid", "target_series_id" "uuid", "choice" "jsonb") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  item_kind text := choice ->> 'kind';
+  book_item_id uuid := (choice ->> 'book_id')::uuid;
+  series_item_id uuid := (choice ->> 'series_id')::uuid;
+  is_pair boolean;
+begin
+  -- Step 1: the book's own item and a series item of the same name from another book of the series.
+  select case item_kind
+    when 'character' then
+      exists (select 1 from public.story_characters as mine
+              join public.story_characters as theirs on theirs.id = series_item_id
+              where mine.id = book_item_id and mine.story_id = book_id and mine.series_id is null
+                and theirs.series_id = target_series_id and theirs.story_id <> book_id
+                and lower(btrim(theirs.name)) = lower(btrim(mine.name)))
+    when 'entry' then
+      exists (select 1 from public.story_bible_entries as mine
+              join public.story_bible_entries as theirs on theirs.id = series_item_id
+              where mine.id = book_item_id and mine.story_id = book_id and mine.series_id is null
+                and theirs.series_id = target_series_id and theirs.story_id <> book_id
+                and lower(btrim(theirs.title)) = lower(btrim(mine.title)))
+    else false end into is_pair;
+  if not coalesce(is_pair, false) then
+    raise exception 'Those two items can''t be paired.' using errcode = 'check_violation', hint = 'not_a_pair';
+  end if;
+  -- Step 2: Keep both: the book's one takes the new name the screen wrote and stays in the book.
+  if choice ->> 'choice' = 'keep_both' then
+    if item_kind = 'character' then
+      update public.story_characters set name = left(btrim(choice ->> 'new_name'), 120) where id = book_item_id;
+    else
+      update public.story_bible_entries set title = left(btrim(choice ->> 'new_name'), 200) where id = book_item_id;
+    end if;
+    return;
+  end if;
+  -- Step 3: Merge into one first takes the picked lines onto the series item.
+  if choice ->> 'choice' = 'merge' and item_kind = 'character' then
+    perform public.join_merge_character(series_item_id, book_item_id, choice -> 'picks');
+  elsif choice ->> 'choice' = 'merge' then
+    perform public.join_merge_entry(series_item_id, book_item_id, choice -> 'picks');
+  elsif choice ->> 'choice' = 'use_series' and coalesce(btrim(choice ->> 'idea_body'), '') <> '' then
+    -- Use the series one here: the book's notes become an idea in the book, so nothing is lost.
+    insert into public.story_ideas (story_id, user_id, kind, body)
+    values (book_id, (select auth.uid()), 'idea', left(btrim(choice ->> 'idea_body'), 1000));
+  elsif choice ->> 'choice' is distinct from 'use_series' then
+    raise exception 'Unknown choice.' using errcode = 'check_violation', hint = 'unknown_choice';
+  end if;
+  -- Step 4: either way the book now uses the series item instead of its own.
+  if item_kind = 'character' then
+    perform public.join_use_series_character(book_id, target_series_id, book_item_id, series_item_id);
+  else
+    perform public.join_use_series_entry(book_id, target_series_id, book_item_id, series_item_id);
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."join_same_name_choice"("book_id" "uuid", "target_series_id" "uuid", "choice" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."join_same_name_choice"("book_id" "uuid", "target_series_id" "uuid", "choice" "jsonb") IS 'Internal: one same-name choice when a book joins a series: merge, keep both or use the series one (PREMIUM-2c, board E41).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."join_same_name_entries"("book_id" "uuid", "target_series_id" "uuid") RETURNS SETOF "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'kind', 'entry',
+    'book_item', jsonb_build_object('id', mine.id, 'name', mine.title, 'body', mine.body, 'tags', to_jsonb(mine.tags)),
+    'series_item', jsonb_build_object('id', match.id, 'name', match.title, 'body', match.body,
+      'tags', to_jsonb(match.tags), 'book_number', match.position))
+  from public.story_bible_entries as mine
+  cross join lateral (
+    select theirs.id, theirs.title, theirs.body, theirs.tags, books.position
+    from public.story_bible_entries as theirs
+    join public.story_series_stories as books
+      on books.story_id = theirs.story_id and books.series_id = target_series_id
+    where theirs.series_id = target_series_id and theirs.story_id <> book_id
+      and lower(btrim(theirs.title)) = lower(btrim(mine.title))
+    order by books.position, theirs.created_at
+    limit 1) as match
+  where mine.story_id = book_id and mine.series_id is null
+  order by mine.title;
+$$;
+
+
+ALTER FUNCTION "public"."join_same_name_entries"("book_id" "uuid", "target_series_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."join_same_name_entries"("book_id" "uuid", "target_series_id" "uuid") IS 'Internal: a joining book''s Story world entries with the same title as a series entry (PREMIUM-2c, board E41).';
 
 
 
@@ -32094,6 +32373,54 @@ ALTER FUNCTION "public"."join_space"("slug" "text", "note" "text") OWNER TO "pos
 
 
 COMMENT ON FUNCTION "public"."join_space"("slug" "text", "note" "text") IS 'Joins a space, or asks its owner with an optional note, by the age rules (S1-E8-06, IDEA-20261102-9).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."join_use_series_character"("book_id" "uuid", "target_series_id" "uuid", "book_item_id" "uuid", "series_item_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  mine public.story_characters;
+begin
+  select * into mine from public.story_characters where id = book_item_id;
+  -- Step 1: the book's own details move onto its use of the series character.
+  insert into public.story_series_item_uses (series_id, story_id, user_id, item_kind, item_id,
+    first_appearance_chapter_id, show_from_chapter_id, map_x, map_y)
+  values (target_series_id, book_id, mine.user_id, 'character', series_item_id,
+    mine.first_appearance_chapter_id, mine.show_from_chapter_id, mine.map_x, mine.map_y)
+  on conflict on constraint story_series_item_uses_one_per_book do nothing;
+  -- Step 2: relationships, chapter plans and scenes name the series character now.
+  perform public.repoint_book_characters(book_id, jsonb_build_object(book_item_id::text, series_item_id::text));
+  -- Step 3: the book's own character goes (its picture with it).
+  delete from public.story_characters where id = book_item_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."join_use_series_character"("book_id" "uuid", "target_series_id" "uuid", "book_item_id" "uuid", "series_item_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."join_use_series_character"("book_id" "uuid", "target_series_id" "uuid", "book_item_id" "uuid", "series_item_id" "uuid") IS 'Internal: a joining book uses a series character in place of its own (PREMIUM-2c, board E41).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."join_use_series_entry"("book_id" "uuid", "target_series_id" "uuid", "book_item_id" "uuid", "series_item_id" "uuid") RETURNS "void"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  insert into public.story_series_item_uses (series_id, story_id, user_id, item_kind, item_id, show_from_chapter_id)
+  select target_series_id, book_id, mine.user_id, 'entry', series_item_id, mine.show_from_chapter_id
+  from public.story_bible_entries as mine where mine.id = book_item_id
+  on conflict on constraint story_series_item_uses_one_per_book do nothing;
+  delete from public.story_bible_entries where id = book_item_id;
+$$;
+
+
+ALTER FUNCTION "public"."join_use_series_entry"("book_id" "uuid", "target_series_id" "uuid", "book_item_id" "uuid", "series_item_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."join_use_series_entry"("book_id" "uuid", "target_series_id" "uuid", "book_item_id" "uuid", "series_item_id" "uuid") IS 'Internal: a joining book uses a series Story world entry in place of its own (PREMIUM-2c, board E41).';
 
 
 
@@ -50169,6 +50496,47 @@ ALTER FUNCTION "public"."series_items_to_add"("story_slug" "text") OWNER TO "pos
 
 
 COMMENT ON FUNCTION "public"."series_items_to_add"("story_slug" "text") IS 'The series characters and Story world entries a book does not use yet, for "Add from the series" (PREMIUM-2b, board E42).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."series_join_choices"("series_slug" "text", "story_slug" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  found record;
+  same_name jsonb;
+begin
+  -- Step 1: the caller's book, in the caller's series.
+  select * into found from public.join_book_of_series(series_slug, story_slug);
+  if found.book_id is null then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  -- Step 2: the same-name pairs, characters first.
+  select coalesce(jsonb_agg(pair), '[]'::jsonb) into same_name from (
+    select pair from public.join_same_name_characters(found.book_id, found.target_series_id) as pair
+    union all
+    select pair from public.join_same_name_entries(found.book_id, found.target_series_id) as pair) as pairs;
+  -- Step 3: the answer, with the other items left after the pairs.
+  return jsonb_build_object(
+    'outcome', 'ok',
+    'series', (select jsonb_build_object('slug', slug, 'name', name)
+               from public.story_series where id = found.target_series_id),
+    'book', (select jsonb_build_object('slug', stories.slug, 'title', stories.title, 'number', books.position)
+             from public.stories join public.story_series_stories as books on books.story_id = stories.id
+             where stories.id = found.book_id),
+    'same_name', same_name,
+    'others', coalesce((select jsonb_agg(item) from public.join_other_items(found.book_id,
+        array(select (pair -> 'book_item' ->> 'id')::uuid from jsonb_array_elements(same_name) as pair)) as item),
+      '[]'::jsonb));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."series_join_choices"("series_slug" "text", "story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."series_join_choices"("series_slug" "text", "story_slug" "text") IS 'What a joining book brings: same-name pairs and its other items, for the writer''s choices (PREMIUM-2c, board E41).';
 
 
 
@@ -77611,6 +77979,11 @@ REVOKE ALL ON FUNCTION "public"."apply_picture_decision"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."apply_series_join"("series_slug" "text", "story_slug" "text", "choices" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."apply_series_join"("series_slug" "text", "story_slug" "text", "choices" "jsonb") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."apply_support_change"("ticket" "public"."support_tickets", "field" "text", "before_value" "jsonb", "after_value" "jsonb") FROM PUBLIC;
 
 
@@ -79842,6 +80215,10 @@ REVOKE ALL ON FUNCTION "public"."item_for_public_address"("address" "text") FROM
 
 
 
+REVOKE ALL ON FUNCTION "public"."join_book_of_series"("series_slug" "text", "story_slug" "text", OUT "book_id" "uuid", OUT "target_series_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."join_class_competition"("target_competition_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."join_class_competition"("target_competition_id" "uuid") TO "authenticated";
 
@@ -79852,14 +80229,46 @@ GRANT ALL ON FUNCTION "public"."join_class_space"("code" "text") TO "authenticat
 
 
 
+REVOKE ALL ON FUNCTION "public"."join_merge_character"("series_item_id" "uuid", "book_item_id" "uuid", "picks" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."join_merge_entry"("series_item_id" "uuid", "book_item_id" "uuid", "picks" "jsonb") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."join_opening_list"("payload" "text", "signature" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."join_opening_list"("payload" "text", "signature" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."join_opening_list"("payload" "text", "signature" "text") TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."join_other_items"("book_id" "uuid", "same_name_ids" "uuid"[]) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."join_same_name_characters"("book_id" "uuid", "target_series_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."join_same_name_choice"("book_id" "uuid", "target_series_id" "uuid", "choice" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."join_same_name_entries"("book_id" "uuid", "target_series_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."join_space"("slug" "text", "note" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."join_space"("slug" "text", "note" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."join_use_series_character"("book_id" "uuid", "target_series_id" "uuid", "book_item_id" "uuid", "series_item_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."join_use_series_entry"("book_id" "uuid", "target_series_id" "uuid", "book_item_id" "uuid", "series_item_id" "uuid") FROM PUBLIC;
 
 
 
@@ -82344,6 +82753,11 @@ REVOKE ALL ON FUNCTION "public"."series_item_json"("item_kind" "text", "item_id"
 
 REVOKE ALL ON FUNCTION "public"."series_items_to_add"("story_slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."series_items_to_add"("story_slug" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."series_join_choices"("series_slug" "text", "story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."series_join_choices"("series_slug" "text", "story_slug" "text") TO "authenticated";
 
 
 

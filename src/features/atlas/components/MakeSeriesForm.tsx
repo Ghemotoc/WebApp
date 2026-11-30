@@ -4,7 +4,8 @@
  * The lead line, "Name of the series" (up to 120 characters), the suggestion from old plans when
  * two or more share a series name (its name filled in and its books ticked; nothing is made until
  * Next), the stories to tick and order, then "Next: what the books bring" and Cancel, and the
- * "Free while we test" notice. Next makes the series and opens its Atlas; a refusal says why in
+ * "Free while we test" notice. Next makes the series and opens "What <book> brings" for each book
+ * in turn (PREMIUM-2c, board E41), then its Atlas; a refusal says why in
  * plain words, and a free writer once premium closes sees the Premium note (board E44).
  * Who uses it: MakeSeriesDialog. What it calls: useMySeries (my_series(), series_suggestions(),
  * create_series()), useMyStories, SeriesStoryPicker, PremiumTestNotice and PremiumNote.
@@ -24,6 +25,7 @@ import { useMissingField } from '@/lib/forms/useMissingField';
 import type { MySeries, SeriesSuggestion } from '../api/series';
 import { refusalHintOf } from '../api/checkedAnswer';
 import { useMySeries } from '../hooks/useSeries';
+import { joinAddress } from '../lib/seriesJoin';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { SeriesStoryPicker } from './SeriesStoryPicker';
@@ -54,8 +56,8 @@ function failureOf(error: unknown, t: (key: string) => string): Failure {
 }
 
 /**
- * The form's state and its Next: a name, then at least one book, then create_series() and the
- * series Atlas. The button never greys out; pressed too early it says what is missing.
+ * The form's state and its Next: a name, then at least one book, then create_series() and
+ * "What the books bring" for each book (PREMIUM-2c), then the series Atlas. The button never greys out; pressed too early it says what is missing.
  *
  * @param suggestion - the old plans' series name and books to start from, if any
  * @returns the fields, what went wrong and makeSeries()
@@ -64,6 +66,7 @@ function useMakeSeriesForm(suggestion: SeriesSuggestion | undefined) {
   const { t } = useAtlasTranslation();
   const navigate = useNavigate();
   const { create } = useMySeries();
+  const { stories } = useMyStories();
   const [name, setName] = useState(suggestion?.name ?? '');
   const [chosenIds, setChosenIds] = useState<string[]>(suggestion?.storyIds ?? []);
   const [booksProblem, setBooksProblem] = useState<string | null>(null);
@@ -82,10 +85,16 @@ function useMakeSeriesForm(suggestion: SeriesSuggestion | undefined) {
       return;
     }
     setBooksProblem(null);
-    // Step 2: the database makes it (and checks every rule again), then the series Atlas opens.
+    // Step 2: the database makes it (and checks every rule again), then "What the books bring"
+    // opens for each book in turn (board E41); a book with nothing of its own is skipped there.
     setIsSaving(true);
     try {
-      await navigate(`/plan/series/${await create(name, chosenIds)}`);
+      const seriesSlug = await create(name, chosenIds);
+      const bookSlugs = chosenIds.map((id) => stories.find((story) => story.id === id)?.slug ?? '');
+      const [firstSlug = '', ...rest] = bookSlugs.filter((slug) => slug !== '');
+      const address =
+        firstSlug === '' ? `/plan/series/${seriesSlug}` : joinAddress(seriesSlug, firstSlug, rest);
+      await navigate(address);
     } catch (error: unknown) {
       setFailure(failureOf(error, t));
     } finally {

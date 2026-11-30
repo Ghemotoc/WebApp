@@ -70,8 +70,8 @@ export function useSeriesItemsToAdd(storySlug: string, isWanted: boolean) {
  * are read again, because a series item shows in every book that uses it.
  *
  * @param storySlug - the book open now
- * @returns moveToSeries() and addToBook(); both throw when the database refuses (hint "premium"
- *   once premium closes)
+ * @returns moveToSeries() and addToBook(), which throw when the database refuses (hint "premium"
+ *   once premium closes), and refresh() for a change made elsewhere (a book joining, PREMIUM-2c)
  */
 export function useSeriesItemChangers(storySlug: string) {
   const { userId } = useSession();
@@ -93,6 +93,7 @@ export function useSeriesItemChangers(storySlug: string) {
   }
 
   return {
+    refresh,
     /** Puts one of this book's items into the series. */
     moveToSeries: async (kind: SeriesItemKind, itemId: string) => {
       await moveItemToSeries(await requireClient(), kind, itemId);

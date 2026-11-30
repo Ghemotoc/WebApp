@@ -1146,6 +1146,55 @@
         "loadFailed": "The series items didn’t load. Check your connection and try again."
       },
       "switcherOption": "{{name}} (series)"
+    },
+    "join": {
+      "documentTitle": "What {{title}} brings · Story Atlas",
+      "eyebrow": "Adding book {{number}} to {{name}}",
+      "heading": "What {{title}} brings",
+      "lead": "Choose for each item: move it into the series Atlas, where every book can use it, or keep it in this book only.",
+      "notFound": "This book isn't in that series, or there is no such series in your Atlas.",
+      "nothing": "{{title}} has no characters, Story world entries or ideas of its own to bring.",
+      "pair": {
+        "heading": "Same name: {{name}}",
+        "lead": "The series has a {{name}}, and so does this book. Nothing is merged unless you choose it.",
+        "seriesSide": "In the series (from book {{number}})",
+        "bookSide": "In {{title}}",
+        "choiceLegend": "What to do",
+        "merge": "Merge into one",
+        "mergeHint": "One {{name}} in the series. Where the two differ, you pick each line next.",
+        "keepBoth": "Keep both",
+        "keepBothHint": "The series {{name}} stays. The one from this book becomes “{{newName}}”.",
+        "useSeries": "Use the series one here",
+        "useSeriesHint": "The notes on {{name}} from this book move to Ideas, so nothing is lost.",
+        "pickLegend": "{{line}}: which one stays",
+        "pickSeries": "Series: {{value}}",
+        "pickBook": "This book: {{value}}",
+        "noLines": "Nothing filled in yet.",
+        "role": "Role",
+        "body": "Text",
+        "tags": "Tags"
+      },
+      "bookName": "{{name}} (book {{number}})",
+      "ideaBody": "Notes on {{name}} from {{title}}:\n{{lines}}",
+      "others": {
+        "heading": "Other items",
+        "moveEvery": "Move every item",
+        "keepEvery": "Keep every item",
+        "legend": "{{name}}: move or keep",
+        "move": "Move into the series",
+        "keep": "Keep in the book",
+        "notYet": "Not in the series yet",
+        "bookOnly": "Only in this book"
+      },
+      "kind": {
+        "character": "Character",
+        "entry": "Story world",
+        "idea": "Idea"
+      },
+      "add": "Add to the series",
+      "back": "Back",
+      "stays": "Storyline, chapter plans and the marketing page always stay with the book.",
+      "failed": "The book wasn't added. Check your connection and try again."
     }
   },
   "download": {

@@ -757,6 +757,16 @@ const writeRoutes: RouteObject[] = [
       return { Component: SeriesAtlasPage };
     },
   },
+  // What a book brings when it joins a series (PREMIUM-2c, board E41): Make a series and Add a
+  // story send the writer here, one book at a time.
+  {
+    path: '/plan/series/:seriesSlug/add/:storySlug',
+    HydrateFallback: () => null,
+    lazy: async () => {
+      const { SeriesJoinPage } = await import('@/features/atlas/components/SeriesJoinPage');
+      return { Component: SeriesJoinPage };
+    },
+  },
   // The reader's series page (PREMIUM-2a, board B20); a book above the reader's age isn't listed.
   {
     path: '/series/:seriesSlug',

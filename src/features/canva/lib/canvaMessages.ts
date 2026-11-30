@@ -23,10 +23,10 @@ export interface CanvaMessage {
  * @returns the message
  */
 export function canvaFailureMessage(error: unknown): CanvaMessage {
-  if (error instanceof CanvaError) return { key: `writing:canva.failed.${error.failure}` };
+  if (error instanceof CanvaError) return { key: `canva:failed.${error.failure}` };
   if (error instanceof PictureUploadError) {
     const picture = pictureFailureMessage(error);
     return { key: `common:${picture.key}`, values: picture.values };
   }
-  return { key: 'writing:canva.failed.unreachable' };
+  return { key: 'canva:failed.unreachable' };
 }

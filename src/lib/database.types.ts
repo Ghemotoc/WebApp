@@ -13841,6 +13841,10 @@ export type Database = {
         Returns: Json;
       };
       answer_writer_spotlight: { Args: { agrees: boolean; spotlight_id: string }; Returns: string };
+      apply_series_join: {
+        Args: { choices: Json; series_slug: string; story_slug: string };
+        Returns: Json;
+      };
       apply_support_change: {
         Args: {
           after_value: Json;
@@ -16167,10 +16171,53 @@ export type Database = {
           owner_user_id: string;
         }[];
       };
+      join_book_of_series: {
+        Args: { series_slug: string; story_slug: string };
+        Returns: Record<string, unknown>;
+      };
       join_class_competition: { Args: { target_competition_id: string }; Returns: Json };
       join_class_space: { Args: { code: string }; Returns: Json };
+      join_merge_character: {
+        Args: { book_item_id: string; picks: Json; series_item_id: string };
+        Returns: undefined;
+      };
+      join_merge_entry: {
+        Args: { book_item_id: string; picks: Json; series_item_id: string };
+        Returns: undefined;
+      };
       join_opening_list: { Args: { payload: string; signature: string }; Returns: string };
+      join_other_items: { Args: { book_id: string; same_name_ids: string[] }; Returns: Json[] };
+      join_same_name_characters: {
+        Args: { book_id: string; target_series_id: string };
+        Returns: Json[];
+      };
+      join_same_name_choice: {
+        Args: { book_id: string; choice: Json; target_series_id: string };
+        Returns: undefined;
+      };
+      join_same_name_entries: {
+        Args: { book_id: string; target_series_id: string };
+        Returns: Json[];
+      };
       join_space: { Args: { note?: string; slug: string }; Returns: Json };
+      join_use_series_character: {
+        Args: {
+          book_id: string;
+          book_item_id: string;
+          series_item_id: string;
+          target_series_id: string;
+        };
+        Returns: undefined;
+      };
+      join_use_series_entry: {
+        Args: {
+          book_id: string;
+          book_item_id: string;
+          series_item_id: string;
+          target_series_id: string;
+        };
+        Returns: undefined;
+      };
       join_waitlist_at_sign_up: {
         Args: { new_user_id: string; sign_up_data: Json };
         Returns: undefined;
@@ -18685,6 +18732,7 @@ export type Database = {
         Returns: Json;
       };
       series_items_to_add: { Args: { story_slug: string }; Returns: Json };
+      series_join_choices: { Args: { series_slug: string; story_slug: string }; Returns: Json };
       series_listed_book: { Args: { target_story_id: string }; Returns: boolean };
       series_slug_for: { Args: { name: string }; Returns: string };
       series_suggestions: { Args: Record<PropertyKey, never>; Returns: Json };

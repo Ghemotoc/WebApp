@@ -10,7 +10,7 @@
  * Who uses it: CanvaStartPage and CanvaReturnPage. What it calls: WritingBreadcrumb, MetaLine.
  */
 import type { ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useCanvaTranslation } from '@/features/canva/registerCanvaTranslations';
 import { Link } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
@@ -45,18 +45,18 @@ export interface CanvaTripPageProps {
  * @returns the crumbs
  */
 function useTripCrumbs(backSlug: string | null): WritingCrumb[] {
-  const { t } = useTranslation('writing');
+  const { t } = useCanvaTranslation();
   const first: WritingCrumb =
     backSlug === null
       ? { label: t('breadcrumb.writing'), to: '/write' }
       : { label: t('settings.heading'), to: `/write/s/${backSlug}/settings` };
-  return [first, { label: t('canva.crumbCover') }];
+  return [first, { label: t('canva:crumbCover') }];
 }
 
 /** The header: the state, the heading, the line and the way back (D10 and D11). */
 function TripHeader(props: Omit<CanvaTripPageProps, 'aside' | 'children'>) {
   const { heading, line, state, backSlug, isBackMain = false } = props;
-  const { t } = useTranslation('writing');
+  const { t } = useCanvaTranslation();
   const backAddress = backSlug === null ? '/write' : `/write/s/${backSlug}/settings`;
   const backVariant = isBackMain ? 'primary' : 'secondary';
   return (
@@ -69,7 +69,7 @@ function TripHeader(props: Omit<CanvaTripPageProps, 'aside' | 'children'>) {
       )}
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <Link to={backAddress} className={buttonClassName({ variant: backVariant, size: 'md' })}>
-          {backSlug === null ? t('canva.backToWriting') : t('canva.backToSettings')}
+          {backSlug === null ? t('canva:backToWriting') : t('canva:backToSettings')}
         </Link>
       </div>
     </header>
@@ -83,11 +83,11 @@ function TripHeader(props: Omit<CanvaTripPageProps, 'aside' | 'children'>) {
  */
 export function CanvaTripPage(props: CanvaTripPageProps) {
   const { aside, children, ...header } = props;
-  const { t } = useTranslation('writing');
+  const { t } = useCanvaTranslation();
   const crumbs = useTripCrumbs(props.backSlug);
   return (
     <PageContainer className="tmc-rise flex flex-col gap-8 pt-6 pb-12 md:gap-12 lg:gap-16 lg:pt-12 lg:pb-20">
-      <title>{t('canva.documentTitle')}</title>
+      <title>{t('canva:documentTitle')}</title>
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-16">
         <div className="flex flex-col gap-3">
           <WritingBreadcrumb crumbs={crumbs} />

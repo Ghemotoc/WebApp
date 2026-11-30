@@ -190,6 +190,7 @@ Every section, in the order it was built (QA-5, finding R4). Search this list fo
 - [One premium check and the free limits (PREMIUM-1)](#one-premium-check-and-the-free-limits-premium-1)
 - [A writer's series (PREMIUM-2a)](#a-writers-series-premium-2a)
 - [Series items shared by the books (PREMIUM-2b)](#series-items-shared-by-the-books-premium-2b)
+- [A book joins a series (PREMIUM-2c)](#a-book-joins-a-series-premium-2c)
 - [Download the Atlas (PREMIUM-3)](#download-the-atlas-premium-3)
 
 </details>
@@ -3291,6 +3292,13 @@ story_hidden_here()       stories.hidden_in_countries holds that country; never 
 - Leaving or deleting a series: `remove_series_story()` and `delete_series()` call `release_series_book()`, which gives a leaving book its own copy of every series item it used and moves items whose home book leaves to the next book, so no book loses anything.
 - Screens (board E42): `SeriesItemLabel` ("From the series" or "This book only") on Characters, Relationships, Story world and Ideas; `SeriesListTools` (the filter and count line, `lib/seriesFilter.ts`); `AddFromSeriesDialog`; `SeriesShareLine` ("Shared with 2 books" or Move into the series); the side menu's Series link and the story picker's "(series)" options. Hooks in `hooks/useSeriesItems.ts`, calls in `api/seriesItems.ts`. A whole-series Atlas PDF prints each series item once (`lib/atlasPdfPlan.ts`).
 - Tests: `supabase/tests/database/445-series-atlas.test.sql`, `src/features/atlas/lib/seriesFilter.test.ts`, `src/features/atlas/lib/atlasPdfPlan.test.ts`, `e2e/atlas-series-items.spec.ts`.
+
+## A book joins a series (PREMIUM-2c)
+
+- Where it starts: Next in Make a series (`MakeSeriesForm`) opens "What <book> brings" for each chosen book in turn (`/plan/series/<series>/add/<book>?next=<the others>`), and Add a story on the series Atlas (`SeriesAtlasPage`) opens it for the story just added. The page is `SeriesJoinPage` (board E41); a book with nothing of its own goes straight on (`lib/seriesJoin.ts`).
+- What it shows: same-name pairs first (`SeriesJoinPairCard`: the series one and the book's one side by side, `SeriesJoinSide`), with Merge into one (a pick per differing line, `SeriesJoinMergePicks`), Keep both (the book's one becomes "<name> (book N)") or Use the series one here (the book's lines are kept as an idea). Then `SeriesJoinOthers`: Move into the series or Keep in the book per item, Move every item and Keep every item; characters and places move by default, ideas stay. Nothing changes until Add to the series (`SeriesJoinForm`).
+- How one click travels: `hooks/useSeriesJoin.ts` → `api/seriesJoin.ts` → `series_join_choices()` and `apply_series_join()` (`supabase/migrations/…_premium2c_book_joins.sql`). The second applies every choice in one transaction: merge, rename or replace each pair (`join_same_name_choice()`; the book then uses the series item and its relationships and chapter plans name it), then `move_plan_item_to_series()` for the items moved. Moving or merging checks premium; Keep both and Keep in the book don't. The "(book N)" name and the idea's text are written by the screen in the writer's language.
+- Tests: `supabase/tests/database/446-series-join.test.sql`, `src/features/atlas/lib/seriesJoin.test.ts`, `e2e/atlas-series-join.spec.ts`.
 
 ## Download the Atlas (PREMIUM-3)
 

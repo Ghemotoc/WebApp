@@ -8,7 +8,7 @@
  * when the writer comes back to the tab, not after something they did on this page.
  * Who shows it: StorySettingsPage, under the cover section. What it calls: StoryCoverArt.
  */
-import { useTranslation } from 'react-i18next';
+import { useCanvaTranslation } from '@/features/canva/registerCanvaTranslations';
 
 import { automaticCoverFor } from '@/components/covers/automaticCover';
 import { DrawnCover } from '@/components/covers/DrawnCover';
@@ -25,7 +25,7 @@ interface ArrivedCoverNoteProps {
  * @returns the note
  */
 export function ArrivedCoverNote({ story }: ArrivedCoverNoteProps) {
-  const { t } = useTranslation('writing');
+  const { t } = useCanvaTranslation();
   return (
     <div
       role="status"
@@ -44,7 +44,7 @@ export function ArrivedCoverNote({ story }: ArrivedCoverNoteProps) {
           />
         }
       />
-      <p className="m-0 min-w-0 flex-1 type-body text-ink-muted">{t('canva.arrived')}</p>
+      <p className="m-0 min-w-0 flex-1 type-body text-ink-muted">{t('canva:arrived')}</p>
     </div>
   );
 }

@@ -96,10 +96,10 @@ async function bringBackAndSave(correlationJwt: string, stories: MyStory[]) {
  */
 function messageFor(error: unknown): CanvaMessage {
   if (error instanceof Error && error.message === 'state_mismatch') {
-    return { key: 'writing:canva.failed.expired' };
+    return { key: 'canva:failed.expired' };
   }
   if (error instanceof Error && error.message === 'story_not_found') {
-    return { key: 'writing:canva.failed.storyNotFound' };
+    return { key: 'canva:failed.storyNotFound' };
   }
   return canvaFailureMessage(error);
 }
@@ -142,7 +142,7 @@ export function useCanvaReturn(): CanvaReturnState {
   // Step 2: the answers that need no work, then the work's own state.
   if (answer.kind === 'cancelled') return { kind: 'cancelled', slug: tripSlug };
   if (answer.kind === 'nothing') {
-    return { kind: 'failed', message: { key: 'writing:canva.failed.invalid' }, slug: tripSlug };
+    return { kind: 'failed', message: { key: 'canva:failed.invalid' }, slug: tripSlug };
   }
   if (state.kind === 'failed') return { ...state, slug: tripSlug };
   return state;
