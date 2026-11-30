@@ -166,6 +166,10 @@ test.describe('comments on a paragraph (S1-E6-06)', () => {
     const page = await openAs(browser, 'teacher');
     for (const width of [1024, 1280, 1440]) {
       await page.setViewportSize({ width, height: 900 });
+      // The side column (from 1280 px) loads only once the window is wide enough, and the text
+      // moves over when it arrives, so measure after it is drawn (WIDE-1).
+      const side = page.getByRole('complementary', { name: 'Reading tools' });
+      if (width >= 1280) await expect(side).toBeVisible();
       const marker = markerOf(page, 2);
       await expect(marker).toBeVisible();
       const markerBox = await marker.boundingBox();
@@ -177,9 +181,7 @@ test.describe('comments on a paragraph (S1-E6-06)', () => {
       expect(markerBox.x, `${width} px`).toBeGreaterThanOrEqual(textBox.x + textBox.width);
       expect(markerBox.x + markerBox.width, `${width} px`).toBeLessThanOrEqual(width);
       // The side column (from 1280 px) starts to the right of the marker.
-      const side = page.getByRole('complementary', { name: 'Reading tools' });
       if (width >= 1280) {
-        await expect(side).toBeVisible();
         const sideBox = await side.boundingBox();
         expect(sideBox).not.toBeNull();
         if (sideBox !== null) {
