@@ -121,8 +121,6 @@
     "minutesLeft_other": "{{count}} min left",
     "edited": "edited {{date}}",
     "untitled": "Untitled chapter",
-    "endOfChapter": "End of chapter {{number}}",
-    "endOfChapterOf": "End of chapter {{number}} of {{total}}",
     "readNext": "Next: chapter {{number}}",
     "latestChapter": "That’s the latest chapter so far.",
     "endOfStory": "That’s the end of the story.",

@@ -135,7 +135,8 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     await page.getByRole('link', { name: 'Next: chapter 2' }).click();
     await expect(page).toHaveURL(`/s/${slug}/readerc3`);
     await expect(page.locator('header').getByText('Chapter 2', { exact: true })).toBeVisible();
-    await expect(page.getByText('End of chapter 2')).toBeVisible();
+    // WIDE-6: no "End of chapter" line, only the row of Like, Comment and the way on.
+    await expect(page.getByText(/^End of chapter/)).toHaveCount(0);
     await expect(page.getByText('That’s the latest chapter so far.')).toBeVisible();
     await expect(chapterNav(page).getByRole('link', { name: /^Next chapter/ })).toHaveCount(0);
     await expect(chapterBar(page).getByRole('link', { name: /^Next chapter/ })).toHaveCount(0);
@@ -149,6 +150,28 @@ test.describe('chapter reader (S1-E4-01a)', () => {
       .getByRole('link', { name: /^Back to / })
       .click();
     await expect(page).toHaveURL(`/s/${slug}`);
+  });
+
+  test('the chapter ends with one row: Like and Comment on the left, Next on the right (WIDE-6)', async ({
+    browser,
+  }) => {
+    const page = await openAsPersona(browser, 'teacher', `/s/${slug}/readera1`);
+    const comment = page.getByRole('button', { name: 'Comment on the chapter' });
+    const next = page.getByRole('link', { name: 'Next: chapter 2' });
+    // Wide: one row, Comment on the left of Next and level with it.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await next.scrollIntoViewIfNeeded();
+    const commentBox = await boxOf(comment);
+    const nextBox = await boxOf(next);
+    expect(Math.abs(commentBox.y - nextBox.y)).toBeLessThan(4);
+    expect(nextBox.x).toBeGreaterThan(commentBox.x);
+    // Narrow: Next wraps to its own line below.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await next.scrollIntoViewIfNeeded();
+    const narrowComment = await boxOf(comment);
+    const narrowNext = await boxOf(next);
+    expect(narrowNext.y).toBeGreaterThan(narrowComment.y + 20);
+    await page.context().close();
   });
 
   test('About this story closes every chapter: the story, the writer and Follow (WIDE-4)', async ({
