@@ -23,6 +23,8 @@ import type { Json } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
 import { readStoredCast, type CastMember } from '@/schemas/playCast';
 
+import type { ReadSource } from '../lib/readSource';
+
 import {
   editionFactsFrom,
   storyEditionsFrom,
@@ -384,11 +386,12 @@ async function picturesFrom(
 }
 
 /**
- * Adds one to today's read total for the chapter.
+ * Adds one to today's read total for the chapter, and to the hour's and the source's (PREMIUM-4).
  *
  * @param client - the shared Supabase client
  * @param storySlug - the story's public address
  * @param chapterCode - the chapter's code
+ * @param readSource - where the read started, one of six words (lib/readSource.ts)
  * @returns true when it was counted (not for the writer's own reads)
  * Errors: throws with Supabase's message when the call fails.
  */
@@ -396,10 +399,13 @@ export async function recordChapterRead(
   client: AppSupabaseClient,
   storySlug: string,
   chapterCode: string,
+  readSource: ReadSource,
 ): Promise<boolean> {
   const { data, error } = await client.rpc('record_chapter_read', {
     story_slug: storySlug,
     chapter_code: chapterCode,
+    // One of six words, never an address (PREMIUM-4, "Where reads come from").
+    read_source: readSource,
   });
   if (error !== null) throw new Error(`Could not count the read: ${error.message}`);
   return data === true;

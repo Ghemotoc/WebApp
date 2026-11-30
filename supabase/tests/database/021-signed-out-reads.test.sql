@@ -99,6 +99,9 @@ select results_eq(
        ('chapter_reads', 0::bigint),
        -- Reads by country and the per-country scores: staff only (MARKETS-2d).
        ('chapter_reads_by_country', 0::bigint),
+       -- Reads by hour and by where they started: staff only; writers through story_stats() (PREMIUM-4).
+       ('chapter_reads_by_hour', 0::bigint),
+       ('chapter_reads_by_source', 0::bigint),
        ('chapter_revisions', 0::bigint),
        ('chapter_scenes', 0::bigint),
        ('chapter_shares', 0::bigint),

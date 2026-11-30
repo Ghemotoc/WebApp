@@ -247,7 +247,8 @@
     "chaptersPublished_one": "{{count}} chapter published",
     "chaptersPublished_few": "{{count}} chapters published",
     "chaptersPublished_other": "{{count}} chapters published",
-    "lastUpdated": "last updated {{date}}"
+    "lastUpdated": "last updated {{date}}",
+    "stats": "Story stats"
   },
   "status": {
     "heading": "Status and comments",
@@ -463,7 +464,8 @@
       "followersNote": "People who follow you",
       "followersLast30": "New followers in 30 days",
       "privacyStrong": "These are totals only.",
-      "privacy": "You never see which readers opened a chapter. Any number that comes from fewer than 5 readers shows as “fewer than 5”, so nobody can be picked out."
+      "privacy": "You never see which readers opened a chapter. Any number that comes from fewer than 5 readers shows as “fewer than 5”, so nobody can be picked out.",
+      "seeAllStats": "See all stats"
     },
     "followers": {
       "eyebrow": "Followers over time",

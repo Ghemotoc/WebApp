@@ -1680,6 +1680,66 @@ export type Database = {
           },
         ];
       };
+      chapter_reads_by_hour: {
+        Row: {
+          chapter_id: string;
+          read_hour: number;
+          read_on: string;
+          total: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          chapter_id: string;
+          read_hour: number;
+          read_on: string;
+          total?: number;
+        };
+        Update: {
+          chapter_id?: string;
+          read_hour?: number;
+          read_on?: string;
+          total?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'chapter_reads_by_hour_chapter_id_fkey';
+            columns: ['chapter_id'];
+            isOneToOne: false;
+            referencedRelation: 'chapters';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      chapter_reads_by_source: {
+        Row: {
+          chapter_id: string;
+          read_on: string;
+          read_source: string;
+          total: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          chapter_id: string;
+          read_on: string;
+          read_source: string;
+          total?: number;
+        };
+        Update: {
+          chapter_id?: string;
+          read_on?: string;
+          read_source?: string;
+          total?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'chapter_reads_by_source_chapter_id_fkey';
+            columns: ['chapter_id'];
+            isOneToOne: false;
+            referencedRelation: 'chapters';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       chapter_revisions: {
         Row: {
           body: string;
@@ -17718,7 +17778,10 @@ export type Database = {
         Args: { picked_chapter_id: string; positions_before: Json; target_story_id: string };
         Returns: undefined;
       };
-      record_chapter_read: { Args: { chapter_code: string; story_slug: string }; Returns: boolean };
+      record_chapter_read: {
+        Args: { chapter_code: string; read_source?: string; story_slug: string };
+        Returns: boolean;
+      };
       record_chapter_share: {
         Args: { chapter_code: string; story_slug: string };
         Returns: boolean;
@@ -19145,6 +19208,67 @@ export type Database = {
         };
         Returns: Json;
       };
+      stats_chapters: {
+        Args: {
+          deep: boolean;
+          first_day: string;
+          last_day: string;
+          story_ids: string[];
+          writer_id: string;
+        };
+        Returns: Json;
+      };
+      stats_countries: {
+        Args: { first_day: string; last_day: string; story_ids: string[] };
+        Returns: Json;
+      };
+      stats_editions: {
+        Args: { first_day: string; last_day: string; story_ids: string[] };
+        Returns: Json;
+      };
+      stats_hours: {
+        Args: { first_day: string; last_day: string; story_ids: string[] };
+        Returns: Json;
+      };
+      stats_in_period: {
+        Args: { first_day: string; happened_at: string; last_day: string };
+        Returns: boolean;
+      };
+      stats_number: { Args: { before_total: number; now_total: number }; Returns: Json };
+      stats_raw_totals: {
+        Args: {
+          first_day: string;
+          last_day: string;
+          one_story: boolean;
+          story_ids: string[];
+          writer_id: string;
+        };
+        Returns: Json;
+      };
+      stats_read_through: {
+        Args: { first_day: string; last_day: string; target_story_id: string; writer_id: string };
+        Returns: Json;
+      };
+      stats_saves: {
+        Args: { first_day: string; last_day: string; story_ids: string[]; writer_id: string };
+        Returns: Json;
+      };
+      stats_sources: {
+        Args: { first_day: string; last_day: string; story_ids: string[] };
+        Returns: Json;
+      };
+      stats_story_scope: { Args: { story_slug: string; writer_id: string }; Returns: Json };
+      stats_totals: {
+        Args: {
+          deep: boolean;
+          first_day: string;
+          last_day: string;
+          one_story: boolean;
+          story_ids: string[];
+          writer_id: string;
+        };
+        Returns: Json;
+      };
       stop_reading_habit: { Args: Record<PropertyKey, never>; Returns: undefined };
       storage_files_to_sweep: {
         Args: { max_files?: number };
@@ -19456,6 +19580,10 @@ export type Database = {
         }[];
       };
       story_slug_for: { Args: { title: string }; Returns: string };
+      story_stats: {
+        Args: { first_day: string; last_day: string; story_slug: string };
+        Returns: Json;
+      };
       story_storyline: { Args: { story_slug: string }; Returns: Json };
       story_tag_ranks: {
         Args: { story_slug: string };

@@ -308,6 +308,13 @@ const drawings = {
       <path d="M3 6h.01M3 12h.01M3 18h.01" />
     </>
   ),
+  // Table: a grid of three rows and two columns (PREMIUM-4, board D22's "Download CSV").
+  table: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M3 10h18M3 15h18M12 4v16" />
+    </>
+  ),
   // Palette: a painter's palette with three paint dots (CALM-9, board E25's "Category colours").
   palette: (
     <>
