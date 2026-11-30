@@ -7,10 +7,10 @@
  *   local stand-in of our Pages Function) as the first answer of the country picker, and Settings
  *   shows "Romania" (MARKETS-1);
  * - while invite_only and adults_only are on, an invitation works from a closed country too (Q6);
- * - once sign-up is public with the waiting list off, a closed or unknown country sees "We're not
- *   open in your country yet" (with the list on it joins the list: waitlist-closed-markets.spec.ts),
- *   and an under-16 in a 16-and-over market (Australia, Q19) is refused with nothing kept;
- * - on the "not open" page, "Tell me when you open here" sends a confirm email whose links put the
+ * - once sign-up is public, a country outside the markets or an unknown one still gets the sign-up
+ *   form, because every country is open (Robert, 30 Nov 2026), and an under-16 in a 16-and-over
+ *   country (Australia, Q19) is refused with nothing kept;
+ * - on the "not open" page (reachable only by its address now), "Tell me when you open here" sends a confirm email whose links put the
  *   address on the list and take it off again (bundle G5, part a);
  * - the "not open" page and the confirm page pass axe and don’t scroll sideways at 390, 768 and
  *   1440 px.
@@ -153,24 +153,18 @@ test.describe('country from the connection (S1-E2-10)', () => {
     }
   });
 
-  test('once sign-up is public with the waiting list off, a closed or unknown country sees the "not open yet" page', async ({
+  test('once sign-up is public with the waiting list off, a country outside the markets or an unknown one gets the sign-up form', async ({
     page,
   }) => {
+    // Every country is open (Robert, 30 Nov 2026): nobody is sent to the "not open yet" page.
     setPublicSignUp(true);
-    // With the waiting list on, a closed country joins the list instead (MARKETS-2b;
-    // e2e/waitlist-closed-markets.spec.ts).
     runSql(`update public.feature_flags set is_enabled = false where key = 'waitlist';`);
     try {
-      await openSignUpFrom(page, 'GB', '/sign-up');
-      await expect(page).toHaveURL(/\/not-open$/);
-      await expect(
-        page.getByRole('heading', { name: 'We’re not open in this country yet' }),
-      ).toBeVisible();
-      await expect(page.getByText(/We’ll open in United Kingdom later/)).toBeVisible();
-
-      await openSignUpFrom(page, 'XX', '/sign-up');
-      await expect(page).toHaveURL(/\/not-open$/);
-      await expect(page.getByText(/we couldn’t tell which country you’re in/)).toBeVisible();
+      for (const country of ['GB', 'XX']) {
+        await openSignUpFrom(page, country, '/sign-up');
+        await expect(page.getByRole('button', { name: 'Create account' })).toBeVisible();
+        await expect(page).toHaveURL(/\/sign-up$/);
+      }
     } finally {
       setPublicSignUp(false);
       runSql(`update public.feature_flags set is_enabled = true where key = 'waitlist';`);

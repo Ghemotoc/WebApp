@@ -14,10 +14,10 @@
  * What it reads: the public flags (useFeatureFlags), the invite (useInviteCheck), the current terms
  * and privacy notice (useLegalVersions, so the sign-up records the versions shown) and the
  * country of the connection with its market (useSignUpMarket, S1-E2-10), which starts the
- * country picker, and the age rules by country (useAgeRules, MARKETS-1). Once sign-up is public,
- * a closed or unknown country joins the waiting list with its country while the list is on
- * (MARKETS-2b, S1-E11-32), and goes to /not-open only while the list is off. A working invite
- * link lets the person in from a closed country either way (INVITE-MARKET, useInviteAndMarket).
+ * country picker, and the age rules by country (useAgeRules, MARKETS-1). Every country is open
+ * (Robert, 30 Nov 2026), so useSignUpMarket never reports a closed one and the /not-open and
+ * "waits for its country" branches below no longer happen; they stay until a follow-up removes
+ * them with the opening list (MARKETS-2b, S1-E11-32; INVITE-MARKET).
  */
 import { useTranslation } from 'react-i18next';
 import { useEffect } from 'react';
