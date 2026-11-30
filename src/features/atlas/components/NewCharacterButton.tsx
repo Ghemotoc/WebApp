@@ -1,7 +1,7 @@
 /**
  * NewCharacterButton: "New character", a quiet button with the person-and-plus icon (story
  * S1-E17-08; drawn in bundle CALM-9a, boards D01 and E21), with a plain message when the character
- * couldn't be made.
+ * couldn't be made, or the Premium note when a free writer is at the free plan's limit (PREMIUM-1).
  *
  * Who uses it: CharactersPage (under the title, as the main button) and AtlasTopBar (the top row
  * of every other Atlas page, through AtlasNewCharacter). What it calls: the create function it is given.
@@ -11,6 +11,10 @@ import { useState } from 'react';
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
+import { freeLimitHint } from '@/features/premium/api/premium';
+import { FreeLimitRefusal } from '@/features/premium/components/FreeLimitRefusal';
+
+import { refusalHintOf } from '../api/checkedAnswer';
 
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
@@ -37,13 +41,16 @@ export function NewCharacterButton({
 }) {
   const { t } = useAtlasTranslation();
   const [isCreating, setIsCreating] = useState(false);
-  const [failed, setFailed] = useState(false);
+  // What went wrong: nothing, a free limit (PREMIUM-1) or anything else.
+  const [failure, setFailure] = useState<'none' | 'freeLimit' | 'other'>('none');
 
   /** Makes the character; a failure says so and lets the writer try again. */
   async function create() {
     setIsCreating(true);
-    setFailed(false);
-    await onCreate().catch(() => setFailed(true));
+    setFailure('none');
+    await onCreate().catch((error: unknown) =>
+      setFailure(refusalHintOf(error) === freeLimitHint ? 'freeLimit' : 'other'),
+    );
     setIsCreating(false);
   }
 
@@ -60,7 +67,8 @@ export function NewCharacterButton({
         <span className={isCompact ? 'sr-only' : undefined}>{t('characters.newCharacter')}</span>
       </Button>
       <div aria-live="polite">
-        {failed && <Notice tone="error">{t('characters.createFailed')}</Notice>}
+        {failure === 'other' && <Notice tone="error">{t('characters.createFailed')}</Notice>}
+        {failure === 'freeLimit' && <FreeLimitRefusal kind="characters" />}
       </div>
     </div>
   );
