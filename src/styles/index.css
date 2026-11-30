@@ -1606,25 +1606,6 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   pointer-events: none;
 }
 
-/* The private reading streak's bar in the Library (IDEAS-1b): today's minutes against the
-   target. The track has a control-coloured edge so the bar keeps 3:1 against the card (WCAG
-   1.4.11); the filled part is the primary colour. */
-.tmc-habit-progress {
-  appearance: none;
-  border: 1px solid var(--control-border);
-  border-radius: 999px;
-  background: var(--tint);
-  overflow: hidden;
-}
-.tmc-habit-progress::-webkit-progress-bar {
-  background: var(--tint);
-}
-.tmc-habit-progress::-webkit-progress-value {
-  background: var(--primary);
-}
-.tmc-habit-progress::-moz-progress-bar {
-  background: var(--primary);
-}
 /* Paragraph comments on the reader (S1-E6-06; the simplified design, bundle CALM-5, handover
    Step 4, points 1 to 3; boards New-Reader and New-PhoneReader). The marker sits over the
    paragraph's edge, so the text keeps the whole column and never moves when the counts arrive:
@@ -2661,4 +2642,15 @@ html[data-comment-bar] .tmc-quote-share-bar {
     font-size: 32px;
     line-height: 44px;
   }
+}
+
+/* Settings › Reading's preview (READSET-1, board J34-SettingsReading): a short passage on the
+   chosen paper, in the chosen typeface and size. The paper class (tmc-reading-page--…) sets
+   --paper; Black adds the night tokens through data-theme, as the reader's paper does. */
+.tmc-reading-preview {
+  padding: 24px 28px;
+  border: 1px solid var(--line-box);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  color: var(--ink);
 }

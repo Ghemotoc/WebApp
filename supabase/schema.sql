@@ -36337,6 +36337,13 @@ begin
         and reading_minutes.read_on between today - (extract(isodow from today)::integer - 1) and today),
     'minutesToday', coalesce((select reading_minutes.minutes from public.reading_minutes
       where reading_minutes.user_id = caller and reading_minutes.read_on = today), 0),
+    -- Step 3: the last seven days for the chart, a day with no reading as 0 (READSET-2).
+    'lastSevenDays', (select jsonb_agg(jsonb_build_object(
+        'day', to_char(days.day, 'YYYY-MM-DD'),
+        'minutes', coalesce(reading_minutes.minutes, 0)) order by days.day)
+      from generate_series(today - 6, today, interval '1 day') as days (day)
+      left join public.reading_minutes
+        on reading_minutes.user_id = caller and reading_minutes.read_on = days.day::date),
     'isUnder18', public.is_under_18_or_unknown(caller));
 end;
 $$;
@@ -36345,7 +36352,7 @@ $$;
 ALTER FUNCTION "public"."my_reading_habit"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."my_reading_habit"() IS 'The caller''s private reading streak, or null when it is off (IDEAS-1b).';
+COMMENT ON FUNCTION "public"."my_reading_habit"() IS 'The caller''s private reading streak with the last seven days, or null when it is off (IDEAS-1b; READSET-2).';
 
 
 
@@ -40041,6 +40048,42 @@ ALTER FUNCTION "public"."play_cast_problem"("cast_list" "jsonb") OWNER TO "postg
 
 
 COMMENT ON FUNCTION "public"."play_cast_problem"("cast_list" "jsonb") IS 'Internal: what is wrong with a play''s cast list, or null (LAYOUTS-2).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."popular_in_countries_with_members"() RETURNS SETOF "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+  -- Step 1: the countries on the setting, with their place in it so the order is kept.
+  with listed as (
+    select listed_country.code, listed_country.place
+    from public.settings,
+         jsonb_array_elements_text(settings.value) with ordinality as listed_country (code, place)
+    where settings.key = 'popular_in_countries'
+      and jsonb_typeof(settings.value) = 'array'
+  )
+  -- Step 2: keep a country only when a real, confirmed, not deleted member lives there.
+  select listed.code
+  from listed
+  where listed.code ~ '^[A-Z]{2}$'
+    and exists (
+      select 1
+      from public.profiles
+      join auth.users on users.id = profiles.id
+      where profiles.country_code = listed.code
+        and profiles.deleted_at is null
+        and users.email_confirmed_at is not null
+        and not public.is_classics_account(profiles.id)
+    )
+  order by listed.place;
+$_$;
+
+
+ALTER FUNCTION "public"."popular_in_countries_with_members"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."popular_in_countries_with_members"() IS 'The "Popular in" countries where at least one confirmed member lives: codes only, never counts (Robert, 30 Nov 2026; MARKETS-2d).';
 
 
 
@@ -79377,6 +79420,12 @@ REVOKE ALL ON FUNCTION "public"."plan_text"("raw_text" "text") FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."play_cast_problem"("cast_list" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."popular_in_countries_with_members"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."popular_in_countries_with_members"() TO "anon";
+GRANT ALL ON FUNCTION "public"."popular_in_countries_with_members"() TO "authenticated";
 
 
 
