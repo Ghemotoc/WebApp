@@ -1,1 +1,3 @@
+# About us (bundle ABOUT-1): the short address opens the landing page at /c/about.
+/about /c/about 301
 /* /index.html 200
