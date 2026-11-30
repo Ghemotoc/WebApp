@@ -185,6 +185,9 @@ test.describe('search (S1-E5-04)', () => {
     await expect(scope.getByRole('radio', { name: 'Stories' })).toBeChecked();
     await scope.getByRole('radio', { name: 'Spaces' }).click();
     await expect(page).toHaveURL(/\/search\?in=spaces$/);
+    // The router writes the address before the page draws the new choice, so wait for the chip:
+    // a search sent before then would still carry Stories.
+    await expect(scope.getByRole('radio', { name: 'Spaces' })).toBeChecked();
     // The search then opens on the Spaces tab, and the chips give way to the results tabs.
     await page
       .getByRole('searchbox', { name: 'Search stories, writers and Together' })
