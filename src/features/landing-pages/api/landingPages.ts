@@ -28,6 +28,8 @@ import {
   type PublicLandingPage,
 } from '@/schemas/landingPages';
 
+import { withBrandWords } from '../lib/brandWords';
+
 /**
  * What a page shows beside its words: the pictures by ID, each Featured block's stories by block
  * ID (null in the editor's preview, which has no published cards yet) and, from part a2b, the
@@ -116,7 +118,8 @@ export async function fetchPublicLandingPage(
   if (!parsed.success) return null;
   const pictures = await pictureViewsFromJson(client, parsed.data.pictures as unknown as Json);
   return {
-    page: parsed.data,
+    // The brand tokens ({{productName}}) are filled here, so every block shows the brand's values.
+    page: { ...parsed.data, content: withBrandWords(parsed.data.content) },
     extras: {
       pictures,
       featured: featuredStoriesFrom(parsed.data.featured),
