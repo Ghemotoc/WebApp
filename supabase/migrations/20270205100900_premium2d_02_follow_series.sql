@@ -284,7 +284,7 @@ CREATE OR REPLACE FUNCTION public.notification_category(kind notification_kind)
  LANGUAGE sql
  IMMUTABLE
  SET search_path TO ''
-AS $function$
+AS $$
   select case kind
     when 'new_chapter' then 'stories'
     when 'new_follower' then 'follows'
@@ -337,7 +337,7 @@ AS $function$
     when 'series_new_book' then 'stories'
     else 'replies'
   end;
-$function$
+$$
 ;
 
 /*
@@ -348,7 +348,7 @@ CREATE OR REPLACE FUNCTION public.default_email_delivery(kind notification_kind)
  LANGUAGE sql
  IMMUTABLE
  SET search_path TO ''
-AS $function$
+AS $$
   select case kind
     when 'comment_reply' then 'instant'
     when 'new_chapter' then 'daily'
@@ -358,7 +358,7 @@ AS $function$
     when 'new_follower' then 'daily'
     when 'comment_reactions' then 'off'
   end::public.email_delivery;
-$function$
+$$
 ;
 
 /*
@@ -369,7 +369,7 @@ CREATE OR REPLACE FUNCTION public.email_delivery_for(target_user_id uuid, kind n
  LANGUAGE sql
  STABLE SECURITY DEFINER
  SET search_path TO ''
-AS $function$
+AS $$
   select case
     when kind in ('moderation_decision', 'login_method_added', 'login_method_removed', 'class_archived',
                   'data_request_confirm', 'data_request_extended', 'data_request_copy_ready',
@@ -391,7 +391,7 @@ AS $function$
         else public.default_email_delivery(kind)::text
       end)
   end;
-$function$
+$$
 ;
 
 /*
@@ -402,7 +402,7 @@ CREATE OR REPLACE FUNCTION public.new_chapter_audience(target_story_id uuid)
  LANGUAGE sql
  STABLE SECURITY DEFINER
  SET search_path TO ''
-AS $function$
+AS $$
   with story as (
     select stories.* from public.stories
     where stories.id = target_story_id and stories.visibility <> 'private'
@@ -436,7 +436,7 @@ AS $function$
       where space_members.space_id = story.class_space_id
         and space_members.user_id = followers.user_id
         and space_members.status = 'active'));
-$function$
+$$
 ;
 
 /*
@@ -447,7 +447,7 @@ CREATE OR REPLACE FUNCTION public.public_plan_characters(target_story_id uuid, a
  LANGUAGE sql
  STABLE SECURITY DEFINER
  SET search_path TO ''
-AS $function$
+AS $$
   select coalesce(jsonb_agg(public.public_character_json(characters, 'characters' = any (areas), as_preview)
       -- PREMIUM-2d: readers see "From the series" on a series character.
       || jsonb_build_object('from_series', characters.series_id is not null)
@@ -455,7 +455,7 @@ AS $function$
   from public.book_characters(target_story_id) as characters
   where areas && array['characters', 'relationship_map', 'family_tree']
     and public.plan_item_shows(characters.id, characters.is_private, characters.show_from_chapter_id, as_preview);
-$function$
+$$
 ;
 
 /*
@@ -466,7 +466,7 @@ CREATE OR REPLACE FUNCTION public.public_plan_bible(target_story_id uuid, areas 
  LANGUAGE sql
  STABLE SECURITY DEFINER
  SET search_path TO ''
-AS $function$
+AS $$
   select coalesce(jsonb_agg(section_json order by section_position), '[]'::jsonb) from (
     select sections.position as section_position,
       jsonb_build_object('id', sections.id, 'preset', sections.preset, 'name', sections.name,
@@ -483,7 +483,7 @@ AS $function$
       and public.plan_item_shows(entries.id, entries.is_private, entries.show_from_chapter_id, as_preview)
     -- A section from the book's view has no key, so every column it shows is grouped on.
     group by sections.id, sections.position, sections.preset, sections.name) as shown_sections;
-$function$
+$$
 ;
 
 /*
@@ -494,7 +494,7 @@ CREATE OR REPLACE FUNCTION public.public_plan_json(target_story_id uuid, as_prev
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
  SET search_path TO ''
-AS $function$
+AS $$
 declare
   areas text[];
   shown public.stories;
@@ -540,7 +540,7 @@ begin
       from public.chapters
       where chapters.story_id = shown.id and public.chapter_is_readable(chapters.id)), '[]'::jsonb));
 end;
-$function$
+$$
 ;
 
 /*
@@ -551,7 +551,7 @@ CREATE OR REPLACE FUNCTION public.public_series(series_slug text)
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
  SET search_path TO ''
-AS $function$
+AS $$
 declare
   target public.story_series;
   listed_books jsonb;
@@ -609,7 +609,7 @@ begin
     -- PREMIUM-2d: Follow the series, and "In every book".
     'inEveryBook', public.series_shared_characters(target.id));
 end;
-$function$
+$$
 ;
 
 /*
@@ -620,7 +620,7 @@ CREATE OR REPLACE FUNCTION public.data_export_tables()
  LANGUAGE sql
  IMMUTABLE
  SET search_path TO ''
-AS $function$
+AS $$
   values
     ('account_deletions', true, null),
     ('account_last_used', true, null),
@@ -726,7 +726,7 @@ AS $function$
     ('writer_spotlights', true, null),
     ('writing_days', true, null),
     ('writer_ranks', false, 'worked out from the person''s published chapters, which are in the export; the rank itself shows on the profile');
-$function$
+$$
 ;
 
 /*
@@ -737,7 +737,7 @@ CREATE OR REPLACE FUNCTION public.account_deletion_rules()
  LANGUAGE sql
  IMMUTABLE
  SET search_path TO ''
-AS $function$
+AS $$
   values
     ('account_deletions', 'kept', 0, 'the record that the account was deleted, with no personal data in it'),
     ('account_last_used', 'delete', 1, null),
@@ -844,6 +844,6 @@ AS $function$
     ('writer_ranks', 'delete', 1, null),
     ('writer_spotlights', 'delete', 1, null),
     ('writing_days', 'delete', 1, null);
-$function$
+$$
 ;
 
