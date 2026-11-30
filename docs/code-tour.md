@@ -189,6 +189,7 @@ Every section, in the order it was built (QA-5, finding R4). Search this list fo
 - [The trial: Report a bug and computers only (TRIAL-1)](#the-trial-report-a-bug-and-computers-only-trial-1)
 - [One premium check and the free limits (PREMIUM-1)](#one-premium-check-and-the-free-limits-premium-1)
 - [A writer's series (PREMIUM-2a)](#a-writers-series-premium-2a)
+- [Download the Atlas (PREMIUM-3)](#download-the-atlas-premium-3)
 
 </details>
 
@@ -3279,3 +3280,11 @@ story_hidden_here()       stories.hidden_in_countries holds that country; never 
 - The reader's side: `/series/:seriesSlug` is `PublicSeriesPage` (board B20) → `public_series()`, which lists only the books this reader may see (`series_listed_book()`: readable, public, allowed for their age, not by someone blocked), so a reader of 15 never sees a 16+ book there. A story page shows "Book 2 of …" through `StorySeriesLine` → `story_series_line()`.
 - Still to come: the shared Atlas items (PREMIUM-2b), choosing what a joining book brings (2c), and the reader labels, Follow the series and "In every book" (2d).
 - Tests: `supabase/tests/database/442-series.test.sql`, `src/features/atlas/lib/seriesOrder.test.ts`, `e2e/atlas-series.spec.ts`.
+
+## Download the Atlas (PREMIUM-3)
+
+- Where it starts: "Download" at the top of At a glance (`AtlasTopBar` → `AtlasDownloadButton`) opens `AtlasDownloadDialog` (board E43). A free writer once premium closes sees the Premium note instead (`usePremium('atlas_pdf')`, board E44); while premium is open to everyone the form shows "Free while we test".
+- The form (`AtlasDownloadForm`): This book or Whole series (`AtlasDownloadScope`, only for a story in a series), the parts (`AtlasDownloadParts`), Pictures and Private notes (`AtlasDownloadSwitches`), the file's name, then Download PDF.
+- How one click travels: `hooks/useAtlasDownload.ts` → `lib/makeAtlasPdf.ts` → `api/atlasDownload.ts` → `atlas_download()` (owner only, premium `atlas_pdf`, the rows of one story or every book of its series in order, no user IDs; `supabase/migrations/…_premium3_atlas_download.sql`). Back in the browser, `lib/atlasPdfPlan.ts` picks the parts and leaves out "Only me" items when Private notes is off, the pictures that passed the picture check are loaded (others show initials), and `src/lib/pdf/planToPdf.ts` (pdfmake, loaded only then) makes the file, saved on the device as "<title> Atlas <date>.pdf". Nothing is uploaded or kept.
+- The plan's words and parts are Download my data's own (`src/features/data-export/lib/planForWord.ts`: `storyRowsFrom()`, `planPartsOf()`), so both files read alike; Download my data keeps the plan file for everyone.
+- Tests: `supabase/tests/database/443-atlas-download.test.sql`, `src/features/atlas/lib/atlasPdfPlan.test.ts`, `src/lib/pdf/storyToPdf.test.ts` (the Atlas PDF with ș and ț), `e2e/atlas-download.spec.ts`.

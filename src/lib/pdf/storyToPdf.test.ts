@@ -188,3 +188,54 @@ describe('planToPdf', () => {
     expect(pdfText(bytes)).toContain('/Lang (en-GB)');
   });
 });
+
+describe('planToPdf for the Atlas PDF (PREMIUM-3)', () => {
+  /** A plan with two characters: one with a checked picture, one with only its initials. */
+  const atlasPlan: WordPlan = {
+    title: 'Cărțile minei',
+    writerName: 'Lia Scrie',
+    userId: '',
+    languageCode: 'ro',
+    parts: [
+      {
+        heading: 'Personaje',
+        entries: [
+          {
+            title: 'Mara Rus',
+            details: [],
+            markdown: null,
+            face: { pictureKey: 'k1', initials: 'MR' },
+          },
+          {
+            title: 'Ștefan Țepeș',
+            details: [],
+            markdown: null,
+            face: { pictureKey: 'k2', initials: 'ȘȚ' },
+          },
+        ],
+      },
+    ],
+    emptyNote: 'Nimic planificat încă.',
+  };
+
+  it('builds the file with ș and ț, without a user ID line', async () => {
+    // A one-pixel PNG without an alpha channel: pdfmake splits an alpha channel in a Worker, which
+    // the test runner hasn't got; a browser has.
+    const opaquePixel = Uint8Array.from(
+      atob(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC',
+      ),
+      (character) => character.charCodeAt(0),
+    );
+    const pictures = new Map([
+      ['k1', { data: opaquePixel, type: 'png' as const, width: 1, height: 1 }],
+    ]);
+    const bytes = await planToPdf(atlasPlan, { labels, pictures });
+    const text = pdfText(bytes);
+    expect(text.startsWith('%PDF-')).toBe(true);
+    expect(text).toContain('/Lang (ro-RO)');
+    // The picture is embedded once; the other character shows its initials instead.
+    expect(text.match(/\/Subtype \/Image/g)?.length).toBe(1);
+    expect(text).not.toContain('User ID');
+  });
+});

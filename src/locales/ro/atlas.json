@@ -1100,5 +1100,45 @@
       "read": "Citește",
       "booksHeading": "Cărțile, în ordine"
     }
+  },
+  "download": {
+    "open": "Descarcă",
+    "title": "Descarcă Atlasul",
+    "what": "Ce",
+    "thisBook": "Această carte",
+    "thisBookNote": "{{title}}, cu elementele seriei pe care le folosește",
+    "wholeSeries": "Toată seria",
+    "wholeSeriesNote": "{{name}}: fiecare carte în ordine, elementele seriei o singură dată",
+    "parts": "Părți",
+    "part": {
+      "cast": "Distribuția",
+      "world": "Lumea poveștii",
+      "ideas": "Idei",
+      "storyline": "Firul poveștii",
+      "chapterPlans": "Planurile capitolelor",
+      "marketing": "Pagina de promovare"
+    },
+    "partNote": {
+      "cast": "Personajele, detaliile lor, relațiile și arborele genealogic",
+      "world": "Locuri, obiecte și fiecare secțiune a lumii",
+      "ideas": "Idei păstrate pentru mai târziu",
+      "storyline": "Evenimentele de pe cronologie, de la cel mai vechi",
+      "chapterPlans": "Rezumatul, stadiul și scenele fiecărui capitol",
+      "marketing": "Prezentarea, argumentul și publicul"
+    },
+    "partsRequired": "Bifează cel puțin o parte.",
+    "pictures": "Imagini",
+    "picturesNote": "Doar imaginile care au trecut verificarea. Celelalte arată inițialele.",
+    "private": "Notițe private",
+    "privateNote": "Notițe pe care doar tu le vezi. Oprește-le înainte să-l trimiți unui editor.",
+    "premiumSentence": "Descărcarea Atlasului va face parte din premium mai târziu.",
+    "premiumNote": "Descărcarea Atlasului face parte din premium.",
+    "fileLine": "Un PDF numit „{{fileName}}”, făcut pe acest dispozitiv. {{brand}} nu păstrează nicio copie.",
+    "submit": "Descarcă PDF",
+    "making": "Se face PDF-ul…",
+    "cancel": "Anulează",
+    "saved": "Salvat ca „{{fileName}}”.",
+    "failed": "PDF-ul nu a putut fi făcut. Încearcă din nou peste puțin timp.",
+    "atlasWord": "Atlas"
   }
 }

@@ -13680,6 +13680,8 @@ export type Database = {
       archived_rows_for_restore: { Args: { document: Json; table_name: string }; Returns: Json };
       archived_story_as_draft: { Args: { archived_story: Json }; Returns: Json };
       archived_story_document: { Args: { archived_story_id: string }; Returns: Json };
+      atlas_download: { Args: { story_slug: string; whole_series: boolean }; Returns: Json };
+      atlas_download_story_rows: { Args: { target_story_id: string }; Returns: Json };
       atlas_fold: { Args: { value: string }; Returns: string };
       atlas_picture_file_may_go: { Args: { object_name: string }; Returns: boolean };
       atlas_picture_is_public: { Args: { object_name: string }; Returns: boolean };

@@ -115,6 +115,11 @@ export interface WordPlanEntry {
   details: WordPlanDetail[];
   /** Longer text the writer wrote in the Markdown subset (ADR 0005), or null. */
   markdown: string | null;
+  /**
+   * A character's face beside its name: the picture by its key in the builder's pictures, or the
+   * initials when there is none (the Atlas PDF, PREMIUM-3). Left out everywhere else.
+   */
+  face?: { pictureKey: string; initials: string };
 }
 
 /** One part of the plan, as Story Atlas names it ("Characters", "Story bible"). */
