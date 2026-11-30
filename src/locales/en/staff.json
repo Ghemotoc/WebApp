@@ -699,16 +699,7 @@
     "admitted_other": "{{count}} people let in. They have been emailed.",
     "admitFailed": "Nobody was let in. Try again in a moment.",
     "admitMarketClosed": "Nobody was let in: someone ticked comes from a country that isn’t open yet. They stay on the list until it opens.",
-    "admitUnderAge": "Nobody was let in: someone ticked is under their country’s minimum age today. Untick them and try again.",
-    "openingList": {
-      "heading": "Waiting for a country to open",
-      "intro": "People from countries we haven’t opened who asked to hear when we do. Each confirmed address gets one email on the day its country opens, then is deleted 7 days later.",
-      "country": "Country",
-      "confirmed": "Confirmed",
-      "unconfirmed": "Not confirmed yet",
-      "none": "Nobody is waiting for a closed country.",
-      "loadFailed": "The numbers couldn’t be loaded. Refresh the page to try again."
-    }
+    "admitUnderAge": "Nobody was let in: someone ticked is under their country’s minimum age today. Untick them and try again."
   },
   "metrics": {
     "documentTitle": "Metrics · {{productName}}",
