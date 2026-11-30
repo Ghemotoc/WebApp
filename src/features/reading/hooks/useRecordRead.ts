@@ -7,13 +7,15 @@
  * (chapter codes only, nothing about the reader); when the browser blocks storage, the read is
  * still counted once per page view. The database leaves out the writer's own reads.
  * Who calls it: ChapterReaderPage, once the text is on screen.
- * What it calls: api/chapter.ts → record_chapter_read().
+ * What it calls: lib/readSource.ts for where the read started (PREMIUM-4), then api/chapter.ts →
+ * record_chapter_read().
  */
 import { useEffect } from 'react';
 
 import { getSupabaseClient } from '@/lib/supabase';
 
 import { recordChapterRead } from '../api/chapter';
+import { currentReadSource } from '../lib/readSource';
 
 /** The sessionStorage key that lists the chapters this tab has counted. */
 export const COUNTED_CHAPTERS_KEY = 'reader-counted-chapters';
@@ -58,7 +60,8 @@ export function useRecordRead(storySlug: string, chapterCode: string, isShowingT
     void (async () => {
       try {
         const client = await getSupabaseClient();
-        if (client !== null) await recordChapterRead(client, storySlug, chapterCode);
+        if (client !== null)
+          await recordChapterRead(client, storySlug, chapterCode, currentReadSource());
       } catch (error) {
         console.warn('A chapter read was not counted.', error);
       }

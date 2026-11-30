@@ -1,0 +1,153 @@
+{
+  "title": "Story stats",
+  "intro": "Every number is a total. No reader is ever named, and anything under 5 shows as fewer than 5.",
+  "breadcrumbLabel": "Where you are",
+  "writing": "Writing",
+  "everyStory": "Every story",
+  "testNotice": "Story stats beyond the dashboard totals will be part of premium later.",
+  "download": "Download CSV",
+  "fileName": "{{title}} stats {{first}} to {{last}}.csv",
+  "loading": "Loading the stats…",
+  "loadFailed": "The stats didn't load. Try again in a moment.",
+  "notFound": "This story can't be found among the stories you write.",
+  "fewerThanFive": "fewer than 5",
+  "filters": {
+    "story": "Story",
+    "period": "Period",
+    "periods": {
+      "7d": "Last 7 days",
+      "30d": "Last 30 days",
+      "90d": "Last 90 days",
+      "12m": "Last 12 months",
+      "sinceStart": "Since chapter 1",
+      "twoDates": "Two dates"
+    },
+    "from": "From",
+    "to": "To",
+    "compare": "Compare with the period before",
+    "range": "{{first}} to {{last}}",
+    "rangeCompared": "{{first}} to {{last}}, compared with {{beforeFirst}} to {{beforeLast}}",
+    "datesMissing": "Choose both dates, the first on or before the second.",
+    "premium": "Other periods, two dates and comparing with the period before come with premium."
+  },
+  "totals": {
+    "heading": "Totals",
+    "reads": "Reads",
+    "finished": "Readers who finished",
+    "finishedPercent": "Read to the end",
+    "likes": "Likes",
+    "comments": "Comments",
+    "followers": "New followers",
+    "followersFree": "Followers",
+    "shares": "Shares",
+    "up": "up {{percent}}% on the period before",
+    "down": "down {{percent}}% on the period before",
+    "same": "the same as the period before"
+  },
+  "chapters": {
+    "heading": "Chapters",
+    "note": "The same numbers as on the writer dashboard, free for every writer.",
+    "chapter": "Chapter",
+    "chapterNumber": "Chapter {{position}}",
+    "reads": "Reads",
+    "likes": "Likes",
+    "comments": "Comments",
+    "showEarlier": "Show chapters 1 to {{last}}",
+    "showFewer": "Show the last 5 chapters",
+    "empty": "No chapter is out yet."
+  },
+  "view": {
+    "label": "Show {{section}} as",
+    "chart": "Chart",
+    "table": "Table"
+  },
+  "readThrough": {
+    "heading": "Read-through",
+    "headingFree": "Read-through, chapter by chapter",
+    "note": "Of the readers who started chapter 1, the share who reached each chapter.",
+    "premium": "The share of readers who went on, chapter by chapter, comes with premium.",
+    "oneStory": "Pick one story to see its read-through.",
+    "starters": "Readers who started chapter 1 in the period: {{value}}",
+    "reached": "Readers who reached it",
+    "percent": "Share",
+    "endLabel": "{{percent}} reached chapter {{position}}",
+    "chartName": "Read-through by chapter: {{summary}}"
+  },
+  "countries": {
+    "heading": "Countries",
+    "note": "Reads by country.",
+    "item": "Country",
+    "other": "Other countries"
+  },
+  "editions": {
+    "heading": "Language editions",
+    "note": "Reads by edition of the story.",
+    "item": "Edition"
+  },
+  "places": {
+    "headingFree": "Countries and language editions",
+    "premium": "Reads by country and by edition come with premium."
+  },
+  "hours": {
+    "heading": "Best time to publish",
+    "note": "Reads by weekday and hour, Romanian time.",
+    "best": "{{day}} at {{hour}} brings the most.",
+    "premium": "Reads by weekday and hour come with premium.",
+    "fewer": "Fewer than 5",
+    "most": "Most reads",
+    "day": "Day",
+    "hour": "Hour",
+    "reads": "Reads",
+    "empty": "No reads in this period yet."
+  },
+  "rates": {
+    "heading": "Likes and comments per 100 reads",
+    "note": "Chapter by chapter, so a short chapter and a long one compare fairly.",
+    "premium": "Rates per chapter come with premium.",
+    "likes": "Likes per 100 reads",
+    "comments": "Comments per 100 reads"
+  },
+  "sources": {
+    "heading": "Where reads come from",
+    "note": "Counted when a read starts. No web address is kept.",
+    "premium": "Where reads start comes with premium.",
+    "item": "Started from",
+    "names": {
+      "discover": "Read and Home",
+      "search": "Search",
+      "tags": "Tags",
+      "shared_link": "Shared links",
+      "profile": "Writer profile",
+      "other": "Other"
+    }
+  },
+  "saves": {
+    "heading": "Saves and shares",
+    "headingFree": "Saves and shares in detail",
+    "premium": "Bookshelves, Saved for later, Library and quote cards come with premium.",
+    "bookshelves": "Added to bookshelves",
+    "savedForLater": "Saved for later",
+    "library": "Added to library",
+    "shares": "Shares",
+    "quoteCards": "Quote cards"
+  },
+  "supporters": {
+    "heading": "Supporters and earnings",
+    "title": "Starts with writer pay",
+    "body": "Supporters, reads by premium members and the share of ad money show here once writer pay begins."
+  },
+  "listEmpty": "No reads in this period yet.",
+  "reads": "Reads",
+  "csv": {
+    "section": "Section",
+    "item": "Item",
+    "value": "Value",
+    "totals": "Totals",
+    "chapters": "Chapters",
+    "countries": "Countries",
+    "editions": "Language editions",
+    "sources": "Where reads come from",
+    "saves": "Saves and shares"
+  },
+  "signedOut": "Sign in to see the stats of the stories you write."
+}

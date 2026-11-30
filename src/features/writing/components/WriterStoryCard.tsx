@@ -119,6 +119,10 @@ function StoryCardLinks({ story }: { story: MyStory }) {
         <Link to={`/write/s/${slug}/settings`} className={textLink}>
           {t('storyCard.settings')}
         </Link>
+        {/* Story stats for this story (PREMIUM-4). */}
+        <Link to={`/write/stats/${slug}`} className={textLink}>
+          {t('storyCard.stats')}
+        </Link>
         <Link to={`/s/${slug}`} className={textLink}>
           {t('storyCard.seePage')}
         </Link>

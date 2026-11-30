@@ -61,6 +61,7 @@ import { BrandTabIcon } from '@/features/branding/components/BrandTabIcon';
 import { LanguageSelect } from '@/features/language/components/LanguageSelect';
 import type { StoryStatement } from '@/features/reading/api/storyStatement';
 import { StoryFooterAbout } from '@/features/reading/components/StoryFooterAbout';
+import { useRememberReadSource } from '@/features/reading/hooks/useRememberReadSource';
 import { useTrackRoutePattern } from '@/features/errors/hooks/useTrackRoutePattern';
 import { useAccountLanguage } from '@/features/language/hooks/useAccountLanguage';
 import { useFirstVisitLanguage } from '@/features/language/hooks/useFirstVisitLanguage';
@@ -157,6 +158,8 @@ export function AppLayout() {
   useAccountAppearance();
   // Remember the page on screen for error reports (S1-E1-05).
   useTrackRoutePattern();
+  // Where a read starts, as one of six words, for Story stats (PREMIUM-4).
+  useRememberReadSource();
   // The server's title for the first page goes back to the site's name on the next (S1-E11-37).
   useServerHeadReset();
   // Check again any picture whose check couldn't run when it was uploaded (S1-E10-05).

@@ -247,7 +247,8 @@
     "chaptersPublished_one": "{{count}} capitol publicat",
     "chaptersPublished_few": "{{count}} capitole publicate",
     "chaptersPublished_other": "{{count}} de capitole publicate",
-    "lastUpdated": "actualizată la {{date}}"
+    "lastUpdated": "actualizată la {{date}}",
+    "stats": "Statisticile poveștii"
   },
   "status": {
     "heading": "Stare și comentarii",
@@ -589,7 +590,8 @@
       "followersNote": "Oamenii care te urmăresc",
       "followersLast30": "Urmăritori noi în 30 de zile",
       "privacyStrong": "Acestea sunt doar totaluri.",
-      "privacy": "Nu vezi niciodată ce cititori au deschis un capitol. Orice cifră care vine de la mai puțin de 5 cititori apare ca „mai puțin de 5”, ca nimeni să nu poată fi identificat."
+      "privacy": "Nu vezi niciodată ce cititori au deschis un capitol. Orice cifră care vine de la mai puțin de 5 cititori apare ca „mai puțin de 5”, ca nimeni să nu poată fi identificat.",
+      "seeAllStats": "Vezi toate statisticile"
     },
     "followers": {
       "eyebrow": "Urmăritori în timp",

@@ -1,0 +1,153 @@
+{
+  "title": "Statisticile poveștii",
+  "intro": "Fiecare număr este un total. Niciun cititor nu este numit, iar orice sub 5 apare ca „mai puțin de 5”.",
+  "breadcrumbLabel": "Unde te afli",
+  "writing": "Scris",
+  "everyStory": "Toate poveștile",
+  "testNotice": "Statisticile de dincolo de totalurile din panou vor face parte mai târziu din premium.",
+  "download": "Descarcă CSV",
+  "fileName": "Statistici {{title}} {{first}} – {{last}}.csv",
+  "loading": "Se încarcă statisticile…",
+  "loadFailed": "Statisticile nu s-au încărcat. Încearcă din nou peste puțin timp.",
+  "notFound": "Povestea nu se află printre poveștile pe care le scrii.",
+  "fewerThanFive": "mai puțin de 5",
+  "filters": {
+    "story": "Poveste",
+    "period": "Perioadă",
+    "periods": {
+      "7d": "Ultimele 7 zile",
+      "30d": "Ultimele 30 de zile",
+      "90d": "Ultimele 90 de zile",
+      "12m": "Ultimele 12 luni",
+      "sinceStart": "De la capitolul 1",
+      "twoDates": "Două date"
+    },
+    "from": "De la",
+    "to": "Până la",
+    "compare": "Compară cu perioada dinainte",
+    "range": "{{first}} – {{last}}",
+    "rangeCompared": "{{first}} – {{last}}, comparat cu {{beforeFirst}} – {{beforeLast}}",
+    "datesMissing": "Alege ambele date, prima în aceeași zi sau înaintea celei de-a doua.",
+    "premium": "Celelalte perioade, cele două date și comparația cu perioada dinainte vin cu premium."
+  },
+  "totals": {
+    "heading": "Totaluri",
+    "reads": "Citiri",
+    "finished": "Cititori care au terminat",
+    "finishedPercent": "Citit până la capăt",
+    "likes": "Aprecieri",
+    "comments": "Comentarii",
+    "followers": "Urmăritori noi",
+    "followersFree": "Urmăritori",
+    "shares": "Distribuiri",
+    "up": "cu {{percent}}% mai mult decât în perioada dinainte",
+    "down": "cu {{percent}}% mai puțin decât în perioada dinainte",
+    "same": "la fel ca în perioada dinainte"
+  },
+  "chapters": {
+    "heading": "Capitole",
+    "note": "Aceleași numere ca în panoul scriitorului, gratuite pentru orice scriitor.",
+    "chapter": "Capitol",
+    "chapterNumber": "Capitolul {{position}}",
+    "reads": "Citiri",
+    "likes": "Aprecieri",
+    "comments": "Comentarii",
+    "showEarlier": "Arată capitolele 1 – {{last}}",
+    "showFewer": "Arată ultimele 5 capitole",
+    "empty": "Niciun capitol nu a apărut încă."
+  },
+  "view": {
+    "label": "Arată {{section}} ca",
+    "chart": "Grafic",
+    "table": "Tabel"
+  },
+  "readThrough": {
+    "heading": "Citire până la capăt",
+    "headingFree": "Citire până la capăt, capitol cu capitol",
+    "note": "Dintre cititorii care au început capitolul 1, partea care a ajuns la fiecare capitol.",
+    "premium": "Partea cititorilor care au mers mai departe, capitol cu capitol, vine cu premium.",
+    "oneStory": "Alege o poveste ca să vezi cât se citește din ea.",
+    "starters": "Cititori care au început capitolul 1 în perioada aleasă: {{value}}",
+    "reached": "Cititori care au ajuns aici",
+    "percent": "Parte",
+    "endLabel": "{{percent}} au ajuns la capitolul {{position}}",
+    "chartName": "Citire până la capăt pe capitole: {{summary}}"
+  },
+  "countries": {
+    "heading": "Țări",
+    "note": "Citiri pe țări.",
+    "item": "Țară",
+    "other": "Alte țări"
+  },
+  "editions": {
+    "heading": "Ediții în alte limbi",
+    "note": "Citiri pe edițiile poveștii.",
+    "item": "Ediție"
+  },
+  "places": {
+    "headingFree": "Țări și ediții în alte limbi",
+    "premium": "Citirile pe țări și pe ediții vin cu premium."
+  },
+  "hours": {
+    "heading": "Cel mai bun moment de publicare",
+    "note": "Citiri pe zile ale săptămânii și ore, ora României.",
+    "best": "{{day}} la {{hour}} aduce cele mai multe.",
+    "premium": "Citirile pe zile și ore vin cu premium.",
+    "fewer": "Mai puțin de 5",
+    "most": "Cele mai multe citiri",
+    "day": "Zi",
+    "hour": "Ora",
+    "reads": "Citiri",
+    "empty": "Încă nu există citiri în această perioadă."
+  },
+  "rates": {
+    "heading": "Aprecieri și comentarii la 100 de citiri",
+    "note": "Capitol cu capitol, ca un capitol scurt și unul lung să se compare corect.",
+    "premium": "Valorile pe capitole vin cu premium.",
+    "likes": "Aprecieri la 100 de citiri",
+    "comments": "Comentarii la 100 de citiri"
+  },
+  "sources": {
+    "heading": "De unde vin citirile",
+    "note": "Se numără când începe o citire. Nu se păstrează nicio adresă web.",
+    "premium": "De unde încep citirile vine cu premium.",
+    "item": "Începută din",
+    "names": {
+      "discover": "Citește și Acasă",
+      "search": "Căutare",
+      "tags": "Etichete",
+      "shared_link": "Linkuri distribuite",
+      "profile": "Profilul scriitorului",
+      "other": "Altele"
+    }
+  },
+  "saves": {
+    "heading": "Salvări și distribuiri",
+    "headingFree": "Salvări și distribuiri în detaliu",
+    "premium": "Rafturile, Salvate pentru mai târziu, Biblioteca și cardurile cu citate vin cu premium.",
+    "bookshelves": "Adăugată pe rafturi",
+    "savedForLater": "Salvată pentru mai târziu",
+    "library": "Adăugată în bibliotecă",
+    "shares": "Distribuiri",
+    "quoteCards": "Carduri cu citate"
+  },
+  "supporters": {
+    "heading": "Susținători și câștiguri",
+    "title": "Începe odată cu plata scriitorilor",
+    "body": "Susținătorii, citirile membrilor premium și partea din banii pe reclame apar aici după ce începe plata scriitorilor."
+  },
+  "listEmpty": "Încă nu există citiri în această perioadă.",
+  "reads": "Citiri",
+  "csv": {
+    "section": "Secțiune",
+    "item": "Element",
+    "value": "Valoare",
+    "totals": "Totaluri",
+    "chapters": "Capitole",
+    "countries": "Țări",
+    "editions": "Ediții în alte limbi",
+    "sources": "De unde vin citirile",
+    "saves": "Salvări și distribuiri"
+  },
+  "signedOut": "Intră în cont ca să vezi statisticile poveștilor pe care le scrii."
+}

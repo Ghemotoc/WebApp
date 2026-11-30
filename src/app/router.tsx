@@ -711,6 +711,15 @@ const writeRoutes: RouteObject[] = [
       return { Component: YourWritingPage };
     },
   },
+  // Story stats (PREMIUM-4): every story, or one story, opened from the dashboard and each story card.
+  ...['/write/stats', '/write/stats/:storySlug'].map((path): RouteObject => ({
+    path,
+    HydrateFallback: () => null,
+    lazy: async () => {
+      const { StoryStatsPage } = await import('@/features/story-stats/components/StoryStatsPage');
+      return { Component: StoryStatsPage };
+    },
+  })),
   // Every comment on the writer's chapters (GAPS-5), opened from "See all comments" on /write.
   {
     path: '/write/comments',

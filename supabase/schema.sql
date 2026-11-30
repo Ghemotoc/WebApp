@@ -43030,7 +43030,7 @@ COMMENT ON FUNCTION "public"."record_chapter_moves"("target_story_id" "uuid", "p
 
 
 
-CREATE OR REPLACE FUNCTION "public"."record_chapter_read"("story_slug" "text", "chapter_code" "text") RETURNS boolean
+CREATE OR REPLACE FUNCTION "public"."record_chapter_read"("story_slug" "text", "chapter_code" "text", "read_source" "text" DEFAULT NULL::"text") RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -43038,6 +43038,9 @@ declare
   caller_id uuid := (select auth.uid());
   story public.stories;
   read_chapter_id uuid;
+  -- The Romanian moment of the read: its day and its hour (Q7).
+  romanian_now timestamp := now() at time zone 'Europe/Bucharest';
+  known_source text;
 begin
   if caller_id is null then
     raise exception 'Sign in to read chapters.' using errcode = 'insufficient_privilege';
@@ -43053,27 +43056,41 @@ begin
   if read_chapter_id is null then
     return false;
   end if;
-  -- Step 2: one more on today's total (the Romanian date, Q7); nothing about the reader is kept.
+  -- Step 2: one more on today's total; nothing about the reader is kept.
   insert into public.chapter_reads (chapter_id, read_on, total)
-  values (read_chapter_id, (now() at time zone 'Europe/Bucharest')::date, 1)
+  values (read_chapter_id, romanian_now::date, 1)
   on conflict (chapter_id, read_on) do update set total = public.chapter_reads.total + 1;
   -- Step 3 (MARKETS-2d): the same one on the day's total for the reader's country (the country on
   -- their profile), for "Popular in". Still a total only: no reader is kept.
   insert into public.chapter_reads_by_country (chapter_id, read_on, country_code, total)
-  select read_chapter_id, (now() at time zone 'Europe/Bucharest')::date, profiles.country_code, 1
+  select read_chapter_id, romanian_now::date, profiles.country_code, 1
   from public.profiles
   where profiles.id = caller_id and profiles.country_code is not null
   on conflict (chapter_id, read_on, country_code)
     do update set total = public.chapter_reads_by_country.total + 1;
+  -- Step 4 (PREMIUM-4): the hour's total, for Best time to publish.
+  insert into public.chapter_reads_by_hour (chapter_id, read_on, read_hour, total)
+  values (read_chapter_id, romanian_now::date, extract(hour from romanian_now)::smallint, 1)
+  on conflict (chapter_id, read_on, read_hour)
+    do update set total = public.chapter_reads_by_hour.total + 1;
+  -- Step 5 (PREMIUM-4): the source's total, one of six words, for Where reads come from.
+  known_source := case
+    when read_source in ('discover', 'search', 'tags', 'profile', 'shared_link') then read_source
+    else 'other' end;
+  insert into public.chapter_reads_by_source (chapter_id, read_on, read_source, total)
+  values (read_chapter_id, romanian_now::date, known_source, 1)
+  -- By the key's name: read_source is also this function's parameter.
+  on conflict on constraint chapter_reads_by_source_pkey
+    do update set total = public.chapter_reads_by_source.total + 1;
   return true;
 end;
 $$;
 
 
-ALTER FUNCTION "public"."record_chapter_read"("story_slug" "text", "chapter_code" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."record_chapter_read"("story_slug" "text", "chapter_code" "text", "read_source" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."record_chapter_read"("story_slug" "text", "chapter_code" "text") IS 'Adds one to today''s read total for a chapter the caller may read; never records who (S1-E4-01a).';
+COMMENT ON FUNCTION "public"."record_chapter_read"("story_slug" "text", "chapter_code" "text", "read_source" "text") IS 'Adds one to a chapter''s read totals (the day, the reader''s country, the hour and where the read started) for a chapter the caller may read; never records who (S1-E4-01a, MARKETS-2d, PREMIUM-4).';
 
 
 
@@ -54907,6 +54924,382 @@ COMMENT ON FUNCTION "public"."statements_mark_returning_user_detection"() IS 'Tr
 
 
 
+CREATE OR REPLACE FUNCTION "public"."stats_chapters"("story_ids" "uuid"[], "writer_id" "uuid", "first_day" "date", "last_day" "date", "deep" boolean) RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with chapter_totals as (
+    select stories.title as story_title, stories.created_at as story_created_at, chapters.position,
+      coalesce(chapters.published_title, chapters.draft_title) as title,
+      (select coalesce(sum(chapter_reads.total), 0) from public.chapter_reads
+        where chapter_reads.chapter_id = chapters.id
+          and chapter_reads.read_on between first_day and last_day) as reads,
+      (select count(*) from public.chapter_likes
+        where chapter_likes.chapter_id = chapters.id and chapter_likes.user_id <> writer_id
+          and public.stats_in_period(chapter_likes.created_at, first_day, last_day)) as likes,
+      (select count(*) from public.comments
+        where comments.chapter_id = chapters.id and comments.user_id <> writer_id
+          and public.comment_is_shown_to_caller(comments)
+          and public.stats_in_period(comments.created_at, first_day, last_day)) as comments
+    from public.chapters
+    join public.stories on stories.id = chapters.story_id
+    where chapters.story_id = any(story_ids) and chapters.deleted_at is null
+      and chapters.status = 'published'
+  )
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'storyTitle', story_title,
+      'position', position,
+      'title', title,
+      'reads', public.shown_count(reads),
+      'likes', public.shown_count(likes),
+      'comments', public.shown_count(comments),
+      'likesPer100', case when deep and reads >= 5 and likes >= 5
+        then round(100.0 * likes / reads, 1) end,
+      'commentsPer100', case when deep and reads >= 5 and comments >= 5
+        then round(100.0 * comments / reads, 1) end)
+    order by story_created_at, position), '[]'::jsonb)
+  from chapter_totals;
+$$;
+
+
+ALTER FUNCTION "public"."stats_chapters"("story_ids" "uuid"[], "writer_id" "uuid", "first_day" "date", "last_day" "date", "deep" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."stats_chapters"("story_ids" "uuid"[], "writer_id" "uuid", "first_day" "date", "last_day" "date", "deep" boolean) IS 'Internal: Story stats per chapter: reads, likes, comments and premium rates (PREMIUM-4).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."stats_countries"("story_ids" "uuid"[], "first_day" "date", "last_day" "date") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with by_country as (
+    select chapter_reads_by_country.country_code, sum(chapter_reads_by_country.total) as reads
+    from public.chapter_reads_by_country
+    join public.chapters on chapters.id = chapter_reads_by_country.chapter_id
+    where chapters.story_id = any(story_ids)
+      and chapter_reads_by_country.read_on between first_day and last_day
+    group by chapter_reads_by_country.country_code
+  ),
+  ranked as (
+    select country_code, reads,
+      row_number() over (order by reads desc, country_code) as place
+    from by_country
+  ),
+  named as (
+    select case when place <= 6 and reads >= 5 then country_code else 'other' end as country, reads
+    from ranked
+  ),
+  grouped as (select country, sum(reads) as reads from named group by country)
+  select coalesce(jsonb_agg(jsonb_build_object('country', country,
+      'reads', public.shown_count(reads))
+    order by (country = 'other'), reads desc, country), '[]'::jsonb)
+  from grouped;
+$$;
+
+
+ALTER FUNCTION "public"."stats_countries"("story_ids" "uuid"[], "first_day" "date", "last_day" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."stats_countries"("story_ids" "uuid"[], "first_day" "date", "last_day" "date") IS 'Internal: reads by profile country, top six and other, totals only (PREMIUM-4).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."stats_editions"("story_ids" "uuid"[], "first_day" "date", "last_day" "date") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with by_language as (
+    select stories.language_code, sum(chapter_reads.total) as reads
+    from public.chapter_reads
+    join public.chapters on chapters.id = chapter_reads.chapter_id
+    join public.stories on stories.id = chapters.story_id
+    where stories.id = any(story_ids) and chapter_reads.read_on between first_day and last_day
+    group by stories.language_code
+  )
+  select coalesce(jsonb_agg(jsonb_build_object('language', language_code,
+      'reads', public.shown_count(reads)) order by reads desc, language_code), '[]'::jsonb)
+  from by_language;
+$$;
+
+
+ALTER FUNCTION "public"."stats_editions"("story_ids" "uuid"[], "first_day" "date", "last_day" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."stats_editions"("story_ids" "uuid"[], "first_day" "date", "last_day" "date") IS 'Internal: reads by edition language, totals only (PREMIUM-4).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."stats_hours"("story_ids" "uuid"[], "first_day" "date", "last_day" "date") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with cells as (
+    select extract(isodow from chapter_reads_by_hour.read_on)::integer as weekday,
+      chapter_reads_by_hour.read_hour::integer as hour, sum(chapter_reads_by_hour.total) as reads
+    from public.chapter_reads_by_hour
+    join public.chapters on chapters.id = chapter_reads_by_hour.chapter_id
+    where chapters.story_id = any(story_ids)
+      and chapter_reads_by_hour.read_on between first_day and last_day
+    group by 1, 2
+  )
+  select coalesce(jsonb_agg(jsonb_build_object('weekday', weekday, 'hour', hour,
+      'reads', public.shown_count(reads)) order by weekday, hour), '[]'::jsonb)
+  from cells;
+$$;
+
+
+ALTER FUNCTION "public"."stats_hours"("story_ids" "uuid"[], "first_day" "date", "last_day" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."stats_hours"("story_ids" "uuid"[], "first_day" "date", "last_day" "date") IS 'Internal: reads by weekday and hour, Romanian time, totals only (PREMIUM-4).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."stats_in_period"("happened_at" timestamp with time zone, "first_day" "date", "last_day" "date") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select (happened_at at time zone 'Europe/Bucharest')::date between first_day and last_day;
+$$;
+
+
+ALTER FUNCTION "public"."stats_in_period"("happened_at" timestamp with time zone, "first_day" "date", "last_day" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."stats_in_period"("happened_at" timestamp with time zone, "first_day" "date", "last_day" "date") IS 'Internal: is a moment inside a period of Romanian days (PREMIUM-4).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."stats_number"("now_total" numeric, "before_total" numeric) RETURNS "jsonb"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'now', public.shown_count(now_total),
+    'before', case when before_total is null then null else public.shown_count(before_total) end,
+    'change', case
+      when before_total is null or coalesce(now_total, 0) < 5 or before_total < 5 then null
+      else round(100.0 * (now_total - before_total) / before_total)::integer end);
+$$;
+
+
+ALTER FUNCTION "public"."stats_number"("now_total" numeric, "before_total" numeric) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."stats_number"("now_total" numeric, "before_total" numeric) IS 'Internal: a total with the period before and the change, null under 5 (PREMIUM-4).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."stats_raw_totals"("story_ids" "uuid"[], "writer_id" "uuid", "first_day" "date", "last_day" "date", "one_story" boolean) RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with scope_chapters as (
+    select chapters.id, chapters.story_id, chapters.position from public.chapters
+    where chapters.story_id = any(story_ids) and chapters.deleted_at is null
+  ),
+  last_chapters as (
+    -- Each story's last published chapter: reaching its end is "read to the end".
+    select distinct on (scope_chapters.story_id) scope_chapters.id from scope_chapters
+    join public.chapters on chapters.id = scope_chapters.id and chapters.status = 'published'
+    order by scope_chapters.story_id, scope_chapters.position desc
+  )
+  select jsonb_build_object(
+    'reads', (select coalesce(sum(chapter_reads.total), 0) from public.chapter_reads
+      where chapter_reads.chapter_id in (select id from scope_chapters)
+        and chapter_reads.read_on between first_day and last_day),
+    'finished', (select count(*) from public.reading_positions
+      where reading_positions.chapter_id in (select id from last_chapters)
+        and reading_positions.user_id <> writer_id and reading_positions.furthest_percent >= 95
+        and public.stats_in_period(reading_positions.updated_at, first_day, last_day)),
+    'likes', (select count(*) from public.chapter_likes
+      where chapter_likes.chapter_id in (select id from scope_chapters)
+        and chapter_likes.user_id <> writer_id
+        and public.stats_in_period(chapter_likes.created_at, first_day, last_day)),
+    'comments', (select count(*) from public.comments
+      where comments.chapter_id in (select id from scope_chapters) and comments.user_id <> writer_id
+        and public.comment_is_shown_to_caller(comments)
+        and public.stats_in_period(comments.created_at, first_day, last_day)),
+    'followers', case when one_story then
+        (select count(*) from public.follows_stories
+          where follows_stories.story_id = story_ids[1] and follows_stories.user_id <> writer_id
+            and public.stats_in_period(follows_stories.created_at, first_day, last_day))
+      else
+        (select count(*) from public.follows_users
+          where follows_users.followed_user_id = writer_id
+            and public.stats_in_period(follows_users.created_at, first_day, last_day)) end,
+    'shares', (select coalesce(sum(chapter_shares.total), 0) from public.chapter_shares
+      where chapter_shares.chapter_id in (select id from scope_chapters)
+        and chapter_shares.shared_on between first_day and last_day));
+$$;
+
+
+ALTER FUNCTION "public"."stats_raw_totals"("story_ids" "uuid"[], "writer_id" "uuid", "first_day" "date", "last_day" "date", "one_story" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."stats_raw_totals"("story_ids" "uuid"[], "writer_id" "uuid", "first_day" "date", "last_day" "date", "one_story" boolean) IS 'Internal: raw totals of a period for the writer''s stories; never leaves unrounded (PREMIUM-4).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."stats_read_through"("target_story_id" "uuid", "writer_id" "uuid", "first_day" "date", "last_day" "date") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with published as (
+    select chapters.id, chapters.position from public.chapters
+    where chapters.story_id = target_story_id and chapters.deleted_at is null
+      and chapters.status = 'published'
+  ),
+  starters as (
+    select reading_positions.user_id from public.reading_positions
+    where reading_positions.chapter_id = (select id from published order by position limit 1)
+      and reading_positions.user_id <> writer_id
+      and public.stats_in_period(reading_positions.created_at, first_day, last_day)
+  ),
+  reached as (
+    select published.position, (select count(*) from public.reading_positions
+      where reading_positions.chapter_id = published.id
+        and reading_positions.user_id in (select user_id from starters)) as readers
+    from published
+  )
+  select jsonb_build_object(
+    'starters', public.shown_count((select count(*) from starters)),
+    'chapters', coalesce((select jsonb_agg(jsonb_build_object(
+        'position', reached.position,
+        'reached', public.shown_count(reached.readers),
+        'percent', public.read_through_percent((select count(*) from starters), reached.readers))
+      order by reached.position) from reached), '[]'::jsonb));
+$$;
+
+
+ALTER FUNCTION "public"."stats_read_through"("target_story_id" "uuid", "writer_id" "uuid", "first_day" "date", "last_day" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."stats_read_through"("target_story_id" "uuid", "writer_id" "uuid", "first_day" "date", "last_day" "date") IS 'Internal: read-through per chapter for the period''s new readers, totals only (PREMIUM-4).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."stats_saves"("story_ids" "uuid"[], "writer_id" "uuid", "first_day" "date", "last_day" "date") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'bookshelves', public.shown_count((select count(*) from public.reading_list_stories
+      where reading_list_stories.story_id = any(story_ids) and reading_list_stories.user_id <> writer_id
+        and public.stats_in_period(reading_list_stories.created_at, first_day, last_day))),
+    'savedForLater', public.shown_count((select count(*) from public.library_entries
+      where library_entries.story_id = any(story_ids) and library_entries.user_id <> writer_id
+        and library_entries.shelf = 'saved'
+        and public.stats_in_period(library_entries.created_at, first_day, last_day))),
+    'library', public.shown_count((select count(*) from public.library_entries
+      where library_entries.story_id = any(story_ids) and library_entries.user_id <> writer_id
+        and library_entries.shelf = 'reading'
+        and public.stats_in_period(library_entries.created_at, first_day, last_day))),
+    'shares', public.shown_count((select coalesce(sum(chapter_shares.total), 0)
+      from public.chapter_shares join public.chapters on chapters.id = chapter_shares.chapter_id
+      where chapters.story_id = any(story_ids)
+        and chapter_shares.shared_on between first_day and last_day)),
+    'quoteCards', public.shown_count((select coalesce(sum(paragraph_shares.total), 0)
+      from public.paragraph_shares join public.chapters on chapters.id = paragraph_shares.chapter_id
+      where chapters.story_id = any(story_ids)
+        and paragraph_shares.shared_on between first_day and last_day)));
+$$;
+
+
+ALTER FUNCTION "public"."stats_saves"("story_ids" "uuid"[], "writer_id" "uuid", "first_day" "date", "last_day" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."stats_saves"("story_ids" "uuid"[], "writer_id" "uuid", "first_day" "date", "last_day" "date") IS 'Internal: bookshelves, Saved for later, Library, shares and quote cards, totals only (PREMIUM-4).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."stats_sources"("story_ids" "uuid"[], "first_day" "date", "last_day" "date") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_agg(jsonb_build_object('source', known.source,
+      'reads', public.shown_count(coalesce((select sum(chapter_reads_by_source.total)
+        from public.chapter_reads_by_source
+        join public.chapters on chapters.id = chapter_reads_by_source.chapter_id
+        where chapters.story_id = any(story_ids)
+          and chapter_reads_by_source.read_source = known.source
+          and chapter_reads_by_source.read_on between first_day and last_day), 0)))
+    order by known.place)
+  from unnest(array['discover', 'search', 'tags', 'profile', 'shared_link', 'other'])
+    with ordinality as known(source, place);
+$$;
+
+
+ALTER FUNCTION "public"."stats_sources"("story_ids" "uuid"[], "first_day" "date", "last_day" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."stats_sources"("story_ids" "uuid"[], "first_day" "date", "last_day" "date") IS 'Internal: reads by where they started, six words, totals only (PREMIUM-4).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."stats_story_scope"("writer_id" "uuid", "story_slug" "text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with asked as (
+    select stories.id, coalesce(stories.edition_of_story_id, stories.id) as first_edition_id
+    from public.stories
+    where stories.user_id = writer_id and stories.deleted_at is null
+      and (story_slug is null or stories.slug = story_slug)
+  )
+  select jsonb_build_object(
+    'storyIds', coalesce((select jsonb_agg(asked.id) from asked), '[]'::jsonb),
+    'editionIds', case when story_slug is null
+      then coalesce((select jsonb_agg(asked.id) from asked), '[]'::jsonb)
+      else coalesce((select jsonb_agg(stories.id) from public.stories
+        where stories.user_id = writer_id and stories.deleted_at is null
+          and coalesce(stories.edition_of_story_id, stories.id)
+            in (select asked.first_edition_id from asked)), '[]'::jsonb) end);
+$$;
+
+
+ALTER FUNCTION "public"."stats_story_scope"("writer_id" "uuid", "story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."stats_story_scope"("writer_id" "uuid", "story_slug" "text") IS 'Internal: the writer''s stories (and editions) a Story stats request covers (PREMIUM-4).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."stats_totals"("story_ids" "uuid"[], "writer_id" "uuid", "first_day" "date", "last_day" "date", "one_story" boolean, "deep" boolean) RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  period_days integer := last_day - first_day + 1;
+  now_totals jsonb := public.stats_raw_totals(story_ids, writer_id, first_day, last_day, one_story);
+  before_totals jsonb;
+  shaped jsonb := '{}'::jsonb;
+  total_name text;
+begin
+  -- Step 1: the period before, only for premium ("Compare with the period before", D22).
+  if deep then
+    before_totals := public.stats_raw_totals(story_ids, writer_id, first_day - period_days,
+      first_day - 1, one_story);
+  end if;
+  -- Step 2: each total rounded, with its change.
+  foreach total_name in array array['reads', 'finished', 'likes', 'comments', 'followers', 'shares']
+  loop
+    shaped := shaped || jsonb_build_object(total_name, public.stats_number(
+      (now_totals ->> total_name)::numeric, (before_totals ->> total_name)::numeric));
+  end loop;
+  return shaped;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."stats_totals"("story_ids" "uuid"[], "writer_id" "uuid", "first_day" "date", "last_day" "date", "one_story" boolean, "deep" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."stats_totals"("story_ids" "uuid"[], "writer_id" "uuid", "first_day" "date", "last_day" "date", "one_story" boolean, "deep" boolean) IS 'Internal: the Story stats totals with the period before for premium (PREMIUM-4).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."stop_reading_habit"() RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -57495,6 +57888,57 @@ ALTER FUNCTION "public"."story_slug_for"("title" "text") OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."story_slug_for"("title" "text") IS 'A public address for a story title: its web form plus six random characters (S1-E3-01).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."story_stats"("story_slug" "text", "first_day" "date", "last_day" "date") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  scope jsonb;
+  story_ids uuid[];
+  edition_ids uuid[];
+  one_story boolean := story_slug is not null;
+  deep boolean;
+begin
+  -- Step 1: signed in, and a period that makes sense.
+  if caller_id is null then
+    raise exception 'Sign in to see your stats.' using errcode = 'insufficient_privilege';
+  end if;
+  if first_day is null or last_day is null or last_day < first_day or last_day - first_day > 3660 then
+    raise exception 'Choose a period.' using errcode = 'invalid_parameter_value';
+  end if;
+  -- Step 2: only the writer's own stories; anyone else's is "not found".
+  scope := public.stats_story_scope(caller_id, story_slug);
+  select array_agg(value::uuid) into story_ids from jsonb_array_elements_text(scope -> 'storyIds');
+  select array_agg(value::uuid) into edition_ids from jsonb_array_elements_text(scope -> 'editionIds');
+  if story_ids is null then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  -- Step 3: the free numbers, then the premium sections when the writer may see them.
+  deep := public.can_use_premium('story_stats_deep');
+  return jsonb_build_object(
+    'outcome', 'ok',
+    'deep', deep,
+    'totals', public.stats_totals(story_ids, caller_id, first_day, last_day, one_story, deep),
+    'chapters', public.stats_chapters(story_ids, caller_id, first_day, last_day, deep),
+    'readThrough', case when deep and one_story
+      then public.stats_read_through(story_ids[1], caller_id, first_day, last_day) end,
+    'countries', case when deep then public.stats_countries(story_ids, first_day, last_day) end,
+    'editions', case when deep then public.stats_editions(edition_ids, first_day, last_day) end,
+    'hours', case when deep then public.stats_hours(story_ids, first_day, last_day) end,
+    'sources', case when deep then public.stats_sources(story_ids, first_day, last_day) end,
+    'saves', case when deep then public.stats_saves(story_ids, caller_id, first_day, last_day) end);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."story_stats"("story_slug" "text", "first_day" "date", "last_day" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_stats"("story_slug" "text", "first_day" "date", "last_day" "date") IS 'The Story stats page for the writer: totals only, null under 5, premium sections only with story_stats_deep (PREMIUM-4).';
 
 
 
@@ -62236,6 +62680,40 @@ COMMENT ON TABLE "public"."chapter_reads_by_country" IS 'kind: platform. How man
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."chapter_reads_by_hour" (
+    "chapter_id" "uuid" NOT NULL,
+    "read_on" "date" NOT NULL,
+    "read_hour" smallint NOT NULL,
+    "total" integer DEFAULT 0 NOT NULL,
+    CONSTRAINT "chapter_reads_by_hour_hour_of_day" CHECK ((("read_hour" >= 0) AND ("read_hour" <= 23))),
+    CONSTRAINT "chapter_reads_by_hour_total_not_negative" CHECK (("total" >= 0))
+);
+
+
+ALTER TABLE "public"."chapter_reads_by_hour" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."chapter_reads_by_hour" IS 'kind: platform. How many times each chapter was read in each hour of each day, Romanian time: totals only, never who read (PREMIUM-4, Best time to publish).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."chapter_reads_by_source" (
+    "chapter_id" "uuid" NOT NULL,
+    "read_on" "date" NOT NULL,
+    "read_source" "text" NOT NULL,
+    "total" integer DEFAULT 0 NOT NULL,
+    CONSTRAINT "chapter_reads_by_source_known" CHECK (("read_source" = ANY (ARRAY['discover'::"text", 'search'::"text", 'tags'::"text", 'profile'::"text", 'shared_link'::"text", 'other'::"text"]))),
+    CONSTRAINT "chapter_reads_by_source_total_not_negative" CHECK (("total" >= 0))
+);
+
+
+ALTER TABLE "public"."chapter_reads_by_source" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."chapter_reads_by_source" IS 'kind: platform. How many reads of each chapter each day started from each kind of place (Read and Home, search, tags, a profile, a shared link, other): totals only, never who read or a web address (PREMIUM-4).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."chapter_revisions" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "chapter_id" "uuid" NOT NULL,
@@ -65533,6 +66011,16 @@ ALTER TABLE ONLY "public"."chapter_plans"
 
 ALTER TABLE ONLY "public"."chapter_reads_by_country"
     ADD CONSTRAINT "chapter_reads_by_country_pkey" PRIMARY KEY ("chapter_id", "read_on", "country_code");
+
+
+
+ALTER TABLE ONLY "public"."chapter_reads_by_hour"
+    ADD CONSTRAINT "chapter_reads_by_hour_pkey" PRIMARY KEY ("chapter_id", "read_on", "read_hour");
+
+
+
+ALTER TABLE ONLY "public"."chapter_reads_by_source"
+    ADD CONSTRAINT "chapter_reads_by_source_pkey" PRIMARY KEY ("chapter_id", "read_on", "read_source");
 
 
 
@@ -70037,6 +70525,16 @@ ALTER TABLE ONLY "public"."chapter_reads_by_country"
 
 
 
+ALTER TABLE ONLY "public"."chapter_reads_by_hour"
+    ADD CONSTRAINT "chapter_reads_by_hour_chapter_id_fkey" FOREIGN KEY ("chapter_id") REFERENCES "public"."chapters"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."chapter_reads_by_source"
+    ADD CONSTRAINT "chapter_reads_by_source_chapter_id_fkey" FOREIGN KEY ("chapter_id") REFERENCES "public"."chapters"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."chapter_reads"
     ADD CONSTRAINT "chapter_reads_chapter_id_fkey" FOREIGN KEY ("chapter_id") REFERENCES "public"."chapters"("id") ON DELETE CASCADE;
 
@@ -72247,6 +72745,20 @@ ALTER TABLE "public"."chapter_reads_by_country" ENABLE ROW LEVEL SECURITY;
 
 
 CREATE POLICY "chapter_reads_by_country_select_staff" ON "public"."chapter_reads_by_country" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('stories'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+ALTER TABLE "public"."chapter_reads_by_hour" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "chapter_reads_by_hour_select_staff" ON "public"."chapter_reads_by_hour" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('stories'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+ALTER TABLE "public"."chapter_reads_by_source" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "chapter_reads_by_source_select_staff" ON "public"."chapter_reads_by_source" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('stories'::"text", 'view'::"text") AS "staff_may"));
 
 
 
@@ -79813,8 +80325,8 @@ REVOKE ALL ON FUNCTION "public"."record_chapter_moves"("target_story_id" "uuid",
 
 
 
-REVOKE ALL ON FUNCTION "public"."record_chapter_read"("story_slug" "text", "chapter_code" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."record_chapter_read"("story_slug" "text", "chapter_code" "text") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."record_chapter_read"("story_slug" "text", "chapter_code" "text", "read_source" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."record_chapter_read"("story_slug" "text", "chapter_code" "text", "read_source" "text") TO "authenticated";
 
 
 
@@ -81367,6 +81879,54 @@ REVOKE ALL ON FUNCTION "public"."statements_mark_returning_user_detection"() FRO
 
 
 
+REVOKE ALL ON FUNCTION "public"."stats_chapters"("story_ids" "uuid"[], "writer_id" "uuid", "first_day" "date", "last_day" "date", "deep" boolean) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."stats_countries"("story_ids" "uuid"[], "first_day" "date", "last_day" "date") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."stats_editions"("story_ids" "uuid"[], "first_day" "date", "last_day" "date") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."stats_hours"("story_ids" "uuid"[], "first_day" "date", "last_day" "date") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."stats_in_period"("happened_at" timestamp with time zone, "first_day" "date", "last_day" "date") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."stats_number"("now_total" numeric, "before_total" numeric) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."stats_raw_totals"("story_ids" "uuid"[], "writer_id" "uuid", "first_day" "date", "last_day" "date", "one_story" boolean) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."stats_read_through"("target_story_id" "uuid", "writer_id" "uuid", "first_day" "date", "last_day" "date") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."stats_saves"("story_ids" "uuid"[], "writer_id" "uuid", "first_day" "date", "last_day" "date") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."stats_sources"("story_ids" "uuid"[], "first_day" "date", "last_day" "date") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."stats_story_scope"("writer_id" "uuid", "story_slug" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."stats_totals"("story_ids" "uuid"[], "writer_id" "uuid", "first_day" "date", "last_day" "date", "one_story" boolean, "deep" boolean) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."stop_reading_habit"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."stop_reading_habit"() TO "authenticated";
 
@@ -81727,6 +82287,11 @@ REVOKE ALL ON FUNCTION "public"."story_signals"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."story_slug_for"("title" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_stats"("story_slug" "text", "first_day" "date", "last_day" "date") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."story_stats"("story_slug" "text", "first_day" "date", "last_day" "date") TO "authenticated";
 
 
 
@@ -82408,6 +82973,16 @@ GRANT SELECT ON TABLE "public"."chapter_reads" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."chapter_reads_by_country" TO "service_role";
 GRANT SELECT ON TABLE "public"."chapter_reads_by_country" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."chapter_reads_by_hour" TO "service_role";
+GRANT SELECT ON TABLE "public"."chapter_reads_by_hour" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."chapter_reads_by_source" TO "service_role";
+GRANT SELECT ON TABLE "public"."chapter_reads_by_source" TO "authenticated";
 
 
 

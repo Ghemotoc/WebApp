@@ -8,8 +8,13 @@
  * Before any chapter is out only "Not published yet" shows: the figures and the followers line
  * would be a row of zeros (board D04, user story 5.4).
  * Who uses it: YourWritingPage, once the writer has a story. What it calls: DashboardTotals,
- * FollowersChart, NotPublishedYet and PageAdSlot; the numbers come in from useWriterDashboard.
+ * FollowersChart, NotPublishedYet and PageAdSlot, and links to Story stats (PREMIUM-4); the
+ * numbers come in from useWriterDashboard.
  */
+import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
+
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 
 import type { DashboardPeriod, WriterDashboard } from '../api/dashboard';
@@ -42,6 +47,7 @@ export function WriterDashboardTop({
   onPeriodChange,
   storyTitles,
 }: WriterDashboardTopProps) {
+  const { t } = useTranslation('writing');
   // Step 1: nothing out yet, so the drafts are the only thing worth showing.
   if (!hasChapterOut) {
     return <NotPublishedYet chapters={dashboard.chapters} storyTitles={storyTitles} />;
@@ -50,6 +56,10 @@ export function WriterDashboardTop({
   return (
     <>
       <DashboardTotals dashboard={dashboard} period={period} onPeriodChange={onPeriodChange} />
+      {/* Every number for every story, by period (PREMIUM-4). */}
+      <Link to="/write/stats" className={buttonClassName({ variant: 'text' }, 'self-start')}>
+        {t('dashboard.totals.seeAllStats')}
+      </Link>
       <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
         <FollowersChart
           allTimeFollowers={dashboard.totals.followersAllTime}
