@@ -52,6 +52,14 @@ export interface PublicEntry {
   tags: string[];
   body: string;
   showFrom: PlanGuard | null;
+  /** True for an entry the whole series shares ("From the series", PREMIUM-2d). */
+  fromSeries: boolean;
+}
+
+/** The series a book belongs to, as readers see it (PREMIUM-2d). */
+export interface ReaderSeries {
+  slug: string;
+  name: string;
 }
 
 /** One world section with its public entries. */
@@ -97,6 +105,8 @@ export interface PublicPlan {
   events: PublicEvent[];
   /** The readable chapters, for [[Name]] links to a chapter. */
   chapters: { code: string; title: string }[];
+  /** The book's series, for "From the series · <name>"; null for a book in none (PREMIUM-2d). */
+  series: ReaderSeries | null;
 }
 
 /** The cache key of a story's public plan. */
@@ -118,6 +128,8 @@ interface PublicCharacterRow {
   picture: Json | null;
   picture_alt: string;
   show_from: PlanGuard | null;
+  /** True for a series character (PREMIUM-2d). */
+  from_series?: boolean;
 }
 
 /** The story's cover as the database answers it (the same shape as get_story_page()). */
@@ -160,7 +172,10 @@ export interface PublicPlanRow {
     id: string;
     preset: BibleSectionPreset | null;
     name: string;
-    entries: (Omit<PublicEntry, 'showFrom'> & { show_from: PlanGuard | null })[];
+    entries: (Omit<PublicEntry, 'showFrom' | 'fromSeries'> & {
+      show_from: PlanGuard | null;
+      from_series?: boolean;
+    })[];
   }[];
   events: {
     id: string;
@@ -170,6 +185,8 @@ export interface PublicPlanRow {
     show_from: PlanGuard | null;
   }[];
   chapters: { code: string; title: string }[];
+  /** The book's series as readers see it (PREMIUM-2d). */
+  series?: ReaderSeries | null;
 }
 
 /**
@@ -201,8 +218,8 @@ async function castFrom(
       firstAppearance: character.first_appearance,
       picture: pictures[character.id] ?? null,
       pictureAlt: character.picture_alt,
-      // The reader's "From the series" label comes with PREMIUM-2d.
-      fromSeries: false,
+      // The reader's "From the series · <name>" label (PREMIUM-2d).
+      fromSeries: character.from_series === true,
       sharedWith: 0,
       // Readers' maps lay themselves out: the writer's card places stay private (G10b2).
     };
@@ -211,7 +228,7 @@ async function castFrom(
     // Readers never upload, so the picture folder isn't needed.
     storyId: '',
     storySlug: '',
-    // The series summary is the writer's; readers get theirs in PREMIUM-2d.
+    // The writer's series summary counts books; readers get the series' name on the plan instead.
     series: null,
     storyTitle: row.story.title,
     characters,
@@ -299,6 +316,7 @@ export async function publicPlanFrom(
         tags: entry.tags,
         body: entry.body,
         showFrom: entry.show_from,
+        fromSeries: entry.from_series === true,
       })),
     })),
     events: row.events.map((event) => ({
@@ -309,6 +327,7 @@ export async function publicPlanFrom(
       showFrom: event.show_from,
     })),
     chapters: row.chapters,
+    series: row.series ?? null,
   };
 }
 

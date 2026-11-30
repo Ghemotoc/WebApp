@@ -1094,11 +1094,22 @@
       "books_one": "{{count}} carte",
       "books_few": "{{count}} cărți",
       "books_other": "{{count}} de cărți",
-      "startReading": "Începe să citești",
       "notFound": "Seria nu e aici. Poate e ascunsă sau cărțile ei nu îți sunt deschise.",
       "line": "Cartea {{number}} din",
       "read": "Citește",
-      "booksHeading": "Cărțile, în ordine"
+      "booksHeading": "Cărțile, în ordine",
+      "share": {
+        "button": "Distribuie",
+        "buttonLabel": "Distribuie {{name}}",
+        "title": "Distribuie seria",
+        "close": "Închide",
+        "done": "Gata",
+        "withApp": "Distribuie cu o aplicație"
+      },
+      "inEveryBook": {
+        "heading": "În fiecare carte",
+        "seeAtlas": "Vezi personajele și locurile"
+      }
     },
     "items": {
       "fromSeries": "Din serie",

@@ -48,7 +48,9 @@ const plan: PublicPlan = {
       id: 's1',
       preset: 'world',
       name: '',
-      entries: [{ id: 'e1', title: 'Farul', tags: [], body: '', showFrom: null }],
+      entries: [
+        { id: 'e1', title: 'Farul', tags: [], body: '', showFrom: null, fromSeries: false },
+      ],
     },
   ],
   events: [],
@@ -56,6 +58,7 @@ const plan: PublicPlan = {
     { code: 'abcd1234', title: 'Furtuna' },
     { code: 'abcd5678', title: '' },
   ],
+  series: null,
 };
 
 describe('areaFromPath', () => {

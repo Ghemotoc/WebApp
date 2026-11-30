@@ -73,6 +73,8 @@
     "newChapterMany": "{{who}} published {{where}}.",
     "storyCompleted": "{{who}} finished “{{story}}”.",
     "storyCompletedMany": "{{who}} finished “{{story}}”.",
+    "seriesNewBook": "{{who}} added “{{story}}” to a series you follow.",
+    "seriesNewBookMany": "{{who}} added “{{story}}” to a series you follow.",
     "commentOnChapter": "{{who}} commented on {{where}}.",
     "commentOnChapterMany": "{{who}} commented on {{where}}.",
     "commentReply": "{{who}} replied to your comment on {{where}}.",

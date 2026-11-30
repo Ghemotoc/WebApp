@@ -66,7 +66,8 @@ export type NotificationKind =
   | 'account_unused_nudge'
   | 'account_unused_closed'
   | 'comments_resumed'
-  | 'story_completed';
+  | 'story_completed'
+  | 'series_new_book';
 
 /** The board's filter chips (All is every category). */
 export type NotificationCategory = 'replies' | 'follows' | 'stories' | 'staff';

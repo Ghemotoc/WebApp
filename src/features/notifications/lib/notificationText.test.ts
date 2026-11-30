@@ -73,6 +73,15 @@ describe('notificationText', () => {
     expect(text.actionLabel).toBe('Open the story');
   });
 
+  it('a book joining a followed series names the book and opens it (PREMIUM-2d)', () => {
+    const joined: AppNotification = { ...newChapter, kind: 'series_new_book' };
+    const text = notificationText(englishT(), joined, null);
+    expect(`${text.who} ${text.what}`).toBe(
+      'Ink Wolf added The Salt Mine Choir to a series you follow.',
+    );
+    expect(text.href).toBe('/s/salt-mine-choir');
+  });
+
   it("a comment on paragraph 4 opens the chapter at that paragraph's thread (IDEAS-1e)", () => {
     const comment: AppNotification = {
       ...newChapter,

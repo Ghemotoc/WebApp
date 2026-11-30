@@ -191,6 +191,7 @@ Every section, in the order it was built (QA-5, finding R4). Search this list fo
 - [A writer's series (PREMIUM-2a)](#a-writers-series-premium-2a)
 - [Series items shared by the books (PREMIUM-2b)](#series-items-shared-by-the-books-premium-2b)
 - [A book joins a series (PREMIUM-2c)](#a-book-joins-a-series-premium-2c)
+- [What readers see of a series (PREMIUM-2d)](#what-readers-see-of-a-series-premium-2d)
 - [Download the Atlas (PREMIUM-3)](#download-the-atlas-premium-3)
 
 </details>
@@ -3280,7 +3281,7 @@ story_hidden_here()       stories.hidden_in_countries holds that country; never 
 - The writer's side: `/plan` has "Make a series" (`MakeSeriesDialog` → `MakeSeriesForm`, board E39), which reads `series_suggestions()` (old plans' `story_plans.series_name`, shared by two or more stories) and calls `create_series()`. `/plan/series/:seriesSlug` is `SeriesAtlasPage` (board E40): `series_atlas()`, Earlier and Later (`move_series_book()`), Add a story (`add_series_story()`) and Series settings (`rename_series()`, `set_series_on_reader_page()`, `remove_series_story()`, `delete_series()`). The calls live in `src/features/atlas/api/series.ts` and `hooks/useSeries.ts`; the order of ticked books on the dialog is `lib/seriesOrder.ts`.
 - Premium: making a series and adding a book check `can_use_premium('atlas_series')` (PREMIUM-1); after a downgrade the series stays and its settings still work.
 - The reader's side: `/series/:seriesSlug` is `PublicSeriesPage` (board B20) → `public_series()`, which lists only the books this reader may see (`series_listed_book()`: readable, public, allowed for their age, not by someone blocked), so a reader of 15 never sees a 16+ book there. A story page shows "Book 2 of …" through `StorySeriesLine` → `story_series_line()`.
-- Still to come: choosing what a joining book brings (2c), and the reader labels, Follow the series and "In every book" (2d).
+- Choosing what a joining book brings is PREMIUM-2c, and what readers see of a series (Follow the series, Share, "In every book", the Atlas labels) is PREMIUM-2d; both have their own sections below.
 - Tests: `supabase/tests/database/442-series.test.sql`, `src/features/atlas/lib/seriesOrder.test.ts`, `e2e/atlas-series.spec.ts`.
 
 ## Series items shared by the books (PREMIUM-2b)
@@ -3299,6 +3300,13 @@ story_hidden_here()       stories.hidden_in_countries holds that country; never 
 - What it shows: same-name pairs first (`SeriesJoinPairCard`: the series one and the book's one side by side, `SeriesJoinSide`), with Merge into one (a pick per differing line, `SeriesJoinMergePicks`), Keep both (the book's one becomes "<name> (book N)") or Use the series one here (the book's lines are kept as an idea). Then `SeriesJoinOthers`: Move into the series or Keep in the book per item, Move every item and Keep every item; characters and places move by default, ideas stay. Nothing changes until Add to the series (`SeriesJoinForm`).
 - How one click travels: `hooks/useSeriesJoin.ts` → `api/seriesJoin.ts` → `series_join_choices()` and `apply_series_join()` (`supabase/migrations/…_premium2c_book_joins.sql`). The second applies every choice in one transaction: merge, rename or replace each pair (`join_same_name_choice()`; the book then uses the series item and its relationships and chapter plans name it), then `move_plan_item_to_series()` for the items moved. Moving or merging checks premium; Keep both and Keep in the book don't. The "(book N)" name and the idea's text are written by the screen in the writer's language.
 - Tests: `supabase/tests/database/446-series-join.test.sql`, `src/features/atlas/lib/seriesJoin.test.ts`, `e2e/atlas-series-join.spec.ts`.
+
+## What readers see of a series (PREMIUM-2d)
+
+- The series page (`PublicSeriesPage`, `/series/<series>`): Follow the series (`FollowButton` with a `series` target → `follow_series()` and `series_follow_state()`, saved in `follows_series`; only the follower reads their rows, nobody sees a count), Share (`SeriesShareButton`: the page's link, Copy link and the device's share menu) and Report. Each book has its own Start reading, Continue or Read again (`StoryReadButton` with `isMain` and `storyTitle`; the first book's is the main button). "In every book" (`SeriesInEveryBook`) lists the series characters every listed book uses, from `public_series()` → `series_shared_characters()`, which keeps the reader's own rules (no private or hidden characters, nothing past the chapter they reached), and "See the cast and places" opens the first book's Atlas whose characters are public.
+- The reader's Atlas: `public_plan_json()` now gives each character and Story world entry `from_series` and the book's `series` (`reader_series_of()`), and `ReaderSeriesLabel` writes "From the series · <name>" on the cards, rows and item pages (a link to the series on an item's own page).
+- Notifications: a book added to a series (`story_series_stories` insert) tells the series' followers with the kind `series_new_book` (`notify_series_new_book()`), only when the book is public, readable and its rating suits the follower's age (`rating_fits_band()`, rule 18). Series followers also hear about new chapters (`new_chapter_audience()`, age-filtered the same way). It sits under Stories, its email follows the New chapters choice, and its words are `seriesNewBook` in `notifications.json` and `email.json`.
+- Tests: `supabase/tests/database/447-follow-series.test.sql`, `src/features/notifications/lib/notificationText.test.ts`, `server/notification-emails.test.ts`, `e2e/series-follow.spec.ts`.
 
 ## Download the Atlas (PREMIUM-3)
 

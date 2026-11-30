@@ -20,6 +20,7 @@ function section(id: string, entryIds: string[]): PublicSection {
       tags: [],
       body: '',
       showFrom: null,
+      fromSeries: false,
     })),
   };
 }

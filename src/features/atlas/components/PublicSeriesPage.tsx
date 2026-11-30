@@ -4,10 +4,11 @@
  * "Read / @writer / The Salt Mine books", "A series by <writer>", the name, a meta line with the
  * books and chapters, Report for anyone but the writer, then "Books, in order". Ratings apply per
  * book: a book above the reader's age is not listed at all and the totals leave it out (the
- * database does this, public_series()). (Follow the series, Share and "In every book" come with
- * PREMIUM-2d.)
+ * database does this, public_series()). PREMIUM-2d adds Follow the series and Share beside Report,
+ * "In every book" and each book's own Start reading, Continue or Read again.
  * Who calls it: src/app/router.tsx. What it calls: usePublicSeries → public_series(),
- * PublicSeriesBook, ReportButton.
+ * FollowButton (follow_series()), SeriesShareButton, ReportButton, SeriesInEveryBook and
+ * PublicSeriesBook.
  */
 import { Link, useParams } from 'react-router';
 
@@ -15,6 +16,7 @@ import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { MetaLine } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { FollowButton } from '@/features/people/components/FollowButton';
 import { ReportButton } from '@/features/reporting/components/ReportButton';
 
 import type { PublicSeries } from '../api/series';
@@ -22,6 +24,8 @@ import { usePublicSeries } from '../hooks/useSeries';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { PublicSeriesBook } from './PublicSeriesBook';
+import { SeriesInEveryBook } from './SeriesInEveryBook';
+import { SeriesShareButton } from './SeriesShareButton';
 
 /** The header: breadcrumb, "A series by", the name, the totals and Report. */
 function PublicSeriesHeader({ page }: { page: PublicSeries }) {
@@ -53,15 +57,23 @@ function PublicSeriesHeader({ page }: { page: PublicSeries }) {
           { text: t('series.chapters', { count: chapterTotal }) },
         ]}
       />
-      {!page.isMine && (
-        <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap items-start gap-3">
+        {/* A writer doesn't follow or report their own series. */}
+        {!page.isMine && (
+          <FollowButton
+            target={{ kind: 'series', slug: page.series.slug }}
+            targetLabel={page.series.name}
+          />
+        )}
+        <SeriesShareButton seriesSlug={page.series.slug} seriesName={page.series.name} />
+        {!page.isMine && (
           <ReportButton
             itemType="story_series"
             itemReference={page.series.id}
             itemLabel={page.series.name}
           />
-        </div>
-      )}
+        )}
+      </div>
     </header>
   );
 }
@@ -98,6 +110,7 @@ export function PublicSeriesPage() {
               ))}
             </ol>
           </section>
+          <SeriesInEveryBook inEveryBook={page.inEveryBook} />
         </>
       )}
     </PageContainer>

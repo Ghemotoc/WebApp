@@ -1,15 +1,17 @@
 /**
  * PublicSeriesBook: one book on the reader's series page (story PREMIUM-2a, board B20): the cover,
  * "Book 1", the title as a link to the story page, a meta line (state, chapters, rating), the
- * blurb and a button to the story. The first book's button is the page's main one.
- * Who uses it: PublicSeriesPage. What it calls: StoryCoverArt, DrawnCover, MetaLine.
+ * blurb and the book's read button: Start reading, Continue or Read again (PREMIUM-2d). The first
+ * book's button is the page's main one.
+ * Who uses it: PublicSeriesPage. What it calls: StoryCoverArt, DrawnCover, MetaLine and
+ * StoryReadButton.
  */
 import { Link } from 'react-router';
 
 import { resolveCoverChoice } from '@/components/covers/automaticCover';
 import { DrawnCover } from '@/components/covers/DrawnCover';
-import { buttonClassName } from '@/components/ui/buttonStyles';
 import { MetaLine } from '@/components/ui/MetaLine';
+import { StoryReadButton } from '@/features/library/components/StoryReadingActions';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 
 import type { PublicSeriesBook as Book } from '../api/series';
@@ -69,16 +71,15 @@ export function PublicSeriesBook({
             {book.blurb}
           </p>
         )}
-        <Link
-          to={`/s/${book.slug}`}
-          aria-label={`${t('series.reader.startReading')}: ${book.title}`}
-          className={buttonClassName(
-            { variant: isMain ? 'primary' : 'secondary' },
-            'self-start rounded-full',
-          )}
-        >
-          {t('series.reader.startReading')}
-        </Link>
+        {/* Start reading, Continue or Read again, from where this reader is in the book. */}
+        <div className="self-start">
+          <StoryReadButton
+            storySlug={book.slug}
+            firstChapterCode={book.firstChapterCode}
+            isMain={isMain}
+            storyTitle={book.title}
+          />
+        </div>
       </div>
     </li>
   );

@@ -67,6 +67,8 @@
     "following": "Following",
     "followStory": "Follow story",
     "followingStory": "Following story",
+    "followSeries": "Follow the series",
+    "followingSeries": "Following the series",
     "logIn": "Get in to follow",
     "readOnly": "This account can’t follow anyone yet.",
     "failed": "We couldn’t save that, so it’s back as it was. Try again.",

@@ -14,14 +14,26 @@ import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
 import { InfoPill } from '@/components/ui/InfoPill';
 import { ReportButton } from '@/features/reporting/components/ReportButton';
 
-import type { PublicEntry, PublicPlan } from '../api/publicPlan';
+import type { PublicEntry, PublicPlan, ReaderSeries } from '../api/publicPlan';
 import { useBibleSectionName } from '../hooks/useBibleSectionName';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { PlanGuardPill } from './PlanGuardPill';
+import { ReaderSeriesLabel } from './ReaderSeriesLabel';
 
-/** One entry's row: its title as the link to its page, then its tags and guard mark. */
-function WorldEntryRow({ entry, base }: { entry: PublicEntry; base: string }) {
+/**
+ * One entry's row: its title as the link to its page, then "From the series · <name>" for a
+ * series entry (PREMIUM-2d), its tags and guard mark.
+ */
+function WorldEntryRow({
+  entry,
+  base,
+  series,
+}: {
+  entry: PublicEntry;
+  base: string;
+  series: ReaderSeries | null;
+}) {
   return (
     <li
       data-testid="atlas-public-entry-row"
@@ -34,6 +46,7 @@ function WorldEntryRow({ entry, base }: { entry: PublicEntry; base: string }) {
         <span className="min-w-0 break-words">{entry.title}</span>
         <ChevronRightIcon className="flex-none text-ink-muted" />
       </Link>
+      <ReaderSeriesLabel series={series} fromSeries={entry.fromSeries} />
       {(entry.tags.length > 0 || entry.showFrom !== null) && (
         <div className="flex flex-wrap gap-2">
           {entry.tags.map((tag) => (
@@ -95,7 +108,7 @@ export function PublicWorld({
           </div>
           <ul className="m-0 flex list-none flex-col p-0">
             {section.entries.map((entry) => (
-              <WorldEntryRow key={entry.id} entry={entry} base={base} />
+              <WorldEntryRow key={entry.id} entry={entry} base={base} series={plan.series} />
             ))}
           </ul>
         </section>

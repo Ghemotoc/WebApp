@@ -7,8 +7,8 @@
  * passed its check, rule 19, else the initials circle), the name in bold and one quiet line (the
  * writer's one-line summary, else what they do, else their role). A name without spaces breaks
  * inside its card. The cards keep the cast's order: main characters first.
- * Who uses it: PublicPlanView. What it calls: lib/castGroups.ts, CharacterFace and PlanGuardPill
- * (the preview's marks).
+ * Who uses it: PublicPlanView. What it calls: lib/castGroups.ts, CharacterFace, PlanGuardPill
+ * (the preview's marks) and ReaderSeriesLabel (PREMIUM-2d).
  */
 import { Link } from 'react-router';
 
@@ -19,6 +19,7 @@ import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { CharacterFace } from './CharacterFace';
 import { PlanGuardPill } from './PlanGuardPill';
+import { ReaderSeriesLabel } from './ReaderSeriesLabel';
 
 /** A card's quiet line: the one-line summary, else what they do, else the role. */
 function useCardLine(character: StoryCharacter): string {
@@ -56,6 +57,7 @@ function CastCard({
             {character.name}
           </b>
           <span className="type-meta break-words text-ink-muted">{line}</span>
+          <ReaderSeriesLabel series={plan.series} fromSeries={character.fromSeries} />
         </span>
       </Link>
       <PlanGuardPill guard={plan.itemGuards[character.id]} />

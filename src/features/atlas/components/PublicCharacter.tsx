@@ -26,6 +26,7 @@ import { CharacterFace } from './CharacterFace';
 import { PlanGuardPill } from './PlanGuardPill';
 import { PublicCharacterConnections } from './PublicCharacterConnections';
 import { PublicSheetSection, type SheetFact } from './PublicSheetSection';
+import { ReaderSeriesLabel } from './ReaderSeriesLabel';
 
 /** What the page needs. */
 export interface PublicCharacterProps {
@@ -88,6 +89,7 @@ function CharacterHead({ plan, character }: { plan: PublicPlan; character: Story
             { text: character.sheet.pronouns ?? '' },
           ]}
         />
+        <ReaderSeriesLabel series={plan.series} fromSeries={character.fromSeries} linksToSeries />
         <div className="self-start empty:hidden">
           <PlanGuardPill guard={plan.itemGuards[character.id]} />
         </div>

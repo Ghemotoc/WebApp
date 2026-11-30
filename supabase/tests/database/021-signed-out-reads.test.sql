@@ -160,6 +160,8 @@ select results_eq(
        ('featured_picks', 0::bigint),
        ('finished_thanks', 0::bigint),
        ('follows_stories', 0::bigint),
+       -- Who follows a series: the follower only (PREMIUM-2d).
+       ('follows_series', 0::bigint),
        ('follows_users', 0::bigint),
        -- Forum categories, forums and subforums with their names: public (FORUMS-1a), but never
        -- a space's hidden forum (FORUMS-2a).

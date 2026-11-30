@@ -4160,6 +4160,46 @@ export type Database = {
           },
         ];
       };
+      follows_series: {
+        Row: {
+          created_at: string;
+          id: string;
+          series_id: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          series_id: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          series_id?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'follows_series_series_id_fkey';
+            columns: ['series_id'];
+            isOneToOne: false;
+            referencedRelation: 'story_series';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'follows_series_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       follows_stories: {
         Row: {
           created_at: string;
@@ -15718,6 +15758,7 @@ export type Database = {
       fold_look_alike_characters: { Args: { name: string }; Returns: string };
       fold_old_daily_totals: { Args: Record<PropertyKey, never>; Returns: number };
       follow_forum_thread: { Args: { thread_number: number; wanted: boolean }; Returns: boolean };
+      follow_series: { Args: { series_slug: string; should_follow: boolean }; Returns: Json };
       follow_story: { Args: { should_follow: boolean; story_slug: string }; Returns: Json };
       follow_writer: { Args: { should_follow: boolean; target_handle: string }; Returns: Json };
       follower_count_of: { Args: { writer_id: string }; Returns: number };
@@ -17920,6 +17961,7 @@ export type Database = {
       };
       reader_rail_ad: { Args: { context?: Json }; Returns: Json };
       reader_reached_chapter: { Args: { target_chapter_id: string }; Returns: boolean };
+      reader_series_of: { Args: { target_story_id: string }; Returns: Json };
       reader_visible_story: {
         Args: { story_slug: string };
         Returns: {
@@ -18726,6 +18768,7 @@ export type Database = {
         Returns: undefined;
       };
       series_atlas: { Args: { series_slug: string }; Returns: Json };
+      series_follow_state: { Args: { series_slug: string }; Returns: boolean };
       series_item_book_count: { Args: { item_id: string; item_kind: string }; Returns: number };
       series_item_json: {
         Args: { item_id: string; item_kind: string; item_series_id: string };
@@ -18734,6 +18777,7 @@ export type Database = {
       series_items_to_add: { Args: { story_slug: string }; Returns: Json };
       series_join_choices: { Args: { series_slug: string; story_slug: string }; Returns: Json };
       series_listed_book: { Args: { target_story_id: string }; Returns: boolean };
+      series_shared_characters: { Args: { target_series_id: string }; Returns: Json };
       series_slug_for: { Args: { name: string }; Returns: string };
       series_suggestions: { Args: Record<PropertyKey, never>; Returns: Json };
       set_adults_may_message: { Args: { allowed: boolean }; Returns: undefined };
@@ -20548,7 +20592,8 @@ export type Database = {
         | 'comments_resumed'
         | 'story_completed'
         | 'space_moderator_invited'
-        | 'profile_changed_by_staff';
+        | 'profile_changed_by_staff'
+        | 'series_new_book';
       picture_kind:
         | 'cover'
         | 'avatar'
@@ -20963,6 +21008,7 @@ export const Constants = {
         'story_completed',
         'space_moderator_invited',
         'profile_changed_by_staff',
+        'series_new_book',
       ],
       picture_kind: [
         'cover',

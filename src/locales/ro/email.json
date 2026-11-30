@@ -73,6 +73,8 @@
     "newChapterMany": "{{who}} au publicat {{where}}.",
     "storyCompleted": "{{who}} a terminat „{{story}}”.",
     "storyCompletedMany": "{{who}} au terminat „{{story}}”.",
+    "seriesNewBook": "{{who}} a adăugat „{{story}}” într-o serie pe care o urmărești.",
+    "seriesNewBookMany": "{{who}} au adăugat „{{story}}” într-o serie pe care o urmărești.",
     "commentOnChapter": "{{who}} a comentat la {{where}}.",
     "commentOnChapterMany": "{{who}} au comentat la {{where}}.",
     "commentReply": "{{who}} a răspuns la comentariul tău de la {{where}}.",
