@@ -39726,6 +39726,42 @@ COMMENT ON FUNCTION "public"."play_cast_problem"("cast_list" "jsonb") IS 'Intern
 
 
 
+CREATE OR REPLACE FUNCTION "public"."popular_in_countries_with_members"() RETURNS SETOF "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+  -- Step 1: the countries on the setting, with their place in it so the order is kept.
+  with listed as (
+    select listed_country.code, listed_country.place
+    from public.settings,
+         jsonb_array_elements_text(settings.value) with ordinality as listed_country (code, place)
+    where settings.key = 'popular_in_countries'
+      and jsonb_typeof(settings.value) = 'array'
+  )
+  -- Step 2: keep a country only when a real, confirmed, not deleted member lives there.
+  select listed.code
+  from listed
+  where listed.code ~ '^[A-Z]{2}$'
+    and exists (
+      select 1
+      from public.profiles
+      join auth.users on users.id = profiles.id
+      where profiles.country_code = listed.code
+        and profiles.deleted_at is null
+        and users.email_confirmed_at is not null
+        and not public.is_classics_account(profiles.id)
+    )
+  order by listed.place;
+$_$;
+
+
+ALTER FUNCTION "public"."popular_in_countries_with_members"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."popular_in_countries_with_members"() IS 'The "Popular in" countries where at least one confirmed member lives: codes only, never counts (Robert, 30 Nov 2026; MARKETS-2d).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."post_comment"("story_slug" "text", "chapter_code" "text", "body" "text", "is_spoiler" boolean DEFAULT false, "reply_to" "uuid" DEFAULT NULL::"uuid") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -78543,6 +78579,12 @@ REVOKE ALL ON FUNCTION "public"."plan_text"("raw_text" "text") FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."play_cast_problem"("cast_list" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."popular_in_countries_with_members"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."popular_in_countries_with_members"() TO "anon";
+GRANT ALL ON FUNCTION "public"."popular_in_countries_with_members"() TO "authenticated";
 
 
 
