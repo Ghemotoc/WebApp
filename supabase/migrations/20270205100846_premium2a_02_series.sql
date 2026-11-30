@@ -775,7 +775,7 @@ CREATE OR REPLACE FUNCTION public.reportable_item_owner(item_type reportable_typ
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
  SET search_path TO ''
-AS $function$
+AS $$
 declare
   is_row_id boolean := item_reference ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';
 begin
@@ -914,14 +914,14 @@ begin
     raise exception 'There is no such % to report.', item_type using errcode = 'check_violation';
   end if;
 end;
-$function$;
+$$;
 
 CREATE OR REPLACE FUNCTION public.reportable_item_summary(item_type reportable_type, item_id uuid)
  RETURNS text
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
  SET search_path TO ''
-AS $function$
+AS $$
 declare
   summary text;
 begin
@@ -1030,14 +1030,14 @@ begin
   end case;
   return coalesce(summary, '(gone)');
 end;
-$function$;
+$$;
 
 CREATE OR REPLACE FUNCTION public.data_export_tables()
  RETURNS TABLE(table_name text, is_included boolean, why_left_out text)
  LANGUAGE sql
  IMMUTABLE
  SET search_path TO ''
-AS $function$
+AS $$
   values
     ('account_deletions', true, null),
     ('account_last_used', true, null),
@@ -1141,14 +1141,14 @@ AS $function$
     ('writer_spotlights', true, null),
     ('writing_days', true, null),
     ('writer_ranks', false, 'worked out from the person''s published chapters, which are in the export; the rank itself shows on the profile');
-$function$;
+$$;
 
 CREATE OR REPLACE FUNCTION public.account_deletion_rules()
  RETURNS TABLE(table_name text, action text, step integer, why text)
  LANGUAGE sql
  IMMUTABLE
  SET search_path TO ''
-AS $function$
+AS $$
   values
     ('account_deletions', 'kept', 0, 'the record that the account was deleted, with no personal data in it'),
     ('account_last_used', 'delete', 1, null),
@@ -1253,4 +1253,4 @@ AS $function$
     ('writer_ranks', 'delete', 1, null),
     ('writer_spotlights', 'delete', 1, null),
     ('writing_days', 'delete', 1, null);
-$function$;
+$$;
