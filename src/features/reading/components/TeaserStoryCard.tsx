@@ -20,6 +20,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { InfoPill } from '@/components/ui/InfoPill';
 
 import type { StoryPageData } from '../api/storyPage';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the card needs. */
 interface TeaserStoryCardProps {
@@ -75,7 +76,7 @@ export function TeaserStoryCard({ story, chapterNumber, lastChapterNumber }: Tea
         </Eyebrow>
         <h1
           id="teaser-story-title"
-          lang={story.languageCode}
+          {...languageAttributes(story.languageCode)}
           className="m-0 type-title lg:type-display break-words"
         >
           {story.title}
@@ -85,7 +86,10 @@ export function TeaserStoryCard({ story, chapterNumber, lastChapterNumber }: Tea
           <strong className="font-semibold text-ink-heading">{story.writer.displayName}</strong>
         </p>
         {story.blurb !== '' && (
-          <p lang={story.languageCode} className="m-0 type-body leading-[1.6] text-ink-muted">
+          <p
+            {...languageAttributes(story.languageCode)}
+            className="m-0 type-body leading-[1.6] text-ink-muted"
+          >
             {story.blurb}
           </p>
         )}

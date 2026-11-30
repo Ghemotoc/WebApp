@@ -7,6 +7,7 @@
 import { Link } from 'react-router';
 
 import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** One row. */
 export interface ResourcesLink {
@@ -27,7 +28,11 @@ export function ResourcesLinkList({ links }: { links: ResourcesLink[] }) {
   return (
     <ul className="m-0 flex list-none flex-col overflow-hidden rounded-card border border-border bg-surface p-0 shadow-card">
       {links.map((link) => (
-        <li key={link.href} lang={link.lang} className="border-b border-hairline last:border-b-0">
+        <li
+          key={link.href}
+          {...languageAttributes(link.lang)}
+          className="border-b border-hairline last:border-b-0"
+        >
           <Link
             to={link.href}
             className="flex min-h-14 items-center gap-4 px-4 py-4 text-ink no-underline hover:bg-tint"

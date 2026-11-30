@@ -23,6 +23,7 @@ import { useLocation } from 'react-router';
 import type { LegalSection } from '../lib/parseLegalDocument';
 
 import { LegalMarkdown } from './LegalMarkdown';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the section needs. */
 interface LegalSectionCardProps {
@@ -98,7 +99,7 @@ export function LegalSectionCard({ section, textLanguage }: LegalSectionCardProp
       {/* Step 1: the numbered heading, as on the board ("1. Who we are"). */}
       <h3
         id={titleId}
-        lang={textLanguage}
+        {...languageAttributes(textLanguage)}
         className="m-0 font-heading type-heading font-bold text-ink-heading"
       >
         {numberedTitle(section)}

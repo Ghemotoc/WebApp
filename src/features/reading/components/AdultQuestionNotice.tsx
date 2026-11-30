@@ -19,6 +19,7 @@ import { Link } from 'react-router';
 import { rememberVisitorSaidAdult } from '@/lib/visitorAdult';
 
 import type { ReaderChapter } from '../api/chapter';
+import { languageAttributes } from '@/lib/text-direction';
 
 /**
  * Renders the notice.
@@ -40,7 +41,7 @@ export function AdultQuestionNotice({ chapter }: { chapter: ReaderChapter }) {
     <div className="flex flex-col gap-6">
       <title>{chapter.story.title}</title>
       <h1
-        lang={chapter.story.languageCode}
+        {...languageAttributes(chapter.story.languageCode)}
         className="m-0 font-heading type-title font-bold break-words text-ink-heading lg:type-display"
       >
         {chapter.story.title}

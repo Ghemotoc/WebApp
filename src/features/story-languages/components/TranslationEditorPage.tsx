@@ -36,6 +36,7 @@ import { LoadProblem } from './LoadProblem';
 import { PhoneTranslateNotice } from './PhoneTranslateNotice';
 import { SideBySidePapers } from './SideBySidePapers';
 import { TranslationEditorHeader } from './TranslationEditorHeader';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** The outcomes that are good news; the rest are shown as problems. */
 const goodOutcomes: readonly TranslationOutcome[] = ['saved', 'published'];
@@ -83,7 +84,7 @@ function EditorCard(props: {
       <TextInput
         id="translation-chapter-title"
         label={t('editor.chapterTitle', { language })}
-        lang={source.languageCode}
+        {...languageAttributes(source.languageCode)}
         value={editor.state.title}
         maxLength={MAXIMUM_CHAPTER_TITLE_LENGTH}
         autoComplete="off"

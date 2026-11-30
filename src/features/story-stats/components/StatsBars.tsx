@@ -11,6 +11,7 @@ import { formatShownCount } from '@/features/writing/lib/dashboardNumbers';
 
 import type { StatsView } from '../hooks/useStatsView';
 import { useStoryStatsTranslation } from '../registerStoryStatsTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** One row: its name and its total (null for fewer than 5). */
 export interface StatsBarRow {
@@ -45,7 +46,7 @@ function BarsTable({ rows, itemHeading }: Omit<StatsBarsProps, 'view'>) {
           <tr key={row.key} className="border-b border-hairline">
             <th
               scope="row"
-              lang={row.lang}
+              {...languageAttributes(row.lang)}
               className="py-2 text-left font-semibold text-ink-heading"
             >
               {row.label}
@@ -77,7 +78,10 @@ export function StatsBars({ rows, view, itemHeading }: StatsBarsProps) {
     <ul className="m-0 flex list-none flex-col gap-2 p-0">
       {rows.map((row) => (
         <li key={row.key} className="grid grid-cols-[minmax(0,8rem)_1fr_auto] items-center gap-3">
-          <span lang={row.lang} className="type-label font-semibold text-ink-heading">
+          <span
+            {...languageAttributes(row.lang)}
+            className="type-label font-semibold text-ink-heading"
+          >
             {row.label}
           </span>
           <span aria-hidden="true" className="h-2">

@@ -19,6 +19,7 @@ import { useCampaignDatesInWords } from '../../hooks/useCampaignDatesInWords';
 import { useSponsorTranslation } from '../../registerSponsorTranslations';
 
 import { CampaignPicture } from './CampaignPicture';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** The creative's words in both languages, the link and the code, as label and value rows. */
 function CreativeDetails({ campaign }: { campaign: StaffCampaign }) {
@@ -39,7 +40,7 @@ function CreativeDetails({ campaign }: { campaign: StaffCampaign }) {
             {row.label}
             {row.lang !== undefined && ` (${row.lang})`}
           </dt>
-          <dd className="m-0 break-words text-ink" lang={row.lang}>
+          <dd className="m-0 break-words text-ink" {...languageAttributes(row.lang)}>
             {row.value}
           </dd>
         </div>

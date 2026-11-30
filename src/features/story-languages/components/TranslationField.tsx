@@ -10,6 +10,7 @@
 import { useLayoutEffect, useRef, type ChangeEvent } from 'react';
 
 import { normaliseTypedText } from '@/lib/romanian-text';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the field needs. */
 export interface TranslationFieldProps {
@@ -56,7 +57,7 @@ export function TranslationField({
         ref={field}
         aria-label={label}
         placeholder={label}
-        lang={languageCode}
+        {...languageAttributes(languageCode)}
         rows={2}
         value={value}
         className="block w-full resize-none overflow-hidden border-0 bg-transparent p-0 font-story type-long leading-relaxed text-ink-muted outline-none placeholder:text-ink-muted"

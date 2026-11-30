@@ -15,6 +15,7 @@ import { useId, type KeyboardEvent, type ReactNode } from 'react';
 
 import { CheckIcon } from '@/components/icons/CheckIcon';
 import { cn } from '@/lib/utils';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** One choice in the group. */
 export interface ChoiceOption {
@@ -101,7 +102,7 @@ function ChoiceChip({
       role="radio"
       aria-checked={isChosen}
       aria-disabled={option.isDisabled ? true : undefined}
-      lang={option.lang}
+      {...languageAttributes(option.lang)}
       tabIndex={isTabStop ? 0 : -1}
       onClick={onPick}
       onKeyDown={onKeyDown}

@@ -25,6 +25,7 @@ import { useTranslation } from 'react-i18next';
 
 import { DrawnCover } from '@/components/covers/DrawnCover';
 import type { DrawnCoverChoice } from '@/components/covers/coverDesigns';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What a StoryCard needs. */
 export interface StoryCardProps {
@@ -117,7 +118,7 @@ export function StoryCard({
       {progressPercent !== undefined && <ProgressLine percent={progressPercent} />}
       {pill !== undefined && <span className="mt-3">{pill}</span>}
       <span
-        lang={language}
+        {...languageAttributes(language)}
         className={`${pill === undefined ? 'mt-2' : 'mt-2'} type-label break-words text-ink-heading`}
       >
         {title}

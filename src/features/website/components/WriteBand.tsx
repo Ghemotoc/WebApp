@@ -15,6 +15,7 @@ import { withBrand } from '../lib/brandText';
 
 import { BandButtons } from './BandButtons';
 import { BandText } from './BandText';
+import { languageAttributes } from '@/lib/text-direction';
 
 /**
  * Renders the band.
@@ -32,7 +33,7 @@ export function WriteBand({ band, language }: { band: HomeBand; language: string
     <section
       id="write"
       aria-labelledby="write-band-heading"
-      lang={language}
+      {...languageAttributes(language)}
       className="grid scroll-mt-6 gap-8 rounded-card bg-primary glass-band-deep p-6 lg:p-12 lg:grid-cols-2"
     >
       <div className="flex flex-col gap-6">

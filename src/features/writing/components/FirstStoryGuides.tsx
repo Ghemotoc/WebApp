@@ -18,6 +18,7 @@ import { withBrand } from '@/features/website/lib/brandText';
 import { helpPageContentSchema } from '@/schemas/websiteContent';
 
 import { firstStoryGuides, type FirstStoryGuide } from '../lib/firstStoryGuides';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** One guide: the title link, its kind and minutes, then its line. */
 function GuideRow({ guide }: { guide: FirstStoryGuide }) {
@@ -25,7 +26,7 @@ function GuideRow({ guide }: { guide: FirstStoryGuide }) {
   // A page shown in another language (the English fallback) says so to screen readers.
   const lang = guide.languageCode === i18n.language ? undefined : guide.languageCode;
   return (
-    <li lang={lang} className="flex flex-col gap-1 border-t border-hairline py-3">
+    <li {...languageAttributes(lang)} className="flex flex-col gap-1 border-t border-hairline py-3">
       <Link
         to={guide.href}
         className="w-fit type-label font-semibold text-ink-heading no-underline hover:underline"

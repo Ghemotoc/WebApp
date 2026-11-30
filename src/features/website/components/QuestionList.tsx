@@ -16,6 +16,7 @@ import type { ParsedEntry } from '../hooks/useWebsiteContent';
 import { withBrand } from '../lib/brandText';
 
 import { CmsMarkdown } from './CmsMarkdown';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the list needs. */
 interface QuestionListProps {
@@ -40,7 +41,7 @@ export function QuestionList({ questions, groupName }: QuestionListProps) {
           <details
             id={`faq-${entry.entryKey}`}
             name={groupName}
-            lang={entry.languageCode}
+            {...languageAttributes(entry.languageCode)}
             className="group py-4"
           >
             <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-heading type-long font-bold text-ink-heading">

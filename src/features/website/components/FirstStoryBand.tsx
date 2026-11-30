@@ -17,6 +17,7 @@ import type { HomeBand } from '@/schemas/websiteContent';
 
 import { BandButtons } from './BandButtons';
 import { BandText } from './BandText';
+import { languageAttributes } from '@/lib/text-direction';
 
 /**
  * Renders the band.
@@ -32,7 +33,7 @@ export function FirstStoryBand({ band, language }: { band: HomeBand; language: s
     <section
       id="first-story"
       aria-labelledby="first-story-band-heading"
-      lang={language}
+      {...languageAttributes(language)}
       className="grid scroll-mt-6 gap-8 rounded-card bg-gold glass-band-tint p-6 lg:p-12 lg:grid-cols-2"
     >
       <div className="flex flex-col gap-6">

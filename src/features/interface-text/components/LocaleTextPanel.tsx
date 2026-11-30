@@ -20,6 +20,7 @@ import type { LocaleVersions } from '../lib/textVersionState';
 
 import { EarlierTexts } from './EarlierTexts';
 import { TextPreview } from './TextPreview';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** The longest override the database keeps. */
 const textLimit = 5000;
@@ -134,7 +135,7 @@ export function LocaleTextPanel({
         limit={textLimit}
         isMultiline
         rows={3}
-        lang={locale}
+        {...languageAttributes(locale)}
         serverProblem={problemAt(feedback.failure, 'text')}
         onChange={setText}
       />

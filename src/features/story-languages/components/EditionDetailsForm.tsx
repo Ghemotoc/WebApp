@@ -18,6 +18,7 @@ import { MAXIMUM_BLURB_LENGTH, MAXIMUM_TITLE_LENGTH } from '@/schemas/story';
 import type { StoryLanguage } from '../api/storyLanguages';
 import { useEditionDetails } from '../hooks/useEditionDetails';
 import { useStoryLanguagesTranslation } from '../registerStoryLanguagesTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /**
  * Renders the card.
@@ -51,7 +52,7 @@ export function EditionDetailsForm({ edition }: { edition: StoryLanguage }) {
         <TextInput
           id="edition-title"
           label={t('details.title', { language })}
-          lang={edition.languageCode}
+          {...languageAttributes(edition.languageCode)}
           value={form.title}
           maxLength={MAXIMUM_TITLE_LENGTH}
           autoComplete="off"
@@ -60,7 +61,7 @@ export function EditionDetailsForm({ edition }: { edition: StoryLanguage }) {
         <Textarea
           id="edition-blurb"
           label={t('details.blurb', { language })}
-          lang={edition.languageCode}
+          {...languageAttributes(edition.languageCode)}
           value={form.blurb}
           maxLength={MAXIMUM_BLURB_LENGTH}
           onChange={(event) => form.setBlurb(event.target.value)}

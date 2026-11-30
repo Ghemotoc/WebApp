@@ -14,6 +14,7 @@ import { Notice } from '@/components/ui/Notice';
 import { languageNameOf } from '@/features/settings/lib/marketNames';
 
 import { useStaffLanguages } from '../hooks/useStaffLanguages';
+import { languageAttributes } from '@/lib/text-direction';
 
 /**
  * The tick boxes, once the person's languages are read.
@@ -41,7 +42,7 @@ function LanguageChecks(props: { userId: string; handle: string; saved: string[]
               checked={chosen.includes(code)}
               onChange={() => toggle(code)}
             />
-            <span lang={code}>{languageNameOf(code, i18n.language)}</span>
+            <span {...languageAttributes(code)}>{languageNameOf(code, i18n.language)}</span>
           </label>
         ))}
       </div>

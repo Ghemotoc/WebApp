@@ -20,6 +20,7 @@ import { houseAdFieldsOf, romanianToday } from '../../../lib/placementWords';
 import { useSponsorTranslation } from '../../../registerSponsorTranslations';
 import { ChangeOutcome } from '../ChangeOutcome';
 import { errorShownByHook } from '@/lib/errorShownByHook';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What every field group gets. */
 interface GroupProps {
@@ -43,7 +44,7 @@ function HouseAdWordsFields({ fields, setFields }: GroupProps) {
           key={pair.key}
           id={`house-ad-${pair.key}`}
           label={t(pair.label)}
-          lang={pair.lang}
+          {...languageAttributes(pair.lang)}
           maxLength={pair.longest}
           value={fields[pair.key]}
           onChange={(event) => setFields({ ...fields, [pair.key]: event.target.value })}

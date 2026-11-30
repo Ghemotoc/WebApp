@@ -10,6 +10,7 @@
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** One step: its words, and its address unless it is the page itself. */
 export interface WritingCrumb {
@@ -41,13 +42,13 @@ export function WritingBreadcrumb({ crumbs }: { crumbs: WritingCrumb[] }) {
             {crumb.to === undefined ? (
               <span
                 aria-current="page"
-                lang={crumb.lang}
+                {...languageAttributes(crumb.lang)}
                 className="min-w-0 [overflow-wrap:anywhere]"
               >
                 {crumb.label}
               </span>
             ) : (
-              <Link to={crumb.to} lang={crumb.lang} className={crumbLink}>
+              <Link to={crumb.to} {...languageAttributes(crumb.lang)} className={crumbLink}>
                 {crumb.label}
               </Link>
             )}

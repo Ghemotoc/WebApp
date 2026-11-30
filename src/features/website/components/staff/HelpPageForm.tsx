@@ -23,6 +23,7 @@ import { LegalWordingBox } from './LegalWordingBox';
 import { MarkdownField } from './MarkdownField';
 import { PublishControls } from './PublishControls';
 import { SearchFieldsBox } from './SearchFieldsBox';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the form needs. */
 export interface HelpPageFormProps {
@@ -60,7 +61,7 @@ function HelpPageFields({ page, language, labelOf, problemOf, onChange }: HelpPa
           label={labelOf('title')}
           value={page.title}
           limit={helpPageLimits.title}
-          lang={language}
+          {...languageAttributes(language)}
           serverProblem={problemOf('title')}
           onChange={(title) => onChange({ ...page, title })}
         />
@@ -69,7 +70,7 @@ function HelpPageFields({ page, language, labelOf, problemOf, onChange }: HelpPa
           label={labelOf('section')}
           value={page.section}
           limit={helpPageLimits.section}
-          lang={language}
+          {...languageAttributes(language)}
           serverProblem={problemOf('section')}
           onChange={(section) => onChange({ ...page, section })}
         />

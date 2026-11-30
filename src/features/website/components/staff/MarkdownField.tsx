@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { CmsMarkdown } from '../CmsMarkdown';
 
 import { CountedField } from './CountedField';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the field needs. */
 export interface MarkdownFieldProps {
@@ -50,7 +51,7 @@ export function MarkdownField({
         limit={limit}
         isMultiline
         rows={rows}
-        lang={language}
+        {...languageAttributes(language)}
         serverProblem={serverProblem}
         onChange={onChange}
       />

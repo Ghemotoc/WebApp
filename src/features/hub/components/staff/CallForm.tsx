@@ -13,6 +13,7 @@ import { errorShownByHook } from '@/lib/errorShownByHook';
 
 import { callLimits, type CallDraft } from '../../api/hubCalls';
 import { useHubTranslation } from '../../registerHubTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the form needs. */
 export interface CallFormProps {
@@ -66,7 +67,7 @@ export function CallForm({ initial, isBusy, onSave, onCancel }: CallFormProps) {
           key={text.field}
           id={`${idPrefix}-${text.field}`}
           label={t(`hubStaff.calls.${text.labelKey}`)}
-          lang={text.lang}
+          {...languageAttributes(text.lang)}
           maxLength={text.limit}
           value={draft[text.field]}
           onChange={(event) => setDraft({ ...draft, [text.field]: event.target.value })}

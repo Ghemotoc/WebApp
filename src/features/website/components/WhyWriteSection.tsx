@@ -16,6 +16,7 @@ import type { HomePageContent } from '@/schemas/websiteContent';
 
 import { withBrand } from '../lib/brandText';
 import { splitHeadingSentences } from '../lib/headingSentences';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the section needs. */
 interface WhyWriteSectionProps {
@@ -32,7 +33,11 @@ export function WhyWriteSection({ page, language }: WhyWriteSectionProps) {
   const { t } = useTranslation();
   const heading = splitHeadingSentences(withBrand(page.whyHeading));
   return (
-    <section aria-labelledby="why-write-heading" lang={language} className="flex flex-col gap-6">
+    <section
+      aria-labelledby="why-write-heading"
+      {...languageAttributes(language)}
+      className="flex flex-col gap-6"
+    >
       <div className="flex max-w-[760px] flex-col gap-2">
         <Eyebrow>{t('website.whyEyebrow')}</Eyebrow>
         <h2

@@ -21,6 +21,7 @@ import {
 } from '../../api/hubSessions';
 import { fromDateTimeField, toDateTimeField } from '../../lib/sessionTime';
 import { useHubTranslation } from '../../registerHubTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the form needs. */
 export interface SessionFormProps {
@@ -128,7 +129,7 @@ export function SessionForm({ initial, isBusy, onSave, onCancel }: SessionFormPr
           key={text.field}
           id={`${idPrefix}-${text.field}`}
           label={t(`hubStaff.sessions.${text.labelKey}`)}
-          lang={text.lang}
+          {...languageAttributes(text.lang)}
           maxLength={text.limit}
           value={draft[text.field]}
           onChange={(event) => setDraft({ ...draft, [text.field]: event.target.value })}

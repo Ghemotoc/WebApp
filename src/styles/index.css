@@ -1486,7 +1486,7 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 .tmc-chapter-text ul,
 .tmc-chapter-text ol {
   margin: 18px 0 0;
-  padding-left: 28px;
+  padding-inline-start: 28px;
 }
 .tmc-chapter-text ul {
   list-style: disc;
@@ -1563,7 +1563,7 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 .tmc-footnote-popover {
   position: absolute;
   top: calc(100% + 12px);
-  left: -24px;
+  inset-inline-start: -24px;
   z-index: 6;
   width: min(360px, 80vw);
   white-space: normal;
@@ -1635,7 +1635,7 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 .tmc-paragraph-marker {
   position: absolute;
   top: -18px;
-  right: -14px;
+  inset-inline-end: -14px;
   display: inline-flex;
   height: 28px;
   min-width: 28px;
@@ -1674,8 +1674,9 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 @media (min-width: 1024px) {
   .tmc-paragraph-marker {
     top: calc((var(--reading-line-height, 1.7) * var(--reading-font-size, 20px) - 32px) / 2);
-    /* Robert, 24 Nov 2026: in the right margin, not the left. */
-    right: -60px;
+    /* Robert, 24 Nov 2026: in the right margin, not the left. The end side, so a right-to-left
+       story (RTL-1) has it in the left margin, mirrored with its text. */
+    inset-inline-end: -60px;
     height: 32px;
     min-width: 44px;
     padding: 0 8px;
@@ -1760,6 +1761,12 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   font-size: var(--reading-font-size, 19px);
   line-height: var(--reading-line-height, 1.7);
   letter-spacing: var(--reading-letter-spacing, 0);
+}
+/* Right-to-left story text (RTL-1) keeps its letters close whatever the reading font: Arabic and
+   Persian letters join each other, and any letter spacing (the dyslexia-friendly font's 0.04em)
+   pulls them apart and breaks the word. */
+.tmc-chapter-text--reader[dir='rtl'] {
+  letter-spacing: 0;
 }
 /* The reading paper (S1-E4-02; liquid glass look from bundle G7d, board WebReaderV1; Paper from
    BOOKS B04, board B04-ReaderSettings): the whole chapter, title to Like, sits on one rounded
@@ -2086,7 +2093,7 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   line-height: 31px;
 }
 .tmc-play .tmc-play-who {
-  padding-right: 16px;
+  padding-inline-end: 16px;
   font-family: var(--font-body);
   font-size: 13px;
   font-weight: 600;
@@ -2099,13 +2106,13 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 /* An empty name shows "Name" faintly (the words come from the page's language). */
 .tmc-play .tmc-play-empty-name::before {
   content: attr(data-placeholder);
-  float: left;
+  float: inline-start;
   height: 0;
   color: var(--color-ink-muted);
   pointer-events: none;
 }
 .tmc-play .tmc-play-direction {
-  margin-left: var(--play-who);
+  margin-inline-start: var(--play-who);
   font-size: 18px;
   font-style: italic;
   line-height: 29px;
@@ -2132,7 +2139,7 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
     line-height: 27px;
   }
   .tmc-play .tmc-play-who {
-    padding-right: 0;
+    padding-inline-end: 0;
     line-height: 20px;
   }
   .tmc-play .tmc-play-direction {
@@ -2158,12 +2165,12 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 /* The indent is set again here: a paragraph with a comment marker sits in a row whose
    `.tmc-paragraph-row > p { margin: 0 }` would otherwise win. */
 .tmc-chapter-text--reader.tmc-play .tmc-play-direction {
-  margin-left: var(--play-who);
+  margin-inline-start: var(--play-who);
   font-size: 0.95em;
   line-height: inherit;
 }
 .tmc-chapter-text.tmc-play .tmc-play-direction.tmc-play-setting {
-  margin-left: 0;
+  margin-inline-start: 0;
   text-align: center;
   opacity: 1;
 }

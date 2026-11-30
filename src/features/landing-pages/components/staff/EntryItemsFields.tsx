@@ -22,6 +22,7 @@ import {
 import { addEntry, entriesOf, removeEntry, withEntryPart } from '../../lib/entries';
 import { problemFor } from '../../lib/problemLabels';
 import { useLandingPageTranslation } from '../../registerLandingPageTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the fields need. */
 interface EntryItemsFieldsProps {
@@ -61,7 +62,7 @@ function EntryLanguageFields(props: EntryFieldsProps) {
       <CountedField
         id={idOf('title')}
         label={t('editor.fields.entryTitle')}
-        lang={language}
+        {...languageAttributes(language)}
         value={entry.title}
         limit={landingEntryLimits.title}
         serverProblem={entry.title.trim() === '' ? problem : null}
@@ -70,7 +71,7 @@ function EntryLanguageFields(props: EntryFieldsProps) {
       <CountedField
         id={idOf('body')}
         label={t('editor.fields.entryBody')}
-        lang={language}
+        {...languageAttributes(language)}
         isMultiline
         value={entry.body}
         limit={landingEntryLimits.body}

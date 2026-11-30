@@ -193,6 +193,7 @@ Every section, in the order it was built (QA-5, finding R4). Search this list fo
 - [A book joins a series (PREMIUM-2c)](#a-book-joins-a-series-premium-2c)
 - [What readers see of a series (PREMIUM-2d)](#what-readers-see-of-a-series-premium-2d)
 - [Download the Atlas (PREMIUM-3)](#download-the-atlas-premium-3)
+- [Right-to-left stories (RTL-1)](#right-to-left-stories-rtl-1)
 
 </details>
 
@@ -3322,3 +3323,12 @@ story_hidden_here()       stories.hidden_in_countries holds that country; never 
 - How one click travels: `StatsFilters` (story, period, two dates, compare) → `hooks/useStoryStats.ts` → `api/storyStats.ts` → `story_stats()` (`supabase/migrations/…_premium4_02_story_stats.sql`): the writer's own stories only, staff included as "not found"; every number goes through `shown_count()` (null under 5); the period before, rates, read-through, countries, editions, hours, sources and saves only with `can_use_premium('story_stats_deep')`. Back on screen, `StoryStatsBody` draws the premium sections or, for a free writer, the Chapters table and a Premium note per section. Download CSV is made in the browser from the same numbers (`lib/statsCsv.ts`).
 - New totals (`…_premium4_01_read_totals.sql`): `record_chapter_read()` now also adds to `chapter_reads_by_hour` (Romanian hour) and `chapter_reads_by_source` (one of six words). The word comes from `src/features/reading/lib/readSource.ts`: `useRememberReadSource` in `AppLayout` keeps the kind of the last page before the story (Read and Home, search, tags, a profile, other), and a tab opened straight on a story counts as a shared link. No web address or referrer is ever sent or kept. Both tables are readable by staff only.
 - Tests: `supabase/tests/database/444-story-stats.test.sql`, `src/features/story-stats/lib/*.test.ts`, `src/features/reading/lib/readSource.test.ts`, `e2e/story-stats.spec.ts`.
+
+## Right-to-left stories (RTL-1)
+
+Hebrew, Yiddish, Arabic and Persian (Farsi and Dari) stories read and are written right to left (Robert, 30 Nov 2026).
+
+- Where it starts: `src/lib/text-direction.ts`. `textDirectionOf(tag)` says which way a BCP 47 tag runs; `languageAttributes(tag)` gives the `lang` and, only for right-to-left text, `dir="rtl"` to spread on an element: `<p {...languageAttributes(story.languageCode)}>`. Every element that holds a story's or a classic's words uses it, so the reader, the story page, cards, the Atlas and the editor (`EditorPaper`'s title and text) all turn together.
+- What mirrors: only the story's words. The story text CSS (`.tmc-chapter-text` in `src/styles/index.css`) uses start and end sides (`padding-inline-start`, `inset-inline-end`, `margin-inline-start`), so lists, poem indents, a play's name column, footnote boxes and the paragraph comment marker (the end margin) mirror with the text. Menus, buttons and the page around it keep the interface's direction, because Romanian and English run left to right.
+- Fonts: `--font-story` (`src/styles/tokens.css`) lists Noto Serif Hebrew and Noto Naskh Arabic behind Literata (`src/styles/fonts.css`). A browser fetches a fallback face only for letters Literata lacks, so a Latin page downloads nothing more. Right-to-left reader text has no letter spacing, because Arabic letters join.
+- Tests: `src/lib/text-direction.test.ts`, `e2e/right-to-left.spec.ts` (a Hebrew, an Arabic and a Romanian chapter, and the editor).

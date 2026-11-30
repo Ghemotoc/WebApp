@@ -16,6 +16,7 @@ import { Notice } from '@/components/ui/Notice';
 import type { TranslationChapter } from '../api/storyLanguages';
 import type { useTranslationChapters } from '../hooks/useTranslationChapters';
 import { useStoryLanguagesTranslation } from '../registerStoryLanguagesTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What one row needs. */
 interface ChapterRowProps {
@@ -37,7 +38,10 @@ function ChapterRow({ chapter, originalLanguageCode, isOpening, onOpen }: Chapte
         <span className="type-meta font-semibold text-ink-muted">
           {t('chapters.chapterNumber', { number: chapter.number })}
         </span>
-        <span lang={originalLanguageCode} className="font-semibold break-words text-ink-heading">
+        <span
+          {...languageAttributes(originalLanguageCode)}
+          className="font-semibold break-words text-ink-heading"
+        >
           {chapter.originalTitle === '' ? t('chapters.untitled') : chapter.originalTitle}
         </span>
       </div>

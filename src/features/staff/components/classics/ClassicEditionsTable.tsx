@@ -21,6 +21,7 @@ import { InfoPill } from '@/components/ui/InfoPill';
 import { languageOwnName } from '@/lib/language-names';
 
 import type { ClassicWork } from '../../api/classics';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the table needs. */
 export interface ClassicEditionsTableProps {
@@ -102,14 +103,14 @@ function EditionRow({
         className="px-3 py-1 text-left align-middle text-sm font-bold text-heading max-xl:px-0 xl:py-3"
       >
         <span className="flex flex-wrap items-center gap-2">
-          <span lang={edition.languageCode}>{name}</span>
+          <span {...languageAttributes(edition.languageCode)}>{name}</span>
           {edition.languageCode === edition.originalLanguage && (
             <InfoPill tone="neutral">{t('classics.editions.original')}</InfoPill>
           )}
         </span>
       </th>
       <Cell label={t('classics.editions.columns.title')}>
-        <span lang={edition.languageCode} className="break-words">
+        <span {...languageAttributes(edition.languageCode)} className="break-words">
           {edition.title}
         </span>
       </Cell>

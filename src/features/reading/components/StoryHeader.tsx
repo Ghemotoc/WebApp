@@ -57,6 +57,7 @@ import { storyLabelFacts } from '../lib/storyLabelFacts';
 import { StoryBreadcrumb } from './StoryBreadcrumb';
 import { StoryLikeButton } from './StoryLikeButton';
 import { StoryStats } from './StoryStats';
+import { languageAttributes } from '@/lib/text-direction';
 
 /**
  * The story's tags as plain text links, each to the page of stories with that tag (S1-E5-01;
@@ -231,7 +232,7 @@ function StoryTitleBlock({ story }: { story: StoryPageData }) {
     <>
       <h1
         id="story-title"
-        lang={story.languageCode}
+        {...languageAttributes(story.languageCode)}
         className="m-0 min-w-0 type-display break-words text-ink-heading"
       >
         {story.title}
@@ -286,7 +287,7 @@ export function StoryHeader({ story }: { story: StoryPageData }) {
           <StoryStats story={story} />
           <RankBadges slug={story.slug} />
           {story.blurb !== '' && (
-            <p lang={story.languageCode} className="m-0 type-long text-ink">
+            <p {...languageAttributes(story.languageCode)} className="m-0 type-long text-ink">
               {story.blurb}
             </p>
           )}
