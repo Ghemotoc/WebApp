@@ -42,6 +42,8 @@
     "reportTitle": "Raportează ceva",
     "reportLine": "Nu ai nevoie de cont",
     "helpTitle": "Centrul de ajutor",
-    "helpLine": "Răspunsuri la întrebările frecvente"
+    "helpLine": "Răspunsuri la întrebările frecvente",
+    "bugTitle": "Raportează o eroare",
+    "bugLine": "Ceva nu merge? Spune-ne într-un minut"
   }
 }
