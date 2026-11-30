@@ -1,17 +1,17 @@
 /**
- * Sign-ups from a country that isn't open yet, in a real browser (bundle MARKETS-2, part b; story
- * S1-E11-32).
+ * Sign-ups from a country outside the markets, in a real browser (bundle MARKETS-2, part b; story
+ * S1-E11-32). Since 30 Nov 2026 every country is open (Robert: "Yes" to sign-up open from any
+ * country), so this spec proves nobody waits for their country any more.
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase with Mailpit started first).
  * What it proves:
- * - once sign-up is public and the waiting list is on, someone connecting from Sweden (still closed)
- *   sees the sign-up form with "We're not open in your country yet" instead of the "not open" page,
- *   and their sign-up joins the list with their country;
- * - waiting, their holding page says they wait for Sweden to open;
- * - Staff › Waitlist marks Sweden as not open yet, and letting them in is refused with a plain
- *   reason;
- * - the holding page for a closed country passes axe and doesn't scroll sideways at 390, 768 and
- *   1440 px, light and night, Romanian and English.
+ * - once sign-up is public and the waiting list is on, someone connecting from Sweden (its market
+ *   not open) sees the ordinary sign-up form, without "We're not open in your country yet", and
+ *   their sign-up joins the ordinary list with their country;
+ * - waiting, their holding page doesn't say they wait for Sweden to open;
+ * - Staff › Waitlist lets them in like anyone else;
+ * - the holding page passes axe and doesn't scroll sideways at 390, 768 and 1440 px, light and
+ *   night, Romanian and English.
  * How the country is faked: the local server reads an X-Fake-Country header (never on Cloudflare).
  * Test data: synthetic @example.com accounts made by this run, removed afterwards; flags and seed
  * personas' languages are put back. The database rules are in
@@ -78,7 +78,7 @@ async function openStaffWaitlist(browser: Browser) {
   return page;
 }
 
-test.describe('sign-ups from a country that isn’t open yet (MARKETS-2b)', () => {
+test.describe('sign-ups from a country outside the markets (MARKETS-2b; every country open since 30 Nov 2026)', () => {
   test.describe.configure({ mode: 'serial' });
   test.beforeAll(() => {
     useSignUpSecret();
@@ -95,12 +95,12 @@ test.describe('sign-ups from a country that isn’t open yet (MARKETS-2b)', () =
     await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
     await page.goto('/sign-up');
 
-    // The form shows, not the "not open" page, and says why they will wait.
+    // The ordinary form shows: no "not open" page and no "not open in your country" line.
     await expect(page).toHaveURL(/\/sign-up$/);
     await expect(page.getByRole('heading', { name: 'Join the waiting list' })).toBeVisible();
     await expect(
       page.getByText('We’re not open in your country yet.', { exact: false }),
-    ).toBeVisible();
+    ).toHaveCount(0);
 
     await page.getByLabel('Email', { exact: true }).fill(email);
     await page.getByRole('textbox', { name: 'Username' }).fill(`joins.${stamp}`);
@@ -135,7 +135,7 @@ test.describe('sign-ups from a country that isn’t open yet (MARKETS-2b)', () =
     );
   });
 
-  test('the holding page says they wait for Sweden to open', async ({ page }) => {
+  test('the holding page doesn’t say they wait for Sweden to open', async ({ page }) => {
     runSql(`update public.profiles set locale = 'en' where handle = '${waitingHandle}';`);
     const { data } = await makeTestClient().auth.signInWithPassword({
       email: waitingEmail,
@@ -145,35 +145,11 @@ test.describe('sign-ups from a country that isn’t open yet (MARKETS-2b)', () =
     await useSessionInBrowser(page.context(), data.session);
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'You’re on the list' })).toBeVisible();
-    await expect(page.getByText(/We’re not open in Sweden yet/)).toBeVisible();
-  });
-
-  test('staff see Sweden is not open, and letting the person in is refused', async ({
-    browser,
-  }) => {
-    const admin = await openStaffWaitlist(browser);
-    const country = admin.getByRole('combobox', { name: 'Country' });
-    await expect(
-      country.getByRole('option', { name: /^Sweden \(\d+\), not open yet$/ }),
-    ).toHaveCount(1);
-    await country.selectOption('SE');
-    await expect(admin.getByRole('cell', { name: 'Sweden, not open yet' }).first()).toBeVisible();
-    await admin.getByRole('checkbox', { name: `Choose ${waitingHandle}` }).check();
-    await admin.getByRole('button', { name: 'Let in 1 chosen person' }).click();
-    await expect(
-      admin.getByText(/someone ticked comes from a country that isn’t open yet/),
-    ).toBeVisible();
-    expect(
-      runSql(
-        `select (admitted_at is null)::text from public.waitlist_entries
-          where user_id = (select id from auth.users where email = '${waitingEmail}')`,
-      ),
-    ).toBe('true');
-    await admin.context().close();
+    await expect(page.getByText(/We’re not open in Sweden yet/)).toHaveCount(0);
   });
 
   for (const view of everyView(['/'])) {
-    test(`axe, holding page for a closed country: ${view.width} px, ${view.theme}, ${view.language}`, async ({
+    test(`axe, holding page from Sweden: ${view.width} px, ${view.theme}, ${view.language}`, async ({
       page,
     }) => {
       // The account's language wins over the browser's (S1-E1-04), so set it to the view's.
@@ -189,4 +165,22 @@ test.describe('sign-ups from a country that isn’t open yet (MARKETS-2b)', () =
       await checkScreen(page, view);
     });
   }
+
+  // Last, because the axe views above need the person still waiting.
+  test('staff let the person from Sweden in like anyone else', async ({ browser }) => {
+    const admin = await openStaffWaitlist(browser);
+    const country = admin.getByRole('combobox', { name: 'Country' });
+    await expect(country.getByRole('option', { name: /not open yet/ })).toHaveCount(0);
+    await country.selectOption('SE');
+    await admin.getByRole('checkbox', { name: `Choose ${waitingHandle}` }).check();
+    await admin.getByRole('button', { name: 'Let in 1 chosen person' }).click();
+    await expect(admin.getByText(/1 person let in/)).toBeVisible();
+    expect(
+      runSql(
+        `select (admitted_at is not null)::text from public.waitlist_entries
+          where user_id = (select id from auth.users where email = '${waitingEmail}')`,
+      ),
+    ).toBe('true');
+    await admin.context().close();
+  });
 });

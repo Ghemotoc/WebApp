@@ -7,10 +7,10 @@
  * Who calls it: SignUpPage. What it calls: useSignUpMarket (the connection's country, S1-E2-10)
  * and useInviteCheck (check_invite, S1-E2-01). The database makes the same decision again in
  * create_profile_from_sign_up(), so this hook only decides what the page shows.
- * Rules: the code in the address is read while invite_only or the waiting list is on, as before,
- * and also whenever the country is closed, so the invite can open it. Only a code check_invite
- * calls 'valid' opens a closed country; while the check runs, the page neither sends the person
- * to /not-open nor puts them on the waiting list.
+ * Rules: the code in the address is read while invite_only or the waiting list is on, as before.
+ * Every country is open since 30 Nov 2026 (Robert), so market.isClosed is always false and the
+ * "an invite opens a closed country" branch no longer happens; it stays until a follow-up removes
+ * it with the opening list.
  */
 import { useInviteCheck } from './useInviteCheck';
 import { useSignUpMarket, type SignUpMarket } from './useSignUpMarket';
@@ -45,8 +45,8 @@ export function useInviteAndMarket(
   code: string | undefined,
   flags: InviteAndMarketFlags,
 ): InviteAndMarket {
-  // Step 1: the country of the connection; any country may join the invited test (Q6).
-  const market = useSignUpMarket(flags.isInviteOnly && flags.isAdultsOnly);
+  // Step 1: the country of the connection; every country may join (Robert, 30 Nov 2026).
+  const market = useSignUpMarket();
   // Step 2: the code is read when a flag needs it, or when a closed country might let it in.
   const readsCode = flags.isInviteOnly || flags.isWaitlistOn || market.isClosed;
   const inviteCode = readsCode ? (code ?? null) : null;
