@@ -2,7 +2,8 @@
  * AtlasDownloadChoiceRow: one choice in "Download the Atlas" (story PREMIUM-3, board E43): a
  * checkbox or a radio button with its name in bold and a quieter line under it, both part of its
  * label, so a press anywhere on the row picks it and a screen reader reads both.
- * Who uses it: AtlasDownloadScope (This book, Whole series) and AtlasDownloadParts (the parts).
+ * Who uses it: AtlasDownloadScope (This book, Whole series), AtlasDownloadParts (the parts) and
+ * SeriesJoinMergePicks (PREMIUM-2c).
  * What it calls: nothing.
  */
 
@@ -13,7 +14,8 @@ interface AtlasDownloadChoiceRowProps {
   /** For radio buttons: the group's name. */
   name?: string;
   label: string;
-  note: string;
+  /** The line under the label; left out when the label says it all (PREMIUM-2c merge picks). */
+  note?: string;
   isChosen: boolean;
   onChange: () => void;
 }
@@ -41,15 +43,17 @@ export function AtlasDownloadChoiceRow({
         className="mt-1 size-6 shrink-0"
         checked={isChosen}
         onChange={onChange}
-        aria-describedby={`${id}-note`}
+        aria-describedby={note === undefined ? undefined : `${id}-note`}
       />
       <div className="flex min-w-0 flex-col">
         <label htmlFor={id} className="type-body font-semibold text-ink-heading">
           {label}
         </label>
-        <span id={`${id}-note`} className="type-meta text-ink-muted">
-          {note}
-        </span>
+        {note !== undefined && (
+          <span id={`${id}-note`} className="type-meta text-ink-muted">
+            {note}
+          </span>
+        )}
       </div>
     </div>
   );
