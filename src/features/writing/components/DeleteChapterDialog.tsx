@@ -12,10 +12,10 @@
  * delete_chapter() through useManageChapters.
  */
 import { useEffect, useRef } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { ButtonRow } from '@/components/ui/ButtonRow';
 import { Button } from '@/components/ui/Button';
+import { useManageChaptersTranslation } from '../registerManageChaptersTranslations';
 
 /** What the dialog needs. */
 export interface DeleteChapterDialogProps {
@@ -31,7 +31,7 @@ export interface DeleteChapterDialogProps {
  * @returns the dialog element (closed when title is null)
  */
 export function DeleteChapterDialog({ title, onConfirm, onClose }: DeleteChapterDialogProps) {
-  const { t } = useTranslation('writing');
+  const { t } = useManageChaptersTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const isOpen = title !== null;
 
@@ -62,10 +62,10 @@ export function DeleteChapterDialog({ title, onConfirm, onClose }: DeleteChapter
           id="delete-chapter-heading"
           className="m-0 font-heading type-heading leading-[1.15] font-bold break-words text-ink-heading"
         >
-          {t('manageChapters.deleteDialog.title', { title: title ?? '' })}
+          {t('manageChapters:deleteDialog.title', { title: title ?? '' })}
         </h2>
         <p id="delete-chapter-body" className="m-0 type-body leading-relaxed text-ink-muted">
-          {t('manageChapters.deleteDialog.body')}
+          {t('manageChapters:deleteDialog.body')}
         </p>
         <ButtonRow className="mt-2">
           <Button
@@ -73,10 +73,10 @@ export function DeleteChapterDialog({ title, onConfirm, onClose }: DeleteChapter
             className="border-0 bg-destructive text-white hover:opacity-90"
             onClick={onConfirm}
           >
-            {t('manageChapters.deleteDialog.confirm')}
+            {t('manageChapters:deleteDialog.confirm')}
           </Button>
           <Button size="lg" variant="secondary" onClick={onClose} data-safe-choice>
-            {t('manageChapters.deleteDialog.keep')}
+            {t('manageChapters:deleteDialog.keep')}
           </Button>
         </ButtonRow>
       </div>

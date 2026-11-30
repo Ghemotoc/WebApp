@@ -5,7 +5,9 @@
 import i18next, { type TFunction } from 'i18next';
 import { beforeAll, describe, expect, it } from 'vitest';
 
+import enManageChapters from '@/locales/en/manageChapters.json';
 import enWriting from '@/locales/en/writing.json';
+import roManageChapters from '@/locales/ro/manageChapters.json';
 import roWriting from '@/locales/ro/writing.json';
 
 import { inTimeZone } from '@/test/viewerTimeZone';
@@ -22,7 +24,11 @@ beforeAll(async () => {
   const instance = i18next.createInstance();
   await instance.init({
     lng: 'en',
-    resources: { en: { writing: enWriting }, ro: { writing: roWriting } },
+    // The Manage chapters texts live in their own file since PREMIUM-2a; the words read both.
+    resources: {
+      en: { writing: enWriting, manageChapters: enManageChapters },
+      ro: { writing: roWriting, manageChapters: roManageChapters },
+    },
     defaultNS: 'writing',
   });
   english = instance.getFixedT('en', 'writing');
