@@ -1099,6 +1099,53 @@
       "line": "Cartea {{number}} din",
       "read": "Citește",
       "booksHeading": "Cărțile, în ordine"
+    },
+    "items": {
+      "fromSeries": "Din serie",
+      "bookOnly": "Doar în această carte",
+      "labelPrefix": "Unde aparține:",
+      "filter": {
+        "legend": "Arată",
+        "allCharacters": "Toți din această carte",
+        "all": "Tot din această carte",
+        "fromSeries": "Din serie",
+        "bookOnly": "Doar în această carte"
+      },
+      "summaryCharacters_one": "{{count}} personaj: {{fromSeries}} din {{name}}, {{own}} doar în această carte. O schimbare la un personaj din serie apare în fiecare carte.",
+      "summaryCharacters_few": "{{count}} personaje: {{fromSeries}} din {{name}}, {{own}} doar în această carte. O schimbare la un personaj din serie apare în fiecare carte.",
+      "summaryCharacters_other": "{{count}} de personaje: {{fromSeries}} din {{name}}, {{own}} doar în această carte. O schimbare la un personaj din serie apare în fiecare carte.",
+      "summaryEntries_one": "{{count}} intrare: {{fromSeries}} din {{name}}, {{own}} doar în această carte. O schimbare la o intrare din serie apare în fiecare carte.",
+      "summaryEntries_few": "{{count}} intrări: {{fromSeries}} din {{name}}, {{own}} doar în această carte. O schimbare la o intrare din serie apare în fiecare carte.",
+      "summaryEntries_other": "{{count}} de intrări: {{fromSeries}} din {{name}}, {{own}} doar în această carte. O schimbare la o intrare din serie apare în fiecare carte.",
+      "summaryIdeas_one": "{{count}} idee: {{fromSeries}} din {{name}}, {{own}} doar în această carte. Ideile din serie apar în fiecare carte.",
+      "summaryIdeas_few": "{{count}} idei: {{fromSeries}} din {{name}}, {{own}} doar în această carte. Ideile din serie apar în fiecare carte.",
+      "summaryIdeas_other": "{{count}} de idei: {{fromSeries}} din {{name}}, {{own}} doar în această carte. Ideile din serie apar în fiecare carte.",
+      "noMatch": "Nimic de aici nu se potrivește cu această alegere.",
+      "shared_one": "Folosit în {{count}} carte",
+      "shared_few": "Folosit în {{count}} cărți",
+      "shared_other": "Folosit în {{count}} de cărți",
+      "sharedNote": "O schimbare aici apare în fiecare carte care îl folosește.",
+      "move": {
+        "button": "Mută în serie",
+        "note": "Apoi fiecare carte din {{name}} îl poate folosi.",
+        "failed": "Nu s-a mutat. Verifică-ți conexiunea și încearcă din nou.",
+        "moved": "Mutat în {{name}}."
+      },
+      "deleteConfirm": "Ștergi {{name}}? Dispare din fiecare carte a seriei, iar asta nu se poate anula.",
+      "add": {
+        "button": "Adaugă din serie",
+        "lead": "Elemente din serie pe care această carte nu le folosește încă. Odată adăugate, apar aici și se schimbă odată cu seria.",
+        "none": "Această carte folosește deja fiecare personaj și fiecare intrare din Lumea poveștii din serie.",
+        "characters": "Personaje",
+        "entries": "Lumea poveștii",
+        "add": "Adaugă",
+        "addLabel": "Adaugă {{name}}",
+        "madeIn": "Creat în {{title}}",
+        "close": "Închide",
+        "failed": "Nu s-a adăugat. Verifică-ți conexiunea și încearcă din nou.",
+        "loadFailed": "Elementele din serie nu s-au încărcat. Verifică-ți conexiunea și încearcă din nou."
+      },
+      "switcherOption": "{{name}} (serie)"
     }
   },
   "download": {

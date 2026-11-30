@@ -12,6 +12,7 @@
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 import { checkedAnswer } from './checkedAnswer';
+import { toBookSeries, type BookSeries, type BookSeriesRow } from './seriesItems';
 
 /** The seven default sections every plan starts with (S1-E17-17). */
 export const bibleSectionPresets = [
@@ -44,11 +45,17 @@ export interface BibleEntry {
   /** Free text in the Markdown subset (CLAUDE.md rule 8). */
   body: string;
   updatedAt: string;
+  /** True when the entry belongs to the book's series (PREMIUM-2b, board E42). */
+  fromSeries: boolean;
+  /** How many books of the series use it; 0 for the book's own. */
+  sharedWith: number;
 }
 
 /** Everything the bible page shows. */
 export interface StoryBible {
   storyTitle: string;
+  /** The series the book is in, or null (PREMIUM-2b). */
+  series: BookSeries | null;
   sections: BibleSection[];
   entries: BibleEntry[];
 }
@@ -63,6 +70,7 @@ export const storyBibleQueryKey = (userId: string | null, slug: string) => [
 /** story_bible()'s answer, as the database writes it. */
 interface StoryBibleRow {
   story: { title: string };
+  series: BookSeriesRow | null;
   sections: BibleSection[];
   entries: {
     id: string;
@@ -71,6 +79,8 @@ interface StoryBibleRow {
     tags: string[];
     body: string;
     updated_at: string;
+    from_series: boolean;
+    shared_with: number;
   }[];
 }
 
@@ -96,6 +106,7 @@ export async function fetchStoryBible(
   const row = answer as unknown as StoryBibleRow;
   return {
     storyTitle: row.story.title,
+    series: toBookSeries(row.series),
     sections: row.sections,
     entries: row.entries.map((entry) => ({
       id: entry.id,
@@ -104,6 +115,8 @@ export async function fetchStoryBible(
       tags: entry.tags,
       body: entry.body,
       updatedAt: entry.updated_at,
+      fromSeries: entry.from_series,
+      sharedWith: entry.shared_with,
     })),
   };
 }

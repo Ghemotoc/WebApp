@@ -65,6 +65,7 @@ function RelationshipsSection({
         relationships={shown}
         words={words}
         colours={cast.relationshipColours}
+        showsSeriesLabels={cast.series !== null}
         onDelete={unrelate}
         extra={(relationship, sentence) => (
           <ItemVisibilityControls

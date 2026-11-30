@@ -12,6 +12,7 @@ import type { Json } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 import { checkedAnswer } from './checkedAnswer';
+import { toBookSeries, type BookSeries, type BookSeriesRow } from './seriesItems';
 
 /** S1-E17-27's four types of note. */
 export const ideaKinds = ['question', 'idea', 'todo', 'decision'] as const;
@@ -27,11 +28,15 @@ export interface StoryIdea {
   /** When it was ticked done, or null while it is open. */
   doneAt: string | null;
   createdAt: string;
+  /** True when the idea belongs to the book's series and shows in every book (PREMIUM-2b). */
+  fromSeries: boolean;
 }
 
 /** What the Ideas page shows. */
 export interface StoryIdeas {
   storyTitle: string;
+  /** The series the book is in, or null (PREMIUM-2b). */
+  series: BookSeries | null;
   /** Newest first. */
   items: StoryIdea[];
 }
@@ -46,6 +51,7 @@ export const storyIdeasQueryKey = (userId: string | null, slug: string) => [
 /** story_ideas()'s answer, as the database writes it. */
 interface StoryIdeasRow {
   title: string;
+  series: BookSeriesRow | null;
   items: {
     id: string;
     kind: IdeaKind;
@@ -53,6 +59,7 @@ interface StoryIdeasRow {
     outcome: string;
     done_at: string | null;
     created_at: string;
+    from_series: boolean;
   }[];
 }
 
@@ -72,6 +79,7 @@ export async function fetchStoryIdeas(
   const row = data as unknown as StoryIdeasRow;
   return {
     storyTitle: row.title,
+    series: toBookSeries(row.series),
     items: row.items.map((item) => ({
       id: item.id,
       kind: item.kind,
@@ -79,6 +87,7 @@ export async function fetchStoryIdeas(
       outcome: item.outcome,
       doneAt: item.done_at,
       createdAt: item.created_at,
+      fromSeries: item.from_series,
     })),
   };
 }

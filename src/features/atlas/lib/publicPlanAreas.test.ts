@@ -19,6 +19,8 @@ const plan: PublicPlan = {
   areas: ['characters', 'bible'],
   cast: {
     storyId: '',
+    storySlug: '',
+    series: null,
     storyTitle: 'Farul',
     characters: [
       {
@@ -31,6 +33,8 @@ const plan: PublicPlan = {
         firstAppearance: null,
         picture: null,
         pictureAlt: '',
+        fromSeries: false,
+        sharedWith: 0,
       },
     ],
     fields: [],

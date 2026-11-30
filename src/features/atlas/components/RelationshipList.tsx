@@ -8,7 +8,8 @@
  * the Story Atlas principle of a second, confirming click; story 6.6: "Removed. Undo"). The
  * list's rows have a fine line between them (DoD: label rows), and Delete is a text button (board
  * E25). On the Connections page each sentence has its category under it, in bold after its colour
- * dot (board E25's meta line; CALM-9: the colour shows "on the list labels").
+ * dot (board E25's meta line; CALM-9: the colour shows "on the list labels"). In a book of a
+ * series each row also says "From the series" or "This book only" (PREMIUM-2b, board E42).
  * Who uses it: CharacterRelationshipsSection and ConnectionsPage. What it calls: onDelete (from
  * useRelationshipChangers) and useUndo.
  */
@@ -24,6 +25,7 @@ import { categoryOf, type RelationshipColours } from '../lib/relationshipCategor
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { CategoryDot } from './CategoryDot';
+import { SeriesItemLabel } from './SeriesItemLabel';
 
 /** What the list needs. */
 export interface RelationshipListProps {
@@ -37,6 +39,9 @@ export interface RelationshipListProps {
   viewpointId?: string;
   /** The writer's category colours: when given, each sentence starts with its colour dot. */
   colours?: RelationshipColours;
+  /** True for a book in a series: each row says "From the series" or "This book only"
+   * (PREMIUM-2b, board E42; a relationship is a series one when both its people are). */
+  showsSeriesLabels?: boolean;
 }
 
 /** What one row needs: the list's props, for one relationship. */
@@ -77,6 +82,7 @@ function RelationshipRow({
   extra,
   viewpointId,
   colours,
+  showsSeriesLabels = false,
 }: RelationshipRowProps) {
   const { t } = useAtlasTranslation();
   const { offerUndo } = useUndo();
@@ -100,6 +106,7 @@ function RelationshipRow({
     <li className="flex flex-col gap-2 border-b border-hairline py-3 last:border-b-0">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <RowSentence relationship={relationship} sentence={sentence} colours={colours} />
+        {showsSeriesLabels && <SeriesItemLabel fromSeries={relationship.fromSeries} />}
         <Button variant="text" onClick={() => void remove()}>
           {t('connections.list.delete')}
           <span className="sr-only"> {sentence}</span>
@@ -130,6 +137,7 @@ export function RelationshipList({
   extra,
   viewpointId,
   colours,
+  showsSeriesLabels,
 }: RelationshipListProps) {
   const { t } = useAtlasTranslation();
   if (relationships.length === 0) {
@@ -146,6 +154,7 @@ export function RelationshipList({
           extra={extra}
           viewpointId={viewpointId}
           colours={colours}
+          showsSeriesLabels={showsSeriesLabels}
         />
       ))}
     </ul>

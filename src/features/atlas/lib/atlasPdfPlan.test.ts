@@ -154,6 +154,28 @@ describe('atlasPdfPlan', () => {
     ]);
   });
 
+  it('prints a series character once, in the first book, and later books still name them', () => {
+    // Book 2 uses book 1's Mara Rus (the same ID: a series character, PREMIUM-2b).
+    const second = book('b2', 'Lacul');
+    const secondCast = second.tables.story_characters as { id: string }[];
+    const secondLinks = second.tables.story_character_relationships as {
+      from_character_id: string;
+    }[];
+    secondCast[0] = { ...secondCast[0], id: 'b1-k1' } as { id: string };
+    secondLinks[0] = { ...secondLinks[0], from_character_id: 'b1-k1' };
+    // Words that keep their values, so the relationship's sentence shows whom it names.
+    const wordsWithValues: PlanWords = {
+      ...words,
+      atlas: (key, values) => `${key} ${JSON.stringify(values ?? {})}`,
+    };
+    const plan = atlasPdfPlan([book('b1', 'Corul'), second], wordsWithValues, everything, names);
+    const lacul = (heading: string) =>
+      plan.parts.find((part) => part.heading.startsWith(`Lacul: ${heading}`));
+    // Lacul lists only its own character; its relationship still names Mara Rus.
+    expect(lacul('characters.heading')?.entries.map((entry) => entry.title)).toEqual(['Secret']);
+    expect(lacul('connections.heading')?.entries[0]?.title).toContain('Mara Rus');
+  });
+
   it('leaves the user ID out, because the file may go to an editor', () => {
     expect(atlasPdfPlan([book('b1', 'Corul')], words, everything, names).userId).toBe('');
   });

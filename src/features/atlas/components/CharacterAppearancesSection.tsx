@@ -41,7 +41,7 @@ export function CharacterAppearancesSection({
   characterId: string;
 }) {
   const { t } = useAtlasTranslation();
-  const { appearances, loadFailed } = useCharacterAppearances(characterId);
+  const { appearances, loadFailed } = useCharacterAppearances(characterId, slug);
   // The hint counts the chapters once they have loaded (CALM-9, board E23: "[N] chapters").
   const hint = appearances
     ? t('characters.foldHints.chapters', { count: appearances.length })
