@@ -50694,7 +50694,11 @@ begin
     select 1 from unnest(coalesce(parts, '{}')) as part
     where part not in ('basics', 'look_and_voice', 'inside', 'in_the_story', 'notes')
       and not exists (select 1 from public.story_character_fields as fields
-                      where fields.story_id = target_story_id and fields.id::text = part)) then
+                      where fields.id::text = part
+                        -- A series character may show the own fields of any book that uses it (PREMIUM-2b).
+                        and (fields.story_id = target_story_id or fields.story_id in (
+                          select uses.story_id from public.story_series_item_uses as uses
+                          where uses.item_kind = 'character' and uses.item_id = set_character_public_parts.character_id)))) then
     raise exception 'Unknown part of a character sheet.' using errcode = 'check_violation', hint = 'unknown_part';
   end if;
   update public.story_characters
@@ -58131,19 +58135,19 @@ begin
           'show_from', (select chapters.code from public.chapters
                         where chapters.id = item.show_from and chapters.deleted_at is null)))
       from (
-        select id, is_private, show_from_chapter_id as show_from from public.story_characters where story_id = target_story_id
+        select id, is_private, show_from_chapter_id as show_from from public.book_characters(target_story_id)
         union all
-        select id, is_private, show_from_chapter_id from public.story_character_relationships where story_id = target_story_id
+        select id, is_private, show_from_chapter_id from public.book_relationships(target_story_id)
         union all
-        select id, is_private, null from public.story_bible_sections where story_id = target_story_id
+        select id, is_private, null from public.book_bible_sections(target_story_id)
         union all
-        select id, is_private, show_from_chapter_id from public.story_bible_entries where story_id = target_story_id
+        select id, is_private, show_from_chapter_id from public.book_bible_entries(target_story_id)
         union all
         select id, is_private, show_from_chapter_id from public.story_events where story_id = target_story_id
       ) as item), '{}'::jsonb),
     'sheet_parts', coalesce((
       select jsonb_object_agg(characters.id, to_jsonb(characters.public_sheet_parts))
-      from public.story_characters as characters where characters.story_id = target_story_id), '{}'::jsonb),
+      from public.book_characters(target_story_id) as characters), '{}'::jsonb),
     'chapters', coalesce((
       select jsonb_agg(jsonb_build_object('code', chapters.code, 'position', chapters.position,
           'title', chapters.draft_title) order by chapters.position)
