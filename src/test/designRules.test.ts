@@ -99,6 +99,7 @@ const plainDateInputExceptions = [
   '/src/components/ui/DateTimeField.tsx', // the one field everyone else uses
   '/src/features/reading/components/ReadingComfortFields.tsx', // a time of day on its own
   '/src/features/library/components/ReadingHabitSettings.tsx', // a time of day on its own
+  '/src/features/reading-habit/components/ReadingDaysForm.tsx', // a time of day on its own
   '/src/features/messages/components/MessageEmailSettings.tsx', // a time of day on its own
   '/src/features/moderation/components/AddShiftForm.tsx', // staff: the on-call rota
   '/src/features/interface-text/components/LocaleTextPanel.tsx', // staff: interface text

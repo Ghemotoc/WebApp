@@ -2662,3 +2662,14 @@ html[data-comment-bar] .tmc-quote-share-bar {
     line-height: 44px;
   }
 }
+
+/* Settings › Reading's preview (READSET-1, board J34-SettingsReading): a short passage on the
+   chosen paper, in the chosen typeface and size. The paper class (tmc-reading-page--…) sets
+   --paper; Black adds the night tokens through data-theme, as the reader's paper does. */
+.tmc-reading-preview {
+  padding: 24px 28px;
+  border: 1px solid var(--line-box);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  color: var(--ink);
+}

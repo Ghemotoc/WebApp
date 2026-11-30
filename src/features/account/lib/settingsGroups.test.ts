@@ -24,6 +24,12 @@ describe('the Settings groups', () => {
     expect(settingsGroupOfHash('#data-requests')).toBe('download-my-data');
   });
 
+  it('lists Reading right after Appearance, and its sections open it (READSET-1)', () => {
+    expect(settingsGroupKeys.indexOf('reading')).toBe(settingsGroupKeys.indexOf('appearance') + 1);
+    expect(settingsGroupOfHash('#reading-days')).toBe('reading');
+    expect(settingsGroupOfHash('#reader-layout')).toBe('reading');
+  });
+
   it('falls back to Profile for an address it does not know', () => {
     expect(settingsGroupOfHash('#markets')).toBe('profile');
     expect(settingsGroupOfHash('#<script>')).toBe('profile');

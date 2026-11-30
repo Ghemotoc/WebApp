@@ -65,6 +65,7 @@
     "groups": {
       "profile": "Profile",
       "appearance": "Appearance",
+      "reading": "Reading",
       "language": "Language",
       "account": "Email and sign-in",
       "privacy": "Privacy",
