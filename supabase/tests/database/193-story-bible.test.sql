@@ -94,7 +94,8 @@ select is(public.update_bible_entry((select id from named where label = 'harbour
   'an entry''s tags and text save');
 select is((public.story_bible('statia-meteo-seed01') -> 'entries' -> 0) - 'id' - 'updated_at' - 'section_id',
   jsonb_build_object('title', 'Portul vechi', 'tags', jsonb_build_array('oraș', 'nord'),
-    'body', 'Portul are **trei** faruri. Vezi [harta](https://example.com/harta).'),
+    'body', 'Portul are **trei** faruri. Vezi [harta](https://example.com/harta).',
+    'from_series', false, 'shared_with', 0),
   'allowed: story_bible_entries_select_own: story_bible() returns the entry, its title trimmed and its tags cleaned');
 select is(pg_temp.refusal($$ select public.update_bible_entry((select id from named where label = 'harbour'),
   '{"body": "<script>alert(1)</script>"}') $$), '23514:html', 'raw HTML in an entry is refused (rule 8)');
