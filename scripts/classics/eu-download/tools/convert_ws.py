@@ -22,6 +22,8 @@ NOTE_HEADINGS = re.compile(r"^(note|note de subsol|referințe|referinte|bibliogr
                            r"aantekeningen|notes de l'éditeur|commentaires|см\. также|ссылки|декламация|zobacz też|linki zewnętrzne|"
                            r"voir aussi|liens externes|siehe auch|weblinks|véase también|enlaces externos|vedi anche|"
                            r"collegamenti esterni|ver também|ligações externas|zie ook|externe links)(?!\w)", re.I)
+# Prologues and epilogues stay chapters of their own (Robert, 30 Nov 2026: the site shows them as their own kind of chapter).
+PROLOGUE_OR_EPILOGUE = re.compile(r"^\W*(prolog|prologue|prólogo|prologo|proloog|пролог|epilog|epilogue|épilogue|epílogo|epilogo|epiloog|эпилог|epilogul|prologul)\b", re.I)
 CAST_LIST = re.compile(r"^(personaj|persoane|persoanele|personajele|personer|personerne|personene|personerna|dramatis)", re.I)
 HEADINGS = ["h1", "h2", "h3", "h4", "h5", "h6"]
 
@@ -194,7 +196,12 @@ def chapters_from_items(items, fallback_title):
             blocks.append(item[1])
     if blocks: chapters.append((title, "\n\n".join(b for b in blocks if b)))
     # A short opening before the first heading (a motto, a dedication) joins the first chapter.
-    if len(chapters) > 1 and chapters[0][0] == fallback_title and len(chapters[0][1]) < 1500:
+    # A prologue is never joined: when the opening starts with the word "Prologue" (in any language), it stays a chapter named after it.
+    opening_is_prologue = bool(chapters) and chapters[0][0] == fallback_title and bool(PROLOGUE_OR_EPILOGUE.match(chapters[0][1].lstrip("#* ")))
+    if len(chapters) > 1 and opening_is_prologue:
+        first_line, _, rest = chapters[0][1].lstrip("#* ").partition("\n")
+        chapters[0] = (first_line.strip(" *#"), rest.strip() or chapters[0][1])
+    if len(chapters) > 1 and not opening_is_prologue and chapters[0][0] == fallback_title and len(chapters[0][1]) < 1500:
         chapters[1] = (chapters[1][0], chapters[0][1] + "\n\n" + chapters[1][1]); chapters.pop(0)
     # A play's cast list ("Personajele") goes at the top of the first act, under its own small heading.
     if len(chapters) > 1 and CAST_LIST.match(chapters[0][0]) and len(chapters[0][1]) < 5000:
