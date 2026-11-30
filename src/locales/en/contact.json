@@ -42,6 +42,8 @@
     "reportTitle": "Report something",
     "reportLine": "No account needed",
     "helpTitle": "Help centre",
-    "helpLine": "Answers to common questions"
+    "helpLine": "Answers to common questions",
+    "bugTitle": "Report a bug",
+    "bugLine": "Something not working? Tell us in a minute"
   }
 }

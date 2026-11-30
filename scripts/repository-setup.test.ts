@@ -51,7 +51,15 @@ describe('repository setup', () => {
   });
 
   it('sends every address to index.html on Cloudflare Pages, so reloading any page works', () => {
-    expect(readRepositoryFile('public/_redirects').trim()).toBe('/* /index.html 200');
+    // Read the rules, leaving out comments and blank lines.
+    const rules = readRepositoryFile('public/_redirects')
+      .split('\n')
+      .map((line) => line.trim())
+      .filter((line) => line !== '' && !line.startsWith('#'));
+    // Cloudflare applies the first rule that matches, so the catch-all must come last: a short
+    // address above it (such as /about, bundle ABOUT-1) still works, and every other address
+    // still reaches the app.
+    expect(rules.at(-1)).toBe('/* /index.html 200');
   });
 
   it('has no GitHub Actions job that deploys staging or pushes migrations (Cloudflare and Supabase integrations do that)', () => {
