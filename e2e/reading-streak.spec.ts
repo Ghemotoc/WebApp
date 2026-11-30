@@ -5,13 +5,16 @@
  * Who runs it: `npm run test:e2e`, and CI after every merge to main (Supabase started first).
  * What it proves:
  * - it is off until the reader turns it on in the Library, and then counts a minute of active
- *   reading in a chapter, showing the days this week and today's minutes (criteria 1 and 2);
- * - the reader picks any target and an optional reminder time, and the note shows "n of m
- *   minutes today" (criterion 2);
+ *   reading in a chapter, showing the last seven days as bars and today's minutes (criteria 1
+ *   and 2; the chart since READSET-2, board C01);
+ * - the reader picks any target and an optional reminder time in Settings › Reading (READSET-1),
+ *   and the Library shows "Minutes read today: n of m" and the plan with "Change in Settings"
+ *   (criterion 2; READSET-2);
  * - an under-18 can't pick a reminder in quiet hours, 22:00 to 07:00 (criterion 3, Q50);
  * - the reminder notification reads "Your library: a few minutes of reading today?" and opens
  *   the Library's note (criterion 3);
- * - turning it off deletes the target, the reminder and the minutes (criterion 4);
+ * - turning it off in Settings › Reading deletes the target, the reminder and the minutes
+ *   (criterion 4);
  * - axe at 390, 768 and 1440 px, light and night, ro and en, on the Library with the note on.
  * Test data: the editor and teen_17 personas, and adult_writer's story "Ceasul de nisip" with one
  * chapter. Everything is removed at the start and the end.
@@ -146,9 +149,7 @@ test.describe('the private reading streak (IDEAS-1 part b)', () => {
     expect(editorStreak()).toBe('');
     await note.getByRole('button', { name: 'Turn it on' }).click();
     await expect(library.getByRole('region', { name: 'Reading days' })).toBeVisible();
-    await expect(
-      note.getByText('No reading counted yet this week.', { exact: false }),
-    ).toBeVisible();
+    await expect(note.getByText('Minutes read today: 0')).toBeVisible();
     // Step 2: a minute of active reading in a chapter (the page's clock is moved on a minute).
     const chapter = await openAs(browser, 'editor', `/s/${storySlug}/nisipun1`, true);
     await expect(chapter.getByRole('heading', { level: 1, name: 'Primul minut' })).toBeVisible();
@@ -160,24 +161,41 @@ test.describe('the private reading streak (IDEAS-1 part b)', () => {
     await counted;
     // Step 3: the Library shows it.
     await library.reload();
-    await expect(note.getByText('You read on 1 day this week.')).toBeVisible();
-    await expect(note.getByText('1 minute today')).toBeVisible();
+    // The chart's last bar is today, with its minute for screen readers.
+    const chart = note.getByRole('list', { name: 'Minutes read in the last seven days' });
+    await expect(chart.getByRole('listitem')).toHaveCount(7);
+    await expect(chart.getByRole('listitem').last()).toContainText('1 minute');
+    await expect(note.getByText('Minutes read today: 1')).toBeVisible();
     expect(editorStreak()).toBe('- false - 1');
     await closeAll(library, chapter);
   });
 
-  test('the reader picks any target and a reminder time', async ({ browser }) => {
-    const page = await openAs(browser, 'editor', '/library#reading-days');
-    const note = page.getByRole('region', { name: 'Reading days' });
-    await note.getByLabel('Daily target, in minutes').fill('17');
-    await note.getByLabel('Remind me if I haven’t reached it').check();
-    await note.getByLabel('Time', { exact: true }).fill('20:15');
-    await note.getByRole('button', { name: 'Save' }).click();
-    await expect(note.getByText('Saved.')).toBeVisible();
-    await expect(note.getByText('1 of 17 minutes today')).toBeVisible();
-    await expect(note.getByRole('progressbar', { name: 'Minutes read today' })).toBeVisible();
-    expect(editorStreak()).toBe('17 true 20:15 1');
-    await closeAll(page);
+  test('the reader picks any target and a reminder time in Settings, and the Library shows them', async ({
+    browser,
+  }) => {
+    const settings = await openAs(browser, 'editor', '/settings#reading-days');
+    const days = settings.locator('#reading-days');
+    await days.getByLabel('Daily target, in minutes').fill('17');
+    await days.getByLabel('Time', { exact: true }).fill('20:15');
+    await days.getByLabel('Time', { exact: true }).blur();
+    await days.getByRole('switch', { name: 'Remind me if I haven’t reached it' }).click();
+    await expect.poll(editorStreak).toBe('17 true 20:15 1');
+    await expect(days.getByText('Saved.')).toBeVisible();
+    // The Library shows today's minutes against the target, and the plan with its link back.
+    const library = await openAs(browser, 'editor', '/library#reading-days');
+    const note = library.getByRole('region', { name: 'Reading days' });
+    await expect(note.getByText('Minutes read today: 1 of 17')).toBeVisible();
+    await expect(note.getByText('Target: 17 minutes a day. Reminder at 20:15.')).toBeVisible();
+    // Reading days and Downloaded to read offline share the last row on a computer (board C01).
+    const offline = library.getByRole('heading', { name: 'Downloaded to read offline' });
+    const daysBox = await note.boundingBox();
+    const offlineBox = await offline.boundingBox();
+    expect(Math.abs((daysBox?.y ?? 0) - (offlineBox?.y ?? 999))).toBeLessThan(4);
+    expect(offlineBox?.x ?? 0).toBeGreaterThan(daysBox?.x ?? 0);
+    await note.getByRole('link', { name: 'Change in Settings' }).click();
+    await expect(library).toHaveURL(/\/settings#reading-days$/);
+    await expect(library.getByLabel('Daily target, in minutes')).toHaveValue('17');
+    await closeAll(settings, library);
   });
 
   test('the reminder reads gently and opens the Library’s note', async ({ browser }) => {
@@ -193,15 +211,15 @@ test.describe('the private reading streak (IDEAS-1 part b)', () => {
   });
 
   test('an under-18 can’t pick a reminder in quiet hours', async ({ browser }) => {
-    const page = await openAs(browser, 'teen_17', '/library');
-    const note = page.locator('#reading-days');
-    await note.getByRole('button', { name: 'Turn it on' }).click();
-    await note.getByLabel('Daily target, in minutes').fill('10');
-    await note.getByLabel('Remind me if I haven’t reached it').check();
-    await expect(note.getByText('Not between 22:00 and 07:00', { exact: false })).toBeVisible();
-    await note.getByLabel('Time', { exact: true }).fill('22:30');
-    await note.getByRole('button', { name: 'Save' }).click();
-    await expect(note.getByRole('alert')).toContainText('Pick a time between 07:00 and 22:00');
+    const page = await openAs(browser, 'teen_17', '/settings#reading-days');
+    const days = page.locator('#reading-days');
+    await days.getByRole('button', { name: 'Turn it on' }).click();
+    await expect(days.getByText('Not between 22:00 and 07:00', { exact: false })).toBeVisible();
+    await days.getByLabel('Daily target, in minutes').fill('10');
+    await days.getByLabel('Time', { exact: true }).fill('22:30');
+    await days.getByLabel('Time', { exact: true }).blur();
+    await days.getByRole('switch', { name: 'Remind me if I haven’t reached it' }).click();
+    await expect(days.getByRole('status')).toContainText('Pick a time between 07:00 and 22:00');
     expect(
       runSql(`select reminders_on from public.reading_habits where user_id = '${teenId}';`).trim(),
     ).toBe('f');
@@ -215,12 +233,14 @@ test.describe('the private reading streak (IDEAS-1 part b)', () => {
       runSql(`update public.profiles set locale = '${view.language}' where handle = 'editor';`);
       await useSessionInBrowser(page.context(), (await signInPersona('editor')).session);
       await checkScreen(page, view);
-      await expect(page.locator('#reading-target')).toBeVisible();
+      await expect(page.getByTestId('reading-days-chart')).toBeVisible();
     });
   }
 
-  test('turning it off deletes the target, the reminder and the minutes', async ({ browser }) => {
-    const page = await openAs(browser, 'editor', '/library#reading-days');
+  test('turning it off in Settings deletes the target, the reminder and the minutes', async ({
+    browser,
+  }) => {
+    const page = await openAs(browser, 'editor', '/settings#reading-days');
     const note = page.locator('#reading-days');
     await note.getByRole('button', { name: 'Turn off and delete the minutes' }).click();
     await expect(note.getByText('This deletes your target, your reminder')).toBeVisible();

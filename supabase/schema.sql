@@ -35917,6 +35917,13 @@ begin
         and reading_minutes.read_on between today - (extract(isodow from today)::integer - 1) and today),
     'minutesToday', coalesce((select reading_minutes.minutes from public.reading_minutes
       where reading_minutes.user_id = caller and reading_minutes.read_on = today), 0),
+    -- Step 3: the last seven days for the chart, a day with no reading as 0 (READSET-2).
+    'lastSevenDays', (select jsonb_agg(jsonb_build_object(
+        'day', to_char(days.day, 'YYYY-MM-DD'),
+        'minutes', coalesce(reading_minutes.minutes, 0)) order by days.day)
+      from generate_series(today - 6, today, interval '1 day') as days (day)
+      left join public.reading_minutes
+        on reading_minutes.user_id = caller and reading_minutes.read_on = days.day::date),
     'isUnder18', public.is_under_18_or_unknown(caller));
 end;
 $$;
@@ -35925,7 +35932,7 @@ $$;
 ALTER FUNCTION "public"."my_reading_habit"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."my_reading_habit"() IS 'The caller''s private reading streak, or null when it is off (IDEAS-1b).';
+COMMENT ON FUNCTION "public"."my_reading_habit"() IS 'The caller''s private reading streak with the last seven days, or null when it is off (IDEAS-1b; READSET-2).';
 
 
 
