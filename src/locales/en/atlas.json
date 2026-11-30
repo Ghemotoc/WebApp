@@ -1094,11 +1094,22 @@
       "books_one": "{{count}} book",
       "books_few": "{{count}} books",
       "books_other": "{{count}} books",
-      "startReading": "Start reading",
       "notFound": "This series isn't here. It may be hidden, or its books may not be open to you.",
       "line": "Book {{number}} of",
       "read": "Read",
-      "booksHeading": "Books, in order"
+      "booksHeading": "Books, in order",
+      "share": {
+        "button": "Share",
+        "buttonLabel": "Share {{name}}",
+        "title": "Share this series",
+        "close": "Close",
+        "done": "Done",
+        "withApp": "Share with an app"
+      },
+      "inEveryBook": {
+        "heading": "In every book",
+        "seeAtlas": "See the cast and places"
+      }
     },
     "items": {
       "fromSeries": "From the series",

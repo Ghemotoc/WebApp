@@ -165,6 +165,21 @@ describe('the notification email worker', () => {
     expect(romanian?.subject).toBe('Corbu a terminat „Sarea”.');
   });
 
+  it('tells a series follower that a book joined, naming the book (PREMIUM-2d)', async () => {
+    const joined: EmailNotificationItem = {
+      kind: 'series_new_book',
+      actors: [{ handle: 'corbu', display_name: 'Corbu' }],
+      actor_count: 1,
+      story: { slug: 'sarea', title: 'Sarea' },
+      chapter: null,
+      comment_excerpt: null,
+    };
+    const [english] = await sendOnce([claimed({ items: [joined] })]);
+    expect(english?.subject).toBe('Corbu added “Sarea” to a series you follow.');
+    const [romanian] = await sendOnce([claimed({ language: 'ro', items: [joined] })]);
+    expect(romanian?.subject).toBe('Corbu a adăugat „Sarea” într-o serie pe care o urmărești.');
+  });
+
   it('emails a private message by who wrote it and a link to the chat, never the words (IDEAS-2)', async () => {
     const message: EmailNotificationItem = {
       kind: 'new_message',

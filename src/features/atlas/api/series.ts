@@ -61,6 +61,8 @@ export interface PublicSeriesBook {
   genreSlugs: string[];
   languageCode: string;
   chapterCount: number;
+  /** The first chapter readers can open, for Start reading; null when there is none (PREMIUM-2d). */
+  firstChapterCode: string | null;
   /** The cover, as the drawn cover and StoryCoverArt read it. */
   coverKind: 'automatic' | 'drawn' | 'upload';
   coverStyle: string | null;
@@ -74,6 +76,11 @@ export interface PublicSeries {
   writer: { handle: string; penName: string | null };
   books: PublicSeriesBook[];
   isMine: boolean;
+  /**
+   * "In every book" (PREMIUM-2d): the series characters every listed book uses, and the book
+   * whose Atlas "See the cast and places" opens; null when no book shares its characters.
+   */
+  inEveryBook: { characters: { id: string; name: string }[]; atlasStorySlug: string } | null;
 }
 
 /** "Book 2 of The Salt Mine books" on a story page. */

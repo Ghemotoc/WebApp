@@ -13,7 +13,7 @@
  *   beside the main button (FinishedThanksButton, IDEAS-1c), which turns into "Sent" once it went.
  * The story's writer sees none of them (their own story never fills their library). A signed-out
  * visitor sees only the main button; StoryHeader says "Get in to follow, like or save".
- * Who uses it: StoryHeader. What it calls: useStoryLibraryState → story_library_state() and
+ * Who uses it: StoryHeader; StoryReadButton also PublicSeriesBook, once per book (PREMIUM-2d). What it calls: useStoryLibraryState → story_library_state() and
  * set_library_shelf(), AddToReadingList and FinishedThanksButton.
  */
 import { Link } from 'react-router';
@@ -35,11 +35,41 @@ const notInLibrary = 'none';
 const mainButtonClass =
   'inline-flex h-11 items-center rounded-full button-main px-4 type-body font-semibold no-underline';
 
+/** The same button, quiet, where another one is the page's main button (a series page). */
+const quietButtonClass =
+  'inline-flex h-11 items-center rounded-full button-glass px-4 type-body font-semibold no-underline';
+
+/**
+ * The button's accessible name when several books share one page: the visible words, then the
+ * book's title, so "Start reading" buttons can be told apart (WCAG 2.5.3, 2.4.6).
+ *
+ * @param words - what the button says or its usual name
+ * @param storyTitle - the book's title, or undefined on a story's own page
+ * @returns the name, or undefined to keep the button's own
+ */
+function nameWithTitle(words: string, storyTitle: string | undefined): string | undefined {
+  return storyTitle === undefined ? undefined : `${words}: ${storyTitle}`;
+}
+
+/**
+ * Where the reader is in the story, from the library state.
+ *
+ * @param state - the story's library state, or null/undefined while unknown or signed out
+ * @returns the place (null for a new reader) and whether it is on the Finished shelf
+ */
+function readingPlaceOf(state: ReturnType<typeof useStoryLibraryState>['state'] | undefined) {
+  return { place: state?.place ?? null, hasFinished: state?.shelf === 'finished' };
+}
+
 /** What the main button needs. */
 export interface StoryReadButtonProps {
   storySlug: string;
   /** The first chapter readers can open, or null when there is none. */
   firstChapterCode: string | null;
+  /** False draws the quiet button, for a book that isn't the page's first (PREMIUM-2d). */
+  isMain?: boolean;
+  /** The book's title, added to the name on a page of several books (PREMIUM-2d). */
+  storyTitle?: string;
 }
 
 /**
@@ -47,27 +77,38 @@ export interface StoryReadButtonProps {
  *
  * @returns the link, or nothing while the story has no chapter to open
  */
-export function StoryReadButton({ storySlug, firstChapterCode }: StoryReadButtonProps) {
+export function StoryReadButton({
+  storySlug,
+  firstChapterCode,
+  isMain = true,
+  storyTitle,
+}: StoryReadButtonProps) {
   const { t } = useLibraryTranslation();
   const { state } = useStoryLibraryState(storySlug);
-  const place = state?.place ?? null;
-  const hasFinished = state?.shelf === 'finished';
+  const { place, hasFinished } = readingPlaceOf(state);
+  const className = isMain ? mainButtonClass : quietButtonClass;
   // Step 1: a new reader, or one who finished, starts from chapter 1.
   if (place === null || hasFinished) {
     if (firstChapterCode === null) return null;
+    const words = hasFinished ? t('button.readAgain') : t('startReading');
     return (
-      <Link to={`/s/${storySlug}/${firstChapterCode}`} className={mainButtonClass}>
-        {hasFinished ? t('button.readAgain') : t('startReading')}
+      <Link
+        to={`/s/${storySlug}/${firstChapterCode}`}
+        aria-label={nameWithTitle(words, storyTitle)}
+        className={className}
+      >
+        {words}
       </Link>
     );
   }
   // Step 2: anyone else carries on where they stopped; the name says which chapter.
   const number = continueChapterNumber(place);
+  const continueName = t('continueChapter', { number });
   return (
     <Link
       to={continueAddress(storySlug, place)}
-      aria-label={t('continueChapter', { number })}
-      className={mainButtonClass}
+      aria-label={nameWithTitle(continueName, storyTitle) ?? continueName}
+      className={className}
     >
       {t('button.continueShort')}
     </Link>

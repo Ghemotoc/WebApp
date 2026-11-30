@@ -775,7 +775,8 @@ CREATE TYPE "public"."notification_kind" AS ENUM (
     'comments_resumed',
     'story_completed',
     'space_moderator_invited',
-    'profile_changed_by_staff'
+    'profile_changed_by_staff',
+    'series_new_book'
 );
 
 
@@ -1507,6 +1508,7 @@ CREATE OR REPLACE FUNCTION "public"."account_deletion_rules"() RETURNS TABLE("ta
     ('email_unsubscribe_keys', 'delete', 1, null),
     ('exports', 'delete', 1, null),
     ('finished_thanks', 'delete', 1, null),
+    ('follows_series', 'delete', 1, null),
     ('follows_stories', 'delete', 1, null),
     ('follows_users', 'own_step', 0, 'deleted both ways: whom the person followed and who followed them'),
     ('forum_post_revisions', 'own_step', 0, 'deleted with the account''s posts, unless a case holds the post'),
@@ -25055,6 +25057,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_tables"() RETURNS TABLE("table_
     ('email_outbox', false, 'copies of notifications waiting to be emailed; the notifications themselves are included'),
     ('email_unsubscribe_keys', false, 'a secret key for the one-click unsubscribe link'),
     ('finished_thanks', true, null),
+    ('follows_series', true, null),
     ('follows_stories', true, null),
     ('follows_users', true, null),
     ('forum_post_revisions', true, null),
@@ -25631,6 +25634,7 @@ CREATE OR REPLACE FUNCTION "public"."default_email_delivery"("kind" "public"."no
     when 'comment_reply' then 'instant'
     when 'new_chapter' then 'daily'
     when 'story_completed' then 'daily'
+    when 'series_new_book' then 'daily'
     when 'comment_on_chapter' then 'daily'
     when 'new_follower' then 'daily'
     when 'comment_reactions' then 'off'
@@ -26680,8 +26684,9 @@ CREATE OR REPLACE FUNCTION "public"."email_delivery_for"("target_user_id" "uuid"
     else coalesce(
       (select settings.delivery from public.notification_email_settings as settings
        where settings.user_id = target_user_id
-         -- BOOKS B06: "story finished" follows the reader's choice for new chapters.
-         and settings.kind = case when email_delivery_for.kind = 'story_completed'
+         -- BOOKS B06: "story finished" follows the reader's choice for new chapters, and so does
+         -- a new book in a followed series (PREMIUM-2d).
+         and settings.kind = case when email_delivery_for.kind in ('story_completed', 'series_new_book')
                                   then 'new_chapter'::public.notification_kind
                                   else email_delivery_for.kind end)::text,
       -- Design books S5: no instant email by default for a teenager; one digest a day instead.
@@ -28331,6 +28336,52 @@ ALTER FUNCTION "public"."follow_forum_thread"("thread_number" bigint, "wanted" b
 
 
 COMMENT ON FUNCTION "public"."follow_forum_thread"("thread_number" bigint, "wanted" boolean) IS 'Follows or unfollows a forum thread for the caller; returns whether they follow it now (GAPS-16a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."follow_series"("series_slug" "text", "should_follow" boolean) RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  target public.story_series;
+begin
+  -- Step 1: signed in.
+  if caller_id is null then
+    raise exception 'Log in to follow a series.' using errcode = 'insufficient_privilege';
+  end if;
+  select * into target from public.story_series where story_series.slug = follow_series.series_slug;
+  -- Step 2: stopping always works, even on a series the reader can no longer see.
+  if not should_follow then
+    delete from public.follows_series
+    where follows_series.series_id = target.id and follows_series.user_id = caller_id;
+    return jsonb_build_object('following', false);
+  end if;
+  -- Step 3: the series as the series page shows it: shown to readers, not hidden by moderators,
+  -- not by someone blocked, with at least one book this reader may see.
+  if target.id is null or not target.shows_on_reader_page
+     or public.is_moderated_away('story_series', target.id)
+     or public.is_blocked_with(target.user_id)
+     or not exists (select 1 from public.story_series_stories as books
+                    where books.series_id = target.id and public.series_listed_book(books.story_id)) then
+    raise exception 'There is no such series.' using errcode = 'no_data_found';
+  end if;
+  -- Step 4: the account gate, then follow; twice changes nothing.
+  if not public.is_active_member() then
+    raise exception 'Your account can''t follow anything right now.' using errcode = 'insufficient_privilege';
+  end if;
+  insert into public.follows_series (user_id, series_id) values (caller_id, target.id)
+  on conflict on constraint follows_series_one_per_pair do nothing;
+  return jsonb_build_object('following', true);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."follow_series"("series_slug" "text", "should_follow" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."follow_series"("series_slug" "text", "should_follow" boolean) IS 'Follows or unfollows a series by its address (PREMIUM-2d).';
 
 
 
@@ -38318,6 +38369,16 @@ CREATE OR REPLACE FUNCTION "public"."new_chapter_audience"("target_story_id" "uu
     select follows_stories.user_id from public.follows_stories, story
     where story.edition_of_story_id is not null
       and follows_stories.story_id in (select public.story_family_ids(story.id))
+    union
+    -- PREMIUM-2d: the followers of a series hear about a new chapter of any of its books, when
+    -- the series shows on the reader page and the book's rating fits their age (rule 18).
+    select follows_series.user_id
+    from public.follows_series, story, public.story_series_stories as books, public.story_series as series
+    where books.story_id = story.id and series.id = books.series_id
+      and follows_series.series_id = series.id and series.shows_on_reader_page
+      and story.visibility = 'public'
+      and not public.is_moderated_away('story_series', series.id)
+      and public.rating_fits_band(story.rating, public.age_band_of(follows_series.user_id))
   )
   select followers.user_id from followers, story
   where followers.user_id <> story.user_id
@@ -38714,6 +38775,7 @@ CREATE OR REPLACE FUNCTION "public"."notification_category"("kind" "public"."not
     when 'class_readers_choice' then 'staff'
     when 'comments_resumed' then 'stories'
     when 'story_completed' then 'stories'
+    when 'series_new_book' then 'stories'
     else 'replies'
   end;
 $$;
@@ -39343,6 +39405,49 @@ ALTER FUNCTION "public"."notify_new_follower"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."notify_new_follower"() IS 'Internal trigger: a new follower notifies the writer, grouped within a day (S1-E7-01).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."notify_series_new_book"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  book public.stories;
+  follower_id uuid;
+begin
+  -- Step 1: the book, only when readers can find it.
+  select * into book from public.stories where stories.id = new.story_id;
+  if book.id is null or book.deleted_at is not null or book.visibility <> 'public'
+     or not public.story_has_readable_chapter(book.id)
+     or public.is_moderated_away('story', book.id) then
+    return new;
+  end if;
+  -- Step 2: the series, only when shown to readers.
+  if not exists (select 1 from public.story_series
+                 where story_series.id = new.series_id and story_series.shows_on_reader_page
+                   and not public.is_moderated_away('story_series', story_series.id)) then
+    return new;
+  end if;
+  -- Step 3: every follower the book's rating suits (rule 18); notify() skips blocks.
+  for follower_id in
+    select follows_series.user_id from public.follows_series
+    where follows_series.series_id = new.series_id
+      and follows_series.user_id <> book.user_id
+      and public.rating_fits_band(book.rating, public.age_band_of(follows_series.user_id))
+  loop
+    perform public.notify(follower_id, 'series_new_book', book.user_id,
+      jsonb_build_object('story_id', book.id, 'series_id', new.series_id));
+  end loop;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."notify_series_new_book"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."notify_series_new_book"() IS 'Internal trigger: a book joining a series notifies the series'' followers (PREMIUM-2d).';
 
 
 
@@ -41644,6 +41749,8 @@ CREATE OR REPLACE FUNCTION "public"."public_plan_bible"("target_story_id" "uuid"
       jsonb_build_object('id', sections.id, 'preset', sections.preset, 'name', sections.name,
         'entries', jsonb_agg(jsonb_build_object('id', entries.id, 'title', entries.title,
             'tags', to_jsonb(entries.tags), 'body', entries.body,
+            -- PREMIUM-2d: readers see "From the series" on a series entry.
+            'from_series', entries.series_id is not null,
             'show_from', public.plan_guard_json(entries.show_from_chapter_id, as_preview))
           order by lower(entries.title), entries.created_at)) as section_json
     from public.book_bible_sections(target_story_id) as sections
@@ -41668,6 +41775,8 @@ CREATE OR REPLACE FUNCTION "public"."public_plan_characters"("target_story_id" "
     SET "search_path" TO ''
     AS $$
   select coalesce(jsonb_agg(public.public_character_json(characters, 'characters' = any (areas), as_preview)
+      -- PREMIUM-2d: readers see "From the series" on a series character.
+      || jsonb_build_object('from_series', characters.series_id is not null)
       order by lower(characters.name), characters.created_at), '[]'::jsonb)
   from public.book_characters(target_story_id) as characters
   where areas && array['characters', 'relationship_map', 'family_tree']
@@ -41764,6 +41873,9 @@ begin
       -- Story 6.16: the byline links to the writer's profile; a classic's real author has none.
       'writer_handle', (select profiles.handle from public.profiles
                         where profiles.id = shown.user_id and shown.classic_author_id is null)),
+    -- PREMIUM-2d: the series the book is in, for "From the series · <name>", when readers may
+    -- see the series.
+    'series', public.reader_series_of(shown.id),
     'areas', to_jsonb(areas),
     'characters', public.public_plan_characters(shown.id, areas, as_preview),
     'fields', public.public_plan_fields(shown.id, areas, as_preview),
@@ -41839,6 +41951,11 @@ begin
                           and numbered.cover_background is not null and numbered.cover_accent is not null
                          then jsonb_build_object('design', numbered.cover_design,
                            'background', numbered.cover_background, 'accent', numbered.cover_accent) end,
+      -- PREMIUM-2d: the first chapter a reader may open, for Start reading and Read again.
+      'firstChapterCode', (select chapters.code from public.chapters
+                           where chapters.story_id = numbered.id and public.chapter_is_readable(chapters.id)
+                             and chapters.translation_of_chapter_id is null
+                           order by chapters.position limit 1),
       'chapterCount', (select count(*) from public.chapters
                        where chapters.story_id = numbered.id and chapters.status = 'published'
                          and chapters.deleted_at is null and chapters.translation_of_chapter_id is null
@@ -41862,7 +41979,9 @@ begin
     'writer', (select jsonb_build_object('handle', profiles.handle, 'penName', profiles.pen_name)
                from public.profiles where profiles.id = target.user_id),
     'books', listed_books,
-    'isMine', target.user_id = (select auth.uid()));
+    'isMine', target.user_id = (select auth.uid()),
+    -- PREMIUM-2d: Follow the series, and "In every book".
+    'inEveryBook', public.series_shared_characters(target.id));
 end;
 $$;
 
@@ -43477,6 +43596,27 @@ ALTER FUNCTION "public"."reader_reached_chapter"("target_chapter_id" "uuid") OWN
 
 
 COMMENT ON FUNCTION "public"."reader_reached_chapter"("target_chapter_id" "uuid") IS 'Internal: true when the caller''s reading reached the chapter, or there is no chapter (S1-E17-35).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."reader_series_of"("target_story_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object('slug', series.slug, 'name', series.name)
+  from public.story_series_stories as books
+  join public.story_series as series on series.id = books.series_id
+  where books.story_id = target_story_id
+    and series.shows_on_reader_page
+    and not public.is_moderated_away('story_series', series.id)
+  limit 1;
+$$;
+
+
+ALTER FUNCTION "public"."reader_series_of"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."reader_series_of"("target_story_id" "uuid") IS 'Internal: a book''s series as readers see it, or null (PREMIUM-2d).';
 
 
 
@@ -50411,6 +50551,30 @@ COMMENT ON FUNCTION "public"."series_atlas"("series_slug" "text") IS 'The writer
 
 
 
+CREATE OR REPLACE FUNCTION "public"."series_follow_state"("series_slug" "text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (select 1 from public.follows_series
+                 where follows_series.series_id = series.id
+                   and follows_series.user_id = (select auth.uid()))
+  from public.story_series as series
+  where series.slug = series_follow_state.series_slug
+    and series.shows_on_reader_page
+    and not public.is_moderated_away('story_series', series.id)
+    and not public.is_blocked_with(series.user_id)
+    and exists (select 1 from public.story_series_stories as books
+                where books.series_id = series.id and public.series_listed_book(books.story_id));
+$$;
+
+
+ALTER FUNCTION "public"."series_follow_state"("series_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."series_follow_state"("series_slug" "text") IS 'Whether the caller follows a series, or null when it isn''t shown to them (PREMIUM-2d).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."series_item_book_count"("item_kind" "text", "item_id" "uuid") RETURNS integer
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -50554,6 +50718,54 @@ ALTER FUNCTION "public"."series_listed_book"("target_story_id" "uuid") OWNER TO 
 
 
 COMMENT ON FUNCTION "public"."series_listed_book"("target_story_id" "uuid") IS 'Whether this reader may see a book listed on a series page: readable, public, allowed for their age (PREMIUM-2a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."series_shared_characters"("target_series_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with listed as (
+    -- The books this reader may see, in the writer's order.
+    select stories.id, stories.slug, books.position
+    from public.story_series_stories as books
+    join public.stories on stories.id = books.story_id
+    where books.series_id = target_series_id and public.series_listed_book(stories.id)
+  ),
+  public_cast as (
+    -- The listed books that show their characters to readers.
+    select listed.* from listed
+    join public.story_plans on story_plans.story_id = listed.id
+    where 'characters' = any (story_plans.public_areas)
+  ),
+  shared as (
+    -- Series characters made in a listed book and used by every other listed book, as long as
+    -- they show (not private, not hidden by moderators, no spoiler past the reader's place).
+    select characters.id, characters.name
+    from public.story_characters as characters
+    where characters.series_id = target_series_id
+      and characters.story_id in (select public_cast.id from public_cast)
+      and public.plan_item_shows(characters.id, characters.is_private,
+                                 characters.show_from_chapter_id, false)
+      and not exists (
+        select 1 from listed
+        where listed.id <> characters.story_id
+          and not exists (select 1 from public.story_series_item_uses as uses
+                          where uses.story_id = listed.id and uses.item_kind = 'character'
+                            and uses.item_id = characters.id))
+  )
+  select case when exists (select 1 from shared) then jsonb_build_object(
+    'characters', (select jsonb_agg(jsonb_build_object('id', shared.id, 'name', shared.name)
+                                    order by shared.name) from shared),
+    'atlasStorySlug', (select public_cast.slug from public_cast order by public_cast.position limit 1))
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."series_shared_characters"("target_series_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."series_shared_characters"("target_series_id" "uuid") IS 'Internal: the series characters in every book a reader may see, for "In every book" (PREMIUM-2d).';
 
 
 
@@ -64750,6 +64962,23 @@ A reader told a story''s writer they finished it, once per story (IDEAS-1c). No 
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."follows_series" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "series_id" "uuid" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL
+);
+
+
+ALTER TABLE "public"."follows_series" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."follows_series" IS 'kind: user_action
+Who follows which series (PREMIUM-2d), so they hear about a new book and its new chapters.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."follows_stories" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -67769,6 +67998,16 @@ ALTER TABLE ONLY "public"."finished_thanks"
 
 
 
+ALTER TABLE ONLY "public"."follows_series"
+    ADD CONSTRAINT "follows_series_one_per_pair" UNIQUE ("user_id", "series_id");
+
+
+
+ALTER TABLE ONLY "public"."follows_series"
+    ADD CONSTRAINT "follows_series_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."follows_stories"
     ADD CONSTRAINT "follows_stories_one_per_pair" UNIQUE ("user_id", "story_id");
 
@@ -69361,6 +69600,10 @@ CREATE INDEX "finished_thanks_story_id_fk_idx" ON "public"."finished_thanks" USI
 
 
 
+CREATE INDEX "follows_series_series_id" ON "public"."follows_series" USING "btree" ("series_id");
+
+
+
 CREATE INDEX "follows_stories_story_id" ON "public"."follows_stories" USING "btree" ("story_id");
 
 
@@ -70765,6 +71008,14 @@ CREATE OR REPLACE TRIGGER "finished_thanks_set_updated_at" BEFORE UPDATE ON "pub
 
 
 
+CREATE OR REPLACE TRIGGER "follows_series_refuse_user_id_change" BEFORE UPDATE ON "public"."follows_series" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('user_id');
+
+
+
+CREATE OR REPLACE TRIGGER "follows_series_set_updated_at" BEFORE UPDATE ON "public"."follows_series" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
 CREATE OR REPLACE TRIGGER "follows_stories_set_updated_at" BEFORE UPDATE ON "public"."follows_stories" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -71546,6 +71797,10 @@ CREATE OR REPLACE TRIGGER "story_series_refuse_user_id_change" BEFORE UPDATE ON 
 
 
 CREATE OR REPLACE TRIGGER "story_series_set_updated_at" BEFORE UPDATE ON "public"."story_series" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "story_series_stories_notify_new_book" AFTER INSERT ON "public"."story_series_stories" FOR EACH ROW EXECUTE FUNCTION "public"."notify_series_new_book"();
 
 
 
@@ -72468,6 +72723,16 @@ ALTER TABLE ONLY "public"."finished_thanks"
 
 ALTER TABLE ONLY "public"."finished_thanks"
     ADD CONSTRAINT "finished_thanks_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."follows_series"
+    ADD CONSTRAINT "follows_series_series_id_fkey" FOREIGN KEY ("series_id") REFERENCES "public"."story_series"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."follows_series"
+    ADD CONSTRAINT "follows_series_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
 
 
 
@@ -74708,6 +74973,13 @@ CREATE POLICY "finished_thanks_select_own" ON "public"."finished_thanks" FOR SEL
 
 
 COMMENT ON POLICY "finished_thanks_select_own" ON "public"."finished_thanks" IS 'The reader reads their own thank-yous; nobody else (IDEAS-1c).';
+
+
+
+ALTER TABLE "public"."follows_series" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "follows_series_select_own" ON "public"."follows_series" FOR SELECT TO "authenticated" USING (("user_id" = ( SELECT "auth"."uid"() AS "uid")));
 
 
 
@@ -79742,6 +80014,11 @@ GRANT ALL ON FUNCTION "public"."follow_forum_thread"("thread_number" bigint, "wa
 
 
 
+REVOKE ALL ON FUNCTION "public"."follow_series"("series_slug" "text", "should_follow" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."follow_series"("series_slug" "text", "should_follow" boolean) TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."follow_story"("story_slug" "text", "should_follow" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."follow_story"("story_slug" "text", "should_follow" boolean) TO "authenticated";
 
@@ -81282,6 +81559,10 @@ REVOKE ALL ON FUNCTION "public"."notify_new_follower"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."notify_series_new_book"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."notify_space_membership"() FROM PUBLIC;
 
 
@@ -81902,6 +82183,10 @@ GRANT ALL ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") TO "authentic
 
 
 REVOKE ALL ON FUNCTION "public"."reader_reached_chapter"("target_chapter_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."reader_series_of"("target_story_id" "uuid") FROM PUBLIC;
 
 
 
@@ -82748,6 +83033,12 @@ GRANT ALL ON FUNCTION "public"."series_atlas"("series_slug" "text") TO "authenti
 
 
 
+REVOKE ALL ON FUNCTION "public"."series_follow_state"("series_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."series_follow_state"("series_slug" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."series_follow_state"("series_slug" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."series_item_book_count"("item_kind" "text", "item_id" "uuid") FROM PUBLIC;
 
 
@@ -82767,6 +83058,10 @@ GRANT ALL ON FUNCTION "public"."series_join_choices"("series_slug" "text", "stor
 
 
 REVOKE ALL ON FUNCTION "public"."series_listed_book"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."series_shared_characters"("target_series_id" "uuid") FROM PUBLIC;
 
 
 
@@ -84831,6 +85126,11 @@ GRANT SELECT ON TABLE "public"."featured_picks" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."finished_thanks" TO "service_role";
 GRANT SELECT ON TABLE "public"."finished_thanks" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."follows_series" TO "service_role";
+GRANT SELECT ON TABLE "public"."follows_series" TO "authenticated";
 
 
 

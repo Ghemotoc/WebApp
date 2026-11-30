@@ -5,7 +5,7 @@
 -- follow_series()), the reader's Atlas (public_plan_json()) and the notification jobs.
 -- What it adds:
 -- - follows_series: who follows which series, so they hear about a new book and its chapters;
--- - follow_series(): Follow the series and Unfollow;
+-- - follow_series() and series_follow_state(): Follow the series and Following;
 -- - reader_series_of(): the series a book belongs to, for "From the series · <name>";
 -- - series_shared_characters(): the series characters in every book, for "In every book";
 -- - a trigger that tells followers when a book joins the series ('series_new_book');
@@ -100,6 +100,36 @@ comment on function public.follow_series(text, boolean) is
   'Follows or unfollows a series by its address (PREMIUM-2d).';
 revoke all on function public.follow_series(text, boolean) from public, anon;
 grant execute on function public.follow_series(text, boolean) to authenticated;
+
+/**
+ * Whether the reader follows a series, for the Follow the series button (PREMIUM-2d).
+ *
+ * @param series_slug - the series' address
+ * @returns true or false, or null when the series isn't shown to this reader
+ */
+create function public.series_follow_state(series_slug text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (select 1 from public.follows_series
+                 where follows_series.series_id = series.id
+                   and follows_series.user_id = (select auth.uid()))
+  from public.story_series as series
+  where series.slug = series_follow_state.series_slug
+    and series.shows_on_reader_page
+    and not public.is_moderated_away('story_series', series.id)
+    and not public.is_blocked_with(series.user_id)
+    and exists (select 1 from public.story_series_stories as books
+                where books.series_id = series.id and public.series_listed_book(books.story_id));
+$$;
+
+comment on function public.series_follow_state(text) is
+  'Whether the caller follows a series, or null when it isn''t shown to them (PREMIUM-2d).';
+revoke all on function public.series_follow_state(text) from public;
+grant execute on function public.series_follow_state(text) to anon, authenticated;
 
 -- ---------------------------------------------------------------------------------------------
 -- 3. reader_series_of()
@@ -514,7 +544,7 @@ $function$
 ;
 
 /*
- * public_series: as in PREMIUM-2a, plus firstChapterCode, isFollowing and inEveryBook (PREMIUM-2d).
+ * public_series: as in PREMIUM-2a, plus firstChapterCode and inEveryBook (PREMIUM-2d).
  */
 CREATE OR REPLACE FUNCTION public.public_series(series_slug text)
  RETURNS jsonb
@@ -577,9 +607,6 @@ begin
     'books', listed_books,
     'isMine', target.user_id = (select auth.uid()),
     -- PREMIUM-2d: Follow the series, and "In every book".
-    'isFollowing', exists (select 1 from public.follows_series
-                           where follows_series.series_id = target.id
-                             and follows_series.user_id = (select auth.uid())),
     'inEveryBook', public.series_shared_characters(target.id));
 end;
 $function$
