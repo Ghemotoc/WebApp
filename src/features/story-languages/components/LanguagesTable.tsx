@@ -20,6 +20,7 @@ import { cn } from '@/lib/utils';
 
 import type { StoryLanguage } from '../api/storyLanguages';
 import { useStoryLanguagesTranslation } from '../registerStoryLanguagesTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** A cell: a table cell from 768 px, a labelled line on a phone. */
 function Cell({ label, children }: { label: string; children: React.ReactNode }) {
@@ -75,7 +76,7 @@ function LanguageRow({ language }: { language: StoryLanguage }) {
         className="px-3 py-1 text-left align-top type-label font-semibold text-ink-heading max-md:px-0 md:py-3"
       >
         <span className="flex flex-wrap items-center gap-2 md:flex-col md:items-start md:gap-0">
-          <span lang={language.languageCode}>{languageOwnName(language.languageCode)}</span>
+          <span {...languageAttributes(language.languageCode)}>{languageOwnName(language.languageCode)}</span>
           {/* CALM-9c: "Original" is a quiet word under the language, not a pill. */}
           {language.isFirstEdition && (
             <span className="type-meta font-normal text-ink-muted">{t('table.original')}</span>
@@ -83,7 +84,7 @@ function LanguageRow({ language }: { language: StoryLanguage }) {
         </span>
       </th>
       <Cell label={t('table.title')}>
-        <span lang={language.languageCode} className="break-words">
+        <span {...languageAttributes(language.languageCode)} className="break-words">
           {language.title}
         </span>
       </Cell>

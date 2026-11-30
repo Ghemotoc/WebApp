@@ -35,6 +35,7 @@ import type { StoryEdition } from '../api/editions';
 import { firstBlockInView, type LanguageSwitchState } from '../lib/languageSwitchPlace';
 import { saveRememberedEdition } from '../lib/rememberedEdition';
 import { useEditionsTranslation } from '../registerEditionsTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** The list's width in pixels (the w-[280px] class below). */
 const LIST_WIDTH = 280;
@@ -106,7 +107,7 @@ function ReadInButton({
         aria-label={t('readIn', { language })}
         className="relative inline-flex h-11 cursor-pointer items-center field-box pr-9 pl-4 type-body whitespace-nowrap"
       >
-        <span lang={languageCode}>{language}</span>
+        <span {...languageAttributes(languageCode)}>{language}</span>
         <span className="pointer-events-none absolute top-1/2 right-[14px] -translate-y-1/2">
           <ChevronDownIcon />
         </span>
@@ -148,7 +149,7 @@ function EditionLink(props: {
       >
         {edition.isCurrent && <ActionIcon name="check" size={16} className="flex-none" />}
         <span className="min-w-0">
-          <span lang={edition.languageCode}>{languageOwnName(edition.languageCode)}</span>
+          <span {...languageAttributes(edition.languageCode)}>{languageOwnName(edition.languageCode)}</span>
           <EditionNote edition={edition} />
         </span>
       </Link>

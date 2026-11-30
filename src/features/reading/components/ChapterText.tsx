@@ -67,6 +67,7 @@ import { numberBlocks } from '../lib/numberBlocks';
 import { numberFootnotes } from '../lib/numberFootnotes';
 import { playScript } from '../lib/playScript';
 import { poemStanzas } from '../lib/poemStanzas';
+import { languageAttributes } from '@/lib/text-direction';
 
 /**
  * The footnote pieces (BOOKS-D05b), fetched only for a chapter that has a note, so a plain
@@ -471,7 +472,7 @@ export function ChapterText(props: ChapterTextProps) {
   return (
     <>
       <div
-        lang={language}
+        {...languageAttributes(language)}
         data-story-text=""
         className={`tmc-chapter-text ${layoutClassName[layout]} ${className}`}
       >

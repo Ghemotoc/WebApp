@@ -11,6 +11,7 @@
  */
 import type { CastMember } from '@/schemas/playCast';
 import { cn } from '@/lib/utils';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the list needs. */
 export interface PlayCastListProps {
@@ -31,7 +32,7 @@ export interface PlayCastListProps {
 export function PlayCastList({ cast, language, columns = false }: PlayCastListProps) {
   return (
     <dl
-      lang={language}
+      {...languageAttributes(language)}
       className={cn('m-0 grid gap-x-8 gap-y-2', columns && 'sm:grid-flow-col sm:grid-cols-2')}
       style={
         columns ? { gridTemplateRows: `repeat(${Math.ceil(cast.length / 2)}, auto)` } : undefined

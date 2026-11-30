@@ -24,6 +24,7 @@ import { brand } from '@/config/brand';
 import type { PictureDecision, PictureToCheck } from '../api/picturesToCheck';
 
 import { MinorImageFields } from './MinorImageFields';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** The reason that keeps the evidence and closes the account (brief section 4). */
 const minorReason = 'sexual_image_of_minor';
@@ -90,7 +91,7 @@ function RejectFeedback(props: { message: string; language: string; isIncomplete
       {props.message !== '' && (
         <div className="flex flex-col gap-1">
           <p className="m-0 font-semibold text-ink-heading">{t('pictures.rejectPreview')}</p>
-          <p className="m-0 text-ink-muted [overflow-wrap:anywhere]" lang={props.language}>
+          <p className="m-0 text-ink-muted [overflow-wrap:anywhere]" {...languageAttributes(props.language)}>
             {props.message}
           </p>
         </div>

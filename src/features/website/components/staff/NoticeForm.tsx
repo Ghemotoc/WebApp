@@ -25,6 +25,7 @@ import { labelPartsOf } from '../../lib/contentPaths';
 
 import { CountedField } from './CountedField';
 import { PublishControls } from './PublishControls';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the form needs. */
 export interface NoticeFormProps {
@@ -105,7 +106,7 @@ function NoticeTexts({ notice, marketLanguages, problemOf, onChange }: NoticeTex
             limit={noticeTextLimit}
             isMultiline
             rows={2}
-            lang={language}
+            {...languageAttributes(language)}
             serverProblem={problemOf(`texts.${language}`)}
             onChange={(value) =>
               onChange({ ...notice, texts: { ...notice.texts, [language]: value } })

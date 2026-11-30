@@ -33,6 +33,7 @@ import { ProtectedChapterText } from './ProtectedChapterText';
 import { LazyReadInSwitch } from './LazyReadInSwitch';
 import { SignUpPrompt } from './SignUpPrompt';
 import { TeaserStoryCard } from './TeaserStoryCard';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** The fade at the end of a teaser that goes on: the last 200 px of text become transparent. */
 const fadeClass = '[mask-image:linear-gradient(to_bottom,black_calc(100%-200px),transparent)]';
@@ -47,7 +48,7 @@ function TeaserChapter({ chapter }: { chapter: ReaderChapter }) {
       <Eyebrow>{t('teaser.chapterEyebrow', { number: chapter.number })}</Eyebrow>
       <h2
         id="teaser-chapter-title"
-        lang={chapter.story.languageCode}
+        {...languageAttributes(chapter.story.languageCode)}
         className="m-0 font-heading type-heading leading-tight font-bold text-ink-heading"
       >
         {chapter.title === '' ? t('reader.untitled') : chapter.title}

@@ -23,6 +23,7 @@ import { useHubSessions } from '../hooks/useHubSessions';
 import { guideReadingMinutes, howToGuides } from '../lib/howToGuides';
 import { sessionStartParts } from '../lib/sessionTime';
 import { useHubTranslation } from '../registerHubTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** Four rows in all, as the board draws: three guides and a session, or four guides. */
 const rowsShown = 4;
@@ -121,7 +122,7 @@ export function HubToolsGuides() {
       {rows.length === 0 && <p className="m-0 text-on-primary">{t('hub.guides.none')}</p>}
       <ul className="m-0 flex list-none flex-col gap-3 p-0">
         {rows.map((row) => (
-          <li key={row.key} lang={row.lang}>
+          <li key={row.key} {...languageAttributes(row.lang)}>
             <ToolRowLink row={row} />
           </li>
         ))}

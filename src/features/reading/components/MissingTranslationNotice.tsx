@@ -20,6 +20,7 @@ import { languageNameIn, languageOwnName } from '@/lib/language-names';
 
 import type { MissingTranslation, ReaderChapter } from '../api/chapter';
 import { useEditionsTranslation } from '../registerEditionsTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the notice needs. */
 export interface MissingTranslationNoticeProps {
@@ -96,7 +97,7 @@ export function MissingTranslationNotice({ chapter, missing }: MissingTranslatio
           so its item says so for screen readers. */}
       <ul className="meta-line">
         <li>{t('missing.chapter', { number: chapter.number })}</li>
-        <li lang={missing.original.languageCode}>{missing.original.title}</li>
+        <li {...languageAttributes(missing.original.languageCode)}>{missing.original.title}</li>
       </ul>
       <h1 id="missing-translation-title" className="m-0 type-title break-words lg:type-display">
         {title}

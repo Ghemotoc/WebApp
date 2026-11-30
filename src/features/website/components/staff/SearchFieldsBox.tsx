@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { pageSearchLimits, type PageSearch } from '@/schemas/websiteContent';
 
 import { CountedField } from './CountedField';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** The fields as they are on a page saved before SEO-1b: empty, and listed. */
 const emptyPageSearch: PageSearch = { title: '', description: '', hidden: false };
@@ -94,7 +95,7 @@ export function SearchFieldsBox({
         hint={t('search.titleHint')}
         value={fields.title}
         limit={pageSearchLimits.title}
-        lang={language}
+        {...languageAttributes(language)}
         serverProblem={problemOf('search.title')}
         onChange={(title) => onChange({ ...fields, title })}
       />
@@ -106,7 +107,7 @@ export function SearchFieldsBox({
         limit={pageSearchLimits.description}
         isMultiline
         rows={3}
-        lang={language}
+        {...languageAttributes(language)}
         serverProblem={problemOf('search.description')}
         onChange={(description) => onChange({ ...fields, description })}
       />

@@ -12,6 +12,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** One row. */
 export interface HubRow {
@@ -95,7 +96,7 @@ export function HubRows({ headingId, heading, intro, headerAction, rows, footer 
         {rows.map((row) => (
           <li
             key={row.key}
-            lang={row.lang}
+            {...languageAttributes(row.lang)}
             className="flex items-center gap-4 border-t border-hairline py-3"
           >
             <div className="flex min-w-0 flex-1 flex-col gap-1">

@@ -24,6 +24,7 @@ import { readingMinutes } from '../lib/cmsPlainText';
 import { WebsiteLink } from './WebsiteLink';
 
 import { CmsMarkdown } from './CmsMarkdown';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** The breadcrumb links' look: underlined, with room for a finger. */
 const crumbLinkClass = 'inline-flex min-h-6 items-center text-link underline underline-offset-3';
@@ -83,11 +84,11 @@ function HelpArticle({ page }: { page: ParsedEntry<HelpPageContent> }) {
       <title>{t('shell.pageTitle', { title: page.content.search?.title.trim() || title })}</title>
       <HelpBreadcrumb title={title} section={withBrand(page.content.section)} />
       <article
-        lang={page.languageCode}
+        {...languageAttributes(page.languageCode)}
         className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6 shadow-card sm:p-8 lg:px-12 lg:py-12"
       >
         <h1 className="m-0 type-title text-ink-heading">{title}</h1>
-        <p className="m-0 type-body text-ink-muted" lang={i18n.language}>
+        <p className="m-0 type-body text-ink-muted" {...languageAttributes(i18n.language)}>
           {t('website.help.updatedLine', { date: updated, count: minutes })}
         </p>
         <div className="mt-3 max-w-[720px]">

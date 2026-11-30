@@ -7,6 +7,7 @@
 import { Fragment } from 'react';
 
 import { previewParts } from '../lib/previewParts';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the preview needs. */
 interface TextPreviewProps {
@@ -26,7 +27,7 @@ export function TextPreview({ text, language, label }: TextPreviewProps) {
     <figure className="m-0 flex min-w-0 flex-col gap-1">
       <figcaption className="type-body font-semibold text-ink">{label}</figcaption>
       <p
-        lang={language}
+        {...languageAttributes(language)}
         className="m-0 rounded-card border border-border bg-paper p-3 break-words text-ink-muted"
       >
         {previewParts(text).map((part, index) => (

@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import type { HiddenStoryPreview } from '../api/storyPreview';
+import { languageAttributes } from '@/lib/text-direction';
 
 /**
  * Renders the notice.
@@ -27,7 +28,7 @@ export function NoPreviewNotice({ preview }: { preview: HiddenStoryPreview }) {
   return (
     <div className="flex flex-col gap-6">
       <title>{preview.title}</title>
-      <h1 lang={preview.languageCode} className="m-0 type-title lg:type-display break-words">
+      <h1 {...languageAttributes(preview.languageCode)} className="m-0 type-title lg:type-display break-words">
         {preview.title}
       </h1>
       {preview.writerName === null ? null : (
@@ -37,7 +38,7 @@ export function NoPreviewNotice({ preview }: { preview: HiddenStoryPreview }) {
       )}
       {preview.blurb === '' ? null : (
         <p
-          lang={preview.languageCode}
+          {...languageAttributes(preview.languageCode)}
           className="m-0 max-w-[640px] type-body leading-relaxed text-ink-muted"
         >
           {preview.blurb}

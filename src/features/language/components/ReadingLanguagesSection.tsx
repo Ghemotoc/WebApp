@@ -21,6 +21,7 @@ import { useLanguagesWrittenIn } from '@/features/discovery/hooks/useLanguagesWr
 import { errorShownByHook } from '@/lib/errorShownByHook';
 
 import { defaultReadingLanguages, useReadingLanguages } from '../hooks/useReadingLanguages';
+import { languageAttributes } from '@/lib/text-direction';
 
 /**
  * A language's name in that language ("svenska", "română").
@@ -77,7 +78,7 @@ function ReadingLanguagesForm({ state, codes }: ReadingLanguagesFormProps) {
           {t('language.readingLegend')}
         </legend>
         {codes.map((code) => (
-          <span key={code} lang={code} className="contents">
+          <span key={code} {...languageAttributes(code)} className="contents">
             <Chip isPressed={ticked.includes(code)} onPressedChange={() => toggle(code)}>
               {ownName(code)}
             </Chip>

@@ -20,6 +20,7 @@ import { languageNameOf } from '@/features/settings/lib/marketNames';
 import { everyCountry } from '../../api/websiteContentStore';
 import { mainContentLanguage, useInterfaceLanguages } from '../../hooks/useInterfaceLanguages';
 import { useMarkets } from '../../hooks/useMarkets';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the picker needs. */
 interface PagePlacePickerProps {
@@ -65,7 +66,7 @@ function LanguageChoices({ languages, language, isFallbackSaid, onPick }: Langua
             className="size-5 accent-primary"
           />
           {/* Each language in its own words ("Svenska"), said right by screen readers. */}
-          <span lang={code}>{languageNameOf(code, code)}</span>
+          <span {...languageAttributes(code)}>{languageNameOf(code, code)}</span>
         </label>
       ))}
       {isFallbackSaid && <p className="m-0 text-sm text-body">{t('picker.languageHint')}</p>}

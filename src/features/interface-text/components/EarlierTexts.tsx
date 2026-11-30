@@ -11,6 +11,7 @@ import { formatCalendarDate } from '@/lib/local-time';
 
 import type { InterfaceTextEditorState } from '../hooks/useInterfaceTextEditor';
 import type { LocaleVersions } from '../lib/textVersionState';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the list needs. */
 interface EarlierTextsProps {
@@ -74,7 +75,7 @@ export function EarlierTexts({ versions, locale, state }: EarlierTextsProps) {
             key={version.id}
             className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline py-2"
           >
-            <span lang={locale} className="min-w-0 flex-1 break-words text-ink-muted">
+            <span {...languageAttributes(locale)} className="min-w-0 flex-1 break-words text-ink-muted">
               {dayOf(version.showFrom, i18n.language)} · {version.text}
             </span>
             <Button

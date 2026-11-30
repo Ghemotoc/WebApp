@@ -13,6 +13,7 @@ import { TextInput } from '@/components/ui/TextInput';
 import { buildCatalogue, searchCatalogue, type CatalogueEntry } from '../lib/localeCatalogue';
 
 import { TextKeyEditor } from './TextKeyEditor';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** How many keys show at a time. */
 const pageSize = 50;
@@ -43,7 +44,7 @@ function KeyRow({
     <li className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline py-2">
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="font-mono type-meta break-all text-ink-muted">{entry.textKey}</span>
-        <span lang={language} className="break-words text-ink-muted">
+        <span {...languageAttributes(language)} className="break-words text-ink-muted">
           {shown}
         </span>
       </span>

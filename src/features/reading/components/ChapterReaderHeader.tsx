@@ -28,6 +28,7 @@ import type { ReaderChapter } from '../api/chapter';
 import { chapterPlaceText } from '../lib/chapterPlace';
 
 import { PlayCastBox } from './PlayCastBox';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** The meta line's parts after "by <name>". */
 function metaParts(chapter: ReaderChapter, language: string, t: TFunction<'reading'>) {
@@ -110,7 +111,7 @@ export function ChapterReaderHeader({ chapter }: { chapter: ReaderChapter }) {
       <Eyebrow>{eyebrow}</Eyebrow>
       <h1
         id="chapter-title"
-        lang={chapter.story.languageCode}
+        {...languageAttributes(chapter.story.languageCode)}
         className="m-0 font-story type-heading leading-[34px] font-semibold tracking-normal break-words text-ink-heading min-[600px]:type-title min-[600px]:leading-[38px]"
       >
         {chapter.title === '' ? t('reader.untitled') : chapter.title}

@@ -10,6 +10,7 @@
 import Markdown, { type Components } from 'react-markdown';
 
 import { remarkLegalMarks } from '../lib/legalMarks';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the component needs. */
 interface LegalMarkdownProps {
@@ -58,7 +59,7 @@ const legalComponents: Components = {
  */
 export function LegalMarkdown({ markdown, language }: LegalMarkdownProps) {
   return (
-    <div lang={language} className="flex flex-col gap-3 type-long text-ink-muted">
+    <div {...languageAttributes(language)} className="flex flex-col gap-3 type-long text-ink-muted">
       <Markdown remarkPlugins={[remarkLegalMarks]} components={legalComponents}>
         {markdown}
       </Markdown>

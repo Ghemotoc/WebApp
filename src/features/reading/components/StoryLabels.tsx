@@ -25,6 +25,7 @@ import { formatLocalDayAndTime } from '@/lib/local-time';
 import { ratingMinimumAge } from '@/schemas/story';
 
 import type { StoryPageData } from '../api/storyPage';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** The rating row: "16+ · hidden from readers under 16"; All ages and 13+ say only the name. */
 function ratingRowText(rating: StoryPageData['labels']['rating'], t: TFunction<'reading'>) {
@@ -177,7 +178,7 @@ export function StoryLabels({ story }: { story: StoryPageData }) {
           <h3 className="m-0 type-label font-semibold text-ink-heading">
             {t('storyPage.contentNoteHeading')}
           </h3>
-          <p lang={story.languageCode} className="m-0 type-body text-ink-muted">
+          <p {...languageAttributes(story.languageCode)} className="m-0 type-body text-ink-muted">
             {story.labels.contentNote}
           </p>
         </div>

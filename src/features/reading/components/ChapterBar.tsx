@@ -47,6 +47,7 @@ import { BackArrowIcon, ForwardArrowIcon } from './ReaderIcons';
 import { ReadingSettingsControl, type ReadingSettingsControlProps } from './ReadingSettingsControl';
 import { LazySidePanelControl } from './LazySidePanelControl';
 import type { SidePanelControlProps } from './SidePanelControl';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the bar needs. */
 export interface ChapterBarProps {
@@ -132,7 +133,7 @@ export function ChapterBar(props: ChapterBarProps) {
         </Link>
         {/* The title in the story's own language, so a screen reader says it right (WCAG 3.1.2). */}
         <p className="m-0 max-w-none min-w-0 flex-1 text-center type-body leading-5 font-semibold text-ink-heading">
-          <span lang={chapter.story.languageCode} className="block truncate">
+          <span {...languageAttributes(chapter.story.languageCode)} className="block truncate">
             {chapter.story.title}
           </span>
           <span

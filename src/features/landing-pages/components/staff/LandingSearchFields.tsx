@@ -17,6 +17,7 @@ import { pageSearchLimits } from '@/schemas/websiteContent';
 
 import { problemFor } from '../../lib/problemLabels';
 import { useLandingPageTranslation } from '../../registerLandingPageTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** The fields of a page saved before S1-E11-38: empty, and listed. */
 const emptySearch: LandingSearch = {
@@ -49,14 +50,14 @@ function LanguageColumn({ language, fields, problems, onChange }: LanguageColumn
   const { t } = useLandingPageTranslation();
   const words = fields[language];
   return (
-    <div className="flex min-w-0 flex-col gap-3" lang={language}>
+    <div className="flex min-w-0 flex-col gap-3" {...languageAttributes(language)}>
       <h3 className="m-0 text-sm font-bold text-heading">{t(`languages.${language}`)}</h3>
       <CountedField
         id={`landing-search-${language}-title`}
         label={t('editor.search.title')}
         value={words.title}
         limit={pageSearchLimits.title}
-        lang={language}
+        {...languageAttributes(language)}
         serverProblem={problemFor(problems, `search.${language}.title`)}
         onChange={(title) => onChange({ ...fields, [language]: { ...words, title } })}
       />
@@ -67,7 +68,7 @@ function LanguageColumn({ language, fields, problems, onChange }: LanguageColumn
         limit={pageSearchLimits.description}
         isMultiline
         rows={3}
-        lang={language}
+        {...languageAttributes(language)}
         serverProblem={problemFor(problems, `search.${language}.description`)}
         onChange={(description) => onChange({ ...fields, [language]: { ...words, description } })}
       />
