@@ -55104,11 +55104,21 @@ CREATE OR REPLACE FUNCTION "public"."stats_raw_totals"("story_ids" "uuid"[], "wr
     select distinct on (scope_chapters.story_id) scope_chapters.id from scope_chapters
     join public.chapters on chapters.id = scope_chapters.id and chapters.status = 'published'
     order by scope_chapters.story_id, scope_chapters.position desc
+  ),
+  first_chapters as (
+    -- Each story's first published chapter: its readers are the base of "Read to the end".
+    select distinct on (scope_chapters.story_id) scope_chapters.id from scope_chapters
+    join public.chapters on chapters.id = scope_chapters.id and chapters.status = 'published'
+    order by scope_chapters.story_id, scope_chapters.position
   )
   select jsonb_build_object(
     'reads', (select coalesce(sum(chapter_reads.total), 0) from public.chapter_reads
       where chapter_reads.chapter_id in (select id from scope_chapters)
         and chapter_reads.read_on between first_day and last_day),
+    'starters', (select count(*) from public.reading_positions
+      where reading_positions.chapter_id in (select id from first_chapters)
+        and reading_positions.user_id <> writer_id
+        and public.stats_in_period(reading_positions.updated_at, first_day, last_day)),
     'finished', (select count(*) from public.reading_positions
       where reading_positions.chapter_id in (select id from last_chapters)
         and reading_positions.user_id <> writer_id and reading_positions.furthest_percent >= 95
@@ -55288,7 +55298,9 @@ begin
     shaped := shaped || jsonb_build_object(total_name, public.stats_number(
       (now_totals ->> total_name)::numeric, (before_totals ->> total_name)::numeric));
   end loop;
-  return shaped;
+  -- Step 3: "Read to the end" as a share, never from fewer than 5 readers.
+  return shaped || jsonb_build_object('finishedPercent', public.read_through_percent(
+    (now_totals ->> 'starters')::numeric, (now_totals ->> 'finished')::numeric));
 end;
 $$;
 
