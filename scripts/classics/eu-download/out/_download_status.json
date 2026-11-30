@@ -1,0 +1,441 @@
+{
+ "updated": "2026-11-30T16:11Z",
+ "languages": {
+  "de": {
+   "works": 227,
+   "fetched": 121,
+   "missing": 0,
+   "not_tried_yet": 106,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "lb": {
+   "works": 4,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 4,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "es": {
+   "works": 471,
+   "fetched": 167,
+   "missing": 11,
+   "not_tried_yet": 293,
+   "errors_logged": 0,
+   "missing_reasons": {
+    "scan index": 11
+   }
+  },
+  "ca": {
+   "works": 80,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 80,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "gl": {
+   "works": 52,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 52,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "eu": {
+   "works": 6,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 6,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "fi": {
+   "works": 429,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 429,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "sv": {
+   "works": 3,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 3,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "et": {
+   "works": 68,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 68,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "lv": {
+   "works": 28,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 28,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "lt": {
+   "works": 50,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 50,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "is": {
+   "works": 18,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 18,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "ga": {
+   "works": 10,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 10,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "cy": {
+   "works": 13,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 13,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "gd": {
+   "works": 5,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 5,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "fo": {
+   "works": 8,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 8,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "fr": {
+   "works": 451,
+   "fetched": 146,
+   "missing": 2,
+   "not_tried_yet": 303,
+   "errors_logged": 0,
+   "missing_reasons": {
+    "scan index": 2
+   }
+  },
+  "br": {
+   "works": 13,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 13,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "oc": {
+   "works": 4,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 4,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "hu": {
+   "works": 218,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 218,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "hr": {
+   "works": 120,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 120,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "sr": {
+   "works": 158,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 158,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "sl": {
+   "works": 164,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 164,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "bg": {
+   "works": 50,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 50,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "mk": {
+   "works": 12,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 12,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "bs": {
+   "works": 3,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 3,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "it": {
+   "works": 317,
+   "fetched": 119,
+   "missing": 0,
+   "not_tried_yet": 198,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "pt": {
+   "works": 294,
+   "fetched": 97,
+   "missing": 0,
+   "not_tried_yet": 197,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "la": {
+   "works": 24,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 24,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "nl": {
+   "works": 84,
+   "fetched": 57,
+   "missing": 0,
+   "not_tried_yet": 27,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "fy": {
+   "works": 2,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 2,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "pl": {
+   "works": 339,
+   "fetched": 153,
+   "missing": 0,
+   "not_tried_yet": 186,
+   "errors_logged": 118,
+   "missing_reasons": {}
+  },
+  "cs": {
+   "works": 199,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 199,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "sk": {
+   "works": 13,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 13,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "ru": {
+   "works": 172,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 172,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "uk": {
+   "works": 815,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 815,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "be": {
+   "works": 302,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 302,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "tr": {
+   "works": 27,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 27,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "el": {
+   "works": 143,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 143,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "grc": {
+   "works": 14,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 14,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "sq": {
+   "works": 24,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 24,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "ro": {
+   "works": 11,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 11,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "az": {
+   "works": 30,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 30,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "eo": {
+   "works": 14,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 14,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "he": {
+   "works": 17,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 17,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "hy": {
+   "works": 51,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 51,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "ka": {
+   "works": 27,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 27,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "rm": {
+   "works": 4,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 4,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "tt": {
+   "works": 8,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 8,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "cv": {
+   "works": 1,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 1,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "sc": {
+   "works": 1,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 1,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "kw": {
+   "works": 1,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 1,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "gv": {
+   "works": 2,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 2,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  },
+  "yi": {
+   "works": 2,
+   "fetched": 0,
+   "missing": 0,
+   "not_tried_yet": 2,
+   "errors_logged": 0,
+   "missing_reasons": {}
+  }
+ }
+}
