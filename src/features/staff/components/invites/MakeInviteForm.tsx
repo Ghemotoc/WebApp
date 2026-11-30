@@ -1,8 +1,8 @@
 /**
  * MakeInviteForm: "Make an invite link" on /staff/users/invites (story S1-E11-17).
  *
- * Board (AdminUsers, Invites tab): how many people (1 to 50, default 1), expires in (1, 7, 14 or
- * 30 days, default 14) and an optional private note (at most 80 characters; only staff see it;
+ * Board (AdminUsers, Invites tab): how many people (1 to 150, Robert 30 Nov 2026; default 1),
+ * expires in (1, 7, 14 or 30 days, default 14) and an optional private note (at most 80 characters; only staff see it;
  * never an email or a full name). The database checks the same limits again
  * (admin_create_invite()). Who shows it: InvitesPage. What it calls: the make() it is given.
  */
@@ -18,6 +18,9 @@ import type { NewInviteRequest } from '../../api/inviteLinks';
 
 /** The expiry choices from the board, in days. */
 const expiryChoices = ['1', '7', '14', '30'];
+
+/** The most people one link admits (Robert, 30 Nov 2026; was 50). admin_create_invite() checks it too. */
+const MOST_PEOPLE = 150;
 
 /** What the form keeps while it is open. */
 interface FormValues {
@@ -47,7 +50,7 @@ function InviteFields({
         id="invite-admits"
         type="number"
         min={1}
-        max={50}
+        max={MOST_PEOPLE}
         inputMode="numeric"
         label={t('invites.form.admits')}
         hint={t('invites.form.admitsHint')}
@@ -100,7 +103,7 @@ export function MakeInviteForm({ isMaking, onMake, onCancel }: MakeInviteFormPro
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     const admits = Number(values.admits);
-    if (!Number.isInteger(admits) || admits < 1 || admits > 50) {
+    if (!Number.isInteger(admits) || admits < 1 || admits > MOST_PEOPLE) {
       return setProblem(t('invites.form.admitsOutOfRange'));
     }
     if (values.note.includes('@')) return setProblem(t('invites.form.noteHasEmail'));

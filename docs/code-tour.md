@@ -958,7 +958,7 @@ The error page shows the first six characters of the stored row's ID as the code
   │                      /staff/audit-log?target=<user ID>
   ├─ /staff/users/invites  InvitesPage (S1-E11-17), the Users area's second tab (/staff/invites
   │                      redirects): MakeInviteForm → useInviteLinks → api/inviteLinks.ts
-  │                      admin_create_invite() (the code once, hashed in invites) / admin_list_invites()
+  │                      admin_create_invite() (1 to 150; hash + link_code in invites) / admin_list_invites()
   │                      / admin_revoke_invite(); the link is brand.siteUrl + /join/<code> (S1-E2-01)
   └─ /staff/audit-log  AuditLogPage: AuditLogFilters → useAuditLog → api/auditLog.ts
                          admin_search_audit_log() (one page) / admin_export_audit_log() (CSV rows,
@@ -978,7 +978,7 @@ The error page shows the first six characters of the stored row's ID as the code
 audit_log (append-only: no role, the owner included, can change or delete a row)
 ```
 
-Invite links (S1-E11-17): an admin makes a link at /staff/users/invites; sign-up at /join/<code> calls `use_platform_invite()` inside the sign-up transaction, once the new profile exists (one conditional UPDATE, so the last place goes once). The audit log gets `invite.created` and `invite.revoked` from the admin, `invite.redeemed` from the new account (its user ID only) and `invite.used_up` from the system (`audit_log.actor = 'system'`, no user ID), never on behalf of the admin (CTO, 24 Oct 2026).
+Invite links (S1-E11-17): an admin makes a link for 1 to 150 people at /staff/users/invites, and can copy an active link again from the list (`CopyInviteLink`; `admin_list_invites()` returns `invites.link_code` while active, empty for links made before 30 Nov 2026); sign-up at /join/<code> calls `use_platform_invite()` inside the sign-up transaction, once the new profile exists (one conditional UPDATE, so the last place goes once). The audit log gets `invite.created` and `invite.revoked` from the admin, `invite.redeemed` from the new account (its user ID only) and `invite.used_up` from the system (`audit_log.actor = 'system'`, no user ID), never on behalf of the admin (CTO, 24 Oct 2026).
 
 Every staff screen reads and writes only through policies and `admin_*` functions, each of which asks `staff_may()` → `is_staff_session()` (architecture 1.8.1). The menu is built from the same answer, but it is a convenience: the server refuses on its own.
 

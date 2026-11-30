@@ -1,10 +1,13 @@
 /**
- * InviteRow: one invite link on the list, with its Revoke action (story S1-E11-17).
+ * InviteRow: one invite link on the list, with its Copy link and Revoke actions (story S1-E11-17).
  *
  * Board (AdminUsers, Invites tab): note, uses ("1 of 1"), expiry, status, made by, action. Drawn
  * as label and value rows with a fine line between them (Definition of Done), which read well at
- * every width. Revoking asks for a reason first (the audit log needs one), inline.
- * Who shows it: InviteList. What it calls: the revoke() it is given (useInviteLinks).
+ * every width. An active link made from 30 Nov 2026 also shows its link with Copy link (Robert,
+ * 30 Nov 2026); older links kept only a hash, so they have none. Revoking asks for a reason first
+ * (the audit log needs one), inline.
+ * Who shows it: InviteList. What it calls: CopyInviteLink and the revoke() it is given
+ * (useInviteLinks).
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -15,6 +18,7 @@ import { TextInput } from '@/components/ui/TextInput';
 
 import type { InviteLink } from '../../api/inviteLinks';
 
+import { CopyInviteLink } from './CopyInviteLink';
 import { InviteStatusPill } from './InviteStatusPill';
 import { errorShownByHook } from '@/lib/errorShownByHook';
 import { dateLocaleFor } from '../../../../lib/romania-time';
@@ -65,7 +69,7 @@ function RevokeForm({ link, isRevoking, onRevoke }: InviteRowProps) {
 /**
  * Renders the row.
  *
- * @returns a list item with the link's details and, while active, its Revoke action
+ * @returns a list item with the link's details and, while active, its link and Revoke action
  */
 export function InviteRow({ link, isRevoking, onRevoke }: InviteRowProps) {
   const { t, i18n } = useTranslation('staff');
@@ -92,6 +96,9 @@ export function InviteRow({ link, isRevoking, onRevoke }: InviteRowProps) {
           },
         ]}
       />
+      {link.status === 'active' && link.link !== null && (
+        <CopyInviteLink inviteId={link.id} link={link.link} note={note} />
+      )}
       {link.status === 'active' && !isRevokeOpen && (
         <div>
           <Button

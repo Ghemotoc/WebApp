@@ -5036,6 +5036,7 @@ export type Database = {
           created_at: string;
           expires_at: string;
           id: string;
+          link_code: string | null;
           max_uses: number;
           note: string | null;
           purpose: string;
@@ -5051,6 +5052,7 @@ export type Database = {
           created_at?: string;
           expires_at?: string;
           id?: string;
+          link_code?: string | null;
           max_uses?: number;
           note?: string | null;
           purpose?: string;
@@ -5065,6 +5067,7 @@ export type Database = {
           created_at?: string;
           expires_at?: string;
           id?: string;
+          link_code?: string | null;
           max_uses?: number;
           note?: string | null;
           purpose?: string;
@@ -12442,6 +12445,7 @@ export type Database = {
           created_at: string;
           expires_at: string;
           id: string;
+          link_code: string;
           made_by_handle: string;
           max_uses: number;
           note: string;
@@ -14283,6 +14287,7 @@ export type Database = {
           created_at: string;
           expires_at: string;
           id: string;
+          link_code: string | null;
           max_uses: number;
           note: string | null;
           purpose: string;

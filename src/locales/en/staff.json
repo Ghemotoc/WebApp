@@ -292,7 +292,8 @@
       "uses": "Uses",
       "expires": "Expires",
       "status": "Status",
-      "madeBy": "Made by"
+      "madeBy": "Made by",
+      "link": "Link"
     },
     "status": {
       "active": "Active",
@@ -303,8 +304,8 @@
     "form": {
       "label": "New invite link",
       "admits": "How many people",
-      "admitsHint": "1 to 50.",
-      "admitsOutOfRange": "A link admits between 1 and 50 people.",
+      "admitsHint": "1 to 150.",
+      "admitsOutOfRange": "A link admits between 1 and 150 people.",
       "expires": "Expires in",
       "days": {
         "1": "1 day",
@@ -325,9 +326,14 @@
       "copy": "Copy",
       "copied": "Copied",
       "copyFailed": "We couldn’t copy it. Select the link and copy it yourself.",
-      "copyNow": "Copy it now.",
-      "notAgain": "We won’t show this link again.",
+      "copyLater": "You can copy it again from the list while it’s active.",
       "dismiss": "I’ve copied it"
+    },
+    "copy": {
+      "open": "Copy link",
+      "openLabel": "Copy the link “{{note}}”",
+      "copied": "Copied",
+      "failed": "We couldn’t copy it. Select the link and copy it yourself."
     },
     "revoke": {
       "open": "Revoke",
@@ -339,7 +345,7 @@
     },
     "failures": {
       "not_allowed": "Only an owner or admin can make or revoke invite links.",
-      "refused": "That wasn’t saved. A link admits 1 to 50 people, lasts 1 to 90 days, and the note is at most 80 characters with no email address.",
+      "refused": "That wasn’t saved. A link admits 1 to 150 people, lasts 1 to 90 days, and the note is at most 80 characters with no email address.",
       "unreachable": "We couldn’t reach our server. Check your connection and try again."
     }
   },

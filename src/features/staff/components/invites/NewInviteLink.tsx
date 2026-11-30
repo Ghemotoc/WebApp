@@ -1,9 +1,10 @@
 /**
- * NewInviteLink: the link just made, shown once with a Copy button (story S1-E11-17).
+ * NewInviteLink: the link just made, with a Copy button (story S1-E11-17).
  *
- * Board (AdminUsers, Invites tab): "Invite link made: …", the read-only link field, Copy, and
- * "Copy it now. We won't show this link again": only the code's hash is stored, so the database
- * can't show it a second time. Who shows it: InvitesPage, while useInviteLinks holds the answer.
+ * Board (AdminUsers, Invites tab): "Invite link made: …", the read-only link field and Copy. The
+ * line under it says the link can be copied again from the list while it is active (Robert,
+ * 30 Nov 2026; InviteRow's Copy link). Who shows it: InvitesPage, while useInviteLinks holds the
+ * answer.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -66,9 +67,7 @@ export function NewInviteLink({ invite, onDismiss }: { invite: NewInvite; onDism
           <p className="m-0 text-sm text-destructive">{t('invites.made.copyFailed')}</p>
         )}
       </div>
-      <p className="m-0 text-sm text-ink">
-        <strong>{t('invites.made.copyNow')}</strong> {t('invites.made.notAgain')}
-      </p>
+      <p className="m-0 text-sm text-ink">{t('invites.made.copyLater')}</p>
       <div>
         <Button variant="text" onClick={onDismiss}>
           {t('invites.made.dismiss')}
