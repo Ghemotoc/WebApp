@@ -12,6 +12,8 @@
 -- 5. The popular_in_countries setting now only names the focus markets; its description says so.
 -- Who calls it: the "Popular in" drop-down (src/features/discovery), browse_stories() and the
 -- hourly compute_story_country_scores() job. What it calls next: nothing new.
+-- Version: renumbered from 20270205100846 to 20270205100855 after PREMIUM-4 reached main first with
+-- newer versions, so the staging deploy runs it in order. Every statement is safe to run twice.
 
 /* ---------- 1. The countries members live in ---------- */
 
@@ -20,7 +22,7 @@
  * Inputs: none. Returns: two-letter codes in code order. Errors: none.
  * Where it fits: the one list behind "Popular in" (the drop-down, the ranking and its check).
  */
-create function public.member_country_codes() returns setof text
+create or replace function public.member_country_codes() returns setof text
 language sql stable security definer set search_path = ''
 as $$
   -- A member counts once their email is confirmed and their account isn't deleted; the classics
