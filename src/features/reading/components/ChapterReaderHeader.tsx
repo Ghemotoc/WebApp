@@ -6,7 +6,8 @@
  * writer has marked a last chapter, else "Chapter 14", CALM-6), the chapter title as the page's H1 in the story's own type,
  * Literata 600 at 32/38 px (28/34 px on phones), and the meta line "by <pen name> · 9 Oct 2026 ·
  * 3 min read" in 14 px, 32 px above the text. An edited chapter adds "edited <date>" (S1-E3-03, Q10). The pen name
- * links to the writer's profile once profiles exist (S1-E5-05); until then it is plain text.
+ * links to the writer's profile (WIDE-5, board B18); a classic's author has no profile, so it
+ * stays plain text.
  * A classic leaves both dates out: they are when the text was loaded, not published (AUDIT-4).
  * A translated classic in a story with several languages adds "Translated from <language> by
  * <name>" after the author (TRANSLATE-1b; board TrReader).
@@ -17,6 +18,7 @@
  */
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { languageNameIn } from '@/lib/language-names';
@@ -70,6 +72,28 @@ function eyebrowText(place: string, layout: ReaderChapter['layout'], t: TFunctio
 }
 
 /**
+ * The pen name after "by": a link to the writer's profile (WIDE-5, board B18), or plain text for
+ * a classic, whose author has no account (S1-E5-06).
+ *
+ * @param props.chapter - the open chapter
+ * @returns the name
+ */
+function BylineName({ chapter }: { chapter: ReaderChapter }) {
+  const { writer, isClassic } = chapter.story;
+  if (isClassic) {
+    return <span className="font-semibold text-ink-heading">{writer.displayName}</span>;
+  }
+  return (
+    <Link
+      to={`/u/${encodeURIComponent(writer.handle)}`}
+      className="hit-target font-semibold text-link"
+    >
+      {writer.displayName}
+    </Link>
+  );
+}
+
+/**
  * Renders the header.
  *
  * @returns the header with the H1
@@ -92,8 +116,7 @@ export function ChapterReaderHeader({ chapter }: { chapter: ReaderChapter }) {
         {chapter.title === '' ? t('reader.untitled') : chapter.title}
       </h1>
       <p className="m-0 type-body text-ink-muted">
-        {t('reader.by')}{' '}
-        <span className="font-semibold text-ink-heading">{chapter.story.writer.displayName}</span>
+        {t('reader.by')} <BylineName chapter={chapter} />
         {parts.map((part) => ` · ${part}`).join('')}
       </p>
       {isPlay && chapter.playCast.length > 0 && (
