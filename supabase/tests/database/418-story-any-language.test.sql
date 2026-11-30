@@ -2,7 +2,7 @@
 -- "the writer can pick the language from an all language list", and readers' filters list "only
 -- the languages currently written in").
 -- What it proves:
--- - world_language_codes() holds the 182 ISO 639-1 codes; is_story_language_code() accepts them
+-- - world_language_codes() holds every ISO 639-3 language (7,863 codes, RTL-2); is_story_language_code() accepts them
 --   and the languages table's own codes, and refuses a code that is no language;
 -- - a writer creates a story in Japanese (allowed) but not in "xx" (denied), moves a story to
 --   Hungarian, and adds a Korean edition, which still can't repeat a language the story has;
@@ -34,7 +34,7 @@ $$;
 grant execute on function pg_temp.listed(text) to anon, authenticated;
 
 -- 1. The list of the world's languages.
-select is(cardinality(public.world_language_codes()), 182, 'the world list holds the 182 ISO 639-1 codes');
+select is(cardinality(public.world_language_codes()), 7863, 'the world list holds every ISO 639-3 language (RTL-2)');
 select ok(public.is_story_language_code('ja'), 'Japanese is a story language');
 select ok(public.is_story_language_code('ro'), 'Romanian still is');
 select ok(not public.is_story_language_code('xx'), 'a code that is no language is not');

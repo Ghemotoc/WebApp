@@ -14,8 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { Select } from '@/components/ui/Select';
 import { TextInput } from '@/components/ui/TextInput';
 
-import { languageChoices } from '@/lib/language-names';
-import { worldLanguageCodes } from '@/lib/world-languages';
+import { worldLanguageChoices } from '@/lib/world-languages';
 
 import type { ClassicKind } from '../../api/classics';
 
@@ -50,9 +49,10 @@ function KindAndLanguage({ details, onChange }: ClassicFieldsProps) {
         placement="form"
         value={details.originalLanguage}
         onChange={(value) => onChange('originalLanguage', value)}
-        // Every ISO 639-1 language, the same list a story may be written in (S1-E3-01): the
-        // classics come from far more languages than the first few (Robert, 27 Nov 2026).
-        options={languageChoices(worldLanguageCodes, i18n.language).map(({ code, label }) => ({
+        // Every ISO 639-3 language, "Name (code)", the same list a story may be written in
+        // (S1-E3-01, RTL-2): the classics come from far more languages than the first few
+        // (Robert, 27 Nov 2026), Venetian and Aromanian among them (30 Nov 2026).
+        options={worldLanguageChoices(i18n.language).map(({ code, label }) => ({
           value: code,
           label,
         }))}

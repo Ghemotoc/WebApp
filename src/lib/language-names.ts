@@ -90,7 +90,7 @@ export function languageChoices(
  * @param text - what to fold
  * @returns the folded text
  */
-function foldForSearch(text: string): string {
+export function foldForSearch(text: string): string {
   return text
     .normalize('NFD')
     .replace(/\p{Mark}/gu, '')

@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
 import { Select, type SelectOption } from '@/components/ui/Select';
 import { TextInput } from '@/components/ui/TextInput';
+import { LanguagePicker } from '@/features/writing/components/LanguagePicker';
 import { useStoryFormOptions } from '@/features/writing/hooks/useStoryFormOptions';
 
 import {
@@ -122,10 +123,7 @@ function useDropDownOptions() {
         label: words.category(category.slug),
       })),
     ),
-    languages: withAll(
-      t('stories.allLanguages'),
-      languages.map((language) => ({ value: language.code, label: language.label })),
-    ),
+    languages,
     ratings: withAll(
       t('stories.allRatings'),
       staffStoryRatings.map((rating) => ({ value: rating, label: words.rating(rating) })),
@@ -156,12 +154,15 @@ function FilterDropDowns({ filters, setFilters }: StaffStoryFiltersBarProps) {
         value={filters.categorySlug ?? everyValue}
         onChange={(value) => setFilters({ ...filters, categorySlug: chosen(value) })}
       />
-      <Select
+      {/* RTL-2: 7,863 languages are too many for a drop-down, so the language is typed;
+          an empty field means every language. */}
+      <LanguagePicker
         id="stories-language"
         label={t('stories.languageLabel')}
-        options={options.languages}
-        value={filters.languageCode ?? everyValue}
-        onChange={(value) => setFilters({ ...filters, languageCode: chosen(value) })}
+        choices={options.languages}
+        value={filters.languageCode ?? ''}
+        onChange={(code) => setFilters({ ...filters, languageCode: code === '' ? null : code })}
+        emptyLabel={t('stories.allLanguages')}
       />
       <Select
         id="stories-rating"

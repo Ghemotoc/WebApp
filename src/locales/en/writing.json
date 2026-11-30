@@ -36,6 +36,7 @@
     "languageMatches_few": "{{count}} languages",
     "languageMatches_other": "{{count}} languages",
     "languageNoMatch": "No language matches “{{text}}”.",
+    "languageRemove": "Remove {{language}}",
     "categoryAndTags": "Category, tags and setting",
     "category": "Category",
     "tags": "Tags",

@@ -90,7 +90,7 @@ test.describe('the writer adds and translates a language (TRANSLATE-1c)', () => 
     // A language needs a title: the form says so, then takes the answers.
     // The footer has a "Language" menu too (the interface's), so the form's is asked for by its card.
     const form = page.getByRole('region', { name: 'Add a language' });
-    await form.getByLabel('Language', { exact: true }).selectOption('en');
+    await form.getByLabel('Language', { exact: true }).fill('English (en)');
     await page.getByRole('button', { name: 'Add the language' }).click();
     await expect(page.getByText('Add a title in that language.')).toBeVisible();
     await page.getByLabel('Title in that language').fill('The Weather Station');
