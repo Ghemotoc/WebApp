@@ -308,6 +308,10 @@ select results_eq(
        ('story_scores', 0::bigint),
        -- Stored search rows: staff only, visitors search through browse_stories() (QA-2a).
        ('story_search_documents', 0::bigint),
+       -- A writer's series and their books: the writer and moderators only; visitors read
+       -- public_series() (PREMIUM-2a).
+       ('story_series', 0::bigint),
+       ('story_series_stories', 0::bigint),
        ('story_tags', 0::bigint),
        -- Calls for submissions: contest staff only, members through writers_hub_calls() (GAPS-12d).
        ('submission_calls', 0::bigint),
