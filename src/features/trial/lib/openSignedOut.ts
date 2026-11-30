@@ -43,8 +43,6 @@ const openPathPrefixes = [
   '/data-request/parent',
   '/teacher-check/confirm',
   '/verify',
-  '/not-open',
-  '/open-here',
   // Read: Discover, its See all lists, and a story's page and chapters (the preview only).
   '/discover',
   '/s/',
