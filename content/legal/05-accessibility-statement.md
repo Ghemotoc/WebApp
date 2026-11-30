@@ -7,17 +7,13 @@
 ## In short
 
 - We aim to meet WCAG 2.2 at level AA.
-- Test results and known gaps are added after our first audit, before launch.
+- No independent audit yet. Automatic accessibility checks run on every change.
 - Tell us about any barrier and a person will reply.
 - No tracking cookies or outside tracking scripts.
 
 ## 1. Our target
 
-**In short** (as on the board)
-
-- We aim to meet WCAG 2.2 at level AA, on the web and in the apps.
-
-*Suggested new short line, now that the full text fills the placeholder:*
+**In short**
 
 - We aim to meet WCAG 2.2 at level AA on the website and web app now, and in the apps when they arrive.
 
@@ -25,7 +21,7 @@
 
 We want everyone to be able to read and write on ghemotoc, including people who use a screen reader, a keyboard, zoom, voice control or other assistive technology.
 
-Our target is the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. This statement covers the ghemotoc website and web app at [web address]. The ghemotoc apps come after launch. When they do, they will aim for the same level and this statement will cover them too.
+Our target is the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. This statement covers the ghemotoc website and web app at ghemotoc.tech. The ghemotoc apps come after launch. When they do, they will aim for the same level and this statement will cover them too.
 
 What we do to get there:
 
@@ -33,40 +29,42 @@ What we do to get there:
 - every button and field has a name screen readers can read, and every picture has alt text (writers must add it when they upload one);
 - text and buttons meet WCAG colour contrast, in light and night mode;
 - text is real text, never a picture of text, including the titles on story covers;
-- every change is checked with automatic tests, with a screen reader and at 200% zoom before it goes live.
+- every change is checked with automatic accessibility tests before it goes live.
 
-The law. The European Accessibility Act (Directive (EU) 2019/882, in Romania Law 232/2022) has applied since 28 June 2025 to some services sold to consumers, such as online shops and ebooks. Micro-enterprises that provide services are exempt. [Lawyer to confirm whether the Act applies to ghemotoc] We aim for WCAG 2.2 AA anyway, because many of our readers and writers are young, and everyone should be able to take part.
+The law. The European Accessibility Act (Directive (EU) 2019/882, in Romania Law 232/2022) has applied since 28 June 2025 to some services sold to consumers, such as online shops and ebooks. In Sweden the same rules are in lag (2023:254) om vissa produkters och tjänsters tillgänglighet. Micro-enterprises that provide services are exempt, and ghemotoc is run by one person today, so the Act’s rules for services don’t apply to us yet. We aim for WCAG 2.2 AA anyway, because many of our readers and writers are young, and everyone should be able to take part.
 
-This statement was prepared on [date] and last reviewed on [date].
+This statement was prepared on 31 October 2026 and last reviewed on 30 November 2026.
 
 ## 2. What we tested
 
-**In short** (as on the board)
+**In short**
 
-- [Results of the first accessibility audit: to be added before launch]
+- No independent audit yet. Automatic accessibility checks run on every change.
 
 **Full text**
 
-[Results of the first accessibility audit: to be added before launch. Include: who tested, when, which pages and tasks (sign-up, the age check, parent or guardian consent, reading a chapter, writing and publishing, commenting, reporting, Settings), which browsers and assistive technology (for example NVDA, VoiceOver and TalkBack) and the overall result: fully, partly or not compliant with WCAG 2.2 AA.]
+We haven’t had an independent accessibility audit yet. Every change is checked with automatic accessibility tests (axe) before it goes live, on the main pages at phone, tablet and desktop widths, in light and night mode, in Romanian and English. We’ll publish the audit results here when we have them.
 
 ## 3. Known gaps
 
-**In short** (as on the board)
+**In short**
 
-- [Known gaps: listed after the first audit, each with a planned fix date]
+- We don’t have a full list yet. Tell us about any barrier and we’ll list it here.
 
 **Full text**
 
-[Known gaps: listed after the first audit, each with what doesn’t work, who it affects, any workaround and a planned fix date.]
+We don’t have a full list yet. If you find a barrier, tell us and we’ll list it here with a planned fix date.
+
+Parts we don’t fully control. Some parts of ghemotoc may come from other companies. We choose services that take accessibility seriously, and we’ll pass on any problem you tell us about.
 
 Parts we don’t fully control. Some parts of ghemotoc come from other companies: the Yoti age check page, music and video from other services that you choose to play and signing in with Google, Apple or Microsoft. We choose services that take accessibility seriously, and we’ll pass on any problem you tell us about.
 
 ## 4. Tell us about a barrier
 
-**In short** (as on the board)
+**In short**
 
 - Email [accessibility email] or use the contact form in Settings.
-- We reply within [number] working days.
+- We reply within 10 working days.
 
 **Full text**
 
@@ -75,16 +73,15 @@ If something on ghemotoc is hard or impossible for you to use, please tell us. W
 How to reach us:
 
 - email [accessibility email];
-- use Contact us in Settings, Help or the footer;
-- or email hello@ghemotoc.tech.
+- or use Contact us in Settings, Help or the footer.
 
-Tell us the page or the task, what happened and, if you like, what device and assistive technology you use. A person reads every message. We reply within [number] working days and tell you what we’ll do and when. If we can’t fix it quickly, we’ll help you get the content or do the task another way.
+Tell us the page or the task, what happened and, if you like, what device and assistive technology you use. A person reads every message. We reply within 10 working days and tell you what we’ll do and when. If we can’t fix it quickly, we’ll help you get the content or do the task another way.
 
-If you’re not happy with our answer, you can complain to [market surveillance authority under Law 232/2022, to be confirmed by the lawyer, for example ANPC], or to the consumer protection authority in your country.
+If you’re not happy with our answer, you can complain to the consumer authority where you live, for example Konsumentverket in Sweden or ANPC in Romania.
 
 ## 5. No trackers
 
-**In short** (as on the board)
+**In short**
 
 - We use no tracking cookies or outside tracking scripts.
 - Every new script or stored item is checked before it goes live.

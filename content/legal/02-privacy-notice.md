@@ -6,46 +6,40 @@
 
 ## In short
 
-- We collect as little as we can: your email, username, year of birth, your Yoti result (never the photo) and what you choose to post.
+- We collect as little as we can: your email, username, year of birth and what you choose to post.
 - We use it to run your account, keep people safe and follow the law. We never use it to choose ads and we don’t track you.
 - Under-16s need a parent’s or guardian’s consent.
 - A few companies help us, mostly in the EU. Each one is named here.
-- You can see, download, correct and delete your data. You can also complain to ANSPDCP.
+- You can see, download, correct and delete your data. You can also complain to IMY, the Swedish data protection authority, or the one where you live.
 
 ## 1. Who looks after your data
 
-**In short** (as on the board)
+**In short**
 
-- [Company name] SRL or AB is responsible for your data.
+- Robert Marian Stănescu, the founder who runs ghemotoc, is responsible for your data.
 - Questions about your data: [privacy email].
 
 **Full text**
 
-[Company name] [SRL or AB], registered at [registered office], registration number [registration number], runs ghemotoc. We are the “controller” of your personal data. That means we decide how and why it is used, and we are responsible for looking after it.
+ghemotoc is run by its founder, Robert Marian Stănescu, as a private person, until the company being set up for it takes over. We will tell you before that happens. Our postal address is on the Contact and company details page. We are the “controller” of your personal data. That means we decide how and why it is used, and we are responsible for looking after it.
 
 How to reach us about your data: [privacy email], or Contact us in Settings. You can write in Romanian or English.
 
-Data protection officer: [OPEN: whether we must appoint one; if we do, their contact details go here].
+At our size we don’t have to appoint a data protection officer. Questions about your data go to [privacy email].
 
-[OPEN: if ghemotoc opens in the United Kingdom and the company has no office there, the name and address of our UK representative go here.]
-
-Class spaces. In a class space, the school is responsible for the information the teacher provides, such as class materials, grades and feedback. Pupils own their work, and we are responsible for everything else on ghemotoc. [Lawyer to confirm the roles of the school and of ghemotoc]
+Class spaces. In a class space, the school is responsible for the information the teacher provides, such as class materials, grades and feedback. Pupils own their work, and we are responsible for everything else on ghemotoc.
 
 This notice may change. If we make an important change, we tell you on ghemotoc before it applies. Every version stays on this page with its date.
 
 ## 2. What we collect
 
-**In short** (as on the board)
+**In short**
 
 - Your email, password, year of birth (and birth month, if we needed it), username and pen name, if you add one. We store your password in a form nobody can read.
 - What you write, comment and send in messages, and the pictures you upload.
 - The result of your Yoti age check: passed or not. Never the photo.
-- The country you live in, which you choose when you join (we suggest the one your connection shows), and the province or state if it has its own age rules, such as Quebec. We use it to apply the ages the law sets where you live. [lawyer to check]
+- The country you live in, which you choose when you join (we suggest the one your connection shows), and the province or state if it has its own age rules, such as Quebec. We use it to apply the ages the law sets where you live.
 - The county you pick, if you pick one.
-
-*Suggested new short line, now that the full text fills the placeholder:*
-
-- The result of your Yoti age check, how it was done and when. Never the photo or the document.
 
 **Full text**
 
@@ -59,7 +53,7 @@ What you give us:
 - What you make: stories, chapters, drafts, comments, forum posts, private messages, pictures and drawings. Also the ratings and labels you give your stories.
 - What you do: likes, follows, your library and where you are in a story, and private downvotes (only our staff can see these). Reads are counted per day as totals, not as a list of who read what.
 - When you contact us: support messages, reports you make, appeals and data requests.
-- Before you join, if you ask us to tell you when we open in your country: your email address, your connection’s country and the language of the page. [lawyer to check]
+- Before you join, if you ask us to tell you when we open in your country: your email address, your connection’s country and the language of the page.
 - Optional extras: if you ask for a Teacher badge, your school email address or the proof you send (we delete the proof once we’ve checked it). If you ask for a writing certificate, the name you want printed on it.
 
 What we get from others:
@@ -67,29 +61,28 @@ What we get from others:
 - Yoti: the result of your age check (“13 or over”, “18 or over” or failed), how it was done (selfie estimate, ID document or a check by a person) and the date. Never the photo, the document or an estimated age.
 - Your parent or guardian, if you’re under 16: their email address and their answer, with the date and the version of this notice they saw.
 - Google, Apple or Microsoft, if you sign in with them: your email address and, only if you allow it, your name. They don’t tell us your age.
-- Your connection: when you sign up, we read your country from your internet connection to suggest it, and keep only the country code. For security we keep your IP address only in a scrambled form, for 30 days. If a new account signs up from the same scrambled address as an account banned in the last 30 days, a moderator looks at it; nobody is blocked because of it, since schools and families share connections. [lawyer to check]
-- How the app works for you: each time the app asks our servers for something, we note what kind of request it was, whether it worked, its error code, how long it took, the page you were on and the app version, with your account’s ID if you’re signed in. Never what you sent or what you saw. Only the owner and administrators can look, each look at one person’s requests is logged, and we delete it all after 30 days. [lawyer to check]
+- Your connection: when you sign up, we read your country from your internet connection to suggest it, and keep only the country code. For security we keep your IP address only in a scrambled form, for 30 days. If a new account signs up from the same scrambled address as an account banned in the last 30 days, a moderator looks at it; nobody is blocked because of it, since schools and families share connections.
+- How the app works for you: each time the app asks our servers for something, we note what kind of request it was, whether it worked, its error code, how long it took, the page you were on and the app version, with your account’s ID if you’re signed in. Never what you sent or what you saw. Only the owner and administrators can look, each look at one person’s requests is logged, and we delete it all after 30 days.
 - Other people: reports about you or your content, and, in a class space, what your teacher adds.
 - Authorities: orders and requests they send us.
-- Our staff: short notes they leave on your account for each other, for example what you asked support or what a moderator checked. Notes are facts, never shown publicly, and you can ask to see them. [lawyer to check]
+- Our staff: short notes they leave on your account for each other, for example what you asked support or what a moderator checked. Notes are facts, never shown publicly, and you can ask to see them.
 
 Your user ID. Every account gets a random, permanent ID that links everything you make on ghemotoc. Nobody else ever sees it. You’ll find it in your own data downloads.
 
 What we never collect: your legal name (unless you ask for a certificate), your full date of birth, your exact location, your contacts and any selfie or ID document.
 
+What you must give us. During the invited test, to create an account we need your invitation, your email address, a password or sign-in link and your year of birth. Without these we can’t open an account for you. Everything else is up to you.
+
 What you must give us. To create an account we need your email address, a password or sign-in link, your year of birth and an age check, and, if you’re under 16, your parent’s or guardian’s consent. Without these we can’t open an account for you. Everything else is up to you.
 
 ## 3. Why we use it
 
-**In short** (as on the board)
+**In short**
 
 - To run your account and show your work to readers.
+- To keep people safe: moderation and picture checks.
 - To keep people safe: age checks, parental consent and moderation.
-- [The legal basis for each use: to be drafted by a Romanian lawyer]
-
-*Suggested new short line, now that the full text fills the placeholder:*
-
-- We use your data because you (or, under 16, your parent or guardian) agreed, because the law requires it or to keep ghemotoc safe. Each use and its reason is listed below.
+- We use your data because you agreed, because the law requires it or to keep ghemotoc safe. Each use and its reason is listed below.
 
 **Full text**
 
@@ -97,13 +90,13 @@ The law says we need a valid reason, called a “legal basis”, for each way we
 
 Running your account and showing your work. Creating your account, showing your stories, comments and posts to the readers your settings allow, messages, notifications, your library and your settings. Legal basis: your consent. If you’re under 16, your parent’s or guardian’s consent as well.
 
-Checking your age. Your year of birth, the Yoti check and the protections that fit your age. Legal basis: your consent, which you give on Yoti’s consent screen before the check. [Lawyer to confirm whether explicit consent is needed for the selfie estimate]
+Checking your age. Your year of birth, the Yoti check and the protections that fit your age. Legal basis: your consent, which you give on Yoti’s consent screen before the check.
 
 Parent or guardian consent for under-16s. Asking for it, recording it and checking a parent’s request against it. Legal basis: the law requires us to get it and to be able to show we got it.
 
 Suggesting writers to other readers. Showing your username or pen name, avatar and published stories in lists such as New and rising writers and Writers to follow, only while “Suggest me and my stories to other people” is on in Settings › Privacy. It starts on for adults and off for anyone under 18. If you’re under 16, your parent or guardian must also say yes, separately from the account’s consent, and can take it back at any time. Legal basis: your consent and, under 16, your parent’s or guardian’s.
 
-Keeping people safe. Reading reports, checking every picture on upload, moderating, warnings and suspensions, statements of reasons and appeals. Legal basis: our legal duties under EU platform law, and our legitimate interest in keeping ghemotoc safe, especially for young people. [Lawyer to confirm the basis for the picture checks]
+Keeping people safe. Reading reports, checking every picture on upload, moderating, warnings and suspensions, statements of reasons and appeals. Legal basis: our legal duties under EU platform law, and our legitimate interest in keeping ghemotoc safe, especially for young people.
 
 Protecting someone in danger. If someone’s life or safety is at risk, we may share what’s needed with the police or emergency services. Legal basis: our legal duty to report threats to life or safety, and protecting someone’s vital interests.
 
@@ -111,35 +104,35 @@ Orders from authorities. Acting on removal orders and other orders, and keeping 
 
 Security and stopping spam. Scrambled IP addresses, sign-in limits and spam limits. Legal basis: our legitimate interest in keeping accounts and ghemotoc secure.
 
-Keeping the app working. The record of the app’s requests (above), to find and fix faults and to trace a problem you tell us about. Legal basis: our legitimate interest in an app that works. [lawyer to check]
+Keeping the app working. The record of the app’s requests (above), to find and fix faults and to trace a problem you tell us about. Legal basis: our legitimate interest in an app that works.
 
-Your country. The country you live in sets the ages that apply to you: the age to join and the age below which a parent or guardian has to agree. We also use it, and your connection’s country, to open ghemotoc only where we’re ready. Legal basis: our legal duty to apply the age rules where you live, and our legitimate interest. [lawyer to check]
+Your country. The country you live in sets the ages that apply to you: the age to join and the age below which a parent or guardian has to agree. Legal basis: our legal duty to apply the age rules where you live, and our legitimate interest.
 
-Telling you when we open in your country. Before you have an account, you can leave your email address on the “We’re not open in your country yet” page. We send one email to confirm it and, once you’ve confirmed, one email on the day we open there. Legal basis: your consent, which you give by confirming the address and can take back at any time with the link in the email. [lawyer to check]
+Telling you when we open in your country. Before you have an account, you can leave your email address on the “We’re not open in your country yet” page. We send one email to confirm it and, once you’ve confirmed, one email on the day we open there. Legal basis: your consent, which you give by confirming the address and can take back at any time with the link in the email.
 
 Answering you. Support requests and data requests. Legal basis: your consent when you write to us, and our legal duty to answer requests about your data.
 
 Teacher badges and certificates. Checking that you teach, and printing your name on a certificate you ask for. Legal basis: your consent.
 
-Keeping forum posts after an account is deleted. So that conversations still make sense, posts stay under “Deleted user”. Legal basis: our legitimate interest in keeping discussions readable. You can ask us to remove personal information in them. [Lawyer to confirm]
+Keeping forum posts after an account is deleted. So that conversations still make sense, posts stay under “Deleted user”. Legal basis: our legitimate interest in keeping discussions readable. You can ask us to remove personal information in them.
 
 Keeping records in case of a dispute. Keeping reports and decisions for a limited time after they close. Legal basis: our legitimate interest in being able to show what happened if a decision is challenged.
 
-Counting what works. We count reads, finished chapters, sign-ups, active members, minutes spent in the app and reading, and returning readers as totals, without cookies and without tracking anyone. For this we keep one date per member: the last day you used the app, replaced each day, never a list of the days or pages. It is deleted 35 days after your last visit. Legal basis: our legitimate interest. [Lawyer to confirm]
+Counting what works. We count reads, finished chapters, sign-ups, active members, minutes spent in the app and reading, and returning readers as totals, without cookies and without tracking anyone. For this we keep one date per member: the last day you used the app, replaced each day, never a list of the days or pages. It is deleted 35 days after your last visit. Legal basis: our legitimate interest.
 
-Deleting accounts nobody uses. We also keep the last day you logged in or used the app, replaced each time. While nobody uses an account we email a reminder once a year, and every 3 months in the fifth year. If nobody uses it for 5 years, we email you that it closes in 30 days. On the day it closes we email a link for downloading a copy of your data, which works for 14 days after you log in; then the account is deleted, with everything in it, in the same way as when you delete it yourself. Logging in and using the site at any time before then keeps it; downloading the copy alone does not. The story archive. When an unused account is deleted, we keep its stories, chapters and Story Atlas (not pictures) in a private archive for 5 more years, so the writer can get them back. With them we keep what lets us recognise the writer: a scrambled form of the email address (a hash, never the address itself), the year of birth, the pen name and the username. Nobody reads the archive, our team included. A new account with the same confirmed email address gets the stories back by giving the year of birth and the pen name, the username or a story’s title; three wrong tries lock the form for a day. The archive is deleted after 5 years, when the stories are brought back, when you ask us to delete it, or if the company stops trading. Nothing is archived when you delete your account yourself. Legal basis for the archive: our legitimate interest, and the writer’s, in not losing their work (GDPR art. 6(1)(f)); you can object at any time. Legal basis: we keep personal data only as long as it is needed (GDPR art. 5(1)(e)). [Lawyer to confirm]
+Deleting accounts nobody uses. We also keep the last day you logged in or used the app, replaced each time. While nobody uses an account we email a reminder once a year, and every 3 months in the fifth year. If nobody uses it for 5 years, we email you that it closes in 30 days. On the day it closes we email a link for downloading a copy of your data, which works for 14 days after you log in; then the account is deleted, with everything in it, in the same way as when you delete it yourself. Logging in and using the site at any time before then keeps it; downloading the copy alone does not. The story archive. When an unused account is deleted, we keep its stories, chapters and Story Atlas (not pictures) in a private archive for 5 more years, so the writer can get them back. With them we keep what lets us recognise the writer: a scrambled form of the email address (a hash, never the address itself), the year of birth, the pen name and the username. Nobody reads the archive, our team included. A new account with the same confirmed email address gets the stories back by giving the year of birth and the pen name, the username or a story’s title; three wrong tries lock the form for a day. The archive is deleted after 5 years, when the stories are brought back, when you ask us to delete it, or if the company stops trading. Nothing is archived when you delete your account yourself. Legal basis for the archive: our legitimate interest, and the writer’s, in not losing their work (GDPR art. 6(1)(f)); you can object at any time. Legal basis: we keep personal data only as long as it is needed (GDPR art. 5(1)(e)).
 
-Suggestions from reading. When you finish a story, it can count, as a total with no names, towards "Stories like this": stories that 5 or more of the same readers finished. Discover then shows "Because you read" from the stories you finished. It is on for adults and off for anyone under 18, and you can turn it off or on in Settings › Privacy. Legal basis: our legitimate interest, and your choice for members under 18. [Lawyer to confirm]
+Suggestions from reading. When you finish a story, it can count, as a total with no names, towards "Stories like this": stories that 5 or more of the same readers finished. Discover then shows "Because you read" from the stories you finished. It is on for adults and off for anyone under 18, and you can turn it off or on in Settings › Privacy. Legal basis: our legitimate interest, and your choice for members under 18.
 
 Where we rely on legitimate interest, you can object, as explained in “Your rights”.
 
-Withdrawing consent. You can withdraw your consent at any time, and it is as easy as giving it: [where in Settings: to be designed], or write to [privacy email]. Withdrawing doesn’t make what we did before unlawful. Because we need consent to run your account, [OPEN: what happens to the account, its stories and its posts when consent is withdrawn; lawyer to decide (L1)].
+Withdrawing consent. You can withdraw your consent at any time, and it is as easy as giving it: write to [privacy email] or use Contact us. Withdrawing doesn’t make what we did before unlawful. Because we need your consent to run your account, withdrawing it means we close the account and delete it as set out in “How long we keep it”. You can download your stories first.
 
-Under 16. In Romania you can agree to your own data use from 16. Below that, a parent or guardian must agree too. We email them a link; until they agree, your account stays read-only. A parent or guardian can withdraw their consent at any time. Your account then goes read-only and we tell you both what happens next. [OPEN: how we check that the person is really a parent or guardian, beyond email (L2)]
+Under 16. In Romania you can agree to your own data use from 16. Below that, a parent or guardian must agree too. We email them a link; until they agree, your account stays read-only. A parent or guardian can withdraw their consent at any time. Your account then goes read-only and we tell you both what happens next.
 
 Protections for under-18s. If you’re under 18, your settings start at the most private choices. Adults can never message anyone under 16. If you’re 16 or 17, messages from adults are off unless you turn them on, and only you can do that. Nothing on ghemotoc tells an adult how old you are. You get no marketing emails, and quiet hours apply to notifications.
 
-Automatic decisions. We don’t make decisions about you based only on automatic processing that have legal or similarly serious effects. Two things are partly automatic, and a person is always available:
+Automatic decisions. We don’t make decisions about you based only on automatic processing that have legal or similarly serious effects. Some things are partly automatic, and a person is always available:
 
 - The age check. Yoti’s selfie estimate decides which age group you’re in. If you disagree, you can use an ID document instead or ask for a check by one of our staff.
 - The picture check. A flagged picture is only held back. A moderator decides what happens to it.
@@ -148,16 +141,12 @@ What we never do. We don’t sell your data. We don’t use it to choose ads, fo
 
 ## 4. Who else sees it
 
-**In short** (as on the board)
+**In short**
 
 - Yoti, for the age check.
 - Arachnid Shield, which checks every picture when it’s uploaded.
-- [List of the companies that host and send things for us]
+- The companies that host ghemotoc, send our emails and check pictures, each under a contract with us. Most are in the EU.
 - We don’t use your data to choose ads.
-
-*Suggested new short line, now that the full text fills the placeholder:*
-
-- The companies that host ghemotoc, send our emails and run our help desk, each under a contract with us. Most are in the EU.
 
 **Full text**
 
@@ -170,38 +159,32 @@ Companies that work for us. These companies handle data only on our instructions
 - Yoti (age check). Yoti processes the selfie or document in its UK data centres, deletes the photo and document when the check is done, and keeps the result for up to 6 months.
 - Arachnid Shield, run by the Canadian Centre for Child Protection (picture check against known child sexual abuse images). Pictures are checked in Canada.
 - Supabase (our database, sign-in and file storage), in the EU (Ireland).
-- Cloudflare (hosting for the website, through Cloudflare Pages).
+- Cloudflare (hosting for the website, through Cloudflare Pages), a US company covered by the EU–US Data Privacy Framework.
 - Brevo (sending our emails), in the EU.
-- [Help desk provider, hosting data in the EU]
-- [Error tracking provider, in the EU, with personal data removed]
-- [Cookieless analytics provider, in the EU, once added]
-- [Ad network, only if one is added: non-personalised ads only]
 
-Services you choose to use. When you sign in with Google, Apple or Microsoft, or press play on music or a video from Spotify, Apple Music, YouTube, Vimeo or Loom, that company gets data under its own privacy rules. Nothing loads from these services until you choose to use them. [After launch: Canva, if you connect it to design a cover]
+Services you choose to use. When you sign in with Google, Apple or Microsoft, or press play on music or a video from Spotify, Apple Music, YouTube, Vimeo or Loom, that company gets data under its own privacy rules. Nothing loads from these services until you choose to use them.
 
 Schools. If you’re in a class space, the school receives the information the teacher handles for the class, such as grades and feedback.
 
 Your parent or guardian. If you’re under 16, they receive the consent request and can ask for your data on your behalf.
 
-Authorities. We share data with the police, prosecutors, courts, ANCOM or other authorities only when the law requires it, or when someone’s life or safety is at risk.
+Authorities. We share data with the police, prosecutors, courts, Post- och telestyrelsen (PTS), IMY or other authorities only when the law requires it, or when someone’s life or safety is at risk.
 
 Advisers. Our lawyers and accountants, when they need it to advise us, under a duty of confidentiality.
 
-Data outside the EU. Most of your data stays in the EU. Yoti processes age checks in the United Kingdom, and some of Yoti’s own suppliers are in India, the United States and Brazil. Arachnid Shield checks pictures in Canada. We only send data outside the EU where the European Commission has decided the country protects data properly, or under the Commission’s standard contract clauses. You can ask us for a copy of these safeguards at [privacy email]. [Lawyer to confirm the safeguard for each transfer]
+Data outside the EU. Most of your data stays in the EU. Arachnid Shield checks pictures in Canada, which the European Commission has decided protects data properly. Cloudflare is covered by the EU–US Data Privacy Framework. We only send data outside the EU where the European Commission has decided the country protects data properly, or under the Commission’s standard contract clauses. You can ask us for a copy of these safeguards at [privacy email].
+
+Age checks outside the EU. Yoti processes age checks in the United Kingdom, and some of Yoti’s own suppliers are in India, the United States and Brazil.
 
 Ads. We don’t use your data to choose ads, for anyone.
 
 ## 5. How long we keep it
 
-**In short** (as on the board)
-
-- [How long we keep each kind of data: to be set]
-- When you delete your account, we delete your data and your stories, apart from what the law says we must keep. Your forum posts stay, shown as “Deleted user”.
-- If nobody uses an account for 5 years, we email you, close it 30 days later and delete it the same way 14 days after that. Its stories stay in a private archive for 5 more years.
-
-*Suggested new short line, now that the full text fills the placeholder:*
+**In short**
 
 - Each kind of data has its own time limit, listed below. Reports are kept for 3 years after they close.
+- When you delete your account, we delete your data and your stories, apart from what the law says we must keep. Your forum posts stay, shown as “Deleted user”.
+- If nobody uses an account for 5 years, we email you, close it 30 days later and delete it the same way 14 days after that. Its stories stay in a private archive for 5 more years.
 
 **Full text**
 
@@ -211,7 +194,8 @@ Your account
 
 - Account and profile data: for as long as you have an account. When you delete your account, we switch it off straight away and delete it for good after 14 days, unless you change your mind.
 - Your user ID is never given to anyone else, even after your account is deleted.
-- Sign-ups that never finish: if you don’t confirm your email within 7 days, or no age check passes within 14 days, or a parent or guardian doesn’t agree within 14 days, we delete the account and everything in it. If a parent or guardian says no, we delete it straight away.
+- Sign-ups that never finish: if you don’t confirm your email, we remind you after 7 days and delete the account and everything in it after 30 days.
+- If no age check passes within 14 days, or a parent or guardian doesn’t agree within 14 days, we delete the account and everything in it. If a parent or guardian says no, we delete it straight away.
 - If you’re under 13, we don’t keep anything you typed.
 
 Age check
@@ -222,63 +206,59 @@ Age check
 
 Parent or guardian consent
 
-- The consent record (who agreed, when, which email it went to and which version of this notice): for as long as the account exists. [OPEN: how long after the account is deleted we keep it as proof of consent]
+- The consent record (who agreed, when, which email it went to and which version of this notice): for as long as the account exists.
 
 What you make
 
 - Stories, chapters, comments and pictures: until you delete them, or until your account is deleted. Deleted items are removed from our systems within 30 days.
 - Forum posts: they stay after your account is deleted, shown under “Deleted user”, until a moderator or the space removes them.
 - Private messages: deleted once both people have deleted the conversation.
-- Copies in backups: overwritten within [number] days.
+- Copies in backups: overwritten within 30 days.
 
 Safety
 
 - Reports, including the name and email of the person who reported: 3 years after the report is closed, then deleted.
-- Moderation decisions, statements of reasons and appeals: [OPEN: proposal, 3 years after the case closes, the same as reports]
-- Reported private messages: [OPEN: proposal, 3 years after the case closes, the same as reports]
+- Moderation decisions, statements of reasons and appeals: 3 years after the case closes, then deleted.
+- Reported private messages: 3 years after the case closes, then deleted.
 - Content removed after an order to remove terrorist content: kept for 6 months, as the law requires, unless an authority asks for longer.
 - Content under an open legal case: kept until the case ends.
-- Evidence kept for the police in a child safety case: [OPEN: to be set with the lawyer]
+- Evidence kept for the police in a child safety case: as long as the police or a court need it for the case, then deleted.
 - Notes our staff leave on your account: 3 years from when each note was written, the same as the record of what our staff did.
-- A suspected sexual image of a child: the image itself is deleted at once and never kept. We keep the evidence for 5 years: the case, the account, when it was uploaded and found, the file’s fingerprint (a SHA-256 hash), the scrambled IP address it was uploaded from and a moderator’s short description for the police. We keep it longer only if the police ask for it within that time. [lawyer to check]
+- A suspected sexual image of a child: the image itself is deleted at once and never kept. We keep the evidence for 5 years: the case, the account, when it was uploaded and found, the file’s fingerprint (a SHA-256 hash), the scrambled IP address it was uploaded from and a moderator’s short description for the police. We keep it longer only if the police ask for it within that time.
 
 Security
 
 - The record of the app’s requests: 30 days.
-- IP addresses: scrambled, then deleted after 30 days, except the scrambled address a suspected sexual image of a child was uploaded from, which is kept with its evidence (above). [lawyer to check]
-- The list of devices you’re signed in on: [OPEN: to be set]
+- IP addresses: scrambled, then deleted after 30 days, except the scrambled address a suspected sexual image of a child was uploaded from, which is kept with its evidence (above).
+- The list of devices you’re signed in on: each device stays on it until you sign out there, sign out everywhere or delete your account.
 
 Requests and support
 
 - Your data download files: deleted 7 days after they’re ready.
-- Records of data requests (what was asked, when, the identity check and what we sent, but not the files): [OPEN: to be set]
-- Support requests: [OPEN: proposal, 2 years after the request is closed]
+- Records of data requests (what was asked, when, the identity check and what we sent, but not the files): 3 years after the request closes.
+- Support requests: 2 years after the request closes.
 
 Before you join
 
-- “Tell me when you open here”: if you don’t confirm your address, we delete it after 7 days. Once confirmed, we keep it until we email you that we’re open, then delete it 7 days later. You can take it off the list at any time with the link in the email. [lawyer to check]
-- Signing up from a country we haven’t opened yet: your account waits on the list with your country and email until that country opens and we let you in. If you don’t confirm your email, we delete the account after 7 days. You can delete it at any time in Settings. [lawyer to check]
+- “Tell me when you open here”: if you don’t confirm your address, we delete it after 7 days. Once confirmed, we keep it until we email you that we’re open, then delete it 7 days later. You can take it off the list at any time with the link in the email.
+- Signing up from a country we haven’t opened yet: your account waits on the list with your country and email until that country opens and we let you in. If you don’t confirm your email, we delete the account after 7 days. You can delete it at any time in Settings.
 
 Optional extras
 
-- Teacher badge proof: deleted as soon as we’ve checked it. We keep only how you asked, our decision, the date and who decided. [OPEN: whether we keep your school email address or only its domain]
+- Teacher badge proof: deleted as soon as we’ve checked it. We keep only how you asked, our decision, the date and who decided.
 - Certificates: deleted when your account is deleted. The certificate’s code then shows “no longer available”.
 
 Records the law makes us keep
 
-- Invoices and accounting records for sponsors and schools that pay us: [5 years from 1 July of the year after the financial year ends, under Romanian accounting law, if the company is a Romanian SRL; lawyer to confirm]
+- Invoices and accounting records for sponsors and schools that pay us: 7 years after the end of the year they belong to, as Swedish bookkeeping law requires.
 
 ## 6. Your rights
 
-**In short** (as on the board)
-
-- See your data and download it as a Word file from Settings.
-- Correct it, delete it or object to how we use it.
-- Complain to ANSPDCP, the Romanian data protection authority.
-
-*Suggested new short line, now that the full text fills the placeholder:*
+**In short**
 
 - See your data and download it from Settings: a full copy you can open in other apps, plus your stories as Word files.
+- Correct it, delete it or object to how we use it.
+- Complain to IMY, the Swedish data protection authority, or the one where you live.
 
 **Full text**
 
@@ -291,17 +271,17 @@ You have these rights over your data. Using them is free.
 - Limit how we use it, for example while we check a complaint you’ve made.
 - Object to how we use it, where we rely on our legitimate interest. We’ll stop, unless we have strong reasons the law accepts.
 - Withdraw your consent at any time. See “Why we use it”.
-- Ask for a person to look again at a decision made with an automatic tool, such as the age check.
+- Ask for a person to look again at a decision made with an automatic tool, such as the picture check.
 
 How to ask. Use Settings, Contact us or [privacy email]. We answer within one month. If a request is complicated, we may need up to two more months, and we’ll tell you within the first month. If you don’t ask from inside your signed-in account, we first check that you are who you say you are, by a link to your account’s email address or by asking you to sign in. We never send your data to any other address.
 
 If you’re 13 to 15. You can download your own data from your own account. A parent or guardian can also ask on your behalf; we check them against the consent record first.
 
-Complaints. If you think we’ve got something wrong, please tell us first. You can always complain to ANSPDCP, the Romanian data protection authority (www.dataprotection.ro), or to the data protection authority where you live or work. [If the company is a Swedish AB: add IMY, the Swedish data protection authority, and confirm the lead authority]
+Complaints. If you think we’ve got something wrong, please tell us first. You can always complain to Integritetsskyddsmyndigheten (IMY), the Swedish data protection authority (imy.se), or to the authority where you live or work, for example ANSPDCP in Romania (dataprotection.ro).
 
 ## 7. Cookies and storage
 
-**In short** (as on the board)
+**In short**
 
 - No tracking cookies.
 - We store only what the app needs to work on your device, such as keeping you logged in. That’s why there’s no cookie banner.
@@ -310,13 +290,24 @@ Complaints. If you think we’ve got something wrong, please tell us first. You 
 
 We don’t use tracking cookies, and we don’t let anyone else track you through ghemotoc.
 
-What we store on your device. Only what ghemotoc needs to work, because you asked to use it:
+What we store on your device. Only what ghemotoc needs to work, because you asked to use it. None of it is a cookie, and none of it leaves your device unless you send it to us:
 
-- your sign-in, so you stay logged in;
-- your language choice;
-- that you closed a notice at the top of the page (for that visit only).
-
-[Exact list of cookies and stored items, with names and how long each lasts: to be added from the technical check before launch]
+- auth-session: keeps you signed in. Until you sign out.
+- interface-language: the language you chose. Until you change it.
+- theme-preference, theme-look-choice and theme-shown-look: light or night mode and the look you picked, so the page opens in it. Until you change them.
+- high-contrast and less-motion: your display choices. Until you change them.
+- tmc-reading-settings: your reading settings, such as text size and font. Until you change them.
+- story-reading-language: the language edition you chose for a story. Until you clear your browser’s storage.
+- remembered-… (one item for each kind of place): where you were in a story or its Story Atlas, so it opens there again; at most 200 places of each kind. Until you clear your browser’s storage.
+- recent-searches: your last searches, shown only to you. Until you clear them.
+- story-list-sort: how you sorted a list of stories. Until you change it.
+- path-after-sign-up: the page to bring you back to after you sign up. Deleted once you’re back.
+- visitor-said-adult: that you said you’re 18 or over before opening an 18+ story while signed out. Until you clear your browser’s storage.
+- forum-thread-draft:… and writing-drafts: a forum thread or chapter you haven’t finished sending, so nothing is lost if the connection drops. Deleted once it reaches us.
+- tmc-atlas-visits, atlas-storyline-view and atlas-tree-swipe-seen: which Story Atlas hints you’ve seen and the view you chose. Until you clear your browser’s storage.
+- website-content:…: the last copy of a website page you opened, shown if the page can’t load. Until a newer copy replaces it.
+- reader-counted-chapters, forum-counted-threads and tmc-atlas-visit-counted: that this visit already counted a chapter, a thread or a Story Atlas visit, so nothing is counted twice. Deleted when you close the tab.
+- closed-notices: the notices you closed at the top of the page. Deleted when you close the tab.
 
 What we don’t store. No advertising cookies, no analytics cookies and nothing that follows you across other websites. Our visitor counts are made without cookies.
 

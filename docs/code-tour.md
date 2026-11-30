@@ -364,8 +364,9 @@ How a legal text gets from a file to the screen:
 
 ```
 content/legal/01-terms-of-use.md (English) and content/legal/ro/01-terms-of-use.md (Romanian draft)
-  │  scripts/build-legal-migration.ts: leaves out the lawyer's notes, marks the lines in
-  │  content/legal/after-the-invited-test.json, swaps brand values for {{tokens}}
+  │  scripts/build-legal-migration.ts: leaves out the lawyer's notes and the "hidden" lines about
+  │  switched-off features, marks the lines in content/legal/after-the-invited-test.json, swaps
+  │  brand values (product, operator, address, site, emails) for {{tokens}}
   ▼
 supabase/migrations/…_s1_e14_01_legal_versions_v0_1.sql   one row per document and language
   ▼
@@ -377,7 +378,9 @@ LegalCentrePage → chooseLegalVersion (reader's language, else English) → Leg
   → fillBrandTokens (src/config/brand.ts) → parseLegalDocument → LegalSectionCard → LegalMarkdown
 ```
 
-When an important (material) version goes live, `account_state()` answers `legal_acceptance_required` for everyone who hasn't accepted it, so `is_active_member()` is false and every write policy refuses. `LegalUpdateNotice` (at the top of every page, from AppLayout) asks `my_legal_documents_to_accept()`, links to the new text and calls `accept_current_legal_versions()`. Tests: `supabase/tests/database/015` to `017`, `e2e/legal.spec.ts`.
+When an important (material) version goes live, `account_state()` answers `legal_acceptance_required` for everyone who hasn't accepted it, so `is_active_member()` is false and every write policy refuses. `LegalUpdateNotice` (at the top of every page, from AppLayout) asks `my_legal_documents_to_accept()`, links to the new text and calls `accept_current_legal_versions()`. Tests: `supabase/tests/database/015` to `017` and `448`, `e2e/legal.spec.ts`. The seed personas accept the newest live version of each document, so a new important version doesn't sign them out of writing (LEGAL-1).
+
+Text and data mining (LEGAL-1, Terms section on AI training): every answer carries `tdm-reservation: 1` (`server/security-headers.ts`), `robots.txt` opens with the same reservation in words (`server/sitemap.ts`), and `public/.well-known/tdmrep.json` says it in the TDMRep format (EU directive 2019/790, art. 4(3)).
 
 Since user stories bundle 10 (board J08) the Legal centre reads as two columns: `LegalDocumentView` puts the document (its header, the summary in a tinted box and the numbered sections) on the left and an aside on the right with `LegalVersionHistory` and `LegalQuestions` ("Questions or a report?": Contact us, the report form and the removal-order route). Each `LegalSectionCard` shows "N. Title", the short version in a tinted box and the full text folded in a `<details>` that opens on its own when the address names the section (`#section-N`). The row of documents (`LegalDocumentNav`) is one segmented control.
 

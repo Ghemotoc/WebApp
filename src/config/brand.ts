@@ -45,6 +45,14 @@ export interface Brand {
   companyName: string;
   /** The company's own website; nothing links to it since 27 Nov 2026 (no company line). */
   companySiteUrl: string;
+  /**
+   * Who runs the product, for the legal texts' {{operatorName}} placeholder: the founder as a
+   * private person until the company being set up takes over (Robert, 30 Nov 2026, LEGAL thread;
+   * GDPR art. 13(1)(a), E-Commerce Directive art. 5). Changing it is a one-line change here.
+   */
+  operatorName: string;
+  /** The operator's postal address, for the legal texts' {{operatorAddress}} placeholder. */
+  operatorAddress: string;
 }
 
 /**
@@ -63,6 +71,8 @@ export interface BrandEnvironment {
   VITE_BRAND_SOCIAL_HANDLE?: string;
   VITE_BRAND_COMPANY_NAME?: string;
   VITE_BRAND_COMPANY_SITE_URL?: string;
+  VITE_BRAND_OPERATOR_NAME?: string;
+  VITE_BRAND_OPERATOR_ADDRESS?: string;
 }
 
 /**
@@ -75,7 +85,9 @@ export interface BrandEnvironment {
  * (decided 17 Oct 2026, 19:43, Q16), and so is the authorities' address; handle @ghemotoc everywhere (architecture.md, section 1.2);
  * the company name fills the legal texts' {{companyName}} placeholder only: the "An app by …" line
  * was taken out of the site, the emails, the staff pages and the certificates (Robert, 27 Nov 2026;
- * the company will probably be renamed, so its name here changes with it).
+ * the company will probably be renamed, so its name here changes with it); the operator is the
+ * founder by name, with the founder's postal address, until the company takes over (Robert, 30 Nov 2026;
+ * TODO: the street or box line is still to come from Robert, LEGAL thread).
  */
 export const brandDefaults: Readonly<Omit<Brand, 'siteUrl'>> = {
   productName: 'ghemotoc',
@@ -87,6 +99,8 @@ export const brandDefaults: Readonly<Omit<Brand, 'siteUrl'>> = {
   socialHandle: '@ghemotoc',
   companyName: 'The Magic Coffin',
   companySiteUrl: 'https://themagiccoffin.com',
+  operatorName: 'Robert Marian Stănescu',
+  operatorAddress: '16349 Spånga, Stockholm, Sweden',
 };
 
 /**
@@ -109,26 +123,33 @@ function valueOrDefault(value: string | undefined, fallback: string): string {
  * @returns the complete brand; it never throws, because every value has a default
  */
 export function readBrand(environment: BrandEnvironment | undefined): Brand {
+  // Outside Vite there are no variables at all; an empty set means every value takes its default.
+  const variables: BrandEnvironment = environment ?? {};
   // Each value: the variable if it is set, otherwise today's value.
-  const siteDomain = valueOrDefault(environment?.VITE_BRAND_SITE_DOMAIN, brandDefaults.siteDomain);
+  const siteDomain = valueOrDefault(variables.VITE_BRAND_SITE_DOMAIN, brandDefaults.siteDomain);
 
   return {
-    productName: valueOrDefault(environment?.VITE_BRAND_NAME, brandDefaults.productName),
+    productName: valueOrDefault(variables.VITE_BRAND_NAME, brandDefaults.productName),
     siteDomain,
     // The site is always served over HTTPS (Cloudflare Pages), so the address is built, not configured.
     siteUrl: `https://${siteDomain}`,
-    contactEmail: valueOrDefault(environment?.VITE_BRAND_CONTACT_EMAIL, brandDefaults.contactEmail),
-    supportEmail: valueOrDefault(environment?.VITE_BRAND_SUPPORT_EMAIL, brandDefaults.supportEmail),
-    privacyEmail: valueOrDefault(environment?.VITE_BRAND_PRIVACY_EMAIL, brandDefaults.privacyEmail),
+    contactEmail: valueOrDefault(variables.VITE_BRAND_CONTACT_EMAIL, brandDefaults.contactEmail),
+    supportEmail: valueOrDefault(variables.VITE_BRAND_SUPPORT_EMAIL, brandDefaults.supportEmail),
+    privacyEmail: valueOrDefault(variables.VITE_BRAND_PRIVACY_EMAIL, brandDefaults.privacyEmail),
     authoritiesEmail: valueOrDefault(
-      environment?.VITE_BRAND_AUTHORITIES_EMAIL,
+      variables.VITE_BRAND_AUTHORITIES_EMAIL,
       brandDefaults.authoritiesEmail,
     ),
-    socialHandle: valueOrDefault(environment?.VITE_BRAND_SOCIAL_HANDLE, brandDefaults.socialHandle),
-    companyName: valueOrDefault(environment?.VITE_BRAND_COMPANY_NAME, brandDefaults.companyName),
+    socialHandle: valueOrDefault(variables.VITE_BRAND_SOCIAL_HANDLE, brandDefaults.socialHandle),
+    companyName: valueOrDefault(variables.VITE_BRAND_COMPANY_NAME, brandDefaults.companyName),
     companySiteUrl: valueOrDefault(
-      environment?.VITE_BRAND_COMPANY_SITE_URL,
+      variables.VITE_BRAND_COMPANY_SITE_URL,
       brandDefaults.companySiteUrl,
+    ),
+    operatorName: valueOrDefault(variables.VITE_BRAND_OPERATOR_NAME, brandDefaults.operatorName),
+    operatorAddress: valueOrDefault(
+      variables.VITE_BRAND_OPERATOR_ADDRESS,
+      brandDefaults.operatorAddress,
     ),
   };
 }

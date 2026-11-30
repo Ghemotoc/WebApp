@@ -14,7 +14,7 @@
 
 ## 1. Pentru utilizatori
 
-**Pe scurt** (ca pe planșă)
+**Pe scurt**
 
 - Întrebări, probleme sau reclamații: hello@ghemotoc.tech.
 - Ești conectat? Folosește Scrie-ne din Setări, din Ajutor sau din subsolul paginii. Fiecare mesaj primește un număr de referință și un email care confirmă că l-am primit.
@@ -36,7 +36,7 @@ Limbi: română și engleză.
 
 ## 2. Pentru autorități
 
-**Pe scurt** (ca pe planșă)
+**Pe scurt**
 
 - Punct de contact pentru autoritățile naționale, Comisia Europeană și Comitetul european pentru servicii digitale: [emailul pentru autorități].
 - Limbi: română și engleză.
@@ -51,11 +51,11 @@ Ordinele de a acționa împotriva conținutului ilegal și ordinele de a furniza
 
 Limbi: română și engleză.
 
-Datele companiei noastre sunt la „Datele companiei”, pe această pagină.
+Cine administrează ghemotoc și adresa noastră poștală sunt la „Cine administrează ghemotoc”, pe această pagină.
 
 ## 3. Ordine de eliminare a conținutului terorist
 
-**Pe scurt** (ca pe planșă)
+**Pe scurt**
 
 - Trimiteți ordinele de eliminare prin formularul nostru de raportare: alegeți „Ordin de eliminare de la o autoritate”.
 - Acționăm în cel mult o oră de la primirea unui ordin de eliminare.
@@ -75,7 +75,7 @@ Limbi: română și engleză.
 
 ## 4. Datele tale personale
 
-**Pe scurt** (ca pe planșă)
+**Pe scurt**
 
 - Orice ține de datele tale: [emailul pentru confidențialitate].
 
@@ -85,13 +85,13 @@ Orice ține de datele tale personale, inclusiv o cerere de a le vedea, descărca
 
 Poți face și singur cele mai multe dintre acestea în Setări sau poți folosi Scrie-ne. Răspundem în cel mult o lună.
 
-Responsabil cu protecția datelor: [DESCHIS: dacă avem nevoie de unul; dacă da, datele lui de contact].
+La mărimea noastră nu suntem obligați să numim un responsabil cu protecția datelor. Întrebările despre datele tale merg la [emailul pentru confidențialitate].
 
 Mai multe în Nota noastră de confidențialitate.
 
 ## 5. Raportează conținut ilegal
 
-**Pe scurt** (ca pe planșă)
+**Pe scurt**
 
 - Oricine poate raporta, cu sau fără cont, folosind formularul public de raportare.
 
@@ -107,28 +107,16 @@ Dacă cineva este în pericol chiar acum, sună mai întâi la numărul local de
 
 Cum tratăm rapoartele: vezi Politica noastră de notificare și acțiune.
 
-## Secțiuni suplimentare propuse (încă nu sunt pe planșă)
+## 6. Cine administrează ghemotoc
 
-Aceste secțiuni acoperă puncte pentru care planșa nu are loc. Adăugați-le pe planșă sau integrați-le în secțiunile de mai sus.
+**Pe scurt**
 
-## 6. Datele companiei
-
-**Pe scurt** (propus)
-
-- Acestea apar după ce compania este înregistrată.
+- Robert Marian Stănescu, fondator, ca persoană fizică, până când preia compania care se înființează pentru ghemotoc.
 
 **Text complet**
 
-ghemotoc este administrat de:
+- Administrat de: Robert Marian Stănescu, fondator, ca persoană fizică.
+- Adresa: 16349 Spånga, Stockholm, Sweden.
+- Email: hello@ghemotoc.tech sau Contactează-ne.
 
-- Numele companiei: [Numele companiei] [SRL sau AB]
-- Sediul social: [sediul social]
-- Număr de înregistrare: [numărul ONRC, de exemplu J[județ]/[număr]/[an], pentru un SRL românesc; numărul de organizație Bolagsverket, pentru un AB suedez]
-- Cod de identificare fiscală: [CUI, pentru un SRL românesc; codul de TVA, dacă este înregistrată în scopuri de TVA]
-- EUID: [EUID]
-- Capital social: [capitalul social, subscris și vărsat]
-- Email: [emailul companiei]
-- Telefon: [telefonul companiei]
-- Autoritatea de supraveghere pentru serviciile noastre online în România: [Autoritatea pentru Digitalizarea României, conform Legii 365/2002; de confirmat de avocat]
-
-ghemotoc este „O aplicație de la The Magic Coffin”.
+Compania care se înființează pentru ghemotoc nu este încă înregistrată. Când va fi, numele, numărul de înregistrare, adresa și codul ei de TVA apar aici, iar noi îți spunem înainte să preia.

@@ -256,6 +256,19 @@ export function isPreviewHost(hostname: string): boolean {
 }
 
 /**
+ * The text and data mining reservation, as comment lines at the top of robots.txt: rights are
+ * reserved under the EU copyright directive (Directive (EU) 2019/790, art. 4(3)), and the Terms
+ * promise that writers' work is never used to train AI (Robert, 30 Nov 2026, LEGAL thread). The
+ * machine-readable forms are the tdm-reservation header (server/security-headers.ts) and
+ * /.well-known/tdmrep.json; these lines say the same to whoever reads the file.
+ */
+export const tdmReservationLines = [
+  '# Text and data mining: all rights reserved under Article 4(3) of Directive (EU) 2019/790.',
+  '# The writing on this site may not be mined or used to train AI. See /.well-known/tdmrep.json.',
+  '',
+];
+
+/**
  * Writes the robots file.
  *
  * @param origin - the site's origin
@@ -286,6 +299,7 @@ export function robotsTxt(origin: string, hostname: string, classicSlugs: string
   // Step 4: every other crawler (Google, Bing and the rest): everything but the private screens,
   // and where the sitemap is.
   return [
+    ...tdmReservationLines,
     ...aiGroup,
     '',
     'User-agent: *',

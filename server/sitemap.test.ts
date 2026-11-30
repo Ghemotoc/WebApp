@@ -81,6 +81,12 @@ describe('robotsTxt', () => {
     }
   });
 
+  it('says at the top that text and data mining rights are reserved (EU directive 2019/790, art. 4(3))', () => {
+    const text = robotsTxt('https://example.test', 'example.test');
+    expect(text.startsWith('# Text and data mining: all rights reserved')).toBe(true);
+    expect(text).toContain('/.well-known/tdmrep.json');
+  });
+
   it('keeps every crawler out of a pull request’s preview copy', () => {
     expect(isPreviewHost('abc123.project.pages.dev')).toBe(true);
     expect(isPreviewHost('project.pages.dev')).toBe(false);
