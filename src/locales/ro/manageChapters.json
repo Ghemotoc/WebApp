@@ -73,6 +73,7 @@
     "cancelled": "Mutare anulată. {{title}} rămâne unde era."
   },
   "rowTitle": "Capitolul {{number}}: {{title}}",
+  "namedRowTitle": "{{kind}}: {{title}}",
   "chapterBoard": "Deschide tabla capitolelor",
   "stats": {
     "label": "Povestea în cifre",

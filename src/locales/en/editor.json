@@ -457,5 +457,9 @@
       "shiftEnter": "Shift+Enter",
       "escape": "Esc"
     }
+  },
+  "kind": {
+    "label": "Kind",
+    "failed": "We couldn’t change the kind of chapter. Try again."
   }
 }

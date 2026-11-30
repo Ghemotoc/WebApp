@@ -89,6 +89,7 @@
     "showAllChapters_other": "Show all {{count}} chapters",
     "showFewerChapters": "Show fewer chapters",
     "numberedChapter": "{{number}}. {{title}}",
+    "namedChapter": "{{kind}}: {{title}}",
     "showChapterRange": "Show chapters {{from}} to {{to}}",
     "lastChapterOut": "last chapter out {{date}}",
     "tagLink": "#{{tag}}",
@@ -122,6 +123,7 @@
     "edited": "edited {{date}}",
     "untitled": "Untitled chapter",
     "readNext": "Next: chapter {{number}}",
+    "readNextNamed": "Next: {{kind}}",
     "latestChapter": "That’s the latest chapter so far.",
     "endOfStory": "That’s the end of the story.",
     "completedChapters_one": "Completed · {{count}} chapter",
@@ -145,6 +147,7 @@
     "loadFailed": "We couldn’t load this chapter. Check your connection and try again.",
     "copyNotice": "On the web, right-click and copying are turned off for chapters. That makes copying harder, but it can’t stop screenshots. {{penName}} keeps all the rights to this story.",
     "reportLabel": "chapter {{number}} of {{story}}",
+    "reportLabelNamed": "{{kind}} of {{story}}",
     "savedPlace": "You stopped {{percent}}% of the way through this chapter.",
     "goToSavedPlace": "Go back there",
     "sharedPassage": {
@@ -194,7 +197,6 @@
   "teaser": {
     "shared": "Shared with you · chapter {{number}} of {{total}}",
     "sharedNumberOnly": "Shared with you · chapter {{number}}",
-    "chapterEyebrow": "Chapter {{number}}",
     "firstPart": "You’re reading the first part",
     "moreChapters_one": "{{count}} more chapter",
     "moreChapters_few": "{{count}} more chapters",

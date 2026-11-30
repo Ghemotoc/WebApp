@@ -89,6 +89,7 @@
     "showAllChapters_other": "Arată toate cele {{count}} de capitole",
     "showFewerChapters": "Arată mai puține capitole",
     "numberedChapter": "{{number}}. {{title}}",
+    "namedChapter": "{{kind}}: {{title}}",
     "showChapterRange": "Arată capitolele {{from}}–{{to}}",
     "lastChapterOut": "ultimul capitol a apărut pe {{date}}",
     "tagLink": "#{{tag}}",
@@ -122,6 +123,7 @@
     "edited": "modificat {{date}}",
     "untitled": "Capitol fără titlu",
     "readNext": "Următorul: capitolul {{number}}",
+    "readNextNamed": "Următorul: {{kind}}",
     "latestChapter": "Acesta e cel mai nou capitol de până acum.",
     "endOfStory": "Acesta e sfârșitul poveștii.",
     "completedChapters_one": "Încheiată · {{count}} capitol",
@@ -145,6 +147,7 @@
     "loadFailed": "Nu am putut încărca capitolul. Verifică-ți conexiunea și încearcă din nou.",
     "copyNotice": "Pe web, clicul dreapta și copierea sunt oprite pentru capitole. Asta face copierea mai grea, dar nu poate opri capturile de ecran. {{penName}} păstrează toate drepturile asupra acestei povești.",
     "reportLabel": "capitolul {{number}} din {{story}}",
+    "reportLabelNamed": "{{kind}} din {{story}}",
     "savedPlace": "Te-ai oprit la {{percent}}% din acest capitol.",
     "goToSavedPlace": "Mergi acolo",
     "sharedPassage": {
@@ -194,7 +197,6 @@
   "teaser": {
     "shared": "Trimis ție · capitolul {{number}} din {{total}}",
     "sharedNumberOnly": "Trimis ție · capitolul {{number}}",
-    "chapterEyebrow": "Capitolul {{number}}",
     "firstPart": "Citești prima parte",
     "moreChapters_one": "Încă un capitol",
     "moreChapters_few": "Încă {{count}} capitole",

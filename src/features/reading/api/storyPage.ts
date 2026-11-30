@@ -21,13 +21,18 @@ import {
   type EditionFacts,
   type StoryEdition,
 } from './editions';
+import { chapterKindOf, type ChapterKind } from '@/lib/chapter-kinds';
+
 import { nextChapterFrom, type NextChapter, type NextChapterRow } from './chapter';
 
 /** One chapter in the story page's list (S1-E3-03). */
 export interface StoryPageChapter {
   code: string;
-  /** Its number among the chapters shown (1, 2, 3…). */
+  /** Its number among the chapters shown (1, 2, 3…), every kind counted. */
   number: number;
+  /** CHAPTER-KINDS: its kind, and its number among chapters only (null for a prologue). */
+  kind: ChapterKind;
+  kindNumber: number | null;
   title: string;
   status: 'draft' | 'scheduled' | 'published';
   publishedAt: string | null;
@@ -160,6 +165,9 @@ interface StoryPageRow {
   chapters: {
     code: string;
     number: number;
+    /** CHAPTER-KINDS: missing from answers saved before it. */
+    kind?: string;
+    kind_number?: number | null;
     title: string;
     status: 'draft' | 'scheduled' | 'published';
     published_at: string | null;
@@ -277,6 +285,9 @@ function chapterFrom(chapter: StoryPageRow['chapters'][number]): StoryPageChapte
   return {
     code: chapter.code,
     number: chapter.number,
+    kind: chapterKindOf(chapter.kind),
+    // An answer saved before CHAPTER-KINDS numbered every chapter, so its number still holds.
+    kindNumber: chapter.kind === undefined ? chapter.number : (chapter.kind_number ?? null),
     title: chapter.title,
     status: chapter.status,
     publishedAt: chapter.published_at,

@@ -1909,6 +1909,7 @@ export type Database = {
           id: string;
           is_last: boolean;
           is_poem: boolean;
+          kind: string;
           last_published_at: string | null;
           layout: string;
           poem_alignment: string;
@@ -1943,6 +1944,7 @@ export type Database = {
           id?: string;
           is_last?: boolean;
           is_poem?: boolean;
+          kind?: string;
           last_published_at?: string | null;
           layout?: string;
           poem_alignment?: string;
@@ -1973,6 +1975,7 @@ export type Database = {
           id?: string;
           is_last?: boolean;
           is_poem?: boolean;
+          kind?: string;
           last_published_at?: string | null;
           layout?: string;
           poem_alignment?: string;
@@ -14377,6 +14380,11 @@ export type Database = {
         Returns: string;
       };
       chapter_is_readable: { Args: { chapter_id: string }; Returns: boolean };
+      chapter_kind_number_through: {
+        Args: { target_story_id: string; through_position: number };
+        Returns: number;
+      };
+      chapter_kinds: { Args: Record<PropertyKey, never>; Returns: string[] };
       chapter_like_count_of: { Args: { target_chapter_id: string }; Returns: number };
       chapter_like_state: { Args: { chapter_code: string; story_slug: string }; Returns: Json };
       chapter_like_totals: {
@@ -16952,6 +16960,7 @@ export type Database = {
           id: string;
           is_last: boolean;
           is_poem: boolean;
+          kind: string;
           last_published_at: string | null;
           layout: string;
           poem_alignment: string;
@@ -17807,6 +17816,7 @@ export type Database = {
           id: string;
           is_last: boolean;
           is_poem: boolean;
+          kind: string;
           last_published_at: string | null;
           layout: string;
           poem_alignment: string;
@@ -17846,6 +17856,7 @@ export type Database = {
           id: string;
           is_last: boolean;
           is_poem: boolean;
+          kind: string;
           last_published_at: string | null;
           layout: string;
           poem_alignment: string;
@@ -18720,6 +18731,7 @@ export type Database = {
         Args: { chapter_code: string; character_id: string; is_present: boolean };
         Returns: Json;
       };
+      set_chapter_kind: { Args: { chapter_code: string; chapter_kind: string }; Returns: string };
       set_chapter_last: { Args: { chapter_code: string; is_last: boolean }; Returns: Json };
       set_chapter_layout: {
         Args: { chapter_code: string; chapter_layout: string };
@@ -19783,6 +19795,7 @@ export type Database = {
       story_languages: { Args: { story_slug: string }; Returns: Json };
       story_languages_written_in: { Args: Record<PropertyKey, never>; Returns: string[] };
       story_last_chapter_number: { Args: { target_story_id: string }; Returns: number };
+      story_last_kind_number: { Args: { target_story_id: string }; Returns: number };
       story_library_state: { Args: { story_slug: string }; Returns: Json };
       story_like_state: { Args: { story_slug: string }; Returns: Json };
       story_like_state_of: { Args: { target_story_id: string }; Returns: Json };

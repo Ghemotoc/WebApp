@@ -104,7 +104,7 @@ export function ChapterReaderHeader({ chapter }: { chapter: ReaderChapter }) {
   const parts = metaParts(chapter, i18n.language, t);
   const isPlay = chapter.layout === 'play';
   // "Chapter 16 of 16", and for a play " · Play" (board B16), for a poem " · Poem" (board B17).
-  const place = chapterPlaceText(t, chapter.number, chapter.lastChapterNumber);
+  const place = chapterPlaceText(t, chapter);
   const eyebrow = eyebrowText(place, chapter.layout, t);
   return (
     <header className="flex flex-col gap-2 pb-8">

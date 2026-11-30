@@ -52,6 +52,8 @@ function chapter(changes: Partial<ManagedChapter>): ManagedChapter {
     wasPosition: null,
     wasPicked: false,
     isMarkedLast: false,
+    kind: 'chapter',
+    kindNumber: 1,
     ...changes,
   };
 }

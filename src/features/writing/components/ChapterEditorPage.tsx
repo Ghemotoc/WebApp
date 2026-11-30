@@ -38,6 +38,7 @@ import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { Sheet } from '@/components/ui/Sheet';
 import { brand } from '@/config/brand';
+import { chapterHeading } from '@/lib/chapter-kinds';
 import { ChapterPlanPanel } from '@/features/atlas/components/ChapterPlanPanel';
 import { ChapterWordsLine } from '@/features/atlas/components/ChapterWordsLine';
 import { WritingChapterList } from '@/features/atlas/components/WritingChapterList';
@@ -47,6 +48,7 @@ import type { MyChapter } from '../api/chapters';
 import type { MyStory } from '../api/stories';
 import { useAutosave } from '../hooks/useAutosave';
 import { useChapterDraft } from '../hooks/useChapterDraft';
+import { useChapterKind, type ChapterKindState } from '../hooks/useChapterKind';
 import { useChapterLayout } from '../hooks/useChapterLayout';
 import { useChapterEditor } from '../hooks/useChapterEditor';
 import { useChapterPublishing } from '../hooks/useChapterPublishing';
@@ -150,6 +152,8 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
   });
   // The Layout (LAYOUTS-1): Prose, Play or Poem; the editor and the saved Markdown follow it.
   const layout = useChapterLayout(chapter);
+  // The kind (CHAPTER-KINDS): Chapter, Prologue, Epilogue and the rest; only Chapter is numbered.
+  const kind = useChapterKind(chapter);
   const editing = useChapterEditor({
     initialBody: start.body,
     label: t('bodyLabel'),
@@ -194,6 +198,7 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
     editing,
     loadOther,
     layout,
+    kind,
     footnotes,
     playCast,
     playCaret,
@@ -385,6 +390,7 @@ function AboveThePaper(props: {
         </ButtonRow>
       )}
       {layout.hasFailed && <Notice tone="error">{t('layout.failed')}</Notice>}
+      {props.loaded.kind.hasFailed && <Notice tone="error">{t('kind.failed')}</Notice>}
       {props.loaded.poemAlignment.hasFailed && (
         <Notice tone="error">{t('poem.alignmentFailed')}</Notice>
       )}
@@ -426,12 +432,12 @@ function PaperColumn(props: {
       <AboveThePaper loaded={loaded} conflict={props.conflict} />
       <EditorPaper
         chapterId={chapter.id}
-        chapterNumber={chapter.position}
         title={loaded.title}
         onTitleChange={loaded.changeTitle}
         onTitleBlur={() => void autosave.saveNow()}
         editor={editing.editor}
         layout={loaded.layout}
+        kind={loaded.kind}
         poemAlignment={loaded.poemAlignment.alignment}
         wordCount={loaded.wordCount}
         saveState={autosave.state}
@@ -533,6 +539,18 @@ function EditorSheets(props: {
   );
 }
 
+/**
+ * The chapter's heading in the editor: "Chapter 3", or the kind's name for a prologue, an epilogue
+ * and the other unnumbered kinds (CHAPTER-KINDS).
+ *
+ * @param kind - the chapter's kind as chosen now (useChapterKind)
+ * @returns the heading
+ */
+function useKindHeading(kind: ChapterKindState): string {
+  const { t } = useEditorTranslation();
+  return chapterHeading(t, { kind: kind.kind, kindNumber: kind.numberAsChapter });
+}
+
 /** The three columns from 1024 px; focus mode keeps only the paper, in the middle. */
 const columnClasses = {
   all: 'flex flex-col gap-6 lg:grid lg:grid-cols-[220px_minmax(0,1fr)_300px] lg:items-start lg:gap-8',
@@ -540,9 +558,10 @@ const columnClasses = {
 };
 
 /** The browser tab's title ("Chapter title · Story · product") and the page's hidden h1. */
-function EditorDocumentTitle({ chapter, title }: { chapter: MyChapter; title: string }) {
+function EditorDocumentTitle(props: { chapter: MyChapter; title: string; heading: string }) {
+  const { chapter, title, heading } = props;
   const { t } = useEditorTranslation();
-  const chapterName = title === '' ? t('chapterNumber', { number: chapter.position }) : title;
+  const chapterName = title === '' ? heading : title;
   return (
     <>
       <title>
@@ -569,14 +588,16 @@ function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorSta
   const story = writing.stories.find((candidate) => candidate.slug === chapter.story.slug) ?? null;
   // The story's language, which its words are written in (the reader's default until it loads).
   const storyLanguage = story?.languageCode ?? 'ro';
+  // "Chapter 3", or "Prologue" for a prologue (CHAPTER-KINDS).
+  const heading = useKindHeading(loaded.kind);
   return (
     <>
-      <EditorDocumentTitle chapter={chapter} title={loaded.title} />
+      <EditorDocumentTitle chapter={chapter} title={loaded.title} heading={heading} />
       <EditorBar
         storySlug={chapter.story.slug}
         storyTitle={chapter.story.title}
         storyLanguage={storyLanguage}
-        chapterNumber={chapter.position}
+        chapterHeading={heading}
         wordCount={loaded.wordCount}
         saveState={loaded.autosave.state}
         isFocusMode={panels.isFocusMode}

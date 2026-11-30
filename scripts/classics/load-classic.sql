@@ -12,6 +12,7 @@
 --   admin_publish_classic -> every chapter live through chapter_publish_now(), audit log.
 -- Every audit row names the owner account as the person, so Staff › Audit log shows the load.
 -- Safe to run twice: a work is found again by its title and author, and a chapter by its number.
+-- A chapter's "kind" (CHAPTER-KINDS: prologue, epilogue, …) is set, or corrected on a second run.
 -- Followers are not told (tell_followers false), so the load sends no notifications.
 create or replace function pg_temp.load_classic(work jsonb) returns text
 language plpgsql as $loader$
@@ -63,15 +64,23 @@ begin
       'Bulk load of public-domain classics (Robert, 26 Nov 2026)', public.classic_work_json(saved_story_id));
   end if;
   -- Step 4: the chapters this part carries, each checked like a writer's chapter.
+  -- CHAPTER-KINDS: each chapter may name its kind ("prologue", "epilogue", …; chapter_kinds()),
+  -- "chapter" when it doesn't.
   for chapter in select * from jsonb_array_elements(work -> 'chapters') loop
+    -- A chapter already in keeps its text; only its kind follows the file, so a second run can
+    -- turn chapter 1 into the prologue it is.
+    update public.chapters set kind = coalesce(nullif(chapter ->> 'kind', ''), 'chapter')
+    where chapters.story_id = saved_story_id
+      and chapters.position = (chapter ->> 'position')::integer and chapters.deleted_at is null
+      and chapters.kind <> coalesce(nullif(chapter ->> 'kind', ''), 'chapter');
     continue when exists (select 1 from public.chapters where chapters.story_id = saved_story_id
       and chapters.position = (chapter ->> 'position')::integer and chapters.deleted_at is null);
     clean_body := public.check_chapter_text(chapter ->> 'body');
     insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body,
-      draft_saved_at, word_count, tell_followers)
+      draft_saved_at, word_count, tell_followers, kind)
     values (saved_story_id, classics_id, public.chapter_code(), (chapter ->> 'position')::integer,
       left(public.normalise_romanian_letters(btrim(chapter ->> 'title')), 120), clean_body, now(),
-      public.count_words(clean_body), false);
+      public.count_words(clean_body), false, coalesce(nullif(chapter ->> 'kind', ''), 'chapter'));
     added := added + 1;
   end loop;
   if added > 0 then

@@ -78,7 +78,7 @@ const iconButton =
  */
 function useMetaLine(chapter: ReaderChapter, minutesLeft: number | null): string {
   const { t } = useTranslation('reading');
-  const where = chapterPlaceText(t, chapter.number, chapter.lastChapterNumber);
+  const where = chapterPlaceText(t, chapter);
   if (minutesLeft === null) return where;
   return `${where} · ${t('reader.minutesLeft', { count: minutesLeft })}`;
 }
