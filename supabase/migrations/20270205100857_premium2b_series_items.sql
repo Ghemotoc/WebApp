@@ -1,4 +1,7 @@
 /*
+ * Version: renumbered from 20270205100855 to 20270205100857 (30 Nov 2026): main briefly held two
+ * migrations with version 20270205100855 (this one and popular_in_any_member_country), which broke
+ * every database start and the staging deploy. This file never applied under the old number.
  * PREMIUM-2b: one Atlas shared by the books of a series (story PREMIUM-2, "Series with one shared
  * Atlas"; Robert, 30 Nov 2026; board E42 "A book's Atlas with series items"; spec
  * https://claude.ai/artifact/T7RShs71Zb2YecrjZaPXVo). PREMIUM-2a made the series; 2c adds the
