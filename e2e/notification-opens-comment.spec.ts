@@ -64,7 +64,7 @@ function seedData() {
     select '${replyId}', '${adultWriterId}', id, 'Thank you for reading so early.', '${linkedCommentId}'
     from public.chapters where code = 'opcme001';
     insert into public.notifications (user_id, kind, actor_user_ids, actor_count, story_id, chapter_id, comment_id)
-    select recipient::uuid, kind::public.notification_kind, array[actor::uuid], 1, chapters.story_id,
+    select recipient::uuid, wanted.kind::public.notification_kind, array[actor::uuid], 1, chapters.story_id,
       chapters.id, comment::uuid
     from public.chapters, (values
       ('${adultWriterId}', 'comment_on_chapter', '${teacherId}', '${linkedCommentId}'),
