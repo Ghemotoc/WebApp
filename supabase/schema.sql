@@ -18403,6 +18403,30 @@ COMMENT ON FUNCTION "public"."chapter_kind_number_through"("target_story_id" "uu
 
 
 
+CREATE OR REPLACE FUNCTION "public"."chapter_kind_place_json"("target_chapter_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'kind', originals.kind,
+    'kind_number', case when originals.kind = 'chapter'
+      then public.chapter_kind_number_through(originals.story_id, originals.position) end,
+    'last_kind_number', public.story_last_kind_number(originals.story_id))
+  from public.chapters
+  -- The original: the chapter itself, or the one it translates.
+  join public.chapters as originals
+    on originals.id = coalesce(chapters.translation_of_chapter_id, chapters.id)
+  where chapters.id = target_chapter_id;
+$$;
+
+
+ALTER FUNCTION "public"."chapter_kind_place_json"("target_chapter_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."chapter_kind_place_json"("target_chapter_id" "uuid") IS 'Internal: a chapter''s kind, number among chapters and "of N", read from its original (CHAPTER-KINDS).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."chapter_like_count_of"("target_chapter_id" "uuid") RETURNS integer
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -33398,13 +33422,22 @@ CREATE OR REPLACE FUNCTION "public"."latest_place_json"("target_story_id" "uuid"
     'percent', positions.percent,
     'device_kind', positions.device_kind,
     'saved_at', positions.updated_at,
-    'next_code', (select later.code from public.chapters as later
-      where later.story_id = chapters.story_id and later.position > chapters.position
-        and public.chapter_is_readable(later.id)
-      order by later.position limit 1))
+    'next_code', next_chapter.code,
+    -- CHAPTER-KINDS: the next chapter's kind and number, for "Continue the epilogue".
+    'next_kind', public.chapter_kind_place_json(next_chapter.id) -> 'kind',
+    'next_kind_number', public.chapter_kind_place_json(next_chapter.id) -> 'kind_number')
+    -- CHAPTER-KINDS: this chapter's kind, kind_number and last_kind_number.
+    || coalesce(public.chapter_kind_place_json(chapters.id), '{}'::jsonb)
   from public.reading_positions as positions
   join public.chapters on chapters.id = positions.chapter_id
   cross join lateral public.chapter_place(chapters.id) as place
+  -- The next readable chapter, if there is one.
+  left join lateral (
+    select later.id, later.code from public.chapters as later
+    where later.story_id = chapters.story_id and later.position > chapters.position
+      and public.chapter_is_readable(later.id)
+    order by later.position limit 1
+  ) as next_chapter on true
   where positions.user_id = (select auth.uid())
     and positions.story_id = target_story_id
     and public.chapter_is_readable(chapters.id)
@@ -36430,16 +36463,21 @@ begin
       'story', public.story_card_json(found.id),
       'place', found.place,
       -- "Chapter n is out": the next readable chapter came out after the reader last read.
-      'new_chapter_number', case
-        when exists (select 1 from public.chapters as later
-                     where later.code = found.place ->> 'next_code'
-                       and later.first_published_at > (found.place ->> 'saved_at')::timestamptz)
-        then (found.place ->> 'number')::integer + 1
-      end)
+      'new_chapter_number', case when found.new_chapter_id is not null
+        then (found.place ->> 'number')::integer + 1 end,
+      -- CHAPTER-KINDS: the same chapter's kind and number among chapters.
+      'new_chapter_kind', public.chapter_kind_place_json(found.new_chapter_id) -> 'kind',
+      'new_chapter_kind_number', public.chapter_kind_place_json(found.new_chapter_id) -> 'kind_number')
   into continuing
   from (
-    select listed.id, public.latest_place_json(listed.id) as place
-    from public.listed_stories('library', 'reading', null, null, null) as listed
+    select with_place.id, with_place.place,
+      (select later.id from public.chapters as later
+       where later.code = with_place.place ->> 'next_code'
+         and later.first_published_at > (with_place.place ->> 'saved_at')::timestamptz) as new_chapter_id
+    from (
+      select listed.id, public.latest_place_json(listed.id) as place
+      from public.listed_stories('library', 'reading', null, null, null) as listed
+    ) as with_place
   ) as found
   where found.place is not null
     -- A story read to the end of its last chapter is finished, not unfinished (95%, the same
@@ -36456,6 +36494,12 @@ begin
       'number', (select count(*) from public.chapters as earlier
                  where earlier.story_id = chapters.story_id and earlier.deleted_at is null
                    and earlier.position <= chapters.position),
+      -- CHAPTER-KINDS: a draft prologue says "Prologue", not "Chapter 1".
+      'kind', chapters.kind,
+      'kind_number', case when chapters.kind = 'chapter' then
+        (select count(*) from public.chapters as earlier
+         where earlier.story_id = chapters.story_id and earlier.deleted_at is null
+           and earlier.kind = 'chapter' and earlier.position <= chapters.position) end,
       'word_count', chapters.word_count,
       'saved_at', chapters.updated_at)
   into draft
@@ -36692,10 +36736,14 @@ begin
     order by with_place.place ->> 'saved_at' desc
     limit 4
   ) as found;
-  -- Step 3: "Chapter n of N" for every card.
+  -- Step 3: "Chapter n of N" (or "Prologue") for every card.
   select coalesce(jsonb_object_agg(found.slug, jsonb_build_object('number', found.place -> 'number', 'total', found.place -> 'total',
     -- CALM-6: "of N" only while a last chapter is marked.
     'last_chapter_number', found.place -> 'last_chapter_number',
+    -- CHAPTER-KINDS: the kind and the numbers among chapters only.
+    'kind', found.place -> 'kind',
+    'kind_number', found.place -> 'kind_number',
+    'last_kind_number', found.place -> 'last_kind_number',
     -- Design books item 16: a chapter came out after the reader last read, so the cover shows a dot.
     'has_new_chapter', coalesce(found.last_chapter_published_at > (found.place ->> 'saved_at')::timestamptz, false)
     )), '{}'::jsonb)
@@ -39010,8 +39058,10 @@ CREATE OR REPLACE FUNCTION "public"."notification_json"("target" "public"."notif
     -- ADMIN-2b3: the title as the recipient may see it (S1-E11-08).
     'story', (select jsonb_build_object('slug', stories.slug, 'title', (public.story_as_shown(stories)).title)
               from public.stories where stories.id = target.story_id),
+    -- CHAPTER-KINDS: the chapter's kind and number among chapters, for "the prologue of …".
     'chapter', (select jsonb_build_object('code', chapters.code, 'title', chapters.published_title,
                   'position', chapters.position)
+                  || coalesce(public.chapter_kind_place_json(chapters.id), '{}'::jsonb)
                 from public.chapters where chapters.id = target.chapter_id),
     'comment_excerpt', (select left(comments.body, 140) from public.comments
                         where comments.id = target.comment_id and target.kind <> 'comment_reactions'
@@ -79135,6 +79185,10 @@ GRANT ALL ON FUNCTION "public"."chapter_is_readable"("chapter_id" "uuid") TO "au
 
 
 REVOKE ALL ON FUNCTION "public"."chapter_kind_number_through"("target_story_id" "uuid", "through_position" integer) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."chapter_kind_place_json"("target_chapter_id" "uuid") FROM PUBLIC;
 
 
 

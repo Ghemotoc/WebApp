@@ -207,11 +207,13 @@
       "welcomeName": "{{name}}.",
       "welcomeNoName": "Welcome back.",
       "waiting": "Chapter {{number}} of {{story}} is waiting for you.",
+      "waitingNamed": "{{kind}} of {{story}} is waiting for you.",
       "contestsClosing_one": "{{count}} contest closes this month.",
       "contestsClosing_few": "{{count}} contests close this month.",
       "contestsClosing_other": "{{count}} contests close this month.",
       "fresh": "A story, a poem or an essay. Nobody sees it until you publish.",
       "keepWriting": "Keep writing chapter {{number}}",
+      "keepWritingNamed": "Keep writing {{kindInSentence}}",
       "newStory": "Start a new story",
       "activity": {
         "label": "This week",
@@ -230,7 +232,8 @@
       "place": "{{writer}} · chapter {{number}} of {{total}}",
       "continue": "Continue",
       "continueLabel": "Continue reading {{title}}",
-      "placeNumberOnly": "{{writer}} · chapter {{number}}"
+      "placeNumberOnly": "{{writer}} · chapter {{number}}",
+      "placeNamed": "{{writer}} · {{kindInSentence}}"
     },
     "drafts": {
       "heading": "Drafts",
@@ -240,7 +243,6 @@
       "private": "Private",
       "unlisted": "Unlisted",
       "public": "Public",
-      "chapter": "Chapter {{number}}",
       "editedWhen": "edited {{when}}",
       "chapters_one": "{{count}} chapter",
       "chapters_few": "{{count}} chapters",

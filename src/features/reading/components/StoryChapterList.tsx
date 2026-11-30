@@ -31,7 +31,7 @@ import { Link } from 'react-router';
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import type { StoryPlace } from '@/features/library/api/library';
 import { useStoryLibraryState } from '@/features/library/hooks/useStoryLibraryState';
-import { chapterHeading } from '@/lib/chapter-kinds';
+import { chapterHeading, chapterPhrase } from '@/lib/chapter-kinds';
 import { languageNameIn, languageOwnName } from '@/lib/language-names';
 import { formatLocalShortDate } from '@/lib/local-time';
 
@@ -59,13 +59,18 @@ export interface ChapterListEdition {
 }
 
 /** The "You are here" link in the row of the chapter the reader stopped in, in bold words. */
-function YouAreHere(props: { place: StoryPlace; storySlug: string; chapterNumber: number }) {
+function YouAreHere(props: { place: StoryPlace; storySlug: string; chapter: StoryPageChapter }) {
   const { t } = useTranslation('reading');
-  const { place, storySlug, chapterNumber } = props;
+  const { place, storySlug, chapter } = props;
   return (
     <Link
       to={`/s/${storySlug}/${place.chapterCode}#resume`}
-      aria-label={t('storyPage.youAreHereLink', { percent: place.percent, number: chapterNumber })}
+      aria-label={chapterPhrase(
+        t,
+        chapter,
+        { numbered: 'storyPage.youAreHereLink', named: 'storyPage.youAreHereLinkNamed' },
+        { percent: place.percent },
+      )}
       className="inline-flex min-h-6 items-center font-semibold text-ink underline-offset-2 hover:underline"
     >
       {t('storyPage.youAreHere', { percent: place.percent })}
@@ -187,9 +192,7 @@ function ChapterRow(props: {
     <li className={`flex flex-col gap-1 border-t border-(--hairline) py-3 ${foldClasses(fold)}`}>
       <ChapterTitle chapter={chapter} storySlug={storySlug} />
       <div className="flex flex-wrap items-center gap-x-2 type-meta">
-        {isHere && (
-          <YouAreHere place={place} storySlug={storySlug} chapterNumber={chapter.number} />
-        )}
+        {isHere && <YouAreHere place={place} storySlug={storySlug} chapter={chapter} />}
         <MetaLine facts={facts} />
       </div>
     </li>

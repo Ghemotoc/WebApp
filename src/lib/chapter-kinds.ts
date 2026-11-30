@@ -83,7 +83,10 @@ export function chapterHeading(t: Translate, place: ChapterKindPlace): string {
 export interface ChapterPhraseKeys {
   /** Used for a numbered chapter; it receives {{number}}. */
   numbered: string;
-  /** Used for every other kind; it receives {{kind}}, the kind's name ("Next: Epilogue"). */
+  /**
+   * Used for every other kind; it receives {{kind}}, the kind's name ("Next: Epilogue"), and
+   * {{kindInSentence}}, the name inside a sentence ("Share the prologue").
+   */
   named: string;
 }
 
@@ -108,6 +111,74 @@ export function chapterPhrase(
   if (place.kind === 'chapter' && place.kindNumber !== null) {
     return t(keys.numbered, { ...extra, number: place.kindNumber });
   }
-  // Step 2: every other kind is named.
-  return t(keys.named, { ...extra, kind: chapterKindName(t, place.kind) });
+  // Step 2: every other kind is named: {{kind}} as a heading ("Prologue"), {{kindInSentence}}
+  // inside a sentence ("the prologue", "prologul").
+  return t(keys.named, {
+    ...extra,
+    kind: chapterKindName(t, place.kind),
+    kindInSentence: t(`common:chapterKinds.inSentence.${place.kind}`),
+  });
+}
+
+/** A chapter's kind and numbers, with the "of N" among chapters (null while no last is marked). */
+export interface ChapterKindPlaceOf extends ChapterKindPlace {
+  lastKindNumber: number | null;
+}
+
+/** The three locale keys of a place with "of N": "chapter 3 of 12", "chapter 3", "the prologue". */
+export interface ChapterOfPhraseKeys extends ChapterPhraseKeys {
+  /** Used for a numbered chapter once a last chapter is marked; it receives {{number}} and {{total}}. */
+  numberedOf: string;
+}
+
+/**
+ * Words a place with "of N" (CALM-6): "chapter 3 of 12" while the writer marked a last chapter,
+ * "chapter 3" before, and the kind's name for a prologue or an epilogue (CHAPTER-KINDS).
+ *
+ * @param t - the translate function of the screen
+ * @param place - the chapter's kind, its number among chapters and the last one's
+ * @param keys - the numbered-of, numbered and named locale keys
+ * @param extra - any other values the phrase needs
+ * @returns the phrase in the reader's language
+ */
+export function chapterOfPhrase(
+  t: Translate,
+  place: ChapterKindPlaceOf,
+  keys: ChapterOfPhraseKeys,
+  extra: Record<string, unknown> = {},
+): string {
+  // Step 1: a numbered chapter out of a marked total says "of N".
+  if (place.kind === 'chapter' && place.kindNumber !== null && place.lastKindNumber !== null) {
+    return t(keys.numberedOf, { ...extra, number: place.kindNumber, total: place.lastKindNumber });
+  }
+  // Step 2: otherwise the number alone, or the kind's name.
+  return chapterPhrase(t, place, keys, extra);
+}
+
+/**
+ * Reads a saved place's kind fields from the database's JSON, for answers saved before
+ * CHAPTER-KINDS too: those have no kind, so they count as chapters numbered by their place.
+ *
+ * @param row - the JSON's kind, kind_number and last_kind_number (any may be missing)
+ * @param fallback - the place's own number and "of N" among every kind
+ * @returns the kind and numbers
+ */
+export function kindPlaceFromRow(
+  row: { kind?: string | null; kind_number?: number | null; last_kind_number?: number | null },
+  fallback: { number: number; lastChapterNumber: number | null },
+): ChapterKindPlaceOf {
+  // Step 1: an answer without a kind is an old one: use the place's own numbers.
+  if (row.kind === undefined || row.kind === null) {
+    return {
+      kind: 'chapter',
+      kindNumber: fallback.number,
+      lastKindNumber: fallback.lastChapterNumber,
+    };
+  }
+  // Step 2: otherwise the kind and its numbers among chapters.
+  return {
+    kind: chapterKindOf(row.kind),
+    kindNumber: row.kind_number ?? null,
+    lastKindNumber: row.last_kind_number ?? null,
+  };
 }

@@ -20,7 +20,7 @@ export function toSharedChapter(chapter: ReaderChapter): SharedChapter {
     address: { storySlug: chapter.story.slug, chapterCode: chapter.code },
     storyTitle: chapter.story.title,
     chapterTitle: chapter.title,
-    chapterNumber: chapter.number,
+    place: { kind: chapter.kind, kindNumber: chapter.kindNumber },
     writerName: chapter.story.writer.displayName,
   };
 }

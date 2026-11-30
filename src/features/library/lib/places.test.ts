@@ -7,8 +7,8 @@ import type { StoryPlace } from '../api/library';
 
 import {
   continueAddress,
-  continueChapterNumber,
-  newChapterNumber,
+  continueChapterPlace,
+  newChapterPlace,
   placeWithinChapter,
 } from './places';
 
@@ -23,6 +23,8 @@ function placeAt(percent: number, nextCode: string | null = 'chap0015'): StoryPl
     deviceKind: 'phone',
     savedAt: '2026-11-02T10:00:00Z',
     nextCode,
+    kindPlace: { kind: 'chapter', kindNumber: 14, lastKindNumber: 15 },
+    nextKindPlace: nextCode === null ? null : { kind: 'chapter', kindNumber: 15 },
   };
 }
 
@@ -37,12 +39,16 @@ describe('placeWithinChapter', () => {
 describe('continueAddress', () => {
   it('reopens the chapter a reader stopped part-way through', () => {
     expect(continueAddress('salt', placeAt(50))).toBe('/s/salt/chap0014');
-    expect(continueChapterNumber(placeAt(50))).toBe(14);
+    expect(continueChapterPlace(placeAt(50))).toEqual({
+      kind: 'chapter',
+      kindNumber: 14,
+      lastKindNumber: 15,
+    });
   });
 
   it('opens the next chapter once the reader finished theirs', () => {
     expect(continueAddress('salt', placeAt(98))).toBe('/s/salt/chap0015');
-    expect(continueChapterNumber(placeAt(98))).toBe(15);
+    expect(continueChapterPlace(placeAt(98))).toEqual({ kind: 'chapter', kindNumber: 15 });
   });
 
   it('stays on the last chapter when no newer one is out', () => {
@@ -50,10 +56,18 @@ describe('continueAddress', () => {
   });
 });
 
-describe('newChapterNumber', () => {
+describe('newChapterPlace', () => {
   it('names the chapter that came out after the one the reader finished', () => {
-    expect(newChapterNumber(placeAt(100))).toBe(15);
-    expect(newChapterNumber(placeAt(40))).toBeNull();
-    expect(newChapterNumber(placeAt(100, null))).toBeNull();
+    expect(newChapterPlace(placeAt(100))).toEqual({ kind: 'chapter', kindNumber: 15 });
+    expect(newChapterPlace(placeAt(40))).toBeNull();
+    expect(newChapterPlace(placeAt(100, null))).toBeNull();
+  });
+
+  it('names an epilogue by its kind', () => {
+    const place = {
+      ...placeAt(100),
+      nextKindPlace: { kind: 'epilogue' as const, kindNumber: null },
+    };
+    expect(newChapterPlace(place)).toEqual({ kind: 'epilogue', kindNumber: null });
   });
 });

@@ -14384,6 +14384,7 @@ export type Database = {
         Args: { target_story_id: string; through_position: number };
         Returns: number;
       };
+      chapter_kind_place_json: { Args: { target_chapter_id: string }; Returns: Json };
       chapter_kinds: { Args: Record<PropertyKey, never>; Returns: string[] };
       chapter_like_count_of: { Args: { target_chapter_id: string }; Returns: number };
       chapter_like_state: { Args: { chapter_code: string; story_slug: string }; Returns: Json };

@@ -67,6 +67,7 @@
     },
     "youAreHere": "You are here, {{percent}}%",
     "youAreHereLink": "You are here, {{percent}}% through chapter {{number}}. Go back to that place",
+    "youAreHereLinkNamed": "You are here, {{percent}}% through {{kindInSentence}}. Go back to that place",
     "appOnly": "{{writer}} publishes this story in the app only. The chapter list is here, and the chapters open in the app.",
     "appOnlyPill": "In the app only",
     "rankingPlace": "#{{place}} in {{category}}",
@@ -197,6 +198,7 @@
   "teaser": {
     "shared": "Shared with you · chapter {{number}} of {{total}}",
     "sharedNumberOnly": "Shared with you · chapter {{number}}",
+    "sharedNamed": "Shared with you · {{kindInSentence}}",
     "firstPart": "You’re reading the first part",
     "moreChapters_one": "{{count}} more chapter",
     "moreChapters_few": "{{count}} more chapters",

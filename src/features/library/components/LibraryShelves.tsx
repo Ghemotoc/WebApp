@@ -25,6 +25,7 @@ import { listAddress, plainList } from '@/features/discovery/lib/listAddresses';
 import type { ListedStory } from '@/features/discovery/api/storyLists';
 import type { DrawnCoverChoice } from '@/components/covers/coverDesigns';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
+import { chapterOfPhrase } from '@/lib/chapter-kinds';
 
 import {
   libraryShelves,
@@ -47,9 +48,12 @@ function cardPlaceText(
   place: CardPlace | undefined,
 ): string {
   if (place === undefined) return t('shelves.notStarted');
-  if (place.lastChapterNumber === null)
-    return t('shelves.chapterNumberOnly', { number: place.number });
-  return t('shelves.chapterOf', { number: place.number, total: place.lastChapterNumber });
+  // CALM-6 and CHAPTER-KINDS: "of N" once a last chapter is marked, a prologue by its name.
+  return chapterOfPhrase(t, place.kindPlace, {
+    numberedOf: 'shelves.chapterOf',
+    numbered: 'shelves.chapterNumberOnly',
+    named: 'shelves.chapterNamed',
+  });
 }
 
 /** One card: the cover, the title, the writer and how far the reader got. */

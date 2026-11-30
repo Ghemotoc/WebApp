@@ -88,13 +88,7 @@ export function TeaserPage({ chapter }: { chapter: ReaderChapter }) {
       <title>
         {t('reader.documentTitle', { chapter: chapter.title, story: chapter.story.title })}
       </title>
-      {story !== null && (
-        <TeaserStoryCard
-          story={story}
-          chapterNumber={chapter.number}
-          lastChapterNumber={chapter.lastChapterNumber}
-        />
-      )}
+      {story !== null && <TeaserStoryCard story={story} chapter={chapter} />}
       {/* TRANSLATE-1b: a visitor can change language too; nothing for a story in one language. */}
       {chapter.editions.length > 1 && (
         <div className="flex justify-end">

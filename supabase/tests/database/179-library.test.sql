@@ -132,7 +132,9 @@ reset role;
 update public.stories set last_chapter_published_at = now() - interval '1 hour' where slug = 'lib1';
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000007');
 select is(public.my_library() #> '{places,lib1}',
-  '{"number": 2, "total": 2, "last_chapter_number": null, "has_new_chapter": false}'::jsonb,
+  -- CHAPTER-KINDS: its kind and the numbers among chapters too.
+  '{"number": 2, "total": 2, "last_chapter_number": null, "has_new_chapter": false,
+    "kind": "chapter", "kind_number": 2, "last_kind_number": null}'::jsonb,
   'each card knows the chapter the reader reached, with no "of N" while no chapter is marked last (CALM-6)');
 -- A chapter comes out after the reader's place: the cover shows the new-chapter dot (design books 16).
 reset role;
