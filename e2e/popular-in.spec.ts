@@ -21,6 +21,7 @@ import { expect, test } from './support/test';
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser } from './support/personas';
+import { createTestAccount, removeTestAccount } from './support/testAccounts';
 
 const adultWriterId = '00000000-0000-4000-8000-000000000001';
 
@@ -31,8 +32,27 @@ const stories = [
   ['pop-e2e-weather', 'Long Weather', 0, 30],
 ] as const;
 
-/** Removes this spec's stories and their scores, and puts the settings back. */
+/**
+ * This spec's members: one in Sweden and one in the UK, because "Popular in" lists only countries
+ * we have members in (Robert, 30 Nov 2026). Every seed persona lives in Romania.
+ */
+const members = [
+  ['pop-e2e-se@example.com', 'pop_e2e_se', 'SE'],
+  ['pop-e2e-gb@example.com', 'pop_e2e_gb', 'GB'],
+] as const;
+
+/** Adds this spec's members and puts each in their country. */
+function addMembers() {
+  for (const [email, handle, country] of members) {
+    createTestAccount(email, 'pop-e2e-password-1', handle);
+    runSql(`update public.profiles set country_code = '${country}', country_chosen_at = now()
+      where handle = '${handle}';`);
+  }
+}
+
+/** Removes this spec's stories, scores and members, and puts the settings back. */
 function cleanUp() {
+  for (const [email] of members) removeTestAccount(email);
   runSql(`delete from public.chapters where code like 'pope2e%';
     delete from public.stories where slug like 'pop-e2e-%';
     update public.settings set value = '5'::jsonb where key = 'popular_in_minimum_stories';
@@ -43,6 +63,7 @@ function cleanUp() {
 /** The three stories, read from Sweden and the UK, and both rankings worked out. */
 function seedStories() {
   cleanUp();
+  addMembers();
   const rows = stories.map(
     ([slug, title]) =>
       `('${adultWriterId}', '${slug}', '${title}', 'x', 'en',
@@ -153,6 +174,19 @@ test.describe('"Popular in" a country (MARKETS-2d)', () => {
         'United Kingdom: too few stories are ranked there yet, so this is the overall ranking.',
       ),
     ).toBeVisible();
+    await page.context().close();
+  });
+
+  test('the drop-down lists only countries we have members in', async ({ browser }) => {
+    // Robert, 30 Nov 2026. This spec adds members in Sweden and the UK; nobody lives in New
+    // Zealand, which is on the setting list, so it stays off the drop-down.
+    const page = await openAsVisitorFrom(browser, 'NZ', '/discover');
+    const popularIn = page
+      .getByRole('region', { name: 'Popular', exact: true })
+      .getByRole('combobox', { name: 'Popular in' });
+    await expect(popularIn).toHaveValue('everywhere');
+    await expect(popularIn.locator('option', { hasText: 'Sweden' })).toHaveCount(1);
+    await expect(popularIn.locator('option', { hasText: 'New Zealand' })).toHaveCount(0);
     await page.context().close();
   });
 

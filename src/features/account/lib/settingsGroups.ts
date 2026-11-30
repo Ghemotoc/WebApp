@@ -14,6 +14,9 @@ export const settingsGroupKeys = [
   'profile',
   // How the site looks: theme and mode (bundle G2 THEMES).
   'appearance',
+  // How chapters look, the reader's layout, reading days and offline reading (READSET-1, board
+  // J34-SettingsReading; Robert, 28 Nov 2026: Reading sits after Appearance).
+  'reading',
   // The interface language, saved on the account (S1-E1-04; bundle FIX-3, which took the
   // language menu out of the top bar).
   'language',
@@ -39,6 +42,8 @@ export const firstSettingsGroup: SettingsGroupKey = 'profile';
 const anchorsOfGroup: Record<SettingsGroupKey, readonly string[]> = {
   profile: ['forum-signature', 'teacher-badge'],
   appearance: [],
+  // Library's "Change in Settings" opens Reading days (READSET-2).
+  reading: ['chapter-look', 'reader-layout', 'reading-days', 'offline-reading'],
   language: ['reading-languages'],
   // Ways to log in sits here: while its sign-in flags are off it shows nothing, so it can't be a
   // group of its own; its old address (/settings#ways-to-log-in, in emails) still opens it.

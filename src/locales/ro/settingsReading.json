@@ -1,0 +1,26 @@
+{
+  "chapters": {
+    "heading": "Cum arată capitolele",
+    "intro": "Aceleași alegeri ca la Aa în cititor. O schimbare într-un loc se vede în amândouă, pe orice dispozitiv.",
+    "preview": "Previzualizare",
+    "previewText": "În fiecare joi, 14 adolescenți coboară cu liftul 200 de metri, într-o veche salină, ca să repete. Dirijoarea corului îi numără la coborâre."
+  },
+  "layout": {
+    "heading": "Aspectul cititorului",
+    "sidePanel": "Panoul lateral când se deschide un capitol",
+    "shown": "Afișat",
+    "hidden": "Ascuns",
+    "hint": "Ascuns lasă capitolului toată lățimea. Afișează și Ascunde din cititor merg în continuare, iar cititorul ține minte ultima alegere."
+  },
+  "days": {
+    "heading": "Zile de citit",
+    "intro": "Doar tu vezi asta. Păstrăm minutele din fiecare zi, timp de două săptămâni. Graficul e în Bibliotecă.",
+    "targetHint": "Orice număr de la 1 la 600 sau lasă gol dacă nu vrei o țintă.",
+    "remindHint": "O singură notificare în ziua aceea, la ora aleasă. Niciodată despre o zi ratată. Nu între 22:00 și 07:00: sunt orele de liniște pentru cei sub 18 ani."
+  },
+  "offline": {
+    "heading": "Citit offline",
+    "label": "Vine odată cu aplicațiile",
+    "body": "Descărcările, cât spațiu pot ocupa și opțiunea doar pe Wi-Fi vor fi aici după ce sosesc aplicațiile pentru calculator și telefon, după testul din martie 2027."
+  }
+}

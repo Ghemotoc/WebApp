@@ -1,109 +1,83 @@
 /**
- * ReadingHabitNote: "Your reading days", the private reading streak in the Library (bundle
- * IDEAS-1, part b; idea IDEA-20261031-13, Robert's comments of 31 Oct 2026).
+ * ReadingHabitNote: "Reading days", the private reading streak in the Library (bundle IDEAS-1,
+ * part b; idea IDEA-20261031-13, Robert's comments of 31 Oct 2026; redrawn to board C01-Library
+ * in READSET-2, Robert, 28 Nov 2026).
  *
- * - Off (the start): a short line on what it does and "Turn it on". Nothing is counted until then.
- * - On: "You read on 5 days this week", today's minutes against the target ("12 of 15 minutes
- *   today", with a progress bar), the target and reminder (ReadingHabitSettings) and "Turn off and
- *   delete my minutes", which asks once before deleting.
- * Only the reader sees it: it is never a public badge (criterion 1). No doodles: a quiet note.
- * Simplified look (bundle CALM-7c, board New-Library): no card, the section heading "Keep a
- * private reading streak" while it is off and "Reading days" once it is on, then the quiet
- * "Turn it on".
- * Who uses it: LibraryPage. What it calls: useReadingHabit (my_reading_habit() and the changes).
+ * - Off (the start): the heading "Keep a private reading streak", a short line on what it does
+ *   and "Turn it on". Nothing is counted until then.
+ * - On: "Reading days", the line that only the reader sees it, the last seven days as bars
+ *   (ReadingDaysChart), today's line ("Done · Minutes read today: 20 of 20 · Today's target
+ *   reached") and the plan ("Target: 20 minutes a day. Reminder at 19:30.") with "Change in
+ *   Settings", which opens Settings › Reading. The target, the reminder and "Turn off and delete
+ *   the minutes" live there since READSET-1.
+ * Only the reader sees it: it is never a public badge (criterion 1). No advert sits beside it.
+ * Who uses it: LibraryPage, beside OfflineReadingNote. What it calls: useReadingHabit
+ * (my_reading_habit() and start_reading_habit()) and ReadingDaysChart.
  */
-import { useState } from 'react';
+import { Link } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
+import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
 import type { ReadingHabit } from '@/features/reading-habit/api/readingHabit';
 import { useReadingHabit } from '@/features/reading-habit/hooks/useReadingHabit';
 
 import { useLibraryTranslation } from '../registerLibraryTranslations';
 
-import { ReadingHabitSettings } from './ReadingHabitSettings';
+import { ReadingDaysChart } from './ReadingDaysChart';
 
-/** The days this week and today's minutes. */
-function HabitSummary({ habit }: { habit: ReadingHabit }) {
+/**
+ * Today's facts: "Done" first when the target is reached, then the minutes, then the target line.
+ *
+ * @returns the facts for the meta line
+ */
+function useTodayFacts(habit: ReadingHabit): MetaFact[] {
   const { t } = useLibraryTranslation();
-  const days =
-    habit.daysThisWeek === 0
-      ? t('habit.noDaysYet')
-      : t('habit.daysThisWeek', { count: habit.daysThisWeek });
   if (habit.target === null) {
-    return (
-      <div className="flex flex-col gap-1">
-        <p className="m-0 type-long font-semibold text-ink-heading">{days}</p>
-        <p className="m-0 type-body text-ink-muted">
-          {t('habit.minutesToday', { count: habit.minutesToday })}
-        </p>
-      </div>
-    );
+    return [{ text: t('habit.todayMinutes', { count: habit.minutesToday }) }];
   }
-  const isMet = habit.minutesToday >= habit.target;
-  return (
-    <div className="flex flex-col gap-2">
-      <p className="m-0 type-long font-semibold text-ink-heading">{days}</p>
-      <p className="m-0 type-body text-ink-muted">
-        {t('habit.minutesOfTarget', { minutes: habit.minutesToday, target: habit.target })}
-        {isMet && ` ${t('habit.targetMet')}`}
-      </p>
-      <progress
-        className="tmc-habit-progress h-2 w-full max-w-[360px]"
-        aria-label={t('habit.progressLabel')}
-        max={habit.target}
-        value={Math.min(habit.minutesToday, habit.target)}
-      />
-    </div>
-  );
+  const minutesLine = t('habit.todayOf', { minutes: habit.minutesToday, target: habit.target });
+  if (habit.minutesToday < habit.target) return [{ text: minutesLine }];
+  return [
+    { text: t('habit.done'), kind: 'state' },
+    { text: minutesLine },
+    { text: t('habit.targetReached') },
+  ];
 }
 
-/** "Turn off and delete my minutes", asked once before anything is deleted. */
-function TurnOff({ stop }: { stop: ReturnType<typeof useReadingHabit>['stop'] }) {
+/** The plan in words, with the way to change it: "Target: 20 minutes a day. Reminder at 19:30." */
+function PlanLine({ habit }: { habit: ReadingHabit }) {
   const { t } = useLibraryTranslation();
-  const [isAsking, setIsAsking] = useState(false);
-  if (!isAsking) {
-    return (
-      <div>
-        <Button variant="destructive" onClick={() => setIsAsking(true)}>
-          {t('habit.turnOff')}
-        </Button>
-      </div>
-    );
-  }
+  const target =
+    habit.target === null
+      ? t('habit.planNoTarget')
+      : t('habit.planTarget', { count: habit.target });
+  // The reminder is named only while it is on and has a time.
+  const hasReminder = habit.remindersOn && habit.reminderTime !== null;
+  const reminder = hasReminder ? ` ${t('habit.planReminder', { time: habit.reminderTime })}` : '';
   return (
-    <div role="group" aria-label={t('habit.turnOff')} className="flex flex-col gap-3">
-      <p className="m-0 type-body text-ink-muted">{t('habit.turnOffConfirm')}</p>
-      <div className="flex flex-wrap gap-3">
-        <Button variant="destructive" disabled={stop.isPending} onClick={() => stop.mutate()}>
-          {t('habit.turnOffYes')}
-        </Button>
-        <Button variant="secondary" onClick={() => setIsAsking(false)}>
-          {t('habit.keepIt')}
-        </Button>
-      </div>
-    </div>
+    <p className="m-0 type-meta text-ink-muted">
+      {target}
+      {reminder}{' '}
+      <Link to="/settings#reading-days" className="text-link underline">
+        {t('habit.changeInSettings')}
+      </Link>
+    </p>
   );
 }
 
 /** The note's body while the streak is on. */
-function HabitOn(props: {
-  habit: ReadingHabit;
-  save: ReturnType<typeof useReadingHabit>['save'];
-  stop: ReturnType<typeof useReadingHabit>['stop'];
-}) {
+function HabitOn({ habit }: { habit: ReadingHabit }) {
   const { t } = useLibraryTranslation();
-  // Keyed on what is saved, so the form starts again from the database after each save.
-  const savedKey = `${props.habit.target}-${props.habit.remindersOn}-${props.habit.reminderTime}`;
+  const todayFacts = useTodayFacts(habit);
   return (
     <>
-      <HabitSummary habit={props.habit} />
-      <p className="m-0 type-meta text-ink-muted">{t('habit.privateNote')}</p>
-      <hr className="m-0 border-border" />
-      <ReadingHabitSettings key={savedKey} habit={props.habit} save={props.save} />
-      <hr className="m-0 border-border" />
-      {props.stop.isError && <Notice tone="error">{t('habit.changeFailed')}</Notice>}
-      <TurnOff stop={props.stop} />
+      <p className="m-0 type-body text-ink-muted">{t('habit.privateNote')}</p>
+      <ReadingDaysChart days={habit.lastSevenDays} target={habit.target} />
+      <div className="flex flex-col gap-2">
+        <MetaLine facts={todayFacts} />
+        <PlanLine habit={habit} />
+      </div>
     </>
   );
 }
@@ -146,11 +120,7 @@ export function ReadingHabitNote() {
       <h2 id="reading-days-heading" className="m-0 type-heading">
         {heading}
       </h2>
-      {habit === null ? (
-        <HabitOff start={readingHabit.start} />
-      ) : (
-        <HabitOn habit={habit} save={readingHabit.save} stop={readingHabit.stop} />
-      )}
+      {habit === null ? <HabitOff start={readingHabit.start} /> : <HabitOn habit={habit} />}
     </section>
   );
 }

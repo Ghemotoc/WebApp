@@ -7,5 +7,6 @@ The reader's private reading streak: days read this week, today's minutes agains
 - `hooks/useReadingMinutes.ts`: used by the chapter reader; one minute of active reading at a time, only while the streak is on.
 - `lib/activeReading.ts`: what counts as reading (tab visible, activity in the last two minutes).
 - `lib/habitChoices.ts`: the form's checks (target 1 to 600, a reminder needs a target and a time, quiet hours for under-18s).
-- The screens are in `src/features/library/components/` (`ReadingHabitNote`, `ReadingHabitSettings`); the reminder's notification text is in `src/features/notifications/lib/notificationText.ts`.
+- `components/ReadingDaysSettings.tsx`, `ReadingDaysForm.tsx` and `TurnOffMinutes.tsx` (READSET-1, board J34): Reading days in Settings › Reading, the target, reminder and delete, each change saving on its own.
+- The Library's screens are in `src/features/library/components/` (`ReadingHabitNote`, `ReadingHabitSettings`); the reminder's notification text is in `src/features/notifications/lib/notificationText.ts`.
 - The database side: `supabase/migrations/…_ideas1_b_reading_streak.sql`.

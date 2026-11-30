@@ -1,0 +1,26 @@
+{
+  "chapters": {
+    "heading": "How chapters look",
+    "intro": "The same choices as Aa in the reader. A change in either place shows in both, on every device.",
+    "preview": "Preview",
+    "previewText": "Every Thursday, 14 teenagers take the lift 200 metres down into an old salt mine to rehearse. Their choir director counts them on the way down."
+  },
+  "layout": {
+    "heading": "Reader layout",
+    "sidePanel": "Side panel when a chapter opens",
+    "shown": "Shown",
+    "hidden": "Hidden",
+    "hint": "Hidden gives the chapter the whole width. Show and Hide in the reader still work, and the reader remembers the last choice."
+  },
+  "days": {
+    "heading": "Reading days",
+    "intro": "Only you see this. We keep the minutes for each day, for two weeks. The chart is in Library.",
+    "targetHint": "Any number from 1 to 600, or leave it empty for no target.",
+    "remindHint": "One notification that day, at the time you pick. Never about a missed day. Not between 22:00 and 07:00: those are quiet hours for under-18s."
+  },
+  "offline": {
+    "heading": "Offline reading",
+    "label": "Comes with the apps",
+    "body": "Downloads, how much space they may use and Wi-Fi only will be here once the apps for computers and phones arrive, after the March 2027 test."
+  }
+}
