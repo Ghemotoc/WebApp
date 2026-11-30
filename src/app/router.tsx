@@ -1416,12 +1416,8 @@ const signInRoutes: RouteObject[] = [
     '/reset-password',
     async () => (await import('@/features/auth/components/ResetPasswordPage')).ResetPasswordPage,
   ),
-  // Once sign-up is public, a visitor from a closed market lands here (S1-E2-10).
-  lazyPage(
-    '/not-open',
-    async () => (await import('@/features/auth/components/NotOpenPage')).NotOpenPage,
-  ),
-  // The links in the "Tell me when you open here" email: confirm or remove (G5a).
+  // The links in the "Tell me when you open here" emails already sent: confirm or remove (G5a).
+  // Joining that list ended with the "not open" page on 30 Nov 2026 (MARKETS-3).
   lazyPage(
     '/open-here/:action',
     async () => (await import('@/features/auth/components/OpenHerePage')).OpenHerePage,

@@ -5,7 +5,7 @@
  * line under it. The simplified design (CALM-9e, boards H05 to H07 and H16) dropped the eyebrow
  * above the heading: the heading says it on its own. The heading is the title size on phones and
  * tablets and the display size from 1024 px.
- * Who uses it: SignInPage, ForgotPasswordPage, ResetPasswordPage and NotOpenPage.
+ * Who uses it: SignInPage, ForgotPasswordPage, ResetPasswordPage, ConfirmEmailPage and OpenHerePage.
  */
 import type { ReactNode } from 'react';
 

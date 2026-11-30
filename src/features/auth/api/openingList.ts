@@ -1,18 +1,14 @@
 /**
- * "Tell me when you open here": joining the list, confirming the address and leaving it (bundle
- * G5, part a; story S1-E2-10; Robert, 7 Nov 2026, 11:57 UTC).
+ * "Tell me when you open here": confirming the address and leaving the list from the emailed
+ * links (bundle G5, part a; story S1-E2-10; Robert, 7 Nov 2026, 11:57 UTC). Joining ended on
+ * 30 Nov 2026, when sign-up opened to every country (MARKETS-3); these links still work for the
+ * emails already sent.
  *
- * Who calls it: components/OpeningListForm.tsx (join) and components/OpenHerePage.tsx (confirm,
- * remove).
- * What it calls next: our own POST /api/opening-list (server/opening-list.ts: the bot check, the
- * signature and the confirm email), and confirm_opening_list() / leave_opening_list() in the
- * database with the token from the emailed link (…_g5a_opening_list.sql).
+ * Who calls it: components/OpenHerePage.tsx.
+ * What it calls next: confirm_opening_list() / leave_opening_list() in the database with the token
+ * from the emailed link (…_g5a_opening_list.sql).
  */
-import type { OpeningListRequest } from '@/schemas/openingList';
 import type { AppSupabaseClient } from '@/lib/supabase';
-
-/** What joining can come to. */
-export type JoinOutcome = 'listed' | 'invalid' | 'no_country' | 'already_open' | 'unavailable';
 
 /** What following the emailed link can come to. */
 export type LinkOutcome =
@@ -20,35 +16,6 @@ export type LinkOutcome =
   | { kind: 'removed' }
   | { kind: 'not_found' }
   | { kind: 'unavailable' };
-
-/** The server's error words, mapped to what the form shows. */
-const joinFailures: Record<string, JoinOutcome> = {
-  invalid: 'invalid',
-  no_country: 'no_country',
-  already_open: 'already_open',
-};
-
-/**
- * Sends the form to our server.
- *
- * @param request - the checked form
- * @returns 'listed' once the address is on the list (and a confirm email went, when one was
- *   due), or what went wrong
- */
-export async function joinOpeningList(request: OpeningListRequest): Promise<JoinOutcome> {
-  try {
-    const response = await fetch('/api/opening-list', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(request),
-    });
-    if (response.ok) return 'listed';
-    const body = (await response.json().catch(() => null)) as { error?: string } | null;
-    return joinFailures[body?.error ?? ''] ?? 'unavailable';
-  } catch {
-    return 'unavailable';
-  }
-}
 
 /**
  * Confirms the address from the emailed link.

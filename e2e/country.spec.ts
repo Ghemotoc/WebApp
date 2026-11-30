@@ -10,10 +10,10 @@
  * - once sign-up is public, a country outside the markets or an unknown one still gets the sign-up
  *   form, because every country is open (Robert, 30 Nov 2026), and an under-16 in a 16-and-over
  *   country (Australia, Q19) is refused with nothing kept;
- * - on the "not open" page (reachable only by its address now), "Tell me when you open here" sends a confirm email whose links put the
- *   address on the list and take it off again (bundle G5, part a);
- * - the "not open" page and the confirm page pass axe and don’t scroll sideways at 390, 768 and
- *   1440 px.
+ * - the links in a "Tell me when you open here" email already sent still put the address on the
+ *   list and take it off again (bundle G5, part a; joining the list ended on 30 Nov 2026 with
+ *   the "not open" page, MARKETS-3);
+ * - the confirm page passes axe and doesn’t scroll sideways at 390, 768 and 1440 px.
  * How the country is faked: the local server reads an X-Fake-Country header (never on Cloudflare).
  * Test data: synthetic @example.com addresses, removed afterwards; flags and markets are put back.
  */
@@ -67,29 +67,19 @@ function removeAccount(address: string) {
     update public.invites set use_count = 0 where code_hash = public.invite_code_hash('${workingInvite}');`);
 }
 
-/**
- * Puts the local signing secret of the public forms in Vault; "Tell me when you open here" signs
- * with it too (bundle G5, part a). The same value as NOTICE_SECRET in playwright.config.ts.
- */
-function useNoticeSecret() {
-  runSql(`
-    select vault.create_secret('local-e2e-notice-secret', 'public_notice_secret')
-      where not exists (select 1 from vault.secrets where name = 'public_notice_secret');
-    select vault.update_secret(id, 'local-e2e-notice-secret') from vault.secrets where name = 'public_notice_secret';`);
-}
+/** A made-up link token for the list test: hex, as the server makes them. */
+const listToken = 'a1b2c3d4e5f60718293a4b5c6d7e8f90';
 
 /**
- * Finds a link to this site in a plain-text email, as a path the test can open.
+ * Puts an address on the opening list as if it had asked before 30 Nov 2026, with the token its
+ * email carried (joining from the site ended then, MARKETS-3).
  *
- * @param text - the email's text
- * @param path - the start of the path, for example "/open-here/confirm"
- * @returns the path with its "#" part
- * Errors: throws when the email has no such link.
+ * @param address - the synthetic address
  */
-function pathFromTextEmail(text: string, path: string): string {
-  const match = new RegExp(`https?://[^/\\s]+(${path}#[0-9a-f]+)`).exec(text);
-  if (match?.[1] === undefined) throw new Error(`The email has no ${path} link.`);
-  return match[1];
+function putOnOpeningList(address: string) {
+  runSql(`
+    insert into public.opening_list (email, country_code, detected_country_code, language, token_hash)
+    values ('${address}', 'GB', 'GB', 'en', public.opening_list_token_hash('${listToken}'));`);
 }
 
 /** Opens sign-up to the public (after March), or closes it again. */
@@ -194,30 +184,14 @@ test.describe('country from the connection (S1-E2-10)', () => {
     }
   });
 
-  test('"Tell me when you open here" confirms the address by email and the remove link takes it off', async ({
+  test('the links in a "Tell me when you open here" email confirm the address and take it off', async ({
     page,
   }) => {
     const address = `opening-gb-${Date.now()}@example.com`;
-    useNoticeSecret();
-    setPublicSignUp(true);
+    putOnOpeningList(address);
     try {
-      // The page's clock runs ten seconds behind, so the form doesn't look sent by a bot.
-      await page.clock.install({ time: Date.now() - 10_000 });
-      await openSignUpFrom(page, 'GB', '/not-open');
-      // The connection gave the country, so the form asks only for the address.
-      await expect(page.getByRole('combobox', { name: 'Country' })).toHaveCount(0);
-      await page.getByLabel('Email address').fill(address);
-      await page.getByRole('button', { name: 'Tell me when you open here' }).click();
-      await expect(page.getByText(/Check your email/)).toBeVisible();
-      expect(
-        runSql(
-          `select country_code || ':' || (confirmed_at is null)::text from public.opening_list where email = '${address}'`,
-        ),
-      ).toBe('GB:true');
-
       // The confirm link puts the address on the list.
-      const email = await waitForEmail(address);
-      await page.goto(pathFromTextEmail(email.Text, '/open-here/confirm'));
+      await page.goto(`/open-here/confirm#${listToken}`);
       // The page's main heading, so a failure names what the page said instead.
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('You’re on the list');
       // The token leaves the address bar once used.
@@ -229,18 +203,17 @@ test.describe('country from the connection (S1-E2-10)', () => {
       ).toBe('true');
 
       // The remove link takes it off again (GDPR art. 7(3)).
-      await page.goto(pathFromTextEmail(email.Text, '/open-here/remove'));
+      await page.goto(`/open-here/remove#${listToken}`);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('You’re off the list');
       expect(runSql(`select count(*) from public.opening_list where email = '${address}'`)).toBe(
         '0',
       );
     } finally {
-      setPublicSignUp(false);
       runSql(`delete from public.opening_list where email = '${address}';`);
     }
   });
 
-  for (const view of everyView(['/not-open', '/open-here/confirm'])) {
+  for (const view of everyView(['/open-here/confirm'])) {
     test(`axe: ${view.address} at ${view.width} px, ${view.theme}, ${view.language}`, async ({
       page,
     }) => {
