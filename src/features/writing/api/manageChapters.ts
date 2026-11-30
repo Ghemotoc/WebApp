@@ -14,6 +14,7 @@
  *   (supabase/migrations/…_s1_e3_04_manage_chapters.sql), and publish_chapter /
  *   unpublish_chapter from S1-E3-03; each answers {outcome: ok | …}.
  */
+import { chapterKindOf, type ChapterKind } from '@/lib/chapter-kinds';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 import type { ChapterStatus } from './chapters';
@@ -44,6 +45,12 @@ export interface ManagedChapter {
   wasPicked: boolean;
   /** True on the chapter the writer marked as the story's last one (CALM-6). */
   isMarkedLast: boolean;
+  /**
+   * CHAPTER-KINDS: what it is (chapter, prologue, epilogue, …), and its number among the story's
+   * live chapters of the kind "chapter" (null for the other kinds and for a deleted chapter).
+   */
+  kind: ChapterKind;
+  kindNumber: number | null;
 }
 
 /** One chapter's move note as chapter_move_notes() answers it. */
@@ -100,14 +107,18 @@ export async function fetchStoryChapters(
   const { data, error } = await client
     .from('chapters')
     .select(
-      'code, position, draft_title, status, word_count, draft_saved_at, first_published_at, edited_at, scheduled_for, unpublished_at, deleted_at, is_last, stories!inner(slug)',
+      'code, position, kind, draft_title, status, word_count, draft_saved_at, first_published_at, edited_at, scheduled_for, unpublished_at, deleted_at, is_last, stories!inner(slug)',
     )
     .eq('stories.slug', storySlug)
     .order('position');
   if (error !== null) throw new Error(`Could not read the chapters: ${error.message}`);
   // The notes come from their own function, which works out the earlier number per chapter.
   const notes = await fetchMoveNotes(client, storySlug);
+  // CHAPTER-KINDS: live chapters of the kind "chapter" are numbered in order; the others are named.
+  let chaptersSoFar = 0;
   return data.map((row) => ({
+    kind: chapterKindOf(row.kind),
+    kindNumber: row.kind === 'chapter' && row.deleted_at === null ? (chaptersSoFar += 1) : null,
     code: row.code,
     position: row.position,
     title: row.draft_title,

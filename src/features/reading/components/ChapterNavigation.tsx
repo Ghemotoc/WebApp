@@ -86,9 +86,7 @@ export function ChapterNavigation({ chapter, previousTitle, nextTitle }: Chapter
             <i key={dot.number} className={cn('block h-2 rounded-full', dotLook[dot.kind])} />
           ))}
         </span>
-        <span className="sr-only">
-          {chapterPlaceText(t, chapter.number, chapter.lastChapterNumber)}
-        </span>
+        <span className="sr-only">{chapterPlaceText(t, chapter)}</span>
       </div>
       {chapter.nextCode !== null ? (
         <Link

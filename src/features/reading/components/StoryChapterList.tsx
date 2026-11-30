@@ -23,6 +23,7 @@
  * Who uses it: StoryPage. What it calls: useStoryLibraryState → story_library_state(), the same
  * place "Continue chapter n" uses.
  */
+import type { TFunction } from 'i18next';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -30,6 +31,7 @@ import { Link } from 'react-router';
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import type { StoryPlace } from '@/features/library/api/library';
 import { useStoryLibraryState } from '@/features/library/hooks/useStoryLibraryState';
+import { chapterHeading } from '@/lib/chapter-kinds';
 import { languageNameIn, languageOwnName } from '@/lib/language-names';
 import { formatLocalShortDate } from '@/lib/local-time';
 
@@ -107,13 +109,34 @@ function useChapterFacts(chapter: StoryPageChapter, originalLanguage: string | n
 }
 
 /**
+ * A chapter's line in the list: "1. Fifteen" for a numbered chapter (board B01), and for a
+ * prologue, an epilogue and the other kinds their name, "Prologue: The storm", or "Prologue" alone
+ * when the chapter has no title or its title is the kind's name (CHAPTER-KINDS).
+ *
+ * @param chapter - the chapter
+ * @param t - the reading namespace's translate function
+ * @returns the line
+ */
+function chapterListTitle(chapter: StoryPageChapter, t: TFunction<'reading'>): string {
+  // Step 1: a numbered chapter keeps "1. Fifteen".
+  if (chapter.kind === 'chapter' && chapter.kindNumber !== null) {
+    const name = chapter.title === '' ? t('storyPage.untitledChapter') : chapter.title;
+    return t('storyPage.numberedChapter', { number: chapter.kindNumber, title: name });
+  }
+  // Step 2: the other kinds are named; a title that only repeats the name isn't said twice.
+  const kindName = chapterHeading(t, chapter);
+  const title = chapter.title.trim();
+  if (title === '' || title.toLocaleLowerCase() === kindName.toLocaleLowerCase()) return kindName;
+  return t('storyPage.namedChapter', { kind: kindName, title });
+}
+
+/**
  * The title with its number ("1. Fifteen", board B01): a link to the reader when the chapter is
  * published, plain text otherwise.
  */
 function ChapterTitle({ chapter, storySlug }: { chapter: StoryPageChapter; storySlug: string }) {
   const { t } = useTranslation('reading');
-  const name = chapter.title === '' ? t('storyPage.untitledChapter') : chapter.title;
-  const title = t('storyPage.numberedChapter', { number: chapter.number, title: name });
+  const title = chapterListTitle(chapter, t);
   const className = 'type-body leading-5 font-semibold break-words text-ink-heading';
   if (chapter.status !== 'published') {
     return (

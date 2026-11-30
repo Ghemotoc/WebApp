@@ -304,5 +304,25 @@
   "undo": {
     "undo": "Undo",
     "failed": "That couldn’t be undone. Try again from the page."
+  },
+  "chapterKinds": {
+    "numbered": "Chapter {{number}}",
+    "names": {
+      "chapter": "Chapter",
+      "prologue": "Prologue",
+      "epilogue": "Epilogue",
+      "foreword": "Foreword",
+      "preface": "Preface",
+      "introduction": "Introduction",
+      "afterword": "Afterword",
+      "authors_note": "Author’s note",
+      "appendix": "Appendix",
+      "notes": "Notes",
+      "glossary": "Glossary",
+      "acknowledgements": "Acknowledgements",
+      "references": "References",
+      "part": "Part",
+      "interlude": "Interlude"
+    }
   }
 }

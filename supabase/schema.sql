@@ -11568,6 +11568,7 @@ declare
   chapter jsonb;
   chapter_number integer := 0;
   clean_body text;
+  wanted_kind text;
 begin
   perform public.require_classics_staff();
   -- Step 1: a classic that isn't live yet, and at least one chapter.
@@ -11592,6 +11593,11 @@ begin
   for chapter in select * from jsonb_array_elements(chapter_list) loop
     chapter_number := chapter_number + 1;
     clean_body := public.check_chapter_text(coalesce(chapter ->> 'body', ''));
+    -- CHAPTER-KINDS: a prologue, an epilogue and the other kinds keep their kind; none means chapter.
+    wanted_kind := coalesce(nullif(chapter ->> 'kind', ''), 'chapter');
+    if not (wanted_kind = any(public.chapter_kinds())) then
+      raise exception 'Unknown kind of chapter.' using errcode = 'check_violation', hint = 'unknown_kind';
+    end if;
     -- An edition's chapter translates the original's chapter with the same number.
     original_chapter_id := null;
     if first_edition_id is not null then
@@ -11606,10 +11612,10 @@ begin
       end if;
     end if;
     insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body,
-      draft_saved_at, word_count, translation_of_chapter_id)
+      draft_saved_at, word_count, translation_of_chapter_id, kind)
     values (target_story_id, owner_id, public.chapter_code(), chapter_number,
       left(public.normalise_romanian_letters(btrim(coalesce(chapter ->> 'title', ''))), 120),
-      clean_body, now(), public.count_words(clean_body), original_chapter_id);
+      clean_body, now(), public.count_words(clean_body), original_chapter_id, wanted_kind);
   end loop;
   -- Step 3: the audit log keeps how many chapters and words, not the text itself.
   perform public.log_staff_action('classics.text_set', 'stories', target_story_id::text, owner_id, null,
@@ -13220,6 +13226,27 @@ COMMENT ON FUNCTION "public"."admin_support_view_counts"() IS 'The counts of the
 
 
 
+CREATE OR REPLACE FUNCTION "public"."chapter_kinds"() RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  -- chapter-kinds:start
+  select array[
+    'chapter', 'prologue', 'epilogue', 'foreword', 'preface', 'introduction', 'afterword',
+    'authors_note', 'appendix', 'notes', 'glossary', 'acknowledgements', 'references',
+    'part', 'interlude'
+  ]::text[];
+  -- chapter-kinds:end
+$$;
+
+
+ALTER FUNCTION "public"."chapter_kinds"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."chapter_kinds"() IS 'Internal: every kind a chapter can be; only chapter is numbered (CHAPTER-KINDS).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."chapters" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "story_id" "uuid" NOT NULL,
@@ -13249,9 +13276,11 @@ CREATE TABLE IF NOT EXISTS "public"."chapters" (
     "tell_followers" boolean DEFAULT true NOT NULL,
     "layout" "text" DEFAULT 'prose'::"text" NOT NULL,
     "poem_alignment" "text" DEFAULT 'left'::"text" NOT NULL,
+    "kind" "text" DEFAULT 'chapter'::"text" NOT NULL,
     CONSTRAINT "chapters_code_shape" CHECK (("code" ~ '^[a-z0-9]{8}$'::"text")),
     CONSTRAINT "chapters_draft_title_length" CHECK (("char_length"("draft_title") <= 120)),
     CONSTRAINT "chapters_draft_version_positive" CHECK (("draft_version" >= 1)),
+    CONSTRAINT "chapters_kind_known" CHECK (("kind" = ANY ("public"."chapter_kinds"()))),
     CONSTRAINT "chapters_layout_known" CHECK (("layout" = ANY (ARRAY['prose'::"text", 'play'::"text", 'poem'::"text"]))),
     CONSTRAINT "chapters_poem_alignment_known" CHECK (("poem_alignment" = ANY (ARRAY['left'::"text", 'centre'::"text"]))),
     CONSTRAINT "chapters_position_positive" CHECK (("position" >= 1)),
@@ -13310,6 +13339,10 @@ COMMENT ON COLUMN "public"."chapters"."layout" IS 'How the chapter is written an
 
 
 COMMENT ON COLUMN "public"."chapters"."poem_alignment" IS 'How a poem''s lines sit: left (indents kept) or centre (indents ignored), LAYOUTS-4. Set with set_chapter_poem_alignment().';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."kind" IS 'chapter (numbered) or a named part such as prologue or epilogue (CHAPTER-KINDS). A translation reads the original''s.';
 
 
 
@@ -18373,6 +18406,27 @@ ALTER FUNCTION "public"."chapter_is_readable"("chapter_id" "uuid") OWNER TO "pos
 
 
 COMMENT ON FUNCTION "public"."chapter_is_readable"("chapter_id" "uuid") IS 'True when readers may see a chapter: published, not deleted, not hidden by a moderator (S1-E3-03).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."chapter_kind_number_through"("target_story_id" "uuid", "through_position" integer) RETURNS integer
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select count(*)::integer
+  from public.chapters
+  where chapters.story_id = target_story_id
+    and chapters.deleted_at is null
+    and chapters.kind = 'chapter'
+    and chapters.position <= through_position
+    and (chapters.status = 'scheduled' or public.chapter_is_readable(chapters.id));
+$$;
+
+
+ALTER FUNCTION "public"."chapter_kind_number_through"("target_story_id" "uuid", "through_position" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."chapter_kind_number_through"("target_story_id" "uuid", "through_position" integer) IS 'Internal: how many chapters of the kind chapter up to a place are out or scheduled, the number readers see (CHAPTER-KINDS).';
 
 
 
@@ -26635,6 +26689,8 @@ CREATE OR REPLACE FUNCTION "public"."edition_page_chapters"("edition_id" "uuid",
   select coalesce(jsonb_agg(jsonb_build_object(
       'code', coalesce(listed.translation_code, listed.source_code),
       'number', listed.number,
+      'kind', listed.kind,
+      'kind_number', listed.kind_number,
       'title', coalesce(listed.translation_title, listed.source_title),
       'status', 'published',
       'published_at', coalesce(listed.translation_published_at, listed.source_published_at),
@@ -26645,6 +26701,9 @@ CREATE OR REPLACE FUNCTION "public"."edition_page_chapters"("edition_id" "uuid",
   from (
     select sources.code as source_code,
       row_number() over (order by sources.position) as number,
+      sources.kind,
+      case when sources.kind = 'chapter' then
+        count(*) filter (where sources.kind = 'chapter') over (order by sources.position) end as kind_number,
       sources.published_title as source_title,
       sources.first_published_at as source_published_at,
       sources.published_word_count as source_word_count,
@@ -29961,6 +30020,7 @@ declare
   source_ids uuid[];
   place integer;
   earlier_place integer;
+  kind_number integer;
   story_json jsonb;
   editions_json jsonb;
   text_to_send text;
@@ -30009,6 +30069,13 @@ begin
   from public.chapters as others
   where others.story_id = first_edition.id and public.chapter_is_readable(others.id);
   place := array_position(source_ids, source_chapter.id);
+  -- CHAPTER-KINDS: the number readers see counts only the chapters of the kind "chapter", so a
+  -- prologue before chapter one leaves chapter one as chapter one. The kind is the first edition's.
+  kind_number := case when source_chapter.kind = 'chapter' then (
+    select count(*)::integer
+    from unnest(source_ids[1:place]) as earlier (source_id)
+    join public.chapters as earlier_chapters on earlier_chapters.id = earlier.source_id
+    where earlier_chapters.kind = 'chapter') end;
 
   story_json := jsonb_build_object(
     'slug', story.slug,
@@ -30035,6 +30102,11 @@ begin
       'missing_translation', true,
       'story', story_json,
       'number', place,
+      -- CHAPTER-KINDS: the kind (prologue, epilogue, …) and the number among chapters only;
+      -- "number" stays the place among everything readers can open, for the arrows.
+      'kind', source_chapter.kind,
+      'kind_number', kind_number,
+      'last_kind_number', public.story_last_kind_number(first_edition.id),
       'total', array_length(source_ids, 1),
       'original', jsonb_build_object(
         'slug', first_edition.slug,
@@ -30088,6 +30160,11 @@ begin
     'code', chapter.code,
     'title', chapter.published_title,
     'number', place,
+    -- CHAPTER-KINDS: the kind (prologue, epilogue, …) and the number among chapters only;
+    -- "number" stays the place among everything readers can open, for the arrows.
+    'kind', source_chapter.kind,
+    'kind_number', kind_number,
+    'last_kind_number', public.story_last_kind_number(first_edition.id),
     'total', array_length(source_ids, 1),
     -- CALM-6: "of N" only while a last chapter is marked (null otherwise), and the next
     -- scheduled chapter for "Next chapter Thursday". Numbers count in the first edition.
@@ -30095,6 +30172,16 @@ begin
     'next_chapter', public.next_chapter_json(first_edition.id),
     'previous_code', case when place > 1 then
       public.edition_chapter_code(story.id, first_edition.id, source_ids[place - 1]) end,
+    -- CHAPTER-KINDS: what the next one is, for "Next: Chapter 2" or "Next: Epilogue".
+    'next_kind', (select next_chapters.kind from public.chapters as next_chapters
+      where next_chapters.id = source_ids[place + 1]),
+    'next_kind_number', (select (
+        select count(*)::integer
+        from unnest(source_ids[1:place]) as earlier (source_id)
+        join public.chapters as earlier_chapters on earlier_chapters.id = earlier.source_id
+        where earlier_chapters.kind = 'chapter') + 1
+      from public.chapters as next_chapters
+      where next_chapters.id = source_ids[place + 1] and next_chapters.kind = 'chapter'),
     'next_code', case when place < array_length(source_ids, 1) then
       public.edition_chapter_code(story.id, first_edition.id, source_ids[place + 1]) end,
     'published_at', chapter.first_published_at,
@@ -36150,6 +36237,14 @@ begin
   return jsonb_build_object(
     'number', public.chapter_number_through(chapter.story_id, chapter.position)
       + case when chapter.status = 'draft' then 1 else 0 end,
+    -- CHAPTER-KINDS: the kind, and the number among chapters only (null for a prologue and the
+    -- other unnumbered kinds).
+    'kind', chapter.kind,
+    'kind_number', case when chapter.kind = 'chapter' then
+      public.chapter_kind_number_through(chapter.story_id, chapter.position)
+        + case when chapter.status = 'draft' then 1 else 0 end end,
+    'marked_kind_number', case when marked.id is not null and marked.position < chapter.position
+      then public.chapter_kind_number_through(marked.story_id, marked.position) end,
     'is_last', chapter.is_last,
     'can_mark', not public.has_chapter_out_after(chapter.story_id, chapter.position),
     'marked_number', case when marked.id is not null and marked.position < chapter.position
@@ -38463,6 +38558,10 @@ CREATE OR REPLACE FUNCTION "public"."next_chapter_json"("target_story_id" "uuid"
     AS $$
   select jsonb_build_object(
     'number', public.chapter_number_through(scheduled.story_id, scheduled.position),
+    -- CHAPTER-KINDS: "Next: Epilogue, Thursday" rather than a number.
+    'kind', scheduled.kind,
+    'kind_number', case when scheduled.kind = 'chapter' then
+      public.chapter_kind_number_through(scheduled.story_id, scheduled.position) end,
     'scheduled_for', scheduled.scheduled_for,
     'is_last', scheduled.is_last)
   from public.chapters as scheduled
@@ -51007,6 +51106,41 @@ COMMENT ON FUNCTION "public"."set_chapter_character_present"("chapter_code" "tex
 
 
 
+CREATE OR REPLACE FUNCTION "public"."set_chapter_kind"("chapter_code" "text", "chapter_kind" "text") RETURNS "text"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+begin
+  -- Step 1: a signed-in writer, and one of the kinds.
+  if caller_id is null then
+    raise exception 'Sign in to change a chapter.' using errcode = 'insufficient_privilege';
+  end if;
+  if chapter_kind is null or not (chapter_kind = any (public.chapter_kinds())) then
+    return 'unknown_kind';
+  end if;
+  -- Step 2: only their own live chapter of an original (a translation follows its original).
+  update public.chapters set kind = chapter_kind, updated_at = now()
+  where chapters.code = chapter_code
+    and chapters.user_id = caller_id
+    and chapters.deleted_at is null
+    and chapters.translation_of_chapter_id is null;
+  if not found then
+    return 'not_found';
+  end if;
+  return 'ok';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_chapter_kind"("chapter_code" "text", "chapter_kind" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_chapter_kind"("chapter_code" "text", "chapter_kind" "text") IS 'Changes the caller''s own chapter''s kind: chapter, prologue, epilogue and the rest of chapter_kinds() (CHAPTER-KINDS).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."set_chapter_last"("chapter_code" "text", "is_last" boolean) RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -58163,6 +58297,25 @@ COMMENT ON FUNCTION "public"."story_last_chapter_number"("target_story_id" "uuid
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_last_kind_number"("target_story_id" "uuid") RETURNS integer
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.chapter_kind_number_through(marked.story_id, marked.position)
+  from public.chapters as marked
+  where marked.story_id = target_story_id
+    and marked.is_last and marked.deleted_at is null
+    and marked.status in ('published', 'scheduled');
+$$;
+
+
+ALTER FUNCTION "public"."story_last_kind_number"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_last_kind_number"("target_story_id" "uuid") IS 'Internal: the number of chapters (kind chapter) up to the marked last one, for "of N" (CHAPTER-KINDS).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_library_state"("story_slug" "text") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -58556,6 +58709,8 @@ CREATE OR REPLACE FUNCTION "public"."story_page_chapters"("target_story_id" "uui
   select coalesce(jsonb_agg(jsonb_build_object(
       'code', listed.code,
       'number', listed.number,
+      'kind', listed.kind,
+      'kind_number', listed.kind_number,
       'title', listed.title,
       'status', listed.status,
       'published_at', listed.first_published_at,
@@ -58565,6 +58720,9 @@ CREATE OR REPLACE FUNCTION "public"."story_page_chapters"("target_story_id" "uui
   from (
     select chapters.code,
       row_number() over (order by chapters.position) as number,
+      chapters.kind,
+      case when chapters.kind = 'chapter' then
+        count(*) filter (where chapters.kind = 'chapter') over (order by chapters.position) end as kind_number,
       case when is_owner then chapters.draft_title else chapters.published_title end as title,
       chapters.status,
       chapters.first_published_at,
@@ -59605,6 +59763,8 @@ CREATE OR REPLACE FUNCTION "public"."story_translation_chapters"("story_slug" "t
   select coalesce((
       select jsonb_agg(jsonb_build_object(
           'number', listed.number,
+          'kind', listed.kind,
+          'kind_number', listed.kind_number,
           'original_code', listed.original_code,
           'original_title', listed.original_title,
           'original_status', listed.original_status,
@@ -59615,6 +59775,9 @@ CREATE OR REPLACE FUNCTION "public"."story_translation_chapters"("story_slug" "t
           'draft_saved_at', listed.draft_saved_at) order by listed.number)
       from (
         select row_number() over (order by sources.position) as number,
+          sources.kind,
+          case when sources.kind = 'chapter' then
+            count(*) filter (where sources.kind = 'chapter') over (order by sources.position) end as kind_number,
           sources.code as original_code,
           coalesce(nullif(sources.draft_title, ''), sources.published_title) as original_title,
           sources.status as original_status,
@@ -78638,6 +78801,10 @@ GRANT ALL ON FUNCTION "public"."admin_support_view_counts"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."chapter_kinds"() FROM PUBLIC;
+
+
+
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."chapters" TO "service_role";
 GRANT SELECT ON TABLE "public"."chapters" TO "authenticated";
 
@@ -79295,6 +79462,10 @@ REVOKE ALL ON FUNCTION "public"."chapter_gate_outcome"("chapter" "public"."chapt
 
 GRANT ALL ON FUNCTION "public"."chapter_is_readable"("chapter_id" "uuid") TO "anon";
 GRANT ALL ON FUNCTION "public"."chapter_is_readable"("chapter_id" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."chapter_kind_number_through"("target_story_id" "uuid", "through_position" integer) FROM PUBLIC;
 
 
 
@@ -83748,6 +83919,11 @@ GRANT ALL ON FUNCTION "public"."set_chapter_character_present"("chapter_code" "t
 
 
 
+REVOKE ALL ON FUNCTION "public"."set_chapter_kind"("chapter_code" "text", "chapter_kind" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_chapter_kind"("chapter_code" "text", "chapter_kind" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."set_chapter_last"("chapter_code" "text", "is_last" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_chapter_last"("chapter_code" "text", "is_last" boolean) TO "authenticated";
 
@@ -84740,6 +84916,10 @@ GRANT ALL ON FUNCTION "public"."story_languages_written_in"() TO "authenticated"
 
 
 REVOKE ALL ON FUNCTION "public"."story_last_chapter_number"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_last_kind_number"("target_story_id" "uuid") FROM PUBLIC;
 
 
 

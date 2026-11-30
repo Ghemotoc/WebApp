@@ -33,6 +33,7 @@ import { ProtectedChapterText } from './ProtectedChapterText';
 import { LazyReadInSwitch } from './LazyReadInSwitch';
 import { SignUpPrompt } from './SignUpPrompt';
 import { TeaserStoryCard } from './TeaserStoryCard';
+import { chapterHeading } from '@/lib/chapter-kinds';
 import { languageAttributes } from '@/lib/text-direction';
 
 /** The fade at the end of a teaser that goes on: the last 200 px of text become transparent. */
@@ -45,7 +46,7 @@ function TeaserChapter({ chapter }: { chapter: ReaderChapter }) {
   if (chapter.textContinues) metaParts.push(t('teaser.firstPart'));
   return (
     <article aria-labelledby="teaser-chapter-title" className="flex flex-col gap-2 lg:pr-20">
-      <Eyebrow>{t('teaser.chapterEyebrow', { number: chapter.number })}</Eyebrow>
+      <Eyebrow>{chapterHeading(t, chapter)}</Eyebrow>
       <h2
         id="teaser-chapter-title"
         {...languageAttributes(chapter.story.languageCode)}

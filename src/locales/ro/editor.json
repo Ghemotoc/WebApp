@@ -457,5 +457,9 @@
       "shiftEnter": "Shift+Enter",
       "escape": "Esc"
     }
+  },
+  "kind": {
+    "label": "Tip",
+    "failed": "Nu am putut schimba tipul capitolului. Încearcă din nou."
   }
 }

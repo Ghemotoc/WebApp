@@ -26,6 +26,7 @@ import { Link } from 'react-router';
 import { MetaLine } from '@/components/ui/MetaLine';
 import { copyText } from '@/features/sharing/lib/clipboard';
 import { chapterShareLink } from '@/features/sharing/lib/shareLink';
+import { chapterHeading } from '@/lib/chapter-kinds';
 import { cn } from '@/lib/utils';
 
 import type { ManagedChapter } from '../api/manageChapters';
@@ -35,6 +36,27 @@ import { chapterRowFacts } from '../lib/chapterListText';
 import { ChapterRowActions } from './ChapterRowActions';
 import { RenameChapterForm } from './RenameChapterForm';
 import { useManageChaptersTranslation } from '../registerManageChaptersTranslations';
+
+/**
+ * A row's title: "Chapter 3: The storm" for a numbered chapter, and "Prologue: The storm" for a
+ * prologue, an epilogue and the other kinds (CHAPTER-KINDS). A deleted chapter, which has no
+ * number any more, is named by its kind.
+ *
+ * @param t - the manage chapters translate function
+ * @param chapter - the row's chapter
+ * @param title - its title, or the untitled word
+ * @returns the title line
+ */
+function managedRowTitle(
+  t: (key: string, options?: Record<string, unknown>) => string,
+  chapter: ManagedChapter,
+  title: string,
+): string {
+  if (chapter.kind === 'chapter' && chapter.kindNumber !== null) {
+    return t('manageChapters:rowTitle', { number: chapter.kindNumber, title });
+  }
+  return t('manageChapters:namedRowTitle', { kind: chapterHeading(t, chapter), title });
+}
 
 /** What a row needs. */
 export interface ManagedChapterRowProps {
@@ -86,7 +108,7 @@ function ChapterRowText(props: {
           draggable={false}
           className="w-fit type-label font-semibold break-words text-ink-heading no-underline hover:underline"
         >
-          {t('manageChapters:rowTitle', { number: props.number, title })}
+          {managedRowTitle(t, chapter, title)}
         </Link>
       )}
       <MetaLine facts={facts} />
