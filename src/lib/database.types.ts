@@ -15703,6 +15703,7 @@ export type Database = {
       is_personal_email_domain: { Args: { domain: string }; Returns: boolean };
       is_picture_reviewer: { Args: { person_id: string }; Returns: boolean };
       is_popular_in_country: { Args: { country: string }; Returns: boolean };
+      is_premium_reader: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_profile_website: { Args: { address: string }; Returns: boolean };
       is_school_domain_trusted: { Args: { domain: string }; Returns: boolean };
       is_social_provider: { Args: { provider: string }; Returns: boolean };
