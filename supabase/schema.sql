@@ -53657,20 +53657,15 @@ CREATE OR REPLACE FUNCTION "public"."sign_up_market_outcome"("country_code" "tex
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-declare
-  market_row public.markets;
 begin
-  -- Step 1: the invited test admits adults from anywhere (Q6b, Q6c).
+  -- Step 1: the invited test admits adults from anywhere (Q6b, Q6c), as before.
   if public.is_feature_enabled('invite_only') and public.is_feature_enabled('adults_only') then
     return 'ok';
   end if;
-  -- Step 2: a closed or unknown market is closed.
-  select * into market_row from public.markets where markets.country_code = sign_up_market_outcome.country_code;
-  if not found or not market_row.is_open then
-    return 'market_closed';
-  end if;
-  -- Step 3: the country's own ages (S1-E2-22).
-  if public.age_rule_outcome(birth_year, birth_month, country_code, region_code) in ('blocked', 'under_minimum') then
+  -- Step 2: every country is open (Robert, 30 Nov 2026); only the country's own ages can refuse
+  -- (S1-E2-22, MARKETS-1). An unknown country gets the default rule ('ZZ') through age_rule_for().
+  if public.age_rule_outcome(birth_year, birth_month, country_code, coalesce(region_code, ''))
+     in ('blocked', 'under_minimum') then
     return 'under_market_age';
   end if;
   return 'ok';
@@ -53681,7 +53676,7 @@ $$;
 ALTER FUNCTION "public"."sign_up_market_outcome"("country_code" "text", "birth_year" integer, "birth_month" integer, "region_code" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."sign_up_market_outcome"("country_code" "text", "birth_year" integer, "birth_month" integer, "region_code" "text") IS 'Whether someone this old may join from this country: ok, market_closed or under_market_age, from the country''s age rule (S1-E2-10, MARKETS-1).';
+COMMENT ON FUNCTION "public"."sign_up_market_outcome"("country_code" "text", "birth_year" integer, "birth_month" integer, "region_code" "text") IS 'Whether someone this old may join from this country: ok or under_market_age, from the country''s age rule; every country is open (S1-E2-10, MARKETS-1; Robert, 30 Nov 2026).';
 
 
 

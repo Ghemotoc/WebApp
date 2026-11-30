@@ -28,8 +28,8 @@ import { OpeningListForm } from './OpeningListForm';
  */
 export function NotOpenPage() {
   const { t, i18n } = useTranslation('auth');
-  // Asked only to name the country; whether sign-up is closed doesn't matter on this page.
-  const { country } = useSignUpMarket(false);
+  // Asked only to name the country.
+  const { country } = useSignUpMarket();
   const countryName =
     country === null
       ? null

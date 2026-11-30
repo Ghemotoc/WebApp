@@ -4,15 +4,15 @@
 -- - a token signed with the Vault secret and at most 10 minutes old gives the country; a forged,
 --   old or unsigned token gives none;
 -- - while invite_only and adults_only are on, a valid invite admits any country, unknown included;
--- - once sign-up is public: without an invite, a closed or unknown country is refused, an under-16
---   in Australia is refused, and nothing is stored (a working invite still lets someone in from a
---   closed country: INVITE-MARKET, Robert 26 Nov 2026, tested in 415);
+-- - once sign-up is public, without an invite, a country whose market isn't open and an unknown
+--   country both sign up, because every country is open (Robert, 30 Nov 2026); an under-16 in
+--   Australia is still refused by Australia's own age rule, and nothing is stored from it;
 -- - anyone reads the markets; nobody changes them through the API (allowed and denied).
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(16);
+select plan(17);
 
 -- The secret, as set by hand on staging (inside this test's transaction only).
 select vault.create_secret('test-signup-secret', 'signup_context_secret')
@@ -75,18 +75,18 @@ select lives_ok($$ select pg_temp.sign_up('from.gb@example.com', pg_temp.sign_up
 select lives_ok($$ select pg_temp.sign_up('unknown@example.com', pg_temp.sign_up_data(pg_temp.years_ago(30), null)) $$,
   'while invite_only and adults_only are on, an invite admits an unknown country, VPN or Tor (Q6b)');
 
--- 4. Once sign-up is public, for someone without an invite (a working invite lets them in from a
--- closed country: test 415). The waiting list is off here: with it on, a closed market waits on
--- the list instead (MARKETS-2b, test 357).
+-- 4. Once sign-up is public, for someone without an invite. The waiting list is off here (with it
+-- on, everyone waits on the ordinary list: test 357). Every country is open (Robert, 30 Nov 2026).
 update public.feature_flags set is_enabled = false where key in ('invite_only', 'adults_only', 'waitlist');
-select throws_ok($$ select pg_temp.sign_up('closed@example.com', pg_temp.sign_up_data(pg_temp.years_ago(30), pg_temp.token_for('GB', 5), null)) $$,
-  '23514', null, 'once public, a closed market is refused without an invite');
-select throws_ok($$ select pg_temp.sign_up('unknown.public@example.com', pg_temp.sign_up_data(pg_temp.years_ago(30), null, null)) $$,
-  '23514', null, 'once public, an unknown country counts as closed without an invite');
-update public.markets set status = 'open', legal_check = 'done' where country_code = 'AU';  -- is_open follows the status (S1-E11-05)
+select lives_ok($$ select pg_temp.sign_up('outside@example.com', pg_temp.sign_up_data(pg_temp.years_ago(30), pg_temp.token_for('GB', 5), null)) $$,
+  'once public, a country whose market isn''t open signs up without an invite');
+select lives_ok($$ select pg_temp.sign_up('unknown.public@example.com', pg_temp.sign_up_data(pg_temp.years_ago(30), null, null)) $$,
+  'once public, an unknown country signs up too');
 select is(public.sign_up_market_outcome('AU', pg_temp.years_ago(15)::integer), 'under_market_age',
-  'once public and open, Australia refuses an under-16 (Q19)');
-select is_empty($$ select id from auth.users where email in ('closed@example.com', 'unknown.public@example.com') $$,
+  'Australia''s own age rule still refuses an under-16 (Q19), open market or not');
+select throws_ok($$ select pg_temp.sign_up('young.au@example.com', pg_temp.sign_up_data(pg_temp.years_ago(15), pg_temp.token_for('AU', 5), null)) $$,
+  '23514', null, 'so an under-16 signing up from Australia is refused');
+select is_empty($$ select id from auth.users where email = 'young.au@example.com' $$,
   'nothing is kept from a refused sign-up');
 
 -- 5. Who reads and changes markets.
