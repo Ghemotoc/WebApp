@@ -292,7 +292,8 @@
       "uses": "Folosiri",
       "expires": "Expiră",
       "status": "Stare",
-      "madeBy": "Făcut de"
+      "madeBy": "Făcut de",
+      "link": "Link"
     },
     "status": {
       "active": "Activ",
@@ -303,8 +304,8 @@
     "form": {
       "label": "Link de invitație nou",
       "admits": "Câte persoane",
-      "admitsHint": "De la 1 la 50.",
-      "admitsOutOfRange": "Un link primește între 1 și 50 de persoane.",
+      "admitsHint": "De la 1 la 150.",
+      "admitsOutOfRange": "Un link primește între 1 și 150 de persoane.",
       "expires": "Expiră în",
       "days": {
         "1": "1 zi",
@@ -325,9 +326,14 @@
       "copy": "Copiază",
       "copied": "Copiat",
       "copyFailed": "Nu am putut copia. Selectează linkul și copiază-l tu.",
-      "copyNow": "Copiază-l acum.",
-      "notAgain": "Nu vom mai arăta acest link.",
+      "copyLater": "Îl poți copia din nou din listă cât timp e activ.",
       "dismiss": "L-am copiat"
+    },
+    "copy": {
+      "open": "Copiază linkul",
+      "openLabel": "Copiază linkul „{{note}}”",
+      "copied": "Copiat",
+      "failed": "Nu am putut copia. Selectează linkul și copiază-l tu."
     },
     "revoke": {
       "open": "Revocă",
@@ -339,7 +345,7 @@
     },
     "failures": {
       "not_allowed": "Doar un proprietar sau un administrator poate face sau revoca linkuri de invitație.",
-      "refused": "Nu s-a salvat. Un link primește între 1 și 50 de persoane, ține între 1 și 90 de zile, iar notița are cel mult 80 de caractere, fără adresă de email.",
+      "refused": "Nu s-a salvat. Un link primește între 1 și 150 de persoane, ține între 1 și 90 de zile, iar notița are cel mult 80 de caractere, fără adresă de email.",
       "unreachable": "Nu am putut ajunge la serverul nostru. Verifică-ți conexiunea și încearcă din nou."
     }
   },

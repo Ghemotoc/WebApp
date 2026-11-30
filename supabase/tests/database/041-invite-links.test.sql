@@ -2,9 +2,10 @@
 -- What it proves:
 -- - owner and admin make, list and revoke links; moderator, support, editor and members are
 --   refused (42501) and the read policy, now on the invites area, keeps refusing them;
--- - the limits: 1 to 50 people, 1 to 90 days, a note of at most 80 characters and never an "@";
--- - the code is returned once and stored only as its hash; the list never shows a code or who
---   used a link, only the note, the uses, the expiry, the status and the maker;
+-- - the limits: 1 to 150 people (Robert, 30 Nov 2026; was 50), 1 to 90 days, a note of at most 80 characters and never an "@";
+-- - sign-up checks the code's hash, never the code itself; the list never shows who used a link,
+--   only the note, the uses, the expiry, the status and the maker (the link code it also returns
+--   while active is tested in 439);
 -- - the statuses active, used_up, expired and revoked;
 -- - make and revoke each write one audit row as the admin; a second revoke changes nothing;
 -- - using a place writes invite.redeemed as the new account (its user ID, never its email), and
@@ -68,7 +69,7 @@ select isnt((select code from made where name = 'one_use'), (select code from ma
 select ok((select expires_at from made where name = 'one_use') between now() + interval '13 days 23 hours' and now() + interval '14 days 1 hour',
   'the link expires in the number of days asked for');
 select throws_ok($$ select * from public.admin_create_invite(0, 14) $$, '23514', null, 'a link admits at least 1 person');
-select throws_ok($$ select * from public.admin_create_invite(51, 14) $$, '23514', null, 'a link admits at most 50 people');
+select throws_ok($$ select * from public.admin_create_invite(151, 14) $$, '23514', null, 'a link admits at most 150 people');
 select throws_ok($$ select * from public.admin_create_invite(1, 91) $$, '23514', null, 'a link lasts at most 90 days');
 select throws_ok($$ select * from public.admin_create_invite(1, 14, 'ana@example.com') $$, '23514', null,
   'a note with an email address is refused');
@@ -80,11 +81,11 @@ select throws_ok($$ select * from public.admin_create_invite(1, 14, repeat('x', 
 select is_empty(
   $$ select 1 from public.invites where code_hash = (select code from made where name = 'one_use')
        or note like '%' || (select replace(code, '-', '') from made where name = 'one_use') || '%' $$,
-  'the code is never stored in the clear');
+  'the hash column never holds the code itself, and the note never holds it');
 select is(
   (select code_hash from public.invites where id = (select invite_id from made where name = 'one_use')),
   public.invite_code_hash((select code from made where name = 'one_use')),
-  'only the hash of the code is stored');
+  'the hash of the code is what sign-up checks');
 select results_eq(
   $$ select note, max_uses, use_count, status, made_by_handle from public.admin_list_invites()
      where id = (select invite_id from made where name = 'one_use') $$,
