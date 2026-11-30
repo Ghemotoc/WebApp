@@ -76,7 +76,9 @@ function LanguageRow({ language }: { language: StoryLanguage }) {
         className="px-3 py-1 text-left align-top type-label font-semibold text-ink-heading max-md:px-0 md:py-3"
       >
         <span className="flex flex-wrap items-center gap-2 md:flex-col md:items-start md:gap-0">
-          <span {...languageAttributes(language.languageCode)}>{languageOwnName(language.languageCode)}</span>
+          <span {...languageAttributes(language.languageCode)}>
+            {languageOwnName(language.languageCode)}
+          </span>
           {/* CALM-9c: "Original" is a quiet word under the language, not a pill. */}
           {language.isFirstEdition && (
             <span className="type-meta font-normal text-ink-muted">{t('table.original')}</span>

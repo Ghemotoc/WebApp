@@ -28,7 +28,10 @@ export function NoPreviewNotice({ preview }: { preview: HiddenStoryPreview }) {
   return (
     <div className="flex flex-col gap-6">
       <title>{preview.title}</title>
-      <h1 {...languageAttributes(preview.languageCode)} className="m-0 type-title lg:type-display break-words">
+      <h1
+        {...languageAttributes(preview.languageCode)}
+        className="m-0 type-title lg:type-display break-words"
+      >
         {preview.title}
       </h1>
       {preview.writerName === null ? null : (

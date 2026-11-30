@@ -78,7 +78,10 @@ export function StatsBars({ rows, view, itemHeading }: StatsBarsProps) {
     <ul className="m-0 flex list-none flex-col gap-2 p-0">
       {rows.map((row) => (
         <li key={row.key} className="grid grid-cols-[minmax(0,8rem)_1fr_auto] items-center gap-3">
-          <span {...languageAttributes(row.lang)} className="type-label font-semibold text-ink-heading">
+          <span
+            {...languageAttributes(row.lang)}
+            className="type-label font-semibold text-ink-heading"
+          >
             {row.label}
           </span>
           <span aria-hidden="true" className="h-2">

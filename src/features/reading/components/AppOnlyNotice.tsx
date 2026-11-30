@@ -28,7 +28,10 @@ export function AppOnlyNotice({ chapter }: { chapter: ReaderChapter }) {
   return (
     <div className="flex flex-col gap-6">
       <title>{chapter.story.title}</title>
-      <h1 {...languageAttributes(chapter.story.languageCode)} className="m-0 type-title lg:type-display break-words">
+      <h1
+        {...languageAttributes(chapter.story.languageCode)}
+        className="m-0 type-title lg:type-display break-words"
+      >
         {chapter.story.title}
       </h1>
       <section

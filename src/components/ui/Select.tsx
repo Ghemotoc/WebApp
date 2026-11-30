@@ -117,7 +117,12 @@ function labelLayout(isLabelVisible: boolean, isLabelAbove: boolean, isLabelStro
  */
 function SelectOptions({ options }: { options: SelectOption[] }) {
   return options.map((option) => (
-    <option key={option.value} value={option.value} {...languageAttributes(option.lang)} disabled={option.isDisabled}>
+    <option
+      key={option.value}
+      value={option.value}
+      {...languageAttributes(option.lang)}
+      disabled={option.isDisabled}
+    >
       {option.label}
     </option>
   ));

@@ -63,7 +63,11 @@ export function LanguageSettingsSection() {
           {t('language.settingsLegend')}
         </legend>
         {options.map((option) => (
-          <label key={option.value} className={choiceRowClassName} {...languageAttributes(option.lang)}>
+          <label
+            key={option.value}
+            className={choiceRowClassName}
+            {...languageAttributes(option.lang)}
+          >
             <input
               type="radio"
               name="settings-language"

@@ -102,7 +102,10 @@ function HeroPoints({ points }: { points: string[] }) {
  */
 export function HomeHero({ page, language }: HomeHeroProps) {
   return (
-    <header {...languageAttributes(language)} className="flex flex-wrap items-center gap-8 lg:gap-16">
+    <header
+      {...languageAttributes(language)}
+      className="flex flex-wrap items-center gap-8 lg:gap-16"
+    >
       {/* Step 1: the words, on the left (or on top on narrow screens). */}
       <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-6">
         <Eyebrow>{withBrand(page.eyebrow)}</Eyebrow>

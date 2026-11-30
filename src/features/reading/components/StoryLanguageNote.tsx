@@ -154,12 +154,18 @@ export function AboutEditionCard({ story }: { story: StoryPageData }) {
             {
               label: t('about.originalLanguage'),
               value: (
-                <span {...languageAttributes(facts.originalLanguage)}>{languageOwnName(facts.originalLanguage)}</span>
+                <span {...languageAttributes(facts.originalLanguage)}>
+                  {languageOwnName(facts.originalLanguage)}
+                </span>
               ),
             },
             {
               label: t('about.thisEdition'),
-              value: <span {...languageAttributes(story.languageCode)}>{languageOwnName(story.languageCode)}</span>,
+              value: (
+                <span {...languageAttributes(story.languageCode)}>
+                  {languageOwnName(story.languageCode)}
+                </span>
+              ),
             },
             ...translatorRows,
             ...rightsRows,

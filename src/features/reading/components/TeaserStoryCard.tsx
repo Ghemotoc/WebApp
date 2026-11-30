@@ -86,7 +86,10 @@ export function TeaserStoryCard({ story, chapterNumber, lastChapterNumber }: Tea
           <strong className="font-semibold text-ink-heading">{story.writer.displayName}</strong>
         </p>
         {story.blurb !== '' && (
-          <p {...languageAttributes(story.languageCode)} className="m-0 type-body leading-[1.6] text-ink-muted">
+          <p
+            {...languageAttributes(story.languageCode)}
+            className="m-0 type-body leading-[1.6] text-ink-muted"
+          >
             {story.blurb}
           </p>
         )}

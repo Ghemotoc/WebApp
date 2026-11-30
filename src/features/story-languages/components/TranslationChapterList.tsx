@@ -38,7 +38,10 @@ function ChapterRow({ chapter, originalLanguageCode, isOpening, onOpen }: Chapte
         <span className="type-meta font-semibold text-ink-muted">
           {t('chapters.chapterNumber', { number: chapter.number })}
         </span>
-        <span {...languageAttributes(originalLanguageCode)} className="font-semibold break-words text-ink-heading">
+        <span
+          {...languageAttributes(originalLanguageCode)}
+          className="font-semibold break-words text-ink-heading"
+        >
           {chapter.originalTitle === '' ? t('chapters.untitled') : chapter.originalTitle}
         </span>
       </div>

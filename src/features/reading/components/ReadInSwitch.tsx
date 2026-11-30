@@ -149,7 +149,9 @@ function EditionLink(props: {
       >
         {edition.isCurrent && <ActionIcon name="check" size={16} className="flex-none" />}
         <span className="min-w-0">
-          <span {...languageAttributes(edition.languageCode)}>{languageOwnName(edition.languageCode)}</span>
+          <span {...languageAttributes(edition.languageCode)}>
+            {languageOwnName(edition.languageCode)}
+          </span>
           <EditionNote edition={edition} />
         </span>
       </Link>
