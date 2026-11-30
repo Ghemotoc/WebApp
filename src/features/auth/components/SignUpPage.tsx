@@ -14,14 +14,13 @@
  * What it reads: the public flags (useFeatureFlags), the invite (useInviteCheck), the current terms
  * and privacy notice (useLegalVersions, so the sign-up records the versions shown) and the
  * country of the connection with its market (useSignUpMarket, S1-E2-10), which starts the
- * country picker, and the age rules by country (useAgeRules, MARKETS-1). Every country is open
- * (Robert, 30 Nov 2026), so useSignUpMarket never reports a closed one and the /not-open and
- * "waits for its country" branches below no longer happen; they stay until a follow-up removes
- * them with the opening list (MARKETS-2b, S1-E11-32; INVITE-MARKET).
+ * country picker, and the age rules by country (useAgeRules, MARKETS-1). Every country may sign
+ * up (Robert, 30 Nov 2026), so there is no "not open in your country" page and no waiting for a
+ * country to open any more (MARKETS-3; they were MARKETS-2b, S1-E11-32 and INVITE-MARKET).
  */
 import { useTranslation } from 'react-i18next';
 import { useEffect } from 'react';
-import { Link, Navigate, useParams, useSearchParams } from 'react-router';
+import { Link, useParams, useSearchParams } from 'react-router';
 
 import { PageContainer } from '@/components/ui/PageContainer';
 import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
@@ -106,44 +105,13 @@ function inviteGateReason(
 }
 
 /**
- * Works out whether this sign-up joins the waiting list and which code it uses.
- *
- * From a country that isn't open yet, a code doesn't skip the queue (MARKETS-2b, S1-E11-32): the
- * code is left unused and the person waits on the list with their country until it opens.
- *
- * @param isWaitlistOn - whether the waiting list is on
- * @param isMarketClosed - whether the connection's country is closed or unknown, once public
- * @param inviteCode - the code from the address, or null
- * @returns waitsForMarket, the code sign-up uses (or null) and whether it joins the list
- */
-function waitlistChoice(isWaitlistOn: boolean, isMarketClosed: boolean, inviteCode: string | null) {
-  const waitsForMarket = isWaitlistOn && isMarketClosed;
-  const codeUsed = waitsForMarket ? null : inviteCode;
-  return { waitsForMarket, codeUsed, joinsWaitlist: isWaitlistOn && codeUsed === null };
-}
-
-/**
- * Picks the line under the heading.
- *
- * @param joinsWaitlist - whether this sign-up joins the waiting list
- * @param waitsForMarket - whether the country isn't open yet (MARKETS-2b)
- * @returns the locale key
- */
-function signUpSubheadingKey(joinsWaitlist: boolean, waitsForMarket: boolean): string {
-  if (waitsForMarket) return 'signUp.waitlist.closedMarket';
-  if (joinsWaitlist) return 'signUp.waitlist.subheading';
-  return 'signUp.subheading';
-}
-
-/**
- * The card's heading and the line under it (no eyebrow since CALM-9e, board H01): sign-up, the waiting list, or the waiting list
- * for a country that isn't open yet (MARKETS-2b).
+ * The card's heading and the line under it (no eyebrow since CALM-9e, board H01): sign-up, or the
+ * waiting list (WAITLIST-1).
  *
  * @param props.joinsWaitlist - whether this sign-up joins the waiting list
- * @param props.waitsForMarket - whether the country isn't open yet
  * @returns the heading block
  */
-function SignUpHeading(props: { joinsWaitlist: boolean; waitsForMarket: boolean }) {
+function SignUpHeading(props: { joinsWaitlist: boolean }) {
   const { t } = useTranslation('auth');
   return (
     <div className="flex flex-col gap-2">
@@ -151,7 +119,7 @@ function SignUpHeading(props: { joinsWaitlist: boolean; waitsForMarket: boolean 
         {t(props.joinsWaitlist ? 'signUp.waitlist.heading' : 'signUp.heading')}
       </h2>
       <p className="m-0 text-ink-muted">
-        {t(signUpSubheadingKey(props.joinsWaitlist, props.waitsForMarket))}
+        {t(props.joinsWaitlist ? 'signUp.waitlist.subheading' : 'signUp.subheading')}
       </p>
     </div>
   );
@@ -181,21 +149,15 @@ export function SignUpPage() {
   // The waiting list (WAITLIST-1): while on, a code skips the queue and nobody needs one.
   const isWaitlistOn = flags.isOn('waitlist', false);
   const isAdultsOnly = flags.isOn('adults_only', true);
-  // The country of the connection (S1-E2-10) and the invite; a working invite opens a country
-  // that isn't open yet (INVITE-MARKET).
+  // The country of the connection (S1-E2-10) and the invite from the address.
   const place = useInviteAndMarket(code, { isInviteOnly, isWaitlistOn, isAdultsOnly });
   const { market, invite, inviteCode } = place;
-  const isClosedNow = place.isClosedHere && !place.isCheckingInvite;
-  const { waitsForMarket, codeUsed, joinsWaitlist } = waitlistChoice(
-    isWaitlistOn,
-    isClosedNow,
-    inviteCode,
-  );
+  const codeUsed = inviteCode;
+  // While the waiting list is on, a sign-up without a code joins it (WAITLIST-1).
+  const joinsWaitlist = isWaitlistOn && codeUsed === null;
   const { context, legalFailed } = useSignUpContext(codeUsed, market, isWaitlistOn);
   const form = useSignUpForm(context, isAdultsOnly);
   const gateReason = inviteGateReason(isInviteOnly && !isWaitlistOn, codeUsed, invite);
-  // With the waiting list off, a closed or unknown country sees the "not open yet" page instead.
-  if (isClosedNow && !isWaitlistOn) return <Navigate to="/not-open" replace />;
 
   return (
     <PageContainer className="tmc-rise flex flex-col pt-12 pb-6">
@@ -207,7 +169,7 @@ export function SignUpPage() {
           className="flex w-full max-w-[480px] flex-col gap-4 justify-self-center rounded-card border border-border bg-surface p-8 shadow-card"
         >
           <SignUpSteps includesAgeCheck={!isAdultsOnly} />
-          <SignUpHeading joinsWaitlist={joinsWaitlist} waitsForMarket={waitsForMarket} />
+          <SignUpHeading joinsWaitlist={joinsWaitlist} />
           <SignUpCardFlow
             gateReason={gateReason}
             inviteCode={codeUsed}
