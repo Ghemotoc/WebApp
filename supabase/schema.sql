@@ -39729,7 +39729,7 @@ COMMENT ON FUNCTION "public"."play_cast_problem"("cast_list" "jsonb") IS 'Intern
 CREATE OR REPLACE FUNCTION "public"."popular_in_countries_with_members"() RETURNS SETOF "text"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
-    AS $$
+    AS $_$
   -- Step 1: the countries on the setting, with their place in it so the order is kept.
   with listed as (
     select listed_country.code, listed_country.place
@@ -39752,7 +39752,7 @@ CREATE OR REPLACE FUNCTION "public"."popular_in_countries_with_members"() RETURN
         and not public.is_classics_account(profiles.id)
     )
   order by listed.place;
-$$;
+$_$;
 
 
 ALTER FUNCTION "public"."popular_in_countries_with_members"() OWNER TO "postgres";
