@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { ManagedChapter } from '../api/manageChapters';
 import { chapterCounts, type ChapterCounts, type StoryReads } from '../lib/chapterStats';
+import { useManageChaptersTranslation } from '../registerManageChaptersTranslations';
 
 /** One number: its label, the value and the line under it. */
 interface StatContent {
@@ -51,14 +52,14 @@ function Stat({ stat }: { stat: StatContent }) {
  * @returns the line
  */
 function chaptersNote(t: ReturnType<typeof useTranslation>['t'], counts: ChapterCounts): string {
-  if (counts.total === 0) return t('manageChapters.stats.noChapters');
-  const parts = [t('manageChapters.stats.out', { count: counts.published })];
-  if (counts.drafts > 0) parts.push(t('manageChapters.stats.drafts', { count: counts.drafts }));
+  if (counts.total === 0) return t('manageChapters:stats.noChapters');
+  const parts = [t('manageChapters:stats.out', { count: counts.published })];
+  if (counts.drafts > 0) parts.push(t('manageChapters:stats.drafts', { count: counts.drafts }));
   if (counts.scheduled > 0) {
-    parts.push(t('manageChapters.stats.scheduled', { count: counts.scheduled }));
+    parts.push(t('manageChapters:stats.scheduled', { count: counts.scheduled }));
   }
   if (counts.unpublished > 0) {
-    parts.push(t('manageChapters.stats.unpublished', { count: counts.unpublished }));
+    parts.push(t('manageChapters:stats.unpublished', { count: counts.unpublished }));
   }
   return parts.join(', ');
 }
@@ -90,7 +91,7 @@ function readsValue(
  * @returns the section with its description list
  */
 export function ChapterStats({ chapters, reads, completionStatus }: ChapterStatsProps) {
-  const { t, i18n } = useTranslation('writing');
+  const { t, i18n } = useManageChaptersTranslation();
   const counts = chapterCounts(chapters);
   // "31.4k" in English, "31,4 K" in Romanian: the language's own short form.
   const compact = new Intl.NumberFormat(i18n.language, {
@@ -99,34 +100,34 @@ export function ChapterStats({ chapters, reads, completionStatus }: ChapterStats
   });
   const stats: StatContent[] = [
     {
-      label: t('manageChapters.stats.chapters'),
+      label: t('manageChapters:stats.chapters'),
       value: String(counts.total),
       note: chaptersNote(t, counts),
     },
     {
-      label: t('manageChapters.stats.words'),
+      label: t('manageChapters:stats.words'),
       value: compact.format(counts.publishedWords),
       note:
         counts.published === 0
-          ? t('manageChapters.stats.noneOut')
-          : t('manageChapters.stats.chaptersOut', { count: counts.published }),
+          ? t('manageChapters:stats.noneOut')
+          : t('manageChapters:stats.chaptersOut', { count: counts.published }),
     },
     {
-      label: t('manageChapters.stats.reads'),
+      label: t('manageChapters:stats.reads'),
       value: readsValue(t, reads, compact),
-      note: t('manageChapters.stats.allTime'),
+      note: t('manageChapters:stats.allTime'),
     },
     {
-      label: t('manageChapters.stats.status'),
+      label: t('manageChapters:stats.status'),
       value: t(`status.${completionStatus}`),
       note:
         counts.markedLastNumber === null
-          ? t('manageChapters.stats.noLast')
-          : t('manageChapters.stats.lastIs', { number: counts.markedLastNumber }),
+          ? t('manageChapters:stats.noLast')
+          : t('manageChapters:stats.lastIs', { number: counts.markedLastNumber }),
     },
   ];
   return (
-    <section aria-label={t('manageChapters.stats.label')}>
+    <section aria-label={t('manageChapters:stats.label')}>
       <dl className="m-0 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {stats.map((stat) => (
           <Stat key={stat.label} stat={stat} />

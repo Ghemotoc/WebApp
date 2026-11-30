@@ -26,6 +26,7 @@ import type { ManagedChapter } from '../api/manageChapters';
 import type { ChapterChange } from '../hooks/useManageChapters';
 
 import { ArrowEarlierIcon, ArrowLaterIcon } from './ManageChaptersIcons';
+import { useManageChaptersTranslation } from '../registerManageChaptersTranslations';
 
 /** What the actions need. */
 export interface ChapterRowActionsProps {
@@ -85,14 +86,14 @@ function publishItem(
   if (chapter.state === 'published') {
     return {
       key: 'unpublish',
-      label: t('manageChapters.unpublish'),
+      label: t('manageChapters:unpublish'),
       onSelect: () => props.onChange({ kind: 'unpublish', code: chapter.code }),
     };
   }
   if (chapter.state !== 'unpublished') return null;
   return {
     key: 'publish-again',
-    label: t('manageChapters.publishAgain'),
+    label: t('manageChapters:publishAgain'),
     onSelect: () => props.onChange({ kind: 'publish', code: chapter.code }),
   };
 }
@@ -115,7 +116,7 @@ function moreItems(
   if (number > 1 && !props.isBusy) {
     items.push({
       key: 'earlier',
-      label: t('manageChapters.earlier'),
+      label: t('manageChapters:earlier'),
       onlyOnPhones: true,
       onSelect: () => props.onChange({ kind: 'move', code: chapter.code, direction: -1 }),
     });
@@ -123,34 +124,34 @@ function moreItems(
   if (!props.isLast && !props.isBusy) {
     items.push({
       key: 'later',
-      label: t('manageChapters.later'),
+      label: t('manageChapters:later'),
       onlyOnPhones: true,
       onSelect: () => props.onChange({ kind: 'move', code: chapter.code, direction: 1 }),
     });
   }
   // Step 2: the chapter's own actions.
-  items.push({ key: 'rename', label: t('manageChapters.rename'), onSelect: props.onStartRename });
+  items.push({ key: 'rename', label: t('manageChapters:rename'), onSelect: props.onStartRename });
   items.push({
     key: 'preview',
-    label: t('manageChapters.preview'),
+    label: t('manageChapters:preview'),
     to: `${editorAddress}?preview`,
   });
   if (chapter.state !== 'published') {
     const scheduleLabel =
       chapter.state === 'scheduled'
-        ? t('manageChapters.changeSchedule')
-        : t('manageChapters.schedule');
+        ? t('manageChapters:changeSchedule')
+        : t('manageChapters:schedule');
     items.push({ key: 'schedule', label: scheduleLabel, to: `${editorAddress}?publish=later` });
   }
   const publishToggle = publishItem(props, t);
   if (publishToggle !== null) items.push(publishToggle);
   if (chapter.state === 'published') {
-    items.push({ key: 'copy', label: t('manageChapters.copyLink'), onSelect: props.onCopyLink });
+    items.push({ key: 'copy', label: t('manageChapters:copyLink'), onSelect: props.onCopyLink });
   }
   // Step 3: Delete is always last, in the danger ink.
   items.push({
     key: 'delete',
-    label: t('manageChapters.delete'),
+    label: t('manageChapters:delete'),
     isDanger: true,
     onSelect: props.onAskDelete,
   });
@@ -163,19 +164,19 @@ function moreItems(
  * @returns the arrows, Edit and More
  */
 export function ChapterRowActions(props: ChapterRowActionsProps) {
-  const { t } = useTranslation('writing');
+  const { t } = useManageChaptersTranslation();
   const { chapter, number } = props;
   return (
     <div className="flex flex-none items-center gap-1">
       <ArrowButton
-        label={t('manageChapters.moveUp', { number })}
+        label={t('manageChapters:moveUp', { number })}
         isOff={number === 1 || props.isBusy}
         onMove={() => props.onChange({ kind: 'move', code: chapter.code, direction: -1 })}
       >
         <ArrowEarlierIcon />
       </ArrowButton>
       <ArrowButton
-        label={t('manageChapters.moveDown', { number })}
+        label={t('manageChapters:moveDown', { number })}
         isOff={props.isLast || props.isBusy}
         onMove={() => props.onChange({ kind: 'move', code: chapter.code, direction: 1 })}
       >
@@ -186,10 +187,10 @@ export function ChapterRowActions(props: ChapterRowActionsProps) {
         draggable={false}
         className={buttonClassName({ variant: 'secondary' })}
       >
-        {t('manageChapters.edit')}
+        {t('manageChapters:edit')}
       </Link>
       <MoreMenu
-        label={t('manageChapters.more', { number })}
+        label={t('manageChapters:more', { number })}
         items={moreItems(props, t)}
         triggerRef={props.moreButtonRef}
       />

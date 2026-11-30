@@ -6,7 +6,7 @@
  * GAPS-11 adds the note for a chapter whose number changed ("was chapter 13").
  *
  * Who calls it: ChapterList, ManagedChapterRow and RecentlyDeletedChapters.
- * What it calls: i18next's t() for the words (writing.json, manageChapters.*) and
+ * What it calls: i18next's t() for the words (manageChapters.json, through "manageChapters:" keys) and
  * src/lib/local-time.ts and src/lib/romania-time.ts for the dates and a scheduled chapter's
  * time, all on the writer's own clock (Robert, 20 Nov 2026, 18:19 and 18:36 UTC). Kept apart from the components so it can be tested on its own.
  */
@@ -46,11 +46,11 @@ export function shortLocalDate(isoTime: string, language: string): string {
  * @returns for example "6 published, 1 draft, 1 scheduled"
  */
 export function chapterSummary(t: TFunction, chapters: ManagedChapter[]): string {
-  if (chapters.length === 0) return t('manageChapters.noChapters');
+  if (chapters.length === 0) return t('manageChapters:noChapters');
   const parts = summaryOrder.flatMap((state) => {
     const count = chapters.filter((chapter) => chapter.state === state).length;
     if (count === 0 && state !== 'published') return [];
-    return [t(`manageChapters.summary.${state}`, { count })];
+    return [t(`manageChapters:summary.${state}`, { count })];
   });
   return parts.join(', ');
 }
@@ -74,7 +74,7 @@ export interface RowFactOptions {
  * @returns the words
  */
 function dayText(t: TFunction, isoTime: string, options: RowFactOptions): string {
-  if (localDaysBetween(new Date(isoTime), options.now) === 0) return t('manageChapters.row.today');
+  if (localDaysBetween(new Date(isoTime), options.now) === 0) return t('manageChapters:row.today');
   return shortLocalDate(isoTime, options.language);
 }
 
@@ -83,7 +83,7 @@ function publishedFacts(t: TFunction, chapter: ManagedChapter, options: RowFactO
   const facts: MetaFact[] = [{ text: dayText(t, chapter.firstPublishedAt ?? '', options) }];
   if (chapter.editedAt !== null) {
     const date = shortLocalDate(chapter.editedAt, options.language);
-    facts.push({ text: t('manageChapters.meta.edited', { date }) });
+    facts.push({ text: t('manageChapters:meta.edited', { date }) });
   }
   return facts;
 }
@@ -104,19 +104,19 @@ function whenFacts(t: TFunction, chapter: ManagedChapter, options: RowFactOption
       return publishedFacts(t, chapter, options);
     case 'scheduled': {
       const when = formatLocalDateTime(new Date(chapter.scheduledFor ?? ''), options.language);
-      return [{ text: t('manageChapters.row.goesLive', { when }) }];
+      return [{ text: t('manageChapters:row.goesLive', { when }) }];
     }
     case 'unpublished':
       return [
         { text: dayText(t, chapter.unpublishedAt ?? '', options) },
-        { text: t('manageChapters.row.notOpen') },
-        { text: t('manageChapters.row.commentsKept') },
+        { text: t('manageChapters:row.notOpen') },
+        { text: t('manageChapters:row.commentsKept') },
       ];
     case 'draft':
       if (chapter.draftSavedAt === null) return [];
       return [
         {
-          text: t('manageChapters.meta.saved', { date: dayText(t, chapter.draftSavedAt, options) }),
+          text: t('manageChapters:meta.saved', { date: dayText(t, chapter.draftSavedAt, options) }),
         },
       ];
   }
@@ -140,17 +140,17 @@ export function chapterRowFacts(
 ): MetaFact[] {
   // Step 1: the state, then when, then the words.
   const facts: MetaFact[] = [
-    { text: t(`manageChapters.state.${chapter.state}`), kind: 'state' },
+    { text: t(`manageChapters:state.${chapter.state}`), kind: 'state' },
     ...whenFacts(t, chapter, options),
-    { text: t('manageChapters.meta.words', { count: chapter.wordCount }) },
+    { text: t('manageChapters:meta.words', { count: chapter.wordCount }) },
   ];
   // Step 2: what only some chapters have.
   if (chapter.state === 'published' && options.likes !== null && options.likes > 0) {
-    facts.push({ text: t('manageChapters.row.likes', { count: options.likes }) });
+    facts.push({ text: t('manageChapters:row.likes', { count: options.likes }) });
   }
   const movedNote = chapterMovedNote(t, chapter);
   if (movedNote !== null) facts.push({ text: movedNote });
-  if (chapter.isMarkedLast) facts.push({ text: t('manageChapters.row.lastChapter') });
+  if (chapter.isMarkedLast) facts.push({ text: t('manageChapters:row.lastChapter') });
   return facts;
 }
 
@@ -172,8 +172,8 @@ export function deletedFacts(
   const daysGone = localDaysBetween(new Date(deletedAt), options.now);
   const daysLeft = Math.max(CONTENT_PURGE_DAYS - daysGone, 0);
   return [
-    { text: t('manageChapters.deleted.deletedOn', { date: day }) },
-    { text: t('manageChapters.deleted.daysLeft', { count: daysLeft }) },
+    { text: t('manageChapters:deleted.deletedOn', { date: day }) },
+    { text: t('manageChapters:deleted.daysLeft', { count: daysLeft }) },
   ];
 }
 
@@ -190,6 +190,6 @@ export function deletedFacts(
 export function chapterMovedNote(t: TFunction, chapter: ManagedChapter): string | null {
   // No move on record, or the list already shows it back at its old number.
   if (chapter.wasPosition === null || chapter.wasPosition === chapter.position) return null;
-  const key = chapter.wasPicked ? 'manageChapters.row.movedFrom' : 'manageChapters.row.wasChapter';
+  const key = chapter.wasPicked ? 'manageChapters:row.movedFrom' : 'manageChapters:row.wasChapter';
   return t(key, { number: chapter.wasPosition });
 }
