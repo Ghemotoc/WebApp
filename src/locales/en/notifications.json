@@ -134,7 +134,8 @@
     "reading_list": "your bookshelf",
     "class_point_note": "your note with class points",
     "class_teacher_note": "your note on a pupil’s work",
-    "class_competition": "your class competition"
+    "class_competition": "your class competition",
+    "story_series": "your series name"
   },
   "decisions": {
     "no_action": "a moderator checked a report about {{item}} and took no action, so nothing changes.",

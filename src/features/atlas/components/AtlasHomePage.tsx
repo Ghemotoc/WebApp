@@ -7,14 +7,16 @@
  * not, and the newest edit comes first (story 6.1; my_story_plans() sorts them). A row's title
  * opens that story's plan on At a glance. New story goes to the usual New story form, which comes
  * back to the new story's plan (S1-E17-01). A writer with no stories yet gets "Plan a first
- * story". Only the writer sees any of it.
+ * story". Make a series (PREMIUM-2a, board E39) opens MakeSeriesDialog. Only the writer sees any of it.
  * Who calls it: src/app/router.tsx. What it calls: useMyStories (titles, genres and covers),
  * useMyStoryPlans → my_story_plans() (the plans' own fields), StoryPlanRow.
  */
+import { useState } from 'react';
 import { Link } from 'react-router';
 
 import { automaticCoverFor, designsForRow } from '@/components/covers/automaticCover';
 import { ActionIcon } from '@/components/icons/ActionIcon';
+import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
@@ -26,6 +28,7 @@ import type { StoryPlanSummary } from '../api/storyPlanList';
 import { useMyStoryPlans } from '../hooks/useMyStoryPlans';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
+import { MakeSeriesDialog } from './MakeSeriesDialog';
 import { StoryPlanRow } from './StoryPlanRow';
 
 /** Where New story goes: the usual form, coming back to the new story's plan (S1-E17-01). */
@@ -53,11 +56,13 @@ function rowsInOrder(stories: MyStory[], plans: StoryPlanSummary[]): PlanRowData
   return rows;
 }
 
-/** The title, the lead line, New story and the private note (board E20's header). */
+/** The title, the lead line, New story, Make a series (E39) and the private note (board E20's header). */
 function HomeHeader() {
   const { t } = useAtlasTranslation();
+  const [isMakingSeries, setIsMakingSeries] = useState(false);
   return (
     <div className="flex flex-col gap-3">
+      <MakeSeriesDialog isOpen={isMakingSeries} onClose={() => setIsMakingSeries(false)} />
       <header>
         <h1 className="m-0 type-title lg:type-display text-ink-heading">{t('home.heading')}</h1>
         <p className="m-0 mt-2 max-w-[60ch] type-body text-ink-muted">{t('home.lead')}</p>
@@ -69,6 +74,15 @@ function HomeHeader() {
             <ActionIcon name="plus" />
             {t('switcher.newStory')}
           </Link>
+          {/* PREMIUM-2a, board E39. The quiet style: New story stays the one main button. */}
+          <Button
+            variant="secondary"
+            className="rounded-full px-6"
+            onClick={() => setIsMakingSeries(true)}
+          >
+            <ActionIcon name="book" />
+            {t('series.make')}
+          </Button>
         </div>
       </header>
       <p className="m-0 inline-flex items-center gap-2 type-meta">

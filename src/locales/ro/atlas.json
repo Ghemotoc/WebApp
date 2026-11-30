@@ -1021,5 +1021,84 @@
   },
   "glance": {
     "editedRecently": "Modificate recent"
+  },
+  "series": {
+    "make": "Fă o serie",
+    "status": {
+      "ongoing": "În curs",
+      "completed": "Terminată"
+    },
+    "rating": {
+      "all_ages": "Toate vârstele",
+      "13_plus": "13+",
+      "16_plus": "16+",
+      "18_plus": "18+"
+    },
+    "bookNumber": "Cartea {{number}}",
+    "chapters_one": "{{count}} capitol",
+    "chapters_few": "{{count}} capitole",
+    "chapters_other": "{{count}} de capitole",
+    "premiumSentence": "Seriile vor face parte din premium mai târziu.",
+    "premiumNote": "Seriile fac parte din premium.",
+    "changeFailed": "Nu s-a salvat. Verifică conexiunea și încearcă din nou.",
+    "dialog": {
+      "lead": "Cărțile dintr-o serie au un singur Atlas: un personaj sau un loc se scrie o dată și rămâne la fel în fiecare carte.",
+      "name": "Numele seriei",
+      "nameHint": "Până la 120 de caractere. Cititorii îl văd pe fiecare carte și pe pagina seriei.",
+      "nameRequired": "Dă-i seriei un nume.",
+      "nameTooLong": "Numele unei serii are cel mult 120 de caractere.",
+      "suggestion": "{{count}} planuri numesc deja seria „{{name}}”. Cărțile lor sunt bifate mai jos.",
+      "books": "Poveștile din serie, în ordine",
+      "booksNote": "Poveștile scrise de tine. O poveste poate fi într-o singură serie.",
+      "booksRequired": "Bifează cel puțin o poveste.",
+      "inOther": "În „{{name}}”",
+      "earlier": "Mai devreme: {{title}}",
+      "later": "Mai târziu: {{title}}",
+      "next": "Mai departe: ce aduc cărțile",
+      "cancel": "Renunță",
+      "failed": "Seria nu s-a făcut. Verifică conexiunea și încearcă din nou.",
+      "inAnotherSeries": "Una dintre aceste povești e deja într-o serie."
+    },
+    "atlas": {
+      "documentTitle": "{{name}} · Atlasul poveștii",
+      "eyebrow": "Serie",
+      "lead": "Un singur Atlas pentru fiecare carte din serie. Schimbi un personaj al seriei în orice carte și fiecare carte arată schimbarea.",
+      "addStory": "Adaugă o poveste",
+      "seriesPage": "Pagina seriei",
+      "settings": "Setările seriei",
+      "books": "Cărțile, în ordine",
+      "notFound": "Nu există o asemenea serie în Atlasul tău.",
+      "earlier": "Mai devreme: {{title}}",
+      "later": "Mai târziu: {{title}}"
+    },
+    "add": {
+      "lead": "Alege una dintre poveștile tale care nu e încă într-o serie. Se adaugă la sfârșit.",
+      "none": "Nicio poveste de-a ta nu se mai poate adăuga: fiecare e deja într-o serie.",
+      "add": "Adaugă",
+      "close": "Închide"
+    },
+    "settingsPanel": {
+      "save": "Salvează numele",
+      "saved": "Numele s-a salvat.",
+      "showToReaders": "Arată pagina seriei cititorilor",
+      "remove": "Scoate",
+      "removeLabel": "Scoate {{title}} din serie",
+      "removeNote": "O poveste scoasă își păstrează Atlasul.",
+      "delete": "Șterge seria",
+      "deleteConfirm": "Ștergi „{{name}}”? Cărțile rămân, fiecare o poveste de sine stătătoare.",
+      "deleteYes": "Șterge",
+      "deleteNo": "Păstreaz-o"
+    },
+    "reader": {
+      "by": "O serie de",
+      "books_one": "{{count}} carte",
+      "books_few": "{{count}} cărți",
+      "books_other": "{{count}} de cărți",
+      "startReading": "Începe să citești",
+      "notFound": "Seria nu e aici. Poate e ascunsă sau cărțile ei nu îți sunt deschise.",
+      "line": "Cartea {{number}} din",
+      "read": "Citește",
+      "booksHeading": "Cărțile, în ordine"
+    }
   }
 }

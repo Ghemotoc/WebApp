@@ -134,7 +134,8 @@
     "reading_list": "raftul tău",
     "class_point_note": "notița ta trimisă cu puncte în clasă",
     "class_teacher_note": "notița ta de pe lucrarea unui elev",
-    "class_competition": "concursul clasei tale"
+    "class_competition": "concursul clasei tale",
+    "story_series": "numele seriei tale"
   },
   "decisions": {
     "no_action": "un moderator a verificat o raportare despre {{item}} și nu a luat nicio măsură, așa că nu se schimbă nimic.",

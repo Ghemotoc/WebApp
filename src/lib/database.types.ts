@@ -10689,6 +10689,92 @@ export type Database = {
           },
         ];
       };
+      story_series: {
+        Row: {
+          created_at: string;
+          id: string;
+          name: string;
+          shows_on_reader_page: boolean;
+          slug: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          name: string;
+          shows_on_reader_page?: boolean;
+          slug: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          name?: string;
+          shows_on_reader_page?: boolean;
+          slug?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'story_series_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      story_series_stories: {
+        Row: {
+          created_at: string;
+          position: number;
+          series_id: string;
+          story_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          position: number;
+          series_id: string;
+          story_id: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          position?: number;
+          series_id?: string;
+          story_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'story_series_stories_series_id_fkey';
+            columns: ['series_id'];
+            isOneToOne: false;
+            referencedRelation: 'story_series';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'story_series_stories_story_id_fkey';
+            columns: ['story_id'];
+            isOneToOne: true;
+            referencedRelation: 'stories';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'story_series_stories_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       story_tags: {
         Row: {
           created_at: string;
@@ -11781,6 +11867,10 @@ export type Database = {
       add_marketing_detail: { Args: { detail_name: string; story_slug: string }; Returns: Json };
       add_plan_act: { Args: { act_name: string; story_slug: string }; Returns: Json };
       add_reading_minute: { Args: Record<PropertyKey, never>; Returns: number };
+      add_series_story: {
+        Args: { series_slug: string; target_story_id: string };
+        Returns: undefined;
+      };
       add_story_event: {
         Args: {
           description: string;
@@ -14503,6 +14593,7 @@ export type Database = {
       clean_mail_text: { Args: { longest: number; raw_text: string }; Returns: string };
       clean_member_detail: { Args: { detail_name: string; typed_value: string }; Returns: string };
       clean_reading_list_name: { Args: { typed_name: string }; Returns: string };
+      clean_series_name: { Args: { wanted: string }; Returns: string };
       clear_map_positions: { Args: { story_slug: string }; Returns: Json };
       clear_my_sign_in_failures: { Args: Record<PropertyKey, never>; Returns: undefined };
       close_account_for_abuse_image: {
@@ -14881,6 +14972,7 @@ export type Database = {
         Returns: undefined;
       };
       create_reading_list: { Args: { list_name: string }; Returns: Json };
+      create_series: { Args: { series_name: string; story_ids: string[] }; Returns: string };
       create_space: {
         Args: {
           banner?: Database['public']['Enums']['space_banner'];
@@ -15132,6 +15224,7 @@ export type Database = {
       delete_my_story: { Args: { story_slug: string }; Returns: Json };
       delete_plan_act: { Args: { act_id: string; story_slug: string }; Returns: Json };
       delete_reading_list: { Args: { list_id: string }; Returns: Json };
+      delete_series: { Args: { series_slug: string }; Returns: undefined };
       delete_story_character: { Args: { character_id: string }; Returns: Json };
       delete_story_event: { Args: { event_id: string }; Returns: Json };
       delete_story_idea: { Args: { idea_id: string }; Returns: Json };
@@ -16313,6 +16406,10 @@ export type Database = {
       move_bible_section: { Args: { new_position: number; section_id: string }; Returns: Json };
       move_chapter: { Args: { chapter_code: string; direction: number }; Returns: Json };
       move_chapter_scene: { Args: { new_position: number; scene_id: string }; Returns: Json };
+      move_series_book: {
+        Args: { direction: string; series_slug: string; target_story_id: string };
+        Returns: undefined;
+      };
       my_account_deletion: { Args: Record<PropertyKey, never>; Returns: Json };
       my_adults_switch_stops_chat: {
         Args: { caller_id: string; partner_id: string };
@@ -16572,6 +16669,8 @@ export type Database = {
           starts_at: string;
         }[];
       };
+      my_series: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_series_id: { Args: { series_slug: string }; Returns: string };
       my_signature: { Args: Record<PropertyKey, never>; Returns: Json };
       my_space_age_group: {
         Args: Record<PropertyKey, never>;
@@ -17236,6 +17335,7 @@ export type Database = {
         Args: { areas: string[]; as_preview: boolean; target_story_id: string };
         Returns: Json;
       };
+      public_series: { Args: { series_slug: string }; Returns: Json };
       publish_chapter: {
         Args: { as_last?: boolean; chapter_code: string; tell_followers?: boolean };
         Returns: Json;
@@ -17704,6 +17804,10 @@ export type Database = {
       removal_order_log_rows: { Args: Record<PropertyKey, never>; Returns: Json[] };
       remove_character_picture: { Args: { character_id: string }; Returns: Json };
       remove_my_quote_card_picture: { Args: Record<PropertyKey, never>; Returns: Json };
+      remove_series_story: {
+        Args: { series_slug: string; target_story_id: string };
+        Returns: undefined;
+      };
       remove_space_member: {
         Args: { handle: string; reason?: string; slug: string };
         Returns: undefined;
@@ -17720,6 +17824,8 @@ export type Database = {
         Args: { act_id: string; act_name: string; story_slug: string };
         Returns: Json;
       };
+      rename_series: { Args: { new_name: string; series_slug: string }; Returns: undefined };
+      renumber_series: { Args: { target_series_id: string }; Returns: undefined };
       renumber_story_chapters: { Args: { target_story_id: string }; Returns: undefined };
       replace_sent_teacher_link: { Args: { target_user_id: string }; Returns: undefined };
       reply_moderator_mail: { Args: { body: string; thread_reference: string }; Returns: boolean };
@@ -17852,6 +17958,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      require_free_story: { Args: { target_story_id: string }; Returns: undefined };
       require_landing_page_staff: { Args: Record<PropertyKey, never>; Returns: undefined };
       require_live_profile: { Args: Record<PropertyKey, never>; Returns: string };
       require_mail_thread_for_staff: {
@@ -17890,6 +17997,7 @@ export type Database = {
         Returns: undefined;
       };
       require_safety_contacts_staff: { Args: Record<PropertyKey, never>; Returns: undefined };
+      require_series_premium: { Args: Record<PropertyKey, never>; Returns: undefined };
       require_settings_staff: { Args: Record<PropertyKey, never>; Returns: undefined };
       require_space_starter: { Args: Record<PropertyKey, never>; Returns: string };
       require_sponsor_approval_ready: {
@@ -18187,6 +18295,10 @@ export type Database = {
         Args: { last_used: string; target_user_id: string; which_notice: string };
         Returns: undefined;
       };
+      series_atlas: { Args: { series_slug: string }; Returns: Json };
+      series_listed_book: { Args: { target_story_id: string }; Returns: boolean };
+      series_slug_for: { Args: { name: string }; Returns: string };
+      series_suggestions: { Args: Record<PropertyKey, never>; Returns: Json };
       set_adults_may_message: { Args: { allowed: boolean }; Returns: undefined };
       set_block: { Args: { should_block: boolean; target_handle: string }; Returns: Json };
       set_certificate_printed_name: {
@@ -18326,6 +18438,10 @@ export type Database = {
       set_relationship_colour: {
         Args: { category: string; colour: string; story_slug: string };
         Returns: Json;
+      };
+      set_series_on_reader_page: {
+        Args: { is_shown: boolean; series_slug: string };
+        Returns: undefined;
       };
       set_shows_online_status: { Args: { should_show: boolean }; Returns: undefined };
       set_shows_reader_level: { Args: { should_show: boolean }; Returns: undefined };
@@ -19313,6 +19429,7 @@ export type Database = {
           title: string;
         }[];
       };
+      story_series_line: { Args: { story_slug: string }; Returns: Json };
       story_share_points: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -19969,7 +20086,8 @@ export type Database = {
         | 'reading_list'
         | 'class_point_note'
         | 'class_teacher_note'
-        | 'class_competition';
+        | 'class_competition'
+        | 'story_series';
       revision_reason: 'published' | 'edited' | 'restored';
       safety_contact_kind:
         | 'emergency'
@@ -20386,6 +20504,7 @@ export const Constants = {
         'class_point_note',
         'class_teacher_note',
         'class_competition',
+        'story_series',
       ],
       revision_reason: ['published', 'edited', 'restored'],
       safety_contact_kind: [
