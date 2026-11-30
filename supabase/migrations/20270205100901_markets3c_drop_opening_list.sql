@@ -13,7 +13,7 @@
  *    a function that is about to go;
  * 2. every function of the list: joining, confirming, leaving, the email worker's claim and mark,
  *    the worker's wake-up, the clean-up, the staff counts and the token hash;
- * 3. the opening_list table, with its policy, trigger and index;
+ * 3. the opening_list table's policy, then the table with its trigger and index;
  * 4. the opening_list_keep_days setting.
  * Every step uses "if exists", so running it twice is safe.
  * Who calls it next: nothing. The server endpoint (/api/opening-emails), the /open-here page and
@@ -41,7 +41,9 @@ drop function if exists public.opening_list_token_hash(text);
 
 /* ---------- 3. The table and its addresses ---------- */
 
--- The policy, trigger and index go with the table.
+-- The policy is dropped by name first, so the policy test check (scripts/check-policy-tests.ts)
+-- sees it gone; the trigger and index go with the table.
+drop policy if exists opening_list_select_staff on public.opening_list;
 drop table if exists public.opening_list;
 
 /* ---------- 4. The setting ---------- */
