@@ -21,7 +21,6 @@
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { MetaLine } from '@/components/ui/MetaLine';
@@ -35,6 +34,7 @@ import { chapterRowFacts } from '../lib/chapterListText';
 
 import { ChapterRowActions } from './ChapterRowActions';
 import { RenameChapterForm } from './RenameChapterForm';
+import { useManageChaptersTranslation } from '../registerManageChaptersTranslations';
 
 /** What a row needs. */
 export interface ManagedChapterRowProps {
@@ -62,9 +62,9 @@ function ChapterRowText(props: {
   onRename: (title: string) => void;
   onCancelRename: () => void;
 }) {
-  const { t, i18n } = useTranslation('writing');
+  const { t, i18n } = useManageChaptersTranslation();
   const { chapter } = props;
-  const title = chapter.title === '' ? t('manageChapters.untitled') : chapter.title;
+  const title = chapter.title === '' ? t('manageChapters:untitled') : chapter.title;
   const facts = chapterRowFacts(t, chapter, {
     language: i18n.language,
     now: new Date(),
@@ -86,7 +86,7 @@ function ChapterRowText(props: {
           draggable={false}
           className="w-fit type-label font-semibold break-words text-ink-heading no-underline hover:underline"
         >
-          {t('manageChapters.rowTitle', { number: props.number, title })}
+          {t('manageChapters:rowTitle', { number: props.number, title })}
         </Link>
       )}
       <MetaLine facts={facts} />
@@ -128,13 +128,13 @@ function useRenaming() {
  * @returns the line (null until a copy) and the copy function
  */
 function useCopyLink(slug: string, chapter: ManagedChapter, number: number) {
-  const { t } = useTranslation('writing');
+  const { t } = useManageChaptersTranslation();
   const [copyNote, setCopyNote] = useState<string | null>(null);
   async function copyLink() {
     const link = chapterShareLink({ storySlug: slug, chapterCode: chapter.code });
     const copied = await copyText(link);
     setCopyNote(
-      copied ? t('manageChapters.linkCopied', { number }) : t('manageChapters.copyFailed'),
+      copied ? t('manageChapters:linkCopied', { number }) : t('manageChapters:copyFailed'),
     );
   }
   return { copyNote, copyLink };

@@ -12,7 +12,6 @@
  * for the heading.
  */
 import { useState, type RefObject } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
@@ -23,6 +22,7 @@ import type { ChapterChange, ManageProblem } from '../hooks/useManageChapters';
 import { chapterSummary } from '../lib/chapterListText';
 
 import { SortableChapterList } from './SortableChapterList';
+import { useManageChaptersTranslation } from '../registerManageChaptersTranslations';
 
 /** A story longer than this opens on its newest chapters only (board D03: 16 chapters, 6 shown). */
 const LONG_STORY = 10;
@@ -48,7 +48,7 @@ export interface ChapterListProps {
  * @returns the section
  */
 export function ChapterList({ problem, headingRef, ...listProps }: ChapterListProps) {
-  const { t } = useTranslation('writing');
+  const { t } = useManageChaptersTranslation();
   const [showsEarlier, setShowsEarlier] = useState(false);
   // Step 1: a long story hides its earlier chapters until the writer asks for them.
   const total = listProps.chapters.length;
@@ -58,15 +58,15 @@ export function ChapterList({ problem, headingRef, ...listProps }: ChapterListPr
       <h2 id="chapter-list-heading" ref={headingRef} tabIndex={-1} className="sr-only">
         {chapterSummary(t, listProps.chapters)}
       </h2>
-      <p className="m-0 max-w-none type-meta">{t('manageChapters.note')}</p>
+      <p className="m-0 max-w-none type-meta">{t('manageChapters:note')}</p>
       {problem !== null && (
         <Notice tone={problem === 'failed' ? 'error' : 'warning'}>
-          {t(`manageChapters.problems.${problem}`)}
+          {t(`manageChapters:problems.${problem}`)}
         </Notice>
       )}
       {firstShown > 0 && (
         <Button variant="text" className="self-start" onClick={() => setShowsEarlier(true)}>
-          {t('manageChapters.showEarlier', { last: firstShown })}
+          {t('manageChapters:showEarlier', { last: firstShown })}
         </Button>
       )}
       <SortableChapterList {...listProps} firstShown={firstShown} />

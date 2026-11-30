@@ -12,10 +12,10 @@
  * move_chapter() or set_chapter_order() through useManageChapters.
  */
 import { useEffect, useRef } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { ButtonRow } from '@/components/ui/ButtonRow';
 import { Button } from '@/components/ui/Button';
+import { useManageChaptersTranslation } from '../registerManageChaptersTranslations';
 
 /** What the dialog needs. */
 export interface MoveChapterDialogProps {
@@ -31,7 +31,7 @@ export interface MoveChapterDialogProps {
  * @returns the dialog element (closed when move is null)
  */
 export function MoveChapterDialog({ move, onConfirm, onClose }: MoveChapterDialogProps) {
-  const { t } = useTranslation('writing');
+  const { t } = useManageChaptersTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const isOpen = move !== null;
 
@@ -62,23 +62,23 @@ export function MoveChapterDialog({ move, onConfirm, onClose }: MoveChapterDialo
           id="move-chapter-heading"
           className="m-0 font-heading type-heading leading-[1.15] font-bold text-ink-heading"
         >
-          {t('manageChapters.moveDialog.title')}
+          {t('manageChapters:moveDialog.title')}
         </h2>
         <p
           id="move-chapter-body"
           className="m-0 type-body leading-relaxed break-words text-ink-muted"
         >
-          {t('manageChapters.moveDialog.body', {
+          {t('manageChapters:moveDialog.body', {
             title: move?.title ?? '',
             number: move?.newNumber ?? 0,
           })}
         </p>
         <ButtonRow className="mt-2">
           <Button size="lg" onClick={onConfirm}>
-            {t('manageChapters.moveDialog.confirm')}
+            {t('manageChapters:moveDialog.confirm')}
           </Button>
           <Button size="lg" variant="secondary" onClick={onClose} data-safe-choice>
-            {t('manageChapters.moveDialog.keep')}
+            {t('manageChapters:moveDialog.keep')}
           </Button>
         </ButtonRow>
       </div>

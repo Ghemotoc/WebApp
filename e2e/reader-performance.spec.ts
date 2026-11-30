@@ -54,6 +54,9 @@ const FIRST_PARAGRAPH_BUDGET_MS = process.env.CI ? 2500 : FIRST_PARAGRAPH_GOAL_M
  * button now load only on windows wide enough to draw them (LazyReaderSideColumn,
  * LazySidePanelControl), and the Reading settings panel's texts load with the panel
  * (readingSettings.json; Aa's name and the panel's title stay in reading.json).
+ * PREMIUM-2a (30 Nov 2026): the series line and routes took it to 1,301 KB. The Manage chapters
+ * texts (5 KB) now load with those screens only (manageChapters.json,
+ * src/features/writing/registerManageChaptersTranslations.ts).
  */
 const READER_SCRIPT_BUDGET_KB = 1300;
 
