@@ -270,7 +270,8 @@ function okAnswer(
  * @param slug - the story's address
  * @param name - the new character's name ("New character" in the writer's language)
  * @returns the new character's ID, so its sheet opens
- * Errors: throws when the database refuses it (500 characters already) or can't be reached.
+ * Errors: throws when the database refuses it (500 characters already, or the free plan's limit once
+ * premium closes: hint free_limit, PREMIUM-1) or can't be reached.
  */
 export async function createCharacter(
   client: AppSupabaseClient,
@@ -282,7 +283,7 @@ export async function createCharacter(
     character_name: name,
     character_role: 'supporting',
   });
-  return String(okAnswer(answer, 'add the character').id);
+  return String(checkedAnswer(answer, 'add the character').id);
 }
 
 /** What one save changes: a name, a role, a gender ('' for not set), sheet text, a custom value,

@@ -2159,7 +2159,8 @@ begin
       using errcode = 'check_violation', hint = 'detail_name_taken';
   end if;
   -- Step 3: the bounds. 40 details as in add_character_field(), hidden ones included (they keep
-  -- their values); 12 groups of the writer's own, so a sheet stays readable.
+  -- their values). Groups of the writer's own have no cap of their own since PREMIUM-1 (Robert,
+  -- 30 Nov 2026: "the cap of 12 goes now"); the free plan keeps 3 once premium closes.
   if (select count(*) from public.story_character_fields where story_id = target_story_id) >= 40 then
     raise exception 'A story can hold at most 40 character fields of your own.'
       using errcode = 'check_violation', hint = 'too_many_fields';
@@ -2168,9 +2169,11 @@ begin
      and not exists (select 1 from public.story_character_fields as fields
                      where fields.story_id = target_story_id and fields.own_group = wanted_group)
      and (select count(distinct fields.own_group) from public.story_character_fields as fields
-          where fields.story_id = target_story_id) >= 12 then
-    raise exception 'A story can hold at most 12 groups of your own details.'
-      using errcode = 'check_violation', hint = 'too_many_groups';
+          where fields.story_id = target_story_id) >= public.free_limit('detail_groups')
+     and not public.can_use_premium('atlas_unlimited') then
+    raise exception 'The free plan keeps % groups of your own details per story. Premium has no limit.',
+      public.free_limit('detail_groups')
+      using errcode = 'check_violation', hint = 'free_limit';
   end if;
   -- Step 4: the detail, after the others.
   insert into public.story_character_fields (story_id, user_id, position, name, sheet_group, own_group)
@@ -2186,7 +2189,7 @@ $$;
 ALTER FUNCTION "public"."add_character_detail"("story_slug" "text", "field_name" "text", "sheet_group" "text", "own_group" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."add_character_detail"("story_slug" "text", "field_name" "text", "sheet_group" "text", "own_group" "text") IS 'Adds one of the caller''s own details to every character sheet of a story, under a built-in group, in a group of their own or in neither (GAPS-1; S1-E17-10).';
+COMMENT ON FUNCTION "public"."add_character_detail"("story_slug" "text", "field_name" "text", "sheet_group" "text", "own_group" "text") IS 'Adds one of the caller''s own details to every character sheet of a story (GAPS-1). Since PREMIUM-1 groups of the writer''s own have no cap; the free plan keeps 3 once premium closes (hint free_limit).';
 
 
 
@@ -2564,10 +2567,17 @@ begin
     raise exception 'This story already has an act with that name.'
       using errcode = 'check_violation', hint = 'name_taken';
   end if;
-  -- The bound. 12 acts, so the board stays readable (builder's choice, GAPS-2a).
-  if (select count(*) from public.story_plan_acts where story_id = target_story_id) >= 12 then
-    raise exception 'A story can hold at most 12 acts.'
+  -- The bounds. The cap of 12 acts went in PREMIUM-1 (Robert, 30 Nov 2026); 100 stays as a
+  -- guard against a runaway script, far past any real board. The free plan keeps 3 once premium
+  -- closes; acts made before then all stay.
+  if (select count(*) from public.story_plan_acts where story_id = target_story_id) >= 100 then
+    raise exception 'A story can hold at most 100 acts.'
       using errcode = 'check_violation', hint = 'too_many_acts';
+  end if;
+  if public.free_limit_reached('acts',
+       (select count(*)::integer from public.story_plan_acts where story_id = target_story_id)) then
+    raise exception 'The free plan keeps % acts per story. Premium has no limit.', public.free_limit('acts')
+      using errcode = 'check_violation', hint = 'free_limit';
   end if;
   -- Step 3: the act, after the others.
   insert into public.story_plan_acts (story_id, user_id, position, name)
@@ -2583,7 +2593,7 @@ $$;
 ALTER FUNCTION "public"."add_plan_act"("story_slug" "text", "act_name" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."add_plan_act"("story_slug" "text", "act_name" "text") IS 'Adds an act to the caller''s own story plan, after the acts it has (GAPS-2a; S1-E17-01).';
+COMMENT ON FUNCTION "public"."add_plan_act"("story_slug" "text", "act_name" "text") IS 'Adds an act to the caller''s own story plan, after the acts it has (GAPS-2a). Since PREMIUM-1 there is no cap of 12; the free plan keeps 3 once premium closes (hint free_limit).';
 
 
 
@@ -2687,6 +2697,14 @@ begin
   if target_story_id is null then
     return jsonb_build_object('outcome', 'not_found');
   end if;
+  -- One add at a time per story, so two presses at once can't both slip under a limit.
+  perform pg_advisory_xact_lock(hashtext('story_ideas:' || target_story_id::text));
+  -- The free plan keeps 10 once premium closes (PREMIUM-1); notes made before then all stay.
+  if public.free_limit_reached('ideas',
+       (select count(*)::integer from public.story_ideas where story_ideas.story_id = target_story_id)) then
+    raise exception 'The free plan keeps % ideas per story. Premium has no limit.', public.free_limit('ideas')
+      using errcode = 'check_violation', hint = 'free_limit';
+  end if;
   if (select count(*) from public.story_ideas where story_ideas.story_id = target_story_id) >= 1000 then
     raise exception 'A story can hold at most 1,000 notes.' using errcode = 'check_violation', hint = 'too_many_ideas';
   end if;
@@ -2701,7 +2719,7 @@ $$;
 ALTER FUNCTION "public"."add_story_idea"("story_slug" "text", "idea_kind" "text", "idea_body" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."add_story_idea"("story_slug" "text", "idea_kind" "text", "idea_body" "text") IS 'Adds a question, idea, to-do or decision to one of the caller''s stories (S1-E17-27).';
+COMMENT ON FUNCTION "public"."add_story_idea"("story_slug" "text", "idea_kind" "text", "idea_body" "text") IS 'Adds a question, idea, to-do or decision to one of the caller''s stories (S1-E17-27). The free plan keeps 10 once premium closes (PREMIUM-1, hint free_limit).';
 
 
 
@@ -16751,6 +16769,34 @@ COMMENT ON FUNCTION "public"."can_message"("sender_id" "uuid", "recipient_id" "u
 
 
 
+CREATE OR REPLACE FUNCTION "public"."can_use_premium"("feature" "text") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: only the features on the fixed list.
+  if feature is null
+     or feature not in ('atlas_series', 'atlas_pdf', 'story_stats_deep', 'atlas_unlimited') then
+    raise exception 'Unknown premium feature.' using errcode = 'invalid_parameter_value';
+  end if;
+  -- Step 2: a signed-out visitor never uses a premium feature.
+  if auth.uid() is null then
+    return false;
+  end if;
+  -- Step 3: open to everyone until payments exist; otherwise only premium writers.
+  return coalesce((public.setting_value('premium_open_to_all'))::boolean, false)
+    or public.is_premium_writer();
+end;
+$$;
+
+
+ALTER FUNCTION "public"."can_use_premium"("feature" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."can_use_premium"("feature" "text") IS 'May the signed-in account use this premium feature (atlas_series, atlas_pdf, story_stats_deep, atlas_unlimited)? True for everyone while premium_open_to_all is on (PREMIUM-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."cancel_account_deletion"() RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -23617,6 +23663,15 @@ begin
   if target_section.id is null then
     return jsonb_build_object('outcome', 'not_found');
   end if;
+  -- One add at a time per story, so two presses at once can't both slip under a limit.
+  perform pg_advisory_xact_lock(hashtext('story_bible_entries:' || target_section.story_id::text));
+  -- The free plan keeps 30 Story world entries once premium closes (PREMIUM-1).
+  if public.free_limit_reached('world_entries',
+       (select count(*)::integer from public.story_bible_entries where story_id = target_section.story_id)) then
+    raise exception 'The free plan keeps % Story world entries per story. Premium has no limit.',
+      public.free_limit('world_entries')
+      using errcode = 'check_violation', hint = 'free_limit';
+  end if;
   if (select count(*) from public.story_bible_entries where story_id = target_section.story_id) >= 2000 then
     raise exception 'A bible can hold at most 2,000 entries.' using errcode = 'check_violation', hint = 'too_many_entries';
   end if;
@@ -23632,7 +23687,7 @@ $$;
 ALTER FUNCTION "public"."create_bible_entry"("section_id" "uuid", "entry_title" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."create_bible_entry"("section_id" "uuid", "entry_title" "text") IS 'Adds an entry to one of the caller''s bible sections (S1-E17-18).';
+COMMENT ON FUNCTION "public"."create_bible_entry"("section_id" "uuid", "entry_title" "text") IS 'Adds an entry to one of the caller''s bible sections (S1-E17-18). The free plan keeps 30 Story world entries once premium closes (PREMIUM-1, hint free_limit).';
 
 
 
@@ -24039,7 +24094,16 @@ begin
   if target_story_id is null then
     return jsonb_build_object('outcome', 'not_found');
   end if;
-  -- Step 2: the bound on one story's cast.
+  -- Step 2: the bounds on one story's cast, one add at a time so two presses at once can't both
+  -- slip under a limit. The free plan keeps 5 once premium closes (PREMIUM-1); characters made
+  -- before then all stay and stay editable.
+  perform pg_advisory_xact_lock(hashtext('story_characters:' || target_story_id::text));
+  if public.free_limit_reached('characters',
+       (select count(*)::integer from public.story_characters where story_id = target_story_id)) then
+    raise exception 'The free plan keeps % characters per story. Premium has no limit.',
+      public.free_limit('characters')
+      using errcode = 'check_violation', hint = 'free_limit';
+  end if;
   if (select count(*) from public.story_characters where story_id = target_story_id) >= 500 then
     raise exception 'A story can hold at most 500 characters.'
       using errcode = 'check_violation', hint = 'too_many_characters';
@@ -24056,7 +24120,7 @@ $$;
 ALTER FUNCTION "public"."create_story_character"("story_slug" "text", "character_name" "text", "character_role" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."create_story_character"("story_slug" "text", "character_name" "text", "character_role" "text") IS 'Adds a character to one of the caller''s story plans and returns its ID (S1-E17-08).';
+COMMENT ON FUNCTION "public"."create_story_character"("story_slug" "text", "character_name" "text", "character_role" "text") IS 'Adds a character to one of the caller''s story plans and returns its ID (S1-E17-08). The free plan keeps 5 once premium closes (PREMIUM-1, hint free_limit).';
 
 
 
@@ -28963,6 +29027,44 @@ COMMENT ON FUNCTION "public"."forums_set_level"() IS 'Trigger: sets a forum''s l
 
 
 
+CREATE OR REPLACE FUNCTION "public"."free_limit"("limit_name" "text") RETURNS integer
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  kept integer := (public.setting_value('premium_free_limits') ->> limit_name)::integer;
+begin
+  if kept is null then
+    raise exception 'Unknown free limit.' using errcode = 'invalid_parameter_value';
+  end if;
+  return kept;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."free_limit"("limit_name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."free_limit"("limit_name" "text") IS 'Internal: how many of one kind of Atlas item the free plan keeps per story (PREMIUM-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."free_limit_reached"("limit_name" "text", "current_count" integer) RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select current_count >= public.free_limit(limit_name)
+    and not public.can_use_premium('atlas_unlimited');
+$$;
+
+
+ALTER FUNCTION "public"."free_limit_reached"("limit_name" "text", "current_count" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."free_limit_reached"("limit_name" "text", "current_count" integer) IS 'Internal: true when a free writer is at a free limit and premium is closed (PREMIUM-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."free_story_slug"("wanted_slug" "text") RETURNS "text"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -30759,6 +30861,22 @@ ALTER FUNCTION "public"."is_premium_reader"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."is_premium_reader"() IS 'Internal: true when the signed-in reader has premium; false for everyone until paid plans exist (WIDE-3).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."is_premium_writer"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- No paid plans yet: nobody is premium. A signed-out visitor never is.
+  select auth.uid() is not null and false;
+$$;
+
+
+ALTER FUNCTION "public"."is_premium_writer"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_premium_writer"() IS 'Internal: true when the signed-in writer has premium; false for everyone until paid plans exist (PREMIUM-1).';
 
 
 
@@ -35828,6 +35946,33 @@ ALTER FUNCTION "public"."my_planned_story_id"("story_slug" "text") OWNER TO "pos
 
 
 COMMENT ON FUNCTION "public"."my_planned_story_id"("story_slug" "text") IS 'Internal: the caller''s own live story with a plan, by slug, or null (S1-E17-27, S1-E17-29).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."my_premium"() RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if auth.uid() is null then
+    raise exception 'Sign in to see premium.' using errcode = 'insufficient_privilege';
+  end if;
+  return jsonb_build_object(
+    'openToAll', coalesce((public.setting_value('premium_open_to_all'))::boolean, false),
+    'features', jsonb_build_object(
+      'atlas_series', public.can_use_premium('atlas_series'),
+      'atlas_pdf', public.can_use_premium('atlas_pdf'),
+      'story_stats_deep', public.can_use_premium('story_stats_deep'),
+      'atlas_unlimited', public.can_use_premium('atlas_unlimited')),
+    'freeLimits', public.setting_value('premium_free_limits'));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."my_premium"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_premium"() IS 'What the signed-in account may use of premium, whether premium is open to all and the free limits (PREMIUM-1).';
 
 
 
@@ -75201,6 +75346,11 @@ REVOKE ALL ON FUNCTION "public"."can_message"("sender_id" "uuid", "recipient_id"
 
 
 
+REVOKE ALL ON FUNCTION "public"."can_use_premium"("feature" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."can_use_premium"("feature" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."cancel_account_deletion"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."cancel_account_deletion"() TO "authenticated";
 
@@ -76847,6 +76997,14 @@ REVOKE ALL ON FUNCTION "public"."forum_unread_post_count"("target" "public"."for
 
 
 
+REVOKE ALL ON FUNCTION "public"."free_limit"("limit_name" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."free_limit_reached"("limit_name" "text", "current_count" integer) FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."free_story_slug"("wanted_slug" "text") FROM PUBLIC;
 
 
@@ -77079,6 +77237,10 @@ REVOKE ALL ON FUNCTION "public"."is_popular_in_country"("country" "text") FROM P
 
 
 REVOKE ALL ON FUNCTION "public"."is_premium_reader"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."is_premium_writer"() FROM PUBLIC;
 
 
 
@@ -77841,6 +78003,11 @@ REVOKE ALL ON FUNCTION "public"."my_plan_item_kind"("target_item_id" "uuid") FRO
 
 
 REVOKE ALL ON FUNCTION "public"."my_planned_story_id"("story_slug" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."my_premium"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_premium"() TO "authenticated";
 
 
 

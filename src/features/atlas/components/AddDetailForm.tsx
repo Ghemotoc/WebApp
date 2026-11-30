@@ -5,7 +5,8 @@
  * Closed, it is one grey glass button. Open, it asks for the detail's name; "Add" puts the detail
  * in this place on every character's sheet in the story (S1-E17-10: a field defined once shows on
  * every sheet), and a plain message says when it didn't save (the place already has a detail with
- * that name, or anything else). "Add" waits while a save is on its way, so a double click adds one
+ * that name, or anything else), or the Premium note at the free plan's limit of groups once premium
+ * closes (PREMIUM-1). "Add" waits while a save is on its way, so a double click adds one
  * detail (break test, 10 Nov 2026). The button's accessible name says
  * which group it adds to, so several on one page can be told apart.
  * Who uses it: SheetGroupSection, OwnDetailGroupSection and CustomValuesSection. What it calls:
@@ -15,13 +16,14 @@ import { useEffect, useState } from 'react';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
-import { Notice } from '@/components/ui/Notice';
 import { TextInput } from '@/components/ui/TextInput';
 
 import type { NewDetailPlace } from '../api/characterDetails';
 import { useDetailFormSave } from '../hooks/useDetailFormSave';
 import { useDetailChangers } from '../hooks/useDetailChangers';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
+
+import { AddFormMessage } from './AddFormMessage';
 
 /** What the form needs. */
 export interface AddDetailFormProps {
@@ -44,7 +46,7 @@ export function AddDetailForm({ slug, id, place, groupLabel }: AddDetailFormProp
   const { addDetail } = useDetailChangers(slug);
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState('');
-  const { message, isSaving, say, save } = useDetailFormSave();
+  const { message, isAtFreeLimit, isSaving, say, save } = useDetailFormSave();
 
   // Opening the form puts the cursor in its box, so the keyboard carries on from the button.
   useEffect(() => {
@@ -100,7 +102,7 @@ export function AddDetailForm({ slug, id, place, groupLabel }: AddDetailFormProp
           {t('characters.details.cancel')}
         </Button>
       </div>
-      <div aria-live="polite">{message !== null && <Notice tone="error">{message}</Notice>}</div>
+      <AddFormMessage message={message} isAtFreeLimit={isAtFreeLimit} kind="detail_groups" />
     </form>
   );
 }

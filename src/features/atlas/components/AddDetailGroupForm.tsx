@@ -5,20 +5,24 @@
  * Closed, it is one grey glass button. Open, it asks for the group's name and its first detail,
  * because a group exists while it holds a detail (so there is never an empty card to tidy away).
  * The group then shows on every character's sheet in the story. A plain message says when it
- * didn't save; a story holds up to 12 groups and 40 details. "Add group" waits while a save is on
- * its way, so a double click adds one detail (break test, 10 Nov 2026).
+ * didn't save; a story holds up to 40 details. The cap of 12 groups went in PREMIUM-1:
+ * FreeLimitNotice says where the story stands against the free plan's 3, and a refused add shows
+ * the Premium note. "Add group" waits while a save is on its way, so a double click adds one
+ * detail (break test, 10 Nov 2026).
  * Who uses it: CharacterSheet. What it calls: useDetailChangers' addDetail and
  * useDetailFormSave.
  */
 import { useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/Button';
-import { Notice } from '@/components/ui/Notice';
 import { TextInput } from '@/components/ui/TextInput';
+import { FreeLimitNotice } from '@/features/premium/components/FreeLimitNotice';
 
 import { useDetailChangers } from '../hooks/useDetailChangers';
 import { useBuiltInGroupNames, useDetailFormSave } from '../hooks/useDetailFormSave';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
+
+import { AddFormMessage } from './AddFormMessage';
 
 /** The form's two boxes, empty. */
 const emptyGroup = { groupName: '', detailName: '' };
@@ -58,14 +62,15 @@ function GroupBoxes({
  * Renders the button, or the open form.
  *
  * @param props.slug - the story's address
+ * @param props.groupCount - how many groups of the writer's own the story has (for the free limit)
  * @returns "Add a group of details", or the two boxes with Add group and Cancel
  */
-export function AddDetailGroupForm({ slug }: { slug: string }) {
+export function AddDetailGroupForm({ slug, groupCount }: { slug: string; groupCount: number }) {
   const { t } = useAtlasTranslation();
   const { addDetail } = useDetailChangers(slug);
   const [isOpen, setIsOpen] = useState(false);
   const [typed, setTyped] = useState(emptyGroup);
-  const { message, isSaving, say, save } = useDetailFormSave();
+  const { message, isAtFreeLimit, isSaving, say, save } = useDetailFormSave();
   const isBuiltInGroupName = useBuiltInGroupNames();
 
   // Opening the form puts the cursor in its first box, so the keyboard carries on from the button.
@@ -89,9 +94,12 @@ export function AddDetailGroupForm({ slug }: { slug: string }) {
 
   if (!isOpen) {
     return (
-      <Button variant="secondary" className="self-start" onClick={() => setIsOpen(true)}>
-        {t('characters.details.addGroup')}
-      </Button>
+      <>
+        <FreeLimitNotice kind="detail_groups" count={groupCount} />
+        <Button variant="secondary" className="self-start" onClick={() => setIsOpen(true)}>
+          {t('characters.details.addGroup')}
+        </Button>
+      </>
     );
   }
   return (
@@ -112,7 +120,7 @@ export function AddDetailGroupForm({ slug }: { slug: string }) {
           {t('characters.details.cancel')}
         </Button>
       </div>
-      <div aria-live="polite">{message !== null && <Notice tone="error">{message}</Notice>}</div>
+      <AddFormMessage message={message} isAtFreeLimit={isAtFreeLimit} kind="detail_groups" />
     </form>
   );
 }

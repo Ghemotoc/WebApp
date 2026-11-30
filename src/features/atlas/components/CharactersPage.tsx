@@ -21,6 +21,7 @@ import { NavIcon } from '@/components/icons/NavIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 
 import { Notice } from '@/components/ui/Notice';
+import { FreeLimitNotice } from '@/features/premium/components/FreeLimitNotice';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
 
@@ -125,7 +126,13 @@ function CastBody({
           : 'grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]'
       }
     >
-      <div className={isOpen ? 'hidden min-w-0 lg:block' : 'min-w-0'}>
+      <div
+        className={
+          isOpen ? 'hidden min-w-0 lg:flex lg:flex-col lg:gap-4' : 'flex min-w-0 flex-col gap-4'
+        }
+      >
+        {/* Where the cast stands against the free plan's 5 characters (PREMIUM-1, board E44). */}
+        <FreeLimitNotice kind="characters" count={cast.characters.length} />
         <CastList
           slug={slug}
           characters={cast.characters}

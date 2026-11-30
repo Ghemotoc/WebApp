@@ -15,6 +15,7 @@ import { useState } from 'react';
 import { useParams, useSearchParams } from 'react-router';
 
 import { Notice } from '@/components/ui/Notice';
+import { FreeLimitNotice } from '@/features/premium/components/FreeLimitNotice';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
@@ -132,6 +133,8 @@ export function IdeasPage() {
         <>
           <AtlasPageHeading title={t('ideas.heading')} />
           <div className="flex min-w-0 flex-col gap-8">
+            {/* Where the notes stand against the free plan's 10 (PREMIUM-1, board E44). */}
+            <FreeLimitNotice kind="ideas" count={ideas.items.length} />
             <IdeaQuickAdd onAdd={add} />
             <IdeaList slug={storySlug} ideas={ideas} />
           </div>

@@ -13806,6 +13806,7 @@ export type Database = {
         };
       };
       can_message: { Args: { recipient_id: string; sender_id: string }; Returns: boolean };
+      can_use_premium: { Args: { feature: string }; Returns: boolean };
       cancel_account_deletion: { Args: Record<PropertyKey, never>; Returns: Json };
       cancel_schedule: { Args: { chapter_code: string }; Returns: Json };
       cancel_social_sign_up: { Args: Record<PropertyKey, never>; Returns: undefined };
@@ -15523,6 +15524,8 @@ export type Database = {
         };
         Returns: number;
       };
+      free_limit: { Args: { limit_name: string }; Returns: number };
+      free_limit_reached: { Args: { current_count: number; limit_name: string }; Returns: boolean };
       free_story_slug: { Args: { wanted_slug: string }; Returns: string };
       generate_invite_code: { Args: Record<PropertyKey, never>; Returns: string };
       get_chapter: { Args: { chapter_code: string; story_slug: string }; Returns: Json };
@@ -15709,6 +15712,7 @@ export type Database = {
       is_picture_reviewer: { Args: { person_id: string }; Returns: boolean };
       is_popular_in_country: { Args: { country: string }; Returns: boolean };
       is_premium_reader: { Args: Record<PropertyKey, never>; Returns: boolean };
+      is_premium_writer: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_profile_website: { Args: { address: string }; Returns: boolean };
       is_school_domain_trusted: { Args: { domain: string }; Returns: boolean };
       is_social_provider: { Args: { provider: string }; Returns: boolean };
@@ -16544,6 +16548,7 @@ export type Database = {
       my_place_in_chapter: { Args: { chapter_code: string; story_slug: string }; Returns: Json };
       my_plan_item_kind: { Args: { target_item_id: string }; Returns: string };
       my_planned_story_id: { Args: { story_slug: string }; Returns: string };
+      my_premium: { Args: Record<PropertyKey, never>; Returns: Json };
       my_privacy_settings: { Args: Record<PropertyKey, never>; Returns: Json };
       my_quote_card_picture: { Args: Record<PropertyKey, never>; Returns: Json };
       my_reading_habit: { Args: Record<PropertyKey, never>; Returns: Json };

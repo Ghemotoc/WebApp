@@ -2,7 +2,7 @@
 -- CLAUDE.md rule 1).
 -- What it proves:
 -- - a writer adds an act after the others and story_storyline() lists it, with its name trimmed;
--- - an empty name is refused, and so is a 13th act;
+-- - an empty name is refused; a 13th act saves, since the cap of 12 went (PREMIUM-1);
 -- - a writer renames an act; an act of no such ID is not found;
 -- - an act never takes another act's name, capitals aside, though it may change its own capitals
 --   (break test, 10 Nov 2026);
@@ -89,11 +89,11 @@ select is((select count(*) from jsonb_array_elements(public.story_storyline(pg_t
            where chapter ->> 'code' = (select code from added_chapter) and chapter ->> 'act_id' is null),
   1::bigint, 'its chapter is still in the book, under "No act"');
 
-/* ---------- 4. At most 12 acts ---------- */
+/* ---------- 4. No cap of 12 acts (PREMIUM-1) ---------- */
 
 select public.add_plan_act(pg_temp.slug(), 'Extra ' || number) from generate_series(1, 9) as number;
-select is(pg_temp.refusal(format('select public.add_plan_act(%L, %L)', pg_temp.slug(), 'One too many')),
-  '23514:too_many_acts', 'a 13th act is refused');
+select is(public.add_plan_act(pg_temp.slug(), 'Thirteenth') ->> 'outcome', 'ok',
+  'a 13th act saves while premium is open to all');
 
 /* ---------- 5. Somebody else and visitors ---------- */
 
