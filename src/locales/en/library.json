@@ -13,8 +13,10 @@
     "by": "by",
     "where": "chapter {{number}} of {{total}}",
     "whereNumberOnly": "chapter {{number}}",
+    "whereNamed": "{{kindInSentence}}",
     "progress": "{{percent}}% through chapter {{number}}",
     "stopped": "You stopped {{position}} chapter {{number}} on your {{device}}, {{when}}.",
+    "stoppedNamed": "You stopped {{position}} {{kindInSentence}} on your {{device}}, {{when}}.",
     "positions": {
       "start": "near the start of",
       "middle": "halfway through",
@@ -26,6 +28,7 @@
       "computer": "computer"
     },
     "nextOut": "Chapter {{number}} is out",
+    "nextOutNamed": "Out now: {{kind}}",
     "completed": "Completed story",
     "button": "Continue",
     "buttonLabel": "Continue {{title}}",
@@ -42,6 +45,7 @@
     "finished": "Finished",
     "chapterOf": "chapter {{number}} of {{total}}",
     "chapterNumberOnly": "chapter {{number}}",
+    "chapterNamed": "{{kindInSentence}}",
     "notStarted": "not started",
     "empty": {
       "reading": "Nothing here yet. Open any chapter and the story joins this shelf.",
@@ -91,6 +95,7 @@
   },
   "startReading": "Start reading",
   "continueChapter": "Continue chapter {{number}}",
+  "continueChapterNamed": "Continue {{kindInSentence}}",
   "habit": {
     "heading": "Reading days",
     "offBody": "Count the days you read and set a daily target. Only you see it.",

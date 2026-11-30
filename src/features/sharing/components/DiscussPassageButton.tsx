@@ -15,6 +15,7 @@ import { useNavigate } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
 import { MAXIMUM_SHARED_BLOCKS } from '@/lib/chapter-blocks';
+import { chapterPhrase } from '@/lib/chapter-kinds';
 
 import type { QuoteSelection } from '../lib/quoteSelection';
 import { passageForumSlug, passageThreadBody, type PassageThreadDraft } from '../lib/passageThread';
@@ -45,10 +46,12 @@ export function DiscussPassageButton({
   /** Opens the new-thread form with the passage and the link already in it. */
   function discuss() {
     if (blocks === null) return;
-    const linkText = t('button.discussFrom', {
-      number: chapter.chapterNumber,
-      title: chapter.storyTitle,
-    });
+    const linkText = chapterPhrase(
+      t,
+      chapter.place,
+      { numbered: 'button.discussFrom', named: 'button.discussFromNamed' },
+      { title: chapter.storyTitle },
+    );
     const draft: PassageThreadDraft = {
       initialBody: passageThreadBody(selection.passage, linkText, {
         address: chapter.address,

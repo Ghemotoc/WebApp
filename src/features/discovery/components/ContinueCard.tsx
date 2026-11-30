@@ -19,6 +19,7 @@ import { DrawnCover } from '@/components/covers/DrawnCover';
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import { continueAddress } from '@/features/library/lib/places';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
+import { chapterOfPhrase, chapterPhrase, type ChapterKindPlace } from '@/lib/chapter-kinds';
 
 import type { ContinueReadingCardData } from '../api/discoverCards';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
@@ -43,14 +44,21 @@ function CardCover({ story }: { story: ContinueReadingCardData['story'] }) {
 }
 
 /** The 2 px thread line, with its words for screen readers. */
-function ChapterProgress({ percent, number }: { percent: number; number: number }) {
+function ChapterProgress({ percent, place }: { percent: number; place: ChapterKindPlace }) {
   const { t } = useDiscoveryTranslation();
   return (
     <>
       <div aria-hidden="true" className="mt-1 h-0.5 w-full max-w-[220px] bg-(--hairline)">
         <div className="h-full bg-(--thread)" style={{ width: `${percent}%` }} />
       </div>
-      <span className="sr-only">{t('cards.progress', { percent, number })}</span>
+      <span className="sr-only">
+        {chapterPhrase(
+          t,
+          place,
+          { numbered: 'cards.progress', named: 'cards.progressNamed' },
+          { percent },
+        )}
+      </span>
     </>
   );
 }
@@ -66,16 +74,22 @@ function placeFacts(
   item: ContinueReadingCardData,
   t: ReturnType<typeof useDiscoveryTranslation>['t'],
 ): MetaFact[] {
-  const { place, newChapterNumber } = item;
-  // Step 1: "Chapter 14 of 15", or "Chapter 14" while no last chapter is marked (CALM-6).
-  const where =
-    place.lastChapterNumber === null
-      ? t('cards.continueWhereNumberOnly', { number: place.number })
-      : t('cards.continueWhere', { number: place.number, total: place.lastChapterNumber });
+  const { place, newChapterPlace } = item;
+  // Step 1: "Chapter 14 of 15", "Chapter 14" while no last chapter is marked (CALM-6), or
+  // "Prologue" (CHAPTER-KINDS).
+  const where = chapterOfPhrase(t, place.kindPlace, {
+    numberedOf: 'cards.continueWhere',
+    numbered: 'cards.continueWhereNumberOnly',
+    named: 'cards.continueWhereNamed',
+  });
   const facts: MetaFact[] = [{ text: where }];
   // Step 2: "chapter 15 is out" in bold when a newer chapter came out.
-  if (newChapterNumber !== null) {
-    facts.push({ text: t('cards.newChapter', { number: newChapterNumber }), kind: 'state' });
+  if (newChapterPlace !== null) {
+    const news = chapterPhrase(t, newChapterPlace, {
+      numbered: 'cards.newChapter',
+      named: 'cards.newChapterNamed',
+    });
+    facts.push({ text: news, kind: 'state' });
   }
   return facts;
 }
@@ -105,7 +119,7 @@ export function ContinueCard({ item }: { item: ContinueReadingCardData }) {
           </Link>
           <span className="type-meta">{story.writer.displayName}</span>
           <MetaLine facts={placeFacts(item, t)} />
-          <ChapterProgress percent={place.percent} number={place.number} />
+          <ChapterProgress percent={place.percent} place={place.kindPlace} />
           <Link
             to={continueAddress(story.slug, place)}
             aria-label={t('cards.continueLabel', { title: story.title })}

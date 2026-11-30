@@ -10,6 +10,7 @@
 import type { Enums } from '@/lib/database.types';
 import type { ParagraphLinkPlace } from '@/lib/paragraph-link';
 import type { AppSupabaseClient } from '@/lib/supabase';
+import { kindPlaceFromRow, type ChapterKindPlace } from '@/lib/chapter-kinds';
 
 /** What a notification is about (the database's notification_kind). */
 export type NotificationKind =
@@ -166,7 +167,16 @@ export interface AppNotification {
   /** How many people in all (a grouped row counts each person once). */
   actorCount: number;
   story: { slug: string; title: string } | null;
-  chapter: { code: string; title: string | null; position: number } | null;
+  /**
+   * The chapter; kindPlace (CHAPTER-KINDS) says "the prologue" or "chapter 3" among chapters, and
+   * is missing only in tests written before it.
+   */
+  chapter: {
+    code: string;
+    title: string | null;
+    position: number;
+    kindPlace?: ChapterKindPlace;
+  } | null;
   /** The first words of the comment, when it is still up. */
   commentExcerpt: string | null;
   /**
@@ -245,7 +255,14 @@ interface NotificationRow {
   actors: Array<{ handle: string; display_name: string }>;
   actor_count: number;
   story: { slug: string; title: string } | null;
-  chapter: { code: string; title: string | null; position: number } | null;
+  chapter: {
+    code: string;
+    title: string | null;
+    position: number;
+    /** CHAPTER-KINDS: missing from rows read before it. */
+    kind?: string | null;
+    kind_number?: number | null;
+  } | null;
   comment_excerpt: string | null;
   comment_place?: ParagraphLinkPlace | null;
   comment_id?: string | null;
@@ -429,7 +446,18 @@ function toNotification(row: NotificationRow): AppNotification {
     actors: row.actors.map((actor) => ({ handle: actor.handle, displayName: actor.display_name })),
     actorCount: row.actor_count,
     story: row.story,
-    chapter: row.chapter,
+    chapter:
+      row.chapter === null
+        ? null
+        : {
+            code: row.chapter.code,
+            title: row.chapter.title,
+            position: row.chapter.position,
+            kindPlace: kindPlaceFromRow(row.chapter, {
+              number: row.chapter.position,
+              lastChapterNumber: null,
+            }),
+          },
     ...commentFieldsOf(row),
     decision: row.decision,
     item:

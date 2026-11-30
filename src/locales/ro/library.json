@@ -13,8 +13,10 @@
     "by": "de",
     "where": "capitolul {{number}} din {{total}}",
     "whereNumberOnly": "capitolul {{number}}",
+    "whereNamed": "{{kindInSentence}}",
     "progress": "{{percent}}% din capitolul {{number}}",
     "stopped": "Te-ai oprit {{position}} capitolului {{number}} pe {{device}}, {{when}}.",
+    "stoppedNamed": "Te-ai oprit {{position}} secțiunii „{{kind}}” pe {{device}}, {{when}}.",
     "positions": {
       "start": "aproape de începutul",
       "middle": "la jumătatea",
@@ -26,6 +28,7 @@
       "computer": "calculator"
     },
     "nextOut": "A apărut capitolul {{number}}",
+    "nextOutNamed": "A apărut: {{kind}}",
     "completed": "Poveste încheiată",
     "button": "Continuă",
     "buttonLabel": "Continuă {{title}}",
@@ -42,6 +45,7 @@
     "finished": "Terminate",
     "chapterOf": "capitolul {{number}} din {{total}}",
     "chapterNumberOnly": "capitolul {{number}}",
+    "chapterNamed": "{{kindInSentence}}",
     "notStarted": "neîncepută",
     "empty": {
       "reading": "Încă nimic aici. Deschide orice capitol și povestea ajunge pe acest raft.",
@@ -91,6 +95,7 @@
   },
   "startReading": "Începe lectura",
   "continueChapter": "Continuă capitolul {{number}}",
+  "continueChapterNamed": "Continuă {{kindInSentence}}",
   "habit": {
     "heading": "Zile de citit",
     "offBody": "Numără zilele în care citești și pune-ți o țintă zilnică. Doar tu o vezi.",

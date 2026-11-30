@@ -324,6 +324,23 @@
       "references": "Bibliografie",
       "part": "Parte",
       "interlude": "Interludiu"
+    },
+    "inSentence": {
+      "chapter": "capitolul",
+      "prologue": "prologul",
+      "epilogue": "epilogul",
+      "foreword": "cuvântul înainte",
+      "preface": "prefața",
+      "introduction": "introducerea",
+      "afterword": "postfața",
+      "authors_note": "nota autorului",
+      "appendix": "anexa",
+      "notes": "notele",
+      "glossary": "glosarul",
+      "acknowledgements": "mulțumirile",
+      "references": "bibliografia",
+      "part": "partea",
+      "interlude": "interludiul"
     }
   }
 }

@@ -46,7 +46,8 @@
     "rank": "Rang:",
     "ourTeam": "{{productName}}:"
   },
-  "chapterOfStory": "capitolul {{position}} din {{story}}",
+  "chapterOfStory": "capitolul {{number}} din {{story}}",
+  "chapterOfStoryNamed": "{{kindInSentence}} din {{story}}",
   "what": {
     "newChapter": "a publicat {{where}}.",
     "commentOnChapter": "a comentat la {{where}}.",

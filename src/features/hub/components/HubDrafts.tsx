@@ -27,6 +27,7 @@ import { liveOwnStories } from '@/features/library/lib/ownStories';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 import type { MyStory } from '@/features/writing/api/stories';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
+import { chapterHeading } from '@/lib/chapter-kinds';
 
 import { useHubTranslation } from '../registerHubTranslations';
 
@@ -66,7 +67,7 @@ function storyFacts(story: MyStory, t: Translate): MetaFact[] {
 function draftFacts(draft: DraftCardData, t: Translate, language: string): MetaFact[] {
   return [
     { text: t('hub.drafts.draft'), kind: 'state' },
-    { text: t('hub.drafts.chapter', { number: draft.number }) },
+    { text: chapterHeading(t, draft.kindPlace) },
     { text: t('hub.drafts.editedWhen', { when: timeAgo(draft.savedAt, language) }) },
   ];
 }

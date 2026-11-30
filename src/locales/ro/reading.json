@@ -67,6 +67,7 @@
     },
     "youAreHere": "Ești aici, {{percent}}%",
     "youAreHereLink": "Ești aici, {{percent}}% din capitolul {{number}}. Mergi înapoi acolo",
+    "youAreHereLinkNamed": "Ești aici, {{percent}}% din {{kindInSentence}}. Mergi înapoi acolo",
     "appOnly": "{{writer}} publică această poveste doar în aplicație. Lista capitolelor e aici, iar capitolele se deschid în aplicație.",
     "appOnlyPill": "Doar în aplicație",
     "rankingPlace": "Locul {{place}} în {{category}}",
@@ -197,6 +198,7 @@
   "teaser": {
     "shared": "Trimis ție · capitolul {{number}} din {{total}}",
     "sharedNumberOnly": "Trimis ție · capitolul {{number}}",
+    "sharedNamed": "Trimis ție · {{kindInSentence}}",
     "firstPart": "Citești prima parte",
     "moreChapters_one": "Încă un capitol",
     "moreChapters_few": "Încă {{count}} capitole",

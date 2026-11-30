@@ -46,7 +46,8 @@
     "rank": "Rank:",
     "ourTeam": "{{productName}}:"
   },
-  "chapterOfStory": "Chapter {{position}} of {{story}}",
+  "chapterOfStory": "Chapter {{number}} of {{story}}",
+  "chapterOfStoryNamed": "{{kindInSentence}} of {{story}}",
   "what": {
     "newChapter": "published {{where}}.",
     "commentOnChapter": "commented on {{where}}.",
