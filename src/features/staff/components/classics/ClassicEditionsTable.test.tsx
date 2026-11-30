@@ -120,7 +120,10 @@ describe('ClassicEditionForm', () => {
       <ClassicEditionForm
         formId="new"
         initial={blank}
-        languageChoices={['en', 'sv']}
+        languageChoices={[
+          { code: 'en', label: 'English (en)' },
+          { code: 'sv', label: 'Swedish (sv)' },
+        ]}
         isSaving={false}
         onSave={vi.fn()}
         onCancel={vi.fn()}
