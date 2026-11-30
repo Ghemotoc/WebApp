@@ -2,9 +2,9 @@
  * usePopularIn: the "Popular in" countries and where the drop-down starts (bundle MARKETS-2, part
  * d; Robert, 8 Nov 2026, 09:51 UTC).
  *
- * The drop-down lists "Everywhere" plus the countries in the popular_in_countries setting (the
- * eleven launch countries) where at least one member lives (Robert, 30 Nov 2026: "Popular in
- * should show only in the countries we have users"). It starts on the reader's own country: a
+ * The drop-down lists "Everywhere" plus every country at least one member lives in (Robert,
+ * 30 Nov 2026: "Popular in should show only in the countries we have users", and any country,
+ * not only the eleven focus markets, because the site is open worldwide). It starts on the reader's own country: a
  * member's profile country, or the connection's country when signed out (useVisitorCountry). A
  * country that isn't on the list, or an unknown one, starts on "Everywhere".
  * Who calls it: PopularShelf (Discover) and StoryListPage (the Popular See all page).
@@ -22,20 +22,23 @@ import { everywhereRanking, type ListRequest } from '../api/storyLists';
 /** How long the list of countries with members stays fresh: new members arrive slowly. */
 const countriesFreshMilliseconds = 10 * 60 * 1000;
 
-/** The launch countries (Robert, 8 Nov 2026), used until the setting arrives or if it can't be read. */
+/**
+ * The focus markets (Robert, 8 Nov 2026), from the popular_in_countries setting: shown only if the
+ * countries with members can't be read, so the drop-down still offers something.
+ */
 const launchCountries = ['GB', 'IE', 'US', 'CA', 'AU', 'NZ', 'SE', 'DK', 'NO', 'RO', 'MD'] as const;
 
 /** The countries on the drop-down, and whether the list is final yet. */
 interface PopularInCountries {
-  /** The country codes, in the setting's order. */
+  /** The country codes. */
   countries: readonly string[];
   /** False while the countries with members are still loading. */
   isSettled: boolean;
 }
 
 /**
- * The countries on the drop-down: those on the setting that have at least one member.
- * If the countries with members can't be read, the whole setting list shows, as before.
+ * The countries on the drop-down: every country with at least one member.
+ * If they can't be read, the focus markets from the setting show instead.
  *
  * @returns the countries and whether the list is final
  */
@@ -46,22 +49,21 @@ function usePopularInCountryList(): PopularInCountries {
     queryFn: fetchPopularInCountriesWithMembers,
     staleTime: countriesFreshMilliseconds,
   });
-  // Step 1: the setting's list, keeping only two-letter codes.
-  const listed = wordsOf('popular_in_countries', launchCountries).filter((code) =>
+  // Step 1: the focus markets, kept only as the fallback, two-letter codes only.
+  const focusMarkets = wordsOf('popular_in_countries', launchCountries).filter((code) =>
     /^[A-Z]{2}$/.test(code),
   );
-  // Step 2: while loading, nothing is final; if the read failed, keep the whole list.
+  // Step 2: while loading, nothing is final; if the read failed, offer the focus markets.
   if (withMembers.isPending) return { countries: [], isSettled: false };
-  if (withMembers.isError) return { countries: listed, isSettled: true };
-  // Step 3: only the listed countries we have members in.
-  const memberCountries = new Set(withMembers.data);
-  return { countries: listed.filter((code) => memberCountries.has(code)), isSettled: true };
+  if (withMembers.isError) return { countries: focusMarkets, isSettled: true };
+  // Step 3: every country we have members in.
+  return { countries: withMembers.data, isSettled: true };
 }
 
 /**
- * The countries on the drop-down (Robert, 30 Nov 2026: only countries we have members in).
+ * The countries on the drop-down (Robert, 30 Nov 2026: every country we have members in).
  *
- * @returns the country codes, in the setting's order (none while loading)
+ * @returns the country codes (none while loading); PopularInSelect sorts them by name
  */
 export function usePopularInCountries(): readonly string[] {
   return usePopularInCountryList().countries;
