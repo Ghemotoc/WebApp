@@ -190,12 +190,7 @@ function CastBody({
           isOpen ? 'hidden min-w-0 lg:flex lg:flex-col lg:gap-4' : 'flex min-w-0 flex-col gap-4'
         }
       >
-        <CastColumn
-          slug={slug}
-          cast={cast}
-          characterId={characterId}
-          seriesFilter={seriesFilter}
-        />
+        <CastColumn slug={slug} cast={cast} characterId={characterId} seriesFilter={seriesFilter} />
       </div>
       {isOpen ? (
         <div className="flex min-w-0 flex-col gap-4">
