@@ -19,6 +19,7 @@ import { ActionIcon } from '@/components/icons/ActionIcon';
 import { footnotesIn } from '@/lib/chapter-footnotes';
 
 import { footnoteReferenceId } from '../lib/numberFootnotes';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the list needs. */
 export interface ChapterFootnoteListProps {
@@ -71,7 +72,10 @@ export function ChapterFootnoteList({ markdown, language, idPrefix }: ChapterFoo
               className="tmc-footnote-row grid grid-cols-[24px_minmax(0,1fr)_auto] items-start gap-2"
             >
               <span className="type-meta font-semibold text-link">{number}</span>
-              <span lang={language} className="font-story type-body break-words text-ink">
+              <span
+                {...languageAttributes(language)}
+                className="font-story type-body break-words text-ink"
+              >
                 {note}
               </span>
               <a

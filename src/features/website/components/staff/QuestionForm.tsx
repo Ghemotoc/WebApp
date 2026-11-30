@@ -21,6 +21,7 @@ import { CountedField } from './CountedField';
 import { LegalWordingBox } from './LegalWordingBox';
 import { MarkdownField } from './MarkdownField';
 import { PublishControls } from './PublishControls';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the form needs. */
 export interface QuestionFormProps {
@@ -94,7 +95,7 @@ function QuestionTexts({ question, language, labelOf, problemOf, onChange }: Que
         label={labelOf('question')}
         value={question.question}
         limit={questionLimits.question}
-        lang={language}
+        {...languageAttributes(language)}
         serverProblem={problemOf('question')}
         onChange={(text) => onChange({ ...question, question: text })}
       />

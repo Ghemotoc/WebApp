@@ -36,6 +36,7 @@ import { HeroPreview } from './HeroPreview';
 import { PublishControls } from './PublishControls';
 import { SearchFieldsBox } from './SearchFieldsBox';
 import { VersionHistory } from './VersionHistory';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the editor needs. */
 interface HomePageEditorProps {
@@ -115,7 +116,7 @@ function FieldGroup({
             limit={field.limit}
             isMultiline={field.isMultiline}
             rows={2}
-            lang={language}
+            {...languageAttributes(language)}
             serverProblem={problemOf(field.path)}
             onChange={(value) => onChange(field.path, value)}
           />

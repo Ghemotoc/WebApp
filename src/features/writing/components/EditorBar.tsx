@@ -20,6 +20,7 @@ import type { SaveState } from '../hooks/useAutosave';
 import { useEditorTranslation } from '../registerEditorTranslations';
 
 import { SaveWord } from './SaveWord';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the bar needs. */
 export interface EditorBarProps {
@@ -80,7 +81,7 @@ function WideBar(props: EditorBarProps) {
     <nav aria-label={t('bar.label')} className={`${barClasses} hidden lg:flex`}>
       <BackToChapters storySlug={props.storySlug} />
       <p className="m-0 max-w-none min-w-0 flex-1 text-center type-body leading-5 font-semibold text-ink-heading">
-        <span lang={props.storyLanguage} className="block truncate">
+        <span {...languageAttributes(props.storyLanguage)} className="block truncate">
           {props.storyTitle}
         </span>
         <span className="block truncate type-meta font-normal text-ink-muted">

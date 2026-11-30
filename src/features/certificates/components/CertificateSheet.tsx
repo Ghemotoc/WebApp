@@ -35,6 +35,7 @@ import { CertificateSentence } from './CertificateSentence';
 import { CertificateSeal } from './CertificateSeal';
 import { useSignedCertificateCrest } from '../hooks/useCertificateCrest';
 import { useCertificatesTranslation } from '../registerCertificatesTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** The paper's fixed inks (G13a): dark on near-white, whatever the theme. */
 const ink = {
@@ -154,7 +155,7 @@ export function CertificateSheet({
       className="certificate-sheet"
     >
       <article
-        lang={language}
+        {...languageAttributes(language)}
         aria-label={t('sheet.label')}
         // The printed sheet scales its name with the paper (clamp), like the words drawn on a
         // cover, so the page's type steps don't apply to it (e2e/support/lookCheck.ts).

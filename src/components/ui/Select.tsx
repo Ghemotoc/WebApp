@@ -16,6 +16,7 @@ import type { ChangeEvent } from 'react';
 
 import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon';
 import { cn } from '@/lib/utils';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** One choice in the drop-down. */
 export interface SelectOption {
@@ -116,7 +117,12 @@ function labelLayout(isLabelVisible: boolean, isLabelAbove: boolean, isLabelStro
  */
 function SelectOptions({ options }: { options: SelectOption[] }) {
   return options.map((option) => (
-    <option key={option.value} value={option.value} lang={option.lang} disabled={option.isDisabled}>
+    <option
+      key={option.value}
+      value={option.value}
+      {...languageAttributes(option.lang)}
+      disabled={option.isDisabled}
+    >
       {option.label}
     </option>
   ));

@@ -18,6 +18,7 @@ import { LabelRows } from '@/components/ui/LabelRows';
 import type { StaffStoryRow } from '../../api/staffStories';
 import { useStaffStoryWords } from '../../hooks/useStaffStoryWords';
 import { ShortUserId } from '../users/ShortUserId';
+import { languageAttributes } from '@/lib/text-direction';
 
 /**
  * The story cell: the title as a link to the story's staff page, then "@username", "under 18"
@@ -87,7 +88,7 @@ function useColumns() {
   const cellsOf = (story: StaffStoryRow): ReactNode[] => [
     <ShortUserId key="owner" userId={story.ownerUserId} />,
     words.category(story.categorySlug),
-    <span key="language" lang={story.languageCode}>
+    <span key="language" {...languageAttributes(story.languageCode)}>
       {words.language(story.languageCode)}
     </span>,
     <InfoPill key="status" tone={words.statusTone(story.status)}>

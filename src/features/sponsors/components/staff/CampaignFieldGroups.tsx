@@ -17,6 +17,7 @@ import { sponsorPlacements, type CampaignFields } from '@/schemas/sponsors';
 import type { SponsorableContest, Sponsor } from '../../api/sponsors';
 import { tagsFromText } from '../../lib/campaignFields';
 import { useSponsorTranslation } from '../../registerSponsorTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** How a group changes the form's values. */
 export type SetCampaignField = <Field extends keyof CampaignFields>(
@@ -190,7 +191,7 @@ export function CampaignWordsFields({ fields, set }: GroupProps) {
           key={pair.key}
           id={`campaign-${pair.key}`}
           label={t(pair.label)}
-          lang={pair.lang}
+          {...languageAttributes(pair.lang)}
           maxLength={pair.longest}
           hint={t('editor.counter', { used: fields[pair.key].length, longest: pair.longest })}
           value={fields[pair.key]}

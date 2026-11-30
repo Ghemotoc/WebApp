@@ -19,6 +19,7 @@ import { ChapterText } from '@/features/reading/components/ChapterText';
 import { embedIdsIn } from '@/lib/chapter-embeds';
 import { pictureIdsIn } from '@/lib/chapter-pictures';
 import { useEditorTranslation } from '../registerEditorTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the dialog needs. */
 export interface ChapterPreviewDialogProps {
@@ -81,7 +82,7 @@ export function ChapterPreviewDialog({
           </Button>
         </div>
         <p className="m-0 type-meta text-ink-muted">{t('preview.note')}</p>
-        <h2 lang={language} className="m-0 type-title text-ink-heading">
+        <h2 {...languageAttributes(language)} className="m-0 type-title text-ink-heading">
           {title}
         </h2>
         <ChapterText

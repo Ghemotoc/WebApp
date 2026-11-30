@@ -24,6 +24,7 @@ import { MAXIMUM_BLURB_LENGTH, MAXIMUM_TITLE_LENGTH } from '@/schemas/story';
 import type { StoryLanguages } from '../api/storyLanguages';
 import { useAddLanguage } from '../hooks/useAddLanguage';
 import { useStoryLanguagesTranslation } from '../registerStoryLanguagesTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the form needs. */
 export interface AddLanguageFormProps {
@@ -64,7 +65,7 @@ function AddLanguageFields(props: {
         <TextInput
           id="add-language-title"
           label={t('add.title')}
-          lang={chosen}
+          {...languageAttributes(chosen)}
           value={form.answers.title}
           maxLength={MAXIMUM_TITLE_LENGTH}
           autoComplete="off"
@@ -73,7 +74,7 @@ function AddLanguageFields(props: {
         <Textarea
           id="add-language-blurb"
           label={t('add.blurb')}
-          lang={chosen}
+          {...languageAttributes(chosen)}
           value={form.answers.blurb}
           maxLength={MAXIMUM_BLURB_LENGTH}
           onChange={(event) => form.set('blurb', event.target.value)}

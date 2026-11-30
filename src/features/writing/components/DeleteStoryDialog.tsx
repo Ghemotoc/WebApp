@@ -25,6 +25,7 @@ import { TextInput } from '@/components/ui/TextInput';
 import { useMissingField } from '@/lib/forms/useMissingField';
 
 import type { MyStory } from '../api/stories';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the dialog needs. */
 export interface DeleteStoryDialogProps {
@@ -79,7 +80,7 @@ export function DeleteStoryDialog(props: DeleteStoryDialogProps) {
           errorMessage={missing.isShown ? t('deleteStory.titleMismatch') : undefined}
           value={typed}
           autoComplete="off"
-          lang={story.languageCode}
+          {...languageAttributes(story.languageCode)}
           onChange={(event) => setTyped(event.target.value)}
         />
         {hasFailed && <Notice tone="error">{t('deleteStory.failed')}</Notice>}

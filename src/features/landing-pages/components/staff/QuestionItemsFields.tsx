@@ -20,6 +20,7 @@ import {
 import { addQuestion, questionsOf, removeQuestion, withQuestionPart } from '../../lib/blocks';
 import { problemFor } from '../../lib/problemLabels';
 import { useLandingPageTranslation } from '../../registerLandingPageTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the fields need. */
 interface QuestionItemsFieldsProps {
@@ -64,7 +65,7 @@ function QuestionLanguageFields({
       <CountedField
         id={idOf('question')}
         label={t('editor.fields.question')}
-        lang={language}
+        {...languageAttributes(language)}
         value={item.question}
         limit={landingQuestionLimits.question}
         serverProblem={item.question.trim() === '' ? problem : null}
@@ -73,7 +74,7 @@ function QuestionLanguageFields({
       <CountedField
         id={idOf('answer')}
         label={t('editor.fields.answer')}
-        lang={language}
+        {...languageAttributes(language)}
         isMultiline
         value={item.answer}
         limit={landingQuestionLimits.answer}

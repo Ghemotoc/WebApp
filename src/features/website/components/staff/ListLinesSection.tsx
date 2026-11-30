@@ -28,6 +28,7 @@ import { mainContentLanguage } from '../../hooks/useInterfaceLanguages';
 import { pageNameFor } from '../../lib/listBackgrounds';
 
 import { ListLineForm } from './ListLineForm';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the card says after a change: nothing, saved, cleared, or a failure word. */
 type LineMessage = 'none' | 'saved' | 'cleared' | PageLineSaveError['failure'];
@@ -47,7 +48,7 @@ function SavedLineRow({ row, onEdit }: { row: ListPageLine; onEdit: () => void }
     <li className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-3 last:border-b-0">
       <span className="flex min-w-0 flex-col">
         <b className="break-words text-heading">{place}</b>
-        <span lang={row.language} className="break-words">
+        <span {...languageAttributes(row.language)} className="break-words">
           {row.line}
         </span>
         {row.setBy !== null && (

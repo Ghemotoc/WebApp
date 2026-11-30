@@ -43,6 +43,7 @@ import { LayoutChoice } from './LayoutChoice';
 import { PlayBlockTag } from './PlayBlockTag';
 import { PlayNameSuggestions } from './PlayNameSuggestions';
 import { SaveWord } from './SaveWord';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the paper needs. */
 export interface EditorPaperProps {
@@ -63,6 +64,11 @@ export interface EditorPaperProps {
   footnotes: FootnoteEditing;
   /** The play's caret and counts (usePlayCaret), read only while the layout is Play. */
   playCaret: PlayCaret;
+  /**
+   * The story's language: the title and the text carry it, and turn right to left for Hebrew,
+   * Yiddish, Arabic or Persian (RTL-1), while the paper's own labels keep the interface's way.
+   */
+  language: string;
 }
 
 /** What the foot's count line needs. */
@@ -120,6 +126,33 @@ function layoutClass(props: EditorPaperProps): string {
 }
 
 /**
+ * The chapter's title: a plain field in the story's own language and direction (RTL-1).
+ *
+ * @returns the hidden label and the title field
+ */
+function ChapterTitleField(props: EditorPaperProps) {
+  const { t } = useEditorTranslation();
+  return (
+    <>
+      <label htmlFor="chapter-title" className="sr-only">
+        {t('titleLabel')}
+      </label>
+      <input
+        id="chapter-title"
+        type="text"
+        value={props.title}
+        maxLength={MAXIMUM_CHAPTER_TITLE_LENGTH}
+        autoComplete="off"
+        {...languageAttributes(props.language)}
+        onChange={(event) => props.onTitleChange(event.target.value)}
+        onBlur={props.onTitleBlur}
+        className="tmc-editor-title min-h-11 w-full border-0 border-b border-control-border bg-transparent p-0 text-ink-heading"
+      />
+    </>
+  );
+}
+
+/**
  * Renders the paper.
  *
  * @returns the paper with the title, the text and the foot
@@ -138,25 +171,14 @@ export function EditorPaper(props: EditorPaperProps) {
         </p>
         <LayoutChoice {...props.layout} />
       </div>
-      <label htmlFor="chapter-title" className="sr-only">
-        {t('titleLabel')}
-      </label>
-      <input
-        id="chapter-title"
-        type="text"
-        value={props.title}
-        maxLength={MAXIMUM_CHAPTER_TITLE_LENGTH}
-        autoComplete="off"
-        onChange={(event) => props.onTitleChange(event.target.value)}
-        onBlur={props.onTitleBlur}
-        className="tmc-editor-title min-h-11 w-full border-0 border-b border-control-border bg-transparent p-0 text-ink-heading"
-      />
+      <ChapterTitleField {...props} />
       <div
         ref={textAreaRef}
         // A play's text keeps the board's own type and its 148 px name column (D14), and a poem its
         // 22 px poem titles (D15), so the look check leaves them out, as it leaves out the
         // reader's story text.
         data-story-text={isPlay || isPoem ? '' : undefined}
+        {...languageAttributes(props.language)}
         className={`tmc-chapter-text tmc-chapter-text--editor relative mt-6 ${layoutClass(props)}`}
       >
         {/* The blocks inside the text (pictures, cards) read the chapter from here (GAPS-8). */}

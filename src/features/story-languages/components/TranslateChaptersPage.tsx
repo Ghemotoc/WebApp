@@ -28,6 +28,7 @@ import { LanguagesBreadcrumb } from './LanguagesBreadcrumb';
 import { LoadProblem } from './LoadProblem';
 import { RemoveLanguageCard } from './RemoveLanguageCard';
 import { TranslationChapterList } from './TranslationChapterList';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the body needs: the story's languages and the one this page is about. */
 interface EditionBodyProps {
@@ -42,7 +43,10 @@ function EditionHeader({ edition }: { edition: StoryLanguage }) {
   return (
     <header className="flex max-w-[760px] flex-col gap-2">
       <Eyebrow>{t('chapters.eyebrow', { language })}</Eyebrow>
-      <h1 lang={edition.languageCode} className="m-0 type-title lg:type-display break-words">
+      <h1
+        {...languageAttributes(edition.languageCode)}
+        className="m-0 type-title lg:type-display break-words"
+      >
         {edition.title}
       </h1>
       <p className="m-0 type-long leading-relaxed text-ink-muted">{t('chapters.intro')}</p>

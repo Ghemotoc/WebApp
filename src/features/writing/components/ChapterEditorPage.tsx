@@ -398,6 +398,8 @@ function PaperColumn(props: {
   loaded: ReturnType<typeof useLoadedEditor>;
   conflict: ReturnType<typeof useConflictChoices>;
   onOpenPlan: () => void;
+  /** The story's language, which the title and the text are written in (RTL-1). */
+  language: string;
 }) {
   const { chapter, loaded } = props;
   const { editing, autosave } = loaded;
@@ -435,6 +437,7 @@ function PaperColumn(props: {
         saveState={autosave.state}
         footnotes={loaded.footnotes}
         playCaret={loaded.playCaret}
+        language={props.language}
       />
       {/* Words against the chapter's target, live (Story Atlas, S1-E17-23 and S1-E17-26). */}
       <ChapterWordsLine
@@ -564,13 +567,15 @@ function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorSta
   const publishing = useChapterPublishing(chapter, loaded.autosave);
   const panels = usePanels(chapter.layout !== 'prose');
   const story = writing.stories.find((candidate) => candidate.slug === chapter.story.slug) ?? null;
+  // The story's language, which its words are written in (the reader's default until it loads).
+  const storyLanguage = story?.languageCode ?? 'ro';
   return (
     <>
       <EditorDocumentTitle chapter={chapter} title={loaded.title} />
       <EditorBar
         storySlug={chapter.story.slug}
         storyTitle={chapter.story.title}
-        storyLanguage={story?.languageCode ?? 'ro'}
+        storyLanguage={storyLanguage}
         chapterNumber={chapter.position}
         wordCount={loaded.wordCount}
         saveState={loaded.autosave.state}
@@ -588,6 +593,7 @@ function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorSta
           loaded={loaded}
           conflict={conflict}
           onOpenPlan={() => panels.setPlanSheetOpen(true)}
+          language={storyLanguage}
         />
         {!panels.isFocusMode && (
           <PlanColumn chapter={chapter} story={story} loaded={loaded} panels={panels} />
@@ -599,7 +605,7 @@ function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorSta
         conflict={conflict}
         publishing={publishing}
         panels={panels}
-        language={story?.languageCode ?? 'ro'}
+        language={storyLanguage}
       />
     </>
   );

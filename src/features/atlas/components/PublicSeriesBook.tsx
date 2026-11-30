@@ -16,6 +16,7 @@ import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 
 import type { PublicSeriesBook as Book } from '../api/series';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /**
  * Renders the book.
@@ -54,7 +55,7 @@ export function PublicSeriesBook({
       />
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <span className="type-meta">{t('series.bookNumber', { number: book.bookNumber })}</span>
-        <h3 className="m-0 type-subheading break-words" lang={book.languageCode}>
+        <h3 className="m-0 type-subheading break-words" {...languageAttributes(book.languageCode)}>
           <Link to={`/s/${book.slug}`} className="text-ink-heading underline">
             {book.title}
           </Link>
@@ -67,7 +68,7 @@ export function PublicSeriesBook({
           ]}
         />
         {book.blurb !== '' && (
-          <p className="m-0 type-body break-words" lang={book.languageCode}>
+          <p className="m-0 type-body break-words" {...languageAttributes(book.languageCode)}>
             {book.blurb}
           </p>
         )}

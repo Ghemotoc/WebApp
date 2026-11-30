@@ -27,6 +27,7 @@ import { LegalSectionCard } from './LegalSectionCard';
 import { CountryLegalSections } from './CountryLegalSections';
 import { LegalQuestions } from './LegalQuestions';
 import { LegalVersionHistory } from './LegalVersionHistory';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the view needs. */
 interface LegalDocumentViewProps {
@@ -79,7 +80,7 @@ function LegalDocumentHeader({ documentSlug, chosen }: LegalDocumentViewProps) {
     <div className="flex flex-col gap-3">
       <h2
         id="legal-document-title"
-        lang={chosen.current.language}
+        {...languageAttributes(chosen.current.language)}
         className="m-0 font-heading type-title font-bold text-ink-heading"
       >
         {fillBrandTokens(chosen.current.title, brand)}

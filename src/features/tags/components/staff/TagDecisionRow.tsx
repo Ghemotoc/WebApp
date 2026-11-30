@@ -17,6 +17,7 @@ import type { QueuedTag, TagQueueView } from '../../api/tagStore';
 import type { TagQueue } from '../../hooks/useTagQueue';
 
 import { RejectTagForm } from './RejectTagForm';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What a row needs. */
 interface TagDecisionRowProps {
@@ -77,7 +78,7 @@ export function TagDecisionRow({ tag, view, queue }: TagDecisionRowProps) {
               key={code}
               id={`tag-${tag.id}-${code}`}
               label={t('nameIn', { language: t(`languages.${code}`, { defaultValue: code }) })}
-              lang={code}
+              {...languageAttributes(code)}
               value={names[code] ?? ''}
               maxLength={40}
               errorMessage={problem === undefined ? undefined : t(`problems.${problem}`)}

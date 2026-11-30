@@ -28,6 +28,7 @@ import type { ListTitle } from '../hooks/useListTitle';
 import { accentDeepBandClasses } from '../lib/categoryAccents';
 import { TopicFollowBar } from './TopicFollowBar';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the header needs. */
 export interface StoryListHeaderProps {
@@ -100,7 +101,7 @@ function ListHeading({ request, heading, total }: StoryListHeaderProps) {
         ) : (
           <>
             {/* lang marks an English line shown on a Romanian page (WCAG 3.1.2). */}
-            <span lang={pageLine.language}>{pageLine.line}</span>{' '}
+            <span {...languageAttributes(pageLine.language)}>{pageLine.line}</span>{' '}
           </>
         )}
         <span aria-live="polite">{total === null ? '' : t('seeAll.count', { count: total })}</span>

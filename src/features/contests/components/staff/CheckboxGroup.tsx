@@ -5,6 +5,7 @@
  * Each box is at least 44 px tall to tap (WCAG 2.2, 2.5.8 asks for 24 px; the pill system uses
  * 44). Who shows it: ContestWhoFields, once each for age groups, markets and story languages.
  */
+import { languageAttributes } from '@/lib/text-direction';
 
 /** One box. */
 export interface CheckboxChoice {
@@ -48,7 +49,7 @@ export function CheckboxGroup({ legend, choices, chosen, onChange }: CheckboxGro
               checked={chosen.includes(choice.value)}
               onChange={() => toggle(choice.value)}
             />
-            <span lang={choice.lang}>{choice.label}</span>
+            <span {...languageAttributes(choice.lang)}>{choice.label}</span>
           </label>
         ))}
       </div>

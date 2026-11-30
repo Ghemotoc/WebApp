@@ -21,6 +21,10 @@
  *   Atkinson Hyperlegible   a chapter reading font the reader can pick (IDEAS-1 part a,
  *                           IDEA-20261031-6; OFL licence). Its files download only when a reader
  *                           picks it, because a browser fetches a font only once text uses it.
+ *   Noto Serif Hebrew,     story text in Hebrew and Yiddish, and in Arabic and Persian, behind
+ *   Noto Naskh Arabic      Literata in --font-story (RTL-1, Robert, 30 Nov 2026; variable, OFL
+ *                          licence). Each face lists its letters (unicode-range), so its files
+ *                          download only when a page shows Hebrew or Arabic letters.
  */
 @import '@fontsource-variable/funnel-display';
 @import '@fontsource-variable/inter';
@@ -37,3 +41,5 @@
 @import '@fontsource/atkinson-hyperlegible/400-italic.css';
 @import '@fontsource/atkinson-hyperlegible/700.css';
 @import '@fontsource/atkinson-hyperlegible/700-italic.css';
+@import '@fontsource-variable/noto-serif-hebrew';
+@import '@fontsource-variable/noto-naskh-arabic';

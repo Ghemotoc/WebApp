@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { TextInput } from '@/components/ui/TextInput';
 
 import type { ForumName } from '../../api/forumAdmin';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the fields need. */
 interface ForumNameFieldsProps {
@@ -46,7 +47,7 @@ export function ForumNameFields({
       <TextInput
         id={`forum-${formKey}-${languageCode}-name`}
         label={t('nameIn', { language })}
-        lang={languageCode}
+        {...languageAttributes(languageCode)}
         value={value.name}
         maxLength={80}
         errorMessage={nameProblem === undefined ? undefined : t(`problems.${nameProblem}`)}
@@ -55,7 +56,7 @@ export function ForumNameFields({
       <TextInput
         id={`forum-${formKey}-${languageCode}-description`}
         label={t('descriptionIn', { language })}
-        lang={languageCode}
+        {...languageAttributes(languageCode)}
         value={value.description}
         maxLength={200}
         errorMessage={problemFor('description_too_long')}
@@ -65,7 +66,7 @@ export function ForumNameFields({
         id={`forum-${formKey}-${languageCode}-hint`}
         label={t('postingHintIn', { language })}
         hint={t('postingHintHint')}
-        lang={languageCode}
+        {...languageAttributes(languageCode)}
         value={value.postingHint}
         maxLength={200}
         errorMessage={problemFor('hint_too_long')}
