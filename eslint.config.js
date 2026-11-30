@@ -65,9 +65,9 @@ export default tseslint.config(
     // A file with over 300 lines of code is a sign it holds more than one job: a warning, not an
     // error, so the six files over it on 5 Nov 2026 (router.tsx the largest) can be split one at a
     // time (QA-5, finding R6). Comments and blank lines don't count; the generated database types
-    // are exempt.
+    // and the generated list of the world's languages (RTL-2) are exempt.
     files: ['src/**/*.{ts,tsx}'],
-    ignores: ['src/lib/database.types.ts', '**/*.test.{ts,tsx}'],
+    ignores: ['src/lib/database.types.ts', 'src/lib/world-language-table.ts', '**/*.test.{ts,tsx}'],
     rules: { 'max-lines': ['warn', { max: 300, skipBlankLines: true, skipComments: true }] },
   },
   {

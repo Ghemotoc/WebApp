@@ -16822,6 +16822,7 @@ export type Database = {
         Returns: Database['public']['Enums']['moderated_state'];
       };
       more_by_writer: { Args: { story_slug: string }; Returns: Json };
+      most_used_story_languages: { Args: Record<PropertyKey, never>; Returns: string[] };
       move_bible_section: { Args: { new_position: number; section_id: string }; Returns: Json };
       move_chapter: { Args: { chapter_code: string; direction: number }; Returns: Json };
       move_chapter_scene: { Args: { new_position: number; scene_id: string }; Returns: Json };
