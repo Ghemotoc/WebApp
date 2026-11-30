@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T20:16Z",
+ "updated": "2026-11-30T20:46Z",
  "languages": {
   "de": {
    "works": 227,
@@ -133,9 +133,9 @@
   },
   "fr": {
    "works": 451,
-   "fetched": 335,
+   "fetched": 444,
    "missing": 7,
-   "not_tried_yet": 109,
+   "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {
     "scan index": 7
@@ -215,9 +215,9 @@
   },
   "it": {
    "works": 317,
-   "fetched": 119,
+   "fetched": 158,
    "missing": 0,
-   "not_tried_yet": 198,
+   "not_tried_yet": 159,
    "errors_logged": 0,
    "missing_reasons": {}
   },
