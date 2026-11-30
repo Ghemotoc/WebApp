@@ -10,6 +10,10 @@ Format when sent: a user story (As a, I want, so that), Given/When/Then criteria
 
 ## Sent
 
+### Sent 30 Nov 2026 (doc "Product: feature ideas", by category; Notion skipped, deleted 27 Nov)
+
+11 ideas, IDEA-20261130-1 to 11: hide chapter titles ahead, a private genre challenge, a "Being revised" note, take back a chapter in five minutes, did my rewrite help, a status line for followers, search inside one space, twin two classes, approve who follows me, captions for live sessions, where a story is set.
+
 ### Sent 28 Nov 2026 (doc "Product: feature ideas", by category; Notion skipped, deleted 27 Nov)
 
 10 ideas, IDEA-20261128-1 to 10: put a story down, classics by period, share a filtered See all page, word count for a selection, a checklist before Finished, authenticator-app sign-in, chapter links in comments, mute a conversation, old spelling note on Romanian classics, local sort order.
