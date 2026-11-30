@@ -54,8 +54,9 @@ function pictureSize(picture: WordPicture): { width: number; height: number } {
   return { width: picture.width * scale, height: picture.height * scale };
 }
 
-/** The picture's bytes as a data address, which is the only way pdfmake takes a picture here. */
-function pictureDataAddress(picture: WordPicture): string {
+/** The picture's bytes as a data address, which is the only way pdfmake takes a picture here
+ * (planToPdf() uses it too, for a character's face). */
+export function pictureDataAddress(picture: WordPicture): string {
   // Step 1: bytes to a binary string, in slices so a big picture doesn't overflow the call stack.
   let binary = '';
   const sliceLength = 0x8000;

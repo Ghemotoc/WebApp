@@ -1100,5 +1100,45 @@
       "read": "Read",
       "booksHeading": "Books, in order"
     }
+  },
+  "download": {
+    "open": "Download",
+    "title": "Download the Atlas",
+    "what": "What",
+    "thisBook": "This book",
+    "thisBookNote": "{{title}}, with the series items it uses",
+    "wholeSeries": "Whole series",
+    "wholeSeriesNote": "{{name}}: every book in order, series items once",
+    "parts": "Parts",
+    "part": {
+      "cast": "Cast",
+      "world": "Story world",
+      "ideas": "Ideas",
+      "storyline": "Storyline",
+      "chapterPlans": "Chapter plans",
+      "marketing": "Marketing page"
+    },
+    "partNote": {
+      "cast": "Characters, their details, relationships and the family tree",
+      "world": "Places, things and every world section",
+      "ideas": "Ideas kept for later",
+      "storyline": "Events on the timeline, earliest first",
+      "chapterPlans": "Summary, status and scenes for each chapter",
+      "marketing": "Blurb, pitch and audience"
+    },
+    "partsRequired": "Tick at least one part.",
+    "pictures": "Pictures",
+    "picturesNote": "Only pictures that passed the picture check. Others show initials.",
+    "private": "Private notes",
+    "privateNote": "Notes only you can see. Turn off before sending it to an editor.",
+    "premiumSentence": "Downloading the Atlas will be part of premium later.",
+    "premiumNote": "Downloading the Atlas is part of premium.",
+    "fileLine": "A PDF named “{{fileName}}”, made on this device. {{brand}} keeps no copy.",
+    "submit": "Download PDF",
+    "making": "Making the PDF…",
+    "cancel": "Cancel",
+    "saved": "Saved as “{{fileName}}”.",
+    "failed": "The PDF couldn’t be made. Try again in a moment.",
+    "atlasWord": "Atlas"
   }
 }
