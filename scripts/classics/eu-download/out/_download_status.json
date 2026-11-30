@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T22:02Z",
+ "updated": "2026-11-30T22:33Z",
  "languages": {
   "de": {
    "works": 227,
@@ -159,11 +159,13 @@
   },
   "hu": {
    "works": 218,
-   "fetched": 0,
-   "missing": 0,
-   "not_tried_yet": 218,
+   "fetched": 165,
+   "missing": 53,
+   "not_tried_yet": 0,
    "errors_logged": 0,
-   "missing_reasons": {}
+   "missing_reasons": {
+    "an author's page, not a work": 53
+   }
   },
   "hr": {
    "works": 120,
@@ -257,17 +259,17 @@
   },
   "pl": {
    "works": 339,
-   "fetched": 176,
+   "fetched": 339,
    "missing": 0,
-   "not_tried_yet": 163,
+   "not_tried_yet": 0,
    "errors_logged": 118,
    "missing_reasons": {}
   },
   "cs": {
    "works": 199,
-   "fetched": 0,
+   "fetched": 37,
    "missing": 0,
-   "not_tried_yet": 199,
+   "not_tried_yet": 162,
    "errors_logged": 0,
    "missing_reasons": {}
   },
