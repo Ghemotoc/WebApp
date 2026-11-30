@@ -28,12 +28,15 @@ import {
   type StoryIdea,
   type StoryIdeaChange,
 } from '../api/ideas';
+import type { BookSeries } from '../api/seriesItems';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { CrossLinkChips } from './CrossLinkChips';
 import { CrossLinkText } from './CrossLinkText';
 import { PlanSelectField } from './PlanSelectField';
 import { PlanTextField } from './PlanTextField';
+import { SeriesItemLabel } from './SeriesItemLabel';
+import { SeriesShareLine } from './SeriesShareLine';
 
 /** What the item needs. */
 export interface IdeaItemProps {
@@ -45,6 +48,42 @@ export interface IdeaItemProps {
   putBack: (removed: RemovedStoryIdea) => Promise<void>;
   /** Called once the note is deleted, so the focus has somewhere to go. */
   onRemoved: () => void;
+  /** The book's series, or null for a book in none (PREMIUM-2b). */
+  series?: BookSeries | null;
+  /** The book open now, for "Move into the series". */
+  storySlug?: string;
+}
+
+/**
+ * For a book in a series: the label under the note, and while editing, how many books share a
+ * series idea or "Move into the series" for the book's own (PREMIUM-2b, board E42).
+ */
+function IdeaSeriesParts({
+  idea,
+  series,
+  storySlug,
+  isEditing,
+}: {
+  idea: StoryIdea;
+  series: BookSeries;
+  storySlug: string;
+  isEditing: boolean;
+}) {
+  return (
+    <div className="mt-2 flex min-w-0 flex-col items-start gap-2">
+      <SeriesItemLabel fromSeries={idea.fromSeries} />
+      {isEditing && (
+        <SeriesShareLine
+          storySlug={storySlug}
+          series={series}
+          kind="idea"
+          itemId={idea.id}
+          fromSeries={idea.fromSeries}
+          sharedWith={series.bookCount}
+        />
+      )}
+    </div>
+  );
 }
 
 /** The round 44 px quiet icon button at the end of a row (board E31's gh-iconbtn). */
@@ -215,6 +254,14 @@ export function IdeaItem(props: IdeaItemProps) {
       <DoneTick idea={idea} save={save} />
       <div className="flex min-w-0 flex-1 flex-col">
         <IdeaReading idea={idea} />
+        {props.series !== undefined && props.series !== null && (
+          <IdeaSeriesParts
+            idea={idea}
+            series={props.series}
+            storySlug={props.storySlug ?? ''}
+            isEditing={isEditing}
+          />
+        )}
         {isEditing && <IdeaEditor idea={idea} save={save} onDone={() => setIsEditing(false)} />}
         <div aria-live="polite">
           {hasFailed && <Notice tone="error">{t('ideas.deleteFailed')}</Notice>}

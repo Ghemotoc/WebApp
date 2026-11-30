@@ -25,6 +25,8 @@ import { RowMoreMenu } from './RowMoreMenu';
 export interface EntryMoreMenuProps {
   /** The entry's title, for the button's name and the question. */
   title: string;
+  /** True for a series entry: the question then says it goes from every book (PREMIUM-2b). */
+  isSeriesItem?: boolean;
   /** Deletes the entry, then the caller closes it; throws when it can't. */
   remove: () => Promise<void>;
 }
@@ -34,6 +36,7 @@ function DeleteEntryDialog({
   isOpen,
   onClose,
   title,
+  isSeriesItem = false,
   remove,
 }: EntryMoreMenuProps & { isOpen: boolean; onClose: () => void }) {
   const { t } = useAtlasTranslation();
@@ -51,7 +54,11 @@ function DeleteEntryDialog({
       placement="centre"
     >
       <div className="flex flex-col gap-4">
-        <p className="m-0 type-body text-ink">{t('bible.entry.delete.confirm', { title })}</p>
+        <p className="m-0 type-body text-ink">
+          {isSeriesItem
+            ? t('series.items.deleteConfirm', { name: title })
+            : t('bible.entry.delete.confirm', { title })}
+        </p>
         <div aria-live="polite">
           {hasFailed && <Notice tone="error">{t('bible.entry.delete.failed')}</Notice>}
         </div>
@@ -73,7 +80,7 @@ function DeleteEntryDialog({
  *
  * @returns the button, the menu while open, and the dialog
  */
-export function EntryMoreMenu({ title, remove }: EntryMoreMenuProps) {
+export function EntryMoreMenu({ title, isSeriesItem = false, remove }: EntryMoreMenuProps) {
   const { t } = useAtlasTranslation();
   const [isAsking, setIsAsking] = useState(false);
   // One item, Delete entry, which opens the dialog rather than deleting straight away.
@@ -87,6 +94,7 @@ export function EntryMoreMenu({ title, remove }: EntryMoreMenuProps) {
         isOpen={isAsking}
         onClose={() => setIsAsking(false)}
         title={title}
+        isSeriesItem={isSeriesItem}
         remove={remove}
       />
     </>

@@ -314,6 +314,8 @@ select results_eq(
        -- A writer's series and their books: the writer and moderators only; visitors read
        -- public_series() (PREMIUM-2a).
        ('story_series', 0::bigint),
+       -- Which series items a book uses: the writer only (PREMIUM-2b).
+       ('story_series_item_uses', 0::bigint),
        ('story_series_stories', 0::bigint),
        ('story_tags', 0::bigint),
        -- Calls for submissions: contest staff only, members through writers_hub_calls() (GAPS-12d).

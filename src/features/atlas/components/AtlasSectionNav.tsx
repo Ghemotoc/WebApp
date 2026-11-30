@@ -12,13 +12,16 @@
  * section a line; on tablets and phones it is one line that scrolls sideways by swipe, trackpad
  * and keyboard, with no scrollbar showing (Robert, 23 Nov 2026: no scrollbars in any widget).
  * Real links with aria-current on the one open now, so a screen reader says where the writer is.
- * Who uses it: AtlasFrame. What it calls: ActionIcon.
+ * A book in a series shows "Series" and the series' name first, linking to the series Atlas
+ * (PREMIUM-2b, board E42).
+ * Who uses it: AtlasFrame. What it calls: ActionIcon and useBookSeries.
  */
 import { Link } from 'react-router';
 
 import { ActionIcon, type ActionIconName } from '@/components/icons/ActionIcon';
 import { cn } from '@/lib/utils';
 
+import { useBookSeries } from '../hooks/useSeriesItems';
 import { atlasSectionPaths, type AtlasSection } from '../lib/atlasSections';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
@@ -74,7 +77,9 @@ export function AtlasSectionNav({
     layout === 'side' ? 'flex-col gap-1' : 'flex-nowrap gap-1 overflow-x-auto pb-1';
   return (
     <nav aria-label={t('nav.label')}>
+      {layout === 'side' && <SeriesHeading slug={slug} />}
       <ul className={cn('m-0 flex list-none p-0', listLayout)}>
+        {layout === 'line' && <SeriesLineItem slug={slug} />}
         {sections.map((section) => (
           <li key={section} className="shrink-0">
             <SectionLink
@@ -87,6 +92,55 @@ export function AtlasSectionNav({
         ))}
       </ul>
     </nav>
+  );
+}
+
+/** The series' Atlas address and name for a book in a series, or null. */
+function useSeriesLink(slug: string) {
+  const series = useBookSeries(slug);
+  if (series === undefined || series === null) return null;
+  return { address: `/plan/series/${series.slug}`, name: series.name };
+}
+
+/**
+ * Desktop: "Series" and the series' name above the sections, then a fine line (PREMIUM-2b, board
+ * E42). The name opens the series Atlas. Nothing for a book in no series.
+ */
+function SeriesHeading({ slug }: { slug: string }) {
+  const { t } = useAtlasTranslation();
+  const link = useSeriesLink(slug);
+  if (link === null) return null;
+  return (
+    <div className="mb-3 flex flex-col gap-1 border-b border-hairline pb-3">
+      <p className="m-0 px-3 type-meta font-semibold text-ink-heading">
+        {t('series.atlas.eyebrow')}
+      </p>
+      <Link
+        to={link.address}
+        className="flex min-h-11 items-center rounded-field px-3 type-body font-semibold wrap-anywhere text-ink-heading no-underline hover:bg-tint"
+      >
+        {link.name}
+      </Link>
+    </div>
+  );
+}
+
+/** Tablet and phone: the series' name first in the sideways line, with the books icon. */
+function SeriesLineItem({ slug }: { slug: string }) {
+  const { t } = useAtlasTranslation();
+  const link = useSeriesLink(slug);
+  if (link === null) return null;
+  return (
+    <li className="shrink-0">
+      <Link
+        to={link.address}
+        className="flex min-h-11 items-center gap-3 rounded-field px-3 type-body font-semibold whitespace-nowrap text-ink-heading no-underline hover:bg-tint"
+      >
+        <ActionIcon name="books" />
+        <span className="sr-only">{t('series.atlas.eyebrow')}: </span>
+        {link.name}
+      </Link>
+    </li>
   );
 }
 

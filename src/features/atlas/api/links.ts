@@ -63,14 +63,20 @@ export const characterMentionsQueryKey = (userId: string | null, characterId: st
  * Reads where a character is mentioned with [[their name]] or an alias (S1-E17-12).
  *
  * @param characterId - the character's ID
+ * @param storySlug - the book the writer is in
  * @returns the places, grouped by kind; [] when the character isn't the writer's
  * Errors: throws when the database can't be reached or answers something unexpected.
  */
 export async function fetchCharacterMentions(
   client: AppSupabaseClient,
   characterId: string,
+  storySlug: string,
 ): Promise<CharacterMention[]> {
-  const answer = await client.rpc('character_mentions', { character_id: characterId });
+  // The book the writer is in: a series character is looked for in that book's texts (PREMIUM-2b).
+  const answer = await client.rpc('character_mentions', {
+    character_id: characterId,
+    in_story_slug: storySlug,
+  });
   const data = checkedAnswer(answer, 'read the mentions', ['ok', 'not_found']);
   if (data.outcome === 'not_found') return [];
   return data.items as unknown as CharacterMention[];

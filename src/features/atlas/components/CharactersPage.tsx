@@ -10,8 +10,12 @@
  * "Characters" to go back; from 1024 px the list stays beside an open sheet (story 6.4), from
  * 768 px beside the empty place (story 6.3). "New character" adds "New character" at the end and
  * opens its sheet. Only the writer sees any of it.
+ * For a book in a series (PREMIUM-2b, board E42): "Add from the series" beside New character, the
+ * filter (Everyone in this book, From the series, This book only) with the line that counts both
+ * kinds, and a label on every row.
  * Who calls it: src/app/router.tsx (loaded only when a writer opens it). What it calls:
- * useStoryCast → story_cast() and the character functions; useMyStories for the top bar.
+ * useStoryCast → story_cast() and the character functions; useMyStories for the top bar;
+ * SeriesListTools and AddFromSeriesDialog for the series.
  */
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
@@ -28,14 +32,17 @@ import { useMyStories } from '@/features/writing/hooks/useMyStories';
 import type { StoryCast } from '../api/characters';
 import { useStoryCast } from '../hooks/useStoryCast';
 import { countAtlasVisit, showsAddHints } from '../lib/addHintVisits';
+import { filterBySeries, type SeriesFilter } from '../lib/seriesFilter';
 import { writeAddressFor } from '../lib/writeAddress';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
+import { AddFromSeriesButton } from './AddFromSeriesDialog';
 import { AtlasPageHeading } from './AtlasPageHeading';
 import { AtlasFrame } from './AtlasFrame';
 import { CastList } from './CastList';
 import { CharacterSheet } from './CharacterSheet';
 import { NewCharacterButton } from './NewCharacterButton';
+import { SeriesListTools } from './SeriesListTools';
 
 /** The open character's sheet, or a plain line when the address names no character. */
 function OpenCharacter({
@@ -102,6 +109,46 @@ function BackToCast({ slug }: { slug: string }) {
 }
 
 /**
+ * The list column: where the cast stands against the free plan, then the rows the series filter
+ * keeps (PREMIUM-2b, board E42).
+ */
+function CastColumn({
+  slug,
+  cast,
+  characterId,
+  seriesFilter,
+}: {
+  slug: string;
+  cast: StoryCast;
+  characterId: string | undefined;
+  seriesFilter: SeriesFilter;
+}) {
+  const { t } = useAtlasTranslation();
+  const [filter, setFilter] = useState('');
+  const isOpen = characterId !== undefined;
+  const shown = filterBySeries(cast.characters, seriesFilter);
+  return (
+    <>
+      {/* Where the cast stands against the free plan's 5 characters (PREMIUM-1, board E44). */}
+      <FreeLimitNotice kind="characters" count={cast.characters.length} />
+      {shown.length === 0 && cast.characters.length > 0 ? (
+        <p className="m-0 type-body text-ink-muted">{t('series.items.noMatch')}</p>
+      ) : (
+        <CastList
+          slug={slug}
+          characters={shown}
+          filter={filter}
+          onFilterChange={setFilter}
+          openCharacterId={characterId}
+          showsFilter={!isOpen}
+          showsSeriesLabels={cast.series !== null}
+        />
+      )}
+    </>
+  );
+}
+
+/**
  * The cast: the list on the left and the sheet (or "Choose a character…") on the right. Under
  * 768 px with no character open the list stands alone; under 1024 px an open sheet stands alone
  * with "Characters" to go back (stories 6.3 and 6.4). Beside an open sheet the list is a narrow
@@ -116,8 +163,8 @@ function CastBody({
   cast: StoryCast;
   characterId: string | undefined;
 }) {
-  const [filter, setFilter] = useState('');
   const isOpen = characterId !== undefined;
+  const [seriesFilter, setSeriesFilter] = useState<SeriesFilter>('all');
   return (
     <div
       className={
@@ -126,21 +173,24 @@ function CastBody({
           : 'grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]'
       }
     >
+      {/* A book in a series: the filter and its count line across the page (board E42). */}
+      {cast.series !== null && !isOpen && (
+        <div className="min-w-0 md:col-span-2">
+          <SeriesListTools
+            kind="characters"
+            seriesName={cast.series.name}
+            items={cast.characters}
+            filter={seriesFilter}
+            onFilterChange={setSeriesFilter}
+          />
+        </div>
+      )}
       <div
         className={
           isOpen ? 'hidden min-w-0 lg:flex lg:flex-col lg:gap-4' : 'flex min-w-0 flex-col gap-4'
         }
       >
-        {/* Where the cast stands against the free plan's 5 characters (PREMIUM-1, board E44). */}
-        <FreeLimitNotice kind="characters" count={cast.characters.length} />
-        <CastList
-          slug={slug}
-          characters={cast.characters}
-          filter={filter}
-          onFilterChange={setFilter}
-          openCharacterId={characterId}
-          showsFilter={!isOpen}
-        />
+        <CastColumn slug={slug} cast={cast} characterId={characterId} seriesFilter={seriesFilter} />
       </div>
       {isOpen ? (
         <div className="flex min-w-0 flex-col gap-4">
@@ -211,7 +261,14 @@ export function CharactersPage() {
         <>
           <AtlasPageHeading
             title={t('characters.heading')}
-            action={<CastNewCharacter slug={storySlug} />}
+            action={
+              <>
+                <CastNewCharacter slug={storySlug} />
+                {cast.series !== null && (
+                  <AddFromSeriesButton storySlug={storySlug} kind="character" />
+                )}
+              </>
+            }
           />
           <CastBody slug={storySlug} cast={cast} characterId={characterId} />
         </>

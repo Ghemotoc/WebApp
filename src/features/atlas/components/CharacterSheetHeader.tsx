@@ -6,9 +6,10 @@
  * character's point of view ("point of view in 10 chapters", bundle GAPS-1) and the first
  * appearance ("first appears in chapter 1"). Under it the face (a circle of initials until a drawn
  * picture passes the check, story 6.3) beside "Choose a picture" and its line. Flat on the page,
- * as the board draws it: no card.
+ * as the board draws it: no card. For a book in a series, a line under the meta line says how
+ * many books share a series character, or offers "Move into the series" (PREMIUM-2b, board E42).
  * Who uses it: CharacterSheet. What it calls: MetaLine, useCharacterAppearances (for the point of
- * view count), CharacterFace and CharacterPictureSection.
+ * view count), CharacterFace, CharacterPictureSection and SeriesShareLine.
  */
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 
@@ -18,6 +19,7 @@ import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { CharacterFace } from './CharacterFace';
 import { CharacterPictureSection } from './CharacterPictureSection';
+import { SeriesShareLine } from './SeriesShareLine';
 
 /** What the header needs. */
 export interface CharacterSheetHeaderProps {
@@ -37,7 +39,7 @@ function useHeaderFacts({
   character,
 }: Pick<CharacterSheetHeaderProps, 'cast' | 'character'>) {
   const { t } = useAtlasTranslation();
-  const { appearances } = useCharacterAppearances(character.id);
+  const { appearances } = useCharacterAppearances(character.id, cast.storySlug);
   // Step 1: the role always leads, in bold.
   const facts: MetaFact[] = [{ text: t(`characters.role.${character.role}`), kind: 'state' }];
   // Step 2: how many chapters the character tells, once there is at least one.
@@ -69,6 +71,15 @@ export function CharacterSheetHeader(props: CharacterSheetHeaderProps) {
         </h2>
         <MetaLine facts={facts} />
       </div>
+      {/* A book in a series: "Shared with 2 books", or "Move into the series" (PREMIUM-2b, E42). */}
+      <SeriesShareLine
+        storySlug={cast.storySlug}
+        series={cast.series}
+        kind="character"
+        itemId={character.id}
+        fromSeries={character.fromSeries}
+        sharedWith={character.sharedWith}
+      />
       <div className="flex min-w-0 items-start gap-4">
         <CharacterFace
           id={character.id}

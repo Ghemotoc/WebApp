@@ -7,7 +7,8 @@
  * list of its entries, or "No entries yet.". The open entry carries aria-current, the tint and
  * semibold type, not colour alone. "Manage sections" is a text button at the foot.
  * Under the list, FreeLimitNotice says where the story stands against the free plan's 30 entries,
- * and a refused add shows the Premium note (PREMIUM-1).
+ * and a refused add shows the Premium note (PREMIUM-1). In a book of a series each entry says
+ * "From the series" or "This book only" under its title (PREMIUM-2b, board E42).
  * Who uses it: BiblePage. What it calls: the onCreateEntry prop (useStoryBible's createEntry).
  */
 import { useState } from 'react';
@@ -26,6 +27,8 @@ import { refusalHintOf } from '../api/checkedAnswer';
 import { useBibleSectionName } from '../hooks/useBibleSectionName';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
+import { SeriesItemLabel } from './SeriesItemLabel';
+
 /** What the contents need. */
 export interface BibleContentsProps {
   slug: string;
@@ -36,18 +39,31 @@ export interface BibleContentsProps {
 }
 
 /** One entry's row: a quiet link; the open one sits on the tint, in semibold. */
-function EntryRow({ to, title, isOpen }: { to: string; title: string; isOpen: boolean }) {
+function EntryRow({
+  to,
+  title,
+  isOpen,
+  fromSeries,
+}: {
+  to: string;
+  title: string;
+  isOpen: boolean;
+  /** For a book in a series, whether the entry is a series one; null for a book in none. */
+  fromSeries: boolean | null;
+}) {
   return (
     <li>
       <Link
         to={to}
         aria-current={isOpen ? 'page' : undefined}
         className={cn(
-          'flex min-h-11 items-center rounded-field px-3 py-2 type-label break-words no-underline hover:bg-tint',
+          'flex min-h-11 flex-col items-start justify-center gap-1 rounded-field px-3 py-2 type-label break-words no-underline hover:bg-tint',
           isOpen ? 'bg-tint font-semibold text-ink-heading' : 'font-normal text-ink',
         )}
       >
         {title}
+        {/* In a book of a series, the label sits under the title in the narrow list (E42). */}
+        {fromSeries !== null && <SeriesItemLabel fromSeries={fromSeries} />}
       </Link>
     </li>
   );
@@ -102,6 +118,7 @@ function ContentsSection({
             to={`/plan/s/${slug}/world/${entry.id}`}
             title={entry.title}
             isOpen={entry.id === openEntryId}
+            fromSeries={bible.series === null ? null : entry.fromSeries}
           />
         ))}
       </ul>

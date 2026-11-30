@@ -86,6 +86,7 @@ export function CharacterRelationshipsSection({
           words={words}
           onDelete={unrelate}
           viewpointId={characterId}
+          showsSeriesLabels={cast.series !== null}
         />
         {cast.characters.length > 1 && (
           <>

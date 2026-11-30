@@ -34,7 +34,7 @@ export function CharacterMentionsList({
   characterId: string;
 }) {
   const { t } = useAtlasTranslation();
-  const { mentions, loadFailed } = useCharacterMentions(characterId);
+  const { mentions, loadFailed } = useCharacterMentions(characterId, slug);
   // Its own folded card in the side column, with the count beside the title (CALM-9, board E23:
   // "Mentioned in [N] places").
   const hint = mentions ? t('characters.foldHints.places', { count: mentions.length }) : undefined;
