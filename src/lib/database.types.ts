@@ -13509,6 +13509,27 @@ export type Database = {
       };
       admin_sponsor_campaign_report: { Args: { target_campaign_id: string }; Returns: Json };
       admin_sponsor_campaigns: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_staff_recent_records: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          area: string;
+          detail: string;
+          kind: string;
+          label: string;
+          record_id: string;
+        }[];
+      };
+      admin_staff_search: {
+        Args: { query: string };
+        Returns: {
+          area: string;
+          detail: string;
+          is_exact: boolean;
+          kind: string;
+          label: string;
+          record_id: string;
+        }[];
+      };
       admin_story_change_target: {
         Args: { reason_code: string; reason_text: string; target_story_id: string };
         Returns: {
@@ -19655,6 +19676,38 @@ export type Database = {
         Returns: Json;
       };
       staff_may: { Args: { target_area: string; wanted_access?: string }; Returns: boolean };
+      staff_recent_record_label: {
+        Args: { id_text: string; is_row_id: boolean; record_kind: string };
+        Returns: {
+          area: string;
+          detail: string;
+          kind: string;
+          label: string;
+          record_id: string;
+        }[];
+      };
+      staff_search_accounts_of: {
+        Args: { wanted: string };
+        Returns: {
+          area: string;
+          detail: string;
+          is_exact: boolean;
+          kind: string;
+          label: string;
+          record_id: string;
+        }[];
+      };
+      staff_search_records_of: {
+        Args: { wanted: string };
+        Returns: {
+          area: string;
+          detail: string;
+          is_exact: boolean;
+          kind: string;
+          label: string;
+          record_id: string;
+        }[];
+      };
       staff_session_started_at: { Args: Record<PropertyKey, never>; Returns: string };
       staff_signed_in_recently: { Args: Record<PropertyKey, never>; Returns: boolean };
       start_chapter_translation: {

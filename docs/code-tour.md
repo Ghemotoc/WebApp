@@ -948,6 +948,11 @@ The error page shows the first six characters of the stored row's ID as the code
   │     row (RLS); useRememberStaffRecord (in StaffSideMenu) → remember_staff_record() keeps the
   │     kind and ID of each record page opened, 8 at most, forgotten after 30 days
   │     (purge_old_staff_recent_records() in run_retention_jobs()); S1-E11-43 shows them
+  │     S1-E11-43: StaffSearchButton in the bar ("Find anything", Ctrl K or Cmd K) →
+  │     StaffSearchDialog (StaffSearchField, StaffSearchResults) → useStaffSearch →
+  │     api/staffSearch.ts → admin_staff_search() (accounts, cases, stories, tickets, data
+  │     requests, appeals, 5 a group, each behind its area; an email search masked and logged)
+  │     and admin_staff_recent_records() (Recent); lib/staffSearchGroups.ts adds the menu's Pages
   │     useMyStaffAccess → api/staffAccess.ts → my_staff_areas() + own staff_roles + own handle
   │       + my_staff_session_ended() (DASH-1)
   │     a member or a visitor gets StaffAccessRefused instead (the server refused already);
