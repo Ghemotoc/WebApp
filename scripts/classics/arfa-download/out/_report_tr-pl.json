@@ -205,5 +205,9 @@
   "rule_fails": 2,
   "characters": 22072,
   "words": 3703
+ },
+ "restored_after_review": {
+  "tr-pl-gulistan-fragmenty-obraz-literatury-powszechnej": "restored: a standalone piece that reads on its own; the rest of the book is shown as missing (Robert, 1 Dec 2026)",
+  "tr-pl-gulistan-ogr-d-r-any-fragmenty-dywan-wschodni": "restored: a standalone piece that reads on its own; the rest of the book is shown as missing (Robert, 1 Dec 2026)"
  }
 }

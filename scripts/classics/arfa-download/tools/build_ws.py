@@ -560,12 +560,6 @@ HELD_BACK = {
                                            "the reading order is unknown (printing of 1345/1354 SH: Mohl's text, d. 1876, with "
                                            "his preface translated by Jahangir Afkari, whose dates were not checked)",
     # Excerpts from single long masnavis (coordinator for Robert, 1 Dec 2026).
-    "fa-amir-khusrau-selections-from-the-masnavis": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "fa-the-alexandrine-mirror-selection": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "fa-hasht-bihisht-eight-paradises-selection": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "fa-shirin-and-khusrau-selection": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "fa-majnun-and-layla-selection": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "fa-matla-al-anwar-selection": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
     "ar-diwan-of-al-khansa": "the 1930 printing on Wikisource also holds Hatim al-Ta'i's diwan (and an introduction); "
                              "it needs splitting by hand before al-Khansa's poems can go on their own",
 }

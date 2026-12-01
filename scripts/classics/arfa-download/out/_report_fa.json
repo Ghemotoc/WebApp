@@ -4653,5 +4653,13 @@
    "chapter": "مقدمه",
    "why": "editors' introduction"
   }
- ]
+ ],
+ "restored_after_review": {
+  "fa-amir-khusrau-selections-from-the-masnavis": "restored: a standalone piece that reads on its own; the rest of the book is shown as missing (Robert, 1 Dec 2026)",
+  "fa-the-alexandrine-mirror-selection": "restored: a standalone piece that reads on its own; the rest of the book is shown as missing (Robert, 1 Dec 2026)",
+  "fa-hasht-bihisht-eight-paradises-selection": "restored: a standalone piece that reads on its own; the rest of the book is shown as missing (Robert, 1 Dec 2026)",
+  "fa-shirin-and-khusrau-selection": "restored: a standalone piece that reads on its own; the rest of the book is shown as missing (Robert, 1 Dec 2026)",
+  "fa-majnun-and-layla-selection": "restored: a standalone piece that reads on its own; the rest of the book is shown as missing (Robert, 1 Dec 2026)",
+  "fa-matla-al-anwar-selection": "restored: a standalone piece that reads on its own; the rest of the book is shown as missing (Robert, 1 Dec 2026)"
+ }
 }
