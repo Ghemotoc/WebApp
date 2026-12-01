@@ -19,7 +19,8 @@ import { InfoPill } from '@/components/ui/InfoPill';
 import { LabelRows } from '@/components/ui/LabelRows';
 
 import type { StaffStoryRow } from '../../api/staffStories';
-import { recordRowId } from '../../hooks/useOpenRecord';
+import { recordRowMark } from '../../hooks/useOpenRecord';
+import { wantsNewTab } from '../../lib/wantsNewTab';
 import { useStaffStoryWords } from '../../hooks/useStaffStoryWords';
 import { ShortUserId } from '../users/ShortUserId';
 import { languageAttributes } from '@/lib/text-direction';
@@ -33,31 +34,12 @@ interface RowOpening {
 }
 
 /**
- * Says whether a click asks for a new tab or window (Ctrl, Cmd, Shift or the middle button), which
- * the browser should handle as an ordinary link.
- *
- * @param event - the click
- * @returns true when the click is not a plain left click
- */
-function wantsNewTab(event: MouseEvent): boolean {
-  return event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
-}
-
-/**
  * The story cell: the title as a link to the story's staff page (a plain click opens the side
  * panel instead), then "@username", "under 18" and the account's status when it isn't active.
  *
  * @returns the cell's content
  */
-function StoryCell({
-  story,
-  onOpen,
-  titleId,
-}: {
-  story: StaffStoryRow;
-  onOpen: RowOpening['onOpen'];
-  titleId?: string;
-}) {
+function StoryCell({ story, onOpen }: { story: StaffStoryRow; onOpen: RowOpening['onOpen'] }) {
   const { t } = useTranslation('staff');
   const writer = story.ownerHandle === null ? t('shell.noHandle') : `@${story.ownerHandle}`;
 
@@ -72,7 +54,7 @@ function StoryCell({
   return (
     <span className="flex flex-col gap-1">
       <Link
-        id={titleId}
+        {...recordRowMark('story', story.id)}
         to={`/staff/stories/${story.id}`}
         onClick={handleClick}
         className="font-semibold text-link underline"
@@ -180,7 +162,7 @@ function StoriesTable({ stories, openId, onOpen }: { stories: StaffStoryRow[] } 
             className={`cursor-pointer border-b border-border align-top ${story.id === openId ? 'bg-surface' : ''}`}
           >
             <td className="max-w-[220px] py-3 pr-4">
-              <StoryCell story={story} onOpen={onOpen} titleId={recordRowId('story', story.id)} />
+              <StoryCell story={story} onOpen={onOpen} />
             </td>
             {cellsOf(story).map((cell, index) => (
               <td key={headings[index]} className="py-3 pr-4">

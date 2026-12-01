@@ -8,12 +8,22 @@ import { accountStatusFilters } from '../api/accountList';
 
 import { accountListChoicesFrom, accountListParamsWith } from './accountListParams';
 
+/** The Filter and sort panel's defaults (S1-E11-47): every country and age, any time, newest first. */
+const panelDefaults = {
+  country: null,
+  ageBand: null,
+  joinedWithinDays: null,
+  seenWithinDays: null,
+  sort: 'newest',
+} as const;
+
 describe('the Members list in the address', () => {
   it('an empty address means any status but deleted, 5 a page, page 1', () => {
     expect(accountListChoicesFrom(new URLSearchParams(''))).toEqual({
       status: null,
       pageSize: 5,
       pageNumber: 1,
+      ...panelDefaults,
     });
   });
 
@@ -22,6 +32,7 @@ describe('the Members list in the address', () => {
       status: 'banned',
       pageSize: 25,
       pageNumber: 3,
+      ...panelDefaults,
     });
   });
 
@@ -30,12 +41,18 @@ describe('the Members list in the address', () => {
       status: null,
       pageSize: 5,
       pageNumber: 1,
+      ...panelDefaults,
     });
   });
 
   it('writing the choices keeps the search text and leaves the defaults out', () => {
     const params = new URLSearchParams('q=inkwolf&page=4');
-    const next = accountListParamsWith(params, { status: null, pageSize: 5, pageNumber: 1 });
+    const next = accountListParamsWith(params, {
+      status: null,
+      pageSize: 5,
+      pageNumber: 1,
+      ...panelDefaults,
+    });
     expect(next.toString()).toBe('q=inkwolf');
   });
 
@@ -44,8 +61,47 @@ describe('the Members list in the address', () => {
       status: 'deleted',
       pageSize: 10,
       pageNumber: 2,
+      ...panelDefaults,
     });
     expect(next.toString()).toBe('status=deleted&perPage=10&page=2');
+  });
+
+  it('reads the country, age group, ranges and sort of the Filter and sort panel', () => {
+    const params = new URLSearchParams('country=ro&age=18_plus&joined=30&seen=90&sort=oldest');
+    expect(accountListChoicesFrom(params)).toEqual({
+      status: null,
+      pageSize: 5,
+      pageNumber: 1,
+      country: 'RO',
+      ageBand: '18_plus',
+      joinedWithinDays: 30,
+      seenWithinDays: 90,
+      sort: 'oldest',
+    });
+  });
+
+  it('an odd country, age, range or sort falls back to every one, any time and newest', () => {
+    const params = new URLSearchParams('country=rom&age=old&joined=12&seen=x&sort=random');
+    expect(accountListChoicesFrom(params)).toEqual({
+      status: null,
+      pageSize: 5,
+      pageNumber: 1,
+      ...panelDefaults,
+    });
+  });
+
+  it('writing the panel choices puts them in the address', () => {
+    const next = accountListParamsWith(new URLSearchParams(''), {
+      status: null,
+      pageSize: 5,
+      pageNumber: 1,
+      country: 'SE',
+      ageBand: '13_to_15',
+      joinedWithinDays: 7,
+      seenWithinDays: 365,
+      sort: 'last_seen',
+    });
+    expect(next.toString()).toBe('country=SE&age=13_to_15&joined=7&seen=365&sort=last_seen');
   });
 });
 
