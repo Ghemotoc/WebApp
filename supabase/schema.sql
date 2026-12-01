@@ -45047,6 +45047,38 @@ COMMENT ON FUNCTION "public"."record_retention_run"("run_job_name" "text", "remo
 
 
 
+CREATE OR REPLACE FUNCTION "public"."record_sections_are_valid"("sections" "jsonb") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select jsonb_typeof(sections) = 'object'
+    and coalesce((
+      select bool_and(
+        -- Step 1: each key is a kind of record page (story S1-E11-48's list).
+        kind.key in ('account', 'case', 'story', 'data_request', 'ticket', 'mail', 'contest',
+          'campaign')
+        -- Step 2: each kind holds an object; CASE makes sure the object steps below never run on
+        -- anything else (SQL doesn't promise to stop an AND early).
+        and case when jsonb_typeof(kind.value) <> 'object' then false else
+          -- Step 3: a page has a handful of sections; 20 leaves room without letting it grow.
+          (select count(*) from jsonb_object_keys(kind.value)) <= 20
+          -- Step 4: each section name is short and plain, and each value is open or closed.
+          and coalesce((
+            select bool_and(section.key ~ '^[a-z0-9_]{1,40}$'
+              and jsonb_typeof(section.value) = 'boolean')
+            from jsonb_each(kind.value) as section), true)
+        end)
+      from jsonb_each(sections) as kind), true);
+$_$;
+
+
+ALTER FUNCTION "public"."record_sections_are_valid"("sections" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."record_sections_are_valid"("sections" "jsonb") IS 'Internal: true when a remembered set of open record page sections has the shape the staff record pages write (S1-E11-48).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."record_sign_in_failure"("email_hash" "text") RETURNS timestamp with time zone
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -68497,8 +68529,10 @@ CREATE TABLE IF NOT EXISTS "public"."staff_preferences" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "queue_keys_on" boolean DEFAULT true NOT NULL,
+    "record_sections" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
     CONSTRAINT "staff_preferences_pins_are_staff_pages" CHECK ("public"."pinned_staff_pages_are_valid"("pinned_pages")),
     CONSTRAINT "staff_preferences_recent_shape" CHECK ("public"."recent_staff_records_are_valid"("recent_records")),
+    CONSTRAINT "staff_preferences_record_sections_shape" CHECK ("public"."record_sections_are_valid"("record_sections")),
     CONSTRAINT "staff_preferences_six_pins" CHECK (("cardinality"("pinned_pages") <= 6))
 );
 
@@ -68506,11 +68540,15 @@ CREATE TABLE IF NOT EXISTS "public"."staff_preferences" (
 ALTER TABLE "public"."staff_preferences" OWNER TO "postgres";
 
 
-COMMENT ON TABLE "public"."staff_preferences" IS 'kind: staff. One staff member''s side menu pins (at most 6), the last 8 records they opened, kind and ID only (recent records are forgotten after 30 days, S1-E11-42), and whether the queue''s keyboard keys are on (S1-E11-46).';
+COMMENT ON TABLE "public"."staff_preferences" IS 'kind: staff. One staff member''s side menu pins (at most 6), the last 8 records they opened, kind and ID only (recent records are forgotten after 30 days, S1-E11-42), whether the queue''s keyboard keys are on (S1-E11-46) and which record page sections they keep open (S1-E11-48).';
 
 
 
 COMMENT ON COLUMN "public"."staff_preferences"."queue_keys_on" IS 'Whether the work queue''s one-letter keys (J, K, C, N, ?) are on for this staff member; WCAG 2.1.4 asks for a way to turn them off (S1-E11-46).';
+
+
+
+COMMENT ON COLUMN "public"."staff_preferences"."record_sections" IS 'Which folding sections of each kind of record page this staff member keeps open: {kind: {section: true|false}}; a missing section takes the page''s default (S1-E11-48).';
 
 
 

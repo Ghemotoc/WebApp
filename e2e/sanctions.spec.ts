@@ -25,6 +25,7 @@ import {
   useSessionInBrowser,
   type SignInPersonaName,
 } from './support/personas';
+import { openRecordSection } from './support/recordSections';
 
 /** Opens an address in English as a persona. */
 async function openAs(
@@ -92,6 +93,8 @@ test.describe('sanctions (S1-E10-06)', () => {
     const teacherPage = await openAs(browser, 'teacher', '/');
     await expect(teacherPage.getByText(/Account suspended until/)).toBeVisible();
 
+    // The case keeps Account history closed until it is opened (S1-E11-48).
+    await openRecordSection(page, 'Account history');
     const panel = page.getByRole('region', { name: 'Reported account: sanctions' });
     await expect(panel).toContainText('Suspension');
     await expect(panel).toContainText('Live');

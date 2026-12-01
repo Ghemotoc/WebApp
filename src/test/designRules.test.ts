@@ -160,7 +160,6 @@ const infoPillUsers = new Set([
   '/src/features/moderation/components/AppealCard.tsx',
   '/src/features/moderation/components/AppealOwnerReview.tsx',
   '/src/features/moderation/components/CaseAccountLinks.tsx',
-  '/src/features/moderation/components/CasePage.tsx',
   '/src/features/moderation/components/CaseRow.tsx',
   '/src/features/moderation/components/CaseSignals.tsx',
   '/src/features/moderation/components/TierPill.tsx',

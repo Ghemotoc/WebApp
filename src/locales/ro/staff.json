@@ -679,6 +679,20 @@
         "refused": "Nu s-a salvat. Încalcă o regulă pentru nume sau lipsește un câmp.",
         "unreachable": "Nu am putut ajunge la server. Verifică conexiunea și încearcă din nou."
       }
+    },
+    "sections": {
+      "about": "Despre cont",
+      "sanctions": "Sancțiuni",
+      "sanctionsSummary_one": "{{count}} sancțiune",
+      "sanctionsSummary_few": "{{count}} sancțiuni",
+      "sanctionsSummary_other": "{{count}} de sancțiuni",
+      "cases": "Cazuri",
+      "casesSummary_one": "{{count}} caz deschis",
+      "casesSummary_few": "{{count}} cazuri deschise",
+      "casesSummary_other": "{{count}} de cazuri deschise",
+      "notes": "Note",
+      "staffLog": "Jurnalul echipei",
+      "messages": "Mesaje"
     }
   },
   "waitlist": {
@@ -1995,5 +2009,11 @@
       "off": "Oprit",
       "saveFailed": "Schimbarea nu a putut fi salvată. Încearcă din nou."
     }
+  },
+  "record": {
+    "openAll": "Deschide tot",
+    "closeAll": "Închide tot",
+    "whatYouCanDo": "Ce poți face",
+    "saveFailed": "Nu am putut salva, așa că secțiunea a revenit cum era. Încearcă din nou peste puțin timp."
   }
 }

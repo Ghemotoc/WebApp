@@ -12,6 +12,10 @@
  * CaseEmbedPanel); for a private message, it and up to 20 messages before it (S1-E9-02,
  * CaseMessagePanel); for a profile, the accounts linked as a possible returning user (ADMIN-2f2,
  * CaseAccountLinks). Not yet: the records panel and the reporter panel. Plain components, no doodles.
+ * Since S1-E11-48 it uses the staff RecordPage: the title with its state, folding sections on the
+ * left (Reported content, Reporter's note, Decide, Case history open; Account history and the
+ * statement closed until opened, remembered per moderator) and the "What you can do" box on the
+ * right with Claim and Move to safeguarding.
  * Who shows it: the router, inside StaffLayout. The database refuses anyone outside moderation
  * staff, and hides a safeguarding case from staff without the permission (Q6): to them the page
  * says there is no case here.
@@ -21,10 +25,9 @@ import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { InfoPill } from '@/components/ui/InfoPill';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { RecordPage, type RecordSection } from '@/features/staff/components/record/RecordPage';
 
 import type { QueueCase } from '../api/moderationQueue';
 import { useCase } from '../hooks/useCase';
@@ -77,28 +80,32 @@ function summaryText(theCase: QueueCase, t: TFunction<'moderation'>, language: s
 }
 
 /**
- * The heading block: eyebrow, "Case R-000123", the pills and the summary line.
+ * The pills and signals under the title: tier, deadline and what the automated checks found.
  *
- * @returns the header
+ * @returns the intro
  */
-function CaseHeader({ theCase }: { theCase: QueueCase }) {
-  const { t, i18n } = useTranslation('moderation');
-  const reason =
-    theCase.topReason === null ? t(`sources.${theCase.source}`) : t(`reasons.${theCase.topReason}`);
+function CaseIntro({ theCase }: { theCase: QueueCase }) {
   return (
-    <div className="flex max-w-[720px] flex-col gap-3">
-      <Eyebrow>{t('case.eyebrow')}</Eyebrow>
-      <h1 className="m-0 font-heading type-title font-bold text-ink-heading">
-        {t('case.heading', { reference: theCase.reference })}
-      </h1>
+    <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
         <TierPill tier={theCase.tier} />
         <DeadlineLabel theCase={theCase} />
-        <InfoPill tone="neutral">{reason}</InfoPill>
-        <InfoPill tone={theCase.status === 'open' ? 'sage' : 'neutral'}>
-          {t(`statuses.${theCase.status}`)}
-        </InfoPill>
       </div>
+      <CaseSignals theCase={theCase} />
+    </div>
+  );
+}
+
+/**
+ * What was reported: the summary line, the reported account and, for a picture, card, message or
+ * profile, the item itself.
+ *
+ * @returns the Reported content section's body
+ */
+function ReportedContent({ theCase }: { theCase: QueueCase }) {
+  const { t, i18n } = useTranslation('moderation');
+  return (
+    <>
       <p className="m-0 text-ink-muted">{summaryText(theCase, t, i18n.language)}</p>
       <p className="m-0 text-ink-muted">
         <span className="font-semibold text-ink-heading">{t('case.reported')}: </span>
@@ -109,32 +116,32 @@ function CaseHeader({ theCase }: { theCase: QueueCase }) {
               ageBand: t(`ageBands.${theCase.reportedAgeBand}`),
             })}
       </p>
-      <CaseSignals theCase={theCase} />
-    </div>
+      {theCase.itemType === 'picture' && <CasePicturePanel caseId={theCase.id} />}
+      {theCase.itemType === 'embed' && <CaseEmbedPanel caseId={theCase.id} />}
+      {theCase.itemType === 'message' && <CaseMessagePanel caseId={theCase.id} />}
+      {theCase.itemType === 'profile' && <CaseAccountLinks caseId={theCase.id} />}
+    </>
   );
 }
 
-/**
- * The right-hand column: the removal order or safeguarding panel when the case is one, the
- * Decision form (or the decided notice), and what happened to the item.
- *
- * @returns the column
- */
-function CaseActionsColumn({
-  theCase,
-  caseState,
-  sanctions,
-}: {
+/** What the case's parts need. */
+interface CaseParts {
   theCase: QueueCase;
   caseState: ReturnType<typeof useCase>;
   sanctions: ReturnType<typeof useSanctions>;
-}) {
+}
+
+/**
+ * The Decide section: the removal order or safeguarding panel when the case is one, then the
+ * Decision form, or the decided notice.
+ *
+ * @returns the Decide section's body
+ */
+function DecidePart({ theCase, caseState }: Omit<CaseParts, 'sanctions'>) {
   const { t } = useTranslation('moderation');
   const isOpen = theCase.status === 'open';
   return (
-    <div className="flex flex-col gap-4">
-      {caseState.hasDecided && <Notice tone="success">{t('case.form.sent')}</Notice>}
-      {isOpen && <ClaimControl theCase={theCase} />}
+    <>
       {theCase.source === 'authority_order' && (
         <RemovalOrderPanel caseId={theCase.id} isOpen={isOpen} />
       )}
@@ -155,15 +162,133 @@ function CaseActionsColumn({
           })}
         </Notice>
       )}
-      {isOpen && !theCase.isSafeguarding && <MoveToSafeguarding caseId={theCase.id} />}
-      <ModeratedItemNotice sanctions={sanctions} />
-    </div>
+    </>
   );
 }
 
 /**
- * What goes on the page once the case is known: the header, the reports, the decisions and the
- * statement, the account's sanctions, and the actions column.
+ * The "What you can do" box: claim, move to safeguarding and what happened to the item.
+ *
+ * @returns the box's content
+ */
+function CaseActions({ theCase, caseState, sanctions }: CaseParts) {
+  const { t } = useTranslation('moderation');
+  const isOpen = theCase.status === 'open';
+  return (
+    <>
+      {caseState.hasDecided && <Notice tone="success">{t('case.form.sent')}</Notice>}
+      {isOpen && <ClaimControl theCase={theCase} />}
+      {isOpen && !theCase.isSafeguarding && <MoveToSafeguarding caseId={theCase.id} />}
+      {!isOpen && <p className="m-0 text-ink-muted">{t('case.sections.nothingToDo')}</p>}
+      <ModeratedItemNotice sanctions={sanctions} />
+    </>
+  );
+}
+
+/**
+ * The closed-by-default statement preview of a decided case.
+ *
+ * @param caseId - the case
+ * @param t - the moderation translator
+ * @returns the section
+ */
+function statementSection(caseId: string, t: TFunction<'moderation'>): RecordSection {
+  return {
+    id: 'statement',
+    title: t('case.sections.statement'),
+    summary: t('case.sections.statementSummary'),
+    isOpenByDefault: false,
+    content: <CaseStatements caseId={caseId} isDecided />,
+  };
+}
+
+/**
+ * The case's folding sections (story S1-E11-48): Reported content, Reporter's note and Decide
+ * open by default; Account history and the statement closed until a moderator opens them.
+ *
+ * @returns the sections, top to bottom
+ */
+function useCaseSections({ theCase, caseState, sanctions }: CaseParts): RecordSection[] {
+  const { t } = useTranslation('moderation');
+  const sections: RecordSection[] = [
+    {
+      id: 'reported_content',
+      title: t('case.sections.reportedContent'),
+      summary: theCase.itemSummary,
+      isOpenByDefault: true,
+      content: <ReportedContent theCase={theCase} />,
+    },
+    {
+      id: 'reporter_note',
+      title: t('case.sections.reporterNote'),
+      summary: t('case.sections.reportsSummary', { count: caseState.reports.length }),
+      isOpenByDefault: true,
+      content: (
+        <CaseReports
+          reports={caseState.reports}
+          sanctions={sanctions}
+          isCaseOpen={theCase.status === 'open'}
+        />
+      ),
+    },
+    {
+      id: 'decide',
+      title: t('case.sections.decide'),
+      summary: t(`statuses.${theCase.status}`),
+      isOpenByDefault: true,
+      content: <DecidePart theCase={theCase} caseState={caseState} />,
+    },
+    {
+      id: 'case_history',
+      title: t('case.sections.caseHistory'),
+      summary: t('case.sections.decisionsSummary', { count: caseState.actions.length }),
+      isOpenByDefault: true,
+      content: (
+        <>
+          <CaseNotices caseId={theCase.id} />
+          <CaseDecisions actions={caseState.actions} />
+        </>
+      ),
+    },
+    {
+      id: 'account_history',
+      title: t('case.sections.accountHistory'),
+      summary: t('case.sections.sanctionsSummary', { count: sanctions.sanctions.length }),
+      isOpenByDefault: false,
+      content: <AccountSanctions sanctions={sanctions} />,
+    },
+  ];
+  // A statement exists only once the case is decided.
+  if (theCase.status === 'decided') sections.push(statementSection(theCase.id, t));
+  return sections;
+}
+
+/**
+ * The record page once the case is known.
+ *
+ * @returns the case on the record page layout
+ */
+function CaseRecord(parts: CaseParts) {
+  const { t } = useTranslation('moderation');
+  const { theCase } = parts;
+  const sections = useCaseSections(parts);
+  const reason =
+    theCase.topReason === null ? t(`sources.${theCase.source}`) : t(`reasons.${theCase.topReason}`);
+  return (
+    <RecordPage
+      kind="case"
+      back={{ href: '/staff/moderation', label: t('case.back') }}
+      title={t('case.heading', { reference: theCase.reference })}
+      facts={[{ text: t(`statuses.${theCase.status}`), kind: 'state' }, { text: reason }]}
+      intro={<CaseIntro theCase={theCase} />}
+      sections={sections}
+      actions={<CaseActions {...parts} />}
+    />
+  );
+}
+
+/**
+ * What goes on the page: a message while loading or refused, else the case.
  *
  * @returns the page's body
  */
@@ -183,30 +308,7 @@ function CaseBody({
   }
   if (caseState.isLoading) return <p className="m-0 text-ink-muted">{t('case.loading')}</p>;
   if (caseState.theCase === null) return <p className="m-0 text-ink-muted">{t('case.notFound')}</p>;
-  const theCase = caseState.theCase;
-  return (
-    <>
-      <CaseHeader theCase={theCase} />
-      <div className="grid max-w-[1100px] grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="flex flex-col gap-6">
-          {theCase.itemType === 'picture' && <CasePicturePanel caseId={theCase.id} />}
-          {theCase.itemType === 'embed' && <CaseEmbedPanel caseId={theCase.id} />}
-          {theCase.itemType === 'message' && <CaseMessagePanel caseId={theCase.id} />}
-          {theCase.itemType === 'profile' && <CaseAccountLinks caseId={theCase.id} />}
-          <CaseReports
-            reports={caseState.reports}
-            sanctions={sanctions}
-            isCaseOpen={theCase.status === 'open'}
-          />
-          <CaseNotices caseId={theCase.id} />
-          <CaseDecisions actions={caseState.actions} />
-          <CaseStatements caseId={theCase.id} isDecided={theCase.status === 'decided'} />
-          <AccountSanctions sanctions={sanctions} />
-        </div>
-        <CaseActionsColumn theCase={theCase} caseState={caseState} sanctions={sanctions} />
-      </div>
-    </>
-  );
+  return <CaseRecord theCase={caseState.theCase} caseState={caseState} sanctions={sanctions} />;
 }
 
 /**
@@ -226,9 +328,11 @@ export function CasePage() {
       <title>
         {t('case.documentTitle', { reference: caseState.theCase?.reference ?? caseId.slice(0, 8) })}
       </title>
-      <Link to="/staff/moderation" className="w-fit type-body font-semibold text-link underline">
-        {t('case.back')}
-      </Link>
+      {caseState.theCase === null && (
+        <Link to="/staff/moderation" className="w-fit type-body font-semibold text-link underline">
+          {t('case.back')}
+        </Link>
+      )}
       <CaseBody caseState={caseState} sanctions={sanctions} />
     </PageContainer>
   );

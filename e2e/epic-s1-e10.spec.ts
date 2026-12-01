@@ -23,6 +23,7 @@ import { expect, test } from './support/test';
 import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
+import { openRecordSection } from './support/recordSections';
 
 /** Opens an address in English as a persona. */
 async function openAs(
@@ -119,6 +120,8 @@ test.describe('epic S1-E10 journeys', () => {
     ).toBeVisible();
 
     // Step 5: the suspension is lifted; the notice goes.
+    // The case keeps Account history closed until it is opened (S1-E11-48).
+    await openRecordSection(modPage, 'Account history');
     const panel = modPage.getByRole('region', { name: 'Reported account: sanctions' });
     await panel.getByRole('button', { name: 'Lift' }).click();
     await panel.getByLabel('Why is it lifted?').fill('Appeal upheld.');

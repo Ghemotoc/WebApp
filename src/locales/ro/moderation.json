@@ -164,7 +164,26 @@
     "summary": "{{what}}. Raportări: {{count}}, prima primită {{when}}. Raportările despre același lucru sunt grupate aici.",
     "statementsHeading": "Motivarea deciziei",
     "noStatement": "Nu s-a trimis nicio motivare: fie decizia a fost „Fără acțiune”, fie ordinul autorității a cerut să nu fie anunțată persoana care a încărcat conținutul.",
-    "summaryReturning": "{{what}}. Semnalat {{when}}: contul s-a înregistrat de pe același IP amestecat ca un cont interzis în ultimele 30 de zile. Nu a fost blocat nimeni; decide dacă este aceeași persoană."
+    "summaryReturning": "{{what}}. Semnalat {{when}}: contul s-a înregistrat de pe același IP amestecat ca un cont interzis în ultimele 30 de zile. Nu a fost blocat nimeni; decide dacă este aceeași persoană.",
+    "sections": {
+      "reportedContent": "Conținutul raportat",
+      "reporterNote": "Nota celui care a raportat",
+      "decide": "Decide",
+      "caseHistory": "Istoricul cazului",
+      "accountHistory": "Istoricul contului",
+      "statement": "Previzualizarea motivării",
+      "reportsSummary_one": "{{count}} raportare",
+      "reportsSummary_few": "{{count}} raportări",
+      "reportsSummary_other": "{{count}} de raportări",
+      "decisionsSummary_one": "{{count}} decizie",
+      "decisionsSummary_few": "{{count}} decizii",
+      "decisionsSummary_other": "{{count}} de decizii",
+      "sanctionsSummary_one": "{{count}} sancțiune",
+      "sanctionsSummary_few": "{{count}} sancțiuni",
+      "sanctionsSummary_other": "{{count}} de sancțiuni",
+      "statementSummary": "Ce i s-a spus persoanei",
+      "nothingToDo": "Nu mai e nimic de făcut aici: cazul e decis."
+    }
   },
   "failures": {
     "not_allowed": "Nu poți face asta. Doar echipa de moderare poate, iar cazurile de protecția copilului cer permisiunea de protecție.",
