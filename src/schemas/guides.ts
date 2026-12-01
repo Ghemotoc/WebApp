@@ -1,0 +1,140 @@
+/**
+ * The writing guides contract: the shape and limits of a guide, a guide area and a guide author
+ * (story GUIDES-1; spec "Guides: writing guides research, content, pages and staff tools", boards
+ * A11 to A15).
+ *
+ * Who uses it: the WebsiteContentStore (src/features/website/api/websiteContentStore.ts) parses
+ * every guide row it reads with these schemas; the Guides pages (GUIDES-2), the staff editor
+ * (GUIDES-4) and the app bands (GUIDES-5) read the parsed shapes. The database checks the same
+ * limits before publishing (cms_guide_kind_problems() in …_guides1_guide_content_kind.sql), so
+ * the editor's counters and the server agree.
+ * Guides are website page text, so their words live only in the CMS, never in the locale files
+ * (CLAUDE.md rule 4).
+ */
+import { z } from 'zod';
+import { pageSearchSchema } from './websiteContent';
+
+/** The guide kinds of website content (GUIDES-1), stored beside the other CMS kinds. */
+export const guideContentKinds = ['guide', 'guide_area', 'guide_author'] as const;
+export type GuideContentKind = (typeof guideContentKinds)[number];
+
+/** The guide area entry that holds the Guides home page's own title and line. */
+export const guidesHomeAreaKey = 'home';
+
+/** How far into an area a guide sits: the board A12 shows "First steps" and "Going further". */
+export const guideLevels = ['first_steps', 'going_further'] as const;
+export type GuideLevel = (typeof guideLevels)[number];
+
+/** A guide's limits, the same as cms_guide_problems() and its helpers in the database. */
+export const guideLimits = {
+  title: 80,
+  summary: 140,
+  subtitle: 200,
+  intro: 1500,
+  stepHeading: 120,
+  stepBody: 2000,
+  steps: 10,
+  exampleTitle: 120,
+  exampleAuthor: 80,
+  exampleText: 600,
+  tryItTitle: 80,
+  tryItText: 800,
+  related: 3,
+  minutes: 30,
+  tryItMinutes: 60,
+} as const;
+
+/** A guide area's and a guide author's limits (cms_guide_kind_problems()). */
+export const guideAreaLimits = { title: 60, summary: 200 } as const;
+export const guideAuthorLimits = { name: 60, role: 80, bio: 400 } as const;
+
+/** One numbered step: a heading in bold and a short body in the safe Markdown subset. */
+const guideStepSchema = z.object({ heading: z.string(), body: z.string() });
+export type GuideStep = z.infer<typeof guideStepSchema>;
+
+/**
+ * The classic example box (board A13): a book from the library that shows the step at work,
+ * with an optional link to read it ("Read the first chapter").
+ */
+const guideExampleSchema = z.object({
+  title: z.string(),
+  author: z.string(),
+  text: z.string(),
+  /** One of our own addresses, such as "/s/the-metamorphosis"; empty for none. */
+  link: z.string().default(''),
+});
+export type GuideExample = z.infer<typeof guideExampleSchema>;
+
+/** "Try it": a short exercise with how long it takes (board A13). */
+const guideTryItSchema = z.object({
+  title: z.string(),
+  text: z.string(),
+  minutes: z.coerce.number().int(),
+});
+export type GuideTryIt = z.infer<typeof guideTryItSchema>;
+
+/** Where the app shows a guide besides its area (GUIDES-5): staff pick each one. */
+export const guidePickPlaces = ['guides_home', 'home', 'hub'] as const;
+export type GuidePickPlace = (typeof guidePickPlaces)[number];
+
+/** One writing guide; its address is the entry key, under its area's address. */
+export const guideContentSchema = z.object({
+  title: z.string(),
+  /** The one line on a guide's card (board A11). */
+  summary: z.string(),
+  /** The line under the title on the guide's own page; the card line when empty (board A13). */
+  subtitle: z.string().default(''),
+  /** The address of the guide's area, such as "start". */
+  area: z.string(),
+  level: z.enum(guideLevels),
+  /** Its place in the area, smallest first. */
+  order: z.coerce.number().int(),
+  /** About how many minutes it takes to read. */
+  minutes: z.coerce.number().int(),
+  /** The paragraph before the steps, in the safe Markdown subset. */
+  intro: z.string(),
+  steps: z.array(guideStepSchema),
+  /** The classic example, shown after the first step. */
+  example: guideExampleSchema.optional(),
+  tryIt: guideTryItSchema,
+  /** Up to three guides for "Next", by address. */
+  related: z.array(z.string()).default([]),
+  /** The address of the guide author credited in the byline. */
+  author: z.string(),
+  /** Where else the app shows it (GUIDES-5). */
+  picks: z.array(z.enum(guidePickPlaces)).default([]),
+  /** The day staff check it again (GUIDES-4 "Due for review"); never shown to visitors. */
+  reviewBy: z.string().optional(),
+  /** The search and share fields (S1-E11-37). */
+  search: pageSearchSchema.optional(),
+});
+export type GuideContent = z.infer<typeof guideContentSchema>;
+
+/** One guide area (board A12), or the Guides home page's own words when its key is "home". */
+export const guideAreaContentSchema = z.object({
+  title: z.string(),
+  summary: z.string(),
+  order: z.coerce.number().int(),
+  search: pageSearchSchema.optional(),
+});
+export type GuideAreaContent = z.infer<typeof guideAreaContentSchema>;
+
+/** A staff member credited on guides (board A15). No photo (the team never uses a made-up one). */
+export const guideAuthorContentSchema = z.object({
+  name: z.string(),
+  /** The line under the name, such as "Founder". */
+  role: z.string(),
+  bio: z.string(),
+});
+export type GuideAuthorContent = z.infer<typeof guideAuthorContentSchema>;
+
+/** One live guide as published_guides() returns it, parsed. */
+export interface PublishedGuide {
+  /** The guide's address, such as "how-to-start-a-story". */
+  key: string;
+  /** The language shown: the wanted one, or English while a translation is missing. */
+  languageCode: string;
+  content: GuideContent;
+  /** The day the version shown went live ("updated 28 November 2026"). */
+  updatedOn: string;
+}
