@@ -1,6 +1,13 @@
 {
  "built": [
   [
+   "tr-en-the-arabian-nights-1909",
+   11,
+   615090,
+   113882,
+   "linked"
+  ],
+  [
    "tr-en-the-poem-of-amriolkais",
    1,
    14576,
@@ -50,6 +57,13 @@
    "linked"
   ],
   [
+   "tr-en-the-luzumiyat-of-abu-l-ala",
+   2,
+   25501,
+   5054,
+   "linked"
+  ],
+  [
    "tr-en-the-tarjum-n-al-ashw-q-a-collection-of-mystical-odes",
    7,
    190070,
@@ -96,6 +110,20 @@
    1,
    2073,
    364,
+   "linked"
+  ],
+  [
+   "tr-en-masnavi-i-ma-navi-abridged",
+   86,
+   575171,
+   105198,
+   "linked"
+  ],
+  [
+   "tr-en-joseph-and-zuleika",
+   1,
+   24603,
+   4621,
    "linked"
   ]
  ],
@@ -156,16 +184,6 @@
    "The Secrets of the Self"
   ],
   [
-   "tr-en-the-arabian-nights-1909",
-   "held back: a retold selection for children, not the whole work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "tr-en-the-luzumiyat-of-abu-l-ala",
-   "held back: a selection, not the whole work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
    "tr-en-kalila-and-dimna-or-the-fables-of-bidpai",
    "held back: incomplete: only 4 chapters of Knatchbull's translation came down",
    ""
@@ -181,18 +199,8 @@
    ""
   ],
   [
-   "tr-en-masnavi-i-ma-navi-abridged",
-   "held back: an abridgement, not the whole work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
    "tr-en-the-mathnaw-of-jal-lu-dd-n-r-m-vol-2-translation-of-books-i",
    "held back: only 757 characters came out (one short page), not Nicholson's translation of Books I and II",
-   ""
-  ],
-  [
-   "tr-en-joseph-and-zuleika",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
    ""
   ]
  ],
@@ -852,17 +860,27 @@
  },
  "chapters_left_out_after_review": [
   {
+   "id": "tr-en-the-luzumiyat-of-abu-l-ala",
+   "chapter": "To Abu'l-Ala",
+   "why": "the translator's (Rihani's) own dedicatory poem"
+  },
+  {
    "id": "tr-en-rub-iy-t-of-omar-khayy-m-a-paraphrase",
    "chapter": "To the Reader",
    "why": "the translator's note to the reader"
+  },
+  {
+   "id": "tr-en-joseph-and-zuleika",
+   "chapter": "Horne's Introduction",
+   "why": "the editor's (Charles F. Horne's) introduction"
   }
  ],
  "summary": {
-  "built": 14,
-  "short": 19,
+  "built": 18,
+  "short": 15,
   "missing": 20,
   "rule_fails": 11,
-  "characters": 452528,
-  "words": 81525
+  "characters": 1692893,
+  "words": 310280
  }
 }

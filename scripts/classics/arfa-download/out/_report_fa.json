@@ -1,6 +1,20 @@
 {
  "built": [
   [
+   "fa-amir-khusrau-selected-ghazals",
+   4,
+   121417,
+   24433,
+   "old_short"
+  ],
+  [
+   "fa-amir-khusrau-selected-qasidas",
+   6,
+   10740,
+   2363,
+   "old_short"
+  ],
+  [
    "fa-divan-of-anvari-quatrains",
    4,
    54711,
@@ -953,6 +967,83 @@
    "old_short"
   ],
   [
+   "fa-the-falcon-s-excuse-from-the-conference-of-the-birds",
+   2,
+   1927,
+   415,
+   "old_short"
+  ],
+  [
+   "fa-the-duck-s-excuse-from-the-conference-of-the-birds",
+   2,
+   1284,
+   283,
+   "old_short"
+  ],
+  [
+   "fa-the-nightingale-s-excuse-from-the-conference-of-the-birds",
+   2,
+   3023,
+   666,
+   "old_short"
+  ],
+  [
+   "fa-the-heron-s-excuse-from-the-conference-of-the-birds",
+   2,
+   1629,
+   360,
+   "old_short"
+  ],
+  [
+   "fa-the-tale-of-the-simorgh-from-the-conference-of-the-birds",
+   1,
+   740,
+   160,
+   "old_short"
+  ],
+  [
+   "fa-the-finch-s-excuse-from-the-conference-of-the-birds",
+   2,
+   1641,
+   355,
+   "old_short"
+  ],
+  [
+   "fa-the-peacock-s-excuse-from-the-conference-of-the-birds",
+   2,
+   1602,
+   357,
+   "old_short"
+  ],
+  [
+   "fa-the-parrot-s-excuse-from-the-conference-of-the-birds",
+   2,
+   1061,
+   234,
+   "old_short"
+  ],
+  [
+   "fa-the-owl-s-excuse-from-the-conference-of-the-birds",
+   2,
+   1242,
+   267,
+   "old_short"
+  ],
+  [
+   "fa-the-homa-s-excuse-from-the-conference-of-the-birds",
+   2,
+   1571,
+   335,
+   "old_short"
+  ],
+  [
+   "fa-the-partridge-s-excuse-from-the-conference-of-the-birds",
+   2,
+   2378,
+   516,
+   "old_short"
+  ],
+  [
    "fa-manuchehri-musammats",
    2,
    46672,
@@ -1281,71 +1372,6 @@
   ],
   [
    "fa-matla-al-anwar-selection",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-amir-khusrau-selected-ghazals",
-   "held back: a selection, not the whole work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-amir-khusrau-selected-qasidas",
-   "held back: a selection, not the whole work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-falcon-s-excuse-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-duck-s-excuse-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-nightingale-s-excuse-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-heron-s-excuse-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-finch-s-excuse-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-peacock-s-excuse-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-parrot-s-excuse-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-owl-s-excuse-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-partridge-s-excuse-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-tale-of-the-simorgh-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-homa-s-excuse-from-the-conference-of-the-birds",
    "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
    ""
   ]
@@ -4615,11 +4641,11 @@
   "fa-the-shahnameh-turner-macan-edition"
  ],
  "summary": {
-  "built": 161,
-  "short": 44,
+  "built": 174,
+  "short": 31,
   "missing": 72,
-  "characters": 20914388,
-  "words": 4367967
+  "characters": 21064643,
+  "words": 4398711
  },
  "removed_chapters_after_review": [
   {

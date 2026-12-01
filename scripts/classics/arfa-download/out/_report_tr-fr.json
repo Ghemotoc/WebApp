@@ -15,10 +15,24 @@
    "linked"
   ],
   [
+   "tr-fr-quelques-odes-de-hafiz",
+   1,
+   18400,
+   3367,
+   "linked"
+  ],
+  [
    "tr-fr-le-gulistan-ou-le-rosier-du-po-te-sadi",
    1,
    15799,
    2909,
+   "linked"
+  ],
+  [
+   "tr-fr-le-livre-de-feridoun-et-de-minoutchehr-from-le-livre-des-roi",
+   9,
+   354997,
+   71139,
    "linked"
   ]
  ],
@@ -41,16 +55,6 @@
   [
    "tr-fr-les-prol-gom-nes-d-ibn-khaldoun",
    "held back: incomplete: only a small part of de Slane's three volumes came down",
-   ""
-  ],
-  [
-   "tr-fr-quelques-odes-de-hafiz",
-   "held back: a selection, not the whole work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "tr-fr-le-livre-de-feridoun-et-de-minoutchehr-from-le-livre-des-roi",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
    ""
   ]
  ],
@@ -434,14 +438,19 @@
    "id": "tr-fr-rubaiy-t-d-omar-kh-yy-m-mis-en-rimes-fran-aises",
    "chapter": "Rubaiyât d'Omar Kháyyâm mis en rimes françaises",
    "why": "title page, the translator's dedication and note"
+  },
+  {
+   "id": "tr-fr-le-livre-de-feridoun-et-de-minoutchehr-from-le-livre-des-roi",
+   "chapter": "Vie de Firdousi",
+   "why": "the translator's life of Firdausi"
   }
  ],
  "summary": {
-  "built": 3,
-  "short": 6,
+  "built": 5,
+  "short": 4,
   "missing": 8,
   "rule_fails": 0,
-  "characters": 172203,
-  "words": 36982
+  "characters": 545600,
+  "words": 111488
  }
 }
