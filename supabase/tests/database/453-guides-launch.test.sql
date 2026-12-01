@@ -15,7 +15,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(9);
+select plan(8);
 
 create temporary table launch (entry_key text primary key) on commit drop;
 grant select on launch to anon;
@@ -61,10 +61,8 @@ select is(
                      where target.entry_key = related.entry_key)),
   0::bigint, 'every related guide leads to a live guide');
 
-select is(
-  (select count(*) from public.cms_versions
-   where content_kind in ('guide', 'guide_area', 'guide_author') and content::text ~* 'ghemotoc'),
-  0::bigint, 'no guide text names the brand outright');
+-- Guide text never names the brand outright: scripts/find-hard-coded-brand-values.test.ts
+-- already scans the seeding migration for that, so it isn't repeated here.
 
 select is(
   (select count(*) from launch
