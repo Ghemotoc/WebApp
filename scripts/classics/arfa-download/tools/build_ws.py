@@ -160,10 +160,52 @@ def chapter_kind(title):
 
 
 def page_name(page, listed):
-    """A page's chapter title: the last part of a subpage's name; a listed page keeps its own title."""
+    """A page's chapter title: the last part of a subpage's name; a listed page keeps its own title.
+    A part named only by a number ("العقد الفريد/الجزء الثاني/1") takes its parent's name too."""
     if listed:
         return re.sub(r"\s*\([^()]*\)$", "", page["title"]).strip()
-    return page["title"].split("/")[-1].strip()
+    parts = page["title"].split("/")
+    name = parts[-1].strip()
+    if re.fullmatch(r"[\d٠-٩۰-۹]+", name) and len(parts) > 2:
+        return f"{parts[-2].strip()}، {name}"
+    return name
+
+
+def verse_rows(html):
+    """Set each verse of a two-column verse table as one line pair (formatting only, every word kept).
+
+    ar.wikisource sets classical poems in a table, one verse per row, a half-verse in each cell.
+    The converter opens such tables cell by cell, so each half-verse became a paragraph of its own;
+    here a row of two filled cells becomes one paragraph: first half, line break, second half.
+    """
+    if "<table" not in html:
+        return html
+    soup = BeautifulSoup(html, "lxml")
+    changed = False
+    for table in soup.find_all("table"):
+        if table.decomposed or table.find("table") or not convert_ws.is_layout_table(table):
+            continue
+        rows = table.find_all("tr")
+        verses = []
+        for row in rows:
+            cells = [cell for cell in row.find_all(["td", "th"]) if cell.get_text(strip=True)]
+            verses.append(cells)
+        if not verses or not all(len(cells) == 2 for cells in verses if cells):
+            continue
+        holder = soup.new_tag("div")
+        for cells in verses:
+            if not cells:
+                continue
+            paragraph = soup.new_tag("p")
+            for position, cell in enumerate(cells):
+                if position:
+                    paragraph.append(soup.new_tag("br"))
+                for child in list(cell.children):
+                    paragraph.append(child.extract())
+            holder.append(paragraph)
+        table.replace_with(holder)
+        changed = True
+    return str(soup) if changed else html
 
 
 def convert_page(page, name, part_word):
@@ -172,6 +214,7 @@ def convert_page(page, name, part_word):
     The page's words as Wikisource shows it (minus furniture) are compared with the words of the
     chapters that came out, chapter titles the converter took from the page's own headings included.
     """
+    page = dict(page, html=verse_rows(page["html"]))
     source_text, removed = strip_furniture(page["html"])
     # Markup typed as text on the source page ("</ref>", "<br>"): the converter drops it (convert_ws.convert).
     source_text, typed = re.subn(r"</?\s*(nowiki|ref|red|poem)\s*/?>|<br\s*/?>?", " ", source_text, flags=re.I)
@@ -201,6 +244,7 @@ def convert_page(page, name, part_word):
     if len(chapters) == 1 and len(top_headings) == 1 and top_headings[0] != chapters[0][0] \
             and f"### {top_headings[0]}" not in chapters[0][1]:
         chapters = [(chapters[0][0], f"### {top_headings[0]}\n\n{chapters[0][1]}")]
+    chapters = restore_lost_headings(chapters, items)
     out_count = 0
     for title, body in chapters:
         out_count += len(words(body))
@@ -213,6 +257,33 @@ def convert_page(page, name, part_word):
         if base in headings:
             out_count += len(words(base))
     return chapters, out_count, len(words(source_text)), removed
+
+
+def restore_lost_headings(chapters, items):
+    """Put back a heading of the page the converter dropped, just above the text that follows it.
+
+    The converter joins a short opening into the next chapter and names a one-chapter page after
+    the page, and either can drop a heading of the author's ("في عهد العباسيين"). A heading counts as
+    kept when it is a chapter title or a "### heading" line; a dropped one goes back above the first
+    words of the block that follows it on the page.
+    """
+    def kept(heading):
+        return any(re.sub(r" \(\S+ \d+\)$", "", title) == heading or f"### {heading}" in body
+                   for title, body in chapters)
+
+    for position, item in enumerate(items):
+        if item[0] != "heading" or not item[2] or kept(item[2]):
+            continue
+        following = next((later for later in items[position + 1:] if later[0] == "block"), None)
+        if following is None:
+            continue
+        opening = following[1].strip()[:60]
+        for index, (title, body) in enumerate(chapters):
+            at = body.find(opening)
+            if at >= 0 and opening:
+                chapters[index] = (title, body[:at] + f"### {item[2]}\n\n" + body[at:])
+                break
+    return chapters
 
 
 def is_contents_only(page, all_titles):
@@ -293,10 +364,11 @@ def order_pages(record):
             visit(name)
     # The pages' own "next" links (the header's ← link) give the reading order of the whole book
     # when they chain through every part; that wins over names and the contents list.
-    chain = next_chain(record, pages)
-    if chain:
+    chained = next_chain(record, pages)
+    if chained:
+        chain, left_out = chained
         problems = []
-        ordered, seen_text, duplicates = [], {}, []
+        ordered, seen_text, duplicates = [], {}, list(left_out)
         for page in chain:
             if text_key(page) in seen_text:
                 duplicates.append([page["title"], f"repeats {seen_text[text_key(page)]} (a redirect)"])
@@ -317,25 +389,45 @@ def header_link(host, html, selector):
 
 
 def next_chain(record, pages):
-    """The pages in the order of their "next" links, from the first part; None unless it covers every part."""
+    """The pages in the order of their "next" links, from the first part.
+
+    Returns (ordered pages, pages left out) or None when the chain covers under 80% of the parts.
+    A part the chain misses but the contents list links goes in after the part before it in the
+    contents list; a part neither links (an older copy such as "الصفحة الأولى") is left out and listed.
+    """
+    if not pages:
+        return None
     by_title = {page["title"]: page for page in pages}
     following = {}
     for page in pages:
         target = header_link(record["host"], page["html"], "#headernext a, .next-span a")
         if target in by_title:
             following[page["title"]] = target
-    if not pages:
-        return None
-    chain, current = [], pages[0]["title"]
-    while current and current not in [page["title"] for page in chain]:
-        chain.append(by_title[current])
+    chain, on_chain, current = [], set(), pages[0]["title"]
+    while current and current not in on_chain:
+        chain.append(current)
+        on_chain.add(current)
         current = following.get(current)
-    titles = {page["title"] for page in chain}
     # Redirect twins share their text with a page on the chain; they are not missing.
-    texts = {text_key(page) for page in chain}
-    if all(page["title"] in titles or text_key(page) in texts for page in pages):
-        return chain + [page for page in pages if page["title"] not in titles]
-    return None
+    texts = {text_key(by_title[title]) for title in chain}
+    off_chain = [page["title"] for page in pages if page["title"] not in on_chain and text_key(page) not in texts]
+    if len(chain) < 0.8 * len(pages):
+        return None
+    linked = set(wsapi_arfa.wsapi_eu.children(record["host"], record["title"], record["html"]))
+    for page in pages:
+        linked |= set(wsapi_arfa.wsapi_eu.children(record["host"], page["title"], page["html"]))
+    fetched_order = [page["title"] for page in pages]
+    left_out = []
+    for title in off_chain:
+        if title not in linked:
+            left_out.append([title, "not in the contents list nor in the pages' next-page links"])
+            continue
+        # After the part that comes before it in the contents (fetched) order.
+        before = fetched_order[:fetched_order.index(title)]
+        anchor = next((t for t in reversed(before) if t in chain), None)
+        chain.insert(chain.index(anchor) + 1 if anchor else 0, title)
+    twins = [page for page in pages if page["title"] not in chain and page["title"] not in [t for t, _ in left_out]]
+    return [by_title[title] for title in chain] + twins, left_out
 
 
 PART_WORD = {"ar": "جزء", "fa": "بخش"}
@@ -547,8 +639,8 @@ def write_worldwide(plan):
             reader = csv.DictReader(handle)
             fields, list_rows = reader.fieldnames, list(reader)
         for row in list_rows:
-            key = (row["language_code"], row["title_original"], row["author"])
-            if not row["wikisource_url"] and key in accepted:
+            key = (row.get("language_code"), row.get("title_original"), row.get("author"))
+            if not row.get("wikisource_url") and key in accepted:
                 row["wikisource_url"] = accepted[key]
         with open(folder / list_path.name, "w", encoding="utf-8", newline="") as handle:
             writer = csv.DictWriter(handle, fieldnames=fields)

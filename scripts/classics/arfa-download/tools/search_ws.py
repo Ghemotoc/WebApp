@@ -25,19 +25,30 @@ AUTHOR_NAMESPACE = 102
 
 
 def candidates_for(host, title):
-    """Candidate page titles for one row: the exact title first, then search hits (main namespace)."""
+    """Candidate page titles for one row, best first: the exact title, titles that start with it
+    ("ديوان الخنساء (مطبعة التقدم، 1930)"), then pages with the title's words in their name.
+    (Full-text search was tried first and returned mostly magazine articles that quote the title.)"""
     found = []
+
+    def add(name):
+        if name not in found:
+            found.append(name)
     # Step 1: a page with exactly this title (following a redirect).
     exact = api(host, {"action": "query", "titles": title, "redirects": "1"})
     page = (exact.get("query", {}).get("pages") or [{}])[0]
     if page and not page.get("missing") and "title" in page:
-        found.append(page["title"])
-    # Step 2: full-text search on the title; titles that match rank first.
-    hits = api(host, {"action": "query", "list": "search", "srsearch": title, "srnamespace": "0",
+        add(page["title"])
+    # Step 2: titles that start with the row's title.
+    prefixed = api(host, {"action": "query", "list": "prefixsearch", "pssearch": title, "psnamespace": "0", "pslimit": "8"})
+    for hit in prefixed.get("query", {}).get("prefixsearch", []):
+        if "/" not in hit["title"]:
+            add(hit["title"])
+    # Step 3: pages whose title holds the row's title as a phrase.
+    hits = api(host, {"action": "query", "list": "search", "srsearch": f'intitle:"{title}"', "srnamespace": "0",
                       "srlimit": "8", "srprop": ""})
     for hit in hits.get("query", {}).get("search", []):
-        if hit["title"] not in found:
-            found.append(hit["title"])
+        if "/" not in hit["title"]:
+            add(hit["title"])
     return found[:8]
 
 
@@ -53,7 +64,7 @@ def describe(host, titles):
         page = by_title.get(title, {})
         # Subpages only for the first four candidates, to keep the request count down.
         subpages = query_all(host, {"list": "allpages", "apprefix": title + "/", "aplimit": "max",
-                                    "apnamespace": "0"}, "allpages") if position < 4 else []
+                                    "apnamespace": "0"}, "allpages") if position < 3 else []
         described.append({"title": title, "length": page.get("length"),
                           "authors": [link["title"] for link in page.get("links", [])],
                           "subpages": len(subpages)})
@@ -67,7 +78,9 @@ def search():
     for language, works in plan.items():
         for work in works:
             # Only rows with no address, and each only once (a restart skips done rows).
-            if work["origin"] != "unlinked" or work["id"] in results:
+            # Rows that name an author's page instead of a work are searched as well.
+            unlinked = work["origin"] == "unlinked" or (work.get("title") or "").startswith(("مؤلف:", "پدیدآورنده:"))
+            if not unlinked or work["id"] in results:
                 continue
             row = work["row"]
             titles = candidates_for(work["host"], row["title_original"].strip())

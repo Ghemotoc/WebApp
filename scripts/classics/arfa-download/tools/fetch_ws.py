@@ -129,6 +129,21 @@ def author_page_target(host, title, html, work_title):
     return None
 
 
+# An editions page ("الطبعات" on ar, "ویرایش‌ها" or "چاپ‌ها" on fa) lists one page per printing,
+# named "Title (1881)". The work is on the edition's page.
+EDITIONS_MARK = re.compile(r"الطبعات|ویرایش‌ها|ویرایشها|چاپ‌ها|نسخه‌ها")
+EDITION_TITLE = re.compile(r"\((1[0-9]{3}|20[0-9]{2}|[۰-۹]{4}|[٠-٩]{4})\)$")
+
+
+def edition_target(host, title, html):
+    """On an editions page, the first edition's page; None on any other page."""
+    soup = light_soup(html)
+    if not EDITIONS_MARK.search(soup.get_text(" ")):
+        return None
+    editions = [t for t in content_links(host, title, html) if EDITION_TITLE.search(t)]
+    return editions[0] if editions else None
+
+
 def fetch(work, out_dir):
     """Download one work and save its raw record; returns a one-line summary."""
     path = out_dir / (work["id"] + ".json")
@@ -147,6 +162,10 @@ def fetch(work, out_dir):
     if main is None:
         json.dump({"title": title, "missing": True, "reason": "page not found"}, open(path, "w"), ensure_ascii=False)
         return f"{work['id']}: MISSING {title}"
+    # Step 1b: an editions page: take the (first) edition's own page.
+    edition = edition_target(host, main[0], main[2])
+    if edition:
+        main = parse_page(host, edition) or main
     final_title, revid, html = main
     record = {"host": host, "title": final_title, "revid": revid, "html": html, "subpages": []}
     # Step 2: the work's own subpages, linked ones first, then any other the wiki holds.
