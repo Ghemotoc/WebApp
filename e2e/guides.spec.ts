@@ -53,7 +53,10 @@ test.describe('Writing guides (GUIDES-2, GUIDES-3, GUIDES-6)', () => {
     request,
   }) => {
     const html = await (await request.get(guideAddress)).text();
-    expect(html).toMatch(/<title[^>]*>How to start a story · [^<]+<\/title>/);
+    // The seeded guide has a search title, and staff's search title wins in the tab (S1-E11-37).
+    expect(html).toMatch(
+      /<title[^>]*>How to start a story: 5 steps for a first page readers keep reading · [^<]+<\/title>/,
+    );
     expect(html).toContain(`<link rel="canonical" href="`);
     expect(html).toContain(`${guideAddress}">`);
     expect(html).toContain('hreflang="ro-RO"');
