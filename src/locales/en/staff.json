@@ -1893,5 +1893,30 @@
     "unpinnedNote": "Unpinned.",
     "full": "{{most}} pages are pinned. Unpin one in the menu first.",
     "saveFailed": "The pins couldn't be saved. Try again."
+  },
+  "search": {
+    "button": "Find anything",
+    "shortcut": "Ctrl K",
+    "title": "Find anything",
+    "label": "Search staff records",
+    "close": "Close",
+    "hint": "Type at least 2 characters: a username, a pen name, a story title, a code such as R-2318, or a ticket number. Enter opens an exact code.",
+    "searching": "Searching…",
+    "nothing": "Nothing found for “{{query}}”.",
+    "found_one": "{{count}} result",
+    "found_few": "{{count}} results",
+    "found_other": "{{count}} results",
+    "failed": "The search didn't work. Try again.",
+    "recentEmpty": "The records you open show here.",
+    "groups": {
+      "recent": "Recent",
+      "pages": "Pages",
+      "accounts": "Accounts",
+      "cases": "Cases",
+      "stories": "Stories",
+      "tickets": "Support tickets",
+      "dataRequests": "Data requests",
+      "appeals": "Appeals"
+    }
   }
 }

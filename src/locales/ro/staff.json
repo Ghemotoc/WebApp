@@ -1893,5 +1893,30 @@
     "unpinnedNote": "Scoasă din fixate.",
     "full": "Ai fixat deja {{most}} pagini. Scoate una din meniu mai întâi.",
     "saveFailed": "Paginile fixate nu au putut fi salvate. Încearcă din nou."
+  },
+  "search": {
+    "button": "Caută orice",
+    "shortcut": "Ctrl K",
+    "title": "Caută orice",
+    "label": "Caută în evidențele echipei",
+    "close": "Închide",
+    "hint": "Scrie cel puțin 2 caractere: un nume de utilizator, un pseudonim, un titlu de poveste, un cod ca R-2318 sau un număr de solicitare. Enter deschide un cod exact.",
+    "searching": "Se caută…",
+    "nothing": "Nu am găsit nimic pentru „{{query}}”.",
+    "found_one": "{{count}} rezultat",
+    "found_few": "{{count}} rezultate",
+    "found_other": "{{count}} de rezultate",
+    "failed": "Căutarea nu a mers. Încearcă din nou.",
+    "recentEmpty": "Evidențele pe care le deschizi apar aici.",
+    "groups": {
+      "recent": "Recente",
+      "pages": "Pagini",
+      "accounts": "Conturi",
+      "cases": "Cazuri",
+      "stories": "Povești",
+      "tickets": "Solicitări de asistență",
+      "dataRequests": "Cereri privind datele",
+      "appeals": "Contestații"
+    }
   }
 }
