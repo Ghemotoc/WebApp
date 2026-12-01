@@ -23,17 +23,17 @@
   [
    "es-the-dog-in-the-manger",
    4,
-   114459
+   115377
   ],
   [
    "es-the-knight-from-olmedo",
    3,
-   85202
+   85829
   ],
   [
    "es-life-is-a-dream",
    3,
-   102839
+   102835
   ],
   [
    "es-the-mayor-of-zalamea",
@@ -43,7 +43,7 @@
   [
    "es-the-trickster-of-seville",
    4,
-   98522
+   97563
   ],
   [
    "es-the-swindler",
@@ -88,12 +88,12 @@
   [
    "es-moroccan-letters",
    90,
-   325973
+   336010
   ],
   [
    "es-don-alvaro-or-the-force-of-fate",
    6,
-   136274
+   137174
   ],
   [
    "es-the-lovers-of-teruel",
@@ -118,17 +118,17 @@
   [
    "es-the-seagull",
    33,
-   537111
+   556460
   ],
   [
    "es-the-woman-of-the-future",
    14,
-   113843
+   139140
   ],
   [
    "es-on-the-banks-of-the-sar",
    1,
-   5560
+   5550
   ],
   [
    "es-pepita-jimenez",
@@ -172,8 +172,8 @@
   ],
   [
    "es-mother-nature",
-   34,
-   461498
+   35,
+   509135
   ],
   [
    "es-midsummer-madness",
@@ -183,7 +183,7 @@
   [
    "es-sotileza",
    31,
-   649075
+   654914
   ],
   [
    "es-up-the-mountains",
@@ -218,7 +218,7 @@
   [
    "es-aunt-tula",
    2,
-   90610
+   171769
   ],
   [
    "es-the-tragic-sense-of-life",
@@ -323,7 +323,7 @@
   [
    "es-equatorial",
    1,
-   7898
+   9635
   ],
   [
    "es-the-slaughterhouse",
@@ -357,13 +357,13 @@
   ],
   [
    "es-strange-forces",
-   23,
-   237874
+   24,
+   264346
   ],
   [
    "es-don-segundo-sombra",
    28,
-   339923
+   353790
   ],
   [
    "es-mad-toy",
@@ -398,7 +398,7 @@
   [
    "es-yesterday-s-stories",
    1,
-   2255
+   2333
   ],
   [
    "es-aching-flesh",
@@ -433,7 +433,7 @@
   [
    "es-buenos-aires-in-the-year-2080",
    1,
-   70656
+   91190
   ],
   [
    "es-uruguayan-cielito",
@@ -461,6 +461,11 @@
    321626
   ],
   [
+   "es-song-to-the-homeland-on-its-first-centenary",
+   1,
+   8302
+  ],
+  [
    "es-on-the-pampa",
    1,
    563
@@ -483,7 +488,7 @@
   [
    "es-carlo-lanza",
    20,
-   613955
+   658939
   ],
   [
    "es-juan-moreira",
@@ -498,7 +503,7 @@
   [
    "es-horacio-kalibang-or-the-automata",
    1,
-   35824
+   35826
   ],
   [
    "es-the-bag-of-bones",
@@ -513,7 +518,7 @@
   [
    "es-the-marvellous-journey-of-mr-nic-nac",
    41,
-   200272
+   210769
   ],
   [
    "es-camila-or-virtue-triumphant",
@@ -563,7 +568,7 @@
   [
    "es-the-drover-s-evenings",
    31,
-   452682
+   466428
   ],
   [
    "es-paulino-lucero",
@@ -643,7 +648,7 @@
   [
    "es-secular-odes",
    4,
-   68775
+   75766
   ],
   [
    "es-ode-to-the-parana",
@@ -728,7 +733,7 @@
   [
    "es-the-voice-of-the-nile",
    40,
-   310879
+   315924
   ],
   [
    "es-the-mirrors",
@@ -873,7 +878,7 @@
   [
    "es-on-a-slow-fire",
    45,
-   372586
+   375766
   ],
   [
    "es-redness-of-mars",
@@ -978,7 +983,7 @@
   [
    "es-southern-songs",
    25,
-   40585
+   40584
   ],
   [
    "es-the-man-like-himself",
@@ -998,7 +1003,7 @@
   [
    "es-land-and-liberty",
    1,
-   20943
+   73192
   ],
   [
    "es-the-trials-of-a-household",
@@ -1012,8 +1017,8 @@
   ],
   [
    "es-thistles",
-   60,
-   18464
+   61,
+   18752
   ],
   [
    "es-the-bourgeois-king",
@@ -1108,7 +1113,7 @@
   [
    "es-caramuru",
    20,
-   279297
+   286952
   ],
   [
    "es-the-three-uruguayan-gauchos",
@@ -1148,7 +1153,7 @@
   [
    "es-nativa",
    23,
-   574687
+   592265
   ],
   [
    "es-saint-john-lots",
@@ -1313,7 +1318,7 @@
   [
    "es-motives-of-proteus",
    159,
-   662766
+   664240
   ],
   [
    "es-alejandra-leonard-s-sin",
@@ -1343,7 +1348,7 @@
   [
    "es-a-whole-town",
    34,
-   259962
+   262291
   ],
   [
    "es-voluptuous-sadness",
@@ -1383,7 +1388,7 @@
   [
    "es-commander-mendoza",
    31,
-   340411
+   354966
   ],
   [
    "es-the-illusions-of-doctor-faustino",
@@ -1404,6 +1409,11 @@
    "es-the-golden-fountain-cafe",
    44,
    723696
+  ],
+  [
+   "es-the-shadow",
+   13,
+   155187
   ],
   [
    "es-the-bold-one",
@@ -1443,7 +1453,7 @@
   [
    "es-the-charivari",
    4,
-   29865
+   41434
   ],
   [
    "es-the-wild-lily",
@@ -1453,7 +1463,7 @@
   [
    "es-the-devil-s-challenge",
    16,
-   79599
+   79989
   ],
   [
    "es-a-love-story",
@@ -1483,7 +1493,7 @@
   [
    "es-the-stub-book",
    19,
-   50123
+   50272
   ],
   [
    "es-by-dint-of-crawling",
@@ -1563,52 +1573,52 @@
   [
    "es-don-sancho-garcia-count-of-castile",
    5,
-   66589
+   66567
   ],
   [
    "es-adonis-and-venus",
    5,
-   73622
+   72732
   ],
   [
    "es-to-love-serve-and-wait",
    4,
-   92480
+   91163
   ],
   [
    "es-a-friend-unto-death",
    4,
-   120189
+   118016
   ],
   [
    "es-secret-vengeance-for-secret-insult",
    49,
-   88323
+   88008
   ],
   [
    "es-love-after-death",
    4,
-   109629
+   108203
   ],
   [
    "es-the-devotion-to-the-cross",
    4,
-   82066
+   81158
   ],
   [
    "es-the-phantom-gallant",
    4,
-   105943
+   104614
   ],
   [
    "es-the-labyrinth-of-crete",
    2,
-   43284
+   43039
   ],
   [
    "es-love-for-reasons-of-state",
    4,
-   103942
+   103419
   ],
   [
    "es-constant-love",
@@ -1855,11 +1865,6 @@
    "Languidez"
   ],
   [
-   "es-song-to-the-homeland-on-its-first-centenary",
-   193,
-   "Canto a la Patria en su primer centenario"
-  ],
-  [
    "es-heretic-masses",
    65,
    "Misas herejes"
@@ -1976,7 +1981,7 @@
   ],
   [
    "es-songs-in-the-night",
-   16,
+   92,
    "Canciones en la noche"
   ],
   [
@@ -2168,11 +2173,6 @@
    "es-types-and-landscapes",
    0,
    "Tipos y paisajes"
-  ],
-  [
-   "es-the-shadow",
-   "two editions mixed: the text repeats",
-   "La sombra (BPG)"
   ],
   [
    "es-tragic-tales",

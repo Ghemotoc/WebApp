@@ -2,8 +2,8 @@
  "built": [
   [
    "cs-the-grandmother",
-   18,
-   423683
+   19,
+   424456
   ],
   [
    "cs-wild-bara",
@@ -34,11 +34,6 @@
    "cs-a-bouquet",
    14,
    93716
-  ],
-  [
-   "cs-czech-folk-songs-and-rhymes",
-   397,
-   196600
   ],
   [
    "cs-tales-of-the-little-quarter",
@@ -83,7 +78,7 @@
   [
    "cs-r-u-r-rossum-s-universal-robots",
    5,
-   101512
+   113335
   ],
   [
    "cs-krakatit",
@@ -128,7 +123,7 @@
   [
    "cs-ancient-bohemian-legends",
    56,
-   432184
+   446305
   ],
   [
    "cs-the-dog-heads",
@@ -298,7 +293,7 @@
   [
    "cs-posthumous-poems-of-ales-balcarek",
    16,
-   41811
+   41791
   ],
   [
    "cs-the-white-lady-of-sicily",
@@ -367,8 +362,8 @@
   ],
   [
    "cs-spent-sorrows",
-   14,
-   18486
+   15,
+   19091
   ],
   [
    "cs-dewdrops",
@@ -408,7 +403,7 @@
   [
    "cs-fables-of-the-great",
    33,
-   72358
+   72354
   ],
   [
    "cs-recollections",
@@ -427,8 +422,8 @@
   ],
   [
    "cs-schoolboy-kaja-marik",
-   46,
-   409664
+   47,
+   411222
   ],
   [
    "cs-sleeping-beauty",
@@ -437,8 +432,8 @@
   ],
   [
    "cs-new-verses",
-   36,
-   32238
+   37,
+   33094
   ],
   [
    "cs-after-us-the-deluge",
@@ -473,7 +468,7 @@
   [
    "cs-echoes-of-the-psalms",
    150,
-   62507
+   62508
   ],
   [
    "cs-angry-fortune",
@@ -492,8 +487,8 @@
   ],
   [
    "cs-a-garland-in-honour-of-the-holy-apostles",
-   87,
-   40672
+   88,
+   41135
   ],
   [
    "cs-pictures-from-the-countryside",
@@ -533,7 +528,7 @@
   [
    "cs-god-s-tax",
    42,
-   20365
+   20347
   ],
   [
    "cs-amoroso",
@@ -628,7 +623,7 @@
   [
    "cs-eclogues-and-songs",
    43,
-   45818
+   45817
   ],
   [
    "cs-fanfares-and-cadences",
@@ -638,7 +633,7 @@
   [
    "cs-bitter-kernels",
    73,
-   60195
+   60194
   ],
   [
    "cs-new-epic-poems",
@@ -652,8 +647,8 @@
   ],
   [
    "cs-dreams-of-happiness",
-   36,
-   29943
+   37,
+   30248
   ],
   [
    "cs-little-flames",
@@ -662,8 +657,8 @@
   ],
   [
    "cs-poetic-works",
-   32,
-   138215
+   33,
+   142176
   ],
   [
    "cs-czech-krakowiaks",
@@ -718,7 +713,7 @@
   [
    "cs-poems",
    49,
-   56793
+   56786
   ],
   [
    "cs-on-the-threshold-of-paradise",
@@ -827,8 +822,8 @@
   ],
   [
    "cs-kaspar-len",
-   11,
-   276829
+   12,
+   276876
   ],
   [
    "cs-in-the-third-courtyard",
@@ -872,13 +867,13 @@
   ],
   [
    "cs-courting",
-   21,
-   59090
+   22,
+   62875
   ],
   [
    "cs-builders-of-the-temple",
-   17,
-   37432
+   19,
+   39092
   ],
   [
    "cs-dawn-in-the-west",
@@ -887,8 +882,8 @@
   ],
   [
    "cs-winds-from-the-poles",
-   18,
-   37285
+   20,
+   39453
   ],
   [
    "cs-the-kingdom-of-the-world",
@@ -912,8 +907,8 @@
   ],
   [
    "cs-a-porta-inferi",
-   50,
-   28772
+   52,
+   30987
   ],
   [
    "cs-or-else",
@@ -923,7 +918,7 @@
   [
    "cs-rebels",
    3,
-   15711
+   15712
   ],
   [
    "cs-the-ninth-wave",
@@ -938,7 +933,7 @@
   [
    "cs-vanities",
    44,
-   32558
+   32553
   ],
   [
    "cs-the-window",
@@ -968,7 +963,7 @@
   [
    "cs-through-shadow-to-dawn",
    72,
-   59384
+   59376
   ],
   [
    "cs-evening-dumkas",
@@ -977,6 +972,10 @@
   ]
  ],
  "short": [
+  [
+   "cs-czech-folk-songs-and-rhymes",
+   "held back: Wikisource is still transcribing it; only some of the songs are there"
+  ],
   [
    "cs-the-insect-play",
    88,

@@ -1804,22 +1804,15 @@
   },
   "hold": []
  },
- "cs-czech-folk-songs-and-rhymes": {
-  "removed": {
-   "audio_player": 12
-  },
-  "hold": []
- },
  "de-charles-stuart": {
   "removed": {
-   "page_number_bracket": 3,
-   "page_number_inline": 31
+   "page_number_bracket": 34
   },
   "hold": []
  },
  "de-evening-song": {
   "removed": {
-   "page_number_inline": 2
+   "page_number_bracket": 2
   },
   "hold": []
  },
@@ -1849,7 +1842,7 @@
  },
  "de-herr-von-ribbeck-of-ribbeck-in-havelland": {
   "removed": {
-   "page_number_inline": 2
+   "page_number_bracket": 2
   },
   "hold": []
  },
@@ -1885,7 +1878,7 @@
  },
  "de-on-the-tower": {
   "removed": {
-   "page_number_inline": 2
+   "page_number_bracket": 2
   },
   "hold": []
  },
@@ -1897,8 +1890,7 @@
  },
  "de-the-bridge-on-the-tay": {
   "removed": {
-   "page_number_inline": 1,
-   "page_number_bracket": 1
+   "page_number_bracket": 2
   },
   "hold": []
  },
@@ -1910,7 +1902,7 @@
  },
  "de-the-erl-king": {
   "removed": {
-   "page_number_inline": 1
+   "page_number_bracket": 1
   },
   "hold": []
  },
@@ -1928,7 +1920,7 @@
  },
  "de-the-silesian-weavers": {
   "removed": {
-   "page_number_inline": 2
+   "page_number_bracket": 2
   },
   "hold": []
  },
@@ -1977,12 +1969,6 @@
  "es-my-last-peruvian-traditions-and-bric-a-brac": {
   "removed": {
    "editor_chapter": 1
-  },
-  "hold": []
- },
- "es-the-marvellous-journey-of-mr-nic-nac": {
-  "removed": {
-   "empty_chapter": 1
   },
   "hold": []
  },
@@ -2162,12 +2148,6 @@
   },
   "hold": []
  },
- "gl-prow": {
-  "removed": {
-   "empty_chapter": 1
-  },
-  "hold": []
- },
  "gl-the-artabri": {
   "removed": {
    "page_number_bracket": 6
@@ -2177,6 +2157,12 @@
  "gl-the-braggart": {
   "removed": {
    "page_number_bracket": 58
+  },
+  "hold": []
+ },
+ "gl-the-fountain-of-the-oath": {
+  "removed": {
+   "page_number_bracket": 54
   },
   "hold": []
  },
@@ -3288,9 +3274,9 @@
  },
  "is-heimskringla": {
   "removed": {
-   "author_line": 392,
-   "next_link": 392,
-   "previous_link": 391
+   "author_line": 832,
+   "next_link": 830,
+   "previous_link": 831
   },
   "hold": []
  },
@@ -3336,12 +3322,6 @@
   },
   "hold": []
  },
- "it-king-bear": {
-  "removed": {
-   "empty_chapter": 1
-  },
-  "hold": []
- },
  "it-marco-visconti": {
   "removed": {},
   "hold": [
@@ -3353,27 +3333,9 @@
    "6 scan pages not transcluded"
   ]
  },
- "it-odes-and-hymns": {
-  "removed": {
-   "empty_chapter": 1
-  },
-  "hold": []
- },
  "it-of-tombs": {
   "removed": {
    "previous_link": 2
-  },
-  "hold": []
- },
- "it-on-humour": {
-  "removed": {
-   "empty_chapter": 1
-  },
-  "hold": []
- },
- "it-rhymes-817": {
-  "removed": {
-   "empty_chapter": 2
   },
   "hold": []
  },
@@ -3387,12 +3349,6 @@
  "it-the-marbles": {
   "removed": {
    "page_number_bracket": 1
-  },
-  "hold": []
- },
- "it-the-road-to-shelter": {
-  "removed": {
-   "empty_chapter": 1
   },
   "hold": []
  },
@@ -3486,7 +3442,7 @@
  },
  "pl-iridion": {
   "removed": {
-   "lua_error": 5
+   "lua_error": 6
   },
   "hold": []
  },
@@ -3555,7 +3511,7 @@
  },
  "pl-the-man": {
   "removed": {
-   "lua_error": 3
+   "lua_error": 4
   },
   "hold": []
  },
@@ -4666,13 +4622,6 @@
   "was": "uk--597",
   "removed": {
    "lua_error": 27
-  },
-  "hold": []
- },
- "uk-spivomovky-vybir": {
-  "was": "uk--599",
-  "removed": {
-   "lua_error": 35
   },
   "hold": []
  },

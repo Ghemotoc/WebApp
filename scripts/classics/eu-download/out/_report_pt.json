@@ -3,7 +3,7 @@
   [
    "pt-auto-of-filodemo",
    1,
-   18768
+   73506
   ],
   [
    "pt-the-ship-of-hell",
@@ -14,6 +14,11 @@
    "pt-the-play-of-india",
    1,
    15988
+  ],
+  [
+   "pt-the-farce-of-ines-pereira",
+   1,
+   35464
   ],
   [
    "pt-the-play-of-the-soul",
@@ -48,7 +53,7 @@
   [
    "pt-an-english-family",
    39,
-   722010
+   732097
   ],
   [
    "pt-the-nobles-of-the-moorish-house",
@@ -103,12 +108,17 @@
   [
    "pt-maritime-ode",
    1,
-   43825
+   44298
   ],
   [
    "pt-triumphal-ode",
    1,
    11507
+  ],
+  [
+   "pt-the-mariner",
+   1,
+   28225
   ],
   [
    "pt-the-anarchist-banker",
@@ -122,8 +132,8 @@
   ],
   [
    "pt-traditional-tales-of-the-portuguese-people",
-   249,
-   657923
+   251,
+   781245
   ],
   [
    "pt-marilia-de-dirceu",
@@ -182,8 +192,8 @@
   ],
   [
    "pt-iracema",
-   36,
-   145346
+   37,
+   169179
   ],
   [
    "pt-senhora",
@@ -233,12 +243,12 @@
   [
    "pt-the-posthumous-memoirs-of-bras-cubas",
    162,
-   338145
+   355592
   ],
   [
    "pt-dom-casmurro",
    146,
-   362500
+   367104
   ],
   [
    "pt-quincas-borba",
@@ -288,7 +298,7 @@
   [
    "pt-the-athenaeum",
    12,
-   343668
+   385268
   ],
   [
    "pt-the-good-black-man",
@@ -303,7 +313,7 @@
   [
    "pt-the-sad-end-of-policarpo-quaresma",
    15,
-   394063
+   394542
   ],
   [
    "pt-recollections-of-the-clerk-isaias-caminha",
@@ -313,7 +323,7 @@
   [
    "pt-poems",
    1,
-   2520
+   3167
   ],
   [
    "pt-missal",
@@ -333,7 +343,7 @@
   [
    "pt-garden",
    131,
-   138458
+   139661
   ],
   [
    "pt-the-bankruptcy",
@@ -358,7 +368,7 @@
   [
    "pt-brazilwood",
    11,
-   40851
+   45126
   ],
   [
    "pt-the-old-man-of-the-orchard",
@@ -401,11 +411,6 @@
    393688
   ],
   [
-   "pt-erotic-burlesque-and-satirical-poems",
-   1,
-   2353
-  ],
-  [
    "pt-laments-of-the-shepherd-elmano",
    1,
    11627
@@ -413,7 +418,7 @@
   [
    "pt-chilean-letters",
    16,
-   133133
+   158953
   ],
   [
    "pt-advice-to-my-children",
@@ -424,11 +429,6 @@
    "pt-hymn-of-the-independence-of-brazil",
    1,
    4090
-  ],
-  [
-   "pt-works-of-alvares-de-azevedo",
-   4,
-   7714
   ],
   [
    "pt-macario",
@@ -442,8 +442,8 @@
   ],
   [
    "pt-inspirations-of-the-cloister",
-   13,
-   65240
+   14,
+   75236
   ],
   [
    "pt-carolina",
@@ -458,17 +458,22 @@
   [
    "pt-posthumous-poems",
    50,
-   80229
+   80225
   ],
   [
    "pt-the-brazilian-aeneid",
    14,
-   390293
+   414519
   ],
   [
    "pt-the-paulo-afonso-waterfall",
    1,
    910
+  ],
+  [
+   "pt-clean-blood",
+   3,
+   21828
   ],
   [
    "pt-voices-of-america",
@@ -482,8 +487,8 @@
   ],
   [
    "pt-memoirs-of-a-poor-devil",
-   52,
-   63932
+   53,
+   67727
   ],
   [
    "pt-the-saddlebag-of-good-sense",
@@ -518,7 +523,7 @@
   [
    "pt-first-burlesque-verses-of-getulino",
    4,
-   3270
+   3269
   ],
   [
    "pt-the-hermit-of-muquem",
@@ -577,8 +582,8 @@
   ],
   [
    "pt-romantic-springtimes",
-   8,
-   5254
+   9,
+   5933
   ],
   [
    "pt-rays-of-extinct-light",
@@ -618,12 +623,12 @@
   [
    "pt-the-normal-school-girl",
    15,
-   339328
+   361443
   ],
   [
    "pt-temptation",
    10,
-   239981
+   244600
   ],
   [
    "pt-the-ghost-from-the-other-world",
@@ -658,7 +663,7 @@
   [
    "pt-the-refugees",
    50,
-   930168
+   940393
   ],
   [
    "pt-luzia-homem",
@@ -753,7 +758,7 @@
   [
    "pt-gaucho-memories",
    11,
-   99459
+   102927
   ],
   [
    "pt-hymn-to-the-flag",
@@ -763,7 +768,7 @@
   [
    "pt-echoes-of-my-soul",
    37,
-   65620
+   65615
   ],
   [
    "pt-pastoral-to-the-believers-in-love-and-death",
@@ -808,7 +813,7 @@
   [
    "pt-women-and-children",
    17,
-   219916
+   247112
   ],
   [
    "pt-the-underground-of-castelo-hill",
@@ -833,7 +838,7 @@
   [
    "pt-rose-rose-of-love",
    10,
-   12486
+   14539
   ],
   [
    "pt-narizinho-s-fables",
@@ -858,7 +863,7 @@
   [
    "pt-leisure-hours",
    20,
-   78697
+   78756
   ],
   [
    "pt-for-reading-on-holiday",
@@ -868,12 +873,12 @@
   [
    "pt-for-fun",
    2,
-   10232
+   10252
   ],
   [
    "pt-the-fair-fairy",
    2,
-   109864
+   109940
   ],
   [
    "pt-the-kingdom-of-kiato",
@@ -922,13 +927,13 @@
   ],
   [
    "pt-a-woman-s-soul",
-   2,
-   14409
+   3,
+   16342
   ],
   [
    "pt-there-is-a-drop-of-blood-in-every-poem",
    14,
-   21639
+   21756
   ],
   [
    "pt-khaki-lozenge",
@@ -943,12 +948,12 @@
   [
    "pt-idle-life",
    22,
-   215763
+   221093
   ],
   [
    "pt-timid-pages",
    21,
-   107752
+   108637
   ],
   [
    "pt-exaltation",
@@ -958,12 +963,12 @@
   [
    "pt-vila-rica",
    13,
-   125668
+   149473
   ],
   [
    "pt-last-songs",
-   4,
-   14813
+   5,
+   26619
   ],
   [
    "pt-disenchantments",
@@ -1022,8 +1027,8 @@
   ],
   [
    "pt-verses-of-youth",
-   18,
-   37288
+   19,
+   38649
   ],
   [
    "pt-backlands",
@@ -1046,11 +1051,6 @@
    "pt-rhymes-sonnets",
    "contents page",
    "Rimas de Luis de Camões"
-  ],
-  [
-   "pt-the-farce-of-ines-pereira",
-   "only 6286 characters came out, too short for a play",
-   "Farsa de Inês Pereira"
   ],
   [
    "pt-maiden-and-young",
@@ -1118,11 +1118,6 @@
    "Dispersão"
   ],
   [
-   "pt-the-mariner",
-   629,
-   "O Marinheiro"
-  ],
-  [
    "pt-the-springs",
    "contents page",
    "As Primaveras (1859)"
@@ -1188,6 +1183,14 @@
    "Reflexões sobre a Vaidade dos Homens"
   ],
   [
+   "pt-erotic-burlesque-and-satirical-poems",
+   "held back: only the editor's notes came out, not the poems"
+  ],
+  [
+   "pt-works-of-alvares-de-azevedo",
+   "held back: the saved pages hold only the prefaces and two letters, not the poems, Noite na Taverna or Macário"
+  ],
+  [
    "pt-the-friar-s-poem",
    "contents page",
    "O Poema do Frade"
@@ -1201,11 +1204,6 @@
    "pt-the-slaves",
    "contents page",
    "Os Escravos"
-  ],
-  [
-   "pt-clean-blood",
-   "only 9946 characters came out, too short for a play",
-   "Sangue limpo (1863)"
   ],
   [
    "pt-night-songs",
@@ -1249,7 +1247,7 @@
   ],
   [
    "pt-sparks-and-shadows",
-   245,
+   1114,
    "Scintillações e sombras"
   ],
   [

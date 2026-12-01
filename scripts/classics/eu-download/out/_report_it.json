@@ -3,7 +3,7 @@
   [
    "it-the-divine-comedy",
    100,
-   556559
+   569341
   ],
   [
    "it-rhymes",
@@ -13,12 +13,12 @@
   [
    "it-petrarch-s-songbook",
    366,
-   303231
+   304483
   ],
   [
    "it-the-decameron",
-   112,
-   1447479
+   132,
+   1547435
   ],
   [
    "it-the-elegy-of-lady-fiammetta",
@@ -33,12 +33,12 @@
   [
    "it-rhymes-803",
    69,
-   212073
+   215054
   ],
   [
    "it-sonnets",
    130,
-   70505
+   70504
   ],
   [
    "it-the-canticle-of-the-creatures",
@@ -57,8 +57,8 @@
   ],
   [
    "it-orlando-in-love",
-   69,
-   1346776
+   72,
+   1389262
   ],
   [
    "it-arcadia",
@@ -68,7 +68,7 @@
   [
    "it-the-frenzy-of-orlando",
    50,
-   1461398
+   1641489
   ],
   [
    "it-satires",
@@ -88,7 +88,7 @@
   [
    "it-rhymes-817",
    345,
-   261664
+   262822
   ],
   [
    "it-rhymes-819",
@@ -97,13 +97,13 @@
   ],
   [
    "it-novellas",
-   223,
-   4248425
+   227,
+   4256275
   ],
   [
    "it-the-facetious-nights",
-   80,
-   1004618
+   92,
+   1026608
   ],
   [
    "it-the-autobiography-of-benvenuto-cellini",
@@ -113,7 +113,7 @@
   [
    "it-jerusalem-delivered",
    20,
-   644465
+   642565
   ],
   [
    "it-aminta",
@@ -123,12 +123,12 @@
   [
    "it-the-rape-of-the-bucket",
    13,
-   324799
+   323939
   ],
   [
    "it-the-tale-of-tales-pentamerone",
-   39,
-   581259
+   40,
+   582988
   ],
   [
    "it-the-mistress-of-the-inn",
@@ -163,12 +163,12 @@
   [
    "it-the-love-for-three-oranges",
    4,
-   40845
+   46992
   ],
   [
    "it-dido-forsaken",
    7,
-   85253
+   85247
   ],
   [
    "it-the-day",
@@ -203,12 +203,12 @@
   [
    "it-the-betrothed",
    38,
-   1247346
+   1300562
   ],
   [
    "it-the-count-of-carmagnola",
    28,
-   116245
+   128404
   ],
   [
    "it-the-fifth-of-may",
@@ -217,68 +217,68 @@
   ],
   [
    "it-the-column-of-infamy",
-   7,
-   137743
+   8,
+   213324
   ],
   [
    "it-songs",
-   54,
-   246283
+   55,
+   257301
   ],
   [
    "it-small-moral-works",
-   54,
-   468809
+   55,
+   477602
   ],
   [
    "it-my-prisons",
    99,
-   319198
+   320768
   ],
   [
    "it-marco-visconti",
    35,
-   486205
+   494668
   ],
   [
    "it-ettore-fieramosca",
    21,
-   462100
+   529317
   ],
   [
    "it-confessions-of-an-italian",
    30,
-   1893634
+   2034647
   ],
   [
    "it-poems",
    195,
-   353381
+   375147
   ],
   [
    "it-fosca",
    51,
-   333316
+   338472
   ],
   [
    "it-penumbras",
    56,
-   102006
+   103065
   ],
   [
    "it-senso",
    20,
-   307321
+   352183
   ],
   [
    "it-barbarian-odes",
-   57,
-   78595
+   59,
+   82206
   ],
   [
    "it-new-rhymes",
-   101,
-   101265
+   111,
+   120816
   ],
   [
    "it-hymn-to-satan",
@@ -288,37 +288,37 @@
   [
    "it-the-adventures-of-pinocchio",
    36,
-   242417
+   244635
   ],
   [
    "it-heart",
    101,
-   484950
+   488874
   ],
   [
    "it-the-house-by-the-medlar-tree",
    16,
-   432238
+   504576
   ],
   [
    "it-mastro-don-gesualdo",
    21,
-   645434
+   658230
   ],
   [
    "it-life-in-the-fields",
    9,
-   206619
+   224026
   ],
   [
    "it-little-novels-of-sicily",
    12,
-   206666
+   223267
   ],
   [
    "it-story-of-a-blackcap",
    50,
-   176232
+   182679
   ],
   [
    "it-the-marquis-of-roccaverdina",
@@ -333,22 +333,22 @@
   [
    "it-once-upon-a-time",
    21,
-   200181
+   206032
   ],
   [
    "it-the-viceroys",
    28,
-   1174298
+   1291783
   ],
   [
    "it-the-little-world-of-the-past",
    22,
-   644865
+   664561
   ],
   [
    "it-malombra",
    27,
-   796191
+   835205
   ],
   [
    "it-the-belly-of-naples",
@@ -358,7 +358,7 @@
   [
    "it-teresa",
    22,
-   302167
+   333897
   ],
   [
    "it-a-provincial-marriage",
@@ -372,43 +372,43 @@
   ],
   [
    "it-the-priest-s-hat",
-   25,
-   307487
+   26,
+   341749
   ],
   [
    "it-myricae",
    159,
-   112899
+   113167
   ],
   [
    "it-songs-of-castelvecchio",
-   67,
-   126878
+   69,
+   149744
   ],
   [
    "it-the-little-child",
    117,
-   481313
+   486475
   ],
   [
    "it-the-child-of-pleasure",
    17,
-   607329
+   639307
   ],
   [
    "it-alcyone",
    64,
-   199878
+   203124
   ],
   [
    "it-the-daughter-of-jorio",
    4,
-   30465
+   127727
   ],
   [
    "it-a-life",
    21,
-   645495
+   702190
   ],
   [
    "it-as-a-man-grows-older",
@@ -418,32 +418,32 @@
   [
    "it-zeno-s-conscience",
    13,
-   840575
+   850859
   ],
   [
    "it-the-late-mattia-pascal",
    19,
-   412409
+   454603
   ],
   [
    "it-one-no-one-and-one-hundred-thousand",
    8,
-   256843
+   266741
   ],
   [
    "it-the-old-and-the-young",
    17,
-   868499
+   909035
   ],
   [
    "it-the-outcast",
-   29,
-   331908
+   30,
+   352904
   ],
   [
    "it-shoot-the-notebooks-of-serafino-gubbio",
    7,
-   359252
+   367410
   ],
   [
    "it-six-characters-in-search-of-an-author",
@@ -458,12 +458,12 @@
   [
    "it-right-you-are-if-you-think-so",
    4,
-   77742
+   101008
   ],
   [
    "it-on-humour",
    9,
-   269194
+   299040
   ],
   [
    "it-the-colloquies",
@@ -478,42 +478,42 @@
   [
    "it-orphic-songs",
    30,
-   95984
+   96421
   ],
   [
    "it-with-eyes-closed",
    3,
-   229622
+   280183
   ],
   [
    "it-three-crosses",
    15,
-   154826
+   164927
   ],
   [
    "it-my-karst",
    3,
-   121652
+   161334
   ],
   [
    "it-the-tigers-of-mompracem",
    32,
-   516844
+   548132
   ],
   [
    "it-the-black-corsair",
    36,
-   583545
+   610749
   ],
   [
    "it-gian-burrasca-s-diary",
    104,
-   398663
+   429449
   ],
   [
    "it-reeds-in-the-wind",
    17,
-   339216
+   350528
   ],
   [
    "it-elias-portolu",
@@ -522,13 +522,13 @@
   ],
   [
    "it-ashes",
-   16,
-   378045
+   17,
+   416260
   ],
   [
    "it-the-mother",
    32,
-   212386
+   214521
   ],
   [
    "it-marianna-sirca",
@@ -538,62 +538,62 @@
   [
    "it-the-mystery-of-the-black-jungle",
    29,
-   433209
+   436803
   ],
   [
    "it-the-pirates-of-malaysia",
    34,
-   483302
+   488246
   ],
   [
    "it-the-two-tigers",
    34,
-   549738
+   568283
   ],
   [
    "it-the-king-of-the-sea",
    32,
-   556041
+   601212
   ],
   [
    "it-to-conquer-an-empire",
    30,
-   632937
+   686150
   ],
   [
    "it-sandokan-fights-back",
    28,
-   578126
+   622262
   ],
   [
    "it-the-reconquest-of-mompracem",
    25,
-   457357
+   475735
   ],
   [
    "it-the-queen-of-the-caribbean",
    34,
-   554161
+   564088
   ],
   [
    "it-jolanda-the-black-corsair-s-daughter",
    35,
-   525595
+   534915
   ],
   [
    "it-the-son-of-the-red-corsair",
    27,
-   597131
+   692437
   ],
   [
    "it-the-last-buccaneers",
    25,
-   554476
+   568602
   ],
   [
    "it-the-corsairs-of-bermuda",
    22,
-   308728
+   319588
   ],
   [
    "it-the-treasure-of-the-president-of-paraguay",
@@ -608,12 +608,12 @@
   [
    "it-the-flower-of-the-pearls",
    36,
-   600542
+   629960
   ],
   [
    "it-military-life",
    24,
-   769273
+   825351
   ],
   [
    "it-on-blue-water",
@@ -627,8 +627,8 @@
   ],
   [
    "it-the-romance-of-a-schoolmaster",
-   108,
-   1078331
+   110,
+   1095135
   ],
   [
    "it-poems-2",
@@ -638,12 +638,12 @@
   [
    "it-merry-stories",
    39,
-   211309
+   219741
   ],
   [
    "it-eyes-and-noses",
    39,
-   283078
+   286651
   ],
   [
    "it-the-big-boys",
@@ -653,12 +653,12 @@
   [
    "it-the-fairy-tale-teller",
    17,
-   220453
+   227811
   ],
   [
    "it-who-wants-fairy-tales",
    13,
-   279181
+   292975
   ],
   [
    "it-so-it-is-told",
@@ -668,7 +668,7 @@
   [
    "it-sick-heart",
    29,
-   536124
+   551379
   ],
   [
    "it-checchina-s-virtue",
@@ -683,7 +683,7 @@
   [
    "it-flower-of-passion",
    21,
-   240172
+   240202
   ],
   [
    "it-little-souls",
@@ -698,12 +698,12 @@
   [
    "it-neapolitan-legends",
    15,
-   163811
+   163838
   ],
   [
    "it-sister-giovanna-of-the-cross",
-   4,
-   155055
+   5,
+   290458
   ],
   [
    "it-donna-paola",
@@ -713,12 +713,12 @@
   [
    "it-after-the-divorce",
    16,
-   338448
+   349310
   ],
   [
    "it-honest-souls",
    13,
-   242945
+   294600
   ],
   [
    "it-to-the-border",
@@ -733,12 +733,12 @@
   [
    "it-nostalgia",
    13,
-   401505
+   420285
   ],
   [
    "it-flower-of-sardinia",
    38,
-   381428
+   387774
   ],
   [
    "it-the-old-man-of-the-mountain",
@@ -753,12 +753,12 @@
   [
    "it-the-secret-of-the-solitary-man",
    3,
-   220442
+   264856
   ],
   [
    "it-annalena-bilsini",
    4,
-   228844
+   304790
   ],
   [
    "it-the-old-man-and-the-children",
@@ -768,7 +768,7 @@
   [
    "it-the-flight-into-egypt",
    4,
-   289170
+   333872
   ],
   [
    "it-farewell",
@@ -778,27 +778,27 @@
   [
    "it-old-chains",
    2,
-   122056
+   175161
   ],
   [
    "it-the-friend-s-husband",
    3,
-   132634
+   190742
   ],
   [
    "it-lydia",
-   19,
-   259716
+   20,
+   274135
   ],
   [
    "it-the-day-after",
    2,
-   135257
+   183239
   ],
   [
    "it-senio",
    3,
-   198834
+   240327
   ],
   [
    "it-a-lonely-soul",
@@ -808,32 +808,32 @@
   [
    "it-the-amulet",
    2,
-   85377
+   158795
   ],
   [
    "it-crevalcore",
    4,
-   171071
+   273393
   ],
   [
    "it-a-duel-of-souls",
    4,
-   221828
+   309623
   ],
   [
    "it-storm-and-calm",
    39,
-   265765
+   272428
   ],
   [
    "it-folder-no-4",
    6,
-   117239
+   191898
   ],
   [
    "it-without-love",
    11,
-   225358
+   291018
   ],
   [
    "it-better-to-die",
@@ -843,42 +843,42 @@
   [
    "it-in-the-rice-fields",
    32,
-   180011
+   184500
   ],
   [
    "it-dear-hope",
    6,
-   85529
+   115581
   ],
   [
    "it-verses",
-   111,
-   80786
+   112,
+   81397
   ],
   [
    "it-the-woman-in-love",
    8,
-   255313
+   269678
   ],
   [
    "it-a-family-of-mice",
    10,
-   150106
+   155507
   ],
   [
    "it-vae-victis",
    28,
-   349122
+   355442
   ],
   [
    "it-naja-tripudians",
    32,
-   204660
+   212836
   ],
   [
    "it-the-devourers",
    54,
-   621055
+   631294
   ],
   [
    "it-messalina-s-sister",
@@ -892,8 +892,8 @@
   ],
   [
    "it-the-blind-woman-of-sorrento",
-   37,
-   516324
+   38,
+   525847
   ],
   [
    "it-miranda",
@@ -903,47 +903,47 @@
   [
    "it-the-poet-s-mystery",
    47,
-   358652
+   359441
   ],
   [
    "it-the-patriot-s-son-little-modern-world",
-   37,
-   547909
+   38,
+   557254
   ],
   [
    "it-the-saint",
    11,
-   541101
+   585705
   ],
   [
    "it-daniele-cortis",
    23,
-   568960
+   570366
   ],
   [
    "it-leila",
    19,
-   716036
+   814824
   ],
   [
    "it-fedele-and-other-stories",
-   13,
-   211271
+   14,
+   212557
   ],
   [
    "it-broken-idylls",
    10,
-   168626
+   189670
   ],
   [
    "it-a-sinner",
    10,
-   226719
+   233511
   ],
   [
    "it-eros",
    50,
-   319415
+   327304
   ],
   [
    "it-royal-tigress",
@@ -958,22 +958,22 @@
   [
    "it-through-the-streets",
    12,
-   147910
+   164366
   ],
   [
    "it-vagabondage",
    12,
-   180323
+   258790
   ],
   [
    "it-captain-d-arce-s-memories",
-   9,
-   164031
+   10,
+   175965
   ],
   [
    "it-don-candeloro-and-company",
    12,
-   200334
+   219783
   ],
   [
    "it-rustic-chivalry-play",
@@ -988,27 +988,27 @@
   [
    "it-nedda",
    1,
-   12014
+   44951
   ],
   [
    "it-human-documents",
    15,
-   320182
+   366289
   ],
   [
    "it-ermanno-raeli",
-   14,
-   223903
+   15,
+   255880
   ],
   [
    "it-agony",
    9,
-   345133
+   376913
   ],
   [
    "it-loves",
    31,
-   481249
+   489554
   ],
   [
    "it-paolina",
@@ -1018,7 +1018,7 @@
   [
    "it-a-noble-madness",
    4,
-   272918
+   332712
   ],
   [
    "it-disjecta",
@@ -1033,42 +1033,42 @@
   [
    "it-king-bear",
    20,
-   40010
+   42577
   ],
   [
    "it-the-black-bishop",
    1,
-   12537
+   35289
   ],
   [
    "it-idle-tales",
    7,
-   312334
+   321242
   ],
   [
    "it-fables-and-legends",
    5,
-   95369
+   95399
   ],
   [
    "it-memories-of-the-presbytery",
    29,
-   416319
+   422233
   ],
   [
    "it-postuma",
    45,
-   35235
+   35773
   ],
   [
    "it-rhymes-of-argia-sbolenfi",
-   85,
-   131111
+   86,
+   132576
   ],
   [
    "it-lucifer",
    17,
-   374613
+   374533
   ],
   [
    "it-job",
@@ -1083,7 +1083,7 @@
   [
    "it-rhymes-of-the-forest",
    97,
-   105776
+   106012
   ],
   [
    "it-edmenegarda",
@@ -1103,17 +1103,17 @@
   [
    "it-the-dying-century",
    35,
-   1940747
+   2010229
   ],
   [
    "it-a-philosophical-history-of-future-centuries",
-   6,
-   38143
+   7,
+   49570
   ],
   [
    "it-forbidden-book",
-   147,
-   68981
+   148,
+   96267
   ],
   [
    "it-abracadabra",
@@ -1123,7 +1123,7 @@
   [
    "it-aida-libretto",
    6,
-   36590
+   36575
   ],
   [
    "it-the-turn",
@@ -1133,7 +1133,7 @@
   [
    "it-the-rules-of-the-game",
    4,
-   77165
+   88242
   ],
   [
    "it-to-clothe-the-naked",
@@ -1153,12 +1153,12 @@
   [
    "it-diana-and-tuda",
    4,
-   82131
+   91867
   ],
   [
    "it-as-you-desire-me",
    4,
-   94111
+   126499
   ],
   [
    "it-man-beast-and-virtue",
@@ -1178,7 +1178,7 @@
   [
    "it-the-story-of-the-nice-old-man-and-the-pretty-girl",
    10,
-   100679
+   101559
   ],
   [
    "it-the-tribe",
@@ -1188,17 +1188,17 @@
   [
    "it-beasts",
    1,
-   51216
+   88076
   ],
   [
    "it-young-people",
    21,
-   265333
+   282981
   ],
   [
    "it-the-road-to-shelter",
    25,
-   46051
+   46580
   ],
   [
    "it-towards-the-cradle-of-the-world",
@@ -1208,7 +1208,7 @@
   [
    "it-the-altar-of-the-past",
    11,
-   209468
+   214356
   ],
   [
    "it-storms",
@@ -1218,22 +1218,22 @@
   [
    "it-from-the-depths",
    48,
-   79580
+   79579
   ],
   [
    "it-exile",
    60,
-   94747
+   95662
   ],
   [
    "it-the-solitary-women",
    15,
-   199380
+   254776
   ],
   [
    "it-eternal-legend",
    98,
-   110384
+   113721
   ],
   [
    "it-grandmother-s-tales",
@@ -1248,7 +1248,7 @@
   [
    "it-god-save-us-from-the-orsenigos",
    25,
-   249735
+   258092
   ],
   [
    "it-the-woman-who-turned-men-to-stone",
@@ -1258,7 +1258,7 @@
   [
    "it-the-diary-of-one-of-garibaldi-s-thousand",
    3,
-   219558
+   282834
   ],
   [
    "it-petty-tyrants",
@@ -1267,8 +1267,8 @@
   ],
   [
    "it-a-game-of-chess",
-   5,
-   30217
+   6,
+   36285
   ],
   [
    "it-the-husband-in-love-with-his-wife",
@@ -1283,7 +1283,7 @@
   [
    "it-the-artful-widow",
    7,
-   147824
+   147854
   ],
   [
    "it-the-honourable-girl",
@@ -1303,7 +1303,7 @@
   [
    "it-the-liar",
    6,
-   126419
+   126418
   ],
   [
    "it-pamela",
@@ -1328,17 +1328,17 @@
   [
    "it-the-serpent-woman",
    4,
-   86953
+   86955
   ],
   [
    "it-zobeide",
    6,
-   98122
+   98226
   ],
   [
    "it-the-courtesan",
    113,
-   138587
+   138715
   ],
   [
    "it-the-coffer",
@@ -1348,7 +1348,7 @@
   [
    "it-jerusalem-conquered",
    26,
-   839505
+   936396
   ],
   [
    "it-the-three-hundred-stories",
@@ -1357,18 +1357,18 @@
   ],
   [
    "it-the-marbles",
-   71,
-   875835
+   79,
+   877940
   ],
   [
    "it-baldus",
    25,
-   682769
+   710450
   ],
   [
    "it-the-subtle-wiles-of-bertoldo",
    3,
-   13940
+   108201
   ],
   [
    "it-the-amusing-simplicities-of-bertoldino",
@@ -1387,18 +1387,18 @@
   ],
   [
    "it-juvenilia",
-   102,
-   149880
+   104,
+   173199
   ],
   [
    "it-levia-gravia",
-   29,
-   60207
+   30,
+   72498
   ],
   [
    "it-iambics-and-epodes",
-   31,
-   72823
+   32,
+   88180
   ],
   [
    "it-intermezzo",
@@ -1408,17 +1408,17 @@
   [
    "it-first-short-poems",
    50,
-   122151
+   123475
   ],
   [
    "it-convivial-poems",
    50,
-   164235
+   166190
   ],
   [
    "it-odes-and-hymns",
-   46,
-   113973
+   47,
+   129997
   ],
   [
    "it-the-book-of-the-virgins",
@@ -1428,12 +1428,12 @@
   [
    "it-saint-pantaleon",
    17,
-   401294
+   427936
   ],
   [
    "it-early-spring",
-   53,
-   73737
+   54,
+   73883
   ],
   [
    "it-intermezzo-of-rhymes",
@@ -1448,22 +1448,22 @@
   [
    "it-little-heroes",
    31,
-   263733
+   275367
   ],
   [
    "it-my-crime",
    18,
-   134218
+   161023
   ],
   [
    "it-little-stories-of-the-great-world",
    11,
-   289539
+   348020
   ],
   [
    "it-diogenes-lantern",
    19,
-   289990
+   306767
   ],
   [
    "it-xanthippe",
@@ -1478,7 +1478,7 @@
   [
    "it-a-hoax-that-worked",
    8,
-   116742
+   126491
   ],
   [
    "it-generous-wine",
@@ -1568,7 +1568,7 @@
   ],
   [
    "it-memoirs-of-a-chick",
-   55,
+   238,
    "Opera:Memorie di un pulcino"
   ],
   [

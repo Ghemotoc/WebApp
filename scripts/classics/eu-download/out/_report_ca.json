@@ -27,18 +27,18 @@
   ],
   [
    "ca-atlantis",
-   14,
-   146272
+   15,
+   172776
   ],
   [
    "ca-canigo",
-   13,
-   160136
+   14,
+   177556
   ],
   [
    "ca-sea-and-sky",
    3,
-   118932
+   118879
   ],
   [
    "ca-marta-of-the-lowlands",
@@ -48,7 +48,7 @@
   [
    "ca-the-butterfly",
    21,
-   269964
+   271933
   ],
   [
    "ca-pilar-prim",
@@ -68,7 +68,7 @@
   [
    "ca-towards-evening",
    39,
-   65637
+   65690
   ],
   [
    "ca-a-little-book-of-verse",
@@ -113,17 +113,17 @@
   [
    "ca-the-old-ones",
    2,
-   86230
+   139179
   ],
   [
    "ca-the-mountain-of-amethysts",
    2,
-   98701
+   128692
   ],
   [
    "ca-the-poem-of-the-rose-on-the-lips",
    18,
-   7073
+   7075
   ],
   [
    "ca-majorcan-folk-tales",
@@ -178,12 +178,17 @@
   [
    "ca-etchings-village-customs",
    1,
-   4141
+   4687
+  ],
+  [
+   "ca-batiste-moscatell-or-the-easter-cake",
+   1,
+   18606
   ],
   [
    "ca-visanteta-s-virtue-and-the-mayor-of-favara",
    1,
-   33823
+   36827
   ],
   [
    "ca-doctor-stumper",
@@ -193,12 +198,17 @@
   [
    "ca-ephraim",
    1,
-   43352
+   72476
   ],
   [
    "ca-the-heart-of-the-people",
    3,
    107145
+  ],
+  [
+   "ca-the-joy-of-the-sun",
+   1,
+   19562
   ],
   [
    "ca-pep-mata-s-gang",
@@ -213,12 +223,12 @@
   [
    "ca-my-friend-pellini-and-other-stories",
    14,
-   181158
+   201516
   ],
   [
    "ca-the-sun-of-russafa",
    1,
-   28442
+   36335
   ],
   [
    "ca-the-dance-of-saint-francis",
@@ -233,7 +243,7 @@
   [
    "ca-the-best-argument-is-the-blunderbuss",
    1,
-   27537
+   35848
   ],
   [
    "ca-good-people",
@@ -253,7 +263,7 @@
   [
    "ca-dog-and-cat",
    1,
-   28263
+   35048
   ],
   [
    "ca-the-apothecary-of-malgrat",
@@ -263,7 +273,7 @@
   [
    "ca-the-civil-war",
    1,
-   30656
+   33765
   ],
   [
    "ca-the-niece",
@@ -272,8 +282,8 @@
   ],
   [
    "ca-the-north-wind",
-   1,
-   75481
+   2,
+   95541
   ],
   [
    "ca-the-boat-of-the-afflicted",
@@ -283,32 +293,32 @@
   [
    "ca-a-christmas-tale",
    1,
-   52058
+   52054
   ],
   [
    "ca-the-sausage-of-liberty",
    1,
-   21874
+   27886
   ],
   [
    "ca-holloway-s-pills",
    1,
-   35059
+   37621
   ],
   [
    "ca-fresh-eggs",
    1,
-   55133
+   73507
   ],
   [
    "ca-the-wheat-festival",
    1,
-   44053
+   55080
   ],
   [
    "ca-the-end-of-serrallonga",
    1,
-   24916
+   28360
   ],
   [
    "ca-the-death-of-nero",
@@ -318,7 +328,7 @@
   [
    "ca-three-strangers-from-madrid",
    1,
-   35998
+   61725
   ],
   [
    "ca-urashima-the-little-fisherman",
@@ -333,7 +343,7 @@
   [
    "ca-a-simpleton-from-the-basket",
    1,
-   25370
+   35451
   ],
   [
    "ca-flowers-of-the-road",
@@ -353,19 +363,9 @@
    "Tirant lo Blanc"
   ],
   [
-   "ca-batiste-moscatell-or-the-easter-cake",
-   "only 11707 characters came out, too short for a play",
-   "Batiste Moscatell o la Mona de Pasqua"
-  ],
-  [
    "ca-whoever-has-silkworms-let-him-strip-leaves",
    "contents page",
    "Qui tinga cucs que pele fulla"
-  ],
-  [
-   "ca-the-joy-of-the-sun",
-   "only 10168 characters came out, too short for a play",
-   "L'alegria del Sol"
   ],
   [
    "ca-the-mermaid",
@@ -379,7 +379,7 @@
   ],
   [
    "ca-toothache",
-   "only 8047 characters came out, too short for a play",
+   "only 8429 characters came out, too short for a play",
    "Mal de caixal"
   ],
   [

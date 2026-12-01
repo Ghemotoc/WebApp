@@ -3,27 +3,27 @@
   [
    "de-faust-part-one",
    3,
-   201639
+   201634
   ],
   [
    "de-faust-part-two",
    4,
-   328229
+   328227
   ],
   [
    "de-goetz-of-berlichingen-with-the-iron-hand",
    2,
-   182006
+   182067
   ],
   [
    "de-roman-elegies",
    1,
-   28619
+   28598
   ],
   [
    "de-the-erl-king",
    1,
-   1374
+   1376
   ],
   [
    "de-the-sorcerer-s-apprentice",
@@ -43,17 +43,17 @@
   [
    "de-mary-stuart",
    5,
-   209340
+   209335
   ],
   [
    "de-william-tell",
    5,
-   183606
+   183605
   ],
   [
    "de-the-song-of-the-bell",
    1,
-   13578
+   13576
   ],
   [
    "de-the-pledge",
@@ -143,7 +143,7 @@
   [
    "de-germany-a-winter-s-tale",
    1,
-   71151
+   71124
   ],
   [
    "de-romanzero",
@@ -153,7 +153,7 @@
   [
    "de-the-silesian-weavers",
    1,
-   1015
+   1021
   ],
   [
    "de-woyzeck",
@@ -188,7 +188,7 @@
   [
    "de-on-the-tower",
    1,
-   1215
+   1219
   ],
   [
    "de-the-condor",
@@ -243,22 +243,22 @@
   [
    "de-under-the-pear-tree",
    3,
-   203432
+   203684
   ],
   [
    "de-the-bridge-on-the-tay",
    1,
-   2465
+   2467
   ],
   [
    "de-herr-von-ribbeck-of-ribbeck-in-havelland",
    1,
-   1813
+   1818
   ],
   [
    "de-restless-guests",
    4,
-   306571
+   306583
   ],
   [
    "de-max-and-moritz",
@@ -328,7 +328,7 @@
   [
    "de-evening-song",
    1,
-   1305
+   1309
   ],
   [
    "de-defy-blanke-hans",
@@ -433,7 +433,7 @@
   [
    "de-the-silence-of-the-forest",
    8,
-   689925
+   689937
   ],
   [
    "de-jozef-filser-s-correspondence",
@@ -473,7 +473,7 @@
   [
    "de-baroness-muller",
    3,
-   233584
+   233680
   ],
   [
    "de-beate-and-mareile",
@@ -488,7 +488,7 @@
   [
    "de-a-german",
    8,
-   658047
+   658093
   ],
   [
    "de-ellen-olestjerne",
@@ -533,7 +533,7 @@
   [
    "de-an-idol",
    7,
-   650914
+   650938
   ],
   [
    "de-the-hanseatic-brothers",
@@ -568,27 +568,27 @@
   [
    "de-the-monastery-hunter",
    7,
-   626504
+   626516
   ],
   [
    "de-the-king-of-the-bernina",
    5,
-   445484
+   445508
   ],
   [
    "de-the-lamp-of-psyche",
    5,
-   453681
+   453693
   ],
   [
    "de-the-running-mountain",
    7,
-   615500
+   615512
   ],
   [
    "de-leah-and-rachel",
    5,
-   378975
+   378999
   ],
   [
    "de-the-life-and-deeds-of-the-famous-knight-schnapphahnski",
@@ -613,7 +613,7 @@
   [
    "de-a-man",
    5,
-   407780
+   407936
   ],
   [
    "de-the-man-in-the-moon",
@@ -623,7 +623,7 @@
   [
    "de-mont-blanc",
    5,
-   403636
+   403816
   ],
   [
    "de-off-the-rails",
@@ -693,7 +693,7 @@
   [
    "de-what-will-come-of-it",
    15,
-   1386726
+   1386738
   ],
   [
    "de-waves",
@@ -828,17 +828,17 @@
   [
    "de-luck-through-misfortune",
    1,
-   37427
+   37497
   ],
   [
    "de-the-greatest-sin",
    2,
-   159731
+   160230
   ],
   [
    "de-charles-stuart",
    1,
-   21969
+   22058
   ],
   [
    "de-the-leucadian-rock",
@@ -848,17 +848,17 @@
   [
    "de-love-and-will",
    1,
-   20340
+   20442
   ],
   [
    "de-girls-friendship-or-the-turkish-envoy",
    1,
-   28909
+   28990
   ],
   [
    "de-the-new-messalina",
    1,
-   27400
+   27504
   ],
   [
    "de-the-new-narcissus",
@@ -878,7 +878,7 @@
   [
    "de-the-women-s-jacobin-club",
    1,
-   50437
+   50482
   ],
   [
    "de-william-ratcliff",
@@ -1132,7 +1132,7 @@
   ],
   [
    "de-tantalus",
-   "only 7979 characters came out, too short for a play",
+   "only 7952 characters came out, too short for a play",
    "Tantalus"
   ]
  ],
