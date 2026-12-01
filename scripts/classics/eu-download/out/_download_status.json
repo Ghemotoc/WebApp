@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T03:04Z",
+ "updated": "2026-12-01T03:34Z",
  "languages": {
   "de": {
    "works": 227,
@@ -247,9 +247,9 @@
   },
   "nl": {
    "works": 84,
-   "fetched": 57,
+   "fetched": 84,
    "missing": 0,
-   "not_tried_yet": 27,
+   "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {}
   },
@@ -467,9 +467,9 @@
   },
   "fa": {
    "works": 193,
-   "fetched": 135,
+   "fetched": 193,
    "missing": 0,
-   "not_tried_yet": 58,
+   "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {}
   }
