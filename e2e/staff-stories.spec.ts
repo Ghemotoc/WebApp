@@ -73,7 +73,10 @@ test.describe('every story in the admin site (S1-E11-07)', () => {
     // The filters narrow the list and live in the address.
     await page.getByLabel('Title, username or user ID').fill('');
     await page.getByRole('button', { name: 'Search', exact: true }).click();
+    // S1-E11-45: the filters sit in one panel behind the Filter button.
+    await page.getByRole('button', { name: 'Filter', exact: true }).click();
     await page.getByRole('button', { name: 'Writers under 18' }).click();
+    await expect(page.getByRole('button', { name: 'Filter: 1 on' })).toBeVisible();
     await expect(page).toHaveURL(/writers=under18/);
     await expect(page.getByText('1 story found.')).toBeVisible();
     await page.getByRole('button', { name: 'Writers under 18' }).click();
@@ -87,6 +90,28 @@ test.describe('every story in the admin site (S1-E11-07)', () => {
     await page.getByLabel('Story language').fill('English (en)');
     await expect(page.getByText('1 story found.')).toBeVisible();
     await page.getByRole('button', { name: 'Remove English (en)' }).click();
+
+    // S1-E11-45: a row opens on the side, with the address keeping it; Escape closes it and
+    // the focus goes back to the row's title.
+    await page.getByLabel('Title, username or user ID').fill('meteo');
+    await page.getByRole('button', { name: 'Search', exact: true }).click();
+    await page.getByRole('link', { name: 'Stația meteo' }).first().click();
+    const panel = page.getByRole('complementary', { name: 'Stația meteo' });
+    await expect(panel).toBeVisible();
+    await expect(page).toHaveURL(new RegExp(`open=${weatherStationId}`));
+    await expect(panel.getByRole('heading', { name: 'Stația meteo' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Stația meteo' }).first()).toBeFocused();
+    await expect(page).not.toHaveURL(/open=/);
+
+    // "Open full page" goes to the story; Back returns to the list with the row still open.
+    await page.getByRole('link', { name: 'Stația meteo' }).first().click();
+    await panel.getByRole('link', { name: 'Open full page' }).click();
+    await expect(page.getByRole('heading', { name: 'Stația meteo', level: 1 })).toBeVisible();
+    await page.goBack();
+    await expect(page.getByRole('complementary', { name: 'Stația meteo' })).toBeVisible();
+    await expect(page).toHaveURL(/q=meteo/);
 
     // Open one story: its details and chapter list, never its words.
     await page.goto(`/staff/stories/${weatherStationId}`);
@@ -115,7 +140,12 @@ test.describe('every story in the admin site (S1-E11-07)', () => {
     ).toBeVisible();
   });
 
-  for (const view of everyView(['/staff/stories', `/staff/stories/${weatherStationId}`])) {
+  for (const view of everyView([
+    '/staff/stories',
+    // S1-E11-45: the list with a row open on the side.
+    `/staff/stories?open=${weatherStationId}`,
+    `/staff/stories/${weatherStationId}`,
+  ])) {
     test(`axe: ${view.address} at ${view.width} px, ${view.theme}, ${view.language}`, async ({
       page,
     }) => {

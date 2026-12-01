@@ -1598,7 +1598,8 @@
       "explain": "Folosește asta doar pentru conținut ilegal sau datele personale ale cuiva. Restul capitolului rămâne cum este, cuvintele originale sunt păstrate pentru echipă, iar persoana care scrie primește o declarație de motive.",
       "confirm": "Elimină pasajul",
       "done": "Eliminat. Persoana care scrie a primit o declarație de motive."
-    }
+    },
+    "filterButton": "Filtrează"
   },
   "featured": {
     "heading": "Recomandatele săptămânii",
@@ -1918,5 +1919,13 @@
       "dataRequests": "Cereri privind datele",
       "appeals": "Contestații"
     }
+  },
+  "list": {
+    "close": "Închide",
+    "openFullPage": "Deschide pagina întreagă",
+    "loading": "Se încarcă lista…",
+    "filterOn_one": "{{label}}: {{count}} activ",
+    "filterOn_few": "{{label}}: {{count}} active",
+    "filterOn_other": "{{label}}: {{count}} active"
   }
 }

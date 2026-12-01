@@ -135,7 +135,9 @@ test.describe('epic S1-E11, round two', () => {
     await moderator.goto('/staff/stories');
     await moderator.getByLabel('Title, username or user ID').fill('meteo');
     await moderator.getByRole('button', { name: 'Search', exact: true }).click();
+    // The row opens on the side first (S1-E11-45); the changes are made on the full page.
     await moderator.getByRole('link', { name: 'Stația meteo' }).first().click();
+    await moderator.getByRole('link', { name: 'Open full page' }).click();
     const visibility = moderator.getByRole('radiogroup', { name: 'Who can find this story' });
     await visibility.getByRole('radio', { name: 'Restricted' }).click();
     await giveReason(

@@ -952,6 +952,11 @@ The error page shows the first six characters of the stored row's ID as the code
   │     api/staffSearch.ts → admin_staff_search() (accounts, cases, stories, tickets, data
   │     requests, appeals, 5 a group, each behind its area; an email search masked and logged)
   │     and admin_staff_recent_records() (Recent); lib/staffSearchGroups.ts adds the menu's Pages
+  │     S1-E11-45, the list pattern: a list page keeps its open row in the address (?open=<id>,
+  │     hooks/useOpenRecord.ts), shows it in StaffRowPanel (480 px at the right, Escape or Close
+  │     puts the focus back on the row, "Open full page"), stands grey PlaceholderRows in after
+  │     300 ms and keeps its filters behind one FilterPanel button (components/list/). Stories
+  │     first (StaffStoryPanel); every list moves onto it in S1-E11-55
   │     useMyStaffAccess → api/staffAccess.ts → my_staff_areas() + own staff_roles + own handle
   │       + my_staff_session_ended() (DASH-1)
   │     a member or a visitor gets StaffAccessRefused instead (the server refused already);
