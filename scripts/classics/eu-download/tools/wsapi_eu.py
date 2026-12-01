@@ -132,8 +132,8 @@ def fetch(work_id, host, title, out_dir, author):
 
 # A row naming an author's page instead of a work: nothing to download (30 Nov 2026).
 AUTHOR_PAGE = re.compile(r"^(Szerző|Autor|Author|Auteur|Autore|Автор|Аўтар|Հեղինակ|Tekijä|Spisovatel|Avtor|Pisac|Писац|Συγγραφέας):")
-# A ProofreadPage scan index (uk "Індекс:", be "Індэкс:") and the namespace of its pages.
-SCAN_INDEX = re.compile(r"^(Індекс|Індэкс):")
+# A ProofreadPage scan index (uk "Індекс:", be "Індэкс:", es and pt "Índice:", fr "Livre:", ca "Llibre:").
+SCAN_INDEX = re.compile(r"^(Індекс|Індэкс|Índice|Livre|Llibre|Index|Dizin):")
 
 def book_from_scans(host, index_title):
     """The main-namespace page that shows this scanned book, if one exists.
@@ -194,8 +194,6 @@ if __name__ == "__main__":
     out_dir = os.path.join(os.path.dirname(os.path.abspath(rows_file)), "..", "raw", "eu", language)
     os.makedirs(out_dir, exist_ok=True)
     for work_id, host, title, author, _ in json.load(open(rows_file))[language]:
-        if re.match(r"^(Índice|Livre|Llibre|Index|Dizin):", title):
-            json.dump({"title": title, "missing": True, "scan_index": True}, open(os.path.join(out_dir, work_id + ".json"), "w")); continue
         if AUTHOR_PAGE.match(title):
             json.dump({"title": title, "missing": True, "reason": "an author's page, not a work"},
                       open(os.path.join(out_dir, work_id + ".json"), "w")); continue
