@@ -8,7 +8,10 @@
  * Who shows it: the router, inside StaffLayout. The database refuses anyone but owner, admin,
  * moderator and support (admin_user_lookup()), and the page says so.
  * What it calls: useUserLookup → api/userManagement.ts. Under the search, AccountList shows every
- * account, a page at a time, to the owner and admins only (Robert, 26 Nov 2026).
+ * account, a page at a time, to the owner and admins only (Robert, 26 Nov 2026). Since S1-E11-47
+ * (the staff list pattern) an account clicked in either list opens in AccountRowPanel beside
+ * them; the open account is ?open=<user ID> in the address (useOpenRecord), so Back from its full
+ * page comes back to the same list with the same account open.
  */
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -20,9 +23,12 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { TextInput } from '@/components/ui/TextInput';
 import { registerModerationTranslations } from '@/features/moderation/registerModerationTranslations';
 
+import { focusRecordRow, useOpenRecord } from '../../hooks/useOpenRecord';
 import { useUserLookup } from '../../hooks/useUserLookup';
 
+import { accountRecordKind } from './AccountLink';
 import { AccountList } from './AccountList';
+import { AccountRowPanel } from './AccountRowPanel';
 import { UserResults } from './UserResults';
 import { UsersTabs } from './UsersTabs';
 
@@ -106,6 +112,15 @@ export function UsersPage() {
   registerModerationTranslations(i18n);
   const { t } = useTranslation('staff');
   const lookup = useUserLookup();
+  const opening = useOpenRecord();
+  const openUserId = opening.openId;
+
+  /** Closes the side panel and puts the focus back on the account it came from. */
+  function closePanel() {
+    if (openUserId !== null) focusRecordRow(accountRecordKind, openUserId);
+    opening.closeRecord();
+  }
+
   return (
     <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('users.documentTitle')}</title>
@@ -115,10 +130,16 @@ export function UsersPage() {
         <p className="m-0 text-ink-muted">{t('users.intro')}</p>
       </div>
       <UsersTabs />
-      <div className="flex max-w-[1100px] flex-col gap-6">
-        <UserSearchForm lookup={lookup} />
-        <UserSearchResults lookup={lookup} />
-        <AccountList />
+      {/* The lists on the left, the open account on the right (under 1280 px: above them). */}
+      <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
+        <div className="flex max-w-[1100px] min-w-0 flex-1 flex-col gap-6">
+          <UserSearchForm lookup={lookup} />
+          <UserSearchResults lookup={lookup} />
+          <AccountList />
+        </div>
+        {openUserId !== null && (
+          <AccountRowPanel key={openUserId} userId={openUserId} onClose={closePanel} />
+        )}
       </div>
     </PageContainer>
   );

@@ -957,7 +957,9 @@ The error page shows the first six characters of the stored row's ID as the code
   │     hooks/useOpenRecord.ts), shows it in StaffRowPanel (480 px at the right, Escape or Close
   │     puts the focus back on the row, "Open full page"), stands grey PlaceholderRows in after
   │     300 ms and keeps its filters behind one FilterPanel button (components/list/). Stories
-  │     first (StaffStoryPanel); every list moves onto it in S1-E11-55
+  │     first (StaffStoryPanel), then Users (S1-E11-47: AccountLink opens AccountRowPanel
+  │     with the summary and Warn, Suspend, Ban, Sign out everywhere); every list moves onto it
+  │     in S1-E11-55
   │     useMyStaffAccess → api/staffAccess.ts → my_staff_areas() + own staff_roles + own handle
   │       + my_staff_session_ended() (DASH-1)
   │     a member or a visitor gets StaffAccessRefused instead (the server refused already);
@@ -973,7 +975,7 @@ The error page shows the first six characters of the stored row's ID as the code
   │                      staff_dashboard(), counts only), then PictureOpeningsPanel for owners
   ├─ /staff/roles      StaffRolesPage (S1-E2-07a, below)
   ├─ /staff/users      UsersPage (S1-E11-02): search → useUserLookup → admin_user_lookup()
-  │                      and, for owners and admins, AccountList → useAccountList → admin_list_accounts() (accounts by status, deleted only under Deleted, 5 a page or 10/25/50, each page logged)
+  │                      and, for owners and admins, AccountList → useAccountList → admin_list_accounts() (accounts by status, country, age group, joined and last-seen ranges, sorted newest, oldest or last seen first (S1-E11-47, one Filter and sort panel); deleted only under Deleted, 5 a page or 10/25/50, each page and its filters logged)
   ├─ /staff/users/:id  AccountPage: useAccount → admin_user_account(), admin_account_open_cases(),
   │                      admin_account_sanctions(), admin_reveal_email();
   │                      AccountActions → useAccountActions → admin_apply_sanction(),

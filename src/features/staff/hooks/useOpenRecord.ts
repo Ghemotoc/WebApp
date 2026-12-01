@@ -14,25 +14,34 @@ import { useSearchParams } from 'react-router';
 export const openRecordParam = 'open';
 
 /**
- * The DOM id of a row's way in (its title link), so closing the side panel can put the focus
- * back on the row it came from.
+ * The mark on a row's way in (its title link), so closing the side panel can put the focus back on
+ * the row it came from. A mark and not an element id, because a list draws each row twice (the
+ * wide table and the narrow cards, one of them hidden) and the same account can show both in the
+ * search results and in the full list (S1-E11-47).
  *
- * @param kind - the list's record kind, such as "story"
+ * @param kind - the list's record kind, such as "story" or "account"
  * @param id - the record's ID
- * @returns the element id
+ * @returns the props to spread on the row's link
  */
-export function recordRowId(kind: string, id: string): string {
-  return `staff-${kind}-row-${id}`;
+export function recordRowMark(kind: string, id: string): { 'data-record-row': string } {
+  return { 'data-record-row': `${kind}:${id}` };
 }
 
 /**
- * Puts the focus back on a row's way in once the panel has closed and the page has drawn again.
+ * Puts the focus back on a row's way in once the panel has closed and the page has drawn again:
+ * the first marked link that is drawn on screen now.
  *
  * @param kind - the list's record kind
  * @param id - the record that was open
  */
 export function focusRecordRow(kind: string, id: string): void {
-  window.requestAnimationFrame(() => document.getElementById(recordRowId(kind, id))?.focus());
+  window.requestAnimationFrame(() => {
+    const mark = recordRowMark(kind, id)['data-record-row'];
+    const links = document.querySelectorAll<HTMLElement>(`[data-record-row="${CSS.escape(mark)}"]`);
+    // A hidden copy (display: none) has no boxes on screen; the visible one has.
+    const visibleLink = Array.from(links).find((link) => link.getClientRects().length > 0);
+    visibleLink?.focus();
+  });
 }
 
 /**

@@ -1,6 +1,7 @@
 /**
  * UserResults: the Users search results (story S1-E11-02; board AdminUsers 8.5's results table):
- * account, status, age check, sanctions and open cases, each account a link to its page.
+ * account, status, age check, sanctions and open cases. A plain click on an account opens it in
+ * the side panel beside the list, any other click its full page (AccountLink, S1-E11-47).
  * A table on wide screens and label-row cards on phones, as the audit log does (CLAUDE.md rule 21:
  * nothing scrolls sideways at 390 px).
  *
@@ -8,13 +9,14 @@
  * Support's role can't see sanctions or cases (architecture 1.8.3), so those cells say so.
  */
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
 
 import { LabelRows } from '@/components/ui/LabelRows';
 
 import type { UserMatch } from '../../api/userManagement';
 
 import { useAccountWords } from '../../hooks/useAccountWords';
+
+import { AccountLink } from './AccountLink';
 
 /** The cells of one row, as text, in column order (the account cell is drawn as a link). */
 function useCellsOf() {
@@ -36,17 +38,13 @@ function useCellsOf() {
  * @returns the cell's content
  */
 function AccountCell({ match }: { match: UserMatch }) {
-  const { t } = useTranslation('staff');
-  const name = match.handle === null ? t('shell.noHandle') : `@${match.handle}`;
   return (
     <span className="flex flex-col">
-      <Link
-        to={`/staff/users/${match.userId}`}
+      <AccountLink
+        userId={match.userId}
+        handle={match.handle}
         className="font-semibold text-link underline"
-        aria-label={t('users.openAccount', { name })}
-      >
-        {name}
-      </Link>
+      />
       {match.penName !== null && <span className="type-body text-ink-muted">{match.penName}</span>}
     </span>
   );
