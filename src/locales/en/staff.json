@@ -1635,7 +1635,8 @@
       "explain": "Use this only for illegal content or someone’s personal data. The rest of the chapter stays as it is, the original words are kept for staff and the writer gets a statement of reasons.",
       "confirm": "Remove the passage",
       "done": "Removed. The writer has been sent a statement of reasons."
-    }
+    },
+    "filterButton": "Filter"
   },
   "featured": {
     "heading": "Featured this week",
@@ -1955,5 +1956,13 @@
       "dataRequests": "Data requests",
       "appeals": "Appeals"
     }
+  },
+  "list": {
+    "close": "Close",
+    "openFullPage": "Open full page",
+    "loading": "Loading the list…",
+    "filterOn_one": "{{label}}: {{count}} on",
+    "filterOn_few": "{{label}}: {{count}} on",
+    "filterOn_other": "{{label}}: {{count}} on"
   }
 }

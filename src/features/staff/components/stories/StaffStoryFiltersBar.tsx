@@ -2,11 +2,13 @@
  * StaffStoryFiltersBar: the Staff › Stories search and filters (bundle ADMIN-2, part a; story
  * S1-E11-07 criterion 2; board AdminStories 8.10).
  *
- * The search field, the status chips (All, Draft, Published, Hidden, Removed), drop-downs for
- * category, language, rating and where a story can be read, and two switches: Open reports and
- * Writers under 18. Each drop-down is only as wide as its longest option (DoD drop-down rule).
+ * The search field, the status chips (All, Draft, Published, Hidden, Removed) as the list's
+ * views, and one Filter button whose panel holds the drop-downs for category, language, rating
+ * and where a story can be read, plus two switches: Open reports and Writers under 18 (the list
+ * pattern, story S1-E11-45). Each drop-down is only as wide as its longest option (DoD drop-down
+ * rule).
  * Who shows it: StaffStoriesPage. What it calls: useStoryFormOptions (the categories and
- * languages writers choose from) and the setFilters it is given.
+ * languages writers choose from), FilterPanel and the setFilters it is given.
  */
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -24,7 +26,8 @@ import {
   type StaffStoryFilters,
 } from '../../api/staffStories';
 import { useStaffStoryWords } from '../../hooks/useStaffStoryWords';
-import { staffStoryRatings } from '../../lib/staffStoryFilters';
+import { activePanelFilterCount, staffStoryRatings } from '../../lib/staffStoryFilters';
+import { FilterPanel } from '../list/FilterPanel';
 
 /** What the bar needs. */
 interface StaffStoryFiltersBarProps {
@@ -193,7 +196,7 @@ function FilterDropDowns({ filters, setFilters }: StaffStoryFiltersBarProps) {
 }
 
 /**
- * Renders the search and every filter.
+ * Renders the search, the views and the Filter panel.
  *
  * @returns the bar
  */
@@ -203,8 +206,8 @@ export function StaffStoryFiltersBar({ filters, setFilters }: StaffStoryFiltersB
     <div className="flex flex-col gap-4">
       {/* Keyed by the searched text, so Back to an earlier search shows that text again. */}
       <StorySearchForm key={filters.searchText} filters={filters} setFilters={setFilters} />
-      <div className="flex flex-wrap items-center gap-3">
-        <StatusChips filters={filters} setFilters={setFilters} />
+      <StatusChips filters={filters} setFilters={setFilters} />
+      <FilterPanel label={t('stories.filterButton')} activeCount={activePanelFilterCount(filters)}>
         <FilterDropDowns filters={filters} setFilters={setFilters} />
         <div className="flex flex-wrap gap-2">
           <Chip
@@ -220,7 +223,7 @@ export function StaffStoryFiltersBar({ filters, setFilters }: StaffStoryFiltersB
             {t('stories.minorWriters')}
           </Chip>
         </div>
-      </div>
+      </FilterPanel>
     </div>
   );
 }
