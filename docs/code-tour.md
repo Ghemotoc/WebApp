@@ -942,6 +942,11 @@ The error page shows the first six characters of the stored row's ID as the code
   │     and "Fold menu" turns it into a 64 px rail of icons (StaffMenuRail, StaffMenuIcon); the
   │     fold and the groups are kept per account on this device (useStaffMenuState →
   │     lib/staffMenuMemory.ts)), the page, StaffFooter
+  │     S1-E11-42: StaffPinButton ("Pin to menu" above a menu page) and StaffPinnedList (Pinned,
+  │     at the top of the menu) → useStaffPins → api/staffPreferences.ts → own staff_preferences
+  │     row (RLS); useRememberStaffRecord (in StaffSideMenu) → remember_staff_record() keeps the
+  │     kind and ID of each record page opened, 8 at most, forgotten after 30 days
+  │     (purge_old_staff_recent_records() in run_retention_jobs()); S1-E11-43 shows them
   │     useMyStaffAccess → api/staffAccess.ts → my_staff_areas() + own staff_roles + own handle
   │       + my_staff_session_ended() (DASH-1)
   │     a member or a visitor gets StaffAccessRefused instead (the server refused already);

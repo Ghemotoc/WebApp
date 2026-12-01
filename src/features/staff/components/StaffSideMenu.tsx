@@ -14,10 +14,11 @@
  *     plus Safety while a removal order is open (criteria 1, 3 and 6). Each heading carries the
  *     number of items waiting for this person (criterion 2).
  *   - "Fold menu" turns it into a 64 px rail of icons on wide screens (criterion 4, StaffMenuRail).
+ *   - The pages the person pinned sit above the groups (S1-E11-42, StaffPinnedList).
  *   - On phones and tablets a "Menu" button above the page opens the full list, so 23 links never
  *     crowd a small screen (CLAUDE.md rule 21); the rail is for wide screens only.
  * What it calls: staffAreas.ts (groupStaffPages, activeMenuGroup), useStaffMenuCounts,
- * useOpenMenuGroups, StaffMenuGroupList, StaffMenuRail.
+ * useRememberStaffRecord (S1-E11-42), useOpenMenuGroups, StaffMenuGroupList, StaffMenuRail.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -26,6 +27,7 @@ import { useLocation } from 'react-router';
 import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon';
 
 import type { StaffMenuCounts } from '../api/staffMenuCounts';
+import { useRememberStaffRecord } from '../hooks/useRememberStaffRecord';
 import { useStaffMenuCounts } from '../hooks/useStaffDashboard';
 import { useOpenMenuGroups, useStaffMenuState } from '../hooks/useStaffMenuState';
 import {
@@ -78,6 +80,23 @@ function menuColumnClasses(isFolded: boolean): string {
 }
 
 /**
+ * Whether the phone's "Menu" list is open. It closes whenever a link opens another page, so the
+ * page shows at once.
+ *
+ * @param pathname - the address being shown
+ * @returns the open state and its setter
+ */
+function usePhoneMenu(pathname: string): [boolean, (change: (open: boolean) => boolean) => void] {
+  const [isOpen, setIsOpen] = useState(false);
+  const [shownPath, setShownPath] = useState(pathname);
+  if (shownPath !== pathname) {
+    setShownPath(pathname);
+    setIsOpen(false);
+  }
+  return [isOpen, setIsOpen];
+}
+
+/**
  * Renders the side menu.
  *
  * @returns the column with the navigation, named "Staff" for screen readers
@@ -86,15 +105,11 @@ export function StaffSideMenu({ pages }: StaffSideMenuProps) {
   const menu = useStaffMenuState();
   const { t } = useTranslation();
   const { t: tStaff } = useTranslation('staff');
-  const [isPhoneMenuOpen, setIsPhoneMenuOpen] = useState(false);
   const { pathname } = useLocation();
   const counts = useStaffMenuCounts();
-  // Step 1: close the phone menu whenever a link opens another page, so the page shows at once.
-  const [shownPath, setShownPath] = useState(pathname);
-  if (shownPath !== pathname) {
-    setShownPath(pathname);
-    setIsPhoneMenuOpen(false);
-  }
+  useRememberStaffRecord(); // each record page opened, for Recent (S1-E11-42)
+  // Step 1: the phone menu, closed again whenever a link opens another page.
+  const [isPhoneMenuOpen, setIsPhoneMenuOpen] = usePhoneMenu(pathname);
   // Step 2: the groups that open on their own here: the page's own, and Safety while urgent.
   const groups = groupStaffPages(pages);
   const openGroups = useOpenMenuGroups(
@@ -135,6 +150,7 @@ export function StaffSideMenu({ pages }: StaffSideMenuProps) {
           className={`${isPhoneMenuOpen ? 'block' : 'hidden'} ${menu.isFolded ? 'lg:hidden' : 'lg:block'}`}
         >
           <StaffMenuGroupList
+            pages={pages}
             groups={groups}
             counts={counts}
             openGroups={openGroups}

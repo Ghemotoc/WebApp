@@ -896,7 +896,9 @@ dialog.bg-surface,
   background-color: var(--plum-to);
 }
 
-[data-theme='night'] [data-area='staff'] .button-glass {
+/* A pressed quiet button keeps its reversed night fill (near white, dark text), so its label
+   stays readable (S1-E11-42's "Pinned to menu" is the first pressed one on staff pages). */
+[data-theme='night'] [data-area='staff'] .button-glass:not([aria-pressed='true']) {
   background-color: var(--tint);
   background-image: none;
   box-shadow: none;

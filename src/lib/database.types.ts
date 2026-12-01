@@ -9265,6 +9265,42 @@ export type Database = {
           },
         ];
       };
+      staff_preferences: {
+        Row: {
+          created_at: string;
+          id: string;
+          pinned_pages: string[];
+          recent_records: NonNullable<Json>;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          pinned_pages?: string[];
+          recent_records?: NonNullable<Json>;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          pinned_pages?: string[];
+          recent_records?: NonNullable<Json>;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_preferences_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       staff_role_areas: {
         Row: {
           access: string;
@@ -17570,6 +17606,7 @@ export type Database = {
         };
         Returns: Json;
       };
+      pinned_staff_pages_are_valid: { Args: { pinned: string[] }; Returns: boolean };
       place_chapter_on_board: {
         Args: { act_id: string; chapter_code: string; chapter_codes: string[]; confirmed: boolean };
         Returns: Json;
@@ -17833,6 +17870,7 @@ export type Database = {
       purge_old_notifications: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_public_notices: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_reading_minutes: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_old_staff_recent_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_staff_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_support_tickets: { Args: Record<PropertyKey, never>; Returns: number };
       purge_rate_limit_events: { Args: Record<PropertyKey, never>; Returns: number };
@@ -18139,6 +18177,7 @@ export type Database = {
       };
       rebuild_story_search_documents: { Args: Record<PropertyKey, never>; Returns: number };
       receive_support_email: { Args: { payload: string; signature: string }; Returns: Json };
+      recent_staff_records_are_valid: { Args: { records: Json }; Returns: boolean };
       recently_banned_ip_matches: {
         Args: { new_user_id: string };
         Returns: {
@@ -18299,6 +18338,10 @@ export type Database = {
           place_kind: Database['public']['Enums']['remembered_place_kind'];
           place_value: Json;
         };
+        Returns: undefined;
+      };
+      remember_staff_record: {
+        Args: { record_id: string; record_kind: string };
         Returns: undefined;
       };
       removal_order_log_rows: { Args: Record<PropertyKey, never>; Returns: Json[] };

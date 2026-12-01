@@ -1882,5 +1882,16 @@
     "failed": "Nu s-a putut salva. Încearcă din nou.",
     "summaryNone": "Ascunsă în nicio țară",
     "summarySome": "Ascunsă în {{countries}}"
+  },
+  "pins": {
+    "pinned": "Fixate",
+    "pin": "Fixează în meniu",
+    "pinnedButton": "Fixată în meniu",
+    "unpin": "Scoate",
+    "unpinPage": "Scoate {{page}} din fixate",
+    "pinnedNote": "Fixată.",
+    "unpinnedNote": "Scoasă din fixate.",
+    "full": "Ai fixat deja {{most}} pagini. Scoate una din meniu mai întâi.",
+    "saveFailed": "Paginile fixate nu au putut fi salvate. Încearcă din nou."
   }
 }

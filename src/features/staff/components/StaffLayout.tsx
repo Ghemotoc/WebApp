@@ -14,7 +14,7 @@
  * own as well: every staff read and write goes through policies and admin_* functions that ask
  * staff_may(); this frame only keeps a member from seeing empty staff screens.
  * What it calls: useMyStaffAccess, staffAreas.ts (which areas have a page), StaffSideMenu,
- * StaffAccessRefused, StaffWorkspaceSignIn, StaffSessionEnded and StaffBrowserBars (the phone's
+ * StaffPinButton, StaffAccessRefused, StaffWorkspaceSignIn, StaffSessionEnded and StaffBrowserBars (the phone's
  * bars in the staff area's page colour, CALM-1).
  */
 import { useTranslation } from 'react-i18next';
@@ -36,6 +36,7 @@ import { StaffAccessRefused } from './StaffAccessRefused';
 import { StaffBrowserBars } from './StaffBrowserBars';
 import { StaffFooter } from './StaffFooter';
 import { StaffSessionEnded } from './StaffSessionEnded';
+import { StaffPinButton } from './StaffPinButton';
 import { StaffSideMenu } from './StaffSideMenu';
 import { StaffWorkspaceSignIn } from './StaffWorkspaceSignIn';
 
@@ -125,6 +126,8 @@ export function StaffLayout() {
       <div className="mx-auto flex w-full max-w-[1408px] flex-1 flex-col lg:flex-row">
         <StaffSideMenu pages={menuItems} />
         <main id="main" tabIndex={-1} className="min-w-0 flex-1 focus:outline-none">
+          {/* "Pin to menu" above a page that has a place in the menu (S1-E11-42). */}
+          <StaffPinButton pages={menuItems} />
           <Outlet />
         </main>
       </div>

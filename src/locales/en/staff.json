@@ -1882,5 +1882,16 @@
     "failed": "Couldn’t save. Try again.",
     "summaryNone": "Hidden in no country",
     "summarySome": "Hidden in {{countries}}"
+  },
+  "pins": {
+    "pinned": "Pinned",
+    "pin": "Pin to menu",
+    "pinnedButton": "Pinned to menu",
+    "unpin": "Unpin",
+    "unpinPage": "Unpin {{page}}",
+    "pinnedNote": "Pinned.",
+    "unpinnedNote": "Unpinned.",
+    "full": "{{most}} pages are pinned. Unpin one in the menu first.",
+    "saveFailed": "The pins couldn't be saved. Try again."
   }
 }
