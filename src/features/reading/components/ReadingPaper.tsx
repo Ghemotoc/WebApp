@@ -37,7 +37,7 @@ const PictureShareButton = lazy(async () => {
 });
 
 /** The shared passage's notice, fetched only when the address names a passage (S1-E4-11), which
- * keeps it out of a plain chapter's first load (the 1,300 KB budget, S1-E4-01b). */
+ * keeps it out of a plain chapter's first load (the 1,320 KB budget, S1-E4-01b). */
 const SharedPassageNotice = lazy(async () => {
   const module = await import('./SharedPassageNotice');
   return { default: module.SharedPassageNotice };
