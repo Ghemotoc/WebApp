@@ -1,7 +1,8 @@
 /**
  * Tests for preparing the legal drafts for the database (story S1-E14-01).
- * They prove the drafts reach the database without the lawyer-only sections, with every
- * after-the-test line marked and no brand value left in them, and that no word is changed.
+ * They prove the drafts reach the database without the lawyer-only sections, without the lines
+ * about switched-off features, with every after-the-test line marked and no brand value left in
+ * them, and that no word is changed.
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -14,6 +15,7 @@ import { buildLegalMigration, legalDraftFiles, marksFor } from '../build-legal-m
 import {
   afterTheInvitedTestMarker,
   findLinesForPassage,
+  hideLines,
   markLinesAfterTheTest,
   prepareLegalText,
   replaceBrandValues,
@@ -91,12 +93,57 @@ describe('marking the lines that apply after the invited test', () => {
   });
 });
 
+describe('hiding the lines about switched-off features', () => {
+  const body = [
+    '## 1. Who can join',
+    '',
+    '- During the test, adults only.',
+    '- Yoti checks your age.',
+    '',
+    'Yoti checks your age. You choose how.',
+    '',
+    'Your year of birth stays private.',
+    '',
+    '## 6. Ads and sponsors',
+    '',
+    'Ads are labelled.',
+    '',
+    '## 7. Writing with AI',
+    '',
+  ].join('\n');
+
+  it('leaves out each hidden line and whole hidden sections, and closes the gaps', () => {
+    const visible = hideLines(body, {
+      sections: [6],
+      passages: ['Yoti checks your age.', 'You choose how.'],
+    });
+    expect(visible).not.toContain('Yoti');
+    expect(visible).not.toContain('Ads');
+    expect(visible).toContain('- During the test, adults only.');
+    expect(visible).toContain('Your year of birth stays private.\n\n## 7. Writing with AI');
+    expect(visible).not.toMatch(/\n{3,}/);
+  });
+
+  it('leaves the text as it is when nothing is hidden', () => {
+    expect(hideLines(body, undefined)).toBe(body);
+  });
+
+  it('refuses a hidden section that is not in the draft', () => {
+    expect(() => hideLines(body, { sections: [9], passages: [] })).toThrow('Section 9');
+  });
+});
+
 describe('replaceBrandValues', () => {
   it('swaps the brand values and the privacy placeholder for tokens', () => {
     const text = `${brandDefaults.productName} by ${brandDefaults.companyName}: ${brandDefaults.contactEmail}, [privacy email]`;
     expect(replaceBrandValues(text)).toBe(
       '{{productName}} by {{companyName}}: {{contactEmail}}, {{privacyEmail}}',
     );
+  });
+
+  it('swaps the operator, the postal address and the website address for tokens', () => {
+    const text = `${brandDefaults.operatorName}, ${brandDefaults.operatorAddress}, at ${brandDefaults.siteDomain}`;
+    expect(replaceBrandValues(text)).toBe('{{operatorName}}, {{operatorAddress}}, at {{siteUrl}}');
   });
 });
 
@@ -122,21 +169,34 @@ describe('the real drafts in content/legal', () => {
     },
   );
 
-  it('changes no word: removing the markers and filling the tokens gives back the draft text', () => {
+  it('changes no word: every stored line, with its tokens filled, is a line of the draft', () => {
     const draft = readFileSync(`${contentFolder}/01-terms-of-use.md`, 'utf8');
+    const draftLines = new Set(draft.split('\n'));
     const prepared = prepareLegalText(draft, marksFor(marksFile, 'terms', 'en'));
     const restored = prepared.bodyMarkdown
       .split(` ${afterTheInvitedTestMarker}`)
       .join('')
       .split(`${afterTheInvitedTestMarker} `)
       .join('')
+      .split('{{operatorName}}')
+      .join(brandDefaults.operatorName)
       .split('{{productName}}')
       .join(brandDefaults.productName)
       .split('{{companyName}}')
       .join(brandDefaults.companyName)
       .split('{{contactEmail}}')
       .join(brandDefaults.contactEmail);
-    expect(draft).toContain(restored.trim());
+    for (const line of restored.split('\n')) {
+      expect(draftLines.has(line), line).toBe(true);
+    }
+  });
+
+  it('leaves the lines about switched-off features out of the stored text', () => {
+    const draft = readFileSync(`${contentFolder}/01-terms-of-use.md`, 'utf8');
+    const prepared = prepareLegalText(draft, marksFor(marksFile, 'terms', 'en'));
+    expect(draft).toContain('Yoti');
+    expect(prepared.bodyMarkdown).not.toContain('Yoti');
+    expect(prepared.bodyMarkdown).not.toContain('## 6. Ads and sponsors');
   });
 
   it('builds the migration without a single brand value in it', () => {

@@ -60,10 +60,12 @@ create function pg_temp.answers(birth_year integer, handle text) returns jsonb l
     'handle', handle,
     'accepted_terms_version_id', (select versions.id from public.legal_document_versions as versions
       join public.legal_documents as documents on documents.id = versions.document_id
-      where documents.slug = 'terms' and versions.language = 'en'),
+      where documents.slug = 'terms' and versions.language = 'en'
+        and versions.published_at <= now() order by versions.published_at desc limit 1),
     'accepted_privacy_version_id', (select versions.id from public.legal_document_versions as versions
       join public.legal_documents as documents on documents.id = versions.document_id
-      where documents.slug = 'privacy' and versions.language = 'en'));
+      where documents.slug = 'privacy' and versions.language = 'en'
+        and versions.published_at <= now() order by versions.published_at desc limit 1));
 $$;
 grant execute on all functions in schema pg_temp to anon, authenticated;
 
