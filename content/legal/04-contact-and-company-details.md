@@ -14,7 +14,7 @@
 
 ## 1. For users
 
-**In short** (as on the board)
+**In short**
 
 - Questions, problems or complaints: hello@ghemotoc.tech.
 - Logged in? Use Contact us in Settings, Help or the footer. Every message gets a reference number and an email to confirm we’ve got it.
@@ -36,7 +36,7 @@ Languages: Romanian and English.
 
 ## 2. For authorities
 
-**In short** (as on the board)
+**In short**
 
 - Contact point for national authorities, the European Commission and the European Board for Digital Services: [authorities email].
 - Languages: Romanian and English.
@@ -51,11 +51,11 @@ Orders to act against illegal content and orders to provide information (article
 
 Languages: Romanian and English.
 
-Our company details are under “Company details” on this page.
+Who runs ghemotoc, and our postal address, are under “Who runs ghemotoc” on this page.
 
 ## 3. Terrorist content removal orders
 
-**In short** (as on the board)
+**In short**
 
 - Send removal orders through our report form: choose “Removal order from an authority”.
 - We act on a removal order within one hour of receiving it.
@@ -75,7 +75,7 @@ Languages: Romanian and English.
 
 ## 4. Your personal data
 
-**In short** (as on the board)
+**In short**
 
 - Anything about your data: [privacy email].
 
@@ -85,13 +85,13 @@ Anything about your personal data, including a request to see, download, correct
 
 You can also do most of this yourself in Settings, or use Contact us. We answer within one month.
 
-Data protection officer: [OPEN: whether we need one; if so, their contact details].
+At our size we don’t have to appoint a data protection officer. Questions about your data go to [privacy email].
 
 More in our Privacy notice.
 
 ## 5. Report illegal content
 
-**In short** (as on the board)
+**In short**
 
 - Anyone can report, with or without an account, using the public report form.
 
@@ -107,31 +107,19 @@ If someone is in danger right now, call your local emergency number first (112 i
 
 How we handle reports: see our Notice and action policy.
 
-## Proposed additional sections (not on the board yet)
+## 6. Who runs ghemotoc
 
-These sections cover points the board has no place for. Add them to the board or fold them into the sections above.
+**In short**
 
-## 6. Company details
-
-**In short** (proposed)
-
-- These go live once the company is registered.
+- Robert Marian Stănescu, founder, as a private person, until the company being set up for ghemotoc takes over.
 
 **Full text**
 
-ghemotoc is run by:
+- Run by: Robert Marian Stănescu, founder, as a private person.
+- Address: Skogängsvägen 9b Lgh 1117 16349 Spånga, Stockholm, Sweden.
+- Email: hello@ghemotoc.tech, or Contact us.
 
-- Company name: [Company name] [SRL or AB]
-- Registered office: [registered office]
-- Registration number: [ONRC number, for example J[county]/[number]/[year], if a Romanian SRL; Bolagsverket organisation number, if a Swedish AB]
-- Tax identification number: [CUI, if a Romanian SRL; VAT number, if registered for VAT]
-- EUID: [EUID]
-- Share capital: [share capital, subscribed and paid in]
-- Email: [company email]
-- Phone: [company phone]
-- Supervisory authority for our online services in Romania: [Autoritatea pentru Digitalizarea României, under Law 365/2002; lawyer to confirm]
-
-ghemotoc is “An app by The Magic Coffin”.
+The company being set up for ghemotoc is not registered yet. When it is, its name, registration number, address and VAT number go here, and we tell you before it takes over.
 
 ## Drafting notes for the lawyer
 

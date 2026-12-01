@@ -14,7 +14,7 @@
 
 ## 1. Be kind
 
-**In short** (as on the board)
+**In short**
 
 - Comment on the writing, not the writer.
 - No bullying, threats or hate.
@@ -37,7 +37,7 @@ Stories are different from comments. A story can show a bully, a villain or a ha
 
 ## 2. Keep people safe
 
-**In short** (as on the board)
+**In short**
 
 - No sexual content involving anyone under 18. We remove it straight away.
 - Don’t share anyone’s address, phone number, school or photos without their permission.
@@ -45,7 +45,7 @@ Stories are different from comments. A story can show a bully, a villain or a ha
 
 **Full text**
 
-Many people on ghemotoc are under 18. Keeping them safe comes first.
+ghemotoc is built for readers and writers from 13 upwards. Keeping young people safe comes first.
 
 Never allowed, and reported to the authorities where the law says so:
 
@@ -54,7 +54,7 @@ Never allowed, and reported to the authorities where the law says so:
 - content that supports or praises terrorism or violent extremist groups;
 - real threats to hurt someone, or plans to do so.
 
-Pictures. Any picture is fine, photos of places and things included, as long as it never shows a real person or a celebrity. Sexual pictures are allowed only as drawings in 18+ stories. If you upload a sexual picture of anyone under 18, yourself included, we remove it at once, close your account for good and report it where the law requires. [lawyer to check]
+Pictures. Any picture is fine, photos of places and things included, as long as it never shows a real person or a celebrity. No nude or sexual pictures anywhere, 18+ stories included, drawings too. If you upload a sexual picture of anyone under 18, yourself included, we remove it at once, close your account for good and report it where the law requires.
 
 Private information. Don’t share anyone’s address, phone number, email, school, real name or photos without their permission. That includes your own if you’re under 18: keep it off your profile and out of public posts.
 
@@ -70,7 +70,7 @@ Scams and illegal things. Don’t try to get money or passwords from people, and
 
 ## 3. Post your own work
 
-**In short** (as on the board)
+**In short**
 
 - Don’t copy other people’s writing.
 - Fan fiction and parody are fine when you label them.
@@ -91,15 +91,13 @@ Ratings. Rate every story with the rating that fits its strongest part. Nobody s
 - 16+: can include strong swearing, more intense violence, sex mentioned but not described and drugs or alcohol. Darker themes like self-harm are fine if handled with care.
 - 18+: can include sexual content between adults and graphic violence. Only readers with an “18 or over” age check can see it.
 
-[Rating descriptions are a draft: lawyer to confirm]
-
 If you’re not sure, choose the higher rating. If we think a rating is too low, we may raise it and tell you why. We never lower a rating you chose.
 
 AI. Say whether AI helped: “No AI”, “AI for brainstorming or outlining” or “Partly AI-written”. If several reports that a story hides AI writing are confirmed, it gets an “AI-written, not disclosed” label.
 
 ## 4. If you see something wrong
 
-**In short** (as on the board)
+**In short**
 
 - Use the Report button. A person reads every report.
 - No account? Use the public report form.
@@ -118,7 +116,7 @@ Please report honestly. Reporting the same person again and again without a reas
 
 ## 5. If you break the rules
 
-**In short** (as on the board)
+**In short**
 
 - We may remove the content, give you a warning or limit your account.
 - We always tell you why, and you can ask us to look again.
@@ -135,7 +133,7 @@ What we may do depends on how serious it is and whether it has happened before:
 - suspend your account for a time: you can still sign in, read and download your data, but you can’t post, comment or message;
 - close your account. You can’t sign up again with the same email address.
 
-Closed for good. If we close your account for breaking the rules, it stays closed. You may not create another account or use someone else’s. We block the email address you used, and we may close any new account we reasonably believe is yours. We always tell you why and how to appeal. [lawyer to check]
+Closed for good. If we close your account for breaking the rules, it stays closed. You may not create another account or use someone else’s. We block the email address you used, and we may close any new account we reasonably believe is yours. We always tell you why and how to appeal.
 
 For the most serious things, like sexual content involving a child or real threats, we close the account straight away and may tell the police.
 

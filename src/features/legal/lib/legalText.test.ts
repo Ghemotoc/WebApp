@@ -89,6 +89,13 @@ describe('fillBrandTokens', () => {
         .join(' '),
     );
   });
+
+  it('fills the operator, the postal address and the website link (30 Nov 2026)', () => {
+    const filled = fillBrandTokens('{{operatorName}}, {{operatorAddress}}, {{siteUrl}}', brand);
+    expect(filled).toBe(
+      `${brand.operatorName}, ${brand.operatorAddress}, [${brand.siteDomain}](${brand.siteUrl})`,
+    );
+  });
 });
 
 describe('splitPlaceholders', () => {

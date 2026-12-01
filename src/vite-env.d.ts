@@ -23,6 +23,10 @@ interface ImportMetaEnv {
   readonly VITE_BRAND_COMPANY_NAME?: string;
   /** The company's website. Nothing links to it since the company line was removed (27 Nov 2026). */
   readonly VITE_BRAND_COMPANY_SITE_URL?: string;
+  /** Who runs the product, for the legal texts' {{operatorName}} placeholder (30 Nov 2026). */
+  readonly VITE_BRAND_OPERATOR_NAME?: string;
+  /** The operator's postal address, for the legal texts' {{operatorAddress}} placeholder. */
+  readonly VITE_BRAND_OPERATOR_ADDRESS?: string;
   /** "true" includes the /design page in a build (staging only, decided 17 Oct 2026). */
   readonly VITE_SHOW_DESIGN_PAGE?: string;
   /** Supabase API address (local: printed by `npx supabase start`). */

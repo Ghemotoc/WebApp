@@ -82,7 +82,8 @@ function keptAnswers(birthYear: number, handle: string): string {
   const versionOf = (slug: string) =>
     runSql(`select versions.id from public.legal_document_versions as versions
       join public.legal_documents as documents on documents.id = versions.document_id
-      where documents.slug = '${slug}' and versions.language = 'en' and versions.version_label = '0.1'`);
+      where documents.slug = '${slug}' and versions.language = 'en' and versions.published_at <= now()
+      order by versions.published_at desc limit 1`);
   return JSON.stringify({
     birth_year: String(birthYear),
     birth_month: null,

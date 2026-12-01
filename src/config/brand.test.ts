@@ -34,6 +34,8 @@ describe('readBrand', () => {
       VITE_BRAND_SOCIAL_HANDLE: '@test',
       VITE_BRAND_COMPANY_NAME: 'Test Company',
       VITE_BRAND_COMPANY_SITE_URL: 'https://company.example.com',
+      VITE_BRAND_OPERATOR_NAME: 'Test Operator',
+      VITE_BRAND_OPERATOR_ADDRESS: '1 Test Street, Test Town',
     });
 
     expect(brand).toEqual({
@@ -47,6 +49,8 @@ describe('readBrand', () => {
       socialHandle: '@test',
       companyName: 'Test Company',
       companySiteUrl: 'https://company.example.com',
+      operatorName: 'Test Operator',
+      operatorAddress: '1 Test Street, Test Town',
     });
   });
 
