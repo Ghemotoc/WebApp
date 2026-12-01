@@ -694,13 +694,6 @@
    "old_short"
   ],
   [
-   "fa-divan-of-parvin-e-tesami-scan",
-   1,
-   1326,
-   365,
-   "new"
-  ],
-  [
    "fa-the-benefits-of-vegetarianism",
    13,
    95526,
@@ -713,13 +706,6 @@
    48057,
    8699,
    "old_built"
-  ],
-  [
-   "fa-the-blind-owl",
-   2,
-   131977,
-   26594,
-   "new"
   ],
   [
    "fa-the-ways-of-the-beneficent-masalek-al-mohsenin",
@@ -741,13 +727,6 @@
    402972,
    82973,
    "old_short"
-  ],
-  [
-   "fa-divan-of-bahar-volume-1-scan",
-   1,
-   3523,
-   905,
-   "new"
   ],
   [
    "fa-the-thousand-and-one-nights-persian-translation",
@@ -999,13 +978,6 @@
    17,
    243262,
    53391,
-   "old_short"
-  ],
-  [
-   "fa-divan-e-shams-ghazals-index-of-14-parts",
-   4,
-   96458,
-   21547,
    "old_short"
   ],
   [
@@ -1273,20 +1245,6 @@
    908,
    195,
    "old_short"
-  ],
-  [
-   "fa-three-drops-of-blood",
-   11,
-   162263,
-   32187,
-   "unlinked"
-  ],
-  [
-   "fa-another-birth",
-   2,
-   49622,
-   9563,
-   "unlinked"
   ]
  ],
  "short": [
@@ -1297,12 +1255,12 @@
   ],
   [
    "fa-collected-works-of-saadi-kolliyat",
-   "70 parts under کلیات سعدی are not in its contents list and their order is unknown; 2 parts under کلیات سعدی/گلستان are not in its contents list and their order is unknown; 6 parts under کلیات سعدی/بوستان/دیباچه are not in its contents list and their order is unknown; 2 parts under کلیات سعدی/بوستان/باب اول are not in its contents list and their order is unknown; 3 parts under کلیات سعدی/بوستان/باب دوم are not in its contents list and their order is unknown (and 9 more)",
+   "extra pass, 1 Dec 2026: only edition on fa.wikisource is Foroughi's (Brukhim, 1316-1320 SH, 1937-41), after 1930",
    "کلیات سعدی"
   ],
   [
    "fa-golestan-the-rose-garden",
-   "11 parts under گلستان are not in its contents list and their order is unknown",
+   "extra pass, 1 Dec 2026: no pre-1931 edition on fa.wikisource: Qarib 1310 SH (1931/32), Foroughi 1316 SH (1937), Nafisi 1341 SH (1962)",
    "گلستان"
   ],
   [
@@ -1372,17 +1330,17 @@
   ],
   [
    "fa-the-shahnameh-book-of-kings",
-   "223 parts under شاهنامه are not in its contents list and their order is unknown",
+   "extra pass, 1 Dec 2026: no usable edition: the pages under شاهنامه name no edition; the only pre-1931 edition on fa.wikisource (Turner Macan, 1829) holds only the opening, to Manuchehr",
    "شاهنامه"
   ],
   [
    "fa-the-shahnameh-turner-macan-edition",
-   "Wikisource marks the work as not finished (only part is transcribed); 70 parts under شاهنامه (تصحیح ترنر ماکان) are not in its contents list and their order is unknown; شاهنامه (تصحیح ترنر ماکان)/مقدمه: 4328 words on the page, 4338 came out; first difference after «و شش صد و هشتاد و»: source «پنجیک», pack «پنج یک»",
+   "extra pass, 1 Dec 2026: Wikisource marks it unfinished: 74 parts, the opening up to Manuchehr only",
    "شاهنامه (تصحیح ترنر ماکان)"
   ],
   [
    "fa-the-shahnameh-jules-mohl-edition",
-   "Wikisource marks the work as not finished (only part is transcribed); 278 parts under شاهنامه (تصحیح ژول مل) are not in its contents list and their order is unknown",
+   "extra pass, 1 Dec 2026: edition printed 1345/1354 SH (1966/1975), after 1930; also marked unfinished",
    "شاهنامه (تصحیح ژول مل)"
   ],
   [
@@ -4582,11 +4540,11 @@
   "fa-the-shahnameh-turner-macan-edition"
  ],
  "summary": {
-  "built": 184,
-  "short": 20,
+  "built": 178,
+  "short": 26,
   "missing": 72,
-  "characters": 21652720,
-  "words": 4514718
+  "characters": 21207547,
+  "words": 4423557
  },
  "removed_after_review": [
   {

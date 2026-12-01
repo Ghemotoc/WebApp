@@ -529,6 +529,25 @@ def next_chain(record, pages):
 
 # Works checked by hand and held back (1 Dec 2026): what came out is not this work alone.
 HELD_BACK = {
+    # Taken out after review (commit 4d569fab, 1 Dec 2026): classics must be by an author who died in
+    # 1955 or earlier AND first published before 1931; two came down as fragments.
+    "ar-the-will-to-live": "removed after review: first published 1933",
+    "ar-the-ruins": "removed after review: first published 1934",
+    "ar-the-book-of-ethics": "removed after review: only a 411-word fragment (the contents list) came down",
+    "fa-divan-of-parvin-e-tesami-scan": "removed after review: first published 1935",
+    "fa-the-blind-owl": "removed after review: first published 1936",
+    "fa-three-drops-of-blood": "removed after review: first published 1932",
+    "fa-divan-of-bahar-volume-1-scan": "removed after review: first published 1956",
+    "fa-another-birth": "removed after review: author died 1967, first published 1964",
+    "fa-divan-e-shams-ghazals-index-of-14-parts": "removed after review: only 4 of the 14 parts came down",
+    # Edition rule (coordinator for Robert, 1 Dec 2026): only an edition first published before 1931.
+    "fa-the-shahnameh-book-of-kings": "no usable edition: the pages under شاهنامه name no edition; the only pre-1931 "
+                                      "edition on fa.wikisource (Turner Macan, 1829) holds only the opening, to Manuchehr",
+    "fa-the-shahnameh-turner-macan-edition": "Wikisource marks it unfinished: 74 parts, the opening up to Manuchehr only",
+    "fa-the-shahnameh-jules-mohl-edition": "edition printed 1345/1354 SH (1966/1975), after 1930; also marked unfinished",
+    "fa-golestan-the-rose-garden": "no pre-1931 edition on fa.wikisource: Qarib 1310 SH (1931/32), Foroughi 1316 SH (1937), "
+                                   "Nafisi 1341 SH (1962)",
+    "fa-collected-works-of-saadi-kolliyat": "only edition on fa.wikisource is Foroughi's (Brukhim, 1316-1320 SH, 1937-41), after 1930",
     "ar-diwan-of-al-khansa": "the 1930 printing on Wikisource also holds Hatim al-Ta'i's diwan (and an introduction); "
                              "it needs splitting by hand before al-Khansa's poems can go on their own",
 }

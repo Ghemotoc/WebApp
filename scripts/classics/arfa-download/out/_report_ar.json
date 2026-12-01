@@ -267,13 +267,6 @@
    "old_built"
   ],
   [
-   "ar-the-will-to-live",
-   1,
-   3892,
-   455,
-   "new"
-  ],
-  [
    "ar-music-nubdha-fi-fann-al-musiqa",
    1,
    163,
@@ -596,13 +589,6 @@
    "old_short"
   ],
   [
-   "ar-the-book-of-ethics",
-   1,
-   2543,
-   390,
-   "unlinked"
-  ],
-  [
    "ar-readings-in-language-and-literature",
    1,
    22021,
@@ -615,13 +601,6 @@
    150780,
    25597,
    "old_built"
-  ],
-  [
-   "ar-the-ruins",
-   1,
-   9977,
-   1136,
-   "new"
   ]
  ],
  "short": [
@@ -2442,11 +2421,11 @@
   "ar-the-muqaddima"
  ],
  "summary": {
-  "built": 89,
-  "short": 26,
+  "built": 86,
+  "short": 29,
   "missing": 140,
-  "characters": 9174811,
-  "words": 1598971
+  "characters": 9158390,
+  "words": 1596990
  },
  "removed_after_review": [
   {
