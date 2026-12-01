@@ -36,7 +36,9 @@ export function createTestAccount(email: string, password: string, handle: strin
       insert into public.consents (user_id, legal_document_version_id, method)
       select new_id, versions.id, 'sign_up' from public.legal_document_versions as versions
       join public.legal_documents as documents on documents.id = versions.document_id
-      where documents.needs_acceptance and versions.version_label = '0.1' and versions.language = 'en';
+      where documents.needs_acceptance and versions.language = 'en'
+        and versions.published_at = (select max(newer.published_at) from public.legal_document_versions as newer
+          where newer.document_id = versions.document_id and newer.language = 'en' and newer.published_at <= now());
     end $$;`);
 }
 

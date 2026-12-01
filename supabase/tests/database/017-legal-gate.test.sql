@@ -9,11 +9,11 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(9);
 
--- Before any change: adult_writer accepted version 0.1 (seed), so nothing is waiting.
+-- Before any change: adult_writer accepted the newest versions (seed), so nothing is waiting.
 select is(
   public.account_state('00000000-0000-4000-8000-000000000001')::text,
   'active',
-  'adult_writer is active with version 0.1 accepted'
+  'adult_writer is active with the newest versions accepted'
 );
 
 -- A small change goes live: it doesn't ask anyone to accept again.
@@ -33,7 +33,7 @@ select is(
 insert into public.legal_document_versions (
   document_id, version_label, language, title, body_markdown, is_material, published_at, change_summary
 )
-select id, '0.2', 'en', 'Terms of use', '## In short', true, now() - interval '30 seconds',
+select id, 'test-9.0', 'en', 'Terms of use', '## In short', true, now() - interval '30 seconds',
   'Clearer moderation rules'
 from public.legal_documents where slug = 'terms';
 
@@ -54,15 +54,15 @@ select ok(
 
 select results_eq(
   $$ select document_slug, version_label, change_summary from public.my_legal_documents_to_accept() $$,
-  $$ values ('terms', '0.2', 'Clearer moderation rules') $$,
+  $$ values ('terms', 'test-9.0', 'Clearer moderation rules') $$,
   'the notice lists the new terms, with what changed'
 );
 
--- Only the terms' 0.2: other documents have their own 0.2 (the contact page, S1-E14-04).
+-- Only the terms' test version (a label no real version uses, so it never clashes with one).
 select ok(
   (select count(*) from public.legal_document_versions as versions
      join public.legal_documents as documents on documents.id = versions.document_id
-     where documents.slug = 'terms' and versions.version_label = '0.2') = 1,
+     where documents.slug = 'terms' and versions.version_label = 'test-9.0') = 1,
   'reading never stops: adult_writer still reads the new version while it waits'
 );
 
@@ -77,7 +77,7 @@ select ok(
   'after accepting, adult_writer can post again'
 );
 
--- teen_17 hasn't accepted 0.2 either, but adult_writer's list never shows anyone else's.
+-- teen_17 hasn't accepted the test version either, but adult_writer's list never shows anyone else's.
 set local request.jwt.claims to '{"sub": "00000000-0000-4000-8000-000000000002", "role": "authenticated"}';
 select results_eq(
   $$ select document_slug from public.my_legal_documents_to_accept() $$,
