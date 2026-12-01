@@ -16,8 +16,8 @@
  *   and night, Romanian and English (CLAUDE.md rules 9 and 21), and no doodle is drawn.
  * Test data: a throwaway account of its own, because the axe views change the account's language
  * and other specs rely on the seed personas' languages; removed afterwards. The guides are the
- * help pages the G9a migration publishes; the picked writing guide, its area and author are
- * published here (addresses starting "hubtest-") and removed afterwards. Which contests are open depends on what other specs
+ * help pages the G9a migration publishes; the picked writing guides are the launch guides the
+ * GUIDES-6 migration publishes. Which contests are open depends on what other specs
  * set up, so the first test checks the contests block is there, not what it lists (the database
  * test 317-writers-hub covers the list). The cover test makes its own contest in SQL for
  * adult_writer, with a picture the admin persona uploads; removed afterwards.
@@ -33,51 +33,6 @@ import { runSql } from './support/database';
 import { expectNoDoodles } from './support/noDoodles';
 import { makeTestClient, signInPersona, useSessionInBrowser } from './support/personas';
 import { createTestAccount, removeTestAccount } from './support/testAccounts';
-
-/** Removes the guide, area and author this spec publishes. */
-const removePickedGuideSql = `delete from public.cms_versions
-  where content_kind in ('guide', 'guide_area', 'guide_author') and entry_key like 'hubtest-%';`;
-
-/**
- * Publishes a live area, author and guide picked for Home and the hub (GUIDES-5), straight into
- * cms_versions, as the staff editor would.
- */
-function publishPickedGuide(): void {
-  const guide = JSON.stringify({
-    title: 'Hub test guide',
-    summary: 'A guide picked for Home and the hub.',
-    subtitle: '',
-    area: 'hubtest-area',
-    level: 'first_steps',
-    order: 1,
-    minutes: 4,
-    intro: 'An intro.',
-    steps: [{ heading: 'One step.', body: 'Its text.' }],
-    tryIt: { title: 'Try it', text: 'Write something.', minutes: 5 },
-    related: [],
-    author: 'hubtest-author',
-    picks: ['home', 'hub'],
-  });
-  const rows = [
-    [
-      'guide_area',
-      'hubtest-area',
-      JSON.stringify({ title: 'Hub test area', summary: '', order: 99 }),
-    ],
-    ['guide_author', 'hubtest-author', JSON.stringify({ name: 'Hub Tester', role: '', bio: '' })],
-    ['guide', 'hubtest-guide', guide],
-  ];
-  runSql(`${removePickedGuideSql}
-    insert into public.cms_versions (content_kind, entry_key, market_code, language_code, content,
-      status, show_from, user_id, published_at)
-    values ${rows
-      .map(
-        ([kind, key, content]) =>
-          `('${kind}', '${key}', null, 'en', '${content}'::jsonb, 'published',
-            public.romania_today(), '00000000-0000-4000-8000-000000000009', now())`,
-      )
-      .join(',\n')};`);
-}
 
 const password = 'writers hub secret passphrase';
 const stamp = Date.now();
@@ -161,11 +116,9 @@ test.describe('the Writers’ hub and Resources (G9a)', () => {
   test.describe.configure({ mode: 'serial' });
   test.beforeAll(() => {
     createTestAccount(account.email, password, account.handle);
-    publishPickedGuide();
   });
   test.afterAll(() => {
     removeTestAccount(account.email);
-    runSql(removePickedGuideSql);
   });
 
   test('signed in, the logo opens the hub with contests, guides and tools', async ({ browser }) => {
@@ -189,15 +142,20 @@ test.describe('the Writers’ hub and Resources (G9a)', () => {
     // Step 4: the Tools band lists writing guides staff picked for Home (GUIDES-5), each with its
     // kind and minutes, never a help page; "Guides" opens the Guides home.
     const guides = page.getByRole('region', { name: 'Writing guides' });
-    const pickedLink = guides.getByRole('link', { name: /Hub test guide/ });
-    await expect(pickedLink).toHaveAttribute('href', /\/guides\/hubtest-area\/hubtest-guide$/);
-    await expect(pickedLink).toContainText('Guide · 4 min · A guide picked for Home and the hub.');
+    const pickedLink = guides.getByRole('link', { name: /Writing dialogue/ });
+    await expect(pickedLink).toHaveAttribute(
+      'href',
+      /\/guides\/scenes-and-structure\/writing-dialogue$/,
+    );
+    await expect(pickedLink).toContainText(
+      /Guide · \d+ min · People rarely say exactly what they mean\./,
+    );
     await expect(guides.locator('a[href^="/help/"]')).toHaveCount(0);
     // Step 5: the tools live on the Writers' hub at /hub (board A03), not on Home; its "Writing
     // guides" lists the hub's picks and "Guides" opens the Guides home (GUIDES-5, HUBMATCH-4).
     await page.goto('/hub');
     const hubGuides = page.getByRole('region', { name: 'Writing guides' });
-    await expect(hubGuides.getByRole('link', { name: 'Hub test guide' })).toBeVisible();
+    await expect(hubGuides.getByRole('link', { name: 'Finding a story idea' })).toBeVisible();
     await expect(hubGuides.getByRole('link', { name: 'Guides', exact: true })).toHaveAttribute(
       'href',
       /\/guides$/,

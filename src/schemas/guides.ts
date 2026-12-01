@@ -73,8 +73,11 @@ const guideTryItSchema = z.object({
 });
 export type GuideTryIt = z.infer<typeof guideTryItSchema>;
 
-/** Where the app shows a guide besides its area (GUIDES-5): staff pick each one. */
-export const guidePickPlaces = ['guides_home', 'home', 'hub'] as const;
+/**
+ * Where the app shows a guide besides its area (GUIDES-5): staff pick each one. "write" is the
+ * empty Write page's "Guides for a first story" (GUIDES-6).
+ */
+export const guidePickPlaces = ['guides_home', 'home', 'hub', 'write'] as const;
 export type GuidePickPlace = (typeof guidePickPlaces)[number];
 
 /** One writing guide; its address is the entry key, under its area's address. */

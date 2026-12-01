@@ -1,29 +1,31 @@
 /**
- * FirstStoryGuides: "Guides for a first story" on an empty Write page (board D04, user story 5.4).
+ * FirstStoryGuides: "Guides for a first story" on an empty Write page (board D04, user story 5.4;
+ * GUIDES-6).
  *
  * Plain rows under a 24/30 heading, a hairline between them: the guide's title as a link to its
- * help page, a meta line with its kind and minutes ("Guide · 6 min"), then one line in the muted
- * ink. The rows are CMS help pages (lib/firstStoryGuides.ts), so staff change them from Staff ›
- * Website › Help. While the pages load nothing shows; with no guide at all the section is left
- * out, so an empty heading never sits on the page.
- * Who shows it: WriteEmptyState. What it calls: useWebsiteContent (the help pages),
- * lib/firstStoryGuides.ts, withBrand and MetaLine.
+ * page, a meta line with its kind and minutes ("Guide · 6 min"), then its card line in the muted
+ * ink. The rows are the writing guides staff picked for the Write page in Staff › Website ›
+ * Guides ("Also show on: Write page"; the three Start guides that were the first-story help
+ * pages until GUIDES-6). While the guides load nothing shows; with no guide picked the section is
+ * left out, so an empty heading never sits on the page.
+ * Who shows it: WriteEmptyState. What it calls: usePickedGuides (the guides, their addresses at
+ * the visitor's place), withBrand and MetaLine.
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { MetaLine } from '@/components/ui/MetaLine';
-import { useWebsiteContent } from '@/features/website/hooks/useWebsiteContent';
+import { usePickedGuides, type PickedGuide } from '@/features/guides/hooks/usePickedGuides';
 import { withBrand } from '@/features/website/lib/brandText';
-import { helpPageContentSchema } from '@/schemas/websiteContent';
-
-import { firstStoryGuides, type FirstStoryGuide } from '../lib/firstStoryGuides';
 import { languageAttributes } from '@/lib/text-direction';
 
+/** How many guides the Write page lists (board D04 draws three). */
+const writePageGuides = 3;
+
 /** One guide: the title link, its kind and minutes, then its line. */
-function GuideRow({ guide }: { guide: FirstStoryGuide }) {
+function GuideRow({ guide }: { guide: PickedGuide }) {
   const { t, i18n } = useTranslation('writing');
-  // A page shown in another language (the English fallback) says so to screen readers.
+  // A guide shown in another language (the English fallback) says so to screen readers.
   const lang = guide.languageCode === i18n.language ? undefined : guide.languageCode;
   return (
     <li {...languageAttributes(lang)} className="flex flex-col gap-1 border-t border-hairline py-3">
@@ -35,11 +37,13 @@ function GuideRow({ guide }: { guide: FirstStoryGuide }) {
       </Link>
       <MetaLine
         facts={[
-          { text: guide.kind },
+          { text: t('writeEmpty.guides.kind') },
           { text: t('writeEmpty.guides.minutes', { count: guide.minutes }) },
         ]}
       />
-      {guide.line !== '' && <p className="m-0 type-body text-ink-muted">{withBrand(guide.line)}</p>}
+      {guide.summary !== '' && (
+        <p className="m-0 type-body text-ink-muted">{withBrand(guide.summary)}</p>
+      )}
     </li>
   );
 }
@@ -47,14 +51,12 @@ function GuideRow({ guide }: { guide: FirstStoryGuide }) {
 /**
  * Renders the guides.
  *
- * @returns the section, or nothing while the pages load or when there is no guide
+ * @returns the section, or nothing while the guides load or when none is picked
  */
 export function FirstStoryGuides() {
   const { t } = useTranslation('writing');
-  const pages = useWebsiteContent('help_page', helpPageContentSchema);
-  if (!pages.isLoaded) return null;
-  const guides = firstStoryGuides(pages.entries);
-  if (guides.length === 0) return null;
+  const { guides, isLoaded } = usePickedGuides('write', writePageGuides);
+  if (!isLoaded || guides.length === 0) return null;
   return (
     <section aria-labelledby="write-empty-guides" className="flex flex-col gap-4">
       <h2 id="write-empty-guides" className="m-0 type-heading text-ink-heading">

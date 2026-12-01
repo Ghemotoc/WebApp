@@ -36,6 +36,12 @@ export interface AnalyticsEventProperties {
   quote_card_saved: Record<string, never>;
   /** A reader saved a picture card (S1-E4-11). */
   picture_card_saved: Record<string, never>;
+  /** Someone opened a writing guide; the guide's address only, which staff chose (GUIDES-6). */
+  guide_opened: { guide: string };
+  /** Someone pressed a guide's Try it button ("Start a draft" or "Join to try it"). */
+  guide_exercise_started: { guide: string };
+  /** A visitor pressed Join in the sign-up band at a guide's foot. */
+  guide_signup_started: { guide: string };
 }
 
 /** Every catalogued event's name. */
@@ -54,4 +60,7 @@ export const analyticsEventNames: readonly AnalyticsEventName[] = [
   'chapter_shared',
   'quote_card_saved',
   'picture_card_saved',
+  'guide_opened',
+  'guide_exercise_started',
+  'guide_signup_started',
 ];

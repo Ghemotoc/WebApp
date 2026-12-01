@@ -98,7 +98,8 @@
   "picks": {
     "guides_home": "Guides home: Start here",
     "home": "Home: Tools for the next chapter",
-    "hub": "Writers’ hub: Writing guides"
+    "hub": "Writers’ hub: Writing guides",
+    "write": "Write page: Guides for a first story"
   },
   "addStep": "Add a step",
   "removeStep": "Remove",

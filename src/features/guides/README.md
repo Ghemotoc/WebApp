@@ -12,7 +12,10 @@ designs and the build on 28 Nov 2026, 23:06 UTC; boards A11 to A15).
   `GuideJoinBand`, `GuideByline`, `GuidesBreadcrumb`, `GuideMissing`), and `GuideExerciseNote` for the
   new-story screen.
 - `hooks/useGuides.ts`: the live guides, areas and authors for the visitor's place;
-  `hooks/usePickedGuides.ts`: the guides staff picked for Home and the Writers' hub (GUIDES-5).
+  `hooks/usePickedGuides.ts`: the guides staff picked for Home, the Writers' hub (GUIDES-5) and the
+  empty Write page (GUIDES-6).
+- `lib/movedHelpPages.ts`: the first-story help pages that became Start guides and where their old
+  addresses forward (GUIDES-6; the server's 301 is `server/guide-forwards.ts`).
 - `lib/arrangeGuides.ts`: the pages' order and "Next"; `lib/guideAddresses.ts`: the addresses.
 - `registerGuidesTranslations.ts`: the `guides` locale namespace (the words around the guides).
 - Staff › Guides (GUIDES-4): `api/staff/guideEditor.ts` (versions, reviews and the `admin_*guide*`
