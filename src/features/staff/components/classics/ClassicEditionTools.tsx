@@ -87,10 +87,10 @@ function EditionText({ edition, isChanging, onChange }: Omit<ClassicEditionTools
   const name = languageOwnName(edition.languageCode);
   return (
     <div className="flex flex-col gap-2">
-      <h5 className="m-0 font-heading text-base font-bold text-heading">
+      <h5 className="m-0 font-heading type-body font-bold text-ink-heading">
         {t('classics.editions.textHeading', { language: name })}
       </h5>
-      <p className="m-0 text-sm text-meta">{t('classics.editions.textHint')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('classics.editions.textHint')}</p>
       <ClassicTextForm
         storyId={edition.storyId}
         isSaving={isChanging}
@@ -119,7 +119,7 @@ export function ClassicEditionTools({
       aria-labelledby={headingId}
       className="flex flex-col gap-4 border-t border-border pt-4"
     >
-      <h4 id={headingId} className="m-0 font-heading text-lg font-bold text-heading">
+      <h4 id={headingId} className="m-0 type-subheading text-ink-heading">
         {t('classics.editions.form.editLegend', {
           language: languageOwnName(edition.languageCode),
         })}

@@ -60,7 +60,7 @@ export function RemoveForumForm({ forumId, admin, onClose }: RemoveForumFormProp
         value={reason}
         onChange={(event) => setReason(event.target.value)}
       />
-      {errorKey !== undefined && <p className="m-0 text-sm text-destructive">{t(errorKey)}</p>}
+      {errorKey !== undefined && <p className="m-0 type-body text-destructive">{t(errorKey)}</p>}
       <div className="flex flex-wrap gap-3">
         <Button type="submit" variant="destructive" disabled={admin.isBusy}>
           {t('confirmRemove')}

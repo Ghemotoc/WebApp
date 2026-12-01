@@ -18,7 +18,7 @@ const pageColours = {
   nightSky: '#1d244f',
   sorbetDay: '#fdeee7',
   highContrastDay: '#ffffff',
-  staffDay: '#f3ece0',
+  staffDay: '#ffffff',
 };
 
 /** A stand-in for tokens.css: --paper by day, at night, in Sorbet and in high contrast. */
@@ -156,7 +156,7 @@ describe("the staff area's own page colour", () => {
     return frame;
   }
 
-  it("gives both bars the staff area's beige while the staff frame is on the page", () => {
+  it("gives both bars the staff area's page colour while the staff frame is on the page", () => {
     const frame = addStaffFrame();
     expect(matchBrowserBarsToPage()).toBe(pageColours.staffDay);
     expect(metas.map((meta) => meta.content)).toEqual([pageColours.staffDay, pageColours.staffDay]);

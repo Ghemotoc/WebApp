@@ -31,11 +31,11 @@ function LanguageChecks(props: { userId: string; handle: string; saved: string[]
     );
   return (
     <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
-      <legend className="text-sm font-semibold text-ink">{t('languages.heading')}</legend>
-      <p className="m-0 text-[13px] text-meta">{t('languages.hint')}</p>
+      <legend className="type-body font-semibold text-ink">{t('languages.heading')}</legend>
+      <p className="m-0 type-meta text-ink-muted">{t('languages.hint')}</p>
       <div className="flex flex-wrap gap-x-4">
         {offeredCodes.map((code) => (
-          <label key={code} className="inline-flex min-h-11 items-center gap-2 text-sm text-ink">
+          <label key={code} className="inline-flex min-h-11 items-center gap-2 type-body text-ink">
             <input
               type="checkbox"
               className="h-5 w-5"
@@ -56,7 +56,7 @@ function LanguageChecks(props: { userId: string; handle: string; saved: string[]
           {t('languages.save')}
         </Button>
         {isSaved && (
-          <span className="text-sm text-body" role="status">
+          <span className="type-body text-ink-muted" role="status">
             {t('languages.saved')}
           </span>
         )}

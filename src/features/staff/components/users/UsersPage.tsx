@@ -76,25 +76,22 @@ function UserSearchForm({ lookup }: { lookup: Lookup }) {
 function UserSearchResults({ lookup }: { lookup: Lookup }) {
   const { t } = useTranslation('staff');
   if (lookup.failure === 'not_allowed')
-    return <p className="m-0 text-body">{t('users.notAllowed')}</p>;
+    return <p className="m-0 text-ink-muted">{t('users.notAllowed')}</p>;
   if (lookup.failure !== null)
     return <Notice tone="error">{t(`users.failures.${lookup.failure}`)}</Notice>;
-  if (!lookup.hasSearched) return <p className="m-0 text-body">{t('users.beforeSearch')}</p>;
-  if (lookup.isTooShort) return <p className="m-0 text-body">{t('users.tooShort')}</p>;
+  if (!lookup.hasSearched) return <p className="m-0 text-ink-muted">{t('users.beforeSearch')}</p>;
+  if (lookup.isTooShort) return <p className="m-0 text-ink-muted">{t('users.tooShort')}</p>;
   if (lookup.isSearching) return null;
   return (
     <section aria-labelledby="users-results-heading" className="flex flex-col gap-3">
-      <h2
-        id="users-results-heading"
-        className="m-0 font-heading text-[24px] font-bold text-heading"
-      >
+      <h2 id="users-results-heading" className="m-0 type-heading text-ink-heading">
         {t('users.resultsHeading')}
       </h2>
-      <p role="status" className="m-0 text-sm text-meta">
+      <p role="status" className="m-0 type-body text-ink-muted">
         {t('users.found', { count: lookup.results.length })}
       </p>
       {lookup.results.length > 0 && <UserResults matches={lookup.results} />}
-      <p className="m-0 text-sm text-meta">{t('users.ageNote')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('users.ageNote')}</p>
     </section>
   );
 }
@@ -110,14 +107,12 @@ export function UsersPage() {
   const { t } = useTranslation('staff');
   const lookup = useUserLookup();
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('users.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{t('users.eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-          {t('users.heading')}
-        </h1>
-        <p className="m-0 text-body">{t('users.intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('users.heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('users.intro')}</p>
       </div>
       <UsersTabs />
       <div className="flex max-w-[1100px] flex-col gap-6">

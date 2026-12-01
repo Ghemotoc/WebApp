@@ -30,19 +30,19 @@ import { AuditLogTable } from './AuditLogTable';
 function AuditLogResults({ log }: { log: ReturnType<typeof useAuditLog> }) {
   const { t } = useTranslation('staff');
   if (log.loadFailure === 'not_allowed') {
-    return <p className="m-0 text-body">{t('auditLog.notAllowed')}</p>;
+    return <p className="m-0 text-ink-muted">{t('auditLog.notAllowed')}</p>;
   }
   if (log.loadFailure !== null) {
     return <Notice tone="error">{t(`auditLog.failures.${log.loadFailure}`)}</Notice>;
   }
-  if (log.isLoading) return <p className="m-0 text-meta">{t('auditLog.loading')}</p>;
+  if (log.isLoading) return <p className="m-0 text-ink-muted">{t('auditLog.loading')}</p>;
   return (
     <>
       <div className="flex flex-wrap items-center gap-3">
         <Button variant="secondary" onClick={log.exportCsv} disabled={log.isExporting}>
           {t(log.isExporting ? 'auditLog.exporting' : 'auditLog.export')}
         </Button>
-        <span className="text-sm text-meta">{t('auditLog.exportNote')}</span>
+        <span className="type-body text-ink-muted">{t('auditLog.exportNote')}</span>
       </div>
       {log.exportFailure !== null && (
         <Notice tone="error">{t(`auditLog.failures.${log.exportFailure}`)}</Notice>
@@ -59,7 +59,9 @@ function AuditLogResults({ log }: { log: ReturnType<typeof useAuditLog> }) {
         >
           {t('auditLog.newer')}
         </Button>
-        <span className="text-sm text-meta">{t('auditLog.page', { number: log.pageNumber })}</span>
+        <span className="type-body text-ink-muted">
+          {t('auditLog.page', { number: log.pageNumber })}
+        </span>
         <Button
           variant="secondary"
           disabled={!log.hasNextPage}
@@ -81,14 +83,12 @@ export function AuditLogPage() {
   const { t } = useTranslation('staff');
   const log = useAuditLog();
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('auditLog.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{t('auditLog.eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-          {t('auditLog.heading')}
-        </h1>
-        <p className="m-0 text-body">{t('auditLog.intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('auditLog.heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('auditLog.intro')}</p>
       </div>
       <AuditLogFilters
         filters={log.typedFilters}

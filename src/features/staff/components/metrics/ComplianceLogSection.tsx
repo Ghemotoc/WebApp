@@ -110,7 +110,7 @@ export function ComplianceLogSection() {
   if (compliance.loadFailure !== null) {
     return <Notice tone="error">{problem(compliance.loadFailure)}</Notice>;
   }
-  if (compliance.log === null) return <p className="m-0 text-meta">{t('metrics.loading')}</p>;
+  if (compliance.log === null) return <p className="m-0 text-ink-muted">{t('metrics.loading')}</p>;
   const actions = (
     <>
       <Button variant="secondary" disabled={compliance.isExporting} onClick={compliance.exportCsv}>

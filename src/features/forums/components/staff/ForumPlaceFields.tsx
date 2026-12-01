@@ -40,7 +40,7 @@ function CategoryLookFields({
   const { t } = useTranslation('forumsAdmin');
   return (
     <div className="flex flex-col gap-3">
-      <label className="flex min-h-11 items-center gap-3 text-body">
+      <label className="flex min-h-11 items-center gap-3 text-ink-muted">
         <input
           type="checkbox"
           className="size-5"
@@ -94,7 +94,7 @@ function ParentField({ formKey, values, forums, problemOf, onChange }: ForumPlac
         }
       />
       {parentProblem !== undefined && (
-        <p className="m-0 text-sm text-destructive">{t(`problems.${parentProblem}`)}</p>
+        <p className="m-0 type-body text-destructive">{t(`problems.${parentProblem}`)}</p>
       )}
     </>
   );

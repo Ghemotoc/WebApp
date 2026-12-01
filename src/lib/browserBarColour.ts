@@ -10,7 +10,8 @@
  * or high contrast changes, both metas are set to --paper as tokens.css works it out on <html>:
  * a reader in night mode on a light phone then gets #0e0e10, and Sorbet gets its own colour.
  *
- * The staff area paints its own flat beige (or its own night and high contrast colours) over the
+ * The staff area paints its own page colour (white by day since S1-E11-40, and its own night and
+ * high contrast colours) over the
  * member's page: its frame carries data-area="staff" and sets --paper again (tokens.css). While
  * that frame is on the page, its --paper is the one the bars take.
  *

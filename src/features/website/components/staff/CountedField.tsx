@@ -95,7 +95,7 @@ export function CountedField({
         <>
           <Textarea {...shared} rows={rows} onChange={(event) => onChange(event.target.value)} />
           {errorMessage !== undefined && (
-            <p id={`${id}-error`} className="m-0 text-sm text-destructive">
+            <p id={`${id}-error`} className="m-0 type-body text-destructive">
               {errorMessage}
             </p>
           )}
@@ -109,7 +109,7 @@ export function CountedField({
       )}
       <span
         id={`${id}-counter`}
-        className={cn('text-xs', problem === null ? 'text-meta' : 'text-destructive')}
+        className={cn('type-meta', problem === null ? 'text-ink-muted' : 'text-destructive')}
       >
         {t('counter', { used: value.length, limit })}
       </span>

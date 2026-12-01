@@ -36,7 +36,7 @@ export function SchoolsTabs() {
               end
               className={({ isActive }) =>
                 `inline-flex min-h-11 items-center border-b-2 px-3 font-semibold no-underline ${
-                  isActive ? 'border-primary text-heading' : 'border-transparent text-link'
+                  isActive ? 'border-primary text-ink-heading' : 'border-transparent text-link'
                 }`
               }
             >

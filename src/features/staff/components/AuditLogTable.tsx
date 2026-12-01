@@ -134,7 +134,7 @@ function cellsOfEntry(
  */
 export function AuditLogTable({ entries }: { entries: AuditLogEntry[] }) {
   const { t, i18n } = useTranslation('staff');
-  if (entries.length === 0) return <p className="m-0 text-body">{t('auditLog.noRows')}</p>;
+  if (entries.length === 0) return <p className="m-0 text-ink-muted">{t('auditLog.noRows')}</p>;
 
   const headings = [
     t('auditLog.columns.time'),
@@ -150,9 +150,9 @@ export function AuditLogTable({ entries }: { entries: AuditLogEntry[] }) {
 
   return (
     <>
-      <table className="hidden w-full border-collapse text-sm lg:table">
+      <table className="hidden w-full border-collapse type-body lg:table">
         <thead>
-          <tr className="border-b border-border text-left text-meta">
+          <tr className="border-b border-border text-left text-ink-muted">
             {headings.map((heading) => (
               <th key={heading} scope="col" className="py-2 pr-4 font-semibold">
                 {heading}
@@ -164,7 +164,7 @@ export function AuditLogTable({ entries }: { entries: AuditLogEntry[] }) {
           {entries.map((entry) => (
             <tr key={entry.id} className="border-b border-border align-top">
               {cellsOf(entry).map((cell, index) => (
-                <td key={headings[index]} className="py-2.5 pr-4 [overflow-wrap:anywhere]">
+                <td key={headings[index]} className="py-3 pr-4 [overflow-wrap:anywhere]">
                   {cell}
                 </td>
               ))}

@@ -68,7 +68,7 @@ export function StoryChangeReasonFields({
         onChange={(event) => onChange({ ...reason, text: event.target.value })}
       />
       {problem !== null && (
-        <p id={`${textId}-error`} role="alert" className="m-0 text-sm text-destructive">
+        <p id={`${textId}-error`} role="alert" className="m-0 type-body text-destructive">
           {problem}
         </p>
       )}

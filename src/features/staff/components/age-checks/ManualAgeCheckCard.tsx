@@ -90,10 +90,8 @@ export function ManualAgeCheckCard({ request, isDeciding, onDecide }: ManualAgeC
   ];
 
   return (
-    <li className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5">
-      <h2 className="m-0 font-heading text-[20px] font-bold text-heading">
-        @{request.handle ?? ''}
-      </h2>
+    <li className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6">
+      <h2 className="m-0 type-subheading text-ink-heading">@{request.handle ?? ''}</h2>
       <LabelRows rows={rows} />
       {isDeciderOpen ? (
         <ManualDecisionForm

@@ -79,12 +79,16 @@ function ReviewContent({ entry, myUserId, state }: GuideReviewBoxProps) {
   const { t } = useTranslation('guidesAdmin');
   const review = entry.review;
   const draftId = entry.versions.draft?.id ?? '';
-  if (review?.state === 'approved') return <p className="m-0 text-body">{t('review.approved')}</p>;
+  if (review?.state === 'approved')
+    return <p className="m-0 text-ink-muted">{t('review.approved')}</p>;
   if (review?.state === 'sent_back') {
-    return <p className="m-0 text-body">{t('review.sentBack', { note: review.noteText ?? '' })}</p>;
+    return (
+      <p className="m-0 text-ink-muted">{t('review.sentBack', { note: review.noteText ?? '' })}</p>
+    );
   }
   // Waiting: the author, or whoever asked, waits for someone else (GUIDES-4 criterion 1).
-  if (isOwnDraft(entry, myUserId)) return <p className="m-0 text-body">{t('review.ownGuide')}</p>;
+  if (isOwnDraft(entry, myUserId))
+    return <p className="m-0 text-ink-muted">{t('review.ownGuide')}</p>;
   return <ReviewControls versionId={draftId} state={state} />;
 }
 
@@ -99,9 +103,9 @@ export function GuideReviewBox(props: GuideReviewBoxProps) {
   return (
     <section
       aria-labelledby="guide-review-heading"
-      className="flex flex-col gap-3 rounded-3xl border border-border bg-surface p-5"
+      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6"
     >
-      <h3 id="guide-review-heading" className="m-0 font-heading text-lg font-bold text-heading">
+      <h3 id="guide-review-heading" className="m-0 type-subheading text-ink-heading">
         {t('review.heading')}
       </h3>
       <ReviewContent {...props} />

@@ -36,7 +36,10 @@ function HiddenSwitch({
   const hiddenId = useId();
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={hiddenId} className="inline-flex min-h-6 items-center gap-2 text-sm text-ink">
+      <label
+        htmlFor={hiddenId}
+        className="inline-flex min-h-6 items-center gap-2 type-body text-ink"
+      >
         <input
           id={hiddenId}
           type="checkbox"
@@ -47,7 +50,7 @@ function HiddenSwitch({
         />
         {t('search.hiddenLabel')}
       </label>
-      <span id={`${hiddenId}-hint`} className="text-xs text-meta">
+      <span id={`${hiddenId}-hint`} className="type-meta text-ink-muted">
         {t('search.hiddenHint')}
       </span>
     </div>
@@ -84,10 +87,8 @@ export function SearchFieldsBox({
   const fields = search ?? emptyPageSearch;
   return (
     <fieldset className="m-0 flex min-w-0 flex-col gap-4 rounded-card border border-border p-4">
-      <legend className="px-1 font-heading text-lg font-bold text-heading">
-        {t('search.legend')}
-      </legend>
-      <p className="m-0 text-sm text-meta">{t('search.intro')}</p>
+      <legend className="px-1 type-subheading text-ink-heading">{t('search.legend')}</legend>
+      <p className="m-0 type-body text-ink-muted">{t('search.intro')}</p>
       {/* Step 2: the title and description, with counters the database agrees with. */}
       <CountedField
         id={`${idPrefix}-search-title`}

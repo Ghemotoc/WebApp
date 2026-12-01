@@ -73,7 +73,7 @@ function RequestFields({ values, onChange }: FieldsProps) {
   const { t } = useTranslation('staff');
   return (
     <>
-      <div className="flex flex-col gap-1.5">
+      <div className="flex flex-col gap-2">
         <Select
           id="compliance-kind"
           label={t('metrics.compliance.form.kind')}
@@ -118,7 +118,7 @@ function DoneFields({ values, onChange }: FieldsProps) {
   const { t } = useTranslation('staff');
   return (
     <>
-      <label className="flex min-h-11 items-center gap-2 text-sm text-ink">
+      <label className="flex min-h-11 items-center gap-2 type-body text-ink">
         <input
           type="checkbox"
           className="size-5"
@@ -183,7 +183,7 @@ export function ComplianceEntryForm({
       noValidate
       aria-label={t('metrics.compliance.form.label')}
       onSubmit={handleSubmit}
-      className="flex flex-col gap-4 rounded-card border border-border bg-tint p-5"
+      className="flex flex-col gap-4 rounded-card border border-border bg-tint p-6"
     >
       <RequestFields values={values} onChange={setValues} />
       <DoneFields values={values} onChange={setValues} />

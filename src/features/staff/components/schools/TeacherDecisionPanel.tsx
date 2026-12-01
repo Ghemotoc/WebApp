@@ -50,7 +50,7 @@ export function TeacherDecisionPanel({
     );
   }
   return (
-    <div className="flex flex-wrap gap-2.5">
+    <div className="flex flex-wrap gap-3">
       <Button disabled={!canDecide || isBusy} onClick={() => setDecision('approved')}>
         {t('teacherChecks.approve')}
       </Button>

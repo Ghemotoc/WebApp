@@ -29,10 +29,10 @@ function AccountNoteItem({ note }: { note: AccountNote }) {
   const author = note.authorHandle === null ? note.authorUserIdShort : `@${note.authorHandle}`;
   return (
     <li className="flex flex-col gap-1 border-b border-border pb-3 last:border-b-0">
-      <p className="m-0 text-sm text-meta">
+      <p className="m-0 type-body text-ink-muted">
         {t('users.notes.byline', { who: author, when: words.dateTime(note.createdAt) })}
       </p>
-      <p className="m-0 whitespace-pre-wrap text-body [overflow-wrap:anywhere]">{note.body}</p>
+      <p className="m-0 whitespace-pre-wrap text-ink-muted [overflow-wrap:anywhere]">{note.body}</p>
     </li>
   );
 }
@@ -48,10 +48,7 @@ export function AccountNotes({ userId }: { userId: string }) {
   const notes = useAccountNotes(userId);
   return (
     <section aria-labelledby="account-notes-heading" className="flex flex-col gap-3">
-      <h2
-        id="account-notes-heading"
-        className="m-0 font-heading text-[24px] font-bold text-heading"
-      >
+      <h2 id="account-notes-heading" className="m-0 type-heading text-ink-heading">
         {t('users.notes.heading')}
       </h2>
       <AccountNoteForm
@@ -63,7 +60,7 @@ export function AccountNotes({ userId }: { userId: string }) {
         <Notice tone="error">{t(`users.notes.failures.${notes.readFailure}`)}</Notice>
       )}
       {!notes.isLoading && notes.readFailure === null && notes.totalCount === 0 && (
-        <p className="m-0 text-body">{t('users.notes.none')}</p>
+        <p className="m-0 text-ink-muted">{t('users.notes.none')}</p>
       )}
       <ul className="m-0 flex list-none flex-col gap-3 p-0">
         {notes.notes.map((note) => (

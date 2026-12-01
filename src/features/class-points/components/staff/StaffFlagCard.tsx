@@ -37,7 +37,7 @@ function FlagGifts({ flag, moderation }: { flag: ClassPointFlag; moderation: Mod
   const read = useClassGifts(flag, true);
   if (read.isError) return <Notice tone="error">{t('staff.failures.unreachable')}</Notice>;
   if (read.data === undefined) return null;
-  if (read.data.length === 0) return <p className="m-0 text-body">{t('staff.noGifts')}</p>;
+  if (read.data.length === 0) return <p className="m-0 text-ink-muted">{t('staff.noGifts')}</p>;
   return (
     <div
       className="overflow-x-auto"
@@ -50,7 +50,7 @@ function FlagGifts({ flag, moderation }: { flag: ClassPointFlag; moderation: Mod
         <thead>
           <tr>
             {giftColumns.map((column) => (
-              <th key={column} scope="col" className="px-2 pb-2 text-left text-sm text-ink">
+              <th key={column} scope="col" className="px-2 pb-2 text-left type-body text-ink">
                 {t(`staff.columns.${column}`)}
               </th>
             ))}
@@ -83,7 +83,7 @@ function FlagSubject({ flag }: { flag: ClassPointFlag }) {
   const { t } = useClassPointsTranslation();
   if (flag.chapter !== null) {
     return (
-      <p className="m-0 text-body [overflow-wrap:anywhere]">
+      <p className="m-0 text-ink-muted [overflow-wrap:anywhere]">
         {t('staff.flagChapter', {
           story: flag.chapter.storyTitle,
           number: flag.chapter.position,
@@ -94,7 +94,7 @@ function FlagSubject({ flag }: { flag: ClassPointFlag }) {
   }
   if (flag.pair === null) return null;
   return (
-    <p className="m-0 text-body">
+    <p className="m-0 text-ink-muted">
       {t('staff.flagPair', { first: flag.pair[0], second: flag.pair[1] })}
     </p>
   );
@@ -112,16 +112,18 @@ export function StaffFlagCard({ flag }: { flag: ClassPointFlag }) {
   const [isOpen, setIsOpen] = useState(false);
   const regionId = useId();
   return (
-    <li className="flex flex-col gap-3 rounded-card border border-border bg-surface p-5">
+    <li className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6">
       <div className="flex flex-wrap items-center gap-3">
         <InfoPill tone={flag.kind === 'pair' ? 'gold' : 'sky'}>
           {t(`staff.kind.${flag.kind}`)}
         </InfoPill>
-        <span className="text-sm text-body">{t('staff.flagClass', { name: flag.className })}</span>
+        <span className="type-body text-ink-muted">
+          {t('staff.flagClass', { name: flag.className })}
+        </span>
       </div>
       <FlagSubject flag={flag} />
       {flag.note !== null && (
-        <p className="m-0 text-body [overflow-wrap:anywhere]">
+        <p className="m-0 text-ink-muted [overflow-wrap:anywhere]">
           {t('staff.flagNote', { note: flag.note })}
         </p>
       )}

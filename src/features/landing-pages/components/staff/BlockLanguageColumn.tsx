@@ -49,7 +49,7 @@ export function BlockLanguageColumn({
   const { t } = useLandingPageTranslation();
   return (
     <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
-      <legend className="mb-2 p-0 text-sm font-semibold text-ink">
+      <legend className="mb-2 p-0 type-body font-semibold text-ink">
         {t(`languages.${language}`)}
       </legend>
       {landingFieldRules[block.kind].map((rule) => {

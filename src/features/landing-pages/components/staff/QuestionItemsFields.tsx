@@ -59,7 +59,7 @@ function QuestionLanguageFields({
     onChange(withQuestionPart(block, { language, index: itemIndex, part }, value));
   return (
     <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
-      <legend className="mb-2 p-0 text-sm font-semibold text-ink">
+      <legend className="mb-2 p-0 type-body font-semibold text-ink">
         {t('editor.questionIn', { number: itemIndex + 1, language: t(`languages.${language}`) })}
       </legend>
       <CountedField
@@ -128,7 +128,7 @@ export function QuestionItemsFields(props: QuestionItemsFieldsProps) {
         ))}
       </ol>
       {listProblem !== null && (
-        <p className="m-0 text-sm text-destructive">{t('editor.problems.items')}</p>
+        <p className="m-0 type-body text-destructive">{t('editor.problems.items')}</p>
       )}
       <div>
         <Button variant="secondary" onClick={() => props.onChange(addQuestion(props.block))}>

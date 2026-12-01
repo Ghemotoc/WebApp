@@ -48,7 +48,7 @@ export function DisqualifyForm({ entry, entries, onClose }: DisqualifyFormProps)
       aria-labelledby="disqualify-heading"
       className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4"
     >
-      <h3 id="disqualify-heading" className="m-0 font-heading text-[18px] font-bold text-heading">
+      <h3 id="disqualify-heading" className="m-0 type-subheading text-ink-heading">
         {t('staff.entries.disqualifyHeading', { name: entry.pen_name })}
       </h3>
       <Textarea

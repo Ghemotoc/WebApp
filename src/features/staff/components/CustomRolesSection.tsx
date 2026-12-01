@@ -67,10 +67,10 @@ export function CustomRolesSection() {
 
   return (
     <section aria-labelledby="custom-roles-heading" className="flex flex-col gap-4">
-      <h2 id="custom-roles-heading" className="m-0 font-heading text-[22px] font-bold text-heading">
+      <h2 id="custom-roles-heading" className="m-0 type-heading text-ink-heading">
         {t('customRoles.heading')}
       </h2>
-      <p className="m-0 text-body">{t('customRoles.intro')}</p>
+      <p className="m-0 text-ink-muted">{t('customRoles.intro')}</p>
       {roles.loadFailure !== null && <Notice tone="error">{t('customRoles.loadFailed')}</Notice>}
       <ChangeAnswer roles={roles} />
       {openForm === null && (
@@ -89,7 +89,7 @@ export function CustomRolesSection() {
         />
       )}
       {roles.overview.roles.length === 0 ? (
-        <p className="m-0 text-sm text-meta">{t('customRoles.empty')}</p>
+        <p className="m-0 type-body text-ink-muted">{t('customRoles.empty')}</p>
       ) : (
         <ul className="m-0 flex list-none flex-col gap-4 p-0">
           {roles.overview.roles.map((role) => (

@@ -36,7 +36,7 @@ export function CallItem({ call, state, isEditing, onEdit, onDone }: CallItemPro
   if (isEditing) {
     return (
       <li>
-        <Card className="flex flex-col gap-3 p-5">
+        <Card className="flex flex-col gap-3 p-6">
           <CallForm
             initial={call}
             isBusy={state.isChanging}
@@ -49,20 +49,20 @@ export function CallItem({ call, state, isEditing, onEdit, onDone }: CallItemPro
   }
   return (
     <li>
-      <Card className="flex flex-col gap-3 p-5">
+      <Card className="flex flex-col gap-3 p-6">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="m-0 text-sm text-meta">
+          <p className="m-0 type-body text-ink-muted">
             {t('hubStaff.calls.closesOn', { day: formatStaffDay(call.closesOn, i18n.language) })}
           </p>
           {call.isPaid && <InfoPill tone="sage">{t('hub.calls.paid')}</InfoPill>}
         </div>
-        <p lang="en" className="m-0 font-semibold break-words text-heading">
+        <p lang="en" className="m-0 font-semibold break-words text-ink-heading">
           {call.titleEn}
         </p>
-        <p lang="en" className="m-0 text-sm break-words text-body">
+        <p lang="en" className="m-0 type-body break-words text-ink-muted">
           {call.detailsEn}
         </p>
-        <p className="m-0 text-sm break-all text-meta">{call.linkUrl}</p>
+        <p className="m-0 type-body break-all text-ink-muted">{call.linkUrl}</p>
         <div className="flex flex-wrap gap-3">
           <Button
             variant="secondary"

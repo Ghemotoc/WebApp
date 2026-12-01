@@ -118,7 +118,7 @@ export function AccountActionForm({ kind, isBusy, onDo, onCancel }: AccountActio
   const isSanction = kind === 'warning' || kind === 'suspension' || kind === 'ban';
   return (
     <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4">
-      <p className="m-0 text-body">{t(`users.actions.explain.${kind}`)}</p>
+      <p className="m-0 text-ink-muted">{t(`users.actions.explain.${kind}`)}</p>
       {kind === 'suspension' && (
         <Select
           id="account-suspension-days"

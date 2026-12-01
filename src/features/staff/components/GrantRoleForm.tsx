@@ -67,7 +67,7 @@ export function GrantRoleForm({ isOwner, isChanging, onChange }: GrantRoleFormPr
       className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6"
       onSubmit={(event) => void handleSubmit(event)}
     >
-      <h2 id="grant-role-heading" className="m-0 font-heading text-[22px] font-bold text-heading">
+      <h2 id="grant-role-heading" className="m-0 type-heading text-ink-heading">
         {t('roles.grantHeading')}
       </h2>
       <AccountPicker picked={account} onPick={setAccount} />

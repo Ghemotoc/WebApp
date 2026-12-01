@@ -24,7 +24,7 @@ export function MetricsOverviewSections() {
   const { t } = useTranslation('staff');
   const { overview, failure } = useMetricsOverview();
   if (failure !== null) return <Notice tone="error">{t('metrics.overview.unreachable')}</Notice>;
-  if (overview === null) return <p className="m-0 text-meta">{t('metrics.loading')}</p>;
+  if (overview === null) return <p className="m-0 text-ink-muted">{t('metrics.loading')}</p>;
   return (
     <>
       <AgeNumbersCards signUps={overview.signUpsByAge} ageChecks={overview.ageChecks} />

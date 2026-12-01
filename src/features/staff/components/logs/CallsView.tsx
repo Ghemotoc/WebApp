@@ -73,7 +73,7 @@ export function CallsView() {
   }));
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
       <CallsFilters
         filters={log.typedFilters}
         onChange={log.setTypedFilters}
@@ -81,7 +81,7 @@ export function CallsView() {
       />
       {log.loadFailure !== null && <LogsFailureNote failure={log.loadFailure} />}
       {log.loadFailure === null && log.isLoading && (
-        <p className="m-0 text-meta">{t('logs.loading')}</p>
+        <p className="m-0 text-ink-muted">{t('logs.loading')}</p>
       )}
       {log.loadFailure === null && !log.isLoading && (
         <>
@@ -95,7 +95,7 @@ export function CallsView() {
             <Button variant="secondary" disabled={log.pageNumber === 1} onClick={log.goNewer}>
               {t('logs.calls.newer')}
             </Button>
-            <span className="text-sm text-meta">
+            <span className="type-body text-ink-muted">
               {t('logs.calls.page', { number: log.pageNumber })}
             </span>
             <Button variant="secondary" disabled={!log.hasOlderPage} onClick={log.goOlder}>

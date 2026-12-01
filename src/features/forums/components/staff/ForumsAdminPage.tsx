@@ -51,12 +51,12 @@ export function ForumsAdminPage() {
   const [isAddingCategory, setIsAddingCategory] = useState(false);
   const isEmpty = !admin.isLoading && admin.loadFailure === null && admin.forums.length === 0;
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-10">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-12">
       <title>{t('documentTitle')}</title>
       <div className="flex max-w-[760px] flex-col gap-2">
         <Eyebrow>{t('eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">{t('heading')}</h1>
-        <p className="m-0 text-body">{t('intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('intro')}</p>
       </div>
       <ForumAdminFeedback admin={admin} />
       {isAddingCategory ? (
@@ -72,7 +72,7 @@ export function ForumsAdminPage() {
           <Button onClick={() => setIsAddingCategory(true)}>{t('addCategory')}</Button>
         </div>
       )}
-      {isEmpty && <p className="m-0 text-body">{t('empty')}</p>}
+      {isEmpty && <p className="m-0 text-ink-muted">{t('empty')}</p>}
       <ul className="m-0 flex max-w-[960px] list-none flex-col p-0">
         {inTreeOrder(admin.forums).map((forum) => (
           <ForumAdminRow key={forum.id} forum={forum} forums={admin.forums} admin={admin} />

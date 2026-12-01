@@ -41,13 +41,13 @@ export function NewInviteLink({ invite, onDismiss }: { invite: NewInvite; onDism
   return (
     <div
       role="status"
-      className="flex flex-col gap-3 rounded-card border border-(--success-border) bg-(--success-bg) p-5"
+      className="flex flex-col gap-3 rounded-card border border-(--success-border) bg-(--success-bg) p-6"
     >
       <p className="m-0 font-semibold text-(--success-text)">
         {t('invites.made.heading', { expires })}
       </p>
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="invite-new-link" className="text-sm font-semibold text-ink">
+      <div className="flex flex-col gap-2">
+        <label htmlFor="invite-new-link" className="type-body font-semibold text-ink">
           {t('invites.made.linkLabel')}
         </label>
         <div className="flex flex-wrap gap-2">
@@ -57,17 +57,17 @@ export function NewInviteLink({ invite, onDismiss }: { invite: NewInvite; onDism
             readOnly
             value={invite.link}
             onFocus={(event) => event.target.select()}
-            className="h-12 min-w-0 flex-1 field-box px-4 font-body text-[15px]"
+            className="h-12 min-w-0 flex-1 field-box px-4 font-body type-body"
           />
           <Button variant="secondary" onClick={() => void copyLink()}>
             {t(copyState === 'copied' ? 'invites.made.copied' : 'invites.made.copy')}
           </Button>
         </div>
         {copyState === 'failed' && (
-          <p className="m-0 text-sm text-destructive">{t('invites.made.copyFailed')}</p>
+          <p className="m-0 type-body text-destructive">{t('invites.made.copyFailed')}</p>
         )}
       </div>
-      <p className="m-0 text-sm text-ink">{t('invites.made.copyLater')}</p>
+      <p className="m-0 type-body text-ink">{t('invites.made.copyLater')}</p>
       <div>
         <Button variant="text" onClick={onDismiss}>
           {t('invites.made.dismiss')}

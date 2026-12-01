@@ -28,8 +28,8 @@ export function BrandingTab() {
   const slots = useBrandSlots();
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="m-0 font-heading text-2xl font-bold text-heading">{t('branding.heading')}</h2>
-      <p className="m-0 max-w-[760px] text-body">{t('branding.intro')}</p>
+      <h2 className="m-0 type-heading text-ink-heading">{t('branding.heading')}</h2>
+      <p className="m-0 max-w-[760px] text-ink-muted">{t('branding.intro')}</p>
       {slots.isError && <Notice tone="error">{t('failures.unreachable')}</Notice>}
       {slots.isSuccess && (
         <div className="grid gap-4 md:grid-cols-2">

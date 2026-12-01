@@ -79,8 +79,8 @@ function GuideTabs({ current }: { current: GuideEditorTab }) {
               to={tabHref(tab)}
               aria-current={tab === current ? 'page' : undefined}
               className={cn(
-                'inline-flex h-11 items-center rounded-full border border-control-border px-5 text-sm font-semibold no-underline',
-                tab === current ? 'bg-primary text-on-primary' : 'bg-surface text-heading',
+                'inline-flex h-11 items-center rounded-full border border-control-border px-6 type-body font-semibold no-underline',
+                tab === current ? 'bg-primary text-on-primary' : 'bg-surface text-ink-heading',
               )}
             >
               {t(`tabs.${tab}`)}
@@ -175,7 +175,7 @@ function GuidesWorkspace({ tab, mayPublish }: { tab: GuideEditorTab; mayPublish:
         }}
       />
       {editing === null && <GuideTabs current={tab} />}
-      {state.isLoading && <p className="m-0 text-meta">{t('loading')}</p>}
+      {state.isLoading && <p className="m-0 text-ink-muted">{t('loading')}</p>}
       {state.loadFailure !== null && <Notice tone="error">{t('loadFailed')}</Notice>}
       {!state.isLoading && editing === null && (
         <GuideEntryList
@@ -221,15 +221,15 @@ export function GuidesStaffPage() {
   if (!(guideEditorTabs as readonly string[]).includes(tab))
     return <Navigate to="/staff/guides" replace />;
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-10">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-12">
       <title>{t('documentTitle')}</title>
       <div className="flex max-w-[760px] flex-col gap-2">
         <Eyebrow>{t('eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">{t('heading')}</h1>
-        <p className="m-0 text-body">{t('intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('intro')}</p>
         <Link
           to="/staff/audit-log?action=guide."
-          className="inline-flex min-h-6 items-center text-sm text-link underline"
+          className="inline-flex min-h-6 items-center type-body text-link underline"
         >
           {t('auditLink')}
         </Link>

@@ -49,13 +49,13 @@ function LanguageChoices({ languages, language, isFallbackSaid, onPick }: Langua
   const { t } = useTranslation('websiteAdmin');
   return (
     <fieldset className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
-      <legend className="mb-2 p-0 text-sm font-semibold text-heading">
+      <legend className="mb-2 p-0 type-body font-semibold text-ink-heading">
         {t('picker.language')}
       </legend>
       {languages.map((code) => (
         <label
           key={code}
-          className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-control-border bg-surface px-3 text-[15px] text-body has-[:checked]:border-primary has-[:checked]:font-semibold has-[:checked]:text-heading"
+          className="flex min-h-11 cursor-pointer items-center gap-3 rounded-field border border-control-border bg-surface px-3 type-body text-ink-muted has-[:checked]:border-primary has-[:checked]:font-semibold has-[:checked]:text-ink-heading"
         >
           <input
             type="radio"
@@ -69,7 +69,7 @@ function LanguageChoices({ languages, language, isFallbackSaid, onPick }: Langua
           <span {...languageAttributes(code)}>{languageNameOf(code, code)}</span>
         </label>
       ))}
-      {isFallbackSaid && <p className="m-0 text-sm text-body">{t('picker.languageHint')}</p>}
+      {isFallbackSaid && <p className="m-0 type-body text-ink-muted">{t('picker.languageHint')}</p>}
     </fieldset>
   );
 }
@@ -96,7 +96,7 @@ export function PagePlacePicker({
   };
   const languages = languagesOf(marketCode);
   return (
-    <aside aria-label={t('picker.label')} className="flex flex-col gap-5">
+    <aside aria-label={t('picker.label')} className="flex flex-col gap-6">
       {isLanguageShown && (
         <LanguageChoices
           languages={languages}
@@ -126,7 +126,7 @@ export function PagePlacePicker({
             onChange(place, kept, offered);
           }}
         />
-        <p className="m-0 text-sm text-body">{t('picker.marketHint')}</p>
+        <p className="m-0 type-body text-ink-muted">{t('picker.marketHint')}</p>
       </div>
     </aside>
   );

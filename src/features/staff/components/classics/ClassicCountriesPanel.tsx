@@ -53,10 +53,13 @@ export function ClassicCountriesPanel({ work, isChanging, onChange }: ClassicCou
       aria-labelledby={`classic-countries-${work.storyId}`}
       className="flex flex-col gap-3 border-t border-border pt-3"
     >
-      <h4 id={`classic-countries-${work.storyId}`} className="m-0 text-base font-bold text-heading">
+      <h4
+        id={`classic-countries-${work.storyId}`}
+        className="m-0 type-body font-bold text-ink-heading"
+      >
         {t('classicCountries.heading')}
       </h4>
-      <p className="m-0 text-sm text-meta">{t('classicCountries.intro')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('classicCountries.intro')}</p>
       <HiddenCountriesPicker
         hidden={hidden}
         onChange={(next) => {
@@ -68,7 +71,7 @@ export function ClassicCountriesPanel({ work, isChanging, onChange }: ClassicCou
         <Button disabled={isChanging} onClick={() => void save()}>
           {t('classicCountries.save')}
         </Button>
-        <p role="status" className="m-0 text-sm text-body">
+        <p role="status" className="m-0 type-body text-ink-muted">
           {saveState === 'saved' && t('classicCountries.saved')}
           {saveState === 'failed' && t('classicCountries.failed')}
         </p>

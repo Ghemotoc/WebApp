@@ -21,10 +21,13 @@ export function DataRequestCopiesSent({ copies }: { copies: DataRequestCopySent[
   const when = (isoTime: string) => formatLocalDateTime(new Date(isoTime), i18n.language);
   return (
     <div className="flex flex-col gap-2">
-      <h3 className="m-0 text-base font-semibold text-heading">{t('copy.sentHeading')}</h3>
+      <h3 className="m-0 type-body font-semibold text-ink-heading">{t('copy.sentHeading')}</h3>
       <ul className="m-0 flex list-none flex-col p-0">
         {copies.map((copy) => (
-          <li key={copy.sentAt} className="border-b border-border py-2 text-body last:border-b-0">
+          <li
+            key={copy.sentAt}
+            className="border-b border-border py-2 text-ink-muted last:border-b-0"
+          >
             <p className="m-0">
               {t('copy.sentLine', {
                 count: copy.files.length,
@@ -32,7 +35,7 @@ export function DataRequestCopiesSent({ copies }: { copies: DataRequestCopySent[
                 until: when(copy.expiresAt),
               })}
             </p>
-            <p className="m-0 text-sm break-all text-meta">
+            <p className="m-0 type-body break-all text-ink-muted">
               {copy.files.map((file) => file.name).join(', ')}
             </p>
           </li>

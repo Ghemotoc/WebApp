@@ -32,7 +32,7 @@ function RequestCell({ request }: { request: DataRequest }) {
       >
         {request.reference}
       </Link>
-      <span className="text-sm text-meta">
+      <span className="type-body text-ink-muted">
         {request.handle === null ? t('staff.noHandle') : `@${request.handle}`}
       </span>
     </span>
@@ -76,10 +76,10 @@ export function DataRequestList({ requests }: { requests: DataRequest[] }) {
   const { headings, cellsOf } = useColumns();
   return (
     <>
-      <table className="hidden w-full border-collapse text-sm lg:table">
+      <table className="hidden w-full border-collapse type-body lg:table">
         <caption className="sr-only">{t('staff.listHeading')}</caption>
         <thead>
-          <tr className="border-b border-border text-left text-meta">
+          <tr className="border-b border-border text-left text-ink-muted">
             <th scope="col" className="py-2 pr-4 font-semibold">
               {t('staff.columns.request')}
             </th>
@@ -93,11 +93,11 @@ export function DataRequestList({ requests }: { requests: DataRequest[] }) {
         <tbody>
           {requests.map((request) => (
             <tr key={request.id} className="border-b border-border align-top">
-              <td className="py-2.5 pr-4">
+              <td className="py-3 pr-4">
                 <RequestCell request={request} />
               </td>
               {cellsOf(request).map((cell, index) => (
-                <td key={headings[index]} className="py-2.5 pr-4">
+                <td key={headings[index]} className="py-3 pr-4">
                   {cell}
                 </td>
               ))}

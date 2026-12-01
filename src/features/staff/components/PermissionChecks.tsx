@@ -41,9 +41,9 @@ export function PermissionChecks({
   const { t } = useTranslation('staff');
   return (
     <fieldset className="m-0 flex flex-col gap-1 border-0 p-0">
-      <legend className="mb-1 text-sm font-semibold text-ink">{t('roles.permissions')}</legend>
+      <legend className="mb-1 type-body font-semibold text-ink">{t('roles.permissions')}</legend>
       {allPermissions.map((permission) => (
-        <label key={permission} className="flex min-h-11 items-center gap-2 text-sm text-ink">
+        <label key={permission} className="flex min-h-11 items-center gap-2 type-body text-ink">
           <input
             type="checkbox"
             className="size-5"
@@ -54,7 +54,7 @@ export function PermissionChecks({
           {t(`permissionNames.${permission}`)}
         </label>
       ))}
-      <label className="flex min-h-11 items-center gap-2 text-sm text-ink">
+      <label className="flex min-h-11 items-center gap-2 type-body text-ink">
         <input
           type="checkbox"
           className="size-5"
@@ -64,7 +64,7 @@ export function PermissionChecks({
         />
         {t('roles.intern')}
       </label>
-      <p className="m-0 text-[13px] text-meta">{t('roles.permissionsHint')}</p>
+      <p className="m-0 type-meta text-ink-muted">{t('roles.permissionsHint')}</p>
     </fieldset>
   );
 }

@@ -10,6 +10,8 @@
  *   log (and Website, CMS-1b), the moderator gets Moderation and Users, support gets Users, the content editor gets
  *   Guides (GUIDES-4);
  * - the owner searches the audit log, exports a CSV file, and the export is itself logged;
+ * - the staff look matches the member site by day: a white page and the 4 px plum Staff strip on
+ *   the top bar with the Staff tag (S1-E11-40);
  * - every staff screen passes axe and doesn't scroll sideways at 390, 768 and 1440 px.
  * Test data: seed personas only.
  */
@@ -209,6 +211,22 @@ test.describe('admin shell (S1-E11-01)', () => {
     expect(
       Number(runSql(`select count(*) from public.audit_log where action = 'audit_log.exported'`)),
     ).toBe(exportsBefore + 1);
+  });
+
+  test('the staff look matches the member site, with the plum Staff strip (S1-E11-40)', async ({
+    browser,
+  }) => {
+    const ownerPage = await openAs(browser, 'owner', '/staff');
+    await expect(ownerPage.getByRole('heading', { level: 1 })).toBeVisible();
+    // Step 1: the page is white by day, as on member pages (staff canvas v12).
+    const frame = ownerPage.locator('[data-area="staff"]');
+    await expect(frame).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    // Step 2: a 4 px plum strip runs along the top of the top bar, with the Staff tag beside the logo.
+    const bar = ownerPage.locator('[data-area="staff"] header').first();
+    await expect(bar).toHaveCSS('border-top-width', '4px');
+    await expect(bar).toHaveCSS('border-top-color', 'rgb(72, 18, 93)');
+    await expect(bar.getByText('Staff', { exact: true })).toBeVisible();
+    await ownerPage.context().close();
   });
 
   for (const view of everyView(['/staff', '/staff/audit-log'])) {

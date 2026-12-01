@@ -30,11 +30,11 @@ function StoryCell({ story }: { story: StaffStoryRow }) {
   const { t } = useTranslation('staff');
   const writer = story.ownerHandle === null ? t('shell.noHandle') : `@${story.ownerHandle}`;
   return (
-    <span className="flex flex-col gap-0.5">
+    <span className="flex flex-col gap-1">
       <Link to={`/staff/stories/${story.id}`} className="font-semibold text-link underline">
         {story.title}
       </Link>
-      <span className="text-sm text-meta">
+      <span className="type-body text-ink-muted">
         {writer}
         {story.ownerIsMinor && <> · {t('stories.under18')}</>}
         {story.ownerStatus !== 'active' && <> · {t(`users.statuses.${story.ownerStatus}`)}</>}
@@ -51,14 +51,14 @@ function StoryCell({ story }: { story: StaffStoryRow }) {
 function ReportsCell({ story }: { story: StaffStoryRow }) {
   const { t } = useTranslation('staff');
   return (
-    <span className="flex flex-col items-start gap-0.5">
+    <span className="flex flex-col items-start gap-1">
       {story.openReports > 0 ? (
         <InfoPill tone="gold">{t('stories.openCount', { count: story.openReports })}</InfoPill>
       ) : (
         <span>0</span>
       )}
       {story.closedReports > 0 && (
-        <span className="text-sm text-meta">
+        <span className="type-body text-ink-muted">
           {t('stories.closedCount', { count: story.closedReports })}
         </span>
       )}
@@ -114,10 +114,10 @@ function StoriesTable({ stories }: { stories: StaffStoryRow[] }) {
   const { t } = useTranslation('staff');
   const { headings, cellsOf } = useColumns();
   return (
-    <table className="hidden w-full border-collapse text-sm xl:table">
+    <table className="hidden w-full border-collapse type-body xl:table">
       <caption className="sr-only">{t('stories.resultsHeading')}</caption>
       <thead>
-        <tr className="border-b border-border text-left text-meta">
+        <tr className="border-b border-border text-left text-ink-muted">
           {[t('stories.columns.story'), ...headings].map((heading) => (
             <th key={heading} scope="col" className="py-2 pr-4 font-semibold">
               {heading}
@@ -128,11 +128,11 @@ function StoriesTable({ stories }: { stories: StaffStoryRow[] }) {
       <tbody>
         {stories.map((story) => (
           <tr key={story.id} className="border-b border-border align-top">
-            <td className="max-w-[220px] py-2.5 pr-4">
+            <td className="max-w-[220px] py-3 pr-4">
               <StoryCell story={story} />
             </td>
             {cellsOf(story).map((cell, index) => (
-              <td key={headings[index]} className="py-2.5 pr-4">
+              <td key={headings[index]} className="py-3 pr-4">
                 {cell}
               </td>
             ))}

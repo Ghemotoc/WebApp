@@ -59,11 +59,11 @@ function StoryCell({ story }: { story: FeaturedCandidate }) {
   const { t } = useTranslation('staff');
   const writer = story.writerHandle === null ? t('shell.noHandle') : `@${story.writerHandle}`;
   return (
-    <span className="flex flex-col gap-0.5">
+    <span className="flex flex-col gap-1">
       <Link to={`/s/${story.slug}`} className="font-semibold text-link underline">
         {story.title}
       </Link>
-      <span className="text-sm text-meta">
+      <span className="type-body text-ink-muted">
         {writer}
         {story.isNewWriter && <> · {t('featured.newWriter')}</>}
       </span>
@@ -82,10 +82,10 @@ export function FeaturedTable(props: FeaturedTableProps) {
   const { headings, cellsOf } = featuredColumns(t, words.date);
   return (
     <>
-      <table className="hidden w-full border-collapse text-sm xl:table">
+      <table className="hidden w-full border-collapse type-body xl:table">
         <caption className="sr-only">{t('featured.tableCaption')}</caption>
         <thead>
-          <tr className="border-b border-border text-left text-meta">
+          <tr className="border-b border-border text-left text-ink-muted">
             {[t('featured.columns.pick'), t('featured.columns.story'), ...headings].map(
               (heading) => (
                 <th key={heading} scope="col" className="py-2 pr-4 font-semibold">
@@ -101,11 +101,11 @@ export function FeaturedTable(props: FeaturedTableProps) {
               <td className="pr-2">
                 <PickBox story={story} props={props} />
               </td>
-              <td className="max-w-[240px] py-2.5 pr-4">
+              <td className="max-w-[240px] py-3 pr-4">
                 <StoryCell story={story} />
               </td>
               {cellsOf(story).map((cell, index) => (
-                <td key={headings[index]} className="py-2.5 pr-4">
+                <td key={headings[index]} className="py-3 pr-4">
                   {cell}
                 </td>
               ))}

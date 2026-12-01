@@ -43,7 +43,7 @@ export function LandingPreview({ content, pageType, pictures }: LandingPreviewPr
   const [language, setLanguage] = useState<LandingLanguage>('ro');
   return (
     <section aria-labelledby="landing-preview-heading" className="flex min-w-0 flex-col gap-3">
-      <h3 id="landing-preview-heading" className="m-0 font-heading text-lg font-bold text-heading">
+      <h3 id="landing-preview-heading" className="m-0 type-subheading text-ink-heading">
         {t('editor.preview')}
       </h3>
       <div className="flex flex-wrap gap-2">

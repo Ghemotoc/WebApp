@@ -79,7 +79,7 @@ export function ClassicStoryFields({ details, onChange }: ClassicFieldsProps) {
   const { t } = useTranslation('staff');
   return (
     <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
-      <legend className="mb-2 font-heading text-lg font-bold text-heading">
+      <legend className="mb-2 type-subheading text-ink-heading">
         {t('classics.form.storyLegend')}
       </legend>
       <TextInput

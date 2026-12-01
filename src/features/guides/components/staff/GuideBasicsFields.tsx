@@ -129,9 +129,9 @@ function GuideShowingFields({ guide, labelOf, problemOf, onChange }: GuideFields
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
-        <legend className="mb-2 text-sm font-semibold text-ink">{labelOf('picks')}</legend>
+        <legend className="mb-2 type-body font-semibold text-ink">{labelOf('picks')}</legend>
         {guidePickPlaces.map((place) => (
-          <label key={place} className="flex min-h-6 items-center gap-2 text-body">
+          <label key={place} className="flex min-h-6 items-center gap-2 text-ink-muted">
             <input
               type="checkbox"
               className="size-5"

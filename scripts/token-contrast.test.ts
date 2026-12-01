@@ -232,7 +232,8 @@ describe('design token contrast', () => {
     expect(themes.night.get('pill-gold-text')).toBe('#fff4e4');
     expect(themes.night.get('quiet-pressed-bg')).toBe('#f2f2f3');
     expect(themes.night.get('quiet-pressed-text')).toBe('#0e0e10');
-    expect(themes.staffLight.get('body')).toBe('#4f443a');
+    // Staff by day take the member muted text since S1-E11-40 (staff look matches the member site).
+    expect(themes.staffLight.get('body')).toBe('#4a3e60');
   });
 
   it('draws eyebrows in the heading colour by day and white at night, never gold (one colour set for text, Robert, 23 Nov 2026)', () => {
@@ -370,11 +371,19 @@ describe('design token contrast', () => {
     }
   });
 
-  it('keeps purple out of the staff area', () => {
-    const staffColours = [...staffLightTokens.values(), ...staffNightTokens.values()];
-    expect(staffColours).not.toContain('#672786');
-    expect(staffColours).not.toContain('#48125d');
-    expect(staffColours).not.toContain('#2a0e33');
+  it('draws the staff area by day in the member colours, with the plum Staff strip (S1-E11-40)', () => {
+    // Staff redesign, approved by Robert 27 Nov 2026, 18:36 UTC (staff canvas v12).
+    expect(themes.staffLight.get('paper')).toBe('#ffffff');
+    expect(themes.staffLight.get('surface-box')).toBe('#f4f0ec');
+    expect(themes.staffLight.get('line-box')).toBe('#e4dcd3');
+    expect(themes.staffLight.get('plum-to')).toBe('#48125d');
+    expect(themes.staffLight.get('staff-strip')).toBe('#48125d');
+  });
+
+  it('keeps purple out of the staff area at night', () => {
+    const staffNightColours = [...themes.staffNight.values()];
+    expect(staffNightColours).not.toContain('#672786');
+    expect(staffNightColours).not.toContain('#48125d');
   });
 
   it('never uses gold as small text on light backgrounds (it reaches only about 1.6:1 on paper)', () => {
@@ -494,17 +503,23 @@ describe('design token contrast', () => {
   });
 
   it('reaches the high contrast lines in the staff area too, with no purple', () => {
-    const staffDay = layered(
-      highContrastTokens(highContrastLight, layered(lightTokens, staffLightTokens)),
-      readTokenBlock("[data-contrast='more'] [data-area='staff']"),
-    );
-    const staffNight = layered(
-      highContrastTokens(
-        highContrastNight,
-        layered(nightTokens, staffLightTokens, staffNightTokens),
+    // The staff blocks declare a few references of their own (--thread: var(--accent)), which the
+    // browser works out on the staff root, so they are answered after the staff layer (S1-E11-40).
+    const staffDay = resolveReferences(
+      layered(
+        highContrastTokens(highContrastLight, layered(lightTokens, staffLightTokens)),
+        readTokenBlock("[data-contrast='more'] [data-area='staff']"),
       ),
-      readTokenBlock("[data-contrast='more'] [data-area='staff']"),
-      readTokenBlock("[data-contrast='more'][data-theme='night'] [data-area='staff']"),
+    );
+    const staffNight = resolveReferences(
+      layered(
+        highContrastTokens(
+          highContrastNight,
+          layered(nightTokens, staffLightTokens, staffNightTokens),
+        ),
+        readTokenBlock("[data-contrast='more'] [data-area='staff']"),
+        readTokenBlock("[data-contrast='more'][data-theme='night'] [data-area='staff']"),
+      ),
     );
     expect(failingHighContrastPairs(staffDay)).toEqual([]);
     expect(failingHighContrastPairs(staffNight)).toEqual([]);

@@ -80,8 +80,8 @@ function WebsiteTabs({ current }: { current: string | undefined }) {
               to={tab.href}
               aria-current={tab.area === current ? 'page' : undefined}
               className={cn(
-                'inline-flex h-11 items-center rounded-full border border-control-border px-5 text-sm font-semibold no-underline',
-                tab.area === current ? 'bg-primary text-on-primary' : 'bg-surface text-heading',
+                'inline-flex h-11 items-center rounded-full border border-control-border px-6 type-body font-semibold no-underline',
+                tab.area === current ? 'bg-primary text-on-primary' : 'bg-surface text-ink-heading',
               )}
             >
               {t(tab.labelKey)}
@@ -113,7 +113,7 @@ function WebsiteEditors({ area }: { area: string | undefined }) {
   if (area === 'emails') {
     return (
       <div className="flex flex-col gap-4">
-        <p className="m-0 max-w-[760px] text-body">{t('emails.intro')}</p>
+        <p className="m-0 max-w-[760px] text-ink-muted">{t('emails.intro')}</p>
         <InterfaceTextTab namespaces={emailNamespaces} />
       </div>
     );
@@ -179,15 +179,15 @@ export function WebsiteAdminPage() {
   // flat themes bundle) opens the Home page tab instead of an empty page.
   if (!tabs.some((tab) => tab.area === area)) return <Navigate to="/staff/website" replace />;
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-10">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-12">
       <title>{t('documentTitle')}</title>
       <div className="flex max-w-[760px] flex-col gap-2">
         <Eyebrow>{t('eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">{t('heading')}</h1>
-        <p className="m-0 text-body">{t('intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('intro')}</p>
         <Link
           to="/staff/audit-log?action=website."
-          className="inline-flex min-h-6 items-center text-sm text-link underline"
+          className="inline-flex min-h-6 items-center type-body text-link underline"
         >
           {t('auditLink')}
         </Link>

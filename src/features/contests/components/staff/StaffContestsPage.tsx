@@ -39,9 +39,9 @@ function ContestRow({ contest }: { contest: StaffContest }) {
           {name === '' ? t('staff.unnamed') : name}
         </Link>
       </td>
-      <td className="py-3 pr-4 text-body">/c/{contest.pageSlug}</td>
-      <td className="py-3 pr-4 text-body">{window}</td>
-      <td className="py-3 text-body">
+      <td className="py-3 pr-4 text-ink-muted">/c/{contest.pageSlug}</td>
+      <td className="py-3 pr-4 text-ink-muted">{window}</td>
+      <td className="py-3 text-ink-muted">
         {contest.openedAt === null ? t('staff.status.draft') : t('staff.status.open')}
       </td>
     </tr>
@@ -51,13 +51,13 @@ function ContestRow({ contest }: { contest: StaffContest }) {
 /** The table of contests, or a line saying there are none. */
 function ContestList({ contests }: { contests: StaffContest[] }) {
   const { t } = useContestTranslation();
-  if (contests.length === 0) return <p className="m-0 text-body">{t('staff.empty')}</p>;
+  if (contests.length === 0) return <p className="m-0 text-ink-muted">{t('staff.empty')}</p>;
   return (
     <div className="overflow-x-auto">
-      <table className="w-full border-collapse text-left text-sm">
+      <table className="w-full border-collapse text-left type-body">
         <caption className="sr-only">{t('staff.listHeading')}</caption>
         <thead>
-          <tr className="text-meta">
+          <tr className="text-ink-muted">
             <th scope="col" className="pb-2 pr-4 font-semibold">
               {t('staff.columns.name')}
             </th>
@@ -92,14 +92,12 @@ export function StaffContestsPage() {
   const navigate = useNavigate();
   const staff = useStaffContests();
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('staff.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{t('staff.eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-          {t('staff.heading')}
-        </h1>
-        <p className="m-0 text-body">{t('staff.intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('staff.heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('staff.intro')}</p>
       </div>
       <div className="flex max-w-[960px] flex-col gap-6">
         <NewContestForm
@@ -107,10 +105,7 @@ export function StaffContestsPage() {
           onCreated={(contestId) => void navigate(`/staff/contests/${contestId}`)}
         />
         <section aria-labelledby="contest-list-heading" className="flex flex-col gap-3">
-          <h2
-            id="contest-list-heading"
-            className="m-0 font-heading text-[22px] font-bold text-heading"
-          >
+          <h2 id="contest-list-heading" className="m-0 type-heading text-ink-heading">
             {t('staff.listHeading')}
           </h2>
           {staff.contests.isError && <Notice tone="error">{t('staff.loadFailed')}</Notice>}

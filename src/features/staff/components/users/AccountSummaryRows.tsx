@@ -39,7 +39,7 @@ function EmailValue({ summary, account }: { summary: AccountSummary; account: Ac
         </Button>
       )}
       {account.emailFailed && (
-        <span role="alert" className="text-sm text-destructive">
+        <span role="alert" className="type-body text-destructive">
           {t('users.account.emailFailed')}
         </span>
       )}

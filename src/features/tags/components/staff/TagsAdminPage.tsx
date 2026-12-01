@@ -43,8 +43,10 @@ function TagViews({ current }: { current: TagQueueView }) {
               to={item.href}
               aria-current={item.view === current ? 'page' : undefined}
               className={cn(
-                'inline-flex h-11 items-center rounded-full border border-control-border px-5 text-sm font-semibold no-underline',
-                item.view === current ? 'bg-primary text-on-primary' : 'bg-surface text-heading',
+                'inline-flex h-11 items-center rounded-full border border-control-border px-6 type-body font-semibold no-underline',
+                item.view === current
+                  ? 'bg-primary text-on-primary'
+                  : 'bg-surface text-ink-heading',
               )}
             >
               {t(item.labelKey)}
@@ -86,16 +88,16 @@ export function TagsAdminPage() {
   const queue = useTagQueue(view);
   const isEmpty = !queue.isLoading && queue.loadFailure === null && queue.tags.length === 0;
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-10">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-12">
       <title>{t('documentTitle')}</title>
       <div className="flex max-w-[760px] flex-col gap-2">
         <Eyebrow>{t('eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">{t('heading')}</h1>
-        <p className="m-0 text-body">{t('intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('intro')}</p>
       </div>
       <TagViews current={view} />
       <QueueFeedback queue={queue} />
-      {isEmpty && <p className="m-0 text-body">{t(`empty.${view}`)}</p>}
+      {isEmpty && <p className="m-0 text-ink-muted">{t(`empty.${view}`)}</p>}
       <ul className="m-0 flex max-w-[860px] list-none flex-col p-0">
         {queue.tags.map((tag) => (
           <TagDecisionRow key={`${view}-${tag.id}`} tag={tag} view={view} queue={queue} />

@@ -40,11 +40,11 @@ export function LandingVersionHistory({ versions, state }: LandingVersionHistory
   const published = versions.filter((version) => version.status === 'published');
   return (
     <section aria-labelledby="landing-history-heading" className="flex flex-col gap-2">
-      <h3 id="landing-history-heading" className="m-0 font-heading text-lg font-bold text-heading">
+      <h3 id="landing-history-heading" className="m-0 type-subheading text-ink-heading">
         {t('editor.history.heading')}
       </h3>
       {published.length === 0 && (
-        <p className="m-0 text-sm text-meta">{t('editor.history.none')}</p>
+        <p className="m-0 type-body text-ink-muted">{t('editor.history.none')}</p>
       )}
       <ul className="m-0 flex list-none flex-col p-0">
         {published.map((version) => {
@@ -53,9 +53,9 @@ export function LandingVersionHistory({ versions, state }: LandingVersionHistory
           return (
             <li
               key={version.id}
-              className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline py-2 text-sm"
+              className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline py-2 type-body"
             >
-              <span className="min-w-0 text-body">
+              <span className="min-w-0 text-ink-muted">
                 {t('editor.history.version', {
                   date: showFrom,
                   published:
@@ -64,11 +64,11 @@ export function LandingVersionHistory({ versions, state }: LandingVersionHistory
                       : formatLocalDateTime(new Date(version.publishedAt), language),
                 })}
                 {version.takeDownOn !== null && (
-                  <span className="block text-meta">
+                  <span className="block text-ink-muted">
                     {t('editor.history.takenDown', { date: dayOf(version.takeDownOn, language) })}
                   </span>
                 )}
-                <span className="block text-meta" lang="ro">
+                <span className="block text-ink-muted" lang="ro">
                   {hero === undefined ? '' : wordsOf(hero, 'ro', 'title')}
                 </span>
               </span>

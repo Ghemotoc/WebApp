@@ -48,9 +48,9 @@ export function ForumForm({ formKey, initial, forums, admin, onClose }: ForumFor
   return (
     <form
       onSubmit={(event) => void handleSubmit(event)}
-      className="flex flex-col gap-5 rounded-card border border-border bg-surface p-5"
+      className="flex flex-col gap-6 rounded-card border border-border bg-surface p-6"
     >
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-2">
         {Object.entries(values.names).map(([code, name]) => (
           <ForumNameFields
             key={code}

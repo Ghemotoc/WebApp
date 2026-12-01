@@ -17,7 +17,7 @@ export function ProblemList({ problems }: { problems: string[] }) {
   const { t } = useContestTranslation();
   if (problems.length === 0) return null;
   return (
-    <ul className="m-0 flex flex-col gap-1 pl-5 text-sm">
+    <ul className="m-0 flex flex-col gap-1 pl-6 type-body">
       {problems.map((problem) => (
         <li key={problem}>
           {t(`staff.editor.problems.${problem}`, {

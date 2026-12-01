@@ -40,12 +40,10 @@ function AreaGroup({ entry }: { entry: StaffPageGroup }) {
           <li key={page.href}>
             <Link
               to={page.href}
-              className="flex min-h-24 flex-col gap-1 rounded-card border border-border bg-surface p-5 no-underline shadow-card hover:bg-tint"
+              className="flex min-h-24 flex-col gap-1 rounded-card border border-border bg-surface p-6 no-underline shadow-card hover:bg-tint"
             >
-              <span className="font-heading text-xl font-bold text-heading">
-                {t(page.labelKey)}
-              </span>
-              <span className="text-sm text-meta">{t(page.descriptionKey)}</span>
+              <span className="type-subheading text-ink-heading">{t(page.labelKey)}</span>
+              <span className="type-body text-ink-muted">{t(page.descriptionKey)}</span>
             </Link>
           </li>
         ))}
@@ -65,20 +63,20 @@ export function StaffHomePage() {
   const groups = groupStaffPages(pagesForAreas(access.areas.map((area) => area.area)));
 
   return (
-    <PageContainer className="flex flex-col gap-8 pt-8 pb-7 lg:pt-6">
+    <PageContainer className="flex flex-col gap-8 pt-8 pb-8 lg:pt-6">
       <title>{t('home.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{t('shell.eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">{t('home.heading')}</h1>
-        <p className="m-0 text-body">{t('home.intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('home.heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('home.intro')}</p>
       </div>
       <StaffDashboardTiles />
       <PictureOpeningsPanel />
       {groups.length === 0 ? (
-        <p className="m-0 max-w-[720px] text-body">{t('home.noAreas')}</p>
+        <p className="m-0 max-w-[720px] text-ink-muted">{t('home.noAreas')}</p>
       ) : (
-        <section aria-labelledby="staff-home-areas" className="flex flex-col gap-5">
-          <h2 id="staff-home-areas" className="m-0 font-heading text-2xl font-bold text-heading">
+        <section aria-labelledby="staff-home-areas" className="flex flex-col gap-6">
+          <h2 id="staff-home-areas" className="m-0 type-heading text-ink-heading">
             {t('home.areasHeading')}
           </h2>
           {groups.map((entry) => (

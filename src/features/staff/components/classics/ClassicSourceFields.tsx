@@ -99,13 +99,13 @@ export function ClassicSourceFields({ details, onChange }: ClassicFieldsProps) {
   );
   return (
     <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
-      <legend className="mb-2 font-heading text-lg font-bold text-heading">
+      <legend className="mb-2 type-subheading text-ink-heading">
         {t('classics.form.sourceLegend')}
       </legend>
       <KindAndLanguage details={details} onChange={onChange} />
       {field('sourceTitle')}
       {field('sourceUrl', 'url')}
-      <p className="m-0 text-sm text-meta">{t('classics.form.translatorHint')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('classics.form.translatorHint')}</p>
       {field('translatorName')}
       <TranslationRightsSelect
         id="classic-translation-rights"

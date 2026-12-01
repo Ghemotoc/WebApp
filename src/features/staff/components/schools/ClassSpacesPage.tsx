@@ -33,7 +33,7 @@ function ClassSpacesBody() {
   const read = useStaffClassSpaces();
   const failure = staffClassFailureOf(read.error);
   if (failure?.failure === 'not_allowed') {
-    return <p className="m-0 text-body">{t('classSpaces.notAllowed')}</p>;
+    return <p className="m-0 text-ink-muted">{t('classSpaces.notAllowed')}</p>;
   }
   if (failure !== null)
     return <Notice tone="error">{t('classSpaces.failures.unreachable')}</Notice>;
@@ -42,11 +42,11 @@ function ClassSpacesBody() {
     <>
       <NewClassSpaceForm />
       <section aria-labelledby="class-list-heading" className="flex flex-col gap-4">
-        <h2 id="class-list-heading" className="m-0 font-heading text-2xl font-bold text-heading">
+        <h2 id="class-list-heading" className="m-0 type-heading text-ink-heading">
           {t('classSpaces.listTitle')}
         </h2>
         {read.data.length === 0 ? (
-          <p className="m-0 text-body">{t('classSpaces.none')}</p>
+          <p className="m-0 text-ink-muted">{t('classSpaces.none')}</p>
         ) : (
           <ul className="m-0 flex list-none flex-col gap-4 p-0">
             {read.data.map((space) => (
@@ -67,14 +67,12 @@ function ClassSpacesBody() {
 export function ClassSpacesPage() {
   const { t } = useTranslation('staff');
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('classSpaces.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{t('classSpaces.eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-          {t('classSpaces.heading')}
-        </h1>
-        <p className="m-0 text-body">{t('classSpaces.intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('classSpaces.heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('classSpaces.intro')}</p>
       </div>
       <SchoolsTabs />
       <div className="flex max-w-[860px] flex-col gap-6">

@@ -43,8 +43,8 @@ function StatusText({ space }: { space: StaffClassSpace }) {
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-wrap gap-x-4 gap-y-1 border-b border-border py-2 last:border-b-0">
-      <dt className="min-w-[120px] text-sm font-semibold text-heading">{label}</dt>
-      <dd className="m-0 text-sm text-body">{children}</dd>
+      <dt className="min-w-[120px] type-body font-semibold text-ink-heading">{label}</dt>
+      <dd className="m-0 type-body text-ink-muted">{children}</dd>
     </div>
   );
 }
@@ -59,8 +59,8 @@ export function StaffClassCard({ space }: { space: StaffClassSpace }) {
   const { t } = useTranslation('staff');
   const [isEditingSchool, setIsEditingSchool] = useState(false);
   return (
-    <li className="flex flex-col gap-3 rounded-card border border-border bg-surface p-5">
-      <h3 className="m-0 font-heading text-xl font-bold text-heading">
+    <li className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6">
+      <h3 className="m-0 type-subheading text-ink-heading">
         <Link to={`/spaces/${space.slug}`}>{space.name}</Link>
       </h3>
       <dl className="m-0 flex flex-col">

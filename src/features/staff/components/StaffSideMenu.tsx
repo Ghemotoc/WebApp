@@ -21,10 +21,10 @@ import { groupStaffPages, type StaffAreaPage } from '../staffAreas';
 /** A menu link's classes: plum, bold and with a gold bar when it is the page being shown. */
 function menuLinkClasses({ isActive }: { isActive: boolean }): string {
   const shared =
-    'flex min-h-11 items-center rounded-lg border-l-4 px-3 text-[15px] no-underline hover:bg-tint';
+    'flex min-h-11 items-center rounded-field border-l-4 px-3 type-body no-underline hover:bg-tint';
   return isActive
-    ? `${shared} border-gold bg-tint font-bold text-heading`
-    : `${shared} border-transparent text-body`;
+    ? `${shared} border-gold bg-tint font-bold text-ink-heading`
+    : `${shared} border-transparent text-ink-muted`;
 }
 
 /**
@@ -54,7 +54,7 @@ export function StaffSideMenu({ pages }: { pages: StaffAreaPage[] }) {
         aria-expanded={isOpen}
         aria-controls="staff-side-menu-groups"
         onClick={() => setIsOpen((open) => !open)}
-        className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-(--control-border) bg-surface px-4 font-semibold text-heading lg:hidden"
+        className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-(--control-border) bg-surface px-4 font-semibold text-ink-heading lg:hidden"
       >
         {tStaff('menu.toggle')}
         {/* The chevron turns over while the menu is open (a plain icon, DoD design rules). */}
@@ -63,15 +63,15 @@ export function StaffSideMenu({ pages }: { pages: StaffAreaPage[] }) {
       {/* Step 3: the groups, each with its heading and links. */}
       <div id="staff-side-menu-groups" className={isOpen ? 'block' : 'hidden lg:block'}>
         {groups.length === 0 ? (
-          <p className="m-0 text-sm text-meta">{tStaff('menu.empty')}</p>
+          <p className="m-0 type-body text-ink-muted">{tStaff('menu.empty')}</p>
         ) : (
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-6">
             {groups.map((entry) => (
               <section key={entry.group} aria-labelledby={`staff-menu-group-${entry.group}`}>
-                <h2 id={`staff-menu-group-${entry.group}`} className="eyebrow m-0 mb-1.5 px-3">
+                <h2 id={`staff-menu-group-${entry.group}`} className="eyebrow m-0 mb-2 px-3">
                   {tStaff(`menuGroups.${entry.group}`)}
                 </h2>
-                <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
+                <ul className="m-0 flex list-none flex-col gap-1 p-0">
                   {entry.pages.map((page) => (
                     <li key={page.href}>
                       <NavLink to={page.href} className={menuLinkClasses}>

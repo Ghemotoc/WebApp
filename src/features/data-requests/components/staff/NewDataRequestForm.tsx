@@ -127,7 +127,7 @@ export function NewDataRequestForm() {
   }
 
   return (
-    <form className="flex flex-col gap-5" onSubmit={handleSubmit} noValidate>
+    <form className="flex flex-col gap-6" onSubmit={handleSubmit} noValidate>
       <DataRequestPersonPicker pickedUserId={userId} onPick={fields.setUserId} />
       <RequestKindFields
         requestType={requestType}

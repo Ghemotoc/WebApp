@@ -72,7 +72,7 @@ export function GuideEntryList({ tab, entries, onEdit, onNew }: GuideEntryListPr
       <div>
         <Button onClick={() => onNew(newKind)}>{t(`new.${newKind}`)}</Button>
       </div>
-      {entries.length === 0 && <p className="m-0 text-meta">{t(`empty.${tab}`)}</p>}
+      {entries.length === 0 && <p className="m-0 text-ink-muted">{t(`empty.${tab}`)}</p>}
       <ul className="m-0 flex list-none flex-col p-0">
         {entries.map((entry) => {
           const title = titleOfContent(newestContentOf(entry)) || t('row.untitled');
@@ -83,7 +83,7 @@ export function GuideEntryList({ tab, entries, onEdit, onNew }: GuideEntryListPr
             >
               <span className="min-w-0 flex-1">
                 <span className="block break-words font-semibold text-ink">{title}</span>
-                <span className="block text-sm text-meta">
+                <span className="block type-body text-ink-muted">
                   /{entry.entryKey} · {stateWordsOf(entry, tab)}
                 </span>
               </span>

@@ -29,7 +29,8 @@ import { useWriterFollowPicks } from '../../hooks/useWriterFollowPicks';
  */
 function CurrentPicks({ picks }: { picks: WriterFollowPick[] }) {
   const { t } = useTranslation('staff');
-  if (picks.length === 0) return <p className="m-0 text-body">{t('featured.writers.automatic')}</p>;
+  if (picks.length === 0)
+    return <p className="m-0 text-ink-muted">{t('featured.writers.automatic')}</p>;
   return (
     <ol className="m-0 list-none p-0" aria-label={t('featured.writers.currentLabel')}>
       {picks.map((pick, index) => (
@@ -37,12 +38,12 @@ function CurrentPicks({ picks }: { picks: WriterFollowPick[] }) {
           key={pick.handle}
           className="flex flex-wrap items-center gap-2 border-b border-hairline py-2"
         >
-          <span className="w-6 text-meta">{index + 1}.</span>
-          <span className="font-semibold break-words text-heading">{pick.displayName}</span>
-          <span className="text-meta">@{pick.handle}</span>
+          <span className="w-6 text-ink-muted">{index + 1}.</span>
+          <span className="font-semibold break-words text-ink-heading">{pick.displayName}</span>
+          <span className="text-ink-muted">@{pick.handle}</span>
           {/* Plain words, not a pill: no new file uses InfoPill (design rules guard). */}
           {!pick.mayShow && (
-            <span className="font-semibold text-meta">{t('featured.writers.cannotShow')}</span>
+            <span className="font-semibold text-ink-muted">{t('featured.writers.cannotShow')}</span>
           )}
         </li>
       ))}
@@ -124,17 +125,17 @@ export function WriterFollowSection() {
   return (
     <section
       aria-labelledby="featured-writers-heading"
-      className="flex max-w-[820px] flex-col gap-4 rounded-card border border-border bg-surface p-5"
+      className="flex max-w-[820px] flex-col gap-4 rounded-card border border-border bg-surface p-6"
     >
-      <h2 id="featured-writers-heading" className="m-0 font-heading text-xl font-bold text-heading">
+      <h2 id="featured-writers-heading" className="m-0 type-subheading text-ink-heading">
         {t('featured.writers.heading')}
       </h2>
-      <p className="m-0 text-body">{t('featured.writers.intro')}</p>
+      <p className="m-0 text-ink-muted">{t('featured.writers.intro')}</p>
       {state.loadFailure !== null && (
         <Notice tone="error">{t('featured.writers.failures.unreachable')}</Notice>
       )}
       {state.picks === null && state.loadFailure === null && (
-        <p className="m-0 text-body">{t('featured.writers.loading')}</p>
+        <p className="m-0 text-ink-muted">{t('featured.writers.loading')}</p>
       )}
       {state.picks !== null && (
         <>

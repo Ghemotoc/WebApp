@@ -62,7 +62,7 @@ export function CustomRoleAreaList({ assignable, chosen, onChange }: CustomRoleA
   return (
     <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
       <legend className="eyebrow mb-1 p-0">{t('customRoles.areasLegend')}</legend>
-      <p id="custom-role-areas-hint" className="m-0 text-sm text-meta">
+      <p id="custom-role-areas-hint" className="m-0 type-body text-ink-muted">
         {t('customRoles.areasHint')}
       </p>
       <ul className="m-0 flex list-none flex-col p-0">
@@ -82,7 +82,7 @@ export function CustomRoleAreaList({ assignable, chosen, onChange }: CustomRoleA
               className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-2 last:border-b-0"
             >
               {/* The drop-down carries the same name for screen readers, so this copy is hidden from them. */}
-              <span aria-hidden="true" className="text-body">
+              <span aria-hidden="true" className="text-ink-muted">
                 {t(`areaNames.${entry.area}`, { defaultValue: entry.area })}
               </span>
               <Select

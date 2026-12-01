@@ -61,7 +61,7 @@ function AddEdition({
 }) {
   const { t } = useTranslation('staff');
   if (languageChoices.length === 0) {
-    return <p className="m-0 text-body">{t('classics.editions.noLanguagesLeft')}</p>;
+    return <p className="m-0 text-ink-muted">{t('classics.editions.noLanguagesLeft')}</p>;
   }
   const initial: EditionValues = {
     // RTL-2: the language is typed from 7,863, so none is chosen to start with.
@@ -83,9 +83,7 @@ function AddEdition({
 
   return (
     <div className="flex flex-col gap-3 border-t border-border pt-4">
-      <h4 className="m-0 font-heading text-lg font-bold text-heading">
-        {t('classics.editions.form.legend')}
-      </h4>
+      <h4 className="m-0 type-subheading text-ink-heading">{t('classics.editions.form.legend')}</h4>
       <ClassicEditionForm
         formId={`new-${work.storyId}`}
         initial={initial}
@@ -122,7 +120,7 @@ export function ClassicEditionsPanel({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
           <Eyebrow>{t('classics.editions.eyebrow')}</Eyebrow>
-          <h4 id={headingId} className="m-0 font-heading text-lg font-bold text-heading">
+          <h4 id={headingId} className="m-0 type-subheading text-ink-heading">
             {t('classics.editions.heading')}
           </h4>
         </div>

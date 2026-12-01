@@ -33,10 +33,10 @@ function CreativeDetails({ campaign }: { campaign: StaffCampaign }) {
     { key: 'code', label: t('review.codeLabel'), value: campaign.discount_code, lang: undefined },
   ].filter((row) => row.value !== '');
   return (
-    <dl className="m-0 flex flex-col text-sm">
+    <dl className="m-0 flex flex-col type-body">
       {rows.map((row) => (
         <div key={row.key} className="flex gap-3 border-b border-hairline py-2 last:border-b-0">
-          <dt className="w-32 shrink-0 text-meta">
+          <dt className="w-32 shrink-0 text-ink-muted">
             {row.label}
             {row.lang !== undefined && ` (${row.lang})`}
           </dt>
@@ -60,9 +60,9 @@ function ReviewChecks(props: { ticked: ReviewCheck[]; onChange: (ticked: ReviewC
     );
   return (
     <fieldset className="m-0 flex flex-col gap-1 border-0 p-0">
-      <legend className="mb-1 text-sm font-semibold text-ink">{t('review.checksLegend')}</legend>
+      <legend className="mb-1 type-body font-semibold text-ink">{t('review.checksLegend')}</legend>
       {reviewChecks.map((check) => (
-        <label key={check} className="flex min-h-11 items-center gap-3 text-sm text-ink">
+        <label key={check} className="flex min-h-11 items-center gap-3 type-body text-ink">
           <input
             type="checkbox"
             className="h-5 w-5 shrink-0"
@@ -98,10 +98,10 @@ export function ReviewCard({ campaign, onDecide, isRunning }: ReviewCardProps) {
   const decide = (decision: CampaignReview['decision']) =>
     onDecide({ campaignId: campaign.id, decision, checks: ticked, note });
   return (
-    <li className="flex flex-col gap-4 rounded-2xl border border-hairline p-4">
+    <li className="flex flex-col gap-4 rounded-card border border-hairline p-4">
       <div className="flex flex-col gap-1">
-        <h3 className="m-0 font-heading text-lg font-bold text-heading">{campaign.name}</h3>
-        <p className="m-0 text-sm text-meta">
+        <h3 className="m-0 type-subheading text-ink-heading">{campaign.name}</h3>
+        <p className="m-0 type-body text-ink-muted">
           {t('review.summary', {
             sponsor: campaign.sponsor_name,
             placement: t(`placements.${campaign.placement}`),

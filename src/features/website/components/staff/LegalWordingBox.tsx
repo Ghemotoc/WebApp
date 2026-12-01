@@ -26,7 +26,7 @@ export function LegalWordingBox({ isLegal, onChange }: LegalWordingBoxProps) {
   const id = useId();
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="inline-flex min-h-6 items-center gap-2 text-sm text-ink">
+      <label htmlFor={id} className="inline-flex min-h-6 items-center gap-2 type-body text-ink">
         <input
           id={id}
           type="checkbox"

@@ -60,7 +60,7 @@ function LayoutPicker({ layout, onPick }: { layout: string; onPick: (layout: str
         onChange={onPick}
         options={options}
       />
-      <p id="new-landing-page-layout-hint" className="m-0 max-w-[420px] text-sm text-meta">
+      <p id="new-landing-page-layout-hint" className="m-0 max-w-[420px] type-body text-ink-muted">
         {t(`layouts.hints.${layout}`)}
       </p>
     </div>
@@ -118,12 +118,9 @@ export function NewLandingPageForm({ list, onCreated }: NewLandingPageFormProps)
       noValidate
       aria-labelledby="new-landing-page-heading"
       onSubmit={(event) => void form.submit(event)}
-      className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5"
+      className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6"
     >
-      <h2
-        id="new-landing-page-heading"
-        className="m-0 font-heading text-[20px] font-bold text-heading"
-      >
+      <h2 id="new-landing-page-heading" className="m-0 type-subheading text-ink-heading">
         {t('list.newHeading')}
       </h2>
       <div className="flex flex-wrap items-end gap-4">

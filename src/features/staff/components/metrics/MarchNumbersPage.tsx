@@ -43,7 +43,7 @@ function MarchTargets({ numbers }: { numbers: MarchNumbers }) {
   const { t } = useTranslation('staff');
   return (
     <section aria-label={t('metrics.targetsLabel')} className="flex flex-col gap-3">
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-3">
         <MarchTargetCard
           label={t('metrics.writers')}
           value={numbers.writers}
@@ -67,7 +67,7 @@ function MarchTargets({ numbers }: { numbers: MarchNumbers }) {
           badge={<InfoPill tone="gold">{t('metrics.approximation')}</InfoPill>}
         />
       </div>
-      <p className="m-0 text-[13px] text-meta">{t('metrics.targetsNote')}</p>
+      <p className="m-0 type-meta text-ink-muted">{t('metrics.targetsNote')}</p>
     </section>
   );
 }
@@ -82,16 +82,16 @@ function MarchNumbersBody() {
   const { numbers, failure } = useMarchNumbers();
   if (failure === 'not_allowed') {
     return (
-      <p className="m-0 text-body">
+      <p className="m-0 text-ink-muted">
         {t('metrics.notAllowed')} <Link to="/staff/moderation">{t('metrics.queueLink')}</Link>
       </p>
     );
   }
   if (failure !== null) return <Notice tone="error">{t('metrics.unreachable')}</Notice>;
-  if (numbers === null) return <p className="m-0 text-meta">{t('metrics.loading')}</p>;
+  if (numbers === null) return <p className="m-0 text-ink-muted">{t('metrics.loading')}</p>;
   return (
     <>
-      <p className="m-0 text-sm text-meta">
+      <p className="m-0 type-body text-ink-muted">
         {numbers.countedOn === null
           ? t('metrics.notCountedYet')
           : t('metrics.countedOn', {
@@ -119,14 +119,12 @@ function MarchNumbersBody() {
 export function MarchNumbersPage() {
   const { t } = useTranslation('staff');
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('metrics.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{t('metrics.eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-          {t('metrics.heading')}
-        </h1>
-        <p className="m-0 text-body">{t('metrics.intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('metrics.heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('metrics.intro')}</p>
       </div>
       <MarchNumbersBody />
     </PageContainer>

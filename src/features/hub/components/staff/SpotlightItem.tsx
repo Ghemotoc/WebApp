@@ -37,9 +37,9 @@ export function SpotlightItem({ spotlight, state }: SpotlightItemProps) {
   const { t, i18n } = useHubTranslation();
   return (
     <li>
-      <Card className="flex flex-col gap-3 p-5">
+      <Card className="flex flex-col gap-3 p-6">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="m-0 text-sm text-meta">
+          <p className="m-0 type-body text-ink-muted">
             {t('hubStaff.spotlights.startsOn', {
               day: formatStaffDay(spotlight.startsOn, i18n.language),
             })}
@@ -48,10 +48,11 @@ export function SpotlightItem({ spotlight, state }: SpotlightItemProps) {
             {t(`hubStaff.spotlights.answers.${spotlight.answer}`)}
           </InfoPill>
         </div>
-        <p className="m-0 font-semibold break-words text-heading">
-          {spotlight.displayName} <span className="font-normal text-meta">@{spotlight.handle}</span>
+        <p className="m-0 font-semibold break-words text-ink-heading">
+          {spotlight.displayName}{' '}
+          <span className="font-normal text-ink-muted">@{spotlight.handle}</span>
         </p>
-        <p lang="en" className="m-0 text-sm break-words text-body">
+        <p lang="en" className="m-0 type-body break-words text-ink-muted">
           {spotlight.reasonEn}
         </p>
         <div className="flex flex-wrap gap-3">

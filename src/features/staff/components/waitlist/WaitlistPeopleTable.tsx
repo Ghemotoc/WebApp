@@ -66,10 +66,10 @@ function PersonRow({
 }) {
   const { t } = useTranslation('staff');
   const texts = usePersonTexts(person);
-  const wideCell = 'hidden py-2.5 pr-4 text-body md:table-cell';
+  const wideCell = 'hidden py-3 pr-4 text-ink-muted md:table-cell';
   return (
     <tr className="border-b border-hairline">
-      <td className="py-2.5 pr-3">
+      <td className="py-3 pr-3">
         <input
           type="checkbox"
           checked={isTicked}
@@ -78,19 +78,19 @@ function PersonRow({
           className="size-6 cursor-pointer accent-(--link)"
         />
       </td>
-      <th scope="row" className="py-2.5 pr-4 text-left font-semibold text-ink">
+      <th scope="row" className="py-3 pr-4 text-left font-semibold text-ink">
         {texts.name}
         {person.display_name !== null && person.handle !== null && (
-          <span className="block text-sm font-normal text-meta">@{person.handle}</span>
+          <span className="block type-body font-normal text-ink-muted">@{person.handle}</span>
         )}
-        <span className="block text-sm font-normal text-meta md:hidden">
+        <span className="block type-body font-normal text-ink-muted md:hidden">
           {texts.country} · {texts.joined} · {texts.email}
         </span>
       </th>
-      <td className="py-2.5 pr-4 text-body">{t(`waitlist.interest.${person.interest}`)}</td>
+      <td className="py-3 pr-4 text-ink-muted">{t(`waitlist.interest.${person.interest}`)}</td>
       <td className={wideCell}>{texts.country}</td>
       <td className={wideCell}>{texts.joined}</td>
-      <td className="hidden py-2.5 text-body md:table-cell">{texts.email}</td>
+      <td className="hidden py-3 text-ink-muted md:table-cell">{texts.email}</td>
     </tr>
   );
 }
@@ -102,13 +102,13 @@ function PersonRow({
  */
 export function WaitlistPeopleTable({ people, ticked, onToggle }: WaitlistPeopleTableProps) {
   const { t } = useTranslation('staff');
-  if (people.length === 0) return <p className="m-0 text-body">{t('waitlist.table.empty')}</p>;
+  if (people.length === 0) return <p className="m-0 text-ink-muted">{t('waitlist.table.empty')}</p>;
   return (
     <div className="overflow-x-auto">
-      <table className="w-full border-collapse text-[15px]">
+      <table className="w-full border-collapse type-body">
         <caption className="sr-only">{t('waitlist.table.caption')}</caption>
         <thead>
-          <tr className="border-b border-hairline text-left text-[13px] font-semibold text-meta">
+          <tr className="border-b border-hairline text-left type-meta font-semibold text-ink-muted">
             <th scope="col" className="py-2 pr-3">
               <span className="sr-only">{t('waitlist.table.tickColumn')}</span>
             </th>

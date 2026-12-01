@@ -32,13 +32,11 @@ export function LandingPagesAdminPage() {
   );
   // Step 2: the heading, then the editor or the reason there is none.
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-10">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-12">
       <title>{t('adminPage.documentTitle')}</title>
       <div className="flex max-w-[760px] flex-col gap-2">
         <Eyebrow>{t('adminPage.eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-          {t('adminPage.heading')}
-        </h1>
+        <h1 className="m-0 type-title text-ink-heading">{t('adminPage.heading')}</h1>
       </div>
       {isKnown && !mayEdit && <Notice tone="error">{t('adminPage.notAllowed')}</Notice>}
       {isKnown && mayEdit && <LandingPagesTab />}

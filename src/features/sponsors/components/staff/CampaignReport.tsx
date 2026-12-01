@@ -42,7 +42,7 @@ function ReportTable({ days }: { days: CampaignReportDay[] }) {
       tabIndex={0}
       className="overflow-x-auto"
     >
-      <table className="w-full min-w-[360px] border-collapse text-sm">
+      <table className="w-full min-w-[360px] border-collapse type-body">
         <caption className="sr-only">{t('report.caption')}</caption>
         <thead>
           <tr>
@@ -99,16 +99,13 @@ export function CampaignReport({ campaign }: { campaign: StaffCampaign }) {
   };
   return (
     <section aria-labelledby="campaign-report-heading" className="flex flex-col gap-3">
-      <h2
-        id="campaign-report-heading"
-        className="m-0 font-heading text-[22px] font-bold text-heading"
-      >
+      <h2 id="campaign-report-heading" className="m-0 type-heading text-ink-heading">
         {t('report.heading')}
       </h2>
-      <p className="m-0 text-body">{t('report.intro')}</p>
+      <p className="m-0 text-ink-muted">{t('report.intro')}</p>
       {report.isError && <Notice tone="error">{t('loadFailed')}</Notice>}
       {report.data !== undefined && days.length === 0 && (
-        <p className="m-0 text-body">{t('report.empty')}</p>
+        <p className="m-0 text-ink-muted">{t('report.empty')}</p>
       )}
       {days.length > 0 && <ReportTable days={days} />}
       <div>

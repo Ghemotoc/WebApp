@@ -32,10 +32,10 @@ export function AccountList() {
   if (!list.isAllowed) return null;
   return (
     <section aria-labelledby="users-list-heading" className="flex flex-col gap-3">
-      <h2 id="users-list-heading" className="m-0 font-heading text-[24px] font-bold text-heading">
+      <h2 id="users-list-heading" className="m-0 type-heading text-ink-heading">
         {t('users.list.heading')}
       </h2>
-      <p className="m-0 text-body">{t('users.list.intro')}</p>
+      <p className="m-0 text-ink-muted">{t('users.list.intro')}</p>
       {/* Step 2: the Status and Per page drop-downs; a change goes back to page 1. */}
       <AccountListFilters
         status={list.status}
@@ -44,7 +44,7 @@ export function AccountList() {
         onPageSizeChange={list.showPageSize}
       />
       {/* Step 3: the count of matching accounts, once known, read out when it changes. */}
-      <p role="status" className="m-0 text-sm text-meta">
+      <p role="status" className="m-0 type-body text-ink-muted">
         {list.isLoading
           ? t('users.list.loading')
           : t('users.list.count', { count: list.totalCount })}

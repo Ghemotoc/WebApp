@@ -33,7 +33,7 @@ export function CustomRoleHolders({ role, canChange, onTakeBack }: CustomRoleHol
         {t('customRoles.holdersHeading')}
       </h4>
       {role.holders.length === 0 ? (
-        <p className="m-0 text-sm text-meta">{t('customRoles.noHolders')}</p>
+        <p className="m-0 type-body text-ink-muted">{t('customRoles.noHolders')}</p>
       ) : (
         <ul className="m-0 flex list-none flex-col p-0">
           {role.holders.map((holder) => {
@@ -41,9 +41,9 @@ export function CustomRoleHolders({ role, canChange, onTakeBack }: CustomRoleHol
             return (
               <li
                 key={holder.userId}
-                className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-1.5 last:border-b-0"
+                className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-2 last:border-b-0"
               >
-                <span className="text-body">@{handle}</span>
+                <span className="text-ink-muted">@{handle}</span>
                 <Button
                   type="button"
                   variant="text"

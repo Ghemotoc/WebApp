@@ -86,7 +86,7 @@ function FeaturedBody({
 }) {
   const { t } = useTranslation('staff');
   const data = state.data;
-  if (data === null) return <p className="m-0 text-body">{t('featured.loading')}</p>;
+  if (data === null) return <p className="m-0 text-ink-muted">{t('featured.loading')}</p>;
   // Rank sorts top first; every other column most or newest first.
   const stories = sortedCandidates(data.stories, { key: sortKey, isAscending: sortKey === 'rank' });
   return (
@@ -102,9 +102,9 @@ function FeaturedBody({
         saveFailure={state.saveFailure}
         hasSaved={state.hasSaved}
       />
-      <p className="m-0 text-sm text-meta">{t('featured.total', { count: data.total })}</p>
+      <p className="m-0 type-body text-ink-muted">{t('featured.total', { count: data.total })}</p>
       {stories.length === 0 ? (
-        <p className="m-0 text-body">{t('featured.noneInView')}</p>
+        <p className="m-0 text-ink-muted">{t('featured.noneInView')}</p>
       ) : (
         <FeaturedTable
           stories={stories}
@@ -131,7 +131,8 @@ function FeaturedContent(props: {
   const { t } = useTranslation('staff');
   const [sortKey, setSortKey] = useState<FeaturedSortKey>('rank');
   const failure = props.state.loadFailure;
-  if (failure === 'not_allowed') return <p className="m-0 text-body">{t('featured.notAllowed')}</p>;
+  if (failure === 'not_allowed')
+    return <p className="m-0 text-ink-muted">{t('featured.notAllowed')}</p>;
   if (failure !== null) return <Notice tone="error">{t(`featured.failures.${failure}`)}</Notice>;
   return (
     <>
@@ -153,13 +154,11 @@ export function FeaturedPage() {
   // The "All ranked" view names every pick, whichever view is open.
   const all = useFeaturedPicks('all');
   return (
-    <PageContainer className="flex flex-col gap-6 py-10">
+    <PageContainer className="flex flex-col gap-6 py-12">
       <header className="flex flex-col gap-2">
         <Eyebrow>{t('nav.stories')}</Eyebrow>
-        <h1 className="m-0 font-heading text-3xl font-bold text-heading">
-          {t('featured.heading')}
-        </h1>
-        <p className="m-0 max-w-[720px] text-body">{t('featured.intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('featured.heading')}</h1>
+        <p className="m-0 max-w-[720px] text-ink-muted">{t('featured.intro')}</p>
       </header>
       <FeaturedContent state={state} allStories={all.data} view={view} onView={setView} />
       <WriterFollowSection />

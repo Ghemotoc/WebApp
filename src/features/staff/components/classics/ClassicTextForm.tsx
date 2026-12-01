@@ -56,7 +56,7 @@ function ChapterPreview({
             maxLength={120}
             onChange={(event) => onTitle(index, event.target.value)}
           />
-          <p className="m-0 text-sm text-meta">
+          <p className="m-0 type-body text-ink-muted">
             {t('classics.text.chapterWords', {
               count: chapter.body.split(/\s+/).filter(Boolean).length,
               start: chapter.body.slice(0, 80),
@@ -92,7 +92,7 @@ function ClassicFilePicker({ onText }: { onText: (text: string) => void }) {
 
   return (
     <>
-      <label className="flex flex-col gap-1 text-sm text-body">
+      <label className="flex flex-col gap-1 type-body text-ink-muted">
         {t('classics.text.file')}
         <input
           type="file"

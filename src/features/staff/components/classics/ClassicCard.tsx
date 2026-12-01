@@ -161,11 +161,13 @@ function CardPanel({
 function HiddenCountriesLine({ codes }: { codes: string[] }) {
   const { t, i18n } = useTranslation('staff');
   if (codes.length === 0)
-    return <p className="m-0 text-sm text-meta">{t('classicCountries.summaryNone')}</p>;
+    return <p className="m-0 type-body text-ink-muted">{t('classicCountries.summaryNone')}</p>;
   const names = codes.map((code) => countryName(code, i18n.language));
   const countries = new Intl.ListFormat(i18n.language, { type: 'conjunction' }).format(names);
   return (
-    <p className="m-0 text-sm text-meta">{t('classicCountries.summarySome', { countries })}</p>
+    <p className="m-0 type-body text-ink-muted">
+      {t('classicCountries.summarySome', { countries })}
+    </p>
   );
 }
 
@@ -180,7 +182,7 @@ function CardFacts({ work, headingId }: { work: ClassicWork; headingId: string }
   return (
     <>
       <div className="flex flex-wrap items-center gap-2">
-        <h3 id={headingId} className="m-0 font-heading text-xl font-bold text-heading">
+        <h3 id={headingId} className="m-0 type-subheading text-ink-heading">
           {work.title}
         </h3>
         <InfoPill tone={isLive ? 'sage' : 'neutral'}>
@@ -188,7 +190,7 @@ function CardFacts({ work, headingId }: { work: ClassicWork; headingId: string }
         </InfoPill>
         {!work.detailsChecked && <InfoPill tone="gold">{t('classics.card.checkDetails')}</InfoPill>}
       </div>
-      <p className="m-0 text-body">
+      <p className="m-0 text-ink-muted">
         {t('classics.card.byline', {
           name: work.authorName,
           year: work.authorDiedYear,
@@ -224,7 +226,7 @@ export function ClassicCard({
   return (
     <article
       aria-labelledby={headingId}
-      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-5"
+      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6"
     >
       <CardFacts work={work} headingId={headingId} />
       <CardButtons

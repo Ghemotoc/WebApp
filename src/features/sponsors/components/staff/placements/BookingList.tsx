@@ -99,7 +99,7 @@ export function BookingList({ bookings }: { bookings: AdBooking[] }) {
     });
   return (
     <section aria-labelledby="bookings-heading" className="flex flex-col gap-3">
-      <h3 id="bookings-heading" className="m-0 font-heading text-lg font-bold text-heading">
+      <h3 id="bookings-heading" className="m-0 type-subheading text-ink-heading">
         {t('booking.listHeading')}
       </h3>
       <ChangeOutcome
@@ -108,7 +108,7 @@ export function BookingList({ bookings }: { bookings: AdBooking[] }) {
         failure={changes.failure}
       />
       {bookings.length === 0 ? (
-        <p className="m-0 text-body">{t('booking.listEmpty')}</p>
+        <p className="m-0 text-ink-muted">{t('booking.listEmpty')}</p>
       ) : (
         <ul className="m-0 flex list-none flex-col p-0">
           {bookings.map((booking) => (
@@ -116,19 +116,19 @@ export function BookingList({ bookings }: { bookings: AdBooking[] }) {
               key={booking.id}
               className="flex flex-col gap-2 border-t border-hairline py-3 first:border-t-0"
             >
-              <span className="font-semibold text-heading">
+              <span className="font-semibold text-ink-heading">
                 {t('booking.listItem', {
                   campaign: booking.campaign_name,
                   sponsor: booking.sponsor_name,
                 })}
               </span>
-              <span className="text-sm text-body">
+              <span className="type-body text-ink-muted">
                 {t('booking.listWhere', {
                   slot: t(`inventory.slots.${booking.slot_key}`),
                   dates: dates(booking),
                 })}
               </span>
-              <span className="text-sm text-meta">{pagesInWords(booking)}</span>
+              <span className="type-body text-ink-muted">{pagesInWords(booking)}</span>
               <CancelBooking booking={booking} changes={changes} />
             </li>
           ))}

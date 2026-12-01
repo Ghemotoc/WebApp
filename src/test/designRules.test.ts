@@ -6,22 +6,23 @@
  * of the simplified design's rules (handover doc linked in design/README.md; canvas v47):
  *   1. GlassTag is gone: a rank or a reading level is a `Badge` (src/components/ui/Badge.tsx).
  *   2. A page never paints its own colour with a raw value in a class (`bg-[#…]`, `text-[rgb(…)]`):
- *      colours come only from src/styles/tokens.css (CLAUDE.md, Designs). Staff screens, the
- *      certificates (printed on paper) and the provider's own sign-in buttons are left out.
+ *      colours come only from src/styles/tokens.css (CLAUDE.md, Designs). The certificates
+ *      (printed on paper), the provider's own sign-in buttons and the staff logo preview are left out.
  *   3. Every date and time a member types uses `DateTimeField` (CALM-1c). A time of day on its own
- *      (quiet hours, a reading reminder) and staff screens may keep a plain time or date input; the
- *      class fields that move in CALM-7d are listed until they do.
+ *      (quiet hours, a reading reminder) may keep a plain time or date input; the class fields that
+ *      move in CALM-7d, and the staff forms the staff sweep (S1-E11-55) moves, are listed until they do.
  *   4. Fact pills become a meta line (CALM-2). InfoPill is not taken away in one go: the files that
  *      still use it are listed, no other file may start using it, and a file that stops using it
  *      must leave the list, so the list only shrinks (CALM-9 sweeps the rest).
  *   5. No 3D bevel or shine on member screens (canvas v47 is flat): the top edge light and the dark
  *      sheen are transparent in every member theme, and no CSS draws an inset bottom bevel. The
- *      staff area keeps its own token set, untouched (Robert, 21 Nov 2026, 06:09 UTC).
+ *      staff area at night keeps its own pure black and grey token set.
  *   6. Three corners only: fully round (buttons, chips, pills, the floating bars), 16 px boxes
  *      (rounded-card) and 12 px tiles and fields (rounded-field); covers keep rounded-cover. A class
  *      never names its own corner (rounded-[20px], rounded-2xl).
  * Rules 6 to 10 are the design books (Robert, approved 23 Nov 2026, 13:25 UTC; the rules doc's
- * "Rules from the design books"), applied to member screens; staff screens keep their own look:
+ * "Rules from the design books"), applied to member and staff screens alike (staff look matches the
+ * member site, S1-E11-40; Robert approved the staff redesign 27 Nov 2026, 18:36 UTC):
  *   7. No hand-typed text size (text-[15px], text-sm): a member screen uses the ten type styles
  *      in src/styles/index.css (type-display to type-reading).
  *   8. Two weights for Inter (400 and 600) and one for Funnel Display (700): no font-medium,
@@ -33,11 +34,11 @@
  *      no component types a hex colour (a QR code's black on white is the one exception).
  *  11. Form and dialog buttons sit on the left, the main one first (design books item 8): a member
  *      file never pushes a row of buttons to the right edge with justify-end; it uses ButtonRow
- *      (src/components/ui/ButtonRow.tsx). Staff screens are left out.
+ *      (src/components/ui/ButtonRow.tsx). Staff screens follow it too (S1-E11-40).
  *  12. A member form's button never greys out until something is typed (design books item 9):
  *      pressed with a field empty, it says what is missing beside the field
  *      (src/lib/forms/useMissingField.ts). Disabled only while sending or saving. Staff screens
- *      keep their behaviour.
+ *      keep their behaviour until Robert decides (staff redesign, open question 3; S1-E11-40).
  * Who runs it: Vitest (`npm test`), in CI on every pull request. Its sister guard is
  * src/test/noDoodles.test.ts.
  */
@@ -69,7 +70,10 @@ function isTestFile(path: string): boolean {
   return path.includes('/test/') || /\.test\.tsx?$/.test(path);
 }
 
-/** True for a staff screen: staff keep their own look (Robert, 21 Nov 2026, 06:09 UTC). */
+/**
+ * True for a staff screen. Since S1-E11-40 staff follow every rule here except the one on greyed-out
+ * buttons, which waits for Robert's answer (staff redesign, open question 3).
+ */
 function isStaffFile(path: string): boolean {
   return path.includes('/staff/') || path.includes('/features/staff/');
 }
@@ -89,6 +93,8 @@ const rawColourClass =
 const ownColourExceptions = [
   '/src/features/certificates/', // printed on paper: the certificate keeps its own colours
   '/src/features/auth/components/SocialButtons.tsx', // the provider's own button (DoD, brand kits)
+  // Staff › Branding: a sample of the logo on the member day and night pages, whatever the staff theme.
+  '/src/features/branding/components/staff/BrandSlotPreview.tsx',
 ];
 
 /** A plain browser date, time or date-and-time input. */
@@ -98,6 +104,25 @@ const plainDateInput = /type(=|: ?)["'](date|datetime-local|time)["']/;
 const plainDateInputExceptions = [
   '/src/components/ui/DateTimeField.tsx', // the one field everyone else uses
   '/src/features/reading/components/ReadingComfortFields.tsx', // a time of day on its own
+  // Staff forms the staff sweep moves to DateTimeField (S1-E11-49, S1-E11-55); the list only shrinks.
+  '/src/features/contests/components/staff/ContestFieldGroups.tsx',
+  '/src/features/data-requests/components/staff/NewDataRequestForm.tsx',
+  '/src/features/guides/components/staff/GuideActions.tsx',
+  '/src/features/guides/components/staff/GuideBasicsFields.tsx',
+  '/src/features/hub/components/staff/CallForm.tsx',
+  '/src/features/hub/components/staff/PromptForm.tsx',
+  '/src/features/hub/components/staff/SessionForm.tsx',
+  '/src/features/hub/components/staff/SpotlightForm.tsx',
+  '/src/features/landing-pages/components/staff/BlockSharedFields.tsx',
+  '/src/features/landing-pages/components/staff/LandingPublishBar.tsx',
+  '/src/features/sponsors/components/staff/CampaignFieldGroups.tsx',
+  '/src/features/sponsors/components/staff/placements/BookSlotForm.tsx',
+  '/src/features/sponsors/components/staff/placements/HouseAdForm.tsx',
+  '/src/features/staff/components/AuditLogFilters.tsx',
+  '/src/features/staff/components/metrics/ComplianceEntryForm.tsx',
+  '/src/features/staff/components/metrics/LaunchTaskCard.tsx',
+  '/src/features/website/components/staff/NoticeForm.tsx',
+  '/src/features/website/components/staff/PublishControls.tsx',
   '/src/features/reading-habit/components/ReadingDaysForm.tsx', // a time of day on its own
   '/src/features/messages/components/MessageEmailSettings.tsx', // a time of day on its own
   '/src/features/moderation/components/AddShiftForm.tsx', // staff: the on-call rota
@@ -112,7 +137,6 @@ const infoPillImport = /from ['"]@\/components\/ui\/InfoPill['"]/;
  * one's fact pills into a meta line and takes it out.
  */
 const infoPillUsers = new Set([
-  '/src/app/shell/StaffBar.tsx',
   '/src/features/atlas/components/CrossLinkChips.tsx',
   '/src/features/atlas/components/PlanGuardPill.tsx',
   '/src/features/atlas/components/PublicWorld.tsx',
@@ -186,7 +210,7 @@ const infoPillUsers = new Set([
  */
 function memberOffenders(pattern: RegExp): string[] {
   return codeFiles()
-    .filter(([path]) => !isStaffFile(path) && !isListed(path, ownColourExceptions))
+    .filter(([path]) => !isListed(path, ownColourExceptions))
     .filter(([, text]) => pattern.test(text))
     .map(([path]) => path);
 }
@@ -226,7 +250,7 @@ describe('the design rules are the defaults', () => {
 
   it('no member screen paints its own colour with a raw value in a class', () => {
     const offenders = codeFiles()
-      .filter(([path]) => !isStaffFile(path) && !isListed(path, ownColourExceptions))
+      .filter(([path]) => !isListed(path, ownColourExceptions))
       .filter(([, text]) => rawColourClass.test(text))
       .map(([path]) => path);
     expect(offenders).toEqual([]);
@@ -234,7 +258,7 @@ describe('the design rules are the defaults', () => {
 
   it('every date and time a member types goes through DateTimeField', () => {
     const offenders = codeFiles()
-      .filter(([path]) => !isStaffFile(path) && !isListed(path, plainDateInputExceptions))
+      .filter(([path]) => !isListed(path, plainDateInputExceptions))
       .filter(([, text]) => plainDateInput.test(text))
       .map(([path]) => path);
     expect(offenders).toEqual([]);
@@ -341,7 +365,7 @@ describe('the design rules are the defaults', () => {
     // Not a footer: the Share button under a chapter picture lines up with the picture's edge.
     const notFooters = ['/src/features/sharing/components/PictureShareButton.tsx'];
     const offenders = codeFiles()
-      .filter(([path]) => !isStaffFile(path) && !notFooters.includes(path))
+      .filter(([path]) => !notFooters.includes(path))
       .filter(([, text]) => rightButtons.test(text))
       .map(([path]) => path);
     expect(offenders).toEqual([]);

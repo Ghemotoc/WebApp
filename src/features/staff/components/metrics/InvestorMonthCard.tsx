@@ -43,9 +43,9 @@ type ComparedRow = { key: string; cells: [string, string, string, string] };
 function ComparedRows({ headings, rows }: { headings: string[]; rows: ComparedRow[] }) {
   return (
     <>
-      <table className="hidden w-full border-collapse text-sm md:table">
+      <table className="hidden w-full border-collapse type-body md:table">
         <thead>
-          <tr className="border-b border-border text-left text-meta">
+          <tr className="border-b border-border text-left text-ink-muted">
             {headings.map((heading) => (
               <th key={heading} scope="col" className="py-2 pr-4 font-semibold">
                 {heading}
@@ -56,11 +56,11 @@ function ComparedRows({ headings, rows }: { headings: string[]; rows: ComparedRo
         <tbody>
           {rows.map((row) => (
             <tr key={row.key} className="border-b border-border align-top">
-              <th scope="row" className="py-2.5 pr-4 text-left font-normal text-ink">
+              <th scope="row" className="py-3 pr-4 text-left font-normal text-ink">
                 {row.cells[0]}
               </th>
               {row.cells.slice(1).map((cell, index) => (
-                <td key={headings[index + 1]} className="py-2.5 pr-4 text-ink">
+                <td key={headings[index + 1]} className="py-3 pr-4 text-ink">
                   {cell}
                 </td>
               ))}
@@ -71,7 +71,7 @@ function ComparedRows({ headings, rows }: { headings: string[]; rows: ComparedRo
       <ul className="m-0 flex list-none flex-col gap-4 p-0 md:hidden">
         {rows.map((row) => (
           <li key={row.key} className="flex flex-col gap-2 rounded-card border border-border p-4">
-            <p className="m-0 text-sm font-semibold text-ink">{row.cells[0]}</p>
+            <p className="m-0 type-body font-semibold text-ink">{row.cells[0]}</p>
             <LabelRows
               rows={row.cells
                 .slice(1)

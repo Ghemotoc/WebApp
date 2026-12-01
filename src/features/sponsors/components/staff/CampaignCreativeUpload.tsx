@@ -43,7 +43,7 @@ export function CampaignCreativeUpload({ campaign }: { campaign: StaffCampaign |
   const changes = useSponsorChanges();
   // Step 1: a new campaign has no folder yet.
   if (campaign === null)
-    return <p className="m-0 text-sm text-meta">{t('editor.pictureFirstSave')}</p>;
+    return <p className="m-0 type-body text-ink-muted">{t('editor.pictureFirstSave')}</p>;
   const mayUpload = campaign.state === 'draft' || campaign.state === 'sent_back';
   // Step 2: the chosen file is uploaded, registered and checked at once.
   const upload = (file: File | undefined) => {
@@ -57,14 +57,14 @@ export function CampaignCreativeUpload({ campaign }: { campaign: StaffCampaign |
       {campaign.picture !== null && <CampaignPicture campaign={campaign} />}
       {mayUpload && (
         <div className="flex flex-col gap-1">
-          <label htmlFor={inputId} className="text-sm font-semibold text-ink">
+          <label htmlFor={inputId} className="type-body font-semibold text-ink">
             {t('editor.pictureLabel')}
           </label>
           <input
             id={inputId}
             type="file"
             accept="image/jpeg,image/png,image/webp"
-            className="min-h-11 text-sm"
+            className="min-h-11 type-body"
             disabled={changes.isRunning}
             onChange={(event) => upload(event.target.files?.[0])}
           />

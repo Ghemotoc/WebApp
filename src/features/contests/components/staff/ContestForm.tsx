@@ -56,8 +56,8 @@ function detailsOf(contest: StaffContest): ContestDetails {
 /** One titled part of the form. */
 function FormPart({ legend, children }: { legend: string; children: ReactNode }) {
   return (
-    <fieldset className="m-0 flex flex-col gap-4 rounded-card border border-border bg-surface p-5">
-      <legend className="px-1 font-heading text-[20px] font-bold text-heading">{legend}</legend>
+    <fieldset className="m-0 flex flex-col gap-4 rounded-card border border-border bg-surface p-6">
+      <legend className="px-1 type-subheading text-ink-heading">{legend}</legend>
       {children}
     </fieldset>
   );
@@ -209,7 +209,7 @@ export function ContestForm({ contest, editor }: { contest: StaffContest; editor
     editor.save(details);
   }
   return (
-    <form noValidate onSubmit={submit} className="flex flex-col gap-5">
+    <form noValidate onSubmit={submit} className="flex flex-col gap-6">
       <FormPart legend={t('staff.editor.sections.names')}>
         <BilingualFields
           field="name"
@@ -228,7 +228,7 @@ export function ContestForm({ contest, editor }: { contest: StaffContest; editor
       <EntryPart {...part} />
       <PrizePart {...part} />
       <RulesPart {...part} />
-      <div className="flex flex-col gap-3 rounded-card bg-tint p-5" aria-live="polite">
+      <div className="flex flex-col gap-3 rounded-card bg-tint p-6" aria-live="polite">
         <SaveNotice editor={editor} />
         <div>
           <Button type="submit" disabled={editor.isBusy}>

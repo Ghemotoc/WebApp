@@ -23,7 +23,7 @@ export function CrashesView() {
   const { t, i18n } = useTranslation('staff');
   const log = useCrashLog();
   if (log.loadFailure !== null) return <LogsFailureNote failure={log.loadFailure} />;
-  if (log.isLoading) return <p className="m-0 text-meta">{t('logs.loading')}</p>;
+  if (log.isLoading) return <p className="m-0 text-ink-muted">{t('logs.loading')}</p>;
 
   const headings = ['time', 'error', 'page', 'version', 'browser'].map((column) =>
     t(`logs.crashes.columns.${column}`),
@@ -40,7 +40,7 @@ export function CrashesView() {
   }));
   return (
     <div className="flex flex-col gap-4">
-      <p className="m-0 text-body">{t('logs.crashes.intro')}</p>
+      <p className="m-0 text-ink-muted">{t('logs.crashes.intro')}</p>
       <LogTable
         caption={t('logs.views.crashes')}
         headings={headings}

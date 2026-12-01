@@ -49,7 +49,9 @@ function TypoForm({
   const [reason, setReason] = useState('');
   return (
     <div className="flex flex-col gap-3">
-      <p className="m-0 text-sm text-meta">{t('classics.typo.fixes', { count: chapter.fixes })}</p>
+      <p className="m-0 type-body text-ink-muted">
+        {t('classics.typo.fixes', { count: chapter.fixes })}
+      </p>
       <Textarea
         id={`classic-typo-body-${chapter.code}`}
         label={t('classics.typo.text', { title: chapter.title })}

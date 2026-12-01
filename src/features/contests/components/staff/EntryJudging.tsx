@@ -72,7 +72,7 @@ function MarkPrizeSent({ entry, entries }: { entry: StaffContestEntry; entries: 
   return (
     <div className="flex flex-col gap-2">
       {entry.needs_parent_consent && (
-        <label className="flex min-h-11 items-center gap-2 text-sm text-ink">
+        <label className="flex min-h-11 items-center gap-2 type-body text-ink">
           <input
             type="checkbox"
             className="size-5 accent-primary"

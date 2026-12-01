@@ -34,7 +34,7 @@ export interface FeaturedPickListProps {
 
 /** The small round buttons beside each pick. */
 const smallButton =
-  'inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-control-border bg-surface text-heading hover:bg-tint disabled:opacity-40';
+  'inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-control-border bg-surface text-ink-heading hover:bg-tint disabled:opacity-40';
 
 /**
  * One pick: its place, title and the move and remove buttons.
@@ -52,8 +52,8 @@ function PickRow(props: {
   const { storyId, place, count, title, list } = props;
   return (
     <li className="flex items-center gap-2 border-b border-hairline py-2">
-      <span className="w-6 text-meta">{place}.</span>
-      <span className="min-w-0 flex-1 font-semibold break-words text-heading">{title}</span>
+      <span className="w-6 text-ink-muted">{place}.</span>
+      <span className="min-w-0 flex-1 font-semibold break-words text-ink-heading">{title}</span>
       <button
         type="button"
         className={smallButton}
@@ -112,13 +112,13 @@ export function FeaturedPickList(props: FeaturedPickListProps) {
   return (
     <form
       onSubmit={submit}
-      className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5"
+      className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6"
     >
-      <h2 className="m-0 font-heading text-xl font-bold text-heading">
+      <h2 className="m-0 type-subheading text-ink-heading">
         {t('featured.picks.heading', { count: props.picks.length, max: props.featuredMax })}
       </h2>
       {props.picks.length === 0 ? (
-        <p className="m-0 text-body">{t('featured.picks.empty')}</p>
+        <p className="m-0 text-ink-muted">{t('featured.picks.empty')}</p>
       ) : (
         <ol className="m-0 list-none p-0">
           {props.picks.map((storyId, index) => (

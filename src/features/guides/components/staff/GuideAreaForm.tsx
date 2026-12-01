@@ -82,7 +82,7 @@ export function GuideAreaForm(props: GuideEntryFormProps) {
   const problemOf = (path: string) => problemAt(state.failure, path);
   return (
     <div className="flex flex-col gap-4">
-      <p className="m-0 text-sm text-meta">{t('hints.areaHome')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('hints.areaHome')}</p>
       {entry === null && (
         <AddressField
           id={guideFieldIdOf('address')}

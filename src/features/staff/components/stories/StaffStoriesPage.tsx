@@ -45,7 +45,7 @@ function PageButtons({ list }: { list: StoryList }) {
       >
         {t('stories.previousPage')}
       </Button>
-      <span className="text-sm text-meta">
+      <span className="type-body text-ink-muted">
         {t('stories.pageOf', { page: list.pageNumber + 1, count: pageCount })}
       </span>
       <Button
@@ -67,7 +67,7 @@ function PageButtons({ list }: { list: StoryList }) {
 function StoryListResults({ list }: { list: StoryList }) {
   const { t } = useTranslation('staff');
   if (list.failure === 'not_allowed')
-    return <p className="m-0 text-body">{t('stories.notAllowed')}</p>;
+    return <p className="m-0 text-ink-muted">{t('stories.notAllowed')}</p>;
   if (list.failure !== null) return <Notice tone="error">{t('stories.loadFailed')}</Notice>;
   if (list.page === null) return null;
   return (
@@ -75,16 +75,16 @@ function StoryListResults({ list }: { list: StoryList }) {
       <h2 id="stories-results-heading" className="sr-only">
         {t('stories.resultsHeading')}
       </h2>
-      <p role="status" className="m-0 text-sm text-meta">
+      <p role="status" className="m-0 type-body text-ink-muted">
         {t('stories.found', { count: list.page.total })}
       </p>
       {list.page.stories.length === 0 ? (
-        <p className="m-0 text-body">{t('stories.noneMatch')}</p>
+        <p className="m-0 text-ink-muted">{t('stories.noneMatch')}</p>
       ) : (
         <StaffStoryResults stories={list.page.stories} />
       )}
       <PageButtons list={list} />
-      <p className="m-0 text-sm text-meta">{t('stories.listNote')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('stories.listNote')}</p>
     </section>
   );
 }
@@ -98,14 +98,12 @@ export function StaffStoriesPage() {
   const { t } = useTranslation('staff');
   const list = useStaffStories();
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('stories.documentTitle')}</title>
       <div className="flex max-w-[760px] flex-col gap-2">
         <Eyebrow>{t('stories.eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-          {t('stories.heading')}
-        </h1>
-        <p className="m-0 text-body">{t('stories.intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('stories.heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('stories.intro')}</p>
         <div className="flex flex-wrap gap-2">
           <InfoPill tone="plum">{t('stories.oneOwnerPill')}</InfoPill>
           <InfoPill tone="neutral">{t('stories.auditPill')}</InfoPill>

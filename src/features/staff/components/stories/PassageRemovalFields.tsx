@@ -45,11 +45,11 @@ function SelectedWords({ passage, marker }: { passage: ChapterPassage; marker: s
   const { t } = useTranslation('staff');
   return (
     <div className="flex flex-col gap-1">
-      <p className="m-0 text-sm font-semibold text-ink">{t('stories.passage.selected')}</p>
-      <blockquote className="m-0 border-l-4 border-border pl-3 whitespace-pre-wrap text-body">
+      <p className="m-0 type-body font-semibold text-ink">{t('stories.passage.selected')}</p>
+      <blockquote className="m-0 border-l-4 border-border pl-3 whitespace-pre-wrap text-ink-muted">
         {passage.text}
       </blockquote>
-      <p className="m-0 text-sm text-meta">
+      <p className="m-0 type-body text-ink-muted">
         {t('stories.passage.selectedCount', { count: passage.text.length, marker })}
       </p>
     </div>
@@ -167,7 +167,7 @@ export function PassageRemovalFields(props: PassageRemovalFieldsProps) {
     last.kind === 'passage' && last.chapterId === chapter.chapterId;
   return (
     <form noValidate onSubmit={(event) => void confirm(event)} className="flex flex-col gap-3">
-      <p className="m-0 text-body">{t('stories.passage.explain')}</p>
+      <p className="m-0 text-ink-muted">{t('stories.passage.explain')}</p>
       <ChapterWordsPicker
         chapter={chapter}
         idPrefix={idPrefix}

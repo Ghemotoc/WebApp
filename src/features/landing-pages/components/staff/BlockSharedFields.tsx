@@ -45,7 +45,9 @@ function KeyDatesFields({ block, index, problems, onChange }: BlockSharedFieldsP
   const problem = problemFor(problems, `blocks.${index}.dates`);
   return (
     <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
-      <legend className="mb-2 p-0 text-sm font-semibold text-ink">{t('editor.datesLegend')}</legend>
+      <legend className="mb-2 p-0 type-body font-semibold text-ink">
+        {t('editor.datesLegend')}
+      </legend>
       <div className="flex flex-wrap gap-4">
         {dateParts.map(({ part, labelKey }) => (
           <div key={part} className="w-[200px]">
@@ -63,7 +65,7 @@ function KeyDatesFields({ block, index, problems, onChange }: BlockSharedFieldsP
         ))}
       </div>
       {problem !== null && (
-        <p className="m-0 text-sm text-destructive">{t(`editor.problems.dates_${problem}`)}</p>
+        <p className="m-0 type-body text-destructive">{t(`editor.problems.dates_${problem}`)}</p>
       )}
     </fieldset>
   );
@@ -80,7 +82,7 @@ function AgeGroupFields({ block, index, problems, onChange }: BlockSharedFieldsP
   const problem = problemFor(problems, `blocks.${index}.age_groups`);
   return (
     <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
-      <legend className="mb-2 p-0 text-sm font-semibold text-ink">{t('ageGroupsLabel')}</legend>
+      <legend className="mb-2 p-0 type-body font-semibold text-ink">{t('ageGroupsLabel')}</legend>
       <div className="flex flex-wrap gap-2">
         {landingAgeGroups.map((group) => (
           <Chip
@@ -99,7 +101,7 @@ function AgeGroupFields({ block, index, problems, onChange }: BlockSharedFieldsP
         ))}
       </div>
       {problem !== null && (
-        <p className="m-0 text-sm text-destructive">{t('editor.problems.age_groups')}</p>
+        <p className="m-0 type-body text-destructive">{t('editor.problems.age_groups')}</p>
       )}
     </fieldset>
   );
@@ -140,7 +142,10 @@ function HeroFields(props: BlockSharedFieldsProps) {
   return (
     <div className="flex flex-col gap-3">
       <LinkField {...props} />
-      <label htmlFor={switchId} className="inline-flex min-h-6 items-center gap-2 text-sm text-ink">
+      <label
+        htmlFor={switchId}
+        className="inline-flex min-h-6 items-center gap-2 type-body text-ink"
+      >
         <input
           id={switchId}
           type="checkbox"

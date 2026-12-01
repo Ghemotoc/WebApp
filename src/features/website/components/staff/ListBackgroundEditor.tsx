@@ -13,6 +13,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
+import { ButtonRow } from '@/components/ui/ButtonRow';
 import { ChoiceChips } from '@/components/ui/ChoiceChips';
 import type { PillTone } from '@/components/ui/InfoPill';
 import { Eyebrow } from '@/components/ui/Eyebrow';
@@ -50,7 +51,7 @@ function BandPreview({ tone, pageName }: { tone: PillTone; pageName: string }) {
       )}
     >
       <Eyebrow>{t('listBackgrounds.previewEyebrow')}</Eyebrow>
-      <p className="m-0 font-heading text-[32px] leading-none font-bold text-heading">{pageName}</p>
+      <p className="m-0 type-title leading-none text-ink-heading">{pageName}</p>
     </div>
   );
 }
@@ -72,12 +73,9 @@ export function ListBackgroundEditor(props: ListBackgroundEditorProps) {
   return (
     <section
       aria-labelledby="list-background-editor-heading"
-      className="flex flex-col gap-5 rounded-card border border-border bg-surface p-6 shadow-card"
+      className="flex flex-col gap-6 rounded-card border border-border bg-surface p-6 shadow-card"
     >
-      <h2
-        id="list-background-editor-heading"
-        className="m-0 font-heading text-xl font-bold text-heading"
-      >
+      <h2 id="list-background-editor-heading" className="m-0 type-subheading text-ink-heading">
         {t('listBackgrounds.editing', { name: pageName })}
       </h2>
       <ChoiceChips
@@ -90,20 +88,21 @@ export function ListBackgroundEditor(props: ListBackgroundEditorProps) {
         descriptionId={`list-background-${place.kind}-note`}
       />
       <BandPreview tone={tone} pageName={pageName} />
-      <p className="m-0 text-sm text-meta">{t('listBackgrounds.liveNote')}</p>
-      <div className="flex flex-wrap justify-end gap-3">
-        <Button type="button" variant="secondary" onClick={onCancel}>
-          {t('listBackgrounds.cancel')}
+      <p className="m-0 type-body text-ink-muted">{t('listBackgrounds.liveNote')}</p>
+      {/* Buttons on the left, the main one first (design books item 8; staff too since S1-E11-40). */}
+      <ButtonRow>
+        <Button type="button" disabled={isBusy} onClick={() => onSave(tone)}>
+          {t('listBackgrounds.save')}
         </Button>
         {hasChoice && (
           <Button type="button" variant="secondary" disabled={isBusy} onClick={onClear}>
             {t('listBackgrounds.useDefault')}
           </Button>
         )}
-        <Button type="button" disabled={isBusy} onClick={() => onSave(tone)}>
-          {t('listBackgrounds.save')}
+        <Button type="button" variant="secondary" onClick={onCancel}>
+          {t('listBackgrounds.cancel')}
         </Button>
-      </div>
+      </ButtonRow>
     </section>
   );
 }

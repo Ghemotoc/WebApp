@@ -36,13 +36,13 @@ export function ShortUserId({ userId }: { userId: string }) {
 
   return (
     <span className="flex flex-wrap items-center gap-2">
-      <code className="font-mono text-heading" title={userId}>
+      <code className="font-mono text-ink-heading" title={userId}>
         {userId.slice(0, 8)}
       </code>
       <Button variant="secondary" onClick={() => void copy()}>
         {t('users.account.copyId')}
       </Button>
-      <span role="status" className="text-sm text-meta">
+      <span role="status" className="type-body text-ink-muted">
         {copyState === 'copied' && t('users.account.copied')}
         {copyState === 'failed' && t('users.account.copyFailed', { userId })}
       </span>

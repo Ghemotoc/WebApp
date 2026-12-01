@@ -82,7 +82,7 @@ function BookingPagesFields({
         chosen={fields.languages}
         onChange={(chosen) => setFields({ ...fields, languages: chosen })}
       />
-      <p className="m-0 text-[13px] text-meta">{t('booking.anyNote')}</p>
+      <p className="m-0 type-meta text-ink-muted">{t('booking.anyNote')}</p>
     </fieldset>
   );
 }
@@ -119,7 +119,7 @@ function BookingWhatFields({
         onChange={onCampaign}
       />
       {campaign !== undefined && (
-        <p className="m-0 text-[13px] text-meta">
+        <p className="m-0 type-meta text-ink-muted">
           {t('booking.campaignDates', { dates: datesInWords(campaign) })}
         </p>
       )}
@@ -173,7 +173,7 @@ function BookingHeading() {
   const { t } = useSponsorTranslation();
   return (
     <div className="flex flex-col gap-1">
-      <h3 id="booking-heading" className="m-0 font-heading text-[22px] font-bold text-heading">
+      <h3 id="booking-heading" className="m-0 type-heading text-ink-heading">
         {t('booking.heading')}
       </h3>
     </div>
@@ -210,11 +210,11 @@ export function BookSlotForm(props: BookSlotFormProps) {
     <form
       onSubmit={book}
       aria-labelledby="booking-heading"
-      className="flex flex-col gap-4 rounded-2xl border border-hairline bg-surface p-6"
+      className="flex flex-col gap-4 rounded-card border border-hairline bg-surface p-6"
     >
       <BookingHeading />
       {props.campaigns.length === 0 ? (
-        <p className="m-0 text-body">{t('booking.noCampaigns')}</p>
+        <p className="m-0 text-ink-muted">{t('booking.noCampaigns')}</p>
       ) : (
         <>
           <BookingWhatFields
@@ -234,7 +234,7 @@ export function BookSlotForm(props: BookSlotFormProps) {
             <Button type="submit" disabled={changes.isRunning}>
               {t('booking.submit')}
             </Button>
-            <span className="text-[13px] text-meta">{t('booking.rule')}</span>
+            <span className="type-meta text-ink-muted">{t('booking.rule')}</span>
           </div>
           <ChangeOutcome
             successText={t('booking.done')}

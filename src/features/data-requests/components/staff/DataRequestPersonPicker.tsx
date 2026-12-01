@@ -49,16 +49,17 @@ function PersonMatches({
 }: DataRequestPersonPickerProps & { people: ReturnType<typeof usePersonSearch> }) {
   const { t } = useDataRequestsTranslation();
   const labelOf = useMatchLabel();
-  if (people.isTooShort) return <p className="m-0 text-sm text-meta">{t('new.tooShort')}</p>;
+  if (people.isTooShort) return <p className="m-0 type-body text-ink-muted">{t('new.tooShort')}</p>;
   if (people.hasFailed) return <Notice tone="error">{t('failures.unreachable')}</Notice>;
   if (!people.hasSearched || people.isSearching) return null;
-  if (people.matches.length === 0) return <p className="m-0 text-body">{t('new.noMatches')}</p>;
+  if (people.matches.length === 0)
+    return <p className="m-0 text-ink-muted">{t('new.noMatches')}</p>;
   return (
     <fieldset className="m-0 flex flex-col gap-1 border-0 p-0">
-      <legend className="mb-1 text-sm font-semibold text-ink">{t('new.matchesLabel')}</legend>
-      <p className="m-0 text-[13px] text-meta">{t('new.pickHint')}</p>
+      <legend className="mb-1 type-body font-semibold text-ink">{t('new.matchesLabel')}</legend>
+      <p className="m-0 type-meta text-ink-muted">{t('new.pickHint')}</p>
       {people.matches.map((match) => (
-        <label key={match.userId} className="flex min-h-11 items-center gap-3 text-body">
+        <label key={match.userId} className="flex min-h-11 items-center gap-3 text-ink-muted">
           <input
             type="radio"
             name="data-request-person"

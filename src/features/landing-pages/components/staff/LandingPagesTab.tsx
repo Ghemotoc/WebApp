@@ -30,7 +30,7 @@ function LandingPageRow({ page }: { page: StaffLandingPage }) {
     <li className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline py-3">
       <span className="flex min-w-0 flex-col">
         <span className="font-semibold break-words text-ink">/c/{page.slug}</span>
-        <span className="text-sm text-meta">
+        <span className="type-body text-ink-muted">
           {t(`types.${page.pageType}`)}
           {page.isArchived ? ` · ${t('list.archived')}` : ''}
         </span>
@@ -38,7 +38,7 @@ function LandingPageRow({ page }: { page: StaffLandingPage }) {
       <Link
         to={`?page=${page.id}`}
         aria-label={t('list.editLabel', { slug: page.slug })}
-        className="inline-flex min-h-11 items-center text-sm font-semibold text-link underline"
+        className="inline-flex min-h-11 items-center type-body font-semibold text-link underline"
       >
         {t('list.edit')}
       </Link>
@@ -66,19 +66,16 @@ export function LandingPagesTab() {
   // Step 2: otherwise the list and "New page".
   return (
     <div className="flex flex-col gap-6">
-      <p className="m-0 max-w-[760px] text-body">{t('list.intro')}</p>
+      <p className="m-0 max-w-[760px] text-ink-muted">{t('list.intro')}</p>
       <NewLandingPageForm list={list} onCreated={(pageId) => setSearchParams({ page: pageId })} />
       {list.loadFailure !== null && <Notice tone="error">{t('loadFailed')}</Notice>}
-      {list.isLoading && <p className="m-0 text-meta">{t('loading')}</p>}
+      {list.isLoading && <p className="m-0 text-ink-muted">{t('loading')}</p>}
       {!list.isLoading && list.pages.length === 0 && list.loadFailure === null && (
-        <p className="m-0 text-meta">{t('list.empty')}</p>
+        <p className="m-0 text-ink-muted">{t('list.empty')}</p>
       )}
       {list.pages.length > 0 && (
         <section aria-labelledby="landing-list-heading" className="flex flex-col gap-2">
-          <h2
-            id="landing-list-heading"
-            className="m-0 font-heading text-[20px] font-bold text-heading"
-          >
+          <h2 id="landing-list-heading" className="m-0 type-subheading text-ink-heading">
             {t('list.heading')}
           </h2>
           <ul className="m-0 flex list-none flex-col p-0">

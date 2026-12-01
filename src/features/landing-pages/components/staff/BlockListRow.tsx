@@ -98,7 +98,7 @@ export function BlockListRow(props: BlockListRowProps) {
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-3 last:border-b-0">
       <div className="flex min-w-0 flex-wrap items-center gap-2">
-        <h3 className="m-0 font-heading text-base font-bold text-heading">{name}</h3>
+        <h3 className="m-0 font-heading type-body font-bold text-ink-heading">{name}</h3>
         {isOpen && <InfoPill tone="plum">{t('editor.editingPill')}</InfoPill>}
         {needsFix && <InfoPill tone="blush">{t('editor.needsFix')}</InfoPill>}
       </div>
