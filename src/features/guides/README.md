@@ -6,7 +6,8 @@ designs and the build on 28 Nov 2026, 23:06 UTC; boards A11 to A15).
 - `api/publishedGuides.ts` (GUIDES-1): reads the live guides through `published_guides()` and parses
   them with `src/schemas/guides.ts`.
 
-- `components/` (GUIDES-2, GUIDES-3): the public pages, `GuidesHomePage`, `GuideAreaPage`,
+- `components/` (GUIDES-2, GUIDES-3): `GuidesRoutes` (the one router entry, `guides/*`, picking the
+  page with `lib/guidesSplat.ts`) and the public pages, `GuidesHomePage`, `GuideAreaPage`,
   `GuidePage` and `GuideAuthorPage`, with their parts (`GuideCard`, `GuideSteps`, `GuideTryIt`,
   `GuideJoinBand`, `GuideByline`, `GuidesBreadcrumb`, `GuideMissing`), and `GuideExerciseNote` for the
   new-story screen.
