@@ -1,0 +1,2451 @@
+{
+ "built": [
+  [
+   "ar-mu-allaqa-of-imru-al-qais-qifa-nabki",
+   1,
+   6704,
+   770,
+   "old_built"
+  ],
+  [
+   "ar-mu-allaqa-of-tarafa",
+   1,
+   6733,
+   1255,
+   "old_built"
+  ],
+  [
+   "ar-mu-allaqa-of-zuhayr",
+   1,
+   5664,
+   646,
+   "old_built"
+  ],
+  [
+   "ar-mu-allaqa-of-labid",
+   1,
+   14909,
+   1560,
+   "old_built"
+  ],
+  [
+   "ar-mu-allaqa-of-antara",
+   1,
+   4147,
+   731,
+   "old_short"
+  ],
+  [
+   "ar-mu-allaqa-of-amr-ibn-kulthum",
+   1,
+   8630,
+   868,
+   "old_built"
+  ],
+  [
+   "ar-mu-allaqa-of-al-harith-ibn-hilliza",
+   1,
+   14751,
+   1430,
+   "old_built"
+  ],
+  [
+   "ar-mu-allaqa-of-al-a-sha",
+   1,
+   9304,
+   1336,
+   "old_built"
+  ],
+  [
+   "ar-mu-allaqa-of-al-nabigha",
+   1,
+   10613,
+   1044,
+   "old_built"
+  ],
+  [
+   "ar-mu-allaqa-of-abid-ibn-al-abras",
+   1,
+   5267,
+   692,
+   "old_built"
+  ],
+  [
+   "ar-lamiyyat-al-arab",
+   1,
+   6165,
+   681,
+   "old_built"
+  ],
+  [
+   "ar-diwan-of-hatim-al-ta-i",
+   1,
+   24589,
+   3623,
+   "old_short"
+  ],
+  [
+   "ar-banat-su-ad-the-mantle-ode",
+   1,
+   4888,
+   654,
+   "old_built"
+  ],
+  [
+   "ar-the-epistle-of-forgiveness",
+   45,
+   249842,
+   44282,
+   "old_built"
+  ],
+  [
+   "ar-ibn-zaydun-s-nuniyya-adha-al-tana-i",
+   1,
+   3192,
+   499,
+   "old_built"
+  ],
+  [
+   "ar-lament-for-al-andalus",
+   1,
+   2885,
+   444,
+   "old_built"
+  ],
+  [
+   "ar-lamiyyat-al-ajam",
+   1,
+   4064,
+   617,
+   "old_built"
+  ],
+  [
+   "ar-ibn-zurayq-s-ayniyya-la-ta-dhilihi",
+   1,
+   3117,
+   418,
+   "old_built"
+  ],
+  [
+   "ar-kalila-and-dimna",
+   19,
+   240023,
+   45235,
+   "old_built"
+  ],
+  [
+   "ar-al-adab-al-kabir-the-great-book-of-conduct",
+   2,
+   57405,
+   9456,
+   "old_built"
+  ],
+  [
+   "ar-al-adab-al-saghir-the-little-book-of-conduct",
+   93,
+   33922,
+   6082,
+   "old_built"
+  ],
+  [
+   "ar-the-book-of-misers",
+   13,
+   257908,
+   48644,
+   "old_built"
+  ],
+  [
+   "ar-al-bayan-wa-al-tabyin",
+   9,
+   805722,
+   157568,
+   "old_built"
+  ],
+  [
+   "ar-the-book-of-songs",
+   1,
+   510,
+   89,
+   "old_short"
+  ],
+  [
+   "ar-the-unique-necklace",
+   225,
+   3062761,
+   551509,
+   "old_built"
+  ],
+  [
+   "ar-the-maqamat-of-al-hamadhani",
+   7,
+   182174,
+   20288,
+   "old_short"
+  ],
+  [
+   "ar-the-maqamat-of-al-hariri",
+   49,
+   326104,
+   44777,
+   "old_built"
+  ],
+  [
+   "ar-the-ring-of-the-dove",
+   32,
+   191411,
+   35832,
+   "old_built"
+  ],
+  [
+   "ar-the-book-of-contemplation-memoirs",
+   8,
+   222114,
+   41071,
+   "old_short"
+  ],
+  [
+   "ar-hayy-ibn-yaqzan",
+   2,
+   97342,
+   18255,
+   "old_built"
+  ],
+  [
+   "ar-the-travels-of-ibn-battuta-tuhfat-al-nuzzar",
+   135,
+   836901,
+   134697,
+   "old_built"
+  ],
+  [
+   "ar-the-travels-of-ibn-jubayr",
+   12,
+   278709,
+   48767,
+   "old_built"
+  ],
+  [
+   "ar-table-talk-of-a-mesopotamian-judge",
+   1,
+   140,
+   18,
+   "old_short"
+  ],
+  [
+   "ar-the-extraction-of-gold-or-an-overview-of-paris",
+   45,
+   337723,
+   58450,
+   "new"
+  ],
+  [
+   "ar-the-forest-of-truth",
+   17,
+   148850,
+   25629,
+   "old_short"
+  ],
+  [
+   "ar-diwan-of-al-barudi",
+   1,
+   22989,
+   2906,
+   "old_short"
+  ],
+  [
+   "ar-the-nature-of-despotism",
+   24,
+   397018,
+   65471,
+   "old_built"
+  ],
+  [
+   "ar-the-arabic-language-laments-its-fate",
+   1,
+   1740,
+   223,
+   "old_built"
+  ],
+  [
+   "ar-the-will-to-live",
+   1,
+   3892,
+   455,
+   "new"
+  ],
+  [
+   "ar-music-nubdha-fi-fann-al-musiqa",
+   1,
+   163,
+   26,
+   "old_short"
+  ],
+  [
+   "ar-spirits-rebellious",
+   7,
+   124366,
+   21109,
+   "old_built"
+  ],
+  [
+   "ar-the-broken-wings",
+   11,
+   92002,
+   15999,
+   "old_built"
+  ],
+  [
+   "ar-a-tear-and-a-smile",
+   5,
+   120726,
+   20194,
+   "old_built"
+  ],
+  [
+   "ar-ala-im-sabahan-good-morning-ruined-abode",
+   1,
+   7217,
+   1099,
+   "old_built"
+  ],
+  [
+   "ar-qifa-nabki-min-dhikra-habibin-wa-irfani",
+   1,
+   2042,
+   337,
+   "old_built"
+  ],
+  [
+   "ar-o-neighbour-the-grave-is-near",
+   1,
+   641,
+   111,
+   "old_short"
+  ],
+  [
+   "ar-ala-qadri-ahli-al-azmi-on-the-battle-of-al-hadath",
+   1,
+   3692,
+   469,
+   "old_built"
+  ],
+  [
+   "ar-id-in-what-state-have-you-returned",
+   1,
+   2313,
+   307,
+   "old_built"
+  ],
+  [
+   "ar-every-man-has-from-his-time-what-he-is-used-to",
+   1,
+   3366,
+   450,
+   "old_built"
+  ],
+  [
+   "ar-it-is-illness-enough-to-see-death-as-a-cure",
+   1,
+   3821,
+   489,
+   "old_built"
+  ],
+  [
+   "ar-for-your-eyes-is-what-the-heart-meets",
+   1,
+   3430,
+   449,
+   "old_built"
+  ],
+  [
+   "ar-judgement-comes-before-the-courage-of-the-brave",
+   1,
+   3589,
+   444,
+   "old_built"
+  ],
+  [
+   "ar-the-valley-of-bawwan",
+   1,
+   3408,
+   429,
+   "old_built"
+  ],
+  [
+   "ar-the-fever-poem",
+   1,
+   2956,
+   381,
+   "old_built"
+  ],
+  [
+   "ar-i-see-you-holding-back-your-tears",
+   1,
+   2198,
+   355,
+   "old_built"
+  ],
+  [
+   "ar-i-said-as-a-dove-cooed-near-me",
+   1,
+   379,
+   69,
+   "old_short"
+  ],
+  [
+   "ar-wine-poem",
+   1,
+   634,
+   117,
+   "old_built"
+  ],
+  [
+   "ar-is-there-a-mote-in-your-eye-elegy-for-sakhr",
+   1,
+   2552,
+   367,
+   "old_built"
+  ],
+  [
+   "ar-my-eyes-will-you-not-weep-for-sakhr",
+   1,
+   931,
+   109,
+   "old_built"
+  ],
+  [
+   "ar-would-that-the-bloom-of-youth-were-new",
+   1,
+   2665,
+   428,
+   "old_built"
+  ],
+  [
+   "ar-o-mawiyya",
+   1,
+   1327,
+   212,
+   "old_built"
+  ],
+  [
+   "ar-is-there-a-way-to-smell-the-lavender-again",
+   1,
+   594,
+   82,
+   "old_built"
+  ],
+  [
+   "ar-o-abode-of-lubna-what-do-you-say",
+   1,
+   675,
+   96,
+   "old_built"
+  ],
+  [
+   "ar-malik-ibn-al-rayb-s-elegy-for-himself",
+   1,
+   4194,
+   652,
+   "old_built"
+  ],
+  [
+   "ar-afat-dhat-al-asabi",
+   1,
+   2089,
+   284,
+   "old_built"
+  ],
+  [
+   "ar-do-you-know-the-traces-of-umm-ma-bad-s-home",
+   1,
+   3166,
+   432,
+   "old_built"
+  ],
+  [
+   "ar-i-wondered-at-the-night-travellers",
+   1,
+   1117,
+   148,
+   "old_built"
+  ],
+  [
+   "ar-you-cut-your-ties-zaynab",
+   1,
+   4314,
+   644,
+   "old_built"
+  ],
+  [
+   "ar-love-called-you-in-the-valley",
+   1,
+   1417,
+   210,
+   "old_built"
+  ],
+  [
+   "ar-di-bil-s-ta-iyya",
+   1,
+   7906,
+   1140,
+   "old_built"
+  ],
+  [
+   "ar-the-maqsura-of-ibn-durayd",
+   1,
+   19770,
+   2524,
+   "old_built"
+  ],
+  [
+   "ar-the-nuniyya-of-al-busti-ziyadat-al-mar-i",
+   1,
+   5409,
+   647,
+   "old_built"
+  ],
+  [
+   "ar-the-days-crumble-your-heart",
+   1,
+   7753,
+   1061,
+   "old_built"
+  ],
+  [
+   "ar-i-am-the-one-with-no-support-zajal",
+   1,
+   283,
+   50,
+   "old_short"
+  ],
+  [
+   "ar-what-harm-if-the-lovers-phantom-came-by-night",
+   1,
+   3389,
+   562,
+   "old_built"
+  ],
+  [
+   "ar-take-your-morning-cup-early",
+   1,
+   2187,
+   402,
+   "old_built"
+  ],
+  [
+   "ar-poems-of-al-mu-tamid-ibn-abbad",
+   1,
+   1629,
+   237,
+   "old_built"
+  ],
+  [
+   "ar-the-dictations-al-amali",
+   5,
+   390739,
+   70458,
+   "old_built"
+  ],
+  [
+   "ar-the-crown-on-the-conduct-of-kings",
+   5,
+   133008,
+   24740,
+   "old_built"
+  ],
+  [
+   "ar-morals-and-conduct-on-healing-souls",
+   13,
+   87258,
+   16481,
+   "old_built"
+  ],
+  [
+   "ar-daughter-of-thought",
+   1,
+   27451,
+   4772,
+   "old_built"
+  ],
+  [
+   "ar-arak-al-hima",
+   1,
+   2374,
+   268,
+   "old_built"
+  ],
+  [
+   "ar-elegy-for-his-mother",
+   1,
+   4141,
+   575,
+   "old_built"
+  ],
+  [
+   "ar-elegy-for-the-caliphate",
+   1,
+   2906,
+   406,
+   "old_built"
+  ],
+  [
+   "ar-the-fox-and-the-rooster",
+   1,
+   481,
+   84,
+   "old_short"
+  ],
+  [
+   "ar-the-book-of-ethics",
+   1,
+   2543,
+   390,
+   "unlinked"
+  ],
+  [
+   "ar-readings-in-language-and-literature",
+   1,
+   22021,
+   3971,
+   "old_built"
+  ],
+  [
+   "ar-jurji-zaydan-s-journey-to-europe",
+   5,
+   150780,
+   25597,
+   "old_built"
+  ],
+  [
+   "ar-the-ruins",
+   1,
+   9977,
+   1136,
+   "new"
+  ]
+ ],
+ "short": [
+  [
+   "ar-the-mu-allaqat-the-suspended-odes",
+   "no author death year (anonymous)",
+   "المعلقات"
+  ],
+  [
+   "ar-diwan-of-al-khansa",
+   "held back: the 1930 printing on Wikisource also holds Hatim al-Ta'i's diwan (and an introduction); it needs splitting by hand before al-Khansa's poems can go on their own",
+   "ديوان الخنساء (مطبعة التقدم، 1930)"
+  ],
+  [
+   "ar-al-hamasa",
+   "Wikisource marks the work as not finished (only part is transcribed)",
+   "ديوان الحماسة"
+  ],
+  [
+   "ar-diwan-of-abu-tammam",
+   "Wikisource marks the work as not finished (only part is transcribed)",
+   "ديوان أبي تمام"
+  ],
+  [
+   "ar-diwan-of-majnun-layla",
+   "Wikisource marks the work as not finished (only part is transcribed)",
+   "ديوان مجنون ليلى"
+  ],
+  [
+   "ar-diwan-of-al-farazdaq",
+   "Wikisource marks the work as not finished (only part is transcribed)",
+   "ديوان الفرزدق"
+  ],
+  [
+   "ar-diwan-of-al-buhturi",
+   "Wikisource marks the work as not finished (only part is transcribed)",
+   "ديوان البحتري"
+  ],
+  [
+   "ar-al-rumiyyat-the-byzantine-poems",
+   "Wikisource marks the work as not finished (only part is transcribed)",
+   "ديوان أبي فراس الحمداني"
+  ],
+  [
+   "ar-uyun-al-akhbar",
+   "Wikisource marks the work as not finished (only part is transcribed)",
+   "عيون الأخبار"
+  ],
+  [
+   "ar-poetry-and-poets",
+   "Wikisource marks the work as not finished (only part is transcribed)",
+   "الشعر والشعراء"
+  ],
+  [
+   "ar-the-muqaddima",
+   "45 parts under مقدمة ابن خلدون are not in its contents list and their order is unknown; مقدمة ابن خلدون/الفصل الأول في أن أجيال البدو و الحضر طبيعية: 276 words on the page, 275 came out; first difference after «headings»: source «الفصل الأول في أن أجيال البدو و الحضر طبيعية | حواش», pack «الفصل الأول في أن أجيال البدو و الحضر طبيعية»; مقدمة ابن خلدون/الفصل التاسع عشر في أن من عوائق الملك المذلة للقبيل و الانقياد إلى سواهم: 548 words on the page, 547 came out; first difference after «headings»: source «الفصل التاسع عشر في أن من عوائق الملك المذلة للقبيل و الانقياد إلى سواهم | حواش», pack «الفصل التاسع عشر في أن من عوائق الملك المذلة للقبيل و الانقياد إلى سواهم»; مقدمة ابن خلدون/الفصل التاسع في أن الصريح من النسب إنما يوجد للمتوحشين في القفر من العرب و من في معناهم: 340 words on the page, 339 came out; first difference after «headings»: source «الفصل التاسع في أن الصريح من النسب إنما يوجد للمتوحشين في القفر من العرب ومن في معناهم | حواش», pack «الفصل التاسع في أن الصريح من النسب إنما يوجد للمتوحشين في القفر من العرب ومن في معناهم»; مقدمة ابن خلدون/الفصل الثالث في أن البدو أقدم من الحضر: 241 words on the page, 240 came out; first difference after «headings»: source «الفصل الثالث في أن البدو أقدم من الحضر وسابق عليه وان البادية أصل العمران والأمصار مدد لها | حواش», pack «الفصل الثالث في أن البدو أقدم من الحضر وسابق عليه وان البادية أصل العمران والأمصار مدد لها» (and 22 more)",
+   "مقدمة ابن خلدون"
+  ],
+  [
+   "ar-yatimat-al-dahr",
+   "Wikisource marks the work as not finished (only part is transcribed)",
+   "يتيمة الدهر"
+  ],
+  [
+   "ar-al-mustatraf",
+   "Wikisource marks the work as not finished (only part is transcribed)",
+   "المستطرف في كل فن مستظرف"
+  ],
+  [
+   "ar-al-nukat-al-asriyya",
+   "Wikisource marks the work as not finished (only part is transcribed)",
+   "النكت العصرية في أخبار الوزراء المصرية"
+  ],
+  [
+   "ar-the-death-of-cleopatra",
+   "only 3340 characters came out, too short for a play",
+   "مصرع كليوباترا"
+  ],
+  [
+   "ar-majnun-layla-play",
+   "only 4264 characters came out, too short for a play",
+   "مجنون ليلى-أحمد شوقي"
+  ],
+  [
+   "ar-al-nazarat-views",
+   "Wikisource marks the work as not finished (only part is transcribed); 12 parts under النظرات are not in its contents list and their order is unknown",
+   "النظرات"
+  ],
+  [
+   "ar-letters-of-sorrow",
+   "Wikisource marks the work as not finished (only part is transcribed)",
+   "رسائل الأحزان"
+  ],
+  [
+   "ar-inspiration-of-the-pen",
+   "Wikisource marks the work as not finished (only part is transcribed)",
+   "وحي القلم"
+  ],
+  [
+   "ar-diwan-of-ibn-nubata-al-misri",
+   "no text came out",
+   "ديوان ابن نباتة"
+  ],
+  [
+   "ar-the-epistles-of-al-hamadhani",
+   "Wikisource marks the work as not finished (only part is transcribed)",
+   "رسائل بديع الزمان الهمذاني"
+  ],
+  [
+   "ar-an-account-of-malta",
+   "Wikisource marks the work as not finished (only part is transcribed)",
+   "الواسطة في معرفة أحوال مالطة"
+  ],
+  [
+   "ar-unveiling-the-arts-of-europe",
+   "Wikisource marks the work as not finished (only part is transcribed)",
+   "كشف المخبا عن فنون أوربا"
+  ],
+  [
+   "ar-the-beauty-s-mirror",
+   "مرآة الحسناء (1872)/قافية الراء: 6277 words on the page, 6279 came out; first difference after «صور الاشياء في عالم الفكر وقال»: source «للا», pack «ل لا»",
+   "مرآة الحسناء (1872)"
+  ],
+  [
+   "ar-the-scene-of-conditions",
+   "no text came out",
+   "مشهد الأحوال (1883)"
+  ],
+  [
+   "ar-comparing-the-poets",
+   "Wikisource marks the work as not finished (only part is transcribed)",
+   "الموازنة بين الشعراء"
+  ]
+ ],
+ "missing": [
+  [
+   "ar-diwan-of-umar-ibn-abi-rabi-a",
+   "no source: no whole edition found on Wikisource by title search",
+   "ديوان عمر بن أبي ربيعة"
+  ],
+  [
+   "ar-diwan-of-jamil-buthayna",
+   "no source: no whole edition found on Wikisource by title search",
+   "ديوان جميل بثينة"
+  ],
+  [
+   "ar-diwan-of-jarir",
+   "no source: no whole edition found on Wikisource by title search",
+   "ديوان جرير"
+  ],
+  [
+   "ar-the-naqa-id-of-jarir-and-al-farazdaq",
+   "no source: no whole edition found on Wikisource by title search",
+   "نقائض جرير والفرزدق"
+  ],
+  [
+   "ar-diwan-of-al-akhtal",
+   "no source: no whole edition found on Wikisource by title search",
+   "ديوان الأخطل"
+  ],
+  [
+   "ar-diwan-of-dhu-al-rumma",
+   "no source: no whole edition found on Wikisource by title search",
+   "ديوان ذي الرمة"
+  ],
+  [
+   "ar-diwan-of-abu-nuwas",
+   "an author's page, no page for the work",
+   "مؤلف:أبو نواس"
+  ],
+  [
+   "ar-diwan-of-abu-al-atahiya",
+   "no source: no whole edition found on Wikisource by title search",
+   "ديوان أبي العتاهية"
+  ],
+  [
+   "ar-diwan-of-ibn-al-mu-tazz",
+   "no source: no whole edition found on Wikisource by title search",
+   "ديوان ابن المعتز"
+  ],
+  [
+   "ar-diwan-of-al-mutanabbi",
+   "an author's page, no page for the work",
+   "مؤلف:المتنبي"
+  ],
+  [
+   "ar-saqt-al-zand-the-spark-of-the-fire-stick",
+   "no source: no whole edition found on Wikisource by title search",
+   "سقط الزند"
+  ],
+  [
+   "ar-al-luzumiyyat",
+   "no source: no whole edition found on Wikisource by title search",
+   "اللزوميات"
+  ],
+  [
+   "ar-diwan-of-al-sharif-al-radi",
+   "no source: no whole edition found on Wikisource by title search",
+   "ديوان الشريف الرضي"
+  ],
+  [
+   "ar-diwan-of-mihyar-al-daylami",
+   "no source: no whole edition found on Wikisource by title search",
+   "ديوان مهيار الديلمي"
+  ],
+  [
+   "ar-diwan-of-ibn-khafaja",
+   "no source: no whole edition found on Wikisource by title search",
+   "ديوان ابن خفاجة"
+  ],
+  [
+   "ar-diwan-of-ibn-hani-al-andalusi",
+   "no source: no whole edition found on Wikisource by title search",
+   "ديوان ابن هانئ الأندلسي"
+  ],
+  [
+   "ar-the-interpreter-of-desires",
+   "no source: no whole edition found on Wikisource by title search",
+   "ترجمان الأشواق"
+  ],
+  [
+   "ar-diwan-of-ibn-al-farid",
+   "no source: no whole edition found on Wikisource by title search",
+   "ديوان ابن الفارض"
+  ],
+  [
+   "ar-al-burda-the-mantle-ode",
+   "no source: no whole edition found on Wikisource by title search",
+   "البردة"
+  ],
+  [
+   "ar-diwan-of-safi-al-din-al-hilli",
+   "no source: no whole edition found on Wikisource by title search",
+   "ديوان صفي الدين الحلي"
+  ],
+  [
+   "ar-jadaka-al-ghaythu-muwashshah",
+   "no source: no whole edition found on Wikisource by title search",
+   "جادك الغيث"
+  ],
+  [
+   "ar-ode-on-the-soul-al-ayniyya",
+   "no source: no whole edition found on Wikisource by title search",
+   "القصيدة العينية (ابن سينا)"
+  ],
+  [
+   "ar-the-book-of-animals",
+   "no source: no whole edition found on Wikisource by title search",
+   "كتاب الحيوان"
+  ],
+  [
+   "ar-the-thousand-and-one-nights",
+   "no source: no whole edition found on Wikisource by title search",
+   "ألف ليلة وليلة"
+  ],
+  [
+   "ar-relief-after-distress",
+   "no source: no whole edition found on Wikisource by title search",
+   "الفرج بعد الشدة"
+  ],
+  [
+   "ar-nafh-al-tib",
+   "no source: no whole edition found on Wikisource by title search",
+   "نفح الطيب"
+  ],
+  [
+   "ar-the-adventures-of-telemachus",
+   "no source: no whole edition found on Wikisource by title search",
+   "مواقع الأفلاك في وقائع تليماك"
+  ],
+  [
+   "ar-leg-over-leg",
+   "no source: no whole edition found on Wikisource by title search",
+   "الساق على الساق"
+  ],
+  [
+   "ar-the-meeting-of-the-two-seas-maqamat",
+   "no source: no whole edition found on Wikisource by title search",
+   "مجمع البحرين"
+  ],
+  [
+   "ar-the-rose-garden",
+   "no source: no whole edition found on Wikisource by title search",
+   "حديقة الورد"
+  ],
+  [
+   "ar-a-journey-to-paris",
+   "no source: no whole edition found on Wikisource by title search",
+   "رحلة إلى باريس"
+  ],
+  [
+   "ar-alas-then-i-am-not-a-foreigner",
+   "no source: no whole edition found on Wikisource by title search",
+   "وي إذن لست بإفرنجي"
+  ],
+  [
+   "ar-passion-in-the-gardens-of-syria",
+   "no source: no whole edition found on Wikisource by title search",
+   "الهيام في جنان الشام"
+  ],
+  [
+   "ar-zenobia",
+   "no source: no whole edition found on Wikisource by title search",
+   "زنوبيا"
+  ],
+  [
+   "ar-the-miser",
+   "no source: no whole edition found on Wikisource by title search",
+   "البخيل"
+  ],
+  [
+   "ar-abu-al-hasan-the-simpleton",
+   "no source: no whole edition found on Wikisource by title search",
+   "أبو الحسن المغفل"
+  ],
+  [
+   "ar-results-of-circumstances-in-words-and-deeds",
+   "no source: no whole edition found on Wikisource by title search",
+   "نتائج الأحوال في الأقوال والأفعال"
+  ],
+  [
+   "ar-mirror-of-contemplation",
+   "no source: no whole edition found on Wikisource by title search",
+   "مرآة التأمل في الأمور"
+  ],
+  [
+   "ar-good-consequences-ghadat-al-zahira",
+   "no source: no whole edition found on Wikisource by title search",
+   "حسن العواقب"
+  ],
+  [
+   "ar-scattered-pearls-on-the-generations-of-women",
+   "no source: no whole edition found on Wikisource by title search",
+   "الدر المنثور في طبقات ربات الخدور"
+  ],
+  [
+   "ar-sa-iba",
+   "no source: no whole edition found on Wikisource by title search",
+   "صائبة"
+  ],
+  [
+   "ar-al-nisa-iyyat-women-s-essays",
+   "no source: no whole edition found on Wikisource by title search",
+   "النسائيات"
+  ],
+  [
+   "ar-bahithat-al-badiya-a-study",
+   "no source: no whole edition found on Wikisource by title search",
+   "باحثة البادية"
+  ],
+  [
+   "ar-a-girl-s-musings",
+   "no source: no whole edition found on Wikisource by title search",
+   "سوانح فتاة"
+  ],
+  [
+   "ar-darkness-and-rays",
+   "no source: no whole edition found on Wikisource by title search",
+   "ظلمات وأشعة"
+  ],
+  [
+   "ar-words-and-signs",
+   "no source: no whole edition found on Wikisource by title search",
+   "كلمات وإشارات"
+  ],
+  [
+   "ar-between-ebb-and-flow",
+   "no source: no whole edition found on Wikisource by title search",
+   "بين الجزر والمد"
+  ],
+  [
+   "ar-equality",
+   "no source: no whole edition found on Wikisource by title search",
+   "المساواة"
+  ],
+  [
+   "ar-the-liberation-of-women",
+   "no source: no whole edition found on Wikisource by title search",
+   "تحرير المرأة"
+  ],
+  [
+   "ar-the-new-woman",
+   "no source: no whole edition found on Wikisource by title search",
+   "المرأة الجديدة"
+  ],
+  [
+   "ar-umm-al-qura",
+   "no source: no whole edition found on Wikisource by title search",
+   "أم القرى"
+  ],
+  [
+   "ar-the-fugitive-mamluk",
+   "no source: no whole edition found on Wikisource by title search",
+   "المملوك الشارد"
+  ],
+  [
+   "ar-the-mahdi-s-captive",
+   "no source: no whole edition found on Wikisource by title search",
+   "أسير المتمهدي"
+  ],
+  [
+   "ar-the-tyranny-of-the-mamluks",
+   "no source: no whole edition found on Wikisource by title search",
+   "استبداد المماليك"
+  ],
+  [
+   "ar-the-struggle-of-lovers",
+   "no source: no whole edition found on Wikisource by title search",
+   "جهاد المحبين"
+  ],
+  [
+   "ar-armanusa-the-egyptian",
+   "no source: no whole edition found on Wikisource by title search",
+   "أرمانوسة المصرية"
+  ],
+  [
+   "ar-the-girl-of-ghassan",
+   "no source: no whole edition found on Wikisource by title search",
+   "فتاة غسان"
+  ],
+  [
+   "ar-the-virgin-of-quraysh",
+   "no source: no whole edition found on Wikisource by title search",
+   "عذراء قريش"
+  ],
+  [
+   "ar-the-17th-of-ramadan",
+   "no source: no whole edition found on Wikisource by title search",
+   "17 رمضان"
+  ],
+  [
+   "ar-the-maid-of-karbala",
+   "no source: no whole edition found on Wikisource by title search",
+   "غادة كربلاء"
+  ],
+  [
+   "ar-al-hajjaj-ibn-yusuf",
+   "no source: no whole edition found on Wikisource by title search",
+   "الحجاج بن يوسف"
+  ],
+  [
+   "ar-the-conquest-of-al-andalus",
+   "no source: no whole edition found on Wikisource by title search",
+   "فتح الأندلس"
+  ],
+  [
+   "ar-charles-and-abd-al-rahman",
+   "no source: no whole edition found on Wikisource by title search",
+   "شارل وعبد الرحمن"
+  ],
+  [
+   "ar-abu-muslim-of-khurasan",
+   "no source: no whole edition found on Wikisource by title search",
+   "أبو مسلم الخراساني"
+  ],
+  [
+   "ar-al-abbasa-sister-of-harun-al-rashid",
+   "no source: no whole edition found on Wikisource by title search",
+   "العباسة أخت الرشيد"
+  ],
+  [
+   "ar-al-amin-and-al-ma-mun",
+   "no source: no whole edition found on Wikisource by title search",
+   "الأمين والمأمون"
+  ],
+  [
+   "ar-the-bride-of-farghana",
+   "no source: no whole edition found on Wikisource by title search",
+   "عروس فرغانة"
+  ],
+  [
+   "ar-ahmad-ibn-tulun",
+   "no source: no whole edition found on Wikisource by title search",
+   "أحمد بن طولون"
+  ],
+  [
+   "ar-abd-al-rahman-al-nasir",
+   "no source: no whole edition found on Wikisource by title search",
+   "عبد الرحمن الناصر"
+  ],
+  [
+   "ar-the-ottoman-revolution",
+   "no source: no whole edition found on Wikisource by title search",
+   "الانقلاب العثماني"
+  ],
+  [
+   "ar-the-girl-of-kairouan",
+   "no source: no whole edition found on Wikisource by title search",
+   "فتاة القيروان"
+  ],
+  [
+   "ar-saladin",
+   "no source: no whole edition found on Wikisource by title search",
+   "صلاح الدين الأيوبي"
+  ],
+  [
+   "ar-shajarat-al-durr",
+   "no source: no whole edition found on Wikisource by title search",
+   "شجرة الدر"
+  ],
+  [
+   "ar-history-of-arabic-literature",
+   "no source: no whole edition found on Wikisource by title search",
+   "تاريخ آداب اللغة العربية"
+  ],
+  [
+   "ar-the-new-jerusalem",
+   "no source: no whole edition found on Wikisource by title search",
+   "أورشليم الجديدة"
+  ],
+  [
+   "ar-religion-science-and-money",
+   "no source: no whole edition found on Wikisource by title search",
+   "الدين والعلم والمال"
+  ],
+  [
+   "ar-averroes-and-his-philosophy",
+   "no source: no whole edition found on Wikisource by title search",
+   "ابن رشد وفلسفته"
+  ],
+  [
+   "ar-the-girl-of-egypt",
+   "no source: no whole edition found on Wikisource by title search",
+   "فتاة مصر"
+  ],
+  [
+   "ar-what-isa-ibn-hisham-told-us",
+   "no source: no whole edition found on Wikisource by title search",
+   "حديث عيسى بن هشام"
+  ],
+  [
+   "ar-ma-hunalik",
+   "no source: no whole edition found on Wikisource by title search",
+   "ما هنالك"
+  ],
+  [
+   "ar-the-nights-of-satih",
+   "no source: no whole edition found on Wikisource by title search",
+   "ليالي سطيح"
+  ],
+  [
+   "ar-les-mis-rables-arabic",
+   "no source: no whole edition found on Wikisource by title search",
+   "البؤساء (حافظ إبراهيم)"
+  ],
+  [
+   "ar-the-virgin-of-india",
+   "no source: no whole edition found on Wikisource by title search",
+   "عذراء الهند"
+  ],
+  [
+   "ar-nahj-al-burda",
+   "no source: no whole edition found on Wikisource by title search",
+   "نهج البردة"
+  ],
+  [
+   "ar-diwan-of-al-khalil",
+   "no source: no whole edition found on Wikisource by title search",
+   "ديوان الخليل"
+  ],
+  [
+   "ar-othello-arabic",
+   "no source: no whole edition found on Wikisource by title search",
+   "عطيل (خليل مطران)"
+  ],
+  [
+   "ar-evening",
+   "no source: no whole edition found on Wikisource by title search",
+   "المساء (خليل مطران)"
+  ],
+  [
+   "ar-the-iliad-arabic-verse",
+   "no source: no whole edition found on Wikisource by title search",
+   "الإلياذة (سليمان البستاني)"
+  ],
+  [
+   "ar-al-abarat-tears",
+   "no source: no whole edition found on Wikisource by title search",
+   "العبرات"
+  ],
+  [
+   "ar-magdalena-under-the-linden-trees",
+   "no source: no whole edition found on Wikisource by title search",
+   "ماجدولين"
+  ],
+  [
+   "ar-for-the-crown",
+   "no source: no whole edition found on Wikisource by title search",
+   "في سبيل التاج"
+  ],
+  [
+   "ar-the-poet-cyrano-de-bergerac",
+   "no source: no whole edition found on Wikisource by title search",
+   "الشاعر (المنفلوطي)"
+  ],
+  [
+   "ar-virtue-paul-and-virginia",
+   "no source: no whole edition found on Wikisource by title search",
+   "الفضيلة"
+  ],
+  [
+   "ar-talk-of-the-moon",
+   "no source: no whole edition found on Wikisource by title search",
+   "حديث القمر"
+  ],
+  [
+   "ar-the-wretched",
+   "no source: no whole edition found on Wikisource by title search",
+   "المساكين"
+  ],
+  [
+   "ar-the-red-cloud",
+   "no source: no whole edition found on Wikisource by title search",
+   "السحاب الأحمر"
+  ],
+  [
+   "ar-zaynab",
+   "no source: no whole edition found on Wikisource by title search",
+   "زينب (هيكل)"
+  ],
+  [
+   "ar-songs-of-life",
+   "an author's page, no page for the work",
+   "مؤلف:أبو القاسم الشابي"
+  ],
+  [
+   "ar-diwan-of-al-rusafi",
+   "no source: no whole edition found on Wikisource by title search",
+   "ديوان الرصافي"
+  ],
+  [
+   "ar-al-kalim-al-manzum",
+   "no source: no whole edition found on Wikisource by title search",
+   "الكلم المنظوم"
+  ],
+  [
+   "ar-diwan-of-al-zahawi",
+   "no source: no whole edition found on Wikisource by title search",
+   "ديوان الزهاوي"
+  ],
+  [
+   "ar-the-quatrains-of-al-zahawi",
+   "no source: no whole edition found on Wikisource by title search",
+   "رباعيات الزهاوي"
+  ],
+  [
+   "ar-revolt-in-hell",
+   "no source: no whole edition found on Wikisource by title search",
+   "ثورة في الجحيم"
+  ],
+  [
+   "ar-nymphs-of-the-valley",
+   "no source: no whole edition found on Wikisource by title search",
+   "عرائس المروج"
+  ],
+  [
+   "ar-the-processions",
+   "no source: no whole edition found on Wikisource by title search",
+   "المواكب"
+  ],
+  [
+   "ar-the-tempests",
+   "no source: no whole edition found on Wikisource by title search",
+   "العواصف"
+  ],
+  [
+   "ar-beautiful-and-rare-sayings",
+   "no source: no whole edition found on Wikisource by title search",
+   "البدائع والطرائف"
+  ],
+  [
+   "ar-al-rihaniyyat",
+   "no source: no whole edition found on Wikisource by title search",
+   "الريحانيات"
+  ],
+  [
+   "ar-kings-of-the-arabs",
+   "no source: no whole edition found on Wikisource by title search",
+   "ملوك العرب"
+  ],
+  [
+   "ar-harvest-of-dry-stalks",
+   "no source: no whole edition found on Wikisource by title search",
+   "حصاد الهشيم"
+  ],
+  [
+   "ar-grasping-the-wind",
+   "no source: no whole edition found on Wikisource by title search",
+   "قبض الريح"
+  ],
+  [
+   "ar-ibrahim-the-writer",
+   "no source: no whole edition found on Wikisource by title search",
+   "إبراهيم الكاتب"
+  ],
+  [
+   "ar-diwan-of-al-mazini",
+   "no source: no whole edition found on Wikisource by title search",
+   "ديوان المازني"
+  ],
+  [
+   "ar-the-dawn-of-islam",
+   "no source: no whole edition found on Wikisource by title search",
+   "فجر الإسلام"
+  ],
+  [
+   "ar-the-flute-s-mockery",
+   "no source: no whole edition found on Wikisource by title search",
+   "سخرية الناي"
+  ],
+  [
+   "ar-it-is-told-that",
+   "no source: no whole edition found on Wikisource by title search",
+   "يحكى أن"
+  ],
+  [
+   "ar-what-the-eyes-see",
+   "no source: no whole edition found on Wikisource by title search",
+   "ما تراه العيون"
+  ],
+  [
+   "ar-the-bird-in-the-cage",
+   "no source: no whole edition found on Wikisource by title search",
+   "العصفور في القفص"
+  ],
+  [
+   "ar-the-heir",
+   "no source: no whole edition found on Wikisource by title search",
+   "الوارث"
+  ],
+  [
+   "ar-theatres-of-the-mind",
+   "no source: no whole edition found on Wikisource by title search",
+   "مسارح الأذهان"
+  ],
+  [
+   "ar-history-of-literary-science-among-the-franks-and-arabs-and-v",
+   "no source: no whole edition found on Wikisource by title search",
+   "تاريخ علم الأدب عند الإفرنج والعرب وفكتور هوكو"
+  ],
+  [
+   "ar-sulafat-al-nadim",
+   "no source: no whole edition found on Wikisource by title search",
+   "سلافة النديم"
+  ],
+  [
+   "ar-alam-al-din",
+   "no source: no whole edition found on Wikisource by title search",
+   "علم الدين"
+  ],
+  [
+   "ar-shaykh-matluf-tartuffe",
+   "no source: no whole edition found on Wikisource by title search",
+   "الشيخ متلوف"
+  ],
+  [
+   "ar-our-women-in-law-and-society",
+   "no source: no whole edition found on Wikisource by title search",
+   "امرأتنا في الشريعة والمجتمع"
+  ],
+  [
+   "ar-al-durar-pearls",
+   "no source: no whole edition found on Wikisource by title search",
+   "الدرر (أديب إسحاق)"
+  ],
+  [
+   "ar-al-bakura-first-fruits",
+   "no source: no whole edition found on Wikisource by title search",
+   "الباكورة (شكيب أرسلان)"
+  ],
+  [
+   "ar-why-did-the-muslims-fall-behind",
+   "no source: no whole edition found on Wikisource by title search",
+   "لماذا تأخر المسلمون ولماذا تقدم غيرهم"
+  ],
+  [
+   "ar-al-shafaq-al-baki-the-weeping-twilight",
+   "no source: no whole edition found on Wikisource by title search",
+   "ديوان أبي شادي (الشفق الباكي)"
+  ],
+  [
+   "ar-dews-of-dawn",
+   "no source: no whole edition found on Wikisource by title search",
+   "أنداء الفجر"
+  ],
+  [
+   "ar-the-lyre",
+   "no source: no whole edition found on Wikisource by title search",
+   "القيثارة"
+  ],
+  [
+   "ar-the-days",
+   "no source: no whole edition found on Wikisource by title search",
+   "الأيام"
+  ],
+  [
+   "ar-sara",
+   "no source: no whole edition found on Wikisource by title search",
+   "سارة"
+  ],
+  [
+   "ar-the-sieve",
+   "no source: no whole edition found on Wikisource by title search",
+   "الغربال"
+  ],
+  [
+   "ar-the-streams",
+   "no source: no whole edition found on Wikisource by title search",
+   "الجداول"
+  ],
+  [
+   "ar-poems-of-imru-al-qais-index",
+   "an author's page, no page for the work",
+   "مؤلف:امرؤ القيس"
+  ],
+  [
+   "ar-poems-of-jamil-buthayna-index",
+   "an author's page, no page for the work",
+   "مؤلف:جميل بثينة"
+  ],
+  [
+   "ar-poems-of-dik-al-jinn-index",
+   "an author's page, no page for the work",
+   "مؤلف:ديك الجن"
+  ],
+  [
+   "ar-poems-of-ibn-hani-al-andalusi-index",
+   "an author's page, no page for the work",
+   "مؤلف:ابن هانئ"
+  ],
+  [
+   "ar-poems-of-sibt-ibn-al-ta-awidhi-index",
+   "an author's page, no page for the work",
+   "مؤلف:سبط ابن التعاويذي"
+  ]
+ ],
+ "removed": {
+  "ar-the-mu-allaqat-the-suspended-odes": {
+   "header": 110
+  },
+  "ar-mu-allaqa-of-imru-al-qais-qifa-nabki": {
+   "header": 12
+  },
+  "ar-mu-allaqa-of-tarafa": {
+   "header": 12
+  },
+  "ar-mu-allaqa-of-zuhayr": {
+   "header": 14
+  },
+  "ar-mu-allaqa-of-labid": {
+   "header": 12
+  },
+  "ar-mu-allaqa-of-antara": {
+   "header": 12
+  },
+  "ar-mu-allaqa-of-amr-ibn-kulthum": {
+   "header": 22
+  },
+  "ar-mu-allaqa-of-al-harith-ibn-hilliza": {
+   "header": 14
+  },
+  "ar-mu-allaqa-of-al-a-sha": {
+   "header": 8
+  },
+  "ar-mu-allaqa-of-al-nabigha": {
+   "header": 10
+  },
+  "ar-mu-allaqa-of-abid-ibn-al-abras": {
+   "header": 12
+  },
+  "ar-lamiyyat-al-arab": {
+   "header": 29
+  },
+  "ar-diwan-of-hatim-al-ta-i": {
+   "header": 587,
+   "navigation": 5069,
+   "pages_left_out_or_moved": [
+    [
+     "حاتم الطائي",
+     "linked from a heading: the author's page, not the work"
+    ]
+   ]
+  },
+  "ar-banat-su-ad-the-mantle-ode": {
+   "header": 9,
+   "navigation": 2
+  },
+  "ar-al-hamasa": {
+   "header": 7,
+   "navigation": 21
+  },
+  "ar-diwan-of-abu-tammam": {
+   "header": 18,
+   "navigation": 21
+  },
+  "ar-diwan-of-majnun-layla": {
+   "header": 8,
+   "navigation": 21
+  },
+  "ar-diwan-of-al-farazdaq": {
+   "header": 7,
+   "navigation": 21
+  },
+  "ar-diwan-of-al-buhturi": {
+   "header": 7,
+   "navigation": 21
+  },
+  "ar-al-rumiyyat-the-byzantine-poems": {
+   "header": 9,
+   "navigation": 21
+  },
+  "ar-the-epistle-of-forgiveness": {
+   "header": 171,
+   "footnotes": 5,
+   "navigation": 10,
+   "typed_markup": 1
+  },
+  "ar-ibn-zaydun-s-nuniyya-adha-al-tana-i": {
+   "header": 10
+  },
+  "ar-lament-for-al-andalus": {
+   "header": 30
+  },
+  "ar-lamiyyat-al-ajam": {
+   "header": 8
+  },
+  "ar-ibn-zurayq-s-ayniyya-la-ta-dhilihi": {
+   "header": 13
+  },
+  "ar-kalila-and-dimna": {
+   "header": 478,
+   "pictures": 7
+  },
+  "ar-al-adab-al-kabir-the-great-book-of-conduct": {
+   "header": 38,
+   "footnotes": 3044,
+   "pages_left_out_or_moved": [
+    [
+     "الأدب الكبير/القسم الأول",
+     "contents page"
+    ],
+    [
+     "الأدب الكبير/القسم الثاني",
+     "contents page"
+    ]
+   ]
+  },
+  "ar-al-adab-al-saghir-the-little-book-of-conduct": {
+   "header": 11
+  },
+  "ar-the-book-of-misers": {
+   "header": 74
+  },
+  "ar-al-bayan-wa-al-tabyin": {
+   "header": 10
+  },
+  "ar-uyun-al-akhbar": {
+   "header": 7,
+   "navigation": 21
+  },
+  "ar-poetry-and-poets": {
+   "header": 7,
+   "navigation": 21
+  },
+  "ar-the-book-of-songs": {
+   "header": 3,
+   "clean_packs": {
+    "page_number_bracket": 1
+   }
+  },
+  "ar-the-unique-necklace": {
+   "header": 1539,
+   "navigation": 17374,
+   "pages_left_out_or_moved": [
+    [
+     "العقد الفريد/الجزء الثاني",
+     "repeats العقد الفريد/الجزء الأول (a redirect)"
+    ],
+    [
+     "العقد الفريد/الجزء الثالث",
+     "repeats العقد الفريد/الجزء الأول (a redirect)"
+    ],
+    [
+     "العقد الفريد/الجزء الرابع",
+     "repeats العقد الفريد/الجزء الأول (a redirect)"
+    ],
+    [
+     "العقد الفريد/الجزء الخامس",
+     "repeats العقد الفريد/الجزء الأول (a redirect)"
+    ],
+    [
+     "العقد الفريد/الجزء الأول",
+     "contents page"
+    ]
+   ]
+  },
+  "ar-the-maqamat-of-al-hamadhani": {
+   "header": 3012,
+   "pages_left_out_or_moved": [
+    [
+     "مقامات بديع الزمان الهمذاني",
+     "contents page"
+    ]
+   ]
+  },
+  "ar-the-maqamat-of-al-hariri": {
+   "header": 64,
+   "navigation": 4800
+  },
+  "ar-the-ring-of-the-dove": {
+   "header": 441,
+   "navigation": 2208
+  },
+  "ar-the-book-of-contemplation-memoirs": {
+   "header": 883,
+   "pages_left_out_or_moved": [
+    [
+     "كتاب الاعتبار/الباب الثالث/والد أسامة صيادا",
+     "repeats كتاب الاعتبار/الباب الثالث/والد أسامة صياداً (a redirect)"
+    ]
+   ]
+  },
+  "ar-hayy-ibn-yaqzan": {
+   "header": 10
+  },
+  "ar-the-travels-of-ibn-battuta-tuhfat-al-nuzzar": {
+   "header": 2386,
+   "contents_page_text": [
+    279,
+    "| | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | • حكاية | | • ذك"
+   ]
+  },
+  "ar-the-travels-of-ibn-jubayr": {
+   "header": 790,
+   "navigation": 2844,
+   "pages_left_out_or_moved": [
+    [
+     "رحلة ابن جبير/الصفحة الأولى",
+     "repeats رحلة ابن جبير/في الاندلس (a redirect)"
+    ],
+    [
+     "رحلة ابن جبير/الصفحة الثانية",
+     "repeats رحلة ابن جبير/أهوال البحر (a redirect)"
+    ]
+   ],
+   "contents_page_text": [
+    43,
+    "رحلة ابن جبير تذكرة بالأخبار ، عن اتفاقات الأسفار بسم الله الرحمن الرحيم صلى الله على سيدنا محمد وآله وصحبه وسلم أبتدئ بتقييدها يوم الجمعة الموفي ثلاثين لشوال س"
+   ]
+  },
+  "ar-the-muqaddima": {
+   "header": 2945,
+   "footnotes": 3331,
+   "notes": 4,
+   "edit_links": 32,
+   "pages_left_out_or_moved": [
+    [
+     "مقدمة ابن خلدون/الباب الثالث من الكتاب الأول (الدول العامة و الملك و الخلافة و المراتب السلطانية)",
+     "repeats مقدمة ابن خلدون/الباب الثالث من الكتاب الأول (a redirect)"
+    ],
+    [
+     "مقدمة ابن خلدون/الفصل التاسع في أن الصريح من النسب إنما يوحد للمتوحشين في القفر من العرب و من في معناهم",
+     "repeats مقدمة ابن خلدون/الفصل التاسع في أن الصريح من النسب إنما يوجد للمتوحشين في القفر من العرب و من في معناهم (a redirect)"
+    ],
+    [
+     "مقدمة ابن خلدون/الفصل الثالث و العشرون في أن المغلوب مولع أبداً بالاقتداء بالغالب في شعاره وزيه و نحلته و سائر أحواله و عوائده",
+     "repeats مقدمة ابن خلدون/الفصل الثالث و العشرون في أن المغلوب مولع أبدا بالاقتداء بالغالب في شعاره وزيه و نحلته و سائر أحواله و عوائده (a redirect)"
+    ],
+    [
+     "مقدمة ابن خلدون/القسم الثالث من تفصيل الكلام على هذه الجغرافيا",
+     "repeats مقدمة ابن خلدون/القسم الأول من تفصيل الكلام على هذه الجغرافيا (a redirect)"
+    ],
+    [
+     "مقدمة ابن خلدون/القسم الثاني من تفصيل الكلام على هذه الجغرافيا",
+     "repeats مقدمة ابن خلدون/القسم الأول من تفصيل الكلام على هذه الجغرافيا (a redirect)"
+    ],
+    [
+     "مقدمة ابن خلدون/المقدمة السادسة في أصناف المدركين من البشر بالفطرة أو الرياضة و يتقدمه الكلام في الوحي و الرؤيا",
+     "repeats مقدمة ابن خلدون/المقدمة السادسة في أصناف المدركين/أصناف النفوس البشرية (a redirect)"
+    ]
+   ]
+  },
+  "ar-table-talk-of-a-mesopotamian-judge": {
+   "header": 6
+  },
+  "ar-yatimat-al-dahr": {
+   "header": 7,
+   "navigation": 21
+  },
+  "ar-al-mustatraf": {
+   "header": 10,
+   "navigation": 21
+  },
+  "ar-al-nukat-al-asriyya": {
+   "header": 11,
+   "navigation": 21
+  },
+  "ar-the-extraction-of-gold-or-an-overview-of-paris": {
+   "header": 960,
+   "footnotes": 1712,
+   "typed_markup": 1,
+   "pages_left_out_or_moved": [
+    [
+     "تخليص الإبريز في تلخيص باريز/المقالة الثانية",
+     "repeats تخليص الإبريز في تلخيص باريز/المقالة الأولى (a redirect)"
+    ],
+    [
+     "تخليص الإبريز في تلخيص باريز/المقالة الثالثة",
+     "repeats تخليص الإبريز في تلخيص باريز/المقالة الأولى (a redirect)"
+    ],
+    [
+     "تخليص الإبريز في تلخيص باريز/المقالة الثالثة/الفصل الخامس",
+     "repeats تخليص الإبريز في تلخيص باريز/المقالة الثالثة/الفصل الرابع (a redirect)"
+    ],
+    [
+     "تخليص الإبريز في تلخيص باريز/المقالة الأولى",
+     "contents page"
+    ]
+   ],
+   "contents_page_text": [
+    111,
+    "تخليص الإبريز في تلخيص باريز تأليف هنداوي تخليص الإبريز في تلخيص باريز رفاعة رافع الطهطاوي الناشر مؤسسة هنداوي المشهرة برقم: ١٠٥٨٥٩٧٠، بتاريخ ٢٠١٧/١/٢٦ يورك هاو"
+   ]
+  },
+  "ar-the-forest-of-truth": {
+   "header": 67,
+   "footnotes": 61
+  },
+  "ar-diwan-of-al-barudi": {
+   "header": 144,
+   "navigation": 308
+  },
+  "ar-the-nature-of-despotism": {
+   "header": 75,
+   "edit_links": 3,
+   "contents_page_text": [
+    30,
+    "طبائع الاستبداد ومصارع الاستعباد كتاب من تأليف صدر في سنة 1902. نص الكتاب فهرس الفصول نص هذا العمل في في كل العالم لأن مؤلفه مات منذ أكثر من مئة سنة."
+   ]
+  },
+  "ar-the-arabic-language-laments-its-fate": {
+   "header": 11
+  },
+  "ar-the-death-of-cleopatra": {
+   "edit_links": 1
+  },
+  "ar-majnun-layla-play": {
+   "header": 9
+  },
+  "ar-al-nazarat-views": {
+   "header": 531,
+   "navigation": 58,
+   "edit_links": 7,
+   "pages_left_out_or_moved": [
+    [
+     "النظرات/أفسدك قومك",
+     "repeats النظرات/أفسدك قومُك (a redirect)"
+    ],
+    [
+     "النظرات/أهناء أم عزاء؟",
+     "repeats النظرات/أهناءٌ أم عزاء؟ (a redirect)"
+    ],
+    [
+     "النظرات/إلى الدير",
+     "repeats النظرات/إلى الدَّيْر (a redirect)"
+    ],
+    [
+     "النظرات/الدفين الصغير",
+     "repeats النظرات/الدَّفِينُ الصَّغِير (a redirect)"
+    ],
+    [
+     "النظرات/العبرات",
+     "repeats النظرات/العَبَرات (a redirect)"
+    ],
+    [
+     "النظرات/الغني والفقير",
+     "repeats النظرات/الغَنيُّ والفقير (a redirect)"
+    ],
+    [
+     "النظرات/القمار",
+     "repeats النظرات/القِمار (a redirect)"
+    ],
+    [
+     "النظرات/النظامون",
+     "repeats النظرات/النظَّامون (a redirect)"
+    ],
+    [
+     "النظرات/خداع العناوين",
+     "repeats النظرات/خِدَاعُ العناوين (a redirect)"
+    ],
+    [
+     "النظرات/زيد وعمرو",
+     "repeats النظرات/زيدٌ وعمرو (a redirect)"
+    ],
+    [
+     "النظرات/عبرة الهجرة",
+     "repeats النظرات/عِبرةُ الهجرة (a redirect)"
+    ],
+    [
+     "النظرات/لا همجية في الإسلام",
+     "repeats النظرات/لا همجيَّةَ في الإسلام (a redirect)"
+    ]
+   ]
+  },
+  "ar-letters-of-sorrow": {
+   "header": 13
+  },
+  "ar-inspiration-of-the-pen": {
+   "header": 7,
+   "navigation": 21
+  },
+  "ar-music-nubdha-fi-fann-al-musiqa": {
+   "header": 34
+  },
+  "ar-spirits-rebellious": {
+   "header": 95,
+   "contents_page_text": [
+    29,
+    "الارواح المتمردة بقلم جبران خليل جبران طبعت في مطبعة جريدة المهاجر على نفقة صاحبها امين الغريب نيويورك = سنة ١٩٠٨ Al Mohajer Printing Department 21 WASHINGTON S"
+   ]
+  },
+  "ar-the-broken-wings": {
+   "header": 127
+  },
+  "ar-a-tear-and-a-smile": {
+   "header": 723,
+   "footnotes": 146,
+   "pages_left_out_or_moved": [
+    [
+     "دمعة وابتسامة (1914)/أغاني/نشيد الإنسان",
+     "repeats دمعة وابتسامة (1914)/أغاني/أنشودة الزهرة (a redirect)"
+    ],
+    [
+     "دمعة وابتسامة (1914)/صوت الشاعر",
+     "repeats دمعة وابتسامة (1914)/أغاني/أنشودة الزهرة (a redirect)"
+    ],
+    [
+     "دمعة وابتسامة (1914)/المحرم",
+     "repeats دمعة وابتسامة (1914)/أغاني/أنشودة الزهرة (a redirect)"
+    ],
+    [
+     "دمعة وابتسامة (1914)/ايتها الريح",
+     "repeats دمعة وابتسامة (1914)/أغاني/أنشودة الزهرة (a redirect)"
+    ],
+    [
+     "دمعة وابتسامة (1914)/ناجاة أرواح",
+     "repeats دمعة وابتسامة (1914)/أغاني/أنشودة الزهرة (a redirect)"
+    ],
+    [
+     "دمعة وابتسامة (1914)/نظرة إلى الاتي",
+     "repeats دمعة وابتسامة (1914)/أغاني/أنشودة الزهرة (a redirect)"
+    ],
+    [
+     "دمعة وابتسامة (1914)/أغاني",
+     "contents page"
+    ],
+    [
+     "دمعة وابتسامة (1914)/أغاني/أنشودة الزهرة",
+     "empty page"
+    ]
+   ],
+   "contents_page_text": [
+    472,
+    "مقدمة قد انتقل جبران خليل جبران في الاعوام العشرة الاخيرة من ربيع الحياة الى صيفها، فنمتْ امياله ونضجت افكاره، وتدرجت روحه من عالم الخيال الشعري الى عالم اسمى و"
+   ]
+  },
+  "ar-ala-qadri-ahli-al-azmi-on-the-battle-of-al-hadath": {
+   "header": 12
+  },
+  "ar-id-in-what-state-have-you-returned": {
+   "header": 12
+  },
+  "ar-every-man-has-from-his-time-what-he-is-used-to": {
+   "header": 12
+  },
+  "ar-it-is-illness-enough-to-see-death-as-a-cure": {
+   "header": 13
+  },
+  "ar-for-your-eyes-is-what-the-heart-meets": {
+   "header": 12
+  },
+  "ar-judgement-comes-before-the-courage-of-the-brave": {
+   "header": 10
+  },
+  "ar-the-valley-of-bawwan": {
+   "header": 11
+  },
+  "ar-the-fever-poem": {
+   "header": 10
+  },
+  "ar-i-see-you-holding-back-your-tears": {
+   "header": 20
+  },
+  "ar-is-there-a-mote-in-your-eye-elegy-for-sakhr": {
+   "header": 11
+  },
+  "ar-my-eyes-will-you-not-weep-for-sakhr": {
+   "header": 16
+  },
+  "ar-would-that-the-bloom-of-youth-were-new": {
+   "header": 12
+  },
+  "ar-o-mawiyya": {
+   "header": 14,
+   "navigation": 137
+  },
+  "ar-is-there-a-way-to-smell-the-lavender-again": {
+   "header": 14
+  },
+  "ar-o-abode-of-lubna-what-do-you-say": {
+   "header": 15
+  },
+  "ar-malik-ibn-al-rayb-s-elegy-for-himself": {
+   "header": 12
+  },
+  "ar-afat-dhat-al-asabi": {
+   "header": 12
+  },
+  "ar-do-you-know-the-traces-of-umm-ma-bad-s-home": {
+   "header": 14
+  },
+  "ar-i-wondered-at-the-night-travellers": {
+   "header": 12
+  },
+  "ar-you-cut-your-ties-zaynab": {
+   "header": 15,
+   "footnotes": 6
+  },
+  "ar-love-called-you-in-the-valley": {
+   "header": 11
+  },
+  "ar-di-bil-s-ta-iyya": {
+   "header": 36,
+   "footnotes": 20,
+   "notes": 1
+  },
+  "ar-the-nuniyya-of-al-busti-ziyadat-al-mar-i": {
+   "header": 10
+  },
+  "ar-the-days-crumble-your-heart": {
+   "header": 12
+  },
+  "ar-i-am-the-one-with-no-support-zajal": {
+   "header": 12
+  },
+  "ar-what-harm-if-the-lovers-phantom-came-by-night": {
+   "header": 13
+  },
+  "ar-take-your-morning-cup-early": {
+   "header": 12
+  },
+  "ar-poems-of-al-mu-tamid-ibn-abbad": {
+   "navigation": 5
+  },
+  "ar-diwan-of-ibn-nubata-al-misri": {
+   "header": 11,
+   "pictures": 6,
+   "pages_left_out_or_moved": [
+    [
+     "ديوان ابن نباتة",
+     "empty page"
+    ]
+   ]
+  },
+  "ar-the-dictations-al-amali": {
+   "header": 7
+  },
+  "ar-the-epistles-of-al-hamadhani": {
+   "header": 9,
+   "navigation": 21
+  },
+  "ar-the-crown-on-the-conduct-of-kings": {
+   "header": 227,
+   "navigation": 22673,
+   "pages_left_out_or_moved": [
+    [
+     "التاج في أخلاق الملوك/باب في الدخول على الملوك",
+     "contents page"
+    ]
+   ]
+  },
+  "ar-morals-and-conduct-on-healing-souls": {
+   "header": 307,
+   "pictures": 4,
+   "navigation": 962
+  },
+  "ar-an-account-of-malta": {
+   "header": 10,
+   "navigation": 21
+  },
+  "ar-unveiling-the-arts-of-europe": {
+   "header": 10,
+   "navigation": 21
+  },
+  "ar-the-beauty-s-mirror": {
+   "header": 356,
+   "pages_left_out_or_moved": [
+    [
+     "مرآة الحسناء (1872)/مقدمة",
+     "not in the contents list nor in the pages' next-page links"
+    ],
+    [
+     "مرآة الحسناء (1872)/يقظة الحب",
+     "empty page"
+    ]
+   ]
+  },
+  "ar-the-scene-of-conditions": {
+   "header": 7,
+   "pages_left_out_or_moved": [
+    [
+     "حال الكون",
+     "empty page"
+    ]
+   ]
+  },
+  "ar-daughter-of-thought": {
+   "header": 9,
+   "navigation": 11
+  },
+  "ar-arak-al-hima": {
+   "header": 16,
+   "navigation": 28
+  },
+  "ar-elegy-for-his-mother": {
+   "header": 15,
+   "navigation": 28
+  },
+  "ar-elegy-for-the-caliphate": {
+   "header": 9
+  },
+  "ar-the-fox-and-the-rooster": {
+   "header": 9
+  },
+  "ar-the-book-of-ethics": {
+   "header": 14,
+   "pictures": 1,
+   "navigation": 91
+  },
+  "ar-comparing-the-poets": {
+   "header": 8,
+   "navigation": 21
+  },
+  "ar-readings-in-language-and-literature": {
+   "header": 12,
+   "contents_page_text": [
+    30,
+    "مُطالعَات فى اللغة والأدب من قلم خليل السكاكينى سنة ١٩٢٥ فهرست صحفة ١ ١٨ ٣٦ ٥٧ ٧٣ ٧٧ ٨٢ ٨٥ ٩٠ ٩٤ ١٠٠ ١٢٢ ١٢٩ ١٤٤ ١٥٠ ١٦٣ ١٦٩ ١٧٦"
+   ]
+  },
+  "ar-jurji-zaydan-s-journey-to-europe": {
+   "header": 36,
+   "footnotes": 16,
+   "pictures": 4
+  },
+  "ar-the-ruins": {
+   "header": 8,
+   "pictures": 1,
+   "navigation": 91
+  }
+ },
+ "reused_old_text": [
+  "ar-mu-allaqa-of-imru-al-qais-qifa-nabki",
+  "ar-mu-allaqa-of-tarafa",
+  "ar-mu-allaqa-of-zuhayr",
+  "ar-mu-allaqa-of-amr-ibn-kulthum",
+  "ar-lamiyyat-al-arab",
+  "ar-banat-su-ad-the-mantle-ode",
+  "ar-the-epistle-of-forgiveness",
+  "ar-ibn-zaydun-s-nuniyya-adha-al-tana-i",
+  "ar-lament-for-al-andalus",
+  "ar-lamiyyat-al-ajam",
+  "ar-ibn-zurayq-s-ayniyya-la-ta-dhilihi",
+  "ar-al-adab-al-saghir-the-little-book-of-conduct",
+  "ar-the-book-of-misers",
+  "ar-al-bayan-wa-al-tabyin",
+  "ar-the-maqamat-of-al-hariri",
+  "ar-hayy-ibn-yaqzan",
+  "ar-the-arabic-language-laments-its-fate",
+  "ar-ala-qadri-ahli-al-azmi-on-the-battle-of-al-hadath",
+  "ar-id-in-what-state-have-you-returned",
+  "ar-every-man-has-from-his-time-what-he-is-used-to",
+  "ar-it-is-illness-enough-to-see-death-as-a-cure",
+  "ar-for-your-eyes-is-what-the-heart-meets",
+  "ar-judgement-comes-before-the-courage-of-the-brave",
+  "ar-the-valley-of-bawwan",
+  "ar-the-fever-poem",
+  "ar-i-see-you-holding-back-your-tears",
+  "ar-wine-poem",
+  "ar-is-there-a-mote-in-your-eye-elegy-for-sakhr",
+  "ar-my-eyes-will-you-not-weep-for-sakhr",
+  "ar-would-that-the-bloom-of-youth-were-new",
+  "ar-o-mawiyya",
+  "ar-is-there-a-way-to-smell-the-lavender-again",
+  "ar-o-abode-of-lubna-what-do-you-say",
+  "ar-malik-ibn-al-rayb-s-elegy-for-himself",
+  "ar-afat-dhat-al-asabi",
+  "ar-do-you-know-the-traces-of-umm-ma-bad-s-home",
+  "ar-i-wondered-at-the-night-travellers",
+  "ar-you-cut-your-ties-zaynab",
+  "ar-love-called-you-in-the-valley",
+  "ar-di-bil-s-ta-iyya",
+  "ar-the-maqsura-of-ibn-durayd",
+  "ar-the-nuniyya-of-al-busti-ziyadat-al-mar-i",
+  "ar-what-harm-if-the-lovers-phantom-came-by-night",
+  "ar-take-your-morning-cup-early",
+  "ar-poems-of-al-mu-tamid-ibn-abbad",
+  "ar-the-dictations-al-amali",
+  "ar-morals-and-conduct-on-healing-souls",
+  "ar-arak-al-hima",
+  "ar-elegy-for-his-mother",
+  "ar-elegy-for-the-caliphate"
+ ],
+ "no_rating": [
+  "ar-the-extraction-of-gold-or-an-overview-of-paris",
+  "ar-the-will-to-live",
+  "ar-the-book-of-ethics",
+  "ar-the-ruins"
+ ],
+ "match": {
+  "ar-mu-allaqa-of-imru-al-qais-qifa-nabki": {
+   "match": "yes"
+  },
+  "ar-mu-allaqa-of-tarafa": {
+   "match": "yes"
+  },
+  "ar-mu-allaqa-of-zuhayr": {
+   "match": "yes"
+  },
+  "ar-mu-allaqa-of-labid": {
+   "match": "yes"
+  },
+  "ar-mu-allaqa-of-antara": {
+   "match": "yes"
+  },
+  "ar-mu-allaqa-of-amr-ibn-kulthum": {
+   "match": "yes"
+  },
+  "ar-mu-allaqa-of-al-harith-ibn-hilliza": {
+   "match": "yes"
+  },
+  "ar-mu-allaqa-of-al-a-sha": {
+   "match": "yes"
+  },
+  "ar-mu-allaqa-of-al-nabigha": {
+   "match": "yes"
+  },
+  "ar-mu-allaqa-of-abid-ibn-al-abras": {
+   "match": "yes"
+  },
+  "ar-lamiyyat-al-arab": {
+   "match": "yes"
+  },
+  "ar-diwan-of-hatim-al-ta-i": {
+   "match": "yes"
+  },
+  "ar-banat-su-ad-the-mantle-ode": {
+   "match": "yes"
+  },
+  "ar-the-epistle-of-forgiveness": {
+   "match": "yes"
+  },
+  "ar-ibn-zaydun-s-nuniyya-adha-al-tana-i": {
+   "match": "yes"
+  },
+  "ar-lament-for-al-andalus": {
+   "match": "yes"
+  },
+  "ar-lamiyyat-al-ajam": {
+   "match": "yes"
+  },
+  "ar-ibn-zurayq-s-ayniyya-la-ta-dhilihi": {
+   "match": "yes"
+  },
+  "ar-kalila-and-dimna": {
+   "match": "yes"
+  },
+  "ar-al-adab-al-kabir-the-great-book-of-conduct": {
+   "match": "yes"
+  },
+  "ar-al-adab-al-saghir-the-little-book-of-conduct": {
+   "match": "yes"
+  },
+  "ar-the-book-of-misers": {
+   "match": "yes"
+  },
+  "ar-al-bayan-wa-al-tabyin": {
+   "match": "yes"
+  },
+  "ar-the-book-of-songs": {
+   "match": "yes"
+  },
+  "ar-the-unique-necklace": {
+   "match": "yes"
+  },
+  "ar-the-maqamat-of-al-hamadhani": {
+   "match": "yes"
+  },
+  "ar-the-maqamat-of-al-hariri": {
+   "match": "yes"
+  },
+  "ar-the-ring-of-the-dove": {
+   "match": "yes"
+  },
+  "ar-the-book-of-contemplation-memoirs": {
+   "match": "yes"
+  },
+  "ar-hayy-ibn-yaqzan": {
+   "match": "yes"
+  },
+  "ar-the-travels-of-ibn-battuta-tuhfat-al-nuzzar": {
+   "match": "yes"
+  },
+  "ar-the-travels-of-ibn-jubayr": {
+   "match": "yes"
+  },
+  "ar-the-muqaddima": {
+   "match": "no",
+   "first_difference": [
+    "مقدمة ابن خلدون/الفصل الأول في أن أجيال البدو و الحضر طبيعية",
+    {
+     "at_word": 0,
+     "context": "headings",
+     "source": "الفصل الأول في أن أجيال البدو و الحضر طبيعية | حواش",
+     "pack": "الفصل الأول في أن أجيال البدو و الحضر طبيعية",
+     "not_matched": [
+      "حواش"
+     ]
+    }
+   ]
+  },
+  "ar-table-talk-of-a-mesopotamian-judge": {
+   "match": "yes"
+  },
+  "ar-the-extraction-of-gold-or-an-overview-of-paris": {
+   "match": "yes"
+  },
+  "ar-the-forest-of-truth": {
+   "match": "yes"
+  },
+  "ar-diwan-of-al-barudi": {
+   "match": "yes"
+  },
+  "ar-the-nature-of-despotism": {
+   "match": "yes"
+  },
+  "ar-the-arabic-language-laments-its-fate": {
+   "match": "yes"
+  },
+  "ar-the-will-to-live": {
+   "match": "yes"
+  },
+  "ar-music-nubdha-fi-fann-al-musiqa": {
+   "match": "yes"
+  },
+  "ar-spirits-rebellious": {
+   "match": "yes"
+  },
+  "ar-the-broken-wings": {
+   "match": "yes"
+  },
+  "ar-a-tear-and-a-smile": {
+   "match": "yes"
+  },
+  "ar-ala-im-sabahan-good-morning-ruined-abode": {
+   "match": "yes"
+  },
+  "ar-qifa-nabki-min-dhikra-habibin-wa-irfani": {
+   "match": "yes"
+  },
+  "ar-o-neighbour-the-grave-is-near": {
+   "match": "yes"
+  },
+  "ar-ala-qadri-ahli-al-azmi-on-the-battle-of-al-hadath": {
+   "match": "yes"
+  },
+  "ar-id-in-what-state-have-you-returned": {
+   "match": "yes"
+  },
+  "ar-every-man-has-from-his-time-what-he-is-used-to": {
+   "match": "yes"
+  },
+  "ar-it-is-illness-enough-to-see-death-as-a-cure": {
+   "match": "yes"
+  },
+  "ar-for-your-eyes-is-what-the-heart-meets": {
+   "match": "yes"
+  },
+  "ar-judgement-comes-before-the-courage-of-the-brave": {
+   "match": "yes"
+  },
+  "ar-the-valley-of-bawwan": {
+   "match": "yes"
+  },
+  "ar-the-fever-poem": {
+   "match": "yes"
+  },
+  "ar-i-see-you-holding-back-your-tears": {
+   "match": "yes"
+  },
+  "ar-i-said-as-a-dove-cooed-near-me": {
+   "match": "yes"
+  },
+  "ar-wine-poem": {
+   "match": "yes"
+  },
+  "ar-is-there-a-mote-in-your-eye-elegy-for-sakhr": {
+   "match": "yes"
+  },
+  "ar-my-eyes-will-you-not-weep-for-sakhr": {
+   "match": "yes"
+  },
+  "ar-would-that-the-bloom-of-youth-were-new": {
+   "match": "yes"
+  },
+  "ar-o-mawiyya": {
+   "match": "yes"
+  },
+  "ar-is-there-a-way-to-smell-the-lavender-again": {
+   "match": "yes"
+  },
+  "ar-o-abode-of-lubna-what-do-you-say": {
+   "match": "yes"
+  },
+  "ar-malik-ibn-al-rayb-s-elegy-for-himself": {
+   "match": "yes"
+  },
+  "ar-afat-dhat-al-asabi": {
+   "match": "yes"
+  },
+  "ar-do-you-know-the-traces-of-umm-ma-bad-s-home": {
+   "match": "yes"
+  },
+  "ar-i-wondered-at-the-night-travellers": {
+   "match": "yes"
+  },
+  "ar-you-cut-your-ties-zaynab": {
+   "match": "yes"
+  },
+  "ar-love-called-you-in-the-valley": {
+   "match": "yes"
+  },
+  "ar-di-bil-s-ta-iyya": {
+   "match": "yes"
+  },
+  "ar-the-maqsura-of-ibn-durayd": {
+   "match": "yes"
+  },
+  "ar-the-nuniyya-of-al-busti-ziyadat-al-mar-i": {
+   "match": "yes"
+  },
+  "ar-the-days-crumble-your-heart": {
+   "match": "yes"
+  },
+  "ar-i-am-the-one-with-no-support-zajal": {
+   "match": "yes"
+  },
+  "ar-what-harm-if-the-lovers-phantom-came-by-night": {
+   "match": "yes"
+  },
+  "ar-take-your-morning-cup-early": {
+   "match": "yes"
+  },
+  "ar-poems-of-al-mu-tamid-ibn-abbad": {
+   "match": "yes"
+  },
+  "ar-the-dictations-al-amali": {
+   "match": "yes"
+  },
+  "ar-the-crown-on-the-conduct-of-kings": {
+   "match": "yes"
+  },
+  "ar-morals-and-conduct-on-healing-souls": {
+   "match": "yes"
+  },
+  "ar-the-beauty-s-mirror": {
+   "match": "no",
+   "first_difference": [
+    "مرآة الحسناء (1872)/قافية الراء",
+    {
+     "at_word": 4503,
+     "context": "صور الاشياء في عالم الفكر وقال",
+     "source": "للا",
+     "pack": "ل لا"
+    }
+   ]
+  },
+  "ar-daughter-of-thought": {
+   "match": "yes"
+  },
+  "ar-arak-al-hima": {
+   "match": "yes"
+  },
+  "ar-elegy-for-his-mother": {
+   "match": "yes"
+  },
+  "ar-elegy-for-the-caliphate": {
+   "match": "yes"
+  },
+  "ar-the-fox-and-the-rooster": {
+   "match": "yes"
+  },
+  "ar-the-book-of-ethics": {
+   "match": "yes"
+  },
+  "ar-readings-in-language-and-literature": {
+   "match": "yes"
+  },
+  "ar-jurji-zaydan-s-journey-to-europe": {
+   "match": "yes"
+  },
+  "ar-the-ruins": {
+   "match": "yes"
+  }
+ },
+ "old_works_dropped": [
+  "ar-al-nazarat-views",
+  "ar-the-muqaddima"
+ ],
+ "summary": {
+  "built": 89,
+  "short": 26,
+  "missing": 140,
+  "characters": 9174811,
+  "words": 1598971
+ }
+}

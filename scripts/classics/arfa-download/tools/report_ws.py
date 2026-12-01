@@ -33,7 +33,7 @@ def main(languages):
         packed = {json.loads(line)["id"] for line in gzip.open(HERE / "out" / f"{language}.jsonl.gz", "rt", encoding="utf-8")}
         report = {"built": [], "short": list(built["short"]), "missing": list(built["missing"]),
                   "removed": built["removed"], "reused_old_text": built["reused_old_text"],
-                  "no_rating": built["no_rating"]}
+                  "no_rating": built["no_rating"], "match": built.get("match", {})}
         # Step 1: works the cleaner or the blocks step held back move to "short" with the reason.
         for entry in built["built"]:
             work_id = entry[0]

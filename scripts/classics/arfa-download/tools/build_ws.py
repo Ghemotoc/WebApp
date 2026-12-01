@@ -22,6 +22,7 @@ What comes next (tools/pack_ws.sh): ../eu-download/tools/clean_packs.py, then ad
 which write out/<lang>.jsonl.gz.
 """
 import difflib
+import urllib.parse
 import gzip
 import json
 import re
@@ -526,6 +527,11 @@ def next_chain(record, pages):
     return [by_title[title] for title in chain] + twins, left_out
 
 
+# Works checked by hand and held back (1 Dec 2026): what came out is not this work alone.
+HELD_BACK = {
+    "ar-diwan-of-al-khansa": "the 1930 printing on Wikisource also holds Hatim al-Ta'i's diwan (and an introduction); "
+                             "it needs splitting by hand before al-Khansa's poems can go on their own",
+}
 PART_WORD = {"ar": "جزء", "fa": "بخش"}
 EDITOR_PAGE = re.compile(r"^(مقدمة المحقق|مقدمة الناشر|تقديم الناشر|كلمة الناشر|مقدمه مصحح|مقدمهٔ مصحح|"
                          r"مقدمه ناشر|یادداشت ناشر|فهرست|الفهرس|فهرس|المحتويات|محتويات|فهرست مطالب)", re.I)
@@ -709,6 +715,8 @@ def main(languages):
                 raw = HERE / "raw" / "ws" / language / (work["id"] + ".json")
                 if not raw.exists():
                     report["missing"].append([work["id"], "not downloaded yet", work["title"]]); continue
+                if work["id"] in HELD_BACK:
+                    report["short"].append([work["id"], "held back: " + HELD_BACK[work["id"]], work["title"]]); continue
                 record = json.load(open(raw))
                 if record.get("missing"):
                     report["missing"].append([work["id"], record.get("reason", "page not found"), work["title"]]); continue
@@ -777,7 +785,8 @@ def write_worldwide(plan):
             fields, list_rows = reader.fieldnames, list(reader)
         for row in list_rows:
             key = (row.get("language_code"), row.get("title_original"), row.get("author"))
-            if not row.get("wikisource_url") and key in accepted:
+            # Rows with no address, or one naming an author's page ("مؤلف:الخنساء"), take the accepted page.
+            if key in accepted and (not row.get("wikisource_url") or "/wiki/مؤلف:" in urllib.parse.unquote(row["wikisource_url"]) or "/wiki/پدیدآورنده:" in urllib.parse.unquote(row["wikisource_url"])):
                 row["wikisource_url"] = accepted[key]
         with open(folder / list_path.name, "w", encoding="utf-8", newline="") as handle:
             writer = csv.DictWriter(handle, fieldnames=fields)
