@@ -1,9 +1,9 @@
 /**
- * StaffMenuGroupList: the unfolded staff side menu: every group with its heading and links, then
+ * StaffMenuGroupList: the unfolded staff side menu: the pinned pages, then every group with its heading and links, then
  * "Fold menu" at the foot on wide screens (story S1-E11-41, criteria 1 to 4).
  *
  * Who uses it: StaffSideMenu, which decides which groups are open (useOpenMenuGroups).
- * What it calls: StaffMenuGroup for each group, StaffMenuIcon for the Fold button.
+ * What it calls: StaffPinnedList (S1-E11-42), StaffMenuGroup for each group, StaffMenuIcon for the Fold button.
  */
 import { useTranslation } from 'react-i18next';
 
@@ -11,12 +11,14 @@ import { StaffMenuIcon } from '@/components/icons/StaffMenuIcon';
 
 import type { StaffMenuCounts } from '../api/staffMenuCounts';
 import type { OpenMenuGroups } from '../hooks/useStaffMenuState';
-import type { StaffPageGroup } from '../staffAreas';
+import type { StaffAreaPage, StaffPageGroup } from '../staffAreas';
 
 import { StaffMenuGroup } from './StaffMenuGroup';
+import { StaffPinnedList } from './StaffPinnedList';
 
 /** What the list needs. */
 interface StaffMenuGroupListProps {
+  pages: StaffAreaPage[];
   groups: StaffPageGroup[];
   counts: StaffMenuCounts;
   openGroups: OpenMenuGroups;
@@ -26,6 +28,7 @@ interface StaffMenuGroupListProps {
 /**
  * Renders the groups.
  *
+ * @param props.pages - every page the person may open, to name the pins (S1-E11-42)
  * @param props.groups - the groups and pages the person may open, in menu order
  * @param props.counts - each group's number
  * @param props.openGroups - which groups are open, and the switch
@@ -33,6 +36,7 @@ interface StaffMenuGroupListProps {
  * @returns the groups, or a short line when the role has no area yet
  */
 export function StaffMenuGroupList({
+  pages,
   groups,
   counts,
   openGroups,
@@ -42,6 +46,8 @@ export function StaffMenuGroupList({
   if (groups.length === 0) return <p className="m-0 type-body text-ink-muted">{t('menu.empty')}</p>;
   return (
     <div className="flex flex-col gap-1">
+      {/* The pages this person pinned come first (S1-E11-42). */}
+      <StaffPinnedList pages={pages} />
       {groups.map((entry) => (
         <StaffMenuGroup
           key={entry.group}

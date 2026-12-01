@@ -287,6 +287,8 @@ select results_eq(
        ('staff_interns', 0::bigint),
        ('staff_languages', 0::bigint),
        ('staff_permissions', 0::bigint),
+       -- A staff member's own pins and recent records: their own row only (S1-E11-42).
+       ('staff_preferences', 0::bigint),
        ('staff_role_areas', 0::bigint),
        ('staff_roles', 0::bigint),
        ('statements_of_reasons', 0::bigint),

@@ -7,7 +7,7 @@
  * it reads as a heading and works by Tab, Enter and Space (criterion 3). A closed or open group
  * shows one number: the items waiting in it for this person (criterion 2), in the warning colour
  * while a removal order is open (criterion 6). Drawn as on the staff canvas Menu board.
- * What it calls: React Router's NavLink for the links.
+ * What it calls: React Router's NavLink for the links, styled by lib/staffMenuLinkClasses.ts.
  */
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router';
@@ -16,14 +16,8 @@ import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
 import { dateLocaleFor } from '@/lib/romania-time';
 
 import type { StaffMenuGroupCount } from '../api/staffMenuCounts';
+import { staffMenuLinkClasses } from '../lib/staffMenuLinkClasses';
 import type { StaffAreaPage, StaffMenuGroup as StaffMenuGroupName } from '../staffAreas';
-
-/** A menu link's classes: the quiet tint and semibold text when it is the page being shown. */
-function menuLinkClasses({ isActive }: { isActive: boolean }): string {
-  const shared =
-    'flex min-h-11 items-center rounded-field px-3 type-body no-underline hover:bg-tint';
-  return isActive ? `${shared} bg-tint font-semibold text-ink-heading` : `${shared} text-ink`;
-}
 
 /**
  * The group's number, as a small pill: plain, or in the warning colours while a removal order is
@@ -93,7 +87,7 @@ export function StaffMenuGroup({ group, pages, waiting, isOpen, onToggle }: Staf
       <ul id={listId} hidden={!isOpen} className="m-0 flex list-none flex-col gap-1 py-1 pl-3">
         {pages.map((page) => (
           <li key={page.href}>
-            <NavLink to={page.href} className={menuLinkClasses}>
+            <NavLink to={page.href} className={staffMenuLinkClasses}>
               {t(page.labelKey)}
             </NavLink>
           </li>

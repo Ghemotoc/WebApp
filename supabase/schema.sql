@@ -25448,6 +25448,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_held_tables"() RETURNS TABLE("t
     ('staff_custom_roles', false, 'user_id is the admin who made the custom role; the roles someone holds are in staff_custom_role_holders'),
     ('staff_interns', true, null),
     ('staff_permissions', true, null),
+    ('staff_preferences', false, 'a staff member''s own side menu pins and the kind and ID of the last records they opened: working data of the job, never another person''s details, forgotten after 30 days (S1-E11-42); staff copy it in by hand if the person asks'),
     ('staff_roles', true, null),
     ('story_restrictions', true, null),
     ('story_revisions', true, null),
@@ -25458,7 +25459,7 @@ $$;
 ALTER FUNCTION "public"."data_export_held_tables"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."data_export_held_tables"() IS 'Internal: every staff table with a user_id and whether Download my data''s "held_about_you" includes it, or why not (QA-7, LOGS-1a, LOOK-4a, S1-E11-33, user stories 1.4, 1.6 and 1.9; GDPR art. 15).';
+COMMENT ON FUNCTION "public"."data_export_held_tables"() IS 'Internal: every staff table with a user_id and whether Download my data''s "held_about_you" includes it, or why not (QA-7, LOGS-1a, LOOK-4a, S1-E11-33, S1-E11-42, user stories 1.4, 1.6 and 1.9; GDPR art. 15).';
 
 
 
@@ -41067,6 +41068,23 @@ COMMENT ON FUNCTION "public"."picture_state_json"("picture" "public"."picture_ch
 
 
 
+CREATE OR REPLACE FUNCTION "public"."pinned_staff_pages_are_valid"("pinned" "text"[]) RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select coalesce(bool_and(pin ~ '^/staff/[a-z0-9/-]{1,113}$'), true)
+    and count(*) = count(distinct pin)
+  from unnest(pinned) as pin;
+$_$;
+
+
+ALTER FUNCTION "public"."pinned_staff_pages_are_valid"("pinned" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."pinned_staff_pages_are_valid"("pinned" "text"[]) IS 'Internal: true when every pinned page is a plain staff address, each once (S1-E11-42).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."place_chapter_on_board"("chapter_code" "text", "act_id" "text", "chapter_codes" "text"[], "confirmed" boolean) RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -43163,6 +43181,40 @@ COMMENT ON FUNCTION "public"."purge_old_reading_minutes"() IS 'Job step: deletes
 
 
 
+CREATE OR REPLACE FUNCTION "public"."purge_old_staff_recent_records"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  forgotten integer := 0;
+begin
+  -- Step 1: count what is about to go, for the retention log.
+  select coalesce(sum(jsonb_array_length(preferences.recent_records) - (
+      select count(*) from jsonb_array_elements(preferences.recent_records) as entry
+      where (entry ->> 'at')::timestamptz >= now() - interval '30 days')), 0)
+    into forgotten
+  from public.staff_preferences as preferences;
+  -- Step 2: keep only the records from the last 30 days, in their order.
+  update public.staff_preferences
+  set recent_records = (
+    select coalesce(jsonb_agg(entry order by position), '[]'::jsonb)
+    from jsonb_array_elements(staff_preferences.recent_records) with ordinality as listed (entry, position)
+    where (entry ->> 'at')::timestamptz >= now() - interval '30 days')
+  where exists (
+    select 1 from jsonb_array_elements(staff_preferences.recent_records) as entry
+    where (entry ->> 'at')::timestamptz < now() - interval '30 days');
+  return forgotten;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."purge_old_staff_recent_records"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."purge_old_staff_recent_records"() IS 'Job: forgets staff recent records older than 30 days; run by run_retention_jobs() (S1-E11-42).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."purge_old_staff_records"() RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -44244,6 +44296,29 @@ ALTER FUNCTION "public"."receive_support_email"("payload" "text", "signature" "t
 
 
 COMMENT ON FUNCTION "public"."receive_support_email"("payload" "text", "signature" "text") IS 'Saves an email to the support inbox, signed by our server, in its ticket or a new one (S1-E11-13 criteria 1, 3 and 7).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."recent_staff_records_are_valid"("records" "jsonb") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_typeof(records) = 'array'
+    and jsonb_array_length(records) <= 8
+    and coalesce((
+      select bool_and(
+        jsonb_typeof(entry) = 'object'
+        and entry ->> 'kind' in ('account', 'case', 'story', 'ticket', 'data_request', 'mail')
+        and length(coalesce(entry ->> 'id', '')) between 1 and 64
+        and jsonb_typeof(entry -> 'at') = 'string')
+      from jsonb_array_elements(records) as entry), true);
+$$;
+
+
+ALTER FUNCTION "public"."recent_staff_records_are_valid"("records" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."recent_staff_records_are_valid"("records" "jsonb") IS 'Internal: true when a recent records list has the shape remember_staff_record() writes (S1-E11-42).';
 
 
 
@@ -46158,6 +46233,46 @@ ALTER FUNCTION "public"."remember_place"("place_kind" "public"."remembered_place
 
 
 COMMENT ON FUNCTION "public"."remember_place"("place_kind" "public"."remembered_place_kind", "place_key" "text", "place_value" "jsonb") IS 'Keeps one of the caller''s places (a story''s edition, Atlas section or caret, or a hint''s visits) for every device (design books item 17).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."remember_staff_record"("record_kind" "text", "record_id" "text") RETURNS "void"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  opened jsonb := jsonb_build_object('kind', record_kind, 'id', record_id, 'at', now());
+begin
+  -- Step 1: only staff in a staff session keep a recent list (the policies say so too, but a
+  -- plain refusal is clearer than an empty update).
+  if not (public.is_staff() and public.is_staff_session()) then
+    raise exception 'Only staff in a staff session keep recent records.'
+      using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: start the caller's row if this is their first record or pin.
+  insert into public.staff_preferences (user_id, recent_records)
+  values ((select auth.uid()), jsonb_build_array(opened))
+  on conflict (user_id) do update
+    -- Step 3: the new record first, the same record further down dropped, 8 at most.
+    set recent_records = (
+      select coalesce(jsonb_agg(entry order by position), '[]'::jsonb)
+      from (
+        select entry, position
+        from jsonb_array_elements(jsonb_build_array(opened) || staff_preferences.recent_records)
+          with ordinality as listed (entry, position)
+        where position = 1
+          or not (entry ->> 'kind' = record_kind and entry ->> 'id' = record_id)
+        order by position
+        limit 8
+      ) as kept);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."remember_staff_record"("record_kind" "text", "record_id" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."remember_staff_record"("record_kind" "text", "record_id" "text") IS 'Staff: puts an opened record (kind and ID only) at the top of the caller''s recent list, 8 at most (S1-E11-42).';
 
 
 
@@ -49079,7 +49194,8 @@ begin
     'purge_unconfirmed_accounts', 'purge_expired_exports', 'purge_deleted_pictures',
     'purge_old_staff_records', 'purge_old_audit_log', 'fold_old_daily_totals',
     'purge_abuse_image_evidence', 'blank_old_scrambled_ips',
-    'purge_old_reading_minutes', 'purge_class_certificate_names', 'purge_class_points']
+    'purge_old_reading_minutes', 'purge_class_certificate_names', 'purge_class_points',
+    'purge_old_staff_recent_records']
   loop
     execute format('select public.%I()', job_name) into removed_count;
     perform public.record_retention_run(job_name, removed_count);
@@ -67717,6 +67833,26 @@ Per-person staff permissions (safeguarding, teacher checks, on call), ticked by 
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."staff_preferences" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "pinned_pages" "text"[] DEFAULT '{}'::"text"[] NOT NULL,
+    "recent_records" "jsonb" DEFAULT '[]'::"jsonb" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "staff_preferences_pins_are_staff_pages" CHECK ("public"."pinned_staff_pages_are_valid"("pinned_pages")),
+    CONSTRAINT "staff_preferences_recent_shape" CHECK ("public"."recent_staff_records_are_valid"("recent_records")),
+    CONSTRAINT "staff_preferences_six_pins" CHECK (("cardinality"("pinned_pages") <= 6))
+);
+
+
+ALTER TABLE "public"."staff_preferences" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."staff_preferences" IS 'kind: staff. One staff member''s side menu pins (at most 6) and the last 8 records they opened, kind and ID only; recent records are forgotten after 30 days (S1-E11-42).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."staff_role_areas" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "role" "public"."staff_role" NOT NULL,
@@ -69840,6 +69976,16 @@ ALTER TABLE ONLY "public"."staff_permissions"
 
 ALTER TABLE ONLY "public"."staff_permissions"
     ADD CONSTRAINT "staff_permissions_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."staff_preferences"
+    ADD CONSTRAINT "staff_preferences_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."staff_preferences"
+    ADD CONSTRAINT "staff_preferences_user_id_key" UNIQUE ("user_id");
 
 
 
@@ -72657,6 +72803,14 @@ CREATE OR REPLACE TRIGGER "staff_permissions_set_updated_at" BEFORE UPDATE ON "p
 
 
 
+CREATE OR REPLACE TRIGGER "staff_preferences_keep_user_id" BEFORE UPDATE ON "public"."staff_preferences" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('user_id');
+
+
+
+CREATE OR REPLACE TRIGGER "staff_preferences_set_updated_at" BEFORE UPDATE ON "public"."staff_preferences" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
 CREATE OR REPLACE TRIGGER "staff_role_areas_set_updated_at" BEFORE UPDATE ON "public"."staff_role_areas" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -74792,6 +74946,11 @@ ALTER TABLE ONLY "public"."staff_permissions"
 
 ALTER TABLE ONLY "public"."staff_permissions"
     ADD CONSTRAINT "staff_permissions_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."staff_preferences"
+    ADD CONSTRAINT "staff_preferences_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
 
 
@@ -77100,6 +77259,33 @@ CREATE POLICY "staff_permissions_select_roles" ON "public"."staff_permissions" F
 
 
 COMMENT ON POLICY "staff_permissions_select_roles" ON "public"."staff_permissions" IS 'Allows owner and admin, in a staff session, to read every staff permission (architecture 1.8.3).';
+
+
+
+ALTER TABLE "public"."staff_preferences" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "staff_preferences_insert_own" ON "public"."staff_preferences" FOR INSERT TO "authenticated" WITH CHECK ((("user_id" = ( SELECT "auth"."uid"() AS "uid")) AND ( SELECT "public"."is_staff"() AS "is_staff") AND ( SELECT "public"."is_staff_session"() AS "is_staff_session")));
+
+
+
+COMMENT ON POLICY "staff_preferences_insert_own" ON "public"."staff_preferences" IS 'Allows a staff member in a staff session to start their own row, never someone else''s (S1-E11-42).';
+
+
+
+CREATE POLICY "staff_preferences_select_own" ON "public"."staff_preferences" FOR SELECT TO "authenticated" USING ((("user_id" = ( SELECT "auth"."uid"() AS "uid")) AND ( SELECT "public"."is_staff"() AS "is_staff") AND ( SELECT "public"."is_staff_session"() AS "is_staff_session")));
+
+
+
+COMMENT ON POLICY "staff_preferences_select_own" ON "public"."staff_preferences" IS 'Allows a staff member in a staff session to read only their own pins and recent records (S1-E11-42).';
+
+
+
+CREATE POLICY "staff_preferences_update_own" ON "public"."staff_preferences" FOR UPDATE TO "authenticated" USING ((("user_id" = ( SELECT "auth"."uid"() AS "uid")) AND ( SELECT "public"."is_staff"() AS "is_staff") AND ( SELECT "public"."is_staff_session"() AS "is_staff_session"))) WITH CHECK ((("user_id" = ( SELECT "auth"."uid"() AS "uid")) AND ( SELECT "public"."is_staff"() AS "is_staff") AND ( SELECT "public"."is_staff_session"() AS "is_staff_session")));
+
+
+
+COMMENT ON POLICY "staff_preferences_update_own" ON "public"."staff_preferences" IS 'Allows a staff member in a staff session to change only their own pins and recent records (S1-E11-42).';
 
 
 
@@ -83221,6 +83407,10 @@ REVOKE ALL ON FUNCTION "public"."purge_old_reading_minutes"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."purge_old_staff_recent_records"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."purge_old_staff_records"() FROM PUBLIC;
 
 
@@ -83615,6 +83805,11 @@ REVOKE ALL ON FUNCTION "public"."release_series_relationships"("target_series_id
 
 REVOKE ALL ON FUNCTION "public"."remember_place"("place_kind" "public"."remembered_place_kind", "place_key" "text", "place_value" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."remember_place"("place_kind" "public"."remembered_place_kind", "place_key" "text", "place_value" "jsonb") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."remember_staff_record"("record_kind" "text", "record_id" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."remember_staff_record"("record_kind" "text", "record_id" "text") TO "authenticated";
 
 
 
@@ -86682,6 +86877,11 @@ GRANT SELECT ON TABLE "public"."staff_languages" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."staff_permissions" TO "service_role";
 GRANT SELECT ON TABLE "public"."staff_permissions" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."staff_preferences" TO "service_role";
+GRANT SELECT,INSERT,UPDATE ON TABLE "public"."staff_preferences" TO "authenticated";
 
 
 
