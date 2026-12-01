@@ -82,13 +82,13 @@ What you must give us. To create an account we need your email address, a passwo
 - To run your account and show your work to readers.
 - To keep people safe: moderation and picture checks.
 - To keep people safe: age checks, parental consent and moderation.
-- We use your data because you agreed, because the law requires it or to keep ghemotoc safe. Each use and its reason is listed below.
+- We use your data to give you the service you signed up for, because the law requires it, or to keep ghemotoc safe. A few optional extras need your consent. Each use and its reason is listed below.
 
 **Full text**
 
 The law says we need a valid reason, called a “legal basis”, for each way we use your data. Here is each use and its reason.
 
-Running your account and showing your work. Creating your account, showing your stories, comments and posts to the readers your settings allow, messages, notifications, your library and your settings. Legal basis: your consent. If you’re under 16, your parent’s or guardian’s consent as well.
+Running your account and showing your work. Creating your account, showing your stories, comments and posts to the readers your settings allow, messages, notifications, your library and your settings. Legal basis: the contract between us: these are the things you signed up for when you accepted the Terms (GDPR art. 6(1)(b)). If you’re under 16, your parent or guardian must agree as well.
 
 Checking your age. Your year of birth, the Yoti check and the protections that fit your age. Legal basis: your consent, which you give on Yoti’s consent screen before the check.
 
@@ -110,7 +110,7 @@ Your country. The country you live in sets the ages that apply to you: the age t
 
 Telling you when we open in your country. Before you have an account, you can leave your email address on the “We’re not open in your country yet” page. We send one email to confirm it and, once you’ve confirmed, one email on the day we open there. Legal basis: your consent, which you give by confirming the address and can take back at any time with the link in the email.
 
-Answering you. Support requests and data requests. Legal basis: your consent when you write to us, and our legal duty to answer requests about your data.
+Answering you. Support requests and data requests. Legal basis: for support, the contract between us: these are the things you signed up for when you accepted the Terms (GDPR art. 6(1)(b)); for data requests, our legal duty to answer requests about your data.
 
 Teacher badges and certificates. Checking that you teach, and printing your name on a certificate you ask for. Legal basis: your consent.
 
@@ -126,7 +126,7 @@ Suggestions from reading. When you finish a story, it can count, as a total with
 
 Where we rely on legitimate interest, you can object, as explained in “Your rights”.
 
-Withdrawing consent. You can withdraw your consent at any time, and it is as easy as giving it: write to [privacy email] or use Contact us. Withdrawing doesn’t make what we did before unlawful. Because we need your consent to run your account, withdrawing it means we close the account and delete it as set out in “How long we keep it”. You can download your stories first.
+Withdrawing consent. Where we rely on your consent (only for optional extras), you can withdraw it at any time by writing to [privacy email] or through Contact us. Withdrawing doesn’t make what we did before unlawful. To stop us using your data to run your account, delete your account.
 
 Under 16. In Romania you can agree to your own data use from 16. Below that, a parent or guardian must agree too. We email them a link; until they agree, your account stays read-only. A parent or guardian can withdraw their consent at any time. Your account then goes read-only and we tell you both what happens next.
 
@@ -330,8 +330,8 @@ Every new script or stored item is checked before it goes live, so this list sta
 - Section 2 (What we collect): GDPR art. 13(1)(c), 13(2)(e) (whether data is required and what happens if not) and art. 14(1)(d) and 14(2)(f) (categories and sources when data comes from others).
 - Section 2 (What we collect): The board summary says the Yoti result is “passed or not”; we also store the method and date (S1-E2-08). Suggested summary update included.
 - Section 2 (What we collect): OPEN technical point that touches this list: a per-reader invisible watermark on chapter text (S1-E4-06) would be pseudonymous personal data and must be added here if it is built.
-- Section 3 (Why we use it): Consent as the legal basis was decided (Q15, 16 Oct 2026). The brief asked for a legal basis per purpose, and some uses cannot rest on consent (they must happen whatever the user says), so this draft keeps consent for the account and service and uses legal obligation or legitimate interest for safety, security, orders and records. This is exactly the question raised in L1; please confirm or change.
-- Section 3 (Why we use it): Bases: GDPR art. 6(1)(a) consent; art. 8(1) and 8(2) parental consent and reasonable verification; art. 7(1) and 7(3) proof and easy withdrawal; art. 6(1)(c) legal obligation: DSA arts 16, 17 and 18 and Regulation (EU) 2021/784 arts 3 and 6; art. 6(1)(d) vital interests; art. 6(1)(f) legitimate interest: security, rate limits, scrambled IPs (S1-E13-04), country from the connection (S1-E2-10, research H1 on Breyer C-582/14), forum posts after deletion (L13), dispute records (Civil Code art. 2517 three-year limitation, S1-E10-02).
+- Section 3 (Why we use it): Consent as the legal basis was decided on 16 Oct 2026 (Q15); on 1 Dec 2026 Robert chose the contract (GDPR art. 6(1)(b)) for running the account and support instead. Consent stays for optional extras and for the later age check, parental consent and Teacher badges; legal obligation or legitimate interest cover safety, security, orders and records. This is the question raised in L1; please confirm or change.
+- Section 3 (Why we use it): Bases: GDPR art. 6(1)(b) contract; art. 6(1)(a) consent; art. 8(1) and 8(2) parental consent and reasonable verification; art. 7(1) and 7(3) proof and easy withdrawal; art. 6(1)(c) legal obligation: DSA arts 16, 17 and 18 and Regulation (EU) 2021/784 arts 3 and 6; art. 6(1)(d) vital interests; art. 6(1)(f) legitimate interest: security, rate limits, scrambled IPs (S1-E13-04), country from the connection (S1-E2-10, research H1 on Breyer C-582/14), forum posts after deletion (L13), dispute records (Civil Code art. 2517 three-year limitation, S1-E10-02).
 - Section 3 (Why we use it): Facial age estimation: Law 190/2018 art. 3 limits automated decisions or profiling using biometric data to explicit consent or express legal provisions; GDPR art. 9 and art. 22. Whether Yoti’s estimate is biometric special-category data must go in the DPIA (S1-E2-08; ANSPDCP Decision 174/2018). Please confirm wording.
 - Section 3 (Why we use it): Picture checks: lawful basis for scanning every upload (L4). Regulation (EU) 2021/1232 covers interpersonal communications services, not hosting, so it is not relied on here; please confirm.
 - Section 3 (Why we use it): Minors’ defaults: CTO pack 1.10 and Q50 (no marketing email, quiet hours); messaging rules S1-E9-03 (Q6, Q13); no age revealed to adults (17 Oct 2026 canvas comment).
@@ -373,7 +373,7 @@ Every placeholder in the full text, in order. Each needs the founder or the lawy
 - Section 3 (Why we use it): [Lawyer to confirm]
 - Section 3 (Why we use it): [where in Settings: to be designed]
 - Section 3 (Why we use it): [privacy email]
-- Section 3 (Why we use it): [OPEN: what happens to the account, its stories and its posts when consent is withdrawn; lawyer to decide (L1)]
+- Section 3 (Why we use it): [OPEN: whether deleting the account is the right way to stop the contract-based use; lawyer to confirm (L1)]
 - Section 3 (Why we use it): [OPEN: how we check that the person is really a parent or guardian, beyond email (L2)]
 - Section 4 (Who else sees it): [Help desk provider, hosting data in the EU]
 - Section 4 (Who else sees it): [Error tracking provider, in the EU, with personal data removed]

@@ -82,13 +82,13 @@ Ce trebuie să ne dai. Ca să creăm un cont avem nevoie de adresa ta de email, 
 - Ca să-ți administrăm contul și să-ți arătăm textele cititorilor.
 - Ca să-i ținem pe oameni în siguranță: moderarea și verificarea imaginilor.
 - Ca să-i ținem pe oameni în siguranță: verificarea vârstei, acordul părinților și moderarea.
-- Îți folosim datele pentru că ai fost de acord, pentru că legea o cere sau ca să ținem ghemotoc în siguranță. Fiecare folosire și motivul ei sunt enumerate mai jos.
+- Îți folosim datele ca să-ți oferim serviciul pentru care te-ai înscris, pentru că legea o cere sau ca să ținem ghemotoc în siguranță. Câteva extra opționale au nevoie de acordul tău. Fiecare folosire și motivul ei sunt enumerate mai jos.
 
 **Text complet**
 
 Legea spune că avem nevoie de un motiv valabil, numit „temei legal”, pentru fiecare fel în care îți folosim datele. Iată fiecare folosire și motivul ei.
 
-Administrarea contului și afișarea textelor tale. Crearea contului, afișarea poveștilor, comentariilor și postărilor tale cititorilor pe care îi permit setările tale, mesajele, notificările, biblioteca și setările tale. Temei legal: acordul tău. Dacă ai sub 16 ani, și acordul părintelui sau tutorelui tău.
+Administrarea contului și afișarea textelor tale. Crearea contului, afișarea poveștilor, comentariilor și postărilor tale cititorilor pe care îi permit setările tale, mesajele, notificările, biblioteca și setările tale. Temei legal: contractul dintre noi: acestea sunt lucrurile pentru care te-ai înscris când ai acceptat Termenii (art. 6 alin. (1) lit. (b) din GDPR). Dacă ai sub 16 ani, trebuie să fie de acord și părintele sau tutorele tău.
 
 Verificarea vârstei. Anul nașterii, verificarea Yoti și protecțiile potrivite vârstei tale. Temei legal: acordul tău, pe care îl dai pe ecranul de acord al Yoti înainte de verificare.
 
@@ -110,7 +110,7 @@ Ca aplicația să funcționeze. Evidența cererilor aplicației (mai sus), ca s�
 
 Să-ți spunem când deschidem în țara ta. Înainte să ai un cont, îți poți lăsa adresa de email pe pagina „Încă nu suntem deschiși în țara ta”. Îți trimitem un email ca s-o confirmi și, după ce ai confirmat-o, un email în ziua în care deschidem acolo. Temei legal: acordul tău, pe care îl dai când confirmi adresa și pe care îl poți retrage oricând cu linkul din email.
 
-Răspunsurile către tine. Cererile de suport și cererile despre date. Temei legal: acordul tău când ne scrii și obligația noastră legală de a răspunde cererilor despre datele tale.
+Răspunsurile către tine. Cererile de suport și cererile despre date. Temei legal: pentru suport, contractul dintre noi: acestea sunt lucrurile pentru care te-ai înscris când ai acceptat Termenii (art. 6 alin. (1) lit. (b) din GDPR); pentru cererile despre date, obligația noastră legală de a răspunde cererilor despre datele tale.
 
 Insigne de Profesor și certificate. Verificarea faptului că predai și tipărirea numelui tău pe un certificat pe care îl ceri. Temei legal: acordul tău.
 
@@ -126,7 +126,7 @@ Sugestii din lectură. Când termini o poveste, ea poate conta, ca total fără 
 
 Acolo unde ne bazăm pe interesul legitim, te poți opune, cum explicăm în „Drepturile tale”.
 
-Retragerea acordului. Îți poți retrage acordul oricând și este la fel de ușor ca a-l da: scrie la [emailul pentru confidențialitate] sau folosește Contactează-ne. Retragerea nu face ilegal ce am făcut înainte. Pentru că avem nevoie de acordul tău ca să-ți administrăm contul, dacă îl retragi îți închidem contul și îl ștergem așa cum scrie la „Cât timp le păstrăm”. Îți poți descărca mai întâi poveștile.
+Retragerea acordului. Acolo unde ne bazăm pe acordul tău (doar pentru extra opționale), îl poți retrage oricând scriind la [emailul pentru confidențialitate] sau prin Contactează-ne. Retragerea nu face ilegal ce am făcut înainte. Ca să nu-ți mai folosim datele pentru administrarea contului, șterge-ți contul.
 
 Sub 16 ani. În România poți fi de acord singur cu folosirea datelor tale de la 16 ani. Sub această vârstă trebuie să fie de acord și un părinte sau tutore. Îi trimitem un link pe email; până când este de acord, contul tău poate doar să citească. Un părinte sau tutore își poate retrage acordul oricând. Contul tău poate atunci doar să citească și vă spunem amândurora ce urmează.
 

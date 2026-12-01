@@ -552,13 +552,13 @@ What you must give us. During the invited test, to create an account we need you
 
 - To run your account and show your work to readers.
 - To keep people safe: moderation and picture checks.
-- We use your data because you agreed, because the law requires it or to keep {{productName}} safe. Each use and its reason is listed below.
+- We use your data to give you the service you signed up for, because the law requires it, or to keep {{productName}} safe. A few optional extras need your consent. Each use and its reason is listed below.
 
 **Full text**
 
 The law says we need a valid reason, called a “legal basis”, for each way we use your data. Here is each use and its reason.
 
-Running your account and showing your work. Creating your account, showing your stories, comments and posts to the readers your settings allow, messages, notifications, your library and your settings. Legal basis: your consent. If you’re under 16, your parent’s or guardian’s consent as well.
+Running your account and showing your work. Creating your account, showing your stories, comments and posts to the readers your settings allow, messages, notifications, your library and your settings. Legal basis: the contract between us: these are the things you signed up for when you accepted the Terms (GDPR art. 6(1)(b)). If you’re under 16, your parent or guardian must agree as well.
 
 Suggesting writers to other readers. Showing your username or pen name, avatar and published stories in lists such as New and rising writers and Writers to follow, only while “Suggest me and my stories to other people” is on in Settings › Privacy. It starts on for adults and off for anyone under 18. If you’re under 16, your parent or guardian must also say yes, separately from the account’s consent, and can take it back at any time. Legal basis: your consent and, under 16, your parent’s or guardian’s.
 
@@ -574,7 +574,7 @@ Keeping the app working. The record of the app’s requests (above), to find and
 
 Your country. The country you live in sets the ages that apply to you: the age to join and the age below which a parent or guardian has to agree. Legal basis: our legal duty to apply the age rules where you live, and our legitimate interest.
 
-Answering you. Support requests and data requests. Legal basis: your consent when you write to us, and our legal duty to answer requests about your data.
+Answering you. Support requests and data requests. Legal basis: for support, the contract between us: these are the things you signed up for when you accepted the Terms (GDPR art. 6(1)(b)); for data requests, our legal duty to answer requests about your data.
 
 Teacher badges and certificates. Checking that you teach, and printing your name on a certificate you ask for. Legal basis: your consent.
 
@@ -590,7 +590,7 @@ Suggestions from reading. When you finish a story, it can count, as a total with
 
 Where we rely on legitimate interest, you can object, as explained in “Your rights”.
 
-Withdrawing consent. You can withdraw your consent at any time, and it is as easy as giving it: write to {{privacyEmail}} or use Contact us. Withdrawing doesn’t make what we did before unlawful. Because we need your consent to run your account, withdrawing it means we close the account and delete it as set out in “How long we keep it”. You can download your stories first.
+Withdrawing consent. Where we rely on your consent (only for optional extras), you can withdraw it at any time by writing to {{privacyEmail}} or through Contact us. Withdrawing doesn’t make what we did before unlawful. To stop us using your data to run your account, delete your account.
 
 Automatic decisions. We don’t make decisions about you based only on automatic processing that have legal or similarly serious effects. Some things are partly automatic, and a person is always available:
 
@@ -825,13 +825,13 @@ Ce trebuie să ne dai. În timpul testului pe bază de invitație, ca să creăm
 
 - Ca să-ți administrăm contul și să-ți arătăm textele cititorilor.
 - Ca să-i ținem pe oameni în siguranță: moderarea și verificarea imaginilor.
-- Îți folosim datele pentru că ai fost de acord, pentru că legea o cere sau ca să ținem {{productName}} în siguranță. Fiecare folosire și motivul ei sunt enumerate mai jos.
+- Îți folosim datele ca să-ți oferim serviciul pentru care te-ai înscris, pentru că legea o cere sau ca să ținem {{productName}} în siguranță. Câteva extra opționale au nevoie de acordul tău. Fiecare folosire și motivul ei sunt enumerate mai jos.
 
 **Text complet**
 
 Legea spune că avem nevoie de un motiv valabil, numit „temei legal”, pentru fiecare fel în care îți folosim datele. Iată fiecare folosire și motivul ei.
 
-Administrarea contului și afișarea textelor tale. Crearea contului, afișarea poveștilor, comentariilor și postărilor tale cititorilor pe care îi permit setările tale, mesajele, notificările, biblioteca și setările tale. Temei legal: acordul tău. Dacă ai sub 16 ani, și acordul părintelui sau tutorelui tău.
+Administrarea contului și afișarea textelor tale. Crearea contului, afișarea poveștilor, comentariilor și postărilor tale cititorilor pe care îi permit setările tale, mesajele, notificările, biblioteca și setările tale. Temei legal: contractul dintre noi: acestea sunt lucrurile pentru care te-ai înscris când ai acceptat Termenii (art. 6 alin. (1) lit. (b) din GDPR). Dacă ai sub 16 ani, trebuie să fie de acord și părintele sau tutorele tău.
 
 Recomandarea scriitorilor altor cititori. Afișarea numelui de utilizator sau a pseudonimului, a avatarului și a poveștilor publicate în liste precum Scriitori noi în ascensiune și Scriitori de urmărit, doar cât timp opțiunea „Recomandă-mă pe mine și poveștile mele altor oameni” e pornită în Setări › Confidențialitate. E pornită pentru adulți și oprită pentru cei sub 18 ani. Dacă ai sub 16 ani, trebuie să spună da și părintele sau tutorele tău, separat de acordul pentru cont, iar acesta își poate retrage acordul oricând. Temei legal: consimțământul tău și, sub 16 ani, al părintelui sau tutorelui tău.
 
@@ -847,7 +847,7 @@ Ca aplicația să funcționeze. Evidența cererilor aplicației (mai sus), ca s�
 
 Țara ta. Țara în care locuiești stabilește vârstele care ți se aplică: vârsta de la care te poți înscrie și vârsta sub care trebuie să fie de acord un părinte sau tutore. Temei legal: obligația noastră legală de a aplica regulile de vârstă de acolo unde locuiești și interesul nostru legitim.
 
-Răspunsurile către tine. Cererile de suport și cererile despre date. Temei legal: acordul tău când ne scrii și obligația noastră legală de a răspunde cererilor despre datele tale.
+Răspunsurile către tine. Cererile de suport și cererile despre date. Temei legal: pentru suport, contractul dintre noi: acestea sunt lucrurile pentru care te-ai înscris când ai acceptat Termenii (art. 6 alin. (1) lit. (b) din GDPR); pentru cererile despre date, obligația noastră legală de a răspunde cererilor despre datele tale.
 
 Insigne de Profesor și certificate. Verificarea faptului că predai și tipărirea numelui tău pe un certificat pe care îl ceri. Temei legal: acordul tău.
 
@@ -863,7 +863,7 @@ Sugestii din lectură. Când termini o poveste, ea poate conta, ca total fără 
 
 Acolo unde ne bazăm pe interesul legitim, te poți opune, cum explicăm în „Drepturile tale”.
 
-Retragerea acordului. Îți poți retrage acordul oricând și este la fel de ușor ca a-l da: scrie la {{privacyEmail}} sau folosește Contactează-ne. Retragerea nu face ilegal ce am făcut înainte. Pentru că avem nevoie de acordul tău ca să-ți administrăm contul, dacă îl retragi îți închidem contul și îl ștergem așa cum scrie la „Cât timp le păstrăm”. Îți poți descărca mai întâi poveștile.
+Retragerea acordului. Acolo unde ne bazăm pe acordul tău (doar pentru extra opționale), îl poți retrage oricând scriind la {{privacyEmail}} sau prin Contactează-ne. Retragerea nu face ilegal ce am făcut înainte. Ca să nu-ți mai folosim datele pentru administrarea contului, șterge-ți contul.
 
 Decizii automate. Nu luăm despre tine decizii bazate doar pe prelucrare automată care au efecte juridice sau la fel de serioase. Unele lucruri sunt parțial automate și un om este mereu disponibil:
 
