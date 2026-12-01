@@ -13,6 +13,7 @@ import {
   type GuideAreaContent,
   type GuideAuthorContent,
   type GuideContent,
+  type GuidePickPlace,
 } from '@/schemas/guides';
 
 /** One live guide, area or author, as useWebsiteContent gives it. */
@@ -94,4 +95,21 @@ export function nextGuidesFor(guide: GuideEntry, guides: GuideEntry[]): GuideEnt
   const place = sameArea.findIndex((candidate) => candidate.entryKey === guide.entryKey);
   const wrapped = [...sameArea.slice(place + 1), ...sameArea.slice(0, Math.max(place, 0))];
   return wrapped.slice(0, 2);
+}
+
+/**
+ * The guides staff picked for one place in the app (GUIDES-5), in the Guides pages' order.
+ *
+ * @param guides - the arranged live guides (arrangeGuides().guides)
+ * @param place - "home" (Home's "Tools for the next chapter"), "hub" (the Writers' hub) or
+ *   "guides_home" (the Guides home's "Start here")
+ * @param count - how many at most
+ * @returns the picked guides, at most `count`
+ */
+export function pickedGuides(
+  guides: GuideEntry[],
+  place: GuidePickPlace,
+  count: number,
+): GuideEntry[] {
+  return guides.filter((guide) => guide.content.picks.includes(place)).slice(0, count);
 }

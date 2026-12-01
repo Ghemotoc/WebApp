@@ -17,6 +17,7 @@ import { withBrand } from '@/features/website/lib/brandText';
 import { languageAttributes } from '@/lib/text-direction';
 
 import { useGuides } from '../hooks/useGuides';
+import { pickedGuides } from '../lib/arrangeGuides';
 import type { GuideAreaEntry, GuideEntry } from '../lib/arrangeGuides';
 import { guideAreaPath } from '../lib/guideAddresses';
 import { useGuidesTranslation } from '../registerGuidesTranslations';
@@ -71,9 +72,7 @@ export function GuidesHomePage() {
   // Step 1: the page's own words from the CMS, the interface's name until staff write a title.
   const title = withBrand(home?.content.title.trim() || t('guides.title'));
   // Step 2: staff's picks for this page, and each area's name for their cards.
-  const picks = guides
-    .filter((guide) => guide.content.picks.includes('guides_home'))
-    .slice(0, startHereMost);
+  const picks = pickedGuides(guides, 'guides_home', startHereMost);
   const areaTitles = new Map(areas.map((area) => [area.entryKey, area.content.title]));
   return (
     <PageContainer className="flex flex-col gap-12 pt-8 pb-16">

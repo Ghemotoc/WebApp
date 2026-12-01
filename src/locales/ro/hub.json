@@ -47,8 +47,7 @@
       "empty": "Aici apare în curând o nouă temă."
     },
     "guides": {
-      "eyebrow": "Ghiduri pas cu pas",
-      "none": "Ghidurile sunt pe drum. Până atunci, Centrul de ajutor are răspunsurile.",
+      "eyebrow": "Ghiduri de scris",
       "kind": "Ghid",
       "heading": "Ghiduri de scris",
       "minutes_one": "{{count}} minut de citit",
@@ -56,8 +55,7 @@
       "minutes_other": "{{count}} de minute de citit",
       "minutesShort_one": "{{count}} min",
       "minutesShort_few": "{{count}} min",
-      "minutesShort_other": "{{count}} de min",
-      "comingSoon": "Ghidurile de scris apar în curând."
+      "minutesShort_other": "{{count}} de min"
     },
     "tools": {
       "eyebrow": "Instrumente",

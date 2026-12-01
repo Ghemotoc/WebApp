@@ -3,7 +3,7 @@
  * dark Tools band of board A01, canvas comments approved by Robert on 23 Nov 2026).
  *
  * The band is the deep plum band the home page's writers' band uses (a solid box at night,
- * NIGHT-2). Its heading and "Guides" (which opens Resources with every guide) sit at the top in
+ * NIGHT-2). Its heading and "Guides" (which opens the Guides home, GUIDES-5) sit at the top in
  * the band's text colour. The prompt of the week's quote card sits on the left (the same card as on
  * the Writers' hub, HUBMATCH-1; it is a box of its own, so it needs no paper under it), with
  * "Draw inspiration from new and rising writers" under it in the same column (A01: the writers
@@ -16,6 +16,8 @@ import { Link } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { RisingWritersList } from '@/features/discovery/components/RisingWritersList';
+import { guidesHomePath } from '@/features/guides/lib/guideAddresses';
+import { useWebsiteLink } from '@/features/website/hooks/useWebsitePlace';
 import { cn } from '@/lib/utils';
 
 import { useHubTranslation } from '../registerHubTranslations';
@@ -31,6 +33,7 @@ import { HubPrompt } from './HubPrompt';
  */
 export function HubToolsSection({ now }: { now: Date }) {
   const { t } = useHubTranslation();
+  const linkTo = useWebsiteLink();
   return (
     <section
       aria-labelledby="hub-tools-heading"
@@ -41,8 +44,9 @@ export function HubToolsSection({ now }: { now: Date }) {
         <h2 id="hub-tools-heading" className="m-0 max-w-[20ch] type-display text-on-primary">
           {t('hub.tools.heading')}
         </h2>
+        {/* "Guides" opens the Guides home (GUIDES-5). */}
         <Link
-          to="/resources"
+          to={linkTo(guidesHomePath)}
           className={cn(buttonClassName({ variant: 'text' }), 'text-on-primary')}
         >
           {t('hub.tools.guidesLink')}
