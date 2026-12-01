@@ -10,6 +10,10 @@ Format when sent: a user story (As a, I want, so that), Given/When/Then criteria
 
 ## Sent
 
+### Sent 1 Dec 2026 (doc "Product: feature ideas", by category; Notion skipped, deleted 27 Nov)
+
+10 ideas, IDEA-20261201-1 to 10: a sleep timer for read-aloud, readers' choice of the year, scene cards to reorder a chapter, how my story compares with similar stories, read receipts off by default, a shared lore page in a space, an exit ticket after a class reading, an email on a new-device sign-in, a plain-language interface, a Ukrainian interface for Romania and Moldova.
+
 ### Sent 30 Nov 2026 (doc "Product: feature ideas", by category; Notion skipped, deleted 27 Nov)
 
 11 ideas, IDEA-20261130-1 to 11: hide chapter titles ahead, a private genre challenge, a "Being revised" note, take back a chapter in five minutes, did my rewrite help, a status line for followers, search inside one space, twin two classes, approve who follows me, captions for live sessions, where a story is set.
