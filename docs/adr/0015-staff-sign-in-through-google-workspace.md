@@ -6,7 +6,7 @@
 ## Update, 1 December 2026 (Robert)
 - **The staff domain is ghemotoc.tech.** The Vault secret `staff_email_domain` is to be set to `ghemotoc.tech`, not themagiccoffin.com. Nothing in code changes: the domain only ever lived in the secret. Robert's own staff address becomes robert@ghemotoc.tech.
 - **Staff and member accounts are fully separate.** A staff account is never a member account; a staff member who also writes keeps a personal member account with no staff power.
-- **View-only by default.** Anyone who signs in with a ghemotoc.tech address gets view-only staff access, and the owner or an admin grants more area by area. Which areas view-only leaves out is being asked of Robert; until it is built, `admin_grant_role()` still gives each role by hand.
+- **View-only by default.** Anyone who signs in with a ghemotoc.tech address gets view-only staff access, and the owner or an admin grants more area by area. View-only leaves out every area with personal data: Users, moderation and reports, safeguarding, appeals, moderator mail, support tickets, data requests, schools and teacher checks, and the audit log (Robert, 1 Dec 2026). Until it is built, `admin_grant_role()` still gives each role by hand.
 - **Google Workspace holds.** ghemotoc.tech has been the company's primary Google Workspace domain since 27 Nov 2026, so the `hd` check below works unchanged.
 
 ## Decision
