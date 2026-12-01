@@ -255,6 +255,27 @@ def is_volume_title_page(sub, items):
     letters = sum(len(re.sub(r"\W", "", i[1])) for i in items if i[0] == "block")
     return bool(VOLUME_TITLES.match(name)) and letters < 400
 
+def main_page_opening(html, all_titles):
+    """The author's own text on a work's main page, above the list of its parts.
+
+    The page starts with the printed title page (short lines: the title, "in sieben
+    Streichen", the year), then may hold an opening such as Busch's "Vorwort". The title page
+    is skipped up to the first block of eight words or more; a short bold line just before it
+    is the opening's heading. Blocks that only name a part (the contents list) are dropped.
+    Returns: a list with one (title, body) chapter, or nothing.
+    """
+    part_names = {title.split("/")[-1].strip().lower() for title in all_titles}
+    blocks = [item[1] for item in page_items(html) if item[0] == "block"]
+    blocks = [b for b in blocks if re.sub(r"[*\\\[\]]", "", b).strip().lower() not in part_names]
+    blocks = [b for b in blocks if not re.fullmatch(r"\\\[\*\*[\dIVXLC]+\*\*\\\]", b.strip())]
+    first = next((i for i, b in enumerate(blocks) if len(b.split()) >= 8), None)
+    if first is None or sum(len(b.split()) for b in blocks[first:]) < 40:
+        return []
+    heading = blocks[first - 1] if first > 0 and re.fullmatch(r"\*\*[^*]{1,60}\*\*", blocks[first - 1].strip()) else None
+    title = heading.strip("* ") if heading else "Vorwort"
+    return [(title, "\n\n".join(blocks[first:]))]
+
+
 def convert(record, work_title, part_word="partea"):
     chapters = []
     if record.get("subpages"):
@@ -262,10 +283,7 @@ def convert(record, work_title, part_word="partea"):
         # The main page can hold the author's own opening (Busch's "Vorwort" to *Max und
         # Moritz*) above the list of its parts; keep it unless the page is only that list.
         if record.get("keep_main_text"):
-            main_items = page_items(record.get("html", ""))
-            main_words = sum(len(i[1].split()) for i in main_items if i[0] == "block")
-            if main_words >= 40 and not is_index_page({"title": work_title, "html": record.get("html", "")}, all_titles, main_items):
-                chapters.extend(chapters_from_items(main_items, work_title))
+            chapters.extend(main_page_opening(record.get("html", ""), all_titles))
         for sub in record["subpages"]:
             if EDITOR_PAGES.match(sub["title"].split("/")[-1].strip()): continue
             items = page_items(sub["html"])

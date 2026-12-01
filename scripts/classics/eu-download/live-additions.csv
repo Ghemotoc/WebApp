@@ -1,13 +1,27 @@
-id,rebuilt_title,after_live_title,kind,new_title,why
-de-the-ghost-seer,Der Geisterseher - Teil 2,Der Geisterseher,chapter,Der Geisterseher (Fortsetzung),Schiller's continuation in the next Thalia issue was missing
-es-aunt-tula,*,,,,rebuild whole: Unamuno's own prologue and half the novel were missing
-es-mother-nature,13,12,chapter,,chapter 13 was missing
-es-strange-forces,El origen del universo,Ensayo de una cosmogonia en diez lecciones,chapter,,Lugones' first lesson was missing
-fr-against-nature,"Texte entier, NOTICE",Préface,prologue,Notice,Huysmans' own Notice (the prologue) was missing
-fr-the-devil-s-pool,Appendice 1,17,appendix,"Appendice : Les noces de campagne (1)",George Sand's own appendix was missing
-fr-the-devil-s-pool,Appendice 2,Appendice : Les noces de campagne (1),appendix,"Appendice : Les noces de campagne (2)",George Sand's own appendix was missing
-fr-the-devil-s-pool,Appendice 3,Appendice : Les noces de campagne (2),appendix,"Appendice : Les noces de campagne (3)",George Sand's own appendix was missing
-fr-the-devil-s-pool,Appendice 4,Appendice : Les noces de campagne (3),appendix,"Appendice : Les noces de campagne (4)",George Sand's own appendix was missing
-fr-julie-or-the-new-heloise,Appendice,Sixième partie (partie 3),appendix,Seconde préface,Rousseau's second preface was missing
-fr-julie-or-the-new-heloise,"Appendice, no match",Seconde préface,appendix,Les amours de milord Édouard Bomston,Rousseau's own sequel in the appendix was missing
-fr-the-legend-of-a-people,La Légende d'un peuple,^,foreword,À la France,Fréchette's dedication to France was missing
+id,rebuilt_title,after_live_title,kind,new_title,why,body_file
+de-the-ghost-seer,Der Geisterseher - Teil 2,Der Geisterseher,chapter,Der Geisterseher (Fortsetzung),Schiller's continuation in the next Thalia issue was missing,
+es-aunt-tula,*,,,,rebuild whole: Unamuno's own prologue and half the novel were missing,
+es-mother-nature,13,12,chapter,,chapter 13 was missing,
+es-strange-forces,El origen del universo,Ensayo de una cosmogonia en diez lecciones,chapter,,Lugones' first lesson was missing,
+fr-against-nature,"Texte entier, NOTICE",Préface,prologue,Notice,Huysmans' own Notice (the prologue) was missing,
+fr-the-devil-s-pool,Appendice 1,17,appendix,Appendice : Les noces de campagne (1),George Sand's own appendix was missing,
+fr-the-devil-s-pool,Appendice 2,Appendice : Les noces de campagne (1),appendix,Appendice : Les noces de campagne (2),George Sand's own appendix was missing,
+fr-the-devil-s-pool,Appendice 3,Appendice : Les noces de campagne (2),appendix,Appendice : Les noces de campagne (3),George Sand's own appendix was missing,
+fr-the-devil-s-pool,Appendice 4,Appendice : Les noces de campagne (3),appendix,Appendice : Les noces de campagne (4),George Sand's own appendix was missing,
+fr-julie-or-the-new-heloise,Appendice,Sixième partie (partie 3),appendix,Seconde préface,Rousseau's second preface was missing,
+fr-julie-or-the-new-heloise,"Appendice, no match",Seconde préface,appendix,Les amours de milord Édouard Bomston,Rousseau's own sequel in the appendix was missing,
+fr-the-legend-of-a-people,Vorwort,^,foreword,À la France,Fréchette's dedication to France was missing,
+de-max-and-moritz,Vorwort,^,foreword,,Busch's own Vorwort on the main page was missing,
+de-intrigue-and-love,Vorwort,^,chapter,Personen,Schiller's cast list was missing; the Wikisource note above it is left out,de-intrigue-and-love-personen.md
+de-kate-of-heilbronn,Vorwort,^,chapter,Personen,Kleist's cast list was missing; Wikisource's summary and title page are left out,de-kate-of-heilbronn-personen.md
+de-mary-stuart,fünf Aufzügen.,^,chapter,Personen,Schiller's cast list was missing,de-mary-stuart-personen.md
+de-the-robbers,Vorwort,Vorrede,chapter,Personen,Schiller's motto and cast list were missing; the brace glyphs became one line,de-the-robbers-personen.md
+de-william-tell,Personen,^,chapter,Personen,"Schiller's cast list was missing; the brace glyphs became group lines, the page number left out",de-william-tell-personen.md
+es-life-is-a-dream,Vorwort,^,chapter,Personas,Calderón's cast list was missing; the editor's biography and the printer's line are left out,es-life-is-a-dream-personas.md
+fr-madame-bovary,Vorwort,^,foreword,Dédicace,Flaubert's dedications to Senard and Bouilhet were missing,fr-madame-bovary-dedicace.md
+fr-sophie-s-misfortunes,Vorwort,^,foreword,Dédicace,the Comtesse de Ségur's dedication was missing,fr-sophie-s-misfortunes-dedicace.md
+fr-the-counterfeiters,Vorwort,^,foreword,Dédicace,Gide's dedication was missing; the contents list after it is left out,fr-the-counterfeiters-dedicace.md
+fr-les-miserables,Vorwort,^,preface,Préface,Hugo's preface was missing; the contents list after it is left out,fr-les-miserables-preface.md
+fr-julie-or-the-new-heloise,Vorwort,^,preface,Préface,Rousseau's first preface was missing,
+fr-the-canadians-of-old,Vorwort,^,foreword,Épigraphe,Aubert de Gaspé's epigraph was missing; the printer's title page is left out,fr-the-canadians-of-old-epigraphe.md
+es-mad-toy,Vorwort,^,foreword,Dedicatoria,Arlt's dedication to Güiraldes was missing; the publisher's title page and note are left out,es-mad-toy-dedicatoria.md

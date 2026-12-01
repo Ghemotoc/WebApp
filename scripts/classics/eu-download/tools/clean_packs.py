@@ -47,18 +47,25 @@ FURNITURE_LINES = {
     "audio_player": re.compile(r"^\s*Audio playback is not supported in your browser\..*$"),
     "ben_yehuda_notice": re.compile(r"^\s*טקסט זה הועתק מפרויקט בן-יהודה.*$"),
     "page_number_bracket": re.compile(r"^\s*\\\[(\*\*)?(p\. ?)?\d+(\*\*)?\\\]\s*$"),
+    # German Wikisource marks scan pages in bold brackets: roman numerals in the front matter
+    # ([**XIV**]), "[**Titel**]" for the title page, newspaper columns ([**23396/15 Sp. 1**]).
+    "page_mark_bracket": re.compile(r"^\s*(\\\[\*\*([IVXLCDM]+|[ivxlcdm]+|Titel|\d+/\d+ Sp\. \d+)\*\*\\\]\s*)+$"),
     "previous_link": re.compile(r"^\s*←.{0,80}$"),
     "next_link": re.compile(r"^.{0,80}→\s*$"),
     "author_line": re.compile(
         r"^\s*\*(szerző|Höfundur|Autor|Author|Auteur|Автор|Аўтар|Автор твору):[^*]*\*\s*$",
         re.IGNORECASE,
     ),
+    # German Wikisource's proofreading badge and its note on its own editing rules.
+    "wikisource_status": re.compile(r"^\s*\*\*(Fertig|Korrigiert|Unkorrigiert|Unvollständig)!?\*\* Dieser Text wurde.*$"),
+    "wikisource_rules": re.compile(r"^\s*(\*\*Editionsrichtlinien:?\*\*|Siehe: Wikisource:Editionsrichtlinien|Als Grundlage dien(t|en) die (Wikisource:)?Editionsrichtlinien.*)\s*$"),
     "scan_page_word": re.compile(r"^\s*(сторінка|страница|старонка)\s*$", re.IGNORECASE),
 }
 
 # Furniture inside a line: removed, the rest of the line stays.
 INLINE_FURNITURE = {
     "page_number_inline": re.compile(r"\\\[\*\*\d+\*\*\\\]\s*"),
+    "page_mark_inline": re.compile(r"\\\[\*\*([IVXLCDM]+|Titel|\d+/\d+ Sp\. \d+)\*\*\\\]\s*"),
     "wikisource_note": re.compile(r"\*WS:[^*]*\*"),
     "template_open": re.compile(r"\{\{[^|{}\n]{1,40}\|"),
     "template_close": re.compile(r"\}\}"),

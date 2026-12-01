@@ -1,0 +1,92 @@
+id,action,chapter,value,why
+en-plato-apology,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-charmides,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-cratylus,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-critias,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-crito,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-euthydemus,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-euthyphro,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-gorgias,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-ion,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-laches,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-laws,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-lysis,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-meno,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-parmenides,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-phaedo,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-phaedrus,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-philebus,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-protagoras,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-republic,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-sophist,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-statesman,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-symposium,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-theaetetus,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-timaeus,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
+en-plato-theaetetus,rename,Text (part 1),Theaetetus (part 1),the chapter is the dialogue itself
+en-plato-theaetetus,rename,Text (part 2),Theaetetus (part 2),the chapter is the dialogue itself
+en-the-varieties-of-religious-experience,remove,"Lectures IV and V: The Religion of Healthy-Mindedness, Appendix",,an empty heading that only pointed to a note
+fr-madame-bovary,remove,Roman,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
+fr-madame-bovary,remove,L’écriture de Madame Bovary,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
+fr-madame-bovary,remove,Scénario,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
+fr-madame-bovary,remove,Le manuscrit de Madame Bovar*,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
+fr-madame-bovary,remove,Les dernières corrections,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
+fr-madame-bovary,remove,Publication de Madame Bovary,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
+fr-madame-bovary,remove,Les poursuites,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
+fr-madame-bovary,remove,Madame Bovary et les auteurs*,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
+fr-madame-bovary,remove,La presse et la mort de Flau*,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
+fr-madame-bovary,remove,Opinion de la critique actue*,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
+fr-madame-bovary,remove,Réquisitoire,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
+fr-madame-bovary,remove,Plaidoirie*,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
+fr-madame-bovary,remove,Jugement,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
+fr-thoughts,remove,Avertissement,,Brunschvicg's editorial note and contents list
+fr-thoughts,remove,Table sommaire des Pensées,,Brunschvicg's editorial note and contents list
+fr-the-heptameron,remove,Avertissement,,"Montaiglon's edition material, Sainte-Marthe's funeral oration and Brantôme, not Marguerite's text"
+fr-the-heptameron,remove,Oraison funèbre*,,"Montaiglon's edition material, Sainte-Marthe's funeral oration and Brantôme, not Marguerite's text"
+fr-the-heptameron,remove,Extraits de Brantôme,,"Montaiglon's edition material, Sainte-Marthe's funeral oration and Brantôme, not Marguerite's text"
+fr-the-heptameron,remove,Indication de quelques portr*,,"Montaiglon's edition material, Sainte-Marthe's funeral oration and Brantôme, not Marguerite's text"
+fr-caliste-or-letters-written-from-lausanne,remove,Avertissement,,Sainte-Beuve's edition notes and the critical essays and letters added after the novel
+fr-caliste-or-letters-written-from-lausanne,remove,Jugement,,Sainte-Beuve's edition notes and the critical essays and letters added after the novel
+fr-caliste-or-letters-written-from-lausanne,remove,Benjamin Constant*,,Sainte-Beuve's edition notes and the critical essays and letters added after the novel
+fr-caliste-or-letters-written-from-lausanne,remove,Lettres à Benjamin Constant,,Sainte-Beuve's edition notes and the critical essays and letters added after the novel
+fr-caliste-or-letters-written-from-lausanne,remove,Lettres de madame de Staël,,Sainte-Beuve's edition notes and the critical essays and letters added after the novel
+fr-caliste-or-letters-written-from-lausanne,remove,Le Barbet,,Sainte-Beuve's edition notes and the critical essays and letters added after the novel
+fr-persian-letters,remove,Préface de l’éditeur,,"André Lefèvre's preface, not Montesquieu's"
+fr-aurelia,remove,Préface,,"a modern editor's preface, not Nerval's"
+fr-tears,remove,Préface,,"Alexandre Dumas's preface, not Desbordes-Valmore's"
+fr-the-lady-of-the-camellias,remove,Préface,,"Jules Janin's preface, not Dumas fils's"
+fr-the-legend-of-a-people,remove,Préface,,"Jules Claretie's preface, not Fréchette's"
+fr-arsene-lupin-gentleman-burglar,remove,Préface,,"Jules Claretie's preface, not Leblanc's"
+fr-emile-nelligan-and-his-work,remove,Préface,,"Louis Dantin's preface, not Nelligan's"
+fr-maria-chapdelaine,remove,Préface canadienne,,"Louvigny de Montigny's preface, not Hémon's"
+fr-maria-chapdelaine,remove,Préface française,,"Émile Boutroux's preface, not Hémon's"
+fr-the-she-devils,remove,Avertissement,,the publisher's note on the reprint
+fr-the-devil-s-pool,remove,Table gravures,,the list of engravings in the printed edition
+es-the-regent-s-wife,remove,Prólogo,,"Galdós's prologue to the 1901 edition, not Clarín's"
+it-arcadia,remove,Agli editori,,"Portirelli's and Corniani's edition material, not Sannazaro's"
+it-arcadia,remove,Elogio,,"Portirelli's and Corniani's edition material, not Sannazaro's"
+it-arcadia,remove,Dichiarazione,,"Portirelli's and Corniani's edition material, not Sannazaro's"
+it-fatality,remove,Prefazione,,"Sofia Bisi Albini's preface, not Ada Negri's"
+it-of-tombs,remove,L'editore,,the editor's note and the poems by Torti and Monti printed with Foscolo's
+it-of-tombs,remove,Epistola sui sepolcri*,,the editor's note and the poems by Torti and Monti printed with Foscolo's
+it-of-tombs,remove,Versi (Monti),,the editor's note and the poems by Torti and Monti printed with Foscolo's
+it-rhymes-803,remove,Prefazione,,"Ercole Rivalta's edition essays, not Cavalcanti's"
+it-rhymes-803,remove,I manoscritti delle Rime,,"Ercole Rivalta's edition essays, not Cavalcanti's"
+it-rhymes-803,remove,Le Rime originali*,,"Ercole Rivalta's edition essays, not Cavalcanti's"
+it-rhymes-803,remove,La genealogia*,,"Ercole Rivalta's edition essays, not Cavalcanti's"
+it-rhymes-803,remove,Riassunto estetico,,"Ercole Rivalta's edition essays, not Cavalcanti's"
+it-rhymes-817,remove,A' leggitori,,"the editor's address, life of the poet, testimonies and list of editions"
+it-rhymes-817,remove,La vita di Vittoria*,,"the editor's address, life of the poet, testimonies and list of editions"
+it-rhymes-817,remove,Testimonianze,,"the editor's address, life of the poet, testimonies and list of editions"
+it-rhymes-817,remove,Catalogo*,,"the editor's address, life of the poet, testimonies and list of editions"
+it-the-facetious-nights,remove,Prefazione,,"Giuseppe Rua's preface, not Straparola's"
+it-the-facetious-nights,remove,Prefazione 2,,"Giuseppe Rua's second preface, not Straparola's"
+it-the-rape-of-the-bucket,remove,Annotazioni,,"Barotti's annotations, not Tassoni's"
+it-dido-forsaken,remove,Varianti,,the editor's list of variant readings
+it-myricae,remove,Nota bibliografica,,the editor's bibliographical note
+de-fairy-tale-almanac-for-1826-the-caravan,remove,Inhaltsübersicht,,a contents list
+de-fantasy-pieces-in-callot-s-manner,remove,Inhalt (Wikisource),,"Wikisource's contents, title page and list of editions"
+de-fantasy-pieces-in-callot-s-manner,remove,Titelblatt des ersten Teils,,"Wikisource's contents, title page and list of editions"
+de-fantasy-pieces-in-callot-s-manner,remove,Weitere Ausgaben,,"Wikisource's contents, title page and list of editions"
+de-the-surprising-adventures-of-baron-munchausen,remove,Entstehung und Publikationsgeschichte,,Wikisource's note on the book's history
+de-romances-of-the-rosary,remove,Einführung*,,"Alphons M. von Steinle's introduction, not Brentano's"
