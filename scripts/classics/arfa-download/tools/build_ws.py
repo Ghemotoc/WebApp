@@ -540,6 +540,13 @@ def next_chain(record, pages):
 
 # Works checked by hand and held back (1 Dec 2026): what came out is not this work alone.
 HELD_BACK = {
+    "fa-rudaki-surviving-poems-part-1": "part of Rudaki's surviving poems, part 7 missing; not complete for now (Robert, 1 Dec 2026, 18:12 Stockholm); revisit Friday 4 Dec",
+    "fa-rudaki-surviving-poems-part-2": "part of Rudaki's surviving poems, part 7 missing; not complete for now (Robert, 1 Dec 2026, 18:12 Stockholm); revisit Friday 4 Dec",
+    "fa-rudaki-surviving-poems-part-3": "part of Rudaki's surviving poems, part 7 missing; not complete for now (Robert, 1 Dec 2026, 18:12 Stockholm); revisit Friday 4 Dec",
+    "fa-rudaki-surviving-poems-part-4": "part of Rudaki's surviving poems, part 7 missing; not complete for now (Robert, 1 Dec 2026, 18:12 Stockholm); revisit Friday 4 Dec",
+    "fa-rudaki-surviving-poems-part-5": "part of Rudaki's surviving poems, part 7 missing; not complete for now (Robert, 1 Dec 2026, 18:12 Stockholm); revisit Friday 4 Dec",
+    "fa-rudaki-surviving-poems-part-6": "part of Rudaki's surviving poems, part 7 missing; not complete for now (Robert, 1 Dec 2026, 18:12 Stockholm); revisit Friday 4 Dec",
+    "fa-rudaki-surviving-poems-part-8": "part of Rudaki's surviving poems, part 7 missing; not complete for now (Robert, 1 Dec 2026, 18:12 Stockholm); revisit Friday 4 Dec",
     # Taken out after review (commit 4d569fab, 1 Dec 2026): classics must be by an author who died in
     # 1955 or earlier AND first published before 1931; two came down as fragments.
     "ar-the-will-to-live": "removed after review: first published 1933",
@@ -560,6 +567,26 @@ HELD_BACK = {
                                            "the reading order is unknown (printing of 1345/1354 SH: Mohl's text, d. 1876, with "
                                            "his preface translated by Jahangir Afkari, whose dates were not checked)",
     # Excerpts from single long masnavis (coordinator for Robert, 1 Dec 2026).
+    "fa-amir-khusrau-selections-from-the-masnavis": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+    "fa-the-alexandrine-mirror-selection": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+    "fa-hasht-bihisht-eight-paradises-selection": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+    "fa-shirin-and-khusrau-selection": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+    "fa-majnun-and-layla-selection": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+    "fa-matla-al-anwar-selection": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+    # Selections and episodes (Robert, 1 Dec 2026: whole works only).
+    "fa-amir-khusrau-selected-ghazals": "a selection, not the whole work; whole works only (Robert, 1 Dec 2026)",
+    "fa-amir-khusrau-selected-qasidas": "a selection, not the whole work; whole works only (Robert, 1 Dec 2026)",
+    "fa-the-falcon-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+    "fa-the-duck-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+    "fa-the-nightingale-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+    "fa-the-heron-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+    "fa-the-finch-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+    "fa-the-peacock-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+    "fa-the-parrot-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+    "fa-the-owl-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+    "fa-the-partridge-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+    "fa-the-tale-of-the-simorgh-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+    "fa-the-homa-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
     "ar-diwan-of-al-khansa": "the 1930 printing on Wikisource also holds Hatim al-Ta'i's diwan (and an introduction); "
                              "it needs splitting by hand before al-Khansa's poems can go on their own",
 }
