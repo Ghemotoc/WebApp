@@ -1,0 +1,27 @@
+{
+ "it-a-provincial-marriage": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the publisher's title page (Galli, Milano, 1885)"
+  ]
+ },
+ "it-the-betrothed": {
+  "removed": {},
+  "rows": [
+   "sub 11: first letter drawn as a picture",
+   "sub 12: first word drawn as a picture",
+   "sub 13: first letters drawn as a picture",
+   "sub 18: first words drawn as a picture",
+   "sub 33: first letters drawn as a picture"
+  ]
+ },
+ "it-the-frenzy-of-orlando": {
+  "removed": {},
+  "rows": [
+   "drop 46: Debenedetti's note on the text (editor)",
+   "drop 47: Debenedetti's note on the text (editor)",
+   "drop 48: Debenedetti's note on the text (editor)",
+   "drop 49: Debenedetti's note on the text (editor)"
+  ]
+ }
+}

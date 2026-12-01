@@ -1,0 +1,720 @@
+{
+ "pl-acropolis": {
+  "removed": {
+   "pl_licence": 3
+  },
+  "rows": []
+ },
+ "pl-after-bread": {
+  "removed": {
+   "pl_licence": 3
+  },
+  "rows": []
+ },
+ "pl-an-ancient-tale": {
+  "removed": {
+   "pl_licence": 31
+  },
+  "rows": []
+ },
+ "pl-anhelli": {
+  "removed": {
+   "pl_licence": 17
+  },
+  "rows": []
+ },
+ "pl-anielka": {
+  "removed": {
+   "pl_licence": 17
+  },
+  "rows": []
+ },
+ "pl-antek": {
+  "removed": {
+   "pl_licence": 1
+  },
+  "rows": [
+   "cut_before 0: the printer's title page, the censor's line and the publisher's essay about Prus"
+  ]
+ },
+ "pl-ashes": {
+  "removed": {
+   "pl_licence": 59
+  },
+  "rows": []
+ },
+ "pl-ballads-and-romances": {
+  "removed": {
+   "pl_licence": 15
+  },
+  "rows": []
+ },
+ "pl-balladyna": {
+  "removed": {
+   "pl_licence": 7
+  },
+  "rows": []
+ },
+ "pl-bartek-the-conqueror": {
+  "removed": {
+   "pl_licence": 9
+  },
+  "rows": []
+ },
+ "pl-before-dawn": {
+  "removed": {
+   "pl_licence": 1
+  },
+  "rows": []
+ },
+ "pl-beniowski": {
+  "removed": {
+   "pl_licence": 4
+  },
+  "rows": []
+ },
+ "pl-berry-picking": {
+  "removed": {
+   "pl_licence": 1
+  },
+  "rows": [
+   "cut_before 0: the printer's title page"
+  ]
+ },
+ "pl-blue-almonds": {
+  "removed": {
+   "pl_licence": 48,
+   "site_page_chapter": 1
+  },
+  "rows": []
+ },
+ "pl-bruhl": {
+  "removed": {
+   "pl_licence": 22
+  },
+  "rows": []
+ },
+ "pl-characters": {
+  "removed": {
+   "site_page_chapter": 1
+  },
+  "rows": []
+ },
+ "pl-charcoal-sketches": {
+  "removed": {
+   "pl_licence": 12
+  },
+  "rows": []
+ },
+ "pl-chess": {
+  "removed": {
+   "pl_licence": 1
+  },
+  "rows": []
+ },
+ "pl-children-of-the-soil": {
+  "removed": {
+   "pl_licence": 70
+  },
+  "rows": []
+ },
+ "pl-children-of-the-street": {
+  "removed": {
+   "pl_licence": 16
+  },
+  "rows": []
+ },
+ "pl-chorale-from-the-smoke-of-fires": {
+  "removed": {
+   "pl_licence": 1
+  },
+  "rows": []
+ },
+ "pl-countess-cosel": {
+  "removed": {
+   "pl_licence": 30
+  },
+  "rows": []
+ },
+ "pl-crimean-sonnets": {
+  "removed": {
+   "site_page_chapter": 1
+  },
+  "rows": []
+ },
+ "pl-dewajtis": {
+  "removed": {
+   "pl_licence": 12
+  },
+  "rows": []
+ },
+ "pl-doctor-piotr": {
+  "removed": {
+   "pl_licence": 1
+  },
+  "rows": []
+ },
+ "pl-fables-and-little-tales": {
+  "removed": {
+   "pl_licence": 153,
+   "site_page_chapter": 1
+  },
+  "rows": []
+ },
+ "pl-father-mark": {
+  "removed": {
+   "pl_licence": 3
+  },
+  "rows": []
+ },
+ "pl-ferments": {
+  "removed": {
+   "pl_licence": 44
+  },
+  "rows": []
+ },
+ "pl-fire-in-the-steppe": {
+  "removed": {
+   "pl_licence": 57
+  },
+  "rows": []
+ },
+ "pl-forest-echoes": {
+  "removed": {
+   "pl_licence": 1
+  },
+  "rows": [
+   "cut_before 0: the printer's title page"
+  ]
+ },
+ "pl-froggy": {
+  "removed": {
+   "pl_licence": 25
+  },
+  "rows": []
+ },
+ "pl-gloria-victis": {
+  "removed": {
+   "pl_licence": 17,
+   "site_page_chapter": 3
+  },
+  "rows": [
+   "drop 0: the publisher's notice"
+  ]
+ },
+ "pl-grazyna": {
+  "removed": {
+   "pl_licence": 2
+  },
+  "rows": []
+ },
+ "pl-in-desert-and-wilderness": {
+  "removed": {
+   "pl_licence": 47
+  },
+  "rows": []
+ },
+ "pl-in-switzerland": {
+  "removed": {
+   "pl_licence": 1
+  },
+  "rows": []
+ },
+ "pl-in-the-valleys": {
+  "removed": {
+   "pl_licence": 22
+  },
+  "rows": []
+ },
+ "pl-jermola-the-potter": {
+  "removed": {
+   "pl_licence": 22
+  },
+  "rows": []
+ },
+ "pl-kaska-the-caryatid": {
+  "removed": {
+   "pl_licence": 15
+  },
+  "rows": []
+ },
+ "pl-king-matt-on-the-desert-island": {
+  "removed": {
+   "pl_licence": 37
+  },
+  "rows": []
+ },
+ "pl-king-matt-the-first": {
+  "removed": {
+   "pl_licence": 51
+  },
+  "rows": []
+ },
+ "pl-kisses": {
+  "removed": {
+   "pl_licence": 70,
+   "site_page_chapter": 1
+  },
+  "rows": []
+ },
+ "pl-konrad-wallenrod": {
+  "removed": {
+   "pl_licence": 8
+  },
+  "rows": []
+ },
+ "pl-labours-of-sisyphus": {
+  "removed": {
+   "pl_licence": 18
+  },
+  "rows": []
+ },
+ "pl-ladies-and-hussars": {
+  "removed": {
+   "pl_licence": 3
+  },
+  "rows": []
+ },
+ "pl-laments": {
+  "removed": {
+   "pl_licence": 21,
+   "site_page_chapter": 1
+  },
+  "rows": []
+ },
+ "pl-liberation": {
+  "removed": {
+   "pl_licence": 3
+  },
+  "rows": []
+ },
+ "pl-life-annuity": {
+  "removed": {
+   "pl_licence": 3
+  },
+  "rows": []
+ },
+ "pl-lilla-weneda": {
+  "removed": {
+   "pl_licence": 6
+  },
+  "rows": []
+ },
+ "pl-maidens-vows": {
+  "removed": {
+   "pl_licence": 6
+  },
+  "rows": []
+ },
+ "pl-maria": {
+  "removed": {
+   "pl_licence": 3
+  },
+  "rows": []
+ },
+ "pl-marta": {
+  "removed": {
+   "pl_licence": 8
+  },
+  "rows": []
+ },
+ "pl-mary-stuart": {
+  "removed": {
+   "pl_licence": 5
+  },
+  "rows": []
+ },
+ "pl-mazeppa": {
+  "removed": {
+   "pl_licence": 5
+  },
+  "rows": []
+ },
+ "pl-memoirs-of-soplica": {
+  "removed": {
+   "pl_licence": 27
+  },
+  "rows": []
+ },
+ "pl-mendel-of-gdansk": {
+  "removed": {
+   "pl_licence": 1
+  },
+  "rows": []
+ },
+ "pl-monachomachia": {
+  "removed": {
+   "pl_licence": 6
+  },
+  "rows": []
+ },
+ "pl-mr-balcer-in-brazil": {
+  "removed": {
+   "pl_licence": 31
+  },
+  "rows": []
+ },
+ "pl-mr-jowialski": {
+  "removed": {
+   "pl_licence": 4
+  },
+  "rows": []
+ },
+ "pl-mr-moneybags": {
+  "removed": {
+   "pl_licence": 4
+  },
+  "rows": []
+ },
+ "pl-november-night": {
+  "removed": {
+   "pl_licence": 10
+  },
+  "rows": []
+ },
+ "pl-of-the-dwarfs-and-little-orphan-mary": {
+  "removed": {
+   "pl_licence": 26
+  },
+  "rows": []
+ },
+ "pl-on-the-silver-globe": {
+  "removed": {
+   "pl_licence": 11
+  },
+  "rows": []
+ },
+ "pl-ordon-s-redoubt": {
+  "removed": {
+   "pl_licence": 1
+  },
+  "rows": []
+ },
+ "pl-our-nag": {
+  "removed": {
+   "pl_licence": 1
+  },
+  "rows": [
+   "cut_before 0: the printer's title page"
+  ]
+ },
+ "pl-pan-tadeusz": {
+  "removed": {
+   "pl_licence": 12
+  },
+  "rows": []
+ },
+ "pl-pharaoh": {
+  "removed": {
+   "pl_licence": 68
+  },
+  "rows": []
+ },
+ "pl-promethidion": {
+  "removed": {
+   "pl_licence": 5
+  },
+  "rows": []
+ },
+ "pl-quidam": {
+  "removed": {
+   "pl_licence": 29
+  },
+  "rows": []
+ },
+ "pl-quo-vadis": {
+  "removed": {
+   "pl_licence": 75
+  },
+  "rows": []
+ },
+ "pl-salomea-s-silver-dream": {
+  "removed": {
+   "pl_licence": 5
+  },
+  "rows": []
+ },
+ "pl-song-of-our-land": {
+  "removed": {
+   "pl_licence": 1
+  },
+  "rows": []
+ },
+ "pl-songs": {
+  "removed": {
+   "pl_licence": 50
+  },
+  "rows": []
+ },
+ "pl-the-adventures-of-mr-nicholas-wisdom": {
+  "removed": {
+   "pl_licence": 52
+  },
+  "rows": []
+ },
+ "pl-the-bankruptcy-of-little-jack": {
+  "removed": {
+   "pl_licence": 29
+  },
+  "rows": []
+ },
+ "pl-the-barrel-organ": {
+  "removed": {
+   "pl_licence": 1
+  },
+  "rows": []
+ },
+ "pl-the-book-of-the-poor": {
+  "removed": {
+   "pl_licence": 43
+  },
+  "rows": []
+ },
+ "pl-the-boor": {
+  "removed": {
+   "pl_licence": 5
+  },
+  "rows": []
+ },
+ "pl-the-castle-of-kaniow": {
+  "removed": {
+   "pl_licence": 2
+  },
+  "rows": []
+ },
+ "pl-the-charm-of-life": {
+  "removed": {
+   "pl_licence": 42
+  },
+  "rows": []
+ },
+ "pl-the-coming-spring": {
+  "removed": {
+   "pl_licence": 2
+  },
+  "rows": []
+ },
+ "pl-the-conqueror": {
+  "removed": {
+   "pl_licence": 21
+  },
+  "rows": []
+ },
+ "pl-the-crows-and-ravens-will-peck-us-to-pieces": {
+  "removed": {
+   "pl_licence": 1
+  },
+  "rows": []
+ },
+ "pl-the-curse": {
+  "removed": {
+   "pl_licence": 1
+  },
+  "rows": [
+   "cut_before 0: the printer's title page"
+  ]
+ },
+ "pl-the-deluge": {
+  "removed": {
+   "pl_licence": 96
+  },
+  "rows": []
+ },
+ "pl-the-dismissal-of-the-greek-envoys": {
+  "removed": {
+   "pl_licence": 1
+  },
+  "rows": []
+ },
+ "pl-the-envoy-s-return": {
+  "removed": {
+   "pl_licence": 4
+  },
+  "rows": []
+ },
+ "pl-the-faithful-river": {
+  "removed": {
+   "pl_licence": 17
+  },
+  "rows": []
+ },
+ "pl-the-good-lady": {
+  "removed": {
+   "pl_licence": 1
+  },
+  "rows": []
+ },
+ "pl-the-hag": {
+  "removed": {
+   "pl_licence": 21
+  },
+  "rows": []
+ },
+ "pl-the-hare": {
+  "removed": {
+   "pl_licence": 27
+  },
+  "rows": []
+ },
+ "pl-the-heathen": {
+  "removed": {
+   "pl_licence": 4
+  },
+  "rows": []
+ },
+ "pl-the-history-of-a-sin": {
+  "removed": {
+   "pl_licence": 65
+  },
+  "rows": []
+ },
+ "pl-the-knights-of-the-cross": {
+  "removed": {
+   "pl_licence": 79
+  },
+  "rows": []
+ },
+ "pl-the-life-and-thoughts-of-zygmunt-podfilipski": {
+  "removed": {
+   "pl_licence": 24
+  },
+  "rows": []
+ },
+ "pl-the-lodgers": {
+  "removed": {
+   "pl_licence": 13
+  },
+  "rows": []
+ },
+ "pl-the-meadow": {
+  "removed": {
+   "pl_licence": 92,
+   "site_page_chapter": 1
+  },
+  "rows": []
+ },
+ "pl-the-morality-of-mrs-dulska": {
+  "removed": {
+   "pl_licence": 3
+  },
+  "rows": []
+ },
+ "pl-the-motion-demon": {
+  "removed": {
+   "site_page_chapter": 2,
+   "pl_licence": 9
+  },
+  "rows": []
+ },
+ "pl-the-mouseiad": {
+  "removed": {
+   "pl_licence": 10
+  },
+  "rows": []
+ },
+ "pl-the-new-women": {
+  "removed": {
+   "pl_licence": 76
+  },
+  "rows": []
+ },
+ "pl-the-old-earth": {
+  "removed": {
+   "pl_licence": 22
+  },
+  "rows": []
+ },
+ "pl-the-orchard-at-the-crossroads": {
+  "removed": {
+   "site_page_chapter": 2,
+   "pl_licence": 76
+  },
+  "rows": []
+ },
+ "pl-the-outpost": {
+  "removed": {
+   "pl_licence": 11
+  },
+  "rows": []
+ },
+ "pl-the-peasants": {
+  "removed": {
+   "pl_licence": 49
+  },
+  "rows": []
+ },
+ "pl-the-progress-of-the-chocim-war": {
+  "removed": {
+   "pl_licence": 12
+  },
+  "rows": []
+ },
+ "pl-the-returning-wave": {
+  "removed": {
+   "pl_licence": 7
+  },
+  "rows": []
+ },
+ "pl-the-revenge": {
+  "removed": {
+   "pl_licence": 4
+  },
+  "rows": []
+ },
+ "pl-the-romance-of-teresa-hennert": {
+  "removed": {
+   "pl_licence": 24
+  },
+  "rows": []
+ },
+ "pl-the-strong-woman": {
+  "removed": {
+   "pl_licence": 1
+  },
+  "rows": []
+ },
+ "pl-the-summer-of-the-forest-people": {
+  "removed": {
+   "pl_licence": 17
+  },
+  "rows": []
+ },
+ "pl-the-un-divine-comedy": {
+  "removed": {
+   "pl_licence": 4
+  },
+  "rows": []
+ },
+ "pl-the-varsovienne": {
+  "removed": {
+   "pl_licence": 1
+  },
+  "rows": [
+   "cut_before 0: the printer's title page"
+  ]
+ },
+ "pl-the-waistcoat": {
+  "removed": {
+   "pl_licence": 1
+  },
+  "rows": []
+ },
+ "pl-trifles": {
+  "removed": {
+   "pl_licence": 3
+  },
+  "rows": []
+ },
+ "pl-winter-wheat": {
+  "removed": {
+   "pl_licence": 18
+  },
+  "rows": []
+ },
+ "pl-with-fire-and-sword": {
+  "removed": {
+   "pl_licence": 64
+  },
+  "rows": []
+ }
+}

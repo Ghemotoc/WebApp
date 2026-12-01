@@ -1,0 +1,55 @@
+id,action,chapter,text,why
+fr-the-songs-of-bilitis,cut_before,0,Tous droits réservés\s*,the publisher's title page of the 10th edition (1898) above Louÿs's dedication
+it-a-provincial-marriage,cut_before,0,\* \* \*\s*1885\s*,"the publisher's title page (Galli, Milano, 1885)"
+de-emilia-galotti,cut_before,0,"bey Christian Friedrich Voß, 1772\.\s*",Wikisource's two-paragraph introduction and the printer's title page; the play starts at the cast list
+de-sonnets-to-orpheus,sub,0,\s*\n-\n\nGEDRUCKT IM FRÜHJAHR 1923 VON\n\nDER OFFIZIN W\. DRUGULIN IN LEIPZIG => ,"the printer's line (Drugulin, Leipzig, 1923); Rilke's dedication stays"
+ru-years-of-childhood,cut_before,0,с\. 261—575\.\s*,the 1982 and 1966 editions' bibliographic note and the proofreader's line; Aksakov's dedication stays
+ru-years-of-childhood,sub,0,(?s)\*\*Содержание\*\*.*?\*\*Примечания\*\*\s*\* \* \*\s* => ,the edition's contents list
+ru-years-of-childhood,sub,0, ?\\\[\d+\\\] => ,"markers of the 1966 editor's notes, which are not in the book"
+pl-antek,cut_before,0,Cześć mu!\s*\* \* \*\s*,"the printer's title page, the censor's line and the publisher's essay about Prus"
+pl-berry-picking,cut_before,0,\* \* \*\s*(?=WSTĘP\.),the printer's title page
+pl-forest-echoes,cut_before,0,RYNEK STAREGO MIASTA II\.?\s*,the printer's title page
+pl-gloria-victis,drop,0,,the publisher's notice
+pl-our-nag,cut_before,0,KRAKÓW — DRUK W\. L\. ANCZYCA I SPÓŁKI\.?\s*,the printer's title page
+pl-the-curse,cut_before,0,FILIPOWSKIEGO\.\s*,the printer's title page
+pl-the-varsovienne,cut_before,0,SKŁAD W KSIĘGARNI GEBETHNERA\.?\s*,the printer's title page
+fr-the-mysteries-of-paris,drop,167,,"Fanny Denoix's poem to Sue, not Sue's text"
+fr-the-mysteries-of-paris,drop,168,,the publisher's notice and a critic's review
+fr-the-mysteries-of-paris,drop,169,,the rest of the critic's review
+it-the-frenzy-of-orlando,drop,46,,Debenedetti's note on the text (editor)
+it-the-frenzy-of-orlando,drop,47,,Debenedetti's note on the text (editor)
+it-the-frenzy-of-orlando,drop,48,,Debenedetti's note on the text (editor)
+it-the-frenzy-of-orlando,drop,49,,Debenedetti's note on the text (editor)
+fr-daughters-of-fire,cut_before,1,\(ne fait pas partie de l’ouvrage original\)\s*\* \* \*.*?\* \* \*\s*,"Wikisource's contents list, marked by the site as not part of the book"
+fr-daughters-of-fire,title,1,Angélique (partie 1),the site's contents label in the title
+fr-daughters-of-fire,title,2,Angélique (partie 2),the site's contents label in the title
+fr-daughters-of-fire,cut_before,3,\(ne fait pas partie de l’ouvrage original\)\s*\* \* \*.*?\* \* \*\s*,"Wikisource's contents list, marked by the site as not part of the book"
+fr-daughters-of-fire,title,3,Sylvie,the site's contents label in the title
+it-the-betrothed,sub,11,(?m)^ome un branco di segugi => Come un branco di segugi,first letter drawn as a picture
+it-the-betrothed,sub,12,(?m)^quello il second’anno => Era quello il second’anno,first word drawn as a picture
+it-the-betrothed,sub,13,(?m)^o sventurato vicario => Lo sventurato vicario,first letters drawn as a picture
+it-the-betrothed,sub,18,"(?m)^giorno, 13 di novembre => Quello stesso giorno, 13 di novembre",first words drawn as a picture
+it-the-betrothed,sub,33,"(?m)^Unotte, verso => Una notte, verso",first letters drawn as a picture
+it-folder-no-4,sub,2,(?m)^Wggi tutti i => Oggi tutti i,the page's hidden letter is W for a drawn O
+pt-the-mandarin,sub,0,"(?m)^amarada, por estes => Camarada, por estes",first letter drawn as a picture (Letra capitular C)
+pt-the-mandarin,sub,1,(?m)^u chamo-me => Eu chamo-me,first letter drawn as a picture (E)
+pt-the-mandarin,sub,2,(?m)^ecorreu um mez => Decorreu um mez,first letter drawn as a picture (D)
+pt-the-mandarin,sub,3,(?m)^ntão começou => Então começou,first letter drawn as a picture (E)
+pt-the-mandarin,sub,4,(?m)^Ceylão teve => O Ceylão teve,first letter drawn as a picture (O)
+pt-the-mandarin,sub,5,(?m)^oi necessario => Foi necessario,first letter drawn as a picture (F)
+pt-the-mandarin,sub,6,(?m)^á a tarde declinava => Já a tarde declinava,first letter drawn as a picture (J)
+pt-the-mandarin,sub,7,"(?m)^e madrugada, dois => De madrugada, dois",first letter drawn as a picture (D)
+pt-the-mandarin,sub,8,"(?m)^ntão, certo => Então, certo",first letter drawn as a picture (E)
+fr-pantagruel,sub,0,(?m)^res illustres et tres chevaleureux => Tres illustres et tres chevaleureux,first letter drawn as a picture
+fr-pantagruel,sub,0,(?m)^e ne sera point chose inutile => Ce ne sera point chose inutile,first letter drawn as a picture
+fr-pantagruel,sub,0,"(?m)^argantua, en son aage => Gargantua, en son aage",first letter drawn as a picture
+fr-pantagruel,sub,0,(?m)^uand Pantagruel fut ne => Quand Pantagruel fut ne,first letter drawn as a picture
+fr-pantagruel,sub,0,(?m)^e trouve par les anciens historiographes => Je trouve par les anciens historiographes,first letter drawn as a picture
+fr-pantagruel,sub,0,(?m)^insi croissoit Pantagruel => Ainsi croissoit Pantagruel,first letter drawn as a picture
+fr-pantagruel,sub,0,(?m)^uelque iour que Pantagruel => Quelque iour que Pantagruel,first letter drawn as a picture
+fr-pantagruel,sub,1,(?m)^insi qu’il disoit cela => Ainsi qu’il disoit cela,first letter drawn as a picture
+fr-gargantua,cut_before,0,Dame de Confort\.\s*,"the 1535 printer's title page (Françoys Juste, Lyon); Rabelais's verse to the readers stays"
+fr-pantagruel,cut_before,0,pres nostre dame de Confort\.\s*,"the 1530 printer's title page (Claude Nourry, Lyon)"
+fr-yellow-loves,cut_before,0,\n1873\s*,"the publisher's title page (Glady frères, 1873); Corbière's dedication stays"
+fr-yellow-loves,cut_from,0,\*À MARCELLE\.\* Le Poète et la cigale,Wikisource's contents list
+fr-the-miser,drop,0,,"Wikisource's contents list (Notice, Personnages, Acte I to V)"
