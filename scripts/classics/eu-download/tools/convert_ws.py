@@ -163,6 +163,9 @@ def joined_if_spaced(match, text):
     return run
 
 
+HIDDEN_STYLE = re.compile(r"(^|;)(visibility:hidden|color:transparent)")
+
+
 def drop_hidden_text(soup):
     """Text a page hides is not the author's text: fr.wikisource staggers a broken verse line
     by repeating its first half in a hidden span (Mallarmé's Faune: "Je tiens la reine !" /
@@ -172,7 +175,9 @@ def drop_hidden_text(soup):
         if node.decomposed:  # inside a hidden node already dropped
             continue
         style = node.get("style", "").replace(" ", "").lower()
-        if "visibility:hidden" in style or "color:transparent" in style:
+        # A property of its own, never "background-color:transparent" (ru.wikisource sets
+        # whole poems on a transparent background; that text is shown).
+        if HIDDEN_STYLE.search(style):
             node.decompose()
 
 def clean(html):

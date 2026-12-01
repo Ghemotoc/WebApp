@@ -278,7 +278,9 @@ def source_words(path):
     raw = gzip.open(path, "rt", encoding="utf-8").read()
     if path.endswith(".json.gz"):
         record = json.loads(raw)
-        pages = [record["main"]["html"]] + [s["html"] for s in record.get("subpages", [])]
+        # A "whole text" or old-spelling copy ("ДО") repeats the book; the packs leave it out.
+        pages = [record["main"]["html"]] + [s["html"] for s in record.get("subpages", [])
+                                            if not DROP_SUBPAGES.match(s["title"].split("/")[-1].strip())]
         text = []
         for page in pages:
             soup = BeautifulSoup(page, "lxml")
