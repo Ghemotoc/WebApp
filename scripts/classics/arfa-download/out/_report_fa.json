@@ -78,13 +78,6 @@
    "old_short"
   ],
   [
-   "fa-jam-e-jam-the-cup-of-jamshid",
-   7,
-   12754,
-   2704,
-   "old_built"
-  ],
-  [
    "fa-silsilat-al-dhahab-the-chain-of-gold-haft-awrang-1",
    1,
    30376,
@@ -96,13 +89,6 @@
    1,
    21087,
    4288,
-   "old_short"
-  ],
-  [
-   "fa-subhat-al-abrar-rosary-of-the-pious-haft-awrang-4",
-   2,
-   33493,
-   6791,
    "old_short"
   ],
   [
@@ -169,13 +155,6 @@
    "old_short"
   ],
   [
-   "fa-the-ruba-iyat-of-omar-khayyam-another-version",
-   2,
-   253,
-   59,
-   "old_short"
-  ],
-  [
    "fa-the-ruba-iyat-whinfield-edition",
    5,
    102071,
@@ -187,13 +166,6 @@
    4,
    95740,
    18604,
-   "old_built"
-  ],
-  [
-   "fa-divan-of-salman-savoji-ghazals",
-   8,
-   237430,
-   49291,
    "old_built"
   ],
   [
@@ -428,13 +400,6 @@
    "old_short"
   ],
   [
-   "fa-the-book-of-affliction-mosibat-nama",
-   1,
-   1937,
-   415,
-   "old_short"
-  ],
-  [
    "fa-quatrains-of-fakhr-al-din-iraqi",
    1,
    21881,
@@ -579,13 +544,6 @@
    6,
    183515,
    36322,
-   "old_short"
-  ],
-  [
-   "fa-vahshi-bafqi-stanza-poems",
-   2,
-   7599,
-   1616,
    "old_short"
   ],
   [
@@ -743,13 +701,6 @@
    "old_short"
   ],
   [
-   "fa-divan-of-manuchehri",
-   7,
-   188691,
-   38859,
-   "old_short"
-  ],
-  [
    "fa-divan-of-nasir-khusraw-qasidas",
    23,
    672669,
@@ -866,13 +817,6 @@
    3,
    10478,
    2189,
-   "old_short"
-  ],
-  [
-   "fa-fakhr-al-din-iraqi-ghazals",
-   7,
-   192295,
-   38992,
    "old_short"
   ],
   [
@@ -1007,13 +951,6 @@
    47188,
    9907,
    "old_short"
-  ],
-  [
-   "fa-the-divan-of-foods-divan-e-at-emeh",
-   2,
-   13606,
-   2835,
-   "old_built"
   ],
   [
    "fa-quatrains-of-razi-al-din-nishapuri",
@@ -1347,6 +1284,51 @@
   [
    "fa-the-homa-s-excuse-from-the-conference-of-the-birds",
    "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+   ""
+  ],
+  [
+   "fa-jam-e-jam-the-cup-of-jamshid",
+   "held back: incomplete on Wikisource: 111 of 118 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+   ""
+  ],
+  [
+   "fa-subhat-al-abrar-rosary-of-the-pious-haft-awrang-4",
+   "held back: incomplete on Wikisource: 2 of 31 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+   ""
+  ],
+  [
+   "fa-the-ruba-iyat-of-omar-khayyam-another-version",
+   "held back: incomplete on Wikisource: 6 of 8 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+   ""
+  ],
+  [
+   "fa-divan-of-salman-savoji-ghazals",
+   "held back: incomplete on Wikisource: 1 of 387 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+   ""
+  ],
+  [
+   "fa-the-book-of-affliction-mosibat-nama",
+   "held back: incomplete on Wikisource: 46 of 47 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+   ""
+  ],
+  [
+   "fa-vahshi-bafqi-stanza-poems",
+   "held back: incomplete on Wikisource: 9 of 11 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+   ""
+  ],
+  [
+   "fa-divan-of-manuchehri",
+   "held back: incomplete on Wikisource: 1 of 92 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+   ""
+  ],
+  [
+   "fa-fakhr-al-din-iraqi-ghazals",
+   "held back: incomplete on Wikisource: 1 of 299 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+   ""
+  ],
+  [
+   "fa-the-divan-of-foods-divan-e-at-emeh",
+   "held back: incomplete on Wikisource: 15 of 16 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
    ""
   ]
  ],
@@ -4615,11 +4597,11 @@
   "fa-the-shahnameh-turner-macan-edition"
  ],
  "summary": {
-  "built": 161,
-  "short": 44,
+  "built": 145,
+  "short": 53,
   "missing": 72,
-  "characters": 20914388,
-  "words": 4367967
+  "characters": 20164021,
+  "words": 4226405
  },
  "removed_chapters_after_review": [
   {

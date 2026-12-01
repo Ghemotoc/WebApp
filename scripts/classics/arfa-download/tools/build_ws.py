@@ -587,6 +587,20 @@ HELD_BACK = {
     "fa-the-partridge-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
     "fa-the-tale-of-the-simorgh-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
     "fa-the-homa-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+    # Incomplete on Wikisource: the saved contents pages list parts no one has typed in (1 Dec 2026).
+    "ar-the-extraction-of-gold-or-an-overview-of-paris": "incomplete on Wikisource: 1 of 48 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+    "ar-a-tear-and-a-smile": "incomplete on Wikisource: 3 of 59 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+    "ar-the-dictations-al-amali": "incomplete on Wikisource: 1 of 2 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+    "ar-readings-in-language-and-literature": "incomplete on Wikisource: 17 of 18 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+    "fa-jam-e-jam-the-cup-of-jamshid": "incomplete on Wikisource: 111 of 118 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+    "fa-subhat-al-abrar-rosary-of-the-pious-haft-awrang-4": "incomplete on Wikisource: 2 of 31 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+    "fa-the-ruba-iyat-of-omar-khayyam-another-version": "incomplete on Wikisource: 6 of 8 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+    "fa-divan-of-salman-savoji-ghazals": "incomplete on Wikisource: 1 of 387 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+    "fa-the-book-of-affliction-mosibat-nama": "incomplete on Wikisource: 46 of 47 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+    "fa-vahshi-bafqi-stanza-poems": "incomplete on Wikisource: 9 of 11 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+    "fa-divan-of-manuchehri": "incomplete on Wikisource: 1 of 92 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+    "fa-fakhr-al-din-iraqi-ghazals": "incomplete on Wikisource: 1 of 299 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+    "fa-the-divan-of-foods-divan-e-at-emeh": "incomplete on Wikisource: 15 of 16 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
     "ar-diwan-of-al-khansa": "the 1930 printing on Wikisource also holds Hatim al-Ta'i's diwan (and an introduction); "
                              "it needs splitting by hand before al-Khansa's poems can go on their own",
 }

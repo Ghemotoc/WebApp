@@ -232,13 +232,6 @@
    "old_short"
   ],
   [
-   "ar-the-extraction-of-gold-or-an-overview-of-paris",
-   45,
-   337723,
-   58450,
-   "new"
-  ],
-  [
    "ar-the-forest-of-truth",
    17,
    148850,
@@ -285,13 +278,6 @@
    11,
    92002,
    15999,
-   "old_built"
-  ],
-  [
-   "ar-a-tear-and-a-smile",
-   5,
-   120726,
-   20194,
    "old_built"
   ],
   [
@@ -533,13 +519,6 @@
    "old_built"
   ],
   [
-   "ar-the-dictations-al-amali",
-   5,
-   390739,
-   70458,
-   "old_built"
-  ],
-  [
    "ar-the-crown-on-the-conduct-of-kings",
    5,
    133008,
@@ -587,13 +566,6 @@
    481,
    84,
    "old_short"
-  ],
-  [
-   "ar-readings-in-language-and-literature",
-   1,
-   22021,
-   3971,
-   "old_built"
   ],
   [
    "ar-jurji-zaydan-s-journey-to-europe",
@@ -747,6 +719,26 @@
   [
    "ar-diwan-of-al-khansa",
    "held back: the 1930 printing on Wikisource also holds Hatim al-Ta'i's diwan (and an introduction); it needs splitting by hand before al-Khansa's poems can go on their own",
+   ""
+  ],
+  [
+   "ar-the-extraction-of-gold-or-an-overview-of-paris",
+   "held back: incomplete on Wikisource: 1 of 48 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+   ""
+  ],
+  [
+   "ar-a-tear-and-a-smile",
+   "held back: incomplete on Wikisource: 3 of 59 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+   ""
+  ],
+  [
+   "ar-the-dictations-al-amali",
+   "held back: incomplete on Wikisource: 1 of 2 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+   ""
+  ],
+  [
+   "ar-readings-in-language-and-literature",
+   "held back: incomplete on Wikisource: 17 of 18 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
    ""
   ]
  ],
@@ -2436,11 +2428,11 @@
   "ar-the-muqaddima"
  ],
  "summary": {
-  "built": 86,
-  "short": 29,
+  "built": 82,
+  "short": 33,
   "missing": 140,
-  "characters": 9158399,
-  "words": 1596990
+  "characters": 8285870,
+  "words": 1443917
  },
  "removed_chapters_after_review": [
   {
