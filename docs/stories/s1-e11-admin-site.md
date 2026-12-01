@@ -13,7 +13,7 @@ As staff, I want an admin site that only verified staff can reach so that powerf
 - **Priority:** Must · **Size:** M · **Depends on:** S1-E2-07, S1-E1-02 (audit log)
 - **Updated:** 16 Oct 2026 (late evening): navigation, sensitive reads and staff sessions (section 1.8).
 - **Acceptance criteria:**
-  - Given a user without a staff role or without a staff session from the company's Google Workspace sign-in on themagiccoffin.com (`is_staff_session()`, S1-E2-07; in March any staff-role session, S1-E2-07a), when they open any admin route, then they are refused by the server, not only hidden in the interface.
+  - Given a user without a staff role or without a staff session from the company's single sign-on on ghemotoc.tech (Robert, 1 Dec 2026; themagiccoffin.com before) (`is_staff_session()`, S1-E2-07; in March any staff-role session, S1-E2-07a), when they open any admin route, then they are refused by the server, not only hidden in the interface.
   - Given any admin action, when it is performed, then the audit log stores who, what, when and the before and after values.
   - Given a sensitive read (revealing an email, opening a draft, an export file, an evidence pack or a teacher's proof), when it happens, then it is logged too.
   - Given the audit log, when anyone tries to change or delete a row, then the database refuses, the owner included; admins and the owner can search it and export it as CSV.
