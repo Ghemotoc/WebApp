@@ -19,7 +19,7 @@ import convert_se, convert_ws
 from clean_packs import clean_work
 import live_blocks
 import live_fixes
-from build_eu import DROP_SUBPAGES
+from build_eu import DROP_SUBPAGES, LICENCE_LINE
 from mdtools import group_small, split_long
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -96,20 +96,47 @@ def rebuild_se(path, live_set, part_word, live_titles):
     return out
 
 
+def whole_text_page(work_id):
+    """The "whole text" page a work is rebuilt from alone ("*całość" in live-additions.csv), or None.
+
+    Used when the saved chapter pages lack part of the book but its whole-text page holds all of
+    it: Trędowata's second volume, Chata za wsią's third and Wójcicki's tales were on "całość"
+    only (live check, 1 Dec 2026).
+    """
+    for row in csv.DictReader(open(ADDITIONS, encoding="utf-8")):
+        name = row["rebuilt_title"]
+        if row["id"] == work_id and name.startswith("*") and DROP_SUBPAGES.match(name[1:].strip()):
+            return name[1:].strip()
+    return None
+
+
+def whole_rebuild_asked(work_id):
+    """True when live-additions.csv rebuilds this work whole ("=", "*" or "*page")."""
+    return any(row["id"] == work_id and row["rebuilt_title"].startswith(("=", "*"))
+               for row in csv.DictReader(open(ADDITIONS, encoding="utf-8")))
+
+
+def editor_named_pages(work_id):
+    """Pages named like an editor's ("Introduzione", "Wstęp") that live-additions.csv adds as the author's own."""
+    return tuple(row["rebuilt_title"] for row in csv.DictReader(open(ADDITIONS, encoding="utf-8"))
+                 if row["id"] == work_id and convert_ws.EDITOR_PAGES.match(row["rebuilt_title"]))
+
+
 def needs_whole_text(work_id):
     """True when a live-additions.csv row for this work takes its chapter from a "whole text" page."""
     rows = csv.DictReader(open(ADDITIONS, encoding="utf-8"))
-    return any(row["id"] == work_id and DROP_SUBPAGES.match(row["rebuilt_title"].split(",")[0].strip())
+    return any(row["id"] == work_id and DROP_SUBPAGES.match(row["rebuilt_title"].lstrip("*").split(",")[0].strip())
                for row in rows)
 
 
-def rebuild_ws(path, work, part_word, keep_whole_text=False):
+def rebuild_ws(path, work, part_word, keep_whole_text=False, keep_pages=()):
     """Rebuild a Wikisource work from its saved pages with the same converter the packs use.
 
-    keep_whole_text keeps a "whole text" subpage (left out by default, as the packs leave it out).
+    keep_whole_text keeps a "whole text" subpage (left out by default, as the packs leave it out);
+    keep_pages names pages the converter would take for an editor's that are the author's own.
     """
     record = json.load(gzip.open(path, "rt", encoding="utf-8"))
-    record = {**record, "html": record["main"]["html"], "keep_main_text": True}
+    record = {**record, "html": record["main"]["html"], "keep_main_text": True, "keep_pages": tuple(keep_pages)}
     if record.get("subpages"):
         # A "whole text" subpage repeats every chapter on one page; the packs leave it out
         # (build_eu.DROP_SUBPAGES), so the rebuild does too and each chapter finds its twin.
@@ -213,7 +240,17 @@ def whole_book(rebuilt):
     return chapters
 
 
-def apply_additions(work_id, chapters, rebuilt, unmatched):
+def without_author_tag(title, author):
+    """A poem's title without Wikisource's tag naming the poet ("Requiescat (Olavo Bilac)",
+    "Die Wiese (Hebel, 1803)"): the tag tells Wikisource's pages apart, it is not the title."""
+    tag = re.search(r"\s*\(([^()]*)\)$", title)
+    names = [part.lower() for part in re.findall(r"[^\W\d_]{3,}", author or "")]
+    if tag and any(name in tag.group(1).lower() for name in names):
+        return title[:tag.start()].strip()
+    return title
+
+
+def apply_additions(work_id, chapters, rebuilt, unmatched, author=""):
     """Put back chapters a person found missing from a live work (live-additions.csv).
 
     Each row names the rebuilt chapter to add, the live chapter it goes after ("^" for the
@@ -225,7 +262,22 @@ def apply_additions(work_id, chapters, rebuilt, unmatched):
     for row in rows:
         if row["rebuilt_title"] == "*":
             return whole_book(rebuilt)
-        source = next((c for c in rebuilt if c["title"] == row["rebuilt_title"]), None)
+        if row["rebuilt_title"] == "=":
+            # The whole rebuilt work as converted: a collection whose live copy held only its
+            # contents page or a few poems, now saved whole (fetch_collections.py).
+            chapters = [{**c, "title": without_author_tag(c["title"], author)} for c in rebuilt]
+            continue
+        if row["rebuilt_title"].startswith("*"):
+            # The whole book from its whole-text page, cut into chapters the way the row's kind says.
+            name = row["rebuilt_title"][1:].strip()
+            taken = [c for c in rebuilt if c["title"] == name or c["title"].startswith(name + " (") or c["title"].startswith(name + ", ")]
+            if not taken:
+                raise ValueError(f"{work_id}: no whole-text page {name!r}")
+            chapters = split_whole_text("\n\n".join(c["body"] for c in taken), row["kind"])
+            continue
+        # A title can repeat (chapter "VI" of each part of Cenere): the chapter no live chapter
+        # matched is the one that was missing, so it is taken first.
+        source = next((c for c in list(unmatched) + list(rebuilt) if c["title"] == row["rebuilt_title"]), None)
         if source is None:
             raise ValueError(f"{work_id}: no rebuilt chapter {row['rebuilt_title']!r}")
         added = {**source, "title": row["new_title"] or source["title"], "kind": row["kind"] or "chapter"}
@@ -234,11 +286,92 @@ def apply_additions(work_id, chapters, rebuilt, unmatched):
         if row["after_live_title"] == "^":
             chapters = [added] + chapters
             continue
-        place = next((i for i, c in enumerate(chapters) if c["title"] == row["after_live_title"]), None)
+        if row["after_live_title"].startswith("#"):  # "#12": after the 13th live chapter, for repeated titles
+            place = int(row["after_live_title"][1:])
+            place = place if 0 <= place < len(chapters) else None
+        else:
+            place = next((i for i, c in enumerate(chapters) if c["title"] == row["after_live_title"]), None)
         if place is None:
             raise ValueError(f"{work_id}: no chapter {row['after_live_title']!r} to add after")
         chapters = chapters[:place + 1] + [added] + chapters[place + 1:]
     return chapters
+
+
+VOLUME_BOLD = re.compile(r"^\*\*Tom ([IVXLC]+)\.?\*\*$")
+VOLUME_PLAIN = re.compile(r"^TOM ([IVXLC]+)\.$")
+NUMERAL_BOLD = re.compile(r"^\*\*([IVXLC]+)\.\*\*$")
+TALE_TITLE = re.compile(r"^[A-ZŁŚŻŹĆŃÓĘĄ][^.\d*]{1,50}\.$")
+VOLUME_END = re.compile(r"^\**KONIEC TOMU", re.I)
+
+
+def split_whole_text(text, mode):
+    """Cut a whole-text page (one long run of blocks) into the book's own chapters.
+
+    mode "numerals": a bold "Tom II" starts a volume (its first chapter has no number), a bold
+    "II." a chapter (Trędowata). mode "stars": "TOM II." starts a volume and each "* * *" a
+    chapter, the volume's reprinted title page and censor's lines left out (Chata za wsią).
+    mode "titles": a short title line after "* * *" starts a tale (Wójcicki's Klechdy).
+    What comes before the first chapter is kept as "Strona tytułowa" for live-fixes.csv to trim.
+    Returns: chapters [{title, body, kind}].
+    """
+    # Wikisource's licence line at the foot of the page is not the book's.
+    blocks = [b for b in text.split("\n\n") if b.strip() and not LICENCE_LINE.match(b.strip())]
+    chapters, title, body, volume, count, skipping = [], "Strona tytułowa", [], "I", 0, False
+
+    def close():
+        while body and body[-1] == "* * *":  # a break that only led to the next chapter
+            body.pop()
+        if body:
+            chapters.append({"title": title, "body": "\n\n".join(body), "kind": "chapter"})
+
+    for index, block in enumerate(blocks):
+        previous = blocks[index - 1] if index else ""
+        if mode == "numerals" and (VOLUME_BOLD.match(block) or NUMERAL_BOLD.match(block)):
+            close()
+            volume = VOLUME_BOLD.match(block).group(1) if VOLUME_BOLD.match(block) else volume
+            number = "I" if VOLUME_BOLD.match(block) else NUMERAL_BOLD.match(block).group(1)
+            title, body = f"Tom {volume}, {number}", []
+            continue
+        if mode == "stars" and VOLUME_PLAIN.match(block):
+            # The volume's title page: its lines just before this one went into the last chapter.
+            while body and not VOLUME_END.match(body[-1]):
+                body.pop()
+            volume, count, skipping = VOLUME_PLAIN.match(block).group(1), 0, True
+            continue
+        if mode == "stars" and block == "* * *":
+            if not skipping or chapters or body:
+                close()
+            count += 1
+            title, body, skipping = f"Tom {volume}, {count}", [], False
+            continue
+        if mode == "stars" and skipping:
+            continue  # the publisher's and censor's lines of a volume's title page
+        if mode == "titles" and TALE_TITLE.match(block) and (previous == "* * *" or block in ("Wstęp.", "Przedmowa.")):
+            close()
+            title, body = block.rstrip("."), []
+            continue
+        body.append(block)
+    close()
+    if mode == "stars":
+        chapters = renumber_star_chapters(chapters)
+    return chapters
+
+
+def renumber_star_chapters(chapters):
+    """Short sections before the first real chapter (a title page, a dedication) are front
+    matter, "Strona tytułowa" and on, for live-fixes.csv to keep or drop; the chapters after
+    them are numbered from 1 in each volume."""
+    out, numbers, started = [], {}, False
+    for chapter in chapters:
+        volume = chapter["title"].split(",")[0]
+        if not started and len(chapter["body"].split()) < 60:
+            count = sum(1 for c in out if c["title"].startswith("Strona tytułowa")) + 1
+            out.append({**chapter, "title": "Strona tytułowa" + (f" {count}" if count > 1 else "")})
+            continue
+        started = True
+        numbers[volume] = numbers.get(volume, 0) + 1
+        out.append({**chapter, "title": f"{volume}, {numbers[volume]}"})
+    return out
 
 
 def body_from_file(work_id, name, rebuilt_body):
@@ -283,14 +416,19 @@ def rendered_text(soup):
     return soup.get_text("")
 
 
-def source_words(path):
-    """The source's words, without the site's own furniture (same rules as the comparison)."""
+def source_words(path, whole_text=None):
+    """The source's words, without the site's own furniture (same rules as the comparison).
+
+    whole_text names the one "whole text" page to read instead of the chapter pages (whole_text_page()).
+    """
     raw = gzip.open(path, "rt", encoding="utf-8").read()
     if path.endswith(".json.gz"):
         record = json.loads(raw)
         # A "whole text" or old-spelling copy ("ДО") repeats the book; the packs leave it out.
         pages = [record["main"]["html"]] + [s["html"] for s in record.get("subpages", [])
                                             if not DROP_SUBPAGES.match(s["title"].split("/")[-1].strip())]
+        if whole_text:
+            pages = [s["html"] for s in record.get("subpages", []) if s["title"].split("/")[-1].strip() == whole_text]
         text = []
         for page in pages:
             soup = BeautifulSoup(page, "lxml")
@@ -323,7 +461,8 @@ def repair_from_source(work, path, report_row, missing):
     """
     part_word = "part"
     live_set = shingles(work_words(work["chapters"]))
-    source_set = shingles(source_words(path))
+    whole_text = whole_text_page(work["id"]) if path.endswith(".json.gz") else None
+    source_set = shingles(source_words(path, whole_text))
     unmatched = []
     # Step 1: rebuild from the saved source.
     if path.endswith(".xhtml.gz"):
@@ -333,9 +472,11 @@ def repair_from_source(work, path, report_row, missing):
         chapters, unmatched = merge_ws(work["chapters"], rebuilt_ws, source_set)
         # An addition may come from a "whole text" page when only that page holds it (Huysmans'
         # Notice is printed only on "Texte entier"); those works are rebuilt once more with it.
-        if needs_whole_text(work["id"]):
-            rebuilt_ws = rebuild_ws(path, work, part_word, keep_whole_text=True)
-        chapters = apply_additions(work["id"], chapters, rebuilt_ws, unmatched)
+        author_pages = editor_named_pages(work["id"])
+        if needs_whole_text(work["id"]) or author_pages:
+            rebuilt_ws = rebuild_ws(path, work, part_word, keep_whole_text=needs_whole_text(work["id"]),
+                                    keep_pages=author_pages)
+        chapters = apply_additions(work["id"], chapters, rebuilt_ws, unmatched, work.get("author", ""))
     # Step 2: measure both against the source: how much of it each keeps, and how much of each
     # is found in it. Rebuilt chapters no live chapter matched are listed for a person to read
     # (a lost chapter, or an editor's page rightly left out).
@@ -351,6 +492,11 @@ def repair_from_source(work, path, report_row, missing):
     better = bool(chapters) and (
         (new_kept > live_kept + 0.00005 and new_in >= min(0.99, live_in - 0.002))
         or (new_kept >= live_kept - 0.0002 and new_in > live_in + 0.001))
+    # A person asked for the whole book to be rebuilt (live-additions.csv "=", "*" or "*page"):
+    # it is taken when it keeps more of the source. Its new chapter titles (each poem's name,
+    # not in the source's running text) are what lowers new_in, not words from elsewhere.
+    if chapters and whole_rebuild_asked(work["id"]) and new_kept > live_kept:
+        better = True
     report_row.update(source_words=len(source_set), live_words=len(live_set), new_words=len(new_set),
                       live_kept=f"{live_kept:.4f}", new_kept=f"{new_kept:.4f}", live_in_source=f"{live_in:.4f}",
                       new_in_source=f"{new_in:.4f}", decision="rebuilt" if better else "kept")
