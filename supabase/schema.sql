@@ -12901,6 +12901,75 @@ COMMENT ON FUNCTION "public"."admin_sponsor_campaigns"() IS 'Every sponsor campa
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_staff_recent_records"() RETURNS TABLE("kind" "text", "record_id" "text", "label" "text", "detail" "text", "area" "text")
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  remembered record;
+  is_row_id boolean;
+begin
+  -- Step 1: staff only, in a staff session.
+  if not (public.is_staff() and public.is_staff_session()) then
+    raise exception 'Only staff in a staff session keep recent records.'
+      using errcode = 'insufficient_privilege', hint = 'not_allowed';
+  end if;
+  -- Step 2: each remembered record in order, labelled from its own table if still allowed.
+  for remembered in
+    select entry ->> 'kind' as record_kind, entry ->> 'id' as id_text
+    from public.staff_preferences,
+         jsonb_array_elements(staff_preferences.recent_records) with ordinality as listed (entry, position)
+    where staff_preferences.user_id = (select auth.uid())
+    order by position
+  loop
+    is_row_id := remembered.id_text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';
+    return query select * from public.staff_recent_record_label(remembered.record_kind,
+      remembered.id_text, is_row_id);
+  end loop;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."admin_staff_recent_records"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_staff_recent_records"() IS 'Staff: the caller''s last opened records with labels, only those they may still open (S1-E11-42, S1-E11-43).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_staff_search"("query" "text") RETURNS TABLE("kind" "text", "record_id" "text", "label" "text", "detail" "text", "area" "text", "is_exact" boolean)
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  wanted text := btrim(coalesce(query, ''));
+begin
+  -- Step 1: staff only, in a staff session.
+  if not (public.is_staff() and public.is_staff_session()) then
+    raise exception 'Only staff in a staff session can use Find anything.'
+      using errcode = 'insufficient_privilege', hint = 'not_allowed';
+  end if;
+  -- Step 2: too short to search finds nothing (no listing every record by typing one letter).
+  if char_length(btrim(wanted, ' @#')) < 2 then
+    return;
+  end if;
+  -- Step 3: accounts, for the Users area (owner, admin, moderator, support).
+  if public.staff_may('users', 'view') then
+    return query select * from public.staff_search_accounts_of(wanted);
+  end if;
+  -- Step 4: every other group, each behind its own area.
+  return query select * from public.staff_search_records_of(wanted);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_staff_search"("query" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_staff_search"("query" "text") IS 'Staff: Find anything, at most 5 records per group the caller may open, an email search masked and logged (S1-E11-43).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_story_change_target"("target_story_id" "uuid", "reason_code" "text", "reason_text" "text") RETURNS "public"."stories"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -56566,6 +56635,187 @@ COMMENT ON FUNCTION "public"."staff_may"("target_area" "text", "wanted_access" "
 
 
 
+CREATE OR REPLACE FUNCTION "public"."staff_recent_record_label"("record_kind" "text", "id_text" "text", "is_row_id" boolean) RETURNS TABLE("kind" "text", "record_id" "text", "label" "text", "detail" "text", "area" "text")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select 'account', profiles.id::text, '@' || coalesce(profiles.handle, ''),
+         coalesce(profiles.pen_name, ''), 'users'
+  from public.profiles
+  where record_kind = 'account' and profiles.id = (case when is_row_id then id_text::uuid end)
+    and public.staff_may('users', 'view')
+  union all
+  select 'case', cases.id::text, cases.reference, cases.status::text, 'moderation'
+  from public.cases
+  where record_kind = 'case' and cases.id = (case when is_row_id then id_text::uuid end)
+    and public.may_see_case(cases.is_safeguarding)
+  union all
+  select 'story', stories.id::text, stories.title, '', 'stories'
+  from public.stories
+  where record_kind = 'story' and stories.id = (case when is_row_id then id_text::uuid end)
+    and public.staff_may('stories', 'view')
+  union all
+  select 'ticket', support_tickets.number::text, support_tickets.subject,
+         '#' || support_tickets.number::text, 'support_tickets'
+  from public.support_tickets
+  where record_kind = 'ticket' and support_tickets.number::text = id_text
+    and public.staff_may('support_tickets', 'view')
+  union all
+  select 'data_request', data_requests.id::text, data_requests.reference,
+         data_requests.request_type::text, 'data_requests'
+  from public.data_requests
+  where record_kind = 'data_request' and data_requests.id = (case when is_row_id then id_text::uuid end)
+    and public.staff_may('data_requests', 'view')
+  union all
+  select 'mail', threads.reference, threads.subject, threads.reference, 'moderation'
+  from public.moderator_mail_threads as threads
+  where record_kind = 'mail' and threads.reference = id_text
+    and public.staff_may('moderation', 'view');
+$$;
+
+
+ALTER FUNCTION "public"."staff_recent_record_label"("record_kind" "text", "id_text" "text", "is_row_id" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."staff_recent_record_label"("record_kind" "text", "id_text" "text", "is_row_id" boolean) IS 'Internal: one recent record''s label for admin_staff_recent_records(), when the caller may open it (S1-E11-43).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."staff_search_accounts_of"("wanted" "text") RETURNS TABLE("kind" "text", "record_id" "text", "label" "text", "detail" "text", "area" "text", "is_exact" boolean)
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  lowered text := lower(wanted);
+  is_email boolean := lowered ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$';
+  is_user_id boolean := lowered ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';
+  -- The username form of the words; a skeleton under 2 characters matches no username.
+  skeleton text := public.username_skeleton(btrim(wanted, ' @'));
+  found_count integer := 0;
+  found record;
+begin
+  -- Step 1: a whole email address finds at most one account, by the exact address.
+  if is_email then
+    for found in
+      select profiles.id, profiles.handle, users.email
+      from public.profiles join auth.users on users.id = profiles.id
+      where lower(users.email) = lowered
+      limit 1
+    loop
+      found_count := found_count + 1;
+      -- The read is logged naming the account, never the address (architecture 1.8.3).
+      perform public.log_staff_action('sensitive_read.account_found_by_email', 'profiles',
+        found.id::text, found.id);
+      return query select 'account'::text, found.id::text, '@' || coalesce(found.handle, ''),
+        public.mask_email(found.email), 'users'::text, true;
+    end loop;
+    -- Step 2: a search by email that found nobody is logged too: the search itself is the read.
+    if found_count = 0 then
+      perform public.log_staff_action('sensitive_read.email_search_no_match', 'profiles');
+    end if;
+    return;
+  end if;
+
+  -- Step 3: a user ID, then usernames from their start, then pen names containing the words.
+  return query
+    select 'account'::text, profiles.id::text, '@' || coalesce(profiles.handle, ''),
+           coalesce(profiles.pen_name, ''), 'users'::text,
+           is_user_id and profiles.id::text = lowered
+    from public.profiles
+    where (is_user_id and profiles.id::text = lowered)
+       or (char_length(skeleton) >= 2 and starts_with(profiles.handle_skeleton, skeleton))
+       or strpos(lower(coalesce(profiles.pen_name, '')), lowered) > 0
+    order by (is_user_id and profiles.id::text = lowered) desc, profiles.handle nulls last
+    limit 5;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."staff_search_accounts_of"("wanted" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."staff_search_accounts_of"("wanted" "text") IS 'Internal: the accounts group of admin_staff_search(), an email search masked and logged (S1-E11-43).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."staff_search_records_of"("wanted" "text") RETURNS TABLE("kind" "text", "record_id" "text", "label" "text", "detail" "text", "area" "text", "is_exact" boolean)
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  lowered text := lower(wanted);
+  is_row_id boolean := lowered ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';
+  ticket_number text := substring(wanted from '^#?([0-9]{1,18})$');
+begin
+  -- Step 1: cases by reference (R-2318, TCO-0001), safeguarding ones only with that permission.
+  if public.staff_may('moderation', 'view') then
+    return query
+      select 'case'::text, cases.id::text, cases.reference, cases.status::text, 'moderation'::text,
+             lower(cases.reference) = lowered
+      from public.cases
+      where starts_with(lower(cases.reference), lowered)
+        and public.may_see_case(cases.is_safeguarding)
+      order by lower(cases.reference) = lowered desc, cases.received_at desc
+      limit 5;
+  end if;
+  -- Step 2: stories by ID or title, with the writer's username.
+  if public.staff_may('stories', 'view') then
+    return query
+      select 'story'::text, stories.id::text, stories.title, '@' || coalesce(profiles.handle, ''),
+             'stories'::text, is_row_id and stories.id::text = lowered
+      from public.stories join public.profiles on profiles.id = stories.user_id
+      where (is_row_id and stories.id::text = lowered)
+         or strpos(lower(stories.title), lowered) > 0
+      order by (is_row_id and stories.id::text = lowered) desc, stories.updated_at desc
+      limit 5;
+  end if;
+  -- Step 3: support tickets by number (42 or #42) or subject.
+  if public.staff_may('support_tickets', 'view') then
+    return query
+      select 'ticket'::text, support_tickets.number::text, support_tickets.subject,
+             '#' || support_tickets.number::text, 'support_tickets'::text,
+             support_tickets.number::text = ticket_number
+      from public.support_tickets
+      where support_tickets.number::text = ticket_number
+         or strpos(lower(support_tickets.subject), lowered) > 0
+      order by support_tickets.number::text = ticket_number desc, support_tickets.last_message_at desc
+      limit 5;
+  end if;
+  -- Step 4: data requests by reference (D-000012).
+  if public.staff_may('data_requests', 'view') then
+    return query
+      select 'data_request'::text, data_requests.id::text, data_requests.reference,
+             data_requests.request_type::text, 'data_requests'::text,
+             lower(data_requests.reference) = lowered
+      from public.data_requests
+      where starts_with(lower(data_requests.reference), lowered)
+      order by lower(data_requests.reference) = lowered desc, data_requests.received_on desc
+      limit 5;
+  end if;
+  -- Step 5: appeals by reference, with the same safeguarding rule as their case.
+  if public.staff_may('appeals', 'view') then
+    return query
+      select 'appeal'::text, appeals.reference, appeals.reference, appeals.status::text,
+             'appeals'::text, lower(appeals.reference) = lowered
+      from public.appeals
+      join public.statements_of_reasons on statements_of_reasons.id = appeals.statement_id
+      left join public.cases on cases.id = statements_of_reasons.case_id
+      where starts_with(lower(appeals.reference), lowered)
+        and public.may_see_case(coalesce(cases.is_safeguarding, false))
+      order by lower(appeals.reference) = lowered desc, appeals.created_at desc
+      limit 5;
+  end if;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."staff_search_records_of"("wanted" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."staff_search_records_of"("wanted" "text") IS 'Internal: the cases, stories, tickets, data requests and appeals groups of admin_staff_search() (S1-E11-43).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."staff_session_started_at"() RETURNS timestamp with time zone
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -79254,6 +79504,16 @@ GRANT ALL ON FUNCTION "public"."admin_sponsor_campaigns"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_staff_recent_records"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_staff_recent_records"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_staff_search"("query" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_staff_search"("query" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_story_change_target"("target_story_id" "uuid", "reason_code" "text", "reason_text" "text") FROM PUBLIC;
 
 
@@ -85160,6 +85420,18 @@ REVOKE ALL ON FUNCTION "public"."staff_house_ad_for_slot"("wanted_slot_key" "tex
 
 REVOKE ALL ON FUNCTION "public"."staff_may"("target_area" "text", "wanted_access" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."staff_may"("target_area" "text", "wanted_access" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."staff_recent_record_label"("record_kind" "text", "id_text" "text", "is_row_id" boolean) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."staff_search_accounts_of"("wanted" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."staff_search_records_of"("wanted" "text") FROM PUBLIC;
 
 
 

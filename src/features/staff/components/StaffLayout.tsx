@@ -14,7 +14,7 @@
  * own as well: every staff read and write goes through policies and admin_* functions that ask
  * staff_may(); this frame only keeps a member from seeing empty staff screens.
  * What it calls: useMyStaffAccess, staffAreas.ts (which areas have a page), StaffSideMenu,
- * StaffPinButton, StaffAccessRefused, StaffWorkspaceSignIn, StaffSessionEnded and StaffBrowserBars (the phone's
+ * StaffPinButton, StaffSearchButton, StaffAccessRefused, StaffWorkspaceSignIn, StaffSessionEnded and StaffBrowserBars (the phone's
  * bars in the staff area's page colour, CALM-1).
  */
 import { useTranslation } from 'react-i18next';
@@ -37,6 +37,7 @@ import { StaffBrowserBars } from './StaffBrowserBars';
 import { StaffFooter } from './StaffFooter';
 import { StaffSessionEnded } from './StaffSessionEnded';
 import { StaffPinButton } from './StaffPinButton';
+import { StaffSearchButton } from './StaffSearchButton';
 import { StaffSideMenu } from './StaffSideMenu';
 import { StaffWorkspaceSignIn } from './StaffWorkspaceSignIn';
 
@@ -49,6 +50,17 @@ import { StaffWorkspaceSignIn } from './StaffWorkspaceSignIn';
  */
 function roleLabel(roles: string[], t: (key: string) => string): string {
   return roles.map((role) => t(`roleNames.${role}`)).join(' · ');
+}
+
+/**
+ * Signs this device out and goes to the public home page.
+ *
+ * @param navigate - React Router's navigate, to leave the admin site
+ */
+async function signOutAndLeave(navigate: (to: string) => unknown): Promise<void> {
+  const client = await getSupabaseClient();
+  if (client !== null) await signOutHere(client);
+  void navigate('/');
 }
 
 /**
@@ -65,13 +77,6 @@ export function StaffLayout() {
   // The account's language (S1-E1-04) and its mode and look (bundle G2), on every device.
   useAccountLanguage();
   useAccountAppearance();
-
-  /** Signs this device out and goes to the public home page. */
-  async function signOut() {
-    const client = await getSupabaseClient();
-    if (client !== null) await signOutHere(client);
-    void navigate('/');
-  }
 
   // Step 1: wait until Supabase has said who is signed in, so the page never flashes.
   if (!isKnown) return null;
@@ -117,7 +122,9 @@ export function StaffLayout() {
         staffName={access.handle === null ? tStaff('shell.noHandle') : `@${access.handle}`}
         roleLabel={roleLabel(access.roles, tStaff)}
         // No language menu up here: the staff footer has it (Robert, 9 Nov 2026, bundle FIX-3).
-        onSignOut={() => void signOut()}
+        onSignOut={() => void signOutAndLeave(navigate)}
+        // Find anything, Ctrl K or Cmd K (S1-E11-43).
+        endSlot={<StaffSearchButton pages={menuItems} />}
       />
       <SafetyContactWarningBanner
         canSee={access.areas.some((area) => area.area === 'safety_contacts')}
