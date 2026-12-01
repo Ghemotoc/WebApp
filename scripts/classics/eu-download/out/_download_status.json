@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T00:03Z",
+ "updated": "2026-12-01T00:33Z",
  "languages": {
   "de": {
    "works": 227,
@@ -291,12 +291,12 @@
   },
   "uk": {
    "works": 815,
-   "fetched": 138,
-   "missing": 176,
-   "not_tried_yet": 501,
+   "fetched": 274,
+   "missing": 379,
+   "not_tried_yet": 162,
    "errors_logged": 0,
    "missing_reasons": {
-    "scans mostly not transcribed": 176
+    "scans mostly not transcribed": 379
    }
   },
   "be": {
