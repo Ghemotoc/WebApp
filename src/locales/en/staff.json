@@ -1746,7 +1746,12 @@
   },
   "menu": {
     "toggle": "Menu",
-    "empty": "No area is open to your role yet."
+    "empty": "No area is open to your role yet.",
+    "fold": "Fold menu",
+    "unfold": "Open the menu",
+    "waiting": "{{count}} waiting",
+    "removalOrderOpen": "A removal order is open",
+    "folded": "Staff menu, folded"
   },
   "sessionEnded": {
     "documentTitle": "Sign in again · {{productName}}",

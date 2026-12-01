@@ -935,8 +935,13 @@ The error page shows the first six characters of the stored row's ID as the code
 ```
 /staff/* (src/app/router.tsx: staffRoutes, loaded only when opened)     src/features/staff/
   │  StaffLayout: skip link, StaffBar, StaffSideMenu (DASH-1: the areas the person may open in
-  │     five groups, Safety, People, Content, Website, System; behind "Menu" under 1024 px),
-  │     the page, StaffFooter
+  │     five groups, Safety, People, Content, Website, System; behind "Menu" under 1024 px.
+  │     S1-E11-41: each group folds (StaffMenuGroupList → StaffMenuGroup, only the page's group
+  │     open), carries its waiting number (useStaffMenuCounts → api/staffMenuCounts.ts, the same
+  │     staff_dashboard() read; Safety opens in the warning colour while a removal order is open),
+  │     and "Fold menu" turns it into a 64 px rail of icons (StaffMenuRail, StaffMenuIcon); the
+  │     fold and the groups are kept per account on this device (useStaffMenuState →
+  │     lib/staffMenuMemory.ts)), the page, StaffFooter
   │     useMyStaffAccess → api/staffAccess.ts → my_staff_areas() + own staff_roles + own handle
   │       + my_staff_session_ended() (DASH-1)
   │     a member or a visitor gets StaffAccessRefused instead (the server refused already);

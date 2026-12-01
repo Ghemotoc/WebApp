@@ -37,11 +37,15 @@ async function openAs(
   return page;
 }
 
-/** The staff menu's link names, in order. */
+/**
+ * The staff menu's link names, in order, closed groups included (S1-E11-41: a closed group keeps
+ * its links in the page, hidden, so the list still says which areas the role has).
+ */
 async function menuLinks(page: Page): Promise<string[]> {
   const navigation = page.getByRole('navigation', { name: 'Staff' }).first();
   await expect(navigation).toBeVisible();
-  return navigation.getByRole('link').allInnerTexts();
+  const texts = await navigation.getByRole('link', { includeHidden: true }).allTextContents();
+  return texts.map((text) => text.trim());
 }
 
 test.describe('admin shell (S1-E11-01)', () => {

@@ -118,21 +118,24 @@ test.describe('staff dashboard and side menu (DASH-1)', () => {
     // Wide screen: the five group headings, Safety first, and no Menu button.
     const owner = await openAs(browser, 'owner', '/staff');
     const menu = owner.getByRole('navigation', { name: 'Staff' });
+    // Each heading may end with its number of waiting items (S1-E11-41), so match the start.
     await expect(menu.getByRole('heading')).toHaveText([
-      'Safety',
-      'People',
-      'Content',
-      'Website',
-      'System',
+      /^Safety/,
+      /^People/,
+      /^Content/,
+      /^Website/,
+      /^System/,
     ]);
-    await expect(menu.getByRole('button', { name: 'Menu' })).toBeHidden();
+    await expect(menu.getByRole('button', { name: 'Menu', exact: true })).toBeHidden();
 
     // Phone: the links wait behind the button, which opens them and closes after a link.
     await owner.setViewportSize({ width: 390, height: 844 });
-    const toggle = menu.getByRole('button', { name: 'Menu' });
+    const toggle = menu.getByRole('button', { name: 'Menu', exact: true });
     await expect(menu.getByRole('link', { name: 'Users' })).toBeHidden();
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    // The home page holds no group's page, so People starts closed (S1-E11-41).
+    await menu.getByRole('button', { name: /^People/ }).click();
     await menu.getByRole('link', { name: 'Users' }).click();
     await expect(owner.getByRole('heading', { level: 1, name: 'Users' })).toBeVisible();
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');

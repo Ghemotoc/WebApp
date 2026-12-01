@@ -8,7 +8,13 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { groupStaffPages, pagesForAreas, staffAreaPages, staffMenuGroups } from './staffAreas';
+import {
+  activeMenuGroup,
+  groupStaffPages,
+  pagesForAreas,
+  staffAreaPages,
+  staffMenuGroups,
+} from './staffAreas';
 
 describe('the staff side menu groups', () => {
   it('lists the pages in the order of their groups', () => {
@@ -50,5 +56,28 @@ describe('the staff side menu groups', () => {
 
   it('shows no group to a role with no area', () => {
     expect(groupStaffPages(pagesForAreas([]))).toEqual([]);
+  });
+});
+
+describe('activeMenuGroup (S1-E11-41)', () => {
+  it('finds the group of the page being shown', () => {
+    expect(activeMenuGroup(staffAreaPages, '/staff/audit-log')).toBe('system');
+  });
+
+  it('finds the group of a record under a page, such as one case in the queue', () => {
+    expect(activeMenuGroup(staffAreaPages, '/staff/moderation/R-2318')).toBe('safety');
+  });
+
+  it('picks the most specific page when one address sits under another', () => {
+    expect(activeMenuGroup(staffAreaPages, '/staff/schools/teachers')).toBe('people');
+  });
+
+  it('opens no group on the staff home page', () => {
+    expect(activeMenuGroup(staffAreaPages, '/staff')).toBeNull();
+  });
+
+  it('never matches a page whose address only starts the same way', () => {
+    const pages = staffAreaPages.filter((page) => page.href === '/staff/users');
+    expect(activeMenuGroup(pages, '/staff/users-archive')).toBeNull();
   });
 });

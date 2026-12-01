@@ -56265,8 +56265,8 @@ begin
       using errcode = 'insufficient_privilege';
   end if;
 
-  -- Step 2: moderation: reports waiting for a decision, those past their deadline, and the
-  -- pictures waiting for a reviewer (the same cases admin_pictures_to_check() lists, counted
+  -- Step 2: moderation: reports waiting for a decision, those past their deadline, the
+  -- pictures waiting for a reviewer and the removal orders still open (the same cases admin_pictures_to_check() lists, counted
   -- here without opening any file).
   if public.staff_may('moderation', 'view') then
     numbers := numbers || jsonb_build_object('moderation', jsonb_build_object(
@@ -56279,7 +56279,14 @@ begin
       'pictures', (select count(*) from public.cases
         join public.picture_checks as picture on picture.id = cases.item_id
         where cases.item_type = 'picture' and cases.status = 'open' and not cases.is_safeguarding
-          and cases.source in ('picture_review', 'picture_check') and picture.status = 'held')));
+          and cases.source in ('picture_review', 'picture_check') and picture.status = 'held'),
+      -- Removal orders still open (S1-E10-09). They are already counted in "waiting"; the side
+      -- menu needs them apart, to open the Safety group and show its number in the warning colour
+      -- on every staff page (S1-E11-41). Every moderator sees these cases in the queue anyway, so
+      -- the count tells them nothing new.
+      'removalOrders', (select count(*) from public.cases
+        where cases.status = 'open' and cases.source = 'authority_order'
+          and (not cases.is_safeguarding or may_see_safeguarding))));
   end if;
 
   -- Step 3: appeals waiting for a second moderator (S1-E10-07).

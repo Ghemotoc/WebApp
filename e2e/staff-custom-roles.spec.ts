@@ -105,6 +105,8 @@ test.describe('custom staff roles (S1-E11-33)', () => {
     // The holder sees Stories in the staff menu, and not an area the role leaves out.
     const holderPage = await openAs(browser, 'blocker', '/staff');
     const menu = holderPage.getByRole('navigation', { name: 'Staff', exact: true });
+    // The menu's groups start folded (S1-E11-41), so open Content, where Stories lives.
+    await menu.getByRole('button', { name: /^Content/ }).click();
     await expect(menu.getByRole('link', { name: 'Stories' })).toBeVisible();
     await expect(menu.getByRole('link', { name: 'Roles' })).toHaveCount(0);
     await holderPage.context().close();

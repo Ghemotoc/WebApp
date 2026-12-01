@@ -1746,7 +1746,12 @@
   },
   "menu": {
     "toggle": "Meniu",
-    "empty": "Rolul tău nu are încă nicio zonă deschisă."
+    "empty": "Rolul tău nu are încă nicio zonă deschisă.",
+    "fold": "Restrânge meniul",
+    "unfold": "Deschide meniul",
+    "waiting": "{{count}} în așteptare",
+    "removalOrderOpen": "Un ordin de eliminare este deschis",
+    "folded": "Meniul echipei, restrâns"
   },
   "sessionEnded": {
     "documentTitle": "Conectează-te din nou · {{productName}}",
