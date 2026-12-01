@@ -3,6 +3,12 @@
 - **Date:** 5 November 2026
 - **Status:** Built by the builder in bundle 17 CHECK (story S1-E2-07b). Off until GO-LIVE: it starts working only when an owner sets the Vault secret `staff_email_domain` (GO-LIVE step 7.2).
 
+## Update, 1 December 2026 (Robert)
+- **The staff domain is ghemotoc.tech.** The Vault secret `staff_email_domain` is to be set to `ghemotoc.tech`, not themagiccoffin.com. Nothing in code changes: the domain only ever lived in the secret. Robert's own staff address becomes robert@ghemotoc.tech.
+- **Staff and member accounts are fully separate.** A staff account is never a member account; a staff member who also writes keeps a personal member account with no staff power.
+- **View-only by default.** Anyone who signs in with a ghemotoc.tech address gets view-only staff access, and the owner or an admin grants more area by area. Which areas view-only leaves out is being asked of Robert; until it is built, `admin_grant_role()` still gives each role by hand.
+- **Still OPEN:** whether ghemotoc.tech runs on Google Workspace. The rule below checks Google's `hd` claim, so it holds only if it does; if the domain uses another provider, this ADR needs a new sign-in check before the secret is set.
+
 ## Decision
 - **One place decides.** `is_staff_session()` (S1-E2-07a, S1-E11-01) now also asks `workspace_sign_in_holds()`. Every staff policy and `admin_*` function reaches it through `staff_may()`, so nothing else changed.
 - **The rule.** Once the secret is set, a staff session must come from a provider sign-in (`"oauth"` in the token's `amr` list) on an account linked to a Google identity whose `hd` claim is the staff domain, whose email is on that domain and verified. Google sets `hd` only for Google Workspace accounts, so a personal Google account made with a work address never counts.

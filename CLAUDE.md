@@ -53,7 +53,7 @@ Decisions with dates and sources are in docs/decisions.md. Stories are in docs/s
 ## Names and domains are settings, not code (decided 17 Oct 2026, 12:47)
 - "Ghemotoc" is a working name until the name and domain are bought. Never hard-code the product name, domain, email addresses or handle in components, emails, SQL or tests.
 - Read them from one place: `src/config/brand.ts` (front end, from VITE_ environment variables) and the `settings` table or Edge Function secrets (back end). Renaming the product must be a change to that one place plus the locale files.
-- Staff Google sign-in (after March) accepts only accounts on the Google Workspace domain in `STAFF_EMAIL_DOMAIN`, today `themagiccoffin.com`.
+- Staff single sign-on (after March) accepts only accounts on the domain in `STAFF_EMAIL_DOMAIN`, today `ghemotoc.tech` (Robert, 1 Dec 2026; it replaces `themagiccoffin.com` of 17 Oct 2026, 12:47). Staff accounts and member accounts are fully separate: a staff account is never a writer or reader account. Whether ghemotoc.tech runs on Google Workspace is OPEN.
 - Today's values: contact and support email `hello@ghemotoc.tech` (Robert, 24 Nov 2026; it replaces `hello@themagiccoffin.com` of 17 Oct 2026, 12:50); site `ghemotoc.tech`, with `ghemotoc.com` forwarding to it and the old `ghemotoc.themagiccoffin.com` forwarding too (Robert, 23 Nov 2026).
 
 ## Conventions
