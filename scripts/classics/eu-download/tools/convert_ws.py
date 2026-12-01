@@ -352,10 +352,14 @@ def merge_loose(items):
     """Join runs of short loose fragments (text split around <br> outside <p>) into paragraphs."""
     return [i for i in items if i[0] == "heading" or i[1].strip()]
 
-def page_items(html):
+def page_items(html, author_notes=False):
     soup = clean(html)
     root = soup.select_one(".mw-parser-output") or soup.body
     items = split_marked_paragraphs(merge_loose(walk(root, [])))
+    # A page a person found is the author's own notes (Hugo's "NOTE." after Ruy Blas,
+    # live-additions.csv) is kept whole: its own heading is not the start of footnotes.
+    if author_notes:
+        return items
     # Stop at the first notes/references heading.
     for index, item in enumerate(items):
         if item[0] == "heading" and NOTE_HEADINGS.match(item[2]):
@@ -452,7 +456,7 @@ def convert(record, work_title, part_word="partea"):
             # An editor's page is left out, unless a person found it is the author's own
             # (Manzoni's "Introduzione", live-additions.csv; the rebuild passes its name).
             if EDITOR_PAGES.match(page_name) and page_name not in record.get("keep_pages", ()): continue
-            items = page_items(sub["html"])
+            items = page_items(sub["html"], author_notes=page_name in record.get("keep_pages", ()))
             if is_index_page(sub, all_titles, items): continue
             if not any(i[0] == "block" for i in items): continue
             if is_volume_title_page(sub, items): continue

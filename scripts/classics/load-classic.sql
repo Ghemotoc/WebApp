@@ -66,6 +66,29 @@ begin
   if owner_id is null then
     raise exception 'No owner account was found in staff_roles; give your account the owner role first.';
   end if;
+  -- Step 1b: a work marked "withdraw" is taken down instead of loaded: a live book that no
+  -- source holds whole (Robert, 30 Nov 2026: a book that can't be fixed is removed entirely).
+  -- Its chapters go back to drafts, as admin_unpublish_classic() does, so staff can publish it
+  -- again from Staff > Classics; nothing is deleted. A work not loaded yet is skipped.
+  if work ? 'withdraw' then
+    select stories.id into saved_story_id from public.stories
+    join public.classic_works on classic_works.story_id = stories.id
+    join public.classic_authors on classic_authors.id = stories.classic_author_id
+    where classic_authors.name = work ->> 'author' and stories.title = clean_title
+      and stories.deleted_at is null and stories.edition_of_story_id is null;
+    if saved_story_id is null then
+      return clean_title || ': not loaded, nothing to withdraw';
+    end if;
+    update public.chapters set status = 'draft', unpublished_at = now()
+    where chapters.story_id = saved_story_id and chapters.status = 'published' and chapters.deleted_at is null;
+    get diagnostics removed = row_count;
+    if removed > 0 then
+      insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason)
+      values (owner_id, 'classics.unpublished', 'stories', saved_story_id::text, classics_id,
+        'Withdrawn after the book-by-book check: ' || (work ->> 'withdraw'));
+    end if;
+    return clean_title || ': withdrawn (' || removed || ' chapters unpublished)';
+  end if;
   -- Step 2: the author (one row per name).
   insert into public.classic_authors (name, died_year) values (work ->> 'author', (work ->> 'author_died')::integer)
   on conflict (name) do nothing;

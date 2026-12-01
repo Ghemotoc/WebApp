@@ -508,6 +508,20 @@ COLUMNS = ["id", "pack", "source", "source_words", "live_words", "new_words", "l
            "hidden_in_countries", "free_from"]
 
 
+def withdrawn_works():
+    """The live works to take down, from live-withdraw.csv: {id: why}.
+
+    Each row is a book a person read and found incomplete at every source, so it can't be made
+    whole. The loader unpublishes it (its chapters go back to drafts, as admin_unpublish_classic
+    does), so staff can bring it back from Staff > Classics if a whole source turns up.
+    """
+    path = os.path.join(HERE, "..", "live-withdraw.csv")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as handle:
+        return {row["id"]: row["why"] for row in csv.DictReader(handle)}
+
+
 def main():
     """Repair, clean and block every live work; write the changed ones and the reports."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -518,6 +532,7 @@ def main():
     args = parser.parse_args()
     os.makedirs(args.out, exist_ok=True)
     report, missing, free_rows = [], [["id", "rebuilt_title", "words", "share_in_live", "opening"]], []
+    withdrawn = withdrawn_works()
     for pack_path in sorted(glob.glob(os.path.join(args.packs, "works-*.jsonl.gz"))):
         changed = []
         for line in gzip.open(pack_path, "rt", encoding="utf-8"):
@@ -526,6 +541,13 @@ def main():
                 continue
             row = {"id": work["id"], "pack": os.path.basename(pack_path), "chapters_before": len(work["chapters"]),
                    "decision": "no source yet"}
+            # Step 0: a book with no whole source anywhere is taken down, not left half there
+            # (Robert, 30 Nov 2026: "a book that can't be fixed is removed entirely").
+            if work["id"] in withdrawn:
+                changed.append({**work, "chapters": [], "withdraw": withdrawn[work["id"]]})
+                row.update(decision="withdrawn: " + withdrawn[work["id"]], chapters_after=0)
+                report.append(row)
+                continue
             found = glob.glob(os.path.join(SOURCES, work["id"] + ".*.gz"))
             final = work["chapters"]
             # Step 1: repair the text from its source, where the source can be read.
