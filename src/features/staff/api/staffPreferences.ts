@@ -5,7 +5,8 @@
  * Who calls it: hooks/useStaffPins.ts (the Pinned list and the Pin button),
  * hooks/useRememberStaffRecord.ts (each record page the person opens) and, since S1-E11-46,
  * hooks/useQueueKeysSetting.ts (whether the queue's one-letter keys are on) and, since S1-E11-48,
- * hooks/useRecordSections.ts (which folding sections of a record page stay open).
+ * hooks/useRecordSections.ts (which folding sections of a record page stay open) and, since
+ * S1-E11-54, hooks/useSavedViews.ts (the person's own named views of a list).
  * What it calls next: the staff_preferences table (RLS: a staff member reads and writes only their
  * own row, in a staff session) and remember_staff_record(), which keeps the last 8 records, kind
  * and ID only (…_s1_e11_42_staff_preferences.sql).
@@ -205,5 +206,59 @@ export async function saveRecordSections(
   const result = await client
     .from('staff_preferences')
     .upsert({ user_id: userId, record_sections: choice }, { onConflict: 'user_id' });
+  if (result.error !== null) throw new Error(result.error.message);
+}
+
+/** The staff lists that offer saved views (story S1-E11-54). */
+export type SavedViewList = 'queue' | 'accounts' | 'stories' | 'tickets' | 'data_requests' | 'mail';
+
+/** One saved view: an id the page made, the name the person typed, and the list's choices. */
+// A type, not an interface, so it fits the database's Json type when saved.
+export type SavedView = {
+  id: string;
+  name: string;
+  filters: Record<string, string>;
+};
+
+/** A person's saved views, by list. */
+export type SavedViewsChoice = Partial<Record<SavedViewList, SavedView[]>>;
+
+/**
+ * Reads the caller's own saved list views (S1-E11-54).
+ *
+ * @param client - a signed-in Supabase client in a staff session
+ * @returns the views, empty before the person saves one
+ * Errors: throws with the database's message when the read fails.
+ * Where it fits: every list with view tabs, through hooks/useSavedViews.ts.
+ */
+export async function fetchSavedViews(client: AppSupabaseClient): Promise<SavedViewsChoice> {
+  // RLS returns only the caller's own row, so no filter is needed; no row means no views yet.
+  const result = await client.from('staff_preferences').select('saved_views').maybeSingle();
+  if (result.error !== null) throw new Error(result.error.message);
+  const stored = result.data?.saved_views;
+  // The table's check keeps the shape {list: [{id, name, filters}]}, so an object is that shape.
+  if (stored === undefined || stored === null || typeof stored !== 'object') return {};
+  if (Array.isArray(stored)) return {};
+  return stored as SavedViewsChoice;
+}
+
+/**
+ * Saves the caller's saved list views, starting their row when there is none.
+ *
+ * @param client - a signed-in Supabase client in a staff session
+ * @param userId - the caller's own user ID (RLS refuses any other)
+ * @param views - every saved view, for every list
+ * Errors: throws with the database's message when the save is refused (a 21st view, an empty
+ *   name, outside a staff session).
+ * Where it fits: Save view, Rename, Delete and its Undo.
+ */
+export async function saveSavedViews(
+  client: AppSupabaseClient,
+  userId: string,
+  views: SavedViewsChoice,
+): Promise<void> {
+  const result = await client
+    .from('staff_preferences')
+    .upsert({ user_id: userId, saved_views: views }, { onConflict: 'user_id' });
   if (result.error !== null) throw new Error(result.error.message);
 }

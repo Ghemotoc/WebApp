@@ -13,7 +13,9 @@
  * queue keys work here (staff hooks useQueueKeys and useQueueKeysSetting, QueueKeysDialog): J and
  * K move through the cases, Enter opens one, C claims it with "Claimed. Undo" (useQueueClaim), N
  * jumps to the next unclaimed case by deadline and ? lists the keys. Until the queue moves onto
- * the side panel (S1-E11-55a), Enter opens the case's own page.
+ * the side panel (S1-E11-55a), Enter opens the case's own page. Since S1-E11-54 the view tabs
+ * (Open, Claimed by me, then the person's own saved views; staff SavedViewTabs) sit above the
+ * filters.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -24,10 +26,12 @@ import { Button } from '@/components/ui/Button';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { QueueKeysDialog } from '@/features/staff/components/list/QueueKeysDialog';
 import { useQueueKeys } from '@/features/staff/hooks/useQueueKeys';
+import { SavedViewTabs } from '@/features/staff/components/list/SavedViewTabs';
 import { useQueueKeysSetting } from '@/features/staff/hooks/useQueueKeysSetting';
 
 import { useModerationQueue, useOpenCases } from '../hooks/useModerationQueue';
 import { nextUnclaimedCaseId, queueCaseListId, useQueueClaim } from '../hooks/useQueueClaim';
+import { queueFiltersFromView, queueFiltersToView, sharedQueueViews } from '../lib/queueViews';
 import { registerModerationTranslations } from '../registerModerationTranslations';
 
 import { CaseList } from './CaseList';
@@ -77,6 +81,28 @@ function QueueKeys({ cases }: { cases: ReturnType<typeof useModerationQueue>['ca
 }
 
 /**
+ * The view tabs above the filters (S1-E11-54): Open and Claimed by me for everyone, then the
+ * person's own saved views.
+ *
+ * @returns the views row
+ */
+function QueueViews({ queue }: { queue: ReturnType<typeof useModerationQueue> }) {
+  const { t } = useTranslation('staff');
+  const shared = sharedQueueViews({
+    open: t('list.views.open'),
+    claimedByMe: t('list.views.claimedByMe'),
+  });
+  return (
+    <SavedViewTabs
+      list="queue"
+      sharedViews={shared}
+      current={queueFiltersToView(queue.filters)}
+      onApply={(filters) => queue.setFilters(queueFiltersFromView(filters))}
+    />
+  );
+}
+
+/**
  * What goes under the heading: a refusal, an error, or the summary, filters and list.
  *
  * @param props.queue - useModerationQueue's result
@@ -96,6 +122,7 @@ function QueueBody({ queue }: { queue: ReturnType<typeof useModerationQueue> }) 
       <TierSummary openCases={openCases} />
       <PublicNoticesPanel />
       <DecisionEmailsPanel />
+      <QueueViews queue={queue} />
       <QueueFilters filters={queue.filters} onChange={queue.setFilters} />
       <QueueKeys cases={queue.cases} />
       <CaseList cases={queue.cases} isLoading={queue.isLoading} />

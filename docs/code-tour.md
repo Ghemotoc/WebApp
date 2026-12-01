@@ -970,6 +970,10 @@ The error page shows the first six characters of the stored row's ID as the code
   │     each person's open sections are kept per kind of record. The case page (Reported content,
   │     Reporter's note, Decide open; Account history and Statement preview closed) and the
   │     account page use it first; the other record pages move onto it in S1-E11-55
+  │     S1-E11-54, saved views: components/list/SavedViewTabs (two shared views, then the
+  │     person's own; Save view, Rename, Delete with "Deleted. Undo") → hooks/useSavedViews.ts
+  │     → staff_preferences.saved_views. The Report queue is first (Open, Claimed by me;
+  │     moderation lib/queueViews.ts); every other list gets its tabs in S1-E11-55
   │     useMyStaffAccess → api/staffAccess.ts → my_staff_areas() + own staff_roles + own handle
   │       + my_staff_session_ended() (DASH-1)
   │     a member or a visitor gets StaffAccessRefused instead (the server refused already);

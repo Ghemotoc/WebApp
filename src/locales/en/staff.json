@@ -2008,6 +2008,21 @@
       "on": "On",
       "off": "Off",
       "saveFailed": "The change couldn’t be saved. Try again."
+    },
+    "views": {
+      "label": "Views",
+      "save": "Save view",
+      "saveSubmit": "Save view",
+      "rename": "Rename “{{name}}”",
+      "renameSubmit": "Rename",
+      "delete": "Delete “{{name}}”",
+      "deleted": "Deleted.",
+      "cancel": "Cancel",
+      "nameLabel": "Name of the view",
+      "nameMissing": "Give the view a name.",
+      "saveFailed": "Couldn't save the views, so they went back as they were. Try again in a moment.",
+      "open": "Open",
+      "claimedByMe": "Claimed by me"
     }
   },
   "record": {

@@ -40336,6 +40336,34 @@ COMMENT ON FUNCTION "public"."onboarding_topics"("wanted_language" "text") IS 'T
 
 
 
+CREATE OR REPLACE FUNCTION "public"."one_saved_view_is_valid"("saved_view" "jsonb") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select case when jsonb_typeof(saved_view) <> 'object' then false else
+    -- Step 1: an id the page made, and a name the person typed.
+    coalesce(saved_view ->> 'id' ~ '^[a-z0-9-]{1,40}$', false)
+    and length(coalesce(saved_view ->> 'name', '')) between 1 and 60
+    -- Step 2: the filters are an object; CASE keeps the object steps off anything else.
+    and case when jsonb_typeof(saved_view -> 'filters') is distinct from 'object' then false else
+      (select count(*) from jsonb_object_keys(saved_view -> 'filters')) <= 20
+      and coalesce((
+        select bool_and(filter.key ~ '^[a-zA-Z0-9_]{1,40}$'
+          and jsonb_typeof(filter.value) = 'string'
+          and length(filter.value #>> '{}') <= 100)
+        from jsonb_each(saved_view -> 'filters') as filter), true)
+    end
+  end;
+$_$;
+
+
+ALTER FUNCTION "public"."one_saved_view_is_valid"("saved_view" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."one_saved_view_is_valid"("saved_view" "jsonb") IS 'Internal: true when one saved staff list view has the shape the list pages write (S1-E11-54).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."open_data_request_parent_copy"("token" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -50320,6 +50348,33 @@ ALTER FUNCTION "public"."save_reading_settings"("wanted_font" "public"."reading_
 
 
 COMMENT ON FUNCTION "public"."save_reading_settings"("wanted_font" "public"."reading_font", "wanted_text_size" smallint, "wanted_line_spacing" "public"."reading_line_spacing", "wanted_line_width" "public"."reading_line_width", "wanted_paper" "public"."reading_paper", "wanted_night_by_clock" boolean, "wanted_night_from" time without time zone, "wanted_night_until" time without time zone, "wanted_reading_ruler" boolean, "wanted_time_left" "text", "wanted_side_panel" boolean) IS 'Keeps the caller''s reading settings for every device (S1-E4-02; IDEAS-1 part a; CALM-5 time_left; BOOKS B04 paper; WIDE-1 side_panel).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."saved_views_are_valid"("views" "jsonb") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_typeof(views) = 'object'
+    and coalesce((
+      select bool_and(
+        -- Step 1: each key is a staff list that offers views.
+        list.key in ('queue', 'accounts', 'stories', 'tickets', 'data_requests', 'mail')
+        -- Step 2: each list holds at most 20 views, each of the right shape.
+        and case when jsonb_typeof(list.value) <> 'array' then false else
+          jsonb_array_length(list.value) <= 20
+          and coalesce((
+            select bool_and(public.one_saved_view_is_valid(saved_view))
+            from jsonb_array_elements(list.value) as saved_view), true)
+        end)
+      from jsonb_each(views) as list), true);
+$$;
+
+
+ALTER FUNCTION "public"."saved_views_are_valid"("views" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."saved_views_are_valid"("views" "jsonb") IS 'Internal: true when a staff member''s saved list views have the shape the list pages write (S1-E11-54).';
 
 
 
@@ -68530,9 +68585,11 @@ CREATE TABLE IF NOT EXISTS "public"."staff_preferences" (
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "queue_keys_on" boolean DEFAULT true NOT NULL,
     "record_sections" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "saved_views" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
     CONSTRAINT "staff_preferences_pins_are_staff_pages" CHECK ("public"."pinned_staff_pages_are_valid"("pinned_pages")),
     CONSTRAINT "staff_preferences_recent_shape" CHECK ("public"."recent_staff_records_are_valid"("recent_records")),
     CONSTRAINT "staff_preferences_record_sections_shape" CHECK ("public"."record_sections_are_valid"("record_sections")),
+    CONSTRAINT "staff_preferences_saved_views_shape" CHECK ("public"."saved_views_are_valid"("saved_views")),
     CONSTRAINT "staff_preferences_six_pins" CHECK (("cardinality"("pinned_pages") <= 6))
 );
 
@@ -68540,7 +68597,7 @@ CREATE TABLE IF NOT EXISTS "public"."staff_preferences" (
 ALTER TABLE "public"."staff_preferences" OWNER TO "postgres";
 
 
-COMMENT ON TABLE "public"."staff_preferences" IS 'kind: staff. One staff member''s side menu pins (at most 6), the last 8 records they opened, kind and ID only (recent records are forgotten after 30 days, S1-E11-42), whether the queue''s keyboard keys are on (S1-E11-46) and which record page sections they keep open (S1-E11-48).';
+COMMENT ON TABLE "public"."staff_preferences" IS 'kind: staff. One staff member''s side menu pins (at most 6), the last 8 records they opened, kind and ID only (recent records are forgotten after 30 days, S1-E11-42), whether the queue''s keyboard keys are on (S1-E11-46), which record page sections they keep open (S1-E11-48) and their own saved list views (S1-E11-54).';
 
 
 
@@ -68549,6 +68606,10 @@ COMMENT ON COLUMN "public"."staff_preferences"."queue_keys_on" IS 'Whether the w
 
 
 COMMENT ON COLUMN "public"."staff_preferences"."record_sections" IS 'Which folding sections of each kind of record page this staff member keeps open: {kind: {section: true|false}}; a missing section takes the page''s default (S1-E11-48).';
+
+
+
+COMMENT ON COLUMN "public"."staff_preferences"."saved_views" IS 'This staff member''s own named views of staff lists: {list: [{id, name, filters}]}, at most 20 a list; shared views live in the code (S1-E11-54).';
 
 
 

@@ -2008,6 +2008,21 @@
       "on": "Pornit",
       "off": "Oprit",
       "saveFailed": "Schimbarea nu a putut fi salvată. Încearcă din nou."
+    },
+    "views": {
+      "label": "Vizualizări",
+      "save": "Salvează vizualizarea",
+      "saveSubmit": "Salvează vizualizarea",
+      "rename": "Redenumește „{{name}}”",
+      "renameSubmit": "Redenumește",
+      "delete": "Șterge „{{name}}”",
+      "deleted": "Șters.",
+      "cancel": "Renunță",
+      "nameLabel": "Numele vizualizării",
+      "nameMissing": "Dă un nume vizualizării.",
+      "saveFailed": "Nu am putut salva vizualizările, așa că au revenit cum erau. Încearcă din nou peste puțin timp.",
+      "open": "Deschise",
+      "claimedByMe": "Preluate de mine"
     }
   },
   "record": {
