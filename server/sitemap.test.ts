@@ -66,9 +66,9 @@ describe('robotsTxt', () => {
     expect(general).not.toContain('Disallow: /forums');
   });
 
-  it('lets AI crawlers read story pages, Discover and the forums, and nothing else (GROWTH-4)', () => {
+  it('lets AI search crawlers read story pages, Discover and the forums, and nothing else (GROWTH-4)', () => {
     const text = robotsTxt('https://example.test', 'example.test');
-    for (const crawler of ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'CCBot']) {
+    for (const crawler of ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot']) {
       const group = groupFor(text, crawler);
       expect(group).toContain('Allow: /s/');
       expect(group).toContain('Disallow: /s/*/');
@@ -79,6 +79,26 @@ describe('robotsTxt', () => {
       expect(group).toContain('Disallow: /spaces/new');
       expect(group.at(-1)).toBe('Disallow: /');
     }
+  });
+
+  it('keeps crawlers that only collect AI training data out of everything (LEGAL-1)', () => {
+    const text = robotsTxt('https://example.test', 'example.test');
+    for (const crawler of [
+      'GPTBot',
+      'ClaudeBot',
+      'Google-Extended',
+      'CCBot',
+      'Applebot-Extended',
+    ]) {
+      const rules = groupFor(text, crawler).filter((line) => !line.startsWith('User-agent:'));
+      expect(rules).toEqual(['Disallow: /']);
+    }
+  });
+
+  it('says at the top that text and data mining rights are reserved (EU directive 2019/790, art. 4(3))', () => {
+    const text = robotsTxt('https://example.test', 'example.test');
+    expect(text.startsWith('# Text and data mining: all rights reserved')).toBe(true);
+    expect(text).toContain('/.well-known/tdmrep.json');
   });
 
   it('keeps every crawler out of a pull request’s preview copy', () => {
@@ -176,7 +196,7 @@ describe('handleSitemapFiles', () => {
       new Request('https://example.test/robots.txt'),
       hostWith(),
     );
-    const group = groupFor((await response?.text()) ?? '', 'GPTBot');
+    const group = groupFor((await response?.text()) ?? '', 'OAI-SearchBot');
     expect(group.filter((line) => line === 'Allow: /s/amintiri-din-copilarie/')).toHaveLength(1);
     expect(group).not.toContain('Allow: /s/statia-meteo/');
   });

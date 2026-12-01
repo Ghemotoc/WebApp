@@ -9,8 +9,8 @@
  *     --material --documents terms,privacy,guidelines --output supabase/migrations/<time>_<name>.sql
  * What it reads: content/legal/<file>.md (English), content/legal/ro/<file>.md (Romanian) and
  * content/legal/after-the-invited-test.json. Each draft is prepared by
- * scripts/legal/prepare-legal-text.ts (lawyer-only sections left out, after-the-test lines marked,
- * brand values swapped for tokens).
+ * scripts/legal/prepare-legal-text.ts (lawyer-only sections left out, lines about switched-off
+ * features left out, after-the-test lines marked, brand values swapped for tokens).
  * What it writes: one SQL file that inserts a row per document and language into
  * public.legal_document_versions (supabase/migrations/…_s1_e14_01_legal_documents.sql).
  * Who marks a change as important ("material"): the person who runs this, with --material; the
@@ -46,10 +46,21 @@ export interface MigrationRequest {
   documentSlugs: string[];
 }
 
-/** The after-the-test marks file: per document, sections and passages per language. */
+/** One switched-off feature's lines in a document, left out until the feature is switched on. */
+interface HiddenFeatureLines {
+  /** The feature, for example "age_check", so whoever switches it on knows which lines return. */
+  feature: string;
+  sections: number[];
+  passages: Record<string, string[]>;
+}
+
+/**
+ * The after-the-test marks file: per document, the marked sections and passages per language, and
+ * the hidden lines grouped by feature (Robert, 30 Nov 2026: switched-off lines are hidden).
+ */
 type AfterTheTestFile = Record<
   string,
-  { sections: number[]; passages: Record<string, string[]> } | string
+  { sections: number[]; passages: Record<string, string[]>; hidden?: HiddenFeatureLines[] } | string
 >;
 
 /**
@@ -58,7 +69,8 @@ type AfterTheTestFile = Record<
  * @param marksFile - the parsed after-the-invited-test.json
  * @param slug - the document, for example 'terms'
  * @param language - 'en' or 'ro'
- * @returns the sections and passages to mark (none when the file doesn't list the document)
+ * @returns the sections and passages to mark and to hide (none when the file doesn't list the
+ *   document)
  */
 export function marksFor(
   marksFile: AfterTheTestFile,
@@ -67,7 +79,13 @@ export function marksFor(
 ): AfterTheTestMarks {
   const entry = marksFile[slug];
   if (entry === undefined || typeof entry === 'string') return { sections: [], passages: [] };
-  return { sections: entry.sections, passages: entry.passages[language] ?? [] };
+  // The hidden lines of every switched-off feature, gathered into one list for this language.
+  const hiddenGroups = entry.hidden ?? [];
+  const hidden = {
+    sections: hiddenGroups.flatMap((group) => group.sections),
+    passages: hiddenGroups.flatMap((group) => group.passages[language] ?? []),
+  };
+  return { sections: entry.sections, passages: entry.passages[language] ?? [], hidden };
 }
 
 /**

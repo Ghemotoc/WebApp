@@ -93,30 +93,41 @@ export const memberOnlySpacePaths = [
 ] as const;
 
 /**
- * The crawlers that gather text for AI tools, by the name each one gives in robots.txt. They may
- * read only the pages in aiCrawlerOpenPaths (GROWTH-4; Robert, 26 Nov 2026, 19:45 to 19:48 UTC).
- * A crawler obeys the most specific group that names it, so their group repeats the private list.
+ * The crawlers that gather text for AI tools that answer people (AI search and assistants), by the
+ * name each one gives in robots.txt. They may read only the pages in aiCrawlerOpenPaths (GROWTH-4;
+ * Robert, 26 Nov 2026, 19:45 to 19:48 UTC). A crawler obeys the most specific group that names it,
+ * so their group repeats the private list.
  */
 export const aiCrawlerNames = [
-  'GPTBot',
   'ChatGPT-User',
   'OAI-SearchBot',
-  'ClaudeBot',
   'Claude-User',
   'Claude-SearchBot',
-  'anthropic-ai',
   'PerplexityBot',
   'Perplexity-User',
+  'Amazonbot',
+  'DuckAssistBot',
+  'MistralAI-User',
+] as const;
+
+/**
+ * The crawlers that only collect text to train AI models. They may read nothing: the Terms promise
+ * that writing on the site is not used to train AI, and this group backs that promise up (LEGAL-1;
+ * Robert, 1 Dec 2026, 01:32 UTC; narrows GROWTH-4, which let them read story pages and forums).
+ */
+export const aiTrainingCrawlerNames = [
+  'GPTBot',
+  'ClaudeBot',
+  'anthropic-ai',
   'Google-Extended',
   'Applebot-Extended',
   'CCBot',
   'Bytespider',
-  'Amazonbot',
   'meta-externalagent',
   'cohere-ai',
+  'cohere-training-data-crawler',
   'Diffbot',
-  'DuckAssistBot',
-  'MistralAI-User',
+  'AI2Bot',
 ] as const;
 
 /**
@@ -256,6 +267,19 @@ export function isPreviewHost(hostname: string): boolean {
 }
 
 /**
+ * The text and data mining reservation, as comment lines at the top of robots.txt: rights are
+ * reserved under the EU copyright directive (Directive (EU) 2019/790, art. 4(3)), and the Terms
+ * promise that writers' work is never used to train AI (Robert, 30 Nov 2026, LEGAL thread). The
+ * machine-readable forms are the tdm-reservation header (server/security-headers.ts) and
+ * /.well-known/tdmrep.json; these lines say the same to whoever reads the file.
+ */
+export const tdmReservationLines = [
+  '# Text and data mining: all rights reserved under Article 4(3) of Directive (EU) 2019/790.',
+  '# The writing on this site may not be mined or used to train AI. See /.well-known/tdmrep.json.',
+  '',
+];
+
+/**
  * Writes the robots file.
  *
  * @param origin - the site's origin
@@ -283,10 +307,18 @@ export function robotsTxt(origin: string, hostname: string, classicSlugs: string
     ...disallowed,
     'Disallow: /',
   ];
-  // Step 4: every other crawler (Google, Bing and the rest): everything but the private screens,
+  // Step 4: crawlers that only collect training data: nothing at all (LEGAL-1).
+  const trainingGroup = [
+    ...aiTrainingCrawlerNames.map((name) => `User-agent: ${name}`),
+    'Disallow: /',
+  ];
+  // Step 5: every other crawler (Google, Bing and the rest): everything but the private screens,
   // and where the sitemap is.
   return [
+    ...tdmReservationLines,
     ...aiGroup,
+    '',
+    ...trainingGroup,
     '',
     'User-agent: *',
     ...allowed,

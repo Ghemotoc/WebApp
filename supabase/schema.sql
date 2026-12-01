@@ -8821,6 +8821,49 @@ COMMENT ON FUNCTION "public"."admin_publish_contest_results"("target_contest_id"
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_publish_guide"("version_id" "uuid") RETURNS "date"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  draft public.cms_versions;
+  problems text[];
+  goes_live date;
+begin
+  perform public.require_guides_staff(true);
+  -- Step 1: the guide draft, locked so it is published once.
+  select * into draft from public.cms_versions
+  where id = version_id and status = 'draft' and content_kind in ('guide', 'guide_area', 'guide_author')
+  for update;
+  if draft.id is null then
+    raise exception 'There is no guide draft with that id.' using errcode = 'no_data_found';
+  end if;
+  -- Step 2: refuse while a field is missing or wrong, listing every field to fix.
+  problems := public.cms_content_problems(draft);
+  if cardinality(problems) > 0 then
+    raise exception 'Fix these fields before publishing.' using errcode = 'check_violation', hint = array_to_string(problems, ',');
+  end if;
+  -- Step 3: publish and log.
+  goes_live := greatest(coalesce(draft.show_from, public.romania_today()), public.romania_today());
+  perform public.log_staff_action('guide.published', 'cms_versions', draft.id::text, null, null,
+    jsonb_build_object('content', public.cms_live_content_of(draft)),
+    jsonb_build_object('kind', draft.content_kind, 'entry', draft.entry_key, 'language', draft.language_code,
+      'show_from', goes_live, 'content', draft.content));
+  update public.cms_versions
+  set status = 'published', show_from = goes_live, published_at = clock_timestamp(), user_id = (select auth.uid())
+  where id = draft.id;
+  return goes_live;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_publish_guide"("version_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_publish_guide"("version_id" "uuid") IS 'Publishes a guide, guide area or guide author draft; owner and admin only; logged (GUIDES-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_publish_interface_text"("version_id" "uuid") RETURNS "date"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -9794,6 +9837,38 @@ COMMENT ON FUNCTION "public"."admin_request_customisation_change"("item" "text",
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_request_guide_review"("version_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  draft public.cms_versions;
+begin
+  perform public.require_guides_staff(false);
+  -- Step 1: a guide draft.
+  select * into draft from public.cms_versions
+  where id = version_id and status = 'draft' and content_kind = 'guide' for update;
+  if draft.id is null then
+    raise exception 'There is no guide draft with that id.' using errcode = 'no_data_found';
+  end if;
+  -- Step 2: waiting for review, asked by the caller (a new ask replaces an earlier answer).
+  insert into public.guide_reviews (version_id, user_id, state)
+  values (draft.id, (select auth.uid()), 'waiting')
+  on conflict on constraint guide_reviews_pkey do update
+  set user_id = excluded.user_id, state = 'waiting', reviewer_user_id = null, note_text = null, reviewed_at = null;
+  perform public.log_staff_action('guide.review_asked', 'cms_versions', draft.id::text, null, null, null,
+    jsonb_build_object('entry', draft.entry_key, 'language', draft.language_code));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_request_guide_review"("version_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_request_guide_review"("version_id" "uuid") IS 'Asks for a review of a guide draft; Guides area; logged (GUIDES-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_request_report_details"("report_reference" "text", "question" "text") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -9936,6 +10011,39 @@ ALTER FUNCTION "public"."admin_restore_cms_version"("version_id" "uuid") OWNER T
 
 
 COMMENT ON FUNCTION "public"."admin_restore_cms_version"("version_id" "uuid") IS 'Restores an earlier website content version as a draft; owner and admin only; logged (S1-E11-06).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_restore_guide_version"("version_id" "uuid") RETURNS "uuid"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  earlier public.cms_versions;
+  draft_id uuid;
+begin
+  perform public.require_guides_staff(false);
+  -- Step 1: an earlier guide version (a removal has nothing to restore).
+  select * into earlier from public.cms_versions
+  where id = version_id and status = 'published' and not is_removal
+    and content_kind in ('guide', 'guide_area', 'guide_author');
+  if earlier.id is null then
+    raise exception 'There is no earlier version with that id.' using errcode = 'no_data_found';
+  end if;
+  -- Step 2: its copy becomes the draft, with no date chosen yet.
+  draft_id := public.admin_save_guide_draft(earlier.content_kind, earlier.entry_key, earlier.language_code, earlier.content, null);
+  perform public.log_staff_action('guide.restored', 'cms_versions', draft_id::text, null, null,
+    jsonb_build_object('restored_from', earlier.id, 'published_at', earlier.published_at),
+    jsonb_build_object('kind', earlier.content_kind, 'entry', earlier.entry_key, 'language', earlier.language_code));
+  return draft_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_restore_guide_version"("version_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_restore_guide_version"("version_id" "uuid") IS 'Restores an earlier guide, guide area or guide author version as the draft; Guides area; logged (GUIDES-1).';
 
 
 
@@ -10138,6 +10246,48 @@ ALTER FUNCTION "public"."admin_reveal_ticket_email"("ticket_number" bigint) OWNE
 
 
 COMMENT ON FUNCTION "public"."admin_reveal_ticket_email"("ticket_number" bigint) IS 'Shows a ticket''s email address to support staff, logged (S1-E11-13).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_review_guide"("version_id" "uuid", "approved" boolean, "review_note" "text" DEFAULT NULL::"text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  draft public.cms_versions;
+  review public.guide_reviews;
+begin
+  perform public.require_guides_staff(false);
+  -- Step 1: a draft waiting for review.
+  select * into draft from public.cms_versions where id = version_id and status = 'draft';
+  select * into review from public.guide_reviews
+  where guide_reviews.version_id = admin_review_guide.version_id and state = 'waiting' for update;
+  if draft.id is null or review.version_id is null then
+    raise exception 'Nothing is waiting for review there.' using errcode = 'no_data_found';
+  end if;
+  -- Step 2: never by the person who wrote it or asked (GUIDES-4 criterion 1).
+  if (select auth.uid()) in (draft.user_id, review.user_id) then
+    raise exception 'Someone else reviews this guide.' using errcode = 'check_violation', hint = 'own_guide';
+  end if;
+  if not approved and btrim(coalesce(review_note, '')) = '' then
+    raise exception 'Say what to change.' using errcode = 'check_violation', hint = 'note_needed';
+  end if;
+  -- Step 3: the answer, and the log.
+  update public.guide_reviews
+  set state = case when approved then 'approved' else 'sent_back' end,
+    reviewer_user_id = (select auth.uid()), note_text = nullif(btrim(coalesce(review_note, '')), ''), reviewed_at = now()
+  where guide_reviews.version_id = draft.id;
+  perform public.log_staff_action(case when approved then 'guide.approved' else 'guide.sent_back' end,
+    'cms_versions', draft.id::text, null, review_note, null,
+    jsonb_build_object('entry', draft.entry_key, 'language', draft.language_code));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_review_guide"("version_id" "uuid", "approved" boolean, "review_note" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_review_guide"("version_id" "uuid", "approved" boolean, "review_note" "text") IS 'Approves a guide draft or sends it back with a note, never by its author; Guides area; logged (GUIDES-1).';
 
 
 
@@ -10686,6 +10836,56 @@ ALTER FUNCTION "public"."admin_save_forum"("forum_id" "uuid", "parent_id" "uuid"
 
 
 COMMENT ON FUNCTION "public"."admin_save_forum"("forum_id" "uuid", "parent_id" "uuid", "slug" "text", "sort_position" integer, "is_pinned" boolean, "accent" "public"."forum_accent", "names" "jsonb") IS 'Adds or changes a forum category, forum or subforum; owner and admin; logged (S1-E8-01).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_save_guide_draft"("content_kind" "text", "entry_key" "text", "language_code" "text", "new_content" "jsonb", "new_show_from" "date" DEFAULT NULL::"date") RETURNS "uuid"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  place_problem text;
+  earlier public.cms_versions;
+  draft_id uuid;
+begin
+  perform public.require_guides_staff(false);
+  -- Step 1: only the three guide kinds, on a shared page in a known language.
+  if content_kind not in ('guide', 'guide_area', 'guide_author') then
+    raise exception 'This editor saves guides only.' using errcode = 'check_violation', hint = 'unknown_kind';
+  end if;
+  place_problem := public.cms_entry_problem(content_kind, entry_key, null, language_code);
+  if place_problem is not null then
+    raise exception 'This draft can''t be saved there.' using errcode = 'check_violation', hint = place_problem;
+  end if;
+  -- Step 2: the draft as it was, for the log.
+  select * into earlier from public.cms_versions as versions
+  where versions.status = 'draft' and versions.content_kind = admin_save_guide_draft.content_kind
+    and versions.entry_key = admin_save_guide_draft.entry_key and versions.market_code is null
+    and versions.language_code = admin_save_guide_draft.language_code;
+  -- Step 3: update the draft, or start one, and clear any earlier review of it.
+  if earlier.id is not null then
+    update public.cms_versions
+    set content = coalesce(new_content, '{}'::jsonb), show_from = new_show_from, user_id = (select auth.uid())
+    where id = earlier.id;
+    delete from public.guide_reviews where version_id = earlier.id;
+    draft_id := earlier.id;
+  else
+    insert into public.cms_versions (content_kind, entry_key, market_code, language_code, content, show_from, user_id)
+    values (content_kind, entry_key, null, language_code, coalesce(new_content, '{}'::jsonb), new_show_from, (select auth.uid()))
+    returning id into draft_id;
+  end if;
+  perform public.log_staff_action('guide.saved', 'cms_versions', draft_id::text, null, null,
+    jsonb_build_object('content', earlier.content),
+    jsonb_build_object('kind', content_kind, 'entry', entry_key, 'language', language_code, 'content', new_content));
+  return draft_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_save_guide_draft"("content_kind" "text", "entry_key" "text", "language_code" "text", "new_content" "jsonb", "new_show_from" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_save_guide_draft"("content_kind" "text", "entry_key" "text", "language_code" "text", "new_content" "jsonb", "new_show_from" "date") IS 'Saves a guide, guide area or guide author draft; Guides area; clears its review; logged (GUIDES-1).';
 
 
 
@@ -13536,6 +13736,43 @@ $$;
 
 
 ALTER FUNCTION "public"."admin_unpublish_classic"("target_story_id" "uuid", "reason_given" "text") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_unpublish_guide"("content_kind" "text", "entry_key" "text", "language_code" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  live_content jsonb;
+  removal_id uuid;
+begin
+  perform public.require_guides_staff(true);
+  -- Step 1: what is live there now.
+  select live.content into live_content
+  from public.cms_live_versions(admin_unpublish_guide.content_kind) as live
+  where live.entry_key = admin_unpublish_guide.entry_key and live.market_code is null
+    and live.language_code = admin_unpublish_guide.language_code
+    and admin_unpublish_guide.content_kind in ('guide', 'guide_area', 'guide_author');
+  if live_content is null then
+    raise exception 'Nothing is live there.' using errcode = 'no_data_found';
+  end if;
+  -- Step 2: a published removal from today hides it; clock_timestamp() so it counts as the latest
+  -- even in the transaction that published it (as admin_remove_cms_entry()).
+  insert into public.cms_versions (content_kind, entry_key, market_code, language_code, status, is_removal, show_from, user_id, published_at)
+  values (content_kind, entry_key, null, language_code, 'published', true, public.romania_today(), (select auth.uid()), clock_timestamp())
+  returning id into removal_id;
+  perform public.log_staff_action('guide.unpublished', 'cms_versions', removal_id::text, null, null,
+    jsonb_build_object('content', live_content),
+    jsonb_build_object('kind', content_kind, 'entry', entry_key, 'language', language_code));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_unpublish_guide"("content_kind" "text", "entry_key" "text", "language_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_unpublish_guide"("content_kind" "text", "entry_key" "text", "language_code" "text") IS 'Takes a guide, guide area or guide author down from today; owner and admin only; logged (GUIDES-1).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."admin_update_support_ticket"("ticket_number" bigint, "changes" "jsonb") RETURNS boolean
@@ -22369,7 +22606,7 @@ CREATE TABLE IF NOT EXISTS "public"."cms_versions" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     CONSTRAINT "cms_versions_key_is_an_address" CHECK (("entry_key" ~ '^[a-z0-9][a-z0-9-]{0,59}$'::"text")),
-    CONSTRAINT "cms_versions_kind_is_known" CHECK (("content_kind" = ANY (ARRAY['home_page'::"text", 'notice'::"text", 'help_page'::"text", 'question'::"text"]))),
+    CONSTRAINT "cms_versions_kind_is_known" CHECK (("content_kind" = ANY (ARRAY['home_page'::"text", 'notice'::"text", 'help_page'::"text", 'question'::"text", 'guide'::"text", 'guide_area'::"text", 'guide_author'::"text"]))),
     CONSTRAINT "cms_versions_notice_has_no_language" CHECK ((("content_kind" = 'notice'::"text") = ("language_code" IS NULL))),
     CONSTRAINT "cms_versions_published_has_a_date" CHECK ((("status" = 'draft'::"text") OR (("show_from" IS NOT NULL) AND ("published_at" IS NOT NULL)))),
     CONSTRAINT "cms_versions_status_is_known" CHECK (("status" = ANY (ARRAY['draft'::"text", 'published'::"text"]))),
@@ -22381,7 +22618,7 @@ ALTER TABLE "public"."cms_versions" OWNER TO "postgres";
 
 
 COMMENT ON TABLE "public"."cms_versions" IS 'kind: platform
-Every version of the website''s pages, notices, help pages and questions. One page per entry, translated per language; market_code is null for the shared page and set only for wording one country needs (S1-E11-06, 10, 12; LOCALISE-1). Staff-written site copy, not user content; user_id is the admin who saved it.';
+Every version of the website''s pages, notices, help pages, questions and writing guides (with their areas and authors). One page per entry, translated per language; market_code is null for the shared page and set only for wording one country needs (S1-E11-06, 10, 12; LOCALISE-1; GUIDES-1). Staff-written site copy, not user content; user_id is the staff member who saved it.';
 
 
 
@@ -22418,6 +22655,9 @@ begin
       || public.cms_text_problem(body ->> 'body', 'body', 20000)
       || public.cms_link_problems(body ->> 'body', version_row.market_code, 'body')
       || public.cms_search_problems(body -> 'search');
+  elsif version_row.content_kind in ('guide', 'guide_area', 'guide_author') then
+    -- A writing guide, a guide area or a guide author (GUIDES-1): their own fields.
+    problems := public.cms_guide_kind_problems(version_row.content_kind, body);
   else
     -- A notice: a country's notice needs the text in every language of that country (S1-E11-10
     -- criterion 2); a shared notice needs English, and any other language only fits the length.
@@ -22462,7 +22702,7 @@ $$;
 ALTER FUNCTION "public"."cms_content_problems"("version_row" "public"."cms_versions") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."cms_content_problems"("version_row" "public"."cms_versions") IS 'What stops a website content version from being published: field:problem pairs (S1-E11-06; search fields S1-E11-37).';
+COMMENT ON FUNCTION "public"."cms_content_problems"("version_row" "public"."cms_versions") IS 'What stops a website content version from being published: field:problem pairs (S1-E11-06; search fields S1-E11-37; guides GUIDES-1).';
 
 
 
@@ -22471,9 +22711,16 @@ CREATE OR REPLACE FUNCTION "public"."cms_entry_problem"("wanted_kind" "text", "w
     SET "search_path" TO ''
     AS $_$
   select case
-    when wanted_kind not in ('home_page', 'notice', 'help_page', 'question') then 'unknown_kind'
+    when wanted_kind not in ('home_page', 'notice', 'help_page', 'question', 'guide', 'guide_area', 'guide_author')
+      then 'unknown_kind'
     when wanted_key !~ '^[a-z0-9][a-z0-9-]{0,59}$' then 'bad_address'
     when wanted_kind = 'home_page' and wanted_key <> 'home' then 'bad_address'
+    -- A guide never takes the Guides home page's address, so /guides/home stays free of doubt,
+    -- and no area takes "authors", the address of the author pages (/guides/authors/<name>).
+    when wanted_kind = 'guide' and wanted_key = 'home' then 'bad_address'
+    when wanted_kind = 'guide_area' and wanted_key = 'authors' then 'bad_address'
+    -- GUIDES-1: guides have no wording for one country.
+    when wanted_kind in ('guide', 'guide_area', 'guide_author') and wanted_market is not null then 'unknown_market'
     when wanted_market is not null
       and not exists (select 1 from public.markets where country_code = wanted_market) then 'unknown_market'
     when wanted_kind = 'notice' and wanted_language is not null then 'unknown_language'
@@ -22491,7 +22738,7 @@ $_$;
 ALTER FUNCTION "public"."cms_entry_problem"("wanted_kind" "text", "wanted_key" "text", "wanted_market" "text", "wanted_language" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."cms_entry_problem"("wanted_kind" "text", "wanted_key" "text", "wanted_market" "text", "wanted_language" "text") IS 'Internal: a reason word when a draft''s place is wrong (S1-E11-06).';
+COMMENT ON FUNCTION "public"."cms_entry_problem"("wanted_kind" "text", "wanted_key" "text", "wanted_market" "text", "wanted_language" "text") IS 'Internal: a reason word when a draft''s place is wrong (S1-E11-06; guide kinds GUIDES-1).';
 
 
 
@@ -22536,6 +22783,173 @@ ALTER FUNCTION "public"."cms_fill_empty"("wanted" "jsonb", "fallback" "jsonb") O
 
 
 COMMENT ON FUNCTION "public"."cms_fill_empty"("wanted" "jsonb", "fallback" "jsonb") IS 'Internal: a translation with its empty fields filled from the English page. No longer used by website_content() since LOCALISE-2; kept for its tests and for a later "copy from English" in the editor.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_guide_extra_problems"("body" "jsonb") RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  problems text[] := array[]::text[];
+begin
+  -- Step 1: a classic example, when there is one: the book, its author and the lines about it.
+  if body ? 'example' and jsonb_typeof(body -> 'example') = 'object' then
+    problems := problems
+      || public.cms_text_problem(body -> 'example' ->> 'title', 'example.title', 120)
+      || public.cms_text_problem(body -> 'example' ->> 'author', 'example.author', 80)
+      || public.cms_text_problem(body -> 'example' ->> 'text', 'example.text', 600);
+  end if;
+  -- Step 2: "Try it" is required: a short exercise with its minutes (the board A13).
+  problems := problems
+    || public.cms_text_problem(body -> 'tryIt' ->> 'title', 'tryIt.title', 80)
+    || public.cms_text_problem(body -> 'tryIt' ->> 'text', 'tryIt.text', 800);
+  if coalesce(body -> 'tryIt' ->> 'minutes', '') !~ '^[0-9]{1,2}$'
+    or (body -> 'tryIt' ->> 'minutes')::integer not between 1 and 60 then
+    problems := problems || 'tryIt.minutes:invalid'::text;
+  end if;
+  -- Step 3: up to three related guides, by address.
+  if body ? 'related' and (jsonb_typeof(body -> 'related') <> 'array' or jsonb_array_length(body -> 'related') > 3) then
+    problems := problems || 'related:invalid'::text;
+  end if;
+  -- Step 4: the date the guide is next checked (the "Due for review" tab, GUIDES-4).
+  if coalesce(body ->> 'reviewBy', '') !~ '^\d{4}-\d{2}-\d{2}$' then
+    problems := problems || 'reviewBy:empty'::text;
+  end if;
+  return array_remove(problems, null);
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."cms_guide_extra_problems"("body" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_extra_problems"("body" "jsonb") IS 'Internal: a guide''s classic example, Try it, related guides and review date (GUIDES-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_guide_kind_problems"("content_kind" "text", "body" "jsonb") RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+begin
+  -- Step 1: a guide has its own list.
+  if content_kind = 'guide' then
+    return public.cms_guide_problems(body);
+  end if;
+  -- Step 2: an area: its title, the line under it and its place among the areas.
+  if content_kind = 'guide_area' then
+    return array_remove(array[
+      public.cms_text_problem(body ->> 'title', 'title', 60),
+      public.cms_text_problem(body ->> 'summary', 'summary', 200),
+      case when coalesce(body ->> 'order', '') !~ '^[0-9]{1,3}$' then 'order:invalid' end
+    ], null) || public.cms_search_problems(body -> 'search');
+  end if;
+  -- Step 3: an author: their name, a role line and a short bio. No photo (board A15).
+  return array_remove(array[
+    public.cms_text_problem(body ->> 'name', 'name', 60),
+    public.cms_text_problem(body ->> 'role', 'role', 80),
+    public.cms_text_problem(body ->> 'bio', 'bio', 400)
+  ], null);
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."cms_guide_kind_problems"("content_kind" "text", "body" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_kind_problems"("content_kind" "text", "body" "jsonb") IS 'Internal: what stops a guide, guide area or guide author from being published (GUIDES-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_guide_problems"("body" "jsonb") RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  problems text[] := array[]::text[];
+begin
+  -- Step 1: the words: title, card line, the line under the title (optional) and the intro.
+  problems := problems
+    || public.cms_text_problem(body ->> 'title', 'title', 80)
+    || public.cms_text_problem(body ->> 'summary', 'summary', 140)
+    || public.cms_text_problem(body ->> 'intro', 'intro', 1500)
+    || public.cms_link_problems(body ->> 'intro', null, 'intro');
+  if char_length(coalesce(body ->> 'subtitle', '')) > 200 then
+    problems := problems || 'subtitle:too_long'::text;
+  end if;
+  -- Step 2: where it sits: a live area, a level, its place in the area and its reading minutes.
+  if not exists (
+    select 1 from public.cms_live_versions('guide_area') as areas
+    where areas.entry_key = body ->> 'area' and areas.entry_key <> 'home'
+  ) then
+    problems := problems || 'area:unknown'::text;
+  end if;
+  if coalesce(body ->> 'level', '') not in ('first_steps', 'going_further') then
+    problems := problems || 'level:empty'::text;
+  end if;
+  if coalesce(body ->> 'order', '') !~ '^[0-9]{1,3}$' then
+    problems := problems || 'order:invalid'::text;
+  end if;
+  if coalesce(body ->> 'minutes', '') !~ '^[0-9]{1,2}$' or (body ->> 'minutes')::integer not between 1 and 30 then
+    problems := problems || 'minutes:invalid'::text;
+  end if;
+  -- Step 3: a live author (a real person, never a made-up one; spec, search research).
+  if not exists (
+    select 1 from public.cms_live_versions('guide_author') as authors
+    where authors.entry_key = body ->> 'author'
+  ) then
+    problems := problems || 'author:unknown'::text;
+  end if;
+  -- Step 4: the steps, the optional parts and the search fields.
+  problems := problems || public.cms_guide_steps_problems(body -> 'steps')
+    || public.cms_guide_extra_problems(body)
+    || public.cms_search_problems(body -> 'search');
+  return array_remove(problems, null);
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."cms_guide_problems"("body" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_problems"("body" "jsonb") IS 'Internal: what stops a writing guide from being published (GUIDES-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_guide_steps_problems"("steps" "jsonb") RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := array[]::text[];
+  step jsonb;
+  place integer := 0;
+begin
+  -- Step 1: a list of one to ten steps.
+  if steps is null or jsonb_typeof(steps) <> 'array' or jsonb_array_length(steps) = 0 then
+    return array['steps:empty'];
+  end if;
+  if jsonb_array_length(steps) > 10 then
+    problems := problems || 'steps:too_many'::text;
+  end if;
+  -- Step 2: each step's heading and body.
+  for step in select value from jsonb_array_elements(steps) loop
+    place := place + 1;
+    problems := problems
+      || public.cms_text_problem(step ->> 'heading', 'steps.' || place || '.heading', 120)
+      || public.cms_text_problem(step ->> 'body', 'steps.' || place || '.body', 2000)
+      || public.cms_link_problems(step ->> 'body', null, 'steps.' || place || '.body');
+  end loop;
+  return array_remove(problems, null);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."cms_guide_steps_problems"("steps" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_guide_steps_problems"("steps" "jsonb") IS 'Internal: a guide''s numbered steps, one to ten, each with a heading and a body (GUIDES-1).';
 
 
 
@@ -22676,8 +23090,14 @@ CREATE OR REPLACE FUNCTION "public"."cms_link_problems"("markdown" "text", "mark
       where pages.slug = substring(links.address from '^/c/([a-z0-9-]+)')
         and pages.archived_at is null
     )
+    -- A guide must exist, live or drafted (GUIDES-1).
+    when links.address ~ '^/guides/[a-z0-9-]+/[a-z0-9-]+/?$' then not exists (
+      select 1 from public.cms_versions as versions
+      where versions.content_kind = 'guide'
+        and versions.entry_key = substring(links.address from '^/guides/[a-z0-9-]+/([a-z0-9-]+)')
+    )
     -- Otherwise the path must start with one of the app's public addresses.
-    else links.address !~ '^/(help|legal(/[a-z-]+)?|discover|sign-up|sign-in|contact|report|write|settings|moderator-mail|my-reports|s/[a-z0-9-]+|u/[A-Za-z0-9._-]+)?/?(#[a-z0-9-]+)?$'
+    else links.address !~ '^/(help|guides(/[a-z0-9-]+)?|legal(/[a-z-]+)?|discover|sign-up|sign-in|contact|report|write|settings|moderator-mail|my-reports|s/[a-z0-9-]+|u/[A-Za-z0-9._-]+)?/?(#[a-z0-9-]+)?$'
   end;
 $_$;
 
@@ -22685,7 +23105,7 @@ $_$;
 ALTER FUNCTION "public"."cms_link_problems"("markdown" "text", "market" "text", "field_name" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."cms_link_problems"("markdown" "text", "market" "text", "field_name" "text") IS 'Internal: links to our own pages that don''t exist (S1-E11-12).';
+COMMENT ON FUNCTION "public"."cms_link_problems"("markdown" "text", "market" "text", "field_name" "text") IS 'Internal: links to our own pages that don''t exist (S1-E11-12; guides GUIDES-1).';
 
 
 
@@ -25012,6 +25432,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_held_tables"() RETURNS TABLE("t
     ('copied_work_notes', true, null),
     ('data_requests', true, null),
     ('featured_picks', false, 'user_id is the staff member who picked a story for Featured this week, not data about their account; the writer is told by a notification, which is in their export'),
+    ('guide_reviews', false, 'user_id is the staff member who asked for a guide''s review, not data about their account; the guide itself is staff-written site copy'),
     ('interface_text_overrides', false, 'user_id is the admin who edited interface text, not data about their account'),
     ('list_page_backgrounds', false, 'user_id is the admin who chose a genre or tag page background, not data about their account'),
     ('list_page_lines', false, 'user_id is the admin who wrote the line under a genre or tag page''s title, not data about their account'),
@@ -42137,6 +42558,24 @@ COMMENT ON FUNCTION "public"."publish_due_chapters"() IS 'The every-minute job: 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."published_guides"("visitor_country" "text" DEFAULT NULL::"text", "wanted_language" "text" DEFAULT NULL::"text", "wanted_area" "text" DEFAULT NULL::"text") RETURNS TABLE("entry_key" "text", "language_code" "text", "content" "jsonb", "updated_on" "date")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select live.entry_key, live.language_code, live.content - 'reviewBy', live.show_from
+  from public.website_content('guide', visitor_country, wanted_language) as live
+  where wanted_area is null or live.content ->> 'area' = wanted_area
+  order by live.content ->> 'area', (live.content ->> 'order')::integer, live.entry_key;
+$$;
+
+
+ALTER FUNCTION "public"."published_guides"("visitor_country" "text", "wanted_language" "text", "wanted_area" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."published_guides"("visitor_country" "text", "wanted_language" "text", "wanted_area" "text") IS 'The live writing guides for a visitor''s country and language, English when a translation is missing; never drafts (GUIDES-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."published_interface_text"("wanted_locale" "text") RETURNS TABLE("text_key" "text", "text" "text")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -47302,6 +47741,32 @@ ALTER FUNCTION "public"."require_free_story"("target_story_id" "uuid") OWNER TO 
 
 
 COMMENT ON FUNCTION "public"."require_free_story"("target_story_id" "uuid") IS 'Refuses a story that is not the writer''s own, or is already in a series (PREMIUM-2a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."require_guides_staff"("publishing" boolean) RETURNS "void"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: drafting and reviewing need the Guides area (owner, admin, content editor).
+  if not public.staff_may('guides', 'act') then
+    raise exception 'Only staff with the Guides area can write guides.'
+      using errcode = 'insufficient_privilege', hint = 'not_allowed';
+  end if;
+  -- Step 2: publishing needs the publishing area too (owner and admin; Robert, 28 Nov 2026).
+  if publishing and not public.staff_may('guides_publish', 'act') then
+    raise exception 'Only the owner and admins can publish guides.'
+      using errcode = 'insufficient_privilege', hint = 'not_allowed_to_publish';
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."require_guides_staff"("publishing" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."require_guides_staff"("publishing" boolean) IS 'Internal: refuses anyone who may not write guides, or publish them (GUIDES-1).';
 
 
 
@@ -62392,7 +62857,10 @@ begin
     from chosen
     left join english on english.entry_key = chosen.entry_key
   )
-  select shown.entry_key, shown.market_code, shown.language_code, shown.content, shown.show_from, shown.show_until
+  -- Step 4: a guide's review date is for staff only (GUIDES-4 "Due for review"): it never leaves.
+  select shown.entry_key, shown.market_code, shown.language_code,
+    case when wanted_kind = 'guide' then shown.content - 'reviewBy' else shown.content end,
+    shown.show_from, shown.show_until
   from judged
   join chosen on chosen.entry_key = judged.judged_key
   left join english on english.entry_key = judged.judged_key
@@ -65837,6 +66305,29 @@ The bookshop genres a writer picks for a story, with English and Romanian names;
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."guide_reviews" (
+    "version_id" "uuid" NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "reviewer_user_id" "uuid",
+    "state" "text" DEFAULT 'waiting'::"text" NOT NULL,
+    "note_text" "text",
+    "reviewed_at" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "guide_reviews_note_fits" CHECK ((("note_text" IS NULL) OR ("char_length"("note_text") <= 1000))),
+    CONSTRAINT "guide_reviews_sent_back_has_a_note" CHECK ((("state" <> 'sent_back'::"text") OR ("btrim"(COALESCE("note_text", ''::"text")) <> ''::"text"))),
+    CONSTRAINT "guide_reviews_state_is_known" CHECK (("state" = ANY (ARRAY['waiting'::"text", 'approved'::"text", 'sent_back'::"text"])))
+);
+
+
+ALTER TABLE "public"."guide_reviews" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."guide_reviews" IS 'kind: staff
+The review of one guide draft: who asked, who approved it or sent it back with a note, and when (GUIDES-1, GUIDES-4). Content editors draft and review; the author never approves their own guide. Written only by the admin_*guide* functions.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."home_comment_picks" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -68698,6 +69189,11 @@ ALTER TABLE ONLY "public"."genres"
 
 
 
+ALTER TABLE ONLY "public"."guide_reviews"
+    ADD CONSTRAINT "guide_reviews_pkey" PRIMARY KEY ("version_id");
+
+
+
 ALTER TABLE ONLY "public"."home_comment_picks"
     ADD CONSTRAINT "home_comment_picks_pkey" PRIMARY KEY ("id");
 
@@ -70239,6 +70735,14 @@ CREATE INDEX "forums_rules_thread_id_fk_idx" ON "public"."forums" USING "btree" 
 
 
 
+CREATE INDEX "guide_reviews_reviewer_user_id_idx" ON "public"."guide_reviews" USING "btree" ("reviewer_user_id");
+
+
+
+CREATE INDEX "guide_reviews_user_id_idx" ON "public"."guide_reviews" USING "btree" ("user_id");
+
+
+
 CREATE INDEX "home_comment_picks_by_reader" ON "public"."home_comment_picks" USING "btree" ("user_id") WHERE ("deleted_at" IS NULL);
 
 
@@ -71672,6 +72176,10 @@ CREATE OR REPLACE TRIGGER "forums_set_updated_at" BEFORE UPDATE ON "public"."for
 
 
 CREATE OR REPLACE TRIGGER "genres_set_updated_at" BEFORE UPDATE ON "public"."genres" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "guide_reviews_set_updated_at" BEFORE UPDATE ON "public"."guide_reviews" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
 
@@ -73420,6 +73928,21 @@ ALTER TABLE ONLY "public"."forums"
 
 ALTER TABLE ONLY "public"."forums"
     ADD CONSTRAINT "forums_space_id_fkey" FOREIGN KEY ("space_id") REFERENCES "public"."spaces"("id");
+
+
+
+ALTER TABLE ONLY "public"."guide_reviews"
+    ADD CONSTRAINT "guide_reviews_reviewer_user_id_fkey" FOREIGN KEY ("reviewer_user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."guide_reviews"
+    ADD CONSTRAINT "guide_reviews_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."guide_reviews"
+    ADD CONSTRAINT "guide_reviews_version_id_fkey" FOREIGN KEY ("version_id") REFERENCES "public"."cms_versions"("id") ON DELETE CASCADE;
 
 
 
@@ -75247,6 +75770,14 @@ COMMENT ON POLICY "client_errors_select_admin" ON "public"."client_errors" IS 'A
 ALTER TABLE "public"."cms_versions" ENABLE ROW LEVEL SECURITY;
 
 
+CREATE POLICY "cms_versions_select_guides_staff" ON "public"."cms_versions" FOR SELECT TO "authenticated" USING ((("content_kind" = ANY (ARRAY['guide'::"text", 'guide_area'::"text", 'guide_author'::"text"])) AND ( SELECT "public"."staff_may"('guides'::"text", 'view'::"text") AS "staff_may")));
+
+
+
+COMMENT ON POLICY "cms_versions_select_guides_staff" ON "public"."cms_versions" IS 'Allows owner, admin and content editor, in a staff session, to read every guide, guide area and guide author version (GUIDES-1).';
+
+
+
 CREATE POLICY "cms_versions_select_staff" ON "public"."cms_versions" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('website_cms'::"text", 'view'::"text") AS "staff_may"));
 
 
@@ -75684,6 +76215,17 @@ CREATE POLICY "genres_select_public" ON "public"."genres" FOR SELECT TO "authent
 
 
 COMMENT ON POLICY "genres_select_public" ON "public"."genres" IS 'Allows anyone to read the genres; an 18+ genre only for someone old enough to read 18+ stories (rule 18, age_band()).';
+
+
+
+ALTER TABLE "public"."guide_reviews" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "guide_reviews_select_staff" ON "public"."guide_reviews" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('guides'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+COMMENT ON POLICY "guide_reviews_select_staff" ON "public"."guide_reviews" IS 'Allows owner, admin and content editor, in a staff session, to read guide reviews; nobody else (GUIDES-1).';
 
 
 
@@ -77974,6 +78516,11 @@ GRANT ALL ON FUNCTION "public"."admin_publish_contest_results"("target_contest_i
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_publish_guide"("version_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_publish_guide"("version_id" "uuid") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_publish_interface_text"("version_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_publish_interface_text"("version_id" "uuid") TO "authenticated";
 
@@ -78102,6 +78649,11 @@ GRANT ALL ON FUNCTION "public"."admin_request_customisation_change"("item" "text
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_request_guide_review"("version_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_request_guide_review"("version_id" "uuid") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_request_report_details"("report_reference" "text", "question" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_request_report_details"("report_reference" "text", "question" "text") TO "authenticated";
 
@@ -78119,6 +78671,11 @@ GRANT ALL ON FUNCTION "public"."admin_reset_pen_name"("target_user_id" "uuid", "
 
 REVOKE ALL ON FUNCTION "public"."admin_restore_cms_version"("version_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_restore_cms_version"("version_id" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_restore_guide_version"("version_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_restore_guide_version"("version_id" "uuid") TO "authenticated";
 
 
 
@@ -78149,6 +78706,11 @@ GRANT ALL ON FUNCTION "public"."admin_reveal_email"("target_user_id" "uuid") TO 
 
 REVOKE ALL ON FUNCTION "public"."admin_reveal_ticket_email"("ticket_number" bigint) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_reveal_ticket_email"("ticket_number" bigint) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_review_guide"("version_id" "uuid", "approved" boolean, "review_note" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_review_guide"("version_id" "uuid", "approved" boolean, "review_note" "text") TO "authenticated";
 
 
 
@@ -78209,6 +78771,11 @@ GRANT ALL ON FUNCTION "public"."admin_save_custom_role"("target_role_id" "uuid",
 
 REVOKE ALL ON FUNCTION "public"."admin_save_forum"("forum_id" "uuid", "parent_id" "uuid", "slug" "text", "sort_position" integer, "is_pinned" boolean, "accent" "public"."forum_accent", "names" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_save_forum"("forum_id" "uuid", "parent_id" "uuid", "slug" "text", "sort_position" integer, "is_pinned" boolean, "accent" "public"."forum_accent", "names" "jsonb") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_save_guide_draft"("content_kind" "text", "entry_key" "text", "language_code" "text", "new_content" "jsonb", "new_show_from" "date") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_save_guide_draft"("content_kind" "text", "entry_key" "text", "language_code" "text", "new_content" "jsonb", "new_show_from" "date") TO "authenticated";
 
 
 
@@ -78565,6 +79132,11 @@ GRANT ALL ON FUNCTION "public"."admin_unmatched_notices"() TO "authenticated";
 
 REVOKE ALL ON FUNCTION "public"."admin_unpublish_classic"("target_story_id" "uuid", "reason_given" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_unpublish_classic"("target_story_id" "uuid", "reason_given" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_unpublish_guide"("content_kind" "text", "entry_key" "text", "language_code" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_unpublish_guide"("content_kind" "text", "entry_key" "text", "language_code" "text") TO "authenticated";
 
 
 
@@ -79763,6 +80335,22 @@ REVOKE ALL ON FUNCTION "public"."cms_entry_problem"("wanted_kind" "text", "wante
 
 
 REVOKE ALL ON FUNCTION "public"."cms_fill_empty"("wanted" "jsonb", "fallback" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_guide_extra_problems"("body" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_guide_kind_problems"("content_kind" "text", "body" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_guide_problems"("body" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_guide_steps_problems"("steps" "jsonb") FROM PUBLIC;
 
 
 
@@ -82483,6 +83071,12 @@ REVOKE ALL ON FUNCTION "public"."publish_due_chapters"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."published_guides"("visitor_country" "text", "wanted_language" "text", "wanted_area" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."published_guides"("visitor_country" "text", "wanted_language" "text", "wanted_area" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."published_guides"("visitor_country" "text", "wanted_language" "text", "wanted_area" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."published_interface_text"("wanted_locale" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."published_interface_text"("wanted_locale" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."published_interface_text"("wanted_locale" "text") TO "authenticated";
@@ -83156,6 +83750,10 @@ REVOKE ALL ON FUNCTION "public"."require_free_ad_slot"("wanted_slot_key" "text",
 
 
 REVOKE ALL ON FUNCTION "public"."require_free_story"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."require_guides_staff"("publishing" boolean) FROM PUBLIC;
 
 
 
@@ -85708,6 +86306,11 @@ GRANT SELECT ON TABLE "public"."forums" TO "authenticated";
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."genres" TO "service_role";
 GRANT SELECT ON TABLE "public"."genres" TO "anon";
 GRANT SELECT ON TABLE "public"."genres" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."guide_reviews" TO "service_role";
+GRANT SELECT ON TABLE "public"."guide_reviews" TO "authenticated";
 
 
 

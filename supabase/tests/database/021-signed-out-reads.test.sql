@@ -184,6 +184,8 @@ select results_eq(
        -- genres stay hidden from a visitor, as from anyone too young for 18+ (rule 18).
        ('genres', (select count(*) from public.genres
                    where minimum_rating = 'all_ages' or public.rating_allows(minimum_rating))),
+       -- Guide reviews: staff with the Guides area only; visitors read published_guides() (GUIDES-1).
+       ('guide_reviews', 0::bigint),
        -- Home page comment picks: the reader's own and featured staff's; visitors get the card through a function (GAPS-13).
        ('home_comment_picks', 0::bigint),
        -- Our own house ads: owner and admin only (SPONSORS-e1).

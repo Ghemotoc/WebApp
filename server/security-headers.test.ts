@@ -67,6 +67,11 @@ describe('security headers', () => {
     expect(headers['Permissions-Policy']).toContain('browsing-topics=()');
   });
 
+  it('reserves text and data mining rights on every address (EU directive 2019/790, art. 4(3))', () => {
+    expect(securityHeaders('')['tdm-reservation']).toBe('1');
+    expect(cloudflareHeadersFile('')).toContain('  tdm-reservation: 1');
+  });
+
   it('writes a Cloudflare _headers file that covers every address', () => {
     const file = cloudflareHeadersFile('https://abc.supabase.co');
     expect(file.split('\n')).toContain('/*');
