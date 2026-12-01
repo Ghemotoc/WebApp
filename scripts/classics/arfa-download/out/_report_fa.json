@@ -4658,5 +4658,12 @@
   "missing": 72,
   "characters": 21401104,
   "words": 4466424
- }
+ },
+ "removed_chapters_after_review": [
+  {
+   "id": "fa-the-ruba-iyat-foroughi-and-ghani-edition",
+   "chapter": "مقدمه",
+   "why": "editors' introduction"
+  }
+ ]
 }

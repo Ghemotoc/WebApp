@@ -2441,5 +2441,12 @@
   "missing": 140,
   "characters": 9158399,
   "words": 1596990
- }
+ },
+ "removed_chapters_after_review": [
+  {
+   "id": "ar-the-book-of-misers",
+   "chapter": "فهرس",
+   "why": "table of contents (furniture)"
+  }
+ ]
 }
