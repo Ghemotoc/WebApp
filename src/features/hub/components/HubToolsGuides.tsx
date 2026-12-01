@@ -1,32 +1,30 @@
 /**
  * HubToolsGuides: the right of "Tools for the next chapter" on the Home page (board A01, Robert's
- * review of 25 Nov 2026): up to four quiet rows on the dark band, each a title over one line such
- * as "Guide · 6 min · Start late, end early, and give readers one question to carry.", and, when a
- * live session is coming up, a last row "Live: <title>" over "Workshop · Thursday 18:00 · <place>".
+ * review of 25 Nov 2026): three quiet rows on the dark band, each a writing guide's title over one
+ * line such as "Guide · 6 min · Start late, end early, and give readers one question to carry.",
+ * and, when a live session is coming up, a last row "Live: <title>" over "Workshop · Thursday
+ * 18:00 · <place>". With no guide and no session the column is left out (GUIDES-5).
  *
  * Where the words come from, so staff change them without an engineer:
- * - the guides are the CMS's how-to help pages (admin site › Website › Help pages): the title,
- *   the reading time worked out from the body, and the page's search description (its "Search and
- *   share" fields) as the one-line summary, left out while it is empty;
+ * - the guides are writing guides staff picked for Home (admin site › Guides, "Also show on",
+ *   GUIDES-5): the title, the minutes to read and the card line; never a help page;
  * - the live session is the next one staff listed (admin site › Writers' hub › Live sessions),
  *   shown only to members old enough for it (GAPS-12h; the server filters).
- * Who shows it: HubToolsSection. What it calls: useWebsiteContent (the help pages), howToGuides,
+ * Who shows it: HubToolsSection. What it calls: usePickedGuides (the guides feature),
  * useHubSessions and sessionStartParts.
  */
 import { Link } from 'react-router';
 
-import { useWebsiteContent } from '@/features/website/hooks/useWebsiteContent';
+import { usePickedGuides } from '@/features/guides/hooks/usePickedGuides';
 import { withBrand } from '@/features/website/lib/brandText';
-import { helpPageContentSchema } from '@/schemas/websiteContent';
 
 import { useHubSessions } from '../hooks/useHubSessions';
-import { guideReadingMinutes, howToGuides } from '../lib/howToGuides';
 import { sessionStartParts } from '../lib/sessionTime';
 import { useHubTranslation } from '../registerHubTranslations';
 import { languageAttributes } from '@/lib/text-direction';
 
-/** Four rows in all, as the board draws: three guides and a session, or four guides. */
-const rowsShown = 4;
+/** Three staff-picked guides (GUIDES-5), then the next live session when there is one. */
+const guidesShown = 3;
 
 /** One row's words and where it leads. */
 interface ToolRow {
@@ -50,26 +48,21 @@ const rowClasses =
  */
 function useGuideRows(): { rows: ToolRow[]; isLoaded: boolean } {
   const { t } = useHubTranslation();
-  const pages = useWebsiteContent('help_page', helpPageContentSchema);
-  const guides = howToGuides(pages.entries);
-  const rows = guides.map((guide) => {
-    // Step 1: the kind and the reading time, then the summary staff wrote, when there is one.
-    const parts = [
-      t('hub.guides.kind'),
-      t('hub.guides.minutesShort', { count: guideReadingMinutes(guide.content.body) }),
-    ];
-    const summary = guide.content.search?.description ?? '';
-    if (summary !== '') parts.push(withBrand(summary));
+  const picks = usePickedGuides('home', guidesShown);
+  const rows = picks.guides.map((guide) => {
+    // Step 1: the kind and the minutes to read, then the card line staff wrote.
+    const parts = [t('hub.guides.kind'), t('hub.guides.minutesShort', { count: guide.minutes })];
+    if (guide.summary !== '') parts.push(withBrand(guide.summary));
     return {
-      key: guide.entryKey,
-      title: withBrand(guide.content.title),
+      key: guide.key,
+      title: withBrand(guide.title),
       line: parts.join(' · '),
-      href: `/help/${guide.entryKey}`,
+      href: guide.href,
       isOutside: false,
       lang: guide.languageCode,
     };
   });
-  return { rows, isLoaded: pages.isLoaded || pages.readFailed };
+  return { rows, isLoaded: picks.isLoaded };
 }
 
 /**
@@ -102,24 +95,22 @@ function useSessionRow(): ToolRow | null {
 /**
  * Renders the rows.
  *
- * @returns the section, or nothing until the guides have loaded
+ * @returns the section, or nothing until the guides have loaded or when there is nothing to list
  */
 export function HubToolsGuides() {
   const { t } = useHubTranslation();
   const guides = useGuideRows();
   const session = useSessionRow();
   if (!guides.isLoaded) return null;
-  // Step 1: the guides first, leaving the last place for the session when there is one.
-  const guideCount = session === null ? rowsShown : rowsShown - 1;
-  const rows = guides.rows.slice(0, guideCount);
-  if (session !== null) rows.push(session);
+  // Step 1: the guides first, then the session when there is one; nothing at all is left out.
+  const rows = session === null ? guides.rows : [...guides.rows, session];
+  if (rows.length === 0) return null;
   return (
     <section aria-labelledby="hub-guides" className="flex flex-col">
       {/* The section's name for screen readers; the visible heading is the tools section's. */}
       <h3 id="hub-guides" className="sr-only">
         {t('hub.guides.eyebrow')}
       </h3>
-      {rows.length === 0 && <p className="m-0 text-on-primary">{t('hub.guides.none')}</p>}
       <ul className="m-0 flex list-none flex-col gap-3 p-0">
         {rows.map((row) => (
           <li key={row.key} {...languageAttributes(row.lang)}>

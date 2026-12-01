@@ -9,6 +9,7 @@ import type { GuideContent } from '@/schemas/guides';
 import {
   arrangeGuides,
   nextGuidesFor,
+  pickedGuides,
   type GuideAreaEntry,
   type GuideEntry,
 } from './arrangeGuides';
@@ -79,5 +80,21 @@ describe('nextGuidesFor', () => {
       'a',
       'b',
     ]);
+  });
+});
+
+describe('pickedGuides (GUIDES-5)', () => {
+  it('keeps only the guides picked for the place, in order, up to the count', () => {
+    const picked = (key: string, picks: string[]) =>
+      entry(key, { picks } as unknown as GuideContent) as GuideEntry;
+    const guides = [
+      picked('one', ['home']),
+      picked('two', ['hub']),
+      picked('three', ['home', 'hub']),
+      picked('four', ['home']),
+    ];
+    expect(pickedGuides(guides, 'home', 2).map((item) => item.entryKey)).toEqual(['one', 'three']);
+    expect(pickedGuides(guides, 'hub', 4).map((item) => item.entryKey)).toEqual(['two', 'three']);
+    expect(pickedGuides(guides, 'guides_home', 3)).toEqual([]);
   });
 });
