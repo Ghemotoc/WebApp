@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T01:03Z",
+ "updated": "2026-12-01T01:34Z",
  "languages": {
   "de": {
    "works": 227,
@@ -29,11 +29,13 @@
   },
   "ca": {
    "works": 80,
-   "fetched": 0,
-   "missing": 0,
-   "not_tried_yet": 80,
+   "fetched": 77,
+   "missing": 3,
+   "not_tried_yet": 0,
    "errors_logged": 0,
-   "missing_reasons": {}
+   "missing_reasons": {
+    "scan index": 3
+   }
   },
   "gl": {
    "works": 52,
@@ -71,9 +73,9 @@
   },
   "et": {
    "works": 68,
-   "fetched": 0,
+   "fetched": 16,
    "missing": 0,
-   "not_tried_yet": 68,
+   "not_tried_yet": 52,
    "errors_logged": 0,
    "missing_reasons": {}
   },
@@ -303,11 +305,13 @@
   },
   "be": {
    "works": 302,
-   "fetched": 9,
-   "missing": 0,
-   "not_tried_yet": 293,
+   "fetched": 292,
+   "missing": 10,
+   "not_tried_yet": 0,
    "errors_logged": 0,
-   "missing_reasons": {}
+   "missing_reasons": {
+    "scans mostly not transcribed": 10
+   }
   },
   "tr": {
    "works": 27,
