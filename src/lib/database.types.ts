@@ -4916,6 +4916,62 @@ export type Database = {
         };
         Relationships: [];
       };
+      guide_reviews: {
+        Row: {
+          created_at: string;
+          note_text: string | null;
+          reviewed_at: string | null;
+          reviewer_user_id: string | null;
+          state: string;
+          updated_at: string;
+          user_id: string;
+          version_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          note_text?: string | null;
+          reviewed_at?: string | null;
+          reviewer_user_id?: string | null;
+          state?: string;
+          updated_at?: string;
+          user_id: string;
+          version_id: string;
+        };
+        Update: {
+          created_at?: string;
+          note_text?: string | null;
+          reviewed_at?: string | null;
+          reviewer_user_id?: string | null;
+          state?: string;
+          updated_at?: string;
+          user_id?: string;
+          version_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'guide_reviews_reviewer_user_id_fkey';
+            columns: ['reviewer_user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'guide_reviews_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'guide_reviews_version_id_fkey';
+            columns: ['version_id'];
+            isOneToOne: true;
+            referencedRelation: 'cms_versions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       home_comment_picks: {
         Row: {
           agreed_at: string | null;
@@ -12936,6 +12992,7 @@ export type Database = {
       admin_publish_classic: { Args: { target_story_id: string }; Returns: Json };
       admin_publish_cms_version: { Args: { version_id: string }; Returns: string };
       admin_publish_contest_results: { Args: { target_contest_id: string }; Returns: undefined };
+      admin_publish_guide: { Args: { version_id: string }; Returns: string };
       admin_publish_interface_text: { Args: { version_id: string }; Returns: string };
       admin_publish_landing_page: { Args: { version_id: string }; Returns: string };
       admin_put_back_passage: {
@@ -13056,6 +13113,7 @@ export type Database = {
         Args: { item: string; reason: string; reference: string };
         Returns: string;
       };
+      admin_request_guide_review: { Args: { version_id: string }; Returns: undefined };
       admin_request_report_details: {
         Args: { question: string; report_reference: string };
         Returns: undefined;
@@ -13069,6 +13127,7 @@ export type Database = {
         Returns: boolean;
       };
       admin_restore_cms_version: { Args: { version_id: string }; Returns: string };
+      admin_restore_guide_version: { Args: { version_id: string }; Returns: string };
       admin_restore_interface_text: { Args: { version_id: string }; Returns: string };
       admin_restore_item: {
         Args: { reason_given: string; target_item_id: string };
@@ -13081,6 +13140,10 @@ export type Database = {
       };
       admin_reveal_email: { Args: { target_user_id: string }; Returns: string };
       admin_reveal_ticket_email: { Args: { ticket_number: number }; Returns: string };
+      admin_review_guide: {
+        Args: { approved: boolean; review_note?: string; version_id: string };
+        Returns: undefined;
+      };
       admin_review_sponsor_campaign: {
         Args: {
           confirmed_checks: string[];
@@ -13154,6 +13217,16 @@ export type Database = {
           parent_id: string;
           slug: string;
           sort_position: number;
+        };
+        Returns: string;
+      };
+      admin_save_guide_draft: {
+        Args: {
+          content_kind: string;
+          entry_key: string;
+          language_code: string;
+          new_content: Json;
+          new_show_from?: string;
         };
         Returns: string;
       };
@@ -13604,6 +13677,10 @@ export type Database = {
       admin_unpublish_classic: {
         Args: { reason_given: string; target_story_id: string };
         Returns: Json;
+      };
+      admin_unpublish_guide: {
+        Args: { content_kind: string; entry_key: string; language_code: string };
+        Returns: undefined;
       };
       admin_update_support_ticket: {
         Args: { changes: Json; ticket_number: number };
@@ -14954,6 +15031,10 @@ export type Database = {
         Returns: string;
       };
       cms_fill_empty: { Args: { fallback: Json; wanted: Json }; Returns: Json };
+      cms_guide_extra_problems: { Args: { body: Json }; Returns: string[] };
+      cms_guide_kind_problems: { Args: { body: Json; content_kind: string }; Returns: string[] };
+      cms_guide_problems: { Args: { body: Json }; Returns: string[] };
+      cms_guide_steps_problems: { Args: { steps: Json }; Returns: string[] };
       cms_home_page_problems: { Args: { page: Json }; Returns: string[] };
       cms_is_fully_translated: {
         Args: { english_page: Json; translation: Json };
@@ -17712,6 +17793,15 @@ export type Database = {
         Returns: Json;
       };
       publish_due_chapters: { Args: Record<PropertyKey, never>; Returns: number };
+      published_guides: {
+        Args: { visitor_country?: string; wanted_area?: string; wanted_language?: string };
+        Returns: {
+          content: Json;
+          entry_key: string;
+          language_code: string;
+          updated_on: string;
+        }[];
+      };
       published_interface_text: {
         Args: { wanted_locale: string };
         Returns: {
@@ -18370,6 +18460,7 @@ export type Database = {
         Returns: undefined;
       };
       require_free_story: { Args: { target_story_id: string }; Returns: undefined };
+      require_guides_staff: { Args: { publishing: boolean }; Returns: undefined };
       require_landing_page_staff: { Args: Record<PropertyKey, never>; Returns: undefined };
       require_live_profile: { Args: Record<PropertyKey, never>; Returns: string };
       require_mail_thread_for_staff: {
