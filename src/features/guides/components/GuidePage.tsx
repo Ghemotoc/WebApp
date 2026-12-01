@@ -7,9 +7,11 @@
  * steps with the classic example after the first, Try it, "Next" (two related guides), a link to
  * tell the team something is wrong (Contact us: guides are staff content, so there is no Report
  * button) and, for visitors only, the sign-up band. A guide address under the wrong area shows
- * GuideMissing; the server marks it noindex (server/guide-head.ts).
- * Who shows it: the router. What it calls: useGuides and the Guide* parts.
+ * GuideMissing; the server marks it noindex (server/guide-head.ts). Opening a guide counts
+ * guide_opened for it, once per guide shown (GUIDES-6; docs/analytics-events.md).
+ * Who shows it: the router. What it calls: useGuides, trackEvent and the Guide* parts.
  */
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
@@ -17,6 +19,7 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { CmsMarkdown } from '@/features/website/components/CmsMarkdown';
 import { WebsiteLink } from '@/features/website/components/WebsiteLink';
 import { withBrand } from '@/features/website/lib/brandText';
+import { trackEvent } from '@/lib/analytics/track';
 import { languageAttributes } from '@/lib/text-direction';
 
 import { useGuides, type GuidesState } from '../hooks/useGuides';
@@ -68,6 +71,10 @@ function GuideArticle({ guide, state }: { guide: GuideEntry; state: GuidesState 
   const area = state.areas.find((candidate) => candidate.entryKey === content.area);
   const author = state.authors.find((candidate) => candidate.entryKey === content.author);
   const answer = withBrand(content.subtitle.trim() || content.summary);
+  // Step 2: count the opening once for each guide shown (a daily total, no person).
+  useEffect(() => {
+    trackEvent('guide_opened', { guide: guide.entryKey });
+  }, [guide.entryKey]);
   return (
     <>
       <title>{tCommon('shell.pageTitle', { title: content.search?.title.trim() || title })}</title>
@@ -96,7 +103,7 @@ function GuideArticle({ guide, state }: { guide: GuideEntry; state: GuidesState 
           </WebsiteLink>
         </p>
       </article>
-      <GuideJoinBand />
+      <GuideJoinBand guideKey={guide.entryKey} />
     </>
   );
 }

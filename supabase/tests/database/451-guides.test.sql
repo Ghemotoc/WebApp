@@ -18,6 +18,10 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(26);
 
+-- The launch guides (guides6_launch_guides) are cleared inside this transaction, so these
+-- tests start from no guides at all; the rollback at the end brings them back.
+delete from public.cms_versions where content_kind in ('guide', 'guide_area', 'guide_author');
+
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
          set_config('request.jwt.claims', '{"sub": "' || persona_id || '", "role": "authenticated"}', true);

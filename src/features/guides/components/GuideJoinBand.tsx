@@ -7,21 +7,24 @@
  * them "Start a draft". The words are interface text in the locale files, so staff can change them
  * from Interface text (S1-E11-18). Text on the dark band is white (DoD, Robert 27 Nov 2026), and
  * its button takes the band's own first-button look (BandButtons' dark tone).
- * Who shows it: GuidePage. What it calls: useSession, useFeatureFlags.
+ * Pressing Join counts guide_signup_started for the guide (GUIDES-6; docs/analytics-events.md).
+ * Who shows it: GuidePage. What it calls: useSession, useFeatureFlags, trackEvent.
  */
 import { Link } from 'react-router';
 
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
+import { trackEvent } from '@/lib/analytics/track';
 
 import { useGuidesTranslation } from '../registerGuidesTranslations';
 
 /**
  * Renders the band, or nothing for a signed-in member.
  *
+ * @param props.guideKey - the guide's address, for the daily total of sign-ups it started
  * @returns the section or null
  */
-export function GuideJoinBand() {
+export function GuideJoinBand({ guideKey }: { guideKey: string }) {
   const { t } = useGuidesTranslation();
   const { userId } = useSession();
   const flags = useFeatureFlags();
@@ -42,6 +45,7 @@ export function GuideJoinBand() {
       <p className="m-0 type-long text-on-primary">{t('guides.joinLine')}</p>
       <Link
         to="/sign-up"
+        onClick={() => trackEvent('guide_signup_started', { guide: guideKey })}
         className="inline-flex h-11 items-center self-start rounded-full bg-gold px-6 type-label font-semibold text-on-gold no-underline band-first-on-dark hover:opacity-90"
       >
         {label}

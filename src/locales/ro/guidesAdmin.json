@@ -98,7 +98,8 @@
   "picks": {
     "guides_home": "Pagina ghidurilor: Începe aici",
     "home": "Acasă: Unelte pentru capitolul următor",
-    "hub": "Centrul scriitorilor: Ghiduri de scriere"
+    "hub": "Centrul scriitorilor: Ghiduri de scriere",
+    "write": "Pagina Scrie: Ghiduri pentru prima poveste"
   },
   "addStep": "Adaugă un pas",
   "removeStep": "Scoate",

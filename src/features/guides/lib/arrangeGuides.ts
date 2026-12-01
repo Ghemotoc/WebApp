@@ -101,8 +101,8 @@ export function nextGuidesFor(guide: GuideEntry, guides: GuideEntry[]): GuideEnt
  * The guides staff picked for one place in the app (GUIDES-5), in the Guides pages' order.
  *
  * @param guides - the arranged live guides (arrangeGuides().guides)
- * @param place - "home" (Home's "Tools for the next chapter"), "hub" (the Writers' hub) or
- *   "guides_home" (the Guides home's "Start here")
+ * @param place - "home" (Home's "Tools for the next chapter"), "hub" (the Writers' hub),
+ *   "guides_home" (the Guides home's "Start here") or "write" (the empty Write page, GUIDES-6)
  * @param count - how many at most
  * @returns the picked guides, at most `count`
  */

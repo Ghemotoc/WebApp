@@ -5,8 +5,9 @@
  * What it proves:
  * - one plain empty state: what the page is, why it is empty and "New story" as the page's one
  *   main button, with no buttons in the header and no reader numbers, followers graph or tables;
- * - "Open the Story Atlas" opens the Atlas, and the three guides open their help pages, each with
- *   its kind and minutes and its one line (CMS help pages, editable from Staff › Website);
+ * - "Open the Story Atlas" opens the Atlas, and the three guides open their guide pages, each with
+ *   its kind and minutes and its one line (the writing guides staff pick for the Write page in
+ *   Staff › Website › Guides, GUIDES-6);
  * - no "Join a class" in the page itself (it lives in the footer);
  * - a writer whose story has no chapter out yet sees the drafts list but still no figures, so
  *   nothing shows a row of zeros;
@@ -96,9 +97,10 @@ test.describe('Write with no story yet (board D04)', () => {
     const rows = guides.locator(':scope > ul > li');
     await expect(rows).toHaveCount(3);
     await expect(rows.nth(0).getByRole('link')).toHaveText('Your first chapter in 5 steps');
+    // The rows are the writing guides staff picked for the Write page (GUIDES-6).
     await expect(rows.nth(0).getByRole('link')).toHaveAttribute(
       'href',
-      '/help/first-story-1-first-chapter',
+      '/guides/start/your-first-chapter',
     );
     await expect(rows.nth(0).locator('.meta-line > li').first()).toHaveText('Guide');
     await expect(rows.nth(0).locator('.meta-line > li').nth(1)).toHaveText(/^\d+ min$/);
@@ -107,7 +109,6 @@ test.describe('Write with no story yet (board D04)', () => {
     );
     await expect(rows.nth(1).getByRole('link')).toHaveText('Show, then tell (a little)');
     await expect(rows.nth(2).getByRole('link')).toHaveText('Keeping the work yours');
-    await expect(rows.nth(2).locator('.meta-line > li').first()).toHaveText('Rights');
     // The brand name comes from the settings, never a fixed word in the CMS text.
     await expect(rows.nth(2)).not.toContainText('{{');
     await rows.nth(0).getByRole('link').click();

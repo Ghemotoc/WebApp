@@ -621,6 +621,7 @@
     },
     "guides": {
       "heading": "Guides for a first story",
+      "kind": "Guide",
       "minutes_one": "{{count}} min",
       "minutes_few": "{{count}} min",
       "minutes_other": "{{count}} min"

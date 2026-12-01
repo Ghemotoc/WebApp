@@ -621,6 +621,7 @@
     },
     "guides": {
       "heading": "Ghiduri pentru o primă poveste",
+      "kind": "Ghid",
       "minutes_one": "{{count}} min",
       "minutes_few": "{{count}} min",
       "minutes_other": "{{count}} min"

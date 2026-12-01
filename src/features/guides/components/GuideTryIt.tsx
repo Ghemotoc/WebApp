@@ -5,14 +5,16 @@
  * main button. A signed-in member gets "Start a draft", which opens a new private draft with the
  * exercise above it (/write/new?guide=<address>, GuideExerciseNote). A visitor gets "Join to try
  * it": sign-up remembers the same address (?next=), so the exercise waits for them in a new draft
- * once they are in (BOOKS-A10, rememberPathAfterSignUp).
- * Who shows it: GuidePage. What it calls: useSession, WebsiteLink.
+ * once they are in (BOOKS-A10, rememberPathAfterSignUp). Pressing the button counts
+ * guide_exercise_started for the guide (GUIDES-6; docs/analytics-events.md).
+ * Who shows it: GuidePage. What it calls: useSession, trackEvent.
  */
 import { Link } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { withBrand } from '@/features/website/lib/brandText';
+import { trackEvent } from '@/lib/analytics/track';
 import type { GuideTryIt as GuideTryItContent } from '@/schemas/guides';
 
 import { exerciseDraftPath } from '../lib/guideAddresses';
@@ -50,7 +52,11 @@ export function GuideTryIt({ tryIt, guideKey }: GuideTryItProps) {
       <p className="m-0 type-long text-ink">{withBrand(tryIt.text)}</p>
       {/* Step 2: the button and the line that says what it does. */}
       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <Link to={to} className={buttonClassName({ variant: 'primary' })}>
+        <Link
+          to={to}
+          className={buttonClassName({ variant: 'primary' })}
+          onClick={() => trackEvent('guide_exercise_started', { guide: guideKey })}
+        >
           {t(isMember ? 'guides.startDraft' : 'guides.joinToTry')}
         </Link>
         <p className="m-0 type-meta text-ink-muted">
