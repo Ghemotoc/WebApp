@@ -46,7 +46,8 @@
     "rank": "Rang:",
     "ourTeam": "{{productName}}:"
   },
-  "chapterOfStory": "capitolul {{position}} din {{story}}",
+  "chapterOfStory": "capitolul {{number}} din {{story}}",
+  "chapterOfStoryNamed": "{{kindInSentence}} din {{story}}",
   "what": {
     "newChapter": "a publicat {{where}}.",
     "commentOnChapter": "a comentat la {{where}}.",
@@ -68,6 +69,7 @@
     "readingReminder": "câteva minute de citit azi?",
     "storyFinished": "a terminat {{story}} și îți mulțumește că ai scris-o.",
     "storyCompleted": "a terminat {{story}}.",
+    "seriesNewBook": "a adăugat {{story}} într-o serie pe care o urmărești.",
     "spaceJoinRequest_one": "a cerut să intre în {{space}}.",
     "spaceJoinRequest_few": "au cerut să intre în {{space}}.",
     "spaceJoinRequest_other": "au cerut să intre în {{space}}.",
@@ -109,7 +111,8 @@
     "forumReply_one": "a răspuns în „{{title}}”.",
     "forumReply_few": "au răspuns în „{{title}}”.",
     "forumReply_other": "au răspuns în „{{title}}”.",
-    "assignmentDue": "„{{title}}” are termen în mai puțin de o zi."
+    "assignmentDue": "„{{title}}” are termen în mai puțin de o zi.",
+    "staffChangedProfile": "am schimbat {{detail}} contului."
   },
   "grouped": {
     "reactions_one": "{{count}} reacție",
@@ -133,7 +136,8 @@
     "reading_list": "raftul tău",
     "class_point_note": "notița ta trimisă cu puncte în clasă",
     "class_teacher_note": "notița ta de pe lucrarea unui elev",
-    "class_competition": "concursul clasei tale"
+    "class_competition": "concursul clasei tale",
+    "story_series": "numele seriei tale"
   },
   "decisions": {
     "no_action": "un moderator a verificat o raportare despre {{item}} și nu a luat nicio măsură, așa că nu se schimbă nimic.",
@@ -181,7 +185,8 @@
     "seeMyRank": "Vezi rangul",
     "seePrivacy": "Vezi setările de confidențialitate",
     "startExploring": "Începe să explorezi",
-    "openThread": "Deschide discuția"
+    "openThread": "Deschide discuția",
+    "openSettings": "Deschide Setările"
   },
   "unread": "Necitită",
   "empty": {
@@ -307,5 +312,14 @@
     "writer": "Scriitor",
     "storyteller": "Povestitor",
     "novelist": "Romancier"
+  },
+  "profileChangeDetails": {
+    "handle": "numele de utilizator al",
+    "pen_name": "pseudonimul",
+    "bio": "descrierea",
+    "avatar": "avatarul",
+    "country": "țara",
+    "locale": "limba",
+    "account": "datele"
   }
 }

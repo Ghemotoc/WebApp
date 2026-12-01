@@ -18,6 +18,7 @@ import { useLandingPageTranslation } from '../registerLandingPageTranslations';
 import { ContestResultsBlock } from './ContestResultsBlock';
 import { LandingBlockView } from './LandingBlockView';
 import { LandingHero } from './LandingHero';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the view needs. */
 interface LandingPageViewProps {
@@ -97,7 +98,7 @@ export function LandingPageView({
   const hero = content.blocks.find((block) => block.kind === 'hero');
   const rest = content.blocks.filter((block) => block.kind !== 'hero');
   return (
-    <article lang={language} className="flex flex-col gap-12">
+    <article {...languageAttributes(language)} className="flex flex-col gap-12">
       {hasEnded && <EndedLine pageType={pageType} takeDownOn={takeDownOn} language={language} />}
       {/* Step 2: the hero box with the page's one h1 and the live count (board A10). */}
       <LandingHero

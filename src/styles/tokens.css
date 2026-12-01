@@ -116,9 +116,10 @@
   --note-paper: #fff4cc;
   --on-note: #2a0e33;
   --primary: #48125d;
-  --on-primary: #fbf7ec;
+  /* Text on a plum fill is pure white (Robert, 27 Nov 2026), never cream. */
+  --on-primary: #ffffff;
   --chip-on: #48125d;
-  --chip-on-text: #fbf7ec;
+  --chip-on-text: #ffffff;
   /* The theme accent (buttons, active tab, bars, dots, switches, the logo): Lilac mist is plum.
      Bundle G2 sets one per theme (Robert, 7 Nov 2026, 17:52 and 18:44); at night it is a light
      Valentino #C4A6CE (23 Nov 2026). */
@@ -135,8 +136,9 @@
      keep their own accent gradient until CALM-2 makes every main button flat. */
   --plum-from: #48125d;
   --plum-to: #48125d;
-  /* Text on the main buttons: the website's cream in the main look, white elsewhere. */
-  --on-plum: #fbf7ec;
+  /* Text on the main buttons: pure white, as on every dark fill (Robert, 27 Nov 2026: text on a
+     dark background is always pure white; it replaces the website's cream #fbf7ec). */
+  --on-plum: #ffffff;
   /* Hover, press and current page: the brighter plum of the logo (GLASS-2). Every other look
      uses its own accent made a little lighter, as light as white text still reads at 4.5:1. */
   --plum-hover-from: #672786;
@@ -204,6 +206,7 @@
   --category-fiction: #4d1b5e;
   --category-poetry: #2e4a8c;
   --category-essays: #2f6b4f;
+  --category-plays: #8a3b46;
 
   /* Story paper: only where story text sits (reader, editor; rulebook 3). */
   --story-paper: #fffbf2;
@@ -268,7 +271,7 @@
    * so every rule that reads them goes flat at once. White text reads at 4.5:1 or more on each
    * (contrast-pairs.ts). Staff choosing their own band colours waits for GENRE-LOOK-1.
    */
-  --band-text: #fbf7ec;
+  --band-text: #ffffff;
   --band-plum-from: #48125d;
   --band-plum-to: #48125d;
   --band-sage-from: #005c42;
@@ -503,6 +506,7 @@
   --category-fiction: #4d1b5e;
   --category-poetry: #2e4a8c;
   --category-essays: #2f6b4f;
+  --category-plays: #8a3b46;
 }
 
 /*
@@ -715,7 +719,7 @@
   --logo: #a3205d;
 }
 
-/* Magic Coffin cream: page #faf2e4, button #9f1239 (Magic Coffin red). */
+/* Cream and cherry: page #faf2e4, button #9f1239 (cherry red). */
 [data-theme='light'][data-look='tmc'],
 [data-look-swatch='tmc'] {
   --paper: #faf2e4;
@@ -1410,12 +1414,13 @@
 /* Tailwind classes from the tokens: bg-paper, text-ink, border-control-border and so on. */
 @theme inline {
   /* Featured this week on Discover (S1-E5-10; board Discover): the board's dark plum card with
-   * light text, the same in both themes; #fbf7ec on #2a0e33 is about 16:1, on #672786 about 9:1. */
+   * pure white text, the same in both themes, the sub-lines included (Robert, 27 Nov 2026: text on a
+   * dark background is always #ffffff); white on #2a0e33 is about 17:1, on #672786 about 9.5:1. */
   --color-featured-from: #2a0e33;
   --color-featured-via: #481c5f;
   --color-featured-to: #672786;
-  --color-on-featured: #fbf7ec;
-  --color-on-featured-soft: #e5d7ea;
+  --color-on-featured: #ffffff;
+  --color-on-featured-soft: #ffffff;
   --color-paper: var(--paper);
   /* Cards paint the see-through glass; --surface stays the solid look-alike for the contrast test. */
   --color-surface: var(--surface-glass);
@@ -1477,8 +1482,13 @@
   /* Eyebrows use Inter, as the parent company's do (Robert, 6 Nov 2026; Cutive before). */
   --font-eyebrow: 'Inter Variable', 'Inter', system-ui, sans-serif;
   --font-hand: 'Playwrite CU Variable', 'Playwrite CU', cursive;
-  /* Story text in the reader and the editor (handoff: --font-story Literata; bundle G1). */
-  --font-story: 'Literata Variable', 'Literata', Georgia, serif;
+  /* Story text in the reader and the editor (handoff: --font-story Literata; bundle G1). Literata
+     has no Hebrew or Arabic letters, so a Hebrew, Yiddish, Arabic or Persian story falls through to
+     Noto Serif Hebrew and Noto Naskh Arabic (RTL-1); a browser fetches those files only for the
+     letters Literata lacks, so a Latin page downloads nothing more. */
+  --font-story:
+    'Literata Variable', 'Literata', 'Noto Serif Hebrew Variable', 'Noto Naskh Arabic Variable',
+    Georgia, serif;
   /* The dyslexia-friendly reading font (Robert, 7 Nov 2026, 18:16); its files load only when
      a reader picks it, because a browser fetches a font only once text uses it. */
   --font-dyslexia: 'OpenDyslexic', 'Comic Sans MS', sans-serif;

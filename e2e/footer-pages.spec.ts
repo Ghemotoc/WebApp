@@ -7,8 +7,10 @@
  * What it proves:
  * - a visitor opens "About the apps" from the footer and reads the page staff write at /c/apps;
  * - "For partners" opens /c/partners, whose last button leads to Contact us;
- * - both pages pass axe at 390, 768 and 1440 px, light and night, ro and en.
- * Test data: the two pages the migration seeds; nothing is written.
+ * - "About us" (bundle ABOUT-1) opens /c/about through /about, with the brand name filled in and
+ *   a last button to Contact us;
+ * - every page passes axe at 390, 768 and 1440 px, light and night, ro and en.
+ * Test data: the pages the migrations seed; nothing is written.
  */
 import { type Page } from '@playwright/test';
 import { expect, test } from './support/test';
@@ -46,7 +48,22 @@ test.describe('footer pages', () => {
     await expect(page).toHaveURL(/\/contact$/);
   });
 
-  for (const view of everyView(['/c/apps', '/c/partners'])) {
+  test('About us opens from the footer, names the product and ends with a button to Contact us', async ({
+    page,
+  }) => {
+    await openHomeInEnglish(page);
+    await page.getByRole('contentinfo').getByRole('link', { name: 'About us' }).click();
+    await expect(page).toHaveURL(/\/c\/about$/);
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'A home for writing and reading.' }),
+    ).toBeVisible();
+    // The stored {{productName}} token is filled in, never shown as it is stored.
+    await expect(page.getByRole('main')).not.toContainText('{{productName}}');
+    await page.getByRole('main').getByRole('link', { name: 'Contact us' }).click();
+    await expect(page).toHaveURL(/\/contact$/);
+  });
+
+  for (const view of everyView(['/c/apps', '/c/partners', '/c/about'])) {
     test(`axe: ${view.address} at ${view.width} px, ${view.theme}, ${view.language}`, async ({
       page,
     }) => {

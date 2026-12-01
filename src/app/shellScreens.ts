@@ -42,7 +42,6 @@ const focusScreens: readonly FocusScreenRule[] = [
   { pattern: '/forgot-password', titleKey: 'resetPassword', backTo: '/sign-in' },
   { pattern: '/reset-password', titleKey: 'resetPassword', backTo: '/sign-in' },
   { pattern: '/setup', titleKey: 'setUp', backTo: '/' },
-  { pattern: '/not-open', titleKey: 'notOpen', backTo: '/' },
   { pattern: '/age-check', titleKey: 'ageCheck', backTo: '/' },
   { pattern: '/age-check/return', titleKey: 'ageCheck', backTo: '/' },
   // Writing and planning.

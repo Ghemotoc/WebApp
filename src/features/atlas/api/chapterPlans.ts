@@ -68,6 +68,8 @@ export interface ChapterProgress {
   title: string;
   status: string;
   kind: ChapterKind;
+  /** How it is written: prose, play or poem (LAYOUTS-1; "Play · Draft" in the list). */
+  layout: string;
   wordCount: number;
   wordTarget: number | null;
 }
@@ -204,6 +206,7 @@ export async function fetchChapterProgress(
     title: string;
     status: string;
     kind: ChapterKind;
+    layout: string | null;
     word_count: number;
     word_target: number | null;
   }[];
@@ -213,22 +216,31 @@ export async function fetchChapterProgress(
     title: row.title,
     status: row.status,
     kind: row.kind,
+    // An older answer without it reads as prose, the column's default.
+    layout: row.layout ?? 'prose',
     wordCount: row.word_count,
     wordTarget: row.word_target,
   }));
 }
 
 /**
- * Reads the chapters a character is the point of view of or present in (S1-E17-12).
+ * Reads the chapters a character is the point of view of or present in (S1-E17-12), in the book
+ * the writer is in (PREMIUM-2b).
  *
+ * @param storySlug - the book the writer is in
  * @returns the chapters in reading order, or null when the character isn't the writer's
  * Errors: throws when the database can't be reached or answers something unexpected.
  */
 export async function fetchCharacterAppearances(
   client: AppSupabaseClient,
   characterId: string,
+  storySlug: string,
 ): Promise<CharacterAppearance[] | null> {
-  const answer = await client.rpc('character_appearances', { character_id: characterId });
+  // The book the writer is in: a series character's chapters are each book's own (PREMIUM-2b).
+  const answer = await client.rpc('character_appearances', {
+    character_id: characterId,
+    in_story_slug: storySlug,
+  });
   const data = readingAnswer(answer, 'read where the character appears');
   if (data === null) return null;
   const rows = data.chapters as {

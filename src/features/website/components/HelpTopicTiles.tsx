@@ -13,6 +13,7 @@ import type { HelpPageContent } from '@/schemas/websiteContent';
 import type { ParsedEntry } from '../hooks/useWebsiteContent';
 import { withBrand } from '../lib/brandText';
 import { WebsiteLink } from './WebsiteLink';
+import { languageAttributes } from '@/lib/text-direction';
 
 /**
  * Groups the pages by their section, keeping the sections in the order they first appear.
@@ -44,7 +45,7 @@ export function HelpTopicTiles({ pages }: { pages: ParsedEntry<HelpPageContent>[
       {pagesBySection(pages).map(([section, sectionPages]) => (
         <li
           key={section}
-          lang={sectionPages[0]?.languageCode}
+          {...languageAttributes(sectionPages[0]?.languageCode)}
           className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-surface p-6 shadow-card"
         >
           <h2 className="m-0 font-heading type-subheading font-bold text-ink-heading">

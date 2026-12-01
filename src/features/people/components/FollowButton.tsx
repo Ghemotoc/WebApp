@@ -1,7 +1,8 @@
 /**
  * FollowButton: "Follow" / "Following" for a writer, "Follow story" / "Following story" for a
  * story (story S1-E6-05; boards 6.1 Profile and 3.4 Story), "Follow Fantasy" for a genre (board
- * A06) and "Follow this tag" for a tag (board A09; BOOKS-A06 and BOOKS-A09).
+ * A06), "Follow this tag" for a tag (board A09; BOOKS-A06 and BOOKS-A09) and "Follow the series"
+ * on a series page (PREMIUM-2d).
  *
  * A toggle button: aria-pressed says whether the reader follows, and "Following" carries a tick
  * so the state never rests on colour alone (DoD pills and chips). It is always the quiet button;
@@ -11,8 +12,9 @@
  * Nothing shows while the target can't be seen (a block, a hidden story).
  * Unfollowing happens at once and offers "Undo" for 8 seconds in the shared undo note instead of
  * asking first (design books item 14).
- * Who uses it: ProfileHeader, the story page's writer card and StoryHeader.
- * What it calls: useFollow → follow_writer() / follow_story(), and useUndo for the note.
+ * Who uses it: ProfileHeader, the story page's writer card, StoryHeader and PublicSeriesPage.
+ * What it calls: useFollow → follow_writer() / follow_story() / follow_series(), and useUndo for
+ * the note.
  */
 import { usePeopleTranslation } from '../registerPeopleTranslations';
 import { Link } from 'react-router';
@@ -40,6 +42,8 @@ export interface FollowButtonProps {
  */
 function buttonTextKey(target: FollowTarget, isFollowing: boolean): string {
   if (target.kind === 'story') return isFollowing ? 'follow.followingStory' : 'follow.followStory';
+  if (target.kind === 'series')
+    return isFollowing ? 'follow.followingSeries' : 'follow.followSeries';
   // Board A06 names the genre on the button itself: "Follow Fantasy".
   if (target.kind === 'genre') return isFollowing ? 'follow.followingNamed' : 'follow.followNamed';
   if (target.kind === 'tag') return isFollowing ? 'follow.followingTag' : 'follow.followTag';

@@ -22,6 +22,7 @@ import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { BibleMarkdown } from './BibleMarkdown';
 import { PlanGuardPill } from './PlanGuardPill';
+import { ReaderSeriesLabel } from './ReaderSeriesLabel';
 
 /** What the page needs. */
 export interface PublicWorldEntryProps {
@@ -95,6 +96,7 @@ export function PublicWorldEntry({ plan, placed, base, isPreview }: PublicWorldE
         >
           {entry.title}
         </h2>
+        <ReaderSeriesLabel series={plan.series} fromSeries={entry.fromSeries} linksToSeries />
         {entry.showFrom !== null && (
           <div className="self-start">
             <PlanGuardPill guard={entry.showFrom} />

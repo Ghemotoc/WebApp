@@ -83,9 +83,10 @@ test.describe('every story in the admin site (S1-E11-07)', () => {
       'aria-pressed',
       'false',
     );
-    await page.getByLabel('Story language').selectOption('en');
+    // RTL-2: the language is typed (7,863 of them), and its chip's Remove clears the filter.
+    await page.getByLabel('Story language').fill('English (en)');
     await expect(page.getByText('1 story found.')).toBeVisible();
-    await page.getByLabel('Story language').selectOption('');
+    await page.getByRole('button', { name: 'Remove English (en)' }).click();
 
     // Open one story: its details and chapter list, never its words.
     await page.goto(`/staff/stories/${weatherStationId}`);

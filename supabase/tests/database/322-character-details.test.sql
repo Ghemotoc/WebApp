@@ -5,7 +5,7 @@
 --   story_cast() says where each sits;
 -- - a detail sits in one place: both a built-in and an own group, an unknown built-in group and an
 --   empty name are refused;
--- - at most 12 groups of the writer's own, while a 13th detail in an existing group is fine;
+-- - no cap of 12 groups of the writer's own (PREMIUM-1): a 13th group saves;
 -- - one name once in a place, capitals aside, while the same name in another place is fine; a
 --   group that differs only in capitals is the same group (break test, 10 Nov 2026);
 -- - a group is renamed on every detail in it, never onto another group's name (capitals aside),
@@ -76,12 +76,12 @@ select public.add_character_detail(pg_temp.slug(), 'Staff', null, 'MAGIC');
 select is(pg_temp.place_of('Staff'), 'own:Magic',
   'a group that differs only in capitals is the same group, under the spelling it has');
 
-/* ---------- 3. At most 12 groups of the writer's own ---------- */
+/* ---------- 3. No cap of 12 groups of the writer's own (PREMIUM-1) ---------- */
 
 select public.add_character_detail(pg_temp.slug(), 'Detail ' || number, null, 'Group ' || number)
 from generate_series(2, 12) as number;
-select is(pg_temp.refusal($$ select public.add_character_detail(pg_temp.slug(), 'One more', null, 'Group 13') $$),
-  '23514:too_many_groups', 'a 13th group is refused');
+select is(public.add_character_detail(pg_temp.slug(), 'One more', null, 'Group 13') ->> 'outcome', 'ok',
+  'a 13th group saves while premium is open to all');
 select is(public.add_character_detail(pg_temp.slug(), 'Familiar', null, 'Magic') ->> 'outcome', 'ok',
   'another detail in an existing group is still added');
 select is(pg_temp.refusal($$ select public.add_character_detail(pg_temp.slug(), 'familiar', null, 'magic') $$),

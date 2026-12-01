@@ -9,6 +9,7 @@
  */
 import { toPlace, type PlaceRow, type StoryPlace } from '@/features/library/api/library';
 import type { AppSupabaseClient } from '@/lib/supabase';
+import { chapterKindOf, kindPlaceFromRow, type ChapterKindPlace } from '@/lib/chapter-kinds';
 
 import { toListedStory, type ListedStory, type ListedStoryRow } from './storyLists';
 
@@ -18,6 +19,8 @@ export interface ContinueReadingCardData {
   place: StoryPlace;
   /** The number of a chapter that came out after the reader last read, or null. */
   newChapterNumber: number | null;
+  /** The same chapter by kind and number among chapters (CHAPTER-KINDS), or null. */
+  newChapterPlace: ChapterKindPlace | null;
 }
 
 /** The draft chapter saved most recently. */
@@ -29,6 +32,8 @@ export interface DraftCardData {
   title: string;
   /** The chapter's number in its story. */
   number: number;
+  /** CHAPTER-KINDS: its kind and number among chapters, for "Prologue, untitled". */
+  kindPlace: ChapterKindPlace;
   wordCount: number;
   savedAt: string;
 }
@@ -47,6 +52,9 @@ interface DiscoverCardsRow {
     story: ListedStoryRow;
     place: PlaceRow;
     new_chapter_number: number | null;
+    /** CHAPTER-KINDS: missing from answers saved before it. */
+    new_chapter_kind?: string | null;
+    new_chapter_kind_number?: number | null;
   } | null;
   draft: {
     story_slug: string;
@@ -54,10 +62,32 @@ interface DiscoverCardsRow {
     chapter_code: string;
     title: string | null;
     number: number;
+    kind?: string | null;
+    kind_number?: number | null;
     word_count: number;
     saved_at: string;
   } | null;
   may_write: boolean;
+}
+
+/**
+ * The new chapter's kind and number (CHAPTER-KINDS). An answer without a kind is an old one,
+ * so the new chapter counts as a chapter with its place's number.
+ *
+ * @param row - the continue_reading part of my_discover_cards()
+ * @returns the new chapter's kind and number, or null when none came out
+ */
+function newChapterPlaceFrom(
+  row: NonNullable<DiscoverCardsRow['continue_reading']>,
+): ChapterKindPlace | null {
+  if (row.new_chapter_number === null) return null;
+  if (row.new_chapter_kind === undefined || row.new_chapter_kind === null) {
+    return { kind: 'chapter', kindNumber: row.new_chapter_number };
+  }
+  return {
+    kind: chapterKindOf(row.new_chapter_kind),
+    kindNumber: row.new_chapter_kind_number ?? null,
+  };
 }
 
 /**
@@ -74,6 +104,7 @@ function toDraft(row: DiscoverCardsRow['draft']): DraftCardData | null {
     chapterCode: row.chapter_code,
     title: row.title ?? '',
     number: row.number,
+    kindPlace: kindPlaceFromRow(row, { number: row.number, lastChapterNumber: null }),
     wordCount: row.word_count,
     savedAt: row.saved_at,
   };
@@ -101,6 +132,7 @@ export async function fetchDiscoverCards(client: AppSupabaseClient): Promise<Dis
             story: toListedStory(continuing.story),
             place: toPlace(continuing.place),
             newChapterNumber: continuing.new_chapter_number,
+            newChapterPlace: newChapterPlaceFrom(continuing),
           },
     draft: toDraft(row.draft),
     mayWrite: row.may_write,

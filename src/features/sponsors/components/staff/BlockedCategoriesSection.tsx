@@ -19,6 +19,7 @@ import { useSponsorTranslation } from '../../registerSponsorTranslations';
 
 import { ChangeOutcome } from './ChangeOutcome';
 import { errorShownByHook } from '@/lib/errorShownByHook';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** Remove with a reason, for a category staff added. */
 function RemoveCategory({ category, label }: { category: BlockedCategory; label: string }) {
@@ -84,7 +85,7 @@ function AddCategoryForm() {
             key={field.name}
             id={`blocked-${field.name}`}
             label={t(`blocked.${field.name}`)}
-            lang={field.lang}
+            {...languageAttributes(field.lang)}
             required
             maxLength={field.name === 'key' ? 40 : 80}
             value={draft[field.name]}

@@ -18,7 +18,8 @@
  *   Romanian and English) finds nothing serious; nothing scrolls sideways, down to 320 px.
  * Test data: chapters made in SQL on adult_writer's seed story "Stația meteo"; removed after.
  */
-import { type Browser, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { type Browser, type Locator, type Page } from '@playwright/test';
 import { expect, test } from './support/test';
 
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
@@ -83,6 +84,18 @@ function chapterNav(page: Page) {
   return page.getByRole('navigation', { name: 'Chapter navigation' });
 }
 
+/**
+ * Where an element is drawn; fails the test when it has no box (not on the page).
+ *
+ * @param locator - the element
+ * @returns its box
+ */
+async function boxOf(locator: Locator) {
+  const box = await locator.boundingBox();
+  if (box === null) throw new Error('the element has no box');
+  return box;
+}
+
 /** The chapter bar over the chapter (CALM-5). */
 function chapterBar(page: Page) {
   return page.getByTestId('chapter-bar');
@@ -104,6 +117,11 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     await expect(page.locator('header').getByText('Chapter 1', { exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { level: 1, name: 'Caietele bunicii' })).toBeVisible();
     await expect(page.getByText('by Lia Scrie · 9 Oct 2026 · 3 min read')).toBeVisible();
+    // The pen name opens the writer's profile (WIDE-5).
+    await expect(page.locator('header').getByRole('link', { name: 'Lia Scrie' })).toHaveAttribute(
+      'href',
+      /^\/u\/[^/]+$/,
+    );
 
     // The text is real HTML, in the story's language.
     const text = page.locator('.tmc-chapter-text');
@@ -117,7 +135,8 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     await page.getByRole('link', { name: 'Next: chapter 2' }).click();
     await expect(page).toHaveURL(`/s/${slug}/readerc3`);
     await expect(page.locator('header').getByText('Chapter 2', { exact: true })).toBeVisible();
-    await expect(page.getByText('End of chapter 2')).toBeVisible();
+    // WIDE-6: no "End of chapter" line, only the row of Like, Comment and the way on.
+    await expect(page.getByText(/^End of chapter/)).toHaveCount(0);
     await expect(page.getByText('That’s the latest chapter so far.')).toBeVisible();
     await expect(chapterNav(page).getByRole('link', { name: /^Next chapter/ })).toHaveCount(0);
     await expect(chapterBar(page).getByRole('link', { name: /^Next chapter/ })).toHaveCount(0);
@@ -131,6 +150,68 @@ test.describe('chapter reader (S1-E4-01a)', () => {
       .getByRole('link', { name: /^Back to / })
       .click();
     await expect(page).toHaveURL(`/s/${slug}`);
+  });
+
+  test('the chapter ends with one row: Like and Comment on the left, Next on the right (WIDE-6)', async ({
+    browser,
+  }) => {
+    const page = await openAsPersona(browser, 'teacher', `/s/${slug}/readera1`);
+    const comment = page.getByRole('button', { name: 'Comment on the chapter' });
+    const next = page.getByRole('link', { name: 'Next: chapter 2' });
+    // Wide: one row, Comment on the left of Next and level with it.
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await next.scrollIntoViewIfNeeded();
+    const commentBox = await boxOf(comment);
+    const nextBox = await boxOf(next);
+    expect(Math.abs(commentBox.y - nextBox.y)).toBeLessThan(4);
+    expect(nextBox.x).toBeGreaterThan(commentBox.x);
+    // Narrow: Next wraps to its own line below.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await next.scrollIntoViewIfNeeded();
+    const narrowComment = await boxOf(comment);
+    const narrowNext = await boxOf(next);
+    expect(narrowNext.y).toBeGreaterThan(narrowComment.y + 20);
+    await page.context().close();
+  });
+
+  test('About this story closes every chapter: the story, the writer and Follow (WIDE-4)', async ({
+    browser,
+  }) => {
+    const page = await openAsPersona(browser, 'teacher', `/s/${slug}/readera1`);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await chapterNav(page).scrollIntoViewIfNeeded();
+    const about = page.getByTestId('chapter-end-about');
+    await expect(about.getByRole('heading', { name: 'About this story' })).toBeVisible();
+    // The story's part: the title and "Story page" open the story, then the facts.
+    await expect(about.getByRole('link', { name: 'Stația meteo' })).toHaveAttribute(
+      'href',
+      `/s/${slug}`,
+    );
+    await expect(about.getByRole('link', { name: 'Story page' })).toHaveAttribute(
+      'href',
+      `/s/${slug}`,
+    );
+    await expect(about.getByText(/2 chapters · .* words so far · Ongoing/)).toBeVisible();
+    // The writer's part: the pen name opens the profile, and a reader can follow.
+    await expect(about.getByRole('link', { name: 'Lia Scrie' })).toHaveAttribute('href', /^\/u\//);
+    await expect(about.getByRole('button', { name: /Follow/ })).toBeVisible();
+    // It sits after the chapter navigation and before the comments.
+    const navBox = await boxOf(chapterNav(page));
+    const aboutBox = await boxOf(about);
+    const commentsBox = await boxOf(page.locator('#comments-heading'));
+    expect(aboutBox.y).toBeGreaterThan(navBox.y);
+    expect(commentsBox.y).toBeGreaterThan(aboutBox.y);
+    // Under 600 px the writer's part stacks below the story's.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await about.scrollIntoViewIfNeeded();
+    const storyLink = await boxOf(about.getByRole('link', { name: 'Story page' }));
+    const writerLink = await boxOf(about.getByRole('link', { name: 'Lia Scrie' }));
+    expect(writerLink.y).toBeGreaterThan(storyLink.y);
+    const serious = (
+      await new AxeBuilder({ page }).include('[data-testid="chapter-end-about"]').analyze()
+    ).violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? ''));
+    expect(serious).toEqual([]);
+    await page.context().close();
   });
 
   test('Contents in the chapter bar lists the chapters, marks this one and closes like Aa', async ({

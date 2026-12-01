@@ -16,6 +16,7 @@
 -- or title differs from the pack gets the pack's version (live at once, kept in its versions), a
 -- changed blurb or form is saved, and chapters past the work's new last one are removed. Each repair is in
 -- the audit log; a run with nothing to repair changes nothing.
+-- A chapter's "kind" (CHAPTER-KINDS: prologue, epilogue, …) is set, or corrected on a second run.
 -- Followers are not told (tell_followers false), so the load sends no notifications.
 -- pg_temp.repair_classic_chapter(saved, new_title, new_body, owner): gives a loaded classic chapter
 -- the pack's text and title. A live chapter changes at once and keeps the earlier text among its
@@ -126,7 +127,15 @@ begin
       jsonb_build_object('hidden_in_countries', work -> 'hidden_in_countries'));
   end if;
   -- Step 4: the chapters this part carries, each checked like a writer's chapter.
+  -- CHAPTER-KINDS: each chapter may name its kind ("prologue", "epilogue", …; chapter_kinds()),
+  -- "chapter" when it doesn't.
   for chapter in select * from jsonb_array_elements(work -> 'chapters') loop
+    -- A chapter already in takes the kind the file gives it, so a second run can turn chapter 1
+    -- into the prologue it is (CHAPTER-KINDS). Its text is checked in Step 4a below.
+    update public.chapters set kind = coalesce(nullif(chapter ->> 'kind', ''), 'chapter')
+    where chapters.story_id = saved_story_id
+      and chapters.position = (chapter ->> 'position')::integer and chapters.deleted_at is null
+      and chapters.kind <> coalesce(nullif(chapter ->> 'kind', ''), 'chapter');
     clean_body := public.check_chapter_text(chapter ->> 'body');
     clean_chapter_title := left(public.normalise_romanian_letters(btrim(chapter ->> 'title')), 120);
     select chapters.* into saved_chapter from public.chapters where chapters.story_id = saved_story_id
@@ -142,10 +151,10 @@ begin
       continue;
     end if;
     insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body,
-      draft_saved_at, word_count, tell_followers)
+      draft_saved_at, word_count, tell_followers, kind)
     values (saved_story_id, classics_id, public.chapter_code(), (chapter ->> 'position')::integer,
       clean_chapter_title, clean_body, now(),
-      public.count_words(clean_body), false);
+      public.count_words(clean_body), false, coalesce(nullif(chapter ->> 'kind', ''), 'chapter'));
     added := added + 1;
   end loop;
   -- Step 4b: a work that now has fewer chapters (a title page or a contents list dropped) loses the

@@ -11,7 +11,7 @@ Writer profiles, blocks and follows. Built by PEOPLE-1: S1-E5-05 (writer profile
 - `registerPeopleTranslations.ts`: the `people` text namespace and `usePeopleTranslation()`, added when a people component first renders (kept out of the main bundle).
 - `hooks/`, `api/`: one file per database call: `get_writer_profile()`, `writer_follow_state()` / `story_follow_state()` / `topic_follow_state()`, `follow_writer()` / `follow_story()` / `set_topic_follow()` (a genre or a tag, BOOKS-A06), `my_followers()`, `set_block()`, `my_blocked_accounts()`.
 - `lib/formatting.ts`: the join month, the short numbers and the avatar's initials.
-- Settings' bio field and "Blocked accounts" list are in `src/features/account/components/` and use this folder's hooks.
+- Settings' headline, website and bio fields (C04 added the first two: `api/profileLine.ts`, `HeadlineWebsiteForm`) and "Blocked accounts" list are in `src/features/account/components/` and use this folder's hooks.
 - The database side: `supabase/migrations/…_s1_e5_05_profiles_and_blocks.sql` and `…_s1_e6_05_follows.sql`; tests `143` and `144`.
 - Who may message whom (S1-E9-03): `get_writer_profile()` answers `can_message` for the signed-in visitor, and `ProfileHeader` shows the neutral "isn’t taking messages right now" note when it is false, whatever the reason. The rule is `can_message()` in `…_s1_e9_03_messaging_rules.sql`; test `205`.
 - Message (S1-E9-01): `ProfileHeader` links to `/messages/:handle` when `can_message` is true (`src/features/messages/`).

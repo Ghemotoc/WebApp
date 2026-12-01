@@ -13,8 +13,9 @@
  *   5. FollowingSection, writers and stories side by side from 900 px, then the second wide ad
  *      slot. The canvas draws a third, a box beside Reading days; a page holds at most two ad
  *      slots (decided 17 Oct 2026, 11:53), so it is left out (docs/board-fixes.md).
- *   6. MyStoriesShelf ("Written by you", NAV-1) as one row of covers, OfflineReadingNote and
- *      ReadingHabitNote (IDEAS-1b), each across the page.
+ *   6. MyStoriesShelf ("Written by you", NAV-1) as one row of covers.
+ *   7. The last row: ReadingHabitNote (Reading days, IDEAS-1b) and OfflineReadingNote side by
+ *      side from 768 px, stacked below that (READSET-2, board C01; no advert beside them).
  * A brand-new library (nothing read, saved, on a bookshelf or followed, board C08) shows only
  * Continue reading with "Find a story", the bookshelves and the follows line, so a new member
  * isn't met by a page of empty sections.
@@ -78,8 +79,11 @@ function LibraryLowerSections() {
       {/* The page's second ad slot, after the follows (board C01). */}
       <PageAdSlot pageKey="library" position={2} />
       <MyStoriesShelf />
-      <OfflineReadingNote />
-      <ReadingHabitNote />
+      {/* READSET-2 (board C01): Reading days and Downloaded to read offline share the last row. */}
+      <div className="grid gap-12 md:grid-cols-2">
+        <ReadingHabitNote />
+        <OfflineReadingNote />
+      </div>
     </>
   );
 }

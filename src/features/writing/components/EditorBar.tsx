@@ -20,6 +20,7 @@ import type { SaveState } from '../hooks/useAutosave';
 import { useEditorTranslation } from '../registerEditorTranslations';
 
 import { SaveWord } from './SaveWord';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the bar needs. */
 export interface EditorBarProps {
@@ -27,7 +28,8 @@ export interface EditorBarProps {
   storyTitle: string;
   /** The story's language, so a screen reader says its title right (WCAG 3.1.2). */
   storyLanguage: string;
-  chapterNumber: number;
+  /** "Chapter 3", or "Prologue" for a prologue (CHAPTER-KINDS). */
+  chapterHeading: string;
   wordCount: number;
   saveState: SaveState;
   isFocusMode: boolean;
@@ -80,11 +82,11 @@ function WideBar(props: EditorBarProps) {
     <nav aria-label={t('bar.label')} className={`${barClasses} hidden lg:flex`}>
       <BackToChapters storySlug={props.storySlug} />
       <p className="m-0 max-w-none min-w-0 flex-1 text-center type-body leading-5 font-semibold text-ink-heading">
-        <span lang={props.storyLanguage} className="block truncate">
+        <span {...languageAttributes(props.storyLanguage)} className="block truncate">
           {props.storyTitle}
         </span>
         <span className="block truncate type-meta font-normal text-ink-muted">
-          {t('chapterNumber', { number: props.chapterNumber })}
+          {props.chapterHeading}
           {' · '}
           <SaveAndWords saveState={props.saveState} wordCount={props.wordCount} />
         </span>
@@ -129,9 +131,7 @@ function NarrowBar(props: EditorBarProps) {
     <nav aria-label={t('bar.label')} className={`${barClasses} flex lg:hidden`}>
       <BackToChapters storySlug={props.storySlug} />
       <p className="m-0 max-w-none min-w-0 flex-1 text-center type-body leading-5 font-semibold text-ink-heading">
-        <span className="block truncate">
-          {t('chapterNumber', { number: props.chapterNumber })}
-        </span>
+        <span className="block truncate">{props.chapterHeading}</span>
         <span className="block truncate type-meta font-normal text-ink-muted">
           <SaveAndWords saveState={props.saveState} wordCount={props.wordCount} />
         </span>

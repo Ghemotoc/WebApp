@@ -12,6 +12,7 @@ import type { HomePageContent } from '@/schemas/websiteContent';
 
 import { withBrand } from '../../lib/brandText';
 import { HeadlineLines } from '../HeadlineLines';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the preview needs. */
 interface HeroPreviewProps {
@@ -30,7 +31,7 @@ export function HeroPreview({ page, language }: HeroPreviewProps) {
     <figure className="m-0 flex flex-col gap-2">
       <figcaption className="text-sm font-semibold text-ink">{t('home.preview')}</figcaption>
       <div
-        lang={language}
+        {...languageAttributes(language)}
         className="flex flex-col gap-4 rounded-3xl border border-border bg-paper p-6"
       >
         <p className="m-0 eyebrow">{withBrand(page.eyebrow)}</p>

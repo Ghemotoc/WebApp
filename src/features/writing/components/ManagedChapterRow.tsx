@@ -21,12 +21,12 @@
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { MetaLine } from '@/components/ui/MetaLine';
 import { copyText } from '@/features/sharing/lib/clipboard';
 import { chapterShareLink } from '@/features/sharing/lib/shareLink';
+import { chapterHeading } from '@/lib/chapter-kinds';
 import { cn } from '@/lib/utils';
 
 import type { ManagedChapter } from '../api/manageChapters';
@@ -35,6 +35,28 @@ import { chapterRowFacts } from '../lib/chapterListText';
 
 import { ChapterRowActions } from './ChapterRowActions';
 import { RenameChapterForm } from './RenameChapterForm';
+import { useManageChaptersTranslation } from '../registerManageChaptersTranslations';
+
+/**
+ * A row's title: "Chapter 3: The storm" for a numbered chapter, and "Prologue: The storm" for a
+ * prologue, an epilogue and the other kinds (CHAPTER-KINDS). A deleted chapter, which has no
+ * number any more, is named by its kind.
+ *
+ * @param t - the manage chapters translate function
+ * @param chapter - the row's chapter
+ * @param title - its title, or the untitled word
+ * @returns the title line
+ */
+function managedRowTitle(
+  t: (key: string, options?: Record<string, unknown>) => string,
+  chapter: ManagedChapter,
+  title: string,
+): string {
+  if (chapter.kind === 'chapter' && chapter.kindNumber !== null) {
+    return t('manageChapters:rowTitle', { number: chapter.kindNumber, title });
+  }
+  return t('manageChapters:namedRowTitle', { kind: chapterHeading(t, chapter), title });
+}
 
 /** What a row needs. */
 export interface ManagedChapterRowProps {
@@ -62,9 +84,9 @@ function ChapterRowText(props: {
   onRename: (title: string) => void;
   onCancelRename: () => void;
 }) {
-  const { t, i18n } = useTranslation('writing');
+  const { t, i18n } = useManageChaptersTranslation();
   const { chapter } = props;
-  const title = chapter.title === '' ? t('manageChapters.untitled') : chapter.title;
+  const title = chapter.title === '' ? t('manageChapters:untitled') : chapter.title;
   const facts = chapterRowFacts(t, chapter, {
     language: i18n.language,
     now: new Date(),
@@ -86,7 +108,7 @@ function ChapterRowText(props: {
           draggable={false}
           className="w-fit type-label font-semibold break-words text-ink-heading no-underline hover:underline"
         >
-          {t('manageChapters.rowTitle', { number: props.number, title })}
+          {managedRowTitle(t, chapter, title)}
         </Link>
       )}
       <MetaLine facts={facts} />
@@ -128,13 +150,13 @@ function useRenaming() {
  * @returns the line (null until a copy) and the copy function
  */
 function useCopyLink(slug: string, chapter: ManagedChapter, number: number) {
-  const { t } = useTranslation('writing');
+  const { t } = useManageChaptersTranslation();
   const [copyNote, setCopyNote] = useState<string | null>(null);
   async function copyLink() {
     const link = chapterShareLink({ storySlug: slug, chapterCode: chapter.code });
     const copied = await copyText(link);
     setCopyNote(
-      copied ? t('manageChapters.linkCopied', { number }) : t('manageChapters.copyFailed'),
+      copied ? t('manageChapters:linkCopied', { number }) : t('manageChapters:copyFailed'),
     );
   }
   return { copyNote, copyLink };

@@ -8,7 +8,9 @@
  */
 import type { TFunction } from 'i18next';
 
+import { commentHash } from '@/lib/comment-link';
 import { paragraphHash } from '@/lib/paragraph-link';
+import { chapterPhrase } from '@/lib/chapter-kinds';
 
 import type { AppNotification } from '../api/notifications';
 
@@ -21,6 +23,7 @@ import { homeCommentInvitedText } from './homeCommentInvitedText';
 import { liveSessionSoonText } from './liveSessionSoonText';
 import { rankReachedText } from './rankReachedText';
 import { pictureOpenedText } from './pictureOpenedText';
+import { profileChangeText } from './profileChangeText';
 import { staffChangeText } from './staffChangeText';
 
 /** A row's words and link. */
@@ -64,15 +67,20 @@ function chapterAddress(notification: AppNotification): string | null {
 /**
  * Where a row about a comment goes: the chapter, opened at the comment's paragraph thread when
  * it was left on a paragraph (IDEAS-1e; idea IDEA-20261031-2), or at "on an earlier version"
- * when the writer has since changed that paragraph.
+ * when the writer has since changed that paragraph; a comment on the whole chapter opens at the
+ * comment itself (E11). A comment that is gone opens the chapter.
  *
  * @param notification - the row
  * @returns the address, or null when the row names no chapter
  */
 function commentAddress(notification: AppNotification): string | null {
   const address = chapterAddress(notification);
-  if (address === null || notification.commentPlace === null) return address;
-  return `${address}${paragraphHash(notification.commentPlace)}`;
+  if (address === null) return null;
+  if (notification.commentPlace !== null) {
+    return `${address}${paragraphHash(notification.commentPlace)}`;
+  }
+  if (notification.commentId === null) return address;
+  return `${address}${commentHash(notification.commentId)}`;
 }
 
 /**
@@ -85,7 +93,17 @@ function commentAddress(notification: AppNotification): string | null {
 function chapterOfStory(t: TFunction, notification: AppNotification): string {
   const storyTitle = notification.story?.title ?? '';
   if (notification.chapter === null) return storyTitle;
-  return t('chapterOfStory', { position: notification.chapter.position, story: storyTitle });
+  // CHAPTER-KINDS: "Chapter 3 of …" by number among chapters, or "the prologue of …".
+  const place = notification.chapter.kindPlace ?? {
+    kind: 'chapter' as const,
+    kindNumber: notification.chapter.position,
+  };
+  return chapterPhrase(
+    t,
+    place,
+    { numbered: 'chapterOfStory', named: 'chapterOfStoryNamed' },
+    { story: storyTitle },
+  );
 }
 
 /**
@@ -703,6 +721,7 @@ const teamTextFor: Partial<
   class_readers_choice: classCompetitionText,
   class_competition_results: classCompetitionText,
   story_changed_by_staff: staffChangeText,
+  profile_changed_by_staff: profileChangeText,
   data_request_confirm: dataRequestNoticeText,
   data_request_extended: dataRequestNoticeText,
   data_request_copy_ready: dataRequestNoticeText,
@@ -787,6 +806,8 @@ export function notificationText(
     case 'story_finished':
     case 'story_completed':
       return finishedText(t, notification, base);
+    case 'series_new_book':
+      return seriesBookText(t, notification, base);
   }
   // Step 4: what is left is a new follower (the team's kinds were answered in step 1).
   return followerText(t, notification, ownHandle, base);
@@ -815,6 +836,27 @@ function finishedText(
         story: story?.title ?? '',
       },
     ),
+    actionLabel: story === null ? null : t('actions.openStory'),
+    href: story === null ? null : `/s/${story.slug}`,
+  };
+}
+
+/**
+ * A book joined a series the reader follows ("inkwolf added Lacul de sub Turda to a series
+ * you follow.", series_new_book; PREMIUM-2d). Fixed words with the book's title; the action
+ * opens the book.
+ *
+ * @returns the row's words
+ */
+function seriesBookText(
+  t: TFunction,
+  notification: AppNotification,
+  base: Pick<NotificationText, 'who' | 'quote' | 'grouped'>,
+): NotificationText {
+  const story = notification.story;
+  return {
+    ...base,
+    what: t('what.seriesNewBook', { story: story?.title ?? '' }),
     actionLabel: story === null ? null : t('actions.openStory'),
     href: story === null ? null : `/s/${story.slug}`,
   };

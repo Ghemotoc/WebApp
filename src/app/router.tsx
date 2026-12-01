@@ -711,6 +711,15 @@ const writeRoutes: RouteObject[] = [
       return { Component: YourWritingPage };
     },
   },
+  // Story stats (PREMIUM-4): every story, or one story, opened from the dashboard and each story card.
+  ...['/write/stats', '/write/stats/:storySlug'].map((path): RouteObject => ({
+    path,
+    HydrateFallback: () => null,
+    lazy: async () => {
+      const { StoryStatsPage } = await import('@/features/story-stats/components/StoryStatsPage');
+      return { Component: StoryStatsPage };
+    },
+  })),
   // Every comment on the writer's chapters (GAPS-5), opened from "See all comments" on /write.
   {
     path: '/write/comments',
@@ -737,6 +746,34 @@ const writeRoutes: RouteObject[] = [
     lazy: async () => {
       const { AtlasHomePage } = await import('@/features/atlas/components/AtlasHomePage');
       return { Component: AtlasHomePage };
+    },
+  },
+  // A writer's series (PREMIUM-2a, board E40): its books in order and its settings.
+  {
+    path: '/plan/series/:seriesSlug',
+    HydrateFallback: () => null,
+    lazy: async () => {
+      const { SeriesAtlasPage } = await import('@/features/atlas/components/SeriesAtlasPage');
+      return { Component: SeriesAtlasPage };
+    },
+  },
+  // What a book brings when it joins a series (PREMIUM-2c, board E41): Make a series and Add a
+  // story send the writer here, one book at a time.
+  {
+    path: '/plan/series/:seriesSlug/add/:storySlug',
+    HydrateFallback: () => null,
+    lazy: async () => {
+      const { SeriesJoinPage } = await import('@/features/atlas/components/SeriesJoinPage');
+      return { Component: SeriesJoinPage };
+    },
+  },
+  // The reader's series page (PREMIUM-2a, board B20); a book above the reader's age isn't listed.
+  {
+    path: '/series/:seriesSlug',
+    HydrateFallback: () => null,
+    lazy: async () => {
+      const { PublicSeriesPage } = await import('@/features/atlas/components/PublicSeriesPage');
+      return { Component: PublicSeriesPage };
     },
   },
   {
@@ -1334,6 +1371,9 @@ const websiteRoutes: RouteObject[] = [
   forwardedPage('/help'),
   forwardedPage('/help/:slug'),
   forwardedPage('/c/:slug'),
+  // About us (bundle ABOUT-1): a landing page staff edit in Website › Landing pages, at /c/about;
+  // the short address forwards there (public/_redirects does the same for a first visit).
+  { path: '/about', element: <Navigate to="/c/about" replace /> },
   // The Legal centre (S1-E14-01): /legal opens the terms; each document has its own address.
   { path: '/legal', element: <Navigate to="/legal/terms" replace /> },
   lazyPage(
@@ -1378,16 +1418,6 @@ const signInRoutes: RouteObject[] = [
   lazyPage(
     '/reset-password',
     async () => (await import('@/features/auth/components/ResetPasswordPage')).ResetPasswordPage,
-  ),
-  // Once sign-up is public, a visitor from a closed market lands here (S1-E2-10).
-  lazyPage(
-    '/not-open',
-    async () => (await import('@/features/auth/components/NotOpenPage')).NotOpenPage,
-  ),
-  // The links in the "Tell me when you open here" email: confirm or remove (G5a).
-  lazyPage(
-    '/open-here/:action',
-    async () => (await import('@/features/auth/components/OpenHerePage')).OpenHerePage,
   ),
   // Set up your profile (S1-E2-04, S1-E2-06): the steps after the email is confirmed (and, for
   // under-18s, the age check); names are changed later in Settings.

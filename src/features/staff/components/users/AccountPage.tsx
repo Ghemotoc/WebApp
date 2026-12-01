@@ -3,7 +3,8 @@
  * AdminUsers 8.5's account panel; architecture 1.8.4: "Users").
  *
  * What it shows, top to bottom: the username and pen name; the label rows (short user ID with
- * Copy, status, masked email with "Show (logged)", age group and age check, roles); the Actions
+ * Copy, status, masked email with "Show (logged)", age group and age check, roles); the member
+ * details with Change (username, pen name, bio, avatar, country, language; ADMIN-EDIT); the Actions
  * panel (owner, admin, moderator); "Ask for a change" to the person's forum signature (S1-E8-08,
  * moderation staff); the sanctions history with Lift; the open cases; the staff notes (every
  * staff member who may open the account, LOGS-1a); every staff action on the account, paged
@@ -32,6 +33,7 @@ import { AccountNotes } from './AccountNotes';
 import { AccountOpenCases } from './AccountOpenCases';
 import { AccountStaffHistory } from './AccountStaffHistory';
 import { AccountSummaryRows } from './AccountSummaryRows';
+import { MemberDetails } from './MemberDetails';
 
 /** useAccount's result, passed down once. */
 type Account = ReturnType<typeof useAccount>;
@@ -50,6 +52,7 @@ function AccountSections({ account, userId }: { account: Account; userId: string
   return (
     <>
       <AccountSummaryRows summary={summary} account={account} />
+      <MemberDetails userId={userId} mayAct={summary.mayAct} />
       {summary.mayAct && <AccountActions summary={summary} actions={actions} />}
       {summary.handle !== null && (
         <CustomisationChangeForm item="signature" reference={summary.handle} />

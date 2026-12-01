@@ -1,12 +1,14 @@
 /**
  * CertificateSheet: the certificate itself, an A4 page with real text (bundle CLASSES, part e;
- * story S1-E8-12 criterion 4; boards Certificate-Participation and Certificate-Winner).
+ * story S1-E8-12 criterion 4; redrawn to board G16 in bundle G16, Robert's parked follow-ups,
+ * 28 Nov 2026).
  *
- * What it shows: the product's name, "In partnership with" the school, the title, the name it is
- * awarded to (the real name the student typed, or the pen name), the programme, the class and the
- * result, two signatures (ours first, then the teacher's, "signed electronically" with the date of
- * their approval, the proposal for OPEN Q71), the result and year, the code with where to check
- * it, and the line about who ran the programme.
+ * What it shows, top to bottom and centred (G16): the seal, the kicker "A story well told", the
+ * name it is awarded to (the real name the student typed, or the pen name), the sentence with the
+ * result, the programme, the class and the month (CertificateSentence), the two signatures side
+ * by side (the teacher above the school's name, then the product's name above "Issued by"; story
+ * criterion 4: co-signed by us and the teacher) and the issued line: the date, "signed
+ * electronically" (criterion 5's proposal for OPEN Q71), the link to the check and the code.
  * The words are in the certificate's own language (Romanian or English), whatever the page's
  * language, and the sheet says so with lang. The browser prints it as an A4 page (index.css,
  * "certificate-sheet"); its "Save as PDF" keeps the text as real, tagged text, not a picture
@@ -22,16 +24,18 @@
  * readers (no doodles; the boards' QR code is left out).
  */
 import type { TFunction } from 'i18next';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import { brand } from '@/config/brand';
 
 import type { MyCertificate } from '../api/certificates';
 import { certificateDate, type CertificateLanguage } from '../lib/certificateDate';
 import { CertificateFrame } from './CertificateFrame';
+import { CertificateSentence } from './CertificateSentence';
 import { CertificateSeal } from './CertificateSeal';
 import { useSignedCertificateCrest } from '../hooks/useCertificateCrest';
 import { useCertificatesTranslation } from '../registerCertificatesTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** The paper's fixed inks (G13a): dark on near-white, whatever the theme. */
 const ink = {
@@ -39,179 +43,88 @@ const ink = {
   heading: 'text-[#2A0E33]',
   muted: 'text-[#5A4A40]',
   line: 'border-[#2A1E14]',
-  softLine: 'border-[#2A1E14]/20',
-} as const;
-
-/** The sentence that says what the student did, by result. */
-const reasonKeys = {
-  winner: 'sheet.forWinner',
-  finalist: 'sheet.forFinalist',
-  participant: 'sheet.forParticipant',
-  readers_choice: 'sheet.forReadersChoice',
-} as const;
-
-/** The same sentence for a writing contest, which has no class (CONTESTS-13b2c). */
-const contestReasonKeys = {
-  winner: 'sheet.forContestWinner',
-  finalist: 'sheet.forContestFinalist',
-  participant: 'sheet.forContestParticipant',
-  // A writing contest has no Readers' choice; the key is here only so every result has a sentence.
-  readers_choice: 'sheet.forContestParticipant',
 } as const;
 
 /**
- * The sentence under the name: what the person did, in which programme or contest.
+ * One signature: the name above a fine line, and what they sign as below it (board G16).
  *
- * @param certificate - the certificate
- * @param language - the language the sheet prints in
- * @param t - the certificates translation function, fixed to that language
- * @returns the sentence
+ * @param props.name - who signs: the teacher, or the product's name
+ * @param props.role - the line under it: the school, "Teacher leading the class" or "Issued by"
+ * @returns the signature
  */
-function reasonSentence(
-  certificate: MyCertificate,
-  language: CertificateLanguage,
-  t: TFunction,
-): string {
-  // A contest prints its name in the sheet's language; a class prints the programme and class.
-  if (certificate.isContest && certificate.contestName !== null) {
-    return t(contestReasonKeys[certificate.result], {
-      programme: certificate.contestName[language],
-    });
-  }
-  return t(reasonKeys[certificate.result], {
-    programme: certificate.programmeName,
-    className: certificate.className,
-  });
-}
-
-/**
- * The signatures: ours first, then the teacher's for a class certificate. A contest is ours alone.
-
- *
- * @param props.certificate - the certificate
- * @param props.language - its language
- * @returns the signature row
- */
-function CertificateSignatures({
-  certificate,
-  language,
-}: {
-  certificate: MyCertificate;
-  language: CertificateLanguage;
-}) {
-  const { i18n } = useTranslation();
-  const t = i18n.getFixedT(language, 'certificates');
-  const signedOn = t('sheet.signedElectronically', {
-    date: certificateDate(certificate.signedAt, language),
-  });
-  const teacherRole =
-    certificate.schoolName === null
-      ? t('sheet.teacherRole')
-      : t('sheet.teacherRoleAtSchool', { school: certificate.schoolName });
+function Signature({ name, role }: { name: string; role: string }) {
   return (
-    <div className="grid gap-6 sm:grid-cols-2">
-      <div className={`flex flex-col gap-1 border-t ${ink.line} pt-2`}>
-        <p className={`m-0 type-meta ${ink.muted}`}>{signedOn}</p>
-        <p className="m-0 font-semibold">{certificate.signatoryName}</p>
-        <p className={`m-0 type-body ${ink.muted}`}>{t('sheet.companyRole')}</p>
-      </div>
-      {!certificate.isContest && (
-        <div className={`flex flex-col gap-1 border-t ${ink.line} pt-2`}>
-          <p className={`m-0 type-meta ${ink.muted}`}>{signedOn}</p>
-          <p className="m-0 font-semibold">{certificate.teacherName}</p>
-          <p className={`m-0 type-body ${ink.muted}`}>{teacherRole}</p>
-        </div>
-      )}
+    <div className="flex flex-col items-center">
+      <span className={`font-heading type-subheading font-bold ${ink.heading}`}>{name}</span>
+      <span className={`border-t ${ink.line} pt-1 type-meta`}>{role}</span>
     </div>
   );
 }
 
 /**
- * The foot of the sheet: the result and year, where and how to check the code, and who ran the
- * programme.
+ * The signatures side by side: the teacher's first for a class certificate, then ours. A contest
+ * is ours alone (CONTESTS-13b2c).
  *
  * @param props.certificate - the certificate
- * @param props.language - its language
- * @returns the footer
+ * @param props.t - the certificates translation function, fixed to the sheet's language
+ * @returns the signature row
  */
-function CertificateFooter({
-  certificate,
-  language,
-}: {
-  certificate: MyCertificate;
-  language: CertificateLanguage;
-}) {
-  const { i18n } = useTranslation();
-  const t = i18n.getFixedT(language, 'certificates');
-  const school = certificate.schoolName;
-  const year = new Date(certificate.signedAt).getFullYear();
-  // What ran the programme: a contest, a class at a school or a class.
-  let footerText = t('sheet.footer');
-  if (certificate.isContest) footerText = t('sheet.contestFooter');
-  else if (school !== null) footerText = t('sheet.footerSchool', { school });
+function CertificateSignatures({ certificate, t }: { certificate: MyCertificate; t: TFunction }) {
+  // The teacher signs for the school when there is one (Q71), otherwise as the class's teacher.
+  const teacherRole = certificate.schoolName ?? t('sheet.teacherRole');
   return (
-    <footer className={`flex flex-col gap-3 border-t ${ink.softLine} pt-4 type-body ${ink.muted}`}>
-      <div className="flex flex-wrap justify-between gap-4">
-        <p className="m-0">
-          {t(certificate.isContest ? 'sheet.contestLabel' : 'sheet.programmeLabel')} ·{' '}
-          {t(`results.${certificate.result}`)} · {year}
-        </p>
-        <p className="m-0">
-          {t('sheet.checkTitle')}:{' '}
-          {/* G13: a real link to the check, built from the site address in the brand config. */}
-          <a
-            href={`${brand.siteUrl}/verify?code=${encodeURIComponent(certificate.code)}`}
-            className="underline underline-offset-2"
-          >
-            {brand.siteDomain}/verify
-          </a>{' '}
-          · <strong>{certificate.code}</strong> ·{' '}
-          {t('sheet.issued', { date: certificateDate(certificate.signedAt, language) })}
-        </p>
-      </div>
-      <p className="m-0 type-meta">{footerText}</p>
-    </footer>
+    <div className="flex flex-wrap justify-center gap-x-12 gap-y-3 pt-2">
+      {!certificate.isContest && <Signature name={certificate.teacherName} role={teacherRole} />}
+      <Signature name={brand.productName} role={t('sheet.issuedBy')} />
+    </div>
   );
 }
 
 /**
- * The sheet's header: the product, the maker's line and the school the programme ran with.
+ * The issued line: the date it was signed, "signed electronically", where to check it and the
+ * code (board G16; story criteria 4 and 5).
  *
- * @param props.school - the school's name, or null
- * @param props.language - the language the sheet prints in
- * @returns the header
+ * @param props.certificate - the certificate
+ * @param props.language - its language
+ * @param props.t - the certificates translation function, fixed to that language
+ * @returns the line
  */
-function SheetHeader({
-  school,
+function IssuedLine({
+  certificate,
   language,
+  t,
 }: {
-  school: string | null;
+  certificate: MyCertificate;
   language: CertificateLanguage;
+  t: TFunction;
 }) {
-  const { i18n } = useTranslation();
-  const t = i18n.getFixedT(language, 'certificates');
   return (
-    <header className="flex flex-wrap items-start justify-between gap-4">
-      <div className="flex flex-col">
-        <p className={`m-0 font-heading type-heading font-bold ${ink.heading}`}>
-          {brand.productName}
-        </p>
-        <p className={`m-0 type-body ${ink.muted}`}>
-          {/* The maker's line has a <company> tag around the name; Trans fills it, so the sheet
-              never prints the tag itself (bundle BOOKS-8, part 8c). */}
-          <Trans
-            t={i18n.getFixedT(language, 'common')}
-            i18nKey="shell.madeBy"
-            values={{ companyName: brand.companyName }}
-            components={{ company: <span /> }}
-          />
-        </p>
-      </div>
-      {school !== null && (
-        <p className={`m-0 type-body ${ink.muted}`}>{t('sheet.partnership', { school })}</p>
-      )}
-    </header>
+    <p className={`m-0 type-meta ${ink.muted}`}>
+      {t('sheet.issuedSigned', { date: certificateDate(certificate.signedAt, language) })} ·{' '}
+      {/* G13: a real link to the check, built from the site address in the brand config. */}
+      <a
+        href={`${brand.siteUrl}/verify?code=${encodeURIComponent(certificate.code)}`}
+        className="underline underline-offset-2"
+      >
+        {brand.siteDomain}/verify
+      </a>{' '}
+      · {t('sheet.codeLabel')} <strong className="font-semibold">{certificate.code}</strong>
+    </p>
   );
+}
+
+/**
+ * The programme's name in the sheet's language: a contest has one per language, a class one.
+ *
+ * @param certificate - the certificate
+ * @param language - the sheet's language
+ * @returns the name
+ */
+function programmeOf(certificate: MyCertificate, language: CertificateLanguage): string {
+  if (certificate.isContest && certificate.contestName !== null) {
+    return certificate.contestName[language];
+  }
+  return certificate.programmeName;
 }
 
 /**
@@ -233,8 +146,6 @@ export function CertificateSheet({
   const t = i18n.getFixedT(language, 'certificates');
   // Criterion 2: the real name only when the student typed one, otherwise the pen name.
   const awardedName = certificate.printedName ?? certificate.penName;
-  const isAchievement = certificate.result !== 'participant';
-  const school = certificate.schoolName;
   // G13b: the crest it was signed with, once its check passed; null keeps the cat.
   const crestUrl = useSignedCertificateCrest(certificate.crest).data ?? null;
   return (
@@ -244,31 +155,34 @@ export function CertificateSheet({
       className="certificate-sheet"
     >
       <article
-        lang={language}
+        {...languageAttributes(language)}
         aria-label={t('sheet.label')}
-        // The printed sheet scales its title and name with the paper (clamp), like the words drawn
-        // on a cover, so the page's type steps don't apply to it (e2e/support/lookCheck.ts).
+        // The printed sheet scales its name with the paper (clamp), like the words drawn on a
+        // cover, so the page's type steps don't apply to it (e2e/support/lookCheck.ts).
         data-look-exempt=""
-        className={`flex flex-col gap-8 p-6 sm:p-12 ${ink.text}`}
+        className={`flex flex-col items-center gap-3 px-6 py-8 text-center sm:px-12 sm:py-12 ${ink.text}`}
       >
-        <SheetHeader school={school} language={language} />
-        <div className="flex flex-col items-center gap-3 text-center">
-          <CertificateSeal look={certificate.look} size="large" crestUrl={crestUrl} />
-          <h2
-            className={`m-0 font-heading text-[clamp(28px,5vw,44px)] leading-tight font-bold ${ink.heading}`}
-          >
-            {t(isAchievement ? 'sheet.titleAchievement' : 'sheet.titleParticipation')}
-          </h2>
-          <p className={`m-0 eyebrow-type ${ink.heading}`}>{t('sheet.awardedTo')}</p>
-          <p
-            className={`m-0 font-story text-[clamp(24px,4vw,40px)] font-semibold break-words ${ink.heading}`}
-          >
-            {awardedName}
-          </p>
-          <p className="m-0 max-w-[52ch]">{reasonSentence(certificate, language, t)}</p>
-        </div>
-        <CertificateSignatures certificate={certificate} language={language} />
-        <CertificateFooter certificate={certificate} language={language} />
+        <CertificateSeal look={certificate.look} size="large" crestUrl={crestUrl} />
+        {/* G16: the kicker is the sheet's heading, so a screen reader finds the certificate. */}
+        <h2 className={`m-0 eyebrow-type ${ink.heading}`}>{t('sheet.kicker')}</h2>
+        <p
+          className={`m-0 font-story text-[clamp(28px,4vw,40px)] leading-tight font-semibold break-words ${ink.heading}`}
+        >
+          {awardedName}
+        </p>
+        <p className="m-0 max-w-[52ch] type-body">
+          <CertificateSentence
+            result={certificate.result}
+            programme={programmeOf(certificate, language)}
+            className={certificate.className}
+            isContest={certificate.isContest}
+            signedAt={certificate.signedAt}
+            language={language}
+            t={t}
+          />
+        </p>
+        <CertificateSignatures certificate={certificate} t={t} />
+        <IssuedLine certificate={certificate} language={language} t={t} />
       </article>
     </CertificateFrame>
   );

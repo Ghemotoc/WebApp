@@ -88,3 +88,77 @@ export function LinkIcon() {
     </Frame>
   );
 }
+
+/** An "H" without a number: a poem's title (LAYOUTS-4, board D15). */
+export function PoemTitleIcon() {
+  return (
+    <Frame>
+      <path d="M6 12h12" />
+      <path d="M6 19V5" />
+      <path d="M18 19V5" />
+    </Frame>
+  );
+}
+
+/** Three lines with an arrow pointing in: indent the line (board D15). */
+export function IndentIcon() {
+  return (
+    <Frame>
+      <path d="M10 6h10" />
+      <path d="M10 12h10" />
+      <path d="M10 18h10" />
+      <path d="m4 9 3 3-3 3" />
+    </Frame>
+  );
+}
+
+/** Three lines with an arrow pointing out: outdent the line (board D15). */
+export function OutdentIcon() {
+  return (
+    <Frame>
+      <path d="M10 6h10" />
+      <path d="M10 12h10" />
+      <path d="M10 18h10" />
+      <path d="m7 9-3 3 3 3" />
+    </Frame>
+  );
+}
+
+/** Two stanzas with a dotted gap between them: a stanza break (board D15). */
+export function StanzaIcon() {
+  return (
+    <Frame>
+      <path d="M4 4h16" />
+      <path d="M4 8h12" />
+      <path d="M6 12h2" />
+      <path d="M11 12h2" />
+      <path d="M16 12h2" />
+      <path d="M4 16h16" />
+      <path d="M4 20h12" />
+    </Frame>
+  );
+}
+
+/** Lines lined up at the left (board D15). */
+export function AlignLeftIcon() {
+  return (
+    <Frame>
+      <path d="M4 6h16" />
+      <path d="M4 10h10" />
+      <path d="M4 14h16" />
+      <path d="M4 18h10" />
+    </Frame>
+  );
+}
+
+/** Lines in the middle (board D15). */
+export function AlignCentreIcon() {
+  return (
+    <Frame>
+      <path d="M4 6h16" />
+      <path d="M7 10h10" />
+      <path d="M4 14h16" />
+      <path d="M7 18h10" />
+    </Frame>
+  );
+}

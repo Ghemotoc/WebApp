@@ -34,9 +34,10 @@ const stories = [
   ['disc-e2e-noapte', 'Noaptea lungă', 'fiction', 'ro', 'ongoing', '16_plus'],
 ] as const;
 
-/** Removes this spec's stories, chapters and tag. */
+/** Removes this spec's stories, chapters and tag, and gives the teacher back Romanian. */
 function cleanUp() {
-  runSql(`delete from public.chapters where code like 'disce%';
+  runSql(`update public.profiles set locale = 'ro' where handle = 'teacher';
+    delete from public.chapters where code like 'disce%';
     delete from public.stories where slug like 'disc-e2e-%';
     delete from public.tags where normalised_name = '${tag}';`);
 }
@@ -143,6 +144,33 @@ test.describe('Discover and story lists (S1-E5-01, S1-E5-09)', () => {
     const page = await context.newPage();
     await page.goto(`/discover/t/${tag}`);
     await expect(page.getByRole('link', { name: /Noaptea lungă/ })).toBeVisible();
+  });
+
+  test('an adult caps the ratings and leaves out a label (user story 1.5)', async ({ browser }) => {
+    // The teacher's own language decides the page's, so it reads English here (cleanUp() gives
+    // Romanian back).
+    runSql(`update public.profiles set locale = 'en' where handle = 'teacher';`);
+    const context = await browser.newContext();
+    await context.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
+    await useSessionInBrowser(context, (await signInPersona('teacher')).session);
+    const page = await context.newPage();
+    await page.goto(`/discover/t/${tag}?language=any`);
+    await expect(page.getByRole('link', { name: /Noaptea lungă/ })).toBeVisible();
+    await page.getByRole('button', { name: 'Filter and sort' }).click();
+    // "Ratings up to 13+" leaves the 16+ story out and goes into the address.
+    await page.getByLabel('Ratings up to').selectOption({ label: '13+' });
+    await expect(page).toHaveURL(/upto=13_plus/);
+    await expect(page.getByRole('link', { name: /Noaptea lungă/ })).toHaveCount(0);
+    // A "Leave out" chip shows it is pressed by aria-pressed and goes into the address too.
+    const drugs = page.getByRole('group', { name: 'Leave out' }).getByRole('button', {
+      name: 'Drugs',
+    });
+    await drugs.click();
+    await expect(drugs).toHaveAttribute('aria-pressed', 'true');
+    await expect(page).toHaveURL(/without=drugs/);
+    await page.getByRole('button', { name: 'Done' }).click();
+    await expect(page.getByText(/Up to 13\+ · Leaving out 1 label/)).toBeVisible();
+    await expect(page.getByRole('link', { name: /Tide Tables/ })).toBeVisible();
   });
 
   test('the reader sorts a list, and the sort is kept for the next list (S1-E5-02)', async ({

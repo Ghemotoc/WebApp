@@ -99,6 +99,9 @@ select results_eq(
        ('chapter_reads', 0::bigint),
        -- Reads by country and the per-country scores: staff only (MARKETS-2d).
        ('chapter_reads_by_country', 0::bigint),
+       -- Reads by hour and by where they started: staff only; writers through story_stats() (PREMIUM-4).
+       ('chapter_reads_by_hour', 0::bigint),
+       ('chapter_reads_by_source', 0::bigint),
        ('chapter_revisions', 0::bigint),
        ('chapter_scenes', 0::bigint),
        ('chapter_shares', 0::bigint),
@@ -157,6 +160,8 @@ select results_eq(
        ('featured_picks', 0::bigint),
        ('finished_thanks', 0::bigint),
        ('follows_stories', 0::bigint),
+       -- Who follows a series: the follower only (PREMIUM-2d).
+       ('follows_series', 0::bigint),
        ('follows_users', 0::bigint),
        -- Forum categories, forums and subforums with their names: public (FORUMS-1a), but never
        -- a space's hidden forum (FORUMS-2a).
@@ -219,11 +224,11 @@ select results_eq(
        ('notifications', 0::bigint),
        ('on_call_alerts', 0::bigint),
        ('on_call_rota', 0::bigint),
-       -- "Tell me when you open here" addresses: owner and admin only (G5a).
-       ('opening_list', 0::bigint),
        ('paragraph_shares', 0::bigint),
        ('parental_consents', 0::bigint),
        ('picture_checks', 0::bigint),
+       -- Staff changes to a member's details: staff with the Users area only (ADMIN-EDIT).
+       ('profile_staff_changes', 0::bigint),
        ('profiles', 0::bigint),
        ('public_notices', 0::bigint),
        ('quote_cards', 0::bigint),
@@ -260,6 +265,8 @@ select results_eq(
        ('sign_in_failures', 0::bigint),
        -- Scrambled sign-up IPs: moderation staff only (ADMIN-2f2).
        ('sign_up_ips', 0::bigint),
+       -- The sitemap's hourly copy: visitors read it only through sitemap_file() (SITEMAP-1).
+       ('sitemap_rows', 0::bigint),
        -- Members a space has blocked: its owner and moderators only, through functions (BOOKS-7).
        ('space_blocks', 0::bigint),
        -- Notes with requests to join a space: each writer's own (IDEAS-3d).
@@ -304,6 +311,12 @@ select results_eq(
        ('story_scores', 0::bigint),
        -- Stored search rows: staff only, visitors search through browse_stories() (QA-2a).
        ('story_search_documents', 0::bigint),
+       -- A writer's series and their books: the writer and moderators only; visitors read
+       -- public_series() (PREMIUM-2a).
+       ('story_series', 0::bigint),
+       -- Which series items a book uses: the writer only (PREMIUM-2b).
+       ('story_series_item_uses', 0::bigint),
+       ('story_series_stories', 0::bigint),
        ('story_tags', 0::bigint),
        -- Calls for submissions: contest staff only, members through writers_hub_calls() (GAPS-12d).
        ('submission_calls', 0::bigint),

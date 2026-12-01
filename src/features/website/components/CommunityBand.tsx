@@ -20,6 +20,7 @@ import { useForumHighlights } from '../hooks/useForumHighlights';
 
 import { BandButtons } from './BandButtons';
 import { BandText } from './BandText';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** "Spaces people started", as links. */
 function SpaceChips({ spaces }: { spaces: ForumHighlights['spaces'] }) {
@@ -91,7 +92,7 @@ export function CommunityBand({ band, language }: { band: HomeBand; language: st
       aria-labelledby="community-band-heading"
       className="grid scroll-mt-6 gap-8 lg:grid-cols-2"
     >
-      <div className="flex flex-col gap-6" lang={language}>
+      <div className="flex flex-col gap-6" {...languageAttributes(language)}>
         <BandText band={band} headingId="community-band-heading" tone="page" />
         <SpaceChips spaces={highlights?.spaces ?? []} />
         <BandButtons

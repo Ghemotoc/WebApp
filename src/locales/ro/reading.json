@@ -67,6 +67,7 @@
     },
     "youAreHere": "Ești aici, {{percent}}%",
     "youAreHereLink": "Ești aici, {{percent}}% din capitolul {{number}}. Mergi înapoi acolo",
+    "youAreHereLinkNamed": "Ești aici, {{percent}}% din {{kindInSentence}}. Mergi înapoi acolo",
     "appOnly": "{{writer}} publică această poveste doar în aplicație. Lista capitolelor e aici, iar capitolele se deschid în aplicație.",
     "appOnlyPill": "Doar în aplicație",
     "rankingPlace": "Locul {{place}} în {{category}}",
@@ -89,6 +90,7 @@
     "showAllChapters_other": "Arată toate cele {{count}} de capitole",
     "showFewerChapters": "Arată mai puține capitole",
     "numberedChapter": "{{number}}. {{title}}",
+    "namedChapter": "{{kind}}: {{title}}",
     "showChapterRange": "Arată capitolele {{from}}–{{to}}",
     "lastChapterOut": "ultimul capitol a apărut pe {{date}}",
     "tagLink": "#{{tag}}",
@@ -121,9 +123,8 @@
     "minutesLeft_other": "{{count}} de minute rămase",
     "edited": "modificat {{date}}",
     "untitled": "Capitol fără titlu",
-    "endOfChapter": "Sfârșitul capitolului {{number}}",
-    "endOfChapterOf": "Sfârșitul capitolului {{number}} din {{total}}",
     "readNext": "Următorul: capitolul {{number}}",
+    "readNextNamed": "Următorul: {{kind}}",
     "latestChapter": "Acesta e cel mai nou capitol de până acum.",
     "endOfStory": "Acesta e sfârșitul poveștii.",
     "completedChapters_one": "Încheiată · {{count}} capitol",
@@ -147,6 +148,7 @@
     "loadFailed": "Nu am putut încărca capitolul. Verifică-ți conexiunea și încearcă din nou.",
     "copyNotice": "Pe web, clicul dreapta și copierea sunt oprite pentru capitole. Asta face copierea mai grea, dar nu poate opri capturile de ecran. {{penName}} păstrează toate drepturile asupra acestei povești.",
     "reportLabel": "capitolul {{number}} din {{story}}",
+    "reportLabelNamed": "{{kind}} din {{story}}",
     "savedPlace": "Te-ai oprit la {{percent}}% din acest capitol.",
     "goToSavedPlace": "Mergi acolo",
     "sharedPassage": {
@@ -196,7 +198,7 @@
   "teaser": {
     "shared": "Trimis ție · capitolul {{number}} din {{total}}",
     "sharedNumberOnly": "Trimis ție · capitolul {{number}}",
-    "chapterEyebrow": "Capitolul {{number}}",
+    "sharedNamed": "Trimis ție · {{kindInSentence}}",
     "firstPart": "Citești prima parte",
     "moreChapters_one": "Încă un capitol",
     "moreChapters_few": "Încă {{count}} capitole",
@@ -235,54 +237,7 @@
   "settings": {
     "button": "Setări de citire",
     "buttonSample": "Aa",
-    "title": "Setări de citire",
-    "close": "Închide setările de citire",
-    "paper": "Hârtie",
-    "papers": {
-      "white": "Albă",
-      "sepia": "Sepia",
-      "grey": "Gri",
-      "black": "Neagră"
-    },
-    "nightMode": "Mod de noapte",
-    "nightModeHint": "Întunecă toată pagina, cu tot cu hârtie.",
-    "typeface": "Font",
-    "typefaces": {
-      "serif": "Literata",
-      "sans": "Inter",
-      "dyslexia_friendly": "OpenDyslexic",
-      "atkinson_hyperlegible": "Atkinson"
-    },
-    "textSize": "Mărimea textului",
-    "textSizeValue": "{{size}} px",
-    "textSizeFromDevice": "{{size}} px, de pe dispozitiv",
-    "followDevice": "Folosește mărimea dispozitivului",
-    "lineSpacing": "Spațiul dintre rânduri",
-    "spacings": {
-      "compact": "Strâns",
-      "normal": "Normal",
-      "wide": "Larg"
-    },
-    "lineWidth": "Lățimea rândului",
-    "widths": {
-      "narrow": "Îngust",
-      "medium": "Mediu",
-      "wide": "Lat"
-    },
-    "nightByClock": "Noapte după ceas",
-    "nightByClockHint": "Capitolele se deschid pe hârtie neagră între două ore alese de tine, după ceasul acestui dispozitiv.",
-    "nightFrom": "De la",
-    "nightUntil": "Până la",
-    "nightWaiting": "Alege ambele ore. Nimic nu se schimbă până atunci.",
-    "nightNextChapter": "Capitolele deschise între aceste ore apar pe hârtie neagră. O hârtie pe care o alegi tu rămâne până la capitolul următor.",
-    "ruler": "Riglă de citire",
-    "rulerHint": "O bandă discretă urmărește rândul pe care îl citești. Mișcă cursorul peste text sau folosește tastele săgeată sus și jos.",
-    "saveFailed": "Nu am putut salva setările de citire. Se aplică în continuare aici; verifică-ți conexiunea și schimbă din nou o setare ca să încercăm iar.",
-    "timeLeft": "Timp rămas",
-    "timeLeftBar": "În bară",
-    "timeLeftPage": "Pe pagină",
-    "timeLeftHint": "Minute rămase din acest capitol",
-    "moreOptions": "Mai multe opțiuni"
+    "title": "Setări de citire"
   },
   "embed": {
     "removed": "[Scos de echipa de moderare]",
@@ -322,25 +277,34 @@
     "backToStory": "Înapoi la poveste"
   },
   "poem": {
-    "stanza": "Strofa {{number}}"
+    "stanza": "Strofa {{number}}",
+    "layout": "Poezie"
+  },
+  "play": {
+    "characters": "Personaje",
+    "charactersButton": "Personaje",
+    "close": "Închide personajele",
+    "layout": "Teatru"
   },
   "editions": {
     "translatedFromBy": "Tradus din {{language}} de {{name}}"
   },
   "unavailableHere": {
-    "title": "Pagina nu e disponibilă aici",
-    "body": "Din păcate, pagina nu este încă disponibilă în țara ta.",
+    "title": "Ne pare rău, cartea nu este disponibilă în țara ta",
+    "body": "Caută altă poveste sau mergi la pagina principală.",
     "goHome": "Mergi la pagina principală",
     "search": "Caută povești"
   },
   "storyFooter": {
-    "story": "{{title}} este o poveste publicată pe {{site}} de {{writer}}.",
-    "storyGenre": "{{title}} este o poveste din genul {{genre}}, publicată pe {{site}} de {{writer}}.",
-    "poem": "{{title}} este o poezie publicată pe {{site}} de {{writer}}.",
-    "poemGenre": "{{title}} este o poezie din genul {{genre}}, publicată pe {{site}} de {{writer}}.",
-    "essay": "{{title}} este un eseu publicat pe {{site}} de {{writer}}.",
-    "essayGenre": "{{title}} este un eseu din genul {{genre}}, publicat pe {{site}} de {{writer}}.",
-    "site": "{{site}} este un site gratuit pentru a scrie și a citi povești, poezii și eseuri.",
+    "story": "Citește gratuit {{title}} de {{writer}} pe {{site}}.",
+    "storyGenre": "Citește gratuit {{title}}, o poveste din genul {{genre}} de {{writer}}, pe {{site}}.",
+    "poem": "Citește gratuit {{title}}, o poezie de {{writer}}, pe {{site}}.",
+    "poemGenre": "Citește gratuit {{title}}, o poezie din genul {{genre}} de {{writer}}, pe {{site}}.",
+    "essay": "Citește gratuit {{title}}, o carte de non-ficțiune de {{writer}}, pe {{site}}.",
+    "essayGenre": "Citește gratuit {{title}}, o carte de non-ficțiune din genul {{genre}} de {{writer}}, pe {{site}}.",
+    "play": "Citește gratuit {{title}}, o piesă de teatru de {{writer}}, pe {{site}}.",
+    "playGenre": "Citește gratuit {{title}}, o piesă de teatru din genul {{genre}} de {{writer}}, pe {{site}}.",
+    "site": "{{site}} este un site gratuit pentru a scrie și a citi povești, poezii, piese de teatru și non-ficțiune.",
     "matureReaders": "Pentru cititori maturi",
     "pageTitle": "{{title}} de {{writer}}, {{genre}}, {{site}}",
     "pageTitlePlain": "{{title}} de {{writer}}, {{site}}",
@@ -362,5 +326,14 @@
     "notesHeading": "Note",
     "back": "Înapoi",
     "backLabel": "Înapoi la text, nota {{number}}"
+  },
+  "classicCredit": {
+    "licenceLabel": "Licență:",
+    "licence": {
+      "cc-by-sa-4": "CC BY-SA 4.0",
+      "cc0": "CC0 (domeniul public)",
+      "public-domain-transcription": "Transcriere în domeniul public"
+    },
+    "sourceMissing": "Sursa va fi adăugată."
   }
 }

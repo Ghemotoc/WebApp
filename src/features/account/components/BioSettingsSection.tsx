@@ -1,12 +1,14 @@
 /**
- * BioSettingsSection: "About you", the bio field in Settings › Account, with a link to one's own
- * profile (story S1-E5-05; board 6.3).
+ * BioSettingsSection: "Headline and bio" in Settings › Account: the headline and website
+ * (HeadlineWebsiteForm, C04), then the bio, with a link to one's own profile (story S1-E5-05;
+ * board 6.3).
  *
  * Plain text, at most 300 characters (the story's proposal), with a live count announced
  * politely. The bio is public on the profile, and the hint says so. Read-only accounts are told
  * why saving is refused (the account gate).
  * Who shows it: SettingsPage, once the person has a username.
- * What it calls: useWriterProfile (to read the current bio) and useSaveBio → set_my_bio().
+ * What it calls: useWriterProfile (to read the current values), useSaveBio → set_my_bio() and
+ * HeadlineWebsiteForm.
  * Before sending, usePersonalDetailsGate asks "Post anyway?" when the words look like contact
  * details (MUST-1b; PersonalDetailsGateNote); it never blocks.
  */
@@ -19,9 +21,12 @@ import { Notice } from '@/components/ui/Notice';
 import { Textarea } from '@/components/ui/Textarea';
 import { bioMaxLength } from '@/features/people/api/writerProfile';
 import { useSaveBio } from '@/features/people/hooks/useSaveBio';
+import { useSaveHeadlineAndWebsite } from '@/features/people/hooks/useSaveHeadlineAndWebsite';
 import { useWriterProfile } from '@/features/people/hooks/useWriterProfile';
 import { PersonalDetailsGateNote } from '@/features/privacy/components/PersonalDetailsNote';
 import { usePersonalDetailsGate } from '@/features/privacy/hooks/usePersonalDetailsCheck';
+
+import { HeadlineWebsiteForm } from './HeadlineWebsiteForm';
 
 /** What the form needs. */
 interface BioFormProps {
@@ -96,12 +101,13 @@ function BioForm({ handle, savedBio, saveBio }: BioFormProps) {
  * Renders the section.
  *
  * @param props.handle - the signed-in person's username
- * @returns the section, once the current bio has loaded
+ * @returns the section, once the current values have loaded
  */
 export function BioSettingsSection({ handle }: { handle: string }) {
   const { t } = usePeopleTranslation();
   const { profile } = useWriterProfile(handle);
   const saveBio = useSaveBio();
+  const saveHeadline = useSaveHeadlineAndWebsite();
   return (
     <section
       aria-labelledby="settings-bio-heading"
@@ -113,6 +119,14 @@ export function BioSettingsSection({ handle }: { handle: string }) {
       >
         {t('settings.bioHeading')}
       </h2>
+      {profile !== null && (
+        <HeadlineWebsiteForm
+          key={`${profile.headline}|${profile.websiteUrl ?? ''}`}
+          savedHeadline={profile.headline}
+          savedWebsite={profile.websiteUrl}
+          saveFields={saveHeadline}
+        />
+      )}
       {profile !== null && (
         <BioForm key={profile.bio} handle={handle} savedBio={profile.bio} saveBio={saveBio} />
       )}

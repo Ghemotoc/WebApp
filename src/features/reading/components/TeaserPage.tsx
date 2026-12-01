@@ -33,6 +33,8 @@ import { ProtectedChapterText } from './ProtectedChapterText';
 import { LazyReadInSwitch } from './LazyReadInSwitch';
 import { SignUpPrompt } from './SignUpPrompt';
 import { TeaserStoryCard } from './TeaserStoryCard';
+import { chapterHeading } from '@/lib/chapter-kinds';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** The fade at the end of a teaser that goes on: the last 200 px of text become transparent. */
 const fadeClass = '[mask-image:linear-gradient(to_bottom,black_calc(100%-200px),transparent)]';
@@ -44,10 +46,10 @@ function TeaserChapter({ chapter }: { chapter: ReaderChapter }) {
   if (chapter.textContinues) metaParts.push(t('teaser.firstPart'));
   return (
     <article aria-labelledby="teaser-chapter-title" className="flex flex-col gap-2 lg:pr-20">
-      <Eyebrow>{t('teaser.chapterEyebrow', { number: chapter.number })}</Eyebrow>
+      <Eyebrow>{chapterHeading(t, chapter)}</Eyebrow>
       <h2
         id="teaser-chapter-title"
-        lang={chapter.story.languageCode}
+        {...languageAttributes(chapter.story.languageCode)}
         className="m-0 font-heading type-heading leading-tight font-bold text-ink-heading"
       >
         {chapter.title === '' ? t('reader.untitled') : chapter.title}
@@ -56,8 +58,12 @@ function TeaserChapter({ chapter }: { chapter: ReaderChapter }) {
       <div className={chapter.textContinues ? fadeClass : undefined}>
         <ProtectedChapterText
           markdown={chapter.body ?? ''}
+          // CLASSIC-COPY (Robert, 28 Nov 2026): a public-domain classic copies freely.
+          allowCopy={chapter.story.isClassic}
           language={chapter.story.languageCode}
           isPoem={chapter.isPoem}
+          isCentredPoem={chapter.isCentredPoem}
+          isPlay={chapter.layout === 'play'}
           className="tmc-chapter-text--reader"
           pictures={chapter.pictures}
           embeds={chapter.embeds}
@@ -82,13 +88,7 @@ export function TeaserPage({ chapter }: { chapter: ReaderChapter }) {
       <title>
         {t('reader.documentTitle', { chapter: chapter.title, story: chapter.story.title })}
       </title>
-      {story !== null && (
-        <TeaserStoryCard
-          story={story}
-          chapterNumber={chapter.number}
-          lastChapterNumber={chapter.lastChapterNumber}
-        />
-      )}
+      {story !== null && <TeaserStoryCard story={story} chapter={chapter} />}
       {/* TRANSLATE-1b: a visitor can change language too; nothing for a story in one language. */}
       {chapter.editions.length > 1 && (
         <div className="flex justify-end">
@@ -103,7 +103,8 @@ export function TeaserPage({ chapter }: { chapter: ReaderChapter }) {
         position={1}
         context={{ storySlug: chapter.story.slug, language: chapter.story.languageCode }}
       />
-      <CopyNotice penName={chapter.story.writer.displayName} />
+      {/* The copy notice is for writers' stories only; a classic copies freely (CLASSIC-COPY). */}
+      {!chapter.story.isClassic && <CopyNotice penName={chapter.story.writer.displayName} />}
     </div>
   );
 }

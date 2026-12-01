@@ -8,9 +8,9 @@
  * Who uses it: ReadingSettingsPanel. What it calls: nothing; onChange goes to useReadingSettings.
  */
 import { useId } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { largestTextSize, smallestTextSize } from '../lib/readingStyle';
+import { useReadingSettingsTranslation } from '../registerReadingSettingsTranslations';
 
 /** What the slider needs. */
 export interface TextSizeSliderProps {
@@ -28,7 +28,7 @@ export interface TextSizeSliderProps {
  * @returns the label, the value, the range input and, after a choice, the way back
  */
 export function TextSizeSlider({ chosenSize, deviceSize, onChange }: TextSizeSliderProps) {
-  const { t } = useTranslation('reading');
+  const { t } = useReadingSettingsTranslation();
   const inputId = useId();
   const size = chosenSize ?? deviceSize;
   const valueText =

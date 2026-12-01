@@ -100,6 +100,26 @@ test.describe('staff Classics (S1-E11-16)', () => {
       'href',
       'https://ro.wikisource.org/wiki/Test',
     );
+    // CLASSIC-CREDIT: a Wikisource text names its licence, linked to the licence's page.
+    await expect(reader.getByRole('link', { name: 'CC BY-SA 4.0' })).toHaveAttribute(
+      'href',
+      'https://creativecommons.org/licenses/by-sa/4.0/',
+    );
+    // CLASSIC-COPY (Robert, 28 Nov 2026): a classic's chapter copies freely and shows no copy
+    // notice; a copy event on the text is left alone.
+    const firstChapter = runSql(`select code from public.chapters
+      where story_id = (select id from public.stories where title = '${workTitle}')
+        and deleted_at is null order by position limit 1;`);
+    await reader.goto(`/s/${slug}/${firstChapter}`);
+    const text = reader.locator('[data-protected-text] p').first();
+    await expect(text).toBeVisible();
+    const copyWasStopped = await text.evaluate((paragraph) => {
+      const copy = new Event('copy', { bubbles: true, cancelable: true });
+      paragraph.dispatchEvent(copy);
+      return copy.defaultPrevented;
+    });
+    expect(copyWasStopped).toBe(false);
+    await expect(reader.getByText('right-click and copying are turned off')).toHaveCount(0);
 
     await card.getByRole('button', { name: 'Unpublish' }).click();
     await card.getByLabel(/Why it comes off the site/).fill(`e2e ${stamp}: checking the edition.`);

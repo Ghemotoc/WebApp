@@ -165,6 +165,21 @@ describe('the notification email worker', () => {
     expect(romanian?.subject).toBe('Corbu a terminat „Sarea”.');
   });
 
+  it('tells a series follower that a book joined, naming the book (PREMIUM-2d)', async () => {
+    const joined: EmailNotificationItem = {
+      kind: 'series_new_book',
+      actors: [{ handle: 'corbu', display_name: 'Corbu' }],
+      actor_count: 1,
+      story: { slug: 'sarea', title: 'Sarea' },
+      chapter: null,
+      comment_excerpt: null,
+    };
+    const [english] = await sendOnce([claimed({ items: [joined] })]);
+    expect(english?.subject).toBe('Corbu added “Sarea” to a series you follow.');
+    const [romanian] = await sendOnce([claimed({ language: 'ro', items: [joined] })]);
+    expect(romanian?.subject).toBe('Corbu a adăugat „Sarea” într-o serie pe care o urmărești.');
+  });
+
   it('emails a private message by who wrote it and a link to the chat, never the words (IDEAS-2)', async () => {
     const message: EmailNotificationItem = {
       kind: 'new_message',
@@ -373,10 +388,10 @@ describe('the notification email worker', () => {
     expect(html).toContain(
       `<a href="https://site.test/unsubscribe?key=${unsubscribeKey}" style="color:#3D4290">Stop these emails with one click</a>`,
     );
-    expect(html).toContain('<a href="https://company.test"');
+    expect(html).not.toContain('https://company.test');
     expect(html).toContain('src="https://site.test/brand/email-logo.png"');
-    // The plain text keeps the company's address after its name.
-    expect(email?.text).toContain('An app by Company: https://company.test');
+    // Robert, 27 Nov 2026: neither part names the company.
+    expect(email?.text).not.toContain('An app by');
   });
 
   it('lists a Romanian round-up’s lines in the HTML part, in Romanian', async () => {

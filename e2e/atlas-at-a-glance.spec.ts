@@ -81,10 +81,10 @@ function firstPlanLink(page: Page) {
 /** Fills New story's required answers and creates the story. */
 async function createStory(page: Page, title: string) {
   await page.getByRole('textbox', { name: 'Title' }).fill(title);
-  await page.getByLabel('Language of the story').selectOption('ro');
+  await page.getByLabel('Language of the story').fill('Romanian (ro)');
   // The form is a five-step wizard (CALM-9, board D02): the category is step 2, the rating step 5.
   await goToNewStoryStep(page, 'Category, tags and setting');
-  await page.getByRole('radio', { name: 'Fiction' }).click();
+  await page.getByRole('radio', { name: 'Fiction', exact: true }).click();
   await goToLastNewStoryStep(page);
   await page.getByRole('radio', { name: 'All ages', exact: true }).click();
   await page.getByRole('radio', { name: 'No AI', exact: true }).click();

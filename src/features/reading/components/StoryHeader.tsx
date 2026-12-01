@@ -7,7 +7,8 @@
  *   - the breadcrumb "Read / Fiction / title" (StoryBreadcrumb);
  *   - the facts line "Completed · Fiction · No AI · 13+ · Web and app" (lib/storyLabelFacts.ts);
  *   - the title in the display style, then "by <name>" as a link to the profile and, for a
- *     translated classic, who translated it, then "Read in [English]" (TRANSLATE-1b; board B09);
+ *     translated classic, who translated it, "Book 2 of <series>" (StorySeriesLine, PREMIUM-2a),
+ *     then "Read in [English]" (TRANSLATE-1b; board B09);
  *   - the numbers as a meta line, reads first (StoryStats, S1-E5-03; reads public since bundle 2);
  *   - where the story ranks, as links (RankBadges: its tags, CMS-1g, and its category, S1-E15-05);
  *   - the blurb, the note on which language is shown (StoryLanguageNote), and the tags as
@@ -17,7 +18,9 @@
  *     or "In library" (StoryLibraryButton, S1-E4-03), the story's own Like (StoryLikeButton) and
  *     Share (IDEAS-1c); then what following
  *     does, or for a visitor "Get in to follow, like or save". "You are here, 72% through chapter
- *     14" sits in that chapter's row of the list (StoryChapterList).
+ *     14" sits in that chapter's row of the list (StoryChapterList). In a country where the
+ *     story is hidden, "Sorry, this book isn't available in your country" stands in for the row,
+ *     with only Share left (UnavailableHereLine; COUNTRY-3, Robert, 28 Nov 2026).
  * The story-level Like, the public reads total and "Completed" in the facts line are built as
  * drawn on board B01 (Robert, 24 Nov 2026; docs/board-fixes.md).
  * Who uses it: StoryPage.
@@ -30,6 +33,7 @@ import { DrawnCover } from '@/components/covers/DrawnCover';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 import { Hero } from '@/components/ui/Hero';
 import { MetaLine } from '@/components/ui/MetaLine';
+import { Notice } from '@/components/ui/Notice';
 import { listAddress, plainList } from '@/features/discovery/lib/listAddresses';
 import { useSession } from '@/features/auth/hooks/useSession';
 import {
@@ -37,6 +41,7 @@ import {
   StoryLibraryButton,
   StoryReadButton,
 } from '@/features/library/components/StoryReadingActions';
+import { StorySeriesLine } from '@/features/atlas/components/StorySeriesLine';
 import { FollowButton } from '@/features/people/components/FollowButton';
 import { StoryShareButton } from '@/features/sharing/components/StoryShareButton';
 import type { SharedStory } from '@/features/sharing/lib/sharedStory';
@@ -52,6 +57,7 @@ import { storyLabelFacts } from '../lib/storyLabelFacts';
 import { StoryBreadcrumb } from './StoryBreadcrumb';
 import { StoryLikeButton } from './StoryLikeButton';
 import { StoryStats } from './StoryStats';
+import { languageAttributes } from '@/lib/text-direction';
 
 /**
  * The story's tags as plain text links, each to the page of stories with that tag (S1-E5-01;
@@ -136,6 +142,8 @@ function ActionNote({ story }: { story: StoryPageData }) {
  */
 function StoryActions({ story }: { story: StoryPageData }) {
   const { userId } = useSession();
+  // COUNTRY-3: hidden in the reader's country, the page opens but nothing here reads it.
+  if (story.unavailableHere) return <UnavailableHereLine story={story} />;
   const isReader = !story.isOwner;
   const isMember = isReader && userId !== null;
   const firstChapterCode =
@@ -150,6 +158,26 @@ function StoryActions({ story }: { story: StoryPageData }) {
       </div>
       <ActionNote story={story} />
     </>
+  );
+}
+
+/**
+ * In place of the buttons, in a country where the story is hidden (COUNTRY-3; Robert's card
+ * answer "Index the book page, not its text", 28 Nov 2026): "Sorry, this book isn't available in
+ * your country", and Share, since the address still opens for friends elsewhere. Follow, the
+ * library and Like are left out, because the chapters can't be read here.
+ *
+ * @returns the notice and the Share button
+ */
+function UnavailableHereLine({ story }: { story: StoryPageData }) {
+  const { t } = useTranslation('reading');
+  return (
+    <div className="flex flex-col gap-3">
+      <Notice tone="info">{t('unavailableHere.title')}</Notice>
+      <div className="flex flex-wrap items-center gap-3">
+        <StoryShareButton story={sharedStoryOf(story)} />
+      </div>
+    </div>
   );
 }
 
@@ -204,7 +232,7 @@ function StoryTitleBlock({ story }: { story: StoryPageData }) {
     <>
       <h1
         id="story-title"
-        lang={story.languageCode}
+        {...languageAttributes(story.languageCode)}
         className="m-0 min-w-0 type-display break-words text-ink-heading"
       >
         {story.title}
@@ -214,6 +242,8 @@ function StoryTitleBlock({ story }: { story: StoryPageData }) {
           {t('storyPage.by')} <WriterName writer={story.writer} />
         </p>
         <TranslationCredit story={story} />
+        {/* "Book 2 of The Salt Mine books" when the story is in a series (PREMIUM-2a, board B20). */}
+        <StorySeriesLine storySlug={story.slug} />
       </div>
       <ReadInSwitch editions={story.editions} chapterNumber={null} look="field" />
     </>
@@ -257,7 +287,7 @@ export function StoryHeader({ story }: { story: StoryPageData }) {
           <StoryStats story={story} />
           <RankBadges slug={story.slug} />
           {story.blurb !== '' && (
-            <p lang={story.languageCode} className="m-0 type-long text-ink">
+            <p {...languageAttributes(story.languageCode)} className="m-0 type-long text-ink">
               {story.blurb}
             </p>
           )}

@@ -52,9 +52,9 @@ describe('InitialsColourSection', () => {
     expect(save).toHaveBeenCalledWith('sky');
   });
 
-  it('names the section "Circle colour" and never offers a retired colour', () => {
+  it('names the section "Initials colour" and never offers a retired colour', () => {
     renderWithProviders(<InitialsColourSection handle="adult_writer" name="Lia Scrie" />, 'en');
-    expect(screen.getByRole('heading', { name: 'Circle colour' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Initials colour' })).toBeInTheDocument();
     expect(screen.queryByRole('radio', { name: 'Cobalt' })).not.toBeInTheDocument();
   });
 

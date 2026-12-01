@@ -70,7 +70,12 @@ test.describe('writer of the week (GAPS-12e)', () => {
   test('another member sees nothing before the writer agrees', async ({ browser }) => {
     const page = await openAs(browser, 'teacher', '/hub');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.getByRole('region', { name: 'Scriitorul săptămânii' })).toHaveCount(0);
+    // An empty section keeps its heading and one quiet line (HUBMATCH-5).
+    await expect(
+      page
+        .getByRole('region', { name: 'Scriitorul săptămânii' })
+        .getByText('Încă nu avem un scriitor al săptămânii.', { exact: false }),
+    ).toBeVisible();
     await expect(page.getByText(reason.ro)).toHaveCount(0);
     await page.context().close();
   });
@@ -136,11 +141,21 @@ test.describe('writer of the week (GAPS-12e)', () => {
     await expect(invitation.getByText('Ai refuzat. Nimic nu apare.')).toBeVisible();
     await writerPage.goto('/hub');
     await expect(writerPage.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(writerPage.getByRole('region', { name: 'Scriitorul săptămânii' })).toHaveCount(0);
+    // An empty section keeps its heading and one quiet line (HUBMATCH-5).
+    await expect(
+      writerPage
+        .getByRole('region', { name: 'Scriitorul săptămânii' })
+        .getByText('Încă nu avem un scriitor al săptămânii.', { exact: false }),
+    ).toBeVisible();
     await writerPage.context().close();
     const memberPage = await openAs(browser, 'teacher', '/hub');
     await expect(memberPage.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(memberPage.getByRole('region', { name: 'Scriitorul săptămânii' })).toHaveCount(0);
+    // An empty section keeps its heading and one quiet line (HUBMATCH-5).
+    await expect(
+      memberPage
+        .getByRole('region', { name: 'Scriitorul săptămânii' })
+        .getByText('Încă nu avem un scriitor al săptămânii.', { exact: false }),
+    ).toBeVisible();
     await memberPage.context().close();
   });
 });

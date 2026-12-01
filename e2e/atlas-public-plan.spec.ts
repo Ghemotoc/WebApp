@@ -136,6 +136,14 @@ test.describe('Story Atlas for readers (S1-E17-32 to S1-E17-35)', () => {
     await expect(areas.getByRole('switch', { name: 'Characters' })).toBeChecked();
     await areas.getByRole('switch', { name: 'Timeline' }).click();
     await expect(areas.getByRole('switch', { name: 'Timeline' })).toBeChecked();
+    // The switches show the writer's choice before the save answers, so wait for both areas to
+    // be stored before a visitor looks (closing the page early could drop the second save).
+    await expect
+      .poll(() =>
+        runSql(`select array_to_string(array(select unnest(public_areas) order by 1), ',')
+          from public.story_plans where story_id = '${storyId}'`),
+      )
+      .toBe('characters,timeline');
     await page.context().close();
 
     // The story page links to the two areas, and only those.

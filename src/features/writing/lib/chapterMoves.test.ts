@@ -29,6 +29,8 @@ function chapter(
     wasPosition: null,
     wasPicked: false,
     isMarkedLast: false,
+    kind: 'chapter',
+    kindNumber: 1,
     ...extra,
   };
 }

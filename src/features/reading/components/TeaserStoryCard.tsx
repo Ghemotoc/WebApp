@@ -11,6 +11,7 @@
  * Who uses it: TeaserPage. What it reads: the story page's data (get_story_page()) and the
  * chapter's number; "of 15" only while the writer has marked a last chapter (CALM-6).
  */
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 
 import { resolveCoverChoice } from '@/components/covers/automaticCover';
@@ -19,14 +20,19 @@ import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { InfoPill } from '@/components/ui/InfoPill';
 
+import type { ReaderChapter } from '../api/chapter';
 import type { StoryPageData } from '../api/storyPage';
+import { languageAttributes } from '@/lib/text-direction';
+import { chapterPhrase } from '@/lib/chapter-kinds';
 
 /** What the card needs. */
 interface TeaserStoryCardProps {
   story: StoryPageData;
-  chapterNumber: number;
-  /** CALM-6: the marked last chapter's number, or null for "chapter 1" without "of N". */
-  lastChapterNumber: number | null;
+  /**
+   * The chapter's kind, its number among chapters and the marked last one's (CALM-6: null for
+   * "chapter 1" without "of N"; CHAPTER-KINDS: a prologue is named, not numbered).
+   */
+  chapter: Pick<ReaderChapter, 'kind' | 'kindNumber' | 'lastKindNumber'>;
 }
 
 /**
@@ -54,11 +60,35 @@ function TeaserCover({ story }: { story: TeaserStoryCardProps['story'] }) {
 }
 
 /**
+ * "Shared with you · chapter 2 of 12", "· chapter 2" before the last one is marked, or
+ * "· the prologue" for a named kind (CHAPTER-KINDS).
+ *
+ * @param t - the reading namespace's translate function
+ * @param chapter - the chapter's kind and numbers
+ * @returns the eyebrow's words
+ */
+function sharedLine(t: TFunction<'reading'>, chapter: TeaserStoryCardProps['chapter']): string {
+  // Step 1: a chapter out of a marked total says "of N".
+  if (
+    chapter.kind === 'chapter' &&
+    chapter.kindNumber !== null &&
+    chapter.lastKindNumber !== null
+  ) {
+    return t('teaser.shared', { number: chapter.kindNumber, total: chapter.lastKindNumber });
+  }
+  // Step 2: otherwise the number alone, or the kind's name.
+  return chapterPhrase(t, chapter, {
+    numbered: 'teaser.sharedNumberOnly',
+    named: 'teaser.sharedNamed',
+  });
+}
+
+/**
  * Renders the card.
  *
  * @returns the story's card, with the page's H1
  */
-export function TeaserStoryCard({ story, chapterNumber, lastChapterNumber }: TeaserStoryCardProps) {
+export function TeaserStoryCard({ story, chapter }: TeaserStoryCardProps) {
   const { t } = useTranslation('reading');
   return (
     <section
@@ -68,14 +98,10 @@ export function TeaserStoryCard({ story, chapterNumber, lastChapterNumber }: Tea
       {/* The pen name is beside the cover, so the cover shows the title only, as on the board. */}
       <TeaserCover story={story} />
       <div className="flex min-w-0 flex-col gap-3 lg:pr-16">
-        <Eyebrow>
-          {lastChapterNumber === null
-            ? t('teaser.sharedNumberOnly', { number: chapterNumber })
-            : t('teaser.shared', { number: chapterNumber, total: lastChapterNumber })}
-        </Eyebrow>
+        <Eyebrow>{sharedLine(t, chapter)}</Eyebrow>
         <h1
           id="teaser-story-title"
-          lang={story.languageCode}
+          {...languageAttributes(story.languageCode)}
           className="m-0 type-title lg:type-display break-words"
         >
           {story.title}
@@ -85,7 +111,10 @@ export function TeaserStoryCard({ story, chapterNumber, lastChapterNumber }: Tea
           <strong className="font-semibold text-ink-heading">{story.writer.displayName}</strong>
         </p>
         {story.blurb !== '' && (
-          <p lang={story.languageCode} className="m-0 type-body leading-[1.6] text-ink-muted">
+          <p
+            {...languageAttributes(story.languageCode)}
+            className="m-0 type-body leading-[1.6] text-ink-muted"
+          >
             {story.blurb}
           </p>
         )}

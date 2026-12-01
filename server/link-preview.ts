@@ -100,7 +100,10 @@ export interface LinkPreview {
   isListed: boolean;
   /** "In the app only" while it applies (GAPS-15): kept out of search engines (CALM-9s). */
   isAppOnly: boolean;
-  /** True when the story is hidden in at least one country: kept out of search engines (CALM-9s). */
+  /**
+   * True when the story is hidden in at least one country: its chapters stay out of search
+   * engines, its book page stays in (COUNTRY-2, Robert, 27 Nov 2026).
+   */
   isHiddenSomewhere: boolean;
   /** The story's genre, its first recommended tag in its language, or null (CALM-9s). */
   genre: string | null;
@@ -326,14 +329,43 @@ export function escapeHtml(text: string): string {
 }
 
 /**
- * The preview's wording in the story's language (Romanian unless the story is in English; the
- * interface opens in Romanian for everyone, decided 17 Oct 2026).
+ * Whether a story's preview is worded in Romanian: only a story in Romanian is. Every other
+ * language, English included, gets the English words, since the app has text only in ro and en
+ * and a Russian or Polish classic's preview shouldn't start in Romanian (CONTENT, 27 Nov 2026;
+ * a parked follow-up of the design books bundle, Robert: "all of them").
+ *
+ * @param languageCode - the story's language
+ * @returns true for a story in Romanian
+ */
+function isWordedInRomanian(languageCode: string): boolean {
+  return languageCode === 'ro';
+}
+
+/**
+ * The lang attribute for the book's own words (its title and blurb) inside the statement, when
+ * the statement's words are in another language: a Russian classic's statement is English
+ * around a Russian title, so a screen reader says each in its own voice.
+ *
+ * @param languageCode - the story's language
+ * @returns ' lang="ru"', or an empty text when the book's language is the statement's
+ */
+function bookLanguageAttribute(languageCode: string): string {
+  const wordsLanguage = isWordedInRomanian(languageCode) ? 'ro' : 'en';
+  if (languageCode === wordsLanguage || languageCode === '') return '';
+  return ` lang="${escapeHtml(languageCode)}"`;
+}
+
+/**
+ * The preview's wording in the story's language (Romanian for a story in Romanian, English for
+ * every other language; isWordedInRomanian()).
  *
  * @param languageCode - the story's language
  * @returns the reading namespace's linkPreview keys for that language
  */
 function previewWords(languageCode: string) {
-  return languageCode === 'en' ? englishReading.linkPreview : romanianReading.linkPreview;
+  return isWordedInRomanian(languageCode)
+    ? romanianReading.linkPreview
+    : englishReading.linkPreview;
 }
 
 /**
@@ -344,8 +376,9 @@ function previewWords(languageCode: string) {
  */
 export function categoryName(preview: LinkPreview): string | null {
   if (preview.categorySlug === null) return null;
-  const labels: Record<string, string> =
-    preview.languageCode === 'en' ? englishWriting.categories : romanianWriting.categories;
+  const labels: Record<string, string> = isWordedInRomanian(preview.languageCode)
+    ? romanianWriting.categories
+    : englishWriting.categories;
   return labels[preview.categorySlug] ?? null;
 }
 
@@ -393,13 +426,16 @@ export function previewText(preview: LinkPreview): { title: string; description:
 
 /**
  * The story statement's words in the story's language (CALM-9s): the reading namespace's
- * storyFooter keys, Romanian unless the story is in English, like the rest of the preview.
+ * storyFooter keys, Romanian for a story in Romanian and English otherwise, like the rest of the
+ * preview (isWordedInRomanian()).
  *
  * @param languageCode - the story's language
  * @returns the words
  */
 function statementWords(languageCode: string): StoryStatementWords {
-  return languageCode === 'en' ? englishReading.storyFooter : romanianReading.storyFooter;
+  return isWordedInRomanian(languageCode)
+    ? romanianReading.storyFooter
+    : englishReading.storyFooter;
 }
 
 /**
@@ -420,14 +456,15 @@ export function statementFacts(preview: LinkPreview): StoryStatementFacts {
 }
 
 /**
- * Whether the page carries the story statement: a public story read on the web everywhere. An
- * unlisted, app-only or country-hidden story keeps the site's own footer words (CALM-9s).
+ * Whether the page carries the story statement: a public story read on the web. An unlisted or
+ * app-only story keeps the site's own footer words (CALM-9s); a story hidden in some countries
+ * carries it, as its book page stays in search everywhere (COUNTRY-2, Robert, 27 Nov 2026).
  *
  * @param preview - the story's preview
  * @returns true when the statement may be shown and indexed
  */
 export function carriesStatement(preview: LinkPreview): boolean {
-  return preview.isListed && !preview.isAppOnly && !preview.isHiddenSomewhere;
+  return preview.isListed && !preview.isAppOnly;
 }
 
 /**
@@ -605,9 +642,12 @@ function keywordTagsFor(preview: LinkPreview): string[] {
  *   country-hidden story
  */
 export function isIndexable(preview: LinkPreview): boolean {
-  // CALM-9s: an app-only or country-hidden story stays out too.
+  // CALM-9s: an app-only story stays out too.
   if (!carriesStatement(preview)) return false;
   if (!preview.isChapter) return true;
+  // COUNTRY-2: no chapter of a story hidden in any country is listed (Robert, 27 Nov 2026,
+  // 22:06 UTC), so no hidden text reaches search engines; the book page above stays in.
+  if (preview.isHiddenSomewhere) return false;
   // GROWTH-4: only a classic's chapters are listed. get_link_preview() gives a classic no
   // writer's username (its author has no profile), so a missing username marks a classic; when
   // in doubt the chapter stays out.
@@ -644,7 +684,8 @@ export function headTagsFor(
     `<meta name="twitter:description" content="${escapeHtml(description)}">`,
   ];
   // An unlisted story is shared by its link only, so it is noindex (S1-E11-36).
-  // CALM-9s: an app-only or country-hidden story is noindex as well, with no structured data.
+  // CALM-9s: an app-only story is noindex as well, with no structured data; a country-hidden
+  // story's chapters too, while its book page keeps both (COUNTRY-2).
   // GROWTH-2: a classic's chapter is indexable (GROWTH-4: a writer's is not), but the language links and the
   // structured data describe the story, so only the story's own page carries them.
   if (!isIndexable(preview)) tags.push('<meta name="robots" content="noindex">');
@@ -684,10 +725,13 @@ export function injectIntoHead(html: string, title: string | null, tags: string)
 export function visibleStatementFor(preview: LinkPreview, siteName: string): string {
   if (!carriesStatement(preview)) return '';
   const words = statementWords(preview.languageCode);
+  // The book's title and blurb keep the book's language when the words around them are in
+  // another (a Russian classic's statement is in English).
+  const bookLanguage = bookLanguageAttribute(preview.languageCode);
   // Step 1: the sentence, with the title as a <cite> and the writer as a profile link.
   const sentence = statementSentence(statementFacts(preview), words, siteName)
     .map((piece) => {
-      if (piece.kind === 'title') return `<cite>${escapeHtml(piece.text)}</cite>`;
+      if (piece.kind === 'title') return `<cite${bookLanguage}>${escapeHtml(piece.text)}</cite>`;
       if (piece.kind === 'writer' && preview.writerHandle !== null) {
         return `<a href="/u/${escapeHtml(preview.writerHandle)}">${escapeHtml(piece.text)}</a>`;
       }
@@ -695,13 +739,15 @@ export function visibleStatementFor(preview: LinkPreview, siteName: string): str
     })
     .join('');
   // Step 2: the paragraphs, each only when there is something to say.
-  const paragraphs = [sentence];
-  if (preview.rating === '18_plus') paragraphs.push(escapeHtml(`${words.matureReaders}.`));
+  const paragraphs = [`<p>${sentence}</p>`];
+  if (preview.rating === '18_plus')
+    paragraphs.push(`<p>${escapeHtml(`${words.matureReaders}.`)}</p>`);
   if (preview.blurb !== null && preview.blurb.trim() !== '')
-    paragraphs.push(escapeHtml(preview.blurb));
-  paragraphs.push(escapeHtml(statementSiteLine(words, siteName)));
-  const body = paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join('');
-  return `<footer lang="${escapeHtml(preview.languageCode)}">${body}</footer>`;
+    paragraphs.push(`<p${bookLanguage}>${escapeHtml(preview.blurb)}</p>`);
+  paragraphs.push(`<p>${escapeHtml(statementSiteLine(words, siteName))}</p>`);
+  // The footer is in the statement's language: Romanian for a story in Romanian, English otherwise.
+  const wordsLanguage = isWordedInRomanian(preview.languageCode) ? 'ro' : 'en';
+  return `<footer lang="${wordsLanguage}">${paragraphs.join('')}</footer>`;
 }
 
 /**

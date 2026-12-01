@@ -14,6 +14,7 @@
  * The board's "Quote cards" row waits for get_story_page() to send that setting (a follow-up).
  * Who uses it: StoryPage. What it calls: the pause helpers in lib/comment-pause.
  */
+import { historicalYear } from '@/lib/historicalYear';
 import type { TFunction } from 'i18next';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -24,6 +25,7 @@ import { formatLocalDayAndTime } from '@/lib/local-time';
 import { ratingMinimumAge } from '@/schemas/story';
 
 import type { StoryPageData } from '../api/storyPage';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** The rating row: "16+ · hidden from readers under 16"; All ages and 13+ say only the name. */
 function ratingRowText(rating: StoryPageData['labels']['rating'], t: TFunction<'reading'>) {
@@ -76,7 +78,8 @@ function firstPublishedYear(story: StoryPageData): number | null {
 function firstPublishedRows(story: StoryPageData, t: TFunction<'reading'>) {
   const year = firstPublishedYear(story);
   if (year === null) return [];
-  return [{ label: t('storyPage.firstPublishedLabel'), value: String(year) }];
+  // BC-YEARS: a classic from before Christ reads "428 BC" ("428 î.Hr.").
+  return [{ label: t('storyPage.firstPublishedLabel'), value: historicalYear(year, t) }];
 }
 
 /** One label and its value. */
@@ -175,7 +178,7 @@ export function StoryLabels({ story }: { story: StoryPageData }) {
           <h3 className="m-0 type-label font-semibold text-ink-heading">
             {t('storyPage.contentNoteHeading')}
           </h3>
-          <p lang={story.languageCode} className="m-0 type-body text-ink-muted">
+          <p {...languageAttributes(story.languageCode)} className="m-0 type-body text-ink-muted">
             {story.labels.contentNote}
           </p>
         </div>

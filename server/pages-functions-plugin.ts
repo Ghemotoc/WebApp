@@ -24,10 +24,10 @@
  * /api/data-request-parent/… (server/data-request-parent.ts, ADMIN-2c3: the same secret and Mailpit),
  * /api/teacher-check/… (server/teacher-check.ts, S1-E2-11: signed with TEACHER_CHECK_SECRET, the
  * same value the tests put in the local Vault; the link goes to Mailpit) and
- * POST /api/opening-list and POST /api/opening-emails (server/opening-list.ts, G5a: "Tell me when
- * you open here", signed with NOTICE_SECRET; the emails go to Mailpit),
  * POST /api/waitlist-alerts (server/waitlist-alerts.ts, WAITLIST-2: one staff email for each new
  * person on the waiting list, with the notification worker's key; the emails go to Mailpit),
+ * POST /api/confirm-reminders (server/confirm-reminders.ts, CONFIRM-1: the one "confirm your
+ * email" reminder, with the same worker key; local Auth sends it to Mailpit),
  * GET /s/… (server/link-preview.ts, S1-E4-04: the shared link's Open Graph tags, read from the
  * local Supabase with VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, as on Cloudflare).
  * GET /c/… (server/landing-preview.ts, S1-E11-14: a landing page's Open Graph tags, the same way).
@@ -68,7 +68,7 @@ import { fetchLandingPreview, handleLandingLink, parseLandingAddress } from './l
 import { fetchProfileHead, handleProfilePage, parseProfileAddress } from './profile-head.ts';
 import { fetchSpaceSearchable, handleSpacePage, parseSpaceAddress } from './space-head.ts';
 import { fetchLinkPreview, handleSharedLink, parseSharedAddress } from './link-preview.ts';
-import { fetchSitemapEntries, handleSitemapFiles } from './sitemap.ts';
+import { databaseSitemapHost, handleSitemapFiles, sitemapPageFrom } from './sitemap.ts';
 import {
   fetchWebsiteHead,
   fetchWebsiteMarkets,
@@ -77,8 +77,8 @@ import {
 } from './website-head.ts';
 import { handlePicturePreview } from './picture-preview.ts';
 import { handleNotice } from './notice.ts';
-import { handleOpeningEmails, handleOpeningList } from './opening-list.ts';
 import { handleWaitlistAlerts } from './waitlist-alerts.ts';
+import { handleConfirmReminders } from './confirm-reminders.ts';
 import {
   handleNotificationEmails,
   handleUnsubscribe,
@@ -90,7 +90,7 @@ import { handlePictureCheck } from './picture-check.ts';
 import { pictureChecker } from './picture-check/index.ts';
 import { overridesFromDatabase } from './send-email.ts';
 import { handleSupportEmails, handleSupportInbound } from './support-emails.ts';
-import { countryOfConnection, handleSignupContext } from './signup-context.ts';
+import { handleSignupContext } from './signup-context.ts';
 import { makeSignupIpToken } from './signup-ip.ts';
 import {
   fetchFromHaveIBeenPwned,
@@ -345,46 +345,36 @@ function databaseHandlerFor(
         sendEmail: sendWithMailpit('http://127.0.0.1:54324/api/v1'),
       });
   }
-  // The support ticket emails (ADMIN-2h2), shared pictures (IDEAS-2f) and "Tell me when you open
-  // here" (G5a) read the database too.
+  // The support ticket emails (ADMIN-2h2), shared pictures (IDEAS-2f) and the email workers
+  // (WAITLIST-2, CONFIRM-1) read the database too.
   return (
     picturePreviewHandlerFor(url, environment) ??
     supportHandlerFor(url, environment) ??
-    openingListHandlerFor(url, environment)
+    emailWorkerHandlerFor(url, environment)
   );
 }
 
 /**
- * The handlers for "Tell me when you open here" (G5a) and the waiting list's staff emails (WAITLIST-2): joining the list, signed with NOTICE_SECRET
- * (the same value the tests put in the local Vault), and the opening email worker, with the
- * notification worker's settings. Both send to Mailpit. The country is LOCAL_FAKE_COUNTRY, or the
- * X-Fake-Country header a test sends ("XX" for a connection with no country).
+ * The handlers for the email workers that share the notification worker's settings: the waiting
+ * list's staff emails (WAITLIST-2) and the confirm reminders (CONFIRM-1). Both send to Mailpit.
  *
  * @param url - the request's address
  * @param environment - the VITE_ values
  * @returns the function that answers it, or null for every other address
  */
-function openingListHandlerFor(
+function emailWorkerHandlerFor(
   url: string | undefined,
   environment: Record<string, string>,
 ): FunctionHandler | null {
-  if (url === '/api/opening-emails') {
-    return (request) => handleOpeningEmails(request, notificationEmailOptions(environment));
-  }
   // The staff email for each new person on the waiting list (WAITLIST-2), with the same options.
   if (url === '/api/waitlist-alerts') {
     return (request) => handleWaitlistAlerts(request, notificationEmailOptions(environment));
   }
-  if (url !== '/api/opening-list') return null;
-  return (request) =>
-    handleOpeningList(request, {
-      ...notificationEmailOptions(environment),
-      secret: process.env.NOTICE_SECRET,
-      connectionCountry: countryOfConnection(
-        request,
-        request.headers.get('X-Fake-Country') ?? process.env.LOCAL_FAKE_COUNTRY ?? 'RO',
-      ),
-    });
+  // CONFIRM-1: the reminder worker uses the same database, key and address as the alerts.
+  if (url === '/api/confirm-reminders') {
+    return (request) => handleConfirmReminders(request, notificationEmailOptions(environment));
+  }
+  return null;
 }
 
 /**
@@ -519,22 +509,23 @@ function signedLinkHandlerFor(
  *
  * @param url - the request's address
  * @param environment - the VITE_ values: the local Supabase's address and anon key
- * @returns the function that answers /sitemap.xml or /robots.txt, or null for every other address
+ * @returns the function that answers /sitemap.xml, /sitemaps/<page>.xml or /robots.txt, or null for
+ *   every other address
  */
 function sitemapHandlerFor(
   url: string | undefined,
   environment: Record<string, string>,
 ): FunctionHandler | null {
-  const pathname = (url ?? '').split('?')[0];
-  if (pathname !== '/sitemap.xml' && pathname !== '/robots.txt') return null;
+  const pathname = (url ?? '').split('?')[0] ?? '';
+  const isSitemapFile =
+    pathname === '/sitemap.xml' || pathname === '/robots.txt' || sitemapPageFrom(pathname) !== null;
+  if (!isSitemapFile) return null;
   const settings = {
     supabaseUrl: environment.VITE_SUPABASE_URL ?? '',
     anonKey: environment.VITE_SUPABASE_ANON_KEY ?? '',
   };
   return async (request) => {
-    const answer = await handleSitemapFiles(request, {
-      findEntries: () => fetchSitemapEntries(settings),
-    });
+    const answer = await handleSitemapFiles(request, databaseSitemapHost(settings));
     return answer ?? new Response('', { status: 404 });
   };
 }

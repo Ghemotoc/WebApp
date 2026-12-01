@@ -8,10 +8,14 @@
  *   are left out of the Word files but stay in the data file until they are purged;
  * - a chapter's text is its latest draft, the writer's newest words; the published copy stays in
  *   the data file (published_body) when the two differ;
- * - the byline is the pen name, or the username when there is none.
+ * - the byline is the pen name, or the username when there is none;
+ * - each chapter keeps its layout (prose, play or poem, and a poem's alignment) and a play keeps
+ *   its cast, so the files lay them out as the reader does (LAYOUTS-5).
  * Who calls it: runDataExport(). What it calls: nothing; it is pure, so it is tested alone.
  */
+import { chapterLayoutOf, poemAlignmentOf } from '@/features/writing/api/chapters';
 import { pictureIdsIn } from '@/lib/chapter-pictures';
+import { readStoredCast } from '@/schemas/playCast';
 import type { WordChapter, WordEmbed, WordStory } from '@/lib/word/wordTypes';
 
 import type {
@@ -52,6 +56,10 @@ function chapterForWord(chapter: ExportedChapter, labels: StatusLabels): WordCha
     firstPublishedAt: chapter.first_published_at,
     lastPublishedAt: chapter.last_published_at,
     markdown: chapter.draft_body,
+    layout: {
+      layout: chapterLayoutOf(chapter.layout),
+      poemAlignment: poemAlignmentOf(chapter.poem_alignment),
+    },
   };
 }
 
@@ -85,6 +93,7 @@ function storiesOf(document: DataExportDocument, labels: StatusLabels): StoryFor
           .filter((chapter) => chapter.story_id === story.id)
           .sort((first, second) => first.position - second.position)
           .map((chapter) => chapterForWord(chapter, labels)),
+        playCast: readStoredCast(story.play_cast),
       },
     }));
 }

@@ -36,6 +36,7 @@
     "languageMatches_few": "{{count}} limbi",
     "languageMatches_other": "{{count}} de limbi",
     "languageNoMatch": "Nicio limbă nu se potrivește cu „{{text}}”.",
+    "languageRemove": "Scoate {{language}}",
     "categoryAndTags": "Categorie, etichete și loc",
     "category": "Categorie",
     "tags": "Etichete",
@@ -80,7 +81,8 @@
   "categories": {
     "fiction": "Ficțiune",
     "poetry": "Poezie",
-    "nonfiction_essays": "Eseuri"
+    "nonfiction_essays": "Non-ficțiune",
+    "plays": "Teatru"
   },
   "languages": {
     "ro": "Română",
@@ -246,7 +248,8 @@
     "chaptersPublished_one": "{{count}} capitol publicat",
     "chaptersPublished_few": "{{count}} capitole publicate",
     "chaptersPublished_other": "{{count}} de capitole publicate",
-    "lastUpdated": "actualizată la {{date}}"
+    "lastUpdated": "actualizată la {{date}}",
+    "stats": "Statisticile poveștii"
   },
   "status": {
     "heading": "Stare și comentarii",
@@ -420,132 +423,6 @@
     "fanFiction": "Fan fiction",
     "parody": "Parodie"
   },
-  "manageChapters": {
-    "documentTitle": "Capitole",
-    "heading": "Capitole",
-    "newChapter": "Capitol nou",
-    "noChapters": "Niciun capitol încă",
-    "note": "Trage un capitol sau folosește Mai devreme și Mai târziu. Când muți un capitol publicat, te întrebăm înainte, pentru că se schimbă ordinea pentru toți cititorii.",
-    "listLabel": "Capitolele în ordinea lecturii",
-    "moveUp": "Mută capitolul {{number}} mai devreme",
-    "moveDown": "Mută capitolul {{number}} mai târziu",
-    "edit": "Editează",
-    "rename": "Redenumește",
-    "renameLabel": "Titlul nou al capitolului {{number}}",
-    "save": "Salvează",
-    "cancel": "Renunță",
-    "unpublish": "Retrage",
-    "publishAgain": "Publică din nou",
-    "delete": "Șterge",
-    "untitled": "Capitol fără titlu",
-    "summary": {
-      "published_one": "{{count}} publicat",
-      "published_few": "{{count}} publicate",
-      "published_other": "{{count}} de publicate",
-      "draft_one": "{{count}} ciornă",
-      "draft_few": "{{count}} ciorne",
-      "draft_other": "{{count}} de ciorne",
-      "scheduled_one": "{{count}} programat",
-      "scheduled_few": "{{count}} programate",
-      "scheduled_other": "{{count}} de programate",
-      "unpublished_one": "{{count}} retras",
-      "unpublished_few": "{{count}} retrase",
-      "unpublished_other": "{{count}} de retrase"
-    },
-    "state": {
-      "published": "Publicat",
-      "draft": "Ciornă",
-      "scheduled": "Programat",
-      "unpublished": "Retras"
-    },
-    "meta": {
-      "edited": "cititorii văd „Modificat pe {{date}}”",
-      "words_one": "{{count}} cuvânt",
-      "words_few": "{{count}} cuvinte",
-      "words_other": "{{count}} de cuvinte",
-      "saved": "salvat pe {{date}}"
-    },
-    "deleteDialog": {
-      "title": "Ștergi „{{title}}”?",
-      "body": "Îl ascundem imediat de cititori și îl ștergem definitiv după 30 de zile. Până atunci poți anula ștergerea la Șterse recent.",
-      "keep": "Păstrează capitolul",
-      "confirm": "Șterge capitolul"
-    },
-    "deleted": {
-      "heading": "Șterse recent",
-      "intro": "Capitolele șterse rămân aici 30 de zile, apoi dispar definitiv.",
-      "undo": "Restaurează",
-      "empty": "Nimic șters în ultimele 30 de zile.",
-      "restoreLabel": "Restaurează „{{title}}”",
-      "deletedOn": "Șters pe {{date}}",
-      "daysLeft_one": "{{count}} zi rămasă",
-      "daysLeft_few": "{{count}} zile rămase",
-      "daysLeft_other": "{{count}} de zile rămase"
-    },
-    "problems": {
-      "notActive": "Contul tău nu poate schimba capitole încă. Confirmă-ți adresa de e-mail și alege mai întâi un nume de utilizator.",
-      "empty": "Capitolul nu are încă niciun cuvânt, așa că nu poate fi publicat. Deschide-l și scrie ceva mai întâi.",
-      "outOfDate": "S-a schimbat ceva pe alt dispozitiv sau în altă filă. Lista e acum la zi; încearcă din nou.",
-      "failed": "Nu a mers. Verifică-ți conexiunea și încearcă din nou."
-    },
-    "drag": {
-      "pickedUp": "Ai ridicat capitolul {{position}}, {{title}}.",
-      "over": "{{title}} este acum pe locul {{position}} din {{total}}.",
-      "dropped": "Ai lăsat {{title}} pe locul {{position}} din {{total}}.",
-      "cancelled": "Mutare anulată. {{title}} rămâne unde era."
-    },
-    "rowTitle": "Capitolul {{number}}: {{title}}",
-    "chapterBoard": "Deschide tabla capitolelor",
-    "stats": {
-      "label": "Povestea în cifre",
-      "chapters": "Capitole",
-      "out": "{{count}} publicate",
-      "drafts_one": "{{count}} ciornă",
-      "drafts_few": "{{count}} ciorne",
-      "drafts_other": "{{count}} de ciorne",
-      "scheduled": "{{count}} programate",
-      "unpublished": "{{count}} retrase",
-      "noChapters": "Niciun capitol încă",
-      "words": "Cuvinte",
-      "chaptersOut_one": "{{count}} capitol publicat",
-      "chaptersOut_few": "{{count}} capitole publicate",
-      "chaptersOut_other": "{{count}} de capitole publicate",
-      "noneOut": "Nimic publicat încă",
-      "reads": "Citiri",
-      "allTime": "De la început",
-      "status": "Stare",
-      "lastIs": "Capitolul {{number}} e ultimul",
-      "noLast": "Niciun capitol final încă"
-    },
-    "moveDialog": {
-      "title": "Schimbi ordinea pe care o văd cititorii?",
-      "body": "„{{title}}” devine capitolul {{number}}. Cititorii văd imediat numerele noi, iar locurile salvate rămân la capitolele lor.",
-      "keep": "Păstrează ordinea",
-      "confirm": "Mută-l"
-    },
-    "earlier": "Mai devreme",
-    "later": "Mai târziu",
-    "more": "Mai multe pentru capitolul {{number}}",
-    "preview": "Previzualizează",
-    "schedule": "Programează",
-    "changeSchedule": "Schimbă programarea",
-    "copyLink": "Copiază linkul",
-    "linkCopied": "Linkul către capitolul {{number}} a fost copiat.",
-    "copyFailed": "Linkul nu a putut fi copiat. Deschide capitolul ca cititor și copiază-l din bara de adrese.",
-    "showEarlier": "Arată capitolele de la 1 la {{last}}",
-    "row": {
-      "today": "azi",
-      "goesLive": "apare {{when}}, ora locală",
-      "notOpen": "cititorii nu-l pot deschide",
-      "commentsKept": "comentariile sunt ascunse, dar păstrate",
-      "likes_one": "{{count}} apreciere",
-      "likes_few": "{{count}} aprecieri",
-      "likes_other": "{{count}} de aprecieri",
-      "movedFrom": "mutat aici de la capitolul {{number}}",
-      "wasChapter": "a fost capitolul {{number}}",
-      "lastChapter": "ultimul capitol"
-    }
-  },
   "rankBadges": {
     "legend": "Insignele de pe copertă",
     "intro": "Coperta arată locul poveștii în etichetele ei, de exemplu „#4 în Fantezie”, socotit la fel ca pe paginile etichetelor. Arată cele mai bune 3 locuri, dacă nu alegi aici până la 3 etichete. O etichetă arată un loc după ce povestea are cititori și eticheta adună câteva povești.",
@@ -588,7 +465,8 @@
       "followersNote": "Oamenii care te urmăresc",
       "followersLast30": "Urmăritori noi în 30 de zile",
       "privacyStrong": "Acestea sunt doar totaluri.",
-      "privacy": "Nu vezi niciodată ce cititori au deschis un capitol. Orice cifră care vine de la mai puțin de 5 cititori apare ca „mai puțin de 5”, ca nimeni să nu poată fi identificat."
+      "privacy": "Nu vezi niciodată ce cititori au deschis un capitol. Orice cifră care vine de la mai puțin de 5 cititori apare ca „mai puțin de 5”, ca nimeni să nu poată fi identificat.",
+      "seeAllStats": "Vezi toate statisticile"
     },
     "followers": {
       "eyebrow": "Urmăritori în timp",
@@ -682,57 +560,6 @@
       "onChapterOf": "la capitolul {{number}} din {{title}} · {{when}}"
     }
   },
-  "canva": {
-    "documentTitle": "Creează-o în Canva · {{productName}}",
-    "backToWriting": "Înapoi la Scrieri",
-    "backToSettings": "Înapoi la setările poveștii",
-    "opening": "Se deschide Canva…",
-    "signedOut": "Conectează-te mai întâi, apoi apasă din nou „Creează-o în Canva” în setările poveștii.",
-    "working": "Vorbim cu Canva…",
-    "cancelled": "Pe pagina Canva răspunsul a fost nu, așa că nu s-a trimis nimic către Canva și coperta nu s-a schimbat. Poți încerca oricând din setările poveștii.",
-    "saved": "Coperta e salvată",
-    "savedChecking": "O vezi deja. Cititorii o văd după ce trece de verificarea imaginii: de obicei în câteva minute sau până la două zile când o verifică o persoană din echipa de moderare. Poți închide fila.",
-    "savedVisible": "Cititorii o pot vedea acum. Poți închide fila.",
-    "design": "Creează-o în Canva",
-    "newTab": "(se deschide într-o filă nouă)",
-    "note": "Canva deschide o copertă goală, la mărimea potrivită. Când apeși Return în Canva, coperta ta revine aici. Ai nevoie de propriul cont Canva, iar acolo se aplică regulile Canva. Nu se trimite nimic către Canva până nu te conectezi.",
-    "failed": {
-      "switched_off": "Crearea copertelor în Canva e oprită acum.",
-      "account": "Contul nu poate schimba coperte acum.",
-      "not_connected": "Canva nu mai e conectat. Apasă din nou „Creează-o în Canva” în setările poveștii ca să-l conectezi.",
-      "declined": "Canva nu a acceptat conectarea. Încearcă din nou din setările poveștii.",
-      "expired": "Linkul a expirat sau nu vine de la Canva. Începe din nou din setările poveștii.",
-      "export_failed": "Canva nu a putut exporta designul. Deschide-l în Canva și apasă din nou Return.",
-      "unavailable": "Canva nu e încă pregătit. Încearcă mai târziu.",
-      "unreachable": "Nu am putut ajunge la Canva sau la serverul nostru. Verifică conexiunea și încearcă din nou.",
-      "signed_out": "Conectează-te mai întâi, apoi încearcă din nou.",
-      "invalid": "Pagina aceasta merge doar în drum spre Canva și înapoi. Începe din setările poveștii.",
-      "storyNotFound": "Nu am găsit povestea aceasta în cont."
-    },
-    "settings": {
-      "heading": "Canva",
-      "notConnected": "Neconectat. Conectezi Canva prima dată când apeși „Creează-o în Canva” în setările copertei unei povești.",
-      "connected": "Conectat din {{date}}. Îl folosim doar ca să deschidem coperte goale și să aducem înapoi ce creezi.",
-      "disconnect": "Deconectează Canva",
-      "disconnectFailed": "Nu am putut deconecta Canva. Încearcă din nou.",
-      "loadFailed": "Nu am putut verifica dacă Canva e conectat. Încearcă din nou."
-    },
-    "arrived": "Coperta nouă din Canva a ajuns aici și este deja salvată.",
-    "openingLine": "În Canva se deschide un design gol, cât o copertă (1600 × 2560). Prima dată, Canva întreabă dacă poate trimite designul către {{productName}}.",
-    "stoppedHeading": "Ceva n-a mers",
-    "crumbCover": "Copertă",
-    "workingLine": "Durează câteva secunde. Lasă fila deschisă.",
-    "cancelledHeading": "Nu s-a trimis nimic",
-    "waitingCheck": "Așteaptă verificarea",
-    "stops": {
-      "heading": "Dacă ceva o oprește",
-      "noAnswer": "Canva n-a răspuns",
-      "noAnswerLine": "Încearcă din nou peste un minut. Povestea e în siguranță.",
-      "tryAgain": "Încearcă din nou",
-      "popUps": "Ferestrele pop-up sunt blocate",
-      "popUpsLine": "Permite ferestrele pop-up pentru {{site}}, apoi apasă din nou „Creează-o în Canva”."
-    }
-  },
   "insights": {
     "heading": "Rânduri și opriri",
     "chapterLabel": "Capitol",
@@ -763,7 +590,7 @@
   },
   "whereItShows": {
     "heading": "Unde apare",
-    "intro": "Ascunde povestea în țările pe care le alegi. Contează conexiunea cititorului, așa că funcționează ca o blocare, nu ca un lacăt: un VPN o poate ocoli."
+    "intro": "Ascunde capitolele poveștii în țările pe care le alegi: cititorii de acolo văd pagina cărții, dar nu o pot citi. Contează conexiunea cititorului, așa că funcționează ca o blocare, nu ca un lacăt: un VPN o poate ocoli. Motoarele de căutare arată în continuare pagina cărții, dar niciodată capitolele."
   },
   "setIn": {
     "label": "Are loc în",

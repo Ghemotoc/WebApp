@@ -21,12 +21,14 @@ describe('the bands in the editor', () => {
     expect(bandFields.filter((field) => field.path.includes('.points.'))).toHaveLength(8);
   });
 
-  it('adds empty bands and footer note to a version saved before they existed', () => {
+  it('adds empty bands to a version saved before they existed', () => {
     const older = emptyHomePage();
     delete older.writeBand;
-    delete older.footerNote;
     const filled = withEveryPart(older);
     expect(filled.writeBand?.points).toHaveLength(4);
-    expect(filled.footerNote).toBe('');
+  });
+
+  it('no longer offers the footer note, which nothing shows (tidy-up)', () => {
+    expect(bandFields.some((field) => field.path === 'footerNote')).toBe(false);
   });
 });

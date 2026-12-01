@@ -165,8 +165,12 @@ export function ChapterTextBlock(props: ChapterTextBlockProps) {
         )}
         <ProtectedChapterText
           markdown={body}
+          // CLASSIC-COPY (Robert, 28 Nov 2026): a public-domain classic copies freely.
+          allowCopy={chapter.story.isClassic}
           language={chapter.story.languageCode}
           isPoem={chapter.isPoem}
+          isCentredPoem={chapter.isCentredPoem}
+          isPlay={chapter.layout === 'play'}
           className="tmc-chapter-text--reader"
           pictures={chapter.pictures}
           embeds={chapter.embeds}

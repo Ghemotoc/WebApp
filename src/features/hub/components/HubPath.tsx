@@ -20,6 +20,7 @@ import type { LearningStep } from '../api/hubPath';
 import { useLearningPath } from '../hooks/useLearningPath';
 import { nextOpenDay } from '../lib/learningPath';
 import { useHubTranslation } from '../registerHubTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /**
  * The wide button under the days.
@@ -72,9 +73,13 @@ function DayColumn({ step, isNext }: { step: LearningStep; isNext: boolean }) {
           {t('hub.path.dayNumber', { day: step.day })}
           {step.isDone && <CheckIcon aria-hidden="true" className="text-primary" />}
         </span>
+        {/* HUBMATCH-2 (audit item 2): words wrap whole and hyphenate in the page's language, so a
+            day card never splits "personajul" between two letters; break-words is only the last
+            resort for a word longer than the card. */}
         <span
+          {...languageAttributes(i18n.language)}
           className={cn(
-            'type-body leading-[19px] wrap-anywhere',
+            'type-body leading-[19px] break-words hyphens-auto',
             step.isDone || isNext ? 'font-semibold text-ink-heading' : 'text-ink-muted',
           )}
         >

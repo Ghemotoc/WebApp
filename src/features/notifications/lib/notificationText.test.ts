@@ -32,6 +32,7 @@ const newChapter: AppNotification = {
   chapter: { code: 'abc123', title: 'Fifteen', position: 15 },
   commentExcerpt: null,
   commentPlace: null,
+  commentId: null,
   decision: null,
   item: null,
   statement: null,
@@ -42,6 +43,7 @@ const newChapter: AppNotification = {
   space: null,
   changeRequest: null,
   staffChange: null,
+  profileChange: null,
   dataRequest: null,
   landingPage: null,
   liveSession: null,
@@ -71,6 +73,15 @@ describe('notificationText', () => {
     expect(text.actionLabel).toBe('Open the story');
   });
 
+  it('a book joining a followed series names the book and opens it (PREMIUM-2d)', () => {
+    const joined: AppNotification = { ...newChapter, kind: 'series_new_book' };
+    const text = notificationText(englishT(), joined, null);
+    expect(`${text.who} ${text.what}`).toBe(
+      'Ink Wolf added The Salt Mine Choir to a series you follow.',
+    );
+    expect(text.href).toBe('/s/salt-mine-choir');
+  });
+
   it("a comment on paragraph 4 opens the chapter at that paragraph's thread (IDEAS-1e)", () => {
     const comment: AppNotification = {
       ...newChapter,
@@ -96,7 +107,19 @@ describe('notificationText', () => {
     );
   });
 
-  it('a comment on the whole chapter opens the chapter as before', () => {
+  it('a comment on the whole chapter opens the chapter at the comment itself (E11)', () => {
+    const comment: AppNotification = {
+      ...newChapter,
+      kind: 'comment_on_chapter',
+      category: 'replies',
+      commentId: '43600000-0000-4000-8000-0000000000c1',
+    };
+    expect(notificationText(englishT(), comment, null).href).toBe(
+      '/s/salt-mine-choir/abc123#comment-43600000-0000-4000-8000-0000000000c1',
+    );
+  });
+
+  it('a comment that is gone opens the chapter as before', () => {
     const comment: AppNotification = {
       ...newChapter,
       kind: 'comment_on_chapter',
@@ -455,6 +478,29 @@ describe('notificationText', () => {
     expect(notificationText(englishT(), shownAgain('cover'), null).what).toBe(
       'readers can see the cover of your story “The Salt Mine Choir” again.',
     );
+  });
+
+  it('a staff change to an account detail says which and why, without naming staff (ADMIN-EDIT)', () => {
+    const changedBio: AppNotification = {
+      ...newChapter,
+      kind: 'profile_changed_by_staff',
+      category: 'staff',
+      actors: [],
+      actorCount: 0,
+      story: null,
+      chapter: null,
+      isRequired: true,
+      profileChange: {
+        detail: 'bio',
+        value: 'A shorter bio.',
+        reason: 'The bio gave a phone number',
+      },
+    };
+    const text = notificationText(englishT(), changedBio, null);
+    expect(text.who).toBe('Moderation team:');
+    expect(text.what).toBe('we changed the bio on this account.');
+    expect(text.quote).toBe('The bio gave a phone number');
+    expect(text.href).toBe('/settings');
   });
 
   it('asking whether a data request was the person’s leads to Settings › Data requests', () => {

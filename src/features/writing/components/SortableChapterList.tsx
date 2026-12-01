@@ -29,7 +29,6 @@ import {
 import { arrayMove, SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import type { TFunction } from 'i18next';
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import type { DashboardChapter } from '../api/dashboard';
 import type { ManagedChapter } from '../api/manageChapters';
@@ -38,6 +37,7 @@ import { blockClickAfterDrag } from '../lib/blockClickAfterDrag';
 import { chapterLikes } from '../lib/chapterStats';
 
 import { ManagedChapterRow } from './ManagedChapterRow';
+import { useManageChaptersTranslation } from '../registerManageChaptersTranslations';
 
 /** What the list needs. */
 export interface SortableChapterListProps {
@@ -80,7 +80,7 @@ function dragAnnouncements(
   return {
     onDragStart: ({ active }) => {
       lastSpoken.overId = active.id;
-      return t('manageChapters.drag.pickedUp', {
+      return t('manageChapters:drag.pickedUp', {
         title: titleOf(active.id),
         position: positionOf(active.id),
       });
@@ -88,7 +88,7 @@ function dragAnnouncements(
     onDragOver: ({ active, over }) => {
       if (over === null || over.id === lastSpoken.overId) return undefined;
       lastSpoken.overId = over.id;
-      return t('manageChapters.drag.over', {
+      return t('manageChapters:drag.over', {
         title: titleOf(active.id),
         position: positionOf(over.id),
         total,
@@ -96,13 +96,13 @@ function dragAnnouncements(
     },
     onDragEnd: ({ active, over }) =>
       over === null
-        ? t('manageChapters.drag.cancelled', { title: titleOf(active.id) })
-        : t('manageChapters.drag.dropped', {
+        ? t('manageChapters:drag.cancelled', { title: titleOf(active.id) })
+        : t('manageChapters:drag.dropped', {
             title: titleOf(active.id),
             position: positionOf(over.id),
             total,
           }),
-    onDragCancel: ({ active }) => t('manageChapters.drag.cancelled', { title: titleOf(active.id) }),
+    onDragCancel: ({ active }) => t('manageChapters:drag.cancelled', { title: titleOf(active.id) }),
   };
 }
 
@@ -112,7 +112,7 @@ function dragAnnouncements(
  * @returns the ordered list inside its drag context
  */
 export function SortableChapterList(props: SortableChapterListProps) {
-  const { t } = useTranslation('writing');
+  const { t } = useManageChaptersTranslation();
   const { chapters, firstShown } = props;
   const codes = chapters.map((chapter) => chapter.code);
   const shownChapters = chapters.slice(firstShown);
@@ -148,7 +148,7 @@ export function SortableChapterList(props: SortableChapterListProps) {
         strategy={verticalListSortingStrategy}
       >
         <ol
-          aria-label={t('manageChapters.listLabel')}
+          aria-label={t('manageChapters:listLabel')}
           start={firstShown + 1}
           className="m-0 list-none p-0"
         >

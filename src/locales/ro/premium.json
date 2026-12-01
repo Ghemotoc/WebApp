@@ -1,0 +1,33 @@
+{
+  "freeWhileTesting": "Gratuit cât testăm.",
+  "whatPremiumAdds": "Ce aduce premium",
+  "label": "Premium",
+  "laterFeature": {
+    "atlas_series": "Seriile vor face parte din premium mai târziu.",
+    "atlas_pdf": "Descărcarea Atlasului va face parte din premium mai târziu.",
+    "story_stats_deep": "Statisticile de dincolo de totalurile din panou vor face parte din premium mai târziu.",
+    "atlas_unlimited": "Un Atlas fără limite va face parte din premium mai târziu."
+  },
+  "laterLimit": {
+    "characters": "Mai mult de {{limit}} personaje pe poveste vor face parte din premium mai târziu.",
+    "world_entries": "Mai mult de {{limit}} intrări în Lumea poveștii vor face parte din premium mai târziu.",
+    "ideas": "Mai mult de {{limit}} idei pe poveste vor face parte din premium mai târziu.",
+    "detail_groups": "Mai mult de {{limit}} grupuri de detalii proprii vor face parte din premium mai târziu.",
+    "acts": "Mai mult de {{limit}} acte pe poveste vor face parte din premium mai târziu."
+  },
+  "limitMet": {
+    "characters": "Planul gratuit păstrează {{limit}} personaje pe poveste. Premium nu are limită.",
+    "world_entries": "Planul gratuit păstrează {{limit}} intrări în Lumea poveștii pe poveste. Premium nu are limită.",
+    "ideas": "Planul gratuit păstrează {{limit}} idei pe poveste. Premium nu are limită.",
+    "detail_groups": "Planul gratuit păstrează {{limit}} grupuri de detalii proprii pe poveste. Premium nu are limită.",
+    "acts": "Planul gratuit păstrează {{limit}} acte pe poveste. Premium nu are limită."
+  },
+  "nothingLost": "Tot ce ai făcut rămâne și poți modifica în continuare.",
+  "count": {
+    "characters": "{{count}} din {{limit}} personaje în planul gratuit",
+    "world_entries": "{{count}} din {{limit}} intrări în Lumea poveștii în planul gratuit",
+    "ideas": "{{count}} din {{limit}} idei în planul gratuit",
+    "detail_groups": "{{count}} din {{limit}} grupuri în planul gratuit",
+    "acts": "{{count}} din {{limit}} acte în planul gratuit"
+  }
+}

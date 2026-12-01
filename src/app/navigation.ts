@@ -124,6 +124,9 @@ export const footerColumns: FooterColumn[] = [
       // The accessibility statement stays one click from every page (the European Accessibility
       // Act and WCAG 2.2 conformance statement, S1-E14-03); the 23 Nov canvas footer left it out.
       { href: '/legal/accessibility', labelKey: 'nav.accessibility' },
+      // About us (bundle ABOUT-1, board J35): a landing page staff edit in Website › Landing
+      // pages, just above Contact us.
+      { href: '/about', labelKey: 'shell.footer.aboutUs' },
       // The one "Contact us": the form (S1-E14-04).
       { href: '/contact', labelKey: 'nav.contactUs' },
       { href: '/report', labelKey: 'shell.footer.reportWithoutAccount' },

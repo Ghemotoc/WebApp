@@ -14,25 +14,27 @@
  * - a footnote, `[note](footnote:)` (BOOKS-D05b), becomes a small raised number in the text and
  *   its note in a numbered line under the chapter (pdfmake has no page-foot notes; board D13);
  * - anything else (raw HTML, code) becomes plain text, as in the Word converter.
- * Who calls it: storyToPdf() and planToPdf(). What it calls: mdast-util-from-markdown and the
- * shared link and address checks; it builds plain objects and never loads pdfmake itself.
+ * A play's or a poem's pieces follow their layout's rules in layoutsToPdf.ts (LAYOUTS-5), as the
+ * Word file's do; what those rules don't cover (pictures, cards, lists, quotes) follows the rules
+ * above.
+ * Who calls it: storyToPdf() and planToPdf(). What it calls: mdast-util-from-markdown,
+ * inlineToPdf(), layoutBlockToPdf() and the shared address checks; it builds plain objects and
+ * never loads pdfmake itself.
  */
-import type { Content, ContentText } from 'pdfmake/interfaces';
+import type { Content } from 'pdfmake/interfaces';
 import { fromMarkdown } from 'mdast-util-from-markdown';
-import type {
-  Link,
-  List,
-  Nodes as MarkdownNode,
-  Paragraph as MarkdownParagraph,
-  PhrasingContent,
-  RootContent,
-} from 'mdast';
+import type { List, Paragraph as MarkdownParagraph, PhrasingContent, RootContent } from 'mdast';
 
 import { embedIdFromAddress } from '@/lib/chapter-embeds';
 import { takeFootnotes } from '@/lib/chapter-footnotes';
 import { pictureIdFromAddress } from '@/lib/chapter-pictures';
-import { isAllowedLink } from '@/lib/safe-links';
-import type { WordAssets, WordLabels, WordPicture } from '@/lib/word/wordTypes';
+import type { WordAssets, WordChapterLayout, WordLabels, WordPicture } from '@/lib/word/wordTypes';
+
+import { inlineToPdf, paragraph, plainStyle, plainTextOf } from './inlineToPdf';
+import { layoutBlockToPdf } from './layoutsToPdf';
+import { PDF_STYLES } from './pdfStyles';
+
+export { PDF_STYLES } from './pdfStyles';
 
 /** The widest a picture may be drawn, in points: the text width of an A4 page with our margins. */
 export const PDF_TEXT_WIDTH = 451;
@@ -40,104 +42,10 @@ export const PDF_TEXT_WIDTH = 451;
 /** The tallest a picture may be drawn, in points, so it never runs past the bottom of a page. */
 const PICTURE_MAX_HEIGHT = 600;
 
-/** The style names storyToPdf() defines (see pdfStyles in storyToPdf.ts). */
-export const PDF_STYLES = {
-  title: 'title',
-  heading1: 'heading1',
-  heading2: 'heading2',
-  heading3: 'heading3',
-  quote: 'quote',
-  details: 'details',
-  link: 'link',
-} as const;
-
 /** What every step of the conversion needs: the pictures and cards, and the translated labels. */
 export interface PdfChapterConversion {
   assets: WordAssets;
   labels: WordLabels;
-}
-
-/** The look of a run of text, carried down through bold, italic and links. */
-interface RunStyle {
-  bold: boolean;
-  italics: boolean;
-  /** The link's address inside a link; undefined elsewhere. */
-  link?: string;
-}
-
-/** Plain text: neither bold nor italic, no link. */
-const plainStyle: RunStyle = { bold: false, italics: false };
-
-/** Text from a node, flattened, for the pieces we don't keep (code, raw HTML). */
-function plainTextOf(node: MarkdownNode): string {
-  if ('value' in node && typeof node.value === 'string') return node.value;
-  if ('children' in node) return node.children.map((child) => plainTextOf(child)).join('');
-  return '';
-}
-
-/** One run of text in the given look; inside a link it gets the link style and address. */
-function textRun(text: string, style: RunStyle): ContentText {
-  const run: ContentText = { text, bold: style.bold, italics: style.italics };
-  if (style.link !== undefined) {
-    run.link = style.link;
-    run.style = PDF_STYLES.link;
-  }
-  return run;
-}
-
-/**
- * A link in the PDF: an allowed address clickable, any other keeping only its words.
- *
- * @param node - the Markdown link
- * @param style - the look around it
- * @returns its runs
- */
-function linkToPdf(node: Link, style: RunStyle): ContentText[] {
-  if (!isAllowedLink(node.url)) {
-    // A refused link: the words stay, the address goes.
-    const text = plainTextOf(node);
-    return text === '' ? [] : [textRun(text, style)];
-  }
-  // Only allowed addresses become clickable (CLAUDE.md rule 8); the words keep their look.
-  const words = inlineToPdf(node.children, { ...style, link: node.url });
-  return words.length > 0 ? words : [textRun(node.url, { ...style, link: node.url })];
-}
-
-/**
- * Inline content to pdfmake runs: text with its bold and italic, line breaks and links.
- *
- * @param nodes - the inline Markdown nodes
- * @param style - the look around them
- * @returns the runs, in order
- */
-function inlineToPdf(nodes: PhrasingContent[], style: RunStyle): ContentText[] {
-  const result: ContentText[] = [];
-  for (const node of nodes) {
-    if (node.type === 'text') {
-      result.push(textRun(node.value, style));
-    } else if (node.type === 'strong') {
-      result.push(...inlineToPdf(node.children, { ...style, bold: true }));
-    } else if (node.type === 'emphasis') {
-      result.push(...inlineToPdf(node.children, { ...style, italics: true }));
-    } else if (node.type === 'link') {
-      result.push(...linkToPdf(node, style));
-    } else if (node.type === 'break') {
-      result.push({ text: '\n' });
-    } else if (node.type === 'footnoteReference') {
-      // A footnote's number (BOOKS-D05b): small and raised; its note is listed under the chapter.
-      result.push({ text: node.identifier, sup: true });
-    } else {
-      // A refused link, inline code, raw HTML: the words stay, the rest goes.
-      const text = plainTextOf(node);
-      if (text !== '') result.push(textRun(text, style));
-    }
-  }
-  return result;
-}
-
-/** A paragraph of runs, with the gap after it that every body paragraph has. */
-function paragraph(runs: ContentText[], style?: string): Content {
-  return { text: runs, style, margin: [0, 0, 0, 8] };
 }
 
 /** The size to draw a picture at: its own size, made smaller to fit the page, never larger. */
@@ -146,8 +54,9 @@ function pictureSize(picture: WordPicture): { width: number; height: number } {
   return { width: picture.width * scale, height: picture.height * scale };
 }
 
-/** The picture's bytes as a data address, which is the only way pdfmake takes a picture here. */
-function pictureDataAddress(picture: WordPicture): string {
+/** The picture's bytes as a data address, which is the only way pdfmake takes a picture here
+ * (planToPdf() uses it too, for a character's face). */
+export function pictureDataAddress(picture: WordPicture): string {
   // Step 1: bytes to a binary string, in slices so a big picture doesn't overflow the call stack.
   let binary = '';
   const sliceLength = 0x8000;
@@ -265,19 +174,31 @@ function blockToPdf(
   return text === '' ? [] : [paragraph([{ text }], paragraphStyle)];
 }
 
+/** A prose chapter: no play or poem rules (LAYOUTS-5). */
+const proseLayout: WordChapterLayout = { layout: 'prose', poemAlignment: 'left' };
+
 /**
  * A chapter's stored text as pdfmake content.
  *
  * @param markdown - the chapter's text
  * @param conversion - the pictures, cards and labels
+ * @param layout - prose, a play or a poem (LAYOUTS-5); prose when left out
  * @returns the content, in order
  */
-export function chapterTextToPdf(markdown: string, conversion: PdfChapterConversion): Content[] {
+export function chapterTextToPdf(
+  markdown: string,
+  conversion: PdfChapterConversion,
+  layout: WordChapterLayout = proseLayout,
+): Content[] {
   const tree = fromMarkdown(markdown);
   // Step 1: the footnotes become numbers in the text, and their notes are kept for the end.
   const notes = takeFootnotes(tree);
-  // Step 2: the text, then its notes.
-  return [...tree.children.flatMap((node) => blockToPdf(node, conversion)), ...notesToPdf(notes)];
+  // Step 2: each piece by its layout's rules first, then by the prose rules; then the notes.
+  const text = tree.children.flatMap(
+    (node, index) =>
+      layoutBlockToPdf(node, layout, tree.children[index - 1]) ?? blockToPdf(node, conversion),
+  );
+  return [...text, ...notesToPdf(notes)];
 }
 
 /**

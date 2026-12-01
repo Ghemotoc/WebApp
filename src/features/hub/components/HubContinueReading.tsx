@@ -19,6 +19,7 @@ import type { ContinueReadingItem } from '@/features/library/api/library';
 import { useLibraryOverview } from '@/features/library/hooks/useLibraryOverview';
 import { continueAddress } from '@/features/library/lib/places';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
+import { chapterOfPhrase } from '@/lib/chapter-kinds';
 
 import { useHubTranslation } from '../registerHubTranslations';
 
@@ -35,17 +36,17 @@ function placeLine(
   t: ReturnType<typeof useHubTranslation>['t'],
 ): string {
   const { story, place } = item;
-  if (place.lastChapterNumber === null) {
-    return t('hub.continue.placeNumberOnly', {
-      writer: story.writer.displayName,
-      number: place.number,
-    });
-  }
-  return t('hub.continue.place', {
-    writer: story.writer.displayName,
-    number: place.number,
-    total: place.lastChapterNumber,
-  });
+  // CHAPTER-KINDS: a prologue by its name, a chapter by its number among chapters.
+  return chapterOfPhrase(
+    t,
+    place.kindPlace,
+    {
+      numberedOf: 'hub.continue.place',
+      numbered: 'hub.continue.placeNumberOnly',
+      named: 'hub.continue.placeNamed',
+    },
+    { writer: story.writer.displayName },
+  );
 }
 
 /**
@@ -65,6 +66,7 @@ export function HubContinueReading() {
         title={item.story.title}
         metaLine={placeLine(item, t)}
         cover={resolveCoverChoice(item.story)}
+        coverPenName={item.story.writer.displayName}
         href={continueAddress(item.story.slug, item.place)}
         progressPercent={item.place.percent}
         wrapCover={(drawn) => <StoryCoverArt story={item.story} drawn={drawn} className="w-full" />}

@@ -10,6 +10,7 @@
 import type { Enums } from '@/lib/database.types';
 import type { ParagraphLinkPlace } from '@/lib/paragraph-link';
 import type { AppSupabaseClient } from '@/lib/supabase';
+import { kindPlaceFromRow, type ChapterKindPlace } from '@/lib/chapter-kinds';
 
 /** What a notification is about (the database's notification_kind). */
 export type NotificationKind =
@@ -44,6 +45,7 @@ export type NotificationKind =
   | 'class_competition_results'
   | 'class_readers_choice'
   | 'story_changed_by_staff'
+  | 'profile_changed_by_staff'
   | 'data_request_confirm'
   | 'data_request_extended'
   | 'data_request_copy_ready'
@@ -65,7 +67,8 @@ export type NotificationKind =
   | 'account_unused_nudge'
   | 'account_unused_closed'
   | 'comments_resumed'
-  | 'story_completed';
+  | 'story_completed'
+  | 'series_new_book';
 
 /** The board's filter chips (All is every category). */
 export type NotificationCategory = 'replies' | 'follows' | 'stories' | 'staff';
@@ -115,6 +118,17 @@ export interface NotificationStaffChange {
   reasonText: string;
 }
 
+/**
+ * Which account detail staff changed, and why (ADMIN-EDIT): the detail's name, the new value (null
+ * for the avatar and an emptied pen name) and the reason the member reads. Never which staff
+ * member made the change.
+ */
+export interface NotificationProfileChange {
+  detail: 'handle' | 'pen_name' | 'bio' | 'avatar' | 'country' | 'locale';
+  value: string | null;
+  reason: string;
+}
+
 /** The data request a notice is about (S1-E11-09). */
 export interface NotificationDataRequest {
   reference: string;
@@ -153,7 +167,16 @@ export interface AppNotification {
   /** How many people in all (a grouped row counts each person once). */
   actorCount: number;
   story: { slug: string; title: string } | null;
-  chapter: { code: string; title: string | null; position: number } | null;
+  /**
+   * The chapter; kindPlace (CHAPTER-KINDS) says "the prologue" or "chapter 3" among chapters, and
+   * is missing only in tests written before it.
+   */
+  chapter: {
+    code: string;
+    title: string | null;
+    position: number;
+    kindPlace?: ChapterKindPlace;
+  } | null;
   /** The first words of the comment, when it is still up. */
   commentExcerpt: string | null;
   /**
@@ -161,6 +184,8 @@ export interface AppNotification {
    * changed it, or null for a comment on the whole chapter (IDEAS-1e).
    */
   commentPlace: ParagraphLinkPlace | null;
+  /** The comment itself, while it is still up, so the link opens it (E11); null otherwise. */
+  commentId: string | null;
   decision: ModerationDecision | null;
   /** What a decision was about and where it is. */
   item: { itemType: string; reference: string; address: string | null } | null;
@@ -179,6 +204,8 @@ export interface AppNotification {
   changeRequest: NotificationChangeRequest | null;
   /** What staff changed about the writer's story, for story_changed_by_staff (S1-E11-08). */
   staffChange: NotificationStaffChange | null;
+  /** Which account detail staff changed, for profile_changed_by_staff (ADMIN-EDIT). */
+  profileChange: NotificationProfileChange | null;
   /**
    * The data request a notice is about (S1-E11-09; ADMIN-2c1): its reference, its deadline as
    * yyyy-mm-dd and, after an extension, why the team needs more time.
@@ -228,9 +255,17 @@ interface NotificationRow {
   actors: Array<{ handle: string; display_name: string }>;
   actor_count: number;
   story: { slug: string; title: string } | null;
-  chapter: { code: string; title: string | null; position: number } | null;
+  chapter: {
+    code: string;
+    title: string | null;
+    position: number;
+    /** CHAPTER-KINDS: missing from rows read before it. */
+    kind?: string | null;
+    kind_number?: number | null;
+  } | null;
   comment_excerpt: string | null;
   comment_place?: ParagraphLinkPlace | null;
+  comment_id?: string | null;
   decision: ModerationDecision | null;
   item: { item_type: string; reference: string; address: string | null } | null;
   statement: { reference: string; action: string } | null;
@@ -256,6 +291,7 @@ interface NotificationRow {
     reason_code: string;
     reason_text: string;
   } | null;
+  profile_change?: NotificationProfileChange | null;
   data_request?: { reference: string; deadline: string; extension_reason: string | null } | null;
   landing_page?: { slug: string; title_ro: string | null; title_en: string | null } | null;
   live_session?: { title_ro: string; title_en: string; starts_at: string } | null;
@@ -301,6 +337,16 @@ function staffChangeOf(row: NotificationRow): NotificationStaffChange | null {
     reasonCode: change.reason_code,
     reasonText: change.reason_text,
   };
+}
+
+/**
+ * A staff change to an account detail in the page's shape (ADMIN-EDIT).
+ *
+ * @param row - the database's row
+ * @returns the change, or null for other kinds and a change record that is gone
+ */
+function profileChangeOf(row: NotificationRow): NotificationProfileChange | null {
+  return row.profile_change ?? null;
 }
 
 /**
@@ -371,6 +417,22 @@ function appealOf(row: NotificationRow): NotificationAppeal | null {
 }
 
 /**
+ * The three facts about a row's comment: its first words, where it sits and its ID (E11).
+ *
+ * @param row - the notification as the database answered it
+ * @returns the comment's fields, each null when the row has no comment that is still up
+ */
+function commentFieldsOf(
+  row: NotificationRow,
+): Pick<AppNotification, 'commentExcerpt' | 'commentPlace' | 'commentId'> {
+  return {
+    commentExcerpt: row.comment_excerpt,
+    commentPlace: row.comment_place ?? null,
+    commentId: row.comment_id ?? null,
+  };
+}
+
+/**
  * Turns one row into the page's shape.
  *
  * @param row - the notification as the database answered it
@@ -384,9 +446,19 @@ function toNotification(row: NotificationRow): AppNotification {
     actors: row.actors.map((actor) => ({ handle: actor.handle, displayName: actor.display_name })),
     actorCount: row.actor_count,
     story: row.story,
-    chapter: row.chapter,
-    commentExcerpt: row.comment_excerpt,
-    commentPlace: row.comment_place ?? null,
+    chapter:
+      row.chapter === null
+        ? null
+        : {
+            code: row.chapter.code,
+            title: row.chapter.title,
+            position: row.chapter.position,
+            kindPlace: kindPlaceFromRow(row.chapter, {
+              number: row.chapter.position,
+              lastChapterNumber: null,
+            }),
+          },
+    ...commentFieldsOf(row),
     decision: row.decision,
     item:
       row.item === null
@@ -404,6 +476,7 @@ function toNotification(row: NotificationRow): AppNotification {
     space: row.space ?? null,
     changeRequest: changeRequestOf(row),
     staffChange: staffChangeOf(row),
+    profileChange: profileChangeOf(row),
     dataRequest: dataRequestOf(row),
     landingPage: landingPageOf(row),
     liveSession: liveSessionOf(row),

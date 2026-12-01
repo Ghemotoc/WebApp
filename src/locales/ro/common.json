@@ -1,18 +1,18 @@
 {
+  "yearBeforeChrist": "{{year}} î.Hr.",
   "home": {
     "documentTitle": "{{productName}}",
     "eyebrow": "Pentru scriitori și cititori",
     "welcome": "Bun venit la {{productName}}",
-    "tagline": "Un loc pentru povești, poezii și eseuri.",
+    "tagline": "Un loc pentru povești, poezii, piese de teatru și non-ficțiune.",
     "comingSoon": "Construim platforma chiar acum. Revino curând."
   },
   "shell": {
     "skipToContent": "Sari la conținut",
     "pageTitle": "{{title}} · {{productName}}",
     "mainNavigation": "Principal",
-    "madeBy": "O aplicație de la <company>{{companyName}}</company>",
     "footer": {
-      "about": "Un site gratuit pentru a scrie și a citi povești, poezii și eseuri. Scriitorii își păstrează drepturile asupra textelor și nu există reclame care urmăresc cititorii. În română și engleză, începând cu România.",
+      "about": "Un site gratuit pentru a scrie și a citi povești, poezii, piese de teatru și non-ficțiune. Scriitorii își păstrează drepturile asupra textelor și nu există reclame care urmăresc cititorii. În română și engleză, începând cu România.",
       "read": "Citește",
       "trending": "În tendințe săptămâna aceasta",
       "writeAndTalk": "Scrie și discută",
@@ -24,7 +24,8 @@
       "legal": "Informații legale",
       "reportWithoutAccount": "Raportează fără cont",
       "aboutApps": "Despre aplicații",
-      "forPartners": "Pentru parteneri"
+      "forPartners": "Pentru parteneri",
+      "aboutUs": "Despre noi"
     },
     "search": "Caută",
     "searchLabel": "Caută povești, scriitori și în Împreună",
@@ -36,7 +37,6 @@
       "logIn": "Conectare",
       "resetPassword": "Resetează parola",
       "setUp": "Configurează contul",
-      "notOpen": "Încă nu e deschis",
       "ageCheck": "Verificarea vârstei",
       "newStory": "Poveste nouă",
       "editChapter": "Editează capitolul",
@@ -304,5 +304,42 @@
   "undo": {
     "undo": "Anulează",
     "failed": "Nu s-a putut anula. Încearcă din nou din pagină."
+  },
+  "chapterKinds": {
+    "numbered": "Capitolul {{number}}",
+    "names": {
+      "chapter": "Capitol",
+      "prologue": "Prolog",
+      "epilogue": "Epilog",
+      "foreword": "Cuvânt înainte",
+      "preface": "Prefață",
+      "introduction": "Introducere",
+      "afterword": "Postfață",
+      "authors_note": "Nota autorului",
+      "appendix": "Anexă",
+      "notes": "Note",
+      "glossary": "Glosar",
+      "acknowledgements": "Mulțumiri",
+      "references": "Bibliografie",
+      "part": "Parte",
+      "interlude": "Interludiu"
+    },
+    "inSentence": {
+      "chapter": "capitolul",
+      "prologue": "prologul",
+      "epilogue": "epilogul",
+      "foreword": "cuvântul înainte",
+      "preface": "prefața",
+      "introduction": "introducerea",
+      "afterword": "postfața",
+      "authors_note": "nota autorului",
+      "appendix": "anexa",
+      "notes": "notele",
+      "glossary": "glosarul",
+      "acknowledgements": "mulțumirile",
+      "references": "bibliografia",
+      "part": "partea",
+      "interlude": "interludiul"
+    }
   }
 }

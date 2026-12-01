@@ -6,6 +6,9 @@
  * button ("New entry in <section>", which makes one there and opens it for editing), then a quiet
  * list of its entries, or "No entries yet.". The open entry carries aria-current, the tint and
  * semibold type, not colour alone. "Manage sections" is a text button at the foot.
+ * Under the list, FreeLimitNotice says where the story stands against the free plan's 30 entries,
+ * and a refused add shows the Premium note (PREMIUM-1). In a book of a series each entry says
+ * "From the series" or "This book only" under its title (PREMIUM-2b, board E42).
  * Who uses it: BiblePage. What it calls: the onCreateEntry prop (useStoryBible's createEntry).
  */
 import { useState } from 'react';
@@ -14,11 +17,17 @@ import { Link } from 'react-router';
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
+import { freeLimitHint } from '@/features/premium/api/premium';
+import { FreeLimitNotice } from '@/features/premium/components/FreeLimitNotice';
+import { FreeLimitRefusal } from '@/features/premium/components/FreeLimitRefusal';
 import { cn } from '@/lib/utils';
 
 import type { BibleSection, StoryBible } from '../api/bible';
+import { refusalHintOf } from '../api/checkedAnswer';
 import { useBibleSectionName } from '../hooks/useBibleSectionName';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
+
+import { SeriesItemLabel } from './SeriesItemLabel';
 
 /** What the contents need. */
 export interface BibleContentsProps {
@@ -30,18 +39,31 @@ export interface BibleContentsProps {
 }
 
 /** One entry's row: a quiet link; the open one sits on the tint, in semibold. */
-function EntryRow({ to, title, isOpen }: { to: string; title: string; isOpen: boolean }) {
+function EntryRow({
+  to,
+  title,
+  isOpen,
+  fromSeries,
+}: {
+  to: string;
+  title: string;
+  isOpen: boolean;
+  /** For a book in a series, whether the entry is a series one; null for a book in none. */
+  fromSeries: boolean | null;
+}) {
   return (
     <li>
       <Link
         to={to}
         aria-current={isOpen ? 'page' : undefined}
         className={cn(
-          'flex min-h-11 items-center rounded-field px-3 py-2 type-label break-words no-underline hover:bg-tint',
+          'flex min-h-11 flex-col items-start justify-center gap-1 rounded-field px-3 py-2 type-label break-words no-underline hover:bg-tint',
           isOpen ? 'bg-tint font-semibold text-ink-heading' : 'font-normal text-ink',
         )}
       >
         {title}
+        {/* In a book of a series, the label sits under the title in the narrow list (E42). */}
+        {fromSeries !== null && <SeriesItemLabel fromSeries={fromSeries} />}
       </Link>
     </li>
   );
@@ -96,6 +118,7 @@ function ContentsSection({
             to={`/plan/s/${slug}/world/${entry.id}`}
             title={entry.title}
             isOpen={entry.id === openEntryId}
+            fromSeries={bible.series === null ? null : entry.fromSeries}
           />
         ))}
       </ul>
@@ -110,19 +133,24 @@ function ContentsSection({
  */
 export function BibleContents({ slug, bible, openEntryId, onCreateEntry }: BibleContentsProps) {
   const { t } = useAtlasTranslation();
-  const [failed, setFailed] = useState(false);
+  // What went wrong: nothing, a free limit (PREMIUM-1) or anything else.
+  const [failure, setFailure] = useState<'none' | 'freeLimit' | 'other'>('none');
 
   /** "New entry in …": makes it, or says plainly that it couldn't. */
   function create(sectionId: string) {
-    setFailed(false);
-    void onCreateEntry(sectionId).catch(() => setFailed(true));
+    setFailure('none');
+    void onCreateEntry(sectionId).catch((error: unknown) =>
+      setFailure(refusalHintOf(error) === freeLimitHint ? 'freeLimit' : 'other'),
+    );
   }
 
   return (
     <nav aria-label={t('bible.contents.navLabel')} className="flex min-w-0 flex-col gap-2">
       <div aria-live="polite">
-        {failed && <Notice tone="error">{t('bible.contents.createFailed')}</Notice>}
+        {failure === 'other' && <Notice tone="error">{t('bible.contents.createFailed')}</Notice>}
+        {failure === 'freeLimit' && <FreeLimitRefusal kind="world_entries" />}
       </div>
+      <FreeLimitNotice kind="world_entries" count={bible.entries.length} />
       <ul className="m-0 flex list-none flex-col gap-3 p-0">
         {bible.sections.map((section) => (
           <ContentsSection

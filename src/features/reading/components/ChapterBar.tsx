@@ -20,8 +20,14 @@
  * Where it sits: sticky, under the website's top bar from 1024 px; on phones and tablets it is
  * the only bar while reading (the shell draws no header of its own, useReaderOwnsHeader), 12 px
  * from each edge and clear of the notch.
- * Who uses it: ChapterReaderPage. What it calls:
- * ChapterContentsControl, ReadingSettingsControl and ReadInSwitch; the rest are links.
+ * A play with a cast (LAYOUTS-3; board B16-ReaderPlay) adds Characters, the people button,
+ * before Contents (ChapterCharactersControl).
+ * From 1280 px the Side panel button sits before Aa (WIDE-1; board B18-ReaderWide): it hides or
+ * shows the reader's side column (SidePanelControl, fetched only then through LazySidePanelControl,
+ * so the reader's first download stays within its budget).
+ * Who uses it: ChapterReaderPage. What it calls: ChapterCharactersControl,
+ * ChapterContentsControl, LazySidePanelControl, ReadingSettingsControl and ReadInSwitch; the rest
+ * are links.
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -31,10 +37,17 @@ import { usePageOwnsNarrowHeader } from '@/app/shell/pageHeaderContext';
 import type { ReaderChapter } from '../api/chapter';
 import { chapterPlaceText } from '../lib/chapterPlace';
 
+import {
+  ChapterCharactersControl,
+  type ChapterCharactersControlProps,
+} from './ChapterCharactersControl';
 import { ChapterContentsControl, type ChapterContentsControlProps } from './ChapterContentsControl';
 import { LazyReadInSwitch } from './LazyReadInSwitch';
 import { BackArrowIcon, ForwardArrowIcon } from './ReaderIcons';
 import { ReadingSettingsControl, type ReadingSettingsControlProps } from './ReadingSettingsControl';
+import { LazySidePanelControl } from './LazySidePanelControl';
+import type { SidePanelControlProps } from './SidePanelControl';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the bar needs. */
 export interface ChapterBarProps {
@@ -45,6 +58,10 @@ export interface ChapterBarProps {
   settings: ReadingSettingsControlProps | null;
   /** Contents' state and what it does, or null to leave it out (a story of one chapter). */
   contents?: ChapterContentsControlProps | null;
+  /** Characters' state and what it does, or null to leave it out (anything but a play with a cast). */
+  characters?: ChapterCharactersControlProps | null;
+  /** The side panel's state and its toggle, or null below 1280 px, where there is none (WIDE-1). */
+  sidePanel?: SidePanelControlProps | null;
 }
 
 /** The round 44 px quiet icon button's classes, shared by Back. */
@@ -61,9 +78,30 @@ const iconButton =
  */
 function useMetaLine(chapter: ReaderChapter, minutesLeft: number | null): string {
   const { t } = useTranslation('reading');
-  const where = chapterPlaceText(t, chapter.number, chapter.lastChapterNumber);
+  const where = chapterPlaceText(t, chapter);
   if (minutesLeft === null) return where;
   return `${where} · ${t('reader.minutesLeft', { count: minutesLeft })}`;
+}
+
+/**
+ * The bar's panel buttons, in the board's order: Characters (a play), Contents, Side panel (from
+ * 1280 px, WIDE-1, board B18), then Aa.
+ *
+ * @param props - each button's state, or null to leave it out
+ * @returns the buttons
+ */
+function PanelButtons(
+  props: Pick<ChapterBarProps, 'settings' | 'contents' | 'characters' | 'sidePanel'>,
+) {
+  const { settings, contents = null, characters = null, sidePanel = null } = props;
+  return (
+    <>
+      {characters !== null && <ChapterCharactersControl {...characters} />}
+      {contents !== null && <ChapterContentsControl {...contents} />}
+      {sidePanel !== null && <LazySidePanelControl {...sidePanel} />}
+      {settings !== null && <ReadingSettingsControl {...settings} />}
+    </>
+  );
 }
 
 /**
@@ -71,7 +109,8 @@ function useMetaLine(chapter: ReaderChapter, minutesLeft: number | null): string
  *
  * @returns the floating glass bar
  */
-export function ChapterBar({ chapter, minutesLeft, settings, contents = null }: ChapterBarProps) {
+export function ChapterBar(props: ChapterBarProps) {
+  const { chapter, minutesLeft } = props;
   const { t } = useTranslation('reading');
   const storyAddress = `/s/${chapter.story.slug}`;
   const metaLine = useMetaLine(chapter, minutesLeft);
@@ -94,7 +133,7 @@ export function ChapterBar({ chapter, minutesLeft, settings, contents = null }: 
         </Link>
         {/* The title in the story's own language, so a screen reader says it right (WCAG 3.1.2). */}
         <p className="m-0 max-w-none min-w-0 flex-1 text-center type-body leading-5 font-semibold text-ink-heading">
-          <span lang={chapter.story.languageCode} className="block truncate">
+          <span {...languageAttributes(chapter.story.languageCode)} className="block truncate">
             {chapter.story.title}
           </span>
           <span
@@ -109,8 +148,7 @@ export function ChapterBar({ chapter, minutesLeft, settings, contents = null }: 
         <div className="hidden md:block">
           <LazyReadInSwitch editions={chapter.editions} chapterNumber={chapter.number} />
         </div>
-        {contents !== null && <ChapterContentsControl {...contents} />}
-        {settings !== null && <ReadingSettingsControl {...settings} />}
+        <PanelButtons {...props} />
         {/* A quiet Next chapter ends the bar from 768 px; phones keep three controls. */}
         {chapter.nextCode !== null && (
           <Link

@@ -202,7 +202,7 @@ describe('the page a shared link serves', () => {
     expect(response.headers.get('X-Robots-Tag')).toBeNull();
     expect(html).not.toContain('noindex');
     const statement =
-      'Stația meteo este o poveste din genul mister, publicată pe Brand de Lia Scrie. Bunica notează vremea.';
+      'Citește gratuit Stația meteo, o poveste din genul mister de Lia Scrie, pe Brand. Bunica notează vremea.';
     expect(html).toContain(`<meta name="description" content="${statement}">`);
     expect(html).toContain(`<meta property="og:description" content="${statement}">`);
     expect(html).toContain('<title>Stația meteo de Lia Scrie, Mister, Brand</title>');
@@ -237,8 +237,20 @@ describe('the page a shared link serves', () => {
   it('shows the statement as real text before the app starts, never hidden (CALM-9s)', async () => {
     const { html } = await open('/s/statia-meteo', storyPage);
     expect(html).toContain(
-      '<div id="root"><footer lang="ro"><p><cite>Stația meteo</cite> este o poveste din genul mister, publicată pe Brand de <a href="/u/adult_writer">Lia Scrie</a>.</p><p>Bunica notează vremea.</p><p>Brand este un site gratuit pentru a scrie și a citi povești, poezii și eseuri.</p></footer></div>',
+      '<div id="root"><footer lang="ro"><p>Citește gratuit <cite>Stația meteo</cite>, o poveste din genul mister de <a href="/u/adult_writer">Lia Scrie</a>, pe Brand.</p><p>Bunica notează vremea.</p><p>Brand este un site gratuit pentru a scrie și a citi povești, poezii, piese de teatru și non-ficțiune.</p></footer></div>',
     );
+  });
+
+  it("words a classic in any language but Romanian in English, keeping the book's own language on its title and blurb", async () => {
+    const { html } = await open('/s/statia-meteo', { ...storyPage, languageCode: 'ru' });
+    expect(html).toContain(
+      '<meta name="description" content="Read for free Stația meteo, a mister story by Lia Scrie, on Brand. Bunica notează vremea.">',
+    );
+    expect(html).toContain(
+      '<footer lang="en"><p>Read for free <cite lang="ru">Stația meteo</cite>',
+    );
+    expect(html).toContain('<p lang="ru">Bunica notează vremea.</p>');
+    expect(html).not.toContain('Citește gratuit');
   });
 
   it('calls a poem a poem, an essay an essay, and adds only "For mature readers" for 18+', async () => {
@@ -250,7 +262,7 @@ describe('the page a shared link serves', () => {
       rating: '18_plus',
     });
     expect(poem.html).toContain(
-      '<meta name="description" content="Stația meteo is an essay published on Brand by Lia Scrie. For mature readers. Bunica notează vremea.">',
+      '<meta name="description" content="Read for free Stația meteo, a non-fiction book by Lia Scrie, on Brand. For mature readers. Bunica notează vremea.">',
     );
     expect(poem.html).not.toContain('18');
     const json =
@@ -274,14 +286,30 @@ describe('the page a shared link serves', () => {
     );
   });
 
-  it('keeps an app-only or country-hidden story out of search engines, with the site footer (CALM-9s)', async () => {
-    for (const hidden of [{ isAppOnly: true }, { isHiddenSomewhere: true }]) {
-      const { response, html } = await open('/s/statia-meteo', { ...storyPage, ...hidden });
-      expect(html).toContain('<meta name="robots" content="noindex">');
-      expect(html).not.toContain('application/ld+json');
-      expect(html).toContain('<div id="root"></div>');
-      expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
-    }
+  it('keeps an app-only story out of search engines, with the site footer (CALM-9s)', async () => {
+    const { response, html } = await open('/s/statia-meteo', { ...storyPage, isAppOnly: true });
+    expect(html).toContain('<meta name="robots" content="noindex">');
+    expect(html).not.toContain('application/ld+json');
+    expect(html).toContain('<div id="root"></div>');
+    expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
+  });
+
+  it('keeps the book page of a story hidden in some countries in search engines (COUNTRY-2)', async () => {
+    const { response, html } = await open('/s/statia-meteo', {
+      ...storyPage,
+      isHiddenSomewhere: true,
+    });
+    expect(html).not.toContain('<meta name="robots" content="noindex">');
+    expect(html).toContain('application/ld+json');
+    expect(html).not.toContain('<div id="root"></div>');
+    expect(response.headers.get('X-Robots-Tag')).toBeNull();
+  });
+
+  it("keeps a country-hidden classic's chapters out of search engines (COUNTRY-2)", async () => {
+    const hiddenClassic = { ...chapterPreview, writerHandle: null, isHiddenSomewhere: true };
+    const { response, html } = await open('/s/statia-meteo/ab12cd34', hiddenClassic);
+    expect(html).toContain('<meta name="robots" content="noindex">');
+    expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
   });
 
   it('previews an unlisted story from its link but keeps it out of search engines', async () => {

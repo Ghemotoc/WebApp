@@ -9,10 +9,10 @@
  * rename_chapter() through useManageChapters.
  */
 import { useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
 import { MAXIMUM_CHAPTER_TITLE_LENGTH } from '@/schemas/chapter';
+import { useManageChaptersTranslation } from '../registerManageChaptersTranslations';
 
 /** What the form needs. */
 export interface RenameChapterFormProps {
@@ -35,7 +35,7 @@ export function RenameChapterForm({
   onSave,
   onCancel,
 }: RenameChapterFormProps) {
-  const { t } = useTranslation('writing');
+  const { t } = useManageChaptersTranslation();
   const [newTitle, setNewTitle] = useState(title);
   const inputRef = useRef<HTMLInputElement>(null);
   const inputId = `rename-${code}`;
@@ -55,7 +55,7 @@ export function RenameChapterForm({
       }}
     >
       <label htmlFor={inputId} className="sr-only">
-        {t('manageChapters.renameLabel', { number })}
+        {t('manageChapters:renameLabel', { number })}
       </label>
       <input
         ref={inputRef}
@@ -69,9 +69,9 @@ export function RenameChapterForm({
         }}
         className="h-11 min-w-0 flex-[1_1_220px] rounded-full border border-link bg-surface px-4 font-heading type-long font-bold text-ink"
       />
-      <Button type="submit">{t('manageChapters.save')}</Button>
+      <Button type="submit">{t('manageChapters:save')}</Button>
       <Button variant="text" className="px-4 no-underline" onClick={onCancel}>
-        {t('manageChapters.cancel')}
+        {t('manageChapters:cancel')}
       </Button>
     </form>
   );

@@ -233,7 +233,7 @@
       "firstDetail": "Primul detaliu",
       "addGroupConfirm": "Adaugă grupul",
       "groupNameRequired": "Dă un nume grupului.",
-      "groupFailed": "Nu s-a salvat. O poveste are cel mult 12 grupuri și 40 de detalii; verifică conexiunea și încearcă din nou.",
+      "groupFailed": "Nu s-a salvat. O poveste are cel mult 40 de detalii; verifică conexiunea și încearcă din nou.",
       "renameGroup": "Redenumește grupul",
       "renameGroupNamed": "Redenumește grupul {{group}}",
       "renameFailed": "Nu s-a salvat. Verifică conexiunea și încearcă din nou.",
@@ -613,6 +613,11 @@
       "draft": "Ciornă",
       "scheduled": "Programat",
       "published": "Publicat"
+    },
+    "layouts": {
+      "prose": "Proză",
+      "play": "Teatru",
+      "poem": "Poezie"
     }
   },
   "storyline": {
@@ -652,7 +657,7 @@
         "cancel": "Renunță",
         "nameRequired": "Dă un nume actului.",
         "addFailed": "Nu s-a adăugat. Verifică conexiunea și încearcă din nou.",
-        "tooMany": "O poveste are cel mult 12 acte. Șterge unul ca să adaugi altul.",
+        "tooMany": "O poveste are cel mult 100 de acte. Șterge unul ca să adaugi altul.",
         "nameTaken": "Alt act are acest nume. Încearcă altul.",
         "edit": "Editează actul",
         "editNamed": "Editează actul: {{name}}",
@@ -1016,5 +1021,231 @@
   },
   "glance": {
     "editedRecently": "Modificate recent"
+  },
+  "series": {
+    "make": "Fă o serie",
+    "status": {
+      "ongoing": "În curs",
+      "completed": "Terminată"
+    },
+    "rating": {
+      "all_ages": "Toate vârstele",
+      "13_plus": "13+",
+      "16_plus": "16+",
+      "18_plus": "18+"
+    },
+    "bookNumber": "Cartea {{number}}",
+    "chapters_one": "{{count}} capitol",
+    "chapters_few": "{{count}} capitole",
+    "chapters_other": "{{count}} de capitole",
+    "premiumSentence": "Seriile vor face parte din premium mai târziu.",
+    "premiumNote": "Seriile fac parte din premium.",
+    "changeFailed": "Nu s-a salvat. Verifică conexiunea și încearcă din nou.",
+    "dialog": {
+      "lead": "Cărțile dintr-o serie au un singur Atlas: un personaj sau un loc se scrie o dată și rămâne la fel în fiecare carte.",
+      "name": "Numele seriei",
+      "nameHint": "Până la 120 de caractere. Cititorii îl văd pe fiecare carte și pe pagina seriei.",
+      "nameRequired": "Dă-i seriei un nume.",
+      "nameTooLong": "Numele unei serii are cel mult 120 de caractere.",
+      "suggestion": "{{count}} planuri numesc deja seria „{{name}}”. Cărțile lor sunt bifate mai jos.",
+      "books": "Poveștile din serie, în ordine",
+      "booksNote": "Poveștile scrise de tine. O poveste poate fi într-o singură serie.",
+      "booksRequired": "Bifează cel puțin o poveste.",
+      "inOther": "În „{{name}}”",
+      "earlier": "Mai devreme: {{title}}",
+      "later": "Mai târziu: {{title}}",
+      "next": "Mai departe: ce aduc cărțile",
+      "cancel": "Renunță",
+      "failed": "Seria nu s-a făcut. Verifică conexiunea și încearcă din nou.",
+      "inAnotherSeries": "Una dintre aceste povești e deja într-o serie."
+    },
+    "atlas": {
+      "documentTitle": "{{name}} · Atlasul poveștii",
+      "eyebrow": "Serie",
+      "lead": "Un singur Atlas pentru fiecare carte din serie. Schimbi un personaj al seriei în orice carte și fiecare carte arată schimbarea.",
+      "addStory": "Adaugă o poveste",
+      "seriesPage": "Pagina seriei",
+      "settings": "Setările seriei",
+      "books": "Cărțile, în ordine",
+      "notFound": "Nu există o asemenea serie în Atlasul tău.",
+      "earlier": "Mai devreme: {{title}}",
+      "later": "Mai târziu: {{title}}"
+    },
+    "add": {
+      "lead": "Alege una dintre poveștile tale care nu e încă într-o serie. Se adaugă la sfârșit.",
+      "none": "Nicio poveste de-a ta nu se mai poate adăuga: fiecare e deja într-o serie.",
+      "add": "Adaugă",
+      "close": "Închide"
+    },
+    "settingsPanel": {
+      "save": "Salvează numele",
+      "saved": "Numele s-a salvat.",
+      "showToReaders": "Arată pagina seriei cititorilor",
+      "remove": "Scoate",
+      "removeLabel": "Scoate {{title}} din serie",
+      "removeNote": "O poveste scoasă își păstrează Atlasul.",
+      "delete": "Șterge seria",
+      "deleteConfirm": "Ștergi „{{name}}”? Cărțile rămân, fiecare o poveste de sine stătătoare.",
+      "deleteYes": "Șterge",
+      "deleteNo": "Păstreaz-o"
+    },
+    "reader": {
+      "by": "O serie de",
+      "books_one": "{{count}} carte",
+      "books_few": "{{count}} cărți",
+      "books_other": "{{count}} de cărți",
+      "notFound": "Seria nu e aici. Poate e ascunsă sau cărțile ei nu îți sunt deschise.",
+      "line": "Cartea {{number}} din",
+      "read": "Citește",
+      "booksHeading": "Cărțile, în ordine",
+      "share": {
+        "button": "Distribuie",
+        "buttonLabel": "Distribuie {{name}}",
+        "title": "Distribuie seria",
+        "close": "Închide",
+        "done": "Gata",
+        "withApp": "Distribuie cu o aplicație"
+      },
+      "inEveryBook": {
+        "heading": "În fiecare carte",
+        "seeAtlas": "Vezi personajele și locurile"
+      }
+    },
+    "items": {
+      "fromSeries": "Din serie",
+      "bookOnly": "Doar în această carte",
+      "labelPrefix": "Unde aparține:",
+      "filter": {
+        "legend": "Arată",
+        "allCharacters": "Toți din această carte",
+        "all": "Tot din această carte",
+        "fromSeries": "Din serie",
+        "bookOnly": "Doar în această carte"
+      },
+      "summaryCharacters_one": "{{count}} personaj: {{fromSeries}} din {{name}}, {{own}} doar în această carte. O schimbare la un personaj din serie apare în fiecare carte.",
+      "summaryCharacters_few": "{{count}} personaje: {{fromSeries}} din {{name}}, {{own}} doar în această carte. O schimbare la un personaj din serie apare în fiecare carte.",
+      "summaryCharacters_other": "{{count}} de personaje: {{fromSeries}} din {{name}}, {{own}} doar în această carte. O schimbare la un personaj din serie apare în fiecare carte.",
+      "summaryEntries_one": "{{count}} intrare: {{fromSeries}} din {{name}}, {{own}} doar în această carte. O schimbare la o intrare din serie apare în fiecare carte.",
+      "summaryEntries_few": "{{count}} intrări: {{fromSeries}} din {{name}}, {{own}} doar în această carte. O schimbare la o intrare din serie apare în fiecare carte.",
+      "summaryEntries_other": "{{count}} de intrări: {{fromSeries}} din {{name}}, {{own}} doar în această carte. O schimbare la o intrare din serie apare în fiecare carte.",
+      "summaryIdeas_one": "{{count}} idee: {{fromSeries}} din {{name}}, {{own}} doar în această carte. Ideile din serie apar în fiecare carte.",
+      "summaryIdeas_few": "{{count}} idei: {{fromSeries}} din {{name}}, {{own}} doar în această carte. Ideile din serie apar în fiecare carte.",
+      "summaryIdeas_other": "{{count}} de idei: {{fromSeries}} din {{name}}, {{own}} doar în această carte. Ideile din serie apar în fiecare carte.",
+      "noMatch": "Nimic de aici nu se potrivește cu această alegere.",
+      "shared_one": "Folosit în {{count}} carte",
+      "shared_few": "Folosit în {{count}} cărți",
+      "shared_other": "Folosit în {{count}} de cărți",
+      "sharedNote": "O schimbare aici apare în fiecare carte care îl folosește.",
+      "move": {
+        "button": "Mută în serie",
+        "note": "Apoi fiecare carte din {{name}} îl poate folosi.",
+        "failed": "Nu s-a mutat. Verifică-ți conexiunea și încearcă din nou.",
+        "moved": "Mutat în {{name}}."
+      },
+      "deleteConfirm": "Ștergi {{name}}? Dispare din fiecare carte a seriei, iar asta nu se poate anula.",
+      "add": {
+        "button": "Adaugă din serie",
+        "lead": "Elemente din serie pe care această carte nu le folosește încă. Odată adăugate, apar aici și se schimbă odată cu seria.",
+        "none": "Această carte folosește deja fiecare personaj și fiecare intrare din Lumea poveștii din serie.",
+        "characters": "Personaje",
+        "entries": "Lumea poveștii",
+        "add": "Adaugă",
+        "addLabel": "Adaugă {{name}}",
+        "madeIn": "Creat în {{title}}",
+        "close": "Închide",
+        "failed": "Nu s-a adăugat. Verifică-ți conexiunea și încearcă din nou.",
+        "loadFailed": "Elementele din serie nu s-au încărcat. Verifică-ți conexiunea și încearcă din nou."
+      },
+      "switcherOption": "{{name}} (serie)"
+    },
+    "join": {
+      "documentTitle": "Ce aduce {{title}} · Atlasul poveștii",
+      "eyebrow": "Adaugi cartea {{number}} în {{name}}",
+      "heading": "Ce aduce {{title}}",
+      "lead": "Alege pentru fiecare element: îl muți în Atlasul seriei, unde orice carte îl poate folosi, sau îl păstrezi doar în această carte.",
+      "notFound": "Cartea nu e în această serie sau nu există o asemenea serie în Atlasul tău.",
+      "nothing": "{{title}} nu are personaje, intrări în Lumea poveștii sau idei proprii de adus.",
+      "pair": {
+        "heading": "Același nume: {{name}}",
+        "lead": "Seria are deja {{name}}, la fel și această carte. Nimic nu se unește dacă nu alegi asta.",
+        "seriesSide": "În serie (din cartea {{number}})",
+        "bookSide": "În {{title}}",
+        "choiceLegend": "Ce faci",
+        "merge": "Unește-le într-unul",
+        "mergeHint": "În serie rămâne un singur {{name}}. Unde cele două diferă, alegi apoi fiecare rând.",
+        "keepBoth": "Păstrează-le pe amândouă",
+        "keepBothHint": "{{name}} din serie rămâne. Cel din această carte devine „{{newName}}”.",
+        "useSeries": "Folosește-l pe cel din serie aici",
+        "useSeriesHint": "Notițele despre {{name}} din această carte trec la Idei, așa că nu se pierde nimic.",
+        "pickLegend": "{{line}}: care rămâne",
+        "pickSeries": "Seria: {{value}}",
+        "pickBook": "Această carte: {{value}}",
+        "noLines": "Nimic completat încă.",
+        "role": "Rol",
+        "body": "Text",
+        "tags": "Etichete"
+      },
+      "bookName": "{{name}} (cartea {{number}})",
+      "ideaBody": "Notițe despre {{name}} din {{title}}:\n{{lines}}",
+      "others": {
+        "heading": "Alte elemente",
+        "moveEvery": "Mută tot",
+        "keepEvery": "Păstrează tot",
+        "legend": "{{name}}: muți sau păstrezi",
+        "move": "Mută în serie",
+        "keep": "Păstrează în carte",
+        "notYet": "Încă nu e în serie",
+        "bookOnly": "Doar în această carte"
+      },
+      "kind": {
+        "character": "Personaj",
+        "entry": "Lumea poveștii",
+        "idea": "Idee"
+      },
+      "add": "Adaugă în serie",
+      "back": "Înapoi",
+      "stays": "Firul poveștii, planurile capitolelor și pagina de marketing rămân mereu la carte.",
+      "failed": "Cartea nu a fost adăugată. Verifică-ți conexiunea și încearcă din nou."
+    }
+  },
+  "download": {
+    "open": "Descarcă",
+    "title": "Descarcă Atlasul",
+    "what": "Ce",
+    "thisBook": "Această carte",
+    "thisBookNote": "{{title}}, cu elementele seriei pe care le folosește",
+    "wholeSeries": "Toată seria",
+    "wholeSeriesNote": "{{name}}: fiecare carte în ordine, elementele seriei o singură dată",
+    "parts": "Părți",
+    "part": {
+      "cast": "Distribuția",
+      "world": "Lumea poveștii",
+      "ideas": "Idei",
+      "storyline": "Firul poveștii",
+      "chapterPlans": "Planurile capitolelor",
+      "marketing": "Pagina de promovare"
+    },
+    "partNote": {
+      "cast": "Personajele, detaliile lor, relațiile și arborele genealogic",
+      "world": "Locuri, obiecte și fiecare secțiune a lumii",
+      "ideas": "Idei păstrate pentru mai târziu",
+      "storyline": "Evenimentele de pe cronologie, de la cel mai vechi",
+      "chapterPlans": "Rezumatul, stadiul și scenele fiecărui capitol",
+      "marketing": "Prezentarea, argumentul și publicul"
+    },
+    "partsRequired": "Bifează cel puțin o parte.",
+    "pictures": "Imagini",
+    "picturesNote": "Doar imaginile care au trecut verificarea. Celelalte arată inițialele.",
+    "private": "Notițe private",
+    "privateNote": "Notițe pe care doar tu le vezi. Oprește-le înainte să-l trimiți unui editor.",
+    "premiumSentence": "Descărcarea Atlasului va face parte din premium mai târziu.",
+    "premiumNote": "Descărcarea Atlasului face parte din premium.",
+    "fileLine": "Un PDF numit „{{fileName}}”, făcut pe acest dispozitiv. {{brand}} nu păstrează nicio copie.",
+    "submit": "Descarcă PDF",
+    "making": "Se face PDF-ul…",
+    "cancel": "Anulează",
+    "saved": "Salvat ca „{{fileName}}”.",
+    "failed": "PDF-ul nu a putut fi făcut. Încearcă din nou peste puțin timp.",
+    "atlasWord": "Atlas"
   }
 }

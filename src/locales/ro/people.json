@@ -34,7 +34,7 @@
     "youBlockBody": "Nu vă vedeți poveștile unul altuia, iar persoana nu îți poate găsi profilul și nu te poate urmări. Nu i se spune nimic.",
     "limitedNote": "{{name}} arată restul profilului doar unor oameni anume.",
     "libraryEyebrow": "Bibliotecă",
-    "libraryHeading": "Ce are {{name}} în bibliotecă",
+    "libraryHeading": "Pe rafturi",
     "libraryVisibleTo": "Cine vede asta: {{audience}}.",
     "libraryChange": "Schimbă",
     "libraryChangeLabel": "Schimbă cine poate vedea biblioteca",
@@ -42,7 +42,8 @@
     "following": "Conturi urmărite",
     "followersNote": "Numărul de urmăritori e public; doar {{name}} vede cine sunt.",
     "followersNoteMine": "Numărul de urmăritori e public; doar tu vezi cine sunt.",
-    "seeEveryStory": "Vezi toate poveștile"
+    "seeEveryStory": "Vezi toate poveștile",
+    "opensInNewTab": "(se deschide într-o filă nouă)"
   },
   "safety": {
     "heading": "Ceva nu e în regulă?",
@@ -66,6 +67,8 @@
     "following": "Urmărești",
     "followStory": "Urmărește povestea",
     "followingStory": "Urmărești povestea",
+    "followSeries": "Urmărește seria",
+    "followingSeries": "Urmărești seria",
     "logIn": "Intră ca să urmărești",
     "readOnly": "Contul nu poate urmări pe nimeni deocamdată.",
     "failed": "Nu am putut salva, așa că a revenit cum era. Încearcă din nou.",
@@ -84,7 +87,7 @@
     "close": "Închide"
   },
   "settings": {
-    "bioHeading": "Despre tine",
+    "bioHeading": "Titlu și descriere",
     "bioLabel": "Descriere",
     "bioHint": "Cel mult {{max}} de caractere. Apare pe profilul tău, pentru toată lumea.",
     "bioCount": "{{count}} / {{max}}",
@@ -99,7 +102,15 @@
     "blockedEmpty": "Nu ai blocat pe nimeni.",
     "blockedLoadFailed": "Nu am putut încărca lista. Încearcă din nou.",
     "unblock": "Deblochează",
-    "unblockLabel": "Deblochează @{{handle}}"
+    "unblockLabel": "Deblochează @{{handle}}",
+    "headlineLabel": "Titlu",
+    "headlineHint": "Un rând sub nume, de cel mult {{max}} de caractere. Îl vede oricine pe profil.",
+    "headlineTooLong": "Titlul are cel mult {{max}} de caractere.",
+    "headlineSave": "Salvează titlul și site-ul",
+    "headlineFailed": "Nu am putut salva titlul și site-ul. Încearcă din nou.",
+    "websiteLabel": "Site",
+    "websiteHint": "Un site, de exemplu inkwolf.ro. Îl vede oricine pe profil.",
+    "websiteInvalid": "Nu putem pune un link către această adresă. Încearcă una ca inkwolf.ro."
   },
   "readerLevel": {
     "eyebrow": "Nivel de cititor",

@@ -16,6 +16,7 @@ import { daysUntilClose } from '../lib/hubDates';
 import { useHubTranslation } from '../registerHubTranslations';
 
 import { HubRows, type HubRow } from './HubRows';
+import { HubEmptySection } from './HubEmptySection';
 
 type Translate = ReturnType<typeof useHubTranslation>['t'];
 
@@ -40,13 +41,23 @@ function callFacts(call: SubmissionCall, now: Date, t: Translate, isRomanian: bo
  * Renders the calls.
  *
  * @param props.now - today, for the days left
- * @returns the section, or nothing when there are no calls
+ * @returns the section, or the empty section when there are no calls
  */
 export function HubCalls({ now }: { now: Date }) {
   const { t, i18n } = useHubTranslation();
   const { calls, loadFailed } = useHubCalls();
   if (loadFailed) return <Notice tone="error">{t('hub.calls.loadFailed')}</Notice>;
-  if (calls.length === 0) return null;
+  // HUBMATCH-5: no call open; the section keeps its intro, then one quiet line.
+  if (calls.length === 0) {
+    return (
+      <HubEmptySection
+        headingId="hub-calls"
+        heading={t('hub.calls.eyebrow')}
+        intro={t('hub.calls.intro')}
+        line={t('hub.calls.empty')}
+      />
+    );
+  }
   const isRomanian = i18n.language === 'ro';
   const rows: HubRow[] = calls.map((call) => {
     const title = isRomanian ? call.titleRo : call.titleEn;

@@ -10,6 +10,9 @@
  * too. Paragraphs that hold a picture or a card are left alone, and so are lists, quotes and
  * headings. Nothing is added from the text itself: only the element names the chapter already
  * allows, plus the line spans this plugin makes.
+ * Indents (LAYOUTS-4, board B17): the spaces a line starts with (stored as non-breaking spaces,
+ * four a step) become a class, `tmc-poem-indent-1` to `-4`, so a wrapped line hangs under the
+ * line's own start. In a centred poem the spaces simply go: centring ignores indents (board D15).
  * Who uses it: ChapterText (src/features/reading/components/), for chapters whose is_poem is true.
  */
 import type { Element, ElementContent, Root } from 'hast';
@@ -18,7 +21,15 @@ import type { Element, ElementContent, Root } from 'hast';
 export interface PoemStanzasOptions {
   /** The stanza's name for screen readers, from its number (1 for the first). */
   stanzaLabel: (number: number) => string;
+  /** True for a centred poem (LAYOUTS-4): indents are left out. */
+  isCentred?: boolean;
 }
+
+/** Spaces in one indent step, as the editor writes them (poemCommands.ts). */
+const SPACES_PER_STEP = 4;
+
+/** The most indent steps a line can have. */
+const MOST_STEPS = 4;
 
 /** True for a picture or card image, which keeps its paragraph as a block (ChapterText). */
 function isMedia(child: ElementContent): boolean {
@@ -77,6 +88,27 @@ export function splitPoemLines(children: ElementContent[]): Element[] {
 }
 
 /**
+ * Turns the spaces a line starts with into its indent class (or drops them in a centred poem).
+ * Any indent counts as at least one step, so two pasted spaces still show.
+ *
+ * @param line - one line element from splitPoemLines()
+ * @param isCentred - true for a centred poem
+ * @returns nothing; the line is changed in place
+ */
+export function applyLineIndent(line: Element, isCentred: boolean): void {
+  // Step 1: the spaces at the start of the line's first text.
+  const first = line.children[0];
+  if (first?.type !== 'text') return;
+  const leading = /^[ \u00a0]+/.exec(first.value)?.[0].length ?? 0;
+  if (leading === 0) return;
+  // Step 2: they go from the text; the class (not the spaces) draws the indent.
+  first.value = first.value.slice(leading);
+  if (isCentred) return;
+  const steps = Math.min(MOST_STEPS, Math.ceil(leading / SPACES_PER_STEP));
+  line.properties.className = ['tmc-poem-line', `tmc-poem-indent-${steps}`];
+}
+
+/**
  * The plugin itself.
  *
  * @param options - the stanza label
@@ -93,7 +125,9 @@ export function poemStanzas(options: PoemStanzasOptions) {
       stanzaNumber += 1;
       part.properties.role = 'group';
       part.properties.ariaLabel = options.stanzaLabel(stanzaNumber);
-      part.children = splitPoemLines(part.children);
+      const lines = splitPoemLines(part.children);
+      lines.forEach((line) => applyLineIndent(line, options.isCentred === true));
+      part.children = lines;
     }
   };
 }

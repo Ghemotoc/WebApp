@@ -20,6 +20,7 @@ import {
 } from '@/features/atlas/api/characters';
 import { cousinPhrase } from '@/features/atlas/lib/cousinWords';
 import { familyWording } from '@/features/atlas/lib/familyWords';
+import { initialsOf } from '@/features/people/lib/formatting';
 import type { Tables } from '@/lib/database.types';
 import type { WordPlan, WordPlanDetail, WordPlanEntry, WordPlanPart } from '@/lib/word/wordTypes';
 
@@ -45,8 +46,8 @@ export interface PlanForWord {
   plan: WordPlan;
 }
 
-/** The Story Atlas rows of one story, from the data file. */
-interface StoryRows {
+/** The Story Atlas rows of one story, from the data file (or the Atlas download, PREMIUM-3). */
+export interface StoryRows {
   plan: Tables<'story_plans'> | null;
   acts: Tables<'story_plan_acts'>[];
   characters: Tables<'story_characters'>[];
@@ -64,16 +65,25 @@ interface StoryRows {
   chapters: { id: string; position: number; draft_title: string; deleted_at: string | null }[];
 }
 
-/** The rows of one table of the data file, or none when the table is missing. */
-function rowsOf(document: DataExportDocument, tableName: string): unknown[] {
-  const rows = document.tables[tableName];
+/** The tables of the data file, by name; the Atlas download hands over the same shape. */
+export type PlanTables = DataExportDocument['tables'];
+
+/** The rows of one table, or none when the table is missing. */
+function rowsOf(tables: PlanTables, tableName: string): unknown[] {
+  const rows = tables[tableName];
   return Array.isArray(rows) ? rows : [];
 }
 
-/** Every Story Atlas row of one story. */
-function storyRows(document: DataExportDocument, storyId: string): StoryRows {
+/**
+ * Every Story Atlas row of one story.
+ *
+ * @param tables - the data file's tables, or one book of the Atlas download (PREMIUM-3)
+ * @param storyId - the story
+ * @returns its rows, table by table
+ */
+export function storyRowsFrom(tables: PlanTables, storyId: string): StoryRows {
   const of = <Row extends { story_id: string }>(tableName: string): Row[] =>
-    (rowsOf(document, tableName) as Row[]).filter((row) => row.story_id === storyId);
+    (rowsOf(tables, tableName) as Row[]).filter((row) => row.story_id === storyId);
   return {
     plan: of<Tables<'story_plans'>>('story_plans')[0] ?? null,
     acts: of<Tables<'story_plan_acts'>>('story_plan_acts'),
@@ -88,7 +98,7 @@ function storyRows(document: DataExportDocument, storyId: string): StoryRows {
     scenes: of<Tables<'chapter_scenes'>>('chapter_scenes'),
     ideas: of<Tables<'story_ideas'>>('story_ideas'),
     marketing: of<Tables<'story_marketing'>>('story_marketing')[0] ?? null,
-    chapters: (document.tables.chapters ?? [])
+    chapters: (tables.chapters ?? [])
       .filter((chapter) => chapter.story_id === storyId && chapter.deleted_at === null)
       .map((chapter) => ({
         id: chapter.id,
@@ -194,6 +204,8 @@ function charactersPart(rows: StoryRows, words: PlanWords): WordPlanPart | null 
       title: character.name,
       details: characterDetails(character, rows, words),
       markdown: null,
+      // The Atlas PDF draws the face beside the name (PREMIUM-3); Word leaves it out.
+      face: { pictureKey: character.id, initials: initialsOf(character.name) },
     }));
   return partOrNull(words.atlas('characters.heading'), entries);
 }
@@ -401,18 +413,52 @@ function marketingPart(rows: StoryRows, words: PlanWords): WordPlanPart | null {
   return partOrNull(words.atlas('marketing.heading'), entries);
 }
 
-/** Every part of one story's plan, in Story Atlas's order, the empty ones left out. */
-function planParts(rows: StoryRows, words: PlanWords): WordPlanPart[] {
-  const parts = [
-    glancePart(rows, words),
-    charactersPart(rows, words),
-    connectionsPart(rows, words),
-    biblePart(rows, words),
-    storylinePart(rows, words),
-    chapterPlansPart(rows, words),
-    ideasPart(rows, words),
-    marketingPart(rows, words),
-  ];
+/** The parts of a plan, by name, in Story Atlas's order (the Atlas PDF picks among them). */
+export const planPartKeys = [
+  'glance',
+  'characters',
+  'connections',
+  'bible',
+  'storyline',
+  'chapterPlans',
+  'ideas',
+  'marketing',
+] as const;
+
+/** One part's name. */
+export type PlanPartKey = (typeof planPartKeys)[number];
+
+/** Builds each part by name. */
+const partBuilders: Record<
+  PlanPartKey,
+  (rows: StoryRows, words: PlanWords) => WordPlanPart | null
+> = {
+  glance: glancePart,
+  characters: charactersPart,
+  connections: connectionsPart,
+  bible: biblePart,
+  storyline: storylinePart,
+  chapterPlans: chapterPlansPart,
+  ideas: ideasPart,
+  marketing: marketingPart,
+};
+
+/**
+ * The chosen parts of one story's plan, in Story Atlas's order, the empty ones left out.
+ *
+ * @param rows - the story's rows
+ * @param words - the translated words
+ * @param keys - the parts to build; every part when left out
+ * @returns the parts
+ */
+export function planPartsOf(
+  rows: StoryRows,
+  words: PlanWords,
+  keys: readonly PlanPartKey[] = planPartKeys,
+): WordPlanPart[] {
+  const parts = planPartKeys
+    .filter((key) => keys.includes(key))
+    .map((key) => partBuilders[key](rows, words));
   return parts.filter((part): part is WordPlanPart => part !== null);
 }
 
@@ -435,7 +481,7 @@ export function plansFrom(document: DataExportDocument, words: PlanWords): PlanF
         writerName,
         userId: document.user_id,
         languageCode: story.language_code,
-        parts: planParts(storyRows(document, story.id), words),
+        parts: planPartsOf(storyRowsFrom(document.tables, story.id), words),
         emptyNote: words.own('plan.empty'),
       },
     }));

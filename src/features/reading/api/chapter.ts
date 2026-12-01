@@ -18,8 +18,13 @@
  */
 import { embedViewsFromJson, type EmbedView } from '@/features/embeds/api/embeds';
 import { pictureViewsFromJson, type PictureView } from '@/features/pictures/api/pictures';
+import { chapterLayoutOf, type ChapterLayout } from '@/features/writing/api/chapters';
 import type { Json } from '@/lib/database.types';
+import { chapterKindOf, type ChapterKind } from '@/lib/chapter-kinds';
 import type { AppSupabaseClient } from '@/lib/supabase';
+import { readStoredCast, type CastMember } from '@/schemas/playCast';
+
+import type { ReadSource } from '../lib/readSource';
 
 import {
   editionFactsFrom,
@@ -43,6 +48,9 @@ export interface MissingTranslation {
 /** The story's next scheduled chapter (CALM-6). */
 export interface NextChapter {
   number: number;
+  /** CHAPTER-KINDS: its kind, and its number among chapters only (null for a prologue). */
+  kind: ChapterKind;
+  kindNumber: number | null;
   scheduledFor: string;
   /** It is the chapter the writer marked as the last: "Last chapter Thursday". */
   isLast: boolean;
@@ -51,6 +59,9 @@ export interface NextChapter {
 /** The database's JSON for the next scheduled chapter. */
 export interface NextChapterRow {
   number: number;
+  /** CHAPTER-KINDS: missing from answers saved before it. */
+  kind?: string;
+  kind_number?: number | null;
   scheduled_for: string;
   is_last: boolean;
 }
@@ -63,7 +74,14 @@ export interface NextChapterRow {
  */
 export function nextChapterFrom(row: NextChapterRow | null | undefined): NextChapter | null {
   if (row === null || row === undefined) return null;
-  return { number: row.number, scheduledFor: row.scheduled_for, isLast: row.is_last };
+  return {
+    number: row.number,
+    kind: chapterKindOf(row.kind),
+    // An answer saved before CHAPTER-KINDS numbered every chapter, so its number still holds.
+    kindNumber: row.kind === undefined ? row.number : (row.kind_number ?? null),
+    scheduledFor: row.scheduled_for,
+    isLast: row.is_last,
+  };
 }
 
 /** One chapter as the reader shows it. */
@@ -74,6 +92,12 @@ export interface ReaderChapter {
     /** The story's language, for the text's lang attribute (WCAG 3.1.2). */
     languageCode: string;
     writer: { displayName: string; handle: string };
+    /**
+     * True for a public-domain classic (story_classic_author() gave a record). The reader then
+     * leaves out the date the text was loaded, which would read as a publish date (AUDIT-4), and
+     * drops the copy protection, since the text is free to copy (CLASSIC-COPY; Robert, 28 Nov 2026).
+     */
+    isClassic: boolean;
   };
   /** The chapter's row ID, which the Report button sends (S1-E10-01); never a user ID. */
   id: string;
@@ -87,6 +111,18 @@ export interface ReaderChapter {
    * null while no chapter is marked, and readers then see "Chapter 14" only.
    */
   lastChapterNumber: number | null;
+  /**
+   * CHAPTER-KINDS: what the chapter is (chapter, prologue, epilogue, …), its number among chapters
+   * only (null for the unnamed kinds), and the marked last chapter counted the same way, so a
+   * prologue leaves chapter one as "Chapter 1 of 12". number and lastChapterNumber stay places
+   * among everything readers can open, for the arrows and the end of the story.
+   */
+  kind: ChapterKind;
+  kindNumber: number | null;
+  lastKindNumber: number | null;
+  /** CHAPTER-KINDS: what the next chapter is, for "Next: Chapter 2" or "Next: Epilogue". */
+  nextKind: ChapterKind;
+  nextKindNumber: number | null;
   /** CALM-6: the next scheduled chapter, for "Next chapter Thursday"; null when none is. */
   nextChapter: NextChapter | null;
   previousCode: string | null;
@@ -113,6 +149,12 @@ export interface ReaderChapter {
   needsAdultAnswer: boolean;
   /** True when the chapter is a poem: drawn line by line, stanza by stanza (MUST-2). */
   isPoem: boolean;
+  /** How the chapter is drawn: prose, a play (names column, LAYOUTS-3) or a poem. */
+  layout: ChapterLayout;
+  /** For a play, the story's characters in the writer's order (LAYOUTS-3); empty otherwise. */
+  playCast: CastMember[];
+  /** True when a poem's lines are centred, indents left out (LAYOUTS-4). */
+  isCentredPoem: boolean;
   /** The published text as the Markdown subset (ADR 0005), or only its teaser. */
   body: string | null;
   /**
@@ -142,7 +184,7 @@ interface ChapterRow {
     slug: string;
     title: string;
     language_code: string;
-    writer: { display_name: string; handle: string };
+    writer: { display_name: string; handle: string; classic_author?: unknown };
   };
   id: string;
   code: string;
@@ -151,6 +193,12 @@ interface ChapterRow {
   total: number;
   /** CALM-6: missing from answers saved before it (prefetch caches). */
   last_chapter_number?: number | null;
+  /** CHAPTER-KINDS: missing from answers saved before it. */
+  kind?: string;
+  kind_number?: number | null;
+  last_kind_number?: number | null;
+  next_kind?: string | null;
+  next_kind_number?: number | null;
   next_chapter?: NextChapterRow | null;
   previous_code: string | null;
   next_code: string | null;
@@ -166,6 +214,10 @@ interface ChapterRow {
   /** CALM-9m: missing from answers saved before it. */
   needs_adult_answer?: boolean;
   is_poem?: boolean;
+  /** LAYOUTS-3: missing from answers saved before it. */
+  layout?: string;
+  play_cast?: Json;
+  poem_alignment?: string;
   body: string | null;
   pictures?: Json;
   embeds?: Json;
@@ -183,10 +235,51 @@ interface MissingChapterRow {
   original: { slug: string; language_code: string; code: string; title: string | null };
   translated_through: number;
   last_chapter_number?: number | null;
+  kind?: string;
+  kind_number?: number | null;
+  last_kind_number?: number | null;
   translator_name: string | null;
   previous_number: number | null;
   previous_code: string | null;
   editions?: unknown;
+}
+
+/**
+ * The chapter's kind and its numbers among chapters only (CHAPTER-KINDS). An answer saved before
+ * the kinds (a prefetch cache) numbered every chapter, so its own numbers still hold.
+ *
+ * @param row - get_chapter()'s answer, either shape
+ * @returns kind, kindNumber and lastKindNumber
+ */
+function kindFactsFrom(
+  row: Pick<
+    ChapterRow,
+    'kind' | 'kind_number' | 'last_kind_number' | 'number' | 'last_chapter_number'
+  >,
+): Pick<ReaderChapter, 'kind' | 'kindNumber' | 'lastKindNumber'> {
+  if (row.kind === undefined) {
+    return {
+      kind: 'chapter',
+      kindNumber: row.number,
+      lastKindNumber: row.last_chapter_number ?? null,
+    };
+  }
+  return {
+    kind: chapterKindOf(row.kind),
+    kindNumber: row.kind_number ?? null,
+    lastKindNumber: row.last_kind_number ?? null,
+  };
+}
+
+/**
+ * What the next chapter is (CHAPTER-KINDS); an answer saved before the kinds counts every chapter.
+ *
+ * @param row - get_chapter()'s answer
+ * @returns nextKind and nextKindNumber
+ */
+function nextKindFrom(row: ChapterRow): Pick<ReaderChapter, 'nextKind' | 'nextKindNumber'> {
+  if (row.kind === undefined) return { nextKind: 'chapter', nextKindNumber: row.number + 1 };
+  return { nextKind: chapterKindOf(row.next_kind), nextKindNumber: row.next_kind_number ?? null };
 }
 
 /** The story part of an answer, in the app's shape. */
@@ -196,6 +289,8 @@ function storyFrom(story: ChapterRow['story']): ReaderChapter['story'] {
     title: story.title,
     languageCode: story.language_code,
     writer: { displayName: story.writer.display_name, handle: story.writer.handle },
+    // A classic's record is null for a member's story, and missing from older cached answers.
+    isClassic: story.writer.classic_author !== null && story.writer.classic_author !== undefined,
   };
 }
 
@@ -215,6 +310,9 @@ function missingChapterFrom(row: MissingChapterRow): ReaderChapter {
     number: row.number,
     total: row.total,
     lastChapterNumber: row.last_chapter_number ?? null,
+    ...kindFactsFrom(row),
+    nextKind: 'chapter',
+    nextKindNumber: null,
     nextChapter: null,
     previousCode: row.previous_code,
     nextCode: null,
@@ -228,6 +326,9 @@ function missingChapterFrom(row: MissingChapterRow): ReaderChapter {
     appOnly: false,
     needsAdultAnswer: false,
     isPoem: false,
+    layout: 'prose',
+    playCast: [],
+    isCentredPoem: false,
     body: null,
     pictures: {},
     embeds: {},
@@ -314,6 +415,8 @@ function chapterFactsFrom(
     number: row.number,
     total: row.total,
     lastChapterNumber: row.last_chapter_number ?? null,
+    ...kindFactsFrom(row),
+    ...nextKindFrom(row),
     nextChapter: nextChapterFrom(row.next_chapter),
     previousCode: row.previous_code,
     nextCode: row.next_code,
@@ -326,6 +429,9 @@ function chapterFactsFrom(
     appOnly: row.app_only === true,
     needsAdultAnswer: row.needs_adult_answer === true,
     isPoem: row.is_poem === true,
+    layout: chapterLayoutOf(row.layout),
+    playCast: readStoredCast(row.play_cast),
+    isCentredPoem: row.poem_alignment === 'centre',
     textContinues: row.text_continues,
     body: row.body,
   };
@@ -358,11 +464,12 @@ async function picturesFrom(
 }
 
 /**
- * Adds one to today's read total for the chapter.
+ * Adds one to today's read total for the chapter, and to the hour's and the source's (PREMIUM-4).
  *
  * @param client - the shared Supabase client
  * @param storySlug - the story's public address
  * @param chapterCode - the chapter's code
+ * @param readSource - where the read started, one of six words (lib/readSource.ts)
  * @returns true when it was counted (not for the writer's own reads)
  * Errors: throws with Supabase's message when the call fails.
  */
@@ -370,10 +477,13 @@ export async function recordChapterRead(
   client: AppSupabaseClient,
   storySlug: string,
   chapterCode: string,
+  readSource: ReadSource,
 ): Promise<boolean> {
   const { data, error } = await client.rpc('record_chapter_read', {
     story_slug: storySlug,
     chapter_code: chapterCode,
+    // One of six words, never an address (PREMIUM-4, "Where reads come from").
+    read_source: readSource,
   });
   if (error !== null) throw new Error(`Could not count the read: ${error.message}`);
   return data === true;

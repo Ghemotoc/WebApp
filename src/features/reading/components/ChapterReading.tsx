@@ -4,12 +4,16 @@
  * New-PhoneReader).
  *
  * From the top: the chapter bar (ChapterBar), then a row with the chapter on the left and, from
- * 1280 px, the side column "Reading tools" on the right (ReaderSideColumn, 360 px, 48 px apart).
+ * 1280 px, the side column "Reading tools" on the right (ReaderSideColumn through LazyReaderSideColumn, 360 px, 48 px apart).
+ * The reader may hide the side column (WIDE-1, board B18-ReaderWide: the Side panel button and
+ * the row in Reading settings): the paper then sits in the middle, the panels open under the bar
+ * (tmc-reader-popover) and the box advert follows the comments.
  * The left side holds the paper (ReadingPaper), the chapter navigation (ChapterNavigation:
  * Previous, the dots and Next), after the latest chapter What next and the More by rows (StoryEnd,
- * BOOKS B06), the 728 × 90 advert (position 1, never inside the text,
- * S1-E4-01b), then the chapter's comments (S1-E6-01). Below 1280 px About this story and the
- * 300 × 250 advert (position 2) follow the comments, and the panels open in the bottom sheet.
+ * BOOKS B06), About this story at the end of every chapter (ChapterEndAbout, WIDE-4), the 728 × 90
+ * advert (position 1, never inside the text, S1-E4-01b), then the chapter's comments (S1-E6-01).
+ * Below 1280 px the 300 × 250 advert (position 2) follows the comments, and the panels open in
+ * the bottom sheet; the side column keeps its own short About this story (AboutThisStory).
  * Each advert is drawn once, in the one place it belongs at this width.
  * Contents (the chapter list, user story 2.2), Reading settings and a paragraph's comments are
  * closed by default and only one is open at a time (useReaderTools); Contents and Reading
@@ -27,19 +31,23 @@ import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
+import { LazyRailAd } from '@/features/ads/components/LazyRailAd';
 import { useReadingMinutes } from '@/features/reading-habit/hooks/useReadingMinutes';
 import { QuoteShareWatcher } from '@/features/sharing/components/QuoteShareWatcher';
 import { SharedChapterContext } from '@/features/sharing/lib/sharedChapterContext';
 import type { SpotRange } from '@/lib/chapter-blocks';
+import type { AdPageContext } from '@/schemas/ads';
 import { releaseForReader } from '@/lib/readerFirst';
+import { useMinWidth } from '@/lib/useMinWidth';
 
 import type { ReaderChapter } from '../api/chapter';
 import type { StoryPageData } from '../api/storyPage';
 import { useAfterFirstPaint } from '../hooks/useAfterFirstPaint';
 import { useIsWideReader } from '../hooks/useIsWideReader';
-import { useReaderTools } from '../hooks/useReaderTools';
+import { useReaderTools, type ReaderTools } from '../hooks/useReaderTools';
 import { useReadingLook } from '../hooks/useReadingLook';
 import { useReadingProgress } from '../hooks/useReadingProgress';
+import { useReadingSettings } from '../hooks/useReadingSettings';
 import { useRecordRead } from '../hooks/useRecordRead';
 import { useSavedPlace } from '../hooks/useSavedPlace';
 import { useStoryPage } from '../hooks/useStoryPage';
@@ -49,20 +57,27 @@ import { minutesLeft } from '../lib/readingTimeLeft';
 import { toSharedChapter } from '../lib/toSharedChapter';
 
 import { ChapterBar } from './ChapterBar';
+import { chapterCharactersPanelId } from './ChapterCharactersControl';
 import { chapterContentsPanelId } from './ChapterContentsControl';
 import { readingSettingsPanelId } from './ReadingSettingsControl';
 import { ChapterComments } from './ChapterComments';
+import { ChapterEndAboutWhenNear } from './ChapterEndAboutWhenNear';
 import { ChapterNavigation } from './ChapterNavigation';
 import { CommentSelectionWatcher } from './CommentSelectionWatcher';
 import { CopyNotice } from './CopyNotice';
-import { AboutThisStory } from './AboutThisStory';
-import { ReaderSideColumn } from './ReaderSideColumn';
+import { LazyReaderSideColumn } from './LazyReaderSideColumn';
 import { AboveText, ChapterTextBlock, ReadingPaper } from './ReadingPaper';
 
 /** Reading settings' place, fetched when Aa is first pressed (the 1,300 KB budget, S1-E4-01b). */
 const ReaderToolPlace = lazy(async () => {
   const module = await import('./ReaderToolPlace');
   return { default: module.ReaderToolPlace };
+});
+
+/** About this story in the side column, fetched with the column (the 1,300 KB budget, WIDE-4). */
+const AboutThisStory = lazy(async () => {
+  const module = await import('./AboutThisStory');
+  return { default: module.AboutThisStory };
 });
 
 /** "You stay on chapter n.", fetched only after a change of language (BOOKS B07). */
@@ -83,8 +98,14 @@ const ChapterContentsPlace = lazy(async () => {
   return { default: module.ChapterContentsPlace };
 });
 
+/** Characters' place, fetched when Characters is first pressed (the same budget; LAYOUTS-3). */
+const ChapterCharactersPlace = lazy(async () => {
+  const module = await import('./ChapterCharactersPlace');
+  return { default: module.ChapterCharactersPlace };
+});
+
 /**
- * The open bar panel, Contents or Reading settings, in its place (the side column from 1280 px,
+ * The open bar panel, Characters, Contents or Reading settings, in its place (the side column from 1280 px,
  * the bottom sheet below), or nothing while neither is open. While a place's file loads, an empty
  * stand-in carries the panel's id, so the button's aria-controls never points at nothing (axe:
  * aria-valid-attr-value).
@@ -98,6 +119,18 @@ function ToolPanel(props: {
 }) {
   const { chapter, story, screen } = props;
   const { tools, look, isWide } = screen;
+  if (tools.isCharactersOpen) {
+    return (
+      <Suspense fallback={<div id={chapterCharactersPanelId} hidden />}>
+        <ChapterCharactersPlace
+          isInSideColumn={isWide}
+          cast={chapter.playCast}
+          language={chapter.story.languageCode}
+          onClose={tools.closeCharacters}
+        />
+      </Suspense>
+    );
+  }
   if (tools.isContentsOpen) {
     return (
       <Suspense fallback={<div id={chapterContentsPanelId} hidden />}>
@@ -144,6 +177,17 @@ function chapterTitle(story: StoryPageData | null, code: string | null): string 
 }
 
 /**
+ * What the chapter tells its adverts: the story and its language, never anything about the
+ * reader (S1-E12-01).
+ *
+ * @param chapter - the chapter being read
+ * @returns the adverts' context
+ */
+function adContextOf(chapter: ReaderChapter): AdPageContext {
+  return { storySlug: chapter.story.slug, language: chapter.story.languageCode };
+}
+
+/**
  * The 300 × 250 advert: at the foot of the side column from 1280 px, after About this story
  * below that (handover Step 3, point 7).
  *
@@ -154,28 +198,23 @@ function SideAdvert({ chapter }: { chapter: ReaderChapter }) {
     <PageAdSlot
       pageKey="chapter"
       position={2}
-      context={{ storySlug: chapter.story.slug, language: chapter.story.languageCode }}
+      context={adContextOf(chapter)}
       isSpaceReserved={false}
     />
   );
 }
 
 /**
- * About this story and the advert, under the comments below 1280 px. From 1280 px the side
- * column places them itself, with the comment box between them (CALM-9, board B03).
+ * The box advert under the comments when there is no side column (below 1280 px, or hidden).
+ * About this story is at the end of the chapter instead (ChapterEndAbout, WIDE-4).
  *
- * @returns the facts and the advert
+ * @returns the advert in its own centred column
  */
-function StoryFacts({ chapter, story }: { chapter: ReaderChapter; story: StoryPageData | null }) {
+function AdvertBelowComments({ chapter }: { chapter: ReaderChapter }) {
   return (
-    <>
-      <AboutThisStory
-        story={story}
-        chapterTotal={chapter.total}
-        nextChapter={chapter.nextChapter}
-      />
+    <div className="mx-auto mt-8 flex w-full max-w-[760px] flex-col gap-6">
       <SideAdvert chapter={chapter} />
-    </>
+    </div>
   );
 }
 
@@ -206,21 +245,24 @@ function UnderThePaper(props: {
           nextTitle={chapterTitle(story, chapter.nextCode)}
         />
       )}
-      <CopyNotice penName={chapter.story.writer.displayName} />
+      {/* The copy notice is for writers' stories only; a classic copies freely (CLASSIC-COPY). */}
+      {!chapter.story.isClassic && <CopyNotice penName={chapter.story.writer.displayName} />}
       <QuoteShareWatcher chapter={sharedChapter} />
       <CommentSelectionWatcher />
-      {hasPainted && <TheRestUnderThePaper chapter={chapter} />}
+      {hasPainted && <TheRestUnderThePaper chapter={chapter} story={story} />}
     </>
   );
 }
 
 /**
- * After the latest chapter, What next and the rows (board B06-ReaderLast), then the 728 × 90
- * advert and the comments, drawn once the text has painted.
+ * After the latest chapter, What next and the rows (board B06-ReaderLast), then About this story
+ * (WIDE-4, board B18: after the navigation, before the advert and the comments, fetched when
+ * near), the 728 × 90 advert and the comments, drawn once the text has painted.
  *
- * @returns what follows the latest chapter, the advert and the comments
+ * @returns what follows the latest chapter, About this story, the advert and the comments
  */
-function TheRestUnderThePaper({ chapter }: { chapter: ReaderChapter }) {
+function TheRestUnderThePaper(props: { chapter: ReaderChapter; story: StoryPageData | null }) {
+  const { chapter, story } = props;
   return (
     <>
       {chapter.nextCode === null && (
@@ -230,10 +272,11 @@ function TheRestUnderThePaper({ chapter }: { chapter: ReaderChapter }) {
           </Suspense>
         </div>
       )}
+      <ChapterEndAboutWhenNear story={story} chapterTotal={chapter.total} />
       <PageAdSlot
         pageKey="chapter"
         position={1}
-        context={{ storySlug: chapter.story.slug, language: chapter.story.languageCode }}
+        context={adContextOf(chapter)}
         className="mx-auto mt-8 flex w-full max-w-[760px] justify-center"
       />
       <div className="mx-auto w-full max-w-[760px]">
@@ -244,17 +287,45 @@ function TheRestUnderThePaper({ chapter }: { chapter: ReaderChapter }) {
 }
 
 /**
- * The row of the chapter and, from 1280 px, the side column. The left side is the same element
- * at every width, so crossing 1280 px never redraws the text (the reader's selection and place
- * stay).
+ * The page the advert rails are for, or null where they don't show: below 1000 px, so a phone
+ * asks for nothing, and beside the side column (WIDE-2).
  *
+ * @param chapter - the open chapter
+ * @param hasSideColumn - true while the side column is drawn
+ * @returns the rails' page, or null
+ */
+function useRailContext(chapter: ReaderChapter, hasSideColumn: boolean): AdPageContext | null {
+  const hasRoomForRails = useMinWidth(1000);
+  if (!hasRoomForRails || hasSideColumn) return null;
+  return adContextOf(chapter);
+}
+
+/**
+ * The row of the chapter and, from 1280 px, the side column; without the side column, the two
+ * thin advert rails at its edges once AdSense is live (WIDE-2, board B18: two from about
+ * 1200 px, the right one only from about 1000 px, none below; styles/index.css lays the row out
+ * as a grid only while a rail is drawn). The chapter's own column is the same element at every
+ * width, so crossing 1280 px never redraws the text (the reader's selection and place stay).
+ *
+ * @param props.side - the side column, or null
+ * @param props.railContext - the page for the rails' advert, or null for no rails
  * @returns the row
  */
-function ReaderRow(props: { side: ReactNode; children: ReactNode }) {
+function ReaderRow(props: {
+  side: ReactNode;
+  railContext: AdPageContext | null;
+  children: ReactNode;
+}) {
+  const { side } = props;
+  // The rails show only where there is no side column.
+  const railContext = side === null ? props.railContext : null;
+  const rowClass = side === null ? 'tmc-reader-row tmc-reader-row--single' : 'tmc-reader-row';
   return (
-    <div className="tmc-reader-row mt-6">
+    <div className={`${rowClass} mt-6`}>
+      {railContext !== null && <LazyRailAd context={railContext} side="left" />}
       <div className="flex min-w-0 flex-col">{props.children}</div>
-      {props.side}
+      {side}
+      {railContext !== null && <LazyRailAd context={railContext} side="right" />}
     </div>
   );
 }
@@ -272,7 +343,11 @@ function AfterLanguageSwitch(props: { chapter: ReaderChapter; look: ReadingLook 
   const style = { maxWidth: `calc(${look.columnWidth}px + 2 * var(--reading-page-pad))` };
   return (
     <Suspense fallback={null}>
-      <LanguageSwitchNote chapterNumber={chapter.number} block={change.block} style={style} />
+      <LanguageSwitchNote
+        chapter={{ kind: chapter.kind, kindNumber: chapter.kindNumber }}
+        block={change.block}
+        style={style}
+      />
     </Suspense>
   );
 }
@@ -350,8 +425,11 @@ function useChapterScreen(chapter: ReaderChapter) {
   // S1-E4-02: the reader's own font, size, spacing, width, theme and where time left shows.
   const look = useReadingLook(chapter.code);
   const isWide = useIsWideReader();
+  // WIDE-1 (board B18): the side column shows from 1280 px unless the reader hid it.
+  const hasSideColumn = isWide && look.sidePanel;
   const [threadSlot, setThreadSlot] = useState<HTMLElement | null>(null);
-  const tools = useReaderTools(chapter, hasText, isWide ? threadSlot : null);
+  // A paragraph's comments open in the side column only while there is one; otherwise under it.
+  const tools = useReaderTools(chapter, hasText, hasSideColumn ? threadSlot : null);
   const { story } = useStoryPage(chapter.story.slug);
   // Handover Step 4, point 11: the minutes left sit in the bar unless the reader chose the page.
   const isTimeInBar = hasText && look.timeLeft === 'bar';
@@ -363,19 +441,61 @@ function useChapterScreen(chapter: ReaderChapter) {
   useEffect(() => {
     if (hasPainted) releaseForReader();
   }, [hasPainted]);
-  // Below 1280 px, About this story and its advert follow the comments, once the text has painted.
-  const hasFactsBelow = hasText && hasPainted && !isWide;
+  // Without the side column (below 1280 px, or hidden), its box advert follows
+  // the comments, once the text has painted.
+  const hasFactsBelow = hasText && hasPainted && !hasSideColumn;
   return {
     hasText,
     track,
     look,
     isWide,
+    hasSideColumn,
     setThreadSlot,
     tools,
     story,
     barMinutes,
     hasPainted,
     hasFactsBelow,
+  };
+}
+
+/**
+ * What the chapter bar's buttons show and do: Aa, Contents and, for a play, Characters.
+ *
+ * @param chapter - the chapter being read
+ * @param tools - the reader's panels (useReaderTools)
+ * @param isWide - true from 1280 px, where the Side panel button shows
+ * @returns each button's state, or null to leave it out
+ */
+function useBarControls(chapter: ReaderChapter, tools: ReaderTools, isWide: boolean) {
+  // Aa for everyone: a reader's settings go to the account, a visitor's stay in this browser
+  // (BOOKS B04, user story 2.4).
+  const aa = { isOpen: tools.isSettingsOpen, onToggle: tools.toggleSettings };
+  // Contents only when there is more than one chapter to list (user story 2.2).
+  const contents =
+    chapter.total > 1 ? { isOpen: tools.isContentsOpen, onToggle: tools.toggleContents } : null;
+  // Characters only for a play with a cast (LAYOUTS-3; board B16).
+  const characters =
+    chapter.layout === 'play' && chapter.playCast.length > 0
+      ? { isOpen: tools.isCharactersOpen, onToggle: tools.toggleCharacters }
+      : null;
+  // WIDE-1: Side panel beside Aa only from 1280 px, where there is a side column to hide.
+  const sidePanel = useSidePanelToggle(isWide);
+  return { aa, contents, characters, sidePanel };
+}
+
+/**
+ * The Side panel button's state and toggle (WIDE-1, board B18), saved like every reading setting.
+ *
+ * @param isWide - true from 1280 px
+ * @returns the button's state, or null below 1280 px
+ */
+function useSidePanelToggle(isWide: boolean) {
+  const { settings, change } = useReadingSettings();
+  if (!isWide) return null;
+  return {
+    isShown: settings.sidePanel,
+    onToggle: () => change({ sidePanel: !settings.sidePanel }),
   };
 }
 
@@ -388,29 +508,27 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
   const { chapter } = props;
   const { t } = useTranslation('reading');
   const screen = useChapterScreen(chapter);
-  const { hasText, look, isWide, tools, story, hasPainted } = screen;
+  const { hasText, look, isWide, hasSideColumn, tools, story, hasPainted } = screen;
   const settingsPanel = <ToolPanel chapter={chapter} story={story} screen={screen} />;
-  const side = isWide ? (
-    <ReaderSideColumn
+  const side = hasSideColumn ? (
+    <LazyReaderSideColumn
       onThreadSlot={screen.setThreadSlot}
       settings={settingsPanel}
       about={
-        <AboutThisStory
-          story={story}
-          chapterTotal={chapter.total}
-          nextChapter={chapter.nextChapter}
-        />
+        <Suspense fallback={null}>
+          <AboutThisStory
+            story={story}
+            chapterTotal={chapter.total}
+            nextChapter={chapter.nextChapter}
+          />
+        </Suspense>
       }
     >
       <SideAdvert chapter={chapter} />
-    </ReaderSideColumn>
+    </LazyReaderSideColumn>
   ) : null;
-  // Aa for everyone: a reader's settings go to the account, a visitor's stay in this browser
-  // (BOOKS B04, user story 2.4).
-  const aa = { isOpen: tools.isSettingsOpen, onToggle: tools.toggleSettings };
-  // Contents only when there is more than one chapter to list (user story 2.2).
-  const contents =
-    chapter.total > 1 ? { isOpen: tools.isContentsOpen, onToggle: tools.toggleContents } : null;
+  const { aa, contents, characters, sidePanel } = useBarControls(chapter, tools, isWide);
+  const railContext = useRailContext(chapter, hasSideColumn);
   return (
     <>
       <title>
@@ -421,17 +539,17 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
         minutesLeft={screen.barMinutes}
         settings={aa}
         contents={contents}
+        characters={characters}
+        sidePanel={sidePanel}
       />
+      {/* WIDE-1: with the side column hidden, the panels open as a small panel under the bar. */}
+      {isWide && !hasSideColumn && <div className="tmc-reader-popover">{settingsPanel}</div>}
       <ParagraphCommentsContext.Provider value={tools.paragraphComments}>
-        <ReaderRow side={side}>
+        <ReaderRow side={side} railContext={railContext}>
           <AfterLanguageSwitch chapter={chapter} look={look} />
           <PaperWithText chapter={chapter} spot={props.spot} look={look} track={screen.track} />
           {hasText && <UnderThePaper chapter={chapter} story={story} hasPainted={hasPainted} />}
-          {screen.hasFactsBelow && (
-            <div className="mx-auto mt-8 flex w-full max-w-[760px] flex-col gap-6">
-              <StoryFacts chapter={chapter} story={story} />
-            </div>
-          )}
+          {screen.hasFactsBelow && <AdvertBelowComments chapter={chapter} />}
         </ReaderRow>
       </ParagraphCommentsContext.Provider>
       {!isWide && settingsPanel}

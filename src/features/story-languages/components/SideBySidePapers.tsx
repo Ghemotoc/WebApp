@@ -21,6 +21,7 @@ import { countWords } from '../lib/paragraphs';
 import { useStoryLanguagesTranslation } from '../registerStoryLanguagesTranslations';
 
 import { TranslationField } from './TranslationField';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the papers need. */
 export interface SideBySidePapersProps {
@@ -53,7 +54,10 @@ function Paper(props: PaperProps) {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="m-0 type-label font-semibold text-ink-heading">
           {heading}{' '}
-          <span lang={languageCode} className="type-meta font-normal text-ink-muted">
+          <span
+            {...languageAttributes(languageCode)}
+            className="type-meta font-normal text-ink-muted"
+          >
             {languageName}
           </span>
         </h2>
@@ -89,7 +93,7 @@ function OriginalText({
       // The original's paragraphs never change while the page is open, so the place is a key.
       key={index}
       data-paragraph={index}
-      lang={languageCode}
+      {...languageAttributes(languageCode)}
       className="m-0 pb-4 font-story type-long leading-relaxed break-words whitespace-pre-line text-ink-muted"
     >
       {text}

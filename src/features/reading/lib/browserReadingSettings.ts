@@ -78,6 +78,8 @@ export function settingsFromStored(stored: Record<string, unknown>): ReadingSett
     nightUntil: storedTime(stored.nightUntil),
     readingRuler: stored.readingRuler === true,
     timeLeft: stored.timeLeft === 'page' ? 'page' : 'bar',
+    // WIDE-1: only a stored false hides the side panel; anything else keeps it beside the paper.
+    sidePanel: stored.sidePanel !== false,
   };
 }
 

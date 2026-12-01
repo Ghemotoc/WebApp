@@ -180,9 +180,10 @@ test.describe('Epic S1-E11, round three: landing pages and contests', () => {
     // Step 7: the writer opens the certificate; the visitor checks its code (S1-E8-12).
     await writer.goto('/certificates');
     await writer.getByRole('link', { name: new RegExp(`^${contestName} ?, Winner$`) }).click();
-    await expect(
-      writer.getByText(`for winning the writing contest “${contestName}”.`),
-    ).toBeVisible();
+    // The new sheet (G16) says "won the writing contest <name>, <month>", with the name in bold.
+    const sheet = writer.getByRole('article', { name: 'Certificate' });
+    await expect(sheet.getByText(/won the writing contest/)).toBeVisible();
+    await expect(sheet.locator('strong', { hasText: contestName })).toBeVisible();
     const code = runSql(
       `select code from public.certificates where contest_id in ${contestOfPage};`,
     ).trim();

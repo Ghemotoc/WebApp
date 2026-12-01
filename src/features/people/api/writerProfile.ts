@@ -6,7 +6,8 @@
  * What it calls next: get_writer_profile(handle) (…_s1_e5_05_profiles_and_blocks.sql). It answers
  * nothing for an unknown username, a profile a moderator hid, or a person who blocks the reader,
  * and never the user ID, year of birth, age check, email or online status. Since S1-E13-01 it
- * also says whether the owner keeps the rest of their profile and their library from this reader.
+ * also says whether the owner keeps the rest of their profile and their library from this reader,
+ * and since C04 the headline under the name and the person's website.
  */
 import type { LibraryAudience } from '@/features/privacy/api/privacy';
 import type { CoverColourKey, CoverDesignKey } from '@/components/covers/coverDesigns';
@@ -39,6 +40,10 @@ export interface WriterProfile {
   penName: string | null;
   /** Empty when the profile is limited for this reader (S1-E13-01). */
   bio: string;
+  /** The line under the name; empty when unset or limited (C04). */
+  headline: string;
+  /** The person's own website, http or https; null when unset or limited (C04). */
+  websiteUrl: string | null;
   /** Null when the profile is limited for this reader (S1-E13-01). */
   joinedAt: string | null;
   /** The owner keeps the rest of their profile from this reader: no bio, no join month. */
@@ -91,6 +96,9 @@ interface WriterProfileRow {
   display_name: string;
   pen_name: string | null;
   bio: string;
+  /** Missing on a database from before C04. */
+  headline?: string;
+  website_url?: string | null;
   joined_at: string | null;
   is_limited: boolean;
   library_open: boolean;
@@ -165,6 +173,9 @@ export async function fetchWriterProfile(
     displayName: row.display_name,
     penName: row.pen_name,
     bio: row.bio,
+    // An older database without C04 says nothing: no headline, no website.
+    headline: row.headline ?? '',
+    websiteUrl: row.website_url ?? null,
     joinedAt: row.joined_at,
     isLimited: row.is_limited,
     libraryOpen: row.library_open,

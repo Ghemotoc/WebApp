@@ -7,23 +7,30 @@
  *   empty turns it into the gap before a new stanza (a new paragraph). Shift+Enter is a new line
  *   as always. Lists, quotes and headings keep their usual Enter.
  * - Pasted plain text keeps its lines: one line break is a new line, a blank line a new stanza,
- *   and a tab becomes four spaces.
+ *   and a tab or an em space at a line's start becomes one indent step (leadingIndent.ts).
  * - On save, the spaces a line starts with become non-breaking spaces, because Markdown drops
  *   ordinary ones there (keepLineIndents). They read the same everywhere the text is shown.
+ * - Tab indents the line one step, up to four, and Shift+Tab takes a step back (LAYOUTS-4, board
+ *   D15; poemCommands.ts). Escape, then Tab, leaves the text as everywhere else (WCAG 2.1.2, no
+ *   keyboard trap).
  * The switch itself is stored per chapter (chapters.is_poem); the editor learns it through the
  * extension's storage (editor.storage.poemMode.isPoem).
  * Who uses it: editorExtensions.ts (the extension), useChapterEditor (keepLineIndents on save),
  * usePoemMode (sets the switch).
  */
-import { Extension } from '@tiptap/core';
+import { Extension, type Editor } from '@tiptap/core';
 import { Fragment, Slice } from '@tiptap/pm/model';
 import { Plugin, PluginKey } from '@tiptap/pm/state';
 
 import type { EditorNode } from './chapterMarkdown';
+import { indentPoemLine } from './poemCommands';
+import { leadingBlanksAsIndent } from './leadingIndent';
 
 /** What the extension remembers: whether the chapter being edited is a poem. */
 export interface PoemModeStorage {
   isPoem: boolean;
+  /** True after Escape: the next Tab leaves the text instead of indenting (LAYOUTS-4). */
+  tabLeaves: boolean;
 }
 
 declare module '@tiptap/core' {
@@ -45,7 +52,8 @@ const TAB_AS_SPACES = '    ';
  * @returns a text node, or no node
  */
 function lineNodes(line: string): EditorNode[] {
-  const text = line.replace(/\t/g, TAB_AS_SPACES).replace(/\s+$/, '');
+  // The line's own indent (tabs, em spaces) becomes indent steps; a tab later in it, four spaces.
+  const text = leadingBlanksAsIndent(line).replace(/\t/g, TAB_AS_SPACES).replace(/\s+$/, '');
   return text === '' ? [] : [{ type: 'text', text }];
 }
 
@@ -123,19 +131,36 @@ export function keepLineIndents(document: EditorNode): EditorNode {
   return { ...document, content };
 }
 
+/**
+ * Tab and Shift+Tab in a poem: indent or outdent the line, unless Escape asked to leave the text.
+ *
+ * @param editor - the editor
+ * @param direction - 1 for Tab, -1 for Shift+Tab
+ * @returns true when the key was the poem's
+ */
+function handlePoemTab(editor: Editor, direction: 1 | -1): boolean {
+  const storage = editor.storage.poemMode;
+  if (!storage.isPoem) return false;
+  if (storage.tabLeaves) {
+    storage.tabLeaves = false;
+    return false;
+  }
+  return indentPoemLine(editor, direction);
+}
+
 /** The key of the paste plugin, so it can be found in the editor's state when debugging. */
 const poemPasteKey = new PluginKey('poemPaste');
 
 /**
- * The poem mode extension: Enter for a new line, a second Enter for a new stanza, and pasted
- * lines kept. It does nothing while storage.isPoem is false, so prose editing is unchanged.
+ * The poem mode extension: Enter for a new line, a second Enter for a new stanza, Tab and
+ * Shift+Tab for indents, and pasted lines kept. It does nothing while storage.isPoem is false, so prose editing is unchanged.
  */
 export const PoemMode = Extension.create<Record<string, never>, PoemModeStorage>({
   name: 'poemMode',
   // Ahead of the paragraph's own Enter (TipTap's default priority is 100).
   priority: 1000,
   addStorage() {
-    return { isPoem: false };
+    return { isPoem: false, tabLeaves: false };
   },
   addKeyboardShortcuts() {
     return {
@@ -157,6 +182,13 @@ export const PoemMode = Extension.create<Record<string, never>, PoemModeStorage>
         // Step 4: otherwise a new line in the same stanza.
         return editor.commands.setHardBreak();
       },
+      Tab: ({ editor }) => handlePoemTab(editor, 1),
+      'Shift-Tab': ({ editor }) => handlePoemTab(editor, -1),
+      // Escape lends the next Tab to the page, so the writer can leave the text (WCAG 2.1.2).
+      Escape: () => {
+        if (this.storage.isPoem) this.storage.tabLeaves = true;
+        return false;
+      },
     };
   },
   addProseMirrorPlugins() {
@@ -165,6 +197,11 @@ export const PoemMode = Extension.create<Record<string, never>, PoemModeStorage>
       new Plugin({
         key: poemPasteKey,
         props: {
+          // Any typing means Tab indents again (Escape only lends it for one press).
+          handleTextInput: () => {
+            storage.tabLeaves = false;
+            return false;
+          },
           // Plain text pasted into a poem keeps its lines and stanzas; in prose, ProseMirror's
           // own parser runs (an undefined answer hands over to it).
           clipboardTextParser: (text, _context, _plain, view) => {

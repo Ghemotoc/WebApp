@@ -20,6 +20,8 @@
   "addressHint": "Litere mici, cifre și cratime: /forums/primele-capitole.",
   "nameIn": "Numele în {{language}}",
   "descriptionIn": "Descrierea în {{language}}",
+  "postingHintIn": "Sfat pentru postare în {{language}}",
+  "postingHintHint": "Apare sub „Prima postare” când cineva începe un subiect aici, de exemplu câte cuvinte să posteze. Cel mult 200 de caractere.",
   "languages": {
     "ro": "română",
     "en": "engleză"
@@ -56,7 +58,8 @@
     "has_children": "Mută sau elimină mai întâi forumurile din interior.",
     "not_category": "Doar o categorie poate fi fixată.",
     "reason_empty": "Spune de ce este eliminat.",
-    "reason_too_long": "Motivul poate avea cel mult 300 de caractere."
+    "reason_too_long": "Motivul poate avea cel mult 300 de caractere.",
+    "hint_too_long": "Sfatul pentru postare poate avea cel mult 200 de caractere."
   },
   "outcomes": {
     "saved": "Salvat. Lista forumurilor îl arată acum.",

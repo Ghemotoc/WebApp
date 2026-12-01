@@ -69,6 +69,8 @@ describe('fetchDiscoverCards', () => {
       nextCode: 'abcdefg2',
     });
     expect(cards.continueReading?.newChapterNumber).toBe(2);
+    // An answer without a kind (saved before CHAPTER-KINDS) counts as a numbered chapter.
+    expect(cards.continueReading?.newChapterPlace).toEqual({ kind: 'chapter', kindNumber: 2 });
     // A draft without a title gets an empty one, so the card writes "Chapter 3, untitled".
     expect(cards.draft).toMatchObject({
       chapterCode: 'abcdefg3',

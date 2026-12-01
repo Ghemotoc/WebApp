@@ -182,13 +182,13 @@ describe('the Send Email hook', () => {
     // The link note is the hidden preheader and the note under the button.
     expect(html).toMatch(/display:none[^>]*>Linkul merge o singură dată și expiră după o oră\.</);
     expect(html).toContain(`Sau lipește acest link în browser:<br><a href="${link}"`);
-    expect(html).toContain('<a href="https://company.test"');
+    expect(html).not.toContain('https://company.test');
     expect(html).toContain('Întrebări? Scrie-ne la <a href="mailto:hello@example.test"');
     expect(html).toContain('src="https://example.test/brand/email-logo.png"');
     // Auth emails are about the account: never an unsubscribe link or header.
     expect(html).not.toContain('unsubscribe');
     expect(sent[0]?.headers).toBeUndefined();
-    expect(sent[0]?.text).toContain('O aplicație de la Company: https://company.test');
+    expect(sent[0]?.text).not.toContain('O aplicație de la');
   });
 
   it('shows a change of email’s code in the HTML part, with no button', async () => {
@@ -201,6 +201,33 @@ describe('the Send Email hook', () => {
     const overrides = new Map([['email:confirmation.button', 'Yes, it’s me']]);
     const { sent } = await run(payloadFor('signup', 'en'), overrides);
     expect(sent[0]?.html).toContain('>Yes, it’s me</a>');
+  });
+
+  it('words a sign-up email to an account a week old as the reminder, in English by default (CONFIRM-1)', async () => {
+    const payload = payloadFor('signup');
+    payload.user.created_at = new Date(now - 7 * 24 * 60 * 60 * 1000).toISOString();
+    payload.user.user_metadata = { locale: 'en', country: 'GB' };
+    const { sent } = await run(payload);
+    expect(sent[0]?.subject).toBe('Your account is waiting: confirm the email');
+    expect(sent[0]?.text).toContain('https://example.test/auth/confirm?token_hash=hash&type=email');
+  });
+
+  it('sends the reminder in Romanian to an account in Romania or Moldova, or set to Romanian', async () => {
+    const weekAgo = new Date(now - 7 * 24 * 60 * 60 * 1000).toISOString();
+    for (const metadata of [{ country: 'RO' }, { country: 'md', locale: 'en' }, { locale: 'ro' }]) {
+      const payload = payloadFor('signup');
+      payload.user.created_at = weekAgo;
+      payload.user.user_metadata = metadata;
+      const { sent } = await run(payload);
+      expect(sent[0]?.subject).toBe('Contul te așteaptă: confirmă emailul');
+    }
+  });
+
+  it('keeps the first sign-up email for an account made less than a day ago', async () => {
+    const payload = payloadFor('signup', 'en');
+    payload.user.created_at = new Date(now - 60 * 1000).toISOString();
+    const { sent } = await run(payload);
+    expect(sent[0]?.subject).toBe('Confirm the email address');
   });
 
   it('an unknown kind of email is refused and a failed send is a plain 500', async () => {

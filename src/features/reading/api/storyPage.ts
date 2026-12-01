@@ -21,13 +21,18 @@ import {
   type EditionFacts,
   type StoryEdition,
 } from './editions';
+import { chapterKindOf, type ChapterKind } from '@/lib/chapter-kinds';
+
 import { nextChapterFrom, type NextChapter, type NextChapterRow } from './chapter';
 
 /** One chapter in the story page's list (S1-E3-03). */
 export interface StoryPageChapter {
   code: string;
-  /** Its number among the chapters shown (1, 2, 3…). */
+  /** Its number among the chapters shown (1, 2, 3…), every kind counted. */
   number: number;
+  /** CHAPTER-KINDS: its kind, and its number among chapters only (null for a prologue). */
+  kind: ChapterKind;
+  kindNumber: number | null;
   title: string;
   status: 'draft' | 'scheduled' | 'published';
   publishedAt: string | null;
@@ -87,6 +92,12 @@ export interface StoryPageData {
    * page shows the notice and the chapters open in the app.
    */
   appOnly: boolean;
+  /**
+   * True when the story is hidden in the reader's country (COUNTRY-3): the page still opens, but
+   * says "Sorry, this book isn't available in your country" in place of the read button, and the
+   * chapters refuse their text. Never true for the owner.
+   */
+  unavailableHere: boolean;
   /** The chapters: the readable ones for readers; every live one for the owner (S1-E3-03). */
   chapters: StoryPageChapter[];
   /**
@@ -149,9 +160,14 @@ interface StoryPageRow {
   is_owner: boolean;
   is_public: boolean;
   app_only?: boolean;
+  /** COUNTRY-3: missing from answers saved before it. */
+  unavailable_here?: boolean;
   chapters: {
     code: string;
     number: number;
+    /** CHAPTER-KINDS: missing from answers saved before it. */
+    kind?: string;
+    kind_number?: number | null;
     title: string;
     status: 'draft' | 'scheduled' | 'published';
     published_at: string | null;
@@ -259,6 +275,30 @@ function statsFrom(stats: StoryPageRow['stats']): StoryPageData['stats'] {
 }
 
 /**
+ * One chapter of the list, from the database's shape to the screen's (split out of
+ * fetchStoryPage to keep it short; COUNTRY-3).
+ *
+ * @param chapter - one entry of get_story_page()'s 'chapters'
+ * @returns the chapter for the list
+ */
+function chapterFrom(chapter: StoryPageRow['chapters'][number]): StoryPageChapter {
+  return {
+    code: chapter.code,
+    number: chapter.number,
+    kind: chapterKindOf(chapter.kind),
+    // An answer saved before CHAPTER-KINDS numbered every chapter, so its number still holds.
+    kindNumber: chapter.kind === undefined ? chapter.number : (chapter.kind_number ?? null),
+    title: chapter.title,
+    status: chapter.status,
+    publishedAt: chapter.published_at,
+    editedAt: chapter.edited_at,
+    wordCount: chapter.word_count,
+    // TRANSLATE-1b: answers saved before it carry no flag, so a missing one means translated.
+    isTranslated: chapter.is_translated !== false,
+  };
+}
+
+/**
  * Reads the page for a story's public address.
  *
  * @param client - the shared Supabase client
@@ -301,18 +341,10 @@ export async function fetchStoryPage(
     lastChapterPublishedAt: row.last_chapter_published_at,
     isOwner: row.is_owner,
     appOnly: row.app_only === true,
+    unavailableHere: row.unavailable_here === true,
     isPublic: row.is_public,
     stats: statsFrom(row.stats),
-    chapters: row.chapters.map((chapter) => ({
-      code: chapter.code,
-      number: chapter.number,
-      title: chapter.title,
-      status: chapter.status,
-      publishedAt: chapter.published_at,
-      editedAt: chapter.edited_at,
-      wordCount: chapter.word_count,
-      isTranslated: chapter.is_translated !== false,
-    })),
+    chapters: row.chapters.map(chapterFrom),
     editions: storyEditionsFrom(row.editions),
     edition: editionFactsFrom(row.edition),
     labels: {

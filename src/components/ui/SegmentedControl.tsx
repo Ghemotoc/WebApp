@@ -16,6 +16,7 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 
 import { cn } from '@/lib/utils';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** One choice. */
 export interface SegmentedOption<Value extends string> {
@@ -147,7 +148,7 @@ export function SegmentedControl<Value extends string>({
           return (
             <label
               key={option.value}
-              lang={option.lang}
+              {...languageAttributes(option.lang)}
               data-segment
               className={cn(
                 'relative z-[1] inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full px-2 text-center type-body leading-tight text-ink sm:px-4',

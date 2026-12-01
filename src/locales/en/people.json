@@ -34,7 +34,7 @@
     "youBlockBody": "You don’t see each other’s stories, and they can’t find your profile or follow you. They aren’t told.",
     "limitedNote": "{{name}} shares the rest of their profile with fewer people.",
     "libraryEyebrow": "Library",
-    "libraryHeading": "{{name}}’s library",
+    "libraryHeading": "On the shelves",
     "libraryVisibleTo": "Who can see this: {{audience}}.",
     "libraryChange": "Change",
     "libraryChangeLabel": "Change who can see the library",
@@ -42,7 +42,8 @@
     "following": "Following",
     "followersNote": "Followers are counted publicly; only {{name}} sees who they are.",
     "followersNoteMine": "Followers are counted publicly; only you see who they are.",
-    "seeEveryStory": "See every story"
+    "seeEveryStory": "See every story",
+    "opensInNewTab": "(opens in a new tab)"
   },
   "safety": {
     "heading": "Something wrong here?",
@@ -66,6 +67,8 @@
     "following": "Following",
     "followStory": "Follow story",
     "followingStory": "Following story",
+    "followSeries": "Follow the series",
+    "followingSeries": "Following the series",
     "logIn": "Get in to follow",
     "readOnly": "This account can’t follow anyone yet.",
     "failed": "We couldn’t save that, so it’s back as it was. Try again.",
@@ -84,7 +87,7 @@
     "close": "Close"
   },
   "settings": {
-    "bioHeading": "About you",
+    "bioHeading": "Headline and bio",
     "bioLabel": "Bio",
     "bioHint": "Up to {{max}} characters. It shows on your profile for everyone.",
     "bioCount": "{{count}} / {{max}}",
@@ -99,7 +102,15 @@
     "blockedEmpty": "You don’t block anyone.",
     "blockedLoadFailed": "We couldn’t load the list. Try again.",
     "unblock": "Unblock",
-    "unblockLabel": "Unblock @{{handle}}"
+    "unblockLabel": "Unblock @{{handle}}",
+    "headlineLabel": "Headline",
+    "headlineHint": "One line under the name, up to {{max}} characters. Everyone sees it on the profile.",
+    "headlineTooLong": "A headline is at most {{max}} characters.",
+    "headlineSave": "Save headline and website",
+    "headlineFailed": "We couldn’t save the headline and website. Try again.",
+    "websiteLabel": "Website",
+    "websiteHint": "A website, such as inkwolf.ro. Everyone sees it on the profile.",
+    "websiteInvalid": "That isn’t a web address we can link to. Try one like inkwolf.ro."
   },
   "readerLevel": {
     "eyebrow": "Reading level",

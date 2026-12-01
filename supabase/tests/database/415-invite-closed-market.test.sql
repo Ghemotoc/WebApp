@@ -1,11 +1,13 @@
 -- Database tests for an invite link from a country that isn't open yet (INVITE-MARKET; Robert,
 -- 26 Nov 2026: "anybody who is invited by an invite link is let in regardless if they are from a
 -- country that's not on the market list yet").
+-- Since 30 Nov 2026 every country is open (Robert: "Yes" to sign-up open from any country), so an
+-- invite no longer has a closed country to open; it works as it does anywhere.
 -- What it proves:
--- - with sign-up public and the waiting list on, a working invite from Sweden (closed) lets the
---   person straight in and takes one of the invite's places; a wrong code still waits;
--- - with the waiting list off, a working invite from Sweden makes the account and is used, while
---   no code, or a used-up one, is refused as before;
+-- - with sign-up public and the waiting list on, a working invite from Sweden (its market not open)
+--   lets the person straight in and takes one of the invite's places; a wrong code is refused, as
+--   from any country;
+-- - with the waiting list off, Sweden signs up with or without a code, and the code isn't used;
 -- - the country's own age rule still applies to an invited person (Denmark's minimum raised to 18
 --   refuses a 16-year-old with a working invite), and so do the product's own age rules;
 begin;
@@ -91,29 +93,27 @@ select ok(
   (select admitted_at is not null from public.waitlist_entries where id = pg_temp.entry_of('invited_sweden')),
   'and the invite lets the person straight in instead of waiting for Sweden');
 select is(pg_temp.places_taken('SWEDENINVITE1'), 1, 'the invite gives up one of its places');
-select lives_ok(
+select throws_ok(
   $$ select pg_temp.sign_up('wrong_code', pg_temp.sign_up_data('wrong_code', 'SE', 'NOTACODE00')) $$,
-  'a wrong code from Sweden doesn''t refuse the sign-up');
-select ok(
-  (select admitted_at is null from public.waitlist_entries where id = pg_temp.entry_of('wrong_code')),
-  'and the person waits for Sweden as before');
+  '23514', null, 'a wrong code from Sweden is refused, as from any country');
+select is_empty($$ select 1 from people where name = 'wrong_code' $$,
+  'and nothing is kept from it');
 
 /* ---------- 2. The waiting list off ---------- */
 
 update public.feature_flags set is_enabled = false where key = 'waitlist';
 select lives_ok(
   $$ select pg_temp.sign_up('invited_list_off', pg_temp.sign_up_data('invited_list_off', 'SE', 'ONEPLACEONLY')) $$,
-  'with the waiting list off, a working invite from Sweden makes the account');
+  'with the waiting list off, a sign-up from Sweden with an invite makes the account');
 select results_eq(
   $$ select profiles.country_code from public.profiles
      join people on people.user_id = profiles.id where people.name = 'invited_list_off' $$,
   $$ values ('SE'::text) $$, 'the account keeps Sweden as its country');
-select throws_ok(
-  $$ select pg_temp.sign_up('used_up', pg_temp.sign_up_data('used_up', 'SE', 'ONEPLACEONLY')) $$,
-  '23514', null, 'the same invite, now used up, doesn''t open Sweden again');
-select throws_ok(
+select is(pg_temp.places_taken('ONEPLACEONLY'), 0,
+  'the invite isn''t used, because Sweden needs no invite once sign-up is public');
+select lives_ok(
   $$ select pg_temp.sign_up('no_code', pg_temp.sign_up_data('no_code', 'SE')) $$,
-  '23514', null, 'without an invite, Sweden is still refused while the list is off');
+  'without an invite, Sweden signs up too');
 
 /* ---------- 3. The age rules still apply ---------- */
 

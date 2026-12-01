@@ -94,8 +94,7 @@
   },
   "shell": {
     "eyebrow": "Echipă",
-    "noHandle": "(încă fără nume de utilizator)",
-    "byCompany": "O aplicație de la <company>{{companyName}}</company>"
+    "noHandle": "(încă fără nume de utilizator)"
   },
   "refused": {
     "documentTitle": "Doar pentru echipă · {{productName}}",
@@ -293,7 +292,8 @@
       "uses": "Folosiri",
       "expires": "Expiră",
       "status": "Stare",
-      "madeBy": "Făcut de"
+      "madeBy": "Făcut de",
+      "link": "Link"
     },
     "status": {
       "active": "Activ",
@@ -304,8 +304,8 @@
     "form": {
       "label": "Link de invitație nou",
       "admits": "Câte persoane",
-      "admitsHint": "De la 1 la 50.",
-      "admitsOutOfRange": "Un link primește între 1 și 50 de persoane.",
+      "admitsHint": "De la 1 la 150.",
+      "admitsOutOfRange": "Un link primește între 1 și 150 de persoane.",
       "expires": "Expiră în",
       "days": {
         "1": "1 zi",
@@ -326,9 +326,14 @@
       "copy": "Copiază",
       "copied": "Copiat",
       "copyFailed": "Nu am putut copia. Selectează linkul și copiază-l tu.",
-      "copyNow": "Copiază-l acum.",
-      "notAgain": "Nu vom mai arăta acest link.",
+      "copyLater": "Îl poți copia din nou din listă cât timp e activ.",
       "dismiss": "L-am copiat"
+    },
+    "copy": {
+      "open": "Copiază linkul",
+      "openLabel": "Copiază linkul „{{note}}”",
+      "copied": "Copiat",
+      "failed": "Nu am putut copia. Selectează linkul și copiază-l tu."
     },
     "revoke": {
       "open": "Revocă",
@@ -340,7 +345,7 @@
     },
     "failures": {
       "not_allowed": "Doar un proprietar sau un administrator poate face sau revoca linkuri de invitație.",
-      "refused": "Nu s-a salvat. Un link primește între 1 și 50 de persoane, ține între 1 și 90 de zile, iar notița are cel mult 80 de caractere, fără adresă de email.",
+      "refused": "Nu s-a salvat. Un link primește între 1 și 150 de persoane, ține între 1 și 90 de zile, iar notița are cel mult 80 de caractere, fără adresă de email.",
       "unreachable": "Nu am putut ajunge la serverul nostru. Verifică-ți conexiunea și încearcă din nou."
     }
   },
@@ -567,6 +572,60 @@
       "noCountry": "Nesetată",
       "neverUsed": "Încă nu",
       "pagerLabel": "Paginile de membri"
+    },
+    "details": {
+      "heading": "Datele membrului",
+      "labels": {
+        "handle": "Nume de utilizator",
+        "pen_name": "Pseudonim",
+        "bio": "Descriere",
+        "avatar": "Avatar",
+        "country": "Țară",
+        "locale": "Limbă"
+      },
+      "none": "Niciuna",
+      "avatarOwn": "O imagine sau un avatar desenat",
+      "avatarInitials": "Inițiale",
+      "change": "Schimbă",
+      "changeLabel": "Schimbă: {{detail}}",
+      "newValue": "Valoare nouă",
+      "reason": "Motiv",
+      "reasonHint": "Ajunge în jurnalul de audit, iar membrul îl citește într-o notificare.",
+      "explain": {
+        "handle": "Un nume de utilizator nou pentru cont. Se aplică regulile obișnuite; membrul poate alege din nou imediat.",
+        "pen_name": "Un pseudonim nou sau lasă câmpul gol ca să-l elimini. Membrul poate alege din nou imediat.",
+        "bio": "Descrierea afișată pe profil, cel mult 300 de caractere.",
+        "avatar": "Elimină imaginea sau avatarul desenat. Profilul arată inițialele până când membrul alege altul.",
+        "country": "Țara căreia îi aparține contul. Regula de vârstă a țării trebuie să permită vârsta membrului.",
+        "locale": "Limba în care aplicația și emailurile îi vorbesc contului. Se salvează doar limbile deschise."
+      },
+      "confirm": {
+        "handle": "Salvează numele de utilizator",
+        "pen_name": "Salvează pseudonimul",
+        "bio": "Salvează descrierea",
+        "avatar": "Elimină avatarul",
+        "country": "Salvează țara",
+        "locale": "Salvează limba"
+      },
+      "done": "{{detail}}: schimbat. Membrul a primit o notificare cu motivul.",
+      "birthYear": "Anul nașterii se schimbă doar prin verificarea vârstei, cu dovadă.",
+      "failures": {
+        "not_allowed": "Acest rol nu poate schimba datele membrilor.",
+        "own_account": "Folosește Setările pentru contul tău.",
+        "reason_missing": "Scrie întâi un motiv. Ajunge în jurnalul de audit.",
+        "no_such_account": "Contul nu există. Caută din nou.",
+        "unchanged": "Contul are deja această valoare.",
+        "taken": "Alt cont are acest nume de utilizator sau unul care arată la fel.",
+        "too_short": "Un nume de utilizator are cel puțin 3 caractere.",
+        "too_long": "E prea lung.",
+        "spaces": "Un nume de utilizator nu poate avea spații.",
+        "invisible_characters": "Conține caractere invizibile. Scrie-l din nou.",
+        "unknown_country": "Alege o țară din listă.",
+        "under_country_age": "Vârsta membrului e sub regula acelei țări.",
+        "unknown_language": "Limba aceasta nu e încă deschisă.",
+        "refused": "Nu s-a salvat. Încalcă o regulă pentru nume sau lipsește un câmp.",
+        "unreachable": "Nu am putut ajunge la server. Verifică conexiunea și încearcă din nou."
+      }
     }
   },
   "waitlist": {
@@ -640,16 +699,7 @@
     "admitted_other": "Au intrat {{count}} de persoane. Au primit e-mailul.",
     "admitFailed": "Nu a intrat nimeni. Încearcă din nou peste puțin timp.",
     "admitMarketClosed": "Nu a intrat nimeni: cineva bifat vine dintr-o țară care încă nu e deschisă. Rămâne pe listă până se deschide.",
-    "admitUnderAge": "Nu a intrat nimeni: cineva bifat are azi sub vârsta minimă din țara lui. Debifează-l și încearcă din nou.",
-    "openingList": {
-      "heading": "Așteaptă deschiderea în țara lor",
-      "intro": "Oameni din țări în care nu ne-am deschis încă și care au cerut să afle când ne deschidem. Fiecare adresă confirmată primește un singur email în ziua în care se deschide țara ei și e ștearsă după 7 zile.",
-      "country": "Țara",
-      "confirmed": "Confirmate",
-      "unconfirmed": "Neconfirmate încă",
-      "none": "Nimeni nu așteaptă o țară închisă.",
-      "loadFailed": "Nu am putut încărca cifrele. Reîncarcă pagina ca să încerci din nou."
-    }
+    "admitUnderAge": "Nu a intrat nimeni: cineva bifat are azi sub vârsta minimă din țara lui. Debifează-l și încearcă din nou."
   },
   "metrics": {
     "documentTitle": "Cifre · {{productName}}",
@@ -959,6 +1009,7 @@
       "newAuthor": "Adaugă un autor nou…",
       "newAuthorName": "Numele autorului, așa cum apare pe operă",
       "newAuthorDied": "Anul morții",
+      "yearBeforeChristHint": "Pentru un an înainte de Hristos, începe cu minus: -428 înseamnă 428 î.Hr.",
       "storyLegend": "Povestea",
       "title": "Titlu",
       "blurb": "Scurtă descriere (opțional)",

@@ -2,6 +2,7 @@
   "button": {
     "button": "Distribuie",
     "buttonLabel": "Distribuie capitolul {{number}}",
+    "buttonLabelNamed": "Distribuie {{kindInSentence}}",
     "quoteButton": "Distribuie citatul",
     "quoteCount": "{{count}} din 280 de caractere",
     "quoteTooLong": "Selectează cel mult 280 de caractere ca să distribui un citat. Ai selectat {{count}}.",
@@ -10,12 +11,14 @@
     "passageCopyFailed": "Browserul nu ne-a lăsat să copiem linkul.",
     "passageTooLong": "Selectează cel mult cinci paragrafe ca să trimiți un link către ele.",
     "discuss": "Discută pe forum",
-    "discussFrom": "Din capitolul {{number}} din „{{title}}”"
+    "discussFrom": "Din capitolul {{number}} din „{{title}}”",
+    "discussFromNamed": "Din {{kindInSentence}} din „{{title}}”"
   },
   "dialog": {
     "eyebrow": "Distribuie",
     "title": "Distribuie acest capitol",
     "subtitle": "{{story}} · Capitolul {{number}}: {{chapter}}",
+    "subtitleNamed": "{{story}} · {{kind}}: {{chapter}}",
     "linkLabel": "Link",
     "copy": "Copiază linkul",
     "copied": "Linkul a fost copiat.",
@@ -28,6 +31,7 @@
     "previewHeading": "Cum arată linkul într-o conversație",
     "previewTitle": "{{story}} · de {{writer}}",
     "previewChapter": "Capitolul {{number}}: {{chapter}}",
+    "previewChapterNamed": "{{kind}}: {{chapter}}",
     "friendNote": "Prietenul tău vede începutul capitolului în browser și își poate face cont gratuit ca să citească mai departe.",
     "done": "Gata",
     "close": "Închide"

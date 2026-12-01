@@ -1,0 +1,33 @@
+{
+  "freeWhileTesting": "Free while we test.",
+  "whatPremiumAdds": "What premium adds",
+  "label": "Premium",
+  "laterFeature": {
+    "atlas_series": "Series will be part of premium later.",
+    "atlas_pdf": "Downloading the Atlas will be part of premium later.",
+    "story_stats_deep": "Story stats beyond the dashboard totals will be part of premium later.",
+    "atlas_unlimited": "An Atlas without limits will be part of premium later."
+  },
+  "laterLimit": {
+    "characters": "More than {{limit}} characters per story will be part of premium later.",
+    "world_entries": "More than {{limit}} Story world entries per story will be part of premium later.",
+    "ideas": "More than {{limit}} ideas per story will be part of premium later.",
+    "detail_groups": "More than {{limit}} groups of your own details will be part of premium later.",
+    "acts": "More than {{limit}} acts per story will be part of premium later."
+  },
+  "limitMet": {
+    "characters": "The free plan keeps {{limit}} characters per story. Premium has no limit.",
+    "world_entries": "The free plan keeps {{limit}} Story world entries per story. Premium has no limit.",
+    "ideas": "The free plan keeps {{limit}} ideas per story. Premium has no limit.",
+    "detail_groups": "The free plan keeps {{limit}} groups of your own details per story. Premium has no limit.",
+    "acts": "The free plan keeps {{limit}} acts per story. Premium has no limit."
+  },
+  "nothingLost": "Everything you already made stays, and you can still edit it.",
+  "count": {
+    "characters": "{{count}} of {{limit}} characters on the free plan",
+    "world_entries": "{{count}} of {{limit}} Story world entries on the free plan",
+    "ideas": "{{count}} of {{limit}} ideas on the free plan",
+    "detail_groups": "{{count}} of {{limit}} groups on the free plan",
+    "acts": "{{count}} of {{limit}} acts on the free plan"
+  }
+}

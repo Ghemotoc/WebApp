@@ -5,7 +5,8 @@
  *
  * The first click asks "Delete Ana?" with Yes and Keep; the focus moves to the question so a
  * screen reader hears it. Yes deletes the character and its picture, then the caller closes the
- * sheet. At the sheet's foot the button stands alone, red on the quiet fill, with no heading or
+ * sheet. A series character goes from every book of the series, and the question says so
+ * (PREMIUM-2b). At the sheet's foot the button stands alone, red on the quiet fill, with no heading or
  * card (user stories bundle 6, story 6.4, board E23); the section keeps its name for screen
  * readers. Who uses it: CharacterSheet.
  */
@@ -19,6 +20,8 @@ import { useAtlasTranslation } from '../registerAtlasTranslations';
 /** What the section needs. */
 export interface DeleteCharacterSectionProps {
   name: string;
+  /** True for a series character: the question then says it goes from every book (PREMIUM-2b). */
+  isSeriesItem?: boolean;
   /** Deletes the character; throws when it can't. */
   onDelete: () => Promise<void>;
 }
@@ -28,7 +31,11 @@ export interface DeleteCharacterSectionProps {
  *
  * @returns Delete, or the question with Yes and Keep
  */
-export function DeleteCharacterSection({ name, onDelete }: DeleteCharacterSectionProps) {
+export function DeleteCharacterSection({
+  name,
+  isSeriesItem = false,
+  onDelete,
+}: DeleteCharacterSectionProps) {
   const { t } = useAtlasTranslation();
   const [isAsking, setIsAsking] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -58,7 +65,9 @@ export function DeleteCharacterSection({ name, onDelete }: DeleteCharacterSectio
       {isAsking && (
         <>
           <p ref={question} tabIndex={-1} className="m-0 text-ink-muted">
-            {t('characters.delete.confirm', { name })}
+            {isSeriesItem
+              ? t('series.items.deleteConfirm', { name })
+              : t('characters.delete.confirm', { name })}
           </p>
           <div className="flex flex-wrap gap-3">
             <Button variant="destructive" onClick={() => void confirm()}>

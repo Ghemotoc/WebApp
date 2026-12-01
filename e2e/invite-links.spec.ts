@@ -3,10 +3,12 @@
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase with Mailpit started first).
  * What it proves:
- * - the admin makes a one-use link, sees the code once with a Copy button, and a new adult signs
+ * - the admin makes a one-use link, sees it with a Copy button, and a new adult signs
  *   up with it in a private window; the same link then says the invitation has ended and the
  *   sign-up form stays closed;
- * - the admin makes a second link and revokes it with a reason; the list shows Revoked;
+ * - the admin makes a link for 150 people (Robert, 30 Nov 2026), and the list shows the same link
+ *   again with Copy link while it is active; once revoked with a reason, the list shows Revoked
+ *   and no link;
  * - the race for the last place: two sign-ups at the same moment on a one-use link, and exactly
  *   one account is created (the database's one conditional UPDATE, S1-E2-01);
  * - a moderator is refused; the screen passes axe and doesn't scroll sideways at 390, 768 and
@@ -86,8 +88,10 @@ test.describe('invite links (S1-E11-17)', () => {
     const linkField = admin.getByLabel('Invite link', { exact: true });
     const link = await linkField.inputValue();
     expect(link).toMatch(/\/join\/[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/);
-    await expect(admin.getByRole('button', { name: 'Copy' })).toBeVisible();
-    await expect(admin.getByText('We won’t show this link again.')).toBeVisible();
+    await expect(admin.getByRole('button', { name: 'Copy', exact: true })).toBeVisible();
+    await expect(
+      admin.getByText('You can copy it again from the list while it’s active.'),
+    ).toBeVisible();
     const localLink = `/join/${link.split('/join/')[1]}`;
 
     // A new adult signs up with it in a private window.
@@ -141,18 +145,34 @@ test.describe('invite links (S1-E11-17)', () => {
     await expect(admin.getByRole('row').nth(1)).toContainText('System');
   });
 
-  test('the admin makes a second link and revokes it with a reason', async ({ browser }) => {
+  test('the admin makes a link for 150, copies it again from the list, then revokes it', async ({
+    browser,
+  }) => {
     const admin = await openAs(browser, 'admin', '/staff/users/invites');
     await admin.getByRole('button', { name: 'Make an invite link' }).click();
     const form = admin.getByRole('form', { name: 'New invite link' });
-    await form.getByLabel('How many people').fill('5');
+    // 151 is refused in plain words beside the form; 150 is the most (Robert, 30 Nov 2026).
+    await form.getByLabel('How many people').fill('151');
     await form.getByLabel('Private note').fill(`e2e ${stamp} workshop`);
     await form.getByRole('button', { name: 'Make link' }).click();
-    await expect(admin.getByLabel('Invite link', { exact: true })).toBeVisible();
+    await expect(form.getByText('A link admits between 1 and 150 people.')).toBeVisible();
+    await form.getByLabel('How many people').fill('150');
+    await form.getByRole('button', { name: 'Make link' }).click();
+    const madeLink = await admin.getByLabel('Invite link', { exact: true }).inputValue();
 
+    // After a reload the panel is gone, but the list still shows the same link with Copy link.
+    await admin.reload();
     const row = admin.getByRole('listitem').filter({ hasText: `e2e ${stamp} workshop` });
-    await expect(row).toContainText('0 of 5');
+    await expect(row).toContainText('0 of 150');
     await expect(row).toContainText('Active');
+    await expect(row.getByRole('textbox', { name: 'Link' })).toHaveValue(madeLink);
+    await admin.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    await row.getByRole('button', { name: `Copy the link “e2e ${stamp} workshop”` }).click();
+    await expect(
+      row.getByRole('button', { name: `Copy the link “e2e ${stamp} workshop”` }),
+    ).toHaveText('Copied');
+    expect(await admin.evaluate(() => navigator.clipboard.readText())).toBe(madeLink);
+
     await row.getByRole('button', { name: `Revoke the link “e2e ${stamp} workshop”` }).click();
     await row
       .getByRole('button', { name: /^Revoke/ })
@@ -165,6 +185,7 @@ test.describe('invite links (S1-E11-17)', () => {
       .last()
       .click();
     await expect(row).toContainText('Revoked');
+    await expect(row.getByRole('textbox', { name: 'Link' })).toHaveCount(0);
     expect(
       runSql(`select reason from public.audit_log where action = 'invite.revoked'
         and after_values ->> 'note' = 'e2e ${stamp} workshop'`),

@@ -25,7 +25,10 @@
       "enter": "Intră în concurs",
       "enterLabel": "Intră în concurs: {{name}}",
       "rules": "Reguli și premii",
-      "more": "Mai multe concursuri"
+      "more": "Mai multe concursuri",
+      "emptyHeading": "Concursuri",
+      "empty": "Niciun concurs nu e deschis acum. Cele noi apar aici.",
+      "moreEmpty": "Niciun alt concurs nu e deschis acum."
     },
     "prompt": {
       "eyebrow": "Tema săptămânii",
@@ -40,7 +43,8 @@
       "write": "Scrie pornind de la temă",
       "another": "Altă temă",
       "writingFrom": "Scrii pornind de la tema aceasta",
-      "loadFailed": "Nu am putut încărca tema de scris. Verifică conexiunea și încearcă din nou."
+      "loadFailed": "Nu am putut încărca tema de scris. Verifică conexiunea și încearcă din nou.",
+      "empty": "Aici apare în curând o nouă temă."
     },
     "guides": {
       "eyebrow": "Ghiduri pas cu pas",
@@ -52,20 +56,21 @@
       "minutes_other": "{{count}} de minute de citit",
       "minutesShort_one": "{{count}} min",
       "minutesShort_few": "{{count}} min",
-      "minutesShort_other": "{{count}} de min"
+      "minutesShort_other": "{{count}} de min",
+      "comingSoon": "Ghidurile de scris apar în curând."
     },
     "tools": {
       "eyebrow": "Instrumente",
       "atlasTitle": "Story Atlas",
-      "atlasLine": "Plănuiește personaje, locuri și capitole",
+      "atlasLine": "Plănuiește personaje, locuri și firul poveștii",
       "writeTitle": "Scrieri",
       "writeLine": "Povești, ciorne și statistici",
-      "downloadTitle": "Descarcă poveștile",
-      "downloadLine": "Copii Word, PDF și EPUB",
-      "helpTitle": "Centrul de ajutor",
-      "helpLine": "Răspunsuri la întrebările frecvente",
+      "downloadTitle": "Export",
+      "downloadLine": "PDF și EPUB pentru o poveste",
       "heading": "Unelte pentru capitolul următor",
-      "guidesLink": "Ghiduri"
+      "guidesLink": "Ghiduri",
+      "canvaTitle": "Copertă în Canva",
+      "canvaLine": "Un design gol de mărimea copertei, înapoi dintr-un clic"
     },
     "calls": {
       "eyebrow": "Apeluri de texte",
@@ -77,22 +82,25 @@
       "openLabel": "{{title}} (deschide pagina organizatorului într-o filă nouă)",
       "outsideNote": "Apelurile vin de la alți organizatori. Citește regulile lor înainte să trimiți texte.",
       "loadFailed": "Nu am putut încărca apelurile de texte. Verifică conexiunea și încearcă din nou.",
-      "intro": "Reviste și antologii care caută scriitori."
+      "intro": "Reviste și antologii care caută scriitori.",
+      "empty": "Niciun apel nu e deschis acum."
     },
     "week": {
       "eyebrow": "Săptămâna aceasta",
       "chapters": "Capitole publicate",
-      "reads": "Citiri",
+      "reads": "Lecturi noi",
       "comments": "Comentarii",
-      "followers": "Urmăritori noi",
+      "followers": "Urmăritori",
       "fewerThanFive": "mai puțin de 5",
-      "seeStatistics": "Vezi statisticile",
-      "loadFailed": "Nu am putut încărca cifrele săptămânii. Verifică conexiunea și încearcă din nou."
+      "seeStatistics": "Toate cifrele",
+      "loadFailed": "Nu am putut încărca cifrele săptămânii. Verifică conexiunea și încearcă din nou.",
+      "chaptersLine": "în ultimele 7 zile"
     },
     "spotlight": {
       "eyebrow": "Scriitorul săptămânii",
       "staffPick": "Alegerea echipei",
-      "loadFailed": "Nu am putut încărca scriitorul săptămânii. Verifică conexiunea și încearcă din nou."
+      "loadFailed": "Nu am putut încărca scriitorul săptămânii. Verifică conexiunea și încearcă din nou.",
+      "empty": "Încă nu avem un scriitor al săptămânii. Echipa alege unul în fiecare săptămână."
     },
     "invitation": {
       "eyebrow": "Invitație",
@@ -180,7 +188,8 @@
       "remindFailed": "Nu am putut schimba mementoul. Poate că sesiunea a început. Încearcă din nou.",
       "loadFailed": "Nu am putut încărca sesiunile live. Verifică conexiunea și încearcă din nou.",
       "kind": "Sesiune",
-      "liveTitle": "În direct: {{title}}"
+      "liveTitle": "În direct: {{title}}",
+      "empty": "Încă nu sunt sesiuni live programate."
     },
     "homeComment": {
       "heading": "Echipa ar vrea să arate acest comentariu pe pagina principală",
@@ -198,11 +207,13 @@
       "welcomeName": "{{name}}.",
       "welcomeNoName": "Bine ai revenit.",
       "waiting": "Capitolul {{number}} din {{story}} te așteaptă.",
+      "waitingNamed": "{{kind}} din {{story}} te așteaptă.",
       "contestsClosing_one": "{{count}} concurs se încheie luna aceasta.",
       "contestsClosing_few": "{{count}} concursuri se încheie luna aceasta.",
       "contestsClosing_other": "{{count}} de concursuri se încheie luna aceasta.",
       "fresh": "O poveste, o poezie sau un eseu. Nimeni nu le vede până nu le publici.",
       "keepWriting": "Scrie mai departe capitolul {{number}}",
+      "keepWritingNamed": "Scrie mai departe {{kindInSentence}}",
       "newStory": "Începe o poveste nouă",
       "activity": {
         "label": "Săptămâna aceasta",
@@ -221,7 +232,8 @@
       "place": "{{writer}} · capitolul {{number}} din {{total}}",
       "continue": "Continuă",
       "continueLabel": "Continuă să citești {{title}}",
-      "placeNumberOnly": "{{writer}} · capitolul {{number}}"
+      "placeNumberOnly": "{{writer}} · capitolul {{number}}",
+      "placeNamed": "{{writer}} · {{kindInSentence}}"
     },
     "drafts": {
       "heading": "Ciorne",
@@ -231,7 +243,6 @@
       "private": "Privată",
       "unlisted": "Nelistată",
       "public": "Publică",
-      "chapter": "Capitolul {{number}}",
       "editedWhen": "modificată {{when}}",
       "chapters_one": "{{count}} capitol",
       "chapters_few": "{{count}} capitole",

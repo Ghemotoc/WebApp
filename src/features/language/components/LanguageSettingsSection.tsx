@@ -19,6 +19,7 @@ import { isSupportedLanguage } from '@/lib/i18n';
 
 import { useInterfaceLanguage, type LanguageSaveStatus } from '../hooks/useInterfaceLanguage';
 import { useLanguageOptions } from '../hooks/useLanguageOptions';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** The line each save result shows; nothing before a choice is made. */
 const saveMessageKeys: Record<LanguageSaveStatus, string | null> = {
@@ -62,7 +63,11 @@ export function LanguageSettingsSection() {
           {t('language.settingsLegend')}
         </legend>
         {options.map((option) => (
-          <label key={option.value} className={choiceRowClassName} lang={option.lang}>
+          <label
+            key={option.value}
+            className={choiceRowClassName}
+            {...languageAttributes(option.lang)}
+          >
             <input
               type="radio"
               name="settings-language"

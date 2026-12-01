@@ -7,7 +7,6 @@
  * so a writer can leave even after the switch goes off.
  * Who shows it: SettingsPage. What it calls: useCanvaConnection, useFeatureFlags.
  */
-import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
@@ -15,25 +14,26 @@ import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 
 import { useCanvaConnection } from '../hooks/useCanvaConnection';
 import { dateLocaleFor } from '../../../lib/romania-time';
+import { useCanvaTranslation } from '@/features/canva/registerCanvaTranslations';
 
 /** The connection's line and its button. */
 function ConnectionState({ canva }: { canva: ReturnType<typeof useCanvaConnection> }) {
-  const { t, i18n } = useTranslation('writing');
+  const { t, i18n } = useCanvaTranslation();
   if (canva.connectedSince === null) {
-    return <p className="m-0 text-ink-muted">{t('canva.settings.notConnected')}</p>;
+    return <p className="m-0 text-ink-muted">{t('canva:settings.notConnected')}</p>;
   }
   const since = new Intl.DateTimeFormat(dateLocaleFor(i18n.language), { dateStyle: 'long' }).format(
     new Date(canva.connectedSince),
   );
   return (
     <>
-      <p className="m-0 text-ink-muted">{t('canva.settings.connected', { date: since })}</p>
+      <p className="m-0 text-ink-muted">{t('canva:settings.connected', { date: since })}</p>
       {canva.disconnectFailed && (
-        <Notice tone="error">{t('canva.settings.disconnectFailed')}</Notice>
+        <Notice tone="error">{t('canva:settings.disconnectFailed')}</Notice>
       )}
       <div>
         <Button variant="secondary" disabled={canva.isDisconnecting} onClick={canva.disconnect}>
-          {t('canva.settings.disconnect')}
+          {t('canva:settings.disconnect')}
         </Button>
       </div>
     </>
@@ -46,7 +46,7 @@ function ConnectionState({ canva }: { canva: ReturnType<typeof useCanvaConnectio
  * @returns the section, or null
  */
 export function CanvaSettingsSection() {
-  const { t } = useTranslation('writing');
+  const { t } = useCanvaTranslation();
   const { isOn } = useFeatureFlags();
   const canva = useCanvaConnection();
   const isShown = isOn('canva_covers', false) || canva.connectedSince !== null;
@@ -60,10 +60,10 @@ export function CanvaSettingsSection() {
         id="settings-canva-heading"
         className="m-0 font-heading type-heading font-bold text-ink-heading"
       >
-        {t('canva.settings.heading')}
+        {t('canva:settings.heading')}
       </h2>
       {canva.loadFailed ? (
-        <Notice tone="error">{t('canva.settings.loadFailed')}</Notice>
+        <Notice tone="error">{t('canva:settings.loadFailed')}</Notice>
       ) : (
         <ConnectionState canva={canva} />
       )}

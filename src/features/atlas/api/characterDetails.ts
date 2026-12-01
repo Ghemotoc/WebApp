@@ -69,15 +69,17 @@ export function toCharacterField(row: CharacterFieldRow): CharacterField {
 
 /**
  * Why a detail or a group wasn't saved, when the database says so: the place already holds a
- * detail with that name, or the story already has a group with that name. Anything else (the
- * bounds, the connection) is 'other'.
+ * detail with that name, the story already has a group with that name, or a free writer is at the
+ * free plan's limit of groups once premium closes (PREMIUM-1). Anything else (the bounds, the
+ * connection) is 'other'.
  */
-export type DetailRefusal = 'detailNameTaken' | 'groupNameTaken' | 'other';
+export type DetailRefusal = 'detailNameTaken' | 'groupNameTaken' | 'freeLimit' | 'other';
 
 /** The refusal behind each hint add_character_detail() and rename_character_detail_group() raise. */
 const refusalForHint: Record<string, DetailRefusal> = {
   detail_name_taken: 'detailNameTaken',
   name_taken: 'groupNameTaken',
+  free_limit: 'freeLimit',
 };
 
 /** A change to the details that didn't save, with the reason the screen words its message from. */
@@ -116,7 +118,10 @@ const messageKeyForRefusal = {
  */
 export function detailFailureKey<Key extends string>(error: unknown, otherwiseKey: Key) {
   const refusal = detailRefusalOf(error);
-  return refusal === 'other' ? otherwiseKey : messageKeyForRefusal[refusal];
+  // A free limit shows the Premium note instead of a line (useDetailFormSave), so its key is the
+  // form's general one.
+  if (refusal === 'other' || refusal === 'freeLimit') return otherwiseKey;
+  return messageKeyForRefusal[refusal];
 }
 
 /** Throws unless the database answered { outcome: 'ok' }. */

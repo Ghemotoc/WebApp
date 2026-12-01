@@ -17,19 +17,29 @@ import { Notice } from '@/components/ui/Notice';
 import { useHubContests } from '../hooks/useHubContests';
 import { closingWords, contestFacts } from '../lib/contestFacts';
 import { useHubTranslation } from '../registerHubTranslations';
+import { HubEmptySection } from './HubEmptySection';
 
 /**
  * Renders the leading contest.
  *
  * @param props.now - today, for the days left
- * @returns the block, or nothing when no contest is open
+ * @returns the block, or the empty section when no contest is open (HUBMATCH-5)
  */
 export function HubLeadContest({ now }: { now: Date }) {
   const { t, i18n } = useHubTranslation();
   const { contests, loadFailed } = useHubContests();
   if (loadFailed) return <Notice tone="error">{t('hub.contests.loadFailed')}</Notice>;
   const contest = contests[0];
-  if (contest === undefined) return null;
+  // HUBMATCH-5: with no contest open the section keeps its place, headed "Contests".
+  if (contest === undefined) {
+    return (
+      <HubEmptySection
+        headingId="hub-lead-contest"
+        heading={t('hub.contests.emptyHeading')}
+        line={t('hub.contests.empty')}
+      />
+    );
+  }
   const isRomanian = i18n.language === 'ro';
   const name = isRomanian ? contest.nameRo : contest.nameEn;
   const address = `/c/${contest.pageSlug}`;

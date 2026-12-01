@@ -21,6 +21,7 @@ import type { Json } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 import { checkedAnswer } from './checkedAnswer';
+import { toBookSeries, type BookSeries, type BookSeriesRow } from './seriesItems';
 import { pictureViewsFromJson, type PictureView } from '@/features/pictures/api/pictures';
 import { deleteStoredPicture } from '@/features/pictures/api/pictureUploads';
 
@@ -79,6 +80,10 @@ export interface StoryCharacter {
   /** The picture, or null when there is none (the initials show, S1-E17-11). */
   picture: PictureView | null;
   pictureAlt: string;
+  /** True when the character belongs to the book's series (PREMIUM-2b, board E42). */
+  fromSeries: boolean;
+  /** How many books of the series use it ("Shared with 2 books"); 0 for the book's own. */
+  sharedWith: number;
 }
 
 /**
@@ -122,13 +127,19 @@ export interface CharacterRelationship {
   cousinDegree: number | null;
   cousinRemoved: number | null;
   note: string;
+  /** True when both characters belong to the series, so it shows in every book (PREMIUM-2b). */
+  fromSeries: boolean;
 }
 
 /** Everything the Characters page shows. */
 export interface StoryCast {
   /** The story's row ID: the folder its pictures go in (never a user ID). */
   storyId: string;
+  /** The story's address, for the reads that need the book the writer is in (PREMIUM-2b). */
+  storySlug: string;
   storyTitle: string;
+  /** The series the book is in, or null (PREMIUM-2b). */
+  series: BookSeries | null;
   characters: StoryCharacter[];
   fields: CharacterField[];
   chapters: { code: string; position: number; title: string }[];
@@ -155,12 +166,15 @@ interface CharacterRow {
   first_appearance: string | null;
   picture: Json | null;
   picture_alt: string;
+  from_series: boolean;
+  shared_with: number;
 }
 
 /** What story_cast() answers for one of the caller's stories. */
 interface StoryCastRow {
   outcome: 'ok';
   story: { id: string; slug: string; title: string };
+  series: BookSeriesRow | null;
   characters: CharacterRow[];
   fields: CharacterFieldRow[];
   chapters: { code: string; position: number; title: string }[];
@@ -174,6 +188,7 @@ interface StoryCastRow {
     cousin_degree: number | null;
     cousin_removed: number | null;
     note: string;
+    from_series: boolean;
   }[];
   relationship_colours: unknown;
 }
@@ -202,6 +217,8 @@ async function toCharacters(
     firstAppearance: row.first_appearance,
     picture: pictures[row.id] ?? null,
     pictureAlt: row.picture_alt,
+    fromSeries: row.from_series,
+    sharedWith: row.shared_with,
   }));
 }
 
@@ -227,7 +244,9 @@ export async function fetchStoryCast(
   const row = answer as StoryCastRow;
   return {
     storyId: row.story.id,
+    storySlug: row.story.slug,
     storyTitle: row.story.title,
+    series: toBookSeries(row.series),
     characters: await toCharacters(client, row.characters),
     fields: row.fields.map(toCharacterField),
     chapters: row.chapters,
@@ -241,6 +260,7 @@ export async function fetchStoryCast(
       cousinDegree: link.cousin_degree,
       cousinRemoved: link.cousin_removed,
       note: link.note,
+      fromSeries: link.from_series,
     })),
     relationshipColours: toRelationshipColours(row.relationship_colours),
   };
@@ -270,7 +290,8 @@ function okAnswer(
  * @param slug - the story's address
  * @param name - the new character's name ("New character" in the writer's language)
  * @returns the new character's ID, so its sheet opens
- * Errors: throws when the database refuses it (500 characters already) or can't be reached.
+ * Errors: throws when the database refuses it (500 characters already, or the free plan's limit once
+ * premium closes: hint free_limit, PREMIUM-1) or can't be reached.
  */
 export async function createCharacter(
   client: AppSupabaseClient,
@@ -282,7 +303,7 @@ export async function createCharacter(
     character_name: name,
     character_role: 'supporting',
   });
-  return String(okAnswer(answer, 'add the character').id);
+  return String(checkedAnswer(answer, 'add the character').id);
 }
 
 /** What one save changes: a name, a role, a gender ('' for not set), sheet text, a custom value,
@@ -297,11 +318,13 @@ export type CharacterChange =
   | { picture_alt: string };
 
 /**
- * Saves one change to a character (S1-E17-08 to S1-E17-11).
+ * Saves one change to a character (S1-E17-08 to S1-E17-11). A series character changes in every
+ * book; its first appearance is saved for the book the writer is in (PREMIUM-2b).
  *
  * @param client - the shared Supabase client
  * @param characterId - the character
  * @param change - what changed
+ * @param storySlug - the book the writer is in
  * Errors: throws when the database refuses it (an empty name, text that is too long) or can't be
  *   reached.
  */
@@ -309,10 +332,12 @@ export async function saveCharacterChange(
   client: AppSupabaseClient,
   characterId: string,
   change: CharacterChange,
+  storySlug: string,
 ): Promise<void> {
   const answer = await client.rpc('update_story_character', {
     character_id: characterId,
     changes: change,
+    in_story_slug: storySlug,
   });
   okAnswer(answer, 'save the character');
 }

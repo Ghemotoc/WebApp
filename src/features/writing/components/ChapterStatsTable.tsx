@@ -12,13 +12,13 @@
  * Every count from fewer than 5 readers reads "fewer than 5" (criterion 2).
  * Who uses it: WriterStoryCard. Its rows come from useWriterDashboard (writer_dashboard()).
  */
-import { useTranslation } from 'react-i18next';
 
 import { formatLocalShortDate } from '@/lib/local-time';
 
 import type { DashboardChapter } from '../api/dashboard';
 import { dashboardChapterState } from '../lib/dashboardChapters';
 import { formatShownCount, formatShownPercent } from '../lib/dashboardNumbers';
+import { useManageChaptersTranslation } from '../registerManageChaptersTranslations';
 
 /**
  * The date under the status: when it went out, when it goes out, or when it was saved.
@@ -40,11 +40,11 @@ const bodyCell = 'py-3 pr-3 align-top';
 
 /** One chapter's row. */
 function ChapterStatsRow({ chapter }: { chapter: DashboardChapter }) {
-  const { t, i18n } = useTranslation('writing');
+  const { t, i18n } = useManageChaptersTranslation();
   const fewer = t('dashboard.fewerThanFive');
   const count = (value: number | null) => formatShownCount(value, i18n.language, fewer);
   const state = dashboardChapterState(chapter);
-  const title = chapter.title === '' ? t('manageChapters.untitled') : chapter.title;
+  const title = chapter.title === '' ? t('manageChapters:untitled') : chapter.title;
   const date = stateDate(chapter, i18n.language);
   return (
     <tr className="border-b border-hairline">
@@ -53,7 +53,7 @@ function ChapterStatsRow({ chapter }: { chapter: DashboardChapter }) {
       </th>
       <td className={bodyCell}>
         <span className="flex flex-col items-start">
-          {t(`manageChapters.state.${state}`)}
+          {t(`manageChapters:state.${state}`)}
           {date !== null && <span className="type-meta">{date}</span>}
         </span>
       </td>
@@ -89,7 +89,7 @@ export interface ChapterStatsTableProps {
  * @returns the scrolling table
  */
 export function ChapterStatsTable({ storyTitle, chapters }: ChapterStatsTableProps) {
-  const { t } = useTranslation('writing');
+  const { t } = useManageChaptersTranslation();
   return (
     <div
       role="region"

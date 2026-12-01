@@ -8,18 +8,28 @@ import { closingWords, contestFacts } from '../lib/contestFacts';
 import { useHubTranslation } from '../registerHubTranslations';
 
 import { HubRows, type HubRow } from './HubRows';
+import { HubEmptySection } from './HubEmptySection';
 
 /**
  * Renders the other open contests as rows.
  *
  * @param props.now - today, for the days left
- * @returns the section, or nothing when only one contest (or none) is open
+ * @returns the section, or the empty section when only one contest (or none) is open
  */
 export function HubMoreContests({ now }: { now: Date }) {
   const { t, i18n } = useHubTranslation();
   const { contests } = useHubContests();
   const rest = contests.slice(1);
-  if (rest.length === 0) return null;
+  // HUBMATCH-5: no other contest open; the section stays with one quiet line.
+  if (rest.length === 0) {
+    return (
+      <HubEmptySection
+        headingId="hub-more-contests"
+        heading={t('hub.contests.more')}
+        line={t('hub.contests.moreEmpty')}
+      />
+    );
+  }
   const isRomanian = i18n.language === 'ro';
   const rows: HubRow[] = rest.map((contest) => ({
     key: contest.contestId,

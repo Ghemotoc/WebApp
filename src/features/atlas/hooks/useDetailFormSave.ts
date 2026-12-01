@@ -10,7 +10,7 @@
  */
 import { useState } from 'react';
 
-import { detailFailureKey } from '../api/characterDetails';
+import { detailFailureKey, detailRefusalOf } from '../api/characterDetails';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 /** The form's general "that didn't save" messages, as keys in the atlas locale file. */
@@ -22,7 +22,8 @@ type FailedKey =
 /**
  * The state of one form.
  *
- * @returns message (what to show under the form, or null), isSaving (a save is on its way),
+ * @returns message (what to show under the form, or null), isAtFreeLimit (show the Premium note:
+ *   the free plan's limit of groups, PREMIUM-1), isSaving (a save is on its way),
  *   say (shows a message, or clears it with null) and save (runs a change; resolves true when it
  *   saved, false when it didn't or when another save is still on its way)
  */
@@ -30,25 +31,30 @@ export function useDetailFormSave() {
   const { t } = useAtlasTranslation();
   const [message, setMessage] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  // True when the database refused at the free plan's limit of groups (PREMIUM-1).
+  const [isAtFreeLimit, setIsAtFreeLimit] = useState(false);
 
   /** Runs the change unless one is already running, and words the message when it fails. */
   async function save(change: () => Promise<void>, failedKey: FailedKey): Promise<boolean> {
     // A second press while the first is still saving does nothing.
     if (isSaving) return false;
     setMessage(null);
+    setIsAtFreeLimit(false);
     setIsSaving(true);
     try {
       await change();
       return true;
     } catch (error: unknown) {
-      setMessage(t(detailFailureKey(error, failedKey)));
+      // A free limit shows the Premium note; anything else a plain line.
+      if (detailRefusalOf(error) === 'freeLimit') setIsAtFreeLimit(true);
+      else setMessage(t(detailFailureKey(error, failedKey)));
       return false;
     } finally {
       setIsSaving(false);
     }
   }
 
-  return { message, isSaving, say: setMessage, save };
+  return { message, isAtFreeLimit, isSaving, say: setMessage, save };
 }
 
 /**

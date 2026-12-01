@@ -1,24 +1,17 @@
 /**
- * useSignUpMarket: the visitor's country, whether sign-up is open there and the signed token the
- * sign-up sends (story S1-E2-10). The ages that apply come from the country the person picks and
+ * useSignUpMarket: the visitor's country and the signed tokens the sign-up sends (story S1-E2-10). The ages that apply come from the country the person picks and
  * the age rules by country (useAgeRules, MARKETS-1), no longer from the market.
  *
  * Who calls it: SignUpPage. What it calls: api/signupContext.ts.
- * Rules (decided 17 Oct 2026, 19:43, Q6): while invite_only and adults_only are both on (the March
- * test), every country is open to an invited adult, unknown included. Once sign-up is public, a
- * closed or unknown country leads to the "not open in your country yet" page. The token is asked
+ * Rules: sign-up is open from every country, unknown included (Robert, 30 Nov 2026: "Yes" to sign-up
+ * open from any country; the eleven are focus markets, not limits). It was closed outside the open
+ * markets once sign-up was public (17 Oct 2026, Q6); the database makes the same decision in
+ * sign_up_market_outcome(), where only the country's age rule can still refuse. The token is asked
  * for again every 4 minutes, because the database accepts it for 10.
  */
 import { useQuery } from '@tanstack/react-query';
 
-import { getSupabaseClient } from '@/lib/supabase';
-
-import {
-  fetchMarkets,
-  fetchSignupCountry,
-  type Market,
-  type SignupCountry,
-} from '../api/signupContext';
+import { fetchSignupCountry, type SignupCountry } from '../api/signupContext';
 
 /** How often to ask for a fresh token, in milliseconds (it lasts 10 minutes). */
 const tokenRefresh = 4 * 60_000;
@@ -29,53 +22,21 @@ export interface SignUpMarket {
   token: string | null;
   /** The signed scrambled IP token for the returning-user check (bundle ADMIN-2, part f2). */
   ipToken: string | null;
-  /** True once it is known that sign-up isn't open from here. */
-  isClosed: boolean;
-}
-
-/**
- * Finds the market of the visitor.
- *
- * @param markets - every market
- * @param country - the visitor's country, or null
- * @returns the market, or undefined when unknown or not listed
- */
-function marketOf(markets: Market[], country: string | null): Market | undefined {
-  return markets.find((market) => market.countryCode === country);
 }
 
 /**
  * Follows the visitor's market.
  *
- * @param isInvitedTest - invite_only and adults_only are both on
- * @returns the country, tokens and whether sign-up is closed from here
+ * @returns the country and the tokens
  */
-export function useSignUpMarket(isInvitedTest: boolean): SignUpMarket {
+export function useSignUpMarket(): SignUpMarket {
   const signupCountry = useQuery<SignupCountry>({
     queryKey: ['signup-country'],
     staleTime: tokenRefresh,
     refetchInterval: tokenRefresh,
     queryFn: fetchSignupCountry,
   });
-  const markets = useQuery<Market[]>({
-    queryKey: ['markets'],
-    staleTime: Infinity,
-    queryFn: async () => {
-      const client = await getSupabaseClient();
-      return client === null ? [] : fetchMarkets(client);
-    },
-  });
-
-  // Step 1: the visitor's market, once both answers are in.
+  // The country and tokens from the connection, once known; every country may sign up.
   const answer = signupCountry.data ?? { country: null, token: null, ipToken: null };
-  const market = marketOf(markets.data ?? [], answer.country);
-  const isLoaded = signupCountry.isSuccess && markets.isSuccess;
-  // Step 2: closed only once sign-up is public and the market is unknown or closed.
-  const isOpenHere = market?.isOpen === true;
-  return {
-    country: answer.country,
-    token: answer.token,
-    ipToken: answer.ipToken,
-    isClosed: !isInvitedTest && isLoaded && !isOpenHere,
-  };
+  return { country: answer.country, token: answer.token, ipToken: answer.ipToken };
 }

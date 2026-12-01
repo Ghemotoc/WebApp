@@ -20,6 +20,7 @@ import { noticeContentSchema, type NoticeContent, type NoticeType } from '@/sche
 import { useWebsiteContent, type ParsedEntry } from '../hooks/useWebsiteContent';
 import { withBrand } from '../lib/brandText';
 import { isNoticeClosed, rememberNoticeClosed } from '../lib/closedNotices';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** The pill colours per type: plum for news, gold for contests, blush for important. */
 const toneClasses: Record<NoticeType, string> = {
@@ -66,7 +67,7 @@ export function NoticeStrip() {
   return (
     <section
       aria-label={t('website.noticeLabel')}
-      lang={notice.languageCode}
+      {...languageAttributes(notice.languageCode)}
       className={`border-b ${toneClasses[notice.content.noticeType]}`}
     >
       <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 type-body md:px-8">

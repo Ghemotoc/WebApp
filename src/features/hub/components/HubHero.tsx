@@ -21,6 +21,7 @@ import { displayName } from '@/features/account/lib/nameRules';
 import type { DraftCardData } from '@/features/discovery/api/discoverCards';
 import { useDiscoverCards } from '@/features/discovery/hooks/useDiscoverCards';
 import { romaniaNowFields } from '@/lib/romania-time';
+import { chapterPhrase } from '@/lib/chapter-kinds';
 
 import { useHubContests } from '../hooks/useHubContests';
 import { formatHubDay } from '../lib/hubDates';
@@ -62,7 +63,14 @@ function WaitingLine({
   // Step 1: each part on its own, so either can be missing.
   const parts: string[] = [];
   if (draft !== null) {
-    parts.push(t('hub.home.waiting', { number: draft.number, story: draft.storyTitle }));
+    parts.push(
+      chapterPhrase(
+        t,
+        draft.kindPlace,
+        { numbered: 'hub.home.waiting', named: 'hub.home.waitingNamed' },
+        { story: draft.storyTitle },
+      ),
+    );
   }
   if (closingCount > 0) parts.push(t('hub.home.contestsClosing', { count: closingCount }));
   // Step 2: nothing waits, so the line invites a first piece instead.
@@ -87,7 +95,10 @@ function HeroActions({ draft }: { draft: DraftCardData | null }) {
           to={`/write/s/${encodeURIComponent(draft.storySlug)}/c/${draft.chapterCode}`}
           className={buttonClassName({ variant: 'primary' })}
         >
-          {t('hub.home.keepWriting', { number: draft.number })}
+          {chapterPhrase(t, draft.kindPlace, {
+            numbered: 'hub.home.keepWriting',
+            named: 'hub.home.keepWritingNamed',
+          })}
         </Link>
       )}
       <Link to="/write/new" className={buttonClassName({ variant: newStoryLook })}>

@@ -1,5 +1,5 @@
 /**
- * Follows: the follow state of a writer, a story, a genre or a tag, following and unfollowing,
+ * Follows: the follow state of a writer, a story, a genre, a tag or a series (PREMIUM-2d), following and unfollowing,
  * and the writer's own list of followers (story S1-E6-05; genres and tags since BOOKS-A06).
  *
  * Who calls it: hooks/useFollow.ts and hooks/useMyFollowers.ts.
@@ -19,7 +19,8 @@ export type FollowTarget =
   | { kind: 'writer'; handle: string }
   | { kind: 'story'; slug: string }
   | { kind: 'genre'; slug: string }
-  | { kind: 'tag'; name: string };
+  | { kind: 'tag'; name: string }
+  | { kind: 'series'; slug: string };
 
 /** A genre or a tag, the two targets followed through topic_follows. */
 type TopicTarget = Extract<FollowTarget, { kind: 'genre' | 'tag' }>;
@@ -75,6 +76,46 @@ interface FollowStateRow {
 }
 
 /**
+ * Whether the reader follows a series (PREMIUM-2d). Nobody sees how many do, so the count is 0.
+ *
+ * @param client - the shared Supabase client
+ * @param slug - the series' address
+ * @returns the state, or null when the series isn't shown to this reader
+ * Errors: throws with Supabase's message when the database can't be reached.
+ */
+async function fetchSeriesFollowState(
+  client: AppSupabaseClient,
+  slug: string,
+): Promise<FollowState | null> {
+  const { data, error } = await client.rpc('series_follow_state', { series_slug: slug });
+  if (error !== null) throw new Error(`Could not read the follow state: ${error.message}`);
+  return data === null ? null : { following: data, followerCount: 0 };
+}
+
+/**
+ * Follows or unfollows a series (PREMIUM-2d): follow_series().
+ *
+ * @param client - the shared Supabase client
+ * @param slug - the series' address
+ * @param shouldFollow - true to follow, false to stop
+ * @returns the state afterwards
+ * Errors: throws FollowError: read_only for the account gate or signed out (42501), unreachable
+ *   otherwise (a series no longer shown).
+ */
+async function setSeriesFollow(
+  client: AppSupabaseClient,
+  slug: string,
+  shouldFollow: boolean,
+): Promise<FollowState> {
+  const { data, error } = await client.rpc('follow_series', {
+    series_slug: slug,
+    should_follow: shouldFollow,
+  });
+  if (error !== null) throw new FollowError(error.code === '42501' ? 'read_only' : 'unreachable');
+  return { following: (data as { following: boolean }).following, followerCount: 0 };
+}
+
+/**
  * Reads the follow state.
  *
  * @param client - the shared Supabase client
@@ -94,6 +135,7 @@ export async function fetchFollowState(
     }
     return { following: topic.data, followerCount: 0 };
   }
+  if (target.kind === 'series') return fetchSeriesFollowState(client, target.slug);
   const { data, error } =
     target.kind === 'writer'
       ? await client.rpc('writer_follow_state', { wanted_handle: target.handle })
@@ -129,6 +171,7 @@ export async function setFollow(
     }
     return { following: topic.data, followerCount: 0 };
   }
+  if (target.kind === 'series') return setSeriesFollow(client, target.slug, shouldFollow);
   const { data, error } =
     target.kind === 'writer'
       ? await client.rpc('follow_writer', {

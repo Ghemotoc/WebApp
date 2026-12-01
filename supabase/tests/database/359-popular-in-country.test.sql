@@ -5,13 +5,14 @@
 -- - a story with fewer than 5 reads in a country isn't ranked there (the small-number rule);
 -- - a country with fewer than 5 ranked stories shows the overall ranking (popular_in is null);
 -- - a popular list follows a country's ranking once it has enough stories;
--- - a country not on the drop-down's list is refused, and only staff read the totals and scores
+-- - a country nobody lives in is refused (Robert, 30 Nov 2026: "Popular in" is every country with
+--   members), and only staff read the totals and scores
 --   (policies chapter_reads_by_country_select_staff and story_country_scores_select_staff).
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(17);
+select plan(18);
 
 create function pg_temp.sign_in_as(user_id uuid) returns void language sql as $$
   select set_config('request.jwt.claims', json_build_object('sub', user_id, 'role', 'authenticated')::text, true);
@@ -49,6 +50,13 @@ insert into public.chapter_reads (chapter_id, read_on, total)
 select chapters.id, (now() at time zone 'Europe/Bucharest')::date, totals.total
 from (values ('popi0001', 10), ('popi0002', 23), ('popi0003', 6)) as totals(code, total)
 join public.chapters on chapters.code = totals.code;
+
+-- "Popular in" ranks only countries we have members in (Robert, 30 Nov 2026): a confirmed member
+-- in Sweden and one in the UK. Every other seed persona lives in Romania.
+update public.profiles set country_code = 'SE' where id = '00000000-0000-4000-8000-000000000003';
+update public.profiles set country_code = 'GB' where id = '00000000-0000-4000-8000-000000000004';
+update auth.users set email_confirmed_at = now()
+where id in ('00000000-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000004');
 
 select public.compute_story_scores();
 select public.compute_story_country_scores();
@@ -91,6 +99,8 @@ select throws_ok($$ select public.browse_stories('popular', popular_in => 'ZZ') 
   'Unknown country.', 'a country not on the list is refused');
 select throws_ok($$ select public.browse_stories('popular', popular_in => 'se') $$, '22023',
   'Unknown country.', 'a lower-case code is refused too');
+select throws_ok($$ select public.browse_stories('popular', popular_in => 'NZ') $$, '22023',
+  'Unknown country.', 'a real country nobody lives in is refused');
 
 /* ---------- 3. Recording a read, and who reads the totals ---------- */
 

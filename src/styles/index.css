@@ -1126,9 +1126,18 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
  */
 .glass-band-deep,
 .rounded-3xl.bg-primary:not([data-area='staff'] *) {
+  /* Text on a dark band is pure white by default, its sub-lines and links included (Robert,
+     27 Nov 2026); a paper card inside the band sets its own dark text. */
+  color: var(--on-primary);
   background-image: var(--lg-dark-sheen);
   border: 1px solid rgb(255 255 255 / 0.28);
   box-shadow: var(--lg-dark-shadow);
+}
+
+/* A light paper card inside a dark band (the hub's prompt) goes back to the page's ink. */
+:is(.glass-band-deep, .rounded-3xl.bg-primary:not([data-area='staff'] *))
+  :is(.box-surface, .bg-surface, .bg-paper) {
+  color: var(--ink);
 }
 
 .glass-band-tint,
@@ -1155,13 +1164,14 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 /*
  * At night a deep band is one quiet box (NIGHT-2; night design file: "Hero and bands: one quiet
  * box each, no purple and no glow"): the box colour with its grey edge, no sheen and no shadow.
- * The band's own --primary and --on-primary are set to the box and the soft white text, so the
- * band and everything in it that reads them follow. Its gold first button, white at night,
+ * The band's own --primary and --on-primary are set to the box and pure white text (Robert,
+ * 27 Nov 2026: text on a dark background is always #ffffff, day and night), so the band and
+ * everything in it that reads them follow. Its gold first button, white at night,
  * becomes the main button (GLASS-2 break test: it vanished white on white).
  */
 [data-theme='night'] :is(.glass-band-deep, .rounded-3xl.bg-primary) {
   --primary: var(--surface-box);
-  --on-primary: var(--ink);
+  --on-primary: #ffffff;
   background-image: none;
   border-color: var(--line-box);
   box-shadow: none;
@@ -1442,7 +1452,11 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 .tmc-chapter-text > * + * {
   margin-top: 18px;
 }
-.tmc-chapter-text p {
+/* :where() keeps this rule's weight low, so the 18 px gap between blocks above still reaches
+   paragraphs. Without it the gap lost to this margin wherever no other rule set one, so the
+   editor's preview ran paragraphs, and a poem's stanzas, into one block (tester feedback,
+   29 Nov 2026). */
+:where(.tmc-chapter-text) p {
   margin: 0;
   /* The reader's column sets the story's measure (type-reading 20/34), so its paragraphs fill it
      instead of stopping at the base 66ch. */
@@ -1472,7 +1486,7 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 .tmc-chapter-text ul,
 .tmc-chapter-text ol {
   margin: 18px 0 0;
-  padding-left: 28px;
+  padding-inline-start: 28px;
 }
 .tmc-chapter-text ul {
   list-style: disc;
@@ -1549,7 +1563,7 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 .tmc-footnote-popover {
   position: absolute;
   top: calc(100% + 12px);
-  left: -24px;
+  inset-inline-start: -24px;
   z-index: 6;
   width: min(360px, 80vw);
   white-space: normal;
@@ -1592,25 +1606,6 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   pointer-events: none;
 }
 
-/* The private reading streak's bar in the Library (IDEAS-1b): today's minutes against the
-   target. The track has a control-coloured edge so the bar keeps 3:1 against the card (WCAG
-   1.4.11); the filled part is the primary colour. */
-.tmc-habit-progress {
-  appearance: none;
-  border: 1px solid var(--control-border);
-  border-radius: 999px;
-  background: var(--tint);
-  overflow: hidden;
-}
-.tmc-habit-progress::-webkit-progress-bar {
-  background: var(--tint);
-}
-.tmc-habit-progress::-webkit-progress-value {
-  background: var(--primary);
-}
-.tmc-habit-progress::-moz-progress-bar {
-  background: var(--primary);
-}
 /* Paragraph comments on the reader (S1-E6-06; the simplified design, bundle CALM-5, handover
    Step 4, points 1 to 3; boards New-Reader and New-PhoneReader). The marker sits over the
    paragraph's edge, so the text keeps the whole column and never moves when the counts arrive:
@@ -1640,7 +1635,7 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 .tmc-paragraph-marker {
   position: absolute;
   top: -18px;
-  right: -14px;
+  inset-inline-end: -14px;
   display: inline-flex;
   height: 28px;
   min-width: 28px;
@@ -1679,8 +1674,9 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 @media (min-width: 1024px) {
   .tmc-paragraph-marker {
     top: calc((var(--reading-line-height, 1.7) * var(--reading-font-size, 20px) - 32px) / 2);
-    /* Robert, 24 Nov 2026: in the right margin, not the left. */
-    right: -60px;
+    /* Robert, 24 Nov 2026: in the right margin, not the left. The end side, so a right-to-left
+       story (RTL-1) has it in the left margin, mirrored with its text. */
+    inset-inline-end: -60px;
     height: 32px;
     min-width: 44px;
     padding: 0 8px;
@@ -1765,6 +1761,12 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   font-size: var(--reading-font-size, 19px);
   line-height: var(--reading-line-height, 1.7);
   letter-spacing: var(--reading-letter-spacing, 0);
+}
+/* Right-to-left story text (RTL-1) keeps its letters close whatever the reading font: Arabic and
+   Persian letters join each other, and any letter spacing (the dyslexia-friendly font's 0.04em)
+   pulls them apart and breaks the word. */
+.tmc-chapter-text--reader[dir='rtl'] {
+  letter-spacing: 0;
 }
 /* The reading paper (S1-E4-02; liquid glass look from bundle G7d, board WebReaderV1; Paper from
    BOOKS B04, board B04-ReaderSettings): the whole chapter, title to Like, sits on one rounded
@@ -1872,6 +1874,31 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
     overflow-y: auto;
     overscroll-behavior: contain;
   }
+  /* WIDE-1 (board B18-ReaderWide): with the side panel hidden, the row is one column and the
+     paper sits in its middle, keeping its own measure. */
+  .tmc-reader-row--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* WIDE-1: with no side column, Reading settings, Contents and Characters open as a small
+     420 px panel under the bar's right end. The holder is sticky and has no height, so it never
+     moves the paper; the panel hangs from it and scrolls inside itself when it is tall. */
+  .tmc-reader-popover {
+    position: sticky;
+    top: calc(var(--reader-bar-top) + 72px);
+    z-index: 19;
+    height: 0;
+    display: flex;
+    /* flex-start, so the panel keeps its own height instead of stretching to the holder's 0. */
+    align-items: flex-start;
+    justify-content: flex-end;
+  }
+  .tmc-reader-popover > * {
+    width: 420px;
+    max-height: calc(100dvh - var(--reader-bar-top) - 88px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-shadow: var(--shadow-card);
+  }
   /* With a paragraph's comments open, the column scrolls with the text, so the comment box
      (lined up with its paragraph by useThreadLevelWithParagraph) stays beside it (CALM-9, B03). */
   .tmc-reader-side:has(> [data-thread-slot]:not(:empty)) {
@@ -1879,6 +1906,44 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
     max-height: none;
     overflow-y: visible;
   }
+}
+/* WIDE-2 (board B18-ReaderWide): the two thin 160 × 600 advert rails, only where there is no side
+   column and only once AdSense is live (RailAd draws them; the row turns into a grid only while one
+   is drawn, through :has). Each has its own column beside the
+   paper, so a rail never covers the text, and sticks under the chapter bar so it stays in view.
+   None below 1000 px, the right one only from 1000 px, both from 1200 px. */
+.tmc-reader-rail {
+  display: none;
+}
+@media (min-width: 1000px) {
+  .tmc-reader-row:has(> .tmc-reader-rail) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 160px;
+    align-items: start;
+    gap: 32px;
+  }
+  .tmc-reader-rail--right {
+    display: block;
+    position: sticky;
+    top: calc(var(--reader-bar-top) + 72px);
+  }
+}
+@media (min-width: 1200px) {
+  .tmc-reader-row:has(> .tmc-reader-rail) {
+    grid-template-columns: 160px minmax(0, 1fr) 160px;
+  }
+  .tmc-reader-rail--left {
+    display: block;
+    position: sticky;
+    top: calc(var(--reader-bar-top) + 72px);
+  }
+}
+/* WIDE-1 (board B18): the chapter bar's "Hide the side panel" toggle, pressed while the side
+   column is hidden, takes the pressed quiet button's reversed fill (see .button-glass above). */
+.tmc-side-panel-toggle[aria-pressed='true'],
+.tmc-side-panel-toggle[aria-pressed='true']:hover {
+  background-color: var(--quiet-pressed-bg, var(--plum-to));
+  color: var(--quiet-pressed-text, var(--on-plum));
 }
 /* The reader's bottom sheet sits on the screen's bottom edge, so it has no bottom edge line (the
    box surface draws all four sides; CALM-7a). */
@@ -1919,11 +1984,208 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   text-align: start;
   overflow-wrap: anywhere;
 }
+/* LAYOUTS-4 (board B17-ReaderPoem): a long line wraps under a 4 em hanging indent (3 em on
+   phones), and an indented line's steps (lib/poemStanzas.ts, `tmc-poem-indent-1` to 4) are 1.5 em
+   each (1.2 em on phones), so the wrapped part still sits under the line's own start. */
+.tmc-chapter-text.tmc-poem {
+  --poem-step: 1.5em;
+  --poem-hang: 4em;
+}
+@media (max-width: 599px) {
+  .tmc-chapter-text.tmc-poem {
+    --poem-step: 1.2em;
+    --poem-hang: 3em;
+  }
+}
 .tmc-chapter-text .tmc-poem-line {
   display: block;
   min-height: 1lh;
-  padding-inline-start: 1.5em;
-  text-indent: -1.5em;
+  padding-inline-start: calc(
+    var(--poem-indent, 0) * var(--poem-step, 1.5em) + var(--poem-hang, 4em)
+  );
+  text-indent: calc(-1 * var(--poem-hang, 4em));
+}
+.tmc-poem-line.tmc-poem-indent-1 {
+  --poem-indent: 1;
+}
+.tmc-poem-line.tmc-poem-indent-2 {
+  --poem-indent: 2;
+}
+.tmc-poem-line.tmc-poem-indent-3 {
+  --poem-indent: 3;
+}
+.tmc-poem-line.tmc-poem-indent-4 {
+  --poem-indent: 4;
+}
+/* The poem column is narrower than prose's 66 characters (board B17's note). */
+.tmc-chapter-text--reader.tmc-poem p {
+  max-width: 56ch;
+}
+/* A centred poem (the "This poem" panel's Centre): every line in the middle, indents ignored. */
+.tmc-chapter-text.tmc-poem--centre p {
+  text-align: center;
+  margin-inline: auto;
+}
+.tmc-chapter-text.tmc-poem--centre .tmc-poem-line {
+  padding-inline-start: 0;
+  text-indent: 0;
+}
+/* A poem title inside the chapter starts another poem (board B17: Literata 600 22/30). */
+.tmc-chapter-text.tmc-poem h3 {
+  margin-bottom: 16px;
+  font-family: var(--font-story);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 30px;
+  color: var(--heading);
+}
+.tmc-chapter-text.tmc-poem--centre h3 {
+  text-align: center;
+}
+/* While writing (board D15), a faint dashed line marks each gap between two stanzas, halfway down
+   the gap; readers never see it. */
+.tmc-chapter-text--editor.tmc-poem .ProseMirror > p + p {
+  position: relative;
+}
+.tmc-chapter-text--editor.tmc-poem .ProseMirror > p + p::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: -8px;
+  border-top: 1px dashed var(--hairline);
+  pointer-events: none;
+}
+
+/* A play in the editor (LAYOUTS-2; board D14-EditorPlay; the reader follows in LAYOUTS-3). Acts
+   are short centred capitals, scenes a centred line in the story font; a speech is the name in a
+   148 px column (Inter 600 13 px capitals) beside its line (19/31), and a direction is italic at
+   the line's edge (18/29), a little lighter. On phones the name goes above its line. The block
+   with the caret (`tmc-play-current`, playMode.ts) keeps room at the top right of its first line
+   for its tag (PlayBlockTag sets --play-tag-width), so the tag never covers the words. */
+.tmc-chapter-text.tmc-play {
+  --play-who: 148px;
+}
+.tmc-chapter-text--editor.tmc-play .ProseMirror > * + * {
+  margin-top: 14px;
+}
+.tmc-play h2 {
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.tmc-play h3 {
+  font-family: var(--font-story);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 28px;
+  text-align: center;
+}
+.tmc-play .tmc-play-say {
+  display: grid;
+  grid-template-columns: var(--play-who) minmax(0, 1fr);
+  align-items: baseline;
+  font-size: 19px;
+  line-height: 31px;
+}
+.tmc-play .tmc-play-who {
+  padding-inline-end: 16px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 31px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--heading);
+  overflow-wrap: anywhere;
+}
+/* An empty name shows "Name" faintly (the words come from the page's language). */
+.tmc-play .tmc-play-empty-name::before {
+  content: attr(data-placeholder);
+  float: inline-start;
+  height: 0;
+  color: var(--color-ink-muted);
+  pointer-events: none;
+}
+.tmc-play .tmc-play-direction {
+  margin-inline-start: var(--play-who);
+  font-size: 18px;
+  font-style: italic;
+  line-height: 29px;
+  opacity: 0.82;
+}
+@media (min-width: 1024px) {
+  .tmc-play .tmc-play-current::before {
+    content: '';
+    float: right;
+    width: var(--play-tag-width, 0);
+    height: 1lh;
+  }
+}
+@media (max-width: 599px) {
+  .tmc-chapter-text.tmc-play {
+    --play-who: 0px;
+  }
+  .tmc-chapter-text--editor.tmc-play .ProseMirror > * + * {
+    margin-top: 16px;
+  }
+  .tmc-play .tmc-play-say {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: 17px;
+    line-height: 27px;
+  }
+  .tmc-play .tmc-play-who {
+    padding-inline-end: 0;
+    line-height: 20px;
+  }
+  .tmc-play .tmc-play-direction {
+    font-size: 16px;
+    line-height: 25px;
+  }
+}
+
+/* A play in the reader (LAYOUTS-3; board B16-ReaderPlay): the editor's names column and
+   directions (lib/playScript.ts gives the reader's text the same classes), with the lines at the
+   reader's own text size and spacing (Aa) instead of the editor's fixed sizes, and 16 px between
+   speeches. The direction that opens a scene (`tmc-play-setting`) is centred, without the indent. */
+.tmc-chapter-text--reader.tmc-play > * + * {
+  margin-top: 16px;
+}
+.tmc-chapter-text--reader.tmc-play .tmc-play-say {
+  font-size: inherit;
+  line-height: inherit;
+}
+.tmc-chapter-text--reader.tmc-play .tmc-play-who {
+  line-height: inherit;
+}
+/* The indent is set again here: a paragraph with a comment marker sits in a row whose
+   `.tmc-paragraph-row > p { margin: 0 }` would otherwise win. */
+.tmc-chapter-text--reader.tmc-play .tmc-play-direction {
+  margin-inline-start: var(--play-who);
+  font-size: 0.95em;
+  line-height: inherit;
+}
+.tmc-chapter-text.tmc-play .tmc-play-direction.tmc-play-setting {
+  margin-inline-start: 0;
+  text-align: center;
+  opacity: 1;
+}
+
+/* A cast member's name in the Characters box and panel (LAYOUTS-3, board B16): drawn like a
+   speaker's name in the play, Inter 600 13 px capitals in the heading colour. */
+.tmc-play-cast-name {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--heading);
+  overflow-wrap: anywhere;
 }
 
 /* Story Atlas (S1-E17-06): the words-against-target bar. The track is the control border colour
@@ -2286,4 +2548,116 @@ html[data-comment-bar] .tmc-quote-share-bar {
   height: 20px;
   margin-top: 2px;
   accent-color: var(--plum-to);
+}
+
+/*
+ * The prompt of the week as one quote card (HUBMATCH-1; board A03 v49 by day, v38 at night;
+ * Robert, 28 Nov 2026: the Hub must look exactly as drawn). Used by HubPrompt on the Writers' hub
+ * and on Home. The values are the board's own (kit/screens.css, .vt-prompt), so they sit outside
+ * the type scale and spacing steps on purpose: the card carries data-look-exempt with that reason.
+ * - the one box surface with its hairline edge drawn inside, so the card keeps its size;
+ * - a 120 px curly opening mark in the accent colour at the top left (104 px on tablets, 80 px
+ *   on phones, where it moves above the words);
+ * - a small capital label in the accent colour, then the prompt in Literata italic 500 at 32/44
+ *   (28/39 on tablets, 24/34 on phones), balanced over its lines;
+ * - the meta line and the two buttons inside the card.
+ * The empty card (no prompt yet, HUBMATCH-5) keeps the box and the label, without the mark.
+ */
+.prompt-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 64px 20px 24px;
+  border-radius: var(--radius-card, 16px);
+  background: var(--surface-box);
+  box-shadow: inset 0 0 0 1px var(--line-box);
+}
+.prompt-card--quoted::before {
+  content: '\201C';
+  position: absolute;
+  top: 10px;
+  left: 18px;
+  font-family: var(--font-story);
+  font-size: 80px;
+  line-height: 1;
+  font-weight: 600;
+  color: var(--accent);
+}
+.prompt-card--empty {
+  padding: 24px;
+}
+.prompt-card__label {
+  margin: 0;
+  font-family: var(--font-body, inherit);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.prompt-card__quote {
+  margin: 0;
+  font-family: var(--font-story);
+  font-size: 24px;
+  line-height: 34px;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--heading);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.prompt-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+@media (min-width: 640px) {
+  .prompt-card {
+    gap: 16px;
+    padding: 28px 32px 28px 88px;
+  }
+  .prompt-card--quoted::before {
+    top: 20px;
+    left: 22px;
+    font-size: 104px;
+  }
+  .prompt-card--empty {
+    padding: 28px 32px;
+  }
+  .prompt-card__quote {
+    font-size: 28px;
+    line-height: 39px;
+  }
+}
+@media (min-width: 1024px) {
+  .prompt-card {
+    padding: 32px 40px 32px 104px;
+  }
+  .prompt-card--quoted::before {
+    left: 28px;
+    font-size: 120px;
+  }
+  .prompt-card--empty {
+    padding: 32px 40px;
+  }
+  .prompt-card__quote {
+    font-size: 32px;
+    line-height: 44px;
+  }
+}
+
+/* Settings › Reading's preview (READSET-1, board J34-SettingsReading): a short passage on the
+   chosen paper, in the chosen typeface and size. The paper class (tmc-reading-page--…) sets
+   --paper; Black adds the night tokens through data-theme, as the reader's paper does. */
+.tmc-reading-preview {
+  padding: 24px 28px;
+  border: 1px solid var(--line-box);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  color: var(--ink);
 }

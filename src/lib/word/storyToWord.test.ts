@@ -22,6 +22,7 @@ const labels: WordLabels = {
   pictureMissing: (altText) => `Picture: ${altText}`,
   embedLine: (title) => `Music or video: ${title}`,
   embedMissing: 'A music or video card that is no longer available',
+  characters: 'Characters',
 };
 
 /** The smallest PNG there is: one transparent pixel. */

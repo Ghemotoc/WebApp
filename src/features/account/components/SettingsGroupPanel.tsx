@@ -6,6 +6,7 @@
  * - Profile: the Account panel (username, pen name and country), About you, Your avatar, Forum
  *   signature, What you like, Birthday and the Teacher badge;
  * - Appearance: the theme and light or night mode (bundle G2 THEMES);
+ * - Reading: how chapters look, the reader's layout, reading days and offline reading (READSET-1);
  * - Language: the interface language and the reading languages (MARKETS-2c);
  * - Email and sign-in (key "account"): email address, ways to log in (hidden while their flags
  *   are off), signed-in devices and Canva;
@@ -38,6 +39,7 @@ import { TeacherBadgeSection } from '@/features/teacher-badge/components/Teacher
 import { AppearanceSettingsSection } from '@/features/theme/components/AppearanceSettingsSection';
 import { LanguageSettingsSection } from '@/features/language/components/LanguageSettingsSection';
 import { ReadingLanguagesSection } from '@/features/language/components/ReadingLanguagesSection';
+import { ReadingSettingsGroup } from '@/features/reading/components/settings-page/ReadingSettingsGroup';
 
 import type { useMyNames } from '../hooks/useMyNames';
 import type { SettingsGroupKey } from '../lib/settingsGroups';
@@ -105,6 +107,8 @@ function ProfileGroup({ account, names }: { account: LoadedAccount; names: Loade
 const plainGroups: Record<Exclude<SettingsGroupKey, 'profile'>, () => ReactNode> = {
   // The theme and mode, saved on the account (bundle G2 THEMES).
   appearance: () => <AppearanceSettingsSection />,
+  // How chapters look, Reader layout, Reading days and Offline reading (READSET-1, board J34).
+  reading: () => <ReadingSettingsGroup />,
   // The interface language; the footer has the other menu (S1-E1-04; bundle FIX-3).
   language: () => (
     <>

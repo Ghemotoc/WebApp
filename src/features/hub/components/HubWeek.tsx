@@ -6,6 +6,10 @@
  * followers (user story 1.3, board A03-WritersHub). A number
  * that comes from fewer than 5 people reads "fewer than 5", as on the dashboard (S1-E3-07
  * criterion 2). "Every number" opens the full statistics on /write.
+ * HUBMATCH-3 (Robert, 28 Nov 2026): the board's labels (Chapters posted, New reads, Comments,
+ * Followers), new followers shown as "+9", and a small line under the chapters ("in the last 7
+ * days"). The board's other lines ("across 6 chapters", "18 on paragraphs", "147 in all") need
+ * counts my_week_numbers() doesn't give yet, so they are a follow-up with their own migration.
  * Who shows it: WritersHubPage. What it calls: useHubWeek → my_week_numbers();
  * formatShownCount from the writing feature, so both screens write numbers the same way.
  */
@@ -29,6 +33,21 @@ const weekRows: {
   { key: 'comments', field: 'comments' },
   { key: 'followers', field: 'followers' },
 ];
+
+/**
+ * Writes one number as the board does: new followers carry a plus sign ("+9"), because they are
+ * people added this week; the others are plain counts.
+ *
+ * @param key - which row
+ * @param shown - the number already written for the reader's language ("9", "fewer than 5")
+ * @param value - the raw count, or null when it is hidden
+ * @returns the text to show
+ */
+function weekNumberText(key: string, shown: string, value: number | null): string {
+  // Only a real, positive follower count gets the plus; "fewer than 5" stays as words.
+  if (key === 'followers' && value !== null && value > 0) return `+${shown}`;
+  return shown;
+}
 
 /**
  * Renders the four numbers side by side, each with its label above (board A03-WritersHub: a
@@ -67,8 +86,17 @@ export function HubWeek() {
                     : 'm-0 font-heading type-title text-ink-heading'
                 }
               >
-                {formatShownCount(week[row.field], i18n.language, fewerThanFive)}
+                {weekNumberText(
+                  row.key,
+                  formatShownCount(week[row.field], i18n.language, fewerThanFive),
+                  week[row.field],
+                )}
               </dd>
+              {/* The small line under the number; only chapters has one until the other counts
+                  exist (see the header). */}
+              {row.key === 'chapters' && (
+                <dd className="m-0 type-meta text-ink-muted">{t('hub.week.chaptersLine')}</dd>
+              )}
             </div>
           ))}
         </dl>

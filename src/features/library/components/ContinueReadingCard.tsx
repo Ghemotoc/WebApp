@@ -19,19 +19,24 @@ import { MetaLine } from '@/components/ui/MetaLine';
 import { timeAgo } from '@/features/comments/lib/timeAgo';
 import { FollowButton } from '@/features/people/components/FollowButton';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
+import { chapterOfPhrase, chapterPhrase } from '@/lib/chapter-kinds';
 
 import type { ContinueReadingItem } from '../api/library';
-import { continueAddress, newChapterNumber, placeWithinChapter } from '../lib/places';
+import { continueAddress, newChapterPlace, placeWithinChapter } from '../lib/places';
 import { useLibraryTranslation } from '../registerLibraryTranslations';
 
 /** The state in bold: what came out since, or that the story is complete; nothing otherwise. */
 function StoryNews({ item }: { item: ContinueReadingItem }) {
   const { t } = useLibraryTranslation();
-  const newNumber = newChapterNumber(item.place);
+  const newChapter = newChapterPlace(item.place);
   // Step 1: pick the words; a story with neither news shows no line at all.
   let text = '';
-  if (newNumber !== null) text = t('continue.nextOut', { number: newNumber });
-  else if (item.story.completionStatus === 'completed') text = t('continue.completed');
+  if (newChapter !== null) {
+    text = chapterPhrase(t, newChapter, {
+      numbered: 'continue.nextOut',
+      named: 'continue.nextOutNamed',
+    });
+  } else if (item.story.completionStatus === 'completed') text = t('continue.completed');
   return <MetaLine className="mt-1" facts={[{ text, kind: 'state' }]} />;
 }
 
@@ -74,12 +79,17 @@ function ContinueActions({ item, isFirst }: { item: ContinueReadingItem; isFirst
   );
 }
 
-/** "chapter 14 of 15", or "chapter 14" while the writer has marked no last chapter (CALM-6). */
+/**
+ * "chapter 14 of 15", or "chapter 14" while the writer has marked no last chapter (CALM-6), or
+ * "the prologue" (CHAPTER-KINDS).
+ */
 function useWhereText(place: ContinueReadingItem['place']): string {
   const { t } = useLibraryTranslation();
-  if (place.lastChapterNumber === null)
-    return t('continue.whereNumberOnly', { number: place.number });
-  return t('continue.where', { number: place.number, total: place.lastChapterNumber });
+  return chapterOfPhrase(t, place.kindPlace, {
+    numberedOf: 'continue.where',
+    numbered: 'continue.whereNumberOnly',
+    named: 'continue.whereNamed',
+  });
 }
 
 /**
@@ -126,12 +136,16 @@ export function ContinueReadingCard({
           <div className="h-full bg-(--thread)" style={{ width: `${place.percent}%` }} />
         </div>
         <p className="m-0 type-body text-ink-muted">
-          {t('continue.stopped', {
-            position: t(`continue.positions.${placeWithinChapter(place.percent)}`),
-            number: place.number,
-            device: t(`continue.devices.${place.deviceKind}`),
-            when: timeAgo(place.savedAt, i18n.language),
-          })}
+          {chapterPhrase(
+            t,
+            place.kindPlace,
+            { numbered: 'continue.stopped', named: 'continue.stoppedNamed' },
+            {
+              position: t(`continue.positions.${placeWithinChapter(place.percent)}`),
+              device: t(`continue.devices.${place.deviceKind}`),
+              when: timeAgo(place.savedAt, i18n.language),
+            },
+          )}
         </p>
         <StoryNews item={item} />
         <ContinueActions item={item} isFirst={isFirst} />

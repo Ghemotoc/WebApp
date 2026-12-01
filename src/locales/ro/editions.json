@@ -2,6 +2,7 @@
   "readIn": "Citește în: {{language}}",
   "readInList": "Citește în",
   "staysOnChapter": "Rămâi la capitolul {{number}}. Alegerea ta se păstrează pentru această poveste.",
+  "staysOnChapterNamed": "Rămâi la {{kindInSentence}}. Alegerea ta se păstrează pentru această poveste.",
   "original": "Original",
   "translatedBy": "Tradus de {{name}}",
   "shownForPage": "Afișat în {{language}} pentru că pagina este în {{language}}. Disponibil și în {{others}}. Alegerea se păstrează pentru această poveste.",
@@ -32,8 +33,11 @@
     "translatedFirst": "{{translator}} a tradus capitolul 1.",
     "translatedThrough": "{{translator}} a tradus capitolele 1–{{through}}.",
     "body": "Citește capitolul {{number}} în {{original}}, limba originală, și revino la {{language}} pentru următorul.",
+    "bodyNamed": "Citește {{kindInSentence}} în {{original}}, limba originală, și revino la {{language}} pentru următorul.",
     "readOriginal": "Citește capitolul {{number}} în {{original}}",
+    "readOriginalNamed": "Citește {{kindInSentence}} în {{original}}",
     "back": "Înapoi la capitolul {{number}}",
-    "follow": "Urmărești povestea? Primești o notificare când capitolul {{number}} apare în {{language}}."
+    "follow": "Urmărești povestea? Primești o notificare când capitolul {{number}} apare în {{language}}.",
+    "followNamed": "Urmărești povestea? Primești o notificare când {{kindInSentence}} apare în {{language}}."
   }
 }

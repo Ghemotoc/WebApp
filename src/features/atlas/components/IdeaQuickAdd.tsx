@@ -8,6 +8,7 @@
  * under them. Enter in the line sends the form; the type stays as chosen, so a run of questions
  * needs no more clicks. Add stays pressable: pressed with an empty line it says "Write something
  * first." beside the field and puts the focus there (design books item 9, useMissingField).
+ * A free writer at the free plan's limit sees the Premium note instead of the error (PREMIUM-1).
  * Who uses it: IdeasPage. What it calls: the onAdd prop (useStoryIdeas' add).
  */
 import { useState, type ChangeEvent } from 'react';
@@ -16,9 +17,12 @@ import { Button } from '@/components/ui/Button';
 import { FieldProblem } from '@/components/ui/FieldProblem';
 import { Notice } from '@/components/ui/Notice';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
+import { freeLimitHint } from '@/features/premium/api/premium';
+import { FreeLimitRefusal } from '@/features/premium/components/FreeLimitRefusal';
 import { useMissingField } from '@/lib/forms/useMissingField';
 import { normaliseTypedText } from '@/lib/romanian-text';
 
+import { refusalHintOf } from '../api/checkedAnswer';
 import { ideaKinds, type IdeaKind } from '../api/ideas';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
@@ -90,18 +94,21 @@ export function IdeaQuickAdd({ onAdd }: IdeaQuickAddProps) {
   const { t } = useAtlasTranslation();
   const [kind, setKind] = useState<IdeaKind>('question');
   const [line, setLine] = useState('');
-  const [hasFailed, setHasFailed] = useState(false);
+  // What went wrong: nothing, a free limit (PREMIUM-1) or anything else.
+  const [failure, setFailure] = useState<'none' | 'freeLimit' | 'other'>('none');
   const missingLine = useMissingField(line.trim() === '', lineId);
 
   /** Adds the line and clears the box, or says why not. */
   async function add() {
-    setHasFailed(false);
+    setFailure('none');
     // Step 1: an empty line adds nothing and says so beside the field (the database refuses it too).
     if (!missingLine.isReadyToSend()) return;
     // Step 2: add it; the box clears once it is saved.
     await onAdd(kind, line)
       .then(() => setLine(''))
-      .catch(() => setHasFailed(true));
+      .catch((error: unknown) =>
+        setFailure(refusalHintOf(error) === freeLimitHint ? 'freeLimit' : 'other'),
+      );
   }
 
   return (
@@ -136,7 +143,8 @@ export function IdeaQuickAdd({ onAdd }: IdeaQuickAddProps) {
         />
         <LineField line={line} setLine={setLine} isMissingShown={missingLine.isShown} />
         <div aria-live="polite">
-          {hasFailed && <Notice tone="error">{t('ideas.add.failed')}</Notice>}
+          {failure === 'other' && <Notice tone="error">{t('ideas.add.failed')}</Notice>}
+          {failure === 'freeLimit' && <FreeLimitRefusal kind="ideas" />}
         </div>
       </form>
     </section>

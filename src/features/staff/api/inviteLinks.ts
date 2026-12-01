@@ -4,8 +4,9 @@
  * Who calls it: hooks/useInviteLinks.ts.
  * What it calls next: admin_create_invite(), admin_list_invites() and admin_revoke_invite()
  * (…_s1_e11_17_invite_links.sql). Each checks the caller's role and staff session itself and
- * writes the audit log; this file only passes the answers on. The code comes back once, from
- * admin_create_invite(); the database keeps only its hash.
+ * writes the audit log; this file only passes the answers on. The code comes back from
+ * admin_create_invite(), and admin_list_invites() returns it again while the link is active
+ * (Robert, 30 Nov 2026), so the list can copy the link; links made before then kept only a hash.
  */
 import { brand } from '@/config/brand';
 import type { AppSupabaseClient } from '@/lib/supabase';
@@ -24,6 +25,8 @@ export interface InviteLink {
   status: InviteStatus;
   madeByHandle: string | null;
   createdAt: string;
+  /** The link to copy again, while it is active; null for links made before 30 Nov 2026. */
+  link: string | null;
 }
 
 /** What the admin asks for. */
@@ -105,6 +108,7 @@ export async function listInviteLinks(client: AppSupabaseClient): Promise<Invite
     status: statusOf(row.status),
     madeByHandle: row.made_by_handle,
     createdAt: row.created_at ?? '',
+    link: row.link_code === null ? null : inviteLinkFor(row.link_code),
   }));
 }
 

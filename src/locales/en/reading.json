@@ -67,6 +67,7 @@
     },
     "youAreHere": "You are here, {{percent}}%",
     "youAreHereLink": "You are here, {{percent}}% through chapter {{number}}. Go back to that place",
+    "youAreHereLinkNamed": "You are here, {{percent}}% through {{kindInSentence}}. Go back to that place",
     "appOnly": "{{writer}} publishes this story in the app only. The chapter list is here, and the chapters open in the app.",
     "appOnlyPill": "In the app only",
     "rankingPlace": "#{{place}} in {{category}}",
@@ -89,6 +90,7 @@
     "showAllChapters_other": "Show all {{count}} chapters",
     "showFewerChapters": "Show fewer chapters",
     "numberedChapter": "{{number}}. {{title}}",
+    "namedChapter": "{{kind}}: {{title}}",
     "showChapterRange": "Show chapters {{from}} to {{to}}",
     "lastChapterOut": "last chapter out {{date}}",
     "tagLink": "#{{tag}}",
@@ -121,9 +123,8 @@
     "minutesLeft_other": "{{count}} min left",
     "edited": "edited {{date}}",
     "untitled": "Untitled chapter",
-    "endOfChapter": "End of chapter {{number}}",
-    "endOfChapterOf": "End of chapter {{number}} of {{total}}",
     "readNext": "Next: chapter {{number}}",
+    "readNextNamed": "Next: {{kind}}",
     "latestChapter": "That’s the latest chapter so far.",
     "endOfStory": "That’s the end of the story.",
     "completedChapters_one": "Completed · {{count}} chapter",
@@ -147,6 +148,7 @@
     "loadFailed": "We couldn’t load this chapter. Check your connection and try again.",
     "copyNotice": "On the web, right-click and copying are turned off for chapters. That makes copying harder, but it can’t stop screenshots. {{penName}} keeps all the rights to this story.",
     "reportLabel": "chapter {{number}} of {{story}}",
+    "reportLabelNamed": "{{kind}} of {{story}}",
     "savedPlace": "You stopped {{percent}}% of the way through this chapter.",
     "goToSavedPlace": "Go back there",
     "sharedPassage": {
@@ -196,7 +198,7 @@
   "teaser": {
     "shared": "Shared with you · chapter {{number}} of {{total}}",
     "sharedNumberOnly": "Shared with you · chapter {{number}}",
-    "chapterEyebrow": "Chapter {{number}}",
+    "sharedNamed": "Shared with you · {{kindInSentence}}",
     "firstPart": "You’re reading the first part",
     "moreChapters_one": "{{count}} more chapter",
     "moreChapters_few": "{{count}} more chapters",
@@ -235,54 +237,7 @@
   "settings": {
     "button": "Reading settings",
     "buttonSample": "Aa",
-    "title": "Reading settings",
-    "close": "Close reading settings",
-    "paper": "Paper",
-    "papers": {
-      "white": "White",
-      "sepia": "Sepia",
-      "grey": "Grey",
-      "black": "Black"
-    },
-    "nightMode": "Night mode",
-    "nightModeHint": "Turns the whole page dark, paper included.",
-    "typeface": "Typeface",
-    "typefaces": {
-      "serif": "Literata",
-      "sans": "Inter",
-      "dyslexia_friendly": "OpenDyslexic",
-      "atkinson_hyperlegible": "Atkinson"
-    },
-    "textSize": "Text size",
-    "textSizeValue": "{{size}} px",
-    "textSizeFromDevice": "{{size}} px, from the device",
-    "followDevice": "Use the device’s size",
-    "lineSpacing": "Line spacing",
-    "spacings": {
-      "compact": "Compact",
-      "normal": "Normal",
-      "wide": "Wide"
-    },
-    "lineWidth": "Line width",
-    "widths": {
-      "narrow": "Narrow",
-      "medium": "Medium",
-      "wide": "Wide"
-    },
-    "nightByClock": "Night by the clock",
-    "nightByClockHint": "Chapters open on Black paper between two times you choose, on this device’s clock.",
-    "nightFrom": "From",
-    "nightUntil": "Until",
-    "nightWaiting": "Pick both times. Nothing changes until you do.",
-    "nightNextChapter": "Chapters you open between these times show on Black paper. A paper you pick yourself stays until the next chapter.",
-    "ruler": "Reading ruler",
-    "rulerHint": "A soft band follows the line you’re reading. Move the pointer over the text, or use the Up and Down arrow keys.",
-    "saveFailed": "We couldn’t save your reading settings. They still apply here; check your connection and change one again to retry.",
-    "timeLeft": "Time left",
-    "timeLeftBar": "In the bar",
-    "timeLeftPage": "On the page",
-    "timeLeftHint": "Minutes left in this chapter",
-    "moreOptions": "More options"
+    "title": "Reading settings"
   },
   "embed": {
     "removed": "[Removed by the moderation team]",
@@ -322,25 +277,34 @@
     "backToStory": "Back to the story"
   },
   "poem": {
-    "stanza": "Stanza {{number}}"
+    "stanza": "Stanza {{number}}",
+    "layout": "Poem"
+  },
+  "play": {
+    "characters": "Characters",
+    "charactersButton": "Characters",
+    "close": "Close characters",
+    "layout": "Play"
   },
   "editions": {
     "translatedFromBy": "Translated from {{language}} by {{name}}"
   },
   "unavailableHere": {
-    "title": "This page isn’t available here",
-    "body": "Unfortunately, this page is not yet available in your country.",
+    "title": "Sorry, this book isn’t available in your country",
+    "body": "Search for another story, or go to the home page.",
     "goHome": "Go to the home page",
     "search": "Search stories"
   },
   "storyFooter": {
-    "story": "{{title}} is {{article}} story published on {{site}} by {{writer}}.",
-    "storyGenre": "{{title}} is {{article}} {{genre}} story published on {{site}} by {{writer}}.",
-    "poem": "{{title}} is {{article}} poem published on {{site}} by {{writer}}.",
-    "poemGenre": "{{title}} is {{article}} {{genre}} poem published on {{site}} by {{writer}}.",
-    "essay": "{{title}} is {{article}} essay published on {{site}} by {{writer}}.",
-    "essayGenre": "{{title}} is {{article}} {{genre}} essay published on {{site}} by {{writer}}.",
-    "site": "{{site}} is a free website for writing and reading stories, poems and essays.",
+    "story": "Read for free {{title}} by {{writer}} on {{site}}.",
+    "storyGenre": "Read for free {{title}}, {{article}} {{genre}} story by {{writer}}, on {{site}}.",
+    "poem": "Read for free {{title}}, {{article}} poem by {{writer}}, on {{site}}.",
+    "poemGenre": "Read for free {{title}}, {{article}} {{genre}} poem by {{writer}}, on {{site}}.",
+    "essay": "Read for free {{title}}, a non-fiction book by {{writer}}, on {{site}}.",
+    "essayGenre": "Read for free {{title}}, {{article}} {{genre}} non-fiction book by {{writer}}, on {{site}}.",
+    "play": "Read for free {{title}}, {{article}} play by {{writer}}, on {{site}}.",
+    "playGenre": "Read for free {{title}}, {{article}} {{genre}} play by {{writer}}, on {{site}}.",
+    "site": "{{site}} is a free website for writing and reading stories, poems, plays and non-fiction.",
     "matureReaders": "For mature readers",
     "pageTitle": "{{title}} by {{writer}}, {{genre}}, {{site}}",
     "pageTitlePlain": "{{title}} by {{writer}}, {{site}}",
@@ -362,5 +326,14 @@
     "notesHeading": "Notes",
     "back": "Back",
     "backLabel": "Back to the text, note {{number}}"
+  },
+  "classicCredit": {
+    "licenceLabel": "Licence:",
+    "licence": {
+      "cc-by-sa-4": "CC BY-SA 4.0",
+      "cc0": "CC0 (public domain)",
+      "public-domain-transcription": "Public-domain transcription"
+    },
+    "sourceMissing": "Source to be added."
   }
 }

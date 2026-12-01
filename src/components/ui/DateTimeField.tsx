@@ -11,7 +11,8 @@
  * DESIGN thread, 20 Nov 2026, 20:09 UTC).
  * Staff scheduled items add a time zone next to it in CALM-9; that field sits beside this one.
  *
- * Who uses it: the chapter Publish panel (PublishPanel); other member screens move onto it as
+ * Who uses it: the chapter Publish panel (PublishPanel) and Story stats' two dates (date only,
+ * PREMIUM-4); other member screens move onto it as
  * they are redrawn. What it calls: TextInput for each box and skippedHourRunTime from
  * src/lib/local-time.ts. The words come from the caller, so it fits any locale namespace.
  */
@@ -32,7 +33,10 @@ export interface DateTimeFieldProps {
   value: DateTimeValue;
   onChange: (value: DateTimeValue) => void;
   dateLabel: string;
-  timeLabel: string;
+  /** Left out with isDateOnly. */
+  timeLabel?: string;
+  /** Only the date box, for a day rather than a moment (Story stats, PREMIUM-4). */
+  isDateOnly?: boolean;
   /** A quiet line under the boxes, such as "Your local time." Left out, none shows. */
   note?: string;
   /**
@@ -54,7 +58,8 @@ export function DateTimeField({
   value,
   onChange,
   dateLabel,
-  timeLabel,
+  timeLabel = '',
+  isDateOnly = false,
   note,
   skippedHourNote,
   dateErrorMessage,
@@ -74,16 +79,18 @@ export function DateTimeField({
           onChange={(event) => onChange({ ...value, date: event.target.value })}
         />
       </div>
-      {/* Step 3: the time box, on the viewer's own clock. */}
-      <div className="min-w-[110px] flex-1">
-        <TextInput
-          id={`${id}-time`}
-          type="time"
-          label={timeLabel}
-          value={value.time}
-          onChange={(event) => onChange({ ...value, time: event.target.value })}
-        />
-      </div>
+      {/* Step 3: the time box, on the viewer's own clock; none for a day on its own. */}
+      {!isDateOnly && (
+        <div className="min-w-[110px] flex-1">
+          <TextInput
+            id={`${id}-time`}
+            type="time"
+            label={timeLabel}
+            value={value.time}
+            onChange={(event) => onChange({ ...value, time: event.target.value })}
+          />
+        </div>
+      )}
       {/* Step 4: the quiet notes under both boxes. */}
       {note !== undefined && <p className="m-0 w-full type-meta text-ink-muted">{note}</p>}
       {runTime !== null && skippedHourNote !== undefined && (

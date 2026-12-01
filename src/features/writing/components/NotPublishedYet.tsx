@@ -10,7 +10,6 @@
  * Who uses it: WriterDashboardTop. Its rows come from writer_dashboard() (the chapters list).
  */
 import type { TFunction } from 'i18next';
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
@@ -20,6 +19,7 @@ import { formatLocalDateTime } from '@/lib/local-time';
 
 import type { DashboardChapter } from '../api/dashboard';
 import { waitingChapters } from '../lib/dashboardChapters';
+import { useManageChaptersTranslation } from '../registerManageChaptersTranslations';
 
 /** What one waiting chapter's row needs. */
 interface WaitingRowProps {
@@ -62,7 +62,7 @@ function detailFacts(
   }
   const savedAt = chapter.draftSavedAt ?? new Date().toISOString();
   return [
-    { text: t('manageChapters.meta.words', { count: chapter.wordCount }) },
+    { text: t('manageChapters:meta.words', { count: chapter.wordCount }) },
     { text: t('dashboard.notPublished.savedWhen', { when: timeAgo(savedAt, language) }) },
   ];
 }
@@ -76,7 +76,7 @@ function detailFacts(
  * @returns one list item
  */
 function WaitingRow({ chapter, storyTitle }: WaitingRowProps) {
-  const { t, i18n } = useTranslation('writing');
+  const { t, i18n } = useManageChaptersTranslation();
   const isScheduled = chapter.status === 'scheduled' && chapter.scheduledFor !== null;
   const title = rowTitle(chapter, t);
   const editorAddress = `/write/s/${chapter.storySlug}/c/${chapter.chapterCode}`;
@@ -96,7 +96,7 @@ function WaitingRow({ chapter, storyTitle }: WaitingRowProps) {
         <MetaLine
           facts={[
             {
-              text: t(`manageChapters.state.${isScheduled ? 'scheduled' : 'draft'}`),
+              text: t(`manageChapters:state.${isScheduled ? 'scheduled' : 'draft'}`),
               kind: 'state',
             },
             { text: storyTitle },
@@ -129,7 +129,7 @@ export interface NotPublishedYetProps {
  * @returns the section with one row per draft or scheduled chapter, or a line saying none wait
  */
 export function NotPublishedYet({ chapters, storyTitles }: NotPublishedYetProps) {
-  const { t } = useTranslation('writing');
+  const { t } = useManageChaptersTranslation();
   const waiting = waitingChapters(chapters);
   return (
     <section aria-labelledby="dashboard-waiting-heading" className="flex min-w-0 flex-col gap-2">

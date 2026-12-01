@@ -23,6 +23,7 @@ import { languageNameIn, languageOwnName } from '@/lib/language-names';
 import type { EditionFacts, StoryEdition, TranslationRights } from '../api/editions';
 import type { StoryPageData } from '../api/storyPage';
 import { useEditionsTranslation } from '../registerEditionsTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /**
  * "Translated from <language> by <name>" for a translated classic.
@@ -97,7 +98,7 @@ function AlsoInLinks({ others }: { others: StoryEdition[] }) {
         <Link
           key={edition.slug}
           to={`/s/${edition.slug}`}
-          lang={edition.languageCode}
+          {...languageAttributes(edition.languageCode)}
           className="inline-flex min-h-6 items-center font-semibold text-link underline hover:text-link-hover"
         >
           {edition.isOriginal
@@ -153,12 +154,18 @@ export function AboutEditionCard({ story }: { story: StoryPageData }) {
             {
               label: t('about.originalLanguage'),
               value: (
-                <span lang={facts.originalLanguage}>{languageOwnName(facts.originalLanguage)}</span>
+                <span {...languageAttributes(facts.originalLanguage)}>
+                  {languageOwnName(facts.originalLanguage)}
+                </span>
               ),
             },
             {
               label: t('about.thisEdition'),
-              value: <span lang={story.languageCode}>{languageOwnName(story.languageCode)}</span>,
+              value: (
+                <span {...languageAttributes(story.languageCode)}>
+                  {languageOwnName(story.languageCode)}
+                </span>
+              ),
             },
             ...translatorRows,
             ...rightsRows,

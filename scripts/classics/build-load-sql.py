@@ -10,8 +10,9 @@ it once per piece of a work. psql or the SQL Editor runs the parts in order.
 
 Input files are gzip-compressed JSON lines (content/classics/bulk-2026-11/works-*.jsonl.gz), one
 work per line: {id, title, author, author_died, language, kind, category, rating, first_published,
-blurb, source_title, source_url, chapters: [{title, body}], and for a translation
-original_language, translator_name, translator_died_year, translation_rights}.
+blurb, source_title, source_url, chapters: [{title, body, kind?}], and for a translation
+original_language, translator_name, translator_died_year, translation_rights}. A chapter's kind is
+"prologue", "epilogue" or another of chapter_kinds(); "chapter" when left out (CHAPTER-KINDS).
 """
 import glob
 import gzip

@@ -16,10 +16,12 @@
  */
 import { Link } from 'react-router';
 
+import { chapterHeading, chapterPhrase } from '@/lib/chapter-kinds';
 import { languageNameIn, languageOwnName } from '@/lib/language-names';
 
 import type { MissingTranslation, ReaderChapter } from '../api/chapter';
 import { useEditionsTranslation } from '../registerEditionsTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the notice needs. */
 export interface MissingTranslationNoticeProps {
@@ -60,7 +62,12 @@ function MissingActions({ chapter, missing }: MissingTranslationNoticeProps) {
         to={`/s/${missing.original.slug}/${missing.original.code}`}
         className="inline-flex min-h-11 items-center rounded-full button-main px-6 py-2 type-label no-underline"
       >
-        {t('missing.readOriginal', { number: chapter.number, original })}
+        {chapterPhrase(
+          t,
+          chapter,
+          { numbered: 'missing.readOriginal', named: 'missing.readOriginalNamed' },
+          { original },
+        )}
       </Link>
       {chapter.previousCode !== null && missing.previousNumber !== null && (
         <Link
@@ -95,18 +102,30 @@ export function MissingTranslationNotice({ chapter, missing }: MissingTranslatio
       {/* The meta line as MetaLine draws it; the chapter's title is in the original's language,
           so its item says so for screen readers. */}
       <ul className="meta-line">
-        <li>{t('missing.chapter', { number: chapter.number })}</li>
-        <li lang={missing.original.languageCode}>{missing.original.title}</li>
+        <li>{chapterHeading(t, chapter)}</li>
+        <li {...languageAttributes(missing.original.languageCode)}>{missing.original.title}</li>
       </ul>
       <h1 id="missing-translation-title" className="m-0 type-title break-words lg:type-display">
         {title}
       </h1>
       <p className="m-0 type-body text-ink">
         {progressSentence !== '' && `${progressSentence} `}
-        {t('missing.body', { number: chapter.number, original, language })}
+        {chapterPhrase(
+          t,
+          chapter,
+          { numbered: 'missing.body', named: 'missing.bodyNamed' },
+          { original, language },
+        )}
       </p>
       <MissingActions chapter={chapter} missing={missing} />
-      <p className="m-0 type-meta">{t('missing.follow', { number: chapter.number, language })}</p>
+      <p className="m-0 type-meta">
+        {chapterPhrase(
+          t,
+          chapter,
+          { numbered: 'missing.follow', named: 'missing.followNamed' },
+          { language },
+        )}
+      </p>
     </section>
   );
 }

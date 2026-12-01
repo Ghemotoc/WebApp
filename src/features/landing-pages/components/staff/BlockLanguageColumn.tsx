@@ -20,6 +20,7 @@ import {
 import { withWords, wordsOf } from '../../lib/blocks';
 import { problemFor } from '../../lib/problemLabels';
 import { useLandingPageTranslation } from '../../registerLandingPageTranslations';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** The longest single-line field; anything longer gets a text area. */
 const longestSingleLine = 80;
@@ -59,7 +60,7 @@ export function BlockLanguageColumn({
             key={rule.field}
             id={`landing-b${index}-${language}-${rule.field}`}
             label={t(`editor.fields.${rule.field}`)}
-            lang={language}
+            {...languageAttributes(language)}
             value={wordsOf(block, language, rule.field)}
             limit={rule.longest}
             isMultiline={rule.longest > longestSingleLine}
@@ -74,7 +75,7 @@ export function BlockLanguageColumn({
           id={`landing-b${index}-${language}-alt`}
           label={t('editor.fields.alt')}
           hint={t('editor.picture.altHint')}
-          lang={language}
+          {...languageAttributes(language)}
           value={wordsOf(block, language, 'alt')}
           limit={landingAltLongest}
           serverProblem={problemFor(problems, `blocks.${index}.${language}.alt`)}

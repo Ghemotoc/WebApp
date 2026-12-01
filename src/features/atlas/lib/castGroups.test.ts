@@ -19,6 +19,8 @@ function character(name: string, role: StoryCharacter['role'], alias = ''): Stor
     firstAppearance: null,
     picture: null,
     pictureAlt: '',
+    fromSeries: false,
+    sharedWith: 0,
   };
 }
 

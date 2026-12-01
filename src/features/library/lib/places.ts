@@ -3,6 +3,8 @@
  *
  * Who calls it: ContinueReadingCard and StoryReadingActions.
  */
+import type { ChapterKindPlace } from '@/lib/chapter-kinds';
+
 import type { StoryPlace } from '../api/library';
 
 /** Where in a chapter a place is, for "near the start of", "halfway through", "near the end of". */
@@ -39,24 +41,26 @@ export function continueAddress(storySlug: string, place: StoryPlace): string {
 }
 
 /**
- * The number of the chapter "Continue" opens.
+ * The chapter "Continue" opens, by kind and number among chapters (CHAPTER-KINDS): the next one
+ * once the place's chapter is finished, otherwise the place's own.
  *
  * @param place - the reader's place
- * @returns the chapter number
+ * @returns the chapter's kind and number
  */
-export function continueChapterNumber(place: StoryPlace): number {
-  const movesOn = place.percent >= finishedChapterPercent && place.nextCode !== null;
-  return movesOn ? place.number + 1 : place.number;
+export function continueChapterPlace(place: StoryPlace): ChapterKindPlace {
+  const movesOn = place.percent >= finishedChapterPercent && place.nextKindPlace !== null;
+  if (movesOn && place.nextKindPlace !== null) return place.nextKindPlace;
+  return place.kindPlace;
 }
 
 /**
- * The number of a chapter that came out after the one the reader finished, for "Chapter 15 is
- * out" (board 3.7).
+ * The chapter that came out after the one the reader finished, for "Chapter 15 is out" or "The
+ * epilogue is out" (board 3.7; CHAPTER-KINDS).
  *
  * @param place - the reader's place
- * @returns the new chapter's number, or null when the reader isn't waiting on one
+ * @returns the new chapter's kind and number, or null when the reader isn't waiting on one
  */
-export function newChapterNumber(place: StoryPlace): number | null {
+export function newChapterPlace(place: StoryPlace): ChapterKindPlace | null {
   const finishedItsChapter = place.percent >= finishedChapterPercent;
-  return finishedItsChapter && place.nextCode !== null ? place.number + 1 : null;
+  return finishedItsChapter ? place.nextKindPlace : null;
 }

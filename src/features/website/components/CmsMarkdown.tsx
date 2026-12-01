@@ -16,6 +16,7 @@ import { fillBrandTokens } from '@/features/legal/lib/fillBrandTokens';
 import { isAllowedLink } from '@/lib/safe-links';
 
 import { WebsiteLink } from './WebsiteLink';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** What the component needs. */
 interface CmsMarkdownProps {
@@ -74,7 +75,7 @@ const cmsComponents: Components = {
  */
 export function CmsMarkdown({ markdown, language }: CmsMarkdownProps) {
   return (
-    <div lang={language} className="flex flex-col gap-3 type-long text-ink-muted">
+    <div {...languageAttributes(language)} className="flex flex-col gap-3 type-long text-ink-muted">
       <Markdown components={cmsComponents} skipHtml>
         {fillBrandTokens(markdown, brand)}
       </Markdown>

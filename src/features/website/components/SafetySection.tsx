@@ -15,6 +15,7 @@ import { ActionIcon, type ActionIconName } from '@/components/icons/ActionIcon';
 import type { HomePageContent } from '@/schemas/websiteContent';
 
 import { withBrand } from '../lib/brandText';
+import { languageAttributes } from '@/lib/text-direction';
 
 /** The id of the questions section, the link's target (WebsiteHomePage). */
 export const homeQuestionsAnchor = 'questions';
@@ -40,7 +41,7 @@ export function SafetySection({ page, language, hasQuestions }: SafetySectionPro
   return (
     <ul
       aria-label={heading}
-      lang={language}
+      {...languageAttributes(language)}
       className="m-0 flex list-none flex-wrap items-center gap-x-6 gap-y-1 p-0 type-body text-ink-muted"
     >
       {page.safetyLines.map((line, index) => (

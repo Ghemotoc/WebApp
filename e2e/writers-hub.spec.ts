@@ -184,11 +184,13 @@ test.describe('the Writers’ hub and Resources (G9a)', () => {
     await expect(week).toBeVisible();
     // The seed writer reads in Romanian. Each label sits beside a number, or beside "fewer than
     // 5" when it comes from under 5 people.
-    for (const label of ['Capitole publicate', 'Citiri', 'Comentarii', 'Urmăritori noi']) {
+    // The labels are board A03's (HUBMATCH-3); new followers carry a plus sign ("+9").
+    for (const label of ['Capitole publicate', 'Lecturi noi', 'Comentarii', 'Urmăritori']) {
       const row = week.locator('div', { has: page.getByText(label, { exact: true }) }).last();
-      await expect(row.locator('dd')).toHaveText(/^(\d[\d,.]*|mai puțin de 5)$/);
+      await expect(row.locator('dd').first()).toHaveText(/^(\+?\d[\d,.]*|mai puțin de 5)$/);
     }
-    await expect(week.getByRole('link', { name: 'Vezi statisticile' })).toHaveAttribute(
+    await expect(week.getByText('în ultimele 7 zile')).toBeVisible();
+    await expect(week.getByRole('link', { name: 'Toate cifrele' })).toHaveAttribute(
       'href',
       '/write',
     );

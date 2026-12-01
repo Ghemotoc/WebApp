@@ -5,7 +5,8 @@
  *
  * What the file holds is the same as the Word file (S1-E11-09's contents rule): the title, the pen
  * name, the user ID, the dates created, first published and last updated, the status, then every
- * chapter in order, each on a new page, with its title, status and dates and its text. The file
+ * chapter in order, each on a new page, with its title, status and dates and its text; a play or a
+ * poem keeps its layout and a play's cast comes before its first play chapter (LAYOUTS-5). The file
  * carries the story's language and title, and is marked as tagged; pdfmake can't yet write a full
  * reading structure, so the Word file stays the accessible format (said in the panel's help text).
  * Who calls it: src/features/data-export/ (Download my data, Download my stories) and
@@ -23,6 +24,8 @@ import type {
 } from '@/lib/word/wordTypes';
 
 import { chapterTextToPdf, PDF_STYLES, type PdfChapterConversion } from './chapterTextToPdf';
+import { withEmojiFont } from './emojiRuns';
+import { castToPdf } from './layoutsToPdf';
 import { pdfDocumentBytes } from './loadPdfMake';
 
 /** What storyToPdf() needs besides the story: the same as the Word builder. */
@@ -64,7 +67,7 @@ function storyOpening(story: WordStory, options: StoryToPdfOptions): Content[] {
   const firstPublished =
     story.firstPublishedAt === null ? labels.notPublishedYet : formatDate(story.firstPublishedAt);
   return [
-    { text: story.title, style: PDF_STYLES.title },
+    { text: withEmojiFont(story.title), style: PDF_STYLES.title },
     { text: labels.byLine(story.writerName), italics: true, margin: [0, 0, 0, 12] },
     pdfDetailLine(labels.userId, story.userId),
     pdfDetailLine(labels.created, formatDate(story.createdAt)),
@@ -82,11 +85,18 @@ function chapterHeadingText(chapter: WordChapter, labels: WordLabels): string {
     : `${number}: ${chapter.title}`;
 }
 
-/** One chapter: its heading on a new page, its status and dates, then its text. */
+/**
+ * One chapter: its heading on a new page, its status and dates, then its text (and, before the
+ * story's first play chapter, the cast).
+ *
+ * @param cast - the cast's content for this chapter, or nothing
+ * @returns the chapter's content
+ */
 function chapterContent(
   chapter: WordChapter,
   options: StoryToPdfOptions,
   conversion: PdfChapterConversion,
+  cast: Content[],
 ): Content[] {
   const { labels, formatDate } = options;
   const firstPublished =
@@ -102,12 +112,13 @@ function chapterContent(
     details.push(`${labels.lastPublished}: ${formatDate(chapter.lastPublishedAt)}`);
   return [
     {
-      text: chapterHeadingText(chapter, labels),
+      text: withEmojiFont(chapterHeadingText(chapter, labels)),
       style: PDF_STYLES.heading1,
       pageBreak: 'before',
     },
     { text: details.join(' · '), style: PDF_STYLES.details },
-    ...chapterTextToPdf(chapter.markdown, conversion),
+    ...cast,
+    ...chapterTextToPdf(chapter.markdown, conversion, chapter.layout),
   ];
 }
 
@@ -157,10 +168,14 @@ export async function storyToPdf(
 ): Promise<Uint8Array> {
   // Step 1: the pictures, cards and labels every chapter needs.
   const conversion: PdfChapterConversion = { assets: options.assets, labels: options.labels };
-  // Step 2: the opening, then every chapter in order.
+  // Step 2: the opening, then every chapter in order; the cast goes before the first play one.
+  const firstPlay = story.chapters.findIndex((chapter) => chapter.layout?.layout === 'play');
+  const cast = castToPdf(story.playCast ?? [], options.labels.characters);
   const content = [
     ...storyOpening(story, options),
-    ...story.chapters.flatMap((chapter) => chapterContent(chapter, options, conversion)),
+    ...story.chapters.flatMap((chapter, index) =>
+      chapterContent(chapter, options, conversion, index === firstPlay ? cast : []),
+    ),
   ];
   // Step 3: the file, in the story's language.
   return pdfDocumentBytes(

@@ -52,7 +52,8 @@ export function readingPageFor(paper: ReadingPaper): ReadingPage {
  * @param chapterCode - the open chapter, whose paper may come from the clock or a pick by hand
  * @returns textVariables (a style with the CSS variables), columnWidth (px), page (the paper's
  *   box), deviceSize (the size that follows the device), isSignedIn and hasRuler (the reading
- *   ruler is on) and timeLeft (where the minutes left show, CALM-5)
+ *   ruler is on), timeLeft (where the minutes left show, CALM-5) and sidePanel (whether the side
+ *   column shows from 1280 px, WIDE-1)
  */
 export function useReadingLook(chapterCode: string) {
   const { settings, isSignedIn } = useReadingSettings();
@@ -76,5 +77,7 @@ export function useReadingLook(chapterCode: string) {
     hasRuler: settings.readingRuler,
     // Where the minutes left show (CALM-5): the bar unless the reader picked On the page.
     timeLeft: settings.timeLeft,
+    // WIDE-1: whether the side column shows beside the paper from 1280 px.
+    sidePanel: settings.sidePanel,
   };
 }

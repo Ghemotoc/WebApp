@@ -119,6 +119,7 @@
     "pictureMissing": "Picture: {{alt}}",
     "embedLine": "Music or video: {{title}}",
     "embedMissing": "A music or video card that is no longer available",
+    "characters": "Characters",
     "storyStatus": {
       "ongoing": "Ongoing",
       "completed": "Completed"
@@ -252,6 +253,7 @@
       "customisation_change_requests": "Moderators’ requests to change your signature or profile look.",
       "finished_thanks": "The thank-you notes you sent writers when you finished their stories.",
       "follows_stories": "The stories you follow.",
+      "follows_series": "The series you follow.",
       "follows_users": "The people you follow.",
       "forum_post_revisions": "Earlier versions of forum posts.",
       "forum_post_votes": "The forum posts you voted on, and which way.",
@@ -305,6 +307,9 @@
       "story_marketing": "Marketing notes for stories.",
       "story_plan_acts": "The acts in story plans.",
       "story_plans": "Story plans from Story Atlas.",
+      "story_series": "The series you made in Story Atlas: the name and whether readers see its page.",
+      "story_series_stories": "Which of your stories are in each series, and in what order.",
+      "story_series_item_uses": "Which series characters, places and relationships each of your books uses, with that book's own details.",
       "story_tags": "The tags on stories.",
       "support_tickets": "Messages to support and the answers.",
       "topic_follows": "The genres and tags you follow.",

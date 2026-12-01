@@ -105,6 +105,10 @@ async function expectNoSeriousProblems(page: Page) {
   // Reduce motion ends every animation at once, so axe measures the colours the screen
   // settles on, not a fade half-way through (as in e2e/support/accessibility.ts; FINAL-1).
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  // Back to the top before axe looks: saving the settings and narrowing the window to 390 px leave
+  // the page scrolled wherever they happen to, and a link under the floating top bar then reads
+  // as "partly covered" (CI on #755, 30 Nov 2026), as in contests and downloads-and-privacy.
+  await page.evaluate(() => window.scrollTo(0, 0));
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze();

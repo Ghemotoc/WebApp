@@ -27,7 +27,11 @@ describe('useRecordRead', () => {
   it('counts a chapter once, then not again in the same tab', async () => {
     const first = renderHook(() => useRecordRead('statia-meteo', 'abcdefgh', true));
     await waitFor(() => expect(recordChapterRead).toHaveBeenCalledTimes(1));
-    expect(recordChapterRead.mock.calls[0]?.slice(1)).toEqual(['statia-meteo', 'abcdefgh']);
+    expect(recordChapterRead.mock.calls[0]?.slice(1)).toEqual([
+      'statia-meteo',
+      'abcdefgh',
+      'shared_link',
+    ]);
     first.unmount();
     renderHook(() => useRecordRead('statia-meteo', 'abcdefgh', true));
     expect(recordChapterRead).toHaveBeenCalledTimes(1);

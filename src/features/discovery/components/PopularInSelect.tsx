@@ -1,7 +1,7 @@
 /**
  * PopularInSelect: the "Popular in" drop-down (bundle MARKETS-2, part d; Robert, 8 Nov 2026).
  *
- * "Everywhere" first, then the countries from the setting, named in the interface language and
+ * "Everywhere" first, then every country we have members in (Robert, 30 Nov 2026), named in the interface language and
  * sorted by name. Picking one re-sorts the popular list by that country's ranking.
  * Who uses it: PopularShelf (Discover) and StoryListFilters (the Popular See all page).
  * What it calls: usePopularInCountries and countryName.

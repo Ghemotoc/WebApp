@@ -19,7 +19,10 @@
  * Paragraph comments (S1-E6-06): when the reader passes paragraphAddon, each top-level paragraph
  * sits in a row (.tmc-paragraph-row) with the addon (the comment marker) placed over its edge
  * (in the right margin from 1024 px since Robert, 24 Nov 2026, at the top right corner below that).
- * Poems (MUST-2): with isPoem, lib/poemStanzas.ts draws stanzas and lines, styled by `.tmc-poem`.
+ * Poems (MUST-2): with isPoem, lib/poemStanzas.ts draws stanzas and lines, styled by `.tmc-poem`;
+ * with isCentredPoem too (LAYOUTS-4), every line is centred and indents are left out.
+ * Plays (LAYOUTS-3, board B16): with isPlay, lib/playScript.ts gives each speech its name column
+ * and each stage direction its italics, styled by `.tmc-play` (the same styles as the editor's).
  * First screenful (the reader speed check, 25 Nov 2026; S1-E4-01's "readable within 2 seconds"):
  * with firstDrawBlocks, the first draw holds only that many blocks and the rest follows one frame
  * after the first paint (lib/firstScreenful.ts). Reading the whole of a 2,000-word chapter's
@@ -62,7 +65,9 @@ import { isAllowedLink } from '@/lib/safe-links';
 import { firstScreenful } from '../lib/firstScreenful';
 import { numberBlocks } from '../lib/numberBlocks';
 import { numberFootnotes } from '../lib/numberFootnotes';
+import { playScript } from '../lib/playScript';
 import { poemStanzas } from '../lib/poemStanzas';
+import { languageAttributes } from '@/lib/text-direction';
 
 /**
  * The footnote pieces (BOOKS-D05b), fetched only for a chapter that has a note, so a plain
@@ -126,6 +131,13 @@ export interface ChapterTextProps {
    * a hanging indent for long lines (lib/poemStanzas.ts).
    */
   isPoem?: boolean;
+  /** True for a poem whose lines are centred, indents left out (LAYOUTS-4, board B17). */
+  isCentredPoem?: boolean;
+  /**
+   * True for a play (LAYOUTS-3): each speech is drawn with its name in a column, each stage
+   * direction in italics (lib/playScript.ts).
+   */
+  isPlay?: boolean;
   className?: string;
   /** Each picture's state and address, by ID, from get_chapter() or my_picture_states(). */
   pictures?: Record<string, PictureView>;
@@ -301,39 +313,65 @@ const chapterComponents: Components = {
   ),
 };
 
+/** How the text is laid out: a poem (left or centred, LAYOUTS-4), a play or neither (prose). */
+type TextLayout = 'poem' | 'centredPoem' | 'play' | 'prose';
+
+/** The class each layout adds to the text (the `.tmc-poem` and `.tmc-play` styles). */
+const layoutClassName: Record<TextLayout, string> = {
+  poem: 'tmc-poem',
+  centredPoem: 'tmc-poem tmc-poem--centre',
+  play: 'tmc-play',
+  prose: '',
+};
+
 /**
- * The rehype plugins: the block numbers and the highlight, and a poem's stanzas and lines. Worked
- * out again only when the text, the spot, poem mode or the interface language changes.
+ * The rehype plugins: the block numbers and the highlight, and a poem's stanzas and lines or a
+ * play's speeches and directions. Worked out again only when the text, the spot, the layout or the
+ * interface language changes.
  *
  * @param markdown - the chapter body
  * @param spot - the shared passage, or null
- * @param isPoem - true for a poem
+ * @param layout - the text's layout
  * @returns the plugin list for SafeMarkdown
  */
-function useChapterPlugins(markdown: string, spot: SpotRange | null, isPoem: boolean) {
+function useChapterPlugins(markdown: string, spot: SpotRange | null, layout: TextLayout) {
   const { t } = useTranslation('reading');
   return useMemo<Options['rehypePlugins']>(() => {
     const numbered: NonNullable<Options['rehypePlugins']> = [
       [numberBlocks, { blocks: chapterBlocks(markdown), highlight: spot }],
       numberFootnotes,
     ];
-    if (!isPoem) return numbered;
+    if (layout === 'play') return [...numbered, playScript];
+    if (layout === 'prose') return numbered;
     const stanzaLabel = (number: number) => t('poem.stanza', { number });
-    return [...numbered, [poemStanzas, { stanzaLabel }]];
-  }, [markdown, spot, isPoem, t]);
+    return [...numbered, [poemStanzas, { stanzaLabel, isCentred: layout === 'centredPoem' }]];
+  }, [markdown, spot, layout, t]);
 }
 
 /**
- * The elements a chapter may hold. A poem's lines are spans the plugin makes (raw HTML is never
- * drawn, so none come from the text).
+ * The elements a chapter may hold. A poem's lines and a play's names and lines are spans the
+ * plugins make (raw HTML is never drawn, so none come from the text).
  *
- * @param isPoem - true for a poem
+ * @param layout - the text's layout
  * @returns the element names SafeMarkdown keeps
  */
-function chapterElements(isPoem: boolean): string[] {
-  return isPoem
-    ? [...safeMarkdownElements.chapter, 'h1', 'span']
-    : [...safeMarkdownElements.chapter, 'h1'];
+function chapterElements(layout: TextLayout): string[] {
+  return layout === 'prose'
+    ? [...safeMarkdownElements.chapter, 'h1']
+    : [...safeMarkdownElements.chapter, 'h1', 'span'];
+}
+
+/**
+ * The layout from the switches; a poem wins if both are ever set.
+ *
+ * @param isPoem - true for a poem
+ * @param isPlay - true for a play
+ * @param isCentred - true for a centred poem (LAYOUTS-4)
+ * @returns the layout
+ */
+function textLayoutOf(isPoem: boolean, isPlay: boolean, isCentred: boolean): TextLayout {
+  if (isPoem) return isCentred ? 'centredPoem' : 'poem';
+  return isPlay ? 'play' : 'prose';
 }
 
 /**
@@ -406,12 +444,13 @@ function useChapterMedia(props: ChapterTextProps): ChapterMedia {
  * @returns the chapter's words as HTML, with its pictures and cards where they sit
  */
 export function ChapterText(props: ChapterTextProps) {
-  const { markdown, language, isPoem = false, className = '', spot = null } = props;
+  const { markdown, language, isPoem = false, isPlay = false, className = '', spot = null } = props;
+  const layout = textLayoutOf(isPoem, isPlay, props.isCentredPoem === true);
   const media = useChapterMedia(props);
   // The first screenful first, when the caller asks for it; then the whole text.
   const { drawnMarkdown, isPartial } = useDrawnMarkdown(markdown, props.firstDrawBlocks);
-  const rehypePlugins = useChapterPlugins(drawnMarkdown, spot, isPoem);
-  // The words themselves, read from the Markdown again only when the text, the spot or poem mode
+  const rehypePlugins = useChapterPlugins(drawnMarkdown, spot, layout);
+  // The words themselves, read from the Markdown again only when the text, the spot or the layout
   // changes. react-markdown reads the whole text on every draw, and the reader draws again for
   // each small change around the text (the progress, the settings, the comment counts): each of
   // those read a 2,000-word chapter again, about 100 ms on a phone with the CPU four times slower
@@ -420,22 +459,22 @@ export function ChapterText(props: ChapterTextProps) {
     () => (
       <SafeMarkdown
         text={drawnMarkdown}
-        elements={chapterElements(isPoem)}
+        elements={chapterElements(layout)}
         keepAddress={isKeptAddress}
         rehypePlugins={rehypePlugins}
         components={chapterComponents}
       />
     ),
-    [drawnMarkdown, isPoem, rehypePlugins],
+    [drawnMarkdown, layout, rehypePlugins],
   );
   // data-story-text marks the reader's own text size (Aa), which the look check leaves out
   // (e2e/support/lookCheck.ts; design books look rules, Section 1).
   return (
     <>
       <div
-        lang={language}
+        {...languageAttributes(language)}
         data-story-text=""
-        className={`tmc-chapter-text ${isPoem ? 'tmc-poem' : ''} ${className}`}
+        className={`tmc-chapter-text ${layoutClassName[layout]} ${className}`}
       >
         <ChapterMediaContext.Provider value={media}>{words}</ChapterMediaContext.Provider>
         {/* While only the first blocks are drawn, an empty block holds the rest's place for that one

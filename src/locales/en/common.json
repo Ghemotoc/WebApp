@@ -1,18 +1,18 @@
 {
+  "yearBeforeChrist": "{{year}} BC",
   "home": {
     "documentTitle": "{{productName}}",
     "eyebrow": "For writers and readers",
     "welcome": "Welcome to {{productName}}",
-    "tagline": "A place for stories, poems and essays.",
+    "tagline": "A place for stories, poems, plays and non-fiction.",
     "comingSoon": "We’re building the platform right now. Come back soon."
   },
   "shell": {
     "skipToContent": "Skip to content",
     "pageTitle": "{{title}} · {{productName}}",
     "mainNavigation": "Main",
-    "madeBy": "An app by <company>{{companyName}}</company>",
     "footer": {
-      "about": "A free website for writing and reading stories, poems and essays. Writers keep the rights to their work, and there are no tracking ads. In Romanian and English, starting in Romania.",
+      "about": "A free website for writing and reading stories, poems, plays and non-fiction. Writers keep the rights to their work, and there are no tracking ads. In Romanian and English, starting in Romania.",
       "read": "Read",
       "trending": "Trending this week",
       "writeAndTalk": "Write and talk",
@@ -24,7 +24,8 @@
       "legal": "Legal",
       "reportWithoutAccount": "Report without an account",
       "aboutApps": "About the apps",
-      "forPartners": "For partners"
+      "forPartners": "For partners",
+      "aboutUs": "About us"
     },
     "search": "Search",
     "searchLabel": "Search stories, writers and Together",
@@ -36,7 +37,6 @@
       "logIn": "Log in",
       "resetPassword": "Reset password",
       "setUp": "Set up the account",
-      "notOpen": "Not open yet",
       "ageCheck": "Age check",
       "newStory": "New story",
       "editChapter": "Edit chapter",
@@ -304,5 +304,42 @@
   "undo": {
     "undo": "Undo",
     "failed": "That couldn’t be undone. Try again from the page."
+  },
+  "chapterKinds": {
+    "numbered": "Chapter {{number}}",
+    "names": {
+      "chapter": "Chapter",
+      "prologue": "Prologue",
+      "epilogue": "Epilogue",
+      "foreword": "Foreword",
+      "preface": "Preface",
+      "introduction": "Introduction",
+      "afterword": "Afterword",
+      "authors_note": "Author’s note",
+      "appendix": "Appendix",
+      "notes": "Notes",
+      "glossary": "Glossary",
+      "acknowledgements": "Acknowledgements",
+      "references": "References",
+      "part": "Part",
+      "interlude": "Interlude"
+    },
+    "inSentence": {
+      "chapter": "the chapter",
+      "prologue": "the prologue",
+      "epilogue": "the epilogue",
+      "foreword": "the foreword",
+      "preface": "the preface",
+      "introduction": "the introduction",
+      "afterword": "the afterword",
+      "authors_note": "the author’s note",
+      "appendix": "the appendix",
+      "notes": "the notes",
+      "glossary": "the glossary",
+      "acknowledgements": "the acknowledgements",
+      "references": "the references",
+      "part": "the part",
+      "interlude": "the interlude"
+    }
   }
 }

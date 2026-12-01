@@ -32,7 +32,7 @@ export type ForumWriteFailure =
 /** A field the database found a problem with, and which ("title:empty", "body:html"…). */
 export interface ForumFieldProblem {
   field: 'title' | 'body';
-  problem: 'empty' | 'too_long' | 'html' | 'link';
+  problem: 'empty' | 'too_long' | 'too_many_words' | 'html' | 'link';
 }
 
 /** The error a refused write throws. */
@@ -57,6 +57,8 @@ const fieldHints: Record<string, ForumFieldProblem> = {
   'title:html': { field: 'title', problem: 'html' },
   'body:empty': { field: 'body', problem: 'empty' },
   'body:too_long': { field: 'body', problem: 'too_long' },
+  // More words than the forum takes (forum_posts_keep_word_limit, F04).
+  'body:too_many_words': { field: 'body', problem: 'too_many_words' },
   'body:html': { field: 'body', problem: 'html' },
   'body:link': { field: 'body', problem: 'link' },
 };

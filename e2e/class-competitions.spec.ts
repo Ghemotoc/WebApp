@@ -565,9 +565,10 @@ test.describe('class competitions (CLASS-POINTS, S1-E8-15, 17 and 19)', () => {
     // The link's name ends with the result, so the two can be told apart without sight.
     await links.filter({ hasText: 'Readers’ choice' }).click();
     const sheet = writer.getByRole('article', { name: 'Certificate' });
-    await expect(
-      sheet.getByText(`for Readers’ choice in “${competitionName}”, in ${className}.`),
-    ).toBeVisible();
+    // The new sheet (G16): "won Readers’ choice in <competition> with <class>, <month>".
+    await expect(sheet.getByText(/won Readers’ choice in/)).toBeVisible();
+    await expect(sheet.locator('strong', { hasText: competitionName })).toBeVisible();
+    await expect(sheet.getByText(className, { exact: false }).first()).toBeVisible();
     await writer.context().close();
 
     // The Winner has one certificate; nobody has "Took part" any more.

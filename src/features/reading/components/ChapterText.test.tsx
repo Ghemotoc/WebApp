@@ -128,12 +128,64 @@ describe('ChapterText', () => {
     );
     // The blank line in a stanza ends it ("  \n  \n" is a paragraph break in Markdown), so
     // the first stanza is two lines; a plain new line still starts a line in the next one.
-    expect(lines).toEqual(['Plouă pe acoperiș,', `${nbsp}${nbsp}încet.`]);
+    // LAYOUTS-4: the spaces become the line's indent step, so a wrapped line hangs under it.
+    expect(lines).toEqual(['Plouă pe acoperiș,', 'încet.']);
+    expect(stanzas[0]?.querySelectorAll('.tmc-poem-line')[1]).toHaveClass('tmc-poem-indent-1');
     const secondLines = [...(stanzas[1]?.querySelectorAll('.tmc-poem-line') ?? [])].map(
       (line) => line.textContent,
     );
     expect(secondLines).toEqual(['Apoi', 'tace.']);
     expect(container.querySelector('.tmc-poem')).not.toBeNull();
+  });
+
+  it('centres a centred poem and leaves its indents out (LAYOUTS-4)', () => {
+    const nbsp = '\u00a0';
+    const { container } = render(
+      <I18nextProvider i18n={createI18n('en')}>
+        <ChapterText
+          language="en"
+          isPoem
+          isCentredPoem
+          markdown={`### Rain\n\nThe rain  \n${nbsp.repeat(8)}came down`}
+        />
+      </I18nextProvider>,
+    );
+    expect(container.querySelector('.tmc-poem.tmc-poem--centre')).not.toBeNull();
+    const lines = [...container.querySelectorAll('.tmc-poem-line')];
+    expect(lines.map((line) => line.textContent)).toEqual(['The rain', 'came down']);
+    expect(container.querySelector('[class*="tmc-poem-indent"]')).toBeNull();
+    expect(screen.getByRole('heading', { level: 3, name: 'Rain' })).toBeInTheDocument();
+  });
+
+  it('draws a play with each name in its column and each stage direction in italics', () => {
+    const { container } = render(
+      <ChapterText
+        language="ro"
+        isPlay
+        markdown={
+          '## Act one\n\n### Scene 2\n\n*The lift cage, going down.*\n\n' +
+          '*The cage shudders.*\n\n**MARA:** Eleven. *Twelve.*\n\n**Teo**: You count.\n\n' +
+          'Not a speech, **only** bold.'
+        }
+      />,
+    );
+    // LAYOUTS-3 criterion: a speech is the name, then the line; the colon is still read aloud.
+    const speeches = container.querySelectorAll('p.tmc-play-say');
+    expect(speeches).toHaveLength(2);
+    expect(speeches[0]?.querySelector('.tmc-play-who')?.textContent).toBe('MARA:');
+    expect(speeches[0]?.querySelector('.tmc-play-line')?.textContent).toBe('Eleven. Twelve.');
+    expect(speeches[1]?.querySelector('.tmc-play-who')?.textContent).toBe('Teo:');
+    expect(speeches[1]?.querySelector('.tmc-play-line')?.textContent).toBe('You count.');
+    // The direction straight after the scene heading sets the scene and is centred; the next isn't.
+    const directions = container.querySelectorAll('p.tmc-play-direction');
+    expect(directions).toHaveLength(2);
+    expect(directions[0]).toHaveClass('tmc-play-setting');
+    expect(directions[1]).not.toHaveClass('tmc-play-setting');
+    expect(directions[1]?.querySelector('em')).toBeNull();
+    // Other paragraphs stay plain, and the block numbers stay on every paragraph.
+    expect(screen.getByText(/Not a speech/).tagName).toBe('P');
+    expect(speeches[0]).toHaveAttribute('data-block');
+    expect(container.querySelector('.tmc-play')).not.toBeNull();
   });
 
   it('draws prose as before, with no stanzas', () => {

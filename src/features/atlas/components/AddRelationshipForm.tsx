@@ -90,7 +90,7 @@ function characterOptions(cast: StoryCast, leaveOutId: string, pickLabel: string
 
 /** The draft as a relationship, so the warning can put it into words. */
 function asRelationship(draft: NewRelationship): CharacterRelationship {
-  return { ...draft, id: '' };
+  return { ...draft, id: '', fromSeries: false };
 }
 
 /** What the pickers need. */

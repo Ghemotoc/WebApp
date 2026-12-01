@@ -95,7 +95,11 @@ function SheetStorySections({
         name={character.name}
         fields={cast.fields}
       />
-      <DeleteCharacterSection name={character.name} onDelete={onDelete} />
+      <DeleteCharacterSection
+        name={character.name}
+        isSeriesItem={character.fromSeries}
+        onDelete={onDelete}
+      />
     </>
   );
 }
@@ -150,7 +154,7 @@ function SheetGroups({ slug, cast, character, saveChange }: CharacterSheetProps)
         fields={cast.fields}
         saveValue={saveDetail}
       />
-      <AddDetailGroupForm slug={slug} />
+      <AddDetailGroupForm slug={slug} groupCount={ownDetailGroups(cast.fields).length} />
     </>
   );
 }

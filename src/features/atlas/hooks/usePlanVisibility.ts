@@ -60,7 +60,7 @@ export function usePlanVisibility(slug: string) {
       await refresh();
     },
     saveShowFrom: async (itemId: string, chapterCode: string) => {
-      await saveItemShowFrom(await requireClient(), itemId, chapterCode);
+      await saveItemShowFrom(await requireClient(), itemId, chapterCode, slug);
       await refresh();
     },
     saveParts: async (characterId: string, parts: string[]) => {

@@ -9,7 +9,15 @@ import { filterIdeas } from './ideaFilters';
 
 /** A note, done or open. */
 function note(id: string, doneAt: string | null): StoryIdea {
-  return { id, kind: 'idea', body: id, outcome: '', doneAt, createdAt: '2026-10-31T10:00:00Z' };
+  return {
+    id,
+    kind: 'idea',
+    body: id,
+    outcome: '',
+    doneAt,
+    createdAt: '2026-10-31T10:00:00Z',
+    fromSeries: false,
+  };
 }
 
 const notes = [note('a', null), note('b', '2026-10-31T11:00:00Z'), note('c', null)];
