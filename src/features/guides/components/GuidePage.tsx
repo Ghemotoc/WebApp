@@ -9,11 +9,11 @@
  * button) and, for visitors only, the sign-up band. A guide address under the wrong area shows
  * GuideMissing; the server marks it noindex (server/guide-head.ts). Opening a guide counts
  * guide_opened for it, once per guide shown (GUIDES-6; docs/analytics-events.md).
- * Who shows it: the router. What it calls: useGuides, trackEvent and the Guide* parts.
+ * Who shows it: GuidesRoutes (the router's "guides/*"). What it calls: useGuides, trackEvent and
+ * the Guide* parts.
  */
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router';
 
 import { PageContainer } from '@/components/ui/PageContainer';
 import { CmsMarkdown } from '@/features/website/components/CmsMarkdown';
@@ -108,13 +108,20 @@ function GuideArticle({ guide, state }: { guide: GuideEntry; state: GuidesState 
   );
 }
 
+/** Which guide the address asks for, from GuidesRoutes. */
+interface GuidePageProps {
+  areaKey: string;
+  guideKey: string;
+}
+
 /**
  * Renders the page.
  *
+ * @param props.areaKey - the address of the area the guide was asked for under
+ * @param props.guideKey - the guide's address
  * @returns the guide, GuideMissing, or nothing while it loads
  */
-export function GuidePage() {
-  const { areaKey, guideKey } = useParams();
+export function GuidePage({ areaKey, guideKey }: GuidePageProps) {
   const state = useGuides();
   // A guide shows only at its own area's address, so each guide has one address.
   const guide = state.guides.find(
