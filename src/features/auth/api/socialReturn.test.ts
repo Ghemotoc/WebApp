@@ -20,10 +20,16 @@ const plainReturn: SocialReturnAddress = { mode: null, errorCode: null, errorDes
 /**
  * A fake client: signed in or not, answering the two database functions as told.
  *
- * @param options - the session, finish_social_sign_up()'s answer and cancel_social_sign_up()'s error code
+ * @param options - the session, finish_social_sign_up()'s answer, cancel_social_sign_up()'s error code
+ *   and whether finish_staff_sign_in() says the account is staff (S1-E2-07c)
  * @returns the fake and the database functions it was asked to run
  */
-function fakeClient(options: { isSignedIn: boolean; finish?: unknown; cancelErrorCode?: string }) {
+function fakeClient(options: {
+  isSignedIn: boolean;
+  finish?: unknown;
+  cancelErrorCode?: string;
+  isStaff?: boolean;
+}) {
   const called: string[] = [];
   const client = {
     auth: {
@@ -35,6 +41,11 @@ function fakeClient(options: { isSignedIn: boolean; finish?: unknown; cancelErro
       called.push(name);
       if (name === 'finish_social_sign_up')
         return Promise.resolve({ data: options.finish, error: null });
+      if (name === 'finish_staff_sign_in')
+        return Promise.resolve({
+          data: options.isStaff === true ? 'staff' : 'not_staff',
+          error: null,
+        });
       const error =
         options.cancelErrorCode === undefined
           ? null
@@ -85,7 +96,7 @@ describe('the social return page', () => {
     window.sessionStorage.setItem('social-sign-up-answers', '{"handle":"ana"}');
     const { client, called } = fakeClient({ isSignedIn: true, finish: { outcome: 'ok' } });
     expect(await settleSocialReturn(client, plainReturn)).toEqual({ kind: 'go', to: '/' });
-    expect(called).toEqual(['finish_social_sign_up']);
+    expect(called).toEqual(['finish_staff_sign_in', 'finish_social_sign_up']);
   });
 
   it('cancels the account when a sign-up rule refuses, and says which rule', async () => {
@@ -95,7 +106,11 @@ describe('the social return page', () => {
       finish: { outcome: 'refused', rule: 'age' },
     });
     expect(await settleSocialReturn(client, plainReturn)).toEqual({ kind: 'refused', rule: 'age' });
-    expect(called).toEqual(['finish_social_sign_up', 'cancel_social_sign_up']);
+    expect(called).toEqual([
+      'finish_staff_sign_in',
+      'finish_social_sign_up',
+      'cancel_social_sign_up',
+    ]);
   });
 
   it('asks someone who never joined to join first', async () => {
@@ -109,6 +124,14 @@ describe('the social return page', () => {
   it('lets an account that is set up go home', async () => {
     const { client } = fakeClient({ isSignedIn: true, cancelErrorCode: '23514' });
     expect(await settleSocialReturn(client, plainReturn)).toEqual({ kind: 'go', to: '/' });
+  });
+
+  it('sends a staff account straight to the staff site, dropping kept answers (S1-E2-07c)', async () => {
+    window.sessionStorage.setItem('social-sign-up-answers', '{"handle":"ana"}');
+    const { client, called } = fakeClient({ isSignedIn: true, isStaff: true });
+    expect(await settleSocialReturn(client, plainReturn)).toEqual({ kind: 'go', to: '/staff' });
+    expect(called).toEqual(['finish_staff_sign_in']);
+    expect(window.sessionStorage.getItem('social-sign-up-answers')).toBeNull();
   });
 
   it('goes back to Settings after connecting from there', async () => {

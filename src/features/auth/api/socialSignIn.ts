@@ -29,7 +29,8 @@ export type SocialProvider = 'google' | 'apple' | 'azure';
 export const socialProviders: SocialProvider[] = ['google', 'apple', 'azure'];
 
 /** Which sign-up rule refused a provider sign-up (finish_social_sign_up()'s rule). */
-export type SocialSignUpRule = 'age' | 'market' | 'username' | 'invite' | 'terms' | 'other';
+export type SocialSignUpRule =
+  'age' | 'market' | 'username' | 'invite' | 'terms' | 'staff' | 'other';
 
 /** What finish_social_sign_up() answered. */
 export type SocialSignUpOutcome =

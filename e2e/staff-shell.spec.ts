@@ -4,7 +4,8 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request.
  * What it proves:
  * - a member at /staff sees "This part is for staff" and no staff menu, and a visitor is sent to
- *   log in; the database gives neither anything (the pgTAP test 040 proves the server side);
+ *   log in, with "Continue with Google" for team members (S1-E2-07c); the database gives neither
+ *   anything (the pgTAP test 040 proves the server side);
  * - each staff persona sees only the areas its role allows (architecture 1.8.3): owner and admin
  *   get Moderation (S1-E10-03a), Users (S1-E11-02, with Invites as its tab), Roles and Audit
  *   log (and Website, CMS-1b), the moderator gets Moderation and Users, support gets Users, the content editor gets
@@ -67,6 +68,12 @@ test.describe('admin shell (S1-E11-01)', () => {
       page.getByText('Log in with a staff account to open the admin site.'),
     ).toBeVisible();
     await expect(page.getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/sign-in');
+    // A team member's first Google sign-in makes their staff account (S1-E2-07c).
+    await expect(
+      page
+        .getByRole('group', { name: 'Sign in to the admin site' })
+        .getByRole('button', { name: /Google/ }),
+    ).toBeVisible();
   });
 
   test('each staff persona sees only the areas its role allows', async ({ browser }) => {

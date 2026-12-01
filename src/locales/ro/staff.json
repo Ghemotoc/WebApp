@@ -103,7 +103,10 @@
     "signed_out": "Conectează-te cu un cont de echipă ca să deschizi site-ul de administrare.",
     "not_staff": "Contul tău nu are un rol în echipă, așa că site-ul de administrare rămâne închis. Dacă lucrezi în echipă, cere unui proprietar sau administrator să dea un rol contului tău de echipă.",
     "signIn": "Conectare",
-    "goHome": "Mergi la Acasă"
+    "goHome": "Mergi la Acasă",
+    "googleHint": "Membrii echipei se conectează cu contul Google de pe adresa echipei. Prima conectare îți face contul de echipă.",
+    "googleGroup": "Conectare la site-ul de administrare",
+    "googleFailed": "Conectarea cu Google nu a putut porni. Încearcă din nou peste puțin timp; dacă se repetă, cere unui proprietar să verifice dacă e configurată conectarea cu Google."
   },
   "workspace": {
     "documentTitle": "Conectare cu Google · {{productName}}",

@@ -68,6 +68,7 @@ Every section, in the order it was built (QA-5, finding R4). Search this list fo
 - [Copied-work reports (S1-E10-08)](#copied-work-reports-s1-e10-08)
 - [The helplines for the reader's country (S1-E10-13a)](#the-helplines-for-the-readers-country-s1-e10-13a)
 - [Staff roles (S1-E2-07a)](#staff-roles-s1-e2-07a)
+- [Staff accounts on the staff domain (S1-E2-07c)](#staff-accounts-on-the-staff-domain-s1-e2-07c)
 - [Usernames and pen names (S1-E2-04)](#usernames-and-pen-names-s1-e2-04)
 - [Creating a story (S1-E3-01)](#creating-a-story-s1-e3-01)
 - [Story settings, deletion and the story page (S1-E3-05)](#story-settings-deletion-and-the-story-page-s1-e3-05)
@@ -1345,6 +1346,25 @@ staff_roles, staff_permissions, audit_log; account_state() answers staff_account
 ```
 
 On production, the first owner is made once with `bootstrap_first_owner()` from the SQL editor (it can't be called through the API). Staging and local databases don't need it: the seed's `owner` persona already holds the owner role, so the function refuses there. On staging, personal staff accounts (Robert's own, with the owner role, included) get their role from the `owner` persona at /staff/roles.
+
+## Staff accounts on the staff domain (S1-E2-07c)
+
+```
+/staff signed out (StaffAccessRefused) → "Continue with Google" → startSocialLogIn('google')
+/auth/social-return (SocialReturnPage) → api/socialReturn.ts                src/features/auth/
+  │  case 3c: api/staffSignIn.ts → finish_staff_sign_in(): on the first Google sign-in with a
+  │     Workspace account of the staff domain it makes the profile (<first name> + the setting
+  │     staff_handle_suffix, no year of birth, is_staff_account) → straight to /staff
+  │  the sign-up form asks is_staff_email() first and says "sign in on the admin site"
+  ▼
+…_s1_e2_07c_staff_accounts.sql
+  │  handle_new_auth_user(): a staff address can't sign up with a password or a link
+  │  is_staff(), staff_may(): a staff-domain account views staff_default_view_areas() only
+  │  account_state() → staff_account (read-only on the main site), report_item() refuses staff,
+  │  can_message() refuses a staff recipient, check_handle() refuses the staff ending
+```
+
+The domain lives only in the Vault secret `staff_email_domain` (ADR 0015); with no secret set, nothing here changes anything.
 
 ## Usernames and pen names (S1-E2-04)
 
