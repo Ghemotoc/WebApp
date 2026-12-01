@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T01:34Z",
+ "updated": "2026-12-01T02:04Z",
  "languages": {
   "de": {
    "works": 227,
@@ -39,9 +39,9 @@
   },
   "gl": {
    "works": 52,
-   "fetched": 0,
+   "fetched": 52,
    "missing": 0,
-   "not_tried_yet": 52,
+   "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {}
   },
@@ -73,33 +73,33 @@
   },
   "et": {
    "works": 68,
-   "fetched": 16,
+   "fetched": 68,
    "missing": 0,
-   "not_tried_yet": 52,
+   "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {}
   },
   "lv": {
    "works": 28,
-   "fetched": 0,
+   "fetched": 28,
    "missing": 0,
-   "not_tried_yet": 28,
+   "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {}
   },
   "lt": {
    "works": 50,
-   "fetched": 0,
+   "fetched": 50,
    "missing": 0,
-   "not_tried_yet": 50,
+   "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {}
   },
   "is": {
    "works": 18,
-   "fetched": 0,
+   "fetched": 18,
    "missing": 0,
-   "not_tried_yet": 18,
+   "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {}
   },
@@ -113,9 +113,9 @@
   },
   "cy": {
    "works": 13,
-   "fetched": 0,
+   "fetched": 13,
    "missing": 0,
-   "not_tried_yet": 13,
+   "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {}
   },
@@ -147,9 +147,9 @@
   },
   "br": {
    "works": 13,
-   "fetched": 0,
+   "fetched": 2,
    "missing": 0,
-   "not_tried_yet": 13,
+   "not_tried_yet": 11,
    "errors_logged": 0,
    "missing_reasons": {}
   },
@@ -197,9 +197,9 @@
   },
   "bg": {
    "works": 50,
-   "fetched": 0,
+   "fetched": 50,
    "missing": 0,
-   "not_tried_yet": 50,
+   "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {}
   },
@@ -239,9 +239,9 @@
   },
   "la": {
    "works": 24,
-   "fetched": 0,
+   "fetched": 24,
    "missing": 0,
-   "not_tried_yet": 24,
+   "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {}
   },
@@ -315,11 +315,13 @@
   },
   "tr": {
    "works": 27,
-   "fetched": 0,
-   "missing": 0,
-   "not_tried_yet": 27,
+   "fetched": 26,
+   "missing": 1,
+   "not_tried_yet": 0,
    "errors_logged": 0,
-   "missing_reasons": {}
+   "missing_reasons": {
+    "scan index": 1
+   }
   },
   "el": {
    "works": 143,
@@ -331,19 +333,21 @@
   },
   "grc": {
    "works": 14,
-   "fetched": 0,
+   "fetched": 14,
    "missing": 0,
-   "not_tried_yet": 14,
+   "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {}
   },
   "sq": {
    "works": 24,
-   "fetched": 0,
-   "missing": 0,
-   "not_tried_yet": 24,
+   "fetched": 22,
+   "missing": 2,
+   "not_tried_yet": 0,
    "errors_logged": 0,
-   "missing_reasons": {}
+   "missing_reasons": {
+    "scan index": 2
+   }
   },
   "ro": {
    "works": 11,
@@ -355,17 +359,17 @@
   },
   "az": {
    "works": 30,
-   "fetched": 0,
+   "fetched": 30,
    "missing": 0,
-   "not_tried_yet": 30,
+   "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {}
   },
   "eo": {
    "works": 14,
-   "fetched": 0,
+   "fetched": 14,
    "missing": 0,
-   "not_tried_yet": 14,
+   "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {}
   },
@@ -379,17 +383,19 @@
   },
   "hy": {
    "works": 51,
-   "fetched": 0,
-   "missing": 0,
-   "not_tried_yet": 51,
+   "fetched": 48,
+   "missing": 3,
+   "not_tried_yet": 0,
    "errors_logged": 0,
-   "missing_reasons": {}
+   "missing_reasons": {
+    "an author's page, not a work": 3
+   }
   },
   "ka": {
    "works": 27,
-   "fetched": 0,
+   "fetched": 27,
    "missing": 0,
-   "not_tried_yet": 27,
+   "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {}
   },
