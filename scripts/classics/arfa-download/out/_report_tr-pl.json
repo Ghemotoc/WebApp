@@ -20,13 +20,6 @@
    3291,
    530,
    "linked"
-  ],
-  [
-   "tr-pl-dywan-hafiz",
-   1,
-   7885,
-   1489,
-   "linked"
   ]
  ],
  "short": [
@@ -53,6 +46,11 @@
   [
    "tr-pl-moallaka-lebida-urywek",
    "held back: an excerpt (urywek) of Labid's ode, not the whole work; whole works only (Robert, 1 Dec 2026)",
+   ""
+  ],
+  [
+   "tr-pl-dywan-hafiz",
+   "held back: a selection, not the whole work; whole works only (Robert, 1 Dec 2026)",
    ""
   ],
   [
@@ -191,19 +189,14 @@
    "id": "tr-pl-kasyda-abulo-a",
    "chapter": "Kasyda (Abulołła)",
    "why": "Wikisource licence line removed"
-  },
-  {
-   "id": "tr-pl-dywan-hafiz",
-   "chapter": "I – XXI",
-   "why": "Wikisource licence line removed"
   }
  ],
  "summary": {
-  "built": 4,
-  "short": 7,
+  "built": 3,
+  "short": 8,
   "missing": 0,
   "rule_fails": 2,
-  "characters": 22072,
-  "words": 3703
+  "characters": 14187,
+  "words": 2214
  }
 }
