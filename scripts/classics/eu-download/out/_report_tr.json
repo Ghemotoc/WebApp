@@ -7,8 +7,8 @@
   ],
   [
    "tr-souvenir-of-youth",
-   1,
-   1771
+   9,
+   6774
   ],
   [
    "tr-the-grave",
@@ -23,12 +23,12 @@
   [
    "tr-winter-melodies",
    1,
-   1678
+   2695
   ],
   [
    "tr-the-broken-lute",
    22,
-   35672
+   35851
   ],
   [
    "tr-prometheus",
@@ -63,7 +63,7 @@
   [
    "tr-the-kaftan-with-pink-pearls",
    2,
-   20318
+   20928
   ],
   [
    "tr-the-martyr-who-would-not-give-his-head",
@@ -83,17 +83,17 @@
   [
    "tr-the-independence-march",
    1,
-   1971
+   2445
   ],
   [
    "tr-to-the-martyrs-of-gallipoli",
    1,
-   3852
+   4187
   ],
   [
    "tr-asm-s-generation",
    1,
-   3798
+   4236
   ],
   [
    "tr-seyfi-baba",
@@ -113,12 +113,17 @@
   [
    "tr-leyla-and-majnun",
    32,
-   214379
+   214558
   ],
   [
    "tr-the-water-ode",
    1,
    2924
+  ],
+  [
+   "tr-elegy-for-suleiman-the-magnificent",
+   1,
+   3322
   ]
  ],
  "short": [
@@ -126,11 +131,6 @@
    "tr-the-countryside",
    365,
    "Sahra"
-  ],
-  [
-   "tr-elegy-for-suleiman-the-magnificent",
-   0,
-   "Kanuni Mersiyesi"
   ]
  ],
  "missing": [

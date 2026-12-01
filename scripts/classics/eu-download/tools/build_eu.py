@@ -26,7 +26,10 @@ DROP_SUBPAGES = re.compile(r"^(ДО|Весь текст|Полный текст|
 # Wikisource's licence line at the foot of a page ("Tekst jest własnością publiczną ..."), not the author's text.
 LICENCE_LINE = re.compile(r"^.{0,80}(własnością publiczną|public domain|domaine public|gemeinfrei|dominio p[úu]blico|"
                           r"pubblico dominio|dom[íi]nio p[úu]blico|publiek domein|общественным достоянием|"
-                          r"общественное достояние).{0,220}$\n?", re.I | re.M)
+                          r"общественное достояние|јавном власништву|javnom vlasništvu|суспільному надбанні).{0,400}$\n?",
+                          re.I | re.M)
+# Serbian and Ukrainian Wikisource print their public-domain notice on every page; with tables kept
+# (1 Dec 2026) it came through on every chapter and made whole works look like two editions mixed.
 
 # Lines that name where the text came from, not the author's words: a scan note, a source or
 # "original here" line, an illustrator credit, a collected-works reference, a printer's imprint.
@@ -107,6 +110,8 @@ def repeated_paragraphs(chapters):
         for paragraph in body.split("\n\n"):
             paragraph = paragraph.strip()
             if len(paragraph) <= 200: continue
+            # A row of dots or dashes (an ellipsis line in verse) repeats by nature: not a second edition.
+            if len(re.sub(r"\W", "", paragraph)) < 20: continue
             if paragraph in seen: repeats += 1
             seen.add(paragraph)
     return repeats
@@ -158,9 +163,12 @@ def chapters_of(record, title, language):
         return None, False
     chapters = [(t, only_authors_text(LICENCE_LINE.sub("", b))) for t, b in chapters]
     chapters = [(t, b) for t, b in chapters if not NUMERALS_ONLY.match(b) and not NOTES_TITLE.match(t.strip())]
-    # A chapter that names Wikisource is an editor's page (an introduction, an overview of
-    # printings, a category list): it goes whole.
-    chapters = [(t, b) for t, b in chapters if not NAMES_WIKISOURCE.search(b)]
+    # A short chapter that names Wikisource is an editor's page (an introduction, an overview of
+    # printings, a category list): it goes whole. In a long chapter only the paragraphs that name
+    # Wikisource go, so one editor's line can't take a whole act with it (Emilia Galotti, 1 Dec 2026).
+    chapters = [(t, b) for t, b in chapters if not (NAMES_WIKISOURCE.search(b) and len(b.split()) < 800)]
+    chapters = [(t, "\n\n".join(p for p in b.split("\n\n") if not NAMES_WIKISOURCE.search(p)))
+                for t, b in chapters]
     # A footnotes page at the end of a part ("Deel 2, Voetnoot").
     chapters = [(t, b) for t, b in chapters if not re.search(r"(Voetnoot|Voetnoten|Fußnoten|Footnotes?)$", t.strip(), re.I)]
     chapters = [(t, b) for t, b in chapters if not b.lstrip().upper().startswith("ВАРИАНТЫ ТЕКСТА")]

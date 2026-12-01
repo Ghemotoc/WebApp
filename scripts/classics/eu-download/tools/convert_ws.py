@@ -200,8 +200,17 @@ def drop_hidden_text(soup):
         if HIDDEN_STYLE.search(style):
             node.decompose()
 
+def drop_editing_notes(soup):
+    """German Wikisource's box of editing rules ("Als Grundlage dienen die Editionsrichtlinien ...",
+    "Gesperrter Text wird kursiv wiedergegeben") is the editors', not the author's. Since verse in
+    tables is kept (1 Dec 2026), the box came through into the text, so it is removed here."""
+    for table in soup.find_all("table"):
+        if "Editionsrichtlinien" in table.get_text(" "):
+            table.decompose()
+
 def clean(html):
     soup = BeautifulSoup(html, "lxml")
+    drop_editing_notes(soup)
     drop_hidden_text(soup)
     join_drop_initials(soup)
     join_spaced_letters(soup)
@@ -356,6 +365,13 @@ def page_items(html, author_notes=False):
     soup = clean(html)
     root = soup.select_one(".mw-parser-output") or soup.body
     items = split_marked_paragraphs(merge_loose(walk(root, [])))
+    # German Wikisource opens a work with its editors' introduction and editing notes, then a
+    # heading "Text" where the author's words begin (Emilia Galotti, 1 Dec 2026): everything
+    # before that heading is the editors', so it goes, with the heading itself.
+    for index, item in enumerate(items):
+        if item[0] == "heading" and item[2].strip().lower() == "text":
+            items = items[index + 1:]
+            break
     # A page a person found is the author's own notes (Hugo's "NOTE." after Ruy Blas,
     # live-additions.csv) is kept whole: its own heading is not the start of footnotes.
     if author_notes:

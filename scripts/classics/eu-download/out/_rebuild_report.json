@@ -1,0 +1,1461 @@
+{
+ "before_works": 3796,
+ "after_works": 3857,
+ "note": "ar and fa packs left as they were (another thread replaces them)",
+ "gone": [
+  [
+   "bg-bay-ganyo",
+   "held by clean_packs: chapters in the wrong shape, rebuild by hand"
+  ],
+  [
+   "ca-a-little-book-of-verse",
+   "held by clean_packs: 1 of 2 chapters empty"
+  ],
+  [
+   "de-the-vampire",
+   "two editions mixed: the text repeats"
+  ],
+  [
+   "es-from-the-river-plate-to-niagara",
+   "held by clean_packs: 8 scan pages not transcluded"
+  ],
+  [
+   "fr-monsieur-dominique",
+   "held by clean_packs: 4 scan pages not transcluded; 5 scan pages not transcluded; 7 scan pages not transcluded"
+  ],
+  [
+   "fr-nietzschean",
+   "held by clean_packs: 4 scan pages not transcluded"
+  ],
+  [
+   "fr-the-characters",
+   "held by clean_packs: 12 scan pages not transcluded"
+  ],
+  [
+   "fr-turcaret",
+   "held by clean_packs: 8 scan pages not transcluded"
+  ],
+  [
+   "gl-the-fountain-of-the-oath",
+   "only 57 characters came out"
+  ],
+  [
+   "it-marco-visconti",
+   "held by clean_packs: 1 scan pages not transcluded; 2 scan pages not transcluded; 3 scan pages not transcluded; 4 scan pages not transcluded; 5 scan pages not transcluded; 6 scan pages not transcluded"
+  ],
+  [
+   "ka-samanishvili-s-stepmother",
+   "held by clean_packs: 1 of 3 chapters empty"
+  ],
+  [
+   "ka-solomon-isakich-mejghanuashvili",
+   "held by clean_packs: 1 of 3 chapters empty"
+  ],
+  [
+   "nl-emblems-of-morals-and-love",
+   "held by clean_packs: 12 scan pages not transcluded"
+  ],
+  [
+   "nl-pallieter",
+   "held by clean_packs: 2 scan pages not transcluded"
+  ],
+  [
+   "pt-pilgrimage",
+   "held by clean_packs: 1 scan pages not transcluded"
+  ],
+  [
+   "pt-the-crime-of-father-amaro",
+   "held by clean_packs: 1 scan pages not transcluded"
+  ],
+  [
+   "pt-the-guarani",
+   "held by clean_packs: 1 scan pages not transcluded"
+  ],
+  [
+   "pt-the-nobles-of-the-moorish-house",
+   "held by clean_packs: 10 scan pages not transcluded; 12 scan pages not transcluded; 14 scan pages not transcluded; 15 scan pages not transcluded; 16 scan pages not transcluded; 7 scan pages not transcluded; 8 scan pages not transcluded"
+  ],
+  [
+   "sk-two-days-in-chujava",
+   "held by clean_packs: 1 of 3 chapters empty"
+  ],
+  [
+   "sr-a-christmas-story",
+   "held by clean_packs: 1 of 2 chapters empty"
+  ],
+  [
+   "sr-a-modern-uprising",
+   "held by clean_packs: 1 of 2 chapters empty"
+  ],
+  [
+   "sr-i-do-not-understand",
+   "held by clean_packs: 1 of 2 chapters empty"
+  ],
+  [
+   "sr-the-abolition-of-passions",
+   "held by clean_packs: 1 of 2 chapters empty"
+  ],
+  [
+   "sr-the-metropolitan-s-tomcat",
+   "held by clean_packs: 1 of 2 chapters empty"
+  ],
+  [
+   "tr-the-mace",
+   "held by clean_packs: 1 of 2 chapters empty"
+  ],
+  [
+   "uk--38",
+   "not built"
+  ],
+  [
+   "uk--390",
+   "not built"
+  ],
+  [
+   "uk--47",
+   "not built"
+  ],
+  [
+   "uk--567",
+   "not built"
+  ],
+  [
+   "uk-pantalakha-and-other-stories",
+   "held by clean_packs: 1 of 3 chapters empty"
+  ]
+ ],
+ "new": [
+  "be--134",
+  "be--142",
+  "be--16",
+  "be--164",
+  "be--167",
+  "be--168",
+  "be--169",
+  "be--17",
+  "be--173",
+  "be--18",
+  "be--20",
+  "be--203",
+  "be--210",
+  "be--214",
+  "be--27",
+  "be--39",
+  "be--4",
+  "be--40",
+  "be--42",
+  "be--43",
+  "be--51",
+  "be--54",
+  "be--89",
+  "be--95",
+  "be--97",
+  "be-1903",
+  "be-a-dream-in-the-marsh",
+  "be-dumka-chopka-z-okolic-witebska-na-odgos-wolnosci-1911",
+  "be-hapon",
+  "be-hutarka-ab-tom-jakaja-maja-byc-ziamla-i-wola-sielskamu-narod",
+  "be-petals",
+  "be-rebel-belarus",
+  "be-the-belarusian-fiddle",
+  "be-the-cross-for-freedom",
+  "be-the-gusli-player",
+  "be-under-the-native-sky",
+  "be-wiersy",
+  "ca-a-simpleton-from-the-basket",
+  "ca-a-wedding-in-picanya",
+  "ca-ephraim",
+  "ca-etchings-village-customs",
+  "ca-fresh-eggs",
+  "ca-the-best-argument-is-the-blunderbuss",
+  "ca-the-dance-of-saint-francis",
+  "ca-the-end-of-serrallonga",
+  "ca-the-north-wind",
+  "ca-the-sausage-of-liberty",
+  "ca-the-sun-of-russafa",
+  "ca-the-wheat-festival",
+  "ca-three-strangers-from-madrid",
+  "ca-visanteta-s-virtue-and-the-mayor-of-favara",
+  "de-in-the-old-world",
+  "de-the-castle",
+  "de-the-sandman",
+  "de-the-stechlin",
+  "el-attic-breezes",
+  "es-a-friend-unto-death",
+  "es-adonis-and-venus",
+  "es-don-alvaro-or-the-force-of-fate",
+  "es-exemplary-novels",
+  "es-land-and-liberty",
+  "es-love-after-death",
+  "es-love-for-reasons-of-state",
+  "es-national-anthem-of-chile",
+  "es-secret-vengeance-for-secret-insult",
+  "es-the-devotion-to-the-cross",
+  "es-the-dog-in-the-manger",
+  "es-the-knight-from-olmedo",
+  "es-the-labyrinth-of-crete",
+  "es-the-phantom-gallant",
+  "es-the-trickster-of-seville",
+  "es-to-love-serve-and-wait",
+  "hr-fishing-and-fishermen-s-talk",
+  "hr-hymn-to-liberty",
+  "hu-national-song",
+  "mk-macedonia-and-slavdom",
+  "mk-macedonian-culture",
+  "mk-on-macedonian-matters",
+  "mk-result",
+  "pl-dark-forces",
+  "pl-helenka-s-name-day-gift",
+  "pl-misunderstanding",
+  "pl-sukowski",
+  "pl-the-fireman-s-love",
+  "pl-the-four-of-them",
+  "pl-the-man",
+  "pl-the-wedding",
+  "pl-trained-souls",
+  "tr-elegy-for-suleiman-the-magnificent",
+  "tt-great-sins",
+  "tt-thousands-or-the-beautiful-girl-khadicha"
+ ],
+ "changed_over_5_percent": [
+  {
+   "id": "de-fantasy-pieces-in-callot-s-manner",
+   "now_id": "de-fantasy-pieces-in-callot-s-manner",
+   "words_before": 347,
+   "words_after": 166
+  },
+  {
+   "id": "az-if-not-that-one-then-this-one",
+   "now_id": "az-if-not-that-one-then-this-one",
+   "words_before": 13531,
+   "words_after": 9036
+  },
+  {
+   "id": "az-leyli-and-majnun-opera-libretto",
+   "now_id": "az-leyli-and-majnun-opera-libretto",
+   "words_before": 4389,
+   "words_after": 3174
+  },
+  {
+   "id": "az-shah-abbas-and-khurshid-banu",
+   "now_id": "az-shah-abbas-and-khurshid-banu",
+   "words_before": 7707,
+   "words_after": 5646
+  },
+  {
+   "id": "az-the-miser-haji-gara",
+   "now_id": "az-the-miser-haji-gara",
+   "words_before": 18251,
+   "words_after": 13466
+  },
+  {
+   "id": "az-afat",
+   "now_id": "az-afat",
+   "words_before": 11850,
+   "words_after": 8774
+  },
+  {
+   "id": "az-the-prince",
+   "now_id": "az-the-prince",
+   "words_before": 12761,
+   "words_after": 9672
+  },
+  {
+   "id": "az-the-cloth-peddler",
+   "now_id": "az-the-cloth-peddler",
+   "words_before": 12094,
+   "words_after": 9206
+  },
+  {
+   "id": "az-lame-timur",
+   "now_id": "az-lame-timur",
+   "words_before": 17205,
+   "words_after": 13108
+  },
+  {
+   "id": "az-the-dead",
+   "now_id": "az-the-dead",
+   "words_before": 16260,
+   "words_after": 12516
+  },
+  {
+   "id": "az-asli-and-karam-libretto",
+   "now_id": "az-asli-and-karam-libretto",
+   "words_before": 6253,
+   "words_after": 4944
+  },
+  {
+   "id": "uk-the-possessed",
+   "now_id": "uk-the-possessed",
+   "words_before": 4149,
+   "words_after": 3328
+  },
+  {
+   "id": "az-maral",
+   "now_id": "az-maral",
+   "words_before": 12118,
+   "words_after": 9829
+  },
+  {
+   "id": "uk--629",
+   "now_id": "uk-ditkam",
+   "words_before": 580,
+   "words_after": 481
+  },
+  {
+   "id": "az-agha-mohammad-shah-qajar",
+   "now_id": "az-agha-mohammad-shah-qajar",
+   "words_before": 5472,
+   "words_after": 4636
+  },
+  {
+   "id": "uk--525",
+   "now_id": "uk-baiky",
+   "words_before": 4373,
+   "words_after": 3720
+  },
+  {
+   "id": "uk--217",
+   "now_id": "uk-zaspiv",
+   "words_before": 2742,
+   "words_after": 2335
+  },
+  {
+   "id": "uk--218",
+   "now_id": "uk-nepokhytnomu",
+   "words_before": 614,
+   "words_after": 526
+  },
+  {
+   "id": "az-the-bear-that-caught-the-robber",
+   "now_id": "az-the-bear-that-caught-the-robber",
+   "words_before": 9295,
+   "words_after": 8074
+  },
+  {
+   "id": "uk--440",
+   "now_id": "uk-prorosten",
+   "words_before": 2924,
+   "words_after": 2561
+  },
+  {
+   "id": "hu-habador",
+   "now_id": "hu-habador",
+   "words_before": 5072,
+   "words_after": 4451
+  },
+  {
+   "id": "uk--389",
+   "now_id": "uk-zbirka-vybranykh-virshiv",
+   "words_before": 4278,
+   "words_after": 3761
+  },
+  {
+   "id": "uk-blows-of-the-hammer-and-the-heart",
+   "now_id": "uk-blows-of-the-hammer-and-the-heart",
+   "words_before": 857,
+   "words_after": 758
+  },
+  {
+   "id": "uk-output",
+   "now_id": "uk-output",
+   "words_before": 5187,
+   "words_after": 4604
+  },
+  {
+   "id": "uk--383",
+   "now_id": "uk-proloh-do-komuny",
+   "words_before": 1470,
+   "words_after": 1305
+  },
+  {
+   "id": "uk--219",
+   "now_id": "uk-revoliutsiia",
+   "words_before": 894,
+   "words_after": 795
+  },
+  {
+   "id": "uk--2",
+   "now_id": "uk-ranni-virshi",
+   "words_before": 1102,
+   "words_after": 981
+  },
+  {
+   "id": "fr-polyphemus",
+   "now_id": "fr-polyphemus",
+   "words_before": 8675,
+   "words_after": 7866
+  },
+  {
+   "id": "az-sheyda",
+   "now_id": "az-sheyda",
+   "words_before": 8696,
+   "words_after": 7887
+  },
+  {
+   "id": "uk--597",
+   "now_id": "uk-veseli-virshi",
+   "words_before": 3239,
+   "words_after": 2942
+  },
+  {
+   "id": "uk-joy-embraced-sorrow",
+   "now_id": "uk-joy-embraced-sorrow",
+   "words_before": 9641,
+   "words_after": 8759
+  },
+  {
+   "id": "uk--529",
+   "now_id": "uk-dolia-perespivy-pavla-hraba",
+   "words_before": 13337,
+   "words_after": 12156
+  },
+  {
+   "id": "de-fairy-tale-almanac-for-1826-the-caravan",
+   "now_id": "de-fairy-tale-almanac-for-1826-the-caravan",
+   "words_before": 657,
+   "words_after": 600
+  },
+  {
+   "id": "uk--596",
+   "now_id": "uk-povna-zbirka-veselykh-virshiv",
+   "words_before": 27894,
+   "words_after": 25537
+  },
+  {
+   "id": "uk-the-forest-song",
+   "now_id": "uk-the-forest-song",
+   "words_before": 16987,
+   "words_after": 15557
+  },
+  {
+   "id": "uk-futur-extra",
+   "now_id": "uk-futur-extra",
+   "words_before": 3876,
+   "words_after": 3557
+  },
+  {
+   "id": "uk--599",
+   "now_id": "uk-spivomovky-vybir",
+   "words_before": 4709,
+   "words_after": 4324
+  },
+  {
+   "id": "uk-witty-verses",
+   "now_id": "uk-witty-verses",
+   "words_before": 4709,
+   "words_after": 4324
+  },
+  {
+   "id": "uk-withered-leaves",
+   "now_id": "uk-withered-leaves",
+   "words_before": 9400,
+   "words_after": 8672
+  },
+  {
+   "id": "az-the-vizier-of-the-khan-of-lankaran",
+   "now_id": "az-the-vizier-of-the-khan-of-lankaran",
+   "words_before": 7079,
+   "words_after": 6542
+  },
+  {
+   "id": "uk--463",
+   "now_id": "uk-za-vsikh-skazhu",
+   "words_before": 3795,
+   "words_after": 3508
+  },
+  {
+   "id": "uk--516",
+   "now_id": "uk-vybir-poezii",
+   "words_before": 3018,
+   "words_after": 2798
+  },
+  {
+   "id": "uk--563",
+   "now_id": "uk-v-svichadi-plesa",
+   "words_before": 4410,
+   "words_after": 4118
+  },
+  {
+   "id": "uk-little-russian-fables",
+   "now_id": "uk-little-russian-fables",
+   "words_before": 4397,
+   "words_after": 4111
+  },
+  {
+   "id": "uk--616",
+   "now_id": "uk-moiemu-kraiu",
+   "words_before": 4412,
+   "words_after": 4140
+  },
+  {
+   "id": "fr-ruy-blas",
+   "now_id": "fr-ruy-blas",
+   "words_before": 34612,
+   "words_after": 32545
+  },
+  {
+   "id": "et-hats-off",
+   "now_id": "et-hats-off",
+   "words_before": 169,
+   "words_after": 159
+  },
+  {
+   "id": "uk-to-ukraine-poems-1885-1906",
+   "now_id": "uk-to-ukraine-poems-1885-1906",
+   "words_before": 3567,
+   "words_after": 3369
+  },
+  {
+   "id": "uk-fables",
+   "now_id": "uk-fables",
+   "words_before": 7640,
+   "words_after": 7233
+  },
+  {
+   "id": "az-the-prophet",
+   "now_id": "az-the-prophet",
+   "words_before": 14880,
+   "words_after": 14094
+  },
+  {
+   "id": "fr-the-golden-chain",
+   "now_id": "fr-the-golden-chain",
+   "words_before": 3295,
+   "words_after": 3123
+  },
+  {
+   "id": "uk--302",
+   "now_id": "uk-obrii",
+   "words_before": 4992,
+   "words_after": 4735
+  },
+  {
+   "id": "uk--8",
+   "now_id": "uk-dobryden-lenin",
+   "words_before": 1468,
+   "words_after": 1542
+  },
+  {
+   "id": "uk--36",
+   "now_id": "uk-ubohyi-ta-bahatyi-i-divka-chorniavka-bezshchasnyi-danylo-i-r",
+   "words_before": 6119,
+   "words_after": 6429
+  },
+  {
+   "id": "fr-the-marriage-of-loti",
+   "now_id": "fr-the-marriage-of-loti",
+   "words_before": 47757,
+   "words_after": 50183
+  },
+  {
+   "id": "uk--28",
+   "now_id": "uk-zhnyva-dospily",
+   "words_before": 1762,
+   "words_after": 1854
+  },
+  {
+   "id": "uk--546",
+   "now_id": "uk-kuban",
+   "words_before": 21779,
+   "words_after": 22931
+  },
+  {
+   "id": "pl-from-the-exceptions-in-the-twilight-of-faith",
+   "now_id": "pl-from-the-exceptions-in-the-twilight-of-faith",
+   "words_before": 19950,
+   "words_after": 21030
+  },
+  {
+   "id": "uk--499",
+   "now_id": "uk-moia-populiarnist-ta-ynshi-opovidania",
+   "words_before": 42489,
+   "words_after": 44828
+  },
+  {
+   "id": "pl-achilleis",
+   "now_id": "pl-achilleis",
+   "words_before": 18630,
+   "words_after": 19669
+  },
+  {
+   "id": "ca-atlantis",
+   "now_id": "ca-atlantis",
+   "words_before": 24308,
+   "words_after": 25747
+  },
+  {
+   "id": "sq-lament-on-naim-frasheri-s-grave",
+   "now_id": "sq-lament-on-naim-frasheri-s-grave",
+   "words_before": 201,
+   "words_after": 213
+  },
+  {
+   "id": "fi-surullinen-jalkimuisto-corkiast-oppenest-herrasi-doctor-joha",
+   "now_id": "fi-surullinen-jalkimuisto-corkiast-oppenest-herrasi-doctor-joha",
+   "words_before": 741,
+   "words_after": 788
+  },
+  {
+   "id": "lt-bighead-the-dog",
+   "now_id": "lt-bighead-the-dog",
+   "words_before": 218,
+   "words_after": 232
+  },
+  {
+   "id": "pl-staska",
+   "now_id": "pl-staska",
+   "words_before": 20323,
+   "words_after": 21629
+  },
+  {
+   "id": "pl-on-the-edge",
+   "now_id": "pl-on-the-edge",
+   "words_before": 47276,
+   "words_after": 50343
+  },
+  {
+   "id": "be--104",
+   "now_id": "be-taras-na-parnase",
+   "words_before": 230,
+   "words_after": 245
+  },
+  {
+   "id": "be--144",
+   "now_id": "be-adnoichy-viasnoiu",
+   "words_before": 950,
+   "words_after": 1012
+  },
+  {
+   "id": "uk--274",
+   "now_id": "uk-zakvitchanyi-son",
+   "words_before": 1308,
+   "words_after": 1402
+  },
+  {
+   "id": "lt-he-and-she",
+   "now_id": "lt-he-and-she",
+   "words_before": 233,
+   "words_after": 250
+  },
+  {
+   "id": "bg-struggle",
+   "now_id": "bg-struggle",
+   "words_before": 339,
+   "words_after": 364
+  },
+  {
+   "id": "be--38",
+   "now_id": "be-aliosha",
+   "words_before": 8925,
+   "words_after": 9590
+  },
+  {
+   "id": "be-the-barrow",
+   "now_id": "be-the-barrow",
+   "words_before": 120,
+   "words_after": 129
+  },
+  {
+   "id": "uk--510",
+   "now_id": "uk-duma-pralisu",
+   "words_before": 41128,
+   "words_after": 44221
+  },
+  {
+   "id": "tr-to-the-martyrs-of-gallipoli",
+   "now_id": "tr-to-the-martyrs-of-gallipoli",
+   "words_before": 528,
+   "words_after": 569
+  },
+  {
+   "id": "it-songs",
+   "now_id": "it-songs",
+   "words_before": 38099,
+   "words_after": 41092
+  },
+  {
+   "id": "uk--623",
+   "now_id": "uk-chervoni-parostky",
+   "words_before": 3922,
+   "words_after": 4231
+  },
+  {
+   "id": "sr-on-lipar",
+   "now_id": "sr-on-lipar",
+   "words_before": 152,
+   "words_after": 164
+  },
+  {
+   "id": "sr-fatherland",
+   "now_id": "sr-fatherland",
+   "words_before": 150,
+   "words_after": 162
+  },
+  {
+   "id": "bg-farewell-1868",
+   "now_id": "bg-farewell-1868",
+   "words_before": 611,
+   "words_after": 660
+  },
+  {
+   "id": "uk-blue-etudes",
+   "now_id": "uk-blue-etudes",
+   "words_before": 36208,
+   "words_after": 39113
+  },
+  {
+   "id": "uk-towards-dawn",
+   "now_id": "uk-towards-dawn",
+   "words_before": 35755,
+   "words_after": 38783
+  },
+  {
+   "id": "be--179",
+   "now_id": "be-hei-ha-razam-khloptsy",
+   "words_before": 105,
+   "words_after": 114
+  },
+  {
+   "id": "cs-in-the-shade-of-the-linden",
+   "now_id": "cs-in-the-shade-of-the-linden",
+   "words_before": 11993,
+   "words_after": 13027
+  },
+  {
+   "id": "pl-four-novellas",
+   "now_id": "pl-four-novellas",
+   "words_before": 59253,
+   "words_after": 64535
+  },
+  {
+   "id": "bg-hadzhi-dimitar",
+   "now_id": "bg-hadzhi-dimitar",
+   "words_before": 277,
+   "words_after": 302
+  },
+  {
+   "id": "be-the-chase",
+   "now_id": "be-the-chase",
+   "words_before": 140,
+   "words_after": 153
+  },
+  {
+   "id": "uk-notes-of-a-snub-nosed-mephistopheles",
+   "now_id": "uk-notes-of-a-snub-nosed-mephistopheles",
+   "words_before": 73065,
+   "words_after": 80172
+  },
+  {
+   "id": "bg-the-lilac-smelt-sweet-to-me",
+   "now_id": "bg-the-lilac-smelt-sweet-to-me",
+   "words_before": 285,
+   "words_after": 313
+  },
+  {
+   "id": "nl-the-blue-foot",
+   "now_id": "nl-the-blue-foot",
+   "words_before": 212,
+   "words_after": 233
+  },
+  {
+   "id": "mk-longing-for-the-south",
+   "now_id": "mk-longing-for-the-south",
+   "words_before": 202,
+   "words_after": 223
+  },
+  {
+   "id": "uk--157",
+   "now_id": "uk-harmoniia-i-svynushnyk",
+   "words_before": 19395,
+   "words_after": 21434
+  },
+  {
+   "id": "tr-asm-s-generation",
+   "now_id": "tr-asm-s-generation",
+   "words_before": 523,
+   "words_after": 580
+  },
+  {
+   "id": "bg-the-forest-traveller",
+   "now_id": "bg-the-forest-traveller",
+   "words_before": 291,
+   "words_after": 323
+  },
+  {
+   "id": "uk-the-insurgents-and-other-stories",
+   "now_id": "uk-the-insurgents-and-other-stories",
+   "words_before": 10977,
+   "words_after": 12187
+  },
+  {
+   "id": "ca-the-inhabitants-of-the-moon",
+   "now_id": "ca-the-inhabitants-of-the-moon",
+   "words_before": 22391,
+   "words_after": 24889
+  },
+  {
+   "id": "be--50",
+   "now_id": "be-da-perapiolki",
+   "words_before": 113,
+   "words_after": 126
+  },
+  {
+   "id": "pl-under-the-law",
+   "now_id": "pl-under-the-law",
+   "words_before": 30818,
+   "words_after": 34455
+  },
+  {
+   "id": "uk-1927",
+   "now_id": "uk-1927",
+   "words_before": 52840,
+   "words_after": 59112
+  },
+  {
+   "id": "fi-ukosta-ja-akasta-jotka-vaihtoivat-askareita",
+   "now_id": "fi-ukosta-ja-akasta-jotka-vaihtoivat-askareita",
+   "words_before": 384,
+   "words_after": 430
+  },
+  {
+   "id": "uk--211",
+   "now_id": "uk-palii-mai",
+   "words_before": 5145,
+   "words_after": 5801
+  },
+  {
+   "id": "lt-the-glory-of-the-samogitians",
+   "now_id": "lt-the-glory-of-the-samogitians",
+   "words_before": 149,
+   "words_after": 168
+  },
+  {
+   "id": "uk--226",
+   "now_id": "uk-matura",
+   "words_before": 10903,
+   "words_after": 12312
+  },
+  {
+   "id": "sl-a-wreath-of-sonnets",
+   "now_id": "sl-a-wreath-of-sonnets",
+   "words_before": 1238,
+   "words_after": 1398
+  },
+  {
+   "id": "uk-pre-dawn-symphonies",
+   "now_id": "uk-pre-dawn-symphonies",
+   "words_before": 5612,
+   "words_after": 6341
+  },
+  {
+   "id": "ca-dog-and-cat",
+   "now_id": "ca-dog-and-cat",
+   "words_before": 4716,
+   "words_after": 5344
+  },
+  {
+   "id": "mk-to-be-a-human",
+   "now_id": "mk-to-be-a-human",
+   "words_before": 157,
+   "words_after": 178
+  },
+  {
+   "id": "tt-the-hay-market-or-the-new-kisekbash",
+   "now_id": "tt-the-hay-market-or-the-new-kisekbash",
+   "words_before": 2053,
+   "words_after": 2328
+  },
+  {
+   "id": "lt-the-aitvaras-spirits",
+   "now_id": "lt-the-aitvaras-spirits",
+   "words_before": 148,
+   "words_after": 168
+  },
+  {
+   "id": "bg-my-prayer",
+   "now_id": "bg-my-prayer",
+   "words_before": 183,
+   "words_after": 208
+  },
+  {
+   "id": "be--111",
+   "now_id": "be-maryska-charnabreva-halubka-maia",
+   "words_before": 64,
+   "words_after": 73
+  },
+  {
+   "id": "uk-the-horses-are-not-to-blame",
+   "now_id": "uk-the-horses-are-not-to-blame",
+   "words_before": 5460,
+   "words_after": 6266
+  },
+  {
+   "id": "lt-the-horse-and-the-bear",
+   "now_id": "lt-the-horse-and-the-bear",
+   "words_before": 147,
+   "words_after": 169
+  },
+  {
+   "id": "uk--520",
+   "now_id": "uk-shchuri",
+   "words_before": 2662,
+   "words_after": 3065
+  },
+  {
+   "id": "uk-i-romance",
+   "now_id": "uk-i-romance",
+   "words_before": 4722,
+   "words_after": 5450
+  },
+  {
+   "id": "ca-holloway-s-pills",
+   "now_id": "ca-holloway-s-pills",
+   "words_before": 6012,
+   "words_after": 7001
+  },
+  {
+   "id": "ca-the-civil-war",
+   "now_id": "ca-the-civil-war",
+   "words_before": 4955,
+   "words_after": 5833
+  },
+  {
+   "id": "lt-the-eagle-king-of-birds-and-the-cunning-of-the-wren",
+   "now_id": "lt-the-eagle-king-of-birds-and-the-cunning-of-the-wren",
+   "words_before": 140,
+   "words_after": 165
+  },
+  {
+   "id": "pl-ultimus",
+   "now_id": "pl-ultimus",
+   "words_before": 7932,
+   "words_after": 9354
+  },
+  {
+   "id": "ca-the-death-of-nero",
+   "now_id": "ca-the-death-of-nero",
+   "words_before": 3028,
+   "words_after": 3612
+  },
+  {
+   "id": "be-rusaki",
+   "now_id": "be-rusaki",
+   "words_before": 2114,
+   "words_after": 2541
+  },
+  {
+   "id": "sr-god-of-justice",
+   "now_id": "sr-god-of-justice",
+   "words_before": 167,
+   "words_after": 201
+  },
+  {
+   "id": "lt-the-fox-and-the-raven",
+   "now_id": "lt-the-fox-and-the-raven",
+   "words_before": 78,
+   "words_after": 94
+  },
+  {
+   "id": "uk-in-the-electric-age",
+   "now_id": "uk-in-the-electric-age",
+   "words_before": 1070,
+   "words_after": 1301
+  },
+  {
+   "id": "lt-the-man-and-the-lion",
+   "now_id": "lt-the-man-and-the-lion",
+   "words_before": 101,
+   "words_after": 123
+  },
+  {
+   "id": "uk--600",
+   "now_id": "uk-pryvezeno-zillia-z-trokh-hir-na-vesillia",
+   "words_before": 1415,
+   "words_after": 1733
+  },
+  {
+   "id": "cs-a-bouquet",
+   "now_id": "cs-a-bouquet",
+   "words_before": 12954,
+   "words_after": 15877
+  },
+  {
+   "id": "tr-the-independence-march",
+   "now_id": "tr-the-independence-march",
+   "words_before": 271,
+   "words_after": 335
+  },
+  {
+   "id": "bg-the-hanging-of-vasil-levski",
+   "now_id": "bg-the-hanging-of-vasil-levski",
+   "words_before": 255,
+   "words_after": 317
+  },
+  {
+   "id": "de-max-and-moritz",
+   "now_id": "de-max-and-moritz",
+   "words_before": 1688,
+   "words_after": 2132
+  },
+  {
+   "id": "uk-kobzar",
+   "now_id": "uk-kobzar",
+   "words_before": 5377,
+   "words_after": 6846
+  },
+  {
+   "id": "lt-the-fox-and-the-geese",
+   "now_id": "lt-the-fox-and-the-geese",
+   "words_before": 57,
+   "words_after": 73
+  },
+  {
+   "id": "bg-to-my-mother",
+   "now_id": "bg-to-my-mother",
+   "words_before": 190,
+   "words_after": 244
+  },
+  {
+   "id": "tt-shurale",
+   "now_id": "tt-shurale",
+   "words_before": 937,
+   "words_after": 1212
+  },
+  {
+   "id": "uk--617",
+   "now_id": "uk-za-kozatskym-khlibom",
+   "words_before": 10749,
+   "words_after": 14166
+  },
+  {
+   "id": "bg-maritsa-rushes",
+   "now_id": "bg-maritsa-rushes",
+   "words_before": 77,
+   "words_after": 102
+  },
+  {
+   "id": "be-chutara-ra-chutara",
+   "now_id": "be-chutara-ra-chutara",
+   "words_before": 426,
+   "words_after": 565
+  },
+  {
+   "id": "he-the-story-of-samson",
+   "now_id": "he-the-story-of-samson",
+   "words_before": 7199,
+   "words_after": 10103
+  },
+  {
+   "id": "sl-a-toast",
+   "now_id": "sl-a-toast",
+   "words_before": 225,
+   "words_after": 321
+  },
+  {
+   "id": "es-the-devil-s-challenge",
+   "now_id": "es-the-devil-s-challenge",
+   "words_before": 9311,
+   "words_after": 13416
+  },
+  {
+   "id": "es-fuenteovejuna",
+   "now_id": "es-fuenteovejuna",
+   "words_before": 8988,
+   "words_after": 13316
+  },
+  {
+   "id": "pl-a-woman-without-blemish",
+   "now_id": "pl-a-woman-without-blemish",
+   "words_before": 12796,
+   "words_after": 19526
+  },
+  {
+   "id": "pl-the-carpathian-highlanders",
+   "now_id": "pl-the-carpathian-highlanders",
+   "words_before": 8000,
+   "words_after": 12230
+  },
+  {
+   "id": "tr-winter-melodies",
+   "now_id": "tr-winter-melodies",
+   "words_before": 241,
+   "words_after": 372
+  },
+  {
+   "id": "ca-flowers-of-the-road",
+   "now_id": "ca-flowers-of-the-road",
+   "words_before": 2482,
+   "words_after": 4019
+  },
+  {
+   "id": "uk--602",
+   "now_id": "uk-hamaliia",
+   "words_before": 446,
+   "words_after": 758
+  },
+  {
+   "id": "pl-dabrowski-s-mazurka",
+   "now_id": "pl-dabrowski-s-mazurka",
+   "words_before": 117,
+   "words_after": 204
+  },
+  {
+   "id": "el-words-from-the-prow",
+   "now_id": "el-words-from-the-prow",
+   "words_before": 59,
+   "words_after": 110
+  },
+  {
+   "id": "is-iceland",
+   "now_id": "is-iceland",
+   "words_before": 126,
+   "words_after": 249
+  },
+  {
+   "id": "pl-jojne-firukes",
+   "now_id": "pl-jojne-firukes",
+   "words_before": 11085,
+   "words_after": 22014
+  },
+  {
+   "id": "sr-seventy-anecdotes",
+   "now_id": "sr-seventy-anecdotes",
+   "words_before": 524,
+   "words_after": 1056
+  },
+  {
+   "id": "tt-a-pair-of-horses",
+   "now_id": "tt-a-pair-of-horses",
+   "words_before": 264,
+   "words_after": 539
+  },
+  {
+   "id": "tt-what-i-remember",
+   "now_id": "tt-what-i-remember",
+   "words_before": 2320,
+   "words_after": 4785
+  },
+  {
+   "id": "uk--603",
+   "now_id": "uk-tarasova-nich",
+   "words_before": 460,
+   "words_after": 951
+  },
+  {
+   "id": "pl-kaska-the-caryatid-2",
+   "now_id": "pl-kaska-the-caryatid-2",
+   "words_before": 9877,
+   "words_after": 22526
+  },
+  {
+   "id": "pl-maka-szwarcenkopf",
+   "now_id": "pl-maka-szwarcenkopf",
+   "words_before": 8893,
+   "words_after": 20738
+  },
+  {
+   "id": "pl-the-distance-race",
+   "now_id": "pl-the-distance-race",
+   "words_before": 5451,
+   "words_after": 13207
+  },
+  {
+   "id": "uk-the-bewitched-woman",
+   "now_id": "uk-the-bewitched-woman",
+   "words_before": 365,
+   "words_after": 959
+  },
+  {
+   "id": "be--159",
+   "now_id": "be-belorusskii-nyshchenskii-lazar",
+   "words_before": 532,
+   "words_after": 1520
+  },
+  {
+   "id": "pl-i-shall-become-whiter-than-snow",
+   "now_id": "pl-i-shall-become-whiter-than-snow",
+   "words_before": 5172,
+   "words_after": 15961
+  },
+  {
+   "id": "pl-siberia",
+   "now_id": "pl-siberia",
+   "words_before": 8462,
+   "words_after": 26152
+  },
+  {
+   "id": "be--160",
+   "now_id": "be-belorusskiia-narodnyia-pesny",
+   "words_before": 6784,
+   "words_after": 24496
+  },
+  {
+   "id": "tr-souvenir-of-youth",
+   "now_id": "tr-souvenir-of-youth",
+   "words_before": 237,
+   "words_after": 974
+  },
+  {
+   "id": "pl-life-as-a-joke",
+   "now_id": "pl-life-as-a-joke",
+   "words_before": 6324,
+   "words_after": 26434
+  },
+  {
+   "id": "pl-that-other-one",
+   "now_id": "pl-that-other-one",
+   "words_before": 4298,
+   "words_after": 19900
+  },
+  {
+   "id": "be-cyzyk-biearuski",
+   "now_id": "be-cyzyk-biearuski",
+   "words_before": 658,
+   "words_after": 3090
+  },
+  {
+   "id": "be-the-wreath",
+   "now_id": "be-the-wreath",
+   "words_before": 1637,
+   "words_after": 8092
+  },
+  {
+   "id": "be--116",
+   "now_id": "be-belarus",
+   "words_before": 494,
+   "words_after": 2524
+  },
+  {
+   "id": "be--99",
+   "now_id": "be-maia-lira",
+   "words_before": 1761,
+   "words_after": 9695
+  },
+  {
+   "id": "be--29",
+   "now_id": "be-lukishki",
+   "words_before": 1323,
+   "words_after": 7974
+  },
+  {
+   "id": "be--189",
+   "now_id": "be-vesnapesni",
+   "words_before": 725,
+   "words_after": 4885
+  },
+  {
+   "id": "be--21",
+   "now_id": "be-i-zalatsistsei-i-staliovei",
+   "words_before": 477,
+   "words_after": 3487
+  },
+  {
+   "id": "be--143",
+   "now_id": "be-vetry-buinyia",
+   "words_before": 744,
+   "words_after": 6841
+  },
+  {
+   "id": "be-heritage",
+   "now_id": "be-heritage",
+   "words_before": 2396,
+   "words_after": 29516
+  },
+  {
+   "id": "be-the-belarusian-bow",
+   "now_id": "be-the-belarusian-bow",
+   "words_before": 431,
+   "words_after": 5489
+  },
+  {
+   "id": "be-the-belarusian-pipe",
+   "now_id": "be-the-belarusian-pipe",
+   "words_before": 794,
+   "words_after": 11634
+  },
+  {
+   "id": "be--209",
+   "now_id": "be-komsamolskiia-vershy",
+   "words_before": 186,
+   "words_after": 2774
+  },
+  {
+   "id": "be-a-mother-s-gift",
+   "now_id": "be-a-mother-s-gift",
+   "words_before": 1005,
+   "words_after": 15214
+  },
+  {
+   "id": "be--145",
+   "now_id": "be-akryvaulenaia-ziamlia",
+   "words_before": 354,
+   "words_after": 5525
+  },
+  {
+   "id": "be--23",
+   "now_id": "be-vezha",
+   "words_before": 270,
+   "words_after": 4225
+  },
+  {
+   "id": "be--158",
+   "now_id": "be-vasilkovy-rossyp",
+   "words_before": 393,
+   "words_after": 7856
+  },
+  {
+   "id": "be--117",
+   "now_id": "be-na-paniavolenykh-honiakh",
+   "words_before": 241,
+   "words_after": 5283
+  },
+  {
+   "id": "be--34",
+   "now_id": "be-synok",
+   "words_before": 66,
+   "words_after": 1458
+  },
+  {
+   "id": "be-periwinkle",
+   "now_id": "be-periwinkle",
+   "words_before": 554,
+   "words_after": 17767
+  },
+  {
+   "id": "be-sails",
+   "now_id": "be-sails",
+   "words_before": 280,
+   "words_after": 9893
+  },
+  {
+   "id": "be-dream-on-the-barrow",
+   "now_id": "be-dream-on-the-barrow",
+   "words_before": 306,
+   "words_after": 10862
+  },
+  {
+   "id": "be--19",
+   "now_id": "be-mezhy",
+   "words_before": 319,
+   "words_after": 12567
+  },
+  {
+   "id": "be--41",
+   "now_id": "be-boh-udvokh",
+   "words_before": 132,
+   "words_after": 6715
+  },
+  {
+   "id": "be-the-zhaleika",
+   "now_id": "be-the-zhaleika",
+   "words_before": 303,
+   "words_after": 19559
+  }
+ ],
+ "held": {
+  "bg-bay-ganyo": [
+   "chapters in the wrong shape, rebuild by hand"
+  ],
+  "ca-a-little-book-of-verse": [
+   "1 of 2 chapters empty"
+  ],
+  "es-from-the-river-plate-to-niagara": [
+   "8 scan pages not transcluded"
+  ],
+  "fr-monsieur-dominique": [
+   "4 scan pages not transcluded",
+   "5 scan pages not transcluded",
+   "7 scan pages not transcluded"
+  ],
+  "fr-nietzschean": [
+   "4 scan pages not transcluded"
+  ],
+  "fr-the-characters": [
+   "12 scan pages not transcluded"
+  ],
+  "fr-turcaret": [
+   "8 scan pages not transcluded"
+  ],
+  "it-marco-visconti": [
+   "1 scan pages not transcluded",
+   "2 scan pages not transcluded",
+   "3 scan pages not transcluded",
+   "4 scan pages not transcluded",
+   "5 scan pages not transcluded",
+   "6 scan pages not transcluded"
+  ],
+  "ka-samanishvili-s-stepmother": [
+   "1 of 3 chapters empty"
+  ],
+  "ka-solomon-isakich-mejghanuashvili": [
+   "1 of 3 chapters empty"
+  ],
+  "nl-emblems-of-morals-and-love": [
+   "12 scan pages not transcluded"
+  ],
+  "nl-pallieter": [
+   "2 scan pages not transcluded"
+  ],
+  "pl-the-life-of-an-honest-man": [
+   "1 of 4 chapters empty"
+  ],
+  "pt-pilgrimage": [
+   "1 scan pages not transcluded"
+  ],
+  "pt-the-crime-of-father-amaro": [
+   "1 scan pages not transcluded"
+  ],
+  "pt-the-guarani": [
+   "1 scan pages not transcluded"
+  ],
+  "pt-the-nobles-of-the-moorish-house": [
+   "10 scan pages not transcluded",
+   "12 scan pages not transcluded",
+   "14 scan pages not transcluded",
+   "15 scan pages not transcluded",
+   "16 scan pages not transcluded",
+   "7 scan pages not transcluded",
+   "8 scan pages not transcluded"
+  ],
+  "sk-two-days-in-chujava": [
+   "1 of 3 chapters empty"
+  ],
+  "sr-a-christmas-story": [
+   "1 of 2 chapters empty"
+  ],
+  "sr-a-modern-uprising": [
+   "1 of 2 chapters empty"
+  ],
+  "sr-i-do-not-understand": [
+   "1 of 2 chapters empty"
+  ],
+  "sr-the-abolition-of-passions": [
+   "1 of 2 chapters empty"
+  ],
+  "sr-the-metropolitan-s-tomcat": [
+   "1 of 2 chapters empty"
+  ],
+  "tr-the-mace": [
+   "1 of 2 chapters empty"
+  ],
+  "uk-iasen": [
+   "4 of 5 chapters empty"
+  ],
+  "uk-manipuliantka-i-ynshi-opovidannia": [
+   "1 of 4 chapters empty"
+  ],
+  "uk-na-ro-zdvo": [
+   "17 scan pages not transcluded",
+   "20 scan pages not transcluded",
+   "21 scan pages not transcluded",
+   "24 scan pages not transcluded"
+  ],
+  "uk-pantalakha-and-other-stories": [
+   "1 of 3 chapters empty"
+  ],
+  "uk-sered-vynohradaryv-pyvdennoy-frantsiy": [
+   "1 scan pages not transcluded"
+  ]
+ }
+}

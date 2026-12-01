@@ -8,12 +8,27 @@
   [
    "es-verses-on-the-death-of-his-father",
    40,
-   11547
+   11548
+  ],
+  [
+   "es-exemplary-novels",
+   2,
+   1611
   ],
   [
    "es-fuenteovejuna",
    3,
-   52800
+   79012
+  ],
+  [
+   "es-the-dog-in-the-manger",
+   4,
+   114459
+  ],
+  [
+   "es-the-knight-from-olmedo",
+   3,
+   85202
   ],
   [
    "es-life-is-a-dream",
@@ -24,6 +39,11 @@
    "es-the-mayor-of-zalamea",
    4,
    84346
+  ],
+  [
+   "es-the-trickster-of-seville",
+   4,
+   98522
   ],
   [
    "es-the-swindler",
@@ -48,7 +68,7 @@
   [
    "es-the-dark-night",
    1,
-   1284
+   1266
   ],
   [
    "es-ode-to-the-retired-life",
@@ -71,6 +91,11 @@
    325973
   ],
   [
+   "es-don-alvaro-or-the-force-of-fate",
+   6,
+   136274
+  ],
+  [
    "es-the-lovers-of-teruel",
    1,
    81695
@@ -83,7 +108,7 @@
   [
    "es-the-pirate-s-song",
    1,
-   2151
+   2126
   ],
   [
    "es-come-back-tomorrow",
@@ -103,7 +128,7 @@
   [
    "es-on-the-banks-of-the-sar",
    1,
-   5566
+   5560
   ],
   [
    "es-pepita-jimenez",
@@ -118,7 +143,7 @@
   [
    "es-marianela",
    22,
-   292202
+   292178
   ],
   [
    "es-compassion",
@@ -148,7 +173,7 @@
   [
    "es-mother-nature",
    34,
-   461504
+   461498
   ],
   [
    "es-midsummer-madness",
@@ -173,12 +198,12 @@
   [
    "es-reeds-and-mud",
    10,
-   439340
+   439332
   ],
   [
    "es-the-four-horsemen-of-the-apocalypse",
    20,
-   803328
+   803315
   ],
   [
    "es-mist",
@@ -208,7 +233,7 @@
   [
    "es-the-bonds-of-interest",
    27,
-   93192
+   96611
   ],
   [
    "es-clemencia",
@@ -298,7 +323,7 @@
   [
    "es-equatorial",
    1,
-   8002
+   7898
   ],
   [
    "es-the-slaughterhouse",
@@ -308,12 +333,12 @@
   [
    "es-the-captive",
    10,
-   59227
+   59214
   ],
   [
    "es-amalia",
    79,
-   1335460
+   1335454
   ],
   [
    "es-faust",
@@ -323,7 +348,7 @@
   [
    "es-an-expedition-to-the-ranquel-indians",
    69,
-   914178
+   914124
   ],
   [
    "es-aimless",
@@ -333,7 +358,7 @@
   [
    "es-strange-forces",
    23,
-   237487
+   237874
   ],
   [
    "es-don-segundo-sombra",
@@ -373,7 +398,7 @@
   [
    "es-yesterday-s-stories",
    1,
-   2160
+   2255
   ],
   [
    "es-aching-flesh",
@@ -403,7 +428,7 @@
   [
    "es-innocent-or-guilty",
    13,
-   456680
+   456667
   ],
   [
    "es-buenos-aires-in-the-year-2080",
@@ -428,7 +453,7 @@
   [
    "es-the-well",
    1,
-   42618
+   42616
   ],
   [
    "es-the-hawks-of-la-florida",
@@ -438,12 +463,12 @@
   [
    "es-on-the-pampa",
    1,
-   569
+   563
   ],
   [
    "es-etching",
    1,
-   562
+   556
   ],
   [
    "es-loose-pages",
@@ -458,7 +483,7 @@
   [
    "es-carlo-lanza",
    20,
-   614075
+   613955
   ],
   [
    "es-juan-moreira",
@@ -483,7 +508,7 @@
   [
    "es-vesperus",
    1,
-   1528
+   1522
   ],
   [
    "es-the-marvellous-journey-of-mr-nic-nac",
@@ -493,7 +518,7 @@
   [
    "es-camila-or-virtue-triumphant",
    2,
-   136946
+   137129
   ],
   [
    "es-in-praise-of-matambre",
@@ -503,7 +528,7 @@
   [
    "es-consolations",
    37,
-   91894
+   92136
   ],
   [
    "es-in-the-blood",
@@ -528,17 +553,17 @@
   [
    "es-the-guitar",
    1,
-   5156
+   5143
   ],
   [
    "es-argentine-fables",
    2,
-   13509
+   13497
   ],
   [
    "es-the-drover-s-evenings",
    31,
-   452748
+   452682
   ],
   [
    "es-paulino-lucero",
@@ -583,7 +608,7 @@
   [
    "es-twenty-days-in-genoa",
    18,
-   251522
+   251678
   ],
   [
    "es-the-captain-of-patricians",
@@ -618,7 +643,7 @@
   [
    "es-secular-odes",
    4,
-   68799
+   68775
   ],
   [
    "es-ode-to-the-parana",
@@ -648,12 +673,12 @@
   [
    "es-argentine-traditions",
    7,
-   85902
+   85860
   ],
   [
    "es-from-the-river-plate-to-niagara",
    2,
-   3675
+   3661
   ],
   [
    "es-la-chapanay",
@@ -663,7 +688,7 @@
   [
    "es-the-poet-and-the-soldier",
    1,
-   4368
+   4362
   ],
   [
    "es-chamijo",
@@ -673,7 +698,7 @@
   [
    "es-the-amusing-adventures-of-juan-moreira-s-grandson",
    46,
-   589821
+   589773
   ],
   [
    "es-laucha-s-wedding",
@@ -698,7 +723,7 @@
   [
    "es-the-heretic-s-bride",
    42,
-   827796
+   827825
   ],
   [
    "es-the-voice-of-the-nile",
@@ -708,7 +733,7 @@
   [
    "es-the-mirrors",
    1,
-   5976
+   5970
   ],
   [
    "es-vision-of-peace",
@@ -741,6 +766,11 @@
    14947
   ],
   [
+   "es-national-anthem-of-chile",
+   1,
+   2152
+  ],
+  [
    "es-the-queen-of-rapa-nui",
    14,
    101384
@@ -758,7 +788,7 @@
   [
    "es-arctic-poems",
    44,
-   22047
+   21979
   ],
   [
    "es-the-camels",
@@ -868,7 +898,7 @@
   [
    "es-the-tree",
    1,
-   7325
+   7319
   ],
   [
    "es-the-victory-of-junin",
@@ -893,12 +923,12 @@
   [
    "es-deborah",
    1,
-   60039
+   60025
   ],
   [
    "es-mystic-poems",
    33,
-   28845
+   28833
   ],
   [
    "es-black-pearls",
@@ -913,7 +943,7 @@
   [
    "es-album-of-the-heart",
    1,
-   8072
+   8059
   ],
   [
    "es-to-don-quixote",
@@ -923,7 +953,7 @@
   [
    "es-memories-a-collection-of-sonnets",
    1,
-   3697
+   3691
   ],
   [
    "es-christmas-in-the-mountains",
@@ -943,7 +973,7 @@
   [
    "es-li-po-and-other-poems",
    1,
-   3002
+   3032
   ],
   [
    "es-southern-songs",
@@ -964,6 +994,11 @@
    "es-the-favours-of-the-world",
    2,
    117180
+  ],
+  [
+   "es-land-and-liberty",
+   1,
+   20943
   ],
   [
    "es-the-trials-of-a-household",
@@ -1028,7 +1063,7 @@
   [
    "es-remember-me",
    1,
-   1102
+   1096
   ],
   [
    "es-poetic-works",
@@ -1068,7 +1103,7 @@
   [
    "es-my-last-peruvian-traditions-and-bric-a-brac",
    5,
-   44802
+   44765
   ],
   [
    "es-caramuru",
@@ -1083,12 +1118,12 @@
   [
    "es-leaving-the-ball",
    1,
-   995
+   989
   ],
   [
    "es-brenda",
    43,
-   666569
+   676143
   ],
   [
    "es-from-the-trunk-of-an-ombu",
@@ -1113,7 +1148,7 @@
   [
    "es-nativa",
    23,
-   571727
+   574687
   ],
   [
    "es-saint-john-lots",
@@ -1263,7 +1298,7 @@
   [
    "es-the-persecuted",
    1,
-   44366
+   44364
   ],
   [
    "es-past-love",
@@ -1318,7 +1353,7 @@
   [
    "es-clemencia-2",
    40,
-   592663
+   593783
   ],
   [
    "es-tears",
@@ -1363,7 +1398,7 @@
   [
    "es-the-novel-on-the-tram",
    7,
-   45981
+   45541
   ],
   [
    "es-the-golden-fountain-cafe",
@@ -1398,12 +1433,12 @@
   [
    "es-the-cock-of-socrates",
    15,
-   205955
+   205935
   ],
   [
    "es-dimoni",
    1,
-   16474
+   16461
   ],
   [
    "es-the-charivari",
@@ -1418,7 +1453,7 @@
   [
    "es-the-devil-s-challenge",
    16,
-   55581
+   79599
   ],
   [
    "es-a-love-story",
@@ -1513,7 +1548,7 @@
   [
    "es-the-lord-of-bembibre",
    39,
-   641385
+   641375
   ],
   [
    "es-the-cafe",
@@ -1529,6 +1564,51 @@
    "es-don-sancho-garcia-count-of-castile",
    5,
    66589
+  ],
+  [
+   "es-adonis-and-venus",
+   5,
+   73622
+  ],
+  [
+   "es-to-love-serve-and-wait",
+   4,
+   92480
+  ],
+  [
+   "es-a-friend-unto-death",
+   4,
+   120189
+  ],
+  [
+   "es-secret-vengeance-for-secret-insult",
+   49,
+   88323
+  ],
+  [
+   "es-love-after-death",
+   4,
+   109629
+  ],
+  [
+   "es-the-devotion-to-the-cross",
+   4,
+   82066
+  ],
+  [
+   "es-the-phantom-gallant",
+   4,
+   105943
+  ],
+  [
+   "es-the-labyrinth-of-crete",
+   2,
+   43284
+  ],
+  [
+   "es-love-for-reasons-of-state",
+   4,
+   103942
   ],
   [
    "es-constant-love",
@@ -1549,7 +1629,7 @@
   ],
   [
    "es-celestina",
-   1464,
+   "only 1569 characters came out, too short for a play",
    "La Celestina"
   ],
   [
@@ -1564,33 +1644,13 @@
   ],
   [
    "es-don-quixote",
-   "only 3646 characters came out, too short for a novel",
+   "only 3945 characters came out, too short for a novel",
    "Don Quijote de la Mancha"
   ],
   [
-   "es-exemplary-novels",
-   1498,
-   "Novelas ejemplares"
-  ],
-  [
    "es-interludes",
-   630,
+   780,
    "Ocho comedias y ocho entremeses nuevos, nunca representados"
-  ],
-  [
-   "es-the-dog-in-the-manger",
-   0,
-   "El perro del hortelano"
-  ],
-  [
-   "es-the-knight-from-olmedo",
-   55,
-   "El caballero de Olmedo"
-  ],
-  [
-   "es-the-trickster-of-seville",
-   75,
-   "El burlador de Sevilla"
   ],
   [
    "es-guzman-de-alfarache",
@@ -1614,23 +1674,18 @@
   ],
   [
    "es-moral-fables",
-   137,
+   131,
    "Fábulas de Samaniego"
   ],
   [
    "es-literary-fables",
-   206,
+   204,
    "Fábulas literarias"
   ],
   [
    "es-the-maidens-consent",
-   672,
+   667,
    "El sí de las niñas"
-  ],
-  [
-   "es-don-alvaro-or-the-force-of-fate",
-   "only 10333 characters came out, too short for a play",
-   "Don Álvaro o La fuerza del sino"
   ],
   [
    "es-don-juan-tenorio",
@@ -1639,12 +1694,12 @@
   ],
   [
    "es-rhymes",
-   719,
+   714,
    "Rimas (Bécquer)"
   ],
   [
    "es-legends",
-   219,
+   213,
    "Obras de Gustavo A. Bécquer (Tomo III)"
   ],
   [
@@ -1659,12 +1714,12 @@
   ],
   [
    "es-the-house-of-ulloa",
-   192,
+   304,
    "Los pazos de Ulloa"
   ],
   [
    "es-solitudes-galleries-and-other-poems",
-   "contents page",
+   0,
    "Soledades. Galerías. Otros poemas"
   ],
   [
@@ -1684,7 +1739,7 @@
   ],
   [
    "es-gypsy-ballads",
-   294,
+   273,
    "Romancero gitano"
   ],
   [
@@ -1747,7 +1802,7 @@
   ],
   [
    "es-the-gaucho-war",
-   123,
+   117,
    "La guerra gaucha"
   ],
   [
@@ -1771,22 +1826,22 @@
   ],
   [
    "es-tales-of-love-madness-and-death",
-   149,
+   139,
    "Cuentos de amor de locura y de muerte"
   ],
   [
    "es-south-american-jungle-tales",
-   53,
+   190,
    "Cuentos de la selva"
   ],
   [
    "es-touch-me-not",
-   239,
+   339,
    "Noli me tangere"
   ],
   [
    "es-the-reign-of-greed",
-   269,
+   381,
    "El filibusterismo"
   ],
   [
@@ -1831,12 +1886,12 @@
   ],
   [
    "es-santos-vega-or-the-twins-of-la-flor",
-   409,
+   512,
    "Santos Vega o Los mellizos de la flor"
   ],
   [
    "es-nothing",
-   300,
+   294,
    "Nada!"
   ],
   [
@@ -1846,7 +1901,7 @@
   ],
   [
    "es-stories-2",
-   855,
+   964,
    "Cuentos (Lugones)"
   ],
   [
@@ -1861,12 +1916,12 @@
   ],
   [
    "es-juvenilia",
-   151,
+   248,
    "Juvenilia"
   ],
   [
    "es-argentine-traditions-first-series",
-   76,
+   78,
    "Tradiciones argentinas - Primera serie"
   ],
   [
@@ -1901,18 +1956,13 @@
   ],
   [
    "es-stories-3",
-   188,
+   182,
    "Cuentos (Ángel de Estrada)"
   ],
   [
    "es-sub-sole",
-   124,
+   114,
    "Sub sole (1907)"
-  ],
-  [
-   "es-national-anthem-of-chile",
-   43,
-   "Himno Nacional de Chile"
   ],
   [
    "es-stories-for-men-who-are-still-children",
@@ -2000,11 +2050,6 @@
    "El fistol del diablo"
   ],
   [
-   "es-land-and-liberty",
-   "only 3982 characters came out, too short for a play",
-   "Tierra y libertad (teatro)"
-  ],
-  [
    "es-stories-and-chronicles",
    161,
    "Cuentos y crónicas"
@@ -2026,12 +2071,12 @@
   ],
   [
    "es-letters-to-an-angel",
-   1211,
+   1205,
    "Cartas a un ángel"
   ],
   [
    "es-diamonds-and-pearls",
-   534,
+   528,
    "Diamantes y perlas"
   ],
   [
@@ -2041,7 +2086,7 @@
   ],
   [
    "es-odds-and-ends",
-   159,
+   153,
    "Cachivaches"
   ],
   [
@@ -2071,7 +2116,7 @@
   ],
   [
    "es-the-savage",
-   44,
+   179,
    "El salvaje"
   ],
   [
@@ -2111,7 +2156,7 @@
   ],
   [
    "es-improbable-tales",
-   392,
+   386,
    "Narraciones inverosímiles"
   ],
   [
@@ -2131,7 +2176,7 @@
   ],
   [
    "es-tragic-tales",
-   4,
+   0,
    "Cuentos trágicos"
   ],
   [
@@ -2176,7 +2221,7 @@
   ],
   [
    "es-manolo",
-   589,
+   660,
    "Manolo"
   ],
   [
@@ -2216,88 +2261,43 @@
   ],
   [
    "es-la-galatea",
-   552,
+   653,
    "La Galatea"
   ],
   [
    "es-the-jealous-extremaduran",
-   218,
+   320,
    "El celoso extremeño"
   ],
   [
    "es-the-dialogue-of-the-dogs",
-   290,
+   410,
    "El coloquio de los perros"
   ],
   [
    "es-the-lady-cornelia",
-   492,
+   489,
    "La señora Cornelia"
   ],
   [
    "es-the-generous-lover",
-   204,
+   304,
    "El amante liberal"
   ],
   [
    "es-the-power-of-blood",
-   224,
+   329,
    "La fuerza de la sangre"
   ],
   [
    "es-the-little-gypsy-girl",
-   189,
+   296,
    "La gitanilla"
   ],
   [
    "es-the-illustrious-kitchen-maid",
-   216,
+   329,
    "La ilustre fregona"
-  ],
-  [
-   "es-adonis-and-venus",
-   158,
-   "Adonis y Venus"
-  ],
-  [
-   "es-to-love-serve-and-wait",
-   109,
-   "Amar, servir y esperar"
-  ],
-  [
-   "es-a-friend-unto-death",
-   1390,
-   "El amigo hasta la muerte"
-  ],
-  [
-   "es-secret-vengeance-for-secret-insult",
-   "only 3676 characters came out, too short for a play",
-   "A secreto agravio, secreta venganza"
-  ],
-  [
-   "es-love-after-death",
-   63,
-   "Amar después de la muerte"
-  ],
-  [
-   "es-the-devotion-to-the-cross",
-   60,
-   "La devoción de la Cruz"
-  ],
-  [
-   "es-the-phantom-gallant",
-   55,
-   "El galán fantasma"
-  ],
-  [
-   "es-the-labyrinth-of-crete",
-   95,
-   "El laberinto de Creta"
-  ],
-  [
-   "es-love-for-reasons-of-state",
-   99,
-   "Amar por razón de estado"
   ]
  ],
  "missing": [

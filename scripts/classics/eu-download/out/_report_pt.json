@@ -53,7 +53,7 @@
   [
    "pt-the-nobles-of-the-moorish-house",
    25,
-   383978
+   383980
   ],
   [
    "pt-the-crime-of-father-amaro",
@@ -63,7 +63,7 @@
   [
    "pt-the-maias",
    18,
-   1062301
+   1062370
   ],
   [
    "pt-the-relic",
@@ -73,12 +73,12 @@
   [
    "pt-the-mandarin",
    9,
-   122041
+   122062
   ],
   [
    "pt-the-illustrious-house-of-ramires",
    13,
-   643187
+   643385
   ],
   [
    "pt-the-mystery-of-the-sintra-road",
@@ -103,7 +103,7 @@
   [
    "pt-maritime-ode",
    1,
-   43778
+   43825
   ],
   [
    "pt-triumphal-ode",
@@ -123,7 +123,7 @@
   [
    "pt-traditional-tales-of-the-portuguese-people",
    249,
-   657076
+   657923
   ],
   [
    "pt-marilia-de-dirceu",
@@ -143,7 +143,7 @@
   [
    "pt-poetic-sighs-and-longings",
    57,
-   205151
+   205159
   ],
   [
    "pt-first-songs",
@@ -168,7 +168,7 @@
   [
    "pt-floating-foam",
    21,
-   45344
+   45347
   ],
   [
    "pt-the-slave-ship",
@@ -208,7 +208,7 @@
   [
    "pt-the-slave-isaura",
    22,
-   313634
+   313665
   ],
   [
    "pt-innocence",
@@ -238,7 +238,7 @@
   [
    "pt-dom-casmurro",
    146,
-   362504
+   362500
   ],
   [
    "pt-quincas-borba",
@@ -353,7 +353,7 @@
   [
    "pt-hallucinated-city",
    8,
-   5952
+   5954
   ],
   [
    "pt-brazilwood",
@@ -368,7 +368,7 @@
   [
    "pt-play-of-mofina-mendes",
    1,
-   22164
+   22187
   ],
   [
    "pt-ropicapnefma-spiritual-merchandise",
@@ -378,7 +378,7 @@
   [
    "pt-pilgrimage",
    66,
-   379609
+   378797
   ],
   [
    "pt-prosopopoeia",
@@ -483,7 +483,7 @@
   [
    "pt-memoirs-of-a-poor-devil",
    52,
-   63429
+   63932
   ],
   [
    "pt-the-saddlebag-of-good-sense",
@@ -518,7 +518,7 @@
   [
    "pt-first-burlesque-verses-of-getulino",
    4,
-   3268
+   3270
   ],
   [
    "pt-the-hermit-of-muquem",
@@ -553,7 +553,7 @@
   [
    "pt-the-hillbilly",
    30,
-   454912
+   454816
   ],
   [
    "pt-lourenco",
@@ -583,7 +583,7 @@
   [
    "pt-rays-of-extinct-light",
    3,
-   34155
+   34176
   ],
   [
    "pt-dona-guidinha-do-poco",
@@ -598,7 +598,7 @@
   [
    "pt-henriqueta",
    19,
-   170356
+   170375
   ],
   [
    "pt-the-guest",
@@ -608,7 +608,7 @@
   [
    "pt-inheritance-of-tears",
    6,
-   51554
+   51570
   ],
   [
    "pt-a-tragedy-in-the-amazon",
@@ -633,12 +633,12 @@
   [
    "pt-severina",
    1,
-   27079
+   27082
   ],
   [
    "pt-echoes-of-paris",
    18,
-   308355
+   308367
   ],
   [
    "pt-letters-from-england",
@@ -748,7 +748,7 @@
   [
    "pt-winter-sun",
    12,
-   48923
+   48925
   ],
   [
    "pt-gaucho-memories",
@@ -763,7 +763,7 @@
   [
    "pt-echoes-of-my-soul",
    37,
-   65530
+   65620
   ],
   [
    "pt-pastoral-to-the-believers-in-love-and-death",
@@ -793,22 +793,22 @@
   [
    "pt-jacques-pedreira-s-profession",
    13,
-   297831
+   297825
   ],
   [
    "pt-the-beautiful-madame-vargas",
    3,
-   119293
+   119317
   ],
   [
    "pt-tales-and-fancies",
    17,
-   312795
+   312811
   ],
   [
    "pt-women-and-children",
    17,
-   219896
+   219916
   ],
   [
    "pt-the-underground-of-castelo-hill",
@@ -818,7 +818,7 @@
   [
    "pt-stories-and-dreams",
    22,
-   304826
+   304823
   ],
   [
    "pt-the-bruzundangas",
@@ -863,17 +863,17 @@
   [
    "pt-for-reading-on-holiday",
    13,
-   88945
+   88948
   ],
   [
    "pt-for-fun",
    2,
-   10230
+   10232
   ],
   [
    "pt-the-fair-fairy",
    2,
-   109854
+   109864
   ],
   [
    "pt-the-kingdom-of-kiato",
@@ -908,7 +908,7 @@
   [
    "pt-the-dance-of-destiny",
    10,
-   149455
+   149457
   ],
   [
    "pt-the-art-of-love",
@@ -933,7 +933,7 @@
   [
    "pt-khaki-lozenge",
    7,
-   5455
+   5452
   ],
   [
    "pt-the-negroes",
@@ -1134,7 +1134,7 @@
   ],
   [
    "pt-the-little-brunette",
-   "contents page",
+   506,
    "A Moreninha"
   ],
   [
@@ -1194,7 +1194,7 @@
   ],
   [
    "pt-flowers-without-fruit",
-   0,
+   7,
    "Flores Sem Fruto"
   ],
   [

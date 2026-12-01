@@ -2,8 +2,8 @@
  "built": [
   [
    "ca-book-of-wonders",
-   7,
-   86038
+   8,
+   86774
   ],
   [
    "ca-the-book-of-the-lover-and-the-beloved",
@@ -28,7 +28,7 @@
   [
    "ca-atlantis",
    14,
-   138211
+   146272
   ],
   [
    "ca-canigo",
@@ -68,7 +68,7 @@
   [
    "ca-towards-evening",
    39,
-   65616
+   65637
   ],
   [
    "ca-a-little-book-of-verse",
@@ -93,7 +93,7 @@
   [
    "ca-the-tale-of-mr-esteve",
    4,
-   281881
+   281882
   ],
   [
    "ca-the-wild-hollows",
@@ -123,7 +123,7 @@
   [
    "ca-the-poem-of-the-rose-on-the-lips",
    18,
-   6986
+   7073
   ],
   [
    "ca-majorcan-folk-tales",
@@ -158,7 +158,7 @@
   [
    "ca-the-inhabitants-of-the-moon",
    2,
-   129281
+   135249
   ],
   [
    "ca-half-cheek",
@@ -176,9 +176,24 @@
    293584
   ],
   [
+   "ca-etchings-village-customs",
+   1,
+   4141
+  ],
+  [
+   "ca-visanteta-s-virtue-and-the-mayor-of-favara",
+   1,
+   33823
+  ],
+  [
    "ca-doctor-stumper",
    1,
    30932
+  ],
+  [
+   "ca-ephraim",
+   1,
+   43352
   ],
   [
    "ca-the-heart-of-the-people",
@@ -201,6 +216,26 @@
    181158
   ],
   [
+   "ca-the-sun-of-russafa",
+   1,
+   28442
+  ],
+  [
+   "ca-the-dance-of-saint-francis",
+   1,
+   30684
+  ],
+  [
+   "ca-a-wedding-in-picanya",
+   1,
+   30957
+  ],
+  [
+   "ca-the-best-argument-is-the-blunderbuss",
+   1,
+   27537
+  ],
+  [
    "ca-good-people",
    4,
    140664
@@ -208,7 +243,7 @@
   [
    "ca-tenoriades",
    1,
-   23804
+   24039
   ],
   [
    "ca-the-blue-courtyard",
@@ -218,7 +253,7 @@
   [
    "ca-dog-and-cat",
    1,
-   26892
+   28263
   ],
   [
    "ca-the-apothecary-of-malgrat",
@@ -228,12 +263,17 @@
   [
    "ca-the-civil-war",
    1,
-   28428
+   30656
   ],
   [
    "ca-the-niece",
    2,
    112214
+  ],
+  [
+   "ca-the-north-wind",
+   1,
+   75481
   ],
   [
    "ca-the-boat-of-the-afflicted",
@@ -243,17 +283,42 @@
   [
    "ca-a-christmas-tale",
    1,
-   51853
+   52058
+  ],
+  [
+   "ca-the-sausage-of-liberty",
+   1,
+   21874
   ],
   [
    "ca-holloway-s-pills",
    1,
-   32731
+   35059
+  ],
+  [
+   "ca-fresh-eggs",
+   1,
+   55133
+  ],
+  [
+   "ca-the-wheat-festival",
+   1,
+   44053
+  ],
+  [
+   "ca-the-end-of-serrallonga",
+   1,
+   24916
   ],
   [
    "ca-the-death-of-nero",
    1,
-   16978
+   20251
+  ],
+  [
+   "ca-three-strangers-from-madrid",
+   1,
+   35998
   ],
   [
    "ca-urashima-the-little-fisherman",
@@ -266,9 +331,14 @@
    19692
   ],
   [
+   "ca-a-simpleton-from-the-basket",
+   1,
+   25370
+  ],
+  [
    "ca-flowers-of-the-road",
    1,
-   15182
+   18500
   ]
  ],
  "short": [
@@ -283,19 +353,9 @@
    "Tirant lo Blanc"
   ],
   [
-   "ca-etchings-village-customs",
-   190,
-   "Aygo-forts (1913)/Costums caneres"
-  ],
-  [
    "ca-batiste-moscatell-or-the-easter-cake",
-   "only 8470 characters came out, too short for a play",
+   "only 11707 characters came out, too short for a play",
    "Batiste Moscatell o la Mona de Pasqua"
-  ],
-  [
-   "ca-visanteta-s-virtue-and-the-mayor-of-favara",
-   "only 8000 characters came out, too short for a play",
-   "El virgo de Visanteta y el alcalde de Favara ó El parlar be no costa un pacho"
   ],
   [
    "ca-whoever-has-silkworms-let-him-strip-leaves",
@@ -303,59 +363,9 @@
    "Qui tinga cucs que pele fulla"
   ],
   [
-   "ca-ephraim",
-   "only 9167 characters came out, too short for a play",
-   "Efraïm"
-  ],
-  [
    "ca-the-joy-of-the-sun",
    "only 10168 characters came out, too short for a play",
    "L'alegria del Sol"
-  ],
-  [
-   "ca-the-sun-of-russafa",
-   "only 6793 characters came out, too short for a play",
-   "El Sòl de Rusafa"
-  ],
-  [
-   "ca-the-dance-of-saint-francis",
-   867,
-   "La Ballà de San Fransés"
-  ],
-  [
-   "ca-a-wedding-in-picanya",
-   "only 1584 characters came out, too short for a play",
-   "Un Casament en Picaña"
-  ],
-  [
-   "ca-the-best-argument-is-the-blunderbuss",
-   "only 3657 characters came out, too short for a play",
-   "La Millor raó el trabuc"
-  ],
-  [
-   "ca-the-north-wind",
-   "only 3837 characters came out, too short for a play",
-   "La tramontana"
-  ],
-  [
-   "ca-the-sausage-of-liberty",
-   "only 5093 characters came out, too short for a play",
-   "La butifarra de la llibertat"
-  ],
-  [
-   "ca-fresh-eggs",
-   "only 7631 characters came out, too short for a play",
-   "¡Ous del dia! (1864)"
-  ],
-  [
-   "ca-the-wheat-festival",
-   "only 9416 characters came out, too short for a play",
-   "La festa del blat"
-  ],
-  [
-   "ca-the-end-of-serrallonga",
-   "only 3494 characters came out, too short for a play",
-   "La fi de Serrallonga"
   ],
   [
    "ca-the-mermaid",
@@ -368,24 +378,14 @@
    "La viudeta (1897)"
   ],
   [
-   "ca-three-strangers-from-madrid",
-   "only 6981 characters came out, too short for a play",
-   "Tres forasters de Madrid"
-  ],
-  [
    "ca-toothache",
-   "only 7120 characters came out, too short for a play",
+   "only 8047 characters came out, too short for a play",
    "Mal de caixal"
   ],
   [
    "ca-off-they-go-to-africa",
    "only 13469 characters came out, too short for a play",
    "Ja hi van a l'África"
-  ],
-  [
-   "ca-a-simpleton-from-the-basket",
-   "only 1886 characters came out, too short for a play",
-   "Un beneyt del cabás"
   ]
  ],
  "missing": [

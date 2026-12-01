@@ -3,17 +3,22 @@
   [
    "mk-longing-for-the-south",
    1,
-   1157
+   1278
   ],
   [
    "mk-the-miladinov-collection-bulgarian-folk-songs",
    400,
-   584565
+   586713
   ],
   [
    "mk-the-bloody-shirt",
    1,
-   17797
+   17918
+  ],
+  [
+   "mk-on-macedonian-matters",
+   6,
+   266277
   ],
   [
    "mk-siljan-the-stork",
@@ -21,46 +26,41 @@
    2461
   ],
   [
+   "mk-result",
+   2,
+   4698
+  ],
+  [
    "mk-to-be-a-human",
    1,
-   852
+   972
+  ],
+  [
+   "mk-macedonia-and-slavdom",
+   2,
+   8627
+  ],
+  [
+   "mk-macedonian-culture",
+   2,
+   4899
   ],
   [
    "mk-macedonian-nationalism",
    2,
-   4603
+   4709
   ]
  ],
  "short": [
   [
-   "mk-on-macedonian-matters",
-   0,
-   "За македонцките работи"
-  ],
-  [
    "mk-macedonian-bloody-wedding",
-   45,
+   1261,
    "Македонска крвава свадба"
   ],
   [
    "mk-freedom-or-death",
    0,
    "Слобода или смрт (1898)"
-  ],
-  [
-   "mk-result",
-   "contents page",
-   "Коста Солев Рацин/ Резултат"
-  ],
-  [
-   "mk-macedonia-and-slavdom",
-   0,
-   "Крсте Петков Мисирков/ Македонија и славјанството"
-  ],
-  [
-   "mk-macedonian-culture",
-   0,
-   "Крсте Петков Мисирков/ Македонска култура"
   ]
  ],
  "missing": [],

@@ -3,22 +3,22 @@
   [
    "de-faust-part-one",
    3,
-   205546
+   201639
   ],
   [
    "de-faust-part-two",
    4,
-   332674
+   328229
   ],
   [
    "de-goetz-of-berlichingen-with-the-iron-hand",
    2,
-   183908
+   182006
   ],
   [
    "de-roman-elegies",
    1,
-   29138
+   28619
   ],
   [
    "de-the-erl-king",
@@ -28,77 +28,82 @@
   [
    "de-the-sorcerer-s-apprentice",
    1,
-   2655
+   2583
   ],
   [
    "de-the-robbers",
    6,
-   260757
+   258890
   ],
   [
    "de-intrigue-and-love",
    37,
-   205782
+   205388
   ],
   [
    "de-mary-stuart",
    5,
-   208755
+   209340
   ],
   [
    "de-william-tell",
    5,
-   186046
+   183606
   ],
   [
    "de-the-song-of-the-bell",
    1,
-   13864
+   13578
   ],
   [
    "de-the-pledge",
    1,
-   5499
+   5408
   ],
   [
    "de-ode-to-joy",
    1,
-   3552
+   3489
   ],
   [
    "de-the-ghost-seer",
    1,
-   35701
+   35409
   ],
   [
    "de-the-criminal-of-lost-honour",
    1,
-   50872
+   50458
   ],
   [
    "de-emilia-galotti",
    2,
-   136860
+   136328
   ],
   [
    "de-the-broken-jug",
    2,
-   112549
+   109427
   ],
   [
    "de-kate-of-heilbronn",
    5,
-   170325
+   168094
   ],
   [
    "de-on-the-marionette-theatre",
    1,
-   15875
+   15736
   ],
   [
    "de-the-golden-pot",
    3,
    189110
+  ],
+  [
+   "de-the-sandman",
+   1,
+   79424
   ],
   [
    "de-fantasy-pieces-in-callot-s-manner",
@@ -118,32 +123,32 @@
   [
    "de-the-story-of-just-casper-and-fair-annie",
    1,
-   72490
+   72110
   ],
   [
    "de-romances-of-the-rosary",
    23,
-   469165
+   463821
   ],
   [
    "de-fairy-tale-almanac-for-1826-the-caravan",
    2,
-   4490
+   4444
   ],
   [
    "de-lichtenstein",
    36,
-   755869
+   755549
   ],
   [
    "de-germany-a-winter-s-tale",
    1,
-   73023
+   71151
   ],
   [
    "de-romanzero",
    1,
-   15112
+   14931
   ],
   [
    "de-the-silesian-weavers",
@@ -153,32 +158,32 @@
   [
    "de-woyzeck",
    1,
-   46518
+   46046
   ],
   [
    "de-lenz",
    1,
-   54004
+   53627
   ],
   [
    "de-mozart-s-journey-to-prague",
    2,
-   129399
+   128227
   ],
   [
    "de-the-stuttgart-hutzelmannlein",
    3,
-   199174
+   196413
   ],
   [
    "de-the-jew-s-beech",
    2,
-   103385
+   103003
   ],
   [
    "de-the-boy-on-the-moor",
    1,
-   1810
+   1786
   ],
   [
    "de-on-the-tower",
@@ -188,7 +193,7 @@
   [
    "de-the-condor",
    4,
-   44018
+   43772
   ],
   [
    "de-the-black-spider",
@@ -198,47 +203,52 @@
   [
    "de-the-people-of-seldwyla",
    1,
-   6178
+   6131
   ],
   [
    "de-clothes-make-the-man",
    1,
-   93748
+   92982
   ],
   [
    "de-the-rider-on-the-white-horse",
    3,
-   237517
+   235345
   ],
   [
    "de-immensee",
    1,
-   59884
+   59351
   ],
   [
    "de-paul-the-puppeteer",
    2,
-   111767
+   110547
   ],
   [
    "de-aquis-submersus",
    2,
-   150762
+   149054
   ],
   [
    "de-little-hawelmann",
    1,
-   7437
+   7363
+  ],
+  [
+   "de-the-stechlin",
+   46,
+   793007
   ],
   [
    "de-under-the-pear-tree",
    3,
-   203853
+   203432
   ],
   [
    "de-the-bridge-on-the-tay",
    1,
-   2389
+   2465
   ],
   [
    "de-herr-von-ribbeck-of-ribbeck-in-havelland",
@@ -248,32 +258,32 @@
   [
    "de-restless-guests",
    4,
-   307128
+   306571
   ],
   [
    "de-max-and-moritz",
    7,
-   10440
+   13772
   ],
   [
    "de-shock-headed-peter",
    12,
-   11854
+   12955
   ],
   [
    "de-the-pastor-of-kirchfeld",
    2,
-   134154
+   133046
   ],
   [
    "de-gold-elsie",
    7,
-   592589
+   591642
   ],
   [
    "de-collected-poems",
    1,
-   2424
+   2287
   ],
   [
    "de-lenore",
@@ -282,28 +292,28 @@
   ],
   [
    "de-the-surprising-adventures-of-baron-munchausen",
-   2,
-   87960
+   1,
+   90195
   ],
   [
    "de-the-treasure-chest-of-the-rhenish-family-friend",
    1,
-   2337
+   2251
   ],
   [
    "de-alemannic-poems",
    1,
-   24331
+   23985
   ],
   [
    "de-the-minstrel-s-curse",
    1,
-   3662
+   3625
   ],
   [
    "de-winter-journey",
    24,
-   11949
+   11536
   ],
   [
    "de-the-song-of-the-germans",
@@ -323,12 +333,12 @@
   [
    "de-defy-blanke-hans",
    1,
-   2630
+   2594
   ],
   [
    "de-lieutenant-gustl",
    1,
-   72850
+   72230
   ],
   [
    "de-dream-story",
@@ -338,492 +348,492 @@
   [
    "de-fraulein-else",
    2,
-   146687
+   145327
   ],
   [
    "de-sonnets-to-orpheus",
    1,
-   35055
+   34341
   ],
   [
    "de-the-lay-of-the-love-and-death-of-cornet-christoph-",
    1,
-   15727
+   15400
   ],
   [
    "de-the-book-of-hours",
    3,
-   98585
+   97433
   ],
   [
    "de-grodek",
    1,
-   795
+   784
   ],
   [
    "de-the-metamorphosis",
    2,
-   121756
+   121104
   ],
   [
    "de-the-trial",
    11,
-   453885
+   450722
+  ],
+  [
+   "de-the-castle",
+   19,
+   541357
   ],
   [
    "de-the-judgment",
    1,
-   25126
+   24990
   ],
   [
    "de-a-country-doctor",
    1,
-   13222
+   13120
   ],
   [
    "de-in-the-penal-colony",
    1,
-   66126
+   65453
   ],
   [
    "de-a-hunger-artist",
    1,
-   22757
+   22645
   ],
   [
    "de-a-report-to-an-academy",
    1,
-   20593
+   20512
   ],
   [
    "de-before-the-law",
    1,
-   3559
+   3528
   ],
   [
    "de-transfigured-night",
    1,
-   1400
+   1367
   ],
   [
    "de-mendel-the-bibliophile",
    1,
-   61000
+   60633
   ],
   [
    "de-the-demolished-literature",
    1,
-   49517
+   49283
   ],
   [
    "de-the-silence-of-the-forest",
    8,
-   690263
+   689925
   ],
   [
    "de-jozef-filser-s-correspondence",
    2,
-   147604
+   146054
   ],
   [
    "de-the-notes-of-herr-dame",
    3,
-   223056
+   220944
   ],
   [
    "de-bracke",
    3,
-   230783
+   227741
   ],
   [
    "de-songs-of-a-lost-woman",
    5,
-   26086
+   25145
   ],
   [
    "de-alpine-rose-and-edelweiss",
    3,
-   258727
+   258320
   ],
   [
    "de-the-alpine-fairy",
    8,
-   678025
+   677700
   ],
   [
    "de-the-other-woman",
    5,
-   388581
+   387862
   ],
   [
    "de-baroness-muller",
    3,
-   234050
+   233584
   ],
   [
    "de-beate-and-mareile",
    3,
-   203910
+   202393
   ],
   [
    "de-the-bride-show",
    2,
-   166235
+   165985
   ],
   [
    "de-a-german",
    8,
-   659086
+   658047
   ],
   [
    "de-ellen-olestjerne",
    5,
-   377437
+   378275
   ],
   [
    "de-the-owl-s-house",
    7,
-   644826
+   643617
   ],
   [
    "de-heralds-of-spring",
    5,
-   416026
+   415275
   ],
   [
    "de-spellbound-and-released",
    4,
-   357178
+   356554
   ],
   [
    "de-the-captured-fish",
    1,
-   12193
+   12169
   ],
   [
    "de-broken-fetters",
    6,
-   536499
+   535571
   ],
   [
    "de-separated",
    2,
-   104890
+   104709
   ],
   [
    "de-good-luck",
    7,
-   640520
+   639443
   ],
   [
    "de-an-idol",
    7,
-   652050
+   650914
   ],
   [
    "de-the-hanseatic-brothers",
    3,
-   252250
+   251859
   ],
   [
    "de-crises-of-the-heart",
    5,
-   467914
+   467026
   ],
   [
    "de-the-witch-of-glaustadt",
    6,
-   534412
+   533478
   ],
   [
    "de-josias",
    2,
-   172919
+   172607
   ],
   [
    "de-youth-and-travel-pictures",
    12,
-   382843
+   379503
   ],
   [
    "de-the-child",
    3,
-   257330
+   256832
   ],
   [
    "de-the-monastery-hunter",
    7,
-   627563
+   626504
   ],
   [
    "de-the-king-of-the-bernina",
    5,
-   446307
+   445484
   ],
   [
    "de-the-lamp-of-psyche",
    5,
-   454519
+   453681
   ],
   [
    "de-the-running-mountain",
    7,
-   616670
+   615500
   ],
   [
    "de-leah-and-rachel",
    5,
-   379710
+   378975
   ],
   [
    "de-the-life-and-deeds-of-the-famous-knight-schnapphahnski",
    24,
-   315899
+   313226
   ],
   [
    "de-love",
    2,
-   119360
+   118090
   ],
   [
    "de-lore-von-tollen",
    6,
-   522669
+   521751
   ],
   [
    "de-lumpenmuller-s-lieschen",
    5,
-   442226
+   441488
   ],
   [
    "de-a-man",
    5,
-   408438
+   407780
   ],
   [
    "de-the-man-in-the-moon",
    6,
-   437266
+   436146
   ],
   [
    "de-mont-blanc",
    5,
-   404311
+   403636
   ],
   [
    "de-off-the-rails",
    5,
-   437819
+   436959
   ],
   [
    "de-only-human",
    6,
-   525235
+   524329
   ],
   [
    "de-the-pearl",
    6,
-   521406
+   520490
   ],
   [
    "de-a-wedding-eve-party",
    2,
-   127703
+   127472
   ],
   [
    "de-the-devil",
    2,
-   102375
+   102167
   ],
   [
    "de-the-forger-s-daughter",
    2,
-   132256
+   132044
   ],
   [
    "de-defiant-hearts",
    7,
-   595957
+   594894
   ],
   [
    "de-trudchen-s-marriage",
    4,
-   324673
+   324053
   ],
   [
    "de-at-a-high-price",
    7,
-   662543
+   661242
   ],
   [
    "de-discord",
    6,
-   531170
+   530232
   ],
   [
    "de-vineta",
    5,
-   358807
+   358186
   ],
   [
    "de-full-moon-magic",
    11,
-   378153
+   374821
   ],
   [
    "de-what-the-swallow-sang",
    7,
-   620796
+   619691
   ],
   [
    "de-what-will-come-of-it",
    15,
-   1387200
+   1386726
   ],
   [
    "de-waves",
    3,
-   278297
+   275581
   ],
   [
    "de-yoshiwara",
    2,
-   188105
+   186038
   ],
   [
    "de-two-women",
    3,
-   256303
+   254055
   ],
   [
    "de-the-second-wife",
    7,
-   648076
+   646980
   ],
   [
    "de-the-antenna-on-the-fifth-floor",
    2,
-   100820
+   99712
   ],
   [
    "de-the-eye-of-brahma",
    2,
-   174549
+   173215
   ],
   [
    "de-the-secret-of-a-life",
    2,
-   173647
+   172643
   ],
   [
    "de-the-gold-caravan",
    4,
-   302206
+   300190
   ],
   [
    "de-countess-trixchen",
    2,
-   154846
+   157364
   ],
   [
    "de-wandering-souls",
    2,
-   184150
+   182791
   ],
   [
    "de-the-stone-of-the-wangorovs",
    2,
-   119103
+   118090
   ],
   [
    "de-diary-of-a-madman",
    1,
-   71917
+   71420
   ],
   [
    "de-thomas-bruck-the-convict",
    2,
-   119936
+   118921
   ],
   [
    "de-two-handkerchiefs",
    3,
-   227760
+   227043
   ],
   [
    "de-on-a-dark-path",
    1,
-   60332
+   59953
   ],
   [
    "de-the-gold-of-the-naiad",
    1,
-   59784
+   59401
   ],
   [
    "de-the-caves-of-saint-pierre",
    1,
-   74858
+   74316
   ],
   [
    "de-the-island-in-the-sargasso-sea",
    1,
-   65872
-  ],
-  [
-   "de-the-vampire",
-   4,
-   286817
+   65559
   ],
   [
    "de-a-lost-post",
    8,
-   687331
+   687320
   ],
   [
    "de-the-ancestor",
    1,
-   21278
+   20931
   ],
   [
    "de-almansor",
    1,
-   94444
+   91873
   ],
   [
    "de-the-two-tickets",
    1,
-   38095
+   37634
   ],
   [
    "de-the-old-student-or-long-israel",
    2,
-   116000
+   115286
   ],
   [
    "de-the-visit",
    1,
-   21945
+   21759
   ],
   [
    "de-loaded-with-blanks",
    1,
-   44689
+   43867
   ],
   [
    "de-don-juan",
    1,
-   52997
+   52070
   ],
   [
    "de-luck-through-misfortune",
    1,
-   37619
+   37427
   ],
   [
    "de-the-greatest-sin",
    2,
-   160050
+   159731
   ],
   [
    "de-charles-stuart",
@@ -833,97 +843,102 @@
   [
    "de-the-leucadian-rock",
    1,
-   20625
+   20279
   ],
   [
    "de-love-and-will",
    1,
-   20339
+   20340
   ],
   [
    "de-girls-friendship-or-the-turkish-envoy",
    1,
-   29203
+   28909
   ],
   [
    "de-the-new-messalina",
    1,
-   27770
+   27400
   ],
   [
    "de-the-new-narcissus",
    1,
-   31083
+   30655
   ],
   [
    "de-unshakeable",
    1,
-   25717
+   25492
   ],
   [
    "de-silent-against-his-will",
    1,
-   46736
+   45927
   ],
   [
    "de-the-women-s-jacobin-club",
    1,
-   51204
+   50437
   ],
   [
    "de-william-ratcliff",
    1,
-   49158
+   47158
   ],
   [
    "de-kindness-for-kindness",
    1,
-   44568
+   44133
   ],
   [
    "de-the-magic-stone",
    1,
-   36343
+   35773
   ],
   [
    "de-the-goddess-diana",
    1,
-   19380
+   19120
   ],
   [
    "de-the-book-of-fairy-tales-for-childhood-and-youth",
    1,
-   3140
+   3082
   ],
   [
    "de-german-folk-tales-from-swabia",
    1,
-   10056
+   9931
   ],
   [
    "de-lina-s-fairy-tale-book",
    1,
-   6997
+   6828
   ],
   [
    "de-a-garland-of-fairy-tales-for-children",
    1,
-   6964
+   6839
+  ],
+  [
+   "de-in-the-old-world",
+   1,
+   4302
   ],
   [
    "de-estonian-fairy-tales",
    1,
-   6292
+   6243
   ],
   [
    "de-legends-and-tales-from-bukovina",
    1,
-   14131
+   14078
   ],
   [
    "de-legends-and-tales-from-eastern-galicia-and-bukovina",
    1,
-   20788
+   20706
   ]
  ],
  "short": [
@@ -934,13 +949,8 @@
   ],
   [
    "de-half-of-life",
-   390,
+   379,
    "Hälfte des Lebens"
-  ],
-  [
-   "de-the-sandman",
-   0,
-   "Der Sandmann"
   ],
   [
    "de-night-pieces",
@@ -949,7 +959,7 @@
   ],
   [
    "de-moonlit-night",
-   368,
+   356,
    "Mondnacht"
   ],
   [
@@ -959,12 +969,12 @@
   ],
   [
    "de-fairy-tale-almanac-for-1827",
-   1010,
+   998,
    "Märchen-Almanach auf das Jahr 1827"
   ],
   [
    "de-fairy-tale-almanac-for-1828-the-inn-in-the-spessar",
-   254,
+   241,
    "Märchen-Almanach auf das Jahr 1828"
   ],
   [
@@ -984,7 +994,7 @@
   ],
   [
    "de-new-poems",
-   362,
+   339,
    "Neue Gedichte (1844)"
   ],
   [
@@ -994,13 +1004,8 @@
   ],
   [
    "de-homeless",
-   0,
+   220,
    "Heimatlos"
-  ],
-  [
-   "de-the-stechlin",
-   "only 7211 characters came out, too short for a novel",
-   "Der Stechlin"
   ],
   [
    "de-lay-down-your-arms",
@@ -1014,7 +1019,7 @@
   ],
   [
    "de-the-fair-maid-of-the-mill",
-   345,
+   323,
    "Die schöne Müllerin"
   ],
   [
@@ -1029,7 +1034,7 @@
   ],
   [
    "de-duino-elegies",
-   577,
+   1048,
    "Duineser Elegien"
   ],
   [
@@ -1053,13 +1058,8 @@
    "Gedichte (Trakl)"
   ],
   [
-   "de-the-castle",
-   0,
-   "Das Schloß"
-  ],
-  [
    "de-contemplation",
-   446,
+   387,
    "Betrachtung (Sammelband)"
   ],
   [
@@ -1068,7 +1068,7 @@
   ],
   [
    "de-gymnastics-poems",
-   1112,
+   1099,
    "Turngedichte"
   ],
   [
@@ -1116,24 +1116,24 @@
    "Die Waffen nieder!"
   ],
   [
+   "de-the-vampire",
+   "two editions mixed: the text repeats",
+   "Der Vampyr (Friedrich Meister)"
+  ],
+  [
    "de-helena",
-   "only 5006 characters came out, too short for a play",
+   "only 4898 characters came out, too short for a play",
    "Helena (Lenau)"
   ],
   [
    "de-konradin",
-   "only 14180 characters came out, too short for a play",
+   "only 13972 characters came out, too short for a play",
    "Konradin (Uhland)"
   ],
   [
    "de-tantalus",
-   "only 8148 characters came out, too short for a play",
+   "only 7979 characters came out, too short for a play",
    "Tantalus"
-  ],
-  [
-   "de-in-the-old-world",
-   184,
-   "Ut ôler Welt"
   ]
  ],
  "missing": [],

@@ -1,6 +1,11 @@
 {
  "built": [
   [
+   "hu-national-song",
+   1,
+   2533
+  ],
+  [
    "hu-at-the-end-of-september",
    1,
    961
@@ -68,7 +73,7 @@
   [
    "hu-csongor-and-tunde",
    6,
-   126473
+   126840
   ],
   [
    "hu-the-flight-of-zalan",
@@ -98,7 +103,7 @@
   [
    "hu-the-tragedy-of-man",
    15,
-   178860
+   178896
   ],
   [
    "hu-dorothy-or-the-ladies-triumph-at-carnival",
@@ -173,7 +178,7 @@
   [
    "hu-the-laments-of-a-poor-little-child",
    4,
-   49130
+   49881
   ],
   [
    "hu-happy-sad-song",
@@ -438,7 +443,7 @@
   [
    "hu-the-thinkers",
    1,
-   19016
+   18981
   ],
   [
    "hu-one-day",
@@ -463,7 +468,7 @@
   [
    "hu-new-types",
    1,
-   16603
+   16581
   ],
   [
    "hu-the-collected-letters-of-bacsmegyei",
@@ -768,7 +773,7 @@
   [
    "hu-habador",
    1,
-   29602
+   28984
   ],
   [
    "hu-the-death-of-the-butterfly",
@@ -797,11 +802,6 @@
   ]
  ],
  "short": [
-  [
-   "hu-national-song",
-   91,
-   "Nemzeti dal"
-  ],
   [
    "hu-liberty-and-love",
    197,

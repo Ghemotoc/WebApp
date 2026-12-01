@@ -71,6 +71,11 @@
    216497
   ],
   [
+   "el-attic-breezes",
+   1,
+   29181
+  ],
+  [
    "el-my-mother-s-sin",
    1,
    48160
@@ -88,7 +93,7 @@
   [
    "el-the-consequences-of-the-old-story",
    4,
-   135885
+   135909
   ],
   [
    "el-moskov-selim",
@@ -118,7 +123,7 @@
   [
    "el-words-from-the-prow",
    1,
-   5336
+   5629
   ],
   [
    "el-the-beggar",
@@ -133,7 +138,7 @@
   [
    "el-for-the-homeland",
    17,
-   165606
+   165601
   ],
   [
    "el-a-tale-without-a-name",
@@ -153,7 +158,7 @@
   [
    "el-scarabs-and-terracottas",
    1,
-   18242
+   18179
   ],
   [
    "el-nepenthe",
@@ -193,7 +198,7 @@
   [
    "el-the-nation-the-classes-and-the-one",
    1,
-   23831
+   23696
   ],
   [
    "el-the-old-men",
@@ -228,7 +233,7 @@
   [
    "el-easter-in-the-country",
    1,
-   16184
+   16150
   ],
   [
    "el-the-battered-wife",
@@ -398,7 +403,7 @@
   [
    "el-kodros",
    11,
-   45765
+   45785
   ],
   [
    "el-in-the-shade-of-the-plane-tree",
@@ -448,7 +453,7 @@
   [
    "el-hamlet",
    27,
-   364178
+   364103
   ],
   [
    "el-the-olive-tree",
@@ -574,7 +579,7 @@
  "short": [
   [
    "el-the-lyre-odes",
-   856,
+   895,
    "Η Λύρα"
   ],
   [
@@ -586,11 +591,6 @@
    "el-the-rosy-shores",
    "only 2701 characters came out, too short for a novella",
    "Τα ρόδινα ακρογιάλια"
-  ],
-  [
-   "el-attic-breezes",
-   231,
-   "Ατθίδες αύραι"
   ],
   [
    "el-songs-of-my-homeland",
@@ -609,7 +609,7 @@
   ],
   [
    "el-the-pain-of-men-and-things",
-   157,
+   198,
    "Ο Πόνος του Ανθρώπου και των Πραμάτων"
   ],
   [

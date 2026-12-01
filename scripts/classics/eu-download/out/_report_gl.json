@@ -13,12 +13,12 @@
   [
    "gl-new-leaves",
    3,
-   32838
+   33029
   ],
   [
    "gl-laments-of-the-pines",
    1,
-   79783
+   80155
   ],
   [
    "gl-the-pines",
@@ -38,12 +38,12 @@
   [
    "gl-maxina-or-the-illegitimate-daughter",
    2,
-   150904
+   150974
   ],
   [
    "gl-the-black-crag",
    1,
-   8883
+   8933
   ],
   [
    "gl-the-castle-of-pambre",
@@ -58,17 +58,12 @@
   [
    "gl-a-war-tale",
    1,
-   3687
+   3678
   ],
   [
    "gl-various-poems",
    1,
    2959
-  ],
-  [
-   "gl-the-fountain-of-the-oath",
-   1,
-   46698
   ],
   [
    "gl-the-artabri",
@@ -98,7 +93,7 @@
   [
    "gl-no-more-emigration",
    2,
-   160732
+   161378
   ],
   [
    "gl-midnight-dew",
@@ -113,7 +108,7 @@
   [
    "gl-galician-customs-the-threshing",
    1,
-   7965
+   7962
   ],
   [
    "gl-ana-maria",
@@ -123,7 +118,7 @@
   [
    "gl-golden-bees",
    4,
-   22388
+   22432
   ],
   [
    "gl-ballad-of-the-two-pious-women",
@@ -154,7 +149,7 @@
   ],
   [
    "gl-straw-smoke",
-   946,
+   941,
    "Fume de palla"
   ],
   [
@@ -164,23 +159,28 @@
   ],
   [
    "gl-many-people-s-woe",
-   "contents page",
+   67,
    "Mal de moitos"
   ],
   [
    "gl-a-blind-bargain",
-   "contents page",
+   67,
    "Trato a cegas"
   ],
   [
    "gl-anyone-can-follow-this-muddle",
-   "only 3488 characters came out, too short for a play",
+   "only 3595 characters came out, too short for a play",
    "Calquera entende este enredo"
   ],
   [
    "gl-newspaper-nocturne",
    "only 13103 characters came out, too short for a play",
    "Nocturno periodístico"
+  ],
+  [
+   "gl-the-fountain-of-the-oath",
+   57,
+   "A fonte do xuramento"
   ],
   [
    "gl-of-the-sea-and-the-land",
@@ -249,17 +249,17 @@
   ],
   [
    "gl-the-landlady-s-daughter",
-   "only 3410 characters came out, too short for a novella",
+   "only 3757 characters came out, too short for a novella",
    "A filla da patrona"
   ],
   [
    "gl-estebo",
-   675,
+   670,
    "Estebo"
   ],
   [
    "gl-verses-in-the-galician-dialect",
-   551,
+   533,
    "Versos en dialecto gallego"
   ]
  ],

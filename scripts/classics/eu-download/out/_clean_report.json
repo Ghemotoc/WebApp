@@ -1,0 +1,5140 @@
+{
+ "az-agha-mohammad-shah-qajar": {
+  "removed": {
+   "next_link": 1
+  },
+  "hold": []
+ },
+ "az-asli-and-karam-libretto": {
+  "removed": {
+   "previous_link": 2,
+   "next_link": 2
+  },
+  "hold": []
+ },
+ "az-iblis": {
+  "removed": {
+   "previous_link": 1,
+   "next_link": 1
+  },
+  "hold": []
+ },
+ "az-if-not-that-one-then-this-one": {
+  "removed": {
+   "next_link": 3,
+   "previous_link": 3
+  },
+  "hold": []
+ },
+ "az-lame-timur": {
+  "removed": {
+   "previous_link": 3,
+   "next_link": 3
+  },
+  "hold": []
+ },
+ "az-leyli-and-majnun-opera-libretto": {
+  "removed": {
+   "previous_link": 2,
+   "next_link": 2
+  },
+  "hold": []
+ },
+ "az-molla-ibrahim-khalil-the-alchemist": {
+  "removed": {
+   "next_link": 3,
+   "previous_link": 3
+  },
+  "hold": []
+ },
+ "az-monsieur-jordan-and-dervish-mastali-shah": {
+  "removed": {
+   "previous_link": 4,
+   "next_link": 3
+  },
+  "hold": []
+ },
+ "az-shah-abbas-and-khurshid-banu": {
+  "removed": {
+   "next_link": 3,
+   "previous_link": 3
+  },
+  "hold": []
+ },
+ "az-sheikh-sanan": {
+  "removed": {
+   "previous_link": 3,
+   "next_link": 3
+  },
+  "hold": []
+ },
+ "az-the-bear-that-caught-the-robber": {
+  "removed": {
+   "previous_link": 3,
+   "next_link": 2
+  },
+  "hold": []
+ },
+ "az-the-cloth-peddler": {
+  "removed": {
+   "previous_link": 2,
+   "next_link": 2
+  },
+  "hold": []
+ },
+ "az-the-miser-haji-gara": {
+  "removed": {
+   "previous_link": 3,
+   "next_link": 3
+  },
+  "hold": []
+ },
+ "be-panas-krent": {
+  "was": "be--102",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-lepei-smerts-chym-hrekh": {
+  "was": "be--103",
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-taras-na-parnase": {
+  "was": "be--104",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-dva-diauly": {
+  "was": "be--105",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-byvaly-iur-u-mensku": {
+  "was": "be--106",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-malitva-piarunu": {
+  "was": "be--109",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-na-viasennim-vetryku": {
+  "was": "be--110",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-maryska-charnabreva-halubka-maia": {
+  "was": "be--111",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-pa-daroze": {
+  "was": "be--112",
+  "removed": {
+   "author_line": 2,
+   "next_link": 2,
+   "download_banner": 3,
+   "previous_link": 1
+  },
+  "hold": []
+ },
+ "be-pachutstsi": {
+  "was": "be--113",
+  "removed": {
+   "download_banner": 4
+  },
+  "hold": []
+ },
+ "be-pakryudzhanyia": {
+  "was": "be--115",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-belarus": {
+  "was": "be--116",
+  "removed": {
+   "download_banner": 16,
+   "sort_key_warning": 6,
+   "previous_link": 5,
+   "author_line": 5,
+   "next_link": 5
+  },
+  "hold": []
+ },
+ "be-na-paniavolenykh-honiakh": {
+  "was": "be--117",
+  "removed": {
+   "author_line": 12,
+   "next_link": 12,
+   "download_banner": 30,
+   "previous_link": 11,
+   "sort_key_warning": 10
+  },
+  "hold": []
+ },
+ "be-revoliutsyinym-shliakham": {
+  "was": "be--118",
+  "removed": {
+   "download_banner": 17,
+   "previous_link": 6,
+   "author_line": 6,
+   "next_link": 6
+  },
+  "hold": []
+ },
+ "be-vohnishcha-baratsby": {
+  "was": "be--119",
+  "removed": {
+   "download_banner": 20,
+   "previous_link": 12,
+   "author_line": 12,
+   "next_link": 12
+  },
+  "hold": []
+ },
+ "be-valodzia-varanetski": {
+  "was": "be--120",
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-dosvitki": {
+  "was": "be--125",
+  "removed": {
+   "download_banner": 10,
+   "previous_link": 6,
+   "author_line": 6,
+   "next_link": 6,
+   "sort_key_warning": 9
+  },
+  "hold": []
+ },
+ "be-iznou-u-khatse": {
+  "was": "be--127",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-adarvany-list": {
+  "was": "be--128",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-pela-viasna": {
+  "was": "be--130",
+  "removed": {
+   "author_line": 3,
+   "next_link": 2,
+   "download_banner": 5,
+   "previous_link": 2
+  },
+  "hold": []
+ },
+ "be-na-chyhuntsy": {
+  "was": "be--132",
+  "removed": {
+   "download_banner": 12,
+   "previous_link": 8,
+   "author_line": 8,
+   "next_link": 8
+  },
+  "hold": []
+ },
+ "be-rakavyia-zharontsy": {
+  "was": "be--133",
+  "removed": {
+   "download_banner": 6,
+   "previous_link": 3,
+   "author_line": 3,
+   "next_link": 2
+  },
+  "hold": []
+ },
+ "be-khrystovy-zolak": {
+  "was": "be--134",
+  "removed": {
+   "download_banner": 43,
+   "previous_link": 17,
+   "author_line": 17,
+   "next_link": 17
+  },
+  "hold": []
+ },
+ "be-pomsta": {
+  "was": "be--135",
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-rodnye-abrazki": {
+  "was": "be--136",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-razumnyia-da-ne-na-durnia-papali": {
+  "was": "be--14",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-vershy": {
+  "was": "be--142",
+  "removed": {
+   "author_line": 10,
+   "next_link": 10,
+   "download_banner": 14,
+   "previous_link": 9
+  },
+  "hold": []
+ },
+ "be-vetry-buinyia": {
+  "was": "be--143",
+  "removed": {
+   "download_banner": 42,
+   "previous_link": 32,
+   "author_line": 32,
+   "next_link": 31,
+   "sort_key_warning": 36
+  },
+  "hold": []
+ },
+ "be-adnoichy-viasnoiu": {
+  "was": "be--144",
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-akryvaulenaia-ziamlia": {
+  "was": "be--145",
+  "removed": {
+   "download_banner": 26,
+   "sort_key_warning": 12,
+   "previous_link": 13,
+   "author_line": 13,
+   "next_link": 12
+  },
+  "hold": []
+ },
+ "be-drobiazi-zhytstsia": {
+  "was": "be--146",
+  "removed": {
+   "download_banner": 4,
+   "previous_link": 2,
+   "author_line": 2,
+   "next_link": 2
+  },
+  "hold": []
+ },
+ "be-khochatstsa-zhyts": {
+  "was": "be--147",
+  "removed": {
+   "download_banner": 7,
+   "previous_link": 3,
+   "author_line": 3,
+   "next_link": 3
+  },
+  "hold": []
+ },
+ "be-predsmertnyi-razhovor-pustelnyka-petra": {
+  "was": "be--150",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-pryhranichny-manastyr": {
+  "was": "be--151",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-dapryzyunik-stakh": {
+  "was": "be--152",
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-ranitsa": {
+  "was": "be--153",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-na-skone-dzion": {
+  "was": "be--154",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-hod-belarusa": {
+  "was": "be--155",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-bora-nokhimchyk": {
+  "was": "be--156",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-vasilkovy-rossyp": {
+  "was": "be--158",
+  "removed": {
+   "author_line": 17,
+   "next_link": 17,
+   "download_banner": 43,
+   "sort_key_warning": 15,
+   "previous_link": 16
+  },
+  "hold": []
+ },
+ "be-belorusskii-nyshchenskii-lazar": {
+  "was": "be--159",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-spatkanni": {
+  "was": "be--16",
+  "removed": {
+   "download_banner": 22,
+   "previous_link": 14,
+   "author_line": 14,
+   "next_link": 13
+  },
+  "hold": []
+ },
+ "be-belorusskiia-narodnyia-pesny": {
+  "was": "be--160",
+  "removed": {
+   "download_banner": 260,
+   "next_link": 226,
+   "previous_link": 225,
+   "sort_key_warning": 20
+  },
+  "hold": []
+ },
+ "be-malitva": {
+  "was": "be--161",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-khviliny-iskuplennia": {
+  "was": "be--163",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-balota": {
+  "was": "be--164",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-klianovyia-zavei": {
+  "was": "be--167",
+  "removed": {
+   "author_line": 8,
+   "next_link": 7,
+   "download_banner": 18,
+   "previous_link": 7
+  },
+  "hold": []
+ },
+ "be-svetatseni": {
+  "was": "be--168",
+  "removed": {
+   "download_banner": 16,
+   "previous_link": 7,
+   "author_line": 7,
+   "next_link": 6
+  },
+  "hold": []
+ },
+ "be-pali-zahamanili": {
+  "was": "be--169",
+  "removed": {
+   "download_banner": 2
+  },
+  "hold": []
+ },
+ "be-suzori": {
+  "was": "be--17",
+  "removed": {
+   "download_banner": 30,
+   "previous_link": 17,
+   "author_line": 17,
+   "next_link": 17
+  },
+  "hold": []
+ },
+ "be-vouk": {
+  "was": "be--170",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-sunitsy": {
+  "was": "be--173",
+  "removed": {
+   "download_banner": 15,
+   "previous_link": 7,
+   "author_line": 7,
+   "next_link": 7
+  },
+  "hold": []
+ },
+ "be-abmylka-vuchonaha": {
+  "was": "be--174",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-aposhniae-spatkanne": {
+  "was": "be--175",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-pisaravy-imianiny": {
+  "was": "be--176",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-bely-vianok": {
+  "was": "be--177",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-krab": {
+  "was": "be--178",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-hei-ha-razam-khloptsy": {
+  "was": "be--179",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-zornasts": {
+  "was": "be--18",
+  "removed": {
+   "download_banner": 39,
+   "previous_link": 26,
+   "author_line": 26,
+   "next_link": 26
+  },
+  "hold": []
+ },
+ "be-akh-ty-maia-charnabrova": {
+  "was": "be--180",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-kalis": {
+  "was": "be--186",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-dumki": {
+  "was": "be--188",
+  "removed": {
+   "author_line": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-vesnapesni": {
+  "was": "be--189",
+  "removed": {
+   "download_banner": 65,
+   "previous_link": 24,
+   "author_line": 24,
+   "next_link": 23
+  },
+  "hold": []
+ },
+ "be-mezhy": {
+  "was": "be--19",
+  "removed": {
+   "author_line": 64,
+   "next_link": 64,
+   "download_banner": 101,
+   "previous_link": 63
+  },
+  "hold": []
+ },
+ "be-strelachnik-mihai": {
+  "was": "be--190",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-dumki-hartny": {
+  "was": "be--191",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-skoshany-luh": {
+  "was": "be--192",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-adviachorkam": {
+  "was": "be--193",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-sprechka-stykhiiau": {
+  "was": "be--194",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-tavarysh-ab-svaim-zhytstsi": {
+  "was": "be--195",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-u-maisterni": {
+  "was": "be--196",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-poklich": {
+  "was": "be--2",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-sonechnymi-stsezhkami": {
+  "was": "be--20",
+  "removed": {
+   "download_banner": 29,
+   "previous_link": 14,
+   "author_line": 14,
+   "next_link": 13
+  },
+  "hold": []
+ },
+ "be-pravodziny": {
+  "was": "be--200",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-dyiahnaz": {
+  "was": "be--201",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-ahni": {
+  "was": "be--203",
+  "removed": {
+   "download_banner": 34,
+   "previous_link": 17,
+   "author_line": 17,
+   "next_link": 17
+  },
+  "hold": []
+ },
+ "be-vypadak": {
+  "was": "be--206",
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-komsamolskiia-vershy": {
+  "was": "be--209",
+  "removed": {
+   "author_line": 12,
+   "next_link": 12,
+   "download_banner": 22,
+   "previous_link": 12,
+   "sort_key_warning": 8
+  },
+  "hold": []
+ },
+ "be-i-zalatsistsei-i-staliovei": {
+  "was": "be--21",
+  "removed": {
+   "download_banner": 33,
+   "previous_link": 16,
+   "author_line": 16,
+   "next_link": 15,
+   "sort_key_warning": 7
+  },
+  "hold": []
+ },
+ "be-shturm": {
+  "was": "be--210",
+  "removed": {
+   "author_line": 10,
+   "next_link": 10,
+   "download_banner": 17,
+   "previous_link": 10
+  },
+  "hold": []
+ },
+ "be-vasilki": {
+  "was": "be--212",
+  "removed": {
+   "download_banner": 24,
+   "previous_link": 15,
+   "author_line": 15,
+   "next_link": 15,
+   "sort_key_warning": 20
+  },
+  "hold": []
+ },
+ "be-pabratsimtsy-i-vialikaia-shyshka": {
+  "was": "be--213",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-vershy-padabed": {
+  "was": "be--214",
+  "removed": {
+   "author_line": 6,
+   "next_link": 6,
+   "download_banner": 11,
+   "previous_link": 5,
+   "sort_key_warning": 1
+  },
+  "hold": []
+ },
+ "be-vezha": {
+  "was": "be--23",
+  "removed": {
+   "download_banner": 23,
+   "previous_link": 12,
+   "author_line": 12,
+   "next_link": 11,
+   "sort_key_warning": 16
+  },
+  "hold": []
+ },
+ "be-biarozy": {
+  "was": "be--27",
+  "removed": {
+   "author_line": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-zakakhanaia": {
+  "was": "be--28",
+  "removed": {
+   "author_line": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-lukishki": {
+  "was": "be--29",
+  "removed": {
+   "download_banner": 60,
+   "previous_link": 25,
+   "author_line": 25,
+   "next_link": 24,
+   "sort_key_warning": 37
+  },
+  "hold": []
+ },
+ "be-u-chasy-vainy": {
+  "was": "be--3",
+  "removed": {
+   "author_line": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-sheryk": {
+  "was": "be--31",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-synok": {
+  "was": "be--34",
+  "removed": {
+   "author_line": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-ocherky-yz-zhyzny-belorusskoi-derevny": {
+  "was": "be--35",
+  "removed": {
+   "download_banner": 5,
+   "previous_link": 2,
+   "author_line": 2,
+   "next_link": 2
+  },
+  "hold": []
+ },
+ "be-belorusskie-razskazy": {
+  "was": "be--36",
+  "removed": {
+   "download_banner": 5,
+   "previous_link": 2,
+   "author_line": 2,
+   "next_link": 2
+  },
+  "hold": []
+ },
+ "be-aliosha": {
+  "was": "be--38",
+  "removed": {
+   "download_banner": 26,
+   "previous_link": 13,
+   "author_line": 13,
+   "next_link": 13,
+   "sort_key_warning": 12
+  },
+  "hold": []
+ },
+ "be-tabe": {
+  "was": "be--39",
+  "removed": {
+   "author_line": 2,
+   "next_link": 1,
+   "download_banner": 2,
+   "previous_link": 1
+  },
+  "hold": []
+ },
+ "be-asvabadzitseliam-i-z-toha-i-z-druhoha-boku": {
+  "was": "be--4",
+  "removed": {
+   "author_line": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-mikolava-haspadarka": {
+  "was": "be--40",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-boh-udvokh": {
+  "was": "be--41",
+  "removed": {
+   "download_banner": 6,
+   "previous_link": 4,
+   "author_line": 4,
+   "next_link": 4
+  },
+  "hold": []
+ },
+ "be-kacharhoi-pa-abrazokh": {
+  "was": "be--42",
+  "removed": {
+   "download_banner": 13,
+   "previous_link": 9,
+   "next_link": 8,
+   "author_line": 7
+  },
+  "hold": []
+ },
+ "be-usim-patrokhu": {
+  "was": "be--43",
+  "removed": {
+   "download_banner": 13,
+   "previous_link": 8,
+   "author_line": 8,
+   "next_link": 7,
+   "sort_key_warning": 2
+  },
+  "hold": []
+ },
+ "be-h-p-u-chakae": {
+  "was": "be--46",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-pernik": {
+  "was": "be--48",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-da-perapiolki": {
+  "was": "be--50",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-na-zalatym-pakose": {
+  "was": "be--51",
+  "removed": {
+   "author_line": 14,
+   "next_link": 14,
+   "download_banner": 33,
+   "previous_link": 13
+  },
+  "hold": []
+ },
+ "be-viarshyni-zhadanniau": {
+  "was": "be--54",
+  "removed": {
+   "author_line": 8,
+   "next_link": 8,
+   "download_banner": 23,
+   "previous_link": 7
+  },
+  "hold": []
+ },
+ "be-nastauniku": {
+  "was": "be--55",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-iak-viasnu-hukali": {
+  "was": "be--56",
+  "removed": {
+   "download_banner": 5,
+   "previous_link": 3,
+   "author_line": 3,
+   "next_link": 2
+  },
+  "hold": []
+ },
+ "be-na-zahonakh": {
+  "was": "be--57",
+  "removed": {
+   "download_banner": 5,
+   "previous_link": 3,
+   "author_line": 3,
+   "next_link": 3
+  },
+  "hold": []
+ },
+ "be-krynitsa": {
+  "was": "be--58",
+  "removed": {
+   "download_banner": 7,
+   "previous_link": 4,
+   "author_line": 4,
+   "next_link": 4
+  },
+  "hold": []
+ },
+ "be-pesy": {
+  "was": "be--59",
+  "removed": {
+   "author_line": 2,
+   "next_link": 1,
+   "download_banner": 2,
+   "previous_link": 1,
+   "sort_key_warning": 1
+  },
+  "hold": []
+ },
+ "be-muzyka-tsvileuski": {
+  "was": "be--62",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-try-peski": {
+  "was": "be--63",
+  "removed": {
+   "download_banner": 3
+  },
+  "hold": []
+ },
+ "be-hutarka-ab-praudze": {
+  "was": "be--69",
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-ab-chortse-biazrodym": {
+  "was": "be--74",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-tsmok": {
+  "was": "be--77",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-kazka-parvalasia": {
+  "was": "be--79",
+  "removed": {
+   "author_line": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-student": {
+  "was": "be--8",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-nia-vylechyla": {
+  "was": "be--80",
+  "removed": {
+   "author_line": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-khvaravity": {
+  "was": "be--81",
+  "removed": {
+   "author_line": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-chary-pershae-liubovi": {
+  "was": "be--82",
+  "removed": {
+   "author_line": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-na-polatskim-zamchyshchy": {
+  "was": "be--83",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-pesnia-hliadyiatarau": {
+  "was": "be--84",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-travitsa-brat-siastrytsa": {
+  "was": "be--85",
+  "removed": {
+   "author_line": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-khalimon-na-karanatsyi": {
+  "was": "be--86",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-plynuts-viatry": {
+  "was": "be--87",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-pynchuky": {
+  "was": "be--89",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-kastus-kalinouski": {
+  "was": "be--93",
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-buralom": {
+  "was": "be--95",
+  "removed": {
+   "download_banner": 15,
+   "previous_link": 6,
+   "author_line": 6,
+   "next_link": 6
+  },
+  "hold": []
+ },
+ "be-apaviadanni": {
+  "was": "be--96",
+  "removed": {
+   "download_banner": 8,
+   "previous_link": 6,
+   "author_line": 6,
+   "next_link": 5
+  },
+  "hold": []
+ },
+ "be-poemy": {
+  "was": "be--97",
+  "removed": {
+   "download_banner": 10,
+   "previous_link": 5,
+   "author_line": 5,
+   "next_link": 5
+  },
+  "hold": []
+ },
+ "be-maia-lira": {
+  "was": "be--99",
+  "removed": {
+   "download_banner": 54,
+   "previous_link": 29,
+   "author_line": 29,
+   "next_link": 29,
+   "sort_key_warning": 12
+  },
+  "hold": []
+ },
+ "be-1903": {
+  "removed": {
+   "author_line": 8,
+   "next_link": 7,
+   "download_banner": 11,
+   "previous_link": 7
+  },
+  "hold": []
+ },
+ "be-8": {
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-a-dream-in-the-marsh": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-a-mother-s-gift": {
+  "removed": {
+   "author_line": 42,
+   "next_link": 42,
+   "download_banner": 72,
+   "previous_link": 41,
+   "sort_key_warning": 63
+  },
+  "hold": []
+ },
+ "be-adzinoki": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-anis-puzaczok": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-boh-nie-pakryudzic": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-chutara-ra-chutara": {
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-collection-of-belarusian-proverbs": {
+  "removed": {
+   "author_line": 2,
+   "next_link": 1,
+   "download_banner": 3,
+   "previous_link": 1
+  },
+  "hold": []
+ },
+ "be-cud": {
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-cyzyk-biearuski": {
+  "removed": {
+   "download_banner": 41,
+   "previous_link": 11,
+   "author_line": 11,
+   "next_link": 10,
+   "sort_key_warning": 36
+  },
+  "hold": []
+ },
+ "be-czaho-paczysz": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-dobry-duch": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-dream-on-the-barrow": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-drunk-away-twice": {
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-dumka-chopka-z-okolic-witebska-na-odgos-wolnosci-1911": {
+  "removed": {
+   "author_line": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-fears-of-life": {
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-hanulka": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-hapon": {
+  "removed": {
+   "download_banner": 4
+  },
+  "hold": []
+ },
+ "be-heritage": {
+  "removed": {
+   "download_banner": 175,
+   "previous_link": 123,
+   "author_line": 123,
+   "next_link": 122,
+   "sort_key_warning": 136
+  },
+  "hold": []
+ },
+ "be-hutarka-ab-tom-jakaja-maja-byc-ziamla-i-wola-sielskamu-narod": {
+  "removed": {
+   "author_line": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-idyll": {
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-kab-ja-mieu-moc": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-labyrinths": {
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-maje-wiera-nadzieja-i-miasc": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-miatawyja-listoczki": {
+  "removed": {
+   "download_banner": 8,
+   "previous_link": 6,
+   "author_line": 6,
+   "next_link": 6
+  },
+  "hold": []
+ },
+ "be-mikodam": {
+  "removed": {
+   "author_line": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-mister-minister": {
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-na-asabniak": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-na-maym-kusku": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-nacznaja-bura": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-padjaowiec": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-pahadzili": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-paulinka": {
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-periwinkle": {
+  "removed": {
+   "author_line": 126,
+   "next_link": 125,
+   "download_banner": 181,
+   "previous_link": 125
+  },
+  "hold": []
+ },
+ "be-petals": {
+  "removed": {
+   "author_line": 7,
+   "next_link": 7,
+   "download_banner": 16,
+   "previous_link": 6
+  },
+  "hold": []
+ },
+ "be-rebel-belarus": {
+  "removed": {
+   "download_banner": 9,
+   "previous_link": 6,
+   "author_line": 6,
+   "next_link": 5
+  },
+  "hold": []
+ },
+ "be-rusaki": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-sails": {
+  "removed": {
+   "download_banner": 26,
+   "previous_link": 7,
+   "author_line": 7,
+   "next_link": 7,
+   "sort_key_warning": 11
+  },
+  "hold": []
+ },
+ "be-shadows": {
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-sirockaja-dola": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-snieh": {
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-stories-2": {
+  "removed": {
+   "author_line": 3,
+   "next_link": 2,
+   "download_banner": 3,
+   "previous_link": 2
+  },
+  "hold": []
+ },
+ "be-stories": {
+  "removed": {
+   "download_banner": 5,
+   "previous_link": 3,
+   "author_line": 3,
+   "next_link": 2
+  },
+  "hold": []
+ },
+ "be-the-barrow": {
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-the-belarusian-bow": {
+  "removed": {
+   "download_banner": 23,
+   "previous_link": 8,
+   "author_line": 8,
+   "next_link": 7
+  },
+  "hold": []
+ },
+ "be-the-belarusian-fiddle": {
+  "removed": {
+   "download_banner": 13,
+   "previous_link": 7,
+   "author_line": 7,
+   "next_link": 7
+  },
+  "hold": []
+ },
+ "be-the-belarusian-pipe": {
+  "removed": {
+   "download_banner": 20,
+   "previous_link": 3,
+   "author_line": 3,
+   "next_link": 2
+  },
+  "hold": []
+ },
+ "be-the-chase": {
+  "removed": {
+   "author_line": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-the-cross-for-freedom": {
+  "removed": {
+   "download_banner": 9,
+   "previous_link": 6,
+   "author_line": 6,
+   "next_link": 6
+  },
+  "hold": []
+ },
+ "be-the-eternal-song": {
+  "removed": {
+   "author_line": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-the-gusli-player": {
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-the-kryvichy": {
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-the-land": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-the-locals": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "download_banner": 1,
+   "template_open": 4
+  },
+  "hold": []
+ },
+ "be-the-nightingale": {
+  "removed": {
+   "download_banner": 3,
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1,
+   "template_open": 1
+  },
+  "hold": []
+ },
+ "be-the-scattered-nest": {
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-the-silver-of-life": {
+  "removed": {
+   "download_banner": 4,
+   "previous_link": 3,
+   "author_line": 3,
+   "next_link": 2
+  },
+  "hold": []
+ },
+ "be-the-wreath": {
+  "removed": {
+   "author_line": 30,
+   "next_link": 30,
+   "download_banner": 95,
+   "sort_key_warning": 84,
+   "previous_link": 29
+  },
+  "hold": []
+ },
+ "be-the-zhaleika": {
+  "removed": {
+   "author_line": 53,
+   "next_link": 53,
+   "download_banner": 98,
+   "previous_link": 52
+  },
+  "hold": []
+ },
+ "be-u-balnicy": {
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-under-the-native-sky": {
+  "removed": {
+   "download_banner": 47,
+   "previous_link": 24,
+   "author_line": 24,
+   "next_link": 24
+  },
+  "hold": []
+ },
+ "be-wiersy": {
+  "removed": {
+   "previous_link": 3,
+   "author_line": 3,
+   "next_link": 3,
+   "download_banner": 6,
+   "sort_key_warning": 1
+  },
+  "hold": []
+ },
+ "be-yazep-krushynski": {
+  "removed": {
+   "download_banner": 1
+  },
+  "hold": []
+ },
+ "be-young-shoots": {
+  "removed": {
+   "download_banner": 10,
+   "previous_link": 8,
+   "author_line": 8,
+   "next_link": 7,
+   "sort_key_warning": 9
+  },
+  "hold": []
+ },
+ "bg-bay-ganyo": {
+  "removed": {},
+  "hold": [
+   "chapters in the wrong shape, rebuild by hand"
+  ]
+ },
+ "bg-new-land": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "bg-uncles": {
+  "removed": {
+   "author_line": 2
+  },
+  "hold": []
+ },
+ "bg-under-the-yoke": {
+  "removed": {
+   "author_line": 18
+  },
+  "hold": []
+ },
+ "br-ballads-of-brittany": {
+  "removed": {
+   "audio_player": 79
+  },
+  "hold": []
+ },
+ "br-on-my-knees": {
+  "removed": {
+   "audio_player": 4
+  },
+  "hold": []
+ },
+ "br-tales-of-cornouaille": {
+  "removed": {
+   "template_open": 1
+  },
+  "hold": []
+ },
+ "br-the-harp-of-rumengol": {
+  "removed": {
+   "audio_player": 19
+  },
+  "hold": []
+ },
+ "br-the-voice-of-the-mountains-of-cornouaille": {
+  "removed": {
+   "audio_player": 24
+  },
+  "hold": []
+ },
+ "ca-a-little-book-of-verse": {
+  "removed": {
+   "empty_chapter": 1
+  },
+  "hold": [
+   "1 of 2 chapters empty"
+  ]
+ },
+ "ca-flowers-of-the-road": {
+  "removed": {
+   "audio_player": 1
+  },
+  "hold": []
+ },
+ "ca-the-book-of-the-lover-and-the-beloved": {
+  "removed": {
+   "template_open": 1
+  },
+  "hold": []
+ },
+ "cs-czech-folk-songs-and-rhymes": {
+  "removed": {
+   "audio_player": 12
+  },
+  "hold": []
+ },
+ "de-charles-stuart": {
+  "removed": {
+   "page_number_bracket": 3,
+   "page_number_inline": 31
+  },
+  "hold": []
+ },
+ "de-evening-song": {
+  "removed": {
+   "page_number_inline": 2
+  },
+  "hold": []
+ },
+ "de-fairy-tale-almanac-for-1826-the-caravan": {
+  "removed": {
+   "editor_chapter": 1
+  },
+  "hold": []
+ },
+ "de-fantasy-pieces-in-callot-s-manner": {
+  "removed": {
+   "editor_chapter": 1
+  },
+  "hold": []
+ },
+ "de-faust-part-one": {
+  "removed": {
+   "wikisource_note": 1
+  },
+  "hold": []
+ },
+ "de-faust-part-two": {
+  "removed": {
+   "wikisource_note": 1
+  },
+  "hold": []
+ },
+ "de-herr-von-ribbeck-of-ribbeck-in-havelland": {
+  "removed": {
+   "page_number_inline": 2
+  },
+  "hold": []
+ },
+ "de-intrigue-and-love": {
+  "removed": {
+   "wikisource_status": 5
+  },
+  "hold": []
+ },
+ "de-lichtenstein": {
+  "removed": {
+   "wikisource_status": 36
+  },
+  "hold": []
+ },
+ "de-love": {
+  "removed": {
+   "page_number_bracket": 1
+  },
+  "hold": []
+ },
+ "de-mary-stuart": {
+  "removed": {
+   "wikisource_status": 5
+  },
+  "hold": []
+ },
+ "de-max-and-moritz": {
+  "removed": {
+   "wikisource_status": 7
+  },
+  "hold": []
+ },
+ "de-on-the-tower": {
+  "removed": {
+   "page_number_inline": 2
+  },
+  "hold": []
+ },
+ "de-shock-headed-peter": {
+  "removed": {
+   "wikisource_status": 12
+  },
+  "hold": []
+ },
+ "de-the-bridge-on-the-tay": {
+  "removed": {
+   "page_number_inline": 1,
+   "page_number_bracket": 1
+  },
+  "hold": []
+ },
+ "de-the-castle": {
+  "removed": {
+   "wikisource_status": 15
+  },
+  "hold": []
+ },
+ "de-the-erl-king": {
+  "removed": {
+   "page_number_inline": 1
+  },
+  "hold": []
+ },
+ "de-the-man-in-the-moon": {
+  "removed": {
+   "wikisource_status": 2
+  },
+  "hold": []
+ },
+ "de-the-robbers": {
+  "removed": {
+   "wikisource_status": 6
+  },
+  "hold": []
+ },
+ "de-the-silesian-weavers": {
+  "removed": {
+   "page_number_inline": 2
+  },
+  "hold": []
+ },
+ "de-the-trial": {
+  "removed": {
+   "wikisource_status": 10
+  },
+  "hold": []
+ },
+ "de-what-will-come-of-it": {
+  "removed": {
+   "template_open": 1
+  },
+  "hold": []
+ },
+ "de-william-tell": {
+  "removed": {
+   "wikisource_status": 5
+  },
+  "hold": []
+ },
+ "el-the-king-s-flute": {
+  "removed": {
+   "page_number_inline": 1
+  },
+  "hold": []
+ },
+ "es-birds-without-a-nest": {
+  "removed": {
+   "next_link": 4
+  },
+  "hold": []
+ },
+ "es-from-the-river-plate-to-niagara": {
+  "removed": {},
+  "hold": [
+   "8 scan pages not transcluded"
+  ]
+ },
+ "es-love-for-reasons-of-state": {
+  "removed": {
+   "template_open": 2
+  },
+  "hold": []
+ },
+ "es-my-last-peruvian-traditions-and-bric-a-brac": {
+  "removed": {
+   "editor_chapter": 1
+  },
+  "hold": []
+ },
+ "es-the-marvellous-journey-of-mr-nic-nac": {
+  "removed": {
+   "empty_chapter": 1
+  },
+  "hold": []
+ },
+ "es-the-phantom-gallant": {
+  "removed": {
+   "template_open": 1
+  },
+  "hold": []
+ },
+ "es-the-trickster-of-seville": {
+  "removed": {
+   "template_open": 1
+  },
+  "hold": []
+ },
+ "et-estonian-proverbs": {
+  "removed": {
+   "template_open": 1
+  },
+  "hold": []
+ },
+ "et-kalevipoeg": {
+  "removed": {
+   "template_open": 2
+  },
+  "hold": []
+ },
+ "et-the-unattainable-wonder": {
+  "removed": {
+   "template_open": 3
+  },
+  "hold": []
+ },
+ "fi-silmankaantaja": {
+  "removed": {
+   "fi_contents_notice": 7
+  },
+  "hold": []
+ },
+ "fr-around-the-world-in-eighty-days": {
+  "removed": {
+   "sort_key_warning": 33
+  },
+  "hold": []
+ },
+ "fr-crispin-his-master-s-rival": {
+  "removed": {
+   "template_open": 2
+  },
+  "hold": []
+ },
+ "fr-cruel-tales": {
+  "removed": {
+   "empty_chapter": 1
+  },
+  "hold": []
+ },
+ "fr-dark-tales": {
+  "removed": {
+   "sort_key_warning": 1
+  },
+  "hold": []
+ },
+ "fr-droll-stories": {
+  "removed": {
+   "editor_chapter": 1
+  },
+  "hold": []
+ },
+ "fr-evocations": {
+  "removed": {
+   "sort_key_warning": 1
+  },
+  "hold": []
+ },
+ "fr-funambulesque-odes": {
+  "removed": {
+   "sort_key_warning": 1
+  },
+  "hold": []
+ },
+ "fr-journey-to-the-centre-of-the-earth": {
+  "removed": {
+   "sort_key_warning": 27
+  },
+  "hold": []
+ },
+ "fr-madame-bovary": {
+  "removed": {
+   "empty_chapter": 1
+  },
+  "hold": []
+ },
+ "fr-monsieur-dominique": {
+  "removed": {},
+  "hold": [
+   "4 scan pages not transcluded",
+   "5 scan pages not transcluded",
+   "7 scan pages not transcluded"
+  ]
+ },
+ "fr-nietzschean": {
+  "removed": {},
+  "hold": [
+   "4 scan pages not transcluded"
+  ]
+ },
+ "fr-steles": {
+  "removed": {
+   "empty_chapter": 2
+  },
+  "hold": []
+ },
+ "fr-the-characters": {
+  "removed": {},
+  "hold": [
+   "12 scan pages not transcluded"
+  ]
+ },
+ "fr-the-contemplations": {
+  "removed": {
+   "empty_chapter": 2
+  },
+  "hold": []
+ },
+ "fr-the-devil-s-pool": {
+  "removed": {
+   "editor_chapter": 1
+  },
+  "hold": []
+ },
+ "fr-the-jacquerie": {
+  "removed": {
+   "template_open": 2
+  },
+  "hold": []
+ },
+ "fr-the-motionless-journey": {
+  "removed": {
+   "audio_player": 1
+  },
+  "hold": []
+ },
+ "fr-the-widow-lerouge": {
+  "removed": {
+   "editor_chapter": 1
+  },
+  "hold": []
+ },
+ "fr-thoughts": {
+  "removed": {
+   "editor_chapter": 1
+  },
+  "hold": []
+ },
+ "fr-turcaret": {
+  "removed": {},
+  "hold": [
+   "8 scan pages not transcluded"
+  ]
+ },
+ "gl-ana-maria": {
+  "removed": {
+   "page_number_bracket": 21
+  },
+  "hold": []
+ },
+ "gl-galician-customs-the-threshing": {
+  "removed": {
+   "page_number_bracket": 13
+  },
+  "hold": []
+ },
+ "gl-laments-of-the-pines": {
+  "removed": {
+   "page_number_bracket": 172
+  },
+  "hold": []
+ },
+ "gl-prow": {
+  "removed": {
+   "empty_chapter": 1
+  },
+  "hold": []
+ },
+ "gl-the-artabri": {
+  "removed": {
+   "page_number_bracket": 6
+  },
+  "hold": []
+ },
+ "gl-the-braggart": {
+  "removed": {
+   "page_number_bracket": 58
+  },
+  "hold": []
+ },
+ "he-awake-my-people": {
+  "removed": {
+   "ben_yehuda_notice": 1
+  },
+  "hold": []
+ },
+ "he-before": {
+  "removed": {
+   "ben_yehuda_notice": 1
+  },
+  "hold": []
+ },
+ "he-beside": {
+  "removed": {
+   "ben_yehuda_notice": 1
+  },
+  "hold": []
+ },
+ "he-in-the-city-of-slaughter": {
+  "removed": {
+   "ben_yehuda_notice": 1
+  },
+  "hold": []
+ },
+ "he-the-dead-of-the-desert": {
+  "removed": {
+   "ben_yehuda_notice": 1
+  },
+  "hold": []
+ },
+ "he-the-pool": {
+  "removed": {
+   "ben_yehuda_notice": 1
+  },
+  "hold": []
+ },
+ "he-the-talmud-student": {
+  "removed": {
+   "ben_yehuda_notice": 1
+  },
+  "hold": []
+ },
+ "he-writings-volume-3": {
+  "removed": {
+   "ben_yehuda_notice": 1
+  },
+  "hold": []
+ },
+ "hr-leaves": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1
+  },
+  "hold": []
+ },
+ "hr-melita": {
+  "removed": {
+   "previous_link": 18,
+   "author_line": 18,
+   "next_link": 17
+  },
+  "hold": []
+ },
+ "hr-pinched-paper": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hr-the-brave-adventures-of-a-little-shoemaker": {
+  "removed": {
+   "previous_link": 2,
+   "author_line": 2,
+   "next_link": 2
+  },
+  "hold": []
+ },
+ "hr-the-curse": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1
+  },
+  "hold": []
+ },
+ "hr-the-lawyer": {
+  "removed": {
+   "previous_link": 9,
+   "author_line": 9,
+   "next_link": 8
+  },
+  "hold": []
+ },
+ "hr-the-tale-of-stanac": {
+  "removed": {
+   "previous_link": 7,
+   "author_line": 7,
+   "next_link": 6
+  },
+  "hold": []
+ },
+ "hr-uncle-maroje": {
+  "removed": {
+   "previous_link": 1,
+   "author_line": 1,
+   "next_link": 1
+  },
+  "hold": []
+ },
+ "hu-a-fine-message-of-dismissal": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-a-piece-of-marble": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-a-rat-s-nest-lined-with-treasure": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-a-very-good-joke": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-abel-and-aranka": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-about-unlucky-aniko-csiszer": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-achille": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-alfred-s-romance": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-alpha": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-an-old-spring-war": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-anna-bede-s-debt": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-appeal": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-at-the-end-of-september": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-autopsy": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-autumn-passed-through-paris": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-bank-ban": {
+  "removed": {
+   "author_line": 6,
+   "next_link": 5,
+   "previous_link": 5
+  },
+  "hold": []
+ },
+ "hu-barriers": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-before-easter": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-bodrog": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-corniquet-and-his-son": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-csongor-and-tunde": {
+  "removed": {
+   "author_line": 6,
+   "next_link": 5,
+   "previous_link": 4
+  },
+  "hold": []
+ },
+ "hu-culture-war-at-tiszaszallas": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-daydreams": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-dorothy-or-the-ladies-triumph-at-carnival": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-eagle-hunt": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-eclipse-of-the-crescent-moon": {
+  "removed": {
+   "author_line": 9,
+   "next_link": 8,
+   "previous_link": 8
+  },
+  "hold": []
+ },
+ "hu-eva-eszterkuthy-s-sister": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-evening-halo": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-family-circle": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-family-troubles": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-father-and-son": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-fatherhood-in-death": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-golden-cloud": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-grotesque": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-habador": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-happy-sad-song": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-hermina": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-how-he-greeted-julia-when-he-found-her": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-hymn": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-i-am-looking-for-god": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-i-am-the-son-of-gog-and-magog": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-in-rustling-crackling-taffeta": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-in-the-half-light": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-it-is-not-i-who-shout": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-janka": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-janko-torzsok": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-jenni-s-table-company": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-jesus-will-come": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-kiss": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-memories": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-miracles": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-mistress-agnes": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-mohacs": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-mountain-lake": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-mrs-mozes-the-muse": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-music-in-the-night": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-my-lovely": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-national-song": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-new-poems": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-new-types": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-old-toi-may-not-hoe": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-on-sinking-ground": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-one-day": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-one-thought-torments-me": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-peter-s-letter": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-please-sir": {
+  "removed": {
+   "author_line": 20,
+   "next_link": 19,
+   "previous_link": 19
+  },
+  "hold": []
+ },
+ "hu-prince-bela": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-rashud-pasha-s-haremlik": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-rozalia-mihalyi-s-kiss": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-rozika": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-santa-claus": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-seven-pennies": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-signore-caccini-s-fight-with-money": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-silence-on-the-tisza": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-silt": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-sindbad-s-second-voyage": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-son-of-transylvania": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-song-of-the-wheatfields": {
+  "removed": {
+   "author_line": 4,
+   "next_link": 3,
+   "previous_link": 3
+  },
+  "hold": []
+ },
+ "hu-starting-a-family": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-that-heathen-filcsik": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-apostle": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-architect-s-tale": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-bad-doctor": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-ball-of-saint-ildefonso": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-bards-of-wales": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-beggar-child": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-berlin-bride": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-boulevard": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-castle": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-cellist-s-pistol-bullet": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-chaplain-and-his-mother": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-collected-letters-of-bacsmegyei": {
+  "removed": {
+   "author_line": 67,
+   "next_link": 66,
+   "previous_link": 66
+  },
+  "hold": []
+ },
+ "hu-the-commode": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-dawn-dancer": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-death-of-king-buda": {
+  "removed": {
+   "author_line": 12,
+   "previous_link": 11
+  },
+  "hold": []
+ },
+ "hu-the-death-of-the-butterfly": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-double-bass-stays-here": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-drawn-bow": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-dream-of-hopeless-old-men": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-flight-of-zalan": {
+  "removed": {
+   "author_line": 10,
+   "next_link": 9,
+   "previous_link": 9
+  },
+  "hold": []
+ },
+ "hu-the-franz-joseph-coat": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-friend-of-the-family": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-friends": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-frozen-child": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-funeral-of-the-belle-of-the-ball": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-golden-citizen": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-great-plain": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-headless-woman": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-hedging-greyhound": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-hollow-hazelnut": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-hussar-s-revenge": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-innkeeper-s-wife-or-the-enchanted-guests": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-king-s-right-hand": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-knight-of-the-day": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-laments-of-a-poor-little-child": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-last-day": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-last-master-of-an-old-manor-house": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-little-golden-flower": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-lyric-poet-s-epilogue": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-magician-s-garden": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-man-with-the-golden-touch": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-man-without-ears": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-most-exclusive-hotel-in-the-world": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-old-gypsy": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-pine-and-the-wild-rose": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-prince-s-court": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-roast": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-roman-corso": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-shepherdess-and-the-prince": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-snowman": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-szekely-heroine-of-istenhegy": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-tale-of-the-butterfly-who-loved-every-flower-but-the-wic": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-thinkers": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-tisza": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-tragedy-of-man": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-treaty-of-stefanopolis": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-two-pages-of-szondi": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-witch": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-wolf": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-the-young-lady": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-thoughts-in-the-library": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-to-the-hungarians": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-to-the-stork": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-toldi-s-eve": {
+  "removed": {
+   "previous_link": 6,
+   "author_line": 6,
+   "next_link": 5
+  },
+  "hold": []
+ },
+ "hu-toldi": {
+  "removed": {
+   "previous_link": 12,
+   "author_line": 12,
+   "next_link": 11
+  },
+  "hold": []
+ },
+ "hu-tragedy": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-transylvanian-letters": {
+  "removed": {
+   "previous_link": 4,
+   "author_line": 4,
+   "next_link": 3
+  },
+  "hold": []
+ },
+ "hu-trifles": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-twenty-years-later": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-two-white-statues": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-voyage-to-faremido": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-war": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-where-did-sandor-gal-s-bread-go": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-white-flower": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-white-tuberose": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-why-the-lower-mill-wheel-at-atosfalva-stopped": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-wines": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-with-a-pure-heart": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "hu-zsofia-bosnyak": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "is-at-hliarendakot": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "is-gathering-herbs": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "is-halla": {
+  "removed": {
+   "author_line": 12,
+   "next_link": 11,
+   "previous_link": 11
+  },
+  "hold": []
+ },
+ "is-heimskringla": {
+  "removed": {
+   "author_line": 392,
+   "next_link": 392,
+   "previous_link": 391
+  },
+  "hold": []
+ },
+ "is-hymn-o-gu-vors-lands": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "is-iceland": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "is-lad-and-lass": {
+  "removed": {
+   "author_line": 8,
+   "next_link": 7,
+   "previous_link": 7
+  },
+  "hold": []
+ },
+ "is-pastime-memoir": {
+  "removed": {
+   "previous_link": 2,
+   "author_line": 2,
+   "next_link": 2
+  },
+  "hold": []
+ },
+ "is-song-of-the-hidden-woman": {
+  "removed": {
+   "author_line": 1
+  },
+  "hold": []
+ },
+ "is-the-feast-at-grund": {
+  "removed": {
+   "author_line": 15,
+   "next_link": 14,
+   "previous_link": 14
+  },
+  "hold": []
+ },
+ "it-king-bear": {
+  "removed": {
+   "empty_chapter": 1
+  },
+  "hold": []
+ },
+ "it-marco-visconti": {
+  "removed": {},
+  "hold": [
+   "1 scan pages not transcluded",
+   "2 scan pages not transcluded",
+   "3 scan pages not transcluded",
+   "4 scan pages not transcluded",
+   "5 scan pages not transcluded",
+   "6 scan pages not transcluded"
+  ]
+ },
+ "it-odes-and-hymns": {
+  "removed": {
+   "empty_chapter": 1
+  },
+  "hold": []
+ },
+ "it-of-tombs": {
+  "removed": {
+   "previous_link": 2
+  },
+  "hold": []
+ },
+ "it-on-humour": {
+  "removed": {
+   "empty_chapter": 1
+  },
+  "hold": []
+ },
+ "it-rhymes-817": {
+  "removed": {
+   "empty_chapter": 2
+  },
+  "hold": []
+ },
+ "it-the-husband-in-love-with-his-wife": {
+  "removed": {
+   "template_open": 1,
+   "empty_chapter": 1
+  },
+  "hold": []
+ },
+ "it-the-marbles": {
+  "removed": {
+   "page_number_bracket": 1
+  },
+  "hold": []
+ },
+ "it-the-road-to-shelter": {
+  "removed": {
+   "empty_chapter": 1
+  },
+  "hold": []
+ },
+ "ka-samanishvili-s-stepmother": {
+  "removed": {
+   "empty_chapter": 1
+  },
+  "hold": [
+   "1 of 3 chapters empty"
+  ]
+ },
+ "ka-solomon-isakich-mejghanuashvili": {
+  "removed": {
+   "empty_chapter": 1
+  },
+  "hold": [
+   "1 of 3 chapters empty"
+  ]
+ },
+ "la-epigrams": {
+  "removed": {
+   "template_open": 1
+  },
+  "hold": []
+ },
+ "la-the-pot-of-gold": {
+  "removed": {
+   "template_open": 1
+  },
+  "hold": []
+ },
+ "nl-emblems-of-morals-and-love": {
+  "removed": {},
+  "hold": [
+   "12 scan pages not transcluded"
+  ]
+ },
+ "nl-pallieter": {
+  "removed": {},
+  "hold": [
+   "2 scan pages not transcluded"
+  ]
+ },
+ "pl-acropolis": {
+  "removed": {
+   "audio_player": 7
+  },
+  "hold": []
+ },
+ "pl-by-the-morskie-oko": {
+  "removed": {
+   "lua_error": 9
+  },
+  "hold": []
+ },
+ "pl-characters": {
+  "removed": {
+   "lua_error": 1
+  },
+  "hold": []
+ },
+ "pl-cornered-and-other-stories": {
+  "removed": {
+   "lua_error": 1
+  },
+  "hold": []
+ },
+ "pl-cornered": {
+  "removed": {
+   "lua_error": 8
+  },
+  "hold": []
+ },
+ "pl-europe": {
+  "removed": {
+   "lua_error": 6
+  },
+  "hold": []
+ },
+ "pl-finek": {
+  "removed": {
+   "lua_error": 30
+  },
+  "hold": []
+ },
+ "pl-in-autumn": {
+  "removed": {
+   "lua_error": 4
+  },
+  "hold": []
+ },
+ "pl-iridion": {
+  "removed": {
+   "lua_error": 5
+  },
+  "hold": []
+ },
+ "pl-jojne-firukes": {
+  "removed": {
+   "template_open": 1
+  },
+  "hold": []
+ },
+ "pl-joyful-and-sad": {
+  "removed": {
+   "lua_error": 1
+  },
+  "hold": []
+ },
+ "pl-life-as-a-joke": {
+  "removed": {
+   "lua_error": 6
+  },
+  "hold": []
+ },
+ "pl-macius-s-night": {
+  "removed": {
+   "lua_error": 4
+  },
+  "hold": []
+ },
+ "pl-modrzejowska-of-odrzykrow": {
+  "removed": {
+   "lua_error": 4
+  },
+  "hold": []
+ },
+ "pl-mosaic": {
+  "removed": {
+   "lua_error": 1
+  },
+  "hold": []
+ },
+ "pl-the-adventures-of-the-siskins": {
+  "removed": {
+   "lua_error": 21
+  },
+  "hold": []
+ },
+ "pl-the-fatal-pin": {
+  "removed": {
+   "lua_error": 10
+  },
+  "hold": []
+ },
+ "pl-the-fireman-s-love": {
+  "removed": {
+   "lua_error": 3
+  },
+  "hold": []
+ },
+ "pl-the-life-of-an-honest-man": {
+  "removed": {
+   "lua_error": 4,
+   "empty_chapter": 1
+  },
+  "hold": [
+   "1 of 4 chapters empty"
+  ]
+ },
+ "pl-the-man": {
+  "removed": {
+   "lua_error": 3
+  },
+  "hold": []
+ },
+ "pl-the-unfinished-poem": {
+  "removed": {
+   "lua_error": 5
+  },
+  "hold": []
+ },
+ "pl-the-varsovienne": {
+  "removed": {
+   "audio_player": 1
+  },
+  "hold": []
+ },
+ "pt-pilgrimage": {
+  "removed": {},
+  "hold": [
+   "1 scan pages not transcluded"
+  ]
+ },
+ "pt-tales-and-fancies": {
+  "removed": {
+   "empty_chapter": 2
+  },
+  "hold": []
+ },
+ "pt-the-beautiful-madame-vargas": {
+  "removed": {
+   "template_open": 1
+  },
+  "hold": []
+ },
+ "pt-the-crime-of-father-amaro": {
+  "removed": {},
+  "hold": [
+   "1 scan pages not transcluded"
+  ]
+ },
+ "pt-the-guarani": {
+  "removed": {},
+  "hold": [
+   "1 scan pages not transcluded"
+  ]
+ },
+ "pt-the-nobles-of-the-moorish-house": {
+  "removed": {},
+  "hold": [
+   "10 scan pages not transcluded",
+   "12 scan pages not transcluded",
+   "14 scan pages not transcluded",
+   "15 scan pages not transcluded",
+   "16 scan pages not transcluded",
+   "7 scan pages not transcluded",
+   "8 scan pages not transcluded"
+  ]
+ },
+ "sk-two-days-in-chujava": {
+  "removed": {
+   "empty_chapter": 1
+  },
+  "hold": [
+   "1 of 3 chapters empty"
+  ]
+ },
+ "sl-dawn": {
+  "removed": {
+   "template_open": 1
+  },
+  "hold": []
+ },
+ "sl-romantic-souls": {
+  "removed": {
+   "previous_link": 1,
+   "next_link": 1
+  },
+  "hold": []
+ },
+ "sr-a-christmas-story": {
+  "removed": {
+   "empty_chapter": 1
+  },
+  "hold": [
+   "1 of 2 chapters empty"
+  ]
+ },
+ "sr-a-modern-uprising": {
+  "removed": {
+   "empty_chapter": 1
+  },
+  "hold": [
+   "1 of 2 chapters empty"
+  ]
+ },
+ "sr-brother-brne-s-novice": {
+  "removed": {
+   "source_only_chapter": 8
+  },
+  "hold": []
+ },
+ "sr-i-do-not-understand": {
+  "removed": {
+   "empty_chapter": 1
+  },
+  "hold": [
+   "1 of 2 chapters empty"
+  ]
+ },
+ "sr-jelisaveta": {
+  "removed": {
+   "source_only_chapter": 4
+  },
+  "hold": []
+ },
+ "sr-nineteen-fifteen": {
+  "removed": {
+   "source_only_chapter": 26
+  },
+  "hold": []
+ },
+ "sr-stanoje-glavas": {
+  "removed": {
+   "source_only_chapter": 2
+  },
+  "hold": []
+ },
+ "sr-the-abolition-of-passions": {
+  "removed": {
+   "empty_chapter": 1
+  },
+  "hold": [
+   "1 of 2 chapters empty"
+  ]
+ },
+ "sr-the-metropolitan-s-tomcat": {
+  "removed": {
+   "empty_chapter": 1
+  },
+  "hold": [
+   "1 of 2 chapters empty"
+  ]
+ },
+ "sr-the-shrewish-wife": {
+  "removed": {
+   "template_open": 1
+  },
+  "hold": []
+ },
+ "sr-zvonimir": {
+  "removed": {
+   "previous_link": 7,
+   "next_link": 7
+  },
+  "hold": []
+ },
+ "tr-the-mace": {
+  "removed": {
+   "empty_chapter": 1
+  },
+  "hold": [
+   "1 of 2 chapters empty"
+  ]
+ },
+ "tt-thousands-or-the-beautiful-girl-khadicha": {
+  "removed": {
+   "previous_link": 13,
+   "author_line": 13,
+   "next_link": 13
+  },
+  "hold": []
+ },
+ "uk-spivuchi-iaruhy": {
+  "was": "uk--10",
+  "removed": {},
+  "hold": []
+ },
+ "uk-batko-ta-dochka": {
+  "was": "uk--153",
+  "removed": {},
+  "hold": []
+ },
+ "uk-kavuny": {
+  "was": "uk--155",
+  "removed": {},
+  "hold": []
+ },
+ "uk-katorzhna": {
+  "was": "uk--156",
+  "removed": {},
+  "hold": []
+ },
+ "uk-harmoniia-i-svynushnyk": {
+  "was": "uk--157",
+  "removed": {},
+  "hold": []
+ },
+ "uk-nenavyst": {
+  "was": "uk--158",
+  "removed": {},
+  "hold": []
+ },
+ "uk-oduzhannia": {
+  "was": "uk--16",
+  "removed": {},
+  "hold": []
+ },
+ "uk-nich-kokhannia": {
+  "was": "uk--178",
+  "removed": {},
+  "hold": []
+ },
+ "uk-orel-prominystyi": {
+  "was": "uk--18",
+  "removed": {},
+  "hold": []
+ },
+ "uk-zemlia": {
+  "was": "uk--181",
+  "removed": {
+   "lua_error": 8
+  },
+  "hold": []
+ },
+ "uk-nep": {
+  "was": "uk--186",
+  "removed": {},
+  "hold": []
+ },
+ "uk-trytsarstvo": {
+  "was": "uk--19",
+  "removed": {},
+  "hold": []
+ },
+ "uk-ranni-virshi": {
+  "was": "uk--2",
+  "removed": {
+   "lua_error": 11
+  },
+  "hold": []
+ },
+ "uk-novyna-ta-ynshi-opovidannia": {
+  "was": "uk--200",
+  "removed": {
+   "lua_error": 4
+  },
+  "hold": []
+ },
+ "uk-vyvodyly-z-sela": {
+  "was": "uk--204",
+  "removed": {},
+  "hold": []
+ },
+ "uk-dytiacha-pryhoda": {
+  "was": "uk--205",
+  "removed": {},
+  "hold": []
+ },
+ "uk-novely": {
+  "was": "uk--207",
+  "removed": {
+   "lua_error": 5
+  },
+  "hold": []
+ },
+ "uk-vistuny": {
+  "was": "uk--209",
+  "removed": {
+   "lua_error": 3
+  },
+  "hold": []
+ },
+ "uk-zlodii-klenovi-lystky": {
+  "was": "uk--210",
+  "removed": {},
+  "hold": []
+ },
+ "uk-palii-mai": {
+  "was": "uk--211",
+  "removed": {},
+  "hold": []
+ },
+ "uk-klenovi-lystky": {
+  "was": "uk--213",
+  "removed": {},
+  "hold": []
+ },
+ "uk-zaspiv": {
+  "was": "uk--217",
+  "removed": {
+   "lua_error": 37
+  },
+  "hold": []
+ },
+ "uk-nepokhytnomu": {
+  "was": "uk--218",
+  "removed": {
+   "lua_error": 8
+  },
+  "hold": []
+ },
+ "uk-revoliutsiia": {
+  "was": "uk--219",
+  "removed": {
+   "lua_error": 9
+  },
+  "hold": []
+ },
+ "uk-liament-skvyrskii": {
+  "was": "uk--223",
+  "removed": {},
+  "hold": []
+ },
+ "uk-iak-to-buvalo": {
+  "was": "uk--224",
+  "removed": {},
+  "hold": []
+ },
+ "uk-matura": {
+  "was": "uk--226",
+  "removed": {
+   "lua_error": 7
+  },
+  "hold": []
+ },
+ "uk-polot-nad-kavkazom": {
+  "was": "uk--234",
+  "removed": {
+   "lua_error": 10
+  },
+  "hold": []
+ },
+ "uk-trudiashchyi-shukaie-doli-a-dolia-shukaie-trudiashchoho": {
+  "was": "uk--258",
+  "removed": {},
+  "hold": []
+ },
+ "uk-chort-u-krepatstvi": {
+  "was": "uk--259",
+  "removed": {},
+  "hold": []
+ },
+ "uk-zabisovana-divchyna-nastusia": {
+  "was": "uk--260",
+  "removed": {},
+  "hold": []
+ },
+ "uk-arsenal-syl-roman-novoi-konstruktsii": {
+  "was": "uk--262",
+  "removed": {},
+  "hold": []
+ },
+ "uk-perekotypole": {
+  "was": "uk--271",
+  "removed": {
+   "lua_error": 8
+  },
+  "hold": []
+ },
+ "uk-zakvitchanyi-son": {
+  "was": "uk--274",
+  "removed": {},
+  "hold": []
+ },
+ "uk-vybrani-opovidannia": {
+  "was": "uk--275",
+  "removed": {
+   "lua_error": 21
+  },
+  "hold": []
+ },
+ "uk-zhnyva-dospily": {
+  "was": "uk--28",
+  "removed": {
+   "lua_error": 11
+  },
+  "hold": []
+ },
+ "uk-dvi-moskovky": {
+  "was": "uk--29",
+  "removed": {},
+  "hold": []
+ },
+ "uk-dva-nastroi": {
+  "was": "uk--290",
+  "removed": {},
+  "hold": []
+ },
+ "uk-splachenyi-dovh": {
+  "was": "uk--291",
+  "removed": {},
+  "hold": []
+ },
+ "uk-hetman-petro-sahaidachnyi-pererob-m-zahirnia": {
+  "was": "uk--293",
+  "removed": {
+   "lua_error": 19
+  },
+  "hold": []
+ },
+ "uk-pershyi-reid": {
+  "was": "uk--295",
+  "removed": {
+   "lua_error": 39
+  },
+  "hold": []
+ },
+ "uk-vedmedi-tantsiuiut": {
+  "was": "uk--300",
+  "removed": {
+   "lua_error": 8
+  },
+  "hold": []
+ },
+ "uk-sad": {
+  "was": "uk--301",
+  "removed": {
+   "lua_error": 8
+  },
+  "hold": []
+ },
+ "uk-obrii": {
+  "was": "uk--302",
+  "removed": {
+   "lua_error": 23
+  },
+  "hold": []
+ },
+ "uk-bilyi-chort": {
+  "was": "uk--304",
+  "removed": {},
+  "hold": []
+ },
+ "uk-vsiakomu-svoie": {
+  "was": "uk--305",
+  "removed": {},
+  "hold": []
+ },
+ "uk-vinky": {
+  "was": "uk--306",
+  "removed": {},
+  "hold": []
+ },
+ "uk-harmoniia": {
+  "was": "uk--307",
+  "removed": {},
+  "hold": []
+ },
+ "uk-dvi-krapelky": {
+  "was": "uk--308",
+  "removed": {},
+  "hold": []
+ },
+ "uk-dvi-ptytsi": {
+  "was": "uk--309",
+  "removed": {},
+  "hold": []
+ },
+ "uk-dyvnyi-tkach": {
+  "was": "uk--310",
+  "removed": {},
+  "hold": []
+ },
+ "uk-divchyna-chaika": {
+  "was": "uk--311",
+  "removed": {},
+  "hold": []
+ },
+ "uk-disonansy": {
+  "was": "uk--312",
+  "removed": {},
+  "hold": []
+ },
+ "uk-za-dushu": {
+  "was": "uk--313",
+  "removed": {},
+  "hold": []
+ },
+ "uk-kobza": {
+  "was": "uk--314",
+  "removed": {},
+  "hold": []
+ },
+ "uk-mara": {
+  "was": "uk--315",
+  "removed": {},
+  "hold": []
+ },
+ "uk-mysha": {
+  "was": "uk--316",
+  "removed": {},
+  "hold": []
+ },
+ "uk-obraz-velykoho": {
+  "was": "uk--318",
+  "removed": {},
+  "hold": []
+ },
+ "uk-pevnyi-prytulok": {
+  "was": "uk--319",
+  "removed": {},
+  "hold": []
+ },
+ "uk-plavni-horiat": {
+  "was": "uk--320",
+  "removed": {},
+  "hold": []
+ },
+ "uk-samotsvity": {
+  "was": "uk--321",
+  "removed": {},
+  "hold": []
+ },
+ "uk-skelia": {
+  "was": "uk--322",
+  "removed": {},
+  "hold": []
+ },
+ "uk-snyshche": {
+  "was": "uk--323",
+  "removed": {},
+  "hold": []
+ },
+ "uk-sobaka": {
+  "was": "uk--324",
+  "removed": {},
+  "hold": []
+ },
+ "uk-strumok": {
+  "was": "uk--325",
+  "removed": {},
+  "hold": []
+ },
+ "uk-superechka": {
+  "was": "uk--326",
+  "removed": {},
+  "hold": []
+ },
+ "uk-taiemnytsia": {
+  "was": "uk--327",
+  "removed": {},
+  "hold": []
+ },
+ "uk-tvory-kn": {
+  "was": "uk--328",
+  "removed": {
+   "lua_error": 28
+  },
+  "hold": []
+ },
+ "uk-topoli": {
+  "was": "uk--329",
+  "removed": {},
+  "hold": []
+ },
+ "uk-khvylia": {
+  "was": "uk--330",
+  "removed": {},
+  "hold": []
+ },
+ "uk-shpaky": {
+  "was": "uk--331",
+  "removed": {},
+  "hold": []
+ },
+ "uk-povorot-z-nevoli": {
+  "was": "uk--334",
+  "removed": {},
+  "hold": []
+ },
+ "uk-bez-shtepselia": {
+  "was": "uk--345",
+  "removed": {
+   "lua_error": 9
+  },
+  "hold": []
+ },
+ "uk-oblychchiam-do-spyny": {
+  "was": "uk--346",
+  "removed": {
+   "lua_error": 8
+  },
+  "hold": []
+ },
+ "uk-sontse-poza-minaretamy": {
+  "was": "uk--348",
+  "removed": {
+   "lua_error": 15
+  },
+  "hold": []
+ },
+ "uk-o-khto-malym-ne-poliubyv": {
+  "was": "uk--353",
+  "removed": {},
+  "hold": []
+ },
+ "uk-ubohyi-ta-bahatyi-i-divka-chorniavka-bezshchasnyi-danylo-i-r": {
+  "was": "uk--36",
+  "removed": {},
+  "hold": []
+ },
+ "uk-baiky-leonida-hlibova": {
+  "was": "uk--361",
+  "removed": {
+   "lua_error": 3
+  },
+  "hold": []
+ },
+ "uk-do-ukrainskoi-dytyny": {
+  "was": "uk--367",
+  "removed": {
+   "lua_error": 8
+  },
+  "hold": []
+ },
+ "uk-opovydannia": {
+  "was": "uk--368",
+  "removed": {},
+  "hold": []
+ },
+ "uk-manipuliantka-i-ynshi-opovidannia": {
+  "was": "uk--38",
+  "removed": {
+   "lua_error": 4,
+   "empty_chapter": 1
+  },
+  "hold": [
+   "1 of 4 chapters empty"
+  ]
+ },
+ "uk-krokoveie-kolo": {
+  "was": "uk--382",
+  "removed": {
+   "lua_error": 11
+  },
+  "hold": []
+ },
+ "uk-proloh-do-komuny": {
+  "was": "uk--383",
+  "removed": {
+   "lua_error": 15
+  },
+  "hold": []
+ },
+ "uk-hnylyzna": {
+  "was": "uk--384",
+  "removed": {},
+  "hold": []
+ },
+ "uk-rakhunok": {
+  "was": "uk--385",
+  "removed": {},
+  "hold": []
+ },
+ "uk-lubiane-resheto": {
+  "was": "uk--387",
+  "removed": {
+   "lua_error": 5
+  },
+  "hold": []
+ },
+ "uk-soloni-zaitsi": {
+  "was": "uk--388",
+  "removed": {
+   "lua_error": 4
+  },
+  "hold": []
+ },
+ "uk-zbirka-vybranykh-virshiv": {
+  "was": "uk--389",
+  "removed": {
+   "lua_error": 47
+  },
+  "hold": []
+ },
+ "uk-velykyi-shum": {
+  "was": "uk--39",
+  "removed": {
+   "lua_error": 13
+  },
+  "hold": []
+ },
+ "uk-iasen": {
+  "was": "uk--390",
+  "removed": {
+   "lua_error": 5,
+   "empty_chapter": 4
+  },
+  "hold": [
+   "4 of 5 chapters empty"
+  ]
+ },
+ "uk-rusalka-dnestrovaia": {
+  "was": "uk--398",
+  "removed": {
+   "lua_error": 33
+  },
+  "hold": []
+ },
+ "uk-zrada-divchyni": {
+  "was": "uk--401",
+  "removed": {},
+  "hold": []
+ },
+ "uk-kompozytor-i-ynshi-opovidania": {
+  "was": "uk--413",
+  "removed": {
+   "lua_error": 10
+  },
+  "hold": []
+ },
+ "uk-tvory": {
+  "was": "uk--419",
+  "removed": {
+   "lua_error": 36
+  },
+  "hold": []
+ },
+ "uk-do-svitla": {
+  "was": "uk--42",
+  "removed": {},
+  "hold": []
+ },
+ "uk-chotyry-kazky": {
+  "was": "uk--43",
+  "removed": {
+   "lua_error": 4
+  },
+  "hold": []
+ },
+ "uk-marsh-haidamakiv-my-haidamaky": {
+  "was": "uk--438",
+  "removed": {},
+  "hold": []
+ },
+ "uk-bekh-al-dzhugur": {
+  "was": "uk--439",
+  "removed": {},
+  "hold": []
+ },
+ "uk-panski-zharty": {
+  "was": "uk--44",
+  "removed": {
+   "lua_error": 20
+  },
+  "hold": []
+ },
+ "uk-prorosten": {
+  "was": "uk--440",
+  "removed": {
+   "lua_error": 33
+  },
+  "hold": []
+ },
+ "uk-pe-koptor-posol-vid-chornoho-tsaria-vidma": {
+  "was": "uk--443",
+  "removed": {
+   "lua_error": 3
+  },
+  "hold": []
+ },
+ "uk-tvory-kotsiubynskyi": {
+  "was": "uk--444",
+  "removed": {
+   "lua_error": 7
+  },
+  "hold": []
+ },
+ "uk-iak-kovbasa-ta-charka-to-mynetsia-i-svarka": {
+  "was": "uk--451",
+  "removed": {},
+  "hold": []
+ },
+ "uk-katina-liubov": {
+  "was": "uk--453",
+  "removed": {},
+  "hold": []
+ },
+ "uk-shkilni-tovaryshi": {
+  "was": "uk--455",
+  "removed": {},
+  "hold": []
+ },
+ "uk-shcho-to-bulo": {
+  "was": "uk--458",
+  "removed": {},
+  "hold": []
+ },
+ "uk-vyborets": {
+  "was": "uk--461",
+  "removed": {
+   "lua_error": 2
+  },
+  "hold": []
+ },
+ "uk-opovidannia": {
+  "was": "uk--462",
+  "removed": {
+   "lua_error": 22
+  },
+  "hold": []
+ },
+ "uk-za-vsikh-skazhu": {
+  "was": "uk--463",
+  "removed": {
+   "lua_error": 26
+  },
+  "hold": []
+ },
+ "uk-alkhemyk-kanonir-dushta": {
+  "was": "uk--465",
+  "removed": {
+   "lua_error": 2
+  },
+  "hold": []
+ },
+ "uk-na-ro-zdvo": {
+  "was": "uk--47",
+  "removed": {
+   "lua_error": 18,
+   "scan_page_word": 361
+  },
+  "hold": [
+   "17 scan pages not transcluded",
+   "20 scan pages not transcluded",
+   "21 scan pages not transcluded",
+   "24 scan pages not transcluded"
+  ]
+ },
+ "uk-baba-iavdokha": {
+  "was": "uk--472",
+  "removed": {},
+  "hold": []
+ },
+ "uk-v-den-sviatoi-voli": {
+  "was": "uk--473",
+  "removed": {},
+  "hold": []
+ },
+ "uk-vybrani-tvory-kn": {
+  "was": "uk--474",
+  "removed": {
+   "lua_error": 6
+  },
+  "hold": []
+ },
+ "uk-did-ievmen": {
+  "was": "uk--475",
+  "removed": {},
+  "hold": []
+ },
+ "uk-zavertka": {
+  "was": "uk--476",
+  "removed": {},
+  "hold": []
+ },
+ "uk-vertep": {
+  "was": "uk--48",
+  "removed": {},
+  "hold": []
+ },
+ "uk-moia-populiarnist-ta-ynshi-opovidania": {
+  "was": "uk--499",
+  "removed": {
+   "lua_error": 12
+  },
+  "hold": []
+ },
+ "uk-virna-liuba": {
+  "was": "uk--5",
+  "removed": {},
+  "hold": []
+ },
+ "uk-samota": {
+  "was": "uk--502",
+  "removed": {},
+  "hold": []
+ },
+ "uk-iak-pany-z-khlopa-nasmiialy-sia": {
+  "was": "uk--508",
+  "removed": {},
+  "hold": []
+ },
+ "uk-duma-pralisu": {
+  "was": "uk--510",
+  "removed": {
+   "lua_error": 38
+  },
+  "hold": []
+ },
+ "uk-vybir-z-tvoriv": {
+  "was": "uk--515",
+  "removed": {
+   "lua_error": 12
+  },
+  "hold": []
+ },
+ "uk-vybir-poezii": {
+  "was": "uk--516",
+  "removed": {
+   "lua_error": 20
+  },
+  "hold": []
+ },
+ "uk-shchuri": {
+  "was": "uk--520",
+  "removed": {},
+  "hold": []
+ },
+ "uk-baiky": {
+  "was": "uk--525",
+  "removed": {
+   "lua_error": 59
+  },
+  "hold": []
+ },
+ "uk-dolia-perespivy-pavla-hraba": {
+  "was": "uk--529",
+  "removed": {
+   "lua_error": 107
+  },
+  "hold": []
+ },
+ "uk-babusenka": {
+  "was": "uk--53",
+  "removed": {},
+  "hold": []
+ },
+ "uk-velyki-provody": {
+  "was": "uk--534",
+  "removed": {
+   "lua_error": 9
+  },
+  "hold": []
+ },
+ "uk-divoche-sertse": {
+  "was": "uk--535",
+  "removed": {},
+  "hold": []
+ },
+ "uk-sichovi-hosti": {
+  "was": "uk--537",
+  "removed": {},
+  "hold": []
+ },
+ "uk-khutorianka-abo-spivana-khvala-molodoi-pered-vesilnymy-hostm": {
+  "was": "uk--540",
+  "removed": {},
+  "hold": []
+ },
+ "uk-mahomet-y-khadyza": {
+  "was": "uk--541",
+  "removed": {
+   "lua_error": 4
+  },
+  "hold": []
+ },
+ "uk-baida-kniaz-vyshnevetskyi": {
+  "was": "uk--542",
+  "removed": {
+   "lua_error": 5
+  },
+  "hold": []
+ },
+ "uk-opovidania": {
+  "was": "uk--543",
+  "removed": {
+   "lua_error": 4
+  },
+  "hold": []
+ },
+ "uk-kuban": {
+  "was": "uk--546",
+  "removed": {
+   "lua_error": 12
+  },
+  "hold": []
+ },
+ "uk-porada": {
+  "was": "uk--548",
+  "removed": {},
+  "hold": []
+ },
+ "uk-isty": {
+  "was": "uk--55",
+  "removed": {},
+  "hold": []
+ },
+ "uk-zariziaka": {
+  "was": "uk--56",
+  "removed": {},
+  "hold": []
+ },
+ "uk-v-svichadi-plesa": {
+  "was": "uk--563",
+  "removed": {
+   "lua_error": 49
+  },
+  "hold": []
+ },
+ "uk-sered-vynohradaryv-pyvdennoy-frantsiy": {
+  "was": "uk--567",
+  "removed": {},
+  "hold": [
+   "1 scan pages not transcluded"
+  ]
+ },
+ "uk-sered-ridnoi-pryrody": {
+  "was": "uk--568",
+  "removed": {
+   "lua_error": 4
+  },
+  "hold": []
+ },
+ "uk-rodyna": {
+  "was": "uk--57",
+  "removed": {},
+  "hold": []
+ },
+ "uk-vovkulaka": {
+  "was": "uk--579",
+  "removed": {},
+  "hold": []
+ },
+ "uk-u-shkoli": {
+  "was": "uk--58",
+  "removed": {},
+  "hold": []
+ },
+ "uk-do-zemliakiv": {
+  "was": "uk--580",
+  "removed": {},
+  "hold": []
+ },
+ "uk-kniazhenko": {
+  "was": "uk--582",
+  "removed": {},
+  "hold": []
+ },
+ "uk-ne-spivaite-pivni-ne-vmenshaite-nochi": {
+  "was": "uk--583",
+  "removed": {},
+  "hold": []
+ },
+ "uk-leven": {
+  "was": "uk--584",
+  "removed": {},
+  "hold": []
+ },
+ "uk-charivna-koza-meni-moie": {
+  "was": "uk--585",
+  "removed": {
+   "lua_error": 2
+  },
+  "hold": []
+ },
+ "uk-opovidannia-vasylchenko": {
+  "was": "uk--586",
+  "removed": {},
+  "hold": []
+ },
+ "uk-zilia-korolevych": {
+  "was": "uk--587",
+  "removed": {},
+  "hold": []
+ },
+ "uk-na-pershi-huli": {
+  "was": "uk--588",
+  "removed": {},
+  "hold": []
+ },
+ "uk-povna-zbirka-tvoriv": {
+  "was": "uk--589",
+  "removed": {
+   "lua_error": 88
+  },
+  "hold": []
+ },
+ "uk-khvoryi": {
+  "was": "uk--59",
+  "removed": {},
+  "hold": []
+ },
+ "uk-baiky-svitovii-v-opovidkakh": {
+  "was": "uk--591",
+  "removed": {
+   "lua_error": 4
+  },
+  "hold": []
+ },
+ "uk-zbirky": {
+  "was": "uk--592",
+  "removed": {},
+  "hold": []
+ },
+ "uk-opovidky-vakuly": {
+  "was": "uk--593",
+  "removed": {},
+  "hold": []
+ },
+ "uk-povna-zbirka-veselykh-virshiv": {
+  "was": "uk--596",
+  "removed": {
+   "lua_error": 210
+  },
+  "hold": []
+ },
+ "uk-veseli-virshi": {
+  "was": "uk--597",
+  "removed": {
+   "lua_error": 27
+  },
+  "hold": []
+ },
+ "uk-spivomovky-vybir": {
+  "was": "uk--599",
+  "removed": {
+   "lua_error": 35
+  },
+  "hold": []
+ },
+ "uk-ia-utopyvsia": {
+  "was": "uk--60",
+  "removed": {},
+  "hold": []
+ },
+ "uk-pryvezeno-zillia-z-trokh-hir-na-vesillia": {
+  "was": "uk--600",
+  "removed": {
+   "lua_error": 11
+  },
+  "hold": []
+ },
+ "uk-na-tykhykh-vodakh": {
+  "was": "uk--601",
+  "removed": {},
+  "hold": []
+ },
+ "uk-hamaliia": {
+  "was": "uk--602",
+  "removed": {},
+  "hold": []
+ },
+ "uk-tarasova-nich": {
+  "was": "uk--603",
+  "removed": {},
+  "hold": []
+ },
+ "uk-moskaleva-krynytsia": {
+  "was": "uk--605",
+  "removed": {},
+  "hold": []
+ },
+ "uk-na-novyi-rik": {
+  "was": "uk--612",
+  "removed": {},
+  "hold": []
+ },
+ "uk-moiemu-kraiu": {
+  "was": "uk--616",
+  "removed": {
+   "lua_error": 24
+  },
+  "hold": []
+ },
+ "uk-za-kozatskym-khlibom": {
+  "was": "uk--617",
+  "removed": {},
+  "hold": []
+ },
+ "uk-harmione": {
+  "was": "uk--618",
+  "removed": {},
+  "hold": []
+ },
+ "uk-tanechnytsia-z-pibastu": {
+  "was": "uk--620",
+  "removed": {
+   "lua_error": 7
+  },
+  "hold": []
+ },
+ "uk-idu-na-vas": {
+  "was": "uk--622",
+  "removed": {
+   "lua_error": 19
+  },
+  "hold": []
+ },
+ "uk-chervoni-parostky": {
+  "was": "uk--623",
+  "removed": {
+   "lua_error": 5
+  },
+  "hold": []
+ },
+ "uk-krylatyi-reid": {
+  "was": "uk--625",
+  "removed": {},
+  "hold": []
+ },
+ "uk-roman-ma": {
+  "was": "uk--627",
+  "removed": {},
+  "hold": []
+ },
+ "uk-tuz-i-persten": {
+  "was": "uk--628",
+  "removed": {},
+  "hold": []
+ },
+ "uk-ditkam": {
+  "was": "uk--629",
+  "removed": {
+   "lua_error": 9
+  },
+  "hold": []
+ },
+ "uk-aziiatskyi-apokalipsys": {
+  "was": "uk--641",
+  "removed": {},
+  "hold": []
+ },
+ "uk-dobryden-lenin": {
+  "was": "uk--8",
+  "removed": {},
+  "hold": []
+ },
+ "uk-pluh": {
+  "was": "uk--9",
+  "removed": {
+   "lua_error": 3
+  },
+  "hold": []
+ },
+ "uk-1": {
+  "removed": {
+   "lua_error": 61
+  },
+  "hold": []
+ },
+ "uk-17-minutes": {
+  "removed": {
+   "lua_error": 4
+  },
+  "hold": []
+ },
+ "uk-1927": {
+  "removed": {
+   "lua_error": 21
+  },
+  "hold": []
+ },
+ "uk-1928": {
+  "removed": {
+   "lua_error": 5
+  },
+  "hold": []
+ },
+ "uk-1930": {
+  "removed": {
+   "lua_error": 9
+  },
+  "hold": []
+ },
+ "uk-blows-of-the-hammer-and-the-heart": {
+  "removed": {
+   "lua_error": 9
+  },
+  "hold": []
+ },
+ "uk-blue-etudes": {
+  "removed": {
+   "lua_error": 15
+  },
+  "hold": []
+ },
+ "uk-boa-constrictor": {
+  "removed": {
+   "lua_error": 4
+  },
+  "hold": []
+ },
+ "uk-boryslav-is-laughing": {
+  "removed": {
+   "lua_error": 23
+  },
+  "hold": []
+ },
+ "uk-camena": {
+  "removed": {
+   "lua_error": 33
+  },
+  "hold": []
+ },
+ "uk-crossroads": {
+  "removed": {
+   "lua_error": 61
+  },
+  "hold": []
+ },
+ "uk-do-the-oxen-bellow-when-their-mangers-are-full": {
+  "removed": {
+   "lua_error": 30
+  },
+  "hold": []
+ },
+ "uk-eneida": {
+  "removed": {
+   "lua_error": 4,
+   "scan_page_word": 1
+  },
+  "hold": []
+ },
+ "uk-fables": {
+  "removed": {
+   "lua_error": 37
+  },
+  "hold": []
+ },
+ "uk-folk-stories": {
+  "removed": {
+   "lua_error": 12
+  },
+  "hold": []
+ },
+ "uk-fox-mykyta": {
+  "removed": {
+   "lua_error": 12
+  },
+  "hold": []
+ },
+ "uk-from-heights-and-depths": {
+  "removed": {
+   "lua_error": 137
+  },
+  "hold": []
+ },
+ "uk-futur-extra": {
+  "removed": {
+   "lua_error": 29
+  },
+  "hold": []
+ },
+ "uk-joy-embraced-sorrow": {
+  "removed": {
+   "lua_error": 106
+  },
+  "hold": []
+ },
+ "uk-kobzar": {
+  "removed": {
+   "lua_error": 7
+  },
+  "hold": []
+ },
+ "uk-little-myron-and-other-stories": {
+  "removed": {
+   "lua_error": 7
+  },
+  "hold": []
+ },
+ "uk-little-russian-fables": {
+  "removed": {
+   "lua_error": 26
+  },
+  "hold": []
+ },
+ "uk-mammoth-tusks": {
+  "removed": {
+   "lua_error": 4
+  },
+  "hold": []
+ },
+ "uk-martyn-borulia": {
+  "removed": {
+   "lua_error": 5
+  },
+  "hold": []
+ },
+ "uk-moses": {
+  "removed": {
+   "lua_error": 20
+  },
+  "hold": []
+ },
+ "uk-mykola-dzheria": {
+  "removed": {
+   "lua_error": 9
+  },
+  "hold": []
+ },
+ "uk-myna-mazailo": {
+  "removed": {
+   "lua_error": 4
+  },
+  "hold": []
+ },
+ "uk-natalka-poltavka": {
+  "removed": {
+   "lua_error": 2
+  },
+  "hold": []
+ },
+ "uk-on-the-feast-of-the-golden-gods": {
+  "removed": {
+   "lua_error": 12
+  },
+  "hold": []
+ },
+ "uk-on-the-wings-of-songs": {
+  "removed": {
+   "lua_error": 61
+  },
+  "hold": []
+ },
+ "uk-output": {
+  "removed": {
+   "lua_error": 53
+  },
+  "hold": []
+ },
+ "uk-pantalakha-and-other-stories": {
+  "removed": {
+   "lua_error": 3,
+   "empty_chapter": 1
+  },
+  "hold": [
+   "1 of 3 chapters empty"
+  ]
+ },
+ "uk-pre-dawn-symphonies": {
+  "removed": {
+   "lua_error": 33
+  },
+  "hold": []
+ },
+ "uk-quo-vadis": {
+  "removed": {
+   "lua_error": 4
+  },
+  "hold": []
+ },
+ "uk-red-prelude": {
+  "removed": {
+   "lua_error": 15
+  },
+  "hold": []
+ },
+ "uk-south-russian-folk-tales": {
+  "removed": {
+   "lua_error": 11
+  },
+  "hold": []
+ },
+ "uk-stolen-happiness": {
+  "removed": {
+   "lua_error": 5
+  },
+  "hold": []
+ },
+ "uk-tales": {
+  "removed": {
+   "lua_error": 7
+  },
+  "hold": []
+ },
+ "uk-the-black-council": {
+  "removed": {
+   "lua_error": 20
+  },
+  "hold": []
+ },
+ "uk-the-city": {
+  "removed": {
+   "lua_error": 28
+  },
+  "hold": []
+ },
+ "uk-the-freemasons": {
+  "removed": {
+   "lua_error": 8
+  },
+  "hold": []
+ },
+ "uk-the-haidamaks": {
+  "removed": {
+   "lua_error": 13
+  },
+  "hold": []
+ },
+ "uk-the-insurgents-and-other-stories": {
+  "removed": {
+   "lua_error": 7
+  },
+  "hold": []
+ },
+ "uk-the-kaidash-family": {
+  "removed": {
+   "lua_error": 10
+  },
+  "hold": []
+ },
+ "uk-the-little-doll-the-duel": {
+  "removed": {
+   "lua_error": 2
+  },
+  "hold": []
+ },
+ "uk-the-noblewoman": {
+  "removed": {
+   "lua_error": 5
+  },
+  "hold": []
+ },
+ "uk-the-non-reader": {
+  "removed": {
+   "lua_error": 9
+  },
+  "hold": []
+ },
+ "uk-the-princess": {
+  "removed": {
+   "lua_error": 20
+  },
+  "hold": []
+ },
+ "uk-thoughts-and-dreams": {
+  "removed": {
+   "lua_error": 50
+  },
+  "hold": []
+ },
+ "uk-to-ukraine-poems-1885-1906": {
+  "removed": {
+   "lua_error": 18
+  },
+  "hold": []
+ },
+ "uk-towards-dawn": {
+  "removed": {
+   "lua_error": 14
+  },
+  "hold": []
+ },
+ "uk-ukrainian-folk-tales": {
+  "removed": {
+   "lua_error": 10
+  },
+  "hold": []
+ },
+ "uk-ukrainian-works": {
+  "removed": {
+   "lua_error": 37,
+   "empty_chapter": 1
+  },
+  "hold": []
+ },
+ "uk-withered-leaves": {
+  "removed": {
+   "lua_error": 66
+  },
+  "hold": []
+ },
+ "uk-witty-verses": {
+  "removed": {
+   "lua_error": 35
+  },
+  "hold": []
+ },
+ "uk-works": {
+  "removed": {
+   "lua_error": 28
+  },
+  "hold": []
+ },
+ "uk-zakhar-berkut": {
+  "removed": {
+   "lua_error": 9
+  },
+  "hold": []
+ }
+}
