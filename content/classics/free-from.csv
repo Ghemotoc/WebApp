@@ -1,7 +1,5 @@
 id,title,free_from,free_everywhere_from
-ar-a-tear-and-a-smile,دمعة وابتسامة,2031: CI; 2032: AQ ER MX SO SS,2032
 ar-elegy-for-the-caliphate,رثاء الخلافة,2032: CI; 2033: AQ ER MX SO SS,2033
-ar-readings-in-language-and-literature,مطالعات في اللغة والأدب,2028: RU; 2029: GT HN VC WS; 2032: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2034: CO ES GN GQ; 2053: CI; 2054: AQ ER MX SO SS,2054
 ar-spirits-rebellious,الأرواح المتمردة,2031: CI; 2032: AQ ER MX SO SS,2032
 ar-the-arabic-language-laments-its-fate,اللغة العربية تنعى حظها,2032: CI; 2033: AQ ER MX SO SS,2033
 ar-the-broken-wings,الأجنحة المتكسرة,2031: CI; 2032: AQ ER MX SO SS,2032
@@ -24,20 +22,25 @@ az-the-maiden-tower,Qız qalası (Cəfər Cabbarlı),2034: CI; 2035: AQ ER MX SO
 az-the-prince,Knyaz,2041: CI; 2042: AQ ER MX SO SS,2042
 az-the-prophet,Peyğəmbər (Hüseyn Cavid),2041: CI; 2042: AQ ER MX SO SS,2042
 be-8,Да 8-ых угодкаў Савецкай улады,2039: CI; 2040: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
+be-a-dream-in-the-marsh,Сон на балоце,2027: BY RU UA; 2038: CI; 2039: AQ ER MX SO SS,2039
 be-ab-chortse-biazrodym,Аб чорце бязродым,2038: CI; 2039: AQ ER MX SO SS; 2059: BY RU UA,2059
 be-abmylka-vuchonaha,Абмылка вучонага,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 be-adarvany-list,Адарваны ліст,2034: CI; 2035: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-adnoichy-viasnoiu,Аднойчы вясною…,2030: BY RU UA; 2039: CI; 2040: AQ ER MX SO SS,2040
 be-adviachorkam,Адвячоркам,2037: CI; 2038: AQ ER MX SO SS; 2059: BY RU UA,2059
+be-akryvaulenaia-ziamlia,Акрываўленая зямля,2030: BY RU UA; 2039: CI; 2040: AQ ER MX SO SS,2040
 be-aliosha,Алёша,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 be-apaviadanni,Апавяданьні,2041: CI; 2042: AQ ER MX SO SS,2042
 be-aposhniae-spatkanne,Апошняе спатканьне,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
+be-belarus,Беларусь,2038: CI; 2039: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-belorusskie-razskazy,Бѣлорусскіе разсказы,2043: CI; 2044: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-bely-vianok,Белы вянок,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 be-boh-nie-pakryudzic,Boh nie pakryŭdzić,2040: CI; 2041: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
+be-boh-udvokh,Бог удвох,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 be-bora-nokhimchyk,Бора Нохімчык,2042: CI; 2043: AQ ER MX SO SS,2043
 be-chary-pershae-liubovi,Чары першае любові,2043: CI; 2044: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-cud,Cud,2031: GT HN VC WS; 2034: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2036: CO ES GN GQ; 2055: CI; 2056: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
+be-cyzyk-biearuski,Čyžyk biełaruski,2044: CI; 2045: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-czaho-paczysz,Czaho płaczysz?,2040: CI; 2041: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-dapryzyunik-stakh,Дапрызыўнік Стах,2043: CI; 2044: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-dobry-duch,Dobry duch,2031: GT HN VC WS; 2034: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2036: CO ES GN GQ; 2055: CI; 2056: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
@@ -50,8 +53,9 @@ be-dyiahnaz,Дыягназ,2037: CI; 2038: AQ ER MX SO SS; 2059: BY RU UA,2059
 be-fears-of-life,Страхі жыцьця,2044: CI; 2045: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-h-p-u-chakae,Г.П.У… чакае…,2039: CI; 2040: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-hanulka,Hanulka,2027: AQ ER MX SO SS,2027
-be-hod-belarusa,Год беларуса,2039: CI; 2040: AQ ER MX SO SS,2040
+be-heritage,Спадчына,2042: CI; 2043: AQ ER MX SO SS,2043
 be-hutarka-ab-praudze,Гутарка аб праўдзе,2038: CI; 2039: AQ ER MX SO SS; 2059: BY RU UA,2059
+be-i-zalatsistsei-i-staliovei,І залацісьцей і сталёвей,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 be-iak-viasnu-hukali,Як вясну гукалі,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 be-iznou-u-khatse,Ізноў у хаце,2034: CI; 2035: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-kab-ja-mieu-moc,Kab ja mieŭ moc…,2040: CI; 2041: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
@@ -61,12 +65,16 @@ be-kazka-parvalasia,Казка парвалася…,2043: CI; 2044: AQ ER MX SO
 be-khochatstsa-zhyts,Хочацца жыць,2027: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 be-khvaravity,Хваравіты,2043: CI; 2044: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-khviliny-iskuplennia,Хвіліны Іскупленьня,2041: CI; 2042: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
+be-komsamolskiia-vershy,Комсамольскія вершы,2037: CI; 2038: AQ ER MX SO SS; 2061: BY RU UA,2061
 be-krab,Краб,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 be-krynitsa,Крыніца,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 be-labyrinths,Лабірынты,2038: CI; 2039: AQ ER MX SO SS; 2059: BY RU UA,2059
+be-lukishki,Лукішкі,2027: BY RU UA; 2034: CI; 2035: AQ ER MX SO SS,2035
+be-maia-lira,Мая ліра,2027: AQ ER MX SO SS,2027
 be-maje-wiera-nadzieja-i-miasc,"Maje Wiera, Nadzieja i Miłaść",2040: CI; 2041: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-malitva,Малітва,2041: CI; 2042: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-malitva-piarunu,Малітва Пяруну,2027: CO ES GN GQ; 2046: CI; 2047: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
+be-mezhy,Межы,2028: BY RU UA; 2038: CI; 2039: AQ ER MX SO SS,2039
 be-miatawyja-listoczki,Miatawyja listoczki,2040: CI; 2041: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-mikodam,Mikodam,2027: AQ ER MX SO SS,2027
 be-mister-minister,Пан міністар,2044: CI; 2045: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
@@ -74,6 +82,7 @@ be-muzyka-tsvileuski,Музыка Цьвілеўскі,2028: BY RU UA; 2037: CI;
 be-na-asabniak,Na asabniak!…,2044: CI; 2045: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-na-chyhuntsy,На чыгунцы,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 be-na-maym-kusku,Na małym kusku,2040: CI; 2041: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
+be-na-paniavolenykh-honiakh,На паняволеных гонях,2038: CI; 2039: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-na-polatskim-zamchyshchy,На Полацкім Замчышчы,2043: CI; 2044: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-na-skone-dzion,На сконе дзён,2041: CI; 2042: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-na-viasennim-vetryku,На вясеньнім ветрыку,2027: CO ES GN GQ; 2046: CI; 2047: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
@@ -89,19 +98,22 @@ be-pahadzili,Pahadzili,2038: CI; 2039: AQ ER MX SO SS; after the rehabilitation 
 be-pakryudzhanyia,Пакрыўджаныя,2038: CI; 2039: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-paulinka,Паўлінка,2042: CI; 2043: AQ ER MX SO SS,2043
 be-pela-viasna,Пела вясна,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
+be-periwinkle,Барвенак,2028: BY RU UA; 2038: CI; 2039: AQ ER MX SO SS,2039
 be-pernik,Пернік,2039: CI; 2040: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-pesnia-hliadyiatarau,Песьня глядыятараў,2031: CI; 2032: AQ ER MX SO SS,2032
 be-pesy,П’есы,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
+be-petals,Пялёсткі,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 be-pisaravy-imianiny,Пісаравы імяніны,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 be-poklich,Покліч,2037: CI; 2038: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
-be-pomsta,Помста,2038: CI; 2039: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-pravodziny,Праводзіны,2037: CI; 2038: AQ ER MX SO SS; 2059: BY RU UA,2059
 be-pryhranichny-manastyr,Прыгранічны манастыр,2044: CI; 2045: AQ ER MX SO SS,2045
 be-rakavyia-zharontsy,Ракавыя жаронцы,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 be-ranitsa,Раніца,2041: CI; 2042: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
+be-rebel-belarus,Беларусь бунтарская,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 be-revoliutsyinym-shliakham,Рэволюцыйным шляхам,2038: CI; 2039: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-rodnye-abrazki,Родные абразкі,2041: CI; 2042: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-rusaki,Rusałki,2041: CI; 2042: AQ ER MX SO SS,2042
+be-sails,Ветразі,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 be-shadows,Цені,2044: CI; 2045: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-sheryk,Шэрык,2034: CI; 2035: AQ ER MX SO SS,2035
 be-sirockaja-dola,Sirockaja dola,2031: GT HN VC WS; 2034: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2036: CO ES GN GQ; 2055: CI; 2056: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
@@ -112,20 +124,26 @@ be-stories-2,Апавяданьні,2044: CI; 2045: AQ ER MX SO SS,2045
 be-strelachnik-mihai,Стрэлачнік Мігай,2042: CI; 2043: AQ ER MX SO SS,2043
 be-student,Студэнт,2030: BY RU UA; 2038: CI; 2039: AQ ER MX SO SS,2039
 be-tavarysh-ab-svaim-zhytstsi,Таварыш аб сваім жыцці,2037: CI; 2038: AQ ER MX SO SS; 2059: BY RU UA,2059
-be-the-barrow,Курган,2042: CI; 2043: AQ ER MX SO SS,2043
 be-the-eternal-song,Адвечная песня,2042: CI; 2043: AQ ER MX SO SS,2043
+be-the-gusli-player,Гусляр,2042: CI; 2043: AQ ER MX SO SS,2043
 be-the-kryvichy,Крывічы,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 be-the-land,Зямля,2044: CI; 2045: AQ ER MX SO SS,2045
 be-the-locals,Тутэйшыя,2042: CI; 2043: AQ ER MX SO SS,2043
 be-the-nightingale,Салавей,2041: CI; 2042: AQ ER MX SO SS,2042
 be-the-scattered-nest,Раскіданае гняздо,2042: CI; 2043: AQ ER MX SO SS,2043
 be-the-silver-of-life,Срэбра жыцьця,2044: CI; 2045: AQ ER MX SO SS,2045
+be-the-zhaleika,Жалейка,2042: CI; 2043: AQ ER MX SO SS,2043
 be-try-peski,Тры п’ескі,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 be-tsmok,Цмок,2038: CI; 2039: AQ ER MX SO SS; 2059: BY RU UA,2059
 be-u-balnicy,U balnicy,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 be-u-chasy-vainy,У часы вайны,2037: CI; 2038: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-u-maisterni,У майстэрні,2037: CI; 2038: AQ ER MX SO SS; 2059: BY RU UA,2059
+be-under-the-native-sky,Пад родным небам,2041: CI; 2042: AQ ER MX SO SS,2042
 be-valodzia-varanetski,Валодзя Варанецкі,2042: CI; 2043: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
+be-vasilkovy-rossyp,Васільковы россып,2028: BY RU UA; 2043: CI; 2044: AQ ER MX SO SS,2044
+be-vesnapesni,Веснапесьні,2027: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2029: CO ES GN GQ; 2048: CI; 2049: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
+be-vetry-buinyia,Ветры буйныя,2029: CI; 2030: AQ ER MX SO SS,2030
+be-vezha,Вежа,2028: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 be-vohnishcha-baratsby,Вогнішча барацьбы,2038: CI; 2039: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
 be-vouk,Воўк,2033: CI; 2034: AQ ER MX SO SS,2034
 be-vypadak,Выпадак,2037: CI; 2038: AQ ER MX SO SS; 2061: BY RU UA,2061
@@ -140,6 +158,7 @@ br-tales-of-cornouaille,Marvailhou Kerne,2030: CI; 2031: AQ ER MX SO SS,2031
 br-the-troubles-of-mr-gargam,Trubuilhou an aotrou Gargam,2027: AQ ER MX SO SS,2027
 ca-a-christmas-tale,Qüento de Nadal,2036: CI; 2037: AQ ER MX SO SS,2037
 ca-dog-and-cat,Gos y gat,2027: CI; 2028: AQ ER MX SO SS,2028
+ca-ephraim,Efraïm,2037: CI; 2038: AQ ER MX SO SS,2038
 ca-ernestina-s-wings,Les ales d’Ernestina,2041: CI; 2042: AQ ER MX SO SS,2042
 ca-flowers-of-the-road,Flors del camí,2040: CI; 2041: AQ ER MX SO SS,2041
 ca-good-people,La bona gent,2031: CI; 2032: AQ ER MX SO SS,2032
@@ -155,6 +174,7 @@ ca-the-boat-of-the-afflicted,"La barca dels afligits, Marina en un acte",2036: C
 ca-the-butterfly,La papallona,2030: CI; 2031: AQ ER MX SO SS,2031
 ca-the-drama-of-vallestret,Lo drama de Vallestret,2030: CI; 2031: AQ ER MX SO SS,2031
 ca-the-heart-of-the-people,El cor del poble,2028: CI; 2029: AQ ER MX SO SS,2029
+ca-the-joy-of-the-sun,L'alegria del Sol,2028: CI; 2029: AQ ER MX SO SS,2029
 ca-the-mountain-of-amethysts,La muntanya d'ametistes,2033: CI; 2034: AQ ER MX SO SS,2034
 ca-the-old-ones,Els vells,2028: CI; 2029: AQ ER MX SO SS,2029
 ca-the-slap,La bofetada,2030: CI; 2031: AQ ER MX SO SS,2031
@@ -386,7 +406,6 @@ es-don-segundo-sombra,Don Segundo Sombra,2027: CI; 2028: AQ ER MX SO SS,2028
 es-drifting,A la deriva,2037: CI; 2038: AQ ER MX SO SS,2038
 es-equatorial,Ecuatorial,2027: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2029: CO ES GN GQ; 2048: CI; 2049: AQ ER MX SO SS,2049
 es-father-serafin-s-sheep-and-roses,Las ovejas y las rosas del padre Serafín,2027: CI; 2028: AQ ER MX SO SS,2028
-es-fibres,Fibras,2027: CO ES GN GQ; 2046: CI; 2047: AQ ER MX SO SS,2047
 es-homeland,Patria,2040: CI; 2041: AQ ER MX SO SS,2041
 es-horacio-kalibang-or-the-automata,Horacio Kalibang o los autómatas,2037: CI; 2038: AQ ER MX SO SS,2038
 es-innocent-or-guilty,¿Inocentes o culpables?,2040: CI; 2041: AQ ER MX SO SS,2041
@@ -403,6 +422,7 @@ es-promised-land,Tierra de promisión,2028: CI; 2029: AQ ER MX SO SS,2029
 es-reeds-and-mud,Cañas y barro,2028: CI; 2029: AQ ER MX SO SS,2029
 es-savage-fable,Fabla Salvaje,2038: CI; 2039: AQ ER MX SO SS,2039
 es-secular-odes,Odas seculares,2038: CI; 2039: AQ ER MX SO SS,2039
+es-song-to-the-homeland-on-its-first-centenary,Canto a la Patria en su primer centenario,2035: CI; 2036: AQ ER MX SO SS,2036
 es-southern-songs,Canciones surianas,2029: CI; 2030: AQ ER MX SO SS,2030
 es-spring-sonata,Sonata de primavera,2036: CI; 2037: AQ ER MX SO SS,2037
 es-story-of-a-troubled-love,Historia de un amor turbio,2037: CI; 2038: AQ ER MX SO SS,2038
@@ -425,7 +445,6 @@ es-the-flamingos-stockings,Las medias de los flamencos,2037: CI; 2038: AQ ER MX 
 es-the-four-horsemen-of-the-apocalypse,Los cuatro jinetes del Apocalipsis,2028: CI; 2029: AQ ER MX SO SS,2029
 es-the-giant-tortoise,La tortuga gigante,2037: CI; 2038: AQ ER MX SO SS,2038
 es-the-girl-with-the-blue-lamp,La niña de la lámpara azul,2042: CI; 2043: AQ ER MX SO SS,2043
-es-the-grotto-of-silence,La gruta del silencio,2027: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2029: CO ES GN GQ; 2048: CI; 2049: AQ ER MX SO SS,2049
 es-the-hawks-of-la-florida,Los caranchos de la Florida,2027: GT HN VC WS; 2030: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2032: CO ES GN GQ; 2051: CI; 2052: AQ ER MX SO SS,2052
 es-the-marvellous-journey-of-mr-nic-nac,Viaje maravilloso del Señor Nic-Nac,2037: CI; 2038: AQ ER MX SO SS,2038
 es-the-other-man-s-crime,El crimen del otro,2037: CI; 2038: AQ ER MX SO SS,2038
@@ -447,7 +466,6 @@ es-vesperus,Vesperus,2037: CI; 2038: AQ ER MX SO SS,2038
 es-voluptuous-sadness,La tristeza voluptuosa,2029: RU; 2030: GT HN VC WS; 2033: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2035: CO ES GN GQ; 2054: CI; 2055: AQ ER MX SO SS,2055
 es-wild-honey,La miel silvestre,2037: CI; 2038: AQ ER MX SO SS,2038
 es-winter-sonata,Sonata de invierno,2036: CI; 2037: AQ ER MX SO SS,2037
-es-yesterday-s-stories,Cuentos de ayer,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2050: CI; 2051: AQ ER MX SO SS,2051
 et-across-the-border,Üle piiri,2040: CI; 2041: AQ ER MX SO SS,2041
 et-cabbage-head,Kapsapää,2028: RU; 2029: GT HN VC WS; 2032: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2034: CO ES GN GQ; 2053: CI; 2054: AQ ER MX SO SS,2054
 et-estonian-proverbs,Eesti vanasõnad,2034: CI; 2035: AQ ER MX SO SS,2035
@@ -868,7 +886,11 @@ lv-the-king-of-the-flies,Mušu ķēniņš,2029: CI; 2030: AQ ER MX SO SS,2030
 lv-the-madman,Ārprātīgais,2029: CI; 2030: AQ ER MX SO SS,2030
 lv-the-neighbours,Kaimiņi,2029: CI; 2030: AQ ER MX SO SS,2030
 lv-the-son-in-law,Iegātnis,2029: CI; 2030: AQ ER MX SO SS,2030
+mk-macedonia-and-slavdom,Македонија и славјанството,2027: AQ ER MX SO SS,2027
+mk-macedonian-culture,Македонска култура,2027: AQ ER MX SO SS,2027
 mk-macedonian-nationalism,Македонски национализам,2027: AQ ER MX SO SS,2027
+mk-on-macedonian-matters,За македонцките работи,2027: AQ ER MX SO SS,2027
+mk-result,Резултат,2043: CI; 2044: AQ ER MX SO SS,2044
 mk-to-be-a-human,Да бидеш човек,2043: CI; 2044: AQ ER MX SO SS,2044
 nl-a-small-heroic-poem,Een klein heldendicht,2027: CI; 2028: AQ ER MX SO SS,2028
 nl-blades-of-grass,Grassprietjes,2032: CI; 2033: AQ ER MX SO SS,2033
@@ -896,6 +918,7 @@ pl-children-s-troubles,Dziecięce Kłopoty,2039: CI; 2040: AQ ER MX SO SS,2040
 pl-christ-s-tears,Łzy Chrystusowe,2039: CI; 2040: AQ ER MX SO SS,2040
 pl-cornered,Osaczona,2040: CI; 2041: AQ ER MX SO SS,2041
 pl-cornered-and-other-stories,Osaczona i inne nowele,2040: CI; 2041: AQ ER MX SO SS,2041
+pl-dark-forces,Ciemne siły,2036: CI; 2037: AQ ER MX SO SS,2037
 pl-dewajtis,Dewajtis,2044: CI; 2045: AQ ER MX SO SS,2045
 pl-elfryda,Elfryda,2029: CI; 2030: AQ ER MX SO SS,2030
 pl-europe,Europa,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2050: CI; 2051: AQ ER MX SO SS,2051
@@ -938,6 +961,7 @@ pl-the-book-of-the-poor,Księga ubogich,2027: AQ ER MX SO SS,2027
 pl-the-covenant-of-hearts-and-other-stories,Przymierze serc i inne nowele,2044: CI; 2045: AQ ER MX SO SS,2045
 pl-the-engagement-of-jan-bezki,Zaręczyny Jana Bełzkiego,2032: CI; 2033: AQ ER MX SO SS,2033
 pl-the-fatal-pin,Fatalna szpilka,2028: RU; 2029: GT HN VC WS; 2032: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2034: CO ES GN GQ; 2053: CI; 2054: AQ ER MX SO SS,2054
+pl-the-fireman-s-love,Miłość strażaka,2043: CI; 2044: AQ ER MX SO SS,2044
 pl-the-forest,Las,2044: CI; 2045: AQ ER MX SO SS,2045
 pl-the-hag,Pałuba,2044: CI; 2045: AQ ER MX SO SS,2045
 pl-the-leper,Trędowata,2043: CI; 2044: AQ ER MX SO SS,2044
@@ -995,6 +1019,7 @@ pt-the-fair-fairy,A Fada Loira,2032: CI; 2033: AQ ER MX SO SS,2033
 pt-the-girl-with-the-turned-up-nose,A Menina do Narizinho Arrebitado,2027: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2029: CO ES GN GQ; 2048: CI; 2049: AQ ER MX SO SS,2049
 pt-the-intruder,A Intrusa,2034: CI; 2035: AQ ER MX SO SS,2035
 pt-the-kingdom-of-kiato,O Reino de Kiato,2032: CI; 2033: AQ ER MX SO SS,2033
+pt-the-mariner,O Marinheiro,2035: CI; 2036: AQ ER MX SO SS,2036
 pt-the-negroes,Os Negros,2027: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2029: CO ES GN GQ; 2048: CI; 2049: AQ ER MX SO SS,2049
 pt-the-widow-simoes,A Viúva Simões,2034: CI; 2035: AQ ER MX SO SS,2035
 pt-there-is-a-drop-of-blood-in-every-poem,Ha uma Gota de Sangue em Cada Poema,2045: CI; 2046: AQ ER MX SO SS,2046
@@ -1150,7 +1175,6 @@ tr-seyfi-baba,Seyfi Baba,2036: CI; 2037: AQ ER MX SO SS,2037
 tr-that-land,O Belde,2033: CI; 2034: AQ ER MX SO SS,2034
 tr-the-grave,Makber,2037: CI; 2038: AQ ER MX SO SS,2038
 tr-the-independence-march,İstiklâl Marşı,2036: CI; 2037: AQ ER MX SO SS,2037
-tr-to-the-martyrs-of-gallipoli,Çanakkale Şehitlerine,2036: CI; 2037: AQ ER MX SO SS,2037
 tr-winter-melodies,Elhân-ı Şitâ,2034: CI; 2035: AQ ER MX SO SS,2035
 uk-1,Минуле України в піснях: Княжі часи. 1-е вид,2044: CI; 2045: AQ ER MX SO SS,2045
 uk-17-minutes,17 хвилин,2029: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
@@ -1222,7 +1246,6 @@ uk-obrii,Обрії,2028: BY RU UA; 2034: CI; 2035: AQ ER MX SO SS,2035
 uk-oduzhannia,Одужання,2027: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 uk-on-the-feast-of-the-golden-gods,На Золотих Богів,2028: BY RU UA; 2034: CI; 2035: AQ ER MX SO SS,2035
 uk-opovidannia-vasylchenko,Оповідання,2032: CI; 2033: AQ ER MX SO SS,2033
-uk-opovydannia,Оповидання,2033: CI; 2034: AQ ER MX SO SS,2034
 uk-output,Доробок,2029: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 uk-palii-mai,Палій. Май,2036: CI; 2037: AQ ER MX SO SS,2037
 uk-pershyi-reid,Перший рейд,2037: CI; 2038: AQ ER MX SO SS; after the rehabilitation check: BY RU UA,unknown
@@ -1285,3 +1308,8 @@ uk-zbirka-vybranykh-virshiv,Збірка вибраних віршів,2029: BY 
 uk-zemlia,Земля,2027: BY RU UA; 2037: CI; 2038: AQ ER MX SO SS,2038
 uk-zilia-korolevych,Зіля королевич,2032: CI; 2033: AQ ER MX SO SS,2033
 uk-zlodii-klenovi-lystky,Злодій. Кленові листки,2036: CI; 2037: AQ ER MX SO SS,2037
+ar-music-nubdha-fi-fann-al-musiqa,الموسيقى,2031: CI; 2032: AQ ER MX SO SS,2032
+ar-the-fox-and-the-rooster,الثعلب والديك,2032: CI; 2033: AQ ER MX SO SS,2033
+tr-en-rub-iy-t-of-omar-khayy-m-a-paraphrase,Rubáiyát of Omar Khayyám: a paraphrase,2028: CO ES GN GQ; 2047: CI; 2048: AQ ER MX SO SS,2048
+tr-fr-rubaiy-t-d-omar-kh-yy-m-mis-en-rimes-fran-aises,Rubaiyât d'Omar Kháyyâm mis en rimes françaises,2027: CI; 2028: AQ ER MX SO SS,2028
+tr-pl-kasyda-abulo-a,Kasyda (Abulołła),2029: CI; 2030: AQ ER MX SO SS,2030

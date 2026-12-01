@@ -6925,3 +6925,25 @@ lb-the-little-wolf-and-the-little-fox,drop_work,0,,"the source gives an editor's
 hr-penitential-psalms-of-king-david,title,0,Posveta,the chapter holds only the author's dedication; the title named praise poems the source no longer has
 cs-songs-of-the-nightingale,drop_work,0,,"only one poem of the collection is in the source once the editors' biography goes; not the whole work"
 pt-rays-of-extinct-light,drop_work,0,,"the source has only the editor's note and the author's letter, not the poems; not the whole work"
+ar-the-travels-of-ibn-battuta-tuhfat-al-nuzzar,drop_work,0,,the source's chapters are out of order and full of contents and page links; held back until it is rebuilt
+ar-spirits-rebellious,drop,0,,"an introduction by the editor of al-Muhajir, not the author's text"
+ar-the-nature-of-despotism,cut_from,11,نص هذا العمل في \*\*الملكية العامة\*\*,Arabic Wikisource's licence line
+fa-one-word-yek-kalameh,cut_from,0,این اثر در ایران، کشوری که,Persian Wikisource's licence note
+fa-the-divan-of-hafez,cut_before,0,(?s)\A.*?(?=### الا یا ایها الساقی),"the compiler's preface (Golandam) and the editors' note on the qasidas, not Hafez's text"
+fa-the-divan-of-hafez,title,0,الا یا ایها الساقی ادر کاسا و ناولها – زلفت هزار دل به یکی تار مو ببست,the chapter now starts with the first ghazal
+fa-the-divan-of-hafez,sub,10,(?s)### غلطنامه\n.*?(?=### ز دلبری نتوان) => ,the editors' errata table
+fa-the-ruba-iyat-foroughi-and-ghani-edition,cut_before,0,(?s)\A.*?(?=### برخیز بتا),"the editors' account of their method (Foroughi), not Khayyam's text"
+fa-the-ruba-iyat-foroughi-and-ghani-edition,title,0,برخیز بتا بیار بهر دل ما – قرآن که مهین کلام خوانند آنرا,the chapter now starts with the first quatrain
+fa-the-ruba-iyat-foroughi-and-ghani-edition,cut_from,2,### غلطنامه,the editors' errata table
+fa-the-ruba-iyat-foroughi-and-ghani-edition,title,2,ایام زمانه از کسی دارد ننگ – هنگام صبوح ای صنم فرّخ پی,the errata table is gone
+fa-the-ruba-iyat-foroughi-and-ghani-edition,sub,0,(?s)\n\n\* \* \*\n\n.*?(?=\n\n### |\Z) => ,the editors' notes under the quatrains
+fa-the-ruba-iyat-foroughi-and-ghani-edition,sub,1,(?s)\n\n\* \* \*\n\n.*?(?=\n\n### |\Z) => ,the editors' notes under the quatrains
+fa-the-ruba-iyat-foroughi-and-ghani-edition,sub,2,(?s)\n\n\* \* \*\n\n.*?(?=\n\n### |\Z) => ,the editors' notes under the quatrains
+fa-garshaspnama,sub,17,(?m) ?ص ?[۰-۹]+$ => ,a page number of the printed edition in a heading
+fa-garshaspnama,sub,18,(?m) ?ص ?[۰-۹]+$ => ,a page number of the printed edition in a heading
+tr-ru-rustem-and-zorab,drop_work,0,,the source has lost the verse lines and carries a later editor's notes; held back until it is rebuilt
+tr-fr-le-gulistan-ou-le-rosier-du-po-te-sadi,drop_work,0,,"only Diderot's version of the opening of the Gulistan, not the whole work"
+tr-en-rub-iy-t-of-omar-khayy-m-a-paraphrase,drop,1,,the publisher's adverts
+tr-en-rub-iy-t-of-omar-khayy-m-a-paraphrase,drop,2,,the publisher's adverts
+tr-en-the-tarjum-n-al-ashw-q-a-collection-of-mystical-odes,drop_work,0,,"the source has the Arabic text and many words in the commentary only as pictures ('(Arabic characters)'); held back until it is rebuilt"
+tr-ru-rubaiyat-velichko,cut_before,0,"(?s)\A.*?\n\* \* \*\n\n",Wikisource's list of first lines above the poems
