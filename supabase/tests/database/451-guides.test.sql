@@ -16,7 +16,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(24);
+select plan(25);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -75,6 +75,8 @@ select is(pg_temp.hint_of($$select public.admin_save_guide_draft('help_page', 'x
   'unknown_kind', 'the guides editor saves no other kind');
 select is(pg_temp.hint_of($$select public.admin_save_guide_draft('guide', 'home', 'en', '{}'::jsonb)$$),
   'bad_address', 'a guide can''t take the Guides home page''s address');
+select is(pg_temp.hint_of($$select public.admin_save_guide_draft('guide_area', 'authors', 'en', '{}'::jsonb)$$),
+  'bad_address', 'no area can take the author pages'' address');
 
 -- A moderator and a member are refused (denied).
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000010');

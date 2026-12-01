@@ -22715,8 +22715,10 @@ CREATE OR REPLACE FUNCTION "public"."cms_entry_problem"("wanted_kind" "text", "w
       then 'unknown_kind'
     when wanted_key !~ '^[a-z0-9][a-z0-9-]{0,59}$' then 'bad_address'
     when wanted_kind = 'home_page' and wanted_key <> 'home' then 'bad_address'
-    -- A guide never takes the Guides home page's address, so /guides/home stays free of doubt.
+    -- A guide never takes the Guides home page's address, so /guides/home stays free of doubt,
+    -- and no area takes "authors", the address of the author pages (/guides/authors/<name>).
     when wanted_kind = 'guide' and wanted_key = 'home' then 'bad_address'
+    when wanted_kind = 'guide_area' and wanted_key = 'authors' then 'bad_address'
     -- GUIDES-1: guides have no wording for one country.
     when wanted_kind in ('guide', 'guide_area', 'guide_author') and wanted_market is not null then 'unknown_market'
     when wanted_market is not null
