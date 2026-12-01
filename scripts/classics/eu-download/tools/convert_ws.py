@@ -180,7 +180,10 @@ def joined_if_spaced(match, text):
     return run
 
 
-HIDDEN_STYLE = re.compile(r"(^|;)(visibility:hidden|color:transparent)")
+# display:none too: pl.wikisource prints a misprint and its correction side by side, the misprint
+# hidden ("rapirem" hidden, "rapierem" shown), and both were kept as "rapiremrapierem" in about a
+# hundred Polish books until 1 Dec 2026 (live check).
+HIDDEN_STYLE = re.compile(r"(^|;)(visibility:hidden|color:transparent|display:none)")
 
 
 def drop_hidden_text(soup):
@@ -205,9 +208,32 @@ def clean(html):
     unwrap_verse_tables(soup)
     drop_line_numbers(soup)
     drop_footnote_marks(soup)
+    mark_paragraph_indents(soup)
     for selector in DROP_SELECTORS:
         for node in soup.select(selector): node.decompose()
     return soup
+
+# Polish Wikisource sets a whole-text page's paragraphs as lines, each opening with an indent
+# span ("<br><span class=_tb> </span>Jasna smuga…"). Each such span starts a paragraph; it
+# becomes this mark, and page_items() cuts the block there (Trędowata, 1 Dec 2026).
+PARAGRAPH_MARK = "\ue000"  # a private-use character: never in a book, and not whitespace (\\s+ would eat it)
+
+def mark_paragraph_indents(soup):
+    """Turn each prose paragraph-indent span into PARAGRAPH_MARK (verse keeps its indents)."""
+    for span in soup.select("span._tb"):
+        if span.find_parent(class_="poem") is None:
+            span.replace_with(NavigableString(PARAGRAPH_MARK))
+
+def split_marked_paragraphs(items):
+    """Cut blocks at PARAGRAPH_MARK into one block per paragraph, line breaks at the cut removed."""
+    out = []
+    for item in items:
+        if item[0] != "block" or PARAGRAPH_MARK not in item[1]:
+            out.append(item); continue
+        for piece in item[1].split(PARAGRAPH_MARK):
+            piece = re.sub(r"^(?:\s*  \n)+|(?:  \n\s*)+$", "", piece).strip()
+            if piece: out.append(("block", piece))
+    return out
 
 def poem_blocks(div):
     """A <div class=poem>: stanzas are <p> (or <br><br> runs); each line ends with a line break."""
@@ -326,10 +352,14 @@ def merge_loose(items):
     """Join runs of short loose fragments (text split around <br> outside <p>) into paragraphs."""
     return [i for i in items if i[0] == "heading" or i[1].strip()]
 
-def page_items(html):
+def page_items(html, author_notes=False):
     soup = clean(html)
     root = soup.select_one(".mw-parser-output") or soup.body
-    items = merge_loose(walk(root, []))
+    items = split_marked_paragraphs(merge_loose(walk(root, [])))
+    # A page a person found is the author's own notes (Hugo's "NOTE." after Ruy Blas,
+    # live-additions.csv) is kept whole: its own heading is not the start of footnotes.
+    if author_notes:
+        return items
     # Stop at the first notes/references heading.
     for index, item in enumerate(items):
         if item[0] == "heading" and NOTE_HEADINGS.match(item[2]):
@@ -422,8 +452,11 @@ def convert(record, work_title, part_word="partea"):
         if record.get("keep_main_text"):
             chapters.extend(main_page_opening(record.get("html", ""), all_titles))
         for sub in record["subpages"]:
-            if EDITOR_PAGES.match(sub["title"].split("/")[-1].strip()): continue
-            items = page_items(sub["html"])
+            page_name = sub["title"].split("/")[-1].strip()
+            # An editor's page is left out, unless a person found it is the author's own
+            # (Manzoni's "Introduzione", live-additions.csv; the rebuild passes its name).
+            if EDITOR_PAGES.match(page_name) and page_name not in record.get("keep_pages", ()): continue
+            items = page_items(sub["html"], author_notes=page_name in record.get("keep_pages", ()))
             if is_index_page(sub, all_titles, items): continue
             if not any(i[0] == "block" for i in items): continue
             if is_volume_title_page(sub, items): continue

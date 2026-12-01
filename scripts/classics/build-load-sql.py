@@ -67,6 +67,11 @@ def pieces(work):
     """
     header = {key: value for key, value in work.items() if key not in ("chapters", "id")}
     header["chapter_total"] = len(work["chapters"])
+    # A work being taken down has no chapters; it still needs its one call so the loader
+    # unpublishes it (load-classic.sql, the "withdraw" step).
+    if work.get("withdraw"):
+        yield dict(header, chapters=[])
+        return
     current, size = [], 0
     for position, chapter in enumerate(work["chapters"], 1):
         numbered = dict(position=position, **chapter)

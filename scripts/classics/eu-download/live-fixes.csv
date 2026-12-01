@@ -80,10 +80,6 @@ it-the-facetious-nights,remove,Prefazione 2,,"Giuseppe Rua's second preface, not
 it-the-rape-of-the-bucket,remove,Annotazioni,,"Barotti's annotations, not Tassoni's"
 it-dido-forsaken,remove,Varianti,,the editor's list of variant readings
 it-myricae,remove,Nota bibliografica,,the editor's bibliographical note
-de-fairy-tale-almanac-for-1826-the-caravan,remove,Inhaltsübersicht,,a contents list
-de-fantasy-pieces-in-callot-s-manner,remove,Inhalt (Wikisource),,"Wikisource's contents, title page and list of editions"
-de-fantasy-pieces-in-callot-s-manner,remove,Titelblatt des ersten Teils,,"Wikisource's contents, title page and list of editions"
-de-fantasy-pieces-in-callot-s-manner,remove,Weitere Ausgaben,,"Wikisource's contents, title page and list of editions"
 de-the-surprising-adventures-of-baron-munchausen,remove,Entstehung und Publikationsgeschichte,,Wikisource's note on the book's history
 de-romances-of-the-rosary,remove,Einführung*,,"Alphons M. von Steinle's introduction, not Brentano's"
 de-aquis-submersus,trim_start,#0,Seinem Landsmann,the printed edition's title page and imprint
@@ -192,3 +188,39 @@ fr-thoughts,remove,IV-3,,"Brunschvicg's introduction and the papers he printed w
 fr-thoughts,remove,V,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
 fr-thoughts,remove,VI,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
 de-faust-part-one,respace,Faust*,"Nacht , offen Feld . => Nacht, offen Feld.",letter-spaced heading set as plain words
+pl-the-leper,remove,Strona tytułowa,,the publisher's title page
+pl-the-cottage-beyond-the-village,remove,Strona tytułowa,,the censor's approval and printer's line
+pl-the-cottage-beyond-the-village,rename,Strona tytułowa 2,Dedykacja,Kraszewski's own dedication
+pl-old-tales-legends-and-folk-stories,remove,Strona tytułowa,,the publisher's title page
+pl-old-tales-legends-and-folk-stories,remove,WARSZAWA,,the printer's and censor's lines
+pl-old-tales-legends-and-folk-stories,remove,Kazimierz Władysław Wójcicki,,a life of the author and J. T. Hodi's letter to him: not his text
+pl-old-tales-legends-and-folk-stories,trim_start,Klechda,**DOMINIKOWI MAGNUSZEWSKIEMU.**,W. Korotyński's poem to the author is not his text
+pl-old-tales-legends-and-folk-stories,rename,Klechda,Dominikowi Magnuszewskiemu,the author's dedication
+pl-old-tales-legends-and-folk-stories,trim_end,Zakończenie,"drugim na *Fatrę*, trzecim skokiem na *Tatrę*.",the list of subscribers after the book is the publisher's
+pt-first-songs,remove,Vorwort,,the publisher's title page and contents
+pt-missal,remove,Vorwort,,the publisher's title page
+pt-poems,remove,Vorwort,,the publisher's title page and contents
+pt-legends-and-tales,remove,TOMO I.,,the publisher's title page and contents
+pt-the-lyre-of-twenty-years,remove,Prefacio do Editor,,the publisher's preface
+pt-the-lyre-of-twenty-years,remove,Duas palavras,,the first editors' note on the dead poet's papers
+es-painted-tales-for-children,remove,Vorwort,,a second copy of El renacuajo paseador from the contents page
+es-solitudes,remove,Vorwort,,a second copy of the dedication run together as prose
+es-solitudes,rename,Soledades (al Duque de Béjar),Al Duque de Béjar,the dedication's own heading
+de-alemannic-poems,remove,Vorwort,,Wikisource's editing rules
+de-alemannic-poems,remove,#-1,,a second copy of Hebel's glossary from a later edition
+de-collected-poems,remove,Vorwort,,Peter Hille's words about the poet: not her text
+de-the-treasure-chest-of-the-rhenish-family-friend,remove,Vorwort,,Wikisource's note on the first edition
+ru-fables,remove,Vorwort,,Wikisource's list of the editions and fables
+ru-fables,remove,Стихотворения,,Wikisource's list of Krylov's other poems
+ru-fables,remove,Иван Андреевич Крылов,,Krylov's author page on Wikisource
+de-fairy-tale-almanac-for-1826-the-caravan,remove,Einleitung des Herausgebers.,,a modern editor's introduction about Hauff
+de-fantasy-pieces-in-callot-s-manner,remove,bei C. F. Kunz.,,the publisher's title page
+de-fantasy-pieces-in-callot-s-manner,remove,Vorrede von Jean Paul,,Jean Paul's preface: not Hoffmann's text
+de-romanzero,remove,Editionsrichtlinien:,,Wikisource's editing rules and the title page
+da-enten-eller,drop_text,Forord,"Kjøbenhavn.
+
+C. A. Reitzels Forlag.
+
+1878.
+
+Bianco Lunos Bogtrykkeri.","the 1878 printing's title-page imprint, not Kierkegaard's"
