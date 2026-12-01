@@ -124,6 +124,111 @@
    "nl-the-blue-foot",
    9,
    1304
+  ],
+  [
+   "nl-the-earl-of-devonshire",
+   21,
+   566359
+  ],
+  [
+   "nl-nine-novellas",
+   10,
+   439597
+  ],
+  [
+   "nl-lord-edward-glenhouse",
+   10,
+   178953
+  ],
+  [
+   "nl-cardinal-ximenes-s-hour-of-rest",
+   1,
+   88087
+  ],
+  [
+   "nl-a-crown-for-charles-the-bold",
+   13,
+   399851
+  ],
+  [
+   "nl-the-duke-of-alba-in-spain",
+   2,
+   178504
+  ],
+  [
+   "nl-lady-maria-gray",
+   1,
+   61260
+  ],
+  [
+   "nl-the-triumph-of-pisani",
+   3,
+   138950
+  ],
+  [
+   "nl-lasthenia",
+   5,
+   64611
+  ],
+  [
+   "nl-a-jest-of-philip-ii",
+   2,
+   81106
+  ],
+  [
+   "nl-master-jehan-guillermin-and-his-crucifix",
+   1,
+   41460
+  ],
+  [
+   "nl-the-good-advice-of-doctor-gerrit",
+   4,
+   76134
+  ],
+  [
+   "nl-a-night-in-an-armchair",
+   1,
+   65117
+  ],
+  [
+   "nl-the-alkmaar-orphan",
+   1,
+   26656
+  ],
+  [
+   "nl-the-meeting-at-greenwich",
+   1,
+   47381
+  ],
+  [
+   "nl-the-lacemaker-s-petition",
+   1,
+   51420
+  ],
+  [
+   "nl-the-last-of-the-first",
+   1,
+   6416
+  ],
+  [
+   "nl-little-flowers",
+   3,
+   1879
+  ],
+  [
+   "nl-the-silver-fleet",
+   1,
+   1281
+  ],
+  [
+   "nl-1648-and-1848",
+   1,
+   22878
+  ],
+  [
+   "nl-pieter-bruegel",
+   1,
+   45744
   ]
  ],
  "short": [
@@ -286,6 +391,36 @@
    "nl-the-beautiful-hours-of-miss-symforosa-beguine",
    6,
    "De zeer schoone uren van Juffrouw Symforosa, Begijntjen"
+  ],
+  [
+   "nl-historical-novellas",
+   "two editions mixed: the text repeats",
+   "Historische novellen"
+  ],
+  [
+   "nl-thirty-three-little-poems",
+   "contents page",
+   "Gezelle/XXXIII Kleengedichtjes"
+  ],
+  [
+   "nl-first-poems",
+   251,
+   "De Génestet/Eerste gedichten"
+  ],
+  [
+   "nl-echoes-from-the-rocks-part-1",
+   290,
+   "Rotsgalmen, deel 1"
+  ],
+  [
+   "nl-afterglow-part-1",
+   213,
+   "Navonkeling, deel 1"
+  ],
+  [
+   "nl-the-very-beautiful-hours-of-miss-symforosa-beguine",
+   0,
+   "De zeer schone uren van Juffrouw Symforosa begijntjen"
   ]
  ],
  "missing": [],

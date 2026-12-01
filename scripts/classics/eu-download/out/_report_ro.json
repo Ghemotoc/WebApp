@@ -1,0 +1,63 @@
+{
+ "built": [
+  [
+   "ro-the-song-of-romania",
+   65,
+   39456
+  ],
+  [
+   "ro-our-language",
+   1,
+   1354
+  ],
+  [
+   "ro-the-little-one",
+   4,
+   74492
+  ],
+  [
+   "ro-customs-and-beliefs-of-the-romanian-people",
+   47,
+   154574
+  ],
+  [
+   "ro-hymn-of-the-moldavians-for-new-year-1829",
+   1,
+   560
+  ],
+  [
+   "ro-chronicle-of-the-land-of-moldavia",
+   241,
+   286357
+  ],
+  [
+   "ro-a-number-of-sayings-o-sama-de-cuvinte",
+   1,
+   40664
+  ],
+  [
+   "ro-chronicle-of-moldavia-from-aaron-voda-onwards",
+   24,
+   398552
+  ]
+ ],
+ "short": [
+  [
+   "ro-the-divan-or-the-wise-man-s-dispute-with-the-world",
+   "contents page",
+   "Divanul sau gâlceava înțeleptului cu lumea"
+  ],
+  [
+   "ro-the-hieroglyphic-history",
+   "only 4424 characters came out, too short for a novel",
+   "Istoria ieroglifică"
+  ],
+  [
+   "ro-historical-legends-from-bukovina",
+   "contents page",
+   "Legende istorice din Bucovina"
+  ]
+ ],
+ "missing": [],
+ "no_meta": []
+}
