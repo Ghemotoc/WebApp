@@ -138,7 +138,12 @@ test.describe('user management (S1-E11-02)', () => {
     const page = await openAs(browser, 'support', '/staff/users?q=teacher');
     const row = page.getByRole('row').filter({ hasText: '@teacher' });
     await expect(row).toContainText('Not shown to this role');
+    // A plain click opens the side panel (S1-E11-47): no actions there for support either.
     await row.getByRole('link', { name: 'Open the account @teacher' }).click();
+    const panel = page.getByRole('complementary', { name: '@teacher' });
+    await expect(panel).toBeVisible();
+    await expect(panel.getByRole('heading', { name: 'Actions' })).toHaveCount(0);
+    await panel.getByRole('link', { name: 'Open full page' }).click();
     await expect(page.getByRole('heading', { name: '@teacher', level: 1 })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Actions' })).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Sanctions history' })).toHaveCount(0);

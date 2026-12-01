@@ -12723,8 +12723,13 @@ export type Database = {
       };
       admin_list_accounts: {
         Args: {
+          age_band_filter?: Database['public']['Enums']['age_band'];
+          country_filter?: string;
+          joined_since?: string;
           page_number?: number;
           page_size?: number;
+          seen_since?: string;
+          sort_order?: string;
           status_filter?: Database['public']['Enums']['account_status'];
         };
         Returns: {

@@ -7150,7 +7150,7 @@ COMMENT ON FUNCTION "public"."admin_link_returning_user"("target_case_id" "uuid"
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_list_accounts"("page_number" integer DEFAULT 1, "page_size" integer DEFAULT 5, "status_filter" "public"."account_status" DEFAULT NULL::"public"."account_status") RETURNS TABLE("user_id" "uuid", "handle" "text", "pen_name" "text", "email_masked" "text", "country_code" "text", "age_band" "public"."age_band", "joined_at" timestamp with time zone, "last_used_on" "date", "account_status" "public"."account_status", "sanction_kinds" "public"."sanction_kind"[], "open_case_count" integer, "total_count" bigint)
+CREATE OR REPLACE FUNCTION "public"."admin_list_accounts"("page_number" integer DEFAULT 1, "page_size" integer DEFAULT 5, "status_filter" "public"."account_status" DEFAULT NULL::"public"."account_status", "country_filter" "text" DEFAULT NULL::"text", "age_band_filter" "public"."age_band" DEFAULT NULL::"public"."age_band", "joined_since" "date" DEFAULT NULL::"date", "seen_since" "date" DEFAULT NULL::"date", "sort_order" "text" DEFAULT 'newest'::"text") RETURNS TABLE("user_id" "uuid", "handle" "text", "pen_name" "text", "email_masked" "text", "country_code" "text", "age_band" "public"."age_band", "joined_at" timestamp with time zone, "last_used_on" "date", "account_status" "public"."account_status", "sanction_kinds" "public"."sanction_kind"[], "open_case_count" integer, "total_count" bigint)
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -7165,39 +7165,53 @@ begin
       using errcode = 'insufficient_privilege', hint = 'not_allowed';
   end if;
   -- Step 2: a page that makes sense; a huge page would be an export by another name.
-  if page_number is null or page_number < 1 or page_size is null or page_size not between 1 and 100 then
-    raise exception 'Ask for page 1 or later, with 1 to 100 accounts a page.'
+  if page_number is null or page_number < 1 or page_size is null or page_size not between 1 and 100
+     or sort_order is null or sort_order not in ('newest', 'oldest', 'last_seen') then
+    raise exception 'Ask for page 1 or later, with 1 to 100 accounts a page, sorted by newest, oldest or last seen.'
       using errcode = 'invalid_parameter_value', hint = 'refused';
   end if;
 
-  -- Step 3: the list itself is a sensitive read: who looked, which page and which filter
+  -- Step 3: the list itself is a sensitive read: who looked, which page and which filters
   -- (architecture 1.8.3).
   perform public.log_staff_action('sensitive_read.account_list', 'profiles',
     'page ' || page_number::text || ', ' || page_size::text || ' a page'
-      || coalesce(', status ' || status_filter::text, ''));
+      || coalesce(', status ' || status_filter::text, '')
+      || coalesce(', country ' || upper(country_filter), '')
+      || coalesce(', age group ' || age_band_filter::text, '')
+      || coalesce(', joined since ' || joined_since::text, '')
+      || coalesce(', seen since ' || seen_since::text, '')
+      -- The default order isn't named, so a plain read logs as it always has.
+      || case when sort_order <> 'newest' then ', ' || sort_order else '' end);
 
-  -- Step 4: work out each account's status once, keep the ones the filter asks for (no filter:
-  -- everything but deleted), count them for the pager, and return one page, newest first.
+  -- Step 4: work out each account's status, age group and last day of use once, keep the ones
+  -- the filters ask for (no status: everything but deleted), count them for the pager, and
+  -- return one page in the order asked for.
   return query
     with stated as (
-      select profiles.*, public.account_state(profiles.id) as state
+      select profiles.*,
+             public.account_state(profiles.id) as state,
+             coalesce(public.age_band_from_birth(profiles.birth_year, profiles.birth_month,
+               profiles.age_check_result, today), 'unknown'::public.age_band) as band,
+             public.account_last_used_on(profiles.id) as used_on
       from public.profiles
     ),
     matching as (
       select stated.*, count(*) over () as matching_count
       from stated
-      where (status_filter is null and stated.state <> 'deleted')
-         or stated.state = status_filter
+      where ((status_filter is null and stated.state <> 'deleted') or stated.state = status_filter)
+        and (country_filter is null or stated.country_code = upper(country_filter))
+        and (age_band_filter is null or stated.band = age_band_filter)
+        and (joined_since is null or stated.created_at >= joined_since::timestamptz)
+        and (seen_since is null or stated.used_on >= seen_since)
     )
     select matching.id,
            matching.handle,
            matching.pen_name,
            public.mask_email(users.email),
            matching.country_code,
-           coalesce(public.age_band_from_birth(matching.birth_year, matching.birth_month,
-             matching.age_check_result, today), 'unknown'::public.age_band),
+           matching.band,
            matching.created_at,
-           public.account_last_used_on(matching.id),
+           matching.used_on,
            matching.state,
            coalesce((select array_agg(distinct sanctions.kind) from public.sanctions
                      where sanctions.user_id = matching.id), '{}'),
@@ -7207,17 +7221,22 @@ begin
            matching.matching_count
     from matching
     left join auth.users on users.id = matching.id
-    order by matching.created_at desc, matching.id
+    order by
+      -- Last seen first puts accounts never used at the end.
+      case when sort_order = 'last_seen' then matching.used_on end desc nulls last,
+      case when sort_order = 'oldest' then matching.created_at end asc,
+      matching.created_at desc,
+      matching.id
     limit page_size
     offset (page_number - 1) * page_size;
 end;
 $$;
 
 
-ALTER FUNCTION "public"."admin_list_accounts"("page_number" integer, "page_size" integer, "status_filter" "public"."account_status") OWNER TO "postgres";
+ALTER FUNCTION "public"."admin_list_accounts"("page_number" integer, "page_size" integer, "status_filter" "public"."account_status", "country_filter" "text", "age_band_filter" "public"."age_band", "joined_since" "date", "seen_since" "date", "sort_order" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_list_accounts"("page_number" integer, "page_size" integer, "status_filter" "public"."account_status") IS 'Accounts a page at a time, newest first, by status (deleted left out unless asked for), for the owner and admins; each page read logged (Staff › Users, 26 Nov 2026).';
+COMMENT ON FUNCTION "public"."admin_list_accounts"("page_number" integer, "page_size" integer, "status_filter" "public"."account_status", "country_filter" "text", "age_band_filter" "public"."age_band", "joined_since" "date", "seen_since" "date", "sort_order" "text") IS 'Accounts a page at a time for the owner and admins: by status (deleted left out unless asked for), country, age group, joined since and last seen since, newest, oldest or last seen first; each page read logged with its filters (Staff › Users, 26 Nov 2026; S1-E11-47).';
 
 
 
@@ -79170,8 +79189,8 @@ GRANT ALL ON FUNCTION "public"."admin_link_returning_user"("target_case_id" "uui
 
 
 
-REVOKE ALL ON FUNCTION "public"."admin_list_accounts"("page_number" integer, "page_size" integer, "status_filter" "public"."account_status") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."admin_list_accounts"("page_number" integer, "page_size" integer, "status_filter" "public"."account_status") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."admin_list_accounts"("page_number" integer, "page_size" integer, "status_filter" "public"."account_status", "country_filter" "text", "age_band_filter" "public"."age_band", "joined_since" "date", "seen_since" "date", "sort_order" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_list_accounts"("page_number" integer, "page_size" integer, "status_filter" "public"."account_status", "country_filter" "text", "age_band_filter" "public"."age_band", "joined_since" "date", "seen_since" "date", "sort_order" "text") TO "authenticated";
 
 
 
