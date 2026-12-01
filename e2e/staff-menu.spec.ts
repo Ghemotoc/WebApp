@@ -66,9 +66,12 @@ test.describe('folding staff side menu (S1-E11-41)', () => {
 
   test('only the page group opens, and a heading opens and closes a group', async ({ browser }) => {
     const page = await openAs(browser, 'owner', '/staff/audit-log');
-    // Step 1: Audit log sits in System, so only System is open.
+    // Step 1: Audit log sits in System, so System is open and the other groups stay closed
+    // (Safety is left out here: the seed's open removal order TCO-0001 opens it, criterion 6).
     await expect(groupButton(page, 'System')).toHaveAttribute('aria-expanded', 'true');
-    await expect(groupButton(page, 'Safety')).toHaveAttribute('aria-expanded', 'false');
+    await expect(groupButton(page, 'People')).toHaveAttribute('aria-expanded', 'false');
+    await expect(groupButton(page, 'Content')).toHaveAttribute('aria-expanded', 'false');
+    await expect(groupButton(page, 'Website')).toHaveAttribute('aria-expanded', 'false');
     await expect(staffMenu(page).getByRole('link', { name: 'Users' })).toBeHidden();
 
     // Step 2: opening People shows its links, and the choice survives a reload.
