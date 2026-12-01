@@ -14,7 +14,7 @@
 
 ## 1. Fii amabil
 
-**Pe scurt** (ca pe planșă)
+**Pe scurt**
 
 - Comentează textul, nu pe cel care l-a scris.
 - Fără bullying, amenințări sau ură.
@@ -37,7 +37,7 @@ Poveștile sunt altceva decât comentariile. O poveste poate arăta un bătăuș
 
 ## 2. Ține-i pe oameni în siguranță
 
-**Pe scurt** (ca pe planșă)
+**Pe scurt**
 
 - Niciun conținut sexual care implică pe cineva sub 18 ani. Îl scoatem imediat.
 - Nu împărți adresa, numărul de telefon, școala sau fotografiile cuiva fără permisiunea lui.
@@ -45,7 +45,7 @@ Poveștile sunt altceva decât comentariile. O poveste poate arăta un bătăuș
 
 **Text complet**
 
-Mulți oameni de pe ghemotoc au sub 18 ani. Siguranța lor vine pe primul loc.
+ghemotoc este făcut pentru cititori și scriitori de la 13 ani în sus. Siguranța tinerilor vine pe primul loc.
 
 Niciodată permise și raportate autorităților acolo unde legea o cere:
 
@@ -54,7 +54,7 @@ Niciodată permise și raportate autorităților acolo unde legea o cere:
 - conținutul care sprijină sau laudă terorismul ori grupările extremiste violente;
 - amenințările reale că vei răni pe cineva sau planurile de a face asta.
 
-Imagini. Poți încărca orice imagine, inclusiv fotografii cu locuri și obiecte, cât timp nu arată niciodată o persoană reală sau o vedetă. Imaginile sexuale sunt permise doar ca desene, în poveștile 18+. Dacă încarci o imagine sexuală cu cineva sub 18 ani, inclusiv cu tine, o ștergem imediat, îți închidem contul definitiv și o raportăm acolo unde cere legea. [de verificat de avocat]
+Imagini. Poți încărca orice imagine, inclusiv fotografii cu locuri și obiecte, cât timp nu arată niciodată o persoană reală sau o vedetă. Nicio imagine nudă sau sexuală nicăieri, nici în poveștile 18+, nici ca desen. Dacă încarci o imagine sexuală cu cineva sub 18 ani, inclusiv cu tine, o ștergem imediat, îți închidem contul definitiv și o raportăm acolo unde cere legea.
 
 Informații private. Nu împărți adresa, numărul de telefon, emailul, școala, numele real sau fotografiile cuiva fără permisiunea lui. Asta include și datele tale dacă ai sub 18 ani: ține-le departe de profilul tău și de postările publice.
 
@@ -70,7 +70,7 @@ Să te dai drept altcineva. Nu te da drept altă persoană, un profesor, cineva 
 
 ## 3. Publică ce ai scris tu
 
-**Pe scurt** (ca pe planșă)
+**Pe scurt**
 
 - Nu copia textele altora.
 - Fan fiction și parodia sunt în regulă când le marchezi.
@@ -91,15 +91,13 @@ Clasificări. Clasifică fiecare poveste cu clasificarea potrivită pentru parte
 - 16+: poate avea înjurături puternice, violență mai intensă, sex menționat dar nedescris și droguri sau alcool. Temele mai întunecate, cum ar fi autovătămarea, sunt în regulă dacă sunt tratate cu grijă.
 - 18+: poate avea conținut sexual între adulți și violență explicită. Doar cititorii cu verificarea vârstei „18 ani sau peste” o pot vedea.
 
-[Descrierile clasificărilor sunt o ciornă: confirmă avocatul]
-
 Dacă nu ești sigur, alege clasificarea mai mare. Dacă credem că o clasificare e prea mică, o putem ridica și îți spunem de ce. Nu coborâm niciodată o clasificare aleasă de tine.
 
 IA. Spune dacă te-a ajutat IA: „Fără IA”, „IA pentru idei sau schiță” sau „Scrisă parțial de IA”. Dacă sunt confirmate mai multe raportări că o poveste ascunde scrisul cu IA, primește eticheta „Scrisă de IA, nedeclarat”.
 
 ## 4. Dacă vezi ceva în neregulă
 
-**Pe scurt** (ca pe planșă)
+**Pe scurt**
 
 - Folosește butonul Raportează. Un om citește fiecare raportare.
 - Nu ai cont? Folosește formularul public de raportare.
@@ -118,7 +116,7 @@ Te rugăm să raportezi sincer. Să raportezi iar și iar aceeași persoană fă
 
 ## 5. Dacă încalci regulile
 
-**Pe scurt** (ca pe planșă)
+**Pe scurt**
 
 - Putem scoate conținutul, îți putem da un avertisment sau îți putem limita contul.
 - Îți spunem mereu de ce și ne poți cere să ne uităm din nou.
@@ -135,7 +133,7 @@ Ce putem face depinde de cât de grav este și dacă s-a mai întâmplat:
 - îți suspendăm contul pentru o vreme: te poți conecta în continuare, poți citi și îți poți descărca datele, dar nu poți posta, comenta sau trimite mesaje;
 - îți închidem contul. Nu te poți înscrie din nou cu aceeași adresă de email.
 
-Închis definitiv. Dacă îți închidem contul pentru că ai încălcat regulile, rămâne închis. Nu ai voie să îți faci alt cont sau să folosești contul altcuiva. Blocăm adresa de email pe care ai folosit-o și putem închide orice cont nou despre care credem în mod rezonabil că este al tău. Îți spunem mereu de ce și cum poți contesta. [de verificat de avocat]
+Închis definitiv. Dacă îți închidem contul pentru că ai încălcat regulile, rămâne închis. Nu ai voie să îți faci alt cont sau să folosești contul altcuiva. Blocăm adresa de email pe care ai folosit-o și putem închide orice cont nou despre care credem în mod rezonabil că este al tău. Îți spunem mereu de ce și cum poți contesta.
 
 Pentru lucrurile cele mai grave, cum ar fi conținutul sexual care implică un copil sau amenințările reale, închidem contul imediat și putem anunța poliția.
 

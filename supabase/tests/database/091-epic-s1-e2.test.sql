@@ -29,10 +29,12 @@ create function pg_temp.sign_up_data(birth_year text) returns jsonb language sql
       || encode(extensions.hmac('v1.RO.' || extract(epoch from now())::bigint, 'epic-check-secret', 'sha256'), 'hex'),
     'accepted_terms_version_id', (select versions.id from public.legal_document_versions as versions
       join public.legal_documents as documents on documents.id = versions.document_id
-      where documents.slug = 'terms' and versions.language = 'ro'),
+      where documents.slug = 'terms' and versions.language = 'ro'
+        and versions.published_at <= now() order by versions.published_at desc limit 1),
     'accepted_privacy_version_id', (select versions.id from public.legal_document_versions as versions
       join public.legal_documents as documents on documents.id = versions.document_id
-      where documents.slug = 'privacy' and versions.language = 'ro'));
+      where documents.slug = 'privacy' and versions.language = 'ro'
+        and versions.published_at <= now() order by versions.published_at desc limit 1));
 $$;
 
 -- The new account's user ID, kept once it exists (a member can't read auth.users).

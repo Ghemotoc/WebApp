@@ -25,6 +25,12 @@ const tokenValues: { token: string; value: (brand: Brand) => string }[] = [
   { token: '{{supportEmail}}', value: (brand) => emailLink(brand.supportEmail) },
   { token: '{{privacyEmail}}', value: (brand) => emailLink(brand.privacyEmail) },
   { token: '{{authoritiesEmail}}', value: (brand) => emailLink(brand.authoritiesEmail) },
+  // Who runs the product and where to write by post, until the company takes over (GDPR art.
+  // 13(1)(a), E-Commerce Directive art. 5; Robert, 30 Nov 2026).
+  { token: '{{operatorName}}', value: (brand) => brand.operatorName },
+  { token: '{{operatorAddress}}', value: (brand) => brand.operatorAddress },
+  // The website's address as a link that reads as the plain domain (Accessibility statement).
+  { token: '{{siteUrl}}', value: (brand) => `[${brand.siteDomain}](${brand.siteUrl})` },
 ];
 
 /**
