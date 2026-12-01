@@ -679,6 +679,20 @@
         "refused": "That wasn’t saved. It breaks a name rule, or a field is missing.",
         "unreachable": "We couldn’t reach our server. Check your connection and try again."
       }
+    },
+    "sections": {
+      "about": "About the account",
+      "sanctions": "Sanctions",
+      "sanctionsSummary_one": "{{count}} sanction",
+      "sanctionsSummary_few": "{{count}} sanctions",
+      "sanctionsSummary_other": "{{count}} sanctions",
+      "cases": "Cases",
+      "casesSummary_one": "{{count}} open case",
+      "casesSummary_few": "{{count}} open cases",
+      "casesSummary_other": "{{count}} open cases",
+      "notes": "Notes",
+      "staffLog": "Staff log",
+      "messages": "Messages"
     }
   },
   "waitlist": {
@@ -1995,5 +2009,11 @@
       "off": "Off",
       "saveFailed": "The change couldn’t be saved. Try again."
     }
+  },
+  "record": {
+    "openAll": "Open all",
+    "closeAll": "Close all",
+    "whatYouCanDo": "What you can do",
+    "saveFailed": "Couldn't save that, so the section went back as it was. Try again in a moment."
   }
 }

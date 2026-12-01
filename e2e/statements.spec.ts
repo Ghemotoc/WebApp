@@ -18,6 +18,7 @@ import { expect, test } from './support/test';
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
+import { openRecordSection } from './support/recordSections';
 
 /** The teacher persona: the account the report is about. */
 const teacherId = '00000000-0000-4000-8000-000000000007';
@@ -77,6 +78,8 @@ test.describe('statements of reasons (S1-E10-04)', () => {
       .getByLabel('What we tell the person (required)')
       .fill('Your bio advertises a paid service.');
     await form.getByRole('button', { name: 'Send decision' }).click();
+    // The statement preview stays closed until it is opened (S1-E11-48).
+    await openRecordSection(page, 'Statement preview');
     const stored = page.getByRole('region', { name: 'Statement of reasons' });
     await expect(stored.getByRole('heading', { name: 'Account warned' })).toBeVisible();
     await expect(stored).toContainText('Your bio advertises a paid service.');

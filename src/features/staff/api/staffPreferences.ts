@@ -4,7 +4,8 @@
  *
  * Who calls it: hooks/useStaffPins.ts (the Pinned list and the Pin button),
  * hooks/useRememberStaffRecord.ts (each record page the person opens) and, since S1-E11-46,
- * hooks/useQueueKeysSetting.ts (whether the queue's one-letter keys are on).
+ * hooks/useQueueKeysSetting.ts (whether the queue's one-letter keys are on) and, since S1-E11-48,
+ * hooks/useRecordSections.ts (which folding sections of a record page stay open).
  * What it calls next: the staff_preferences table (RLS: a staff member reads and writes only their
  * own row, in a staff session) and remember_staff_record(), which keeps the last 8 records, kind
  * and ID only (…_s1_e11_42_staff_preferences.sql).
@@ -152,5 +153,57 @@ export async function saveQueueKeysOn(
   const result = await client
     .from('staff_preferences')
     .upsert({ user_id: userId, queue_keys_on: isOn }, { onConflict: 'user_id' });
+  if (result.error !== null) throw new Error(result.error.message);
+}
+
+/** The kinds of record page whose folding sections are remembered (story S1-E11-48). */
+export type RecordPageKind =
+  'account' | 'case' | 'story' | 'data_request' | 'ticket' | 'mail' | 'contest' | 'campaign';
+
+/**
+ * Which sections a person keeps open, by kind of record page: true open, false closed. A section
+ * with no entry takes the page's own default.
+ */
+export type RecordSectionsChoice = Partial<Record<RecordPageKind, Record<string, boolean>>>;
+
+/**
+ * Reads which record page sections the caller keeps open (S1-E11-48).
+ *
+ * @param client - a signed-in Supabase client in a staff session
+ * @returns the remembered choices, empty before the person ever folded a section
+ * Errors: throws with the database's message when the read fails.
+ * Where it fits: every RecordPage, through hooks/useRecordSections.ts.
+ */
+export async function fetchRecordSections(
+  client: AppSupabaseClient,
+): Promise<RecordSectionsChoice> {
+  // RLS returns only the caller's own row, so no filter is needed; no row means no choices yet.
+  const result = await client.from('staff_preferences').select('record_sections').maybeSingle();
+  if (result.error !== null) throw new Error(result.error.message);
+  const stored = result.data?.record_sections;
+  // The table's check keeps the shape {kind: {section: boolean}}, so an object is that shape.
+  if (stored === undefined || stored === null || typeof stored !== 'object') return {};
+  if (Array.isArray(stored)) return {};
+  return stored as RecordSectionsChoice;
+}
+
+/**
+ * Saves which record page sections the caller keeps open, starting their row when there is none.
+ *
+ * @param client - a signed-in Supabase client in a staff session
+ * @param userId - the caller's own user ID (RLS refuses any other)
+ * @param choice - every remembered choice, for every kind of page
+ * Errors: throws with the database's message when the save is refused (an unknown kind or
+ *   section name, more than 20 sections, outside a staff session).
+ * Where it fits: a section's heading button, and Open all and Close all.
+ */
+export async function saveRecordSections(
+  client: AppSupabaseClient,
+  userId: string,
+  choice: RecordSectionsChoice,
+): Promise<void> {
+  const result = await client
+    .from('staff_preferences')
+    .upsert({ user_id: userId, record_sections: choice }, { onConflict: 'user_id' });
   if (result.error !== null) throw new Error(result.error.message);
 }

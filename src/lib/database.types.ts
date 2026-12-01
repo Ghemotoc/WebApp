@@ -9275,6 +9275,7 @@ export type Database = {
           pinned_pages: string[];
           queue_keys_on: boolean;
           recent_records: NonNullable<Json>;
+          record_sections: NonNullable<Json>;
           updated_at: string;
           user_id: string;
         };
@@ -9285,6 +9286,7 @@ export type Database = {
           pinned_pages?: string[];
           queue_keys_on?: boolean;
           recent_records?: NonNullable<Json>;
+          record_sections?: NonNullable<Json>;
           updated_at?: string;
           user_id: string;
         };
@@ -9294,6 +9296,7 @@ export type Database = {
           pinned_pages?: string[];
           queue_keys_on?: boolean;
           recent_records?: NonNullable<Json>;
+          record_sections?: NonNullable<Json>;
           updated_at?: string;
           user_id?: string;
         };
@@ -18275,6 +18278,7 @@ export type Database = {
         Args: { removed_count: number; run_job_name: string };
         Returns: undefined;
       };
+      record_sections_are_valid: { Args: { sections: Json }; Returns: boolean };
       record_sign_in_failure: { Args: { email_hash: string }; Returns: string };
       record_sign_up_consent: {
         Args: { accepted_version_id: string; document_slug: string; new_user_id: string };
