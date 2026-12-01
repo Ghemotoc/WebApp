@@ -1,2 +1,5 @@
 raw/
+.venv/
 __pycache__/
+work/built/
+work/clean/

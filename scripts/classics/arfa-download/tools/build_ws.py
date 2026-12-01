@@ -1,0 +1,560 @@
+"""Build the Arabic and Persian packs from the Wikisource download, with a word-for-word check (Job 2, 1 Dec 2026).
+
+What it does, per work in work/plan.json:
+  1. Takes the raw record from raw/ws/<lang>/<id>.json (tools/fetch_ws.py).
+  2. Converts each page separately with the first download's converter (../eu-download/tools/convert_ws.py),
+     so each page can be checked on its own: the words of the page as Wikisource shows it, minus the
+     site's furniture (the header box, footnote marks and notes, page numbers, pictures, edit links,
+     categories), must equal the words that came out. Furniture is counted per kind for the report.
+  3. Pages that are only a contents list, or an editor's page, are left out and listed.
+  4. Many tiny pages (one poem each) are joined into chapters of about 30,000 characters, each poem
+     under its own ### heading (mdtools.group_small); long pages are split (mdtools.split_long).
+  5. Chapter kinds from Arabic and Persian titles (مقدمة / مقدمه = introduction, and so on).
+  6. Old works (in ../eu-download/out/<lang>.jsonl.gz) keep their text when the page's revision is
+     unchanged and their text still passes the word check; otherwise the new text replaces it.
+Works that fail a check go to the report's "short" list with the reason, never to the pack.
+
+Who calls it: a person, after tools/fetch_ws.py:
+    python3 tools/build_ws.py ar fa
+Output: work/built/<lang>.jsonl.gz (before cleaning), work/built/_report_<lang>.json and work/rows.json
+(the id -> research row map add_country_blocks.py reads).
+What comes next (tools/pack_ws.sh): ../eu-download/tools/clean_packs.py, then add_country_blocks.py,
+which write out/<lang>.jsonl.gz.
+"""
+import gzip
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import wsapi_arfa  # noqa: E402,F401  (sets the path to ../eu-download/tools)
+import convert_ws  # noqa: E402
+import build_eu  # noqa: E402
+from mdtools import group_small  # noqa: E402
+from bs4 import BeautifulSoup  # noqa: E402
+
+HERE = Path(__file__).resolve().parents[1]
+EU = HERE.parent / "eu-download"
+
+# Notes and references headings on ar and fa Wikisource: everything after one is editors' matter,
+# not the author's text. Added to the converter's European list for this run only.
+ARFA_NOTES = (r"مراجع|المراجع|المصادر|مصادر|هوامش|الهوامش|حواشي|الحواشي|ملاحظات|انظر أيضا|انظر أيضًا|وصلات خارجية|"
+              r"منابع|پانویس|پانوشت|یادداشت‌ها|یادداشتها|جستارهای وابسته|پیوند به بیرون|پیوندهای بیرونی|"
+              r"توضیحات|منبع")
+convert_ws.NOTE_HEADINGS = re.compile(r"^(" + ARFA_NOTES + r"|" + convert_ws.NOTE_HEADINGS.pattern[2:], re.I)
+# The converter joins letter-spaced words ("S p a c e d" -> "Spaced"), a European printing habit.
+# In Arabic, letters set apart are a word's root ("مادّة خ ل ل"), so they stay as written.
+convert_ws.join_spaced_letters = lambda soup: None
+NOTES_HEADING_ONLY = re.compile(r"^(" + ARFA_NOTES + r")\s*:?$")
+
+# The site's furniture, by kind: what is removed from a page before its words are counted.
+FURNITURE = {
+    "header": ["#headertemplate", ".headertemplate", ".wst-header", ".ws-header", ".ws-noexport", ".noprint",
+               "#ws-data", "#textquality", ".licenseContainer", ".licence", ".navbox", "#toc", ".toc",
+               ".interProject", "#interProject", ".metadata", ".ws-summary"],
+    "footnotes": ["sup.reference", ".reference", "ol.references", ".mw-references-wrap", ".mw-cite-backlink"],
+    "page_numbers": [".ws-pagenum", ".pagenum", ".PageNumber", ".numeropagina"],
+    "pictures": ["img", "figure", ".thumb", ".gallery"],
+    "edit_links": [".mw-editsection", ".catlinks", "style", "script", "link", ".mw-empty-elt"],
+}
+
+KIND = {"novel": "novel", "novella": "novel", "poetry": "poem", "poem": "poem", "epic": "poem", "play": "play",
+        "short stories": "short_story", "children": "novel", "folk tales": "fairy_tale", "essay": "essay"}
+CATEGORY_OF_KIND = {"poem": "poetry", "essay": "nonfiction_essays", "play": "plays"}
+SOURCE_TITLE = "Wikisource, CC BY-SA 4.0; formatting adapted"
+
+# Chapter kinds from Arabic and Persian titles (the CHAPTER-KINDS list of clean_packs.py has the
+# European words). Checked in order; the first match wins.
+CHAPTER_KIND = [
+    ("preface", r"^(ال)?(ديباجة|دیباچه|ديباچه)"),
+    ("foreword", r"^(ال)?(تصدير|توطئة|پیشگفتار|پيشگفتار|سرآغاز)"),
+    ("introduction", r"^(ال)?(مقدمة|مقدمه|تمهيد|مدخل|درآمد)"),
+    ("afterword", r"^(ال)?(خاتمة|خاتمه|پایان‌سخن|پسگفتار|پس‌گفتار)"),
+    ("appendix", r"^(ال)?(ملحق|ملاحق|ذيل|پیوست|ضمیمه)"),
+    ("glossary", r"^(ال)?(معجم الألفاظ|فرهنگ واژه|واژه‌نامه)"),
+    ("prologue", r"^(ال)?(استهلال|پیش‌درآمد)"),
+]
+
+
+# A word: letters and digits, with the vowel marks and joiners Arabic and Persian write inside words
+# (a mark is not a letter to Python, so without this "أَمِنْ" would count as three words).
+WORD = re.compile(r"(?:[^\W_]|[\u0300-\u036F\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u200c\u200d])+")
+
+
+def words(text):
+    """The words of a text, without Markdown marks or punctuation."""
+    return [token for token in WORD.findall(text) if re.search(r"[^\W_]", token)]
+
+
+def strip_furniture(html):
+    """The page's visible text without the site's furniture; returns (text, {kind: words removed})."""
+    soup = BeautifulSoup(html, "lxml")
+    convert_ws.drop_hidden_text(soup)
+    removed = {}
+    # Style sheets and scripts hold no visible words.
+    for node in soup.select("style, script, link"):
+        node.decompose()
+    for kind, selectors in FURNITURE.items():
+        for selector in selectors:
+            for node in soup.select(selector):
+                if node.decomposed:
+                    continue
+                count = len(words(node.get_text(" ")))
+                if count:
+                    removed[kind] = removed.get(kind, 0) + count
+                node.decompose()
+    # Tables the converter drops as the site's (navigation, a contents list); verse and other
+    # layout tables are opened up by the converter and stay. Same test as convert_ws.clean().
+    convert_ws.unwrap_verse_tables(soup)
+    for table in soup.find_all("table"):
+        if table.decomposed:
+            continue
+        count = len(words(table.get_text(" ")))
+        if count:
+            removed["navigation"] = removed.get("navigation", 0) + count
+        table.decompose()
+    # Everything from a notes heading to the page's end is editors' matter.
+    for heading in soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6"]):
+        if heading.decomposed:
+            continue
+        if NOTES_HEADING_ONLY.match(heading.get_text(" ", strip=True)) or convert_ws.NOTE_HEADINGS.match(heading.get_text(" ", strip=True)):
+            after = []
+            container = heading.find_parent(class_="mw-heading") or heading
+            for sibling in list(container.find_next_siblings()):
+                after.append(sibling)
+            count = len(words(container.get_text(" "))) + sum(len(words(s.get_text(" "))) for s in after)
+            removed["notes"] = removed.get("notes", 0) + count
+            for node in after:
+                node.decompose()
+            container.decompose()
+            break
+    root = soup.select_one(".mw-parser-output") or soup.body or soup
+    return block_text(root), removed
+
+
+BLOCKS = ["p", "div", "br", "li", "dd", "dt", "td", "th", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "center", "pre"]
+
+
+def block_text(root):
+    """The text as a reader sees it: a break after each block, none inside a word split by markup
+    ("وال<b>صفنة</b>" is one word; get_text(" ") would make it two)."""
+    for node in root.find_all(BLOCKS):
+        node.append("\n")
+    return root.get_text("")
+
+
+def link_share(html):
+    """Share of the page's text inside links: a contents list is mostly links."""
+    return build_eu.link_share(html)
+
+
+def chapter_kind(title):
+    """The chapter's kind from an Arabic or Persian title; None lets clean_packs.py decide."""
+    plain = re.sub(r"[*_#\\]", "", title).strip()
+    plain = re.sub(r"[ً-ْ]", "", plain)  # vowel marks
+    for kind, pattern in CHAPTER_KIND:
+        if re.match(pattern, plain):
+            return kind
+    return None
+
+
+def page_name(page, listed):
+    """A page's chapter title: the last part of a subpage's name; a listed page keeps its own title."""
+    if listed:
+        return re.sub(r"\s*\([^()]*\)$", "", page["title"]).strip()
+    return page["title"].split("/")[-1].strip()
+
+
+def convert_page(page, name, part_word):
+    """One page -> (chapters, out_words, source_words, furniture removed).
+
+    The page's words as Wikisource shows it (minus furniture) are compared with the words of the
+    chapters that came out, chapter titles the converter took from the page's own headings included.
+    """
+    source_text, removed = strip_furniture(page["html"])
+    # Markup typed as text on the source page ("</ref>", "<br>"): the converter drops it (convert_ws.convert).
+    source_text, typed = re.subn(r"</?\s*(nowiki|ref|red|poem)\s*/?>|<br\s*/?>?", " ", source_text, flags=re.I)
+    if typed:
+        removed["typed_markup"] = removed.get("typed_markup", 0) + typed
+    chapters = convert_ws.convert({"html": page["html"]}, name, part_word)
+    items = convert_ws.page_items(page["html"])
+    headings = {item[2] for item in items if item[0] == "heading"}
+    # The converter names a one-chapter page after the page, so the page's own top heading
+    # ("باب الأسد والشغبر الناسك") would be lost: it goes back at the top as a ### heading.
+    top_level = min((item[1] for item in items if item[0] == "heading"), default=None)
+    top_headings = [item[2] for item in items if item[0] == "heading" and item[1] == top_level and item[2]]
+    # A top heading straight after another one ("باب جامع الآداب" then "أدب الله لنبيه") starts an
+    # empty section, and the converter drops its name: it goes back above the next chapter's text.
+    lost_before = {}
+    for position, item in enumerate(items[:-1]):
+        following = items[position + 1]
+        if item[0] == "heading" and item[1] == top_level and item[2] and following[0] == "heading" \
+                and following[1] == top_level:
+            lost_before.setdefault(following[2], []).append(item[2])
+    if lost_before and len(chapters) > 1:
+        fixed = []
+        for title, body in chapters:
+            before = lost_before.pop(title, [])
+            fixed.append((title, "\n\n".join([f"### {lost}" for lost in before] + [body])))
+        chapters = fixed
+    if len(chapters) == 1 and len(top_headings) == 1 and top_headings[0] != chapters[0][0] \
+            and f"### {top_headings[0]}" not in chapters[0][1]:
+        chapters = [(chapters[0][0], f"### {top_headings[0]}\n\n{chapters[0][1]}")]
+    out_count = 0
+    for title, body in chapters:
+        out_count += len(words(body))
+        # A title taken from a heading on the page is the page's own text. A long chapter split
+        # into parts repeats it with "(part N)": only part 1 counts. Repeated headings ("بَابُ") each count.
+        split = re.match(r"^(.*) \(\S+ (\d+)\)$", title)
+        if split and split.group(2) != "1":
+            continue
+        base = split.group(1) if split else title
+        if base in headings:
+            out_count += len(words(base))
+    return chapters, out_count, len(words(source_text)), removed
+
+
+def is_contents_only(page, all_titles):
+    """A part that only lists its own parts (each fetched on its own): a site contents page.
+    Mostly links, or (when its list is a table the converter drops) under twenty words of its own."""
+    has_children = any(t.startswith(page["title"] + "/") for t in all_titles)
+    return has_children and (link_share(page["html"]) > 0.5 or len(words(strip_furniture(page["html"])[0])) < 20)
+
+# Ordinal words in part names ("الجزء الثاني", "دفتر سوم"), so parts the contents list does not link
+# can still be put in reading order.
+ORDINALS = {}
+for number, word in enumerate(["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع",
+                               "العاشر", "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر", "الخامس عشر",
+                               "السادس عشر", "السابع عشر", "الثامن عشر", "التاسع عشر", "العشرون"], 1):
+    ORDINALS[word] = number
+for number, word in enumerate(["اول", "دوم", "سوم", "چهارم", "پنجم", "ششم", "هفتم", "هشتم", "نهم", "دهم",
+                               "یازدهم", "دوازدهم"], 1):
+    ORDINALS[word] = number
+ORDINALS.update({"الأولى": 1, "الثانية": 2, "الثالثة": 3, "الرابعة": 4, "الخامسة": 5, "نخست": 1, "یکم": 1})
+DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
+
+
+def part_number(name):
+    """The number in a part's name ("12", "١٢", "الجزء الثاني", "دفتر سوم"), or None."""
+    name = name.translate(DIGITS).strip()
+    found = re.search(r"\d+", name)
+    if found:
+        return int(found.group())
+    for word, number in sorted(ORDINALS.items(), key=lambda pair: -len(pair[0])):
+        if re.search(r"(^|\s)" + re.escape(word) + r"$", name):
+            return number
+    return None
+
+
+def text_key(page):
+    """A page's words, to spot two titles showing the same text (a redirect under another spelling)."""
+    if "_key" not in page:
+        page["_key"] = " ".join(words(strip_furniture(page["html"])[0]))
+    return page["_key"]
+
+
+def order_pages(record):
+    """Put a work's parts in reading order; returns (pages, problems, duplicates).
+
+    The contents list gives the order of the parts it links. Parts it does not link (found through
+    the wiki's list of subpages) are only placed when every sibling's name carries a number or an
+    ordinal; otherwise the order is unknown and the work is held. A part whose text repeats an
+    earlier one (a redirect under another spelling) is dropped.
+    """
+    pages = record["subpages"]
+    by_title = {page["title"]: page for page in pages}
+    linked_from = {record["title"]: set(wsapi_arfa.wsapi_eu.children(record["host"], record["title"], record["html"]))}
+    for page in pages:
+        linked_from[page["title"]] = set(wsapi_arfa.wsapi_eu.children(record["host"], page["title"], page["html"]))
+    children = {}
+    for page in pages:  # fetched order: link order first
+        parent = page["title"].rsplit("/", 1)[0]
+        if parent not in by_title and parent != record["title"]:
+            parent = record["title"]
+        children.setdefault(parent, []).append(page["title"])
+    problems, ordered, seen_text, duplicates = [], [], {}, []
+
+    def visit(parent):
+        names = children.get(parent, [])
+        numbers = [part_number(name.split("/")[-1]) for name in names]
+        unlinked = [name for name in names if name not in linked_from.get(parent, set())]
+        if names and all(number is not None for number in numbers) and len(set(numbers)) == len(numbers):
+            names = [name for _, name in sorted(zip(numbers, names))]
+        elif unlinked:
+            problems.append(f"{len(unlinked)} parts under {parent} are not in its contents list and their order is unknown")
+        for name in names:
+            text = text_key(by_title[name])
+            if text in seen_text:
+                duplicates.append([name, f"repeats {seen_text[text]} (a redirect)"])
+            else:
+                seen_text[text] = name
+                ordered.append(by_title[name])
+            visit(name)
+    # The pages' own "next" links (the header's ← link) give the reading order of the whole book
+    # when they chain through every part; that wins over names and the contents list.
+    chain = next_chain(record, pages)
+    if chain:
+        problems = []
+        ordered, seen_text, duplicates = [], {}, []
+        for page in chain:
+            if text_key(page) in seen_text:
+                duplicates.append([page["title"], f"repeats {seen_text[text_key(page)]} (a redirect)"])
+            else:
+                seen_text[text_key(page)] = page["title"]
+                ordered.append(page)
+        return ordered, problems, duplicates
+    visit(record["title"])
+    return ordered, problems, duplicates
+
+
+def header_link(host, html, selector):
+    """The page a header link points to (selector "#headernext a" or "#headerprevious a"), or None."""
+    node = BeautifulSoup(html, "lxml").select_one(selector)
+    if node is None or not node.get("href"):
+        return None
+    return wsapi_arfa.wsapi_eu.link_target(host, node["href"])
+
+
+def next_chain(record, pages):
+    """The pages in the order of their "next" links, from the first part; None unless it covers every part."""
+    by_title = {page["title"]: page for page in pages}
+    following = {}
+    for page in pages:
+        target = header_link(record["host"], page["html"], "#headernext a, .next-span a")
+        if target in by_title:
+            following[page["title"]] = target
+    if not pages:
+        return None
+    chain, current = [], pages[0]["title"]
+    while current and current not in [page["title"] for page in chain]:
+        chain.append(by_title[current])
+        current = following.get(current)
+    titles = {page["title"] for page in chain}
+    # Redirect twins share their text with a page on the chain; they are not missing.
+    texts = {text_key(page) for page in chain}
+    if all(page["title"] in titles or text_key(page) in texts for page in pages):
+        return chain + [page for page in pages if page["title"] not in titles]
+    return None
+
+
+PART_WORD = {"ar": "جزء", "fa": "بخش"}
+EDITOR_PAGE = re.compile(r"^(مقدمة المحقق|مقدمة الناشر|تقديم الناشر|كلمة الناشر|مقدمه مصحح|مقدمهٔ مصحح|"
+                         r"مقدمه ناشر|یادداشت ناشر|فهرست|الفهرس|فهرس|المحتويات|محتويات|فهرست مطالب)", re.I)
+
+
+def build_work(work, record, language):
+    """Convert one raw record into chapters and check it.
+
+    Returns a dict: chapters [(title, body)], problems [reasons to hold it], removed {kind: words},
+    pages and source/out word totals. Called once per work by main().
+    """
+    result = {"chapters": [], "problems": [], "removed": {}, "dropped_pages": [], "source_words": 0, "out_words": 0}
+    listed = bool(record.get("listed")) and link_share(record["html"]) > 0.5
+    pages = record.get("subpages") or []
+    if record.get("listed") and not listed:
+        pages = []  # fetched by an older rule: a short poem that links back to its collection
+    if not pages:
+        pages = [{"title": record["title"], "html": record["html"], "depth": 0}]
+        name = work["row"]["title_original"].strip()
+    else:
+        name = None
+        # The contents page's own words besides its list of parts are not taken (a list of section
+        # names, an introduction by someone else, a publisher's colophon). Each is listed in the
+        # report with its opening words, so the read-through can check none is the author's.
+        soup = convert_ws.clean(record["html"])
+        for link in soup.select("a"):
+            link.decompose()
+        own_text = re.sub(r"\s+", " ", soup.get_text(" ")).strip()
+        if len(words(own_text)) > 20:
+            result["contents_page_text"] = [len(words(own_text)), own_text[:160]]
+    # Wikisource's own notice that the transcription is not finished (ar "غير مكتمل", fa "ناقص").
+    notice = " ".join(n.get_text(" ") for n in BeautifulSoup(record["html"], "lxml").select(".ambox, .metadata1"))
+    if re.search(r"غير مكتمل|ناقص|ناتمام|کامل نیست|incomplete", notice):
+        result["problems"].append("Wikisource marks the work as not finished (only part is transcribed)")
+    if not listed and record.get("subpages") and pages is record["subpages"]:
+        pages, order_problems, duplicates = order_pages(record)
+        result["problems"].extend(order_problems)
+        result["dropped_pages"].extend(duplicates)
+    all_titles = [p["title"] for p in pages]
+    for page in pages:
+        title = name or page_name(page, listed)
+        # Step 1: pages that are not the author's text.
+        if is_contents_only(page, all_titles):
+            result["dropped_pages"].append([page["title"], "contents page"]); continue
+        if EDITOR_PAGE.match(title) or convert_ws.EDITOR_PAGES.match(title):
+            result["dropped_pages"].append([page["title"], "editor's or contents page"]); continue
+        # Step 2: convert and count.
+        chapters, out_count, source_count, removed = convert_page(page, title, PART_WORD[language])
+        for kind, count in removed.items():
+            result["removed"][kind] = result["removed"].get(kind, 0) + count
+        result["source_words"] += source_count
+        result["out_words"] += out_count
+        if source_count != out_count:
+            result["problems"].append(f"{page['title']}: {source_count} words on the page, {out_count} came out")
+        if not chapters:
+            result["dropped_pages"].append([page["title"], "empty page"]); continue
+        if any(build_eu.page_did_not_render(body) for _, body in chapters):
+            result["problems"].append(f"{page['title']}: the page did not render on Wikisource")
+        # Several chapters from one short page stay one chapter, with the headings inside it.
+        if len(chapters) > 1 and sum(len(b) for _, b in chapters) < 20000 and len(pages) > 1:
+            # Every chapter's heading stays, the first too unless it is the page's own name.
+            body = "\n\n".join(b if (i == 0 and t == title) else f"### {t}\n\n{b}" for i, (t, b) in enumerate(chapters))
+            chapters = [(title, body)]
+        result["chapters"].extend(chapters)
+    # Step 3: the contents list against what came out.
+    if record.get("capped"):
+        result["problems"].append("more than 2,000 parts: not all were fetched")
+    if not result["chapters"]:
+        result["problems"].append("no text came out")
+    return result
+
+
+def finish_chapters(chapters):
+    """Join tiny poems into readable chapters, then give each chapter its kind."""
+    titles = [t for t, _ in chapters]
+    grouped = group_small(chapters) if len(chapters) > 8 else chapters
+    finished = []
+    for title, body in grouped:
+        chapter = {"title": title[:120], "body": build_eu.safe_text(body)}
+        kind = chapter_kind(title) if title in titles else None
+        if kind:
+            chapter["kind"] = kind
+        finished.append(chapter)
+    return finished
+
+
+def load_old(language):
+    """The first download's works of this language, by id."""
+    path = EU / "out" / f"{language}.jsonl.gz"
+    return {w["id"]: w for w in (json.loads(line) for line in gzip.open(path, "rt", encoding="utf-8"))}
+
+
+def load_meta(language):
+    """Ratings and blurbs written for the first download (id -> (rating, blurb))."""
+    meta = {}
+    for line in open(EU / "eu" / "meta" / f"{language}.tsv", encoding="utf-8"):
+        if line.strip() and not line.startswith("#"):
+            work_id, rating, blurb = line.rstrip("\n").split("\t")[:3]
+            meta[work_id] = (rating, blurb)
+    return meta
+
+
+def old_text_still_whole(old, result):
+    """True when the old pack's text has every word the new conversion found (same revision)."""
+    old_words = sum(len(words(c["body"])) for c in old["chapters"])
+    new_words = sum(len(words(b)) for _, b in result["chapters"])
+    return old_words == new_words
+
+
+def work_record(work, language, chapters, revid, meta, old):
+    """The pack line for one work, in the shape of ../eu-download/out/<lang>.jsonl.gz."""
+    row = work["row"]
+    kind = KIND.get(row["kind"], "novel")
+    year = re.search(r"\d{3,4}", row["first_published_year"] or "")
+    died = re.search(r"\d{3,4}", row["author_death_year"] or "")
+    rating, blurb = meta.get(work["id"], (old.get("rating") if old else None, ""))
+    title = (old or {}).get("title") or row["title_original"].strip()
+    return {"id": work["id"], "title": title[:120], "author": row["author"].strip(),
+            "author_died": int(died.group()) if died else None, "language": language, "kind": kind,
+            "category": CATEGORY_OF_KIND.get(kind, "fiction"), "rating": rating,
+            "first_published": int(year.group()) if year else None, "blurb": blurb if old or work["id"] in meta else "",
+            "source_title": SOURCE_TITLE,
+            "source_url": f"https://{work['host']}/w/index.php?oldid={revid}", "chapters": chapters}
+
+
+def main(languages):
+    plan = json.load(open(HERE / "work" / "plan.json"))
+    out_dir = HERE / "work" / "built"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rows = {}
+    for language in languages:
+        old_pack, meta = load_old(language), load_meta(language)
+        report = {"built": [], "short": [], "missing": [], "removed": {}, "reused_old_text": [], "no_rating": []}
+        rows[language] = []
+        with gzip.open(out_dir / f"{language}.jsonl.gz", "wt", encoding="utf-8") as pack:
+            for work in plan[language]:
+                row_for_blocks = dict(work["row"])
+                if work.get("found"):
+                    # A row with no address in the research list, matched by search: its blocks are
+                    # looked up through the page that was accepted (work/worldwide, below).
+                    row_for_blocks["wikisource_url"] = f"https://{work['host']}/wiki/{work['title']}"
+                rows[language].append([work["id"], work["host"], work.get("title"), work["author"], row_for_blocks])
+                # Step 1: rows with no page, and pages that are not there.
+                if not work.get("title"):
+                    report["missing"].append([work["id"], "no source: no whole edition found on Wikisource by title search",
+                                              work["row"]["title_original"]]); continue
+                raw = HERE / "raw" / "ws" / language / (work["id"] + ".json")
+                if not raw.exists():
+                    report["missing"].append([work["id"], "not downloaded yet", work["title"]]); continue
+                record = json.load(open(raw))
+                if record.get("missing"):
+                    report["missing"].append([work["id"], record.get("reason", "page not found"), work["title"]]); continue
+                # Step 2: convert and check, page by page.
+                result = build_work(work, record, language)
+                removed = dict(result["removed"])
+                if result["dropped_pages"]:
+                    removed["pages_left_out"] = result["dropped_pages"]
+                if result.get("contents_page_text"):
+                    removed["contents_page_text"] = result["contents_page_text"]
+                if removed:
+                    report["removed"][work["id"]] = removed
+                row = work["row"]
+                length = sum(len(b) for _, b in result["chapters"])
+                if not result["problems"] and length < build_eu.MINIMUM_LENGTH.get(row["kind"], 0):
+                    result["problems"].append(f"only {length} characters came out, too short for a {row['kind']}")
+                if not result["problems"] and not re.search(r"\d{3,4}", row["author_death_year"] or ""):
+                    result["problems"].append("no author death year (anonymous)")
+                if result["problems"]:
+                    report["short"].append([work["id"], "; ".join(result["problems"][:5]) +
+                                            (f" (and {len(result['problems']) - 5} more)" if len(result["problems"]) > 5 else ""),
+                                            record["title"]]); continue
+                # Step 3: an old work keeps its text when the page is unchanged and the text is whole.
+                old = old_pack.get(work["id"])
+                if old and old["source_url"].endswith(f"oldid={record['revid']}") and old_text_still_whole(old, result):
+                    line = dict(old)
+                    report["reused_old_text"].append(work["id"])
+                else:
+                    line = work_record(work, language, finish_chapters(result["chapters"]), record["revid"], meta, old)
+                if not line.get("rating"):
+                    report["no_rating"].append(work["id"])
+                pack.write(json.dumps(line, ensure_ascii=False) + "\n")
+                report["built"].append([work["id"], len(line["chapters"]), sum(len(c["body"]) for c in line["chapters"]),
+                                        result["out_words"], work["origin"]])
+        json.dump(report, open(out_dir / f"_report_{language}.json", "w"), ensure_ascii=False, indent=1)
+        print(language, {k: len(v) for k, v in report.items()})
+    write_worldwide(plan)
+    previous = HERE / "work" / "rows.json"
+    all_rows = json.load(open(previous)) if previous.exists() else {}
+    all_rows.update(rows)
+    json.dump(all_rows, open(previous, "w"), ensure_ascii=False)
+
+
+def write_worldwide(plan):
+    """Copies of the research lists for add_country_blocks.py, with the accepted page's address
+    filled in for rows that had none (nothing else changes: status, blocks and dates as researched)."""
+    import csv
+    accepted = {}
+    for works in plan.values():
+        for work in works:
+            if work.get("found"):
+                accepted[(work["row"]["language_code"], work["row"]["title_original"], work["row"]["author"])] = \
+                    f"https://{work['host']}/wiki/{work['title']}"
+    folder = HERE / "work" / "worldwide"
+    folder.mkdir(parents=True, exist_ok=True)
+    for list_path in (HERE / "lists").glob("*.csv"):
+        with open(list_path, encoding="utf-8") as handle:
+            reader = csv.DictReader(handle)
+            fields, list_rows = reader.fieldnames, list(reader)
+        for row in list_rows:
+            key = (row["language_code"], row["title_original"], row["author"])
+            if not row["wikisource_url"] and key in accepted:
+                row["wikisource_url"] = accepted[key]
+        with open(folder / list_path.name, "w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=fields)
+            writer.writeheader()
+            writer.writerows(list_rows)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
