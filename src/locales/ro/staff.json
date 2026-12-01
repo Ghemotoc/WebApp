@@ -150,13 +150,47 @@
       "guides": "Scrie ghiduri de scriere, verifică-le pe ale colegilor și publică-le, în fiecare limbă."
     },
     "pictureOpenings": {
-      "heading": "Imagini încărcate deschise de echipă",
+      "heading": "Cine a deschis imagini încărcate săptămâna aceasta",
       "intro": "Ultimele șapte zile. Primești și un e-mail. Jurnalul de audit numește fiecare imagine.",
       "none": "Nimeni din echipă nu a deschis o imagine încărcată săptămâna aceasta.",
       "row_one": "{{count}} imagine, ultima pe {{last}}",
       "row_few": "{{count}} imagini, ultima pe {{last}}",
       "row_other": "{{count}} de imagini, ultima pe {{last}}",
       "auditLog": "Deschide jurnalul de audit"
+    }
+  },
+  "today": {
+    "documentTitle": "Azi · {{productName}}",
+    "heading": "Azi",
+    "needsYou": "Te așteaptă",
+    "loading": "Căutăm ce așteaptă…",
+    "loadFailed": "Lista nu s-a putut încărca acum. Meniul funcționează în continuare.",
+    "empty": "Nimic nu te așteaptă.",
+    "lastClosed": "Ultimul element s-a închis {{when}}.",
+    "numbers": "Cifre",
+    "due": "Termen {{when}}",
+    "overdue": "Întârziat, termenul a fost {{when}}",
+    "waiting": "Așteaptă de {{when}}",
+    "claim": "Preia",
+    "claimFor": "Preia {{label}}",
+    "open": "Deschide",
+    "openFor": "Deschide {{label}}",
+    "claimFailed": "{{label}} nu a putut fi preluat. Poate l-a preluat altcineva înainte; deschide-l ca să verifici.",
+    "removalOrder": {
+      "heading": "Ordin de eliminare {{label}}",
+      "timeLeft": "Elimină conținutul {{when}}. Legea dă o oră de la primirea ordinului.",
+      "overdue": "Ora a trecut: termenul a fost {{when}}. Acționează acum.",
+      "open": "Deschide ordinul"
+    },
+    "kinds": {
+      "case": "Raportare",
+      "picture": "Imagine",
+      "mail": "Mesaj către moderatori",
+      "appeal": "Contestație",
+      "ticket": "Cerere de asistență",
+      "age_check": "Verificare de vârstă",
+      "data_request": "Cerere privind datele",
+      "teacher_check": "Verificare de profesor"
     }
   },
   "logs": {
@@ -1765,7 +1799,7 @@
   "dashboard": {
     "heading": "Pe scurt",
     "loading": "Numărăm…",
-    "loadFailed": "Cifrele nu s-au putut încărca acum. Zonele de mai jos funcționează în continuare.",
+    "loadFailed": "Cifrele nu s-au putut încărca acum. Meniul funcționează în continuare.",
     "tiles": {
       "moderation": {
         "waiting": "Rapoarte în așteptare",

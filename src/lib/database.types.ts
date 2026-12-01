@@ -19697,6 +19697,20 @@ export type Database = {
       };
       staff_session_started_at: { Args: Record<PropertyKey, never>; Returns: string };
       staff_signed_in_recently: { Args: Record<PropertyKey, never>; Returns: boolean };
+      staff_today: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          action: string;
+          deadline_at: string;
+          detail: string;
+          is_removal_order: boolean;
+          kind: string;
+          label: string;
+          record_id: string;
+          waiting_since: string;
+        }[];
+      };
+      staff_today_last_closed: { Args: Record<PropertyKey, never>; Returns: string };
       start_chapter_translation: {
         Args: { original_chapter_code: string; story_slug: string };
         Returns: Json;
@@ -20299,6 +20313,32 @@ export type Database = {
       tier_rank: {
         Args: { target_tier: Database['public']['Enums']['case_tier'] };
         Returns: number;
+      };
+      today_moderation_items: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          action: string;
+          deadline_at: string;
+          detail: string;
+          is_removal_order: boolean;
+          kind: string;
+          label: string;
+          record_id: string;
+          waiting_since: string;
+        }[];
+      };
+      today_people_items: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          action: string;
+          deadline_at: string;
+          detail: string;
+          is_removal_order: boolean;
+          kind: string;
+          label: string;
+          record_id: string;
+          waiting_since: string;
+        }[];
       };
       topic_follow_state: { Args: { topic_key: string; topic_kind: string }; Returns: boolean };
       topic_ids_of: {

@@ -56856,6 +56856,75 @@ COMMENT ON FUNCTION "public"."staff_signed_in_recently"() IS 'True when the pers
 
 
 
+CREATE OR REPLACE FUNCTION "public"."staff_today"() RETURNS TABLE("kind" "text", "record_id" "text", "label" "text", "detail" "text", "deadline_at" timestamp with time zone, "waiting_since" timestamp with time zone, "action" "text", "is_removal_order" boolean)
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: only a live staff session sees the list (architecture 1.8.1).
+  if not public.is_staff_session() then
+    raise exception 'Only staff in a staff session can see Today.'
+      using errcode = 'insufficient_privilege';
+  end if;
+
+  -- Step 2: moderation rows, only for those who may act on moderation.
+  -- Step 3: every other area, each checked on its own inside the helper.
+  return query
+    select items.*
+    from (
+      select * from public.today_moderation_items() where public.staff_may('moderation', 'act')
+      union all
+      select * from public.today_people_items()
+    ) as items
+    order by items.is_removal_order desc, items.deadline_at asc nulls last,
+      items.waiting_since asc
+    limit 50;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."staff_today"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."staff_today"() IS 'The Needs you list on /staff: waiting items from the areas the caller can act on, soonest deadline first, at most 50 (S1-E11-44).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."staff_today_last_closed"() RETURNS timestamp with time zone
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: only a live staff session may ask (architecture 1.8.1).
+  if not public.is_staff_session() then
+    raise exception 'Only staff in a staff session can see Today.'
+      using errcode = 'insufficient_privilege';
+  end if;
+
+  -- Step 2: the latest close in each area the caller may act on; greatest() skips nulls.
+  return greatest(
+    (select max(cases.decided_at) from public.cases
+      where public.staff_may('moderation', 'act') and public.may_see_case(cases.is_safeguarding)),
+    (select max(appeals.decided_at) from public.appeals where public.staff_may('appeals', 'act')),
+    (select max(coalesce(tickets.solved_at, tickets.closed_at)) from public.support_tickets as tickets
+      where public.staff_may('support_tickets', 'act')),
+    (select max(checks.decided_at) from public.manual_age_checks as checks
+      where public.staff_may('users', 'act')),
+    (select max(requests.closed_at) from public.data_requests as requests
+      where public.staff_may('data_requests', 'act')),
+    (select max(checks.decided_at) from public.teacher_checks as checks
+      where public.staff_may('schools', 'act')));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."staff_today_last_closed"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."staff_today_last_closed"() IS 'When an item in the caller''s staff areas was last closed, for the empty Today list (S1-E11-44).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."start_chapter_translation"("story_slug" "text", "original_chapter_code" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -61508,6 +61577,93 @@ ALTER FUNCTION "public"."tier_rank"("target_tier" "public"."case_tier") OWNER TO
 
 
 COMMENT ON FUNCTION "public"."tier_rank"("target_tier" "public"."case_tier") IS 'Internal: 1 (most urgent) to 4 (S1-E10-03a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."today_moderation_items"() RETURNS TABLE("kind" "text", "record_id" "text", "label" "text", "detail" "text", "deadline_at" timestamp with time zone, "waiting_since" timestamp with time zone, "action" "text", "is_removal_order" boolean)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- Step 1: open cases and held pictures, the same rows the queue and staff_dashboard() count.
+  select
+    case when cases.item_type = 'picture' then 'picture' else 'case' end,
+    cases.id::text,
+    cases.reference,
+    public.reportable_item_summary(cases.item_type, cases.item_id),
+    cases.deadline_at,
+    cases.received_at,
+    case
+      when cases.claimed_by_user_id is null
+        or cases.claimed_at < now() - make_interval(mins =>
+          coalesce((public.setting_value('case_claim_minutes'))::text::integer, 60))
+        then 'claim'
+      else 'open'
+    end,
+    cases.source = 'authority_order'
+  from public.cases
+  where cases.status = 'open'
+    and public.may_see_case(cases.is_safeguarding)
+  union all
+  -- Step 2: moderator mail still open (S1-E10-11), unassigned or assigned to the caller.
+  select 'mail', threads.reference, threads.reference, threads.subject, null::timestamptz,
+    threads.last_message_at, 'open', false
+  from public.moderator_mail_threads as threads
+  where threads.status = 'open'
+    and (threads.assigned_to_user_id is null or threads.assigned_to_user_id = auth.uid());
+$$;
+
+
+ALTER FUNCTION "public"."today_moderation_items"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."today_moderation_items"() IS 'Internal: the moderation rows of the Today list (cases, pictures, removal orders, mail); S1-E11-44.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."today_people_items"() RETURNS TABLE("kind" "text", "record_id" "text", "label" "text", "detail" "text", "deadline_at" timestamp with time zone, "waiting_since" timestamp with time zone, "action" "text", "is_removal_order" boolean)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- Step 1: appeals waiting for a second moderator (S1-E10-07); safeguarding stays hidden.
+  select 'appeal', appeals.reference, appeals.reference, null::text, null::timestamptz,
+    appeals.created_at, 'open', false
+  from public.appeals
+  join public.statements_of_reasons on statements_of_reasons.id = appeals.statement_id
+  left join public.cases on cases.id = statements_of_reasons.case_id
+  where appeals.status = 'open' and public.staff_may('appeals', 'act')
+    and public.may_see_case(coalesce(cases.is_safeguarding, false))
+  union all
+  -- Step 2: support tickets that still need the team (S1-E11-13), never marked spam.
+  select 'ticket', tickets.number::text, '#' || tickets.number, tickets.subject, null,
+    tickets.created_at, 'open', false
+  from public.support_tickets as tickets
+  where tickets.status in ('new', 'open') and not tickets.is_spam
+    and public.staff_may('support_tickets', 'act')
+  union all
+  -- Step 3: manual age checks waiting for staff (S1-E2-08b). No year of birth here.
+  select 'age_check', checks.id::text, null, null, null, checks.created_at, 'open', false
+  from public.manual_age_checks as checks
+  where checks.status = 'open' and public.staff_may('users', 'act')
+  union all
+  -- Step 4: data requests still open, with their legal deadline (S1-E11-09).
+  select 'data_request', requests.id::text, requests.reference, requests.request_type::text,
+    (coalesce(requests.extended_to, requests.due_on) + 1)::timestamp
+      at time zone 'Europe/Bucharest',
+    requests.created_at, 'open', false
+  from public.data_requests as requests
+  where requests.state = 'open' and public.staff_may('data_requests', 'act')
+  union all
+  -- Step 5: teacher checks waiting for staff (S1-E2-11). No proof or school address here.
+  select 'teacher_check', checks.id::text, null, null, null, checks.created_at, 'open', false
+  from public.teacher_checks as checks
+  where checks.status = 'waiting_for_staff' and public.staff_may('schools', 'act');
+$$;
+
+
+ALTER FUNCTION "public"."today_people_items"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."today_people_items"() IS 'Internal: the appeals, support, age check, data request and teacher check rows of the Today list; S1-E11-44.';
 
 
 
@@ -85444,6 +85600,16 @@ GRANT ALL ON FUNCTION "public"."staff_signed_in_recently"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."staff_today"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."staff_today"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."staff_today_last_closed"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."staff_today_last_closed"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."start_chapter_translation"("story_slug" "text", "original_chapter_code" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."start_chapter_translation"("story_slug" "text", "original_chapter_code" "text") TO "authenticated";
 
@@ -86082,6 +86248,14 @@ REVOKE ALL ON FUNCTION "public"."tier_hours"("target_tier" "public"."case_tier")
 
 
 REVOKE ALL ON FUNCTION "public"."tier_rank"("target_tier" "public"."case_tier") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."today_moderation_items"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."today_people_items"() FROM PUBLIC;
 
 
 

@@ -1,0 +1,135 @@
+/**
+ * TodayRow: one waiting item in the Today page's Needs you list (story S1-E11-44, criterion 1).
+ *
+ * Who shows it: StaffTodayList. What it shows: the area, the item's code and a few words, when it
+ * is due (or how long it has waited) and one action: Claim for a case nobody holds, Open for the
+ * rest. Claim calls admin_claim_case through useClaimTodayCase, then opens the case. An overdue
+ * deadline is written out in words, not shown by colour alone (WCAG 2.2, 1.4.1).
+ */
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link, useNavigate } from 'react-router';
+
+import { todayItemHref, type TodayItem } from '../../api/staffToday';
+import { useClaimTodayCase } from '../../hooks/useStaffToday';
+import { isOverdue, relativeTime } from '../../lib/todayTime';
+import { dateLocaleFor } from '../../../../lib/romania-time';
+
+/** The quiet button look staff rows share (S1-E11-40): 44 px tall, plum text on the tint. */
+const actionClasses = 'button-glass inline-flex min-h-11 items-center px-4 no-underline';
+
+/**
+ * Says when the item is due, overdue, or how long it has waited.
+ *
+ * @param item - the waiting item
+ * @param language - the interface language
+ * @returns the time words and whether they are a warning
+ */
+function useTimeWords(item: TodayItem, language: string): { text: string; isWarning: boolean } {
+  const { t } = useTranslation('staff');
+  const now = new Date();
+  const locale = dateLocaleFor(language);
+  if (item.deadlineAt === null) {
+    return {
+      text: t('today.waiting', { when: relativeTime(item.waitingSince, now, locale) }),
+      isWarning: false,
+    };
+  }
+  const when = relativeTime(item.deadlineAt, now, locale);
+  return isOverdue(item.deadlineAt, now)
+    ? { text: t('today.overdue', { when }), isWarning: true }
+    : { text: t('today.due', { when }), isWarning: false };
+}
+
+/**
+ * Renders the Claim button of a case nobody holds.
+ *
+ * @param props.item - the case
+ * @param props.name - what the item is called, for the button's accessible name
+ * @returns the button, and a plain note when the claim fails
+ */
+function ClaimButton({ item, name }: { item: TodayItem; name: string }) {
+  const { t } = useTranslation('staff');
+  const navigate = useNavigate();
+  const claim = useClaimTodayCase();
+  const [failed, setFailed] = useState(false);
+
+  /** Claims the case, then opens it; a refusal says so beside the button. */
+  async function claimThenOpen() {
+    setFailed(false);
+    try {
+      await claim.mutateAsync(item.recordId);
+      await navigate(todayItemHref(item));
+    } catch {
+      setFailed(true);
+    }
+  }
+
+  return (
+    <div className="flex flex-col items-start gap-2">
+      <button
+        type="button"
+        className={actionClasses}
+        aria-label={t('today.claimFor', { label: name })}
+        disabled={claim.isPending}
+        onClick={() => void claimThenOpen()}
+      >
+        {t('today.claim')}
+      </button>
+      {failed && (
+        <p role="alert" className="m-0 type-meta text-ink-muted">
+          {t('today.claimFailed', { label: name })}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Renders the row.
+ *
+ * @param props.item - the waiting item
+ * @returns the list item
+ */
+export function TodayRow({ item }: { item: TodayItem }) {
+  const { t, i18n } = useTranslation('staff');
+  const area = t(`today.kinds.${item.kind}`);
+  // Step 1: the name the action reads out: the code where there is one, else the area.
+  const name = item.label ?? area;
+  const time = useTimeWords(item, i18n.language);
+
+  return (
+    <li className="flex flex-wrap items-center justify-between gap-4 border-b border-border py-3 last:border-b-0">
+      {/* Step 2: area, code and a few words on the left. */}
+      <div className="flex min-w-0 flex-col gap-1">
+        <span className="eyebrow">{area}</span>
+        <span className="type-label text-ink-heading">
+          {item.label !== null && <span className="font-semibold">{item.label}</span>}
+          {item.label !== null && item.detail !== null && ' · '}
+          {item.detail}
+        </span>
+        <span
+          className={
+            time.isWarning
+              ? 'type-meta font-semibold text-(--warning-text)'
+              : 'type-meta text-ink-muted'
+          }
+        >
+          {time.text}
+        </span>
+      </div>
+      {/* Step 3: one action on the right. */}
+      {item.action === 'claim' ? (
+        <ClaimButton item={item} name={name} />
+      ) : (
+        <Link
+          to={todayItemHref(item)}
+          className={actionClasses}
+          aria-label={t('today.openFor', { label: name })}
+        >
+          {t('today.open')}
+        </Link>
+      )}
+    </li>
+  );
+}
