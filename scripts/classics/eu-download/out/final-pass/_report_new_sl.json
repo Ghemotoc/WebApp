@@ -10,7 +10,11 @@
   "rows": [
    "drop 0: the editor's introduction",
    "drop 1: the editor's introduction",
-   "drop 2: the editor's introduction"
+   "drop 2: the editor's introduction",
+   "drop 3: someone else's foreword, biography or notice, not the author's text",
+   "drop 4: someone else's foreword, biography or notice, not the author's text",
+   "drop 5: someone else's foreword, biography or notice, not the author's text",
+   "drop 6: someone else's foreword, biography or notice, not the author's text"
   ]
  },
  "sl-zorin": {

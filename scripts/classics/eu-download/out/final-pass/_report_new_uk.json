@@ -99,6 +99,12 @@
    "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
   ]
  },
+ "uk-do-ukrainskoi-dytyny": {
+  "removed": {},
+  "rows": [
+   "drop 0: someone else's foreword, biography or notice, not the author's text"
+  ]
+ },
  "uk-do-svitla": {
   "removed": {},
   "rows": [
@@ -143,6 +149,12 @@
   "rows": [
    "drop 0: the editor's introductory article",
    "drop 1: the editor's bibliography and notes"
+  ]
+ },
+ "uk-vybrani-tvory-kn": {
+  "removed": {},
+  "rows": [
+   "drop 0: someone else's foreword, biography or notice, not the author's text"
   ]
  },
  "uk-vertep": {

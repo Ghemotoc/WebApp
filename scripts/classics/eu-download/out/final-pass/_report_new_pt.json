@@ -11,6 +11,18 @@
   },
   "rows": []
  },
+ "pt-backlands": {
+  "removed": {
+   "sort_key_warning": 2
+  },
+  "rows": []
+ },
+ "pt-echoes-of-my-soul": {
+  "removed": {
+   "sort_key_warning": 27
+  },
+  "rows": []
+ },
  "pt-etelvina-s-honesty": {
   "removed": {
    "image_placeholder": 2
@@ -22,6 +34,12 @@
   "rows": [
    "drop 0: a critic's letter"
   ]
+ },
+ "pt-floating-foam": {
+  "removed": {
+   "sort_key_warning": 14
+  },
+  "rows": []
  },
  "pt-for-fun": {
   "removed": {
@@ -37,7 +55,14 @@
  },
  "pt-garden": {
   "removed": {
-   "image_placeholder": 6
+   "image_placeholder": 6,
+   "sort_key_warning": 115
+  },
+  "rows": []
+ },
+ "pt-gaucho-tales": {
+  "removed": {
+   "sort_key_warning": 16
   },
   "rows": []
  },
@@ -46,23 +71,60 @@
   "rows": [
    "drop 0: a biography of the author by another writer",
    "drop 1: a biography of the author by another writer",
-   "drop 2: a biography of the author by another writer"
+   "drop 2: a biography of the author by another writer",
+   "drop 3: someone else's foreword, biography or notice, not the author's text",
+   "drop 4: someone else's foreword, biography or notice, not the author's text",
+   "drop 5: someone else's foreword, biography or notice, not the author's text"
   ]
  },
+ "pt-i": {
+  "removed": {
+   "sort_key_warning": 50
+  },
+  "rows": []
+ },
  "pt-inspirations-of-the-cloister": {
-  "removed": {},
+  "removed": {
+   "sort_key_warning": 7
+  },
   "rows": [
    "drop 1: a critic's judgment"
   ]
  },
- "pt-rays-of-extinct-light": {
-  "removed": {},
-  "rows": [
-   "drop 1: a biography of Antero by the editor"
-  ]
+ "pt-marbles": {
+  "removed": {
+   "sort_key_warning": 36
+  },
+  "rows": []
+ },
+ "pt-pastoral-to-the-believers-in-love-and-death": {
+  "removed": {
+   "sort_key_warning": 7
+  },
+  "rows": []
+ },
+ "pt-romantic-springtimes": {
+  "removed": {
+   "sort_key_warning": 8
+  },
+  "rows": []
+ },
+ "pt-rose-rose-of-love": {
+  "removed": {
+   "sort_key_warning": 9
+  },
+  "rows": []
+ },
+ "pt-sonnets": {
+  "removed": {
+   "sort_key_warning": 18
+  },
+  "rows": []
  },
  "pt-stories-and-dreams": {
-  "removed": {},
+  "removed": {
+   "sort_key_warning": 16
+  },
   "rows": [
    "drop 21: critics' opinions"
   ]
@@ -111,12 +173,29 @@
   },
   "rows": []
  },
+ "pt-verses-of-youth": {
+  "removed": {
+   "sort_key_warning": 15
+  },
+  "rows": []
+ },
+ "pt-voices-of-america": {
+  "removed": {
+   "sort_key_warning": 15
+  },
+  "rows": []
+ },
  "pt-winter-sun": {
   "removed": {},
   "rows": [
    "drop 0: a preface by another writer, written after Feijó's death",
    "drop 1: a preface by another writer",
-   "drop 2: a preface by another writer"
+   "drop 2: a preface by another writer",
+   "drop 3: someone else's foreword, biography or notice, not the author's text",
+   "drop 4: someone else's foreword, biography or notice, not the author's text",
+   "drop 5: someone else's foreword, biography or notice, not the author's text",
+   "drop 6: someone else's foreword, biography or notice, not the author's text",
+   "drop 9: someone else's foreword, biography or notice, not the author's text"
   ]
  }
 }

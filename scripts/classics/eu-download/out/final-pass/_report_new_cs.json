@@ -1,8 +1,27 @@
 {
+ "cs-ballads-and-romances": {
+  "removed": {},
+  "rows": [
+   "drop 18: someone else's foreword, biography or notice, not the author's text",
+   "drop 19: someone else's foreword, biography or notice, not the author's text"
+  ]
+ },
  "cs-colonel-svec": {
   "removed": {},
   "rows": [
    "drop 0: historical background added by the edition"
+  ]
+ },
+ "cs-in-the-shade-of-the-linden": {
+  "removed": {},
+  "rows": [
+   "cut_from 0: an editor's notes heading left under the poem"
+  ]
+ },
+ "cs-poetic-works": {
+  "removed": {},
+  "rows": [
+   "drop 32: someone else's foreword, biography or notice, not the author's text"
   ]
  },
  "cs-posthumous-poems-of-ales-balcarek": {
@@ -15,6 +34,12 @@
   "removed": {},
   "rows": [
    "drop 0: the editor's preface about Erben's reader"
+  ]
+ },
+ "cs-short-verses": {
+  "removed": {},
+  "rows": [
+   "drop 70: someone else's foreword, biography or notice, not the author's text"
   ]
  }
 }

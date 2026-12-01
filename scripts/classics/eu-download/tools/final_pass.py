@@ -46,6 +46,10 @@ GLOBAL_LINES = {
     "no_match": re.compile(r"^#+ no match\s*$", re.M),
     # French Wikisource's link to the contents.
     "contents_link": re.compile(r"^Aller à la table des matières\s*$", re.M),
+    # Portuguese Wikisource's warning about a page's sort key, printed under many poems.
+    "sort_key_warning": re.compile(r"^\*\*Aviso:\*\* A chave de ordenação padrão .*$", re.M),
+    # Macedonian Wikisource's licence line ("Ова дело е во јавна сопственост ...").
+    "mk_licence": re.compile(r"^(Ова дело е|Сите дела од овој автор се) во \*\*јавна сопственост\*\*.*$", re.M),
 }
 # Furniture inside a line.
 GLOBAL_INLINE = {

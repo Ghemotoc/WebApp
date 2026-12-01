@@ -6883,3 +6883,45 @@ uk-the-witch,cut_from,0,"\*\ \*\ \*\
 \
 \*\ \*\ \*\Z","the publisher's adverts, imprint or source line after the author's text"
 uk-works,drop,0,,this chapter is a printer's title page or someone else's text
+be-pomsta,drop_work,0,,"an excerpt, not the whole work (only whole works, Robert, 1 Dec 2026)"
+tr-to-the-martyrs-of-gallipoli,drop_work,0,,"an excerpt, not the whole work (only whole works, Robert, 1 Dec 2026)"
+uk-vovkulaka,drop_work,0,,"an excerpt, not the whole work (only whole works, Robert, 1 Dec 2026)"
+uk-vybrani-tvory-kn,drop,0,,"someone else's foreword, biography or notice, not the author's text"
+cs-ballads-and-romances,drop,18,,"someone else's foreword, biography or notice, not the author's text"
+cs-ballads-and-romances,drop,19,,"someone else's foreword, biography or notice, not the author's text"
+cs-in-the-shade-of-the-linden,cut_from,0,\#\#\#\ Redakční\ poznámky,an editor's notes heading left under the poem
+cs-poetic-works,drop,32,,"someone else's foreword, biography or notice, not the author's text"
+cs-short-verses,drop,70,,"someone else's foreword, biography or notice, not the author's text"
+cs-songs-of-the-nightingale,drop,1,,"someone else's foreword, biography or notice, not the author's text"
+es-my-last-peruvian-traditions-and-bric-a-brac,drop_work,0,,nothing of the author's own text is left once other people's pages go
+fr-droll-stories,drop,0,,"someone else's foreword, biography or notice, not the author's text"
+fr-the-adventures-of-captain-hatteras,drop,0,,"someone else's foreword, biography or notice, not the author's text"
+ga-my-own-story,drop,0,,"someone else's foreword, biography or notice, not the author's text"
+fr-la-napoleone,drop_work,0,,nothing of the author's own text is left once other people's pages go
+fr-the-charnel-houses,drop,1,,"someone else's foreword, biography or notice, not the author's text"
+it-faith-and-beauty,drop,8,,"someone else's foreword, biography or notice, not the author's text"
+it-atlantis,cut_from,13,"\*\ \*\ \*\
+\
+Correzione\ a\ pag\.\ 175,\ verso\ 20:\
+\
+E\ fra\ due\ litiganti\ entrar\ da\ terzo;\Z",an erratum note; the correction is already in the verse
+pt-henriqueta,drop,3,,"someone else's foreword, biography or notice, not the author's text"
+pt-henriqueta,drop,4,,"someone else's foreword, biography or notice, not the author's text"
+pt-henriqueta,drop,5,,"someone else's foreword, biography or notice, not the author's text"
+pt-miss-kate,drop_work,0,,nothing of the author's own text is left once other people's pages go
+pt-rays-of-extinct-light,drop,0,,"someone else's foreword, biography or notice, not the author's text"
+pt-winter-sun,drop,3,,"someone else's foreword, biography or notice, not the author's text"
+pt-winter-sun,drop,4,,"someone else's foreword, biography or notice, not the author's text"
+pt-winter-sun,drop,5,,"someone else's foreword, biography or notice, not the author's text"
+pt-winter-sun,drop,6,,"someone else's foreword, biography or notice, not the author's text"
+pt-winter-sun,drop,9,,"someone else's foreword, biography or notice, not the author's text"
+sl-peasant-sketches,drop,3,,"someone else's foreword, biography or notice, not the author's text"
+sl-peasant-sketches,drop,4,,"someone else's foreword, biography or notice, not the author's text"
+sl-peasant-sketches,drop,5,,"someone else's foreword, biography or notice, not the author's text"
+sl-peasant-sketches,drop,6,,"someone else's foreword, biography or notice, not the author's text"
+uk-do-ukrainskoi-dytyny,drop,0,,"someone else's foreword, biography or notice, not the author's text"
+mk-the-miladinov-collection-bulgarian-folk-songs,drop_work,0,,"the source gives an editor's modern respelling (and, for Miladinov, folk songs collected, not written), not the author's own text"
+lb-the-little-wolf-and-the-little-fox,drop_work,0,,"the source gives an editor's modern respelling (and, for Miladinov, folk songs collected, not written), not the author's own text"
+hr-penitential-psalms-of-king-david,title,0,Posveta,the chapter holds only the author's dedication; the title named praise poems the source no longer has
+cs-songs-of-the-nightingale,drop_work,0,,"only one poem of the collection is in the source once the editors' biography goes; not the whole work"
+pt-rays-of-extinct-light,drop_work,0,,"the source has only the editor's note and the author's letter, not the poems; not the whole work"

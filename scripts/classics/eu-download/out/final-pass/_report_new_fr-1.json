@@ -170,6 +170,12 @@
   },
   "rows": []
  },
+ "fr-droll-stories": {
+  "removed": {},
+  "rows": [
+   "drop 0: someone else's foreword, biography or notice, not the author's text"
+  ]
+ },
  "fr-eloa-or-the-sister-of-angels": {
   "removed": {
    "byte_order_mark": 21

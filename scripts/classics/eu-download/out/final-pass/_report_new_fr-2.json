@@ -63,7 +63,9 @@
   "removed": {
    "byte_order_mark": 3
   },
-  "rows": []
+  "rows": [
+   "drop 0: someone else's foreword, biography or notice, not the author's text"
+  ]
  },
  "fr-the-bewitched": {
   "removed": {
@@ -94,6 +96,12 @@
    "byte_order_mark": 577
   },
   "rows": []
+ },
+ "fr-the-charnel-houses": {
+  "removed": {},
+  "rows": [
+   "drop 1: someone else's foreword, biography or notice, not the author's text"
+  ]
  },
  "fr-the-child": {
   "removed": {
