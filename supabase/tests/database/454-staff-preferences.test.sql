@@ -36,11 +36,11 @@ select pg_temp.sign_in_as((select moderator from ids));
 select lives_ok(
   $$ insert into public.staff_preferences (user_id, pinned_pages)
      values ((select moderator from ids), array['/staff/moderation']) $$,
-  'a moderator starts their own row with a pin');
+  'allowed: staff_preferences_insert_own: a moderator starts their own row with a pin');
 select throws_ok(
   $$ insert into public.staff_preferences (user_id) values ((select admin from ids)) $$,
   '42501', null,
-  'a moderator can''t start a row for someone else');
+  'denied: staff_preferences_insert_own: a moderator can''t start a row for someone else');
 
 select pg_temp.sign_in_as((select adult_writer from ids));
 select throws_ok(
@@ -54,11 +54,11 @@ select pg_temp.sign_in_as((select moderator from ids));
 select is(
   (select pinned_pages from public.staff_preferences),
   array['/staff/moderation'],
-  'a moderator reads their own pins');
+  'allowed: staff_preferences_select_own: a moderator reads their own pins');
 
 select pg_temp.sign_in_as((select admin from ids));
 select is((select count(*)::integer from public.staff_preferences), 0,
-  'an admin can''t read another staff member''s pins or recent records');
+  'denied: staff_preferences_select_own: an admin can''t read another staff member''s pins or recent records');
 
 select pg_temp.sign_in_as((select adult_writer from ids));
 select is((select count(*)::integer from public.staff_preferences), 0,
@@ -72,12 +72,12 @@ select pg_temp.sign_in_as((select moderator from ids));
 select is(
   (select pinned_pages from public.staff_preferences),
   array['/staff/moderation'],
-  'an admin can''t change another staff member''s pins');
+  'denied: staff_preferences_update_own: an admin can''t change another staff member''s pins');
 
 select lives_ok(
   $$ update public.staff_preferences
      set pinned_pages = array['/staff/moderation', '/staff/users', '/staff/stories'] $$,
-  'a moderator changes their own pins');
+  'allowed: staff_preferences_update_own: a moderator changes their own pins');
 
 /* ---------- 4. What a pin may be ---------- */
 
