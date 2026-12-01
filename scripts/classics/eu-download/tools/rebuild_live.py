@@ -18,6 +18,7 @@ from bs4 import BeautifulSoup
 import convert_se, convert_ws
 from clean_packs import clean_work
 import live_blocks
+import live_fixes
 from mdtools import group_small, split_long
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -196,6 +197,8 @@ def apply_additions(work_id, chapters, rebuilt, unmatched):
         if source is None:
             raise ValueError(f"{work_id}: no rebuilt chapter {row['rebuilt_title']!r}")
         added = {**source, "title": row["new_title"] or source["title"], "kind": row["kind"] or "chapter"}
+        if row.get("body_file"):
+            added["body"] = body_from_file(work_id, row["body_file"], source["body"])
         if row["after_live_title"] == "^":
             chapters = [added] + chapters
             continue
@@ -204,6 +207,25 @@ def apply_additions(work_id, chapters, rebuilt, unmatched):
             raise ValueError(f"{work_id}: no chapter {row['after_live_title']!r} to add after")
         chapters = chapters[:place + 1] + [added] + chapters[place + 1:]
     return chapters
+
+
+def body_from_file(work_id, name, rebuilt_body):
+    """Read a hand-formatted chapter (live-additions/<name>) and check it adds no word.
+
+    Used where the rebuilt chapter holds the author's text mixed with an editor's lines or
+    layout characters (a cast list drawn with brace glyphs): a person formats the author's part
+    by hand, and every word of it must appear in the rebuilt chapter, so nothing is invented.
+    Errors: ValueError naming the first word the source lacks.
+    """
+    path = os.path.join(HERE, "..", "live-additions", name)
+    body = open(path, encoding="utf-8").read().strip("\n")
+    # A word broken over two lines in the scan ("her-" / "moso") counts whole as well.
+    joined = re.sub(r"-\s*\n\s*", "", rebuilt_body)
+    source = set(words(rebuilt_body)) | set(words(joined))
+    extra = [word for word in words(body) if word.lower() not in source]
+    if extra:
+        raise ValueError(f"{work_id}: {name} has words the source lacks: {extra[:5]}")
+    return body
 
 
 def source_words(path):
@@ -264,7 +286,7 @@ def repair_from_source(work, path, report_row, missing):
 
 
 COLUMNS = ["id", "pack", "source", "source_words", "live_words", "new_words", "live_kept", "new_kept",
-           "live_in_source", "new_in_source", "chapters_before", "chapters_after", "decision", "removed",
+           "live_in_source", "new_in_source", "chapters_before", "chapters_after", "decision", "removed", "fixes",
            "hidden_in_countries", "free_from"]
 
 
@@ -306,6 +328,12 @@ def main():
             row["removed"] = "; ".join(f"{name} {count}" for name, count in sorted(cleaning["removed"].items()))
             if cleaning["hold"]:
                 row["removed"] += " | check by hand: " + "; ".join(cleaning["hold"])
+            # Step 2b: the fixes a person wrote down after reading the book (editors' pages,
+            # title pages, contents lists), each listed per book in the report.
+            final, fixes = live_fixes.apply_fixes(work["id"], final)
+            if fixes:
+                row["decision"] += " and fixed by hand"
+                row["fixes"] = " | ".join(fixes)
             # Step 3: the countries where it is still protected, and when each frees it.
             hidden, free_from, everywhere, _reasons = live_blocks.blocks_for(work)
             row.update(hidden_in_countries=";".join(hidden), free_from=free_from, chapters_after=len(final))
