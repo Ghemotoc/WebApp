@@ -100,7 +100,7 @@ export const brandDefaults: Readonly<Omit<Brand, 'siteUrl'>> = {
   companyName: 'The Magic Coffin',
   companySiteUrl: 'https://themagiccoffin.com',
   operatorName: 'Robert Marian Stănescu',
-  operatorAddress: '16349 Spånga, Stockholm, Sweden',
+  operatorAddress: 'Skogängsvägen 9b Lgh 1117 16349 Spånga, Stockholm, Sweden',
 };
 
 /**

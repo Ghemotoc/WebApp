@@ -116,7 +116,7 @@ How we handle reports: see our Notice and action policy.
 **Full text**
 
 - Run by: Robert Marian Stănescu, founder, as a private person.
-- Address: 16349 Spånga, Stockholm, Sweden.
+- Address: Skogängsvägen 9b Lgh 1117 16349 Spånga, Stockholm, Sweden.
 - Email: hello@ghemotoc.tech, or Contact us.
 
 The company being set up for ghemotoc is not registered yet. When it is, its name, registration number, address and VAT number go here, and we tell you before it takes over.
