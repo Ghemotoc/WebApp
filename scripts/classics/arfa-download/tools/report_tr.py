@@ -11,9 +11,13 @@ Who calls it: tools/pack_tr.sh, last. What comes next: the CONTENT thread's read
 import csv
 import gzip
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_ws  # noqa: E402  (sets the path to ../eu-download/tools)
+LICENCE_LINE = build_ws.build_eu.LICENCE_LINE
 # Works checked by hand and held back (1 Dec 2026): what came out is not the whole work.
 # Chapters read by hand and found to be the translator's or editor's (1 Dec 2026): taken out of the pack
 # after the word check and listed under chapters_left_out_after_review.
@@ -27,6 +31,10 @@ DROP_TR_CHAPTERS = {
         "Rubaiyât d'Omar Kháyyâm mis en rimes françaises": "title page, the translator's dedication and note"},
 }
 HELD_TR = {
+    # Excerpts of one long poem (coordinator for Robert, 1 Dec 2026).
+    "tr-pl-moallaka-imrulkaisa": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+    "tr-pl-moallaka-tarafy": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+    "tr-pl-moallaka-antara": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
     # Excerpts by design (Robert, 1 Dec 2026: "Only whole works, so we leave them out").
     "tr-pl-moallaka-lebida-urywek": "an excerpt (urywek) of Labid's ode, not the whole work; whole works only (Robert, 1 Dec 2026)",
     "tr-pl-gulistan-fragmenty-obraz-literatury-powszechnej": "fragments of the Gulistan, not the whole work; whole works only (Robert, 1 Dec 2026)",
@@ -51,6 +59,14 @@ def main():
         lines = [json.loads(line) for line in gzip.open(pack, "rt", encoding="utf-8")]
         lines = [line for line in lines if line["id"] not in HELD_TR]
         dropped_after_review = []
+        # Wikisource's licence line ("Tekst jest własnością publiczną…") is site furniture.
+        for line in lines:
+            for chapter in line["chapters"]:
+                cleaned = LICENCE_LINE.sub("", chapter["body"]).rstrip()
+                if cleaned != chapter["body"].rstrip():
+                    dropped_after_review.append({"id": line["id"], "chapter": chapter["title"],
+                                                 "why": "Wikisource licence line removed"})
+                    chapter["body"] = cleaned
         for line in lines:
             drops = DROP_TR_CHAPTERS.get(line["id"], {})
             kept = [c for c in line["chapters"] if c["title"] not in drops]

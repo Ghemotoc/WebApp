@@ -8,52 +8,10 @@
    "old_short"
   ],
   [
-   "fa-amir-khusrau-selections-from-the-masnavis",
-   5,
-   134514,
-   28640,
-   "old_short"
-  ],
-  [
    "fa-amir-khusrau-selected-qasidas",
    6,
    10740,
    2363,
-   "old_short"
-  ],
-  [
-   "fa-the-alexandrine-mirror-selection",
-   4,
-   28759,
-   6221,
-   "old_short"
-  ],
-  [
-   "fa-hasht-bihisht-eight-paradises-selection",
-   2,
-   15384,
-   3312,
-   "old_short"
-  ],
-  [
-   "fa-shirin-and-khusrau-selection",
-   2,
-   53488,
-   11304,
-   "old_short"
-  ],
-  [
-   "fa-majnun-and-layla-selection",
-   3,
-   69966,
-   14851,
-   "old_short"
-  ],
-  [
-   "fa-matla-al-anwar-selection",
-   1,
-   15612,
-   3385,
    "old_short"
   ],
   [
@@ -1386,6 +1344,36 @@
    "fa-saadi-admonitions-mava-ez",
    "164 parts under کلیات سعدی/مواعظ are not in its contents list and their order is unknown",
    "کلیات سعدی/مواعظ"
+  ],
+  [
+   "fa-amir-khusrau-selections-from-the-masnavis",
+   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+   ""
+  ],
+  [
+   "fa-the-alexandrine-mirror-selection",
+   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+   ""
+  ],
+  [
+   "fa-hasht-bihisht-eight-paradises-selection",
+   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+   ""
+  ],
+  [
+   "fa-shirin-and-khusrau-selection",
+   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+   ""
+  ],
+  [
+   "fa-majnun-and-layla-selection",
+   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+   ""
+  ],
+  [
+   "fa-matla-al-anwar-selection",
+   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+   ""
   ]
  ],
  "missing": [
@@ -4653,11 +4641,11 @@
   "fa-the-shahnameh-turner-macan-edition"
  ],
  "summary": {
-  "built": 180,
-  "short": 25,
+  "built": 174,
+  "short": 31,
   "missing": 72,
-  "characters": 21401104,
-  "words": 4466424
+  "characters": 21064643,
+  "words": 4398711
  },
  "removed_chapters_after_review": [
   {

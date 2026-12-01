@@ -1,51 +1,30 @@
 {
  "built": [
   [
-   "tr-pl-moallaka-imrulkaisa",
-   2,
-   3560,
-   538,
-   "linked"
-  ],
-  [
-   "tr-pl-moallaka-tarafy",
-   4,
-   6072,
-   888,
-   "linked"
-  ],
-  [
-   "tr-pl-moallaka-antara",
-   2,
-   2009,
-   297,
-   "linked"
-  ],
-  [
    "tr-pl-kasyda-asz-szanfara",
    1,
-   7214,
+   7073,
    1083,
    "linked"
   ],
   [
    "tr-pl-kasyda-almotenabbi",
    1,
-   3964,
+   3823,
    601,
    "linked"
   ],
   [
    "tr-pl-kasyda-abulo-a",
    1,
-   3425,
+   3291,
    530,
    "linked"
   ],
   [
    "tr-pl-dywan-hafiz",
    1,
-   10622,
+   7885,
    1489,
    "linked"
   ]
@@ -55,6 +34,21 @@
    "tr-pl-szach-nameh-wyb-r",
    "only 5739 characters came out, too short for a epic",
    "Szach-Nameh (Dywan wschodni)"
+  ],
+  [
+   "tr-pl-moallaka-imrulkaisa",
+   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+   ""
+  ],
+  [
+   "tr-pl-moallaka-tarafy",
+   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+   ""
+  ],
+  [
+   "tr-pl-moallaka-antara",
+   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
+   ""
   ],
   [
    "tr-pl-moallaka-lebida-urywek",
@@ -182,13 +176,34 @@
    "Dywan (Hafiz, 1921)/całość"
   ]
  ],
- "chapters_left_out_after_review": [],
+ "chapters_left_out_after_review": [
+  {
+   "id": "tr-pl-kasyda-asz-szanfara",
+   "chapter": "Kasyda (Asz-Szanfara)",
+   "why": "Wikisource licence line removed"
+  },
+  {
+   "id": "tr-pl-kasyda-almotenabbi",
+   "chapter": "Kasyda (Almotenabbi)",
+   "why": "Wikisource licence line removed"
+  },
+  {
+   "id": "tr-pl-kasyda-abulo-a",
+   "chapter": "Kasyda (Abulołła)",
+   "why": "Wikisource licence line removed"
+  },
+  {
+   "id": "tr-pl-dywan-hafiz",
+   "chapter": "I – XXI",
+   "why": "Wikisource licence line removed"
+  }
+ ],
  "summary": {
-  "built": 7,
-  "short": 4,
+  "built": 4,
+  "short": 7,
   "missing": 0,
   "rule_fails": 2,
-  "characters": 36866,
-  "words": 5426
+  "characters": 22072,
+  "words": 3703
  }
 }
