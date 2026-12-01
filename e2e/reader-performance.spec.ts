@@ -60,8 +60,11 @@ const FIRST_PARAGRAPH_BUDGET_MS = process.env.CI ? 2500 : FIRST_PARAGRAPH_GOAL_M
  * PREMIUM-2c (30 Nov 2026): the "a book joins a series" route took it to 1,300.2 KB. The Canva
  * cover texts (3 KB) now load with those screens only (canva.json,
  * src/features/canva/registerCanvaTranslations.ts).
+ * DEPS (1 Dec 2026): the react-router security update (8.4.0 to 8.5.3, two high advisories) took
+ * it to 1,305 KB. Robert raised the budget to 1,320 KB so the fix could merge, with a follow-up to
+ * trim the reader and bring it back to 1,300 KB (decision card in the Builder thread, 1 Dec 2026).
  */
-const READER_SCRIPT_BUDGET_KB = 1300;
+const READER_SCRIPT_BUDGET_KB = 1320;
 
 /** Chrome DevTools' "Fast 4G" profile, in the units the DevTools protocol takes. */
 const fast4g = {
@@ -181,7 +184,7 @@ test.describe('chapter reader: speed, size and zoom (S1-E4-01b)', () => {
     expect(median).toBeLessThan(FIRST_PARAGRAPH_BUDGET_MS);
   });
 
-  test('a cold chapter load downloads under 1,300 KB of script, before compression', async ({
+  test('a cold chapter load downloads under 1,320 KB of script, before compression', async ({
     browser,
   }) => {
     const reader = await scriptsLoadedBy(browser, chapterAddress);

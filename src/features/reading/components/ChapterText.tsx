@@ -71,7 +71,7 @@ import { languageAttributes } from '@/lib/text-direction';
 
 /**
  * The footnote pieces (BOOKS-D05b), fetched only for a chapter that has a note, so a plain
- * chapter's first load stays inside the reader's script budget (1,300 KB, S1-E4-01b;
+ * chapter's first load stays inside the reader's script budget (1,320 KB, S1-E4-01b;
  * e2e/reader-performance.spec.ts).
  */
 const FootnoteMarker = lazy(async () => {
