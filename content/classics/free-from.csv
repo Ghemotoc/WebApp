@@ -229,6 +229,8 @@ cs-vanities,Marnosti,2031: CI; 2032: AQ ER MX SO SS,2032
 cs-wayside-crosses,Boží muka,2038: CI; 2039: AQ ER MX SO SS,2039
 cs-winds-from-the-poles,Větry od pólů,2029: CI; 2030: AQ ER MX SO SS,2030
 cs-young-sorrows,Mladé bolesti,2028: CI; 2029: AQ ER MX SO SS,2029
+da-kongens-fald,Kongens Fald,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2050: CI; 2051: AQ ER MX SO SS,2051
+da-lykke-per,Lykke-Per,2043: CI; 2044: AQ ER MX SO SS,2044
 de-an-idol,Ein Götzenbild,2037: CI; 2038: AQ ER MX SO SS,2038
 de-bracke,Bracke,2028: CI; 2029: AQ ER MX SO SS,2029
 de-collected-poems,Gesammelte Gedichte,2045: CI; 2046: AQ ER MX SO SS,2046
@@ -299,6 +301,60 @@ el-theodotos,Ο Θεόδοτος,2033: CI; 2034: AQ ER MX SO SS,2034
 el-thermopylae,Θερμοπύλες,2033: CI; 2034: AQ ER MX SO SS,2034
 el-trojans,Τρώες,2033: CI; 2034: AQ ER MX SO SS,2034
 el-waiting-for-the-barbarians,Περιμένοντας τους βαρβάρους,2033: CI; 2034: AQ ER MX SO SS,2034
+en-a-clergymans-daughter,A Clergyman's Daughter,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: AS CO ES GN GQ GU MP PR UM US VI; 2050: CI; 2051: AQ ER MX SO SS,2051
+en-a-confession,A Confession,2038: CI; 2039: AQ ER MX SO SS; unknown (dates missing): AS GU MP PR UM US VI,unknown
+en-a-doll-s-house-tr-r-farquharson-sharp-d-1945,A Doll's House,2045: CI; 2046: AQ ER MX SO SS; unknown (dates missing): AS GU MP PR UM US VI,unknown
+en-a-portrait-of-the-artist-as-a-young-man,A Portrait of the Artist as a Young Man,2041: CI; 2042: AQ ER MX SO SS,2042
+en-a-shropshire-lad,A Shropshire Lad,2036: CI; 2037: AQ ER MX SO SS,2037
+en-a-study-in-scarlet,A Study in Scarlet,2030: CI; 2031: AQ ER MX SO SS,2031
+en-animal-farm,Animal Farm,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2041: AS GU MP PR UM US VI; 2050: CI; 2051: AQ ER MX SO SS,2051
+en-anne-of-avonlea,Anne of Avonlea,2042: CI; 2043: AQ ER MX SO SS,2043
+en-anne-of-green-gables,Anne of Green Gables,2042: CI; 2043: AQ ER MX SO SS,2043
+en-arms-and-the-man,Arms and the Man,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2050: CI; 2051: AQ ER MX SO SS,2051
+en-beyond-good-and-evil,Beyond Good and Evil,2034: CI; 2035: AQ ER MX SO SS; unknown (dates missing): AS GU MP PR UM US VI,unknown
+en-burmese-days,Burmese Days,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2030: AS GU MP PR UM US VI; 2031: CO ES GN GQ; 2050: CI; 2051: AQ ER MX SO SS,2051
+en-coming-up-for-air,Coming Up for Air,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2035: AS GU MP PR UM US VI; 2050: CI; 2051: AQ ER MX SO SS,2051
+en-dialogues,Dialogues,unknown (dates missing): AS GU MP PR UM US VI,unknown
+en-down-and-out-in-paris-and-london,Down and Out in Paris and London,2029: AS BL FR GF GP GU MF MP MQ NC PF PM PR RE TF UM US VI WF YT; 2031: CO ES GN GQ; 2050: CI; 2051: AQ ER MX SO SS,2051
+en-dubliners,Dubliners,2041: CI; 2042: AQ ER MX SO SS,2042
+en-ethan-frome,Ethan Frome,2037: CI; 2038: AQ ER MX SO SS,2038
+en-herland,Herland,2035: CI; 2036: AQ ER MX SO SS,2036
+en-homage-to-catalonia,Homage to Catalonia,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2034: AS GU MP PR UM US VI; 2050: CI; 2051: AQ ER MX SO SS,2051
+en-just-so-stories,Just So Stories,2036: CI; 2037: AQ ER MX SO SS,2037
+en-keep-the-aspidistra-flying,Keep the Aspidistra Flying,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2032: AS GU MP PR UM US VI; 2050: CI; 2051: AQ ER MX SO SS,2051
+en-kim,Kim,2036: CI; 2037: AQ ER MX SO SS,2037
+en-man-and-superman,Man and Superman,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2050: CI; 2051: AQ ER MX SO SS,2051
+en-mrs-dalloway,Mrs Dalloway,2041: CI; 2042: AQ ER MX SO SS,2042
+en-mrs-warren-s-profession,Mrs Warren's Profession,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2050: CI; 2051: AQ ER MX SO SS,2051
+en-nineteen-eighty-four,Nineteen Eighty-Four,2031: CO ES GN GQ; 2045: AS GU MP PR UM US VI; 2050: CI; 2051: AQ ER MX SO SS,2051
+en-peter-and-wendy,Peter and Wendy,2037: CI; 2038: AQ ER MX SO SS,2038
+en-peter-and-wendy-peter-pan-novel,Peter and Wendy,2037: CI; 2038: AQ ER MX SO SS,2038
+en-pygmalion,Pygmalion,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2050: CI; 2051: AQ ER MX SO SS,2051
+en-saint-joan,Saint Joan,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2050: CI; 2051: AQ ER MX SO SS,2051
+en-tess-of-the-d-urbervilles,Tess of the d'Urbervilles,2028: CI; 2029: AQ ER MX SO SS,2029
+en-the-adventures-of-sherlock-holmes,The Adventures of Sherlock Holmes,2030: CI; 2031: AQ ER MX SO SS,2031
+en-the-age-of-innocence,The Age of Innocence,2037: CI; 2038: AQ ER MX SO SS,2038
+en-the-blue-castle,The Blue Castle,2042: CI; 2043: AQ ER MX SO SS,2043
+en-the-call-of-cthulhu,The Call of Cthulhu,2037: CI; 2038: AQ ER MX SO SS,2038
+en-the-communist-manifesto,The Communist Manifesto,unknown (dates missing): AS GU MP PR UM US VI,unknown
+en-the-great-gatsby,The Great Gatsby,2040: CI; 2041: AQ ER MX SO SS,2041
+en-the-hairy-ape,The Hairy Ape,2028: RU; 2029: GT HN VC WS; 2032: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2034: CO ES GN GQ; 2053: CI; 2054: AQ ER MX SO SS,2054
+en-the-histories,The Histories,unknown (dates missing): AS GU MP PR UM US VI,unknown
+en-the-hound-of-the-baskervilles,The Hound of the Baskervilles,2030: CI; 2031: AQ ER MX SO SS,2031
+en-the-invisible-man,The Invisible Man,2027: CO ES GN GQ; 2046: CI; 2047: AQ ER MX SO SS,2047
+en-the-jungle-book,The Jungle Book,2036: CI; 2037: AQ ER MX SO SS,2037
+en-the-lost-world,The Lost World,2030: CI; 2031: AQ ER MX SO SS,2031
+en-the-prince,The Prince,2027: CI; 2028: AQ ER MX SO SS; unknown (dates missing): AS GU MP PR UM US VI,unknown
+en-the-prophet,The Prophet,2031: CI; 2032: AQ ER MX SO SS,2032
+en-the-road-to-wigan-pier,The Road to Wigan Pier,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2033: AS GU MP PR UM US VI; 2050: CI; 2051: AQ ER MX SO SS,2051
+en-the-time-machine,The Time Machine,2027: CO ES GN GQ; 2046: CI; 2047: AQ ER MX SO SS,2047
+en-the-war-of-the-worlds,The War of the Worlds,2027: CO ES GN GQ; 2046: CI; 2047: AQ ER MX SO SS,2047
+en-the-wind-in-the-willows,The Wind in the Willows,2032: CI; 2033: AQ ER MX SO SS,2033
+en-this-side-of-paradise,This Side of Paradise,2040: CI; 2041: AQ ER MX SO SS,2041
+en-thus-spake-zarathustra,Thus Spake Zarathustra,unknown (dates missing): AS GU MP PR UM US VI,unknown
+en-to-the-lighthouse,To the Lighthouse,2041: CI; 2042: AQ ER MX SO SS,2042
+en-verses-1889-1896,The Seven Seas,2036: CI; 2037: AQ ER MX SO SS,2037
+en-wessex-poems,Wessex Poems and Other Verses,2028: CI; 2029: AQ ER MX SO SS,2029
 eo-a-strange-inheritance,Stranga heredaĵo,2028: CO ES GN GQ; 2047: CI; 2048: AQ ER MX SO SS,2048
 eo-collected-verse,Versaĵaro,2027: CO ES GN GQ; 2046: CI; 2047: AQ ER MX SO SS,2047
 eo-gru-gru,Gru-gru,2033: CI; 2034: AQ ER MX SO SS,2034
@@ -819,7 +875,12 @@ nl-blades-of-grass,Grassprietjes,2032: CI; 2033: AQ ER MX SO SS,2033
 nl-forgotten-songs,Vergeten liedjes,2043: CI; 2044: AQ ER MX SO SS,2044
 nl-lioba,Lioba,2032: CI; 2033: AQ ER MX SO SS,2033
 nl-may,Mei,2027: CI; 2028: AQ ER MX SO SS,2028
+nl-pallieter,Pallieter,2028: CO ES GN GQ; 2047: CI; 2048: AQ ER MX SO SS,2048
 nl-pieter-bruegel,Pieter Bruegel zoo heb ik u uit uwe werken geroken,2028: CO ES GN GQ; 2047: CI; 2048: AQ ER MX SO SS,2048
+no-markens-grde,Markens grøde,2027: RU; 2028: GT HN VC WS; 2031: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2033: CO ES GN GQ; 2052: CI; 2053: AQ ER MX SO SS,2053
+no-pan,Pan,2027: RU; 2028: GT HN VC WS; 2031: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2033: CO ES GN GQ; 2052: CI; 2053: AQ ER MX SO SS,2053
+no-sult,Sult,2027: RU; 2028: GT HN VC WS; 2031: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2033: CO ES GN GQ; 2052: CI; 2053: AQ ER MX SO SS,2053
+no-victoria,Victoria,2027: RU; 2028: GT HN VC WS; 2031: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2033: CO ES GN GQ; 2052: CI; 2053: AQ ER MX SO SS,2053
 pl-a-shark-in-the-cabin,Rekin w kajucie,2043: CI; 2044: AQ ER MX SO SS,2044
 pl-above-the-precipice,Nad urwiskiem,2030: CI; 2031: AQ ER MX SO SS,2031
 pl-across-the-wide-world,Po szerokim świecie,2045: CI; 2046: AQ ER MX SO SS,2046
@@ -940,7 +1001,62 @@ pt-there-is-a-drop-of-blood-in-every-poem,Ha uma Gota de Sangue em Cada Poema,20
 pt-timid-pages,Paginas Timidas,2027: RU; 2028: GT HN VC WS; 2031: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2033: CO ES GN GQ; 2052: CI; 2053: AQ ER MX SO SS,2053
 pt-to-the-memory-of-president-king-sidonio-pais,À memória do Presidente-Rei Sidónio Pais,2035: CI; 2036: AQ ER MX SO SS,2036
 pt-triumphal-ode,Ode Triunfal,2035: CI; 2036: AQ ER MX SO SS,2036
+ro-acuarela,Acuarelă,2044: CI; 2045: AQ ER MX SO SS,2045
+ro-adam-si-eva,Adam și Eva,2044: CI; 2045: AQ ER MX SO SS,2045
+ro-balada-mortii,Balada morții,2037: CI; 2038: AQ ER MX SO SS,2038
+ro-bratul-andromedei,Brațul Andromedei,2035: CI; 2036: AQ ER MX SO SS,2036
+ro-cantec-de-drum,Cântec de drum,2044: CI; 2045: AQ ER MX SO SS,2045
+ro-celei-care-pleaca,Celei care pleacă,2044: CI; 2045: AQ ER MX SO SS,2045
+ro-ciuleandra,Ciuleandra,2044: CI; 2045: AQ ER MX SO SS,2045
+ro-clacasii,Clăcașii,2038: CI; 2039: AQ ER MX SO SS,2039
+ro-craii-de-curtea-veche,Craii de Curtea-Veche,2036: CI; 2037: AQ ER MX SO SS,2037
 ro-customs-and-beliefs-of-the-romanian-people,Datinile și credințele poporului român,2039: CI; 2040: AQ ER MX SO SS,2040
+ro-ion,Ion,2044: CI; 2045: AQ ER MX SO SS,2045
+ro-la-medeleni,La Medeleni: Hotarul nestatornic,2029: RU; 2030: GT HN VC WS; 2033: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2035: CO ES GN GQ; 2054: CI; 2055: AQ ER MX SO SS,2055
+ro-oltul,Oltul,2038: CI; 2039: AQ ER MX SO SS,2039
+ro-padurea-spanzuratilor,Pădurea spânzuraților,2044: CI; 2045: AQ ER MX SO SS,2045
+ro-rapsodii-de-primavara,Rapsodii de primăvară,2037: CI; 2038: AQ ER MX SO SS,2038
+ro-rapsodii-de-toamna,Rapsodii de toamnă,2037: CI; 2038: AQ ER MX SO SS,2038
+ro-remember,Remember,2036: CI; 2037: AQ ER MX SO SS,2037
+ro-rugaciune,Rugăciune,2038: CI; 2039: AQ ER MX SO SS,2039
+ro-ulita-copilariei,Ulița copilăriei,2029: RU; 2030: GT HN VC WS; 2033: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2035: CO ES GN GQ; 2054: CI; 2055: AQ ER MX SO SS,2055
+ru-a-cloud-in-trousers,Облако в штанах,2030: CI; 2031: AQ ER MX SO SS,2031
+ru-a-provincial-tale,Уездное,2037: CI; 2038: AQ ER MX SO SS,2038
+ru-aelita,Аэлита,2045: CI; 2046: AQ ER MX SO SS,2046
+ru-antonov-apples,Антоновские яблоки,2028: RU; 2029: GT HN VC WS; 2032: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2034: CO ES GN GQ; 2053: CI; 2054: AQ ER MX SO SS,2054
+ru-chapaev,Чапаев,2027: AQ ER MX SO SS,2027
+ru-diaboliad,Дьяволиада,2040: CI; 2041: AQ ER MX SO SS,2041
+ru-falling-leaves,Листопад,2028: RU; 2029: GT HN VC WS; 2032: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2034: CO ES GN GQ; 2053: CI; 2054: AQ ER MX SO SS,2054
+ru-in-the-world,В людях,2036: CI; 2037: AQ ER MX SO SS,2037
+ru-kyukhlya,Кюхля,2043: CI; 2044: AQ ER MX SO SS,2044
+ru-lieutenant-kije,Подпоручик Киже,2043: CI; 2044: AQ ER MX SO SS,2044
+ru-light-breathing,Лёгкое дыхание,2028: RU; 2029: GT HN VC WS; 2032: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2034: CO ES GN GQ; 2053: CI; 2054: AQ ER MX SO SS,2054
+ru-mother,Мать,2036: CI; 2037: AQ ER MX SO SS,2037
+ru-my-childhood,Детство,2036: CI; 2037: AQ ER MX SO SS,2037
+ru-my-universities,Мои университеты,2036: CI; 2037: AQ ER MX SO SS,2037
+ru-nikita-s-childhood,Детство Никиты,2045: CI; 2046: AQ ER MX SO SS,2046
+ru-notes-of-a-schoolgirl,Записки институтки,2037: CI; 2038: AQ ER MX SO SS,2038
+ru-old-izergil,Старуха Изергиль,2036: CI; 2037: AQ ER MX SO SS,2037
+ru-olesya,Олеся,2038: CI; 2039: AQ ER MX SO SS,2039
+ru-professor-dowell-s-head,Голова профессора Доуэля,2042: CI; 2043: AQ ER MX SO SS,2043
+ru-scarlet-sails,Алые паруса,2032: CI; 2033: AQ ER MX SO SS,2033
+ru-she-who-runs-on-the-waves,Бегущая по волнам,2032: CI; 2033: AQ ER MX SO SS,2033
+ru-the-amphibian-man,Человек-амфибия,2042: CI; 2043: AQ ER MX SO SS,2043
+ru-the-artamonov-business,Дело Артамоновых,2036: CI; 2037: AQ ER MX SO SS,2037
+ru-the-bedbug,Клоп,2030: CI; 2031: AQ ER MX SO SS,2031
+ru-the-cave,Пещера,2037: CI; 2038: AQ ER MX SO SS,2038
+ru-the-duel,Поединок,2038: CI; 2039: AQ ER MX SO SS,2039
+ru-the-fatal-eggs,Роковые яйца,2040: CI; 2041: AQ ER MX SO SS,2041
+ru-the-garnet-bracelet,Гранатовый браслет,2038: CI; 2039: AQ ER MX SO SS,2039
+ru-the-gentleman-from-san-francisco,Господин из Сан-Франциско,2028: RU; 2029: GT HN VC WS; 2032: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2034: CO ES GN GQ; 2053: CI; 2054: AQ ER MX SO SS,2054
+ru-the-lower-depths,На дне,2036: CI; 2037: AQ ER MX SO SS,2037
+ru-the-petty-demon,Мелкий бес,2027: CI; 2028: AQ ER MX SO SS,2028
+ru-the-silver-dove,Серебряный голубь,2034: CI; 2035: AQ ER MX SO SS,2035
+ru-the-song-of-the-stormy-petrel,Песня о буревестнике,2036: CI; 2037: AQ ER MX SO SS,2037
+ru-the-twelve-chairs,Двенадцать стульев,2042: CI; 2043: AQ ER MX SO SS,2043
+ru-the-village,Деревня,2028: RU; 2029: GT HN VC WS; 2032: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2034: CO ES GN GQ; 2053: CI; 2054: AQ ER MX SO SS,2054
+ru-the-white-poodle,Белый пудель,2038: CI; 2039: AQ ER MX SO SS,2039
+ru-yama-the-pit,Яма,2038: CI; 2039: AQ ER MX SO SS,2039
 sl-at-bled,Na Bledu,2032: CI; 2033: AQ ER MX SO SS,2033
 sl-birds-without-a-nest,Ptički brez gnezda,2032: CI; 2033: AQ ER MX SO SS,2033
 sl-dawn,Svitanje,2028: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2030: CO ES GN GQ; 2049: CI; 2050: AQ ER MX SO SS,2050
@@ -1015,6 +1131,17 @@ sr-the-high-sea,Пучина,2038: CI; 2039: AQ ER MX SO SS,2039
 sr-the-prince-of-semberija,Кнез од Семберије,2038: CI; 2039: AQ ER MX SO SS,2039
 sr-wanderings,Лутања,2027: AQ ER MX SO SS,2027
 sr-wilderness,Беспуће,2029: CI; 2030: AQ ER MX SO SS,2030
+sv-den-allvarsamma-leken,Den allvarsamma leken,2041: CI; 2042: AQ ER MX SO SS,2042
+sv-doktor-glas,Doktor Glas,2041: CI; 2042: AQ ER MX SO SS,2042
+sv-gosta-berlings-saga,Gösta Berlings saga,2040: CI; 2041: AQ ER MX SO SS,2041
+sv-historietter,Historietter,2041: CI; 2042: AQ ER MX SO SS,2042
+sv-jerusalem,Jerusalem,2040: CI; 2041: AQ ER MX SO SS,2041
+sv-kejsarn-av-portugallien,Kejsarn av Portugallien,2040: CI; 2041: AQ ER MX SO SS,2041
+sv-lowenskoldska-ringen,Löwensköldska ringen,2040: CI; 2041: AQ ER MX SO SS,2041
+sv-martin-bircks-ungdom,Martin Bircks ungdom,2041: CI; 2042: AQ ER MX SO SS,2042
+sv-moln,Moln,2041: CI; 2042: AQ ER MX SO SS,2042
+sv-nils-holgerssons-underbara-resa,Nils Holgerssons underbara resa,2040: CI; 2041: AQ ER MX SO SS,2041
+sv-vallfart-och-vandringsar,Vallfart och vandringsår,2040: CI; 2041: AQ ER MX SO SS,2041
 tr-as-we-see-it,Bize Göre,2033: CI; 2034: AQ ER MX SO SS,2034
 tr-asm-s-generation,Âsım'ın Nesli,2036: CI; 2037: AQ ER MX SO SS,2037
 tr-forbidden-love,Aşk-ı Memnu,2045: CI; 2046: AQ ER MX SO SS,2046

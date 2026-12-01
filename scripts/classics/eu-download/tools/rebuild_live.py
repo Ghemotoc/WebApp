@@ -250,7 +250,7 @@ def without_author_tag(title, author):
     return title
 
 
-def apply_additions(work_id, chapters, rebuilt, unmatched, author=""):
+def apply_additions(work_id, chapters, rebuilt, unmatched, author="", source_path=None):
     """Put back chapters a person found missing from a live work (live-additions.csv).
 
     Each row names the rebuilt chapter to add, the live chapter it goes after ("^" for the
@@ -278,6 +278,11 @@ def apply_additions(work_id, chapters, rebuilt, unmatched, author=""):
         # A title can repeat (chapter "VI" of each part of Cenere): the chapter no live chapter
         # matched is the one that was missing, so it is taken first.
         source = next((c for c in list(unmatched) + list(rebuilt) if c["title"] == row["rebuilt_title"]), None)
+        if row["rebuilt_title"] == "@source" and source_path:
+            # A hand-formatted chapter whose words stand on the source but in no converted
+            # chapter (a motto above a collection's contents list): its body file is checked
+            # against every word of the source instead.
+            source = {"title": row["new_title"], "body": " ".join(source_words(source_path))}
         if source is None:
             raise ValueError(f"{work_id}: no rebuilt chapter {row['rebuilt_title']!r}")
         added = {**source, "title": row["new_title"] or source["title"], "kind": row["kind"] or "chapter"}
@@ -476,7 +481,7 @@ def repair_from_source(work, path, report_row, missing):
         if needs_whole_text(work["id"]) or author_pages:
             rebuilt_ws = rebuild_ws(path, work, part_word, keep_whole_text=needs_whole_text(work["id"]),
                                     keep_pages=author_pages)
-        chapters = apply_additions(work["id"], chapters, rebuilt_ws, unmatched, work.get("author", ""))
+        chapters = apply_additions(work["id"], chapters, rebuilt_ws, unmatched, work.get("author", ""), path)
     # Step 2: measure both against the source: how much of it each keeps, and how much of each
     # is found in it. Rebuilt chapters no live chapter matched are listed for a person to read
     # (a lost chapter, or an editor's page rightly left out).

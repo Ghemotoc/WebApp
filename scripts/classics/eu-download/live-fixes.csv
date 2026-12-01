@@ -187,7 +187,7 @@ fr-thoughts,remove,IV-2,,"Brunschvicg's introduction and the papers he printed w
 fr-thoughts,remove,IV-3,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
 fr-thoughts,remove,V,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
 fr-thoughts,remove,VI,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
-de-faust-part-one,respace,Faust*,"Nacht , offen Feld . => Nacht, offen Feld.",letter-spaced heading set as plain words
+de-faust-part-one,respace,Faust*,"N a c h t , o f f e n F e l d . => Nacht, offen Feld.",letter-spaced heading set as plain words
 pl-the-leper,remove,Strona tytułowa,,the publisher's title page
 pl-the-cottage-beyond-the-village,remove,Strona tytułowa,,the censor's approval and printer's line
 pl-the-cottage-beyond-the-village,rename,Strona tytułowa 2,Dedykacja,Kraszewski's own dedication
@@ -224,3 +224,4 @@ C. A. Reitzels Forlag.
 1878.
 
 Bianco Lunos Bogtrykkeri.","the 1878 printing's title-page imprint, not Kierkegaard's"
+pl-crimean-sonnets,remove,Vorwort,,the contents list of the collection's main page
