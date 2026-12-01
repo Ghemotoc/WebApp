@@ -9,14 +9,14 @@
 -- - a content editor can't publish; an admin can, and an incomplete guide is refused with the
 --   list of fields (GUIDES-4 criterion 2);
 -- - drafts never show; a published English guide shows to a Romanian visitor in English
---   (criteria 2 and 3), filtered by area, without the review date;
+--   (criteria 2 and 3), filtered by area, without the review date (in either public read);
 -- - saves, reviews, publishes and unpublishes are in the audit log (GUIDES-4 criterion 4);
 -- - a link to a guide that doesn't exist is refused.
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(25);
+select plan(26);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -144,6 +144,8 @@ select is((select count(*)::integer from public.published_guides('RO', 'en', 'ch
   'another area''s list leaves it out');
 select ok(not ((select content from public.published_guides('RO', 'en', 'start')) ? 'reviewBy'),
   'the public list leaves out the review date');
+select ok(not ((select content from public.website_content('guide', 'RO', 'en')) ? 'reviewBy'),
+  'the shared website read leaves out the review date too');
 
 /* ---------- Taking down, and the log ---------- */
 

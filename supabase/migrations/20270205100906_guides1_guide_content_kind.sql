@@ -866,3 +866,90 @@ $$;
 comment on function public.data_export_held_tables() is
   'Internal: every staff table with a user_id and whether Download my data''s "held_about_you" includes it, or why not (QA-7, LOGS-1a, LOOK-4a, S1-E11-33, user stories 1.4, 1.6 and 1.9; GDPR art. 15).';
 revoke execute on function public.data_export_held_tables() from public, anon, authenticated;
+
+/* ---------- 9. The public read never shows a guide's review date ---------- */
+
+/**
+ * website_content: the same as in …_localise2_whole_page_fallback.sql, with one more step: a
+ * guide's "reviewBy" date is left out, so a visitor reading guides through this function sees what
+ * published_guides() shows (GUIDES-1 criterion 2: the review date is never shown to visitors).
+ * Input, output and errors as before. Where it fits: useWebsiteContent → WebsiteContentStore → here.
+ */
+create or replace function public.website_content(
+  wanted_kind text,
+  visitor_country text default null,
+  wanted_language text default null
+)
+returns table (entry_key text, market_code text, language_code text, content jsonb, show_from date, show_until date)
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  country text;
+  language text;
+begin
+  -- Step 1: a country we know, or none; a language we know, or English.
+  select markets.country_code into country
+  from public.markets where markets.country_code = upper(coalesce(visitor_country, ''));
+  select languages.code into language
+  from public.languages where languages.code = wanted_language;
+  language := coalesce(language, 'en');
+  -- Step 2: a notice holds every language in one row; it shows in the wanted language when it has
+  -- that text, else in English.
+  if wanted_kind = 'notice' then
+    return query
+    select live.entry_key, live.market_code,
+      case when btrim(coalesce(live.content -> 'texts' ->> language, '')) <> '' then language else 'en' end,
+      live.content, live.show_from, live.show_until
+    from public.cms_live_versions('notice') as live
+    where live.market_code is null or live.market_code = country
+    order by live.entry_key;
+    return;
+  end if;
+  -- Step 3: every other kind. Per entry: the best row in the wanted language, and the best
+  -- English row. The wanted one shows only when it is fully translated; else the English one.
+  return query
+  with candidates as (
+    select live.*
+    from public.cms_live_versions(wanted_kind) as live
+    where (live.market_code is null or live.market_code = country)
+      and live.language_code in (language, 'en')
+  ),
+  chosen as (
+    select distinct on (candidates.entry_key) candidates.*
+    from candidates
+    order by candidates.entry_key, (candidates.language_code = language) desc, (candidates.market_code is not null) desc
+  ),
+  english as (
+    select distinct on (candidates.entry_key) candidates.*
+    from candidates
+    where candidates.language_code = 'en'
+    order by candidates.entry_key, (candidates.market_code is not null) desc
+  ),
+  judged as (
+    select chosen.entry_key as judged_key,
+      chosen.language_code <> 'en'
+        and english.entry_key is not null
+        and not public.cms_is_fully_translated(chosen.content, english.content) as shows_english
+    from chosen
+    left join english on english.entry_key = chosen.entry_key
+  )
+  -- Step 4: a guide's review date is for staff only (GUIDES-4 "Due for review"): it never leaves.
+  select shown.entry_key, shown.market_code, shown.language_code,
+    case when wanted_kind = 'guide' then shown.content - 'reviewBy' else shown.content end,
+    shown.show_from, shown.show_until
+  from judged
+  join chosen on chosen.entry_key = judged.judged_key
+  left join english on english.entry_key = judged.judged_key
+  cross join lateral (
+    select chosen.entry_key, chosen.market_code, chosen.language_code, chosen.content, chosen.show_from, chosen.show_until
+    where not judged.shows_english
+    union all
+    select english.entry_key, english.market_code, english.language_code, english.content, english.show_from, english.show_until
+    where judged.shows_english
+  ) as shown
+  order by shown.entry_key;
+end;
+$$;

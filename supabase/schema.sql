@@ -62857,7 +62857,10 @@ begin
     from chosen
     left join english on english.entry_key = chosen.entry_key
   )
-  select shown.entry_key, shown.market_code, shown.language_code, shown.content, shown.show_from, shown.show_until
+  -- Step 4: a guide's review date is for staff only (GUIDES-4 "Due for review"): it never leaves.
+  select shown.entry_key, shown.market_code, shown.language_code,
+    case when wanted_kind = 'guide' then shown.content - 'reviewBy' else shown.content end,
+    shown.show_from, shown.show_until
   from judged
   join chosen on chosen.entry_key = judged.judged_key
   left join english on english.entry_key = judged.judged_key
