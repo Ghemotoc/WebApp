@@ -21,6 +21,7 @@ Output: work/built/<lang>.jsonl.gz (before cleaning), work/built/_report_<lang>.
 What comes next (tools/pack_ws.sh): ../eu-download/tools/clean_packs.py, then add_country_blocks.py,
 which write out/<lang>.jsonl.gz.
 """
+import difflib
 import gzip
 import json
 import re
@@ -130,6 +131,14 @@ def strip_furniture(html):
             container.decompose()
             break
     root = soup.select_one(".mw-parser-output") or soup.body or soup
+    # Headings are compared on their own (a heading becomes a chapter title or a ### line, so its
+    # place in the text changes with formatting): their text is kept apart, in page order.
+    headings = []
+    for heading in root.find_all(["h1", "h2", "h3", "h4", "h5", "h6"]):
+        if not heading.decomposed:
+            headings.append(convert_ws.heading_text(heading))
+            heading.decompose()
+    removed["_headings"] = headings
     return block_text(root), removed
 
 
@@ -245,18 +254,49 @@ def convert_page(page, name, part_word):
             and f"### {top_headings[0]}" not in chapters[0][1]:
         chapters = [(chapters[0][0], f"### {top_headings[0]}\n\n{chapters[0][1]}")]
     chapters = restore_lost_headings(chapters, items)
-    out_count = 0
+    # Robert's double check: the text, word by word and in order, and the headings, each kept once
+    # (as a chapter title or a ### line), must be the page's own.
+    source_headings = removed.pop("_headings", [])
+    out_words, out_headings = [], []
     for title, body in chapters:
-        out_count += len(words(body))
-        # A title taken from a heading on the page is the page's own text. A long chapter split
-        # into parts repeats it with "(part N)": only part 1 counts. Repeated headings ("بَابُ") each count.
         split = re.match(r"^(.*) \(\S+ (\d+)\)$", title)
-        if split and split.group(2) != "1":
-            continue
         base = split.group(1) if split else title
-        if base in headings:
-            out_count += len(words(base))
-    return chapters, out_count, len(words(source_text)), removed
+        if base in headings and not (split and split.group(2) != "1") and not body.lstrip().startswith(f"### {base}\n"):
+            out_headings.append(base)
+        for line in body.split("\n"):
+            if line.startswith("### "):
+                out_headings.append(line[4:].strip())
+            else:
+                out_words.extend(words(line))
+    source_words = words(source_text)
+    difference = first_difference(source_words, out_words)
+    heading_words = sorted(" ".join(words(h)) for h in source_headings if words(h))
+    out_heading_words = sorted(" ".join(words(h)) for h in out_headings if words(h))
+    if difference is None and heading_words != out_heading_words:
+        missing = sorted(set(heading_words) - set(out_heading_words)) or sorted(set(out_heading_words) - set(heading_words))
+        difference = {"at_word": 0, "context": "headings", "source": " | ".join(heading_words[:6]),
+                      "pack": " | ".join(out_heading_words[:6]), "not_matched": missing[:3]}
+    total_source = len(source_words) + sum(len(words(h)) for h in source_headings)
+    total_out = len(out_words) + sum(len(words(h)) for h in out_headings)
+    return chapters, total_out, total_source, removed, difference
+
+
+def first_difference(source_words, out_words):
+    """None when the two word lists are identical; otherwise the first passage that differs.
+
+    Robert's double check (1 Dec 2026): every chapter must match its source word for word, in order,
+    apart from the listed furniture. Vowel marks are kept, so a changed haraka counts as a difference.
+    """
+    if source_words == out_words:
+        return None
+    matcher = difflib.SequenceMatcher(None, source_words, out_words, autojunk=False)
+    for tag, source_start, source_end, out_start, out_end in matcher.get_opcodes():
+        if tag != "equal":
+            before = " ".join(source_words[max(0, source_start - 6):source_start])
+            return {"at_word": source_start, "context": before,
+                    "source": " ".join(source_words[source_start:min(source_end, source_start + 12)]),
+                    "pack": " ".join(out_words[out_start:min(out_end, out_start + 12)])}
+    return None
 
 
 def restore_lost_headings(chapters, items):
@@ -477,13 +517,16 @@ def build_work(work, record, language):
         if EDITOR_PAGE.match(title) or convert_ws.EDITOR_PAGES.match(title):
             result["dropped_pages"].append([page["title"], "editor's or contents page"]); continue
         # Step 2: convert and count.
-        chapters, out_count, source_count, removed = convert_page(page, title, PART_WORD[language])
+        chapters, out_count, source_count, removed, difference = convert_page(page, title, PART_WORD[language])
         for kind, count in removed.items():
             result["removed"][kind] = result["removed"].get(kind, 0) + count
         result["source_words"] += source_count
         result["out_words"] += out_count
-        if source_count != out_count:
-            result["problems"].append(f"{page['title']}: {source_count} words on the page, {out_count} came out")
+        if difference:
+            result["problems"].append(f"{page['title']}: {source_count} words on the page, {out_count} came out; "
+                                      f"first difference after «{difference['context']}»: source «{difference['source']}», "
+                                      f"pack «{difference['pack']}»")
+            result.setdefault("differences", []).append([page["title"], difference])
         if not chapters:
             result["dropped_pages"].append([page["title"], "empty page"]); continue
         if any(build_eu.page_did_not_render(body) for _, body in chapters):
@@ -533,10 +576,32 @@ def load_meta(language):
 
 
 def old_text_still_whole(old, result):
-    """True when the old pack's text has every word the new conversion found (same revision)."""
-    old_words = sum(len(words(c["body"])) for c in old["chapters"])
-    new_words = sum(len(words(b)) for _, b in result["chapters"])
+    """True when the old pack's text is, word for word and in order, the text the new conversion
+    checked against the source (same revision)."""
+    old_words = [w for chapter in old["chapters"] for w in words(chapter["body"])]
+    new_words = [w for _, body in result["chapters"] for w in words(body)]
     return old_words == new_words
+
+
+def grouping_kept_words(before, after):
+    """True when joining small chapters changed nothing but the ### headings it added.
+
+    The text lines must be the same words in the same order, and every ### heading the chapters had
+    before must still be there (joining adds a heading for each piece, named after its page)."""
+    from collections import Counter
+
+    def split(bodies):
+        text, headings = [], Counter()
+        for body in bodies:
+            for line in body.split("\n"):
+                if line.startswith("### "):
+                    headings[line.strip()] += 1
+                else:
+                    text.extend(words(line))
+        return text, headings
+    text_before, headings_before = split(body for _, body in before)
+    text_after, headings_after = split(chapter["body"] for chapter in after)
+    return text_before == text_after and not (headings_before - headings_after)
 
 
 def work_record(work, language, chapters, revid, meta, old):
@@ -562,7 +627,8 @@ def main(languages):
     rows = {}
     for language in languages:
         old_pack, meta = load_old(language), load_meta(language)
-        report = {"built": [], "short": [], "missing": [], "removed": {}, "reused_old_text": [], "no_rating": []}
+        report = {"built": [], "short": [], "missing": [], "removed": {}, "reused_old_text": [], "no_rating": [],
+                  "match": {}}
         rows[language] = []
         with gzip.open(out_dir / f"{language}.jsonl.gz", "wt", encoding="utf-8") as pack:
             for work in plan[language]:
@@ -597,6 +663,8 @@ def main(languages):
                     result["problems"].append(f"only {length} characters came out, too short for a {row['kind']}")
                 if not result["problems"] and not re.search(r"\d{3,4}", row["author_death_year"] or ""):
                     result["problems"].append("no author death year (anonymous)")
+                if result.get("differences"):
+                    report["match"][work["id"]] = {"match": "no", "first_difference": result["differences"][0]}
                 if result["problems"]:
                     report["short"].append([work["id"], "; ".join(result["problems"][:5]) +
                                             (f" (and {len(result['problems']) - 5} more)" if len(result["problems"]) > 5 else ""),
@@ -607,7 +675,12 @@ def main(languages):
                     line = dict(old)
                     report["reused_old_text"].append(work["id"])
                 else:
-                    line = work_record(work, language, finish_chapters(result["chapters"]), record["revid"], meta, old)
+                    finished = finish_chapters(result["chapters"])
+                    if not grouping_kept_words(result["chapters"], finished):
+                        report["short"].append([work["id"], "joining small chapters changed the text", record["title"]])
+                        continue
+                    line = work_record(work, language, finished, record["revid"], meta, old)
+                report["match"][work["id"]] = {"match": "yes"}
                 if not line.get("rating"):
                     report["no_rating"].append(work["id"])
                 pack.write(json.dumps(line, ensure_ascii=False) + "\n")
