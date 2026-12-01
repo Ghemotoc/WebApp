@@ -51,9 +51,20 @@ def rule_fails(row):
     return fails
 
 
+# Ids given by hand at review (commit dcdb9d02, 1 Dec 2026), by the row's translated title.
+ID_OVERRIDES = {
+    "Рубайи (перевод Величко)": "tr-ru-rubaiyat-velichko",
+    "Рустем и Зораб": "tr-ru-rustem-and-zorab",
+}
+CYRILLIC = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюяіѣѳѵ",
+                    ["a", "b", "v", "g", "d", "e", "e", "zh", "z", "i", "i", "k", "l", "m", "n", "o", "p", "r", "s",
+                     "t", "u", "f", "kh", "ts", "ch", "sh", "shch", "", "y", "", "e", "iu", "ia", "i", "e", "f", "i"]))
+
+
 def slug(text):
-    """Latin letters and digits only, as in the other packs' ids (Cyrillic titles fall back to the row number)."""
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:60].strip("-")
+    """Latin letters and digits only, as in the other packs' ids; Cyrillic is written in Latin letters."""
+    latin = "".join(CYRILLIC.get(letter, letter) for letter in text.lower())
+    return re.sub(r"[^a-z0-9]+", "-", latin).strip("-")[:60].strip("-")
 
 
 def main():
@@ -62,7 +73,8 @@ def main():
         if row["worldwide_status"] not in LOADABLE:
             continue
         language = row["target_language_code"]
-        work_id = f"tr-{language}-" + (slug(row["translated_title"]) or f"row-{number}")
+        work_id = ID_OVERRIDES.get(row["translated_title"].strip()) or \
+            f"tr-{language}-" + (slug(row["translated_title"]) or f"row-{number}")
         base, counter = work_id, 2
         while work_id in used:
             work_id, counter = f"{base}-{counter}", counter + 1

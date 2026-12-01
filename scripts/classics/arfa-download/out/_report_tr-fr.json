@@ -1,13 +1,6 @@
 {
  "built": [
   [
-   "tr-fr-les-prol-gom-nes-d-ibn-khaldoun",
-   8,
-   76541,
-   13078,
-   "linked"
-  ],
-  [
    "tr-fr-les-quatrains-de-kh-yam",
    2,
    124334,
@@ -58,6 +51,11 @@
    "tr-fr-voyages-d-ibn-batoutah",
    "7 parts under Voyages (Ibn Battuta, Sanguinetti) are not in its contents list and their order is unknown; 9 parts under Voyages (Ibn Battuta, Sanguinetti)/Volume 1 are not in its contents list and their order is unknown",
    "Voyages (Ibn Battuta, Sanguinetti)"
+  ],
+  [
+   "tr-fr-les-prol-gom-nes-d-ibn-khaldoun",
+   "held back: incomplete: only a small part of de Slane's three volumes came down",
+   ""
   ]
  ],
  "missing": [
@@ -448,17 +446,11 @@
   }
  ],
  "summary": {
-  "built": 6,
-  "short": 3,
+  "built": 5,
+  "short": 4,
   "missing": 8,
   "rule_fails": 0,
-  "characters": 622141,
-  "words": 124566
- },
- "removed_after_review": [
-  {
-   "id": "tr-fr-les-prol-gom-nes-d-ibn-khaldoun",
-   "reason": "only about 12,700 words of de Slane's three volumes are on Wikisource (incomplete)"
-  }
- ]
+  "characters": 545600,
+  "words": 111488
+ }
 }

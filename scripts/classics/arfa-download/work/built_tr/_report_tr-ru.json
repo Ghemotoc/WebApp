@@ -1,21 +1,21 @@
 {
  "built": [
   [
-   "tr-ru-row-21",
+   "tr-ru-tysiacha-odna-noch-po-leinu",
    1,
    11634,
    462,
    "linked"
   ],
   [
-   "tr-ru-row-89",
+   "tr-ru-rubaiyat-velichko",
    1,
    13918,
    2146,
    "linked"
   ],
   [
-   "tr-ru-row-135",
+   "tr-ru-rustem-and-zorab",
    2,
    138453,
    23131,
@@ -24,12 +24,12 @@
  ],
  "short": [
   [
-   "tr-ru-row-88",
+   "tr-ru-rubai-perevod-balmonta",
    "Русская мысль/1910: 3255 words on the page, 3243 came out; first difference after «»: source «I II III IV V VI VII VIII IX X XI XII», pack «»",
    "Рубаи (Хайам; Бальмонт)"
   ],
   [
-   "tr-ru-row-103",
+   "tr-ru-iz-gafiza",
    "no text came out",
    "Из Гафиза (Фет)"
   ]
@@ -37,30 +37,30 @@
  "missing": [],
  "rule_fails": [
   [
-   "tr-ru-row-22",
+   "tr-ru-tysiacha-i-odna-noch",
    "translator Mikhail Aleksandrovich Salier died 1961",
    "Тысяча и одна ночь"
   ],
   [
-   "tr-ru-row-91",
+   "tr-ru-rubai",
    "translation first published 1938",
    "Рубаи"
   ]
  ],
  "removed": {
-  "tr-ru-row-21": {
+  "tr-ru-tysiacha-odna-noch-po-leinu": {
    "navigation": 613
   },
-  "tr-ru-row-88": {
+  "tr-ru-rubai-perevod-balmonta": {
    "footnote_marks_and_line_numbers": 11,
    "header": 499,
    "footnotes": 110,
    "notes": 11
   },
-  "tr-ru-row-89": {
+  "tr-ru-rubaiyat-velichko": {
    "header": 26
   },
-  "tr-ru-row-103": {
+  "tr-ru-iz-gafiza": {
    "pages_left_out_or_moved": [
     [
      "Из Гафиза (Фет)/От переводчика",
@@ -72,15 +72,15 @@
     "( ), 1859 ( ), 1859 ( ), 1859 ( ), 1859 ( ), 1859 ( «Ich bin ein armes Lämpchen nur…» ), 1859 ( ), 1859 ( ), 1859 ( ), 1859 ( «Wenn auf ein Haupt im Staube…» ),"
    ]
   },
-  "tr-ru-row-135": {
+  "tr-ru-rustem-and-zorab": {
    "header": 22
   }
  },
  "match": {
-  "tr-ru-row-21": {
+  "tr-ru-tysiacha-odna-noch-po-leinu": {
    "match": "yes"
   },
-  "tr-ru-row-88": {
+  "tr-ru-rubai-perevod-balmonta": {
    "match": "no",
    "first_difference": [
     "Русская мысль/1910",
@@ -92,16 +92,16 @@
     }
    ]
   },
-  "tr-ru-row-89": {
+  "tr-ru-rubaiyat-velichko": {
    "match": "yes"
   },
-  "tr-ru-row-135": {
+  "tr-ru-rustem-and-zorab": {
    "match": "yes"
   }
  },
  "whole_text_pages_left_out": [
   [
-   "tr-ru-row-103",
+   "tr-ru-iz-gafiza",
    "Из Гафиза (Фет)/От переводчика/ДО"
   ]
  ]

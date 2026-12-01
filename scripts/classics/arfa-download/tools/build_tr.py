@@ -114,6 +114,12 @@ def build_one(work, record, language, report):
     length = sum(len(b) for _, b in result["chapters"])
     if not result["problems"] and length < build_ws.build_eu.MINIMUM_LENGTH.get(row["kind"], 0):
         result["problems"].append(f"only {length} characters came out, too short for a {row['kind']}")
+    # Size check (coordinator, 1 Dec 2026): the research notes often give the length ("about 3,400
+    # words"); a work under a third of the largest length they name came down incomplete.
+    expected = [int(n.replace(",", "")) for n in re.findall(r"(\d[\d,]{2,})\s*words", row.get("notes", ""))]
+    out_words = sum(len(body.split()) for _, body in result["chapters"])
+    if not result["problems"] and expected and out_words < max(expected) / 3:
+        result["problems"].append(f"only {out_words} words came out; the research notes expect about {max(expected)}")
     if result["problems"]:
         report["short"].append([work["id"], "; ".join(result["problems"][:4]), record["title"]])
         return None
