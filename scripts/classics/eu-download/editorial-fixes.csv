@@ -53,3 +53,6833 @@ fr-pantagruel,cut_before,0,pres nostre dame de Confort\.\s*,"the 1530 printer's 
 fr-yellow-loves,cut_before,0,\n1873\s*,"the publisher's title page (Glady frères, 1873); Corbière's dedication stays"
 fr-yellow-loves,cut_from,0,\*À MARCELLE\.\* Le Poète et la cigale,Wikisource's contents list
 fr-the-miser,drop,0,,"Wikisource's contents list (Notice, Personnages, Acte I to V)"
+be-revoliutsyinym-shliakham,drop,0,,a critic's preface about the book
+be-lukishki,drop,0,,"L. Bende's preface (1929), not the author's"
+ca-the-stab,drop,0,,the publisher's notice written after the author's death
+cs-colonel-svec,drop,0,,historical background added by the edition
+cs-posthumous-poems-of-ales-balcarek,drop,15,,a biography of the poet by the editor
+cs-selected-myths-and-legends-of-other-slavonic-peoples,drop,0,,the editor's preface about Erben's reader
+de-ellen-olestjerne,drop,0,,Wikisource's introduction to the novel
+es-argentine-fables,drop,0,,Roberto Payró's prologue
+es-brenda,drop,0,,"a prologue to a new edition, about the author"
+es-clemencia-2,drop,0,,a critic's article reprinted as a prologue
+es-exemplary-novels,drop,1,,a list of editions
+es-fibres,drop,0,,Rubén Darío's letter-prologue
+es-lucia-miranda,drop,1,,Miguel Cané's prologue
+es-my-last-peruvian-traditions-and-bric-a-brac,drop,1,,an article about Palma by another writer
+es-my-last-peruvian-traditions-and-bric-a-brac,drop,3,,a critic's review
+es-the-restlessness-of-the-rose-bush,drop,0,,a prologue by another writer
+es-the-well-of-yocci,drop,0,,the Instituto de literatura argentina's notice
+et-ivanhoe-estonian-translation,drop,0,,a biography of Scott added by the edition
+et-the-white-monkey-estonian-translation,drop,0,,a biography of Galsworthy added by the edition
+fi-kaikuja-skandinaviasta,drop,1,,the contents list
+fr-claire-d-albe,drop,0,,a biographical notice by the editor
+fr-claire-d-albe,drop,1,,a biographical notice by the editor
+fr-complete-works-poetry,drop,1,,a biographical notice by the editor
+gl-new-leaves,drop,1,,Emilio Castelar's prologue
+gl-new-leaves,drop,2,,the printer's errata list
+gl-the-bee,drop,1,,Wikisource's bibliography
+it-honest-souls,drop,0,,Ruggero Bonghi's preface
+it-naja-tripudians,drop,31,,press reviews
+it-the-dying-century,drop,0,,a preface by another writer about Guerrazzi
+it-towards-the-cradle-of-the-world,drop,0,,a preface written after Gozzano's death by another writer
+pl-daniel,drop,1,,the editor's note about Wyspiański
+pl-twardowski-the-sorcerer,drop,3,,the publisher's note
+pt-fantina,drop,0,,a critic's letter
+pt-henriqueta,drop,0,,a biography of the author by another writer
+pt-henriqueta,drop,1,,a biography of the author by another writer
+pt-henriqueta,drop,2,,a biography of the author by another writer
+pt-inspirations-of-the-cloister,drop,1,,a critic's judgment
+pt-rays-of-extinct-light,drop,1,,a biography of Antero by the editor
+pt-stories-and-dreams,drop,21,,critics' opinions
+pt-winter-sun,drop,0,,"a preface by another writer, written after Feijó's death"
+pt-winter-sun,drop,1,,a preface by another writer
+pt-winter-sun,drop,2,,a preface by another writer
+sl-peasant-sketches,drop,0,,the editor's introduction
+sl-peasant-sketches,drop,1,,the editor's introduction
+sl-peasant-sketches,drop,2,,the editor's introduction
+uk-vyborets,drop,0,,a biography of the author by the editor
+uk-opovidannia,drop,0,,the editor's introductory article
+uk-opovidannia,drop,1,,the editor's bibliography and notes
+uk-povna-zbirka-veselykh-virshiv,drop,0,,the editor's introduction about Rudansky
+uk-pluh,drop,0,,a preface by another writer about the poem
+uk-1,drop,0,,the editor's introduction about Oles
+uk-crossroads,drop,0,,the editor's preface
+uk-tales,drop,0,,the publisher's preface
+uk-the-black-council,drop,0,,the editor's introduction about Kulish
+uk-the-black-council,drop,19,,the editor's glossary
+uk-the-princess,drop,0,,the publisher's preface about Bukovina
+uk-ukrainian-works,drop,0,,the publisher's preface
+uk-red-prelude,drop,0,,the editor's preface about Chumak's death
+hr-penitential-psalms-of-king-david,cut_from,0,### Gospodin Dživo Palmota Dionorić Pjesniku,praise poems by other writers after Gundulić's dedication
+sk-slovak-folk-tales,cut_before,0,histórii stránky\.\s*,Wikisource's page-deletion notice
+sl-high-song,sub,0,"Za popravljeni ponatis v \*Novicah\* 1869 glej Visoka pesem \(Jovan Vesel Koseski, 1869\)\.\s* => ",Wikisource's note pointing to another edition
+sl-zorin,sub,0,"Urejeno po izdaji iz zbirke Hram \(1985, Mladinska knjiga\)\.\s* => ",Wikisource's note on the edition used
+es-poems-2,drop_work,,,"only the editor's biography of Carriego was saved, not the poems"
+es-poetic-works,drop_work,,,"only the editor's prologue was saved, not the poems"
+es-the-grotto-of-silence,drop_work,,,"only another writer's prologue was saved, not the poems"
+es-album-of-the-heart,drop_work,,,"only the prologue was saved, not the poems"
+pt-chrysalides,drop_work,,,"only Caetano Filgueiras's preface was saved, not Machado's poems"
+pl-sparks,drop_work,,,"only the preface about Orzeszkowa was saved, not the book"
+pl-theatre-for-children,drop_work,,,"only the preface was saved, not the plays"
+pl-the-tales-of-master-wit-narwoj-captain-of-the-crown-horse-gu,drop_work,,,"only another writer's foreword was saved, not the book"
+be-taras-na-parnase,drop_work,0,,"not the author's text, or nothing of the author's text is left once the printer's pages go"
+be-maryska-charnabreva-halubka-maia,drop_work,0,,"not the author's text, or nothing of the author's text is left once the printer's pages go"
+be-hei-ha-razam-khloptsy,drop_work,0,,"not the author's text, or nothing of the author's text is left once the printer's pages go"
+be-pakryudzhanyia,cut_before,0,"\A\*Пралетарыі\ ўсіх\ краєў,\ злучайцеся!\*\
+\
+\*\ \*\ \*\
+\
+\*\*Літэратурная\ Камісія\ Акадэмічнага\ Цэнтру\ \ \
+Наркомасьветы\ Б\.\ Р\.\ С\.\ Р\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*Л\.\ РОДЗЕВІЧ\.\*\*\
+\
+ПАКРЫЎДЖАНЫЯ\
+\
+Драма\ у\ 4\-х\ дзеях\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+Дзяржаўнае\ выдавецтва\ Беларусі\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+МЕНСК1921\ г\.\
+\
+1\-я\ с\.,\ друкарня\.\
+\
+\*\*ПАКРЫУДЖАНЫЯ\.\*\*\
+\
+\*Драма\ у\ 4\-х\ дзеях\.\*","the printer's title page, imprint and other front matter that is not the author's text"
+be-pakryudzhanyia,cut_from,0,"\*\*Дзяржаўнае\ Выдаваства\ Беларусі\.\*\*\ \ \
+МЕНСК\.\
+\
+\*\ \*\ \*\
+\
+«Гиз»\ №\ 287\ —\ 2000\.\Z","the publisher's adverts, imprint or source line after the author's text"
+be-balota,cut_before,0,"\AСЯРГЕЙ\ \ \
+ФАМІН\
+\
+Б\ \ \
+А\ \ \
+Л\ \ \
+О\ \ \
+Т\ \ \
+А\
+\
+ВЫДАНЬНЄ\ ЦБ\ МАЛАДНЯКА\
+\
+МЄНСК\ —\ 1927\
+\
+\*АНАТОЛЬ\*\
+\
+\*ТЫЧЫНА\*\
+\
+СЯРГЕЙ\ ФАМІН\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+БАЛОТА\
+\
+\(ПОЭМА\)\
+\
+Выданьне\ ЦБ\ „Маладняка“\ \ \
+Менск\ —\ 1927\
+\
+Менск\ \ \
+друк\.\ Профтэхшколы\.\ \ \
+Галоўлітбел\ №\ 25557\.\ \ \
+1500\ экз\.\ Зак\.\ №\ 2467\.\
+\
+\*\*БАЛОТА\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+be-balota,drop,1,,the last chapter is a printer's title page or someone else's text
+be-aposhniae-spatkanne,cut_before,0,"\A\*\*УЛАДЫСЛАУ\ ГАЛУБОК\.\*\*\
+\
+\*\*АПОШНЯЕ\ СПАТКАНЬНЕ\*\*\
+\
+ДРАМА\ у\ 4\ АКТАХ\.\
+\
+\*\*ВІЛЬНЯ\*\*\*\*1919\ г\.\*\*\
+\
+\*\*Выдавѐцтва\ Мѐнскага\ Народнага\ Камисарыяту\ Асьвѐты\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+\*\*АПОШНЯЕ\ СПАТКАНЬНЕ\*\*\
+\
+ДРАМА\ у\ 4\ АКТАХ\.\
+\
+\*\*УЛАДЫСЛАВА\ ГАЛУБКА\.\*\*\
+\
+\*\*ВІЛЬНЯ\*\*\*\*1919\ г\.\*\*\
+\
+\*\*Друкарня\ „Промень“\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+be-bely-vianok,cut_before,0,"\A\*\*ТЭАТРАЛЬНАЯ\ БІБЛІОТЭКА\*\*\
+\
+\*\*УЛ\.\ ГАЛУБОК\*\*\
+\
+\*\*БЕЛЫ\ \ \
+ВЯНОК\*\*\
+\
+\*\*БЕЛАРУСКАЕ\ ДЗЯРЖАЎНАЕ\ ВЫДАВЕЦТВА\*\*\
+\
+\*М\.\ Гусеў\*\
+\
+Ул\.\ ГАЛУБОК\
+\
+БЕЛЫ\ ВЯНОК\
+\
+ДРАМА\ ў\ 1\-м\ АКЦЕ\
+\
+З\ ЖЫЦЬЦЯ\ ЗАХОДНЯЙ\ БЕЛАРУСІ\
+\
+БЕЛАРУСКАЕ\ ДЗЯРЖАЎНАЕ\ ВЫДАВЕЦТВА\
+\
+МЕНСК\
+\
+1929\
+\
+Надрукавана\ ў\ друкарні\ \ \
+Беларускага\ Дзяржаўнага\ \ \
+\(—\)\ Выдавецтва\ \(—\)\ \ \
+Заказ\ №\ 110\.\ —\ 2000\ экз\.\ \ \
+Галоўлітбел\ №\ 1482\.","the printer's title page, imprint and other front matter that is not the author's text"
+be-bely-vianok,cut_from,0,\*\*Цана\ 25\ к\.\*\*\Z,"the publisher's adverts, imprint or source line after the author's text"
+be-krab,cut_before,0,"\A\*\*БЕЛДЗЯРЖВЫДАВЕЦТВА\*\*\
+\
+\*\*ТЭАТРАЛЬНАЯ\ \ \
+БІБЛІОТЭКА\*\*\
+\
+\*\*У\.\ ГАЛУБОК\*\*\
+\
+КРАБ\
+\
+У\.\ ГАЛУБОК\
+\
+КРАБ\
+\
+ДРАМА\ Ў\ ПЯЦІ\ АКТАХ\
+\
+БЛАРУСКАЕ\ ДЗЯРЖАЎНАЕ\ ВЫДАВЕЦТВА\ \ \
+МЕНСК\ —\ 1930\
+\
+Заказ\ №\ 396\.\
+\
+3\.000\ экз\.\(2⅛\ арк\.\)\.\
+\
+Галоўлітбел\ №\ 826\.\
+\
+\*\ \*\ \*\
+\
+Друкарня\ Беларускага\ Дзяржаўнага\ Выдавецтва\.","the printer's title page, imprint and other front matter that is not the author's text"
+be-krab,cut_from,4,\*\*ЦАНА\ 60\ кап\.\*\*\Z,"the publisher's adverts, imprint or source line after the author's text"
+be-kalis,cut_before,0,"\AФранцішк\ Алехновіч\.\
+\
+\*\*КАЛІСЬ\.\*\*\
+\
+СЦЭНІЧНЫ\ АБРАЗОК\ у\ 2\-х\ АКТАХ\.\
+\
+\*\*ВІЛЬНЯ\*\*\*\*1919\.\*\*\
+\
+\*\*Выдаве́цтва\ Ме́нскага\ Народнага\ Камісарыяту\ Асьве́ты\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+Францішак\ Алехновіч\.\
+\
+\*\*КАЛІСЬ\.\*\*\
+\
+СЦЭНІЧНЫ\ АБРАЗОК\ у\ 2\-х\ АКТАХ\.\
+\
+\*\*ВІЛЬНЯ\*\*\*\*1919\.\*\*\
+\
+\*\*ДРУКАРНЯ\ „ПРАМЕНЬ“\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+be-kalis,cut_from,1,"\*\*Цана\ 75\ капеек\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+\*Склад\ у\ „Беларускага\ Выдавецкага\ Таварыства“:\ Вільня,\ Вастрабрамская,\ №\ 9\.\*\
+\
+\*Можна\ купляць\ у\ кнігарні\ „Бел\.\ Выд\.\ Т\-ва“:\ Вільня,\ Завальная,\ №\ 7\.\*\Z","the publisher's adverts, imprint or source line after the author's text"
+be-dumki,cut_before,0,"\A\*\*Думкі\*\*\ \ \
+Абразок\ \ \
+\*1928\ год\*\ \ \
+\*Крыніца:\ Студэнская\ Думка\.\ —\ Студзень—люты\ 1928\.\ —\ №1\ \(8\)\.\ —\ С\.\ 25—26\*\
+\
+\*ФР\.\ ГРЫШКЕВІЧ\.\*\
+\
+\*\ \*\ \*\
+\
+\*\*ДУМКІ\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+be-pabratsimtsy-i-vialikaia-shyshka,drop,3,,the last chapter is a printer's title page or someone else's text
+be-pabratsimtsy-i-vialikaia-shyshka,cut_before,0,"\A\*ВІЛЕНСКАЕ\ ВЫДАВЕЦТВА\ Б\.\ А\.\ КЛЕЦКІНА\*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+ЯЗЭП\ НАРЦЫЗАЎ…\
+\
+\*\ \*\ \*\
+\
+\*\*\*ВЯЛІКАЯ\ ШЫШКА\*\*\*\
+\
+\*\ \*\ \*\
+\
+\*рыс\.\ Я\.\ Нарцызаў\*\
+\
+ЯЗЭП\ НАРЦЫЗАЎ…\
+\
+\*\*ПАБРАЦІМЦЫ\*\*\
+\
+\*\*і\*\*\
+\
+\*\*ВЯЛІКАЯ\ ШЫШКА\*\*\
+\
+1\-я\ ЧАСЬЦЬ\ ПОВЕСЬЦІ:\
+\
+ВАР’ЯТ\ БЕЗ\ ВАР’ЯЦТВА\
+\
+ВІЛЬНЯ\ 1923\ \ \
+«ВІЛЕНСКАЕ\ ВЫДАВЕЦТВА»\ Б\.\ А\.\ КЛЕЦКІНА\ \ \
+БЕЛАРУСКІ\ АДДЗЕЛ\.\
+\
+\*\ \*\ \*\
+\
+Друкарня\ „Віленскага\ Выдавецтва“\ Б\.\ А\.\ Клецкін,\ Вільня,\ М\.\-Сьцяпанаўская,\ 23\.","the printer's title page, imprint and other front matter that is not the author's text"
+be-biarozy,cut_before,0,"\A\*\*Бярозы\*\*\ \ \
+\*1930\*\ \ \
+\*Крыніца:\ Скрыжалі\ памяці\.\ Кніга\ другая\ \-\ с\.\ 313\*","the printer's title page, imprint and other front matter that is not the author's text"
+be-zakakhanaia,cut_before,0,"\A\*\*Закаханая\*\*\ \ \
+Апавяданьне\ \ \
+\*1927\ год\*\ \ \
+\*Крыніца:\ «Родныя\ гоні»\ —\ Чэрвень\ 1927\.\ —\ Кніжка\ 4\*\
+\
+А\.\ С\.\
+\
+\*\*Закаханая\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+be-u-chasy-vainy,cut_before,0,"\A\*\*У\ часы\ вайны\*\*\ \ \
+\*Крыніца:\ Белоруская\ рада,\ 1917\.\ —\ №9\ —\ с\.\ 1\*","the printer's title page, imprint and other front matter that is not the author's text"
+be-asvabadzitseliam-i-z-toha-i-z-druhoha-boku,cut_before,0,"\A\*\*«Асвабадзіцелям»\ і\ з\ тога\ і\ з\ другога\ боку\*\*\ \ \
+Верш\ \ \
+\*1921\ год\*\ \ \
+\*Крыніца:\ Часопіс\ «Наша\ Думка»,\ №\ 27,\ 8\ ліпеня\ 1921\ г\.,\ б\.\ 3\*","the printer's title page, imprint and other front matter that is not the author's text"
+be-pernik,cut_from,0,"\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+Druk\.\ J\.\ Bajewskiego\ w\ Wilnie,\Z","the publisher's adverts, imprint or source line after the author's text"
+be-da-perapiolki,cut_before,0,"\AГэты\ верш\ Савіч\-Заблоцкі\ даслаў\ у\ 1873\ роцы\ рэдактару\ часопіса\ «Вестник\ Европы»\ М\.\ Стасюлевічу,\ думаючы\ надрукаваць\ яго\.","the printer's title page, imprint and other front matter that is not the author's text"
+be-krynitsa,cut_before,0,\A\*КРЫНІЦА\.\*,"the printer's title page, imprint and other front matter that is not the author's text"
+be-kazka-parvalasia,cut_before,0,"\A\*\*Казка\ парвалася…\*\*\ \ \
+Абразок\ \ \
+\*1927\ год\*\ \ \
+\*Крыніца:\ Родныя\ гоні\.\ —\ Май\ 1927\.\ —\ Кніжка\ 3\.\ —\ С\.\ 6—7\*\
+\
+ПАЛАЧАНКА\.\
+\
+\*\*Казка\ парвалася…\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+be-nia-vylechyla,cut_before,0,"\A\*\*Ня\ вылечыла…\*\*\ \ \
+Апавяданьне\ \ \
+\*1927\ год\*\ \ \
+\*Крыніца:\ Родныя\ гоні\.\ —\ Красавік\ 1927\.\ —\ Кніжка\ 2\.\ —\ С\.\ 6—10\*\
+\
+ПАЛАЧАНКА\.\
+\
+\*\*Ня\ вылечыла…\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+be-khvaravity,cut_before,0,"\A\*\*Хваравіты\*\*\ \ \
+Апавяданьне\ \ \
+\*1927\ год\*\ \ \
+\*Крыніца:\ Родныя\ гоні\.\ —\ Ліпень—Жнівень\ 1927\.\ —\ Кніжка\ 5\.\ —\ С\.\ 5—6\*\
+\
+ПАЛАЧАНКА\.\
+\
+Хваравіты\.","the printer's title page, imprint and other front matter that is not the author's text"
+be-belorusskii-nyshchenskii-lazar,cut_before,0,"\A\*1906\ год\*\ \ \
+\*Крыніца:\ Живая\ Старина\.\ —\ 1906\.\ —\ Выпускъ\ II\.\ —\ С\.\ 109—114\*","the printer's title page, imprint and other front matter that is not the author's text"
+be-hod-belarusa,drop_work,0,,"not the author's text, or nothing of the author's text is left once the printer's pages go"
+be-pisaravy-imianiny,cut_before,0,"\A\*\*ЎЛАДЫСЛАЎ\ \ \
+ГАЛУБОК\*\*\
+\
+Пісаравы\ \ \
+імяніны\
+\
+комэдыя\ \ \
+у\ 1м\
+\
+акце\
+\
+\*\*ВЫДАНЬНЕ\ \ \
+ЦБ\ МАЛАДНЯКА\*\*\
+\
+А\
+\
+\*\*МЕНСК\ —\ 1927\*\*\
+\
+Т\
+\
+УЛАДЫСЛАЎ\ ГАЛУБОК\
+\
+ПІСАРАВЫ\ ІМЯНІНЫ\
+\
+КОМЭДЫЯ\ Ў\ 1\ АКЦЕ\
+\
+ВЫДАНЬНЕ\ ЦБ\ „МАЛАДНЯКА“\
+\
+МЕНСК\ —\ 1927\
+\
+Галоўлітбел\ №\ 24058\.\
+\
+У\ ліку\ 3000\ экз\.\
+\
+\*\ \*\ \*\
+\
+2\ друкарня,\ зак\.\ №\ 1374\.","the printer's title page, imprint and other front matter that is not the author's text"
+be-synok,cut_before,0,"\A\*\*„СЫНО̀КЪ!“\*\*\
+\
+РАЗКАЗЪ\ ЗЪ\ ПРАЎДЗИВАГО\ ЗДАРЕННЯ\.\
+\
+\*\*УСИМЪ\ БАЦЬКА̀МЪ\ И\ ДЗѢ́ЦЯМЪ\ ДЛЯ\ ПЯРАСТРО̀Г͆И\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*Падаў\*\*\
+\
+\*А\.\ Ј\.\*\
+\
+С\.\-ПЕТЕРБУРГ͆Ъ\.\ \ \
+Типографія\ Е\.\ А\.\ Евдокимова\.\ Троицкая\ ул\.,\ №\ 18\.\ \ \
+1895\ ро̀ку\.\
+\
+\*\*„СЫНО̀КЪ!“\*\*\
+\
+РАЗКАЗЪ\ ЗЪ\ ПРАЎДЗИВАГО\ ЗДАРЕННЯ\.\
+\
+\*\*УСИМЪ\ БАЦЬКА̀МЪ\ И\ ДЗѢ́ЦЯМЪ\ ДЛЯ\ ПЯРАСТРО̀Г͆И\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*Падаў\*\*\
+\
+\*A\.\ J\.\*\
+\
+С\.\-ПЕТЕРБУРГ͆Ъ\.\ \ \
+Типографія\ Е\.\ А\.\ Евдокимова\.\ Троицкая\ ул\.,\ №\ 18\.\ \ \
+1895\ ро̀ку\.\
+\
+Дозволено\ цензурою\.\ С\.\-Петербургъ,\ 12\-го\ апрѣля\ 1895\ г\.\
+\
+\*\*„СЫНО̀КЪ!“\*\*\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+be-synok,cut_from,0,Цѣна\ 5\ капѣякъ\.\Z,"the publisher's adverts, imprint or source line after the author's text"
+be-mikolava-haspadarka,cut_before,0,"\A\*\*ДЗЯРКАЧ\*\*\
+\
+\*\*МІКОЛАВА\ \ \
+ГАСПАДАРКА\*\*\
+\
+\*\*АГРО\-ПОЭМА\*\*\
+\
+\*\ \*\ \*\
+\
+\*В\.\ ЛІТКО\*\
+\
+\*\*БЕЛАРУСКАЕ\ ДЗЯРЖАЎНАЕ\ \ \
+ВЫДАВЕЦТВА\ МЕНСК\ 1927\*\*\
+\
+А\.\ ДЗЯРКАЧ\
+\
+МІКОЛАВА\ ГАСПАДАРКА\
+\
+АГРО\-ПОЭМА\
+\
+БЕЛАРУСКАЕ\ ДЗЯРЖАЎНАЕ\ ВЫДАВЕЦТВА\
+\
+МЕНСК\ ——\ 1927\
+\
+БДВ\ №\ 265\.\
+\
+Галоўлітбел\ №\ 25191\.\
+\
+\*\ \*\ \*\
+\
+1\-ая\ дзярж\.\ друк\.\ Заказ\ №\ 338\.\ У\ ліку\ 3\.000\ экз\.","the printer's title page, imprint and other front matter that is not the author's text"
+be-mikolava-haspadarka,cut_from,0,"\*\*Кнігапіс\ сялянскай\ бібліотэкі\.\*\*\
+\
+Цана\
+\
+\*\*Ажгірэй\.\*\*\ Культура\ бульбы\
+\
+10\
+\
+к\.\
+\
+\*\*Бараноўскі\ А\.\*\*\ Змаганьне\ з\ пажарамі\
+\
+20\
+\
+„\
+\
+\*\*Бугаёў\ З\.\*\*\ Буракі,\ бручка\ і\ рэпа\ ў\ полі\
+\
+6\
+\
+„\
+\
+\*\*Бурштэйн\.\*\*\ Гадоўля\ саду\
+\
+20\
+\
+„\
+\
+\*\*Выкочка\ і\ Крывіцкі\.\*\*\ Як\ палепшыць\ пяшчаную\ глебу\.\
+\
+8\
+\
+„\
+\
+\*\*Грабоўскі\ Я\.\*\*\ Аб\ насеньні\.\ Як\ і\ чым\ палепшыць\ насеньне\
+\
+8\
+\
+„\
+\
+\*\*Драгілёў\.\*\*\ Шкоднікі\ нашых\ палёў\
+\
+5\
+\
+„\
+\
+\*\*Журык\.\*\*\ Як\ у\ Даніі\ кормяць\ кароў\
+\
+8\
+\
+„\
+\
+\*\*Жыван\ В\.\*\*,\ агроном\.\ Культура\ кармавых\ кораньплодаў\.\
+\
+20\
+\
+„\
+\
+\*\*Калікінскі\ Л\.\*\*,\ агроном\.\ Лубін\ і\ яго\ культура\
+\
+—\
+\
+„\
+\
+\*\*Каралёў\.\*\*\ Як\ весьці\ зямельныя\ спрэчкі\
+\
+10\
+\
+„\
+\
+\*\*Кацаураў\ М\.\*\*\ Аб\ плодазьмене\
+\
+6\
+\
+„\
+\
+\*\*„\*\*\ Угнаеньне\ глебы\
+\
+8\
+\
+„\
+\
+\*\*„\*\*\ Дагляд\ за\ пасевамі\
+\
+10\
+\
+„\
+\
+\*\*„\*\*\ Як\ жыве\ і\ прарастае\ насеньне\
+\
+8\
+\
+„\
+\
+\*\*„\*\*\ Жыта\ і\ пшаніца\
+\
+10\
+\
+„\
+\
+\*\*„\*\*\ Ячмень,\ авёс,\ проса,\ грэчка\ i\ кукуруза\
+\
+15\
+\
+„\
+\
+\*\*Кацаураў\ М\.\*\*\ Бульба\ і\ кораньплоды\
+\
+10\
+\
+„\
+\
+\*\*Кудзелька\.\*\*\ Каноплі\ і\ іх\ вартасьць\ у\ сялянскай\ гаспадарцы\
+\
+8\
+\
+„\
+\
+\*\*Ластоўскі\ П\.\*\*\ Малочныя\ таварыствы\
+\
+5\
+\
+„\
+\
+\*\*Мароваў\*\*,\ агроном\.\ Пажніўныя\ расьліны\ —\ два\ ўраджаі\ з\ поля\
+\
+5\
+\
+„\
+\
+\*\*Місючэнка\ Т\.\*\*\ Рахунак\ —\ аснова\ гаспадаркі\
+\
+10\
+\
+„\
+\
+\*\*„\*\*\ Мэліорацыйныя\ таварыствы\ і\ карысьць\ ад\ іх\
+\
+12\
+\
+„\
+\
+\*\ \*\ \*\
+\
+\*\*Жывёлагадоўля\.\*\*\
+\
+\*\*Кацаураў\ М\.\*\*,\ агроном\.\ Быдла\.\ Гутарка\ аб\ тым,\ як\ гадаваць\ быдла\
+\
+15\
+\
+„\
+\
+\*\*Кацаураў\ М\.\*\*,\ агроном\.\ Конь\.\ Гутарка\ аб\ тым,\ як\ купляць\ і\ гадаваць\ коняй\.\ \(Распрадана\)\
+\
+26\
+\
+„\
+\
+\*\*Серада\ І\.\*\*,\ вэт\.\ доктар\.\ Заразьлівыя\ хваробы\ свойскае\ жывёлы\
+\
+15\
+\
+„\
+\
+\*\*Серада\ І\.\*\*,\ вэт\.\ доктар\.\ Сьвіньня\ —\ скарбніца\ гаспадара\
+\
+10\
+\
+„\
+\
+\*\*Серада\ І\.\*\*\ Першая\ дапамога\ хворай\ жывёле\
+\
+35\
+\
+„\
+\
+\*\*„\*\*\ Як\ трэба\ каваць\ коні\
+\
+20\
+\
+„\
+\
+\*\ \*\ \*\
+\
+\*\*Політычная\ і\ антырэлігійная\.\*\*\
+\
+\*\*Бядуля\ З\.\*\*\ Вера,\ паншчына\ і\ воля\ ў\ беларускіх\ народных\ песьнях\ і\ казках\
+\
+60\
+\
+„\
+\
+\*\*Дыкштэйн\.\*\*\ Хто\ чым\ жыве\
+\
+15\
+\
+„\
+\
+\*\*Зайцаў\ А\.\*\*\ Важная\ пастанова\ партыі\ аб\ сялянскай\ гаспадарцы\
+\
+10\
+\
+„\
+\
+\*\*Зайцаў\ А\.\*\*\ Падаткі\ і\ куды\ яны\ ідуць\
+\
+8\
+\
+„\
+\
+\*\*Зіноўеў\ Г\.\*\*\ Як\ бальшавікі\ будуюць\ дзяржаву\ рабочых\ і\ сялян\
+\
+—\
+\
+\*\*Ігнацьцеў\ В\.\*\*\ Што\ такое\ СССР\
+\
+30\
+\
+„\
+\
+\*\*Капітонаў\ І\.\*\*\ Што\ павінны\ рабіць\ комуністыя\ на\ вёсцы\
+\
+8\
+\
+„\
+\
+\*\*Сьцяпанаў\ І\.\*\*\ Аб\ таінстве\ сьвятога\ прычасьця\
+\
+10\
+\
+„\
+\
+\*\*„\*\*\ Чыя\ вера\ правідловая\ і\ які\ бог\ праўдзівы\
+\
+5\
+\
+„\
+\
+\*\*Шастакоў\.\*\*\ Што\ дала\ сялянам\ Кастрычнікавая\ рэволюцыя\
+\
+8\
+\
+„\
+\
+\*\*Шыпіла\ І\.\*\*\ Што\ кожны\ селянін\ павінен\ ведаць\ аб\ коопэрацыі\
+\
+10\
+\
+„\
+\
+\*\ \*\ \*\
+\
+\*\*Мэдычная\.\*\*\
+\
+\*\*Былінскі\ С\.\*\*,\ доктар\.\ Трахома\ і\ сьлепата\
+\
+5\
+\
+„\
+\
+\*\*„\*\*\ „\ Як\ ратавацца\ ад\ заразы\
+\
+5\
+\
+„\
+\
+\*\*„\*\*\ „\ Гутаркі\ пра\ жаночыя\ хваробы\
+\
+12\
+\
+„\
+\
+\*\*Рак\ С\.\*\*\ Страшны\ вораг\ \(Кніжка\ аб\ гарэлцы\)\
+\
+12\
+\
+„\
+\
+\*\*Трамповіч\ П\.\*\*,\ доктар\.\ Балотная\ трасца\
+\
+30\
+\
+„\
+\
+\*\*Фурс\ Н\.\*\*,\ доктар\.\ Сухоты\ і\ барацьба\ з\ імі\
+\
+5\
+\
+„\
+\
+\*\*„\*\*\ „\ Кароста,\ паршы\ і\ вашывасьць\
+\
+6\
+\
+„\
+\
+\*\*Цьвікевіч\ Ів\.\*\*,\ доктар\.\ Гадаваньне\ грудных\ дзяцей\
+\
+10\
+\
+„\
+\
+\*\*„\*\*\ „\ Парады\ цяжарным\
+\
+8\
+\
+„\
+\
+\*\*„\*\*\ „\ Як\ усьцерагчыся\ ад\ сыфілісу\
+\
+10\
+\
+„\
+\
+\*\ \*\ \*\
+\
+\*\*Прырода,\ чалавек,\ навука\ і\ тэхніка\.\*\*\
+\
+\*\*Вагнэр\ Ю\.\*\*\ Апавяданьні\ аб\ вадзе\
+\
+25\
+\
+„\
+\
+\*\*Гарабурда\ К\.\*\*\ Як\ стварыўся\ сьвет\ і\ зямля\
+\
+20\
+\
+„\
+\
+\*\*Гарбацэвіч\ Л\.\*\*\ Гісторыя\ чыгункі\
+\
+50\
+\
+„\
+\
+\*\*Грэмяцкі\.\*\*\ Першыя\ людзі\ на\ зямлі\
+\
+—\
+\
+\*\*Кудраўскі\*\*,\ проф\.\ Як\ жылі\ людзі\ ў\ даўныя\ часы\
+\
+40\
+\
+„\
+\
+\*\*Лункевіч\ В\.\*\*\ Грозныя\ зьявы\ і\ цуды\ прыроды\
+\
+12\
+\
+„\
+\
+\*\*„\*\*\ Неба\ і\ зоры\
+\
+10\
+\
+„\
+\
+\*\*„\*\*\ Электрычнасьць,\ маланка\ i\ гром\
+\
+10\
+\
+„\
+\
+\*\*Львоў\ Ул\.\*\*\ Каменны\ вугаль\
+\
+10\
+\
+„\
+\
+\*\*„\*\*\ Соль\ і\ яе\ здабываньне\
+\
+15\
+\
+„\
+\
+\*\*„\*\*\ Там,\ дзе\ пануе\ нафта\
+\
+20\
+\
+„\
+\
+\*\*Раманоўскі\ А\.\*\*\ Пісьмо\ і\ кніга\.\ ч\.\ I\
+\
+15\
+\
+„\
+\
+\*\ \*\ \*\
+\
+\*\*Мастацкая\.\*\*\
+\
+\*\*Бялуля\ З\.\*\*\ Выбраныя\ апавяданьні\
+\
+25\
+\
+„\
+\
+\*\*Галубок\ Ул\.\*\*\ Суд\
+\
+20\
+\
+„\
+\
+\*\*Гартны\ Ц\.\*\*\ Выбраныя\ апавяданьні\
+\
+15\
+\
+„\
+\
+\*\*Дзяркач\ А\.\*\*\ Пра\ папоў,\ пра\ дзякоў,\ пра\ сялян\-мужыкоў\
+\
+10\
+\
+„\
+\
+\*\*Купала\ Янка\.\*\*\ Апавяданьні\ вершам,\ кн\.\ I\
+\
+—\
+\
+\*\*„\*\*\ „\ „\ кн\.\ II\
+\
+25\
+\
+„\
+\
+\*\*Чарот\ Міхась\.\*\*\ Выбраныя\ апавяданьні\
+\
+—\
+\
+\*\ \*\ \*\
+\
+\*\*Цана\ 25\ кап\.\*\*\Z","the publisher's adverts, imprint or source line after the author's text"
+be-muzyka-tsvileuski,cut_before,0,"\A\*\*В\.\ СТАШЭЎСКІ\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*МУЗЫКА\ ЦЬВІЛЕЎСКІ\*\*\
+\
+\*\*Комэдыя\ ў\ 2\-х\ дзеях\ \(3\-х\ карцінах\)\*\*\
+\
+СЯЛЯНСКІ\ ТЭАТР\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+В\.\ СТАШЭЎСКІ\
+\
+МУЗЫКА\ \ \
+ЦЬВІЛЕЎСКІ\
+\
+Комэдыя\ ў\ 2\-х\ дзеях\ \(3\-х\ карцінах\)\
+\
+БЕЛАРУСКАЕ\ ДЗЯРЖАЎНАЕ\ ВЫДАВЕЦТВА\
+\
+МЕНСК\ —\ 1928\
+\
+Заказ\ №\ 201\.\
+\
+У\ ліку\ 2\.000\ экз\.\
+\
+Галоўлітбел\ №\ 491\.\
+\
+\*\ \*\ \*\
+\
+Профтэхшкола\ Беларускага\ Дзярж\.\ Выд\-ва\.","the printer's title page, imprint and other front matter that is not the author's text"
+be-muzyka-tsvileuski,cut_from,3,"\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+\*\*КНІГІ\ ТАГО\-Ж\ АЎТАРА\*\*\
+\
+Цана\
+\
+\*\ \*\ \*\
+\
+\*\*Цана\ 25\ кап\.\*\*\Z","the publisher's adverts, imprint or source line after the author's text"
+be-chary-pershae-liubovi,cut_before,0,"\A\*\*Чары\ першае\ любові\*\*\ \ \
+Апавяданьне\ \ \
+\*1927\ год\*\ \ \
+\*Крыніца:\ Родныя\ гоні\.\ —\ Чэрвень\ 1927\.\ —\ Кніжка\ 4\.\ —\ С\.\ 4—7\*\
+\
+ПАЛАЧАНКА\.\
+\
+\*\*Чары\ першае\ любові\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+be-travitsa-brat-siastrytsa,cut_before,0,"\A\*\*Травіца\ брат\-сястрыца\*\*\ \ \
+Паэма\ \ \
+\*1857\*\ \ \
+\*Крыніца:\ Беларусь\.\ 1945,\ №\ 11,\ 12\*\
+\
+Арыгінал\ лацінскімі\ літарамі","the printer's title page, imprint and other front matter that is not the author's text"
+be-khalimon-na-karanatsyi,cut_before,0,\AАрыгінал\ лацінскімі\ літарамі\.\ Гл\.\ таксама\ Недрукаваныя\ творы\ В\.\ Дуніна\-Марцінкевіча\.,"the printer's title page, imprint and other front matter that is not the author's text"
+be-mikodam,cut_before,0,"\A\*\*Mikodam\*\*\ \ \
+Апавяданьне\ \ \
+\*1914\ год\*\ \ \
+\*Крыніца:\ Biełarus\.\ —\ 13—20\ Lutaho\ 1914\.\ —\ №7\.\ —\ С\.\ 2—3;\ —\ №8\.\ —\ С\.\ 2—3\*\
+\
+\*\*Mikodam\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+be-mister-minister,cut_before,0,"\A\*\*ФРАНЦІШАК\ АЛЯХНОВІЧ\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+\*\*ПАН\ МІНІСТАР\*\*\
+\
+КАМЭДЫЯ\ У\ 3\-х\ АКТАХ\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+ВЫДАНЬНЕ\ ГАЗЭТЫ\ „ГОЛАС\ БЕЛАРУСА“\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+Друкарня\ С\.\ Бэкэра\.\ Вільня,\ Субач\ 2\.\
+\
+1924\.\
+\
+\*\*ФРАНЦІШАК\ АЛЯХНОВІЧ\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*ПАН\ МІНІСТАР\*\*\
+\
+КАМЭДЫЯ\ У\ 3\-х\ АКТАХ\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+ВЫДАНЬНЕ\ ГАЗЭТЫ\ „ГОЛАС\ БЕЛАРУСА“\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+Друкарня\ С\.\ Бэкэра\.\ Вільня,\ Субач\ 2\.\
+\
+1924\.","the printer's title page, imprint and other front matter that is not the author's text"
+be-shadows,cut_before,0,"\A\*\*Францішк\ Аляхновіч\.\*\*\
+\
+\*\*Цені\*\*\
+\
+Драма\ ў\ 3\-х\ актах\.\
+\
+\*\*Друкарня\ інвалідаў,\*\*\ \ \
+\*\*Менск,\ 1920\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+be-shadows,cut_from,2,"З\ дазв\.\ васков\.\ цэнзуры\.\
+\
+Менск\.\ Друкарня\ Інвалідаў\.\Z","the publisher's adverts, imprint or source line after the author's text"
+be-the-barrow,drop_work,0,,"not the author's text, or nothing of the author's text is left once the printer's pages go"
+be-the-chase,cut_before,0,"\A\*\*Пагоня\ \*\(пасьмертны\ верш\)\*\*\*\ \ \
+Верш\ \ \
+\*1917\*\ \ \
+\*Крыніца:\ Вольная\ Беларусь,\ 1917,\ №32\*\
+\
+Іншыя\ публікацыі\ гэтага\ твора:\ Пагоня\ \(Багдановіч\)","the printer's title page, imprint and other front matter that is not the author's text"
+be-the-eternal-song,cut_before,0,"\AВЫДАНЬНЕ\ А\.\ ГРЫНЕВІЧА\.\
+\
+\*\*Янка\ Купала\.\*\*\
+\
+\*\*АДВЕЧНАЯ\ ПЕСЬНЯ\*\*\
+\
+у\ XII\-ці\ праявах\.\
+\
+ПЕЦЯРБУРГ\.\
+\
+1910\.\
+\
+\*\*Янка\ Купала\.\*\*\
+\
+\*\*АДВЕЧНАЯ\ ПЕСЬНЯ\*\*\
+\
+У\ XII\ ПРАЯВАХ\.\
+\
+Пецярбург\.\
+\
+1910\.\
+\
+ПРАЯВЫ:\
+\
+\*\ \*\ \*\
+\
+Друкарня\ Пенткоўскаго,\ В\.\ Падяческая,\ 22\.","the printer's title page, imprint and other front matter that is not the author's text"
+be-the-land,cut_before,0,"\AКУЗЬМА\ ЧОРНЫ\
+\
+ЗЯМЛЯ\
+\
+РОМАН\
+\
+БЕЛАРУСКАЕ\ ДЗЯРЖАЎНАЕ\ ВЫДАВЕЦТВА\
+\
+КУЗЬМА\ ЧОРНЫ\
+\
+ЗЯМЛЯ\
+\
+РОМАН\ У\ ТРОХ\ ЧАСТКАХ\
+\
+БЕЛАРУСКАЕ\ ДЗЯРЖАЎНАЕ\ ВЫДАВЕЦТВА\
+\
+МЕНСК\ —\ 1928\
+\
+Друкавана\ ў\ друк\.\ ФЗВ\ \ \
+Беларуск\.\ Дзярж\.\ Выд\-ва\.\ \ \
+У\ ліку\ 3\.000\ экз\.\ Зак\.\ 426\.\ \ \
+Галоўлітбел\ 1522\.","the printer's title page, imprint and other front matter that is not the author's text"
+be-the-land,cut_from,5,"\*\*КНІГІ\ ТАГО\-Ж\ АЎТАРА\*\*\
+\
+Срэбра\ жыцьця\ —\ кніжка\ апавяданьняў\.\
+\
+Хвоі\ гавораць„„\
+\
+Апавяданьні„„\
+\
+Па\ дарозе„„\
+\
+Пачуцьці„„\
+\
+Вецер\ і\ пыл\ —\ роман\ \(рыхтуецца\ да\ друку\)\.\
+\
+Верасьнёвыя\ зоры\ —\ кн\.\ апавяданьняў\ друкуецца\.\Z","the publisher's adverts, imprint or source line after the author's text"
+be-the-scattered-nest,cut_before,0,"\AЯнка\ Купала\.\
+\
+\*\*РАСКІДАНАЕ\ ГНЯЗДО\.\*\*\
+\
+ДРАМА\ у\ 5\-х\ АКТАХ\.\
+\
+\*\*ВІЛЬНЯ\*\*\*\*1919\.\*\*\
+\
+\*\*Выдаве́цтва\ Ме́нскага\ Камісарыяту\ Асьве́ты\.\*\*\
+\
+Янка\ Купала\.\
+\
+\*\*РАСКІДАНАЕ\ ГНЯЗДО\.\*\*\
+\
+ДРАМА\ у\ 5\-цёх\ АКТАХ\.\
+\
+\*\*ВІЛЬНЯ\*\*\ \ \*\*1919\.\*\*\
+\
+\*\*ДРУКАРНЯ\ „ПРАМЕНЬ“\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+be-the-scattered-nest,cut_from,5,"\*\*Цана\ 3\ рублі\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+\*Склад\ у\ „Беларускага\ Выдавецкага\ Таварыства“:\ Вільня,\ Вастрабрамская,\ №\ 9\.\*\
+\
+\*Можна\ купляць\ у\ кнігарні\ „Бел\.\ Выд\.\ Т\-ва“:\ Вільня,\ Завальная,\ №\ 7\.\*\Z","the publisher's adverts, imprint or source line after the author's text"
+bg-mitrofan-and-dormidolski,cut_before,0,"\AДата\ на\ създаване/публикуване:\ 1881,\ Наука,\ 1881,\ №5\-9\.","the printer's title page, imprint and other front matter that is not the author's text"
+br-bilzig,cut_before,0,"\AF\.\ AL\ LAY\
+\
+————\
+\
+BILZIG\
+\
+————\
+\
+Éditions\ de\ la\ Revue\ “\ BUHEZ\ BREIZ\ ”\
+\
+e\ kemper\
+\
+e\ ti\ ad\.\ LE\ GOAZIOU,\ Leorier\
+\
+7,\ streat\ sant\-fransez\
+\
+\*\*1925\*\*\
+\
+BILZIG\
+\
+――――――\
+\
+E\ ti\ an\ Aotr\.\ \*\*AR\ GOAZIOU\*\*,\ leorier,\
+\
+7,\ streat\ Sant\-Fransez\ \(dirag\ ar\ c’hoc’hi\),\
+\
+KEMPER\ \(Penn\-ar\-bed\)\
+\
+e\ kavfet\ da\ brena\ :\
+\
+GWECHALL\-GOZ\ E\ OA…\
+\
+MARVAILHOU\ DASTUMET\
+\
+Gant\ G\.\ MILIN\
+\
+Priz\ :\ 2\.50,\ gant\ ar\ frejou\ kas\ dre\ ar\ post\ :\ 2\.80\
+\
+EUR\ ZAC’HAD\ MARVAILHOU\
+\
+Gant\ Yvon\ CROQ\ \(Eostig\ Kerinek\)\
+\
+Priz\ :\ 20\ real,\ gant\ ar\ frejou\-kas\ dre\ ar\ post\ :\ 5\.60\
+\
+ha\ meur\ a\ leor\ all\ skrivet\ en\ brezoneg\ :\ leoriou\ war\ Istor\ Breiz\ ;\ leoriou\-oferenn,\ leoriou\ war\ al\ labour\-douar,\ hag\ all…\
+\
+\*—\ ALI\ —\*\
+\
+\*Neb\ a\ fell\ d’ezan\ anaout\ an\ holl\ leoriou\ nevez\ brezonek,\ kerkent\ ha\ ma\ ’z\ int\ moullet,\ n’en\ deus\ nemet\ e\ c’houlenn\ digant\ an\ Aotr\.\ Ar\ Goaziou,\ en\ eur\ rei\ d’ezan\ e\ hano\ hag\ e\ chomlec’h\*\ \(adresse\)\*\.\ Kaset\ e\ vezo\ d’ezan\ ar\ c’helou\ evit\ netra,\ kel\ lïes\ gwech\ ma\ vezo\ lakeat\ unan\ e\ gwerz\.\*\
+\
+F\.\ AL\ LAY\
+\
+BILZIG\
+\
+Éditions\ de\ la\ Revue\ “\ BUHEZ\ BREIZ\ ”\
+\
+e\ kemper\
+\
+e\ ti\ ad\.\ LE\ GOAZIOU,\ Leorier\
+\
+7,\ streat\ sant\-fransez\
+\
+1925\
+\
+\*Moullet\ a\ zo\ bet\ ivez\*\
+\
+c’houezek\ leor\ war\ baper\ Holland\
+\
+niverennet\ eus\ a\ 1\ da\ 16\
+\
+BILZIG\
+\
+————","the printer's title page, imprint and other front matter that is not the author's text"
+br-bilzig,cut_from,2,"Pourvoullet\ gant\
+\
+Ti\-moullerez\
+\
+«\ La\ Dépêche\ de\ Brest\ »\
+\
+25,\ rue\ Jean\ Macé\
+\
+ar\ viz\ Mezeven\ 1925\Z","the publisher's adverts, imprint or source line after the author's text"
+br-the-bombard-of-cornouaille,cut_before,0,"\ABOMBARD\ KERNE\
+\
+JABADAO\ HA\ KANIRI\
+\
+POÉSIES\ BRETONNES\
+\
+DE\
+\
+M\.\ PROSPER\ PROUX\
+\
+AVEC\
+\
+Traduction\ française\ en\ regard\
+\
+\*\*GUINGAMP\*\*\
+\
+IMPRIMERIE\ P\.\ LE\ GOFFIC\
+\
+1866","the printer's title page, imprint and other front matter that is not the author's text"
+ca-a-christmas-tale,cut_before,0,"\AAPELES·MESTRES\
+\
+QÜENTO\
+\
+DE\ \ NADAL\
+\
+PUBLICACIONS\ \ \
+TEATRALIA\
+\
+QÜENTO\ DE\ NADAL\
+\
+BIBLIOTECA\ \ \
+TEATRALIA\
+\
+\*\*APELES\ MESTRES\*\*\
+\
+\*\*QÜENTO\*\*\ \ \
+\*\*QÜ\*\*\ DE\ NADAL\
+\
+en\ dos\ actes\.\
+\
+—TEATRE\ PER\ INFANTS—\
+\
+1909\
+\
+\*Aquesta\ obra\ va\ ser\ estrenada\ a\ Barcelona\ el\ día\ 22\ de\ Decembre\ de\ 1908\ per\ la\*\ Nova\ Empresa\ de\ Teatre\ Catalá\ \*\(Teatre\ Novetats\)\ baix\ la\ direcció\ de\ D\.\ Adriá\ Gual\*\.\
+\
+\*L'execució\ va\ ésser\ a\ càrrech\ dels\ actors\*\ Sra\.\ Martínez,\ Sr\.\ Puiggarí,\ Srta\.\ Fremont,\ Sras\.\ Verdier,\ Santolaria,\ nen\ Tressols,\ Sr\.\ Sirvent,\ Srta\.\ Doménech,\ Sra\.\ Masriera,\ Srtas\.\ Molgosa,\ Roldán,\ Srs\.\ Pons,\ Tor,\ Vilallonga,\ Bley,\ Franch\ y\ Marinel·lo\.\
+\
+\*\ \*\ \*\
+\
+Imprempta\ de\ la\ Vda\.\ de\ J\.\ Cunill,\ Universitat,\ 7\.—Barcelona","the printer's title page, imprint and other front matter that is not the author's text"
+ca-a-simpleton-from-the-basket,cut_before,0,"\AMANEL\ RIBOT\ Y\ SERRA\
+\
+\*\*UN\ BENEYT\*\*\
+\
+\*\*DEL\ CABÁS\*\*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+MADRID\ \ \
+Sociedad\ de\ Autores\ Españoles\ \ \
+1914\
+\
+\*\*UN\ BENEYT\ DEL\ CABÁS\*\*\
+\
+JUGUET\ COMICH\ EN\ UN\ ACTE\
+\
+original\ y\ en\ vers\
+\
+per\
+\
+MANEL\ RIBOT\ Y\ SERRA\
+\
+\|\ \|\ \|\
+\
+Estrenat\ ab\ extraordinari\ éxit\ en\ lo\ ""Teatre\ Catalá"",\ instalat\ en\ lo\ de\ ROMEA,\ la\ nit\ del\ 14\ d'octubre\ de\ 1879\
+\
+barcelona\ \ \
+BIBLIOTECA\ «TEATRO\ MUNDIAL»\ \ \
+21\ \-\ Carrer\ de\ Sant\ Pau\ \-\ 21\ \ \
+1914\
+\
+FELIX\ COSTA\ \ \
+impressor\ \ \
+Nou\ de\ la\ Rambla,\ 45","the printer's title page, imprint and other front matter that is not the author's text"
+ca-a-wedding-in-picanya,cut_before,0,"\AUN\ CASAMENT\
+\
+EN\ \ \
+\*\*PICAÑA,\*\*\ \ \
+SARSUELA\ DE\ COSTUMS\ VALENSIANES,\ \ \
+EN\ UN\ ACTE\ Y\ EN\ VERS,\ \ \
+\*\*LLETRA\*\*\ \ \
+DE\ DON\ FRANSISCO\ PALANCA\ Y\ ROCA\ \ \
+Y\ MUSICA\
+\
+\*\*DE\ DON\ CHUAN\ GARCÍA\ Y\ CATALÁ\.\*\*\
+\
+Escrita\ espresament\ pera\ el\ benefisi\ de\ la\ distinguida\ y\ apresiable\ actriz\ \*Dóña\ Fran\*\-\ \ \
+\*sisca\ Pastor\*\.\ Y\ estrend\ en\ lo\ seu\ benefisi\ la\ nit\ del\ 26\ de\ Novembre\ en\ lo\ teatro\ de\ la\
+\
+Prinsesa\ de\
+\
+VALENSIA\.\
+\
+VALENSIA:\ 1859\.\
+\
+IMPRENTA\ DE\ LA\ RECHENERASIÓ\ TIPOGRAFICA,\
+\
+DE\ D\.\ IGNASIO\ BOIX,\
+\
+carrer\ del\ Sagrari\ de\ Senta\ Creu,\ número\ 4\.\
+\
+\*La\ propietat\ de\ la\ lletra\ y\ música\ de\ esta\ sarsuela\ perteneix\ als\ seus\ autors,\ els\ que\ perseguirán\ davánt\ la\ lley\ á\ tot\ el\ que\ sense\ obtindre\ el\ seu\ permis\ la\ representen\ ó\ varien\ el\ títul\.\ La\ part\ editorial\ á\ D\.\ Lluis\ Carbonell,\ encarregat\ esclusiu\ pera\ cobrar\ els\ drets\ que\ á\ la\ mateixa\ li\ perteneixen\ en\ tota\ la\ provinsia\.\*","the printer's title page, imprint and other front matter that is not the author's text"
+ca-batiste-moscatell-or-the-easter-cake,cut_before,0,"\A\*\*CUADRO\ DE\ COSTUMS\*\*\
+\
+\*\*de\ la\*\*\
+\
+\*\*RIBERA\ BAIXA\ DEL\ CHÚQUER,\*\*\
+\
+\*\*titulat\*\*\
+\
+\*\*BATISTE\ MOSCATELL,\*\*\
+\
+\*\*ó\*\*\
+\
+\*\*LA\ MONA\ DE\ PASCUA\.\*\*\
+\
+En\ pròsa\ y\ vèrs\ y\ una\ poqueta\ sòlfa\.\
+\
+\*\*valencia\.\*\*\
+\
+IMPRENTA\ DE\ CHUSEP\ MARIA\ AYOLDI\.\
+\
+1862\.","the printer's title page, imprint and other front matter that is not the author's text"
+ca-doctor-stumper,cut_before,0,"\APompeyus\ Gener\
+\
+DOCTOR\
+\
+STUMPER\ \ \
+Comedia\ filosófica\ humorística\ \ \
+EN\ UN\ ACTE\
+\
+PUBLICACIONS\ \ \
+TEATRALIA\
+\
+\*\*DOCTOR\ STUMPER\*\*\
+\
+\*Castigat\ ridendo\*\ \ \
+\*mores\.\*\
+\
+BIBLIOTECA\ \ \
+TEATRALIA\
+\
+\*\*POMPEYUS\ GENER\*\*\ \ \
+DOCTOR\ \ \
+\*\*STUMPER\*\*\ \ \
+COMEDIA\ HUMORÍSTICA\-FILOSÓFICA\ \ \
+—\ EN\ UN\ ACTE\ —\ \ \
+1909\
+\
+Reservats\ tots\ els\ drets\.\ \ \
+S'ha\ fet\ el\ dipòsit\ que\ mar\-\ \ \
+ca\ la\ lley\
+\
+Imprempta\ de\ la\ Vda\.\ de\ J\.\ Cunill,\ Universitat,\ 7\.\ —\ Barcelona","the printer's title page, imprint and other front matter that is not the author's text"
+ca-dog-and-cat,cut_before,0,"\AGOS\ Y\ GAT\
+\
+PESSA\ CATALANA\ \ \
+EN\ UN\ ACTE\ Y\ EN\ VERS\ \ \
+per\ \ \
+\*\*C\.\ Gumá\*\*\ \ \
+Estrenada\ en\ lo\ \*\*Teatro\ de\ Novedats,\*\*\ la\ nit\ \ \
+DEL\ 13\ DE\ Abril\ DE\ 1886\ \ \
+SEGONA\ EDICIÓ\ \ \
+Preu:\ 4\ rals\ \ \
+BARCELONA\ \ \
+LLIBRERÍA\ ESPANYOLA\ DE\ LOPEZ,\ EDITOR\
+\
+RAMBLA\ DEL\ MITJ,\ NÚMERO\ 20\
+\
+GOS\ Y\ GAT\
+\
+GOS\ Y\ GAT\
+\
+PESSA\ CATALANA,\ EN\ UN\ ACTE\ I\ EN\ VERS,\ \ \
+per\ \ \
+\*\*C\.\ Gumá\*\*\ \ \
+\*Estrenada\ en\ lo\*\ Teatro\ de\ Novedats,\ \*la\ nit\*\ \ \
+del\ 15\ de\ Abril\ de\ 1886\.\ \ \
+\*\*SEGONA\ EDICIÓ\*\*\ \ \
+BARCELONA\ \ \
+LLIBRERÍA\ ESPANYOLA\ DE\ LOPEZ,\ EDITOR\
+\
+RAMBLA\ DEL\ MITJ,\ NÚMERO\ 20","the printer's title page, imprint and other front matter that is not the author's text"
+ca-dog-and-cat,replace,0,"Aquesta obra es propietat del autor.  
+Lo director de la galería PROPIEDADES DE OBRAS DRAMÁTICAS Y ZARZUELAS, D. Ramiro Monfort y Archer, carrer de Basea, 8, segón, es l' encarregat del cobro de drets de propietat, y ab ell deurá enténdres qui vulga representarla.  
+**ACTE ÚNICH**
+
+ => ","lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+ca-ephraim,cut_before,0,"\A\*\*E\.\ Durán,\ Sch\.\ P\.\*\*\
+\
+\*\*Efraïm\*\*\
+\
+\*\*Drama\ en\ tres\ actes\ y\ en\ prosa\*\*\
+\
+Any\ ii\
+\
+Mataró,\ juny\ de\ 1928\
+\
+Núm\.\ 11\
+\
+Biblioteca\ ‟Iluro”\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+Editada\ per\ la\ Casa\ Patuel\
+\
+\*\*E\.\ Duràn,\ Sch\.\ P\.\*\*\
+\
+\*\*\-:\ Efraïm\ :\-\*\*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+Drama\ en\ tres\ actes\ i\ en\ prosa\
+\
+Estrenat\ el\ dia\ 16\ de\ febrer\ de\ 1914,\ en\ el\ teatre\ de\ les\ Escoles\ \ \
+Píes\ de\ Mataró\
+\
+\*\ \*\ \*\
+\
+\*ARTS\ GRÁFIQUES\*\ =\ \*Santa\ Coloma\ de\ Farnés\*\ =\ \*TELEFON\ 538\*\
+\
+Justificació\ del\ tiratge\ N\.º\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+La\ present\ impressió\ d'aquesta\ obra\ és\ propietat\ de\ l'editor\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+ca-flowers-of-the-road,cut_before,0,"\A\*\*FLORS\ DEL\ CAMÍ\*\*\
+\
+\*\*FLORS\ DEL\ CAMÍ\*\*\
+\
+comedia\ en\ un\ acte\ per\
+\
+CELESTÍ\ DUPONT\
+\
+Ab\ una\ ilustració\ musical\
+\
+Aquesta\ comedia\ es\ propietat\ del\ seu\ autor\ y\ ningú\ podrà\ reimprimirla\ ni\ traduirla\ sense'l\ permís\ corresponent\.\
+\
+La\ \*Sociedad\ de\ Autores\ Españoles\*\ està\ encarregada\ de\ cobrar\ els\ drets\ de\ representació\.\
+\
+Queda\ fet\ el\ dipòsit\ que\ marca\ la\ lley\.\
+\
+imprenta\ elzeviriana\ \ \
+rambla\ catalunya,12\ \ \
+———barcelona———","the printer's title page, imprint and other front matter that is not the author's text"
+ca-fresh-eggs,cut_before,0,"\ACADA\ ENTREGA\ UNA\ OBRA\.\ \ \
+UNA\ OBRA\ CADA\ SEMANA\.\ \ \
+ENTREGA\ 8\.ª\
+\
+\*\*SINGLOTS\ POETICHS,\*\*\ \ \
+\*\*AB\ NINOTS\.\*\*\
+\
+CADA\ OBRA\ UN\ SINGLOT\.\ \ \
+CADA\ SINGLOT\ UN\ RAL\.\ \ \
+SINGLOT\ 8\.r\
+\
+\*\ \*\ \*\
+\
+¡OUS\ DEL\ DIA!\
+\
+\*\*SEGONA\ EDICIÓ\.\*\*\
+\
+gatada\ en\ un\ acte,\ en\ vers\ y\ en\ catalá\ del\ que\ ara\ 's\ para\.\
+\
+\*\*PER\ DON\ SERAFI\ PITARRA\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+ca-half-cheek,cut_before,0,"\AJOAN\ PONS\ Y\ MASSAVEU\
+\
+\*\*EN\*\*\
+\
+\*\*MITJA\-GALTA\*\*\
+\
+NOVELETA\ BARCELONINA\
+\
+\*\ \*\ \*\
+\
+barcelona\ \ \
+Ilustració\ Catalana\
+\
+\*\ \*\ \*\
+\
+reservats\ tots\ los\ drets\
+\
+\*\ \*\ \*\
+\
+Barcelona\.\ —\ Estampa\ de\ J\.\ Thomàs","the printer's title page, imprint and other front matter that is not the author's text"
+ca-holloway-s-pills,cut_from,0,"\\\[\*il·legible\*\\\]Pasaje\ de\ Escudillers,\ núm\.\ 4\.\Z","the publisher's adverts, imprint or source line after the author's text"
+ca-tenoriades,cut_before,0,"\ATENORIADES\
+\
+obra\ en\ un\ acte\
+\
+per\
+\
+\*\*SANTIAGO\ RUSIÑOL\*\*\
+\
+\*Antoni\ López,\ Editor,\ Llibreria\ Espanyola\*\ \ \
+\*Rambla\ del\ Mig,\ 20,\ Barcelona\*\
+\
+\*Aquesta\ obra\ va\ ésser\ estrenada\ en\ el\ Teatre\ Catalá\ Romea\ la\ nit\ del\ 28\ d'Octubre\ de\ 1924\.\*\
+\
+Impremta\ d'Antoni\ López,\ Olm,\ 8\ \-\ Barcelona","the printer's title page, imprint and other front matter that is not the author's text"
+ca-the-best-argument-is-the-blunderbuss,cut_before,0,"\A\*\*LA\*\*\ \ \
+\*\*MILLOR\ RAÓ\*\*\ \ \
+EL\ TRABUC\.\
+\
+\*\*\*Pesa\ en\ un\ acte\ y\ en\ vers,\*\*\*\ \ \
+\*\*\*orichinal\ de\*\*\*\ \ \
+D\.\ Francisco\ Palanca\ y\ Roca\.\
+\
+\*\*Estrená\ en\ cheneral\ aplauso\ en\*\*\
+\
+\*\*el\ teatro\ Prinsipal\ de\ Valensia,\*\*\
+\
+\*\*la\ nit\ del\ 27\ de\ Mach,\ de\*\*\
+\
+\*\*1859\.\*\*\
+\
+\*\*VALENSIA\.\*\*\
+\
+\*Imprenta\ de\ D\.\ Chuliá\ Mariana\*,\ 1859\.","the printer's title page, imprint and other front matter that is not the author's text"
+ca-the-death-of-nero,cut_before,0,"\AExcm\.\ Sr\.\ D\.\ VÍCTOR\ BALAGUER\
+\
+\*\*LA\ MORT\*\*\ \ \
+DE\ \ \
+\*\*NERÓN\*\*\ \ \
+\(TRAGEDIA\)\
+\
+BARCELONA\
+\
+BIBLIOTECA\ DE\ «LO\ TEATRO\ REGIONAL»\ \ \
+Carrer\ de\ las\ Cabras,\ 13,\ segon\
+\
+1894","the printer's title page, imprint and other front matter that is not the author's text"
+ca-the-end-of-serrallonga,cut_before,0,"\ALA\ FI\ DE\ SERRALLONGA\
+\
+\*\*La\ fi\ de\ Serrallonga\*\*\
+\
+DRAMA\ HISTÓRICH\ EN\ UN\ ACTE\
+\
+\(basat\ en\ un\ epissodi\ de\ la\ historia\ de\ Serrallonga\)\
+\
+DE\
+\
+\*\*Joseph\ Aladern\*\*\
+\
+——————\ \ \
+\*Estrenat\ ab\ éxit\ en\ la\ societat\ JOVENTUT\ REUSENSE\*\ \ \
+\*lo\ dia\ 3\ d'\ Abril\ de\ 1898\ \ \
+——————\*\
+\
+BARCELONA\ \ \
+BIBLIOTECA\ DE\ LO\ TEATRO\ REGIONAL\ \ \
+Ronda\ de\ S\.\ Pere,\ 19\ y\ 21,\ 1\.er\ 1\.\ \ \
+1898","the printer's title page, imprint and other front matter that is not the author's text"
+ca-the-old-ones,cut_before,0,"\AELS\ VELLS\ IGNASI\ IGLESIAS\
+\
+ELS\ VELLS\
+\
+DRAMA\ EN\ TRES\ ACTES\
+\
+BARCELONA\
+\
+Llibreria\ Espanyola:\ Antoni\ López,\ editor\
+\
+Rambla\ del\ Mitj,\ 20\
+\
+1903\ Ningú\ podrà\ representar,\ traduir\ ni\ reimprimir\ aquesta\ obra\ sense\ permís\ de\ l'autor,\ Queda\ fet\ el\ deposit\ que\ marca\ la\ llei\.","the printer's title page, imprint and other front matter that is not the author's text"
+ca-the-old-ones,replace,0,"Tip. «L'Avenç»: Ronda de l'Universitat, 20 PERSONATGES => PERSONATGES",a printer's line run into the author's heading
+ca-the-sausage-of-liberty,cut_before,0,"\ACADA\ ENTREGA\ UNA\ OBRA\.\ \ \
+UNA\ OBRA\ CADA\ SEMANA\.\ \ \
+ENTREGA\ 3\.ª\
+\
+\*\*SINGLOTS\ POÉTICHS,\*\*\ \ \
+\*\*AB\ NINOTS\.\*\*\
+\
+CADA\ OBRA\ UN\ SINGLOT\.\ \ \
+CADA\ SINGLOT\ UN\ RAL\.\ \ \
+SINGLOT\ 3\.r\
+\
+\*\ \*\ \*\
+\
+LA\ BUTIFARRA\
+\
+DE\ LA\ LLIBERTAT\.\
+\
+\*\*gatada\ en\ un\ acte,\*\*\
+\
+EN\ VERS\ Y\ EN\ CATALÁ\ DEL\ QUE\ ARA\ 'S\ PARLA,\
+\
+per\
+\
+\*\*D\.\ SERAFI\ PITARRA\.\*\*\
+\
+representada\ ab\ gran\ aplauso\
+\
+DURANT\ LA\ ÚLTIMA\ GUERRA\ DE\ ÁFRICA\.\
+\
+\*\*BARCELONA\.\*\*\ \ \
+LLIBRERIA\ \*ESPANYOLA\*,\ DE\ I\.\ LOPAS,\ EDITÓ\.\ \ \
+carré\ ampla\ 26,\ y\ rambla\ del\ mitx\ 20\.\ \ \
+\*\*1864\.\*\*\
+\
+\*\ \*\ \*\
+\
+Barcelona\.—Imprenta\ de\ EL\ PORVENIR,\ de\ Bonaventura\ Basque,\ carré\ de\ Tallers,\ n\.\ 31\.—1865\.\
+\
+\*\*SINGLOTS\ POÉTICHS\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*LA\ BUTIFARRA\ DE\ LA\ LLIBERTAT\.\*\*\
+\
+drama\ en\ un\ acte,\ en\ vers\ y\ en\ catala\ del\ que\ ara\ 's\ parla,\ escrit\ y\ representat\ ab\ gran\ aplauso\ durant\ la\ última\ guerra\ de\ africa\.\
+\
+\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_","the printer's title page, imprint and other front matter that is not the author's text"
+ca-the-sun-of-russafa,cut_from,0,"Habiendo\ examinado\ esta\ Zarzuela,\ no\ hallo\ inconveniente\ en\ que\ su\ representacion\ sea\ autorizada,\ si\ se\ hace\ la\ ligera\ supresion\ atajada\ en\ la\ escena\ 3\.ª\ \ \
+Madrid\ 20\ de\ Setiembre\ de\ 1861\.\
+\
+El\ censor\ de\ teatros,\ \ \
+\*Antonio\ Ferrer\ del\ Rio\.\*\
+\
+Nota\.\ Queda\ hecha\ la\ supresion\ indicada\ por\ el\ señor\ censor\ de\ teatros\.\
+\
+\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\
+\
+El\ libreto\ se\ balla\ de\ venta\ en\ la\ librería\ de\ don\ José\ Mateu\ Garin,\ plaza\ del\ Embajador\ Vich,\ y\ la\ partitura\ en\ el\ almacen\ de\ música\ de\ D\.\ Enrique\ Prósper,\ calle\ de\ San\ Vicente,\ núm\.\ 99\.\
+\
+\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\
+\
+\*\*OBRAS\ DRAMATICAS\*\*\
+\
+DE\
+\
+D\.\ FRANCISCO\ PALANCA\ Y\ ROCA\.\
+\
+Llágrimes\ d'una\ femella\.\ \ \
+La\ millor\ taó\ el\ trabuc\.\ \ \
+Deuda\ sagrada\.\ \(En\ castellano\.\)\ \ \
+Un\ casament\ en\ Picaña\.\ \(Zarzuela\.\)\ \ \
+Suspirs\ y\ Llágrimes\.\ \(Id\.\ 2\.ª\ parte\.\)\ \ \
+Jorge\ el\ Marino\.\ \(Zarzuela\.\)\ \ \
+Pílades\ y\ Orestes\.\ \(Zarzuela\.\)\ \ \
+¡¡El\ Sòl\ de\ Rusafa!!\ \(Zarzuela\.\)\Z","the publisher's adverts, imprint or source line after the author's text"
+ca-the-usurer,cut_before,0,"\AL'ESCANYA\-POBRES\
+\
+Narcís\ Oller\ \ \
+\*\*L'ESCANYA\-POBRES\*\*\ \ \
+estudi\ d'una\ passió\ \ \
+quarta\ edició\
+\
+BARCELONA\ \ \
+Biblioteca\ popular\ de\ «L'Avenç»\ \ \
+1909\
+\
+Es\ propietat\ de\ l'autor\
+\
+\*\ \*\ \*\
+\
+Tipografia\ «L'Avenç»,\ Rambla\ de\ Catalunya,\ 24","the printer's title page, imprint and other front matter that is not the author's text"
+ca-the-wheat-festival,drop_work,0,,"not the author's text, or nothing of the author's text is left once the printer's pages go"
+ca-three-strangers-from-madrid,cut_before,0,"\AGALERIA\ TEATRAL\ \ \
+FUNDADA\ EN\ VALENCIA\ \ \
+POR\ LA\ \ \
+\*\*SOCIEDAD\ DE\ AUTORES\ DRAMÁTICOS\*\*\
+\
+\*Colección\ de\ las\ mejores\ obras\ escritas\ tanto\ en\ castellano\ como\ \ \
+en\ dialecto\ del\ pais\.\*\
+\
+TRES\ FORASTERS\ DE\ MADRID\.\
+\
+Comedia\ bilingüe\ en\ dos\ actos\ \ \
+ORIGINAL\ Y\ EN\ VERSO\ \ \
+DE\ \ \
+D\.\ EDUARDO\ ESCALANTE\
+\
+VALENCIA\ 1876\.\
+\
+JUAN\ MARIANA\ Y\ SANZ,\ EDITOR,\
+\
+LIBRERO\ DE\ LA\ UNIVERSIDAD\ Y\ AYUNTAMIENTO\.\
+\
+BAJADA\ DE\ S\.\ FRANCISCO,\ \ \
+\*núm\.\ 11\.\*\
+\
+LONJA\ DE\ LA\ SEDA,\
+\
+\*núm\.\ 7\.\*\
+\
+TRES\ FORASTERS\ DE\ MADRID\.\
+\
+OBRAS\ DEL\ MISMO\ AUTOR\.\
+\
+DEU,\ DÉNAU\ Y\ NORANTA\.\ \ \
+LA\ CASA\ DE\ MECA\.\ \(Segunda\ parte\ del\ DÉU,\ DÉNAU\ Y\ NORANTA\.\)\ \ \
+LA\ SASTRESETA\.\ \ \
+¡QUE\ NO\ SERÁ!\ \(Zarzuela\.\)\ \ \
+RAQUEL\.\ \(Drama\ en\ cuatro\ actos,\ original\ y\ en\ verso\.\)\ \ \
+ANGELITO\ \(Zarzuela,\ en\ colaboracion\ de\ D\.\ F\.\ R\.\)\ \ \
+ARDIDES\ DE\ BENITO\.\ \(Arreglo\ del\ francés\.\)\ \ \
+UN\ GRAPAET\ Y\ PROU\.\ \ \
+LA\ PROSESÓ\ PER\ MA\ CASA\.\ \ \
+EL\ BOU\ Y\ LA\ MULA\ Y\ EL\ ANCHEL\ BOBO\.\ \ \
+BUFAR\ EN\ CALDO\ CHELAT\.\ \ \
+EN\ UNA\ HORCHATERIA\ VALENSIANA\.\ \ \
+UNA\ NIT\ EN\ LA\ GLORIETA\.\ \ \
+LA\ FALLA\ DE\ SEN\ CHUSEP\.\ \ \
+EL\ TROVADOR\ EN\ UN\ PORCHE\.\ \ \
+A\ LA\ VORA\ D'UN\ SEQUIOL\.\ \ \
+LA\ SENSERRA\ DEL\ MERCAT\.\ \ \
+LA\ CHALA\.\ \ \
+EL\ REY\ DE\ LES\ CRIAILLES\.\ \ \
+BARRACA\ EN\ LO\ CABAÑAL\.\ \ \
+UN\ TORERO\ D'ESTOPA\.\ \ \
+CHERONI\ Y\ RITETA\.\ \ \
+EL\ TIO\ CAVILA\.\ \(Comedia\ en\ dos\ actos\.\)\ \ \
+¡FUCHINT\ DE\ LES\ BOMBES!\ \(En\ colaboracion\ de\ D\.J\.B\.\ y\ D\.J\.O\.\)\ \ \
+EL\ JUDIO\ ERRANTE\.\ \(Drama\ en\ seis\ cuadros,\ arreglado\ del\ francés\.\)\ \ \
+LOS\ BUSCADORES\ DE\ ORO\.\ \(Drama\ en\ seis\ cuadros\ arreglado\ del\ francés\.\)\ \ \
+¡ACUÉRDATE!\ \(Pieza\ arreglada\ del\ francés\.\)\ \ \
+¡BOLÓT\ DE\ OROS\ Y\ MÁ!\ \ \
+LA\ ESCALETA\ DEL\ DIMONI\.\ \ \
+LA\ MOMA\.\ \ \
+¡ALS\ LLADRES!\ \(Zarzuela,\ música\ de\ D\.\ B\.\ Monfort\ \ \
+UNA\ SOGRA\ DE\ CASTAÑOLA\.\ \(Comedia\ en\ dos\ actos\.\)\ \ \
+ENDEVINA\ ENDEVINALLA\ ó\ EL\ TIO\ PERICO\.\ \ \
+MENTIROLA\ Y\ EL\ TIO\ LEPA\.\ \ \
+TRES\ FORASTERS\ DE\ MADRID\.\ \(Comedia\ en\ dos\ actos\.\)\ \ \
+LES\ CHIQUES\ DEL\ ENTRESUELO\.\
+\
+VALENCIA,1876:\ Imp\.\ de\ Juan\ Guix,\ Cavanilles,\ 3\.\
+\
+TRES\ FORASTERS\ DE\ MADRID\.\
+\
+\*Comedia\ bilingüe\ en\ dos\ actos,\*\ \ \
+ORIGINAL\ Y\ EN\ VERSO\ \ \
+DE\
+\
+\*\*D\.\ EDUARDO\ ESCALANTE\*\*\
+\
+\*Representada\ por\ primera\ vez\ con\ estraordinario\ éxito\*\
+\
+\*en\ el\ teatro\ de\ la\ Princesa,\ en\ el\ beneficio\ de\ la\ actriz\*\ \ \
+\*DOÑA\ AMALIA\ MONDEJAR,\*\ \ \
+\*la\ noche\ del\ 29\ de\ Enero\*\
+\
+\*de\ 1876\.\*\
+\
+VALENCIA\ 1876\.\
+\
+Librerías\ de\ Juan\ Mariana\ y\ Sanz,\ Editor,\ \ \
+librero\ de\ la\ Universidad\ y\ Ayuntamiento\.\
+\
+\*Bajada\ de\ S\.\ Francisco,\*\ \ \
+\*\*núm\.\ 11\.\*\*\
+\
+\*Lonja\ de\ la\ Seda,\*\ \ \
+\*\*núm\.\ 7\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+de-an-idol,cut_before,0,"\ANachdruck\ verboten\.\ \ \
+Alle\ Rechte\ vorbehalten\.\
+\
+Roman\ von\ \*\*Marie\ Bernhard\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+de-at-a-high-price,cut_before,0,"\A\*\*Um\ hohen\ Preis\.\*\*\
+\
+Von\ \*\*E\.\ Werner\.\*\*\
+\
+Nachdruck\ verboten\ und\ Uebersetzungsrecht\ vorbehalten\.","the printer's title page, imprint and other front matter that is not the author's text"
+de-baroness-muller,cut_before,0,"\ANachdruck\ verboten\.\ \ \
+Alle\ Rechte\ vorbehalten\.\
+\
+Roman\ von\ \*\*Karl\ v\.\ Heigel\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+de-beate-and-mareile,cut_before,0,"\A\*\*Beate\ und\ Mareile\*\*\
+\
+Eine\ Schloßgeschichte\ \ \
+von\
+\
+\*\*E\.\ von\ Keyserling\*\*\
+\
+S\.\ Fischer,\ Verlag,\ Berlin","the printer's title page, imprint and other front matter that is not the author's text"
+de-beate-and-mareile,cut_from,2,Druck\ der\ Spamerschen\ Buchdruckerei\ in\ Leipzig\Z,"the publisher's adverts, imprint or source line after the author's text"
+de-countess-trixchen,cut_before,0,"\AVergiß\ mein\ nicht\
+\
+Bibliothek\ der\ besten\ Romane\
+\
+Band\ 170\
+\
+\*\ \*\ \*\
+\
+Gräfin\ Trixchen\.\
+\
+Roman\ von\
+\
+Walther\ Kabel\.\
+\
+\*\ \*\ \*\
+\
+Verlag\ moderner\ Lektüre,\ G\.\ m\.\ b\.\ H\.,\ Berlin\ S\.\ 14\.\
+\
+Dresdenerstraße\ 88–89\.\
+\
+Nachdruck\ verboten\.\ –\ Alle\ Rechte\ vorbehalten\.","the printer's title page, imprint and other front matter that is not the author's text"
+de-countess-trixchen,cut_from,1,"Druck:\ P\.\ Lehmanm\ G\.\ m\.\ b\.\ H\.,\ Berlin\.\
+\
+\*\*Vergissmeinnicht\-Bibliothek\.\*\*\
+\
+\*\*69\.\ Die\ Vampirtänzerin\.\*\*\ V\.\ K\.\ Gomri\.\
+\
+\*\*107\.\ Das\ verschwunden\ Testament\.\*\*\
+\
+\*\*70\ Erkämpftes\ Glück\.\*\*\ Von\ W\.\
+\
+von\ O\.\ Elster\.\
+\
+Spangenberg\.\
+\
+\*\*108\.\ In\ Liebe\ treu\.\*\*\ Von\ E\.\ F\.\ Pinkert\.\
+\
+\*\*71\.\ Unsichtbare\ Ketten\.\*\*\ V\.\ H\.\ Hosken\.\
+\
+\*\*109\.\ Regina\ bella\.\*\*\ Von\ Heinr\.\ Köhler\.\
+\
+\*\*72\.\ Gebrochene\ Herzen\.\*\*\ V\.\ H\.\ Hosken\.\
+\
+\*\*110\.\ D\.\ unglückl\.\ Erbin\.\*\*\ V\.\ J\.\ Herbert\.\
+\
+\*\*73\.\ Liebe\ u\.\ Liebelei\.\*\*\ G\.\ Dannenberg\.\
+\
+\*\*111\.\ Die\ Löwenbändigerin\.\*\*\ Von\ R\.\
+\
+\*\*74\.\ Gekettet\.\*\*\ Von\ A\.\ Lemore\.\
+\
+Ortmann\.\
+\
+\*\*75\.\ Ein\ verratenes\ Mutterherz\.\*\*\ Von\
+\
+\*\*112\.\ Auf\ den\ Wogen\ des\ Lebens\.\*\*\
+\
+L\.\ Habicht\.\
+\
+Von\ O\.\ Reinholdt\.\
+\
+\*\*76\.\ Vergib\ uns\ unsere\ Schuld\.\*\*\ Von\
+\
+\*\*113\.\ Die\ Gemeindewaise\.\*\*\ Von\ F\.\
+\
+A\.\ Tuhten\.\
+\
+Gerstäcker\.\
+\
+\*\*77\.\ Schatten\ der\ Vergangenheit\.\*\*\ Von\
+\
+\*\*114\.\ Der\ Erbe\ v\.\ Ringwood\.\*\*\ A\.\ Geisel\.\
+\
+G\.\ Dannenberg\.\
+\
+\*\*115\.\ Die\ Sandows\.\*\*\ Von\ M\.\ Reinhard\.\
+\
+\*\*78\.\ Um\ Glück\ und\ Ehre\.\*\*\ V\.\ O\.\ Freitag\.\
+\
+\*\*116\.\ Eine\ alte\ Liebe\.\*\*\ Von\ H\.\ Köhler\.\
+\
+\*\*79\.\ D\.\ Herzens\ Stimme\.\*\*\ V\.\ Reimund\.\
+\
+\*\*117\.\ Verkauft\.\*\*\ Von\ R\.\ Ortmann\.\
+\
+\*\*80\.\ Altes\ Glück\ und\ neuer\ Glaube\.\*\*\
+\
+\*\*118\.\ Der\ Liebe\ Schuld\.\*\*\ V\.\ E\.\ v\.\ Waldow\.\
+\
+Von\ B\.\ Frederich\.\
+\
+\*\*119\.\ Die\ Liebe\ von\ Zigeunern\ stammt\.\*\*\
+\
+\*\*81\.\ Der\ Strander\ von\ Erna\ Doon\.\*\*\
+\
+Von\.\ O\.\ Elster\.\
+\
+Von\ F\.\ Herald\.\
+\
+\*\*120\.\ Durch\ Prüfungen\.\*\*\ Von\ H\.\ Köhler\.\
+\
+\*\*82\.\ Um\ fremde\ Schuld\.\*\*\ V\.\ G\.\ Reimund\.\
+\
+\*\*121\.\ Glück\ und\ Glas\.\*\*\ Von\ A\.\ Kühne\.\
+\
+\*\*83\.\ Verwaist\.\*\*\ Von\ G\.\ Dannenberg\.\
+\
+\*\*122\.\ Strandgut\.\*\*\ Von\ A\.\ Kühne\.\
+\
+\*\*84\.\ Im\ Schuldbuch\ des\ Hasses\.\*\*\ Von\
+\
+\*\*123\.\ Harte\ Köpfe\ –\ weiche\ Herzen\.\*\*\
+\
+G\.\ Dannenberg\.\
+\
+Von\ O\.\ Lohr\.\
+\
+\*\*85\.\ Ein\ Gottesgericht\.\*\*\ V\.\ R\.\ Gomri\.\
+\
+\*\*124\.\ Die\ fremde\ Tote\.\*\*\ V\.\ A\.\ Schneider\.\
+\
+\*\*86\.\ Die\ schöne\ Sängerin\.\*\*\ V\.\ O\.\ Freitag\.\
+\
+\*\*125\.\ Die\ Tochter\ des\ Spielers\.\*\*\ Von\
+\
+\*\*87\.\ Der\ Prinzgemahl\.\*\*\ Von\ H\.\ Reis\.\
+\
+Ph\.\ Moreno\.\
+\
+\*\*88\.\ Heißes\ Blut\.\*\*\ Von\ J\.\ Berger\.\
+\
+\*\*126\.\ Großvaters\ Erbe\.\*\*\ V\.\ W\.\ Fischer\.\
+\
+\*\*89\.\ Des\ Daniel\ Severus\ Vermächtnis\.\*\*\
+\
+\*\*127\.\ Vor\ Toreschluß\.\*\*\ Von\ A\.\ Kühne\.\
+\
+von\ K\.\ Gomri\.\
+\
+\*\*128\.\ Die\ Kammerjungfer\.\*\*\ Von\ A\.\
+\
+\*\*90\.\ Zwischen\ Liebe\ und\ Pflicht\.\*\*\ Von\
+\
+Schneider\.\
+\
+P\.\ Vryburg\.\
+\
+\*\*129\.\ Um\ Gold\ nicht\ feil\.\*\*\ Von\ M\.\
+\
+\*\*91\.\ Der\ Erbe\ von\ Hochberg\.\*\*\ P\.\ Rudloff\.\
+\
+Alexander\.\
+\
+\*\*92\.\ Die\ Irre\ von\ Wardon\-Hall\.\*\*\
+\
+\*\*130\.\ Gesucht\ und\ gefunden\.\*\*\ Von\
+\
+Von\ A\.\ Hendrichs\.\
+\
+B\.\ Frederich\.\
+\
+\*\*93\.\ Dunkle\ Existenzen\.\*\*\ V\.\ A\.\ Kühne\.\
+\
+\*\*131\.\ Auf\ irren\ Pfade\.\*\*\ Von\ H\.\ Richter\.\
+\
+\*\*94\.\ Ein\ dämon\.\ Weib\.\*\*\ V\.\ W\.\ Frank\.\
+\
+\*\*132\.\ Rittergut\ Tressin\.\*\*\ Von\ R\.\ Misch\.\
+\
+\*\*95\.\ Glänzendes\ Elend\.\*\*\ V\.\ F\.\ Ewald\.\
+\
+\*\*133\.\ In\ Sibiriens\ Eis\.\*\*\ Von\ L\.\ Hasse\.\
+\
+\*\*96\.\ Blaues\ Blut\.\*\*\ Von\ M\.\ Winfried\.\
+\
+\*\*134\.\ Spätes\ Glück\.\*\*\ Von\ Carl\ Yorke\.\
+\
+\*\*97\.\ D\.\ Schmied\ v\.\ Pirk\.\*\*\ V\.\ J\.\ Baierlein\.\
+\
+\*\*135\.\ Liebesfrühling\.\*\*\ Von\ B\.\ Frederich\.\
+\
+\*\*98\.\ Der\ Majoratserbe\.\*\*\ Von\ L\.\
+\
+\*\*136\.\ Mein\ ist\ die\ Rache\.\*\*\ V\.\ B\.\ Frederich\.\
+\
+Dohrmann\.\
+\
+\*\*137\.\ Eine\ seltsame\ Warnung\.\*\*\ Von\
+\
+\*\*99\.\ Krauses\ Haar\ –\ krauser\ Sinn\.\*\*\
+\
+Dora\ Russel\.\
+\
+Von\ H\.\ Schmid\.\
+\
+\*\*138\.\ Eine\ Brautfahrt\.\*\*\ Von\ H\.\ Reis\.\
+\
+\*\*100\.\ Seine\ zweite\ Frau\.\*\*\ Von\ H\.\ Reis\.\
+\
+\*\*139\.\ Aus\ himmelhöher\ Höhe\.\*\*\ Von\
+\
+\*\*101\.\ Ein\ ungeliebter\ Mann\.\*\*\ Von\ P\.\
+\
+K\.\ Gomri\.\
+\
+Petersen\
+\
+\*\*140\.\ Warenhaus\ Heimburg\.\*\*\ Von\
+\
+\*\*102\.\ Ein\ Herz\ von\ Gold\.\*\*\ V\.\ P\.\ Petersen\.\
+\
+O\.\ Th\.\ Schweriner\.\
+\
+\*\*103\.\ Im\ Irrenhause\.\*\*\ V\.\ J\.\ Steinmann\.\
+\
+\*\*141\.\ Das\ Rätsel\ einer\ Ehe\.\*\*\ V\.\ L\.\ Hasse\.\
+\
+\*\*104\.\ Das\ blonde\ Verhängnis\.\*\*\ Von\
+\
+\*\*142\.\ Frau\ Kleimann\.\*\*\ Von\ E\.\ Meyer\-\
+\
+R\.\ Ortmann\.\
+\
+Förster\.\
+\
+\*\*105\.\ Bis\ vors\ Schwurgericht\.\*\*\ Von\
+\
+\*\*143\.\ Der\ Rennhusar\.\*\*\ V\.\ G\.\ v\.\ Hohenfels\.\
+\
+Heinrich\ Köhler\.\
+\
+\*\*144\.\ Ein\ sonderbares\ Testament\.\*\*\
+\
+\*\*106\.\ Das\ Findelkind\.\*\*\ Von\ H\.\ Schmid\.\
+\
+Von\ R\.\ v\.\ Schullern\.\
+\
+\*\*Wandervogel\ und\ Zupfgeigenhansel\*\*\
+\
+ist\ der\ Titel\ des\ neusten\ über\ 100\ der\ bekanntesten\ und\ beliebtesten\ Lieder,\ Gesänge,\ Schnaderhüpfl\ und\ Stegreifreime\ enthaltenden\
+\
+\*\*Liederbuch\ für\ Wandervögel\ und\ Gitarrespieler\*\*\
+\
+In\ vorsorglicher\ Auswahl\ sind\ hier\ die\ besten\ Liedertexte\ zusammengetragen\.\
+\
+Das\ im\ kleinen\ Taschenformat\ gehaltene\ Buch\ hat\ einen\ Umfang\ von\ 64\ Seiten\ und\ ist\ mit\ einem\ haltbaren,\ dreifarbigen\ Karton\-Umschlag\ versehen\.\
+\
+\*\*Preis\ nur\ 10\ Pfennige\.\*\*\
+\
+Der\ „Wandervogel\ und\ Zupfgeigenhansel“\ ist\ in\ jeder\ Buch\-\ und\ Schreibwarenhandlung\ zu\ erhalten\.\
+\
+Bei\ Einsendung\ von\ 10\ Pfg\.\ sendet\ es\ auch\ portofrei\ zu\ der\
+\
+\*\*Verlag\ moderner\ Lektüre\ G\.\ m\.\ b\.\ H\.\*\*\
+\
+Berlin,\ Dresdenerstraße\ 88\-89\
+\
+\*\ \*\ \*\
+\
+Druck:\ P\.\ Lehmann\ G\.\ m\.\ b\.\ H\.,\ Berlin\.\Z","the publisher's adverts, imprint or source line after the author's text"
+de-estonian-fairy-tales,cut_before,0,"\A\*\*Esthnische\ Märchen\.\*\*\
+\
+Von\
+\
+Harry\ Jannsen\.","the printer's title page, imprint and other front matter that is not the author's text"
+de-german-folk-tales-from-swabia,cut_before,0,"\ADeutsche\ \ \
+\*\*Volksmärchen\*\*\ \ \
+aus\ \ \
+\*\*Schwaben\.\*\*\
+\
+\*\*Aus\ dem\ Munde\ des\ Volks\ gesammelt\*\*\ \ \
+und\ herausgegeben\ \ \
+von\
+\
+\*\*Dr\.\ Ernst\ Meier\*\*,\ \ \
+außerordentlichem\ Professor\ der\ morgenländischen\ Sprachen\ an\ der\ Universität\ Tübingen\.\
+\
+\*\*Stuttgart,\*\*\ \ \
+C\.\ P\.\ Scheitlin’s\ Verlagshandlung\.\ \ \
+1852\.\
+\
+\*\*Inhalt\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+de-girls-friendship-or-the-turkish-envoy,cut_before,0,"\A\*\*Mädchenfreundschaft,\*\*\
+\
+\*\*oder\*\*\
+\
+\*\*der\ türkische\ Gesandte\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*Ein\ Lustspiel\.\*\*\
+\
+\*\*in\ einem\ Akt\.\*\*\
+\
+\*\*von\*\*\
+\
+\*\*August\ von\ Kotzebue\.\*\*\
+\
+\*\ \*\ \*\
+\
+Wien,\ 1805\.\
+\
+Auf\ Kosten\ und\ im\ Verlag\ bey\ Joh\.\ Bapt\.\
+\
+Wallishausser\.","the printer's title page, imprint and other front matter that is not the author's text"
+de-heralds-of-spring,cut_before,0,"\AAlle\ Rechte\ vorbehalten\.\
+\
+\*\*Frühlingsboten\.\*\*\
+\
+Von\ \*\*E\.\ Werner\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+de-in-the-old-world,drop_work,0,,"not the author's text, or nothing of the author's text is left once the printer's pages go"
+de-josias,cut_before,0,"\ANachdruck\ verboten\.\ \ \
+Alle\ Rechte\ vorbehalten\.\
+\
+Eine\ Geschichte\ aus\ alter\ Zeit\ von\ \*\*Fanny\ Lewald\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+de-leah-and-rachel,cut_before,0,"\ANachdruck\ verboten\.\ \ \
+Alle\ Rechte\ vorbehalten\.\
+\
+Roman\ von\ \*\*Ida\ Boy\-Ed\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+de-lina-s-fairy-tale-book,cut_before,0,"\A\*\*Lina’s\ \ \
+Mährchenbuch\.\*\*\
+\
+Eine\ \ \
+\*\*Weihnachtsgabe\*\*\ \ \
+von\ \ \
+\*\*Albert\ Ludwig\ Grimm\.\*\*\
+\
+\*\*Erster\ Band\.\*\*\
+\
+Mit\ fünf\ colorirten\ Kupfern\.\
+\
+Zweite\ Auflage\.\
+\
+\*\*Grimma,\*\*\ \ \
+Verlag\ von\ Julius\ Moritz\ Gebhardt\.","the printer's title page, imprint and other front matter that is not the author's text"
+de-lina-s-fairy-tale-book,cut_from,0,"\*\*Inhalt\ des\ ersten\ Theiles\.\*\*\
+\
+\*\*Lina’s\ \ \
+Mährchenbuch\.\*\*\
+\
+Eine\ \ \
+\*\*Weihnachtsgabe\*\*\ \ \
+von\ \ \
+\*\*Albert\ Ludwig\ Grimm\.\*\*\
+\
+\*\*Zweiter\ Band\.\*\*\
+\
+Mit\ vier\ colorirten\ Kupfern\.\
+\
+Zweite\ Auflage\.\
+\
+\*\*Grimma,\*\*\ \ \
+Verlag\ von\ Julius\ Moritz\ Gebhardt\.\
+\
+\*\*Inhalt\ des\ zweiten\ Theiles\.\*\*\
+\
+Gedruckt\ in\ der\ \*Reimer\*’schen\ Buchdruckerei\ in\ \*Grimma\*\.\Z","the publisher's adverts, imprint or source line after the author's text"
+de-lore-von-tollen,cut_before,0,"\ANachdruck\ verboten\.\ \ \
+Alle\ Rechte\ vorbehalten\.\
+\
+Roman\ von\ \*\*W\.\ Heimburg\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+de-love,cut_before,0,"\A\*\*Liebe\*\*\
+\
+Roman\
+\
+von\
+\
+Hennie\ Raché\
+\
+\*\ \*\ \*\
+\
+\~\ Leipzig\ \~\
+\
+G\.\ Müller\-Mann’sche\ Verlagsbuchhandlung","the printer's title page, imprint and other front matter that is not the author's text"
+de-luck-through-misfortune,cut_before,0,"\A\*\*Glück\ durch\ Unglück\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*Ein\*\*\
+\
+\*\*Lustspiel\*\*\
+\
+\*\*in\ einem\ Aufzuge\.\*\*\
+\
+\*\*Von\*\*\
+\
+\*\*Schildbach\.\*\*\
+\
+\*\ \*\ \*\
+\
+Für\ das\ k\.\ k\.\ privil\.\ Theater\ an\ der\ Wien\.\
+\
+\*\ \*\ \*\
+\
+Wien,\ 1808\.\
+\
+Im\ Verlag\ bey\ Johann\ Baptist\ Wallishausser\.","the printer's title page, imprint and other front matter that is not the author's text"
+de-on-a-dark-path,cut_before,0,"\ABand\ 108\ \ Preis\ 20\ Pf\.\
+\
+Erlebnisse\ einsamer\ Menschen\
+\
+Auf\ dunklem\ Pfade\.\
+\
+Sie\ fanden\ hier\ ein\ kleines\ Grabkreuz\.\
+\
+Nachdruck,\ auch\ im\ Auszuge,\ verboten\.\ –\ Alle\ Rechte\ vorbehalten\.\ –\ Copyright\ by\ Verlag\ moderner\ Lektüre\ G\.\ m\.\ b\.\ H\.,\ Berlin\ 26,\ \(1919\.\)\
+\
+\*\*Auf\ dunklem\ Pfade\.\*\*\
+\
+\*\*W\.\ Belka\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+de-on-a-dark-path,cut_from,0,"Der\ nächste\ Band\ enthält:\
+\
+\*\*Die\ Meuterer\ der\ Frigga\.\*\*\
+\
+\*\ \*\ \*\
+\
+Druck:\ P\.\ Lehmann\ G\.\ m\.\ b\.\ H\.,\ Berlin\ 26\.\Z","the publisher's adverts, imprint or source line after the author's text"
+de-the-antenna-on-the-fifth-floor,cut_before,0,"\ADie\ Antenne\ im\ fünften\ Stock\.\
+\
+Walther\ Kabel\
+\
+Die\ Antenne\ im\ fünften\ Stock\.\
+\
+Kriminal\-Roman\
+\
+\*\ \*\ \*\
+\
+Verlag\ moderner\ Lektüre\ G\.\ m\.\ b\.\ H\.\
+\
+Berlin\ 26,\ Elisabeth\-Ufer\ 44\
+\
+Nachdruck\ verboten\.\ –\ Alle\ Rechte,\ einschl\.\ das\ Verfilmungsrecht,\ vorbehalten\.\ –\ Copyright\ 1926\ by\ Verlag\ moderner\ Lektüre\ G\.\ m\.\ b\.\ H\.,\ Berlin\
+\
+Druck:\ P\.\ Lehmann,\ G\.\ m\.\ b\.\ H\.,\ Berlin","the printer's title page, imprint and other front matter that is not the author's text"
+de-the-caves-of-saint-pierre,cut_before,0,"\ABand\ 25\ \ Preis\ 20\ Pf\.\
+\
+Erlebnisse\ einsamer\ Menschen\
+\
+Die\ Höhlen\ von\ Saint\ Pierre\.\
+\
+Dann\ flogen\ die\ beiden\ Pfeile\ lautlos\ durch\ die\ Luft\.\
+\
+\(Nachdruck,\ auch\ im\ Auszuge,\ verboten\.\ –\ Alle\ Rechte\ vorbehalten\.\ –\ Copyright\ by\ Verlag\ moderner\ Lektüre\ G\.\ m\.\ b\.\ H\.,\ Berlin\ 14\.\ 1916\.\)\
+\
+\*\*Die\ Höhlen\ von\ Saint\-Pierre\.\*\*\
+\
+\*\*W\.\ Belka\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+de-the-caves-of-saint-pierre,cut_from,0,"Druck:\ P\.\ Lehmann\ G\.\ m\.\ b\.\ H\.,\ Berlin\.\Z","the publisher's adverts, imprint or source line after the author's text"
+de-the-eye-of-brahma,cut_before,0,"\A\*\*Das\ Auge\ des\ Brahma\*\*\
+\
+Band\ VIII\.\
+\
+\*\*Das\ Auge\ des\ Brahma\*\*\
+\
+\*\ \*\ \*\
+\
+Detektiv\-Roman\
+\
+von\
+\
+\*\*Walther\ Kabel\*\*\
+\
+Leipziger\ Kriminalbücherverlag\
+\
+Werner\ Dietsch\ Verlag,\ Leipzig\
+\
+\*\ \*\ \*\
+\
+Nachdruck\ verboten\
+\
+Alle\ Rechte\ vorbehalten\
+\
+\*\ \*\ \*\
+\
+Buchdruckerei\ Vogel\ \&\ Vogel,\ G\.m\.b\.H\.,\ Leipzig\-R\.","the printer's title page, imprint and other front matter that is not the author's text"
+de-the-gold-caravan,cut_before,0,"\A\*\*Kabels\ Jugendbücher\.\*\*\
+\
+\*\*Die\ Goldkarawane\.\*\*\
+\
+Reiseabenteuer\ in\ Nordafrika\ und\ in\ der\ Sahara\.\
+\
+\*Erzählt\ von\*\
+\
+\*\*W\.\ Kabel\.\*\*\
+\
+Mit\ 19\ Illustrationen\ von\
+\
+Max\ Henze\.\
+\
+Verlag\ moderner\ Lektüre\ G\.m\.b\.H\.\
+\
+Berlin\ SO26,\ Elisabeth\ Ufer\ 44\
+\
+Copyright\ 1919\ by\ Verlag\ moderner\ Lektüre\ G\.\ m\.\ b\.\ H\.\ Nachdruck\ verboten\.\ –\ Alle\ Rechte\ vorbehalten\.\
+\
+Druck:\ P\.\ Lehmann\ G\.\ m\.\ b\.\ H\.,\ Berlin\ SO\ 26\.","the printer's title page, imprint and other front matter that is not the author's text"
+de-the-gold-of-the-naiad,cut_before,0,"\ABand\ 106\ \ Preis\ 20\ Pf\.\
+\
+Erlebnisse\ einsamer\ Menschen\
+\
+Das\ Gold\ der\ Najade\.\
+\
+„Ich\ hätte\ sofort\ geschossen\ …“\
+\
+Nachdruck,\ auch\ im\ Auszuge,\ verboten\.\ –\ Alle\ Rechte\ vorbehalten\.\ –\ Copyright\ by\ Verlag\ moderner\ Lektüre\ G\.\ m\.\ b\.\ H\.,\ Berlin\ 26\.\ 1919\.\
+\
+\*\*Das\ Gold\ der\ Najade\.\*\*\
+\
+\*\*Von\*\*\
+\
+\*\*W\.\ Belka\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+de-the-gold-of-the-naiad,cut_from,0,"Druck:\ P\.\ Lehmann\ G\.\ m\.\ b\.\ H\.,\ Berlin\ 26\.\Z","the publisher's adverts, imprint or source line after the author's text"
+de-the-greatest-sin,cut_before,0,"\A\*\*Die\ größte\ Sünde\.\*\*\
+\
+Drama\ in\ 5\ Akten\
+\
+von\
+\
+\*\*Otto\ Ernst\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+de-the-greatest-sin,replace,0,"**Hamburg 1895.**
+
+ => ","lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+de-the-greatest-sin,replace,0,"Verlag von Conrad Kloss.
+
+ => ","lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+de-the-owl-s-house,cut_before,0,"\ANachdruck\ verboten\.\ \ \
+Alle\ Rechte\ vorbehalten\.\
+\
+Hinterlassener\ Roman\ von\ \*\*E\.\ Marlitt\.\*\*\
+\
+Vollendet\ von\ \*\*W\.\ Heimburg\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+de-the-secret-of-a-life,cut_before,0,"\AModerne\ Kriminal\-Bücher:\ Band\ 14\.\
+\
+\*\*Moderne\ \ \
+Kriminal\-Bücher\*\*\
+\
+\*\*Das\ Geheimnis\ eines\ Lebens\.\*\*\
+\
+Kriminalroman\ von\
+\
+\*\*W\.\ Kabel\.\*\*\
+\
+Verlag\ moderner\ Lektüre,\ G\.m\.b\.H\.\
+\
+Berlin,\ S\.O\.26\.\ Elisabethufer\ 44\.\
+\
+Bei\ der\ großen\ Auswahl\ in\ Kriminalromanen\ ist\ es\ für\ den\ Leser\ nicht\ leicht,\ wirklich\ gediegene\ Arbeiten\ zu\ finden\.\ Wenn\ wir\ hier\ empfehlend\ auf\ unsere\
+\
+Modernen\ Kriminal\-Bücher\
+\
+hinweisen,\ so\ glauben\ wir\ bestimmt\ damit\ den\ Lesern\ einen\ guten\ Dienst\ zu\ erweisen\.\ Es\ ist\ unser\ Bestreben\ nur\ wirklich\ gute,\ spannende\ und\ einwandfreie\ Arbeiten\ zu\ veröffentlichen\.\ Die\ Namen\ unserer\ Mitarbeiter:\ Walther\ Kabel,\ A\.\ Zapp,\ W\.\ v\.\ Neuhof,\ Ernst\ v\.\ Waldow,\ Schweriner,\ Höllerl\ u\.a\.\ bürgen\ dafür,\ daß\ nur\ ausgewählte\ Arbeiten\ zum\ Abdruck\ gelangen\ werden\.\ Viele\ der\ zur\ Veröffentlichung\ kommenden\ Romane\ sind\ früher\ in\ ersten\ Zeitungen\ und\ auch\ in\ teueren\ Buchausgaben\ erschienen\.\
+\
+Der\ Verlag\.\
+\
+Nachdruck\ verboten\.\ –\ Alle\ Rechte\ vorbehalten\.\ Copyright\ 1920\ by\ Verlag\ moderner\ Lektüre\ G\.\ m\.\ b\.\ H\.\ Berlin\.","the printer's title page, imprint and other front matter that is not the author's text"
+de-the-secret-of-a-life,cut_from,1,"Band\ 1:\ Die\ rote\ Locke\.\ \ \
+Band\ 2:\ Das\ graue\ Gespenst\.\ \ \
+Band\ 3:\ Der\ Ring\.\ \ \
+Band\ 4:\ Das\ Katzen\-Palais\.\ \ \
+Band\ 5:\ Der\ Fall\ Winternitz\.\ \ \
+Band\ 6:\ Die\ bunte\ Krawatte\.\ \ \
+Band\ 7:\ Das\ wandernde\ Licht\.\ \ \
+Band\ 8:\ Das\ Bild\ mit\ den\ Glasaugen\.\ \ \
+Band\ 9:\ Polize\ 24\.\ \ \
+Band\ 10:\ Der\ Millionen\-Erbe\.\ \ \
+Band\ 11:\ Der\ Diamant\-Schmetterling\.\ \ \
+Band\ 12:\ Um\ hohen\ Preis\.\ \ \
+Band\ 13:\ Haus\ Willfried\.\ \ \
+Band\ 14:\ Das\ Geheimnis\ eines\ Lebens\.\ \ \
+Band\ 15:\ Die\ Spionin\.\ \(Doppelband\)\.\ \ \
+Band\ 16:\ Der\ dritte\ Schuß\.\ \(Doppelband\)\.\
+\
+Preis\ pro\ Band\ 50\ Pfg\.\ Doppelband\ 1\ Mk\.\Z","the publisher's adverts, imprint or source line after the author's text"
+de-the-stone-of-the-wangorovs,cut_before,0,"\A\*\*Der\ Stein\ der\ Wangorows\.\*\*\
+\
+\*\*Walther\ Kabel\*\*\
+\
+\*\*Der\ Stein\ der\ Wangorows\.\*\*\
+\
+\*\*Kriminal\-Roman\*\*\
+\
+\*\*Verlag\ moderner\ Lektüre\ G\.\ m\.\ b\.\ H\.\*\*\
+\
+\*\*Berlin\ 26,\ Elisabeth\-Ufer\ 44\*\*\
+\
+Nachdruck\ verboten\.\ –\ Alle\ Rechte,\ einschl\.\ das\ Verfilmungsrecht,\ vorbehalten\.\ –\ Copyright\ 1926\ by\ Verlag\ moderner\ Lektüre\ G\.\ m\.\ b\.\ H\.,\ Berlin\.\
+\
+Druck:\ P\.\ Lehmann\ G\.\ m\.\ b\.\ H\.,\ Berlin\.","the printer's title page, imprint and other front matter that is not the author's text"
+de-the-two-tickets,cut_before,0,"\A\*\*Die\*\*\
+\
+\*\*beiden\ Billets\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*Ein\*\*\
+\
+\*\*Lustspiel\*\*\
+\
+\*\*in\ einem\ Akt\*\*\
+\
+\*\*nach\*\*\
+\
+\*\*Florian\*\*\
+\
+\*\*von\*\*\
+\
+\*\*Anton\-Wall\.\*\*\
+\
+\*\ \*\ \*\
+\
+Zweyte\ Ausgabe\.\
+\
+\*\ \*\ \*\
+\
+Leipzig,\
+\
+im\ Verlage\ der\ Dykischen\ Buchhandlung\.\
+\
+1790\.","the printer's title page, imprint and other front matter that is not the author's text"
+de-the-women-s-jacobin-club,cut_before,0,"\A\*\*Der\*\*\
+\
+\*\*weibliche\*\*\
+\
+\*\*Jacobiner\-Clubb\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*Ein\*\*\
+\
+\*\*politisches\ Lustspiel\ in\ Einem\ Aufzug,\*\*\
+\
+\*\*von\*\*\
+\
+\*\*August\ von\ Kotzebue\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*Leipzig,\*\*\
+\
+\*\*bey\ Paul\ Gotthelf\ Kummer,\ 1792\.\*\*\
+\
+\\\[\ Bayerische\ \ \
+Staatsbibliothek\ \ \
+München\ \\\]","the printer's title page, imprint and other front matter that is not the author's text"
+de-thomas-bruck-the-convict,cut_before,0,"\A\*\*Thomas\ Bruck,\ der\ Sträfling\*\*\
+\
+\*\*Kriminalroman\ von\ W\.\ v\.\ Neuhof\*\*\
+\
+\*\*Thomas\ Bruck,\ der\ Sträfling\*\*\
+\
+\*\*Walther\ Kabel\*\*\
+\
+\*\*Thomas\ Bruck,\ der\ Sträfling\*\*\
+\
+\*\*Kriminal\-Roman\*\*\
+\
+\*\*Verlag\ moderner\ Lektüre\ G\.\ m\.\ b\.\ H\.\*\*\
+\
+\*\*Berlin\ 26,\ Elisabeth\-Ufer\ 44\.\*\*\
+\
+Nachdruck\ verboten\.\ Alle\ Rechte\ einschließlich\ Verfilmungsrecht\ vorbehalten\.\ Copyright\ by\ Verlag\ moderner\ Lektüre\ G\.\ m\.\ b\.\ H\.,\ Berlin\ 26\.\ –\ 1923\.\
+\
+Druck:\ Buchbinderei\ P\.\ Lehmann\ G\.\ m\.\ b\.\ H\.,\ Berlin\.","the printer's title page, imprint and other front matter that is not the author's text"
+de-two-handkerchiefs,cut_before,0,"\ADer\ Detektiv\
+\
+Kriminalerzählungen\
+\
+von\
+\
+Walther\ Kabel\.\
+\
+Band\ 7:\
+\
+Zwei\ Taschentücher\.\
+\
+Nachdruck\ verboten\.\ –\ Alle\ Rechte\ vorbehalten\.\ Copyright\ 1920\ by\ Verlag\ moderner\ Lektüre\ G\.\ m\.\ b\.\ H,\ Berlin\.\
+\
+Druck:\ P\.\ Lehmann,\ G\.\ m\.\ b\.\ H\.,\ Berlin\ SO\ 26","the printer's title page, imprint and other front matter that is not the author's text"
+de-two-handkerchiefs,cut_from,2,"\*\ \*\ \*\
+\
+Inhalts\-Verzeichnis\
+\
+\*\ \*\ \*\
+\
+Zwei\ Taschentücher\
+\
+Seite\
+\
+3\
+\
+Das\ Geheimnis\ des\ Czentowo\-Sees\
+\
+„\
+\
+44\
+\
+Der\ Mord\ im\ Sonnenschein\
+\
+„\
+\
+85\
+\
+\*\ \*\ \*\
+\
+Empfehlenswerte\
+\
+Kriminal\-Bücher:\
+\
+\*\*Die\ Lahore\-Vase\.\*\*\
+\
+Kriminalroman\ von\ \*W\.\ Kabel\.\*\
+\
+\*\*Der\ hüpfende\ Teufel\.\*\*\
+\
+Kriminalroman\ von\ \*W\.\ Kabel\.\*\
+\
+\*\*Der\ Tempel\ der\ Liebe\.\*\*\
+\
+Kriminalroman\ von\ \*W\.\ Kabel\.\*\
+\
+\*\*Das\ Haus\ am\ Mühlengraben\.\*\*\
+\
+Kriminalroman\ von\ \*W\.\ Kabel\.\*\
+\
+\*\*Die\ Brettldiva\.\*\*\
+\
+Kriminalroman\ von\ \*R\.\ Ortmann\.\*\
+\
+\*\*Frau\ Zoes\ Rache\.\*\*\
+\
+Kriminalroman\ von\ \*H\.\ Hosken\.\*\
+\
+\*\*Preis\ pro\ Band\ Mk\.\ 1,50\.\*\*\
+\
+Zu\ beziehen\ durch\ jede\ Buchhandlung\ sowie\ vom\
+\
+\*\*Verlag\ moderner\ Lektüre,\ G\.\ m\.\ b\.\ H\.,\ Berlin\ SO\.\ 26\.\*\*\
+\
+\*\*Der\ Detektiv\.\*\*\
+\
+Band\ 1:\ \*\*Ein\ furchtbares\ Geheimnis\.\*\*\
+\
+Band\ 2:\ \*\*Das\ Gespenst\ der\ „Queen“\.\*\*\
+\
+Band\ 3:\ \*\*Das\ Geheimnis\ der\ schwarzen\ Perle\.\*\*\
+\
+Band\ 4:\ \*\*Die\ Hand\ mit\ den\ vier\ Fingern\.\*\*\
+\
+Band\ 5:\ \*\*Das\ einsame\ Haus\ im\ Moor\.\*\*\
+\
+Band\ 6:\ \*\*Die\ Blutfürstin\ der\ Pußta\.\*\*\
+\
+Band\ 7:\ \*\*Zwei\ Taschentücher\.\*\*\
+\
+Band\ 8:\ \*\*Die\ Jagd\ auf\ einen\ Namen\.\*\*\
+\
+Band\ 9:\ \*\*Die\ Augen\ der\ Jolante\.\*\*\
+\
+Band\ 10:\ \*\*Der\ Fluch\ eines\ Geschlechts\.\*\*\
+\
+Band\ 11:\ \*\*Die\ verschwundene\ Million\.\*\*\
+\
+Band\ 12:\ \*\*Die\ Festung\ des\ Ali\ Azzim\.\*\*\
+\
+Band\ 13:\ \*\*Die\ tote\ Lady\ Rockwell\.\*\*\
+\
+Band\ 14:\ \*\*Der\ Fakir\ von\ Nagpur\.\*\*\
+\
+\*\*Weitere\ Bände\ sind\ in\ Vorbereitung\.\*\*\
+\
+\*\*Verlag\ moderner\ Lektüre\ G\.\ m\.\ b\.\ H\.\*\*\
+\
+Berlin\ 26,\ Elisabeth\-Ufer\ 44\.\Z","the publisher's adverts, imprint or source line after the author's text"
+de-two-women,cut_before,0,"\A\*\*Zwei\ Frauen\*\*\
+\
+Von\
+\
+\*\*Ida\ Gräfin\ Hahn\-Hahn\*\*\
+\
+\*\ \*\ \*\
+\
+Roman\ –\ Erster\ Band\
+\
+Berlin\.\
+\
+Verlag\ von\ Alexander\ Duncker,\
+\
+Königl\.\ Hofbuchhändler\.\
+\
+1845\.","the printer's title page, imprint and other front matter that is not the author's text"
+de-wandering-souls,cut_before,0,"\A\*\*Irrende\ Seelen\*\*\
+\
+Band\ XXV\.\
+\
+\*\*Irrende\ Seelen\*\*\
+\
+\*\ \*\ \*\
+\
+Kriminal\-Roman\
+\
+von\
+\
+\*\*Walter\ Kabel\*\*\
+\
+Leipziger\ Kriminalbücherverlag\
+\
+Werner\ Dietsch\ Verlag,\ Leipzig\
+\
+\*\ \*\ \*\
+\
+Nachdruck\ verboten\
+\
+Alle\ Rechte\ vorbehalten\
+\
+\*\ \*\ \*\
+\
+Buchdruckerei\ Vogel\ \&\ Vogel,\ G\.m\.b\.H\.,\ Leipzig\-R\.","the printer's title page, imprint and other front matter that is not the author's text"
+de-waves,cut_before,0,"\A\*\*Wellen\*\*\
+\
+Roman\ \ \
+von\ \ \
+\*E\.\ von\ Keyserling\*\
+\
+\*\ \*\ \*\
+\
+1920\
+\
+S\.\ Fischer\ /\ Verlag\ /\ Berlin\
+\
+8\.\-10\.\ Auflage\.\
+\
+Alle\ Rechte\ vorbehalten,\ insbesondere\ das\ der\ Übersetzung\.\
+\
+Copyright\ S\.\ Fischer,\ Verlag,\ Berlin\.","the printer's title page, imprint and other front matter that is not the author's text"
+de-yoshiwara,cut_before,0,"\A\*\*Yoshiwara\*\*\
+\
+vom\
+\
+Freudenhaus\ des\ Lebens\
+\
+\*\ \*\ \*\
+\
+Roman\
+\
+in\
+\
+drei\ Teilen\
+\
+von\ Hermione\
+\
+v\.\
+\
+PREUSCHEN\
+\
+\*\ \*\ \*\
+\
+Otto\ Janke\ \-\ Verlag\
+\
+Berlin\
+\
+Alle\ Rechte,\ besonders\ das\ der\ Uebersetzung,\ vorbehalten\.\
+\
+Copyright\ 1920\ by\ Otto\ Janke,\ Berlin\.","the printer's title page, imprint and other front matter that is not the author's text"
+de-yoshiwara,replace,0,"**Ein Vorwort zu „Yoshiwara“**
+
+von Professor *Dr.* Sh. *Chiba*, Tokio.
+
+„*Keisi ni Makoto nashi Towa Soria Taga uta?*  
+*Makoto aru — made Kimo sezumi!*“
+
+(Wer wagt zu sagen, daß uns die Treue fehlt?  
+Wer kommt uns so nahe, daß er unsere Treue erprobt!)
+
+So heißt ein altes Lied von Yoshiwara, dem „nachtlosen Schloß“, in dem zu jeder Zeit dreitausend Frauen wohnen, die jedes Europäers Mitleid erwecken, da er glaubt, sie säßen im Käfig wie die wilden Tiere im zoologischen Garten.
+
+Er weiß ja nicht, daß das Gitter, das ihm den Begriff Käfig weckt, nicht darum vorhanden ist, ihnen die Flucht unmöglich zu machen, sondern nur, damit kein rauher Mensch die zarten Mädchen unsanft anfasse.
+
+Es sind ja wirklich zarte Mädchen, was kein Ausländer ahnt, denn die Ursache, warum neun Zehntel von ihnen hierherkamen, ist ihm unbekannt.
+
+Aber ich bin dessen ganz sicher, daß die Geschworenen Europas kaum eines der Yoshiwaramädchen als ehrlos verdammen würden.
+
+Freilich, daß sie so skrupellos zu Tausenden diesen Freudenberuf erwählen, nach dem Motto „der Zweck heiligt die Mittel“, zeigt zur Genüge, daß bei uns in Japan die Kurtisanen Yoshiwaras auf weit geachteterer Stufe stehen als die Freudenmädchen europäischer Bordelle.
+
+Die Ursache, warum sie in den „Käfig“ gehen, ist meistenteils nur Kindesliebe, um ihre bedürftigen Eltern zu unterstützen.
+
+Vor fünf Jahren, als ich dort amtlich untersuchte, fand ich von zweitausendneunhundertfünfundfünfzig Frauen nur zehn, die einzig aus sinnlicher Lust dies Gewerbe erwählt hatten. Die anderen alle waren nur dorthin gekommen, um ihre Eltern oder ihren Geliebten aus drohender Geldnot zu retten.
+
+Hier paßt, wie nirgend, Buddhas Ausspruch „Lotosblumen im Schlamm“. All ihrer Umgebung zum Trotz bleiben ihre Seelen rein wie die Lotos.
+
+Sie gehören nun zu den von der ganzen zivilisierten okzidentalen Welt verachteten Freudenmädchen; aber *warum* sie es wurden, das entsprang einem reinen Impuls.
+
+Was sagte einst Takeo, die ihrerzeit berühmte Yoshiwaraschönheit, zu einem Fürsten, der sie mit Geld lösen und an seinen Hof bringen wollte?
+
+„Ihr könnt meinen Körper erkaufen wie einen Ziegelstein. Aber meine Seele, mein Herz, die gehören mir allein. Vor keinem Galgen fürchte ich mich. Das gleißende Gold bewegt mich nicht.“
+
+Takeo war, um der Not ihres Verlobten willen, nach Yoshiwara gekommen. Körperlich war sie ein Spielball anderer Männer, doch seelisch blieb sie immer rein.
+
+Als sie im reichgeschmückten Boot an den Hof des Fürsten gebracht werden sollte, wiederholte sie nur immer: „Ich gehöre niemandem an wie meinem Geliebten.“
+
+Im Zorn tötete sie der Fürst. Und noch ihren Mörder lächelte sie sterbend an: „Dank Euch, daß ich, meine Ehre bewahrend, ins Jenseits fahre.“
+
+Der ausländische Beobachter weiß gar nicht, wie viele Tränen im Lächeln dieser Frauen verborgen sind. Mitternacht ist lange vorüber. Der Zeiger der großen Uhr steht auf zwei. Da verliert die Benennung „Nachtloses Schloß“ ihre Berechtigung.  Die Gassen werden fast menschenleer. Feuerwehrleute, in der Hand klingende Schellen, ziehen die Straßen entlang. Jeder Schritt entlockt den Schellen melodischen Ton.
+
+Dann kommen die Nachtwächter und schlagen die Hioshigi (Eichenklöppel). Von fern hört man den dumpfen Ton der Asakusaglocken.
+
+Der Mond breitet sein blasses Licht über die Blumen von Yoshiwara.
+
+Ein paar Schin-naisänger ziehen, melancholische Liebeslieder singend, mit ihrer Schin-naimusik vorüber.
+
+Da lehnt wohl manchmal hinter dem Geländer einer Veranda ein Freudenmädchen, betrachtet sinnend den Mond und lauscht dem Schin-naigesang.
+
+Dann wirft sie all ihr Geld den Vorübergehenden herunter, um das ganze Schin-nailiebeslied noch einmal zu hören. Und die Kleine steckt sich ihr Seidenpapiertachentuch in den Mund, um ihr Heimwehschluchzen zu ersticken. — Früge sie aber ein „Gast“, warum sie weine, würde sie nur antworten: „Wann seh’ ich dich wieder?“ — Und der gutgläubige Fremde freute sich ob dieser Antwort.
+
+Aber in dieser Lüge liegt die Treue — die Treue gegen ihre Angehörigen.
+
+In der mondhellen Nacht zieht ihre Seele auf Flügeln der Schin-nailieder zu Eltern und Geliebten, um derentwillen sie sich hierher verkauft hat.
+
+Verkauft haben sie sich ja wirklich, all diese Frauen. Aber das Geld, das müssen sie zu verachten scheinen, denn in Yoshiwara von Geld zu sprechen, gilt noch heute für plump.
+
+Wenn auch die „goldene Zeit“ lange vorüber ist, da ein Mädchen zu einem Reichen, der ihr Gold in die Kammer gestreut, empört rief: „Wirf die schmutzigen, gelben Würmer zum Fenster hinaus!“
+
+Doch noch existiert die Tradition der scheinbaren Geldverachtung, und kein Freudenmädchen wagt das Geld, das sie verdient hat, gleich zu berühren.
+
+Aber die fortschreitende „Zivilisation“ tötet wohl auch die Poesie von Yoshiwara. Nur noch einen letzten Rest davon möchte die „Lotosblume im Schlamm“ sich bewahren.
+
+Möchte dies Buch helfen, im Sinnenkult des Ostens dem zivilisierten Ausland den Spiegel vorzuhalten, in dem es erkennen kann, wieviel reiner  und harmloser wir bei uns in Japan dem Liebesdienst uns ergeben.
+
+Und daß die Prostitution des Abendlandes wie ein dunkler Schandfleck auf der vielgerühmten Zivilisation des Okzidentes liegt!
+
+Sh. Chiba.
+
+ => ","lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+es-buenos-aires-in-the-year-2080,cut_before,0,"\ABUENOS\ AIRES\
+\
+EN\ EL\ AÑO\ 2080\
+\
+HISTORIA\ VEROSIMIL\
+\
+POR\ A\.\ SIOEN\
+\
+BUENOS\ AIRES\
+\
+IGON\ HERMANOS\ —\ EDITORES\
+\
+Libreria\ del\ Colegio\ \-\ Calle\ Bolivar\ N\.°\ 60\.\
+\
+1879\
+\
+\*\ \*\ \*\
+\
+5559\ —\ Imprenta\ del\ ""Porvenir,""\ calle\ Defensa\ 139\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+es-buenos-aires-in-the-year-2080,replace,0,"* * *
+
+Señor Don Aquiles Sioen:
+
+Presente.
+
+*Distinguido Señor:*
+
+*Carezco absolutamente de los méritos que V. tiene la bondad de atribuirme. Acepto, no obstante, gustoso, la dedicatoria de su libro, pero sólo como una prueba de la benevolencia que V. me manifiesta.*
+
+*Buenos Aires en el año* 2080*: hé ahí, sin duda, un vastísimo tema de estudio, el que, seguro estoy, ha de ser tratado por V. con el distinguido talento de escritor que le caracteriza.*
+
+*Con toda consideracion me digo de V. atento S. S.*
+
+A. Cambaceres.
+
+Casa de V.—Agosto 9 de 1879.
+
+ => ","lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+es-camila-or-virtue-triumphant,cut_before,0,"\ACAMILA\
+\
+ó\
+\
+LA\ VIRTUD\ TRUINFANTE\
+\
+NOVELA\ ORIGINAL\ \ \
+de\ \ \
+\*E\.\ del\ C\.\*\
+\
+\*\*BUENOS\ AIRES\.\*\*\
+\
+Imprenta\ de\ la\ Revista\
+\
+\*\*1856\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+es-christmas-in-the-mountains,cut_before,0,"\ADedicatoria\ de\ Ignacio\ Manuel\ Altamirano\ a\ Francisco\ Sosa,\ antes\ de\ la\ quinta\ edición\ de\ Navidad\ en\ las\ Montañas\.","the printer's title page, imprint and other front matter that is not the author's text"
+es-exemplary-novels,drop_work,0,,"not the author's text, or nothing of the author's text is left once the printer's pages go"
+es-horacio-kalibang-or-the-automata,cut_before,0,"\AHORACIO\ KALIBANG\
+\
+\*\*ó\*\*\
+\
+\*\*LOS\ AUTÓMATAS\*\*\
+\
+POR\
+\
+EDUARDO\ L\.\ HOLMBERG\
+\
+\*\*BUENOS\-AIRES\*\*\ \ \
+Imprenta\ de\ EL\ ALBUM\ DEL\ HOGAR\ \ \
+Calle\ Paraná,\ número\ 504\ \ \
+\*\*1879\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+es-horacio-kalibang-or-the-automata,replace,0,"**HORACIO KALIBANG**
+
+o
+
+LOS AUTOMATAS
+
+* * *
+
+ => ","lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+es-laucha-s-wedding,cut_before,0,"\A\*\*ROBERTO\ PAYRÓ\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*EL\ CASAMIENTO\ DE\ LAUCHA\*\*\
+\
+\*\*BUENOS\ AIRES\*\*\
+\
+COMPAÑIA\ SUD\-AMERICANA\ DE\ BILLETERS\ DE\ BANCO\
+\
+Calles\ Chile,\ 263\ y\ Cangallo,\ 557\-59\
+\
+1906\
+\
+\*\*ROBERTO\ PAYRÓ\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*EL\ CASAMIENTO\ DE\ LAUCHA\*\*\
+\
+\*\*BUENOS\ AIRES\*\*\
+\
+COMPAÑIA\ SUD\-AMERICANA\ DE\ BILLETES\ DE\ BANCO\
+\
+Calles\ Chile,\ 263\ y\ Cangallo,\ 557\-59\
+\
+1906\
+\
+\*\*EL\ CASAMIENTO\ DE\ LAUCHA\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+es-loose-pages,cut_before,0,"\A\*DOMINGO\ D\.\ MARTINTO\*\
+\
+\*\ \*\ \*\
+\
+PÁGINAS\ SUELTAS\
+\
+BUENOS\ AIRES\
+\
+IMPRENTA\ DE\ PABLO\ E\.\ CONI\ É\ HIJOS\
+\
+680\ \*\*—\*\*\ calle\ del\ perú\ \*\*—\*\*\ 680\
+\
+\*\ \*\ \*\
+\
+1891","the printer's title page, imprint and other front matter that is not the author's text"
+es-prometheus,cut_before,0,"\AOLEGARIO\ V\.\ ANDRADE\
+\
+PROMETEO\
+\
+BUENOS\ AIRES\
+\
+Imprenta\ de\ La\ Tribuna,\ calle\ Victoria\ núm\.\ 37\
+\
+1877","the printer's title page, imprint and other front matter that is not the author's text"
+es-song-to-the-homeland-on-its-first-centenary,cut_before,0,"\ACALIXTO\ OYUELA\.\
+\
+CANTO\ Á\ LA\ PATRIA\
+\
+EN\ SU\ PRIMER\ CENTENARIO\
+\
+EDICIÓN\ OFICIAL\ ¤\ \ \
+ORDENADA\ POR\ LA\ \ \
+COMISIÓN\ NACIO\-\ \ \
+NAL\ DEL\ CENTE\-\ \ \
+NARIO\ ¤\ ¤\ ¤\ ¤\
+\
+Buenos\ Aires—1910\.\
+\
+CANTO\ Á\ LA\ PATRIA\
+\
+EN\ SU\
+\
+PRIMER\ CENTENARIO\
+\
+1810\-1910\
+\
+CANTO\ Á\ LA\ PATRIA\
+\
+EN\ SU\ PRIMER\ CENTENARIO","the printer's title page, imprint and other front matter that is not the author's text"
+es-stories,cut_before,0,"\A\*JOAQUÍN\ V\.\ GONZÁLEZ\*\
+\
+CUENTOS\.\.\.\
+\
+BUENOS\ AIRES\ \ \
+imprenta\ de\ pablo\ e\.\ coni\ é\ hijos\ \ \
+680\ —\ calle\ del\ perú\ —\ 680\ \ \
+—\ \ \
+1894\
+\
+CUENTOS\.\.\.\
+\
+\*JOAQUIN\ V\.\ GONZÁLEZ\*\
+\
+\*Mientras\ siga\ siga\ la\ verdad,\ nada\ ha\ de\ significar\ que\ se\ haya\ dicho\ mucho\ y\ deberá\ ser\ repetido:\ Joaquín\ V\.\ González\ es\ el\ escritor\ nacional\ que\ en\ la\ actualidad\ tenemos\ los\ argentinos\.\ En\ cada\ página\ suya\ está\ siempre,\ como\ si\ fuera\ su\ propio\ espíritu,\ el\ espíritu\ de\ nuestro\ país\.\ Este\ no\ tiene\ secretos\ que\ su\ alma\ no\ penetre\.\ Patria\ y\ arte\ han\ llegado\ á\ confundirse\ y\ unificarse\ en\ su\ blasón\ literario\.\ Ciudadano\ de\ la\*\ \*patria\ del\ arte,\ lleva\ la\ bandera\ del\ arte\ de\ la\ patria\.\ De\ dos\ cultos\ ha\ hecho\ uno\ solo\.\ Sus\ montañas\ son\ suyas\ y\ él\ las\ llama\ asi\ porque\ están\ dentro\ de\ los\ límites\ de\ su\ nacionalidad\ y\ dentro\ de\ los\ límites\ de\ su\ pasión\ intelectual\.\ Él\ las\ viste\ con\ la\ vida\ de\ su\ corazón\ y\ de\ su\ inteligencia\ y\ ellas\ se\ le\ entregan\ con\ todas\ sus\ galas\ visibles\ y\ toda\ su\ naturaleza\ íntima\ y\ misteriosa,\ satisfechas\ de\ verse\ comprendidas\ y\ amadas\ con\ un\ amor\ que\ tiene\ hasta\ ímpetus\ y\ arrebatos\ perfectamente\ mundanos\.\*\
+\
+\*Qué\ arte\ tan\ distinto\ es\ éste,\ lleno\ del\ vigor\ de\ la\ tierra,\ robusto\ y\ sano,\ que\ surge\ de\ la\ montaña,\ y\ de\ la\ selva,\ y\ de\ los\ ríos,\ y\ de\ la\ pampa,\ cuando\ es\ evocado\ por\ quien\ sabe\ de\ esas\ grandezas\ y\ se\ siente\ capaz\ de\*\ \*dominarlas;\ qué\ arte\ tan\ distinto\ del\ que\ persigue\ loco\ una\ pobre\ originalidad\ cualquiera\ por\ los\ callejones\ de\ la\ ciudad\ enfermiza,\ en\ las\ salas\ aristocráticas\ en\ que\ reina\ Guerlain\ ó\ en\ los\ escaparates\ en\ que\ hay\ flores\ y\ pájaros\ artificiales\ sobre\ graciosos\ sombreritos\ de\ paja!\ Hay\ la\ distancia\ que\ media\ entre\ aquel\ festín\ de\ cóndores\ que\ nos\ ha\ descrito\ González\ y\ una\ de\ esas\ comidas\ frecuentes\ de\ nuestros\ dispépticos\ elegantes\ de\ la\ calle\ Florida\.\ ¿Quién\ no\ ha\ tenido\ cariñosas\ inclinaciones\ del\ sentimiento,\ tiernas\ simpatías\ por\ los\ que\ buscan\ expresar\ en\ forma\ rara\ y\ contrahecha,\ pero\ trabajada\ con\ pasión\ artística,\ las\ cosas,\ también\ extrañas\ y\ extraviadas,\ que\ hacen\ y\ dicen\ los\ hijos\ legítimos\ de\ este\ fenomenal\ fin\ de\ siglo\?\ ¿Y\ quién\ no\ los\*\ \*abandona\ sin\ lástima\ para\ subir,\ orgulloso\ de\ su\ poder,\ abierto\ el\ pecho\ á\ los\ aires\ de\ las\ cumbres,\ con\ los\ que\ invitan,\ como\ Joaquín\ V\.\ González,\ á\ fijar\ en\ la\ retina\ para\ siempre\ el\ panorama\ con\ que\ están\ familiarizados\ los\ cóndores\?\*\
+\
+\*Este\ nuevo\ libro\ de\ González\ es\ otra\ preciosa\ ofrenda\ que\ él\ deposita\ á\ los\ piés\ de\ la\ diosa\ Patria\.\ En\ las\ páginas\ que\ vienen,\ brilla\ siempre\ el\ estilo\ de\*\ La\ tradición\ nacional\ \*y\*\ Mis\ montañas,\ \*estilo\ que\ ora\ es\ ""como\ el\ granito\ de\ los\ Andes,\ de\ cuyos\ flancos\ ciclópeos\ heredó\ sus\ formas\ rígidas\ y\ armónicas\ á\ la\ vez"";\ ora\ como\ las\ flores\ de\ la\ comarca\ montañosa,\ que\ tienen\ ""aromas\ semejantes\ á\ la\ inocencia\ de\ la\ primera\ edad""\ y\ ""tintas\ frescas,\ inalterables\ y\ siempre\ nuevas""\.\ Son\ Cuentos,\*\ \*paisajes,\ descripciones\ y\ retratos,\ los\ artículos\ que\ forman\ este\ volumen\.\ El\ alma\ popular\ los\ anima\ á\ todos\ con\ su\ poesía\ melancólica,\ caprichosa,\ llena\ de\ preocupaciones\ y\ de\ supersticiones\ de\ un\ encanto\ y\ de\ una\ ingenuidad\ infantiles\ y\ adorables\.\ Están\ escritos\ con\ esa\ placidez\ tan\ contagiosa\ y\ tan\ benéfica\ del\ espíritu\ de\ este\ poeta\ nacional,\ —\ placidez\ que\ llena\ de\ lágrimas\ dulces\ los\ ojos\ ó\ dibuja\ sonrisas\ tristes\ en\ los\ labios,\ que\ levanta\ el\ alma\ serenamente\ hasta\ las\ más\ altas\ regiones\ ó\ la\ acompaña\ cariñosa\ en\ el\ descenso,\ sin\ perjuicio\ de\ sacudirla\ á\ veces\ con\ toda\ la\ fuerza\ de\ un\ torrente\ andino\ y\ sumergirla\ de\ golpe\ ya\ en\ la\ luz\ inmensa\ ya\ en\ la\ inmensa\ tiniebla\.\.\.\*\
+\
+Juán\ Cancio\
+\
+CUENTOS\.\.\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+es-the-poet-and-the-soldier,cut_before,0,"\ARICARDO\ GUTIERREZ\
+\
+\*\ \*\ \*\
+\
+EL\ POETA\
+\
+y\ el\
+\
+SOLDADO\
+\
+BUENOS\ AIRES\
+\
+Imprenta\ de\ La\ Tribuna,\ calle\ de\ la\ Victoria\ 37\
+\
+1877\
+\
+\*\ \*\ \*\
+\
+EL\ POETA\ Y\ EL\ SOLDADO\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+es-the-tree,cut_from,0,"CON\ PERMISO\ SUPERIOR\.\
+\
+\*Impresa\ en\ Lima\ en\ la\ casa\ real\ de\ niños\ expósitos\*\.\ \ \
+\*Año\ de\*\ 1809\.\
+\
+Se\ vende\ en\ la\ librería\ de\ D\.\ Guillermo\ del\ Río\.\Z","the publisher's adverts, imprint or source line after the author's text"
+es-the-well,cut_before,0,"\AEDICIONES\ SELECTAS\ \ \
+AMERICA\
+\
+BENITO\ LYNCH\
+\
+EL\ POZO\
+\
+DIRECTOR\
+\
+SAMUEL\ GLUSBERG\
+\
+BUENOS\ AIRES\
+\
+1921\
+\
+L\*as\ dos\ grandes\ sensaciones\ que\ me\ ha\ rida,\ son\ éstas:\ honradez\ muy\ grande\ y\ muy\ extraña\ para\ ver\ y\ potencia\ igual\ para\ sostener\ un\ carácter\.\ La\ primera\ virtud\ se\ traduce\ desde\ luego\ en\ la\ verdad\ del\ paisaje\ y\ la\ brevedad\ concomitante\ de\ la\ impresión\.\ Porque\ no\ se\ nos\ escapa,\ a\ los\ que\ tenemos\ ojosque\ en\ toda\ brusca\ visión\ de\ campo\ o\ lo\ que\ fuere,\ solo\ dos\ o\ tres\ cosas\ saltan\ vivamente\ a\ la\ vista,\ que\ son\ las\ que\ resumen\ y\ nos\ dan\ la\ sensación\ total\ del\ paisaje;\ de\ lo\ demás\ no\ vale\ la\ pena\ hablar\*\.\
+\
+\.\.\.\*El\ talento\ suyo\ para\ el\ diálogo—derivación\ de\ su\ virtud\ psicológica—no\ me\ ha\ sorprendido,\ por\ el\ mismo\ mérito\.\ Pero\ sí\ su\ potencia\ de\ martillo\ es\ admirable\.\ Y\ algunos\ trozos\ de\ la\ charla\ de\ los\ protagonistas—camino\ de\ la\ escuela—son\ de\ una\ verdad\ tal,\ y\ tan\ rara\ entre\ nosotros,\ que\ me\ recuerdan\ algún\ comentario\ de\ la\ literatura\ francesa\ sobre\ el\ primer\ diálogo\ de\ Wronsky\ y\ Ana\ Karenine:\ «¡pero\ si\ no\ se\ dicen\ otras\ cosas\ que\ las\ que\ se\ dice\ todo\ el\ mundo!»\*\
+\
+Horacio\ Quiroga\
+\
+\(De\ una\ carta\ a\ Benito\ Lynch\ en\ 1916\)\.","the printer's title page, imprint and other front matter that is not the author's text"
+es-to-don-quixote,cut_before,0,"\AENRIQUE\ FERNÁNDEZ\ GRANADOS\
+\
+\*\ \*\ \*\
+\
+A\ DON\ QUIJOTE\
+\
+\*\ \*\ \*\
+\
+Composición\ que\ al\ premio\ ofrecido\ por\ \ \
+""El\ imparcial""\ para\ la\ Poesía\ lírica,\ en\ \ \
+el\ concurso\ con\ que\ el\ Liceo\ Altamirano\ \ \
+celebró\ el\ tercer\ centenario\ de\ la\ publica\-\ \ \
+ción\ de\ DON\ QUIJOTE,\ obtuvo\ el\ accé\ \ \
+sit,\ y\ á\ la\ cual\ se\ adjudicó\ el\ ejemplar\ de\ \ \
+dicha\ obra\ de\ Cervantes,\ edición\ de\ la\ Ca\-\ \ \
+sa\ Real\ de\ España,\ destinado,\ por\ S\.\ M\.\ \ \
+el\ Rey\ D\.\ Alfonso\ XIII,\ para\ el\ Cuento\ \ \
+de\ la\ época\ y\ de\ la\ vida\ del\ inmortal\ au\-\ \ \
+tor,\ tema\ gue\ el\ Jurado\ declaró\ desierto\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+MÉXICO\.\
+\
+1905\
+\
+IMPRESO\ POR\ LOS\ SUCESORES\ DE\ FRANCISCO\ DÍAZ\ DE\ LEÓN\
+\
+Esquina\ del\ Cinco\ de\ Mayo\ y\ Callejón\ de\ Santa\ Clara\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+es-yesterday-s-stories,drop_work,0,,"not the author's text, or nothing of the author's text is left once the printer's pages go"
+et-cabbage-head,cut_before,0,"\AO\.\ LUTS\
+\
+KAPSAPÄÄ\
+\
+NALI\ ÜHES\ WAATUSES\
+\
+EESTI\ KIRJAST\.\-ÜHISUSE\ ""POSTIMEHE""\ TRÜKK\
+\
+TARTUS\ 1913","the printer's title page, imprint and other front matter that is not the author's text"
+et-harald-takes-action,cut_before,0,"\AO\.\ LUTS\
+\
+HARALD\ TEGUTSEB\
+\
+NOVELL\
+\
+KIRJASTUS\ ""ODAMEES"",\ TARTUS\ 1921","the printer's title page, imprint and other front matter that is not the author's text"
+et-the-last-feast,cut_before,0,"\AO\.\ Luts\
+\
+VIIMNE\ PIDU\
+\
+NÄIDEND\ ÜHES\ VAATUSES\
+\
+NOOR\-EESTI\ KIRJASTUS\.\ TARTUS\ 1919\
+\
+J\.\ Mällo\ trükk,\ Tartus\.","the printer's title page, imprint and other front matter that is not the author's text"
+et-the-old-man-of-ulemiste,cut_before,0,"\AO\.\ LUTS\
+\
+ÜLEMISTE\ VANAKE\
+\
+MUINASJUTT\ ÜHES\ VAATUSES\
+\
+NOOR\-EESTI\ KIRJASTUS,\ TARTUS\ 1919\
+\
+J\.\ Mällo\ trükk,\ Tartus\.","the printer's title page, imprint and other front matter that is not the author's text"
+et-the-scouts,cut_before,0,"\AO\.\ LUTS\
+\
+SKOUDID\
+\
+PILDIKENE\ SKOUTIDE\ LAAGRIST\
+\
+O/Ü\.\ NOOR\-EESTI\ KIRJASTUS,\ TARTUS\ 1922\.","the printer's title page, imprint and other front matter that is not the author's text"
+et-the-scouts,replace,0,"J. Mällo trükk, Tartus.
+
+ => ","lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+fi-arabialainen-yo,cut_from,0,"\*\*Lähde:\*\*\ Hedman,\ Valfrid\ 1906:\ \*Itämaalaisia\ haaveiluja\*\.\ Kustannusyhtiö\ Osmo,\ Helsinki\.\Z","the publisher's adverts, imprint or source line after the author's text"
+fi-tervehdys-tovereille,cut_from,0,"\*\*Lähde:\*\*\ \*Työväenopiston\ laulukirja:\ nuottipainos\*\.\ 1928\.\ Kustannusosakeyhtiö\ Otava,\ Helsinki\.\Z","the publisher's adverts, imprint or source line after the author's text"
+fi-ystavyytta,cut_from,0,"\*\*Lähde:\*\*\ Malmberg,\ Aino\ 1903:\ \*Totta\ ja\ leikkiä\*\.\ Kustannusosakeyhtiö\ Otava,\ Helsinki\Z","the publisher's adverts, imprint or source line after the author's text"
+fr-bijou,cut_from,16,"\*\*IMPRIMERIE\ NELSON,\ ÉDIMBOURG,\ ÉCOSSE\.\*\*\
+\
+\*\*PRINTED\ IN\ GREAT\ BRITAIN\.\*\*\Z","the publisher's adverts, imprint or source line after the author's text"
+fr-champavert-immoral-tales,cut_before,0,"\A\*\*CHAMPAVERT\.\*\*\
+\
+CHAMPAVERT\
+\
+\#\#\#\ CONTES\ IMMORAUX,\
+\
+\#\#\#\ P\ A\ R\ PÉTRUS\ BOREL\
+\
+LE\ LYCANTHROPE\
+\
+\#\#\#\ PARIS\.\
+\
+EUGÈNE\ RENDUEL,\ EDITEUR\-LIBRAIRE,\
+\
+RUE\ DES\ GRANDS·AUGUSTINS,\ N°\ 22\.\
+\
+1833\.","the printer's title page, imprint and other front matter that is not the author's text"
+fr-champavert-immoral-tales,cut_from,52,"IMPRIMERIE\ DE\ Mme\ Ve\ POUSSIN,\
+\
+RUE\ ET\ HÔTEL\ MIGNON,\ 2,\ F\.\ S\.\ G\.\Z","the publisher's adverts, imprint or source line after the author's text"
+fr-complete-works-poetry,drop,0,,this chapter is a printer's title page or someone else's text
+fr-complete-works-poetry,drop,2,,this chapter is a printer's title page or someone else's text
+fr-complete-works-poetry,drop,3,,this chapter is a printer's title page or someone else's text
+fr-complete-works-poetry,drop,4,,this chapter is a printer's title page or someone else's text
+fr-complete-works-poetry,drop,5,,this chapter is a printer's title page or someone else's text
+fr-complete-works-poetry,drop,6,,this chapter is a printer's title page or someone else's text
+fr-complete-works-poetry,drop,7,,this chapter is a printer's title page or someone else's text
+fr-complete-works-poetry,drop,8,,this chapter is a printer's title page or someone else's text
+fr-complete-works-poetry,drop,9,,this chapter is a printer's title page or someone else's text
+fr-complete-works-poetry,drop,10,,this chapter is a printer's title page or someone else's text
+fr-complete-works-poetry,drop,11,,this chapter is a printer's title page or someone else's text
+fr-complete-works-poetry,drop,12,,this chapter is a printer's title page or someone else's text
+fr-complete-works-poetry,drop,13,,this chapter is a printer's title page or someone else's text
+fr-complete-works-poetry,drop,80,,this chapter is a printer's title page or someone else's text
+fr-complete-works-poetry,replace,51,"En envoyant à sa famille son *Journal du siège de Paris* que nous donnons ci-après, Crémazie l’accompagne de la note suivante qui fait comprendre dans quelles conditions ce journal a été écrit.
+
+ => ","lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+fr-hans-of-iceland,drop,58,,the last chapter is a printer's title page or someone else's text
+fr-nobody-s-girl-in-the-family,drop,0,,this chapter is a printer's title page or someone else's text
+fr-the-brainy-women-les-cervelines,cut_from,22,6084\.25\.\ —\ Corbeil\.\ Imprimerie\ Crété\.\Z,"the publisher's adverts, imprint or source line after the author's text"
+fr-the-destinies,cut_before,0,"\ALES\
+\
+DESTINÉES\
+\
+POËMES\ PHILOSOPHIQUES\
+\
+PAR\
+\
+LE\ Cte\ ALFRED\ DE\ VIGNY\
+\
+PARIS\
+\
+MICHEL\ LÉVY\ FRÈRES,\ LIBRAIRES\ ÉDITEURS\
+\
+RUE\ VIVIENNE,\ 2\ BIS,\ ET\ BOULEVARD\ DES\ ITALIENS,\ 15\
+\
+À\ LA\ LIBRAIRIE\ NOUVELLE\
+\
+\*\ \*\ \*\
+\
+M\ DCCC\ LXIV","the printer's title page, imprint and other front matter that is not the author's text"
+fr-the-ransom,cut_from,24,"imp\.\ L\.\ Poche,\ 52,\ rue\ du\ Château,\ téléph\.\ 728\-80\.\ —\ Paris\.\ —\ 15882\-11\-07\Z","the publisher's adverts, imprint or source line after the author's text"
+fr-the-river,cut_before,0,"\ACHARLES\ CROS\
+\
+\*\ \*\ \*\
+\
+LE\ FLEUVE\
+\
+\*EAUX\-FORTES\ D’ÉDOUARD\ MANET\*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+PARIS\
+\
+Librairie\ de\ L’Eau\-Forte\
+\
+\*61,\ rue\ Lafayette,\ 61\.\*","the printer's title page, imprint and other front matter that is not the author's text"
+fr-the-storm-bird,cut_before,0,"\AL’OISEAU\ D’ORAGE\
+\
+DU\ MÊME\ AUTEUR\
+\
+Format\ in\-18\.\
+\
+avant\ l’amour\
+\
+la\ rançon\
+\
+Hellé\ \(\*Ouvrage\ couronné\ par\ l’Académie\ française\*\)\.\
+\
+\*Pour\ paraître\ prochainement\ :\*\
+\
+la\ maison\ du\ péché\
+\
+\*\ \*\ \*\
+\
+Droits\ de\ reproduction\ et\ de\ traduction\ réservés\ pour\ tous\ les\ pays,\ \ \
+y\ compris\ la\ Suède,\ la\ Norvège\ et\ la\ Hollande\.\
+\
+\*\ \*\ \*\
+\
+imprimerie\ chaix,\ rue\ bergère,\ 20,\ paris\.\ —\ 26778\-11\-00\.\ —\ \(Encre\ Lorilleux\)\.\
+\
+MARCELLE\ TINAYRE\
+\
+\*\ \*\ \*\
+\
+L’OISEAU\ D’ORAGE\
+\
+PARIS\ \ \
+CALMANN\ LÉVY,\ ÉDITEUR\
+\
+3,\ RUE\ AUBER,\ 3","the printer's title page, imprint and other front matter that is not the author's text"
+fr-the-storm-bird,cut_from,2,"\#\#\#\ TABLE\
+\
+l’oiseau\ d’orage\
+\
+une\ amitié\
+\
+\*\ \*\ \*\
+\
+imprimerie\ chaix,\ rue\ bergère,\ 20,\ paris\.\ —\ 26778\ 11\-00\.\ —\ Encre\ Lorilleux\)\.\Z","the publisher's adverts, imprint or source line after the author's text"
+fr-the-termite,drop,0,,this chapter is a printer's title page or someone else's text
+fr-vox-saeculi,cut_before,0,"\A\*MAURICE\ RENARD\*\
+\
+\*\ \*\ \*\
+\
+À\ VICTOR\ HUGO\
+\
+Vox\ sæculi\
+\
+PARIS\
+\
+ALPHONSE\ LEMERRE,\ ÉDITEUR\
+\
+23\-31,\ PASSAGE\ CHOISEUL,\ 23\-31\
+\
+\*\ \*\ \*\
+\
+M\ DCCCCII\
+\
+Dit\ par\ Mademoiselle\ ROCHE\ \ \
+sur\ la\ scène\ de\ l’Athénée\-Saint\-Germain,\ en\ la\ Solennité\ \ \
+réglée\ par\ Monsieur\ CÉALIS,\ de\ l’Odéon,\ \ \
+et\ représentée\ avec\ le\ concours\ de\ ses\ élèves,\ pour\ célébrer\ le\ centenaire\ \ \
+de\ Victor\ Hugo\ —\ 26\ février\ 1902\ —\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+fr-vox-saeculi,cut_from,0,"Paris\.\ —\ Imp\.\ A\.\ Lemerre,\ 6,\ rue\ des\ Bergers\.\ —\ 4\.\ —\ 3768\.\Z","the publisher's adverts, imprint or source line after the author's text"
+gl-god-s-poor,cut_from,0,Prohibida\ a\ tradución\ sin\ permiso\ do\ autor\.\Z,"the publisher's adverts, imprint or source line after the author's text"
+gl-the-artabri,cut_before,0,\A\*Os\ ártabros\.\ Escena\ orfeónica\*\ Francisco\ María\ de\ la\ Iglesia\ 1889,"the printer's title page, imprint and other front matter that is not the author's text"
+hr-splinters,drop_work,0,,"not the author's text, or nothing of the author's text is left once the printer's pages go"
+gl-the-fountain-of-the-oath,cut_before,0,"\A\*A\ fonte\ do\ xuramento\*\ Francisco\ María\ de\ la\ Iglesia\ 1882\
+\
+Primeiro\ drama\ en\ dialeuto\ gallego\.\ \ \
+\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\
+\
+\*\*A\ FONTE\ DO\ XURAMENTO\*\*\
+\
+Drama\ de\ costumes\ gallegos\ en\ dous\ autos\ en\ verso\.\
+\
+ORIXINAL\ DE\
+\
+\*\*Francisco\ María\ de\ la\ Iglesia\ y\ González,\*\*\
+\
+Estrenado\ con\ ruidente\ aprauso\ n\-o\ \*Liceu\ Brigantiño\*\ d'a\ Coruña\ \ \
+a\ noite\ d'o\ 13\ d'agosto\ de\ 1882\ \ \
+E\ con\ millor\ trunfo\ n\-o\ Teatro\ principal\ o\ 22\ de\ Octubro\
+\
+\*\*CRUÑA:\*\*\ \ \
+IMPRENTA\ E\ ESTEREOTÍPIA\ DE\ VICENZO\ ABADE,\ \ \
+28\ \-\ San\ Nicolás\ \-\ 28\ \ \
+\*\*1882\*\*\
+\
+Acto\ primeiro\
+\
+A\ FONTE\ DO\ XURAMENTO\
+\
+Drama\ de\ costumes\ gallegos\ en\ dous\ autos\ en\ verso\
+\
+ORIXINAL\ DE\
+\
+Francisco\ Mª\ de\ la\ Iglesia\ y\ González","the printer's title page, imprint and other front matter that is not the author's text"
+it-a-noble-madness,cut_before,0,"\ABIBLIOTECA\ UNIVERSALE\
+\
+I\.\ U\.\ TARCHETTI\
+\
+\*\ \*\ \*\
+\
+UNA\ NOBILE\ FOLLIA\
+\
+\(Drammi\ di\ vita\ militare\)\
+\
+CASA\ EDITRICE\ SONZOGNO\ \-\ MILANO\
+\
+14\ \-\ via\ pasquirolo\ \-\ 14\
+\
+IGINIO\ UGO\ TARCHETTI\
+\
+\*\ \*\ \*\
+\
+\*La\ storia\ del\ romanticismo\ milanese,\ o\ a\ dir\ meglio\ del\ romanticismo\ post\-manzoniano\ —\ che\ col\ Manzoni\ ha\ ben\ poco\ a\ che\ vedere\ e\ ripete\ più\ direttamente\ le\ sue\ origini\ e\ le\ sue\ teorie\ dalla\ scuola\ di\ Francia\ —\ la\ storia\ di\ questo\ romanticismo\ è\ ancor\ tutta\ da\ fare\.\*\
+\
+\*Se\ si\ facesse,\ vedremmo\ sorgere\ una\ Milano\ tutta\ scomparsa\ ormai,\ una\ Milano\ assai\ più\ piccola,\ ma\ assai\ più\ intellettuale,\ vero\ focolare\ di\ coltura\ e\ di\ idee,\ grande\ nel\ pensiero\ come\ oggi\ la\ città\ cosmopolita\ lo\ è\ nell’azione\ e\ nelle\ industrie\.\*\
+\
+\*E\ dallo\ sfondo\ spiccherebbe\ fra\ le\ altre\ una\ figura\ ignota\ ai\ più,\ dimenticata\ da\ quasi\ tutti:\ la\ figura\ di\ Iginio\ Ugo\ Tarchetti\.\*\
+\
+\*Il\ Tarchetti\ era\ come\ chi\ dicesse\ l’Amleto\ di\ quella\ scuola\ romantica\ e\ di\ quella\*\ bohème\ \*di\ artisti\ e\ di\ letterati\ che\ aveva\ i\ suoi\ cenacoli\ nelle\ osterie\ suburbane\ della\ Milano\ scomparsa,\ ingoiata\ dalla\ vorace\ cosmopoli\ attuale\.\*\
+\
+\*«Vi\ sono\ coloro\ che\ vivono\ a\ sè,\ che\ si\ creano\ dei\ mondi\ per\ sè\ soli,\ che\ sorvolano\ su\ tutto\ e\ si\ posano\ su\ nulla:\ sono\ i\ fanciulli\ adulti,\ gli\ uomini\ con\ ali\ di\ farfalla,\ sono\ coloro\ che\ gioiscono\ e\ ridono\.\ Ve\ ne\ sono\ altri\ che\ un’avidità\ irresistibile\ di\ sapere\ spinge\ a\ indagare\ ogni\ vero,\ che\ vedono\ tutto,\ che\ esaminano\ tutto,\ che\ discendono\ nelle\ più\ ascose\ profondità\ di\ ogni\ piaga,\ e\ sono\ coloro\ che\ soffrono\ e\ piangono\.»\*\
+\
+\*Così\ il\ Tarchetti\ scrive,\ descrivendo\ sè\ stesso\.\*\
+\
+\*«Un\ volgersi\ indietro\ a\ guardare\ ai\ brevi\ anni\ felici\ della\ fanciullezza\ e\ dell’adolescenza,\ e\ lamentare\ la\ gioventù\ ch’è\ già\ decrepitezza\ a\ trent’anni:\ un\ bisogno\ ardente\ di\ amore,\ e\ tormentarsi\ insieme\ sull’impossibilità\ di\ un\ amore\ che\ resti\ saldo\ alla\ prova\ del\ tempo\ e\ sia\ scevro\ di\ motivi\ e\ scorie\ sensuali,\ e\ raggiunga\ quell’ideale\ altissimo\ che\ di\ sè\ asseta\ l’uomo;\ un\ lasciarsi\ andar\ volentieri\ a\ pensieri\ di\ morte,\ e\ insieme\ la\ paura\ della\ morte\ e\ della\ tomba,\ quasi\ che\ in\ questa\ si\ viva\ ancora\ in\ qualche\ modo\ e\ si\ soffra;\ un\ barlume\ di\ soprannaturale\ ch’or\ appare\ or\ dispare;\ un\ Dio\ non\ mai\ risolutamente\ affermato,\ ora\ veduto,\ ora\ perso\ di\ vista;\ un\ disinteresse\ per\ la\ meschina\ realtà\ quotidiana\ in\ cui\ si\ agitano\ gli\ altri\ uomini,\ e\ insieme\ slanci\ di\ pietà\ e\ di\ affettuosità\ universale,\ e\ un\ rifuggire\ dalla\ giustizia,\ se\ giustizia\ deve\ esser\ durezza,\ e\ sospirare\ la\ vita\ semplice\ senza\ le\ complicazioni\ dell’ambizione:\ erano\ questi\ i\ termini\ tra\ i\ quali\ correva\ la\ vita\ intima\ del\ Tarchetti»\*\ \(B\.\ Croce\)\.\
+\
+\*Il\ Tarchetti\ è\ dunque\ un\ romantico\ schietto\.\ Ma\ a\ lui\ difetta\ ciò\ che\ i\ suoi\ colleghi\ di\ idealità\ hanno\ ad\ esuberanza:\ la\ vena\ invettiva\.\ È\ un\ meditativo:\ la\ maggior\ parte\ delle\ sue\ novelle\ sono\ un\ pretesto\ che\ egli\ si\ procura\ per\ esibire\ le\ sue\ svariate\ riflessioni\.\ La\ scarsità\ dell’invenzione,\ la\ monotona\ psicologia\ dei\ suoi\ eroi,\ tristi,\ malati,\ correnti\ in\ traccia\ dell’impassibile\ e\ dell’irraggiungibile,\ veri\*\ figli\ del\ secolo\*,\ son\ perdonate\ volentieri\ in\ grazia\ dell’abbondanza\ delle\ osservazioni,\ dell’originalità\ assoluta\ dei\ pensieri\.\*\
+\
+\*Gli\ argomenti\ delle\ novelle\ sono\ tolti\ dal\ vero,\ le\ osservazioni\ sono\ tolte\ dal\ suo\ cervello\.\ Dai\ suoi\ libri\ si\ potrebbe\ benissimo\ cavare\ un\ volume\ di\*\ pensieri\ \*originalissimi,\ pieni\ d’imprevisto,\ di\ poesia,\ di\ profondità\.\ Uno\ spettacolo\ naturale,\ uno\ sguardo\ di\ donna\ bastano\ a\ lanciare\ il\ Tarchetti\ in\ una\ infinità\ di\ osservazioni\ una\ più\ acuta\ dell’altra\.\ Non\ hanno\ che\ poca\ o\ punta\ relazione\ coll’argomento:\ ma\ non\ fa\ niente\.\ I\ lettori\ di\ questa\*\ Nobile\ Follìa\ \*vedranno\ che\ sotto\ l’apparenza\ fredda\ e\ amara\ del\ filosofo,\ si\ cela\ un\ cuore\ caldo\ d’affetti,\ e\ un\ ingegno\ straordinariamente\ sensibile\ a\ tutte\ le\ impressioni\.\*\
+\
+⁂\
+\
+\*Del\ Tarchetti\ è\ impossibile\ dare\ una\ qualunque\ biografia\.\ Nato\ a\ Milano\ nel\ 1841,\ vi\ morì\ il\ 25\ marzo\ 1869\.\ Tenne\ per\ qualche\ tempo\ l’ufficio\ di\ sottocommissario\ di\ guerra\ e\ dimorò\ a\ Parma,\ la\ città\ descritta\ in\ Fosca\.\ Date\ le\ dimissioni\ nel\ 1868,\ tornò\ a\ Milano\ a\ viver\ di\ letteratura\.\*\
+\
+\*In\ quell’ultimo\ anno\ di\ sua\ vita,\ il\ Tarchetti\ come\ presago\ della\ sua\ prossima\ fine,\ si\ compiaceva\ di\ passeggiare\ pei\ cimiteri,\ nuovo\ Amleto\ conversante\ coi\ becchini\ ai\ quali\ offriva\ dei\ sigari\.\ Ogni\ giorno,\ nel\ pomeriggio,\ usciva\ da\ una\ delle\ porte\ di\ Milano\ ed\ entrava\ nel\ suo\ giardino,\ i\ viali\ del\ camposanto,\ dei\ quali\ conosceva\ tutti\ i\ meandri\ ed\ aveva\ contato\ tutte\ le\ croci,\ tutte\ le\ lapidi,\ tutti\ i\ cippi\.\*\
+\
+\*Il\ Tarchetti\ nella\ sua\ brevissima\ vita\ di\ ventòtto\ primavere,\ scrisse:\*\ Paolina,\ Drammi\ della\ vita\ militare,\ Storia\ di\ un\ ideale,\ L’innamorato\ della\ montagna,\ Storia\ di\ una\ gamba,\ Una\ nobile\ follìa,\ Amore\ nell’arte;\ \*tre\ novelle:\*\ Lorenzo\ Alciato\.\ Riccardo\ Waitzen\ e\ Borvard;\ \*racconti\ fantastici:\*\ I\ fatali,\ Le\ leggende\ del\ castello\ nero,\ La\ lettera\ H,\ Un\ osso\ da\ morto,\ Uno\ spirito\ in\ un\ lampione\*,\ ed\ infine\*\ Fosca\ \*che\ è\ il\ suo\ lavoro\ più\ importante\.\*\
+\
+\*Scrisse\ anche\ alcuni\ versi,\ raccolti\ postumi:\*\ Disjecta\*\.\ A\ queste\ poche\ e\ faticose\ rime\ di\ stecchettiano\ in\ anticipo,\ seguono\ parecchie\ liriche\ in\ prosa:\*\ Canti\ del\ cuore\.\
+\
+UNA\ NOBILE\ FOLLIA\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+it-annalena-bilsini,cut_before,0,"\AGRAZIA\ DELEDDA\
+\
+ANNALENA\ BILSINI\
+\
+ROMANZO\
+\
+MILANO\
+\
+FRATELLI\ TREVES\ EDITORI\
+\
+1927","the printer's title page, imprint and other front matter that is not the author's text"
+it-beasts,cut_before,0,"\AFEDERIGO\ TOZZI\
+\
+\*\ \*\ \*\
+\
+BESTIE\
+\
+MILANO\
+\
+FRATELLI\ TREVES,\ EDITORI\
+\
+1917\
+\
+\*\ \*\ \*\
+\
+SECONDO\ MIGLIAIO\.\
+\
+\*\*BESTIE\*\*\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+it-old-chains,cut_before,0,"\AVECCHIE\ CATENE\
+\
+MILANO\
+\
+libreria\ editrice\ g\.\ brigola\
+\
+Corso\ Vittorio\ Emanuele,\ 26\
+\
+\*\ \*\ \*\
+\
+1878\.","the printer's title page, imprint and other front matter that is not the author's text"
+it-senio,cut_before,0,"\ASENIO\
+\
+ROMANZO\
+\
+\*\ \*\ \*\
+\
+quinta\ edizione\
+\
+MILANO,\ 1893\
+\
+libreria\ editrice\ galli\ di\ c\.\ chiesa\ e\ f\.\ guindani\
+\
+\*\*LIPSIA\ \-\ F\.\ A\.\ Brockhaus;\ NAPOLI\ \-\ E\.\ Anfossi\*\*\
+\
+\*\*LONDRA\*\*\
+\
+\*\*BERLINO\*\*\
+\
+\*\*VIENNA\*\*\
+\
+David\ Nutt,\ 270,\ Strand\
+\
+A\.\ Asher\ e\ C\.\
+\
+F\.\ A\.\ Brockhaus\
+\
+13,\ Unter\ den\ Linden\
+\
+\*\*PARIGI\*\*,\ Veuve\ J\.\ BOYVEAU,\ 22,\ Rue\ de\ la\ Banque\
+\
+\*\ \*\ \*\
+\
+diritti\ di\ traduzione\ riservati\.","the printer's title page, imprint and other front matter that is not the author's text"
+it-the-amulet,cut_before,0,"\AMILANO,\ MDCCCXCVII\
+\
+\*\ \*\ \*\
+\
+L’AMULETO\
+\
+ROMANZO\
+\
+DI\
+\
+NEERA\
+\
+MILANO\
+\
+\*\ \*\ \*\
+\
+L\.\ F\.\ COGLIATI,\ Editore\
+\
+1897\
+\
+L’AMULETO\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+it-the-book-of-verses,drop,16,,the last chapter is a printer's title page or someone else's text
+it-the-comic-theatre,cut_from,5,"\*\*Note\ dell'autore\*\*\
+\
+\*\*Note\ dell'editore\*\*\Z","the publisher's adverts, imprint or source line after the author's text"
+it-the-day-after,cut_before,0,"\AL’INDOMANI\
+\
+\*\*prima\ edizione\*\*\
+\
+\*\ \*\ \*\
+\
+MILANO\
+\
+LIBRERIA\ EDITRICE\ GALLI\
+\
+DI\
+\
+CHIESA\ \&\ GUINDANI\
+\
+Lipsia\ e\ Vienna,\ F\.\ A\.\ Brockhaus\ —\ Berlino,\ A\.\ Asher\ e\ C\.\
+\
+Parigi,\ Veuve\ Boyveau\ —\ Napoli,\ Ernesto\ Anfossi\.\
+\
+1889","the printer's title page, imprint and other front matter that is not the author's text"
+it-the-friend-s-husband,cut_before,0,"\AMARITO\ DELL’AMICA\
+\
+\*\ \*\ \*\
+\
+\*ROMANZO\*\
+\
+\*MILANO\*\
+\
+libreria\ editrice\ galli\
+\
+di\
+\
+c\.\ chiesa\ e\ f\.\ guindani\
+\
+\*Gall\.\ Vittorio\ Emanuele,\ 17\ e\ 80\*\
+\
+\*\ \*\ \*\
+\
+1891\
+\
+\*\ \*\ \*\
+\
+proprietà\ letteraria\
+\
+\*\ \*\ \*\
+\
+Milano,\ Tip\.\ degli\ Operai\ \(Società\ coop\.\),\ corso\ Vitt\.\ Eman\.,\ 12\-16","the printer's title page, imprint and other front matter that is not the author's text"
+it-the-honourable-girl,cut_from,5,"\*\*Note\ dell'autore\*\*\
+\
+\*\*Note\ dell'editore\*\*\Z","the publisher's adverts, imprint or source line after the author's text"
+it-the-liar,cut_from,5,"\*\*Note\ dell'autore\*\*\
+\
+\*\*Note\ dell'editore\*\*\Z","the publisher's adverts, imprint or source line after the author's text"
+it-the-venetian-twins,cut_from,5,"\*\*Note\ dell'autore\*\*\
+\
+\*\*Note\ dell'editore\*\*\Z","the publisher's adverts, imprint or source line after the author's text"
+pl-a-book-for-tadzio-and-zosia,cut_from,1,"Kraków\.\ —\ Druk\ Wł\.\ L\.\ Anczyca\ i\ Spółki,\ pod\ zarz\.\ J\.\ Gadowskiego\.\Z","the publisher's adverts, imprint or source line after the author's text"
+pl-a-happy-little-world,cut_before,0,"\AMARYA\ KONOPNICKA\.\
+\
+SZCZĘŚLIWY\ \ \
+ŚWIATEK\.\ \ \
+Książka\ dla\ dzieci\.","the printer's title page, imprint and other front matter that is not the author's text"
+pl-a-happy-little-world,replace,0,"**NAKŁADEM MICHAŁA ARCTA W WARSZAWIE.**
+
+* * *
+
+Nasza książeczka  
+Lekcya Emilki  
+Przed koncertem  
+Gęsiarek sierota  
+Jak to będzie?  
+Parasol  
+Co Staś pisze?  
+Pan Zielonka  
+Burek i Janka  
+Stróżak  
+Stefek Burczymucha
+
+ => ","lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+pl-a-shark-in-the-cabin,cut_before,0,"\APAWEŁ\ STAŚKO\
+\
+REKIN\ W\ KAJUCIE\
+\
+WARSZAWA\ —\ 1930\
+\
+TOWARZYSTWO\ WYDAWNICZE\ „RÓJ“\
+\
+DRUKARNIA\ ARTYSTYCZNA\
+\
+════\ WARSZAWA\ ════\
+\
+NOWY\-ŚWIAT\ 47\.\ TEL\.\ 35\-80\
+\
+\*\ \*\ \*\
+\
+REKIN\ W\ KAJUCIE","the printer's title page, imprint and other front matter that is not the author's text"
+pl-above-the-precipice,cut_before,0,"\A\*\*WŁADYSŁAW\ ORKAN\*\*\
+\
+NAD\ URWISKIEM\
+\
+SZKICE\ I\ OBRAZKI\
+\
+LWÓW\
+\
+NAKŁAD\ TOWARZYSTWA\ WYDAWNICZEGO\
+\
+WARSZAWA\
+\
+POZNAŃ\
+\
+KSIĘGARNIA\ S\.\ SADOWSKIEGO\
+\
+KSIĘGARNIA\ A\.\ CYBULSKIEGO\
+\
+1900\
+\
+\*\ \*\ \*\
+\
+Kraków\ 1900\.\ —\ Druk\ W\.\ L\.\ Anczyca\ i\ Spółki\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-an-uncanny-tale,cut_before,0,"\ASTEFAN\ GRABIŃSKI\
+\
+\*\*NIESAMOWITA\ \ \
+OPOWIEŚĆ\*\*\
+\
+\(WYBÓR\ NOWEL\)\
+\
+LWÓW\ MCMXXII\
+\
+NAKŁAD\ I\ SKŁAD\ GŁÓWNY:\ „WYDAWNICTWO\ DZIEŁ\ \ \
+POGODNYCH“,\ LWÓW,\ DĄBROWSKIEGO\ 12\.\
+\
+\*\ \*\ \*\
+\
+Z\ DRUKARNI\ »DZIENNIKA\ POLSKIEGO«\ LWÓW,\ UL\.\ CICHA\ L\.\ 5\.\ \ \
+TELEFON\ Nr\.\ 283\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-at-the-bottom-of-life,cut_before,0,"\A\*\*Walerya\ Marrené\.\*\*\
+\
+\*\ \*\ \*\
+\
+NA\ DNIE\ ŻYCIA\.\
+\
+\*\ \*\ \*\
+\
+ZBIÓR\ NOWELL\ I\ OBRAZKÓW\.\
+\
+\*\ \*\ \*\
+\
+GRÓDEK\.\
+\
+Nakładem\ i\ drukiem\ J\.\ Czaińskiego\.\
+\
+1887\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-at-the-crossroads,cut_before,0,"\A\*\*F\.\ ANTONI\ OSSENDOWSKI\*\*\
+\
+\*\*NA\ SKRZYŻOWANIU\ DRÓG\*\*\
+\
+\*\ \*\ \*\
+\
+\*NOWELE\ I\ SZKICE\*\
+\
+1929\
+\
+SKŁAD\ GŁÓWNY\ W\ DOMU\ KSIĄŻKI\ POLSKIEJ\ W\ WARSZAWIE\
+\
+\*\ \*\ \*\
+\
+Nakładem\ Instytutu\ Wydawniczego\ Szkoły\ Morskiej\
+\
+TCZEW\
+\
+\*\ \*\ \*\
+\
+Czcionkami\ Instytutu\ Wydawniczego\ Szkoły\ Morskiej\ w\ Tczewie\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-before-dawn-2,cut_before,0,"\AWŁ\.\ ST\.\ REYMONT\
+\
+\*\*PRZED\ ŚWITEM\*\*\
+\
+PEWNEGO\ DNIA\
+\
+SPRAWIEDLIWIE\
+\
+WARSZAWA\
+\
+NAKŁAD\ GEBETHNERA\ I\ WOLFFA\
+\
+KRAKÓW\ —\ G\.\ GEBETHNER\ I\ SPÓŁKA\
+\
+1902\
+\
+Дозволено\ Цензурою\.\ \ \
+Варшава,\ 3\ Ноября\ 1901\ г\.\
+\
+\*\ \*\ \*\
+\
+KRAKÓW\.\ —\ DRUK\ W\.\ L\.\ ANCZYCA\ I\ SPÓŁKI\.","the printer's title page, imprint and other front matter that is not the author's text"
+pl-blue-nights,cut_before,0,"\APAWEŁ\ STAŚKO\
+\
+BŁĘKITNE\ NOCE\
+\
+POWIEŚĆ\ O\ WIOŚNIE\ I\ MIŁOŚCI\
+\
+WARSZAWA\ ══\ KRAKÓW\
+\
+NAKŁADEM\ KSIĘGARNI\ J\.\ CZERNECKIEGO\
+\
+\*\ \*\ \*\
+\
+DRUKARNIA\ J\.\ CZERNECKIEGO\ W\ KRAKOWIE\.\
+\
+\*\ \*\ \*\
+\
+\*BŁĘKITNE\ NOCE\*\
+\
+—\
+\
+—\
+\
+—\
+\
+—\
+\
+—\
+\
+—\
+\
+—\
+\
+—\
+\
+—\
+\
+—\
+\
+—\
+\
+—\
+\
+—\
+\
+—\
+\
+—","the printer's title page, imprint and other front matter that is not the author's text"
+pl-boarding-school-girls,cut_before,0,"\AWalerja\ Marrené\-Morżkowska\
+\
+PENSJONARKI\.\
+\
+Z\ pamiętników\ pensjonarki\.\
+\
+Pieszczocha\.\ —\ Wypracowanie\.\
+\
+WARSZAWA\.\
+\
+Skład\ główny\ w\ księgarni\ Sennewalda\.\
+\
+—\
+\
+1901\.\
+\
+PENSJONARKI\
+\
+\*\*przez\*\*\ \ \
+\*\*Walerję\ Marrené\-Morżkowską\.\*\*\
+\
+Z\ pamiętników\ pensjonarki\.\ \ \
+Pieszczocha\.\ —\ Wypracowanie\.\
+\
+WARSZAWA\.\ \ \
+\*\*Skład\ główny\ w\ księgarni\ Sennewalda\.\*\*\
+\
+\*\ \*\ \*\
+\
+1901\.\
+\
+\*\ \*\ \*\
+\
+\*Druk\ G\.\ Paprockiego\ \(dawn\.\ Tow\.\)\ Kom\.\ Złota\ 3\.\*\
+\
+Дозволено\ Цензурою\.\ \ \
+Варшава,\ 16\ Октября\ 1900\ г\.","the printer's title page, imprint and other front matter that is not the author's text"
+pl-by-the-fireside,cut_before,0,"\AKlemens\ Junosza\.\
+\
+Przy\ kominku\.\
+\
+OBRAZKI\ I\ OPOWIADANIA\.\
+\
+TRYUMF\ STRYJENKI\.\ CZŁOWIEK\ O\ SKRZYPIĄCYCH\ BUTACH\.\
+\
+BABSKA\ DUSZA\.\ OBYWATEL\ Z\ TAMKI\.\ SEN\ NA\ KWIATACH\.\ DOBRE\ WIEŚCI\.\
+\
+PIERWSZY\ DZIEŃ\ MIODOWEGO\ MIESIĄCA\.\
+\
+GOSPODARSKI\ RANEK\.\ SKRADZIONE\ DZIECKO\.\ ZBIEG\.\
+\
+FAŁSZYWA\ DZIESIĄTKA\.\
+\
+WARSZAWA\.\
+\
+NAKŁADEM\
+\
+\*\*A\.\ G\.\ Dubowskiego\ i\ R\.\ Gajewskiego\.\*\*\
+\
+\*\ \*\ \*\
+\
+1896\.\
+\
+Дозволено\ Цензурою\.\
+\
+Варшава,\ 17\ Августа\ 1894\ года\
+\
+Warszawa\.\ Drukiem\ Emila\ Skiwskiego\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-christ-s-tears,cut_before,0,"\AJÓZEF\ BIRKENMAJER\
+\
+\*\*ŁZY\ CHRYSTUSOWE\*\*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+NAKŁADEM\ SPÓŁKI\ PEDAGOGICZNEJ\ T\.\ A\.\
+\
+W\ POZNANIU\.\
+\
+Łzy\ Chrystusowe","the printer's title page, imprint and other front matter that is not the author's text"
+pl-cornered-and-other-stories,cut_before,0,"\AJERZY\ BANDROWSKI\
+\
+OSACZONA\
+\
+I\ INNE\ NOWELE\
+\
+LWÓW\ 1913\.\
+\
+NAKŁADEM\ KSIĘGARNI\ POLSKIEJ\ B\.\ POŁONIECKIEGO\.\
+\
+WARSZAWA\ —\ E\.\ WENDE\ I\ SKA\.\
+\
+CZCIONKAMI\ DRUKARNI\ POLSKIEJ,\ LWÓW,\ CHORĄŻCZYZNA\ 31\.","the printer's title page, imprint and other front matter that is not the author's text"
+pl-elfryda,cut_before,0,"\AANTONI\ LANGE\
+\
+ELFRYDA\
+\
+NOWELE\ I\ FANTAZJE\.\
+\
+WYDANIE\ DRUGIE\.\
+\
+SPÓŁKA\ NAKŁADOWA\ „KSIĄŻKA“,\ KRAKÓW\
+\
+SKŁADY\ GŁÓWNE:\ WARSZAWA,\ G\.\ CENTNERSZWER\ i\ SKA;\ LWÓW,\
+\
+H\.\ ALTENBERG;\ NEW\-YORK,\ THE\ POLISH\ BOOK\ IMPORTING\ Co\.\
+\
+Przedruki,\ nieuprawnione\ przez\ autora,\ wzbronione\.\ Wszelkie\ prawa\ autorskie\ co\ do\ tłumaczeń\ i\ przeróbek\ zastrzeżone\.\
+\
+Prawa\ autorskie\ w\ Rosji\ co\ do\ tłumaczeń\ itd\.\ zarezerwowane\ na\ zasadzie\ ustawy\ z\ d\.\ 20/III\.\ \(3/IV\.\)\ 1911\ r\.\
+\
+\*\*Copyright\ by\ Antoni\ Lange,\ nineteen\ hundred\ twelve\.\*\*\
+\
+Czcionkami\ Drukarni\ Ludowej\ w\ Krakowie,\ ulica\ Filipa\ 11\.\ —\ 2\-12\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-fledglings,cut_before,0,"\AZOFJA\ ROGOSZÓWNA\
+\
+PISKLĘTA\
+\
+NOWELE\
+\
+SPÓŁKA\ NAKŁADOWA\ „KSIĄŻKA“\ KRAKÓW\
+\
+SKŁADY\ GŁÓWNE:\ WARSZAWA,\ G\.\ CENTNERSZWER\ I\ SKA;\ LWÓW,\
+\
+H\.\ ALTENBERG;\ NEW\-YORK,\ THE\ POLISH\ BOOK\ IMPORTING\ Co\
+\
+CZCIONKAMI\ DRUKARNI\ LUDOWEJ\ W\ KRAKOWIE\ ULICA\ FILIPA\ 11\
+\
+Przedruki,\ nieuprawnione\ przez\ autora,\ wzbronione\.\ Wszelkie\ prawa\ autorskie\ co\ do\ tłumaczeń\ i\ przeróbek\ zastrzeżone\.","the printer's title page, imprint and other front matter that is not the author's text"
+pl-four-novellas,cut_before,0,"\A\*\*Marya\ Konopnicka\.\*\*\
+\
+\*\ \*\ \*\
+\
+CZTERY\ NOWELE\.\
+\
+Michał\ Duniak\.\ —\ Wojciech\ Zapała\.\ —\ \ \
+Ultimus\.\ —\ Pod\ prawem\.\
+\
+\*\*\*—\ Z\ portretem\ autorki\.\ —\*\*\*\
+\
+WARSZAWA\.\
+\
+NAKŁADEM\ KSIĘGARNI\
+\
+\*\*Teodora\ Paprockiego\ i\ S\-ki\.\*\*\
+\
+\\41\.\ Nowy\-Świat\ 41\.\
+\
+\*\ \*\ \*\
+\
+1888\.\
+\
+Дозволено\ Цензурою\.\
+\
+Варшава,\ 25\ Іюня\ 1887\ года\.\
+\
+\*\ \*\ \*\
+\
+Druk\ Emila\ Skiwskiego,\ Warszawa,\ Chmielna\ №\ 1530\ \(26\ nowy\)\.","the printer's title page, imprint and other front matter that is not the author's text"
+pl-from-the-exceptions-in-the-twilight-of-faith,cut_before,0,"\A\*\*W\ pomrokach\ wiary\.\*\*\
+\
+NAPISAŁ\
+\
+STEFAN\ ŻALNY\.\
+\
+Drukarnia\ „Narodowa“\ —\ Lwów,\ Lindego\ 9\.","the printer's title page, imprint and other front matter that is not the author's text"
+pl-from-the-exceptions-in-the-twilight-of-faith,replace,0,"* * *
+
+* * *
+
+* * *
+
+* * *
+
+* * *
+
+* * *
+
+Treść.
+
+* * *
+
+* * *
+
+* * *
+
+* * *
+
+* * *
+
+* * *
+
+Z wyjątków.
+
+Str.
+
+3
+
+„Puszczyk“
+
+ukończono
+
+27
+
+listopada
+
+1906.
+
+„
+
+25
+
+„Wampir“
+
+„
+
+4
+
+października
+
+1907.
+
+„
+
+39
+
+„Szalona zagroda“
+
+„
+
+22
+
+marca
+
+1908.
+
+* * *
+
+W pomrokach wiary.
+
+„
+
+55
+
+„Pomsta ziemi“
+
+ukończono
+
+19
+
+lutego
+
+1907.
+
+„
+
+79
+
+„Klątwa“
+
+„
+
+19
+
+stycznia
+
+1908.
+
+„
+
+98
+
+„Podzwonne“
+
+„
+
+25
+
+maja
+
+1908.
+
+Druk ukończono 8 kwietnia 1909.
+
+* * *
+
+ => ","lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+pl-from-the-field-and-the-pavement,cut_before,0,"\A\*Klemens\ Junosza\.\*\
+\
+\*\ \*\ \*\
+\
+Z\ POLA\ I\ Z\ BRUKU\.\
+\
+NOWELLE\.\
+\
+\\1\.\ Letkiewicz\.\ —\ 2\.\ Po\ wincie\.\ —\ 3\.\ Oficyna\.\
+\
+\\4\.\ Passyans\ wyszedł\.\ —\ 5\.\ Strzelec\ bez\ ręki\.\
+\
+\\6\.\ Państwo\ Silberbaum\ w\ teatrze\.\
+\
+WARSZAWA\.\
+\
+\*\*Nakład\ i\ druk\ Emila\ Skiwskiego\.\*\*\
+\
+\*\ \*\ \*\
+\
+1897\.\
+\
+Дозволено\ Цензурою\.\
+\
+Варшава,\ 14\ Марта\ 1896\ года\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-from-the-history-of-sorrow,cut_before,0,"\AZ\ DZIEJÓW\ BOLEŚCI\.\
+\
+NOWELE\.\
+\
+SPISAŁA\
+\
+MARYA\.\
+\
+WARSZAWA\.\
+\
+NAKŁAD\ „BIBLIOTEKI\ ROMANSÓW\ I\ POWIEŚCI\.”\
+\
+\\41\.\ Nowy\-Świat\ 41\
+\
+—\
+\
+1890\.\
+\
+Дозволено\ Цензурою\.\
+\
+Варшава,\ 1\ Ноября\ 1889\ года\.\
+\
+Druk\ Emila\ Skiwskiego,\ Warszawa,\ Chmielna\ №\ 1530\ \(26\ nowy\)\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-from-the-masurian-land,cut_before,0,"\AKLEMENS\ JUNOSZA\.\
+\
+Z\ Mazurskiej\ Ziemi\.\
+\
+Szkice\ i\ Obrazki\.\
+\
+Na\ zgliszczach\.\ —\ Łaciarz\.\ —\ Pułkownik\.\ —\
+\
+Spełnione\ marzenie\.\
+\
+WARSZAWA\.\
+\
+Nakładem\ księgami\
+\
+TEODORA\ PAPROCKIEGO\ I\ S\-KI\
+\
+\\8\.\ CHMIELNA\ 8\.\
+\
+Дозволено\ Цензурою\.\
+\
+Варшава,\ дня\ 14\ Іюня\ 1884\ года\.\
+\
+Drukiem\ R\.\ Zamarskiego\ w\ Białej\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-from-the-wilds,cut_before,0,"\AMARYA\ RODZIEWICZÓWNA\
+\
+Z\ GŁUSZY\
+\
+NOC\ —\ UL\ —\ Z\ TAMTEJ\ STRONY\ —\ CZARNA\ WODA\ —\ MŁYN\ ARCHIPA\ —\ NA\ STAREJ\ CHOINIE\ —\ WPISANY\ DO\ HEROLDYI\ —\ ZACHÓD\ —\ PRO\ MEMORIA\ —\ PIASKI\ —\ SZWED\ \ —\ \ ROZDROŻE\ \ —\ \ POSŁANIEC\ \ —\ ZAGONY\ —\ CZAJKI\
+\
+WYDANIE\ DRUGIE\
+\
+NAKŁAD\ GEBETHNERA\ I\ WOLFFA\
+\
+WARSZAWA\ ===========\ LUBLIN\ ===========\ ŁÓDŹ\ \ \
+KRAKÓW\ ==================\ G\.\ GEBETHNER\ I\ SPÓŁKA\ \ \
+NEW\ YORK\ □\ THE\ POLISH\ BOOK\ IMPORT\.\ CO,\ INC\.\
+\
+□\ □\ DRUK\ W\.\ L\.\ ANCZYCA\ I\ SPÓŁKI\ W\ KRAKOWIE\.\ □\ □\
+\
+1914\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-from-the-world-of-magic,cut_before,0,"\A\*\*ZE\ ŚWIATA\ CZARÓW\*\*\
+\
+ZBIÓR\ BAŚNI,\ PODAŃ\ I\ LEGEND\
+\
+ZEBRAŁ\ I\ UŁOŻYŁ\
+\
+EDMUND\ JEZIERSKI\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+WARSZAWA\.\ NAKŁADEM\ M\.\ ARCTA\
+\
+i\ Wieczorów\ Rodzinnych\.\
+\
+\*\ \*\ \*\
+\
+DRUKARNIA\ M\.\ ARCTA\ W\ WARSZAWIE\ ORDYNACKA\ 3\.\
+\
+1911\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-from-warsaw,cut_before,0,"\AKlemens\ Junosza\.\
+\
+Z\ WARSZAWY\.\
+\
+NOWELLE\.\
+\
+\*\*Fałszywa\ Kuropatwa\.\ Mąż\ do\ asystencyi\.\*\*\
+\
+\*\*Sukcesorowie\ skąpca\.\*\*\
+\
+WARSZAWA\.\
+\
+\*\*Gebethner\ i\ Wolff\.\*\*\
+\
+1894\.\
+\
+PETERSBURG\.\
+\
+\*\*K\.\ Grendyszyński\.\*\*\
+\
+ДОЗВОЛЕНО\ ЦЕНЗУРОЮ\.\
+\
+Варшава,\ 16\-го\ Марта\ 1894\ года\.\
+\
+Вильна\.\ Типографія\ п\.\ ф\.\ \*\*І\.\ Завадзкаго\*\*\ \(Замк\.\ п\.\ соб\.\ д\)\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-heir-to-the-ancestral-treasures,cut_before,0,"\AMAŁA\ BIBLIOTECZKA\.\
+\
+A\.\ Szczęsny\.\
+\
+\*\*Spadkobierca\ Skarbów\ Ojcowskich\.\*\*\
+\
+Opowiadanie\ dla\ młodzieży\ na\ tle\ przeszłości\.\
+\
+WARSZAWA\.\
+\
+\*\*Nakładem\ Księgarni\ Popularnej\.\*\*\
+\
+\*\ \*\ \*\
+\
+1908\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-in-the-fourth-dimension,cut_before,0,"\AANTONI\ LANGE\
+\
+W\ CZWARTYM\ \ \
+WYMIARZE\
+\
+OPOWIADANIA\
+\
+SPÓŁKA\ NAKŁADOWA\ „KSIĄŻKA“\ KRAKÓW\
+\
+SKŁADY\ GŁÓWNE:\ WARSZAWA\ \-\ G\.\ CENTNERSZWER\ i\ SKA\.\
+\
+KRAKÓW,\ S\.\ A\.\ KRZYŻANOWSKI\.\ —\ NEW\ YORK\ \-\ THE\ \ \
+POLISH\ BOOK\ IMPORTING\ Co\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-joyful-and-sad,cut_before,0,"\AKORNEL\ MAKUSZYŃSKI\
+\
+RADOSNE\ I\ SMUTNE\
+\
+WYDANIE\ DRUGIE\
+\
+WARSZAWA\ 1922\ \ \
+INSTYTUT\ WYDAWNICZY\ „BIBLJOTEKA\ POLSKA“\.\
+\
+Wszystkie\ prawa\ zastrzeżone\
+\
+\*\ \*\ \*\
+\
+Zakłady\ graficzne\ „Blbljoteka\ Polska“\ w\ Bydgoszczy","the printer's title page, imprint and other front matter that is not the author's text"
+pl-judged-the-princess-two-tales,cut_before,0,"\AWŁADYSŁAW\ ST\.\ REYMONT\
+\
+OSĄDZONA\
+\
+DWIE\ OPOWIEŚCI\
+\
+NAKŁAD\ GEBETHNERA\ I\ WOLFFA\
+\
+WARSZAWA\ —\ KRAKÓW\ —\ LUBLIN\ —\ ŁÓDŹ\
+\
+POZNAŃ\ —\ WILNO\ —\ ZAKOPANE\
+\
+DRUK\ KLAMKOWSKIEGO\ i\ RAJSKIEGO\ \ \
+WARSZAWA,\ CIASNA\ 5\ \(przy\ Ś\-to\ Jerskiej\)","the printer's title page, imprint and other front matter that is not the author's text"
+pl-keep-your-word-friends-the-selfish-one,cut_before,0,"\ABIBLJOTECZKA\ MŁODZIEŻY\ SZKOLNEJ\ 71\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+\*\*C\.\ NIEWIADOMSKA\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*DOTRZYMUJ\ SŁOWA\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*KOLEDZY\*\*\ \ \*\*SAMOLUB\*\*\
+\
+WARSZAWA\ \ \
+NAKŁAD\ GEBETHNERA\ I\ WOLFFA\ \ \
+KRAKÓW\ —\ G\.\ GEBETHNER\ I\ SPÓŁKA\
+\
+1908\
+\
+\*\ \*\ \*\
+\
+KRAKÓW\ —\ DRUK\ W\.\ L\.\ ANCZYCA\ I\ SPÓŁKI\.","the printer's title page, imprint and other front matter that is not the author's text"
+pl-krosnowa-and-the-world,cut_before,0,"\AWŁ\.\ ST\.\ REYMONT\
+\
+KROSNOWA\
+\
+I\ ŚWIAT\
+\
+NOWELE\
+\
+Z\ PRZEDMOWĄ\
+\
+ADAMA\ GRZYMAŁY\ SIEDLECKIEGO\
+\
+NAKŁAD\ GEBETHNERA\ I\ WOLFA\
+\
+WARSZAWA\ —\ KRAKÓW\ —\ LUBLIN\ —\ ŁÓDŹ\
+\
+PARYŻ\ —\ POZNAŃ\ —\ WILNO\ —\ ZAKOPANE\
+\
+KRAKÓW\ —\ DRUK\ W\.\ L\.\ ANCZYCA\ I\ SPÓŁKI\ \ \
+1928","the printer's title page, imprint and other front matter that is not the author's text"
+pl-last-novellas,cut_before,0,"\AELIZA\ ORZESZKOWA\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+\*\*OSTATNIE\ NOWELE\*\*\
+\
+W\ GROBIE\ ETRUSKIM\ —\ MAGON\ —\ WIEDŹMA\ \ \
+SZCZĘŚLIWA\ —\ KTO\ WINIEN\?\ —\ ROTSZYLDÓWNA\ \ \
+PANI\ DUDKOWA\ —\ Z\ MYŚLI\ WIECZORNYCH\ \ \
+GDZIE\ SZCZĘŚCIE\?\ —\ WIELKI\
+\
+NAKŁAD\ GEBETHNERA\ I\ WOLFFA\
+\
+WARSZAWA—KRAKÓW—LUBLIN—ŁÓDŹ—POZNAŃ\
+\
+THE\ POLISH\ BOOK\ IMPORTING\ CO\.,\ INC\.\ NEW\ YORK\
+\
+\*\ \*\ \*\
+\
+Druk\ W\.\ L\.\ Anczyca\ i\ Spółki\ w\ Krakowie\.\
+\
+1921","the printer's title page, imprint and other front matter that is not the author's text"
+pl-lights,cut_before,0,"\AMARJA\ RODZIEWICZÓWNA\
+\
+ŚWIATŁA\
+\
+NOWELE\
+\
+WYDANIE\ DRUGIE\
+\
+POZNAŃ\
+\
+NAKŁADEM\ WYDAWNICTWA\ POLSKIEGO\
+\
+\*OKŁADKĘ\ RYSOWAŁ\ T\.\ LIPSKI\*\
+\
+\\\*\
+\
+\*WSZELKIE\ PRAWA\ ZASTRZEŻONE\*\
+\
+\\\*\
+\
+\*DRUKARNIA\ CONCORDIA\ SP\.\ AKC\.,\ POZNAŃ\*\
+\
+\\\*\
+\
+\*PRINTED\ IN\ POLAND\*\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-liote,cut_before,0,"\AFELIKS\ BRODOWSKI\
+\
+LIOTE\
+\
+NOWELE\
+\
+LIOTE\ —\ DZIECIĘ\ SYMCHY\
+\
+PONAD\ WSZYSTKIEM!\ —\ TOMASZ\ SITOK\
+\
+PO\ CO\ DZIEŃ\ ICH\ BUDZI\.\.\.\
+\
+WARSZAWA\
+\
+NAKŁAD\ GEBETHNERA\ I\ WOLFFA\
+\
+KRAKÓW\ —\ G\.\ GEBETHNER\ I\ SPÓŁKA\ \ \
+1905\
+\
+Дозволено\ Цензурою\.\ \ \
+Варшава\ 2\ Августа\ 1904\ г\.\
+\
+\*\ \*\ \*\
+\
+Kraków\.\ —\ Druk\ W\.\ L\.\ Anczyca\ i\ Spółki\.","the printer's title page, imprint and other front matter that is not the author's text"
+pl-marriage-to-be-or-not-to-be-wanderers,cut_before,0,"\AWACŁAW\ SIEROSZEWSKI\
+\
+MAŁŻEŃSTWO\
+\
+BYĆ\ ALBO\ NIE\ BYĆ\
+\
+TUŁACZE\
+\
+WARSZAWA\
+\
+NAKŁAD\ GEBETHNERA\ I\ WOLFFA\
+\
+KRAKÓW\ —\ G\.\ GEBETHNER\ I\ SPÓŁKA\
+\
+1909\
+\
+PRAWA\ AUTORSKIE\ NA\ PRZEKŁADY,\ \ \
+PRZEDRUKI\ I\ PRZERÓBKI\ ZASTRZEŻONE\.\
+\
+\*\ \*\ \*\
+\
+KRAKÓW\ —\ DRUK\ W\.\ L\.\ ANCZYCA\ I\ SPÓŁKI\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-mosaic,cut_before,0,"\AJ\.\ I\.\ KRASZEWSKI\.\
+\
+MOZAJKA\.\
+\
+NOWELLE\ I\ OPOWIADANIA\.\
+\
+TOM\ I\.\
+\
+\*MOSTOWNICZY\.\*\ —\ \*PĄCZEK\ RÓŻANY\.\*\ \ \
+\*FILOZOF\.\*\ \ \
+\*MALOWANA\ I\ ŻYWA\.\*\
+\
+TOM\ II\.\
+\
+\*NOCLEG\ W\ BOREMLU\.\*\ —\ \*JAK\ SIĘ\ DAWNIEJ\ LISTY\ PISAŁY\.\*\ —\ \ \
+\*KWIRYN\.\*\ \ \
+\*KONCERT\ W\ KRYNICY\.\*\ —\ \*DERŚNIAKI\.\*\
+\
+WARSZAWA\.\
+\
+\*\*Nakładem\ Księgarni\*\*\
+\
+TEODORA\ PAPROCKIEGO\ I\ S\-KI\
+\
+\*\*8\.\ Chmielna\ 8\.\*\*\
+\
+──\
+\
+1884\.\
+\
+Дозволено\ Цензурою\.\ \ \
+Варшава,\ 1\ Августа\ 1883\ года\
+\
+\*Warszawa,\ drukiem\ Władysława\ Szulca\ i\ S‑ki\ Niecała\ Nr\.\ 1\.\*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-my-acquaintances,cut_before,0,"\AMARYA\ KONOPNICKA\
+\
+MOI\ ZNAJOMI\
+\
+MARTWA\ NATURA\ —\ URBANOWA\ —\ MORZE\ \ \
+KSAWERY\ —\ W\ STARYM\ MŁYNIE\ —\ MOJA\ CIOTECZKA\ \ \
+W\ WINIARSKIM\ FORCIE\ —\ JÓZIK\ SROKACZ\ —\ MARYŚKA\ \ \
+LALKI\ MOICH\ DZIECI\ —\ BANASIOWA\ —\ ANUSIA\ \ \
+Z\ CMENTARZY\
+\
+WYDANIE\ DRUGIE\
+\
+WARSZAWA\
+\
+NAKŁAD\ GEBETHNERA\ I\ WOLFFA\
+\
+KRAKOW\ —\ G\.\ GEBETHNER\ I\ SPÓŁKA\ \ \
+1904\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-my-acquaintances,replace,0,"KRAKÓW. — DRUK W. L. ANCZYCA I SPÓŁKI.
+
+ => ","lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+pl-novellas,cut_before,0,"\AMICHAŁ\ BAŁUCKI\.\
+\
+\*\ \*\ \*\
+\
+NOWELLE\.\
+\
+\*\ \*\ \*\
+\
+KRAKÓW\.\
+\
+NAKŁAD\ J\.\ K\.\ ŻUPAŃSKIEGO\ \&\ K\.\ J\.\ HEUMANNA\.\
+\
+\~\~\~\~\~\~\~\
+\
+POZNAŃ\.\
+\
+J\.\ K\.\ ŻUPAŃSKI\.\
+\
+\*\*1887\.\*\*\
+\
+\*\ \*\ \*\
+\
+Kraków\.\ —\ Druk\ Wł\.\ L\.\ Anczyca\ i\ Spółki,\ pod\ zarz\.\ J\.\ Gadowskiego\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-of-ghosts-devils-and-women,cut_before,0,"\AKORNEL\ MAKUSZYŃSKI\
+\
+O\ DUCHACH\ \ \
+DJABŁACH\ \ \
+I\ KOBIETACH\
+\
+WYDANIE\ NOWE\ \ \
+ZWIĘKSZONE\
+\
+NAKŁAD\ GEBETHNERA\ I\ WOLFFA\
+\
+WARSZAWA—KRAKÓW—LUBLIN—ŁÓDŹ\
+\
+PARYŻ\ —\ POZNAŃ\ —\ WILNO\ —\ ZAKOPANE\
+\
+SKŁAD\ GŁÓWNY:\
+\
+„The\ Polish\ Book\ Importing\ Co\.,\ Inc""\ —\ New\ York\.\
+\
+\*\ \*\ \*\
+\
+Zakł\.\ Druk\.\ F\.\ Wyszyński\ i\ S\-ka,\ Warszawa,\ Warecka\ 15\
+\
+1927","the printer's title page, imprint and other front matter that is not the author's text"
+pl-of-jas-the-tormentor-jozio-the-gawker-cesia-the-smacker-and-,replace,0,"**NAKŁADEM MICHAŁA ARCTA w WARSZAWIE.**
+
+ => ","lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+pl-old-sketches,cut_before,0,"\AELIZA\ ORZESZKOWA\.\
+\
+\*\ \*\ \*\
+\
+STARE\ OBRAZKI\.\
+\
+Warszawa\.\
+\
+WŁASNOŚĆ,\ NAKŁAD\ I\ DRUK\ S\.\ LEWENTALA\.\
+\
+\*Nowy\-Świat\ Nr\.\ 41\.\*\
+\
+—\
+\
+1888\.\
+\
+Дозволено\ Цензурою\.\
+\
+Варшава,\ 22\ Апрѣля\ 1888\ г\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-on-a-winter-evening,cut_before,0,"\A\*\*ELIZA\ ORZESZKOWA\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*W\ ZIMOWY\ WIECZÓR\.\*\*\
+\
+\*\ \*\ \*\
+\
+A\.\.\.\ B\.\.\.\ C\.\.\.\
+\
+\*\ \*\ \*\
+\
+PRZY\ DOCHODZENIU\ ŚLEDCZEM\.\
+\
+\*\ \*\ \*\
+\
+TADEUSZ\.\ —\ GEDALI\.\
+\
+WARSZAWA\.\
+\
+NAKŁAD\ GEBETHNERA\ I\ WOLFFA\.\
+\
+\*\*1888\.\*\*\
+\
+\*\ \*\ \*\
+\
+KRAKÓW\.\ —\ DRUK\ WŁ\.\ L\.\ ANCZYCA\ I\ SPÓŁKI,\
+\
+pod\ zarządem\ Jana\ Gadowskiego\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-on-the-edge,cut_before,0,"\AWŁADYSŁAW\ ST\.\ REYMONT\
+\
+NA\ KRAWĘDZI\
+\
+Z\ KONSTYTUCYJNYCH\ DNI\ —\ CMENTARZYSKO\ —\
+\
+ZABIŁEM\ —\ CZEKAM\ —\ FRANEK\ —\
+\
+PRZED\ ŚWITEM\
+\
+WYDANIE\ DRUGIE,\ POWIĘKSZONE\
+\
+NAKŁAD\ GEBETHNERA\ I\ WOLFFA\
+\
+WARSZAWA\ —\ KRAKÓW\ —\ LUBLIN\ —\ ŁÓDŹ\
+\
+PARYŻ\ —\ POZNAŃ\ —\ WILNO\ —\ ZAKOPANE\
+\
+SKŁADY\ GŁÓWNE:\
+\
+„THE\ POLISH\ BOOK\ IMPORTING\ CO\.\ INC\.“\ —\ NEW\-YORK\
+\
+„KSIĘGARNIA\ POLSKA\ NA\ ŚLĄSKU\ SP\.\ AKC\.”\ —\ KATOWICE\
+\
+1925\
+\
+Zakłady\ Graficzne\ Straszewiczów,\ Warszawa,\ Leszno\ 112\.","the printer's title page, imprint and other front matter that is not the author's text"
+pl-on-the-strip-of-land,cut_before,0,"\AWŁ\.\ ST\.\ REYMONT\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+NA\ ZAGONIE\
+\
+W\ JESIENNĄ\ NOC\ —\ W\ PORĘBIE\ —\ SĄD\
+\
+SUKA\ —\ ŚMIERĆ\ —\ ZAWIERUCHA\
+\
+TOMEK\ BARAN\ —\ LEGENDA\ WIGILIJNA\
+\
+SZCZĘŚLIWI\ —\ PEWNEGO\ DNIA\
+\
+NAKŁAD\ GEBETHNERA\ I\ WOLFFA\
+\
+WARSZAWA\ —\ KRAKÓW\ —\ LUBLIN\ —\ ŁÓDŹ\
+\
+POZNAŃ\ —\ WILNO\ —\ ZAKOPANE\
+\
+KRAKÓW\.\ —\ DRUK\ W\.\ L\.\ ANCZYCA\ i\ SPÓŁKI\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-one-month-of-life,cut_before,0,"\AJAN\ STEN\
+\
+\*\*JEDEN\ MIESIĄC\*\*\
+\
+\*\*ŻYCIA\*\*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+UTWORY\ PROZĄ:\
+\
+JEDEN\ MIESIĄC\ ŻYCIA,\ HAMLET,\ PRZYSIĘGŁY,\ \ \
+SPOTKANIE,\ W\ PEŁNEM\ SŁOŃCU,\ PIERWSZY\ \ \
+WIERSZ,\ TRZY\ DUSZE\.\
+\
+KRAKÓW\ \ \
+NAKŁADEM\ WYDAWNICTWA\ KRYTYKI\ \ \
+SKŁAD\ GŁÓWNY\ GEBETHNER\ I\ S\-KA\ \ \
+1900\
+\
+ODBITO\ W\ DRUKARNI\ NARODOWEJ\ W\ KRAKOWIE\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-respha-tales,cut_before,0,"\AFELIKS\ BRODOWSKI\
+\
+RESPHA\
+\
+OPOWIEŚCI\
+\
+WYDANIE\ DRUGIE\.\
+\
+WARSZAWA\ —\ NAKŁADEM\ AUTORA\
+\
+SKŁADY\ GŁÓWNE\ W\ KSIĘGARNIACH\ GEBETHNERA\
+\
+I\ WOLFFA\ W\ WARSZAWIE,\ LUBLINIE\ I\ ŁODZI\
+\
+□\ □\ □\ KRAKÓW:\ G\.\ GEBETHNER\ I\ SPÓŁKA\ □\ □\ □\
+\
+\*\ \*\ \*\
+\
+Drukarnia\ i\ Litografia\ p\.\ f\.\ „Jan\ Cotty"",\ Kapucyńska\ 7\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-romantic-stories,cut_before,0,"\AKORNEL\ MAKUSZYŃSKI\
+\
+\*\*ROMANTYCZNE\ \ \
+HISTORYE\*\*\
+\
+\*\*LWÓW\ 1911\.\*\*\
+\
+\*\*NAKŁADEM\ KSIĘGARNI\ POLSKIEJ\ B\.\ POŁONIECKIEGO\*\*\
+\
+ODBITO\ CZCIONKAMI\ DRUKARNI\ „WIEKU\ NOWEGO“\ WE\ LWOWIE\.","the printer's title page, imprint and other front matter that is not the author's text"
+pl-sketches-from-nature,cut_before,0,"\AKSIĄŻKI\ DLA\ WSZYSTKICH\.\
+\
+\*\ \*\ \*\
+\
+\*Klemens\ Junosza\*\
+\
+\*\ \*\ \*\
+\
+\*\*OBRAZKI\ Z\ NATURY\*\*\
+\
+\*\ \*\ \*\
+\
+WARSZAWA\
+\
+\*\*NAKŁADEM\ i\ DRUKIEM\ M\.\ ARCTA\*\*\
+\
+—\
+\
+1908\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-stones-the-aunt-entered-in-the-heraldry,cut_before,0,"\ABIBLIOTECZKA\ UNIWERSYTETÓW\ LUDOWYCH\ I\ MŁODZIEŻY\ SZKOLNEJ\ —\ 140\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+\*\*M\.\ RODZIEWICZ\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*KAMIENIE\ ⚜\ CIOTKA\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*WPISANY\ DO\ HEROLDYI\*\*\
+\
+WARSZAWA\
+\
+NAKŁAD\ GEBETHNERA\ I\ WOLFFA\
+\
+KRAKÓW\ —\ G\.\ GEBETHNER\ I\ SPÓŁKA\
+\
+1910\
+\
+\*\ \*\ \*\
+\
+KRAKÓW\.\ —\ DRUK\ W\.\ L\.\ ANCZYCA\ I\ SPÓŁKI\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-stories-of-maniacs,cut_before,0,"\AROMAN\ JAWORSKI\
+\
+HISTORJE\
+\
+MANJAKÓW\
+\
+SPÓŁKA\ NAKŁADOWA\ „KSIĄŻKA“,\ KRAKÓW\
+\
+SKŁADY\ GŁÓWNE:\ WARSZAWA,\ O\.\ CENTNERSZWER\ I\ S\-KA;\ LWÓW,\ \ \
+H\.\ ALTENBERG;\ NEW\-YORK,\ THE\ POLISH\ BOOK\ IMPORTING\ Co\.\ \ \
+CZCIONKAMI\ DRUKARNI\ LUDOWEJ\ W\ KRAKOWIE,\ UL\.\ FILIPA\ L\.\ 11\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-the-birth-of-a-fairy-tale,cut_before,0,"\ABRONISŁAWA\ OSTROWSKA\
+\
+NARODZINY\ BAJKI\
+\
+OBRAZKI\ SCENICZNE\
+\
+Z\ RYSUNKAMI\ DE\ WITTA\
+\
+1923\
+\
+WYDAWNICTWO\ M\.\ ARCTA\ W\ WARSZAWIE\
+\
+\*\ \*\ \*\
+\
+DRUKARNIA\ M\.\ ARCTA\ W\ WARSZAWIE,\ NOWY\-ŚWIAT\ 41\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-the-birth-of-a-fairy-tale,replace,0,"*Wystawione*
+
+*w Krakowie, Zakopanem i Warszawie w teatrze Polskim jako opera dziecięca z muzyką prof. Feliksa Starczewskiego.*
+
+ => ","lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+pl-the-book-of-fire,cut_before,0,"\A\*\*STEFAN\ GRABIŃSKI\*\*\
+\
+KSIĘGA\ OGNIA\
+\
+\*\*NOWELE\*\*\
+\
+\*\*NAKŁAD\ KSIĘGARNI\ POLSKIEJ\*\*\
+\
+\*\*ŁÓDŹ\*\*\
+\
+Wszelkie\ prawa\ autorskie\ zwłaszcza\ przekładu\ zastrzeżone\.\
+\
+Copyright\ by\ STEFAN\ GRABIŃSKI,\ Łódź\ 1922\ r\.\
+\
+Okładkę\ rysował\ Andrzej\ Pronaszko\
+\
+Odbito\ w\ Drukarni\ Państwowej\ w\ Łodzi","the printer's title page, imprint and other front matter that is not the author's text"
+pl-the-covenant-of-hearts-and-other-stories,cut_before,0,"\AJULJUSZ\ KADEN\-BANDROWSKI\
+\
+PRZYMIERZE\ SERC\
+\
+I\ INNE\ NOWELE\
+\
+TOWARZYSTWO\ WYDAWNICZE\ „IGNIS“\
+\
+\(E\.\ WENDE\ i\ S\-ka\)\ SP\.\ AKC\.\ WARSZAWA\
+\
+DRUKARNIA\ LUDOWA\ W\ KRAKOWIE,\ DUNAJEWSKIEGO\ 5\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-the-grandson-and-other-stories-and-sketches,cut_before,0,"\AKlemens\ Junosza\.\
+\
+WNUCZEK\
+\
+I\ INNE\
+\
+NOWELLE\ I\ OBRAZKI\.\
+\
+WARSZAWA\.\
+\
+\*\*Nakład\ i\ druk\ Emila\ Skiwskiego\*\*\
+\
+\*\ \*\ \*\
+\
+1896\.\
+\
+Дозволено\ Цензурою\.\
+\
+Варшава,\ 5\ Мая\ 1895\ года\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-the-little-count-how-suzin-died,cut_before,0,"\A\*\*BIBLJOTECZKA\ UNIWERSYTETÓW\ LUDOWYCH\ I\ MŁODZIEŻY\ SZKOLNEJ\ —\ 231\*\*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+\*\*MARJA\ KONOPNICKA\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*HRABIĄTKO\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*JAK\ SUZIN\ ZGINĄŁ\*\*\
+\
+NAKŁAD\ GEBETHNERA\ I\ WOLFFA\
+\
+WARSZAWA\ —\ KRAKÓW\ —\ LUBLIN\ —\ ŁÓDŹ\
+\
+POZNAŃ\ —\ WILNO\ —\ ZAKOPANE\
+\
+SKŁADY\ GŁÓWNE:\
+\
+»THE\ POLISH\ BOOK\ IMPORTING\ CO,\ INC\.«\ NEW\ YORK\ \ \
+»KSIĘGARNIA\ POLSKA\ NA\ ŚLĄSKU,\ SP\ AKC\.«\ KATOWICE\
+\
+\*\ \*\ \*\
+\
+KRAKÓW\.\ —\ DRUK\ W\.\ L\.\ ANCZYCA\ I\ SPÓŁKI\ \ \
+1924","the printer's title page, imprint and other front matter that is not the author's text"
+pl-the-mad-pilgrim,cut_before,0,"\ASTEFAN\ GRABIŃSKI\
+\
+SZALONY\ PĄTNIK\
+\
+KRAKÓW\
+\
+NAKŁADEM\ KRAKOWSKIEJ\ SPÓŁKI\ WYDAWNICZEJ\
+\
+OKŁADKĘ\ RYSOWAŁ\ HENRYK\ KUNZEK\ \ \
+CZCIONKAMI\ DRUKARNI\ NARODOWEJ\ W\ KRAKOWIE\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-the-magnolia-flower,cut_before,0,"\AHELENA\ MNISZEK\
+\
+KWIAT\ MAGNOLJI\
+\
+POZNAŃ\
+\
+WIELKOPOLSKA\ KSIĘGARNIA\ NAKŁADOWA\
+\
+KAROLA\ RZEPECKIEGO\
+\
+1928\
+\
+CZCIONKAMI\ DRUKARNI\ KATOLICKIEJ\ SP\.\ AKC\.\ \ \
+W\ POZNANIU,\ UL\.\ RACZYŃSKICH\ 13/14\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-the-martyr-envoy-a-hundred-years-draw-near,cut_before,0,"\A\*\*Towarzystwo\ imienia\ Stanisława\ Staszica\ we\ Lwowie,\*\*\
+\
+\*\*ulica\ Jana\ Kochanowskiego\ liczba\ 2\.\*\*\
+\
+\*\ \*\ \*\
+\
+»Upaść\ może\ i\ naród\ wielki,\
+\
+zniszczeć\ tylko\ nikczemny«\.\
+\
+\*\*Rok\ II\.\*\*\*\*Grudzień\ 1890\.\*\*\
+\
+\*\*Tomik\ XII\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*POSEŁ\-MĘCZENNIK\.\*\*\
+\
+Obrazek\
+\
+przez\
+\
+\*Jana\ Zacharjasiewicza\.\*\
+\
+\*\ \*\ \*\
+\
+\*\*STO\ LAT\ DOBIEGA\.\*\*\
+\
+Obrazek\
+\
+przez\
+\
+\*Paulinę\ z\ L\.\ Wilkońską\.\*\
+\
+\*\*Lwów\.\*\*\
+\
+Nakładem\ Towarzystwa\ im\.\ Stanisława\ Staszica\.\
+\
+Z\ drukarni\ W\.\ A\.\ Szyjkowskiego\ ul\.\ Kopernika\ 1\.\ 5\.\
+\
+1891\.\
+\
+\*\ \*\ \*\
+\
+Wydawca\ i\ odpowiedzialny\ redaktor:\ \*\*Szczepan\ Wicherek\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-the-mouse-tower-and-other-polish-legends-and-tales,cut_before,0,"\A\*\*MYSIA\ WIEŻA\*\*\
+\
+I\ INNE\ POLSKIE\ PODANIA\
+\
+I\ POWIASTKI\
+\
+OPOWIEDZIAŁ\
+\
+CZESŁAW\ KĘDZIERSKI\
+\
+\*\ \*\ \*\
+\
+LWÓW\ —\ POZNAŃ\
+\
+NAKŁADEM\ WYDAWNICTWA\ POLSKIEGO\
+\
+KRAKÓW\ —\ DRUK\ W\.\ L\.\ ANCZYCA\ I\ SPÓŁKI\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-the-playing-forest-and-other-stories,cut_before,0,"\AH\.\ ZBIERZCHOWSKI\
+\
+GRAJĄCY\ LAS\
+\
+I\ INNE\ NOWELE\
+\
+LWÓW\ 1908\
+\
+NAKŁADEM\ KSIĘGARNI\ POLSKIEJ\ B\.\ POŁONIECKIEGO\
+\
+WARSZAWA:\ E\.\ WENDE\ I\ SKA\ \(T\.\ HIŻ\ i\ A\.\ TURKUŁ\)\.\
+\
+Odbito\ w\ Drukarni\ Narodowej\ w\ Krakowie\.","the printer's title page, imprint and other front matter that is not the author's text"
+pl-the-rights-of-people,cut_before,0,"\AHELENA\ MNISZEK\
+\
+\*\*PRAWA\ LUDZI\*\*\
+\
+LUBLIN\
+\
+Nakładem\ Kazimierza\ Kotlarskiego\
+\
+1922\
+\
+\*\ \*\ \*\
+\
+Zakł\.\ Graf\.\ J\ \.\ Pietrzykowski\ —\ Lublin\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-the-scarlet-camellia,cut_before,0,"\AF\.\ ANTONI\ OSSENDOWSKI\
+\
+SZKARŁATNY\ KWIAT\ \ \
+KAMELJI\
+\
+OPOWIEŚCI\ Z\ ŻYCIA\ JAPONJI\
+\
+POZNAŃ\
+\
+\*\ \*\ \*\
+\
+WYDAWNICTWO\ POLSKIE\
+\
+\\<R\.\ WEGNER\\>\
+\
+WSZELKIE\ PRAWA\ ZASTRZEŻONE\
+\
+\*\ \*\ \*\
+\
+DRUKARNIA\ CONCORDIA\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-the-school-adventures-of-pimpus-sadeko,cut_before,0,"\ASZKOLNE\ PRZYGODY\
+\
+PIMPUSIA\ SADEŁKO\
+\
+WIERSZYKI\ O\ KOTKACH\
+\
+OPOWIEDZIAŁ\ DZIECIOM\ SWOIM\
+\
+MRUCZYSŁAW\ PAZUREK\
+\
+WYDAWNICTWO\ M\.\ ARCTA\ W\ WARSZAWIE\
+\
+POZNAŃ\ ====\ LWÓW\ ====\ LUBLIN\ ====\ ŁÓDŹ\ ====\ WILNO\.\
+\
+1922\
+\
+\*\ \*\ \*\
+\
+DRUKARNIA\ M\.\ ARCTA\ \ \
+W\ WARSZAWIE,\ N\.\-ŚWIAT\ 41\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-the-story-of-utan-a-hole-in-the-void-lalita-liana,cut_before,0,"\AJERZY\ HULEWICZ\
+\
+\*Dzieje\ Utana\*\
+\
+\*DZIURA\ W\ PRÓŻNI\*\
+\
+\*LALITA\-LIANA\*\
+\
+\*WARSZAWA\ 1928\*\
+\
+\*NAKŁADEM\ KSIĘGARNI\ F\.\ HOESICKA\*\
+\
+\*ODBITO\ CZCIONKAMI\ DRUKARNI\ LUDOWEJ\ W\ KRAKOWIE\*\
+\
+\*pod\ zarządem\ Henryka\ Schiffa\*\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-the-surprise,cut_before,0,"\ANIESPODZIANKA\.\
+\
+\*\ \*\ \*\
+\
+ZBIÓR\ POWIASTEK\
+\
+DLA\
+\
+\*\*PILNYCH\ DZIECI\*\*\
+\
+PRZEZ\
+\
+AUTORKĘ\ PAMIĘTNIKÓW\ MŁODEJ\ SIEROTY\.\
+\
+\*\ \*\ \*\
+\
+WYDANIE\ 9\-te\
+\
+\*\ \*\ \*\
+\
+Z\ CZTEREMA\ RYCINAMI\ KOLOROWANEMI\.\
+\
+\*\ \*\ \*\
+\
+WARSZAWA\.\ \ \
+Nakład\ Gebethnera\ i\ Wolffa\.\
+\
+1890\.\
+\
+Дозволено\ Цензурою\.\
+\
+Варшава\ 11\ Іюня\ 1890\ года\.\
+\
+Druk\ St\.\ Niemiery,\
+\
+\*Plac\ Warecki\ Nr\.\ 4\ w\ Warszawie\.\*\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-the-tale-of-the-cloud-spirit,cut_before,0,"\AWŁADYSŁAW\ ORKAN\
+\
+OPOWIEŚĆ\ \ \
+O\ PŁANETNIKU\
+\
+WYBÓR\ NOWEL\
+\
+NAKŁAD\ KSIĘGARNI\ ŚW\.\ WOJCIECHA\
+\
+POZNAŃ\ —\ WARSZAWA\ —\ WILNO\ —\ LUBLIN\
+\
+\*\ \*\ \*\
+\
+TŁOCZONE\ W\ DRUKARNI\ ŚW\.\ WOJCIECHA\
+\
+NA\ PAPIERZE\ Z\ WŁASNEJ\ PAPIERNI\ „MALTA“\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-they-women,cut_before,0,"\AWYDANIE\ ZBIOROWE\ DZIEŁ\ GABRJELI\ ZAPOLSKIEJ\
+\
+WYDANE\ PRZEZ\ INSTYTUT\ LITERACKI\ „LEKTOR“\
+\
+○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\ ○\
+\
+GABRJELA\ ZAPOLSKA\
+\
+„ONE”\
+\
+WYDAŁ\ ODDZIAŁ\ WARSZAWSKI\
+\
+INSTYTUTU\ LITERACKIEGO\ „LEKTOR“,\ SP\.\ Z\ OGR\.\ ODP\.\
+\
+WARSZAWA\ —\ LWÓW\ —\ POZNAŃ\ —\ KRAKÓW\ —\ LUBLIN\
+\
+1923\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-tracks,cut_before,0,"\AF\.\ MIRANDOLA\
+\
+TROPY\
+\
+KRAKÓW\ —\ 1919\.\
+\
+NAKŁADEM\ CZASOPISMA\ „MASKI“\
+\
+SKŁAD\ GŁÓWNY:\ ADMINISTRACYA\ „MASEK“\ KRAKÓW\ \ \
+UL\.\ WOLSKA\ 19\.\
+\
+ODBITO\ W\ DRUKARNI\ NARODOWEJ\ W\ KRAKOWIE\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-under-a-dark-star,cut_before,0,"\AKAROL\ IRZYKOWSKI\
+\
+Z\ POD\ \ \
+CIEMNEJ\ GWIAZDY\
+\
+NOWELE\
+\
+NAKŁAD\ KSIĘGARNI\ POLSKIEJ\
+\
+ŁÓDŹ\ —\ 1922\
+\
+\*\ \*\ \*\
+\
+Wszelkie\ prawa\ autorskie\ zastrzeżone\
+\
+Copyright\ by\ Karol\ Irzykowski\ Kraków,\ 1922\
+\
+Okładkę\ rysował\ Canis\ de\ Canis\
+\
+Odbito\ w\ Drukarni\ Państwowej\ w\ Łodzi\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-village-photographs,cut_before,0,"\AKlemens\ Junosza\.\
+\
+FOTOGRAFIE\ WIOSKOWE\.\
+\
+WARSZAWA\.\
+\
+NAKŁADEM\ KSIĘGARNI\
+\
+\*\*Teodora\ Paprockiego\ i\ S\-ki\.\*\*\
+\
+\\41\.\ Nowy\-Świat\ 41\.\
+\
+—\
+\
+1895\.\
+\
+Дозволено\ Цензурою\.\
+\
+Варшава,\ 30\ Октября\ 1894\ года\.\
+\
+Warszawa\.\ Drukiem\ Emila\ Skiwskiego\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pl-yarns,cut_before,0,"\AELIZA\ ORZESZKOWA\
+\
+PRZĘDZE\
+\
+I\.\ Z\ PYŁÓW\ PRZYDROŻNYCH\
+\
+SAM\ NA\ SAM\ —\ CHOCHLIK\-PSOTNIK\ —\ DWIE\ \ \
+CIEŃ\ —\ NIEPOPRAWNY\
+\
+II\.\ Z\ FANTAZYI\
+\
+TYTAN,\ FAUN\ I\ NIMFA\ —\ PO\ CO\?\ —\ ROCZNICA\ \ \
+CZEGO\ SZUKAŁ\ PO\ ŚWIECIE\ SMUTEK\?\ —\ PYTANIA\
+\
+WARSZAWA\
+\
+NAKŁAD\ GEBETHNERA\ I\ WOLFFA\
+\
+KRAKÓW\ —\ G\.\ GEBETHNER\ I\ SPÓŁKA\ \ \
+1903\
+\
+\*\ \*\ \*\
+\
+KRAKÓW\.\ —\ DRUK\ W\.\ L\.\ ANCZYCA\ I\ SPÓŁKI\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+pt-first-burlesque-verses-of-getulino,drop_work,0,,"not the author's text, or nothing of the author's text is left once the printer's pages go"
+pt-the-cult-of-tea,cut_before,0,"\AWENCESLAU\ DE\ MORAES\
+\
+\*\*O\ CULTO\ DO\ CHÁ\*\*\
+\
+\(\*\*ILLUSTRAÇÕES\ DE\ YOSHIAKI\*\*\)\
+\
+KOBE\
+\
+Typographia\ do\ ""Kobe\ Herald""\
+\
+\*\ \*\ \*\
+\
+Gravuras\ de\ Gotô\ Seikôdô\
+\
+\*\ \*\ \*\
+\
+1905","the printer's title page, imprint and other front matter that is not the author's text"
+pt-the-fair-fairy,cut_before,0,"\ABiblioteca\ para\ a\ infancia\
+\
+\*\ \*\ \*\
+\
+A\ fada\ loira\
+\
+Typographya\ da\ Parceria\ \ \
+Antonio\ Maria\ Pereira\ ―\ \ \
+Rua\ Augusta,\ 44,\ 46,\ e\ 48\ \ \
+\\\*\ \\\*\ \\\*\ LISBOA\ \\\*\ \\\*\ \\\*\
+\
+Volumes\ publicados\
+\
+\*\ \*\ \*\
+\
+1\ ―\ Horas\ de\ folga\.\
+\
+2\ ―\ Recreações\ infantis\.\
+\
+3\ ―\ Para\ ler\ nas\ férias\.\
+\
+4\ ―\ Por\ bom\ caminho\.\
+\
+5\ ―\ Para\ divertir\.\
+\
+6\ ―\ Alegrias\.\
+\
+7\ ―\ Histórias\ famosas\.\
+\
+BIBLIOTECA\ PARA\ A\ INFÂNCIA\
+\
+POR\
+\
+\*\*MARIA\ O’NEILL\*\*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+A\ fada\ loira\
+\
+\*\ \*\ \*\
+\
+―――――\ CONTOS\ ―――――\
+\
+\*\ \*\ \*\
+\
+\*\*Ilustrações\ de\ Santos\ Silva\*\*\
+\
+1917\
+\
+\*\ \*\ \*\
+\
+Parceria\ Antonio\ Maria\ Pereira\
+\
+LIVRARIA\ EDITORA\
+\
+\*Rua\ Augusta,\ 44\ a\ 54\*\
+\
+LISBOA","the printer's title page, imprint and other front matter that is not the author's text"
+sr-stay-here,cut_from,0,"Милисавац,\ Ж\.\ \(ур\.\)\ 1971\.\ Библиотека:\ Српска\ књижевност\ у\ сто\ књига\.\ Књига\ 51:\ Алекса\ Шантић\.\ Пјесме\.\ Матица\ српска\ и\ Српска\ књижевна\ задруга:\ Нови\ Сад,\ Београд\.\ стр\.\ 45\-46\.\Z","the publisher's adverts, imprint or source line after the author's text"
+sr-vasa-respekt,cut_from,2,\#\#\#\ Објашњења,an editor's glossary added under the chapter
+sr-vasa-respekt,cut_from,3,\#\#\#\ Објашњења,an editor's glossary added under the chapter
+sr-vasa-respekt,cut_from,4,\#\#\#\ Објашњења,an editor's glossary added under the chapter
+sr-vasa-respekt,cut_from,5,\#\#\#\ Објашњења,an editor's glossary added under the chapter
+sr-vasa-respekt,cut_from,7,\#\#\#\ Објашњења,an editor's glossary added under the chapter
+sr-vasa-respekt,cut_from,8,\#\#\#\ Објашњења,an editor's glossary added under the chapter
+sr-vasa-respekt,cut_from,9,\#\#\#\ Објашњења,an editor's glossary added under the chapter
+sr-vasa-respekt,cut_from,10,\#\#\#\ Објашњења,an editor's glossary added under the chapter
+sr-vasa-respekt,cut_from,11,\#\#\#\ Објашњења,an editor's glossary added under the chapter
+sr-vasa-respekt,cut_from,12,\#\#\#\ Објашњења,an editor's glossary added under the chapter
+sr-vasa-respekt,cut_from,13,\#\#\#\ Објашњења,an editor's glossary added under the chapter
+sr-vasa-respekt,cut_from,14,\#\#\#\ Објашњења,an editor's glossary added under the chapter
+sr-vasa-respekt,cut_from,21,\#\#\#\ Објашњења,an editor's glossary added under the chapter
+sr-vasa-respekt,cut_from,22,\#\#\#\ Објашњења,an editor's glossary added under the chapter
+sr-vasa-respekt,cut_from,23,\#\#\#\ Објашњења,an editor's glossary added under the chapter
+sr-vasa-respekt,cut_from,24,\#\#\#\ Објашњења,an editor's glossary added under the chapter
+sr-vasa-respekt,cut_from,25,\#\#\#\ Објашњења,an editor's glossary added under the chapter
+sr-vasa-respekt,cut_from,26,\#\#\#\ Објашњења,an editor's glossary added under the chapter
+sr-vasa-respekt,cut_from,31,\#\#\#\ Објашњења,an editor's glossary added under the chapter
+sr-vasa-respekt,cut_from,32,\#\#\#\ Објашњења,an editor's glossary added under the chapter
+uk-batko-ta-dochka,cut_before,0,"\AБ\.\ ГРІНЧЕНКО\
+\
+БАТЬКО\ ТА\ ДОЧКА\
+\
+ОПОВІДАННЯ\
+\
+КНИГОСПІЛКА\
+\
+Б\.\ ГРІНЧЕНКО\
+\
+\*\ \*\ \*\
+\
+БАТЬКО\ ТА\ ДОЧКА\
+\
+ОПОВІДАННЯ\
+\
+Державний\ Науково\-Методологічний\ Комітет\ Наркомосвіти\ УСРР\ по\ секції\ соціяльного\ виховання\ дозволив\ до\ вжитку\ як\ допоміжне\ приладдя\ в\ книгозбірнях\ установ\ соцвиху\
+\
+КНИГОСПІЛКА\
+\
+\\\[89179\ —\ 93\ —\ 32\\\]\
+\
+Укрголовліт\ №\ 2036\.\ Харків\.\ \ \
+Зам\.\ №\ 1411\.\ Т\.\ 10\.000\.\ \ \
+Літ\.\-друкарня\ \ \
+„КНИГОСПІЛКИ“\ \ \
+Харків,\ Нетеч\.\ \ \
+набер\.,\ 14\ \ \
+1927","the printer's title page, imprint and other front matter that is not the author's text"
+uk-kavuny,cut_before,0,"\AБ\.\ ГРІНЧЕНКО\
+\
+КАВУНИ\
+\
+ОПОВІДАННЯ\
+\
+КНИГОСПІЛКА\
+\
+Б\.\ ГРІНЧЕНКО\
+\
+\*\ \*\ \*\
+\
+КАВУНИ\
+\
+ОПОВІДАННЯ\
+\
+Державний\ Науково\-методологічний\ Комітет\ Наркомосвіти\ УСРР\ по\ секції\ соціяльного\ вихованя\ \*\*ДОЗВОЛИВ\*\*\ до\ вжитку,\ як\ допомічне\ приладдя\ в\ книгозбірнях\ установ\ соцвиху\
+\
+КНИГОСПІЛКА\
+\
+\\\[89179–93—32\\\]\
+\
+Укрголовліт\ 2039\.\ Харків\.\ \ \
+Зам\.\ Ч\.\ 1413\.\ Т\.\ 10\.000\ \ \
+Літ\.\ \-\ друкарня\ \ \
+„КНИГОСПІЛКИ“\ \ \
+Харків,\ Нетеч\.\ \ \
+наб\.,\ 14\ \ \
+1927","the printer's title page, imprint and other front matter that is not the author's text"
+uk-katorzhna,cut_before,0,"\AБ\.\ ГРІНЧЕНКО\
+\
+КАТОРЖНА\
+\
+Ілюстрації\ П\.\ Лапина\
+\
+Державний\ Науково\-Методологичний\ комітет\ НКО\ У\.С\.Р\.Р\.\ дозволив\ як\ допомічний\ матеріял\ для\ читання\ в\ школах\ дорослих\ 1\-го\ ступня\
+\
+КООПЕРАТИВНЕ\ „РУХ“\ ВИДАВНИЦТВО\ \ \
+1927\
+\
+\\\[891\.79—3\\\]\
+\
+\*\ \*\ \*\
+\
+Укрголовліт\ №\ 5087к\(2058\)\ \ \
+Держтрест\ «Київ\ Друк»\ \ \
+1\-ша\ фото\-літо\-друкарня\.\ \ \
+Зам\.\ №\ 1550л—4000\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-harmoniia-i-svynushnyk,cut_before,0,"\AБОРИС\ ТЕНЕТА\
+\
+ГАРМОНІЯ\ \ \
+І\ СВИНУШНИК\
+\
+\(ПОВІСТЬ\)\
+\
+ДЕРЖАВНЕ\ ВИДАВНИЦВО\ УКРАЇНИ\ \ \
+1928\
+\
+\*\ \*\ \*\
+\
+З\ друкарні\-літографії\
+\
+Державного\ Видавництва\
+\
+України—УАН\
+\
+\*\ \*\ \*\
+\
+Київський\ Окрліт\ №\ 3470\.\ 27\ р\.\
+\
+Зам\.\ №\ 285—2000\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-nenavyst,cut_before,0,"\AБІБЛІОТЕКА\ ГАЗЕТИ\ «ЗОРЯ»\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+Б\.\ ТЕНЕТА\
+\
+НЕНАВИСТЬ\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+ДНІПРОПЕТРОВСЬКЕ\.\
+\
+БІБЛІОТЕКА\ ГАЗЕТИ\ „ЗОРЯ“\
+\
+\*\ \*\ \*\
+\
+Б\.\ ТЕНЕТА\
+\
+\*\*НЕНАВИСТЬ\*\*\
+\
+ОПОВІДАННЯ\.\
+\
+\*\ \*\ \*\
+\
+ВИДАВНИЦТВО\ „ЗОРЯ“\.\
+\
+Бібліографічний\ опис\ цього\ видання\ вміщено\ в\ „Літописі\ україньс\.\ друку“,\ „Картковому\ репертуарі“\ та\ інших\ покажчиках\ Української\ книжкової\ палати\.\
+\
+\*\ \*\ \*\
+\
+Дніпр\.,\ друк\.\ „Зоря“\ зам\.\ 1442–40\.000\.\ \ \
+Окр\.\ 1296\ від\ 9\-VII–30\ р\.\ 1\ др\.\ аркуш\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+uk-nich-kokhannia,cut_before,0,"\AВАСИЛЬ\ БОБИНСЬКИЙ\
+\
+НІЧ\ КОХАННЯ\
+\
+СОНЕТИ\ \ \
+1923\
+\
+ВИДАВНИЦТВО\ \ \
+„МОЛОЧНИЙ\ ШЛЯХ“\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+ЛЬВІВ\
+\
+1923\
+\
+—\
+\
+\*\*Окладинку\ до\ тієї\ книжки\ виконав\ як\ автолітоґрафію\ мистець\-ґрафік\*\*\ \ \
+\*\*РОБЕРТ\ ЛІСОВСЬКИЙ\.\*\*\
+\
+\*\*КНИЖКИ\ \ \
+ТОГО\ САМОГО\ АВТОРА\*\*\
+\
+ПОЕЗІЇ:\
+\
+В\ ПРИТВОРІ\ ХРАМУ\.\ Поезії\.\ Книжна\ перша\.\ 1919\.\ \ \
+НІЧ\ КОХАННЯ\.\ Сонети\.\ Львів\ 1923\.\ „Молочний\ Шлях“\.\
+\
+ПЕРЕКЛАД:\
+\
+ДВАНАЦЯТЬ\.\ Поема\ Олександра\ Блока\.\ Львів\ 1923\.\ „Нова\ Культура“\.\
+\
+ГОТУЄТЬСЯ:\
+\
+ТАЙНА\ ТАНЦЮ\.\ Поезій\ книжка\ друга\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-nich-kokhannia,cut_from,0,"Окладинку\ \ \
+відбито\ в\ \ \
+літоґрафічному\ заведенні\ \ \
+М\.\ Андрейчина,\ Львів\.\
+\
+\*\ \*\ \*\
+\
+Друковано\ в\ друкарні\ \ \
+Ставропигійського\ \ \
+Інст\.\ під\ дир\.\ \ \
+А\.\ Яськова\ \ \
+у\ Львові\.\
+\
+\*\ \*\ \*\Z","the publisher's adverts, imprint or source line after the author's text"
+uk-orel-prominystyi,cut_before,0,"\AДїточі\ читанки\
+\
+5\.\
+\
+Іван\ Липа\.\
+\
+Орел\ Промінистий\
+\
+Казка\.\
+\
+▼▲▼\ \ \
+Друга\ тисяча\.\ \ \
+▼▲▼\
+\
+Станиславів\ 1920\ \ \
+Видавництво\ „Діточі\ Читанки“\ \ \
+▬\ ▬\ ▬\ \ \
+Друкарня\ Е\.\ Вайденфельда\ і\ брата\ в\ Станиславові\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-nep,cut_before,0,"\AБІБЛІОТЕЧКА\ ,ГАРТ‘\ \ \
+серія\ перша\ •\ \ •\ №\ 8\
+\
+\*\ \*\ \*\
+\
+ВАС\.\ ЕЛЛАН\
+\
+НЕП\
+\
+\*\ \*\ \*\
+\
+ВИДАННЯ\ СПІЛКИ\ ПРОЛЕТАРСЬКИХ\ ПИСЬМЕННИКІВ\ ,ГАРТ‘\ \ \
+ХАРКІВ\ 1923\
+\
+Р\.\ У\.\ П\.\ №\ 2077\.\
+\
+Зак\.\ №\ 1435\.\
+\
+ДРУКОВАНО\ В\ КІЛЬКОСТИ\ 1500\ ПРИМІРНИКІВ\ У\ ДРУКАРНІ\ В\.\ У\.\ Ц\.\ В\.\ К\.\ ЛЮТИЙ,\ 1923\ РОКУ\.\ ВЕРСТАЛИ\ ВАЛЕРІЯН\ ПОЛІЩУК\ ТА\ МИХАЙЛО\ ЗАІЦЬ\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-trytsarstvo,cut_before,0,"\A\*\*Іван\ Липа\.\*\*\
+\
+\*\*ТРИЦАРСТВО\.\*\*\
+\
+Казка\.\
+\
+СТАНИСЛАВІВ\-КОЛОМИЯ\.\
+\
+НАКЛАДОМ\ ВИДАВНИЦТВА\ „БИСТРИЦЯ“\ 1922\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-zlodii-klenovi-lystky,cut_before,0,"\A\*ДЕШЕВА\ БІБЛІОТЕКА\*\ \ \
+КРАСНОГО\ ПИСЬМЕНСТВА\
+\
+\*\*В\.\ СТЕФАНИК\*\*\
+\
+\*\*ЗЛОДІЙ\.\ \ \
+КЛЕНОВІ\ ЛИСТКИ\*\*\
+\
+№\ 77\
+\
+Ціна\ 5\ коп\.\
+\
+№\ 77\
+\
+\*„УКРАЇНСЬКИЙ\ РОБІТНИК”\*\
+\
+В\.\ СТЕФАНИК\
+\
+\*\ \*\ \*\
+\
+ЗЛОДІЙ\.\ \ \
+КЛЕНОВІ\ ЛИСТКИ\
+\
+\*\ \*\ \*\
+\
+ВИДАВНИЦТВО\ „УКРАЇНСЬКИЙ\ РОБІТНИК”\
+\
+\\\[89179—82\\\]\
+\
+Друкарня\ ""Укр\.\ Робітник""\ \ \
+Укрголовліт\ №\ 122\ \ \
+Замов\.\ №\ 4046\ \ \
+Прим\.\ 15160\ \ \
+Харків\ \ \
+1928","the printer's title page, imprint and other front matter that is not the author's text"
+uk-zlodii-klenovi-lystky,cut_from,0,"\*\*„ДЕШЕВА\ БІБЛІОТЕКА\ КРАСНОГО\ ПИСЬМЕНСТВА“\ \ \
+Видавництва\ „Український\ Робітник“\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*Від\ №\ 1\ до\ №\ 21\ включно\ розпродано\.\*\*\
+\
+\*\ \*\ \*\Z","the publisher's adverts, imprint or source line after the author's text"
+uk-palii-mai,cut_before,0,"\A\*ДЕШЕВА\ БІБЛІОТЕКА\*\ \ \
+КРАСНОГО\ ПИСЬМЕНСТВА\
+\
+\*\*В\.\ СТЕФАНИК\*\*\
+\
+\*\*ПАЛІЙ\.\ \ \
+МАЙ\*\*\
+\
+№\ 67\
+\
+Ціна\ 5\ коп\.\
+\
+№\ 67\
+\
+\*„УКРАЇНСЬКИЙ\ РОБІТНИК”\*\
+\
+В\.\ СТЕФАНИК\
+\
+\*\ \*\ \*\
+\
+ПАЛІЙ\.\ \ \
+МАЙ\
+\
+\*\ \*\ \*\
+\
+ВИДАВНИЦТВО\ „УКРАЇНСЬКИЙ\ РОБІТНИК“\
+\
+\\\[89179—32\\\]\
+\
+Друкарня\ „Укр\.\ Робітник“\ \ \
+Укрголовліт\ №\ 3034\ \ \
+Замов\.\ №\ 3986\ \ \
+Прим\.\ 15160\ \ \
+Харків\ \ \
+1928","the printer's title page, imprint and other front matter that is not the author's text"
+uk-palii-mai,cut_from,0,"\*\*„ДЕШЕВА\ БІБЛІОТЕКА\ КРАСНОГО\ ПИСЬМЕНСТВА“\ \ \
+Видавництва\ „Український\ Робітник“\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*Від\ №\ 1\ до\ №\ 21\ включно\ розпродано\.\*\*\
+\
+\*\ \*\ \*\Z","the publisher's adverts, imprint or source line after the author's text"
+uk-klenovi-lystky,cut_before,0,"\AВАСИЛЬ\ СТЕФАНИК\
+\
+КЛЕНОВІ\ ЛИСТКИ\
+\
+\*\ \*\ \*\
+\
+Державний\ Науково\-Методологічний\ Комітет\ при\ Наркомосвіті\ УСРР\ по\ секції\ політосвіти\ ухвалив\ до\ вжитку\ по\ бібліотеках\ для\ малописьменних\
+\
+\*\ \*\ \*\
+\
+ДЕРЖАВНЕ\ ВИДАВНИЦТВО\ УКРАЇНИ\ Харків\ —\ 1930\ —\ Київ\
+\
+Бібліографічний\ опис\ цього\ видання\ вміщено\ в\ „Літопису\ Українського\ Друку“,\ „Картковому\ репертуарі“\ та\ інших\ покажчиках\ Української\ Книжкової\ Палати\
+\
+Зам\.\ 430\.\
+\
+Київський\ Окрліт\ №\ 274\ Тираж\ 100\.000\ 1½\ друк\.\ арк\.\ Ост\.\ 364\.\ А\.\-6\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-zabisovana-divchyna-nastusia,cut_before,0,"\AЗАБІСОВАНА\ ДЇВЧИНА\ НАСТУСЯ\
+\
+ОПОВІДАНЄ\
+\
+\*Ганни\ Барвінок\*\
+\
+\(вийняте\ з\ народних\ уст\.\)\
+\
+Передрук\ з\ „Нашої\ Долї\.“\
+\
+ЛЬВІВ\
+\
+\*\ \*\ \*\
+\
+З\ друкарнї\ Наукового\ Товариства\ імени\ Шевченка\
+\
+під\ зарядом\ К\.\ Беднарского\.\
+\
+1895\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-arsenal-syl-roman-novoi-konstruktsii,cut_before,0,"\AҐЕО\ \ \
+КОЛЯДА\
+\
+АРСЕНАЛ\ \ \
+СИЛ\
+\
+РОМАН\ \ \
+НОВОЇ\ \ \
+КОНСТРУКЦІЇ\
+\
+КООПЕРАТИВНЕ\ \ \
+ВИДАВНИЦТВО\ \ \
+СЕМАФОР\ У\ МАЙБУТНЄ\
+\
+ХАРКІВ\ \ \
+1929","the printer's title page, imprint and other front matter that is not the author's text"
+uk-zakvitchanyi-son,cut_before,0,"\A\*\*Гр\.\ Косинка\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*Заквітчаний\ сон\*\*\
+\
+\*\*«ΣПІЛКА»\ \ \
+\*Київ\.\*\*\*\
+\
+Гр\.\ Косинка\
+\
+\*\ \*\ \*\
+\
+Заквітчаний\ сон\
+\
+Видавництво\ „Спілка“\ \ \
+Київ,\ 1923\.\
+\
+Друковано\ 1000\ примірників\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+Д\.\ У\.\ Д\.\ —\ Київ\.\
+\
+Друкарня\ КВР\.\
+\
+\*\*БІБЛІОТЕКА\ „СПІЛКИ“\*\*\
+\
+СЕРІЯ\
+\
+\*\*КРАСНОГО\ ПИСЬМЕНСТВА\.\*\*\
+\
+\*\*№\ 12\.\*\*\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+uk-zakvitchanyi-son,cut_from,0,"\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+\*\*Ціна\ 10\ коп\.\ золот\.\*\*\
+\
+БІБЛІОТЕКА\ „СПІЛКИ“\
+\
+\*\*Вийшли\ з\ друку:\*\*\
+\
+СЕРІЯ\ КРАСНОГО\ ПИСЬМЕНСТВА\
+\
+СЕРІЯ\ ДРАМАТИЧНА\
+\
+СЕРІЯ\ ЕКОНОМИЧНА\
+\
+СЕРІЯ\ НАУКОВА\
+\
+СЕРІЯ\ ДИТЯЧОЇ\ ЛІТЕРАТУРИ\
+\
+\*\*Готуються\ до\ друку:\*\*\
+\
+\*\*Д\.\ Загул\.\*\*\ Теорія\ поетичної\ творчости\ і\ стилістика\.\ \ \
+»\ Поема\ про\ створення\ \(вірші\ хемичні\ та\ механичні\)\.\ \ \
+\*\*А\.\ Франс\.\*\*\ Таіс\.\ \ \
+\*\*О\.\ Уальд\.\*\*\ Оповідання\.\
+\
+\*\*При\ гуртових\ закупках\ 25%\ знижки\.\*\*\
+\
+Замовлення\ виконуються\ по\ одержанні\ 50%\ суми\ замовлення\.\
+\
+Адреса:\ \*\*Вул\.\ Леніна\ \(бувш\.\ Фундуклієвська\)\ 45\.\*\*\
+\
+\*\ \*\ \*\Z","the publisher's adverts, imprint or source line after the author's text"
+uk-splachenyi-dovh,cut_before,0,"\AВидавництво\ Товариства\ „Просьвіта“\ у\ Львові\.\
+\
+\*\ \*\ \*\
+\
+\*\*СПЛАЧЕНИЙ\ ДОВГ\.\*\*\
+\
+\*\*Оповіданє\ з\ міщанського\ житя\.\*\*\
+\
+НАПИСАВ\
+\
+Данило\ Лепкий\.\
+\
+ЛЬВІВ\ 1909\.\
+\
+\*\ \*\ \*\
+\
+З\ друкарнї\ Наукового\ Товариства\ імени\ Шевченка\ \ \
+під\ зарядом\ К\.\ Беднарського\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-opovydannia,drop_work,0,,"not the author's text, or nothing of the author's text is left once the printer's pages go"
+uk-do-svitla,cut_before,0,"\AВИДАВНИЦТВО\ \ \
+ВІДРОДЖЕННЄ\.\
+\
+\*\*ІВАН\ ФРАНКО\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+ДО\ СВІТЛА\.\
+\
+ОПОВІДАННЄ\.\
+\
+№\ 8\.\
+\
+ЦЇНА\ 10\ КОП\.\
+\
+\*\*Франко\ Іван,\*\*\ син\ селянина\-коваля,\ на\ світ\ народив\ ся\ 1856\ р\.\ в\ селї\ Нагуєвичах,\ Дрогобицького\ повіту,\ в\ Галичинї\.\ Початкову\ освіту\ здобув\ у\ народній\ школї,\ а\ далї\ в\ ґімназії\ та\ унїверситетї\ у\ Львові\ й\ Віднї\.\ Писати\ Франко\ почав\ ще\ на\ шкільній\ лаві,\ але\ перший\ раз\ його\ твори\ надруковано\ р\.\ 1874\ у\ львівському\ журналї\ „Друг“\.\ Від\ того\ часу\ Франко\ написав\ багато\ поезій,\ оповідань,\ повістей,\ що\ були\ друковані\ по\ ріжних\ журналах,\ збірниках\ і\ окремими\ виданнями\.\ З\ його\ белєтристичних\ творів\ згадаємо\ тут\ отсї:\ „Захар\ Беркут“,\ історична\ повість\ \(Львів\.\ 1883\),\ „Boa\ constrictor“\ \(1884\),\ „В\ потї\ чола“,\ збірник\ оповідань\ \(1890\),\ „Для\ домашнього\ огнища“,\ повість\ \(1898\),\ „Перехреснї\ стежки“,\ повість\ \(1900\);\ збірники\ поезій:\ „З\ вершин\ і\ низин“\ \(1887\),\ „Зівяле\ листя“\ \(1893\)\.\ „Мій\ ізмараґд“\ \(1898\),\ „Із\ днїв\ журби“\ \(1900\),\ „Мойсей“\ \(1905\)\ та\ ин\.\ Окрім\ численних\ белєтристичних\ та\ поетичних\ творів,\ Франко\ збогатив\ українську\ лїтературу\ публїцистичними\ і\ науковими\ працями\ —\ з\ історії\ лїтератури,\ етноґрафії,\ полїтичної\ економії,\ то\-що,\ та\ перекладами\ з\ европейських\ і\ російських\ письменників:\ Байрона,\ Ґете,\ Гайне,\ Шеллї,\ Золя,\ Турґенєва,\ Щедрина,\ Некрасова,\ Помяловського,\ та\ ин\.\ Франко\ був\ редактором\ журналів:\ „Громадський\ Друг“\ \(1878\),\ „Дзвін“\ \(1878\),\ „Молот“\ \(1878\),\ „Світ“\ \(1881\),\ „Народ“\ \(1890—1895\),\ „Житє\ і\ Слово“\ \(1894—97\),\ „Лїтературно\-Науковий\ Вістник“\ \(від\ р\.\ 1898\)\.\ Побіч\ лїтературної\ дїяльности\ Франко\ раз\ у\ раз\ брав\ горячу\ участь\ у\ полїтичному\ й\ культурному\ життю\ галицьких\ Українцїв\ і\ був\ одним\ із\ провідників\ радикальної\ партії\.\ Почавши\ свою\ лїтературну\ дїяльність\ романтичною\ повістю\ „Петрії\ і\ Довбущуки“,\ Франко\ звернув\ незабаром\ на\ цїлком\ реальний\ шлях\ і\ його\ твори\ визначають\ ся\ докладним\ змальованнєм\ реального\ життя\ та\ ідейним,\ добірним\ змістом\.\ Деякі\ з\ них\ перекладено\ на\ чужі\ мови:\ нїмецьку,\ польську,\ чеську\ та\ російську\.\
+\
+Низше\ передруковуємо\ його\ дуже\ популярне\ оповіданє:\ „До\ світла!“\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+uk-do-svitla,cut_from,0,"\*\*Видавництво\ „Відродженнє“\*\*\
+\
+випускає\ дешеві\ і\ загально\-доступні\ книжечки\ з\ красного\ письменства\ й\ ріжних\ областей\ знання\.\ Книжечки\ виходять\ серіями\ по\ 10\ №\ у\ кожнїй,\ в\ розмірі\ від\ 1\ до\ 3\ арк\.\ друку\ й\ цїною\ від\ 10\ до\ 20\ коп\.\ книжечка\.\
+\
+В\ перший\ десяток\ увійдуть\ такі\ твори\ української\ лїтератури:\
+\
+№\ 1\.\ \*\*Ів\.\ Котляревський,\*\*\ Наталка\ Полтавка\.\ \ \
+№\ 2\.\ \*\*Гр\.\ Квітка\-Основяненко,\*\*\ Перекотиполе\.\ \ \
+№\ 3\.\ \*\*М\.\ Гоголь,\*\*\ Сорочинський\ ярмарок\.\ \ \
+№\ 4–5\.\ \*\*Т\.\ Шевченко,\*\*\ Гайдамаки\.\ \ \
+№\ 6\.\ \*\*Марко\ Вовчок,\*\*\ Три\ оповідання\ \(Два\ сини,\ Викуп,\ Чари\)\.\ \ \
+№\ 7\.\ \*\*Ів\.\ Нечуй\-Левіцький,\*\*\ Рибалка\ Панас\ Круть\.\ \ \
+№\ 8\.\ \*\*Ів\.\ Франко,\*\*\ До\ світла\.\ \ \
+№\ 9\.\ \*\*В\.\ Стефаник,\*\*\ Синя\ книжочка\.\ \ \
+№\ 10\.\ \*\*В\.\ Винниченко,\*\*\ На\ пристанї\ й\ ин\.\ оповід\.\
+\
+\*При\ кожнїй\ книжечцї\ портрет\ і\ короткий\ життєпис\ автора\.\*\
+\
+Другий\ десяток\ міститиме\ популярно\-наукові\ розвідки\ про\ всякі\ справи\ українського\ й\ світового\ життя\.\ Друкують\ ся:\
+\
+№\ 11\.\ Проф\.\ \*\*М\.\ Грушевський,\*\*\ Про\ українську\ мову\ і\ українську\ школу\.\ \(З\ портретом\ і\ біоґрафією\ автора\)\.\ \ \
+№\ 12\.\ \*\*М\.\ Порш,\*\*\ Про\ автономію\ України\.\ \ \
+№\ 13\.\ \*\*Б\.\ Свідерський,\*\*\ Економічні\ нариси\.\
+\
+Готують\ ся\ до\ друку:\ \ \
+№\ 14\.\ Проф\.\ \*\*М\.\ Грушевський,\*\*\ Одність\ чи\ роспад\?\ \(Про\ українску\ справу\ в\ Росії\)\ й\ инші\ книжечки\.\
+\
+В\ третїй\ десяток\ увійдуть\ твори\ \*\*М\.\ Кропивницького\*\*\ \(По\ ревізії\),\ \*\*Ів\.\ Тобілевича\*\*\ \(Карпенка\ Карого\),\ \*\*Ст\.\ Руданського\*\*\ \(Співомовки\),\ \*\*П\.\ Мирного\*\*\ \(Лови\),\ \*\*Б\.\ Грінченка\*\*\ \(Байда\),\ \*\*О\.\ Мартовича,\ М\.\ Коцюбинського\*\*\ \(„Persona\ grata“\)\ й\ ин\.,\ а\ також\ вибрані\ твори\ з\ української\ народньої\ словесности\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+\*Набувати\ книжечки\ „ВІДРОДЖЕННЯ“\ можна\ в\ кожнїй\ українській\ книгарнї\.\*\
+\
+\*\*Всякі\ українські\ книжки\ і\ часописї\ можна\ дістати\ в\ отсих\ українських\ книгарнях:\*\*\
+\
+\*\*У\ Київі:\*\*\
+\
+1\.\ \*\*Українська\ Книгарня,\*\*\ ред\.\ Лїт\.\ Наук\.\ Вістника,\ Фундуклєївська,\ 12\.\ \ \
+2\.\ \*\*Українська\ Книгарня,\*\*\ ул\.\ Безаковська,\ 8\.\ \ \
+3\.\ \*\*Крамниця\ „Час“,\*\*\ В\.\ Володимирська,\ 53\.\
+\
+\*\*В\ Полтаві:\*\*\
+\
+1\.\ Українська\ Книгарня,\ Петровська\ ул\.,\ д\.\ Воророжейкина\.\ \ \
+2\.\ Книгарня\ Г\.\ Маркевича,\ Бульвар\ І\.\ Котляревського\.\
+\
+В\ \*\*Катеринославі:\*\*\ Книгарня\ Лозинської,\ Проспект\.\
+\
+В\ \*\*Харкові:\*\*\ „Українська\ Книгарня“,\ Петровський\ пер\.,\ 48\.\
+\
+В\ \*\*Одесї:\*\*\ Книгарня\ „Дїло“,\ Преображенська,\ 11\.\
+\
+В\ \*\*Катеринодарі:\*\*\ „Українська\ Книгарня“\.\ Катерининська,\ 34\.\
+\
+В\ \*\*Житомирі:\*\*\ Книгарня\ Совинського\.\
+\
+КИЇВ\.\ 1913\ \ \
+Накладом\ Видавництва\ „Відродженнє“\.\ \ \
+З\ друкарнї\ 5\.\ Київської\ Спілки\.\
+\
+\*\ \*\ \*\Z","the publisher's adverts, imprint or source line after the author's text"
+uk-bekh-al-dzhugur,cut_before,0,"\AМИХАЙЛО\ ГРУШЕВСЬКИЙ\.\
+\
+\*\*БЕХ\-АЛЬ\-ДЖУҐУР\.\*\*\
+\
+ОПОВІДАННЄ\.\
+\
+У\ Львові\ 1901\.\ \ \
+З\ ДРУКАРНІ\ НАУКОВОГО\ ТОВ\.\ ІМ\.\ ШЕВЧЕНКА\.\ \ \
+під\ зарядом\ К\.\ Беднарського\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-bekh-al-dzhugur,cut_from,0,"\(Друковано\ в\ „Дїлї“\ 1885\ ч\.\ 66—8\)\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\Z","the publisher's adverts, imprint or source line after the author's text"
+uk-tvory-kotsiubynskyi,drop,0,,this chapter is a printer's title page or someone else's text
+uk-iak-kovbasa-ta-charka-to-mynetsia-i-svarka,cut_before,0,"\A„ТЕАТРАЛЬНА\ БІБЛІОТЕКА“\
+\
+Вип\.\ 37\
+\
+Рік\ вид\.\ IV\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+М\.\ СТАРИЦЬКИЙ\.\
+\
+ЯК\ КОВБАСА\ ТА\ ЧАРКА,\
+\
+ТО\ МИНЕТЬСЯ\ Й\ СВАРКА\.\
+\
+Комедія\ зі\ співами\ на\ 1\ дію\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+ЛЬВІВ\ 1925\
+\
+ВИДАННЯ\ „РУСАЛКИ“\
+\
+Гол\.\ склад\ для\ Америки:\ Ukrainian\ Bazaar\ 2248,\ Grayling\ Ave,\ Detroit,\ Mich\.\
+\
+М\.\ СТАРИЦЬКИЙ\.\
+\
+\*\ \*\ \*\
+\
+ЯК\ КОВБАСА\ ТА\ ЧАРКА,\
+\
+ТО\ МИНЕТЬСЯ\ Й\ СВАРКА\.\
+\
+КОМЕДІЯ\ ЗІ\ СПІВАМИ\ НА\ 1\ ДІЮ\.\
+\
+\(Із\ старої\ події\)\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+ЛЬВІВ\.\ 1925\.\ \ \
+В\-во\ „РУСАЛКА“\.\ \ \
+зі\ Ставропіґійської\ Друкарні\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-katina-liubov,cut_before,0,"\AЮЛІЯН\ ШПОЛ\
+\
+\*\*КАТІНА\ ЛЮБОВ\*\*\
+\
+АБО\
+\
+БУДІВЕЛЬНА\ ПРОПАГАНДА\
+\
+КОМЕДІЯ\ НА\ 3\ ДІЇ\
+\
+\*\ \*\ \*\
+\
+ДЕРЖАВНЕ\ ВИДАВНИЦТВО\ УКРАЇНИ\ \ \
+1928\
+\
+\\\[89179\-22\\\]\
+\
+4\-та\ друк\.\ Трансдруку\.\
+\
+Зам\.\ №\ 1901\.\ Тираж\ 5000\ пр\.\
+\
+Укрголовліт\ №\ 2138\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-katina-liubov,cut_from,1,"\*\ \*\ \*\
+\
+\*\*ДЕРЖАВНЕ\ ВИДАВНИЦТВО\*\*\ \ \
+\*\*УКРАЇНИ\*\*\
+\
+\*\*ПО\ ВСІХ\ ФІЛІЯХ\ ТА\ КНИГАРНЯХ\ ДЕРЖВИДАВУ\ ПРОДАЄТЬСЯ\ ТАКІ\ П'ЄСИ:\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*Бедзик,\ Д\.\*\*\ —\ Хто\ кого\.\ Драма\ на\ 5\ образів\.\ 73\ стор\.\ Ц\.\ 40\ к\.\
+\
+\*\*Бедзик,\ Д\.\*\*\ —\ Чорнозем\ ожив\.\ Драма\ на\ 3\ дії\.\ 49\ стор\.\ Ц\.\ 25\ коп\.\
+\
+\*\*Білоусов,\ В\.\*\*\ —\ На\ Шляхах\.\ Драма\ на\ 2\ дії\.\ 62\ стор\.\ Ц\.\ 15\ коп\.\
+\
+\*\*Гак,\ А\.\*\*\ —\ Родина\ Пацюків\.\ Комедія\ на\ 4\ дії\.\ 119\ стор\.\ Ц\.\ 50\ к\.\
+\
+\*\*Гете,\ И\.\*\*\ —\ Фауст\.\ Трагедия\.\ 330\ стор\.\ Ц\.\ 3\ карб\.\
+\
+\*\*Головко,\ А\.\*\*\ —\ В\ червоних\ шумах\.\ П'єса\ на\ 3\ одміни\.\ 44\ стор\.\ Ц\.\ 15\ коп\.\
+\
+\*\*Дніпровський,\ І\.\*\*\ —\ Любов\ і\ дим\.\ П'єса\.\ 93\ стор\.\ Ц\.\ 1\ крб\.\ 05\ к\.\
+\
+\*\*Донченко,\ О\.\*\*\ —\ Комсомольська\ глушина\.\ Авантурно\-побутова\ п'єса\ на\ 3\ дії\.\ 54\ стор\.\ Ц\.\ 25\ коп\.\
+\
+\*\*Левитина,\ С\.\*\*\ —\ Марійка\.\ Соціяльно\-побутова\ драма\ на\ п'ять\ дій\.\ Вид\.\ 2\.\ 88\ стор\.\ Ц\ 35\ коп\.\
+\
+\*\*Муринець,\ В\.\*\*\ —\ По\ ревізії\.\ Вид\.\ друге\.\ 32\ стор\.\ Ц\.\
+\
+\*\*Панченко,\ М\.\*\*\ —\ Коліївщина\.\ Повстання\ Максима\ Залізняка\.\ На\ п'ять\ дій\ с\ прологом\ і\ епілогом\ 102\ стор\.\ Ц\.\ 1\ крб\.\ 30\ к\.\
+\
+\*\*Пройдисвіт,\ І\.\*\*\ —\ Перемогли\.\ П'єса\ на\ 3\ дії\.\ 62\ стор\.\ Ц\.\ 25\ коп\.\
+\
+\*\*Смолич,\ Ю\.\ та\ Болобан,\ А\.\*\*\ —\ Збірка\ п'єс\.\ Вип\.\ I\.\ 220\ стор\.\ Ц\.\ 80\ коп\.\
+\
+\*\ \*\ \*\
+\
+Почтові\ відділи\ Держвидаву\ надсилають\ накладною\ платою\ кожну\ книжку\ всіх\ видавництв\ СРСР\.\
+\
+Пересилка\ й\ пакування\ на\ всі\ замовлення\ провадяться\ коштом\ Держвидаву,\ коли\ замовлення\ наперед\ оплачується\ готівкою\.\
+\
+Замовлення\ надсилати\ на\ такі\ адреси:\ 1\.\ ХАРКІВ,\ вул\.\ 1\ Травня,\ 17,\ почтовий\ відділ\ ДВУ\.\ 2\.\ КИЇВ,\ вул\.\ К\.\ Маркса,\ №\ 2,\ почтовий\ відділ\ ДВУ\.\ 3\.\ ОДЕСА,\ вул\.\ Лассаля,\ №\ 33\ \(пасаж\),\ почт\.\ від\.\ ДВУ\.\
+\
+\*\*ЦЕНТРАЛЬНИЙ\ КНИГОТОРГОВЕЛЬНИЙ\ ВІДДІЛ\*\*\
+\
+Харків,\ 2\-й\ Радянський\ пров\.,\ №\ 2\.\
+\
+КНИГАРНІ\ ДЕРЖАВНОГО\ ВИДАВНИЦТВА\ УКРАЇНИ\ \ \
+ПО\ ВСІХ\ ОКРУГОВИХ\ ТА\ ЗНАЧНІШИХ\ МІСТАХ\ УКРАЇНИ\.\
+\
+\*\ \*\ \*\
+\
+Цей\ твір\ захищений\ авторським\ правом\ в\ Україні\ до\ 1\ січня\ 2028\ року\ згідно\ з\ законом\ України\ про\ авторські\ й\ суміжні\ права\.\Z","the publisher's adverts, imprint or source line after the author's text"
+uk-vertep,cut_before,0,"\AІ\.\ Я\.\ Л\.\
+\
+\*\*ВЕРТЕП\*\*\
+\
+\*\*різдвяна\ сцен\.\ картина\*\*\
+\
+Львів,\ 1928\.\
+\
+В\-ВО\ „РУСАЛКА“\
+\
+„Театральна\ Бібліотека“\
+\
+В\-ва\ „РУСАЛКА“\
+\
+\*\*Виходить\ що\ місяця\.\*\*\
+\
+\*\*Річна\ передплата\ 10\ зол\.\*\*\
+\
+Рік\ вид\.\ VII\.\
+\
+1928\.\
+\
+Вип\.\ XI\.\
+\
+Copyright\ by\ „Rusałka“,\ Leopolis\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+Авторські\ права\ застережені\.\
+\
+\*\ \*\ \*\
+\
+Головні\ склади:\
+\
+Для\ Америки:\ \ \
+Ukrainian\ Bazaar\ 2248\ Grayling\ Ave\ Detroit\ Mich\.\
+\
+для\ Канади:\ \ \
+National\ Book\ Store,\ 633\ Simpson\ Str\.,\ Fort\ William,\ Ont\.\
+\
+\*\ \*\ \*\
+\
+Друкарня\ Ставропигійського\ Інституту\ у\ Львові\.\
+\
+\*\*І\.\ Я\.\ Л\.\*\*\
+\
+ВЕРТЕП\
+\
+\*\*Сценічна\ різдвяна\ картина\.\*\*\
+\
+В\-ВО\ „РУСАЛКА“\ \ 1928\.\
+\
+ВЕРТЕП\.\
+\
+Від\ непамятних\ часів\ задержався\ у\ нас\ прегарний\ звичай,\ що\ в\ Навечеріє\ Різдва\ Христового\ і\ в\ сам\ празник\ Різдва\ молодіж\ ходить\ по\ хатах\ з\ „вертепом“,\ або\ „звіздою“\ і\ колядує\.\
+\
+Перебрані\ за\ пастирів\ і\ трьох\ царів\ колядники\ виголошують\ промови\ і\ складають\ господарям\ побажання\ щастя\ і\ всякото\ добра\.\ Часто\ колядники\ виголошують\ різдвяні\ побажання\ власного\ укладу,\ часом\ вивчаться\ з\ якогось\ підручника,\ але\ звичайно\ так\ буває,\ що\ власного\ укладу\ „коляда“\ не\ відповідає\ великому\ празникови\ Різдва,\ а\ деякі\ з\ друкованих\ „Вертепів“\ є\ або\ за\ тяжкі\ до\ вивчення\ або\ нецікаві\.\ Тому\ ми,\ бажаючи\ йти\ на\ зустріч\ вимогам\ наших\ аматорів,\ подаємо\ друком\ „Вертеп“,\ І\.\ Я\.\ Луцика,\ який\ до\ нині\ є\ ще\ найвідповідніщим\ і\ найкращим\.\ „Вертеп“\ Луцика\ писаний\ легким\ віршом,\ аматори\ його\ скоро\ вивчать,\ а\ слухачам\ і\ видцям\ він\ теж\ сподобається\.\
+\
+„Вертеп“\ І\.\ Луцика\ можна\ давати\ і\ на\ сцені\ в\ театрі,\ особливо\ тоді,\ коли\ комусь\ „Вифлеємська\ Ніч“\ також\ того\ автора\ —\ є\ за\ довга\ і\ тяжка,\ —\ а\ можна\ також\ виставляти\ по\ хатах,\ ідучи\ з\ „колядою“\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+uk-shchuri,cut_before,0,"\A\*\*Др\.\ ОСТАП\ ГРИЦАЙ\*\*\
+\
+ЩУРІ\
+\
+МАЛЮНОК\ З\ СУСПІЛЬНОГО\ ПІДЗЕМЕЛЛЯ\
+\
+ВІДЕНЬ\ 1922\ \ \
+НАКЛАДОМ\ „УКРАЇНСЬКОГО\ ПРАПОРА“","the printer's title page, imprint and other front matter that is not the author's text"
+uk-divoche-sertse,cut_before,0,"\A\*\*ДІВОЧЕ\ СЕРЦЕ\.\*\*\
+\
+ИДИЛІЯ\
+\
+П\.\ КУЛІША\.\
+\
+Передруковано\ зъ\ „Вечерниць”\ коштомъ\ \ \
+руськихъ\ семинаристівъ\.\
+\
+ЛЬВІВЪ\.\
+\
+Въ\ друкарні\ Михайла\ Ф\.\ Поремби\.\
+\
+\*\*1862\*\*\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-kniazhenko,cut_before,0,"\A\*\*Княженко\*\*\
+\
+\*\*ОСЕТИНСЬКА\ КАЗКА\.\*\*\
+\
+Записав\ \*\*С\.\ Васильченко\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+Видавниче\ Товариство\ \ \
+\*\*„КРИНИЦЯ“\*\*\ \ \
+у\ Київі\.\
+\
+КИІВ\.\ \ \
+Друкарня\ Т\-ва\ „КРИНИЦЯ“,\ Хрещатик\ 42\.\ \ \
+1917\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-kniazhenko,cut_from,0,"\*\ \*\ \*\
+\
+\*\*Видавниче\ Т\-во\ „КРИНИЦЯ“\.\*\*\
+\
+\(Київ\ Хрещатик,\ 42\.\ Тел\.\ 43\-49\)\.\
+\
+\*\*Ціна\.\*\*\
+\
+\*\*Видання\ 1917\ р\*\*\
+\
+\*Друкуються\ і\ незабаром\ вийдуть:\*\
+\
+\*\*Шевченко\ Т\.\*\*\ Кобзарь\ \(повний\)\ \ \
+\*\*Драгоманів\ М\.\*\*\ Листи\ на\ Наддніпрянську\ Україну\ \ \
+\*\*Коцюбинський\ М\.\*\*\ Харитя\.\ МаленькиЙ\ грішник\.\ Ялинка\ \ \
+„\ Дорогою\ ціною\.\ \ \
+„\ На\ віру\.\ \ \
+\*\*Васильченко\ С\.\*\*\ Чарівна\ коза\ \ \
+„\ Чорний\ орел\.\ \ \
+„\ Циганка\ \ \
+\*\*Кіт\ та\ лисиця\.\*\*\ Гуцульска\ казочка\ \ \
+\*\*Гаршін\ В\.\*\*\ Жаба\ мандрівниця\ \ \
+\*\*Андерсен\.\*\*\ Казки\ \ \
+\*\*Франко\ Ів\.\*\*\ Нарис\ історії\ українсько\-руської\ літератури\.\ \ \
+\*\*Чепіга\ Я\.\*\*\ Задачник\.\ Рік\ II\.\ \ \
+\*\*Грігорьєв\-Наш\.\*\*\ Про\ навчання\ дітей\ рідній\ історії\
+\
+\*Готуються\ до\ друку:\*\
+\
+\*\*Коцюбинський\ М\.\*\*\ Повне\ зібрання\ творів\.\
+\
+\*\ \*\ \*\
+\
+1\)\ Замовлення\ приймаються\ \*\*тільки\*\*\ великими\ партіями\.\ При\ замовленнях\ треба\ прикласти\ половину\ грошей\.\ 2\)\ При\ замовленнях\ треба\ зазначати\ точно\ адресу\ і\ способ\ пересилки\ \(залізниця,\ пароплав\)\.\ 3\)\ Великим\ замовцям\ \*\*знижка\*\*\.\
+\
+\*\ \*\ \*\
+\
+\*\*Гроші\ й\ замовлення\ надсилати\ по\ адресі:\ \ \
+Київ,\ Книгарня\ Т\-ва\ »КРИНИЦЯ«\.\ Нестерівська\ 27\.\*\*\
+\
+\*\ \*\ \*\
+\
+Видавниче\ Товариство\ \ \
+„\*\*КРИНИЦЯ\*\*“\ \ \
+—\ у\ Київі\ —\ \ \
+Нестерівська,\ 27\.\
+\
+\*\*Ціна\ 50\ коп\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*1917\ Октябрь,\*\*\
+\
+\*\ \*\ \*\Z","the publisher's adverts, imprint or source line after the author's text"
+uk-ne-spivaite-pivni-ne-vmenshaite-nochi,cut_before,0,"\A\*\*С\.\ Васильченко\*\*\
+\
+НЕ\ СПІВАЙТЕ,\ ПІВНІ,\
+\
+НЕ\ ВМЕНШАЙТЕ\ НОЧІ!\.\.\
+\
+\*\*Пєса\ в\ 3\-х\ картинах\*\*\
+\
+ВИДАВНИЧЕ\ ТОВАРИСТВО\ \ \
+„КРИНИЦЯ“\ \ \
+КИЇВ\ \ \
+Нестерівська\ 27\.\
+\
+\*\*Київ\*\*\ \ \
+Друкарня\ Т\-ва\ „Криниця“,\ Хрещатик\ 42\.\ \ \
+\*\*1917\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+uk-ne-spivaite-pivni-ne-vmenshaite-nochi,cut_from,0,"Видавниче\ Т\-во\ \ \
+„КРИНИЦЯ“\ \ \
+Київ,\ Нестерівська\ 27\.\
+\
+Ціна\ 60\ Коп\.\
+\
+\*\ \*\ \*\
+\
+Январь\ 1918\.\
+\
+\*\ \*\ \*\Z","the publisher's adverts, imprint or source line after the author's text"
+uk-leven,sub,0,"(?m)^ам, де багато гір => Там, де багато гір",a letter the scan lost from a drop capital
+uk-leven,cut_before,0,"\AЛевень\
+\
+ОСЕТИНСЬКА\ КАЗКА\
+\
+ЗАПИСАВ\ С\.\ ВАСИЛЬЧЕНКО\
+\
+Левень\
+\
+ОСЕТИНСЬКА\ КАЗКА\
+\
+Записав\ \*\*С\.\ Васильченко\*\*\
+\
+ВИДАВНИЧЕ\ ТОВАРИСТВО\ \ \
+„КРИНИЦЯ“\ \ \
+КИЇВ\ \ \
+Нестерівська\ 27\.\
+\
+\*\*Київ\*\*\ \ \
+Друкарня\ Т\-ва\ „Криниця“\ Хрещатик\ 42\.\ \ \
+\*\*1918\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+uk-leven,cut_from,0,"Видавниче\ Товариство\ „КРИНИЦЯ“\.\
+\
+\(Київ,\ Нестерівська\ 27\)\.\
+\
+\*\*Ціна\.\*\*\
+\
+\*\*Шкільні\ підручники\.\*\*\
+\
+\*\*Білоусенко\ О\.\*\*\ Баю\-баю\.\ Читанка\ для\ дітей\ молодшого\ віку\ \(друк\.\)\
+\
+„\ Історичні\ пісні,\ з\ поясненнями\ \(гот\.\ до\ друку\)\.\
+\
+\*\*Дитяча\ бібліотека\.\*\*\
+\
+\*\ \*\ \*\
+\
+1\)\ Замовлення\ приймаються\ \*\*тільки\*\*\ великими\ партіями\.\ При\ замовленнях\ треба\ прикласти\ половину\ грошей\.\ 2\)\ При\ замовленнях\ треба\ зазначати\ точно\ адресу\ і\ способ\ пересилки\.\ 3\)\ Великим\ замовцям\ \*\*знижка\*\*\.\
+\
+\*\ \*\ \*\
+\
+\*\*Гроші\ й\ замовлення\ надсилати\ по\ адресі:\*\*\ \ \
+Київ,\ \*\*Книгарня\ Т\-ва\ »КРИНИЦЯ«\.\ Нестерівська\ 27\.\*\*\
+\
+\*\ \*\ \*\
+\
+Видавниче\ Т\-во\ \ \
+„КРИНИЦЯ“\ \ \
+Київ,\ Нестерівська\ 27\.\
+\
+\*\*Ціна\ 30\ коп\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*Лютий\ 1918\.\*\*\
+\
+\*\ \*\ \*\Z","the publisher's adverts, imprint or source line after the author's text"
+uk-zilia-korolevych,cut_before,0,"\A891\.79—2\
+\
+Ч\.\ 51\.\ ТЕАТРАЛЬНА\ БІБЛІОТЕКА\ Ч\.\ 51\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+С\.\ ВАСИЛЬЧЕНКО\.\
+\
+ЗІЛЯ\ КОРОЛЕВИЧ\
+\
+Етюд\ на\ одну\ дію\.\
+\
+По\ постанові\ Вищої\ Науково\-Репертуарної\ Ради\ при\ Відділі\ Мистецтв\ Головполітосвіти\ Н\.К\.О\.\ У\.С\.Р\.Р\.\ від\ 5\|VIII\ 1925\ р\.\ за\ Ч\.\ 893\ п'єса\ до\ вистави\ дозволяється\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+КООПЕРАТИВНЕ\ „РУХ“\ ВИДАВНИЦТВО\ \ \
+ХАРКІВ—1925\
+\
+Харків\.\ Урядова\ друкарня\ \ \
+імени\ тов\.\ Фрунзе\.\ \ \
+Укрголовліт\ Ч\.\ 16239\.\ \ \
+Зам\.\ Ч\.\ 1838\ Пр\.\ 10\.000\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-na-pershi-huli,cut_before,0,"\AЧ\.\ 50\.\ ТЕАТРАЛЬНА\ БІБЛІОТЕКА\ Ч\.\ 50\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+891\.79—2\
+\
+С\.\ ВАСИЛЬЧЕНКО\
+\
+НА\ ПЕРШІ\ ГУЛІ\
+\
+Малюнок\ на\ 1\ дію\
+\
+Згідно\ з\ постановою\ Вищої\ Науково\-Репертуарної\ Ради\ при\ Відділі\ Мистецтв\ Головполітосвіти\ Н\.К\.О\.\ У\.С\.Р\.Р\.\ від\ 15\-VIII\ за\ №\ 892\ п'єса\ до\ вистави\ дозволяється\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+Кооперативне\ „РУХ“\ Видавництво\ \ \
+Харків—1925\
+\
+Харків\.\ Урядова\ друкарня\ \ \
+імени\ тов\.\ Фрунзе\.\ \ \
+Укрголовліт\ Ч\.\ 16190\.\ \ \
+Зам\.\ Ч\.\ 1839\ Пр\.\ 10000\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-povna-zbirka-tvoriv,drop,0,,this chapter is a printer's title page or someone else's text
+uk-hamaliia,cut_before,0,"\A\*\*ГАМАЛІЯ\*\*\
+\
+\*\*\*Соч\.\ Шевченки\.\*\*\*\
+\
+\*\*САНКТПЕТЕРБУРГЪ\*\*,\ \ \
+въ\ типографіи\ М\.\ Ольхина\.\ \ \
+\*\*1844\.\*\*\
+\
+ПЕЧАТАТЬ\ ПОЗВОЛЯЕТСЯ\.\
+\
+съ\ тѣмъ,\ чтобы,\ по\ напечатаніи,\ представлено\ было\ въ\ Ценсурный\ Комитетъ\ узаконенное\ число\ экземпляровъ\.\ С\.\ Петербургъ\.\ Марта\ 7\ дня,\ 1843\ года\.\
+\
+Ценсоръ\ П\.\ Корсаковъ\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-tarasova-nich,cut_before,0,"\A\*\*ТАРАСОВА\ НІЧЪ\*\*\
+\
+ПОЭМА\
+\
+\*\*ТАРАСА\ ШЕВЧЕНКА\.\*\*\
+\
+\*\ \*\ \*\
+\
+Ціна\ 3\ коп\.\ сер\.\
+\
+\*\ \*\ \*\
+\
+ПЕТЕРБУРГЪ\
+\
+\*\*ВЪ\ ДРУКАРНІ\ П\.\ А\.\ КУЛІША\.\*\*\
+\
+\*\*1860\*\*\.\
+\
+ТАРАСОВА\ НІЧЪ\
+\
+\*\*ПОЭМА\*\*\
+\
+\*\*ТАРАСА\ ШЕВЧЕНКА\.\*\*\
+\
+\*\ \*\ \*\
+\
+ПЕТЕРБУРГЪ\
+\
+\*\*1860\.\*\*\
+\
+ПЕЧАТАТЬ\ ПОЗВОЛЯЕТСЯ\
+\
+съ\ тѣмъ,\ чтобы\ по\ отпечатаніи\ представлено\ было\ въ\ Ценсурный\ \ \
+Комитетъ\ узаконенное\ число\ экземпляровъ\.\ С\.\ Петербургъ,\ 18\ мая\ \ \
+1860\ года\.\
+\
+Ценсоръ\ \*В\.\ Бекетовъ\.\*\
+\
+\*\ \*\ \*\
+\
+ВЪ\ ДРУКАРНІ\ П\.\ А\.\ КУЛІША\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+uk-moskaleva-krynytsia,cut_before,0,"\AМОСКАЛЕВА\
+\
+КРЫНЫЦЯ\
+\
+\*\*ПОЭМА\*\*\
+\
+Т\.\ Г\.\ Шевченко\.\
+\
+ОДЕССА\.\
+\
+Типографія\ Е\.\ И\.\ Фесенко,\ Ришельевская,\ соб\.\ д\.\ №\ 47\
+\
+1889\.\
+\
+МОСКАЛЕВА\
+\
+КРЫНЫЦЯ\
+\
+\*\*ПОЭМА\*\*\
+\
+Т\.\ Г\.\ Шевченко\.\
+\
+\*\ \*\ \*\
+\
+ОДЕССА\.\
+\
+Типографія\ Е\.\ И\.\ Фесенко,\ Ришельевская,\ соб\.\ д\.\ №\ 47\
+\
+1889\.\
+\
+\*\ \*\ \*\
+\
+Дозволено\ цензурою\.\ —\ Одесса\ 9\ іюня\ 1889\ года\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+uk-za-kozatskym-khlibom,cut_before,0,"\A\*\*Видавництво\ Товариства\ „ПРОСЬВІТА“\.\*\*\
+\
+\*\ \*\ \*\
+\
+За\ козацьким\ хлїбом\.\
+\
+Оповіданє\ з\ давних\ часів\.\
+\
+У\ ЛЬВОВІ,\ 1916\.\
+\
+КОШТОМ\ І\ ЗАХОДОМ\ ТОВАРИСТВА\ „ПРОСЬВІТА“\.\
+\
+З\ друкарнї\ Наукового\ Товариства\ ім\.\ Шевченка\.\
+\
+\*\*Ч\.\ 381\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+uk-harmione,cut_before,0,"\AГАРМІОНЕ\
+\
+НАРИС\ ІЗ\ ЖИТТЯ\ ЧОРНОМОРЯ\ ПІД\ КІНЕЦЬ\ \ \
+V\.\ ВІКУ\ ДО\ ХР\.\
+\
+написав\
+\
+\*\*Юліян\ Опільський\.\*\*\
+\
+ЛЬВІВ\ 1921\.\
+\
+НАКЛАДОМ\ ВИДАВНИЧОЇ\ СПІЛКИ\.\
+\
+\*\ \*\ \*\
+\
+З\ ДРУКАРНІ\ СТАВРОПІҐІЙСЬКОГО\ ІНСТИТУТА\
+\
+ПІД\ УПРАВОЮ\ Ю\.\ СИДОРАКА\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-krylatyi-reid,cut_before,0,"\AІВАН\ КОВТУН\
+\
+КРИЛАТИЙ\ РЕЙД\
+\
+ПОДОРОЖНІ\ НОТАТКИ\
+\
+ДЕРЖАВНЕ\ ВИДАВНИЦТВО\ УКРАЇНИ\
+\
+1929\
+\
+Бібліографічний\ опис\ цього\ видання\ вміщено\ в\ „Літописі\ Укр\.\ Друку“,\ „Картковому\ репертуарі“\ та\ інших\ покажчиках\ Української\ Книжкової\ Палати\.\
+\
+Укрголовліт\ №\ 2408\.\ 12/VI\ 1929\.\ Зам\.\ №\ 1379\ Тираж\ 5000\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-krylatyi-reid,cut_from,0,"ДЕРЖАВНЕ\ ВИДАВНИЦТВО\ УКРАЇНИ\ \ \
+ПРАВЛІННЯ:\ Харків,\ вул\.\ К\.\ Лібкнехта,\ 31\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+ПОШТОВІ\ ВІДДІЛИ\ ДЕРЖВИДАВУ\ \ \
+НАДСИЛАЮТЬ\ НАКЛАДНОЮ\ ПЛАТОЮ\
+\
+КОЖНУ\ КНИЖКУ\
+\
+ЯК\ ВЛАСНОГО,\ ТАК\ І\ ВСІХ\ ВИДАВНИЦТВ\ СРСР\
+\
+ПЕРЕСИЛКА\ Й\ ПАКУВАННЯ\ НА\ ВСІ\ \ \
+ЗАМОВЛЕННЯ\ КОШТОМ\ ДЕРЖВИДАВУ\
+\
+КОЛИ\ ЗАМОВЛЕННЯ\ БІЛЬШЕ,\ НІЖ\ НА\ 1\ КРБ\.,\ \ \
+:::\ І\ НАПЕРЕД\ ОПЛАЧУЄТЬСЯ\ ГОТІВКОЮ\ :::\
+\
+\*\*Замовлення\ надсилати\ на\ такі\ адреси:\*\*\
+\
+Харків,\ вул\.\ 1\ Травня,\ №\ 17\.\ Поштовий\ відділ\ ДВУ\ \ \
+Київ,\ вул\.\ К\.\ Маркса,\ №\ 2\.\ Поштовий\ відділ\ ДВУ\ \ \
+Одеса,\ вул\.\ Лассаля,\ №\ 33\ \(Пасаж\)\.\ Поштов\.\ відділ\ ДВУ\ \ \
+Дніпропетровське,\ пр\.\ К\.\ Маркса,\ 49\.\ Поштовий\ відділ\ ДВУ\
+\
+БІБЛІОГРАФІЧНО\-КОНСУЛЬТАЦІЙНЕ\ \ \
+БЮРО\ ДАЄ\ ВСЯКІ\ ПОРАДИ\ \ \
+З\ КНИЖКОВОЇ\ СПРАВИ\
+\
+ЯКІ\ КНИЖКИ\ З\ ЯКИХ\ ПИТАНЬ\ ПРИДБАТИ,\ ПРО\ \ \
+ЦІНИ,\ ЗМІСТ,\ РЕЦЕНЗІЇ\ ТА\ ЯК\ І\ ДЕ\ КУПУВАТИ\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+КОМЕРЦІЙНЕ\ УПРАВЛІННЯ\ ДВУ\ \ \
+Харків,\ вул\.\ К\.\ Лібкнехта,\ 31\ \ \
+Філії\ та\ книгарні\ по\ всіх\ містах\ України\
+\
+\*\ \*\ \*\Z","the publisher's adverts, imprint or source line after the author's text"
+uk-aziiatskyi-apokalipsys,cut_before,0,"\AЯКІВ\ САВЧЕНКО\
+\
+\*\*АЗІЯТСЬКИЙ\ АПОКАЛІПСИС\*\*\
+\
+Видання\ «ГЛОБУСУ»\
+\
+Київ—1926\
+\
+Київ\.\ Окрліт\ ч\.\ 14658\.\ Зам\.\ 711—3000\
+\
+Трест\ „Київ\-Друк“,\ 6\-та\ друкарня,\ вул\.\ Леніна\ 19\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-dobryden-lenin,cut_before,0,"\AЖОВТНЕВА\ БІБЛІОТЕКА\
+\
+\*\ \*\ \*\
+\
+І\.\ ДНІПРОВСЬКИЙ\
+\
+ДОБРИДЕНЬ,\ ЛЕНІН\
+\
+\*\ \*\ \*\
+\
+ДЕРЖАВНЕ\ ВИДАВНИЦТВО\ УКРАЇНИ\ \ \
+1924\
+\
+Друкарня\ Акційн\.\ Т\-ва\ \ \
+::„Хозпромкомбинат“,::\ \ \
+вул\.\ К\.\ Лібкнехта\.\ Ч\.\ 38\
+\
+Д\.У\.Д\.\ Ч\.\ 9837\.\ \ \
+Тираж\ 10\.000\ \ \
+Замовл\.\ Ч\.\ 27\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-a-human-being,cut_before,0,"\AОЛЬГА\ КОБИЛЯНСЬКА\
+\
+ЛЮДИНА\
+\
+ВИДАВНИЦТВО\ „ДЛЯ\ ШКОЛИ\ І\ ДОМУ“\
+\
+Ч\.\
+\
+16\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+ОЛЬГА\ КОБИЛЯНСЬКА\
+\
+ЛЮДИНА\
+\
+ПОВІСТЬ\ З\ ЖІНОЧОГО\ ЖИТТЯ\
+\
+ТРЕТЕ\ ВИДАННЯ\
+\
+У\ ЛЬВОВІ,\ 1931\
+\
+НАКЛАДОМ\ КНИГАРНІ\ НАУК\.\ ТОВ\.\ ім\.\ ШЕВЧЕНКА,\ РИНОК\ 10\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-in-the-electric-age,cut_before,0,"\AМИКОЛА\ ХВИЛЬОВИЙ\.\
+\
+В\ елєктричний\ вік\.\ \ \
+ПОЕМА\
+\
+4\-й\ рік\.\ \ \
+ВСЕУКРЛІТКОМ\.\
+\
+Р\.\ В\.\ Ц\.\
+\
+Друкарня\ ХВО\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-ivan-zolotarenko,cut_before,0,"\A\*\*Иванъ\ Золотаренко\.\*\*\
+\
+\*\ \*\ \*\
+\
+повисть\
+\
+Е\.\ ГРЕБИНКЫ\.\
+\
+\*\ \*\ \*\
+\
+ЧЕРКАССЫ\.\ \ \
+Друкарня\ В\.\ В\.\ КОЛОДОЧКЫ\.\ \ \
+\*\*1899\.\*\*\
+\
+\*\ \*\ \*\
+\
+Дозволено\ цензурою\.\ \*\*Кіевъ,\ 19\-го\ мая\ 1899\ года\*\*\.\
+\
+\*\ \*\ \*","the printer's title page, imprint and other front matter that is not the author's text"
+uk-karmeliuk,cut_before,0,"\A\*\*Педагогичне\ Бюро\ Полтавського\ Губернського\ Земства\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+ТВОРИ\ РІДНИХ\ ПИСЬМЕННИКІВ\ ДЛЯ\ \ \
+ЧИТАННЯ\ В\ КЛАСІ\.\
+\
+\*\*МАРКО\ ВОВЧОК\.\*\*\
+\
+КАРМЕЛЮК\.\
+\
+ПОЛТАВА\.\ \ \
+1917\ р\.\
+\
+\*\*Педагогичне\ Бюро\ Полтавського\ Губернського\ Земства\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+\*\*МАРКО\ ВОВЧОК\.\*\*\
+\
+КАРМЕЛЮК\.\
+\
+ПОЛТАВА\.\ \ \
+1917\ р\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-karmeliuk,cut_from,0,"\*\*НЕЗРОЗУМІЛІ\ СЛОВА\.\*\*\
+\
+Блигомого\ —\ близького\.\ \ \
+Вилучилося\ —\ довелося\.\ \ \
+Віда\ —\ вістка\.\ \ \
+Відкидалося\ —\ відображалося\.\ \ \
+Гаяння\ —\ гублення\ часу\.\ \ \
+Гірка̀\ —\ нещаслива\.\ \ \
+Дочапає\ —\ добереться\.\ \ \
+До\ щенту\ —\ зовсім,\ до\ ко̀ріня\.\ \ \
+Єднак\ —\ однак\.\ \ \
+Жа̀дної\ —\ ніякої\.\ \ \
+Запевняючи\ —\ увіряючи\.\ \ \
+Запобігти\ —\ помогти\.\ \ \
+Зщухли\ —\ втихли\.\ \ \
+Крамарь\ —\ купець\.\ \ \
+Кра̀сень\ —\ красунь\.\ \ \
+Лан\ —\ поле\.\ \ \
+Леління\ —\ плескотіння,\ переливання\.\ \ \
+Лиснула\ —\ блиснула\.\ \ \
+Ліси\ —\ тин\.\ \ \
+Люляв\ —\ колихав\.\ \ \
+Міцніш\ —\ кріпче\.\ \ \
+Мовчущий\ —\ мовчазний\.\ \ \
+Мружу\ —\ щурю\.\ \ \
+Мушу\ —\ повинен\.\ \ \
+Небачено\ —\ незримо\.\ \ \
+Невзауміру\ —\ не\ в\ міру\.\ \ \
+Несамовито\ —\ не\ своїм\ голосом\.\
+\
+Нурта\ —\ безодня\.\ \ \
+Округи\ —\ навкруги\.\ \ \
+Оксамитовий\ —\ бархатний\.\ \ \
+Омана\ —\ чари\.\ \ \
+Ошамненько\ —\ обережно\.\ \ \
+Палац\ —\ дворець\.\ \ \
+Перекона́ння\ —\ впевненність\.\ \ \
+Піклувались\ —\ дбали\.\ \ \
+Позмѐр\ —\ замѐр\.\ \ \
+Попестити\ —\ приголубити\.\ \ \
+Поскарживсь\ —\ пожалівсь\.\ \ \
+Посплічні\ —\ близько\ один\ від\ одного\.\ \ \
+Причаство\ —\ спільність,\ участь\.\ \ \
+Приятство\ —\ приємність\.\ \ \
+Проквітають\ —\ цвітуть\.\ \ \
+Силомиць\ —\ силою\.\ \ \
+Сливе\ —\ майже,\ почти\.\ \ \
+Спахнула\ —\ спалахнула\.\ \ \
+Ставної\ —\ стрункої\ \ \
+Страву\ —\ їжу\.\ \ \
+Тичби\ —\ натовп,\ юрби\.\ \ \
+Узгірьячко\ —\ пригорок,\ холмик\.\ \ \
+Узголовьячком\ —\ ізголовьячком\.\ \ \
+Цнотливий\ —\ доброзичливий\.\ \ \
+Черк\ —\ миг,\ мить\.\ \ \
+Шарошать\ —\ шелестять\.\
+\
+Серія\ складається\ з\ творів:\
+\
+\*\*Квітки,\ Вовчка,\ Шевченка,\ Куліша,\*\*\
+\
+\*\*Руданського,\ Левицького\ І,\ Мирного,\*\*\
+\
+\*\*Франка,\ Грінченка,\ Коцюбинського\.\*\*\
+\
+Полтава,\ друкарня\ Амчиславського\.\
+\
+\*\ \*\ \*\Z","the publisher's adverts, imprint or source line after the author's text"
+uk-no16-2,cut_before,0,"\A\*ДЕШЕВА\ БІБЛІОТЕКА\*\ \ \
+КРАСНОГО\ ПИСЬМЕНСТВА\
+\
+\*\*О\.\ Слісаренко\*\*\
+\
+\*\*СПРОБА\ НА\ ОГОНЬ\*\*\
+\
+№\ 12\
+\
+Ціна\ 5\ коп\.\
+\
+№\ 12\
+\
+\*„УКРАЇНСЬКИЙ\ РОБІТНИК”\*\
+\
+О\.\ СЛІСАРЕНКО\
+\
+СПРОБА\ НА\ ОГОНЬ\.\
+\
+РЕДУТ\ №\ 16\
+\
+ВИДАВНИЦТВО\ „УКРАЇНСЬКИЙ\ РОБІТНИК“\
+\
+Друкарня\ „Укр\.\ Робітник”\ \ \
+Укрголовліт\ №\ 2524\ —\ 2517\ \ \
+Замовлення\ №\ 3834\ \ \
+Примірник\.\ 4000\ \ \
+Харків\ \ \
+1927","the printer's title page, imprint and other front matter that is not the author's text"
+uk-no16,cut_before,0,"\AОповідання\ відзначене\ похвальним\ відзивом\ на\ конкурсі\ журналу\ „Червоний\ Шлях“\
+\
+О\.\ СЛІСАРЕНКО\
+\
+РЕДУТ\ №\ 16","the printer's title page, imprint and other front matter that is not the author's text"
+uk-notes-of-a-snub-nosed-mephistopheles,cut_before,0,"\AВОЛОДИМИР\ ВИННИЧЕНКО\
+\
+ЗАПИСКИ\ КИРПАТОГО\ МЕФІСТОФЕЛЯ\
+\
+РОМАН\
+\
+КИЇВ—ЛЯЙПЦІҐ\ \ \
+УКРАЇНСЬКА\ НАКЛАДНЯ\
+\
+КОЛОМИЯ\ \ \
+ГАЛИЦЬКА\ НАКЛАДНЯ\
+\
+WINNIPEG\ MAN\.\ \ \
+UCRAINIAN\ PUBLISCHENG\
+\
+\*\ \*\ \*\
+\
+\*\*Друковано\ у\ друкарні\ К\.\ Ґ\.\ РЕДЕРА,\ тов\.\ з\ обм\.\ порукою\ в\ ЛЯЙПЦИҐУ\.\*\*","the printer's title page, imprint and other front matter that is not the author's text"
+uk-spring-storms,cut_before,0,"\A\*\*Дрібна\ біблїотека\.\*\*\
+\
+\*\*Книжочка\ 14\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*ВЕСНЯНІ\ БУРІ\.\*\*\
+\
+НОВЕЛЯ\
+\
+\*\*ОСИПА\ МАКОВЕЯ\.\*\*\
+\
+\*\*Нагороджена\ на\ конкурсї\ редакциї\ „Зорі“\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*Цїна\ 10\ кр\.\*\*\
+\
+\*\ \*\ \*\
+\
+ЛЬВІВ,\ 1895\.\
+\
+\*\ \*\ \*\
+\
+\*\*Накладом\ Костя\ Паньковского\.\*\*\
+\
+\*\ \*\ \*\
+\
+З\ друкарнї\ Наукового\ Товариства\ імени\ Шевченка\
+\
+під\ зарядом\ К\.\ Беднарского\.\
+\
+\*\*ДРІБНА\ БІБЛЇОТЕКА\.\*\*\
+\
+\*\*Книжочка\ 14\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*ВЕСНЯНІ\ БУРІ\.\*\*\
+\
+\*\*НОВЕЛЯ\*\*\
+\
+ОСИПА\ МАКОВЕЯ\.\
+\
+\*\*Нагороджена\ на\ сегорічнім\ конкурсї\ редакциї\ „Зорі“\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*Накладом\ Костя\ Паньковского\.\*\*\
+\
+\*\ \*\ \*\
+\
+ЛЬВІВ,\ 1895\.\
+\
+З\ друкарнї\ Наукового\ Товариства\ імени\ Шевченка\ \ \
+під\ зарядом\ К\.\ Беднарского\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-the-horses-are-not-to-blame,cut_before,0,"\A№\ 213\
+\
+\*\*ЗАГАЛЬНА\ \ \
+БІБЛЇОТЕКА\*\*\
+\
+\*\ \*\ \*\
+\
+М\.\ КОЦЮБИНСЬКИЙ\
+\
+\*\*КОНІ\ НЕ\ ВИННІ\*\*\
+\
+ЛЯЙПЦІҐ\
+\
+УКРАЇНСЬКА\ НАКЛАДНЯ\
+\
+\*\*головні\ склади:\*\*\
+\
+\*\*BERLIN\ W\ 62\ /\ ЛЬВІВ\ /\ WINNIPEG\ MAN\.\ \(Canada\)\*\*\
+\
+М\.\ КОЦЮБИНСЬКИЙ\
+\
+\*\*КОНІ\ НЕ\ ВИННІ\*\*\
+\
+УКРАЇНСЬКА\ НАКЛАДНЯ\ КИЇВ\ —\ ЛЯЙПЦІҐ\
+\
+\*\*ГОЛОВНІ\ СКЛАДИ:\*\*\
+\
+Книгарня\ Наукового\ \ \
+Тов\.\ ім\ Шевченка\ \ \
+у\ ЛЬВОВІ\ \ \
+Ринок\ 10\
+\
+Українська\ Накладня\ \ \
+с\.з\.о\.п\.\ \ \
+BERLIN\ W\ 62\ \ \
+Kurfürstenstr\.\ 83\
+\
+Товариство\ „Просвіта“\ \ \
+у\ ЛЬВОВІ\ \ \
+Ринок\ 10\
+\
+Printed\ in\ Germany","the printer's title page, imprint and other front matter that is not the author's text"
+uk-the-institute-girl,cut_before,0,"\A\*\*ВИДАННЯ\ ТОВ\-А\ „ПРОСВІТА“\ У\ ЛЬВОВІ\ Ч\.\ 758\.\*\*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+МАРКО\ ВОВЧОК\
+\
+\*\*ІНСТИТУТКАІНСТИТУТКА\*\*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+ЛЬВІВ\
+\
+1929\.\
+\
+НАРОДНЯ\ БІБЛІОТЕКА\ „ПРОСВІТИ“\ Ч\.\ 758\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+МАРКО\ ВОВЧОК\
+\
+\*\ \*\ \*\
+\
+\*\*ІНСТИТУТКАІНСТИТУТКА\*\*\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+ВИДАННЯ\ „ПРОСВІТИ“\.\
+\
+\*\ \*\ \*\
+\
+\*\ \*\ \*\
+\
+ЛЬВІВ\ —\ 1929\.\
+\
+З\ друкарні\ Видавничої\ Спілки\ „Діло“,\ Львів,\ Ринок\ ч\.","the printer's title page, imprint and other front matter that is not the author's text"
+uk-the-muscovite-sorcerer,cut_before,0,"\AІ\.\ КОТЛЯРЕВСЬКИЙ\
+\
+НАТАЛКА\-ПОЛТАВКА\
+\
+МОСКАЛЬ\-ЧАРІВНИК\
+\
+ЦЕНТРАЛЬНИЙ\ КОМІТЕТ\ \ \
+ЛЕНІНСЬКОЇ\ КОМУНІСТИЧНОЇ\ СПІЛКИ\ МОЛОДІ\ УКРАЇНИ\
+\
+ВИДАВНИЦТВО\ ДИТЯЧОЇ\ ЛІТЕРАТУРИ\
+\
+1937","the printer's title page, imprint and other front matter that is not the author's text"
+uk-the-servant-girl,drop_work,0,,"not the author's text, or nothing of the author's text is left once the printer's pages go"
+uk-the-witch,cut_before,0,"\A\*ДЕШЕВА\ БІБЛІОТЕКА\*\ \ \
+КРАСНОГО\ ПИСЬМЕНСТВА\
+\
+\*\*М\.\ КОЦЮБИНСЬКИЙ\*\*\
+\
+\*\*ВІДЬМА\*\*\
+\
+№\ 4\-5\
+\
+Ціна\ 10\ коп\.\
+\
+№\ 4\-5\
+\
+\*„УКРАЇНСЬКИЙ\ РОБІТНИК”\*\
+\
+М\.\ КОЦЮБИНСЬКИЙ\
+\
+ВІДЬМА\
+\
+ВИД\-ЦТВО\ ВУРПС\ „УКРАЇНСЬКИЙ\ РОБІТНИК“\ \ \
+ХАРКІВ\ —\ 1927\
+\
+\\\[89179—32\\\]\
+\
+„ХАРКІВ\-ДРУК“\ \ \
+Третя\ ДЕРЖДРУКАРНЯ\ \ \
+Пушкинська\ вул\.,\ №\ 31\
+\
+\*\ \*\ \*\
+\
+Укрголовліт\ №\ 2258\ 15\|IX\-27\ \ \
+Зам\.\ №\ 7105\.\ Тир\.\ 5000","the printer's title page, imprint and other front matter that is not the author's text"
+uk-the-witch,cut_from,0,"\*\ \*\ \*\
+\
+\*\*ВСЕУКРАЇНСЬКЕ\ РОБІТНИЧЕ\ КООПЕРАТИВНЕ\ Вид\-во\ ВУРПС\*\*\
+\
+\*\*„УКРАЇНСЬКИЙ\ РОБІТНИК“\*\*\
+\
+\*\*ПРАВЛІННЯ\*\*\ —\ Харків,\ Палац\ Праці,\ ном\.\ 126\.\
+\
+\*\*ТЕЛЕФОНИ\*\*\ —\ 8\-76,\ 44\-04,\ 44\-05,\ 29\-88\.\
+\
+\*\*ЦЕНТРАЛЬНА\ КНИГАРНЯ\ ТА\ СКЛЕП\*\*\ —\ Пл\.\ Рози\ Люксембург,\ Палац\ Праці,\ 52\-05\.\
+\
+\*\*ФІЛІЇ\ ТА\ ПРЕДСТАВНИЦТВА\*\*\
+\
+в\ Харкові,\ Дніпропетровському,\ Одесі,\ Артемівському,\ Луганському,\ Сталіно,\ Маріуполі,\ Кривому\ Розі,\ Єнакієво,\ Микитівці,\ Макіївці,\ Криндачівці,\ Алчевському\ та\ инш\.\ містах\.\
+\
+\*\*ВИЙШЛА\ З\ ДРУКУ\ Й\ НАДІЙШЛА\ ДО\ ПРОДАЖУ\ ХУДОЖНЯ\ ЛІТЕРАТУРА:\*\*\
+\
+\*\*ВСЕУКРАЇНСЬКЕ\ РОБІТНИЧЕ\ КООПЕРАТИВНЕ\ Вид\-во\ ВУРПС\*\*\
+\
+\*\*„УКРАЇНСЬКИЙ\ РОБІТНИК“\*\*\
+\
+\*\*ПРАВЛІННЯ\*\*\ —\ Харків,\ Палац\ Праці,\ ном\.\ 126\.\
+\
+\*\*ТЕЛЕФОНИ\*\*\ —\ 8\-76,\ 44\-04,\ 44\-05,\ 29\-88\.\
+\
+\*\*ЦЕНТРАЛЬНИЙ\ КНИЖКОВИЙ\ СКЛЕП\ І\ КНИГАРНЯ\ Вид\-ва\*\*\ —\ Харків,\ пл\.\ Р\.\ Люксембург,\ Палац\ Праці,\ 52\-05\.\
+\
+\*\*ФІЛІЇ\ ВИДАВНИЦТВА\*\*\
+\
+у\ Артемівському,\ Сталіно,\ Луганському,\ Маріуполі,\ Микитівці,\ Дніпропетровському,\ Київі,\ Кривому\ Розі,\ Одесі,\ та\ инш\.\ містах\.\
+\
+\*\*ВИЙШЛА\ З\ ДРУКУ\ Й\ НАДІЙШЛА\ ДО\ ПРОДАЖУ\ \ \
+серія\ „Українські\ письменники\ в\ перекладах\ \ \
+російською\ мовою“\*\*\
+\
+\*\*Франко\ И\.\*\*\ —\ На\ дне\.\ Повісті\ та\ оповідання\.\ \ \
+Переклад\ за\ редакцією\ І\.\ Айзенштока\.\ \ \
+Передмова\ Анд\.\ Річицького\.\ \ \
+Ціна\ 1\ крб\.\ 75\ к\.,\ в\ палітурці\ 2\ крб\.\
+\
+\*\*Любченко\ Аркадий\*\*\ —\ Далекие\ и\ близкие\.\ Оповідання\.\ Переклад\ за\ редагуванням\ автора\.\ Передмова\ проф\.\ А\.\ І\.\ Білецького\.\ \ \
+Ціна\ 1\ крб\.\ 30\ к\.,\ в\ палітурці\ 1\ крб\.\ 55\ к\.\
+\
+\*\*Копыленко\ А\.\*\*\ —\ Лезвия\.\ Оповідання\.\ Переклад\ А\.\ Матипченка\ за\ редакцією\ автора\.\ Передмова\ проф\.\ А\.\ І\.\ Білецького\.\ \ \
+Ціна\ 1\ крб\.\ 30\ к\.,\ в\ палітурці\ 1\ крб\.\ 55\ к\.\
+\
+\*\*Гринченко\ Б\.\*\*\ —\ Под\ тихими\ вербами\.\ Повість\.\ \ \
+Переклад\ за\ редакцією\ І\.\ Айзенштока\.\ \ \
+Передмова\ М\.\ Самаріна\.\ \ \
+Ціна\ 1\ крб\.\ 90\ к\.,\ в\ палітурці\ 2\ крб\.\ 15\ к\.\
+\
+\*\*Коцюбинский\ М\.\*\*\ —\ Именинный\ подарок\.\ З\ передмовою\ В\.\ Коряка\.\ \ \
+Ціна\ 1\ крб\.\ 50\ к\.,\ в\ палітурці\ 1\ крб\.\ 75\ к\.\
+\
+\*\*ЦИМИ\ ДНЯМИ\ ВИЙДЕ\ З\ ДРУКУ\*\*\
+\
+\*\*Винниченко\ В\.\*\*\ —\ Обручение\.\ З\ передмовою\ Анд\.\ Річицького\.\
+\
+\*\*„ДЕШЕВА\ БІБЛІОТЕКА\ КРАСНОГО\ ПИСЬМЕНСТВА“\ \ \
+Видавництва\ „Український\ Робітник“\*\*\
+\
+\*\ \*\ \*\
+\
+\*\*Ціна\ окремого\ нумера\ розміром\ 32\ сторінки\ —\ 5\ к\.\*\*\
+\
+\*\*Вийшло\ з\ друку\ і\ продається:\*\*\
+\
+Замовлення\ надсилайте\ до\ Видавництва\ „Український\ Робітник“,\ Харків,\ палац\ праці,\ кв\.\ 126,\ тел\.\ 8\-76\.\
+\
+Філії\ та\ представництва:\ в\ Артемівському,\ Луганському,\ Сталіні,\ Маріуполі,\ Кривому\ Розі,\ Дніпропетровському,\ Микитівці,\ Одесі,\ Москві\ та\ инш\.\ містах\.\
+\
+Вимагайте\ по\ всіх\ книгарнях,\ кіосках\ та\ полицях\
+\
+\*\ \*\ \*\Z","the publisher's adverts, imprint or source line after the author's text"
+uk-works,drop,0,,this chapter is a printer's title page or someone else's text

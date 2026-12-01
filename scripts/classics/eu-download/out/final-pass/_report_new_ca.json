@@ -1,0 +1,130 @@
+{
+ "ca-a-christmas-tale": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "ca-a-simpleton-from-the-basket": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "ca-a-wedding-in-picanya": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "ca-batiste-moscatell-or-the-easter-cake": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "ca-doctor-stumper": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "ca-dog-and-cat": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "replace 0: lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+  ]
+ },
+ "ca-ephraim": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "ca-flowers-of-the-road": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "ca-fresh-eggs": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "ca-half-cheek": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "ca-holloway-s-pills": {
+  "removed": {},
+  "rows": [
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "ca-tenoriades": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "ca-the-best-argument-is-the-blunderbuss": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "ca-the-death-of-nero": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "ca-the-end-of-serrallonga": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "ca-the-old-ones": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "replace 0: a printer's line run into the author's heading"
+  ]
+ },
+ "ca-the-sausage-of-liberty": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "ca-the-stab": {
+  "removed": {},
+  "rows": [
+   "drop 0: the publisher's notice written after the author's death"
+  ]
+ },
+ "ca-the-sun-of-russafa": {
+  "removed": {},
+  "rows": [
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "ca-the-usurer": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "ca-three-strangers-from-madrid": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ }
+}

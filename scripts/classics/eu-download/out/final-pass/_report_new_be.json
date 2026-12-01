@@ -1,0 +1,224 @@
+{
+ "be-pakryudzhanyia": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "be-revoliutsyinym-shliakham": {
+  "removed": {},
+  "rows": [
+   "drop 0: a critic's preface about the book"
+  ]
+ },
+ "be-belorusskii-nyshchenskii-lazar": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-balota": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "drop 1: the last chapter is a printer's title page or someone else's text"
+  ]
+ },
+ "be-aposhniae-spatkanne": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-pisaravy-imianiny": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-bely-vianok": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "be-krab": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 4: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "be-kalis": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 1: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "be-dumki": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-pabratsimtsy-i-vialikaia-shyshka": {
+  "removed": {},
+  "rows": [
+   "drop 3: the last chapter is a printer's title page or someone else's text",
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-biarozy": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-zakakhanaia": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-lukishki": {
+  "removed": {},
+  "rows": [
+   "drop 0: L. Bende's preface (1929), not the author's"
+  ]
+ },
+ "be-u-chasy-vainy": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-synok": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "be-asvabadzitseliam-i-z-toha-i-z-druhoha-boku": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-mikolava-haspadarka": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "be-pernik": {
+  "removed": {},
+  "rows": [
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "be-da-perapiolki": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-krynitsa": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-muzyka-tsvileuski": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 3: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "be-kazka-parvalasia": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-nia-vylechyla": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-khvaravity": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-chary-pershae-liubovi": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-travitsa-brat-siastrytsa": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-khalimon-na-karanatsyi": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-mikodam": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-mister-minister": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-shadows": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 2: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "be-the-chase": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-the-eternal-song": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "be-the-land": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 5: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "be-the-scattered-nest": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 5: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ }
+}

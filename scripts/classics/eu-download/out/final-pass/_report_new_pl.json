@@ -1,0 +1,480 @@
+{
+ "pl-a-book-for-tadzio-and-zosia": {
+  "removed": {},
+  "rows": [
+   "cut_from 1: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "pl-a-happy-little-world": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "replace 0: lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+  ]
+ },
+ "pl-a-shark-in-the-cabin": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-above-the-precipice": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-agamemnon-s-tomb": {
+  "removed": {
+   "byte_order_mark": 1
+  },
+  "rows": []
+ },
+ "pl-an-uncanny-tale": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-antek": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, the censor's line and the publisher's essay about Prus"
+  ]
+ },
+ "pl-at-the-bottom-of-life": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-at-the-crossroads": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-before-dawn-2": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-berry-picking": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page"
+  ]
+ },
+ "pl-blue-nights": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-boarding-school-girls": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-by-the-fireside": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-christ-s-tears": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-cornered-and-other-stories": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-daniel": {
+  "removed": {},
+  "rows": [
+   "drop 1: the editor's note about Wyspiański"
+  ]
+ },
+ "pl-elfryda": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-fledglings": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-forest-echoes": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page"
+  ]
+ },
+ "pl-four-novellas": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-from-the-exceptions-in-the-twilight-of-faith": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "replace 0: lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+  ]
+ },
+ "pl-from-the-field-and-the-pavement": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-from-the-history-of-sorrow": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-from-the-masurian-land": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-from-the-wilds": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-from-the-world-of-magic": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-from-warsaw": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-gloria-victis": {
+  "removed": {},
+  "rows": [
+   "drop 0: the publisher's notice"
+  ]
+ },
+ "pl-heir-to-the-ancestral-treasures": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-in-the-fourth-dimension": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-joyful-and-sad": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-judged-the-princess-two-tales": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-keep-your-word-friends-the-selfish-one": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-krosnowa-and-the-world": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-last-novellas": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-lights": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-liote": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-marriage-to-be-or-not-to-be-wanderers": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-mosaic": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-my-acquaintances": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "replace 0: lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+  ]
+ },
+ "pl-novellas": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-of-ghosts-devils-and-women": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-of-jas-the-tormentor-jozio-the-gawker-cesia-the-smacker-and-": {
+  "removed": {},
+  "rows": [
+   "replace 0: lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+  ]
+ },
+ "pl-old-sketches": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-on-a-winter-evening": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-on-the-edge": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-on-the-strip-of-land": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-one-month-of-life": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-our-nag": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page"
+  ]
+ },
+ "pl-respha-tales": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-romantic-stories": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-sketches-from-nature": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-stones-the-aunt-entered-in-the-heraldry": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-stories-of-maniacs": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-the-birth-of-a-fairy-tale": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "replace 0: lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+  ]
+ },
+ "pl-the-book-of-fire": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-the-covenant-of-hearts-and-other-stories": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-the-curse": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page"
+  ]
+ },
+ "pl-the-grandson-and-other-stories-and-sketches": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-the-little-count-how-suzin-died": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-the-mad-pilgrim": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-the-magnolia-flower": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-the-martyr-envoy-a-hundred-years-draw-near": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-the-mouse-tower-and-other-polish-legends-and-tales": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-the-playing-forest-and-other-stories": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-the-rights-of-people": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-the-scarlet-camellia": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-the-school-adventures-of-pimpus-sadeko": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-the-story-of-utan-a-hole-in-the-void-lalita-liana": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-the-surprise": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-the-tale-of-the-cloud-spirit": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-the-varsovienne": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page"
+  ]
+ },
+ "pl-they-women": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-tracks": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-twardowski-the-sorcerer": {
+  "removed": {},
+  "rows": [
+   "drop 3: the publisher's note"
+  ]
+ },
+ "pl-under-a-dark-star": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-village-photographs": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pl-yarns": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ }
+}

@@ -1,0 +1,400 @@
+{
+ "fr-a-chronicle-of-the-reign-of-charles-ix": {
+  "removed": {
+   "byte_order_mark": 1
+  },
+  "rows": []
+ },
+ "fr-a-married-priest": {
+  "removed": {
+   "byte_order_mark": 3
+  },
+  "rows": []
+ },
+ "fr-alcools": {
+  "removed": {
+   "byte_order_mark": 50
+  },
+  "rows": []
+ },
+ "fr-amethysts": {
+  "removed": {
+   "byte_order_mark": 58
+  },
+  "rows": []
+ },
+ "fr-an-italian-straw-hat": {
+  "removed": {
+   "byte_order_mark": 99
+  },
+  "rows": []
+ },
+ "fr-an-old-maid-s-tales-for-her-nephews": {
+  "removed": {
+   "byte_order_mark": 1
+  },
+  "rows": []
+ },
+ "fr-around-the-world-in-eighty-days": {
+  "removed": {
+   "byte_order_mark": 8
+  },
+  "rows": []
+ },
+ "fr-ashes-and-dust": {
+  "removed": {
+   "byte_order_mark": 12
+  },
+  "rows": []
+ },
+ "fr-atar-gull": {
+  "removed": {
+   "byte_order_mark": 4
+  },
+  "rows": []
+ },
+ "fr-baiouchki-baiou": {
+  "removed": {
+   "byte_order_mark": 10
+  },
+  "rows": []
+ },
+ "fr-bijou": {
+  "removed": {
+   "byte_order_mark": 16
+  },
+  "rows": [
+   "cut_from 16: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "fr-bizarre-deaths": {
+  "removed": {
+   "byte_order_mark": 2
+  },
+  "rows": []
+ },
+ "fr-blasphemies": {
+  "removed": {
+   "byte_order_mark": 575
+  },
+  "rows": []
+ },
+ "fr-bohemian-life-play": {
+  "removed": {
+   "byte_order_mark": 19
+  },
+  "rows": []
+ },
+ "fr-canadian-fables": {
+  "removed": {
+   "byte_order_mark": 2791
+  },
+  "rows": []
+ },
+ "fr-captain-fracasse": {
+  "removed": {
+   "byte_order_mark": 1
+  },
+  "rows": []
+ },
+ "fr-caresses": {
+  "removed": {
+   "byte_order_mark": 25
+  },
+  "rows": []
+ },
+ "fr-cenie": {
+  "removed": {
+   "byte_order_mark": 1
+  },
+  "rows": []
+ },
+ "fr-champavert-immoral-tales": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 52: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "fr-claire-d-albe": {
+  "removed": {},
+  "rows": [
+   "drop 0: a biographical notice by the editor",
+   "drop 1: a biographical notice by the editor"
+  ]
+ },
+ "fr-complete-works-poetry": {
+  "removed": {
+   "byte_order_mark": 712
+  },
+  "rows": [
+   "drop 1: a biographical notice by the editor",
+   "drop 0: this chapter is a printer's title page or someone else's text",
+   "drop 2: this chapter is a printer's title page or someone else's text",
+   "drop 3: this chapter is a printer's title page or someone else's text",
+   "drop 4: this chapter is a printer's title page or someone else's text",
+   "drop 5: this chapter is a printer's title page or someone else's text",
+   "drop 6: this chapter is a printer's title page or someone else's text",
+   "drop 7: this chapter is a printer's title page or someone else's text",
+   "drop 8: this chapter is a printer's title page or someone else's text",
+   "drop 9: this chapter is a printer's title page or someone else's text",
+   "drop 10: this chapter is a printer's title page or someone else's text",
+   "drop 11: this chapter is a printer's title page or someone else's text",
+   "drop 12: this chapter is a printer's title page or someone else's text",
+   "drop 13: this chapter is a printer's title page or someone else's text",
+   "drop 80: this chapter is a printer's title page or someone else's text",
+   "replace 51: lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+  ]
+ },
+ "fr-daughters-of-fire": {
+  "removed": {
+   "byte_order_mark": 11
+  },
+  "rows": [
+   "cut_before 1: Wikisource's contents list, marked by the site as not part of the book",
+   "title 1: the site's contents label in the title",
+   "title 2: the site's contents label in the title",
+   "cut_before 3: Wikisource's contents list, marked by the site as not part of the book",
+   "title 3: the site's contents label in the title"
+  ]
+ },
+ "fr-doctor-herbeau": {
+  "removed": {
+   "byte_order_mark": 7
+  },
+  "rows": []
+ },
+ "fr-dominical": {
+  "removed": {
+   "byte_order_mark": 8
+  },
+  "rows": []
+ },
+ "fr-eloa-or-the-sister-of-angels": {
+  "removed": {
+   "byte_order_mark": 21
+  },
+  "rows": []
+ },
+ "fr-evocations": {
+  "removed": {
+   "byte_order_mark": 119
+  },
+  "rows": []
+ },
+ "fr-fairy-tales": {
+  "removed": {
+   "byte_order_mark": 95
+  },
+  "rows": []
+ },
+ "fr-far-from-you-near-you": {
+  "removed": {
+   "byte_order_mark": 6
+  },
+  "rows": []
+ },
+ "fr-flowers-of-boredom": {
+  "removed": {
+   "byte_order_mark": 10
+  },
+  "rows": []
+ },
+ "fr-flowers-of-good-will": {
+  "removed": {
+   "byte_order_mark": 212
+  },
+  "rows": []
+ },
+ "fr-francois-de-bienville": {
+  "removed": {
+   "byte_order_mark": 3
+  },
+  "rows": []
+ },
+ "fr-from-the-earth-to-the-moon": {
+  "removed": {
+   "byte_order_mark": 5
+  },
+  "rows": []
+ },
+ "fr-from-the-morning-angelus-to-the-evening-angelus": {
+  "removed": {
+   "byte_order_mark": 17
+  },
+  "rows": []
+ },
+ "fr-funambulesque-odes": {
+  "removed": {
+   "byte_order_mark": 13
+  },
+  "rows": []
+ },
+ "fr-gargantua": {
+  "removed": {
+   "hidden_spacer": 7,
+   "byte_order_mark": 1
+  },
+  "rows": [
+   "cut_before 0: the 1535 printer's title page (Françoys Juste, Lyon); Rabelais's verse to the readers stays"
+  ]
+ },
+ "fr-hans-of-iceland": {
+  "removed": {},
+  "rows": [
+   "drop 58: the last chapter is a printer's title page or someone else's text"
+  ]
+ },
+ "fr-horizons": {
+  "removed": {
+   "byte_order_mark": 224
+  },
+  "rows": []
+ },
+ "fr-illuminations-2": {
+  "removed": {
+   "byte_order_mark": 70
+  },
+  "rows": []
+ },
+ "fr-in-the-garden-of-the-infanta": {
+  "removed": {
+   "byte_order_mark": 99
+  },
+  "rows": []
+ },
+ "fr-in-the-heaths": {
+  "removed": {
+   "byte_order_mark": 12
+  },
+  "rows": []
+ },
+ "fr-journey-to-the-centre-of-the-earth": {
+  "removed": {
+   "byte_order_mark": 4
+  },
+  "rows": []
+ },
+ "fr-laughter-and-tears": {
+  "removed": {
+   "byte_order_mark": 30
+  },
+  "rows": []
+ },
+ "fr-les-miserables": {
+  "removed": {
+   "byte_order_mark": 58
+  },
+  "rows": []
+ },
+ "fr-little-castles-of-bohemia": {
+  "removed": {
+   "byte_order_mark": 11
+  },
+  "rows": []
+ },
+ "fr-little-what-s-his-name-le-petit-chose": {
+  "removed": {
+   "byte_order_mark": 3
+  },
+  "rows": []
+ },
+ "fr-madame-bovary": {
+  "removed": {
+   "byte_order_mark": 8
+  },
+  "rows": []
+ },
+ "fr-maria-chapdelaine": {
+  "removed": {
+   "byte_order_mark": 7
+  },
+  "rows": []
+ },
+ "fr-millionaire-despite-himself": {
+  "removed": {
+   "byte_order_mark": 4
+  },
+  "rows": []
+ },
+ "fr-modernities": {
+  "removed": {
+   "byte_order_mark": 1
+  },
+  "rows": []
+ },
+ "fr-monsieur-de-balzac-s-cane": {
+  "removed": {
+   "byte_order_mark": 30
+  },
+  "rows": []
+ },
+ "fr-my-brother-yves": {
+  "removed": {
+   "byte_order_mark": 9
+  },
+  "rows": []
+ },
+ "fr-my-furrow": {
+  "removed": {
+   "byte_order_mark": 1
+  },
+  "rows": []
+ },
+ "fr-my-uncle-s-library": {
+  "removed": {
+   "byte_order_mark": 6
+  },
+  "rows": []
+ },
+ "fr-national-song": {
+  "removed": {
+   "byte_order_mark": 25
+  },
+  "rows": []
+ },
+ "fr-new-poems": {
+  "removed": {
+   "byte_order_mark": 942
+  },
+  "rows": []
+ },
+ "fr-nobody-s-girl-in-the-family": {
+  "removed": {},
+  "rows": [
+   "drop 0: this chapter is a printer's title page or someone else's text"
+  ]
+ },
+ "fr-nono": {
+  "removed": {
+   "byte_order_mark": 2
+  },
+  "rows": []
+ },
+ "fr-odelettes": {
+  "removed": {
+   "byte_order_mark": 341
+  },
+  "rows": []
+ },
+ "fr-our-heart": {
+  "removed": {
+   "byte_order_mark": 3
+  },
+  "rows": []
+ },
+ "fr-pantagruel": {
+  "removed": {},
+  "rows": [
+   "sub 0: first letter drawn as a picture",
+   "sub 0: first letter drawn as a picture",
+   "sub 0: first letter drawn as a picture",
+   "sub 0: first letter drawn as a picture",
+   "sub 0: first letter drawn as a picture",
+   "sub 0: first letter drawn as a picture",
+   "sub 0: first letter drawn as a picture",
+   "sub 1: first letter drawn as a picture",
+   "cut_before 0: the 1530 printer's title page (Claude Nourry, Lyon)"
+  ]
+ }
+}

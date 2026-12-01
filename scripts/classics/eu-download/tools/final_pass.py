@@ -73,6 +73,11 @@ def clean_body(body, removed):
         removed[name] = removed.get(name, 0) + count
     body, count = HIDDEN_SPACER.subn(" ", body)
     removed["hidden_spacer"] = removed.get("hidden_spacer", 0) + count
+    # A byte-order mark (U+FEFF) left inside the text by the source files: invisible, but it
+    # breaks search and copying, so it goes (about 180 new works had one).
+    count = body.count("﻿")
+    body = body.replace("﻿", "")
+    removed["byte_order_mark"] = removed.get("byte_order_mark", 0) + count
     # Blank lines left where a line went.
     body = re.sub(r"\n{3,}", "\n\n", body).strip()
     return body

@@ -1,0 +1,22 @@
+{
+ "sl-high-song": {
+  "removed": {},
+  "rows": [
+   "sub 0: Wikisource's note pointing to another edition"
+  ]
+ },
+ "sl-peasant-sketches": {
+  "removed": {},
+  "rows": [
+   "drop 0: the editor's introduction",
+   "drop 1: the editor's introduction",
+   "drop 2: the editor's introduction"
+  ]
+ },
+ "sl-zorin": {
+  "removed": {},
+  "rows": [
+   "sub 0: Wikisource's note on the edition used"
+  ]
+ }
+}

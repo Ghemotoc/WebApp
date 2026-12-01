@@ -1,0 +1,390 @@
+{
+ "uk-batko-ta-dochka": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-kavuny": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-katorzhna": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-harmoniia-i-svynushnyk": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-nenavyst": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-nich-kokhannia": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "uk-orel-prominystyi": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-nep": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-trytsarstvo": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-zlodii-klenovi-lystky": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "uk-palii-mai": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "uk-klenovi-lystky": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-zabisovana-divchyna-nastusia": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-arsenal-syl-roman-novoi-konstruktsii": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-zakvitchanyi-son": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "uk-splachenyi-dovh": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-do-svitla": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "uk-bekh-al-dzhugur": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "uk-tvory-kotsiubynskyi": {
+  "removed": {},
+  "rows": [
+   "drop 0: this chapter is a printer's title page or someone else's text"
+  ]
+ },
+ "uk-iak-kovbasa-ta-charka-to-mynetsia-i-svarka": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-katina-liubov": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 1: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "uk-vyborets": {
+  "removed": {},
+  "rows": [
+   "drop 0: a biography of the author by the editor"
+  ]
+ },
+ "uk-opovidannia": {
+  "removed": {},
+  "rows": [
+   "drop 0: the editor's introductory article",
+   "drop 1: the editor's bibliography and notes"
+  ]
+ },
+ "uk-vertep": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-shchuri": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-divoche-sertse": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-kniazhenko": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "uk-ne-spivaite-pivni-ne-vmenshaite-nochi": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "uk-leven": {
+  "removed": {},
+  "rows": [
+   "sub 0: a letter the scan lost from a drop capital",
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "uk-zilia-korolevych": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-na-pershi-huli": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-povna-zbirka-tvoriv": {
+  "removed": {},
+  "rows": [
+   "drop 0: this chapter is a printer's title page or someone else's text"
+  ]
+ },
+ "uk-povna-zbirka-veselykh-virshiv": {
+  "removed": {},
+  "rows": [
+   "drop 0: the editor's introduction about Rudansky"
+  ]
+ },
+ "uk-hamaliia": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-tarasova-nich": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-moskaleva-krynytsia": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-za-kozatskym-khlibom": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-harmione": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-krylatyi-reid": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "uk-aziiatskyi-apokalipsys": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-dobryden-lenin": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-pluh": {
+  "removed": {},
+  "rows": [
+   "drop 0: a preface by another writer about the poem"
+  ]
+ },
+ "uk-1": {
+  "removed": {},
+  "rows": [
+   "drop 0: the editor's introduction about Oles"
+  ]
+ },
+ "uk-a-human-being": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-crossroads": {
+  "removed": {},
+  "rows": [
+   "drop 0: the editor's preface"
+  ]
+ },
+ "uk-in-the-electric-age": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-ivan-zolotarenko": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-karmeliuk": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "uk-no16-2": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-no16": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-notes-of-a-snub-nosed-mephistopheles": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-red-prelude": {
+  "removed": {},
+  "rows": [
+   "drop 0: the editor's preface about Chumak's death"
+  ]
+ },
+ "uk-spring-storms": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-tales": {
+  "removed": {},
+  "rows": [
+   "drop 0: the publisher's preface"
+  ]
+ },
+ "uk-the-black-council": {
+  "removed": {},
+  "rows": [
+   "drop 0: the editor's introduction about Kulish",
+   "drop 19: the editor's glossary"
+  ]
+ },
+ "uk-the-horses-are-not-to-blame": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-the-institute-girl": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-the-muscovite-sorcerer": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "uk-the-princess": {
+  "removed": {},
+  "rows": [
+   "drop 0: the publisher's preface about Bukovina"
+  ]
+ },
+ "uk-the-witch": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "uk-ukrainian-works": {
+  "removed": {},
+  "rows": [
+   "drop 0: the publisher's preface"
+  ]
+ },
+ "uk-works": {
+  "removed": {},
+  "rows": [
+   "drop 0: this chapter is a printer's title page or someone else's text"
+  ]
+ }
+}
