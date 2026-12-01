@@ -15,7 +15,7 @@
 -- (Robert, 17 Oct 2026: one shared, documented password, the same locally and on staging).
 --
 -- Persona states held in tables that later stories create are added by those stories:
---   every persona's acceptance of the terms and privacy notice v0.1      S1-E14-01 (below)
+--   every persona's acceptance of the newest terms and privacy notice     S1-E14-01 (below)
 --   four test invite codes (one that works, one expired, used up, revoked) S1-E2-01 (end of file)
 --   kid_14_ok's agreed consent and kid_14_waiting's pending consent  S1-E2-03 (end of file)
 --   every persona counted as set up (onboarded_at)                   S1-E2-06 (end of file)
@@ -116,13 +116,19 @@ begin
       values (persona.user_id, 'ro'), (persona.user_id, 'en');
     end if;
 
-    -- 5. Every persona accepted version 0.1 of the terms and the privacy notice at sign-up, in
-    --    English (S1-E14-01), so nobody is asked to accept again until a new important version.
+    -- 5. Every persona accepted the newest live version of the terms and the privacy notice at
+    --    sign-up, in English (S1-E14-01), so nobody is asked to accept again until a later
+    --    important version. Taking the newest, not a fixed label, keeps the personas signed in
+    --    when a new legal version ships (LEGAL-1, 0.2).
     insert into public.consents (user_id, legal_document_version_id, method)
     select persona.user_id, versions.id, 'sign_up'
     from public.legal_document_versions as versions
     join public.legal_documents as documents on documents.id = versions.document_id
-    where documents.needs_acceptance and versions.version_label = '0.1' and versions.language = 'en';
+    where documents.needs_acceptance and versions.language = 'en'
+      and versions.published_at = (
+          select max(newer.published_at) from public.legal_document_versions as newer
+          where newer.document_id = versions.document_id and newer.language = 'en'
+            and newer.published_at <= now());
   end loop;
 end;
 $$;

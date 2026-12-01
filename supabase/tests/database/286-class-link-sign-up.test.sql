@@ -27,10 +27,12 @@ create function pg_temp.sign_up_data(invite_code text) returns jsonb language sq
     'invite_code', invite_code, 'birth_year', '1990', 'locale', 'en',
     'accepted_terms_version_id', (select versions.id from public.legal_document_versions as versions
       join public.legal_documents as documents on documents.id = versions.document_id
-      where documents.slug = 'terms' and versions.language = 'en'),
+      where documents.slug = 'terms' and versions.language = 'en'
+        and versions.published_at <= now() order by versions.published_at desc limit 1),
     'accepted_privacy_version_id', (select versions.id from public.legal_document_versions as versions
       join public.legal_documents as documents on documents.id = versions.document_id
-      where documents.slug = 'privacy' and versions.language = 'en'));
+      where documents.slug = 'privacy' and versions.language = 'en'
+        and versions.published_at <= now() order by versions.published_at desc limit 1));
 $$;
 -- Inserts an account the way Supabase Auth does; returns its user ID.
 create function pg_temp.sign_up(email text, invite_code text) returns uuid language sql as $$

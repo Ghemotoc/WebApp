@@ -1,176 +1,310 @@
 {
-  "_about": "Lines in the legal drafts that describe things that start only after the invited March test (decided 17 Oct 2026, 19:43: mark them inline without changing any words). Each passage is copied exactly from the draft. A passage marks the line (paragraph or list item) that equals it; if no line equals it, it marks the one line that contains it. A section number marks a whole section. scripts/build-legal-migration.ts fails if a passage matches no line, or more than one line without an exact match. Edit this file, not the drafts, to change what is marked.",
+  "_about": "Which lines of the legal drafts leave the live version, and which are marked (story S1-E14-01). \"hidden\": lines about features that are switched off, grouped by feature; scripts/legal/prepare-legal-text.ts leaves them out of the stored text, and the words stay in the drafts so they come back in the version that switches the feature on (Robert, 30 Nov 2026, LEGAL thread: \"hidden\"; it replaces the 17 Oct 2026, 19:43 rule that showed them with a label). To bring a feature's lines back, delete its group and build a new version. \"sections\" and \"passages\": lines still marked {{afterTheInvitedTest}} (none today). Each passage is copied exactly from the draft. A passage finds the line (paragraph or list item) that equals it; if no line equals it, the one line that contains it. A section number covers a whole section. scripts/build-legal-migration.ts fails if a passage matches no line, or more than one line without an exact match. Edit this file, not the drafts, to change what is hidden or marked.",
   "terms": {
-    "sections": [
-      6
-    ],
+    "sections": [],
     "passages": {
-      "en": [
-        "You must be 13 or over. Yoti checks your age and we only get the result.",
-        "You must be 13 or older.",
-        "Then Yoti checks your age. We only get the result, never a photo.",
-        "If you’re below the age the law sets where you live",
-        "You must be 13 or older. If you’re younger, you can’t sign up.",
-        "The age check. After you sign up, Yoti checks your age.",
-        "Stories rated 18+ and adult settings need an “18 or over” result.",
-        "If you’re below your country’s age for consent.",
-        "Google, Apple or Microsoft. You can sign up and log in with these accounts.",
-        "Where ghemotoc is open. ghemotoc opens one country at a time.",
-        "Teachers. Adults with an “18 or over” result can ask for a Teacher badge",
-        "Forum posts are different.",
-        "Your copy. You can download your stories as Word files from Settings at any time.",
-        "You can ask us to look at our decision again.",
-        "Asking us to look again. You can appeal within six months of our decision.",
-        "Private messages. Messages aren’t end-to-end encrypted",
-        "Spaces and class spaces. Space owners",
-        "“Popular in your area” uses the county you picked.",
-        "Items from our sponsors are always labelled “Sponsored”, and they never move a story up a list.",
-        "What you choose. The categories and tags you pick when you set up your account",
-        "Popular in your area. This uses the county or region you picked",
-        "Forums. Forum categories are pinned in a fixed order.",
-        "Sponsors. Items from our sponsors are always labelled “Sponsored”.",
-        "You can delete your account at any time. You have 14 days to change your mind.",
-        "Leaving. You can delete your account at any time from Settings",
-        "Other services. Some things on ghemotoc come from other services"
-      ],
-      "ro": [
-        "Trebuie să ai cel puțin 13 ani. Yoti îți verifică vârsta și noi primim doar rezultatul.",
-        "Trebuie să ai cel puțin 13 ani.",
-        "Apoi Yoti îți verifică vârsta. Noi primim doar rezultatul, niciodată o fotografie.",
-        "Dacă ai sub vârsta stabilită de lege acolo unde locuiești",
-        "Trebuie să ai cel puțin 13 ani. Dacă ești mai mic, nu te poți înscrie.",
-        "Verificarea vârstei. După ce te înscrii, Yoti îți verifică vârsta.",
-        "Poveștile cu clasificarea 18+ și setările pentru adulți cer rezultatul „18 ani sau peste”.",
-        "Dacă ai sub vârsta de acord din țara ta.",
-        "Google, Apple sau Microsoft. Te poți înscrie și conecta cu aceste conturi.",
-        "Unde este deschis ghemotoc. ghemotoc se deschide țară cu țară.",
-        "Profesori. Adulții cu rezultatul „18 ani sau peste” pot cere o insignă de Profesor",
-        "Postările de pe forum sunt altfel.",
-        "Copia ta. Îți poți descărca oricând poveștile ca fișiere Word din Setări.",
-        "Ne poți cere să ne uităm din nou la decizia noastră.",
-        "Ne poți cere să ne uităm din nou. Poți contesta în termen de șase luni de la decizia noastră.",
-        "Mesaje private. Mesajele nu sunt criptate de la un capăt la altul",
-        "Spații și spații de clasă. Proprietarii spațiilor",
-        "„Popular în zona ta” folosește județul pe care l-ai ales.",
-        "Elementele de la sponsorii noștri sunt mereu marcate „Sponsorizat” și nu urcă niciodată o poveste într-o listă.",
-        "Ce alegi tu. Categoriile și etichetele pe care le alegi când îți configurezi contul",
-        "Popular în zona ta. Folosește județul sau regiunea pe care ai ales-o",
-        "Forumuri. Categoriile forumului sunt fixate într-o ordine stabilă.",
-        "Sponsori. Elementele de la sponsorii noștri sunt mereu marcate „Sponsorizat”.",
-        "Îți poți șterge contul oricând. Ai 14 zile să te răzgândești.",
-        "Plecarea. Îți poți șterge contul oricând din Setări",
-        "Alte servicii. Unele lucruri de pe ghemotoc vin de la alte servicii"
-      ]
-    }
+      "en": [],
+      "ro": []
+    },
+    "hidden": [
+      {
+        "feature": "ad_network",
+        "sections": [
+          6
+        ],
+        "passages": {
+          "en": [
+            "Ads are labelled, never personalised and never inside a story or a class space."
+          ],
+          "ro": [
+            "Reclamele sunt marcate, nu sunt niciodată personalizate și nu apar niciodată în interiorul unei povești sau într-un spațiu de clasă."
+          ]
+        }
+      },
+      {
+        "feature": "age_check",
+        "sections": [],
+        "passages": {
+          "en": [
+            "You must be 13 or over. Yoti checks your age and we only get the result.",
+            "You must be 13 or older.",
+            "Then Yoti checks your age. We only get the result, never a photo.",
+            "You must be 13 or older. If you’re younger, you can’t sign up.",
+            "The age check. After you sign up, Yoti checks your age.",
+            "Stories rated 18+ and adult settings need an “18 or over” result."
+          ],
+          "ro": [
+            "Trebuie să ai cel puțin 13 ani. Yoti îți verifică vârsta și noi primim doar rezultatul.",
+            "Trebuie să ai cel puțin 13 ani.",
+            "Apoi Yoti îți verifică vârsta. Noi primim doar rezultatul, niciodată o fotografie.",
+            "Trebuie să ai cel puțin 13 ani. Dacă ești mai mic, nu te poți înscrie.",
+            "Verificarea vârstei. După ce te înscrii, Yoti îți verifică vârsta.",
+            "Poveștile cu clasificarea 18+ și setările pentru adulți cer rezultatul „18 ani sau peste”."
+          ]
+        }
+      },
+      {
+        "feature": "parental_consent",
+        "sections": [],
+        "passages": {
+          "en": [
+            "If you’re below the age the law sets where you live",
+            "If you’re below your country’s age for consent."
+          ],
+          "ro": [
+            "Dacă ai sub vârsta stabilită de lege acolo unde locuiești",
+            "Dacă ai sub vârsta de acord din țara ta."
+          ]
+        }
+      },
+      {
+        "feature": "social_login",
+        "sections": [],
+        "passages": {
+          "en": [
+            "Google, Apple or Microsoft. You can sign up and log in with these accounts."
+          ],
+          "ro": [
+            "Google, Apple sau Microsoft. Te poți înscrie și conecta cu aceste conturi."
+          ]
+        }
+      },
+      {
+        "feature": "markets_one_by_one",
+        "sections": [],
+        "passages": {
+          "en": [
+            "Where ghemotoc is open. ghemotoc opens one country at a time."
+          ],
+          "ro": [
+            "Unde este deschis ghemotoc. ghemotoc se deschide țară cu țară."
+          ]
+        }
+      },
+      {
+        "feature": "popular_by_county",
+        "sections": [],
+        "passages": {
+          "en": [
+            "“Popular in your area” uses the county you picked.",
+            "Popular in your area. This uses the county or region you picked"
+          ],
+          "ro": [
+            "„Popular în zona ta” folosește județul pe care l-ai ales.",
+            "Popular în zona ta. Folosește județul sau regiunea pe care ai ales-o"
+          ]
+        }
+      },
+      {
+        "feature": "sponsors",
+        "sections": [],
+        "passages": {
+          "en": [
+            "Items from our sponsors are always labelled “Sponsored”, and they never move a story up a list.",
+            "Sponsors. Items from our sponsors are always labelled “Sponsored”."
+          ],
+          "ro": [
+            "Elementele de la sponsorii noștri sunt mereu marcate „Sponsorizat” și nu urcă niciodată o poveste într-o listă.",
+            "Sponsori. Elementele de la sponsorii noștri sunt mereu marcate „Sponsorizat”."
+          ]
+        }
+      },
+      {
+        "feature": "media_embeds",
+        "sections": [],
+        "passages": {
+          "en": [
+            "Other services. Some things on ghemotoc come from other services"
+          ],
+          "ro": [
+            "Alte servicii. Unele lucruri de pe ghemotoc vin de la alte servicii"
+          ]
+        }
+      }
+    ]
   },
   "privacy": {
     "sections": [],
     "passages": {
-      "en": [
-        "Under-16s need a parent’s or guardian’s consent.",
-        "Class spaces. In a class space, the school is responsible",
-        "The result of your Yoti age check: passed or not.",
-        "The county you pick, if you pick one.",
-        "The result of your Yoti age check, how it was done and when.",
-        "Optional extras: if you ask for a Teacher badge",
-        "Yoti: the result of your age check",
-        "Your parent or guardian, if you’re under 16: their email address",
-        "Google, Apple or Microsoft, if you sign in with them",
-        "What you must give us. To create an account we need",
-        "To keep people safe: age checks, parental consent and moderation.",
-        "Checking your age. Your year of birth, the Yoti check",
-        "Parent or guardian consent for under-16s. Asking for it",
-        "Teacher badges and certificates. Checking that you teach",
-        "Keeping forum posts after an account is deleted.",
-        "Under 16. In Romania you can agree to your own data use from 16.",
-        "Protections for under-18s. If you’re under 18",
-        "The age check. Yoti’s selfie estimate decides which age group you’re in.",
-        "Yoti, for the age check.",
-        "Yoti (age check). Yoti processes the selfie or document",
-        "Services you choose to use. When you sign in with Google",
-        "Schools. If you’re in a class space",
-        "Your parent or guardian. If you’re under 16, they receive the consent request",
-        "Your result, its method and its date: for as long as you have an account.",
-        "The temporary link between your account and your Yoti session",
-        "At Yoti: the photo and document are deleted",
-        "The consent record (who agreed, when",
-        "Forum posts: they stay after your account is deleted",
-        "Private messages: deleted once both people have deleted the conversation.",
-        "Your data download files: deleted 7 days after they’re ready.",
-        "Teacher badge proof: deleted as soon as we’ve checked it.",
-        "Certificates: deleted when your account is deleted.",
-        "See your data and download it as a Word file from Settings.",
-        "See your data and download it from Settings: a full copy",
-        "See your data and get a copy. In Settings you can download everything",
-        "Take your data elsewhere.",
-        "Delete it. You can delete your account and its data from Settings",
-        "If you’re 13 to 15. You can download your own data",
-        "Music and video. Songs and videos from other services",
-        "Ads. Ad-network code must not set cookies"
-      ],
-      "ro": [
-        "Cei sub 16 ani au nevoie de acordul unui părinte sau tutore.",
-        "Spații de clasă. Într-un spațiu de clasă, școala răspunde",
-        "Rezultatul verificării vârstei la Yoti: a trecut sau nu.",
-        "Județul pe care îl alegi, dacă alegi unul.",
-        "Rezultatul verificării vârstei la Yoti, cum s-a făcut și când.",
-        "Extra, dacă vrei: dacă ceri o insignă de Profesor",
-        "Yoti: rezultatul verificării vârstei",
-        "Părintele sau tutorele tău, dacă ai sub 16 ani: adresa lui de email",
-        "Google, Apple sau Microsoft, dacă te conectezi cu ele",
-        "Ce trebuie să ne dai. Ca să creăm un cont avem nevoie",
-        "Ca să-i ținem pe oameni în siguranță: verificarea vârstei, acordul părinților și moderarea.",
-        "Verificarea vârstei. Anul nașterii, verificarea Yoti",
-        "Acordul părintelui sau tutorelui pentru cei sub 16 ani. Cererea lui",
-        "Insigne de Profesor și certificate. Verificarea faptului că predai",
-        "Păstrarea postărilor de pe forum după ștergerea unui cont.",
-        "Sub 16 ani. În România poți fi de acord singur",
-        "Protecții pentru cei sub 18 ani. Dacă ai sub 18 ani",
-        "Verificarea vârstei. Estimarea din selfie a Yoti decide în ce grupă de vârstă ești.",
-        "Yoti, pentru verificarea vârstei.",
-        "Yoti (verificarea vârstei). Yoti prelucrează selfie-ul sau actul",
-        "Servicii pe care alegi să le folosești. Când te conectezi cu Google",
-        "Școli. Dacă ești într-un spațiu de clasă",
-        "Părintele sau tutorele tău. Dacă ai sub 16 ani, primește cererea de acord",
-        "Rezultatul, metoda și data: cât timp ai un cont.",
-        "Legătura temporară dintre contul tău și sesiunea ta Yoti",
-        "La Yoti: fotografia și actul sunt șterse",
-        "Înregistrarea acordului (cine a fost de acord, când",
-        "Postări pe forum: rămân după ștergerea contului tău",
-        "Mesaje private: șterse după ce ambele persoane au șters conversația.",
-        "Fișierele cu descărcarea datelor tale: șterse la 7 zile după ce sunt gata.",
-        "Dovada pentru insigna de Profesor: ștearsă imediat ce am verificat-o.",
-        "Certificatele: șterse când îți este șters contul.",
-        "Îți vezi datele și le descarci ca fișier Word din Setări.",
-        "Îți vezi datele și le descarci din Setări: o copie completă",
-        "Să-ți vezi datele și să primești o copie. În Setări poți descărca tot",
-        "Să-ți iei datele în altă parte.",
-        "Să le ștergi. Îți poți șterge contul și datele lui din Setări",
-        "Dacă ai între 13 și 15 ani. Îți poți descărca singur datele",
-        "Muzică și video. Melodiile și videoclipurile de la alte servicii",
-        "Reclame. Codul rețelelor de publicitate nu are voie să pună cookie-uri"
-      ]
-    }
+      "en": [],
+      "ro": []
+    },
+    "hidden": [
+      {
+        "feature": "age_check",
+        "sections": [],
+        "passages": {
+          "en": [
+            "The result of your Yoti age check: passed or not.",
+            "Yoti: the result of your age check",
+            "What you must give us. To create an account we need",
+            "To keep people safe: age checks, parental consent and moderation.",
+            "Checking your age. Your year of birth, the Yoti check",
+            "The age check. Yoti’s selfie estimate decides which age group you’re in.",
+            "Yoti, for the age check.",
+            "Yoti (age check). Yoti processes the selfie or document",
+            "Your result, its method and its date: for as long as you have an account.",
+            "The temporary link between your account and your Yoti session",
+            "At Yoti: the photo and document are deleted",
+            "Age checks outside the EU.",
+            "If no age check passes within 14 days",
+            "Age check"
+          ],
+          "ro": [
+            "Rezultatul verificării vârstei la Yoti: a trecut sau nu.",
+            "Yoti: rezultatul verificării vârstei",
+            "Ce trebuie să ne dai. Ca să creăm un cont avem nevoie",
+            "Ca să-i ținem pe oameni în siguranță: verificarea vârstei, acordul părinților și moderarea.",
+            "Verificarea vârstei. Anul nașterii, verificarea Yoti",
+            "Verificarea vârstei. Estimarea din selfie a Yoti decide în ce grupă de vârstă ești.",
+            "Yoti, pentru verificarea vârstei.",
+            "Yoti (verificarea vârstei). Yoti prelucrează selfie-ul sau actul",
+            "Rezultatul, metoda și data: cât timp ai un cont.",
+            "Legătura temporară dintre contul tău și sesiunea ta Yoti",
+            "La Yoti: fotografia și actul sunt șterse",
+            "Verificarea vârstei în afara UE.",
+            "Dacă nicio verificare a vârstei nu trece în 14 zile",
+            "Verificarea vârstei"
+          ]
+        }
+      },
+      {
+        "feature": "parental_consent",
+        "sections": [],
+        "passages": {
+          "en": [
+            "Under-16s need a parent’s or guardian’s consent.",
+            "Your parent or guardian, if you’re under 16: their email address",
+            "Parent or guardian consent for under-16s. Asking for it",
+            "Under 16. In Romania you can agree to your own data use from 16.",
+            "Your parent or guardian. If you’re under 16, they receive the consent request",
+            "The consent record (who agreed, when",
+            "Parent or guardian consent"
+          ],
+          "ro": [
+            "Cei sub 16 ani au nevoie de acordul unui părinte sau tutore.",
+            "Părintele sau tutorele tău, dacă ai sub 16 ani: adresa lui de email",
+            "Acordul părintelui sau tutorelui pentru cei sub 16 ani. Cererea lui",
+            "Sub 16 ani. În România poți fi de acord singur",
+            "Părintele sau tutorele tău. Dacă ai sub 16 ani, primește cererea de acord",
+            "Înregistrarea acordului (cine a fost de acord, când",
+            "Acordul părintelui sau tutorelui"
+          ]
+        }
+      },
+      {
+        "feature": "under_18_members",
+        "sections": [],
+        "passages": {
+          "en": [
+            "Protections for under-18s. If you’re under 18",
+            "If you’re 13 to 15. You can download your own data"
+          ],
+          "ro": [
+            "Protecții pentru cei sub 18 ani. Dacă ai sub 18 ani",
+            "Dacă ai între 13 și 15 ani. Îți poți descărca singur datele"
+          ]
+        }
+      },
+      {
+        "feature": "popular_by_county",
+        "sections": [],
+        "passages": {
+          "en": [
+            "The county you pick, if you pick one."
+          ],
+          "ro": [
+            "Județul pe care îl alegi, dacă alegi unul."
+          ]
+        }
+      },
+      {
+        "feature": "social_login_and_media_embeds",
+        "sections": [],
+        "passages": {
+          "en": [
+            "Google, Apple or Microsoft, if you sign in with them",
+            "Services you choose to use. When you sign in with Google"
+          ],
+          "ro": [
+            "Google, Apple sau Microsoft, dacă te conectezi cu ele",
+            "Servicii pe care alegi să le folosești. Când te conectezi cu Google"
+          ]
+        }
+      },
+      {
+        "feature": "media_embeds",
+        "sections": [],
+        "passages": {
+          "en": [
+            "Music and video. Songs and videos from other services"
+          ],
+          "ro": [
+            "Muzică și video. Melodiile și videoclipurile de la alte servicii"
+          ]
+        }
+      },
+      {
+        "feature": "ad_network",
+        "sections": [],
+        "passages": {
+          "en": [
+            "Ads. Ad-network code must not set cookies"
+          ],
+          "ro": [
+            "Reclame. Codul rețelelor de publicitate nu are voie să pună cookie-uri"
+          ]
+        }
+      },
+      {
+        "feature": "country_waiting_list",
+        "sections": [],
+        "passages": {
+          "en": [
+            "Before you join",
+            "Before you join, if you ask us to tell you when we open in your country",
+            "Telling you when we open in your country.",
+            "“Tell me when you open here”",
+            "Signing up from a country we haven’t opened yet"
+          ],
+          "ro": [
+            "Înainte să te înscrii",
+            "Înainte să te înscrii, dacă ne ceri să-ți spunem când deschidem în țara ta",
+            "Să-ți spunem când deschidem în țara ta.",
+            "„Anunță-mă când vă deschideți aici”",
+            "Înscrierea dintr-o țară în care încă nu ne-am deschis"
+          ]
+        }
+      }
+    ]
   },
   "guidelines": {
     "sections": [],
     "passages": {
-      "en": [
-        "Adults can never message anyone under 16. If you’re 16 or 17, messages from adults are off unless you turn them on.",
-        "Messages. Adults can never message anyone under 16.",
-        "Spaces. Spaces made by under-16s are only for under-16s.",
-        "18+: can include sexual content between adults and graphic violence.",
-        "We always tell you why, and you can ask us to look again.",
-        "You can ask us to look again within six months."
-      ],
-      "ro": [
-        "Adulții nu pot trimite niciodată mesaje cuiva sub 16 ani. Dacă ai 16 sau 17 ani, mesajele de la adulți sunt oprite dacă nu le pornești tu.",
-        "Mesaje. Adulții nu pot trimite niciodată mesaje cuiva sub 16 ani.",
-        "Spații. Spațiile create de cei sub 16 ani sunt doar pentru cei sub 16 ani.",
-        "18+: poate avea conținut sexual între adulți și violență explicită.",
-        "Îți spunem mereu de ce și ne poți cere să ne uităm din nou.",
-        "Ne poți cere să ne uităm din nou în termen de șase luni."
-      ]
-    }
+      "en": [],
+      "ro": []
+    },
+    "hidden": []
+  },
+  "accessibility": {
+    "sections": [],
+    "passages": {
+      "en": [],
+      "ro": []
+    },
+    "hidden": [
+      {
+        "feature": "age_check_social_login_media_embeds",
+        "sections": [],
+        "passages": {
+          "en": [
+            "Parts we don’t fully control. Some parts of ghemotoc come from other companies: the Yoti age check page"
+          ],
+          "ro": [
+            "Părți pe care nu le controlăm pe deplin. Unele părți din ghemotoc vin de la alte companii: pagina Yoti"
+          ]
+        }
+      }
+    ]
   }
 }

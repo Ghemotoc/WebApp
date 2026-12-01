@@ -111,6 +111,11 @@ export function securityHeaders(supabaseUrl: string): Record<string, string> {
       'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=(), browsing-topics=()',
     // HTTPS only, for a year (Cloudflare serves every address over HTTPS).
     'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+    // Text and data mining rights are reserved, in the machine-readable form the EU copyright
+    // directive asks for (Directive (EU) 2019/790, art. 4(3); W3C TDMRep). The Terms promise that
+    // writers' work is never used to train AI (Robert, 30 Nov 2026, LEGAL thread); the same
+    // reservation is in /.well-known/tdmrep.json and at the top of robots.txt.
+    'tdm-reservation': '1',
   };
 }
 

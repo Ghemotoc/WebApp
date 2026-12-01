@@ -46,9 +46,11 @@ values ('00000000-0000-0000-0000-000000000000', gen_random_uuid(), 'authenticate
   'epic-s1-e11@example.com', 'x', '{"provider": "email", "providers": ["email"]}',
   jsonb_build_object('invite_code', (select code from made), 'birth_year', '1990', 'locale', 'ro',
     'accepted_terms_version_id', (select versions.id from public.legal_document_versions as versions
-      join public.legal_documents as documents on documents.id = versions.document_id where documents.slug = 'terms' and versions.language = 'ro'),
+      join public.legal_documents as documents on documents.id = versions.document_id where documents.slug = 'terms' and versions.language = 'ro'
+        and versions.published_at <= now() order by versions.published_at desc limit 1),
     'accepted_privacy_version_id', (select versions.id from public.legal_document_versions as versions
-      join public.legal_documents as documents on documents.id = versions.document_id where documents.slug = 'privacy' and versions.language = 'ro')),
+      join public.legal_documents as documents on documents.id = versions.document_id where documents.slug = 'privacy' and versions.language = 'ro'
+        and versions.published_at <= now() order by versions.published_at desc limit 1)),
   now(), now(), '', '', '', '');
 select is((select use_count from public.invites where id = (select invite_id from made)), 1, 'the link is used up');
 select results_eq(

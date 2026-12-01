@@ -4,8 +4,8 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request.
  * What it proves:
  * - the page lists the contact point for authorities and for terrorist content removal orders, the
- *   users' contact point, the languages accepted and the company details (still placeholders until
- *   the company exists, Q55);
+ *   users' contact point, the languages accepted and who runs the service (the founder as a private
+ *   person until the company exists, LEGAL-1; the name comes from the brand config);
  * - every address is an email link, from the brand config (Q16: the contact address for now);
  * - Settings and the footer reach it in one tap.
  * The axe runs for /legal/contact are in e2e/legal.spec.ts with the other legal pages.
@@ -18,7 +18,7 @@ import { brand } from '../src/config/brand';
 import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { signInPersona, useSessionInBrowser } from './support/personas';
 
-test('the contact page lists every contact point, the languages and the company details', async ({
+test('the contact page lists every contact point, the languages and who runs the service', async ({
   page,
 }) => {
   await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
@@ -42,7 +42,7 @@ test('the contact page lists every contact point, the languages and the company 
     'For authorities',
     'Terrorist content removal orders',
     'Your personal data',
-    'Company details',
+    `Who runs ${brand.productName}`,
   ]) {
     await expect(
       page.getByRole('heading', { name: new RegExp(`^\\d+\\. ${heading}$`) }),
@@ -57,16 +57,15 @@ test('the contact page lists every contact point, the languages and the company 
     `mailto:${brand.authoritiesEmail}`,
   );
 
-  // The company details are still placeholders, shown highlighted. They sit in the section's
-  // full text, which starts folded since bundle 10 (board J08), so the reader opens it first.
-  const companyDetails = page
+  // Who runs the service: the operator's name and postal address, filled in from the brand config
+  // (LEGAL-1). They sit in the section's full text, which starts folded since bundle 10 (board
+  // J08), so the reader opens it first.
+  const operatorDetails = page
     .locator('details')
-    .filter({ has: page.locator('mark', { hasText: '[registered office]' }) })
+    .filter({ hasText: `Run by: ${brand.operatorName}` })
     .first();
-  await companyDetails.locator('summary').click();
-  await expect(
-    companyDetails.locator('mark', { hasText: '[registered office]' }).first(),
-  ).toBeVisible();
+  await operatorDetails.locator('summary').click();
+  await expect(operatorDetails.getByText(`Address: ${brand.operatorAddress}.`)).toBeVisible();
 });
 
 test('a signed-in person reaches the contact page from Settings in one tap', async ({
