@@ -100,8 +100,9 @@ export function StaffLayout() {
 
   // Step 5: staff get the bar, the side menu with their own areas, the page and the footer.
   const menuItems = pagesForAreas(access.areas.map((area) => area.area));
-  // data-area="staff" swaps in the staff area's flat beige colours (src/styles/tokens.css; bundle
-  // G1), and bg-paper paints them over the member background's colour blobs.
+  // data-area="staff" swaps in the staff area's own colours (src/styles/tokens.css): the member
+  // Lilac mist by day whatever look the person picked, and pure black and grey at night
+  // (S1-E11-40); bg-paper paints them over the member background.
   return (
     <div data-area="staff" className="flex min-h-dvh flex-col bg-paper text-ink">
       <a
@@ -124,7 +125,7 @@ export function StaffLayout() {
       />
       {/* The side menu beside the page from 1024 px; above it, behind "Menu", on smaller screens. */}
       <div className="mx-auto flex w-full max-w-[1408px] flex-1 flex-col lg:flex-row">
-        <aside className="px-[clamp(16px,4vw,64px)] pt-6 lg:w-64 lg:shrink-0 lg:pr-0">
+        <aside className="px-4 pt-6 md:px-8 xl:px-16 lg:w-64 lg:shrink-0 lg:pr-0">
           <StaffSideMenu pages={menuItems} />
         </aside>
         <main id="main" tabIndex={-1} className="min-w-0 flex-1 focus:outline-none">

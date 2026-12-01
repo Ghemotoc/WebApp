@@ -77,7 +77,7 @@ function FormHeading({ role, id }: { role: CustomRole | null; id: string }) {
       ? t('customRoles.formHeadingNew')
       : t('customRoles.formHeadingEdit', { name: role.name });
   return (
-    <h3 id={id} className="m-0 font-heading text-xl font-bold text-heading">
+    <h3 id={id} className="m-0 type-subheading text-ink-heading">
       {text}
     </h3>
   );

@@ -48,12 +48,12 @@ export function ChapterPassageForm({ chapter, storyLanguage, changer }: ChapterP
   const headingId = `passage-heading-${chapter.id}`;
   return (
     <section aria-labelledby={headingId} className="flex w-full flex-col gap-3 pt-2">
-      <h3 id={headingId} className="m-0 font-heading text-[20px] font-bold text-heading">
+      <h3 id={headingId} className="m-0 type-subheading text-ink-heading">
         {t('stories.passage.heading', { number: chapter.number })}
       </h3>
       {loaded.hasFailed && <Notice tone="error">{t('stories.passage.loadFailed')}</Notice>}
       {loaded.isLoading && !loaded.hasFailed && (
-        <p role="status" className="m-0 text-meta">
+        <p role="status" className="m-0 text-ink-muted">
           {t('stories.passage.loading')}
         </p>
       )}

@@ -44,7 +44,7 @@ export function CallsFilters({ filters, onChange, onSearch }: CallsFiltersProps)
     <form
       aria-label={t('logs.calls.searchForm')}
       onSubmit={handleSubmit}
-      className="grid grid-cols-1 gap-4 rounded-card border border-border bg-surface p-5 shadow-card sm:grid-cols-2 lg:grid-cols-4"
+      className="grid grid-cols-1 gap-4 rounded-card border border-border bg-surface p-6 shadow-card sm:grid-cols-2 lg:grid-cols-4"
     >
       <Select
         id="calls-kind"
@@ -68,7 +68,7 @@ export function CallsFilters({ filters, onChange, onSearch }: CallsFiltersProps)
         value={filters.personHandle}
         onChange={(event) => onChange({ ...filters, personHandle: event.target.value })}
       />
-      <label className="flex min-h-11 items-center gap-2 self-end text-body">
+      <label className="flex min-h-11 items-center gap-2 self-end text-ink-muted">
         <input
           type="checkbox"
           className="size-5 accent-primary"

@@ -50,7 +50,7 @@ export function TranslationRightsSelect({ id, value, onChange }: TranslationRigh
         onChange={(chosen) => onChange(chosen as TranslationRights | '')}
         options={options}
       />
-      <p id={hintId} className="m-0 text-[13px] text-meta">
+      <p id={hintId} className="m-0 type-meta text-ink-muted">
         {t('classics.editions.form.rightsHint')}
       </p>
     </div>

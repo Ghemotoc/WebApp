@@ -32,10 +32,10 @@ export function DataRequestFiles({ files, forParent, onOpen }: DataRequestFilesP
   if (files.length === 0) return null;
   return (
     <div className="flex flex-col gap-2">
-      <h3 className="m-0 text-base font-semibold text-heading">
+      <h3 className="m-0 type-body font-semibold text-ink-heading">
         {t(forParent ? 'copy.filesHeadingParent' : 'copy.filesHeading')}
       </h3>
-      <p className="m-0 text-sm text-meta">{t('copy.openHint')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('copy.openHint')}</p>
       <ul className="m-0 flex list-none flex-col p-0">
         {files.map((file) => (
           <li
@@ -44,7 +44,7 @@ export function DataRequestFiles({ files, forParent, onOpen }: DataRequestFilesP
           >
             <div className="flex min-w-0 flex-col">
               <span className="font-semibold break-all text-ink">{file.displayName}</span>
-              <span className="text-sm text-meta">
+              <span className="type-body text-ink-muted">
                 {t('copy.fileLine', {
                   size: fileSizeText(file.fileSize ?? 0, i18n.language),
                   date: formatLocalDateTime(new Date(file.expiresAt), i18n.language),

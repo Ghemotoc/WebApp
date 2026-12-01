@@ -40,10 +40,10 @@ function ImportSummary({ result }: { result: ImportResult }) {
       {result.refused.length > 0 && (
         <ul
           aria-label={t('classics.import.refusedHeading')}
-          className="m-0 flex list-none flex-col p-0 text-sm text-body"
+          className="m-0 flex list-none flex-col p-0 type-body text-ink-muted"
         >
           {result.refused.map((row) => (
-            <li key={row.line} className="border-b border-border py-1.5">
+            <li key={row.line} className="border-b border-border py-2">
               {t('classics.import.refusedRow', {
                 line: row.line,
                 title: row.title,
@@ -119,13 +119,13 @@ export function ClassicsImport() {
   return (
     <section
       aria-labelledby="classics-import-heading"
-      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-5"
+      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6"
     >
-      <h2 id="classics-import-heading" className="m-0 font-heading text-xl font-bold text-heading">
+      <h2 id="classics-import-heading" className="m-0 type-subheading text-ink-heading">
         {t('classics.import.heading')}
       </h2>
-      <p className="m-0 text-body">{t('classics.import.intro')}</p>
-      <label className="flex flex-col gap-1 text-sm text-body">
+      <p className="m-0 text-ink-muted">{t('classics.import.intro')}</p>
+      <label className="flex flex-col gap-1 type-body text-ink-muted">
         {t('classics.import.file')}
         <input
           type="file"
@@ -135,7 +135,7 @@ export function ClassicsImport() {
         />
       </label>
       {importing.isImporting && (
-        <p className="m-0 text-sm text-meta">{t('classics.import.busy')}</p>
+        <p className="m-0 type-body text-ink-muted">{t('classics.import.busy')}</p>
       )}
       <ImportProblem fileProblem={fileProblem} failure={importing.failure} />
       {importing.result !== null && fileProblem === null && (

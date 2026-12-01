@@ -69,14 +69,11 @@ export function AccountActions({
 
   return (
     <section aria-labelledby="account-actions-heading" className="flex flex-col gap-4">
-      <h2
-        id="account-actions-heading"
-        className="m-0 font-heading text-[24px] font-bold text-heading"
-      >
+      <h2 id="account-actions-heading" className="m-0 type-heading text-ink-heading">
         {t('users.actions.heading')}
       </h2>
       {summary.staffRoles.length > 0 && (
-        <p className="m-0 text-sm text-meta">{t('users.actions.staffAccount')}</p>
+        <p className="m-0 type-body text-ink-muted">{t('users.actions.staffAccount')}</p>
       )}
       {actions.actFailure !== null && (
         <Notice tone="error">{t(`users.failures.${actions.actFailure}`)}</Notice>
@@ -105,7 +102,7 @@ export function AccountActions({
           onCancel={() => setOpenKind(null)}
         />
       )}
-      <p className="m-0 text-sm text-meta">{t('users.actions.dataRequests')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('users.actions.dataRequests')}</p>
     </section>
   );
 }

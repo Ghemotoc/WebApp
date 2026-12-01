@@ -47,11 +47,11 @@ export function VersionHistory({ entry, state, describe }: VersionHistoryProps) 
   const language = i18n.language;
   return (
     <section className="flex flex-col gap-2" aria-label={t('history.heading')}>
-      <h3 className="m-0 font-heading text-lg font-bold text-heading">{t('history.heading')}</h3>
-      <dl className="m-0 flex flex-col text-sm">
+      <h3 className="m-0 type-subheading text-ink-heading">{t('history.heading')}</h3>
+      <dl className="m-0 flex flex-col type-body">
         <div className="flex flex-wrap gap-x-3 border-b border-hairline py-2">
           <dt className="font-semibold text-ink">{t('history.live')}</dt>
-          <dd className="m-0 text-body">
+          <dd className="m-0 text-ink-muted">
             {entry.live === null
               ? t('history.nothingLive')
               : t('history.since', { date: dayOf(entry.live.showFrom, language) })}
@@ -59,7 +59,7 @@ export function VersionHistory({ entry, state, describe }: VersionHistoryProps) 
         </div>
         <div className="flex flex-wrap gap-x-3 border-b border-hairline py-2">
           <dt className="font-semibold text-ink">{t('history.scheduled')}</dt>
-          <dd className="m-0 text-body">
+          <dd className="m-0 text-ink-muted">
             {entry.scheduled === null
               ? t('history.none')
               : t('history.goesLive', { date: dayOf(entry.scheduled.showFrom, language) })}
@@ -71,9 +71,9 @@ export function VersionHistory({ entry, state, describe }: VersionHistoryProps) 
           {entry.earlier.map((version) => (
             <li
               key={version.id}
-              className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline py-2 text-sm"
+              className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline py-2 type-body"
             >
-              <span className="min-w-0 text-body">
+              <span className="min-w-0 text-ink-muted">
                 {t('history.earlier', {
                   date: dayOf(version.showFrom, language),
                   published:
@@ -81,7 +81,7 @@ export function VersionHistory({ entry, state, describe }: VersionHistoryProps) 
                       ? ''
                       : formatLocalDateTime(new Date(version.publishedAt), language),
                 })}
-                <span className="block text-meta">{describe(version)}</span>
+                <span className="block text-ink-muted">{describe(version)}</span>
               </span>
               <Button
                 variant="secondary"

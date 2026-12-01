@@ -26,23 +26,23 @@ function SuggestedAuthors({ heading, authors }: { heading: string; authors: Sugg
   const { t } = useTranslation('staff');
   return (
     <div className="flex flex-col gap-2">
-      <h3 className="m-0 font-heading text-base font-bold text-heading">{heading}</h3>
+      <h3 className="m-0 font-heading type-body font-bold text-ink-heading">{heading}</h3>
       {authors.length === 0 && (
-        <p className="m-0 text-sm text-meta">{t('classics.suggestions.none')}</p>
+        <p className="m-0 type-body text-ink-muted">{t('classics.suggestions.none')}</p>
       )}
       <ul aria-label={heading} className="m-0 flex list-none flex-col p-0">
         {authors.map((author) => (
           <li key={author.name} className="flex flex-col gap-1 border-b border-border py-2">
-            <span className="font-semibold text-heading">
+            <span className="font-semibold text-ink-heading">
               {t('classics.suggestions.author', {
                 name: author.name,
                 year: historicalYear(author.diedYear, t),
               })}
             </span>
-            <span className="flex flex-wrap gap-2 text-sm text-body">
+            <span className="flex flex-wrap gap-2 type-body text-ink-muted">
               {author.works.length === 0 && t('classics.suggestions.noWorks')}
               {author.works.map((work) => (
-                <span key={work.storyId} className="inline-flex items-center gap-1.5">
+                <span key={work.storyId} className="inline-flex items-center gap-2">
                   {work.title}
                   <InfoPill tone={work.isPublished ? 'sage' : 'neutral'}>
                     {t(work.isPublished ? 'classics.card.live' : 'classics.card.draft')}
@@ -66,21 +66,18 @@ export function ClassicSuggestionsPanel() {
   const { t } = useTranslation('staff');
   const { suggestions, failure } = useClassicSuggestions();
   if (failure !== null) {
-    return <p className="m-0 text-sm text-meta">{t('classics.suggestions.failed')}</p>;
+    return <p className="m-0 type-body text-ink-muted">{t('classics.suggestions.failed')}</p>;
   }
   if (suggestions === null) return null;
   return (
     <section
       aria-labelledby="classics-suggestions-heading"
-      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-5"
+      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6"
     >
-      <h2
-        id="classics-suggestions-heading"
-        className="m-0 font-heading text-xl font-bold text-heading"
-      >
+      <h2 id="classics-suggestions-heading" className="m-0 type-subheading text-ink-heading">
         {t('classics.suggestions.heading')}
       </h2>
-      <p className="m-0 text-body">{t('classics.suggestions.intro')}</p>
+      <p className="m-0 text-ink-muted">{t('classics.suggestions.intro')}</p>
       <SuggestedAuthors
         heading={t('classics.suggestions.thisYear', { year: suggestions.year })}
         authors={suggestions.freeThisYear}

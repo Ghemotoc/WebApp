@@ -47,7 +47,7 @@ function AccountCell({ match }: { match: UserMatch }) {
       >
         {name}
       </Link>
-      {match.penName !== null && <span className="text-sm text-meta">{match.penName}</span>}
+      {match.penName !== null && <span className="type-body text-ink-muted">{match.penName}</span>}
     </span>
   );
 }
@@ -69,10 +69,10 @@ export function UserResults({ matches }: { matches: UserMatch[] }) {
   ];
   return (
     <>
-      <table className="hidden w-full border-collapse text-sm lg:table">
+      <table className="hidden w-full border-collapse type-body lg:table">
         <caption className="sr-only">{t('users.resultsHeading')}</caption>
         <thead>
-          <tr className="border-b border-border text-left text-meta">
+          <tr className="border-b border-border text-left text-ink-muted">
             <th scope="col" className="py-2 pr-4 font-semibold">
               {t('users.columns.account')}
             </th>
@@ -86,11 +86,11 @@ export function UserResults({ matches }: { matches: UserMatch[] }) {
         <tbody>
           {matches.map((match) => (
             <tr key={match.userId} className="border-b border-border align-top">
-              <td className="py-2.5 pr-4">
+              <td className="py-3 pr-4">
                 <AccountCell match={match} />
               </td>
               {cellsOf(match).map((cell, index) => (
-                <td key={headings[index]} className="py-2.5 pr-4">
+                <td key={headings[index]} className="py-3 pr-4">
                   {cell}
                 </td>
               ))}

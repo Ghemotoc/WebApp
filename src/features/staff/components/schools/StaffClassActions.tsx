@@ -48,7 +48,7 @@ function ArchiveAction({ space }: { space: StaffClassSpace }) {
   }
   return (
     <div role="group" aria-label={t('classSpaces.archiveConfirm')} className="flex flex-col gap-2">
-      <p className="m-0 font-semibold text-heading">{t('classSpaces.archiveConfirm')}</p>
+      <p className="m-0 font-semibold text-ink-heading">{t('classSpaces.archiveConfirm')}</p>
       <div className="flex flex-wrap gap-3">
         <Button variant="destructive" disabled={archiving.isRunning} onClick={() => void archive()}>
           {t('classSpaces.archiveYes')}

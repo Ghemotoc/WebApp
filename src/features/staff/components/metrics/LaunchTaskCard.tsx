@@ -74,14 +74,14 @@ export function LaunchTaskCard({
   }
 
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
+    <div className="grid gap-6 lg:grid-cols-2">
       <MetricsCard
         headingId="metrics-launch"
         eyebrow={t('metrics.launch.eyebrow')}
         heading={t('metrics.launch.heading')}
       >
-        <p className="m-0 text-sm text-body">{t('metrics.launch.law')}</p>
-        <p className="m-0 flex flex-wrap items-center gap-2 text-sm text-ink">
+        <p className="m-0 type-body text-ink-muted">{t('metrics.launch.law')}</p>
+        <p className="m-0 flex flex-wrap items-center gap-2 type-body text-ink">
           <InfoPill tone={isDone ? 'sage' : 'gold'}>
             {t(isDone ? 'metrics.launch.donePill' : 'metrics.launch.toDoPill')}
           </InfoPill>
@@ -111,7 +111,7 @@ export function LaunchTaskCard({
         eyebrow={t('metrics.transparency.eyebrow')}
         heading={t('metrics.transparency.heading')}
       >
-        <p className="m-0 text-sm text-body">{t('metrics.transparency.body')}</p>
+        <p className="m-0 type-body text-ink-muted">{t('metrics.transparency.body')}</p>
       </MetricsCard>
     </div>
   );

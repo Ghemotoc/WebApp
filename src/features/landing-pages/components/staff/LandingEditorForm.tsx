@@ -96,8 +96,8 @@ function BlockList({ content, openIndex, problems, onOpen, onContentChange }: Bl
     onContentChange(removed, stillOpen === -1 ? Math.max(0, index - 1) : stillOpen);
   };
   return (
-    <div className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5">
-      <h2 className="m-0 font-heading text-lg font-bold text-heading">{t('editor.blocks')}</h2>
+    <div className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6">
+      <h2 className="m-0 type-subheading text-ink-heading">{t('editor.blocks')}</h2>
       <ol aria-label={t('editor.blocks')} className="m-0 flex list-none flex-col p-0">
         {content.blocks.map((block, index) => (
           <BlockListRow
@@ -117,7 +117,7 @@ function BlockList({ content, openIndex, problems, onOpen, onContentChange }: Bl
           />
         ))}
       </ol>
-      <p className="m-0 text-sm text-meta">{t('editor.blocksHint')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('editor.blocksHint')}</p>
       <AddBlockRow
         content={content}
         onAdd={(block) =>
@@ -181,7 +181,7 @@ export function LandingEditorForm({ initial, pageType, today, state }: LandingEd
         onChange={(theme) => setContent({ ...draft.content, theme })}
       />
       {pageProblem !== null && (
-        <p className="m-0 text-sm text-destructive">{t(`editor.problems.${pageProblem}`)}</p>
+        <p className="m-0 type-body text-destructive">{t(`editor.problems.${pageProblem}`)}</p>
       )}
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <BlockList

@@ -39,13 +39,17 @@ function NumberSection({
   return (
     <section
       aria-labelledby={headingId}
-      className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-surface p-5 shadow-card"
+      className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-surface p-6 shadow-card"
     >
       <span className="eyebrow">{eyebrow}</span>
-      <h2 id={headingId} className="m-0 font-heading text-[22px] font-bold text-heading">
+      <h2 id={headingId} className="m-0 type-heading text-ink-heading">
         {heading}
       </h2>
-      {rows.length === 0 ? <p className="m-0 text-meta">{emptyText}</p> : <LabelRows rows={rows} />}
+      {rows.length === 0 ? (
+        <p className="m-0 text-ink-muted">{emptyText}</p>
+      ) : (
+        <LabelRows rows={rows} />
+      )}
     </section>
   );
 }
@@ -75,7 +79,7 @@ export function MarchNumberLists({
     value: row.count.toLocaleString(dateLocaleFor(i18n.language)),
   }));
   return (
-    <div className="grid gap-5 md:grid-cols-2">
+    <div className="grid gap-6 md:grid-cols-2">
       <NumberSection
         headingId="metrics-markets"
         eyebrow={t('metrics.marketsEyebrow')}

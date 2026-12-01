@@ -67,13 +67,10 @@ function AccountSections({ account, userId }: { account: Account; userId: string
       <AccountNotes userId={userId} />
       {summary.mayReadAuditLog && <AccountStaffHistory userId={userId} handle={handle} />}
       <section aria-labelledby="account-messages-heading" className="flex flex-col gap-2">
-        <h2
-          id="account-messages-heading"
-          className="m-0 font-heading text-[24px] font-bold text-heading"
-        >
+        <h2 id="account-messages-heading" className="m-0 type-heading text-ink-heading">
           {t('users.messages.heading')}
         </h2>
-        <p className="m-0 text-body">{t('users.messages.text')}</p>
+        <p className="m-0 text-ink-muted">{t('users.messages.text')}</p>
       </section>
     </>
   );
@@ -90,14 +87,14 @@ function AccountHeading({ account }: { account: Account }) {
   const name = summary?.handle == null ? t('shell.noHandle') : `@${summary.handle}`;
   return (
     <div className="flex max-w-[720px] flex-col gap-2">
-      <Link to="/staff/users" className="text-sm font-semibold text-link underline">
+      <Link to="/staff/users" className="type-body font-semibold text-link underline">
         {t('users.account.back')}
       </Link>
       <Eyebrow>{t('users.account.eyebrow')}</Eyebrow>
-      <h1 className="m-0 font-heading text-[34px] font-bold break-words text-heading">
+      <h1 className="m-0 type-title break-words text-ink-heading">
         {summary === null ? t('users.account.loading') : name}
       </h1>
-      {summary?.penName != null && <p className="m-0 text-body">{summary.penName}</p>}
+      {summary?.penName != null && <p className="m-0 text-ink-muted">{summary.penName}</p>}
     </div>
   );
 }
@@ -115,11 +112,11 @@ export function AccountPage() {
   const account = useAccount(userId);
   const failure = account.failure;
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('users.account.documentTitle', { handle: account.account?.handle ?? '' })}</title>
       <AccountHeading account={account} />
       <div className="flex max-w-[860px] flex-col gap-8">
-        {failure === 'not_allowed' && <p className="m-0 text-body">{t('users.notAllowed')}</p>}
+        {failure === 'not_allowed' && <p className="m-0 text-ink-muted">{t('users.notAllowed')}</p>}
         {failure !== null && failure !== 'not_allowed' && (
           <Notice tone="error">{t(`users.failures.${failure}`)}</Notice>
         )}

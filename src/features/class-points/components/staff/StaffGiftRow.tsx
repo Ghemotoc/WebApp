@@ -25,7 +25,7 @@ export interface StaffGiftRowProps {
 }
 
 /** The table cells' shared classes. */
-const cellClasses = 'border-t border-border px-2 py-2 align-top text-sm text-body';
+const cellClasses = 'border-t border-border px-2 py-2 align-top type-body text-ink-muted';
 
 /**
  * Renders the row.

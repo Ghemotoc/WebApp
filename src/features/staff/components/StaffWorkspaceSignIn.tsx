@@ -64,11 +64,9 @@ export function StaffWorkspaceSignIn({ domain, isConnected }: StaffWorkspaceSign
         <PageContainer className="flex max-w-[720px] flex-col gap-4 pt-16 pb-12">
           <title>{t('workspace.documentTitle')}</title>
           <Eyebrow>{t('shell.eyebrow')}</Eyebrow>
-          <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-            {t('workspace.heading')}
-          </h1>
-          <p className="m-0 text-body">{t('workspace.why', { domain })}</p>
-          <p className="m-0 text-body">
+          <h1 className="m-0 type-title text-ink-heading">{t('workspace.heading')}</h1>
+          <p className="m-0 text-ink-muted">{t('workspace.why', { domain })}</p>
+          <p className="m-0 text-ink-muted">
             {t(isConnected ? 'workspace.stepSignIn' : 'workspace.stepConnect', { domain })}
           </p>
           <div className="max-w-[360px]">
@@ -80,7 +78,7 @@ export function StaffWorkspaceSignIn({ domain, isConnected }: StaffWorkspaceSign
             />
           </div>
           {hasFailed ? (
-            <p role="alert" className="m-0 text-body">
+            <p role="alert" className="m-0 text-ink-muted">
               {t('workspace.failed')}
             </p>
           ) : null}

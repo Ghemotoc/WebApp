@@ -31,7 +31,7 @@ export function StoryChangeFeedback({ changer, isMine }: StoryChangeFeedbackProp
     return <Notice tone="error">{t(`stories.change.failures.${changer.failure}`)}</Notice>;
   }
   return (
-    <p role="status" className="m-0 min-h-6 text-sm text-meta">
+    <p role="status" className="m-0 min-h-6 type-body text-ink-muted">
       {isThisForm && changer.isDone ? t('stories.change.saved') : ''}
     </p>
   );

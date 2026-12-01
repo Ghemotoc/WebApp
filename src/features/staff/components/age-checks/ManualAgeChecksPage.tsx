@@ -32,14 +32,14 @@ type ManualChecks = ReturnType<typeof useManualAgeChecks>;
 function ManualChecksBody({ checks }: { checks: ManualChecks }) {
   const { t } = useTranslation('staff');
   if (checks.loadFailure === 'not_allowed') {
-    return <p className="m-0 text-body">{t('manualChecks.notAllowed')}</p>;
+    return <p className="m-0 text-ink-muted">{t('manualChecks.notAllowed')}</p>;
   }
   if (checks.loadFailure !== null) {
     return <Notice tone="error">{t(`manualChecks.failures.${checks.loadFailure}`)}</Notice>;
   }
   if (checks.isLoading) return null;
   if (checks.requests.length === 0)
-    return <p className="m-0 text-body">{t('manualChecks.none')}</p>;
+    return <p className="m-0 text-ink-muted">{t('manualChecks.none')}</p>;
   return (
     <>
       {checks.decideFailure !== null && (
@@ -73,14 +73,12 @@ export function ManualAgeChecksPage() {
   const { t } = useTranslation('staff');
   const checks = useManualAgeChecks();
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('manualChecks.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{t('manualChecks.eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-          {t('manualChecks.heading')}
-        </h1>
-        <p className="m-0 text-body">{t('manualChecks.intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('manualChecks.heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('manualChecks.intro')}</p>
       </div>
       <UsersTabs />
       <div className="flex max-w-[860px] flex-col gap-4">

@@ -28,12 +28,12 @@ export function StaffFooter({ menuItems }: { menuItems: StaffAreaPage[] }) {
   const { t } = useTranslation();
   const { t: tStaff } = useTranslation('staff');
   return (
-    <footer className="mt-12 border-t border-border py-7 text-sm text-meta">
+    <footer className="mt-12 border-t border-border py-8 type-body text-ink-muted">
       <PageContainer className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <span className="inline-flex items-center gap-2.5">
+          <span className="inline-flex items-center gap-3">
             {/* The emblem and the name (LOGO-1: the logo on every platform). */}
-            <span className="inline-flex font-heading text-lg font-extrabold text-heading">
+            <span className="inline-flex type-subheading text-ink-heading">
               <BrandMark />
             </span>
             <InfoPill tone="plum">{t('staff.pill')}</InfoPill>
@@ -45,7 +45,7 @@ export function StaffFooter({ menuItems }: { menuItems: StaffAreaPage[] }) {
               <li key={page.href}>
                 <Link
                   to={page.href}
-                  className="inline-flex min-h-6 items-center text-body underline"
+                  className="inline-flex min-h-6 items-center text-ink-muted underline"
                 >
                   {tStaff(page.labelKey)}
                 </Link>

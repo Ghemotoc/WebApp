@@ -44,8 +44,8 @@ function PageRow({ page }: { page: SearchPageReport }) {
     <li className="border-b border-border last:border-b-0">
       <details className="group py-3">
         <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="font-bold break-all text-heading">{page.address}</span>
-          <span className="text-sm text-meta">
+          <span className="font-bold break-all text-ink-heading">{page.address}</span>
+          <span className="type-body text-ink-muted">
             {t(`searchSharing.kinds.${page.kind}`)} · {placeOf(page)}
           </span>
           <InfoPill tone={count === 0 ? 'sage' : 'blush'}>
@@ -72,7 +72,7 @@ export function SearchSharingTab() {
   const pages = useSearchPages();
   const [onlyToFix, setOnlyToFix] = useState(false);
   // Step 1: loading and failures, in plain words.
-  if (pages.isPending) return <p className="m-0 text-body">{t('loading')}</p>;
+  if (pages.isPending) return <p className="m-0 text-ink-muted">{t('loading')}</p>;
   if (pages.isError) {
     const failure = pages.error instanceof SearchPagesError ? pages.error.failure : 'unreachable';
     return <Notice tone="error">{t(`searchSharing.failures.${failure}`)}</Notice>;
@@ -82,14 +82,12 @@ export function SearchSharingTab() {
   const toFix = pages.data.filter((page) => page.warnings.length > 0).length;
   return (
     <section className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6 shadow-card">
-      <h2 className="m-0 font-heading text-xl font-bold text-heading">
-        {t('searchSharing.heading')}
-      </h2>
-      <p className="m-0 max-w-[760px] text-body">{t('searchSharing.intro')}</p>
-      <p className="m-0 text-body" role="status">
+      <h2 className="m-0 type-subheading text-ink-heading">{t('searchSharing.heading')}</h2>
+      <p className="m-0 max-w-[760px] text-ink-muted">{t('searchSharing.intro')}</p>
+      <p className="m-0 text-ink-muted" role="status">
         {t('searchSharing.summary', { count: pages.data.length, toFix })}
       </p>
-      <label className="inline-flex min-h-6 items-center gap-2 text-sm text-ink">
+      <label className="inline-flex min-h-6 items-center gap-2 type-body text-ink">
         <input
           type="checkbox"
           className="h-5 w-5"
@@ -99,7 +97,7 @@ export function SearchSharingTab() {
         {t('searchSharing.onlyToFix')}
       </label>
       {shown.length === 0 ? (
-        <p className="m-0 text-body">{t('searchSharing.empty')}</p>
+        <p className="m-0 text-ink-muted">{t('searchSharing.empty')}</p>
       ) : (
         <ul className="m-0 flex list-none flex-col p-0">
           {shown.map((page) => (

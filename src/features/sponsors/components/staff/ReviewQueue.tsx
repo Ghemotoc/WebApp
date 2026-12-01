@@ -31,16 +31,13 @@ export function ReviewQueue({ campaigns }: { campaigns: StaffCampaign[] }) {
   const successText = lastDecision === 'approve' ? t('review.approved') : t('review.sentBack');
   return (
     <section aria-labelledby="sponsor-review-heading" className="flex flex-col gap-3">
-      <h2
-        id="sponsor-review-heading"
-        className="m-0 font-heading text-[22px] font-bold text-heading"
-      >
+      <h2 id="sponsor-review-heading" className="m-0 type-heading text-ink-heading">
         {t('review.heading')}
       </h2>
-      <p className="m-0 text-body">{t('review.intro')}</p>
+      <p className="m-0 text-ink-muted">{t('review.intro')}</p>
       <ChangeOutcome successText={successText} isDone={changes.isDone} failure={changes.failure} />
       {waiting.length === 0 ? (
-        <p className="m-0 text-body">{t('review.empty')}</p>
+        <p className="m-0 text-ink-muted">{t('review.empty')}</p>
       ) : (
         <ul className="m-0 flex list-none flex-col gap-4 p-0">
           {waiting.map((campaign) => (

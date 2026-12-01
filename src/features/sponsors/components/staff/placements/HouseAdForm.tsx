@@ -131,7 +131,7 @@ export function HouseAdForm({ houseAd, slots, onClose }: HouseAdFormProps) {
     <form
       onSubmit={save}
       aria-label={t(houseAd === null ? 'houseAds.new' : 'houseAds.edit')}
-      className="flex flex-col gap-4 rounded-2xl border border-hairline bg-surface p-5"
+      className="flex flex-col gap-4 rounded-card border border-hairline bg-surface p-6"
     >
       <HouseAdWordsFields fields={fields} setFields={setFields} />
       <HouseAdWhereFields fields={fields} setFields={setFields} slots={slots} />

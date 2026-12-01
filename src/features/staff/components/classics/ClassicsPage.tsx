@@ -74,7 +74,7 @@ function ClassicsBody({ classics }: { classics: Classics }) {
   // One card per classic: its other languages are listed inside it, under "Editions" (TRANSLATE-1d).
   const firstEditions = classics.works.filter((work) => work.editionOfStoryId === '');
   if (classics.loadFailure === 'not_allowed')
-    return <p className="m-0 text-body">{t('classics.notAllowed')}</p>;
+    return <p className="m-0 text-ink-muted">{t('classics.notAllowed')}</p>;
   if (classics.loadFailure !== null) {
     return <Notice tone="error">{t(`classics.failures.${classics.loadFailure}`)}</Notice>;
   }
@@ -100,7 +100,7 @@ function ClassicsBody({ classics }: { classics: Classics }) {
       <ClassicSuggestionsPanel />
       <ClassicsImport />
       {!classics.isLoading && classics.works.length === 0 && (
-        <p className="m-0 text-body">{t('classics.empty')}</p>
+        <p className="m-0 text-ink-muted">{t('classics.empty')}</p>
       )}
       {firstEditions.map((work) => (
         <ClassicCard
@@ -126,14 +126,12 @@ export function ClassicsPage() {
   const { t } = useTranslation('staff');
   const classics = useClassics();
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('classics.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{t('classics.eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-          {t('classics.heading')}
-        </h1>
-        <p className="m-0 text-body">{t('classics.intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('classics.heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('classics.intro')}</p>
       </div>
       <div className="flex max-w-[860px] flex-col gap-6">
         <ClassicsBody classics={classics} />

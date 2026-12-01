@@ -63,10 +63,7 @@ export function StaffStoryVisibilityForm({ story, changer }: StaffStoryVisibilit
 
   return (
     <section aria-labelledby="story-visibility-heading" className="flex flex-col gap-3">
-      <h2
-        id="story-visibility-heading"
-        className="m-0 font-heading text-[24px] font-bold text-heading"
-      >
+      <h2 id="story-visibility-heading" className="m-0 type-heading text-ink-heading">
         {t('stories.change.visibilityHeading')}
       </h2>
       {story.visibility === 'removed' ? (

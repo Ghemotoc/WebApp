@@ -69,7 +69,7 @@ export function PublishControls({
           {showFrom > today ? t('schedule') : t('publish')}
         </Button>
       </div>
-      <p className="m-0 text-sm text-meta">{t('showFromHint')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('showFromHint')}</p>
       <EditorFeedback state={state} labelOf={labelOf} />
     </div>
   );

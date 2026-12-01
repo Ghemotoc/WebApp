@@ -50,13 +50,15 @@ export function AccountResults({ search, picked, onPick, pickerId }: AccountResu
 
   return (
     <>
-      <p role="status" className="m-0 text-sm text-meta">
+      <p role="status" className="m-0 type-body text-ink-muted">
         {statusLine}
       </p>
       {failure !== null && <Notice tone="error">{t(`roles.failures.${failure}`)}</Notice>}
       {search.results.length > 0 && (
         <fieldset className="m-0 border-0 p-0">
-          <legend className="mb-1 text-sm font-semibold text-ink">{t('roles.pickAccount')}</legend>
+          <legend className="mb-1 type-body font-semibold text-ink">
+            {t('roles.pickAccount')}
+          </legend>
           <ul className="m-0 list-none p-0">
             {search.results.map((account) => (
               <AccountOption

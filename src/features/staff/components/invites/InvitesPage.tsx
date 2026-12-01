@@ -75,7 +75,7 @@ function InviteMaker({ invites }: { invites: Invites }) {
 function InvitesBody({ invites }: { invites: Invites }) {
   const { t } = useTranslation('staff');
   if (invites.loadFailure === 'not_allowed') {
-    return <p className="m-0 text-body">{t('invites.notAllowed')}</p>;
+    return <p className="m-0 text-ink-muted">{t('invites.notAllowed')}</p>;
   }
   if (invites.loadFailure !== null) {
     return <Notice tone="error">{t(`invites.failures.${invites.loadFailure}`)}</Notice>;
@@ -105,14 +105,12 @@ export function InvitesPage() {
   const { t } = useTranslation('staff');
   const invites = useInviteLinks();
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('invites.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{t('invites.eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-          {t('invites.heading')}
-        </h1>
-        <p className="m-0 text-body">{t('invites.intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('invites.heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('invites.intro')}</p>
       </div>
       <UsersTabs />
       <div className="flex max-w-[860px] flex-col gap-6">

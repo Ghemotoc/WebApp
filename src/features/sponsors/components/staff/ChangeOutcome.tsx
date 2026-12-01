@@ -32,7 +32,7 @@ export function ChangeOutcome({ successText, isDone, failure }: ChangeOutcomePro
       <Notice tone="error">
         {t(errorKeyOf(failure), { clash: failure.clashWith ?? '' })}
         {failure.problems.length > 0 && (
-          <ul className="mt-2 mb-0 pl-5">
+          <ul className="mt-2 mb-0 pl-6">
             {failure.problems.map((code) => (
               <li key={code}>{t(problemKeyOf(code), { code })}</li>
             ))}

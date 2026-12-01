@@ -61,7 +61,7 @@ function BlockCardHeader({ content, index, onNext }: BlockCardProps) {
         </Eyebrow>
         <h3
           id={`landing-editor-b${String(index)}-heading`}
-          className="m-0 font-heading text-xl font-bold text-heading"
+          className="m-0 type-subheading text-ink-heading"
         >
           {t(`kinds.${block?.kind ?? 'text'}`)}
         </h3>
@@ -90,11 +90,11 @@ export function BlockCard(props: BlockCardProps) {
     <section
       id={props.editorId}
       aria-labelledby={`landing-editor-b${String(index)}-heading`}
-      className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5 shadow-card"
+      className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6 shadow-card"
     >
       <BlockCardHeader {...props} />
       {blockProblem !== null && (
-        <p className="m-0 text-sm text-destructive">{t(`editor.problems.${blockProblem}`)}</p>
+        <p className="m-0 type-body text-destructive">{t(`editor.problems.${blockProblem}`)}</p>
       )}
       <div className="grid gap-6 md:grid-cols-2">
         {landingLanguages.map((language) => (

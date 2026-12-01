@@ -41,9 +41,9 @@ export function DataRequestCopyForm({ isSending, onSend }: DataRequestCopyFormPr
   return (
     <form className="flex flex-col gap-4" onSubmit={submit}>
       <fieldset className="m-0 flex flex-col gap-1 border-0 p-0">
-        <legend className="mb-1 text-sm font-semibold text-ink">{t('copy.formatLabel')}</legend>
+        <legend className="mb-1 type-body font-semibold text-ink">{t('copy.formatLabel')}</legend>
         {formats.map((choice) => (
-          <label key={choice} className="flex min-h-11 items-center gap-3 text-body">
+          <label key={choice} className="flex min-h-11 items-center gap-3 text-ink-muted">
             <input
               type="radio"
               name="data-request-copy-format"

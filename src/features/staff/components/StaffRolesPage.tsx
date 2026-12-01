@@ -31,9 +31,9 @@ import { StaffMemberCard } from './StaffMemberCard';
 function StaffRolesBody({ roles }: { roles: ReturnType<typeof useStaffRoles> }) {
   const { t } = useTranslation('staff');
   if (roles.isLoading) return null;
-  if (!roles.isSignedIn) return <p className="m-0 text-body">{t('roles.signedOut')}</p>;
+  if (!roles.isSignedIn) return <p className="m-0 text-ink-muted">{t('roles.signedOut')}</p>;
   if (roles.loadFailure === 'not_allowed')
-    return <p className="m-0 text-body">{t('roles.notAllowed')}</p>;
+    return <p className="m-0 text-ink-muted">{t('roles.notAllowed')}</p>;
   if (roles.loadFailure !== null) return <Notice tone="error">{t('roles.loadFailed')}</Notice>;
   return (
     <>
@@ -81,15 +81,13 @@ export function StaffRolesPage() {
   const { t } = useTranslation('staff');
   const roles = useStaffRoles();
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('roles.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{t('roles.eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-          {t('roles.heading')}
-        </h1>
-        <p className="m-0 text-body">{t('roles.intro')}</p>
-        <p className="m-0 text-sm text-meta">{t('roles.staffAccountNote')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('roles.heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('roles.intro')}</p>
+        <p className="m-0 type-body text-ink-muted">{t('roles.staffAccountNote')}</p>
       </div>
       <div className="flex max-w-[720px] flex-col gap-6">
         <StaffRolesBody roles={roles} />

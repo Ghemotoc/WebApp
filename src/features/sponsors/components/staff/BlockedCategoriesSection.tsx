@@ -116,11 +116,11 @@ export function BlockedCategoriesSection({ categories }: { categories: BlockedCa
   const { t, i18n } = useSponsorTranslation();
   return (
     <section aria-labelledby="blocked-heading" className="flex flex-col gap-3">
-      <h2 id="blocked-heading" className="m-0 font-heading text-[22px] font-bold text-heading">
+      <h2 id="blocked-heading" className="m-0 type-heading text-ink-heading">
         {t('blocked.heading')}
       </h2>
-      <p className="m-0 text-body">{t('blocked.intro')}</p>
-      <ul className="m-0 flex list-none flex-col p-0 text-sm">
+      <p className="m-0 text-ink-muted">{t('blocked.intro')}</p>
+      <ul className="m-0 flex list-none flex-col p-0 type-body">
         {categories.map((category) => {
           const label = i18n.language === 'ro' ? category.labelRo : category.labelEn;
           return (

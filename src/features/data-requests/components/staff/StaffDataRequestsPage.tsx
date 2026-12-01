@@ -31,13 +31,13 @@ type RequestList = ReturnType<typeof useStaffDataRequests>;
 function RequestsBody({ list }: { list: RequestList }) {
   const { t } = useDataRequestsTranslation();
   if (list.loadFailure === 'not_allowed') {
-    return <p className="m-0 text-body">{t('staff.notAllowed')}</p>;
+    return <p className="m-0 text-ink-muted">{t('staff.notAllowed')}</p>;
   }
   if (list.loadFailure !== null) {
     return <Notice tone="error">{t(`failures.${list.loadFailure}`)}</Notice>;
   }
   if (list.isLoading) return null;
-  if (list.requests.length === 0) return <p className="m-0 text-body">{t('staff.none')}</p>;
+  if (list.requests.length === 0) return <p className="m-0 text-ink-muted">{t('staff.none')}</p>;
   return <DataRequestList requests={list.requests} />;
 }
 
@@ -51,14 +51,12 @@ export function StaffDataRequestsPage() {
   const [shown, setShown] = useState<'open' | 'all'>('open');
   const list = useStaffDataRequests(shown === 'open');
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('staff.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{t('staff.eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-          {t('staff.heading')}
-        </h1>
-        <p className="m-0 text-body">{t('staff.intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('staff.heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('staff.intro')}</p>
       </div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <Select
@@ -76,7 +74,7 @@ export function StaffDataRequestsPage() {
         {list.loadFailure !== 'not_allowed' && (
           <Link
             to="/staff/data-requests/new"
-            className="inline-flex h-11 items-center justify-center rounded-full button-main px-5 text-sm font-semibold"
+            className="inline-flex h-11 items-center justify-center rounded-full button-main px-6 type-body font-semibold"
           >
             {t('staff.logRequest')}
           </Link>

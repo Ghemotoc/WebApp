@@ -94,26 +94,23 @@ function StoryOverview({ story }: { story: StaffStoryOverview }) {
   return (
     <>
       <title>{t('stories.page.documentTitle', { title: story.title })}</title>
-      <h1 className="m-0 font-heading text-[34px] font-bold text-heading">{story.title}</h1>
+      <h1 className="m-0 type-title text-ink-heading">{story.title}</h1>
       {story.titleHidden && (
         <div>
           <InfoPill tone="blush">{t('stories.presentation.titleHiddenPill')}</InfoPill>
         </div>
       )}
       {story.deletedAt !== null && <Notice tone="info">{t('stories.page.deletedByWriter')}</Notice>}
-      {!story.canChange && <p className="m-0 text-body">{t('stories.page.viewOnly')}</p>}
+      {!story.canChange && <p className="m-0 text-ink-muted">{t('stories.page.viewOnly')}</p>}
       <div className="flex max-w-[760px] flex-col gap-6">
         <StaffStoryCover story={story} />
         <StoryDetails story={story} />
         {story.blurb !== '' && (
           <section aria-labelledby="story-blurb-heading" className="flex flex-col gap-2">
-            <h2
-              id="story-blurb-heading"
-              className="m-0 font-heading text-[24px] font-bold text-heading"
-            >
+            <h2 id="story-blurb-heading" className="m-0 type-heading text-ink-heading">
               {t('stories.page.blurbHeading')}
             </h2>
-            <p className="m-0 text-body whitespace-pre-line">{story.blurb}</p>
+            <p className="m-0 text-ink-muted whitespace-pre-line">{story.blurb}</p>
           </section>
         )}
         {mayChange && (
@@ -148,18 +145,18 @@ export function StaffStoryPage() {
   const { storyId = '' } = useParams();
   const { story, isLoading, failure } = useStaffStory(storyId);
   return (
-    <PageContainer className="flex flex-col gap-4 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-4 pt-12 pb-8">
       <Link to="/staff/stories" className="text-link underline">
         {t('stories.page.back')}
       </Link>
       <Eyebrow>{t('stories.eyebrow')}</Eyebrow>
-      {failure === 'not_allowed' && <p className="m-0 text-body">{t('stories.notAllowed')}</p>}
+      {failure === 'not_allowed' && <p className="m-0 text-ink-muted">{t('stories.notAllowed')}</p>}
       {failure === 'no_such_story' && (
-        <p className="m-0 text-body">{t('stories.page.noSuchStory')}</p>
+        <p className="m-0 text-ink-muted">{t('stories.page.noSuchStory')}</p>
       )}
       {failure === 'unreachable' && <Notice tone="error">{t('stories.loadFailed')}</Notice>}
       {isLoading && failure === null && (
-        <p role="status" className="m-0 text-meta">
+        <p role="status" className="m-0 text-ink-muted">
           {t('stories.page.loading')}
         </p>
       )}

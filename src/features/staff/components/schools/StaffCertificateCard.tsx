@@ -104,12 +104,9 @@ export function StaffCertificateCard({ certificate }: { certificate: StaffCertif
   return (
     <section
       aria-labelledby="staff-certificate-heading"
-      className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5"
+      className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6"
     >
-      <h2
-        id="staff-certificate-heading"
-        className="m-0 font-heading text-xl font-bold text-heading"
-      >
+      <h2 id="staff-certificate-heading" className="m-0 type-subheading text-ink-heading">
         {certificate.code}
       </h2>
       <LabelRows rows={rows} />

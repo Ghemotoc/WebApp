@@ -32,14 +32,14 @@ export function PictureOpeningsPanel() {
   return (
     <section
       aria-labelledby="picture-openings-heading"
-      className="flex max-w-[720px] flex-col gap-3 rounded-card border border-border bg-surface p-5"
+      className="flex max-w-[720px] flex-col gap-3 rounded-card border border-border bg-surface p-6"
     >
-      <h2 id="picture-openings-heading" className="m-0 font-heading text-xl font-bold text-heading">
+      <h2 id="picture-openings-heading" className="m-0 type-subheading text-ink-heading">
         {t('home.pictureOpenings.heading')}
       </h2>
-      <p className="m-0 text-sm text-meta">{t('home.pictureOpenings.intro')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('home.pictureOpenings.intro')}</p>
       {openings.length === 0 ? (
-        <p className="m-0 text-body">{t('home.pictureOpenings.none')}</p>
+        <p className="m-0 text-ink-muted">{t('home.pictureOpenings.none')}</p>
       ) : (
         <LabelRows
           rows={openings.map((opening) => ({

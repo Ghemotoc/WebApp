@@ -28,13 +28,13 @@ function HistoryRow({ row }: { row: AuditLogEntry }) {
   const { t } = useTranslation('staff');
   const words = useAccountWords();
   return (
-    <li className="text-body [overflow-wrap:anywhere]">
+    <li className="text-ink-muted [overflow-wrap:anywhere]">
       {t('users.audit.line', {
         when: words.dateTime(row.createdAt),
         who: row.staffHandle === null ? t('auditLog.system') : `@${row.staffHandle}`,
         action: row.action,
       })}
-      {row.reason !== null && <span className="text-meta">{` · ${row.reason}`}</span>}
+      {row.reason !== null && <span className="text-ink-muted">{` · ${row.reason}`}</span>}
     </li>
   );
 }
@@ -57,20 +57,17 @@ export function AccountStaffHistory({ userId, handle }: AccountStaffHistoryProps
   const isEmptyLaterPage = history.pageNumber > 1 && history.rows.length === 0;
   return (
     <section aria-labelledby="account-audit-heading" className="flex flex-col gap-3">
-      <h2
-        id="account-audit-heading"
-        className="m-0 font-heading text-[24px] font-bold text-heading"
-      >
+      <h2 id="account-audit-heading" className="m-0 type-heading text-ink-heading">
         {t('users.audit.heading', { handle })}
       </h2>
       {history.failure !== null && (
         <Notice tone="error">{t(`users.audit.failures.${history.failure}`)}</Notice>
       )}
       {!history.isLoading && history.failure === null && isEmptyFirstPage && (
-        <p className="m-0 text-body">{t('users.audit.none')}</p>
+        <p className="m-0 text-ink-muted">{t('users.audit.none')}</p>
       )}
       {!history.isLoading && isEmptyLaterPage && (
-        <p className="m-0 text-body">{t('users.audit.noMore')}</p>
+        <p className="m-0 text-ink-muted">{t('users.audit.noMore')}</p>
       )}
       <ul className="m-0 flex list-none flex-col gap-2 p-0">
         {history.rows.map((row) => (
@@ -84,7 +81,7 @@ export function AccountStaffHistory({ userId, handle }: AccountStaffHistoryProps
         hasNextPage={history.hasNextPage}
         onShowPage={history.showPage}
       />
-      <p className="m-0 text-sm text-meta">
+      <p className="m-0 type-body text-ink-muted">
         <Link
           to={`/staff/audit-log?target=${encodeURIComponent(userId)}`}
           className="text-link underline"

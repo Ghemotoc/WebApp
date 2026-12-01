@@ -45,12 +45,12 @@ export function LogsPage() {
   const view = viewOf(searchParams.get('view'));
 
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('logs.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{t('logs.eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">{t('logs.heading')}</h1>
-        <p className="m-0 text-body">{t('logs.intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('logs.heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('logs.intro')}</p>
       </div>
       <ChoiceChips
         label={t('logs.viewsLabel')}

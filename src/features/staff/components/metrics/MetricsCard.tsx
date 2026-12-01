@@ -36,15 +36,17 @@ export function MetricsCard({
   return (
     <section
       aria-labelledby={headingId}
-      className="flex min-w-0 flex-col gap-4 rounded-card border border-border bg-surface p-5 shadow-card"
+      className="flex min-w-0 flex-col gap-4 rounded-card border border-border bg-surface p-6 shadow-card"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
           <span className="eyebrow">{eyebrow}</span>
-          <h2 id={headingId} className="m-0 font-heading text-[22px] font-bold text-heading">
+          <h2 id={headingId} className="m-0 type-heading text-ink-heading">
             {heading}
           </h2>
-          {intro !== undefined && <p className="m-0 max-w-[640px] text-sm text-body">{intro}</p>}
+          {intro !== undefined && (
+            <p className="m-0 max-w-[640px] type-body text-ink-muted">{intro}</p>
+          )}
         </div>
         {actions !== undefined && <div className="flex flex-wrap gap-3">{actions}</div>}
       </div>

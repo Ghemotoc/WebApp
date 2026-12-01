@@ -38,7 +38,7 @@ export function EditorFeedback({ state, labelOf }: EditorFeedbackProps) {
     <div aria-live="polite" className="flex flex-col gap-2">
       {failure !== null && failure.problems.length > 0 && (
         <Notice tone="error" title={t('fixFields')}>
-          <ul className="m-0 flex list-disc flex-col gap-1 pl-5">
+          <ul className="m-0 flex list-disc flex-col gap-1 pl-6">
             {failure.problems.map((problem) => (
               <li key={`${problem.field}-${problem.problem}-${problem.detail ?? ''}`}>
                 {labelOf(problem.field)}:{' '}
@@ -59,7 +59,7 @@ export function EditorFeedback({ state, labelOf }: EditorFeedbackProps) {
         </Notice>
       )}
       {outcome !== null && failure === null && (
-        <p className="m-0 text-sm text-(--success-text)">
+        <p className="m-0 type-body text-(--success-text)">
           {outcome.goesLive === null
             ? t(`outcomes.${outcome.action}`)
             : t('outcomes.publish', {

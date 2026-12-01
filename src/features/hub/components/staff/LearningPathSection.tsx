@@ -37,8 +37,8 @@ function StepItem({ step, staff, isEditing, onEdit, onDone }: StepItemProps) {
   const { t } = useHubTranslation();
   return (
     <li>
-      <Card className="flex flex-col gap-3 p-5">
-        <p className="m-0 text-sm text-meta">{t('hub.path.dayNumber', { day: step.day })}</p>
+      <Card className="flex flex-col gap-3 p-6">
+        <p className="m-0 type-body text-ink-muted">{t('hub.path.dayNumber', { day: step.day })}</p>
         {isEditing ? (
           <LearningStepForm
             step={step}
@@ -48,10 +48,10 @@ function StepItem({ step, staff, isEditing, onEdit, onDone }: StepItemProps) {
           />
         ) : (
           <>
-            <p lang="en" className="m-0 font-semibold break-words text-heading">
+            <p lang="en" className="m-0 font-semibold break-words text-ink-heading">
               {step.titleEn}
             </p>
-            <p lang="en" className="m-0 text-sm break-words text-body">
+            <p lang="en" className="m-0 type-body break-words text-ink-muted">
               {step.taskEn}
             </p>
             <Button
@@ -87,16 +87,16 @@ export function LearningPathSection() {
       : `hubStaff.failures.${staff.changeFailure ?? 'failed'}`;
   return (
     <section aria-labelledby="staff-hub-path" className="flex max-w-[720px] flex-col gap-4">
-      <h2 id="staff-hub-path" className="m-0 font-heading text-2xl font-bold text-heading">
+      <h2 id="staff-hub-path" className="m-0 type-heading text-ink-heading">
         {t('hubStaff.path.heading')}
       </h2>
-      <p className="m-0 text-body">{t('hubStaff.path.intro')}</p>
+      <p className="m-0 text-ink-muted">{t('hubStaff.path.intro')}</p>
       <div aria-live="polite">
         {staff.changeFailure !== null && <Notice tone="error">{t(failureKey)}</Notice>}
       </div>
       {path.loadFailed && <Notice tone="error">{t('hubStaff.loadFailed')}</Notice>}
       {!path.isLoaded && !path.loadFailed && (
-        <p className="m-0 text-meta">{t('hubStaff.loading')}</p>
+        <p className="m-0 text-ink-muted">{t('hubStaff.loading')}</p>
       )}
       <ol
         className="m-0 flex list-none flex-col gap-3 p-0"

@@ -75,7 +75,7 @@ function OpenRequestActions({ one, request }: { one: OneRequest; request: DataRe
 function RequestBody({ one }: { one: OneRequest }) {
   const { t } = useDataRequestsTranslation();
   if (one.loadFailure === 'not_allowed') {
-    return <p className="m-0 text-body">{t('staff.notAllowed')}</p>;
+    return <p className="m-0 text-ink-muted">{t('staff.notAllowed')}</p>;
   }
   if (one.loadFailure !== null) {
     return <Notice tone="error">{t(`failures.${one.loadFailure}`)}</Notice>;
@@ -95,7 +95,7 @@ function RequestBody({ one }: { one: OneRequest }) {
         <OpenRequestActions one={one} request={request} />
       ) : (
         <>
-          <p className="m-0 text-body">{t('page.closedNote')}</p>
+          <p className="m-0 text-ink-muted">{t('page.closedNote')}</p>
           {asksForACopy(request) && <DataRequestCopyPanel request={request} />}
         </>
       )}
@@ -114,18 +114,16 @@ export function StaffDataRequestPage() {
   const one = useStaffDataRequest(requestId);
   const reference = one.request?.reference ?? '';
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('page.documentTitle', { reference })}</title>
       <Link to="/staff/data-requests" className="self-start text-link underline">
         {t('page.back')}
       </Link>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{t('staff.eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-          {t('page.heading', { reference })}
-        </h1>
+        <h1 className="m-0 type-title text-ink-heading">{t('page.heading', { reference })}</h1>
       </div>
-      <div className="flex max-w-[720px] flex-col gap-5">
+      <div className="flex max-w-[720px] flex-col gap-6">
         <RequestBody one={one} />
       </div>
     </PageContainer>

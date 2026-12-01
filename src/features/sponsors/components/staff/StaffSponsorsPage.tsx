@@ -31,12 +31,12 @@ function CampaignsSection() {
   return (
     <section aria-labelledby="campaigns-heading" className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="campaigns-heading" className="m-0 font-heading text-[22px] font-bold text-heading">
+        <h2 id="campaigns-heading" className="m-0 type-heading text-ink-heading">
           {t('campaigns.heading')}
         </h2>
         <Link
           to="/staff/sponsors/campaigns/new"
-          className="inline-flex h-11 items-center rounded-full button-main px-5 text-sm font-semibold"
+          className="inline-flex h-11 items-center rounded-full button-main px-6 type-body font-semibold"
         >
           {t('campaigns.new')}
         </Link>
@@ -56,15 +56,15 @@ export function StaffSponsorsPage() {
   const { t } = useSponsorTranslation();
   const { campaigns, sponsors, blocked } = useSponsorsData();
   return (
-    <PageContainer className="flex flex-col gap-8 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-8 pt-12 pb-8">
       <title>{t('documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{t('eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">{t('heading')}</h1>
-        <p className="m-0 text-body">{t('intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('intro')}</p>
       </div>
       <SponsorPrinciples />
-      <div className="flex max-w-[960px] flex-col gap-10">
+      <div className="flex max-w-[960px] flex-col gap-12">
         <CampaignsSection />
         {campaigns.data !== undefined && <ReviewQueue campaigns={campaigns.data} />}
         <PlacementsSection />

@@ -45,16 +45,16 @@ function SearchResult({ page }: SearchPagePreviewProps) {
   const description = shortenedAtWord(page.words.description, searchLengthGuide.descriptionLongest);
   return (
     <figure className="m-0 flex flex-col gap-2">
-      <figcaption className="text-sm font-bold text-heading">
+      <figcaption className="type-body font-bold text-ink-heading">
         {t('searchSharing.searchResult')}
       </figcaption>
       <div className="flex flex-col gap-1 rounded-card border border-border bg-surface p-4">
-        <span className="text-sm break-all text-meta">
+        <span className="type-body break-all text-ink-muted">
           {brand.siteDomain}
           {page.address === '/' ? '' : ` › ${page.address.slice(1).replaceAll('/', ' › ')}`}
         </span>
-        <span className="text-lg break-words text-link">{title}</span>
-        <span className="text-sm break-words text-body">
+        <span className="type-subheading break-words text-link">{title}</span>
+        <span className="type-body break-words text-ink-muted">
           {description === '' ? t('searchSharing.noDescription') : description}
         </span>
       </div>
@@ -71,19 +71,19 @@ function ShareCard({ page }: SearchPagePreviewProps) {
   const { t } = useTranslation('websiteAdmin');
   return (
     <figure className="m-0 flex max-w-[420px] flex-col gap-2">
-      <figcaption className="text-sm font-bold text-heading">
+      <figcaption className="type-body font-bold text-ink-heading">
         {t('searchSharing.shareCard')}
       </figcaption>
       <div className="overflow-hidden rounded-card border border-border bg-surface">
         {/* The picture is decorative here: the card's words below say what it stands for. */}
         <img src={page.sharePicture} alt="" className="block aspect-[1.91/1] w-full object-cover" />
         <div className="flex flex-col gap-1 p-4">
-          <span className="text-xs text-meta uppercase">{brand.siteDomain}</span>
-          <span className="font-bold break-words text-heading">
+          <span className="type-meta text-ink-muted uppercase">{brand.siteDomain}</span>
+          <span className="font-bold break-words text-ink-heading">
             {page.words.title === '' ? brand.productName : page.words.title}
           </span>
           {page.words.description !== '' && (
-            <span className="text-sm break-words text-body">{page.words.description}</span>
+            <span className="type-body break-words text-ink-muted">{page.words.description}</span>
           )}
         </div>
       </div>
@@ -99,17 +99,17 @@ function ShareCard({ page }: SearchPagePreviewProps) {
 export function SearchPagePreview({ page }: SearchPagePreviewProps) {
   const { t } = useTranslation('websiteAdmin');
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
       {page.warnings.length === 0 ? (
-        <p className="m-0 text-body">{t('searchSharing.allGood')}</p>
+        <p className="m-0 text-ink-muted">{t('searchSharing.allGood')}</p>
       ) : (
-        <ul className="m-0 flex list-disc flex-col gap-1 pl-5 text-body">
+        <ul className="m-0 flex list-disc flex-col gap-1 pl-6 text-ink-muted">
           {page.warnings.map((warning) => (
             <li key={warning}>{t(`searchSharing.warnings.${warning}`, searchLengthGuide)}</li>
           ))}
         </ul>
       )}
-      {page.words.isHidden && <p className="m-0 text-body">{t('searchSharing.hidden')}</p>}
+      {page.words.isHidden && <p className="m-0 text-ink-muted">{t('searchSharing.hidden')}</p>}
       <div className="flex flex-wrap items-start gap-6">
         <SearchResult page={page} />
         <ShareCard page={page} />

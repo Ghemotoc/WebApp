@@ -65,10 +65,10 @@ export function TagDecisionRow({ tag, view, queue }: TagDecisionRowProps) {
   const problemOf = (field: string) => problems.find((problem) => problem.field === field)?.problem;
   const reasonProblem = problemOf('reason') ?? null;
   return (
-    <li className="flex flex-col gap-4 border-b border-hairline py-5">
+    <li className="flex flex-col gap-4 border-b border-hairline py-6">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h2 className="m-0 font-heading text-xl font-bold text-heading">{tag.storedName}</h2>
-        <span className="text-sm text-meta">{t('storyCount', { count: tag.storyCount })}</span>
+        <h2 className="m-0 type-subheading text-ink-heading">{tag.storedName}</h2>
+        <span className="type-meta">{t('storyCount', { count: tag.storyCount })}</span>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         {languagesOf(tag).map((code) => {

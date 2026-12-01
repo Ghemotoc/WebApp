@@ -29,10 +29,8 @@ export function StaffAccessRefused({ reason }: { reason: RefusalReason }) {
         <PageContainer className="flex max-w-[720px] flex-col gap-4 pt-16 pb-12">
           <title>{t('refused.documentTitle')}</title>
           <Eyebrow>{t('shell.eyebrow')}</Eyebrow>
-          <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-            {t('refused.heading')}
-          </h1>
-          <p className="m-0 text-body">{t(`refused.${reason}`)}</p>
+          <h1 className="m-0 type-title text-ink-heading">{t('refused.heading')}</h1>
+          <p className="m-0 text-ink-muted">{t(`refused.${reason}`)}</p>
           <p className="m-0">
             <Link
               to={reason === 'signed_out' ? '/sign-in' : '/'}

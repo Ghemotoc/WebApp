@@ -34,7 +34,7 @@ function ExampleFields({ guide, language, labelOf, problemOf, onChange }: GuideF
   const change = (next: GuideExample) => onChange({ ...guide, example: next });
   return (
     <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
-      <legend className="mb-1 text-sm text-meta">{t('hints.example')}</legend>
+      <legend className="mb-1 type-body text-ink-muted">{t('hints.example')}</legend>
       {exampleFields.map(({ part, limit, isMultiline }) => (
         <CountedField
           key={part}
@@ -123,8 +123,8 @@ function RelatedFields({ guide, labelOf, problemOf, onChange, choices }: GuideFi
   };
   return (
     <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
-      <legend className="mb-1 text-sm font-semibold text-ink">{labelOf('related')}</legend>
-      <p className="m-0 text-sm text-meta">{t('hints.related')}</p>
+      <legend className="mb-1 type-body font-semibold text-ink">{labelOf('related')}</legend>
+      <p className="m-0 type-body text-ink-muted">{t('hints.related')}</p>
       <div className="grid gap-4 md:grid-cols-3">
         {slots.map((key, slot) => (
           <GuideSelectField

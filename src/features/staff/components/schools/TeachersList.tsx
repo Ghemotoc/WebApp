@@ -43,9 +43,9 @@ function TeacherRow({
   return (
     <li className="flex flex-col gap-3 border-b border-border py-3 last:border-b-0">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-col gap-0.5">
-          <span className="font-semibold text-heading">{teacher.displayName}</span>
-          <span className="text-sm text-meta">
+        <div className="flex flex-col gap-1">
+          <span className="font-semibold text-ink-heading">{teacher.displayName}</span>
+          <span className="type-body text-ink-muted">
             {t('teacherChecks.teacherSince', { handle, since })}
           </span>
         </div>
@@ -79,11 +79,11 @@ export function TeachersList({ teachers, isBusy, onRemove }: TeachersListProps) 
   const { t } = useTranslation('staff');
   return (
     <section aria-labelledby="teachers-heading" className="flex flex-col gap-2">
-      <h2 id="teachers-heading" className="m-0 font-heading text-[22px] font-bold text-heading">
+      <h2 id="teachers-heading" className="m-0 type-heading text-ink-heading">
         {t('teacherChecks.teachersHeading')}
       </h2>
       {teachers.length === 0 ? (
-        <p className="m-0 text-body">{t('teacherChecks.noTeachers')}</p>
+        <p className="m-0 text-ink-muted">{t('teacherChecks.noTeachers')}</p>
       ) : (
         <ul className="m-0 flex list-none flex-col p-0">
           {teachers.map((teacher) => (

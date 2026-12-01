@@ -39,7 +39,8 @@ export function CampaignPicture({ campaign }: { campaign: StaffCampaign }) {
     queryFn: async () => pictureViewOf(await requireClient(), picture),
     enabled: picture !== null,
   });
-  if (picture === null) return <p className="m-0 text-sm text-meta">{t('review.noPicture')}</p>;
+  if (picture === null)
+    return <p className="m-0 type-body text-ink-muted">{t('review.noPicture')}</p>;
   // Step 2: the alt text in the screen's language describes it.
   const alt = pictureAltOf(campaign, i18n.language) ?? t('picture.alt');
   const url = view.data?.url ?? null;
@@ -49,10 +50,10 @@ export function CampaignPicture({ campaign }: { campaign: StaffCampaign }) {
         <img
           src={url}
           alt={alt}
-          className="max-h-[200px] w-full max-w-[600px] rounded-xl border border-hairline object-contain"
+          className="max-h-[200px] w-full max-w-[600px] rounded-field border border-hairline object-contain"
         />
       )}
-      <figcaption className="text-sm text-meta">{t(`picture.${picture.state}`)}</figcaption>
+      <figcaption className="type-body text-ink-muted">{t(`picture.${picture.state}`)}</figcaption>
     </figure>
   );
 }

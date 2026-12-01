@@ -40,7 +40,7 @@ function SlotState({ filled }: { filled: StaffBrandSlot | undefined }) {
   if (filled !== undefined && state !== 'visible') {
     state = filled.showsEarlier ? `${state}_earlier` : `${state}_default`;
   }
-  return <p className="m-0 text-sm text-body">{t(`branding.states.${state}`)}</p>;
+  return <p className="m-0 type-body text-ink-muted">{t(`branding.states.${state}`)}</p>;
 }
 
 /**
@@ -56,12 +56,12 @@ export function BrandSlotCard({ slot, filled }: BrandSlotCardProps) {
   return (
     <section
       aria-labelledby={headingId}
-      className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4"
+      className="flex flex-col gap-3 rounded-field border border-border bg-surface p-4"
     >
-      <h3 id={headingId} className="m-0 font-heading text-lg font-bold text-heading">
+      <h3 id={headingId} className="m-0 type-subheading text-ink-heading">
         {t(`branding.slots.${slot}.title`)}
       </h3>
-      <p className="m-0 text-sm text-body">{t(`branding.slots.${slot}.where`)}</p>
+      <p className="m-0 type-body text-ink-muted">{t(`branding.slots.${slot}.where`)}</p>
       <BrandSlotPreview slot={slot} uploadedUrl={filled?.view.url ?? null} />
       <SlotState filled={filled} />
       <PictureUploadField

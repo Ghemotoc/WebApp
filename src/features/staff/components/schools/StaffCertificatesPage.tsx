@@ -35,7 +35,7 @@ function LookUpAnswer({ code }: { code: string }) {
   const read = useStaffCertificate(code);
   const failure = certificateFailureOf(read.error);
   if (failure?.failure === 'not_allowed') {
-    return <p className="m-0 text-body">{t('staffCertificates.notAllowed')}</p>;
+    return <p className="m-0 text-ink-muted">{t('staffCertificates.notAllowed')}</p>;
   }
   if (failure !== null) return <Notice tone="error">{t('staffCertificates.loadFailed')}</Notice>;
   if (read.data === undefined) return null;
@@ -60,14 +60,12 @@ export function StaffCertificatesPage() {
   }
 
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('staffCertificates.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{t('staffCertificates.eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-          {t('staffCertificates.heading')}
-        </h1>
-        <p className="m-0 text-body">{t('staffCertificates.intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('staffCertificates.heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('staffCertificates.intro')}</p>
       </div>
       <SchoolsTabs />
       <div className="flex max-w-[860px] flex-col gap-6">

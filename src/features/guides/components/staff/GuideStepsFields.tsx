@@ -104,7 +104,7 @@ export function GuideStepsFields(props: GuideFieldsProps) {
         onChange={(intro) => onChange({ ...guide, intro })}
       />
       <section aria-labelledby="guide-steps-heading" className="flex flex-col gap-4">
-        <h3 id="guide-steps-heading" className="m-0 font-heading text-lg font-bold text-heading">
+        <h3 id="guide-steps-heading" className="m-0 type-subheading text-ink-heading">
           {labelOf('steps')}
         </h3>
         <ol className="m-0 flex list-none flex-col gap-4 p-0">
@@ -126,7 +126,7 @@ export function GuideStepsFields(props: GuideFieldsProps) {
             {t('addStep')}
           </Button>
           {stepsProblem !== null && (
-            <p id="guide-steps-error" className="m-0 text-sm text-destructive">
+            <p id="guide-steps-error" className="m-0 type-body text-destructive">
               {tWebsite(`problems.${stepsProblem}`, { defaultValue: tWebsite('problems.invalid') })}
             </p>
           )}

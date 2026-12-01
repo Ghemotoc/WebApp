@@ -74,7 +74,7 @@ function MarketChoice({
         onChange={(picked) => onChange(picked === '' ? null : picked)}
         descriptionId="list-background-market-note"
       />
-      <p id="list-background-market-note" className="m-0 text-sm text-meta">
+      <p id="list-background-market-note" className="m-0 type-body text-ink-muted">
         {t('listBackgrounds.marketNote')}
       </p>
     </div>
@@ -184,7 +184,7 @@ export function ListBackgroundsTab() {
           <ListLinesSection />
           <Link
             to="/staff/audit-log?action=website.list_background"
-            className="inline-flex min-h-6 w-fit items-center text-sm text-link underline"
+            className="inline-flex min-h-6 w-fit items-center type-body text-link underline"
           >
             {t('listBackgrounds.history')}
           </Link>

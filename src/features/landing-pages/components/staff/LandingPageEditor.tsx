@@ -74,7 +74,8 @@ function ArchiveControl({
 }: LandingPageEditorProps & { state: LandingEditorState }) {
   const { t } = useLandingPageTranslation();
   const [isAsking, setIsAsking] = useState(false);
-  if (page.isArchived) return <p className="m-0 text-sm text-meta">{t('editor.archived')}</p>;
+  if (page.isArchived)
+    return <p className="m-0 type-body text-ink-muted">{t('editor.archived')}</p>;
   if (!isAsking) {
     return (
       <div>
@@ -90,7 +91,7 @@ function ArchiveControl({
       aria-labelledby="landing-archive-question"
       className="flex flex-wrap items-center gap-3"
     >
-      <p id="landing-archive-question" className="m-0 text-body">
+      <p id="landing-archive-question" className="m-0 text-ink-muted">
         {t('editor.archiveQuestion', { slug: page.slug })}
       </p>
       <Button
@@ -125,21 +126,18 @@ export function LandingPageEditor({ page, onClose }: LandingPageEditorProps) {
         <Button variant="text" className="self-start" onClick={onClose}>
           {t('editor.back')}
         </Button>
-        <h2
-          id="landing-editor-heading"
-          className="m-0 font-heading text-[24px] font-bold break-words text-heading"
-        >
+        <h2 id="landing-editor-heading" className="m-0 type-heading break-words text-ink-heading">
           {t('editor.heading', { slug: page.slug, type: t(`types.${page.pageType}`) })}
         </h2>
         <Link
           to={`/c/${page.slug}`}
-          className="inline-flex min-h-6 items-center self-start text-sm text-link underline"
+          className="inline-flex min-h-6 items-center self-start type-body text-link underline"
         >
           {t('editor.openPage', { slug: page.slug })}
         </Link>
       </div>
       {state.loadFailure !== null && <Notice tone="error">{t('loadFailed')}</Notice>}
-      {state.isLoading && <p className="m-0 text-meta">{t('loading')}</p>}
+      {state.isLoading && <p className="m-0 text-ink-muted">{t('loading')}</p>}
       {!state.isLoading && state.loadFailure === null && (
         <LandingEditorForm
           key={`${start.key}-${state.restoreCount}`}

@@ -45,8 +45,8 @@ function BackgroundRow({
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-3 last:border-b-0">
       <span className="flex min-w-0 flex-col">
-        <b className="break-words text-heading">{name}</b>
-        <span className="text-sm text-meta">
+        <b className="break-words text-ink-heading">{name}</b>
+        <span className="type-body text-ink-muted">
           {setBy === null ? colour : t('listBackgrounds.colourSetBy', { colour, handle: setBy })}
         </span>
       </span>
@@ -75,10 +75,7 @@ export function GenreBackgroundRows({ backgrounds, onEdit }: RowsProps) {
       aria-labelledby="genre-backgrounds-heading"
       className="flex flex-col gap-2 rounded-card border border-border bg-surface p-6 shadow-card"
     >
-      <h2
-        id="genre-backgrounds-heading"
-        className="m-0 font-heading text-xl font-bold text-heading"
-      >
+      <h2 id="genre-backgrounds-heading" className="m-0 type-subheading text-ink-heading">
         {t('listBackgrounds.genresHeading')}
       </h2>
       <ul className="m-0 list-none p-0">
@@ -121,10 +118,10 @@ export function TagBackgroundRows({ backgrounds, onEdit }: RowsProps) {
       aria-labelledby="tag-backgrounds-heading"
       className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6 shadow-card"
     >
-      <h2 id="tag-backgrounds-heading" className="m-0 font-heading text-xl font-bold text-heading">
+      <h2 id="tag-backgrounds-heading" className="m-0 type-subheading text-ink-heading">
         {t('listBackgrounds.tagsHeading')}
       </h2>
-      <p className="m-0 text-sm text-body">{t('listBackgrounds.tagsNote')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('listBackgrounds.tagsNote')}</p>
       {tagRows.length > 0 && (
         <ul className="m-0 list-none p-0">
           {tagRows.map((row) => (

@@ -53,8 +53,10 @@ export function DataRequestParentLink({
   if (request.files.length === 0) return null;
   return (
     <div className="flex flex-col gap-2">
-      <h3 className="m-0 text-base font-semibold text-heading">{t('copy.parentLink.heading')}</h3>
-      <p className="m-0 text-body">{line}</p>
+      <h3 className="m-0 type-body font-semibold text-ink-heading">
+        {t('copy.parentLink.heading')}
+      </h3>
+      <p className="m-0 text-ink-muted">{line}</p>
       {request.isOpen && (
         <Button
           variant="secondary"

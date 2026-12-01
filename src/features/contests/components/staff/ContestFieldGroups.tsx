@@ -99,7 +99,7 @@ export function ContestDatesFields({ details, set }: { details: ContestDetails; 
           />
         ))}
       </div>
-      <p className="m-0 text-[13px] text-meta">{t('staff.editor.fields.datesHint')}</p>
+      <p className="m-0 type-meta text-ink-muted">{t('staff.editor.fields.datesHint')}</p>
     </div>
   );
 }

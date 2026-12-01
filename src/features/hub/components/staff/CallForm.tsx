@@ -90,7 +90,7 @@ export function CallForm({ initial, isBusy, onSave, onCancel }: CallFormProps) {
         value={draft.closesOn}
         onChange={(event) => setDraft({ ...draft, closesOn: event.target.value })}
       />
-      <label className="flex min-h-11 items-center gap-3 text-sm text-ink">
+      <label className="flex min-h-11 items-center gap-3 type-body text-ink">
         <input
           type="checkbox"
           className="h-5 w-5 shrink-0"

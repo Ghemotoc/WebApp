@@ -57,7 +57,7 @@ function InviteFields({
         value={values.admits}
         onChange={(event) => onChange({ ...values, admits: event.target.value })}
       />
-      <div className="flex flex-col gap-1.5">
+      <div className="flex flex-col gap-2">
         <Select
           id="invite-expiry"
           label={t('invites.form.expires')}
@@ -119,7 +119,7 @@ export function MakeInviteForm({ isMaking, onMake, onCancel }: MakeInviteFormPro
       noValidate
       aria-label={t('invites.form.label')}
       onSubmit={handleSubmit}
-      className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5 shadow-card"
+      className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6 shadow-card"
     >
       <InviteFields values={values} onChange={setValues} />
       {problem !== null && <Notice tone="error">{problem}</Notice>}

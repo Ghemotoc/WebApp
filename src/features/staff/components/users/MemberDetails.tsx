@@ -126,10 +126,7 @@ export function MemberDetails({ userId, mayAct }: { userId: string; mayAct: bool
 
   return (
     <section aria-labelledby="member-details-heading" className="flex flex-col gap-4">
-      <h2
-        id="member-details-heading"
-        className="m-0 font-heading text-[24px] font-bold text-heading"
-      >
+      <h2 id="member-details-heading" className="m-0 type-heading text-ink-heading">
         {t('users.details.heading')}
       </h2>
       {member.readFailure !== null && (
@@ -159,7 +156,7 @@ export function MemberDetails({ userId, mayAct }: { userId: string; mayAct: bool
           onCancel={() => setOpenDetail(null)}
         />
       )}
-      <p className="m-0 text-sm text-meta">{t('users.details.birthYear')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('users.details.birthYear')}</p>
     </section>
   );
 }

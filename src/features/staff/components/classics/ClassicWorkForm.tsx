@@ -103,7 +103,7 @@ export function ClassicWorkForm({
   return (
     <form
       noValidate
-      className="flex flex-col gap-6 rounded-card border border-border bg-surface p-5"
+      className="flex flex-col gap-6 rounded-card border border-border bg-surface p-6"
       onSubmit={handleSubmit}
     >
       <ClassicAuthorFields
@@ -116,7 +116,7 @@ export function ClassicWorkForm({
       <ClassicStoryFields details={details} onChange={update} />
       <ClassicSourceFields details={details} onChange={update} />
       <section aria-labelledby="classic-check-heading" className="flex flex-col gap-2">
-        <h3 id="classic-check-heading" className="m-0 font-heading text-lg font-bold text-heading">
+        <h3 id="classic-check-heading" className="m-0 type-subheading text-ink-heading">
           {t('classics.check.heading')}
         </h3>
         <FreeMarketsList freeMarkets={check} />

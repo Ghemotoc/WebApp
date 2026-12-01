@@ -31,11 +31,11 @@ function FlagsBody() {
   const read = useClassPointFlags();
   const failure = classPointsStaffFailureOf(read.error);
   if (failure?.failure === 'not_allowed') {
-    return <p className="m-0 text-body">{t('staff.failures.not_allowed')}</p>;
+    return <p className="m-0 text-ink-muted">{t('staff.failures.not_allowed')}</p>;
   }
   if (failure !== null) return <Notice tone="error">{t('staff.failures.unreachable')}</Notice>;
   if (read.data === undefined) return null;
-  if (read.data.length === 0) return <p className="m-0 text-body">{t('staff.empty')}</p>;
+  if (read.data.length === 0) return <p className="m-0 text-ink-muted">{t('staff.empty')}</p>;
   return (
     <ul className="m-0 flex list-none flex-col gap-4 p-0">
       {read.data.map((flag) => (
@@ -54,12 +54,12 @@ export function StaffClassPointsPage() {
   const { t } = useClassPointsTranslation();
   const staff = useTranslation('staff');
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('staff.title')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{staff.t('schoolsTabs.label')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">{t('staff.title')}</h1>
-        <p className="m-0 text-body">{t('staff.intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('staff.title')}</h1>
+        <p className="m-0 text-ink-muted">{t('staff.intro')}</p>
       </div>
       <SchoolsTabs />
       <div className="flex max-w-[1000px] flex-col gap-6">

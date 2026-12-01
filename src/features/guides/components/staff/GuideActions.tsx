@@ -143,7 +143,7 @@ export function GuideActions(props: GuideActionsProps) {
           </Button>
         )}
       </div>
-      <p className="m-0 text-sm text-meta">
+      <p className="m-0 type-body text-ink-muted">
         {mayPublish ? tWebsite('showFromHint') : t('publishHint')}
       </p>
       <EditorFeedback state={state} labelOf={labelOf} />

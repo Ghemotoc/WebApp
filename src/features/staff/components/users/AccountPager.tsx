@@ -50,7 +50,7 @@ export function AccountPager({
       >
         {t('auditLog.newer')}
       </Button>
-      <span className="text-sm text-meta" aria-live="polite">
+      <span className="type-body text-ink-muted" aria-live="polite">
         {pageText}
       </span>
       <Button

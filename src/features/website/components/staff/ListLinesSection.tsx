@@ -47,12 +47,14 @@ function SavedLineRow({ row, onEdit }: { row: ListPageLine; onEdit: () => void }
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-3 last:border-b-0">
       <span className="flex min-w-0 flex-col">
-        <b className="break-words text-heading">{place}</b>
+        <b className="break-words text-ink-heading">{place}</b>
         <span {...languageAttributes(row.language)} className="break-words">
           {row.line}
         </span>
         {row.setBy !== null && (
-          <span className="text-sm text-meta">{t('listLines.setBy', { handle: row.setBy })}</span>
+          <span className="type-body text-ink-muted">
+            {t('listLines.setBy', { handle: row.setBy })}
+          </span>
         )}
       </span>
       <Button
@@ -145,10 +147,10 @@ export function ListLinesSection() {
       aria-labelledby="list-lines-heading"
       className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6 shadow-card"
     >
-      <h2 id="list-lines-heading" className="m-0 font-heading text-xl font-bold text-heading">
+      <h2 id="list-lines-heading" className="m-0 type-subheading text-ink-heading">
         {t('listLines.heading')}
       </h2>
-      <p className="m-0 text-sm text-body">{t('listLines.note')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('listLines.note')}</p>
       {lines.isError && <Notice tone="error">{t('failures.unreachable')}</Notice>}
       <SavedLines
         lines={saved}
@@ -169,7 +171,7 @@ export function ListLinesSection() {
       )}
       <Link
         to="/staff/audit-log?action=website.list_line_set"
-        className="inline-flex min-h-6 w-fit items-center text-sm text-link underline"
+        className="inline-flex min-h-6 w-fit items-center type-body text-link underline"
       >
         {t('listBackgrounds.history')}
       </Link>

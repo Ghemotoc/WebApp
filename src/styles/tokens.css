@@ -564,8 +564,10 @@
   --nav-bar-bg: linear-gradient(rgb(250 248 246 / 0.85), rgb(250 248 246 / 0.85));
 }
 
+/* The staff top bar is frosted Isabelline by day too (staff canvas v12: rgba(250, 248, 246, .85));
+   at night and in high contrast it is the flat staff box colour (set in those blocks below). */
 :root [data-area='staff'] {
-  --nav-bar-bg: var(--lg-float-bg);
+  --nav-bar-bg: linear-gradient(rgb(250 248 246 / 0.85), rgb(250 248 246 / 0.85));
 }
 
 /*
@@ -809,80 +811,97 @@
 }
 
 /*
- * The staff area: its own flat, warm beige look with no purple, so staff always know they are in
- * the admin site (handoff, Staff tab; rulebook 3). StaffLayout puts data-area="staff" on its root,
- * so these values replace the member ones for everything inside it. Cards are flat (no glass) and
- * the background has no colour blobs. At night it is pure black and grey, flat, with amber kept for
- * warnings (staff night, 22 Nov 2026; the block after this one).
+ * The staff area by day looks like the member site (S1-E11-40, STAFF-1; staff redesign approved by
+ * Robert, 27 Nov 2026, 18:36 UTC; staff canvas v12, project/staff.css): the Lilac mist values of the
+ * :root set above, a white page with Isabelline #F4F0EC boxes and the #E4DCD3 edge, white cards and
+ * fields inside a box, plum main buttons and the member text colours. They are written out again
+ * here, so the staff area keeps them whichever look a member picked for themselves in Settings ›
+ * Appearance (a look sets its values on <html>; these sit on the staff root, closer in). What still
+ * tells staff they are in the admin site is the 4 px plum Staff strip on the top bar and the Staff
+ * tag beside the logo (--staff-strip). It replaces the flat beige look of 22 Nov 2026.
+ * StaffLayout puts data-area="staff" on its root. At night staff stay pure black and grey, with
+ * amber kept for warnings (staff night, 22 Nov 2026; the block after this one).
  */
 [data-area='staff'] {
-  /* The staff area's logo is its neutral ink, never purple (handoff, Staff tab). */
-  --logo: #2b2119;
-  /* Ink on a light patch is the same neutral ink in the staff area: no purple there. */
-  --ink-on-light: #2b2119;
-  --paper: #f3ece0;
-  --surface: #fbf8f2;
-  --surface-glass: #fbf8f2;
-  --tint: #ebe2d3;
-  --panel: #ede4d6;
-  --panel-border: #d8ccb9;
-  --nav-glass: #fbf8f2;
-  --glass-border: #e2d7c6;
-  --glass-highlight: rgba(255, 255, 255, 0.6);
-  --field: #fffdf9;
+  --logo: #2a0e33;
+  --ink-on-light: #2a0e33;
+  --paper: #ffffff;
+  --surface: #f4f0ec;
+  --surface-glass: #f4f0ec;
+  --surface-box: #f4f0ec;
+  --surface-box-solid: #f4f0ec;
+  --surface-box-inner: #ffffff;
+  --line-box: #e4dcd3;
+  --tint: #ebe3f7;
+  --panel: #eee8f7;
+  --panel-border: #d9cdea;
+  --nav-glass: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --glass-highlight: transparent;
+  /* A field is plain white, inside a box or on the page (staff canvas: --field #FFFFFF). */
+  --field: #ffffff;
 
-  --ink: #2b2119;
-  --heading: #2b2119;
-  /* Staff muted text #4F443A by day (canvas v38 contrast audit, Robert via DESIGN, 20 Nov 2026, 21:03 UTC; CALM-1b); staff stays flat beige. */
-  --body: #4f443a;
-  --meta: #4f443a;
-  --eyebrow: #141114;
-  --link: #2b2119;
-  --link-hover: #000000;
+  --ink: #24133a;
+  --heading: #2a0e33;
+  --body: #4a3e60;
+  --meta: #4a3e60;
+  --eyebrow: #2a0e33;
+  --link: #3d4290;
+  --link-hover: #2a0e33;
   --destructive: #a3122a;
 
-  --primary: #1f1a16;
+  --primary: #48125d;
   --on-primary: #ffffff;
-  --chip-on: #2b2119;
+  --chip-on: #48125d;
   --chip-on-text: #ffffff;
-  --accent: #2b2119;
-  --accent-deep: #000000;
-  /* The thread follows the staff accent: set again here, because the one on <html> was already
-     worked out from the member accent before it reached this element. */
+  --accent: #672786;
+  --accent-deep: #2a0e33;
   --thread: var(--accent);
-  --plum-from: #2b2119;
-  --plum-to: #1f1a16;
+  /* The one main button: flat plum, violet on hover and press, white text (staff canvas). */
+  --plum-from: #48125d;
+  --plum-to: #48125d;
   --on-plum: #ffffff;
-  --plum-hover-from: #4b423c;
-  --plum-hover-to: #413c39;
+  --plum-hover-from: #672786;
+  --plum-hover-to: #672786;
+  --quiet-pressed-bg: var(--plum-to);
+  --quiet-pressed-hover: var(--plum-hover-to);
+  --quiet-pressed-text: var(--on-plum);
 
-  --border: #ddd1bf;
-  --hairline: #e9dfcf;
-  --control-border: #8a7b6b;
-  --dashed-border: #b5a793;
-  --focus-ring: #2b2119;
+  --border: #d9cdea;
+  --hairline: #e8e0f3;
+  --control-border: #725f88;
+  --dashed-border: #b3a5c8;
+  --focus-ring: #48125d;
   --focus-halo: rgba(255, 255, 255, 0.9);
 
-  --info-bg: #ebe2d3;
-  --info-border: #cbbba3;
-  --info-text: #3d3128;
-  --pill-plum-bg: #ebe2d3;
-  --pill-plum-border: #cbbba3;
-  --pill-plum-text: #3d3128;
-  --pill-neutral-bg: #ede4d6;
-  --pill-neutral-border: #d0c3b0;
-  --pill-neutral-text: #4a3e34;
+  --info-bg: #ebe3f7;
+  --info-border: #c4b3e0;
+  --info-text: #3a2a5a;
+  --pill-plum-bg: #ebe3f7;
+  --pill-plum-border: #c4b3e0;
+  --pill-plum-text: #48125d;
+  --pill-neutral-bg: #eeeaf3;
+  --pill-neutral-border: #d3cbdc;
+  --pill-neutral-text: #4a3d5c;
 
-  --progress-from: #2b2119;
-  --progress-to: #b5a793;
+  --progress-from: var(--accent);
+  --progress-to: var(--accent);
+
+  /* The Staff strip along the top of the top bar and the Staff tag beside the logo (S1-E11-40). */
+  --staff-strip: #48125d;
+  --on-staff-strip: #ffffff;
 }
 
 [data-theme='night'] [data-area='staff'] {
+  --nav-bar-bg: linear-gradient(var(--surface), var(--surface));
   /* Staff at night: pure black and grey, flat, desktop only (staff night design files, DESIGN,
      22 Nov 2026; approved by Robert 22 Nov 2026, 05:54 UTC: "I like how it looks in dark"). There
      is no cobalt and no other hue: the main button is the near-white fill with dark text, cards
      are three steps of grey on a black page, nothing casts a shadow, and the one colour left is
      amber #FFC98A, kept for warnings and anything destructive so it still stands out. */
+  /* The Staff strip and tag at night: grey with black text (staff canvas v12). */
+  --staff-strip: #8e8e94;
+  --on-staff-strip: #000000;
   --logo: #f5f5f5;
   --paper: #000000;
   /* No galaxy here, so the phone's bars keep the flat page colour (CALM-1). */
@@ -1300,6 +1319,22 @@
 /* The staff area at high contrast: the same plain white, with black where members have their
    theme's accent, so it still has no purple (handoff, Staff tab; CONTRAST-1). */
 [data-contrast='more'] [data-area='staff'] {
+  --nav-bar-bg: linear-gradient(var(--surface), var(--surface));
+  --staff-strip: #000000;
+  --on-staff-strip: #ffffff;
+  /* The staff day block sets these on the staff root too, so high contrast sets them back to its
+     plain boxes (S1-E11-40). */
+  --ink-on-light: #000000;
+  --surface-box: var(--surface);
+  --surface-box-solid: var(--surface);
+  --surface-box-inner: var(--surface-box);
+  --line-box: var(--border);
+  /* Declared again here so they follow this block's black, not the colours worked out above. */
+  --tab-current: var(--link);
+  --thread: var(--accent);
+  --quiet-pressed-bg: var(--plum-to);
+  --quiet-pressed-hover: var(--plum-hover-to);
+  --quiet-pressed-text: var(--on-plum);
   --logo: #000000;
   --paper: #ffffff;
   --surface: #ffffff;
@@ -1356,6 +1391,8 @@
 
 /* The staff area at high contrast at night: plain black, as for members. */
 [data-contrast='more'][data-theme='night'] [data-area='staff'] {
+  --staff-strip: #ffffff;
+  --on-staff-strip: #000000;
   --logo: #ffffff;
   --paper: #000000;
   --browser-bar: #000000;

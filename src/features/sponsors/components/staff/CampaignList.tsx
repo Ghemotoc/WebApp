@@ -58,11 +58,11 @@ function CampaignRow({ campaign }: { campaign: StaffCampaign }) {
         >
           {campaign.name === '' ? t('campaigns.unnamed') : campaign.name}
         </Link>
-        <div className="text-meta">{campaign.sponsor_name}</div>
+        <div className="text-ink-muted">{campaign.sponsor_name}</div>
       </td>
-      <td className="py-3 pr-4 text-body">{t(`placements.${campaign.placement}`)}</td>
-      <td className="py-3 pr-4 text-body">{matchesInWords(campaign)}</td>
-      <td className="py-3 pr-4 text-body">{datesInWords(campaign)}</td>
+      <td className="py-3 pr-4 text-ink-muted">{t(`placements.${campaign.placement}`)}</td>
+      <td className="py-3 pr-4 text-ink-muted">{matchesInWords(campaign)}</td>
+      <td className="py-3 pr-4 text-ink-muted">{datesInWords(campaign)}</td>
       <td className="py-3">
         <InfoPill tone={statusTones[status] ?? 'neutral'}>{t(`states.${status}`)}</InfoPill>
       </td>
@@ -77,14 +77,14 @@ function CampaignRow({ campaign }: { campaign: StaffCampaign }) {
  */
 export function CampaignList({ campaigns }: { campaigns: StaffCampaign[] }) {
   const { t } = useSponsorTranslation();
-  if (campaigns.length === 0) return <p className="m-0 text-body">{t('campaigns.empty')}</p>;
+  if (campaigns.length === 0) return <p className="m-0 text-ink-muted">{t('campaigns.empty')}</p>;
   const columns = ['name', 'placement', 'matches', 'dates', 'status'] as const;
   return (
     <div className="overflow-x-auto" role="region" aria-label={t('campaigns.heading')} tabIndex={0}>
-      <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+      <table className="w-full min-w-[640px] border-collapse text-left type-body">
         <caption className="sr-only">{t('campaigns.heading')}</caption>
         <thead>
-          <tr className="text-meta">
+          <tr className="text-ink-muted">
             {columns.map((column) => (
               <th key={column} scope="col" className="pr-4 pb-2 font-semibold">
                 {t(`campaigns.columns.${column}`)}

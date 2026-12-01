@@ -116,10 +116,10 @@ function WideTable({ accounts, emailOf }: RowsProps) {
   const { plainHeadings, plainCells } = useColumns();
   const headingClass = 'py-2 pr-4 font-semibold';
   return (
-    <table className="hidden w-full border-collapse text-sm lg:table">
+    <table className="hidden w-full border-collapse type-body lg:table">
       <caption className="sr-only">{t('users.list.heading')}</caption>
       <thead>
-        <tr className="border-b border-border text-left text-meta">
+        <tr className="border-b border-border text-left text-ink-muted">
           <th scope="col" className={headingClass}>
             {t('users.columns.account')}
           </th>
@@ -139,16 +139,16 @@ function WideTable({ accounts, emailOf }: RowsProps) {
       <tbody>
         {accounts.map((account) => (
           <tr key={account.userId} className="border-b border-border align-top">
-            <td className="py-2.5 pr-4">
+            <td className="py-3 pr-4">
               <AccountCell account={account} />
             </td>
-            <td className="py-2.5 pr-4">{emailOf(account)}</td>
+            <td className="py-3 pr-4">{emailOf(account)}</td>
             {plainCells(account).map((cell, index) => (
-              <td key={plainHeadings[index]} className="py-2.5 pr-4">
+              <td key={plainHeadings[index]} className="py-3 pr-4">
                 {cell}
               </td>
             ))}
-            <td className="py-2.5 pr-4">
+            <td className="py-3 pr-4">
               <StatusCell account={account} />
             </td>
           </tr>

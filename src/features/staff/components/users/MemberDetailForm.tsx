@@ -127,7 +127,7 @@ export function MemberDetailForm({
   const [value, setValue] = useState(currentValue);
   return (
     <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4">
-      <p className="m-0 text-body">{t(`users.details.explain.${detail}`)}</p>
+      <p className="m-0 text-ink-muted">{t(`users.details.explain.${detail}`)}</p>
       <ValueField detail={detail} value={value} onChange={setValue} />
       <ReasonForm
         id={`member-detail-reason-${detail}`}
