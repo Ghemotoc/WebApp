@@ -4587,5 +4587,31 @@
   "missing": 72,
   "characters": 21652720,
   "words": 4514718
- }
+ },
+ "removed_after_review": [
+  {
+   "id": "fa-divan-of-parvin-e-tesami-scan",
+   "reason": "first published 1935: breaks the rule (first published before 1931)"
+  },
+  {
+   "id": "fa-the-blind-owl",
+   "reason": "first published 1936: breaks the rule (first published before 1931)"
+  },
+  {
+   "id": "fa-three-drops-of-blood",
+   "reason": "first published 1932: breaks the rule (first published before 1931)"
+  },
+  {
+   "id": "fa-divan-of-bahar-volume-1-scan",
+   "reason": "first published 1956: breaks the rule (first published before 1931)"
+  },
+  {
+   "id": "fa-another-birth",
+   "reason": "author died 1967 and first published 1964: breaks the rule (died 1955 or earlier, published before 1931)"
+  },
+  {
+   "id": "fa-divan-e-shams-ghazals-index-of-14-parts",
+   "reason": "only 4 of the 14 parts (21,547 words) came down; the whole ghazals run to far more"
+  }
+ ]
 }

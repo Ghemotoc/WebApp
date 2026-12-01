@@ -2447,5 +2447,19 @@
   "missing": 140,
   "characters": 9174811,
   "words": 1598971
- }
+ },
+ "removed_after_review": [
+  {
+   "id": "ar-the-will-to-live",
+   "reason": "first published 1933: breaks the rule (author died 1955 or earlier AND first published before 1931)"
+  },
+  {
+   "id": "ar-the-ruins",
+   "reason": "first published 1934: breaks the rule (first published before 1931)"
+  },
+  {
+   "id": "ar-the-book-of-ethics",
+   "reason": "only a 411-word fragment came down, not the whole book"
+  }
+ ]
 }
