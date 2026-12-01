@@ -1,10 +1,14 @@
 id,reason
-ar-the-will-to-live,first published 1933: breaks the rule (author died 1955 or earlier AND first published before 1931)
-ar-the-ruins,first published 1934: breaks the rule (first published before 1931)
-fa-divan-of-parvin-e-tesami-scan,first published 1935: breaks the rule (first published before 1931)
-fa-the-blind-owl,first published 1936: breaks the rule (first published before 1931)
-fa-three-drops-of-blood,first published 1932: breaks the rule (first published before 1931)
-fa-divan-of-bahar-volume-1-scan,first published 1956: breaks the rule (first published before 1931)
-fa-another-birth,"author died 1967 and first published 1964: breaks the rule (died 1955 or earlier, published before 1931)"
-ar-the-book-of-ethics,"only a 411-word fragment came down, not the whole book"
-fa-divan-e-shams-ghazals-index-of-14-parts,"only 4 of the 14 parts (21,547 words) came down; the whole ghazals run to far more"
+ar-the-will-to-live,removed after review: first published 1933
+ar-the-ruins,removed after review: first published 1934
+ar-the-book-of-ethics,removed after review: only a 411-word fragment (the contents list) came down
+fa-divan-of-parvin-e-tesami-scan,removed after review: first published 1935
+fa-the-blind-owl,removed after review: first published 1936
+fa-three-drops-of-blood,removed after review: first published 1932
+fa-divan-of-bahar-volume-1-scan,removed after review: first published 1956
+fa-another-birth,"removed after review: author died 1967, first published 1964"
+fa-divan-e-shams-ghazals-index-of-14-parts,removed after review: only 4 of the 14 parts came down
+fa-the-shahnameh-book-of-kings,"the pages under شاهنامه name no edition, so its editor can't be checked, and their 223 parts are not in any contents list (reading order unknown)"
+fa-the-shahnameh-turner-macan-edition,"Wikisource marks it unfinished: 74 parts, the opening up to Manuchehr only"
+fa-the-shahnameh-jules-mohl-edition,"Wikisource marks it unfinished, and 278 parts are not in its contents list, so the reading order is unknown (printing of 1345/1354 SH: Mohl's text, d. 1876, with his preface translated by Jahangir Afkari, whose dates were not checked)"
+ar-diwan-of-al-khansa,the 1930 printing on Wikisource also holds Hatim al-Ta'i's diwan (and an introduction); it needs splitting by hand before al-Khansa's poems can go on their own

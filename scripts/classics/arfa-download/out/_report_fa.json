@@ -246,20 +246,6 @@
    "old_built"
   ],
   [
-   "fa-bustan-the-orchard",
-   9,
-   250395,
-   48777,
-   "old_short"
-  ],
-  [
-   "fa-saadi-ghazals",
-   17,
-   516688,
-   100819,
-   "old_built"
-  ],
-  [
    "fa-divan-of-salman-savoji-ghazals",
    8,
    237430,
@@ -1245,6 +1231,34 @@
    908,
    195,
    "old_short"
+  ],
+  [
+   "fa-golestan-the-rose-garden",
+   9,
+   168605,
+   35488,
+   "kolliyat"
+  ],
+  [
+   "fa-bustan-the-orchard",
+   8,
+   231538,
+   46378,
+   "kolliyat"
+  ],
+  [
+   "fa-saadi-ghazals",
+   17,
+   486658,
+   95070,
+   "kolliyat"
+  ],
+  [
+   "fa-saadi-treatises",
+   4,
+   73835,
+   15527,
+   "kolliyat"
   ]
  ],
  "short": [
@@ -1252,21 +1266,6 @@
    "fa-the-ruba-iyat-of-omar-khayyam",
    "نادره ایام حکیم عمر خیام/خیام و مأخذهای عربی: 8782 words on the page, 8783 came out; first difference after «التعظیم و یجلسه معه علی سریره»: source «وحُکیَ», pack «و حُکیَ»; نادره ایام حکیم عمر خیام/مقایسه خیام با اماثل و اقران: 11343 words on the page, 11333 came out; first difference after «شبهه میکند و از خود می‌پرسد»: source «ب أیوجد فی‌الوری نفر طهاری ام الا قوام کلّهم رجوس», pack «»",
    "رباعیات خیام"
-  ],
-  [
-   "fa-collected-works-of-saadi-kolliyat",
-   "extra pass, 1 Dec 2026: only edition on fa.wikisource is Foroughi's (Brukhim, 1316-1320 SH, 1937-41), after 1930",
-   "کلیات سعدی"
-  ],
-  [
-   "fa-golestan-the-rose-garden",
-   "extra pass, 1 Dec 2026: no pre-1931 edition on fa.wikisource: Qarib 1310 SH (1931/32), Foroughi 1316 SH (1937), Nafisi 1341 SH (1962)",
-   "گلستان"
-  ],
-  [
-   "fa-saadi-admonitions-mava-ez",
-   "181 parts under کلیات سعدی/مواعظ are not in its contents list and their order is unknown",
-   "کلیات سعدی/مواعظ"
   ],
   [
    "fa-the-conference-of-the-birds-mantiq-al-tayr",
@@ -1329,24 +1328,64 @@
    "باباطاهر/دوبیتی‌ها"
   ],
   [
-   "fa-the-shahnameh-book-of-kings",
-   "extra pass, 1 Dec 2026: no usable edition: the pages under شاهنامه name no edition; the only pre-1931 edition on fa.wikisource (Turner Macan, 1829) holds only the opening, to Manuchehr",
-   "شاهنامه"
-  ],
-  [
-   "fa-the-shahnameh-turner-macan-edition",
-   "extra pass, 1 Dec 2026: Wikisource marks it unfinished: 74 parts, the opening up to Manuchehr only",
-   "شاهنامه (تصحیح ترنر ماکان)"
-  ],
-  [
-   "fa-the-shahnameh-jules-mohl-edition",
-   "extra pass, 1 Dec 2026: edition printed 1345/1354 SH (1966/1975), after 1930; also marked unfinished",
-   "شاهنامه (تصحیح ژول مل)"
-  ],
-  [
    "fa-the-hamzanama-romance-of-amir-hamza",
    "no author death year (anonymous)",
    "حمزه‌نامه"
+  ],
+  [
+   "fa-divan-of-parvin-e-tesami-scan",
+   "held back: removed after review: first published 1935",
+   ""
+  ],
+  [
+   "fa-the-blind-owl",
+   "held back: removed after review: first published 1936",
+   ""
+  ],
+  [
+   "fa-three-drops-of-blood",
+   "held back: removed after review: first published 1932",
+   ""
+  ],
+  [
+   "fa-divan-of-bahar-volume-1-scan",
+   "held back: removed after review: first published 1956",
+   ""
+  ],
+  [
+   "fa-another-birth",
+   "held back: removed after review: author died 1967, first published 1964",
+   ""
+  ],
+  [
+   "fa-divan-e-shams-ghazals-index-of-14-parts",
+   "held back: removed after review: only 4 of the 14 parts came down",
+   ""
+  ],
+  [
+   "fa-the-shahnameh-book-of-kings",
+   "held back: no usable edition: the pages under شاهنامه name no edition; the only pre-1931 edition on fa.wikisource (Turner Macan, 1829) holds only the opening, to Manuchehr",
+   ""
+  ],
+  [
+   "fa-the-shahnameh-turner-macan-edition",
+   "held back: Wikisource marks it unfinished: 74 parts, the opening up to Manuchehr only",
+   ""
+  ],
+  [
+   "fa-the-shahnameh-jules-mohl-edition",
+   "held back: Wikisource marks it unfinished, and 278 parts are not in its contents list, so the reading order is unknown (printing of 1345/1354 SH: Mohl's text, d. 1876, with his preface translated by Jahangir Afkari, whose dates were not checked)",
+   ""
+  ],
+  [
+   "fa-collected-works-of-saadi-kolliyat",
+   "packed as its parts instead (Golestan, Bustan, ghazals, Mava'ez, treatises)",
+   ""
+  ],
+  [
+   "fa-saadi-admonitions-mava-ez",
+   "164 parts under کلیات سعدی/مواعظ are not in its contents list and their order is unknown",
+   "کلیات سعدی/مواعظ"
   ]
  ],
  "missing": [
@@ -2566,20 +2605,44 @@
    "navigation": 499,
    "pages_left_out_or_moved": [
     [
-     "گلستان/باب دوّم",
-     "repeats گلستان/باب دوم (a redirect)"
+     "کلیات سعدی/گلستان/مقدمه",
+     "Foroughi's introduction"
     ],
     [
-     "گلستان/باب سوّم",
-     "repeats گلستان/باب سوم (a redirect)"
+     "کلیات سعدی/گلستان/نسخ بدل",
+     "Foroughi's variant readings"
+    ],
+    [
+     "کلیات سعدی/گلستان/فهرست اسامی",
+     "index of names"
     ]
    ]
   },
   "fa-bustan-the-orchard": {
-   "header": 10467,
+   "header": 10067,
    "footnotes": 990,
-   "navigation": 649,
+   "navigation": 11,
    "pages_left_out_or_moved": [
+    [
+     "کلیات سعدی/بوستان/مقدمه",
+     "Foroughi's introduction"
+    ],
+    [
+     "کلیات سعدی/بوستان/لغات سخت",
+     "Foroughi's glossary"
+    ],
+    [
+     "کلیات سعدی/بوستان/توضیح بعضی ابیات",
+     "Foroughi's notes on some verses"
+    ],
+    [
+     "کلیات سعدی/بوستان/فهرست باب‌ها",
+     "contents"
+    ],
+    [
+     "کلیات سعدی/بوستان/فهرست حکایت‌ها",
+     "contents"
+    ],
     [
      "کلیات سعدی/بوستان/دیباچه",
      "contents page"
@@ -2627,49 +2690,81 @@
    ]
   },
   "fa-saadi-ghazals": {
-   "header": 27657,
-   "footnotes": 1944,
+   "header": 27306,
+   "footnotes": 1936,
    "navigation": 30,
    "pages_left_out_or_moved": [
     [
-     "کلیات سعدی/غزلیات/ملحقات",
-     "repeats کلیات سعدی/غزلیات/فهرست غزلیات (a redirect)"
+     "کلیات سعدی/غزلیات/ابیات ساقط",
+     "Foroughi's list of verses missing from manuscripts"
     ],
     [
-     "کلیات سعدی/غزلیات/جانان هزاران آفرین بر جانت از سر تا قدم",
-     "repeats کلیات سعدی/غزلیات/جانا هزاران آفرین بر جانت از سر تا قدم (a redirect)"
+     "کلیات سعدی/غزلیات/تجدید نظر",
+     "Foroughi's corrections"
     ],
     [
-     "کلیات سعدی/غزلیات/هزار عهد کردم که گرد عشق نگردم",
-     "repeats کلیات سعدی/غزلیات/هزار جهد کردم که گرد عشق نگردم (a redirect)"
+     "کلیات سعدی/غزلیات/شرح بعضی لغات",
+     "Foroughi's glossary"
+    ],
+    [
+     "کلیات سعدی/غزلیات/نام‌های خاص",
+     "index of names"
+    ],
+    [
+     "کلیات سعدی/غزلیات/غلطنامه",
+     "errata"
+    ],
+    [
+     "کلیات سعدی/غزلیات/مقدمه",
+     "Foroughi's introduction"
     ],
     [
      "کلیات سعدی/غزلیات/فهرست غزلیات",
-     "editor's or contents page"
+     "contents"
+    ],
+    [
+     "کلیات سعدی/غزلیات/ملحقات",
+     "repeats کلیات سعدی/غزلیات/فهرست غزلیات (a redirect)"
     ]
-   ],
-   "contents_page_text": [
-    30,
-    "غزلیّات سعدی طیبّات، بدایع، خواتیم، غزلیّات قدیم، ترجیعات، ملمعات، رباعیات از روی نسخه‌های قدیم موجود در دنیا باهتمام جناب آقای محمدعلی فروغی حقّ طبع محفوظ کتاب"
    ]
   },
   "fa-saadi-admonitions-mava-ez": {
-   "header": 9701,
-   "footnotes": 802,
+   "header": 9540,
+   "footnotes": 798,
    "navigation": 265,
    "pages_left_out_or_moved": [
     [
-     "کلیات سعدی/مواعظ/لحی الله بعض الناس یاتی جهالة",
-     "repeats کلیات سعدی/مواعظ/الحی الله بعض الناس یاتی جهالة (a redirect)"
+     "کلیات سعدی/مواعظ/مقدمه",
+     "Foroughi's introduction"
+    ],
+    [
+     "کلیات سعدی/مواعظ/شرح حال سعدی",
+     "Foroughi's life of Saadi"
+    ],
+    [
+     "کلیات سعدی/مواعظ/تجدید نظر",
+     "Foroughi's corrections"
+    ],
+    [
+     "کلیات سعدی/مواعظ/ابیات ساقط",
+     "Foroughi's list of verses missing from manuscripts"
+    ],
+    [
+     "کلیات سعدی/مواعظ/نام‌های خاص",
+     "index of names"
+    ],
+    [
+     "کلیات سعدی/مواعظ/غلطنامه",
+     "errata"
     ],
     [
      "کلیات سعدی/مواعظ/ملحقات",
      "repeats کلیات سعدی/مواعظ/قصاید عربی (a redirect)"
+    ],
+    [
+     "کلیات سعدی/مواعظ/لحی الله بعض الناس یاتی جهالة",
+     "repeats کلیات سعدی/مواعظ/الحی الله بعض الناس یاتی جهالة (a redirect)"
     ]
-   ],
-   "contents_page_text": [
-    34,
-    "مواعظ سعدی قصاید فارس و عربی، غزلیّات عرفانی کتاب نصیحةالملوک، مجالس و غیره از روی نسخه‌های قدیم موجود در دنیا باهتمام جناب آقای محمدعلی فروغی حقّ طبع محفوظ ۱۳۲"
    ]
   },
   "fa-divan-of-salman-savoji-ghazals": {
@@ -3920,6 +4015,12 @@
     167,
     "تولّدی دیگر ۱۳۳۸ تا ۱۳۴۲ فروُغ فرّخ‌زاد انتشارات مُروارید این کتاب در چاپ مسطح شرکت سهامی افست به‌طبع رسید. از انتشارات مروارید و خانه کتاب خانهٔ کتاب و انتشارا"
    ]
+  },
+  "fa-saadi-treatises": {
+   "header": 1230,
+   "footnotes": 215,
+   "navigation": 99,
+   "pages_left_out_or_moved": []
   }
  },
  "reused_old_text": [
@@ -4533,6 +4634,18 @@
   },
   "fa-another-birth": {
    "match": "yes"
+  },
+  "fa-golestan-the-rose-garden": {
+   "match": "yes"
+  },
+  "fa-saadi-admonitions-mava-ez": {
+   "match": "no",
+   "first_difference": [
+    "164 parts under کلیات سعدی/مواعظ are not in its contents list and their order is unknown"
+   ]
+  },
+  "fa-saadi-treatises": {
+   "match": "yes"
   }
  },
  "old_works_dropped": [
@@ -4540,36 +4653,10 @@
   "fa-the-shahnameh-turner-macan-edition"
  ],
  "summary": {
-  "built": 178,
-  "short": 26,
+  "built": 180,
+  "short": 25,
   "missing": 72,
-  "characters": 21207547,
-  "words": 4423557
- },
- "removed_after_review": [
-  {
-   "id": "fa-divan-of-parvin-e-tesami-scan",
-   "reason": "first published 1935: breaks the rule (first published before 1931)"
-  },
-  {
-   "id": "fa-the-blind-owl",
-   "reason": "first published 1936: breaks the rule (first published before 1931)"
-  },
-  {
-   "id": "fa-three-drops-of-blood",
-   "reason": "first published 1932: breaks the rule (first published before 1931)"
-  },
-  {
-   "id": "fa-divan-of-bahar-volume-1-scan",
-   "reason": "first published 1956: breaks the rule (first published before 1931)"
-  },
-  {
-   "id": "fa-another-birth",
-   "reason": "author died 1967 and first published 1964: breaks the rule (died 1955 or earlier, published before 1931)"
-  },
-  {
-   "id": "fa-divan-e-shams-ghazals-index-of-14-parts",
-   "reason": "only 4 of the 14 parts (21,547 words) came down; the whole ghazals run to far more"
-  }
- ]
+  "characters": 21401104,
+  "words": 4466424
+ }
 }

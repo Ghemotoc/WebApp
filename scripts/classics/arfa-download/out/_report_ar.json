@@ -610,11 +610,6 @@
    "المعلقات"
   ],
   [
-   "ar-diwan-of-al-khansa",
-   "held back: the 1930 printing on Wikisource also holds Hatim al-Ta'i's diwan (and an introduction); it needs splitting by hand before al-Khansa's poems can go on their own",
-   "ديوان الخنساء (مطبعة التقدم، 1930)"
-  ],
-  [
    "ar-al-hamasa",
    "Wikisource marks the work as not finished (only part is transcribed)",
    "ديوان الحماسة"
@@ -733,6 +728,26 @@
    "ar-comparing-the-poets",
    "Wikisource marks the work as not finished (only part is transcribed)",
    "الموازنة بين الشعراء"
+  ],
+  [
+   "ar-the-will-to-live",
+   "held back: removed after review: first published 1933",
+   ""
+  ],
+  [
+   "ar-the-ruins",
+   "held back: removed after review: first published 1934",
+   ""
+  ],
+  [
+   "ar-the-book-of-ethics",
+   "held back: removed after review: only a 411-word fragment (the contents list) came down",
+   ""
+  ],
+  [
+   "ar-diwan-of-al-khansa",
+   "held back: the 1930 printing on Wikisource also holds Hatim al-Ta'i's diwan (and an introduction); it needs splitting by hand before al-Khansa's poems can go on their own",
+   ""
   ]
  ],
  "missing": [
@@ -2424,21 +2439,7 @@
   "built": 86,
   "short": 29,
   "missing": 140,
-  "characters": 9158390,
+  "characters": 9158399,
   "words": 1596990
- },
- "removed_after_review": [
-  {
-   "id": "ar-the-will-to-live",
-   "reason": "first published 1933: breaks the rule (author died 1955 or earlier AND first published before 1931)"
-  },
-  {
-   "id": "ar-the-ruins",
-   "reason": "first published 1934: breaks the rule (first published before 1931)"
-  },
-  {
-   "id": "ar-the-book-of-ethics",
-   "reason": "only a 411-word fragment came down, not the whole book"
-  }
- ]
+ }
 }

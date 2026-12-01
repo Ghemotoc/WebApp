@@ -473,7 +473,9 @@ def link_order(record, pages):
                     if own:
                         walk(target, target_html)
     walk(record["title"], record["html"])
-    leftovers = [page for page in pages if page["title"] not in seen]
+    # A part under another spelling with the same text ("باب دوّم" beside "باب دوم") is a redirect twin.
+    placed_texts = {text_key(page) for page in order}
+    leftovers = [page for page in pages if page["title"] not in seen and text_key(page) not in placed_texts]
     return order, leftovers
 
 
@@ -540,14 +542,14 @@ HELD_BACK = {
     "fa-divan-of-bahar-volume-1-scan": "removed after review: first published 1956",
     "fa-another-birth": "removed after review: author died 1967, first published 1964",
     "fa-divan-e-shams-ghazals-index-of-14-parts": "removed after review: only 4 of the 14 parts came down",
-    # Edition rule (coordinator for Robert, 1 Dec 2026): only an edition first published before 1931.
-    "fa-the-shahnameh-book-of-kings": "no usable edition: the pages under شاهنامه name no edition; the only pre-1931 "
-                                      "edition on fa.wikisource (Turner Macan, 1829) holds only the opening, to Manuchehr",
+    # Shahnameh (extra pass, 1 Dec 2026). Edition rule (research notes, 30 Nov 2026): the author and any
+    # named editor of the edition died in 1955 or earlier. Saadi's Kolliyat is built by tools/saadi_ws.py.
+    "fa-the-shahnameh-book-of-kings": "the pages under شاهنامه name no edition, so its editor can't be checked, and their "
+                                      "223 parts are not in any contents list (reading order unknown)",
     "fa-the-shahnameh-turner-macan-edition": "Wikisource marks it unfinished: 74 parts, the opening up to Manuchehr only",
-    "fa-the-shahnameh-jules-mohl-edition": "edition printed 1345/1354 SH (1966/1975), after 1930; also marked unfinished",
-    "fa-golestan-the-rose-garden": "no pre-1931 edition on fa.wikisource: Qarib 1310 SH (1931/32), Foroughi 1316 SH (1937), "
-                                   "Nafisi 1341 SH (1962)",
-    "fa-collected-works-of-saadi-kolliyat": "only edition on fa.wikisource is Foroughi's (Brukhim, 1316-1320 SH, 1937-41), after 1930",
+    "fa-the-shahnameh-jules-mohl-edition": "Wikisource marks it unfinished, and 278 parts are not in its contents list, so "
+                                           "the reading order is unknown (printing of 1345/1354 SH: Mohl's text, d. 1876, with "
+                                           "his preface translated by Jahangir Afkari, whose dates were not checked)",
     "ar-diwan-of-al-khansa": "the 1930 printing on Wikisource also holds Hatim al-Ta'i's diwan (and an introduction); "
                              "it needs splitting by hand before al-Khansa's poems can go on their own",
 }

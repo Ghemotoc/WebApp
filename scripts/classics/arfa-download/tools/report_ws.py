@@ -28,6 +28,15 @@ def main(languages):
     if left_path.exists():
         for row in csv.DictReader(open(left_path, encoding="utf-8")):
             left_out[row["id"]] = row["reason"]
+    # Works held back by hand (build_ws.HELD_BACK: removed after review, edition reasons) join the
+    # left-out list beside the works with no loadable research row.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import build_ws
+    with open(left_path, "a", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        for work_id, reason in build_ws.HELD_BACK.items():
+            if work_id not in left_out:
+                writer.writerow([work_id, reason])
     for language in languages:
         built = json.load(open(HERE / "work" / "built" / f"_report_{language}.json"))
         packed = {json.loads(line)["id"] for line in gzip.open(HERE / "out" / f"{language}.jsonl.gz", "rt", encoding="utf-8")}
