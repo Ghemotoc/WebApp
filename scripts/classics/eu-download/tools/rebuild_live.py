@@ -19,6 +19,7 @@ import convert_se, convert_ws
 from clean_packs import clean_work
 import live_blocks
 import live_fixes
+from build_eu import DROP_SUBPAGES
 from mdtools import group_small, split_long
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -95,12 +96,25 @@ def rebuild_se(path, live_set, part_word, live_titles):
     return out
 
 
-def rebuild_ws(path, work, part_word):
-    """Rebuild a Wikisource work from its saved pages with the same converter the packs use."""
+def needs_whole_text(work_id):
+    """True when a live-additions.csv row for this work takes its chapter from a "whole text" page."""
+    rows = csv.DictReader(open(ADDITIONS, encoding="utf-8"))
+    return any(row["id"] == work_id and DROP_SUBPAGES.match(row["rebuilt_title"].split(",")[0].strip())
+               for row in rows)
+
+
+def rebuild_ws(path, work, part_word, keep_whole_text=False):
+    """Rebuild a Wikisource work from its saved pages with the same converter the packs use.
+
+    keep_whole_text keeps a "whole text" subpage (left out by default, as the packs leave it out).
+    """
     record = json.load(gzip.open(path, "rt", encoding="utf-8"))
     record = {**record, "html": record["main"]["html"], "keep_main_text": True}
     if record.get("subpages"):
-        record["subpages"] = [{"title": s["title"], "html": s["html"]} for s in record["subpages"]]
+        # A "whole text" subpage repeats every chapter on one page; the packs leave it out
+        # (build_eu.DROP_SUBPAGES), so the rebuild does too and each chapter finds its twin.
+        record["subpages"] = [{"title": s["title"], "html": s["html"]} for s in record["subpages"]
+                              if keep_whole_text or not DROP_SUBPAGES.match(s["title"].split("/")[-1].strip())]
     from clean_packs import chapter_kind, clean_work
     chapters = [{"title": title, "body": body, "kind": chapter_kind(title)}
                 for title, body in convert_ws.convert(record, work["title"], part_word)]
@@ -120,12 +134,16 @@ def merge_ws(live_chapters, rebuilt, source_set):
     """
     def key(title):
         return re.sub(r"\W+", " ", (title or "").lower()).strip()
-    by_title = {key(chapter["title"]): chapter for chapter in rebuilt}
+    # Titles can repeat ("01" in each part of Madame Bovary), so each title keeps its chapters in
+    # order and a live chapter takes the first one with that title not yet taken.
+    by_title = {}
+    for chapter in rebuilt:
+        by_title.setdefault(key(chapter["title"]), []).append(chapter)
     used, merged = set(), []
     rebuilt_sets = [shingles(words(chapter["body"])) for chapter in rebuilt]
     for chapter in live_chapters:
         live_set = shingles(words(chapter["body"]))
-        twin = by_title.get(key(chapter["title"]))
+        twin = next((c for c in by_title.get(key(chapter["title"]), []) if id(c) not in used), None)
         if twin is None and live_set:
             # No twin by title: the rebuilt chapter that holds most of this chapter's words.
             best = max(range(len(rebuilt)), key=lambda i: len(live_set & rebuilt_sets[i]), default=None)
@@ -137,7 +155,11 @@ def merge_ws(live_chapters, rebuilt, source_set):
             keeps_live = overlap(live_set, twin_set) >= 0.98
             adds_source = len(twin_set & source_set) > len(live_set & source_set) + 2
             only_source = overlap(twin_set - live_set, source_set) >= 0.98
-            if keeps_live and adds_source and only_source:
+            # Or the rebuilt text drops words the source never had (text a page hides, printed
+            # twice by the old converter) while keeping every source word the live text had.
+            keeps_source = overlap(live_set & source_set, twin_set) >= 0.995
+            drops_extra = len(twin_set - source_set) < len(live_set - source_set)
+            if (keeps_live and adds_source and only_source) or (keeps_source and drops_extra and only_source):
                 merged.append({**chapter, "body": twin["body"]})
                 continue
         merged.append(chapter)
@@ -228,6 +250,29 @@ def body_from_file(work_id, name, rebuilt_body):
     return body
 
 
+BLOCK_TAGS = ["p", "div", "br", "li", "dd", "dt", "h1", "h2", "h3", "h4", "h5", "h6", "td", "th", "tr",
+              "blockquote", "pre", "section", "table", "ul", "ol", "dl", "hr", "center"]
+
+
+def rendered_text(soup):
+    """A page's text as a reader sees it: blocks apart, inline pieces joined.
+
+    get_text(" ") put a space between every inline piece, so "M<sup>me</sup>" read "M me" and a
+    big first letter read "N ous" in the source while the book (rightly) reads "Mme" and "Nous";
+    the rebuilt text then looked as if it added words the source never had.
+    """
+    for tag in soup.find_all(BLOCK_TAGS):
+        tag.insert_before(" ")
+        tag.insert_after(" ")
+    # A number set apart in its own span (a page or line number in the margin) is never part of
+    # the next word, so it keeps a space on each side ("10" and "e", not "10e").
+    for span in soup.find_all("span"):
+        if span.get_text().strip().isdigit():
+            span.insert_before(" ")
+            span.insert_after(" ")
+    return soup.get_text("")
+
+
 def source_words(path):
     """The source's words, without the site's own furniture (same rules as the comparison)."""
     raw = gzip.open(path, "rt", encoding="utf-8").read()
@@ -237,11 +282,18 @@ def source_words(path):
         text = []
         for page in pages:
             soup = BeautifulSoup(page, "lxml")
-            for selector in (".noprint", ".ws-noexport", ".mw-editsection", ".reference", ".references",
+            # The converter's own rules for hidden text and big first letters, so both sides
+            # are read the same way ("N ous" in the source is "Nous" in the book).
+            convert_ws.drop_hidden_text(soup)
+            convert_ws.join_drop_initials(soup)
+            convert_ws.join_spaced_letters(soup)
+            convert_ws.drop_footnote_marks(soup)
+            convert_ws.drop_line_numbers(soup)
+            for selector in (".noprint", ".ws-noexport", ".mw-editsection", ".reference", ".references", ".ws-pagenum", ".pagenum",
                              "#textdaten", ".ws-header", "style", "script"):
                 for node in soup.select(selector):
                     node.decompose()
-            text.append(soup.get_text(" "))
+            text.append(rendered_text(soup))
         return words(" ".join(text))
     soup = BeautifulSoup(raw, "lxml")
     for selector in ("section#titlepage", "section#imprint", "section#colophon", "section#uncopyright",
@@ -267,6 +319,10 @@ def repair_from_source(work, path, report_row, missing):
     else:
         rebuilt_ws = rebuild_ws(path, work, part_word)
         chapters, unmatched = merge_ws(work["chapters"], rebuilt_ws, source_set)
+        # An addition may come from a "whole text" page when only that page holds it (Huysmans'
+        # Notice is printed only on "Texte entier"); those works are rebuilt once more with it.
+        if needs_whole_text(work["id"]):
+            rebuilt_ws = rebuild_ws(path, work, part_word, keep_whole_text=True)
         chapters = apply_additions(work["id"], chapters, rebuilt_ws, unmatched)
     # Step 2: measure both against the source: how much of it each keeps, and how much of each
     # is found in it. Rebuilt chapters no live chapter matched are listed for a person to read
@@ -278,7 +334,11 @@ def repair_from_source(work, path, report_row, missing):
     region = source_set if path.endswith(".json.gz") else (source_set & (new_set | live_set))
     live_kept, new_kept = overlap(region, live_set), overlap(region, new_set)
     live_in, new_in = overlap(live_set, source_set), overlap(new_set, source_set)
-    better = bool(chapters) and new_kept > live_kept + 0.00005 and new_in >= min(0.99, live_in - 0.002)
+    # Better: keeps more of the source and adds nothing it lacks, or keeps as much of it and
+    # carries fewer words it lacks (a duplicated or hidden line taken out).
+    better = bool(chapters) and (
+        (new_kept > live_kept + 0.00005 and new_in >= min(0.99, live_in - 0.002))
+        or (new_kept >= live_kept - 0.0002 and new_in > live_in + 0.001))
     report_row.update(source_words=len(source_set), live_words=len(live_set), new_words=len(new_set),
                       live_kept=f"{live_kept:.4f}", new_kept=f"{new_kept:.4f}", live_in_source=f"{live_in:.4f}",
                       new_in_source=f"{new_in:.4f}", decision="rebuilt" if better else "kept")
@@ -330,7 +390,11 @@ def main():
                 row["removed"] += " | check by hand: " + "; ".join(cleaning["hold"])
             # Step 2b: the fixes a person wrote down after reading the book (editors' pages,
             # title pages, contents lists), each listed per book in the report.
-            final, fixes = live_fixes.apply_fixes(work["id"], final)
+            try:
+                final, fixes = live_fixes.apply_fixes(work["id"], final)
+            except ValueError as error:  # a fix that no longer matches is reported, not skipped quietly
+                final, fixes = final, []
+                row["decision"] += f" | fix error: {error}"
             if fixes:
                 row["decision"] += " and fixed by hand"
                 row["fixes"] = " | ".join(fixes)

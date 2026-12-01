@@ -14,7 +14,9 @@ The rows: id, action, chapter, value, why.
   action trim_end   keeps the chapter up to the end of the first place `value` appears
   action drop_text  deletes the exact text `value` wherever it stands in the chapter
   action rename     gives the chapter the title `value`
-  chapter           an exact title, a title prefix ending in "*", or "#N" for the Nth chapter (from 0)
+  action respace    `value` is "old => new": the same words, set differently (letter-spaced "N a c h t"
+                    becomes "Nacht"); refused if the words change, so only the formatting moves
+  chapter           an exact title, a title prefix ending in "*", or "#N" for the Nth chapter (from 0; "#-1" is the last)
 Every row must match: a row that finds nothing raises an error, so a fix never silently lapses.
 """
 import csv
@@ -22,7 +24,7 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXES = os.path.join(HERE, "..", "live-fixes.csv")
-ACTIONS = ("remove", "trim_start", "trim_end", "drop_text", "rename")
+ACTIONS = ("remove", "trim_start", "trim_end", "drop_text", "rename", "respace")
 
 _rows = None
 
@@ -45,7 +47,9 @@ def matching_indexes(chapters, selector):
     """The positions of the chapters a row's `chapter` column names."""
     if selector.startswith("#"):
         index = int(selector[1:])
-        return [index] if index < len(chapters) else []
+        if index < 0:  # "#-1" is the last chapter
+            index += len(chapters)
+        return [index] if 0 <= index < len(chapters) else []
     if selector.endswith("*"):
         prefix = selector[:-1]
         return [i for i, chapter in enumerate(chapters) if chapter["title"].startswith(prefix)]
@@ -54,6 +58,11 @@ def matching_indexes(chapters, selector):
 
 def fix_body(body, action, value):
     """Return the chapter text after one trim or deletion, or None when `value` isn't in it."""
+    if action == "respace":
+        old, new = value.split(" => ", 1)
+        if old.replace(" ", "") != new.replace(" ", ""):
+            raise ValueError(f"respace may only move spaces: {old!r} => {new!r}")
+        return body.replace(old, new) if old in body else None
     place = body.find(value)
     if place < 0:
         return None
@@ -71,7 +80,7 @@ def fix_body(body, action, value):
 def apply_fixes(work_id, chapters):
     """Apply every row for one work. Returns (chapters, notes), notes being one line per fix.
 
-    Errors: ValueError when a row's chapter or text is not found, so it is fixed, not ignored.
+    Errors: ValueError when a row names no chapter, or none of its chapters holds the text, so it is fixed, not ignored.
     """
     notes = []
     for row in rows_for(work_id):
@@ -85,16 +94,21 @@ def apply_fixes(work_id, chapters):
             chapters = [c for i, c in enumerate(chapters) if i not in indexes]
             notes.append(f"removed {', '.join(titles)} ({row['why']})")
             continue
+        changed = 0
         for index in indexes:
             chapter = chapters[index]
             if row["action"] == "rename":
                 chapters[index] = {**chapter, "title": row["value"]}
                 notes.append(f"renamed {chapter['title']} to {row['value']}")
+                changed += 1
                 continue
             body = fix_body(chapter["body"], row["action"], row["value"])
-            if body is None:
-                raise ValueError(f"{work_id}: {row['action']} text not found in {chapter['title']!r}")
+            if body is None:  # this chapter doesn't hold the text; another one the row names may
+                continue
             removed_words = len(chapter["body"].split()) - len(body.split())
             chapters[index] = {**chapter, "body": body}
             notes.append(f"{row['action']} in {chapter['title']}: {removed_words} words out ({row['why']})")
+            changed += 1
+        if not changed:
+            raise ValueError(f"{work_id}: {row['action']} text not found in {row['chapter']!r}")
     return chapters, notes

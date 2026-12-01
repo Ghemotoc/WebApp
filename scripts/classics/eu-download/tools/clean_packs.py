@@ -49,7 +49,7 @@ FURNITURE_LINES = {
     "page_number_bracket": re.compile(r"^\s*\\\[(\*\*)?(p\. ?)?\d+(\*\*)?\\\]\s*$"),
     # German Wikisource marks scan pages in bold brackets: roman numerals in the front matter
     # ([**XIV**]), "[**Titel**]" for the title page, newspaper columns ([**23396/15 Sp. 1**]).
-    "page_mark_bracket": re.compile(r"^\s*(\\\[\*\*([IVXLCDM]+|[ivxlcdm]+|Titel|\d+/\d+ Sp\. \d+)\*\*\\\]\s*)+$"),
+    "page_mark_bracket": re.compile(r"^\s*(\\\[\*\*([IVXLCDM]+|[ivxlcdm]+|Titel|\d+[a-z]|\d+/\d+ Sp\. \d+)\*\*\\\]\s*)+$"),
     "previous_link": re.compile(r"^\s*←.{0,80}$"),
     "next_link": re.compile(r"^.{0,80}→\s*$"),
     "author_line": re.compile(
@@ -65,7 +65,7 @@ FURNITURE_LINES = {
 # Furniture inside a line: removed, the rest of the line stays.
 INLINE_FURNITURE = {
     "page_number_inline": re.compile(r"\\\[\*\*\d+\*\*\\\]\s*"),
-    "page_mark_inline": re.compile(r"\\\[\*\*([IVXLCDM]+|Titel|\d+/\d+ Sp\. \d+)\*\*\\\]\s*"),
+    "page_mark_inline": re.compile(r"\\\[\*\*([IVXLCDM]+|Titel|\d+[a-z]|\d+/\d+ Sp\. \d+)\*\*\\\]\s*"),
     "wikisource_note": re.compile(r"\*WS:[^*]*\*"),
     "template_open": re.compile(r"\{\{[^|{}\n]{1,40}\|"),
     "template_close": re.compile(r"\}\}"),
