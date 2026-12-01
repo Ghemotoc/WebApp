@@ -351,7 +351,7 @@
   {
    "id": "ar-diwan-of-al-khansa",
    "host": "ar.wikisource.org",
-   "title": "مؤلف:الخنساء",
+   "title": "ديوان الخنساء (مطبعة التقدم، 1930)",
    "author": "al-Khansa",
    "origin": "old_short",
    "row": {
@@ -375,7 +375,8 @@
     "free_from": "",
     "focus_free_from": "",
     "free_everywhere_from": ""
-   }
+   },
+   "found": "the diwan, 1930 printing; header author الخنساء"
   },
   {
    "id": "ar-diwan-of-hatim-al-ta-i",
@@ -3918,7 +3919,7 @@
   {
    "id": "ar-majnun-layla-play",
    "host": "ar.wikisource.org",
-   "title": null,
+   "title": "مجنون ليلى-أحمد شوقي",
    "author": "Ahmad Shawqi",
    "origin": "unlinked",
    "row": {
@@ -3942,7 +3943,8 @@
     "free_from": "2027: AS GU MP PR UM US VI; 2032: CI; 2033: AQ ER MX SO SS",
     "focus_free_from": "2027: US",
     "free_everywhere_from": "2033"
-   }
+   },
+   "found": "the play; header author أحمد شوقي (length checked at build)"
   },
   {
    "id": "ar-the-virgin-of-india",
@@ -6847,7 +6849,7 @@
   {
    "id": "ar-diwan-of-ibn-nubata-al-misri",
    "host": "ar.wikisource.org",
-   "title": null,
+   "title": "ديوان ابن نباتة",
    "author": "Ibn Nubata al-Misri",
    "origin": "unlinked",
    "row": {
@@ -6871,7 +6873,8 @@
     "free_from": "",
     "focus_free_from": "",
     "free_everywhere_from": ""
-   }
+   },
+   "found": "the diwan; header author ابن نباتة المصري"
   },
   {
    "id": "ar-the-dictations-al-amali",
@@ -7253,7 +7256,7 @@
   {
    "id": "ar-the-book-of-ethics",
    "host": "ar.wikisource.org",
-   "title": null,
+   "title": "كتاب الأخلاق (1921)",
    "author": "Ahmad Amin",
    "origin": "unlinked",
    "row": {
@@ -7277,7 +7280,8 @@
     "free_from": "2029: RU; 2030: GT HN VC WS; 2033: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2035: CO ES GN GQ; 2054: CI; 2055: AQ ER MX SO SS",
     "focus_free_from": "",
     "free_everywhere_from": "2055"
-   }
+   },
+   "found": "the book, 1921 printing; header author أحمد أمين"
   },
   {
    "id": "ar-comparing-the-poets",
@@ -13258,7 +13262,7 @@
   {
    "id": "fa-three-drops-of-blood",
    "host": "fa.wikisource.org",
-   "title": null,
+   "title": "سه قطره خون",
    "author": "Sadegh Hedayat",
    "origin": "unlinked",
    "row": {
@@ -13282,7 +13286,8 @@
     "free_from": "2027: GT HN VC WS; 2028: AS GU MP PR UM US VI; 2030: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2032: CO ES GN GQ; 2051: CI; 2052: AQ ER MX SO SS",
     "focus_free_from": "2028: US",
     "free_everywhere_from": "2052"
-   }
+   },
+   "found": "the collection; header author صادق هدایت"
   },
   {
    "id": "fa-chiaroscuro",
@@ -13403,7 +13408,7 @@
   {
    "id": "fa-another-birth",
    "host": "fa.wikisource.org",
-   "title": null,
+   "title": "تولدی دیگر",
    "author": "Forough Farrokhzad",
    "origin": "unlinked",
    "row": {
@@ -13427,7 +13432,8 @@
     "free_from": "2028: BD HT IN VE; 2038: AD AI AL AM AO AR AT AU AX AZ BA BE BF BG BH BI BJ BL BM BQ BR BS BV CC CF CG CH CK CL CM CR CV CW CX CY CZ DE DJ DK DM DO EC EE EH FI FK FM FO FR GA GB GD GE GF GG GH GI GL GP GR GS GW GY HM HR HU ID IE IL IM IO IS IT JE KG KI KM KR KY KZ LA LC LI LK LR LT LU LV MA MC MD ME MF MG MH MK ML MN MQ MR MS MT MU MW MZ NC NE NF NG NI NL NO NR NU OM PA PE PF PL PM PN PS PT PW PY RE RO RS RW SC SE SG SH SI SJ SK SL SM SN ST SV SX SY SZ TC TD TF TG TJ TK TL TM TN TR TV UA UY UZ VA VG WF XK YT; 2042: RU; 2043: GT HN VC WS; 2048: CO ES GN GQ; 2060: AS GU MP PR UM US VI; 2063: JM; 2067: CI; 2068: AQ ER MX SO SS",
     "focus_free_from": "2038: AU DK GB IE MD NO RO SE; 2060: US",
     "free_everywhere_from": "2068"
-   }
+   },
+   "found": "the collection; header author فروغ فرخزاد"
   },
   {
    "id": "fa-divan-of-lahouti",

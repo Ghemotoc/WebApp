@@ -31,6 +31,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import wsapi_arfa  # noqa: E402,F401  (sets the path to ../eu-download/tools)
 import convert_ws  # noqa: E402
+import fetch_ws  # noqa: E402  (contents_share: how much of a page is links, tables included)
 import build_eu  # noqa: E402
 from mdtools import group_small  # noqa: E402
 from bs4 import BeautifulSoup  # noqa: E402
@@ -191,6 +192,15 @@ def verse_rows(html):
         return html
     soup = BeautifulSoup(html, "lxml")
     changed = False
+    # fa.wikisource wraps its verse tables in <span class="poem">; as a span it read as one line of
+    # text, so the last word of a verse ran into the first of the next ("راتا"). It is a block.
+    for holder in soup.select("span.poem"):
+        if holder.find(["table", "div", "p"]):
+            # A div without the "poem" class: the converter reads a "poem" block as one run of
+            # lines and would join the verses again; each verse is its own paragraph below.
+            holder.name = "div"
+            del holder["class"]
+            changed = True
     for table in soup.find_all("table"):
         if table.decomposed or table.find("table") or not convert_ws.is_layout_table(table):
             continue
@@ -482,8 +492,16 @@ def build_work(work, record, language):
     pages and source/out word totals. Called once per work by main().
     """
     result = {"chapters": [], "problems": [], "removed": {}, "dropped_pages": [], "source_words": 0, "out_words": 0}
-    listed = bool(record.get("listed")) and link_share(record["html"]) > 0.5
+    listed = bool(record.get("listed")) and fetch_ws.contents_share(record["html"]) > 0.5
     pages = record.get("subpages") or []
+    if listed:
+        # A link inside a heading ("لائحة بعناوين ديوان [[حاتم الطائي]]") goes to the author's page.
+        soup = BeautifulSoup(record["html"], "lxml")
+        in_headings = {wsapi_arfa.wsapi_eu.link_target(record["host"], a["href"])
+                       for a in soup.select("h1 a[href], h2 a[href], h3 a[href], h4 a[href]")}
+        result["dropped_pages"].extend([p["title"], "linked from a heading: the author's page, not the work"]
+                                       for p in pages if p["title"] in in_headings)
+        pages = [p for p in pages if p["title"] not in in_headings]
     if record.get("listed") and not listed:
         pages = []  # fetched by an older rule: a short poem that links back to its collection
     if not pages:

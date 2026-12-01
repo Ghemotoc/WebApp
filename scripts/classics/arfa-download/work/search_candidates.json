@@ -1,0 +1,3289 @@
+{
+ "ar-diwan-of-al-khansa": {
+  "language": "ar",
+  "title": "ديوان الخنساء",
+  "english": "Diwan of al-Khansa",
+  "author": "al-Khansa",
+  "kind": "poetry",
+  "candidates": [
+   {
+    "title": "ديوان الخنساء (مطبعة التقدم، 1930)",
+    "length": 4354,
+    "authors": [
+     "مؤلف:الخنساء"
+    ],
+    "subpages": 20
+   }
+  ]
+ },
+ "ar-diwan-of-umar-ibn-abi-rabi-a": {
+  "language": "ar",
+  "title": "ديوان عمر بن أبي ربيعة",
+  "english": "Diwan of Umar ibn Abi Rabi'a",
+  "author": "Umar ibn Abi Rabi'a",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-diwan-of-jamil-buthayna": {
+  "language": "ar",
+  "title": "ديوان جميل بثينة",
+  "english": "Diwan of Jamil Buthayna",
+  "author": "Jamil Buthayna",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-diwan-of-jarir": {
+  "language": "ar",
+  "title": "ديوان جرير",
+  "english": "Diwan of Jarir",
+  "author": "Jarir",
+  "kind": "poetry",
+  "candidates": [
+   {
+    "title": "شرح ديوان جرير",
+    "length": 346,
+    "authors": [
+     "مؤلف:محمد إسماعيل عبد الله الصاوي"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-the-naqa-id-of-jarir-and-al-farazdaq": {
+  "language": "ar",
+  "title": "نقائض جرير والفرزدق",
+  "english": "The Naqa'id of Jarir and al-Farazdaq",
+  "author": "Jarir and al-Farazdaq",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-diwan-of-al-akhtal": {
+  "language": "ar",
+  "title": "ديوان الأخطل",
+  "english": "Diwan of al-Akhtal",
+  "author": "al-Akhtal",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-diwan-of-dhu-al-rumma": {
+  "language": "ar",
+  "title": "ديوان ذي الرمة",
+  "english": "Diwan of Dhu al-Rumma",
+  "author": "Dhu al-Rumma",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-diwan-of-abu-nuwas": {
+  "language": "ar",
+  "title": "ديوان أبي نواس",
+  "english": "Diwan of Abu Nuwas",
+  "author": "Abu Nuwas",
+  "kind": "poetry",
+  "candidates": [
+   {
+    "title": "ديوان أبي فراس الحمداني",
+    "length": 357,
+    "authors": [
+     "مؤلف:أبو فراس الحمداني"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-diwan-of-abu-al-atahiya": {
+  "language": "ar",
+  "title": "ديوان أبي العتاهية",
+  "english": "Diwan of Abu al-Atahiya",
+  "author": "Abu al-Atahiya",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-diwan-of-ibn-al-mu-tazz": {
+  "language": "ar",
+  "title": "ديوان ابن المعتز",
+  "english": "Diwan of Ibn al-Mu'tazz",
+  "author": "Ibn al-Mu'tazz",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-diwan-of-al-mutanabbi": {
+  "language": "ar",
+  "title": "ديوان المتنبي",
+  "english": "Diwan of al-Mutanabbi",
+  "author": "al-Mutanabbi",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-saqt-al-zand-the-spark-of-the-fire-stick": {
+  "language": "ar",
+  "title": "سقط الزند",
+  "english": "Saqt al-Zand (The Spark of the Fire-Stick)",
+  "author": "Abu al-Ala al-Ma'arri",
+  "kind": "poetry",
+  "candidates": [
+   {
+    "title": "يامن يطالع سقط الزند دونك من",
+    "length": 481,
+    "authors": [
+     "مؤلف:ابن نباتة المصري"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-al-luzumiyyat": {
+  "language": "ar",
+  "title": "اللزوميات",
+  "english": "al-Luzumiyyat",
+  "author": "Abu al-Ala al-Ma'arri",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-diwan-of-al-sharif-al-radi": {
+  "language": "ar",
+  "title": "ديوان الشريف الرضي",
+  "english": "Diwan of al-Sharif al-Radi",
+  "author": "al-Sharif al-Radi",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-diwan-of-mihyar-al-daylami": {
+  "language": "ar",
+  "title": "ديوان مهيار الديلمي",
+  "english": "Diwan of Mihyar al-Daylami",
+  "author": "Mihyar al-Daylami",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-diwan-of-ibn-khafaja": {
+  "language": "ar",
+  "title": "ديوان ابن خفاجة",
+  "english": "Diwan of Ibn Khafaja",
+  "author": "Ibn Khafaja",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-diwan-of-ibn-hani-al-andalusi": {
+  "language": "ar",
+  "title": "ديوان ابن هانئ الأندلسي",
+  "english": "Diwan of Ibn Hani al-Andalusi",
+  "author": "Ibn Hani al-Andalusi",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-the-interpreter-of-desires": {
+  "language": "ar",
+  "title": "ترجمان الأشواق",
+  "english": "The Interpreter of Desires",
+  "author": "Ibn Arabi",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-diwan-of-ibn-al-farid": {
+  "language": "ar",
+  "title": "ديوان ابن الفارض",
+  "english": "Diwan of Ibn al-Farid",
+  "author": "Ibn al-Farid",
+  "kind": "poetry",
+  "candidates": [
+   {
+    "title": "ديوان ابن الأردخل",
+    "length": 7385,
+    "authors": [
+     "مؤلف:ابن الأردخل"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-al-burda-the-mantle-ode": {
+  "language": "ar",
+  "title": "البردة",
+  "english": "al-Burda (The Mantle Ode)",
+  "author": "al-Busiri",
+  "kind": "poem",
+  "candidates": [
+   {
+    "title": "البرد و هسهسة النار",
+    "length": 1320,
+    "authors": [
+     "مؤلف:بدر شاكر السياب"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الرد الوافر على من زعم أن من سمى ابن تيمية شيخ الإسلام كافر",
+    "length": 254348,
+    "authors": [
+     "مؤلف:ابن تيمية",
+     "مؤلف:ابن رجب الحنبلي",
+     "مؤلف:ابن ناصر الدين الدمشقي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الرد على الجهمية والزنادقة",
+    "length": 85772,
+    "authors": [
+     "مؤلف:أحمد بن حنبل"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "البداية والنهاية",
+    "length": 2489,
+    "authors": [
+     "مؤلف:ابن كثير"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الدرة المضية في عقد الفرقة المرضية",
+    "length": 22678,
+    "authors": [
+     "مؤلف:محمد السفاريني"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "البدع والنهي عنها",
+    "length": 148510,
+    "authors": [
+     "مؤلف:ابن وضاح القرطبي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الرد على البكري",
+    "length": 733011,
+    "authors": [
+     "مؤلف:ابن تيمية"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "بانت سعاد فقلبي اليوم متبول (البردة)",
+    "length": 8174,
+    "authors": [
+     "مؤلف:كعب بن زهير"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-diwan-of-safi-al-din-al-hilli": {
+  "language": "ar",
+  "title": "ديوان صفي الدين الحلي",
+  "english": "Diwan of Safi al-Din al-Hilli",
+  "author": "Safi al-Din al-Hilli",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-jadaka-al-ghaythu-muwashshah": {
+  "language": "ar",
+  "title": "جادك الغيث",
+  "english": "Jadaka al-ghaythu (muwashshah)",
+  "author": "Lisan al-Din ibn al-Khatib",
+  "kind": "poem",
+  "candidates": [
+   {
+    "title": "لا جادك الغيث الهمول إذا سقى",
+    "length": 364,
+    "authors": [
+     "مؤلف:لسان الدين الخطيب"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-ode-on-the-soul-al-ayniyya": {
+  "language": "ar",
+  "title": "القصيدة العينية (ابن سينا)",
+  "english": "Ode on the Soul (al-Ayniyya)",
+  "author": "Ibn Sina (Avicenna)",
+  "kind": "poem",
+  "candidates": []
+ },
+ "ar-the-book-of-animals": {
+  "language": "ar",
+  "title": "كتاب الحيوان",
+  "english": "The Book of Animals",
+  "author": "al-Jahiz",
+  "kind": "essay",
+  "candidates": [
+   {
+    "title": "كتاب الإيمان للعدني",
+    "length": 63368,
+    "authors": [
+     "مؤلف:أبو عبد الله العدني"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "كتاب الإخوان",
+    "length": 86344,
+    "authors": [
+     "مؤلف:ابن أبي الدنيا"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "كتاب الإيمان لابن أبي شيبة",
+    "length": 53543,
+    "authors": [
+     "مؤلف:ابن أبي شيبة"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "كتاب الإيمان لابن منده",
+    "length": 1219356,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "كتاب البيان والتبيين",
+    "length": 45,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "كتاب الإيمان",
+    "length": 351,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "كتاب الإيمان الكبير",
+    "length": 104,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "كتاب الإيمان الأوسط",
+    "length": 104,
+    "authors": [],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-the-thousand-and-one-nights": {
+  "language": "ar",
+  "title": "ألف ليلة وليلة",
+  "english": "The Thousand and One Nights",
+  "author": "Anonymous",
+  "kind": "folk tales",
+  "candidates": [
+   {
+    "title": "ألف ليلة وليلة",
+    "length": 1153,
+    "authors": [],
+    "subpages": 6
+   },
+   {
+    "title": "ألف ليلة وليلة (مؤسسة هنداوي، 2022)",
+    "length": 591,
+    "authors": [],
+    "subpages": 11
+   }
+  ]
+ },
+ "ar-relief-after-distress": {
+  "language": "ar",
+  "title": "الفرج بعد الشدة",
+  "english": "Relief after Distress",
+  "author": "al-Tanukhi",
+  "kind": "short stories",
+  "candidates": []
+ },
+ "ar-nafh-al-tib": {
+  "language": "ar",
+  "title": "نفح الطيب",
+  "english": "Nafh al-Tib",
+  "author": "al-Maqqari",
+  "kind": "essay",
+  "candidates": [
+   {
+    "title": "نفح الطيب من غصن الأندلس الرطيب وذكر وزيرها لسان الدين بن الخطيب",
+    "length": 539,
+    "authors": [
+     "مؤلف:المقري"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "نفح الطيب في الخطابة والخطيب",
+    "length": 370,
+    "authors": [
+     "مؤلف:معروف الرصافي"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-the-adventures-of-telemachus": {
+  "language": "ar",
+  "title": "مواقع الأفلاك في وقائع تليماك",
+  "english": "The Adventures of Telemachus",
+  "author": "Rifa'a al-Tahtawi (translator)",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-leg-over-leg": {
+  "language": "ar",
+  "title": "الساق على الساق",
+  "english": "Leg over Leg",
+  "author": "Ahmad Faris al-Shidyaq",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-the-meeting-of-the-two-seas-maqamat": {
+  "language": "ar",
+  "title": "مجمع البحرين",
+  "english": "The Meeting of the Two Seas (Maqamat)",
+  "author": "Nasif al-Yaziji",
+  "kind": "short stories",
+  "candidates": []
+ },
+ "ar-the-rose-garden": {
+  "language": "ar",
+  "title": "حديقة الورد",
+  "english": "The Rose Garden",
+  "author": "Warda al-Yaziji",
+  "kind": "poetry",
+  "candidates": [
+   {
+    "title": "حديقة الورد قد هبت نسائمها",
+    "length": 774,
+    "authors": [
+     "مؤلف:وردة اليازجي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "حديقة الورد قد طابت لجانيها",
+    "length": 1054,
+    "authors": [
+     "مؤلف:وردة اليازجي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "حديقة المرام في تذكرة العلماء الأعلام",
+    "length": 423,
+    "authors": [
+     "مؤلف:محمد مهدي واصف"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "هذه حديقة ورد عز جانبها",
+    "length": 708,
+    "authors": [
+     "مؤلف:وردة اليازجي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "حبذا من حديقة الورد نشر",
+    "length": 1110,
+    "authors": [
+     "مؤلف:وردة اليازجي"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-a-journey-to-paris": {
+  "language": "ar",
+  "title": "رحلة إلى باريس",
+  "english": "A Journey to Paris",
+  "author": "Francis Marrash",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-alas-then-i-am-not-a-foreigner": {
+  "language": "ar",
+  "title": "وي إذن لست بإفرنجي",
+  "english": "Alas, then I am not a foreigner",
+  "author": "Khalil al-Khuri",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-passion-in-the-gardens-of-syria": {
+  "language": "ar",
+  "title": "الهيام في جنان الشام",
+  "english": "Passion in the Gardens of Syria",
+  "author": "Salim al-Bustani",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-zenobia": {
+  "language": "ar",
+  "title": "زنوبيا",
+  "english": "Zenobia",
+  "author": "Salim al-Bustani",
+  "kind": "novel",
+  "candidates": [
+   {
+    "title": "زهوي على المرء فوقي متلف وعلى",
+    "length": 936,
+    "authors": [
+     "مؤلف:أبوالعلاء المعري"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "زني القوم حتى تعرفي عند زونهم",
+    "length": 352,
+    "authors": [
+     "مؤلف:بشار بن برد"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-the-miser": {
+  "language": "ar",
+  "title": "البخيل",
+  "english": "The Miser",
+  "author": "Marun al-Naqqash",
+  "kind": "play",
+  "candidates": [
+   {
+    "title": "أما البخيل فلست أعذله",
+    "length": 599,
+    "authors": [
+     "مؤلف:بشار بن برد"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "إذا ما البخيل ثوى في الثرى",
+    "length": 486,
+    "authors": [
+     "مؤلف:جحظة البرمكي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "البخلاء",
+    "length": 466079,
+    "authors": [
+     "مؤلف:الجاحظ"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "البيان والتبيين",
+    "length": 1454524,
+    "authors": [
+     "مؤلف:الجاحظ"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "البيان المبدي لشناعة القول المجدي",
+    "length": 266706,
+    "authors": [
+     "مؤلف:سليمان بن سحمان"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الأخلاق والسير في مداواة النفوس",
+    "length": 915,
+    "authors": [
+     "مؤلف:ابن حزم"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "البين جرعني نقيع الحنظل",
+    "length": 661,
+    "authors": [
+     "مؤلف:أبو تمام"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "وإذا أقل لي البخيل عذرته",
+    "length": 337,
+    "authors": [
+     "مؤلف:بشار بن برد"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-abu-al-hasan-the-simpleton": {
+  "language": "ar",
+  "title": "أبو الحسن المغفل",
+  "english": "Abu al-Hasan the Simpleton",
+  "author": "Marun al-Naqqash",
+  "kind": "play",
+  "candidates": []
+ },
+ "ar-results-of-circumstances-in-words-and-deeds": {
+  "language": "ar",
+  "title": "نتائج الأحوال في الأقوال والأفعال",
+  "english": "Results of Circumstances in Words and Deeds",
+  "author": "Aisha Taymur",
+  "kind": "novella",
+  "candidates": []
+ },
+ "ar-mirror-of-contemplation": {
+  "language": "ar",
+  "title": "مرآة التأمل في الأمور",
+  "english": "Mirror of Contemplation",
+  "author": "Aisha Taymur",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-good-consequences-ghadat-al-zahira": {
+  "language": "ar",
+  "title": "حسن العواقب",
+  "english": "Good Consequences (Ghadat al-Zahira)",
+  "author": "Zaynab Fawwaz",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-scattered-pearls-on-the-generations-of-women": {
+  "language": "ar",
+  "title": "الدر المنثور في طبقات ربات الخدور",
+  "english": "Scattered Pearls on the Generations of Women",
+  "author": "Zaynab Fawwaz",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-sa-iba": {
+  "language": "ar",
+  "title": "صائبة",
+  "english": "Sa'iba",
+  "author": "Alice al-Bustani",
+  "kind": "novel",
+  "candidates": [
+   {
+    "title": "وما صائب من نابل قذفت به",
+    "length": 1038,
+    "authors": [
+     "مؤلف:جميل بثينة"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "صاحبهم بترفق ما أصبحوا",
+    "length": 564,
+    "authors": [
+     "مؤلف:أسامة بن منقذ"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-al-nisa-iyyat-women-s-essays": {
+  "language": "ar",
+  "title": "النسائيات",
+  "english": "al-Nisa'iyyat (Women's Essays)",
+  "author": "Malak Hifni Nasif (Bahithat al-Badiya)",
+  "kind": "essay",
+  "candidates": [
+   {
+    "title": "النائبات كثيرة الإنذار",
+    "length": 5345,
+    "authors": [
+     "مؤلف:الأبيوردي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "النسائي في السنن",
+    "length": 37,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "إذا النائبات بلغن المدى",
+    "length": 484,
+    "authors": [
+     "مؤلف:علي بن أبي طالب"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "النسائي",
+    "length": 39,
+    "authors": [
+     "مؤلف:النسائي"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-bahithat-al-badiya-a-study": {
+  "language": "ar",
+  "title": "باحثة البادية",
+  "english": "Bahithat al-Badiya (a study)",
+  "author": "Mayy Ziyada",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-a-girl-s-musings": {
+  "language": "ar",
+  "title": "سوانح فتاة",
+  "english": "A Girl's Musings",
+  "author": "Mayy Ziyada",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-darkness-and-rays": {
+  "language": "ar",
+  "title": "ظلمات وأشعة",
+  "english": "Darkness and Rays",
+  "author": "Mayy Ziyada",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-words-and-signs": {
+  "language": "ar",
+  "title": "كلمات وإشارات",
+  "english": "Words and Signs",
+  "author": "Mayy Ziyada",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-between-ebb-and-flow": {
+  "language": "ar",
+  "title": "بين الجزر والمد",
+  "english": "Between Ebb and Flow",
+  "author": "Mayy Ziyada",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-equality": {
+  "language": "ar",
+  "title": "المساواة",
+  "english": "Equality",
+  "author": "Mayy Ziyada",
+  "kind": "essay",
+  "candidates": [
+   {
+    "title": "المساء الحزين",
+    "length": 6375,
+    "authors": [
+     "مؤلف:أبو القاسم الشابي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "المكافأة (1941)",
+    "length": 509,
+    "authors": [
+     "مؤلف:أحمد بن يوسف الكاتب"
+    ],
+    "subpages": 1
+   },
+   {
+    "title": "المواهب اللدنية بالمنح المحمدية",
+    "length": 377,
+    "authors": [
+     "مؤلف:القسطلاني"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "ان المؤاخاة التي قد جرت",
+    "length": 430,
+    "authors": [
+     "مؤلف:محمد حسن أبو المحاسن"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "المساء الأخير",
+    "length": 1585,
+    "authors": [
+     "مؤلف:بدر شاكر السياب"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "اتفاقية المساواة في الأجور",
+    "length": 12493,
+    "authors": [],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-the-liberation-of-women": {
+  "language": "ar",
+  "title": "تحرير المرأة",
+  "english": "The Liberation of Women",
+  "author": "Qasim Amin",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-the-new-woman": {
+  "language": "ar",
+  "title": "المرأة الجديدة",
+  "english": "The New Woman",
+  "author": "Qasim Amin",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-umm-al-qura": {
+  "language": "ar",
+  "title": "أم القرى",
+  "english": "Umm al-Qura",
+  "author": "Abd al-Rahman al-Kawakibi",
+  "kind": "essay",
+  "candidates": [
+   {
+    "title": "أم القرى",
+    "length": 5579,
+    "authors": [
+     "مؤلف:إيليا أبو ماضي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "أم البروم",
+    "length": 4544,
+    "authors": [
+     "مؤلف:بدر شاكر السياب"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "أم الدرداء",
+    "length": 81,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "أنت أم النيل",
+    "length": 829,
+    "authors": [
+     "مؤلف:التيجاني يوسف بشير"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "أمالك رقي سرح الطرف غاديا",
+    "length": 545,
+    "authors": [
+     "مؤلف:ابن القيسراني"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "في القرية الظلماء",
+    "length": 2851,
+    "authors": [
+     "مؤلف:بدر شاكر السياب"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "أخالقي رب ورب رازقي",
+    "length": 415,
+    "authors": [
+     "مؤلف:ابن الرومي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "في القرية",
+    "length": 2446,
+    "authors": [
+     "مؤلف:علي محمود طه"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-the-fugitive-mamluk": {
+  "language": "ar",
+  "title": "المملوك الشارد",
+  "english": "The Fugitive Mamluk",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-the-mahdi-s-captive": {
+  "language": "ar",
+  "title": "أسير المتمهدي",
+  "english": "The Mahdi's Captive",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-the-tyranny-of-the-mamluks": {
+  "language": "ar",
+  "title": "استبداد المماليك",
+  "english": "The Tyranny of the Mamluks",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-the-struggle-of-lovers": {
+  "language": "ar",
+  "title": "جهاد المحبين",
+  "english": "The Struggle of Lovers",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-armanusa-the-egyptian": {
+  "language": "ar",
+  "title": "أرمانوسة المصرية",
+  "english": "Armanusa the Egyptian",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-the-girl-of-ghassan": {
+  "language": "ar",
+  "title": "فتاة غسان",
+  "english": "The Girl of Ghassan",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-the-virgin-of-quraysh": {
+  "language": "ar",
+  "title": "عذراء قريش",
+  "english": "The Virgin of Quraysh",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-the-17th-of-ramadan": {
+  "language": "ar",
+  "title": "17 رمضان",
+  "english": "The 17th of Ramadan",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-the-maid-of-karbala": {
+  "language": "ar",
+  "title": "غادة كربلاء",
+  "english": "The Maid of Karbala",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-al-hajjaj-ibn-yusuf": {
+  "language": "ar",
+  "title": "الحجاج بن يوسف",
+  "english": "al-Hajjaj ibn Yusuf",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": [
+   {
+    "title": "سير أعلام النبلاء/الحجاج",
+    "length": 1225,
+    "authors": [
+     "مؤلف:الذهبي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الحجاج بن يوسف",
+    "length": 61,
+    "authors": [],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-the-conquest-of-al-andalus": {
+  "language": "ar",
+  "title": "فتح الأندلس",
+  "english": "The Conquest of al-Andalus",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-charles-and-abd-al-rahman": {
+  "language": "ar",
+  "title": "شارل وعبد الرحمن",
+  "english": "Charles and Abd al-Rahman",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-abu-muslim-of-khurasan": {
+  "language": "ar",
+  "title": "أبو مسلم الخراساني",
+  "english": "Abu Muslim of Khurasan",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": [
+   {
+    "title": "أبو مسلم الخرساني",
+    "length": 81,
+    "authors": [],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-al-abbasa-sister-of-harun-al-rashid": {
+  "language": "ar",
+  "title": "العباسة أخت الرشيد",
+  "english": "al-Abbasa, Sister of Harun al-Rashid",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-al-amin-and-al-ma-mun": {
+  "language": "ar",
+  "title": "الأمين والمأمون",
+  "english": "al-Amin and al-Ma'mun",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-the-bride-of-farghana": {
+  "language": "ar",
+  "title": "عروس فرغانة",
+  "english": "The Bride of Farghana",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-ahmad-ibn-tulun": {
+  "language": "ar",
+  "title": "أحمد بن طولون",
+  "english": "Ahmad ibn Tulun",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-abd-al-rahman-al-nasir": {
+  "language": "ar",
+  "title": "عبد الرحمن الناصر",
+  "english": "Abd al-Rahman al-Nasir",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": [
+   {
+    "title": "سير أعلام النبلاء/عبد الرحمن الناصر",
+    "length": 6809,
+    "authors": [
+     "مؤلف:الذهبي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "عبد الرحمن الناصر",
+    "length": 81,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "عبد الرحمن الأعرج",
+    "length": 61,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "عبد الرحمن بن ناصر السعدي",
+    "length": 71,
+    "authors": [
+     "مؤلف:عبد الرحمن بن ناصر السعدي"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-the-ottoman-revolution": {
+  "language": "ar",
+  "title": "الانقلاب العثماني",
+  "english": "The Ottoman Revolution",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-the-girl-of-kairouan": {
+  "language": "ar",
+  "title": "فتاة القيروان",
+  "english": "The Girl of Kairouan",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-saladin": {
+  "language": "ar",
+  "title": "صلاح الدين الأيوبي",
+  "english": "Saladin",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-shajarat-al-durr": {
+  "language": "ar",
+  "title": "شجرة الدر",
+  "english": "Shajarat al-Durr",
+  "author": "Jurji Zaydan",
+  "kind": "novel",
+  "candidates": [
+   {
+    "title": "على شجر الراك بكيت لما",
+    "length": 745,
+    "authors": [
+     "مؤلف:الشريف المرتضى"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-history-of-arabic-literature": {
+  "language": "ar",
+  "title": "تاريخ آداب اللغة العربية",
+  "english": "History of Arabic Literature",
+  "author": "Jurji Zaydan",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-the-new-jerusalem": {
+  "language": "ar",
+  "title": "أورشليم الجديدة",
+  "english": "The New Jerusalem",
+  "author": "Farah Antun",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-religion-science-and-money": {
+  "language": "ar",
+  "title": "الدين والعلم والمال",
+  "english": "Religion, Science and Money",
+  "author": "Farah Antun",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-averroes-and-his-philosophy": {
+  "language": "ar",
+  "title": "ابن رشد وفلسفته",
+  "english": "Averroes and his Philosophy",
+  "author": "Farah Antun",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-the-girl-of-egypt": {
+  "language": "ar",
+  "title": "فتاة مصر",
+  "english": "The Girl of Egypt",
+  "author": "Ya'qub Sarruf",
+  "kind": "novel",
+  "candidates": [
+   {
+    "title": "فتراهم صرعى وقد صعقتهم",
+    "length": 673,
+    "authors": [
+     "مؤلف:ديك الجن"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "من فتاة صب الجمال عليها",
+    "length": 462,
+    "authors": [
+     "مؤلف:بشار بن برد"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-what-isa-ibn-hisham-told-us": {
+  "language": "ar",
+  "title": "حديث عيسى بن هشام",
+  "english": "What Isa ibn Hisham Told Us",
+  "author": "Muhammad al-Muwaylihi",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-ma-hunalik": {
+  "language": "ar",
+  "title": "ما هنالك",
+  "english": "Ma Hunalik",
+  "author": "Ibrahim al-Muwaylihi",
+  "kind": "essay",
+  "candidates": [
+   {
+    "title": "ما لنا كلنا جو يا رسول",
+    "length": 5614,
+    "authors": [
+     "مؤلف:المتنبي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "ما عناك الغداة من أطلال",
+    "length": 3032,
+    "authors": [
+     "مؤلف:كثير عزة"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "ما نال الهوى ممن كلفت به",
+    "length": 468,
+    "authors": [
+     "مؤلف:ابن عنين"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "ما نال ما نال الأمير محمد",
+    "length": 567,
+    "authors": [
+     "مؤلف:البحتري"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "ما الكل إلا رجل واحد",
+    "length": 707,
+    "authors": [
+     "مؤلف:عبد الغني النابلسي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "ما الكون في التحقيق",
+    "length": 484,
+    "authors": [
+     "مؤلف:عبد الغني النابلسي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "مات الكنار فموته أشجانا",
+    "length": 2981,
+    "authors": [
+     "مؤلف:ابراهيم الأسود"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-the-nights-of-satih": {
+  "language": "ar",
+  "title": "ليالي سطيح",
+  "english": "The Nights of Satih",
+  "author": "Hafiz Ibrahim",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-les-mis-rables-arabic": {
+  "language": "ar",
+  "title": "البؤساء (حافظ إبراهيم)",
+  "english": "Les Misérables (Arabic)",
+  "author": "Hafiz Ibrahim (translator)",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-majnun-layla-play": {
+  "language": "ar",
+  "title": "مجنون ليلى (أحمد شوقي)",
+  "english": "Majnun Layla (play)",
+  "author": "Ahmad Shawqi",
+  "kind": "play",
+  "candidates": [
+   {
+    "title": "مجنون ليلى-أحمد شوقي",
+    "length": 7943,
+    "authors": [
+     "مؤلف:أحمد شوقي"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-the-virgin-of-india": {
+  "language": "ar",
+  "title": "عذراء الهند",
+  "english": "The Virgin of India",
+  "author": "Ahmad Shawqi",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-nahj-al-burda": {
+  "language": "ar",
+  "title": "نهج البردة",
+  "english": "Nahj al-Burda",
+  "author": "Ahmad Shawqi",
+  "kind": "poem",
+  "candidates": []
+ },
+ "ar-diwan-of-al-khalil": {
+  "language": "ar",
+  "title": "ديوان الخليل",
+  "english": "Diwan of al-Khalil",
+  "author": "Khalil Mutran",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-othello-arabic": {
+  "language": "ar",
+  "title": "عطيل (خليل مطران)",
+  "english": "Othello (Arabic)",
+  "author": "Khalil Mutran (translator)",
+  "kind": "play",
+  "candidates": []
+ },
+ "ar-evening": {
+  "language": "ar",
+  "title": "المساء (خليل مطران)",
+  "english": "Evening",
+  "author": "Khalil Mutran",
+  "kind": "poem",
+  "candidates": []
+ },
+ "ar-the-iliad-arabic-verse": {
+  "language": "ar",
+  "title": "الإلياذة (سليمان البستاني)",
+  "english": "The Iliad (Arabic verse)",
+  "author": "Sulayman al-Bustani (translator)",
+  "kind": "epic",
+  "candidates": []
+ },
+ "ar-al-abarat-tears": {
+  "language": "ar",
+  "title": "العبرات",
+  "english": "al-Abarat (Tears)",
+  "author": "Mustafa Lutfi al-Manfaluti",
+  "kind": "short stories",
+  "candidates": [
+   {
+    "title": "وفي العبرات الغر صبر على الندى",
+    "length": 416,
+    "authors": [
+     "مؤلف:بشار بن برد"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "البروتوكول الاختياري الثاني الملحق بالعهد الدولي للحقوق المدنية والسياسية، بهدف إلغاء عقوبة الإعدام",
+    "length": 9781,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "البروتوكول النموذجي المتعلق بالتحقيق القانوني في علميات الإعدام خارج نطاق القانون والإعدام التعسفي والإعدام دون محاكمة",
+    "length": 34078,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "وقف على العبرات هذا الناظر",
+    "length": 7579,
+    "authors": [
+     "مؤلف:الشريف الرضي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "أيلحاني على العبرات لاح",
+    "length": 1958,
+    "authors": [
+     "مؤلف:أبو فراس الحمداني"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "دع العبرات تنهمر انهمارا",
+    "length": 2930,
+    "authors": [
+     "مؤلف:أبو فراس الحمداني"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-magdalena-under-the-linden-trees": {
+  "language": "ar",
+  "title": "ماجدولين",
+  "english": "Magdalena (Under the Linden Trees)",
+  "author": "Mustafa Lutfi al-Manfaluti (adapter)",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-for-the-crown": {
+  "language": "ar",
+  "title": "في سبيل التاج",
+  "english": "For the Crown",
+  "author": "Mustafa Lutfi al-Manfaluti (adapter)",
+  "kind": "novel",
+  "candidates": [
+   {
+    "title": "في سبيل الاصلاح",
+    "length": 3046,
+    "authors": [
+     "مؤلف:إيليا أبو ماضي"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-the-poet-cyrano-de-bergerac": {
+  "language": "ar",
+  "title": "الشاعر (المنفلوطي)",
+  "english": "The Poet (Cyrano de Bergerac)",
+  "author": "Mustafa Lutfi al-Manfaluti (adapter)",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-virtue-paul-and-virginia": {
+  "language": "ar",
+  "title": "الفضيلة",
+  "english": "Virtue (Paul and Virginia)",
+  "author": "Mustafa Lutfi al-Manfaluti (adapter)",
+  "kind": "novel",
+  "candidates": [
+   {
+    "title": "إن الفضيلة في الأنام غدت",
+    "length": 816,
+    "authors": [
+     "مؤلف:إبراهيم مرزوق"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الفضل من كرم الطبيعة",
+    "length": 636,
+    "authors": [
+     "مؤلف:علي بن أبي طالب"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الفيلسوف المجنح",
+    "length": 3041,
+    "authors": [
+     "مؤلف:إيليا أبو ماضي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الفضل للسابق في كل حال",
+    "length": 895,
+    "authors": [
+     "مؤلف:محيي الدين بن عربي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "شمس الفضيلة ما دهاك غروب",
+    "length": 2012,
+    "authors": [
+     "مؤلف:وديع عقل"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-talk-of-the-moon": {
+  "language": "ar",
+  "title": "حديث القمر",
+  "english": "Talk of the Moon",
+  "author": "Mustafa Sadiq al-Rafi'i",
+  "kind": "essay",
+  "candidates": [
+   {
+    "title": "حديث المقبرة",
+    "length": 3679,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "حديث المبارز مني اسألوا",
+    "length": 405,
+    "authors": [
+     "مؤلف:ابن عنين"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "حديث الدهر أصدقه الفناء",
+    "length": 1972,
+    "authors": [
+     "مؤلف:محمد حسن أبو المحاسن"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "حديثا مرسلا",
+    "length": 70,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "حديثا مرفوعا",
+    "length": 70,
+    "authors": [],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-the-wretched": {
+  "language": "ar",
+  "title": "المساكين",
+  "english": "The Wretched",
+  "author": "Mustafa Sadiq al-Rafi'i",
+  "kind": "essay",
+  "candidates": [
+   {
+    "title": "المسائل السروية",
+    "length": 168729,
+    "authors": [
+     "مؤلف:الشيخ المفيد"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "المسائل الطوسية",
+    "length": 12750,
+    "authors": [
+     "مؤلف:الشيخ المفيد"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "المسائل الماردينية",
+    "length": 486,
+    "authors": [
+     "مؤلف:ابن تيمية"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "هذه الشمس أين ذاك الملام",
+    "length": 5086,
+    "authors": [
+     "مؤلف:ابن شيخان السالمي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "أمسكين أبكى الله عينك إنما",
+    "length": 648,
+    "authors": [
+     "مؤلف:الفرزدق"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "المدائني",
+    "length": 65,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "نب المساكين أن الخير فارقهم",
+    "length": 1230,
+    "authors": [
+     "مؤلف:حسان بن ثابت"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-the-red-cloud": {
+  "language": "ar",
+  "title": "السحاب الأحمر",
+  "english": "The Red Cloud",
+  "author": "Mustafa Sadiq al-Rafi'i",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-zaynab": {
+  "language": "ar",
+  "title": "زينب (هيكل)",
+  "english": "Zaynab",
+  "author": "Muhammad Husayn Haykal",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-songs-of-life": {
+  "language": "ar",
+  "title": "أغاني الحياة",
+  "english": "Songs of Life",
+  "author": "Abu al-Qasim al-Shabbi",
+  "kind": "poetry",
+  "candidates": [
+   {
+    "title": "من أغاني الحياة",
+    "length": 5066,
+    "authors": [
+     "مؤلف:أبو القاسم الشابي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "أغاني التائه",
+    "length": 2245,
+    "authors": [
+     "مؤلف:أبو القاسم الشابي"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-diwan-of-al-rusafi": {
+  "language": "ar",
+  "title": "ديوان الرصافي",
+  "english": "Diwan of al-Rusafi",
+  "author": "Ma'ruf al-Rusafi",
+  "kind": "poetry",
+  "candidates": [
+   {
+    "title": "ديوان الرافعي",
+    "length": 307,
+    "authors": [
+     "مؤلف:مصطفى صادق الرافعي"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-al-kalim-al-manzum": {
+  "language": "ar",
+  "title": "الكلم المنظوم",
+  "english": "al-Kalim al-Manzum",
+  "author": "Jamil Sidqi al-Zahawi",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-diwan-of-al-zahawi": {
+  "language": "ar",
+  "title": "ديوان الزهاوي",
+  "english": "Diwan of al-Zahawi",
+  "author": "Jamil Sidqi al-Zahawi",
+  "kind": "poetry",
+  "candidates": [
+   {
+    "title": "ديوان الهوى والشباب (1953)",
+    "length": 957,
+    "authors": [
+     "مؤلف:بشارة عبد الله الخوري"
+    ],
+    "subpages": 71
+   }
+  ]
+ },
+ "ar-the-quatrains-of-al-zahawi": {
+  "language": "ar",
+  "title": "رباعيات الزهاوي",
+  "english": "The Quatrains of al-Zahawi",
+  "author": "Jamil Sidqi al-Zahawi",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-revolt-in-hell": {
+  "language": "ar",
+  "title": "ثورة في الجحيم",
+  "english": "Revolt in Hell",
+  "author": "Jamil Sidqi al-Zahawi",
+  "kind": "poem",
+  "candidates": []
+ },
+ "ar-nymphs-of-the-valley": {
+  "language": "ar",
+  "title": "عرائس المروج",
+  "english": "Nymphs of the Valley",
+  "author": "Gibran Khalil Gibran",
+  "kind": "short stories",
+  "candidates": [
+   {
+    "title": "عرائس المجالس",
+    "length": 303,
+    "authors": [
+     "مؤلف:أبو إسحاق الثعلبي"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-the-processions": {
+  "language": "ar",
+  "title": "المواكب",
+  "english": "The Processions",
+  "author": "Gibran Khalil Gibran",
+  "kind": "poem",
+  "candidates": [
+   {
+    "title": "ممات في المواكب أم حياة",
+    "length": 9570,
+    "authors": [
+     "مؤلف:أحمد شوقي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "تخلفت عن سير المواكب صاغرا",
+    "length": 658,
+    "authors": [
+     "مؤلف:البحتري"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-the-tempests": {
+  "language": "ar",
+  "title": "العواصف",
+  "english": "The Tempests",
+  "author": "Gibran Khalil Gibran",
+  "kind": "short stories",
+  "candidates": [
+   {
+    "title": "العواصم من القواصم في تحقيق مواقف الصحابة بعد وفاة النبي صلى الله عليه وسلم",
+    "length": 155563,
+    "authors": [
+     "مؤلف:ابن العربي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "العاصفة",
+    "length": 15620,
+    "authors": [
+     "مؤلف:2010",
+     "مؤلف:3",
+     "مؤلف:د. يوسف حطيني في 18",
+     "مؤلف:كيت شوبان"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الوافي بالوفيات",
+    "length": 18461,
+    "authors": [
+     "مؤلف:صلاح الدين خليل بن أيبك الصفدي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الوصف في الشعر العربي",
+    "length": 363,
+    "authors": [
+     "مؤلف:عبد العظيم علي القناوي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الموافقة بين العقل والنقل",
+    "length": 57,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "إن القوافي لم تنمك وإنما",
+    "length": 500,
+    "authors": [
+     "مؤلف:المتنبي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الموافقات في أصول الشريعة",
+    "length": 51,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "العطاف",
+    "length": 61,
+    "authors": [],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-beautiful-and-rare-sayings": {
+  "language": "ar",
+  "title": "البدائع والطرائف",
+  "english": "Beautiful and Rare Sayings",
+  "author": "Gibran Khalil Gibran",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-al-rihaniyyat": {
+  "language": "ar",
+  "title": "الريحانيات",
+  "english": "al-Rihaniyyat",
+  "author": "Ameen Rihani",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-kings-of-the-arabs": {
+  "language": "ar",
+  "title": "ملوك العرب",
+  "english": "Kings of the Arabs",
+  "author": "Ameen Rihani",
+  "kind": "essay",
+  "candidates": [
+   {
+    "title": "ملك العراق نجلة وسلام",
+    "length": 2211,
+    "authors": [
+     "مؤلف:جبران خليل جبران"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-harvest-of-dry-stalks": {
+  "language": "ar",
+  "title": "حصاد الهشيم",
+  "english": "Harvest of Dry Stalks",
+  "author": "Ibrahim Abd al-Qadir al-Mazini",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-grasping-the-wind": {
+  "language": "ar",
+  "title": "قبض الريح",
+  "english": "Grasping the Wind",
+  "author": "Ibrahim Abd al-Qadir al-Mazini",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-ibrahim-the-writer": {
+  "language": "ar",
+  "title": "إبراهيم الكاتب",
+  "english": "Ibrahim the Writer",
+  "author": "Ibrahim Abd al-Qadir al-Mazini",
+  "kind": "novel",
+  "candidates": []
+ },
+ "ar-diwan-of-al-mazini": {
+  "language": "ar",
+  "title": "ديوان المازني",
+  "english": "Diwan of al-Mazini",
+  "author": "Ibrahim Abd al-Qadir al-Mazini",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-the-dawn-of-islam": {
+  "language": "ar",
+  "title": "فجر الإسلام",
+  "english": "The Dawn of Islam",
+  "author": "Ahmad Amin",
+  "kind": "essay",
+  "candidates": [
+   {
+    "title": "فضل الإسلام",
+    "length": 39831,
+    "authors": [
+     "مؤلف:محمد بن عبد الوهاب"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "فجر السلام",
+    "length": 11933,
+    "authors": [
+     "مؤلف:بدر شاكر السياب"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-the-flute-s-mockery": {
+  "language": "ar",
+  "title": "سخرية الناي",
+  "english": "The Flute's Mockery",
+  "author": "Mahmud Tahir Lashin",
+  "kind": "short stories",
+  "candidates": [
+   {
+    "title": "سخرية الأقدار",
+    "length": 695,
+    "authors": [
+     "مؤلف:سيد قطب"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-it-is-told-that": {
+  "language": "ar",
+  "title": "يحكى أن",
+  "english": "It Is Told That",
+  "author": "Mahmud Tahir Lashin",
+  "kind": "short stories",
+  "candidates": [
+   {
+    "title": "يحيى بن سعيد",
+    "length": 173,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "يحكون أن أمة الأرانب",
+    "length": 2616,
+    "authors": [
+     "مؤلف:أحمد شوقي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "يحيى بن سعيد القطان",
+    "length": 70,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "يحيى بن كثير",
+    "length": 71,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "يحيى بن حمزة",
+    "length": 71,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "يحيى بن زياد الفراء",
+    "length": 61,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "يحيى بن يمان",
+    "length": 71,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "يحيى بن زكريا بن أبي زائدة",
+    "length": 96,
+    "authors": [],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-what-the-eyes-see": {
+  "language": "ar",
+  "title": "ما تراه العيون",
+  "english": "What the Eyes See",
+  "author": "Muhammad Taymur",
+  "kind": "short stories",
+  "candidates": []
+ },
+ "ar-the-bird-in-the-cage": {
+  "language": "ar",
+  "title": "العصفور في القفص",
+  "english": "The Bird in the Cage",
+  "author": "Muhammad Taymur",
+  "kind": "play",
+  "candidates": []
+ },
+ "ar-the-heir": {
+  "language": "ar",
+  "title": "الوارث",
+  "english": "The Heir",
+  "author": "Khalil Baydas",
+  "kind": "novel",
+  "candidates": [
+   {
+    "title": "التاريخ الصغير",
+    "length": 719143,
+    "authors": [
+     "مؤلف:البخاري"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الصوارم المهرقة في جواب الصواعق المحرقة",
+    "length": 902796,
+    "authors": [],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-theatres-of-the-mind": {
+  "language": "ar",
+  "title": "مسارح الأذهان",
+  "english": "Theatres of the Mind",
+  "author": "Khalil Baydas",
+  "kind": "short stories",
+  "candidates": []
+ },
+ "ar-history-of-literary-science-among-the-franks-and-arabs-and-v": {
+  "language": "ar",
+  "title": "تاريخ علم الأدب عند الإفرنج والعرب وفكتور هوكو",
+  "english": "History of Literary Science among the Franks and Arabs, and Victor Hugo",
+  "author": "Ruhi al-Khalidi",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-sulafat-al-nadim": {
+  "language": "ar",
+  "title": "سلافة النديم",
+  "english": "Sulafat al-Nadim",
+  "author": "Abdallah al-Nadim",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-alam-al-din": {
+  "language": "ar",
+  "title": "علم الدين",
+  "english": "Alam al-Din",
+  "author": "Ali Mubarak",
+  "kind": "novel",
+  "candidates": [
+   {
+    "title": "علم النجوم وأصول الحركات السماوية",
+    "length": 6650,
+    "authors": [
+     "مؤلف:أحمد بن كثير الفرغاني"
+    ],
+    "subpages": 36
+   },
+   {
+    "title": "عالم الدنيا كفجر كاذب",
+    "length": 678,
+    "authors": [
+     "مؤلف:عبد الغني النابلسي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "لا أوحش الله منك يا علم الدين",
+    "length": 3304,
+    "authors": [
+     "مؤلف:عماد الدين الأصبهاني"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-shaykh-matluf-tartuffe": {
+  "language": "ar",
+  "title": "الشيخ متلوف",
+  "english": "Shaykh Matluf (Tartuffe)",
+  "author": "Muhammad Uthman Jalal (adapter)",
+  "kind": "play",
+  "candidates": []
+ },
+ "ar-our-women-in-law-and-society": {
+  "language": "ar",
+  "title": "امرأتنا في الشريعة والمجتمع",
+  "english": "Our Women in Law and Society",
+  "author": "Tahar Haddad",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-al-durar-pearls": {
+  "language": "ar",
+  "title": "الدرر (أديب إسحاق)",
+  "english": "al-Durar (Pearls)",
+  "author": "Adib Ishaq",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-al-bakura-first-fruits": {
+  "language": "ar",
+  "title": "الباكورة (شكيب أرسلان)",
+  "english": "al-Bakura (First Fruits)",
+  "author": "Shakib Arslan",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-why-did-the-muslims-fall-behind": {
+  "language": "ar",
+  "title": "لماذا تأخر المسلمون ولماذا تقدم غيرهم",
+  "english": "Why Did the Muslims Fall Behind?",
+  "author": "Shakib Arslan",
+  "kind": "essay",
+  "candidates": []
+ },
+ "ar-al-shafaq-al-baki-the-weeping-twilight": {
+  "language": "ar",
+  "title": "ديوان أبي شادي (الشفق الباكي)",
+  "english": "al-Shafaq al-Baki (The Weeping Twilight)",
+  "author": "Ahmad Zaki Abu Shadi",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-dews-of-dawn": {
+  "language": "ar",
+  "title": "أنداء الفجر",
+  "english": "Dews of Dawn",
+  "author": "Ahmad Zaki Abu Shadi",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-the-lyre": {
+  "language": "ar",
+  "title": "القيثارة",
+  "english": "The Lyre",
+  "author": "Ilyas Abu Shabaka",
+  "kind": "poetry",
+  "candidates": [
+   {
+    "title": "الزيارة الجامعة الكبيرة",
+    "length": 23832,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "الزيارة الشرعية",
+    "length": 140,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "ألقى الهوى في القلب ما ألقى",
+    "length": 2839,
+    "authors": [
+     "مؤلف:محيي الدين بن عربي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "أما القيامة فالتنازع شائع",
+    "length": 1086,
+    "authors": [
+     "مؤلف:أبوالعلاء المعري"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-the-days": {
+  "language": "ar",
+  "title": "الأيام",
+  "english": "The Days",
+  "author": "Taha Husayn",
+  "kind": "novel",
+  "candidates": [
+   {
+    "title": "من الأيام لا ألقاك عشر",
+    "length": 585,
+    "authors": [
+     "مؤلف:ابن سهل الأندلسي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "هي الأيام صحتها سقام",
+    "length": 4697,
+    "authors": [
+     "مؤلف:سبط ابن التعاويذي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "أما إنها الأيام تأسو وتجرح",
+    "length": 724,
+    "authors": [
+     "مؤلف:الباخرزي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "وما هذه الأيام إلا صحائف",
+    "length": 454,
+    "authors": [
+     "مؤلف:عماد الدين الأصبهاني"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "أَلاَ يا مَنْ أُحِبُّ بِكُلِّ نَفْسي",
+    "length": 55,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "النظام الأساسي للحكم (السعودية)",
+    "length": 23282,
+    "authors": [
+     "مؤلف:فهد بن عبد العزيز آل سعود"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "النظام الداخلي لنقابة المهندسين المصرية",
+    "length": 132732,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "دع الأيام",
+    "length": 1573,
+    "authors": [
+     "مؤلف:الشافعي"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-sara": {
+  "language": "ar",
+  "title": "سارة",
+  "english": "Sara",
+  "author": "Abbas Mahmud al-Aqqad",
+  "kind": "novel",
+  "candidates": [
+   {
+    "title": "سيرة عمر بن عبد العزيز",
+    "length": 347361,
+    "authors": [
+     "مؤلف:عبد الله بن عبد الحكم المصري"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "سيرة ابن إسحاق",
+    "length": 626,
+    "authors": [
+     "مؤلف:ابن إسحاق"
+    ],
+    "subpages": 2
+   },
+   {
+    "title": "سيرة ابن هشام",
+    "length": 342,
+    "authors": [
+     "مؤلف:ابن هشام"
+    ],
+    "subpages": 39
+   }
+  ]
+ },
+ "ar-the-sieve": {
+  "language": "ar",
+  "title": "الغربال",
+  "english": "The Sieve",
+  "author": "Mikhail Naimy",
+  "kind": "essay",
+  "candidates": [
+   {
+    "title": "الرسالة المستطرفة لبيان مشهور كتب السنة المشرفة",
+    "length": 402058,
+    "authors": [
+     "مؤلف:الكتاني"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الرسالة الزكية في ثناء الأئمة على ابن تيمية",
+    "length": 132634,
+    "authors": [
+     "مؤلف:ابن تيمية",
+     "مؤلف:مرعي بن يوسف الحنبلي المقدسي"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-the-streams": {
+  "language": "ar",
+  "title": "الجداول",
+  "english": "The Streams",
+  "author": "Elia Abu Madi",
+  "kind": "poetry",
+  "candidates": [
+   {
+    "title": "الجمال المنشود",
+    "length": 2568,
+    "authors": [
+     "مؤلف:أبو القاسم الشابي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الدول الإسلامية بالمغرب",
+    "length": 210,
+    "authors": [
+     "مؤلف:ابن خلدون"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الرد الوافر على من زعم أن من سمى ابن تيمية شيخ الإسلام كافر",
+    "length": 254348,
+    "authors": [
+     "مؤلف:ابن تيمية",
+     "مؤلف:ابن رجب الحنبلي",
+     "مؤلف:ابن ناصر الدين الدمشقي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الرد على الجهمية والزنادقة",
+    "length": 85772,
+    "authors": [
+     "مؤلف:أحمد بن حنبل"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الرد على البكري",
+    "length": 733011,
+    "authors": [
+     "مؤلف:ابن تيمية"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الرد على الجهمية للدارمي",
+    "length": 279182,
+    "authors": [
+     "مؤلف:عثمان بن سعيد الدارمي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "الجمال الضنين",
+    "length": 1370,
+    "authors": [
+     "مؤلف:إبراهيم ناجي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "عم الحيا واستنت الجداول",
+    "length": 2616,
+    "authors": [
+     "مؤلف:محمود سامي البارودي"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-poems-of-imru-al-qais-index": {
+  "language": "ar",
+  "title": "شعر امرئ القيس",
+  "english": "Poems of Imru' al-Qais (index)",
+  "author": "Imru' al-Qais",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-poems-of-jamil-buthayna-index": {
+  "language": "ar",
+  "title": "شعر جميل بثينة",
+  "english": "Poems of Jamil Buthayna (index)",
+  "author": "Jamil Buthayna",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-poems-of-dik-al-jinn-index": {
+  "language": "ar",
+  "title": "شعر ديك الجن",
+  "english": "Poems of Dik al-Jinn (index)",
+  "author": "Dik al-Jinn al-Himsi",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-poems-of-ibn-hani-al-andalusi-index": {
+  "language": "ar",
+  "title": "شعر ابن هانئ الأندلسي",
+  "english": "Poems of Ibn Hani al-Andalusi (index)",
+  "author": "Ibn Hani al-Andalusi",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-poems-of-sibt-ibn-al-ta-awidhi-index": {
+  "language": "ar",
+  "title": "شعر سبط ابن التعاويذي",
+  "english": "Poems of Sibt ibn al-Ta'awidhi (index)",
+  "author": "Sibt ibn al-Ta'awidhi",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "ar-diwan-of-ibn-nubata-al-misri": {
+  "language": "ar",
+  "title": "ديوان ابن نباتة",
+  "english": "Diwan of Ibn Nubata al-Misri",
+  "author": "Ibn Nubata al-Misri",
+  "kind": "poetry",
+  "candidates": [
+   {
+    "title": "ديوان ابن نباتة",
+    "length": 388,
+    "authors": [
+     "مؤلف:ابن نباتة المصري"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "ar-the-book-of-ethics": {
+  "language": "ar",
+  "title": "كتاب الأخلاق",
+  "english": "The Book of Ethics",
+  "author": "Ahmad Amin",
+  "kind": "essay",
+  "candidates": [
+   {
+    "title": "كتاب الأخلاق (1921)",
+    "length": 569,
+    "authors": [
+     "مؤلف:أحمد أمين"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "كتاب الإخلاص والنية",
+    "length": 27274,
+    "authors": [
+     "مؤلف:ابن أبي الدنيا"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "كتاب الأوراق",
+    "length": 257,
+    "authors": [
+     "مؤلف:الصولي"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "كتاب الإخوان",
+    "length": 86344,
+    "authors": [
+     "مؤلف:ابن أبي الدنيا"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "fa-three-drops-of-blood": {
+  "language": "fa",
+  "title": "سه قطره خون",
+  "english": "Three Drops of Blood",
+  "author": "Sadegh Hedayat",
+  "kind": "short stories",
+  "candidates": [
+   {
+    "title": "سه قطره خون",
+    "length": 641,
+    "authors": [
+     "پدیدآورنده:صادق هدایت"
+    ],
+    "subpages": 11
+   }
+  ]
+ },
+ "fa-chiaroscuro": {
+  "language": "fa",
+  "title": "سایه روشن",
+  "english": "Chiaroscuro",
+  "author": "Sadegh Hedayat",
+  "kind": "short stories",
+  "candidates": []
+ },
+ "fa-once-upon-a-time": {
+  "language": "fa",
+  "title": "یکی بود یکی نبود",
+  "english": "Once Upon a Time",
+  "author": "Mohammad-Ali Jamalzadeh",
+  "kind": "short stories",
+  "candidates": []
+ },
+ "fa-afsaneh": {
+  "language": "fa",
+  "title": "افسانه",
+  "english": "Afsaneh",
+  "author": "Nima Yushij",
+  "kind": "poem",
+  "candidates": [
+   {
+    "title": "افسانهٔ محبت",
+    "length": 502,
+    "authors": [
+     "پدیدآورنده:صمد بهرنگی"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "افسانه تلخ",
+    "length": 53,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "انسان کامل",
+    "length": 3734,
+    "authors": [
+     "پدیدآورنده:عزیزالدین نسفی"
+    ],
+    "subpages": 7
+   }
+  ]
+ },
+ "fa-javid-nama": {
+  "language": "fa",
+  "title": "جاوید نامه",
+  "english": "Javid Nama",
+  "author": "Muhammad Iqbal",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-another-birth": {
+  "language": "fa",
+  "title": "تولدی دیگر",
+  "english": "Another Birth",
+  "author": "Forough Farrokhzad",
+  "kind": "poetry",
+  "candidates": [
+   {
+    "title": "تولدی دیگر",
+    "length": 809,
+    "authors": [
+     "پدیدآورنده:فروغ فرخزاد"
+    ],
+    "subpages": 35
+   }
+  ]
+ },
+ "fa-divan-of-lahouti": {
+  "language": "fa",
+  "title": "دیوان لاهوتی",
+  "english": "Divan of Lahouti",
+  "author": "Abolqasem Lahouti",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-collected-surviving-poems-of-rudaki": {
+  "language": "fa",
+  "title": "دیوان رودکی (اشعار پراکنده)",
+  "english": "Collected surviving poems of Rudaki",
+  "author": "Rudaki",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-the-walled-garden-of-truth-hadiqat-al-haqiqa": {
+  "language": "fa",
+  "title": "حدیقة الحقیقه",
+  "english": "The Walled Garden of Truth (Hadiqat al-Haqiqa)",
+  "author": "Sanai Ghaznavi",
+  "kind": "poem",
+  "candidates": []
+ },
+ "fa-the-journey-of-god-s-servants-to-the-return": {
+  "language": "fa",
+  "title": "سیر العباد الی المعاد",
+  "english": "The Journey of God's Servants to the Return",
+  "author": "Sanai Ghaznavi",
+  "kind": "poem",
+  "candidates": []
+ },
+ "fa-it-is-what-it-is-fihi-ma-fihi": {
+  "language": "fa",
+  "title": "فیه ما فیه",
+  "english": "It Is What It Is (Fihi Ma Fihi)",
+  "author": "Rumi (Jalal al-Din Mawlana)",
+  "kind": "essay",
+  "candidates": []
+ },
+ "fa-the-book-of-god-elahi-nama": {
+  "language": "fa",
+  "title": "الهی‌نامه",
+  "english": "The Book of God (Elahi-nama)",
+  "author": "Attar of Nishapur",
+  "kind": "poem",
+  "candidates": []
+ },
+ "fa-the-book-of-secrets-asrar-nama": {
+  "language": "fa",
+  "title": "اسرارنامه",
+  "english": "The Book of Secrets (Asrar-nama)",
+  "author": "Attar of Nishapur",
+  "kind": "poem",
+  "candidates": [
+   {
+    "title": "اساسنامه شرکت ملی گاز ایران",
+    "length": 46094,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "اساسنامه شرکت ملی صنایع پتروشیمی",
+    "length": 43886,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "اساسنامه دیوان بین‌المللی دادگستری",
+    "length": 44373,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "اساسنامه شرکت ملی نفت ایران ۱۳۵۳",
+    "length": 84272,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "اساسنامه شرکت ملی نفت ایران ۱۳۳۳",
+    "length": 60015,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "اساسنامه سازمان تعاون مصرف شهر و روستا",
+    "length": 28858,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "اساسنامه شرکت سهامی تلفن ایران",
+    "length": 27764,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "اساسنامه شرکت سهامی بهره‌برداری و صنایع چوب فریم",
+    "length": 14512,
+    "authors": [],
+    "subpages": 0
+   }
+  ]
+ },
+ "fa-the-book-of-government-siyasatnama": {
+  "language": "fa",
+  "title": "سیاست‌نامه",
+  "english": "The Book of Government (Siyasatnama)",
+  "author": "Nizam al-Mulk",
+  "kind": "essay",
+  "candidates": []
+ },
+ "fa-marzbannama": {
+  "language": "fa",
+  "title": "مرزبان‌نامه",
+  "english": "Marzbannama",
+  "author": "Sa'd al-Din Varavini",
+  "kind": "folk tales",
+  "candidates": []
+ },
+ "fa-samak-e-ayyar": {
+  "language": "fa",
+  "title": "سمک عیار",
+  "english": "Samak-e Ayyar",
+  "author": "Faramarz ibn Khodadad Arrajani",
+  "kind": "novel",
+  "candidates": []
+ },
+ "fa-the-secrets-of-unity-asrar-al-tawhid": {
+  "language": "fa",
+  "title": "اسرار التوحید",
+  "english": "The Secrets of Unity (Asrar al-Tawhid)",
+  "author": "Mohammad ibn Monavvar",
+  "kind": "short stories",
+  "candidates": []
+ },
+ "fa-the-maqamat-of-hamidi": {
+  "language": "fa",
+  "title": "مقامات حمیدی",
+  "english": "The Maqamat of Hamidi",
+  "author": "Hamid al-Din Balkhi",
+  "kind": "short stories",
+  "candidates": []
+ },
+ "fa-collections-of-stories-javami-al-hikayat": {
+  "language": "fa",
+  "title": "جوامع الحکایات",
+  "english": "Collections of Stories (Javami al-Hikayat)",
+  "author": "Muhammad Awfi",
+  "kind": "short stories",
+  "candidates": []
+ },
+ "fa-the-pith-of-hearts-lubab-al-albab": {
+  "language": "fa",
+  "title": "لباب الالباب",
+  "english": "The Pith of Hearts (Lubab al-Albab)",
+  "author": "Muhammad Awfi",
+  "kind": "essay",
+  "candidates": []
+ },
+ "fa-the-sigh-of-the-afflicted-nafthat-al-masdur": {
+  "language": "fa",
+  "title": "نفثة المصدور",
+  "english": "The Sigh of the Afflicted (Nafthat al-Masdur)",
+  "author": "Shihab al-Din Nasavi",
+  "kind": "essay",
+  "candidates": []
+ },
+ "fa-the-history-of-the-world-conqueror": {
+  "language": "fa",
+  "title": "تاریخ جهانگشای",
+  "english": "The History of the World Conqueror",
+  "author": "Ata-Malik Juvayni",
+  "kind": "essay",
+  "candidates": []
+ },
+ "fa-divine-flashes-lama-at": {
+  "language": "fa",
+  "title": "لمعات",
+  "english": "Divine Flashes (Lama'at)",
+  "author": "Fakhr al-Din Iraqi",
+  "kind": "essay",
+  "candidates": []
+ },
+ "fa-the-ethics-of-the-aristocrats": {
+  "language": "fa",
+  "title": "اخلاق الاشراف",
+  "english": "The Ethics of the Aristocrats",
+  "author": "Obeyd Zakani",
+  "kind": "essay",
+  "candidates": []
+ },
+ "fa-the-joyous-treatise-risala-yi-delgosha": {
+  "language": "fa",
+  "title": "رساله دلگشا",
+  "english": "The Joyous Treatise (Risala-yi Delgosha)",
+  "author": "Obeyd Zakani",
+  "kind": "short stories",
+  "candidates": []
+ },
+ "fa-the-spring-garden-baharestan": {
+  "language": "fa",
+  "title": "بهارستان",
+  "english": "The Spring Garden (Baharestan)",
+  "author": "Abd al-Rahman Jami",
+  "kind": "short stories",
+  "candidates": [
+   {
+    "title": "بهاران خجسته باد",
+    "length": 81,
+    "authors": [],
+    "subpages": 0
+   }
+  ]
+ },
+ "fa-the-lights-of-canopus-anvar-i-suhayli": {
+  "language": "fa",
+  "title": "انوار سهیلی",
+  "english": "The Lights of Canopus (Anvar-i Suhayli)",
+  "author": "Husayn Va'iz Kashifi",
+  "kind": "folk tales",
+  "candidates": []
+ },
+ "fa-intimate-prayers-munajat-nama": {
+  "language": "fa",
+  "title": "مناجات‌نامه",
+  "english": "Intimate Prayers (Munajat-nama)",
+  "author": "Khwaja Abdullah Ansari",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-divan-of-unsuri": {
+  "language": "fa",
+  "title": "دیوان عنصری",
+  "english": "Divan of Unsuri",
+  "author": "Unsuri",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-poems-of-rabi-a-balkhi": {
+  "language": "fa",
+  "title": "اشعار رابعه بلخی",
+  "english": "Poems of Rabi'a Balkhi",
+  "author": "Rabi'a Balkhi",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-divan-of-kamal-khujandi": {
+  "language": "fa",
+  "title": "دیوان کمال خجندی",
+  "english": "Divan of Kamal Khujandi",
+  "author": "Kamal Khujandi",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-divan-of-ibn-yamin": {
+  "language": "fa",
+  "title": "دیوان ابن یمین",
+  "english": "Divan of Ibn Yamin",
+  "author": "Ibn Yamin",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-divan-of-shah-ni-matullah-vali": {
+  "language": "fa",
+  "title": "دیوان شاه نعمت‌الله ولی",
+  "english": "Divan of Shah Ni'matullah Vali",
+  "author": "Shah Ni'matullah Vali",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-layla-and-majnun-of-hatefi": {
+  "language": "fa",
+  "title": "لیلی و مجنون هاتفی",
+  "english": "Layla and Majnun of Hatefi",
+  "author": "Hatefi",
+  "kind": "poem",
+  "candidates": []
+ },
+ "fa-the-king-and-the-dervish": {
+  "language": "fa",
+  "title": "شاه و درویش",
+  "english": "The King and the Dervish",
+  "author": "Hilali Chaghatai",
+  "kind": "poem",
+  "candidates": []
+ },
+ "fa-farhad-and-shirin": {
+  "language": "fa",
+  "title": "فرهاد و شیرین",
+  "english": "Farhad and Shirin",
+  "author": "Vahshi Bafqi",
+  "kind": "poem",
+  "candidates": []
+ },
+ "fa-divan-of-urfi-shirazi": {
+  "language": "fa",
+  "title": "دیوان عرفی شیرازی",
+  "english": "Divan of Urfi Shirazi",
+  "author": "Urfi Shirazi",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-nal-and-daman": {
+  "language": "fa",
+  "title": "نل و دمن",
+  "english": "Nal and Daman",
+  "author": "Faizi",
+  "kind": "poem",
+  "candidates": []
+ },
+ "fa-divan-of-kalim-kashani": {
+  "language": "fa",
+  "title": "دیوان کلیم کاشانی",
+  "english": "Divan of Kalim Kashani",
+  "author": "Kalim Kashani",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-divan-of-ghani-kashmiri": {
+  "language": "fa",
+  "title": "دیوان غنی کشمیری",
+  "english": "Divan of Ghani Kashmiri",
+  "author": "Ghani Kashmiri",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-the-four-elements-chahar-unsur": {
+  "language": "fa",
+  "title": "چهار عنصر",
+  "english": "The Four Elements (Chahar Unsur)",
+  "author": "Bidel Dehlavi",
+  "kind": "essay",
+  "candidates": []
+ },
+ "fa-irfan": {
+  "language": "fa",
+  "title": "عرفان",
+  "english": "Irfan",
+  "author": "Bidel Dehlavi",
+  "kind": "poem",
+  "candidates": []
+ },
+ "fa-divan-of-hazin-lahiji": {
+  "language": "fa",
+  "title": "دیوان حزین لاهیجی",
+  "english": "Divan of Hazin Lahiji",
+  "author": "Hazin Lahiji",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-persian-kolliyat-of-ghalib": {
+  "language": "fa",
+  "title": "کلیات فارسی غالب",
+  "english": "Persian Kolliyat of Ghalib",
+  "author": "Mirza Ghalib",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-dastanbu": {
+  "language": "fa",
+  "title": "دستنبو",
+  "english": "Dastanbu",
+  "author": "Mirza Ghalib",
+  "kind": "essay",
+  "candidates": [
+   {
+    "title": "دستورالعمل تذکره مرور",
+    "length": 344,
+    "authors": [
+     "پدیدآورنده:وزات امور خارجه دولت علّیه ایران"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "fa-parishan": {
+  "language": "fa",
+  "title": "پریشان",
+  "english": "Parishan",
+  "author": "Qa'ani Shirazi",
+  "kind": "short stories",
+  "candidates": [
+   {
+    "title": "پیمان‌نامه حقوق کودک (۱۹۸۹)",
+    "length": 67150,
+    "authors": [
+     "پدیدآورنده:مجمع عمومی سازمان ملل متحد"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "پیمان‌نامه بین‌المللی رفع هر گونه تبعیض علیه زنان",
+    "length": 40699,
+    "authors": [
+     "پدیدآورنده:مجمع عمومی سازمان ملل متحد"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "پیمان‌نامه بین‌المللی رفع هر نوع تبعیض نژادی",
+    "length": 43464,
+    "authors": [
+     "پدیدآورنده:مجمع عمومی سازمان ملل متحد"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "پیمان‌نامه منع شکنجه و دیگر رفتارها یا مجازات‌های بی‌رحمانه، غیر انسانی یا تحقیرکننده",
+    "length": 44394,
+    "authors": [
+     "پدیدآورنده:مجمع عمومی سازمان ملل متحد"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "پیمان منع گسترش سلاح‌های هسته‌ای",
+    "length": 22549,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "پیمان اتحاد بین دولت شاهنشاهی ایران و دول اتحاد جماهیر شوروی و انگلستان",
+    "length": 11689,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "پیمان آخال",
+    "length": 9903,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "پیش نویس قانون اساسی ایران",
+    "length": 224,
+    "authors": [],
+    "subpages": 0
+   }
+  ]
+ },
+ "fa-divan-of-qa-ani": {
+  "language": "fa",
+  "title": "دیوان قاآنی",
+  "english": "Divan of Qa'ani",
+  "author": "Qa'ani Shirazi",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-divan-of-yaghma-jandaqi": {
+  "language": "fa",
+  "title": "دیوان یغمای جندقی",
+  "english": "Divan of Yaghma Jandaqi",
+  "author": "Yaghma Jandaqi",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-letters-and-prose-of-qa-em-maqam-monsha-at": {
+  "language": "fa",
+  "title": "منشآت قائم‌مقام",
+  "english": "Letters and prose of Qa'em-maqam (Monsha'at)",
+  "author": "Qa'em-maqam Farahani",
+  "kind": "essay",
+  "candidates": []
+ },
+ "fa-the-travel-diary-of-ebrahim-beg": {
+  "language": "fa",
+  "title": "سیاحت‌نامهٔ ابراهیم بیگ",
+  "english": "The Travel Diary of Ebrahim Beg",
+  "author": "Zeyn ol-Abedin Maraghei",
+  "kind": "novel",
+  "candidates": []
+ },
+ "fa-the-book-of-ahmad": {
+  "language": "fa",
+  "title": "کتاب احمد",
+  "english": "The Book of Ahmad",
+  "author": "Abdolrahim Talebof",
+  "kind": "novel",
+  "candidates": [
+   {
+    "title": "کتاب امثال سلیمان",
+    "length": 160,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "کتاب ارمیا",
+    "length": 149,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "کتاب نحمیا",
+    "length": 140,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "کتاب اعمال رسولان",
+    "length": 153,
+    "authors": [],
+    "subpages": 0
+   }
+  ]
+ },
+ "fa-the-adventures-of-hajji-baba-of-ispahan-persian-version": {
+  "language": "fa",
+  "title": "سرگذشت حاجی بابای اصفهانی",
+  "english": "The Adventures of Hajji Baba of Ispahan (Persian version)",
+  "author": "Mirza Habib Esfahani",
+  "kind": "novel",
+  "candidates": []
+ },
+ "fa-man-and-animal": {
+  "language": "fa",
+  "title": "انسان و حیوان",
+  "english": "Man and Animal",
+  "author": "Sadegh Hedayat",
+  "kind": "essay",
+  "candidates": []
+ },
+ "fa-the-secrets-of-the-self-asrar-e-khudi": {
+  "language": "fa",
+  "title": "اسرار خودی",
+  "english": "The Secrets of the Self (Asrar-e Khudi)",
+  "author": "Muhammad Iqbal",
+  "kind": "poem",
+  "candidates": []
+ },
+ "fa-the-mysteries-of-selflessness": {
+  "language": "fa",
+  "title": "رموز بیخودی",
+  "english": "The Mysteries of Selflessness",
+  "author": "Muhammad Iqbal",
+  "kind": "poem",
+  "candidates": []
+ },
+ "fa-the-message-of-the-east-payam-e-mashriq": {
+  "language": "fa",
+  "title": "پیام مشرق",
+  "english": "The Message of the East (Payam-e Mashriq)",
+  "author": "Muhammad Iqbal",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-persian-psalms-zabur-e-ajam": {
+  "language": "fa",
+  "title": "زبور عجم",
+  "english": "Persian Psalms (Zabur-e Ajam)",
+  "author": "Muhammad Iqbal",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-the-gift-of-the-two-iraqs-tuhfat-al-iraqayn": {
+  "language": "fa",
+  "title": "تحفة العراقین",
+  "english": "The Gift of the Two Iraqs (Tuhfat al-Iraqayn)",
+  "author": "Khaqani Shirvani",
+  "kind": "poem",
+  "candidates": []
+ },
+ "fa-ebtedanameh-book-of-the-beginning": {
+  "language": "fa",
+  "title": "ابتدانامه",
+  "english": "Ebtedanameh (Book of the Beginning)",
+  "author": "Sultan Walad",
+  "kind": "poem",
+  "candidates": []
+ },
+ "fa-divan-of-hasan-dehlavi": {
+  "language": "fa",
+  "title": "دیوان حسن دهلوی",
+  "english": "Divan of Hasan Dehlavi",
+  "author": "Hasan Dehlavi",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-homay-and-homayun": {
+  "language": "fa",
+  "title": "همای و همایون",
+  "english": "Homay and Homayun",
+  "author": "Khwaju Kermani",
+  "kind": "poem",
+  "candidates": []
+ },
+ "fa-gol-and-nowruz": {
+  "language": "fa",
+  "title": "گل و نوروز",
+  "english": "Gol and Nowruz",
+  "author": "Khwaju Kermani",
+  "kind": "poem",
+  "candidates": []
+ },
+ "fa-definitions-ta-rifat": {
+  "language": "fa",
+  "title": "تعریفات",
+  "english": "Definitions (Ta'rifat)",
+  "author": "Obeyd Zakani",
+  "kind": "essay",
+  "candidates": []
+ },
+ "fa-breaths-of-intimacy-nafahat-al-uns": {
+  "language": "fa",
+  "title": "نفحات الانس",
+  "english": "Breaths of Intimacy (Nafahat al-Uns)",
+  "author": "Abd al-Rahman Jami",
+  "kind": "short stories",
+  "candidates": []
+ },
+ "fa-flashes-of-light-lawa-ih": {
+  "language": "fa",
+  "title": "لوایح",
+  "english": "Flashes of Light (Lawa'ih)",
+  "author": "Abd al-Rahman Jami",
+  "kind": "essay",
+  "candidates": [
+   {
+    "title": "لایحه قانونی مطبوعات ۱۳۳۴",
+    "length": 42413,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "لایحه قانونی تشکیل هیات امنای دانشسرای عالی سپاه دانش",
+    "length": 3697,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "لایحه الحاقی گلشاییان - گس",
+    "length": 15041,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "لایحه قانونی اصلاح موادی از قانون تشکیل شرکت‌های سهامی زراعی",
+    "length": 9838,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "لایحه قانونی تشکیل هیات امنای دانشگاه اصفهان",
+    "length": 2962,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "لایحه قانونی طریقه رفع مشکلات پیش‌بینی‌نشده در قوانین و مقررات اصلاحات ارضی",
+    "length": 6815,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "لایحه قانونی اجازه مبادله قراردادالحاقی به قرارداد فروش نفت و گاز مصوب هفتم آبان ماه ۱۳۳۳",
+    "length": 66764,
+    "authors": [],
+    "subpages": 0
+   },
+   {
+    "title": "راجع بنظامنامهٔ داخلی تصمیم جلسهٔ مورخهٔ ۲ جوزا یکهزار و سیصد و سه دائر بتعیین رجوع لوایح بکمیسیونها و شعب",
+    "length": 897,
+    "authors": [],
+    "subpages": 0
+   }
+  ]
+ },
+ "fa-the-ethics-of-muhsin-akhlaq-i-muhsini": {
+  "language": "fa",
+  "title": "اخلاق محسنی",
+  "english": "The Ethics of Muhsin (Akhlaq-i Muhsini)",
+  "author": "Husayn Va'iz Kashifi",
+  "kind": "essay",
+  "candidates": []
+ },
+ "fa-divan-of-talib-amuli": {
+  "language": "fa",
+  "title": "دیوان طالب آملی",
+  "english": "Divan of Talib Amuli",
+  "author": "Talib Amuli",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-atashkadeh-the-fire-temple": {
+  "language": "fa",
+  "title": "آتشکده آذر",
+  "english": "Atashkadeh (The Fire Temple)",
+  "author": "Lotf-Ali Beg Azar Bigdeli",
+  "kind": "essay",
+  "candidates": []
+ },
+ "fa-ganjineh-treasury": {
+  "language": "fa",
+  "title": "گنجینه نشاط",
+  "english": "Ganjineh (Treasury)",
+  "author": "Neshat Esfahani",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-divan-of-sorush-isfahani": {
+  "language": "fa",
+  "title": "دیوان سروش اصفهانی",
+  "english": "Divan of Sorush Isfahani",
+  "author": "Sorush Isfahani",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-divan-of-visal-shirazi": {
+  "language": "fa",
+  "title": "دیوان وصال شیرازی",
+  "english": "Divan of Visal Shirazi",
+  "author": "Visal Shirazi",
+  "kind": "poetry",
+  "candidates": []
+ },
+ "fa-diary-of-the-journey-to-europe": {
+  "language": "fa",
+  "title": "سفرنامه فرنگستان",
+  "english": "Diary of the Journey to Europe",
+  "author": "Naser al-Din Shah Qajar",
+  "kind": "essay",
+  "candidates": []
+ },
+ "fa-shams-and-toghra": {
+  "language": "fa",
+  "title": "شمس و طغرا",
+  "english": "Shams and Toghra",
+  "author": "Mohammad-Bagher Mirza Khosravi",
+  "kind": "novel",
+  "candidates": []
+ },
+ "fa-the-slaves-ghulomon": {
+  "language": "fa",
+  "title": "Ғуломон",
+  "english": "The Slaves (Ghulomon)",
+  "author": "Sadriddin Ayni",
+  "kind": "novel",
+  "candidates": []
+ }
+}

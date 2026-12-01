@@ -30,7 +30,7 @@ from wsview import link_target  # noqa: E402
 
 HERE = Path(__file__).resolve().parents[1]
 MAX_PAGES = 2000          # a whole divan can hold several hundred poems
-BATCH = 10                # pages rendered per API call (wsapi_eu's batch size)
+BATCH = 20                # pages rendered per API call (fewer, larger requests than wsapi_eu's 10)
 # Namespaces whose pages are never part of a work's text (ar and fa names, and English aliases).
 OTHER_NAMESPACES = re.compile(r"^(مؤلف|تصنيف|قالب|ملف|بوابة|ويكي مصدر|مساعدة|صفحة|فهرس|مستخدم|"
                               r"پدیدآورنده|رده|الگو|پرونده|درگاه|ویکی‌نبشته|ویکی نبشته|راهنما|برگه|فهرست|کاربر|"
