@@ -2,7 +2,7 @@
  * StaffDashboardTiles: the numbers at the top of the admin front page (bundle DASH-1; Robert,
  * 6 Nov 2026, 18:32 UTC: "a real dashboard where I can see things at a glance").
  *
- * Who shows it: StaffHomePage. What it calls: useStaffDashboard → staff_dashboard(), which sends
+ * Who shows it: TodayNumbersBox on StaffHomePage (S1-E11-44). What it calls: useStaffDashboard → staff_dashboard(), which sends
  * only the numbers of the areas the person may open; each tile links to the page that lists them.
  * Something past its deadline, or failing, gets the warning colours and a "!" so it never relies
  * on colour alone (WCAG 2.2, 1.4.1). Plain components, no doodles (CLAUDE.md, Designs).
@@ -45,9 +45,11 @@ function Tile({ tile }: { tile: DashboardTile }) {
 /**
  * Renders the "At a glance" section.
  *
+ * @param props.showHeading - false inside the Today page's Numbers box, whose own summary names it
+ *   (S1-E11-44); the heading stays for screen readers so the section keeps its name
  * @returns the tiles, a short note while they load or fail, or nothing for a role with no numbers
  */
-export function StaffDashboardTiles() {
+export function StaffDashboardTiles({ showHeading = true }: { showHeading?: boolean }) {
   const { t } = useTranslation('staff');
   const { tiles, loadFailed } = useStaffDashboard();
 
@@ -56,7 +58,10 @@ export function StaffDashboardTiles() {
 
   return (
     <section aria-labelledby="staff-dashboard-heading" className="flex flex-col gap-3">
-      <h2 id="staff-dashboard-heading" className="m-0 type-heading text-ink-heading">
+      <h2
+        id="staff-dashboard-heading"
+        className={showHeading ? 'm-0 type-heading text-ink-heading' : 'sr-only'}
+      >
         {t('dashboard.heading')}
       </h2>
       {/* Step 2: say plainly when the numbers are still coming or couldn't come. */}

@@ -958,10 +958,13 @@ The error page shows the first six characters of the stored row's ID as the code
   │     staff whose 12-hour session ran out get StaffSessionEnded ("Sign in again" → sign out →
   │     /sign-in?next=/staff, checked by features/auth/lib/nextPath.ts) (DASH-1)
   │  staffAreas.ts: area → page and its menu group (each staff story adds its own)
-  ├─ /staff            StaffHomePage: StaffDashboardTiles (DASH-1: useStaffDashboard →
-  │                      api/staffDashboard.ts → staff_dashboard(), counts only, one key per area
-  │                      the person may view; each tile links to its area), then one card per
-  │                      area, grouped as the side menu is
+  ├─ /staff            StaffHomePage, "Today" (S1-E11-44): StaffTodayList → useStaffToday →
+  │                      api/staffToday.ts → staff_today() (at most 50 waiting items from the areas
+  │                      the person can act on; an open removal order shows above the list as
+  │                      RemovalOrderNotice; TodayRow's Claim → admin_claim_case(); an empty list
+  │                      asks staff_today_last_closed()), then TodayNumbersBox (closed, remembered
+  │                      by lib/todayNumbersMemory.ts) around StaffDashboardTiles (DASH-1 →
+  │                      staff_dashboard(), counts only), then PictureOpeningsPanel for owners
   ├─ /staff/roles      StaffRolesPage (S1-E2-07a, below)
   ├─ /staff/users      UsersPage (S1-E11-02): search → useUserLookup → admin_user_lookup()
   │                      and, for owners and admins, AccountList → useAccountList → admin_list_accounts() (accounts by status, deleted only under Deleted, 5 a page or 10/25/50, each page logged)

@@ -50,7 +50,10 @@ test.describe('every story in the admin site (S1-E11-07)', () => {
 
   test('the moderator searches, filters and opens a story', async ({ browser }) => {
     const page = await openAs(browser, 'moderator', '/staff');
-    await page.getByRole('link', { name: 'Stories', exact: true }).first().click();
+    // Today has no area cards (S1-E11-44): open the menu's Content group, folded at first.
+    const menu = page.getByRole('navigation', { name: 'Staff' });
+    await menu.getByRole('button', { name: /^Content/ }).click();
+    await menu.getByRole('link', { name: 'Stories', exact: true }).click();
     await expect(
       page.getByRole('heading', { name: 'Stories', level: 1, exact: true }),
     ).toBeVisible();

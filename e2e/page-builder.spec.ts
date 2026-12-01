@@ -107,8 +107,11 @@ test.describe('Page builder (S1-E11-34)', () => {
 
   test('a moderator starts a page and adds cards from the grouped list', async ({ browser }) => {
     const page = await openAs(browser, 'moderator', '/staff');
-    // Step 1: Page builder is in the menu, though Website isn't.
-    await page.getByRole('link', { name: 'Page builder' }).first().click();
+    // Step 1: Page builder is in the menu, though Website isn't. Today has no area cards
+    // (S1-E11-44), so open the menu's Website group, which starts folded (S1-E11-41).
+    const menu = page.getByRole('navigation', { name: 'Staff' });
+    await menu.getByRole('button', { name: /^Website/ }).click();
+    await menu.getByRole('link', { name: 'Page builder' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Page builder' })).toBeVisible();
     // Step 2: a new page, then a Cards block, whose hint says what it shows.
     await page.getByLabel('Address').fill('atelier-builder-e2e');
