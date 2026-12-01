@@ -6,7 +6,8 @@
  * everywhere): the reference is the link to the case page, then what was reported, the signals,
  * the account by username and age group (never the year of birth, architecture 1.8.3) and the
  * deadline. A decided case shows its decision instead of a countdown. A claimed case says who
- * has it (S1-E10-03b).
+ * has it (S1-E10-03b). The reference link carries the queue keys' row mark, so J, K, C and N
+ * find it (S1-E11-46).
  * Who shows it: CaseList.
  */
 import type { TFunction } from 'i18next';
@@ -15,6 +16,7 @@ import { Link } from 'react-router';
 
 import { InfoPill } from '@/components/ui/InfoPill';
 import { LabelRows } from '@/components/ui/LabelRows';
+import { queueRowMark } from '@/features/staff/hooks/useQueueKeys';
 
 import type { QueueCase } from '../api/moderationQueue';
 
@@ -54,6 +56,7 @@ export function CaseRow({ theCase }: { theCase: QueueCase }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
           to={`/staff/moderation/cases/${theCase.id}`}
+          {...queueRowMark(theCase.id)}
           aria-label={t('queue.open', { reference: theCase.reference })}
           className="font-heading type-long font-bold text-link underline"
         >

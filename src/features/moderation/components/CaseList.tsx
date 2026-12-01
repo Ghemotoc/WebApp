@@ -7,6 +7,7 @@
 import { useTranslation } from 'react-i18next';
 
 import type { QueueCase } from '../api/moderationQueue';
+import { queueCaseListId } from '../hooks/useQueueClaim';
 
 import { CaseRow } from './CaseRow';
 
@@ -38,7 +39,8 @@ export function CaseList({ cases, isLoading }: CaseListProps) {
           {t('queue.showing', { count: cases.length })}
         </p>
       )}
-      <ul className="m-0 flex list-none flex-col gap-4 p-0">
+      {/* The queue keys (S1-E11-46) move through the case links inside this list. */}
+      <ul id={queueCaseListId} className="m-0 flex list-none flex-col gap-4 p-0">
         {cases.map((theCase) => (
           <CaseRow key={theCase.id} theCase={theCase} />
         ))}

@@ -68496,6 +68496,7 @@ CREATE TABLE IF NOT EXISTS "public"."staff_preferences" (
     "recent_records" "jsonb" DEFAULT '[]'::"jsonb" NOT NULL,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "queue_keys_on" boolean DEFAULT true NOT NULL,
     CONSTRAINT "staff_preferences_pins_are_staff_pages" CHECK ("public"."pinned_staff_pages_are_valid"("pinned_pages")),
     CONSTRAINT "staff_preferences_recent_shape" CHECK ("public"."recent_staff_records_are_valid"("recent_records")),
     CONSTRAINT "staff_preferences_six_pins" CHECK (("cardinality"("pinned_pages") <= 6))
@@ -68505,7 +68506,11 @@ CREATE TABLE IF NOT EXISTS "public"."staff_preferences" (
 ALTER TABLE "public"."staff_preferences" OWNER TO "postgres";
 
 
-COMMENT ON TABLE "public"."staff_preferences" IS 'kind: staff. One staff member''s side menu pins (at most 6) and the last 8 records they opened, kind and ID only; recent records are forgotten after 30 days (S1-E11-42).';
+COMMENT ON TABLE "public"."staff_preferences" IS 'kind: staff. One staff member''s side menu pins (at most 6), the last 8 records they opened, kind and ID only (recent records are forgotten after 30 days, S1-E11-42), and whether the queue''s keyboard keys are on (S1-E11-46).';
+
+
+
+COMMENT ON COLUMN "public"."staff_preferences"."queue_keys_on" IS 'Whether the work queue''s one-letter keys (J, K, C, N, ?) are on for this staff member; WCAG 2.1.4 asks for a way to turn them off (S1-E11-46).';
 
 
 

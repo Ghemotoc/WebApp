@@ -9273,6 +9273,7 @@ export type Database = {
           created_at: string;
           id: string;
           pinned_pages: string[];
+          queue_keys_on: boolean;
           recent_records: NonNullable<Json>;
           updated_at: string;
           user_id: string;
@@ -9282,6 +9283,7 @@ export type Database = {
           created_at?: string;
           id?: string;
           pinned_pages?: string[];
+          queue_keys_on?: boolean;
           recent_records?: NonNullable<Json>;
           updated_at?: string;
           user_id: string;
@@ -9290,6 +9292,7 @@ export type Database = {
           created_at?: string;
           id?: string;
           pinned_pages?: string[];
+          queue_keys_on?: boolean;
           recent_records?: NonNullable<Json>;
           updated_at?: string;
           user_id?: string;
