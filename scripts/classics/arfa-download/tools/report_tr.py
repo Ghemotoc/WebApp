@@ -27,6 +27,10 @@ DROP_TR_CHAPTERS = {
         "Rubaiyât d'Omar Kháyyâm mis en rimes françaises": "title page, the translator's dedication and note"},
 }
 HELD_TR = {
+    # Excerpts by design (Robert, 1 Dec 2026: "Only whole works, so we leave them out").
+    "tr-pl-moallaka-lebida-urywek": "an excerpt (urywek) of Labid's ode, not the whole work; whole works only (Robert, 1 Dec 2026)",
+    "tr-pl-gulistan-fragmenty-obraz-literatury-powszechnej": "fragments of the Gulistan, not the whole work; whole works only (Robert, 1 Dec 2026)",
+    "tr-pl-gulistan-ogr-d-r-any-fragmenty-dywan-wschodni": "fragments of the Gulistan, not the whole work; whole works only (Robert, 1 Dec 2026)",
     # Taken out at review (commit dcdb9d02, 1 Dec 2026): incomplete on Wikisource.
     "tr-en-poems-from-the-divan-of-hafiz": "incomplete: only 274 words of Gertrude Bell's book came down",
     "tr-fr-les-prol-gom-nes-d-ibn-khaldoun": "incomplete: only a small part of de Slane's three volumes came down",

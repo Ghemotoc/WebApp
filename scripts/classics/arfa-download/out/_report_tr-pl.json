@@ -22,13 +22,6 @@
    "linked"
   ],
   [
-   "tr-pl-moallaka-lebida-urywek",
-   1,
-   575,
-   77,
-   "linked"
-  ],
-  [
    "tr-pl-kasyda-asz-szanfara",
    1,
    7214,
@@ -55,20 +48,6 @@
    10622,
    1489,
    "linked"
-  ],
-  [
-   "tr-pl-gulistan-fragmenty-obraz-literatury-powszechnej",
-   1,
-   4610,
-   699,
-   "linked"
-  ],
-  [
-   "tr-pl-gulistan-ogr-d-r-any-fragmenty-dywan-wschodni",
-   1,
-   6489,
-   1013,
-   "linked"
   ]
  ],
  "short": [
@@ -76,6 +55,21 @@
    "tr-pl-szach-nameh-wyb-r",
    "only 5739 characters came out, too short for a epic",
    "Szach-Nameh (Dywan wschodni)"
+  ],
+  [
+   "tr-pl-moallaka-lebida-urywek",
+   "held back: an excerpt (urywek) of Labid's ode, not the whole work; whole works only (Robert, 1 Dec 2026)",
+   ""
+  ],
+  [
+   "tr-pl-gulistan-fragmenty-obraz-literatury-powszechnej",
+   "held back: fragments of the Gulistan, not the whole work; whole works only (Robert, 1 Dec 2026)",
+   ""
+  ],
+  [
+   "tr-pl-gulistan-ogr-d-r-any-fragmenty-dywan-wschodni",
+   "held back: fragments of the Gulistan, not the whole work; whole works only (Robert, 1 Dec 2026)",
+   ""
   ]
  ],
  "missing": [],
@@ -190,11 +184,11 @@
  ],
  "chapters_left_out_after_review": [],
  "summary": {
-  "built": 10,
-  "short": 1,
+  "built": 7,
+  "short": 4,
   "missing": 0,
   "rule_fails": 2,
-  "characters": 48540,
-  "words": 7215
+  "characters": 36866,
+  "words": 5426
  }
 }
