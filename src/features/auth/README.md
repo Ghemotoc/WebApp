@@ -40,6 +40,7 @@ Google, Apple, Microsoft and passkeys (S1-E2-09), behind the `social_login` and 
 - `components/OtherWaysToLogIn.tsx`: the providers and "Use a passkey" above the log-in form, then `OrDivider`.
 - `components/SocialReturnPage.tsx`: `/auth/social-return`, where the providers send the person back; `api/socialReturn.ts` decides what happens.
 - `api/socialSignIn.ts`: leaving for a provider, the answers kept in sessionStorage, `finish_social_sign_up()`, `cancel_social_sign_up()` and the passkey log-in.
+- `api/staffSignIn.ts` (S1-E2-07c): `finish_staff_sign_in()`, which makes or recognises a staff account after a Google sign-in on the staff domain (the return page then goes to `/staff`), and `is_staff_email()`, which lets the sign-up form refuse a staff address in words.
 - Settings › Ways to log in lives in `src/features/account/` (`LoginMethodsSection`).
 
 The country and its age rules (MARKETS-1):

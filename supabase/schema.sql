@@ -1717,7 +1717,10 @@ begin
   end if;
 
   -- Step 4: a staff account never writes as a member; a writer account stays separate (Q14a).
-  if exists (select 1 from public.staff_roles where staff_roles.user_id = target_user_id) then
+  -- An account on the staff domain counts too, role or not: on the main site it only reads
+  -- (Robert, 1 Dec 2026; S1-E2-07c).
+  if exists (select 1 from public.staff_roles where staff_roles.user_id = target_user_id)
+     or public.is_staff_domain_account(target_user_id) then
     return 'staff_account';
   end if;
 
@@ -14532,11 +14535,12 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "confirm_reminder_attempts" integer DEFAULT 0 NOT NULL,
     "headline" "text" DEFAULT ''::"text" NOT NULL,
     "website_url" "text",
+    "is_staff_account" boolean DEFAULT false NOT NULL,
     CONSTRAINT "profiles_avatar_recipe_shape" CHECK ("public"."avatar_recipe_valid"("avatar_recipe")),
     CONSTRAINT "profiles_bio_length" CHECK (("char_length"("bio") <= 300)),
     CONSTRAINT "profiles_birth_month_is_a_month" CHECK ((("birth_month" >= 1) AND ("birth_month" <= 12))),
     CONSTRAINT "profiles_birth_year_is_plausible" CHECK ((("birth_year" >= 1900) AND ("birth_year" <= 2100))),
-    CONSTRAINT "profiles_birth_year_while_live" CHECK ((("birth_year" IS NOT NULL) OR ("deleted_at" IS NOT NULL))),
+    CONSTRAINT "profiles_birth_year_while_live" CHECK ((("birth_year" IS NOT NULL) OR ("deleted_at" IS NOT NULL) OR "is_staff_account")),
     CONSTRAINT "profiles_birthday_month_check" CHECK ((("birthday_month" >= 1) AND ("birthday_month" <= 12))),
     CONSTRAINT "profiles_colour_mode_known" CHECK (("colour_mode" = ANY (ARRAY['light'::"text", 'night'::"text", 'device'::"text"]))),
     CONSTRAINT "profiles_country_code_is_alpha2" CHECK (("country_code" ~ '^[A-Z]{2}$'::"text")),
@@ -14760,6 +14764,10 @@ COMMENT ON COLUMN "public"."profiles"."headline" IS 'One line under the name on 
 
 
 COMMENT ON COLUMN "public"."profiles"."website_url" IS 'The person''s own website, http or https, at most 200 characters; public like the bio (C04).';
+
+
+
+COMMENT ON COLUMN "public"."profiles"."is_staff_account" IS 'True for an account made by the staff sign-in (finish_staff_sign_in(), S1-E2-07c): it has no year of birth and never acts as a member.';
 
 
 
@@ -17665,6 +17673,10 @@ begin
   if sender.id is null or recipient.id is null then
     return false;
   end if;
+  -- Step 1b: nobody messages a staff account (Robert, 1 Dec 2026, 10:28 UTC; S1-E2-07c).
+  if public.is_staff_account(recipient_id) then
+    return false;
+  end if;
   -- Step 2: only an active member starts a conversation (the account gate, architecture 1.7.8).
   if public.account_state(sender_id) <> 'active' then
     return false;
@@ -19973,6 +19985,12 @@ begin
   end if;
   if candidate ~ '[[:space:]\u00A0\u2000-\u200A\u202F\u205F\u3000]' then
     return 'spaces';
+  end if;
+  -- Step 2b: the staff ending (the setting staff_handle_suffix) belongs to
+  -- staff accounts only, look-alikes included; the word elsewhere in a name is fine (Robert,
+  -- 1 Dec 2026, 10:29 UTC; S1-E2-07c). No moderator approval lifts it.
+  if public.ends_with_staff_suffix(candidate) then
+    return 'looks_like_staff';
   end if;
   -- Step 3: staff, brand and swearwords, unless a moderator approved this exact name.
   word_outcome := public.name_word_check(caller_id, 'handle', candidate);
@@ -24962,6 +24980,12 @@ declare
   waits_for_market boolean := false;
   invite_skips_market boolean := false;
 begin
+  -- Step 0: a staff address never becomes a member account (Robert, 1 Dec 2026; S1-E2-07c).
+  if public.is_staff_email((select users.email from auth.users where users.id = new_user_id)) then
+    raise exception 'Sign-up refused by the staff rules: staff sign in on the staff site.'
+      using errcode = 'check_violation';
+  end if;
+
   -- Step 1: the year (and month) of birth, and the product's own age rules (S1-E2-02).
   birth_year := public.sign_up_birth_year(sign_up_data);
   birth_month := public.sign_up_birth_month(sign_up_data, birth_year);
@@ -27624,6 +27648,28 @@ COMMENT ON FUNCTION "public"."end_my_session"("target_session_id" "uuid") IS 'Lo
 
 
 
+CREATE OR REPLACE FUNCTION "public"."ends_with_staff_suffix"("candidate" "text") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  suffix text := public.username_skeleton(coalesce(public.setting_value('staff_handle_suffix') #>> '{}', ''));
+begin
+  if suffix = '' or candidate is null then
+    return false;
+  end if;
+  return right(public.username_skeleton(candidate), char_length(suffix)) = suffix;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."ends_with_staff_suffix"("candidate" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."ends_with_staff_suffix"("candidate" "text") IS 'Internal: whether a username ends in the staff ending (setting staff_handle_suffix), look-alikes included (S1-E2-07c).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."enter_contest"("target_contest_id" "uuid", "story_slug" "text") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -28518,6 +28564,52 @@ ALTER FUNCTION "public"."finish_social_sign_up"("sign_up_data" "jsonb") OWNER TO
 
 
 COMMENT ON FUNCTION "public"."finish_social_sign_up"("sign_up_data" "jsonb") IS 'Gives a new Google, Apple or Microsoft account its profile after the sign-up rules (S1-E2-09).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."finish_staff_sign_in"() RETURNS "text"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller uuid := (select auth.uid());
+  domain text := public.staff_email_domain();
+  address text;
+  new_handle text;
+begin
+  -- Step 1: signed in.
+  if caller is null then
+    raise exception 'Sign in first.' using errcode = 'insufficient_privilege';
+  end if;
+
+  -- Step 2: an account that already has a profile: staff or not, nothing to make.
+  if exists (select 1 from public.profiles where profiles.id = caller) then
+    return case when public.is_staff_domain_account(caller) then 'staff' else 'not_staff' end;
+  end if;
+
+  -- Step 3: a new account becomes staff only through a Workspace account of the staff domain.
+  if domain is null or not public.has_workspace_account(caller, domain) then
+    return 'not_staff';
+  end if;
+
+  -- Step 4: the profile: a username, no year of birth, signed up today, nothing else asked.
+  select users.email into address from auth.users where users.id = caller;
+  new_handle := public.staff_handle_for(address);
+  insert into public.profiles (id, is_staff_account, handle, locale, onboarded_at)
+  values (caller, true, new_handle, 'en', now());
+
+  -- Step 5: in the account's own history, like any username (S1-E2-04).
+  perform public.log_account_change(caller, 'profile.staff_account_created',
+    null, jsonb_build_object('handle', new_handle));
+  return 'staff';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."finish_staff_sign_in"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."finish_staff_sign_in"() IS 'Makes or recognises the staff account behind a Google Workspace sign-in on the staff domain; says staff or not_staff (S1-E2-07c).';
 
 
 
@@ -31138,7 +31230,16 @@ begin
       using errcode = 'check_violation', hint = 'disposable_email';
   end if;
 
-  -- Step 3: a provider account waits for its answers (finish_social_sign_up()).
+  -- Step 2c: an address on the staff domain never signs up on the main site; it signs in with
+  -- Google on the staff site, which makes its staff account (Robert, 1 Dec 2026; S1-E2-07c).
+  if public.is_staff_email(new.email)
+     and coalesce(new.raw_app_meta_data ->> 'provider', '') <> 'google' then
+    raise exception 'Staff addresses can''t sign up here: sign in with Google on the staff site.'
+      using errcode = 'check_violation', hint = 'staff_email';
+  end if;
+
+  -- Step 3: a provider account waits for its answers (finish_social_sign_up()), or, on the staff
+  -- domain, for finish_staff_sign_in().
   if public.is_social_provider(new.raw_app_meta_data ->> 'provider') then
     return new;
   end if;
@@ -32246,7 +32347,10 @@ CREATE OR REPLACE FUNCTION "public"."is_staff"("required_role" "public"."staff_r
       join public.profiles on profiles.id = holders.user_id and profiles.deleted_at is null
       where holders.user_id = (select auth.uid())
     )
-  );
+  )
+  -- An account on the staff domain is staff with no role at all (S1-E2-07c): it gets the
+  -- view-only default areas in staff_may() and nothing else.
+  or (required_role is null and public.is_staff_domain_account((select auth.uid())));
 $$;
 
 
@@ -32254,6 +32358,61 @@ ALTER FUNCTION "public"."is_staff"("required_role" "public"."staff_role") OWNER 
 
 
 COMMENT ON FUNCTION "public"."is_staff"("required_role" "public"."staff_role") IS 'True when the signed-in user holds the role (any role when null) (architecture 1.8.3).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."is_staff_account"("account_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (select 1 from public.staff_roles where staff_roles.user_id = account_id)
+    or public.is_staff_domain_account(account_id);
+$$;
+
+
+ALTER FUNCTION "public"."is_staff_account"("account_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_staff_account"("account_id" "uuid") IS 'Internal: whether an account holds a staff role or is staff by its address (S1-E2-07c).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."is_staff_domain_account"("account_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1
+    from public.profiles
+    join auth.users on users.id = profiles.id
+    where profiles.id = account_id
+      and profiles.deleted_at is null
+      and (profiles.is_staff_account or public.is_staff_email(users.email))
+  );
+$$;
+
+
+ALTER FUNCTION "public"."is_staff_domain_account"("account_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_staff_domain_account"("account_id" "uuid") IS 'Internal: whether an account is staff by its address or was made by the staff sign-in (S1-E2-07c).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."is_staff_email"("email" "text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(
+    right(lower(trim(email)), length(public.staff_email_domain()) + 1) = '@' || public.staff_email_domain(),
+    false);
+$$;
+
+
+ALTER FUNCTION "public"."is_staff_email"("email" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_staff_email"("email" "text") IS 'Whether an address is on the staff domain (the Vault secret staff_email_domain); false when none is set (S1-E2-07c).';
 
 
 
@@ -46968,6 +47127,12 @@ begin
   if reporter_id is null then
     raise exception 'Log in to report something.' using errcode = 'insufficient_privilege';
   end if;
+  -- Step 1a: staff report and act only on the staff site; on the main site they read
+  -- (Robert, 1 Dec 2026; S1-E2-07c).
+  if public.is_staff_account(reporter_id) then
+    raise exception 'Staff accounts act on the staff site, not here.'
+      using errcode = 'insufficient_privilege', hint = 'staff_account';
+  end if;
   -- Step 1b: a paused reporter waits (S1-E10-06, Q83).
   pause := public.active_sanction(reporter_id, 'reporting_pause');
   if pause.id is not null then
@@ -54428,6 +54593,7 @@ CREATE OR REPLACE FUNCTION "public"."sign_up_rule_of"("message" "text") RETURNS 
     when message like '%market rules%' then 'market'
     when message like '%username%' or message like '%profiles_handle%' then 'username'
     when message like '%invit%' then 'invite'
+    when message like '%staff rules%' then 'staff'
     else 'terms'
   end;
 $$;
@@ -56474,6 +56640,22 @@ COMMENT ON FUNCTION "public"."staff_dashboard"() IS 'Staff: the admin front page
 
 
 
+CREATE OR REPLACE FUNCTION "public"."staff_default_view_areas"() RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select array['classics', 'contests', 'featured', 'guides', 'interface_text', 'landing_pages',
+    'metrics', 'safety_contacts', 'settings', 'sponsors', 'website_cms'];
+$$;
+
+
+ALTER FUNCTION "public"."staff_default_view_areas"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."staff_default_view_areas"() IS 'Internal: the areas without personal data that staff-domain accounts view by default (S1-E2-07c).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."staff_email_domain"() RETURNS "text"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -56489,6 +56671,42 @@ ALTER FUNCTION "public"."staff_email_domain"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."staff_email_domain"() IS 'Internal: the staff Google Workspace domain from the Vault secret staff_email_domain, or null while it isn''t set (S1-E2-07b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."staff_handle_for"("email" "text") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  suffix text := coalesce(public.setting_value('staff_handle_suffix') #>> '{}', '');
+  first_name text;
+  candidate text;
+  attempt integer := 1;
+begin
+  -- Step 1: the first name from the address, plain letters and digits only.
+  first_name := regexp_replace(lower(split_part(email, '@', 1)), '[._+-].*$', '');
+  first_name := left(regexp_replace(first_name, '[^a-z0-9]', '', 'g'), 20);
+  if char_length(first_name) < 2 then
+    first_name := 'staff';
+  end if;
+
+  -- Step 2: the first free name, compared by look-alike form as every username is.
+  candidate := first_name || suffix;
+  while exists (select 1 from public.profiles
+                where profiles.handle_skeleton = public.username_skeleton(candidate)) loop
+    attempt := attempt + 1;
+    candidate := first_name || attempt::text || suffix;
+  end loop;
+  return candidate;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."staff_handle_for"("email" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."staff_handle_for"("email" "text") IS 'Internal: a new staff account''s username, first name plus the staff ending (S1-E2-07c).';
 
 
 
@@ -56554,6 +56772,13 @@ CREATE OR REPLACE FUNCTION "public"."staff_may"("target_area" "text", "wanted_ac
           and custom_areas.area = target_area
           and (wanted_access = 'view' or custom_areas.access = 'act')
       )
+    )
+    -- The default for every account on the staff domain: view-only, and only in areas without
+    -- personal data (Robert, 1 Dec 2026, decision card 10:16 UTC; S1-E2-07c).
+    or (
+      wanted_access = 'view'
+      and target_area = any (public.staff_default_view_areas())
+      and public.is_staff_domain_account((select auth.uid()))
     )
   );
 $$;
@@ -81228,6 +81453,10 @@ GRANT ALL ON FUNCTION "public"."end_my_session"("target_session_id" "uuid") TO "
 
 
 
+REVOKE ALL ON FUNCTION "public"."ends_with_staff_suffix"("candidate" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."enter_contest"("target_contest_id" "uuid", "story_slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."enter_contest"("target_contest_id" "uuid", "story_slug" "text") TO "authenticated";
 
@@ -81347,6 +81576,11 @@ GRANT ALL ON FUNCTION "public"."finish_rules_walkthrough"() TO "authenticated";
 
 REVOKE ALL ON FUNCTION "public"."finish_social_sign_up"("sign_up_data" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."finish_social_sign_up"("sign_up_data" "jsonb") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."finish_staff_sign_in"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."finish_staff_sign_in"() TO "authenticated";
 
 
 
@@ -81829,6 +82063,20 @@ REVOKE ALL ON FUNCTION "public"."is_social_provider"("provider" "text") FROM PUB
 
 
 GRANT ALL ON FUNCTION "public"."is_staff"("required_role" "public"."staff_role") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."is_staff_account"("account_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."is_staff_domain_account"("account_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."is_staff_email"("email" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."is_staff_email"("email" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."is_staff_email"("email" "text") TO "authenticated";
 
 
 
@@ -85150,7 +85398,15 @@ GRANT ALL ON FUNCTION "public"."staff_dashboard"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."staff_default_view_areas"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."staff_email_domain"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."staff_handle_for"("email" "text") FROM PUBLIC;
 
 
 

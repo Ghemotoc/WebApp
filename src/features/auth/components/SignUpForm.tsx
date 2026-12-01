@@ -40,6 +40,7 @@ import { WaitlistFields } from './WaitlistFields';
 const failureMessages: Record<SignUpFailure, string> = {
   refused: 'signUp.errors.refused',
   disposable_email: 'signUp.errors.disposableEmail',
+  staff_email: 'signUp.errors.staffEmail',
   weak_password: 'signUp.errors.weakPassword',
   too_many_attempts: 'signUp.errors.tooManyAttempts',
   unreachable: 'signUp.errors.unreachable',

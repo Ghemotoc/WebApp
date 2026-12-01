@@ -84,6 +84,7 @@ Why `set_my_locale()` and not an update policy on `profiles`: a policy would let
 | `account_state(user_id)` | why not (internal; clients can't call it) | same |
 | `is_staff(role)` | does the signed-in user hold that staff role (any role when empty) | S1-E2-07a (role hierarchy, permissions) |
 | `is_staff_session()` | may this session use staff powers (any staff role until the Vault secret `staff_email_domain` is set; then a Google Workspace sign-in) | S1-E2-07b (built; switched on at GO-LIVE) |
+| `is_staff_email(email)`, `finish_staff_sign_in()` | is an address on the staff domain (false with no domain set); make or recognise the staff account behind a Google Workspace sign-in (username from the setting `staff_handle_suffix`, no year of birth). A staff-domain account views `staff_default_view_areas()` only, is read-only on the main site (`account_state()` = `staff_account`), can't report and can't be messaged | S1-E2-07c |
 
 While the `adults_only` flag is on (the March test), under-18s are `minor_not_admitted` and adults are active once their email is confirmed and a username chosen (`handle_missing` until then, S1-E2-04), without the age check.
 

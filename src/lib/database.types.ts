@@ -6909,6 +6909,7 @@ export type Database = {
           highest_rank_notified: Database['public']['Enums']['writer_rank'] | null;
           id: string;
           initials_colour: string;
+          is_staff_account: boolean;
           last_active_at: string | null;
           legal_region_code: string;
           less_motion: boolean;
@@ -6993,6 +6994,7 @@ export type Database = {
           highest_rank_notified?: Database['public']['Enums']['writer_rank'] | null;
           id: string;
           initials_colour?: string;
+          is_staff_account?: boolean;
           last_active_at?: string | null;
           legal_region_code?: string;
           less_motion?: boolean;
@@ -7054,6 +7056,7 @@ export type Database = {
           highest_rank_notified?: Database['public']['Enums']['writer_rank'] | null;
           id?: string;
           initials_colour?: string;
+          is_staff_account?: boolean;
           last_active_at?: string | null;
           legal_region_code?: string;
           less_motion?: boolean;
@@ -14275,6 +14278,7 @@ export type Database = {
           highest_rank_notified: Database['public']['Enums']['writer_rank'] | null;
           id: string;
           initials_colour: string;
+          is_staff_account: boolean;
           last_active_at: string | null;
           legal_region_code: string;
           less_motion: boolean;
@@ -15732,6 +15736,7 @@ export type Database = {
       end_live_class_invites: { Args: { target_space_id: string }; Returns: number };
       end_my_comment_pause: { Args: { story_slug: string }; Returns: Json };
       end_my_session: { Args: { target_session_id: string }; Returns: boolean };
+      ends_with_staff_suffix: { Args: { candidate: string }; Returns: boolean };
       enter_contest: {
         Args: { story_slug: string; target_contest_id: string };
         Returns: undefined;
@@ -15802,6 +15807,7 @@ export type Database = {
       finish_onboarding: { Args: Record<PropertyKey, never>; Returns: undefined };
       finish_rules_walkthrough: { Args: Record<PropertyKey, never>; Returns: undefined };
       finish_social_sign_up: { Args: { sign_up_data: Json }; Returns: Json };
+      finish_staff_sign_in: { Args: Record<PropertyKey, never>; Returns: string };
       finishes_story: {
         Args: {
           read_percent: number;
@@ -16252,6 +16258,9 @@ export type Database = {
         Args: { required_role?: Database['public']['Enums']['staff_role'] };
         Returns: boolean;
       };
+      is_staff_account: { Args: { account_id: string }; Returns: boolean };
+      is_staff_domain_account: { Args: { account_id: string }; Returns: boolean };
+      is_staff_email: { Args: { email: string }; Returns: boolean };
       is_staff_session: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_story_language_code: { Args: { code: string }; Returns: boolean };
       is_story_list_kind: { Args: { list_kind: string }; Returns: boolean };
@@ -16831,6 +16840,7 @@ export type Database = {
           highest_rank_notified: Database['public']['Enums']['writer_rank'] | null;
           id: string;
           initials_colour: string;
+          is_staff_account: boolean;
           last_active_at: string | null;
           legal_region_code: string;
           less_motion: boolean;
@@ -17718,6 +17728,7 @@ export type Database = {
           highest_rank_notified: Database['public']['Enums']['writer_rank'] | null;
           id: string;
           initials_colour: string;
+          is_staff_account: boolean;
           last_active_at: string | null;
           legal_region_code: string;
           less_motion: boolean;
@@ -19636,7 +19647,9 @@ export type Database = {
         };
       };
       staff_dashboard: { Args: Record<PropertyKey, never>; Returns: Json };
+      staff_default_view_areas: { Args: Record<PropertyKey, never>; Returns: string[] };
       staff_email_domain: { Args: Record<PropertyKey, never>; Returns: string };
+      staff_handle_for: { Args: { email: string }; Returns: string };
       staff_house_ad_for_slot: {
         Args: { used_keys: string[]; wanted_page_key: string; wanted_slot_key: string };
         Returns: Json;

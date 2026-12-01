@@ -103,7 +103,10 @@
     "signed_out": "Log in with a staff account to open the admin site.",
     "not_staff": "Your account has no staff role, so the admin site stays closed. If you work on the team, ask an owner or admin to give your staff account a role.",
     "signIn": "Log in",
-    "goHome": "Go to Home"
+    "goHome": "Go to Home",
+    "googleHint": "Team members sign in with their Google account on the team address. The first sign-in makes your staff account.",
+    "googleGroup": "Sign in to the admin site",
+    "googleFailed": "Google sign-in couldn’t start. Try again in a moment; if it keeps happening, ask an owner to check that Google sign-in is set up."
   },
   "workspace": {
     "documentTitle": "Sign in with Google · {{productName}}",

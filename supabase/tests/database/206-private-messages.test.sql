@@ -170,7 +170,8 @@ grant select on reported to authenticated;
 select pg_temp.sign_in('07');
 select ok((select report_reference from public.report_item('message', (select id::text from reported), 'harassment')) like 'R-%',
   'the person who received a message can report it');
-select pg_temp.sign_in('11');
+-- A member outside the chat (staff report nothing on the main site since S1-E2-07c).
+select pg_temp.sign_in('04');
 select throws_ok($$ select * from public.report_item('message', (select id::text from reported), 'spam') $$, '23514', null,
   'someone outside the chat can''t, so the message''s existence never leaks');
 select pg_temp.as_owner();
