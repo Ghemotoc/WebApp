@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T03:34Z",
+ "updated": "2026-12-01T04:56Z",
  "languages": {
   "de": {
    "works": 227,
@@ -24,17 +24,17 @@
    "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {
-    "scan index": 11
+    "scans mostly not transcribed": 11
    }
   },
   "ca": {
    "works": 80,
-   "fetched": 77,
-   "missing": 3,
+   "fetched": 78,
+   "missing": 2,
    "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {
-    "scan index": 3
+    "scans mostly not transcribed": 2
    }
   },
   "gl": {
@@ -137,12 +137,12 @@
   },
   "fr": {
    "works": 451,
-   "fetched": 444,
-   "missing": 7,
+   "fetched": 445,
+   "missing": 6,
    "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {
-    "scan index": 7
+    "scans mostly not transcribed": 6
    }
   },
   "br": {
@@ -322,7 +322,7 @@
    "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {
-    "scan index": 1
+    "scans mostly not transcribed": 1
    }
   },
   "el": {
@@ -343,12 +343,12 @@
   },
   "sq": {
    "works": 24,
-   "fetched": 22,
-   "missing": 2,
+   "fetched": 23,
+   "missing": 1,
    "not_tried_yet": 0,
    "errors_logged": 0,
    "missing_reasons": {
-    "scan index": 2
+    "scans mostly not transcribed": 1
    }
   },
   "ro": {
