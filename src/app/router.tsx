@@ -1326,22 +1326,11 @@ const websitePages: RouteObject[] = [
     async () => (await import('@/features/website/components/HelpPageView')).HelpPageView,
   ),
   // Writing guides (GUIDES-2, GUIDES-3; boards A11 to A15): the Guides home, the author pages,
-  // each area and each guide. "authors" is never an area's address (cms_entry_problem()).
+  // each area and each guide, as one entry whose pages are listed in GuidesRoutes, so this list
+  // (in every reader's first script) stays small.
   lazyPage(
-    'guides',
-    async () => (await import('@/features/guides/components/GuidesHomePage')).GuidesHomePage,
-  ),
-  lazyPage(
-    'guides/authors/:authorKey',
-    async () => (await import('@/features/guides/components/GuideAuthorPage')).GuideAuthorPage,
-  ),
-  lazyPage(
-    'guides/:areaKey',
-    async () => (await import('@/features/guides/components/GuideAreaPage')).GuideAreaPage,
-  ),
-  lazyPage(
-    'guides/:areaKey/:guideKey',
-    async () => (await import('@/features/guides/components/GuidePage')).GuidePage,
+    'guides/*',
+    async () => (await import('@/features/guides/components/GuidesRoutes')).GuidesRoutes,
   ),
   // S1-E11-14: a landing page for a contest, campaign or information, from the CMS.
   lazyPage(
@@ -1388,7 +1377,7 @@ const websiteRoutes: RouteObject[] = [
   forwardedPage('/'),
   forwardedPage('/help'),
   forwardedPage('/help/:slug'),
-  forwardedPage('/guides'),
+  // "/guides/*" also matches "/guides" itself.
   forwardedPage('/guides/*'),
   forwardedPage('/c/:slug'),
   // About us (bundle ABOUT-1): a landing page staff edit in Website › Landing pages, at /c/about;

@@ -6,7 +6,7 @@
  * picked for this page, then one section per area: its name, its line, a link to the area's page
  * naming how many guides it holds, and its first four guides as cards. An area with no live guide
  * is left out, never shown empty. Nothing here needs an account (GUIDES-2).
- * Who shows it: the router, under the website's place. What it calls: useGuides, GuideCardGrid.
+ * Who shows it: GuidesRoutes (the router's "guides/*", under the website's place). What it calls: useGuides, GuideCardGrid.
  */
 import { useTranslation } from 'react-i18next';
 
