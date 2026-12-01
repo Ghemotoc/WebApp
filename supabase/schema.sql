@@ -14267,26 +14267,32 @@ CREATE OR REPLACE FUNCTION "public"."age_band"() RETURNS "public"."age_band"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select coalesce(
-    (
-      select public.age_band_from_birth(
-        profiles.birth_year,
-        profiles.birth_month,
-        profiles.age_check_result,
-        (now() at time zone 'Europe/Bucharest')::date
-      )
-      from public.profiles
-      where profiles.id = (select auth.uid()) and profiles.deleted_at is null
-    ),
-    'unknown'
-  );
+  select case
+    -- Step 1: a staff account (a staff role or the staff domain) reads as an adult.
+    when (select auth.uid()) is not null and public.is_staff_account((select auth.uid()))
+      then '18_plus'::public.age_band
+    -- Step 2: anyone else: the group from the year of birth and the age check, unknown if signed out.
+    else coalesce(
+      (
+        select public.age_band_from_birth(
+          profiles.birth_year,
+          profiles.birth_month,
+          profiles.age_check_result,
+          (now() at time zone 'Europe/Bucharest')::date
+        )
+        from public.profiles
+        where profiles.id = (select auth.uid()) and profiles.deleted_at is null
+      ),
+      'unknown'
+    )
+  end;
 $$;
 
 
 ALTER FUNCTION "public"."age_band"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."age_band"() IS 'The signed-in user''s age group; unknown when signed out (architecture 1.7.8).';
+COMMENT ON FUNCTION "public"."age_band"() IS 'The signed-in user''s age group; 18_plus for a staff account, unknown when signed out (architecture 1.7.8; Robert, 1 Dec 2026).';
 
 
 

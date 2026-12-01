@@ -6,7 +6,7 @@
 --   year of birth, and a personal Google account doesn't;
 -- - the staff account is view-only by default: areas without personal data only, never Users,
 --   moderation, support or the audit log, and never "act";
--- - on the main site it only reads (account_state() 'staff_account', is_active_member() false),
+-- - on the main site it only reads, as an adult (age_band() 18_plus; account_state() 'staff_account', is_active_member() false),
 --   can't report, and members can't message it;
 -- - no member username may end in the staff ending, look-alikes included (the brand word itself
 --   was already refused anywhere in a member name by reserved_brand_words, S1-E2-04).
@@ -17,7 +17,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(24);
+select plan(25);
 
 -- A session as Supabase's tokens carry it: the person and how they signed in, just now.
 create function pg_temp.sign_in(persona_id uuid, method text) returns void language sql as $$
@@ -117,6 +117,8 @@ select is((select handle from public.profiles where id = (select id from ids whe
 
 select pg_temp.sign_in((select id from ids where name = 'ann'), 'oauth');
 select ok(public.is_staff_session(), 'allowed: the staff account''s Google session is a staff session');
+select is(public.age_band(), '18_plus'::public.age_band,
+  'allowed: it reads the main site as an adult, with no year of birth stored');
 select ok(public.staff_may('settings', 'view'), 'allowed: it views an area without personal data');
 select ok(not public.staff_may('settings', 'act'), 'denied: it can''t change anything there');
 select ok(not public.staff_may('users', 'view') and not public.staff_may('moderation', 'view')

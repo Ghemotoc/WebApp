@@ -761,3 +761,41 @@ AS $function$
   end;
 $function$;
 
+
+/*
+ * age_band(): the signed-in user's age group, now 18 or over for a staff account.
+ * Why: a staff account stores no year of birth (staff accounts are for adults at work), so it
+ * would read as 'unknown' and be shown only All ages stories on the main site; staff read the
+ * main site as adults (Robert, 1 Dec 2026, decision card "Yes, count staff as 18+").
+ * Inputs: none (the caller's session). Returns: the age_band; 'unknown' when signed out.
+ * Flow: every rating policy and under-18 protection reads it (architecture 1.7.8).
+ */
+CREATE OR REPLACE FUNCTION public.age_band()
+ RETURNS public.age_band
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+  select case
+    -- Step 1: a staff account (a staff role or the staff domain) reads as an adult.
+    when (select auth.uid()) is not null and public.is_staff_account((select auth.uid()))
+      then '18_plus'::public.age_band
+    -- Step 2: anyone else: the group from the year of birth and the age check, unknown if signed out.
+    else coalesce(
+      (
+        select public.age_band_from_birth(
+          profiles.birth_year,
+          profiles.birth_month,
+          profiles.age_check_result,
+          (now() at time zone 'Europe/Bucharest')::date
+        )
+        from public.profiles
+        where profiles.id = (select auth.uid()) and profiles.deleted_at is null
+      ),
+      'unknown'
+    )
+  end;
+$function$;
+
+comment on function public.age_band() is
+  'The signed-in user''s age group; 18_plus for a staff account, unknown when signed out (architecture 1.7.8; Robert, 1 Dec 2026).';
