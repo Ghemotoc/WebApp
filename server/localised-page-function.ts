@@ -41,7 +41,8 @@ async function localisedAnswer(context: WebsitePagesContext): Promise<Response> 
       findPreview: (slug) => fetchLandingPreview(settings, slug),
     });
   }
-  // Step 2: the home page and help pages get their search and share tags (S1-E11-37).
+  // Step 2: the home page, help pages and the writing guides get their search and share tags
+  // (S1-E11-37; GUIDES-2).
   if (parseWebsiteAddress(pathname) !== null) return websitePageAnswer(context);
   // Step 3: anything else (the help centre, an unknown address) is the app's page as it is.
   return fetchIndexHtml();

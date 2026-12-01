@@ -8,7 +8,8 @@
  * bar under the steps. Enter or "Next" moves on a step; "Create and write chapter one" works from
  * any step, and when a mistake is found it names the steps to finish and opens the first of them.
  * Coming from the hub's "Write from this prompt" (?prompt=<ID>, GAPS-12c), PromptNote shows the
- * prompt under the header and the new story remembers it.
+ * prompt under the header and the new story remembers it. Coming from a writing guide's "Start a
+ * draft" (?guide=<address>, GUIDES-2), GuideExerciseNote shows the guide's exercise there.
  * What it calls: useNewStoryForm (the answers, checks and create_story()), useStoryFormOptions
  * (languages and categories), useMyNames (the pen name for the preview), useNewStorySteps and
  * useStepWizard with StepWizard (the steps).
@@ -26,6 +27,7 @@ import { StepWizard } from '@/components/ui/StepWizard';
 import { useStepWizard } from '@/components/ui/useStepWizard';
 import { useMyNames } from '@/features/account/hooks/useMyNames';
 import { displayName } from '@/features/account/lib/nameRules';
+import { GuideExerciseNote } from '@/features/guides/components/GuideExerciseNote';
 import { PromptNote } from '@/features/hub/components/PromptNote';
 
 import { useNewStoryForm } from '../hooks/useNewStoryForm';
@@ -51,6 +53,8 @@ function NewStoryHeader() {
         <p className="m-0 type-body text-ink-muted">{t('newStory.intro')}</p>
         {/* The writing prompt, when the writer came from the hub's "Write from this prompt". */}
         <PromptNote />
+        {/* A guide's exercise, when the writer came from its "Start a draft" (GUIDES-2). */}
+        <GuideExerciseNote />
       </header>
     </div>
   );

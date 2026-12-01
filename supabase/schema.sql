@@ -54561,6 +54561,9 @@ CREATE OR REPLACE FUNCTION "public"."sitemap_entries"() RETURNS TABLE("path" "te
     select '/spaces/' || spaces.slug, spaces.updated_at::date
     from public.spaces
     where public.space_is_searchable(spaces.id)
+    union all
+    -- Step 11 (GUIDES-3): the writing guides, with the Guides home, their areas and their authors.
+    select listed.path, listed.changed_on from public.sitemap_guide_entries() as listed
   );
 $$;
 
@@ -54622,6 +54625,50 @@ ALTER FUNCTION "public"."sitemap_files"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."sitemap_files"() IS 'The sitemap index: one {page, changed_on} per sitemap file (SITEMAP-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."sitemap_guide_entries"() RETURNS TABLE("path" "text", "changed_on" "date")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with places as (
+    select '/' || lower(listed.country_code) || '/' || spoken.language_code as prefix,
+      spoken.language_code
+    from public.website_places() as listed
+    cross join unnest(listed.listed_languages) as spoken (language_code)
+  ),
+  areas as (
+    select distinct live.entry_key from public.cms_live_versions('guide_area') as live
+    where live.entry_key <> 'home'
+  ),
+  listed_guides as (
+    -- Each guide written in the place's language, in a live area, not hidden from search engines.
+    select places.prefix, live.entry_key, live.content ->> 'area' as area_key,
+      live.content ->> 'author' as author_key, live.show_from
+    from places
+    join public.cms_live_versions('guide') as live on live.language_code = places.language_code
+    join areas on areas.entry_key = live.content ->> 'area'
+    where (live.content -> 'search' -> 'hidden') is distinct from 'true'::jsonb
+  )
+  select prefix || '/guides/' || area_key || '/' || entry_key, show_from from listed_guides
+  union all
+  select prefix || '/guides/' || area_key, max(show_from) from listed_guides group by prefix, area_key
+  union all
+  select prefix || '/guides/authors/' || author_key, max(show_from)
+  from listed_guides
+  where exists (select 1 from public.cms_live_versions('guide_author') as authors
+                where authors.entry_key = listed_guides.author_key)
+  group by prefix, author_key
+  union all
+  select prefix || '/guides', max(show_from) from listed_guides group by prefix;
+$$;
+
+
+ALTER FUNCTION "public"."sitemap_guide_entries"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."sitemap_guide_entries"() IS 'Internal: the writing guides'' addresses for the sitemap, in each language they are written in (GUIDES-3).';
 
 
 
@@ -84638,6 +84685,10 @@ GRANT ALL ON FUNCTION "public"."sitemap_file"("page_number" integer) TO "authent
 REVOKE ALL ON FUNCTION "public"."sitemap_files"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."sitemap_files"() TO "anon";
 GRANT ALL ON FUNCTION "public"."sitemap_files"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."sitemap_guide_entries"() FROM PUBLIC;
 
 
 

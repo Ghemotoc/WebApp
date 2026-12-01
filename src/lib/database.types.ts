@@ -19066,6 +19066,13 @@ export type Database = {
       };
       sitemap_file: { Args: { page_number: number }; Returns: Json };
       sitemap_files: { Args: Record<PropertyKey, never>; Returns: Json };
+      sitemap_guide_entries: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          changed_on: string;
+          path: string;
+        }[];
+      };
       sitemap_page_size: { Args: Record<PropertyKey, never>; Returns: number };
       snapshot_story_ranks: { Args: Record<PropertyKey, never>; Returns: number };
       space_acts_as_platform: {

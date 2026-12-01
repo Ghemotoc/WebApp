@@ -73,14 +73,17 @@ export function pathAtPlace(place: WebsitePlace, path: string): string {
   return path === '/' ? prefix : `${prefix}${path.replace(/^\/(?=[?#])/, '')}`;
 }
 
-/** The pages that live at a place: the home page, the help centre and pages, landing pages. */
-const websitePagePattern = /^\/($|[?#]|help(\/|$|[?#])|c\/)/;
+/**
+ * The pages that live at a place: the home page, the help centre and pages, landing pages and the
+ * writing guides (GUIDES-2).
+ */
+const websitePagePattern = /^\/($|[?#]|help(\/|$|[?#])|guides(\/|$|[?#])|c\/)/;
 
 /**
  * Says whether a path is one of the website's pages (the ones with a country and language).
  *
  * @param path - a path without a place, such as "/help/reporting" or "/discover"
- * @returns true for "/", "/help", "/help/<name>" and "/c/<name>"
+ * @returns true for "/", "/help", "/help/<name>", "/guides" and below it, and "/c/<name>"
  */
 export function isWebsitePagePath(path: string): boolean {
   return websitePagePattern.test(path);

@@ -1325,6 +1325,24 @@ const websitePages: RouteObject[] = [
     'help/:slug',
     async () => (await import('@/features/website/components/HelpPageView')).HelpPageView,
   ),
+  // Writing guides (GUIDES-2, GUIDES-3; boards A11 to A15): the Guides home, the author pages,
+  // each area and each guide. "authors" is never an area's address (cms_entry_problem()).
+  lazyPage(
+    'guides',
+    async () => (await import('@/features/guides/components/GuidesHomePage')).GuidesHomePage,
+  ),
+  lazyPage(
+    'guides/authors/:authorKey',
+    async () => (await import('@/features/guides/components/GuideAuthorPage')).GuideAuthorPage,
+  ),
+  lazyPage(
+    'guides/:areaKey',
+    async () => (await import('@/features/guides/components/GuideAreaPage')).GuideAreaPage,
+  ),
+  lazyPage(
+    'guides/:areaKey/:guideKey',
+    async () => (await import('@/features/guides/components/GuidePage')).GuidePage,
+  ),
   // S1-E11-14: a landing page for a contest, campaign or information, from the CMS.
   lazyPage(
     'c/:slug',
@@ -1353,7 +1371,7 @@ function forwardedPage(path: string): RouteObject {
  *
  * LOCALISE-1 (Robert, 11 Nov 2026): the CMS pages live at "/<country>/<language>/…", such as
  * "/se/sv/help", one page translated per language. The older addresses ("/", "/help",
- * "/help/<name>", "/c/<name>") forward to the visitor's country and language. The Legal centre
+ * "/help/<name>", "/guides…", "/c/<name>") forward to the visitor's country and language. The Legal centre
  * keeps its one address: its texts are documents, not CMS pages, and the gates that keep it open
  * during maintenance and account closing match on "/legal".
  */
@@ -1370,6 +1388,8 @@ const websiteRoutes: RouteObject[] = [
   forwardedPage('/'),
   forwardedPage('/help'),
   forwardedPage('/help/:slug'),
+  forwardedPage('/guides'),
+  forwardedPage('/guides/*'),
   forwardedPage('/c/:slug'),
   // About us (bundle ABOUT-1): a landing page staff edit in Website › Landing pages, at /c/about;
   // the short address forwards there (public/_redirects does the same for a first visit).

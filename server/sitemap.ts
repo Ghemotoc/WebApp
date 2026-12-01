@@ -123,6 +123,8 @@ export const aiCrawlerNames = [
  * What AI crawlers may read: a story's own page but none of its chapters ("/s/<story>/" and
  * anything after it), except a classic's (robotsTxt() adds one Allow line per classic), Discover and its lists, and the forums, threads and spaces. Each forum
  * thread or space page still says noindex when it is not fully public (server/space-head.ts).
+ * The writing guides are open to them too, at every country and language ("/ro/en/guides/…") and
+ * at the older "/guides" (GUIDES-3; spec "Guides": open to the AI crawler group, like Discover).
  */
 export const aiCrawlerRules = [
   'Allow: /s/',
@@ -130,6 +132,8 @@ export const aiCrawlerRules = [
   'Allow: /discover',
   'Allow: /forums',
   'Allow: /spaces/',
+  'Allow: /guides',
+  'Allow: /*/*/guides',
 ] as const;
 
 /** One file in the sitemap index, as sitemap_files() answers it. */
