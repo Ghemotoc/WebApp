@@ -12,7 +12,7 @@ sys.path.insert(0, __import__("os").path.dirname(__file__))
 from mdtools import inline, tidy_paragraph, split_long
 
 DROP_SELECTORS = ["#interProject", ".interProject", ".ws-noexport", ".wst-header", "#headertemplate", ".headertemplate", "table", "style",
-    "link", "sup.reference", "sup", ".reference", "ol.references", ".mw-references-wrap", "#textquality",
+    "link", "sup.reference", ".reference", "ol.references", ".mw-references-wrap", "#textquality",
     ".noprint", ".mw-editsection", "#ws-data", ".ws-pagenum", ".pagenum", "figure", "img", ".mw-empty-elt",
     ".thumb", ".gallery", ".navbox", ".metadata", ".licenseContainer", ".licence", ".mw-heading .mw-editsection",
     "script", ".catlinks", "#toc", ".toc", ".ws-summary", ".prp-pages-output > .pagetext-link", ".mw-cite-backlink"]
@@ -95,10 +95,94 @@ def drop_line_numbers(soup):
         if number.isdigit() and int(number) % 5 == 0 and (before is None or before.name == "br"):
             small.decompose()
 
+FOOTNOTE_MARK = re.compile(r"^[\[(]?([0-9]+|[*†‡§]+)[\])]?$")
+
+
+def drop_footnote_marks(soup):
+    """Drop superscripts that are footnote markers, keep the ones that are the author's words.
+
+    A raised "1", "[2]" or "*", or one that links to a note on the page, is a marker for a note
+    the editor or Wikisource added. Other raised text is part of the book: French "M^me^",
+    "M^lle^" and "1^er^" lost their endings when every superscript was dropped (Madame Bovary
+    read "M Bovary"; word-for-word check, 1 Dec 2026), so those letters now stay in the line.
+    """
+    for sup in soup.find_all("sup"):
+        text = sup.get_text().replace("\xa0", " ").strip()
+        links_to_note = any((link.get("href") or "").startswith("#") for link in sup.find_all("a"))
+        if links_to_note or not text or FOOTNOTE_MARK.match(text):
+            sup.decompose()
+
+
+DROP_INITIAL = re.compile(r"dropinitial|drop-initial|lettrine|initial", re.I)
+
+
+def join_drop_initials(soup):
+    """Join a book's big first letter to the rest of its word (word-for-word check, 1 Dec 2026).
+
+    fr.wikisource sets a chapter's first letter as a large floated letter in its own span,
+    often with a space after it ("N " + "ous étions"), which printed as "N ous". The letter is
+    kept, with the space taken off, so the word reads "Nous" as the author wrote it.
+    """
+    for span in soup.find_all(["span", "div"], class_=DROP_INITIAL):
+        letter = span.get_text().replace("\xa0", " ").strip()
+        span.replace_with(NavigableString(letter))
+
+
+# Letter-spaced type (German Sperrsatz, Russian разрядка, Italian title lines): the letters of a word
+# one space apart, the words themselves two or more spaces apart.
+SPACED_WORD = re.compile(r"(?<!\w)[^\W\d_](?:[ \xa0][^\W\d_]){3,}(?!\w)")
+
+
+def join_spaced_letters(soup):
+    """Set letter-spaced words as plain words (word-for-word check, 1 Dec 2026).
+
+    A printer spaced out letters for emphasis ("der S t r u w w e l p e t e r"); on the page that
+    is formatting, not words, and it printed as a row of one-letter words. Each run of four or more
+    single letters one space apart becomes one word; a wider gap still separates the words.
+    """
+    for text in soup.find_all(string=SPACED_WORD):
+        if text.find_parent(["script", "style"]):
+            continue
+        text.replace_with(NavigableString(SPACED_WORD.sub(lambda match: joined_if_spaced(match, text), text)))
+
+
+def joined_if_spaced(match, text):
+    """The run of letters joined, when it reads as letter-spaced type rather than short words.
+
+    Short words can also stand in a row ("de p y p y w y se", a spelled-out joke in Clarín), so a
+    run is joined only when it is in capitals, or when a wider gap, a line edge or punctuation
+    stands on at least one side of it: letter-spaced type is set apart from its neighbours.
+    """
+    run = match.group(0)
+    before = text[:match.start()]
+    after = text[match.end():]
+    apart_before = before == "" or re.search(r"(\s\s|[^\w\s]\s?)$", before.replace("\xa0", " "))
+    apart_after = after == "" or re.match(r"(\s\s|\s?[^\w\s])", after.replace("\xa0", " "))
+    if run.replace(" ", "").replace("\xa0", "").isupper() or apart_before or apart_after:
+        return re.sub(r"[ \xa0]", "", run)
+    return run
+
+
+def drop_hidden_text(soup):
+    """Text a page hides is not the author's text: fr.wikisource staggers a broken verse line
+    by repeating its first half in a hidden span (Mallarmé's Faune: "Je tiens la reine !" /
+    "[Je tiens la reine !] Ô sûr châtiment…"), and the {{phantom}} templates pad lines the same
+    way. Spans styled invisible or transparent are dropped, so no words are printed twice."""
+    for node in soup.find_all(style=True):
+        if node.decomposed:  # inside a hidden node already dropped
+            continue
+        style = node.get("style", "").replace(" ", "").lower()
+        if "visibility:hidden" in style or "color:transparent" in style:
+            node.decompose()
+
 def clean(html):
     soup = BeautifulSoup(html, "lxml")
+    drop_hidden_text(soup)
+    join_drop_initials(soup)
+    join_spaced_letters(soup)
     unwrap_verse_tables(soup)
     drop_line_numbers(soup)
+    drop_footnote_marks(soup)
     for selector in DROP_SELECTORS:
         for node in soup.select(selector): node.decompose()
     return soup

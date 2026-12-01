@@ -25,13 +25,11 @@ en-plato-theaetetus,remove,Introduction*,,"Jowett's introduction: the translator
 en-plato-timaeus,remove,Introduction*,,"Jowett's introduction: the translator's essay, not Plato"
 en-plato-theaetetus,rename,Text (part 1),Theaetetus (part 1),the chapter is the dialogue itself
 en-plato-theaetetus,rename,Text (part 2),Theaetetus (part 2),the chapter is the dialogue itself
-en-the-varieties-of-religious-experience,remove,"Lectures IV and V: The Religion of Healthy-Mindedness, Appendix",,an empty heading that only pointed to a note
-fr-madame-bovary,remove,Roman,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
 fr-madame-bovary,remove,L’écriture de Madame Bovary,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
 fr-madame-bovary,remove,Scénario,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
 fr-madame-bovary,remove,Le manuscrit de Madame Bovar*,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
 fr-madame-bovary,remove,Les dernières corrections,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
-fr-madame-bovary,remove,Publication de Madame Bovary,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
+fr-madame-bovary,remove,Publication de Madame Bovary*,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
 fr-madame-bovary,remove,Les poursuites,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
 fr-madame-bovary,remove,Madame Bovary et les auteurs*,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
 fr-madame-bovary,remove,La presse et la mort de Flau*,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
@@ -40,7 +38,6 @@ fr-madame-bovary,remove,Réquisitoire,,"the Conard edition's notes, press cuttin
 fr-madame-bovary,remove,Plaidoirie*,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
 fr-madame-bovary,remove,Jugement,,"the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel"
 fr-thoughts,remove,Avertissement,,Brunschvicg's editorial note and contents list
-fr-thoughts,remove,Table sommaire des Pensées,,Brunschvicg's editorial note and contents list
 fr-the-heptameron,remove,Avertissement,,"Montaiglon's edition material, Sainte-Marthe's funeral oration and Brantôme, not Marguerite's text"
 fr-the-heptameron,remove,Oraison funèbre*,,"Montaiglon's edition material, Sainte-Marthe's funeral oration and Brantôme, not Marguerite's text"
 fr-the-heptameron,remove,Extraits de Brantôme,,"Montaiglon's edition material, Sainte-Marthe's funeral oration and Brantôme, not Marguerite's text"
@@ -61,7 +58,6 @@ fr-emile-nelligan-and-his-work,remove,Préface,,"Louis Dantin's preface, not Nel
 fr-maria-chapdelaine,remove,Préface canadienne,,"Louvigny de Montigny's preface, not Hémon's"
 fr-maria-chapdelaine,remove,Préface française,,"Émile Boutroux's preface, not Hémon's"
 fr-the-she-devils,remove,Avertissement,,the publisher's note on the reprint
-fr-the-devil-s-pool,remove,Table gravures,,the list of engravings in the printed edition
 es-the-regent-s-wife,remove,Prólogo,,"Galdós's prologue to the 1901 edition, not Clarín's"
 it-arcadia,remove,Agli editori,,"Portirelli's and Corniani's edition material, not Sannazaro's"
 it-arcadia,remove,Elogio,,"Portirelli's and Corniani's edition material, not Sannazaro's"
@@ -90,3 +86,109 @@ de-fantasy-pieces-in-callot-s-manner,remove,Titelblatt des ersten Teils,,"Wikiso
 de-fantasy-pieces-in-callot-s-manner,remove,Weitere Ausgaben,,"Wikisource's contents, title page and list of editions"
 de-the-surprising-adventures-of-baron-munchausen,remove,Entstehung und Publikationsgeschichte,,Wikisource's note on the book's history
 de-romances-of-the-rosary,remove,Einführung*,,"Alphons M. von Steinle's introduction, not Brentano's"
+de-aquis-submersus,trim_start,#0,Seinem Landsmann,the printed edition's title page and imprint
+de-bracke,trim_start,#0,Dem Gedächtnis des märkischen Schalkes,the printed edition's title page and imprint
+de-dream-story,trim_start,#0,"**TRAUMNOVELLE**
+
+**1**",the printed edition's title page and imprint
+de-emilia-galotti,trim_start,#0,**Personen.**,Wikisource's note on the play and the title page
+de-faust-part-one,trim_start,#0,**Zueignung.**,the printed edition's title page and imprint
+de-faust-part-two,trim_start,#0,**Faust. Der Tragödie zweyter Theil in fünf Acten.**,the printed edition's title page and imprint and contents heading
+de-fraulein-else,trim_start,#0,*„Du willst wirklich nicht mehr weiterspielen,the printed edition's title page and imprint
+de-germany-a-winter-s-tale,trim_start,#0,*Geschrieben im Januar 1844.*,Wikisource's note on the editions and its editing rules
+de-goetz-of-berlichingen-with-the-iron-hand,trim_start,#0,**Personen.**,the collected edition's title page and contents
+de-in-the-penal-colony,trim_start,#0,"„Es ist ein eigentümlicher Apparat,“",the printed edition's title page and imprint
+de-jozef-filser-s-correspondence,trim_start,#0,**Gelibthe Leser**,the printed edition's title page and imprint
+de-lieutenant-gustl,trim_start,#0,Wie lange wird denn das noch dauern?,the printed edition's title page and imprint
+de-memoirs-of-a-good-for-nothing,trim_start,#0,**Aus dem Leben eines Taugenichts.**,Wikisource's editing rules
+de-mendel-the-bibliophile,trim_start,#0,Wieder einmal in Wien,the newspaper's byline
+de-mozart-s-journey-to-prague,trim_start,#0,***Mozart***,Wikisource's editing rules
+de-roman-elegies,trim_start,#0,Nos venerem tutam,Wikisource's editing rules and the magazine's header
+de-sonnets-to-orpheus,trim_start,#0,GESCHRIEBEN ALS EIN GRAB-MAL,Wikisource's editing rules and the title page
+de-sonnets-to-orpheus,drop_text,#0,"1923
+
+LEIPZIG · IM INSEL-VERLAG
+
+",the publisher's imprint
+de-the-broken-jug,trim_start,#0,**PERSONEN.**,the printed edition's title page and imprint
+de-the-demolished-literature,trim_start,#0,**I.**,Wikisource's note on the two versions and the magazine reference
+de-the-marble-statue,trim_start,#0,**Das Marmorbild.**,Wikisource's editing rules
+de-the-notes-of-herr-dame,trim_start,#0,Verehrter Freund und Gönner!,the publisher's list and title page
+de-the-rider-on-the-white-horse,trim_start,#0,Meinem Sohn,the printed edition's title page and imprint
+es-first-dream,drop_text,#0,Edición de Antonio Alatorre,the modern editor's name
+fr-angeline-de-montbrun,trim_start,#0,« L’avez vous cru que cette vie fut la vie ? »,the fifth edition's title page (the epigraph is kept once)
+fr-candide,trim_start,#0,"CANDIDE,
+
+ou
+
+L’OPTIMISME,
+
+TRADUIT",Beuchot's collected-works title page
+fr-candide,rename,#0,"Candide, ou l’Optimisme","the chapter is Voltaire's title page, not Beuchot's"
+fr-the-afternoon-of-a-faun,trim_start,#0,O*ffrir à trois amis,the printed edition's title page and imprint
+fr-the-afternoon-of-a-faun,trim_end,#-1,"Couple, adieu ; je vais voir l’ombre que tu devins.",the printer's colophon and price
+de-the-surprising-adventures-of-baron-munchausen,rename,Text,Wunderbare Reisen zu Wasser und Lande,"the chapter is the whole book, not a 'Text' heading"
+de-bracke,drop_text,#-1,"Druck von A. Seydel & Cie. Aktiengesellschaft, Berlin SW 61.",the printer's line
+de-faust-part-two,trim_end,#-1,*Finis.*,the printer's line
+de-the-notes-of-herr-dame,trim_end,#-1,war er gegangen.,the binder's and printer's lines
+de-the-rider-on-the-white-horse,trim_end,#-1,ritt ich über den Hauke-Haien-Deich zur Stadt hinunter.,the printer's line and list of misprints
+en-verses-1889-1896,trim_end,#-1,for the God of Things as They Are!,the printer's line
+fr-the-legend-of-thyl-ulenspiegel,trim_end,#-1,"nul ne sait où il chanta la dernière.
+
+FIN",the printer's line
+fr-manon-lescaut,remove,Sur le roman de Prévost,,a critic's essay printed after the novel
+da-brudstykker-af-en-landsbydegns-dagbog,trim_start,#0,"Føulum, d. 1ste Januar 1708.",the publisher's title page
+da-brudstykker-af-en-landsbydegns-dagbog,trim_end,#-1,"(Fundet, gjennemseet og udgivet af S. S. Blicher.)",an editor's afterword
+fr-madame-bovary,rename,#1,"Première partie, I",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#2,"Première partie, II",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#3,"Première partie, III",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#4,"Première partie, IV",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#5,"Première partie, V",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#6,"Première partie, VI",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#7,"Première partie, VII",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#8,"Première partie, VIII",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#9,"Première partie, IX",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#10,"Deuxième partie, I",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#11,"Deuxième partie, II",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#12,"Deuxième partie, III",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#13,"Deuxième partie, IV",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#14,"Deuxième partie, V",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#15,"Deuxième partie, VI",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#16,"Deuxième partie, VII",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#17,"Deuxième partie, VIII",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#18,"Deuxième partie, IX",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#19,"Deuxième partie, X",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#20,"Deuxième partie, XI",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#21,"Deuxième partie, XII",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#22,"Deuxième partie, XIII",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#23,"Deuxième partie, XIV",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#24,"Deuxième partie, XV",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#25,"Troisième partie, I",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#26,"Troisième partie, II",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#27,"Troisième partie, III",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#28,"Troisième partie, IV",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#29,"Troisième partie, V",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#30,"Troisième partie, VI",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#31,"Troisième partie, VII",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#32,"Troisième partie, VIII",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#33,"Troisième partie, IX",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#34,"Troisième partie, X",the part and chapter as the book numbers them
+fr-madame-bovary,rename,#35,"Troisième partie, XI",the part and chapter as the book numbers them
+fr-thoughts,remove,I,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
+fr-thoughts,remove,II-1,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
+fr-thoughts,remove,II-2,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
+fr-thoughts,remove,II-3,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
+fr-thoughts,remove,II-4,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
+fr-thoughts,remove,II-5,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
+fr-thoughts,remove,II-6,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
+fr-thoughts,remove,II-7,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
+fr-thoughts,remove,III-1,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
+fr-thoughts,remove,III-2,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
+fr-thoughts,remove,III-3,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
+fr-thoughts,remove,III-4,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
+fr-thoughts,remove,IV-1,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
+fr-thoughts,remove,IV-2,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
+fr-thoughts,remove,IV-3,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
+fr-thoughts,remove,V,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
+fr-thoughts,remove,VI,,"Brunschvicg's introduction and the papers he printed with it, not Pascal's text"
+de-faust-part-one,respace,Faust*,"Nacht , offen Feld . => Nacht, offen Feld.",letter-spaced heading set as plain words
