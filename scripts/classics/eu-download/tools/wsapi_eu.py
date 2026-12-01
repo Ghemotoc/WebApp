@@ -127,6 +127,11 @@ def fetch(work_id, host, title, out_dir, author):
     for sub, level in order:
         if sub in pages and sub not in listed:
             record["subpages"].append({"title": sub, "revid": main[1], "html": pages[sub][0], "depth": level})
+    # Pages left in the list when the limit stopped the download: the work is incomplete.
+    # Always written, so the builder can tell a new download from one saved under the old limit.
+    record["capped"] = index < len(order)
+    if record["capped"]:
+        print(f"{work_id}: STOPPED at {MAX_PAGES} pages, {len(order) - index} not fetched", flush=True)
     json.dump(record, open(path, "w"), ensure_ascii=False)
     print(f"{work_id}: {main[0]} rev {main[1]} + {len(record['subpages'])} subpages", flush=True)
 

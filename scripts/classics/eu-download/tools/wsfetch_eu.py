@@ -13,7 +13,10 @@ import wsview
 from wsview import view, subpages, link_target
 from bs4 import BeautifulSoup
 
-MAX_PAGES = 400
+# At most this many subpages per work. It was 400 until 1 Dec 2026, which cut the Divan of Hafez,
+# Heimskringla and a Czech song book short without a word; tools/move_capped.py sets such works
+# aside so they download again. A work that still reaches the limit is marked "capped".
+MAX_PAGES = 3000
 DISAMBIGUATION = re.compile(r"dezambiguizare|Disambiguation|Homonymie|Begriffsklärung|desambiguaci|Disambigua|"
                             r"Desambigua|ujednoznacznienie|doorverwijs|неоднозначност|Значения|redakcj|"
                             r"версии|редакции|Варианты|Versionen|versions|Ediciones|edizioni|edições", re.I)

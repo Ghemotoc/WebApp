@@ -227,3 +227,4 @@ Bianco Lunos Bogtrykkeri.","the 1878 printing's title-page imprint, not Kierkega
 pl-crimean-sonnets,remove,Vorwort,,the contents list of the collection's main page
 fr-thoughts,drop_text,Section XI,\<ref\[*Annonce*.\]\>,a footnote tag the source typed wrongly shows as text
 es-count-lucanor,drop_text,Ejemplo 21,\</center\<,a broken centring tag from the source shows as text
+fr-tartuffe,remove,"Édition Chasles, 1888*",,"a second printing of the whole play (Chasles, 1888) after the first; the book is the play once"

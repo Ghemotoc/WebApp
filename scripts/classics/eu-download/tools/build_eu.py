@@ -43,13 +43,20 @@ SOURCE_LINE = re.compile(r"^\**\s*(Fonte\s*:|Source\s*:|Quelle\s*:|Fuente\s*:|Br
 # A heading that opens an editor's notes or commentary: everything from it to the chapter's end goes.
 NOTES_HEADING = re.compile(r"^#+\s*\**\s*(Примечани|Комментари|Варианты|Przypis|Objaśnieni|Notes?\b|Anmerkung|Erläuterung|"
                            r"Note\b|Notas?\b|Aantekening|Toelichting)", re.I)
-NOTES_START = re.compile(r"^(Prim\.?|ст\. \d)", re.I)
+# "Prim." is the Polish/Czech abbreviation that opens the notes; it must stand alone, or an
+# Italian or Portuguese paragraph opening "Prima…", "Primo…" or "Primeiro…" cut the book there
+# (Verga's Nedda lost three quarters of its text, 1 Dec 2026).
+# "Prim." (a note's mark) only with its full stop or alone on its line: a verse opening "Prim, prim"
+# (Proux's Breton "Bombard Kerne", 1 Dec 2026) cut the book at its fifth poem.
+NOTES_START = re.compile(r"^(Prim(\.|\s*$)|ст\. \d)", re.I)
 # A heading that opens a short word from the editors ("От редакции"): it goes up to the next heading.
 # Only a magazine's own word ("От редакции"): an "editor's" or "publisher's" foreword in a novel
 # (Pushkin's Belkin, Laclos) is often the author's fiction, so those stay.
 EDITOR_HEADING = re.compile(r"^#+\s*\**\s*(От редакции|Od redakcji|Nota della redazione|Note de la rédaction|"
                             r"Anmerkung der Redaktion|Nota de la redacción)", re.I)
 # Leftovers of a page's contents list: bare numbers, roman numerals, "•" or "I · II · III".
+# Lines the site prints under a page, never the author's words (see chapters_of).
+WIKISOURCE_BOILERPLATE = re.compile(r"^Toto jsou redakční poznámky projektu Wikizdroje, které se v původním textu nenacházejí\.?$")
 NUMERALS_ONLY = re.compile(r"^[\s\d:.*•·IVXLC]*$")
 # A chapter that is an edition's variant readings or notes, not the work.
 NOTES_TITLE = re.compile(r"^(Печатные варианты|Варианты|Примечани|Комментари|Przypisy|Objaśnienia|Notes?$|Anmerkungen|"
@@ -145,8 +152,66 @@ def modern_russian(text):
     text = re.sub(r"(?<=[бвгджзклмнпрстфхцчшщБВГДЖЗКЛМНПРСТФХЦЧШЩ])[ъЪ](?![а-яёА-ЯЁ])", "", text)
     return text, True
 
+def page_decisions():
+    """Per-work page decisions from the word-for-word check of the new packs (new-pack-pages.csv).
+
+    keep: a page the converter takes for an editor's that is the author's own (Boccaccio's
+    introductions, Verdaguer's notes); Robert, 30 Nov 2026: classics keep the author's own text,
+    notes and appendices. main_before / main_after: the author's text on the work's main page,
+    before or after its subpages, from the item starting "from" up to the one starting "until";
+    "split" marks the blocks that start a chapter there.
+    skip: a page listing a work's parts whose own words are an editor's (convert_ws.parent_page_text).
+    Returns: {work_id: {"keep": set of page names, "skip": set of page names, "main": [row, ...]}}.
+    """
+    path = os.path.join(BASE, "new-pack-pages.csv")
+    decisions = {}
+    if not os.path.exists(path):
+        return decisions
+    for row in csv.DictReader(open(path, encoding="utf-8")):
+        entry = decisions.setdefault(row["id"], {"keep": set(), "skip": set(), "main": []})
+        if row["action"] == "keep":
+            entry["keep"].add(row["page"])
+        elif row["action"] == "skip":
+            # A parts page whose own words are an editor's, not the author's.
+            entry["skip"].add(row["page"])
+        elif row["action"] in ("main_before", "main_after"):
+            entry["main"].append(row)
+    return decisions
+
+PAGE_DECISIONS = page_decisions()
+
+def main_page_text(record, row, title):
+    """The author's text on a work's main page, cut to the decision row's "from"/"until" items.
+
+    Lines that only name one of the work's parts (the contents list) are dropped; a block that
+    matches the row's "split" pattern becomes a chapter heading.
+    Returns: a list of (title, body) chapters.
+    """
+    items = convert_ws.page_items(record.get("html", ""))
+    text_of = lambda item: (item[1] if item[0] == "block" else item[2]).strip(" *#")
+    start = next((i for i, item in enumerate(items) if text_of(item).startswith(row["from"])), None)
+    if start is None:
+        raise SystemExit(f"{record.get('title')}: main-page text '{row['from']}' not found")
+    end = len(items)
+    if row["until"]:
+        end = next((i for i, item in enumerate(items) if i > start and text_of(item).startswith(row["until"])), None)
+        if end is None:
+            raise SystemExit(f"{record.get('title')}: main-page end '{row['until']}' not found")
+    part_names = {s["title"].split("/")[-1].strip().lower() for s in record.get("subpages", [])}
+    kept = []
+    for item in items[start:end]:
+        if item[0] == "block" and text_of(item).lower() in part_names:
+            continue
+        if item[0] == "block" and row["split"] and re.search(row["split"], text_of(item)):
+            item = ("heading", 2, text_of(item))
+        kept.append(item)
+    return convert_ws.chapters_from_items(kept, title)
+
 def chapters_of(record, title, language):
     record = dict(record)
+    decision = PAGE_DECISIONS.get(record.get("work_id"), {"keep": set(), "skip": set(), "main": []})
+    record["keep_pages"] = tuple(decision["keep"])
+    record["skip_pages"] = tuple(decision["skip"])
     subs = record.get("subpages", [])
     # A "whole text" page goes only when the chapter pages are there too (Treny has only "Całość").
     kept = [s for s in subs if not DROP_SUBPAGES.match(s["title"].split("/")[-1].strip())]
@@ -159,13 +224,30 @@ def chapters_of(record, title, language):
         subs = [dict(s, title=re.sub(r"\s*\([^()]*\)$", "", s["title"].split("/")[-1])) for s in subs]
     record["subpages"] = subs
     chapters = convert_ws.convert(record, title, PART_WORD.get(language, "part"))
+    # The author's text on the main page, where a decision row places it (new-pack-pages.csv).
+    for row in decision["main"]:
+        main_chapters = main_page_text(record, row, title)
+        chapters = main_chapters + chapters if row["action"] == "main_before" else chapters + main_chapters
     if any(page_did_not_render(b) for _, b in chapters):
         return None, False
-    chapters = [(t, only_authors_text(LICENCE_LINE.sub("", b))) for t, b in chapters]
-    chapters = [(t, b) for t, b in chapters if not NUMERALS_ONLY.match(b) and not NOTES_TITLE.match(t.strip())]
+    # Chapters that come from a page a person kept as the author's own are not cut at a notes
+    # heading and keep their title, even when it reads like an editor's ("Notas", "Notice").
+    kept_titles = set()
+    if decision["keep"]:
+        kept_only = {**record, "subpages": [s for s in subs if s["title"].split("/")[-1].strip() in decision["keep"]]}
+        kept_titles = {t for t, _ in convert_ws.convert(kept_only, title, PART_WORD.get(language, "part"))}
+    chapters = [(t, LICENCE_LINE.sub("", b) if t in kept_titles else only_authors_text(LICENCE_LINE.sub("", b)))
+                for t, b in chapters]
+    chapters = [(t, b) for t, b in chapters
+                if t in kept_titles or (not NUMERALS_ONLY.match(b) and not NOTES_TITLE.match(t.strip()))]
     # A short chapter that names Wikisource is an editor's page (an introduction, an overview of
     # printings, a category list): it goes whole. In a long chapter only the paragraphs that name
     # Wikisource go, so one editor's line can't take a whole act with it (Emilia Galotti, 1 Dec 2026).
+    # The site's own boilerplate line goes first, so it can't take a short poem with it: Czech
+    # pages close with "Toto jsou redakční poznámky projektu Wikizdroje…" under every poem
+    # (Šimáček's "Polední idylka" and Dyk's dedication were lost to it, 1 Dec 2026).
+    chapters = [(t, "\n\n".join(p for p in b.split("\n\n") if not WIKISOURCE_BOILERPLATE.match(p.strip())))
+                for t, b in chapters]
     chapters = [(t, b) for t, b in chapters if not (NAMES_WIKISOURCE.search(b) and len(b.split()) < 800)]
     chapters = [(t, "\n\n".join(p for p in b.split("\n\n") if not NAMES_WIKISOURCE.search(p)))
                 for t, b in chapters]
@@ -230,6 +312,12 @@ HELD_BACK = {
     "it-poems-sonnets-and-odes": "only the editor's foreword and empty contents pages came out",
     "it-the-life-of-vittorio-alfieri": "the chapters came out out of order, with the book's epochs lost",
     "ru-the-little-humpbacked-horse": "only the 1834 magazine printing of part one came out, with the editor's word",
+    # The new packs' word-for-word check (1 Dec 2026):
+    "sr-stradia": "the saved pages hold parts one and two of three; part three is missing",
+    "pt-erotic-burlesque-and-satirical-poems": "only the editor's notes came out, not the poems",
+    "uk--599": "the same book as uk-witty-verses (Rudansky's Spivomovky), packed twice",
+    "cs-czech-folk-songs-and-rhymes": "Wikisource is still transcribing it; only some of the songs are there",
+    "pt-works-of-alvares-de-azevedo": "the saved pages hold only the prefaces and two letters, not the poems, Noite na Taverna or Macário",
 }
 # Where a work's own text starts, when the page opens with a modern edition's front matter (editor's
 # word, contents, imprint), and where it ends, when a modern note follows it.
@@ -305,11 +393,16 @@ def main(languages):
             record = json.load(open(raw))
             if record.get("missing"):
                 report["missing"].append([work_id, "scan index only" if record.get("scan_index") else "page not found"]); continue
+            # A download stopped by the page limit is an incomplete book (tools/move_capped.py, 1 Dec 2026).
+            # Files saved before the "capped" mark existed are judged by their size.
+            saved_under_old_limit = "capped" not in record and len(record.get("subpages", [])) >= 400
+            if record.get("capped") or (not record.get("from_scans") and saved_under_old_limit):
+                report["short"].append([work_id, "held back: the download stopped at the page limit"]); continue
             title = row["title_original"].strip()
             # A contents page that only links to other pages (Крылов's Басни): fetch those pages first.
             if not record.get("subpages") and not record.get("listed") and link_share(record["html"]) > 0.5:
                 report["short"].append([work_id, "contents page", record["title"]]); continue
-            chapters, modernised = chapters_of(record, title, language)
+            chapters, modernised = chapters_of({**record, "work_id": work_id}, title, language)
             if chapters is None: report["short"].append([work_id, "a page did not render on Wikisource", record["title"]]); continue
             if not re.search(r"\d{3,4}", row["author_death_year"] or ""):
                 report["short"].append([work_id, "no author death year (anonymous)", record["title"]]); continue

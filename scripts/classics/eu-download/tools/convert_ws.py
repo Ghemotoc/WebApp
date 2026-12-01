@@ -46,7 +46,10 @@ def is_layout_table(table):
     # A table of one cell sets a short quotation apart (the couplet Lebedev quotes in The Idiot,
     # 1 Dec 2026), so any length counts; a bigger table needs twelve words to be the book's text.
     one_cell = len(table.find_all(["td", "th"])) == 1
-    if not text or (len(text.split()) < 12 and not one_cell):
+    # A play set one speech per table ("efraim | ¿Què hi ha?") is short but all text; a short
+    # table is dropped only when it holds a link (a "previous / next" row), 1 Dec 2026: Catalan
+    # plays lost every line under twelve words.
+    if not text or (len(text.split()) < 12 and not one_cell and table.find("a")):
         return False
     return is_mostly_text(table)
 
@@ -246,6 +249,14 @@ def split_marked_paragraphs(items):
 
 def poem_blocks(div):
     """A <div class=poem>: stanzas are <p> (or <br><br> runs); each line ends with a line break."""
+    # A play in verse puts each speaker's name in its own <div> inside the poem (Le Misanthrope):
+    # the name ends its line, in bold, or "Alceste" ran into his words ("AlcesteNe me parlez pas",
+    # 1 Dec 2026).
+    holder = BeautifulSoup("<br/>", "lxml")
+    for inner in div.find_all("div"):
+        for speaker in inner.find_all("span", class_="personnage"):
+            speaker.name = "b"
+        inner.insert_after(holder.new_tag("br"))
     text = inline(div)
     stanzas = re.split(r"(?:\s*  \n\s*){2,}|\n\s*\n", text)
     out = []
@@ -361,10 +372,42 @@ def merge_loose(items):
     """Join runs of short loose fragments (text split around <br> outside <p>) into paragraphs."""
     return [i for i in items if i[0] == "heading" or i[1].strip()]
 
+def without_second_copy(items):
+    """A page that holds the whole work twice (Unamuno's La tía Tula, 1 Dec 2026) keeps the first copy.
+
+    The second copy starts where a long paragraph repeats an earlier one and the next ten long
+    paragraphs repeat it in the same order; the cut goes back over the short lines (the title,
+    the author) that repeat just before it.
+    """
+    # Only paragraphs of real words count: a cast list's dot leaders (". . . . .") repeat on every
+    # line and once cut Baró's La tramontana down to its title page (1 Dec 2026).
+    long_blocks = [(index, item[1]) for index, item in enumerate(items)
+                   if item[0] == "block" and len(item[1]) > 200 and len(re.findall(r"[^\W\d_]{2,}", item[1])) >= 30]
+    first_seen = {}
+    for position, (index, text) in enumerate(long_blocks):
+        if text in first_seen:
+            earlier = first_seen[text]
+            following = long_blocks[position:position + 11]
+            expected = long_blocks[earlier:earlier + 11]
+            if len(following) == 11 and [t for _, t in following] == [t for _, t in expected]:
+                cut, back = index, long_blocks[earlier][0]
+                while back > 0 and cut > back and items[cut - 1] == items[back - 1]:
+                    cut, back = cut - 1, back - 1
+                # The second copy may open with a slightly different prologue: when the page's
+                # first line (the author, the title) comes again shortly before, cut there.
+                for earlier_line in range(cut - 1, max(cut - 60, 0), -1):
+                    if items[earlier_line] == items[0]:
+                        cut = earlier_line
+                        break
+                return items[:cut]
+        first_seen.setdefault(text, position)
+    return items
+
+
 def page_items(html, author_notes=False):
     soup = clean(html)
     root = soup.select_one(".mw-parser-output") or soup.body
-    items = split_marked_paragraphs(merge_loose(walk(root, [])))
+    items = without_second_copy(split_marked_paragraphs(merge_loose(walk(root, []))))
     # German Wikisource opens a work with its editors' introduction and editing notes, then a
     # heading "Text" where the author's words begin (Emilia Galotti, 1 Dec 2026): everything
     # before that heading is the editors', so it goes, with the heading itself.
@@ -412,10 +455,10 @@ def chapters_from_items(items, fallback_title):
     return chapters
 
 # Subpages written by editors, not the author: notes, commentaries, editors' introductions (27 Nov 2026).
-EDITOR_PAGES = re.compile(r"^(примечани|комментари|сноски|от редакц|вступительная статья|przypisy|wstęp|"
+EDITOR_PAGES = re.compile(r"^(примечани|комментари|сноски|от редакц|вступительная статья|przypisy|wstęp\b|"
                           r"od wydawcy|przedmowa wydawcy|einleitung|anmerkungen|nachwort des herausgebers|"
                           r"introduction|notes|notice|avertissement de l'éditeur|introducción|notas|nota del editor|"
-                          r"introduzione|note|nota dell'editore|introdução|notas do editor|inleiding|aantekeningen|"
+                          r"introduzione|note|nota dell'editore|introdução|notas do editor|pref[aá]cio do editor|inleiding|aantekeningen|"
                           r"noten|index|inhalt|spis treści|содержание|оглавление|table des matières|índice|indice)", re.I)
 
 def is_index_page(sub, all_titles, items):
@@ -423,6 +466,36 @@ def is_index_page(sub, all_titles, items):
     has_children = any(t.startswith(sub["title"] + "/") for t in all_titles)
     text = sum(len(i[1]) for i in items if i[0] == "block")
     return has_children and text < 4000
+
+
+# A page named for the printing it copies, not for a part of the work.
+EDITION_NAME = re.compile(r"^(Édition|Edition|Edizione|Edición|Edição|Ausgabe|Editie|Wydanie)\b", re.I)
+
+# A site line that is no part of the author's text: the licence and a failed template's error.
+SITE_LINE = re.compile(r"(Errore Lua|Lua error|Помилка Lua|Chyba Lua|јавном власништву|суспільному надбанні|"
+                       r"public domain|domaine public|pubblico dominio)", re.I)
+
+
+def parent_page_text(sub, all_titles, items):
+    """The author's own words on a page that also lists its parts, or nothing.
+
+    A page such as "Decameron/Giornata seconda" lists its ten tales and also holds Boccaccio's
+    frame between two days; "Una partita a scacchi/Atto unico" holds the stage setting. Until
+    1 Dec 2026 any such page was skipped as a contents list and those words were lost.
+    The blocks naming a part and the site's lines go; what is left counts only when one block is
+    a sentence of fifteen words or more (a bare list of titles has no punctuation).
+    Returns: the items to keep (possibly empty).
+    """
+    children = {t.split("/")[-1].strip().lower() for t in all_titles if t.startswith(sub["title"] + "/")}
+    kept = []
+    for item in items:
+        text = (item[1] if item[0] == "block" else item[2]).strip(" *#").lower()
+        # A part's name, a line naming an editor's page ("Notice de l'éditeur…") or a site line.
+        if text in children or EDITOR_PAGES.match(text) or (item[0] == "block" and SITE_LINE.search(item[1])):
+            continue
+        kept.append(item)
+    has_sentence = any(i[0] == "block" and len(i[1].split()) >= 15 and re.search(r"[.,;:!?]", i[1]) for i in kept)
+    return kept if has_sentence else []
 
 VOLUME_TITLES = re.compile(r"^(tom|volume|vol\.|band|tome|tomo|deel|том|часть)\s+[\divxlc]+\b", re.I)
 
@@ -459,10 +532,49 @@ def main_page_opening(html, all_titles):
     return [(title, "\n\n".join(blocks[first:]))]
 
 
+def in_reading_order(subpages):
+    """Subpages with each page's own subpages right after it (1 Dec 2026, word-for-word check).
+
+    The fetcher lists a work's pages level by level: every "Giornata" of the Decameron, then the
+    "Conclusione dell'autore", and only then each day's tales, so the conclusion came second.
+    A page's children now follow it, in the order the fetcher found them.
+    """
+    titles = [s["title"] for s in subpages]
+    def parent_of(title):
+        # The nearest other subpage whose title is this one's path prefix.
+        best = None
+        for other in titles:
+            if other != title and title.startswith(other + "/") and (best is None or len(other) > len(best)):
+                best = other
+        return best
+    children = {}
+    for page in subpages:
+        children.setdefault(parent_of(page["title"]), []).append(page)
+    ordered = []
+    def visit(parent):
+        for page in children.get(parent, []):
+            ordered.append(page)
+            visit(page["title"])
+    visit(None)
+    return ordered
+
+
+def page_title(sub, all_titles, root):
+    """A chapter's title from its page name: the last part, or the path below the work when that
+    last part repeats ("Giornata prima, Novella prima", not ten chapters called "Novella prima")."""
+    last = sub["title"].split("/")[-1].strip()
+    if sum(1 for t in all_titles if t.split("/")[-1].strip() == last) > 1:
+        below = sub["title"][len(root) + 1:] if root and sub["title"].startswith(root + "/") else sub["title"].split("/", 1)[-1]
+        return ", ".join(part.strip() for part in below.split("/"))
+    return last
+
+
 def convert(record, work_title, part_word="partea"):
     chapters = []
     if record.get("subpages"):
+        record = {**record, "subpages": in_reading_order(record["subpages"])}
         all_titles = [s["title"] for s in record["subpages"]]
+        root = record.get("title", "")
         # The main page can hold the author's own opening (Busch's "Vorwort" to *Max und
         # Moritz*) above the list of its parts; keep it unless the page is only that list.
         if record.get("keep_main_text"):
@@ -473,12 +585,29 @@ def convert(record, work_title, part_word="partea"):
             # (Manzoni's "Introduzione", live-additions.csv; the rebuild passes its name).
             if EDITOR_PAGES.match(page_name) and page_name not in record.get("keep_pages", ()): continue
             items = page_items(sub["html"], author_notes=page_name in record.get("keep_pages", ()))
-            if is_index_page(sub, all_titles, items): continue
+            if is_index_page(sub, all_titles, items):
+                # Keep the author's words a parts page may hold (parent_page_text), unless a
+                # person found them to be an editor's (new-pack-pages.csv, "skip").
+                items = parent_page_text(sub, all_titles, items) if page_name not in record.get("skip_pages", ()) else []
+                if not items: continue
             if not any(i[0] == "block" for i in items): continue
             if is_volume_title_page(sub, items): continue
-            sub_title = re.sub(r"(?<=[^\W\d_])(\d{1,2})$", r" \1", sub["title"].split("/")[-1].strip())
+            sub_title = re.sub(r"(?<=[^\W\d_])(\d{1,2})$", r" \1", page_title(sub, all_titles, root))
+            # A parts page named for its edition ("Édition Louandre, 1910") whose kept words open
+            # with their own short heading in capitals ("PERSONNAGES") takes that heading.
+            if items and items[0][0] == "block" and EDITION_NAME.match(page_name):
+                first_line, _, rest = items[0][1].partition("\n")
+                if len(first_line.split()) <= 3 and first_line.strip(" *").isupper():
+                    sub_title = first_line.strip(" *").capitalize()
+                    items = ([("block", rest.strip())] if rest.strip() else []) + items[1:]
             sub_chapters = chapters_from_items(items, sub_title)
-            if len(sub_chapters) == 1 or sum(len(c[1]) for c in sub_chapters) < 20000:
+            # A page kept as the author's own notes is one chapter, named by its first heading
+            # when it has one ("Notes et éclaircissements"), never split into a chapter per note.
+            if page_name in record.get("keep_pages", ()) and len(sub_chapters) > 1:
+                first_heading = sub_chapters[0][0] if sub_chapters[0][0] != sub_title else ""
+                body = "\n\n".join((f"### {t}\n\n{b}" if t != sub_title and i > 0 else b) for i, (t, b) in enumerate(sub_chapters))
+                chapters.append((first_heading.strip(" .") or sub_title, body))
+            elif len(sub_chapters) == 1 or sum(len(c[1]) for c in sub_chapters) < 20000:
                 body = "\n\n".join((f"### {t}\n\n{b}" if t != sub_title and i > 0 else b) for i, (t, b) in enumerate(sub_chapters))
                 chapters.append((sub_title, body))
             else:
