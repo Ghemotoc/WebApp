@@ -13,7 +13,11 @@ designs and the build on 28 Nov 2026, 23:06 UTC; boards A11 to A15).
 - `hooks/useGuides.ts`: the live guides, areas and authors for the visitor's place.
 - `lib/arrangeGuides.ts`: the pages' order and "Next"; `lib/guideAddresses.ts`: the addresses.
 - `registerGuidesTranslations.ts`: the `guides` locale namespace (the words around the guides).
+- Staff › Guides (GUIDES-4): `api/staff/guideEditor.ts` (versions, reviews and the `admin_*guide*`
+  calls), `hooks/useGuideEditor.ts`, `lib/guideEditorLists.ts` (the tabs), `lib/guideForm.ts` (form
+  values, field ids and labels) and `components/staff/` (`GuidesStaffPage`, `GuideEntryList`,
+  `GuideEditorPanel`, the three forms, `GuideActions` and `GuideReviewBox`), with the
+  `guidesAdmin` namespace (`registerGuidesAdminTranslations.ts`).
 
 The guides are website content, stored in `cms_versions` beside the help pages; the server draws
-their search head in `server/guide-head.ts`. The staff editor comes in GUIDES-4 and the bands in the
-app in GUIDES-5. See `docs/code-tour.md`, "Writing guides (GUIDES)".
+their search head in `server/guide-head.ts`. The bands in the app come in GUIDES-5. See `docs/code-tour.md`, "Writing guides (GUIDES)".

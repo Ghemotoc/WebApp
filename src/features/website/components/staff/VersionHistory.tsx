@@ -4,7 +4,7 @@
  *
  * Restore brings an earlier version's copy back as the draft; nothing on the website changes
  * until it is published again. Label and value rows have a fine line between them (Definition of
- * Done, design rules). Who uses it: every website editor.
+ * Done, design rules). Who uses it: every website editor and the guides editor (GUIDES-4).
  */
 import { useTranslation } from 'react-i18next';
 
@@ -12,13 +12,16 @@ import { Button } from '@/components/ui/Button';
 import { formatCalendarDate, formatLocalDateTime } from '@/lib/local-time';
 
 import type { ContentVersion } from '../../api/websiteContentStore';
-import type { WebsiteEditorState } from '../../hooks/useWebsiteEditor';
 import type { EntryVersions } from '../../lib/versionState';
 
 /** What the history needs. */
 interface VersionHistoryProps {
   entry: EntryVersions;
-  state: WebsiteEditorState;
+  /** The editor's state: only Restore and whether an action is running are used. */
+  state: {
+    isActing: boolean;
+    act: (action: { kind: 'restore'; versionId: string }) => Promise<boolean>;
+  };
   /** A few words saying what a version holds (a headline, a question). */
   describe: (version: ContentVersion) => string;
 }

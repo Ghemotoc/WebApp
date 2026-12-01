@@ -55,7 +55,9 @@
     "placeholders_changed": "Keep the same placeholders (the chips in the preview) as the default text.",
     "brand_name": "Don’t type the product or company name: use the same placeholder as the default text, so a rename changes it everywhere.",
     "before_start": "Pick a last day on or after the first day.",
-    "longer_than_a_year": "Something that comes back every year can last a year at most."
+    "longer_than_a_year": "Something that comes back every year can last a year at most.",
+    "unknown": "Pick one that exists.",
+    "too_many": "There are too many."
   },
   "failures": {
     "not_allowed": "Only the owner and admins can edit the website.",
@@ -67,7 +69,10 @@
     "unknown_market": "That market doesn’t exist.",
     "unknown_language": "That language isn’t one of this market’s languages.",
     "home_page_stays": "The home page can be replaced but not removed.",
-    "bad_key": "That isn’t a text key."
+    "bad_key": "That isn’t a text key.",
+    "own_guide": "Someone else on the team reviews this guide.",
+    "note_needed": "Say what to change before sending it back.",
+    "not_allowed_to_publish": "Only the owner and admins publish guides. Ask for a review, and an admin publishes it."
   },
   "outcomes": {
     "save": "Draft saved. Nothing has changed for visitors yet.",
@@ -76,7 +81,10 @@
     "remove": "Taken down. It no longer shows on the website.",
     "reset": "Back to the default text from today.",
     "occasionSaved": "Saved. Readers see the change within a minute.",
-    "occasionRemoved": "Removed from the schedule. Readers see the change within a minute."
+    "occasionRemoved": "Removed from the schedule. Readers see the change within a minute.",
+    "askReview": "Sent for review. It waits under Waiting for review.",
+    "approve": "Approved. An admin can publish it.",
+    "sendBack": "Sent back with your note."
   },
   "history": {
     "heading": "Versions",

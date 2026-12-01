@@ -234,6 +234,16 @@ const staffRoutes: RouteObject = {
         return { Component: WebsiteAdminPage };
       },
     },
+    // Writing guides (GUIDES-4): content editors write and review, owner and admins publish; the
+    // tab is part of the address.
+    {
+      path: 'guides/:tab?',
+      lazy: async () => {
+        const { GuidesStaffPage } =
+          await import('@/features/guides/components/staff/GuidesStaffPage');
+        return { Component: GuidesStaffPage };
+      },
+    },
     // The page builder (S1-E11-34): landing pages for anyone holding the landing_pages area.
     {
       path: 'landing-pages',

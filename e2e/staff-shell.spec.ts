@@ -8,7 +8,7 @@
  * - each staff persona sees only the areas its role allows (architecture 1.8.3): owner and admin
  *   get Moderation (S1-E10-03a), Users (S1-E11-02, with Invites as its tab), Roles and Audit
  *   log (and Website, CMS-1b), the moderator gets Moderation and Users, support gets Users, the content editor gets
- *   none;
+ *   Guides (GUIDES-4);
  * - the owner searches the audit log, exports a CSV file, and the export is itself logged;
  * - every staff screen passes axe and doesn't scroll sideways at 390, 768 and 1440 px.
  * Test data: seed personas only.
@@ -88,6 +88,7 @@ test.describe('admin shell (S1-E11-01)', () => {
       'Contests',
       'Writers’ hub',
       'Website',
+      'Guides',
       'Page builder',
       'Sponsors',
       'Settings',
@@ -120,6 +121,7 @@ test.describe('admin shell (S1-E11-01)', () => {
       'Contests',
       'Writers’ hub',
       'Website',
+      'Guides',
       'Page builder',
       'Sponsors',
       'Settings',
@@ -161,8 +163,9 @@ test.describe('admin shell (S1-E11-01)', () => {
       'Stories',
     ]);
 
+    // The content editor's one area is writing guides (GUIDES-4; Robert, 28 Nov 2026).
     const editorPage = await openAs(browser, 'editor', '/staff/audit-log');
-    expect(await menuLinks(editorPage)).toEqual([]);
+    expect(await menuLinks(editorPage)).toEqual(['Guides']);
     await expect(
       editorPage.getByText('Only an owner or admin can see the audit log.'),
     ).toBeVisible();

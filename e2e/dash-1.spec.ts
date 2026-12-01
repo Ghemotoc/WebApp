@@ -96,10 +96,11 @@ test.describe('staff dashboard and side menu (DASH-1)', () => {
     const owner = await openAs(browser, 'owner', '/staff');
     await expect(glance(owner).getByRole('link', { name: /Failed calls/ })).toBeVisible();
 
-    // The content editor has no area, so no numbers and no empty section.
+    // The content editor's one area is writing guides (GUIDES-4): its card, and no numbers.
     const editor = await openAs(browser, 'editor', '/staff');
     await expect(editor.getByRole('heading', { name: 'Admin site' })).toBeVisible();
-    await expect(editor.getByText('No area is open to your role yet.').first()).toBeVisible();
+    await expect(editor.locator('#staff-home-areas')).toBeVisible();
+    await expect(editor.getByText(/Write writing guides, review each other/)).toBeVisible();
     await expect(glance(editor)).toHaveCount(0);
   });
 

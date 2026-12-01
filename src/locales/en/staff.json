@@ -90,7 +90,8 @@
     "dataRequests": "Data requests",
     "pictures": "Pictures to check",
     "featured": "Featured",
-    "landingPages": "Page builder"
+    "landingPages": "Page builder",
+    "guides": "Guides"
   },
   "shell": {
     "eyebrow": "Staff",
@@ -145,7 +146,8 @@
       "data_requests": "Log and answer requests to see, move, correct or delete someone’s data, each within its deadline.",
       "pictures": "Pictures in All ages and 13+ stories, and pictures from under-16s, waiting for a moderator.",
       "featured": "Pick Featured this week for Discover from the ranking.",
-      "landing_pages": "Contest, campaign and information pages, built from ready blocks in both languages."
+      "landing_pages": "Contest, campaign and information pages, built from ready blocks in both languages.",
+      "guides": "Write writing guides, review each other’s and publish them, in each language."
     },
     "pictureOpenings": {
       "heading": "Uploaded pictures opened by staff",
