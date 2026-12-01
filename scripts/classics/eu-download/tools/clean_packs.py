@@ -14,7 +14,8 @@ What it removes (site furniture only, never the author's words):
 - Belarusian Wikisource's download banner ("Прапануем да спампаваньня!").
 - Ukrainian Wikisource's broken-template error line ("Помилка Lua: ...").
 - "Audio playback is not supported ..." lines from audio players.
-- The Ben-Yehuda copy notice on Hebrew pages.
+- The Ben-Yehuda copy notice on Hebrew pages, and the Tatar publisher's upload notice.
+- Belarusian Wikisource's header above each poem (title, kind, year, other printings).
 - Scan page numbers: "\\[**12**\\]" (German) and "\\[p. 12\\]" (Galician).
 - Wikisource editors' notes in German scans ("*WS: Besitzervermerk*").
 - The page header block of a Wikisource page: the "← previous" and "next →" links and the
@@ -46,6 +47,8 @@ FURNITURE_LINES = {
     "fi_contents_notice": re.compile(r"^\s*Tämä sisältösivu on koostettu useasta lähteestä\..*$"),
     "audio_player": re.compile(r"^\s*Audio playback is not supported in your browser\..*$"),
     "ben_yehuda_notice": re.compile(r"^\s*טקסט זה הועתק מפרויקט בן-יהודה.*$"),
+    # The uploader's notice on Tatar Wikisource pages (Tukay's poems), not the author's words.
+    "tatar_publisher_notice": re.compile(r"^\s*This material is uploaded by Republic of Tatarstan State Unitary Enterprise.*$"),
     "page_number_bracket": re.compile(r"^\s*\\\[(\*\*)?(p\. ?)?\d+(\*\*)?\\\]\s*$"),
     # German Wikisource marks scan pages in bold brackets: roman numerals in the front matter
     # ([**XIV**]), "[**Titel**]" for the title page, newspaper columns ([**23396/15 Sp. 1**]).
@@ -198,6 +201,33 @@ def chapter_kind(title):
     return "chapter"
 
 
+# Belarusian Wikisource puts a header above every poem: the title in bold, the kind of text
+# ("Верш", "Беларуская народная песьня") and the year ("*1924 год*"), then a line linking other
+# printings ("Іншыя публікацыі гэтага твора: …"). The poem repeats its own title below, so the
+# header is the site's, not the author's (new-pack check, 1 Dec 2026).
+BELARUSIAN_YEAR = re.compile(r"^\*\d{3,4}(\s*[-–—]\s*\d{3,4})?\s*(год|гг?\.?)?\*$")
+BELARUSIAN_OTHER_PRINTINGS = re.compile(r"^(Іншыя публікацыі гэтага твора|Гл\. таксама)\b.*$")
+
+
+def without_belarusian_header(body, removed):
+    """Drop the site's header paragraphs at the start of a Belarusian chapter, if they are there."""
+    paragraphs = body.split("\n\n")
+    start = 0
+    first_lines = [line.strip() for line in paragraphs[0].split("\n")] if paragraphs else []
+    # The header paragraph: a bold title, at most one kind line, and the year line when it is there.
+    if 2 <= len(first_lines) <= 3 and first_lines[0].startswith("**") and first_lines[0].endswith("**") and \
+            (BELARUSIAN_YEAR.match(first_lines[-1]) or (len(first_lines) == 2 and not first_lines[1].startswith("**") and len(first_lines[1].split()) <= 4)):
+        start = 1
+    # The year on its own paragraph, then the line linking other printings.
+    while start < len(paragraphs) and (BELARUSIAN_YEAR.match(paragraphs[start].strip())
+                                       or BELARUSIAN_OTHER_PRINTINGS.match(paragraphs[start].strip())):
+        start += 1
+    if start == 0 or start >= len(paragraphs):
+        return body
+    removed["belarusian_header"] = removed.get("belarusian_header", 0) + 1
+    return "\n\n".join(paragraphs[start:]).strip()
+
+
 def clean_work(work):
     """Clean every chapter of one work and decide whether it can go on.
 
@@ -218,6 +248,8 @@ def clean_work(work):
             removed["source_only_chapter"] = removed.get("source_only_chapter", 0) + 1
             continue
         body = clean_body(chapter.get("body", ""), removed)
+        if work.get("language") == "be":
+            body = without_belarusian_header(body, removed)
         # Untranscluded scan pages mean the words of those pages never came down.
         missing_pages = len(MISSING_PAGE.findall(body))
         if missing_pages:

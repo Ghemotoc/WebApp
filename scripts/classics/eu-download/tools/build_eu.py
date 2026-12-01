@@ -317,6 +317,7 @@ HELD_BACK = {
     "pt-erotic-burlesque-and-satirical-poems": "only the editor's notes came out, not the poems",
     "uk--599": "the same book as uk-witty-verses (Rudansky's Spivomovky), packed twice",
     "cs-czech-folk-songs-and-rhymes": "Wikisource is still transcribing it; only some of the songs are there",
+    "pt-clean-blood": "only the prologue is on Wikisource; the drama's acts are missing",
     "pt-works-of-alvares-de-azevedo": "the saved pages hold only the prefaces and two letters, not the poems, Noite na Taverna or Macário",
 }
 # Where a work's own text starts, when the page opens with a modern edition's front matter (editor's
@@ -329,6 +330,10 @@ START_AT = {
 # Chapters that are only a printed edition's title page and contents (the magazine and the 1928 book).
 DROP_CHAPTERS = {
     "ru-the-twelve-chairs": {"30 дней", "ЗиФ 1928"},
+    # The 1760 edition's front matter: the printer's word, Rota's life of the poet, other writers'
+    # praise and a list of editions; none of it is Colonna's (new-pack check, 1 Dec 2026).
+    "it-rhymes-817": {"A' leggitori", "La vita di Vittoria Colonna Marchesana di Pescara", "Testimonianze",
+                      "Catalogo delle principali edizioni delle Rime di Vittoria Colonna"},
 }
 # A modern edition's contents list inside chapter 1: removed from the first text up to the second.
 DROP_BETWEEN = {
