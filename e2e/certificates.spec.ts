@@ -247,7 +247,7 @@ test.describe('writing certificates (CLASSES-e, S1-E8-12)', () => {
   test('staff revoke it and the check page says so', async ({ browser }) => {
     const page = await openAs(browser, 'moderator', '/staff/schools/certificates');
     await page.getByLabel('Certificate code').fill(certificate().code);
-    await page.getByRole('button', { name: 'Find' }).click();
+    await page.getByRole('button', { name: 'Find', exact: true }).click();
     await expect(page.getByText('Ana Popescu')).toHaveCount(0);
     await page.getByLabel('Why are you revoking it?').fill('The result was entered by mistake.');
     await page.getByRole('button', { name: 'Revoke the certificate' }).click();
