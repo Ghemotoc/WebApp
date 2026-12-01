@@ -13,7 +13,7 @@ from mdtools import inline, tidy_paragraph, split_long
 
 DROP_SELECTORS = ["#interProject", ".interProject", ".ws-noexport", ".wst-header", "#headertemplate", ".headertemplate", "table", "style",
     "link", "sup.reference", ".reference", "ol.references", ".mw-references-wrap", "#textquality",
-    ".noprint", ".mw-editsection", "#ws-data", ".ws-pagenum", ".pagenum", "figure", "img", ".mw-empty-elt",
+    ".noprint", ".mw-editsection", "#ws-data", ".ws-pagenum", ".pagenum", ".PageNumber", ".numeropagina", "figure", "img", ".mw-empty-elt",
     ".thumb", ".gallery", ".navbox", ".metadata", ".licenseContainer", ".licence", ".mw-heading .mw-editsection",
     "script", ".catlinks", "#toc", ".toc", ".ws-summary", ".prp-pages-output > .pagetext-link", ".mw-cite-backlink"]
 NOTE_HEADINGS = re.compile(r"^(note|note de subsol|referințe|referinte|bibliografie|notes|references|footnotes|"
@@ -43,8 +43,17 @@ def is_layout_table(table):
     if FURNITURE_TABLE.search(marks) or table.find_parent(class_=FURNITURE_TABLE):
         return False
     text = table.get_text(" ", strip=True)
-    if len(text.split()) < 12:
+    # A table of one cell sets a short quotation apart (the couplet Lebedev quotes in The Idiot,
+    # 1 Dec 2026), so any length counts; a bigger table needs twelve words to be the book's text.
+    one_cell = len(table.find_all(["td", "th"])) == 1
+    if not text or (len(text.split()) < 12 and not one_cell):
         return False
+    return is_mostly_text(table)
+
+
+def is_mostly_text(table):
+    """True when less than half of a table's text is links (a contents list is mostly links)."""
+    text = table.get_text(" ", strip=True)
     linked = sum(len(link.get_text(" ", strip=True)) for link in table.find_all("a"))
     return linked < 0.5 * len(text)
 
@@ -56,9 +65,17 @@ def unwrap_verse_tables(soup):
     each cell in reading order, so the poem survives."""
     for table in soup.find_all("table"):
         classes = " ".join(table.get("class", []))
-        if "dikt" not in classes and not table.select(".poem") and not is_layout_table(table):
+        # A table inside a poem block holds its verse (Malombra's two-line song, 1 Dec 2026).
+        in_poem = table.find_parent(class_="poem") is not None
+        # A small table inside a layout table already opened up holds the next lines of the same
+        # verse (Max und Moritz: "Eben geht mit einem Teller / Witwe Bolte in den Keller," in a
+        # two-cell table of its own, 1 Dec 2026), unless it is mostly links.
+        in_opened = (table.find_parent(attrs={"data-opened-table": "1"}) is not None and is_mostly_text(table)
+                     and not FURNITURE_TABLE.search(classes + " " + (table.get("id") or "")))
+        if "dikt" not in classes and not in_poem and not in_opened and not table.select(".poem") and not is_layout_table(table):
             continue
         holder = soup.new_tag("div")
+        holder["data-opened-table"] = "1"
         # Only this table's own cells: a cell holding a nested table keeps its whole content
         # (a page laid out in one big table holds the verse beside small nested tables, and
         # skipping that cell lost whole chapters). Nested tables are unwrapped or dropped later.
@@ -265,15 +282,41 @@ def walk(node, items):
                 text = tidy_paragraph(inline(li))
                 if text: items.append(("block", text))
         elif name in ("dl",):
-            for part in child.find_all(["dt", "dd"]):
-                if part.find(["dl", "p", "div"]): continue
-                text = tidy_paragraph(inline(part))
-                if text: items.append(("block", f"**{text}**" if part.name == "dt" else text))
+            definition_list_blocks(child, items)
         else:
             # A container (div, center, blockquote, or an inline tag holding paragraphs): look inside.
             walk(child, items)
     if run: flush_run(run, items)
     return items
+
+def definition_list_blocks(definition_list, items):
+    """Add the lines of a <dl> (Wikisource's indented verse and speeches) to items, in reading order.
+
+    A <dd> often holds its own line and then a nested <dl> with the indented next line
+    ("Tous les matins, quand je m'lève, / <dl><dd>J'ai l'cœur sens sus d'sous ;</dd></dl>").
+    Both are the book's words, so the dd's own text is kept before the nested list is read.
+    Until 1 Dec 2026 such a dd was skipped whole, which lost every other line of the songs in
+    L'Assommoir and of verse set this way in many books (live check, 1 Dec 2026).
+    """
+    for part in definition_list.find_all(["dt", "dd"], recursive=False):
+        run = []
+        for child in list(part.children):
+            if is_inline(child):
+                run.append(child); continue
+            if run: flush_dl_run(run, part.name, items)
+            if isinstance(child, Tag) and child.name == "dl":
+                definition_list_blocks(child, items)
+            elif isinstance(child, Tag):
+                walk(BeautifulSoup(f"<div>{child}</div>", "lxml").div, items)
+        if run: flush_dl_run(run, part.name, items)
+
+def flush_dl_run(run, tag_name, items):
+    """Turn the inline text of one dt or dd into a block (a dt, a speaker's name, in bold)."""
+    holder = BeautifulSoup("<div></div>", "lxml").div
+    for node in run: holder.append(node.__copy__() if isinstance(node, Tag) else NavigableString(str(node)))
+    text = tidy_paragraph(inline(holder))
+    if text: items.append(("block", f"**{text}**" if tag_name == "dt" else text))
+    run.clear()
 
 def inline_text(text):
     from mdtools import escape_text
@@ -358,7 +401,12 @@ def main_page_opening(html, all_titles):
     blocks = [b for b in blocks if re.sub(r"[*\\\[\]]", "", b).strip().lower() not in part_names]
     blocks = [b for b in blocks if not re.fullmatch(r"\\\[\*\*[\dIVXLC]+\*\*\\\]", b.strip())]
     first = next((i for i, b in enumerate(blocks) if len(b.split()) >= 8), None)
-    if first is None or sum(len(b.split()) for b in blocks[first:]) < 40:
+    if first is None:
+        # Only short lines: a dedication set line by line (Vallès' "À tous ceux…") or a cast list
+        # (Lermontov's Masquerade). They are kept whole for a person to place through
+        # live-additions.csv, since nothing on the page tells them from a list of parts.
+        first = 0
+    if sum(len(b.split()) for b in blocks[first:]) < 20:
         return []
     heading = blocks[first - 1] if first > 0 and re.fullmatch(r"\*\*[^*]{1,60}\*\*", blocks[first - 1].strip()) else None
     title = heading.strip("* ") if heading else "Vorwort"

@@ -140,6 +140,7 @@ def merge_ws(live_chapters, rebuilt, source_set):
     for chapter in rebuilt:
         by_title.setdefault(key(chapter["title"]), []).append(chapter)
     used, merged = set(), []
+    source_vocabulary = {word for run in source_set for word in run}
     rebuilt_sets = [shingles(words(chapter["body"])) for chapter in rebuilt]
     for chapter in live_chapters:
         live_set = shingles(words(chapter["body"]))
@@ -153,8 +154,17 @@ def merge_ws(live_chapters, rebuilt, source_set):
             used.add(id(twin))
             twin_set = shingles(words(twin["body"]))
             keeps_live = overlap(live_set, twin_set) >= 0.98
+            live_words = words(chapter["body"])
+            if len(live_words) < SHINGLE:
+                # A live chapter shorter than one shingle (a poem whose old copy held only its
+                # title, "STABAT NUDA ÆSTAS.", Alcyone) is kept when its words open the twin's text.
+                keeps_live = " ".join(words(twin["body"])).startswith(" ".join(live_words))
             adds_source = len(twin_set & source_set) > len(live_set & source_set) + 2
             only_source = overlap(twin_set - live_set, source_set) >= 0.98
+            if not only_source and overlap(twin_set - live_set, source_set) >= 0.85:
+                # The new runs not in the source are only joins (a cast list's heading moved into
+                # the chapter title, Revizor): every word of the twin is still a source word.
+                only_source = set(words(twin["body"])) <= source_vocabulary
             # Or the rebuilt text drops words the source never had (text a page hides, printed
             # twice by the old converter) while keeping every source word the live text had.
             keeps_source = overlap(live_set & source_set, twin_set) >= 0.995
@@ -291,7 +301,7 @@ def source_words(path):
             convert_ws.join_spaced_letters(soup)
             convert_ws.drop_footnote_marks(soup)
             convert_ws.drop_line_numbers(soup)
-            for selector in (".noprint", ".ws-noexport", ".mw-editsection", ".reference", ".references", ".ws-pagenum", ".pagenum",
+            for selector in (".noprint", ".ws-noexport", ".mw-editsection", ".reference", ".references", ".ws-pagenum", ".pagenum", ".PageNumber", ".numeropagina",
                              "#textdaten", ".ws-header", "style", "script"):
                 for node in soup.select(selector):
                     node.decompose()
