@@ -373,7 +373,8 @@
     "release": "Release",
     "refused": "Someone else claimed this case less than an hour ago. Ask them, or try again later.",
     "pill": "Claimed by @{{handle}}",
-    "pillMine": "Claimed by you"
+    "pillMine": "Claimed by you",
+    "claimedNote": "Claimed."
   },
   "picture": {
     "heading": "The picture",

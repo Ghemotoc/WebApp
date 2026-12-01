@@ -18,6 +18,8 @@ import { Link } from 'react-router';
 import { Button } from '@/components/ui/Button';
 import { buttonStyles } from '@/components/ui/buttonStyles';
 
+import { isTypingOrInDialog } from '../../lib/isTypingOrInDialog';
+
 /** What the panel needs. */
 export interface StaffRowPanelProps {
   /** The record's name, the panel's heading (a story's title, a username). */
@@ -28,19 +30,6 @@ export interface StaffRowPanelProps {
   onClose: () => void;
   /** The summary and the main actions. */
   children: ReactNode;
-}
-
-/**
- * Says whether a key press happened while someone was typing, so Escape there belongs to the
- * field (a drop-down closing, a search being cleared) and not to the panel.
- *
- * @param target - where the key was pressed
- * @returns true inside a text field, a drop-down or an open dialog
- */
-function isTypingOrInDialog(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  if (target.closest('input, textarea, select, [contenteditable="true"]') !== null) return true;
-  return target.closest('[role="dialog"], dialog') !== null;
 }
 
 /**

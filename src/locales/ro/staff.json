@@ -1963,6 +1963,23 @@
     "loading": "Se încarcă lista…",
     "filterOn_one": "{{label}}: {{count}} activ",
     "filterOn_few": "{{label}}: {{count}} active",
-    "filterOn_other": "{{label}}: {{count}} active"
+    "filterOn_other": "{{label}}: {{count}} active",
+    "keys": {
+      "button": "Taste rapide",
+      "heading": "Taste rapide",
+      "intro": "Tastele funcționează în coadă când nu scrii.",
+      "meanings": {
+        "next": "Cazul următor",
+        "previous": "Cazul anterior",
+        "open": "Deschide cazul",
+        "claim": "Preia cazul",
+        "nextUnclaimed": "Următorul caz nepreluat, cel cu termenul cel mai apropiat",
+        "help": "Această listă"
+      },
+      "switchLabel": "Folosește aceste taste",
+      "on": "Pornit",
+      "off": "Oprit",
+      "saveFailed": "Schimbarea nu a putut fi salvată. Încearcă din nou."
+    }
   }
 }

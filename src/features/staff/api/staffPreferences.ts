@@ -2,8 +2,9 @@
  * A staff member's own side menu pins and recent records (story S1-E11-42, STAFF-1; staff
  * redesign approved by Robert, 27 Nov 2026).
  *
- * Who calls it: hooks/useStaffPins.ts (the Pinned list and the Pin button) and
- * hooks/useRememberStaffRecord.ts (each record page the person opens).
+ * Who calls it: hooks/useStaffPins.ts (the Pinned list and the Pin button),
+ * hooks/useRememberStaffRecord.ts (each record page the person opens) and, since S1-E11-46,
+ * hooks/useQueueKeysSetting.ts (whether the queue's one-letter keys are on).
  * What it calls next: the staff_preferences table (RLS: a staff member reads and writes only their
  * own row, in a staff session) and remember_staff_record(), which keeps the last 8 records, kind
  * and ID only (…_s1_e11_42_staff_preferences.sql).
@@ -116,4 +117,40 @@ export function recordFromAddress(pathname: string): StaffRecordAddress | null {
     return { kind: page.kind, id: rest };
   }
   return null;
+}
+
+/**
+ * Reads whether the caller's queue keys are on (S1-E11-46; WCAG 2.1.4 asks for a way to turn
+ * one-letter keys off).
+ *
+ * @param client - a signed-in Supabase client in a staff session
+ * @returns true when on, which is also the answer before the person ever chose
+ * Errors: throws with the database's message when the read fails.
+ * Where it fits: the Report queue's keys and the keys dialog's switch.
+ */
+export async function fetchQueueKeysOn(client: AppSupabaseClient): Promise<boolean> {
+  // RLS returns only the caller's own row, so no filter is needed; no row means the default.
+  const result = await client.from('staff_preferences').select('queue_keys_on').maybeSingle();
+  if (result.error !== null) throw new Error(result.error.message);
+  return result.data?.queue_keys_on ?? true;
+}
+
+/**
+ * Saves whether the caller's queue keys are on, starting their row when there is none.
+ *
+ * @param client - a signed-in Supabase client in a staff session
+ * @param userId - the caller's own user ID (RLS refuses any other)
+ * @param isOn - the new choice
+ * Errors: throws with the database's message when the save is refused.
+ * Where it fits: the switch in the keys dialog.
+ */
+export async function saveQueueKeysOn(
+  client: AppSupabaseClient,
+  userId: string,
+  isOn: boolean,
+): Promise<void> {
+  const result = await client
+    .from('staff_preferences')
+    .upsert({ user_id: userId, queue_keys_on: isOn }, { onConflict: 'user_id' });
+  if (result.error !== null) throw new Error(result.error.message);
 }

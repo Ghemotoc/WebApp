@@ -958,6 +958,10 @@ The error page shows the first six characters of the stored row's ID as the code
   │     puts the focus back on the row, "Open full page"), stands grey PlaceholderRows in after
   │     300 ms and keeps its filters behind one FilterPanel button (components/list/). Stories
   │     first (StaffStoryPanel); every list moves onto it in S1-E11-55
+  │     S1-E11-46, queue keys: hooks/useQueueKeys.ts on the Report queue (J and K move, Enter
+  │     opens, C claims with "Claimed. Undo" through moderation's useQueueClaim, N jumps to the
+  │     next unclaimed case, ? opens components/list/QueueKeysDialog); never while typing, and
+  │     off for good with the dialog's switch (staff_preferences.queue_keys_on, WCAG 2.1.4)
   │     useMyStaffAccess → api/staffAccess.ts → my_staff_areas() + own staff_roles + own handle
   │       + my_staff_session_ended() (DASH-1)
   │     a member or a visitor gets StaffAccessRefused instead (the server refused already);

@@ -373,7 +373,8 @@
     "release": "Eliberează",
     "refused": "Altcineva a preluat cazul acum mai puțin de o oră. Întreabă-l sau încearcă mai târziu.",
     "pill": "Preluat de @{{handle}}",
-    "pillMine": "Preluat de tine"
+    "pillMine": "Preluat de tine",
+    "claimedNote": "Preluat."
   },
   "picture": {
     "heading": "Imaginea",

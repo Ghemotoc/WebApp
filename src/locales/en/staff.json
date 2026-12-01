@@ -1963,6 +1963,23 @@
     "loading": "Loading the list…",
     "filterOn_one": "{{label}}: {{count}} on",
     "filterOn_few": "{{label}}: {{count}} on",
-    "filterOn_other": "{{label}}: {{count}} on"
+    "filterOn_other": "{{label}}: {{count}} on",
+    "keys": {
+      "button": "Keyboard keys",
+      "heading": "Keyboard keys",
+      "intro": "Keys work on the queue when you aren’t typing.",
+      "meanings": {
+        "next": "Next case",
+        "previous": "Previous case",
+        "open": "Open the case",
+        "claim": "Claim the case",
+        "nextUnclaimed": "Next unclaimed case, earliest deadline first",
+        "help": "This list"
+      },
+      "switchLabel": "Use these keys",
+      "on": "On",
+      "off": "Off",
+      "saveFailed": "The change couldn’t be saved. Try again."
+    }
   }
 }
