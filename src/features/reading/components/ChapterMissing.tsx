@@ -1,7 +1,7 @@
 /**
  * ChapterMissing: what the reader shows when a chapter can't be shown (story S1-E4-01a; Q6;
  * COUNTRY-1). Split out of ChapterReaderPage and loaded only when needed, so a reader who opens a
- * chapter normally never downloads it (the 1,300 KB script budget, S1-E4-01b).
+ * chapter normally never downloads it (the 1,320 KB script budget, S1-E4-01b).
  *
  * Who shows it: ChapterReaderPage, when get_chapter() answered nothing.
  * What it shows: NoPreviewNotice for a signed-out visitor on a 16+ or 18+ story
@@ -20,7 +20,7 @@ import { useStoryPreview } from '../hooks/useStoryPreview';
 
 /**
  * "No preview for this story", loaded only for a signed-out visitor on a 16+ or 18+ chapter, so it
- * stays out of every other reader's cold load (the 1,300 KB script budget, S1-E4-01b).
+ * stays out of every other reader's cold load (the 1,320 KB script budget, S1-E4-01b).
  */
 const NoPreviewNotice = lazy(async () => {
   const module = await import('./NoPreviewNotice');
