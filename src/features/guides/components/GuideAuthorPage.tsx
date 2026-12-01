@@ -6,10 +6,9 @@
  * chooses to be credited, their role, a few lines on their writing and their live guides. There is
  * no photo, and never a generated one: the initial in a circle stands in. An author who isn't live
  * shows GuideMissing.
- * Who shows it: the router. What it calls: useGuides, GuidesBreadcrumb, GuideCardGrid.
+ * Who shows it: GuidesRoutes (the router's "guides/*"). What it calls: useGuides, GuidesBreadcrumb, GuideCardGrid.
  */
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router';
 
 import { MetaLine } from '@/components/ui/MetaLine';
 import { PageContainer } from '@/components/ui/PageContainer';
@@ -74,10 +73,10 @@ function AuthorContent({ author, state }: { author: GuideAuthorEntry; state: Gui
 /**
  * Renders the page.
  *
+ * @param props.authorKey - the author's address, from GuidesRoutes
  * @returns the author page, GuideMissing, or nothing while it loads
  */
-export function GuideAuthorPage() {
-  const { authorKey } = useParams();
+export function GuideAuthorPage({ authorKey }: { authorKey: string }) {
   const state = useGuides();
   const author = state.authors.find((candidate) => candidate.entryKey === authorKey);
   return (

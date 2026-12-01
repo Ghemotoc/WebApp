@@ -11,7 +11,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
-import { GuidePage } from './GuidePage';
+import { GuidesRoutes } from './GuidesRoutes';
 
 vi.mock('@/features/auth/hooks/useSession', () => ({ useSession: vi.fn() }));
 vi.mock('@/features/flags/hooks/useFeatureFlags', () => ({
@@ -103,7 +103,7 @@ vi.mock('@/features/website/hooks/useWebsiteContent', () => ({
 /** Opens a guide's address. */
 function openGuide(path: string) {
   const router = createMemoryRouter(
-    [{ path: '/:country/:language/guides/:areaKey/:guideKey', element: <GuidePage /> }],
+    [{ path: '/:country/:language/guides/*', element: <GuidesRoutes /> }],
     { initialEntries: [path] },
   );
   renderWithProviders(<RouterProvider router={router} />, 'en');

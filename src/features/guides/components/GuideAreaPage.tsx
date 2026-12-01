@@ -7,10 +7,10 @@
  * steps" or "Going further") and reading time, and last the other areas as links. An area with no
  * live guide, or an address that isn't an area, shows GuideMissing; the short address of a guide
  * ("/guides/<guide>") opens the guide at its full address.
- * Who shows it: the router. What it calls: useGuides, GuidesBreadcrumb, MetaLine.
+ * Who shows it: GuidesRoutes (the router's "guides/*"). What it calls: useGuides, GuidesBreadcrumb, MetaLine.
  */
 import { useTranslation } from 'react-i18next';
-import { Navigate, useParams } from 'react-router';
+import { Navigate } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { MetaLine } from '@/components/ui/MetaLine';
@@ -132,10 +132,10 @@ function AreaContent(props: {
 /**
  * Renders the page.
  *
+ * @param props.areaKey - the area's address, from GuidesRoutes
  * @returns the area page, GuideMissing, or nothing while it loads
  */
-export function GuideAreaPage() {
-  const { areaKey } = useParams();
+export function GuideAreaPage({ areaKey }: { areaKey: string }) {
   const { areas, guides, isLoaded, readFailed } = useGuides();
   // Step 1: the area and its guides; an area holding none counts as missing.
   const area = areas.find((candidate) => candidate.entryKey === areaKey);
