@@ -90,23 +90,23 @@ select is(pg_temp.hint_of($$select public.admin_save_guide_draft('guide', 'other
 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000012');
 select is((select count(*)::integer from public.cms_versions where content_kind = 'guide'), 1,
-  'a content editor reads guide versions (allowed)');
+  'a content editor reads guide versions (allowed: cms_versions_select_guides_staff)');
 select is((select count(*)::integer from public.cms_versions where content_kind = 'home_page'), 0,
   'a content editor still reads no home page versions');
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000010');
 select is((select count(*)::integer from public.cms_versions where content_kind = 'guide'), 0,
-  'a moderator reads no guide versions (denied)');
+  'a moderator reads no guide versions (denied: cms_versions_select_guides_staff)');
 
 /* ---------- Review ---------- */
 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000012');
 select public.admin_request_guide_review((select id from kept where label = 'draft'));
 select is((select state from public.guide_reviews where version_id = (select id from kept where label = 'draft')), 'waiting',
-  'a content editor reads the review waiting (guide_reviews_select_staff, allowed)');
+  'a content editor reads the review waiting (allowed: guide_reviews_select_staff)');
 select is(pg_temp.hint_of($$select public.admin_review_guide((select id from kept where label = 'draft'), true)$$),
   'own_guide', 'the author can''t approve their own guide');
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
-select is((select count(*)::integer from public.guide_reviews), 0, 'a member reads no reviews (denied)');
+select is((select count(*)::integer from public.guide_reviews), 0, 'a member reads no reviews (denied: guide_reviews_select_staff)');
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000009');
 select is(pg_temp.hint_of($$select public.admin_review_guide((select id from kept where label = 'draft'), false, ' ')$$),
   'note_needed', 'sending a guide back needs a note');

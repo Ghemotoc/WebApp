@@ -1,0 +1,42 @@
+{
+  "guides": {
+    "title": "Writing guides",
+    "breadcrumb": "Where you are",
+    "crumbGuides": "Guides",
+    "startHere": "Start here",
+    "guideCount_one": "{{count}} guide",
+    "guideCount_other": "{{count}} guides",
+    "areaLink_one": "{{area}}: {{count}} guide",
+    "areaLink_other": "{{area}}: {{count}} guides",
+    "minutes_one": "{{count}} min read",
+    "minutes_other": "{{count}} min read",
+    "cardFacts": "About this guide",
+    "levels": {
+      "first_steps": "First steps",
+      "going_further": "Going further"
+    },
+    "otherAreas": "Other areas",
+    "by": "By",
+    "updated": "updated {{date}}",
+    "steps": "Steps",
+    "exampleLabel": "Classic example",
+    "readExample": "Open the book",
+    "tryLabel_one": "Try it · {{count}} minute",
+    "tryLabel_other": "Try it · {{count}} minutes",
+    "startDraft": "Start a draft",
+    "startDraftNote": "Opens a new private draft with the exercise at the top.",
+    "joinToTry": "Join to try it",
+    "joinToTryNote": "Joining is free from 13. The exercise waits for you in a new draft.",
+    "next": "Next",
+    "report": "Something wrong in this guide?",
+    "joinHeading": "Write the next chapter here",
+    "joinLine": "Write, publish and get feedback from readers. Free from 13.",
+    "join": "Join",
+    "joinWaitlist": "Join the waitlist",
+    "notFoundHeading": "This guide isn’t here",
+    "notFound": "It may have moved or been taken down.",
+    "back": "Back to the guides",
+    "authorGuides": "Guides",
+    "exerciseFrom": "Exercise from “{{title}}”"
+  }
+}
