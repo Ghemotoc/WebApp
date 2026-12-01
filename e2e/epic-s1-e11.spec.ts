@@ -159,6 +159,7 @@ test.describe('epic S1-E11 journeys', () => {
       'Contests',
       'Writers’ hub',
       'Website',
+      'Guides',
       'Page builder',
       'Sponsors',
       'Settings',

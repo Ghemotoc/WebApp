@@ -200,6 +200,13 @@ const staffRoutes: RouteObject = {
       async () =>
         (await import('@/features/website/components/staff/WebsiteAdminPage')).WebsiteAdminPage,
     ),
+    // Writing guides (GUIDES-4): content editors write and review, owner and admins publish; the
+    // tab is part of the address.
+    staffPage(
+      'guides/:tab?',
+      async () =>
+        (await import('@/features/guides/components/staff/GuidesStaffPage')).GuidesStaffPage,
+    ),
     // The page builder (S1-E11-34): landing pages for anyone holding the landing_pages area.
     staffPage(
       'landing-pages',

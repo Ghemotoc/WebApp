@@ -202,6 +202,15 @@ export const staffAreaPages: StaffAreaPage[] = [
     labelKey: 'nav.website',
     descriptionKey: 'home.areas.website_cms',
   },
+  // Writing guides (GUIDES-4): their own area, because content editors hold it without the
+  // website CMS (Robert, 28 Nov 2026; architecture 1.8.3).
+  {
+    area: 'guides',
+    href: '/staff/guides',
+    group: 'website',
+    labelKey: 'nav.guides',
+    descriptionKey: 'home.areas.guides',
+  },
   // The page builder (S1-E11-34, CMS-2b): landing pages for contests, campaigns and information.
   // Moderators build them too, so it has its own area and menu item beside Website.
   {

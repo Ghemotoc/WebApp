@@ -90,7 +90,8 @@
     "dataRequests": "Cereri privind datele",
     "pictures": "Imagini de verificat",
     "featured": "Recomandate",
-    "landingPages": "Constructor de pagini"
+    "landingPages": "Constructor de pagini",
+    "guides": "Ghiduri"
   },
   "shell": {
     "eyebrow": "Echipă",
@@ -145,7 +146,8 @@
       "data_requests": "Înregistrează și rezolvă cererile de a vedea, muta, corecta sau șterge datele cuiva, fiecare în termenul ei.",
       "pictures": "Imaginile din poveștile pentru toate vârstele și 13+ și imaginile de la cei sub 16 ani, care așteaptă un moderator.",
       "featured": "Alege Recomandatele săptămânii pentru Descoperă, din clasament.",
-      "landing_pages": "Pagini pentru concursuri, campanii și informații, construite din blocuri gata făcute, în ambele limbi."
+      "landing_pages": "Pagini pentru concursuri, campanii și informații, construite din blocuri gata făcute, în ambele limbi.",
+      "guides": "Scrie ghiduri de scriere, verifică-le pe ale colegilor și publică-le, în fiecare limbă."
     },
     "pictureOpenings": {
       "heading": "Imagini încărcate deschise de echipă",
