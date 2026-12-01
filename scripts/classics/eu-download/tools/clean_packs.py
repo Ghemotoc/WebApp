@@ -23,7 +23,8 @@ What it removes (site furniture only, never the author's words):
 
 What it flags instead of fixing (the work is held back and fetched again):
 - Untranscluded scan pages ("Page:Book.djvu/134"): the words of those pages are missing.
-- Chapters left empty once the furniture is gone: their text never came down.
+- Works where more than a fifth of the chapters are empty once the furniture is gone: their
+  text never came down. A few empty chapters (part pages holding only a heading) are dropped.
 """
 
 import argparse
@@ -38,6 +39,10 @@ FURNITURE_LINES = {
     "download_banner": re.compile(r"^\s*Прапануем да спампаваньня!\s*$"),
     "lua_error": re.compile(r"^\s*\**(Помилка Lua|Błąd Lua|Lua error|Erreur Lua|Lua-Fehler|Errore Lua|Error de Lua|Ошибка Lua)\b.*$"),
     "template_residue": re.compile(r"^\s*i: i\s*$"),
+    "sort_key_warning": re.compile(
+        r"^\s*\**(Увага|Warning|Attention|Uwaga|Внимание)\s*:?\**\s*:?\s*"
+        r"(Прадвызначаны ключ сартавання|Default sort key|la clé de tri par défaut|"
+        r"Domyślny klucz sortowania|Ключ сортування)\b.*$"),
     "fi_contents_notice": re.compile(r"^\s*Tämä sisältösivu on koostettu useasta lähteestä\..*$"),
     "audio_player": re.compile(r"^\s*Audio playback is not supported in your browser\..*$"),
     "ben_yehuda_notice": re.compile(r"^\s*טקסט זה הועתק מפרויקט בן-יהודה.*$"),
@@ -67,6 +72,11 @@ MISSING_PAGE = re.compile(
 
 # A chapter shorter than this after cleaning counts as empty (a heading alone is not text).
 EMPTY_CHAPTER_WORDS = 3
+
+# Wikisource part pages often hold only a heading (their text sits in the subpages), so a few
+# empty chapters are dropped quietly. When more than this share of a work's chapters is empty,
+# the text itself did not come down and the work is held to be fetched again.
+EMPTY_SHARE_TO_HOLD = 0.2
 
 # Research rows with no English title came down with ids like "uk--181". The id ends up in
 # the story's address, so it gets a readable slug from the original title instead
@@ -139,6 +149,48 @@ SOURCE_ONLY_CHAPTER = re.compile(r",\s*(Извор|Извори|Izvor|Izvori)\s*
 REBUILD_BY_HAND = {"bg-bay-ganyo"}
 
 
+# Chapters an editor or the site added (contents lists, a publisher's note, a list of the
+# illustrations). Classics keep only the author's own notes and appendices (Robert, 30 Nov 2026).
+EDITOR_CHAPTERS = {
+    ("de-fairy-tale-almanac-for-1826-the-caravan", "Inhaltsübersicht"),
+    ("de-fantasy-pieces-in-callot-s-manner", "Inhalt (Wikisource)"),
+    ("es-my-last-peruvian-traditions-and-bric-a-brac", "Editorial"),
+    ("fr-thoughts", "Table sommaire des Pensées"),
+    ("fr-droll-stories", "Table des dessins"),
+    ("fr-the-devil-s-pool", "Table gravures"),
+    ("fr-the-widow-lerouge", "Sommaire"),
+}
+
+# Chapter kinds from the chapter title (CHAPTER-KINDS, PR #755): the reader shows a prologue,
+# preface or epilogue by name instead of as "Chapter 1". Checked in order; the first match wins.
+KIND_BY_TITLE = [
+    ("authors_note", r"^(nota|note|notă|anmerkung) (dell[’']autore|autora|de l[’']auteur|del autor|do autor|autorului|des verfassers)\b"),
+    ("prologue", r"^(prologue|prologo|prólogo|pròleg|prolog|prológus|prolegomena|пролог|пролёг)\b"),
+    ("epilogue", r"^(epilogue|épilogue|epilogo|epílogo|epíleg|epilog|epilógus|эпилог|епілог|эпілог)\b"),
+    ("preface", r"^(pr[ée]face|prefacio|prefazione|pref[áa]cio|prefaci|przedmowa|vorrede|vorwort|"
+                r"předmluva|predgovor|predhovor|előszó|предисловие|передмова|прадмова|предговор|esipuhe|förord|forord|voorrede)\b"),
+    ("foreword", r"^(avant-propos|foreword|proemio|proêmio|proemi)\b"),
+    ("introduction", r"^(introduction|introducci[óo]n|introduzione|introdução|wstęp|einleitung|"
+                     r"úvod|bevezetés|введение|вступ|увод|johdanto|inledning|inleiding)\b"),
+    ("afterword", r"^(postface|posfacio|postfazione|posłowie|nachwort|doslov|utószó|послесловие|післямова|jälkisana|efterord)\b"),
+    ("glossary", r"^(glossaire|glosario|glossario|glossário|słownik|wörterbuch|glosář|словарь|словник|слоўнік)\b"),
+    ("appendix", r"^(appendix|appendice|apéndice|apêndice|apèndix|dodatek|anhang|příloha|függelék|приложение|додаток|дадатак)\b"),
+    # Notes and interludes only when the title is that word alone ("Nota de estío" is a poem).
+    ("notes", r"^(notes?|notas?|note|anmerkungen|przypisy|poznámky|jegyzetek|примечания|примітки|"
+              r"заўвагі|nota bibliografica|nota finale|nota al canto [ivxlc]+)[.:]?$"),
+    ("interlude", r"^(interlude|intermède|intermezzo|interludio|intermedio|zwischenspiel)[.:]?$"),
+]
+
+
+def chapter_kind(title):
+    """Pick the chapter kind from its title; a plain chapter when nothing matches."""
+    plain = re.sub(r"[*_#]", "", title).strip().lower()
+    for kind, pattern in KIND_BY_TITLE:
+        if re.match(pattern, plain):
+            return kind
+    return "chapter"
+
+
 def clean_work(work):
     """Clean every chapter of one work and decide whether it can go on.
 
@@ -152,6 +204,9 @@ def clean_work(work):
     if work["id"] in REBUILD_BY_HAND:
         hold_reasons.append("chapters in the wrong shape, rebuild by hand")
     for chapter in work.get("chapters") or []:
+        if (work["id"], chapter.get("title", "").strip()) in EDITOR_CHAPTERS:
+            removed["editor_chapter"] = removed.get("editor_chapter", 0) + 1
+            continue
         if SOURCE_ONLY_CHAPTER.search(chapter.get("title", "")):
             removed["source_only_chapter"] = removed.get("source_only_chapter", 0) + 1
             continue
@@ -163,9 +218,13 @@ def clean_work(work):
         if len(body.split()) < EMPTY_CHAPTER_WORDS:
             empty_chapters += 1
             continue
-        kept_chapters.append({**chapter, "body": body})
+        kind = chapter.get("kind") or chapter_kind(chapter.get("title", ""))
+        kept_chapters.append({**chapter, "body": body, "kind": kind})
+    chapter_count = len(work.get("chapters") or [])
     if empty_chapters:
-        hold_reasons.append(f"{empty_chapters} chapters empty")
+        removed["empty_chapter"] = empty_chapters
+        if empty_chapters > EMPTY_SHARE_TO_HOLD * chapter_count:
+            hold_reasons.append(f"{empty_chapters} of {chapter_count} chapters empty")
     if not kept_chapters:
         hold_reasons.append("no text")
     work = {**work, "chapters": kept_chapters}
