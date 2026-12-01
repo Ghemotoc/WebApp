@@ -1,0 +1,13 @@
+id,rebuilt_title,after_live_title,kind,new_title,why
+de-the-ghost-seer,Der Geisterseher - Teil 2,Der Geisterseher,chapter,Der Geisterseher (Fortsetzung),Schiller's continuation in the next Thalia issue was missing
+es-aunt-tula,*,,,,rebuild whole: Unamuno's own prologue and half the novel were missing
+es-mother-nature,13,12,chapter,,chapter 13 was missing
+es-strange-forces,El origen del universo,Ensayo de una cosmogonia en diez lecciones,chapter,,Lugones' first lesson was missing
+fr-against-nature,"Texte entier, NOTICE",Préface,prologue,Notice,Huysmans' own Notice (the prologue) was missing
+fr-the-devil-s-pool,Appendice 1,17,appendix,"Appendice : Les noces de campagne (1)",George Sand's own appendix was missing
+fr-the-devil-s-pool,Appendice 2,Appendice : Les noces de campagne (1),appendix,"Appendice : Les noces de campagne (2)",George Sand's own appendix was missing
+fr-the-devil-s-pool,Appendice 3,Appendice : Les noces de campagne (2),appendix,"Appendice : Les noces de campagne (3)",George Sand's own appendix was missing
+fr-the-devil-s-pool,Appendice 4,Appendice : Les noces de campagne (3),appendix,"Appendice : Les noces de campagne (4)",George Sand's own appendix was missing
+fr-julie-or-the-new-heloise,Appendice,Sixième partie (partie 3),appendix,Seconde préface,Rousseau's second preface was missing
+fr-julie-or-the-new-heloise,"Appendice, no match",Seconde préface,appendix,Les amours de milord Édouard Bomston,Rousseau's own sequel in the appendix was missing
+fr-the-legend-of-a-people,La Légende d'un peuple,^,foreword,À la France,Fréchette's dedication to France was missing
