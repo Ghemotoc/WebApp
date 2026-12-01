@@ -22,3 +22,6 @@ src/test/fixtures/paste/
 # The European classics download's research list and packed output are generated data (S1-E11-16)
 scripts/classics/eu-download/eu/
 scripts/classics/eu-download/out/
+# Text a person copied word for word from a classic's source (cast lists, dedications, mottoes):
+# reformatting would change the book's own line breaks and emphasis
+scripts/classics/eu-download/live-additions/
