@@ -553,6 +553,12 @@ HELD_BACK = {
     "ar-diwan-of-al-khansa": "the 1930 printing on Wikisource also holds Hatim al-Ta'i's diwan (and an introduction); "
                              "it needs splitting by hand before al-Khansa's poems can go on their own",
 }
+# Chapters found at review to be editors' matter, not the author's (commit 1375c63a, 1 Dec 2026):
+# dropped after the word check and listed under removed_chapters_after_review.
+DROP_CHAPTERS = {
+    "fa-the-ruba-iyat-foroughi-and-ghani-edition": {"مقدمه": "editors' introduction"},
+    "ar-the-book-of-misers": {"فهرس": "table of contents (furniture)"},
+}
 PART_WORD = {"ar": "جزء", "fa": "بخش"}
 EDITOR_PAGE = re.compile(r"^(مقدمة المحقق|مقدمة الناشر|تقديم الناشر|كلمة الناشر|مقدمه مصحح|مقدمهٔ مصحح|"
                          r"مقدمه ناشر|یادداشت ناشر|فهرست|الفهرس|فهرس|المحتويات|محتويات|فهرست مطالب)", re.I)
@@ -762,6 +768,12 @@ def main(languages):
                     report["short"].append([work["id"], "; ".join(result["problems"][:5]) +
                                             (f" (and {len(result['problems']) - 5} more)" if len(result["problems"]) > 5 else ""),
                                             record["title"]]); continue
+                # Step 2b: chapters dropped by hand after review (DROP_CHAPTERS).
+                for title, why in DROP_CHAPTERS.get(work["id"], {}).items():
+                    if any(t == title for t, _ in result["chapters"]):
+                        result["chapters"] = [(t, b) for t, b in result["chapters"] if t != title]
+                        report.setdefault("removed_chapters_after_review", []).append(
+                            {"id": work["id"], "chapter": title, "why": why})
                 # Step 3: an old work keeps its text when the page is unchanged and the text is whole.
                 old = old_pack.get(work["id"])
                 if old and old["source_url"].endswith(f"oldid={record['revid']}") and old_text_still_whole(old, result):
