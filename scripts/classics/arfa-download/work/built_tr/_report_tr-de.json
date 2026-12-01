@@ -1,0 +1,105 @@
+{
+ "built": [],
+ "short": [],
+ "missing": [
+  [
+   "tr-de-tausend-und-eine-nacht",
+   "no source: no sure match on Wikisource by title search",
+   "Tausend und eine Nacht"
+  ],
+  [
+   "tr-de-tausend-und-eine-nacht-2",
+   "no source: no sure match on Wikisource by title search",
+   "Tausend und eine Nacht"
+  ],
+  [
+   "tr-de-amrilkais-der-dichter-und-k-nig",
+   "no source: no sure match on Wikisource by title search",
+   "Amrilkais, der Dichter und König"
+  ],
+  [
+   "tr-de-ham-sa-oder-die-ltesten-arabischen-volkslieder",
+   "no source: no sure match on Wikisource by title search",
+   "Hamâsa oder die ältesten arabischen Volkslieder"
+  ],
+  [
+   "tr-de-die-verwandlungen-des-abu-seid-von-serug-oder-die-makamen-de",
+   "no source: no sure match on Wikisource by title search",
+   "Die Verwandlungen des Abu Seid von Serug, oder die Makamen des Hariri"
+  ],
+  [
+   "tr-de-motenebbi-der-gr-te-arabische-dichter",
+   "no source: no sure match on Wikisource by title search",
+   "Motenebbi, der größte arabische Dichter"
+  ],
+  [
+   "tr-de-die-lieder-und-spr-che-des-omar-chajjam",
+   "no source: no sure match on Wikisource by title search",
+   "Die Lieder und Sprüche des Omar Chajjam"
+  ],
+  [
+   "tr-de-strophen-des-omar-chijam",
+   "no source: no sure match on Wikisource by title search",
+   "Strophen des Omar Chijam"
+  ],
+  [
+   "tr-de-die-sinnspr-che-omars-des-zeltmachers",
+   "no source: no sure match on Wikisource by title search",
+   "Die Sinnsprüche Omars des Zeltmachers"
+  ],
+  [
+   "tr-de-der-diwan-von-mohammed-schemsed-din-hafis",
+   "no source: no sure match on Wikisource by title search",
+   "Der Diwan von Mohammed Schemsed-din Hafis"
+  ],
+  [
+   "tr-de-der-diwan-des-gro-en-lyrischen-dichters-hafis",
+   "no source: no sure match on Wikisource by title search",
+   "Der Diwan des großen lyrischen Dichters Hafis"
+  ],
+  [
+   "tr-de-der-s-nger-von-schiras-hafisische-lieder",
+   "no source: no sure match on Wikisource by title search",
+   "Der Sänger von Schiras. Hafisische Lieder"
+  ],
+  [
+   "tr-de-moslicheddin-sadi-s-rosengarten",
+   "no source: no sure match on Wikisource by title search",
+   "Moslicheddin Sadi's Rosengarten"
+  ],
+  [
+   "tr-de-moslicheddin-sadi-s-lustgarten-bostan",
+   "no source: no sure match on Wikisource by title search",
+   "Moslicheddin Sadi's Lustgarten (Bostan)"
+  ],
+  [
+   "tr-de-mesnevi-oder-doppelverse-des-scheich-mewlana-dschelaleddin-r",
+   "no source: no sure match on Wikisource by title search",
+   "Mesnevi oder Doppelverse des Scheich Mewlana Dschelaleddin Rumi"
+  ],
+  [
+   "tr-de-firdosi-s-k-nigsbuch-schahname",
+   "no source: no sure match on Wikisource by title search",
+   "Firdosi's Königsbuch (Schahname)"
+  ],
+  [
+   "tr-de-heldensagen-von-firdusi",
+   "no source: no sure match on Wikisource by title search",
+   "Heldensagen von Firdusi"
+  ],
+  [
+   "tr-de-mahmud-schebisteri-s-rosenflor-des-geheimnisses",
+   "no source: no sure match on Wikisource by title search",
+   "Mahmud Schebisteri's Rosenflor des Geheimnisses"
+  ]
+ ],
+ "rule_fails": [
+  [
+   "tr-de-die-erz-hlungen-aus-den-tausendundein-n-chten",
+   "translator Enno Littmann died 1958",
+   "Die Erzählungen aus den Tausendundein Nächten"
+  ]
+ ],
+ "removed": {},
+ "match": {}
+}

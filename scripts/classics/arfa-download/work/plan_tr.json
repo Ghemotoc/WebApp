@@ -3605,7 +3605,7 @@
   "id": "tr-en-the-epic-of-kings",
   "language": "en",
   "host": "en.wikisource.org",
-  "title": null,
+  "title": "The Epic of Kings",
   "translator": "Helen Zimmern",
   "rule_fails": [],
   "author": "Ferdowsi",
@@ -3633,7 +3633,8 @@
    "free_from": "2034: CI; 2035: AQ ER MX SO SS",
    "focus_free_from": "",
    "free_everywhere_from": "2035"
-  }
+  },
+  "found": "exact title of Helen Zimmern's 1883 book (the only translation by that name); translator checked in the build"
  },
  {
   "id": "tr-fr-le-livre-de-feridoun-et-de-minoutchehr-from-le-livre-des-roi",

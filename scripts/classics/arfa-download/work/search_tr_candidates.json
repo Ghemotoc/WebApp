@@ -1,0 +1,342 @@
+{
+ "tr-de-tausend-und-eine-nacht": {
+  "title": "Tausend und eine Nacht",
+  "translator": "Gustav Weil",
+  "author": "Anonymous",
+  "candidates": []
+ },
+ "tr-de-tausend-und-eine-nacht-2": {
+  "title": "Tausend und eine Nacht",
+  "translator": "Max Henning",
+  "author": "Anonymous",
+  "candidates": []
+ },
+ "tr-de-amrilkais-der-dichter-und-k-nig": {
+  "title": "Amrilkais, der Dichter und König",
+  "translator": "Friedrich Rückert",
+  "author": "Imru' al-Qais",
+  "candidates": []
+ },
+ "tr-de-ham-sa-oder-die-ltesten-arabischen-volkslieder": {
+  "title": "Hamâsa oder die ältesten arabischen Volkslieder",
+  "translator": "Friedrich Rückert",
+  "author": "Abu Tammam (compiler)",
+  "candidates": []
+ },
+ "tr-de-die-verwandlungen-des-abu-seid-von-serug-oder-die-makamen-de": {
+  "title": "Die Verwandlungen des Abu Seid von Serug, oder die Makamen des Hariri",
+  "translator": "Friedrich Rückert",
+  "author": "al-Hariri",
+  "candidates": []
+ },
+ "tr-en-the-assemblies-of-al-hariri": {
+  "title": "The Assemblies of Al Hariri",
+  "translator": "Thomas Chenery (vol. 1) and Francis Steingass (vol. 2)",
+  "author": "al-Hariri",
+  "candidates": []
+ },
+ "tr-de-motenebbi-der-gr-te-arabische-dichter": {
+  "title": "Motenebbi, der größte arabische Dichter",
+  "translator": "Joseph von Hammer-Purgstall",
+  "author": "al-Mutanabbi",
+  "candidates": []
+ },
+ "tr-en-the-improvement-of-human-reason-exhibited-in-the-life-of-hai": {
+  "title": "The Improvement of Human Reason, Exhibited in the Life of Hai Ebn Yokdhan",
+  "translator": "Simon Ockley",
+  "author": "Ibn Tufayl",
+  "candidates": []
+ },
+ "tr-fr-hayy-ben-yaqdh-n-roman-philosophique": {
+  "title": "Hayy ben Yaqdhân, roman philosophique",
+  "translator": "Léon Gauthier",
+  "author": "Ibn Tufayl",
+  "candidates": []
+ },
+ "tr-es-el-fil-sofo-autodidacto": {
+  "title": "El filósofo autodidacto",
+  "translator": "Francisco Pons Boigues",
+  "author": "Ibn Tufayl",
+  "candidates": []
+ },
+ "tr-en-the-travels-of-ibn-batuta-abridged": {
+  "title": "The Travels of Ibn Batuta (abridged)",
+  "translator": "Samuel Lee",
+  "author": "Ibn Battuta",
+  "candidates": []
+ },
+ "tr-it-viaggio-in-ispagna-sicilia-siria-e-palestina-mesopotamia-ara": {
+  "title": "Viaggio in Ispagna, Sicilia, Siria e Palestina, Mesopotamia, Arabia, Egitto",
+  "translator": "Celestino Schiaparelli",
+  "author": "Ibn Jubayr",
+  "candidates": []
+ },
+ "tr-fr-ous-ma-ibn-mounkidh-souvenirs-historiques-et-r-cits-de-chass": {
+  "title": "Ousâma ibn Mounkidh: Souvenirs historiques et récits de chasse",
+  "translator": "Hartwig Derenbourg",
+  "author": "Usama ibn Munqidh",
+  "candidates": []
+ },
+ "tr-en-the-table-talk-of-a-mesopotamian-judge": {
+  "title": "The Table-Talk of a Mesopotamian Judge",
+  "translator": "D. S. Margoliouth",
+  "author": "al-Tanukhi",
+  "candidates": []
+ },
+ "tr-fr-robaiyat-de-omar-khayyam": {
+  "title": "Robaiyat de Omar Khayyam",
+  "translator": "Franz Toussaint",
+  "author": "Omar Khayyam",
+  "candidates": [
+   {
+    "title": "Rubaiyât d’Omar Kháyyâm",
+    "length": 214,
+    "authors": [
+     "Auteur:Jules de Marthold",
+     "Auteur:Omar Khayyám"
+    ],
+    "subpages": 0
+   }
+  ]
+ },
+ "tr-de-die-lieder-und-spr-che-des-omar-chajjam": {
+  "title": "Die Lieder und Sprüche des Omar Chajjam",
+  "translator": "Friedrich von Bodenstedt",
+  "author": "Omar Khayyam",
+  "candidates": []
+ },
+ "tr-de-strophen-des-omar-chijam": {
+  "title": "Strophen des Omar Chijam",
+  "translator": "Adolf Friedrich von Schack",
+  "author": "Omar Khayyam",
+  "candidates": []
+ },
+ "tr-de-die-sinnspr-che-omars-des-zeltmachers": {
+  "title": "Die Sinnsprüche Omars des Zeltmachers",
+  "translator": "Friedrich Rosen",
+  "author": "Omar Khayyam",
+  "candidates": []
+ },
+ "tr-en-the-divan-i-hafiz": {
+  "title": "The Divan-i-Hafiz",
+  "translator": "Henry Wilberforce Clarke",
+  "author": "Hafez",
+  "candidates": []
+ },
+ "tr-en-the-poems-of-shemseddin-mohammed-hafiz-of-shiraz": {
+  "title": "The Poems of Shemseddin Mohammed Hafiz of Shiraz",
+  "translator": "John Payne",
+  "author": "Hafez",
+  "candidates": []
+ },
+ "tr-en-odes-from-the-divan-of-hafiz": {
+  "title": "Odes from the Divan of Hafiz",
+  "translator": "Richard Le Gallienne",
+  "author": "Hafez",
+  "candidates": []
+ },
+ "tr-de-der-diwan-von-mohammed-schemsed-din-hafis": {
+  "title": "Der Diwan von Mohammed Schemsed-din Hafis",
+  "translator": "Joseph von Hammer-Purgstall",
+  "author": "Hafez",
+  "candidates": []
+ },
+ "tr-de-der-diwan-des-gro-en-lyrischen-dichters-hafis": {
+  "title": "Der Diwan des großen lyrischen Dichters Hafis",
+  "translator": "Vincenz Rosenzweig von Schwannau",
+  "author": "Hafez",
+  "candidates": []
+ },
+ "tr-de-der-s-nger-von-schiras-hafisische-lieder": {
+  "title": "Der Sänger von Schiras. Hafisische Lieder",
+  "translator": "Friedrich von Bodenstedt",
+  "author": "Hafez",
+  "candidates": []
+ },
+ "tr-en-the-gulistan-or-rose-garden": {
+  "title": "The Gulistan or Rose Garden",
+  "translator": "Edward Backhouse Eastwick",
+  "author": "Saadi Shirazi",
+  "candidates": []
+ },
+ "tr-en-the-gulistan-rose-garden": {
+  "title": "The Gulistan (Rose Garden)",
+  "translator": "Francis Gladwin",
+  "author": "Saadi Shirazi",
+  "candidates": []
+ },
+ "tr-fr-gulistan-ou-le-parterre-de-roses": {
+  "title": "Gulistan ou le Parterre de roses",
+  "translator": "Charles Defrémery",
+  "author": "Saadi Shirazi",
+  "candidates": []
+ },
+ "tr-de-moslicheddin-sadi-s-rosengarten": {
+  "title": "Moslicheddin Sadi's Rosengarten",
+  "translator": "Karl Heinrich Graf",
+  "author": "Saadi Shirazi",
+  "candidates": []
+ },
+ "tr-en-the-b-st-n": {
+  "title": "The Bústán",
+  "translator": "Henry Wilberforce Clarke",
+  "author": "Saadi Shirazi",
+  "candidates": [
+   {
+    "title": "The Bystander",
+    "length": 19166,
+    "authors": [
+     "Author:Harvey J. O'Higgins",
+     "Author:Harvey O'Higgins"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "The Bostonians (London: Macmillan & Co., 1921)",
+    "length": 1974,
+    "authors": [
+     "Author:Henry James (1843-1916)"
+    ],
+    "subpages": 42
+   }
+  ]
+ },
+ "tr-de-moslicheddin-sadi-s-lustgarten-bostan": {
+  "title": "Moslicheddin Sadi's Lustgarten (Bostan)",
+  "translator": "Karl Heinrich Graf",
+  "author": "Saadi Shirazi",
+  "candidates": []
+ },
+ "tr-fr-le-boustan-ou-verger": {
+  "title": "Le Boustan ou Verger",
+  "translator": "Charles Barbier de Meynard",
+  "author": "Saadi Shirazi",
+  "candidates": []
+ },
+ "tr-en-the-mesnevi-book-the-first": {
+  "title": "The Mesnevi, Book the First",
+  "translator": "James William Redhouse",
+  "author": "Rumi (Jalal al-Din Mawlana)",
+  "candidates": []
+ },
+ "tr-de-mesnevi-oder-doppelverse-des-scheich-mewlana-dschelaleddin-r": {
+  "title": "Mesnevi oder Doppelverse des Scheich Mewlana Dschelaleddin Rumi",
+  "translator": "Georg Rosen",
+  "author": "Rumi (Jalal al-Din Mawlana)",
+  "candidates": []
+ },
+ "tr-en-selected-poems-from-the-divani-shamsi-tabriz": {
+  "title": "Selected Poems from the Divani Shamsi Tabriz",
+  "translator": "Reynold Alleyne Nicholson",
+  "author": "Rumi (Jalal al-Din Mawlana)",
+  "candidates": []
+ },
+ "tr-en-the-epic-of-kings": {
+  "title": "The Epic of Kings",
+  "translator": "Helen Zimmern",
+  "author": "Ferdowsi",
+  "candidates": [
+   {
+    "title": "Shah Nameh",
+    "length": 644,
+    "authors": [
+     "Author:Arthur George Warner",
+     "Author:Edmond Warner",
+     "Author:Hakīm Abol-Qāsem Ferdowsī Tūsī",
+     "Author:James Atkinson (1780-1852)"
+    ],
+    "subpages": 0
+   },
+   {
+    "title": "The Epic of Kings",
+    "length": 23,
+    "authors": [],
+    "subpages": 0
+   }
+  ]
+ },
+ "tr-de-firdosi-s-k-nigsbuch-schahname": {
+  "title": "Firdosi's Königsbuch (Schahname)",
+  "translator": "Friedrich Rückert",
+  "author": "Ferdowsi",
+  "candidates": []
+ },
+ "tr-de-heldensagen-von-firdusi": {
+  "title": "Heldensagen von Firdusi",
+  "translator": "Adolf Friedrich von Schack",
+  "author": "Ferdowsi",
+  "candidates": []
+ },
+ "tr-en-bird-parliament": {
+  "title": "Bird Parliament",
+  "translator": "Edward FitzGerald",
+  "author": "Attar of Nishapur",
+  "candidates": []
+ },
+ "tr-fr-le-m-morial-des-saints": {
+  "title": "Le Mémorial des saints",
+  "translator": "Abel Pavet de Courteille",
+  "author": "Attar of Nishapur",
+  "candidates": []
+ },
+ "tr-en-y-suf-and-zulaikha": {
+  "title": "Yúsuf and Zulaikha",
+  "translator": "Ralph T. H. Griffith",
+  "author": "Abd al-Rahman Jami",
+  "candidates": []
+ },
+ "tr-en-the-beharistan-abode-of-spring": {
+  "title": "The Beharistan (Abode of Spring)",
+  "translator": "Edward Rehatsek",
+  "author": "Abd al-Rahman Jami",
+  "candidates": []
+ },
+ "tr-en-law-ih-a-treatise-on-s-fism": {
+  "title": "Lawá'ih: A Treatise on Súfism",
+  "translator": "Edward Henry Whinfield and Mirza Muhammad Kazvini",
+  "author": "Abd al-Rahman Jami",
+  "candidates": []
+ },
+ "tr-en-gulshan-i-raz-the-mystic-rose-garden": {
+  "title": "Gulshan i Raz: The Mystic Rose Garden",
+  "translator": "Edward Henry Whinfield",
+  "author": "Mahmud Shabistari",
+  "candidates": []
+ },
+ "tr-de-mahmud-schebisteri-s-rosenflor-des-geheimnisses": {
+  "title": "Mahmud Schebisteri's Rosenflor des Geheimnisses",
+  "translator": "Joseph von Hammer-Purgstall",
+  "author": "Mahmud Shabistari",
+  "candidates": []
+ },
+ "tr-en-laili-and-majnun": {
+  "title": "Laili and Majnun",
+  "translator": "James Atkinson",
+  "author": "Nizami Ganjavi",
+  "candidates": []
+ },
+ "tr-en-the-anv-r-i-suhail-or-the-lights-of-canopus": {
+  "title": "The Anvár-i Suhailí, or the Lights of Canopus",
+  "translator": "Edward Backhouse Eastwick",
+  "author": "Husayn Va'iz Kashifi",
+  "candidates": []
+ },
+ "tr-fr-siasset-nam-h-trait-de-gouvernement": {
+  "title": "Siasset Namèh, traité de gouvernement",
+  "translator": "Charles Schefer",
+  "author": "Nizam al-Mulk",
+  "candidates": []
+ },
+ "tr-fr-sefer-nameh-relation-du-voyage-de-nassiri-khosrau": {
+  "title": "Sefer Nameh, relation du voyage de Nassiri Khosrau",
+  "translator": "Charles Schefer",
+  "author": "Nasir Khusraw",
+  "candidates": []
+ },
+ "tr-en-the-chah-r-maq-la-four-discourses": {
+  "title": "The Chahár Maqála (Four Discourses)",
+  "translator": "Edward Granville Browne",
+  "author": "Nizami Aruzi",
+  "candidates": []
+ }
+}

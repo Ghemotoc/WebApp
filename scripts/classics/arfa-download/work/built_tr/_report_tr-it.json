@@ -1,0 +1,134 @@
+{
+ "built": [],
+ "short": [
+  [
+   "tr-it-il-roseto",
+   "Il Roseto/Bibliografia: 209 words on the page, 192 came out; first difference after «»: source «Errore Lua in Modulo Intestazione alla linea 127 bad argument 1 to», pack «»; Il Roseto/Bibliografia/Proemio dell'autore: 21 words on the page, 4 came out; first difference after «»: source «Errore Lua in Modulo Intestazione alla linea 127 bad argument 1 to», pack «»; Il Roseto/Bibliografia/1. Lodi di Dio: 913 words on the page, 896 came out; first difference after «»: source «Errore Lua in Modulo Intestazione alla linea 127 bad argument 1 to», pack «»; Il Roseto/Bibliografia/2. Lodi del Principe: 671 words on the page, 654 came out; first difference after «»: source «Errore Lua in Modulo Intestazione alla linea 127 bad argument 1 to», pack «»",
+   "Il Roseto"
+  ],
+  [
+   "tr-it-il-libro-dei-re",
+   "2 parts under Il Libro dei Re are not in its contents list and their order is unknown; 4 parts under Il Libro dei Re/Prefazione are not in its contents list and their order is unknown; 12 parts under Il Libro dei Re/Introduzione are not in its contents list and their order is unknown; 5 parts under Il Libro dei Re/I primi Re are not in its contents list and their order is unknown",
+   "Il Libro dei Re"
+  ]
+ ],
+ "missing": [
+  [
+   "tr-it-viaggio-in-ispagna-sicilia-siria-e-palestina-mesopotamia-ara",
+   "no source: no sure match on Wikisource by title search",
+   "Viaggio in Ispagna, Sicilia, Siria e Palestina, Mesopotamia, Arabia, Egitto"
+  ]
+ ],
+ "rule_fails": [],
+ "removed": {
+  "tr-it-il-roseto": {
+   "header": 16981,
+   "footnote_marks_and_line_numbers": 333,
+   "footnotes": 5524,
+   "notes": 1,
+   "pages_left_out_or_moved": [
+    [
+     "Il Roseto/Capitolo primo Fatti dei regnanti/24. Fedeltà alla prova",
+     "repeats Il Roseto/Capitolo primo Fatti dei regnanti/23. Castigo inevitabile (a redirect)"
+    ],
+    [
+     "Il Roseto/Introduzione",
+     "editor's or contents page"
+    ],
+    [
+     "Il Roseto/Appendice all'introduzione",
+     "editor's or contents page"
+    ],
+    [
+     "Il Roseto/Capitolo terzo - Dei pregi dell'accontentarsi del proprio stato/10. Vessazione di creditori",
+     "editor's or contents page"
+    ],
+    [
+     "Il Roseto/Indice",
+     "editor's or contents page"
+    ]
+   ]
+  },
+  "tr-it-il-libro-dei-re": {
+   "footnote_marks_and_line_numbers": 29599,
+   "header": 41562,
+   "typed_markup": 2,
+   "pages_left_out_or_moved": [
+    [
+     "Il Libro dei Re/Errata corrige",
+     "repeats Il Libro dei Re/Errata corrige II (a redirect)"
+    ],
+    [
+     "Il Libro dei Re/Indice",
+     "repeats Il Libro dei Re/Indice II (a redirect)"
+    ],
+    [
+     "Il Libro dei Re/Prefazione",
+     "editor's or contents page"
+    ],
+    [
+     "Il Libro dei Re/Introduzione",
+     "editor's or contents page"
+    ],
+    [
+     "Il Libro dei Re/Indice I",
+     "editor's or contents page"
+    ],
+    [
+     "Il Libro dei Re/Indice II",
+     "editor's or contents page"
+    ],
+    [
+     "Il Libro dei Re/Indice III",
+     "editor's or contents page"
+    ],
+    [
+     "Il Libro dei Re/Indice IV",
+     "editor's or contents page"
+    ],
+    [
+     "Il Libro dei Re/Indice V",
+     "editor's or contents page"
+    ],
+    [
+     "Il Libro dei Re/Indice VI",
+     "editor's or contents page"
+    ],
+    [
+     "Il Libro dei Re/Indice VII",
+     "editor's or contents page"
+    ],
+    [
+     "Il Libro dei Re/Indice VIII",
+     "editor's or contents page"
+    ]
+   ]
+  }
+ },
+ "match": {
+  "tr-it-il-roseto": {
+   "match": "no",
+   "first_difference": [
+    "Il Roseto/Bibliografia",
+    {
+     "at_word": 0,
+     "context": "",
+     "source": "Errore Lua in Modulo Intestazione alla linea 127 bad argument 1 to",
+     "pack": ""
+    }
+   ]
+  },
+  "tr-it-il-libro-dei-re": {
+   "match": "no",
+   "first_difference": [
+    "Il Libro dei Re/Prefazione/Invettiva di Firdusi contro Mamhûd",
+    {
+     "at_word": 0,
+     "context": "",
+     "source": "Errore Lua in Modulo Intestazione alla linea 127 bad argument 1 to",
+     "pack": ""
+    }
+   ]
+  }
+ }
+}

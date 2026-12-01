@@ -1,0 +1,72 @@
+{
+ "built": [],
+ "short": [
+  [
+   "tr-es-el-libro-de-las-mil-noches-y-una-noche",
+   "2 parts under El libro de las mil noches y una noche are not in its contents list and their order is unknown; 1 parts under El libro de las mil noches y una noche/Tomo I are not in its contents list and their order is unknown; 1 parts under El libro de las mil noches y una noche/Tomo II are not in its contents list and their order is unknown; 1 parts under El libro de las mil noches y una noche/Tomo III are not in its contents list and their order is unknown",
+   "El libro de las mil noches y una noche"
+  ]
+ ],
+ "missing": [
+  [
+   "tr-es-el-fil-sofo-autodidacto",
+   "no source: no sure match on Wikisource by title search",
+   "El filósofo autodidacto"
+  ]
+ ],
+ "rule_fails": [],
+ "removed": {
+  "tr-es-el-libro-de-las-mil-noches-y-una-noche": {
+   "header": 2983,
+   "pictures": 16,
+   "pages_left_out_or_moved": [
+    [
+     "El libro de las mil noches y una noche/Tomo II/Índice",
+     "repeats El libro de las mil noches y una noche/Tomo I/Índice (a redirect)"
+    ],
+    [
+     "El libro de las mil noches y una noche/Tomo III/Índice",
+     "repeats El libro de las mil noches y una noche/Tomo I/Índice (a redirect)"
+    ],
+    [
+     "El libro de las mil noches y una noche/Tomo IV/Índice",
+     "repeats El libro de las mil noches y una noche/Tomo I/Índice (a redirect)"
+    ],
+    [
+     "El libro de las mil noches y una noche/Tomo V/Índice",
+     "repeats El libro de las mil noches y una noche/Tomo I/Índice (a redirect)"
+    ],
+    [
+     "El libro de las mil noches y una noche/Tomo VI/Índice",
+     "repeats El libro de las mil noches y una noche/Tomo I/Índice (a redirect)"
+    ],
+    [
+     "El libro de las mil noches y una noche/Tomo I/Nota de los editores",
+     "editor's or contents page"
+    ],
+    [
+     "El libro de las mil noches y una noche/Tomo I/Prólogo de E. Gómez Carrillo",
+     "editor's or contents page"
+    ],
+    [
+     "El libro de las mil noches y una noche/Tomo I/Una palabra del traductor a sus amigos",
+     "editor's or contents page"
+    ],
+    [
+     "El libro de las mil noches y una noche/Tomo I/Índice",
+     "editor's or contents page"
+    ]
+   ]
+  }
+ },
+ "match": {},
+ "chapters_left_out_after_review": [],
+ "summary": {
+  "built": 0,
+  "short": 1,
+  "missing": 1,
+  "rule_fails": 0,
+  "characters": 0,
+  "words": 0
+ }
+}

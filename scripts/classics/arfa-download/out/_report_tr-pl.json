@@ -1,0 +1,200 @@
+{
+ "built": [
+  [
+   "tr-pl-moallaka-imrulkaisa",
+   2,
+   3560,
+   538,
+   "linked"
+  ],
+  [
+   "tr-pl-moallaka-tarafy",
+   4,
+   6072,
+   888,
+   "linked"
+  ],
+  [
+   "tr-pl-moallaka-antara",
+   2,
+   2009,
+   297,
+   "linked"
+  ],
+  [
+   "tr-pl-moallaka-lebida-urywek",
+   1,
+   575,
+   77,
+   "linked"
+  ],
+  [
+   "tr-pl-kasyda-asz-szanfara",
+   1,
+   7214,
+   1083,
+   "linked"
+  ],
+  [
+   "tr-pl-kasyda-almotenabbi",
+   1,
+   3964,
+   601,
+   "linked"
+  ],
+  [
+   "tr-pl-kasyda-abulo-a",
+   1,
+   3425,
+   530,
+   "linked"
+  ],
+  [
+   "tr-pl-dywan-hafiz",
+   1,
+   10622,
+   1489,
+   "linked"
+  ],
+  [
+   "tr-pl-gulistan-fragmenty-obraz-literatury-powszechnej",
+   1,
+   4610,
+   699,
+   "linked"
+  ],
+  [
+   "tr-pl-gulistan-ogr-d-r-any-fragmenty-dywan-wschodni",
+   1,
+   6489,
+   1013,
+   "linked"
+  ]
+ ],
+ "short": [
+  [
+   "tr-pl-szach-nameh-wyb-r",
+   "only 5739 characters came out, too short for a epic",
+   "Szach-Nameh (Dywan wschodni)"
+  ]
+ ],
+ "missing": [],
+ "rule_fails": [
+  [
+   "tr-pl-wybrane-czterowiersze",
+   "translation first published 1933",
+   "Wybrane czterowiersze"
+  ],
+  [
+   "tr-pl-rubayyat-in-dywan-wschodni",
+   "translator Collective (Franciszek Pusłowski, Maryla Wolska, Mieczysław Pawlikowski and others) died 1968",
+   "Rubayyat (in Dywan wschodni)"
+  ]
+ ],
+ "removed": {
+  "tr-pl-moallaka-imrulkaisa": {
+   "footnote_marks_and_line_numbers": 3,
+   "header": 120,
+   "footnotes": 51
+  },
+  "tr-pl-moallaka-tarafy": {
+   "footnote_marks_and_line_numbers": 6,
+   "header": 234,
+   "footnotes": 94
+  },
+  "tr-pl-moallaka-antara": {
+   "header": 119
+  },
+  "tr-pl-moallaka-lebida-urywek": {
+   "footnote_marks_and_line_numbers": 1,
+   "header": 61,
+   "footnotes": 83
+  },
+  "tr-pl-kasyda-asz-szanfara": {
+   "header": 56
+  },
+  "tr-pl-kasyda-almotenabbi": {
+   "header": 56
+  },
+  "tr-pl-kasyda-abulo-a": {
+   "header": 55
+  },
+  "tr-pl-dywan-hafiz": {
+   "header": 1197,
+   "footnote_marks_and_line_numbers": 1,
+   "footnotes": 5
+  },
+  "tr-pl-gulistan-fragmenty-obraz-literatury-powszechnej": {
+   "footnote_marks_and_line_numbers": 3,
+   "header": 52,
+   "footnotes": 36
+  },
+  "tr-pl-gulistan-ogr-d-r-any-fragmenty-dywan-wschodni": {
+   "header": 60
+  },
+  "tr-pl-szach-nameh-wyb-r": {
+   "footnote_marks_and_line_numbers": 2,
+   "header": 60,
+   "footnotes": 49
+  }
+ },
+ "match": {
+  "tr-pl-moallaka-imrulkaisa": {
+   "match": "yes"
+  },
+  "tr-pl-moallaka-tarafy": {
+   "match": "yes"
+  },
+  "tr-pl-moallaka-antara": {
+   "match": "yes"
+  },
+  "tr-pl-moallaka-lebida-urywek": {
+   "match": "yes"
+  },
+  "tr-pl-kasyda-asz-szanfara": {
+   "match": "yes"
+  },
+  "tr-pl-kasyda-almotenabbi": {
+   "match": "yes"
+  },
+  "tr-pl-kasyda-abulo-a": {
+   "match": "yes"
+  },
+  "tr-pl-dywan-hafiz": {
+   "match": "yes"
+  },
+  "tr-pl-gulistan-fragmenty-obraz-literatury-powszechnej": {
+   "match": "yes"
+  },
+  "tr-pl-gulistan-ogr-d-r-any-fragmenty-dywan-wschodni": {
+   "match": "yes"
+  }
+ },
+ "whole_text_pages_left_out": [
+  [
+   "tr-pl-moallaka-imrulkaisa",
+   "Moallaka Imrulkaisa/całość"
+  ],
+  [
+   "tr-pl-moallaka-tarafy",
+   "Moallaka Tarafy/całość"
+  ],
+  [
+   "tr-pl-moallaka-antara",
+   "Moallaka Antara/całość"
+  ],
+  [
+   "tr-pl-dywan-hafiz",
+   "Dywan (Hafiz, 1921)/całość"
+  ]
+ ],
+ "chapters_left_out_after_review": [],
+ "summary": {
+  "built": 10,
+  "short": 1,
+  "missing": 0,
+  "rule_fails": 2,
+  "characters": 48540,
+  "words": 7215
+ }
+}

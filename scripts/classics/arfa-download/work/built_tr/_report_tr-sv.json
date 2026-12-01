@@ -1,0 +1,33 @@
+{
+ "built": [],
+ "short": [
+  [
+   "tr-sv-tusen-och-en-natt",
+   "no text came out",
+   "Tusen och en natt"
+  ]
+ ],
+ "missing": [],
+ "rule_fails": [
+  [
+   "tr-sv-ur-tadhkiratu-l-auliy",
+   "translation first published 1931",
+   "Ur Tadhkiratu-l-auliyá"
+  ]
+ ],
+ "removed": {
+  "tr-sv-tusen-och-en-natt": {
+   "pages_left_out_or_moved": [
+    [
+     "Tusen och en natt/Inledning",
+     "editor's or contents page"
+    ]
+   ],
+   "contents_page_text": [
+    60,
+    "tusen och en natt . Första fullständiga, med talrika Illustrationer försedda, Swenska öfwersättningen af GUSTAF THOMÉE . Öfversedd och med Inledning öfver dessa"
+   ]
+  }
+ },
+ "match": {}
+}

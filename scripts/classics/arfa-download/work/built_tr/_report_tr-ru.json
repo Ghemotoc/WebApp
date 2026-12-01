@@ -1,0 +1,108 @@
+{
+ "built": [
+  [
+   "tr-ru-row-21",
+   1,
+   11634,
+   462,
+   "linked"
+  ],
+  [
+   "tr-ru-row-89",
+   1,
+   13918,
+   2146,
+   "linked"
+  ],
+  [
+   "tr-ru-row-135",
+   2,
+   138453,
+   23131,
+   "linked"
+  ]
+ ],
+ "short": [
+  [
+   "tr-ru-row-88",
+   "Русская мысль/1910: 3255 words on the page, 3243 came out; first difference after «»: source «I II III IV V VI VII VIII IX X XI XII», pack «»",
+   "Рубаи (Хайам; Бальмонт)"
+  ],
+  [
+   "tr-ru-row-103",
+   "no text came out",
+   "Из Гафиза (Фет)"
+  ]
+ ],
+ "missing": [],
+ "rule_fails": [
+  [
+   "tr-ru-row-22",
+   "translator Mikhail Aleksandrovich Salier died 1961",
+   "Тысяча и одна ночь"
+  ],
+  [
+   "tr-ru-row-91",
+   "translation first published 1938",
+   "Рубаи"
+  ]
+ ],
+ "removed": {
+  "tr-ru-row-21": {
+   "navigation": 613
+  },
+  "tr-ru-row-88": {
+   "footnote_marks_and_line_numbers": 11,
+   "header": 499,
+   "footnotes": 110,
+   "notes": 11
+  },
+  "tr-ru-row-89": {
+   "header": 26
+  },
+  "tr-ru-row-103": {
+   "pages_left_out_or_moved": [
+    [
+     "Из Гафиза (Фет)/От переводчика",
+     "editor's or contents page"
+    ]
+   ],
+   "contents_page_text": [
+    67,
+    "( ), 1859 ( ), 1859 ( ), 1859 ( ), 1859 ( ), 1859 ( «Ich bin ein armes Lämpchen nur…» ), 1859 ( ), 1859 ( ), 1859 ( ), 1859 ( «Wenn auf ein Haupt im Staube…» ),"
+   ]
+  },
+  "tr-ru-row-135": {
+   "header": 22
+  }
+ },
+ "match": {
+  "tr-ru-row-21": {
+   "match": "yes"
+  },
+  "tr-ru-row-88": {
+   "match": "no",
+   "first_difference": [
+    "Русская мысль/1910",
+    {
+     "at_word": 0,
+     "context": "",
+     "source": "I II III IV V VI VII VIII IX X XI XII",
+     "pack": ""
+    }
+   ]
+  },
+  "tr-ru-row-89": {
+   "match": "yes"
+  },
+  "tr-ru-row-135": {
+   "match": "yes"
+  }
+ },
+ "whole_text_pages_left_out": [
+  [
+   "tr-ru-row-103",
+   "Из Гафиза (Фет)/От переводчика/ДО"
+  ]
+ ]
+}

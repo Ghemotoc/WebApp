@@ -1,0 +1,46 @@
+{
+ "built": [
+  [
+   "tr-ro-sfat-n-pustie",
+   1,
+   1007,
+   181,
+   "linked"
+  ],
+  [
+   "tr-ro-thogrul-i-str-jerul",
+   1,
+   1047,
+   191,
+   "linked"
+  ]
+ ],
+ "short": [],
+ "missing": [],
+ "rule_fails": [],
+ "removed": {
+  "tr-ro-sfat-n-pustie": {
+   "header": 23
+  },
+  "tr-ro-thogrul-i-str-jerul": {
+   "header": 44
+  }
+ },
+ "match": {
+  "tr-ro-sfat-n-pustie": {
+   "match": "yes"
+  },
+  "tr-ro-thogrul-i-str-jerul": {
+   "match": "yes"
+  }
+ },
+ "chapters_left_out_after_review": [],
+ "summary": {
+  "built": 2,
+  "short": 0,
+  "missing": 0,
+  "rule_fails": 0,
+  "characters": 2054,
+  "words": 372
+ }
+}

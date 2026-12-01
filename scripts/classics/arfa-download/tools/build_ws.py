@@ -98,6 +98,15 @@ def strip_furniture(html):
     # Style sheets and scripts hold no visible words.
     for node in soup.select("style, script, link"):
         node.decompose()
+    # Footnote marks ("Damnah¹") and verse line numbers set in the margin: the converter drops them
+    # as the editors' (convert_ws.drop_footnote_marks, drop_line_numbers), so they are counted as
+    # furniture here too (Job 3, 1 Dec 2026).
+    before = len(words(soup.get_text(" ")))
+    convert_ws.drop_line_numbers(soup)
+    convert_ws.drop_footnote_marks(soup)
+    marks = before - len(words(soup.get_text(" ")))
+    if marks:
+        removed["footnote_marks_and_line_numbers"] = marks
     for kind, selectors in FURNITURE.items():
         for selector in selectors:
             for node in soup.select(selector):
