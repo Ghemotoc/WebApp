@@ -3,6 +3,14 @@
 - **Date:** 5 November 2026
 - **Status:** Built by the builder in bundle 17 CHECK (story S1-E2-07b). Off until GO-LIVE: it starts working only when an owner sets the Vault secret `staff_email_domain` (GO-LIVE step 7.2).
 
+## Update, 1 December 2026 (Robert)
+- **The staff domain is ghemotoc.tech.** The Vault secret `staff_email_domain` is to be set to `ghemotoc.tech`, not themagiccoffin.com. Nothing in code changes: the domain only ever lived in the secret. Robert's own staff address becomes robert@ghemotoc.tech.
+- **Staff and member accounts are fully separate.** A staff account is never a member account; a staff member who also writes keeps a personal member account with no staff power.
+- **No sign-up, staff site first, read-only on the main site.** Staff accounts can't sign up on the main site: an account on the staff domain is made by the owner or an admin, and after signing in it goes straight to the staff site (`/staff`). On the main site a staff account is view-only: it reads everything, comments included, but can't write, post, comment, like, follow, message, report or change anything; moderation happens only in the staff site (Robert, 1 Dec 2026). To build (follow-up): the account gate (`is_active_member()`) answers false for a staff-domain account, so every member write policy refuses it.
+- **Staff usernames and messages.** Every staff account's username is `firstname_ghemotoc` (for example `robert_ghemotoc`), and members can't message a staff account (`can_message()` refuses it). A member username may not end in `_ghemotoc`, so members can't pose as staff; "ghemotoc" elsewhere in a member's name stays allowed (Robert, 1 Dec 2026, 10:29 UTC). To build (follow-up).
+- **View-only by default.** Anyone who signs in with a ghemotoc.tech address gets view-only staff access, and the owner or an admin grants more area by area. View-only leaves out every area with personal data: Users, moderation and reports, safeguarding, appeals, moderator mail, support tickets, data requests, schools and teacher checks, and the audit log (Robert, 1 Dec 2026). Until it is built, `admin_grant_role()` still gives each role by hand.
+- **Google Workspace holds.** ghemotoc.tech has been the company's primary Google Workspace domain since 27 Nov 2026, so the `hd` check below works unchanged.
+
 ## Decision
 - **One place decides.** `is_staff_session()` (S1-E2-07a, S1-E11-01) now also asks `workspace_sign_in_holds()`. Every staff policy and `admin_*` function reaches it through `staff_may()`, so nothing else changed.
 - **The rule.** Once the secret is set, a staff session must come from a provider sign-in (`"oauth"` in the token's `amr` list) on an account linked to a Google identity whose `hd` claim is the staff domain, whose email is on that domain and verified. Google sets `hd` only for Google Workspace accounts, so a personal Google account made with a work address never counts.
