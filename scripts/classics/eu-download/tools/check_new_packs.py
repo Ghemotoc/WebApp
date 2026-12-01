@@ -43,8 +43,20 @@ def source_words_of(path):
     """The source's words by rebuild_live's rules; it reads .json.gz, so the plain file is gzipped to a temp copy."""
     temporary = path + ".check.json.gz"
     try:
-        with open(path, encoding="utf-8") as source, gzip.open(temporary, "wt", encoding="utf-8") as copy:
-            copy.write(source.read())
+        record = json.load(open(path, encoding="utf-8"))
+        # raw/eu records keep the main page at the top level ({title, revid, html, subpages});
+        # rebuild_live reads the live-sources shape, with the main page under "main" (1 Dec 2026).
+        if "main" not in record:
+            record = {**record, "main": {"title": record.get("title", ""), "revid": record.get("revid"),
+                                         "html": record.get("html", "")}}
+        with gzip.open(temporary, "wt", encoding="utf-8") as copy:
+            json.dump(record, copy, ensure_ascii=False)
+        # A work whose only subpage is its "whole text" page ("Wywczasy Młynowskie/całość") was
+        # built from that page, so it is the source to compare with; rebuild_live otherwise leaves
+        # whole-text pages out as repeats of the chapter pages (1 Dec 2026).
+        subpage_names = [s["title"].split("/")[-1].strip() for s in record.get("subpages", [])]
+        if subpage_names and all(rl.DROP_SUBPAGES.match(name) for name in subpage_names):
+            return rl.source_words(temporary, whole_text=subpage_names[0])
         return rl.source_words(temporary)
     finally:
         if os.path.exists(temporary):
