@@ -27,6 +27,28 @@ PROLOGUE_OR_EPILOGUE = re.compile(r"^\W*(prolog|prologue|prólogo|prologo|proloo
 CAST_LIST = re.compile(r"^(personaj|persoane|persoanele|personajele|personer|personerne|personene|personerna|dramatis)", re.I)
 HEADINGS = ["h1", "h2", "h3", "h4", "h5", "h6"]
 
+# Tables that are the site's own furniture, never the work's text.
+FURNITURE_TABLE = re.compile(r"nav|header|infobox|metadata|toc|footer|ws-|prettytable|wikitable|sisterproject", re.I)
+
+
+def is_layout_table(table):
+    """True for a table used only to lay out the work's own text (1 Dec 2026, word-for-word check).
+
+    German and Spanish Wikisource set verse in two columns and plays in tables (*Max und
+    Moritz* lost every right-hand couplet). Tables were dropped as navigation, so such a table
+    is now opened up like a verse table when it is not the site's furniture (a navigation,
+    header or data table), holds at least twelve words and is not mostly links (a contents list).
+    """
+    marks = " ".join(table.get("class", [])) + " " + (table.get("id") or "")
+    if FURNITURE_TABLE.search(marks) or table.find_parent(class_=FURNITURE_TABLE):
+        return False
+    text = table.get_text(" ", strip=True)
+    if len(text.split()) < 12:
+        return False
+    linked = sum(len(link.get_text(" ", strip=True)) for link in table.find_all("a"))
+    return linked < 0.5 * len(text)
+
+
 def unwrap_verse_tables(soup):
     """Swedish Wikisource sets many poems in a layout table (class "dikttabell"), sometimes
     with the verse in one cell and a translation or melody note in another. Tables are
@@ -34,7 +56,7 @@ def unwrap_verse_tables(soup):
     each cell in reading order, so the poem survives."""
     for table in soup.find_all("table"):
         classes = " ".join(table.get("class", []))
-        if "dikt" not in classes and not table.select(".poem"):
+        if "dikt" not in classes and not table.select(".poem") and not is_layout_table(table):
             continue
         holder = soup.new_tag("div")
         # Only this table's own cells: a cell holding a nested table keeps its whole content
@@ -237,6 +259,13 @@ def convert(record, work_title, part_word="partea"):
     chapters = []
     if record.get("subpages"):
         all_titles = [s["title"] for s in record["subpages"]]
+        # The main page can hold the author's own opening (Busch's "Vorwort" to *Max und
+        # Moritz*) above the list of its parts; keep it unless the page is only that list.
+        if record.get("keep_main_text"):
+            main_items = page_items(record.get("html", ""))
+            main_words = sum(len(i[1].split()) for i in main_items if i[0] == "block")
+            if main_words >= 40 and not is_index_page({"title": work_title, "html": record.get("html", "")}, all_titles, main_items):
+                chapters.extend(chapters_from_items(main_items, work_title))
         for sub in record["subpages"]:
             if EDITOR_PAGES.match(sub["title"].split("/")[-1].strip()): continue
             items = page_items(sub["html"])
