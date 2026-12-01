@@ -61,9 +61,8 @@ export function StaffLayout() {
   const { t: tStaff } = useTranslation('staff');
   const navigate = useNavigate();
   const { access, isKnown, isSignedIn } = useMyStaffAccess();
-  // Show a signed-in person's account language, whichever device they are on (S1-E1-04).
+  // The account's language (S1-E1-04) and its mode and look (bundle G2), on every device.
   useAccountLanguage();
-  // The member's mode and look, from their account on every device (bundle G2).
   useAccountAppearance();
 
   /** Signs this device out and goes to the public home page. */
@@ -100,9 +99,8 @@ export function StaffLayout() {
 
   // Step 5: staff get the bar, the side menu with their own areas, the page and the footer.
   const menuItems = pagesForAreas(access.areas.map((area) => area.area));
-  // data-area="staff" swaps in the staff area's own colours (src/styles/tokens.css): the member
-  // Lilac mist by day whatever look the person picked, and pure black and grey at night
-  // (S1-E11-40); bg-paper paints them over the member background.
+  // data-area="staff" swaps in the staff colours (tokens.css): the member Lilac mist by day, pure
+  // black and grey at night (S1-E11-40); bg-paper paints them over the member background.
   return (
     <div data-area="staff" className="flex min-h-dvh flex-col bg-paper text-ink">
       <a
@@ -125,9 +123,7 @@ export function StaffLayout() {
       />
       {/* The side menu beside the page from 1024 px; above it, behind "Menu", on smaller screens. */}
       <div className="mx-auto flex w-full max-w-[1408px] flex-1 flex-col lg:flex-row">
-        <aside className="px-4 pt-6 md:px-8 xl:px-16 lg:w-64 lg:shrink-0 lg:pr-0">
-          <StaffSideMenu pages={menuItems} />
-        </aside>
+        <StaffSideMenu pages={menuItems} />
         <main id="main" tabIndex={-1} className="min-w-0 flex-1 focus:outline-none">
           <Outlet />
         </main>

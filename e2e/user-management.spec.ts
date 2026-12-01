@@ -59,10 +59,10 @@ test.describe('user management (S1-E11-02)', () => {
 
   test('the moderator finds accounts and reads one', async ({ browser }) => {
     const page = await openAs(browser, 'moderator', '/staff');
-    await page
-      .getByRole('navigation', { name: 'Staff' })
-      .getByRole('link', { name: 'Users' })
-      .click();
+    const staffMenu = page.getByRole('navigation', { name: 'Staff' });
+    // The People group starts closed on the home page (S1-E11-41): open it first.
+    await staffMenu.getByRole('button', { name: /^People/ }).click();
+    await staffMenu.getByRole('link', { name: 'Users' }).click();
     await expect(page.getByRole('heading', { name: 'Users', level: 1 })).toBeVisible();
     // The moderator has no Invites area; their tabs are Accounts and Manual age checks (S1-E2-08b).
     const tabs = page.getByRole('navigation', { name: 'Users' });
