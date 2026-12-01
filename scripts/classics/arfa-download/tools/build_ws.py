@@ -375,7 +375,7 @@ def text_key(page):
     return page["_key"]
 
 
-def order_pages(record):
+def order_pages(record, collection=False):
     """Put a work's parts in reading order; returns (pages, problems, duplicates).
 
     The contents list gives the order of the parts it links. Parts it does not link (found through
@@ -426,8 +426,54 @@ def order_pages(record):
                 seen_text[text_key(page)] = page["title"]
                 ordered.append(page)
         return ordered, problems, duplicates
+    # Otherwise the contents lists: the main page's links in order, a linked contents page
+    # ("دیوان حافظ/فهرست غزلیات") opened in place, each part's own subpages after it.
+    linked, leftovers = link_order(record, pages)
+    # A collection of separate poems (a divan) whose contents list misses a few poems: they are
+    # added at the end, after every linked poem, and listed in the report. A book read in order
+    # with parts the contents list does not place is held instead (their place is unknown).
+    if leftovers and collection and len(leftovers) <= 0.1 * len(pages):
+        linked = linked + leftovers
+        added_at_end = [[page["title"], "a poem the contents list does not link: added at the end"]
+                        for page in leftovers if text_key(page) not in {text_key(p) for p in linked[:-len(leftovers)]}]
+        leftovers = []
+    else:
+        added_at_end = []
+    if not leftovers:
+        ordered, seen_text, duplicates = [], {}, []
+        for page in linked:
+            if text_key(page) in seen_text:
+                duplicates.append([page["title"], f"repeats {seen_text[text_key(page)]} (a redirect)"])
+            else:
+                seen_text[text_key(page)] = page["title"]
+                ordered.append(page)
+        return ordered, [], duplicates + added_at_end
     visit(record["title"])
     return ordered, problems, duplicates
+
+
+def link_order(record, pages):
+    """The parts in the order the contents lists link them; None when some part is linked from nowhere."""
+    by_title = {page["title"]: page for page in pages}
+    order, seen = [], {record["title"]}
+
+    def walk(title, html):
+        for target in fetch_ws.content_links(record["host"], title, html):
+            if target in by_title and target not in seen:
+                seen.add(target)
+                order.append(by_title[target])
+                target_html = by_title[target]["html"]
+                # Open a contents page in place, and a part's own subpages right after it.
+                if fetch_ws.contents_share(target_html) > 0.5:
+                    walk(target, target_html)
+                else:
+                    own = [t for t in fetch_ws.content_links(record["host"], target, target_html)
+                           if t.startswith(target + "/") and t in by_title]
+                    if own:
+                        walk(target, target_html)
+    walk(record["title"], record["html"])
+    leftovers = [page for page in pages if page["title"] not in seen]
+    return order, leftovers
 
 
 def header_link(host, html, selector):
@@ -523,7 +569,7 @@ def build_work(work, record, language):
     if re.search(r"غير مكتمل|ناقص|ناتمام|کامل نیست|incomplete", notice):
         result["problems"].append("Wikisource marks the work as not finished (only part is transcribed)")
     if not listed and record.get("subpages") and pages is record["subpages"]:
-        pages, order_problems, duplicates = order_pages(record)
+        pages, order_problems, duplicates = order_pages(record, collection=work["row"]["kind"] in ("poetry", "poem"))
         result["problems"].extend(order_problems)
         result["dropped_pages"].extend(duplicates)
     all_titles = [p["title"] for p in pages]
@@ -670,7 +716,7 @@ def main(languages):
                 result = build_work(work, record, language)
                 removed = dict(result["removed"])
                 if result["dropped_pages"]:
-                    removed["pages_left_out"] = result["dropped_pages"]
+                    removed["pages_left_out_or_moved"] = result["dropped_pages"]
                 if result.get("contents_page_text"):
                     removed["contents_page_text"] = result["contents_page_text"]
                 if removed:
