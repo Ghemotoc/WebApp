@@ -443,5 +443,8 @@
   "rule_fails": 0,
   "characters": 172203,
   "words": 36982
+ },
+ "removed_after_review": {
+  "tr-fr-le-gulistan-ou-le-rosier-du-po-te-sadi": "held after CONTENT read-through: Diderot's version of the opening only, not the whole Gulistan; complete works only (Robert, 1 Dec 2026)"
  }
 }

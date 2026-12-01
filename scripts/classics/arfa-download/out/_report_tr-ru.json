@@ -111,5 +111,8 @@
   "rule_fails": 2,
   "characters": 152371,
   "words": 25277
+ },
+ "removed_after_review": {
+  "tr-ru-rustem-and-zorab": "held after CONTENT read-through: verse lines run together, wiki markup, lib.ru source line and a 1980 editor's note; rebuild on Friday 4 Dec"
  }
 }

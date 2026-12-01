@@ -864,5 +864,8 @@
   "rule_fails": 11,
   "characters": 452528,
   "words": 81525
+ },
+ "removed_after_review": {
+  "tr-en-the-tarjum-n-al-ashw-q-a-collection-of-mystical-odes": "held after CONTENT read-through: Arabic verses and words show only as '(Arabic characters)' placeholders; rebuild on Friday 4 Dec"
  }
 }
