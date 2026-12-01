@@ -49,10 +49,10 @@ function QueueKeys({ cases }: { cases: ReturnType<typeof useModerationQueue>['ca
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const setting = useQueueKeysSetting();
   const queueClaim = useQueueClaim(cases);
-  // Step 1: the keys listen while they are on and the dialog is closed.
+  // Step 1: the keys listen while they are on; inside the open dialog useQueueKeys ignores them.
   useQueueKeys({
     listId: queueCaseListId,
-    isOn: setting.isOn && !isDialogOpen,
+    isOn: setting.isOn,
     onClaim: queueClaim.claim,
     nextUnclaimedId: () => nextUnclaimedCaseId(cases),
     onHelp: () => setIsDialogOpen(true),

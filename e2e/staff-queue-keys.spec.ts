@@ -141,6 +141,7 @@ test.describe('the Report queue keys (S1-E11-46)', () => {
       'true',
     );
     await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
     await page.keyboard.press('j');
     await expect(caseLinks(page).first()).toBeFocused();
   });
