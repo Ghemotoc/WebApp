@@ -886,5 +886,15 @@
   "rule_fails": 11,
   "characters": 1790379,
   "words": 327587
- }
+ },
+ "removed_after_review": [
+  {
+   "id": "tr-en-kalila-and-dimna-or-the-fables-of-bidpai",
+   "reason": "only 4 chapters (about 17,000 words) of Knatchbull's book are on Wikisource (incomplete)"
+  },
+  {
+   "id": "tr-en-poems-from-the-divan-of-hafiz",
+   "reason": "only 274 words came down; Bell's book has about 43 poems (incomplete on Wikisource)"
+  }
+ ]
 }

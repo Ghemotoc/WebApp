@@ -454,5 +454,11 @@
   "rule_fails": 0,
   "characters": 622141,
   "words": 124566
- }
+ },
+ "removed_after_review": [
+  {
+   "id": "tr-fr-les-prol-gom-nes-d-ibn-khaldoun",
+   "reason": "only about 12,700 words of de Slane's three volumes are on Wikisource (incomplete)"
+  }
+ ]
 }

@@ -111,5 +111,15 @@
   "rule_fails": 2,
   "characters": 152371,
   "words": 25277
- }
+ },
+ "renamed_ids": [
+  [
+   "tr-ru-row-89",
+   "tr-ru-rubaiyat-velichko"
+  ],
+  [
+   "tr-ru-row-135",
+   "tr-ru-rustem-and-zorab"
+  ]
+ ]
 }
