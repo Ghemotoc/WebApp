@@ -34,6 +34,21 @@ function lazyPage(path: string, loadPage: () => Promise<ComponentType>): RouteOb
 }
 
 /**
+ * One staff page under /staff: its address and the code that loads its screen. Like lazyPage, but
+ * with no HydrateFallback of its own, because the /staff route above it already has one. Kept this
+ * short on purpose: every route entry ships in the first script every reader downloads
+ * (e2e/reader-performance.spec.ts), so a shorter entry for each of the many staff pages keeps the
+ * reader fast (GUIDES-4).
+ *
+ * @param path - the address under /staff, such as "moderation"
+ * @param loadPage - loads the page's code and returns its component
+ * @returns the route for the router
+ */
+function staffPage(path: string, loadPage: () => Promise<ComponentType>): RouteObject {
+  return { path, lazy: async () => ({ Component: await loadPage() }) };
+}
+
+/**
  * Whether this build includes the /design components page: always in development, and on staging
  * when VITE_SHOW_DESIGN_PAGE is "true". Never in production (decided 17 Oct 2026). Vite replaces
  * these values at build time, so a production build drops the page's code entirely.
@@ -77,359 +92,248 @@ const staffRoutes: RouteObject = {
       },
     },
     // The moderation queue and one case (S1-E10-03a; Lane C).
-    {
-      path: 'moderation',
-      lazy: async () => {
-        const { ModerationQueuePage } =
-          await import('@/features/moderation/components/ModerationQueuePage');
-        return { Component: ModerationQueuePage };
-      },
-    },
-    {
-      path: 'moderation/cases/:caseId',
-      lazy: async () => {
-        const { CasePage } = await import('@/features/moderation/components/CasePage');
-        return { Component: CasePage };
-      },
-    },
+    staffPage(
+      'moderation',
+      async () =>
+        (await import('@/features/moderation/components/ModerationQueuePage')).ModerationQueuePage,
+    ),
+    staffPage(
+      'moderation/cases/:caseId',
+      async () => (await import('@/features/moderation/components/CasePage')).CasePage,
+    ),
     // Moderator mail (S1-E10-11): the team's shared inbox and one thread.
-    {
-      path: 'moderator-mail',
-      lazy: async () => {
-        const { StaffMailInboxPage } =
-          await import('@/features/moderator-mail/components/StaffMailInboxPage');
-        return { Component: StaffMailInboxPage };
-      },
-    },
-    {
-      path: 'moderator-mail/:reference',
-      lazy: async () => {
-        const { StaffMailThreadPage } =
-          await import('@/features/moderator-mail/components/StaffMailThreadPage');
-        return { Component: StaffMailThreadPage };
-      },
-    },
+    staffPage(
+      'moderator-mail',
+      async () =>
+        (await import('@/features/moderator-mail/components/StaffMailInboxPage'))
+          .StaffMailInboxPage,
+    ),
+    staffPage(
+      'moderator-mail/:reference',
+      async () =>
+        (await import('@/features/moderator-mail/components/StaffMailThreadPage'))
+          .StaffMailThreadPage,
+    ),
     // Support tickets (S1-E11-13; ADMIN-2h1): the inbox and one ticket, for owner, admin and
     // support.
-    {
-      path: 'support',
-      lazy: async () => {
-        const { StaffSupportInboxPage } =
-          await import('@/features/support/components/StaffSupportInboxPage');
-        return { Component: StaffSupportInboxPage };
-      },
-    },
+    staffPage(
+      'support',
+      async () =>
+        (await import('@/features/support/components/StaffSupportInboxPage')).StaffSupportInboxPage,
+    ),
     // Canned replies (S1-E11-13; ADMIN-2h3b): the list support staff insert into tickets.
-    {
-      path: 'support/canned',
-      lazy: async () => {
-        const { CannedRepliesPage } =
-          await import('@/features/support/components/CannedRepliesPage');
-        return { Component: CannedRepliesPage };
-      },
-    },
-    {
-      path: 'support/:number',
-      lazy: async () => {
-        const { StaffSupportTicketPage } =
-          await import('@/features/support/components/StaffSupportTicketPage');
-        return { Component: StaffSupportTicketPage };
-      },
-    },
+    staffPage(
+      'support/canned',
+      async () =>
+        (await import('@/features/support/components/CannedRepliesPage')).CannedRepliesPage,
+    ),
+    staffPage(
+      'support/:number',
+      async () =>
+        (await import('@/features/support/components/StaffSupportTicketPage'))
+          .StaffSupportTicketPage,
+    ),
     // Tags writers add, waiting for approval, and tags missing a name (CMS-1e): owner, admin and
     // moderator.
-    {
-      path: 'tags/:view?',
-      lazy: async () => {
-        const { TagsAdminPage } = await import('@/features/tags/components/staff/TagsAdminPage');
-        return { Component: TagsAdminPage };
-      },
-    },
+    staffPage(
+      'tags/:view?',
+      async () => (await import('@/features/tags/components/staff/TagsAdminPage')).TagsAdminPage,
+    ),
     // Forum categories, forums and subforums (FORUMS-1a, S1-E8-01): owner and admin, the
     // settings area.
-    {
-      path: 'forums',
-      lazy: async () => {
-        const { ForumsAdminPage } =
-          await import('@/features/forums/components/staff/ForumsAdminPage');
-        return { Component: ForumsAdminPage };
-      },
-    },
+    staffPage(
+      'forums',
+      async () =>
+        (await import('@/features/forums/components/staff/ForumsAdminPage')).ForumsAdminPage,
+    ),
     // Moderation › Pictures to check (ADMIN-2e1b): the moderation team approves or rejects
     // pictures that wait for a person before anyone else sees them.
-    {
-      path: 'pictures',
-      lazy: async () => {
-        const { PicturesToCheckPage } =
-          await import('@/features/moderation/components/PicturesToCheckPage');
-        return { Component: PicturesToCheckPage };
-      },
-    },
+    staffPage(
+      'pictures',
+      async () =>
+        (await import('@/features/moderation/components/PicturesToCheckPage')).PicturesToCheckPage,
+    ),
     // Appeals against moderation decisions (S1-E10-07): owner, admin and moderator.
-    {
-      path: 'appeals',
-      lazy: async () => {
-        const { AppealsPage } = await import('@/features/moderation/components/AppealsPage');
-        return { Component: AppealsPage };
-      },
-    },
+    staffPage(
+      'appeals',
+      async () => (await import('@/features/moderation/components/AppealsPage')).AppealsPage,
+    ),
     // Safety contacts and their monthly check (S1-E10-13b): support, admin and owner act.
-    {
-      path: 'safety-contacts',
-      lazy: async () => {
-        const { SafetyContactsAdminPage } =
-          await import('@/features/safety/components/SafetyContactsAdminPage');
-        return { Component: SafetyContactsAdminPage };
-      },
-    },
+    staffPage(
+      'safety-contacts',
+      async () =>
+        (await import('@/features/safety/components/SafetyContactsAdminPage'))
+          .SafetyContactsAdminPage,
+    ),
     // Writers' hub content (GAPS-12c): the writing prompts, kept by staff with the contests area.
-    {
-      path: 'hub',
-      lazy: async () => {
-        const { StaffHubPage } = await import('@/features/hub/components/staff/StaffHubPage');
-        return { Component: StaffHubPage };
-      },
-    },
+    staffPage(
+      'hub',
+      async () => (await import('@/features/hub/components/staff/StaffHubPage')).StaffHubPage,
+    ),
     // Contests (S1-E11-15; CONTESTS-13b1): owner and admin; the list and one contest's editor.
-    {
-      path: 'contests',
-      lazy: async () => {
-        const { StaffContestsPage } =
-          await import('@/features/contests/components/staff/StaffContestsPage');
-        return { Component: StaffContestsPage };
-      },
-    },
-    {
-      path: 'contests/:contestId',
-      lazy: async () => {
-        const { ContestEditorPage } =
-          await import('@/features/contests/components/staff/ContestEditorPage');
-        return { Component: ContestEditorPage };
-      },
-    },
+    staffPage(
+      'contests',
+      async () =>
+        (await import('@/features/contests/components/staff/StaffContestsPage')).StaffContestsPage,
+    ),
+    staffPage(
+      'contests/:contestId',
+      async () =>
+        (await import('@/features/contests/components/staff/ContestEditorPage')).ContestEditorPage,
+    ),
     // Sponsors (S1-E12-02; SPONSORS-b2): owner and admin; campaigns, the review queue, sponsors
     // and what we never advertise, and one campaign's editor ("new" starts one).
-    {
-      path: 'sponsors',
-      lazy: async () => {
-        const { StaffSponsorsPage } =
-          await import('@/features/sponsors/components/staff/StaffSponsorsPage');
-        return { Component: StaffSponsorsPage };
-      },
-    },
-    {
-      path: 'sponsors/campaigns/:campaignId',
-      lazy: async () => {
-        const { CampaignEditorPage } =
-          await import('@/features/sponsors/components/staff/CampaignEditorPage');
-        return { Component: CampaignEditorPage };
-      },
-    },
+    staffPage(
+      'sponsors',
+      async () =>
+        (await import('@/features/sponsors/components/staff/StaffSponsorsPage')).StaffSponsorsPage,
+    ),
+    staffPage(
+      'sponsors/campaigns/:campaignId',
+      async () =>
+        (await import('@/features/sponsors/components/staff/CampaignEditorPage'))
+          .CampaignEditorPage,
+    ),
     // The website CMS (S1-E11-06, S1-E11-10, S1-E11-12): owner and admin; the area picks the tab.
-    {
-      path: 'website/:area?',
-      lazy: async () => {
-        const { WebsiteAdminPage } =
-          await import('@/features/website/components/staff/WebsiteAdminPage');
-        return { Component: WebsiteAdminPage };
-      },
-    },
+    staffPage(
+      'website/:area?',
+      async () =>
+        (await import('@/features/website/components/staff/WebsiteAdminPage')).WebsiteAdminPage,
+    ),
     // The page builder (S1-E11-34): landing pages for anyone holding the landing_pages area.
-    {
-      path: 'landing-pages',
-      lazy: async () => {
-        const { LandingPagesAdminPage } =
-          await import('@/features/landing-pages/components/staff/LandingPagesAdminPage');
-        return { Component: LandingPagesAdminPage };
-      },
-    },
+    staffPage(
+      'landing-pages',
+      async () =>
+        (await import('@/features/landing-pages/components/staff/LandingPagesAdminPage'))
+          .LandingPagesAdminPage,
+    ),
     // Content settings, markets and languages (S1-E11-03, S1-E11-05): owner and admin.
-    {
-      path: 'settings',
-      lazy: async () => {
-        const { SettingsPage } = await import('@/features/settings/components/SettingsPage');
-        return { Component: SettingsPage };
-      },
-    },
+    staffPage(
+      'settings',
+      async () => (await import('@/features/settings/components/SettingsPage')).SettingsPage,
+    ),
     // Staff roles and permissions (S1-E2-07a), now inside the shell.
-    {
-      path: 'roles',
-      lazy: async () => {
-        const { StaffRolesPage } = await import('@/features/staff/components/StaffRolesPage');
-        return { Component: StaffRolesPage };
-      },
-    },
+    staffPage(
+      'roles',
+      async () => (await import('@/features/staff/components/StaffRolesPage')).StaffRolesPage,
+    ),
     // Users: the Accounts tab, one account, and the Invites tab (S1-E11-02; Invites from
     // S1-E11-17, owner and admin). The old /staff/invites address still works.
     // The on-call rota for removal orders (S1-E10-09): owner and admin edit, moderators and
     // support see who is on call.
-    {
-      path: 'on-call',
-      lazy: async () => {
-        const { OnCallRotaPage } = await import('@/features/moderation/components/OnCallRotaPage');
-        return { Component: OnCallRotaPage };
-      },
-    },
-    {
-      path: 'users',
-      lazy: async () => {
-        const { UsersPage } = await import('@/features/staff/components/users/UsersPage');
-        return { Component: UsersPage };
-      },
-    },
+    staffPage(
+      'on-call',
+      async () => (await import('@/features/moderation/components/OnCallRotaPage')).OnCallRotaPage,
+    ),
+    staffPage(
+      'users',
+      async () => (await import('@/features/staff/components/users/UsersPage')).UsersPage,
+    ),
     // Manual age checks (S1-E2-08b): owner, admin and moderator.
-    {
-      path: 'users/age-checks',
-      lazy: async () => {
-        const { ManualAgeChecksPage } =
-          await import('@/features/staff/components/age-checks/ManualAgeChecksPage');
-        return { Component: ManualAgeChecksPage };
-      },
-    },
+    staffPage(
+      'users/age-checks',
+      async () =>
+        (await import('@/features/staff/components/age-checks/ManualAgeChecksPage'))
+          .ManualAgeChecksPage,
+    ),
     // The waiting list (WAITLIST-1): owner and admin let people in.
-    {
-      path: 'waitlist',
-      lazy: async () => {
-        const { StaffWaitlistPage } =
-          await import('@/features/staff/components/waitlist/StaffWaitlistPage');
-        return { Component: StaffWaitlistPage };
-      },
-    },
-    {
-      path: 'users/invites',
-      lazy: async () => {
-        const { InvitesPage } = await import('@/features/staff/components/invites/InvitesPage');
-        return { Component: InvitesPage };
-      },
-    },
-    {
-      path: 'users/:userId',
-      lazy: async () => {
-        const { AccountPage } = await import('@/features/staff/components/users/AccountPage');
-        return { Component: AccountPage };
-      },
-    },
+    staffPage(
+      'waitlist',
+      async () =>
+        (await import('@/features/staff/components/waitlist/StaffWaitlistPage')).StaffWaitlistPage,
+    ),
+    staffPage(
+      'users/invites',
+      async () => (await import('@/features/staff/components/invites/InvitesPage')).InvitesPage,
+    ),
+    staffPage(
+      'users/:userId',
+      async () => (await import('@/features/staff/components/users/AccountPage')).AccountPage,
+    ),
     { path: 'invites', element: <Navigate to="/staff/users/invites" replace /> },
     // Every story (S1-E11-07): owner, admin, moderator and support; one story's page beside it.
-    {
-      path: 'stories',
-      lazy: async () => {
-        const { StaffStoriesPage } =
-          await import('@/features/staff/components/stories/StaffStoriesPage');
-        return { Component: StaffStoriesPage };
-      },
-    },
-    {
-      path: 'stories/:storyId',
-      lazy: async () => {
-        const { StaffStoryPage } =
-          await import('@/features/staff/components/stories/StaffStoryPage');
-        return { Component: StaffStoryPage };
-      },
-    },
+    staffPage(
+      'stories',
+      async () =>
+        (await import('@/features/staff/components/stories/StaffStoriesPage')).StaffStoriesPage,
+    ),
+    staffPage(
+      'stories/:storyId',
+      async () =>
+        (await import('@/features/staff/components/stories/StaffStoryPage')).StaffStoryPage,
+    ),
     // Data requests (S1-E11-09; ADMIN-2c1): owner, admin and support; a new one and one request.
-    {
-      path: 'data-requests',
-      lazy: async () => {
-        const { StaffDataRequestsPage } =
-          await import('@/features/data-requests/components/staff/StaffDataRequestsPage');
-        return { Component: StaffDataRequestsPage };
-      },
-    },
-    {
-      path: 'data-requests/new',
-      lazy: async () => {
-        const { NewDataRequestPage } =
-          await import('@/features/data-requests/components/staff/NewDataRequestPage');
-        return { Component: NewDataRequestPage };
-      },
-    },
-    {
-      path: 'data-requests/:requestId',
-      lazy: async () => {
-        const { StaffDataRequestPage } =
-          await import('@/features/data-requests/components/staff/StaffDataRequestPage');
-        return { Component: StaffDataRequestPage };
-      },
-    },
+    staffPage(
+      'data-requests',
+      async () =>
+        (await import('@/features/data-requests/components/staff/StaffDataRequestsPage'))
+          .StaffDataRequestsPage,
+    ),
+    staffPage(
+      'data-requests/new',
+      async () =>
+        (await import('@/features/data-requests/components/staff/NewDataRequestPage'))
+          .NewDataRequestPage,
+    ),
+    staffPage(
+      'data-requests/:requestId',
+      async () =>
+        (await import('@/features/data-requests/components/staff/StaffDataRequestPage'))
+          .StaffDataRequestPage,
+    ),
     // Stories › Featured: the ranking and the picks for Featured this week (S1-E5-10): owner and
     // admin.
-    {
-      path: 'featured',
-      lazy: async () => {
-        const { FeaturedPage } = await import('@/features/staff/components/featured/FeaturedPage');
-        return { Component: FeaturedPage };
-      },
-    },
+    staffPage(
+      'featured',
+      async () => (await import('@/features/staff/components/featured/FeaturedPage')).FeaturedPage,
+    ),
     // Classics: add, check and publish public-domain works (S1-E11-16): owner and admin.
-    {
-      path: 'classics',
-      lazy: async () => {
-        const { ClassicsPage } = await import('@/features/staff/components/classics/ClassicsPage');
-        return { Component: ClassicsPage };
-      },
-    },
+    staffPage(
+      'classics',
+      async () => (await import('@/features/staff/components/classics/ClassicsPage')).ClassicsPage,
+    ),
     // Schools › Verify teachers (S1-E2-11): owner, admin and moderators with the permission.
-    {
-      path: 'schools/teachers',
-      lazy: async () => {
-        const { TeacherChecksPage } =
-          await import('@/features/staff/components/schools/TeacherChecksPage');
-        return { Component: TeacherChecksPage };
-      },
-    },
+    staffPage(
+      'schools/teachers',
+      async () =>
+        (await import('@/features/staff/components/schools/TeacherChecksPage')).TeacherChecksPage,
+    ),
     // Schools › Class spaces (bundle CLASSES, part d; S1-E8-11 criterion 10): the same access.
-    {
-      path: 'schools/classes',
-      lazy: async () => {
-        const { ClassSpacesPage } =
-          await import('@/features/staff/components/schools/ClassSpacesPage');
-        return { Component: ClassSpacesPage };
-      },
-    },
+    staffPage(
+      'schools/classes',
+      async () =>
+        (await import('@/features/staff/components/schools/ClassSpacesPage')).ClassSpacesPage,
+    ),
     // Schools › Certificates (bundle CLASSES, part e; S1-E8-12 criterion 7): the same access.
-    {
-      path: 'schools/certificates',
-      lazy: async () => {
-        const { StaffCertificatesPage } =
-          await import('@/features/staff/components/schools/StaffCertificatesPage');
-        return { Component: StaffCertificatesPage };
-      },
-    },
+    staffPage(
+      'schools/certificates',
+      async () =>
+        (await import('@/features/staff/components/schools/StaffCertificatesPage'))
+          .StaffCertificatesPage,
+    ),
     // Schools › Class points (bundle CLASS-POINTS; S1-E8-16): flags for the moderation team.
-    {
-      path: 'schools/points',
-      lazy: async () => {
-        const { StaffClassPointsPage } =
-          await import('@/features/class-points/components/staff/StaffClassPointsPage');
-        return { Component: StaffClassPointsPage };
-      },
-    },
+    staffPage(
+      'schools/points',
+      async () =>
+        (await import('@/features/class-points/components/staff/StaffClassPointsPage'))
+          .StaffClassPointsPage,
+    ),
     // The March test numbers (S1-E15-02): owner and admin; moderators see a pointer to the queue.
-    {
-      path: 'metrics',
-      lazy: async () => {
-        const { MarchNumbersPage } =
-          await import('@/features/staff/components/metrics/MarchNumbersPage');
-        return { Component: MarchNumbersPage };
-      },
-    },
+    staffPage(
+      'metrics',
+      async () =>
+        (await import('@/features/staff/components/metrics/MarchNumbersPage')).MarchNumbersPage,
+    ),
     // The app's logs: calls, failures and crashes, for owner and admin (LOGS-1).
-    {
-      path: 'logs',
-      lazy: async () => {
-        const { LogsPage } = await import('@/features/staff/components/logs/LogsPage');
-        return { Component: LogsPage };
-      },
-    },
+    staffPage(
+      'logs',
+      async () => (await import('@/features/staff/components/logs/LogsPage')).LogsPage,
+    ),
     // The audit log: search and CSV export for owner and admin (S1-E11-01).
-    {
-      path: 'audit-log',
-      lazy: async () => {
-        const { AuditLogPage } = await import('@/features/staff/components/AuditLogPage');
-        return { Component: AuditLogPage };
-      },
-    },
+    staffPage(
+      'audit-log',
+      async () => (await import('@/features/staff/components/AuditLogPage')).AuditLogPage,
+    ),
   ],
 };
 
