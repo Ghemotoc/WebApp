@@ -12,6 +12,7 @@ import { Link } from 'react-router';
 import { MetaLine } from '@/components/ui/MetaLine';
 import { timeAgo } from '@/features/comments/lib/timeAgo';
 import { dateLocaleFor } from '@/lib/romania-time';
+import { chapterPhrase } from '@/lib/chapter-kinds';
 
 import type { DraftCardData } from '../api/discoverCards';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
@@ -27,7 +28,12 @@ export function DraftCard({ draft }: { draft: DraftCardData }) {
   const editorAddress = `/write/s/${encodeURIComponent(draft.storySlug)}/c/${draft.chapterCode}`;
   // Step 1: the title, or "Chapter n, untitled" while the writer hasn't given one.
   const title =
-    draft.title.trim() === '' ? t('cards.untitled', { number: draft.number }) : draft.title;
+    draft.title.trim() === ''
+      ? chapterPhrase(t, draft.kindPlace, {
+          numbered: 'cards.untitled',
+          named: 'cards.untitledNamed',
+        })
+      : draft.title;
   // Step 2: the facts, with the words counted the reader's way.
   const words = t('cards.words', {
     count: draft.wordCount,

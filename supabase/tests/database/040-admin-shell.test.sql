@@ -93,8 +93,10 @@ select results_eq(
   $$ values ('data_requests', 'act'), ('on_call_rota', 'view'), ('reveal_email', 'act'), ('safety_contacts', 'act'), ('stories', 'view'), ('support_tickets', 'act'), ('users', 'view') $$,
   'support sees users, stories and the on-call rota to view, and acts on data requests, revealing an email, the safety contacts (S1-E10-13b) and support tickets (S1-E11-13)');
 select pg_temp.sign_in_as((select editor from ids));
-select is_empty($$ select * from public.my_staff_areas() $$,
-  'a content editor has no area yet (decided 17 Oct 2026, 19:19)');
+select results_eq(
+  $$ select area, access from public.my_staff_areas() order by area $$,
+  $$ values ('guides', 'act') $$,
+  'a content editor writes and reviews guides only (Robert, 28 Nov 2026; GUIDES-1), and publishes nothing');
 
 /* ---------- 3. Sessions end after 12 hours ---------- */
 

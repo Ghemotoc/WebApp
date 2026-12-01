@@ -304,5 +304,42 @@
   "undo": {
     "undo": "Undo",
     "failed": "That couldn’t be undone. Try again from the page."
+  },
+  "chapterKinds": {
+    "numbered": "Chapter {{number}}",
+    "names": {
+      "chapter": "Chapter",
+      "prologue": "Prologue",
+      "epilogue": "Epilogue",
+      "foreword": "Foreword",
+      "preface": "Preface",
+      "introduction": "Introduction",
+      "afterword": "Afterword",
+      "authors_note": "Author’s note",
+      "appendix": "Appendix",
+      "notes": "Notes",
+      "glossary": "Glossary",
+      "acknowledgements": "Acknowledgements",
+      "references": "References",
+      "part": "Part",
+      "interlude": "Interlude"
+    },
+    "inSentence": {
+      "chapter": "the chapter",
+      "prologue": "the prologue",
+      "epilogue": "the epilogue",
+      "foreword": "the foreword",
+      "preface": "the preface",
+      "introduction": "the introduction",
+      "afterword": "the afterword",
+      "authors_note": "the author’s note",
+      "appendix": "the appendix",
+      "notes": "the notes",
+      "glossary": "the glossary",
+      "acknowledgements": "the acknowledgements",
+      "references": "the references",
+      "part": "the part",
+      "interlude": "the interlude"
+    }
   }
 }

@@ -10,8 +10,20 @@
  */
 import { z } from 'zod';
 
-/** The four kinds of website content, one store table for all of them. */
-export const websiteContentKinds = ['home_page', 'notice', 'help_page', 'question'] as const;
+/**
+ * The kinds of website content, one store table for all of them: the four pages of S1-E11-06,
+ * 10 and 12, then writing guides with their areas and authors (GUIDES-1; their shapes are in
+ * src/schemas/guides.ts).
+ */
+export const websiteContentKinds = [
+  'home_page',
+  'notice',
+  'help_page',
+  'question',
+  'guide',
+  'guide_area',
+  'guide_author',
+] as const;
 export type WebsiteContentKind = (typeof websiteContentKinds)[number];
 
 /**

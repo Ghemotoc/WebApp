@@ -20,12 +20,13 @@ import { Link } from 'react-router';
 
 import { Notice } from '@/components/ui/Notice';
 import { Select } from '@/components/ui/Select';
+import { chapterPhrase } from '@/lib/chapter-kinds';
 
 import { libraryShelves, type LibraryShelf } from '../api/library';
 import { useStoryLibraryState } from '../hooks/useStoryLibraryState';
 import { AddToReadingList } from './AddToReadingList';
 import { FinishedThanksButton } from './FinishedThanksButton';
-import { continueAddress, continueChapterNumber } from '../lib/places';
+import { continueAddress, continueChapterPlace } from '../lib/places';
 import { useLibraryTranslation } from '../registerLibraryTranslations';
 
 /** The value the drop-down uses for "not in your library". */
@@ -102,8 +103,10 @@ export function StoryReadButton({
     );
   }
   // Step 2: anyone else carries on where they stopped; the name says which chapter.
-  const number = continueChapterNumber(place);
-  const continueName = t('continueChapter', { number });
+  const continueName = chapterPhrase(t, continueChapterPlace(place), {
+    numbered: 'continueChapter',
+    named: 'continueChapterNamed',
+  });
   return (
     <Link
       to={continueAddress(storySlug, place)}

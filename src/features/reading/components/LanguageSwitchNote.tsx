@@ -16,6 +16,8 @@ import { useEffect, type CSSProperties } from 'react';
 import { blockAtOrBefore } from '../lib/languageSwitchPlace';
 import { useEditionsTranslation } from '../registerEditionsTranslations';
 
+import { chapterPhrase, type ChapterKindPlace } from '@/lib/chapter-kinds';
+
 /** How long, in milliseconds, to keep at it before giving up, whatever happens. */
 const mostTimeToTry = 4000;
 
@@ -127,8 +129,8 @@ function useBackToParagraph(block: number | null) {
 
 /** What the note needs. */
 export interface LanguageSwitchNoteProps {
-  /** The chapter's number, for "You stay on chapter n." */
-  chapterNumber: number;
+  /** The chapter's kind and number, for "You stay on chapter n." or "on the prologue". */
+  chapter: ChapterKindPlace;
   /** The paragraph to go back to, or null for the top of the chapter. */
   block: number | null;
   /** The paper's width, so the note lines up with it. */
@@ -140,7 +142,7 @@ export interface LanguageSwitchNoteProps {
  *
  * @returns the information notice
  */
-export function LanguageSwitchNote({ chapterNumber, block, style }: LanguageSwitchNoteProps) {
+export function LanguageSwitchNote({ chapter, block, style }: LanguageSwitchNoteProps) {
   const { t } = useEditionsTranslation();
   useBackToParagraph(block);
   return (
@@ -150,7 +152,7 @@ export function LanguageSwitchNote({ chapterNumber, block, style }: LanguageSwit
         role="status"
         className="rounded-field border border-(--info-border) bg-(--info-bg) p-4 type-body text-(--info-text)"
       >
-        {t('staysOnChapter', { number: chapterNumber })}
+        {chapterPhrase(t, chapter, { numbered: 'staysOnChapter', named: 'staysOnChapterNamed' })}
       </div>
     </div>
   );

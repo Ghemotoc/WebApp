@@ -20,6 +20,7 @@ import { embedViewsFromJson, type EmbedView } from '@/features/embeds/api/embeds
 import { pictureViewsFromJson, type PictureView } from '@/features/pictures/api/pictures';
 import { chapterLayoutOf, type ChapterLayout } from '@/features/writing/api/chapters';
 import type { Json } from '@/lib/database.types';
+import { chapterKindOf, type ChapterKind } from '@/lib/chapter-kinds';
 import type { AppSupabaseClient } from '@/lib/supabase';
 import { readStoredCast, type CastMember } from '@/schemas/playCast';
 
@@ -47,6 +48,9 @@ export interface MissingTranslation {
 /** The story's next scheduled chapter (CALM-6). */
 export interface NextChapter {
   number: number;
+  /** CHAPTER-KINDS: its kind, and its number among chapters only (null for a prologue). */
+  kind: ChapterKind;
+  kindNumber: number | null;
   scheduledFor: string;
   /** It is the chapter the writer marked as the last: "Last chapter Thursday". */
   isLast: boolean;
@@ -55,6 +59,9 @@ export interface NextChapter {
 /** The database's JSON for the next scheduled chapter. */
 export interface NextChapterRow {
   number: number;
+  /** CHAPTER-KINDS: missing from answers saved before it. */
+  kind?: string;
+  kind_number?: number | null;
   scheduled_for: string;
   is_last: boolean;
 }
@@ -67,7 +74,14 @@ export interface NextChapterRow {
  */
 export function nextChapterFrom(row: NextChapterRow | null | undefined): NextChapter | null {
   if (row === null || row === undefined) return null;
-  return { number: row.number, scheduledFor: row.scheduled_for, isLast: row.is_last };
+  return {
+    number: row.number,
+    kind: chapterKindOf(row.kind),
+    // An answer saved before CHAPTER-KINDS numbered every chapter, so its number still holds.
+    kindNumber: row.kind === undefined ? row.number : (row.kind_number ?? null),
+    scheduledFor: row.scheduled_for,
+    isLast: row.is_last,
+  };
 }
 
 /** One chapter as the reader shows it. */
@@ -97,6 +111,18 @@ export interface ReaderChapter {
    * null while no chapter is marked, and readers then see "Chapter 14" only.
    */
   lastChapterNumber: number | null;
+  /**
+   * CHAPTER-KINDS: what the chapter is (chapter, prologue, epilogue, …), its number among chapters
+   * only (null for the unnamed kinds), and the marked last chapter counted the same way, so a
+   * prologue leaves chapter one as "Chapter 1 of 12". number and lastChapterNumber stay places
+   * among everything readers can open, for the arrows and the end of the story.
+   */
+  kind: ChapterKind;
+  kindNumber: number | null;
+  lastKindNumber: number | null;
+  /** CHAPTER-KINDS: what the next chapter is, for "Next: Chapter 2" or "Next: Epilogue". */
+  nextKind: ChapterKind;
+  nextKindNumber: number | null;
   /** CALM-6: the next scheduled chapter, for "Next chapter Thursday"; null when none is. */
   nextChapter: NextChapter | null;
   previousCode: string | null;
@@ -167,6 +193,12 @@ interface ChapterRow {
   total: number;
   /** CALM-6: missing from answers saved before it (prefetch caches). */
   last_chapter_number?: number | null;
+  /** CHAPTER-KINDS: missing from answers saved before it. */
+  kind?: string;
+  kind_number?: number | null;
+  last_kind_number?: number | null;
+  next_kind?: string | null;
+  next_kind_number?: number | null;
   next_chapter?: NextChapterRow | null;
   previous_code: string | null;
   next_code: string | null;
@@ -203,10 +235,51 @@ interface MissingChapterRow {
   original: { slug: string; language_code: string; code: string; title: string | null };
   translated_through: number;
   last_chapter_number?: number | null;
+  kind?: string;
+  kind_number?: number | null;
+  last_kind_number?: number | null;
   translator_name: string | null;
   previous_number: number | null;
   previous_code: string | null;
   editions?: unknown;
+}
+
+/**
+ * The chapter's kind and its numbers among chapters only (CHAPTER-KINDS). An answer saved before
+ * the kinds (a prefetch cache) numbered every chapter, so its own numbers still hold.
+ *
+ * @param row - get_chapter()'s answer, either shape
+ * @returns kind, kindNumber and lastKindNumber
+ */
+function kindFactsFrom(
+  row: Pick<
+    ChapterRow,
+    'kind' | 'kind_number' | 'last_kind_number' | 'number' | 'last_chapter_number'
+  >,
+): Pick<ReaderChapter, 'kind' | 'kindNumber' | 'lastKindNumber'> {
+  if (row.kind === undefined) {
+    return {
+      kind: 'chapter',
+      kindNumber: row.number,
+      lastKindNumber: row.last_chapter_number ?? null,
+    };
+  }
+  return {
+    kind: chapterKindOf(row.kind),
+    kindNumber: row.kind_number ?? null,
+    lastKindNumber: row.last_kind_number ?? null,
+  };
+}
+
+/**
+ * What the next chapter is (CHAPTER-KINDS); an answer saved before the kinds counts every chapter.
+ *
+ * @param row - get_chapter()'s answer
+ * @returns nextKind and nextKindNumber
+ */
+function nextKindFrom(row: ChapterRow): Pick<ReaderChapter, 'nextKind' | 'nextKindNumber'> {
+  if (row.kind === undefined) return { nextKind: 'chapter', nextKindNumber: row.number + 1 };
+  return { nextKind: chapterKindOf(row.next_kind), nextKindNumber: row.next_kind_number ?? null };
 }
 
 /** The story part of an answer, in the app's shape. */
@@ -237,6 +310,9 @@ function missingChapterFrom(row: MissingChapterRow): ReaderChapter {
     number: row.number,
     total: row.total,
     lastChapterNumber: row.last_chapter_number ?? null,
+    ...kindFactsFrom(row),
+    nextKind: 'chapter',
+    nextKindNumber: null,
     nextChapter: null,
     previousCode: row.previous_code,
     nextCode: null,
@@ -339,6 +415,8 @@ function chapterFactsFrom(
     number: row.number,
     total: row.total,
     lastChapterNumber: row.last_chapter_number ?? null,
+    ...kindFactsFrom(row),
+    ...nextKindFrom(row),
     nextChapter: nextChapterFrom(row.next_chapter),
     previousCode: row.previous_code,
     nextCode: row.next_code,

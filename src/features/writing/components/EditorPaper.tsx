@@ -25,9 +25,11 @@
 import { EditorContent, type Editor } from '@tiptap/react';
 import { useRef, type RefObject } from 'react';
 
+import { chapterHeading } from '@/lib/chapter-kinds';
 import { MAXIMUM_CHAPTER_TITLE_LENGTH } from '@/schemas/chapter';
 
 import type { SaveState } from '../hooks/useAutosave';
+import type { ChapterKindState } from '../hooks/useChapterKind';
 import type { ChapterLayoutState } from '../hooks/useChapterLayout';
 import type { FootnoteEditing } from '../hooks/useFootnoteEditing';
 import type { PoemAlignment } from '../api/chapters';
@@ -39,6 +41,7 @@ import { useEditorTranslation } from '../registerEditorTranslations';
 
 import { EditorFootnoteList } from './EditorFootnoteList';
 import { FootnoteNotePanel } from './FootnoteNotePanel';
+import { KindChoice } from './KindChoice';
 import { LayoutChoice } from './LayoutChoice';
 import { PlayBlockTag } from './PlayBlockTag';
 import { PlayNameSuggestions } from './PlayNameSuggestions';
@@ -48,7 +51,6 @@ import { languageAttributes } from '@/lib/text-direction';
 /** What the paper needs. */
 export interface EditorPaperProps {
   chapterId: string;
-  chapterNumber: number;
   title: string;
   onTitleChange: (value: string) => void;
   /** Leaving the title saves at once, as leaving the text does. */
@@ -56,6 +58,8 @@ export interface EditorPaperProps {
   editor: Editor | null;
   /** The chapter's layout and its change (useChapterLayout). */
   layout: ChapterLayoutState;
+  /** The chapter's kind and its change (useChapterKind, CHAPTER-KINDS). */
+  kind: ChapterKindState;
   /** How a poem's lines sit (usePoemAlignment), read only while the layout is Poem. */
   poemAlignment: PoemAlignment;
   wordCount: number;
@@ -167,9 +171,12 @@ export function EditorPaper(props: EditorPaperProps) {
     <div className="rounded-card bg-story-paper px-4 py-8 text-ink sm:px-8 sm:py-12 lg:px-16">
       <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
         <p className="m-0 type-meta text-ink-muted">
-          {t('chapterNumber', { number: props.chapterNumber })}
+          {chapterHeading(t, { kind: props.kind.kind, kindNumber: props.kind.numberAsChapter })}
         </p>
-        <LayoutChoice {...props.layout} />
+        <div className="flex flex-wrap items-center gap-4">
+          <KindChoice {...props.kind} />
+          <LayoutChoice {...props.layout} />
+        </div>
       </div>
       <ChapterTitleField {...props} />
       <div

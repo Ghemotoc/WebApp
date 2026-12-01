@@ -343,7 +343,11 @@ function AfterLanguageSwitch(props: { chapter: ReaderChapter; look: ReadingLook 
   const style = { maxWidth: `calc(${look.columnWidth}px + 2 * var(--reading-page-pad))` };
   return (
     <Suspense fallback={null}>
-      <LanguageSwitchNote chapterNumber={chapter.number} block={change.block} style={style} />
+      <LanguageSwitchNote
+        chapter={{ kind: chapter.kind, kindNumber: chapter.kindNumber }}
+        block={change.block}
+        style={style}
+      />
     </Suspense>
   );
 }

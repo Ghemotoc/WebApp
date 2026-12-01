@@ -13,8 +13,10 @@
  * - Publishing (S1-E3-03): publish_chapter, update_published_chapter, unpublish_chapter,
  *   schedule_chapter(code, publish_at, as_last) and cancel_schedule, each answering
  *   {outcome: ok | …}. The last-chapter mark (CALM-6) is in lastChapter.ts.
+ * - The kind (CHAPTER-KINDS): set_chapter_kind(code, kind) → ok | unknown_kind | not_found.
  * Readers never read these rows: they go through get_chapter() (S1-E4-01a, ADR 0004).
  */
+import { chapterKindOf, type ChapterKind } from '@/lib/chapter-kinds';
 import type { Database } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
 import type { ChapterDraftInput } from '@/schemas/chapter';
@@ -44,6 +46,13 @@ export interface MyChapter {
   layout: ChapterLayout;
   /** How a poem's lines sit: left, indents kept, or centre (LAYOUTS-4, board D15). */
   poemAlignment: PoemAlignment;
+  /** CHAPTER-KINDS: what the chapter is: a numbered chapter, a prologue, an epilogue, … */
+  kind: ChapterKind;
+  /**
+   * The number it has, or would have, as a chapter: the live chapters of the kind "chapter" before
+   * it, plus one. The editor says "Chapter 3" with it, or the kind's name for a prologue.
+   */
+  numberAsChapter: number;
 }
 
 /** The three layouts a chapter can have (LAYOUTS-1; the database's chapters_layout_known). */
@@ -102,13 +111,14 @@ export async function fetchMyChapter(
   const { data, error } = await client
     .from('chapters')
     .select(
-      'id, code, position, draft_title, draft_body, draft_version, draft_saved_at, status, word_count, published_title, published_body, last_published_at, scheduled_for, layout, poem_alignment, stories!inner(slug, title)',
+      'id, code, position, story_id, kind, draft_title, draft_body, draft_version, draft_saved_at, status, word_count, published_title, published_body, last_published_at, scheduled_for, layout, poem_alignment, stories!inner(slug, title)',
     )
     .eq('code', code)
     .is('deleted_at', null)
     .maybeSingle();
   if (error !== null) throw new Error(`Could not read the chapter: ${error.message}`);
   if (data === null) return null;
+  const numberAsChapter = await chapterNumberAt(client, data.story_id, data.position);
   return {
     id: data.id,
     code: data.code,
@@ -126,7 +136,60 @@ export async function fetchMyChapter(
     scheduledFor: data.scheduled_for,
     layout: chapterLayoutOf(data.layout),
     poemAlignment: poemAlignmentOf(data.poem_alignment),
+    kind: chapterKindOf(data.kind),
+    numberAsChapter,
   };
+}
+
+/**
+ * The number a chapter at a place has, or would have, as a chapter (CHAPTER-KINDS): the writer's
+ * live chapters of the kind "chapter" before it, plus one. Drafts count, as the editor numbers
+ * every live chapter.
+ *
+ * @param client - the shared Supabase client
+ * @param storyId - the story
+ * @param position - the chapter's place in it
+ * @returns the number
+ * Errors: throws with Supabase's message when the database can't be reached.
+ */
+async function chapterNumberAt(
+  client: AppSupabaseClient,
+  storyId: string,
+  position: number,
+): Promise<number> {
+  const { count, error } = await client
+    .from('chapters')
+    .select('id', { count: 'exact', head: true })
+    .eq('story_id', storyId)
+    .eq('kind', 'chapter')
+    .lt('position', position)
+    .is('deleted_at', null);
+  if (error !== null) throw new Error(`Could not number the chapter: ${error.message}`);
+  return (count ?? 0) + 1;
+}
+
+/**
+ * Changes what the writer's own chapter is: a numbered chapter, a prologue, an epilogue or another
+ * kind (CHAPTER-KINDS). The words stay as they are.
+ *
+ * @param client - the shared Supabase client
+ * @param code - the chapter's code
+ * @param kind - one of chapterKinds
+ * @returns 'ok', or 'not_found' when the writer has no live chapter of an original at that code
+ * Errors: throws when the database can't be reached or answers something unexpected.
+ */
+export async function setChapterKind(
+  client: AppSupabaseClient,
+  code: string,
+  kind: ChapterKind,
+): Promise<'ok' | 'not_found'> {
+  const { data, error } = await client.rpc('set_chapter_kind', {
+    chapter_code: code,
+    chapter_kind: kind,
+  });
+  if (error !== null) throw new Error(`Could not change the kind of chapter: ${error.message}`);
+  if (data === 'ok' || data === 'not_found') return data;
+  throw new Error(`Unexpected answer from set_chapter_kind: ${JSON.stringify(data)}`);
 }
 
 /**

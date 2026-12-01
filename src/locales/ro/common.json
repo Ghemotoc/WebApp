@@ -304,5 +304,42 @@
   "undo": {
     "undo": "Anulează",
     "failed": "Nu s-a putut anula. Încearcă din nou din pagină."
+  },
+  "chapterKinds": {
+    "numbered": "Capitolul {{number}}",
+    "names": {
+      "chapter": "Capitol",
+      "prologue": "Prolog",
+      "epilogue": "Epilog",
+      "foreword": "Cuvânt înainte",
+      "preface": "Prefață",
+      "introduction": "Introducere",
+      "afterword": "Postfață",
+      "authors_note": "Nota autorului",
+      "appendix": "Anexă",
+      "notes": "Note",
+      "glossary": "Glosar",
+      "acknowledgements": "Mulțumiri",
+      "references": "Bibliografie",
+      "part": "Parte",
+      "interlude": "Interludiu"
+    },
+    "inSentence": {
+      "chapter": "capitolul",
+      "prologue": "prologul",
+      "epilogue": "epilogul",
+      "foreword": "cuvântul înainte",
+      "preface": "prefața",
+      "introduction": "introducerea",
+      "afterword": "postfața",
+      "authors_note": "nota autorului",
+      "appendix": "anexa",
+      "notes": "notele",
+      "glossary": "glosarul",
+      "acknowledgements": "mulțumirile",
+      "references": "bibliografia",
+      "part": "partea",
+      "interlude": "interludiul"
+    }
   }
 }

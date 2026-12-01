@@ -19,6 +19,7 @@ import { useTranslation } from 'react-i18next';
 import { ButtonRow } from '@/components/ui/ButtonRow';
 import { Button } from '@/components/ui/Button';
 import { brand } from '@/config/brand';
+import { chapterPhrase } from '@/lib/chapter-kinds';
 
 import type { SharedChapter } from '../lib/sharedChapter';
 import { chapterShareLink } from '../lib/shareLink';
@@ -53,10 +54,12 @@ function ChatPreview({ chapter }: { chapter: SharedChapter }) {
           {t('dialog.previewTitle', { story: chapter.storyTitle, writer: chapter.writerName })}
         </p>
         <p className="m-0 type-body text-ink-muted">
-          {t('dialog.previewChapter', {
-            number: chapter.chapterNumber,
-            chapter: chapter.chapterTitle,
-          })}
+          {chapterPhrase(
+            t,
+            chapter.place,
+            { numbered: 'dialog.previewChapter', named: 'dialog.previewChapterNamed' },
+            { chapter: chapter.chapterTitle },
+          )}
         </p>
       </div>
       <p className="m-0 type-body text-ink-muted">{t('dialog.friendNote')}</p>
@@ -78,11 +81,12 @@ export function ShareDialog({ isOpen, onClose, chapter, wasCopied }: ShareDialog
       onClose={onClose}
       eyebrow={t('dialog.eyebrow')}
       title={t('dialog.title')}
-      description={t('dialog.subtitle', {
-        story: chapter.storyTitle,
-        number: chapter.chapterNumber,
-        chapter: chapter.chapterTitle,
-      })}
+      description={chapterPhrase(
+        t,
+        chapter.place,
+        { numbered: 'dialog.subtitle', named: 'dialog.subtitleNamed' },
+        { story: chapter.storyTitle, chapter: chapter.chapterTitle },
+      )}
       closeLabel={t('dialog.close')}
     >
       <ShareLinkRow link={link} wasCopied={wasCopied} />

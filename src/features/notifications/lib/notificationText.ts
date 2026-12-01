@@ -10,6 +10,7 @@ import type { TFunction } from 'i18next';
 
 import { commentHash } from '@/lib/comment-link';
 import { paragraphHash } from '@/lib/paragraph-link';
+import { chapterPhrase } from '@/lib/chapter-kinds';
 
 import type { AppNotification } from '../api/notifications';
 
@@ -92,7 +93,17 @@ function commentAddress(notification: AppNotification): string | null {
 function chapterOfStory(t: TFunction, notification: AppNotification): string {
   const storyTitle = notification.story?.title ?? '';
   if (notification.chapter === null) return storyTitle;
-  return t('chapterOfStory', { position: notification.chapter.position, story: storyTitle });
+  // CHAPTER-KINDS: "Chapter 3 of …" by number among chapters, or "the prologue of …".
+  const place = notification.chapter.kindPlace ?? {
+    kind: 'chapter' as const,
+    kindNumber: notification.chapter.position,
+  };
+  return chapterPhrase(
+    t,
+    place,
+    { numbered: 'chapterOfStory', named: 'chapterOfStoryNamed' },
+    { story: storyTitle },
+  );
 }
 
 /**

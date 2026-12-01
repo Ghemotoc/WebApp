@@ -8,29 +8,36 @@
  * app doesn't know how many chapters the story will have, so it says the number only.
  * Who calls it: ChapterBar, ChapterReaderHeader, ChapterNavigation, ChapterEnd, AboutThisStory
  * and the story page's chapter meta line.
- * What it calls: chapterDayWording() in src/lib/local-time.ts for the day.
+ * What it calls: chapterDayWording() in src/lib/local-time.ts for the day, and chapterHeading() in
+ * src/lib/chapter-kinds.ts for a prologue's or an epilogue's name (CHAPTER-KINDS).
  */
 import type { TFunction } from 'i18next';
 
+import { chapterHeading } from '@/lib/chapter-kinds';
 import { chapterDayWording } from '@/lib/local-time';
 
-import type { NextChapter } from '../api/chapter';
+import type { NextChapter, ReaderChapter } from '../api/chapter';
 
 /**
- * "Chapter 14 of 15" while a last chapter is marked, "Chapter 14" otherwise.
+ * "Chapter 14 of 15" while a last chapter is marked, "Chapter 14" otherwise, and the kind's name
+ * for a prologue, an epilogue and the other unnumbered kinds (CHAPTER-KINDS): "Prologue". The
+ * numbers count chapters only, so a prologue leaves chapter one as "Chapter 1 of 12".
  *
  * @param t - the reading namespace's translate function
- * @param number - the chapter's number
- * @param lastChapterNumber - the marked last chapter's number, or null
+ * @param chapter - the chapter's kind, its number among chapters and the marked last one's
  * @returns the text
  */
 export function chapterPlaceText(
   t: TFunction<'reading'>,
-  number: number,
-  lastChapterNumber: number | null,
+  chapter: Pick<ReaderChapter, 'kind' | 'kindNumber' | 'lastKindNumber'>,
 ): string {
-  if (lastChapterNumber === null) return t('reader.kickerNumberOnly', { number });
-  return t('reader.kicker', { number, total: lastChapterNumber });
+  // Step 1: a prologue, an epilogue and the rest are named, never numbered.
+  if (chapter.kind !== 'chapter' || chapter.kindNumber === null) return chapterHeading(t, chapter);
+  // Step 2: a chapter, with "of N" only once the writer marked the last one (CALM-6).
+  if (chapter.lastKindNumber === null) {
+    return t('reader.kickerNumberOnly', { number: chapter.kindNumber });
+  }
+  return t('reader.kicker', { number: chapter.kindNumber, total: chapter.lastKindNumber });
 }
 
 /**

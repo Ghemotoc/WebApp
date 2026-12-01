@@ -16,6 +16,12 @@ import {
 } from '@/features/discovery/api/storyLists';
 import type { Database } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
+import {
+  chapterKindOf,
+  kindPlaceFromRow,
+  type ChapterKindPlace,
+  type ChapterKindPlaceOf,
+} from '@/lib/chapter-kinds';
 
 /** The three shelves, generated from the database's enum. */
 export type LibraryShelf = Database['public']['Enums']['library_shelf'];
@@ -34,12 +40,16 @@ export interface StoryPlace {
   total: number;
   /** CALM-6: the marked last chapter's number for "of N", or null (then "Chapter n" only). */
   lastChapterNumber: number | null;
+  /** CHAPTER-KINDS: the chapter's kind and its numbers among chapters, for "Prologue" or "chapter 3". */
+  kindPlace: ChapterKindPlaceOf;
   /** How far through that chapter, 0 to 100. */
   percent: number;
   deviceKind: DeviceKind;
   savedAt: string;
   /** The chapter after it, or null at the last one. */
   nextCode: string | null;
+  /** CHAPTER-KINDS: the next chapter's kind and number among chapters, or null at the last one. */
+  nextKindPlace: ChapterKindPlace | null;
 }
 
 /** A story to continue, with the place. */
@@ -64,6 +74,8 @@ export interface CardPlace {
   number: number;
   total: number;
   lastChapterNumber: number | null;
+  /** CHAPTER-KINDS: the chapter's kind and its numbers among chapters. */
+  kindPlace: ChapterKindPlaceOf;
   /** A chapter came out after the reader's place was saved (design books item 16). */
   hasNewChapter: boolean;
 }
@@ -100,10 +112,31 @@ export interface PlaceRow {
   total: number;
   /** CALM-6: missing from answers saved before it. */
   last_chapter_number?: number | null;
+  /** CHAPTER-KINDS: missing from answers saved before it. */
+  kind?: string | null;
+  kind_number?: number | null;
+  last_kind_number?: number | null;
+  next_kind?: string | null;
+  next_kind_number?: number | null;
   percent: number;
   device_kind: DeviceKind;
   saved_at: string;
   next_code: string | null;
+}
+
+/**
+ * The next chapter's kind and number. An answer saved before CHAPTER-KINDS has no kind, so the
+ * next chapter counts as the chapter after the place's own number.
+ *
+ * @param row - from latest_place_json()
+ * @returns the next chapter's kind and number, or null when there is none
+ */
+function nextKindPlaceFrom(row: PlaceRow): ChapterKindPlace | null {
+  if (row.next_code === null) return null;
+  if (row.next_kind === undefined || row.next_kind === null) {
+    return { kind: 'chapter', kindNumber: row.number + 1 };
+  }
+  return { kind: chapterKindOf(row.next_kind), kindNumber: row.next_kind_number ?? null };
 }
 
 /**
@@ -118,10 +151,15 @@ export function toPlace(row: PlaceRow): StoryPlace {
     number: row.number,
     total: row.total,
     lastChapterNumber: row.last_chapter_number ?? null,
+    kindPlace: kindPlaceFromRow(row, {
+      number: row.number,
+      lastChapterNumber: row.last_chapter_number ?? null,
+    }),
     percent: row.percent,
     deviceKind: row.device_kind,
     savedAt: row.saved_at,
     nextCode: row.next_code,
+    nextKindPlace: nextKindPlaceFrom(row),
   };
 }
 
@@ -130,6 +168,9 @@ interface CardPlaceRow {
   number: number;
   total: number;
   last_chapter_number?: number | null;
+  kind?: string | null;
+  kind_number?: number | null;
+  last_kind_number?: number | null;
   has_new_chapter?: boolean;
 }
 
@@ -146,6 +187,10 @@ function toCardPlaces(rows: Record<string, CardPlaceRow>): Record<string, CardPl
       number: row.number,
       total: row.total,
       lastChapterNumber: row.last_chapter_number ?? null,
+      kindPlace: kindPlaceFromRow(row, {
+        number: row.number,
+        lastChapterNumber: row.last_chapter_number ?? null,
+      }),
       hasNewChapter: row.has_new_chapter === true,
     };
   }

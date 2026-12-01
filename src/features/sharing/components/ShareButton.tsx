@@ -15,6 +15,7 @@ import { lazy, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
+import { chapterPhrase } from '@/lib/chapter-kinds';
 import type { ChapterAddress } from '../api/sharing';
 import { copyText } from '../lib/clipboard';
 import type { SharedChapter } from '../lib/sharedChapter';
@@ -74,7 +75,10 @@ export function ShareButton({ chapter }: { chapter: SharedChapter }) {
       <Button
         variant="secondary"
         aria-haspopup="dialog"
-        aria-label={t('button.buttonLabel', { number: chapter.chapterNumber })}
+        aria-label={chapterPhrase(t, chapter.place, {
+          numbered: 'button.buttonLabel',
+          named: 'button.buttonLabelNamed',
+        })}
         onClick={() => void share()}
       >
         {t('button.button')}

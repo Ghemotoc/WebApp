@@ -24,6 +24,7 @@ import { Link } from 'react-router';
 import { ChapterClassPointsWhenNear } from '@/features/class-points/components/ChapterClassPointsWhenNear';
 import { ReportButton } from '@/features/reporting/components/ReportButton';
 import { ShareButtonWhenNear } from '@/features/sharing/components/ShareButtonWhenNear';
+import { chapterPhrase } from '@/lib/chapter-kinds';
 
 import type { ReaderChapter } from '../api/chapter';
 import { isStoryEnd, nextChapterText } from '../lib/chapterPlace';
@@ -66,7 +67,11 @@ function WayOn({ chapter }: { chapter: ReaderChapter }) {
   if (chapter.nextCode === null) return <NoNextYet chapter={chapter} />;
   return (
     <Link to={`/s/${chapter.story.slug}/${chapter.nextCode}`} className={mainButton}>
-      {t('reader.readNext', { number: chapter.number + 1 })}
+      {chapterPhrase(
+        t,
+        { kind: chapter.nextKind, kindNumber: chapter.nextKindNumber },
+        { numbered: 'reader.readNext', named: 'reader.readNextNamed' },
+      )}
       <ForwardArrowIcon />
     </Link>
   );
@@ -161,10 +166,12 @@ export function ChapterEnd({ chapter }: { chapter: ReaderChapter }) {
         <ReportButton
           itemType="chapter"
           itemReference={chapter.id}
-          itemLabel={t('reader.reportLabel', {
-            number: chapter.number,
-            story: chapter.story.title,
-          })}
+          itemLabel={chapterPhrase(
+            t,
+            chapter,
+            { numbered: 'reader.reportLabel', named: 'reader.reportLabelNamed' },
+            { story: chapter.story.title },
+          )}
         />
       </div>
       {/* CLASS-POINTS: class points, only on a chapter shared with a class that has them on. */}
