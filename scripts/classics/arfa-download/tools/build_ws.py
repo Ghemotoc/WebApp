@@ -540,6 +540,7 @@ def next_chain(record, pages):
 
 # Works checked by hand and held back (1 Dec 2026): what came out is not this work alone.
 HELD_BACK = {
+    "ar-the-travels-of-ibn-battuta-tuhfat-al-nuzzar": "held back after CONTENT read-through: chapters out of order, 87 page-number titles, about 11,000 inline page links and contents tables; rebuild on Friday 4 Dec",
     "fa-rudaki-surviving-poems-part-1": "part of Rudaki's surviving poems, part 7 missing; not complete for now (Robert, 1 Dec 2026, 18:12 Stockholm); revisit Friday 4 Dec",
     "fa-rudaki-surviving-poems-part-2": "part of Rudaki's surviving poems, part 7 missing; not complete for now (Robert, 1 Dec 2026, 18:12 Stockholm); revisit Friday 4 Dec",
     "fa-rudaki-surviving-poems-part-3": "part of Rudaki's surviving poems, part 7 missing; not complete for now (Robert, 1 Dec 2026, 18:12 Stockholm); revisit Friday 4 Dec",

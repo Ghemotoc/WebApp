@@ -2440,5 +2440,8 @@
    "chapter": "فهرس",
    "why": "table of contents (furniture)"
   }
- ]
+ ],
+ "removed_after_review": {
+  "ar-the-travels-of-ibn-battuta-tuhfat-al-nuzzar": "held back after CONTENT read-through: chapters out of order, 87 page-number titles, about 11,000 inline page links and contents tables; rebuild on Friday 4 Dec"
+ }
 }
