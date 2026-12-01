@@ -165,7 +165,8 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
       new Response(await readIndexHtml(new URL(request.url).pathname), {
         headers: { 'Content-Type': 'text/html' },
       });
-    // The home page and the help pages have search and share tags of their own (S1-E11-37).
+    // The home page, the help pages and the writing guides have search and share tags of their
+    // own (S1-E11-37; GUIDES-2).
     if (parseWebsiteAddress(new URL(request.url).pathname) !== null) {
       return handleWebsitePage(request, {
         fetchIndexHtml,

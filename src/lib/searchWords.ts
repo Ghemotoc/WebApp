@@ -90,7 +90,7 @@ export function plainWordsOf(markdown: string): string {
  * @param ownWords - the page's own title and description
  * @returns the words the tags carry
  */
-function withSearchFields(
+export function withSearchFields(
   search: unknown,
   ownWords: { title: string; description: string },
 ): PageSearchWords {
