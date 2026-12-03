@@ -2033,5 +2033,25 @@
   },
   "editor": {
     "previewLabel": "Previzualizare"
+  },
+  "shiftNote": {
+    "heading": "Notă de tură",
+    "latestLabel": "Ultima notă de tură",
+    "byline": "De la @{{handle}}, {{when}}",
+    "read": "Citit",
+    "show": "Arată",
+    "edit": "Modifică",
+    "label": "Notă pentru următorul om de gardă",
+    "hint": "Ce e încă deschis și la ce să fie atent. Nu numi niciodată persoana care a raportat un caz de protecție.",
+    "counter": "{{count}} din {{limit}} caractere",
+    "missing": "Scrie mai întâi nota.",
+    "save": "Lasă nota",
+    "saveEdit": "Salvează schimbarea",
+    "cancel": "Renunță",
+    "failures": {
+      "not_allowed": "Doar personalul din turele de gardă lasă note, iar o notă se poate schimba doar în prima ei oră.",
+      "empty_or_long": "O notă are între 1 și 1.000 de caractere.",
+      "unreachable": "Nu am putut ajunge la serverul nostru. Verifică-ți conexiunea și încearcă din nou."
+    }
   }
 }

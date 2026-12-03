@@ -9387,6 +9387,39 @@ export type Database = {
           },
         ];
       };
+      staff_shift_notes: {
+        Row: {
+          body: string;
+          created_at: string;
+          id: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          body: string;
+          created_at?: string;
+          id?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          id?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_shift_notes_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       statements_of_reasons: {
         Row: {
           action: Database['public']['Enums']['statement_action'];
@@ -16463,6 +16496,18 @@ export type Database = {
       latest_manual_age_check: { Args: { target_user_id: string }; Returns: Json };
       latest_material_legal_version: { Args: { target_document_id: string }; Returns: string };
       latest_place_json: { Args: { target_story_id: string }; Returns: Json };
+      latest_staff_shift_note: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          body: string;
+          can_edit: boolean;
+          created_at: string;
+          id: string;
+          is_mine: boolean;
+          updated_at: string;
+          writer_handle: string;
+        }[];
+      };
       launch_task: { Args: Record<PropertyKey, never>; Returns: Json };
       leave_class_competition: { Args: { target_competition_id: string }; Returns: Json };
       leave_space: { Args: { slug: string }; Returns: undefined };

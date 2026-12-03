@@ -981,6 +981,10 @@ The error page shows the first six characters of the stored row's ID as the code
   │     and opens its section. components/settings/SettingsGroup (a topic that folds to a
   │     summary) and SettingsHistoryLink (the page's own audit actions). The website home page
   │     and On call use them first; the other editors and settings pages in S1-E11-55
+  │     S1-E11-50, shift notes: components/today/ShiftNoteBox at the top of Today (for staff on
+  │     the on-call rota) → hooks/useShiftNote.ts → api/shiftNotes.ts →
+  │     latest_staff_shift_note() and staff_shift_notes (only the writer changes a note, for an
+  │     hour; nobody deletes one; purge_old_staff_records() removes it after 90 days)
   │     useMyStaffAccess → api/staffAccess.ts → my_staff_areas() + own staff_roles + own handle
   │       + my_staff_session_ended() (DASH-1)
   │     a member or a visitor gets StaffAccessRefused instead (the server refused already);
