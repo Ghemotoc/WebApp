@@ -28,6 +28,7 @@ DROP_TR_CHAPTERS = {
         "Rubaiyât d'Omar Kháyyâm mis en rimes françaises": "title page, the translator's dedication and note"},
 }
 HELD_TR = {
+    "tr-en-masnavi-i-ma-navi-abridged": "out for good: Whinfield's abridgement tells each story in his own prose (150 paragraphs, about 183,000 characters) and keeps only selected verse; without the prose, 86 stories open on verse that starts mid-story and 32 passages jump where his prose linked them, so the verse does not read on its own (3 Dec 2026)",
     "tr-en-the-tarjum-n-al-ashw-q-a-collection-of-mystical-odes": "the Arabic is missing on Wikisource: the text and its scan pages carry only {{Arabic missing}} placeholders (checked 3 Dec 2026); held after CONTENT read-through: Arabic verses and words show only as '(Arabic characters)' placeholders; rebuild on Friday 4 Dec",
     "tr-fr-le-gulistan-ou-le-rosier-du-po-te-sadi": "held after CONTENT read-through: Diderot's version of the opening only, not the whole Gulistan; complete works only (Robert, 1 Dec 2026)",
     "tr-pl-kasyda-almotenabbi": "not yet confirmed as the whole poem; not complete for now (Robert, 1 Dec 2026, 18:12 Stockholm); revisit Friday 4 Dec",

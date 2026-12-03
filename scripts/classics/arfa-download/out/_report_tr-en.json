@@ -127,13 +127,6 @@
    "linked"
   ],
   [
-   "tr-en-masnavi-i-ma-navi-abridged",
-   86,
-   535315,
-   97046,
-   "linked"
-  ],
-  [
    "tr-en-joseph-and-zuleika",
    2,
    25690,
@@ -207,6 +200,11 @@
   [
    "tr-en-the-mathnaw-of-jal-lu-dd-n-r-m-vol-2-translation-of-books-i",
    "held back: only 757 characters came out (one short page), not Nicholson's translation of Books I and II",
+   ""
+  ],
+  [
+   "tr-en-masnavi-i-ma-navi-abridged",
+   "held back: out for good: Whinfield's abridgement tells each story in his own prose (150 paragraphs, about 183,000 characters) and keeps only selected verse; without the prose, 86 stories open on verse that starts mid-story and 32 passages jump where his prose linked them, so the verse does not read on its own (3 Dec 2026)",
    ""
   ]
  ],
@@ -837,9 +835,6 @@
   "tr-en-tales-from-the-gulistan": {
    "match": "yes"
   },
-  "tr-en-masnavi-i-ma-navi-abridged": {
-   "match": "yes"
-  },
   "tr-en-the-mathnaw-of-jal-lu-dd-n-r-m-vol-2-translation-of-books-i": {
    "match": "yes"
   },
@@ -858,16 +853,16 @@
   }
  ],
  "summary": {
-  "built": 21,
-  "short": 12,
+  "built": 20,
+  "short": 13,
   "missing": 20,
   "rule_fails": 11,
-  "characters": 8892557,
+  "characters": 8357242,
   "words": 1683564
  },
  "contents_summary": {
-  "works_with_list": 9,
-  "parts_listed": 408,
+  "works_with_list": 8,
+  "parts_listed": 402,
   "parts_missing": 0
  },
  "no_full_contents": [
