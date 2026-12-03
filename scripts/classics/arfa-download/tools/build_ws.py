@@ -42,7 +42,7 @@ EU = HERE.parent / "eu-download"
 
 # Notes and references headings on ar and fa Wikisource: everything after one is editors' matter,
 # not the author's text. Added to the converter's European list for this run only.
-ARFA_NOTES = (r"مراجع|المراجع|المصادر|مصادر|هوامش|الهوامش|حواشي|الحواشي|ملاحظات|انظر أيضا|انظر أيضًا|وصلات خارجية|"
+ARFA_NOTES = (r"حواش|مراجع|المراجع|المصادر|مصادر|هوامش|الهوامش|حواشي|الحواشي|ملاحظات|انظر أيضا|انظر أيضًا|وصلات خارجية|"
               r"منابع|پانویس|پانوشت|یادداشت‌ها|یادداشتها|جستارهای وابسته|پیوند به بیرون|پیوندهای بیرونی|"
               r"توضیحات|منبع")
 convert_ws.NOTE_HEADINGS = re.compile(r"^(" + ARFA_NOTES + r"|" + convert_ws.NOTE_HEADINGS.pattern[2:], re.I)
@@ -614,6 +614,17 @@ DROP_CHAPTERS = {
     "fa-the-ruba-iyat-foroughi-and-ghani-edition": {"مقدمه": "editors' introduction"},
     "ar-the-book-of-misers": {"فهرس": "table of contents (furniture)"},
 }
+# Pages left out of one work by hand, with the reason (restart, 3 Dec 2026).
+DROP_PAGES = {
+    "ar-the-muqaddima": {
+        "مقدمة ابن خلدون/الباب الثالث من الكتاب الأول":
+            "a second typing of book 1, chapter 3, whose whole text is already in the volume page (الجزء الثالث)",
+        "مقدمة ابن خلدون/الباب الثالث من الكتاب الأول (الدول العامة و الملك و الخلافة و المراتب السلطانية)":
+            "the same second typing under a longer title",
+        "مقدمة ابن خلدون - الجزء الأول": "the volume's contents list (furniture)",
+        "مقدمة ابن خلدون - الجزء الثاني": "the volume's contents list under the heading of book 1, chapter 2 (furniture)",
+    },
+}
 PART_WORD = {"ar": "جزء", "fa": "بخش"}
 EDITOR_PAGE = re.compile(r"^(مقدمة المحقق|مقدمة الناشر|تقديم الناشر|كلمة الناشر|مقدمه مصحح|مقدمهٔ مصحح|"
                          r"مقدمه ناشر|یادداشت ناشر|فهرست|الفهرس|فهرس|المحتويات|محتويات|فهرست مطالب)", re.I)
@@ -626,6 +637,12 @@ def build_work(work, record, language):
     pages and source/out word totals. Called once per work by main().
     """
     result = {"chapters": [], "problems": [], "removed": {}, "dropped_pages": [], "source_words": 0, "out_words": 0}
+    # Pages left out of this work by hand (DROP_PAGES). A contents page still gives the reading order,
+    # so it is taken out once the order is known; any other page (a second copy) goes first.
+    drops = DROP_PAGES.get(work["id"], {})
+    early = {title: why for title, why in drops.items() if "contents" not in why}
+    if early and record.get("subpages"):
+        record = dict(record, subpages=[p for p in record["subpages"] if p["title"] not in early])
     listed = bool(record.get("listed")) and fetch_ws.contents_share(record["html"]) > 0.5
     pages = record.get("subpages") or []
     if listed:
@@ -660,6 +677,9 @@ def build_work(work, record, language):
         pages, order_problems, duplicates = order_pages(record, collection=work["row"]["kind"] in ("poetry", "poem"))
         result["problems"].extend(order_problems)
         result["dropped_pages"].extend(duplicates)
+    if drops:
+        pages = [p for p in pages if p["title"] not in drops]
+        result["dropped_pages"].extend([title, why] for title, why in drops.items())
     all_titles = [p["title"] for p in pages]
     for page in pages:
         title = name or page_name(page, listed)

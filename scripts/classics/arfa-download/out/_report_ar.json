@@ -573,6 +573,13 @@
    150780,
    25597,
    "old_built"
+  ],
+  [
+   "ar-the-muqaddima",
+   105,
+   1277152,
+   241718,
+   "old_built"
   ]
  ],
  "short": [
@@ -620,11 +627,6 @@
    "ar-poetry-and-poets",
    "Wikisource marks the work as not finished (only part is transcribed)",
    "الشعر والشعراء"
-  ],
-  [
-   "ar-the-muqaddima",
-   "45 parts under مقدمة ابن خلدون are not in its contents list and their order is unknown; مقدمة ابن خلدون/الفصل الأول في أن أجيال البدو و الحضر طبيعية: 276 words on the page, 275 came out; first difference after «headings»: source «الفصل الأول في أن أجيال البدو و الحضر طبيعية | حواش», pack «الفصل الأول في أن أجيال البدو و الحضر طبيعية»; مقدمة ابن خلدون/الفصل التاسع عشر في أن من عوائق الملك المذلة للقبيل و الانقياد إلى سواهم: 548 words on the page, 547 came out; first difference after «headings»: source «الفصل التاسع عشر في أن من عوائق الملك المذلة للقبيل و الانقياد إلى سواهم | حواش», pack «الفصل التاسع عشر في أن من عوائق الملك المذلة للقبيل و الانقياد إلى سواهم»; مقدمة ابن خلدون/الفصل التاسع في أن الصريح من النسب إنما يوجد للمتوحشين في القفر من العرب و من في معناهم: 340 words on the page, 339 came out; first difference after «headings»: source «الفصل التاسع في أن الصريح من النسب إنما يوجد للمتوحشين في القفر من العرب ومن في معناهم | حواش», pack «الفصل التاسع في أن الصريح من النسب إنما يوجد للمتوحشين في القفر من العرب ومن في معناهم»; مقدمة ابن خلدون/الفصل الثالث في أن البدو أقدم من الحضر: 241 words on the page, 240 came out; first difference after «headings»: source «الفصل الثالث في أن البدو أقدم من الحضر وسابق عليه وان البادية أصل العمران والأمصار مدد لها | حواش», pack «الفصل الثالث في أن البدو أقدم من الحضر وسابق عليه وان البادية أصل العمران والأمصار مدد لها» (and 22 more)",
-   "مقدمة ابن خلدون"
   ],
   [
    "ar-yatimat-al-dahr",
@@ -1659,34 +1661,26 @@
    ]
   },
   "ar-the-muqaddima": {
-   "header": 2945,
-   "footnotes": 3331,
-   "notes": 4,
-   "edit_links": 32,
+   "footnote_marks_and_line_numbers": 503,
+   "header": 2592,
+   "footnotes": 5761,
+   "notes": 39,
    "pages_left_out_or_moved": [
     [
+     "مقدمة ابن خلدون/الباب الثالث من الكتاب الأول",
+     "a second typing of book 1, chapter 3, whose whole text is already in the volume page (الجزء الثالث)"
+    ],
+    [
      "مقدمة ابن خلدون/الباب الثالث من الكتاب الأول (الدول العامة و الملك و الخلافة و المراتب السلطانية)",
-     "repeats مقدمة ابن خلدون/الباب الثالث من الكتاب الأول (a redirect)"
+     "the same second typing under a longer title"
     ],
     [
-     "مقدمة ابن خلدون/الفصل التاسع في أن الصريح من النسب إنما يوحد للمتوحشين في القفر من العرب و من في معناهم",
-     "repeats مقدمة ابن خلدون/الفصل التاسع في أن الصريح من النسب إنما يوجد للمتوحشين في القفر من العرب و من في معناهم (a redirect)"
+     "مقدمة ابن خلدون - الجزء الأول",
+     "the volume's contents list (furniture)"
     ],
     [
-     "مقدمة ابن خلدون/الفصل الثالث و العشرون في أن المغلوب مولع أبداً بالاقتداء بالغالب في شعاره وزيه و نحلته و سائر أحواله و عوائده",
-     "repeats مقدمة ابن خلدون/الفصل الثالث و العشرون في أن المغلوب مولع أبدا بالاقتداء بالغالب في شعاره وزيه و نحلته و سائر أحواله و عوائده (a redirect)"
-    ],
-    [
-     "مقدمة ابن خلدون/القسم الثالث من تفصيل الكلام على هذه الجغرافيا",
-     "repeats مقدمة ابن خلدون/القسم الأول من تفصيل الكلام على هذه الجغرافيا (a redirect)"
-    ],
-    [
-     "مقدمة ابن خلدون/القسم الثاني من تفصيل الكلام على هذه الجغرافيا",
-     "repeats مقدمة ابن خلدون/القسم الأول من تفصيل الكلام على هذه الجغرافيا (a redirect)"
-    ],
-    [
-     "مقدمة ابن خلدون/المقدمة السادسة في أصناف المدركين من البشر بالفطرة أو الرياضة و يتقدمه الكلام في الوحي و الرؤيا",
-     "repeats مقدمة ابن خلدون/المقدمة السادسة في أصناف المدركين/أصناف النفوس البشرية (a redirect)"
+     "مقدمة ابن خلدون - الجزء الثاني",
+     "the volume's contents list under the heading of book 1, chapter 2 (furniture)"
     ]
    ]
   },
@@ -2225,19 +2219,7 @@
    "match": "yes"
   },
   "ar-the-muqaddima": {
-   "match": "no",
-   "first_difference": [
-    "مقدمة ابن خلدون/الفصل الأول في أن أجيال البدو و الحضر طبيعية",
-    {
-     "at_word": 0,
-     "context": "headings",
-     "source": "الفصل الأول في أن أجيال البدو و الحضر طبيعية | حواش",
-     "pack": "الفصل الأول في أن أجيال البدو و الحضر طبيعية",
-     "not_matched": [
-      "حواش"
-     ]
-    }
-   ]
+   "match": "yes"
   },
   "ar-table-talk-of-a-mesopotamian-judge": {
    "match": "yes"
@@ -2429,9 +2411,9 @@
  ],
  "summary": {
   "built": 82,
-  "short": 33,
+  "short": 32,
   "missing": 140,
-  "characters": 8285870,
+  "characters": 8726121,
   "words": 1443917
  },
  "removed_chapters_after_review": [
@@ -2443,5 +2425,9 @@
  ],
  "removed_after_review": {
   "ar-the-travels-of-ibn-battuta-tuhfat-al-nuzzar": "held back after CONTENT read-through: chapters out of order, 87 page-number titles, about 11,000 inline page links and contents tables; rebuild on Friday 4 Dec"
- }
+ },
+ "rebuilt_3_dec": [
+  "ar-the-muqaddima",
+  "ar-the-muqaddima"
+ ]
 }
