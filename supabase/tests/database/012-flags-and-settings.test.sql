@@ -16,12 +16,13 @@ insert into public.settings (key, value, is_public, description) values
   ('example_public_setting', '1'::jsonb, true, 'Test only'),
   ('example_private_setting', '2'::jsonb, false, 'Test only');
 
--- 1. The March switches are seeded by the migration (decided 17 Oct 2026, 12:44).
+-- 1. The switches are seeded by the migrations: invite_only on 17 Oct 2026, 12:44, then off for
+--    open sign-up (OPEN-SIGNUP; Robert, 2 Dec 2026); adults_only stays on.
 select results_eq(
   $$ select key, is_enabled from public.feature_flags
      where key in ('invite_only', 'adults_only', 'social_login', 'maintenance_mode') order by key $$,
-  $$ values ('adults_only', true), ('invite_only', true), ('maintenance_mode', false), ('social_login', false) $$,
-  'the March flags exist with invite_only and adults_only on'
+  $$ values ('adults_only', true), ('invite_only', false), ('maintenance_mode', false), ('social_login', false) $$,
+  'the flags exist, with sign-up open (invite_only off) and adults_only on'
 );
 
 -- Signed out.

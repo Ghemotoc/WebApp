@@ -2,13 +2,13 @@
  * The class link stands in for the platform invitation, in a real browser (bundle 14d IDEAS-3,
  * part c; idea IDEA-20261102-4).
  *
- * Who runs it: `npm run test:e2e` (Supabase with Mailpit started first; invite_only is on, as in
- * the March test).
+ * Who runs it: `npm run test:e2e` (Supabase with Mailpit started first; sign-up is open since
+ * OPEN-SIGNUP, Robert, 2 Dec 2026, so the code is optional but still joins the class).
  * What it proves:
  * - a signed-out student opens the class link, picks "Create an account with this code", signs up
  *   with no other invitation and is a member of the class when the account is made (criterion 1);
- * - once the code's places are used up, the same link no longer opens sign-up: the page asks for a
- *   normal invitation instead (criterion 2);
+ * - once the code's places are used up, the same link no longer joins the class: the page says
+ *   the code isn't needed and shows the sign-up form (criterion 2, as changed by OPEN-SIGNUP);
  * - the signed-out "Join a class" page passes axe at 390, 768 and 1440 px, light and night, ro
  *   and en.
  * Test data: the teacher persona's class "Clasa a XII-a link test" with a one-place code and a
@@ -110,11 +110,15 @@ test.describe('the class link as the invitation (IDEAS-3c)', () => {
     expect(status.trim().split('\n').at(-1)).toBe('active');
   });
 
-  test('a used-up class code asks for a normal invitation instead', async ({ page }) => {
+  test('a used-up class code is dropped, and sign-up stays open', async ({ page }) => {
     await openSignedOut(page, `/join/${onePlace}`);
-    await expect(page.getByText('This invitation has ended', { exact: false })).toBeVisible();
-    await expect(page.getByLabel('Invitation code')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Create account' })).toHaveCount(0);
+    await expect(
+      page.getByText(
+        'This invitation link no longer works, but you don’t need one: create an account below.',
+      ),
+    ).toBeVisible();
+    await expect(page.getByLabel('Invitation code')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Create account' })).toBeVisible();
     // A new code for the accessibility views. Only now: a new code stops the old one at once.
     fivePlaces = makeCode(5);
   });

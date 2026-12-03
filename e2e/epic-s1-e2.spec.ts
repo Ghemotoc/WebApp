@@ -28,9 +28,9 @@ import { runSql } from './support/database';
 import { forwardedHomeAddressPattern, memberHomeAddressPattern } from './support/homeAddress';
 import { appPathFromEmail, waitForEmail } from './support/mailpit';
 
-/** Turns the waiting list on or off (WAITLIST-1; on from its migration). */
-function setWaitlist(isOn: boolean) {
-  runSql(`update public.feature_flags set is_enabled = ${String(isOn)} where key = 'waitlist';`);
+/** Turns sign-up by invitation only on or off (off since OPEN-SIGNUP; Robert, 2 Dec 2026). */
+function setInviteOnly(isOn: boolean) {
+  runSql(`update public.feature_flags set is_enabled = ${String(isOn)} where key = 'invite_only';`);
 }
 
 /** The seeded invite that works (supabase/seed.sql). */
@@ -169,10 +169,10 @@ test.describe('epic S1-E2 journeys', () => {
 });
 
 test.describe('fixes from the staging check (17 Oct 2026)', () => {
-  // The invite-code gate shows only while the waiting list is off (WAITLIST-1), so these checks
-  // of that gate turn the list off and back on.
-  test.beforeAll(() => setWaitlist(false));
-  test.afterAll(() => setWaitlist(true));
+  // The invite-code gate shows only while invite_only is on, which it isn't since OPEN-SIGNUP, so
+  // these checks of that gate turn it on and back off.
+  test.beforeAll(() => setInviteOnly(true));
+  test.afterAll(() => setInviteOnly(false));
   test.beforeEach(async ({ page }) => {
     await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
   });

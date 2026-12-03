@@ -20,6 +20,10 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(48);
 
+-- Sign-up is open since OPEN-SIGNUP (Robert, 2 Dec 2026); this file tests the waiting list, so it
+-- switches it on for itself.
+update public.feature_flags set is_enabled = true where key = 'waitlist';
+
 create temp table ids as select
   '00000000-0000-4000-8000-000000000001'::uuid as adult_writer,
   '00000000-0000-4000-8000-000000000008'::uuid as owner,

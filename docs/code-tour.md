@@ -317,7 +317,7 @@ Five tables exist, each with row-level security and only read policies; every wr
 | --- | --- | --- |
 | `profiles` | one row per account: the user ID, year of birth (and month when needed), the age check result, and the interface language (`locale`, S1-E1-04; changed only through `set_my_locale()`) | the account's owner only |
 | `staff_roles` | which staff role each team member holds | the person themselves; owner and admin see all |
-| `feature_flags`, `settings` | switches and values (`invite_only`, `adults_only` on for March; `waitlist` on since WAITLIST-1, so sign-ups without a code join the waiting list) | anyone, for rows marked public; owner and admin see all |
+| `feature_flags`, `settings` | switches and values (`adults_only` on; `invite_only` and `waitlist` off since OPEN-SIGNUP, Robert, 2 Dec 2026, so anyone may sign up without a code) | anyone, for rows marked public; owner and admin see all |
 | `audit_log` | every staff action, written only by `log_staff_action()`; nobody can change or delete a row | owner and admin |
 | `country_age_rules` | the ages that apply in each country, and in each region with its own law (MARKETS-1): age to join, age below which a parent must agree, age below which sign-up is blocked, source, date checked, confidence, status, notes; changed only by `admin_save_age_rule()` | everyone reads; owner and admin change |
 | `call_log` | every call the app made to the back end (LOGS-1): kind, name, outcome, status, error code, duration, route pattern, app version and the user ID (empty for visitors); written only by `log_calls()`, kept 30 days | owner and admin |
@@ -392,7 +392,8 @@ The contact and company details page (S1-E14-02) is a fourth legal document, `co
 
 ```
 /join/<code> (an invite link) or /sign-up        src/features/auth/components/SignUpPage.tsx
-  │  useFeatureFlags: invite_only on → useInviteCheck → check_invite(code)  (no account touched)
+  │  useInviteCheck → check_invite(code) for a code in the address (no account touched); the gate
+  │  shows only while invite_only is on (off since OPEN-SIGNUP)
   │  useLegalVersions: the current terms and privacy notice, so the form knows which it shows
   ▼
 SignUpForm → useSignUpForm                        src/features/auth/hooks/useSignUpForm.ts
@@ -3076,7 +3077,7 @@ The account gate is the one place minors are held back: while `adults_only` is o
 
 ## The class link as the invitation (IDEAS-3c)
 
-- While sign-up is by invitation (`invite_only`), a working class code opens sign-up too. A signed-out student on `/class/<code>` (`JoinClassPage` → `ClassInvitePanel` → `ClassJoinActions` → `SignedOutJoin`) gets "Create an account with this code", which opens sign-up at `/join/<code>`. `check_invite()` answers `valid` for a class code that `class_invite_opens_sign_up()` allows: not revoked, not past its date, a place left, and the class neither locked nor removed.
+- A working class code goes with a new account (and while sign-up is by invitation, `invite_only`, it opens sign-up too). A signed-out student on `/class/<code>` (`JoinClassPage` → `ClassInvitePanel` → `ClassJoinActions` → `SignedOutJoin`) gets "Create an account with this code", which opens sign-up at `/join/<code>`. `check_invite()` answers `valid` for a class code that `class_invite_opens_sign_up()` allows: not revoked, not past its date, a place left, and the class neither locked nor removed.
 - At sign-up, `create_profile_from_sign_up()` step 5 calls `use_sign_up_invite()`. A platform invite goes through `use_platform_invite()` as before. A class code takes one place, makes the new account an active member of the class, writes `member_joined` in the class's log and `invite.redeemed` (purpose `class_space`) in the audit log. A code that has ended refuses the sign-up, which leaves no account, and the page asks for a normal invitation.
 - Migration `…_ideas3_c_class_link_invitation.sql`. Tests: `supabase/tests/database/286-class-link-sign-up.test.sql`, `e2e/class-link-sign-up.spec.ts`.
 
@@ -3325,6 +3326,15 @@ story_hidden_here()       stories.hidden_in_countries holds that country; never 
 - The screen side lives in `src/features/premium/` (see its README): `usePremium(feature)` and `useFreeLimit(kind, count)` read `my_premium()` through TanStack Query; `PremiumTestNotice` ("Free while we test") shows beside a premium feature while it is open to all, and `PremiumNote` replaces it once premium closes.
 - The free plan's limits (setting `premium_free_limits`: 5 characters, 30 Story world entries, 10 ideas, 3 groups of details, 3 acts) are checked inside the add functions with `free_limit_reached()`, after an advisory lock on the story so two adds at once can't both slip past. A refused add raises `check_violation` with the hint `free_limit`; `checkedAnswer()` keeps the hint, so `NewCharacterButton`, `BibleContents`, `IdeaQuickAdd`, `AddActForm` and the detail forms (`AddFormMessage`) show `FreeLimitRefusal`. `FreeLimitNotice` above each list says where it stands.
 - Tests: `supabase/tests/database/441-premium-check.test.sql` (open to all, premium closed, kept items still editable, a premium writer), `322-character-details` and `323-plan-acts` (a 13th group and act now save).
+
+## Open sign-up and the first members' Pro (OPEN-SIGNUP)
+
+- Robert, 2 Dec 2026: sign-up is open (no invitation needed), whoever joins through an invite link gets Pro for 24 months, and everyone else who joins by 31 Dec 2026 gets Pro for 12 months. Pro is every premium feature, with non-personalised ads still shown; there are no payments yet.
+- `supabase/migrations/…_open_signup_pro.sql` switches `invite_only` and `waitlist` off (`adults_only` stays on), adds `profiles.pro_until` and `profiles.pro_reason` (read only by the member, `profiles_select_own`; written only by functions) and the settings `pro_months_invite_link`, `pro_months_early_member` and `pro_early_member_until`.
+- Sign-up: `create_profile_from_sign_up()` step 5 still uses a code from `/join/<code>`: while sign-up is open, `use_sign_up_invite_if_working()` uses a working invite or class code and quietly ignores one that ended (or whose last place someone took a moment ago). Step 5b, `grant_sign_up_pro()`, reads the new account's `invite.redeemed` audit row to pick 24 or 12 months. The members who joined before the migration got the same, counted from the day they joined.
+- Premium: `has_pro()` answers `is_premium_writer()`, so `can_use_premium()` and the free limits follow Pro once `premium_open_to_all` is turned off. `is_premium_reader()` (ad-free) stays false: Pro keeps the ads. `my_premium()` adds `proUntil` and `proReason`.
+- Screens: `useInviteAndMarket` always reads the code; with sign-up open a dead code is dropped and `SignUpCardFlow` says it isn't needed. `ClassJoinActions` always offers "Create an account with this code".
+- Tests: `supabase/tests/database/461-open-signup-pro.test.sql`; the invite-only and waiting-list tests switch their flag on for themselves.
 
 ## A writer's series (PREMIUM-2a)
 
