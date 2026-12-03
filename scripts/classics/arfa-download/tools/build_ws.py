@@ -309,6 +309,10 @@ def first_difference(source_words, out_words):
     """
     if source_words == out_words:
         return None
+    # The same letters in the same order, split differently ("nightNight" / "night Night", where a
+    # tag in the source joins two words without a space): a spacing difference, which is formatting.
+    if "".join(source_words) == "".join(out_words):
+        return None
     matcher = difflib.SequenceMatcher(None, source_words, out_words, autojunk=False)
     for tag, source_start, source_end, out_start, out_end in matcher.get_opcodes():
         if tag != "equal":
@@ -614,6 +618,9 @@ DROP_CHAPTERS = {
     "fa-the-ruba-iyat-foroughi-and-ghani-edition": {"مقدمه": "editors' introduction"},
     "ar-the-book-of-misers": {"فهرس": "table of contents (furniture)"},
 }
+# A volume's own page ("Volume 1", "Tome 02") that has the volume's parts under it holds the printed
+# title page and contents, not the author's text; build_tr.py sets this for the translations.
+VOLUME_PAGE = None
 # Pages left out of one work by hand, with the reason (restart, 3 Dec 2026).
 DROP_PAGES = {
     "ar-the-muqaddima": {
@@ -680,6 +687,14 @@ def build_work(work, record, language):
     if drops:
         pages = [p for p in pages if p["title"] not in drops]
         result["dropped_pages"].extend([title, why] for title, why in drops.items())
+    if VOLUME_PAGE is not None and record.get("subpages"):
+        every = {p["title"] for p in record["subpages"]}
+        # A volume page counts when it has parts under it or links three or more parts (its contents).
+        volumes = [p for p in pages if VOLUME_PAGE.match(p["title"].split("/")[-1].strip())
+                   and (any(t.startswith(p["title"] + "/") for t in every)
+                        or len(set(fetch_ws.content_links(record["host"], p["title"], p["html"])) & every) >= 3)]
+        pages = [p for p in pages if p not in volumes]
+        result["dropped_pages"].extend([p["title"], "a volume's title page and printed contents"] for p in volumes)
     all_titles = [p["title"] for p in pages]
     for page in pages:
         title = name or page_name(page, listed)

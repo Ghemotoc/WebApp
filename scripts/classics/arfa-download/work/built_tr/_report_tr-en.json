@@ -1,6 +1,20 @@
 {
  "built": [
   [
+   "tr-en-the-book-of-the-thousand-nights-and-one-night",
+   296,
+   6063123,
+   1158021,
+   "linked"
+  ],
+  [
+   "tr-en-tales-from-the-arabic",
+   93,
+   1024779,
+   195004,
+   "linked"
+  ],
+  [
    "tr-en-the-arabian-nights-1909",
    11,
    615090,
@@ -134,6 +148,13 @@
    "linked"
   ],
   [
+   "tr-en-tales-from-the-gulistan",
+   9,
+   256921,
+   46826,
+   "linked"
+  ],
+  [
    "tr-en-masnavi-i-ma-navi-abridged",
    86,
    575171,
@@ -153,19 +174,16 @@
    25690,
    4621,
    "linked"
+  ],
+  [
+   "tr-en-the-secrets-of-the-self",
+   4,
+   82712,
+   14883,
+   "linked"
   ]
  ],
  "short": [
-  [
-   "tr-en-the-book-of-the-thousand-nights-and-one-night",
-   "The Book of the Thousand Nights and One Night/Volume 1: 41 words on the page, 49 came out; first difference after «to One Thousand Copies No 958»: source «», pack «Printed Contents CONTENTS OF THE FIRST VOLUME page»; The Book of the Thousand Nights and One Night/The Fisherman and the Genie: 7438 words on the page, 7439 came out; first difference after «And when it was the fourth»: source «nightNight», pack «night Night»; The Book of the Thousand Nights and One Night/Volume 5: 42 words on the page, 50 came out; first difference after «to One Thousand Copies No 958»: source «», pack «Printed Contents CONTENTS OF THE FIFTH VOLUME page»; The Book of the Thousand Nights and One Night/Volume 2: 15 words on the page, 23 came out; first difference after «to Five Hundred Copies No 134»: source «», pack «Printed Contents CONTENTS OF THE SECOND VOLUME page»",
-   "The Book of the Thousand Nights and One Night"
-  ],
-  [
-   "tr-en-tales-from-the-arabic",
-   "Tales from the Arabic/Volume 1: 41 words on the page, 51 came out; first difference after «to One Thousand Copies No 958»: source «», pack «Printed Contents CONTENTS OF THE FIRST VOLUME Breslau Text page»",
-   "Tales from the Arabic"
-  ],
   [
    "tr-en-the-book-of-the-thousand-nights-and-a-night",
    "Wikisource marks the work as not finished (only part is transcribed); 3 parts under The Book of the Thousand Nights and a Night are not in its contents list and their order is unknown; 1 parts under The Book of the Thousand Nights and a Night/Volume 3 are not in its contents list and their order is unknown; The Book of the Thousand Nights and a Night/Terminal Essay: 67311 words on the page, 67217 came out; first difference after «will be represented by the scheme»: source «U U U U U U U U U U U U», pack «»",
@@ -187,11 +205,6 @@
    "The Rubaiyat of Omar Khayyam (tr. Fitzgerald, 3rd edition)"
   ],
   [
-   "tr-en-tales-from-the-gulistan",
-   "Tales from the Gulistan/Chapter 2: 8503 words on the page, 8504 came out; first difference after «state and ransomed me for ten»: source «dinârsfrom», pack «dinârs from»",
-   "Tales from the Gulistan"
-  ],
-  [
    "tr-en-with-sa-di-in-the-garden-or-the-book-of-love",
    "no text came out",
    "Index:With Sa'di in the Garden, or The Book of Love (1888).djvu"
@@ -205,11 +218,6 @@
    "tr-en-the-epic-of-kings",
    "only 274 characters came out, too short for a epic",
    "Shah Nameh"
-  ],
-  [
-   "tr-en-the-secrets-of-the-self",
-   "The Secrets of the Self/Part 1: 723 words on the page, 724 came out; first difference after «»: source «IShowing», pack «I Showing»; The Secrets of the Self/Part 2: 476 words on the page, 477 came out; first difference after «»: source «IIShowing», pack «II Showing»; The Secrets of the Self/Part 3: 999 words on the page, 1000 came out; first difference after «»: source «IIIShowing», pack «III Showing»; The Secrets of the Self/Part 4: 430 words on the page, 431 came out; first difference after «»: source «IVShowing», pack «IV Showing»",
-   "The Secrets of the Self"
   ]
  ],
  "missing": [
@@ -373,11 +381,9 @@
  ],
  "removed": {
   "tr-en-the-book-of-the-thousand-nights-and-one-night": {
-   "footnote_marks_and_line_numbers": 1728,
-   "header": 37891,
-   "footnotes": 26218,
-   "edit_links": 5,
-   "navigation": 2172,
+   "footnote_marks_and_line_numbers": 1726,
+   "header": 36796,
+   "footnotes": 26190,
    "pictures": 64,
    "pages_left_out_or_moved": [
     [
@@ -395,6 +401,26 @@
     [
      "The Book of the Thousand Nights and One Night/Volume 8",
      "repeats The Book of the Thousand Nights and One Night/Volume 3 (a redirect)"
+    ],
+    [
+     "The Book of the Thousand Nights and One Night/Volume 1",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "The Book of the Thousand Nights and One Night/Volume 5",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "The Book of the Thousand Nights and One Night/Volume 2",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "The Book of the Thousand Nights and One Night/Volume 3",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "The Book of the Thousand Nights and One Night/Volume 9",
+     "a volume's title page and printed contents"
     ],
     [
      "The Book of the Thousand Nights and One Night/Prefatory Note",
@@ -415,10 +441,8 @@
    ]
   },
   "tr-en-tales-from-the-arabic": {
-   "header": 13588,
-   "edit_links": 1,
-   "navigation": 540,
    "footnote_marks_and_line_numbers": 782,
+   "header": 13053,
    "footnotes": 12431,
    "pictures": 16,
    "pages_left_out_or_moved": [
@@ -429,6 +453,10 @@
     [
      "Tales from the Arabic/Volume 3",
      "repeats Tales from the Arabic/Volume 1 (a redirect)"
+    ],
+    [
+     "Tales from the Arabic/Volume 1",
+     "a volume's title page and printed contents"
     ],
     [
      "Tales from the Arabic/Note",
@@ -461,14 +489,21 @@
    ]
   },
   "tr-en-the-book-of-the-thousand-nights-and-a-night": {
-   "header": 789,
-   "navigation": 284,
    "footnote_marks_and_line_numbers": 400,
+   "header": 675,
    "pictures": 13,
    "footnotes": 18995,
    "typed_markup": 1,
    "edit_links": 1,
    "pages_left_out_or_moved": [
+    [
+     "The Book of the Thousand Nights and a Night/Volume 1",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "The Book of the Thousand Nights and a Night/Volume 3",
+     "a volume's title page and printed contents"
+    ],
     [
      "The Book of the Thousand Nights and a Night/Volume 1/Translator's Foreword",
      "editor's or contents page"
@@ -737,28 +772,10 @@
  },
  "match": {
   "tr-en-the-book-of-the-thousand-nights-and-one-night": {
-   "match": "no",
-   "first_difference": [
-    "The Book of the Thousand Nights and One Night/Volume 1",
-    {
-     "at_word": 13,
-     "context": "to One Thousand Copies No 958",
-     "source": "",
-     "pack": "Printed Contents CONTENTS OF THE FIRST VOLUME page"
-    }
-   ]
+   "match": "yes"
   },
   "tr-en-tales-from-the-arabic": {
-   "match": "no",
-   "first_difference": [
-    "Tales from the Arabic/Volume 1",
-    {
-     "at_word": 13,
-     "context": "to One Thousand Copies No 958",
-     "source": "",
-     "pack": "Printed Contents CONTENTS OF THE FIRST VOLUME Breslau Text page"
-    }
-   ]
+   "match": "yes"
   },
   "tr-en-the-book-of-the-thousand-nights-and-a-night": {
    "match": "no",
@@ -830,16 +847,7 @@
    "match": "yes"
   },
   "tr-en-tales-from-the-gulistan": {
-   "match": "no",
-   "first_difference": [
-    "Tales from the Gulistan/Chapter 2",
-    {
-     "at_word": 5262,
-     "context": "state and ransomed me for ten",
-     "source": "dinârsfrom",
-     "pack": "dinârs from"
-    }
-   ]
+   "match": "yes"
   },
   "tr-en-masnavi-i-ma-navi-abridged": {
    "match": "yes"
@@ -851,16 +859,7 @@
    "match": "yes"
   },
   "tr-en-the-secrets-of-the-self": {
-   "match": "no",
-   "first_difference": [
-    "The Secrets of the Self/Part 1",
-    {
-     "at_word": 0,
-     "context": "",
-     "source": "IShowing",
-     "pack": "I Showing"
-    }
-   ]
+   "match": "yes"
   }
  }
 }

@@ -51,7 +51,7 @@
   ],
   [
    "tr-fr-le-livre-des-mille-nuits-et-une-nuit",
-   "Le Livre des mille nuits et une nuit/Tome 04/Histoire charmante des animaux: 7 words on the page, 0 came out; first difference after «headings»: source «HISTOIRE CHARMANTE DES ANIMAUX ET DES OISEAUX», pack «»; Le Livre des mille nuits et une nuit/Tome 04/Histoire de la belle Schamsennahar: 20872 words on the page, 20873 came out; first difference after «voyons disent mes yeux une nappe»: source «candide», pack «can dide»; Le Livre des mille nuits et une nuit/Tome 05/Histoire de Kamaralzaman: 37870 words on the page, 37871 came out; first difference after «diaphane et les rais du soleil»: source «victorieux», pack «vic torieux»; Le Livre des mille nuits et une nuit/Tome 05/Histoire de Bel-Heureux: 12952 words on the page, 12953 came out; first difference after «te sembleront ainsi des fruits de»: source «jujubier», pack «ju jubier»",
+   "Le Livre des mille nuits et une nuit/Tome 04/Histoire charmante des animaux: 7 words on the page, 0 came out; first difference after «headings»: source «HISTOIRE CHARMANTE DES ANIMAUX ET DES OISEAUX», pack «»",
    "Le Livre des mille nuits et une nuit"
   ],
   [
@@ -105,10 +105,46 @@
  "rule_fails": [],
  "removed": {
   "tr-fr-les-mille-et-une-nuits": {
-   "header": 3077,
+   "header": 2836,
    "footnote_marks_and_line_numbers": 213,
    "footnotes": 7041,
    "pages_left_out_or_moved": [
+    [
+     "Les Mille et Une Nuits/Tome 1",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "Les Mille et Une Nuits/Tome 2",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "Les Mille et Une Nuits/Tome 3",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "Les Mille et Une Nuits/Tome 4",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "Les Mille et Une Nuits/Tome 5",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "Les Mille et Une Nuits/Tome 6",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "Les Mille et Une Nuits/Tome 7",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "Les Mille et Une Nuits/Tome 8",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "Les Mille et Une Nuits/Tome 9",
+     "a volume's title page and printed contents"
+    ],
     [
      "Les Mille et Une Nuits/Avertissement",
      "editor's or contents page"
@@ -140,7 +176,7 @@
    ]
   },
   "tr-fr-le-livre-des-mille-nuits-et-une-nuit": {
-   "header": 6871,
+   "header": 4660,
    "footnote_marks_and_line_numbers": 18,
    "footnotes": 282,
    "pages_left_out_or_moved": [
@@ -155,6 +191,54 @@
     [
      "Le Livre des mille nuits et une nuit/Tome 14/Les Séances charmantes",
      "repeats Le Livre des mille nuits et une nuit/Tome 04/Histoire charmante des animaux (a redirect)"
+    ],
+    [
+     "Le Livre des mille nuits et une nuit/Tome 04",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "Le Livre des mille nuits et une nuit/Tome 05",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "Le Livre des mille nuits et une nuit/Tome 06",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "Le Livre des mille nuits et une nuit/Tome 07",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "Le Livre des mille nuits et une nuit/Tome 08",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "Le Livre des mille nuits et une nuit/Tome 09",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "Le Livre des mille nuits et une nuit/Tome 11",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "Le Livre des mille nuits et une nuit/Tome 12",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "Le Livre des mille nuits et une nuit/Tome 13",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "Le Livre des mille nuits et une nuit/Tome 14",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "Le Livre des mille nuits et une nuit/Tome 15",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "Le Livre des mille nuits et une nuit/Tome 16",
+     "a volume's title page and printed contents"
     ],
     [
      "Le Livre des mille nuits et une nuit/Tome 04/Histoire charmante des animaux",
@@ -223,6 +307,10 @@
      "repeats Voyages (Ibn Battuta, Sanguinetti)/Asie du Sud-Est (a redirect)"
     ],
     [
+     "Voyages (Ibn Battuta, Sanguinetti)/Volume 1",
+     "a volume's title page and printed contents"
+    ],
+    [
      "Voyages (Ibn Battuta, Sanguinetti)/Préface des traducteurs",
      "editor's or contents page"
     ],
@@ -241,10 +329,6 @@
     [
      "Voyages (Ibn Battuta, Sanguinetti)/Table des matières",
      "editor's or contents page"
-    ],
-    [
-     "Voyages (Ibn Battuta, Sanguinetti)/Volume 1",
-     "contents page"
     ],
     [
      "Voyages (Ibn Battuta, Sanguinetti)/Volume 1/Table des matières",

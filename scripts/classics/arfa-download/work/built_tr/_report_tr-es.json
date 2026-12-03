@@ -17,8 +17,8 @@
  "rule_fails": [],
  "removed": {
   "tr-es-el-libro-de-las-mil-noches-y-una-noche": {
-   "header": 2983,
-   "pictures": 16,
+   "header": 1556,
+   "pictures": 6,
    "pages_left_out_or_moved": [
     [
      "El libro de las mil noches y una noche/Tomo II/Índice",
@@ -39,6 +39,30 @@
     [
      "El libro de las mil noches y una noche/Tomo VI/Índice",
      "repeats El libro de las mil noches y una noche/Tomo I/Índice (a redirect)"
+    ],
+    [
+     "El libro de las mil noches y una noche/Tomo I",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "El libro de las mil noches y una noche/Tomo II",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "El libro de las mil noches y una noche/Tomo III",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "El libro de las mil noches y una noche/Tomo IV",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "El libro de las mil noches y una noche/Tomo V",
+     "a volume's title page and printed contents"
+    ],
+    [
+     "El libro de las mil noches y una noche/Tomo VI",
+     "a volume's title page and printed contents"
     ],
     [
      "El libro de las mil noches y una noche/Tomo I/Nota de los editores",

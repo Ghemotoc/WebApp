@@ -580,6 +580,13 @@
    1277152,
    241718,
    "old_built"
+  ],
+  [
+   "ar-the-beauty-s-mirror",
+   31,
+   321668,
+   56341,
+   "old_short"
   ]
  ],
  "short": [
@@ -687,11 +694,6 @@
    "ar-unveiling-the-arts-of-europe",
    "Wikisource marks the work as not finished (only part is transcribed)",
    "كشف المخبا عن فنون أوربا"
-  ],
-  [
-   "ar-the-beauty-s-mirror",
-   "مرآة الحسناء (1872)/قافية الراء: 6277 words on the page, 6279 came out; first difference after «صور الاشياء في عالم الفكر وقال»: source «للا», pack «ل لا»",
-   "مرآة الحسناء (1872)"
   ],
   [
    "ar-the-scene-of-conditions",
@@ -2366,16 +2368,7 @@
    "match": "yes"
   },
   "ar-the-beauty-s-mirror": {
-   "match": "no",
-   "first_difference": [
-    "مرآة الحسناء (1872)/قافية الراء",
-    {
-     "at_word": 4503,
-     "context": "صور الاشياء في عالم الفكر وقال",
-     "source": "للا",
-     "pack": "ل لا"
-    }
-   ]
+   "match": "yes"
   },
   "ar-daughter-of-thought": {
    "match": "yes"
@@ -2410,10 +2403,10 @@
   "ar-the-muqaddima"
  ],
  "summary": {
-  "built": 82,
-  "short": 32,
+  "built": 83,
+  "short": 31,
   "missing": 140,
-  "characters": 8726121,
+  "characters": 9047789,
   "words": 1443917
  },
  "removed_chapters_after_review": [
@@ -2428,6 +2421,7 @@
  },
  "rebuilt_3_dec": [
   "ar-the-muqaddima",
-  "ar-the-muqaddima"
+  "ar-the-muqaddima",
+  "ar-the-beauty-s-mirror"
  ]
 }

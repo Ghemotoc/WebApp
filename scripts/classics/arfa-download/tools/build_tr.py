@@ -153,6 +153,7 @@ def main():
     # The converter's own list matches any title that starts with "Introduction" and would drop the
     # Nights' frame story ("Introduction. Story of King Shahriyar"); TRANSLATORS_MATTER replaces it here.
     build_ws.convert_ws.EDITOR_PAGES = re.compile(r"(?!)")
+    build_ws.VOLUME_PAGE = re.compile(r"^(volume|vol\.|tome|tomo|band|tom|volumen)\s*[\divxlc]+$", re.I)
     plan = json.load(open(HERE / "work" / "plan_tr.json"))
     out_dir = HERE / "work" / "built_tr"
     out_dir.mkdir(parents=True, exist_ok=True)
