@@ -205,13 +205,16 @@ begin
   end if;
   -- Step 4b: a collection we only partly have lists its missing parts in their place (B21, B22;
   -- Robert, 1 Dec 2026). Each comes after the chapter it follows (0 = before the first); a second
-  -- run corrects a title and adds nothing twice.
-  insert into public.story_missing_parts (story_id, after_position, sequence, title)
-  select saved_story_id, (part ->> 'after_position')::integer, (part ->> 'sequence')::integer,
-    left(public.normalise_romanian_letters(btrim(part ->> 'title')), 200)
-  from jsonb_array_elements(coalesce(work -> 'missing_parts', '[]'::jsonb)) as part
-  on conflict (story_id, after_position, sequence) do update set title = excluded.title
-  where story_missing_parts.title <> excluded.title;
+  -- run corrects a title and adds nothing twice. A work with no missing parts skips the step, so
+  -- whole works also load into a database that doesn't have story_missing_parts yet.
+  if jsonb_array_length(coalesce(work -> 'missing_parts', '[]'::jsonb)) > 0 then
+    insert into public.story_missing_parts (story_id, after_position, sequence, title)
+    select saved_story_id, (part ->> 'after_position')::integer, (part ->> 'sequence')::integer,
+      left(public.normalise_romanian_letters(btrim(part ->> 'title')), 200)
+    from jsonb_array_elements(work -> 'missing_parts') as part
+    on conflict (story_id, after_position, sequence) do update set title = excluded.title
+    where story_missing_parts.title <> excluded.title;
+  end if;
   -- Step 5: once every chapter is in, the last is marked and all go live in order.
   if (select count(*) from public.chapters where chapters.story_id = saved_story_id and chapters.deleted_at is null) = total
      and exists (select 1 from public.chapters where chapters.story_id = saved_story_id
