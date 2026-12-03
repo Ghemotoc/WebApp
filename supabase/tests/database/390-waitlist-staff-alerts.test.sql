@@ -16,6 +16,10 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(14);
 
+-- Sign-up is open since OPEN-SIGNUP (Robert, 2 Dec 2026); this file tests the waiting list, so it
+-- switches it on for itself.
+update public.feature_flags set is_enabled = true where key = 'waitlist';
+
 -- The worker key, as the local Vault holds it.
 create temporary table worker as
   select decrypted_secret as worker_key from vault.decrypted_secrets where name = 'email_worker_key';

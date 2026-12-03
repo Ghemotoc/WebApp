@@ -6,7 +6,7 @@
  * - an invited adult's sign-up stores only the country code from the connection (signed by the
  *   local stand-in of our Pages Function) as the first answer of the country picker, and Settings
  *   shows "Romania" (MARKETS-1);
- * - while invite_only and adults_only are on, an invitation works from a closed country too (Q6);
+ * - an invitation works from a country outside the markets too (Q6);
  * - once sign-up is public, a country outside the markets or an unknown one still gets the sign-up
  *   form, because every country is open (Robert, 30 Nov 2026), and an under-16 in a 16-and-over
  *   country (Australia, Q19) is refused with nothing kept.
@@ -63,10 +63,14 @@ function removeAccount(address: string) {
     update public.invites set use_count = 0 where code_hash = public.invite_code_hash('${workingInvite}');`);
 }
 
-/** Opens sign-up to the public (after March), or closes it again. */
+/**
+ * Opens sign-up to minors too (adults_only off), or puts the switches back as the migrations
+ * leave them: sign-up open to adults, invite_only off (OPEN-SIGNUP; Robert, 2 Dec 2026).
+ */
 function setPublicSignUp(isPublic: boolean) {
   runSql(
-    `update public.feature_flags set is_enabled = ${String(!isPublic)} where key in ('invite_only', 'adults_only');`,
+    `update public.feature_flags set is_enabled = ${String(!isPublic)} where key = 'adults_only';
+     update public.feature_flags set is_enabled = false where key = 'invite_only';`,
   );
 }
 
@@ -138,7 +142,8 @@ test.describe('country from the connection (S1-E2-10)', () => {
       }
     } finally {
       setPublicSignUp(false);
-      runSql(`update public.feature_flags set is_enabled = true where key = 'waitlist';`);
+      // The waiting list is off since OPEN-SIGNUP, as the migrations leave it.
+      runSql(`update public.feature_flags set is_enabled = false where key = 'waitlist';`);
     }
   });
 

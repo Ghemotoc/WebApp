@@ -5,10 +5,11 @@
  * Who shows it: ClassInvitePanel, once the code is known to work.
  * What it shows: for a signed-in pupil, "Join the class" (the main button) and "Not now" (a text
  * button back to Together); joining opens the class when the pupil can read it. For a visitor,
- * "Get in to join" and, while sign-up is by invitation, "Create an account with this code", which
- * opens sign-up at /join/<code>: the class code stands in for the invitation (IDEAS-3c).
+ * "Get in to join" and "Create an account with this code", which opens sign-up at /join/<code>:
+ * the class code joins the class as the account is made (IDEAS-3c), whether or not sign-up is by
+ * invitation (OPEN-SIGNUP; Robert, 2 Dec 2026).
  * What it calls: useJoinClass's join() (held by the panel, so its answer outlives the preview),
- * useSession, useFeatureFlags.
+ * useSession.
  */
 import { Link, useNavigate } from 'react-router';
 
@@ -17,7 +18,6 @@ import { ButtonRow } from '@/components/ui/ButtonRow';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
 import { useSession } from '@/features/auth/hooks/useSession';
-import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 
 import type { useJoinClass } from '../hooks/useClassSpaces';
 import { useSpacesTranslation } from '../registerSpacesTranslations';
@@ -36,27 +36,21 @@ const togetherAddress = '/forums';
  */
 function SignedOutJoin({ code }: { code: string }) {
   const { t } = useSpacesTranslation();
-  const flags = useFeatureFlags();
-  // Step 1: the safe default is "by invitation", as on the sign-up page.
-  const isInviteOnly = flags.isOn('invite_only', true);
   return (
     <>
       <ButtonRow>
         <Link to="/sign-in" className={buttonClassName({ size: 'lg' })}>
           {t('joinClass.logIn')}
         </Link>
-        {isInviteOnly && (
-          <Link
-            to={`/join/${encodeURIComponent(code)}`}
-            className={buttonClassName({ variant: 'secondary', size: 'lg' })}
-          >
-            {t('joinClass.signUpWithCode')}
-          </Link>
-        )}
+        {/* The code goes with the new account, so it joins the class straight away. */}
+        <Link
+          to={`/join/${encodeURIComponent(code)}`}
+          className={buttonClassName({ variant: 'secondary', size: 'lg' })}
+        >
+          {t('joinClass.signUpWithCode')}
+        </Link>
       </ButtonRow>
-      <p className="m-0 type-body text-ink-muted">
-        {isInviteOnly ? t('joinClass.signUpWithCodeNote') : t('joinClass.signUpOpen')}
-      </p>
+      <p className="m-0 type-body text-ink-muted">{t('joinClass.signUpWithCodeNote')}</p>
     </>
   );
 }

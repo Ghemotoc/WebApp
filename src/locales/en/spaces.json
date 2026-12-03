@@ -448,7 +448,6 @@
     "logIn": "Get in to join",
     "signUpWithCode": "Create an account with this code",
     "signUpWithCodeNote": "New here? Your class code is your invitation. You join the class as soon as your account is made.",
-    "signUpOpen": "New here? Make an account, then open this link again to join.",
     "ended": "This code doesn’t work any more. Ask the teacher for the new one.",
     "unknown": "No class has this code. Check it with the teacher.",
     "joinedWaiting": "You’re in. You can read the class once a parent or guardian says yes.",

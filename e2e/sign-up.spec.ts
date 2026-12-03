@@ -3,7 +3,7 @@
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase with Mailpit started first).
  * What it proves:
- * - with the waiting list off, sign-up without an invite code explains the test is by invitation
+ * - while invite_only is on, sign-up without an invite code explains the test is by invitation
  *   and stores nothing (with it on, e2e/waitlist-1.spec.ts);
  * - with the seeded invite link, an adult signs up, gets the confirmation email (Mailpit), opens
  *   it and is confirmed; the profile, the consents and the invite place are in the database; then
@@ -72,12 +72,12 @@ async function openInEnglish(page: Page, path: string) {
   await page.goto(path);
 }
 
-test('with the waiting list off, sign-up without a code explains it is by invitation', async ({
+test('while invite_only is on, sign-up without a code explains it is by invitation', async ({
   page,
 }) => {
-  // The waiting list is on from its migration (WAITLIST-1; e2e/waitlist-1.spec.ts), so the old gate is
-  // checked with it off.
-  runSql(`update public.feature_flags set is_enabled = false where key = 'waitlist';`);
+  // Sign-up is open since OPEN-SIGNUP (Robert, 2 Dec 2026), so the gate is checked with
+  // invite_only switched back on for this test.
+  runSql(`update public.feature_flags set is_enabled = true where key = 'invite_only';`);
   try {
     await openInEnglish(page, '/');
     // The header has one way in, "Get in", which opens log-in; sign-up is one line under its
@@ -92,15 +92,20 @@ test('with the waiting list off, sign-up without a code explains it is by invita
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page.getByText(/We don’t recognise this invitation code/)).toBeVisible();
   } finally {
-    runSql(`update public.feature_flags set is_enabled = true where key = 'waitlist';`);
+    runSql(`update public.feature_flags set is_enabled = false where key = 'invite_only';`);
   }
 });
 
-test('an ended invitation says so', async ({ page }) => {
+test('an ended invitation says it is not needed, and the form still shows (OPEN-SIGNUP)', async ({
+  page,
+}) => {
   await openInEnglish(page, '/join/EXPIRED-TEST-INVITE');
   await expect(
-    page.getByText(/This invitation has ended, ask the person who invited you/),
+    page.getByText(
+      'This invitation link no longer works, but you don’t need one: create an account below.',
+    ),
   ).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Create account' })).toBeVisible();
 });
 
 test('an invited adult signs up, confirms the email from Mailpit and is confirmed', async ({
