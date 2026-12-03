@@ -204,7 +204,7 @@
     "moreChapters_few": "{{count}} more chapters",
     "moreChapters_other": "{{count}} more chapters",
     "promptTitle": "Log in to read on",
-    "promptBody": "Reading and writing on {{productName}} are free, with no tracking ads. For now {{productName}} is a test for invited adults: if you have an invitation, log in, or join with the link in your invitation.",
+    "promptBody": "Reading and writing on {{productName}} are free, with no tracking ads. Log in, or join: anyone 18 or over can, from any country.",
     "appsNote": "{{productName}} is on the web for now. The desktop and phone apps come after the web launch.",
     "noPreviewTitle": "No preview for this story",
     "noPreviewBody_16_plus": "The writer rated it 16+. We don’t know the age of visitors who aren’t logged in, so they see the story’s details but none of the text.",
