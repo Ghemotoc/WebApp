@@ -7,7 +7,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(8);
+select plan(9);
 
 -- 1. A visitor reads the page through the public read, live today, in English and Romanian.
 set local role anon;
@@ -35,7 +35,14 @@ select ok(
   (public.landing_page('about')->'content')::text !~* '(for anyone under 16|pentru cei sub 16 ani)',
   'the About us page no longer promises no ads for anyone under 16');
 
--- 4. The live version passes the editor's publish checks, so staff can change and publish it.
+-- 4. "Who can join?" is open sign-up: no invitation and no waiting list (SIGNUP-2).
+select ok(
+  strpos((public.landing_page('about')->'content')::text,
+    'Anyone 18 or over, from any country, with no invitation.') > 0
+  and (public.landing_page('about')->'content')::text !~* '(waiting list|lista de așteptare)',
+  'the About us page says anyone 18 or over can join, with no waiting list');
+
+-- 5. The live version passes the editor's publish checks, so staff can change and publish it.
 reset role;
 select is(
   (select count(*)::int
