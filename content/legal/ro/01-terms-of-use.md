@@ -201,7 +201,7 @@ Fără reclame. Poveștile din genul Erotică nu arată niciodată reclame. Memb
 
 Ce nu pot face sponsorii. Sponsorii nu au niciun cuvânt de spus despre ce publicăm, cum ordonăm sau ce scoatem. Înainte ca un element sponsorizat să apară, verificăm că este potrivit pentru cititorii tineri: nimic despre alcool, jocuri de noroc, tutun, întâlniri romantice sau ceva asemănător.
 
-Rețele de publicitate. Lucrăm doar cu rețele de publicitate care arată tuturor reclame nepersonalizate. Codul lor nu are voie să pună cookie-uri sau să citească ceva păstrat pe dispozitivul tău. Dacă o rețea nu poate promite asta, arătăm în schimb propriile noastre bannere.
+Rețele de publicitate. Lucrăm doar cu rețele de publicitate care arată tuturor reclame nepersonalizate. Google AdSense folosește cookie-uri ca să limiteze de câte ori vezi aceeași reclamă și ca să oprească frauda, dar doar dacă ești de acord în bannerul pentru cookie-uri. Dacă spui nu, vezi reclame limitate, care nu folosesc cookie-uri. Dacă o rețea nu poate respecta asta, arătăm în schimb propriile noastre bannere.
 
 Poveștile tale. Reclamele pot apărea pe pagina poveștii tale și la finalul capitolelor, dar niciodată în textul tău. Scriitorii de 18 ani sau peste vor primi o parte din banii din reclamele de pe propriile povești, după ce încep plățile. Îți explicăm cum, în acești termeni, înainte să înceapă.
 

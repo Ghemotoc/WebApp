@@ -201,7 +201,7 @@ No ads. Stories in the Erotica genre never show ads. Members on an ad-free plan,
 
 What sponsors can’t do. Sponsors have no say over what we publish, how we rank it or what we remove. Before any sponsor item goes live, we check it is suitable for young readers: nothing about alcohol, gambling, tobacco, dating or anything similar.
 
-Ad networks. We only work with ad networks that show non-personalised ads to everyone. Their code must not set cookies or read anything stored on your device. If a network can’t promise that, we show our own banners instead.
+Ad networks. We only work with ad networks that show non-personalised ads to everyone. Google AdSense uses cookies to limit how often you see the same ad and to stop fraud, but only if you agree in the cookie banner. If you say no, you see limited ads, which use no cookies. If a network can’t keep to this, we show our own banners instead.
 
 Your stories. Ads may appear on your story page and at the end of your chapters, but never inside your text. Writers aged 18 or over will get a share of the ad income from their own stories once payments start. We will explain how in these terms before it begins.
 

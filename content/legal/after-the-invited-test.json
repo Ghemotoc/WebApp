@@ -249,10 +249,10 @@
         "sections": [],
         "passages": {
           "en": [
-            "Ads. Ad-network code must not set cookies"
+            "Ads. When ads are on, Google AdSense shows only non-personalised ads"
           ],
           "ro": [
-            "Reclame. Codul rețelelor de publicitate nu are voie să pună cookie-uri"
+            "Reclame. Când reclamele sunt pornite, Google AdSense arată doar reclame nepersonalizate"
           ]
         }
       },
