@@ -57,7 +57,7 @@ Această declarație a fost pregătită pe 31 octombrie 2026 și revizuită ulti
 
 Părți pe care nu le controlăm pe deplin. Unele părți din ghemotoc pot veni de la alte companii. Alegem servicii care iau accesibilitatea în serios și transmitem mai departe orice problemă ne semnalezi.
 
-Părți pe care nu le controlăm pe deplin. Unele părți din ghemotoc vin de la alte companii: pagina Yoti pentru verificarea vârstei, muzica și videoclipurile de la alte servicii pe care alegi să le pornești și conectarea cu Google, Apple sau Microsoft. Alegem servicii care iau accesibilitatea în serios și transmitem mai departe orice problemă ne semnalezi.
+Părți pe care nu le controlăm pe deplin. Unele părți din ghemotoc vin de la alte companii: pagina Didit pentru verificarea vârstei, muzica și videoclipurile de la alte servicii pe care alegi să le pornești și conectarea cu Google, Apple sau Microsoft. Alegem servicii care iau accesibilitatea în serios și transmitem mai departe orice problemă ne semnalezi.
 
 ## 4. Spune-ne despre un obstacol
 

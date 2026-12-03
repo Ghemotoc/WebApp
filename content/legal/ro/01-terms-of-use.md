@@ -7,7 +7,7 @@
 ## Pe scurt
 
 - Acesta este acordul dintre tine și Robert Marian Stănescu, fondatorul care administrează ghemotoc.
-- Trebuie să ai cel puțin 13 ani. Yoti îți verifică vârsta și noi primim doar rezultatul. Dacă ai sub 16 ani, e nevoie și de acordul unui părinte sau tutore.
+- Trebuie să ai cel puțin 13 ani. Didit îți verifică vârsta și noi primim doar rezultatul. Dacă ai sub 16 ani, e nevoie și de acordul unui părinte sau tutore.
 - Ce scrii rămâne al tău. Ne dai o permisiune restrânsă și gratuită să găzduim și să arătăm textele tale, care se încheie când le ștergi.
 - Un om citește fiecare raportare. Putem ascunde, limita sau tăia o parte ilegală, dar nu îți schimbăm niciodată cuvintele și îți spunem mereu de ce.
 - Reclamele sunt marcate, nu sunt niciodată personalizate și nu apar niciodată în interiorul unei povești sau într-un spațiu de clasă.
@@ -17,22 +17,22 @@
 
 **Pe scurt**
 
-- În timpul testului pe bază de invitație, ghemotoc este deschis doar adulților (18 ani sau peste) care au o invitație.
+- Se poate înscrie oricine are 18 ani sau peste. Nu ai nevoie de invitație. Cei sub 18 ani se vor putea înscrie după ce pornim verificarea vârstei.
 - Trebuie să ai cel puțin 13 ani.
-- Când te înscrii, te întrebăm anul nașterii și, dacă ne trebuie ca să-ți aflăm vârsta, și luna. Apoi Yoti îți verifică vârsta. Noi primim doar rezultatul, niciodată o fotografie.
+- Când te înscrii, te întrebăm anul nașterii și, dacă ne trebuie ca să-ți aflăm vârsta, și luna. Apoi Didit îți verifică vârsta. Noi primim doar rezultatul, niciodată o fotografie.
 - Dacă ai sub vârsta stabilită de lege acolo unde locuiești (16 ani în România, 13 în Regatul Unit), e nevoie și de acordul unui părinte sau tutore. „Vârste pe țări”, sub acești termeni, arată fiecare țară.
 
 **Text complet**
 
 Acești termeni sunt acordul dintre tine și Robert Marian Stănescu („noi”), fondatorul care administrează ghemotoc ca persoană fizică până când preia compania care se înființează pentru ghemotoc. Îți spunem înainte să se întâmple asta. Datele noastre de contact sunt pe pagina Contact și datele companiei. Când îți creezi un cont, ești de acord cu acești termeni. Nota de confidențialitate și Regulile comunității merg împreună cu ei, așa că te rugăm să le citești și pe acelea.
 
-În timpul testului pe bază de invitație, ghemotoc este deschis doar adulților (18 ani sau peste) care au o invitație.
+Se poate înscrie oricine are 18 ani sau peste. Nu ai nevoie de invitație. Până pornim verificarea vârstei, ghemotoc este deschis doar adulților: dacă ai sub 18 ani, nu te poți înscrie încă.
 
 Trebuie să ai cel puțin 13 ani. Dacă ești mai mic, nu te poți înscrie. Nu păstrăm nimic din ce ai scris și poți încerca din nou când împlinești 13 ani.
 
 Anul nașterii. Când te înscrii, te întrebăm anul nașterii. Dacă doar anul nu ne arată dacă ai sub sau peste 13 ori 16 ani, te întrebăm și luna. Nu îți cerem niciodată data completă a nașterii. Nimeni altcineva de pe ghemotoc nu îți poate vedea vârsta, anul nașterii sau rezultatul verificării vârstei.
 
-Verificarea vârstei. După ce te înscrii, Yoti îți verifică vârsta. Tu alegi cum: un selfie rapid care îți estimează vârsta sau un act de identitate. Yoti ne spune doar rezultatul (de exemplu „13 ani sau peste” ori „18 ani sau peste”), cum s-a făcut verificarea și când. Nu primim niciodată fotografia sau actul. Dacă verificarea nu merge, poți încerca din nou, poți folosi un act de identitate sau poți cere o verificare făcută de un om. Până trece o verificare, contul tău poate doar să citească: poți citi și raporta, dar nu poți publica, comenta, posta sau trimite mesaje. Dacă nicio verificare nu trece în 14 zile de la înscriere și nu ai cerut o verificare făcută de un om, ștergem contul.
+Verificarea vârstei. După ce te înscrii, Didit îți verifică vârsta. Tu alegi cum: un selfie rapid care îți estimează vârsta sau un act de identitate. Didit ne spune doar rezultatul (de exemplu „13 ani sau peste” ori „18 ani sau peste”), cum s-a făcut verificarea și când. Nu primim niciodată fotografia sau actul. Dacă verificarea nu merge, poți încerca din nou, poți folosi un act de identitate sau poți cere o verificare făcută de un om. Până trece o verificare, contul tău poate doar să citească: poți citi și raporta, dar nu poți publica, comenta, posta sau trimite mesaje. Dacă nicio verificare nu trece în 14 zile de la înscriere și nu ai cerut o verificare făcută de un om, ștergem contul.
 
 Poveștile cu clasificarea 18+ și setările pentru adulți cer rezultatul „18 ani sau peste”. Dacă anul nașterii spune că ai 18 ani sau peste, dar verificarea confirmă doar „13 ani sau peste”, protecțiile pentru cei sub 18 ani rămân pornite până vine un rezultat „18 ani sau peste”.
 
@@ -183,6 +183,7 @@ Sponsori. Elementele de la sponsorii noștri sunt mereu marcate „Sponsorizat�
 - Reclamele se potrivesc cu capitolul sau pagina de pe ecran. Nu sunt niciodată personalizate, pentru nimeni.
 - Reclamele nu apar niciodată în textul unei povești și nu umplu niciodată tot ecranul.
 - Spațiile de clasă nu arată niciodată reclame, elemente sponsorizate sau mențiuni ale sponsorilor.
+- Reclamele apar pentru toată lumea, cu sau fără cont, mai puțin în poveștile din genul Erotică și pentru membrii cu un plan fără reclame, după ce îl vom oferi.
 
 **Text complet**
 
@@ -190,11 +191,13 @@ Reclamele și sponsorii ne ajută să ținem ghemotoc în funcțiune. Iată cum 
 
 Două etichete. Reclamele de la rețelele de publicitate sunt marcate „Reclamă” („Ad” în engleză). Elementele de la sponsorii noștri, de exemplu o librărie sau o instituție publică, sunt marcate „Sponsorizat” („Sponsored”) și numesc sponsorul.
 
-Niciodată personalizate. Reclamele sunt alese doar după pagina pe care te afli: categoria, etichetele și limba ei. Nu folosim niciodată nimic despre tine ca să alegem o reclamă: nici vârsta, nici ce citești, nici contul, nici dispozitivul tău. Este la fel pentru toată lumea. „De ce văd această reclamă?”, lângă o reclamă, explică asta.
+Niciodată personalizate. Reclamele sunt alese doar după pagina pe care te afli: categoria, etichetele și limba ei. Nu folosim niciodată nimic despre tine ca să alegem o reclamă: nici vârsta, nici ce citești, nici contul, nici dispozitivul tău. Este la fel pentru toată lumea, oricâte ani ai și fie că ești conectat, fie că nu. „De ce văd această reclamă?”, lângă o reclamă, explică asta.
 
-Unde apar reclamele. Reclamele pot apărea pe paginile publice, cum ar fi Descoperă, Căutare, paginile poveștilor, finalul unui capitol, Biblioteca ta, forumurile, spațiile publice și profilurile scriitorilor. Nu apar niciodată în textul unei povești, nu apar niciodată ca ferestre care sar pe ecran și nu umplu niciodată tot ecranul. Nu există reclame la înscriere și conectare, la verificarea vârstei, la acordul părintelui sau tutorelui, în instrumentele tale de scris, în mesaje, notificări sau Setări. Nu există nici pe paginile de raportare și contestare ori pe paginile legale și de ajutor.
+Unde apar reclamele. Reclamele pot apărea pe paginile publice, cum ar fi Descoperă, Căutare, paginile poveștilor, clasicii gratuiți, finalul unui capitol, Biblioteca ta, forumurile, spațiile publice și profilurile scriitorilor. Nu apar niciodată în textul unei povești, nu apar niciodată ca ferestre care sar pe ecran și nu umplu niciodată tot ecranul. Nu există reclame la înscriere și conectare, la verificarea vârstei, la acordul părintelui sau tutorelui, în instrumentele tale de scris, în mesaje, notificări sau Setări. Nu există nici pe paginile de raportare și contestare ori pe paginile legale și de ajutor.
 
 Spații de clasă. Spațiile de clasă nu arată niciodată reclame, elemente sponsorizate sau mențiuni ale sponsorilor.
+
+Fără reclame. Poveștile din genul Erotică nu arată niciodată reclame. Membrii cu un plan fără reclame, după ce îl vom oferi, nu văd reclame nicăieri. Membrii cu planul gratuit sau cu Pro văd reclame.
 
 Ce nu pot face sponsorii. Sponsorii nu au niciun cuvânt de spus despre ce publicăm, cum ordonăm sau ce scoatem. Înainte ca un element sponsorizat să apară, verificăm că este potrivit pentru cititorii tineri: nimic despre alcool, jocuri de noroc, tutun, întâlniri romantice sau ceva asemănător.
 
@@ -246,12 +249,15 @@ Două limbi. Acești termeni sunt în română și engleză. Ambele versiuni sun
 - Păstrează-ți datele de conectare pentru tine și spune-ne dacă intră altcineva în contul tău.
 - Îți poți șterge contul oricând. Ai 14 zile să te răzgândești.
 - Putem suspenda sau închide un cont care încalcă regulile și îți spunem mereu de ce.
+- Dacă te-ai înscris printr-un link de invitație sau te înscrii până pe 31 decembrie 2026, primești Pro gratuit pentru o perioadă. Nu devine niciodată singur un abonament plătit.
 
 **Text complet**
 
 Cum îți păstrezi contul în siguranță. Folosește o adresă de email la care ai acces și păstrează-ți parola pentru tine. Dacă crezi că a intrat altcineva în contul tău, schimbă-ți parola și spune-ne. În Setări poți vedea unde ești conectat și te poți deconecta de peste tot.
 
 Numele de utilizator și pseudonimul. Îți alegi un nume de utilizator și poți adăuga un pseudonim. Amândouă trebuie să respecte Regulile comunității. Îți poți schimba pseudonimul o dată la 30 de zile.
+
+Pro gratuit pentru primii membri. Dacă te-ai înscris printr-un link de invitație, primești Pro gratuit timp de 24 de luni de la ziua înscrierii. Dacă te înscrii până pe 31 decembrie 2026 (ora României), primești Pro gratuit timp de 12 luni. Dacă se potrivesc amândouă, primești perioada mai lungă. Pro gratuit nu costă nimic, nu îți cerem niciodată cardul și nu devine niciodată singur un abonament plătit: când se termină, contul tău revine la planul gratuit, dacă nu alegi tu un plan plătit. Membrii cu Pro văd în continuare reclame. Îți arătăm pe ghemotoc ce include Pro și te anunțăm cu cel puțin 30 de zile înainte să se termine Pro-ul gratuit.
 
 Plecarea. Îți poți șterge contul oricând din Setări, de pe orice dispozitiv sau de pe site. Îl oprim imediat și îl ștergem definitiv după 14 zile, dacă nu te răzgândești înainte. Poveștile, capitolele și comentariile tale sunt șterse odată cu el. Postările tale de pe forum rămân și apar sub „Utilizator șters”. Înainte să pleci, îți poți descărca datele și poveștile.
 

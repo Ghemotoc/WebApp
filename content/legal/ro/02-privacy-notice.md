@@ -37,7 +37,7 @@ Această notă se poate schimba. Dacă facem o schimbare importantă, îți spun
 
 - Emailul, parola, anul nașterii (și luna nașterii, dacă ne-a trebuit), numele de utilizator și pseudonimul, dacă adaugi unul. Îți păstrăm parola într-o formă pe care nu o poate citi nimeni.
 - Ce scrii, comentezi și trimiți în mesaje și imaginile pe care le încarci.
-- Rezultatul verificării vârstei la Yoti: a trecut sau nu. Niciodată fotografia.
+- Rezultatul verificării vârstei la Didit: a trecut sau nu. Niciodată fotografia.
 - Țara în care locuiești, pe care o alegi când te înscrii (îți propunem țara pe care o arată conexiunea), și provincia sau statul, dacă au reguli de vârstă proprii, cum ar fi Quebec. O folosim ca să aplicăm vârstele stabilite de lege acolo unde locuiești.
 - Județul pe care îl alegi, dacă alegi unul.
 
@@ -48,6 +48,7 @@ Colectăm cât de puțin putem. Iată tot.
 Ce ne dai tu:
 
 - Contul tău: adresa de email, parola (o păstrăm într-o formă amestecată pe care nu o poate citi nimeni, nici măcar noi), anul nașterii și luna nașterii doar dacă ne trebuie ca să aflăm dacă ai sub sau peste 13 ori 16 ani. Nu îți cerem niciodată data completă a nașterii sau numele legal.
+- Pro, dacă îl ai gratuit: de ce l-ai primit (un link de invitație sau înscrierea până pe 31 decembrie 2026) și data la care se termină. Nimeni altcineva de pe ghemotoc nu îl vede.
 - Profilul tău: numele de utilizator, pseudonimul dacă adaugi unul, descrierea dacă adaugi una, avatarul desenat pe care îl construiești (alegerile tale, niciodată o fotografie; nu se încarcă nimic), limba interfeței, cum arată site-ul pentru tine (tema, luminos sau noapte, temele de sezon pornite sau oprite), județul sau regiunea pe care o alegi (opțional) și categoriile și etichetele care îți plac.
 - Luna ta de naștere, dacă o adaugi: doar luna, niciodată ziua sau anul. Doar tu o vezi și o folosim doar ca să-ți urăm „La mulți ani” în luna ta. O poți șterge oricând din Setări.
 - Ce creezi: povești, capitole, ciorne, comentarii, postări pe forum, mesaje private, imagini și desene. Și clasificările și etichetele pe care le dai poveștilor tale.
@@ -58,7 +59,7 @@ Ce ne dai tu:
 
 Ce primim de la alții:
 
-- Yoti: rezultatul verificării vârstei („13 ani sau peste”, „18 ani sau peste” sau nereușită), cum s-a făcut (estimare din selfie, act de identitate sau verificare făcută de un om) și data. Niciodată fotografia, actul sau o vârstă estimată.
+- Didit: rezultatul verificării vârstei („13 ani sau peste”, „18 ani sau peste” sau nereușită), cum s-a făcut (estimare din selfie, act de identitate sau verificare făcută de un om) și data. Niciodată fotografia, actul sau o vârstă estimată.
 - Părintele sau tutorele tău, dacă ai sub 16 ani: adresa lui de email și răspunsul lui, cu data și versiunea acestei note pe care a văzut-o.
 - Google, Apple sau Microsoft, dacă te conectezi cu ele: adresa ta de email și, doar dacă permiți, numele tău. Ele nu ne spun vârsta ta.
 - Conexiunea ta: când te înscrii, îți citim țara din conexiunea la internet ca să ți-o propunem și păstrăm doar codul țării. Pentru siguranță îți păstrăm adresa IP doar într-o formă amestecată, timp de 30 de zile. Dacă un cont nou se înscrie de pe aceeași adresă amestecată ca un cont interzis în ultimele 30 de zile, un moderator se uită la el; nimeni nu este blocat din cauza asta, pentru că școlile și familiile folosesc aceeași conexiune.
@@ -71,7 +72,7 @@ ID-ul tău de utilizator. Fiecare cont primește un ID aleatoriu și permanent c
 
 Ce nu colectăm niciodată: numele tău legal (doar dacă ceri un certificat), data completă a nașterii, locul exact în care te afli, contactele tale și niciun selfie sau act de identitate.
 
-Ce trebuie să ne dai. În timpul testului pe bază de invitație, ca să creăm un cont avem nevoie de invitația ta, adresa ta de email, o parolă sau un link de conectare și anul nașterii. Fără acestea nu îți putem deschide un cont. Restul depinde de tine.
+Ce trebuie să ne dai. Până pornim verificarea vârstei, ca să creăm un cont avem nevoie de adresa ta de email, o parolă sau un link de conectare și anul nașterii, din care trebuie să reiasă că ai 18 ani sau peste. Fără acestea nu îți putem deschide un cont. Restul depinde de tine.
 
 Ce trebuie să ne dai. Ca să creăm un cont avem nevoie de adresa ta de email, o parolă sau un link de conectare, anul nașterii și o verificare a vârstei și, dacă ai sub 16 ani, acordul părintelui sau tutorelui tău. Fără acestea nu îți putem deschide un cont. Restul depinde de tine.
 
@@ -88,9 +89,9 @@ Ce trebuie să ne dai. Ca să creăm un cont avem nevoie de adresa ta de email, 
 
 Legea spune că avem nevoie de un motiv valabil, numit „temei legal”, pentru fiecare fel în care îți folosim datele. Iată fiecare folosire și motivul ei.
 
-Administrarea contului și afișarea textelor tale. Crearea contului, afișarea poveștilor, comentariilor și postărilor tale cititorilor pe care îi permit setările tale, mesajele, notificările, biblioteca și setările tale. Temei legal: contractul dintre noi: acestea sunt lucrurile pentru care te-ai înscris când ai acceptat Termenii (art. 6 alin. (1) lit. (b) din GDPR). Dacă ai sub 16 ani, trebuie să fie de acord și părintele sau tutorele tău.
+Administrarea contului și afișarea textelor tale. Crearea contului, Pro-ul gratuit, dacă îl ai, afișarea poveștilor, comentariilor și postărilor tale cititorilor pe care îi permit setările tale, mesajele, notificările, biblioteca și setările tale. Temei legal: contractul dintre noi: acestea sunt lucrurile pentru care te-ai înscris când ai acceptat Termenii (art. 6 alin. (1) lit. (b) din GDPR). Dacă ai sub 16 ani, trebuie să fie de acord și părintele sau tutorele tău.
 
-Verificarea vârstei. Anul nașterii, verificarea Yoti și protecțiile potrivite vârstei tale. Temei legal: acordul tău, pe care îl dai pe ecranul de acord al Yoti înainte de verificare.
+Verificarea vârstei. Anul nașterii, verificarea Didit și protecțiile potrivite vârstei tale. Temei legal: acordul tău, pe care îl dai pe ecranul de acord al Didit înainte de verificare.
 
 Acordul părintelui sau tutorelui pentru cei sub 16 ani. Cererea lui, înregistrarea lui și verificarea cererii unui părinte față de el. Temei legal: legea ne obligă să-l obținem și să putem arăta că l-am obținut.
 
@@ -134,7 +135,7 @@ Protecții pentru cei sub 18 ani. Dacă ai sub 18 ani, setările tale pornesc de
 
 Decizii automate. Nu luăm despre tine decizii bazate doar pe prelucrare automată care au efecte juridice sau la fel de serioase. Unele lucruri sunt parțial automate și un om este mereu disponibil:
 
-- Verificarea vârstei. Estimarea din selfie a Yoti decide în ce grupă de vârstă ești. Dacă nu ești de acord, poți folosi în schimb un act de identitate sau poți cere o verificare făcută de cineva din echipa noastră.
+- Verificarea vârstei. Estimarea din selfie a Didit decide în ce grupă de vârstă ești. Dacă nu ești de acord, poți folosi în schimb un act de identitate sau poți cere o verificare făcută de cineva din echipa noastră.
 - Verificarea imaginilor. O imagine semnalată este doar oprită. Un moderator decide ce se întâmplă cu ea.
 
 Ce nu facem niciodată. Nu îți vindem datele. Nu le folosim ca să alegem reclame, pentru nimeni. Nu îți facem un profil ca să decidem ce vezi.
@@ -143,7 +144,7 @@ Ce nu facem niciodată. Nu îți vindem datele. Nu le folosim ca să alegem recl
 
 **Pe scurt**
 
-- Yoti, pentru verificarea vârstei.
+- Didit, pentru verificarea vârstei.
 - Arachnid Shield, care verifică fiecare imagine când este încărcată.
 - Companiile care găzduiesc ghemotoc, ne trimit emailurile și verifică imaginile, fiecare cu un contract cu noi. Cele mai multe sunt în UE.
 - Nu îți folosim datele ca să alegem reclame.
@@ -156,7 +157,7 @@ Echipa noastră. Doar cei din echipă care au nevoie pentru munca lor, iar fieca
 
 Companiile care lucrează pentru noi. Aceste companii folosesc datele doar după instrucțiunile noastre, cu un contract care le protejează (un acord de prelucrare a datelor):
 
-- Yoti (verificarea vârstei). Yoti prelucrează selfie-ul sau actul în centrele sale de date din Regatul Unit, șterge fotografia și actul când verificarea s-a terminat și păstrează rezultatul până la 6 luni.
+- Didit (verificarea vârstei). Didit prelucrează selfie-ul sau actul ca să-ți verifice vârsta, șterge fotografia și actul când verificarea s-a terminat și păstrează doar ce îi permite contractul cu noi.
 - Arachnid Shield, administrat de Canadian Centre for Child Protection (verificarea imaginilor față de imagini cunoscute cu abuz sexual asupra copiilor). Imaginile sunt verificate în Canada.
 - Supabase (baza noastră de date, conectarea și stocarea fișierelor), în UE (Irlanda).
 - Cloudflare (găzduirea site-ului, prin Cloudflare Pages), o companie americană acoperită de Cadrul UE-SUA privind protecția datelor (Data Privacy Framework).
@@ -174,7 +175,7 @@ Consilieri. Avocații și contabilii noștri, când au nevoie ca să ne sfătuia
 
 Date în afara UE. Cele mai multe date ale tale rămân în UE. Arachnid Shield verifică imaginile în Canada, despre care Comisia Europeană a decis că protejează datele cum trebuie. Cloudflare este acoperită de Cadrul UE-SUA privind protecția datelor. Trimitem date în afara UE doar unde Comisia Europeană a decis că țara protejează datele cum trebuie sau pe baza clauzelor contractuale standard ale Comisiei. Ne poți cere o copie a acestor garanții la [emailul pentru confidențialitate].
 
-Verificarea vârstei în afara UE. Yoti prelucrează verificările vârstei în Regatul Unit, iar unii dintre furnizorii Yoti sunt în India, Statele Unite și Brazilia.
+Verificarea vârstei în afara UE. Dacă Didit sau unul dintre furnizorii săi face verificări ale vârstei în afara UE, numim aici țările și folosim una dintre garanțiile de mai sus înainte să pornească verificarea vârstei.
 
 Reclame. Nu îți folosim datele ca să alegem reclame, pentru nimeni.
 
@@ -201,8 +202,8 @@ Contul tău
 Verificarea vârstei
 
 - Rezultatul, metoda și data: cât timp ai un cont.
-- Legătura temporară dintre contul tău și sesiunea ta Yoti: ștearsă imediat ce sosește rezultatul.
-- La Yoti: fotografia și actul sunt șterse când verificarea s-a terminat; rezultatul este păstrat până la 6 luni.
+- Legătura temporară dintre contul tău și sesiunea ta Didit: ștearsă imediat ce sosește rezultatul.
+- La Didit: fotografia și actul sunt șterse când verificarea s-a terminat; rezultatul este păstrat doar cât permite contractul nostru cu Didit.
 
 Acordul părintelui sau tutorelui
 
@@ -315,6 +316,6 @@ Pentru că tot ce păstrăm este necesar ca ghemotoc să funcționeze, legea nu 
 
 Muzică și video. Melodiile și videoclipurile de la alte servicii se încarcă doar când apeși play. Până atunci nu se încarcă nimic de la ele. Când apeși play, acel serviciu poate folosi propriile cookie-uri. Pentru YouTube folosim playerul cu confidențialitate sporită.
 
-Reclame. Codul rețelelor de publicitate nu are voie să pună cookie-uri sau să citească ceva păstrat pe dispozitivul tău. Dacă asta ar trebui vreodată să se schimbe, te-am întreba mai întâi și ai putea spune nu.
+Reclame. Codul rețelelor de publicitate nu are voie să pună cookie-uri sau să citească ceva păstrat pe dispozitivul tău. Dacă asta ar trebui vreodată să se schimbe, te-am întreba mai întâi și ai putea spune nu. Rețeaua de publicitate pe care plănuim să o folosim este Google AdSense, setată pe reclamele limitate ale Google, care nu folosesc cookie-uri și nimic păstrat pe dispozitivul tău. Ca să arate o reclamă, Google primește pagina pe care te afli și adresa IP a conexiunii tale, pe care o folosește pentru o localizare aproximativă și ca să oprească frauda, după propria politică de confidențialitate.
 
 Fiecare script nou sau element păstrat nou este verificat înainte să apară, ca această listă să rămână adevărată.

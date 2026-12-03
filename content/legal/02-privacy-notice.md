@@ -37,7 +37,7 @@ This notice may change. If we make an important change, we tell you on ghemotoc 
 
 - Your email, password, year of birth (and birth month, if we needed it), username and pen name, if you add one. We store your password in a form nobody can read.
 - What you write, comment and send in messages, and the pictures you upload.
-- The result of your Yoti age check: passed or not. Never the photo.
+- The result of your Didit age check: passed or not. Never the photo.
 - The country you live in, which you choose when you join (we suggest the one your connection shows), and the province or state if it has its own age rules, such as Quebec. We use it to apply the ages the law sets where you live.
 - The county you pick, if you pick one.
 
@@ -48,6 +48,7 @@ We collect as little as we can. Here is everything.
 What you give us:
 
 - Your account: email address, password (we store it in a scrambled form nobody can read, not even us), year of birth, and your birth month only if we need it to work out whether you are under or over 13 or 16. We never ask for your full date of birth or your legal name.
+- Pro, if you have it free: why you got it (an invitation link, or joining by 31 December 2026) and the date it ends. Nobody else on ghemotoc sees it.
 - Your profile: username, pen name if you add one, bio if you add one, the drawn avatar you build (the choices you made, never a photo; nothing is uploaded), interface language, how the site looks to you (theme, light or night, seasonal themes on or off), the county or region you pick (optional) and the categories and tags you like.
 - Your birthday month, if you add one: the month only, never the day or the year. Only you see it, and we use it only to wish you a happy birthday month. You can remove it in Settings at any time.
 - What you make: stories, chapters, drafts, comments, forum posts, private messages, pictures and drawings. Also the ratings and labels you give your stories.
@@ -58,7 +59,7 @@ What you give us:
 
 What we get from others:
 
-- Yoti: the result of your age check (“13 or over”, “18 or over” or failed), how it was done (selfie estimate, ID document or a check by a person) and the date. Never the photo, the document or an estimated age.
+- Didit: the result of your age check (“13 or over”, “18 or over” or failed), how it was done (selfie estimate, ID document or a check by a person) and the date. Never the photo, the document or an estimated age.
 - Your parent or guardian, if you’re under 16: their email address and their answer, with the date and the version of this notice they saw.
 - Google, Apple or Microsoft, if you sign in with them: your email address and, only if you allow it, your name. They don’t tell us your age.
 - Your connection: when you sign up, we read your country from your internet connection to suggest it, and keep only the country code. For security we keep your IP address only in a scrambled form, for 30 days. If a new account signs up from the same scrambled address as an account banned in the last 30 days, a moderator looks at it; nobody is blocked because of it, since schools and families share connections.
@@ -71,7 +72,7 @@ Your user ID. Every account gets a random, permanent ID that links everything yo
 
 What we never collect: your legal name (unless you ask for a certificate), your full date of birth, your exact location, your contacts and any selfie or ID document.
 
-What you must give us. During the invited test, to create an account we need your invitation, your email address, a password or sign-in link and your year of birth. Without these we can’t open an account for you. Everything else is up to you.
+What you must give us. Until our age check is ready, to create an account we need your email address, a password or sign-in link and your year of birth, which must show you’re 18 or over. Without these we can’t open an account for you. Everything else is up to you.
 
 What you must give us. To create an account we need your email address, a password or sign-in link, your year of birth and an age check, and, if you’re under 16, your parent’s or guardian’s consent. Without these we can’t open an account for you. Everything else is up to you.
 
@@ -88,9 +89,9 @@ What you must give us. To create an account we need your email address, a passwo
 
 The law says we need a valid reason, called a “legal basis”, for each way we use your data. Here is each use and its reason.
 
-Running your account and showing your work. Creating your account, showing your stories, comments and posts to the readers your settings allow, messages, notifications, your library and your settings. Legal basis: the contract between us: these are the things you signed up for when you accepted the Terms (GDPR art. 6(1)(b)). If you’re under 16, your parent or guardian must agree as well.
+Running your account and showing your work. Creating your account, giving you free Pro if you have it, showing your stories, comments and posts to the readers your settings allow, messages, notifications, your library and your settings. Legal basis: the contract between us: these are the things you signed up for when you accepted the Terms (GDPR art. 6(1)(b)). If you’re under 16, your parent or guardian must agree as well.
 
-Checking your age. Your year of birth, the Yoti check and the protections that fit your age. Legal basis: your consent, which you give on Yoti’s consent screen before the check.
+Checking your age. Your year of birth, the Didit check and the protections that fit your age. Legal basis: your consent, which you give on Didit’s consent screen before the check.
 
 Parent or guardian consent for under-16s. Asking for it, recording it and checking a parent’s request against it. Legal basis: the law requires us to get it and to be able to show we got it.
 
@@ -134,7 +135,7 @@ Protections for under-18s. If you’re under 18, your settings start at the most
 
 Automatic decisions. We don’t make decisions about you based only on automatic processing that have legal or similarly serious effects. Some things are partly automatic, and a person is always available:
 
-- The age check. Yoti’s selfie estimate decides which age group you’re in. If you disagree, you can use an ID document instead or ask for a check by one of our staff.
+- The age check. Didit’s selfie estimate decides which age group you’re in. If you disagree, you can use an ID document instead or ask for a check by one of our staff.
 - The picture check. A flagged picture is only held back. A moderator decides what happens to it.
 
 What we never do. We don’t sell your data. We don’t use it to choose ads, for anyone. We don’t build a profile of you to decide what you see.
@@ -143,7 +144,7 @@ What we never do. We don’t sell your data. We don’t use it to choose ads, fo
 
 **In short**
 
-- Yoti, for the age check.
+- Didit, for the age check.
 - Arachnid Shield, which checks every picture when it’s uploaded.
 - The companies that host ghemotoc, send our emails and check pictures, each under a contract with us. Most are in the EU.
 - We don’t use your data to choose ads.
@@ -156,7 +157,7 @@ Our staff. Only staff who need it for their job, and each look is logged. They r
 
 Companies that work for us. These companies handle data only on our instructions, under a contract that protects it (a data processing agreement):
 
-- Yoti (age check). Yoti processes the selfie or document in its UK data centres, deletes the photo and document when the check is done, and keeps the result for up to 6 months.
+- Didit (age check). Didit processes the selfie or document to check your age, deletes the photo and document when the check is done, and keeps only what our contract with it allows.
 - Arachnid Shield, run by the Canadian Centre for Child Protection (picture check against known child sexual abuse images). Pictures are checked in Canada.
 - Supabase (our database, sign-in and file storage), in the EU (Ireland).
 - Cloudflare (hosting for the website, through Cloudflare Pages), a US company covered by the EU–US Data Privacy Framework.
@@ -174,7 +175,7 @@ Advisers. Our lawyers and accountants, when they need it to advise us, under a d
 
 Data outside the EU. Most of your data stays in the EU. Arachnid Shield checks pictures in Canada, which the European Commission has decided protects data properly. Cloudflare is covered by the EU–US Data Privacy Framework. We only send data outside the EU where the European Commission has decided the country protects data properly, or under the Commission’s standard contract clauses. You can ask us for a copy of these safeguards at [privacy email].
 
-Age checks outside the EU. Yoti processes age checks in the United Kingdom, and some of Yoti’s own suppliers are in India, the United States and Brazil.
+Age checks outside the EU. If Didit or one of its own suppliers handles age checks outside the EU, we name the countries here and use one of the safeguards above before the age check starts.
 
 Ads. We don’t use your data to choose ads, for anyone.
 
@@ -201,8 +202,8 @@ Your account
 Age check
 
 - Your result, its method and its date: for as long as you have an account.
-- The temporary link between your account and your Yoti session: deleted as soon as the result arrives.
-- At Yoti: the photo and document are deleted when the check is done; the result is kept for up to 6 months.
+- The temporary link between your account and your Didit session: deleted as soon as the result arrives.
+- At Didit: the photo and document are deleted when the check is done; the result is kept only as long as our contract with Didit allows.
 
 Parent or guardian consent
 
@@ -315,12 +316,15 @@ Because everything we store is needed for ghemotoc to work, the law doesn’t re
 
 Music and video. Songs and videos from other services load only when you press play. Until then, nothing loads from them. When you press play, that service may use its own cookies. For YouTube we use its privacy-enhanced player.
 
-Ads. Ad-network code must not set cookies or read anything stored on your device. If that ever had to change, we’d ask you first, and you could say no.
+Ads. Ad-network code must not set cookies or read anything stored on your device. If that ever had to change, we’d ask you first, and you could say no. The ad network we plan to use is Google AdSense, set to Google’s limited ads, which use no cookies and nothing stored on your device. To show an ad, Google gets the page you’re on and your connection’s IP address, which it uses for a rough location and to stop fraud, under its own privacy policy.
 
 Every new script or stored item is checked before it goes live, so this list stays true.
 
 ## Drafting notes for the lawyer
 
+- Version 0.3 (3 December 2026): invitation removed from "What you must give us" (open sign-up, 2 Dec 2026); free Pro (reason and end date, `profiles.pro_until` and `profiles.pro_reason`) added to account data on the contract basis, GDPR art. 6(1)(b); Didit replaces Yoti in the hidden age-check lines, with no claims about data location or retention until Didit's data processing agreement confirms them (GDPR art. 13(1)(e) and (f), art. 28, art. 44 to 46); the hidden ads line names Google AdSense in limited ads mode.
+- AdSense: Google acts as a separate controller for the ad request. Non-personalised AdSense ads still use cookies for frequency capping and fraud prevention, which needs consent under ePrivacy art. 5(3) and Law 506/2004 art. 4(5). Limited ads mode uses no cookies or device storage. The text above assumes limited ads; if the build uses standard non-personalised ads instead, this line and the "no cookie banner" line must change and a consent banner is needed before the ad network is switched on.
+- Didit and facial age estimation: Law 190/2018 art. 3 and GDPR art. 9 if the face scan counts as biometric data used to identify someone. Lawyer to confirm the legal basis (consent on Didit's screen) and the DPIA update before the age check is switched on.
 - Record of processing (art. 30), DPIA before launch (ANSPDCP Decision 174/2018 item (d); EDPB Statement 1/2025) and data processing agreements with every processor are prerequisites for this notice being true (CTO pack 1.10).
 - The notice must be in plain language for 13-year-olds (GDPR art. 12(1) and recital 58).
 - Section 1 (Who looks after your data): GDPR art. 13(1)(a) and (b): controller identity and contact, DPO contact where one exists. Art. 37(1): a DPO is mandatory only for large-scale regular and systematic monitoring or large-scale special-category data (research A2). Please decide; age estimation by Yoti may matter here (see section 3 notes).

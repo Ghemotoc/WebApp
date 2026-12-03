@@ -57,7 +57,7 @@ We don’t have a full list yet. If you find a barrier, tell us and we’ll list
 
 Parts we don’t fully control. Some parts of ghemotoc may come from other companies. We choose services that take accessibility seriously, and we’ll pass on any problem you tell us about.
 
-Parts we don’t fully control. Some parts of ghemotoc come from other companies: the Yoti age check page, music and video from other services that you choose to play and signing in with Google, Apple or Microsoft. We choose services that take accessibility seriously, and we’ll pass on any problem you tell us about.
+Parts we don’t fully control. Some parts of ghemotoc come from other companies: the Didit age check page, music and video from other services that you choose to play and signing in with Google, Apple or Microsoft. We choose services that take accessibility seriously, and we’ll pass on any problem you tell us about.
 
 ## 4. Tell us about a barrier
 
