@@ -6954,7 +6954,6 @@ tr-en-the-book-of-the-thousand-nights-and-one-night,drop,295,,the list of illust
 tr-en-tales-from-the-arabic,drop,91,,the translator's index of first lines of the verse
 tr-en-tales-from-the-arabic,drop,92,,the list of illustrations
 tr-en-tales-from-the-gulistan,drop_work,0,,"this 1928 edition leaves out Saadi's own preface, so it is not the whole Gulistan"
-tr-en-the-secrets-of-the-self,drop_work,0,,verse line numbers are run into the text and Part 8 is out of place; held back until it is rebuilt
 fa-charand-o-parand,drop_work,0,,"Dehkhoda died in 1956, after the 1955 limit"
 tr-en-joseph-and-zuleika,drop,0,,"the anthology editor's introduction, not the poem"
 tr-en-the-luzumiyat-of-abu-l-ala,drop,0,,"the translator's own dedicatory poem, not the author's text"
@@ -6966,3 +6965,13 @@ tr-pl-gulistan-ogr-d-r-any-fragmenty-dywan-wschodni,cut_before,0,(?s)\A.*?\(Ogr�
 tr-pl-gulistan-ogr-d-r-any-fragmenty-dywan-wschodni,cut_from,0,\*\(Samuel Otwinowski\),the anthology's translator credit line
 tr-pl-dywan-hafiz,sub,0,\n\*\(A\. Lange\)\.\*\n => \n,the anthology's translator credit line
 tr-pl-dywan-hafiz,cut_from,0,\*\(Józef Szujski\),the anthology's translator credit line
+tr-en-masnavi-i-ma-navi-abridged,sub,0,"(?m)(?<=[,.'""!?;:\s’”])l0?(?=[ \t]*$) => ",a footnote marker misread as l in the scan; the notes themselves are out
+tr-en-masnavi-i-ma-navi-abridged,sub,5,"(?m)(?<=[,.'""!?;:\s’”])l0?(?=[ \t]*$) => ",a footnote marker misread as l in the scan; the notes themselves are out
+tr-en-masnavi-i-ma-navi-abridged,sub,6,"(?m)(?<=[,.'""!?;:\s’”])l0?(?=[ \t]*$) => ",a footnote marker misread as l in the scan; the notes themselves are out
+tr-en-masnavi-i-ma-navi-abridged,sub,9,"(?m)(?<=[,.'""!?;:\s’”])l0?(?=[ \t]*$) => ",a footnote marker misread as l in the scan; the notes themselves are out
+tr-en-masnavi-i-ma-navi-abridged,sub,10,"(?m)(?<=[,.'""!?;:\s’”])l0?(?=[ \t]*$) => ",a footnote marker misread as l in the scan; the notes themselves are out
+tr-en-masnavi-i-ma-navi-abridged,sub,17,"(?m)(?<=[,.'""!?;:\s’”])l0?(?=[ \t]*$) => ",a footnote marker misread as l in the scan; the notes themselves are out
+tr-en-masnavi-i-ma-navi-abridged,sub,36,"(?m)(?<=[,.'""!?;:\s’”])l0?(?=[ \t]*$) => ",a footnote marker misread as l in the scan; the notes themselves are out
+tr-en-masnavi-i-ma-navi-abridged,sub,43,"(?m)(?<=[,.'""!?;:\s’”])l0?(?=[ \t]*$) => ",a footnote marker misread as l in the scan; the notes themselves are out
+tr-en-masnavi-i-ma-navi-abridged,sub,56,"(?m)(?<=[,.'""!?;:\s’”])l0?(?=[ \t]*$) => ",a footnote marker misread as l in the scan; the notes themselves are out
+tr-en-the-secrets-of-the-self,cut_from,2,\*Printed by\*,the printer's line
