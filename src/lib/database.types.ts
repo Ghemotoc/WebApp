@@ -9276,6 +9276,7 @@ export type Database = {
           queue_keys_on: boolean;
           recent_records: NonNullable<Json>;
           record_sections: NonNullable<Json>;
+          saved_views: NonNullable<Json>;
           updated_at: string;
           user_id: string;
         };
@@ -9287,6 +9288,7 @@ export type Database = {
           queue_keys_on?: boolean;
           recent_records?: NonNullable<Json>;
           record_sections?: NonNullable<Json>;
+          saved_views?: NonNullable<Json>;
           updated_at?: string;
           user_id: string;
         };
@@ -9297,6 +9299,7 @@ export type Database = {
           queue_keys_on?: boolean;
           recent_records?: NonNullable<Json>;
           record_sections?: NonNullable<Json>;
+          saved_views?: NonNullable<Json>;
           updated_at?: string;
           user_id?: string;
         };
@@ -17415,6 +17418,7 @@ export type Database = {
           tag_id: string;
         }[];
       };
+      one_saved_view_is_valid: { Args: { saved_view: Json }; Returns: boolean };
       open_data_request_parent_copy: { Args: { token: string }; Returns: Json };
       open_downvote_case: {
         Args: {
@@ -18833,6 +18837,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      saved_views_are_valid: { Args: { views: Json }; Returns: boolean };
       say_no_thanks_to_request: { Args: { sender_handle: string }; Returns: Json };
       schedule_chapter: {
         Args: {
