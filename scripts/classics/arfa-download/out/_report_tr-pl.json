@@ -8,13 +8,6 @@
    "linked"
   ],
   [
-   "tr-pl-kasyda-almotenabbi",
-   1,
-   3823,
-   601,
-   "linked"
-  ],
-  [
    "tr-pl-kasyda-abulo-a",
    1,
    3291,
@@ -46,6 +39,11 @@
   [
    "tr-pl-moallaka-lebida-urywek",
    "held back: an excerpt (urywek) of Labid's ode, not the whole work; whole works only (Robert, 1 Dec 2026)",
+   ""
+  ],
+  [
+   "tr-pl-kasyda-almotenabbi",
+   "held back: not yet confirmed as the whole poem; not complete for now (Robert, 1 Dec 2026, 18:12 Stockholm); revisit Friday 4 Dec",
    ""
   ],
   [
@@ -181,25 +179,17 @@
    "why": "Wikisource licence line removed"
   },
   {
-   "id": "tr-pl-kasyda-almotenabbi",
-   "chapter": "Kasyda (Almotenabbi)",
-   "why": "Wikisource licence line removed"
-  },
-  {
    "id": "tr-pl-kasyda-abulo-a",
    "chapter": "Kasyda (Abulołła)",
    "why": "Wikisource licence line removed"
   }
  ],
  "summary": {
-  "built": 3,
-  "short": 8,
+  "built": 2,
+  "short": 9,
   "missing": 0,
   "rule_fails": 2,
-  "characters": 14187,
-  "words": 2214
- },
- "removed_after_review": {
-  "tr-pl-kasyda-almotenabbi": "not yet confirmed as the whole poem; only complete works for now (Robert, 1 Dec 2026, 18:12 Stockholm); revisit Friday 4 Dec"
+  "characters": 10364,
+  "words": 1613
  }
 }

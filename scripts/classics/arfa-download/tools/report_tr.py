@@ -31,9 +31,8 @@ DROP_TR_CHAPTERS = {
         "Rubaiyât d'Omar Kháyyâm mis en rimes françaises": "title page, the translator's dedication and note"},
 }
 HELD_TR = {
-    "tr-en-the-tarjum-n-al-ashw-q-a-collection-of-mystical-odes": "held after CONTENT read-through: Arabic verses and words show only as '(Arabic characters)' placeholders; rebuild on Friday 4 Dec",
+    "tr-en-the-tarjum-n-al-ashw-q-a-collection-of-mystical-odes": "the Arabic is missing on Wikisource: the text and its scan pages carry only {{Arabic missing}} placeholders (checked 3 Dec 2026); held after CONTENT read-through: Arabic verses and words show only as '(Arabic characters)' placeholders; rebuild on Friday 4 Dec",
     "tr-fr-le-gulistan-ou-le-rosier-du-po-te-sadi": "held after CONTENT read-through: Diderot's version of the opening only, not the whole Gulistan; complete works only (Robert, 1 Dec 2026)",
-    "tr-ru-rustem-and-zorab": "held after CONTENT read-through: verse lines run together, wiki markup, lib.ru source line and a 1980 editor's note; rebuild on Friday 4 Dec",
     "tr-pl-kasyda-almotenabbi": "not yet confirmed as the whole poem; not complete for now (Robert, 1 Dec 2026, 18:12 Stockholm); revisit Friday 4 Dec",
     # Selections, abridgements and extracts (Robert, 1 Dec 2026: whole works only).
     "tr-pl-dywan-hafiz": "a selection, not the whole work; whole works only (Robert, 1 Dec 2026)",

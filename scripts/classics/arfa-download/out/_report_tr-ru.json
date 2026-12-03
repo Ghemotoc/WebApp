@@ -9,9 +9,9 @@
   ],
   [
    "tr-ru-rustem-and-zorab",
-   2,
-   138453,
-   23131,
+   10,
+   147460,
+   22979,
    "linked"
   ]
  ],
@@ -71,7 +71,14 @@
    ]
   },
   "tr-ru-rustem-and-zorab": {
-   "header": 22
+   "lines_left_out": [
+    "==================================================",
+    "Источник: В. А. Жуковский. Сочинения в трех томах. М.: Худ. Литература, 1980, Том 3, стр. 211 - 338.",
+    "Lib.ru - Классика, август 2006 г.",
+    "==================================================",
+    "Написано в 1846-1847 годах. Впервые напечатано в \"Новых стихотворениях В. Жуковского\" (СПб, 1849) с подзаголовком \"Вольное подражание Рюккерту\", что является вольным переложением одного эпизода поэма \"Шах-наме\" Абуль Касима Фирдоуси."
+   ],
+   "formatting": "verse lines kept one per line; ''' marks made headings; letter-spaced book names written as words"
   }
  },
  "match": {
@@ -109,10 +116,7 @@
   "short": 3,
   "missing": 0,
   "rule_fails": 2,
-  "characters": 152371,
-  "words": 25277
- },
- "removed_after_review": {
-  "tr-ru-rustem-and-zorab": "held after CONTENT read-through: verse lines run together, wiki markup, lib.ru source line and a 1980 editor's note; rebuild on Friday 4 Dec"
+  "characters": 161378,
+  "words": 25125
  }
 }

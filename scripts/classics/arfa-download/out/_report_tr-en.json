@@ -50,13 +50,6 @@
    "linked"
   ],
   [
-   "tr-en-the-tarjum-n-al-ashw-q-a-collection-of-mystical-odes",
-   7,
-   190070,
-   33127,
-   "linked"
-  ],
-  [
    "tr-en-the-rubaiyat-of-omar-khayyam-1st-edition",
    1,
    13820,
@@ -163,6 +156,11 @@
   [
    "tr-en-the-luzumiyat-of-abu-l-ala",
    "held back: a selection, not the whole work; whole works only (Robert, 1 Dec 2026)",
+   ""
+  ],
+  [
+   "tr-en-the-tarjum-n-al-ashw-q-a-collection-of-mystical-odes",
+   "held back: the Arabic is missing on Wikisource: the text and its scan pages carry only {{Arabic missing}} placeholders (checked 3 Dec 2026); held after CONTENT read-through: Arabic verses and words show only as '(Arabic characters)' placeholders; rebuild on Friday 4 Dec",
    ""
   ],
   [
@@ -858,14 +856,11 @@
   }
  ],
  "summary": {
-  "built": 14,
-  "short": 19,
+  "built": 13,
+  "short": 20,
   "missing": 20,
   "rule_fails": 11,
-  "characters": 452528,
-  "words": 81525
- },
- "removed_after_review": {
-  "tr-en-the-tarjum-n-al-ashw-q-a-collection-of-mystical-odes": "held after CONTENT read-through: Arabic verses and words show only as '(Arabic characters)' placeholders; rebuild on Friday 4 Dec"
+  "characters": 262458,
+  "words": 48398
  }
 }
