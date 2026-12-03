@@ -7,7 +7,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(6);
+select plan(8);
 
 -- 1. A visitor reads the page through the public read, live today, in English and Romanian.
 set local role anon;
@@ -24,7 +24,18 @@ select ok(
   (public.landing_page('about')->'content')::text !~* '(magic coffin|stănescu|stanescu)',
   'the About us page names no company and gives the founder''s first name only');
 
--- 3. The live version passes the editor's publish checks, so staff can change and publish it.
+-- 3. The ads line says ads are never personalised, and drops the under-16 promise (ADS-2).
+select ok(
+  strpos((public.landing_page('about')->'content')::text,
+    'Ads are never personalised, and there are none in class spaces.') > 0
+  and strpos((public.landing_page('about')->'content')::text,
+    'Reclamele nu sunt niciodată personalizate și nu apar în spațiile claselor.') > 0,
+  'the About us page says ads are never personalised, in English and Romanian');
+select ok(
+  (public.landing_page('about')->'content')::text !~* '(for anyone under 16|pentru cei sub 16 ani)',
+  'the About us page no longer promises no ads for anyone under 16');
+
+-- 4. The live version passes the editor's publish checks, so staff can change and publish it.
 reset role;
 select is(
   (select count(*)::int
