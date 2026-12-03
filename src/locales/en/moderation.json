@@ -380,7 +380,18 @@
       "refused": "The database refused it: the person may not have the on-call permission, or the shift overlaps another.",
       "unreachable": "We couldn’t reach our server. Check your connection and try again.",
       "not_built": "This isn’t built yet."
-    }
+    },
+    "summaryNobody": "Nobody is on call now.",
+    "summaryShifts_zero": "No shifts ahead.",
+    "summaryShifts_one": "{{count}} shift ahead.",
+    "summaryShifts_few": "{{count}} shifts ahead.",
+    "summaryShifts_other": "{{count}} shifts ahead.",
+    "summaryGaps_zero": "Someone is on call for the whole of the next 14 days.",
+    "summaryGaps_one": "{{count}} gap with nobody on call.",
+    "summaryGaps_few": "{{count}} gaps with nobody on call.",
+    "summaryGaps_other": "{{count}} gaps with nobody on call.",
+    "summaryAdd": "Who, from when, until when and why. Every change is kept in History.",
+    "historyLink": "See every rota change in History"
   },
   "claims": {
     "heading": "Who is on it",

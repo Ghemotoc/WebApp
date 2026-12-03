@@ -4,12 +4,16 @@
  *
  * A version goes live at 00:00 Romanian time on its "show from" date, or within a minute when
  * the date is today; until then the current version stays up. Save draft changes nothing on the
- * website. Who uses it: HomePageEditor, NoticeEditor, HelpPageForm and QuestionForm.
+ * website. The date is the shared DateTimeField, as on every staff schedule (S1-E11-49
+ * criterion 2), and a refused Publish puts the focus on the first field it names (criterion 5).
+ * Who uses it: HomePageEditor, NoticeEditor, HelpPageForm and QuestionForm. What it calls:
+ * DateTimeField, EditorFeedback and useFocusFirstProblem.
  */
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
-import { TextInput } from '@/components/ui/TextInput';
+import { DateTimeField } from '@/components/ui/DateTimeField';
+import { useFocusFirstProblem } from '@/features/staff/hooks/useFocusFirstProblem';
 
 import type { DraftInput } from '../../api/websiteContentStore';
 import type { WebsiteEditorState } from '../../hooks/useWebsiteEditor';
@@ -42,17 +46,20 @@ export function PublishControls({
 }: PublishControlsProps) {
   const { t } = useTranslation('websiteAdmin');
   const showFrom = draft.showFrom ?? today;
+  // Step 1: a refusal puts the focus on the first field it names.
+  const insideRef = useFocusFirstProblem(state.failure);
   return (
-    <div className="flex flex-col gap-3 border-t border-hairline pt-4">
+    <div ref={insideRef} className="flex flex-col gap-3 border-t border-hairline pt-4">
       <div className="flex flex-wrap items-end gap-3">
+        {/* Step 2: the day it goes live; a website version always starts at 00:00 Romanian time
+            (architecture 1.8.6), so the field asks for the day only. */}
         <div className="w-[200px]">
-          <TextInput
+          <DateTimeField
             id={`${idPrefix}-show-from`}
-            type="date"
-            label={t('showFrom')}
-            min={today}
-            value={showFrom}
-            onChange={(event) => onShowFromChange(event.target.value)}
+            isDateOnly
+            dateLabel={t('showFrom')}
+            value={{ date: showFrom, time: '' }}
+            onChange={(value) => onShowFromChange(value.date)}
           />
         </div>
         <Button

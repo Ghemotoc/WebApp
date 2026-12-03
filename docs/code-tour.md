@@ -974,6 +974,13 @@ The error page shows the first six characters of the stored row's ID as the code
   │     person's own; Save view, Rename, Delete with "Deleted. Undo") → hooks/useSavedViews.ts
   │     → staff_preferences.saved_views. The Report queue is first (Open, Claimed by me;
   │     moderation lib/queueViews.ts); every other list gets its tabs in S1-E11-55
+  │     S1-E11-49, editors and settings: components/editor/StaffEditorLayout (the market and
+  │     language picker at the left) and EditorColumns (folding EditorSection parts in the
+  │     middle, the live preview at the right); PublishControls uses DateTimeField and
+  │     hooks/useFocusFirstProblem.ts, so a refused Publish focuses the first field it names
+  │     and opens its section. components/settings/SettingsGroup (a topic that folds to a
+  │     summary) and SettingsHistoryLink (the page's own audit actions). The website home page
+  │     and On call use them first; the other editors and settings pages in S1-E11-55
   │     useMyStaffAccess → api/staffAccess.ts → my_staff_areas() + own staff_roles + own handle
   │       + my_staff_session_ended() (DASH-1)
   │     a member or a visitor gets StaffAccessRefused instead (the server refused already);

@@ -68,6 +68,11 @@ interface SearchFieldsBoxProps {
   /** The server's problem for a field ("search.title"), or null. */
   problemOf: (path: string) => string | null;
   onChange: (search: PageSearch) => void;
+  /**
+   * True inside a folding editor section that already says "Search and sharing" (S1-E11-49):
+   * the box's own title is then read by screen readers only, so it isn't shown twice.
+   */
+  isTitleShownBySection?: boolean;
 }
 
 /**
@@ -81,13 +86,18 @@ export function SearchFieldsBox({
   language,
   problemOf,
   onChange,
+  isTitleShownBySection = false,
 }: SearchFieldsBoxProps) {
   const { t } = useTranslation('websiteAdmin');
   // Step 1: a page saved before SEO-1b has no search fields yet; it starts with empty ones.
   const fields = search ?? emptyPageSearch;
   return (
     <fieldset className="m-0 flex min-w-0 flex-col gap-4 rounded-card border border-border p-4">
-      <legend className="px-1 type-subheading text-ink-heading">{t('search.legend')}</legend>
+      <legend
+        className={isTitleShownBySection ? 'sr-only' : 'px-1 type-subheading text-ink-heading'}
+      >
+        {t('search.legend')}
+      </legend>
       <p className="m-0 type-body text-ink-muted">{t('search.intro')}</p>
       {/* Step 2: the title and description, with counters the database agrees with. */}
       <CountedField
