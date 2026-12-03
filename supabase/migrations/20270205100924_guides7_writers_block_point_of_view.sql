@@ -22,11 +22,12 @@
 
 /**
  * seed_guide_version: publishes one version of a guide from today, unless the entry already has a
- * version in that language. The same steps as in guides6_launch_guides.
+ * version in that language. The same steps as in guides6_launch_guides. "create or replace",
+ * because the migrations run in one session and guides6 leaves its copy of this function behind.
  * Inputs: the kind, the entry's address, the language and the content.
  * Errors: none of its own; the cms_versions checks refuse content that breaks a guide's limits.
  */
-create function pg_temp.seed_guide_version(guide_kind text, guide_key text, guide_language text,
+create or replace function pg_temp.seed_guide_version(guide_kind text, guide_key text, guide_language text,
   guide_content jsonb)
 returns void
 language sql

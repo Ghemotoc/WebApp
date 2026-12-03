@@ -25,7 +25,7 @@
  * backslash, so editing the JSON as text keeps it valid.
  * Errors: none of its own; a version with no match is left alone.
  */
-create function pg_temp.swap_about_sentence(seeded_sentence text, new_sentence text)
+create or replace function pg_temp.swap_about_sentence(seeded_sentence text, new_sentence text)
 returns void
 language sql
 as $$
