@@ -100,13 +100,16 @@ CHECKED_BY_HAND = {
     "fa-the-masnavi-book-five": {"present": ["مثنوی معنوی/حکایت در بیان توبه‌ی نصوح"]},
     "fa-divan-of-salman-savoji-ghazals": {"present": ["حلقه زلف تو، سرمایه هر سودایی است"]},
     "tr-en-rub-iy-t-of-omar-khayy-m-a-paraphrase": {"not_a_part": ["To the Reader"]},
+    # All six books are in the pack; their notes were taken out (tools/whinfield_tr.py), so the
+    # words of a book page no longer match it letter for letter.
+    "tr-en-masnavi-i-ma-navi-abridged": {"present": ["Book I", "Book II", "Book III", "Book IV", "Book V", "Book VI"]},
 }
 # Part names checked by hand where the title says nothing ("Section" for a long poem's sections).
 PART_NAME_BY_ID = {
     "fa-kalila-and-dimna": "Chapter", "ar-kalila-and-dimna": "Chapter", "ar-spirits-rebellious": "Story",
     "ar-the-beauty-s-mirror": "Poem", "fa-memorial-of-the-saints-tazkirat-al-awliya": "Chapter",
     "tr-en-the-luzumiyat-of-abu-l-ala": "Poem", "tr-en-rub-iy-t-of-omar-khayy-m-a-paraphrase": "Quatrain",
-    "tr-en-the-secrets-of-the-self": "Part", "tr-fr-le-livre-de-feridoun-et-de-minoutchehr-from-le-livre-des-roi": "Chapter",
+    "tr-en-the-secrets-of-the-self": "Part", "tr-en-masnavi-i-ma-navi-abridged": "Book", "tr-fr-le-livre-de-feridoun-et-de-minoutchehr-from-le-livre-des-roi": "Chapter",
     "fa-shaykh-baha-i-mukhammas": "Poem", "fa-shaykh-baha-i-mustazad": "Poem",
 }
 PART_NAME_SECTION = re.compile(r"haft-awrang|khamsa|nama|namah|nameh|golshan|jamshid|firaqnama|nan-o|shir-o")

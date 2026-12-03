@@ -446,11 +446,32 @@ def order_pages(record, collection=False):
     # A collection of separate poems (a divan) whose contents list misses a few poems: they are
     # added at the end, after every linked poem, and listed in the report. A book read in order
     # with parts the contents list does not place is held instead (their place is unknown).
+    # A part left out of the contents list but named by number ("Part 8" beside "Part 7" and "Part 9"):
+    # it goes right after the linked part with the next lower number of the same name.
+    def numbered(page):
+        name = page["title"].split("/")[-1].strip()
+        return re.sub(r"[\d٠-٩۰-۹]+$", "", name).strip(), part_number(name)
+    placed_any = False
+    for page in list(leftovers):
+        stem, number = numbered(page)
+        if number is None or not stem:
+            continue
+        before = [p for p in linked if numbered(p)[0] == stem and (numbered(p)[1] or 0) < number]
+        after = [p for p in linked if numbered(p)[0] == stem and (numbered(p)[1] or 0) > number]
+        if before and after:
+            anchor = max(before, key=lambda p: numbered(p)[1])
+            linked.insert(linked.index(anchor) + 1, page)
+            leftovers.remove(page)
+            placed_any = True
+    if placed_any and not leftovers:
+        added_at_end = []
     if leftovers and collection and len(leftovers) <= 0.1 * len(pages):
         linked = linked + leftovers
         added_at_end = [[page["title"], "a poem the contents list does not link: added at the end"]
                         for page in leftovers if text_key(page) not in {text_key(p) for p in linked[:-len(leftovers)]}]
         leftovers = []
+    elif not leftovers:
+        added_at_end = []
     else:
         added_at_end = []
     if not leftovers:

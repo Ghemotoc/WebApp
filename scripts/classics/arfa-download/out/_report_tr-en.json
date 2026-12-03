@@ -129,8 +129,8 @@
   [
    "tr-en-masnavi-i-ma-navi-abridged",
    86,
-   575171,
-   105198,
+   535315,
+   97046,
    "linked"
   ],
   [
@@ -142,9 +142,9 @@
   ],
   [
    "tr-en-the-secrets-of-the-self",
-   4,
-   82712,
-   14883,
+   3,
+   81443,
+   14712,
    "linked"
   ]
  ],
@@ -714,7 +714,8 @@
   "tr-en-masnavi-i-ma-navi-abridged": {
    "footnote_marks_and_line_numbers": 11,
    "header": 935,
-   "edit_links": 86
+   "edit_links": 86,
+   "translator_notes": "473 footnotes and their 309 markers in the text; the 'Note on Apocryphal Supplements to the Masnavi' at the end (Whinfield's)"
   },
   "tr-en-the-mathnaw-of-jal-lu-dd-n-r-m-vol-2-translation-of-books-i": {
    "edit_links": 1
@@ -749,18 +750,12 @@
    "footnotes": 1568,
    "pages_left_out_or_moved": [
     [
-     "The Secrets of the Self/Part 8",
-     "a poem the contents list does not link: added at the end"
-    ],
-    [
      "The Secrets of the Self/Introduction",
      "editor's or contents page"
     ]
    ],
-   "contents_page_text": [
-    94,
-    "THE SECRETS OF THE SELF MUHAMMAD IQBAL THE SECRETS OF THE SELF (ASRÁR-I KHUDÍ) MACMILLAN & CO., Limited LONDON · BOMBAY · CALCUTTA · MADRAS MELBOURNE THE MACMIL"
-   ]
+   "chapters_left_out": [],
+   "scan_line_numbers": "339 removed (5 to 1705)"
   }
  },
  "match": {
@@ -867,8 +862,8 @@
   "short": 12,
   "missing": 20,
   "rule_fails": 11,
-  "characters": 8933682,
-  "words": 1691887
+  "characters": 8892557,
+  "words": 1683564
  },
  "contents_summary": {
   "works_with_list": 9,
