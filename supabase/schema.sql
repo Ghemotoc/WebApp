@@ -39100,24 +39100,20 @@ CREATE OR REPLACE FUNCTION "public"."network_ads_barred"("context" "jsonb") RETU
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  -- Gate 1: a story labelled Erotica, that is one of its genres is an 18+ genre.
+  -- The one gate: a story labelled Erotica, that is one of its genres is an 18+ genre.
   select exists (
-      select 1
-      from public.stories
-      join public.genres on genres.slug = any(stories.genre_slugs)
-      where stories.slug = context ->> 'story_slug'
-        and genres.minimum_rating = '18_plus')
-    -- Gate 2: a reader under 16. A signed-out visitor's band is unknown and isn't barred here
-    -- (the app shows ads to signed-in readers only); a member whose age isn't known is.
-    or public.age_band() in ('under_13', '13_to_15')
-    or (auth.uid() is not null and public.age_band() = 'unknown');
+    select 1
+    from public.stories
+    join public.genres on genres.slug = any(stories.genre_slugs)
+    where stories.slug = context ->> 'story_slug'
+      and genres.minimum_rating = '18_plus');
 $$;
 
 
 ALTER FUNCTION "public"."network_ads_barred"("context" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."network_ads_barred"("context" "jsonb") IS 'Internal: no network ads on a story with an 18+ (erotica) genre, or for a reader under 16 or a member of unknown age (Robert, 27 Nov 2026).';
+COMMENT ON FUNCTION "public"."network_ads_barred"("context" "jsonb") IS 'Internal: no network ads on a story with an 18+ (erotica) genre; every reader may see non-personalised ads otherwise (Robert, 2 Dec 2026; replaces the under-16 bar of 27 Nov 2026).';
 
 
 
@@ -44350,20 +44346,16 @@ CREATE OR REPLACE FUNCTION "public"."reader_rail_ad"("context" "jsonb" DEFAULT '
 declare
   clean_context jsonb := coalesce(context, '{}'::jsonb);
 begin
-  -- Step 1: a signed-out visitor never sees an ad (G7e), so the rails stay empty for them.
-  if auth.uid() is null then
-    return null;
-  end if;
-  -- Step 2: the rails are the network's only, so nothing until AdSense is on and set up.
+  -- Step 1: the rails are the network's only, so nothing until AdSense is on and set up.
   if not public.ad_network_is_ready() then
     return null;
   end if;
-  -- Step 3: the same bars as every other ad: class spaces and class-only stories (Q70), Erotica
-  -- and readers under 16 or of unknown age (network_ads_barred()).
+  -- Step 2: the same bars as every other ad: class spaces, class-only stories and ad-free
+  -- readers (ads_are_barred()), and Erotica (network_ads_barred()).
   if public.ads_are_barred(clean_context) or public.network_ads_barred(clean_context) then
     return null;
   end if;
-  -- Step 4: the account and the ad unit, and nothing about the reader.
+  -- Step 3: the account and the ad unit, and nothing about the reader.
   return jsonb_build_object('key', 'network', 'label', 'ad', 'kind', 'network',
     'page_slug', null, 'title_ro', null, 'title_en', null,
     'publisher_id', public.setting_value('ad_network_publisher_id') #>> '{}',
@@ -44375,7 +44367,7 @@ $$;
 ALTER FUNCTION "public"."reader_rail_ad"("context" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") IS 'Public: the ad network''s ad for the wide reader''s two 160 x 600 rails, or null (WIDE-2).';
+COMMENT ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") IS 'Public: the ad network''s ad for the wide reader''s two 160 x 600 rails, or null; for visitors and members alike (WIDE-2; ADS, Robert, 2 Dec 2026).';
 
 
 
@@ -84443,6 +84435,7 @@ REVOKE ALL ON FUNCTION "public"."reader_level_counts"("person_id" "uuid") FROM P
 
 REVOKE ALL ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") TO "anon";
 
 
 
