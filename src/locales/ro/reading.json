@@ -204,7 +204,7 @@
     "moreChapters_few": "Încă {{count}} capitole",
     "moreChapters_other": "Încă {{count}} de capitole",
     "promptTitle": "Conectează-te ca să citești mai departe",
-    "promptBody": "Cititul și scrisul pe {{productName}} sunt gratuite, fără reclame care te urmăresc. Deocamdată {{productName}} este un test pentru adulți invitați: dacă ai o invitație, conectează-te sau intră cu linkul din invitație.",
+    "promptBody": "Cititul și scrisul pe {{productName}} sunt gratuite, fără reclame care te urmăresc. Conectează-te sau înscrie-te: oricine are 18 ani sau peste se poate înscrie, din orice țară.",
     "appsNote": "Deocamdată {{productName}} este pe web. Aplicațiile pentru calculator și telefon vin după lansarea pe web.",
     "noPreviewTitle": "Nicio previzualizare pentru această poveste",
     "noPreviewBody_16_plus": "Autorul a clasificat-o 16+. Nu știm vârsta vizitatorilor care nu sunt conectați, așa că ei văd titlul, dar nimic din text.",
