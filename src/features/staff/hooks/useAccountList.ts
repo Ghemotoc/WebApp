@@ -2,7 +2,9 @@
  * useAccountList: the full list of accounts under the Users search, one page at a time, and the
  * "Show" that reveals one account's email (Robert, 26 Nov 2026). The Status filter and the page
  * size live in the page address (lib/accountListParams.ts), beside the search's own text, and
- * changing either goes back to page 1 (Robert, 26 Nov 2026, 20:17 UTC).
+ * changing either goes back to page 1 (Robert, 26 Nov 2026, 20:17 UTC). Since S1-E11-47 the
+ * Filter and sort panel's country, age group, joined and last-seen ranges and sort live there too,
+ * and a change to any of them also goes back to page 1.
  *
  * Who calls it: components/users/AccountList.tsx.
  * What it calls: api/accountList.ts (admin_list_accounts(), owner and admins only, each page read
@@ -13,8 +15,6 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
-
-import type { Enums } from '@/lib/database.types';
 
 import { fetchAccountList, type AccountListPageSize } from '../api/accountList';
 import { revealEmail } from '../api/accountSearch';
@@ -41,8 +41,8 @@ function failureOf(error: unknown): UserManagementFailure | null {
 /**
  * Follows the full list of accounts.
  *
- * @returns the page on screen, the page number and count, paging, the status and page size with
- *   their setters, whether the caller may see the list at all, a read failure, and
+ * @returns the page on screen, the page number and count, paging, every choice with
+ *   showChoices() to change some of them (back to page 1), the page size with its setter, whether the caller may see the list at all, a read failure, and
  *   showEmail(userId) with the emails shown so far, by user ID
  */
 export function useAccountList() {
@@ -55,7 +55,8 @@ export function useAccountList() {
 
   // Step 1: the page on screen. No retry: a refusal stays a refusal.
   const page = useQuery({
-    queryKey: ['staff-account-list', choices.status, choices.pageSize, choices.pageNumber],
+    // Every choice is part of the key, so each filtered page is read (and logged) once.
+    queryKey: ['staff-account-list', choices],
     retry: false,
     queryFn: async () => fetchAccountList(await requireStaffClient(), choices),
   });
@@ -77,15 +78,15 @@ export function useAccountList() {
     totalCount,
     pageNumber: choices.pageNumber,
     pageCount,
-    status: choices.status,
+    choices,
     pageSize: choices.pageSize,
     isLoading: page.isPending,
     isAllowed: readFailure !== 'not_allowed',
     readFailure: readFailure === 'not_allowed' ? null : readFailure,
     showPage: (pageNumber: number) => showChoices({ ...choices, pageNumber }),
-    // A new filter or page size starts again on page 1, so no page is ever past the end.
-    showStatus: (status: Enums<'account_status'> | null) =>
-      showChoices({ ...choices, status, pageNumber: 1 }),
+    // A new filter, sort or page size starts again on page 1, so no page is ever past the end.
+    changeChoices: (changed: Partial<AccountListChoices>) =>
+      showChoices({ ...choices, ...changed, pageNumber: 1 }),
     showPageSize: (pageSize: AccountListPageSize) =>
       showChoices({ ...choices, pageSize, pageNumber: 1 }),
     showEmail: (userId: string) => reveal.mutate(userId),

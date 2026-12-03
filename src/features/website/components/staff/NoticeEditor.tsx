@@ -80,10 +80,10 @@ function NoticeRow({
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline py-3">
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-semibold text-ink">
+        <span className="block type-body font-semibold text-ink">
           {t(`states.${entryStateOf(entry)}`)}
         </span>
-        <span className="block break-words text-body">{text}</span>
+        <span className="block break-words text-ink-muted">{text}</span>
       </span>
       <span className="flex gap-2">
         <Button variant="secondary" aria-label={t('notices.editLabel', { text })} onClick={onEdit}>
@@ -175,7 +175,7 @@ export function NoticeEditor({ marketCode, marketLanguages }: NoticeEditorProps)
     ([groupKey, versions]) =>
       [groupKey.split('|')[0] ?? '', sortEntryVersions(versions, today)] as const,
   );
-  if (state.isLoading) return <p className="m-0 text-meta">{t('loading')}</p>;
+  if (state.isLoading) return <p className="m-0 text-ink-muted">{t('loading')}</p>;
   // Step 2: while one notice is open, show only its form (a new notice has no versions yet).
   if (editingKey !== null) {
     const entry = entries.find(([key]) => key === editingKey)?.[1] ?? sortEntryVersions([], today);
@@ -196,7 +196,7 @@ export function NoticeEditor({ marketCode, marketLanguages }: NoticeEditorProps)
       <div>
         <Button onClick={() => setEditingKey(newNoticeKey())}>{t('notices.new')}</Button>
       </div>
-      {entries.length === 0 && <p className="m-0 text-meta">{t('notices.none')}</p>}
+      {entries.length === 0 && <p className="m-0 text-ink-muted">{t('notices.none')}</p>}
       <ul className="m-0 flex list-none flex-col p-0">
         {entries.map(([entryKey, entry]) => (
           <NoticeRow

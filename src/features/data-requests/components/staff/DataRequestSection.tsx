@@ -24,9 +24,9 @@ export function DataRequestSection({ id, heading, children }: DataRequestSection
   return (
     <section
       aria-labelledby={id}
-      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-5"
+      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6"
     >
-      <h2 id={id} className="m-0 font-heading text-[22px] font-bold text-heading">
+      <h2 id={id} className="m-0 type-heading text-ink-heading">
         {heading}
       </h2>
       {children}

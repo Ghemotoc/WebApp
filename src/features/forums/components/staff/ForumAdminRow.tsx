@@ -90,10 +90,10 @@ export function ForumAdminRow({ forum, forums, admin }: ForumAdminRowProps) {
     <li className={cn('flex flex-col gap-3 border-b border-hairline py-4', indents[forum.level])}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="m-0 font-heading text-lg font-bold text-heading">{name}</h2>
+          <h2 className="m-0 type-subheading text-ink-heading">{name}</h2>
           <InfoPill tone="neutral">{t(`levels.${forum.level}`)}</InfoPill>
           {forum.isPinned && <InfoPill tone="gold">{t('pinned')}</InfoPill>}
-          <span className="text-sm text-meta">/forums/{forum.slug}</span>
+          <span className="type-body text-ink-muted">/forums/{forum.slug}</span>
         </div>
         <RowButtons forum={forum} name={name} onOpen={setOpenForm} />
       </div>

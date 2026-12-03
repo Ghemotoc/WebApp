@@ -133,7 +133,7 @@ export function CampaignTargetingFields({
   const [tagsText, setTagsText] = useState(fields.target_tags.join(', '));
   return (
     <div className="flex flex-col gap-3">
-      <p className="m-0 text-sm text-meta">{t('editor.targetingHint')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('editor.targetingHint')}</p>
       <CheckboxGroup
         legend={t('editor.targetCategories')}
         choices={categorySlugs.map((slug) => ({
@@ -162,14 +162,14 @@ export function CampaignTargetingFields({
         chosen={fields.target_languages}
         onChange={(chosen) => set('target_languages', chosen)}
       />
-      <div className="flex flex-col gap-1 rounded-2xl border border-hairline p-4">
-        <h3 className="m-0 text-sm font-semibold text-heading">{t('editor.neverHeading')}</h3>
-        <ul className="m-0 flex flex-wrap gap-x-4 pl-5 text-sm text-body">
+      <div className="flex flex-col gap-1 rounded-card border border-hairline p-4">
+        <h3 className="m-0 type-body font-semibold text-ink-heading">{t('editor.neverHeading')}</h3>
+        <ul className="m-0 flex flex-wrap gap-x-4 pl-6 type-body text-ink-muted">
           {neverUsed.map((key) => (
             <li key={key}>{t(`editor.never.${key}`)}</li>
           ))}
         </ul>
-        <p className="m-0 text-sm text-meta">{t('editor.neverNote')}</p>
+        <p className="m-0 type-body text-ink-muted">{t('editor.neverNote')}</p>
       </div>
     </div>
   );
@@ -240,7 +240,7 @@ export function CampaignLinkAndDatesFields({ fields, set }: GroupProps) {
           onChange={(event) => set('ends_on', event.target.value)}
         />
       </div>
-      <p className="m-0 text-[13px] text-meta">{t('editor.datesHint')}</p>
+      <p className="m-0 type-meta text-ink-muted">{t('editor.datesHint')}</p>
     </div>
   );
 }

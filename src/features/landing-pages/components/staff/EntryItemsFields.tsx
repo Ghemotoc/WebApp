@@ -53,7 +53,7 @@ function EntryLanguageFields(props: EntryFieldsProps) {
     onChange(withEntryPart(block, { language, index: entryIndex, part }, value));
   return (
     <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
-      <legend className="mb-2 p-0 text-sm font-semibold text-ink">
+      <legend className="mb-2 p-0 type-body font-semibold text-ink">
         {t(`editor.entries.${kind}.legend`, {
           number: entryIndex + 1,
           language: t(`languages.${language}`),
@@ -132,7 +132,7 @@ export function EntryItemsFields(props: EntryItemsFieldsProps) {
         ))}
       </ol>
       {listProblem !== null && (
-        <p className="m-0 text-sm text-destructive">
+        <p className="m-0 type-body text-destructive">
           {t(`editor.entries.${props.kind}.howMany`, limits)}
         </p>
       )}

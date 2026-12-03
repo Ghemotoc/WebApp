@@ -62,7 +62,7 @@ export function BlockPictureField({
       />
       {block.picture_id !== undefined && (
         <div className="flex flex-wrap items-center gap-3">
-          <p className="m-0 text-sm text-body">
+          <p className="m-0 type-body text-ink-muted">
             {t(`picture.states.${view?.state ?? 'checking'}`)}
           </p>
           <Button variant="destructive" onClick={() => onChange(withPicture(block, null))}>
@@ -71,7 +71,7 @@ export function BlockPictureField({
         </div>
       )}
       {problem !== null && (
-        <p className="m-0 text-sm text-destructive">{t(`editor.problems.picture_${problem}`)}</p>
+        <p className="m-0 type-body text-destructive">{t(`editor.problems.picture_${problem}`)}</p>
       )}
     </div>
   );

@@ -40,8 +40,8 @@ function publishedCount(work: ClassicWork): number {
 /** A cell: a table cell from 768 px, a labelled line on a phone. */
 function Cell({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <td className="px-3 py-1 align-middle text-sm text-body max-xl:block max-xl:px-0 xl:py-3">
-      <span className="mr-2 text-[13px] font-semibold text-meta xl:hidden">{label}</span>
+    <td className="px-3 py-1 align-middle type-body text-ink-muted max-xl:block max-xl:px-0 xl:py-3">
+      <span className="mr-2 type-meta font-semibold text-ink-muted xl:hidden">{label}</span>
       {children}
     </td>
   );
@@ -97,10 +97,10 @@ function EditionRow({
   const live = publishedCount(edition);
   const name = languageOwnName(edition.languageCode);
   return (
-    <tr className="border-t border-border max-xl:flex max-xl:flex-col max-xl:gap-0.5 max-xl:py-3">
+    <tr className="border-t border-border max-xl:flex max-xl:flex-col max-xl:gap-1 max-xl:py-3">
       <th
         scope="row"
-        className="px-3 py-1 text-left align-middle text-sm font-bold text-heading max-xl:px-0 xl:py-3"
+        className="px-3 py-1 text-left align-middle type-body font-bold text-ink-heading max-xl:px-0 xl:py-3"
       >
         <span className="flex flex-wrap items-center gap-2">
           <span {...languageAttributes(edition.languageCode)}>{name}</span>
@@ -157,7 +157,11 @@ export function ClassicEditionsTable({ work, editions, onEdit }: ClassicEditions
       <thead className="max-xl:sr-only">
         <tr>
           {headings.map((heading) => (
-            <th key={heading} scope="col" className="px-3 py-3 text-left eyebrow-type text-heading">
+            <th
+              key={heading}
+              scope="col"
+              className="px-3 py-3 text-left eyebrow-type text-ink-heading"
+            >
               {t(`classics.editions.columns.${heading}`)}
             </th>
           ))}

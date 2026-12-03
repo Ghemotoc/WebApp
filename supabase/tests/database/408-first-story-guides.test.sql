@@ -1,11 +1,11 @@
--- Database tests for the guides an empty Write page lists (board D04, user story 5.4; migration
--- books_d04_first_story_guides; CLAUDE.md rule 4).
--- What it proves:
--- - the three "first-story-" help pages are live for a signed-out visitor and a writer, in
---   English and Romanian, in the board's order (website_content() lists by address);
--- - each has the one line the Write page shows (its search description) and a section;
--- - each passes the checks a page published from Staff › Website passes, and the Romanian pages
---   use ș and ț with a comma below, never a cedilla.
+-- Database tests for the guides an empty Write page lists (board D04, user story 5.4; migrations
+-- books_d04_first_story_guides and guides6_launch_guides; CLAUDE.md rule 4).
+-- What it proves (GUIDES-6 criterion 1: the three first-story pages become Start guides):
+-- - the three first-story help pages are no longer live, for a visitor in either language, but
+--   their earlier versions are kept for Restore;
+-- - the three Start guides that replace them are live in English and Romanian, picked for the
+--   Write page, in their order, with the one line the Write page shows;
+-- - the Romanian guides use ș and ț with a comma below, never a cedilla.
 -- Personas: adult_writer (…01). Test data: none; reads only.
 begin;
 
@@ -22,43 +22,43 @@ grant execute on all functions in schema pg_temp to authenticated;
 select is(
   (select count(*) from public.cms_versions
    where content_kind = 'help_page' and entry_key like 'first-story-%' and status = 'published'
-     and market_code is null),
-  6::bigint, 'the three first-story guides are published in English and Romanian, for every country');
+     and not is_removal),
+  6::bigint, 'the first-story help pages keep their English and Romanian versions for Restore');
 
 select is(
   (select count(*) from public.cms_versions
-   where content_kind = 'help_page' and entry_key like 'first-story-%'
-     and (coalesce(content #>> '{search,description}', '') = '' or coalesce(content ->> 'section', '') = '')),
-  0::bigint, 'every guide has the one line the Write page shows, and a section for its kind');
-
-select is(
-  (select count(*) from public.cms_versions as versions
-   where versions.content_kind = 'help_page' and versions.entry_key like 'first-story-%'
-     and cardinality(public.cms_content_problems(versions)) > 0),
-  0::bigint, 'every guide passes the checks a page published from Staff › Website passes');
-
-select is(
-  (select count(*) from public.cms_versions
-   where content_kind = 'help_page' and entry_key like 'first-story-%' and language_code = 'ro'
+   where content_kind = 'guide' and language_code = 'ro'
+     and entry_key in ('your-first-chapter', 'show-then-tell', 'keeping-the-work-yours')
      and content::text ~ '[şţŞŢ]'),
   0::bigint, 'the Romanian guides use ș and ț with a comma below, never a cedilla');
 
--- A signed-out visitor reads them in the board's order.
+-- A signed-out visitor no longer finds the help pages, in either language.
 set local role anon;
 select is(
-  (select array_agg(live.entry_key order by ordinality)
-   from public.website_content('help_page', 'RO', 'en') with ordinality as live
-   where live.entry_key like 'first-story-%'),
-  array['first-story-1-first-chapter', 'first-story-2-show-then-tell',
-        'first-story-3-keeping-it-yours'],
-  'a visitor reads the guides in the board''s order');
+  (select count(*) from public.website_content('help_page', 'RO', 'en') as live
+   where live.entry_key like 'first-story-%')
+  + (select count(*) from public.website_content('help_page', 'RO', 'ro') as live
+     where live.entry_key like 'first-story-%'),
+  0::bigint, 'the first-story help pages are taken down');
+
+-- The Start guides picked for the Write page, in their area order.
+select is(
+  (select array_agg(live.entry_key order by (live.content ->> 'order')::integer)
+   from public.published_guides('RO', 'en', 'start') as live
+   where live.content -> 'picks' ? 'write'),
+  array['your-first-chapter', 'show-then-tell', 'keeping-the-work-yours'],
+  'a visitor reads the three first-story guides in Start, picked for the Write page');
+select is(
+  (select count(*) from public.published_guides('RO', 'en', 'start') as live
+   where live.content -> 'picks' ? 'write' and coalesce(live.content ->> 'summary', '') = ''),
+  0::bigint, 'each has the one line the Write page shows');
 reset role;
 
--- A writer reading in Romanian gets the Romanian pages.
+-- A writer reading in Romanian gets the Romanian guides.
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
 select is(
-  (select count(*) from public.website_content('help_page', 'RO', 'ro') as live
-   where live.entry_key like 'first-story-%' and live.language_code = 'ro'),
+  (select count(*) from public.published_guides('RO', 'ro', 'start') as live
+   where live.content -> 'picks' ? 'write' and live.language_code = 'ro'),
   3::bigint, 'a writer reading in Romanian gets the three Romanian guides');
 reset role;
 

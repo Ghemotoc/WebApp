@@ -36,7 +36,7 @@ function DefaultLook({ slot }: { slot: BrandSlot }) {
     return (
       <span
         className={cn(
-          'font-heading text-[22px] font-extrabold tracking-[-0.01em]',
+          'type-heading tracking-[-0.01em]',
           isNightSlot(slot) ? 'text-[#E9DDF0]' : 'text-[#481C5F]',
         )}
       >
@@ -57,7 +57,7 @@ export function BrandSlotPreview({ slot, uploadedUrl }: BrandSlotPreviewProps) {
   return (
     <div
       className={cn(
-        'flex min-h-24 items-center justify-center rounded-lg border border-control-border p-4',
+        'flex min-h-24 items-center justify-center rounded-field border border-control-border p-4',
         isNightSlot(slot) ? 'bg-[#1E0F24]' : 'bg-[#FAF8F5]',
       )}
     >

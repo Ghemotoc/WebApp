@@ -39,8 +39,8 @@ function PublishedState({
   const date = formatLocalDateTime(new Date(publishedAt), i18n.language);
   return (
     <div className="flex flex-col gap-2">
-      <p className="m-0 text-sm text-body">{t('staff.results.publishedOn', { date })}</p>
-      <p className="m-0 text-sm text-body">{t('staff.results.certificatesHint')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('staff.results.publishedOn', { date })}</p>
+      <p className="m-0 type-body text-ink-muted">{t('staff.results.certificatesHint')}</p>
       <div>
         <Button
           type="button"
@@ -68,7 +68,9 @@ function ResultsState({
   const { t, i18n } = useContestTranslation();
   if (!entriesClosed) {
     const date = contestDayInWords(contest.entries_close_on ?? '', i18n.language);
-    return <p className="m-0 text-sm text-body">{t('staff.results.afterClose', { date })}</p>;
+    return (
+      <p className="m-0 type-body text-ink-muted">{t('staff.results.afterClose', { date })}</p>
+    );
   }
   if (contest.resultsPublishedAt !== null) {
     return <PublishedState publishedAt={contest.resultsPublishedAt} entries={entries} />;
@@ -78,7 +80,7 @@ function ResultsState({
   );
   return (
     <div className="flex flex-col gap-2">
-      <p className="m-0 text-sm text-body">{t('staff.results.howTheyShow')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('staff.results.howTheyShow')}</p>
       <div>
         <Button
           type="button"
@@ -88,7 +90,9 @@ function ResultsState({
           {t('staff.results.publish')}
         </Button>
       </div>
-      {!hasWinner && <p className="m-0 text-sm text-body">{t('staff.results.needWinner')}</p>}
+      {!hasWinner && (
+        <p className="m-0 type-body text-ink-muted">{t('staff.results.needWinner')}</p>
+      )}
     </div>
   );
 }
@@ -133,9 +137,7 @@ export function ContestResultsPanel({
   const { t } = useContestTranslation();
   return (
     <div className="flex flex-col gap-2 border-b border-hairline pb-4">
-      <h3 className="m-0 font-heading text-[18px] font-bold text-heading">
-        {t('staff.results.heading')}
-      </h3>
+      <h3 className="m-0 type-subheading text-ink-heading">{t('staff.results.heading')}</h3>
       <ResultsState contest={contest} entries={entries} entriesClosed={entriesClosed} />
       <div aria-live="polite">
         <JudgingNotice entries={entries} />

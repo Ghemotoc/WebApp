@@ -52,12 +52,14 @@ export function WaitlistWaveForm({ matching, isAdmitting, onAdmit }: WaitlistWav
       aria-labelledby="waitlist-wave-heading"
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-5"
+      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6"
     >
-      <h2 id="waitlist-wave-heading" className="m-0 font-heading text-xl font-bold text-heading">
+      <h2 id="waitlist-wave-heading" className="m-0 type-subheading text-ink-heading">
         {t('waitlist.wave.heading')}
       </h2>
-      <p className="m-0 text-sm text-body">{t('waitlist.wave.intro', { count: matching })}</p>
+      <p className="m-0 type-body text-ink-muted">
+        {t('waitlist.wave.intro', { count: matching })}
+      </p>
       <div className="flex flex-wrap items-end gap-3">
         <TextInput
           id="waitlist-wave-size"
@@ -77,7 +79,7 @@ export function WaitlistWaveForm({ matching, isAdmitting, onAdmit }: WaitlistWav
       </div>
       {isConfirming && (
         <div role="alert" className="flex flex-wrap items-center gap-3">
-          <p className="m-0 text-body">
+          <p className="m-0 text-ink-muted">
             {t('waitlist.wave.confirm', { count: Math.min(size, matching) })}
           </p>
           <Button onClick={confirm} disabled={isAdmitting}>

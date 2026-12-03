@@ -202,6 +202,15 @@ export const staffAreaPages: StaffAreaPage[] = [
     labelKey: 'nav.website',
     descriptionKey: 'home.areas.website_cms',
   },
+  // Writing guides (GUIDES-4): their own area, because content editors hold it without the
+  // website CMS (Robert, 28 Nov 2026; architecture 1.8.3).
+  {
+    area: 'guides',
+    href: '/staff/guides',
+    group: 'website',
+    labelKey: 'nav.guides',
+    descriptionKey: 'home.areas.guides',
+  },
   // The page builder (S1-E11-34, CMS-2b): landing pages for contests, campaigns and information.
   // Moderators build them too, so it has its own area and menu item beside Website.
   {
@@ -294,4 +303,24 @@ export function groupStaffPages(pages: StaffAreaPage[]): StaffPageGroup[] {
     pages: pages.filter((page) => page.group === group),
   }));
   return grouped.filter((entry) => entry.pages.length > 0);
+}
+
+/**
+ * The side menu group holding the page being shown (S1-E11-41, criterion 1: only that group
+ * opens when a page loads). A page under another page's address, such as one case under
+ * /staff/moderation, belongs to the page with the longest matching address.
+ *
+ * @param pages - the pages the person may open, from pagesForAreas()
+ * @param pathname - the address being shown, for example "/staff/moderation/R-2318"
+ * @returns the group, or null on a page outside the menu (the staff home page)
+ */
+export function activeMenuGroup(pages: StaffAreaPage[], pathname: string): StaffMenuGroup | null {
+  let best: StaffAreaPage | null = null;
+  for (const page of pages) {
+    // Step 1: the address is the page itself or something under it.
+    const matches = pathname === page.href || pathname.startsWith(`${page.href}/`);
+    // Step 2: keep the most specific page.
+    if (matches && (best === null || page.href.length > best.href.length)) best = page;
+  }
+  return best === null ? null : best.group;
 }

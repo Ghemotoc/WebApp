@@ -75,6 +75,7 @@ import {
   handleWebsitePage,
   parseWebsiteAddress,
 } from './website-head.ts';
+import { movedHelpPageForward } from './guide-forwards.ts';
 import { handlePicturePreview } from './picture-preview.ts';
 import { handleNotice } from './notice.ts';
 import { handleWaitlistAlerts } from './waitlist-alerts.ts';
@@ -165,7 +166,12 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
       new Response(await readIndexHtml(new URL(request.url).pathname), {
         headers: { 'Content-Type': 'text/html' },
       });
-    // The home page and the help pages have search and share tags of their own (S1-E11-37).
+    // A help page that became a writing guide forwards to it with a 301, as on Cloudflare
+    // (GUIDES-6).
+    const forward = movedHelpPageForward(request);
+    if (forward !== null) return Promise.resolve(forward);
+    // The home page, the help pages and the writing guides have search and share tags of their
+    // own (S1-E11-37; GUIDES-2).
     if (parseWebsiteAddress(new URL(request.url).pathname) !== null) {
       return handleWebsitePage(request, {
         fetchIndexHtml,

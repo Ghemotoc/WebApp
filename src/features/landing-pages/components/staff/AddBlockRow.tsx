@@ -74,10 +74,12 @@ export function AddBlockRow({ content, onAdd }: AddBlockRowProps) {
           {t('editor.addBlock')}
         </Button>
         {isFull && (
-          <p className="m-0 text-sm text-meta">{t('editor.full', { most: landingMostBlocks })}</p>
+          <p className="m-0 type-body text-ink-muted">
+            {t('editor.full', { most: landingMostBlocks })}
+          </p>
         )}
       </div>
-      <p id="landing-add-block-hint" className="m-0 text-sm text-meta">
+      <p id="landing-add-block-hint" className="m-0 type-body text-ink-muted">
         {t(`kindHints.${kind}`)}
       </p>
     </div>

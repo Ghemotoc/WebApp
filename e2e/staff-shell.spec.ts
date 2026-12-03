@@ -4,12 +4,15 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request.
  * What it proves:
  * - a member at /staff sees "This part is for staff" and no staff menu, and a visitor is sent to
- *   log in; the database gives neither anything (the pgTAP test 040 proves the server side);
+ *   log in, with "Continue with Google" for team members (S1-E2-07c); the database gives neither
+ *   anything (the pgTAP test 040 proves the server side);
  * - each staff persona sees only the areas its role allows (architecture 1.8.3): owner and admin
  *   get Moderation (S1-E10-03a), Users (S1-E11-02, with Invites as its tab), Roles and Audit
  *   log (and Website, CMS-1b), the moderator gets Moderation and Users, support gets Users, the content editor gets
- *   none;
+ *   Guides (GUIDES-4);
  * - the owner searches the audit log, exports a CSV file, and the export is itself logged;
+ * - the staff look matches the member site by day: a white page and the 4 px plum Staff strip on
+ *   the top bar with the Staff tag (S1-E11-40);
  * - every staff screen passes axe and doesn't scroll sideways at 390, 768 and 1440 px.
  * Test data: seed personas only.
  */
@@ -35,11 +38,15 @@ async function openAs(
   return page;
 }
 
-/** The staff menu's link names, in order. */
+/**
+ * The staff menu's link names, in order, closed groups included (S1-E11-41: a closed group keeps
+ * its links in the page, hidden, so the list still says which areas the role has).
+ */
 async function menuLinks(page: Page): Promise<string[]> {
   const navigation = page.getByRole('navigation', { name: 'Staff' }).first();
   await expect(navigation).toBeVisible();
-  return navigation.getByRole('link').allInnerTexts();
+  const texts = await navigation.getByRole('link', { includeHidden: true }).allTextContents();
+  return texts.map((text) => text.trim());
 }
 
 test.describe('admin shell (S1-E11-01)', () => {
@@ -61,6 +68,12 @@ test.describe('admin shell (S1-E11-01)', () => {
       page.getByText('Log in with a staff account to open the admin site.'),
     ).toBeVisible();
     await expect(page.getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/sign-in');
+    // A team member's first Google sign-in makes their staff account (S1-E2-07c).
+    await expect(
+      page
+        .getByRole('group', { name: 'Sign in to the admin site' })
+        .getByRole('button', { name: /Google/ }),
+    ).toBeVisible();
   });
 
   test('each staff persona sees only the areas its role allows', async ({ browser }) => {
@@ -88,6 +101,7 @@ test.describe('admin shell (S1-E11-01)', () => {
       'Contests',
       'Writers’ hub',
       'Website',
+      'Guides',
       'Page builder',
       'Sponsors',
       'Settings',
@@ -120,6 +134,7 @@ test.describe('admin shell (S1-E11-01)', () => {
       'Contests',
       'Writers’ hub',
       'Website',
+      'Guides',
       'Page builder',
       'Sponsors',
       'Settings',
@@ -161,8 +176,9 @@ test.describe('admin shell (S1-E11-01)', () => {
       'Stories',
     ]);
 
+    // The content editor's one area is writing guides (GUIDES-4; Robert, 28 Nov 2026).
     const editorPage = await openAs(browser, 'editor', '/staff/audit-log');
-    expect(await menuLinks(editorPage)).toEqual([]);
+    expect(await menuLinks(editorPage)).toEqual(['Guides']);
     await expect(
       editorPage.getByText('Only an owner or admin can see the audit log.'),
     ).toBeVisible();
@@ -206,6 +222,22 @@ test.describe('admin shell (S1-E11-01)', () => {
     expect(
       Number(runSql(`select count(*) from public.audit_log where action = 'audit_log.exported'`)),
     ).toBe(exportsBefore + 1);
+  });
+
+  test('the staff look matches the member site, with the plum Staff strip (S1-E11-40)', async ({
+    browser,
+  }) => {
+    const ownerPage = await openAs(browser, 'owner', '/staff');
+    await expect(ownerPage.getByRole('heading', { level: 1 })).toBeVisible();
+    // Step 1: the page is white by day, as on member pages (staff canvas v12).
+    const frame = ownerPage.locator('[data-area="staff"]');
+    await expect(frame).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    // Step 2: a 4 px plum strip runs along the top of the top bar, with the Staff tag beside the logo.
+    const bar = ownerPage.locator('[data-area="staff"] header').first();
+    await expect(bar).toHaveCSS('border-top-width', '4px');
+    await expect(bar).toHaveCSS('border-top-color', 'rgb(72, 18, 93)');
+    await expect(bar.getByText('Staff', { exact: true })).toBeVisible();
+    await ownerPage.context().close();
   });
 
   for (const view of everyView(['/staff', '/staff/audit-log'])) {

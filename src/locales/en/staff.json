@@ -90,7 +90,8 @@
     "dataRequests": "Data requests",
     "pictures": "Pictures to check",
     "featured": "Featured",
-    "landingPages": "Page builder"
+    "landingPages": "Page builder",
+    "guides": "Guides"
   },
   "shell": {
     "eyebrow": "Staff",
@@ -102,7 +103,10 @@
     "signed_out": "Log in with a staff account to open the admin site.",
     "not_staff": "Your account has no staff role, so the admin site stays closed. If you work on the team, ask an owner or admin to give your staff account a role.",
     "signIn": "Log in",
-    "goHome": "Go to Home"
+    "goHome": "Go to Home",
+    "googleHint": "Team members sign in with their Google account on the team address. The first sign-in makes your staff account.",
+    "googleGroup": "Sign in to the admin site",
+    "googleFailed": "Google sign-in couldn’t start. Try again in a moment; if it keeps happening, ask an owner to check that Google sign-in is set up."
   },
   "workspace": {
     "documentTitle": "Sign in with Google · {{productName}}",
@@ -145,16 +149,51 @@
       "data_requests": "Log and answer requests to see, move, correct or delete someone’s data, each within its deadline.",
       "pictures": "Pictures in All ages and 13+ stories, and pictures from under-16s, waiting for a moderator.",
       "featured": "Pick Featured this week for Discover from the ranking.",
-      "landing_pages": "Contest, campaign and information pages, built from ready blocks in both languages."
+      "landing_pages": "Contest, campaign and information pages, built from ready blocks in both languages.",
+      "guides": "Write writing guides, review each other’s and publish them, in each language."
     },
     "pictureOpenings": {
-      "heading": "Uploaded pictures opened by staff",
+      "heading": "Who opened uploaded pictures this week",
       "intro": "The last seven days. You’re told by email too. The audit log names every picture.",
       "none": "Nobody opened an uploaded picture this week.",
       "row_one": "{{count}} picture, last on {{last}}",
       "row_few": "{{count}} pictures, last on {{last}}",
       "row_other": "{{count}} pictures, last on {{last}}",
       "auditLog": "Open the audit log"
+    }
+  },
+  "today": {
+    "documentTitle": "Today · {{productName}}",
+    "heading": "Today",
+    "needsYou": "Needs you",
+    "loading": "Looking for waiting items…",
+    "loadFailed": "The list couldn’t load right now. The menu still works.",
+    "empty": "Nothing waits for you.",
+    "lastClosed": "The last item closed {{when}}.",
+    "numbers": "Numbers",
+    "due": "Due {{when}}",
+    "overdue": "Overdue, due {{when}}",
+    "waiting": "Waiting since {{when}}",
+    "claim": "Claim",
+    "claimFor": "Claim {{label}}",
+    "open": "Open",
+    "openFor": "Open {{label}}",
+    "claimFailed": "{{label}} couldn’t be claimed. Someone may have claimed it first; open it to check.",
+    "removalOrder": {
+      "heading": "Removal order {{label}}",
+      "timeLeft": "Remove it {{when}}. The law gives one hour from the order.",
+      "overdue": "The hour has passed: it was due {{when}}. Act on it now.",
+      "open": "Open the order"
+    },
+    "kinds": {
+      "case": "Report",
+      "picture": "Picture",
+      "mail": "Moderator mail",
+      "appeal": "Appeal",
+      "ticket": "Support ticket",
+      "age_check": "Age check",
+      "data_request": "Data request",
+      "teacher_check": "Teacher check"
     }
   },
   "logs": {
@@ -554,6 +593,20 @@
       "statusLabel": "Status",
       "anyStatus": "Any status",
       "perPageLabel": "Per page",
+      "filterButton": "Filter and sort",
+      "anyCountry": "Any country",
+      "anyAgeGroup": "Any age group",
+      "anyTime": "Any time",
+      "withinDays_one": "Last {{count}} day",
+      "withinDays_few": "Last {{count}} days",
+      "withinDays_other": "Last {{count}} days",
+      "lastSeenLabel": "Last seen",
+      "sortLabel": "Sort",
+      "sorts": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "last_seen": "Last seen first"
+      },
       "loading": "Loading accounts…",
       "count_one": "{{count}} account",
       "count_few": "{{count}} accounts",
@@ -626,6 +679,20 @@
         "refused": "That wasn’t saved. It breaks a name rule, or a field is missing.",
         "unreachable": "We couldn’t reach our server. Check your connection and try again."
       }
+    },
+    "sections": {
+      "about": "About the account",
+      "sanctions": "Sanctions",
+      "sanctionsSummary_one": "{{count}} sanction",
+      "sanctionsSummary_few": "{{count}} sanctions",
+      "sanctionsSummary_other": "{{count}} sanctions",
+      "cases": "Cases",
+      "casesSummary_one": "{{count}} open case",
+      "casesSummary_few": "{{count}} open cases",
+      "casesSummary_other": "{{count}} open cases",
+      "notes": "Notes",
+      "staffLog": "Staff log",
+      "messages": "Messages"
     }
   },
   "waitlist": {
@@ -1596,7 +1663,8 @@
       "explain": "Use this only for illegal content or someone’s personal data. The rest of the chapter stays as it is, the original words are kept for staff and the writer gets a statement of reasons.",
       "confirm": "Remove the passage",
       "done": "Removed. The writer has been sent a statement of reasons."
-    }
+    },
+    "filterButton": "Filter"
   },
   "featured": {
     "heading": "Featured this week",
@@ -1744,7 +1812,12 @@
   },
   "menu": {
     "toggle": "Menu",
-    "empty": "No area is open to your role yet."
+    "empty": "No area is open to your role yet.",
+    "fold": "Fold menu",
+    "unfold": "Open the menu",
+    "waiting": "{{count}} waiting",
+    "removalOrderOpen": "A removal order is open",
+    "folded": "Staff menu, folded"
   },
   "sessionEnded": {
     "documentTitle": "Sign in again · {{productName}}",
@@ -1758,7 +1831,7 @@
   "dashboard": {
     "heading": "At a glance",
     "loading": "Counting…",
-    "loadFailed": "The numbers couldn’t load right now. The areas below still work.",
+    "loadFailed": "The numbers couldn’t load right now. The menu still works.",
     "tiles": {
       "moderation": {
         "waiting": "Reports waiting",
@@ -1875,5 +1948,87 @@
     "failed": "Couldn’t save. Try again.",
     "summaryNone": "Hidden in no country",
     "summarySome": "Hidden in {{countries}}"
+  },
+  "pins": {
+    "pinned": "Pinned",
+    "pin": "Pin to menu",
+    "pinnedButton": "Pinned to menu",
+    "unpin": "Unpin",
+    "unpinPage": "Unpin {{page}}",
+    "pinnedNote": "Pinned.",
+    "unpinnedNote": "Unpinned.",
+    "full": "{{most}} pages are pinned. Unpin one in the menu first.",
+    "saveFailed": "The pins couldn't be saved. Try again."
+  },
+  "search": {
+    "button": "Find anything",
+    "shortcut": "Ctrl K",
+    "title": "Find anything",
+    "label": "Search staff records",
+    "close": "Close",
+    "hint": "Type at least 2 characters: a username, a pen name, a story title, a code such as R-2318, or a ticket number. Enter opens an exact code.",
+    "searching": "Searching…",
+    "nothing": "Nothing found for “{{query}}”.",
+    "found_one": "{{count}} result",
+    "found_few": "{{count}} results",
+    "found_other": "{{count}} results",
+    "failed": "The search didn't work. Try again.",
+    "recentEmpty": "The records you open show here.",
+    "groups": {
+      "recent": "Recent",
+      "pages": "Pages",
+      "accounts": "Accounts",
+      "cases": "Cases",
+      "stories": "Stories",
+      "tickets": "Support tickets",
+      "dataRequests": "Data requests",
+      "appeals": "Appeals"
+    }
+  },
+  "list": {
+    "close": "Close",
+    "openFullPage": "Open full page",
+    "loading": "Loading the list…",
+    "filterOn_one": "{{label}}: {{count}} on",
+    "filterOn_few": "{{label}}: {{count}} on",
+    "filterOn_other": "{{label}}: {{count}} on",
+    "keys": {
+      "button": "Keyboard keys",
+      "heading": "Keyboard keys",
+      "intro": "Keys work on the queue when you aren’t typing.",
+      "meanings": {
+        "next": "Next case",
+        "previous": "Previous case",
+        "open": "Open the case",
+        "claim": "Claim the case",
+        "nextUnclaimed": "Next unclaimed case, earliest deadline first",
+        "help": "This list"
+      },
+      "switchLabel": "Use these keys",
+      "on": "On",
+      "off": "Off",
+      "saveFailed": "The change couldn’t be saved. Try again."
+    },
+    "views": {
+      "label": "Views",
+      "save": "Save view",
+      "saveSubmit": "Save view",
+      "rename": "Rename “{{name}}”",
+      "renameSubmit": "Rename",
+      "delete": "Delete “{{name}}”",
+      "deleted": "Deleted.",
+      "cancel": "Cancel",
+      "nameLabel": "Name of the view",
+      "nameMissing": "Give the view a name.",
+      "saveFailed": "Couldn't save the views, so they went back as they were. Try again in a moment.",
+      "open": "Open",
+      "claimedByMe": "Claimed by me"
+    }
+  },
+  "record": {
+    "openAll": "Open all",
+    "closeAll": "Close all",
+    "whatYouCanDo": "What you can do",
+    "saveFailed": "Couldn't save that, so the section went back as it was. Try again in a moment."
   }
 }

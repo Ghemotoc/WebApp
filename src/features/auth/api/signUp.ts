@@ -17,9 +17,11 @@ import type { AgeRule } from '@/lib/age-rules';
 import type { AppSupabaseClient } from '@/lib/supabase';
 import type { SignUpAnswers } from '@/schemas/signUp';
 
+import { isStaffEmail } from './staffSignIn';
+
 /** What else the sign-up sends, besides the person's answers. */
 export interface SignUpContext {
-  /** The invite code, while invite_only is on; null otherwise. */
+  /** The working invite or class code from the link, or null (optional since OPEN-SIGNUP). */
   inviteCode: string | null;
   /** The IDs of the terms and privacy notice versions the form showed. */
   termsVersionId: string;
@@ -46,7 +48,12 @@ export interface SignUpContext {
 
 /** Why a sign-up didn't work, in words the form can turn into a message. */
 export type SignUpFailure =
-  'refused' | 'disposable_email' | 'weak_password' | 'too_many_attempts' | 'unreachable';
+  | 'refused'
+  | 'disposable_email'
+  | 'staff_email'
+  | 'weak_password'
+  | 'too_many_attempts'
+  | 'unreachable';
 
 /** The error a failed sign-up throws, with the reason. */
 export class SignUpError extends Error {
@@ -163,6 +170,9 @@ export async function signUp(
   // Step 1: a throwaway email address can't make an account (bundle ADMIN-2, part f1). Asking
   // first lets the form say so in plain words; the sign-up trigger refuses it anyway.
   await refuseThrowawayEmail(client, answers.email);
+  // Step 1b: a staff address signs in on the staff site instead (S1-E2-07c; Robert, 1 Dec 2026).
+  // The sign-up trigger refuses it anyway; asking first lets the form say why.
+  if (await isStaffEmail(client, answers.email)) throw new SignUpError('staff_email');
   // Step 2: the data the sign-up trigger checks.
   const data = signUpData(answers, context);
   // Step 3: a password, or a link emailed each time.

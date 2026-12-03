@@ -4,13 +4,13 @@
  *
  * A page places one PageAdSlot for each of its slots (at most two, decided 17 Oct 2026, 11:53)
  * with its page key, the slot's position and what the page is about; a long story grid places
- * the same slot again across a row after every two rows of cards (bundle G7e; user story 1.9). Only a signed-in reader sees an ad:
- * for a visitor usePageAds() answers with no slot and nothing is drawn (G7e).
+ * the same slot again across a row after every two rows of cards (bundle G7e; user story 1.9).
+ * Visitors see ads too (ADS; Robert, 2 Dec 2026, replacing G7e's "no ads for visitors").
  * While the ad loads, a wide slot keeps its height so the page doesn't jump (criterion 9). In a
  * class space or on a class-only story the server answers with no slot and nothing is drawn
  * (Q70); if the read fails, the slot quietly stays empty, because an ad is never worth an error
  * on someone's page.
- * Who shows it: the signed-in pages (the chapter's end, the story page, Discover, Library, …).
+ * Who shows it: the app's pages (the chapter's end, the story page, Discover, Library, …).
  * What it calls: usePageAds() and AdBox.
  */
 import type { AdPageContext, AdPageKey } from '@/schemas/ads';

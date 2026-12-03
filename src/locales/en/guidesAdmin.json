@@ -1,0 +1,121 @@
+{
+  "documentTitle": "Guides · Staff",
+  "eyebrow": "Staff",
+  "heading": "Writing guides",
+  "intro": "Write guides, ask someone else on the team to review them, and publish them. Content editors write and review; the owner and admins publish.",
+  "auditLink": "See every guide change in the audit log",
+  "notAllowed": "Only content editors, admins and the owner work on guides.",
+  "loading": "Loading guides…",
+  "loadFailed": "The guides couldn’t be read. Reload the page.",
+  "language": "Language",
+  "tabs": {
+    "label": "Guide lists",
+    "drafts": "Drafts",
+    "waiting": "Waiting for review",
+    "published": "Published",
+    "due": "Due for review",
+    "areas": "Areas",
+    "authors": "Authors"
+  },
+  "new": {
+    "guide": "New guide",
+    "guide_area": "New area",
+    "guide_author": "New author"
+  },
+  "empty": {
+    "drafts": "No drafts in this language.",
+    "waiting": "Nothing is waiting for review.",
+    "published": "No guide is live in this language.",
+    "due": "No guide is due for review.",
+    "areas": "No areas yet.",
+    "authors": "No authors yet."
+  },
+  "row": {
+    "edit": "Edit",
+    "editLabel": "Edit {{title}}",
+    "untitled": "No title yet",
+    "live": "Live",
+    "draft": "Draft",
+    "waiting": "Waiting for review",
+    "approved": "Approved",
+    "sent_back": "Sent back",
+    "reviewBy": "Review by {{date}}"
+  },
+  "back": "Back to the list",
+  "addressHint": "Lower-case letters, numbers and hyphens. It can’t change later.",
+  "fields": {
+    "address": "Web address",
+    "title": "Title",
+    "summary": "Card line",
+    "subtitle": "Line under the title",
+    "area": "Area",
+    "level": "Level",
+    "order": "Place in the area",
+    "minutes": "Minutes to read",
+    "intro": "Intro",
+    "steps": "Steps",
+    "stepHeading": "Step {{number}}: heading",
+    "stepBody": "Step {{number}}: text",
+    "example": {
+      "title": "Example: book title",
+      "author": "Example: author",
+      "text": "Example: what it shows",
+      "link": "Example: link to the book"
+    },
+    "tryIt": {
+      "title": "Try it: title",
+      "text": "Try it: exercise",
+      "minutes": "Try it: minutes"
+    },
+    "related": "Next guides",
+    "author": "Author",
+    "picks": "Also show on",
+    "reviewBy": "Review by",
+    "name": "Name",
+    "role": "Role",
+    "bio": "Bio",
+    "search": {
+      "title": "Search title",
+      "description": "Search description",
+      "hidden": "Hidden from search engines"
+    }
+  },
+  "hints": {
+    "summary": "The line on the guide’s card.",
+    "subtitle": "Empty uses the card line.",
+    "example": "A book from the library that shows the first step at work. Leave the title empty for none.",
+    "exampleLink": "One of our own addresses, such as /s/the-metamorphosis.",
+    "related": "Up to three. Empty shows the next guides in the area.",
+    "reviewBy": "The day the guide is checked again. Visitors never see it.",
+    "areaHome": "The area with the address “home” holds the Guides home page’s own title and line."
+  },
+  "choose": "Choose…",
+  "noneChosen": "None",
+  "levels": {
+    "first_steps": "First steps",
+    "going_further": "Going further"
+  },
+  "picks": {
+    "guides_home": "Guides home: Start here",
+    "home": "Home: Tools for the next chapter",
+    "hub": "Writers’ hub: Writing guides",
+    "write": "Write page: Guides for a first story"
+  },
+  "addStep": "Add a step",
+  "removeStep": "Remove",
+  "removeStepLabel": "Remove step {{number}}",
+  "review": {
+    "heading": "Review",
+    "askReview": "Ask for review",
+    "approve": "Approve",
+    "sendBack": "Send back",
+    "note": "What to change",
+    "waiting": "Waiting for someone else on the team to review it.",
+    "ownGuide": "Someone else on the team reviews this guide.",
+    "approved": "Approved. An admin can publish it.",
+    "sentBack": "Sent back: {{note}}"
+  },
+  "takeDown": "Take down",
+  "takeDownLabel": "Take down {{title}}",
+  "publishHint": "Only the owner and admins publish. A content editor asks for a review instead."
+}

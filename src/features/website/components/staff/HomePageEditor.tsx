@@ -149,7 +149,7 @@ function HomeFieldset({
 }: { legend: string } & Parameters<typeof FieldGroup>[0]) {
   return (
     <fieldset className="m-0 flex min-w-0 flex-col gap-4 border-0 p-0">
-      <legend className="mb-2 font-heading text-lg font-bold text-heading">{legend}</legend>
+      <legend className="mb-2 type-subheading text-ink-heading">{legend}</legend>
       <FieldGroup {...groupProps} />
     </fieldset>
   );
@@ -248,7 +248,7 @@ export function HomePageEditor({ marketCode, language }: HomePageEditorProps) {
   );
   const entry = sortEntryVersions(versions, today);
   const source = entry.draft ?? entry.scheduled ?? entry.live;
-  if (state.isLoading) return <p className="m-0 text-meta">{t('loading')}</p>;
+  if (state.isLoading) return <p className="m-0 text-ink-muted">{t('loading')}</p>;
   return (
     <div className="flex flex-col gap-8">
       <HomePageForm

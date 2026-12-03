@@ -44,13 +44,13 @@ export function NewContestForm({ staff, onCreated }: NewContestFormProps) {
       noValidate
       aria-labelledby="new-contest-heading"
       onSubmit={(event) => void submit(event)}
-      className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5"
+      className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6"
     >
-      <h2 id="new-contest-heading" className="m-0 font-heading text-[20px] font-bold text-heading">
+      <h2 id="new-contest-heading" className="m-0 type-subheading text-ink-heading">
         {t('staff.new.heading')}
       </h2>
       {staff.freePages.length === 0 ? (
-        <p className="m-0 text-sm text-body">
+        <p className="m-0 type-body text-ink-muted">
           {t('staff.new.noPages')}{' '}
           <Link to="/staff/website/landing-pages" className="text-link underline">
             {t('staff.new.landingPagesLink')}

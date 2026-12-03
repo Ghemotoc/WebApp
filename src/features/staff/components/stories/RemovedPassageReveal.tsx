@@ -32,16 +32,16 @@ export function RemovedPassageReveal({ versionId }: { versionId: string }) {
   if (reveal.data !== undefined) {
     return (
       <div className="flex flex-col gap-1">
-        <p className="m-0 text-sm font-semibold text-ink">{t('stories.history.passageLabel')}</p>
-        <blockquote className="m-0 border-l-4 border-border pl-3 whitespace-pre-wrap text-body">
+        <p className="m-0 type-body font-semibold text-ink">{t('stories.history.passageLabel')}</p>
+        <blockquote className="m-0 border-l-4 border-border pl-3 whitespace-pre-wrap text-ink-muted">
           {reveal.data.text}
         </blockquote>
         {reveal.data.caseReference !== null && (
-          <p className="m-0 text-sm text-meta">
+          <p className="m-0 type-body text-ink-muted">
             {t('stories.history.passageCase', { reference: reveal.data.caseReference })}
           </p>
         )}
-        <p className="m-0 text-sm text-meta">{t('stories.history.passageLogged')}</p>
+        <p className="m-0 type-body text-ink-muted">{t('stories.history.passageLogged')}</p>
       </div>
     );
   }

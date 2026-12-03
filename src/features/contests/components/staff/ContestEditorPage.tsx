@@ -51,22 +51,22 @@ export function ContestEditorPage() {
   const contest = editor.contest ?? null;
   const name = contest === null ? '' : contestNameIn(contest, i18n.language);
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('staff.editor.documentTitle')}</title>
       <Link
         to="/staff/contests"
-        className="inline-flex min-h-11 w-fit items-center gap-1 text-sm font-semibold text-link"
+        className="inline-flex min-h-11 w-fit items-center gap-1 type-body font-semibold text-link"
       >
         <ChevronLeftIcon aria-hidden="true" />
         {t('staff.editor.back')}
       </Link>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{t('staff.eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
+        <h1 className="m-0 type-title text-ink-heading">
           {name === '' ? t('staff.unnamed') : name}
         </h1>
         {contest !== null && (
-          <p className="m-0 text-body">
+          <p className="m-0 text-ink-muted">
             {t('staff.editor.pageLink', { slug: contest.pageSlug })}{' '}
             {contest.openedAt === null ? t('staff.editor.draft') : ''}
           </p>

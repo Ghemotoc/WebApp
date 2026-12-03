@@ -47,9 +47,9 @@ function TierRows({
 }) {
   return (
     <>
-      <table className="hidden w-full border-collapse text-sm md:table">
+      <table className="hidden w-full border-collapse type-body md:table">
         <thead>
-          <tr className="border-b border-border text-left text-meta">
+          <tr className="border-b border-border text-left text-ink-muted">
             {headings.map((heading) => (
               <th key={heading} scope="col" className="py-2 pr-4 font-semibold">
                 {heading}
@@ -61,7 +61,7 @@ function TierRows({
           {rows.map((row) => (
             <tr key={row.key} className="border-b border-border align-top">
               {row.cells.map((cell, index) => (
-                <td key={headings[index]} className="py-2.5 pr-4 text-ink">
+                <td key={headings[index]} className="py-3 pr-4 text-ink">
                   {cell}
                 </td>
               ))}
@@ -122,12 +122,12 @@ export function TierNumbersTable({
       heading={t('metrics.overview.tiersHeading')}
       intro={t('metrics.overview.tiersIntro', { count: windowDays })}
       actions={
-        <Link to="/staff/moderation" className="text-sm font-semibold text-link underline">
+        <Link to="/staff/moderation" className="type-body font-semibold text-link underline">
           {t('metrics.overview.queueLink')}
         </Link>
       }
     >
-      <p className="m-0 font-heading text-[22px] font-bold text-heading">
+      <p className="m-0 type-heading text-ink-heading">
         {totalShare === null
           ? t('metrics.overview.nothingToMeasure')
           : t('metrics.overview.tiersTotal', { share: totalShare, ...totals })}

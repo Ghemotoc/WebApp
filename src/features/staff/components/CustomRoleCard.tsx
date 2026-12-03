@@ -43,12 +43,12 @@ function RoleAreas({ role }: { role: CustomRole }) {
       {role.areas.map((entry) => (
         <div
           key={entry.area}
-          className="flex justify-between gap-3 border-b border-border py-1.5 last:border-b-0"
+          className="flex justify-between gap-3 border-b border-border py-2 last:border-b-0"
         >
-          <dt className="text-body">
+          <dt className="text-ink-muted">
             {t(`areaNames.${entry.area}`, { defaultValue: entry.area })}
           </dt>
-          <dd className="m-0 font-semibold text-heading">
+          <dd className="m-0 font-semibold text-ink-heading">
             {entry.access === 'act' ? t('customRoles.accessAct') : t('customRoles.accessView')}
           </dd>
         </div>
@@ -145,11 +145,13 @@ export function CustomRoleCard({ role, isChanging, onChange, onEdit }: CustomRol
   return (
     <li className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6">
       <div className="flex flex-col gap-1">
-        <h3 className="m-0 font-heading text-xl font-bold text-heading">{role.name}</h3>
-        {role.description !== '' && <p className="m-0 text-body">{role.description}</p>}
+        <h3 className="m-0 type-subheading text-ink-heading">{role.name}</h3>
+        {role.description !== '' && <p className="m-0 text-ink-muted">{role.description}</p>}
       </div>
       <RoleAreas role={role} />
-      {!role.isInReach && <p className="m-0 text-sm text-meta">{t('customRoles.outOfReach')}</p>}
+      {!role.isInReach && (
+        <p className="m-0 type-body text-ink-muted">{t('customRoles.outOfReach')}</p>
+      )}
       <CustomRoleHolders
         role={role}
         canChange={role.isInReach && !isChanging}

@@ -77,19 +77,19 @@ export function SponsorsSection({ sponsors }: { sponsors: Sponsor[] }) {
   const { t } = useSponsorTranslation();
   return (
     <section aria-labelledby="sponsors-heading" className="flex flex-col gap-3">
-      <h2 id="sponsors-heading" className="m-0 font-heading text-[22px] font-bold text-heading">
+      <h2 id="sponsors-heading" className="m-0 type-heading text-ink-heading">
         {t('sponsors.heading')}
       </h2>
-      <p className="m-0 text-body">{t('sponsors.intro')}</p>
+      <p className="m-0 text-ink-muted">{t('sponsors.intro')}</p>
       {sponsors.length === 0 ? (
-        <p className="m-0 text-body">{t('sponsors.empty')}</p>
+        <p className="m-0 text-ink-muted">{t('sponsors.empty')}</p>
       ) : (
-        <ul className="m-0 flex list-none flex-col p-0 text-sm">
+        <ul className="m-0 flex list-none flex-col p-0 type-body">
           {sponsors.map((sponsor) => (
             <li key={sponsor.id} className="flex flex-wrap gap-x-3 border-b border-hairline py-2">
               <span className="font-semibold text-ink">{sponsor.name}</span>
               {sponsor.websiteUrl !== '' && (
-                <span className="break-all text-meta">{sponsor.websiteUrl}</span>
+                <span className="break-all text-ink-muted">{sponsor.websiteUrl}</span>
               )}
             </li>
           ))}

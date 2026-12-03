@@ -1717,7 +1717,10 @@ begin
   end if;
 
   -- Step 4: a staff account never writes as a member; a writer account stays separate (Q14a).
-  if exists (select 1 from public.staff_roles where staff_roles.user_id = target_user_id) then
+  -- An account on the staff domain counts too, role or not: on the main site it only reads
+  -- (Robert, 1 Dec 2026; S1-E2-07c).
+  if exists (select 1 from public.staff_roles where staff_roles.user_id = target_user_id)
+     or public.is_staff_domain_account(target_user_id) then
     return 'staff_account';
   end if;
 
@@ -7147,7 +7150,7 @@ COMMENT ON FUNCTION "public"."admin_link_returning_user"("target_case_id" "uuid"
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_list_accounts"("page_number" integer DEFAULT 1, "page_size" integer DEFAULT 5, "status_filter" "public"."account_status" DEFAULT NULL::"public"."account_status") RETURNS TABLE("user_id" "uuid", "handle" "text", "pen_name" "text", "email_masked" "text", "country_code" "text", "age_band" "public"."age_band", "joined_at" timestamp with time zone, "last_used_on" "date", "account_status" "public"."account_status", "sanction_kinds" "public"."sanction_kind"[], "open_case_count" integer, "total_count" bigint)
+CREATE OR REPLACE FUNCTION "public"."admin_list_accounts"("page_number" integer DEFAULT 1, "page_size" integer DEFAULT 5, "status_filter" "public"."account_status" DEFAULT NULL::"public"."account_status", "country_filter" "text" DEFAULT NULL::"text", "age_band_filter" "public"."age_band" DEFAULT NULL::"public"."age_band", "joined_since" "date" DEFAULT NULL::"date", "seen_since" "date" DEFAULT NULL::"date", "sort_order" "text" DEFAULT 'newest'::"text") RETURNS TABLE("user_id" "uuid", "handle" "text", "pen_name" "text", "email_masked" "text", "country_code" "text", "age_band" "public"."age_band", "joined_at" timestamp with time zone, "last_used_on" "date", "account_status" "public"."account_status", "sanction_kinds" "public"."sanction_kind"[], "open_case_count" integer, "total_count" bigint)
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -7162,39 +7165,53 @@ begin
       using errcode = 'insufficient_privilege', hint = 'not_allowed';
   end if;
   -- Step 2: a page that makes sense; a huge page would be an export by another name.
-  if page_number is null or page_number < 1 or page_size is null or page_size not between 1 and 100 then
-    raise exception 'Ask for page 1 or later, with 1 to 100 accounts a page.'
+  if page_number is null or page_number < 1 or page_size is null or page_size not between 1 and 100
+     or sort_order is null or sort_order not in ('newest', 'oldest', 'last_seen') then
+    raise exception 'Ask for page 1 or later, with 1 to 100 accounts a page, sorted by newest, oldest or last seen.'
       using errcode = 'invalid_parameter_value', hint = 'refused';
   end if;
 
-  -- Step 3: the list itself is a sensitive read: who looked, which page and which filter
+  -- Step 3: the list itself is a sensitive read: who looked, which page and which filters
   -- (architecture 1.8.3).
   perform public.log_staff_action('sensitive_read.account_list', 'profiles',
     'page ' || page_number::text || ', ' || page_size::text || ' a page'
-      || coalesce(', status ' || status_filter::text, ''));
+      || coalesce(', status ' || status_filter::text, '')
+      || coalesce(', country ' || upper(country_filter), '')
+      || coalesce(', age group ' || age_band_filter::text, '')
+      || coalesce(', joined since ' || joined_since::text, '')
+      || coalesce(', seen since ' || seen_since::text, '')
+      -- The default order isn't named, so a plain read logs as it always has.
+      || case when sort_order <> 'newest' then ', ' || sort_order else '' end);
 
-  -- Step 4: work out each account's status once, keep the ones the filter asks for (no filter:
-  -- everything but deleted), count them for the pager, and return one page, newest first.
+  -- Step 4: work out each account's status, age group and last day of use once, keep the ones
+  -- the filters ask for (no status: everything but deleted), count them for the pager, and
+  -- return one page in the order asked for.
   return query
     with stated as (
-      select profiles.*, public.account_state(profiles.id) as state
+      select profiles.*,
+             public.account_state(profiles.id) as state,
+             coalesce(public.age_band_from_birth(profiles.birth_year, profiles.birth_month,
+               profiles.age_check_result, today), 'unknown'::public.age_band) as band,
+             public.account_last_used_on(profiles.id) as used_on
       from public.profiles
     ),
     matching as (
       select stated.*, count(*) over () as matching_count
       from stated
-      where (status_filter is null and stated.state <> 'deleted')
-         or stated.state = status_filter
+      where ((status_filter is null and stated.state <> 'deleted') or stated.state = status_filter)
+        and (country_filter is null or stated.country_code = upper(country_filter))
+        and (age_band_filter is null or stated.band = age_band_filter)
+        and (joined_since is null or stated.created_at >= joined_since::timestamptz)
+        and (seen_since is null or stated.used_on >= seen_since)
     )
     select matching.id,
            matching.handle,
            matching.pen_name,
            public.mask_email(users.email),
            matching.country_code,
-           coalesce(public.age_band_from_birth(matching.birth_year, matching.birth_month,
-             matching.age_check_result, today), 'unknown'::public.age_band),
+           matching.band,
            matching.created_at,
-           public.account_last_used_on(matching.id),
+           matching.used_on,
            matching.state,
            coalesce((select array_agg(distinct sanctions.kind) from public.sanctions
                      where sanctions.user_id = matching.id), '{}'),
@@ -7204,17 +7221,22 @@ begin
            matching.matching_count
     from matching
     left join auth.users on users.id = matching.id
-    order by matching.created_at desc, matching.id
+    order by
+      -- Last seen first puts accounts never used at the end.
+      case when sort_order = 'last_seen' then matching.used_on end desc nulls last,
+      case when sort_order = 'oldest' then matching.created_at end asc,
+      matching.created_at desc,
+      matching.id
     limit page_size
     offset (page_number - 1) * page_size;
 end;
 $$;
 
 
-ALTER FUNCTION "public"."admin_list_accounts"("page_number" integer, "page_size" integer, "status_filter" "public"."account_status") OWNER TO "postgres";
+ALTER FUNCTION "public"."admin_list_accounts"("page_number" integer, "page_size" integer, "status_filter" "public"."account_status", "country_filter" "text", "age_band_filter" "public"."age_band", "joined_since" "date", "seen_since" "date", "sort_order" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_list_accounts"("page_number" integer, "page_size" integer, "status_filter" "public"."account_status") IS 'Accounts a page at a time, newest first, by status (deleted left out unless asked for), for the owner and admins; each page read logged (Staff › Users, 26 Nov 2026).';
+COMMENT ON FUNCTION "public"."admin_list_accounts"("page_number" integer, "page_size" integer, "status_filter" "public"."account_status", "country_filter" "text", "age_band_filter" "public"."age_band", "joined_since" "date", "seen_since" "date", "sort_order" "text") IS 'Accounts a page at a time for the owner and admins: by status (deleted left out unless asked for), country, age group, joined since and last seen since, newest, oldest or last seen first; each page read logged with its filters (Staff › Users, 26 Nov 2026; S1-E11-47).';
 
 
 
@@ -12901,6 +12923,75 @@ COMMENT ON FUNCTION "public"."admin_sponsor_campaigns"() IS 'Every sponsor campa
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_staff_recent_records"() RETURNS TABLE("kind" "text", "record_id" "text", "label" "text", "detail" "text", "area" "text")
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  remembered record;
+  is_row_id boolean;
+begin
+  -- Step 1: staff only, in a staff session.
+  if not (public.is_staff() and public.is_staff_session()) then
+    raise exception 'Only staff in a staff session keep recent records.'
+      using errcode = 'insufficient_privilege', hint = 'not_allowed';
+  end if;
+  -- Step 2: each remembered record in order, labelled from its own table if still allowed.
+  for remembered in
+    select entry ->> 'kind' as record_kind, entry ->> 'id' as id_text
+    from public.staff_preferences,
+         jsonb_array_elements(staff_preferences.recent_records) with ordinality as listed (entry, position)
+    where staff_preferences.user_id = (select auth.uid())
+    order by position
+  loop
+    is_row_id := remembered.id_text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';
+    return query select * from public.staff_recent_record_label(remembered.record_kind,
+      remembered.id_text, is_row_id);
+  end loop;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."admin_staff_recent_records"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_staff_recent_records"() IS 'Staff: the caller''s last opened records with labels, only those they may still open (S1-E11-42, S1-E11-43).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_staff_search"("query" "text") RETURNS TABLE("kind" "text", "record_id" "text", "label" "text", "detail" "text", "area" "text", "is_exact" boolean)
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  wanted text := btrim(coalesce(query, ''));
+begin
+  -- Step 1: staff only, in a staff session.
+  if not (public.is_staff() and public.is_staff_session()) then
+    raise exception 'Only staff in a staff session can use Find anything.'
+      using errcode = 'insufficient_privilege', hint = 'not_allowed';
+  end if;
+  -- Step 2: too short to search finds nothing (no listing every record by typing one letter).
+  if char_length(btrim(wanted, ' @#')) < 2 then
+    return;
+  end if;
+  -- Step 3: accounts, for the Users area (owner, admin, moderator, support).
+  if public.staff_may('users', 'view') then
+    return query select * from public.staff_search_accounts_of(wanted);
+  end if;
+  -- Step 4: every other group, each behind its own area.
+  return query select * from public.staff_search_records_of(wanted);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_staff_search"("query" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_staff_search"("query" "text") IS 'Staff: Find anything, at most 5 records per group the caller may open, an email search masked and logged (S1-E11-43).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_story_change_target"("target_story_id" "uuid", "reason_code" "text", "reason_text" "text") RETURNS "public"."stories"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -14264,26 +14355,32 @@ CREATE OR REPLACE FUNCTION "public"."age_band"() RETURNS "public"."age_band"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select coalesce(
-    (
-      select public.age_band_from_birth(
-        profiles.birth_year,
-        profiles.birth_month,
-        profiles.age_check_result,
-        (now() at time zone 'Europe/Bucharest')::date
-      )
-      from public.profiles
-      where profiles.id = (select auth.uid()) and profiles.deleted_at is null
-    ),
-    'unknown'
-  );
+  select case
+    -- Step 1: a staff account (a staff role or the staff domain) reads as an adult.
+    when (select auth.uid()) is not null and public.is_staff_account((select auth.uid()))
+      then '18_plus'::public.age_band
+    -- Step 2: anyone else: the group from the year of birth and the age check, unknown if signed out.
+    else coalesce(
+      (
+        select public.age_band_from_birth(
+          profiles.birth_year,
+          profiles.birth_month,
+          profiles.age_check_result,
+          (now() at time zone 'Europe/Bucharest')::date
+        )
+        from public.profiles
+        where profiles.id = (select auth.uid()) and profiles.deleted_at is null
+      ),
+      'unknown'
+    )
+  end;
 $$;
 
 
 ALTER FUNCTION "public"."age_band"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."age_band"() IS 'The signed-in user''s age group; unknown when signed out (architecture 1.7.8).';
+COMMENT ON FUNCTION "public"."age_band"() IS 'The signed-in user''s age group; 18_plus for a staff account, unknown when signed out (architecture 1.7.8; Robert, 1 Dec 2026).';
 
 
 
@@ -14532,11 +14629,14 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "confirm_reminder_attempts" integer DEFAULT 0 NOT NULL,
     "headline" "text" DEFAULT ''::"text" NOT NULL,
     "website_url" "text",
+    "is_staff_account" boolean DEFAULT false NOT NULL,
+    "pro_until" timestamp with time zone,
+    "pro_reason" "text",
     CONSTRAINT "profiles_avatar_recipe_shape" CHECK ("public"."avatar_recipe_valid"("avatar_recipe")),
     CONSTRAINT "profiles_bio_length" CHECK (("char_length"("bio") <= 300)),
     CONSTRAINT "profiles_birth_month_is_a_month" CHECK ((("birth_month" >= 1) AND ("birth_month" <= 12))),
     CONSTRAINT "profiles_birth_year_is_plausible" CHECK ((("birth_year" >= 1900) AND ("birth_year" <= 2100))),
-    CONSTRAINT "profiles_birth_year_while_live" CHECK ((("birth_year" IS NOT NULL) OR ("deleted_at" IS NOT NULL))),
+    CONSTRAINT "profiles_birth_year_while_live" CHECK ((("birth_year" IS NOT NULL) OR ("deleted_at" IS NOT NULL) OR "is_staff_account")),
     CONSTRAINT "profiles_birthday_month_check" CHECK ((("birthday_month" >= 1) AND ("birthday_month" <= 12))),
     CONSTRAINT "profiles_colour_mode_known" CHECK (("colour_mode" = ANY (ARRAY['light'::"text", 'night'::"text", 'device'::"text"]))),
     CONSTRAINT "profiles_country_code_is_alpha2" CHECK (("country_code" ~ '^[A-Z]{2}$'::"text")),
@@ -14548,6 +14648,8 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     CONSTRAINT "profiles_locale_is_supported" CHECK ("public"."is_interface_language"("locale")),
     CONSTRAINT "profiles_look_known" CHECK (("look" = ANY (ARRAY['lilac'::"text", 'sorbet'::"text", 'seaglass'::"text", 'pistachio'::"text", 'candy'::"text", 'tmc'::"text"]))),
     CONSTRAINT "profiles_pen_name_length" CHECK ((("pen_name" IS NULL) OR (("char_length"("pen_name") >= 1) AND ("char_length"("pen_name") <= 50)))),
+    CONSTRAINT "profiles_pro_reason_known" CHECK ((("pro_reason" IS NULL) OR ("pro_reason" = ANY (ARRAY['invite_link'::"text", 'early_member'::"text"])))),
+    CONSTRAINT "profiles_pro_reason_with_end" CHECK ((("pro_until" IS NULL) = ("pro_reason" IS NULL))),
     CONSTRAINT "profiles_reading_languages_shape" CHECK ((("reading_languages" IS NULL) OR ((("cardinality"("reading_languages") >= 1) AND ("cardinality"("reading_languages") <= 10)) AND ("array_to_string"("reading_languages", ','::"text") ~ '^[a-z]{2,3}(-[A-Z]{2})?(,[a-z]{2,3}(-[A-Z]{2})?)*$'::"text")))),
     CONSTRAINT "profiles_signature_short" CHECK ((("signature" IS NULL) OR ((("char_length"("signature") >= 1) AND ("char_length"("signature") <= 300)) AND ("array_length"("string_to_array"("signature", '
 '::"text"), 1) <= 3)))),
@@ -14760,6 +14862,18 @@ COMMENT ON COLUMN "public"."profiles"."headline" IS 'One line under the name on 
 
 
 COMMENT ON COLUMN "public"."profiles"."website_url" IS 'The person''s own website, http or https, at most 200 characters; public like the bio (C04).';
+
+
+
+COMMENT ON COLUMN "public"."profiles"."is_staff_account" IS 'True for an account made by the staff sign-in (finish_staff_sign_in(), S1-E2-07c): it has no year of birth and never acts as a member.';
+
+
+
+COMMENT ON COLUMN "public"."profiles"."pro_until" IS 'When this member''s free Pro ends; null for no Pro. Pro is every premium feature, with ads (OPEN-SIGNUP; Robert, 2 Dec 2026).';
+
+
+
+COMMENT ON COLUMN "public"."profiles"."pro_reason" IS 'Why the member has Pro: invite_link (24 months) or early_member (joined by 31 Dec 2026, 12 months) (OPEN-SIGNUP).';
 
 
 
@@ -17665,6 +17779,10 @@ begin
   if sender.id is null or recipient.id is null then
     return false;
   end if;
+  -- Step 1b: nobody messages a staff account (Robert, 1 Dec 2026, 10:28 UTC; S1-E2-07c).
+  if public.is_staff_account(recipient_id) then
+    return false;
+  end if;
   -- Step 2: only an active member starts a conversation (the account gate, architecture 1.7.8).
   if public.account_state(sender_id) <> 'active' then
     return false;
@@ -19973,6 +20091,12 @@ begin
   end if;
   if candidate ~ '[[:space:]\u00A0\u2000-\u200A\u202F\u205F\u3000]' then
     return 'spaces';
+  end if;
+  -- Step 2b: the staff ending (the setting staff_handle_suffix) belongs to
+  -- staff accounts only, look-alikes included; the word elsewhere in a name is fine (Robert,
+  -- 1 Dec 2026, 10:29 UTC; S1-E2-07c). No moderator approval lifts it.
+  if public.ends_with_staff_suffix(candidate) then
+    return 'looks_like_staff';
   end if;
   -- Step 3: staff, brand and swearwords, unless a moderator approved this exact name.
   word_outcome := public.name_word_check(caller_id, 'handle', candidate);
@@ -24962,6 +25086,12 @@ declare
   waits_for_market boolean := false;
   invite_skips_market boolean := false;
 begin
+  -- Step 0: a staff address never becomes a member account (Robert, 1 Dec 2026; S1-E2-07c).
+  if public.is_staff_email((select users.email from auth.users where users.id = new_user_id)) then
+    raise exception 'Sign-up refused by the staff rules: staff sign in on the staff site.'
+      using errcode = 'check_violation';
+  end if;
+
   -- Step 1: the year (and month) of birth, and the product's own age rules (S1-E2-02).
   birth_year := public.sign_up_birth_year(sign_up_data);
   birth_month := public.sign_up_birth_month(sign_up_data, birth_year);
@@ -25004,18 +25134,26 @@ begin
     chosen_handle
   );
 
-  -- Step 5: the waiting list (WAITLIST-1), else the invite while the test is invite only
+  -- Step 5: the waiting list (WAITLIST-1), else the invite while sign-up is by invitation only
   -- (S1-E11-17), after the profile so the invite's audit row can name the new account. A class
-  -- link counts too, and joins the class (IDEAS-3c). MARKETS-2b: without a working invite, from a
-  -- closed market a code doesn't skip the queue. INVITE-MARKET: a working invite that let the
-  -- person in from a closed market is always used, so it takes one of its places.
+  -- link counts too, and joins the class (IDEAS-3c). INVITE-MARKET: a working invite that let the
+  -- person in from a closed market is always used, so it takes one of its places. OPEN-SIGNUP
+  -- (Robert, 2 Dec 2026): with sign-up open, a working code from a link is still used (it joins
+  -- a class, and an invite link earns 24 months of Pro), and a code that no longer works is
+  -- ignored, because nobody needs one to join.
   if waits_for_market then
     perform public.join_waitlist_at_sign_up(new_user_id, sign_up_data - 'invite_code');
   elsif public.is_feature_enabled('waitlist') then
     perform public.join_waitlist_at_sign_up(new_user_id, sign_up_data);
   elsif public.is_feature_enabled('invite_only') or invite_skips_market then
     perform public.use_sign_up_invite(sign_up_data ->> 'invite_code', new_user_id);
+  else
+    perform public.use_sign_up_invite_if_working(sign_up_data ->> 'invite_code', new_user_id);
   end if;
+
+  -- Step 5b: Pro for the first members (OPEN-SIGNUP; Robert, 2 Dec 2026): 24 months after an
+  -- invite link, else 12 months for anyone who joins by 31 Dec 2026.
+  perform public.grant_sign_up_pro(new_user_id);
 
   -- Step 6: which terms and privacy notice the person accepted, and when (Q15).
   perform public.record_sign_up_consent(new_user_id, 'terms', sign_up_data ->> 'accepted_terms_version_id');
@@ -25031,7 +25169,7 @@ $$;
 ALTER FUNCTION "public"."create_profile_from_sign_up"("new_user_id" "uuid", "sign_up_data" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."create_profile_from_sign_up"("new_user_id" "uuid", "sign_up_data" "jsonb") IS 'Internal: the sign-up rules and the new profile and consents, then the scrambled IP and the returning-user check (S1-E2-01, 02, 04, 10, S1-E11-17; shared since S1-E2-09; ADMIN-2 part f2; class codes IDEAS-3c; an invite lets in from a closed market, INVITE-MARKET).';
+COMMENT ON FUNCTION "public"."create_profile_from_sign_up"("new_user_id" "uuid", "sign_up_data" "jsonb") IS 'Internal: the sign-up rules and the new profile and consents, then the scrambled IP and the returning-user check (S1-E2-01, 02, 04, 10, S1-E11-17; shared since S1-E2-09; ADMIN-2 part f2; class codes IDEAS-3c; an invite lets in from a closed market, INVITE-MARKET; open sign-up and Pro, OPEN-SIGNUP).';
 
 
 
@@ -25448,6 +25586,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_held_tables"() RETURNS TABLE("t
     ('staff_custom_roles', false, 'user_id is the admin who made the custom role; the roles someone holds are in staff_custom_role_holders'),
     ('staff_interns', true, null),
     ('staff_permissions', true, null),
+    ('staff_preferences', false, 'a staff member''s own side menu pins and the kind and ID of the last records they opened: working data of the job, never another person''s details, forgotten after 30 days (S1-E11-42); staff copy it in by hand if the person asks'),
     ('staff_roles', true, null),
     ('story_restrictions', true, null),
     ('story_revisions', true, null),
@@ -25458,7 +25597,7 @@ $$;
 ALTER FUNCTION "public"."data_export_held_tables"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."data_export_held_tables"() IS 'Internal: every staff table with a user_id and whether Download my data''s "held_about_you" includes it, or why not (QA-7, LOGS-1a, LOOK-4a, S1-E11-33, user stories 1.4, 1.6 and 1.9; GDPR art. 15).';
+COMMENT ON FUNCTION "public"."data_export_held_tables"() IS 'Internal: every staff table with a user_id and whether Download my data''s "held_about_you" includes it, or why not (QA-7, LOGS-1a, LOOK-4a, S1-E11-33, S1-E11-42, user stories 1.4, 1.6 and 1.9; GDPR art. 15).';
 
 
 
@@ -27623,6 +27762,28 @@ COMMENT ON FUNCTION "public"."end_my_session"("target_session_id" "uuid") IS 'Lo
 
 
 
+CREATE OR REPLACE FUNCTION "public"."ends_with_staff_suffix"("candidate" "text") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  suffix text := public.username_skeleton(coalesce(public.setting_value('staff_handle_suffix') #>> '{}', ''));
+begin
+  if suffix = '' or candidate is null then
+    return false;
+  end if;
+  return right(public.username_skeleton(candidate), char_length(suffix)) = suffix;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."ends_with_staff_suffix"("candidate" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."ends_with_staff_suffix"("candidate" "text") IS 'Internal: whether a username ends in the staff ending (setting staff_handle_suffix), look-alikes included (S1-E2-07c).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."enter_contest"("target_contest_id" "uuid", "story_slug" "text") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -28517,6 +28678,52 @@ ALTER FUNCTION "public"."finish_social_sign_up"("sign_up_data" "jsonb") OWNER TO
 
 
 COMMENT ON FUNCTION "public"."finish_social_sign_up"("sign_up_data" "jsonb") IS 'Gives a new Google, Apple or Microsoft account its profile after the sign-up rules (S1-E2-09).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."finish_staff_sign_in"() RETURNS "text"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller uuid := (select auth.uid());
+  domain text := public.staff_email_domain();
+  address text;
+  new_handle text;
+begin
+  -- Step 1: signed in.
+  if caller is null then
+    raise exception 'Sign in first.' using errcode = 'insufficient_privilege';
+  end if;
+
+  -- Step 2: an account that already has a profile: staff or not, nothing to make.
+  if exists (select 1 from public.profiles where profiles.id = caller) then
+    return case when public.is_staff_domain_account(caller) then 'staff' else 'not_staff' end;
+  end if;
+
+  -- Step 3: a new account becomes staff only through a Workspace account of the staff domain.
+  if domain is null or not public.has_workspace_account(caller, domain) then
+    return 'not_staff';
+  end if;
+
+  -- Step 4: the profile: a username, no year of birth, signed up today, nothing else asked.
+  select users.email into address from auth.users where users.id = caller;
+  new_handle := public.staff_handle_for(address);
+  insert into public.profiles (id, is_staff_account, handle, locale, onboarded_at)
+  values (caller, true, new_handle, 'en', now());
+
+  -- Step 5: in the account's own history, like any username (S1-E2-04).
+  perform public.log_account_change(caller, 'profile.staff_account_created',
+    null, jsonb_build_object('handle', new_handle));
+  return 'staff';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."finish_staff_sign_in"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."finish_staff_sign_in"() IS 'Makes or recognises the staff account behind a Google Workspace sign-in on the staff domain; says staff or not_staff (S1-E2-07c).';
 
 
 
@@ -31040,6 +31247,46 @@ COMMENT ON FUNCTION "public"."give_class_points"("target_chapter_id" "uuid", "ne
 
 
 
+CREATE OR REPLACE FUNCTION "public"."grant_sign_up_pro"("new_user_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  used_invite boolean;
+  months integer;
+  reason text;
+begin
+  -- Step 1: did the account come in through an invite or class link?
+  used_invite := exists (
+    select 1 from public.audit_log
+    where audit_log.user_id = new_user_id and audit_log.action = 'invite.redeemed'
+  );
+  -- Step 2: how much Pro that earns, if any.
+  if used_invite then
+    months := coalesce(public.setting_value('pro_months_invite_link') #>> '{}', '24')::integer;
+    reason := 'invite_link';
+  elsif now() < coalesce(public.setting_value('pro_early_member_until') #>> '{}',
+                         '2027-01-01T00:00:00+02:00')::timestamptz then
+    months := coalesce(public.setting_value('pro_months_early_member') #>> '{}', '12')::integer;
+    reason := 'early_member';
+  else
+    return;
+  end if;
+  -- Step 3: the end date, counted from today.
+  update public.profiles
+  set pro_until = now() + make_interval(months => months), pro_reason = reason
+  where profiles.id = new_user_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."grant_sign_up_pro"("new_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."grant_sign_up_pro"("new_user_id" "uuid") IS 'Internal: 24 months of Pro after an invite link, else 12 months for a sign-up by 31 Dec 2026 (OPEN-SIGNUP; Robert, 2 Dec 2026).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."grant_teacher_badge"("target_user_id" "uuid") RETURNS "void"
     LANGUAGE "sql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -31137,7 +31384,16 @@ begin
       using errcode = 'check_violation', hint = 'disposable_email';
   end if;
 
-  -- Step 3: a provider account waits for its answers (finish_social_sign_up()).
+  -- Step 2c: an address on the staff domain never signs up on the main site; it signs in with
+  -- Google on the staff site, which makes its staff account (Robert, 1 Dec 2026; S1-E2-07c).
+  if public.is_staff_email(new.email)
+     and coalesce(new.raw_app_meta_data ->> 'provider', '') <> 'google' then
+    raise exception 'Staff addresses can''t sign up here: sign in with Google on the staff site.'
+      using errcode = 'check_violation', hint = 'staff_email';
+  end if;
+
+  -- Step 3: a provider account waits for its answers (finish_social_sign_up()), or, on the staff
+  -- domain, for finish_staff_sign_in().
   if public.is_social_provider(new.raw_app_meta_data ->> 'provider') then
     return new;
   end if;
@@ -31228,6 +31484,24 @@ ALTER FUNCTION "public"."has_parental_consent"("target_user_id" "uuid") OWNER TO
 
 
 COMMENT ON FUNCTION "public"."has_parental_consent"("target_user_id" "uuid") IS 'Internal: whether a parent or guardian agreed for this writer (S1-E2-03).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."has_pro"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.profiles
+    where profiles.id = (select auth.uid()) and profiles.pro_until > now()
+  );
+$$;
+
+
+ALTER FUNCTION "public"."has_pro"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."has_pro"() IS 'Internal: true while the signed-in member''s free Pro lasts (OPEN-SIGNUP; Robert, 2 Dec 2026).';
 
 
 
@@ -32165,7 +32439,7 @@ CREATE OR REPLACE FUNCTION "public"."is_premium_reader"() RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  -- No paid plans yet: nobody is premium. A signed-out visitor never is.
+  -- No ad-free plan yet, and Pro shows ads (OPEN-SIGNUP). A signed-out visitor never is.
   select auth.uid() is not null and false;
 $$;
 
@@ -32173,7 +32447,7 @@ $$;
 ALTER FUNCTION "public"."is_premium_reader"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."is_premium_reader"() IS 'Internal: true when the signed-in reader has premium; false for everyone until paid plans exist (WIDE-3).';
+COMMENT ON FUNCTION "public"."is_premium_reader"() IS 'Internal: true when the signed-in reader pays to read without ads; false for everyone until the ad-free plan exists, Pro included (WIDE-3, OPEN-SIGNUP).';
 
 
 
@@ -32181,15 +32455,15 @@ CREATE OR REPLACE FUNCTION "public"."is_premium_writer"() RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  -- No paid plans yet: nobody is premium. A signed-out visitor never is.
-  select auth.uid() is not null and false;
+  -- Pro is every feature (OPEN-SIGNUP); a signed-out visitor never has it.
+  select public.has_pro();
 $$;
 
 
 ALTER FUNCTION "public"."is_premium_writer"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."is_premium_writer"() IS 'Internal: true when the signed-in writer has premium; false for everyone until paid plans exist (PREMIUM-1).';
+COMMENT ON FUNCTION "public"."is_premium_writer"() IS 'Internal: true when the signed-in writer has premium features: today that is Pro (PREMIUM-1, OPEN-SIGNUP).';
 
 
 
@@ -32245,7 +32519,10 @@ CREATE OR REPLACE FUNCTION "public"."is_staff"("required_role" "public"."staff_r
       join public.profiles on profiles.id = holders.user_id and profiles.deleted_at is null
       where holders.user_id = (select auth.uid())
     )
-  );
+  )
+  -- An account on the staff domain is staff with no role at all (S1-E2-07c): it gets the
+  -- view-only default areas in staff_may() and nothing else.
+  or (required_role is null and public.is_staff_domain_account((select auth.uid())));
 $$;
 
 
@@ -32253,6 +32530,61 @@ ALTER FUNCTION "public"."is_staff"("required_role" "public"."staff_role") OWNER 
 
 
 COMMENT ON FUNCTION "public"."is_staff"("required_role" "public"."staff_role") IS 'True when the signed-in user holds the role (any role when null) (architecture 1.8.3).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."is_staff_account"("account_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (select 1 from public.staff_roles where staff_roles.user_id = account_id)
+    or public.is_staff_domain_account(account_id);
+$$;
+
+
+ALTER FUNCTION "public"."is_staff_account"("account_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_staff_account"("account_id" "uuid") IS 'Internal: whether an account holds a staff role or is staff by its address (S1-E2-07c).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."is_staff_domain_account"("account_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1
+    from public.profiles
+    join auth.users on users.id = profiles.id
+    where profiles.id = account_id
+      and profiles.deleted_at is null
+      and (profiles.is_staff_account or public.is_staff_email(users.email))
+  );
+$$;
+
+
+ALTER FUNCTION "public"."is_staff_domain_account"("account_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_staff_domain_account"("account_id" "uuid") IS 'Internal: whether an account is staff by its address or was made by the staff sign-in (S1-E2-07c).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."is_staff_email"("email" "text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(
+    right(lower(trim(email)), length(public.staff_email_domain()) + 1) = '@' || public.staff_email_domain(),
+    false);
+$$;
+
+
+ALTER FUNCTION "public"."is_staff_email"("email" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_staff_email"("email" "text") IS 'Whether an address is on the staff domain (the Vault secret staff_email_domain); false when none is set (S1-E2-07c).';
 
 
 
@@ -37589,10 +37921,17 @@ CREATE OR REPLACE FUNCTION "public"."my_premium"() RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
+declare
+  pro record;
 begin
+  -- Step 1: signed in.
   if auth.uid() is null then
     raise exception 'Sign in to see premium.' using errcode = 'insufficient_privilege';
   end if;
+  -- Step 2: the member's Pro, while it lasts.
+  select profiles.pro_until, profiles.pro_reason into pro
+  from public.profiles where profiles.id = (select auth.uid()) and profiles.pro_until > now();
+  -- Step 3: the answer.
   return jsonb_build_object(
     'openToAll', coalesce((public.setting_value('premium_open_to_all'))::boolean, false),
     'features', jsonb_build_object(
@@ -37600,7 +37939,9 @@ begin
       'atlas_pdf', public.can_use_premium('atlas_pdf'),
       'story_stats_deep', public.can_use_premium('story_stats_deep'),
       'atlas_unlimited', public.can_use_premium('atlas_unlimited')),
-    'freeLimits', public.setting_value('premium_free_limits'));
+    'freeLimits', public.setting_value('premium_free_limits'),
+    'proUntil', pro.pro_until,
+    'proReason', pro.pro_reason);
 end;
 $$;
 
@@ -38759,24 +39100,20 @@ CREATE OR REPLACE FUNCTION "public"."network_ads_barred"("context" "jsonb") RETU
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  -- Gate 1: a story labelled Erotica, that is one of its genres is an 18+ genre.
+  -- The one gate: a story labelled Erotica, that is one of its genres is an 18+ genre.
   select exists (
-      select 1
-      from public.stories
-      join public.genres on genres.slug = any(stories.genre_slugs)
-      where stories.slug = context ->> 'story_slug'
-        and genres.minimum_rating = '18_plus')
-    -- Gate 2: a reader under 16. A signed-out visitor's band is unknown and isn't barred here
-    -- (the app shows ads to signed-in readers only); a member whose age isn't known is.
-    or public.age_band() in ('under_13', '13_to_15')
-    or (auth.uid() is not null and public.age_band() = 'unknown');
+    select 1
+    from public.stories
+    join public.genres on genres.slug = any(stories.genre_slugs)
+    where stories.slug = context ->> 'story_slug'
+      and genres.minimum_rating = '18_plus');
 $$;
 
 
 ALTER FUNCTION "public"."network_ads_barred"("context" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."network_ads_barred"("context" "jsonb") IS 'Internal: no network ads on a story with an 18+ (erotica) genre, or for a reader under 16 or a member of unknown age (Robert, 27 Nov 2026).';
+COMMENT ON FUNCTION "public"."network_ads_barred"("context" "jsonb") IS 'Internal: no network ads on a story with an 18+ (erotica) genre; every reader may see non-personalised ads otherwise (Robert, 2 Dec 2026; replaces the under-16 bar of 27 Nov 2026).';
 
 
 
@@ -40082,6 +40419,34 @@ COMMENT ON FUNCTION "public"."onboarding_topics"("wanted_language" "text") IS 'T
 
 
 
+CREATE OR REPLACE FUNCTION "public"."one_saved_view_is_valid"("saved_view" "jsonb") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select case when jsonb_typeof(saved_view) <> 'object' then false else
+    -- Step 1: an id the page made, and a name the person typed.
+    coalesce(saved_view ->> 'id' ~ '^[a-z0-9-]{1,40}$', false)
+    and length(coalesce(saved_view ->> 'name', '')) between 1 and 60
+    -- Step 2: the filters are an object; CASE keeps the object steps off anything else.
+    and case when jsonb_typeof(saved_view -> 'filters') is distinct from 'object' then false else
+      (select count(*) from jsonb_object_keys(saved_view -> 'filters')) <= 20
+      and coalesce((
+        select bool_and(filter.key ~ '^[a-zA-Z0-9_]{1,40}$'
+          and jsonb_typeof(filter.value) = 'string'
+          and length(filter.value #>> '{}') <= 100)
+        from jsonb_each(saved_view -> 'filters') as filter), true)
+    end
+  end;
+$_$;
+
+
+ALTER FUNCTION "public"."one_saved_view_is_valid"("saved_view" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."one_saved_view_is_valid"("saved_view" "jsonb") IS 'Internal: true when one saved staff list view has the shape the list pages write (S1-E11-54).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."open_data_request_parent_copy"("token" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -41064,6 +41429,23 @@ ALTER FUNCTION "public"."picture_state_json"("picture" "public"."picture_checks"
 
 
 COMMENT ON FUNCTION "public"."picture_state_json"("picture" "public"."picture_checks") IS 'Internal: a picture''s state and, when the caller may read it, its file (S1-E10-05).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."pinned_staff_pages_are_valid"("pinned" "text"[]) RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select coalesce(bool_and(pin ~ '^/staff/[a-z0-9/-]{1,113}$'), true)
+    and count(*) = count(distinct pin)
+  from unnest(pinned) as pin;
+$_$;
+
+
+ALTER FUNCTION "public"."pinned_staff_pages_are_valid"("pinned" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."pinned_staff_pages_are_valid"("pinned" "text"[]) IS 'Internal: true when every pinned page is a plain staff address, each once (S1-E11-42).';
 
 
 
@@ -43163,6 +43545,40 @@ COMMENT ON FUNCTION "public"."purge_old_reading_minutes"() IS 'Job step: deletes
 
 
 
+CREATE OR REPLACE FUNCTION "public"."purge_old_staff_recent_records"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  forgotten integer := 0;
+begin
+  -- Step 1: count what is about to go, for the retention log.
+  select coalesce(sum(jsonb_array_length(preferences.recent_records) - (
+      select count(*) from jsonb_array_elements(preferences.recent_records) as entry
+      where (entry ->> 'at')::timestamptz >= now() - interval '30 days')), 0)
+    into forgotten
+  from public.staff_preferences as preferences;
+  -- Step 2: keep only the records from the last 30 days, in their order.
+  update public.staff_preferences
+  set recent_records = (
+    select coalesce(jsonb_agg(entry order by position), '[]'::jsonb)
+    from jsonb_array_elements(staff_preferences.recent_records) with ordinality as listed (entry, position)
+    where (entry ->> 'at')::timestamptz >= now() - interval '30 days')
+  where exists (
+    select 1 from jsonb_array_elements(staff_preferences.recent_records) as entry
+    where (entry ->> 'at')::timestamptz < now() - interval '30 days');
+  return forgotten;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."purge_old_staff_recent_records"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."purge_old_staff_recent_records"() IS 'Job: forgets staff recent records older than 30 days; run by run_retention_jobs() (S1-E11-42).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."purge_old_staff_records"() RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -43930,20 +44346,16 @@ CREATE OR REPLACE FUNCTION "public"."reader_rail_ad"("context" "jsonb" DEFAULT '
 declare
   clean_context jsonb := coalesce(context, '{}'::jsonb);
 begin
-  -- Step 1: a signed-out visitor never sees an ad (G7e), so the rails stay empty for them.
-  if auth.uid() is null then
-    return null;
-  end if;
-  -- Step 2: the rails are the network's only, so nothing until AdSense is on and set up.
+  -- Step 1: the rails are the network's only, so nothing until AdSense is on and set up.
   if not public.ad_network_is_ready() then
     return null;
   end if;
-  -- Step 3: the same bars as every other ad: class spaces and class-only stories (Q70), Erotica
-  -- and readers under 16 or of unknown age (network_ads_barred()).
+  -- Step 2: the same bars as every other ad: class spaces, class-only stories and ad-free
+  -- readers (ads_are_barred()), and Erotica (network_ads_barred()).
   if public.ads_are_barred(clean_context) or public.network_ads_barred(clean_context) then
     return null;
   end if;
-  -- Step 4: the account and the ad unit, and nothing about the reader.
+  -- Step 3: the account and the ad unit, and nothing about the reader.
   return jsonb_build_object('key', 'network', 'label', 'ad', 'kind', 'network',
     'page_slug', null, 'title_ro', null, 'title_en', null,
     'publisher_id', public.setting_value('ad_network_publisher_id') #>> '{}',
@@ -43955,7 +44367,7 @@ $$;
 ALTER FUNCTION "public"."reader_rail_ad"("context" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") IS 'Public: the ad network''s ad for the wide reader''s two 160 x 600 rails, or null (WIDE-2).';
+COMMENT ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") IS 'Public: the ad network''s ad for the wide reader''s two 160 x 600 rails, or null; for visitors and members alike (WIDE-2; ADS, Robert, 2 Dec 2026).';
 
 
 
@@ -44244,6 +44656,29 @@ ALTER FUNCTION "public"."receive_support_email"("payload" "text", "signature" "t
 
 
 COMMENT ON FUNCTION "public"."receive_support_email"("payload" "text", "signature" "text") IS 'Saves an email to the support inbox, signed by our server, in its ticket or a new one (S1-E11-13 criteria 1, 3 and 7).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."recent_staff_records_are_valid"("records" "jsonb") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_typeof(records) = 'array'
+    and jsonb_array_length(records) <= 8
+    and coalesce((
+      select bool_and(
+        jsonb_typeof(entry) = 'object'
+        and entry ->> 'kind' in ('account', 'case', 'story', 'ticket', 'data_request', 'mail')
+        and length(coalesce(entry ->> 'id', '')) between 1 and 64
+        and jsonb_typeof(entry -> 'at') = 'string')
+      from jsonb_array_elements(records) as entry), true);
+$$;
+
+
+ALTER FUNCTION "public"."recent_staff_records_are_valid"("records" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."recent_staff_records_are_valid"("records" "jsonb") IS 'Internal: true when a recent records list has the shape remember_staff_record() writes (S1-E11-42).';
 
 
 
@@ -44716,6 +45151,38 @@ ALTER FUNCTION "public"."record_retention_run"("run_job_name" "text", "removed_c
 
 
 COMMENT ON FUNCTION "public"."record_retention_run"("run_job_name" "text", "removed_count" integer) IS 'Internal: records how many rows one clean-up removed (S1-E13-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."record_sections_are_valid"("sections" "jsonb") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select jsonb_typeof(sections) = 'object'
+    and coalesce((
+      select bool_and(
+        -- Step 1: each key is a kind of record page (story S1-E11-48's list).
+        kind.key in ('account', 'case', 'story', 'data_request', 'ticket', 'mail', 'contest',
+          'campaign')
+        -- Step 2: each kind holds an object; CASE makes sure the object steps below never run on
+        -- anything else (SQL doesn't promise to stop an AND early).
+        and case when jsonb_typeof(kind.value) <> 'object' then false else
+          -- Step 3: a page has a handful of sections; 20 leaves room without letting it grow.
+          (select count(*) from jsonb_object_keys(kind.value)) <= 20
+          -- Step 4: each section name is short and plain, and each value is open or closed.
+          and coalesce((
+            select bool_and(section.key ~ '^[a-z0-9_]{1,40}$'
+              and jsonb_typeof(section.value) = 'boolean')
+            from jsonb_each(kind.value) as section), true)
+        end)
+      from jsonb_each(sections) as kind), true);
+$_$;
+
+
+ALTER FUNCTION "public"."record_sections_are_valid"("sections" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."record_sections_are_valid"("sections" "jsonb") IS 'Internal: true when a remembered set of open record page sections has the shape the staff record pages write (S1-E11-48).';
 
 
 
@@ -46161,6 +46628,46 @@ COMMENT ON FUNCTION "public"."remember_place"("place_kind" "public"."remembered_
 
 
 
+CREATE OR REPLACE FUNCTION "public"."remember_staff_record"("record_kind" "text", "record_id" "text") RETURNS "void"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  opened jsonb := jsonb_build_object('kind', record_kind, 'id', record_id, 'at', now());
+begin
+  -- Step 1: only staff in a staff session keep a recent list (the policies say so too, but a
+  -- plain refusal is clearer than an empty update).
+  if not (public.is_staff() and public.is_staff_session()) then
+    raise exception 'Only staff in a staff session keep recent records.'
+      using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: start the caller's row if this is their first record or pin.
+  insert into public.staff_preferences (user_id, recent_records)
+  values ((select auth.uid()), jsonb_build_array(opened))
+  on conflict (user_id) do update
+    -- Step 3: the new record first, the same record further down dropped, 8 at most.
+    set recent_records = (
+      select coalesce(jsonb_agg(entry order by position), '[]'::jsonb)
+      from (
+        select entry, position
+        from jsonb_array_elements(jsonb_build_array(opened) || staff_preferences.recent_records)
+          with ordinality as listed (entry, position)
+        where position = 1
+          or not (entry ->> 'kind' = record_kind and entry ->> 'id' = record_id)
+        order by position
+        limit 8
+      ) as kept);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."remember_staff_record"("record_kind" "text", "record_id" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."remember_staff_record"("record_kind" "text", "record_id" "text") IS 'Staff: puts an opened record (kind and ID only) at the top of the caller''s recent list, 8 at most (S1-E11-42).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."removal_order_log_rows"() RETURNS SETOF "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -46852,6 +47359,12 @@ begin
   -- Step 1: signed in, whatever the account's state.
   if reporter_id is null then
     raise exception 'Log in to report something.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 1a: staff report and act only on the staff site; on the main site they read
+  -- (Robert, 1 Dec 2026; S1-E2-07c).
+  if public.is_staff_account(reporter_id) then
+    raise exception 'Staff accounts act on the staff site, not here.'
+      using errcode = 'insufficient_privilege', hint = 'staff_account';
   end if;
   -- Step 1b: a paused reporter waits (S1-E10-06, Q83).
   pause := public.active_sanction(reporter_id, 'reporting_pause');
@@ -49079,7 +49592,8 @@ begin
     'purge_unconfirmed_accounts', 'purge_expired_exports', 'purge_deleted_pictures',
     'purge_old_staff_records', 'purge_old_audit_log', 'fold_old_daily_totals',
     'purge_abuse_image_evidence', 'blank_old_scrambled_ips',
-    'purge_old_reading_minutes', 'purge_class_certificate_names', 'purge_class_points']
+    'purge_old_reading_minutes', 'purge_class_certificate_names', 'purge_class_points',
+    'purge_old_staff_recent_records']
   loop
     execute format('select public.%I()', job_name) into removed_count;
     perform public.record_retention_run(job_name, removed_count);
@@ -49913,6 +50427,33 @@ ALTER FUNCTION "public"."save_reading_settings"("wanted_font" "public"."reading_
 
 
 COMMENT ON FUNCTION "public"."save_reading_settings"("wanted_font" "public"."reading_font", "wanted_text_size" smallint, "wanted_line_spacing" "public"."reading_line_spacing", "wanted_line_width" "public"."reading_line_width", "wanted_paper" "public"."reading_paper", "wanted_night_by_clock" boolean, "wanted_night_from" time without time zone, "wanted_night_until" time without time zone, "wanted_reading_ruler" boolean, "wanted_time_left" "text", "wanted_side_panel" boolean) IS 'Keeps the caller''s reading settings for every device (S1-E4-02; IDEAS-1 part a; CALM-5 time_left; BOOKS B04 paper; WIDE-1 side_panel).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."saved_views_are_valid"("views" "jsonb") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_typeof(views) = 'object'
+    and coalesce((
+      select bool_and(
+        -- Step 1: each key is a staff list that offers views.
+        list.key in ('queue', 'accounts', 'stories', 'tickets', 'data_requests', 'mail')
+        -- Step 2: each list holds at most 20 views, each of the right shape.
+        and case when jsonb_typeof(list.value) <> 'array' then false else
+          jsonb_array_length(list.value) <= 20
+          and coalesce((
+            select bool_and(public.one_saved_view_is_valid(saved_view))
+            from jsonb_array_elements(list.value) as saved_view), true)
+        end)
+      from jsonb_each(views) as list), true);
+$$;
+
+
+ALTER FUNCTION "public"."saved_views_are_valid"("views" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."saved_views_are_valid"("views" "jsonb") IS 'Internal: true when a staff member''s saved list views have the shape the list pages write (S1-E11-54).';
 
 
 
@@ -54312,6 +54853,7 @@ CREATE OR REPLACE FUNCTION "public"."sign_up_rule_of"("message" "text") RETURNS 
     when message like '%market rules%' then 'market'
     when message like '%username%' or message like '%profiles_handle%' then 'username'
     when message like '%invit%' then 'invite'
+    when message like '%staff rules%' then 'staff'
     else 'terms'
   end;
 $$;
@@ -54561,6 +55103,9 @@ CREATE OR REPLACE FUNCTION "public"."sitemap_entries"() RETURNS TABLE("path" "te
     select '/spaces/' || spaces.slug, spaces.updated_at::date
     from public.spaces
     where public.space_is_searchable(spaces.id)
+    union all
+    -- Step 11 (GUIDES-3): the writing guides, with the Guides home, their areas and their authors.
+    select listed.path, listed.changed_on from public.sitemap_guide_entries() as listed
   );
 $$;
 
@@ -54622,6 +55167,50 @@ ALTER FUNCTION "public"."sitemap_files"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."sitemap_files"() IS 'The sitemap index: one {page, changed_on} per sitemap file (SITEMAP-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."sitemap_guide_entries"() RETURNS TABLE("path" "text", "changed_on" "date")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with places as (
+    select '/' || lower(listed.country_code) || '/' || spoken.language_code as prefix,
+      spoken.language_code
+    from public.website_places() as listed
+    cross join unnest(listed.listed_languages) as spoken (language_code)
+  ),
+  areas as (
+    select distinct live.entry_key from public.cms_live_versions('guide_area') as live
+    where live.entry_key <> 'home'
+  ),
+  listed_guides as (
+    -- Each guide written in the place's language, in a live area, not hidden from search engines.
+    select places.prefix, live.entry_key, live.content ->> 'area' as area_key,
+      live.content ->> 'author' as author_key, live.show_from
+    from places
+    join public.cms_live_versions('guide') as live on live.language_code = places.language_code
+    join areas on areas.entry_key = live.content ->> 'area'
+    where (live.content -> 'search' -> 'hidden') is distinct from 'true'::jsonb
+  )
+  select prefix || '/guides/' || area_key || '/' || entry_key, show_from from listed_guides
+  union all
+  select prefix || '/guides/' || area_key, max(show_from) from listed_guides group by prefix, area_key
+  union all
+  select prefix || '/guides/authors/' || author_key, max(show_from)
+  from listed_guides
+  where exists (select 1 from public.cms_live_versions('guide_author') as authors
+                where authors.entry_key = listed_guides.author_key)
+  group by prefix, author_key
+  union all
+  select prefix || '/guides', max(show_from) from listed_guides group by prefix;
+$$;
+
+
+ALTER FUNCTION "public"."sitemap_guide_entries"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."sitemap_guide_entries"() IS 'Internal: the writing guides'' addresses for the sitemap, in each language they are written in (GUIDES-3).';
 
 
 
@@ -56218,8 +56807,8 @@ begin
       using errcode = 'insufficient_privilege';
   end if;
 
-  -- Step 2: moderation: reports waiting for a decision, those past their deadline, and the
-  -- pictures waiting for a reviewer (the same cases admin_pictures_to_check() lists, counted
+  -- Step 2: moderation: reports waiting for a decision, those past their deadline, the
+  -- pictures waiting for a reviewer and the removal orders still open (the same cases admin_pictures_to_check() lists, counted
   -- here without opening any file).
   if public.staff_may('moderation', 'view') then
     numbers := numbers || jsonb_build_object('moderation', jsonb_build_object(
@@ -56232,7 +56821,14 @@ begin
       'pictures', (select count(*) from public.cases
         join public.picture_checks as picture on picture.id = cases.item_id
         where cases.item_type = 'picture' and cases.status = 'open' and not cases.is_safeguarding
-          and cases.source in ('picture_review', 'picture_check') and picture.status = 'held')));
+          and cases.source in ('picture_review', 'picture_check') and picture.status = 'held'),
+      -- Removal orders still open (S1-E10-09). They are already counted in "waiting"; the side
+      -- menu needs them apart, to open the Safety group and show its number in the warning colour
+      -- on every staff page (S1-E11-41). Every moderator sees these cases in the queue anyway, so
+      -- the count tells them nothing new.
+      'removalOrders', (select count(*) from public.cases
+        where cases.status = 'open' and cases.source = 'authority_order'
+          and (not cases.is_safeguarding or may_see_safeguarding))));
   end if;
 
   -- Step 3: appeals waiting for a second moderator (S1-E10-07).
@@ -56304,6 +56900,22 @@ COMMENT ON FUNCTION "public"."staff_dashboard"() IS 'Staff: the admin front page
 
 
 
+CREATE OR REPLACE FUNCTION "public"."staff_default_view_areas"() RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select array['classics', 'contests', 'featured', 'guides', 'interface_text', 'landing_pages',
+    'metrics', 'safety_contacts', 'settings', 'sponsors', 'website_cms'];
+$$;
+
+
+ALTER FUNCTION "public"."staff_default_view_areas"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."staff_default_view_areas"() IS 'Internal: the areas without personal data that staff-domain accounts view by default (S1-E2-07c).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."staff_email_domain"() RETURNS "text"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -56319,6 +56931,42 @@ ALTER FUNCTION "public"."staff_email_domain"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."staff_email_domain"() IS 'Internal: the staff Google Workspace domain from the Vault secret staff_email_domain, or null while it isn''t set (S1-E2-07b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."staff_handle_for"("email" "text") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  suffix text := coalesce(public.setting_value('staff_handle_suffix') #>> '{}', '');
+  first_name text;
+  candidate text;
+  attempt integer := 1;
+begin
+  -- Step 1: the first name from the address, plain letters and digits only.
+  first_name := regexp_replace(lower(split_part(email, '@', 1)), '[._+-].*$', '');
+  first_name := left(regexp_replace(first_name, '[^a-z0-9]', '', 'g'), 20);
+  if char_length(first_name) < 2 then
+    first_name := 'staff';
+  end if;
+
+  -- Step 2: the first free name, compared by look-alike form as every username is.
+  candidate := first_name || suffix;
+  while exists (select 1 from public.profiles
+                where profiles.handle_skeleton = public.username_skeleton(candidate)) loop
+    attempt := attempt + 1;
+    candidate := first_name || attempt::text || suffix;
+  end loop;
+  return candidate;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."staff_handle_for"("email" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."staff_handle_for"("email" "text") IS 'Internal: a new staff account''s username, first name plus the staff ending (S1-E2-07c).';
 
 
 
@@ -56385,6 +57033,13 @@ CREATE OR REPLACE FUNCTION "public"."staff_may"("target_area" "text", "wanted_ac
           and (wanted_access = 'view' or custom_areas.access = 'act')
       )
     )
+    -- The default for every account on the staff domain: view-only, and only in areas without
+    -- personal data (Robert, 1 Dec 2026, decision card 10:16 UTC; S1-E2-07c).
+    or (
+      wanted_access = 'view'
+      and target_area = any (public.staff_default_view_areas())
+      and public.is_staff_domain_account((select auth.uid()))
+    )
   );
 $$;
 
@@ -56393,6 +57048,187 @@ ALTER FUNCTION "public"."staff_may"("target_area" "text", "wanted_access" "text"
 
 
 COMMENT ON FUNCTION "public"."staff_may"("target_area" "text", "wanted_access" "text") IS 'True when the caller''s staff role (and permission) or custom role allows the area and the session is a staff session (architecture 1.8.3, S1-E2-07a, S1-E11-33).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."staff_recent_record_label"("record_kind" "text", "id_text" "text", "is_row_id" boolean) RETURNS TABLE("kind" "text", "record_id" "text", "label" "text", "detail" "text", "area" "text")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select 'account', profiles.id::text, '@' || coalesce(profiles.handle, ''),
+         coalesce(profiles.pen_name, ''), 'users'
+  from public.profiles
+  where record_kind = 'account' and profiles.id = (case when is_row_id then id_text::uuid end)
+    and public.staff_may('users', 'view')
+  union all
+  select 'case', cases.id::text, cases.reference, cases.status::text, 'moderation'
+  from public.cases
+  where record_kind = 'case' and cases.id = (case when is_row_id then id_text::uuid end)
+    and public.may_see_case(cases.is_safeguarding)
+  union all
+  select 'story', stories.id::text, stories.title, '', 'stories'
+  from public.stories
+  where record_kind = 'story' and stories.id = (case when is_row_id then id_text::uuid end)
+    and public.staff_may('stories', 'view')
+  union all
+  select 'ticket', support_tickets.number::text, support_tickets.subject,
+         '#' || support_tickets.number::text, 'support_tickets'
+  from public.support_tickets
+  where record_kind = 'ticket' and support_tickets.number::text = id_text
+    and public.staff_may('support_tickets', 'view')
+  union all
+  select 'data_request', data_requests.id::text, data_requests.reference,
+         data_requests.request_type::text, 'data_requests'
+  from public.data_requests
+  where record_kind = 'data_request' and data_requests.id = (case when is_row_id then id_text::uuid end)
+    and public.staff_may('data_requests', 'view')
+  union all
+  select 'mail', threads.reference, threads.subject, threads.reference, 'moderation'
+  from public.moderator_mail_threads as threads
+  where record_kind = 'mail' and threads.reference = id_text
+    and public.staff_may('moderation', 'view');
+$$;
+
+
+ALTER FUNCTION "public"."staff_recent_record_label"("record_kind" "text", "id_text" "text", "is_row_id" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."staff_recent_record_label"("record_kind" "text", "id_text" "text", "is_row_id" boolean) IS 'Internal: one recent record''s label for admin_staff_recent_records(), when the caller may open it (S1-E11-43).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."staff_search_accounts_of"("wanted" "text") RETURNS TABLE("kind" "text", "record_id" "text", "label" "text", "detail" "text", "area" "text", "is_exact" boolean)
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  lowered text := lower(wanted);
+  is_email boolean := lowered ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$';
+  is_user_id boolean := lowered ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';
+  -- The username form of the words; a skeleton under 2 characters matches no username.
+  skeleton text := public.username_skeleton(btrim(wanted, ' @'));
+  found_count integer := 0;
+  found record;
+begin
+  -- Step 1: a whole email address finds at most one account, by the exact address.
+  if is_email then
+    for found in
+      select profiles.id, profiles.handle, users.email
+      from public.profiles join auth.users on users.id = profiles.id
+      where lower(users.email) = lowered
+      limit 1
+    loop
+      found_count := found_count + 1;
+      -- The read is logged naming the account, never the address (architecture 1.8.3).
+      perform public.log_staff_action('sensitive_read.account_found_by_email', 'profiles',
+        found.id::text, found.id);
+      return query select 'account'::text, found.id::text, '@' || coalesce(found.handle, ''),
+        public.mask_email(found.email), 'users'::text, true;
+    end loop;
+    -- Step 2: a search by email that found nobody is logged too: the search itself is the read.
+    if found_count = 0 then
+      perform public.log_staff_action('sensitive_read.email_search_no_match', 'profiles');
+    end if;
+    return;
+  end if;
+
+  -- Step 3: a user ID, then usernames from their start, then pen names containing the words.
+  return query
+    select 'account'::text, profiles.id::text, '@' || coalesce(profiles.handle, ''),
+           coalesce(profiles.pen_name, ''), 'users'::text,
+           is_user_id and profiles.id::text = lowered
+    from public.profiles
+    where (is_user_id and profiles.id::text = lowered)
+       or (char_length(skeleton) >= 2 and starts_with(profiles.handle_skeleton, skeleton))
+       or strpos(lower(coalesce(profiles.pen_name, '')), lowered) > 0
+    order by (is_user_id and profiles.id::text = lowered) desc, profiles.handle nulls last
+    limit 5;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."staff_search_accounts_of"("wanted" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."staff_search_accounts_of"("wanted" "text") IS 'Internal: the accounts group of admin_staff_search(), an email search masked and logged (S1-E11-43).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."staff_search_records_of"("wanted" "text") RETURNS TABLE("kind" "text", "record_id" "text", "label" "text", "detail" "text", "area" "text", "is_exact" boolean)
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  lowered text := lower(wanted);
+  is_row_id boolean := lowered ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';
+  ticket_number text := substring(wanted from '^#?([0-9]{1,18})$');
+begin
+  -- Step 1: cases by reference (R-2318, TCO-0001), safeguarding ones only with that permission.
+  if public.staff_may('moderation', 'view') then
+    return query
+      select 'case'::text, cases.id::text, cases.reference, cases.status::text, 'moderation'::text,
+             lower(cases.reference) = lowered
+      from public.cases
+      where starts_with(lower(cases.reference), lowered)
+        and public.may_see_case(cases.is_safeguarding)
+      order by lower(cases.reference) = lowered desc, cases.received_at desc
+      limit 5;
+  end if;
+  -- Step 2: stories by ID or title, with the writer's username.
+  if public.staff_may('stories', 'view') then
+    return query
+      select 'story'::text, stories.id::text, stories.title, '@' || coalesce(profiles.handle, ''),
+             'stories'::text, is_row_id and stories.id::text = lowered
+      from public.stories join public.profiles on profiles.id = stories.user_id
+      where (is_row_id and stories.id::text = lowered)
+         or strpos(lower(stories.title), lowered) > 0
+      order by (is_row_id and stories.id::text = lowered) desc, stories.updated_at desc
+      limit 5;
+  end if;
+  -- Step 3: support tickets by number (42 or #42) or subject.
+  if public.staff_may('support_tickets', 'view') then
+    return query
+      select 'ticket'::text, support_tickets.number::text, support_tickets.subject,
+             '#' || support_tickets.number::text, 'support_tickets'::text,
+             support_tickets.number::text = ticket_number
+      from public.support_tickets
+      where support_tickets.number::text = ticket_number
+         or strpos(lower(support_tickets.subject), lowered) > 0
+      order by support_tickets.number::text = ticket_number desc, support_tickets.last_message_at desc
+      limit 5;
+  end if;
+  -- Step 4: data requests by reference (D-000012).
+  if public.staff_may('data_requests', 'view') then
+    return query
+      select 'data_request'::text, data_requests.id::text, data_requests.reference,
+             data_requests.request_type::text, 'data_requests'::text,
+             lower(data_requests.reference) = lowered
+      from public.data_requests
+      where starts_with(lower(data_requests.reference), lowered)
+      order by lower(data_requests.reference) = lowered desc, data_requests.received_on desc
+      limit 5;
+  end if;
+  -- Step 5: appeals by reference, with the same safeguarding rule as their case.
+  if public.staff_may('appeals', 'view') then
+    return query
+      select 'appeal'::text, appeals.reference, appeals.reference, appeals.status::text,
+             'appeals'::text, lower(appeals.reference) = lowered
+      from public.appeals
+      join public.statements_of_reasons on statements_of_reasons.id = appeals.statement_id
+      left join public.cases on cases.id = statements_of_reasons.case_id
+      where starts_with(lower(appeals.reference), lowered)
+        and public.may_see_case(coalesce(cases.is_safeguarding, false))
+      order by lower(appeals.reference) = lowered desc, appeals.created_at desc
+      limit 5;
+  end if;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."staff_search_records_of"("wanted" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."staff_search_records_of"("wanted" "text") IS 'Internal: the cases, stories, tickets, data requests and appeals groups of admin_staff_search() (S1-E11-43).';
 
 
 
@@ -56433,6 +57269,75 @@ ALTER FUNCTION "public"."staff_signed_in_recently"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."staff_signed_in_recently"() IS 'True when the person signed in within staff_fresh_sign_in_minutes, from the token''s amr claim (S1-E11-01).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."staff_today"() RETURNS TABLE("kind" "text", "record_id" "text", "label" "text", "detail" "text", "deadline_at" timestamp with time zone, "waiting_since" timestamp with time zone, "action" "text", "is_removal_order" boolean)
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: only a live staff session sees the list (architecture 1.8.1).
+  if not public.is_staff_session() then
+    raise exception 'Only staff in a staff session can see Today.'
+      using errcode = 'insufficient_privilege';
+  end if;
+
+  -- Step 2: moderation rows, only for those who may act on moderation.
+  -- Step 3: every other area, each checked on its own inside the helper.
+  return query
+    select items.*
+    from (
+      select * from public.today_moderation_items() where public.staff_may('moderation', 'act')
+      union all
+      select * from public.today_people_items()
+    ) as items
+    order by items.is_removal_order desc, items.deadline_at asc nulls last,
+      items.waiting_since asc
+    limit 50;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."staff_today"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."staff_today"() IS 'The Needs you list on /staff: waiting items from the areas the caller can act on, soonest deadline first, at most 50 (S1-E11-44).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."staff_today_last_closed"() RETURNS timestamp with time zone
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: only a live staff session may ask (architecture 1.8.1).
+  if not public.is_staff_session() then
+    raise exception 'Only staff in a staff session can see Today.'
+      using errcode = 'insufficient_privilege';
+  end if;
+
+  -- Step 2: the latest close in each area the caller may act on; greatest() skips nulls.
+  return greatest(
+    (select max(cases.decided_at) from public.cases
+      where public.staff_may('moderation', 'act') and public.may_see_case(cases.is_safeguarding)),
+    (select max(appeals.decided_at) from public.appeals where public.staff_may('appeals', 'act')),
+    (select max(coalesce(tickets.solved_at, tickets.closed_at)) from public.support_tickets as tickets
+      where public.staff_may('support_tickets', 'act')),
+    (select max(checks.decided_at) from public.manual_age_checks as checks
+      where public.staff_may('users', 'act')),
+    (select max(requests.closed_at) from public.data_requests as requests
+      where public.staff_may('data_requests', 'act')),
+    (select max(checks.decided_at) from public.teacher_checks as checks
+      where public.staff_may('schools', 'act')));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."staff_today_last_closed"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."staff_today_last_closed"() IS 'When an item in the caller''s staff areas was last closed, for the empty Today list (S1-E11-44).';
 
 
 
@@ -58858,6 +59763,26 @@ COMMENT ON FUNCTION "public"."story_matches_search"("target" "public"."stories",
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_missing_parts"("story_slug" "text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- Step 1: the story only when this caller may open it; then its missing parts in order.
+  select coalesce(jsonb_agg(
+           jsonb_build_object('after_position', parts.after_position, 'title', parts.title)
+           order by parts.after_position, parts.sequence), '[]'::jsonb)
+  from public.reader_visible_story_anywhere(story_slug) as story
+  join public.story_missing_parts as parts on parts.story_id = story.id;
+$$;
+
+
+ALTER FUNCTION "public"."story_missing_parts"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_missing_parts"("story_slug" "text") IS 'The parts of a classic not in the library, in order, for anyone who may open the story (B21, B22).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_more_signals"() RETURNS TABLE("story_id" "uuid", "follows" double precision, "finish_points" double precision, "growth" double precision)
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -61091,6 +62016,93 @@ COMMENT ON FUNCTION "public"."tier_rank"("target_tier" "public"."case_tier") IS 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."today_moderation_items"() RETURNS TABLE("kind" "text", "record_id" "text", "label" "text", "detail" "text", "deadline_at" timestamp with time zone, "waiting_since" timestamp with time zone, "action" "text", "is_removal_order" boolean)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- Step 1: open cases and held pictures, the same rows the queue and staff_dashboard() count.
+  select
+    case when cases.item_type = 'picture' then 'picture' else 'case' end,
+    cases.id::text,
+    cases.reference,
+    public.reportable_item_summary(cases.item_type, cases.item_id),
+    cases.deadline_at,
+    cases.received_at,
+    case
+      when cases.claimed_by_user_id is null
+        or cases.claimed_at < now() - make_interval(mins =>
+          coalesce((public.setting_value('case_claim_minutes'))::text::integer, 60))
+        then 'claim'
+      else 'open'
+    end,
+    cases.source = 'authority_order'
+  from public.cases
+  where cases.status = 'open'
+    and public.may_see_case(cases.is_safeguarding)
+  union all
+  -- Step 2: moderator mail still open (S1-E10-11), unassigned or assigned to the caller.
+  select 'mail', threads.reference, threads.reference, threads.subject, null::timestamptz,
+    threads.last_message_at, 'open', false
+  from public.moderator_mail_threads as threads
+  where threads.status = 'open'
+    and (threads.assigned_to_user_id is null or threads.assigned_to_user_id = auth.uid());
+$$;
+
+
+ALTER FUNCTION "public"."today_moderation_items"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."today_moderation_items"() IS 'Internal: the moderation rows of the Today list (cases, pictures, removal orders, mail); S1-E11-44.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."today_people_items"() RETURNS TABLE("kind" "text", "record_id" "text", "label" "text", "detail" "text", "deadline_at" timestamp with time zone, "waiting_since" timestamp with time zone, "action" "text", "is_removal_order" boolean)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- Step 1: appeals waiting for a second moderator (S1-E10-07); safeguarding stays hidden.
+  select 'appeal', appeals.reference, appeals.reference, null::text, null::timestamptz,
+    appeals.created_at, 'open', false
+  from public.appeals
+  join public.statements_of_reasons on statements_of_reasons.id = appeals.statement_id
+  left join public.cases on cases.id = statements_of_reasons.case_id
+  where appeals.status = 'open' and public.staff_may('appeals', 'act')
+    and public.may_see_case(coalesce(cases.is_safeguarding, false))
+  union all
+  -- Step 2: support tickets that still need the team (S1-E11-13), never marked spam.
+  select 'ticket', tickets.number::text, '#' || tickets.number, tickets.subject, null,
+    tickets.created_at, 'open', false
+  from public.support_tickets as tickets
+  where tickets.status in ('new', 'open') and not tickets.is_spam
+    and public.staff_may('support_tickets', 'act')
+  union all
+  -- Step 3: manual age checks waiting for staff (S1-E2-08b). No year of birth here.
+  select 'age_check', checks.id::text, null, null, null, checks.created_at, 'open', false
+  from public.manual_age_checks as checks
+  where checks.status = 'open' and public.staff_may('users', 'act')
+  union all
+  -- Step 4: data requests still open, with their legal deadline (S1-E11-09).
+  select 'data_request', requests.id::text, requests.reference, requests.request_type::text,
+    (coalesce(requests.extended_to, requests.due_on) + 1)::timestamp
+      at time zone 'Europe/Bucharest',
+    requests.created_at, 'open', false
+  from public.data_requests as requests
+  where requests.state = 'open' and public.staff_may('data_requests', 'act')
+  union all
+  -- Step 5: teacher checks waiting for staff (S1-E2-11). No proof or school address here.
+  select 'teacher_check', checks.id::text, null, null, null, checks.created_at, 'open', false
+  from public.teacher_checks as checks
+  where checks.status = 'waiting_for_staff' and public.staff_may('schools', 'act');
+$$;
+
+
+ALTER FUNCTION "public"."today_people_items"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."today_people_items"() IS 'Internal: the appeals, support, age check, data request and teacher check rows of the Today list; S1-E11-44.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."topic_follow_state"("topic_kind" "text", "topic_key" "text") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -62406,6 +63418,34 @@ ALTER FUNCTION "public"."use_sign_up_invite"("code" "text", "new_user_id" "uuid"
 
 
 COMMENT ON FUNCTION "public"."use_sign_up_invite"("code" "text", "new_user_id" "uuid") IS 'Internal: uses a platform invite, or a class code that also joins the class, at sign-up (S1-E11-17, IDEAS-3c).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."use_sign_up_invite_if_working"("code" "text", "new_user_id" "uuid") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: no code, or one that ended: sign-up goes on without it (nobody needs one now).
+  if nullif(btrim(coalesce(code, '')), '') is null or public.check_invite(code) <> 'valid' then
+    return false;
+  end if;
+  -- Step 2: the code works, so it is used the way it always was.
+  begin
+    perform public.use_sign_up_invite(code, new_user_id);
+  exception when check_violation then
+    -- Step 3: someone took the last place a moment ago; that part is undone and sign-up goes on.
+    return false;
+  end;
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."use_sign_up_invite_if_working"("code" "text", "new_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."use_sign_up_invite_if_working"("code" "text", "new_user_id" "uuid") IS 'Internal: while sign-up is open, uses a working code from a link and ignores one that ended (OPEN-SIGNUP).';
 
 
 
@@ -67663,6 +68703,43 @@ Per-person staff permissions (safeguarding, teacher checks, on call), ticked by 
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."staff_preferences" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "pinned_pages" "text"[] DEFAULT '{}'::"text"[] NOT NULL,
+    "recent_records" "jsonb" DEFAULT '[]'::"jsonb" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "queue_keys_on" boolean DEFAULT true NOT NULL,
+    "record_sections" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "saved_views" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    CONSTRAINT "staff_preferences_pins_are_staff_pages" CHECK ("public"."pinned_staff_pages_are_valid"("pinned_pages")),
+    CONSTRAINT "staff_preferences_recent_shape" CHECK ("public"."recent_staff_records_are_valid"("recent_records")),
+    CONSTRAINT "staff_preferences_record_sections_shape" CHECK ("public"."record_sections_are_valid"("record_sections")),
+    CONSTRAINT "staff_preferences_saved_views_shape" CHECK ("public"."saved_views_are_valid"("saved_views")),
+    CONSTRAINT "staff_preferences_six_pins" CHECK (("cardinality"("pinned_pages") <= 6))
+);
+
+
+ALTER TABLE "public"."staff_preferences" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."staff_preferences" IS 'kind: staff. One staff member''s side menu pins (at most 6), the last 8 records they opened, kind and ID only (recent records are forgotten after 30 days, S1-E11-42), whether the queue''s keyboard keys are on (S1-E11-46), which record page sections they keep open (S1-E11-48) and their own saved list views (S1-E11-54).';
+
+
+
+COMMENT ON COLUMN "public"."staff_preferences"."queue_keys_on" IS 'Whether the work queue''s one-letter keys (J, K, C, N, ?) are on for this staff member; WCAG 2.1.4 asks for a way to turn them off (S1-E11-46).';
+
+
+
+COMMENT ON COLUMN "public"."staff_preferences"."record_sections" IS 'Which folding sections of each kind of record page this staff member keeps open: {kind: {section: true|false}}; a missing section takes the page''s default (S1-E11-48).';
+
+
+
+COMMENT ON COLUMN "public"."staff_preferences"."saved_views" IS 'This staff member''s own named views of staff lists: {list: [{id, name, filters}]}, at most 20 a list; shared views live in the code (S1-E11-54).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."staff_role_areas" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "role" "public"."staff_role" NOT NULL,
@@ -67847,6 +68924,27 @@ COMMENT ON COLUMN "public"."story_marketing"."user_id" IS 'The writer''s user ID
 
 
 COMMENT ON COLUMN "public"."story_marketing"."own_details" IS 'kind: user_content. The writer''s own marketing details, in the order added: a list of { id, name (1 to 80 characters), text (up to 5,000) }; at most 12 (GAPS-2b).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."story_missing_parts" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "story_id" "uuid" NOT NULL,
+    "after_position" integer NOT NULL,
+    "sequence" integer NOT NULL,
+    "title" "text" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "story_missing_parts_after_position_check" CHECK (("after_position" >= 0)),
+    CONSTRAINT "story_missing_parts_sequence_check" CHECK (("sequence" >= 1)),
+    CONSTRAINT "story_missing_parts_title_check" CHECK ((("char_length"("btrim"("title")) >= 1) AND ("char_length"("btrim"("title")) <= 200)))
+);
+
+
+ALTER TABLE "public"."story_missing_parts" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."story_missing_parts" IS 'kind: platform. The parts of a classic collection that are not in the library, greyed out in their place in the contents (B21, B22; Robert, 1 Dec 2026).';
 
 
 
@@ -69789,6 +70887,16 @@ ALTER TABLE ONLY "public"."staff_permissions"
 
 
 
+ALTER TABLE ONLY "public"."staff_preferences"
+    ADD CONSTRAINT "staff_preferences_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."staff_preferences"
+    ADD CONSTRAINT "staff_preferences_user_id_key" UNIQUE ("user_id");
+
+
+
 ALTER TABLE ONLY "public"."staff_role_areas"
     ADD CONSTRAINT "staff_role_areas_one_row_per_role_and_area" UNIQUE ("role", "area");
 
@@ -69891,6 +70999,16 @@ ALTER TABLE ONLY "public"."story_likes"
 
 ALTER TABLE ONLY "public"."story_marketing"
     ADD CONSTRAINT "story_marketing_pkey" PRIMARY KEY ("story_id");
+
+
+
+ALTER TABLE ONLY "public"."story_missing_parts"
+    ADD CONSTRAINT "story_missing_parts_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."story_missing_parts"
+    ADD CONSTRAINT "story_missing_parts_story_id_after_position_sequence_key" UNIQUE ("story_id", "after_position", "sequence");
 
 
 
@@ -71443,6 +72561,10 @@ CREATE INDEX "story_marketing_user_id_fk_idx" ON "public"."story_marketing" USIN
 
 
 
+CREATE INDEX "story_missing_parts_story_order" ON "public"."story_missing_parts" USING "btree" ("story_id", "after_position", "sequence");
+
+
+
 CREATE INDEX "story_plan_acts_user_id_fk_idx" ON "public"."story_plan_acts" USING "btree" ("user_id");
 
 
@@ -72603,6 +73725,14 @@ CREATE OR REPLACE TRIGGER "staff_permissions_set_updated_at" BEFORE UPDATE ON "p
 
 
 
+CREATE OR REPLACE TRIGGER "staff_preferences_keep_user_id" BEFORE UPDATE ON "public"."staff_preferences" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('user_id');
+
+
+
+CREATE OR REPLACE TRIGGER "staff_preferences_set_updated_at" BEFORE UPDATE ON "public"."staff_preferences" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
 CREATE OR REPLACE TRIGGER "staff_role_areas_set_updated_at" BEFORE UPDATE ON "public"."staff_role_areas" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -72776,6 +73906,10 @@ CREATE OR REPLACE TRIGGER "story_marketing_refuse_user_id_change" BEFORE UPDATE 
 
 
 CREATE OR REPLACE TRIGGER "story_marketing_set_updated_at" BEFORE UPDATE ON "public"."story_marketing" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "story_missing_parts_set_updated_at" BEFORE UPDATE ON "public"."story_missing_parts" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
 
@@ -74741,6 +75875,11 @@ ALTER TABLE ONLY "public"."staff_permissions"
 
 
 
+ALTER TABLE ONLY "public"."staff_preferences"
+    ADD CONSTRAINT "staff_preferences_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."staff_roles"
     ADD CONSTRAINT "staff_roles_granted_by_user_id_fkey" FOREIGN KEY ("granted_by_user_id") REFERENCES "public"."profiles"("id");
 
@@ -74963,6 +76102,11 @@ ALTER TABLE ONLY "public"."story_marketing"
 
 ALTER TABLE ONLY "public"."story_marketing"
     ADD CONSTRAINT "story_marketing_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."story_missing_parts"
+    ADD CONSTRAINT "story_missing_parts_story_id_fkey" FOREIGN KEY ("story_id") REFERENCES "public"."stories"("id") ON DELETE CASCADE;
 
 
 
@@ -77049,6 +78193,33 @@ COMMENT ON POLICY "staff_permissions_select_roles" ON "public"."staff_permission
 
 
 
+ALTER TABLE "public"."staff_preferences" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "staff_preferences_insert_own" ON "public"."staff_preferences" FOR INSERT TO "authenticated" WITH CHECK ((("user_id" = ( SELECT "auth"."uid"() AS "uid")) AND ( SELECT "public"."is_staff"() AS "is_staff") AND ( SELECT "public"."is_staff_session"() AS "is_staff_session")));
+
+
+
+COMMENT ON POLICY "staff_preferences_insert_own" ON "public"."staff_preferences" IS 'Allows a staff member in a staff session to start their own row, never someone else''s (S1-E11-42).';
+
+
+
+CREATE POLICY "staff_preferences_select_own" ON "public"."staff_preferences" FOR SELECT TO "authenticated" USING ((("user_id" = ( SELECT "auth"."uid"() AS "uid")) AND ( SELECT "public"."is_staff"() AS "is_staff") AND ( SELECT "public"."is_staff_session"() AS "is_staff_session")));
+
+
+
+COMMENT ON POLICY "staff_preferences_select_own" ON "public"."staff_preferences" IS 'Allows a staff member in a staff session to read only their own pins and recent records (S1-E11-42).';
+
+
+
+CREATE POLICY "staff_preferences_update_own" ON "public"."staff_preferences" FOR UPDATE TO "authenticated" USING ((("user_id" = ( SELECT "auth"."uid"() AS "uid")) AND ( SELECT "public"."is_staff"() AS "is_staff") AND ( SELECT "public"."is_staff_session"() AS "is_staff_session"))) WITH CHECK ((("user_id" = ( SELECT "auth"."uid"() AS "uid")) AND ( SELECT "public"."is_staff"() AS "is_staff") AND ( SELECT "public"."is_staff_session"() AS "is_staff_session")));
+
+
+
+COMMENT ON POLICY "staff_preferences_update_own" ON "public"."staff_preferences" IS 'Allows a staff member in a staff session to change only their own pins and recent records (S1-E11-42).';
+
+
+
 ALTER TABLE "public"."staff_role_areas" ENABLE ROW LEVEL SECURITY;
 
 
@@ -77213,6 +78384,17 @@ CREATE POLICY "story_marketing_select_own" ON "public"."story_marketing" FOR SEL
 
 
 COMMENT ON POLICY "story_marketing_select_own" ON "public"."story_marketing" IS 'Allows a writer to read the marketing notes of their own stories, and nobody else (S1-E17-29).';
+
+
+
+ALTER TABLE "public"."story_missing_parts" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "story_missing_parts_select_staff" ON "public"."story_missing_parts" FOR SELECT TO "authenticated" USING ("public"."staff_may"('stories'::"text", 'view'::"text"));
+
+
+
+COMMENT ON POLICY "story_missing_parts_select_staff" ON "public"."story_missing_parts" IS 'Staff with Stories view read missing parts; members go through story_missing_parts() (B21).';
 
 
 
@@ -78288,8 +79470,8 @@ GRANT ALL ON FUNCTION "public"."admin_link_returning_user"("target_case_id" "uui
 
 
 
-REVOKE ALL ON FUNCTION "public"."admin_list_accounts"("page_number" integer, "page_size" integer, "status_filter" "public"."account_status") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."admin_list_accounts"("page_number" integer, "page_size" integer, "status_filter" "public"."account_status") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."admin_list_accounts"("page_number" integer, "page_size" integer, "status_filter" "public"."account_status", "country_filter" "text", "age_band_filter" "public"."age_band", "joined_since" "date", "seen_since" "date", "sort_order" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_list_accounts"("page_number" integer, "page_size" integer, "status_filter" "public"."account_status", "country_filter" "text", "age_band_filter" "public"."age_band", "joined_since" "date", "seen_since" "date", "sort_order" "text") TO "authenticated";
 
 
 
@@ -79011,6 +80193,16 @@ GRANT ALL ON FUNCTION "public"."admin_sponsor_campaign_report"("target_campaign_
 
 REVOKE ALL ON FUNCTION "public"."admin_sponsor_campaigns"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_sponsor_campaigns"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_staff_recent_records"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_staff_recent_records"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_staff_search"("query" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_staff_search"("query" "text") TO "authenticated";
 
 
 
@@ -80988,6 +82180,10 @@ GRANT ALL ON FUNCTION "public"."end_my_session"("target_session_id" "uuid") TO "
 
 
 
+REVOKE ALL ON FUNCTION "public"."ends_with_staff_suffix"("candidate" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."enter_contest"("target_contest_id" "uuid", "story_slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."enter_contest"("target_contest_id" "uuid", "story_slug" "text") TO "authenticated";
 
@@ -81107,6 +82303,11 @@ GRANT ALL ON FUNCTION "public"."finish_rules_walkthrough"() TO "authenticated";
 
 REVOKE ALL ON FUNCTION "public"."finish_social_sign_up"("sign_up_data" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."finish_social_sign_up"("sign_up_data" "jsonb") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."finish_staff_sign_in"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."finish_staff_sign_in"() TO "authenticated";
 
 
 
@@ -81394,6 +82595,10 @@ GRANT ALL ON FUNCTION "public"."give_class_points"("target_chapter_id" "uuid", "
 
 
 
+REVOKE ALL ON FUNCTION "public"."grant_sign_up_pro"("new_user_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."grant_teacher_badge"("target_user_id" "uuid") FROM PUBLIC;
 
 
@@ -81419,6 +82624,10 @@ REVOKE ALL ON FUNCTION "public"."has_html_tag"("body" "text") FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."has_parental_consent"("target_user_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."has_pro"() FROM PUBLIC;
 
 
 
@@ -81589,6 +82798,20 @@ REVOKE ALL ON FUNCTION "public"."is_social_provider"("provider" "text") FROM PUB
 
 
 GRANT ALL ON FUNCTION "public"."is_staff"("required_role" "public"."staff_role") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."is_staff_account"("account_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."is_staff_domain_account"("account_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."is_staff_email"("email" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."is_staff_email"("email" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."is_staff_email"("email" "text") TO "authenticated";
 
 
 
@@ -83167,6 +84390,10 @@ REVOKE ALL ON FUNCTION "public"."purge_old_reading_minutes"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."purge_old_staff_recent_records"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."purge_old_staff_records"() FROM PUBLIC;
 
 
@@ -83283,6 +84510,7 @@ REVOKE ALL ON FUNCTION "public"."reader_level_counts"("person_id" "uuid") FROM P
 
 REVOKE ALL ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") TO "anon";
 
 
 
@@ -83561,6 +84789,11 @@ REVOKE ALL ON FUNCTION "public"."release_series_relationships"("target_series_id
 
 REVOKE ALL ON FUNCTION "public"."remember_place"("place_kind" "public"."remembered_place_kind", "place_key" "text", "place_value" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."remember_place"("place_kind" "public"."remembered_place_kind", "place_key" "text", "place_value" "jsonb") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."remember_staff_record"("record_kind" "text", "record_id" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."remember_staff_record"("record_kind" "text", "record_id" "text") TO "authenticated";
 
 
 
@@ -84641,6 +85874,10 @@ GRANT ALL ON FUNCTION "public"."sitemap_files"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."sitemap_guide_entries"() FROM PUBLIC;
+
+
+
 GRANT ALL ON FUNCTION "public"."sitemap_page_size"() TO "anon";
 GRANT ALL ON FUNCTION "public"."sitemap_page_size"() TO "authenticated";
 
@@ -84897,7 +86134,15 @@ GRANT ALL ON FUNCTION "public"."staff_dashboard"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."staff_default_view_areas"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."staff_email_domain"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."staff_handle_for"("email" "text") FROM PUBLIC;
 
 
 
@@ -84910,12 +86155,34 @@ GRANT ALL ON FUNCTION "public"."staff_may"("target_area" "text", "wanted_access"
 
 
 
+REVOKE ALL ON FUNCTION "public"."staff_recent_record_label"("record_kind" "text", "id_text" "text", "is_row_id" boolean) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."staff_search_accounts_of"("wanted" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."staff_search_records_of"("wanted" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."staff_session_started_at"() FROM PUBLIC;
 
 
 
 REVOKE ALL ON FUNCTION "public"."staff_signed_in_recently"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."staff_signed_in_recently"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."staff_today"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."staff_today"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."staff_today_last_closed"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."staff_today_last_closed"() TO "authenticated";
 
 
 
@@ -85253,6 +86520,12 @@ REVOKE ALL ON FUNCTION "public"."story_matches_search"("target" "public"."storie
 
 
 
+REVOKE ALL ON FUNCTION "public"."story_missing_parts"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."story_missing_parts"("story_slug" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."story_missing_parts"("story_slug" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."story_more_signals"() FROM PUBLIC;
 
 
@@ -85560,6 +86833,14 @@ REVOKE ALL ON FUNCTION "public"."tier_rank"("target_tier" "public"."case_tier") 
 
 
 
+REVOKE ALL ON FUNCTION "public"."today_moderation_items"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."today_people_items"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."topic_follow_state"("topic_kind" "text", "topic_key" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."topic_follow_state"("topic_kind" "text", "topic_key" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."topic_follow_state"("topic_kind" "text", "topic_key" "text") TO "authenticated";
@@ -85707,6 +86988,10 @@ GRANT ALL ON FUNCTION "public"."use_series_item"("story_slug" "text", "item_kind
 
 
 REVOKE ALL ON FUNCTION "public"."use_sign_up_invite"("code" "text", "new_user_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."use_sign_up_invite_if_working"("code" "text", "new_user_id" "uuid") FROM PUBLIC;
 
 
 
@@ -86627,6 +87912,11 @@ GRANT SELECT ON TABLE "public"."staff_permissions" TO "authenticated";
 
 
 
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."staff_preferences" TO "service_role";
+GRANT SELECT,INSERT,UPDATE ON TABLE "public"."staff_preferences" TO "authenticated";
+
+
+
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."staff_role_areas" TO "service_role";
 GRANT SELECT ON TABLE "public"."staff_role_areas" TO "authenticated";
 
@@ -86663,6 +87953,11 @@ GRANT SELECT ON TABLE "public"."story_likes" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."story_marketing" TO "service_role";
 GRANT SELECT ON TABLE "public"."story_marketing" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."story_missing_parts" TO "service_role";
+GRANT SELECT ON TABLE "public"."story_missing_parts" TO "authenticated";
 
 
 

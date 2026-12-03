@@ -32,7 +32,7 @@ export function AnalyticsCards() {
       ? t('metrics.analytics.off')
       : t('metrics.analytics.on', { provider: providerNames[config.provider] });
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
+    <div className="grid gap-6 lg:grid-cols-2">
       <MetricsCard
         headingId="metrics-analytics"
         eyebrow={t('metrics.analytics.eyebrow')}
@@ -49,16 +49,16 @@ export function AnalyticsCards() {
             <InfoPill tone="sage">{t('metrics.analytics.eu')}</InfoPill>
           </li>
         </ul>
-        <p className="m-0 text-sm text-ink">{status}</p>
-        <p className="m-0 text-[13px] text-meta">{t('metrics.analytics.topEvents')}</p>
+        <p className="m-0 type-body text-ink">{status}</p>
+        <p className="m-0 type-meta text-ink-muted">{t('metrics.analytics.topEvents')}</p>
       </MetricsCard>
       <MetricsCard
         headingId="metrics-catalogue"
         eyebrow={t('metrics.analytics.catalogueEyebrow')}
         heading={t('metrics.analytics.catalogueHeading')}
       >
-        <p className="m-0 text-sm text-body">{t('metrics.analytics.catalogueBody')}</p>
-        <p className="m-0 text-sm text-ink">
+        <p className="m-0 type-body text-ink-muted">{t('metrics.analytics.catalogueBody')}</p>
+        <p className="m-0 type-body text-ink">
           {t('metrics.analytics.catalogueCount', { count: analyticsEventNames.length })}
         </p>
       </MetricsCard>

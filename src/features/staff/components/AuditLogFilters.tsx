@@ -44,7 +44,7 @@ export function AuditLogFilters({ filters, onChange, onSearch }: AuditLogFilters
     <form
       aria-label={t('auditLog.searchForm')}
       onSubmit={handleSubmit}
-      className="grid grid-cols-1 gap-4 rounded-card border border-border bg-surface p-5 shadow-card sm:grid-cols-2 lg:grid-cols-3"
+      className="grid grid-cols-1 gap-4 rounded-card border border-border bg-surface p-6 shadow-card sm:grid-cols-2 lg:grid-cols-3"
     >
       <TextInput
         id="audit-action"

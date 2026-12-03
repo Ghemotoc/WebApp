@@ -49,7 +49,7 @@ export function InvestorLatestCard({
       intro={t('metrics.investor.latestIntro')}
       actions={actions}
     >
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-2">
         <LabelRows
           rows={[
             { label: t('metrics.investor.daily'), value: count(latest.activeMembers) },

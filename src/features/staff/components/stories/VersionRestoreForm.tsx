@@ -66,7 +66,7 @@ export function VersionRestoreForm({ versionId, changer }: VersionRestoreFormPro
   }
   return (
     <form noValidate onSubmit={(event) => void confirm(event)} className="flex flex-col gap-3">
-      <p className="m-0 text-body">{t('stories.history.restoreExplain')}</p>
+      <p className="m-0 text-ink-muted">{t('stories.history.restoreExplain')}</p>
       <StoryChangeReasonFields
         idPrefix={`restore-${versionId}`}
         reason={reason}

@@ -45,7 +45,7 @@ function LandingFeedback({
   if (failure !== null && failure.problems.length > 0) {
     return (
       <Notice tone="error" title={t('editor.fixFields')}>
-        <ul className="m-0 flex list-disc flex-col gap-1 pl-5">
+        <ul className="m-0 flex list-disc flex-col gap-1 pl-6">
           {failure.problems.map((problem) => (
             <li key={`${problem.field}-${problem.problem}`}>
               {labelOfField(problem.field, content, t)}:{' '}
@@ -72,7 +72,7 @@ function LandingFeedback({
   // Step 3: what worked; a publish says the day the page goes live.
   const date = outcome.goesLive === null ? '' : formatCalendarDate(outcome.goesLive, i18n.language);
   return (
-    <p className="m-0 text-sm text-(--success-text)">
+    <p className="m-0 type-body text-(--success-text)">
       {t(`editor.outcomes.${outcome.action}`, { date })}
     </p>
   );
@@ -125,7 +125,7 @@ export function LandingPublishBar({ draft, today, state, onDatesChange }: Landin
           {showFrom > today ? t('editor.schedule') : t('editor.publish')}
         </Button>
       </div>
-      <p className="m-0 text-sm text-meta">{t('editor.datesHint')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('editor.datesHint')}</p>
       <div aria-live="polite">
         <LandingFeedback state={state} content={draft.content} />
       </div>

@@ -8,7 +8,10 @@
  * Who shows it: the router, inside StaffLayout. The database refuses anyone but owner, admin,
  * moderator and support (admin_user_lookup()), and the page says so.
  * What it calls: useUserLookup → api/userManagement.ts. Under the search, AccountList shows every
- * account, a page at a time, to the owner and admins only (Robert, 26 Nov 2026).
+ * account, a page at a time, to the owner and admins only (Robert, 26 Nov 2026). Since S1-E11-47
+ * (the staff list pattern) an account clicked in either list opens in AccountRowPanel beside
+ * them; the open account is ?open=<user ID> in the address (useOpenRecord), so Back from its full
+ * page comes back to the same list with the same account open.
  */
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -20,9 +23,12 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { TextInput } from '@/components/ui/TextInput';
 import { registerModerationTranslations } from '@/features/moderation/registerModerationTranslations';
 
+import { focusRecordRow, useOpenRecord } from '../../hooks/useOpenRecord';
 import { useUserLookup } from '../../hooks/useUserLookup';
 
+import { accountRecordKind } from './AccountLink';
 import { AccountList } from './AccountList';
+import { AccountRowPanel } from './AccountRowPanel';
 import { UserResults } from './UserResults';
 import { UsersTabs } from './UsersTabs';
 
@@ -76,25 +82,22 @@ function UserSearchForm({ lookup }: { lookup: Lookup }) {
 function UserSearchResults({ lookup }: { lookup: Lookup }) {
   const { t } = useTranslation('staff');
   if (lookup.failure === 'not_allowed')
-    return <p className="m-0 text-body">{t('users.notAllowed')}</p>;
+    return <p className="m-0 text-ink-muted">{t('users.notAllowed')}</p>;
   if (lookup.failure !== null)
     return <Notice tone="error">{t(`users.failures.${lookup.failure}`)}</Notice>;
-  if (!lookup.hasSearched) return <p className="m-0 text-body">{t('users.beforeSearch')}</p>;
-  if (lookup.isTooShort) return <p className="m-0 text-body">{t('users.tooShort')}</p>;
+  if (!lookup.hasSearched) return <p className="m-0 text-ink-muted">{t('users.beforeSearch')}</p>;
+  if (lookup.isTooShort) return <p className="m-0 text-ink-muted">{t('users.tooShort')}</p>;
   if (lookup.isSearching) return null;
   return (
     <section aria-labelledby="users-results-heading" className="flex flex-col gap-3">
-      <h2
-        id="users-results-heading"
-        className="m-0 font-heading text-[24px] font-bold text-heading"
-      >
+      <h2 id="users-results-heading" className="m-0 type-heading text-ink-heading">
         {t('users.resultsHeading')}
       </h2>
-      <p role="status" className="m-0 text-sm text-meta">
+      <p role="status" className="m-0 type-body text-ink-muted">
         {t('users.found', { count: lookup.results.length })}
       </p>
       {lookup.results.length > 0 && <UserResults matches={lookup.results} />}
-      <p className="m-0 text-sm text-meta">{t('users.ageNote')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('users.ageNote')}</p>
     </section>
   );
 }
@@ -109,21 +112,34 @@ export function UsersPage() {
   registerModerationTranslations(i18n);
   const { t } = useTranslation('staff');
   const lookup = useUserLookup();
+  const opening = useOpenRecord();
+  const openUserId = opening.openId;
+
+  /** Closes the side panel and puts the focus back on the account it came from. */
+  function closePanel() {
+    if (openUserId !== null) focusRecordRow(accountRecordKind, openUserId);
+    opening.closeRecord();
+  }
+
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('users.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{t('users.eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-          {t('users.heading')}
-        </h1>
-        <p className="m-0 text-body">{t('users.intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('users.heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('users.intro')}</p>
       </div>
       <UsersTabs />
-      <div className="flex max-w-[1100px] flex-col gap-6">
-        <UserSearchForm lookup={lookup} />
-        <UserSearchResults lookup={lookup} />
-        <AccountList />
+      {/* The lists on the left, the open account on the right (under 1280 px: above them). */}
+      <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
+        <div className="flex max-w-[1100px] min-w-0 flex-1 flex-col gap-6">
+          <UserSearchForm lookup={lookup} />
+          <UserSearchResults lookup={lookup} />
+          <AccountList />
+        </div>
+        {openUserId !== null && (
+          <AccountRowPanel key={openUserId} userId={openUserId} onClose={closePanel} />
+        )}
       </div>
     </PageContainer>
   );

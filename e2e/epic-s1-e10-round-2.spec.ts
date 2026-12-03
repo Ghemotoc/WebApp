@@ -21,6 +21,7 @@ import { expect, test } from './support/test';
 import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
+import { openRecordSection } from './support/recordSections';
 
 /** adult_writer and their seeded story, Stația meteo. */
 const writerId = '00000000-0000-4000-8000-000000000001';
@@ -95,6 +96,8 @@ test.describe('epic S1-E10, round two', () => {
       .getByLabel('What we tell the person (required)')
       .fill('Your story reads as an advert.');
     await form.getByRole('button', { name: 'Send decision' }).click();
+    // The statement preview stays closed until it is opened (S1-E11-48).
+    await openRecordSection(modPage, 'Statement preview');
     await expect(modPage.getByRole('region', { name: 'Statement of reasons' })).toBeVisible();
 
     // Step 4: adult_writer appeals from My reports and decisions.

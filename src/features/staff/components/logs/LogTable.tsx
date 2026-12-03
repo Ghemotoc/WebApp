@@ -32,13 +32,13 @@ export interface LogTableProps {
  * @returns a table on wide screens, cards on narrow ones, or the empty note
  */
 export function LogTable({ caption, headings, rows, emptyNote }: LogTableProps) {
-  if (rows.length === 0) return <p className="m-0 text-body">{emptyNote}</p>;
+  if (rows.length === 0) return <p className="m-0 text-ink-muted">{emptyNote}</p>;
   return (
     <>
-      <table className="hidden w-full border-collapse text-sm lg:table">
+      <table className="hidden w-full border-collapse type-body lg:table">
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr className="border-b border-border text-left text-meta">
+          <tr className="border-b border-border text-left text-ink-muted">
             {headings.map((heading) => (
               <th key={heading} scope="col" className="py-2 pr-4 font-semibold">
                 {heading}
@@ -50,7 +50,7 @@ export function LogTable({ caption, headings, rows, emptyNote }: LogTableProps) 
           {rows.map((row) => (
             <tr key={row.key} className="border-b border-border align-top">
               {row.cells.map((cell, index) => (
-                <td key={headings[index]} className="py-2.5 pr-4 [overflow-wrap:anywhere]">
+                <td key={headings[index]} className="py-3 pr-4 [overflow-wrap:anywhere]">
                   {cell}
                 </td>
               ))}

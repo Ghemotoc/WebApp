@@ -70,7 +70,7 @@ export function DataRequestIdentityPanel({
     <DataRequestSection id="data-request-identity" heading={t('page.identityHeading')}>
       <p className="m-0 font-semibold text-ink">{words.identity(request)}</p>
       {request.identity !== 'not_needed' && (
-        <p className="m-0 text-body">{t(explanationKey(request))}</p>
+        <p className="m-0 text-ink-muted">{t(explanationKey(request))}</p>
       )}
       {mayAsk && (
         <Button

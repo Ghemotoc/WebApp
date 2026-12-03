@@ -19,5 +19,10 @@ The rule (S1-E15-03): every event the code sends is a row here and a line in `sr
 | `chapter_shared` | a reader copies a chapter's link, shares it with the device's share sheet or presses "Send in Messages" (GAPS-7a) | `method`: `copy_link`, `share_sheet` or `message` | `src/features/sharing/lib/countShare.ts` | S1-E4-05 |
 | `quote_card_saved` | a reader saves a quote card picture | none | `src/features/sharing/hooks/useQuoteCardActions.ts` | S1-E4-07 |
 | `picture_card_saved` | a reader saves a picture card | none | `src/features/sharing/hooks/usePictureCardActions.ts` | S1-E4-11 |
+| `guide_opened` | a writing guide's page opens | `guide`: the guide's address, which staff chose (never who reads it) | `src/features/guides/components/GuidePage.tsx` | GUIDES-6 |
+| `guide_exercise_started` | someone presses a guide's Try it button ("Start a draft", or "Join to try it" for a visitor) | `guide`: the guide's address | `src/features/guides/components/GuideTryIt.tsx` | GUIDES-6 |
+| `guide_signup_started` | a visitor presses Join in the sign-up band at a guide's foot | `guide`: the guide's address | `src/features/guides/components/GuideJoinBand.tsx` | GUIDES-6 |
+
+The provider adds the events up by day, so the guide numbers ("Guide readers who join", spec "Guides") are daily totals per guide, never a person's path.
 
 Candidates not built: `sign_up_refused` with the reason only, `story_completed`, `story_deleted`, `story_rating_raised`, `profile_viewed` and `account_blocked`. The March numbers for sign-ups, reports and follows come from the database instead (S1-E15-02).

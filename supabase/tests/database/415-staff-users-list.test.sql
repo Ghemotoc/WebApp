@@ -9,12 +9,15 @@
 -- - a row carries the masked email and the age group, never the address or the year of birth;
 -- - paging works and a silly page is refused;
 -- - each page read is logged as a sensitive read naming the page;
+-- - S1-E11-47: the Filter and sort panel's filters (country, age group, joined since, last seen
+--   since) and orders (oldest, last seen first) narrow and sort the list, the filters are named
+--   in the audit log, and an unknown order is refused;
 -- - a moderator, support, the content editor, a member and a visitor are refused.
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(18);
+select plan(24);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -96,6 +99,35 @@ select ok(
    from public.admin_list_accounts(1, 2) as earlier, public.admin_list_accounts(2, 2) as later),
   'the newest accounts come first, and page 2 carries on where page 1 stopped'
 );
+
+-- S1-E11-47: the filters and the sort of the Filter and sort panel.
+select ok(
+  (select count(*) > 0 and bool_and(country_code = 'RO')
+   from public.admin_list_accounts(1, 100, null, 'ro')),
+  'the country filter keeps only accounts from that country, however the code is written'
+);
+select ok(
+  (select count(*) > 0 and bool_and(age_band = '18_plus')
+   from public.admin_list_accounts(1, 100, null, null, '18_plus')),
+  'the age group filter keeps only that age group'
+);
+select is(
+  (select count(*) from public.admin_list_accounts(1, 100, null, null, null,
+     (current_date + 1))),
+  0::bigint,
+  'nobody joined after today, so joined since tomorrow finds no one'
+);
+select ok(
+  (select bool_and(earlier.joined_at <= later.joined_at)
+   from public.admin_list_accounts(1, 2, null, null, null, null, null, 'oldest') as earlier,
+        public.admin_list_accounts(2, 2, null, null, null, null, null, 'oldest') as later),
+  'oldest first turns the order round'
+);
+select throws_ok(
+  $$ select * from public.admin_list_accounts(1, 5, null, null, null, null, null, 'random') $$,
+  '22023', null,
+  'denied: an order the panel doesn''t offer is refused'
+);
 -- The audit log is read as the database owner, so the check doesn't depend on who may read it.
 select pg_temp.sign_out();
 select ok(
@@ -110,6 +142,13 @@ select ok(
             and target_id = 'page 1, 100 a page, status deleted'
             and user_id = '00000000-0000-4000-8000-000000000008'),
   'a filtered read names the filter in the audit log'
+);
+select ok(
+  exists (select 1 from public.audit_log
+          where action = 'sensitive_read.account_list'
+            and target_id = 'page 1, 100 a page, country RO'
+            and user_id = '00000000-0000-4000-8000-000000000009'),
+  'the country filter is named in the audit log too'
 );
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000009');
 select throws_ok(

@@ -1,6 +1,7 @@
 /**
  * UserResults: the Users search results (story S1-E11-02; board AdminUsers 8.5's results table):
- * account, status, age check, sanctions and open cases, each account a link to its page.
+ * account, status, age check, sanctions and open cases. A plain click on an account opens it in
+ * the side panel beside the list, any other click its full page (AccountLink, S1-E11-47).
  * A table on wide screens and label-row cards on phones, as the audit log does (CLAUDE.md rule 21:
  * nothing scrolls sideways at 390 px).
  *
@@ -8,13 +9,14 @@
  * Support's role can't see sanctions or cases (architecture 1.8.3), so those cells say so.
  */
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
 
 import { LabelRows } from '@/components/ui/LabelRows';
 
 import type { UserMatch } from '../../api/userManagement';
 
 import { useAccountWords } from '../../hooks/useAccountWords';
+
+import { AccountLink } from './AccountLink';
 
 /** The cells of one row, as text, in column order (the account cell is drawn as a link). */
 function useCellsOf() {
@@ -36,18 +38,14 @@ function useCellsOf() {
  * @returns the cell's content
  */
 function AccountCell({ match }: { match: UserMatch }) {
-  const { t } = useTranslation('staff');
-  const name = match.handle === null ? t('shell.noHandle') : `@${match.handle}`;
   return (
     <span className="flex flex-col">
-      <Link
-        to={`/staff/users/${match.userId}`}
+      <AccountLink
+        userId={match.userId}
+        handle={match.handle}
         className="font-semibold text-link underline"
-        aria-label={t('users.openAccount', { name })}
-      >
-        {name}
-      </Link>
-      {match.penName !== null && <span className="text-sm text-meta">{match.penName}</span>}
+      />
+      {match.penName !== null && <span className="type-body text-ink-muted">{match.penName}</span>}
     </span>
   );
 }
@@ -69,10 +67,10 @@ export function UserResults({ matches }: { matches: UserMatch[] }) {
   ];
   return (
     <>
-      <table className="hidden w-full border-collapse text-sm lg:table">
+      <table className="hidden w-full border-collapse type-body lg:table">
         <caption className="sr-only">{t('users.resultsHeading')}</caption>
         <thead>
-          <tr className="border-b border-border text-left text-meta">
+          <tr className="border-b border-border text-left text-ink-muted">
             <th scope="col" className="py-2 pr-4 font-semibold">
               {t('users.columns.account')}
             </th>
@@ -86,11 +84,11 @@ export function UserResults({ matches }: { matches: UserMatch[] }) {
         <tbody>
           {matches.map((match) => (
             <tr key={match.userId} className="border-b border-border align-top">
-              <td className="py-2.5 pr-4">
+              <td className="py-3 pr-4">
                 <AccountCell match={match} />
               </td>
               {cellsOf(match).map((cell, index) => (
-                <td key={headings[index]} className="py-2.5 pr-4">
+                <td key={headings[index]} className="py-3 pr-4">
                   {cell}
                 </td>
               ))}

@@ -68,13 +68,13 @@ import { CopyNotice } from './CopyNotice';
 import { LazyReaderSideColumn } from './LazyReaderSideColumn';
 import { AboveText, ChapterTextBlock, ReadingPaper } from './ReadingPaper';
 
-/** Reading settings' place, fetched when Aa is first pressed (the 1,300 KB budget, S1-E4-01b). */
+/** Reading settings' place, fetched when Aa is first pressed (the 1,320 KB budget, S1-E4-01b). */
 const ReaderToolPlace = lazy(async () => {
   const module = await import('./ReaderToolPlace');
   return { default: module.ReaderToolPlace };
 });
 
-/** About this story in the side column, fetched with the column (the 1,300 KB budget, WIDE-4). */
+/** About this story in the side column, fetched with the column (the 1,320 KB budget, WIDE-4). */
 const AboutThisStory = lazy(async () => {
   const module = await import('./AboutThisStory');
   return { default: module.AboutThisStory };
@@ -139,6 +139,7 @@ function ToolPanel(props: {
           storySlug={chapter.story.slug}
           currentCode={chapter.code}
           chapters={story?.chapters ?? null}
+          isClassic={story !== null && story.writer.classicAuthor !== null}
           onClose={tools.closeContents}
         />
       </Suspense>
@@ -158,7 +159,7 @@ function ToolPanel(props: {
 }
 
 /** The floating pill, fetched only for a reader who puts time left on the page (the bar is the
- * default, handover Step 4, point 11), which keeps it out of the 1,300 KB first load. */
+ * default, handover Step 4, point 11), which keeps it out of the 1,320 KB first load. */
 const ReadingTimeLeft = lazy(async () => {
   const module = await import('./ReadingTimeLeft');
   return { default: module.ReadingTimeLeft };

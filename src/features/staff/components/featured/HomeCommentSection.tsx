@@ -47,11 +47,11 @@ function CommentWords(props: CommentWordsProps) {
   const { t } = useTranslation('staff');
   return (
     <div className="flex min-w-0 flex-col gap-1">
-      <p className="m-0 text-sm wrap-anywhere text-meta">
-        <b className="text-heading">{props.displayName}</b> @{props.handle}
+      <p className="m-0 type-body wrap-anywhere text-ink-muted">
+        <b className="text-ink-heading">{props.displayName}</b> @{props.handle}
       </p>
-      <HomeCommentWords text={props.body} className="m-0 wrap-anywhere text-body" />
-      <p className="m-0 text-sm wrap-anywhere text-meta">
+      <HomeCommentWords text={props.body} className="m-0 wrap-anywhere text-ink-muted" />
+      <p className="m-0 type-body wrap-anywhere text-ink-muted">
         {t('featured.homeComment.place', {
           story: props.storyTitle,
           position: props.chapterPosition,
@@ -134,15 +134,15 @@ type HomeCommentState = ReturnType<typeof useStaffHomeComments>;
 function HomeCommentLists({ state }: { state: HomeCommentState }) {
   const { t } = useTranslation('staff');
   if (state.picks === null || state.candidates === null) {
-    return <p className="m-0 text-body">{t('featured.homeComment.loading')}</p>;
+    return <p className="m-0 text-ink-muted">{t('featured.homeComment.loading')}</p>;
   }
   return (
     <>
-      <h3 className="m-0 font-heading text-lg font-bold text-heading">
+      <h3 className="m-0 type-subheading text-ink-heading">
         {t('featured.homeComment.picksHeading')}
       </h3>
       {state.picks.length === 0 ? (
-        <p className="m-0 text-body">{t('featured.homeComment.noPicks')}</p>
+        <p className="m-0 text-ink-muted">{t('featured.homeComment.noPicks')}</p>
       ) : (
         <ul className="m-0 flex list-none flex-col p-0">
           {state.picks.map((pick) => (
@@ -155,11 +155,11 @@ function HomeCommentLists({ state }: { state: HomeCommentState }) {
           ))}
         </ul>
       )}
-      <h3 className="m-0 font-heading text-lg font-bold text-heading">
+      <h3 className="m-0 type-subheading text-ink-heading">
         {t('featured.homeComment.candidatesHeading')}
       </h3>
       {state.candidates.length === 0 ? (
-        <p className="m-0 text-body">{t('featured.homeComment.noCandidates')}</p>
+        <p className="m-0 text-ink-muted">{t('featured.homeComment.noCandidates')}</p>
       ) : (
         <ul className="m-0 flex list-none flex-col p-0">
           {state.candidates.map((candidate) => (
@@ -188,10 +188,10 @@ export function HomeCommentSection() {
   if (state.loadFailure === 'not_allowed') return null;
   return (
     <section aria-labelledby="featured-home-comment" className="flex max-w-[820px] flex-col gap-4">
-      <h2 id="featured-home-comment" className="m-0 font-heading text-2xl font-bold text-heading">
+      <h2 id="featured-home-comment" className="m-0 type-heading text-ink-heading">
         {t('featured.homeComment.heading')}
       </h2>
-      <p className="m-0 text-body">{t('featured.homeComment.intro')}</p>
+      <p className="m-0 text-ink-muted">{t('featured.homeComment.intro')}</p>
       <div aria-live="polite">
         {state.changeFailure !== null && (
           <Notice tone="error">{t(`featured.homeComment.failures.${state.changeFailure}`)}</Notice>

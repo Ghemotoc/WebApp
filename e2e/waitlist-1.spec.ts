@@ -2,7 +2,7 @@
  * The waiting list in a real browser (bundle WAITLIST-1, story S1-E2-24).
  *
  * Who runs it: `npm run test:e2e` (Supabase with Mailpit started first). The `waitlist` flag is
- * on from its migration, so nothing is switched here.
+ * off since OPEN-SIGNUP (Robert, 2 Dec 2026), so these tests switch it on and back off.
  * What it proves:
  * - without an invite code, the same form asks "write, read or both", the email says "You're on
  *   the list", and once confirmed the account waits ('waitlisted') behind the holding page, while
@@ -102,7 +102,13 @@ async function fillWaitlistSignUp(page: Page, email: string, handle: string) {
 
 test.describe('the waiting list (WAITLIST-1)', () => {
   test.describe.configure({ mode: 'serial' });
-  test.afterAll(cleanUp);
+  test.beforeAll(() =>
+    runSql(`update public.feature_flags set is_enabled = true where key = 'waitlist';`),
+  );
+  test.afterAll(() => {
+    runSql(`update public.feature_flags set is_enabled = false where key = 'waitlist';`);
+    cleanUp();
+  });
 
   test('someone without a code joins the list, waits, and an admin lets them in', async ({
     browser,

@@ -68,8 +68,12 @@ async function openAs(
   return page;
 }
 
-/** The "At a glance" section of the front page. */
-function glance(page: Page) {
+/**
+ * Opens the Today page's Numbers box (closed at first, S1-E11-44) and gives its tiles, which
+ * keep the "At a glance" name for screen readers.
+ */
+async function glance(page: Page) {
+  await page.getByText('Numbers', { exact: true }).click();
   return page.getByRole('region', { name: 'At a glance' });
 }
 
@@ -82,32 +86,33 @@ test.describe('staff dashboard and side menu (DASH-1)', () => {
   test('each role sees only the numbers of its own areas', async ({ browser }) => {
     // A moderator gets the moderation and appeals numbers, never support's.
     const moderator = await openAs(browser, 'moderator', '/staff');
-    await expect(glance(moderator).getByRole('link', { name: /Reports waiting/ })).toBeVisible();
-    await expect(glance(moderator).getByRole('link', { name: /Open appeals/ })).toBeVisible();
-    await expect(glance(moderator).getByRole('link', { name: /support tickets/ })).toHaveCount(0);
+    await expect(
+      (await glance(moderator)).getByRole('link', { name: /Reports waiting/ }),
+    ).toBeVisible();
+    await expect(moderator.getByRole('link', { name: /Open appeals/ })).toBeVisible();
+    await expect(moderator.getByRole('link', { name: /support tickets/ })).toHaveCount(0);
 
     // Support gets tickets and data requests, never how many reports wait for moderators.
     const support = await openAs(browser, 'support', '/staff');
-    await expect(glance(support).getByRole('link', { name: /Open support tickets/ })).toBeVisible();
-    await expect(glance(support).getByRole('link', { name: /Open data requests/ })).toBeVisible();
-    await expect(glance(support).getByRole('link', { name: /Reports/ })).toHaveCount(0);
+    const supportTiles = await glance(support);
+    await expect(supportTiles.getByRole('link', { name: /Open support tickets/ })).toBeVisible();
+    await expect(supportTiles.getByRole('link', { name: /Open data requests/ })).toBeVisible();
+    await expect(supportTiles.getByRole('link', { name: /Reports/ })).toHaveCount(0);
 
     // The owner also sees the failed calls of the last day (LOGS-1).
     const owner = await openAs(browser, 'owner', '/staff');
-    await expect(glance(owner).getByRole('link', { name: /Failed calls/ })).toBeVisible();
+    await expect((await glance(owner)).getByRole('link', { name: /Failed calls/ })).toBeVisible();
 
-    // The content editor has no area, so no numbers and no empty section.
+    // The content editor's one area is writing guides (GUIDES-4): nothing waits, and no numbers.
     const editor = await openAs(browser, 'editor', '/staff');
-    await expect(editor.getByRole('heading', { name: 'Admin site' })).toBeVisible();
-    await expect(editor.getByText('No area is open to your role yet.').first()).toBeVisible();
-    await expect(glance(editor)).toHaveCount(0);
+    await expect(editor.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible();
+    await expect(editor.getByText('Nothing waits for you.')).toBeVisible();
+    await expect(await glance(editor)).toHaveCount(0);
   });
 
   test('a tile opens the area that lists what it counts', async ({ browser }) => {
     const moderator = await openAs(browser, 'moderator', '/staff');
-    await glance(moderator)
-      .getByRole('link', { name: /Reports waiting/ })
-      .click();
+    await (await glance(moderator)).getByRole('link', { name: /Reports waiting/ }).click();
     await expect(moderator).toHaveURL(/\/staff\/moderation$/);
   });
 
@@ -117,21 +122,24 @@ test.describe('staff dashboard and side menu (DASH-1)', () => {
     // Wide screen: the five group headings, Safety first, and no Menu button.
     const owner = await openAs(browser, 'owner', '/staff');
     const menu = owner.getByRole('navigation', { name: 'Staff' });
+    // Each heading may end with its number of waiting items (S1-E11-41), so match the start.
     await expect(menu.getByRole('heading')).toHaveText([
-      'Safety',
-      'People',
-      'Content',
-      'Website',
-      'System',
+      /^Safety/,
+      /^People/,
+      /^Content/,
+      /^Website/,
+      /^System/,
     ]);
-    await expect(menu.getByRole('button', { name: 'Menu' })).toBeHidden();
+    await expect(menu.getByRole('button', { name: 'Menu', exact: true })).toBeHidden();
 
     // Phone: the links wait behind the button, which opens them and closes after a link.
     await owner.setViewportSize({ width: 390, height: 844 });
-    const toggle = menu.getByRole('button', { name: 'Menu' });
+    const toggle = menu.getByRole('button', { name: 'Menu', exact: true });
     await expect(menu.getByRole('link', { name: 'Users' })).toBeHidden();
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    // The home page holds no group's page, so People starts closed (S1-E11-41).
+    await menu.getByRole('button', { name: /^People/ }).click();
     await menu.getByRole('link', { name: 'Users' }).click();
     await expect(owner.getByRole('heading', { level: 1, name: 'Users' })).toBeVisible();
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
@@ -152,8 +160,8 @@ test.describe('staff dashboard and side menu (DASH-1)', () => {
     await page.getByRole('button', { name: 'Log in', exact: true }).click();
 
     await expect(page).toHaveURL(/\/staff$/);
-    await expect(page.getByRole('heading', { name: 'Admin site' })).toBeVisible();
-    await expect(glance(page)).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Needs you' })).toBeVisible();
   });
 
   test('the log-in page never follows `next` to another website', async ({ browser }) => {

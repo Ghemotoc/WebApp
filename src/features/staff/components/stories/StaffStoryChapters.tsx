@@ -38,8 +38,8 @@ function ChapterLine({
   const words = useStaffStoryWords();
   const title = chapter.title ?? t('stories.page.untitledDraft');
   return (
-    <li className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border py-2.5">
-      <span className="font-semibold text-heading">
+    <li className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border py-3">
+      <span className="font-semibold text-ink-heading">
         {t('stories.page.chapterTitle', { number: chapter.number, title })}
       </span>
       <InfoPill tone={chapter.status === 'published' ? 'sage' : 'gold'}>
@@ -48,7 +48,7 @@ function ChapterLine({
       {chapter.moderatedState !== null && (
         <InfoPill tone="blush">{t(`stories.statuses.${chapter.moderatedState}`)}</InfoPill>
       )}
-      <span className="text-sm text-meta">
+      <span className="type-body text-ink-muted">
         {t('stories.page.words', { count: chapter.words })}
         {chapter.publishedAt !== null && <> · {words.date(chapter.publishedAt)}</>}
       </span>
@@ -82,14 +82,11 @@ export function StaffStoryChapters({
   const { t } = useTranslation('staff');
   return (
     <section aria-labelledby="story-chapters-heading" className="flex flex-col gap-2">
-      <h2
-        id="story-chapters-heading"
-        className="m-0 font-heading text-[24px] font-bold text-heading"
-      >
+      <h2 id="story-chapters-heading" className="m-0 type-heading text-ink-heading">
         {t('stories.page.chaptersHeading')}
       </h2>
       {chapters.length === 0 ? (
-        <p className="m-0 text-body">{t('stories.page.noChapters')}</p>
+        <p className="m-0 text-ink-muted">{t('stories.page.noChapters')}</p>
       ) : (
         <ol className="m-0 list-none p-0">
           {chapters.map((chapter) => (
@@ -102,7 +99,7 @@ export function StaffStoryChapters({
           ))}
         </ol>
       )}
-      <p className="m-0 text-sm text-meta">{t('stories.page.noWordsNote')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('stories.page.noWordsNote')}</p>
     </section>
   );
 }

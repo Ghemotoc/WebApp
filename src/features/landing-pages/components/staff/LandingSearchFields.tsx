@@ -51,7 +51,7 @@ function LanguageColumn({ language, fields, problems, onChange }: LanguageColumn
   const words = fields[language];
   return (
     <div className="flex min-w-0 flex-col gap-3" {...languageAttributes(language)}>
-      <h3 className="m-0 text-sm font-bold text-heading">{t(`languages.${language}`)}</h3>
+      <h3 className="m-0 type-body font-bold text-ink-heading">{t(`languages.${language}`)}</h3>
       <CountedField
         id={`landing-search-${language}-title`}
         label={t('editor.search.title')}
@@ -87,11 +87,9 @@ export function LandingSearchFields({ search, problems, onChange }: LandingSearc
   // Step 1: a page saved before S1-E11-38 starts with empty fields.
   const fields = search ?? emptySearch;
   return (
-    <section className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5">
-      <h2 className="m-0 font-heading text-lg font-bold text-heading">
-        {t('editor.search.legend')}
-      </h2>
-      <p className="m-0 text-sm text-meta">{t('editor.search.intro')}</p>
+    <section className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6">
+      <h2 className="m-0 type-subheading text-ink-heading">{t('editor.search.legend')}</h2>
+      <p className="m-0 type-body text-ink-muted">{t('editor.search.intro')}</p>
       {/* Step 2: Romanian and English side by side from 768 px. */}
       <div className="grid gap-6 md:grid-cols-2">
         {landingLanguages.map((language) => (
@@ -105,7 +103,10 @@ export function LandingSearchFields({ search, problems, onChange }: LandingSearc
         ))}
       </div>
       {/* Step 3: the switch; a hidden page still opens from a link, it just isn't listed. */}
-      <label htmlFor={hiddenId} className="inline-flex min-h-6 items-center gap-2 text-sm text-ink">
+      <label
+        htmlFor={hiddenId}
+        className="inline-flex min-h-6 items-center gap-2 type-body text-ink"
+      >
         <input
           id={hiddenId}
           type="checkbox"
@@ -116,7 +117,7 @@ export function LandingSearchFields({ search, problems, onChange }: LandingSearc
         />
         {t('editor.search.hidden')}
       </label>
-      <span id={`${hiddenId}-hint`} className="-mt-3 text-xs text-meta">
+      <span id={`${hiddenId}-hint`} className="-mt-3 type-meta text-ink-muted">
         {t('editor.search.hiddenHint')}
       </span>
     </section>

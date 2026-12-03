@@ -47,12 +47,12 @@ export function MarchTargetCard({
   const formatted =
     value === null ? t('metrics.notYet') : value.toLocaleString(dateLocaleFor(i18n.language));
   return (
-    <div className="flex min-w-0 flex-col gap-2.5 rounded-card border border-border bg-surface p-5 shadow-card">
+    <div className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-surface p-6 shadow-card">
       <div className="flex flex-wrap items-center gap-2">
         <Eyebrow>{label}</Eyebrow>
         {badge}
       </div>
-      <p className="m-0 font-heading text-[40px] leading-none font-bold text-heading">
+      <p className="m-0 type-title leading-none text-ink-heading">
         {formatted}
         {value !== null && unit}
       </p>
@@ -66,13 +66,13 @@ export function MarchTargetCard({
       >
         <div className="h-full rounded-full bg-gold" style={{ width: `${progress}%` }} />
       </div>
-      <p className="m-0 text-sm font-semibold text-heading">
+      <p className="m-0 type-body font-semibold text-ink-heading">
         {t('metrics.target', {
           target: `${target.toLocaleString(dateLocaleFor(i18n.language))}${unit}`,
           progress,
         })}
       </p>
-      <p className="m-0 text-[13px] leading-normal text-meta">{description}</p>
+      <p className="m-0 type-meta leading-normal text-ink-muted">{description}</p>
     </div>
   );
 }

@@ -49,19 +49,19 @@ function StoryVersionItem({
   const undone = history.find((earlier) => earlier.id === version.restoresVersionId);
   const showsPassage = changer !== null && version.kind === 'passage' && version.passageKept;
   return (
-    <li className="flex flex-col gap-1.5 border-b border-border py-3">
-      <p className="m-0 text-sm text-meta">
+    <li className="flex flex-col gap-2 border-b border-border py-3">
+      <p className="m-0 type-body text-ink-muted">
         {t('stories.history.meta', { date: words.date(version.at), who })}
       </p>
-      <p className="m-0 font-semibold text-heading">{text.heading}</p>
-      <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
+      <p className="m-0 font-semibold text-ink-heading">{text.heading}</p>
+      <ul className="m-0 flex list-none flex-col gap-1 p-0">
         {text.lines.map((line) => (
-          <li key={line} className="text-body">
+          <li key={line} className="text-ink-muted">
             {line}
           </li>
         ))}
       </ul>
-      <p className="m-0 text-body">
+      <p className="m-0 text-ink-muted">
         {t('stories.history.reason', {
           reason: t(`stories.change.reasons.${version.reasonCode}`, {
             defaultValue: version.reasonCode,
@@ -70,7 +70,7 @@ function StoryVersionItem({
         })}
       </p>
       {undone !== undefined && (
-        <p className="m-0 text-sm text-meta">
+        <p className="m-0 type-body text-ink-muted">
           {t('stories.history.restores', { date: words.date(undone.at) })}
         </p>
       )}
@@ -91,15 +91,12 @@ export function StaffStoryHistory({ history, changer }: StaffStoryHistoryProps) 
   const { t } = useTranslation('staff');
   return (
     <section aria-labelledby="story-history-heading" className="flex flex-col gap-2">
-      <h2
-        id="story-history-heading"
-        className="m-0 font-heading text-[24px] font-bold text-heading"
-      >
+      <h2 id="story-history-heading" className="m-0 type-heading text-ink-heading">
         {t('stories.history.heading')}
       </h2>
-      <p className="m-0 text-body">{t('stories.history.intro')}</p>
+      <p className="m-0 text-ink-muted">{t('stories.history.intro')}</p>
       {history.length === 0 ? (
-        <p className="m-0 text-body">{t('stories.history.empty')}</p>
+        <p className="m-0 text-ink-muted">{t('stories.history.empty')}</p>
       ) : (
         <ol className="m-0 list-none p-0">
           {history.map((version) => (

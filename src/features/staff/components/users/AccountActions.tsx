@@ -49,14 +49,18 @@ function offeredActions(summary: AccountSummary): AccountActionKind[] {
  *
  * @param props.summary - the account
  * @param props.actions - useAccountActions's result
+ * @param props.onlyKinds - the actions to offer, when fewer than the account page's (the Users
+ *   list's side panel offers warn, suspend, ban and sign out everywhere, S1-E11-47)
  * @returns the section
  */
 export function AccountActions({
   summary,
   actions,
+  onlyKinds,
 }: {
   summary: AccountSummary;
   actions: Actions;
+  onlyKinds?: readonly AccountActionKind[];
 }) {
   const { t } = useTranslation('staff');
   const [openKind, setOpenKind] = useState<AccountActionKind | null>(null);
@@ -69,14 +73,11 @@ export function AccountActions({
 
   return (
     <section aria-labelledby="account-actions-heading" className="flex flex-col gap-4">
-      <h2
-        id="account-actions-heading"
-        className="m-0 font-heading text-[24px] font-bold text-heading"
-      >
+      <h2 id="account-actions-heading" className="m-0 type-heading text-ink-heading">
         {t('users.actions.heading')}
       </h2>
       {summary.staffRoles.length > 0 && (
-        <p className="m-0 text-sm text-meta">{t('users.actions.staffAccount')}</p>
+        <p className="m-0 type-body text-ink-muted">{t('users.actions.staffAccount')}</p>
       )}
       {actions.actFailure !== null && (
         <Notice tone="error">{t(`users.failures.${actions.actFailure}`)}</Notice>
@@ -85,16 +86,18 @@ export function AccountActions({
         <Notice tone="success">{t(`users.actions.done.${actions.doneKind}`)}</Notice>
       )}
       <div className="flex flex-wrap gap-2">
-        {offeredActions(summary).map((kind) => (
-          <Button
-            key={kind}
-            variant={kind === 'ban' ? 'destructive' : 'secondary'}
-            aria-expanded={openKind === kind}
-            onClick={() => setOpenKind(openKind === kind ? null : kind)}
-          >
-            {t(`users.actions.labels.${kind}`)}
-          </Button>
-        ))}
+        {offeredActions(summary)
+          .filter((kind) => onlyKinds === undefined || onlyKinds.includes(kind))
+          .map((kind) => (
+            <Button
+              key={kind}
+              variant={kind === 'ban' ? 'destructive' : 'secondary'}
+              aria-expanded={openKind === kind}
+              onClick={() => setOpenKind(openKind === kind ? null : kind)}
+            >
+              {t(`users.actions.labels.${kind}`)}
+            </Button>
+          ))}
       </div>
       {openKind !== null && (
         <AccountActionForm
@@ -105,7 +108,9 @@ export function AccountActions({
           onCancel={() => setOpenKind(null)}
         />
       )}
-      <p className="m-0 text-sm text-meta">{t('users.actions.dataRequests')}</p>
+      {onlyKinds === undefined && (
+        <p className="m-0 type-body text-ink-muted">{t('users.actions.dataRequests')}</p>
+      )}
     </section>
   );
 }

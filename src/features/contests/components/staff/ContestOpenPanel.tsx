@@ -27,12 +27,12 @@ function NotOpenYet({ editor }: { editor: ContestEditor }) {
   return (
     <>
       {editor.problems.length > 0 ? (
-        <div className="flex flex-col gap-1 text-body">
-          <p className="m-0 text-sm font-semibold text-ink">{t('staff.editor.notReady')}</p>
+        <div className="flex flex-col gap-1 text-ink-muted">
+          <p className="m-0 type-body font-semibold text-ink">{t('staff.editor.notReady')}</p>
           <ProblemList problems={editor.problems} />
         </div>
       ) : (
-        <p className="m-0 text-sm text-body">{t('staff.editor.ready')}</p>
+        <p className="m-0 type-body text-ink-muted">{t('staff.editor.ready')}</p>
       )}
       <div>
         <Button
@@ -66,16 +66,16 @@ export function ContestOpenPanel({
   return (
     <section
       aria-labelledby="contest-open-heading"
-      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-5"
+      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6"
       aria-live="polite"
     >
-      <h2 id="contest-open-heading" className="m-0 font-heading text-[20px] font-bold text-heading">
+      <h2 id="contest-open-heading" className="m-0 type-subheading text-ink-heading">
         {t('staff.editor.openHeading')}
       </h2>
       {contest.openedAt === null ? (
         <NotOpenYet editor={editor} />
       ) : (
-        <p className="m-0 text-sm text-body">
+        <p className="m-0 type-body text-ink-muted">
           {t('staff.editor.openSince', {
             date: formatLocalDateTime(new Date(contest.openedAt), i18n.language),
           })}

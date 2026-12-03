@@ -39,9 +39,9 @@ function PromptList({
   const { t } = useHubTranslation();
   if (state.prompts.isError) return <Notice tone="error">{t('hubStaff.loadFailed')}</Notice>;
   if (state.prompts.data === undefined)
-    return <p className="m-0 text-meta">{t('hubStaff.loading')}</p>;
+    return <p className="m-0 text-ink-muted">{t('hubStaff.loading')}</p>;
   if (state.prompts.data.length === 0)
-    return <p className="m-0 text-body">{t('hubStaff.prompts.empty')}</p>;
+    return <p className="m-0 text-ink-muted">{t('hubStaff.prompts.empty')}</p>;
   return (
     <ul
       className="m-0 flex list-none flex-col gap-3 p-0"
@@ -78,15 +78,15 @@ export function PromptsSection() {
       : `hubStaff.failures.${state.changeFailure ?? 'failed'}`;
   return (
     <section aria-labelledby="staff-hub-prompts" className="flex max-w-[720px] flex-col gap-4">
-      <h2 id="staff-hub-prompts" className="m-0 font-heading text-2xl font-bold text-heading">
+      <h2 id="staff-hub-prompts" className="m-0 type-heading text-ink-heading">
         {t('hubStaff.prompts.heading')}
       </h2>
-      <p className="m-0 text-body">{t('hubStaff.prompts.intro')}</p>
+      <p className="m-0 text-ink-muted">{t('hubStaff.prompts.intro')}</p>
       <div aria-live="polite">
         {state.changeFailure !== null && <Notice tone="error">{t(failureKey)}</Notice>}
       </div>
       {editingId === 'new' ? (
-        <Card className="flex flex-col gap-3 p-5">
+        <Card className="flex flex-col gap-3 p-6">
           <PromptForm
             initial={newDraft}
             isBusy={state.isChanging}

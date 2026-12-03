@@ -12,7 +12,7 @@ import type { AccountOpenCase } from '../../api/userManagement';
 import { useAccountWords } from '../../hooks/useAccountWords';
 
 /** The shared heading style of the account page's sections. */
-const sectionHeading = 'm-0 font-heading text-[24px] font-bold text-heading';
+const sectionHeading = 'm-0 type-heading text-ink-heading';
 
 /**
  * "Open cases".
@@ -29,7 +29,7 @@ export function AccountOpenCases({ cases }: { cases: AccountOpenCase[] }) {
       <h2 id="account-cases-heading" className={sectionHeading}>
         {t('users.cases.heading')}
       </h2>
-      {cases.length === 0 && <p className="m-0 text-body">{t('users.cases.none')}</p>}
+      {cases.length === 0 && <p className="m-0 text-ink-muted">{t('users.cases.none')}</p>}
       <ul className="m-0 flex list-none flex-col gap-2 p-0">
         {cases.map((openCase) => (
           <li key={openCase.caseId} className="flex flex-wrap items-baseline gap-x-2">
@@ -40,7 +40,7 @@ export function AccountOpenCases({ cases }: { cases: AccountOpenCase[] }) {
             >
               {openCase.reference}
             </Link>
-            <span className="text-body">
+            <span className="text-ink-muted">
               {t('users.cases.line', {
                 reason:
                   openCase.topReason === null

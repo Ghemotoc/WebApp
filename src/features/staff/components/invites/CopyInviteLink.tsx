@@ -41,7 +41,7 @@ export function CopyInviteLink({ inviteId, link, note }: CopyInviteLinkProps) {
   }
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex flex-col gap-2">
       <label htmlFor={fieldId} className="sr-only">
         {t('invites.columns.link')}
       </label>
@@ -52,7 +52,7 @@ export function CopyInviteLink({ inviteId, link, note }: CopyInviteLinkProps) {
           readOnly
           value={link}
           onFocus={(event) => event.target.select()}
-          className="h-11 min-w-0 flex-1 field-box px-4 font-body text-[15px]"
+          className="h-11 min-w-0 flex-1 field-box px-4 font-body type-body"
         />
         <Button
           variant="secondary"
@@ -63,7 +63,7 @@ export function CopyInviteLink({ inviteId, link, note }: CopyInviteLinkProps) {
         </Button>
       </div>
       {copyState === 'failed' && (
-        <p className="m-0 text-sm text-destructive">{t('invites.copy.failed')}</p>
+        <p className="m-0 type-body text-destructive">{t('invites.copy.failed')}</p>
       )}
     </div>
   );

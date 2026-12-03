@@ -40,9 +40,9 @@ export function CopyPageForm({ page }: { page: StaffLandingPage }) {
       noValidate
       aria-labelledby="landing-copy-heading"
       onSubmit={(event) => void submit(event)}
-      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-5"
+      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6"
     >
-      <h3 id="landing-copy-heading" className="m-0 font-heading text-lg font-bold text-heading">
+      <h3 id="landing-copy-heading" className="m-0 type-subheading text-ink-heading">
         {t('copy.heading')}
       </h3>
       <div className="flex flex-wrap items-end gap-4">

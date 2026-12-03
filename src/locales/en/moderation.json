@@ -164,7 +164,26 @@
     "summary": "{{what}}. Reports: {{count}}, the first received {{when}}. Reports about the same item are grouped here.",
     "statementsHeading": "Statement of reasons",
     "noStatement": "No statement was sent: either the decision was “No action”, or the authority’s order said not to tell the uploader.",
-    "summaryReturning": "{{what}}. Flagged {{when}}: this account signed up from the same scrambled IP as an account banned in the last 30 days. Nobody was blocked; decide whether it is the same person."
+    "summaryReturning": "{{what}}. Flagged {{when}}: this account signed up from the same scrambled IP as an account banned in the last 30 days. Nobody was blocked; decide whether it is the same person.",
+    "sections": {
+      "reportedContent": "Reported content",
+      "reporterNote": "Reporter's note",
+      "decide": "Decide",
+      "caseHistory": "Case history",
+      "accountHistory": "Account history",
+      "statement": "Statement preview",
+      "reportsSummary_one": "{{count}} report",
+      "reportsSummary_few": "{{count}} reports",
+      "reportsSummary_other": "{{count}} reports",
+      "decisionsSummary_one": "{{count}} decision",
+      "decisionsSummary_few": "{{count}} decisions",
+      "decisionsSummary_other": "{{count}} decisions",
+      "sanctionsSummary_one": "{{count}} sanction",
+      "sanctionsSummary_few": "{{count}} sanctions",
+      "sanctionsSummary_other": "{{count}} sanctions",
+      "statementSummary": "What the person was told",
+      "nothingToDo": "Nothing left to do here: the case is decided."
+    }
   },
   "failures": {
     "not_allowed": "You can’t do this. Only moderation staff can, and safeguarding cases need the safeguarding permission.",
@@ -373,7 +392,8 @@
     "release": "Release",
     "refused": "Someone else claimed this case less than an hour ago. Ask them, or try again later.",
     "pill": "Claimed by @{{handle}}",
-    "pillMine": "Claimed by you"
+    "pillMine": "Claimed by you",
+    "claimedNote": "Claimed."
   },
   "picture": {
     "heading": "The picture",

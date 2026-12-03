@@ -28,13 +28,11 @@ import { SpotlightsSection } from './SpotlightsSection';
 export function StaffHubPage() {
   const { t } = useHubTranslation();
   return (
-    <PageContainer className="flex flex-col gap-10 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-12 pt-12 pb-8">
       <title>{t('hubStaff.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-          {t('hubStaff.heading')}
-        </h1>
-        <p className="m-0 text-body">{t('hubStaff.intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('hubStaff.heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('hubStaff.intro')}</p>
       </div>
       <PromptsSection />
       <CallsSection />

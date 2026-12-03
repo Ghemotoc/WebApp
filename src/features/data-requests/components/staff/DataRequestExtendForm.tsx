@@ -68,7 +68,7 @@ export function DataRequestExtendForm({ request, isActing, onExtend }: DataReque
   if (isFirstMonthOver || fields.months === undefined) {
     return (
       <DataRequestSection id="data-request-extend" heading={t('page.extendHeading')}>
-        <p className="m-0 text-body">
+        <p className="m-0 text-ink-muted">
           {isFirstMonthOver ? t('page.extendTooLate') : t('page.extendedFully')}
         </p>
       </DataRequestSection>
@@ -76,7 +76,7 @@ export function DataRequestExtendForm({ request, isActing, onExtend }: DataReque
   }
   return (
     <DataRequestSection id="data-request-extend" heading={t('page.extendHeading')}>
-      <p className="m-0 text-body">{t('page.extendHint')}</p>
+      <p className="m-0 text-ink-muted">{t('page.extendHint')}</p>
       <form className="flex flex-col gap-4" onSubmit={fields.submit}>
         <Select
           id="data-request-months"

@@ -18,6 +18,10 @@ create extension if not exists pgtap with schema extensions;
 
 select plan(24);
 
+-- Sign-up is open since OPEN-SIGNUP (Robert, 2 Dec 2026); this file also tests sign-up by
+-- invitation only, so it switches invite_only on for itself.
+update public.feature_flags set is_enabled = true where key = 'invite_only';
+
 -- The invite-only test with the waiting list off (WAITLIST-1 is tested in 310): without a code,
 -- sign-up is refused, as before the list.
 update public.feature_flags set is_enabled = false where key = 'waitlist';

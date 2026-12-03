@@ -204,7 +204,7 @@
     "moreChapters_few": "{{count}} more chapters",
     "moreChapters_other": "{{count}} more chapters",
     "promptTitle": "Log in to read on",
-    "promptBody": "Reading and writing on {{productName}} are free, with no tracking ads. For now {{productName}} is a test for invited adults: if you have an invitation, log in, or join with the link in your invitation.",
+    "promptBody": "Reading and writing on {{productName}} are free, with no tracking ads. Log in, or join: anyone 18 or over can, from any country.",
     "appsNote": "{{productName}} is on the web for now. The desktop and phone apps come after the web launch.",
     "noPreviewTitle": "No preview for this story",
     "noPreviewBody_16_plus": "The writer rated it 16+. We don’t know the age of visitors who aren’t logged in, so they see the story’s details but none of the text.",
@@ -335,5 +335,33 @@
       "public-domain-transcription": "Public-domain transcription"
     },
     "sourceMissing": "Source to be added."
+  },
+  "missingParts": {
+    "heading": "Parts",
+    "summary_one": "{{have}} of {{count}} part is in the library. The others are listed in their place, greyed out.",
+    "summary_few": "{{have}} of {{count}} parts are in the library. The others are listed in their place, greyed out.",
+    "summary_other": "{{have}} of {{count}} parts are in the library. The others are listed in their place, greyed out.",
+    "readerSummary_one": "{{have}} of {{count}} part is in the library.",
+    "readerSummary_few": "{{have}} of {{count}} parts are in the library.",
+    "readerSummary_other": "{{have}} of {{count}} parts are in the library.",
+    "switchLabel": "Show missing parts",
+    "switchHint": "Greyed out, in their place. Turn off to list only the ones you can read.",
+    "notInLibrary": "Not in the library",
+    "runTitle": "{{first}} to {{last}}",
+    "runCount_one": "{{count}} not in the library",
+    "runCount_few": "{{count}} not in the library",
+    "runCount_other": "{{count}} not in the library",
+    "showRun_one": "Show {{count}}",
+    "showRun_few": "Show {{count}}",
+    "showRun_other": "Show {{count}}",
+    "showRunLabel_one": "Show {{count}}: {{first}} to {{last}}, not in the library",
+    "showRunLabel_few": "Show {{count}}: {{first}} to {{last}}, not in the library",
+    "showRunLabel_other": "Show {{count}}: {{first}} to {{last}}, not in the library",
+    "listRange": "Parts 1 to {{shown}} of {{count}}",
+    "showNext": "Show the next {{count}}",
+    "whyHeading": "Why some are missing",
+    "whyText": "This edition has {{have}} of the {{count}} parts. The others have no free edition in the library yet.",
+    "tellUs": "Tell us about a free edition",
+    "reading": "Reading"
   }
 }

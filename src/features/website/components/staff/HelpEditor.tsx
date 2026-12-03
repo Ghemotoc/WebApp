@@ -98,8 +98,9 @@ function EntryRow({ entryKey, entry, title, state, onOpen, place }: EntryRowProp
   const { t } = useTranslation('websiteAdmin');
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline py-2">
-      <span className="min-w-0 flex-1 break-words text-body">
-        {title} <span className="text-sm text-meta">· {t(`states.${entryStateOf(entry)}`)}</span>
+      <span className="min-w-0 flex-1 break-words text-ink-muted">
+        {title}{' '}
+        <span className="type-body text-ink-muted">· {t(`states.${entryStateOf(entry)}`)}</span>
       </span>
       <span className="flex gap-2">
         <Button
@@ -151,7 +152,7 @@ function EntryList({
   return (
     <section className="flex flex-col gap-3" aria-labelledby={`${listName}-list`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id={`${listName}-list`} className="m-0 font-heading text-[22px] font-bold text-heading">
+        <h2 id={`${listName}-list`} className="m-0 type-heading text-ink-heading">
           {t(`${listName}.heading`)}
         </h2>
         <Button variant="secondary" onClick={() => onOpen(null)}>
@@ -243,7 +244,7 @@ export function HelpEditor({ marketCode, language }: HelpEditorProps) {
   const [open, setOpen] = useState<OpenEntry>(null);
   const today = romaniaDateOf(new Date());
   if (pages.isLoading || questions.isLoading)
-    return <p className="m-0 text-meta">{t('loading')}</p>;
+    return <p className="m-0 text-ink-muted">{t('loading')}</p>;
   const pageEntries = entriesIn(pages, language, today);
   const questionEntries = entriesIn(questions, language, today).sort(
     (first, second) =>

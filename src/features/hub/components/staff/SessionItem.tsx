@@ -55,7 +55,7 @@ export function SessionItem({ session, state, isEditing, onEdit, onDone }: Sessi
   if (isEditing) {
     return (
       <li>
-        <Card className="flex flex-col gap-3 p-5">
+        <Card className="flex flex-col gap-3 p-6">
           <SessionForm
             initial={{ ...session, linkUrl: session.linkUrl ?? '' }}
             isBusy={state.isChanging}
@@ -70,23 +70,23 @@ export function SessionItem({ session, state, isEditing, onEdit, onDone }: Sessi
   const isPast = new Date(session.startsAt).getTime() <= openedAt;
   return (
     <li>
-      <Card className="flex flex-col gap-3 p-5">
+      <Card className="flex flex-col gap-3 p-6">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="m-0 text-sm text-meta">
+          <p className="m-0 type-body text-ink-muted">
             {formatStaffStart(session.startsAt, i18n.language)}
           </p>
           <InfoPill tone="sky">{t(`hub.sessions.language.${session.languageCode}`)}</InfoPill>
           <InfoPill tone="plum">{t(`hub.sessions.rating.${session.rating}`)}</InfoPill>
           {isPast && <InfoPill tone="neutral">{t('hubStaff.sessions.past')}</InfoPill>}
         </div>
-        <p lang="en" className="m-0 font-semibold break-words text-heading">
+        <p lang="en" className="m-0 font-semibold break-words text-ink-heading">
           {session.titleEn}
         </p>
-        <p lang="en" className="m-0 text-sm break-words text-body">
+        <p lang="en" className="m-0 type-body break-words text-ink-muted">
           {session.placeEn}
         </p>
         {session.linkUrl !== null && (
-          <p className="m-0 text-sm break-all text-meta">{session.linkUrl}</p>
+          <p className="m-0 type-body break-all text-ink-muted">{session.linkUrl}</p>
         )}
         <div className="flex flex-wrap gap-3">
           <Button

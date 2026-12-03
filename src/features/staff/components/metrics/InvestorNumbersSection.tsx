@@ -115,7 +115,7 @@ export function InvestorNumbersSection() {
   // The page above already says who may see the numbers.
   if (failure === 'not_allowed') return null;
   if (failure !== null) return <Notice tone="error">{t('metrics.investor.unreachable')}</Notice>;
-  if (numbers === null) return <p className="m-0 text-meta">{t('metrics.loading')}</p>;
+  if (numbers === null) return <p className="m-0 text-ink-muted">{t('metrics.loading')}</p>;
   return (
     <>
       <InvestorLatestCard

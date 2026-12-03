@@ -8,14 +8,15 @@ The signed-in Home at `/` (`MemberHomePage`, shown by WebsiteHomePage), the Writ
 - `components/HubMonthSummary.tsx` (CALM-7c): the writing month in the hero: the words against the goal, the thread bar, the streak and the words a day still needed (`lib/monthPace.ts`), and a link down to the badges.
 - `components/HubContinueReading.tsx` (CALM-7c): the stories the reader has a place in, three covers to a row with the thread line, from `my_library()`.
 - `components/HubDrafts.tsx` (CALM-7c): the chapter saved last (opens the editor) and up to two more of the writer's stories, each a small cover, the title and a meta line.
-- `components/HubToolsSection.tsx` (CALM-7c, HUBMATCH-1): "Tools for the next chapter": the prompt of the week as board A03's quote card (`.prompt-card` in `src/styles/index.css`) with the rising writers beside the how-to guides.
+- `components/HubToolsSection.tsx` (CALM-7c, HUBMATCH-1): "Tools for the next chapter": the prompt of the week as board A03's quote card (`.prompt-card` in `src/styles/index.css`) with the rising writers beside the writing guides staff picked for Home (GUIDES-5).
 - `components/HubFollowingRow.tsx` (CALM-7c): stories from writers the member follows, four covers to a row.
 - `components/HubTalk.tsx` (CALM-7c): up to four forum threads with new posts for the member, from `useNewForYou`.
 - `components/HubContests.tsx`: one entry per open contest under a 2 px thread line, three to a row from 900 px (the landing page's first picture as its cover, days left, word limit, prize, how many entries count, how to enter, a link to its landing page), or a short line when none is open. The cover and the count come from `writers_hub_contests()` (GAPS-12a).
 - `components/HubPrompt.tsx` (GAPS-12c): the prompt of the week with how many writers tried it and how long it runs, "Write from this prompt" (`/write/new?prompt=<ID>`) and "Another prompt", which pages through the earlier ones. Drawn as a quote card (HUBMATCH-1); until staff write the first prompt it keeps its label and one quiet line.
 - `components/PromptNote.tsx`: on the new-story screen, the prompt the story is being started from.
 - `components/staff/`: `/staff/hub`, where staff with the contests area keep the hub's content. `StaffHubPage.tsx` shows `PromptsSection.tsx` (`PromptForm`, `PromptItem`) `SpotlightsSection.tsx` (`SpotlightForm`, `SpotlightItem`, GAPS-12e), `LearningPathSection.tsx` (`LearningStepForm`, GAPS-12g), `SessionsSection.tsx` (`SessionForm`, `SessionItem`, GAPS-12h) and `CallsSection.tsx` (`CallForm`, `CallItem`); `ConfirmDeleteButtons.tsx` and `formatStaffDay.ts` are shared.
-- `components/HubToolsGuides.tsx`: the right of Home's Tools band: up to four quiet rows, the how-to guides ("Guide · 6 min · summary") and the next live session.
+- `components/HubToolsGuides.tsx`: the right of Home's Tools band: three writing guides staff picked for Home ("Guide · 6 min · card line", GUIDES-5) and the next live session; left out when there is neither.
+- `components/HubGuideRows.tsx`: the hub's "Writing guides": four guides staff picked for the hub, "Guides" opening the Guides home (GUIDES-5, HUBMATCH-4); left out when none is picked.
 - `components/HubHeroActivity.tsx` and `lib/heroActivity.ts`: the hero's lines on this week's comments, followers and new chapters, from the member's notifications.
 - `components/HubWeek.tsx` (GAPS-12b, HUBMATCH-3): "This week": chapters posted, new reads, comments and followers ("+9") in the last 7 days, with "Every number" to the statistics on `/write`. A number from fewer than 5 people reads "fewer than 5".
 - `components/HubPath.tsx`, `PathStepList.tsx` and `LearningPathPage.tsx` (GAPS-12g): "Learning path": the seven days on the hub with a tick on the finished ones and "Continue day N", and each day's lesson and task at `/hub/path?day=N` with "Mark day N done".
@@ -35,7 +36,7 @@ The signed-in Home at `/` (`MemberHomePage`, shown by WebsiteHomePage), the Writ
 - `api/hubSpotlight.ts`, `hooks/useHubSpotlight.ts` and `hooks/useStaffSpotlights.ts`: `writers_hub_spotlight()`, `my_writer_spotlights()`, `answer_writer_spotlight()`, `admin_writer_spotlights()`, `admin_invite_writer_spotlight()` and `admin_delete_writer_spotlight()`.
 - `hooks/useHomeAddress.ts`: where the logo leads (`/hub` signed in, `/` signed out); used by `TopBar` and `PhoneHeader`.
 - `lib/hubDates.ts`: the day in the hero and the days left on a contest, in Romanian time.
-- `lib/howToGuides.ts`: picks the how-to guides from the help pages and pages through them, three a page.
+- `lib/howToGuides.ts`: picks the how-to help pages for the Resources page.
 - `lib/monthPace.ts` (CALM-7c): the writing month's day, the days left and the words a day that still reach the goal, on the Bucharest calendar.
 - `registerHubTranslations.ts`: the `hub` text namespace (`src/locales/*/hub.json`).
 - The guides and the writers' rights page are CMS help pages, not locale text (CLAUDE.md rule 4): the migration `…_g9a_writers_hub.sql` publishes version 1 and admins edit them in Staff › Website.

@@ -123,7 +123,11 @@ test.describe('picture reviewers and the opening alert (ADMIN-2e2a)', () => {
     ).toBe('1');
 
     const ownerPage = await openAs(browser, 'owner', '/staff');
-    const panel = ownerPage.getByRole('region', { name: 'Uploaded pictures opened by staff' });
+    // A folding box at the bottom of Today, closed at first (S1-E11-44).
+    await ownerPage.getByText('Who opened uploaded pictures this week').click();
+    const panel = ownerPage.locator('details', {
+      hasText: 'Who opened uploaded pictures this week',
+    });
     await expect(panel.getByText('@moderator')).toBeVisible();
     await expect(panel.getByRole('link', { name: 'Open the audit log' })).toBeVisible();
     expect(
@@ -141,7 +145,10 @@ test.describe('picture reviewers and the opening alert (ADMIN-2e2a)', () => {
     }) => {
       runSql(`update public.profiles set locale = '${view.language}' where handle = 'owner';`);
       await useSessionInBrowser(page.context(), (await signInPersona('owner')).session);
-      await checkScreen(page, view);
+      // Open the folding box (S1-E11-44), so axe checks what is inside it too.
+      await checkScreen(page, view, async (opened) => {
+        await opened.locator('details summary').last().click();
+      });
     });
   }
 });

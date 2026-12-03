@@ -79,12 +79,10 @@ export function TeacherCheckCard({
   }
 
   return (
-    <li className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5">
-      <div className="flex flex-col gap-0.5">
-        <h2 className="m-0 font-heading text-[20px] font-bold text-heading">
-          {request.displayName}
-        </h2>
-        <p className="m-0 text-sm text-meta">@{request.handle ?? ''}</p>
+    <li className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6">
+      <div className="flex flex-col gap-1">
+        <h2 className="m-0 type-subheading text-ink-heading">{request.displayName}</h2>
+        <p className="m-0 type-body text-ink-muted">@{request.handle ?? ''}</p>
       </div>
       <LabelRows rows={rows} />
       {request.hasProof && (
@@ -92,7 +90,7 @@ export function TeacherCheckCard({
           <Button variant="secondary" className="self-start" onClick={() => void openProof()}>
             {t('teacherChecks.openProof')}
           </Button>
-          <p className="m-0 text-sm text-meta" aria-live="polite">
+          <p className="m-0 type-body text-ink-muted" aria-live="polite">
             {isOpenFailed ? t('teacherChecks.failures.unreachable') : t('teacherChecks.proofNote')}
           </p>
         </div>

@@ -35,7 +35,7 @@ type Waitlist = ReturnType<typeof useStaffWaitlist>;
 function WaitlistCounts({ counts }: { counts: NonNullable<Waitlist['data']>['counts'] }) {
   const { t } = useTranslation('staff');
   return (
-    <p className="m-0 text-body">
+    <p className="m-0 text-ink-muted">
       <b>{t('waitlist.counts.waiting', { count: counts.waiting })}</b>{' '}
       {t('waitlist.counts.byAnswer', { write: counts.write, read: counts.read, both: counts.both })}{' '}
       {t('waitlist.counts.admitted', { count: counts.admitted })}
@@ -92,12 +92,12 @@ function admitFailureKey(failure: WaitlistFailure): string {
 function WaitlistBody({ waitlist }: { waitlist: Waitlist }) {
   const { t } = useTranslation('staff');
   if (waitlist.loadFailure === 'not_allowed') {
-    return <p className="m-0 text-body">{t('waitlist.notAllowed')}</p>;
+    return <p className="m-0 text-ink-muted">{t('waitlist.notAllowed')}</p>;
   }
   if (waitlist.loadFailure !== null) {
     return <Notice tone="error">{t('waitlist.loadFailed')}</Notice>;
   }
-  if (waitlist.data === null) return <p className="m-0 text-body">{t('waitlist.loading')}</p>;
+  if (waitlist.data === null) return <p className="m-0 text-ink-muted">{t('waitlist.loading')}</p>;
   const { filters, data } = waitlist;
   return (
     <>
@@ -139,14 +139,12 @@ export function StaffWaitlistPage() {
   const { t } = useTranslation('staff');
   const waitlist = useStaffWaitlist();
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('waitlist.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{t('waitlist.eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-          {t('waitlist.heading')}
-        </h1>
-        <p className="m-0 text-body">{t('waitlist.intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('waitlist.heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('waitlist.intro')}</p>
       </div>
       <div className="flex max-w-[960px] flex-col gap-6">
         <WaitlistBody waitlist={waitlist} />

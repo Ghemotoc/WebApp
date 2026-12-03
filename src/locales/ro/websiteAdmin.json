@@ -55,7 +55,9 @@
     "placeholders_changed": "Păstrează aceleași variabile (bulinele din previzualizare) ca textul implicit.",
     "brand_name": "Nu scrie numele produsului sau al companiei: folosește aceeași variabilă ca textul implicit, ca o redenumire să-l schimbe peste tot.",
     "before_start": "Alege o ultimă zi egală cu prima sau după ea.",
-    "longer_than_a_year": "Ce revine în fiecare an poate dura cel mult un an."
+    "longer_than_a_year": "Ce revine în fiecare an poate dura cel mult un an.",
+    "unknown": "Alege una care există.",
+    "too_many": "Sunt prea multe."
   },
   "failures": {
     "not_allowed": "Doar proprietarul și administratorii pot edita site-ul.",
@@ -67,7 +69,10 @@
     "unknown_market": "Piața nu există.",
     "unknown_language": "Limba nu e una dintre limbile acestei piețe.",
     "home_page_stays": "Pagina principală poate fi înlocuită, dar nu scoasă.",
-    "bad_key": "Aceasta nu e o cheie de text."
+    "bad_key": "Aceasta nu e o cheie de text.",
+    "own_guide": "Ghidul îl verifică altcineva din echipă.",
+    "note_needed": "Scrie ce trebuie schimbat înainte să-l trimiți înapoi.",
+    "not_allowed_to_publish": "Doar proprietarul și administratorii publică ghiduri. Cere o verificare, iar un administrator îl publică."
   },
   "outcomes": {
     "save": "Ciorna e salvată. Pe site nu s-a schimbat nimic.",
@@ -76,7 +81,10 @@
     "remove": "Scos. Nu mai apare pe site.",
     "reset": "De azi apare din nou textul implicit.",
     "occasionSaved": "Salvat. Cititorii văd schimbarea în cel mult un minut.",
-    "occasionRemoved": "Scos din calendar. Cititorii văd schimbarea în cel mult un minut."
+    "occasionRemoved": "Scos din calendar. Cititorii văd schimbarea în cel mult un minut.",
+    "askReview": "Trimis la verificare. Așteaptă la În așteptarea verificării.",
+    "approve": "Aprobat. Un administrator îl poate publica.",
+    "sendBack": "Trimis înapoi cu nota ta."
   },
   "history": {
     "heading": "Versiuni",

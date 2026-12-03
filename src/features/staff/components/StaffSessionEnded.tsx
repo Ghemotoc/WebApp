@@ -61,10 +61,8 @@ export function StaffSessionEnded() {
         <PageContainer className="flex max-w-[720px] flex-col gap-4 pt-16 pb-12">
           <title>{t('sessionEnded.documentTitle')}</title>
           <Eyebrow>{t('shell.eyebrow')}</Eyebrow>
-          <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-            {t('sessionEnded.heading')}
-          </h1>
-          <p className="m-0 text-body">{t('sessionEnded.body')}</p>
+          <h1 className="m-0 type-title text-ink-heading">{t('sessionEnded.heading')}</h1>
+          <p className="m-0 text-ink-muted">{t('sessionEnded.body')}</p>
           <div className="flex flex-wrap items-center gap-4">
             <Button onClick={() => void signInAgain()} disabled={isSigningOut}>
               {isSigningOut ? t('sessionEnded.signingOut') : t('sessionEnded.signInAgain')}

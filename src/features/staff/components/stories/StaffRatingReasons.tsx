@@ -31,7 +31,7 @@ export function StaffRatingReasons({ settings, onChange }: StaffRatingReasonsPro
   if (!ratingsWithReasons.includes(settings.rating)) return null;
   return (
     <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
-      <legend className="mb-1 p-0 text-sm font-semibold text-heading">
+      <legend className="mb-1 p-0 type-body font-semibold text-ink-heading">
         {t('labels.reasons', { rating: t(`rating.${settings.rating}`) })}
       </legend>
       {storyRatingReasons.map((reason) => (

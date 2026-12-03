@@ -10,7 +10,7 @@ import { StaffBrowserBars } from './StaffBrowserBars';
 
 /** The two page colours from src/styles/tokens.css that this test uses. */
 const memberDay = '#f4f0ec';
-const staffDay = '#f3ece0';
+const staffDay = '#ffffff';
 
 let added: HTMLElement[] = [];
 
@@ -37,7 +37,7 @@ function barColour(): string | null {
 }
 
 describe('StaffBrowserBars', () => {
-  it("gives the bars the staff area's beige while the frame is on screen, the member's after", () => {
+  it("gives the bars the staff area's page colour while the frame is on screen, the member's after", () => {
     const view = render(
       <div data-area="staff">
         <StaffBrowserBars />

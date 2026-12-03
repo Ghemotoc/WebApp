@@ -90,7 +90,8 @@
     "dataRequests": "Cereri privind datele",
     "pictures": "Imagini de verificat",
     "featured": "Recomandate",
-    "landingPages": "Constructor de pagini"
+    "landingPages": "Constructor de pagini",
+    "guides": "Ghiduri"
   },
   "shell": {
     "eyebrow": "Echipă",
@@ -102,7 +103,10 @@
     "signed_out": "Conectează-te cu un cont de echipă ca să deschizi site-ul de administrare.",
     "not_staff": "Contul tău nu are un rol în echipă, așa că site-ul de administrare rămâne închis. Dacă lucrezi în echipă, cere unui proprietar sau administrator să dea un rol contului tău de echipă.",
     "signIn": "Conectare",
-    "goHome": "Mergi la Acasă"
+    "goHome": "Mergi la Acasă",
+    "googleHint": "Membrii echipei se conectează cu contul Google de pe adresa echipei. Prima conectare îți face contul de echipă.",
+    "googleGroup": "Conectare la site-ul de administrare",
+    "googleFailed": "Conectarea cu Google nu a putut porni. Încearcă din nou peste puțin timp; dacă se repetă, cere unui proprietar să verifice dacă e configurată conectarea cu Google."
   },
   "workspace": {
     "documentTitle": "Conectare cu Google · {{productName}}",
@@ -145,16 +149,51 @@
       "data_requests": "Înregistrează și rezolvă cererile de a vedea, muta, corecta sau șterge datele cuiva, fiecare în termenul ei.",
       "pictures": "Imaginile din poveștile pentru toate vârstele și 13+ și imaginile de la cei sub 16 ani, care așteaptă un moderator.",
       "featured": "Alege Recomandatele săptămânii pentru Descoperă, din clasament.",
-      "landing_pages": "Pagini pentru concursuri, campanii și informații, construite din blocuri gata făcute, în ambele limbi."
+      "landing_pages": "Pagini pentru concursuri, campanii și informații, construite din blocuri gata făcute, în ambele limbi.",
+      "guides": "Scrie ghiduri de scriere, verifică-le pe ale colegilor și publică-le, în fiecare limbă."
     },
     "pictureOpenings": {
-      "heading": "Imagini încărcate deschise de echipă",
+      "heading": "Cine a deschis imagini încărcate săptămâna aceasta",
       "intro": "Ultimele șapte zile. Primești și un e-mail. Jurnalul de audit numește fiecare imagine.",
       "none": "Nimeni din echipă nu a deschis o imagine încărcată săptămâna aceasta.",
       "row_one": "{{count}} imagine, ultima pe {{last}}",
       "row_few": "{{count}} imagini, ultima pe {{last}}",
       "row_other": "{{count}} de imagini, ultima pe {{last}}",
       "auditLog": "Deschide jurnalul de audit"
+    }
+  },
+  "today": {
+    "documentTitle": "Azi · {{productName}}",
+    "heading": "Azi",
+    "needsYou": "Te așteaptă",
+    "loading": "Căutăm ce așteaptă…",
+    "loadFailed": "Lista nu s-a putut încărca acum. Meniul funcționează în continuare.",
+    "empty": "Nimic nu te așteaptă.",
+    "lastClosed": "Ultimul element s-a închis {{when}}.",
+    "numbers": "Cifre",
+    "due": "Termen {{when}}",
+    "overdue": "Întârziat, termenul a fost {{when}}",
+    "waiting": "Așteaptă de {{when}}",
+    "claim": "Preia",
+    "claimFor": "Preia {{label}}",
+    "open": "Deschide",
+    "openFor": "Deschide {{label}}",
+    "claimFailed": "{{label}} nu a putut fi preluat. Poate l-a preluat altcineva înainte; deschide-l ca să verifici.",
+    "removalOrder": {
+      "heading": "Ordin de eliminare {{label}}",
+      "timeLeft": "Elimină conținutul {{when}}. Legea dă o oră de la primirea ordinului.",
+      "overdue": "Ora a trecut: termenul a fost {{when}}. Acționează acum.",
+      "open": "Deschide ordinul"
+    },
+    "kinds": {
+      "case": "Raportare",
+      "picture": "Imagine",
+      "mail": "Mesaj către moderatori",
+      "appeal": "Contestație",
+      "ticket": "Cerere de asistență",
+      "age_check": "Verificare de vârstă",
+      "data_request": "Cerere privind datele",
+      "teacher_check": "Verificare de profesor"
     }
   },
   "logs": {
@@ -554,6 +593,20 @@
       "statusLabel": "Stare",
       "anyStatus": "Orice stare",
       "perPageLabel": "Pe pagină",
+      "filterButton": "Filtrează și sortează",
+      "anyCountry": "Orice țară",
+      "anyAgeGroup": "Orice grupă de vârstă",
+      "anyTime": "Oricând",
+      "withinDays_one": "Ultima {{count}} zi",
+      "withinDays_few": "Ultimele {{count}} zile",
+      "withinDays_other": "Ultimele {{count}} de zile",
+      "lastSeenLabel": "Văzut ultima dată",
+      "sortLabel": "Sortare",
+      "sorts": {
+        "newest": "Cele mai noi",
+        "oldest": "Cele mai vechi",
+        "last_seen": "Văzute recent"
+      },
       "loading": "Se încarcă conturile…",
       "count_one": "{{count}} cont",
       "count_few": "{{count}} conturi",
@@ -626,6 +679,20 @@
         "refused": "Nu s-a salvat. Încalcă o regulă pentru nume sau lipsește un câmp.",
         "unreachable": "Nu am putut ajunge la server. Verifică conexiunea și încearcă din nou."
       }
+    },
+    "sections": {
+      "about": "Despre cont",
+      "sanctions": "Sancțiuni",
+      "sanctionsSummary_one": "{{count}} sancțiune",
+      "sanctionsSummary_few": "{{count}} sancțiuni",
+      "sanctionsSummary_other": "{{count}} de sancțiuni",
+      "cases": "Cazuri",
+      "casesSummary_one": "{{count}} caz deschis",
+      "casesSummary_few": "{{count}} cazuri deschise",
+      "casesSummary_other": "{{count}} de cazuri deschise",
+      "notes": "Note",
+      "staffLog": "Jurnalul echipei",
+      "messages": "Mesaje"
     }
   },
   "waitlist": {
@@ -1596,7 +1663,8 @@
       "explain": "Folosește asta doar pentru conținut ilegal sau datele personale ale cuiva. Restul capitolului rămâne cum este, cuvintele originale sunt păstrate pentru echipă, iar persoana care scrie primește o declarație de motive.",
       "confirm": "Elimină pasajul",
       "done": "Eliminat. Persoana care scrie a primit o declarație de motive."
-    }
+    },
+    "filterButton": "Filtrează"
   },
   "featured": {
     "heading": "Recomandatele săptămânii",
@@ -1744,7 +1812,12 @@
   },
   "menu": {
     "toggle": "Meniu",
-    "empty": "Rolul tău nu are încă nicio zonă deschisă."
+    "empty": "Rolul tău nu are încă nicio zonă deschisă.",
+    "fold": "Restrânge meniul",
+    "unfold": "Deschide meniul",
+    "waiting": "{{count}} în așteptare",
+    "removalOrderOpen": "Un ordin de eliminare este deschis",
+    "folded": "Meniul echipei, restrâns"
   },
   "sessionEnded": {
     "documentTitle": "Conectează-te din nou · {{productName}}",
@@ -1758,7 +1831,7 @@
   "dashboard": {
     "heading": "Pe scurt",
     "loading": "Numărăm…",
-    "loadFailed": "Cifrele nu s-au putut încărca acum. Zonele de mai jos funcționează în continuare.",
+    "loadFailed": "Cifrele nu s-au putut încărca acum. Meniul funcționează în continuare.",
     "tiles": {
       "moderation": {
         "waiting": "Rapoarte în așteptare",
@@ -1875,5 +1948,87 @@
     "failed": "Nu s-a putut salva. Încearcă din nou.",
     "summaryNone": "Ascunsă în nicio țară",
     "summarySome": "Ascunsă în {{countries}}"
+  },
+  "pins": {
+    "pinned": "Fixate",
+    "pin": "Fixează în meniu",
+    "pinnedButton": "Fixată în meniu",
+    "unpin": "Scoate",
+    "unpinPage": "Scoate {{page}} din fixate",
+    "pinnedNote": "Fixată.",
+    "unpinnedNote": "Scoasă din fixate.",
+    "full": "Ai fixat deja {{most}} pagini. Scoate una din meniu mai întâi.",
+    "saveFailed": "Paginile fixate nu au putut fi salvate. Încearcă din nou."
+  },
+  "search": {
+    "button": "Caută orice",
+    "shortcut": "Ctrl K",
+    "title": "Caută orice",
+    "label": "Caută în evidențele echipei",
+    "close": "Închide",
+    "hint": "Scrie cel puțin 2 caractere: un nume de utilizator, un pseudonim, un titlu de poveste, un cod ca R-2318 sau un număr de solicitare. Enter deschide un cod exact.",
+    "searching": "Se caută…",
+    "nothing": "Nu am găsit nimic pentru „{{query}}”.",
+    "found_one": "{{count}} rezultat",
+    "found_few": "{{count}} rezultate",
+    "found_other": "{{count}} de rezultate",
+    "failed": "Căutarea nu a mers. Încearcă din nou.",
+    "recentEmpty": "Evidențele pe care le deschizi apar aici.",
+    "groups": {
+      "recent": "Recente",
+      "pages": "Pagini",
+      "accounts": "Conturi",
+      "cases": "Cazuri",
+      "stories": "Povești",
+      "tickets": "Solicitări de asistență",
+      "dataRequests": "Cereri privind datele",
+      "appeals": "Contestații"
+    }
+  },
+  "list": {
+    "close": "Închide",
+    "openFullPage": "Deschide pagina întreagă",
+    "loading": "Se încarcă lista…",
+    "filterOn_one": "{{label}}: {{count}} activ",
+    "filterOn_few": "{{label}}: {{count}} active",
+    "filterOn_other": "{{label}}: {{count}} active",
+    "keys": {
+      "button": "Taste rapide",
+      "heading": "Taste rapide",
+      "intro": "Tastele funcționează în coadă când nu scrii.",
+      "meanings": {
+        "next": "Cazul următor",
+        "previous": "Cazul anterior",
+        "open": "Deschide cazul",
+        "claim": "Preia cazul",
+        "nextUnclaimed": "Următorul caz nepreluat, cel cu termenul cel mai apropiat",
+        "help": "Această listă"
+      },
+      "switchLabel": "Folosește aceste taste",
+      "on": "Pornit",
+      "off": "Oprit",
+      "saveFailed": "Schimbarea nu a putut fi salvată. Încearcă din nou."
+    },
+    "views": {
+      "label": "Vizualizări",
+      "save": "Salvează vizualizarea",
+      "saveSubmit": "Salvează vizualizarea",
+      "rename": "Redenumește „{{name}}”",
+      "renameSubmit": "Redenumește",
+      "delete": "Șterge „{{name}}”",
+      "deleted": "Șters.",
+      "cancel": "Renunță",
+      "nameLabel": "Numele vizualizării",
+      "nameMissing": "Dă un nume vizualizării.",
+      "saveFailed": "Nu am putut salva vizualizările, așa că au revenit cum erau. Încearcă din nou peste puțin timp.",
+      "open": "Deschise",
+      "claimedByMe": "Preluate de mine"
+    }
+  },
+  "record": {
+    "openAll": "Deschide tot",
+    "closeAll": "Închide tot",
+    "whatYouCanDo": "Ce poți face",
+    "saveFailed": "Nu am putut salva, așa că secțiunea a revenit cum era. Încearcă din nou peste puțin timp."
   }
 }

@@ -54,7 +54,7 @@ export function CompleteEntryForm({
       noValidate
       aria-label={t('metrics.compliance.complete.label', { reference })}
       onSubmit={handleSubmit}
-      className="flex flex-col gap-4 rounded-card border border-border bg-tint p-5"
+      className="flex flex-col gap-4 rounded-card border border-border bg-tint p-6"
     >
       <Textarea
         id="compliance-complete-action"

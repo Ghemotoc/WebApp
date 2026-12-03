@@ -6,7 +6,7 @@ Who is signed in, signing up, confirming the email, logging in and out, and pass
 
 Sign-up (S1-E2-01):
 
-- `components/SignUpPage.tsx`: `/sign-up` and `/join/<code>` (board 2.1): the hero and the card. While `invite_only` is on and there is no working invite, the card shows `InviteGate`; once sent, `CheckYourEmail`; otherwise the steps and `SignUpForm`. `hooks/useInviteGateForm.ts` keeps the gate's code field: an empty code gets its own error, and after a code that didn't work the field keeps it, takes the focus and shows why (S1-E2-QA).
+- `components/SignUpPage.tsx`: `/sign-up` and `/join/<code>` (board 2.1): the hero and the card. While `invite_only` is on and there is no working invite, the card shows `InviteGate` (off since OPEN-SIGNUP, Robert, 2 Dec 2026: a code is optional, a working one is still used and a dead one is dropped with a note); once sent, `CheckYourEmail`; otherwise the steps and `SignUpForm`. `hooks/useInviteGateForm.ts` keeps the gate's code field: an empty code gets its own error, and after a code that didn't work the field keeps it, takes the focus and shows why (S1-E2-QA).
 - `components/SignUpForm.tsx` with `PasswordFields`, `YearOfBirthField` and `TermsCheckbox`; `hooks/useSignUpForm.ts` holds the answers and runs the checks.
 - `components/ConfirmEmailPage.tsx`: `/auth/confirm`, where the confirmation and log-in emails land, drawn in the shared glass `AuthCard` (bundle G6); a used link offers "Sign up again".
 - `components/AccountLinks.tsx`: the top bar's "Join for free" while signed out.
@@ -40,6 +40,7 @@ Google, Apple, Microsoft and passkeys (S1-E2-09), behind the `social_login` and 
 - `components/OtherWaysToLogIn.tsx`: the providers and "Use a passkey" above the log-in form, then `OrDivider`.
 - `components/SocialReturnPage.tsx`: `/auth/social-return`, where the providers send the person back; `api/socialReturn.ts` decides what happens.
 - `api/socialSignIn.ts`: leaving for a provider, the answers kept in sessionStorage, `finish_social_sign_up()`, `cancel_social_sign_up()` and the passkey log-in.
+- `api/staffSignIn.ts` (S1-E2-07c): `finish_staff_sign_in()`, which makes or recognises a staff account after a Google sign-in on the staff domain (the return page then goes to `/staff`), and `is_staff_email()`, which lets the sign-up form refuse a staff address in words.
 - Settings › Ways to log in lives in `src/features/account/` (`LoginMethodsSection`).
 
 The country and its age rules (MARKETS-1):

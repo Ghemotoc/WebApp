@@ -56,8 +56,8 @@ export function MarkdownField({
         onChange={onChange}
       />
       <figure className="m-0 flex min-w-0 flex-col gap-2">
-        <figcaption className="text-sm font-semibold text-ink">{t('help.preview')}</figcaption>
-        <div className="rounded-3xl border border-border bg-paper p-5">
+        <figcaption className="type-body font-semibold text-ink">{t('help.preview')}</figcaption>
+        <div className="rounded-card border border-border bg-paper p-6">
           <CmsMarkdown markdown={value} language={language} />
         </div>
       </figure>

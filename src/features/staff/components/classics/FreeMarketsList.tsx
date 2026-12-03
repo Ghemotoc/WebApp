@@ -35,14 +35,14 @@ function pillFor(answer: boolean | null): { word: string; tone: 'sage' | 'blush'
 export function FreeMarketsList({ freeMarkets }: { freeMarkets: FreeMarkets | null }) {
   const { t } = useTranslation('staff');
   if (freeMarkets === null) {
-    return <p className="m-0 text-sm text-meta">{t('classics.check.needsYear')}</p>;
+    return <p className="m-0 type-body text-ink-muted">{t('classics.check.needsYear')}</p>;
   }
   return (
     <ul aria-label={t('classics.check.heading')} className="m-0 flex list-none flex-wrap gap-2 p-0">
       {markets.map((market) => {
         const pill = pillFor(freeMarkets[market]);
         return (
-          <li key={market} className="flex items-center gap-1.5 text-sm text-body">
+          <li key={market} className="flex items-center gap-2 type-body text-ink-muted">
             {t(`classics.check.markets.${market}`)}
             <InfoPill tone={pill.tone}>{t(`classics.check.${pill.word}`)}</InfoPill>
           </li>

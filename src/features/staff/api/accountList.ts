@@ -42,12 +42,69 @@ export const accountStatusFilters: Enums<'account_status'>[] = [
   'deleted',
 ];
 
+/** The orders the Filter and sort panel offers (S1-E11-47); newest first is the default. */
+export const accountListSorts = ['newest', 'oldest', 'last_seen'] as const;
+
+/** One of those orders. */
+export type AccountListSort = (typeof accountListSorts)[number];
+
+/**
+ * How far back "Joined" and "Last seen" look, in days (S1-E11-47). A choice of ranges instead of
+ * a typed date: the question staff ask is "new this week?" or "gone quiet for a month?".
+ */
+export const accountListDayRanges = [7, 30, 90, 365] as const;
+
+/** One of those ranges. */
+export type AccountListDayRange = (typeof accountListDayRanges)[number];
+
 /** Which page to read, how big, and which accounts. */
 export interface AccountListRequest {
   pageNumber: number;
   pageSize: AccountListPageSize;
   /** One account state, or null for every account that isn't deleted. */
   status: Enums<'account_status'> | null;
+  /** A two-letter country code, or null for every country. */
+  country: string | null;
+  /** One age group, or null for every age group. */
+  ageBand: Enums<'age_band'> | null;
+  /** Joined in the last so many days, or null for any time. */
+  joinedWithinDays: AccountListDayRange | null;
+  /** Used in the last so many days, or null for any time. */
+  seenWithinDays: AccountListDayRange | null;
+  sort: AccountListSort;
+}
+
+/**
+ * The first day of a range that ends today, as the database's date (YYYY-MM-DD).
+ *
+ * @param days - how many days back
+ * @param today - today; the clock unless a test says otherwise
+ * @returns the date the range starts on
+ */
+export function rangeStart(days: number, today: Date = new Date()): string {
+  const start = new Date(today);
+  start.setUTCDate(start.getUTCDate() - days);
+  return start.toISOString().slice(0, 10);
+}
+
+/**
+ * The optional arguments of admin_list_accounts() for the filters that are on; a filter that is
+ * off sends nothing, so the database's default (no filter) applies.
+ *
+ * @param request - the choices
+ * @returns the arguments to add to the call
+ */
+function filterArguments(request: AccountListRequest) {
+  return {
+    ...(request.status === null ? {} : { status_filter: request.status }),
+    ...(request.country === null ? {} : { country_filter: request.country }),
+    ...(request.ageBand === null ? {} : { age_band_filter: request.ageBand }),
+    ...(request.joinedWithinDays === null
+      ? {}
+      : { joined_since: rangeStart(request.joinedWithinDays) }),
+    ...(request.seenWithinDays === null ? {} : { seen_since: rangeStart(request.seenWithinDays) }),
+    sort_order: request.sort,
+  };
 }
 
 /** One account as the list shows it. */
@@ -76,11 +133,10 @@ export interface AccountListPage {
 }
 
 /**
- * Reads one page of accounts, newest first.
+ * Reads one page of accounts, in the order asked for (newest first by default).
  *
  * @param client - the shared Supabase client
- * @param request - the page number (from 1), the page size and the status, or null for every
- *   account that isn't deleted
+ * @param request - the page number (from 1), the page size, the filters (null: off) and the sort
  * @returns the page and the number of matching accounts (0 when there are none)
  * Errors: throws UserManagementError (not_allowed for anyone but the owner and admins).
  */
@@ -88,12 +144,12 @@ export async function fetchAccountList(
   client: AppSupabaseClient,
   request: AccountListRequest,
 ): Promise<AccountListPage> {
-  // Step 1: ask the database for the page; it checks the role, filters and logs the read.
-  // No status sends no filter, and the database then leaves deleted accounts out.
+  // Step 1: ask the database for the page; it checks the role, filters, sorts and logs the
+  // read. No status sends no filter, and the database then leaves deleted accounts out.
   const { data, error } = await client.rpc('admin_list_accounts', {
     page_number: request.pageNumber,
     page_size: request.pageSize,
-    ...(request.status === null ? {} : { status_filter: request.status }),
+    ...filterArguments(request),
   });
   if (error !== null) throw new UserManagementError(userManagementFailureOf(error));
   // Step 2: put each row in the screen's words. Every row carries the same total.

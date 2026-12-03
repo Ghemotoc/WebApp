@@ -60,9 +60,11 @@ function CopyNotices({ request, copy, blocked }: CopyNoticesProps) {
   const hasSent = (copy.hasSent || copy.hasResent) && !copy.isSending;
   return (
     <>
-      <p className="m-0 text-body">{t(request.goesToParent ? 'copy.introParent' : 'copy.intro')}</p>
+      <p className="m-0 text-ink-muted">
+        {t(request.goesToParent ? 'copy.introParent' : 'copy.intro')}
+      </p>
       {blocked !== null && blocked !== 'closed' && (
-        <p className="m-0 text-body">{t(blockedKey(request, blocked))}</p>
+        <p className="m-0 text-ink-muted">{t(blockedKey(request, blocked))}</p>
       )}
       {failure !== null && <Notice tone="error">{t(`failures.${failure}`)}</Notice>}
       {hasSent && (

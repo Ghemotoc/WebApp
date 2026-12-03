@@ -92,3 +92,16 @@ export function staffStoryPageFrom(params: URLSearchParams): number {
   const shown = Number.parseInt(params.get('page') ?? '1', 10);
   return Number.isFinite(shown) && shown > 1 ? shown - 1 : 0;
 }
+
+/**
+ * Counts the filters inside the Filter panel (StaffStoryFiltersBar, story S1-E11-45) that are
+ * on, so the closed button can say so.
+ *
+ * @param filters - the list's filters
+ * @returns how many of category, language, rating, audience and the two switches are on
+ */
+export function activePanelFilterCount(filters: StaffStoryFilters): number {
+  const choices = [filters.categorySlug, filters.languageCode, filters.rating, filters.readableBy];
+  const switches = [filters.onlyOpenReports, filters.onlyMinorWriters];
+  return choices.filter((choice) => choice !== null).length + switches.filter(Boolean).length;
+}

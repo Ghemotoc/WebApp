@@ -66,7 +66,7 @@ describe('robotsTxt', () => {
     expect(general).not.toContain('Disallow: /forums');
   });
 
-  it('lets AI search crawlers read story pages, Discover and the forums, and nothing else (GROWTH-4)', () => {
+  it('lets AI search crawlers read story pages, Discover, the forums and the guides, and nothing else (GROWTH-4, GUIDES-3)', () => {
     const text = robotsTxt('https://example.test', 'example.test');
     for (const crawler of ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot']) {
       const group = groupFor(text, crawler);
@@ -75,6 +75,7 @@ describe('robotsTxt', () => {
       expect(group).toContain('Allow: /discover');
       expect(group).toContain('Allow: /forums');
       expect(group).toContain('Allow: /spaces/');
+      expect(group).toContain('Allow: /*/*/guides');
       expect(group).toContain('Disallow: /staff');
       expect(group).toContain('Disallow: /spaces/new');
       expect(group.at(-1)).toBe('Disallow: /');

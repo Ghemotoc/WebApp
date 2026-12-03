@@ -92,10 +92,10 @@ export function NewClassSpaceForm() {
       aria-labelledby="new-class-heading"
       className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6"
     >
-      <h2 id="new-class-heading" className="m-0 font-heading text-2xl font-bold text-heading">
+      <h2 id="new-class-heading" className="m-0 type-heading text-ink-heading">
         {t('classSpaces.newTitle')}
       </h2>
-      <p className="m-0 text-body">{t('classSpaces.newIntro')}</p>
+      <p className="m-0 text-ink-muted">{t('classSpaces.newIntro')}</p>
       <form className="flex flex-col gap-4" onSubmit={submit} noValidate>
         <ClassFields values={values} onChange={setValues} />
         <div aria-live="polite">

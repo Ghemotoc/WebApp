@@ -110,17 +110,17 @@ export function CampaignEditorPage() {
   const { t } = useSponsorTranslation();
   const { campaignId = 'new' } = useParams();
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('editor.documentTitle')}</title>
-      <Link to="/staff/sponsors" className="text-sm text-link underline">
+      <Link to="/staff/sponsors" className="type-body text-link underline">
         {t('editor.back')}
       </Link>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{t('eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
+        <h1 className="m-0 type-title text-ink-heading">
           {campaignId === 'new' ? t('editor.newHeading') : t('editor.heading')}
         </h1>
-        <p className="m-0 text-body">{t('editor.intro')}</p>
+        <p className="m-0 text-ink-muted">{t('editor.intro')}</p>
       </div>
       <div className="max-w-[960px]">
         <CampaignEditorBody campaignId={campaignId} />

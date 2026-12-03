@@ -27,11 +27,13 @@ export function InviteList({ links, isLoading, isRevoking, onRevoke }: InviteLis
   const { t } = useTranslation('staff');
   return (
     <section aria-labelledby="invites-list-heading" className="flex flex-col gap-4">
-      <h2 id="invites-list-heading" className="m-0 font-heading text-[24px] font-bold text-heading">
+      <h2 id="invites-list-heading" className="m-0 type-heading text-ink-heading">
         {t('invites.listHeading')}
       </h2>
-      {isLoading && <p className="m-0 text-meta">{t('invites.loading')}</p>}
-      {!isLoading && links.length === 0 && <p className="m-0 text-body">{t('invites.none')}</p>}
+      {isLoading && <p className="m-0 text-ink-muted">{t('invites.loading')}</p>}
+      {!isLoading && links.length === 0 && (
+        <p className="m-0 text-ink-muted">{t('invites.none')}</p>
+      )}
       <ul className="m-0 flex list-none flex-col gap-4 p-0">
         {links.map((link) => (
           <InviteRow key={link.id} link={link} isRevoking={isRevoking} onRevoke={onRevoke} />

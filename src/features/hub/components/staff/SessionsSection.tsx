@@ -49,9 +49,9 @@ function SessionList({
   const { t } = useHubTranslation();
   if (state.sessions.isError) return <Notice tone="error">{t('hubStaff.loadFailed')}</Notice>;
   if (state.sessions.data === undefined)
-    return <p className="m-0 text-meta">{t('hubStaff.loading')}</p>;
+    return <p className="m-0 text-ink-muted">{t('hubStaff.loading')}</p>;
   if (state.sessions.data.length === 0)
-    return <p className="m-0 text-body">{t('hubStaff.sessions.empty')}</p>;
+    return <p className="m-0 text-ink-muted">{t('hubStaff.sessions.empty')}</p>;
   return (
     <ul
       className="m-0 flex list-none flex-col gap-3 p-0"
@@ -88,15 +88,15 @@ export function SessionsSection() {
       : `hubStaff.failures.${state.changeFailure ?? 'failed'}`;
   return (
     <section aria-labelledby="staff-hub-sessions" className="flex max-w-[720px] flex-col gap-4">
-      <h2 id="staff-hub-sessions" className="m-0 font-heading text-2xl font-bold text-heading">
+      <h2 id="staff-hub-sessions" className="m-0 type-heading text-ink-heading">
         {t('hubStaff.sessions.heading')}
       </h2>
-      <p className="m-0 text-body">{t('hubStaff.sessions.intro')}</p>
+      <p className="m-0 text-ink-muted">{t('hubStaff.sessions.intro')}</p>
       <div aria-live="polite">
         {state.changeFailure !== null && <Notice tone="error">{t(failureKey)}</Notice>}
       </div>
       {editingId === 'new' ? (
-        <Card className="flex flex-col gap-3 p-5">
+        <Card className="flex flex-col gap-3 p-6">
           <SessionForm
             initial={newDraft}
             isBusy={state.isChanging}

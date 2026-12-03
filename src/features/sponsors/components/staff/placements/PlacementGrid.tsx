@@ -36,10 +36,10 @@ function WeekCell({ week, state }: { week: PlacementWeek; state: PlacementWeek['
   else if (state === 'house') what = week.house_title ?? '';
   else what = t(`inventory.what.${state}`);
   return (
-    <td className="border-t border-hairline px-3 py-2.5 align-top">
+    <td className="border-t border-hairline px-3 py-3 align-top">
       <div className="flex flex-col items-start gap-1">
         <InfoPill tone={stateTones[state]}>{t(`inventory.states.${state}`)}</InfoPill>
-        <span className="text-[13px] break-words text-body">{what}</span>
+        <span className="type-meta break-words text-ink-muted">{what}</span>
       </div>
     </td>
   );
@@ -50,11 +50,11 @@ function SlotRow({ slot, isPreviewOn }: { slot: PlacementSlot; isPreviewOn: bool
   const { t } = useSponsorTranslation();
   return (
     <tr>
-      <th scope="row" className="border-t border-hairline px-3 py-2.5 text-left align-top">
-        <span className="block font-semibold text-heading">
+      <th scope="row" className="border-t border-hairline px-3 py-3 text-left align-top">
+        <span className="block font-semibold text-ink-heading">
           {t(`inventory.slots.${slot.slot_key}`)}
         </span>
-        <span className="block text-[13px] font-normal text-meta">
+        <span className="block type-meta font-normal text-ink-muted">
           {t(`inventory.formats.${slot.format}`)}
           {!slot.is_on && ` · ${t('inventory.slotOff')}`}
         </span>
@@ -83,7 +83,7 @@ export function PlacementGrid({ placements }: { placements: AdPlacements }) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="m-0 text-sm text-meta">
+        <p className="m-0 type-body text-ink-muted">
           {t('inventory.slotCount', { count: placements.slots.length })}{' '}
           {placements.network_ready ? t('inventory.networkOn') : t('inventory.networkOff')}
         </p>
@@ -92,20 +92,20 @@ export function PlacementGrid({ placements }: { placements: AdPlacements }) {
         </Chip>
       </div>
       <div
-        className="overflow-x-auto rounded-2xl border border-hairline"
+        className="overflow-x-auto rounded-card border border-hairline"
         role="region"
         aria-label={t('inventory.gridHeading')}
         tabIndex={0}
       >
-        <table className="w-full min-w-[960px] border-collapse text-sm">
+        <table className="w-full min-w-[960px] border-collapse type-body">
           <caption className="sr-only">{t('inventory.gridHeading')}</caption>
           <thead>
-            <tr className="text-left text-meta">
-              <th scope="col" className="px-3 py-2.5 font-semibold">
+            <tr className="text-left text-ink-muted">
+              <th scope="col" className="px-3 py-3 font-semibold">
                 {t('inventory.slotColumn')}
               </th>
               {placements.weeks.map((monday) => (
-                <th key={monday} scope="col" className="px-3 py-2.5 font-semibold">
+                <th key={monday} scope="col" className="px-3 py-3 font-semibold">
                   {t('inventory.weekOf', { day: sponsorDayInWords(monday, i18n.language) })}
                 </th>
               ))}

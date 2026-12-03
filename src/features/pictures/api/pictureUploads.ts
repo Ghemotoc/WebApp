@@ -8,7 +8,7 @@
  *
  * Why it is its own file (CI-3, 11 Nov 2026): reading a picture (./pictures.ts) is needed on every
  * page, uploading only on the screens with an upload field. Kept apart, the upload code stays out
- * of the script every page loads, which keeps the chapter reader under its 1,300 KB budget
+ * of the script every page loads, which keeps the chapter reader under its 1,320 KB budget
  * (e2e/reader-performance.spec.ts).
  *
  * Who calls it: the upload hooks in ../hooks, and the upload fields of Story settings, the chapter

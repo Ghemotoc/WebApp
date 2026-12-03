@@ -5,7 +5,8 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
  * - signed in, the logo leads to /hub, the signed-in home: its heading, the contests block, the
- *   how-to guides two at a time with arrows (Previous off at the start) and the tools;
+ *   writing guides staff picked for Home (GUIDES-5) and the tools; the Writers' hub lists the
+ *   guides picked for it, with "Guides" opening the Guides home (HUBMATCH-4);
  * - an open contest's card shows the landing page's picture with its alt text and how many
  *   entries count, without a sideways scroll at phone width (GAPS-12a);
  * - the avatar menu has Resources, which lists the fifteen how-to guides from the CMS and the
@@ -15,7 +16,8 @@
  *   and night, Romanian and English (CLAUDE.md rules 9 and 21), and no doodle is drawn.
  * Test data: a throwaway account of its own, because the axe views change the account's language
  * and other specs rely on the seed personas' languages; removed afterwards. The guides are the
- * help pages the G9a migration publishes. Which contests are open depends on what other specs
+ * help pages the G9a migration publishes; the picked writing guides are the launch guides the
+ * GUIDES-6 migration publishes. Which contests are open depends on what other specs
  * set up, so the first test checks the contests block is there, not what it lists (the database
  * test 317-writers-hub covers the list). The cover test makes its own contest in SQL for
  * adult_writer, with a picture the admin persona uploads; removed afterwards.
@@ -112,8 +114,12 @@ async function openSignedIn(browser: Browser): Promise<Page> {
 
 test.describe('the Writers’ hub and Resources (G9a)', () => {
   test.describe.configure({ mode: 'serial' });
-  test.beforeAll(() => createTestAccount(account.email, password, account.handle));
-  test.afterAll(() => removeTestAccount(account.email));
+  test.beforeAll(() => {
+    createTestAccount(account.email, password, account.handle);
+  });
+  test.afterAll(() => {
+    removeTestAccount(account.email);
+  });
 
   test('signed in, the logo opens the hub with contests, guides and tools', async ({ browser }) => {
     const page = await openSignedIn(browser);
@@ -133,15 +139,27 @@ test.describe('the Writers’ hub and Resources (G9a)', () => {
     await expect(
       page.getByRole('heading', { level: 2, name: 'Open for entries now' }),
     ).toBeVisible();
-    // Step 4: four rows in the Tools band (board A01, 25 Nov 2026): the guides first, each with
-    // its kind and reading time, and the next live session last when one is coming up.
-    const guides = page.getByRole('region', { name: 'How-to guides' });
-    await expect(guides.getByRole('listitem')).toHaveCount(4);
-    const firstGuide = guides.getByRole('link').first();
-    await expect(firstGuide).toHaveAttribute('href', /^\/help\/how-to-/);
-    await expect(firstGuide).toContainText(/Guide · \d+ min/);
-    // Step 5: the tools live on the Writers' hub at /hub (board A03), not on Home.
+    // Step 4: the Tools band lists writing guides staff picked for Home (GUIDES-5), each with its
+    // kind and minutes, never a help page; "Guides" opens the Guides home.
+    const guides = page.getByRole('region', { name: 'Writing guides' });
+    const pickedLink = guides.getByRole('link', { name: /Writing dialogue/ });
+    await expect(pickedLink).toHaveAttribute(
+      'href',
+      /\/guides\/scenes-and-structure\/writing-dialogue$/,
+    );
+    await expect(pickedLink).toContainText(
+      /Guide · \d+ min · People rarely say exactly what they mean\./,
+    );
+    await expect(guides.locator('a[href^="/help/"]')).toHaveCount(0);
+    // Step 5: the tools live on the Writers' hub at /hub (board A03), not on Home; its "Writing
+    // guides" lists the hub's picks and "Guides" opens the Guides home (GUIDES-5, HUBMATCH-4).
     await page.goto('/hub');
+    const hubGuides = page.getByRole('region', { name: 'Writing guides' });
+    await expect(hubGuides.getByRole('link', { name: 'Finding a story idea' })).toBeVisible();
+    await expect(hubGuides.getByRole('link', { name: 'Guides', exact: true })).toHaveAttribute(
+      'href',
+      /\/guides$/,
+    );
     await expect(page.getByRole('link', { name: /Story Atlas/ })).toHaveAttribute('href', '/plan');
     await expectNoDoodles(page);
     await page.context().close();

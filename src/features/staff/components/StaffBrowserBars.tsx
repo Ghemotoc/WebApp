@@ -3,7 +3,7 @@
  * frame is on screen, and the member's colour again once it has gone (the simplified design,
  * bundle CALM-1; Robert, 20 Nov 2026, 13:10 UTC: the bars match the page, never black).
  *
- * Why: the staff area paints its own flat beige over the member's page (data-area="staff",
+ * Why: the staff area paints its own page colour over the member's page (data-area="staff",
  * src/styles/tokens.css), so the colour the bars need changes when a staff page opens or closes,
  * not only when the theme, the look or high contrast changes.
  * Who uses it: StaffLayout, inside the staff frame, so the frame is already on the page when this

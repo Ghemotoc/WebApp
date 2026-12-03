@@ -12,13 +12,16 @@
  * that may see it (architecture 1.8.3), and the database checks every one again.
  * Private messages (story criterion 3): this page reads no message, ever; a moderator sees one
  * only on the case page of a report it belongs to (S1-E9, after March).
+ * Since S1-E11-48 it uses the staff RecordPage: the username with its status and pen name, the
+ * parts above as folding sections remembered per staff member, and Actions and "Ask for a change"
+ * in the "What you can do" box on the right.
  * Who shows it: the router, inside StaffLayout. What it calls: useAccount and useAccountActions.
  * Plain components, no doodles (DoD: staff screens).
  */
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { CustomisationChangeForm } from '@/features/forums/components/CustomisationChangeForm';
@@ -27,6 +30,7 @@ import { registerModerationTranslations } from '@/features/moderation/registerMo
 
 import { useAccount } from '../../hooks/useAccount';
 import { useAccountActions } from '../../hooks/useAccountActions';
+import { RecordPage, type RecordSection } from '../record/RecordPage';
 
 import { AccountActions } from './AccountActions';
 import { AccountNotes } from './AccountNotes';
@@ -38,66 +42,166 @@ import { MemberDetails } from './MemberDetails';
 /** useAccount's result, passed down once. */
 type Account = ReturnType<typeof useAccount>;
 
+/** The loaded account's summary. */
+type Summary = NonNullable<Account['account']>;
+
 /**
- * Everything under the heading, once the account is known.
+ * The Sanctions section, for a role that may see sanctions.
  *
- * @returns the account's sections
+ * @returns the section, or null
  */
-function AccountSections({ account, userId }: { account: Account; userId: string }) {
+function sanctionsSection(
+  account: Account,
+  summary: Summary,
+  actions: ReturnType<typeof useAccountActions>,
+  t: TFunction<'staff'>,
+): RecordSection | null {
+  if (!summary.mayViewSanctions) return null;
+  return {
+    id: 'sanctions',
+    title: t('users.sections.sanctions'),
+    summary: t('users.sections.sanctionsSummary', { count: account.sanctions.length }),
+    isOpenByDefault: true,
+    content: (
+      <AccountSanctions
+        heading={t('users.sanctionsHeading')}
+        sanctions={{ ...actions, sanctions: account.sanctions }}
+      />
+    ),
+  };
+}
+
+/**
+ * The Cases section, for a role that may see open cases.
+ *
+ * @returns the section, or null
+ */
+function casesSection(account: Account, t: TFunction<'staff'>): RecordSection | null {
+  if (account.openCases === null) return null;
+  return {
+    id: 'cases',
+    title: t('users.sections.cases'),
+    summary: t('users.sections.casesSummary', { count: account.openCases.length }),
+    isOpenByDefault: true,
+    content: <AccountOpenCases cases={account.openCases} />,
+  };
+}
+
+/**
+ * The account's folding sections (story S1-E11-48), each only for a role that may see it.
+ *
+ * @returns the sections, top to bottom
+ */
+function useAccountSections(
+  account: Account,
+  summary: Summary,
+  actions: ReturnType<typeof useAccountActions>,
+): RecordSection[] {
   const { t } = useTranslation('staff');
-  const actions = useAccountActions(userId, account.refresh);
-  const summary = account.account;
-  if (summary === null) return null;
+  const userId = summary.userId;
   const handle = summary.handle ?? t('shell.noHandle');
+  const sections: (RecordSection | null)[] = [
+    {
+      id: 'about',
+      title: t('users.sections.about'),
+      summary: t(`users.statuses.${summary.status}`),
+      isOpenByDefault: true,
+      content: (
+        <>
+          <AccountSummaryRows summary={summary} account={account} />
+          <MemberDetails userId={userId} mayAct={summary.mayAct} />
+        </>
+      ),
+    },
+    sanctionsSection(account, summary, actions, t),
+    casesSection(account, t),
+    {
+      id: 'notes',
+      title: t('users.sections.notes'),
+      isOpenByDefault: true,
+      content: <AccountNotes userId={userId} />,
+    },
+    summary.mayReadAuditLog
+      ? {
+          id: 'staff_log',
+          title: t('users.sections.staffLog'),
+          isOpenByDefault: true,
+          content: <AccountStaffHistory userId={userId} handle={handle} />,
+        }
+      : null,
+    {
+      id: 'messages',
+      title: t('users.sections.messages'),
+      isOpenByDefault: true,
+      content: <p className="m-0 text-ink-muted">{t('users.messages.text')}</p>,
+    },
+  ];
+  return sections.filter((section): section is RecordSection => section !== null);
+}
+
+/**
+ * The "What you can do" box: the Actions panel (owner, admin, moderator) and "Ask for a change"
+ * to the person's forum signature (S1-E8-08, moderation staff).
+ *
+ * @returns the box's content, or null when this role can do nothing here
+ */
+function AccountActionsBox({
+  summary,
+  actions,
+}: {
+  summary: Summary;
+  actions: ReturnType<typeof useAccountActions>;
+}) {
+  if (!summary.mayAct && summary.handle === null) return null;
   return (
     <>
-      <AccountSummaryRows summary={summary} account={account} />
-      <MemberDetails userId={userId} mayAct={summary.mayAct} />
       {summary.mayAct && <AccountActions summary={summary} actions={actions} />}
       {summary.handle !== null && (
         <CustomisationChangeForm item="signature" reference={summary.handle} />
       )}
-      {summary.mayViewSanctions && (
-        <AccountSanctions
-          heading={t('users.sanctionsHeading')}
-          sanctions={{ ...actions, sanctions: account.sanctions }}
-        />
-      )}
-      {account.openCases !== null && <AccountOpenCases cases={account.openCases} />}
-      <AccountNotes userId={userId} />
-      {summary.mayReadAuditLog && <AccountStaffHistory userId={userId} handle={handle} />}
-      <section aria-labelledby="account-messages-heading" className="flex flex-col gap-2">
-        <h2
-          id="account-messages-heading"
-          className="m-0 font-heading text-[24px] font-bold text-heading"
-        >
-          {t('users.messages.heading')}
-        </h2>
-        <p className="m-0 text-body">{t('users.messages.text')}</p>
-      </section>
     </>
   );
 }
 
 /**
- * The heading: "@username", with the pen name under it.
+ * The record page once the account is known.
  *
- * @returns the heading block
+ * @returns the account on the record page layout
  */
-function AccountHeading({ account }: { account: Account }) {
+function AccountRecord({ account, summary }: { account: Account; summary: Summary }) {
   const { t } = useTranslation('staff');
-  const summary = account.account;
-  const name = summary?.handle == null ? t('shell.noHandle') : `@${summary.handle}`;
+  const actions = useAccountActions(summary.userId, account.refresh);
+  const sections = useAccountSections(account, summary, actions);
+  const name = summary.handle === null ? t('shell.noHandle') : `@${summary.handle}`;
   return (
-    <div className="flex max-w-[720px] flex-col gap-2">
-      <Link to="/staff/users" className="text-sm font-semibold text-link underline">
+    <RecordPage
+      kind="account"
+      back={{ href: '/staff/users', label: t('users.account.back') }}
+      title={name}
+      facts={[
+        { text: t(`users.statuses.${summary.status}`), kind: 'state' },
+        // MetaLine skips an empty fact, so an account with no pen name shows its state alone.
+        { text: summary.penName ?? '' },
+      ]}
+      sections={sections}
+      actions={<AccountActionsBox summary={summary} actions={actions} />}
+    />
+  );
+}
+
+/**
+ * The back link and the plain "Account" heading while the account loads or can't be shown.
+ *
+ * @returns the placeholder heading
+ */
+function AccountLoading() {
+  const { t } = useTranslation('staff');
+  return (
+    <div className="flex flex-col gap-2">
+      <Link to="/staff/users" className="w-fit type-body font-semibold text-link underline">
         {t('users.account.back')}
       </Link>
-      <Eyebrow>{t('users.account.eyebrow')}</Eyebrow>
-      <h1 className="m-0 font-heading text-[34px] font-bold break-words text-heading">
-        {summary === null ? t('users.account.loading') : name}
-      </h1>
-      {summary?.penName != null && <p className="m-0 text-body">{summary.penName}</p>}
+      <h1 className="m-0 type-title text-ink-heading">{t('users.account.loading')}</h1>
     </div>
   );
 }
@@ -115,16 +219,17 @@ export function AccountPage() {
   const account = useAccount(userId);
   const failure = account.failure;
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('users.account.documentTitle', { handle: account.account?.handle ?? '' })}</title>
-      <AccountHeading account={account} />
-      <div className="flex max-w-[860px] flex-col gap-8">
-        {failure === 'not_allowed' && <p className="m-0 text-body">{t('users.notAllowed')}</p>}
-        {failure !== null && failure !== 'not_allowed' && (
-          <Notice tone="error">{t(`users.failures.${failure}`)}</Notice>
-        )}
-        <AccountSections account={account} userId={userId} />
-      </div>
+      {failure === 'not_allowed' && <p className="m-0 text-ink-muted">{t('users.notAllowed')}</p>}
+      {failure !== null && failure !== 'not_allowed' && (
+        <Notice tone="error">{t(`users.failures.${failure}`)}</Notice>
+      )}
+      {account.account === null ? (
+        <AccountLoading />
+      ) : (
+        <AccountRecord account={account} summary={account.account} />
+      )}
     </PageContainer>
   );
 }

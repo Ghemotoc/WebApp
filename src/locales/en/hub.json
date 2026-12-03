@@ -47,8 +47,7 @@
       "empty": "A new prompt shows here soon."
     },
     "guides": {
-      "eyebrow": "How-to guides",
-      "none": "The guides are on their way. Meanwhile, the Help centre has the answers.",
+      "eyebrow": "Writing guides",
       "kind": "Guide",
       "heading": "Writing guides",
       "minutes_one": "{{count}} min read",
@@ -56,8 +55,7 @@
       "minutes_other": "{{count}} min read",
       "minutesShort_one": "{{count}} min",
       "minutesShort_few": "{{count}} min",
-      "minutesShort_other": "{{count}} min",
-      "comingSoon": "Writing guides are coming soon."
+      "minutesShort_other": "{{count}} min"
     },
     "tools": {
       "eyebrow": "Tools",

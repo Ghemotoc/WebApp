@@ -60,7 +60,7 @@ function EntryRow({ entry, context }: { entry: StaffContestEntry; context: RowCo
   return (
     <tr className="border-t border-hairline align-top">
       <td className="py-3 pr-4 font-semibold text-ink">{entry.pen_name}</td>
-      <td className="py-3 pr-4 text-body">
+      <td className="py-3 pr-4 text-ink-muted">
         {t(`staff.editor.ageGroups.${entry.age_group}`, {
           defaultValue: t('staff.entries.unknownAge'),
         })}
@@ -70,26 +70,26 @@ function EntryRow({ entry, context }: { entry: StaffContestEntry; context: RowCo
           {entry.story_title}
         </Link>
       </td>
-      <td className="py-3 pr-4 text-body">
+      <td className="py-3 pr-4 text-ink-muted">
         <span className="flex flex-col items-start gap-1">
           {t(`staff.entries.ratings.${entry.rating}`)}
           {/* GAPS-14: contests take original work; a story relabelled after entering shows it. */}
           {entry.is_fan_fiction && <InfoPill tone="gold">{t('staff.entries.fanFiction')}</InfoPill>}
         </span>
       </td>
-      <td className="py-3 pr-4 text-body">
+      <td className="py-3 pr-4 text-ink-muted">
         {entry.words.toLocaleString(dateLocaleFor(i18n.language))}
       </td>
-      <td className="py-3 pr-4 text-body">
+      <td className="py-3 pr-4 text-ink-muted">
         {formatLocalDate(new Date(entry.entered_at), i18n.language)}
       </td>
-      <td className="py-3 pr-4 text-body">
+      <td className="py-3 pr-4 text-ink-muted">
         <EntryStatus entry={entry} />
       </td>
-      <td className="py-3 pr-4 text-body">
+      <td className="py-3 pr-4 text-ink-muted">
         <PlacingControl entry={entry} entries={context.entries} canJudge={context.canJudge} />
       </td>
-      <td className="py-3 pr-4 text-body">
+      <td className="py-3 pr-4 text-ink-muted">
         <PrizeControl
           entry={entry}
           entries={context.entries}
@@ -126,10 +126,10 @@ function EntriesTable({ list, context }: { list: StaffContestEntry[]; context: R
   const { t } = useContestTranslation();
   return (
     <div className="overflow-x-auto">
-      <table className="w-full border-collapse text-left text-sm">
+      <table className="w-full border-collapse text-left type-body">
         <caption className="sr-only">{t('staff.entries.heading')}</caption>
         <thead>
-          <tr className="text-meta">
+          <tr className="text-ink-muted">
             {columnKeys.map((key) => (
               <th key={key} scope="col" className="pr-4 pb-2 font-semibold">
                 {t(`staff.entries.columns.${key}`)}
@@ -154,7 +154,8 @@ function EntriesBody({ context }: { context: RowContext }) {
   if (entries.entries.isError) return <Notice tone="error">{t('staff.entries.loadFailed')}</Notice>;
   const list = entries.entries.data;
   if (list === undefined) return null;
-  if (list.length === 0) return <p className="m-0 text-sm text-body">{t('staff.entries.empty')}</p>;
+  if (list.length === 0)
+    return <p className="m-0 type-body text-ink-muted">{t('staff.entries.empty')}</p>;
   return <EntriesTable list={list} context={context} />;
 }
 
@@ -181,15 +182,12 @@ export function ContestEntriesSection({ contest }: { contest: StaffContest }) {
   return (
     <section
       aria-labelledby="contest-entries-heading"
-      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-5"
+      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6"
     >
-      <h2
-        id="contest-entries-heading"
-        className="m-0 font-heading text-[20px] font-bold text-heading"
-      >
+      <h2 id="contest-entries-heading" className="m-0 type-subheading text-ink-heading">
         {t('staff.entries.heading')}
       </h2>
-      <p className="m-0 text-sm text-body">{t('staff.entries.intro')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('staff.entries.intro')}</p>
       <ContestResultsPanel contest={contest} entries={entries} entriesClosed={entriesClosed} />
       <EntriesBody context={context} />
       {chosen !== null && (

@@ -64,6 +64,9 @@ describe('isWebsitePagePath', () => {
     expect(isWebsitePagePath('/help/reporting')).toBe(true);
     expect(isWebsitePagePath('/c/autumn-contest')).toBe(true);
     expect(isWebsitePagePath('/helpers')).toBe(false);
+    expect(isWebsitePagePath('/guides')).toBe(true);
+    expect(isWebsitePagePath('/guides/start/how-to-start-a-story')).toBe(true);
+    expect(isWebsitePagePath('/guidesxyz')).toBe(false);
     expect(isWebsitePagePath('/discover')).toBe(false);
     expect(isWebsitePagePath('/legal/terms')).toBe(false);
   });

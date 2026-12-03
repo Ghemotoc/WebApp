@@ -1,15 +1,13 @@
 /**
  * AccountListTable: the rows of the full account list in Staff › Users (Robert, 26 Nov 2026).
  * A table on wide screens and label-row cards on phones, as UserResults does (CLAUDE.md rule 21:
- * nothing scrolls sideways at 390 px). Kept thin on purpose: it only draws what it is given, so
- * the staff redesign (STAFF-4, story S1-E11-47) can rehouse it in the list-with-side-panel
- * pattern without touching the data side.
+ * nothing scrolls sideways at 390 px). Kept thin on purpose: it only draws what it is given. Since
+ * S1-E11-47 each account's AccountLink opens it in the side panel beside the list.
  *
  * Who shows it: AccountList. What it reads: the accounts and shown emails from useAccountList.
  */
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
 
 import { LabelRows } from '@/components/ui/LabelRows';
 import { countryName } from '@/features/discovery/lib/countryNames';
@@ -17,6 +15,8 @@ import { countryName } from '@/features/discovery/lib/countryNames';
 import type { ListedAccount } from '../../api/accountList';
 
 import { useAccountWords } from '../../hooks/useAccountWords';
+
+import { AccountLink } from './AccountLink';
 
 import { AccountListEmail } from './AccountListEmail';
 
@@ -39,20 +39,16 @@ interface RowsProps {
  * @returns the cell's content
  */
 function AccountCell({ account }: { account: ListedAccount }) {
-  const { t } = useTranslation('staff');
-  const name = account.handle === null ? t('shell.noHandle') : `@${account.handle}`;
   return (
     <span className="flex flex-col">
       {account.penName !== null && (
         <span className="font-semibold text-ink">{account.penName}</span>
       )}
-      <Link
-        to={`/staff/users/${account.userId}`}
+      <AccountLink
+        userId={account.userId}
+        handle={account.handle}
         className="text-link underline"
-        aria-label={t('users.openAccount', { name })}
-      >
-        {name}
-      </Link>
+      />
     </span>
   );
 }
@@ -116,10 +112,10 @@ function WideTable({ accounts, emailOf }: RowsProps) {
   const { plainHeadings, plainCells } = useColumns();
   const headingClass = 'py-2 pr-4 font-semibold';
   return (
-    <table className="hidden w-full border-collapse text-sm lg:table">
+    <table className="hidden w-full border-collapse type-body lg:table">
       <caption className="sr-only">{t('users.list.heading')}</caption>
       <thead>
-        <tr className="border-b border-border text-left text-meta">
+        <tr className="border-b border-border text-left text-ink-muted">
           <th scope="col" className={headingClass}>
             {t('users.columns.account')}
           </th>
@@ -139,16 +135,16 @@ function WideTable({ accounts, emailOf }: RowsProps) {
       <tbody>
         {accounts.map((account) => (
           <tr key={account.userId} className="border-b border-border align-top">
-            <td className="py-2.5 pr-4">
+            <td className="py-3 pr-4">
               <AccountCell account={account} />
             </td>
-            <td className="py-2.5 pr-4">{emailOf(account)}</td>
+            <td className="py-3 pr-4">{emailOf(account)}</td>
             {plainCells(account).map((cell, index) => (
-              <td key={plainHeadings[index]} className="py-2.5 pr-4">
+              <td key={plainHeadings[index]} className="py-3 pr-4">
                 {cell}
               </td>
             ))}
-            <td className="py-2.5 pr-4">
+            <td className="py-3 pr-4">
               <StatusCell account={account} />
             </td>
           </tr>

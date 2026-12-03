@@ -137,10 +137,10 @@ test.describe('data requests (S1-E11-09)', () => {
   }) => {
     // Step 1: support open the area from the menu and log a request that came by email.
     const staff = await openAs(browser, 'support', '/staff');
-    await staff
-      .getByRole('navigation', { name: 'Staff' })
-      .getByRole('link', { name: 'Data requests' })
-      .click();
+    const staffMenu = staff.getByRole('navigation', { name: 'Staff' });
+    // The People group starts closed on the home page (S1-E11-41): open it first.
+    await staffMenu.getByRole('button', { name: /^People/ }).click();
+    await staffMenu.getByRole('link', { name: 'Data requests' }).click();
     await expect(staff.getByRole('heading', { level: 1, name: 'Data requests' })).toBeVisible();
     await staff.getByRole('link', { name: 'Log a request' }).click();
     await staff.getByLabel('Find the person').fill('adult_writer');
@@ -267,8 +267,12 @@ test.describe('data requests (S1-E11-09)', () => {
   test('a moderator has no Data requests area', async ({ browser }) => {
     const page = await openAs(browser, 'moderator', '/staff');
     const menu = page.getByRole('navigation', { name: 'Staff' });
+    await menu.getByRole('button', { name: /^People/ }).click();
     await expect(menu.getByRole('link', { name: 'Users' })).toBeVisible();
-    await expect(menu.getByRole('link', { name: 'Data requests' })).toHaveCount(0);
+    // includeHidden: a link inside a closed group still counts, so this proves it isn't there.
+    await expect(
+      menu.getByRole('link', { name: 'Data requests', includeHidden: true }),
+    ).toHaveCount(0);
     await page.goto('/staff/data-requests');
     await expect(
       page.getByText('Only owner, admin and support staff handle data requests.'),

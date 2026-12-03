@@ -1,0 +1,121 @@
+{
+  "documentTitle": "Ghiduri · Echipă",
+  "eyebrow": "Echipă",
+  "heading": "Ghiduri de scriere",
+  "intro": "Scrie ghiduri, cere altcuiva din echipă să le verifice și publică-le. Editorii de conținut scriu și verifică; proprietarul și administratorii publică.",
+  "auditLink": "Vezi toate schimbările ghidurilor în jurnalul de audit",
+  "notAllowed": "Doar editorii de conținut, administratorii și proprietarul lucrează la ghiduri.",
+  "loading": "Se încarcă ghidurile…",
+  "loadFailed": "Ghidurile nu au putut fi citite. Reîncarcă pagina.",
+  "language": "Limba",
+  "tabs": {
+    "label": "Liste de ghiduri",
+    "drafts": "Ciorne",
+    "waiting": "În așteptarea verificării",
+    "published": "Publicate",
+    "due": "De reverificat",
+    "areas": "Domenii",
+    "authors": "Autori"
+  },
+  "new": {
+    "guide": "Ghid nou",
+    "guide_area": "Domeniu nou",
+    "guide_author": "Autor nou"
+  },
+  "empty": {
+    "drafts": "Nicio ciornă în această limbă.",
+    "waiting": "Nimic nu așteaptă verificarea.",
+    "published": "Niciun ghid publicat în această limbă.",
+    "due": "Niciun ghid de reverificat.",
+    "areas": "Încă niciun domeniu.",
+    "authors": "Încă niciun autor."
+  },
+  "row": {
+    "edit": "Editează",
+    "editLabel": "Editează {{title}}",
+    "untitled": "Încă fără titlu",
+    "live": "Publicat",
+    "draft": "Ciornă",
+    "waiting": "În așteptarea verificării",
+    "approved": "Aprobat",
+    "sent_back": "Trimis înapoi",
+    "reviewBy": "De reverificat pe {{date}}"
+  },
+  "back": "Înapoi la listă",
+  "addressHint": "Litere mici, cifre și cratime. Nu se mai poate schimba.",
+  "fields": {
+    "address": "Adresa web",
+    "title": "Titlu",
+    "summary": "Rândul de pe card",
+    "subtitle": "Rândul de sub titlu",
+    "area": "Domeniu",
+    "level": "Nivel",
+    "order": "Locul în domeniu",
+    "minutes": "Minute de citit",
+    "intro": "Introducere",
+    "steps": "Pași",
+    "stepHeading": "Pasul {{number}}: titlu",
+    "stepBody": "Pasul {{number}}: text",
+    "example": {
+      "title": "Exemplu: titlul cărții",
+      "author": "Exemplu: autor",
+      "text": "Exemplu: ce arată",
+      "link": "Exemplu: linkul spre carte"
+    },
+    "tryIt": {
+      "title": "Încearcă: titlu",
+      "text": "Încearcă: exercițiu",
+      "minutes": "Încearcă: minute"
+    },
+    "related": "Ghidurile următoare",
+    "author": "Autor",
+    "picks": "Apare și pe",
+    "reviewBy": "De reverificat pe",
+    "name": "Nume",
+    "role": "Rol",
+    "bio": "Descriere",
+    "search": {
+      "title": "Titlu pentru căutare",
+      "description": "Descriere pentru căutare",
+      "hidden": "Ascuns de motoarele de căutare"
+    }
+  },
+  "hints": {
+    "summary": "Rândul de pe cardul ghidului.",
+    "subtitle": "Gol, apare rândul de pe card.",
+    "example": "O carte din bibliotecă în care se vede primul pas. Lasă titlul gol dacă nu există.",
+    "exampleLink": "Una dintre adresele noastre, de exemplu /s/metamorfoza.",
+    "related": "Cel mult trei. Gol, apar ghidurile următoare din domeniu.",
+    "reviewBy": "Ziua în care ghidul e verificat din nou. Vizitatorii nu o văd.",
+    "areaHome": "Domeniul cu adresa „home” ține titlul și rândul paginii principale a ghidurilor."
+  },
+  "choose": "Alege…",
+  "noneChosen": "Niciunul",
+  "levels": {
+    "first_steps": "Primii pași",
+    "going_further": "Mai departe"
+  },
+  "picks": {
+    "guides_home": "Pagina ghidurilor: Începe aici",
+    "home": "Acasă: Unelte pentru capitolul următor",
+    "hub": "Centrul scriitorilor: Ghiduri de scriere",
+    "write": "Pagina Scrie: Ghiduri pentru prima poveste"
+  },
+  "addStep": "Adaugă un pas",
+  "removeStep": "Scoate",
+  "removeStepLabel": "Scoate pasul {{number}}",
+  "review": {
+    "heading": "Verificare",
+    "askReview": "Cere verificarea",
+    "approve": "Aprobă",
+    "sendBack": "Trimite înapoi",
+    "note": "Ce trebuie schimbat",
+    "waiting": "Așteaptă verificarea cuiva din echipă.",
+    "ownGuide": "Ghidul îl verifică altcineva din echipă.",
+    "approved": "Aprobat. Un administrator îl poate publica.",
+    "sentBack": "Trimis înapoi: {{note}}"
+  },
+  "takeDown": "Scoate de pe site",
+  "takeDownLabel": "Scoate de pe site {{title}}",
+  "publishHint": "Doar proprietarul și administratorii publică. Un editor de conținut cere în schimb o verificare."
+}

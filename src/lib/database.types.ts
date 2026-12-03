@@ -6909,6 +6909,7 @@ export type Database = {
           highest_rank_notified: Database['public']['Enums']['writer_rank'] | null;
           id: string;
           initials_colour: string;
+          is_staff_account: boolean;
           last_active_at: string | null;
           legal_region_code: string;
           less_motion: boolean;
@@ -6924,6 +6925,8 @@ export type Database = {
           onboarded_at: string | null;
           pen_name: string | null;
           pen_name_changed_at: string | null;
+          pro_reason: string | null;
+          pro_until: string | null;
           profile_visible_to: Database['public']['Enums']['profile_audience'] | null;
           reading_languages: string[] | null;
           region_code: string | null;
@@ -6993,6 +6996,7 @@ export type Database = {
           highest_rank_notified?: Database['public']['Enums']['writer_rank'] | null;
           id: string;
           initials_colour?: string;
+          is_staff_account?: boolean;
           last_active_at?: string | null;
           legal_region_code?: string;
           less_motion?: boolean;
@@ -7008,6 +7012,8 @@ export type Database = {
           onboarded_at?: string | null;
           pen_name?: string | null;
           pen_name_changed_at?: string | null;
+          pro_reason?: string | null;
+          pro_until?: string | null;
           profile_visible_to?: Database['public']['Enums']['profile_audience'] | null;
           reading_languages?: string[] | null;
           region_code?: string | null;
@@ -7054,6 +7060,7 @@ export type Database = {
           highest_rank_notified?: Database['public']['Enums']['writer_rank'] | null;
           id?: string;
           initials_colour?: string;
+          is_staff_account?: boolean;
           last_active_at?: string | null;
           legal_region_code?: string;
           less_motion?: boolean;
@@ -7069,6 +7076,8 @@ export type Database = {
           onboarded_at?: string | null;
           pen_name?: string | null;
           pen_name_changed_at?: string | null;
+          pro_reason?: string | null;
+          pro_until?: string | null;
           profile_visible_to?: Database['public']['Enums']['profile_audience'] | null;
           reading_languages?: string[] | null;
           region_code?: string | null;
@@ -9265,6 +9274,51 @@ export type Database = {
           },
         ];
       };
+      staff_preferences: {
+        Row: {
+          created_at: string;
+          id: string;
+          pinned_pages: string[];
+          queue_keys_on: boolean;
+          recent_records: NonNullable<Json>;
+          record_sections: NonNullable<Json>;
+          saved_views: NonNullable<Json>;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          pinned_pages?: string[];
+          queue_keys_on?: boolean;
+          recent_records?: NonNullable<Json>;
+          record_sections?: NonNullable<Json>;
+          saved_views?: NonNullable<Json>;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          pinned_pages?: string[];
+          queue_keys_on?: boolean;
+          recent_records?: NonNullable<Json>;
+          record_sections?: NonNullable<Json>;
+          saved_views?: NonNullable<Json>;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'staff_preferences_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       staff_role_areas: {
         Row: {
           access: string;
@@ -10426,6 +10480,45 @@ export type Database = {
             columns: ['user_id'];
             isOneToOne: false;
             referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      story_missing_parts: {
+        Row: {
+          after_position: number;
+          created_at: string;
+          id: string;
+          sequence: number;
+          story_id: string;
+          title: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          after_position: number;
+          created_at?: string;
+          id?: string;
+          sequence: number;
+          story_id: string;
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          after_position?: number;
+          created_at?: string;
+          id?: string;
+          sequence?: number;
+          story_id?: string;
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'story_missing_parts_story_id_fkey';
+            columns: ['story_id'];
+            isOneToOne: false;
+            referencedRelation: 'stories';
             referencedColumns: ['id'];
           },
         ];
@@ -12681,8 +12774,13 @@ export type Database = {
       };
       admin_list_accounts: {
         Args: {
+          age_band_filter?: Database['public']['Enums']['age_band'];
+          country_filter?: string;
+          joined_since?: string;
           page_number?: number;
           page_size?: number;
+          seen_since?: string;
+          sort_order?: string;
           status_filter?: Database['public']['Enums']['account_status'];
         };
         Returns: {
@@ -13470,6 +13568,27 @@ export type Database = {
       };
       admin_sponsor_campaign_report: { Args: { target_campaign_id: string }; Returns: Json };
       admin_sponsor_campaigns: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_staff_recent_records: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          area: string;
+          detail: string;
+          kind: string;
+          label: string;
+          record_id: string;
+        }[];
+      };
+      admin_staff_search: {
+        Args: { query: string };
+        Returns: {
+          area: string;
+          detail: string;
+          is_exact: boolean;
+          kind: string;
+          label: string;
+          record_id: string;
+        }[];
+      };
       admin_story_change_target: {
         Args: { reason_code: string; reason_text: string; target_story_id: string };
         Returns: {
@@ -14239,6 +14358,7 @@ export type Database = {
           highest_rank_notified: Database['public']['Enums']['writer_rank'] | null;
           id: string;
           initials_colour: string;
+          is_staff_account: boolean;
           last_active_at: string | null;
           legal_region_code: string;
           less_motion: boolean;
@@ -14254,6 +14374,8 @@ export type Database = {
           onboarded_at: string | null;
           pen_name: string | null;
           pen_name_changed_at: string | null;
+          pro_reason: string | null;
+          pro_until: string | null;
           profile_visible_to: Database['public']['Enums']['profile_audience'] | null;
           reading_languages: string[] | null;
           region_code: string | null;
@@ -15696,6 +15818,7 @@ export type Database = {
       end_live_class_invites: { Args: { target_space_id: string }; Returns: number };
       end_my_comment_pause: { Args: { story_slug: string }; Returns: Json };
       end_my_session: { Args: { target_session_id: string }; Returns: boolean };
+      ends_with_staff_suffix: { Args: { candidate: string }; Returns: boolean };
       enter_contest: {
         Args: { story_slug: string; target_contest_id: string };
         Returns: undefined;
@@ -15766,6 +15889,7 @@ export type Database = {
       finish_onboarding: { Args: Record<PropertyKey, never>; Returns: undefined };
       finish_rules_walkthrough: { Args: Record<PropertyKey, never>; Returns: undefined };
       finish_social_sign_up: { Args: { sign_up_data: Json }; Returns: Json };
+      finish_staff_sign_in: { Args: Record<PropertyKey, never>; Returns: string };
       finishes_story: {
         Args: {
           read_percent: number;
@@ -16041,6 +16165,7 @@ export type Database = {
         Args: { new_note?: string; new_points: number; target_chapter_id: string };
         Returns: Json;
       };
+      grant_sign_up_pro: { Args: { new_user_id: string }; Returns: undefined };
       grant_teacher_badge: { Args: { target_user_id: string }; Returns: undefined };
       greeting_for: {
         Args: { birthday_month: number; greeting_day: string; joined_at: string };
@@ -16053,6 +16178,7 @@ export type Database = {
       has_html_tag: { Args: { body: string }; Returns: boolean };
       has_invisible_characters: { Args: { name: string }; Returns: boolean };
       has_parental_consent: { Args: { target_user_id: string }; Returns: boolean };
+      has_pro: { Args: Record<PropertyKey, never>; Returns: boolean };
       has_spotlight_consent: { Args: { person_id: string }; Returns: boolean };
       has_unsafe_link: { Args: { body: string }; Returns: boolean };
       has_workspace_account: { Args: { account_id: string; domain: string }; Returns: boolean };
@@ -16216,6 +16342,9 @@ export type Database = {
         Args: { required_role?: Database['public']['Enums']['staff_role'] };
         Returns: boolean;
       };
+      is_staff_account: { Args: { account_id: string }; Returns: boolean };
+      is_staff_domain_account: { Args: { account_id: string }; Returns: boolean };
+      is_staff_email: { Args: { email: string }; Returns: boolean };
       is_staff_session: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_story_language_code: { Args: { code: string }; Returns: boolean };
       is_story_list_kind: { Args: { list_kind: string }; Returns: boolean };
@@ -16795,6 +16924,7 @@ export type Database = {
           highest_rank_notified: Database['public']['Enums']['writer_rank'] | null;
           id: string;
           initials_colour: string;
+          is_staff_account: boolean;
           last_active_at: string | null;
           legal_region_code: string;
           less_motion: boolean;
@@ -16810,6 +16940,8 @@ export type Database = {
           onboarded_at: string | null;
           pen_name: string | null;
           pen_name_changed_at: string | null;
+          pro_reason: string | null;
+          pro_until: string | null;
           profile_visible_to: Database['public']['Enums']['profile_audience'] | null;
           reading_languages: string[] | null;
           region_code: string | null;
@@ -17337,6 +17469,7 @@ export type Database = {
           tag_id: string;
         }[];
       };
+      one_saved_view_is_valid: { Args: { saved_view: Json }; Returns: boolean };
       open_data_request_parent_copy: { Args: { token: string }; Returns: Json };
       open_downvote_case: {
         Args: {
@@ -17570,6 +17703,7 @@ export type Database = {
         };
         Returns: Json;
       };
+      pinned_staff_pages_are_valid: { Args: { pinned: string[] }; Returns: boolean };
       place_chapter_on_board: {
         Args: { act_id: string; chapter_code: string; chapter_codes: string[]; confirmed: boolean };
         Returns: Json;
@@ -17681,6 +17815,7 @@ export type Database = {
           highest_rank_notified: Database['public']['Enums']['writer_rank'] | null;
           id: string;
           initials_colour: string;
+          is_staff_account: boolean;
           last_active_at: string | null;
           legal_region_code: string;
           less_motion: boolean;
@@ -17696,6 +17831,8 @@ export type Database = {
           onboarded_at: string | null;
           pen_name: string | null;
           pen_name_changed_at: string | null;
+          pro_reason: string | null;
+          pro_until: string | null;
           profile_visible_to: Database['public']['Enums']['profile_audience'] | null;
           reading_languages: string[] | null;
           region_code: string | null;
@@ -17833,6 +17970,7 @@ export type Database = {
       purge_old_notifications: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_public_notices: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_reading_minutes: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_old_staff_recent_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_staff_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_support_tickets: { Args: Record<PropertyKey, never>; Returns: number };
       purge_rate_limit_events: { Args: Record<PropertyKey, never>; Returns: number };
@@ -18139,6 +18277,7 @@ export type Database = {
       };
       rebuild_story_search_documents: { Args: Record<PropertyKey, never>; Returns: number };
       receive_support_email: { Args: { payload: string; signature: string }; Returns: Json };
+      recent_staff_records_are_valid: { Args: { records: Json }; Returns: boolean };
       recently_banned_ip_matches: {
         Args: { new_user_id: string };
         Returns: {
@@ -18196,6 +18335,7 @@ export type Database = {
         Args: { removed_count: number; run_job_name: string };
         Returns: undefined;
       };
+      record_sections_are_valid: { Args: { sections: Json }; Returns: boolean };
       record_sign_in_failure: { Args: { email_hash: string }; Returns: string };
       record_sign_up_consent: {
         Args: { accepted_version_id: string; document_slug: string; new_user_id: string };
@@ -18299,6 +18439,10 @@ export type Database = {
           place_kind: Database['public']['Enums']['remembered_place_kind'];
           place_value: Json;
         };
+        Returns: undefined;
+      };
+      remember_staff_record: {
+        Args: { record_id: string; record_kind: string };
         Returns: undefined;
       };
       removal_order_log_rows: { Args: Record<PropertyKey, never>; Returns: Json[] };
@@ -18746,6 +18890,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      saved_views_are_valid: { Args: { views: Json }; Returns: boolean };
       say_no_thanks_to_request: { Args: { sender_handle: string }; Returns: Json };
       schedule_chapter: {
         Args: {
@@ -19066,6 +19211,13 @@ export type Database = {
       };
       sitemap_file: { Args: { page_number: number }; Returns: Json };
       sitemap_files: { Args: Record<PropertyKey, never>; Returns: Json };
+      sitemap_guide_entries: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          changed_on: string;
+          path: string;
+        }[];
+      };
       sitemap_page_size: { Args: Record<PropertyKey, never>; Returns: number };
       snapshot_story_ranks: { Args: Record<PropertyKey, never>; Returns: number };
       space_acts_as_platform: {
@@ -19586,14 +19738,62 @@ export type Database = {
         };
       };
       staff_dashboard: { Args: Record<PropertyKey, never>; Returns: Json };
+      staff_default_view_areas: { Args: Record<PropertyKey, never>; Returns: string[] };
       staff_email_domain: { Args: Record<PropertyKey, never>; Returns: string };
+      staff_handle_for: { Args: { email: string }; Returns: string };
       staff_house_ad_for_slot: {
         Args: { used_keys: string[]; wanted_page_key: string; wanted_slot_key: string };
         Returns: Json;
       };
       staff_may: { Args: { target_area: string; wanted_access?: string }; Returns: boolean };
+      staff_recent_record_label: {
+        Args: { id_text: string; is_row_id: boolean; record_kind: string };
+        Returns: {
+          area: string;
+          detail: string;
+          kind: string;
+          label: string;
+          record_id: string;
+        }[];
+      };
+      staff_search_accounts_of: {
+        Args: { wanted: string };
+        Returns: {
+          area: string;
+          detail: string;
+          is_exact: boolean;
+          kind: string;
+          label: string;
+          record_id: string;
+        }[];
+      };
+      staff_search_records_of: {
+        Args: { wanted: string };
+        Returns: {
+          area: string;
+          detail: string;
+          is_exact: boolean;
+          kind: string;
+          label: string;
+          record_id: string;
+        }[];
+      };
       staff_session_started_at: { Args: Record<PropertyKey, never>; Returns: string };
       staff_signed_in_recently: { Args: Record<PropertyKey, never>; Returns: boolean };
+      staff_today: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          action: string;
+          deadline_at: string;
+          detail: string;
+          is_removal_order: boolean;
+          kind: string;
+          label: string;
+          record_id: string;
+          waiting_since: string;
+        }[];
+      };
+      staff_today_last_closed: { Args: Record<PropertyKey, never>; Returns: string };
       start_chapter_translation: {
         Args: { original_chapter_code: string; story_slug: string };
         Returns: Json;
@@ -19937,6 +20137,7 @@ export type Database = {
         };
         Returns: boolean;
       };
+      story_missing_parts: { Args: { story_slug: string }; Returns: Json };
       story_more_signals: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -20197,6 +20398,32 @@ export type Database = {
         Args: { target_tier: Database['public']['Enums']['case_tier'] };
         Returns: number;
       };
+      today_moderation_items: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          action: string;
+          deadline_at: string;
+          detail: string;
+          is_removal_order: boolean;
+          kind: string;
+          label: string;
+          record_id: string;
+          waiting_since: string;
+        }[];
+      };
+      today_people_items: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          action: string;
+          deadline_at: string;
+          detail: string;
+          is_removal_order: boolean;
+          kind: string;
+          label: string;
+          record_id: string;
+          waiting_since: string;
+        }[];
+      };
       topic_follow_state: { Args: { topic_key: string; topic_kind: string }; Returns: boolean };
       topic_ids_of: {
         Args: { topic_key: string; topic_kind: string };
@@ -20281,6 +20508,10 @@ export type Database = {
         Returns: Json;
       };
       use_sign_up_invite: { Args: { code: string; new_user_id: string }; Returns: undefined };
+      use_sign_up_invite_if_working: {
+        Args: { code: string; new_user_id: string };
+        Returns: boolean;
+      };
       username_skeleton: { Args: { name: string }; Returns: string };
       verified_country_token: { Args: { max_age_seconds: number; token: string }; Returns: string };
       verified_signup_country: { Args: { token: string }; Returns: string };

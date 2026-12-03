@@ -38,7 +38,7 @@ import { ChapterReading } from './ChapterReading';
 
 /**
  * Why a chapter can't be shown (no preview, not in your country, or not available): loaded only
- * when the chapter answered nothing, so it stays out of a reader's cold load (the 1,300 KB script
+ * when the chapter answered nothing, so it stays out of a reader's cold load (the 1,320 KB script
  * budget, S1-E4-01b; COUNTRY-1).
  */
 const ChapterMissing = lazy(async () => {
@@ -47,7 +47,7 @@ const ChapterMissing = lazy(async () => {
 });
 
 /** The short preview and log-in prompt for a signed-out visitor (S1-E4-04): a signed-in reader
- * never sees it, so it stays out of their cold load (the 1,300 KB script budget, S1-E4-01b). */
+ * never sees it, so it stays out of their cold load (the 1,320 KB script budget, S1-E4-01b). */
 const TeaserPage = lazy(async () => {
   const module = await import('./TeaserPage');
   return { default: module.TeaserPage };

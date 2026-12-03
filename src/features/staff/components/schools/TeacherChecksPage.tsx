@@ -34,7 +34,7 @@ type TeacherChecks = ReturnType<typeof useTeacherChecks>;
 function WaitingRequests({ checks }: { checks: TeacherChecks }) {
   const { t } = useTranslation('staff');
   if (checks.requests.length === 0) {
-    return <p className="m-0 text-body">{t('teacherChecks.none')}</p>;
+    return <p className="m-0 text-ink-muted">{t('teacherChecks.none')}</p>;
   }
   return (
     <ul className="m-0 flex list-none flex-col gap-4 p-0">
@@ -61,7 +61,7 @@ function WaitingRequests({ checks }: { checks: TeacherChecks }) {
 function TeacherChecksBody({ checks }: { checks: TeacherChecks }) {
   const { t } = useTranslation('staff');
   if (checks.loadFailure === 'not_allowed') {
-    return <p className="m-0 text-body">{t('teacherChecks.notAllowed')}</p>;
+    return <p className="m-0 text-ink-muted">{t('teacherChecks.notAllowed')}</p>;
   }
   if (checks.loadFailure !== null) {
     return <Notice tone="error">{t(`teacherChecks.failures.${checks.loadFailure}`)}</Notice>;
@@ -94,20 +94,18 @@ export function TeacherChecksPage() {
   const { t } = useTranslation('staff');
   const checks = useTeacherChecks();
   return (
-    <PageContainer className="flex flex-col gap-6 pt-12 pb-7">
+    <PageContainer className="flex flex-col gap-6 pt-12 pb-8">
       <title>{t('teacherChecks.documentTitle')}</title>
       <div className="flex max-w-[720px] flex-col gap-2">
         <Eyebrow>{t('teacherChecks.eyebrow')}</Eyebrow>
-        <h1 className="m-0 font-heading text-[34px] font-bold text-heading">
-          {t('teacherChecks.heading')}
-        </h1>
-        <p className="m-0 text-body">{t('teacherChecks.intro')}</p>
+        <h1 className="m-0 type-title text-ink-heading">{t('teacherChecks.heading')}</h1>
+        <p className="m-0 text-ink-muted">{t('teacherChecks.intro')}</p>
       </div>
       <SchoolsTabs />
       <div className="flex max-w-[860px] flex-col gap-6">
         <TeacherChecksBody checks={checks} />
       </div>
-      <p className="m-0 max-w-[720px] text-sm text-meta">{t('teacherChecks.footer')}</p>
+      <p className="m-0 max-w-[720px] type-body text-ink-muted">{t('teacherChecks.footer')}</p>
     </PageContainer>
   );
 }

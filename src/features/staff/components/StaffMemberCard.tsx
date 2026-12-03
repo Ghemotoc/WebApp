@@ -52,7 +52,7 @@ export function StaffMemberCard({ member, isChanging, onChange }: StaffMemberCar
       aria-labelledby={headingId}
       className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6"
     >
-      <h3 id={headingId} className="m-0 text-base font-bold text-heading">
+      <h3 id={headingId} className="m-0 type-body font-bold text-ink-heading">
         @{handle}
       </h3>
       <TextInput

@@ -7,6 +7,8 @@
 --   requests and support tickets but no moderation;
 -- - the numbers are counts: a new open report adds one to "waiting", and a report past its
 --   deadline adds one to "overdue";
+-- - an open removal order adds one to moderation.removalOrders, which the folding side menu
+--   reads (S1-E11-41), and support never gets that number;
 -- - my_staff_session_ended() is false for a member and a fresh staff session, and true for a
 --   staff session older than 12 hours; a visitor can't call it.
 -- Policies: this bundle adds no table and no policy.
@@ -14,7 +16,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(16);
+select plan(19);
 
 -- Persona IDs (supabase/README.md).
 create temp table ids as select
@@ -115,6 +117,35 @@ select is(
 select ok(
   jsonb_typeof(public.staff_dashboard() -> 'logs' -> 'failedCalls') = 'number',
   'the log numbers are plain counts');
+
+/* ---------- 5. Open removal orders, for the side menu (S1-E11-41) ---------- */
+
+-- The moderator's own count first, since a moderator without the safeguarding permission may
+-- see fewer cases than the owner.
+select pg_temp.sign_in_as((select moderator from ids));
+create temp table orders_before as
+  select coalesce((public.staff_dashboard() -> 'moderation' ->> 'removalOrders')::integer, 0)
+    as open_orders;
+grant select on orders_before to authenticated;
+
+reset role;
+insert into public.cases (reference, user_id, item_type, item_id, source, tier, deadline_at)
+values ('D-309003', (select adult_writer from ids), 'comment', gen_random_uuid(),
+        'authority_order', 'one_hour', now() + interval '1 hour');
+
+set local role authenticated;
+select pg_temp.sign_in_as((select moderator from ids));
+select is(
+  (public.staff_dashboard() -> 'moderation' ->> 'removalOrders')::integer,
+  (select open_orders + 1 from orders_before),
+  'an open removal order adds one to "removalOrders" for a moderator');
+select ok(
+  jsonb_typeof(public.staff_dashboard() -> 'moderation' -> 'removalOrders') = 'number',
+  'the removal order number is a plain count');
+
+select pg_temp.sign_in_as((select support from ids));
+select ok(not (public.staff_dashboard() ? 'moderation'),
+  'support never learns how many removal orders are open');
 
 select * from finish();
 rollback;

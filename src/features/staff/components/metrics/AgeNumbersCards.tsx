@@ -31,8 +31,8 @@ function NumberTiles({ tiles }: { tiles: Tile[] }) {
     <dl className="m-0 grid grid-cols-2 gap-3 sm:grid-cols-4">
       {tiles.map((tile) => (
         <div key={tile.label} className="flex flex-col gap-1 rounded-card bg-tint p-3">
-          <dt className="text-sm text-meta">{tile.label}</dt>
-          <dd className="m-0 font-heading text-[26px] font-bold text-heading">{tile.value}</dd>
+          <dt className="type-body text-ink-muted">{tile.label}</dt>
+          <dd className="m-0 type-heading text-ink-heading">{tile.value}</dd>
         </div>
       ))}
     </dl>
@@ -58,7 +58,7 @@ export function AgeNumbersCards({
   const appealed =
     ageChecks.appealed === null ? t('metrics.overview.notCountedYet') : number(ageChecks.appealed);
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
+    <div className="grid gap-6 lg:grid-cols-2">
       <MetricsCard
         headingId="metrics-sign-ups"
         eyebrow={t('metrics.overview.signUpsEyebrow')}
@@ -82,7 +82,7 @@ export function AgeNumbersCards({
             { label: t('metrics.overview.ageGroups.notGiven'), value: number(signUps.notGiven) },
           ]}
         />
-        <p className="m-0 text-[13px] text-meta">{t('metrics.overview.signUpsNote')}</p>
+        <p className="m-0 type-meta text-ink-muted">{t('metrics.overview.signUpsNote')}</p>
       </MetricsCard>
       <MetricsCard
         headingId="metrics-age-checks"
@@ -101,7 +101,7 @@ export function AgeNumbersCards({
             },
           ]}
         />
-        <p className="m-0 text-[13px] text-meta">{t('metrics.overview.ageChecksNote')}</p>
+        <p className="m-0 type-meta text-ink-muted">{t('metrics.overview.ageChecksNote')}</p>
       </MetricsCard>
     </div>
   );

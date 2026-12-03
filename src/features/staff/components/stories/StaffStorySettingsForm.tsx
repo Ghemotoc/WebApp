@@ -63,13 +63,10 @@ export function StaffStorySettingsForm({ story, changer }: StaffStorySettingsFor
 
   return (
     <section aria-labelledby="story-settings-heading" className="flex flex-col gap-3">
-      <h2
-        id="story-settings-heading"
-        className="m-0 font-heading text-[24px] font-bold text-heading"
-      >
+      <h2 id="story-settings-heading" className="m-0 type-heading text-ink-heading">
         {t('stories.change.settingsHeading')}
       </h2>
-      <p className="m-0 text-body">{t('stories.change.settingsIntro')}</p>
+      <p className="m-0 text-ink-muted">{t('stories.change.settingsIntro')}</p>
       <form noValidate onSubmit={(event) => void save(event)} className="flex flex-col gap-4">
         <StaffStorySettingsFields
           settings={settings}

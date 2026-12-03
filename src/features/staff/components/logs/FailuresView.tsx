@@ -24,7 +24,7 @@ export function FailuresView() {
   const { t, i18n } = useTranslation('staff');
   const failures = useCallFailures();
   if (failures.loadFailure !== null) return <LogsFailureNote failure={failures.loadFailure} />;
-  if (failures.isLoading) return <p className="m-0 text-meta">{t('logs.loading')}</p>;
+  if (failures.isLoading) return <p className="m-0 text-ink-muted">{t('logs.loading')}</p>;
 
   const headings = ['call', 'result', 'failures', 'accounts', 'firstSeen', 'lastSeen'].map(
     (column) => t(`logs.failures.columns.${column}`),
@@ -44,7 +44,7 @@ export function FailuresView() {
   }));
   return (
     <div className="flex flex-col gap-4">
-      <p className="m-0 text-body">{t('logs.failures.intro')}</p>
+      <p className="m-0 text-ink-muted">{t('logs.failures.intro')}</p>
       <LogTable
         caption={t('logs.views.failures')}
         headings={headings}

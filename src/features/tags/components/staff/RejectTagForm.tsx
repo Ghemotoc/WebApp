@@ -34,7 +34,7 @@ export function RejectTagForm({
   const { t } = useTranslation('tagsAdmin');
   const [reason, setReason] = useState('');
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-hairline p-4">
+    <div className="flex flex-col gap-3 rounded-card border border-hairline p-4">
       <Textarea
         id={`reject-${tagId}`}
         label={t('reason')}
@@ -45,7 +45,7 @@ export function RejectTagForm({
         onChange={(event) => setReason(event.target.value)}
       />
       {reasonProblem !== null && (
-        <p className="m-0 text-sm text-destructive">{t(`problems.${reasonProblem}`)}</p>
+        <p className="m-0 type-body text-destructive">{t(`problems.${reasonProblem}`)}</p>
       )}
       <div className="flex flex-wrap gap-3">
         <Button variant="destructive" disabled={isBusy} onClick={() => onReject(reason)}>

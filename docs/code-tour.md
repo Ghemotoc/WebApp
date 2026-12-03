@@ -68,6 +68,7 @@ Every section, in the order it was built (QA-5, finding R4). Search this list fo
 - [Copied-work reports (S1-E10-08)](#copied-work-reports-s1-e10-08)
 - [The helplines for the reader's country (S1-E10-13a)](#the-helplines-for-the-readers-country-s1-e10-13a)
 - [Staff roles (S1-E2-07a)](#staff-roles-s1-e2-07a)
+- [Staff accounts on the staff domain (S1-E2-07c)](#staff-accounts-on-the-staff-domain-s1-e2-07c)
 - [Usernames and pen names (S1-E2-04)](#usernames-and-pen-names-s1-e2-04)
 - [Creating a story (S1-E3-01)](#creating-a-story-s1-e3-01)
 - [Story settings, deletion and the story page (S1-E3-05)](#story-settings-deletion-and-the-story-page-s1-e3-05)
@@ -252,7 +253,7 @@ Things that need a secret or talk to another company (email, the picture check, 
 | `src/features/contact/` | "Write to us": the Contact us form, through our own Pages Function and Brevo; see its README | S1-E14-04 |
 | `src/features/notices/` | "Report illegal content": the public report form and the authorities' removal-order contact point, through our own Pages Function; see its README | S1-E10-02 |
 | `src/features/safety/` | "Is someone in danger right now?": the helplines for the reader's country, on the report dialog and the contact page; see its README | S1-E10-13a |
-| `src/features/ads/` | The ad slots of signed-in pages (`<PageAdSlot pageKey position context>`), filled by `page_ads()` from the page's context only, with "Why this ad?"; a visitor who isn't signed in sees none (G7e); see its README | S1-E12-01 |
+| `src/features/ads/` | The ad slots of the app's pages (`<PageAdSlot pageKey position context>`), filled by `page_ads()` from the page's context only, with "Why this ad?"; visitors see them too since ADS (Robert, 2 Dec 2026); see its README | S1-E12-01 |
 | `src/features/legal/` | The Legal centre (`/legal/:documentSlug`) and the "We've updated our Terms" notice; see its README | S1-E14-01 |
 | `src/features/auth/` | Who is signed in (`useSession`), sign-up (`/sign-up`, `/join/<code>`), email confirmation (`/auth/confirm`) and the top bar's "Join for free"; sign-in comes with S1-E2-05 | S1-E14-01, S1-E2-01 |
 | `src/features/flags/` | The public feature flags for screens that change with them (`useFeatureFlags`) | S1-E2-01 |
@@ -316,7 +317,7 @@ Five tables exist, each with row-level security and only read policies; every wr
 | --- | --- | --- |
 | `profiles` | one row per account: the user ID, year of birth (and month when needed), the age check result, and the interface language (`locale`, S1-E1-04; changed only through `set_my_locale()`) | the account's owner only |
 | `staff_roles` | which staff role each team member holds | the person themselves; owner and admin see all |
-| `feature_flags`, `settings` | switches and values (`invite_only`, `adults_only` on for March; `waitlist` on since WAITLIST-1, so sign-ups without a code join the waiting list) | anyone, for rows marked public; owner and admin see all |
+| `feature_flags`, `settings` | switches and values (`adults_only` on; `invite_only` and `waitlist` off since OPEN-SIGNUP, Robert, 2 Dec 2026, so anyone may sign up without a code) | anyone, for rows marked public; owner and admin see all |
 | `audit_log` | every staff action, written only by `log_staff_action()`; nobody can change or delete a row | owner and admin |
 | `country_age_rules` | the ages that apply in each country, and in each region with its own law (MARKETS-1): age to join, age below which a parent must agree, age below which sign-up is blocked, source, date checked, confidence, status, notes; changed only by `admin_save_age_rule()` | everyone reads; owner and admin change |
 | `call_log` | every call the app made to the back end (LOGS-1): kind, name, outcome, status, error code, duration, route pattern, app version and the user ID (empty for visitors); written only by `log_calls()`, kept 30 days | owner and admin |
@@ -391,7 +392,8 @@ The contact and company details page (S1-E14-02) is a fourth legal document, `co
 
 ```
 /join/<code> (an invite link) or /sign-up        src/features/auth/components/SignUpPage.tsx
-  │  useFeatureFlags: invite_only on → useInviteCheck → check_invite(code)  (no account touched)
+  │  useInviteCheck → check_invite(code) for a code in the address (no account touched); the gate
+  │  shows only while invite_only is on (off since OPEN-SIGNUP)
   │  useLegalVersions: the current terms and privacy notice, so the form knows which it shows
   ▼
 SignUpForm → useSignUpForm                        src/features/auth/hooks/useSignUpForm.ts
@@ -889,6 +891,8 @@ Tests: `supabase/tests/database/160-classic-works.test.sql`, `src/features/staff
 
 Many classics at once (Robert, 26 Nov 2026): the texts sit in `content/classics/bulk-2026-11/` as compressed JSON lines. Actions › "Load classics" (`.github/workflows/load-classics.yml`) runs `scripts/classics/build-load-sql.py`, which writes SQL parts that each define `pg_temp.load_classic` (`scripts/classics/load-classic.sql`) and run it once per work: the same steps as the three `admin_*` functions above, as the database owner, with the owner account in the audit log. The test is in `scripts/repository-setup.test.ts`.
 
+Collections we only partly have (boards B21 and B22; Robert, 1 Dec 2026, approved 3 Dec 2026): a work line may carry `contents: [{title, missing}]`; `missing_parts()` in `build-load-sql.py` places each missing part after the chapter it follows, and the loader writes them to `story_missing_parts` (step 4b). Readers get them through `story_missing_parts(story_slug)`, which answers only for a story the caller may open (`reader_visible_story_anywhere()`); staff with Stories view may read the table. On screen: `useMissingParts` (classics only) → `lib/missingParts.ts` (each part in its place, runs of three or more folded, 60 parts a load) → `ClassicContentsList` on the story page in place of the chapter list, and `ReaderMissingContents` in the reader's Contents; `MissingPartRows` draws the greyed rows and the "Show missing parts" switch. Next and Previous skip missing parts on their own, as they aren't chapters. Tests: `470-classics-missing-parts`, `src/features/reading/lib/missingParts.test.ts`, `e2e/classics-missing-parts.spec.ts`.
+
 ### The classics shelf, research lists, 1 January and typo fixes (S1-E5-06, S1-E11-16 part 16b)
 
 - **Readers:** Discover's "Public-domain classics" shelf is the story list kind `classics` (`list_holds_story()`: stories with a `classic_author_id`). It goes through `listed_stories()` like every list, so ratings, blocks and moderation apply, and "View more" opens `/discover/all/classics`. The shelf is the word `classics` in the `discover_shelves` setting (Staff › Settings › Discover mix); `is_story_list_kind()` is the one list of kinds `browse_stories()` accepts.
@@ -935,21 +939,60 @@ The error page shows the first six characters of the stored row's ID as the code
 ```
 /staff/* (src/app/router.tsx: staffRoutes, loaded only when opened)     src/features/staff/
   │  StaffLayout: skip link, StaffBar, StaffSideMenu (DASH-1: the areas the person may open in
-  │     five groups, Safety, People, Content, Website, System; behind "Menu" under 1024 px),
-  │     the page, StaffFooter
+  │     five groups, Safety, People, Content, Website, System; behind "Menu" under 1024 px.
+  │     S1-E11-41: each group folds (StaffMenuGroupList → StaffMenuGroup, only the page's group
+  │     open), carries its waiting number (useStaffMenuCounts → api/staffMenuCounts.ts, the same
+  │     staff_dashboard() read; Safety opens in the warning colour while a removal order is open),
+  │     and "Fold menu" turns it into a 64 px rail of icons (StaffMenuRail, StaffMenuIcon); the
+  │     fold and the groups are kept per account on this device (useStaffMenuState →
+  │     lib/staffMenuMemory.ts)), the page, StaffFooter
+  │     S1-E11-42: StaffPinButton ("Pin to menu" above a menu page) and StaffPinnedList (Pinned,
+  │     at the top of the menu) → useStaffPins → api/staffPreferences.ts → own staff_preferences
+  │     row (RLS); useRememberStaffRecord (in StaffSideMenu) → remember_staff_record() keeps the
+  │     kind and ID of each record page opened, 8 at most, forgotten after 30 days
+  │     (purge_old_staff_recent_records() in run_retention_jobs()); S1-E11-43 shows them
+  │     S1-E11-43: StaffSearchButton in the bar ("Find anything", Ctrl K or Cmd K) →
+  │     StaffSearchDialog (StaffSearchField, StaffSearchResults) → useStaffSearch →
+  │     api/staffSearch.ts → admin_staff_search() (accounts, cases, stories, tickets, data
+  │     requests, appeals, 5 a group, each behind its area; an email search masked and logged)
+  │     and admin_staff_recent_records() (Recent); lib/staffSearchGroups.ts adds the menu's Pages
+  │     S1-E11-45, the list pattern: a list page keeps its open row in the address (?open=<id>,
+  │     hooks/useOpenRecord.ts), shows it in StaffRowPanel (480 px at the right, Escape or Close
+  │     puts the focus back on the row, "Open full page"), stands grey PlaceholderRows in after
+  │     300 ms and keeps its filters behind one FilterPanel button (components/list/). Stories
+  │     first (StaffStoryPanel), then Users (S1-E11-47: AccountLink opens AccountRowPanel
+  │     with the summary and Warn, Suspend, Ban, Sign out everywhere); every list moves onto it
+  │     in S1-E11-55
+  │     S1-E11-46, queue keys: hooks/useQueueKeys.ts on the Report queue (J and K move, Enter
+  │     opens, C claims with "Claimed. Undo" through moderation's useQueueClaim, N jumps to the
+  │     next unclaimed case, ? opens components/list/QueueKeysDialog); never while typing, and
+  │     off for good with the dialog's switch (staff_preferences.queue_keys_on, WCAG 2.1.4)
+  │     S1-E11-48, record pages: components/record/RecordPage (title and state in a MetaLine,
+  │     FoldingSection parts on the left with Open all and Close all, a sticky "What you can do"
+  │     box on the right) → hooks/useRecordSections.ts → staff_preferences.record_sections, so
+  │     each person's open sections are kept per kind of record. The case page (Reported content,
+  │     Reporter's note, Decide open; Account history and Statement preview closed) and the
+  │     account page use it first; the other record pages move onto it in S1-E11-55
+  │     S1-E11-54, saved views: components/list/SavedViewTabs (two shared views, then the
+  │     person's own; Save view, Rename, Delete with "Deleted. Undo") → hooks/useSavedViews.ts
+  │     → staff_preferences.saved_views. The Report queue is first (Open, Claimed by me;
+  │     moderation lib/queueViews.ts); every other list gets its tabs in S1-E11-55
   │     useMyStaffAccess → api/staffAccess.ts → my_staff_areas() + own staff_roles + own handle
   │       + my_staff_session_ended() (DASH-1)
   │     a member or a visitor gets StaffAccessRefused instead (the server refused already);
   │     staff whose 12-hour session ran out get StaffSessionEnded ("Sign in again" → sign out →
   │     /sign-in?next=/staff, checked by features/auth/lib/nextPath.ts) (DASH-1)
   │  staffAreas.ts: area → page and its menu group (each staff story adds its own)
-  ├─ /staff            StaffHomePage: StaffDashboardTiles (DASH-1: useStaffDashboard →
-  │                      api/staffDashboard.ts → staff_dashboard(), counts only, one key per area
-  │                      the person may view; each tile links to its area), then one card per
-  │                      area, grouped as the side menu is
+  ├─ /staff            StaffHomePage, "Today" (S1-E11-44): StaffTodayList → useStaffToday →
+  │                      api/staffToday.ts → staff_today() (at most 50 waiting items from the areas
+  │                      the person can act on; an open removal order shows above the list as
+  │                      RemovalOrderNotice; TodayRow's Claim → admin_claim_case(); an empty list
+  │                      asks staff_today_last_closed()), then TodayNumbersBox (closed, remembered
+  │                      by lib/todayNumbersMemory.ts) around StaffDashboardTiles (DASH-1 →
+  │                      staff_dashboard(), counts only), then PictureOpeningsPanel for owners
   ├─ /staff/roles      StaffRolesPage (S1-E2-07a, below)
   ├─ /staff/users      UsersPage (S1-E11-02): search → useUserLookup → admin_user_lookup()
-  │                      and, for owners and admins, AccountList → useAccountList → admin_list_accounts() (accounts by status, deleted only under Deleted, 5 a page or 10/25/50, each page logged)
+  │                      and, for owners and admins, AccountList → useAccountList → admin_list_accounts() (accounts by status, country, age group, joined and last-seen ranges, sorted newest, oldest or last seen first (S1-E11-47, one Filter and sort panel); deleted only under Deleted, 5 a page or 10/25/50, each page and its filters logged)
   ├─ /staff/users/:id  AccountPage: useAccount → admin_user_account(), admin_account_open_cases(),
   │                      admin_account_sanctions(), admin_reveal_email();
   │                      AccountActions → useAccountActions → admin_apply_sanction(),
@@ -1328,6 +1371,25 @@ staff_roles, staff_permissions, audit_log; account_state() answers staff_account
 
 On production, the first owner is made once with `bootstrap_first_owner()` from the SQL editor (it can't be called through the API). Staging and local databases don't need it: the seed's `owner` persona already holds the owner role, so the function refuses there. On staging, personal staff accounts (Robert's own, with the owner role, included) get their role from the `owner` persona at /staff/roles.
 
+## Staff accounts on the staff domain (S1-E2-07c)
+
+```
+/staff signed out (StaffAccessRefused) → "Continue with Google" → startSocialLogIn('google')
+/auth/social-return (SocialReturnPage) → api/socialReturn.ts                src/features/auth/
+  │  case 3c: api/staffSignIn.ts → finish_staff_sign_in(): on the first Google sign-in with a
+  │     Workspace account of the staff domain it makes the profile (<first name> + the setting
+  │     staff_handle_suffix, no year of birth, is_staff_account) → straight to /staff
+  │  the sign-up form asks is_staff_email() first and says "sign in on the admin site"
+  ▼
+…_s1_e2_07c_staff_accounts.sql
+  │  handle_new_auth_user(): a staff address can't sign up with a password or a link
+  │  is_staff(), staff_may(): a staff-domain account views staff_default_view_areas() only
+  │  account_state() → staff_account (read-only on the main site), report_item() refuses staff,
+  │  can_message() refuses a staff recipient, check_handle() refuses the staff ending
+```
+
+The domain lives only in the Vault secret `staff_email_domain` (ADR 0015); with no secret set, nothing here changes anything.
+
 ## Usernames and pen names (S1-E2-04)
 
 ```
@@ -1360,9 +1422,9 @@ The word lists start in `content/username-word-lists/` and reach the database th
   │     "Latest comments" and each story's "last updated" come from lib/dashboardChapters.ts;
   │     two adverts, PageAdSlot pageKey="write" (slots write_wide and write_lower)
   │  board D04 (user story 5.4): no live story → WriteEmptyState ("No stories yet" box with
-  │     New story, "Plan before you write" → /plan, FirstStoryGuides: CMS help pages whose
-  │     address starts with "first-story-", lib/firstStoryGuides.ts); figures only once a
-  │     chapter is out (WriterDashboardTop hasChapterOut)
+  │     New story, "Plan before you write" → /plan, FirstStoryGuides: the three writing
+  │     guides staff picked for the Write page, usePickedGuides('write', 3), GUIDES-6);
+  │     figures only once a chapter is out (WriterDashboardTop hasChapterOut)
   │  the simplified look (CALM-7c): the figures on one glass Hero, each story a hairline row
   │     with one meta line (lib/writerStoryFacts.ts), quiet buttons, "Continue draft" the main one
   │  the choices: useStoryFormOptions → every language (lib/world-languages.ts, S1-E3-01)
@@ -2894,7 +2956,7 @@ The account gate is the one place minors are held back: while `adults_only` is o
 ## Ad slots on public pages (S1-E12-01; SPONSORS-a1)
 
 - Where: the chapter's end, the story page (under the chapter list), Discover (after the first shelf, and a second wide banner lower down between two rows, `lib/secondAdPlace.ts`, board A04) and Library (after the shelves) in part a1; Search (wide after the results, portrait beside them from 1200 px), Forums and a thread (wide, plus a side box on desktop; in a thread below the reply box), a public space, a writer profile, the teaser (after the sign-up prompt) and the list pages (`StoryListPage`) in part a2. Since bundle G7e the first ad on a list sits high and a long grid carries one after every 10 stories (`StoryGrid`, `lib/gridAdPlaces.ts`): the classics banner sits above the stories and repeats across a row after every 10th, and every other list's card follows the 4th story and every 10 after it (or the last story of a list of 4 or fewer). Each page puts one `<PageAdSlot>` per slot with its page key, the slot's position (1 or 2, never more: decided 17 Oct 2026, 11:53) and what the page is about (category, tag, language; the story or space only to keep class pages free of ads, Q70).
-- One read: `PageAdSlot` → `usePageAds` → `api/ads.ts` `fetchPageAds()` → `page_ads(page_key, context)` (security definer; reads `ad_slots`, `ads_are_barred()`, `house_ad_candidates()`). Nothing about the reader is sent or read, so every signed-in reader on the same page sees the same ads. Since bundle G7e only signed-in readers see ads (Robert's design rules, 7 Nov 2026): for a visitor `usePageAds()` never calls `page_ads()`, so no slot is drawn and the ad network's script never loads; there are none on the home page either.
+- One read: `PageAdSlot` → `usePageAds` → `api/ads.ts` `fetchPageAds()` → `page_ads(page_key, context)` (security definer; reads `ad_slots`, `ads_are_barred()`, `house_ad_candidates()`). Nothing about the reader is sent or read, so every reader on the same page sees the same ads (an ad-free reader excepted). Visitors see ads too since ADS (Robert, 2 Dec 2026, replacing bundle G7e's "only signed-in readers"); there are none on the home page.
 - Until sponsors (part b) and the network (part d) exist, every slot holds a house ad: a live landing page of ours first, then "Start writing", "Read the classics" or "Open the forums" (never the one for the page itself), in an order that changes daily and per page. `AdBox` draws the label ("From us"), the creative (`HouseAdCreative`) and "Why this ad?" (`lib/whyThisAd.ts`).
 - Migration `…_sponsors_a1_ad_slots.sql`. Tests: `supabase/tests/database/270-ad-slots.test.sql`, `src/features/ads/lib/whyThisAd.test.ts`, `src/features/ads/api/ads.test.ts`, `e2e/ads.spec.ts`.
 
@@ -2949,7 +3011,7 @@ The account gate is the one place minors are held back: while `adults_only` is o
 - Column `stories.rating_reasons` (enum `story_rating_reason`: sexual content, nudity, graphic violence, strong language, drugs, self-harm, dark themes). The trigger `story_rating_reasons_fit_rating()` empties it below 16+.
 - The writer ticks the reasons in `RatingReasons` (under the rating chips in `StoryLabelsSection`); `labelRules` in `src/schemas/story.ts` asks for at least one for 16+ and 18+, and picking 18+ with none ticked starts on "Sexual content". Saved through `create_story()` and `update_my_story()`, checked by `check_story_labels()`.
 - Staff change them in `StaffRatingReasons` (Staff › Stories › a story › Settings) through `admin_change_story_settings()`, versioned and logged like any setting.
-- One click on a story page: `page_ads()` → `fill_ad_slot()` asks `network_ads_barred()`; a story with an 18+ genre (the Erotica genres), a reader under 16 or a member whose age isn't known skips the network step, so our own ads fill the slot. The rating reasons no longer bar it (Robert, 27 Nov 2026; AD-GATES, `425-ad-gates.test.sql`). Class spaces have no slot at all (`ads_are_barred()`). Sponsors are not affected.
+- One click on a story page: `page_ads()` → `fill_ad_slot()` asks `network_ads_barred()`; a story with an 18+ genre (the Erotica genres) skips the network step, so our own ads fill the slot. Since ADS (Robert, 2 Dec 2026) a reader's age no longer bars the network: its ads are always non-personalised, so under-16s and visitors see them too (`…_ads_for_everyone.sql`). The rating reasons no longer bar it (Robert, 27 Nov 2026; AD-GATES, `425-ad-gates.test.sql`). Class spaces have no slot at all (`ads_are_barred()`). Sponsors are not affected.
 - Premium readers (WIDE-3, Robert, 27 Nov 2026): `ads_are_barred()` also asks `is_premium_reader()`, so a premium reader gets no ad of any kind, ours and sponsors' included. Paid plans don't exist yet, so it is false for everyone; the plans story changes only its body (`438-premium-readers-no-ads.test.sql`).
 - Migration `…_sponsors_f_rating_reasons.sql`. Tests: `supabase/tests/database/276-rating-reasons.test.sql`, `src/schemas/story.test.ts`, `src/features/staff/lib/staffStorySettingsDiff.test.ts`.
 
@@ -3017,7 +3079,7 @@ The account gate is the one place minors are held back: while `adults_only` is o
 
 ## The class link as the invitation (IDEAS-3c)
 
-- While sign-up is by invitation (`invite_only`), a working class code opens sign-up too. A signed-out student on `/class/<code>` (`JoinClassPage` → `ClassInvitePanel` → `ClassJoinActions` → `SignedOutJoin`) gets "Create an account with this code", which opens sign-up at `/join/<code>`. `check_invite()` answers `valid` for a class code that `class_invite_opens_sign_up()` allows: not revoked, not past its date, a place left, and the class neither locked nor removed.
+- A working class code goes with a new account (and while sign-up is by invitation, `invite_only`, it opens sign-up too). A signed-out student on `/class/<code>` (`JoinClassPage` → `ClassInvitePanel` → `ClassJoinActions` → `SignedOutJoin`) gets "Create an account with this code", which opens sign-up at `/join/<code>`. `check_invite()` answers `valid` for a class code that `class_invite_opens_sign_up()` allows: not revoked, not past its date, a place left, and the class neither locked nor removed.
 - At sign-up, `create_profile_from_sign_up()` step 5 calls `use_sign_up_invite()`. A platform invite goes through `use_platform_invite()` as before. A class code takes one place, makes the new account an active member of the class, writes `member_joined` in the class's log and `invite.redeemed` (purpose `class_space`) in the audit log. A code that has ended refuses the sign-up, which leaves no account, and the page asks for a normal invitation.
 - Migration `…_ideas3_c_class_link_invitation.sql`. Tests: `supabase/tests/database/286-class-link-sign-up.test.sql`, `e2e/class-link-sign-up.spec.ts`.
 
@@ -3056,8 +3118,8 @@ The account gate is the one place minors are held back: while `adults_only` is o
 ## The Writers' hub and Resources (G9a)
 
 - Home for a signed-in member is `/` (user story 1.1, board A01): `WebsiteHomePage` shows `MemberHomePage` (loaded only for members) instead of the website home page, at the same address. The logo, the Home link and the footer's brand link ask `useHomeAddress()`, which gives `/` for everyone. A visitor who opens `/hub` signed out sees a log-in line.
-- `MemberHomePage`, top to bottom (board A01, story 1.1): `HubHero` (the date, "Welcome back," with the name on its own line in the accent, what waits, "Keep writing chapter N" from `useDiscoverCards()`, this week's lines from `HubHeroActivity` → `useNotifications()` → `lib/heroActivity.ts`, then on the right `HubHeroContinue` (the story read last, from `useLibraryOverview()`) beside `HubMonthSummary` ("Writing month · day N", the pace from `lib/monthPace.ts`), two cards of one height), the invitations, then full-width rows and bands: Continue reading (`HubContinueReading` → `useLibraryOverview()`), Drafts as a row of covers (`HubDrafts` → `useMyStories()`), the contests band (`HubContests` → `useHubContests()` → `api/hubContests.ts` → `writers_hub_contests()`, open contests the signed-in writer's age group and market may enter, with the landing page address), the page's one advert (`PageAdSlot pageKey="home"`, slot `home_wide`), From writers you follow (`HubFollowingRow`), the dark Tools band (`HubToolsSection`: `HubPrompt` and the rising writers beside `HubToolsGuides`, four quiet rows: guides from `lib/howToGuides.ts` and the next live session from `useHubSessions()`; without a prompt or writers the rows take the whole width), Trending (its genre chips under the row, `Shelf`'s `toolbarPlacement="below"` through `ShelfToolbar`) and Completed (the website's `HomeShelves`) and the Talk band (`HubTalk` → `useNewForYou()`, two by two). The rows use `Shelf`'s `headerAction` (a link beside the arrows).
-- The Writers' hub is `/hub` (`WritersHubPage`, user story 1.3, board A03): `HubWritersHero` (title, Start writing, `HubWordsThisMonth`), then two columns: `HubLeadContest` and `HubMoreContests` (both from `useHubContests()`, their words from `lib/contestFacts.ts`), `HubPrompt`, `HubGuideRows`, the wide advert under 1200 px (`PageAdSlot pageKey="hub" position={2}`, slot `hub_wide`), `HubPath`, `HubSessions` and `HubCalls` on the left; `HubSpotlight`, the side-box advert from 1200 px (`PageAdSlot pageKey="hub"`, slot `hub_side`), `HubTools`, `HubWeek` and `HubMonth` on the right. Most lists are `HubRows`: a title link, a meta line and an optional button under hairlines.
+- `MemberHomePage`, top to bottom (board A01, story 1.1): `HubHero` (the date, "Welcome back," with the name on its own line in the accent, what waits, "Keep writing chapter N" from `useDiscoverCards()`, this week's lines from `HubHeroActivity` → `useNotifications()` → `lib/heroActivity.ts`, then on the right `HubHeroContinue` (the story read last, from `useLibraryOverview()`) beside `HubMonthSummary` ("Writing month · day N", the pace from `lib/monthPace.ts`), two cards of one height), the invitations, then full-width rows and bands: Continue reading (`HubContinueReading` → `useLibraryOverview()`), Drafts as a row of covers (`HubDrafts` → `useMyStories()`), the contests band (`HubContests` → `useHubContests()` → `api/hubContests.ts` → `writers_hub_contests()`, open contests the signed-in writer's age group and market may enter, with the landing page address), the page's one advert (`PageAdSlot pageKey="home"`, slot `home_wide`), From writers you follow (`HubFollowingRow`), the dark Tools band (`HubToolsSection`: `HubPrompt` and the rising writers beside `HubToolsGuides`: three writing guides staff picked for Home (`usePickedGuides('home', 3)`, GUIDES-5) and the next live session from `useHubSessions()`; without a prompt or writers the rows take the whole width), Trending (its genre chips under the row, `Shelf`'s `toolbarPlacement="below"` through `ShelfToolbar`) and Completed (the website's `HomeShelves`) and the Talk band (`HubTalk` → `useNewForYou()`, two by two). The rows use `Shelf`'s `headerAction` (a link beside the arrows).
+- The Writers' hub is `/hub` (`WritersHubPage`, user story 1.3, board A03): `HubWritersHero` (title, Start writing, `HubWordsThisMonth`), then two columns: `HubLeadContest` and `HubMoreContests` (both from `useHubContests()`, their words from `lib/contestFacts.ts`), `HubPrompt`, `HubGuideRows` (four writing guides picked for the hub, GUIDES-5), the wide advert under 1200 px (`PageAdSlot pageKey="hub" position={2}`, slot `hub_wide`), `HubPath`, `HubSessions` and `HubCalls` on the left; `HubSpotlight`, the side-box advert from 1200 px (`PageAdSlot pageKey="hub"`, slot `hub_side`), `HubTools`, `HubWeek` and `HubMonth` on the right. Most lists are `HubRows`: a title link, a meta line and an optional button under hairlines.
 - The contest card's cover and entry count (GAPS-12a): `writers_hub_contests()` also answers `entry_count` (entries with status `valid`, a number only) and `cover`, the first picture of the contest's live landing page as `picture_state_json`, with its alt text in both languages. `api/hubContests.ts` turns the cover into a signed address through `pictureViewsFromJson()`, so a picture still being checked is never drawn. Tests: `317-writers-hub.test.sql`, `e2e/writers-hub.spec.ts`.
 - "This week" on the hub (GAPS-12b): `HubWeek` → `useHubWeek` → `api/hubWeek.ts` → `my_week_numbers()` (migration `gaps12b_my_week_numbers`). It counts the signed-in writer's own last 7 days: chapters posted (exact), reads, comments and new followers (null, shown as "fewer than 5", when they come from under 5 people, the dashboard's rule). No table or policy; tested in `333-my-week-numbers.test.sql`.
 - The prompt of the week (GAPS-12c): staff with the contests area write prompts at `/staff/hub` (`StaffHubPage` → `useStaffPrompts` → `admin_save_writing_prompt()` and `admin_delete_writing_prompt()`, each in the audit log; table `writing_prompts`, migration `gaps12c_writing_prompts`). The hub's `HubPrompt` reads the started ones through `writers_hub_prompts()`. "Write from this prompt" opens `/write/new?prompt=<ID>`: `PromptNote` shows the prompt and `useNewStoryForm` calls `start_story_from_prompt()` after `create_story()`, which sets `stories.writing_prompt_id`. Tested in `334-writing-prompts.test.sql` and `e2e/writing-prompts.spec.ts`.
@@ -3267,6 +3329,15 @@ story_hidden_here()       stories.hidden_in_countries holds that country; never 
 - The free plan's limits (setting `premium_free_limits`: 5 characters, 30 Story world entries, 10 ideas, 3 groups of details, 3 acts) are checked inside the add functions with `free_limit_reached()`, after an advisory lock on the story so two adds at once can't both slip past. A refused add raises `check_violation` with the hint `free_limit`; `checkedAnswer()` keeps the hint, so `NewCharacterButton`, `BibleContents`, `IdeaQuickAdd`, `AddActForm` and the detail forms (`AddFormMessage`) show `FreeLimitRefusal`. `FreeLimitNotice` above each list says where it stands.
 - Tests: `supabase/tests/database/441-premium-check.test.sql` (open to all, premium closed, kept items still editable, a premium writer), `322-character-details` and `323-plan-acts` (a 13th group and act now save).
 
+## Open sign-up and the first members' Pro (OPEN-SIGNUP)
+
+- Robert, 2 Dec 2026: sign-up is open (no invitation needed), whoever joins through an invite link gets Pro for 24 months, and everyone else who joins by 31 Dec 2026 gets Pro for 12 months. Pro is every premium feature, with non-personalised ads still shown; there are no payments yet.
+- `supabase/migrations/…_open_signup_pro.sql` switches `invite_only` and `waitlist` off (`adults_only` stays on), adds `profiles.pro_until` and `profiles.pro_reason` (read only by the member, `profiles_select_own`; written only by functions) and the settings `pro_months_invite_link`, `pro_months_early_member` and `pro_early_member_until`.
+- Sign-up: `create_profile_from_sign_up()` step 5 still uses a code from `/join/<code>`: while sign-up is open, `use_sign_up_invite_if_working()` uses a working invite or class code and quietly ignores one that ended (or whose last place someone took a moment ago). Step 5b, `grant_sign_up_pro()`, reads the new account's `invite.redeemed` audit row to pick 24 or 12 months. The members who joined before the migration got the same, counted from the day they joined.
+- Premium: `has_pro()` answers `is_premium_writer()`, so `can_use_premium()` and the free limits follow Pro once `premium_open_to_all` is turned off. `is_premium_reader()` (ad-free) stays false: Pro keeps the ads. `my_premium()` adds `proUntil` and `proReason`.
+- Screens: `useInviteAndMarket` always reads the code; with sign-up open a dead code is dropped and `SignUpCardFlow` says it isn't needed. `ClassJoinActions` always offers "Create an account with this code".
+- Tests: `supabase/tests/database/461-open-signup-pro.test.sql`; the invite-only and waiting-list tests switch their flag on for themselves.
+
 ## A writer's series (PREMIUM-2a)
 
 - Tables: `story_series` (a writer's series: name up to 120 characters, its own address, whether readers see its page) and `story_series_stories` (which of the writer's stories are in it, in order; a story is in one series at most). Both are in `supabase/migrations/…_premium2a_02_series.sql`, with `story_series` reportable (`reportable_type` 'story_series') and both in Download my data and Delete my account.
@@ -3345,3 +3416,9 @@ Craft guides ("How to start a story"), written by staff, English first (Robert, 
 - **Staff actions:** `admin_save_guide_draft()`, `admin_request_guide_review()`, `admin_review_guide()`, `admin_publish_guide()`, `admin_unpublish_guide()` and `admin_restore_guide_version()`, each written to the audit log (`guide.saved`, `guide.published` and so on).
 - **Reading:** `published_guides(country, language, area)` returns only live guides, without the review date; `src/features/guides/api/publishedGuides.ts` reads and parses them. Guide links inside a guide (`/guides/<area>/<guide>`) are checked by `cms_link_problems()`.
 - Tests: `451-guides.test.sql`, `src/features/guides/api/publishedGuides.test.ts`.
+- **The public pages (GUIDES-2, GUIDES-3):** under the website's place, like Help, through one router entry `guides/*` (`GuidesRoutes`, which picks the page with `lib/guidesSplat.ts`, so the router list in every reader's first script stays small): `/<country>/<language>/guides` (`GuidesHomePage`: "Start here" from staff's `guides_home` picks, then each area), `/guides/<area>` (`GuideAreaPage`), `/guides/<area>/<guide>` (`GuidePage`: byline, steps with the classic example after step 1, Try it, Next, "Something wrong in this guide?" to Contact us, and the sign-up band for visitors) and `/guides/authors/<name>` (`GuideAuthorPage`). One click: the page → `useGuides()` → `useWebsiteContent()` for the three kinds → `website_content()` (which leaves out a guide's review date) → `cms_live_versions()`; `lib/arrangeGuides.ts` puts them in staff's order. Try it's "Start a draft" opens `/write/new?guide=<guide>`, where `GuideExerciseNote` shows the exercise; a visitor's "Join to try it" goes through sign-up with that address as `?next=`. Words around the guides are in the `guides` locale namespace (`registerGuidesTranslations.ts`).
+- **Search engines (GUIDES-3):** `server/guide-head.ts` draws each Guides page's head on the server (title with the brand last, description, canonical, hreflang) and, on a guide, Article and BreadcrumbList JSON-LD naming the real author (no HowTo or FAQPage); `server/website-head.ts` sends every `/guides…` address there, through each market's `functions/<country>/[[path]].ts` and the older `functions/guides/[[path]].ts`. `sitemap_guide_entries()` (step 11 of `sitemap_entries()`) lists each guide in each language it is written in, with its area, author and the Guides home, unless staff hid it; `server/sitemap.ts` opens `/*/*/guides` to AI crawlers. Tests: `server/guide-head.test.ts`, `452-guide-sitemap.test.sql`, `e2e/guides.spec.ts`.
+- **The staff editor (GUIDES-4):** Staff › Guides at `/staff/guides/<tab>` (`components/staff/GuidesStaffPage.tsx`, menu Website › Guides, area `guides`). Tabs Drafts, Waiting for review, Published, Due for review (a live guide whose `reviewBy` day has come), Areas and Authors, sorted by `lib/guideEditorLists.ts`; a language picker above them. One click: Edit → `GuideEditorPanel` → `GuideForm` (or `GuideAreaForm`, `GuideAuthorForm`; values from `lib/guideForm.ts`) → `GuideActions` → `useGuideEditor().act()` → `api/staff/guideEditor.ts` → the `admin_*guide*` functions. Ask for review saves the form first only when it changed (saving clears a review); `GuideReviewBox` shows Approve and Send back with a note to anyone but the draft's author or the person who asked. Publish and Take down show only with `guides_publish`; a refused publish lists the fields to fix (the shared `EditorFeedback`) and moves the focus to the first one (`guide-field-<path>` ids). The editor's words are in the `guidesAdmin` namespace; the shared field parts come from the website editors. Tests: `lib/guideEditorLists.test.ts`, `e2e/guides-staff.spec.ts`.
+- **Guides in the app (GUIDES-5, HUBMATCH-4):** staff tick "Also show on" in the editor (`picks`: `guides_home`, `home`, `hub`, and `write` for the empty Write page since GUIDES-6). `usePickedGuides(place, count)` reads the live guides through `useGuides()` and keeps the picks with `pickedGuides()` (`lib/arrangeGuides.ts`). Home's "Tools for the next chapter" (`HubToolsGuides`) lists three `home` picks, then the next live session; the Writers' hub's "Writing guides" (`HubGuideRows`) lists four `hub` picks; both "Guides" links open the Guides home. With nothing to list a section is left out, never shown empty. Tests: `arrangeGuides.test.ts`, `e2e/writers-hub.spec.ts`.
+- **Launch and the moved help pages (GUIDES-6):** the migration `guides6_launch_guides` publishes the six areas, the Guides home's words, the author Robert and the 12 launch guides in English, plus three Start guides that were the `first-story-` help pages (English and Romanian, picked `write` for the empty Write page's `FirstStoryGuides`); the help pages are taken down with a removal version. Their old addresses forward to the guides: `server/guide-forwards.ts` answers a 301 in `functions/help/[[path]].ts`, the country functions (`server/localised-page-function.ts`) and the local server, and `HelpPageView` forwards inside the app; both read `lib/movedHelpPages.ts`. `GuidePage`, `GuideTryIt` and `GuideJoinBand` send `guide_opened`, `guide_exercise_started` and `guide_signup_started` (docs/analytics-events.md). Tests: `453-guides-launch.test.sql`, `408-first-story-guides.test.sql`, `movedHelpPages.test.ts`, `server/guide-forwards.test.ts`, `e2e/guides.spec.ts`, `e2e/write-empty.spec.ts`.
+- **Two more guides (GUIDES-7):** the migration `guides7_writers_block_point_of_view` publishes "Beating writer's block" (Start, order 7) and "Point of view" (Scenes and structure, order 3) in English, by Robert, the same way GUIDES-6 did; staff edit them in Staff › Website › Guides.

@@ -28,7 +28,8 @@
  * title and body) also go into the app's root as real HTML text (GROWTH-1, the SEO review of
  * 26 Nov 2026): Bing and most AI crawlers never run JavaScript, so without it they read an empty
  * page. The app replaces those words with the same words when it starts.
- * Who calls it: functions/index.ts and functions/help/[[path]].ts on Cloudflare Pages, and
+ * Who calls it: functions/index.ts, functions/help/[[path]].ts, functions/guides/[[path]].ts and
+ * each market's functions/<country>/[[path]].ts on Cloudflare Pages, and
  * server/pages-functions-plugin.ts locally (npm run dev, npm run preview and the end-to-end tests).
  * What it calls: the Supabase REST endpoint /rest/v1/rpc/website_content with the public anon key,
  * the shared helpers in server/link-preview.ts, and src/lib/searchWords.ts for the words (shared
@@ -43,6 +44,13 @@ import {
   type DatabaseSettings,
 } from './link-preview.ts';
 import { countryOfConnection } from './signup-context.ts';
+import {
+  fetchGuideHead,
+  guideStructuredDataTag,
+  parseGuideAddress,
+  type GuideAddress,
+  type GuideArticleData,
+} from './guide-head.ts';
 import { plainWordsOf, textOf, websitePageWords } from '../src/lib/searchWords';
 import {
   isKnownPlace,
@@ -58,11 +66,12 @@ import {
 export { plainWordsOf } from '../src/lib/searchWords';
 
 /**
- * A website address this handler answers: the home page, or one help page by its address, with
- * the country and language the address starts with (null for an older address without them).
+ * A website address this handler answers: the home page, one help page by its address, or a
+ * writing guides page (GUIDES-2, server/guide-head.ts), with the country and language the address
+ * starts with (null for an older address without them).
  */
 export type WebsiteAddress = { place: WebsitePlace | null } & (
-  { kind: 'home_page' } | { kind: 'help_page'; entryKey: string }
+  { kind: 'home_page' } | { kind: 'help_page'; entryKey: string } | GuideAddress
 );
 
 /** Another language or country a page can be read in, for its hreflang link. */
@@ -99,6 +108,11 @@ export interface WebsiteHead {
    * paragraphs a visitor sees. Missing when the page has no words to show.
    */
   visible?: VisibleWords;
+  /**
+   * A writing guide only (GUIDES-3): its Article and BreadcrumbList data, written as JSON-LD, and
+   * the reason the share card says "article".
+   */
+  article?: GuideArticleData;
 }
 
 /** A heading and its paragraphs, as plain text (never HTML). */
@@ -140,7 +154,8 @@ const verificationCodePattern = /^[A-Za-z0-9_-]{1,100}$/;
  *
  * @param pathname - the request's path, for example "/se/sv", "/se/sv/help/reporting" or the
  *   older "/" and "/help/raportare"
- * @returns the address, or null for any other path (the help centre itself included)
+ * @returns the address, or null for any other path (the help centre itself included); every
+ *   address under "guides" goes to parseGuideAddress (server/guide-head.ts)
  */
 export function parseWebsiteAddress(pathname: string): WebsiteAddress | null {
   // Step 1: the country and language, when the path starts with them.
@@ -149,7 +164,12 @@ export function parseWebsiteAddress(pathname: string): WebsiteAddress | null {
   const page = pathWithoutPlace(trimmed);
   if (page === '/' || page === '') return { kind: 'home_page', place };
   const parts = page.split('/');
-  // parts[0] is the empty text before the first slash; then "help" and the page's address.
+  // parts[0] is the empty text before the first slash; then "guides" and what follows it.
+  if (parts[1] === 'guides') {
+    const guideAddress = parseGuideAddress(parts.slice(2));
+    return guideAddress === null ? null : { ...guideAddress, place };
+  }
+  // Otherwise "help" and the page's address.
   if (parts.length !== 3 || parts[1] !== 'help') return null;
   const entryKey = parts[2] ?? '';
   return helpAddressPattern.test(entryKey) ? { kind: 'help_page', entryKey, place } : null;
@@ -177,7 +197,10 @@ interface WebsiteContentRow {
  * @param row - the live version, as website_content() answered it
  * @returns the head
  */
-export function websiteHeadFrom(address: WebsiteAddress, row: WebsiteContentRow): WebsiteHead {
+export function websiteHeadFrom(
+  address: WebsiteAddress & { kind: 'home_page' | 'help_page' },
+  row: WebsiteContentRow,
+): WebsiteHead {
   // Step 1: staff's search fields first, the page's own words when a field is empty
   // (src/lib/searchWords.ts, shared with Staff › Website › Search and sharing, S1-E11-39).
   const words = websitePageWords(address.kind, row.content);
@@ -262,7 +285,7 @@ export function visibleWordsHtml(words: VisibleWords | undefined, siteName: stri
  * Asks the database for a website page's head.
  *
  * @param settings - the Supabase address and public anon key
- * @param address - the home page or a help page
+ * @param address - the home page, a help page or a guides page
  * @param place - the country and language to read the page in
  * @returns the head, or null when there is no live page at that address
  * Errors: throws when the database answers with an error or can't be reached.
@@ -272,6 +295,10 @@ export async function fetchWebsiteHead(
   address: WebsiteAddress,
   place: WebsitePlace,
 ): Promise<WebsiteHead | null> {
+  // The writing guides read their own kinds (server/guide-head.ts, GUIDES-2).
+  if (address.kind !== 'home_page' && address.kind !== 'help_page') {
+    return fetchGuideHead(settings, address, place);
+  }
   // Step 1: the public read of live content, as a visitor (the anon key); the database picks the
   // wanted language before English and the country's wording before the shared page.
   const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/website_content`, {
@@ -455,7 +482,8 @@ export function websiteHeadTags(
   const picture = `${page.origin}${SHARE_PICTURE}`;
   const tags = [
     `<link rel="canonical" href="${escapeHtml(page.url)}">`,
-    `<meta property="og:type" content="website">`,
+    // A guide is an article to share cards (GUIDES-3); every other page is the website.
+    `<meta property="og:type" content="${head.article === undefined ? 'website' : 'article'}">`,
     `<meta property="og:site_name" content="${escapeHtml(page.siteName)}">`,
     `<meta property="og:title" content="${escapeHtml(head.title)}">`,
     `<meta property="og:url" content="${escapeHtml(page.url)}">`,
@@ -485,6 +513,12 @@ export function websiteHeadTags(
   }
   // Step 3: the home page's verification codes and organisation data (S1-E11-38).
   if (head.homeExtras !== null) tags.push(...homeExtraTags(head.homeExtras, page));
+  // Step 4: a guide's Article and BreadcrumbList data (GUIDES-3).
+  if (head.article !== undefined) {
+    tags.push(
+      guideStructuredDataTag(head.article, { ...page, logo: `${page.origin}${LOGO_PICTURE}` }),
+    );
+  }
   return tags.join('\n    ');
 }
 
@@ -595,11 +629,14 @@ export async function handleWebsitePage(
     console.warn('Website head: the database could not be reached; the page went out as it is.');
     return new Response(html, { status: page.status, headers });
   }
-  // Step 3: no such place, or no live page here (an unknown help address, or no home page yet):
-  // not indexable. A home page with no content yet at a real place goes out as it is.
+  // Step 3: no such place, or no live page here (an unknown help or guide address, or no home
+  // page yet): not indexable. A home page (or the Guides home) with no content yet at a real
+  // place goes out as it is.
   if (read.place === null) return notIndexable(html, page.status, headers);
   if (read.head === null) {
-    if (address.kind === 'home_page') return new Response(html, { status: page.status, headers });
+    // The Guides home works without its own CMS words too (the app falls back to its title).
+    const isHomeOfItsKind = address.kind === 'home_page' || address.kind === 'guides_home';
+    if (isHomeOfItsKind) return new Response(html, { status: page.status, headers });
     return notIndexable(html, page.status, headers);
   }
   // Step 4: the tags. The canonical address is the one with the place and carries no query (no

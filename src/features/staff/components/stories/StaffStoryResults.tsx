@@ -3,12 +3,15 @@
  * AdminStories 8.10): each story's title and writer, the owner's short user ID with a Copy button,
  * category, language, status, who can read it, rating, chapters, last update and reports, and an
  * Open link. A table on wide screens and label-row cards on phones (CLAUDE.md rule 21: nothing
- * scrolls sideways at 390 px). No bulk actions (S1-E11-07): each story opens on its own page.
+ * scrolls sideways at 390 px). No bulk actions (S1-E11-07).
+ * Opening a row (S1-E11-45): a click on the row or its title, or Enter on the title, opens the
+ * story in the side panel and marks the row; Ctrl or Cmd and a click on the title still opens the
+ * story's own page in a new tab, because the title is a real link to it.
  *
  * Who shows it: StaffStoriesPage. What it reads: the rows from useStaffStories. Never a year of
  * birth, an email or a chapter's words (criterion 3).
  */
-import type { ReactNode } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
@@ -16,25 +19,49 @@ import { InfoPill } from '@/components/ui/InfoPill';
 import { LabelRows } from '@/components/ui/LabelRows';
 
 import type { StaffStoryRow } from '../../api/staffStories';
+import { recordRowMark } from '../../hooks/useOpenRecord';
+import { wantsNewTab } from '../../lib/wantsNewTab';
 import { useStaffStoryWords } from '../../hooks/useStaffStoryWords';
 import { ShortUserId } from '../users/ShortUserId';
 import { languageAttributes } from '@/lib/text-direction';
 
+/** What the results need to open a row in the side panel. */
+interface RowOpening {
+  /** The story open in the side panel, or null. */
+  openId: string | null;
+  /** Opens a story in the side panel. */
+  onOpen: (storyId: string) => void;
+}
+
 /**
- * The story cell: the title as a link to the story's staff page, then "@username", "under 18"
- * and the account's status when it isn't active.
+ * The story cell: the title as a link to the story's staff page (a plain click opens the side
+ * panel instead), then "@username", "under 18" and the account's status when it isn't active.
  *
  * @returns the cell's content
  */
-function StoryCell({ story }: { story: StaffStoryRow }) {
+function StoryCell({ story, onOpen }: { story: StaffStoryRow; onOpen: RowOpening['onOpen'] }) {
   const { t } = useTranslation('staff');
   const writer = story.ownerHandle === null ? t('shell.noHandle') : `@${story.ownerHandle}`;
+
+  /** A plain click opens the side panel; a new-tab click goes on to the full page. */
+  function handleClick(event: MouseEvent<HTMLAnchorElement>) {
+    if (wantsNewTab(event)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    onOpen(story.id);
+  }
+
   return (
-    <span className="flex flex-col gap-0.5">
-      <Link to={`/staff/stories/${story.id}`} className="font-semibold text-link underline">
+    <span className="flex flex-col gap-1">
+      <Link
+        {...recordRowMark('story', story.id)}
+        to={`/staff/stories/${story.id}`}
+        onClick={handleClick}
+        className="font-semibold text-link underline"
+      >
         {story.title}
       </Link>
-      <span className="text-sm text-meta">
+      <span className="type-body text-ink-muted">
         {writer}
         {story.ownerIsMinor && <> · {t('stories.under18')}</>}
         {story.ownerStatus !== 'active' && <> · {t(`users.statuses.${story.ownerStatus}`)}</>}
@@ -51,14 +78,14 @@ function StoryCell({ story }: { story: StaffStoryRow }) {
 function ReportsCell({ story }: { story: StaffStoryRow }) {
   const { t } = useTranslation('staff');
   return (
-    <span className="flex flex-col items-start gap-0.5">
+    <span className="flex flex-col items-start gap-1">
       {story.openReports > 0 ? (
         <InfoPill tone="gold">{t('stories.openCount', { count: story.openReports })}</InfoPill>
       ) : (
         <span>0</span>
       )}
       {story.closedReports > 0 && (
-        <span className="text-sm text-meta">
+        <span className="type-body text-ink-muted">
           {t('stories.closedCount', { count: story.closedReports })}
         </span>
       )}
@@ -110,14 +137,14 @@ function useColumns() {
  *
  * @returns the table
  */
-function StoriesTable({ stories }: { stories: StaffStoryRow[] }) {
+function StoriesTable({ stories, openId, onOpen }: { stories: StaffStoryRow[] } & RowOpening) {
   const { t } = useTranslation('staff');
   const { headings, cellsOf } = useColumns();
   return (
-    <table className="hidden w-full border-collapse text-sm xl:table">
+    <table className="hidden w-full border-collapse type-body xl:table">
       <caption className="sr-only">{t('stories.resultsHeading')}</caption>
       <thead>
-        <tr className="border-b border-border text-left text-meta">
+        <tr className="border-b border-border text-left text-ink-muted">
           {[t('stories.columns.story'), ...headings].map((heading) => (
             <th key={heading} scope="col" className="py-2 pr-4 font-semibold">
               {heading}
@@ -127,12 +154,18 @@ function StoriesTable({ stories }: { stories: StaffStoryRow[] }) {
       </thead>
       <tbody>
         {stories.map((story) => (
-          <tr key={story.id} className="border-b border-border align-top">
-            <td className="max-w-[220px] py-2.5 pr-4">
-              <StoryCell story={story} />
+          // A click anywhere on the row opens it; the title link is the keyboard's way in.
+          <tr
+            key={story.id}
+            aria-current={story.id === openId ? 'true' : undefined}
+            onClick={() => onOpen(story.id)}
+            className={`cursor-pointer border-b border-border align-top ${story.id === openId ? 'bg-surface' : ''}`}
+          >
+            <td className="max-w-[220px] py-3 pr-4">
+              <StoryCell story={story} onOpen={onOpen} />
             </td>
             {cellsOf(story).map((cell, index) => (
-              <td key={headings[index]} className="py-2.5 pr-4">
+              <td key={headings[index]} className="py-3 pr-4">
                 {cell}
               </td>
             ))}
@@ -147,17 +180,27 @@ function StoriesTable({ stories }: { stories: StaffStoryRow[] }) {
  * Renders the results.
  *
  * @param props.stories - the stories on this page
+ * @param props.openId - the story open in the side panel, marked in the list
+ * @param props.onOpen - opens a story in the side panel
  * @returns the table and the phone cards
  */
-export function StaffStoryResults({ stories }: { stories: StaffStoryRow[] }) {
+export function StaffStoryResults({
+  stories,
+  openId,
+  onOpen,
+}: { stories: StaffStoryRow[] } & RowOpening) {
   const { headings, cellsOf } = useColumns();
   return (
     <>
-      <StoriesTable stories={stories} />
+      <StoriesTable stories={stories} openId={openId} onOpen={onOpen} />
       <ul className="m-0 flex list-none flex-col gap-4 p-0 xl:hidden">
         {stories.map((story) => (
-          <li key={story.id} className="rounded-card border border-border bg-surface p-4">
-            <StoryCell story={story} />
+          <li
+            key={story.id}
+            aria-current={story.id === openId ? 'true' : undefined}
+            className="rounded-card border border-border bg-surface p-4"
+          >
+            <StoryCell story={story} onOpen={onOpen} />
             <LabelRows
               rows={cellsOf(story).map((cell, index) => ({
                 label: headings[index] ?? '',

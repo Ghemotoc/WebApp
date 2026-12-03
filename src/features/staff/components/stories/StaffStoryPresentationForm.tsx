@@ -78,10 +78,10 @@ function PresentationPart({ part, isHidden, canHide, changer }: PresentationPart
   const state = partState(isHidden, canHide);
   return (
     <div className="flex flex-col gap-2 border-t border-border pt-3">
-      <h3 className="m-0 text-base font-semibold text-heading">
+      <h3 className="m-0 type-body font-semibold text-ink-heading">
         {t(`stories.presentation.${part}.label`)}
       </h3>
-      <p className="m-0 text-body">{t(`stories.presentation.${part}.${state}`)}</p>
+      <p className="m-0 text-ink-muted">{t(`stories.presentation.${part}.${state}`)}</p>
       {isOpen ? (
         <form noValidate onSubmit={(event) => void confirm(event)} className="flex flex-col gap-3">
           <StoryChangeReasonFields
@@ -128,13 +128,10 @@ export function StaffStoryPresentationForm({ story, changer }: StaffStoryPresent
   const { t } = useTranslation('staff');
   return (
     <section aria-labelledby="story-presentation-heading" className="flex flex-col gap-3">
-      <h2
-        id="story-presentation-heading"
-        className="m-0 font-heading text-[24px] font-bold text-heading"
-      >
+      <h2 id="story-presentation-heading" className="m-0 type-heading text-ink-heading">
         {t('stories.presentation.heading')}
       </h2>
-      <p className="m-0 text-body">{t('stories.presentation.intro')}</p>
+      <p className="m-0 text-ink-muted">{t('stories.presentation.intro')}</p>
       <PresentationPart part="title" isHidden={story.titleHidden} canHide changer={changer} />
       <PresentationPart
         part="cover"

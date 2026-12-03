@@ -5,12 +5,13 @@
  * A breadcrumb (Help / section / title) sits above one glass card holding the page: its title is
  * the page's one h1, a quiet line says when this version went live and how long it takes to read,
  * and the body's headings start at h2 (CmsMarkdown). An address with no live page says so plainly,
- * with a link back to Help.
+ * with a link back to Help. A help page that became a writing guide (GUIDES-6) forwards to the
+ * guide, keeping the visitor's place; the server does the same with a 301.
  * Who shows it: the router for "/help/:slug". What it calls: useWebsiteContent('help_page'),
  * readingMinutes and formatLocalDate.
  */
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router';
+import { Navigate, useParams } from 'react-router';
 
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
@@ -18,7 +19,10 @@ import { formatCalendarDate } from '@/lib/local-time';
 import type { HelpPageContent } from '@/schemas/websiteContent';
 import { helpPageContentSchema } from '@/schemas/websiteContent';
 
+import { guidePathOfMovedHelpPage } from '@/features/guides/lib/movedHelpPages';
+
 import { useWebsiteContent, type ParsedEntry } from '../hooks/useWebsiteContent';
+import { useWebsiteLink } from '../hooks/useWebsitePlace';
 import { withBrand } from '../lib/brandText';
 import { readingMinutes } from '../lib/cmsPlainText';
 import { WebsiteLink } from './WebsiteLink';
@@ -102,12 +106,17 @@ function HelpArticle({ page }: { page: ParsedEntry<HelpPageContent> }) {
 /**
  * Renders the page.
  *
- * @returns the help page, a "not found" notice, or nothing while it loads
+ * @returns the help page, a "not found" notice, nothing while it loads, or the forward to the
+ *   guide a moved page became
  */
 export function HelpPageView() {
   const { t } = useTranslation();
   const { slug } = useParams();
   const { entries, isLoaded, readFailed } = useWebsiteContent('help_page', helpPageContentSchema);
+  const linkTo = useWebsiteLink();
+  // A page that became a writing guide opens the guide instead (GUIDES-6).
+  const movedTo = guidePathOfMovedHelpPage(slug ?? '');
+  if (movedTo !== null) return <Navigate replace to={linkTo(movedTo)} />;
   const page = entries.find((entry) => entry.entryKey === slug);
   return (
     // Board J26: the breadcrumb and the article sit on the page's left edge, at most 960 px wide.

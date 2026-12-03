@@ -39,14 +39,14 @@ function HouseAdItem({ houseAd, onEdit, changes }: HouseAdItemProps) {
     to: sponsorDayInWords(houseAd.ends_on, i18n.language),
   });
   return (
-    <li className="flex flex-col gap-1.5 border-t border-hairline py-3 first:border-t-0">
-      <span lang="en" className="font-semibold text-heading">
+    <li className="flex flex-col gap-2 border-t border-hairline py-3 first:border-t-0">
+      <span lang="en" className="font-semibold text-ink-heading">
         {houseAd.title_en}
       </span>
-      <span lang="ro" className="text-body">
+      <span lang="ro" className="text-ink-muted">
         {houseAd.title_ro}
       </span>
-      <span className="text-sm text-meta">
+      <span className="type-body text-ink-muted">
         {t('houseAds.linksTo', { path: houseAd.link_path })} ·{' '}
         {t('houseAds.where', { slot: slotName })} · {t('houseAds.runs', { dates })}
       </span>
@@ -99,10 +99,7 @@ export function HouseAdsSection({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
           <Eyebrow>{t('houseAds.eyebrow')}</Eyebrow>
-          <h3
-            id="house-ads-heading"
-            className="m-0 font-heading text-[22px] font-bold text-heading"
-          >
+          <h3 id="house-ads-heading" className="m-0 type-heading text-ink-heading">
             {t('houseAds.heading')}
           </h3>
         </div>
@@ -110,7 +107,7 @@ export function HouseAdsSection({
           {t('houseAds.new')}
         </Button>
       </div>
-      <p className="m-0 text-sm text-body">{t('houseAds.intro')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('houseAds.intro')}</p>
       <ChangeOutcome
         successText={t('houseAds.archived')}
         isDone={changes.isDone}
@@ -120,7 +117,7 @@ export function HouseAdsSection({
         <HouseAdForm houseAd={null} slots={slots} onClose={() => setOpenForm(null)} />
       )}
       {houseAds.length === 0 ? (
-        <p className="m-0 text-body">{t('houseAds.empty')}</p>
+        <p className="m-0 text-ink-muted">{t('houseAds.empty')}</p>
       ) : (
         <ul className="m-0 flex list-none flex-col p-0">
           {houseAds.map((houseAd) =>

@@ -5,7 +5,8 @@
  * In order of priority:
  * 1. while the invite is being checked: "Checking your invitation…";
  * 2. while invite_only is on and there is no working invitation: InviteGate;
- * 3. otherwise the "Invitation accepted" note, a legal-texts error if they couldn't load, and
+ * 3. otherwise the "Invitation accepted" note (or, with sign-up open, a note that a dead link's
+ *    code isn't needed, OPEN-SIGNUP), a legal-texts error if they couldn't load, and
  *    SignUpCardBody (the form, the age refusal or "Check your email").
  * Who shows it: SignUpPage, inside the card.
  */
@@ -24,6 +25,8 @@ interface SignUpCardFlowProps {
   gateReason: InviteGateReason | 'checking' | null;
   /** The code in /join/<code>, or null on /sign-up. */
   inviteCode: string | null;
+  /** True when sign-up is open and the link's code no longer works, so it was dropped. */
+  isCodeIgnored: boolean;
   form: ReturnType<typeof useSignUpForm>;
   context: SignUpContext | null;
   legalFailed: boolean;
@@ -47,6 +50,9 @@ export function SignUpCardFlow(props: SignUpCardFlowProps) {
     <>
       {props.inviteCode !== null && form.sentTo === null && (
         <Notice tone="success">{t('invite.accepted')}</Notice>
+      )}
+      {props.isCodeIgnored && form.sentTo === null && (
+        <Notice tone="info">{t('invite.notNeeded')}</Notice>
       )}
       {props.legalFailed && <Notice tone="error">{t('signUp.errors.legalNotLoaded')}</Notice>}
       <SignUpCardBody

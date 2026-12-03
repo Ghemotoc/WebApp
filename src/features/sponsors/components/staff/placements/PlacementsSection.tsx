@@ -28,15 +28,13 @@ function FillOrder() {
   const { t } = useSponsorTranslation();
   return (
     <div className="flex flex-col gap-2">
-      <h3 className="m-0 font-heading text-lg font-bold text-heading">
-        {t('inventory.orderHeading')}
-      </h3>
-      <ol className="m-0 flex flex-col gap-2 pl-6 text-body">
+      <h3 className="m-0 type-subheading text-ink-heading">{t('inventory.orderHeading')}</h3>
+      <ol className="m-0 flex flex-col gap-2 pl-6 text-ink-muted">
         {fillOrder.map((step) => (
           <li key={step}>{t(`inventory.order.${step}`)}</li>
         ))}
       </ol>
-      <p className="m-0 text-sm text-meta">{t('inventory.classNote')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('inventory.classNote')}</p>
     </div>
   );
 }
@@ -45,7 +43,7 @@ function FillOrder() {
 function GridNotes() {
   const { t } = useSponsorTranslation();
   return (
-    <ul className="m-0 flex flex-col gap-1 pl-5 text-[13px] text-meta">
+    <ul className="m-0 flex flex-col gap-1 pl-6 type-meta text-ink-muted">
       <li>{t('inventory.freeNote')}</li>
       <li>{t('inventory.contestOpen')}</li>
     </ul>
@@ -63,20 +61,18 @@ export function PlacementsSection() {
   const { campaigns, categories } = useSponsorsData();
   const inventory = placements.data;
   return (
-    <section aria-labelledby="placements-heading" className="flex flex-col gap-5">
+    <section aria-labelledby="placements-heading" className="flex flex-col gap-6">
       <div className="flex max-w-[720px] flex-col gap-1">
-        <h2 id="placements-heading" className="m-0 font-heading text-[22px] font-bold text-heading">
+        <h2 id="placements-heading" className="m-0 type-heading text-ink-heading">
           {t('inventory.heading')}
         </h2>
-        <p className="m-0 text-body">{t('inventory.intro')}</p>
+        <p className="m-0 text-ink-muted">{t('inventory.intro')}</p>
       </div>
       <FillOrder />
       {placements.isError && <Notice tone="error">{t('loadFailed')}</Notice>}
       {inventory !== undefined && (
         <>
-          <h3 className="m-0 font-heading text-lg font-bold text-heading">
-            {t('inventory.gridHeading')}
-          </h3>
+          <h3 className="m-0 type-subheading text-ink-heading">{t('inventory.gridHeading')}</h3>
           <PlacementGrid placements={inventory} />
           <GridNotes />
           {campaigns.data !== undefined && (

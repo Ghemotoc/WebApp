@@ -25,9 +25,9 @@ export function SponsorPrinciples() {
       </h2>
       <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 xl:grid-cols-4">
         {principleKeys.map((key) => (
-          <li key={key} className="flex flex-col gap-1 rounded-2xl border border-hairline p-4">
-            <span className="font-semibold text-heading">{t(`principles.${key}.title`)}</span>
-            <span className="text-sm text-body">{t(`principles.${key}.body`)}</span>
+          <li key={key} className="flex flex-col gap-1 rounded-card border border-hairline p-4">
+            <span className="font-semibold text-ink-heading">{t(`principles.${key}.title`)}</span>
+            <span className="type-body text-ink-muted">{t(`principles.${key}.body`)}</span>
           </li>
         ))}
       </ul>

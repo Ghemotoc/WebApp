@@ -16,6 +16,7 @@ import type { AppLogsFailure } from '../../api/appLogs';
  */
 export function LogsFailureNote({ failure }: { failure: AppLogsFailure }) {
   const { t } = useTranslation('staff');
-  if (failure === 'not_allowed') return <p className="m-0 text-body">{t('logs.notAllowed')}</p>;
+  if (failure === 'not_allowed')
+    return <p className="m-0 text-ink-muted">{t('logs.notAllowed')}</p>;
   return <Notice tone="error">{t(`logs.failures.${failure}`)}</Notice>;
 }

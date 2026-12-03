@@ -56,11 +56,11 @@ function StoryAddressesField({ block, index, problems, onChange }: FeaturedField
           onChange({ ...block, story_slugs: storySlugsFromText(event.target.value) });
         }}
       />
-      <span className="text-xs text-meta">
+      <span className="type-meta text-ink-muted">
         {t('editor.featured.count', { count, most: landingMostFeatured })}
       </span>
       {problem !== null && (
-        <p className="m-0 text-sm text-destructive">{t(`editor.problems.stories_${problem}`)}</p>
+        <p className="m-0 type-body text-destructive">{t(`editor.problems.stories_${problem}`)}</p>
       )}
     </div>
   );
@@ -78,7 +78,7 @@ export function FeaturedFields(props: FeaturedFieldsProps) {
   const tagProblem = problemFor(problems, `blocks.${index}.tag`);
   return (
     <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
-      <legend className="mb-2 p-0 text-sm font-semibold text-ink">
+      <legend className="mb-2 p-0 type-body font-semibold text-ink">
         {t('editor.featured.legend')}
       </legend>
       <ChoiceChips
@@ -108,7 +108,7 @@ export function FeaturedFields(props: FeaturedFieldsProps) {
           />
         </div>
       )}
-      <p className="m-0 text-sm text-meta">{t('editor.featured.filterNote')}</p>
+      <p className="m-0 type-body text-ink-muted">{t('editor.featured.filterNote')}</p>
     </fieldset>
   );
 }

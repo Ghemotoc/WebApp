@@ -2,7 +2,8 @@
  * Reads the admin front page's numbers at a glance (bundle DASH-1; Robert, 6 Nov 2026, 18:32 UTC:
  * "There's not like a real dashboard where I can see things at a glance").
  *
- * Who calls it: hooks/useStaffDashboard.ts, for StaffDashboardTiles on StaffHomePage.
+ * Who calls it: hooks/useStaffDashboard.ts, for StaffDashboardTiles on StaffHomePage and, through
+ * staffMenuCounts.ts, the side menu's group numbers (S1-E11-41).
  * What it calls next: staff_dashboard() (…_dash1_01_staff_dashboard.sql), which answers only a
  * live staff session and leaves out every area the person may not open, so a support person never
  * learns how many reports wait for moderators. Counts only: no name, email or text comes back.
@@ -83,14 +84,16 @@ export function dashboardTilesFromAnswer(answer: Json): DashboardTile[] {
 }
 
 /**
- * Reads the numbers.
+ * Reads the numbers as the database sends them. The home page turns them into tiles
+ * (dashboardTilesFromAnswer) and the side menu into group numbers (menuCountsFromAnswer in
+ * staffMenuCounts.ts, S1-E11-41), from one shared read.
  *
  * @param client - the shared Supabase client
- * @returns the tiles the person may see
+ * @returns staff_dashboard()'s answer: counts by area, only the areas the person may see
  * Errors: throws when the database refuses (outside a staff session) or can't be reached.
  */
-export async function fetchStaffDashboard(client: AppSupabaseClient): Promise<DashboardTile[]> {
+export async function fetchStaffDashboard(client: AppSupabaseClient): Promise<Json> {
   const result = await client.rpc('staff_dashboard');
   if (result.error !== null) throw new Error(result.error.message);
-  return dashboardTilesFromAnswer(result.data);
+  return result.data;
 }

@@ -7,7 +7,8 @@
 -- - with sign-up public and the waiting list on, a working invite from Sweden (its market not open)
 --   lets the person straight in and takes one of the invite's places; a wrong code is refused, as
 --   from any country;
--- - with the waiting list off, Sweden signs up with or without a code, and the code isn't used;
+-- - with the waiting list off, Sweden signs up with or without a code, and a working code is still
+--   used, so the invite link earns its Pro (OPEN-SIGNUP; Robert, 2 Dec 2026);
 -- - the country's own age rule still applies to an invited person (Denmark's minimum raised to 18
 --   refuses a 16-year-old with a working invite), and so do the product's own age rules;
 begin;
@@ -15,6 +16,10 @@ begin;
 create extension if not exists pgtap with schema extensions;
 
 select plan(12);
+
+-- Sign-up is open since OPEN-SIGNUP (Robert, 2 Dec 2026); this file tests the waiting list, so it
+-- switches it on for itself.
+update public.feature_flags set is_enabled = true where key = 'waitlist';
 
 create temp table ids as select
   '00000000-0000-4000-8000-000000000009'::uuid as admin;
@@ -111,8 +116,8 @@ select results_eq(
   $$ select profiles.country_code from public.profiles
      join people on people.user_id = profiles.id where people.name = 'invited_list_off' $$,
   $$ values ('SE'::text) $$, 'the account keeps Sweden as its country');
-select is(pg_temp.places_taken('ONEPLACEONLY'), 0,
-  'the invite isn''t used, because Sweden needs no invite once sign-up is public');
+select is(pg_temp.places_taken('ONEPLACEONLY'), 1,
+  'the working invite is still used once sign-up is public, so it earns the link''s Pro');
 select lives_ok(
   $$ select pg_temp.sign_up('no_code', pg_temp.sign_up_data('no_code', 'SE')) $$,
   'without an invite, Sweden signs up too');

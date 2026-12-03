@@ -9,15 +9,29 @@
  * Who shows it: the router, inside StaffLayout. The database refuses anyone outside moderation
  * staff (admin_moderation_queue()), and the page says so; a safeguarding case is left out for
  * staff without the permission (Q6), by the same function.
- * What it calls: useModerationQueue and useOpenCases → api/moderationQueue.ts.
+ * What it calls: useModerationQueue and useOpenCases → api/moderationQueue.ts. Since S1-E11-46 the
+ * queue keys work here (staff hooks useQueueKeys and useQueueKeysSetting, QueueKeysDialog): J and
+ * K move through the cases, Enter opens one, C claims it with "Claimed. Undo" (useQueueClaim), N
+ * jumps to the next unclaimed case by deadline and ? lists the keys. Until the queue moves onto
+ * the side panel (S1-E11-55a), Enter opens the case's own page. Since S1-E11-54 the view tabs
+ * (Open, Claimed by me, then the person's own saved views; staff SavedViewTabs) sit above the
+ * filters.
  */
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
+import { Button } from '@/components/ui/Button';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { QueueKeysDialog } from '@/features/staff/components/list/QueueKeysDialog';
+import { useQueueKeys } from '@/features/staff/hooks/useQueueKeys';
+import { SavedViewTabs } from '@/features/staff/components/list/SavedViewTabs';
+import { useQueueKeysSetting } from '@/features/staff/hooks/useQueueKeysSetting';
 
 import { useModerationQueue, useOpenCases } from '../hooks/useModerationQueue';
+import { nextUnclaimedCaseId, queueCaseListId, useQueueClaim } from '../hooks/useQueueClaim';
+import { queueFiltersFromView, queueFiltersToView, sharedQueueViews } from '../lib/queueViews';
 import { registerModerationTranslations } from '../registerModerationTranslations';
 
 import { CaseList } from './CaseList';
@@ -25,6 +39,68 @@ import { DecisionEmailsPanel } from './DecisionEmailsPanel';
 import { PublicNoticesPanel } from './PublicNoticesPanel';
 import { QueueFilters } from './QueueFilters';
 import { TierSummary } from './TierSummary';
+
+/**
+ * The queue keys and their dialog, with the button that opens it (WCAG 2.1.4: the keys can be
+ * turned off there, and the dialog can be found without knowing a key).
+ *
+ * @param props.cases - the cases on screen
+ * @returns the button, the dialog and any claim failure
+ */
+function QueueKeys({ cases }: { cases: ReturnType<typeof useModerationQueue>['cases'] }) {
+  const { t } = useTranslation('staff');
+  const { t: tModeration } = useTranslation('moderation');
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const setting = useQueueKeysSetting();
+  const queueClaim = useQueueClaim(cases);
+  // Step 1: the keys listen while they are on; inside the open dialog useQueueKeys ignores them.
+  useQueueKeys({
+    listId: queueCaseListId,
+    isOn: setting.isOn,
+    onClaim: queueClaim.claim,
+    nextUnclaimedId: () => nextUnclaimedCaseId(cases),
+    onHelp: () => setIsDialogOpen(true),
+  });
+  return (
+    <div className="flex flex-col gap-3">
+      <div>
+        <Button variant="secondary" onClick={() => setIsDialogOpen(true)}>
+          {t('list.keys.button')}
+        </Button>
+      </div>
+      {/* Step 2: a claim the database refused, in plain words. */}
+      {queueClaim.failure === 'refused' && (
+        <Notice tone="error">{tModeration('claims.refused')}</Notice>
+      )}
+      {queueClaim.failure !== null && queueClaim.failure !== 'refused' && (
+        <Notice tone="error">{tModeration(`failures.${queueClaim.failure}`)}</Notice>
+      )}
+      <QueueKeysDialog isOpen={isDialogOpen} onClose={() => setIsDialogOpen(false)} />
+    </div>
+  );
+}
+
+/**
+ * The view tabs above the filters (S1-E11-54): Open and Claimed by me for everyone, then the
+ * person's own saved views.
+ *
+ * @returns the views row
+ */
+function QueueViews({ queue }: { queue: ReturnType<typeof useModerationQueue> }) {
+  const { t } = useTranslation('staff');
+  const shared = sharedQueueViews({
+    open: t('list.views.open'),
+    claimedByMe: t('list.views.claimedByMe'),
+  });
+  return (
+    <SavedViewTabs
+      list="queue"
+      sharedViews={shared}
+      current={queueFiltersToView(queue.filters)}
+      onApply={(filters) => queue.setFilters(queueFiltersFromView(filters))}
+    />
+  );
+}
 
 /**
  * What goes under the heading: a refusal, an error, or the summary, filters and list.
@@ -46,7 +122,9 @@ function QueueBody({ queue }: { queue: ReturnType<typeof useModerationQueue> }) 
       <TierSummary openCases={openCases} />
       <PublicNoticesPanel />
       <DecisionEmailsPanel />
+      <QueueViews queue={queue} />
       <QueueFilters filters={queue.filters} onChange={queue.setFilters} />
+      <QueueKeys cases={queue.cases} />
       <CaseList cases={queue.cases} isLoading={queue.isLoading} />
     </>
   );
