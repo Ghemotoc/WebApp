@@ -1063,6 +1063,34 @@
    73835,
    15527,
    "kolliyat"
+  ],
+  [
+   "fa-memorial-of-the-saints-tazkirat-al-awliya",
+   97,
+   1044151,
+   229421,
+   "old_built"
+  ],
+  [
+   "fa-charand-o-parand",
+   30,
+   170875,
+   33669,
+   "new"
+  ],
+  [
+   "fa-kalila-and-dimna",
+   19,
+   394455,
+   86525,
+   "new"
+  ],
+  [
+   "fa-divan-of-salman-savoji-ghazals",
+   8,
+   237430,
+   49291,
+   "old_built"
   ]
  ],
  "short": [
@@ -1075,16 +1103,6 @@
    "fa-the-conference-of-the-birds-mantiq-al-tayr",
    "1 parts under منطق‌الطیر are not in its contents list and their order is unknown",
    "منطق‌الطیر"
-  ],
-  [
-   "fa-memorial-of-the-saints-tazkirat-al-awliya",
-   "38 parts under تذکرة الاولیاء are not in its contents list and their order is unknown",
-   "تذکرة الاولیاء"
-  ],
-  [
-   "fa-kamal-isfahani-quatrains",
-   "1 parts under رباعی‌های کمال اصفهانی are not in its contents list and their order is unknown",
-   "رباعی‌های کمال اصفهانی"
   ],
   [
    "fa-the-masnavi-masnavi-ye-ma-navi",
@@ -1102,29 +1120,14 @@
    "رباعی‌های مهستی گنجوی"
   ],
   [
-   "fa-kalila-and-dimna",
-   "2 parts under کلیله و دمنه are not in its contents list and their order is unknown",
-   "کلیله و دمنه"
-  ],
-  [
    "fa-four-discourses-chahar-maqala",
    "no author death year (anonymous)",
    "چهار مقاله"
   ],
   [
-   "fa-the-vices-of-men-ma-ayeb-al-rejal",
-   "1 parts under معایب الرجال are not in its contents list and their order is unknown",
-   "معایب الرجال"
-  ],
-  [
    "fa-buried-alive-stories",
    "9 parts under زنده بگور are not in its contents list and their order is unknown",
    "زنده بگور"
-  ],
-  [
-   "fa-charand-o-parand",
-   "6 parts under چرند و پرند are not in its contents list and their order is unknown",
-   "چرند و پرند"
   ],
   [
    "fa-quatrains-do-beytis-of-baba-taher",
@@ -1302,11 +1305,6 @@
    ""
   ],
   [
-   "fa-divan-of-salman-savoji-ghazals",
-   "held back: incomplete on Wikisource: 1 of 387 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
-   ""
-  ],
-  [
    "fa-the-book-of-affliction-mosibat-nama",
    "held back: incomplete on Wikisource: 46 of 47 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
    ""
@@ -1329,6 +1327,16 @@
   [
    "fa-the-divan-of-foods-divan-e-at-emeh",
    "held back: incomplete on Wikisource: 15 of 16 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+   ""
+  ],
+  [
+   "fa-the-vices-of-men-ma-ayeb-al-rejal",
+   "held back: incomplete on Wikisource: 42 of 81 contents entries (printed pages) are red links; complete works only for now (Robert, 1 Dec 2026)",
+   ""
+  ],
+  [
+   "fa-kamal-isfahani-quatrains",
+   "held back: only 2 quatrains are on Wikisource: a selection, not Kamal Isfahani's quatrains; selections wait for Robert's decision",
    ""
   ]
  ],
@@ -2712,11 +2720,21 @@
    ]
   },
   "fa-divan-of-salman-savoji-ghazals": {
-   "header": 15,
+   "header": 36,
    "pages_left_out_or_moved": [
     [
      "دیوان سلمان ساوجی/غزلیات/می‌آیی و دمی دو سه در کار می‌کنی",
      "repeats دیوان سلمان ساوجی/غزلیات/ه صنوبر قد دلکشش اگر ای صبا گذری کنی (a redirect)"
+    ],
+    [
+     "دیوان سلمان ساوجی/غزلیات/حلقه زلف تو، سرمایه هر سودایی است",
+     "empty page"
+    ]
+   ],
+   "parts_added_by_hand": [
+    [
+     "دیوان سلمان ساوجی/غزلیات/حلقه زلف تو، سرمایه هر سودایی است",
+     "the contents page shows it as a red link, but the page exists (created 9 Oct 2026); placed where the contents list puts it"
     ]
    ]
   },
@@ -2825,161 +2843,7 @@
    ]
   },
   "fa-memorial-of-the-saints-tazkirat-al-awliya": {
-   "header": 894,
-   "pages_left_out_or_moved": [
-    [
-     "تذکرة الاولیاء/ذکر ابراهيم بن ادهم",
-     "repeats تذکرة الاولیاء/ذکر ابراهیم بن ادهم (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر ابراهيم بن ادهم رحمة الله عليه",
-     "repeats تذکرة الاولیاء/ذکر ابراهیم بن ادهم (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر ابوتراب نخشبی قدس الله روحه",
-     "repeats تذکرة الاولیاء/ذکر ابوتراب نخشبی (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر ابوحازم مکی رحمة الله عليه",
-     "repeats تذکرة الاولیاء/ذکر ابوحازم مکی (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر ابوحفص حداد قدس الله روحه العزيز",
-     "repeats تذکرة الاولیاء/ذکر ابوحفص حداد (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر ابوسليمان دارائی",
-     "repeats تذکرة الاولیاء/ذکر ابوسلیمان دارائی (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر ابوسليمان دارائی قدس الله روحه",
-     "repeats تذکرة الاولیاء/ذکر ابوسلیمان دارائی (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر ابويزيد بسطامی",
-     "repeats تذکرة الاولیاء/ذکر ابویزید بسطامی (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر ابويزيد بسطامی رحمة الله عليه",
-     "repeats تذکرة الاولیاء/ذکر ابویزید بسطامی (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر احمد حرب قدس الله روحه",
-     "repeats تذکرة الاولیاء/ذکر احمد حرب (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر احمد حواری قدس الله روحه",
-     "repeats تذکرة الاولیاء/ذکر احمد حواری (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر احمد خضرويه",
-     "repeats تذکرة الاولیاء/ذکر احمد خضرویه (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر احمد خضرويه قدس الله روحه العزيز",
-     "repeats تذکرة الاولیاء/ذکر احمد خضرویه (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر امام ابوحنيفه",
-     "repeats تذکرة الاولیاء/ذکر امام ابوحنیفه (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر امام ابوحنيفه رضی الله عنه",
-     "repeats تذکرة الاولیاء/ذکر امام ابوحنیفه (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر امام احمد حنبل قدص الله روحه",
-     "repeats تذکرة الاولیاء/ذکر امام احمد حنبل (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر امام شافعی رضی الله عنه",
-     "repeats تذکرة الاولیاء/ذکر امام شافعی (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر امام صادق(ع)",
-     "repeats تذکرة الاولیاء/ذکر امام صادق (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر بشر حافی رحمة الله عليه",
-     "repeats تذکرة الاولیاء/ذکر بشر حافی (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر حاتم اصم قدس الله روحه",
-     "repeats تذکرة الاولیاء/ذکر حاتم اصم (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر حارث محاسبی قدس الله روحه",
-     "repeats تذکرة الاولیاء/ذکر حارث محاسبی (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر حبيب عجمی",
-     "repeats تذکرة الاولیاء/ذکر حبیب عجمی (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر حبيب عجمی رحمة الله عليه",
-     "repeats تذکرة الاولیاء/ذکر حبیب عجمی (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر حسن بصری رحمة الله عليه",
-     "repeats تذکرة الاولیاء/ذکر حسن بصری (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر حسین منصور حلاج قدس الله روحه العزیز",
-     "repeats تذکرة الاولیاء/ذکر حسین منصور حلاج (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر داود طائی قدس الله روحه",
-     "repeats تذکرة الاولیاء/ذکر داود طائی (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر ذالنون مصری رحمة الله عليه",
-     "repeats تذکرة الاولیاء/ذکر ذالنون مصری (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر رابعه عدويه",
-     "repeats تذکرة الاولیاء/ذکر رابعه عدویه (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر رابعه عدويه رحمة الله عليها",
-     "repeats تذکرة الاولیاء/ذکر رابعه عدویه (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر سری سقطی قدس الله روحه",
-     "repeats تذکرة الاولیاء/ذکر سری سقطی (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر سفيان ثوری",
-     "repeats تذکرة الاولیاء/ذکر سفیان ثوری (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر سفيان ثوری قدس الله روحه",
-     "repeats تذکرة الاولیاء/ذکر سفیان ثوری (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر سهل بن التستری قدس الله روحه العزيز",
-     "repeats تذکرة الاولیاء/ذکر سهل بن التستری (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر شاه شجاع کرمانی قدس الله روحه",
-     "repeats تذکرة الاولیاء/ذکر شاه شجاع کرمانی (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر شقيق بخلی رحمةالله عليه",
-     "repeats تذکرة الاولیاء/ذکر شقیق بلخی (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر شقيق بلخی",
-     "repeats تذکرة الاولیاء/ذکر شقیق بلخی (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکر شیخ ابوحمزۀ بغدادی",
-     "repeats تذکرة الاولیاء/ذکر شیخ ابوحمزهٔ بغدادی (a redirect)"
-    ],
-    [
-     "تذکرة الاولیاء/ذکراویس القرنی",
-     "repeats تذکرة الاولیاء/ذکر اویس القرنی (a redirect)"
-    ]
-   ]
+   "header": 894
   },
   "fa-the-book-of-affliction-mosibat-nama": {
    "pages_left_out_or_moved": [
@@ -2996,13 +2860,7 @@
    "header": 27
   },
   "fa-kamal-isfahani-quatrains": {
-   "header": 47,
-   "pages_left_out_or_moved": [
-    [
-     "رباعی‌های کمال اصفهانی/دل‌ خون‌ شد‌ و شرط جانگدازی اینست",
-     "repeats رباعی‌های کمال اصفهانی/دل خون شد و شرط جانگدازی اینست (a redirect)"
-    ]
-   ]
+   "header": 47
   },
   "fa-mohtasham-fragments": {
    "header": 1269
@@ -3202,17 +3060,7 @@
    "header": 377,
    "navigation": 386,
    "edit_links": 1,
-   "notes": 3,
-   "pages_left_out_or_moved": [
-    [
-     "کلیله و دمنه/باب الزاهد و الضعيف",
-     "repeats کلیله و دمنه/باب الزاهد و الضعیف (a redirect)"
-    ],
-    [
-     "کلیله و دمنه/باب الصائغ و السياح",
-     "repeats کلیله و دمنه/باب الصائغ و السیاح (a redirect)"
-    ]
-   ]
+   "notes": 3
   },
   "fa-sharafnama-book-of-honour-khamsa-5a": {
    "header": 685
@@ -3284,17 +3132,7 @@
   },
   "fa-the-vices-of-men-ma-ayeb-al-rejal": {
    "header": 388,
-   "navigation": 10,
-   "pages_left_out_or_moved": [
-    [
-     "معایب الرجال/فهرست",
-     "editor's or contents page"
-    ]
-   ],
-   "contents_page_text": [
-    79,
-    "بخش ۱ بخش ۲ بخش ۳ پیوست‌ها (ویراستاری شده) (ویراستاری شده) (ویراستاری شده) منابع Astarabadi, Bibi Khanum. [Vices of Men], 1312 [1894]. Majlis Library, Museum an"
-   ]
+   "navigation": 10
   },
   "fa-divan-of-parvin-e-tesami-scan": {
    "navigation": 21
@@ -3335,37 +3173,7 @@
   "fa-charand-o-parand": {
    "header": 799,
    "navigation": 83,
-   "footnotes": 3,
-   "pages_left_out_or_moved": [
-    [
-     "چرند و پرند/از شمارهٔ ۱ دورهٔ اول روزنامهٔ صور اسرافیل",
-     "repeats چرند و پرند/از شماره ۱ دوره اول روزنامه صور اسرافیل (a redirect)"
-    ],
-    [
-     "چرند و پرند/از شمارهٔ ۲ دورهٔ اول روزنامهٔ صور اسرافیل",
-     "repeats چرند و پرند/از شماره ۲ دوره اول روزنامه صور اسرافیل (a redirect)"
-    ],
-    [
-     "چرند و پرند/از شمارهٔ ۳ دورهٔ اول روزنامهٔ صور اسرافیل",
-     "repeats چرند و پرند/از شماره ۳ دوره اول روزنامه صور اسرافیل (a redirect)"
-    ],
-    [
-     "چرند و پرند/از شمارهٔ ۵ دورهٔ اول روزنامهٔ صور اسرافیل",
-     "repeats چرند و پرند/از شماره ۵ دوره اول روزنامه صور اسرافیل (a redirect)"
-    ],
-    [
-     "چرند و پرند/از شمارهٔ ۶ دورهٔ اول روزنامهٔ صور اسرافیل",
-     "repeats چرند و پرند/از شماره ۶ دوره اول روزنامه صور اسرافیل (a redirect)"
-    ],
-    [
-     "چرند و پرند/از شمارهٔ ۷ و ۸ دورهٔ اول روزنامهٔ صور اسرافیل",
-     "repeats چرند و پرند/از شماره ۷ و ۸ دوره اول روزنامه صور اسرافیل (a redirect)"
-    ]
-   ],
-   "contents_page_text": [
-    89,
-    "علی‌اکبر دهخدا چرند پرند سازمان کتابهای جیبی خیابان گوته، شمارهٔ ۴۶، تهران این اثر در ایران، کشوری که برای اولین بار در آنجا منتشر شده است، در قرار دارد. همچنین"
-   ]
+   "footnote_marks_and_line_numbers": 3
   },
   "fa-foroughi-bastami-quatrains": {
    "header": 9
@@ -4590,6 +4398,15 @@
   },
   "fa-saadi-treatises": {
    "match": "yes"
+  },
+  "fa-memorial-of-the-saints-tazkirat-al-awliya": {
+   "match": "yes"
+  },
+  "fa-charand-o-parand": {
+   "match": "yes"
+  },
+  "fa-kalila-and-dimna": {
+   "match": "yes"
   }
  },
  "old_works_dropped": [
@@ -4597,10 +4414,10 @@
   "fa-the-shahnameh-turner-macan-edition"
  ],
  "summary": {
-  "built": 145,
-  "short": 53,
+  "built": 149,
+  "short": 49,
   "missing": 72,
-  "characters": 20164021,
+  "characters": 22010932,
   "words": 4226405
  },
  "removed_chapters_after_review": [
@@ -4618,5 +4435,11 @@
   "fa-rudaki-surviving-poems-part-5": "part of Rudaki's surviving poems, whose part 7 is missing; only complete works for now (Robert, 1 Dec 2026, 18:12 Stockholm); revisit Friday 4 Dec",
   "fa-rudaki-surviving-poems-part-6": "part of Rudaki's surviving poems, whose part 7 is missing; only complete works for now (Robert, 1 Dec 2026, 18:12 Stockholm); revisit Friday 4 Dec",
   "fa-rudaki-surviving-poems-part-8": "part of Rudaki's surviving poems, whose part 7 is missing; only complete works for now (Robert, 1 Dec 2026, 18:12 Stockholm); revisit Friday 4 Dec"
- }
+ },
+ "rebuilt_3_dec": [
+  "fa-charand-o-parand",
+  "fa-divan-of-salman-savoji-ghazals",
+  "fa-kalila-and-dimna",
+  "fa-memorial-of-the-saints-tazkirat-al-awliya"
+ ]
 }

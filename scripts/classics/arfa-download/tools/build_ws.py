@@ -484,7 +484,9 @@ def link_order(record, pages):
     walk(record["title"], record["html"])
     # A part under another spelling with the same text ("باب دوّم" beside "باب دوم") is a redirect twin.
     placed_texts = {text_key(page) for page in order}
-    leftovers = [page for page in pages if page["title"] not in seen and text_key(page) not in placed_texts]
+    # Editors' and contents pages ("فهرست") are left out of the work anyway, so they need no place.
+    leftovers = [page for page in pages if page["title"] not in seen and text_key(page) not in placed_texts
+                 and not EDITOR_PAGE.match(page["title"].split("/")[-1].strip())]
     return order, leftovers
 
 
@@ -596,12 +598,13 @@ HELD_BACK = {
     "fa-jam-e-jam-the-cup-of-jamshid": "incomplete on Wikisource: 111 of 118 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
     "fa-subhat-al-abrar-rosary-of-the-pious-haft-awrang-4": "incomplete on Wikisource: 2 of 31 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
     "fa-the-ruba-iyat-of-omar-khayyam-another-version": "incomplete on Wikisource: 6 of 8 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
-    "fa-divan-of-salman-savoji-ghazals": "incomplete on Wikisource: 1 of 387 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
     "fa-the-book-of-affliction-mosibat-nama": "incomplete on Wikisource: 46 of 47 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
     "fa-vahshi-bafqi-stanza-poems": "incomplete on Wikisource: 9 of 11 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
     "fa-divan-of-manuchehri": "incomplete on Wikisource: 1 of 92 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
     "fa-fakhr-al-din-iraqi-ghazals": "incomplete on Wikisource: 1 of 299 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
     "fa-the-divan-of-foods-divan-e-at-emeh": "incomplete on Wikisource: 15 of 16 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
+    "fa-the-vices-of-men-ma-ayeb-al-rejal": "incomplete on Wikisource: 42 of 81 contents entries (printed pages) are red links; complete works only for now (Robert, 1 Dec 2026)",
+    "fa-kamal-isfahani-quatrains": "only 2 quatrains are on Wikisource: a selection, not Kamal Isfahani's quatrains; selections wait for Robert's decision",
     "ar-diwan-of-al-khansa": "the 1930 printing on Wikisource also holds Hatim al-Ta'i's diwan (and an introduction); "
                              "it needs splitting by hand before al-Khansa's poems can go on their own",
 }
