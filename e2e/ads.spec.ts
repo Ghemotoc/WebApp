@@ -60,12 +60,16 @@ async function signInReader(page: Page, language: 'en' | 'ro' = 'en'): Promise<v
   await signInAdReader(page.context(), language);
 }
 
-/** The pages a visitor might land on, each of which has ad slots. */
+/**
+ * The pages a visitor might land on, each of which has ad slots. The See all list filters to
+ * Romanian, the seed story's language: a visitor reads in the interface's language (English), so
+ * the unfiltered list would be empty, and an empty list draws no banner.
+ */
 const visitorPages = [
   storyAddress,
   '/discover',
   '/s/statia-meteo-seed01/adse2e01',
-  '/discover/all/new',
+  '/discover/all/new?language=ro',
 ];
 
 test.describe('Ad slots', () => {
