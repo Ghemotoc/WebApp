@@ -11,6 +11,9 @@
  * read is marked with aria-current and "You are here", in words, so the mark never rests on
  * colour alone. A long list scrolls inside the panel, opening with the current chapter in the
  * middle of it (useCurrentInView), so "chapter 14 of 15" is in sight without scrolling.
+ * A classic we only partly have (board B22) adds "43 of 495 parts are in the library.", the
+ * "Show missing parts" switch and the missing parts greyed out in their place
+ * (ReaderMissingContents); Next and Previous already skip them, as they aren't chapters.
  * Who uses it: ChapterReading (lazy, fetched on the first press). What it calls: ReaderSheet;
  * the chapters come from the story page's answer (useStoryPage → get_story_page()), which the
  * reader already reads for the chapter arrows.
@@ -22,8 +25,10 @@ import { Link } from 'react-router';
 import { cn } from '@/lib/utils';
 
 import type { StoryPageChapter } from '../api/storyPage';
+import { useMissingParts } from '../hooks/useMissingParts';
 
 import { chapterContentsButtonId, chapterContentsPanelId } from './ChapterContentsControl';
+import { ReaderMissingContents } from './ReaderMissingContents';
 import { ReaderSheet } from './ReaderSheet';
 import { CloseIcon } from './ReaderIcons';
 
@@ -37,6 +42,8 @@ export interface ChapterContentsPlaceProps {
   currentCode: string;
   /** The story's chapters, or null while the story page's answer is on its way. */
   chapters: StoryPageChapter[] | null;
+  /** True for a classic, whose missing parts are listed greyed out in their place (B22). */
+  isClassic: boolean;
   /** Closes the panel; focus goes back to Contents here. */
   onClose: () => void;
 }
@@ -110,7 +117,11 @@ function useCurrentInView(list: RefObject<HTMLOListElement | null>, isReady: boo
  *
  * @returns the list item
  */
-function ContentsRow(props: { chapter: StoryPageChapter; storySlug: string; isCurrent: boolean }) {
+export function ContentsRow(props: {
+  chapter: StoryPageChapter;
+  storySlug: string;
+  isCurrent: boolean;
+}) {
   const { chapter, storySlug, isCurrent } = props;
   const { t } = useTranslation('reading');
   return (
@@ -147,6 +158,8 @@ function ContentsPanel(props: ChapterContentsPlaceProps & { close: () => void })
     document.getElementById(titleId)?.focus();
   }, [titleId]);
   const chapters = props.chapters === null ? null : readableChapters(props.chapters);
+  // B22: a classic we only partly have lists its missing parts too, greyed out.
+  const missing = useMissingParts(props.storySlug, props.isClassic);
   const listRef = useRef<HTMLOListElement>(null);
   useCurrentInView(listRef, chapters !== null);
   return (
@@ -173,9 +186,17 @@ function ContentsPanel(props: ChapterContentsPlaceProps & { close: () => void })
           <CloseIcon />
         </button>
       </div>
-      {chapters === null ? (
-        <p className="m-0 type-body text-ink-muted">{t('contents.loading')}</p>
-      ) : (
+      {chapters === null && <p className="m-0 type-body text-ink-muted">{t('contents.loading')}</p>}
+      {chapters !== null && missing.length > 0 && (
+        <ReaderMissingContents
+          listRef={listRef}
+          chapters={chapters}
+          missing={missing}
+          storySlug={props.storySlug}
+          currentCode={props.currentCode}
+        />
+      )}
+      {chapters !== null && missing.length === 0 && (
         <ol ref={listRef} className="m-0 flex max-h-[60dvh] list-none flex-col overflow-y-auto p-0">
           {chapters.map((chapter) => (
             <ContentsRow

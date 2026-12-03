@@ -20,7 +20,8 @@
  * (palette, CALM-9, board E25); and a landing page's steps (target, pen, book; CALM-9, board A10);
  * and Story Atlas's Delete on a note (bin, user stories bundle 6, board E31); and the Marketing
  * page's Download PNG and Download SVG (download, board E32); and the series label on Story Atlas
- * lists (books, PREMIUM-2b, board E42).
+ * lists (books, PREMIUM-2b, board E42); and the missing parts of a classic (missing, boards B21
+ * and B22).
  */
 import type { SVGProps } from 'react';
 
@@ -332,6 +333,8 @@ const drawings = {
       <path d="M7.5 11.5h.01M10 7.5h.01M15 7.5h.01" />
     </>
   ),
+  // Missing: a dashed circle, for a part of a classic that isn't in the library (B21, B22).
+  missing: <circle cx="12" cy="12" r="8" strokeDasharray="3 3" />,
 } as const;
 
 /** The icons there are. */

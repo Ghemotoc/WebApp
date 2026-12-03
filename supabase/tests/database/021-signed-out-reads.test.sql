@@ -304,6 +304,8 @@ select results_eq(
        ('story_ideas', 0::bigint),
        ('story_likes', 0::bigint),
        ('story_marketing', 0::bigint),
+       -- A classic's missing parts: staff only; readers go through story_missing_parts() (B21).
+       ('story_missing_parts', 0::bigint),
        -- Pairs of stories finished by the same readers: totals for suggestions, staff only (S1-E15-06).
        ('story_pairs', 0::bigint),
        ('story_plan_acts', 0::bigint),

@@ -13,6 +13,7 @@
 -- Every audit row names the owner account as the person, so Staff › Audit log shows the load.
 -- Safe to run twice: a work is found again by its title and author, and a chapter by its number.
 -- A chapter's "kind" (CHAPTER-KINDS: prologue, epilogue, …) is set, or corrected on a second run.
+-- A collection we only partly have also lists its missing parts (missing_parts; B21, B22).
 -- Followers are not told (tell_followers false), so the load sends no notifications.
 create or replace function pg_temp.load_classic(work jsonb) returns text
 language plpgsql as $loader$
@@ -88,6 +89,15 @@ begin
     values (owner_id, 'classics.text_set', 'stories', saved_story_id::text, classics_id,
       jsonb_build_object('chapters_added', added));
   end if;
+  -- Step 4b: a collection we only partly have lists its missing parts in their place (B21, B22;
+  -- Robert, 1 Dec 2026). Each comes after the chapter it follows (0 = before the first); a second
+  -- run corrects a title and adds nothing twice.
+  insert into public.story_missing_parts (story_id, after_position, sequence, title)
+  select saved_story_id, (part ->> 'after_position')::integer, (part ->> 'sequence')::integer,
+    left(public.normalise_romanian_letters(btrim(part ->> 'title')), 200)
+  from jsonb_array_elements(coalesce(work -> 'missing_parts', '[]'::jsonb)) as part
+  on conflict (story_id, after_position, sequence) do update set title = excluded.title
+  where story_missing_parts.title <> excluded.title;
   -- Step 5: once every chapter is in, the last is marked and all go live in order.
   if (select count(*) from public.chapters where chapters.story_id = saved_story_id and chapters.deleted_at is null) = total
      and exists (select 1 from public.chapters where chapters.story_id = saved_story_id

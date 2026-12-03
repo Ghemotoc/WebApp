@@ -8,7 +8,8 @@
  * What it shows, top to bottom (board B01, bundle 2, user story 2.1; 64 px apart from 1024 px,
  * 48 on tablets, 32 on phones): the page's one hero (StoryHeader: breadcrumb, cover, meta lines,
  * title, ranks, blurb, tags and the buttons); then two columns from 1024 px, 1.7 to 1. The main
- * column holds the chapters (StoryChapterList), "Shared by the writer" (StoryWorldLinks,
+ * column holds the chapters (StoryChapterList; for a classic with missing parts ClassicContentsList,
+ * board B21), "Shared by the writer" (StoryWorldLinks,
  * S1-E17-33) and "Labels from the writer" (StoryLabels). The side column (StorySideColumn) holds
  * "The writer", the advert (S1-E12-01; none on a class-only story, Q70) and "Report this story". Below both: "More by" and "Stories like this"
  * (StorySuggestions, S1-E15-06). The owner sees a note while nothing is published yet.
@@ -35,11 +36,13 @@ import { StorySuggestions } from '@/features/suggestions/components/StorySuggest
 
 import type { StoryPageData } from '../api/storyPage';
 import { publishedWordTotal } from '../lib/storyPageNumbers';
+import { useMissingParts } from '../hooks/useMissingParts';
 import { useOpeningEdition } from '../hooks/useOpeningEdition';
 import { useStoryPage } from '../hooks/useStoryPage';
 import { useStoryPreview } from '../hooks/useStoryPreview';
 
 import { NoPreviewNotice } from './NoPreviewNotice';
+import { ClassicContentsList } from './ClassicContentsList';
 import { StoryChapterList, type ChapterListEdition } from './StoryChapterList';
 import { CopiedWorkNote } from './CopiedWorkNote';
 import { StoryHeader } from './StoryHeader';
@@ -103,6 +106,13 @@ function chapterListEdition(story: StoryPageData): ChapterListEdition | null {
  */
 function StoryChapters({ story }: { story: StoryPageData }) {
   const { t } = useTranslation('reading');
+  // B21: a classic we only partly have lists its missing parts in their place, greyed out.
+  const missing = useMissingParts(story.slug, story.writer.classicAuthor !== null);
+  if (missing.length > 0 && !story.isOwner) {
+    return (
+      <ClassicContentsList chapters={story.chapters} storySlug={story.slug} missing={missing} />
+    );
+  }
   return (
     <>
       {/* GAPS-15 (S1-E3-08): the chapters open in the app; the list stays to browse. */}

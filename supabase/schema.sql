@@ -59763,6 +59763,26 @@ COMMENT ON FUNCTION "public"."story_matches_search"("target" "public"."stories",
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_missing_parts"("story_slug" "text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- Step 1: the story only when this caller may open it; then its missing parts in order.
+  select coalesce(jsonb_agg(
+           jsonb_build_object('after_position', parts.after_position, 'title', parts.title)
+           order by parts.after_position, parts.sequence), '[]'::jsonb)
+  from public.reader_visible_story_anywhere(story_slug) as story
+  join public.story_missing_parts as parts on parts.story_id = story.id;
+$$;
+
+
+ALTER FUNCTION "public"."story_missing_parts"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_missing_parts"("story_slug" "text") IS 'The parts of a classic not in the library, in order, for anyone who may open the story (B21, B22).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_more_signals"() RETURNS TABLE("story_id" "uuid", "follows" double precision, "finish_points" double precision, "growth" double precision)
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -68907,6 +68927,27 @@ COMMENT ON COLUMN "public"."story_marketing"."own_details" IS 'kind: user_conten
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."story_missing_parts" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "story_id" "uuid" NOT NULL,
+    "after_position" integer NOT NULL,
+    "sequence" integer NOT NULL,
+    "title" "text" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "story_missing_parts_after_position_check" CHECK (("after_position" >= 0)),
+    CONSTRAINT "story_missing_parts_sequence_check" CHECK (("sequence" >= 1)),
+    CONSTRAINT "story_missing_parts_title_check" CHECK ((("char_length"("btrim"("title")) >= 1) AND ("char_length"("btrim"("title")) <= 200)))
+);
+
+
+ALTER TABLE "public"."story_missing_parts" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."story_missing_parts" IS 'kind: platform. The parts of a classic collection that are not in the library, greyed out in their place in the contents (B21, B22; Robert, 1 Dec 2026).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."story_pairs" (
     "story_id" "uuid" NOT NULL,
     "paired_story_id" "uuid" NOT NULL,
@@ -70961,6 +71002,16 @@ ALTER TABLE ONLY "public"."story_marketing"
 
 
 
+ALTER TABLE ONLY "public"."story_missing_parts"
+    ADD CONSTRAINT "story_missing_parts_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."story_missing_parts"
+    ADD CONSTRAINT "story_missing_parts_story_id_after_position_sequence_key" UNIQUE ("story_id", "after_position", "sequence");
+
+
+
 ALTER TABLE ONLY "public"."story_pairs"
     ADD CONSTRAINT "story_pairs_pkey" PRIMARY KEY ("story_id", "paired_story_id");
 
@@ -72510,6 +72561,10 @@ CREATE INDEX "story_marketing_user_id_fk_idx" ON "public"."story_marketing" USIN
 
 
 
+CREATE INDEX "story_missing_parts_story_order" ON "public"."story_missing_parts" USING "btree" ("story_id", "after_position", "sequence");
+
+
+
 CREATE INDEX "story_plan_acts_user_id_fk_idx" ON "public"."story_plan_acts" USING "btree" ("user_id");
 
 
@@ -73851,6 +73906,10 @@ CREATE OR REPLACE TRIGGER "story_marketing_refuse_user_id_change" BEFORE UPDATE 
 
 
 CREATE OR REPLACE TRIGGER "story_marketing_set_updated_at" BEFORE UPDATE ON "public"."story_marketing" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "story_missing_parts_set_updated_at" BEFORE UPDATE ON "public"."story_missing_parts" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
 
@@ -76043,6 +76102,11 @@ ALTER TABLE ONLY "public"."story_marketing"
 
 ALTER TABLE ONLY "public"."story_marketing"
     ADD CONSTRAINT "story_marketing_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."story_missing_parts"
+    ADD CONSTRAINT "story_missing_parts_story_id_fkey" FOREIGN KEY ("story_id") REFERENCES "public"."stories"("id") ON DELETE CASCADE;
 
 
 
@@ -78320,6 +78384,17 @@ CREATE POLICY "story_marketing_select_own" ON "public"."story_marketing" FOR SEL
 
 
 COMMENT ON POLICY "story_marketing_select_own" ON "public"."story_marketing" IS 'Allows a writer to read the marketing notes of their own stories, and nobody else (S1-E17-29).';
+
+
+
+ALTER TABLE "public"."story_missing_parts" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "story_missing_parts_select_staff" ON "public"."story_missing_parts" FOR SELECT TO "authenticated" USING ("public"."staff_may"('stories'::"text", 'view'::"text"));
+
+
+
+COMMENT ON POLICY "story_missing_parts_select_staff" ON "public"."story_missing_parts" IS 'Staff with Stories view read missing parts; members go through story_missing_parts() (B21).';
 
 
 
@@ -86445,6 +86520,12 @@ REVOKE ALL ON FUNCTION "public"."story_matches_search"("target" "public"."storie
 
 
 
+REVOKE ALL ON FUNCTION "public"."story_missing_parts"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."story_missing_parts"("story_slug" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."story_missing_parts"("story_slug" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."story_more_signals"() FROM PUBLIC;
 
 
@@ -87872,6 +87953,11 @@ GRANT SELECT ON TABLE "public"."story_likes" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."story_marketing" TO "service_role";
 GRANT SELECT ON TABLE "public"."story_marketing" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."story_missing_parts" TO "service_role";
+GRANT SELECT ON TABLE "public"."story_missing_parts" TO "authenticated";
 
 
 

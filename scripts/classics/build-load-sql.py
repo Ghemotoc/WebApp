@@ -13,6 +13,9 @@ work per line: {id, title, author, author_died, language, kind, category, rating
 blurb, source_title, source_url, chapters: [{title, body, kind?}], and for a translation
 original_language, translator_name, translator_died_year, translation_rights}. A chapter's kind is
 "prologue", "epilogue" or another of chapter_kinds(); "chapter" when left out (CHAPTER-KINDS).
+A collection we only partly have may also carry contents: [{title, missing}] in the work's order;
+the parts marked missing are listed greyed out in their place (boards B21 and B22; Robert,
+1 Dec 2026), and the chapters are the parts that aren't missing, in the same order.
 """
 import glob
 import gzip
@@ -59,14 +62,41 @@ def read_works(paths):
     return works
 
 
+def missing_parts(contents):
+    """Place each missing part of a collection after the chapter it follows.
+
+    Input: the work's contents, [{title, missing}] in the work's order (missing may be left out).
+    Returns: [{after_position, sequence, title}] for the missing parts: after_position is the
+    position of the chapter before it (0 when it comes before the first chapter), sequence its
+    order among the parts after that chapter.
+    Raises: ValueError when a part has no title.
+    """
+    placed, chapters_so_far, sequence = [], 0, 0
+    for part in contents:
+        title = (part.get("title") or "").strip()
+        if not title:
+            raise ValueError("A part in contents has no title.")
+        # A part we have is a chapter: the next missing ones follow it.
+        if not part.get("missing"):
+            chapters_so_far += 1
+            sequence = 0
+            continue
+        sequence += 1
+        placed.append(dict(after_position=chapters_so_far, sequence=sequence, title=title))
+    return placed
+
+
 def pieces(work):
     """Cut one work into payloads that each fit in a part; a chapter is never cut here.
 
     Input: one work dict. Yields: the work's details plus some of its numbered chapters, with
     chapter_total so the loader knows when every chapter has arrived and the work can go live.
     """
-    header = {key: value for key, value in work.items() if key not in ("chapters", "id")}
+    header = {key: value for key, value in work.items() if key not in ("chapters", "id", "contents")}
     header["chapter_total"] = len(work["chapters"])
+    # B21, B22: every piece carries the missing parts; the loader adds each only once.
+    if work.get("contents"):
+        header["missing_parts"] = missing_parts(work["contents"])
     current, size = [], 0
     for position, chapter in enumerate(work["chapters"], 1):
         numbered = dict(position=position, **chapter)
