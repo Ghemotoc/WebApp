@@ -6956,3 +6956,13 @@ tr-en-tales-from-the-arabic,drop,92,,the list of illustrations
 tr-en-tales-from-the-gulistan,drop_work,0,,"this 1928 edition leaves out Saadi's own preface, so it is not the whole Gulistan"
 tr-en-the-secrets-of-the-self,drop_work,0,,verse line numbers are run into the text and Part 8 is out of place; held back until it is rebuilt
 fa-charand-o-parand,drop_work,0,,"Dehkhoda died in 1956, after the 1955 limit"
+tr-en-joseph-and-zuleika,drop,0,,"the anthology editor's introduction, not the poem"
+tr-en-the-luzumiyat-of-abu-l-ala,drop,0,,"the translator's own dedicatory poem, not the author's text"
+tr-en-the-luzumiyat-of-abu-l-ala,drop,2,,the publisher's press notices
+tr-fr-le-livre-de-feridoun-et-de-minoutchehr-from-le-livre-des-roi,drop,0,,"the translator's life of Firdousi, not the poem"
+tr-pl-gulistan-fragmenty-obraz-literatury-powszechnej,cut_before,0,(?s)\A.*?\n(?=1\n\n),the anthology editor's heading and note on the book
+tr-pl-gulistan-fragmenty-obraz-literatury-powszechnej,cut_from,0,\*\(W\. z B\. Kazimirski\),the anthology's translator credit line
+tr-pl-gulistan-ogr-d-r-any-fragmenty-dywan-wschodni,cut_before,0,(?s)\A.*?\(Ogród różany\)\.\n\n,the anthology's heading above the extracts
+tr-pl-gulistan-ogr-d-r-any-fragmenty-dywan-wschodni,cut_from,0,\*\(Samuel Otwinowski\),the anthology's translator credit line
+tr-pl-dywan-hafiz,sub,0,\n\*\(A\. Lange\)\.\*\n => \n,the anthology's translator credit line
+tr-pl-dywan-hafiz,cut_from,0,\*\(Józef Szujski\),the anthology's translator credit line
