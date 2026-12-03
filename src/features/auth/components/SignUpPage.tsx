@@ -6,7 +6,8 @@
  * Layout (design/boards/Main.dc.html): two columns on wide screens (the hero, then the card), one
  * column on a phone, with the card after the hero.
  * What the card shows, in order of priority:
- * 1. while invite_only is on (the March test) and there is no working invitation: InviteGate;
+ * 1. while invite_only is on and there is no working invitation: InviteGate (off since
+ *    OPEN-SIGNUP, Robert, 2 Dec 2026: anyone may join, and a code from a link is optional);
  *    while the waiting list is on (WAITLIST-1), no code is needed: the heading says "Join the
  *    waiting list" and the form asks "write, read or both";
  * 2. once the link has been sent: CheckYourEmail;
@@ -44,7 +45,7 @@ import { SignUpSteps } from './SignUpSteps';
 /**
  * Works out what sign-up sends besides the answers, once everything it needs has loaded.
  *
- * @param inviteCode - the code from the address, when invite_only is on
+ * @param inviteCode - the working code from the address, or null
  * @param market - the country of the connection and its tokens
  * @returns the context, or null while the legal versions are loading or can't be read
  */
@@ -151,7 +152,7 @@ export function SignUpPage() {
   const isAdultsOnly = flags.isOn('adults_only', true);
   // The country of the connection (S1-E2-10) and the invite from the address.
   const place = useInviteAndMarket(code, { isInviteOnly, isWaitlistOn, isAdultsOnly });
-  const { market, invite, inviteCode } = place;
+  const { market, invite, inviteCode, isCodeIgnored } = place;
   const codeUsed = inviteCode;
   // While the waiting list is on, a sign-up without a code joins it (WAITLIST-1).
   const joinsWaitlist = isWaitlistOn && codeUsed === null;
@@ -173,6 +174,7 @@ export function SignUpPage() {
           <SignUpCardFlow
             gateReason={gateReason}
             inviteCode={codeUsed}
+            isCodeIgnored={isCodeIgnored}
             form={form}
             context={context}
             legalFailed={legalFailed}

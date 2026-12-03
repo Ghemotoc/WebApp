@@ -14630,6 +14630,8 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "headline" "text" DEFAULT ''::"text" NOT NULL,
     "website_url" "text",
     "is_staff_account" boolean DEFAULT false NOT NULL,
+    "pro_until" timestamp with time zone,
+    "pro_reason" "text",
     CONSTRAINT "profiles_avatar_recipe_shape" CHECK ("public"."avatar_recipe_valid"("avatar_recipe")),
     CONSTRAINT "profiles_bio_length" CHECK (("char_length"("bio") <= 300)),
     CONSTRAINT "profiles_birth_month_is_a_month" CHECK ((("birth_month" >= 1) AND ("birth_month" <= 12))),
@@ -14646,6 +14648,8 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     CONSTRAINT "profiles_locale_is_supported" CHECK ("public"."is_interface_language"("locale")),
     CONSTRAINT "profiles_look_known" CHECK (("look" = ANY (ARRAY['lilac'::"text", 'sorbet'::"text", 'seaglass'::"text", 'pistachio'::"text", 'candy'::"text", 'tmc'::"text"]))),
     CONSTRAINT "profiles_pen_name_length" CHECK ((("pen_name" IS NULL) OR (("char_length"("pen_name") >= 1) AND ("char_length"("pen_name") <= 50)))),
+    CONSTRAINT "profiles_pro_reason_known" CHECK ((("pro_reason" IS NULL) OR ("pro_reason" = ANY (ARRAY['invite_link'::"text", 'early_member'::"text"])))),
+    CONSTRAINT "profiles_pro_reason_with_end" CHECK ((("pro_until" IS NULL) = ("pro_reason" IS NULL))),
     CONSTRAINT "profiles_reading_languages_shape" CHECK ((("reading_languages" IS NULL) OR ((("cardinality"("reading_languages") >= 1) AND ("cardinality"("reading_languages") <= 10)) AND ("array_to_string"("reading_languages", ','::"text") ~ '^[a-z]{2,3}(-[A-Z]{2})?(,[a-z]{2,3}(-[A-Z]{2})?)*$'::"text")))),
     CONSTRAINT "profiles_signature_short" CHECK ((("signature" IS NULL) OR ((("char_length"("signature") >= 1) AND ("char_length"("signature") <= 300)) AND ("array_length"("string_to_array"("signature", '
 '::"text"), 1) <= 3)))),
@@ -14862,6 +14866,14 @@ COMMENT ON COLUMN "public"."profiles"."website_url" IS 'The person''s own websit
 
 
 COMMENT ON COLUMN "public"."profiles"."is_staff_account" IS 'True for an account made by the staff sign-in (finish_staff_sign_in(), S1-E2-07c): it has no year of birth and never acts as a member.';
+
+
+
+COMMENT ON COLUMN "public"."profiles"."pro_until" IS 'When this member''s free Pro ends; null for no Pro. Pro is every premium feature, with ads (OPEN-SIGNUP; Robert, 2 Dec 2026).';
+
+
+
+COMMENT ON COLUMN "public"."profiles"."pro_reason" IS 'Why the member has Pro: invite_link (24 months) or early_member (joined by 31 Dec 2026, 12 months) (OPEN-SIGNUP).';
 
 
 
@@ -25122,18 +25134,26 @@ begin
     chosen_handle
   );
 
-  -- Step 5: the waiting list (WAITLIST-1), else the invite while the test is invite only
+  -- Step 5: the waiting list (WAITLIST-1), else the invite while sign-up is by invitation only
   -- (S1-E11-17), after the profile so the invite's audit row can name the new account. A class
-  -- link counts too, and joins the class (IDEAS-3c). MARKETS-2b: without a working invite, from a
-  -- closed market a code doesn't skip the queue. INVITE-MARKET: a working invite that let the
-  -- person in from a closed market is always used, so it takes one of its places.
+  -- link counts too, and joins the class (IDEAS-3c). INVITE-MARKET: a working invite that let the
+  -- person in from a closed market is always used, so it takes one of its places. OPEN-SIGNUP
+  -- (Robert, 2 Dec 2026): with sign-up open, a working code from a link is still used (it joins
+  -- a class, and an invite link earns 24 months of Pro), and a code that no longer works is
+  -- ignored, because nobody needs one to join.
   if waits_for_market then
     perform public.join_waitlist_at_sign_up(new_user_id, sign_up_data - 'invite_code');
   elsif public.is_feature_enabled('waitlist') then
     perform public.join_waitlist_at_sign_up(new_user_id, sign_up_data);
   elsif public.is_feature_enabled('invite_only') or invite_skips_market then
     perform public.use_sign_up_invite(sign_up_data ->> 'invite_code', new_user_id);
+  else
+    perform public.use_sign_up_invite_if_working(sign_up_data ->> 'invite_code', new_user_id);
   end if;
+
+  -- Step 5b: Pro for the first members (OPEN-SIGNUP; Robert, 2 Dec 2026): 24 months after an
+  -- invite link, else 12 months for anyone who joins by 31 Dec 2026.
+  perform public.grant_sign_up_pro(new_user_id);
 
   -- Step 6: which terms and privacy notice the person accepted, and when (Q15).
   perform public.record_sign_up_consent(new_user_id, 'terms', sign_up_data ->> 'accepted_terms_version_id');
@@ -25149,7 +25169,7 @@ $$;
 ALTER FUNCTION "public"."create_profile_from_sign_up"("new_user_id" "uuid", "sign_up_data" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."create_profile_from_sign_up"("new_user_id" "uuid", "sign_up_data" "jsonb") IS 'Internal: the sign-up rules and the new profile and consents, then the scrambled IP and the returning-user check (S1-E2-01, 02, 04, 10, S1-E11-17; shared since S1-E2-09; ADMIN-2 part f2; class codes IDEAS-3c; an invite lets in from a closed market, INVITE-MARKET).';
+COMMENT ON FUNCTION "public"."create_profile_from_sign_up"("new_user_id" "uuid", "sign_up_data" "jsonb") IS 'Internal: the sign-up rules and the new profile and consents, then the scrambled IP and the returning-user check (S1-E2-01, 02, 04, 10, S1-E11-17; shared since S1-E2-09; ADMIN-2 part f2; class codes IDEAS-3c; an invite lets in from a closed market, INVITE-MARKET; open sign-up and Pro, OPEN-SIGNUP).';
 
 
 
@@ -31227,6 +31247,46 @@ COMMENT ON FUNCTION "public"."give_class_points"("target_chapter_id" "uuid", "ne
 
 
 
+CREATE OR REPLACE FUNCTION "public"."grant_sign_up_pro"("new_user_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  used_invite boolean;
+  months integer;
+  reason text;
+begin
+  -- Step 1: did the account come in through an invite or class link?
+  used_invite := exists (
+    select 1 from public.audit_log
+    where audit_log.user_id = new_user_id and audit_log.action = 'invite.redeemed'
+  );
+  -- Step 2: how much Pro that earns, if any.
+  if used_invite then
+    months := coalesce(public.setting_value('pro_months_invite_link') #>> '{}', '24')::integer;
+    reason := 'invite_link';
+  elsif now() < coalesce(public.setting_value('pro_early_member_until') #>> '{}',
+                         '2027-01-01T00:00:00+02:00')::timestamptz then
+    months := coalesce(public.setting_value('pro_months_early_member') #>> '{}', '12')::integer;
+    reason := 'early_member';
+  else
+    return;
+  end if;
+  -- Step 3: the end date, counted from today.
+  update public.profiles
+  set pro_until = now() + make_interval(months => months), pro_reason = reason
+  where profiles.id = new_user_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."grant_sign_up_pro"("new_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."grant_sign_up_pro"("new_user_id" "uuid") IS 'Internal: 24 months of Pro after an invite link, else 12 months for a sign-up by 31 Dec 2026 (OPEN-SIGNUP; Robert, 2 Dec 2026).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."grant_teacher_badge"("target_user_id" "uuid") RETURNS "void"
     LANGUAGE "sql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -31424,6 +31484,24 @@ ALTER FUNCTION "public"."has_parental_consent"("target_user_id" "uuid") OWNER TO
 
 
 COMMENT ON FUNCTION "public"."has_parental_consent"("target_user_id" "uuid") IS 'Internal: whether a parent or guardian agreed for this writer (S1-E2-03).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."has_pro"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.profiles
+    where profiles.id = (select auth.uid()) and profiles.pro_until > now()
+  );
+$$;
+
+
+ALTER FUNCTION "public"."has_pro"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."has_pro"() IS 'Internal: true while the signed-in member''s free Pro lasts (OPEN-SIGNUP; Robert, 2 Dec 2026).';
 
 
 
@@ -32361,7 +32439,7 @@ CREATE OR REPLACE FUNCTION "public"."is_premium_reader"() RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  -- No paid plans yet: nobody is premium. A signed-out visitor never is.
+  -- No ad-free plan yet, and Pro shows ads (OPEN-SIGNUP). A signed-out visitor never is.
   select auth.uid() is not null and false;
 $$;
 
@@ -32369,7 +32447,7 @@ $$;
 ALTER FUNCTION "public"."is_premium_reader"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."is_premium_reader"() IS 'Internal: true when the signed-in reader has premium; false for everyone until paid plans exist (WIDE-3).';
+COMMENT ON FUNCTION "public"."is_premium_reader"() IS 'Internal: true when the signed-in reader pays to read without ads; false for everyone until the ad-free plan exists, Pro included (WIDE-3, OPEN-SIGNUP).';
 
 
 
@@ -32377,15 +32455,15 @@ CREATE OR REPLACE FUNCTION "public"."is_premium_writer"() RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  -- No paid plans yet: nobody is premium. A signed-out visitor never is.
-  select auth.uid() is not null and false;
+  -- Pro is every feature (OPEN-SIGNUP); a signed-out visitor never has it.
+  select public.has_pro();
 $$;
 
 
 ALTER FUNCTION "public"."is_premium_writer"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."is_premium_writer"() IS 'Internal: true when the signed-in writer has premium; false for everyone until paid plans exist (PREMIUM-1).';
+COMMENT ON FUNCTION "public"."is_premium_writer"() IS 'Internal: true when the signed-in writer has premium features: today that is Pro (PREMIUM-1, OPEN-SIGNUP).';
 
 
 
@@ -37843,10 +37921,17 @@ CREATE OR REPLACE FUNCTION "public"."my_premium"() RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
+declare
+  pro record;
 begin
+  -- Step 1: signed in.
   if auth.uid() is null then
     raise exception 'Sign in to see premium.' using errcode = 'insufficient_privilege';
   end if;
+  -- Step 2: the member's Pro, while it lasts.
+  select profiles.pro_until, profiles.pro_reason into pro
+  from public.profiles where profiles.id = (select auth.uid()) and profiles.pro_until > now();
+  -- Step 3: the answer.
   return jsonb_build_object(
     'openToAll', coalesce((public.setting_value('premium_open_to_all'))::boolean, false),
     'features', jsonb_build_object(
@@ -37854,7 +37939,9 @@ begin
       'atlas_pdf', public.can_use_premium('atlas_pdf'),
       'story_stats_deep', public.can_use_premium('story_stats_deep'),
       'atlas_unlimited', public.can_use_premium('atlas_unlimited')),
-    'freeLimits', public.setting_value('premium_free_limits'));
+    'freeLimits', public.setting_value('premium_free_limits'),
+    'proUntil', pro.pro_until,
+    'proReason', pro.pro_reason);
 end;
 $$;
 
@@ -63322,6 +63409,34 @@ COMMENT ON FUNCTION "public"."use_sign_up_invite"("code" "text", "new_user_id" "
 
 
 
+CREATE OR REPLACE FUNCTION "public"."use_sign_up_invite_if_working"("code" "text", "new_user_id" "uuid") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: no code, or one that ended: sign-up goes on without it (nobody needs one now).
+  if nullif(btrim(coalesce(code, '')), '') is null or public.check_invite(code) <> 'valid' then
+    return false;
+  end if;
+  -- Step 2: the code works, so it is used the way it always was.
+  begin
+    perform public.use_sign_up_invite(code, new_user_id);
+  exception when check_violation then
+    -- Step 3: someone took the last place a moment ago; that part is undone and sign-up goes on.
+    return false;
+  end;
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."use_sign_up_invite_if_working"("code" "text", "new_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."use_sign_up_invite_if_working"("code" "text", "new_user_id" "uuid") IS 'Internal: while sign-up is open, uses a working code from a link and ignores one that ended (OPEN-SIGNUP).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."username_skeleton"("name" "text") RETURNS "text"
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
@@ -82413,6 +82528,10 @@ GRANT ALL ON FUNCTION "public"."give_class_points"("target_chapter_id" "uuid", "
 
 
 
+REVOKE ALL ON FUNCTION "public"."grant_sign_up_pro"("new_user_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."grant_teacher_badge"("target_user_id" "uuid") FROM PUBLIC;
 
 
@@ -82438,6 +82557,10 @@ REVOKE ALL ON FUNCTION "public"."has_html_tag"("body" "text") FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."has_parental_consent"("target_user_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."has_pro"() FROM PUBLIC;
 
 
 
@@ -86791,6 +86914,10 @@ GRANT ALL ON FUNCTION "public"."use_series_item"("story_slug" "text", "item_kind
 
 
 REVOKE ALL ON FUNCTION "public"."use_sign_up_invite"("code" "text", "new_user_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."use_sign_up_invite_if_working"("code" "text", "new_user_id" "uuid") FROM PUBLIC;
 
 
 

@@ -6925,6 +6925,8 @@ export type Database = {
           onboarded_at: string | null;
           pen_name: string | null;
           pen_name_changed_at: string | null;
+          pro_reason: string | null;
+          pro_until: string | null;
           profile_visible_to: Database['public']['Enums']['profile_audience'] | null;
           reading_languages: string[] | null;
           region_code: string | null;
@@ -7010,6 +7012,8 @@ export type Database = {
           onboarded_at?: string | null;
           pen_name?: string | null;
           pen_name_changed_at?: string | null;
+          pro_reason?: string | null;
+          pro_until?: string | null;
           profile_visible_to?: Database['public']['Enums']['profile_audience'] | null;
           reading_languages?: string[] | null;
           region_code?: string | null;
@@ -7072,6 +7076,8 @@ export type Database = {
           onboarded_at?: string | null;
           pen_name?: string | null;
           pen_name_changed_at?: string | null;
+          pro_reason?: string | null;
+          pro_until?: string | null;
           profile_visible_to?: Database['public']['Enums']['profile_audience'] | null;
           reading_languages?: string[] | null;
           region_code?: string | null;
@@ -14329,6 +14335,8 @@ export type Database = {
           onboarded_at: string | null;
           pen_name: string | null;
           pen_name_changed_at: string | null;
+          pro_reason: string | null;
+          pro_until: string | null;
           profile_visible_to: Database['public']['Enums']['profile_audience'] | null;
           reading_languages: string[] | null;
           region_code: string | null;
@@ -16118,6 +16126,7 @@ export type Database = {
         Args: { new_note?: string; new_points: number; target_chapter_id: string };
         Returns: Json;
       };
+      grant_sign_up_pro: { Args: { new_user_id: string }; Returns: undefined };
       grant_teacher_badge: { Args: { target_user_id: string }; Returns: undefined };
       greeting_for: {
         Args: { birthday_month: number; greeting_day: string; joined_at: string };
@@ -16130,6 +16139,7 @@ export type Database = {
       has_html_tag: { Args: { body: string }; Returns: boolean };
       has_invisible_characters: { Args: { name: string }; Returns: boolean };
       has_parental_consent: { Args: { target_user_id: string }; Returns: boolean };
+      has_pro: { Args: Record<PropertyKey, never>; Returns: boolean };
       has_spotlight_consent: { Args: { person_id: string }; Returns: boolean };
       has_unsafe_link: { Args: { body: string }; Returns: boolean };
       has_workspace_account: { Args: { account_id: string; domain: string }; Returns: boolean };
@@ -16891,6 +16901,8 @@ export type Database = {
           onboarded_at: string | null;
           pen_name: string | null;
           pen_name_changed_at: string | null;
+          pro_reason: string | null;
+          pro_until: string | null;
           profile_visible_to: Database['public']['Enums']['profile_audience'] | null;
           reading_languages: string[] | null;
           region_code: string | null;
@@ -17780,6 +17792,8 @@ export type Database = {
           onboarded_at: string | null;
           pen_name: string | null;
           pen_name_changed_at: string | null;
+          pro_reason: string | null;
+          pro_until: string | null;
           profile_visible_to: Database['public']['Enums']['profile_audience'] | null;
           reading_languages: string[] | null;
           region_code: string | null;
@@ -20454,6 +20468,10 @@ export type Database = {
         Returns: Json;
       };
       use_sign_up_invite: { Args: { code: string; new_user_id: string }; Returns: undefined };
+      use_sign_up_invite_if_working: {
+        Args: { code: string; new_user_id: string };
+        Returns: boolean;
+      };
       username_skeleton: { Args: { name: string }; Returns: string };
       verified_country_token: { Args: { max_age_seconds: number; token: string }; Returns: string };
       verified_signup_country: { Args: { token: string }; Returns: string };

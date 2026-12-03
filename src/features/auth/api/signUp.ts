@@ -21,7 +21,7 @@ import { isStaffEmail } from './staffSignIn';
 
 /** What else the sign-up sends, besides the person's answers. */
 export interface SignUpContext {
-  /** The invite code, while invite_only is on; null otherwise. */
+  /** The working invite or class code from the link, or null (optional since OPEN-SIGNUP). */
   inviteCode: string | null;
   /** The IDs of the terms and privacy notice versions the form showed. */
   termsVersionId: string;
