@@ -1801,6 +1801,16 @@
         "cannot_show": "Comentariul nu mai poate fi arătat sau este deja ales. Listele sunt acum la zi.",
         "failed": "Ceva nu a mers. Încearcă din nou."
       }
+    },
+    "note": {
+      "toggle": "Notă",
+      "toggleLabel": "Notă pentru {{title}}",
+      "hint": "Până la 140 de caractere, arătată sub poveste pe pagina Citește ca nota noastră. Cuvintele noastre, niciodată ale scriitorului. Lasă o limbă goală ca să nu aibă notă.",
+      "label": {
+        "en": "Nota în engleză",
+        "ro": "Nota în română"
+      },
+      "counter": "{{count}} din {{limit}} caractere"
     }
   },
   "menuGroups": {

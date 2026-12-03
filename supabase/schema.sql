@@ -6523,6 +6523,24 @@ COMMENT ON FUNCTION "public"."admin_featured_candidates"("view" "text", "categor
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_featured_notes"() RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: staff who can see Featured, in a staff session.
+  if not public.staff_may('featured', 'view') then
+    raise exception 'Only staff with Featured can read its notes.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: one entry per current pick.
+  return public.featured_notes_now();
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_featured_notes"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_find_accounts"("search_text" "text") RETURNS TABLE("user_id" "uuid", "handle" "text", "pen_name" "text", "email_masked" "text", "matched_by" "text", "staff_roles" "public"."staff_role"[])
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -11984,13 +12002,15 @@ COMMENT ON FUNCTION "public"."admin_set_evidence_hold"("evidence_id" "uuid", "sh
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_set_featured_picks"("story_ids" "uuid"[], "reason" "text") RETURNS "void"
+CREATE OR REPLACE FUNCTION "public"."admin_set_featured_picks"("story_ids" "uuid"[], "reason" "text", "notes" "jsonb" DEFAULT '{}'::"jsonb") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
 declare
   picks uuid[] := coalesce(story_ids, '{}');
+  given_notes jsonb := coalesce(notes, '{}'::jsonb);
   before_list uuid[];
+  before_notes jsonb;
   refused text;
   pick_position integer;
 begin
@@ -12017,19 +12037,23 @@ begin
   if refused is not null then
     raise exception 'A story in the list can''t be featured: %.', refused using errcode = 'check_violation';
   end if;
-  -- Step 4: take the old list out (kept as a record) and put the new one in, in order.
+  -- Step 4: take the old list out (kept as a record) and put the new one in, in order, each with
+  -- its note in both languages.
   select coalesce(array_agg(featured_picks.story_id order by featured_picks.position), '{}')
   into before_list
   from public.featured_picks where featured_picks.removed_at is null;
+  before_notes := public.featured_notes_now();
   update public.featured_picks set removed_at = now(), updated_at = now() where removed_at is null;
   for pick_position in 1 .. cardinality(picks) loop
-    insert into public.featured_picks (story_id, position, user_id)
-    values (picks[pick_position], pick_position, (select auth.uid()));
+    insert into public.featured_picks (story_id, position, user_id, note_en, note_ro)
+    values (picks[pick_position], pick_position, (select auth.uid()),
+      public.featured_note_text(given_notes, picks[pick_position], 'en'),
+      public.featured_note_text(given_notes, picks[pick_position], 'ro'));
   end loop;
-  -- Step 5: the audit row with both lists, in the same transaction.
+  -- Step 5: the audit row with both lists and their notes, in the same transaction.
   perform public.log_staff_action('featured.picks_set', 'featured_picks', null, null, reason,
-    jsonb_build_object('story_ids', to_jsonb(before_list)),
-    jsonb_build_object('story_ids', to_jsonb(picks)));
+    jsonb_build_object('story_ids', to_jsonb(before_list), 'notes', before_notes),
+    jsonb_build_object('story_ids', to_jsonb(picks), 'notes', public.featured_notes_now()));
   -- Step 6: tell each newly picked writer (not the classics account), once per story.
   insert into public.notifications (user_id, kind, actor_user_ids, actor_count, story_id, is_required)
   select stories.user_id, 'story_featured', '{}'::uuid[], 0, stories.id, false
@@ -12041,10 +12065,10 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."admin_set_featured_picks"("story_ids" "uuid"[], "reason" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."admin_set_featured_picks"("story_ids" "uuid"[], "reason" "text", "notes" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_set_featured_picks"("story_ids" "uuid"[], "reason" "text") IS 'Admins and the owner: replace Featured this week, logged with before and after; new writers are told (S1-E5-10).';
+COMMENT ON FUNCTION "public"."admin_set_featured_picks"("story_ids" "uuid"[], "reason" "text", "notes" "jsonb") IS 'Admins and the owner: replace Featured this week with its notes, logged with before and after; new writers are told (S1-E5-10, S1-E11-52).';
 
 
 
@@ -28460,6 +28484,30 @@ COMMENT ON FUNCTION "public"."featured_ineligible_reason"("target_story_id" "uui
 
 
 
+CREATE OR REPLACE FUNCTION "public"."featured_note_text"("notes" "jsonb", "story_id" "uuid", "language_code" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select nullif(btrim(coalesce(notes -> story_id::text ->> language_code, '')), '');
+$$;
+
+
+ALTER FUNCTION "public"."featured_note_text"("notes" "jsonb", "story_id" "uuid", "language_code" "text") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."featured_notes_now"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_object_agg(featured_picks.story_id::text,
+    jsonb_build_object('en', featured_picks.note_en, 'ro', featured_picks.note_ro)), '{}'::jsonb)
+  from public.featured_picks where featured_picks.removed_at is null;
+$$;
+
+
+ALTER FUNCTION "public"."featured_notes_now"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."featured_stories_now"() RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -28472,7 +28520,11 @@ CREATE OR REPLACE FUNCTION "public"."featured_stories_now"() RETURNS "jsonb"
     union
     select blocks.user_id from public.blocks, caller where blocks.blocked_user_id = caller.id
   )
-  select coalesce(jsonb_agg(public.story_card_json(stories.id) order by featured_picks.position), '[]'::jsonb)
+  select coalesce(jsonb_agg(
+      public.story_card_json(stories.id)
+        || jsonb_build_object('featured_note',
+          jsonb_build_object('en', featured_picks.note_en, 'ro', featured_picks.note_ro))
+      order by featured_picks.position), '[]'::jsonb)
   from public.featured_picks
   join public.stories on stories.id = featured_picks.story_id
   where featured_picks.removed_at is null
@@ -66909,6 +66961,10 @@ CREATE TABLE IF NOT EXISTS "public"."featured_picks" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "removed_at" timestamp with time zone,
+    "note_en" "text",
+    "note_ro" "text",
+    CONSTRAINT "featured_picks_note_en_length" CHECK ((("note_en" IS NULL) OR (("char_length"("note_en") >= 1) AND ("char_length"("note_en") <= 140)))),
+    CONSTRAINT "featured_picks_note_ro_length" CHECK ((("note_ro" IS NULL) OR (("char_length"("note_ro") >= 1) AND ("char_length"("note_ro") <= 140)))),
     CONSTRAINT "featured_picks_position_range" CHECK ((("position" >= 1) AND ("position" <= 20)))
 );
 
@@ -66922,6 +66978,14 @@ The stories staff put in Featured this week, in order. A save replaces the list:
 
 
 COMMENT ON COLUMN "public"."featured_picks"."user_id" IS 'The staff member who picked the story.';
+
+
+
+COMMENT ON COLUMN "public"."featured_picks"."note_en" IS 'Staff''s note under the story on Discover, in English; null for none (S1-E11-52).';
+
+
+
+COMMENT ON COLUMN "public"."featured_picks"."note_ro" IS 'Staff''s note under the story on Discover, in Romanian; null for none (S1-E11-52).';
 
 
 
@@ -79213,6 +79277,11 @@ GRANT ALL ON FUNCTION "public"."admin_featured_candidates"("view" "text", "categ
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_featured_notes"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_featured_notes"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_find_accounts"("search_text" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_find_accounts"("search_text" "text") TO "authenticated";
 
@@ -79899,8 +79968,8 @@ GRANT ALL ON FUNCTION "public"."admin_set_evidence_hold"("evidence_id" "uuid", "
 
 
 
-REVOKE ALL ON FUNCTION "public"."admin_set_featured_picks"("story_ids" "uuid"[], "reason" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."admin_set_featured_picks"("story_ids" "uuid"[], "reason" "text") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."admin_set_featured_picks"("story_ids" "uuid"[], "reason" "text", "notes" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_set_featured_picks"("story_ids" "uuid"[], "reason" "text", "notes" "jsonb") TO "authenticated";
 
 
 
@@ -82091,6 +82160,10 @@ REVOKE ALL ON FUNCTION "public"."featured_candidate_rows"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."featured_ineligible_reason"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."featured_notes_now"() FROM PUBLIC;
 
 
 

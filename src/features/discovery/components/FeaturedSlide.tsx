@@ -6,7 +6,8 @@
  * phone); on the right the meta line with the state first ("**New chapter** · Featured this
  * week", the state only when a chapter came out in the last seven days), the title, "by
  * <writer>" with the writer's name as a profile link, the facts as a second meta line (category,
- * rating, chapters), the blurb, then "Read the story" (the page's one main button) and "Add to
+ * rating, chapters), the blurb, staff's note in the reader's language when there is one ("Our
+ * note: …", S1-E11-52), then "Read the story" (the page's one main button) and "Add to
  * library" (quiet). The board's read count isn't in the list the band reads, so it is left out.
  * The cover is decorative here (the title is the heading beside it), so it is hidden from screen
  * readers.
@@ -20,6 +21,7 @@ import { DrawnCover } from '@/components/covers/DrawnCover';
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 
+import type { FeaturedStory } from '../api/featured';
 import type { ListedStory } from '../api/storyLists';
 import { hadChapterThisWeek } from '../lib/recentUpdates';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
@@ -28,7 +30,7 @@ import { FeaturedLibraryButton } from './FeaturedLibraryButton';
 
 /** What a slide needs. */
 export interface FeaturedSlideProps {
-  story: ListedStory;
+  story: FeaturedStory;
   /** Its place in the band, from 1, and how many there are, for the slide's name. */
   position: number;
   count: number;
@@ -88,6 +90,24 @@ function slideFacts(
 }
 
 /**
+ * Staff's note on the story in the reader's language, labelled as ours, or nothing (S1-E11-52).
+ * It sits under the writer's blurb and never replaces it: staff's words, not the writer's.
+ *
+ * @returns the note's line, or null when there is no note in this language
+ */
+function FeaturedNoteLine({ note }: { note: FeaturedStory['featuredNote'] }) {
+  const { t, i18n } = useDiscoveryTranslation();
+  // Romanian readers get the Romanian note; everyone else the English one.
+  const text = i18n.language.startsWith('ro') ? note.ro : note.en;
+  if (text === null || text === '') return null;
+  return (
+    <p className="m-0 max-w-[62ch] type-body text-ink">
+      <span className="font-semibold text-ink-heading">{t('featured.ourNote')}</span> {text}
+    </p>
+  );
+}
+
+/**
  * Renders the slide.
  *
  * @returns the slide group
@@ -120,6 +140,7 @@ export function FeaturedSlide({ story, position, count }: FeaturedSlideProps) {
         {story.blurb !== '' && (
           <p className="m-0 max-w-[62ch] type-body text-ink-muted">{story.blurb}</p>
         )}
+        <FeaturedNoteLine note={story.featuredNote} />
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <Link
             to={`/s/${story.slug}`}

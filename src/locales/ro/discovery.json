@@ -148,7 +148,8 @@
     "chapters_other": "{{count}} de capitole",
     "addToLibrary": "Adaugă în bibliotecă",
     "inLibrary": "În bibliotecă",
-    "addFailed": "Nu s-a salvat. Verifică conexiunea și încearcă din nou."
+    "addFailed": "Nu s-a salvat. Verifică conexiunea și încearcă din nou.",
+    "ourNote": "Nota noastră:"
   },
   "writersToFollow": {
     "title": "Scriitori de urmărit săptămâna asta",

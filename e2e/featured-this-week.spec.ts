@@ -7,6 +7,8 @@
  * - an admin opens Stories › Featured, sees the ranking with a 14-year-old's story marked "The
  *   writer is under 16" and no box to tick (criterion 4), picks two stories, puts the second
  *   first and saves with a reason (criterion 3);
+ * - the admin adds a note in Romanian to a pick (S1-E11-52); a Romanian visitor sees it under the
+ *   story as "Nota noastră", an English one sees no note;
  * - a visitor then sees the band in that order, with "Read the story" opening the story; the
  *   pause button stops it turning (board Discover);
  * - the staff page and the band pass axe at 390 and 1440 px, light and night, ro and en.
@@ -101,6 +103,12 @@ test.describe('Featured this week (S1-E5-10)', () => {
     await page.getByRole('checkbox', { name: 'Pick “Corul din salină”' }).first().check();
     await page.getByRole('checkbox', { name: 'Pick “Fata care repara radiouri”' }).first().check();
     await page.getByRole('button', { name: 'Move “Fata care repara radiouri” up' }).click();
+    // S1-E11-52: a note in Romanian on the first pick, none in English.
+    await page.getByRole('button', { name: 'Note for Fata care repara radiouri' }).click();
+    await page
+      .getByRole('textbox', { name: 'Note in Romanian' })
+      .fill('O poveste caldă despre radiouri vechi.');
+    await expect(page.getByText('38 of 140 characters')).toBeVisible();
     await page.getByLabel('Why are you changing Featured this week?').fill('A mix for the week');
     await page.getByRole('button', { name: 'Save Featured this week' }).click();
     await expect(page.getByText('Saved. Discover shows the new list')).toBeVisible();
@@ -108,12 +116,25 @@ test.describe('Featured this week (S1-E5-10)', () => {
     await page.context().close();
   });
 
+  test('a reader in English sees no note when the pick has none in English', async ({ page }) => {
+    await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
+    await page.goto('/discover');
+    const band = page.getByTestId('featured-band');
+    await expect(
+      band.getByRole('group', { name: /^1 of 2: Fata care repara radiouri$/ }),
+    ).toBeVisible();
+    await expect(band.getByText('Our note:')).toHaveCount(0);
+  });
+
   test('a visitor sees the band in the staff’s order and can pause it', async ({ page }) => {
     await page.goto('/discover');
     const band = page.getByTestId('featured-band');
     await expect(band).toBeVisible();
+    const firstSlide = band.getByRole('group', { name: /^1 din 2: Fata care repara radiouri$/ });
+    await expect(firstSlide).toBeVisible();
+    // S1-E11-52: staff's note in the reader's language, labelled as ours.
     await expect(
-      band.getByRole('group', { name: /^1 din 2: Fata care repara radiouri$/ }),
+      firstSlide.getByText('Nota noastră: O poveste caldă despre radiouri vechi.'),
     ).toBeVisible();
     // The pill says what it will do: "Pause slideshow", then "Play slideshow" once paused (CALM-1b).
     await band.getByRole('button', { name: 'Oprește prezentarea' }).click();

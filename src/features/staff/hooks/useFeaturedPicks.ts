@@ -4,7 +4,8 @@
  *
  * Who calls it: components/featured/FeaturedPage.tsx. What it calls: api/featured.ts. The picks
  * start as the band holds them; ticking, moving and removing change only this page's list until
- * Save, after which the ranking is read again so the page shows what the database holds.
+ * Save, after which the ranking is read again so the page shows what the database holds. Each
+ * pick's note (S1-E11-52) is read with admin_featured_notes() and sent with the list on Save.
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -14,9 +15,12 @@ import { requireClient } from '@/features/account/hooks/useMyNames';
 import {
   FeaturedError,
   fetchFeaturedCandidates,
+  fetchFeaturedNotes,
   saveFeaturedPicks,
   type FeaturedCandidates,
   type FeaturedFailure,
+  type FeaturedNote,
+  type FeaturedNotes,
   type FeaturedView,
 } from '../api/featured';
 
@@ -60,20 +64,28 @@ export function useFeaturedPicks(view: FeaturedView) {
     retry: false,
     queryFn: async () => fetchFeaturedCandidates(await requireClient(), view),
   });
+  // The picks' notes (S1-E11-52), read once for every view.
+  const savedNotes = useQuery<FeaturedNotes>({
+    queryKey: [featuredKey, 'notes'],
+    retry: false,
+    queryFn: async () => fetchFeaturedNotes(await requireClient()),
+  });
   const [picks, setPicks] = useState<string[] | null>(null);
-  // Step 1: until staff change something, the picks are the ones the band holds now.
-  const savedPicks = candidates.data?.picks;
+  const [notes, setNotes] = useState<FeaturedNotes | null>(null);
+  // Step 1: until staff change something, the picks and notes are the ones the band holds now.
+  const current = picks ?? candidates.data?.picks ?? [];
+  const currentNotes = notes ?? savedNotes.data ?? {};
 
-  // Step 2: saving sends the list in order, then reads every view again.
+  // Step 2: saving sends the list in order with its notes, then reads every view again.
   const save = useMutation({
     mutationFn: async (reason: string) =>
-      saveFeaturedPicks(await requireClient(), picks ?? [], reason),
+      saveFeaturedPicks(await requireClient(), current, reason, currentNotes),
     onSuccess: async () => {
       setPicks(null);
+      setNotes(null);
       await queryClient.invalidateQueries({ queryKey: [featuredKey] });
     },
   });
-  const current = picks ?? savedPicks ?? [];
   return {
     data: candidates.data ?? null,
     loadFailure: failureOf(candidates.isError, candidates.error),
@@ -83,6 +95,9 @@ export function useFeaturedPicks(view: FeaturedView) {
         current.includes(storyId) ? current.filter((id) => id !== storyId) : [...current, storyId],
       ),
     move: (storyId: string, step: -1 | 1) => setPicks(moved(current, storyId, step)),
+    noteOf: (storyId: string): FeaturedNote => currentNotes[storyId] ?? { en: '', ro: '' },
+    setNote: (storyId: string, note: FeaturedNote) =>
+      setNotes({ ...currentNotes, [storyId]: note }),
     save: save.mutate,
     isSaving: save.isPending,
     saveFailure: failureOf(save.isError, save.error),

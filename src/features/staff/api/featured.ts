@@ -10,6 +10,7 @@
  * log. This file only passes the answers on.
  */
 import type { Enums } from '@/lib/database.types';
+import type { Json } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
 
 /** The screen's four views (Robert, 6 Nov 2026). */
@@ -168,20 +169,64 @@ export async function fetchFeaturedCandidates(
   };
 }
 
+/** The longest Featured note the database accepts, in each language (S1-E11-52). */
+export const featuredNoteMaximumLength = 140;
+
+/** Staff's note on one pick, in English and Romanian; an empty string is no note. */
+export interface FeaturedNote {
+  en: string;
+  ro: string;
+}
+
+/** The notes of the picks, by story ID. */
+export type FeaturedNotes = Record<string, FeaturedNote>;
+
 /**
- * Replaces the picks with these stories, in this order.
+ * Reads the current picks' notes (S1-E11-52).
+ *
+ * @param client - the shared Supabase client
+ * @returns the notes by story ID; a language with no note is an empty string
+ * Errors: throws FeaturedError (not_allowed for staff without Featured).
+ */
+export async function fetchFeaturedNotes(client: AppSupabaseClient): Promise<FeaturedNotes> {
+  // Step 1: the database answers {"<story id>": {"en": … or null, "ro": … or null}}.
+  const { data, error } = await client.rpc('admin_featured_notes');
+  if (error !== null) throw new FeaturedError(featuredFailureOf(error));
+  const answer = (data ?? {}) as Record<string, { en: string | null; ro: string | null }>;
+  // Step 2: no note becomes an empty field.
+  const notes: FeaturedNotes = {};
+  for (const [storyId, note] of Object.entries(answer)) {
+    notes[storyId] = { en: note.en ?? '', ro: note.ro ?? '' };
+  }
+  return notes;
+}
+
+/**
+ * Replaces the picks with these stories, in this order, each with its note.
  *
  * @param client - the shared Supabase client
  * @param storyIds - the stories, first first
  * @param reason - why (for the audit log)
- * Errors: throws FeaturedError; refused covers a story that can't be featured, too many stories
- *   and an empty reason.
+ * @param notes - staff's notes by story ID (S1-E11-52); a story left out has none
+ * Errors: throws FeaturedError; refused covers a story that can't be featured, too many stories,
+ *   an empty reason and a note over 140 characters.
  */
 export async function saveFeaturedPicks(
   client: AppSupabaseClient,
   storyIds: string[],
   reason: string,
+  notes: FeaturedNotes,
 ): Promise<void> {
-  const { error } = await client.rpc('admin_set_featured_picks', { story_ids: storyIds, reason });
+  // Only the picks' own notes are sent; the database trims them and stores a blank one as none.
+  const sentNotes: FeaturedNotes = {};
+  for (const storyId of storyIds) {
+    const note = notes[storyId];
+    if (note !== undefined) sentNotes[storyId] = note;
+  }
+  const { error } = await client.rpc('admin_set_featured_picks', {
+    story_ids: storyIds,
+    reason,
+    notes: sentNotes as unknown as Json,
+  });
   if (error !== null) throw new FeaturedError(featuredFailureOf(error));
 }
