@@ -1,0 +1,98 @@
+/**
+ * ReaderMissingContents: the reader's Contents for a classic collection we only partly have
+ * (board B22-ReaderContents; Robert, 1 Dec 2026, approved 3 Dec 2026).
+ *
+ * "43 of 495 parts are in the library.", the switch "Show missing parts" (on by default), then the
+ * parts in the work's order: each part in the library a link (the one being read marked with
+ * aria-current and "You are here"), each missing one greyed out and opening nothing, three or more
+ * in a row folded into one row with "Show N". 60 parts load at a time, with "Show the next 60".
+ * The list scrolls inside the panel, like the plain chapter list.
+ * Who uses it: ChapterContentsPlace. What it calls: useMissingContents and MissingPartRows.
+ */
+import type { RefObject } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import type { MissingPart } from '../api/missingParts';
+import type { StoryPageChapter } from '../api/storyPage';
+import { useMissingContents } from '../hooks/useMissingContents';
+import { partsPerLoad } from '../lib/missingParts';
+
+import { ContentsRow } from './ChapterContentsPlace';
+import { MissingPartRow, MissingPartsSwitch, MissingRunRow } from './MissingPartRows';
+
+/** What the list needs. */
+interface ReaderMissingContentsProps {
+  /** The scrolling list, so the current part opens in its middle. */
+  listRef: RefObject<HTMLOListElement | null>;
+  /** The chapters a reader can open, in order. */
+  chapters: StoryPageChapter[];
+  missing: MissingPart[];
+  storySlug: string;
+  currentCode: string;
+}
+
+/** A chapter's position in the story: its number among the chapters shown. */
+const positionOf = (chapter: StoryPageChapter) => chapter.number;
+
+/**
+ * Renders the summary, the switch and the list.
+ *
+ * @returns the contents
+ */
+export function ReaderMissingContents({
+  listRef,
+  chapters,
+  missing,
+  storySlug,
+  currentCode,
+}: ReaderMissingContentsProps) {
+  const { t } = useTranslation('reading');
+  const contents = useMissingContents(chapters, positionOf, missing);
+  const workSize = chapters.length + missing.length;
+  return (
+    <>
+      <p className="m-0 type-body text-ink-muted">
+        {t('missingParts.readerSummary', { have: chapters.length, count: workSize })}
+      </p>
+      <MissingPartsSwitch isOn={contents.isShowingMissing} onToggle={contents.toggleMissing} />
+      <ol ref={listRef} className="m-0 flex max-h-[60dvh] list-none flex-col overflow-y-auto p-0">
+        {contents.rows.map((row) => {
+          // Step 1: a part in the library, as in the plain list.
+          if (row.type === 'chapter') {
+            return (
+              <ContentsRow
+                key={row.chapter.code}
+                chapter={row.chapter}
+                storySlug={storySlug}
+                isCurrent={row.chapter.code === currentCode}
+              />
+            );
+          }
+          // Step 2: a missing part, or a folded run of them.
+          if (row.type === 'missing') return <MissingPartRow key={row.key} title={row.title} />;
+          return (
+            <MissingRunRow
+              key={row.key}
+              titles={row.titles}
+              onOpen={() => contents.openRun(row.key)}
+            />
+          );
+        })}
+      </ol>
+      <div className="flex flex-wrap items-center gap-4">
+        <p className="m-0 type-meta text-ink-muted">
+          {t('missingParts.listRange', { shown: contents.partsShown, count: contents.partCount })}
+        </p>
+        {contents.hasMore && (
+          <button
+            type="button"
+            onClick={contents.showNext}
+            className="button-glass inline-flex min-h-11 items-center rounded-full px-4 type-label font-semibold"
+          >
+            {t('missingParts.showNext', { count: partsPerLoad })}
+          </button>
+        )}
+      </div>
+    </>
+  );
+}

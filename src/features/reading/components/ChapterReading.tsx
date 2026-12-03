@@ -139,6 +139,7 @@ function ToolPanel(props: {
           storySlug={chapter.story.slug}
           currentCode={chapter.code}
           chapters={story?.chapters ?? null}
+          isClassic={story !== null && story.writer.classicAuthor !== null}
           onClose={tools.closeContents}
         />
       </Suspense>
