@@ -1091,6 +1091,104 @@
    237430,
    49291,
    "old_built"
+  ],
+  [
+   "fa-amir-khusrau-selected-ghazals",
+   4,
+   121417,
+   24433,
+   "old_short"
+  ],
+  [
+   "fa-amir-khusrau-selected-qasidas",
+   6,
+   10740,
+   2363,
+   "old_short"
+  ],
+  [
+   "fa-the-falcon-s-excuse-from-the-conference-of-the-birds",
+   2,
+   1927,
+   415,
+   "old_short"
+  ],
+  [
+   "fa-the-duck-s-excuse-from-the-conference-of-the-birds",
+   2,
+   1284,
+   283,
+   "old_short"
+  ],
+  [
+   "fa-the-nightingale-s-excuse-from-the-conference-of-the-birds",
+   2,
+   3023,
+   666,
+   "old_short"
+  ],
+  [
+   "fa-the-heron-s-excuse-from-the-conference-of-the-birds",
+   2,
+   1629,
+   360,
+   "old_short"
+  ],
+  [
+   "fa-the-tale-of-the-simorgh-from-the-conference-of-the-birds",
+   1,
+   740,
+   160,
+   "old_short"
+  ],
+  [
+   "fa-the-finch-s-excuse-from-the-conference-of-the-birds",
+   2,
+   1641,
+   355,
+   "old_short"
+  ],
+  [
+   "fa-the-peacock-s-excuse-from-the-conference-of-the-birds",
+   2,
+   1602,
+   357,
+   "old_short"
+  ],
+  [
+   "fa-the-parrot-s-excuse-from-the-conference-of-the-birds",
+   2,
+   1061,
+   234,
+   "old_short"
+  ],
+  [
+   "fa-the-owl-s-excuse-from-the-conference-of-the-birds",
+   2,
+   1242,
+   267,
+   "old_short"
+  ],
+  [
+   "fa-the-homa-s-excuse-from-the-conference-of-the-birds",
+   2,
+   1571,
+   335,
+   "old_short"
+  ],
+  [
+   "fa-the-partridge-s-excuse-from-the-conference-of-the-birds",
+   2,
+   2378,
+   516,
+   "old_short"
+  ],
+  [
+   "fa-kamal-isfahani-quatrains",
+   2,
+   242,
+   54,
+   "old_short"
   ]
  ],
  "short": [
@@ -1195,101 +1293,6 @@
    "کلیات سعدی/مواعظ"
   ],
   [
-   "fa-amir-khusrau-selections-from-the-masnavis",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-alexandrine-mirror-selection",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-hasht-bihisht-eight-paradises-selection",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-shirin-and-khusrau-selection",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-majnun-and-layla-selection",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-matla-al-anwar-selection",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-amir-khusrau-selected-ghazals",
-   "held back: a selection, not the whole work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-amir-khusrau-selected-qasidas",
-   "held back: a selection, not the whole work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-falcon-s-excuse-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-duck-s-excuse-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-nightingale-s-excuse-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-heron-s-excuse-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-finch-s-excuse-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-peacock-s-excuse-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-parrot-s-excuse-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-owl-s-excuse-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-partridge-s-excuse-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-tale-of-the-simorgh-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-the-homa-s-excuse-from-the-conference-of-the-birds",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
    "fa-jam-e-jam-the-cup-of-jamshid",
    "held back: incomplete on Wikisource: 111 of 118 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
    ""
@@ -1332,11 +1335,6 @@
   [
    "fa-the-vices-of-men-ma-ayeb-al-rejal",
    "held back: incomplete on Wikisource: 42 of 81 contents entries (printed pages) are red links; complete works only for now (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "fa-kamal-isfahani-quatrains",
-   "held back: only 2 quatrains are on Wikisource: a selection, not Kamal Isfahani's quatrains; selections wait for Robert's decision",
    ""
   ]
  ],
@@ -4407,6 +4405,9 @@
   },
   "fa-kalila-and-dimna": {
    "match": "yes"
+  },
+  "fa-kamal-isfahani-quatrains": {
+   "match": "yes"
   }
  },
  "old_works_dropped": [
@@ -4414,10 +4415,10 @@
   "fa-the-shahnameh-turner-macan-edition"
  ],
  "summary": {
-  "built": 149,
-  "short": 49,
+  "built": 169,
+  "short": 29,
   "missing": 72,
-  "characters": 22010932,
+  "characters": 22479152,
   "words": 4226405
  },
  "removed_chapters_after_review": [
@@ -4440,6 +4441,56 @@
   "fa-charand-o-parand",
   "fa-divan-of-salman-savoji-ghazals",
   "fa-kalila-and-dimna",
-  "fa-memorial-of-the-saints-tazkirat-al-awliya"
- ]
+  "fa-memorial-of-the-saints-tazkirat-al-awliya",
+  "fa-kamal-isfahani-quatrains"
+ ],
+ "contents_summary": {
+  "works_with_list": 128,
+  "parts_listed": 13374,
+  "parts_missing": 480
+ },
+ "no_full_contents": [
+  "fa-quatrains-of-khaqani",
+  "fa-divan-of-sanai-quatrains",
+  "fa-quatrains-of-sayf-farghani",
+  "fa-shaykh-baha-i-quatrains",
+  "fa-mouse-and-cat-mush-o-gorbeh",
+  "fa-quatrains-of-fakhr-al-din-iraqi",
+  "fa-naziri-quatrains",
+  "fa-divan-of-mas-ud-sa-d-salman",
+  "fa-quatrains-of-mas-ud-sa-d-salman",
+  "fa-vahshi-bafqi-quatrains",
+  "fa-hatef-s-tarji-band",
+  "fa-hatef-quatrains",
+  "fa-parvin-the-sasanian-girl",
+  "fa-foroughi-bastami-quatrains",
+  "fa-one-word-yek-kalameh",
+  "fa-quatrains-of-abu-sa-id",
+  "fa-debate-of-heaven-and-earth",
+  "fa-debate-of-the-magian-and-the-muslim",
+  "fa-quatrains-of-farrokhi",
+  "fa-buried-alive",
+  "fa-hajji-morad",
+  "fa-the-french-prisoner",
+  "fa-davud-the-hunchback",
+  "fa-madeleine",
+  "fa-the-fire-worshipper",
+  "fa-abji-khanum",
+  "fa-the-corpse-eaters",
+  "fa-safarnama-travelogue",
+  "fa-quatrains-of-razi-al-din-nishapuri",
+  "fa-hafez-qasidas",
+  "fa-divan-e-shams-additional-poems-mostadrakat",
+  "fa-saadi-treatises",
+  "fa-amir-khusrau-selected-ghazals",
+  "fa-amir-khusrau-selected-qasidas",
+  "fa-amir-khusrau-selections-from-the-masnavis",
+  "fa-the-alexandrine-mirror-selection",
+  "fa-hasht-bihisht-eight-paradises-selection",
+  "fa-shirin-and-khusrau-selection",
+  "fa-majnun-and-layla-selection",
+  "fa-matla-al-anwar-selection",
+  "fa-the-tale-of-the-simorgh-from-the-conference-of-the-birds"
+ ],
+ "no_part_name": []
 }

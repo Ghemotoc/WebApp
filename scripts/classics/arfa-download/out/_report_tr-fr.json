@@ -13,6 +13,20 @@
    32070,
    6585,
    "linked"
+  ],
+  [
+   "tr-fr-quelques-odes-de-hafiz",
+   1,
+   18400,
+   3367,
+   "linked"
+  ],
+  [
+   "tr-fr-le-livre-de-feridoun-et-de-minoutchehr-from-le-livre-des-roi",
+   10,
+   374997,
+   71139,
+   "linked"
   ]
  ],
  "short": [
@@ -37,18 +51,8 @@
    ""
   ],
   [
-   "tr-fr-quelques-odes-de-hafiz",
-   "held back: a selection, not the whole work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
    "tr-fr-le-gulistan-ou-le-rosier-du-po-te-sadi",
    "held back: held after CONTENT read-through: Diderot's version of the opening only, not the whole Gulistan; complete works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "tr-fr-le-livre-de-feridoun-et-de-minoutchehr-from-le-livre-des-roi",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
    ""
   ]
  ],
@@ -519,11 +523,21 @@
   }
  ],
  "summary": {
-  "built": 2,
-  "short": 7,
+  "built": 4,
+  "short": 5,
   "missing": 8,
   "rule_fails": 0,
-  "characters": 156404,
-  "words": 34073
- }
+  "characters": 549801,
+  "words": 108579
+ },
+ "contents_summary": {
+  "works_with_list": 2,
+  "parts_listed": 21,
+  "parts_missing": 0
+ },
+ "no_full_contents": [
+  "tr-fr-les-quatrains-de-kh-yam",
+  "tr-fr-rubaiy-t-d-omar-kh-yy-m-mis-en-rimes-fran-aises"
+ ],
+ "no_part_name": []
 }

@@ -15,6 +15,13 @@
    "linked"
   ],
   [
+   "tr-en-the-arabian-nights-1909",
+   11,
+   615090,
+   113882,
+   "linked"
+  ],
+  [
    "tr-en-the-poem-of-amriolkais",
    1,
    14576,
@@ -61,6 +68,13 @@
    1,
    14370,
    2497,
+   "linked"
+  ],
+  [
+   "tr-en-the-luzumiyat-of-abu-l-ala",
+   3,
+   27738,
+   5054,
    "linked"
   ],
   [
@@ -113,6 +127,20 @@
    "linked"
   ],
   [
+   "tr-en-masnavi-i-ma-navi-abridged",
+   86,
+   575171,
+   105198,
+   "linked"
+  ],
+  [
+   "tr-en-joseph-and-zuleika",
+   2,
+   25690,
+   4621,
+   "linked"
+  ],
+  [
    "tr-en-the-secrets-of-the-self",
    4,
    82712,
@@ -157,16 +185,6 @@
    "Shah Nameh"
   ],
   [
-   "tr-en-the-arabian-nights-1909",
-   "held back: a retold selection for children, not the whole work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "tr-en-the-luzumiyat-of-abu-l-ala",
-   "held back: a selection, not the whole work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
    "tr-en-the-tarjum-n-al-ashw-q-a-collection-of-mystical-odes",
    "held back: the Arabic is missing on Wikisource: the text and its scan pages carry only {{Arabic missing}} placeholders (checked 3 Dec 2026); held after CONTENT read-through: Arabic verses and words show only as '(Arabic characters)' placeholders; rebuild on Friday 4 Dec",
    ""
@@ -187,18 +205,8 @@
    ""
   ],
   [
-   "tr-en-masnavi-i-ma-navi-abridged",
-   "held back: an abridgement, not the whole work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
    "tr-en-the-mathnaw-of-jal-lu-dd-n-r-m-vol-2-translation-of-books-i",
    "held back: only 757 characters came out (one short page), not Nicholson's translation of Books I and II",
-   ""
-  ],
-  [
-   "tr-en-joseph-and-zuleika",
-   "held back: excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
    ""
   ]
  ],
@@ -855,11 +863,31 @@
   }
  ],
  "summary": {
-  "built": 17,
-  "short": 16,
+  "built": 21,
+  "short": 12,
   "missing": 20,
   "rule_fails": 11,
-  "characters": 7689993,
-  "words": 1463132
- }
+  "characters": 8933682,
+  "words": 1691887
+ },
+ "contents_summary": {
+  "works_with_list": 9,
+  "parts_listed": 408,
+  "parts_missing": 0
+ },
+ "no_full_contents": [
+  "tr-en-the-poem-of-amriolkais",
+  "tr-en-the-poem-of-tarafa",
+  "tr-en-the-poem-of-zohair",
+  "tr-en-the-poem-of-lebeid",
+  "tr-en-the-poem-of-antara",
+  "tr-en-the-poem-of-amru",
+  "tr-en-the-poem-of-hareth",
+  "tr-en-the-rubaiyat-of-omar-khayyam-2nd-edition",
+  "tr-en-the-rubaiyat-of-omar-khayyam-4th-edition",
+  "tr-en-the-rubaiyat-of-omar-khayyam-5th-edition",
+  "tr-en-a-persian-song-of-hafez",
+  "tr-en-joseph-and-zuleika"
+ ],
+ "no_part_name": []
 }

@@ -118,5 +118,15 @@
   "rule_fails": 2,
   "characters": 161378,
   "words": 25125
- }
+ },
+ "contents_summary": {
+  "works_with_list": 0,
+  "parts_listed": 0,
+  "parts_missing": 0
+ },
+ "no_full_contents": [
+  "tr-ru-rubaiyat-velichko",
+  "tr-ru-rustem-and-zorab"
+ ],
+ "no_part_name": []
 }

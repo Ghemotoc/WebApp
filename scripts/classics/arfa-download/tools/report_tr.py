@@ -22,10 +22,7 @@ LICENCE_LINE = build_ws.build_eu.LICENCE_LINE
 # Chapters read by hand and found to be the translator's or editor's (1 Dec 2026): taken out of the pack
 # after the word check and listed under chapters_left_out_after_review.
 DROP_TR_CHAPTERS = {
-    "tr-en-joseph-and-zuleika": {"Horne's Introduction": "the editor's (Charles F. Horne's) introduction"},
     "tr-en-rub-iy-t-of-omar-khayy-m-a-paraphrase": {"To the Reader": "the translator's note to the reader"},
-    "tr-en-the-luzumiyat-of-abu-l-ala": {"To Abu'l-Ala": "the translator's (Rihani's) own dedicatory poem"},
-    "tr-fr-le-livre-de-feridoun-et-de-minoutchehr-from-le-livre-des-roi": {"Vie de Firdousi": "the translator's life of Firdausi"},
     "tr-fr-les-quatrains-de-kh-yam": {"Les Quatrains de Khèyam": "title page and the translator's preface (Nicolas)"},
     "tr-fr-rubaiy-t-d-omar-kh-yy-m-mis-en-rimes-fran-aises": {
         "Rubaiyât d'Omar Kháyyâm mis en rimes françaises": "title page, the translator's dedication and note"},
@@ -35,21 +32,12 @@ HELD_TR = {
     "tr-fr-le-gulistan-ou-le-rosier-du-po-te-sadi": "held after CONTENT read-through: Diderot's version of the opening only, not the whole Gulistan; complete works only (Robert, 1 Dec 2026)",
     "tr-pl-kasyda-almotenabbi": "not yet confirmed as the whole poem; not complete for now (Robert, 1 Dec 2026, 18:12 Stockholm); revisit Friday 4 Dec",
     # Selections, abridgements and extracts (Robert, 1 Dec 2026: whole works only).
-    "tr-pl-dywan-hafiz": "a selection, not the whole work; whole works only (Robert, 1 Dec 2026)",
-    "tr-fr-quelques-odes-de-hafiz": "a selection, not the whole work; whole works only (Robert, 1 Dec 2026)",
-    "tr-en-the-luzumiyat-of-abu-l-ala": "a selection, not the whole work; whole works only (Robert, 1 Dec 2026)",
-    "tr-en-the-arabian-nights-1909": "a retold selection for children, not the whole work; whole works only (Robert, 1 Dec 2026)",
-    "tr-fr-le-livre-de-feridoun-et-de-minoutchehr-from-le-livre-des-roi": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "tr-en-masnavi-i-ma-navi-abridged": "an abridgement, not the whole work; whole works only (Robert, 1 Dec 2026)",
-    "tr-en-joseph-and-zuleika": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
     # Excerpts of one long poem (coordinator for Robert, 1 Dec 2026).
     "tr-pl-moallaka-imrulkaisa": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
     "tr-pl-moallaka-tarafy": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
     "tr-pl-moallaka-antara": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
     # Excerpts by design (Robert, 1 Dec 2026: "Only whole works, so we leave them out").
     "tr-pl-moallaka-lebida-urywek": "an excerpt (urywek) of Labid's ode, not the whole work; whole works only (Robert, 1 Dec 2026)",
-    "tr-pl-gulistan-fragmenty-obraz-literatury-powszechnej": "fragments of the Gulistan, not the whole work; whole works only (Robert, 1 Dec 2026)",
-    "tr-pl-gulistan-ogr-d-r-any-fragmenty-dywan-wschodni": "fragments of the Gulistan, not the whole work; whole works only (Robert, 1 Dec 2026)",
     # Taken out at review (commit dcdb9d02, 1 Dec 2026): incomplete on Wikisource.
     "tr-en-poems-from-the-divan-of-hafiz": "incomplete: only 274 words of Gertrude Bell's book came down",
     "tr-fr-les-prol-gom-nes-d-ibn-khaldoun": "incomplete: only a small part of de Slane's three volumes came down",

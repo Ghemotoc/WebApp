@@ -574,26 +574,7 @@ HELD_BACK = {
                                            "the reading order is unknown (printing of 1345/1354 SH: Mohl's text, d. 1876, with "
                                            "his preface translated by Jahangir Afkari, whose dates were not checked)",
     # Excerpts from single long masnavis (coordinator for Robert, 1 Dec 2026).
-    "fa-amir-khusrau-selections-from-the-masnavis": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "fa-the-alexandrine-mirror-selection": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "fa-hasht-bihisht-eight-paradises-selection": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "fa-shirin-and-khusrau-selection": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "fa-majnun-and-layla-selection": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "fa-matla-al-anwar-selection": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
     # Selections and episodes (Robert, 1 Dec 2026: whole works only).
-    "fa-amir-khusrau-selected-ghazals": "a selection, not the whole work; whole works only (Robert, 1 Dec 2026)",
-    "fa-amir-khusrau-selected-qasidas": "a selection, not the whole work; whole works only (Robert, 1 Dec 2026)",
-    "fa-the-falcon-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "fa-the-duck-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "fa-the-nightingale-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "fa-the-heron-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "fa-the-finch-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "fa-the-peacock-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "fa-the-parrot-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "fa-the-owl-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "fa-the-partridge-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "fa-the-tale-of-the-simorgh-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
-    "fa-the-homa-s-excuse-from-the-conference-of-the-birds": "excerpt of a longer work; whole works only (Robert, 1 Dec 2026)",
     # Incomplete on Wikisource: the saved contents pages list parts no one has typed in (1 Dec 2026).
     "ar-the-extraction-of-gold-or-an-overview-of-paris": "incomplete on Wikisource: 1 of 48 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
     "ar-a-tear-and-a-smile": "incomplete on Wikisource: 3 of 59 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
@@ -608,7 +589,6 @@ HELD_BACK = {
     "fa-fakhr-al-din-iraqi-ghazals": "incomplete on Wikisource: 1 of 299 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
     "fa-the-divan-of-foods-divan-e-at-emeh": "incomplete on Wikisource: 15 of 16 parts missing; complete works only for now (Robert, 1 Dec 2026); revisit Friday 4 Dec",
     "fa-the-vices-of-men-ma-ayeb-al-rejal": "incomplete on Wikisource: 42 of 81 contents entries (printed pages) are red links; complete works only for now (Robert, 1 Dec 2026)",
-    "fa-kamal-isfahani-quatrains": "only 2 quatrains are on Wikisource: a selection, not Kamal Isfahani's quatrains; selections wait for Robert's decision",
     "ar-diwan-of-al-khansa": "the 1930 printing on Wikisource also holds Hatim al-Ta'i's diwan (and an introduction); "
                              "it needs splitting by hand before al-Khansa's poems can go on their own",
 }

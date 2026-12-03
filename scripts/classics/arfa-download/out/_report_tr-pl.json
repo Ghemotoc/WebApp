@@ -13,6 +13,27 @@
    3291,
    530,
    "linked"
+  ],
+  [
+   "tr-pl-dywan-hafiz",
+   1,
+   7885,
+   1489,
+   "linked"
+  ],
+  [
+   "tr-pl-gulistan-fragmenty-obraz-literatury-powszechnej",
+   1,
+   4452,
+   699,
+   "linked"
+  ],
+  [
+   "tr-pl-gulistan-ogr-d-r-any-fragmenty-dywan-wschodni",
+   1,
+   6344,
+   1013,
+   "linked"
   ]
  ],
  "short": [
@@ -44,21 +65,6 @@
   [
    "tr-pl-kasyda-almotenabbi",
    "held back: not yet confirmed as the whole poem; not complete for now (Robert, 1 Dec 2026, 18:12 Stockholm); revisit Friday 4 Dec",
-   ""
-  ],
-  [
-   "tr-pl-dywan-hafiz",
-   "held back: a selection, not the whole work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "tr-pl-gulistan-fragmenty-obraz-literatury-powszechnej",
-   "held back: fragments of the Gulistan, not the whole work; whole works only (Robert, 1 Dec 2026)",
-   ""
-  ],
-  [
-   "tr-pl-gulistan-ogr-d-r-any-fragmenty-dywan-wschodni",
-   "held back: fragments of the Gulistan, not the whole work; whole works only (Robert, 1 Dec 2026)",
    ""
   ]
  ],
@@ -182,14 +188,41 @@
    "id": "tr-pl-kasyda-abulo-a",
    "chapter": "Kasyda (Abulołła)",
    "why": "Wikisource licence line removed"
+  },
+  {
+   "id": "tr-pl-dywan-hafiz",
+   "chapter": "I – XXI",
+   "why": "Wikisource licence line removed"
+  },
+  {
+   "id": "tr-pl-gulistan-fragmenty-obraz-literatury-powszechnej",
+   "chapter": "Gulistan (fragmenty, Obraz literatury powszechnej)",
+   "why": "Wikisource licence line removed"
+  },
+  {
+   "id": "tr-pl-gulistan-ogr-d-r-any-fragmenty-dywan-wschodni",
+   "chapter": "Gulistan: Ogród różany (fragmenty, Dywan wschodni)",
+   "why": "Wikisource licence line removed"
   }
  ],
  "summary": {
-  "built": 2,
-  "short": 9,
+  "built": 5,
+  "short": 6,
   "missing": 0,
   "rule_fails": 2,
-  "characters": 10364,
-  "words": 1613
- }
+  "characters": 29045,
+  "words": 4814
+ },
+ "contents_summary": {
+  "works_with_list": 1,
+  "parts_listed": 21,
+  "parts_missing": 0
+ },
+ "no_full_contents": [
+  "tr-pl-kasyda-asz-szanfara",
+  "tr-pl-kasyda-abulo-a",
+  "tr-pl-gulistan-fragmenty-obraz-literatury-powszechnej",
+  "tr-pl-gulistan-ogr-d-r-any-fragmenty-dywan-wschodni"
+ ],
+ "no_part_name": []
 }
