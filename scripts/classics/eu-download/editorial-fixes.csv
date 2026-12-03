@@ -6941,9 +6941,18 @@ fa-the-ruba-iyat-foroughi-and-ghani-edition,sub,1,(?s)\n\n\* \* \*\n\n.*?(?=\n\n
 fa-the-ruba-iyat-foroughi-and-ghani-edition,sub,2,(?s)\n\n\* \* \*\n\n.*?(?=\n\n### |\Z) => ,the editors' notes under the quatrains
 fa-garshaspnama,sub,17,(?m) ?ص ?[۰-۹]+$ => ,a page number of the printed edition in a heading
 fa-garshaspnama,sub,18,(?m) ?ص ?[۰-۹]+$ => ,a page number of the printed edition in a heading
-tr-ru-rustem-and-zorab,drop_work,0,,the source has lost the verse lines and carries a later editor's notes; held back until it is rebuilt
 tr-fr-le-gulistan-ou-le-rosier-du-po-te-sadi,drop_work,0,,"only Diderot's version of the opening of the Gulistan, not the whole work"
 tr-en-rub-iy-t-of-omar-khayy-m-a-paraphrase,drop,1,,the publisher's adverts
 tr-en-rub-iy-t-of-omar-khayy-m-a-paraphrase,drop,2,,the publisher's adverts
 tr-en-the-tarjum-n-al-ashw-q-a-collection-of-mystical-odes,drop_work,0,,"the source has the Arabic text and many words in the commentary only as pictures ('(Arabic characters)'); held back until it is rebuilt"
 tr-ru-rubaiyat-velichko,cut_before,0,"(?s)\A.*?\n\* \* \*\n\n",Wikisource's list of first lines above the poems
+ar-the-beauty-s-mirror,cut_from,30,وإذ نال هذا الديوان حظًّا,praise poems by other people and the printer's notice after the author's poems
+tr-en-the-book-of-the-thousand-nights-and-one-night,drop,291,,"the translator's essay on the book, not the book's text"
+tr-en-the-book-of-the-thousand-nights-and-one-night,drop,292,,"the translator's essay on the book, not the book's text"
+tr-en-the-book-of-the-thousand-nights-and-one-night,drop,293,,"the translator's essay on the book, not the book's text"
+tr-en-the-book-of-the-thousand-nights-and-one-night,drop,295,,the list of illustrations
+tr-en-tales-from-the-arabic,drop,91,,the translator's index of first lines of the verse
+tr-en-tales-from-the-arabic,drop,92,,the list of illustrations
+tr-en-tales-from-the-gulistan,drop_work,0,,"this 1928 edition leaves out Saadi's own preface, so it is not the whole Gulistan"
+tr-en-the-secrets-of-the-self,drop_work,0,,verse line numbers are run into the text and Part 8 is out of place; held back until it is rebuilt
+fa-charand-o-parand,drop_work,0,,"Dehkhoda died in 1956, after the 1955 limit"
