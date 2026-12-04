@@ -10,8 +10,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { getSupabaseClient } from '@/lib/supabase';
 
-import { fetchFeaturedStories } from '../api/featured';
-import type { ListedStory } from '../api/storyLists';
+import { fetchFeaturedStories, type FeaturedStory } from '../api/featured';
 
 import { storyListQueryKey } from './useStoryShelf';
 
@@ -20,9 +19,9 @@ import { storyListQueryKey } from './useStoryShelf';
  *
  * @returns stories: the picks this reader may see, or an empty list while loading or on failure
  */
-export function useFeaturedStories(): { stories: ListedStory[] } {
+export function useFeaturedStories(): { stories: FeaturedStory[] } {
   const { userId, isKnown } = useSession();
-  const featured = useQuery<ListedStory[]>({
+  const featured = useQuery<FeaturedStory[]>({
     queryKey: [storyListQueryKey, 'featured', userId],
     enabled: isKnown,
     queryFn: async () => {

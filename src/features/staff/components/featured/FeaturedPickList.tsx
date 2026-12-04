@@ -2,8 +2,9 @@
  * FeaturedPickList: the stories picked for Featured this week, in the band's order, with the
  * reason and Save (story S1-E5-10; criteria 3 and 7).
  *
- * Staff move a story up or down with buttons (no dragging, DoD accessibility) or take it out, then
- * say why and save. When no pick is rated All ages or 13+, a warning says younger readers and
+ * Staff move a story up or down with buttons (no dragging, DoD accessibility) or take it out, add
+ * a short note in English and Romanian under it (FeaturedNoteFields, S1-E11-52), then say why and
+ * save. When no pick is rated All ages or 13+, a warning says younger readers and
  * signed-out visitors will see an empty band (a warning, not a block). Saving an empty list
  * empties the band, which Discover then hides.
  * Who shows it: FeaturedPage. What it calls: the actions from useFeaturedPicks.
@@ -16,7 +17,9 @@ import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { Textarea } from '@/components/ui/Textarea';
 
-import type { FeaturedCandidate, FeaturedFailure } from '../../api/featured';
+import type { FeaturedCandidate, FeaturedFailure, FeaturedNote } from '../../api/featured';
+
+import { FeaturedNoteFields } from './FeaturedNoteFields';
 
 /** What the list needs. */
 export interface FeaturedPickListProps {
@@ -26,6 +29,9 @@ export interface FeaturedPickListProps {
   featuredMax: number;
   onMove: (storyId: string, step: -1 | 1) => void;
   onRemove: (storyId: string) => void;
+  /** Each pick's note and its change (S1-E11-52). */
+  noteOf: (storyId: string) => FeaturedNote;
+  onNoteChange: (storyId: string, note: FeaturedNote) => void;
   onSave: (reason: string) => void;
   isSaving: boolean;
   saveFailure: FeaturedFailure | null;
@@ -51,34 +57,42 @@ function PickRow(props: {
   const { t } = useTranslation('staff');
   const { storyId, place, count, title, list } = props;
   return (
-    <li className="flex items-center gap-2 border-b border-hairline py-2">
-      <span className="w-6 text-ink-muted">{place}.</span>
-      <span className="min-w-0 flex-1 font-semibold break-words text-ink-heading">{title}</span>
-      <button
-        type="button"
-        className={smallButton}
-        disabled={place === 1}
-        aria-label={t('featured.picks.moveUp', { title })}
-        onClick={() => list.onMove(storyId, -1)}
-      >
-        <ArrowDownIcon className="rotate-180" />
-      </button>
-      <button
-        type="button"
-        className={smallButton}
-        disabled={place === count}
-        aria-label={t('featured.picks.moveDown', { title })}
-        onClick={() => list.onMove(storyId, 1)}
-      >
-        <ArrowDownIcon />
-      </button>
-      <Button
-        variant="text"
-        onClick={() => list.onRemove(storyId)}
-        aria-label={t('featured.picks.removeLabel', { title })}
-      >
-        {t('featured.picks.remove')}
-      </Button>
+    <li className="flex flex-col gap-2 border-b border-hairline py-2">
+      <div className="flex items-center gap-2">
+        <span className="w-6 text-ink-muted">{place}.</span>
+        <span className="min-w-0 flex-1 font-semibold break-words text-ink-heading">{title}</span>
+        <button
+          type="button"
+          className={smallButton}
+          disabled={place === 1}
+          aria-label={t('featured.picks.moveUp', { title })}
+          onClick={() => list.onMove(storyId, -1)}
+        >
+          <ArrowDownIcon className="rotate-180" />
+        </button>
+        <button
+          type="button"
+          className={smallButton}
+          disabled={place === count}
+          aria-label={t('featured.picks.moveDown', { title })}
+          onClick={() => list.onMove(storyId, 1)}
+        >
+          <ArrowDownIcon />
+        </button>
+        <Button
+          variant="text"
+          onClick={() => list.onRemove(storyId)}
+          aria-label={t('featured.picks.removeLabel', { title })}
+        >
+          {t('featured.picks.remove')}
+        </Button>
+      </div>
+      <FeaturedNoteFields
+        storyId={storyId}
+        title={title}
+        note={list.noteOf(storyId)}
+        onChange={(note) => list.onNoteChange(storyId, note)}
+      />
     </li>
   );
 }

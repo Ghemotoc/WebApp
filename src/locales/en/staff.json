@@ -1801,6 +1801,16 @@
         "cannot_show": "That comment can no longer be shown, or it is already picked. The lists are up to date now.",
         "failed": "Something went wrong. Try again."
       }
+    },
+    "note": {
+      "toggle": "Note",
+      "toggleLabel": "Note for {{title}}",
+      "hint": "Up to 140 characters, shown under the story on Read as our note. Our words, never the writer’s. Leave a language empty for no note in it.",
+      "label": {
+        "en": "Note in English",
+        "ro": "Note in Romanian"
+      },
+      "counter": "{{count}} of {{limit}} characters"
     }
   },
   "menuGroups": {

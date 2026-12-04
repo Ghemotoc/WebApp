@@ -97,6 +97,8 @@ function FeaturedBody({
         featuredMax={data.featuredMax}
         onMove={state.move}
         onRemove={state.toggle}
+        noteOf={state.noteOf}
+        onNoteChange={state.setNote}
         onSave={state.save}
         isSaving={state.isSaving}
         saveFailure={state.saveFailure}

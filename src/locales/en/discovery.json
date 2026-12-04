@@ -148,7 +148,8 @@
     "addToLibrary": "Add to library",
     "inLibrary": "In library",
     "addFailed": "That didn’t save. Check your connection and try again.",
-    "chapters_few": "{{count}} chapters"
+    "chapters_few": "{{count}} chapters",
+    "ourNote": "Our note:"
   },
   "writersToFollow": {
     "title": "Writers to follow this week",

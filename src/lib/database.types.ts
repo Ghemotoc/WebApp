@@ -4081,6 +4081,8 @@ export type Database = {
         Row: {
           created_at: string;
           id: string;
+          note_en: string | null;
+          note_ro: string | null;
           position: number;
           removed_at: string | null;
           story_id: string;
@@ -4091,6 +4093,8 @@ export type Database = {
         Insert: {
           created_at?: string;
           id?: string;
+          note_en?: string | null;
+          note_ro?: string | null;
           position: number;
           removed_at?: string | null;
           story_id: string;
@@ -4100,6 +4104,8 @@ export type Database = {
         Update: {
           created_at?: string;
           id?: string;
+          note_en?: string | null;
+          note_ro?: string | null;
           position?: number;
           removed_at?: string | null;
           story_id?: string;
@@ -12704,6 +12710,7 @@ export type Database = {
         };
         Returns: Json;
       };
+      admin_featured_notes: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_find_accounts: {
         Args: { search_text: string };
         Returns: {
@@ -13462,7 +13469,7 @@ export type Database = {
         Returns: boolean;
       };
       admin_set_featured_picks: {
-        Args: { reason: string; story_ids: string[] };
+        Args: { notes?: Json; reason: string; story_ids: string[] };
         Returns: undefined;
       };
       admin_set_flag: { Args: { flag_key: string; turn_on: boolean }; Returns: boolean };
@@ -15874,6 +15881,11 @@ export type Database = {
         }[];
       };
       featured_ineligible_reason: { Args: { target_story_id: string }; Returns: string };
+      featured_note_text: {
+        Args: { language_code: string; notes: Json; story_id: string };
+        Returns: string;
+      };
+      featured_notes_now: { Args: Record<PropertyKey, never>; Returns: Json };
       featured_stories_now: { Args: Record<PropertyKey, never>; Returns: Json };
       fill_ad_slot: {
         Args: {
