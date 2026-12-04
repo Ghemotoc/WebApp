@@ -34,6 +34,8 @@
  * GET /u/… (server/profile-head.ts, GROWTH-3: a profile's search and share tags, the same way).
  * GET /spaces/<slug>… and /forums/space-<slug>/… (server/space-head.ts, GROWTH-4: noindex unless
  *   the space is fully public).
+ * GET /discover and GET /forums (server/app-page-head.ts, SEO-FIX-2: the two pages' search and share
+ *   tags, from the locale files).
  * GET / and GET /help/… (server/website-head.ts, S1-E11-37: the home page's and help pages' search
  * and share tags, the same way; the country is LOCAL_FAKE_COUNTRY or the X-Fake-Country header).
  * GET /sitemap.xml and GET /robots.txt (server/sitemap.ts, S1-E11-38), from the local Supabase.
@@ -66,6 +68,8 @@ import { handleEmbed } from './embeds.ts';
 import { oembedLookup } from './embeds/oembed.ts';
 import { fetchLandingPreview, handleLandingLink, parseLandingAddress } from './landing-preview.ts';
 import { fetchProfileHead, handleProfilePage, parseProfileAddress } from './profile-head.ts';
+import { handleAppPage, parseAppPageAddress } from './app-page-head.ts';
+import { fetchChapterBody } from './chapter-text-html.ts';
 import { fetchSpaceSearchable, handleSpacePage, parseSpaceAddress } from './space-head.ts';
 import { fetchLinkPreview, handleSharedLink, parseSharedAddress } from './link-preview.ts';
 import { databaseSitemapHost, handleSitemapFiles, sitemapPageFrom } from './sitemap.ts';
@@ -181,6 +185,10 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
           request.headers.get('X-Fake-Country') ?? process.env.LOCAL_FAKE_COUNTRY ?? 'RO',
       });
     }
+    // Discover and the forums' list have search and share tags of their own (SEO-FIX-2).
+    if (parseAppPageAddress(new URL(request.url).pathname) !== null) {
+      return handleAppPage(request, { fetchIndexHtml });
+    }
     // A member's profile at /u/<handle> has search and share tags of its own (GROWTH-3).
     if (parseProfileAddress(new URL(request.url).pathname) !== null) {
       return handleProfilePage(request, {
@@ -205,6 +213,8 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
     return handleSharedLink(request, {
       fetchIndexHtml,
       findPreview: (address) => fetchLinkPreview(settings, address),
+      // A classic's chapter text in the first HTML, as on Cloudflare (SEO-FIX-2).
+      findChapterBody: (address) => fetchChapterBody(settings, address),
     });
   };
 }
@@ -216,6 +226,7 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
  *
  * @param url - the request's address
  * @returns true for /s/…, /c/<name>, /u/<handle> (GROWTH-3), a space's page or thread (GROWTH-4),
+ *   /discover and /forums (SEO-FIX-2),
  *   / and /help/<address>, and for the
  *   home and help pages with a country and language in front ("/se/sv/help/<address>", LOCALISE-1)
  */
@@ -226,6 +237,7 @@ function isPreviewAddress(url: string | undefined): boolean {
     parseLandingAddress(pathname) !== null ||
     parseProfileAddress(pathname) !== null ||
     parseSpaceAddress(pathname) !== null ||
+    parseAppPageAddress(pathname) !== null ||
     parseWebsiteAddress(pathname) !== null
   );
 }
