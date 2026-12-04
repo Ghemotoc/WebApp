@@ -10,6 +10,10 @@ Format when sent: a user story (As a, I want, so that), Given/When/Then criteria
 
 ## Sent
 
+### Sent 4 Dec 2026 (doc "Product: feature ideas", by category; Notion skipped, deleted 27 Nov)
+
+13 ideas, IDEA-20261204-1 to 13: line numbers in long poems and plays, a free volunteer recording of a classic, coming this week from stories I follow, classics by prize-winning writers, keep writing offline, volunteer first readers for new adult writers, explain notifications before the phone asks, unsend a private message within two minutes, first posts from new members wait for a moderator, a lesson pack with each school-list classic, report an ad and see why it showed, dictate a chapter with the device's voice typing, Irish, Welsh and Māori letters in the letter bar.
+
 ### Sent 1 Dec 2026 (doc "Product: feature ideas", by category; Notion skipped, deleted 27 Nov)
 
 10 ideas, IDEA-20261201-1 to 10: a sleep timer for read-aloud, readers' choice of the year, scene cards to reorder a chapter, how my story compares with similar stories, read receipts off by default, a shared lore page in a space, an exit ticket after a class reading, an email on a new-device sign-in, a plain-language interface, a Ukrainian interface for Romania and Moldova.
