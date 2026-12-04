@@ -57,14 +57,19 @@
 }
 
 /*
- * Type styles (the simplified design, Robert, 20 Nov 2026, bundle CALM-1; fixed by the design
- * books, Robert, approved 23 Nov 2026, 13:25 UTC): one short scale, and no other sizes. Member
- * screens never type a size of their own (text-[15px], text-sm): src/test/designRules.test.ts
- * fails the build when one does. Weights: Inter 400 and 600 only, Funnel Display 700 only.
- *   type-display     Funnel Display 48/52, 700: the one page title on wide screens
- *   type-title       Funnel Display 32/38, 700: a story's title; page titles on phones
- *   type-heading     Funnel Display 24/30, 700: section headings, with no eyebrow above them
- *   type-subheading  Funnel Display 20/26, 700: card, bookshelf, sheet and dialog titles
+ * Type styles (the new look, NEWLOOK-1a; Rules › Type of the handover doc linked in
+ * design/README.md, approved by Robert, 4 Dec 2026). They replace the design books' scale of
+ * 23 Nov 2026: headings are Literata 600 (Funnel Display 700 is kept only for the wordmark, the
+ * `wordmark` utility below), everything else Inter. Member screens never type a size of their own
+ * (text-[15px], text-sm): src/test/designRules.test.ts fails the build when one does.
+ *   type-display-1   Literata 72/72, 600, -0.03em: the landing hero's big line
+ *   type-display-2   Literata 56/60, 600, -0.02em: a hero on an inner landing page
+ *   type-display     Literata 48/52, 600, -0.02em: the one page title on wide screens (d-3)
+ *   type-title       Literata 34/38, 600: a story's title; page titles on phones (h-1)
+ *   type-h2          Literata 28/34, 600: a big section heading (h-2)
+ *   type-heading     Literata 24/30, 600: section headings (h-3)
+ *   type-subheading  Literata 20/26, 600: card, bookshelf, sheet and dialog titles (h-4)
+ *   type-lead        Inter 18/30, 400: the line under a hero or page title
  *   type-long        Inter 17/28, 400: text people read for more than a few lines (forum posts,
  *                    long comments, the story blurb, Help, Legal, question answers)
  *   type-body        Inter 15/24, 400: interface text, short blurbs, comments
@@ -72,26 +77,54 @@
  *   type-meta        Inter 13/18, 400, in the muted text colour: meta lines, captions, times
  *   type-kicker      Inter 12/16, 600, capitals, 0.18em: at most one per page, in the kicker colour
  *   type-reading     Literata 20/34, 400 (17/28 on phones): story text
- * As in the design system, the four heading styles take the heading colour, meta the muted
- * colour (--body) and the kicker the eyebrow colour. They come first in the stylesheet, so a
- * colour, font, weight or line-height class on the same element still wins over them.
- * The kicker's capitals come from CSS only: the locale text stays in sentence case and screen
- * readers read the words as written.
+ * Weights: Inter 400 and 600, Literata 400 and 600, Funnel Display 700 (the wordmark only). The
+ * `font-bold` class draws 600 in the new look (--font-weight-bold in tokens.css), so the headings
+ * that still carry it stay at Literata 600 until their page bundle tidies the class away.
+ * The heading styles take the heading colour, meta the muted colour (--body) and the kicker the
+ * eyebrow colour. They come first in the stylesheet, so a colour, font, weight or line-height
+ * class on the same element still wins over them. The kicker's capitals come from CSS only.
  */
+@utility type-display-1 {
+  font-family: var(--font-heading);
+  font-size: 72px;
+  line-height: 72px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--heading);
+}
+
+@utility type-display-2 {
+  font-family: var(--font-heading);
+  font-size: 56px;
+  line-height: 60px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--heading);
+}
+
 @utility type-display {
   font-family: var(--font-heading);
   font-size: 48px;
   line-height: 52px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--heading);
 }
 
 @utility type-title {
   font-family: var(--font-heading);
-  font-size: 32px;
+  font-size: 34px;
   line-height: 38px;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--heading);
+}
+
+@utility type-h2 {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--heading);
 }
@@ -100,7 +133,7 @@
   font-family: var(--font-heading);
   font-size: 24px;
   line-height: 30px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0;
   color: var(--heading);
 }
@@ -109,9 +142,30 @@
   font-family: var(--font-heading);
   font-size: 20px;
   line-height: 26px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0;
   color: var(--heading);
+}
+
+@utility type-lead {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 30px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/*
+ * The wordmark (NEWLOOK-1a, Rules › Type): the product name beside the logo, the one place
+ * Funnel Display 700 is left, at 20/24. BrandMark's Wordmark uses it, so the name keeps its own
+ * type whatever heading style the link around it carries.
+ */
+@utility wordmark {
+  font-family: var(--font-wordmark);
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 @utility type-long {
@@ -374,19 +428,17 @@
 }
 
 /*
- * Buttons (bundle G3 COMPONENTS; flattened in bundle CALM-2, the simplified design: Robert picked
- * the soft tint look on 20 Nov 2026, 10:07 to 10:18 UTC; design/simplified-system/components/
- * Button/README.md). Three kinds, and one main button on a screen:
- * - button-main is the one next step (Publish, Continue): a flat fill of the theme accent (plum
- *   #48125D in Lilac mist, Valentino #7B3A91 at night), --on-plum text, no sheen, rim or coloured shadow;
- *   hover, press and the current page take --plum-hover-from and -to (violet #672786 by day).
- * - button-glass is the quiet button (Follow, Share, Add to a bookshelf): the --tint fill with no
- *   edge, no blur and no shadow, --ink text; --border on hover. Its label (13.7:1) carries it,
- *   as WCAG 1.4.11 allows for a button named by its text.
+ * Buttons (bundle G3 COMPONENTS; flattened in CALM-2; the new look, NEWLOOK-1a, Rules ›
+ * Components). Three kinds, and one main button on a view:
+ * - button-main is the one next step (Publish, Continue, Join free): raspberry #BA1650 with white
+ *   words in every theme, day and night; hover, press and the current page take the pressed
+ *   raspberry (--plum-hover-to: #8F0F3D by day, #D0245F at night). No sheen, rim or shadow.
+ * - button-glass is the quiet button (Follow, Share, Add to a bookshelf): the white field fill,
+ *   the 3:1 control edge and Revolver words; the lilac tint on hover.
  * - The text button lives in buttonStyles.ts ('text' variant): ink, underlined.
- * Both keep a transparent 1 px border so a button's size does not change from the old look, press
- * to 98 % (120 ms; reduce motion turns it off) and leave disabled buttons as they are for now
- * ("never greyed out" is on hold). Button.tsx uses these, and so do links drawn as buttons, so the
+ * Every button is a 12 px rounded rectangle (rounded-field, buttonStyles.ts): no pills. Both
+ * keep a 1 px border so a button's size never changes between the two, press to 98 % (120 ms;
+ * reduce motion turns it off). Button.tsx uses these, and so do links drawn as buttons, so the
  * look changes in this one place.
  */
 @utility button-main {
@@ -397,8 +449,8 @@
   border: 1px solid transparent;
   box-shadow: none;
   transition: transform 120ms ease-out;
-  /* Hover, press and the current page turn deep plum into the brighter plum (Robert, 11 Nov 2026;
-     kept by CALM-2); every other theme takes its button colour with 18% black (tokens.css). */
+  /* Hover, press and the current page take the pressed raspberry (NEWLOOK-1a); the five older
+     looks still use their own button colour with 18% black (tokens.css). */
   /* The label keeps its colour on hover: a link drawn as a button would otherwise take the
      link hover colour (flat themes bundle, part 2). */
   &:hover,
@@ -456,11 +508,17 @@
   }
 }
 
+/*
+ * The quiet button in the new look (NEWLOOK-1a, Rules › Components): the white field fill
+ * (#141416 at night) with the 3:1 control edge and Revolver words (white at night); the lilac
+ * tint on hover. Pressed, it turns Revolver with white words (violet #7B3A91 at night), through
+ * --quiet-pressed-*. The name stays button-glass so every caller takes the new look at once.
+ */
 @utility button-glass {
-  background-color: var(--tint);
+  background-color: var(--field);
   background-image: none;
-  color: var(--ink);
-  border: 1px solid transparent;
+  color: var(--heading);
+  border: 1px solid var(--control-border);
   box-shadow: none;
   /* The text colour moves with the fill, so turning Follow into Following never flashes pale
      text on the pale tint mid-way (CALM-1b). */
@@ -470,8 +528,8 @@
     color 120ms ease-out;
   /* The label stays ink on hover, also on a link drawn as a quiet button (flat themes, part 2). */
   &:hover {
-    background-color: var(--border);
-    color: var(--ink);
+    background-color: var(--tint);
+    color: var(--heading);
   }
   &:active {
     transform: scale(0.98);
@@ -479,7 +537,7 @@
   &:disabled,
   &[aria-disabled='true'] {
     transform: none;
-    background-color: var(--tint);
+    background-color: var(--field);
   }
   /* Pressed (aria-pressed="true", such as Follow turned into Following) reverses the quiet button:
      the theme's main fill with --on-plum text, so the state reads without colour alone (the label
@@ -490,6 +548,7 @@
     background-color: var(--quiet-pressed-bg, var(--plum-to));
     background-image: none;
     color: var(--quiet-pressed-text, var(--on-plum));
+    border-color: var(--quiet-pressed-bg, var(--plum-to));
     box-shadow: none;
   }
   &[aria-pressed='true']:hover {
@@ -620,14 +679,16 @@
   }
 
   /*
-   * One visible focus ring for everything: 3 px solid with a 6 px soft halo around it, so it shows
-   * on glass, on the blobs and on dark buttons alike (handoff, Texture, focus and motion). Plum by
-   * day, near-white at night (WCAG 2.2, 2.4.7 and 2.4.13).
+   * One visible focus ring for everything (NEWLOOK-1a, Rules › Components; Robert, 4 Dec 2026,
+   * 21:14 UTC: keyboard only, never on a click or tap): 2 px in --focus-ring (Revolver by day,
+   * white at night) with a 2 px gap in the page colour (--focus-halo) between it and the control,
+   * so it shows on raspberry buttons and white fields alike. :focus-visible is what the browser
+   * shows for the keyboard; a mouse click on a button draws nothing (WCAG 2.2, 2.4.7 and 2.4.13).
    */
   :focus-visible {
-    outline: 3px solid var(--focus-ring);
-    outline-offset: 3px;
-    box-shadow: 0 0 0 6px var(--focus-halo);
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--focus-halo);
   }
 
   /*
@@ -713,17 +774,16 @@ dialog.bg-surface,
 }
 
 /*
- * The page title (".h1" of the liquid glass boards, bundle G8), now on the design books' type scale
- * (user stories Section 1, story 0.1; Robert, 23 Nov 2026): the title style, Funnel Display 32/38,
- * on phones and tablets, and the display style, 48/52, from 1024 px. It was 40 to 72 px before;
- * the look rules allow no other sizes.
+ * The page title (".h1" of the liquid glass boards, bundle G8), on the new look's scale
+ * (NEWLOOK-1a, Rules › Type): Literata 600, the title style 34/38 on phones and tablets and the
+ * display style 48/52 from 1024 px.
  */
 @utility page-title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 32px;
+  font-size: 34px;
   line-height: 38px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--heading);
   overflow-wrap: break-word;

@@ -1,13 +1,13 @@
 /**
- * glass-like-website: guards the liquid glass that GLASS-2 copied from the main website
- * (Robert, 11 Nov 2026: "check the Engage Grow Hub and replicate").
+ * glass-like-website: began as the guard of the liquid glass GLASS-2 copied from the main
+ * website (Robert, 11 Nov 2026); since the new look (NEWLOOK-1a, approved by Robert, 4 Dec 2026)
+ * it guards that the glass is gone and the new look's buttons stay as drawn.
  *
  * It reads the two style files as text and checks the rules a later change could quietly drop:
- * the main look's plum action buttons with cream text (flat plum #48125D since the simplified
- * design, Robert, 20 Nov 2026; bundle CALM-1; drawn flat with no sheen and the quiet button as the
- * tint since CALM-2), a lighter hover and press colour in every look, the nav bars as the one
- * blurred glass left (the flat themes bundle, Robert, 23 Nov 2026: no glass except nav bars), the
- * coloured bands flat, and the staff area kept flat. Colour contrast itself is tested in token-contrast.test.ts.
+ * the main look's raspberry main button #BA1650 with white words and its pressed #8F0F3D, a hover
+ * and press colour in every look, the quiet button white with the control edge, nothing blurred
+ * anywhere (the nav bars lost their frosting in the new look), the coloured bands flat, and the
+ * staff area kept flat. Colour contrast itself is tested in token-contrast.test.ts.
  * Who runs it: Vitest (npm test). What it reads: src/styles/tokens.css, src/styles/index.css and
  * every component file under src/ (for a blur of its own).
  */
@@ -43,13 +43,20 @@ function blockAfter(css: string, selectorStart: string): string {
 }
 
 describe('the main website glass on this app (GLASS-2)', () => {
-  it("gives the main look's action buttons one flat plum and pure white text", () => {
+  it("gives the main look's main button one flat raspberry and pure white words", () => {
     const mainLook = blockAfter(tokensCss, ':root,');
-    // Robert, 20 Nov 2026: flat plum #48125D, replacing the 11 Nov Revolver #2A0E33 (CALM-1).
-    expect(mainLook).toContain('--plum-from: #48125d;');
-    expect(mainLook).toContain('--plum-to: #48125d;');
+    // The new look (NEWLOOK-1a, Rules › Colours): raspberry #BA1650, pressed #8F0F3D; it replaces
+    // the flat plum #48125D of 20 Nov 2026 (CALM-1).
+    expect(mainLook).toContain('--plum-from: #ba1650;');
+    expect(mainLook).toContain('--plum-to: #ba1650;');
     expect(mainLook).toContain('--on-plum: #ffffff;');
-    expect(mainLook).toContain('--plum-hover-from: #672786;');
+    expect(mainLook).toContain('--plum-hover-from: #8f0f3d;');
+  });
+
+  it('keeps the raspberry main button at night, pressed #D0245F', () => {
+    const nightLook = blockAfter(tokensCss, "[data-theme='night'] {");
+    expect(nightLook).toContain('--plum-to: #ba1650;');
+    expect(nightLook).toContain('--plum-hover-to: #d0245f;');
   });
 
   it('writes every text on a dark fill in pure white, day and night', () => {
@@ -80,35 +87,38 @@ describe('the main website glass on this app (GLASS-2)', () => {
     expect(mainButton).toContain('background-image: none;');
   });
 
-  it('draws the main button flat and the quiet button as the tint with no edge (CALM-2)', () => {
-    // Robert, 20 Nov 2026, 10:07 to 10:18 UTC: no sheen, rim or coloured shadow on the main
-    // button; the quiet button has no edge, blur or shadow.
+  it('draws the main button flat and the quiet button white with the control edge', () => {
+    // No sheen, rim or coloured shadow on the main button (CALM-2); the quiet button is the white
+    // field fill with the 3:1 control edge and Revolver words (NEWLOOK-1a, Rules › Components).
     const mainButton = blockAfter(indexCss, '@utility button-main');
     expect(mainButton).not.toContain('var(--lg-dark-sheen)');
     expect(mainButton).toContain('box-shadow: none;');
     const quietButton = blockAfter(indexCss, '@utility button-glass');
-    expect(quietButton).toContain('background-color: var(--tint);');
+    expect(quietButton).toContain('background-color: var(--field);');
+    expect(quietButton).toContain('border: 1px solid var(--control-border);');
     expect(quietButton).toContain('box-shadow: none;');
   });
 
-  it('draws the floating bars as the website navbar island: blurred near-solid glass', () => {
+  it('draws the floating bars as one flat colour, the matte lilac top bar by day', () => {
     const floatingBar = blockAfter(indexCss, '@utility glass-float');
-    // Lilac mist by day paints its Isabelline bar through --nav-bar-bg (CALM-1c, Robert, 26 Nov
-    // 2026); every other look keeps the near-white glass of --lg-float-bg.
+    // The main look by day paints the lilac bar through --nav-bar-bg (NEWLOOK-1a); every other
+    // look keeps --lg-float-bg. The blur reads --nav-blur, which is none in every member set.
     expect(floatingBar).toContain('background-image: var(--nav-bar-bg, var(--lg-float-bg));');
     expect(floatingBar).toContain('backdrop-filter: var(--nav-blur);');
+    expect(tokensCss).toContain('--nav-bar-bg: linear-gradient(#f6f2fa, #f6f2fa);');
   });
 
-  it('blurs nothing but the nav bars (no glass except nav bars, Robert, 23 Nov 2026)', () => {
-    // Every blur in the style sheet is either none or the nav bars' own frosting.
+  it('blurs nothing at all: the nav bars lost their frosting in the new look', () => {
+    // Every blur in the style sheet is none or the nav blur, and the nav blur is none.
     const blurs = [...indexCss.matchAll(/(?<!-)backdrop-filter:\s*([^;]+);/g)].map(
       (match) => match[1],
     );
     expect(blurs.filter((value) => value !== 'none' && value !== 'var(--nav-blur)')).toEqual([]);
-    // Boxes never blur by day; the nav bars do.
     const dayBlock = blockAfter(tokensCss, "[data-theme='light'] {");
     expect(dayBlock).toContain('--lg-blur: none;');
-    expect(dayBlock).toContain('--nav-blur: blur(24px) saturate(180%);');
+    expect(dayBlock).toContain('--nav-blur: none;');
+    const nightBlock = blockAfter(tokensCss, "[data-theme='night'] {");
+    expect(nightBlock).toContain('--nav-blur: none;');
     // No component asks for a blur of its own.
     expect(componentSources.filter(({ source }) => /backdrop-blur-\[/.test(source))).toEqual([]);
   });

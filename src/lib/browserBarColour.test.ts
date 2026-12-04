@@ -130,9 +130,10 @@ describe('the bars follow every change of the page colour', () => {
     expect(metas[0].content).toBe(pageColours.lilacDay);
   });
 
-  it('follows the look the member picks', () => {
+  it('keeps the main look page colour while the look picker is off (NEWLOOK-1a)', () => {
+    // A member who picked Peach sorbet sees the main look until the new themes come.
     applyLook('sorbet');
-    expect(metas[1].content).toBe(pageColours.sorbetDay);
+    expect(metas[1].content).toBe(pageColours.lilacDay);
   });
 
   it('follows high contrast when it is turned on and off', () => {

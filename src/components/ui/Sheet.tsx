@@ -3,8 +3,9 @@
  * handover Step 2, Sheets).
  *
  * The rules (the simplified design, Robert, 20 Nov 2026):
- *   - Glass (surface-glass with the lg-blur, the glass rim and shadow-popover), radius-card
- *     corners, the title in the subheading type and a Close × at the top right.
+ *   - The one solid box surface with the dialog shadow and 20 px corners (the new look,
+ *     NEWLOOK-1a, Rules › Components: dialogs 20 px, shadow-dialog), the title in the
+ *     subheading type and a Close × at the top right.
  *   - Its rows are split by hairlines (divide-y divide-border on the list inside it).
  *   - On phones (under 600 px) it rises from the bottom edge, full width, with square bottom
  *     corners; on wider screens it sits beside the page, at the right, 400 px wide. With
@@ -42,12 +43,12 @@ export interface SheetProps {
  */
 const sharedClasses = [
   'box-surface m-0 max-h-[85vh] w-full max-w-none overflow-y-auto',
-  'p-0 text-ink-muted shadow-popover',
+  'p-0 text-ink-muted shadow-dialog',
   'backdrop:bg-black/30',
   // Phones: a bottom sheet, its top corners rounded.
-  'top-auto bottom-0 rounded-t-card rounded-b-none',
+  'top-auto bottom-0 rounded-t-dialog rounded-b-none',
   // From 600 px: all four corners rounded, only as tall as its content.
-  'min-[600px]:bottom-0 min-[600px]:top-0 min-[600px]:my-auto min-[600px]:h-fit min-[600px]:rounded-card',
+  'min-[600px]:bottom-0 min-[600px]:top-0 min-[600px]:my-auto min-[600px]:h-fit min-[600px]:rounded-dialog',
 ].join(' ');
 
 /** From 600 px: beside the page at the right, 400 px wide (side), or centred, 520 px (centre). */

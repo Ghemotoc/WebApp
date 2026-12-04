@@ -84,6 +84,9 @@ function useBubbleBox(pickedIndex: number) {
   return { trackRef, box };
 }
 
+/** The white bubble behind the picked option: a 12 px rounded rectangle (NEWLOOK-1a). */
+const bubbleClass = 'segmented-bubble absolute rounded-field';
+
 /**
  * How the track lays out its segments.
  *
@@ -94,7 +97,7 @@ function useBubbleBox(pickedIndex: number) {
 function trackLayoutClass(isFullWidth: boolean, hasFixedColumns: boolean): string {
   if (hasFixedColumns) return 'inline-grid self-start';
   if (isFullWidth) return 'grid';
-  return 'grid sm:inline-flex sm:self-start sm:rounded-full';
+  return 'grid sm:inline-flex sm:self-start sm:rounded-field';
 }
 
 /**
@@ -141,7 +144,7 @@ export function SegmentedControl<Value extends string>({
         )}
       >
         {box !== null && pickedIndex >= 0 && (
-          <span aria-hidden="true" className="segmented-bubble absolute rounded-full" style={box} />
+          <span aria-hidden="true" className={bubbleClass} style={box} />
         )}
         {options.map((option) => {
           const isPicked = option.value === value;
@@ -151,7 +154,7 @@ export function SegmentedControl<Value extends string>({
               {...languageAttributes(option.lang)}
               data-segment
               className={cn(
-                'relative z-[1] inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full px-2 text-center type-body leading-tight text-ink sm:px-4',
+                'relative z-[1] inline-flex min-h-11 cursor-pointer items-center justify-center rounded-field px-2 text-center type-body leading-tight text-ink sm:px-4',
                 'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--focus-ring)',
                 isPicked ? 'font-semibold' : 'font-normal',
               )}

@@ -125,7 +125,7 @@ test.describe('Settings › Appearance: High contrast (CONTRAST-1)', () => {
     await otherDevice.context().close();
   });
 
-  test('the picked theme stays in high contrast, as its deep accent', async ({ browser }) => {
+  test('the main look stays in high contrast, as its deep accent', async ({ browser }) => {
     const page = await openAsWriter(browser, '/settings#appearance');
     await page.getByRole('switch', { name: 'High contrast' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-contrast', 'more');
@@ -133,23 +133,13 @@ test.describe('Settings › Appearance: High contrast (CONTRAST-1)', () => {
     // Lilac mist: the deep plum.
     expect(await rootToken(page, '--primary')).toBe('rgb(42, 14, 51)');
 
-    // Peach sorbet: its deep coral, on a white page (not the peach one).
-    await page.getByText('Peach sorbet', { exact: true }).click();
-    await expect(page.locator('html')).toHaveAttribute('data-look', 'sorbet');
-    await expect(page.getByRole('radio', { name: 'Peach sorbet' })).toBeChecked();
-    expect(await rootToken(page, '--paper')).toBe('rgb(255, 255, 255)');
-    expect(await rootToken(page, '--primary')).toBe('rgb(107, 29, 18)');
-    expect(await rootToken(page, '--link')).toBe('rgb(107, 29, 18)');
-    const logoColour = await page
-      .getByRole('banner')
-      .locator('[data-brand-emblem]')
-      .evaluate((emblem) => getComputedStyle(emblem).backgroundColor);
-    expect(logoColour).toBe('rgb(107, 29, 18)');
+    // The other looks wait for Robert's new themes (NEWLOOK-1a): no theme tiles to pick.
+    await expect(page.getByRole('radio', { name: 'Peach sorbet' })).toHaveCount(0);
 
-    // Switched off again, the peach page is back.
+    // Switched off again, the white page of the new look is back.
     await page.getByRole('switch', { name: 'High contrast' }).click();
     await expect(page.locator('html')).not.toHaveAttribute('data-contrast');
-    expect(await rootToken(page, '--paper')).toBe('rgb(253, 238, 231)');
+    expect(await rootToken(page, '--paper')).toBe('rgb(255, 255, 255)');
     await page.context().close();
   });
 

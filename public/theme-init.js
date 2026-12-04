@@ -39,7 +39,12 @@
   // uses it by day; night mode is the same with every look (bundle G2). A seasonal look stored
   // before they were removed (flat themes bundle) falls back to Lilac mist here, and the app then
   // shows the member's own theme.
-  const looks = ['lilac', 'sorbet', 'seaglass', 'pistachio', 'candy', 'tmc'];
+  // While the look picker is off (NEWLOOK-1a, isLookPickerOn in src/lib/looks.ts) only the main
+  // look is drawn, so an older stored look never flashes before the app takes over.
+  const isLookPickerOn = false;
+  const looks = isLookPickerOn
+    ? ['lilac', 'sorbet', 'seaglass', 'pistachio', 'candy', 'tmc']
+    : ['lilac'];
   let look = 'lilac';
   try {
     const storedLook = window.localStorage.getItem('theme-shown-look');

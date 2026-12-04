@@ -169,7 +169,7 @@ export function Select({
           aria-invalid={isInvalid || undefined}
           onChange={handleChange}
           className={cn(
-            'w-auto max-w-full cursor-pointer appearance-none text-ellipsis rounded-field in-data-[area=staff]:rounded-full border border-control-border bg-surface pr-9 font-body font-semibold text-ink',
+            'w-auto max-w-full cursor-pointer appearance-none text-ellipsis rounded-field in-data-[area=staff]:rounded-full border border-control-border bg-field pr-9 font-body font-semibold text-ink',
             // Step: the height and type for the size (the footer's small one, or the usual 44 px).
             selectSizeClasses[size],
           )}

@@ -197,10 +197,53 @@ const interfacePairs: ContrastPair[] = [
   },
 ];
 
+/**
+ * The new look's own pairs (NEWLOOK-1a, Rules › Colours and Components): the quiet button and
+ * fields on their white fill (#141416 at night), the matte top bar, the pressed states, links on
+ * a box and text on the card inside a box.
+ */
+const newLookPairs: ContrastPair[] = [
+  { foreground: 'heading', background: 'field', minimumRatio: 4.5, usedFor: 'quiet button words' },
+  { foreground: 'ink', background: 'field', minimumRatio: 4.5, usedFor: 'text typed in a field' },
+  {
+    foreground: 'control-border',
+    background: 'field',
+    minimumRatio: 3,
+    usedFor: 'quiet button and field edge on its own fill',
+  },
+  { foreground: 'heading', background: 'nav-glass', minimumRatio: 4.5, usedFor: 'top bar links' },
+  {
+    foreground: 'on-plum',
+    background: 'plum-hover-to',
+    minimumRatio: 4.5,
+    usedFor: 'main button words when pressed',
+  },
+  {
+    foreground: 'quiet-pressed-text',
+    background: 'quiet-pressed-bg',
+    minimumRatio: 4.5,
+    usedFor: 'pressed quiet button and selected chip',
+  },
+  { foreground: 'link', background: 'surface-box', minimumRatio: 4.5, usedFor: 'links in a box' },
+  {
+    foreground: 'ink',
+    background: 'surface-box-inner',
+    minimumRatio: 4.5,
+    usedFor: 'text on a card inside a box',
+  },
+  {
+    foreground: 'body',
+    background: 'surface-box-inner',
+    minimumRatio: 4.5,
+    usedFor: 'meta text on a card inside a box',
+  },
+];
+
 /** All pairs, checked in both themes. */
 export const contrastPairs: ContrastPair[] = [
   ...textPairs,
   ...tintedPairs,
   ...bandPairs,
   ...interfacePairs,
+  ...newLookPairs,
 ];

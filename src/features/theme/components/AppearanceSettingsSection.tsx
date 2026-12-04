@@ -21,6 +21,7 @@
  */
 
 import { Eyebrow } from '@/components/ui/Eyebrow';
+import { isLookPickerOn } from '@/lib/looks';
 
 import { useAppearanceTranslation } from '../registerAppearanceTranslations';
 import { useAppearance, type AppearanceSaveState } from '../hooks/useAppearance';
@@ -62,7 +63,10 @@ export function AppearanceSettingsSection() {
         </h2>
         <p className="m-0 text-ink-muted">{t('intro')}</p>
       </div>
-      <LookTiles picked={appearance.look} onPick={(look) => void change({ look })} />
+      {/* The look tiles wait for Robert's new themes (NEWLOOK-1a, isLookPickerOn). */}
+      {isLookPickerOn && (
+        <LookTiles picked={appearance.look} onPick={(look) => void change({ look })} />
+      )}
       <ModeChoice picked={appearance.mode} onPick={(mode) => void change({ mode })} />
       <LessMotionRow
         isOn={appearance.isLessMotionOn}
