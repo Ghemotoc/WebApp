@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link previews: Together and classes</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="kit/ag.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@700&amp;family=Inter:wght@400;600&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="sheet" data-theme="{{theme}}">
+<div class="lp dayframe"><header class="lp-head"><p class="kicker">Link previews · Together</p><h1 class="d-3">Spaces, threads and classes</h1><p class="lead">Public spaces get a card with their name. Private spaces and classes get a card that names nothing.</p></header><div class="lp-grid"><div class="lp-item"><p class="flabel">Public space <span>· green</span></p><div class="lpc green"><div class="lp-left"><div class="lp-circle"><svg class="i" width="104" height="104" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.4.2 4 1.8 4.5 4.5"/></svg></div></div><div class="lp-txt"><div class="lp-top"><p class="lp-k">Together · public space</p><p class="lp-t">Set in Romania</p><p class="lp-l">Stories that happen in Romanian towns, and the writers who set them there.</p></div><div class="lp-foot"><div class="lp-fl">Anyone can read · members post</div><span class="lp-brand"><img src="kit/logo.svg" alt="">ghemotoc</span></div></div></div><p class="lp-alt"><b>Alt text:</b> Set in Romania, a public space on ghemotoc.</p></div><div class="lp-item"><p class="flabel">Thread in a public space <span>· green</span></p><div class="lpc green"><div class="lp-left"><div class="lp-circle"><svg class="i" width="104" height="104" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/></svg></div></div><div class="lp-txt"><div class="lp-top"><p class="lp-k">Thread in Set in Romania</p><p class="lp-t m">Which town would you set a winter story in?</p></div><div class="lp-foot"><div class="lp-fl">Together · public space</div><span class="lp-brand"><img src="kit/logo.svg" alt="">ghemotoc</span></div></div></div><p class="lp-alt"><b>Alt text:</b> Which town would you set a winter story in? A thread in Set in Romania.</p></div><div class="lp-item"><p class="flabel">Private space <span>· no name</span></p><div class="lpc box"><div class="lp-left"><div class="lp-circle"><svg class="i" width="104" height="104" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div></div><div class="lp-txt"><div class="lp-top"><p class="lp-k">Together</p><p class="lp-t">A private space</p><p class="lp-l">Members only. A member can send an invite.</p></div><div class="lp-foot"><div class="lp-fl"></div><span class="lp-brand"><img src="kit/logo.svg" alt="">ghemotoc</span></div></div></div><p class="lp-alt"><b>Alt text:</b> A private space on ghemotoc.</p></div><div class="lp-item"><p class="flabel">Class invite <span>· no names</span></p><div class="lpc pink"><div class="lp-left"><div class="lp-circle"><svg class="i" width="104" height="104" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/></svg></div></div><div class="lp-txt"><div class="lp-top"><p class="lp-k">Classes</p><p class="lp-t">A class on ghemotoc</p><p class="lp-l">Open the link and join with the code the teacher gave.</p></div><div class="lp-foot"><div class="lp-fl"></div><span class="lp-brand"><img src="kit/logo.svg" alt="">ghemotoc</span></div></div></div><p class="lp-alt"><b>Alt text:</b> A class on ghemotoc.</p></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","night"],"default":"light"},"$preview":{"width":2608,"height":1812}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Day or night comes from the Tweaks panel. Live controls in Play: each key opens or closes one thing on one frame (_d website, _t iPad, _p iPhone).
+    const v = { theme: (this.props.theme ?? 'light') === 'night' ? 'night' : 'light' };
+    // A control that shows the theme itself (Settings › Theme) reads these, so a night copy shows Night pressed.
+    v.themeday_aria = v.theme === 'night' ? 'false' : 'true'; v.themenight_aria = v.theme === 'night' ? 'true' : 'false';
+    const T = {};
+    const C = {};
+    const s = this.state || {};
+    const keys = Object.keys(T);
+    const on = (k) => (k in s ? !!s[k] : T[k].d);
+    for (const k of keys) {
+      const o = on(k);
+      v[k] = o; v[k + '_not'] = !o; v[k + '_aria'] = o ? 'true' : 'false';
+      v['t_' + k] = () => {
+        const next = {};
+        if (T[k].g) { for (const j of keys) { if (j !== k && T[j].g === T[k].g) next[j] = false; } }
+        next[k] = T[k].r ? true : !on(k);
+        this.setState(next);
+      };
+    }
+    for (const k of Object.keys(C)) {
+      const i = (k in s ? s[k] : 0);
+      for (let n = 0; n < C[k]; n++) v[k + '_' + n] = i === n;
+      v['n_' + k] = () => { const next = {}; next[k] = (i + 1) % C[k]; this.setState(next); };
+    }
+    return v;
+  }
+}
+</script>
+</body>
+</html>

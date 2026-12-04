@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link previews: how the cards are made</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="kit/ag.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@700&amp;family=Inter:wght@400;600&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="sheet" data-theme="{{theme}}">
+<div class="lp dayframe"><header class="lp-head"><p class="kicker">Link previews · how they are made</p><h1 class="d-3">Drawn once, kept, pointed to</h1><p class="lead">Each card is drawn when its page changes, never on each visit, so the website stays on Cloudflare’s free plan.</p></header><div class="lp-steps"><div class="lp-step"><span class="n">1</span><h3>Something changes</h3><p>A writer publishes a chapter or edits a story, a member changes a profile, staff publish a page or guide, a space is renamed.</p></div><div class="lp-step"><span class="n">2</span><h3>The card is drawn once</h3><p>A function draws the 1200 × 630 card from the page’s public details: about 30 to 50 ms of processor time each.</p></div><div class="lp-step"><span class="n">3</span><h3>It is kept with a new name</h3><p>Saved as a picture under 600 KB in a public folder, with a new name each time, because apps keep a link’s old card for a while.</p></div><div class="lp-step"><span class="n">4</span><h3>The page points to it</h3><p>The code that already writes each page’s share tags adds the card, its size and its alt text. No drawing on each visit, so the free plan’s 10 ms is enough.</p></div></div><div class="lp-cols"><div class="lp-box"><h3>Never on a card</h3><ul>
+      <li><b>A user ID</b>, or anything a visitor without an account can’t see on that page.</li>
+      <li><b>Chapter text</b>, except a passage a reader chose, from a story everyone may read.</li>
+      <li><b>Cover art or passages</b> from Young Adult and Adult stories.</li>
+      <li><b>Names or pictures</b> of members under 18, and closed profiles.</li>
+      <li><b>Schools, classes, teachers and pupils</b>, private spaces, messages and drafts.</li>
+      <li><b>Numbers that move fast</b> (readers, likes, followers) and words that go stale (“new”, “today”).</li>
+    </ul></div><div class="lp-box"><h3>Checked on 4 December</h3><ul>
+      <li><b>WhatsApp:</b> picture under 600 KB, at least 300 px wide, no wider than 4:1; the tags within the first 300 KB of the page.</li>
+      <li><b>Facebook:</b> at least 1200 × 630 for the large card, close to 1.91:1, under 8 MB; giving the size lets it show the card at once.</li>
+      <li><b>Cloudflare Workers:</b> 10 ms of processor time a request on the free plan; 30 s by default on the paid plan.</li>
+      <li><b>Supabase Edge Functions:</b> 2 s of processor time and 256 MB a request.</li>
+      <li><b>X:</b> its card page could not be read today; re-check before building.</li>
+    </ul></div><div class="lp-box open"><h3>Open</h3><ul>
+      <li><b>Where cards are drawn:</b> a Supabase Edge Function on each change (proposal), or Cloudflare’s paid plan on each visit.</li>
+      <li><b>Members under 18:</b> the plain site card with no name (proposal).</li>
+      <li><b>Name and logo:</b> read from the brand settings, so a new product name redraws every card.</li>
+    </ul></div><div class="lp-box" style="grid-column:1/-1"><h3>What each kind of link shows</h3><table class="lp-tbl"><thead><tr><th>Link</th><th>The card shows</th><th>Rule</th></tr></thead><tbody><tr><td>Story, series</td><td>Cover, title, writer, two lines of blurb, chapters and status</td><td>Young Adult and Adult: plain cover; Adult adds For mature readers</td></tr><tr><td>Chapter</td><td>Chapter number and title, story, writer, minutes</td><td>No chapter text</td></tr><tr><td>Passage</td><td>The words a reader chose, where they come from</td><td>Only from stories everyone may read</td></tr><tr><td>Picture in a chapter</td><td>The picture itself, as today</td><td>Only after its picture check passed</td></tr><tr><td>Writer</td><td>Initial or picture, pen name, line, stories, chapters, rank</td><td>18 and over with an open profile; else the site card</td></tr><tr><td>Classic</td><td>Cover, author, year, opening line, parts</td><td>Source and licence stay on the page</td></tr><tr><td>Public space, thread</td><td>Name and line; a thread’s title and space</td><td>Never post text or who wrote it</td></tr><tr><td>Private space, class, messages, drafts, settings, staff</td><td>A card that names nothing, or the site card</td><td>Kept out of search</td></tr><tr><td>Home, help, guides, landing pages</td><td>Words from the CMS; the landing page’s own colour</td><td>Drawn in each open language</td></tr></tbody></table></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","night"],"default":"light"},"$preview":{"width":2608,"height":1589}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Day or night comes from the Tweaks panel. Live controls in Play: each key opens or closes one thing on one frame (_d website, _t iPad, _p iPhone).
+    const v = { theme: (this.props.theme ?? 'light') === 'night' ? 'night' : 'light' };
+    // A control that shows the theme itself (Settings › Theme) reads these, so a night copy shows Night pressed.
+    v.themeday_aria = v.theme === 'night' ? 'false' : 'true'; v.themenight_aria = v.theme === 'night' ? 'true' : 'false';
+    const T = {};
+    const C = {};
+    const s = this.state || {};
+    const keys = Object.keys(T);
+    const on = (k) => (k in s ? !!s[k] : T[k].d);
+    for (const k of keys) {
+      const o = on(k);
+      v[k] = o; v[k + '_not'] = !o; v[k + '_aria'] = o ? 'true' : 'false';
+      v['t_' + k] = () => {
+        const next = {};
+        if (T[k].g) { for (const j of keys) { if (j !== k && T[j].g === T[k].g) next[j] = false; } }
+        next[k] = T[k].r ? true : !on(k);
+        this.setState(next);
+      };
+    }
+    for (const k of Object.keys(C)) {
+      const i = (k in s ? s[k] : 0);
+      for (let n = 0; n < C[k]; n++) v[k + '_' + n] = i === n;
+      v['n_' + k] = () => { const next = {}; next[k] = (i + 1) % C[k]; this.setState(next); };
+    }
+    return v;
+  }
+}
+</script>
+</body>
+</html>
