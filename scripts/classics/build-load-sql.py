@@ -140,10 +140,17 @@ def part_text(number, total, part, loader):
         f"-- Works: {'; '.join(titles)[:900]}\n\nbegin;\n"
         # Supabase stops a statement after 2 minutes; a long novel's chapters can take longer to
         # check and publish (part 298 of the 27 Nov load). This lifts it for this transaction only.
-        "set local statement_timeout = 0;\n\n"
+        "set local statement_timeout = 0;\n"
+        # Every chapter added or published made the database count the classics account's whole
+        # library again for its writer rank, so a 300-chapter book took half an hour (4 Dec 2026).
+        # This switches that count off for this transaction only (migration
+        # s1_e11_16_classics_load_skips_rank_refresh); the rank is worked out once before commit.
+        "set local ghemotoc.skip_writer_rank = 'on';\n\n"
     )
     body = "".join(call for _, call in part)
     tail = (
+        # The classics account's rank, worked out once for everything this part added.
+        "\nselect public.refresh_writer_rank(public.classics_account_id());\n"
         "\ncommit;\n\n-- Check: how many classics are live now.\n"
         "select count(*) as live_classics from public.stories\n"
         "join public.classic_works on classic_works.story_id = stories.id\n"
