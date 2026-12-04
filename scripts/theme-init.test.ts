@@ -271,10 +271,11 @@ describe('public/theme-init.js', () => {
     });
   });
 
-  it('marks remembered choices: night, the look, less motion and high contrast', () => {
+  it('marks remembered choices: night, the main look, less motion and high contrast', () => {
+    // A remembered Candy floss draws the main look while the picker is off (NEWLOOK-1a).
     expect(firstPaintBy(written, device('remembered choices')).attributes).toEqual({
       'data-theme': 'night',
-      'data-look': 'candy',
+      'data-look': 'lilac',
       'data-motion': 'less',
       'data-contrast': 'more',
     });
@@ -312,11 +313,11 @@ describe("public/theme-init.js gives a phone's bars the page colour (CALM-1)", (
     expect(nightBar).toBe('#0e0e10');
   });
 
-  it("gives a look its own page colour once the style sheet has loaded (Sorbet's peach)", () => {
+  it('keeps the main page colour for a remembered older look while the picker is off (NEWLOOK-1a)', () => {
+    // Sorbet's peach no longer shows: only the main look is drawn until the new themes come.
     const paint = firstPaintBy(written, device('a remembered look by day'));
     expect(paint.barsBeforeLoad).toEqual([dayPaper, dayPaper]);
-    expect(paint.barsAfterLoad).toEqual(Array(2).fill(paperIn("[data-look-swatch='sorbet']")));
-    expect(paint.barsAfterLoad[0]).not.toBe(dayPaper);
+    expect(paint.barsAfterLoad).toEqual([dayPaper, dayPaper]);
   });
 
   it('gives high contrast its plain page colour by day and at night once the style sheet has loaded', () => {

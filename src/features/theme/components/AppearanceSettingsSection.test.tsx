@@ -6,13 +6,14 @@ import { fireEvent, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { readHighContrastChoice } from '@/lib/highContrast';
-import { readStoredLookChoice } from '@/lib/looks';
+import { isLookPickerOn, type YearRoundLook } from '@/lib/looks';
 import { readLessMotionChoice } from '@/lib/motion';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
 import { getAppearance, replaceAppearance } from '../lib/appearanceStore';
 
 import { AppearanceSettingsSection } from './AppearanceSettingsSection';
+import { LookTiles } from './LookTiles';
 
 afterEach(() => {
   replaceAppearance({
@@ -26,22 +27,24 @@ afterEach(() => {
 });
 
 describe('AppearanceSettingsSection', () => {
-  it('offers the six themes with Lilac mist picked by default', () => {
+  it('offers no theme tiles while the new themes are on their way: main look and Night only', () => {
+    // NEWLOOK-1a (Robert, 4 Dec 2026, 21:18 UTC): the picker is the main look plus Night.
+    expect(isLookPickerOn).toBe(false);
     renderWithProviders(<AppearanceSettingsSection />, 'en');
-    const themes = screen.getByRole('group', { name: 'Theme' });
-    expect(themes).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Theme' })).not.toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: 'Night' })).toBeInTheDocument();
+  });
+
+  it('keeps the six theme tiles working for when they come back', () => {
+    // The tiles stay in the code (LookTiles) so turning isLookPickerOn back on brings them back.
+    let picked: YearRoundLook = 'lilac';
+    renderWithProviders(<LookTiles picked={picked} onPick={(look) => (picked = look)} />, 'en');
     expect(
       screen.getAllByRole('radio', { name: /mist|sorbet|glass|butter|floss|cream/i }),
     ).toHaveLength(6);
     expect(screen.getByRole('radio', { name: 'Lilac mist' })).toBeChecked();
-  });
-
-  it('shows and remembers a theme the moment it is picked', () => {
-    renderWithProviders(<AppearanceSettingsSection />, 'en');
     fireEvent.click(screen.getByRole('radio', { name: 'Peach sorbet' }));
-    expect(screen.getByRole('radio', { name: 'Peach sorbet' })).toBeChecked();
-    expect(getAppearance().look).toBe('sorbet');
-    expect(readStoredLookChoice().look).toBe('sorbet');
+    expect(picked).toBe('sorbet');
   });
 
   it('changes the mode from the Mode group', () => {
@@ -101,11 +104,16 @@ describe('AppearanceSettingsSection', () => {
   });
 
   it('leaves the picked theme alone when High contrast goes on', () => {
+    // A theme picked before the picker was hidden (NEWLOOK-1a) stays on the account.
+    replaceAppearance({
+      mode: 'device',
+      look: 'seaglass',
+      isLessMotionOn: false,
+      isHighContrastOn: false,
+    });
     renderWithProviders(<AppearanceSettingsSection />, 'en');
-    fireEvent.click(screen.getByRole('radio', { name: 'Sea glass' }));
     fireEvent.click(screen.getByRole('switch', { name: 'High contrast' }));
     expect(getAppearance().look).toBe('seaglass');
-    expect(screen.getByRole('radio', { name: 'Sea glass' })).toBeChecked();
   });
 
   it('shows High contrast as on, and says why, on a device that already asks for it', () => {

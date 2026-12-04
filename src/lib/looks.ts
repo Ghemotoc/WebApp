@@ -31,6 +31,25 @@ export type YearRoundLook = (typeof yearRoundLooks)[number];
 /** The default for everyone who hasn't picked (handoff: "Lilac mist is the default"). */
 export const defaultLook: YearRoundLook = 'lilac';
 
+/**
+ * Whether Settings › Appearance offers the six looks (NEWLOOK-1a). Off in the new look: the picker
+ * is the main look plus Night until Robert brings his new themes (Robert, 4 Dec 2026, 21:18 UTC;
+ * handover Questions tab). Members who picked another look keep their choice on the account, but
+ * the page draws the main look, so turning this back on brings their choice back untouched.
+ */
+export const isLookPickerOn = false;
+
+/**
+ * The look the page draws for a member's choice: the choice itself while the picker is on, the
+ * main look (Lilac mist's slot, now the new look) while it is off.
+ *
+ * @param look - the member's chosen look
+ * @returns the look to draw
+ */
+export function lookToShow(look: YearRoundLook): YearRoundLook {
+  return isLookPickerOn ? look : defaultLook;
+}
+
 /** Where this device remembers the look on screen; public/theme-init.js reads the same key. */
 export const SHOWN_LOOK_STORAGE_KEY = 'theme-shown-look';
 
@@ -56,13 +75,15 @@ export function isYearRoundLook(value: unknown): value is YearRoundLook {
  * @param look - the look to show
  */
 export function applyLook(look: YearRoundLook): void {
-  // Step 1: tokens.css reads the attribute and switches the day colours.
-  document.documentElement.dataset.look = look;
+  // Step 1: tokens.css reads the attribute and switches the day colours. While the picker is off
+  // (NEWLOOK-1a) every member sees the main look, whatever they picked before.
+  const shownLook = lookToShow(look);
+  document.documentElement.dataset.look = shownLook;
   // Step 2: the browser's bars take the look's own page colour (bundle CALM-1).
   matchBrowserBarsToPage();
   // Step 3: remember the look for the next page load.
   try {
-    window.localStorage.setItem(SHOWN_LOOK_STORAGE_KEY, look);
+    window.localStorage.setItem(SHOWN_LOOK_STORAGE_KEY, shownLook);
   } catch {
     // Private windows and strict settings block storage: the look still shows on this page.
   }

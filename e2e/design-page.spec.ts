@@ -107,7 +107,8 @@ test('headings, body, eyebrows and handwriting use the fonts from the DoD', asyn
       .first()
       .evaluate((element) => getComputedStyle(element));
 
-  expect((await fontOf('h1')).fontFamily).toContain('Funnel Display');
+  // Headings are Literata in the new look (NEWLOOK-1a); Funnel Display is only the wordmark.
+  expect((await fontOf('h1')).fontFamily).toContain('Literata');
   expect((await fontOf('body')).fontFamily).toContain('Inter');
   // Eyebrows: Inter Semibold 600, 12 px, capitals, 0.18em (resized by the design books, 23 Nov 2026).
   const eyebrow = await fontOf('[data-testid="type-samples"] p.eyebrow');

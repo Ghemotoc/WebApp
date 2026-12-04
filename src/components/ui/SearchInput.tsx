@@ -44,7 +44,7 @@ export function SearchInput({ id, label, onChange, ref, ...inputProps }: SearchI
         ref={ref}
         id={id}
         type="search"
-        className="h-13 w-full rounded-field in-data-[area=staff]:rounded-full border border-control-border bg-surface pr-4 pl-12 font-body type-body text-ink"
+        className="h-13 w-full rounded-field in-data-[area=staff]:rounded-full border border-control-border bg-field pr-4 pl-12 font-body type-body text-ink"
         {...inputProps}
         onChange={handleChange}
       />

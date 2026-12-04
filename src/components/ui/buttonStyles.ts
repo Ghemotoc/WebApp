@@ -11,28 +11,32 @@ import { cn } from '@/lib/utils';
 
 /** The classes for each variant and size. */
 export const buttonStyles = cva(
-  'inline-flex items-center justify-center gap-2 rounded-full font-body font-semibold whitespace-nowrap no-underline disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
+  'inline-flex items-center justify-center gap-2 rounded-field font-body font-semibold whitespace-nowrap no-underline disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
   {
     variants: {
       variant: {
         primary: 'button-main',
         secondary: 'button-glass',
-        // The text button (CALM-2, Button/README.md): ink, underlined 1 px with a 3 px offset,
-        // 2 px on hover, for tertiary actions inside bars and lists. The label stays ink on hover,
-        // also when the text button is a link (flat themes bundle, part 2).
-        text: 'h-11 bg-transparent px-0 text-ink underline decoration-1 underline-offset-[3px] hover:text-ink hover:decoration-2',
+        // The text button (CALM-2; the new look's btn-text, NEWLOOK-1a): the link colour
+        // (raspberry by day, #FF6B9A at night), underlined 1 px with a 3 px offset, 2 px on hover,
+        // for tertiary actions inside bars and lists. The colour stays put on hover.
+        text: 'h-11 bg-transparent px-0 text-link underline decoration-1 underline-offset-[3px] hover:text-link hover:decoration-2',
         destructive: 'button-glass border-destructive text-destructive',
       },
-      // Every button is 44 px tall with its label in Inter 600 15/20 (CALM-2, the simplified
-      // design's Button rules). lg and xl only add a little side room now, so older calls keep
-      // working while every button shares one height. sm is the one exception: the footer's
-      // Night mode button, 32 px tall in the 13 px meta type, so the footer's controls sit
-      // quietly at the side (Robert, 27 Nov 2026); 32 px stays above WCAG 2.2's 24 px minimum.
+      // The new look's five button heights (NEWLOOK-1a, Rules › Components; kit btn, btn-l,
+      // btn-s, btn-xs): 44 px for every ordinary button, 52 px for a hero's main button, 36 px
+      // for a small one in a row or card, 24 px for a tiny one beside meta text, and the
+      // footer's 32 px (sm: the Night mode button, Robert, 27 Nov 2026). Labels are Inter 600:
+      // 15/20 at 44 and 52 px, 13/18 below. lg and xl are kept as 44 px names so older calls
+      // keep working. Every height stays above WCAG 2.2's 24 px minimum target.
       size: {
+        tiny: 'h-6 px-3 type-meta',
         sm: 'h-8 px-3 type-meta',
-        md: 'h-11 px-4 type-body leading-5',
-        lg: 'h-11 px-6 type-body leading-5',
-        xl: 'h-11 px-6 type-body leading-5',
+        small: 'h-9 px-4 type-meta',
+        md: 'h-11 px-5 type-label',
+        lg: 'h-11 px-6 type-label',
+        xl: 'h-11 px-6 type-label',
+        hero: 'h-13 px-8 type-label',
       },
     },
     // A text button sits flush with the text around it: the size's side padding would otherwise

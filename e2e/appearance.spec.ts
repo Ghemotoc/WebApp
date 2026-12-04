@@ -62,38 +62,20 @@ test.describe('Settings › Appearance (G2 THEMES)', () => {
   test.beforeEach(() => resetAppearance());
   test.afterAll(() => resetAppearance('ro'));
 
-  test('a picked theme shows at once and follows the member to another device', async ({
+  test('Appearance offers the main look and Night only, and an older pick shows the main look', async ({
     browser,
   }) => {
-    // Step 1: the member opens Appearance and sees Lilac mist picked.
+    // NEWLOOK-1a (Robert, 4 Dec 2026, 21:18 UTC): no theme tiles until the new themes come; a
+    // member who picked Sea glass before keeps it on the account but sees the main look.
+    runSql(`update public.profiles set look = 'seaglass' where handle = 'adult_writer'`);
     const page = await openAsWriter(browser, '/settings#appearance');
-    await expect(page.getByRole('heading', { name: 'Theme' })).toBeVisible();
-    await expect(page.getByRole('radio', { name: 'Lilac mist' })).toBeChecked();
+    await expect(page.getByRole('radio', { name: 'Night' })).toBeVisible();
+    await expect(page.getByRole('radio', { name: 'Lilac mist' })).toHaveCount(0);
     await expect(page.locator('html')).toHaveAttribute('data-look', 'lilac');
-
-    // Step 2: picking Sea glass changes the page, and the logo takes its teal accent text colour
-    // (the button colour #0F766E with 15% black, flat themes bundle).
-    await page.getByText('Sea glass', { exact: true }).click();
-    await expect(page.locator('html')).toHaveAttribute('data-look', 'seaglass');
-    await expect(
-      page.locator('#appearance').getByText('Saved. Every device you sign in on shows it.'),
-    ).toBeVisible();
-    const logoColour = await page
-      .getByRole('banner')
-      .locator('[data-brand-emblem]')
-      .evaluate((emblem) => getComputedStyle(emblem).backgroundColor);
-    expect(logoColour).toBe('rgb(13, 100, 94)');
-    expect(
-      runSql(
-        `select look || ' ' || (appearance_saved_at is not null) from public.profiles where handle = 'adult_writer'`,
-      ),
-    ).toBe('seaglass true');
+    expect(runSql(`select look from public.profiles where handle = 'adult_writer'`)).toBe(
+      'seaglass',
+    );
     await page.context().close();
-
-    // Step 3: another device (a fresh browser) shows Sea glass after sign-in.
-    const otherDevice = await openAsWriter(browser, '/discover');
-    await expect(otherDevice.locator('html')).toHaveAttribute('data-look', 'seaglass');
-    await otherDevice.context().close();
   });
 
   test('a member who never chose keeps this device’s night mode at sign-in', async ({
@@ -111,15 +93,18 @@ test.describe('Settings › Appearance (G2 THEMES)', () => {
     await context.close();
   });
 
-  test('the remembered look is drawn before the app’s code loads', async ({ page }) => {
+  test('an older remembered look draws the main look before the app’s code loads', async ({
+    page,
+  }) => {
     await page.addInitScript((key) => localStorage.setItem(key, 'candy'), SHOWN_LOOK_KEY);
     // Block the app's bundle: only public/theme-init.js runs, as in the moment before first paint.
     await page.route('**/assets/**', (route) => route.abort());
     await page.goto('/');
-    await expect(page.locator('html')).toHaveAttribute('data-look', 'candy');
+    // NEWLOOK-1a: the look picker is off, so only the main look is drawn.
+    await expect(page.locator('html')).toHaveAttribute('data-look', 'lilac');
   });
 
-  test('a choice saved with Seasonal themes on keeps its theme in summer', async ({ page }) => {
+  test('a choice saved with Seasonal themes on shows the main look in summer', async ({ page }) => {
     await page.clock.install({ time: new Date(2027, 6, 1, 12, 0, 0) });
     await page.addInitScript(
       ({ choiceKey, shownKey }) => {
@@ -130,7 +115,8 @@ test.describe('Settings › Appearance (G2 THEMES)', () => {
       { choiceKey: LOOK_CHOICE_KEY, shownKey: SHOWN_LOOK_KEY },
     );
     await page.goto('/');
-    await expect(page.locator('html')).toHaveAttribute('data-look', 'sorbet');
+    // NEWLOOK-1a: the look picker is off, so the saved Peach sorbet draws the main look.
+    await expect(page.locator('html')).toHaveAttribute('data-look', 'lilac');
   });
 
   test('Less motion stops transitions at once and follows the member to another device', async ({

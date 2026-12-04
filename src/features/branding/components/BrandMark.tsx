@@ -130,13 +130,14 @@ function Emblems({ light, dark, size }: EmblemsProps) {
 }
 
 /**
- * The name as text: lower case and in the logo colour, as the handoff's wordmark. Screen readers
+ * The name as text: lower case, in the logo colour and in Funnel Display 700 at 20/24, the one
+ * place that font is left in the new look (NEWLOOK-1a, the wordmark utility). Screen readers
  * still read the product name as written in the brand config.
  *
  * @returns the wordmark
  */
 function Wordmark() {
-  return <span className="lowercase text-logo">{brand.productName}</span>;
+  return <span className="wordmark lowercase text-logo">{brand.productName}</span>;
 }
 
 /**

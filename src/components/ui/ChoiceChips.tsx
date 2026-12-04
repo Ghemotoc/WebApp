@@ -5,8 +5,9 @@
  * radiogroup of role="radio" buttons, as the boards draw language, category, status and rating
  * (NewStory 4.2, class .tmc-chip with role="radio"). Keyboard: Tab reaches the chosen chip, the
  * arrow keys move the choice, Space or Enter picks the focused one (the ARIA radio pattern).
- * Look: the same as Chip (white, the control-border edge (#725F88 by day, CALM-1b), 36 px tall with a 44 px touch target; the chosen
- * one plum with a tick, never colour alone). A disabled choice is dashed and greyed, as on the
+ * Look: the same as Chip (the new look, NEWLOOK-1a: a 12 px rounded rectangle, white with the
+ * control edge, Inter 600 13/18, 36 px tall with a 44 px touch target; the chosen one Revolver
+ * with a tick, never colour alone). A disabled choice is dashed and greyed, as on the
  * board's "coming" languages.
  * Who uses it: the new story form (language, category) and story settings; later Discover's
  * sort and the rating picker (S1-E3-06), and the reader's reading settings (S1-E4-02).
@@ -65,7 +66,7 @@ function nextIndexFor(key: string, options: ChoiceOption[], currentIndex: number
 /** The classes for a chip in each state. */
 function chipClasses(isChosen: boolean, isDisabled: boolean): string {
   return cn(
-    "relative inline-flex h-9 items-center justify-center gap-2 rounded-full border px-4 font-body type-body leading-none font-semibold whitespace-nowrap after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-['']",
+    "relative inline-flex h-9 items-center justify-center gap-2 rounded-field border px-4 font-body type-meta leading-none font-semibold whitespace-nowrap after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-['']",
     isChosen && 'border-chip-on bg-chip-on text-chip-on-text',
     !isChosen && !isDisabled && 'border-control-border bg-surface text-ink-heading hover:bg-tint',
     isDisabled && 'cursor-not-allowed border-dashed border-dashed-border bg-panel text-ink-muted',
