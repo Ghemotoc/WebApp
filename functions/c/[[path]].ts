@@ -33,13 +33,14 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
   const answer = await handleLandingLink(context.request, {
     // The app's index.html, the page every address of the single-page app starts from.
     fetchIndexHtml: () => context.env.ASSETS.fetch(new Request(new URL('/', context.request.url))),
-    findPreview: (slug) =>
+    findPreview: (slug, language) =>
       fetchLandingPreview(
         {
           supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
           anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
         },
         slug,
+        language,
       ),
   });
   // The security headers (QA-1c): Cloudflare's _headers file doesn't reach a function's answer.

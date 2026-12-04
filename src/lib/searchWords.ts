@@ -139,15 +139,18 @@ export function websitePageWords(
 /** The parts of a landing page's content the words read. */
 interface LandingContentForWords {
   blocks?: unknown;
-  search?: { hidden?: unknown; ro?: unknown };
+  search?: { hidden?: unknown; ro?: unknown; en?: unknown };
 }
+
+/** The two languages a landing page is written in (S1-E11-14). */
+export type LandingLanguage = 'ro' | 'en';
 
 /** One block of a landing page, as far as the words read it. */
 export interface LandingBlockForWords {
   kind?: unknown;
   picture_id?: unknown;
   ro?: { title?: unknown; intro?: unknown; alt?: unknown } | null;
-  en?: { alt?: unknown } | null;
+  en?: { title?: unknown; intro?: unknown; alt?: unknown } | null;
 }
 
 /**
@@ -166,24 +169,32 @@ export function landingBlocksOf(blocks: unknown): LandingBlockForWords[] {
 }
 
 /**
- * The words for a landing page: its hero's Romanian title and introduction, or staff's Romanian
- * search fields (S1-E11-38). The tags use Romanian, as the interface opens in Romanian for
- * everyone (decided 17 Oct 2026).
+ * The words for a landing page in one of its two languages: its hero's title and introduction, or
+ * staff's search fields in that language (S1-E11-38). Romanian by default, as the interface opens
+ * in Romanian for everyone (decided 17 Oct 2026); the page's English address uses the English
+ * words (SEO-FIX-1: "/ro/en/c/apps" went out with a Romanian title before). An English hero with
+ * no title falls back to the Romanian words, as the page itself does.
  *
  * @param content - the live version's content
+ * @param language - which language's words to read ("ro" when left out)
  * @returns the title, the description and whether it is hidden from search engines
  */
-export function landingPageWords(content: LandingContentForWords): PageSearchWords {
-  // Step 1: the hero's own words.
+export function landingPageWords(
+  content: LandingContentForWords,
+  language: LandingLanguage = 'ro',
+): PageSearchWords {
+  // Step 1: the hero's own words, in the wanted language when the hero has a title in it.
   const hero = landingBlocksOf(content.blocks).find((block) => block.kind === 'hero');
+  const wantedHero = hero?.[language];
+  const heroWords = textOf(wantedHero?.title) === '' ? hero?.ro : wantedHero;
   const ownWords = {
-    title: textOf(hero?.ro?.title),
-    description: shortenedAtWord(textOf(hero?.ro?.intro), LANDING_DESCRIPTION_LONGEST),
+    title: textOf(heroWords?.title),
+    description: shortenedAtWord(textOf(heroWords?.intro), LANDING_DESCRIPTION_LONGEST),
   };
-  // Step 2: staff's Romanian search fields win; the switch is shared by both languages.
+  // Step 2: staff's search fields in that language win; the switch is shared by both languages.
   const search =
     typeof content.search === 'object' && content.search !== null ? content.search : {};
-  const words = withSearchFields(search.ro, ownWords);
+  const words = withSearchFields(search[language], ownWords);
   return { ...words, isHidden: search.hidden === true };
 }
 

@@ -54,6 +54,7 @@ describe('landingPreviewFrom', () => {
       description: 'Un poem pe zi.',
       colour: 'sage',
       isHidden: false,
+      visible: { heading: 'Săptămâna poeziei', intro: 'Un poem pe zi.' },
     });
   });
 
@@ -70,7 +71,34 @@ describe('landingPreviewFrom', () => {
       description: 'Un poem pe zi.',
       colour: 'sage',
       isHidden: true,
+      // The page's own words, never the search title, go into the first HTML.
+      visible: { heading: 'Săptămâna poeziei', intro: 'Un poem pe zi.' },
     });
+  });
+
+  it('reads the English hero and search words for English, and Romanian when English is empty', () => {
+    const row = {
+      content: {
+        theme: 'sage',
+        blocks: [
+          {
+            kind: 'hero',
+            ro: { title: 'Aplicațiile', intro: 'Pe telefon.' },
+            en: { title: 'The apps', intro: 'On your phone.' },
+          },
+        ],
+        search: { en: { title: 'Get the apps', description: '' } },
+      },
+    };
+    expect(landingPreviewFrom(row, 'en')).toMatchObject({
+      title: 'Get the apps',
+      description: 'On your phone.',
+      visible: { heading: 'The apps', intro: 'On your phone.' },
+    });
+    const romanianOnly = {
+      content: { blocks: [{ kind: 'hero', ro: { title: 'Aplicațiile', intro: 'Pe telefon.' } }] },
+    };
+    expect(landingPreviewFrom(romanianOnly, 'en')?.title).toBe('Aplicațiile');
   });
 
   it('shortens a long introduction at a word', () => {
@@ -102,14 +130,17 @@ describe('handleLandingLink', () => {
     );
     const html = await response.text();
     expect(html).toContain('<title>Poezie &lt;script&gt;</title>');
-    expect(html).toContain('<meta property="og:url" content="https://example.test/c/poezie">');
+    // SEO-FIX-1: the older address names the page with its place, for visitors from anywhere.
+    expect(html).toContain(
+      '<meta property="og:url" content="https://example.test/ro/en/c/poezie">',
+    );
     expect(html).toContain('/link-previews/gold.png');
     // S1-E11-39: the colour card's alt text names the page it stands for.
     expect(html).toContain('<meta property="og:image:alt" content="Poezie &lt;script&gt;">');
     expect(html).toContain('content="Scrie &quot;azi&quot;."');
     expect(html).toContain('<meta property="og:site_name" content="Brand">');
     // The page's one address, without the tracking query (S1-E11-38).
-    expect(html).toContain('<link rel="canonical" href="https://example.test/c/poezie">');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/ro/en/c/poezie">');
     expect(response.headers.get('X-Robots-Tag')).toBeNull();
     expect(response.headers.get('ETag')).toBeNull();
   });
@@ -140,5 +171,51 @@ describe('handleLandingLink', () => {
       fakeHost(new Error('down')),
     );
     expect(await response.text()).toBe(indexHtml);
+  });
+
+  it('an address with a place reads its language, names itself canonical and writes the hero as text', async () => {
+    const asked: string[] = [];
+    const host: LandingLinkHost = {
+      fetchIndexHtml: async () => new Response(indexHtml),
+      findPreview: async (_slug, language) => {
+        asked.push(language);
+        return {
+          title: 'Aplicațiile',
+          description: 'Pe telefon.',
+          colour: 'plum',
+          isHidden: false,
+          visible: { heading: 'Aplicațiile', intro: 'Pe telefon <azi>.' },
+        };
+      },
+    };
+    const response = await handleLandingLink(
+      new Request('https://example.test/ro/ro/c/apps/'),
+      host,
+    );
+    const html = await response.text();
+    expect(asked).toEqual(['ro']);
+    expect(html).toContain('<html lang="ro">');
+    expect(html).toContain('<link rel="canonical" href="https://example.test/ro/ro/c/apps">');
+    expect(html).toContain(
+      '<div id="root"><main><h1>Aplicațiile</h1><p>Pe telefon &lt;azi&gt;.</p></main></div>',
+    );
+  });
+
+  it('any language but Romanian reads the English words, as the page itself does', async () => {
+    const asked: string[] = [];
+    const host: LandingLinkHost = {
+      fetchIndexHtml: async () => new Response(indexHtml),
+      findPreview: async (_slug, language) => {
+        asked.push(language);
+        return { title: 'The apps', description: '', colour: 'plum', isHidden: false };
+      },
+    };
+    const english = await handleLandingLink(new Request('https://example.test/ro/en/c/apps'), host);
+    const swedish = await handleLandingLink(new Request('https://example.test/se/sv/c/apps'), host);
+    expect(asked).toEqual(['en', 'en']);
+    expect(await english.text()).toContain('<html lang="en">');
+    expect(await swedish.text()).toContain(
+      '<link rel="canonical" href="https://example.test/se/sv/c/apps">',
+    );
   });
 });

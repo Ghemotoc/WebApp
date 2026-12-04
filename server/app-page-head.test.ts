@@ -1,0 +1,88 @@
+/**
+ * Tests for Discover's and the forums' list's search and share words (bundle SEO-FIX-2): both
+ * pages went out as the bare app page, with the product's name as the title, no description and
+ * no canonical link.
+ */
+import { describe, expect, it } from 'vitest';
+
+import { appPageHead, handleAppPage, parseAppPageAddress } from './app-page-head';
+import romanianDiscovery from '../src/locales/ro/discovery.json';
+import romanianForums from '../src/locales/ro/forums.json';
+
+/** A small index.html like the one the build makes, with the product name as its title. */
+const indexHtml =
+  '<!doctype html><html lang="en"><head><title>Brand</title></head><body><div id="root"></div></body></html>';
+
+/** A host that hands out the small index.html. */
+const host = {
+  fetchIndexHtml: async () => new Response(indexHtml, { headers: { 'Content-Type': 'text/html' } }),
+};
+
+describe('parseAppPageAddress', () => {
+  it('knows Discover and the forums list, with or without a trailing slash', () => {
+    expect(parseAppPageAddress('/discover')).toBe('discover');
+    expect(parseAppPageAddress('/discover/')).toBe('discover');
+    expect(parseAppPageAddress('/forums')).toBe('forums');
+    expect(parseAppPageAddress('/forums/')).toBe('forums');
+  });
+
+  it('leaves every address below them alone', () => {
+    expect(parseAppPageAddress('/discover/c/poezie')).toBeNull();
+    expect(parseAppPageAddress('/forums/space-cercul/12')).toBeNull();
+    expect(parseAppPageAddress('/forums/scris')).toBeNull();
+    expect(parseAppPageAddress('/help')).toBeNull();
+  });
+});
+
+describe('appPageHead', () => {
+  it('uses the Romanian words the Discover screen shows', () => {
+    const head = appPageHead('discover');
+    expect(head.title).toBe(romanianDiscovery.discover.title);
+    expect(head.description).toBe(romanianDiscovery.discover.intro);
+    expect(head.language).toBe('ro');
+    expect(head.isHidden).toBe(false);
+  });
+
+  it('uses the Romanian words the forums screen shows', () => {
+    const head = appPageHead('forums');
+    expect(head.title).toBe(romanianForums.title);
+    expect(head.description).toBe(romanianForums.intro);
+  });
+});
+
+describe('the Discover page', () => {
+  it('goes out with its own title, description, canonical link, language and words', async () => {
+    const response = await handleAppPage(
+      new Request('https://example.test/discover?utm_source=x'),
+      host,
+    );
+    const html = await response.text();
+    // The canonical link is the page's own address, without the tracking query.
+    expect(html).toContain('<link rel="canonical" href="https://example.test/discover">');
+    expect(html).toContain(`>${romanianDiscovery.discover.title} · Brand</title>`);
+    expect(html).toContain('<html lang="ro">');
+    // "{{productName}}" in the introduction becomes the site's name.
+    const description = romanianDiscovery.discover.intro.replaceAll('{{productName}}', 'Brand');
+    expect(html).toContain(`<meta name="description" content="${description}">`);
+    expect(html).toContain(`<h1>${romanianDiscovery.discover.title}</h1>`);
+    expect(html).not.toContain('{{productName}}');
+    expect(html).not.toContain('noindex');
+  });
+});
+
+describe('the forums list page', () => {
+  it('goes out with its own title, canonical link and words', async () => {
+    const response = await handleAppPage(new Request('https://example.test/forums/'), host);
+    const html = await response.text();
+    expect(html).toContain('<link rel="canonical" href="https://example.test/forums">');
+    expect(html).toContain(`>${romanianForums.title} · Brand</title>`);
+    expect(html).toContain(`<h1>${romanianForums.title}</h1>`);
+  });
+});
+
+describe('any other address', () => {
+  it('goes out exactly as index.html', async () => {
+    const response = await handleAppPage(new Request('https://example.test/discover/c/x'), host);
+    expect(await response.text()).toBe(indexHtml);
+  });
+});

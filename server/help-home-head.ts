@@ -1,0 +1,78 @@
+/**
+ * Search and share words for the help centre's own page, "/<country>/<language>/help" and the
+ * older "/help" (bundle SEO-FIX-1; Search Console, 4 Dec 2026).
+ *
+ * Why it exists: Google reported "/ro/ro/help" as "Duplicate without user-selected canonical".
+ * Every help page and the home page already went out with their own title, description, canonical
+ * link and hreflang links (server/website-head.ts), but the help centre itself went out as the
+ * bare app page: the product name as its title, no canonical link and no words. To a crawler it
+ * looked the same as every other empty app page, so Google picked one of them on its own.
+ * The help centre's heading and introduction are interface text (HelpCentrePage reads
+ * website.help.heading and website.help.intro from the ro and en locale files), not CMS words, so
+ * this file reads the same keys. Staff overrides of interface text (S1-E11-18) aren't read here:
+ * the app lays them over these words as soon as it starts, and the head only needs the default.
+ * A language other than Romanian and English reads the English words, as the app does.
+ * Who calls it: fetchWebsiteHead() in server/website-head.ts, for the 'help_home' address.
+ * What it calls: nothing; it only reads the locale files bundled with the function.
+ * Never logged: the request or the visitor (CLAUDE.md rule 12).
+ */
+import englishCommon from '../src/locales/en/common.json';
+import romanianCommon from '../src/locales/ro/common.json';
+import type { WebsitePlace } from '../src/lib/websitePlace';
+
+/** The part of a locale file's website words this page reads. */
+interface HelpCentreWords {
+  eyebrow: string;
+  heading: string;
+  intro: string;
+}
+
+/**
+ * What the head tags carry for the help centre. The same shape as WebsiteHead in
+ * server/website-head.ts, written out here so the two files don't import each other.
+ */
+export interface HelpHomeHead {
+  title: string;
+  tabTitle: string;
+  description: string;
+  language: string;
+  isHidden: boolean;
+  homeExtras: null;
+  visible: { heading: string; paragraphs: string[] };
+}
+
+/**
+ * Picks the locale words for a language: Romanian for "ro", English for everything else (the
+ * interface has only these two locale files; the app falls back to English the same way).
+ *
+ * @param language - the place's language ("ro", "en", "sv")
+ * @returns the language code the words are in and the words
+ */
+function helpCentreWordsFor(language: string): { code: string; words: HelpCentreWords } {
+  if (language === 'ro') return { code: 'ro', words: romanianCommon.website.help };
+  return { code: 'en', words: englishCommon.website.help };
+}
+
+/**
+ * Builds the help centre's head for one place.
+ *
+ * @param place - the country and language the page is read at
+ * @returns the head: the tab title is the same word the app's own tab shows ("Help", "Ajutor"),
+ *   the share title is the page's heading, the description is its introduction, and the heading
+ *   and introduction also go into the first HTML as real text (as GROWTH-1 does for help pages)
+ * Errors: none.
+ */
+export function helpHomeHead(place: WebsitePlace): HelpHomeHead {
+  // Step 1: the words in the place's language (English when there is no locale file for it).
+  const { code, words } = helpCentreWordsFor(place.language);
+  // Step 2: the head. The help centre is always listed: staff have no switch to hide it.
+  return {
+    title: words.heading,
+    tabTitle: words.eyebrow,
+    description: words.intro,
+    language: code,
+    isHidden: false,
+    homeExtras: null,
+    visible: { heading: words.heading, paragraphs: [words.intro] },
+  };
+}

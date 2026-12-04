@@ -3,9 +3,10 @@
  * criterion 13; bundle CONTESTS-13a2c).
  *
  * Who runs it: `npm run test:e2e` (Supabase started first).
- * What it proves: the HTML of /c/<name> carries the hero's title and introduction and the theme's
- * picture as Open Graph tags, and is indexable; an unknown address carries noindex; the page
- * still opens in the browser.
+ * What it proves: the HTML of /ro/ro/c/<name> carries the hero's title and introduction and the
+ * theme's picture as Open Graph tags, and is indexable; the older /c/<name> reads English and
+ * points to /ro/en/c/<name> (SEO-FIX-1); an unknown address carries noindex; the page still opens
+ * in the browser.
  * Test data: the page /c/preview-e2e, published straight into the database, deleted afterwards.
  */
 import { expect, test } from './support/test';
@@ -36,7 +37,7 @@ test.describe('Landing page link previews (S1-E11-14)', () => {
   });
 
   test('a shared landing page’s HTML carries its preview and is indexable', async ({ request }) => {
-    const response = await request.get('/c/preview-e2e');
+    const response = await request.get('/ro/ro/c/preview-e2e');
     const html = await response.text();
     expect(html).toContain('<meta property="og:title" content="Săptămâna poeziei">');
     expect(html).toContain('<meta property="og:description" content="Scrie un poem pe zi.">');
@@ -45,6 +46,17 @@ test.describe('Landing page link previews (S1-E11-14)', () => {
     );
     expect(html).not.toContain('<meta name="robots" content="noindex">');
     expect(response.headers()['x-robots-tag']).toBeUndefined();
+  });
+
+  test('the older address reads English and names the page with its place as canonical', async ({
+    request,
+  }) => {
+    // SEO-FIX-1: Google listed "/c/<name>" and "/ro/ro/c/<name>" as one page and picked the older
+    // address; now it points to the place visitors from anywhere get.
+    const html = await (await request.get('/c/preview-e2e')).text();
+    expect(html).toContain('<meta property="og:title" content="Poetry week">');
+    expect(html).toMatch(/<link rel="canonical" href="http[^"]+\/ro\/en\/c\/preview-e2e">/);
+    expect(html).toContain('<h1>Poetry week</h1>');
   });
 
   test('an unknown landing page address is noindex', async ({ request }) => {
