@@ -14,6 +14,7 @@
     "format": "prettier --write .",
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
+    "promises:stamp": "tsx scripts/legal/legal-promises.ts",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "checks": "bash scripts/run-all-checks.sh",
