@@ -1,0 +1,98 @@
+{
+ "built": [
+  [
+   "is-heimskringla",
+   832,
+   1504866
+  ],
+  [
+   "is-lad-and-lass",
+   8,
+   310744
+  ],
+  [
+   "is-halla",
+   12,
+   304559
+  ],
+  [
+   "is-the-feast-at-grund",
+   15,
+   133934
+  ],
+  [
+   "is-iceland",
+   1,
+   1548
+  ],
+  [
+   "is-gunnar-s-holm",
+   1,
+   3094
+  ],
+  [
+   "is-gathering-herbs",
+   1,
+   24305
+  ],
+  [
+   "is-song-of-the-hidden-woman",
+   1,
+   7036
+  ],
+  [
+   "is-the-battle-on-the-field-of-hell",
+   15,
+   141221
+  ],
+  [
+   "is-pastime-memoir",
+   2,
+   30403
+  ],
+  [
+   "is-hymn-o-gu-vors-lands",
+   1,
+   1684
+  ],
+  [
+   "is-at-hliarendakot",
+   1,
+   629
+  ]
+ ],
+ "short": [
+  [
+   "is-njal-s-saga",
+   "no author death year (anonymous)",
+   "Brennu-Njáls saga"
+  ],
+  [
+   "is-the-saga-of-bjorn-champion-of-the-hitardal-people",
+   "no author death year (anonymous)",
+   "Bjarnar saga Hítdælakappa"
+  ],
+  [
+   "is-the-saga-of-the-confederates",
+   "no author death year (anonymous)",
+   "Bandamanna saga"
+  ],
+  [
+   "is-the-saga-of-bard-god-of-snaefell",
+   "no author death year (anonymous)",
+   "Bárðar saga Snæfellsáss"
+  ],
+  [
+   "is-the-prophecy-of-the-seeress",
+   "no author death year (anonymous)",
+   "Völuspá"
+  ],
+  [
+   "is-sayings-of-the-high-one",
+   "no author death year (anonymous)",
+   "Hávamál"
+  ]
+ ],
+ "missing": [],
+ "no_meta": []
+}

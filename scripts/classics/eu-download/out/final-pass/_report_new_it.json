@@ -1,0 +1,147 @@
+{
+ "it-a-noble-madness": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "it-a-provincial-marriage": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the publisher's title page (Galli, Milano, 1885)"
+  ]
+ },
+ "it-annalena-bilsini": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "it-atlantis": {
+  "removed": {},
+  "rows": [
+   "cut_from 13: an erratum note; the correction is already in the verse"
+  ]
+ },
+ "it-beasts": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "it-faith-and-beauty": {
+  "removed": {},
+  "rows": [
+   "drop 8: someone else's foreword, biography or notice, not the author's text"
+  ]
+ },
+ "it-folder-no-4": {
+  "removed": {},
+  "rows": [
+   "sub 2: the page's hidden letter is W for a drawn O"
+  ]
+ },
+ "it-honest-souls": {
+  "removed": {},
+  "rows": [
+   "drop 0: Ruggero Bonghi's preface"
+  ]
+ },
+ "it-naja-tripudians": {
+  "removed": {},
+  "rows": [
+   "drop 31: press reviews"
+  ]
+ },
+ "it-old-chains": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "it-senio": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "it-the-amulet": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "it-the-betrothed": {
+  "removed": {},
+  "rows": [
+   "sub 11: first letter drawn as a picture",
+   "sub 12: first word drawn as a picture",
+   "sub 13: first letters drawn as a picture",
+   "sub 18: first words drawn as a picture",
+   "sub 33: first letters drawn as a picture"
+  ]
+ },
+ "it-the-book-of-verses": {
+  "removed": {},
+  "rows": [
+   "drop 16: the last chapter is a printer's title page or someone else's text"
+  ]
+ },
+ "it-the-comic-theatre": {
+  "removed": {},
+  "rows": [
+   "cut_from 5: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "it-the-day-after": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "it-the-dying-century": {
+  "removed": {},
+  "rows": [
+   "drop 0: a preface by another writer about Guerrazzi"
+  ]
+ },
+ "it-the-frenzy-of-orlando": {
+  "removed": {},
+  "rows": [
+   "drop 46: Debenedetti's note on the text (editor)",
+   "drop 47: Debenedetti's note on the text (editor)",
+   "drop 48: Debenedetti's note on the text (editor)",
+   "drop 49: Debenedetti's note on the text (editor)"
+  ]
+ },
+ "it-the-friend-s-husband": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "it-the-honourable-girl": {
+  "removed": {},
+  "rows": [
+   "cut_from 5: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "it-the-liar": {
+  "removed": {},
+  "rows": [
+   "cut_from 5: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "it-the-venetian-twins": {
+  "removed": {},
+  "rows": [
+   "cut_from 5: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "it-towards-the-cradle-of-the-world": {
+  "removed": {},
+  "rows": [
+   "drop 0: a preface written after Gozzano's death by another writer"
+  ]
+ }
+}

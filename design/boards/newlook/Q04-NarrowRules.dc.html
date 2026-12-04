@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quality check: rules for narrow windows</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="kit/ag.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@700&amp;family=Inter:wght@400;600&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="sheet" data-theme="{{theme}}">
+<div class="qdoc"><header class="qhead"><h1 class="h-1">Narrow windows</h1><p class="lead">The website is drawn at 1,440 px. Every board was also drawn at 1,024 px to find what breaks. These rules apply under 1,200 px; Q02 and Q03 show two pages drawn with them.</p></header><table class="qtab"><caption class="vh">What changes under 1,200 px</caption><thead><tr><th scope="col">Where</th><th scope="col">Under 1,200 px</th></tr></thead><tbody><tr><th scope="row">Every page</th><td>Sides go to 32 px. Menu words never split. Help moves to the footer. The language button shows RO or EN, with the full name kept for screen readers.</td></tr><tr><th scope="row">Home, signed in</th><td>The side column narrows to 320 px. Shelves show 4 covers a screenful instead of 5. The tips for new members go one a row with the icon beside the words; hints go two across. The writing-now line moves under the faces.</td></tr><tr><th scope="row">Home, signed out</th><td>The passage card keeps 380 px beside the title. The tab bands put their picture under the words. In the faces strip the count stays on one line and the facts at the end wrap.</td></tr><tr><th scope="row">Faces of members</th><td>A face never shrinks: round at its size, the same 12 px overlap at every width. Words beside a row of faces wrap, or move under it, instead.</td></tr><tr><th scope="row">Story page</th><td>The cover sits beside the title with the buttons under it, the numbers beside the blurb with the chapters under it, and the lower sections go two across. A title over 40 characters steps down to 56 px (44 px here), over 70 to 44 px (36 px here), at every width.</td></tr><tr><th scope="row">Reader</th><td>One 160 px advert on the right, or the notes panel in its place; the text keeps up to 720 px. About this story keeps the cover beside the words and moves the writer under them.</td></tr><tr><th scope="row">Chapter editor</th><td>The chapters column narrows to 200 px and the settings move under the paper.</td></tr><tr><th scope="row">Chapter and poem lists</th><td>Reads, likes and notes move under the title, so a long title keeps its room.</td></tr><tr><th scope="row">Story Atlas</th><td>The plan column keeps 240 px so the story picker fits. On At a glance the numbers go under the words. On a character sheet the list narrows to 220 px, the fields go one a row and the head wraps.</td></tr><tr><th scope="row">Join and log in</th><td>The form card keeps 420 px. The big words go to 72 px (60 px for the smaller titles) and the speech notes sit under the line instead of beside the words.</td></tr><tr><th scope="row">Pages with a side column</th><td>Library, Inbox, Help, guides, settings, Classes and About: the side column narrows to between 220 and 340 px and the main column keeps the room.</td></tr><tr><th scope="row">Together</th><td>A forum’s name and counts stay on one line with the newest post under them.</td></tr><tr><th scope="row">Staff site</th><td>Drawn for desktop widths. In a narrow window the find box narrows to 260 px, the top bar keeps one line and side panels move under their list, record or editor.</td></tr><tr><th scope="row">Footer</th><td>The same slim footer: the name with the App Store and Google Play badges, then Night and Language, on the first line, then one row of five, 24 px apart instead of 32. The words column keeps 2.4 parts and each link column 1, so a long story statement runs down its own column and nothing moves under it.</td></tr><tr><th scope="row">Covers</th><td>A title on a cover keeps whole words down to 11 px. A word still too long at 11 px breaks once, with a hyphen.</td></tr><tr><th scope="row">Long words anywhere</th><td>A pen name or title with no spaces breaks inside the word instead of running out of its box or under the next card.</td></tr></tbody></table><section class="qnote"><h2 class="h-4">Found at every width</h2><p class="t">The chapter editor’s Notes list showed each note one word a line, at 1,440 px too. It reads as a numbered list again (D13).</p></section></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","night"],"default":"light"},"$preview":{"width":1552,"height":2067}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Day or night comes from the Tweaks panel. Live controls in Play: each key opens or closes one thing on one frame (_d website, _t iPad, _p iPhone).
+    const v = { theme: (this.props.theme ?? 'light') === 'night' ? 'night' : 'light' };
+    // A control that shows the theme itself (Settings › Theme) reads these, so a night copy shows Night pressed.
+    v.themeday_aria = v.theme === 'night' ? 'false' : 'true'; v.themenight_aria = v.theme === 'night' ? 'true' : 'false';
+    const T = {};
+    const C = {};
+    const s = this.state || {};
+    const keys = Object.keys(T);
+    const on = (k) => (k in s ? !!s[k] : T[k].d);
+    for (const k of keys) {
+      const o = on(k);
+      v[k] = o; v[k + '_not'] = !o; v[k + '_aria'] = o ? 'true' : 'false';
+      v['t_' + k] = () => {
+        const next = {};
+        if (T[k].g) { for (const j of keys) { if (j !== k && T[j].g === T[k].g) next[j] = false; } }
+        next[k] = T[k].r ? true : !on(k);
+        this.setState(next);
+      };
+    }
+    for (const k of Object.keys(C)) {
+      const i = (k in s ? s[k] : 0);
+      for (let n = 0; n < C[k]; n++) v[k + '_' + n] = i === n;
+      v['n_' + k] = () => { const next = {}; next[k] = (i + 1) % C[k]; this.setState(next); };
+    }
+    return v;
+  }
+}
+</script>
+</body>
+</html>

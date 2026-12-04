@@ -1,0 +1,3520 @@
+{
+ "built": [
+  [
+   "uk-kobzar",
+   7,
+   37528
+  ],
+  [
+   "uk-the-haidamaks",
+   13,
+   65750
+  ],
+  [
+   "uk-testament",
+   1,
+   521
+  ],
+  [
+   "uk-the-caucasus",
+   1,
+   4784
+  ],
+  [
+   "uk-the-servant-girl",
+   1,
+   484
+  ],
+  [
+   "uk-the-great-vault",
+   1,
+   11871
+  ],
+  [
+   "uk-the-bewitched-woman",
+   1,
+   5876
+  ],
+  [
+   "uk-eneida",
+   4,
+   110923
+  ],
+  [
+   "uk-natalka-poltavka",
+   2,
+   55330
+  ],
+  [
+   "uk-the-muscovite-sorcerer",
+   1,
+   40950
+  ],
+  [
+   "uk-marusia",
+   2,
+   163764
+  ],
+  [
+   "uk-the-witch-of-konotop",
+   2,
+   151018
+  ],
+  [
+   "uk-the-master-and-the-dog",
+   1,
+   7660
+  ],
+  [
+   "uk-folk-stories",
+   12,
+   173404
+  ],
+  [
+   "uk-the-institute-girl",
+   1,
+   70554
+  ],
+  [
+   "uk-karmeliuk",
+   1,
+   52481
+  ],
+  [
+   "uk-the-black-council",
+   20,
+   328080
+  ],
+  [
+   "uk-the-kaidash-family",
+   10,
+   307896
+  ],
+  [
+   "uk-mykola-dzheria",
+   9,
+   287567
+  ],
+  [
+   "uk-clouds",
+   17,
+   694603
+  ],
+  [
+   "uk-do-the-oxen-bellow-when-their-mangers-are-full",
+   30,
+   661415
+  ],
+  [
+   "uk-zakhar-berkut",
+   9,
+   313512
+  ],
+  [
+   "uk-boryslav-is-laughing",
+   23,
+   475994
+  ],
+  [
+   "uk-crossroads",
+   61,
+   600609
+  ],
+  [
+   "uk-moses",
+   20,
+   45035
+  ],
+  [
+   "uk-withered-leaves",
+   66,
+   55681
+  ],
+  [
+   "uk-fox-mykyta",
+   12,
+   99312
+  ],
+  [
+   "uk-stolen-happiness",
+   5,
+   93845
+  ],
+  [
+   "uk-boa-constrictor",
+   4,
+   167875
+  ],
+  [
+   "uk-the-stonecutters",
+   1,
+   2209
+  ],
+  [
+   "uk-the-forest-song",
+   1,
+   89818
+  ],
+  [
+   "uk-the-noblewoman",
+   5,
+   50589
+  ],
+  [
+   "uk-on-the-wings-of-songs",
+   61,
+   82956
+  ],
+  [
+   "uk-contra-spem-spero",
+   1,
+   1134
+  ],
+  [
+   "uk-the-possessed",
+   1,
+   19652
+  ],
+  [
+   "uk-thoughts-and-dreams",
+   50,
+   107131
+  ],
+  [
+   "uk-shadows-of-forgotten-ancestors",
+   2,
+   96691
+  ],
+  [
+   "uk-fata-morgana",
+   2,
+   172716
+  ],
+  [
+   "uk-intermezzo",
+   1,
+   23162
+  ],
+  [
+   "uk-the-horses-are-not-to-blame",
+   1,
+   39168
+  ],
+  [
+   "uk-at-a-high-price",
+   2,
+   108744
+  ],
+  [
+   "uk-apple-blossom",
+   1,
+   14331
+  ],
+  [
+   "uk-the-blue-booklet",
+   1,
+   3214
+  ],
+  [
+   "uk-the-news",
+   1,
+   4043
+  ],
+  [
+   "uk-the-stone-cross",
+   1,
+   18821
+  ],
+  [
+   "uk-the-princess",
+   20,
+   564273
+  ],
+  [
+   "uk-a-human-being",
+   2,
+   118894
+  ],
+  [
+   "uk-martyn-borulia",
+   5,
+   84272
+  ],
+  [
+   "uk-fables",
+   37,
+   47203
+  ],
+  [
+   "uk-witty-verses",
+   35,
+   28908
+  ],
+  [
+   "uk-notes-of-a-snub-nosed-mephistopheles",
+   5,
+   455306
+  ],
+  [
+   "uk-i-romance",
+   1,
+   30086
+  ],
+  [
+   "uk-a-sentimental-story",
+   2,
+   99877
+  ],
+  [
+   "uk-the-city",
+   28,
+   506790
+  ],
+  [
+   "uk-myna-mazailo",
+   4,
+   100197
+  ],
+  [
+   "uk-joy-embraced-sorrow",
+   106,
+   57905
+  ],
+  [
+   "uk-works",
+   29,
+   171641
+  ],
+  [
+   "uk-little-russian-fables",
+   26,
+   28424
+  ],
+  [
+   "uk-ivan-zolotarenko",
+   1,
+   33272
+  ],
+  [
+   "uk-ukrainian-works",
+   37,
+   50899
+  ],
+  [
+   "uk--2",
+   11,
+   6912
+  ],
+  [
+   "uk--5",
+   1,
+   22683
+  ],
+  [
+   "uk--8",
+   1,
+   9212
+  ],
+  [
+   "uk--9",
+   3,
+   25332
+  ],
+  [
+   "uk--10",
+   1,
+   15288
+  ],
+  [
+   "uk--16",
+   1,
+   7832
+  ],
+  [
+   "uk--18",
+   1,
+   14594
+  ],
+  [
+   "uk--19",
+   1,
+   24193
+  ],
+  [
+   "uk--28",
+   11,
+   10751
+  ],
+  [
+   "uk--29",
+   8,
+   102869
+  ],
+  [
+   "uk-south-russian-folk-tales",
+   11,
+   26324
+  ],
+  [
+   "uk--36",
+   1,
+   37570
+  ],
+  [
+   "uk-ukrainian-folk-tales",
+   10,
+   106533
+  ],
+  [
+   "uk-from-heights-and-depths",
+   137,
+   223975
+  ],
+  [
+   "uk-pantalakha-and-other-stories",
+   3,
+   39816
+  ],
+  [
+   "uk-little-myron-and-other-stories",
+   7,
+   175964
+  ],
+  [
+   "uk--38",
+   4,
+   74040
+  ],
+  [
+   "uk--39",
+   13,
+   222782
+  ],
+  [
+   "uk--42",
+   1,
+   43034
+  ],
+  [
+   "uk--43",
+   4,
+   42197
+  ],
+  [
+   "uk--44",
+   20,
+   118108
+  ],
+  [
+   "uk--47",
+   19,
+   105620
+  ],
+  [
+   "uk--48",
+   1,
+   8134
+  ],
+  [
+   "uk-the-great-meadow-of-zaporizhzhia",
+   2,
+   132889
+  ],
+  [
+   "uk--53",
+   1,
+   1145
+  ],
+  [
+   "uk--55",
+   1,
+   2458
+  ],
+  [
+   "uk--56",
+   1,
+   1979
+  ],
+  [
+   "uk--57",
+   1,
+   2073
+  ],
+  [
+   "uk--58",
+   1,
+   2733
+  ],
+  [
+   "uk--59",
+   1,
+   2442
+  ],
+  [
+   "uk--60",
+   1,
+   2137
+  ],
+  [
+   "uk--153",
+   1,
+   37174
+  ],
+  [
+   "uk--155",
+   1,
+   10667
+  ],
+  [
+   "uk--156",
+   1,
+   22523
+  ],
+  [
+   "uk--157",
+   2,
+   117436
+  ],
+  [
+   "uk--158",
+   1,
+   31780
+  ],
+  [
+   "uk-the-insurgents-and-other-stories",
+   7,
+   69716
+  ],
+  [
+   "uk--178",
+   1,
+   8137
+  ],
+  [
+   "uk--181",
+   8,
+   131933
+  ],
+  [
+   "uk-blows-of-the-hammer-and-the-heart",
+   9,
+   5653
+  ],
+  [
+   "uk--186",
+   1,
+   11707
+  ],
+  [
+   "uk--200",
+   4,
+   18672
+  ],
+  [
+   "uk--204",
+   1,
+   2677
+  ],
+  [
+   "uk--205",
+   1,
+   3330
+  ],
+  [
+   "uk--207",
+   5,
+   27766
+  ],
+  [
+   "uk--209",
+   3,
+   13461
+  ],
+  [
+   "uk--210",
+   1,
+   21217
+  ],
+  [
+   "uk--211",
+   1,
+   30147
+  ],
+  [
+   "uk--213",
+   1,
+   12717
+  ],
+  [
+   "uk--217",
+   37,
+   17767
+  ],
+  [
+   "uk--218",
+   8,
+   3908
+  ],
+  [
+   "uk--219",
+   9,
+   5779
+  ],
+  [
+   "uk-red-prelude",
+   15,
+   13904
+  ],
+  [
+   "uk-3-2",
+   1,
+   525
+  ],
+  [
+   "uk-3-3",
+   1,
+   746
+  ],
+  [
+   "uk--223",
+   1,
+   1886
+  ],
+  [
+   "uk--224",
+   1,
+   1408
+  ],
+  [
+   "uk--226",
+   7,
+   63257
+  ],
+  [
+   "uk--234",
+   10,
+   156241
+  ],
+  [
+   "uk-to-ukraine-poems-1885-1906",
+   18,
+   21655
+  ],
+  [
+   "uk--258",
+   1,
+   21911
+  ],
+  [
+   "uk--259",
+   1,
+   15347
+  ],
+  [
+   "uk--260",
+   1,
+   35540
+  ],
+  [
+   "uk-futur-extra",
+   29,
+   25481
+  ],
+  [
+   "uk--262",
+   1,
+   43254
+  ],
+  [
+   "uk-1892",
+   1,
+   18495
+  ],
+  [
+   "uk--271",
+   8,
+   53982
+  ],
+  [
+   "uk-on-the-feast-of-the-golden-gods",
+   12,
+   54647
+  ],
+  [
+   "uk--274",
+   1,
+   8308
+  ],
+  [
+   "uk--275",
+   21,
+   281289
+  ],
+  [
+   "uk--290",
+   1,
+   17747
+  ],
+  [
+   "uk--291",
+   1,
+   41566
+  ],
+  [
+   "uk--293",
+   19,
+   181198
+  ],
+  [
+   "uk--295",
+   39,
+   127431
+  ],
+  [
+   "uk--300",
+   8,
+   136517
+  ],
+  [
+   "uk--301",
+   8,
+   138463
+  ],
+  [
+   "uk--302",
+   23,
+   30346
+  ],
+  [
+   "uk-the-storm-petrel",
+   1,
+   8337
+  ],
+  [
+   "uk--304",
+   1,
+   5196
+  ],
+  [
+   "uk--305",
+   1,
+   5056
+  ],
+  [
+   "uk--306",
+   1,
+   4095
+  ],
+  [
+   "uk--307",
+   1,
+   2643
+  ],
+  [
+   "uk--308",
+   1,
+   2907
+  ],
+  [
+   "uk--309",
+   1,
+   11462
+  ],
+  [
+   "uk--310",
+   1,
+   6565
+  ],
+  [
+   "uk--311",
+   1,
+   7507
+  ],
+  [
+   "uk--312",
+   1,
+   4353
+  ],
+  [
+   "uk--313",
+   1,
+   7217
+  ],
+  [
+   "uk--314",
+   1,
+   4626
+  ],
+  [
+   "uk--315",
+   1,
+   19730
+  ],
+  [
+   "uk--316",
+   1,
+   6029
+  ],
+  [
+   "uk--318",
+   1,
+   4261
+  ],
+  [
+   "uk--319",
+   1,
+   8201
+  ],
+  [
+   "uk--320",
+   1,
+   4013
+  ],
+  [
+   "uk--321",
+   1,
+   1627
+  ],
+  [
+   "uk--322",
+   1,
+   11605
+  ],
+  [
+   "uk--323",
+   1,
+   1811
+  ],
+  [
+   "uk--324",
+   1,
+   7783
+  ],
+  [
+   "uk--325",
+   1,
+   2322
+  ],
+  [
+   "uk--326",
+   1,
+   4651
+  ],
+  [
+   "uk--327",
+   1,
+   5499
+  ],
+  [
+   "uk--328",
+   28,
+   169011
+  ],
+  [
+   "uk--329",
+   1,
+   6934
+  ],
+  [
+   "uk--330",
+   1,
+   7828
+  ],
+  [
+   "uk--331",
+   1,
+   3511
+  ],
+  [
+   "uk--334",
+   1,
+   1606
+  ],
+  [
+   "uk--345",
+   9,
+   34147
+  ],
+  [
+   "uk--346",
+   8,
+   31258
+  ],
+  [
+   "uk--348",
+   15,
+   181495
+  ],
+  [
+   "uk--353",
+   1,
+   642
+  ],
+  [
+   "uk-1866",
+   1,
+   3786
+  ],
+  [
+   "uk--361",
+   3,
+   7653
+  ],
+  [
+   "uk-the-non-reader",
+   9,
+   114059
+  ],
+  [
+   "uk--367",
+   8,
+   35227
+  ],
+  [
+   "uk--368",
+   1,
+   2829
+  ],
+  [
+   "uk--382",
+   11,
+   9027
+  ],
+  [
+   "uk-output",
+   53,
+   33054
+  ],
+  [
+   "uk--383",
+   15,
+   9435
+  ],
+  [
+   "uk-17-minutes",
+   4,
+   39015
+  ],
+  [
+   "uk--384",
+   1,
+   8967
+  ],
+  [
+   "uk--385",
+   1,
+   9766
+  ],
+  [
+   "uk--387",
+   5,
+   39763
+  ],
+  [
+   "uk--388",
+   4,
+   41312
+  ],
+  [
+   "uk--389",
+   47,
+   26643
+  ],
+  [
+   "uk--390",
+   5,
+   3315
+  ],
+  [
+   "uk--398",
+   33,
+   81490
+  ],
+  [
+   "uk--401",
+   1,
+   1223
+  ],
+  [
+   "uk--413",
+   10,
+   183023
+  ],
+  [
+   "uk-camena",
+   33,
+   54067
+  ],
+  [
+   "uk-in-the-electric-age",
+   1,
+   7379
+  ],
+  [
+   "uk-pre-dawn-symphonies",
+   33,
+   38118
+  ],
+  [
+   "uk-blue-etudes",
+   15,
+   225655
+  ],
+  [
+   "uk-quo-vadis",
+   4,
+   110068
+  ],
+  [
+   "uk--419",
+   40,
+   1138553
+  ],
+  [
+   "uk-1928",
+   8,
+   408990
+  ],
+  [
+   "uk-1927",
+   21,
+   340335
+  ],
+  [
+   "uk-1930",
+   9,
+   384604
+  ],
+  [
+   "uk--438",
+   1,
+   455
+  ],
+  [
+   "uk--439",
+   1,
+   25398
+  ],
+  [
+   "uk--440",
+   33,
+   18628
+  ],
+  [
+   "uk-the-little-doll-the-duel",
+   2,
+   75774
+  ],
+  [
+   "uk--443",
+   3,
+   103889
+  ],
+  [
+   "uk--444",
+   9,
+   346074
+  ],
+  [
+   "uk-the-witch",
+   1,
+   47545
+  ],
+  [
+   "uk--451",
+   1,
+   36077
+  ],
+  [
+   "uk--453",
+   2,
+   127340
+  ],
+  [
+   "uk--455",
+   1,
+   35767
+  ],
+  [
+   "uk--458",
+   1,
+   27864
+  ],
+  [
+   "uk-tales",
+   7,
+   110651
+  ],
+  [
+   "uk--461",
+   2,
+   54466
+  ],
+  [
+   "uk--462",
+   23,
+   622422
+  ],
+  [
+   "uk--463",
+   26,
+   23324
+  ],
+  [
+   "uk-no16",
+   1,
+   19082
+  ],
+  [
+   "uk-no16-2",
+   1,
+   26345
+  ],
+  [
+   "uk--465",
+   2,
+   25694
+  ],
+  [
+   "uk-the-black-angel",
+   4,
+   344790
+  ],
+  [
+   "uk--472",
+   1,
+   88143
+  ],
+  [
+   "uk--473",
+   1,
+   52722
+  ],
+  [
+   "uk--474",
+   7,
+   317741
+  ],
+  [
+   "uk--475",
+   1,
+   27878
+  ],
+  [
+   "uk--476",
+   1,
+   16908
+  ],
+  [
+   "uk-1",
+   61,
+   87562
+  ],
+  [
+   "uk-towards-dawn",
+   14,
+   212696
+  ],
+  [
+   "uk--499",
+   12,
+   247234
+  ],
+  [
+   "uk-spring-storms",
+   1,
+   60543
+  ],
+  [
+   "uk--502",
+   1,
+   10179
+  ],
+  [
+   "uk--508",
+   1,
+   1800
+  ],
+  [
+   "uk--510",
+   38,
+   267980
+  ],
+  [
+   "uk-the-freemasons",
+   8,
+   81442
+  ],
+  [
+   "uk--515",
+   12,
+   47068
+  ],
+  [
+   "uk--516",
+   20,
+   18223
+  ],
+  [
+   "uk--520",
+   1,
+   18567
+  ],
+  [
+   "uk--525",
+   59,
+   25830
+  ],
+  [
+   "uk--529",
+   107,
+   83047
+  ],
+  [
+   "uk--534",
+   9,
+   51342
+  ],
+  [
+   "uk--535",
+   1,
+   36308
+  ],
+  [
+   "uk--537",
+   2,
+   26483
+  ],
+  [
+   "uk--540",
+   1,
+   17924
+  ],
+  [
+   "uk--541",
+   4,
+   41193
+  ],
+  [
+   "uk--542",
+   5,
+   140250
+  ],
+  [
+   "uk--543",
+   4,
+   42315
+  ],
+  [
+   "uk--546",
+   12,
+   141276
+  ],
+  [
+   "uk--548",
+   1,
+   610
+  ],
+  [
+   "uk--563",
+   49,
+   29090
+  ],
+  [
+   "uk--567",
+   1,
+   72673
+  ],
+  [
+   "uk--568",
+   4,
+   112050
+  ],
+  [
+   "uk--579",
+   1,
+   8694
+  ],
+  [
+   "uk--580",
+   1,
+   1278
+  ],
+  [
+   "uk--582",
+   1,
+   25379
+  ],
+  [
+   "uk--583",
+   1,
+   48950
+  ],
+  [
+   "uk--584",
+   1,
+   22434
+  ],
+  [
+   "uk--585",
+   2,
+   17149
+  ],
+  [
+   "uk--586",
+   1,
+   22021
+  ],
+  [
+   "uk--587",
+   1,
+   26657
+  ],
+  [
+   "uk--588",
+   1,
+   27949
+  ],
+  [
+   "uk--589",
+   90,
+   1444604
+  ],
+  [
+   "uk--591",
+   4,
+   37346
+  ],
+  [
+   "uk--592",
+   1,
+   10213
+  ],
+  [
+   "uk--593",
+   1,
+   20089
+  ],
+  [
+   "uk--596",
+   210,
+   169709
+  ],
+  [
+   "uk--597",
+   27,
+   20140
+  ],
+  [
+   "uk--600",
+   11,
+   8973
+  ],
+  [
+   "uk--601",
+   1,
+   32308
+  ],
+  [
+   "uk--602",
+   1,
+   5196
+  ],
+  [
+   "uk--603",
+   1,
+   4575
+  ],
+  [
+   "uk--605",
+   1,
+   14987
+  ],
+  [
+   "uk--612",
+   1,
+   526
+  ],
+  [
+   "uk--616",
+   24,
+   27010
+  ],
+  [
+   "uk--617",
+   1,
+   70233
+  ],
+  [
+   "uk--618",
+   2,
+   111385
+  ],
+  [
+   "uk--620",
+   7,
+   105798
+  ],
+  [
+   "uk--622",
+   19,
+   300581
+  ],
+  [
+   "uk--623",
+   5,
+   24450
+  ],
+  [
+   "uk--625",
+   1,
+   62517
+  ],
+  [
+   "uk-mammoth-tusks",
+   4,
+   82762
+  ],
+  [
+   "uk--627",
+   1,
+   24557
+  ],
+  [
+   "uk--628",
+   1,
+   27825
+  ],
+  [
+   "uk--629",
+   9,
+   3942
+  ],
+  [
+   "uk--641",
+   1,
+   70893
+  ]
+ ],
+ "short": [
+  [
+   "uk-kateryna",
+   387,
+   "Катерина"
+  ],
+  [
+   "uk-the-dream",
+   297,
+   "Сон (У всякого своя доля)"
+  ],
+  [
+   "uk-the-poplar",
+   282,
+   "Тополя (Шевченко)"
+  ],
+  [
+   "uk-nocturne",
+   1094,
+   "Червоний шлях"
+  ],
+  [
+   "uk--3",
+   314,
+   "Ранні вірші (1923–1925)/Сентиментальний тихий полонез"
+  ],
+  [
+   "uk--4",
+   250,
+   "Ранні вірші (1923–1925)/Я вас, Галю, згадував сьогодні"
+  ],
+  [
+   "uk--17",
+   "only 7243 characters came out, too short for a play",
+   "ЛНВ/23/8/Живі сьвідки"
+  ],
+  [
+   "uk-palm-branches",
+   1032,
+   "Пальмове гилля (1923)/В горах Ліванських"
+  ],
+  [
+   "uk--149",
+   720,
+   "Украінська Муза/9/На роспутті"
+  ],
+  [
+   "uk--169",
+   "only 5162 characters came out, too short for a play",
+   "Червоний шлях/1923/3/Поетки брудбіллі"
+  ],
+  [
+   "uk--190",
+   "only 1693 characters came out, too short for a play",
+   "Украінська Муза/3/Заповіт засланця"
+  ],
+  [
+   "uk--191",
+   "only 3011 characters came out, too short for a play",
+   "Украінська Муза/3/Козачий кістяк"
+  ],
+  [
+   "uk--193",
+   948,
+   "Струни/1/Вмер козак, юнак бездольний"
+  ],
+  [
+   "uk--206",
+   1145,
+   "Новели (Стефаник, 1927)/Лан"
+  ],
+  [
+   "uk--208",
+   1433,
+   "Новели (Стефаник, 1927)/Пестунка"
+  ],
+  [
+   "uk-3",
+   266,
+   "Украінська Муза/3/Кедр"
+  ],
+  [
+   "uk--269",
+   "only 4500 characters came out, too short for a play",
+   "Буковина/1892/1/На сьвятім вечорі"
+  ],
+  [
+   "uk-1920",
+   1327,
+   "Григорій Савич Сковорода (український фільософ)/Вільна передача віршів Сковороди/Пісня десята"
+  ],
+  [
+   "uk--280",
+   693,
+   "Струни/1/Ой ти, птичко, жовтобока"
+  ],
+  [
+   "uk--317",
+   1226,
+   "Твори (Дніпрова Чайка, 1919–1920)/1/Морське серце"
+  ],
+  [
+   "uk--355",
+   521,
+   "20-40-ві роки в українській літературі (1922)/Левко Боровиковський/Багатий, бідний"
+  ],
+  [
+   "uk--356",
+   435,
+   "20-40-ві роки в українській літературі (1922)/Левко Боровиковський/Голова"
+  ],
+  [
+   "uk--357",
+   246,
+   "20-40-ві роки в українській літературі (1922)/Левко Боровиковський/Капшук і Калитка"
+  ],
+  [
+   "uk--366",
+   "only 5123 characters came out, too short for a play",
+   "Айша та Мохаммед"
+  ],
+  [
+   "uk--386",
+   "contents page",
+   "Подорож ученого доктора Леонардо і його майбутньої коханки прекрасної Альчести у Слобожанську Швейцарію"
+  ],
+  [
+   "uk--391",
+   440,
+   "Червоний шлях/1923/3/Сільські комунари"
+  ],
+  [
+   "uk--469",
+   472,
+   "ЛНВ/23/8/Люблю вечірнє небо красне…"
+  ],
+  [
+   "uk--497",
+   318,
+   "Руська хата (1877)/Сам на себе нарікаю"
+  ],
+  [
+   "uk--509",
+   "a page did not render on Wikisource",
+   "Поза межами болю"
+  ],
+  [
+   "uk--526",
+   "only 2473 characters came out, too short for a play",
+   "20-40-ві роки в українській літературі (1922)/Павло Білецький-Носенко/Мудрець да старшина войськовий"
+  ],
+  [
+   "uk--527",
+   161,
+   "Пролїсок/Мара"
+  ],
+  [
+   "uk--530",
+   1358,
+   "Червоний шлях/1926/10/Осінь"
+  ],
+  [
+   "uk--536",
+   241,
+   "Огняний змій"
+  ],
+  [
+   "uk--539",
+   133,
+   "Яків Яковлевич"
+  ],
+  [
+   "uk--544",
+   760,
+   "20-40-ві роки в українській літературі (1922)/Петро Гулак-Артемовський/До Любки"
+  ],
+  [
+   "uk--581",
+   346,
+   "Червоний шлях/1925/5/Так по-весінньому ми юні"
+  ],
+  [
+   "uk--590",
+   107,
+   "За мурами"
+  ],
+  [
+   "uk--594",
+   "only 1632 characters came out, too short for a play",
+   "Твори (Руданський, 1912–1914)/1/Байки сьвітовії в оповідках/Преслівля"
+  ],
+  [
+   "uk--599",
+   "held back: the same book as uk-witty-verses (Rudansky's Spivomovky), packed twice"
+  ],
+  [
+   "uk--611",
+   "a page did not render on Wikisource",
+   "Украінська Муза"
+  ],
+  [
+   "uk--644",
+   "only 3583 characters came out, too short for a play",
+   "Вістник полїтики, лїтератури й життя/1918/18/В своїй хатї своя сила і воля і правда"
+  ]
+ ],
+ "missing": [
+  [
+   "uk-",
+   "page not found"
+  ],
+  [
+   "uk--6",
+   "page not found"
+  ],
+  [
+   "uk--7",
+   "page not found"
+  ],
+  [
+   "uk--11",
+   "page not found"
+  ],
+  [
+   "uk--12",
+   "page not found"
+  ],
+  [
+   "uk--13",
+   "page not found"
+  ],
+  [
+   "uk-dramas-and-comedies",
+   "page not found"
+  ],
+  [
+   "uk-a-daredevil-of-the-18th-century",
+   "page not found"
+  ],
+  [
+   "uk-the-captive",
+   "page not found"
+  ],
+  [
+   "uk-the-hired-girl",
+   "page not found"
+  ],
+  [
+   "uk-the-hapless-woman",
+   "page not found"
+  ],
+  [
+   "uk-the-wise-man-and-the-fool",
+   "page not found"
+  ],
+  [
+   "uk--14",
+   "page not found"
+  ],
+  [
+   "uk--15",
+   "page not found"
+  ],
+  [
+   "uk--20",
+   "page not found"
+  ],
+  [
+   "uk--21",
+   "page not found"
+  ],
+  [
+   "uk--22",
+   "page not found"
+  ],
+  [
+   "uk--23",
+   "page not found"
+  ],
+  [
+   "uk--24",
+   "page not found"
+  ],
+  [
+   "uk--25",
+   "page not found"
+  ],
+  [
+   "uk--26",
+   "page not found"
+  ],
+  [
+   "uk--27",
+   "page not found"
+  ],
+  [
+   "uk--30",
+   "page not found"
+  ],
+  [
+   "uk-bless-granny-palazhka-to-die-suddenly",
+   "page not found"
+  ],
+  [
+   "uk-marusia-bohuslavka",
+   "page not found"
+  ],
+  [
+   "uk--31",
+   "page not found"
+  ],
+  [
+   "uk-the-mad-woman",
+   "page not found"
+  ],
+  [
+   "uk-among-enemies",
+   "page not found"
+  ],
+  [
+   "uk--32",
+   "page not found"
+  ],
+  [
+   "uk--33",
+   "page not found"
+  ],
+  [
+   "uk--34",
+   "page not found"
+  ],
+  [
+   "uk--35",
+   "page not found"
+  ],
+  [
+   "uk-my-emerald",
+   "page not found"
+  ],
+  [
+   "uk--40",
+   "page not found"
+  ],
+  [
+   "uk--45",
+   "page not found"
+  ],
+  [
+   "uk-tales-and-sketches-from-ukrainian-life",
+   "page not found"
+  ],
+  [
+   "uk-andrii-lahovsky",
+   "page not found"
+  ],
+  [
+   "uk--49",
+   "page not found"
+  ],
+  [
+   "uk--50",
+   "page not found"
+  ],
+  [
+   "uk--51",
+   "page not found"
+  ],
+  [
+   "uk--52",
+   "page not found"
+  ],
+  [
+   "uk-at-korsun",
+   "page not found"
+  ],
+  [
+   "uk-the-ruined-nest",
+   "page not found"
+  ],
+  [
+   "uk--54",
+   "page not found"
+  ],
+  [
+   "uk--61",
+   "page not found"
+  ],
+  [
+   "uk--62",
+   "page not found"
+  ],
+  [
+   "uk-petro-konashevych-sahaidachny",
+   "page not found"
+  ],
+  [
+   "uk--63",
+   "page not found"
+  ],
+  [
+   "uk--64",
+   "page not found"
+  ],
+  [
+   "uk--65",
+   "page not found"
+  ],
+  [
+   "uk--66",
+   "page not found"
+  ],
+  [
+   "uk--67",
+   "page not found"
+  ],
+  [
+   "uk--68",
+   "page not found"
+  ],
+  [
+   "uk--69",
+   "page not found"
+  ],
+  [
+   "uk--70",
+   "page not found"
+  ],
+  [
+   "uk--71",
+   "page not found"
+  ],
+  [
+   "uk-they-are-felling-the-forest",
+   "page not found"
+  ],
+  [
+   "uk--72",
+   "page not found"
+  ],
+  [
+   "uk--73",
+   "page not found"
+  ],
+  [
+   "uk--74",
+   "page not found"
+  ],
+  [
+   "uk--75",
+   "page not found"
+  ],
+  [
+   "uk--76",
+   "page not found"
+  ],
+  [
+   "uk--77",
+   "page not found"
+  ],
+  [
+   "uk--78",
+   "page not found"
+  ],
+  [
+   "uk--79",
+   "page not found"
+  ],
+  [
+   "uk--80",
+   "page not found"
+  ],
+  [
+   "uk--81",
+   "page not found"
+  ],
+  [
+   "uk--82",
+   "page not found"
+  ],
+  [
+   "uk--84",
+   "page not found"
+  ],
+  [
+   "uk--85",
+   "page not found"
+  ],
+  [
+   "uk--86",
+   "page not found"
+  ],
+  [
+   "uk--87",
+   "page not found"
+  ],
+  [
+   "uk--88",
+   "page not found"
+  ],
+  [
+   "uk--89",
+   "page not found"
+  ],
+  [
+   "uk--90",
+   "page not found"
+  ],
+  [
+   "uk--91",
+   "page not found"
+  ],
+  [
+   "uk--92",
+   "page not found"
+  ],
+  [
+   "uk--93",
+   "page not found"
+  ],
+  [
+   "uk--94",
+   "page not found"
+  ],
+  [
+   "uk--95",
+   "page not found"
+  ],
+  [
+   "uk--96",
+   "page not found"
+  ],
+  [
+   "uk--97",
+   "page not found"
+  ],
+  [
+   "uk--98",
+   "page not found"
+  ],
+  [
+   "uk-from-the-book-of-life",
+   "page not found"
+  ],
+  [
+   "uk-stories",
+   "page not found"
+  ],
+  [
+   "uk--99",
+   "page not found"
+  ],
+  [
+   "uk--100",
+   "page not found"
+  ],
+  [
+   "uk--101",
+   "page not found"
+  ],
+  [
+   "uk--102",
+   "page not found"
+  ],
+  [
+   "uk--103",
+   "page not found"
+  ],
+  [
+   "uk--104",
+   "page not found"
+  ],
+  [
+   "uk-ribbons",
+   "page not found"
+  ],
+  [
+   "uk--105",
+   "page not found"
+  ],
+  [
+   "uk-leaves-are-falling",
+   "page not found"
+  ],
+  [
+   "uk--106",
+   "page not found"
+  ],
+  [
+   "uk--107",
+   "page not found"
+  ],
+  [
+   "uk--108",
+   "page not found"
+  ],
+  [
+   "uk--109",
+   "page not found"
+  ],
+  [
+   "uk--110",
+   "page not found"
+  ],
+  [
+   "uk--111",
+   "page not found"
+  ],
+  [
+   "uk--112",
+   "page not found"
+  ],
+  [
+   "uk--113",
+   "page not found"
+  ],
+  [
+   "uk--114",
+   "page not found"
+  ],
+  [
+   "uk--115",
+   "page not found"
+  ],
+  [
+   "uk--116",
+   "page not found"
+  ],
+  [
+   "uk--117",
+   "page not found"
+  ],
+  [
+   "uk--118",
+   "page not found"
+  ],
+  [
+   "uk--119",
+   "page not found"
+  ],
+  [
+   "uk--120",
+   "page not found"
+  ],
+  [
+   "uk--121",
+   "page not found"
+  ],
+  [
+   "uk--122",
+   "page not found"
+  ],
+  [
+   "uk--123",
+   "page not found"
+  ],
+  [
+   "uk--124",
+   "page not found"
+  ],
+  [
+   "uk--125",
+   "page not found"
+  ],
+  [
+   "uk--126",
+   "page not found"
+  ],
+  [
+   "uk--127",
+   "page not found"
+  ],
+  [
+   "uk--128",
+   "page not found"
+  ],
+  [
+   "uk--129",
+   "page not found"
+  ],
+  [
+   "uk--130",
+   "page not found"
+  ],
+  [
+   "uk--131",
+   "page not found"
+  ],
+  [
+   "uk--132",
+   "page not found"
+  ],
+  [
+   "uk--133",
+   "page not found"
+  ],
+  [
+   "uk--134",
+   "page not found"
+  ],
+  [
+   "uk--135",
+   "page not found"
+  ],
+  [
+   "uk--136",
+   "page not found"
+  ],
+  [
+   "uk--137",
+   "page not found"
+  ],
+  [
+   "uk--138",
+   "page not found"
+  ],
+  [
+   "uk--139",
+   "page not found"
+  ],
+  [
+   "uk--141",
+   "page not found"
+  ],
+  [
+   "uk--142",
+   "page not found"
+  ],
+  [
+   "uk--144",
+   "page not found"
+  ],
+  [
+   "uk--145",
+   "page not found"
+  ],
+  [
+   "uk--146",
+   "page not found"
+  ],
+  [
+   "uk--148",
+   "page not found"
+  ],
+  [
+   "uk--150",
+   "page not found"
+  ],
+  [
+   "uk--151",
+   "page not found"
+  ],
+  [
+   "uk--152",
+   "page not found"
+  ],
+  [
+   "uk--154",
+   "page not found"
+  ],
+  [
+   "uk--159",
+   "page not found"
+  ],
+  [
+   "uk--160",
+   "page not found"
+  ],
+  [
+   "uk--161",
+   "page not found"
+  ],
+  [
+   "uk--162",
+   "page not found"
+  ],
+  [
+   "uk--163",
+   "page not found"
+  ],
+  [
+   "uk--164",
+   "page not found"
+  ],
+  [
+   "uk--165",
+   "page not found"
+  ],
+  [
+   "uk--166",
+   "page not found"
+  ],
+  [
+   "uk--167",
+   "page not found"
+  ],
+  [
+   "uk--168",
+   "page not found"
+  ],
+  [
+   "uk--170",
+   "page not found"
+  ],
+  [
+   "uk--171",
+   "page not found"
+  ],
+  [
+   "uk--172",
+   "page not found"
+  ],
+  [
+   "uk--173",
+   "page not found"
+  ],
+  [
+   "uk--174",
+   "page not found"
+  ],
+  [
+   "uk--175",
+   "page not found"
+  ],
+  [
+   "uk--176",
+   "page not found"
+  ],
+  [
+   "uk--179",
+   "page not found"
+  ],
+  [
+   "uk--180",
+   "page not found"
+  ],
+  [
+   "uk--182",
+   "page not found"
+  ],
+  [
+   "uk--183",
+   "page not found"
+  ],
+  [
+   "uk--184",
+   "page not found"
+  ],
+  [
+   "uk--185",
+   "page not found"
+  ],
+  [
+   "uk--188",
+   "page not found"
+  ],
+  [
+   "uk--189",
+   "page not found"
+  ],
+  [
+   "uk--192",
+   "page not found"
+  ],
+  [
+   "uk--194",
+   "page not found"
+  ],
+  [
+   "uk--195",
+   "page not found"
+  ],
+  [
+   "uk--196",
+   "page not found"
+  ],
+  [
+   "uk--197",
+   "page not found"
+  ],
+  [
+   "uk--198",
+   "page not found"
+  ],
+  [
+   "uk--199",
+   "page not found"
+  ],
+  [
+   "uk--202",
+   "page not found"
+  ],
+  [
+   "uk--203",
+   "page not found"
+  ],
+  [
+   "uk--212",
+   "page not found"
+  ],
+  [
+   "uk--214",
+   "page not found"
+  ],
+  [
+   "uk--215",
+   "page not found"
+  ],
+  [
+   "uk--216",
+   "page not found"
+  ],
+  [
+   "uk--220",
+   "page not found"
+  ],
+  [
+   "uk--221",
+   "page not found"
+  ],
+  [
+   "uk--222",
+   "page not found"
+  ],
+  [
+   "uk--227",
+   "page not found"
+  ],
+  [
+   "uk--228",
+   "page not found"
+  ],
+  [
+   "uk--229",
+   "page not found"
+  ],
+  [
+   "uk--230",
+   "page not found"
+  ],
+  [
+   "uk--231",
+   "page not found"
+  ],
+  [
+   "uk--232",
+   "page not found"
+  ],
+  [
+   "uk--233",
+   "page not found"
+  ],
+  [
+   "uk--235",
+   "page not found"
+  ],
+  [
+   "uk--236",
+   "page not found"
+  ],
+  [
+   "uk-per-pedes-apostolorum",
+   "page not found"
+  ],
+  [
+   "uk--239",
+   "page not found"
+  ],
+  [
+   "uk--240",
+   "page not found"
+  ],
+  [
+   "uk--242",
+   "page not found"
+  ],
+  [
+   "uk--243",
+   "page not found"
+  ],
+  [
+   "uk--244",
+   "page not found"
+  ],
+  [
+   "uk--245",
+   "page not found"
+  ],
+  [
+   "uk-to-ukraine-poems-1884-1917",
+   "page not found"
+  ],
+  [
+   "uk--246",
+   "page not found"
+  ],
+  [
+   "uk--247",
+   "page not found"
+  ],
+  [
+   "uk--248",
+   "page not found"
+  ],
+  [
+   "uk--249",
+   "page not found"
+  ],
+  [
+   "uk--250",
+   "page not found"
+  ],
+  [
+   "uk--251",
+   "page not found"
+  ],
+  [
+   "uk--252",
+   "page not found"
+  ],
+  [
+   "uk--253",
+   "page not found"
+  ],
+  [
+   "uk--254",
+   "page not found"
+  ],
+  [
+   "uk--255",
+   "page not found"
+  ],
+  [
+   "uk--256",
+   "page not found"
+  ],
+  [
+   "uk--257",
+   "page not found"
+  ],
+  [
+   "uk--261",
+   "page not found"
+  ],
+  [
+   "uk--263",
+   "page not found"
+  ],
+  [
+   "uk--264",
+   "page not found"
+  ],
+  [
+   "uk-the-stone-soul",
+   "page not found"
+  ],
+  [
+   "uk--265",
+   "page not found"
+  ],
+  [
+   "uk--266",
+   "page not found"
+  ],
+  [
+   "uk-the-stone-soul-2",
+   "page not found"
+  ],
+  [
+   "uk-hard-times",
+   "page not found"
+  ],
+  [
+   "uk--267",
+   "page not found"
+  ],
+  [
+   "uk--268",
+   "page not found"
+  ],
+  [
+   "uk--270",
+   "page not found"
+  ],
+  [
+   "uk--272",
+   "page not found"
+  ],
+  [
+   "uk--273",
+   "page not found"
+  ],
+  [
+   "uk--276",
+   "page not found"
+  ],
+  [
+   "uk--277",
+   "page not found"
+  ],
+  [
+   "uk--278",
+   "page not found"
+  ],
+  [
+   "uk--279",
+   "page not found"
+  ],
+  [
+   "uk--281",
+   "page not found"
+  ],
+  [
+   "uk--282",
+   "page not found"
+  ],
+  [
+   "uk--283",
+   "page not found"
+  ],
+  [
+   "uk--284",
+   "page not found"
+  ],
+  [
+   "uk--285",
+   "page not found"
+  ],
+  [
+   "uk--286",
+   "page not found"
+  ],
+  [
+   "uk--287",
+   "page not found"
+  ],
+  [
+   "uk--288",
+   "page not found"
+  ],
+  [
+   "uk--289",
+   "page not found"
+  ],
+  [
+   "uk--292",
+   "page not found"
+  ],
+  [
+   "uk--294",
+   "page not found"
+  ],
+  [
+   "uk--296",
+   "page not found"
+  ],
+  [
+   "uk--297",
+   "page not found"
+  ],
+  [
+   "uk--298",
+   "page not found"
+  ],
+  [
+   "uk--299",
+   "page not found"
+  ],
+  [
+   "uk--303",
+   "page not found"
+  ],
+  [
+   "uk--332",
+   "page not found"
+  ],
+  [
+   "uk--333",
+   "page not found"
+  ],
+  [
+   "uk--335",
+   "page not found"
+  ],
+  [
+   "uk--336",
+   "page not found"
+  ],
+  [
+   "uk--337",
+   "page not found"
+  ],
+  [
+   "uk--338",
+   "page not found"
+  ],
+  [
+   "uk--339",
+   "page not found"
+  ],
+  [
+   "uk--340",
+   "page not found"
+  ],
+  [
+   "uk--342",
+   "page not found"
+  ],
+  [
+   "uk--343",
+   "page not found"
+  ],
+  [
+   "uk-otaman-zelenyi",
+   "page not found"
+  ],
+  [
+   "uk--344",
+   "page not found"
+  ],
+  [
+   "uk--347",
+   "page not found"
+  ],
+  [
+   "uk--349",
+   "page not found"
+  ],
+  [
+   "uk--350",
+   "page not found"
+  ],
+  [
+   "uk--351",
+   "page not found"
+  ],
+  [
+   "uk--352",
+   "page not found"
+  ],
+  [
+   "uk--354",
+   "page not found"
+  ],
+  [
+   "uk--358",
+   "page not found"
+  ],
+  [
+   "uk--359",
+   "page not found"
+  ],
+  [
+   "uk--360",
+   "page not found"
+  ],
+  [
+   "uk--362",
+   "page not found"
+  ],
+  [
+   "uk--363",
+   "page not found"
+  ],
+  [
+   "uk--364",
+   "page not found"
+  ],
+  [
+   "uk-sly-panko-and-other-stories",
+   "page not found"
+  ],
+  [
+   "uk--365",
+   "page not found"
+  ],
+  [
+   "uk-a-peasant-s-death",
+   "page not found"
+  ],
+  [
+   "uk--369",
+   "page not found"
+  ],
+  [
+   "uk--370",
+   "page not found"
+  ],
+  [
+   "uk--371",
+   "page not found"
+  ],
+  [
+   "uk--372",
+   "page not found"
+  ],
+  [
+   "uk--373",
+   "page not found"
+  ],
+  [
+   "uk--374",
+   "page not found"
+  ],
+  [
+   "uk--375",
+   "page not found"
+  ],
+  [
+   "uk--376",
+   "page not found"
+  ],
+  [
+   "uk--377",
+   "page not found"
+  ],
+  [
+   "uk--378",
+   "page not found"
+  ],
+  [
+   "uk--379",
+   "page not found"
+  ],
+  [
+   "uk--380",
+   "page not found"
+  ],
+  [
+   "uk--381",
+   "page not found"
+  ],
+  [
+   "uk--392",
+   "page not found"
+  ],
+  [
+   "uk-the-churchwarden-s-daughter",
+   "page not found"
+  ],
+  [
+   "uk--393",
+   "page not found"
+  ],
+  [
+   "uk--394",
+   "page not found"
+  ],
+  [
+   "uk-by-the-pike-s-command",
+   "page not found"
+  ],
+  [
+   "uk--395",
+   "page not found"
+  ],
+  [
+   "uk-give-the-heart-free-rein-and-it-will-lead-you-into-bondage",
+   "page not found"
+  ],
+  [
+   "uk--396",
+   "page not found"
+  ],
+  [
+   "uk--397",
+   "page not found"
+  ],
+  [
+   "uk-the-village-is-dying",
+   "page not found"
+  ],
+  [
+   "uk-the-highlands",
+   "page not found"
+  ],
+  [
+   "uk-the-village-suffers",
+   "page not found"
+  ],
+  [
+   "uk--399",
+   "page not found"
+  ],
+  [
+   "uk--400",
+   "page not found"
+  ],
+  [
+   "uk--402",
+   "page not found"
+  ],
+  [
+   "uk--403",
+   "page not found"
+  ],
+  [
+   "uk--404",
+   "page not found"
+  ],
+  [
+   "uk--405",
+   "page not found"
+  ],
+  [
+   "uk--406",
+   "page not found"
+  ],
+  [
+   "uk-in-the-radiance-of-dreams",
+   "page not found"
+  ],
+  [
+   "uk--407",
+   "page not found"
+  ],
+  [
+   "uk--408",
+   "page not found"
+  ],
+  [
+   "uk--409",
+   "page not found"
+  ],
+  [
+   "uk--410",
+   "page not found"
+  ],
+  [
+   "uk-the-night-of-pereiaslav",
+   "page not found"
+  ],
+  [
+   "uk--414",
+   "page not found"
+  ],
+  [
+   "uk--415",
+   "page not found"
+  ],
+  [
+   "uk--416",
+   "page not found"
+  ],
+  [
+   "uk--417",
+   "page not found"
+  ],
+  [
+   "uk--418",
+   "page not found"
+  ],
+  [
+   "uk--420",
+   "page not found"
+  ],
+  [
+   "uk--421",
+   "page not found"
+  ],
+  [
+   "uk--422",
+   "page not found"
+  ],
+  [
+   "uk--423",
+   "page not found"
+  ],
+  [
+   "uk--424",
+   "page not found"
+  ],
+  [
+   "uk--425",
+   "page not found"
+  ],
+  [
+   "uk--426",
+   "page not found"
+  ],
+  [
+   "uk--427",
+   "page not found"
+  ],
+  [
+   "uk--428",
+   "page not found"
+  ],
+  [
+   "uk--429",
+   "page not found"
+  ],
+  [
+   "uk--430",
+   "page not found"
+  ],
+  [
+   "uk--431",
+   "page not found"
+  ],
+  [
+   "uk--432",
+   "page not found"
+  ],
+  [
+   "uk-the-tragedy-of-the-first-of-may",
+   "page not found"
+  ],
+  [
+   "uk--433",
+   "page not found"
+  ],
+  [
+   "uk--434",
+   "page not found"
+  ],
+  [
+   "uk--435",
+   "page not found"
+  ],
+  [
+   "uk--436",
+   "page not found"
+  ],
+  [
+   "uk--437",
+   "page not found"
+  ],
+  [
+   "uk--441",
+   "page not found"
+  ],
+  [
+   "uk--445",
+   "page not found"
+  ],
+  [
+   "uk--446",
+   "page not found"
+  ],
+  [
+   "uk-christmas-night",
+   "page not found"
+  ],
+  [
+   "uk--447",
+   "page not found"
+  ],
+  [
+   "uk--448",
+   "page not found"
+  ],
+  [
+   "uk-don-t-go-to-the-evening-parties-hryts",
+   "page not found"
+  ],
+  [
+   "uk-bohdan-khmelnytsky",
+   "page not found"
+  ],
+  [
+   "uk--449",
+   "page not found"
+  ],
+  [
+   "uk--450",
+   "page not found"
+  ],
+  [
+   "uk-the-siege-of-busha",
+   "page not found"
+  ],
+  [
+   "uk--452",
+   "page not found"
+  ],
+  [
+   "uk--454",
+   "page not found"
+  ],
+  [
+   "uk--456",
+   "page not found"
+  ],
+  [
+   "uk--457",
+   "page not found"
+  ],
+  [
+   "uk--460",
+   "page not found"
+  ],
+  [
+   "uk-stone-grapes",
+   "page not found"
+  ],
+  [
+   "uk--464",
+   "page not found"
+  ],
+  [
+   "uk--466",
+   "page not found"
+  ],
+  [
+   "uk--467",
+   "page not found"
+  ],
+  [
+   "uk--468",
+   "page not found"
+  ],
+  [
+   "uk--470",
+   "page not found"
+  ],
+  [
+   "uk-on-the-way-to-the-fairy-tale",
+   "page not found"
+  ],
+  [
+   "uk-dramatic-etudes",
+   "page not found"
+  ],
+  [
+   "uk--477",
+   "page not found"
+  ],
+  [
+   "uk--478",
+   "page not found"
+  ],
+  [
+   "uk-peal-of-bells",
+   "page not found"
+  ],
+  [
+   "uk--479",
+   "page not found"
+  ],
+  [
+   "uk--480",
+   "page not found"
+  ],
+  [
+   "uk--481",
+   "page not found"
+  ],
+  [
+   "uk--482",
+   "page not found"
+  ],
+  [
+   "uk--483",
+   "page not found"
+  ],
+  [
+   "uk--484",
+   "page not found"
+  ],
+  [
+   "uk--485",
+   "page not found"
+  ],
+  [
+   "uk--486",
+   "page not found"
+  ],
+  [
+   "uk--487",
+   "page not found"
+  ],
+  [
+   "uk--488",
+   "page not found"
+  ],
+  [
+   "uk--489",
+   "page not found"
+  ],
+  [
+   "uk--490",
+   "page not found"
+  ],
+  [
+   "uk--491",
+   "page not found"
+  ],
+  [
+   "uk--492",
+   "page not found"
+  ],
+  [
+   "uk--493",
+   "page not found"
+  ],
+  [
+   "uk--494",
+   "page not found"
+  ],
+  [
+   "uk--495",
+   "page not found"
+  ],
+  [
+   "uk--496",
+   "page not found"
+  ],
+  [
+   "uk-novellas",
+   "page not found"
+  ],
+  [
+   "uk-ukrainian-proverbs-sayings-and-suchlike",
+   "page not found"
+  ],
+  [
+   "uk--498",
+   "page not found"
+  ],
+  [
+   "uk--500",
+   "page not found"
+  ],
+  [
+   "uk--501",
+   "page not found"
+  ],
+  [
+   "uk--503",
+   "page not found"
+  ],
+  [
+   "uk--504",
+   "page not found"
+  ],
+  [
+   "uk--505",
+   "page not found"
+  ],
+  [
+   "uk--506",
+   "page not found"
+  ],
+  [
+   "uk--507",
+   "page not found"
+  ],
+  [
+   "uk-prince-yaroslav-osmomysl",
+   "page not found"
+  ],
+  [
+   "uk--511",
+   "page not found"
+  ],
+  [
+   "uk--512",
+   "page not found"
+  ],
+  [
+   "uk--513",
+   "page not found"
+  ],
+  [
+   "uk--514",
+   "page not found"
+  ],
+  [
+   "uk--517",
+   "page not found"
+  ],
+  [
+   "uk--518",
+   "page not found"
+  ],
+  [
+   "uk--519",
+   "page not found"
+  ],
+  [
+   "uk--521",
+   "page not found"
+  ],
+  [
+   "uk--522",
+   "page not found"
+  ],
+  [
+   "uk--523",
+   "page not found"
+  ],
+  [
+   "uk--524",
+   "page not found"
+  ],
+  [
+   "uk--528",
+   "page not found"
+  ],
+  [
+   "uk--531",
+   "page not found"
+  ],
+  [
+   "uk--532",
+   "page not found"
+  ],
+  [
+   "uk-princess-strawberry",
+   "page not found"
+  ],
+  [
+   "uk--533",
+   "page not found"
+  ],
+  [
+   "uk-amid-the-steppes",
+   "page not found"
+  ],
+  [
+   "uk--538",
+   "page not found"
+  ],
+  [
+   "uk--545",
+   "page not found"
+  ],
+  [
+   "uk--547",
+   "page not found"
+  ],
+  [
+   "uk--549",
+   "page not found"
+  ],
+  [
+   "uk--550",
+   "page not found"
+  ],
+  [
+   "uk--551",
+   "page not found"
+  ],
+  [
+   "uk--552",
+   "page not found"
+  ],
+  [
+   "uk--553",
+   "page not found"
+  ],
+  [
+   "uk--554",
+   "page not found"
+  ],
+  [
+   "uk--555",
+   "page not found"
+  ],
+  [
+   "uk--556",
+   "page not found"
+  ],
+  [
+   "uk--557",
+   "page not found"
+  ],
+  [
+   "uk--558",
+   "page not found"
+  ],
+  [
+   "uk--559",
+   "page not found"
+  ],
+  [
+   "uk--560",
+   "page not found"
+  ],
+  [
+   "uk--561",
+   "page not found"
+  ],
+  [
+   "uk-on-the-prut",
+   "page not found"
+  ],
+  [
+   "uk--562",
+   "page not found"
+  ],
+  [
+   "uk--564",
+   "page not found"
+  ],
+  [
+   "uk--565",
+   "page not found"
+  ],
+  [
+   "uk--566",
+   "page not found"
+  ],
+  [
+   "uk--569",
+   "page not found"
+  ],
+  [
+   "uk--570",
+   "page not found"
+  ],
+  [
+   "uk--571",
+   "page not found"
+  ],
+  [
+   "uk--572",
+   "page not found"
+  ],
+  [
+   "uk-the-tale-of-the-old-mill",
+   "page not found"
+  ],
+  [
+   "uk--573",
+   "page not found"
+  ],
+  [
+   "uk--574",
+   "page not found"
+  ],
+  [
+   "uk--575",
+   "page not found"
+  ],
+  [
+   "uk--576",
+   "page not found"
+  ],
+  [
+   "uk--577",
+   "page not found"
+  ],
+  [
+   "uk--578",
+   "page not found"
+  ],
+  [
+   "uk--595",
+   "page not found"
+  ],
+  [
+   "uk--598",
+   "page not found"
+  ],
+  [
+   "uk--604",
+   "page not found"
+  ],
+  [
+   "uk-i",
+   "page not found"
+  ],
+  [
+   "uk--606",
+   "page not found"
+  ],
+  [
+   "uk--607",
+   "page not found"
+  ],
+  [
+   "uk--608",
+   "page not found"
+  ],
+  [
+   "uk--609",
+   "page not found"
+  ],
+  [
+   "uk--610",
+   "page not found"
+  ],
+  [
+   "uk--613",
+   "page not found"
+  ],
+  [
+   "uk--614",
+   "page not found"
+  ],
+  [
+   "uk--615",
+   "page not found"
+  ],
+  [
+   "uk--619",
+   "page not found"
+  ],
+  [
+   "uk--621",
+   "page not found"
+  ],
+  [
+   "uk--624",
+   "page not found"
+  ],
+  [
+   "uk--626",
+   "page not found"
+  ],
+  [
+   "uk-four-sabres",
+   "page not found"
+  ],
+  [
+   "uk--630",
+   "page not found"
+  ],
+  [
+   "uk--631",
+   "page not found"
+  ],
+  [
+   "uk--632",
+   "page not found"
+  ],
+  [
+   "uk--633",
+   "page not found"
+  ],
+  [
+   "uk--634",
+   "page not found"
+  ],
+  [
+   "uk-17-13",
+   "page not found"
+  ],
+  [
+   "uk--635",
+   "page not found"
+  ],
+  [
+   "uk--636",
+   "page not found"
+  ],
+  [
+   "uk--637",
+   "page not found"
+  ],
+  [
+   "uk--638",
+   "page not found"
+  ],
+  [
+   "uk--639",
+   "page not found"
+  ],
+  [
+   "uk--640",
+   "page not found"
+  ],
+  [
+   "uk--642",
+   "page not found"
+  ],
+  [
+   "uk--643",
+   "page not found"
+  ],
+  [
+   "uk--645",
+   "page not found"
+  ],
+  [
+   "uk--646",
+   "page not found"
+  ],
+  [
+   "uk--647",
+   "page not found"
+  ],
+  [
+   "uk--648",
+   "page not found"
+  ],
+  [
+   "uk--649",
+   "page not found"
+  ],
+  [
+   "uk--650",
+   "page not found"
+  ]
+ ],
+ "no_meta": [
+  "uk-tales-about-freedom",
+  "uk--37",
+  "uk--41",
+  "uk--46",
+  "uk--83",
+  "uk--140",
+  "uk--143",
+  "uk--147",
+  "uk--177",
+  "uk-poems",
+  "uk--187",
+  "uk--201",
+  "uk--225",
+  "uk--237",
+  "uk--238",
+  "uk--241",
+  "uk--341",
+  "uk--411",
+  "uk--412",
+  "uk--442",
+  "uk--459",
+  "uk--471",
+  "uk-the-bell-old-ruthenian-dumas-and-songs"
+ ]
+}

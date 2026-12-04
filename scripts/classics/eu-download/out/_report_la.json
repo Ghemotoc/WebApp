@@ -1,0 +1,128 @@
+{
+ "built": [
+  [
+   "la-amphitryon",
+   7,
+   63111
+  ],
+  [
+   "la-the-pot-of-gold",
+   9,
+   48803
+  ],
+  [
+   "la-the-braggart-soldier",
+   8,
+   90305
+  ],
+  [
+   "la-the-woman-of-andros",
+   2,
+   59873
+  ],
+  [
+   "la-the-brothers",
+   9,
+   57929
+  ],
+  [
+   "la-the-golden-ass",
+   351,
+   393960
+  ],
+  [
+   "la-satires-1031",
+   1,
+   32621
+  ],
+  [
+   "la-epigrams",
+   1175,
+   358048
+  ],
+  [
+   "la-the-consolation-of-philosophy",
+   3,
+   216372
+  ]
+ ],
+ "short": [
+  [
+   "la-the-aeneid",
+   "no author death year (anonymous)",
+   "Aeneis"
+  ],
+  [
+   "la-the-georgics",
+   "no author death year (anonymous)",
+   "Georgicon (Greenough)"
+  ],
+  [
+   "la-the-eclogues",
+   "no author death year (anonymous)",
+   "Eclogae vel bucolica"
+  ],
+  [
+   "la-metamorphoses",
+   "no author death year (anonymous)",
+   "Metamorphoses (Ovidius)"
+  ],
+  [
+   "la-the-art-of-love",
+   "no author death year (anonymous)",
+   "Ars amatoria"
+  ],
+  [
+   "la-heroides",
+   "no author death year (anonymous)",
+   "Heroides"
+  ],
+  [
+   "la-odes",
+   "no author death year (anonymous)",
+   "Carmina (Horatius)"
+  ],
+  [
+   "la-the-art-of-poetry",
+   "no author death year (anonymous)",
+   "Ars poetica"
+  ],
+  [
+   "la-satires",
+   "no author death year (anonymous)",
+   "Sermones (Horatius)"
+  ],
+  [
+   "la-poems",
+   "no author death year (anonymous)",
+   "Carmina (Catullus, ed. Merrill)"
+  ],
+  [
+   "la-on-the-nature-of-things",
+   "no author death year (anonymous)",
+   "De rerum natura (Titus Lucretius Carus)"
+  ],
+  [
+   "la-medea",
+   "no author death year (anonymous)",
+   "Medea"
+  ],
+  [
+   "la-phaedra",
+   "no author death year (anonymous)",
+   "Phaedra"
+  ],
+  [
+   "la-the-civil-war",
+   "no author death year (anonymous)",
+   "Pharsalia"
+  ],
+  [
+   "la-fables",
+   "no author death year (anonymous)",
+   "Fabulae (Phaedrus)"
+  ]
+ ],
+ "missing": [],
+ "no_meta": []
+}

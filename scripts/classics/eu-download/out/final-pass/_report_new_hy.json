@@ -1,0 +1,44 @@
+{
+ "hy-anahit": {
+  "removed": {
+   "byte_order_mark": 21
+  },
+  "rows": []
+ },
+ "hy-anoush": {
+  "removed": {
+   "byte_order_mark": 24
+  },
+  "rows": []
+ },
+ "hy-araksia-or-the-governess": {
+  "removed": {
+   "byte_order_mark": 141
+  },
+  "rows": []
+ },
+ "hy-mayda": {
+  "removed": {
+   "byte_order_mark": 54
+  },
+  "rows": []
+ },
+ "hy-siranush": {
+  "removed": {
+   "byte_order_mark": 171
+  },
+  "rows": []
+ },
+ "hy-the-capture-of-tmkaberd": {
+  "removed": {
+   "byte_order_mark": 55
+  },
+  "rows": []
+ },
+ "hy-the-honourable-beggars": {
+  "removed": {
+   "byte_order_mark": 16
+  },
+  "rows": []
+ }
+}

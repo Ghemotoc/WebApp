@@ -11,6 +11,14 @@
  * page's theme colour. Staff's search title and description (S1-E11-38) win over the hero's words,
  * and a canonical link names the page's one address. A live page is indexable unless staff hid it
  * from search engines; an unknown, archived or not yet live address gets noindex. If the database can't be reached, the page goes out unchanged.
+ * SEO-FIX-1 (Search Console, 4 Dec 2026: Google picked "/c/apps" over "/ro/ro/c/apps" as the same
+ * page): an address with a country and language uses that language's words ("/ro/en/c/…" the
+ * English hero, any language but Romanian the English one, as the page itself does), sets
+ * <html lang> and names itself as canonical; the older "/c/<name>" names the page for visitors from
+ * anywhere ("/ro/en/c/<name>", the x-default place of the website pages) as canonical, so search
+ * engines list one address per language. The hero's title and introduction also go into the first
+ * HTML as real text (as GROWTH-1 does for the home and help pages), so a crawler that never runs
+ * JavaScript doesn't see an empty page.
  * Who calls it: functions/c/[[path]].ts on Cloudflare Pages, and server/pages-functions-plugin.ts
  * locally (npm run dev, npm run preview and the end-to-end tests).
  * What it calls: the Supabase REST endpoint /rest/v1/rpc/landing_page with the public anon key,
@@ -18,10 +26,21 @@
  * with Staff › Website › Search and sharing, S1-E11-39).
  * Never logged: the request, the visitor or any page text (CLAUDE.md rule 12).
  */
-import { escapeHtml, injectIntoHead, siteNameOf, type DatabaseSettings } from './link-preview.ts';
+import {
+  escapeHtml,
+  injectIntoHead,
+  injectIntoRoot,
+  siteNameOf,
+  type DatabaseSettings,
+} from './link-preview.ts';
 import { linkPreviewPalette } from './link-preview-palette.ts';
-import { landingPageWords } from '../src/lib/searchWords';
-import { pathWithoutPlace } from '../src/lib/websitePlace';
+import {
+  landingBlocksOf,
+  landingPageWords,
+  textOf,
+  type LandingLanguage,
+} from '../src/lib/searchWords';
+import { fallbackPlace, pathAtPlace, pathWithoutPlace, placeOfPath } from '../src/lib/websitePlace';
 
 /** What a landing page's preview shows. */
 export interface LandingPreview {
@@ -31,14 +50,19 @@ export interface LandingPreview {
   colour: string;
   /** True when staff asked search engines not to list the page (S1-E11-38). */
   isHidden: boolean;
+  /**
+   * The hero's own title and introduction in the page's language (never staff's search fields),
+   * written into the first HTML as real text (SEO-FIX-1). Missing in older callers and tests.
+   */
+  visible?: { heading: string; intro: string };
 }
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
 export interface LandingLinkHost {
   /** The app's index.html as the host would serve it. */
   fetchIndexHtml: () => Promise<Response>;
-  /** The preview for a page's name, or null when there is none. */
-  findPreview: (slug: string) => Promise<LandingPreview | null>;
+  /** The preview for a page's name in one of its languages, or null when there is none. */
+  findPreview: (slug: string, language: LandingLanguage) => Promise<LandingPreview | null>;
 }
 
 /** The size of the pictures in public/link-previews/ (scripts/make-link-preview-images.ts). */
@@ -66,32 +90,91 @@ export function parseLandingAddress(pathname: string): string | null {
 interface LandingRow {
   content: {
     theme?: string;
-    blocks?: Array<{ kind?: string; ro?: { title?: string; intro?: string } }>;
-    /** The search fields (S1-E11-38); the preview reads the Romanian words, as it does the hero's. */
-    search?: { hidden?: boolean; ro?: { title?: string; description?: string } };
+    blocks?: Array<{
+      kind?: string;
+      ro?: { title?: string; intro?: string };
+      en?: { title?: string; intro?: string };
+    }>;
+    /** The search fields (S1-E11-38), in each of the page's two languages. */
+    search?: {
+      hidden?: boolean;
+      ro?: { title?: string; description?: string };
+      en?: { title?: string; description?: string };
+    };
   };
 }
 
 /**
- * Turns landing_page()'s answer into the preview: the hero's Romanian title and introduction,
- * and the theme's colour (plum when the theme isn't one of the pictures).
+ * Turns landing_page()'s answer into the preview: the hero's title and introduction in the wanted
+ * language (Romanian by default), and the theme's colour (plum when the theme isn't one of the
+ * pictures).
  *
  * @param row - the page as the database answered it
+ * @param language - which of the page's two languages to read ("ro" when left out)
  * @returns the preview, or null when the page has no hero title
  */
-export function landingPreviewFrom(row: LandingRow): LandingPreview | null {
-  // Step 1: the words: staff's Romanian search fields win, an empty one keeps the hero's
-  // (S1-E11-38; src/lib/searchWords.ts, shared with Staff › Website › Search and sharing).
-  const heroTitle = landingPageWords({ blocks: row.content.blocks }).title;
-  if (heroTitle === '') return null;
-  const words = landingPageWords(row.content);
-  // Step 2: the theme's colour, plum when the theme isn't one of the pictures.
+export function landingPreviewFrom(
+  row: LandingRow,
+  language: LandingLanguage = 'ro',
+): LandingPreview | null {
+  // Step 1: the words: staff's search fields win, an empty one keeps the hero's (S1-E11-38;
+  // src/lib/searchWords.ts, shared with Staff › Website › Search and sharing).
+  const ownWords = landingPageWords({ blocks: row.content.blocks }, language);
+  if (ownWords.title === '') return null;
+  const words = landingPageWords(row.content, language);
+  // Step 2: the hero's own words for the first HTML: the same title, and its introduction in full.
+  const hero = landingBlocksOf(row.content.blocks).find((block) => block.kind === 'hero');
+  const heroIntro = textOf(hero?.[language]?.intro);
+  const intro = heroIntro === '' ? textOf(hero?.ro?.intro) : heroIntro;
+  // Step 3: the theme's colour, plum when the theme isn't one of the pictures.
   return {
     title: words.title,
     description: words.description,
     colour: landingPreviewColour(row.content.theme),
     isHidden: words.isHidden,
+    visible: { heading: ownWords.title, intro },
   };
+}
+
+/**
+ * Which of a landing page's two languages an address reads: Romanian at a Romanian address,
+ * English at any other address with a place (the page has no Swedish words, and shows English),
+ * and the canonical place's language at an older address without one.
+ *
+ * @param pathname - the request's path
+ * @returns "ro" or "en"
+ */
+export function landingLanguageOf(pathname: string): LandingLanguage {
+  const place = placeOfPath(pathname) ?? fallbackPlace;
+  return place.language === 'ro' ? 'ro' : 'en';
+}
+
+/**
+ * The address search engines should list for a landing page: the address itself when it has a
+ * country and language, and the x-default place's ("/ro/en/c/<name>") for the older "/c/<name>",
+ * which the app forwards on to the visitor's own place (SEO-FIX-1).
+ *
+ * @param url - the request's address
+ * @returns the canonical address, without any query (no tracking codes, S1-E4-05)
+ */
+export function landingCanonicalOf(url: URL): string {
+  const path = url.pathname.replace(/\/+$/, '');
+  if (placeOfPath(path) !== null) return `${url.origin}${path}`;
+  return `${url.origin}${pathAtPlace(fallbackPlace, pathWithoutPlace(path))}`;
+}
+
+/**
+ * The hero's words as HTML for the app's root, where they show until the app starts and replaces
+ * them with the same words (as the website pages do, GROWTH-1). Never hidden text; every word is
+ * escaped.
+ *
+ * @param preview - the page's preview
+ * @returns the HTML, or an empty text when there are no words
+ */
+export function landingVisibleHtml(preview: LandingPreview): string {
+  if (preview.visible === undefined || preview.visible.heading === '') return '';
+  const intro = preview.visible.intro === '' ? '' : `<p>${escapeHtml(preview.visible.intro)}</p>`;
+  return `<main><h1>${escapeHtml(preview.visible.heading)}</h1>${intro}</main>`;
 }
 
 /**
@@ -116,6 +199,7 @@ export function landingPreviewColour(theme: string | undefined): string {
 export async function fetchLandingPreview(
   settings: DatabaseSettings,
   slug: string,
+  language: LandingLanguage = 'ro',
 ): Promise<LandingPreview | null> {
   // Step 1: call the public read through Supabase's REST endpoint, as a visitor (the anon key).
   const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/landing_page`, {
@@ -130,7 +214,7 @@ export async function fetchLandingPreview(
   if (!response.ok) throw new Error(`landing_page answered ${response.status}`);
   // Step 2: no page, or a page without a title, has no preview.
   const row = (await response.json()) as LandingRow | null;
-  return row === null ? null : landingPreviewFrom(row);
+  return row === null ? null : landingPreviewFrom(row, language);
 }
 
 /**
@@ -190,6 +274,8 @@ export async function handleLandingLink(
   const url = new URL(request.url);
   const slug = parseLandingAddress(url.pathname);
   if (slug === null || !page.ok) return page;
+  // SEO-FIX-1: the language the address reads the page in.
+  const language = landingLanguageOf(url.pathname);
   const html = await page.text();
   const headers = new Headers(page.headers);
   headers.set('Content-Type', 'text/html; charset=utf-8');
@@ -199,7 +285,7 @@ export async function handleLandingLink(
   // Step 2: the preview; when the database can't be reached, the page still loads, unchanged.
   let preview: LandingPreview | null;
   try {
-    preview = await host.findPreview(slug);
+    preview = await host.findPreview(slug, language);
   } catch {
     console.warn(
       'Landing preview: the database could not be reached; the page went out without tags.',
@@ -214,12 +300,17 @@ export async function handleLandingLink(
       headers,
     });
   }
-  // Step 4: the tags; the page's address carries no query (no tracking codes, S1-E4-05).
+  // Step 4: the tags; the canonical address carries no query (no tracking codes, S1-E4-05) and,
+  // for an older address, names the page with its place (SEO-FIX-1).
   if (preview.isHidden) headers.set('X-Robots-Tag', 'noindex');
   const tags = landingHeadTags(preview, {
-    url: `${url.origin}${url.pathname}`,
+    url: landingCanonicalOf(url),
     siteName: siteNameOf(html),
     origin: url.origin,
   });
-  return new Response(injectIntoHead(html, preview.title, tags), { status: page.status, headers });
+  // Step 5: the page's language and the hero's words as real text in the first HTML (SEO-FIX-1).
+  const withLanguage = html.replace(/<html lang="[^"]*">/, `<html lang="${language}">`);
+  const withTags = injectIntoHead(withLanguage, preview.title, tags);
+  const withWords = injectIntoRoot(withTags, landingVisibleHtml(preview));
+  return new Response(withWords, { status: page.status, headers });
 }

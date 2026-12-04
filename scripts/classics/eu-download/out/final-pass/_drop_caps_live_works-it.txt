@@ -1,0 +1,201 @@
+PUT BACK it-aminta 1 IL divinissimo S
+PUT BACK it-aminta 3 CHi crederia, ch
+PUT BACK it-once-upon-a-time 2 C’era una volta u
+PUT BACK it-once-upon-a-time 20 C’era una volta u
+PUT BACK it-songs-of-castelvecchio 1 Io sono una lamp
+PUT BACK it-songs-of-castelvecchio 58 Ho visto inondat
+PUT BACK it-teresa 0 Coraggio, figliu
+PUT BACK it-teresa 1 L'abitazione del
+PUT BACK it-teresa 2 Lo sgomento dell
+PUT BACK it-teresa 3 Appena oltrepass
+PUT BACK it-teresa 4 Come aveva fatto
+PUT BACK it-teresa 5 Il destarsi, all'i
+PUT BACK it-teresa 6 Il signor Caccia
+PUT BACK it-teresa 7 Il sole, che non
+PUT BACK it-the-betrothed 0 L’historia si pu
+PUT BACK it-the-betrothed 1 Quel ramo del la
+PUT BACK it-the-betrothed 2 Si racconta che il
+PUT BACK it-the-betrothed 3 Lucia entrò nell
+PUT BACK it-the-betrothed 4 Il sole non era 
+PUT BACK it-the-betrothed 6 In che posso ubb
+PUT BACK it-the-betrothed 7 Il padre Cristof
+PUT BACK it-the-betrothed 8 Carneade! Chi er
+PUT BACK it-the-betrothed 9 L’urtar che fece 
+PUT BACK it-the-betrothed 10 Vi son de’ momen
+PUT BACK it-the-betrothed 14 La folla rimasta i
+PUT BACK it-the-betrothed 15 L’oste, vedendo c
+PUT BACK it-the-betrothed 16 Scappa, scappa, ga
+PUT BACK it-the-betrothed 17 Basta spesso una
+PUT BACK it-the-betrothed 19 Chi, vedendo in un
+PUT BACK it-the-betrothed 20 Il castello dell
+PUT BACK it-the-betrothed 21 La vecchia era c
+PUT BACK it-the-betrothed 22 Poco dopo, il br
+PUT BACK it-the-betrothed 24 Lucia s’era risent
+PUT BACK it-the-betrothed 25 Il giorno seguente
+PUT BACK it-the-betrothed 26 A una siffatta do
+PUT BACK it-the-betrothed 27 Già più d’una vo
+PUT BACK it-the-betrothed 28 Dopo quella sedizion
+PUT BACK it-the-betrothed 29 Qui, tra i poveri 
+PUT BACK it-the-betrothed 30 Quantunque il co
+PUT BACK it-the-betrothed 31 La peste che il 
+PUT BACK it-the-betrothed 32 Divenendo sempre
+PUT BACK it-the-betrothed 33 Unotte, verso la
+PUT BACK it-the-betrothed 34 In quanto alla man
+PUT BACK it-the-betrothed 35 S’immagini il let
+PUT BACK it-the-betrothed 36 Chi avrebbe mai det
+PUT BACK it-the-betrothed 37 Appena infatti eb
+PUT BACK it-the-betrothed 38 Una sera, Agnese
+PUT BACK it-the-column-of-infamy 0 Ai giudici che, 
+PUT BACK it-the-column-of-infamy 2 Questa, come ogn
+PUT BACK it-the-column-of-infamy 3 E per venir final
+PUT BACK it-the-column-of-infamy 4 L’auditore corse,
+PUT BACK it-the-column-of-infamy 5 L’impunità e la t
+PUT BACK it-the-column-of-infamy 6 I due arrotini, s
+PUT BACK it-the-column-of-infamy 7 Tra i molti scri
+PUT BACK it-the-daughter-of-jorio 1 Si vedrà una sta
+PUT BACK it-the-daughter-of-jorio 1 Tutta di verde m
+PUT BACK it-the-daughter-of-jorio 1 Tonta e pitonta,
+PUT BACK it-the-daughter-of-jorio 1 E domani è San Gi
+PUT BACK it-the-daughter-of-jorio 1 Ah cicale, mie c
+PUT BACK it-the-daughter-of-jorio 1 Laudato Gesù e M
+PUT BACK it-the-daughter-of-jorio 1 Carne mia viva, 
+PUT BACK it-the-daughter-of-jorio 1 Io mi colcai e C
+PUT BACK it-the-daughter-of-jorio 1 Figlio, qual è l
+PUT BACK it-the-daughter-of-jorio 1 Io nel legno del
+PUT BACK it-the-daughter-of-jorio 1 Figlio, che nasc
+PUT BACK it-the-daughter-of-jorio 1 Figlio, che hai?
+PUT BACK it-the-daughter-of-jorio 1 Nuora, nuora, se
+PUT BACK it-the-daughter-of-jorio 1 Nuora Vienda, pe
+PUT BACK it-the-daughter-of-jorio 1 Ecco le donne! E
+PUT BACK it-the-daughter-of-jorio 1 In sangue e latt
+PUT BACK it-the-daughter-of-jorio 1 Non t’apponi, Vi
+PUT BACK it-the-daughter-of-jorio 1 San Sisto, San S
+PUT BACK it-the-daughter-of-jorio 1 Questa è la pace
+PUT BACK it-the-daughter-of-jorio 1 Gente di Dio, sa
+PUT BACK it-the-daughter-of-jorio 1 Ah, dimmi come t
+PUT BACK it-the-daughter-of-jorio 1 Figliuola mia, S
+PUT BACK it-the-daughter-of-jorio 1 Affannata sei, c
+PUT BACK it-the-daughter-of-jorio 1 Sei di questo pa
+PUT BACK it-the-daughter-of-jorio 1 Forse hai qualch
+PUT BACK it-the-daughter-of-jorio 1 Eccoli! Eccoli! 
+PUT BACK it-the-daughter-of-jorio 1 Giovine, giovine
+PUT BACK it-the-daughter-of-jorio 1 Apri, Aligi, apr
+PUT BACK it-the-daughter-of-jorio 1 Aprire non posso
+PUT BACK it-the-daughter-of-jorio 1 Capoccio, la fem
+PUT BACK it-the-daughter-of-jorio 1 Pecoraio, pecora
+PUT BACK it-the-daughter-of-jorio 1 No, no, non è ve
+PUT BACK it-the-daughter-of-jorio 1 Innocenza, innoc
+PUT BACK it-the-daughter-of-jorio 1 Che Dio abbia l’
+PUT BACK it-the-daughter-of-jorio 1 Mila di Codra, e
+PUT BACK it-the-daughter-of-jorio 1 Creatura, io son
+PUT BACK it-the-daughter-of-jorio 1 Madre cristiana,
+PUT BACK it-the-daughter-of-jorio 1 Non l’ascoltare!
+PUT BACK it-the-daughter-of-jorio 1 Madre di Ornella
+PUT BACK it-the-daughter-of-jorio 1 A prirò io la por
+PUT BACK it-the-daughter-of-jorio 1 Or che volete da
+PUT BACK it-the-daughter-of-jorio 1 Non mi toccare! 
+PUT BACK it-the-daughter-of-jorio 1 No, no, no! Ti d
+PUT BACK it-the-daughter-of-jorio 1 Mercé di Dio! Fa
+PUT BACK it-the-daughter-of-jorio 1 Kyrie eleison.
+PUT BACK it-the-daughter-of-jorio 1 Cligi
+PUT BACK it-the-daughter-of-jorio 1 Io ho veduto die
+PUT BACK it-the-daughter-of-jorio 2 Si vedrà una cav
+PUT BACK it-the-daughter-of-jorio 2 Ma stiè mutolo i
+PUT BACK it-the-daughter-of-jorio 2 Mila, Mila, il m
+PUT BACK it-the-daughter-of-jorio 2 Io raduno le sch
+PUT BACK it-the-daughter-of-jorio 2 Verso Roma farà 
+PUT BACK it-the-daughter-of-jorio 2 Affretta, affret
+PUT BACK it-the-daughter-of-jorio 2 Affretta, affret
+PUT BACK it-the-daughter-of-jorio 2 Gli dirai:“Buon 
+PUT BACK it-the-daughter-of-jorio 2 Mila, Mila, qual
+PUT BACK it-the-daughter-of-jorio 2 In verità, in ve
+PUT BACK it-the-daughter-of-jorio 2 Ah, verrai meco,
+PUT BACK it-the-daughter-of-jorio 2 Aligi, e passerò
+PUT BACK it-the-daughter-of-jorio 2 Spaventi si son 
+PUT BACK it-the-daughter-of-jorio 2 Cosma, questa è 
+PUT BACK it-the-daughter-of-jorio 2 Ascolta, Cosma. 
+PUT BACK it-the-daughter-of-jorio 2 Pastore Aligi, l
+PUT BACK it-the-daughter-of-jorio 2 Mi partii per lo
+PUT BACK it-the-daughter-of-jorio 2 Pastore Aligi, t
+PUT BACK it-the-daughter-of-jorio 2 Tutte le vie del
+PUT BACK it-the-daughter-of-jorio 2 Salvestro, vuoi 
+PUT BACK it-the-daughter-of-jorio 2 Cosma, vieni con
+PUT BACK it-the-daughter-of-jorio 2 Vado con Dio. Pa
+PUT BACK it-the-daughter-of-jorio 2 Aligi, Aligi, tu
+PUT BACK it-the-daughter-of-jorio 2 E tu, tu non sei 
+PUT BACK it-the-daughter-of-jorio 2 Mila, una risona
+PUT BACK it-the-daughter-of-jorio 2 Non penso, no. M
+PUT BACK it-the-daughter-of-jorio 2 Tu lo sai, tu lo
+PUT BACK it-the-daughter-of-jorio 2 Mila, rimetti l’
+PUT BACK it-the-daughter-of-jorio 2 Vergine santa, f
+PUT BACK it-the-daughter-of-jorio 2 Tutte le vene di
+PUT BACK it-the-daughter-of-jorio 2 Fate che v’arda,
+PUT BACK it-the-daughter-of-jorio 2 Ah benedetta, be
+PUT BACK it-the-daughter-of-jorio 2 Perdóno, passegg
+PUT BACK it-the-daughter-of-jorio 2 Ti bacio i tuoi 
+PUT BACK it-the-daughter-of-jorio 2 Se la prima fui,
+PUT BACK it-the-daughter-of-jorio 2 Ti trema la voce
+PUT BACK it-the-daughter-of-jorio 2 Nessuno ancor ci
+PUT BACK it-the-daughter-of-jorio 2 Creatura, ora se
+PUT BACK it-the-daughter-of-jorio 2 Sempre, a calata
+PUT BACK it-the-daughter-of-jorio 2 I eri da un motto
+PUT BACK it-the-daughter-of-jorio 2 Non l’ho più ved
+PUT BACK it-the-daughter-of-jorio 2 Sorella d’Aligi,
+PUT BACK it-the-daughter-of-jorio 2 Fede ho più ferm
+PUT BACK it-the-daughter-of-jorio 2 Ah, coricata già
+PUT BACK it-the-daughter-of-jorio 2 Per la vita tua 
+PUT BACK it-the-daughter-of-jorio 2 Un fiore turchin
+PUT BACK it-the-daughter-of-jorio 2 Non vuoi tu rive
+PUT BACK it-the-daughter-of-jorio 2 Son già lunghe l
+PUT BACK it-the-daughter-of-jorio 2 Vecchia, ascolta
+PUT BACK it-the-daughter-of-jorio 2 Per giunta la pe
+PUT BACK it-the-daughter-of-jorio 2 Vecchia mia, e p
+PUT BACK it-the-daughter-of-jorio 2 Femmina, non ave
+PUT BACK it-the-daughter-of-jorio 2 Penna nera e fro
+PUT BACK it-the-daughter-of-jorio 2 Hai tu inteso, M
+PUT BACK it-the-daughter-of-jorio 2 Che vuoi tu da m
+PUT BACK it-the-daughter-of-jorio 2 Ah, ah, tu mi vu
+PUT BACK it-the-daughter-of-jorio 2 Succhiato ti fu 
+PUT BACK it-the-daughter-of-jorio 2 Come ardimento h
+PUT BACK it-the-daughter-of-jorio 2 Padre, tolga il 
+PUT BACK it-the-daughter-of-jorio 2 Ah mentecatto di
+PUT BACK it-the-daughter-of-jorio 2 Io sono il tuo p
+PUT BACK it-the-daughter-of-jorio 2 Ecco, padre mio,
+PUT BACK it-the-daughter-of-jorio 2 Il Signore sia g
+PUT BACK it-the-daughter-of-jorio 2 Mi s’è ribellato
+PUT BACK it-the-daughter-of-jorio 2 Fratelli in Dio,
+PUT BACK it-the-daughter-of-jorio 2 Aligi, Aligi, Di
+PUT BACK it-the-daughter-of-jorio 2 Femmina, or hai 
+PUT BACK it-the-daughter-of-jorio 3 Si vedrà un’aia 
+PUT BACK it-the-daughter-of-jorio 3 Iesu Cristo, Ies
+PUT BACK it-the-daughter-of-jorio 3 Ora viene! Ora v
+PUT BACK it-the-daughter-of-jorio 3 Iesu Iesu, megli
+PUT BACK it-the-daughter-of-jorio 3 Favetta, va tu; 
+PUT BACK it-the-daughter-of-jorio 3 Né io non ho cuo
+PUT BACK it-the-daughter-of-jorio 3 Ecco viene Femo 
+PUT BACK it-the-daughter-of-jorio 3 A chi lo lasci l’
+PUT BACK it-the-daughter-of-jorio 3 Dov’è Candia? Fi
+PUT BACK it-the-daughter-of-jorio 3 Sempre ginocchio
+PUT BACK it-the-daughter-of-jorio 3 Candia della Leo
+PUT BACK it-the-daughter-of-jorio 3 Figlio Aligi, fi
+PUT BACK it-the-daughter-of-jorio 3 Trist’a te, Cand
+PUT BACK it-the-daughter-of-jorio 3 Laudato Gesù e M
+PUT BACK it-the-daughter-of-jorio 3 E voi, creature, 
+PUT BACK it-the-daughter-of-jorio 3 E tu, che sei ver
+PUT BACK it-the-daughter-of-jorio 3 Aligi, hai detto
+PUT BACK it-the-daughter-of-jorio 3 Padre, padre, pa
+PUT BACK it-the-daughter-of-jorio 3 Madre d’Aligi, s
+PUT BACK it-the-daughter-of-jorio 3 Silenzio, silenz
+PUT BACK it-the-daughter-of-jorio 3 Egli non sa. Di 
+PUT BACK it-the-daughter-of-jorio 3 Avete udito, pop
+PUT BACK it-the-daughter-of-jorio 3 No, no, non è ve
+PUT BACK it-the-daughter-of-jorio 3 Aligi, perdonata
+PUT BACK it-the-daughter-of-jorio 3 Sì, sì, popolo g
+PUT BACK it-the-daughter-of-jorio 3 Oh voce di prome
+PUT BACK it-the-daughter-of-jorio 3 Sì, per un poco 
+PUT BACK it-the-daughter-of-jorio 3 Popolo giusto, t
+PUT BACK it-the-daughter-of-jorio 3 Christe eleison.
+NOT PLACED it-aminta Q 'Vesto raro parto del maravigli'
+NOT PLACED it-the-betrothed Com 'ome un branco di segugi, dopo '
+NOT PLACED it-the-betrothed Com '\nquello il second’anno di racc'
+NOT PLACED it-the-betrothed Quello stesso '\ngiorno, 13 di novembre, arriv'

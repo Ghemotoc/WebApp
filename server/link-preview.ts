@@ -5,8 +5,8 @@
  * Why it exists: WhatsApp, Instagram, TikTok and search engines read a page's HTML without
  * running its JavaScript, so a single-page app alone shows them an empty page. For every address
  * under /s/ this handler takes the app's index.html, asks the database what a visitor who isn't
- * logged in may see (get_link_preview(), never the tables and never chapter text) and writes
- * into the page's <head>:
+ * logged in may see (get_link_preview(), never the tables; a classic chapter's text comes from
+ * get_chapter(), SEO-FIX-2) and writes into the page's <head>:
  * - <title>, the description, the Open Graph tags (og:title, og:description, og:image, og:url,
  *   og:site_name), the Twitter card and a canonical link, so every app shows the same card: title,
  *   pen name, category, blurb and a plain picture in the drawn cover's colour (plum otherwise);
@@ -26,6 +26,8 @@
  * Who calls it: functions/s/[[path]].ts on Cloudflare Pages, and server/pages-functions-plugin.ts
  * locally (npm run dev, npm run preview and the end-to-end tests).
  * What it calls: the Supabase REST endpoint /rest/v1/rpc/get_link_preview with the public anon key.
+ * A classic's chapter, the one kind of chapter search engines may list, also gets its heading and
+ * text in the first HTML from server/chapter-text-html.ts (SEO-FIX-2).
  * A link to a spot in a chapter (/s/<story>/<chapter>/p3-5, S1-E4-11) shows the passage instead of
  * the blurb, from get_shared_passage() (server/shared-passage.ts); for 16+ and 18+ it never has
  * one, and the preview keeps the blurb. A link to one picture that may be shared
@@ -44,6 +46,7 @@ import romanianReading from '../src/locales/ro/reading.json';
 import romanianWriting from '../src/locales/ro/writing.json';
 
 import { parseSpot, type SpotRange } from '../src/lib/chapter-blocks.ts';
+import { chapterTextHtml } from './chapter-text-html.ts';
 import {
   shortenForDescription,
   statementPageTitle,
@@ -137,6 +140,11 @@ export interface SharedLinkHost {
   fetchIndexHtml: () => Promise<Response>;
   /** The preview for an address, or null when there is none. */
   findPreview: (address: SharedAddress) => Promise<LinkPreview | null>;
+  /**
+   * A chapter's whole text as a visitor reads it, or null when a visitor gets none (SEO-FIX-2,
+   * server/chapter-text-html.ts). Asked only for an indexable chapter; left out, no text is added.
+   */
+  findChapterBody?: (address: { storySlug: string; chapterCode: string }) => Promise<string | null>;
 }
 
 /** The size of the pictures in public/link-previews/ (scripts/make-link-preview-images.ts). */
@@ -819,11 +827,46 @@ export async function handleSharedLink(request: Request, host: SharedLinkHost): 
     origin: url.origin,
   });
   if (!isIndexable(preview)) headers.set('X-Robots-Tag', 'noindex');
-  // Step 5: the title and, for a story that carries it, the visible statement (CALM-9s).
+  // Step 5: the title and, for a story that carries it, the visible statement (CALM-9s); for a
+  // classic's chapter, its text before it (SEO-FIX-2).
   const siteName = siteNameOf(html);
   const withHead = injectIntoHead(html, pageTitle(preview, siteName), tags);
-  return new Response(injectIntoRoot(withHead, visibleStatementFor(preview, siteName)), {
+  const chapterText = await indexableChapterText(address, preview, host);
+  const rootContent = `${chapterText}${visibleStatementFor(preview, siteName)}`;
+  return new Response(injectIntoRoot(withHead, rootContent), {
     status: page.status,
     headers,
   });
+}
+
+/**
+ * A classic chapter's heading and text as HTML for the app's root (SEO-FIX-2): Google listed
+ * classic chapters as "Crawled - currently not indexed" when the first HTML held only the short
+ * statement.
+ *
+ * @param address - the shared address
+ * @param preview - its preview
+ * @param host - the host's reads
+ * @returns the HTML, or an empty text for a story page, a shared passage, a chapter that may not be
+ *   listed, a host without the read, or when the database can't be reached (the page still loads)
+ */
+async function indexableChapterText(
+  address: SharedAddress,
+  preview: LinkPreview,
+  host: SharedLinkHost,
+): Promise<string> {
+  // Step 1: only a chapter's own address, and only one search engines may list (a classic's).
+  const chapterCode = address.chapterCode;
+  if (chapterCode === null || address.spot !== null || host.findChapterBody === undefined)
+    return '';
+  if (!preview.isChapter || !isIndexable(preview)) return '';
+  // Step 2: its text; a failed read leaves the page as it was before.
+  try {
+    const body = await host.findChapterBody({ storySlug: address.storySlug, chapterCode });
+    if (body === null) return '';
+    return chapterTextHtml(previewText(preview).title, body, preview.languageCode);
+  } catch {
+    console.warn('Link preview: the chapter text could not be read; the page went out without it.');
+    return '';
+  }
 }

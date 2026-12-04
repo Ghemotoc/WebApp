@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Classes: create a class space</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="kit/ag.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@700&amp;family=Inter:wght@400;600&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="sheet" data-theme="{{theme}}">
+<div class="col col-web"><p class="flabel">Website <span>· 1440 px</span></p><div class="dev dev-web"><header class="bar"><a class="logo" href="A01-Home.dc.html"><img class="logo-d" src="kit/logo.svg" alt=""><img class="logo-n" src="kit/logo-night.svg" alt="">ghemotoc</a><nav class="nav" aria-label="Main"><a href="A01-Home.dc.html">Home</a><a href="A04-Read.dc.html">Read</a><a href="C01-Library.dc.html">Library</a><a href="D01-Write.dc.html">Write</a><a href="F01-Together.dc.html" aria-current="page">Together</a></nav><div class="bar-r"><a class="btn btn-quiet" href="A07-Search.dc.html">Search</a><a class="btn btn-quiet" href="E11-Inbox.dc.html">Inbox<span class="ct">3</span></a><a class="av" style="background:#ffd3f0" href="J01-Settings.dc.html" aria-label="ms.ionescu">M</a></div></header><main class="wmain"><div class="setp"><div class="setside"><nav class="crumbs" aria-label="Breadcrumb"><a href="F01-Together.dc.html">Together</a><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><a href="F06-Spaces.dc.html">Spaces</a><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span aria-current="page">New class space</span></nav><h1 class="d-3">Create a class space</h1><p class="meta">Only the teacher and the pupils invited see a class space, whatever their ages. Making one needs a Teacher badge.</p><nav class="setnav" aria-label="Create a class space"><a href="#about" aria-current="page">About the class</a><a href="#points">Class points</a></nav><section class="lbox"><div class="sh"><h2 class="h-4">What the grade changes</h2></div><div class="clgr"><div><span class="tb">Grade 8 and above</span><span class="meta">One Winner and any Finalists in a class competition.</span></div><div><span class="tb">Below grade 8</span><span class="meta">Every entry is a Contestant: no Winner and no Winner card.</span></div><div><span class="tb">Any grade</span><span class="meta">Winners only in a competition the teacher runs.</span></div></div></section></div><main class="setmain"><section class="setcard" id="about"><h2 class="h-3">About the class</h2><p class="meta">Class name, grade and school are needed. Everything can change later in class settings.</p><div class="setrows"><div class="setrow wide"><label class="col-8"><span class="flab">Class name</span><span class="field">Class 9B</span><span class="meta">Pupils see this name. Use the name the school uses.</span></label></div><div class="setrow wide"><div class="col-8"><span class="flab">Grade</span><span><span class="sel-box">Grade 9<svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></span><span class="meta">Needed for every class. Below grade 8, class competitions have no winner.</span></div></div><div class="setrow wide"><sc-if value="{{miss_d_not}}" hint-placeholder-val="{{true}}"><label class="col-8"><span class="flab">School</span><span class="field ph">The school’s name and town</span><span class="meta">Prints on certificates under the teacher’s name.</span></label></sc-if><sc-if value="{{miss_d}}" hint-placeholder-val="{{false}}"><label class="col-8"><span class="flab">School</span><span class="field ph bad" aria-invalid="true" aria-describedby="sprob">The school’s name and town</span><p class="fprob" id="sprob"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></svg>Add the school.</p><span class="meta">Prints on certificates under the teacher’s name.</span></label></sc-if></div><div class="setrow wide"><label class="col-8"><span class="flab">Description <span class="meta">optional</span></span><span class="field area">Romanian and English creative writing, autumn term.</span></label></div></div></section><section class="setcard" id="points"><h2 class="h-3">Class points</h2><div class="setrows"><div class="setrow"><div class="l"><p class="tb">Class points</p><p class="meta">Pupils get 10 points a week to give, at most 3 to one chapter. Off until turned on in class settings.</p></div><div class="c"><b class="ink">Off</b></div></div></div></section><div class="setsave"><div class="btn-row"><button type="button" class="btn btn-main" onClick="{{t_miss_d}}">Create the class</button><a class="btn btn-quiet" href="#">Cancel</a></div><p class="meta">Opens the class with its code and an invite link to share. Class spaces never show adverts.</p></div></main></div></main><footer class="foot"><div class="ftop"><div class="fbrand"><a class="wm" href="A01-Home.dc.html">ghemotoc</a><div class="stores"><a class="store" href="#" aria-label="Download on the App Store"><svg viewBox="0 0 120 40" width="120" height="40" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="119" height="39" rx="6.5" fill="#000" stroke="#a6a6a6"/><text x="60" y="15" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="8.5" letter-spacing=".3">Download on the</text><text x="60" y="30.5" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="15" font-weight="600">App Store</text></svg></a><a class="store" href="#" aria-label="Get it on Google Play"><svg viewBox="0 0 135 40" width="135" height="40" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="134" height="39" rx="6.5" fill="#000" stroke="#a6a6a6"/><text x="67.5" y="15" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="8.5" letter-spacing=".3">GET IT ON</text><text x="67.5" y="30.5" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="15" font-weight="600">Google Play</text></svg></a></div></div><div class="fctl"><a class="btn btn-foot" href="#"><span class="mode-n"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>Night</span><span class="mode-d"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.9 4.9l1.4 1.4"/><path d="M17.7 17.7l1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M4.9 19.1l1.4-1.4"/><path d="M17.7 6.3l1.4-1.4"/></svg>Day</span></a><a class="btn btn-foot" href="#" aria-haspopup="listbox"><svg class="i" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3.5 3 14.5 0 18"/><path d="M12 3c-3 3.5-3 14.5 0 18"/></svg>Language<svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a></div></div><div class="footrow"><div class="fwords"><p class="fsite">A free website for writing and reading stories, poems, plays and non-fiction. No tracking ads.</p></div><nav aria-label="Read"><b>Read</b><p class="links"><a href="A04-Read.dc.html">Discover</a><a href="A18-Classics.dc.html">Classics</a><a href="A06-ReadGenre.dc.html">Poetry</a><a href="A11-Guides.dc.html">Guides</a></p></nav><nav aria-label="Write"><b>Write</b><p class="links"><a href="D02-NewStory.dc.html">Start a story</a><a href="E20-Atlas.dc.html">Story Atlas</a><a href="A11-Guides.dc.html">Writing guides</a></p></nav><nav aria-label="ghemotoc"><b>ghemotoc</b><p class="links"><a href="J35-AboutUs.dc.html">About us</a><a href="J25-Help.dc.html">Help</a><a href="J10-Contact.dc.html">Contact</a><a href="J11-Report.dc.html">Report a problem</a></p></nav><nav aria-label="Legal"><b>Legal</b><p class="links"><a href="J08-Legal.dc.html">Terms</a><a href="J08-Legal.dc.html">Privacy</a><a href="J08-Legal.dc.html">Cookies</a><a href="J08-Legal.dc.html">Community rules</a></p></nav></div></footer><div class="fold" style="top:900px"><span>First screen</span></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","night"],"default":"light"},"$preview":{"width":1552,"height":1654}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Day or night comes from the Tweaks panel. Live controls in Play: each key opens or closes one thing on one frame (_d website, _t iPad, _p iPhone).
+    const v = { theme: (this.props.theme ?? 'light') === 'night' ? 'night' : 'light' };
+    // A control that shows the theme itself (Settings › Theme) reads these, so a night copy shows Night pressed.
+    v.themeday_aria = v.theme === 'night' ? 'false' : 'true'; v.themenight_aria = v.theme === 'night' ? 'true' : 'false';
+    const T = {"miss_d":{"d":false,"g":null,"r":false}};
+    const C = {};
+    const s = this.state || {};
+    const keys = Object.keys(T);
+    const on = (k) => (k in s ? !!s[k] : T[k].d);
+    for (const k of keys) {
+      const o = on(k);
+      v[k] = o; v[k + '_not'] = !o; v[k + '_aria'] = o ? 'true' : 'false';
+      v['t_' + k] = () => {
+        const next = {};
+        if (T[k].g) { for (const j of keys) { if (j !== k && T[j].g === T[k].g) next[j] = false; } }
+        next[k] = T[k].r ? true : !on(k);
+        this.setState(next);
+      };
+    }
+    for (const k of Object.keys(C)) {
+      const i = (k in s ? s[k] : 0);
+      for (let n = 0; n < C[k]; n++) v[k + '_' + n] = i === n;
+      v['n_' + k] = () => { const next = {}; next[k] = (i + 1) % C[k]; this.setState(next); };
+    }
+    return v;
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+id,rebuilt_title,after_live_title,kind,new_title,why,body_file
+de-the-ghost-seer,Der Geisterseher - Teil 2,Der Geisterseher,chapter,Der Geisterseher (Fortsetzung),Schiller's continuation in the next Thalia issue was missing,
+es-aunt-tula,*,,,,rebuild whole: Unamuno's own prologue and half the novel were missing,
+es-mother-nature,13,12,chapter,,chapter 13 was missing,
+es-strange-forces,El origen del universo,Ensayo de una cosmogonia en diez lecciones,chapter,,Lugones' first lesson was missing,
+fr-against-nature,"Texte entier, NOTICE",Préface,prologue,Notice,Huysmans' own Notice (the prologue) was missing,
+fr-the-devil-s-pool,Appendice 1,17,appendix,Appendice : Les noces de campagne (1),George Sand's own appendix was missing,
+fr-the-devil-s-pool,Appendice 2,Appendice : Les noces de campagne (1),appendix,Appendice : Les noces de campagne (2),George Sand's own appendix was missing,
+fr-the-devil-s-pool,Appendice 3,Appendice : Les noces de campagne (2),appendix,Appendice : Les noces de campagne (3),George Sand's own appendix was missing,
+fr-the-devil-s-pool,Appendice 4,Appendice : Les noces de campagne (3),appendix,Appendice : Les noces de campagne (4),George Sand's own appendix was missing,
+fr-julie-or-the-new-heloise,Appendice,Sixième partie (partie 3),appendix,Seconde préface,Rousseau's second preface was missing,
+fr-julie-or-the-new-heloise,"Appendice, no match",Seconde préface,appendix,Les amours de milord Édouard Bomston,Rousseau's own sequel in the appendix was missing,
+fr-the-legend-of-a-people,Vorwort,^,foreword,À la France,Fréchette's dedication to France was missing,
+de-max-and-moritz,Vorwort,^,foreword,,Busch's own Vorwort on the main page was missing,
+de-intrigue-and-love,Vorwort,^,chapter,Personen,Schiller's cast list was missing; the Wikisource note above it is left out,de-intrigue-and-love-personen.md
+de-kate-of-heilbronn,Vorwort,^,chapter,Personen,Kleist's cast list was missing; Wikisource's summary and title page are left out,de-kate-of-heilbronn-personen.md
+de-mary-stuart,fünf Aufzügen.,^,chapter,Personen,Schiller's cast list was missing,de-mary-stuart-personen.md
+de-the-robbers,Vorwort,Vorrede,chapter,Personen,Schiller's motto and cast list were missing; the brace glyphs became one line,de-the-robbers-personen.md
+de-william-tell,Personen,^,chapter,Personen,"Schiller's cast list was missing; the brace glyphs became group lines, the page number left out",de-william-tell-personen.md
+es-life-is-a-dream,Vorwort,^,chapter,Personas,Calderón's cast list was missing; the editor's biography and the printer's line are left out,es-life-is-a-dream-personas.md
+fr-madame-bovary,Vorwort,^,foreword,Dédicace,Flaubert's dedications to Senard and Bouilhet were missing,fr-madame-bovary-dedicace.md
+fr-sophie-s-misfortunes,Vorwort,^,foreword,Dédicace,the Comtesse de Ségur's dedication was missing,fr-sophie-s-misfortunes-dedicace.md
+fr-the-counterfeiters,Vorwort,^,foreword,Dédicace,Gide's dedication was missing; the contents list after it is left out,fr-the-counterfeiters-dedicace.md
+fr-les-miserables,Vorwort,^,preface,Préface,Hugo's preface was missing; the contents list after it is left out,fr-les-miserables-preface.md
+fr-julie-or-the-new-heloise,Vorwort,^,preface,Préface,Rousseau's first preface was missing,
+fr-the-canadians-of-old,Vorwort,^,foreword,Épigraphe,Aubert de Gaspé's epigraph was missing; the printer's title page is left out,fr-the-canadians-of-old-epigraphe.md
+es-mad-toy,Vorwort,^,foreword,Dedicatoria,Arlt's dedication to Güiraldes was missing; the publisher's title page and note are left out,es-mad-toy-dedicatoria.md
+fr-the-child,Vorwort,^,chapter,Dédicace,Vallès' own dedication was missing,
+ru-masquerade,Vorwort,^,chapter,Действующие лица,Lermontov's cast list was missing,
+pl-the-leper,*całość,,numerals,,rebuild from the whole-text page: the second volume was missing,
+pl-the-cottage-beyond-the-village,*całość,,stars,,rebuild from the whole-text page: the third volume was missing,
+pl-old-tales-legends-and-folk-stories,*całość,,titles,,rebuild from the whole-text page: most of the tales were missing,
+it-ashes,VI,#12,chapter,,chapter VI of the second part was missing,
+it-the-priest-s-hat,X,#9,chapter,,chapter X of the first part was missing,
+it-new-rhymes,Primavera classica,Brindisi d'aprile,chapter,,Carducci's poem XXXIX was missing,
+it-new-rhymes,Primavere elleniche I,Ad Alessandro d'Ancona,chapter,,Carducci's poem LXII was missing,
+it-new-rhymes,Primavere elleniche II,Primavere elleniche I,chapter,,Carducci's poem LXIII was missing,
+it-new-rhymes,Primavere elleniche III,Primavere elleniche II,chapter,,Carducci's poem LXIV was missing,
+pl-konrad-wallenrod,Objaśnienia poety,VI,appendix,Objaśnienia,Mickiewicz's own notes were missing,
+pl-the-heathen,Wstępny obrazek,^,prologue,Wstępny obrazek,Żmichowska's opening frame was missing,
+pl-iridion,Wstęp,^,prologue,Wstęp,Krasiński's own Wstęp was missing,
+it-the-betrothed,Introduzione,^,prologue,Introduzione,Manzoni's own Introduzione was missing,
+it-the-column-of-infamy,Introduzione,^,prologue,Introduzione,Manzoni's own Introduzione was missing,
+es-moroccan-letters,Introducción,^,prologue,Introducción,Cadalso's own Introducción was missing,
+pl-lilla-weneda,Osoby,^,chapter,Osoby,Słowacki's cast list was missing; the brace glyphs became one line,pl-lilla-weneda-osoby.md
+pl-konrad-wallenrod,Vorwort,^,chapter,Motto,Mickiewicz's motto from Machiavelli was missing; the publisher's contents and imprint are left out,pl-konrad-wallenrod-motto.md
+pl-iridion,Vorwort,^,chapter,Motto,Krasiński's motto from the Aeneid was missing,pl-iridion-motto.md
+de-alemannic-poems,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+de-collected-poems,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+de-fairy-tale-almanac-for-1826-the-caravan,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+de-fantasy-pieces-in-callot-s-manner,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+de-romanzero,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+de-the-people-of-seldwyla,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+de-the-treasure-chest-of-the-rhenish-family-friend,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+es-painted-tales-for-children,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+es-solitudes,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+es-the-golden-age,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+pl-the-deluge,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+pt-fallen-leaves,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+pt-first-songs,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+pt-legends-and-tales,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+pt-missal,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+pt-poems,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+pt-the-lyre-of-twenty-years,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+ru-fables,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+ro-legende-sau-basmele-romanilor,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+da-enten-eller,indeholdende A.'s Papirer.,^,foreword,Forord,Victor Eremita's preface (Kierkegaard's own pseudonymous text) was missing,
+fr-ruy-blas,Note,Acte 5,appendix,Note,Hugo's own note on the play's sums and titles was missing,
+it-on-humour,=,,,,the live copy had Parte seconda before Parte prima and lost chapter II's text; rebuilt whole in the book's order,
+pl-blue-almonds,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+pl-characters,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+pl-crimean-sonnets,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+pl-fables-and-little-tales,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+pl-gloria-victis,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+pl-kisses,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+pl-laments,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+pl-the-meadow,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+pl-the-motion-demon,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+pl-the-orchard-at-the-crossroads,=,,,,the live copy held only part of the collection; rebuilt whole from every page it links to,
+pl-crimean-sonnets,@source,^,chapter,Motto,Mickiewicz's motto from Goethe and his dedication were missing; the contents list is left out,pl-crimean-sonnets-motto.md

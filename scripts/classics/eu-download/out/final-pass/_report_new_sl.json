@@ -1,0 +1,26 @@
+{
+ "sl-high-song": {
+  "removed": {},
+  "rows": [
+   "sub 0: Wikisource's note pointing to another edition"
+  ]
+ },
+ "sl-peasant-sketches": {
+  "removed": {},
+  "rows": [
+   "drop 0: the editor's introduction",
+   "drop 1: the editor's introduction",
+   "drop 2: the editor's introduction",
+   "drop 3: someone else's foreword, biography or notice, not the author's text",
+   "drop 4: someone else's foreword, biography or notice, not the author's text",
+   "drop 5: someone else's foreword, biography or notice, not the author's text",
+   "drop 6: someone else's foreword, biography or notice, not the author's text"
+  ]
+ },
+ "sl-zorin": {
+  "removed": {},
+  "rows": [
+   "sub 0: Wikisource's note on the edition used"
+  ]
+ }
+}

@@ -43,7 +43,7 @@ async function localisedAnswer(context: WebsitePagesContext): Promise<Response> 
     };
     return handleLandingLink(context.request, {
       fetchIndexHtml,
-      findPreview: (slug) => fetchLandingPreview(settings, slug),
+      findPreview: (slug, language) => fetchLandingPreview(settings, slug, language),
     });
   }
   // Step 3: the home page, help pages and the writing guides get their search and share tags

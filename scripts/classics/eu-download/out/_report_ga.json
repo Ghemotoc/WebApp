@@ -1,0 +1,58 @@
+{
+ "built": [
+  [
+   "ga-niamh",
+   59,
+   562622
+  ],
+  [
+   "ga-my-own-story",
+   33,
+   352813
+  ],
+  [
+   "ga-the-tain-as-a-drama",
+   22,
+   124846
+  ],
+  [
+   "ga-the-branching-tree",
+   13,
+   98155
+  ],
+  [
+   "ga-seven-virtues-of-the-rising",
+   7,
+   250555
+  ],
+  [
+   "ga-the-land-of-wonders",
+   1,
+   4635
+  ],
+  [
+   "ga-the-mother-and-other-stories",
+   6,
+   85573
+  ],
+  [
+   "ga-songs-of-sleep-and-sorrow",
+   12,
+   4734
+  ]
+ ],
+ "short": [
+  [
+   "ga-seadna",
+   "only 8503 characters came out, too short for a novel",
+   "Séadna"
+  ],
+  [
+   "ga-exile",
+   "only 9137 characters came out, too short for a novel",
+   "Deoraidheacht"
+  ]
+ ],
+ "missing": [],
+ "no_meta": []
+}

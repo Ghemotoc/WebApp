@@ -1,0 +1,15 @@
+cs cs-czech-folk-songs-and-rhymes.json
+fa fa-divan-of-attar-ghazals.json
+fa fa-divan-of-awhadi-ghazals.json
+fa fa-divan-of-khaqani-ghazals.json
+fa fa-divan-of-khwaju-kermani-ghazals.json
+fa fa-divan-of-sanai-ghazals.json
+fa fa-foroughi-bastami-ghazals.json
+fa fa-mohtasham-ghazals.json
+fa fa-the-divan-of-hafez.json
+fr fr-les-miserables.json
+fr fr-the-song-of-roland.json
+is is-heimskringla.json
+mk mk-the-miladinov-collection-bulgarian-folk-songs.json
+pt pt-songs-of-holy-mary.json
+14 works; fetch again with: for l in cs fa fr is mk pt; do python3 tools/wsapi_eu.py eu/rows.json $l; done

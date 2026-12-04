@@ -1,0 +1,973 @@
+{
+ "built": [
+  [
+   "fa-jam-e-jam-the-cup-of-jamshid",
+   6,
+   11324
+  ],
+  [
+   "fa-the-divan-of-hafez",
+   9,
+   76788
+  ],
+  [
+   "fa-the-ruba-iyat-foroughi-and-ghani-edition",
+   3,
+   34528
+  ],
+  [
+   "fa-saadi-ghazals",
+   10,
+   26945
+  ],
+  [
+   "fa-divan-of-salman-savoji-ghazals",
+   385,
+   221289
+  ],
+  [
+   "fa-divan-of-salman-savoji-qasidas",
+   92,
+   245270
+  ],
+  [
+   "fa-divan-of-salman-savoji-fragments",
+   163,
+   69899
+  ],
+  [
+   "fa-divan-of-salman-savoji-quatrains",
+   113,
+   13504
+  ],
+  [
+   "fa-divan-of-salman-savoji-refrain-poems",
+   3,
+   12269
+  ],
+  [
+   "fa-divan-of-salman-savoji-stanza-poems",
+   10,
+   32182
+  ],
+  [
+   "fa-memorial-of-the-saints-tazkirat-al-awliya",
+   97,
+   1044151
+  ],
+  [
+   "fa-the-benefits-of-vegetarianism",
+   13,
+   94500
+  ],
+  [
+   "fa-parvin-the-sasanian-girl",
+   1,
+   48057
+  ],
+  [
+   "fa-the-ways-of-the-beneficent-masalek-al-mohsenin",
+   6,
+   308092
+  ],
+  [
+   "fa-the-thousand-and-one-nights-persian-translation",
+   206,
+   3333724
+  ],
+  [
+   "fa-one-word-yek-kalameh",
+   1,
+   51688
+  ],
+  [
+   "fa-the-shahnameh-turner-macan-edition",
+   3,
+   49607
+  ],
+  [
+   "fa-buried-alive",
+   1,
+   33730
+  ],
+  [
+   "fa-hajji-morad",
+   1,
+   8335
+  ],
+  [
+   "fa-the-french-prisoner",
+   1,
+   4056
+  ],
+  [
+   "fa-davud-the-hunchback",
+   1,
+   7486
+  ],
+  [
+   "fa-madeleine",
+   1,
+   4405
+  ],
+  [
+   "fa-the-fire-worshipper",
+   1,
+   5265
+  ],
+  [
+   "fa-abji-khanum",
+   1,
+   10926
+  ],
+  [
+   "fa-the-corpse-eaters",
+   1,
+   15345
+  ],
+  [
+   "fa-the-divan-of-foods-divan-e-at-emeh",
+   2,
+   5426
+  ],
+  [
+   "fa-hafez-qasidas",
+   1,
+   3715
+  ]
+ ],
+ "short": [
+  [
+   "fa-amir-khusrau-selected-ghazals",
+   0,
+   "امیر خسرو دهلوی (انتخاب از غزلیات)"
+  ],
+  [
+   "fa-amir-khusrau-selections-from-the-masnavis",
+   0,
+   "امیر خسرو دهلوی (انتخاب از مثنویات)"
+  ],
+  [
+   "fa-amir-khusrau-selected-qasidas",
+   0,
+   "امیر خسرو دهلوی (انتخاب از قصاید)"
+  ],
+  [
+   "fa-the-alexandrine-mirror-selection",
+   0,
+   "امیر خسرو دهلوی (از آیینه سکندری)"
+  ],
+  [
+   "fa-hasht-bihisht-eight-paradises-selection",
+   0,
+   "امیر خسرو دهلوی (از هشت بهشت)"
+  ],
+  [
+   "fa-shirin-and-khusrau-selection",
+   0,
+   "امیر خسرو دهلوی (گزیده از خسرو و شیرین)"
+  ],
+  [
+   "fa-majnun-and-layla-selection",
+   0,
+   "امیر خسرو دهلوی (گزیده از مجنون و لیلی)"
+  ],
+  [
+   "fa-matla-al-anwar-selection",
+   0,
+   "امیر خسرو دهلوی (گزیده از مطلع الانوار)"
+  ],
+  [
+   "fa-divan-of-anvari-quatrains",
+   0,
+   "انوری (رباعیات)"
+  ],
+  [
+   "fa-divan-of-anvari-ghazals",
+   0,
+   "انوری (غزلیات)"
+  ],
+  [
+   "fa-divan-of-anvari-qasidas",
+   0,
+   "انوری (قصاید)"
+  ],
+  [
+   "fa-divan-of-anvari-fragments-qit-as",
+   770,
+   "انوری (مقطعات)"
+  ],
+  [
+   "fa-divan-of-awhadi-ghazals",
+   0,
+   "اوحدی مراغه‌ای (غزلیات)"
+  ],
+  [
+   "fa-divan-of-awhadi-qasidas",
+   29,
+   "اوحدی مراغه‌ای (قصاید)"
+  ],
+  [
+   "fa-divan-of-awhadi-quatrain-stanzas-morabba",
+   0,
+   "اوحدی مراغه‌ای (مربع)"
+  ],
+  [
+   "fa-divan-of-awhadi-refrain-poems-tarji-at",
+   0,
+   "اوحدی مراغه‌ای (ترجیعات)"
+  ],
+  [
+   "fa-divan-of-awhadi-stanza-poems-tarkibat",
+   0,
+   "اوحدی مراغه‌ای (ترکیبات)"
+  ],
+  [
+   "fa-divan-of-awhadi-quatrains",
+   0,
+   "اوحدی مراغه‌ای (رباعیات)"
+  ],
+  [
+   "fa-mantiq-al-ushshaq-the-ten-letters",
+   0,
+   "اوحدی مراغه‌ای (منطق العشاق یا ده نامه)"
+  ],
+  [
+   "fa-silsilat-al-dhahab-the-chain-of-gold-haft-awrang-1",
+   0,
+   "جامی (اورنگ یکم سلسلةالذهب)"
+  ],
+  [
+   "fa-tuhfat-al-ahrar-gift-of-the-free-haft-awrang-3",
+   0,
+   "جامی (اورنگ سوم تحفة الاحرار)"
+  ],
+  [
+   "fa-subhat-al-abrar-rosary-of-the-pious-haft-awrang-4",
+   0,
+   "جامی (اورنگ چهارم سبحة الابرار)"
+  ],
+  [
+   "fa-yusuf-and-zulaykha-haft-awrang-5",
+   0,
+   "جامی (اورنگ پنجم یوسف و زلیخا)"
+  ],
+  [
+   "fa-layla-and-majnun-haft-awrang-6",
+   0,
+   "جامی (اورنگ ششم لیلی و مجنون)"
+  ],
+  [
+   "fa-khiradnama-yi-iskandari-alexander-s-book-of-wisdom-haft-awra",
+   0,
+   "جامی (اورنگ هفتم خردنامه اسکندری)"
+  ],
+  [
+   "fa-divan-of-khaqani-ghazals",
+   0,
+   "خاقانی (غزلیات)"
+  ],
+  [
+   "fa-divan-of-khaqani-qasidas",
+   655,
+   "خاقانی (قصاید)"
+  ],
+  [
+   "fa-divan-of-khaqani-fragments",
+   0,
+   "خاقانی (قطعات)"
+  ],
+  [
+   "fa-quatrains-of-khaqani",
+   0,
+   "رباعیات خاقانی"
+  ],
+  [
+   "fa-divan-of-khwaju-kermani-ghazals",
+   0,
+   "خواجوی کرمانی (غزلیات)"
+  ],
+  [
+   "fa-the-ruba-iyat-of-omar-khayyam",
+   "contents page",
+   "رباعیات خیام"
+  ],
+  [
+   "fa-the-ruba-iyat-of-omar-khayyam-another-version",
+   0,
+   "رباعیات عمر خیام"
+  ],
+  [
+   "fa-the-ruba-iyat-whinfield-edition",
+   "a page did not render on Wikisource",
+   "رباعیات خیام (تصحیح وینفیلد)"
+  ],
+  [
+   "fa-collected-works-of-saadi-kolliyat",
+   "a page did not render on Wikisource",
+   "کلیات سعدی"
+  ],
+  [
+   "fa-bustan-the-orchard",
+   "contents page",
+   "بوستان"
+  ],
+  [
+   "fa-saadi-admonitions-mava-ez",
+   204,
+   "کلیات سعدی/مواعظ"
+  ],
+  [
+   "fa-firaqnama-the-book-of-separation",
+   "contents page",
+   "فراق نامه"
+  ],
+  [
+   "fa-jamshid-and-khurshid",
+   "contents page",
+   "جمشید و خورشید"
+  ],
+  [
+   "fa-divan-of-sanai-qasidas",
+   0,
+   "سنایی غزنوی (قصاید)"
+  ],
+  [
+   "fa-divan-of-sanai-ghazals",
+   0,
+   "سنایی غزنوی (غزلیات)"
+  ],
+  [
+   "fa-divan-of-sanai-refrain-poems",
+   0,
+   "سنایی غزنوی (ترجیعات)"
+  ],
+  [
+   "fa-divan-of-sanai-stanza-poems",
+   0,
+   "سنایی غزنوی (ترکیبات)"
+  ],
+  [
+   "fa-divan-of-sanai-musammats",
+   0,
+   "سنایی غزنوی (مسمطات)"
+  ],
+  [
+   "fa-divan-of-sanai-quatrains",
+   26,
+   "سنایی غزنوی (رباعیات)"
+  ],
+  [
+   "fa-divan-of-sanai-qasidas-and-fragments",
+   0,
+   "سنایی غزنوی (قصاید و قطعات)"
+  ],
+  [
+   "fa-quatrains-of-sayf-farghani",
+   0,
+   "رباعیات سیف فرغانی"
+  ],
+  [
+   "fa-bread-and-halva-nan-o-halva",
+   0,
+   "شیخ بهائی (نان و حلوا)"
+  ],
+  [
+   "fa-milk-and-sugar-shir-o-shekar",
+   0,
+   "شیخ بهائی (شیر و شکر)"
+  ],
+  [
+   "fa-bread-and-cheese-nan-o-panir",
+   0,
+   "شیخ بهائی (نان و پنیر)"
+  ],
+  [
+   "fa-shaykh-baha-i-ghazals",
+   0,
+   "شیخ بهائی (غزلیات)"
+  ],
+  [
+   "fa-shaykh-baha-i-scattered-masnavis",
+   0,
+   "شیخ بهائی (مثنویات پراکنده)"
+  ],
+  [
+   "fa-shaykh-baha-i-fragments",
+   0,
+   "شیخ بهائی (مقطعات)"
+  ],
+  [
+   "fa-shaykh-baha-i-mukhammas",
+   0,
+   "شیخ بهائی (مخمس)"
+  ],
+  [
+   "fa-shaykh-baha-i-mustazad",
+   0,
+   "شیخ بهائی (مستزاد)"
+  ],
+  [
+   "fa-shaykh-baha-i-quatrains",
+   0,
+   "شیخ بهائی (رباعیات)"
+  ],
+  [
+   "fa-divan-of-saib-ghazals",
+   256,
+   "صائب تبریزی (غزلیات)"
+  ],
+  [
+   "fa-divan-of-bidel",
+   "a page did not render on Wikisource",
+   "دیوان بیدل دهلوی"
+  ],
+  [
+   "fa-obeyd-zakani-refrain-poem",
+   0,
+   "عبید زاکانی (ترجیع بند)"
+  ],
+  [
+   "fa-ushshaqnama-the-book-of-lovers",
+   0,
+   "عبید زاکانی (عشاقنامه)"
+  ],
+  [
+   "fa-obeyd-zakani-ghazals",
+   0,
+   "عبید زاکانی (غزلیات)"
+  ],
+  [
+   "fa-obeyd-zakani-qasidas",
+   0,
+   "عبید زاکانی (قصاید)"
+  ],
+  [
+   "fa-obeyd-zakani-masnavis",
+   0,
+   "عبید زاکانی (مثنویات)"
+  ],
+  [
+   "fa-obeyd-zakani-fragments",
+   0,
+   "عبید زاکانی (مقطعات)"
+  ],
+  [
+   "fa-mouse-and-cat-mush-o-gorbeh",
+   0,
+   "موش و گربه"
+  ],
+  [
+   "fa-the-conference-of-the-birds-mantiq-al-tayr",
+   91,
+   "منطق‌الطیر"
+  ],
+  [
+   "fa-the-book-of-affliction-mosibat-nama",
+   0,
+   "مصیبت‌نامه"
+  ],
+  [
+   "fa-quatrains-of-fakhr-al-din-iraqi",
+   0,
+   "رباعیات فخرالدین عراقی"
+  ],
+  [
+   "fa-kamal-isfahani-qasidas",
+   0,
+   "قصیده‌های کمال اصفهانی"
+  ],
+  [
+   "fa-kamal-isfahani-quatrains",
+   0,
+   "رباعی‌های کمال اصفهانی"
+  ],
+  [
+   "fa-mohtasham-fragments",
+   0,
+   "محتشم کاشانی (قطعات)"
+  ],
+  [
+   "fa-mohtasham-masnavis",
+   0,
+   "محتشم کاشانی (مثنویات)"
+  ],
+  [
+   "fa-mohtasham-refrain-poems",
+   0,
+   "محتشم کاشانی (ترجیع بند)"
+  ],
+  [
+   "fa-mohtasham-quatrains",
+   0,
+   "محتشم کاشانی (رباعیات)"
+  ],
+  [
+   "fa-mohtasham-ghazals",
+   0,
+   "محتشم کاشانی (غزلیات)"
+  ],
+  [
+   "fa-mohtasham-qasidas",
+   0,
+   "محتشم کاشانی (قصاید)"
+  ],
+  [
+   "fa-amir-mu-izzi-ghazals",
+   "contents page",
+   "امیرمعزی(غزلیات)"
+  ],
+  [
+   "fa-naziri-ghazals",
+   1436,
+   "نظیری نیشابوری (غزلیات)"
+  ],
+  [
+   "fa-naziri-quatrains",
+   0,
+   "نظیری نیشابوری (رباعیات)"
+  ],
+  [
+   "fa-the-rose-garden-of-mystery-golshan-e-raz",
+   0,
+   "شبستری (گلشن‌راز)"
+  ],
+  [
+   "fa-divan-of-mas-ud-sa-d-salman",
+   "contents page",
+   "فهرست:Deewan-e-Masood-Saed-Salman.pdf"
+  ],
+  [
+   "fa-quatrains-of-mas-ud-sa-d-salman",
+   0,
+   "رباعیات مسعود سعد سلمان"
+  ],
+  [
+   "fa-quatrains-of-mahsati-ganjavi",
+   "no author death year (anonymous)",
+   "رباعی‌های مهستی گنجوی"
+  ],
+  [
+   "fa-sharafnama-book-of-honour-khamsa-5a",
+   0,
+   "نظامی (شرف نامه)"
+  ],
+  [
+   "fa-khosrow-and-shirin-khamsa-2",
+   0,
+   "نظامی (خسرو و شیرین)"
+  ],
+  [
+   "fa-iqbalnama-book-of-fortune-khamsa-5b",
+   0,
+   "نظامی (اقبال نامه)"
+  ],
+  [
+   "fa-the-treasury-of-mysteries-makhzan-al-asrar-khamsa-1",
+   0,
+   "نظامی (مخزن الاسرار)"
+  ],
+  [
+   "fa-haft-paykar-the-seven-beauties-khamsa-4",
+   "a page did not render on Wikisource",
+   "نظامی (هفت پیکر)"
+  ],
+  [
+   "fa-layla-and-majnun-khamsa-3",
+   0,
+   "نظامی (لیلی و مجنون)"
+  ],
+  [
+   "fa-four-discourses-chahar-maqala",
+   "no author death year (anonymous)",
+   "چهار مقاله"
+  ],
+  [
+   "fa-vahshi-bafqi-ghazals",
+   438,
+   "وحشی بافقی (غزلیات)"
+  ],
+  [
+   "fa-vahshi-bafqi-stanza-poems",
+   0,
+   "وحشی بافقی (ترکیبات)"
+  ],
+  [
+   "fa-vahshi-bafqi-quatrains",
+   0,
+   "وحشی بافقی (رباعیات)"
+  ],
+  [
+   "fa-hatef-s-tarji-band",
+   1,
+   "هاتف اصفهانی (ترجیع بند)"
+  ],
+  [
+   "fa-hatef-quatrains",
+   0,
+   "هاتف اصفهانی (رباعیات)"
+  ],
+  [
+   "fa-hatef-ghazals",
+   375,
+   "هاتف اصفهانی (غزلیات)"
+  ],
+  [
+   "fa-hatef-qasidas",
+   0,
+   "هاتف اصفهانی (قصاید)"
+  ],
+  [
+   "fa-buried-alive-stories",
+   0,
+   "زنده بگور"
+  ],
+  [
+   "fa-foroughi-bastami-quatrains",
+   0,
+   "رباعیات فروغی بسطامی"
+  ],
+  [
+   "fa-foroughi-bastami-ghazals",
+   130,
+   "فروغی بسطامی (غزلیات)"
+  ],
+  [
+   "fa-quatrains-of-abu-sa-id",
+   0,
+   "ابوسعید ابوالخیر (رباعیات)"
+  ],
+  [
+   "fa-abu-sa-id-fragments",
+   0,
+   "ابوسعید ابوالخیر (مقطعات)"
+  ],
+  [
+   "fa-garshaspnama",
+   83,
+   "گرشاسپ‌نامه"
+  ],
+  [
+   "fa-debate-of-heaven-and-earth",
+   56,
+   "مناظره آسمان و زمین"
+  ],
+  [
+   "fa-debate-of-the-magian-and-the-muslim",
+   0,
+   "مناظره مغ و مسلمان"
+  ],
+  [
+   "fa-quatrains-do-beytis-of-baba-taher",
+   "no author death year (anonymous)",
+   "باباطاهر/دوبیتی‌ها"
+  ],
+  [
+   "fa-gushtaspnama-daqiqi-s-thousand-verses",
+   0,
+   "دقیقی (گشتاسپ نامه)"
+  ],
+  [
+   "fa-divan-of-farrokhi-qasidas",
+   96,
+   "فرخی سیستانی (قصاید)"
+  ],
+  [
+   "fa-divan-of-farrokhi-fragments",
+   0,
+   "فرخی سیستانی (قطعات)"
+  ],
+  [
+   "fa-divan-of-farrokhi-refrain-poems",
+   0,
+   "فرخی سیستانی (ترجیعات)"
+  ],
+  [
+   "fa-quatrains-of-farrokhi",
+   1,
+   "رباعیات فرخی سیستانی"
+  ],
+  [
+   "fa-the-shahnameh-book-of-kings",
+   0,
+   "شاهنامه"
+  ],
+  [
+   "fa-divan-of-manuchehri",
+   "contents page",
+   "منوچهری/دیوان اشعار"
+  ],
+  [
+   "fa-divan-of-nasir-khusraw-qasidas",
+   0,
+   "ناصر خسرو (قصاید)"
+  ],
+  [
+   "fa-nasir-khusraw-musammat",
+   0,
+   "ناصر خسرو (مسمط)"
+  ],
+  [
+   "fa-the-shahnameh-jules-mohl-edition",
+   33,
+   "شاهنامه (تصحیح ژول مل)"
+  ],
+  [
+   "fa-rudaki-surviving-poems-part-1",
+   0,
+   "رودکی (باب اول)"
+  ],
+  [
+   "fa-rudaki-surviving-poems-part-2",
+   0,
+   "رودکی (باب دوم)"
+  ],
+  [
+   "fa-rudaki-surviving-poems-part-3",
+   0,
+   "رودکی (باب سوم)"
+  ],
+  [
+   "fa-divan-of-attar-ghazals",
+   800,
+   "عطار (غزلیات)"
+  ],
+  [
+   "fa-divan-of-attar-qasidas",
+   0,
+   "عطار (قصاید)"
+  ],
+  [
+   "fa-sayf-farghani-ghazals",
+   0,
+   "سیف فرغانی (غزلها)"
+  ],
+  [
+   "fa-fakhr-al-din-iraqi-stanza-poems",
+   0,
+   "فخرالدین عراقی (ترکیبات)"
+  ],
+  [
+   "fa-fakhr-al-din-iraqi-ghazals",
+   65,
+   "فخرالدین عراقی (غزلیات)"
+  ],
+  [
+   "fa-fakhr-al-din-iraqi-fragments",
+   0,
+   "فخرالدین عراقی (مقطعات)"
+  ],
+  [
+   "fa-fakhr-al-din-iraqi-refrain-poems",
+   0,
+   "فخرالدین عراقی (ترجیعات)"
+  ],
+  [
+   "fa-divan-of-khaqani-refrain-poems",
+   0,
+   "خاقانی (ترجیعات)"
+  ],
+  [
+   "fa-safarnama-travelogue",
+   1401,
+   "سفرنامه ناصر خسرو/مقدمه"
+  ],
+  [
+   "fa-divan-e-shams-quatrains",
+   "contents page",
+   "دیوان شمس (رباعیات)"
+  ],
+  [
+   "fa-divan-e-shams-ghazals-index-of-14-parts",
+   "contents page",
+   "دیوان شمس (غزلیات)"
+  ],
+  [
+   "fa-divan-e-shams-refrain-poems",
+   "contents page",
+   "دیوان شمس (ترجیع بند)"
+  ],
+  [
+   "fa-the-masnavi-book-one",
+   "contents page",
+   "دفتر اول مثنوی"
+  ],
+  [
+   "fa-rudaki-surviving-poems-part-4",
+   0,
+   "رودکی (باب چهارم)"
+  ],
+  [
+   "fa-rudaki-surviving-poems-part-5",
+   0,
+   "رودکی (باب پنجم)"
+  ],
+  [
+   "fa-rudaki-surviving-poems-part-6",
+   0,
+   "رودکی (باب ششم)"
+  ],
+  [
+   "fa-rudaki-surviving-poems-part-8",
+   0,
+   "رودکی (باب هشتم)"
+  ],
+  [
+   "fa-the-hamzanama-romance-of-amir-hamza",
+   "no author death year (anonymous)",
+   "حمزه‌نامه"
+  ],
+  [
+   "fa-the-falcon-s-excuse-from-the-conference-of-the-birds",
+   0,
+   "عطار (حکایت باز)"
+  ],
+  [
+   "fa-the-duck-s-excuse-from-the-conference-of-the-birds",
+   0,
+   "عطار (حکایت بط)"
+  ],
+  [
+   "fa-the-nightingale-s-excuse-from-the-conference-of-the-birds",
+   0,
+   "عطار (حکایت بلبل)"
+  ],
+  [
+   "fa-the-heron-s-excuse-from-the-conference-of-the-birds",
+   0,
+   "عطار (حکایت بوتیمار)"
+  ],
+  [
+   "fa-the-tale-of-the-simorgh-from-the-conference-of-the-birds",
+   0,
+   "عطار (حکایت سیمرغ)"
+  ],
+  [
+   "fa-the-finch-s-excuse-from-the-conference-of-the-birds",
+   0,
+   "عطار (حکایت صعوه)"
+  ],
+  [
+   "fa-the-peacock-s-excuse-from-the-conference-of-the-birds",
+   0,
+   "عطار (حکایت طاووس)"
+  ],
+  [
+   "fa-the-parrot-s-excuse-from-the-conference-of-the-birds",
+   0,
+   "عطار (حکایت طوطی)"
+  ],
+  [
+   "fa-the-owl-s-excuse-from-the-conference-of-the-birds",
+   0,
+   "عطار (حکایت کوف)"
+  ],
+  [
+   "fa-the-homa-s-excuse-from-the-conference-of-the-birds",
+   0,
+   "عطار (داستان همای)"
+  ],
+  [
+   "fa-the-partridge-s-excuse-from-the-conference-of-the-birds",
+   0,
+   "عطار (داستان کبک)"
+  ],
+  [
+   "fa-manuchehri-musammats",
+   0,
+   "منوچهری (مسمطات)"
+  ],
+  [
+   "fa-manuchehri-qasidas-and-fragments",
+   0,
+   "منوچهری (قصاید و قطعات)"
+  ],
+  [
+   "fa-mas-ud-sa-d-salman-qasidas",
+   0,
+   "مسعود سعد سلمان (قصاید)"
+  ],
+  [
+   "fa-mas-ud-sa-d-salman-fragments",
+   0,
+   "مسعود سعد سلمان (قطعات)"
+  ],
+  [
+   "fa-divan-of-khaqani-stanza-poems",
+   0,
+   "خاقانی (ترکیبات)"
+  ],
+  [
+   "fa-obeyd-zakani-stanza-poems",
+   0,
+   "عبید زاکانی (ترکیبات)"
+  ],
+  [
+   "fa-sayf-farghani-qasidas-and-fragments",
+   12,
+   "سیف فرغانی (قصاید و قطعات)"
+  ],
+  [
+   "fa-fakhr-al-din-iraqi-qasidas",
+   0,
+   "فخرالدین عراقی (قصاید)"
+  ],
+  [
+   "fa-quatrains-of-razi-al-din-nishapuri",
+   0,
+   "رباعیات رضی‌الدین نیشابوری"
+  ],
+  [
+   "fa-the-masnavi-book-two",
+   "contents page",
+   "دفتر دوم مثنوی"
+  ],
+  [
+   "fa-the-masnavi-book-three",
+   "contents page",
+   "دفتر سوم مثنوی"
+  ],
+  [
+   "fa-the-masnavi-book-four",
+   "contents page",
+   "دفتر چهارم مثنوی"
+  ],
+  [
+   "fa-the-masnavi-book-five",
+   "contents page",
+   "دفتر پنجم مثنوی"
+  ],
+  [
+   "fa-the-masnavi-book-six",
+   "contents page",
+   "دفتر ششم مثنوی"
+  ],
+  [
+   "fa-hafez-masnavis-including-the-saqi-nameh",
+   0,
+   "دیوان حافظ/مثنویات"
+  ],
+  [
+   "fa-hafez-quatrains",
+   0,
+   "دیوان حافظ/رباعیات"
+  ],
+  [
+   "fa-hafez-fragments",
+   0,
+   "دیوان حافظ/مقطعات"
+  ],
+  [
+   "fa-mohtasham-ghazals-from-the-jalaliyeh-treatise",
+   0,
+   "محتشم کاشانی (غزلیات از رساله‌ی جلالیه)"
+  ],
+  [
+   "fa-divan-e-shams-additional-poems-mostadrakat",
+   0,
+   "دیوان شمس (مستدرکات)"
+  ]
+ ],
+ "missing": [],
+ "no_meta": []
+}

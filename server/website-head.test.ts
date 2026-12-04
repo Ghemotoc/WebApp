@@ -86,12 +86,12 @@ describe('parseWebsiteAddress', () => {
       entryKey: 'rapportera',
       place,
     });
-    expect(parseWebsiteAddress('/se/sv/help')).toBeNull();
+    expect(parseWebsiteAddress('/se/sv/help')).toEqual({ kind: 'help_home', place });
     expect(parseWebsiteAddress('/se/sv/discover')).toBeNull();
   });
 
-  it('leaves the help centre, other pages and odd addresses alone', () => {
-    expect(parseWebsiteAddress('/help')).toBeNull();
+  it('reads the help centre on its own, and leaves other pages and odd addresses alone', () => {
+    expect(parseWebsiteAddress('/help')).toEqual({ kind: 'help_home', place: null });
     expect(parseWebsiteAddress('/discover')).toBeNull();
     expect(parseWebsiteAddress('/help/Big<Name>')).toBeNull();
     expect(parseWebsiteAddress('/help/one/two')).toBeNull();

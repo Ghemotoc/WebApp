@@ -1,0 +1,12 @@
+PUT BACK fr-the-she-devils 2 Il y a terriblem
+PUT BACK fr-the-she-devils 4 Il vit donc touj
+PUT BACK fr-the-she-devils 5 J’étais un des m
+PUT BACK fr-the-she-devils 7 J’étais, un soir
+PUT BACK fr-the-she-devils 9 Le jour tombait 
+PUT BACK fr-the-she-devils 11 J’ai souvent ent
+NOT PLACED fr-the-she-devils I '\nl y a terriblement d’années, '
+NOT PLACED fr-the-she-devils I '\nl vit donc toujours, ce vieux'
+NOT PLACED fr-the-she-devils J '’étais un des matins de l’auto'
+NOT PLACED fr-the-she-devils J '’étais, un soir de l’été derni'
+NOT PLACED fr-the-she-devils L '\ne jour tombait depuis quelque'
+NOT PLACED fr-the-she-devils J '’ai souvent entendu parler de '

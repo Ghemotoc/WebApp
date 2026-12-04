@@ -1,0 +1,415 @@
+{
+ "fr-petion": {
+  "removed": {
+   "byte_order_mark": 17
+  },
+  "rows": []
+ },
+ "fr-polyphemus": {
+  "removed": {
+   "byte_order_mark": 23
+  },
+  "rows": []
+ },
+ "fr-ruy-blas": {
+  "removed": {
+   "byte_order_mark": 1
+  },
+  "rows": []
+ },
+ "fr-scenes-of-bohemian-life": {
+  "removed": {
+   "byte_order_mark": 6
+  },
+  "rows": []
+ },
+ "fr-smarra-or-the-demons-of-the-night": {
+  "removed": {
+   "byte_order_mark": 6
+  },
+  "rows": []
+ },
+ "fr-sonyeuse": {
+  "removed": {
+   "byte_order_mark": 3
+  },
+  "rows": []
+ },
+ "fr-studies-and-preludes": {
+  "removed": {
+   "byte_order_mark": 14
+  },
+  "rows": []
+ },
+ "fr-tartuffe": {
+  "removed": {
+   "byte_order_mark": 45
+  },
+  "rows": []
+ },
+ "fr-tears": {
+  "removed": {
+   "byte_order_mark": 14
+  },
+  "rows": []
+ },
+ "fr-the-8-47-train": {
+  "removed": {
+   "byte_order_mark": 28
+  },
+  "rows": []
+ },
+ "fr-the-adventures-of-captain-hatteras": {
+  "removed": {
+   "byte_order_mark": 3
+  },
+  "rows": [
+   "drop 0: someone else's foreword, biography or notice, not the author's text"
+  ]
+ },
+ "fr-the-bewitched": {
+  "removed": {
+   "byte_order_mark": 23
+  },
+  "rows": []
+ },
+ "fr-the-blue-bird": {
+  "removed": {
+   "byte_order_mark": 1
+  },
+  "rows": []
+ },
+ "fr-the-brainy-women-les-cervelines": {
+  "removed": {},
+  "rows": [
+   "cut_from 22: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "fr-the-bureaucrats": {
+  "removed": {
+   "byte_order_mark": 1
+  },
+  "rows": []
+ },
+ "fr-the-caryatids": {
+  "removed": {
+   "byte_order_mark": 577
+  },
+  "rows": []
+ },
+ "fr-the-charnel-houses": {
+  "removed": {},
+  "rows": [
+   "drop 1: someone else's foreword, biography or notice, not the author's text"
+  ]
+ },
+ "fr-the-child": {
+  "removed": {
+   "byte_order_mark": 2
+  },
+  "rows": []
+ },
+ "fr-the-complaints": {
+  "removed": {
+   "byte_order_mark": 724
+  },
+  "rows": []
+ },
+ "fr-the-contemplations": {
+  "removed": {
+   "byte_order_mark": 940
+  },
+  "rows": []
+ },
+ "fr-the-dessalinienne": {
+  "removed": {
+   "byte_order_mark": 4
+  },
+  "rows": []
+ },
+ "fr-the-destinies": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "fr-the-double-life-of-theophraste-longuet": {
+  "removed": {
+   "byte_order_mark": 1
+  },
+  "rows": []
+ },
+ "fr-the-ex-voto": {
+  "removed": {
+   "byte_order_mark": 2
+  },
+  "rows": []
+ },
+ "fr-the-golden-chariot": {
+  "removed": {
+   "byte_order_mark": 5
+  },
+  "rows": []
+ },
+ "fr-the-heptameron": {
+  "removed": {
+   "byte_order_mark": 1286
+  },
+  "rows": []
+ },
+ "fr-the-hollow-needle": {
+  "removed": {
+   "byte_order_mark": 3
+  },
+  "rows": []
+ },
+ "fr-the-imaginary-invalid": {
+  "removed": {
+   "byte_order_mark": 1
+  },
+  "rows": []
+ },
+ "fr-the-innumerable-heart": {
+  "removed": {
+   "byte_order_mark": 80
+  },
+  "rows": []
+ },
+ "fr-the-lady-of-the-camellias": {
+  "removed": {
+   "byte_order_mark": 1
+  },
+  "rows": []
+ },
+ "fr-the-late-bressier": {
+  "removed": {
+   "byte_order_mark": 5
+  },
+  "rows": []
+ },
+ "fr-the-legend-of-a-people": {
+  "removed": {
+   "byte_order_mark": 2
+  },
+  "rows": []
+ },
+ "fr-the-legend-of-thyl-ulenspiegel": {
+  "removed": {
+   "byte_order_mark": 1
+  },
+  "rows": []
+ },
+ "fr-the-marriage-of-loti": {
+  "removed": {
+   "byte_order_mark": 9
+  },
+  "rows": []
+ },
+ "fr-the-misanthrope": {
+  "removed": {
+   "byte_order_mark": 24
+  },
+  "rows": []
+ },
+ "fr-the-miser": {
+  "removed": {
+   "byte_order_mark": 2
+  },
+  "rows": [
+   "drop 0: Wikisource's contents list (Notice, Personnages, Acte I to V)"
+  ]
+ },
+ "fr-the-motionless-journey": {
+  "removed": {
+   "byte_order_mark": 1
+  },
+  "rows": []
+ },
+ "fr-the-mysteries-of-paris": {
+  "removed": {
+   "byte_order_mark": 280
+  },
+  "rows": [
+   "drop 167: Fanny Denoix's poem to Sue, not Sue's text",
+   "drop 168: the publisher's notice and a critic's review",
+   "drop 169: the rest of the critic's review"
+  ]
+ },
+ "fr-the-neuroses": {
+  "removed": {
+   "byte_order_mark": 352
+  },
+  "rows": []
+ },
+ "fr-the-pilgrim-of-saint-anne": {
+  "removed": {
+   "byte_order_mark": 4
+  },
+  "rows": []
+ },
+ "fr-the-portal-of-the-mystery-of-hope": {
+  "removed": {
+   "byte_order_mark": 126
+  },
+  "rows": []
+ },
+ "fr-the-queen-s-necklace": {
+  "removed": {
+   "byte_order_mark": 3
+  },
+  "rows": []
+ },
+ "fr-the-ransom": {
+  "removed": {},
+  "rows": [
+   "cut_from 24: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "fr-the-river": {
+  "removed": {
+   "byte_order_mark": 6
+  },
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "fr-the-salamander": {
+  "removed": {
+   "byte_order_mark": 2
+  },
+  "rows": []
+ },
+ "fr-the-sea": {
+  "removed": {
+   "byte_order_mark": 527
+  },
+  "rows": []
+ },
+ "fr-the-she-devils": {
+  "removed": {
+   "byte_order_mark": 1
+  },
+  "rows": []
+ },
+ "fr-the-slaves-of-paris": {
+  "removed": {
+   "byte_order_mark": 6
+  },
+  "rows": []
+ },
+ "fr-the-sob-of-the-earth": {
+  "removed": {
+   "byte_order_mark": 13
+  },
+  "rows": []
+ },
+ "fr-the-song-of-eve": {
+  "removed": {
+   "byte_order_mark": 230
+  },
+  "rows": []
+ },
+ "fr-the-songs-of-bilitis": {
+  "removed": {
+   "contents_link": 1
+  },
+  "rows": [
+   "cut_before 0: the publisher's title page of the 10th edition (1898) above Louÿs's dedication"
+  ]
+ },
+ "fr-the-sougraine-affair": {
+  "removed": {
+   "byte_order_mark": 1
+  },
+  "rows": []
+ },
+ "fr-the-spice-dish": {
+  "removed": {
+   "byte_order_mark": 4
+  },
+  "rows": []
+ },
+ "fr-the-stalactites": {
+  "removed": {
+   "byte_order_mark": 270
+  },
+  "rows": []
+ },
+ "fr-the-storm-bird": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 2: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "fr-the-termite": {
+  "removed": {},
+  "rows": [
+   "drop 0: this chapter is a printer's title page or someone else's text"
+  ]
+ },
+ "fr-the-testament": {
+  "removed": {
+   "byte_order_mark": 246
+  },
+  "rows": []
+ },
+ "fr-the-theatrical-illusion": {
+  "removed": {
+   "byte_order_mark": 26
+  },
+  "rows": []
+ },
+ "fr-the-vatard-sisters": {
+  "removed": {
+   "byte_order_mark": 9
+  },
+  "rows": []
+ },
+ "fr-the-war-of-the-buttons": {
+  "removed": {
+   "byte_order_mark": 6
+  },
+  "rows": []
+ },
+ "fr-thoughts": {
+  "removed": {
+   "byte_order_mark": 1119
+  },
+  "rows": []
+ },
+ "fr-tomorrow-s-eve": {
+  "removed": {
+   "byte_order_mark": 3
+  },
+  "rows": []
+ },
+ "fr-tribulat-bonhomet": {
+  "removed": {
+   "byte_order_mark": 2
+  },
+  "rows": []
+ },
+ "fr-twenty-years-after": {
+  "removed": {
+   "byte_order_mark": 2
+  },
+  "rows": []
+ },
+ "fr-vox-saeculi": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "fr-yellow-loves": {
+  "removed": {
+   "byte_order_mark": 593
+  },
+  "rows": [
+   "cut_before 0: the publisher's title page (Glady frères, 1873); Corbière's dedication stays",
+   "cut_from 0: Wikisource's contents list"
+  ]
+ }
+}

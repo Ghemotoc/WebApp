@@ -1,0 +1,46 @@
+{
+ "pt-garden": {
+  "removed": {
+   "image_placeholder": 6
+  },
+  "rows": []
+ },
+ "pt-the-crime-of-father-amaro": {
+  "removed": {
+   "scan_page_links": 1
+  },
+  "rows": []
+ },
+ "pt-the-guarani": {
+  "removed": {
+   "scan_page_links": 1
+  },
+  "rows": []
+ },
+ "pt-the-mandarin": {
+  "removed": {},
+  "rows": [
+   "sub 0: first letter drawn as a picture (Letra capitular C)",
+   "sub 1: first letter drawn as a picture (E)",
+   "sub 2: first letter drawn as a picture (D)",
+   "sub 3: first letter drawn as a picture (E)",
+   "sub 4: first letter drawn as a picture (O)",
+   "sub 5: first letter drawn as a picture (F)",
+   "sub 6: first letter drawn as a picture (J)",
+   "sub 7: first letter drawn as a picture (D)",
+   "sub 8: first letter drawn as a picture (E)"
+  ]
+ },
+ "pt-the-mystery-of-the-sintra-road": {
+  "removed": {
+   "no_match": 1
+  },
+  "rows": []
+ },
+ "pt-ursula": {
+  "removed": {
+   "image_placeholder": 1
+  },
+  "rows": []
+ }
+}

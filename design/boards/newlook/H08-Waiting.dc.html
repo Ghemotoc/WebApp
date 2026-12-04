@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Getting in: check the email</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="kit/ag.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@700&amp;family=Inter:wght@400;600&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="sheet" data-theme="{{theme}}">
+<div class="col col-web"><p class="flabel">Website <span>· 1440 px</span></p><div class="dev dev-web"><main class="wmain"><div class="hjpage"><header class="hjbar"><a class="logo" href="A02-HomeVisitor.dc.html"><img class="logo-d" src="kit/logo.svg" alt=""><img class="logo-n" src="kit/logo-night.svg" alt="">ghemotoc</a><span class="r"><span>luca.writes</span><a class="l" href="A02-HomeVisitor.dc.html">Log out</a></span></header><div class="hjgrid"><section class="hjl"><h1>Check the<br>email.</h1><p class="lead">One click on the link and the account moves on to the age check.</p><div class="hjnotes"><p class="hjbub"><b>Nothing there?</b><br>Look in spam or promotions. Links come from hello@ghemotoc.tech.</p><p class="hjbub y"><b>Pro free</b><br>Joined before 31 December: 12 months of Pro.</p></div></section><section class="hjcard" aria-label="Check the email"><div class="hjprog"><p class="meta"><b>Step 2 of 5</b> · Confirm the email</p><div class="hjsteps" style="--n:5" role="img" aria-label="Step 2 of 5 · Confirm the email"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div></div><h2>A link is on its way</h2><div class="hjstate"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z"/><path d="m3 6 9 7 9-7"/></svg></span><div><b>luca@example.com</b><p>Sent at 16:38. Open it on any device. It works once, for an hour.</p></div></div><div class="btn-row"><button type="button" class="btn btn-quiet" onClick="{{t_again_d}}">Send the link again</button><a class="lk" href="#">Change the email</a></div><sc-if value="{{again_d}}" hint-placeholder-val="{{false}}"><p class="meta" role="status">Sent again at 16:40. Another one can go in a minute.</p></sc-if><p class="meta">Not confirmed after 7 days: one reminder. After 30 days the account is deleted.</p></section></div></div></main><div class="fold" style="top:900px"><span>First screen</span></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","night"],"default":"light"},"$preview":{"width":1552,"height":1164}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Day or night comes from the Tweaks panel. Live controls in Play: each key opens or closes one thing on one frame (_d website, _t iPad, _p iPhone).
+    const v = { theme: (this.props.theme ?? 'light') === 'night' ? 'night' : 'light' };
+    // A control that shows the theme itself (Settings › Theme) reads these, so a night copy shows Night pressed.
+    v.themeday_aria = v.theme === 'night' ? 'false' : 'true'; v.themenight_aria = v.theme === 'night' ? 'true' : 'false';
+    const T = {"again_d":{"d":false,"g":null,"r":false}};
+    const C = {};
+    const s = this.state || {};
+    const keys = Object.keys(T);
+    const on = (k) => (k in s ? !!s[k] : T[k].d);
+    for (const k of keys) {
+      const o = on(k);
+      v[k] = o; v[k + '_not'] = !o; v[k + '_aria'] = o ? 'true' : 'false';
+      v['t_' + k] = () => {
+        const next = {};
+        if (T[k].g) { for (const j of keys) { if (j !== k && T[j].g === T[k].g) next[j] = false; } }
+        next[k] = T[k].r ? true : !on(k);
+        this.setState(next);
+      };
+    }
+    for (const k of Object.keys(C)) {
+      const i = (k in s ? s[k] : 0);
+      for (let n = 0; n < C[k]; n++) v[k + '_' + n] = i === n;
+      v['n_' + k] = () => { const next = {}; next[k] = (i + 1) % C[k]; this.setState(next); };
+    }
+    return v;
+  }
+}
+</script>
+</body>
+</html>

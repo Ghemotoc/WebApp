@@ -1,0 +1,235 @@
+{
+ "de-an-idol": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-at-a-high-price": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-baroness-muller": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-beate-and-mareile": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 2: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "de-countess-trixchen": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 1: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "de-ellen-olestjerne": {
+  "removed": {},
+  "rows": [
+   "drop 0: Wikisource's introduction to the novel"
+  ]
+ },
+ "de-emilia-galotti": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: Wikisource's two-paragraph introduction and the printer's title page; the play starts at the cast list"
+  ]
+ },
+ "de-estonian-fairy-tales": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-german-folk-tales-from-swabia": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-girls-friendship-or-the-turkish-envoy": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-heralds-of-spring": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-josias": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-leah-and-rachel": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-lina-s-fairy-tale-book": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "de-lore-von-tollen": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-love": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-luck-through-misfortune": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-on-a-dark-path": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "de-sonnets-to-orpheus": {
+  "removed": {},
+  "rows": [
+   "sub 0: the printer's line (Drugulin, Leipzig, 1923); Rilke's dedication stays"
+  ]
+ },
+ "de-the-antenna-on-the-fifth-floor": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-the-caves-of-saint-pierre": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "de-the-eye-of-brahma": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-the-gold-caravan": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-the-gold-of-the-naiad": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "de-the-greatest-sin": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "replace 0: lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)",
+   "replace 0: lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+  ]
+ },
+ "de-the-owl-s-house": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-the-secret-of-a-life": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 1: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "de-the-stechlin": {
+  "removed": {
+   "byte_order_mark": 59
+  },
+  "rows": []
+ },
+ "de-the-stone-of-the-wangorovs": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-the-two-tickets": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-the-women-s-jacobin-club": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-thomas-bruck-the-convict": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-two-handkerchiefs": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "cut_from 2: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "de-two-women": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-wandering-souls": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-waves": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "de-yoshiwara": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "replace 0: lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+  ]
+ }
+}

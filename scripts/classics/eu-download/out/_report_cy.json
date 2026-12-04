@@ -1,0 +1,73 @@
+{
+ "built": [
+  [
+   "cy-visions-of-the-sleeping-bard",
+   12,
+   194928
+  ],
+  [
+   "cy-the-works-of-ceiriog",
+   1,
+   3781
+  ],
+  [
+   "cy-the-works-of-islwyn",
+   2,
+   6800
+  ],
+  [
+   "cy-wales-of-old",
+   1,
+   3355
+  ],
+  [
+   "cy-the-nursery-rhymes",
+   1,
+   3874
+  ]
+ ],
+ "short": [
+  [
+   "cy-rhys-lewis-minister-of-bethel",
+   "only 1638 characters came out, too short for a novel",
+   "Hunangofiant Rhys Lewis, Gweinidog Bethel"
+  ],
+  [
+   "cy-the-trials-of-enoc-huws",
+   1193,
+   "Profedigaethau Enoc Huws (1939)"
+  ],
+  [
+   "cy-the-shepherd-s-poems",
+   1044,
+   "Cerddi'r Bugail"
+  ],
+  [
+   "cy-the-works-of-dafydd-ap-gwilym",
+   "no author death year (anonymous)",
+   "Gwaith Dafydd ap Gwilym"
+  ],
+  [
+   "cy-y-gododdin",
+   "no author death year (anonymous)",
+   "Y Gododdin"
+  ],
+  [
+   "cy-the-passing-of-arthur-and-other-poems",
+   680,
+   "Ymadawiad Arthur a Chaniadau Eraill"
+  ],
+  [
+   "cy-lyrics-of-field-and-sea",
+   574,
+   "Telynegion Maes a Môr"
+  ],
+  [
+   "cy-lyrics",
+   1139,
+   "Telynegion (Silyn a Gruffydd)"
+  ]
+ ],
+ "missing": [],
+ "no_meta": []
+}

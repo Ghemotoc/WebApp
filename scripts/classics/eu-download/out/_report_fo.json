@@ -1,0 +1,48 @@
+{
+ "built": [
+  [
+   "fo-the-long-serpent",
+   1,
+   10518
+  ],
+  [
+   "fo-the-younger-ballad-of-sigmund",
+   2,
+   4892
+  ],
+  [
+   "fo-jakup-of-mn",
+   2,
+   14045
+  ],
+  [
+   "fo-a-poem-to-the-faroes",
+   1,
+   884
+  ],
+  [
+   "fo-i-know-of-islands",
+   1,
+   1399
+  ],
+  [
+   "fo-now-the-hour-has-come",
+   1,
+   2212
+  ]
+ ],
+ "short": [
+  [
+   "fo-regin-the-smith",
+   "no author death year (anonymous)",
+   "Regin smiður"
+  ],
+  [
+   "fo-the-ballad-of-margreta",
+   "no author death year (anonymous)",
+   "Margretu kvæði"
+  ]
+ ],
+ "missing": [],
+ "no_meta": []
+}
