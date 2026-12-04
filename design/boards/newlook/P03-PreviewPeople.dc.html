@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link previews: writers, series and classics</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="kit/ag.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@700&amp;family=Inter:wght@400;600&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="sheet" data-theme="{{theme}}">
+<div class="lp dayframe"><header class="lp-head"><p class="kicker">Link previews · people and classics</p><h1 class="d-3">Writers, series and classics</h1><p class="lead">A card shows no more than a visitor without an account can see on that page.</p></header><div class="lp-grid"><div class="lp-item"><p class="flabel">Writer, 18 or over <span>· sky, from the agreed profile</span></p><div class="lpc sky"><div class="lp-left"><div class="lp-av" aria-hidden="true">I</div></div><div class="lp-txt"><div class="lp-top"><p class="lp-t xl">inkwolf</p><p class="lp-l">Writes mysteries set underground. Night shifts, salt and choirs. Cluj.</p><div class="lp-facts"><span>3 stories</span><span>41 chapters</span><span>Storyteller</span></div></div><div class="lp-foot"><div class="lp-fl"><span>The Salt Mine Choir <span style="font-weight:400">· 640 likes · 3,912 reads</span></span></div><span class="lp-brand"><img src="kit/logo.svg" alt="">ghemotoc</span></div></div></div><p class="lp-alt"><b>Alt text:</b> inkwolf, a writer on ghemotoc: 3 stories.</p></div><div class="lp-item"><p class="flabel">Member under 18, or a closed profile <span>· the site card, no name</span></p><div class="lpc site">
+  <div class="lp-txt"><div class="lp-top"><span class="lp-word"><img src="kit/logo.svg" alt="">ghemotoc</span><p class="lp-t m" style="margin-top:12px">Read and write stories with readers who care.</p><p class="lp-l">A free home for stories: classics and new writers, a calm editor and kind notes chapter by chapter.</p></div><div class="lp-foot"><div class="lp-fl">Stories · Poems · Plays · Essays</div></div></div>
+  <div class="lp-left"><div class="lp-two"><div class="cv c-sky light" style="width:160px;" role="img" aria-label="Alice’s Adventures in Wonderland by Lewis Carroll"><b>Alice’s Adventures in Wonderland</b></div><div class="cv c-coral light" style="width:160px;" role="img" aria-label="A Christmas Carol by Charles Dickens"><b>A Christmas Carol</b></div></div></div>
+</div><p class="lp-alt"><b>Alt text:</b> ghemotoc: read and write stories with readers who care.</p></div><div class="lp-item"><p class="flabel">Series <span>· two covers</span></p><div class="lpc lilac"><div class="lp-left"><div class="lp-two"><div class="cv c-coral light" style="width:200px;" role="img" aria-label="Five Winters in Turda by inkwolf"><b>Five Winters in Turda</b></div><div class="cv c-ink" style="width:200px;" role="img" aria-label="The Salt Mine Choir by inkwolf"><b>The Salt Mine Choir</b></div></div></div><div class="lp-txt"><div class="lp-top"><p class="lp-k">Series · 2 books</p><p class="lp-t">The Salt Mine books</p><p class="lp-by"><span class="av pic" aria-hidden="true"><img src="avatars/inkwolf.svg" alt=""></span>inkwolf</p><p class="lp-l">1. Five Winters in Turda, completed<br>2. The Salt Mine Choir, ongoing</p></div><div class="lp-foot"><div class="lp-fl">24 chapters</div><span class="lp-brand"><img src="kit/logo.svg" alt="">ghemotoc</span></div></div></div><p class="lp-alt"><b>Alt text:</b> The Salt Mine books by inkwolf, a series of 2 books on ghemotoc.</p></div><div class="lp-item"><p class="flabel">Classic <span>· deep plum, from the agreed Classics page</span></p><div class="lpc plum"><div class="lp-left"><div class="cv c-coral light" style="width:300px;" role="img" aria-label="A Christmas Carol by Charles Dickens"><b>A Christmas Carol</b><span class="by">Charles Dickens</span></div></div><div class="lp-txt"><div class="lp-top"><p class="lp-k">Classic</p><p class="lp-t" style="color:#fff">A Christmas Carol</p><p class="lp-m">Charles Dickens · 1843</p><p class="lp-paper">Marley was dead: to begin with.</p></div><div class="lp-foot"><div class="lp-fl">5 staves · Public domain</div><span class="lp-brand"><img src="kit/logo-night.svg" alt="">ghemotoc</span></div></div></div><p class="lp-alt"><b>Alt text:</b> A Christmas Carol by Charles Dickens, a classic on ghemotoc.</p></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","night"],"default":"light"},"$preview":{"width":2608,"height":1812}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Day or night comes from the Tweaks panel. Live controls in Play: each key opens or closes one thing on one frame (_d website, _t iPad, _p iPhone).
+    const v = { theme: (this.props.theme ?? 'light') === 'night' ? 'night' : 'light' };
+    // A control that shows the theme itself (Settings › Theme) reads these, so a night copy shows Night pressed.
+    v.themeday_aria = v.theme === 'night' ? 'false' : 'true'; v.themenight_aria = v.theme === 'night' ? 'true' : 'false';
+    const T = {};
+    const C = {};
+    const s = this.state || {};
+    const keys = Object.keys(T);
+    const on = (k) => (k in s ? !!s[k] : T[k].d);
+    for (const k of keys) {
+      const o = on(k);
+      v[k] = o; v[k + '_not'] = !o; v[k + '_aria'] = o ? 'true' : 'false';
+      v['t_' + k] = () => {
+        const next = {};
+        if (T[k].g) { for (const j of keys) { if (j !== k && T[j].g === T[k].g) next[j] = false; } }
+        next[k] = T[k].r ? true : !on(k);
+        this.setState(next);
+      };
+    }
+    for (const k of Object.keys(C)) {
+      const i = (k in s ? s[k] : 0);
+      for (let n = 0; n < C[k]; n++) v[k + '_' + n] = i === n;
+      v['n_' + k] = () => { const next = {}; next[k] = (i + 1) % C[k]; this.setState(next); };
+    }
+    return v;
+  }
+}
+</script>
+</body>
+</html>

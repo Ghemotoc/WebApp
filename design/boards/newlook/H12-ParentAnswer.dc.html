@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Getting in: a parent or guardian answers</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="kit/ag.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@700&amp;family=Inter:wght@400;600&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="sheet" data-theme="{{theme}}">
+<div class="col col-web"><p class="flabel">Website <span>· 1440 px</span></p><div class="dev dev-web"><main class="wmain"><div class="hjpage"><header class="hjbar"><a class="logo" href="A02-HomeVisitor.dc.html"><img class="logo-d" src="kit/logo.svg" alt=""><img class="logo-n" src="kit/logo-night.svg" alt="">ghemotoc</a><span class="r"><div class="seg" role="group" aria-label="Language of the page"><button type="button" aria-pressed="true">English</button><button type="button" aria-pressed="false">Română</button></div></span></header><div class="hjgrid"><section class="hjl bubs"><h1 class="m">A yes from<br>a parent.</h1><p class="lead">Someone joined as @luca.writes, born in 2012, and gave this email for a parent or guardian. They passed an age check; the account stays read-only until an answer.</p><div class="hjfacts"><p class="hjfact"><b>What ghemotoc is</b><span>A free place to write and read stories, poems, plays and non-fiction. Writers keep the rights to their work.</span></p><p class="hjfact"><b>What is kept</b><span>The email, the username, a pen name if chosen, the year of birth and the age check result. Never a real name.</span></p><p class="hjfact"><b>Messages</b><span>Adults can never message anyone under 16. At 16 and 17, messages from adults stay off unless turned on.</span></p><p class="hjfact"><b>Reports</b><span>Anyone can be blocked and reported. A person reads every report.</span></p><p class="hjfact"><b>Ratings</b><span>Everyone, Young Adult or Adult. Each reader sees only what suits their age.</span></p><p class="hjfact"><b>Adverts</b><span>The same for everyone, never based on what anyone reads. None in class spaces.</span></p></div></section><section class="hjcard" aria-label="Agree to the account"><h2>Agree to the account</h2><sc-if value="{{agree_d_not}}" hint-placeholder-val="{{true}}"><label class="hjtick"><span class="check on"><svg class="i" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span>I’m this child’s parent or legal guardian.</span></label><label class="hjtick"><span class="check"></span><span>Optional: ghemotoc may also suggest this child and their stories to other readers, for example in New and rising writers.</span></label><p class="meta">Left unticked, nothing changes. Both can be changed later.</p><button type="button" class="btn btn-main btn-w big" onClick="{{t_agree_d}}">I agree</button><a class="btn btn-quiet btn-w" href="#">I don’t agree</a><p class="meta">No answer by 4 December: the account and its data are deleted.</p></sc-if><sc-if value="{{agree_d}}" hint-placeholder-val="{{false}}"><div class="hjstate"><span class="ic ok"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Thank you. Agreed on 20 November.</b><p>@luca.writes can now publish, comment, post and send messages. A confirmation email is on its way.</p></div></div><div class="btn-row"><a class="btn btn-quiet" href="#">Withdraw consent</a></div><p class="meta">Withdrawing makes the account read-only at once.</p></sc-if><div class="hjdocs"><p class="meta">Before answering · both in Romanian and English</p><a href="J08-Legal.dc.html"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7"/><path d="M9 17h5"/></svg>Privacy notice (version 3.2)</a><a href="J08-Legal.dc.html"><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7"/><path d="M9 17h5"/></svg>Terms (version 3.1)</a></div><p class="meta">Questions? A person answers every message. <a class="lk" href="J10-Contact.dc.html">Contact us</a></p></section></div></div></main><div class="fold" style="top:900px"><span>First screen</span></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","night"],"default":"light"},"$preview":{"width":1552,"height":1164}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Day or night comes from the Tweaks panel. Live controls in Play: each key opens or closes one thing on one frame (_d website, _t iPad, _p iPhone).
+    const v = { theme: (this.props.theme ?? 'light') === 'night' ? 'night' : 'light' };
+    // A control that shows the theme itself (Settings › Theme) reads these, so a night copy shows Night pressed.
+    v.themeday_aria = v.theme === 'night' ? 'false' : 'true'; v.themenight_aria = v.theme === 'night' ? 'true' : 'false';
+    const T = {"agree_d":{"d":false,"g":null,"r":false}};
+    const C = {};
+    const s = this.state || {};
+    const keys = Object.keys(T);
+    const on = (k) => (k in s ? !!s[k] : T[k].d);
+    for (const k of keys) {
+      const o = on(k);
+      v[k] = o; v[k + '_not'] = !o; v[k + '_aria'] = o ? 'true' : 'false';
+      v['t_' + k] = () => {
+        const next = {};
+        if (T[k].g) { for (const j of keys) { if (j !== k && T[j].g === T[k].g) next[j] = false; } }
+        next[k] = T[k].r ? true : !on(k);
+        this.setState(next);
+      };
+    }
+    for (const k of Object.keys(C)) {
+      const i = (k in s ? s[k] : 0);
+      for (let n = 0; n < C[k]; n++) v[k + '_' + n] = i === n;
+      v['n_' + k] = () => { const next = {}; next[k] = (i + 1) % C[k]; this.setState(next); };
+    }
+    return v;
+  }
+}
+</script>
+</body>
+</html>

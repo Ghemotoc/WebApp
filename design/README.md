@@ -1,5 +1,41 @@
 # Designs
 
+## The new look (approved 4 Dec 2026, 19:39 UTC)
+
+Robert approved the website new look on 4 Dec 2026 ("I like it"). It is for the website only (computers); phones and tablets get the native apps. Where it and the simplified design, the liquid glass handoff or the 17 Oct boards differ, the new look wins. Decisions in `docs/decisions.md` and the stories still win over a board; known mismatches are in `docs/board-fixes.md`.
+
+- The Builder handover doc (rules, colours, bundles, features, answered questions, every board): https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
+- The canvas with 227 boards, day and night (Version 33): https://claude.ai/artifact/G3XiCQMhuaBTvpkKVnGKN2
+- A copy of every board, the canvas file, the kit styles, the sample avatars and the board notes: `boards/newlook/` (start with its `README.md` and `NOTES.md`). Reference only: never import a kit class into the app.
+
+It is built in 23 bundles, one pull request each, in this order (the handover doc's Bundles tab has each one's boards, steps and tests):
+
+| Bundle | What it builds |
+| --- | --- |
+| NEWLOOK-0 | The boards, notes and rules into the repository (docs only) |
+| NEWLOOK-1a | Colours, type and shared components |
+| NEWLOOK-1b | The twelve cover colours |
+| NEWLOOK-2 | Top bar, footer and the parts on every page |
+| NEWLOOK-3 | Home and the Writers' hub |
+| NEWLOOK-4 | Read, search, guides and classics |
+| NEWLOOK-5a | Story page, series and partial classics |
+| NEWLOOK-5b | The reader |
+| NEWLOOK-6 | Library and profiles |
+| NEWLOOK-7a | The writing dashboard, new story and story settings |
+| NEWLOOK-7b | The chapter editor |
+| NEWLOOK-8a | The Story Atlas home, a story's plan and its characters |
+| NEWLOOK-8b | Storyline, ideas, sharing with readers and series |
+| NEWLOOK-9a | Inbox |
+| NEWLOOK-9b | Together, the forums and spaces |
+| NEWLOOK-10 | Classes |
+| NEWLOOK-11 | Join and log in |
+| NEWLOOK-12a | Settings |
+| NEWLOOK-12b | Account, deletion, help and legal |
+| NEWLOOK-13a | Emails |
+| NEWLOOK-13b | Link previews |
+| NEWLOOK-14 | The staff site (built last, after Robert's staff design) |
+| NEWLOOK-QA | The night sweep and the break tests |
+
 ## The simplified design (approved for building 20 Nov 2026, 12:43 UTC)
 
 Robert approved a simpler look on 20 Nov 2026. It keeps every page and every feature: each page keeps its sections, controls and features, and only the look changes (calmer pages, glass only on what floats, flat buttons, covers that look like books). Where it and the liquid glass handoff or a 17 Oct board differ, the simplified design wins.
