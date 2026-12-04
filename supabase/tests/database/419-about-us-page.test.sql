@@ -29,16 +29,16 @@ select ok(
   strpos((public.landing_page('about')->'content')::text,
     'Ads are never personalised, and there are none in class spaces.') > 0
   and strpos((public.landing_page('about')->'content')::text,
-    'Reclamele nu sunt niciodată personalizate și nu apar în spațiile claselor.') > 0,
+    'Reclamele nu sunt niciodată personalizate și nu apar în spațiile de clasă.') > 0,
   'the About us page says ads are never personalised, in English and Romanian');
 select ok(
   (public.landing_page('about')->'content')::text !~* '(for anyone under 16|pentru cei sub 16 ani)',
   'the About us page no longer promises no ads for anyone under 16');
 
--- 4. "Who can join?" is open sign-up: no invitation and no waiting list (SIGNUP-2).
+-- 4. "Who can join?" is open sign-up: no invitation and no waiting list (SIGNUP-2, FAQ-LEGAL-1).
 select ok(
   strpos((public.landing_page('about')->'content')::text,
-    'Anyone 18 or over, from any country, with no invitation.') > 0
+    'Anyone 18 or over, from any country, without an invitation.') > 0
   and (public.landing_page('about')->'content')::text !~* '(waiting list|lista de așteptare)',
   'the About us page says anyone 18 or over can join, with no waiting list');
 
