@@ -2030,5 +2030,8 @@
     "closeAll": "Close all",
     "whatYouCanDo": "What you can do",
     "saveFailed": "Couldn't save that, so the section went back as it was. Try again in a moment."
+  },
+  "editor": {
+    "previewLabel": "Preview"
   }
 }

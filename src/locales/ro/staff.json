@@ -2030,5 +2030,8 @@
     "closeAll": "Închide tot",
     "whatYouCanDo": "Ce poți face",
     "saveFailed": "Nu am putut salva, așa că secțiunea a revenit cum era. Încearcă din nou peste puțin timp."
+  },
+  "editor": {
+    "previewLabel": "Previzualizare"
   }
 }
