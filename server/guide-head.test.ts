@@ -73,7 +73,11 @@ function guideHost(): WebsiteHeadHost {
   return {
     fetchIndexHtml: async () => new Response(indexHtml),
     findHead: async (address, place) => {
-      if (address.kind === 'home_page' || address.kind === 'help_page') return null;
+      const isGuideAddress =
+        address.kind !== 'home_page' &&
+        address.kind !== 'help_page' &&
+        address.kind !== 'help_home';
+      if (!isGuideAddress) return null;
       return fetchGuideHead(settings, address, place);
     },
     findMarkets: async () => markets,
