@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How to delete an account</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="kit/ag.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@700&amp;family=Inter:wght@400;600&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="sheet" data-theme="{{theme}}">
+<div class="col col-web"><p class="flabel">Website <span>· 1440 px</span></p><div class="dev dev-web"><main class="wmain"><div class="hjpage"><header class="hjbar"><a class="logo" href="A02-HomeVisitor.dc.html"><img class="logo-d" src="kit/logo.svg" alt=""><img class="logo-n" src="kit/logo-night.svg" alt="">ghemotoc</a><span class="r"><span>Already a member?</span><a class="l" href="H05-LogIn.dc.html">Log in</a></span></header><div class="hjgrid"><section class="hjl"><h1 class="m">Delete an<br>account.</h1><p class="lead">Deleting works here on the website, without an app. Stories can be downloaded first.</p><div class="hjnotes"><p class="hjbub"><b>Stories first?</b><br>Download them in Settings, under Data and downloads.</p><p class="hjbub y"><b>14 days, or now</b><br>Delete in 14 days leaves 14 days to change the mind. Delete now is for good, straight away.</p><p class="hjbub y"><b>What stays</b><br>Forum posts, under “Deleted user” with no profile.</p></div></section><section class="hjcard" aria-label="Delete an account"><h2>Delete an account</h2><ol class="hjsteplist"><li><b>Log in.</b></li><li><b>Open Settings, then Account.</b> Delete account is the last card.</li><li><b>Log in again to confirm</b>, then choose Delete in 14 days or Delete now.</li></ol><a class="btn btn-main btn-w big" href="H05-LogIn.dc.html">Log in</a><p class="meta">Can’t log in? Write to hello@ghemotoc.tech.</p></section></div></div></main><div class="fold" style="top:900px"><span>First screen</span></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","night"],"default":"light"},"$preview":{"width":1552,"height":1164}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Day or night comes from the Tweaks panel. Live controls in Play: each key opens or closes one thing on one frame (_d website, _t iPad, _p iPhone).
+    const v = { theme: (this.props.theme ?? 'light') === 'night' ? 'night' : 'light' };
+    // A control that shows the theme itself (Settings › Theme) reads these, so a night copy shows Night pressed.
+    v.themeday_aria = v.theme === 'night' ? 'false' : 'true'; v.themenight_aria = v.theme === 'night' ? 'true' : 'false';
+    const T = {};
+    const C = {};
+    const s = this.state || {};
+    const keys = Object.keys(T);
+    const on = (k) => (k in s ? !!s[k] : T[k].d);
+    for (const k of keys) {
+      const o = on(k);
+      v[k] = o; v[k + '_not'] = !o; v[k + '_aria'] = o ? 'true' : 'false';
+      v['t_' + k] = () => {
+        const next = {};
+        if (T[k].g) { for (const j of keys) { if (j !== k && T[j].g === T[k].g) next[j] = false; } }
+        next[k] = T[k].r ? true : !on(k);
+        this.setState(next);
+      };
+    }
+    for (const k of Object.keys(C)) {
+      const i = (k in s ? s[k] : 0);
+      for (let n = 0; n < C[k]; n++) v[k + '_' + n] = i === n;
+      v['n_' + k] = () => { const next = {}; next[k] = (i + 1) % C[k]; this.setState(next); };
+    }
+    return v;
+  }
+}
+</script>
+</body>
+</html>

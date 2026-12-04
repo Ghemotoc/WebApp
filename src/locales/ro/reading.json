@@ -204,7 +204,7 @@
     "moreChapters_few": "Încă {{count}} capitole",
     "moreChapters_other": "Încă {{count}} de capitole",
     "promptTitle": "Conectează-te ca să citești mai departe",
-    "promptBody": "Cititul și scrisul pe {{productName}} sunt gratuite, fără reclame care te urmăresc. Deocamdată {{productName}} este un test pentru adulți invitați: dacă ai o invitație, conectează-te sau intră cu linkul din invitație.",
+    "promptBody": "Cititul și scrisul pe {{productName}} sunt gratuite, fără reclame care te urmăresc. Conectează-te sau înscrie-te: oricine are 18 ani sau peste se poate înscrie, din orice țară.",
     "appsNote": "Deocamdată {{productName}} este pe web. Aplicațiile pentru calculator și telefon vin după lansarea pe web.",
     "noPreviewTitle": "Nicio previzualizare pentru această poveste",
     "noPreviewBody_16_plus": "Autorul a clasificat-o 16+. Nu știm vârsta vizitatorilor care nu sunt conectați, așa că ei văd titlul, dar nimic din text.",
@@ -335,5 +335,33 @@
       "public-domain-transcription": "Transcriere în domeniul public"
     },
     "sourceMissing": "Sursa va fi adăugată."
+  },
+  "missingParts": {
+    "heading": "Părți",
+    "summary_one": "{{have}} din {{count}} parte e în bibliotecă. Celelalte apar la locul lor, cu gri.",
+    "summary_few": "{{have}} din {{count}} părți sunt în bibliotecă. Celelalte apar la locul lor, cu gri.",
+    "summary_other": "{{have}} din {{count}} de părți sunt în bibliotecă. Celelalte apar la locul lor, cu gri.",
+    "readerSummary_one": "{{have}} din {{count}} parte e în bibliotecă.",
+    "readerSummary_few": "{{have}} din {{count}} părți sunt în bibliotecă.",
+    "readerSummary_other": "{{have}} din {{count}} de părți sunt în bibliotecă.",
+    "switchLabel": "Arată părțile care lipsesc",
+    "switchHint": "Cu gri, la locul lor. Oprește ca să vezi doar ce poți citi.",
+    "notInLibrary": "Nu e în bibliotecă",
+    "runTitle": "{{first}} – {{last}}",
+    "runCount_one": "{{count}} parte nu e în bibliotecă",
+    "runCount_few": "{{count}} părți nu sunt în bibliotecă",
+    "runCount_other": "{{count}} de părți nu sunt în bibliotecă",
+    "showRun_one": "Arată {{count}}",
+    "showRun_few": "Arată {{count}}",
+    "showRun_other": "Arată {{count}}",
+    "showRunLabel_one": "Arată {{count}}: {{first}} – {{last}}, care nu e în bibliotecă",
+    "showRunLabel_few": "Arată {{count}}: {{first}} – {{last}}, care nu sunt în bibliotecă",
+    "showRunLabel_other": "Arată {{count}}: {{first}} – {{last}}, care nu sunt în bibliotecă",
+    "listRange": "Părțile 1–{{shown}} din {{count}}",
+    "showNext": "Arată următoarele {{count}}",
+    "whyHeading": "De ce lipsesc unele",
+    "whyText": "Ediția aceasta are {{have}} din cele {{count}} de părți. Celelalte nu au încă o ediție liberă în bibliotecă.",
+    "tellUs": "Spune-ne de o ediție liberă",
+    "reading": "Citești"
   }
 }

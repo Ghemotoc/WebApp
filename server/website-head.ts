@@ -1,5 +1,6 @@
 /**
- * Search and share tags for the website's own pages: the home page and each help page, at their
+ * Search and share tags for the website's own pages: the home page, the help centre (SEO-FIX-1,
+ * words from server/help-home-head.ts) and each help page, at their
  * addresses with a country and language ("/se/sv", "/se/sv/help/<address>"; bundle LOCALISE-1) and
  * at the older ones ("/", "/help/<address>") that forward there (story S1-E11-37; bundle SEO-1b).
  *
@@ -51,6 +52,7 @@ import {
   type GuideAddress,
   type GuideArticleData,
 } from './guide-head.ts';
+import { helpHomeHead } from './help-home-head.ts';
 import { plainWordsOf, textOf, websitePageWords } from '../src/lib/searchWords';
 import {
   isKnownPlace,
@@ -66,12 +68,15 @@ import {
 export { plainWordsOf } from '../src/lib/searchWords';
 
 /**
- * A website address this handler answers: the home page, one help page by its address, or a
- * writing guides page (GUIDES-2, server/guide-head.ts), with the country and language the address
+ * A website address this handler answers: the home page, the help centre (SEO-FIX-1), one help
+ * page by its address, or a writing guides page (GUIDES-2, server/guide-head.ts), with the country and language the address
  * starts with (null for an older address without them).
  */
 export type WebsiteAddress = { place: WebsitePlace | null } & (
-  { kind: 'home_page' } | { kind: 'help_page'; entryKey: string } | GuideAddress
+  | { kind: 'home_page' }
+  | { kind: 'help_home' }
+  | { kind: 'help_page'; entryKey: string }
+  | GuideAddress
 );
 
 /** Another language or country a page can be read in, for its hreflang link. */
@@ -154,8 +159,8 @@ const verificationCodePattern = /^[A-Za-z0-9_-]{1,100}$/;
  *
  * @param pathname - the request's path, for example "/se/sv", "/se/sv/help/reporting" or the
  *   older "/" and "/help/raportare"
- * @returns the address, or null for any other path (the help centre itself included); every
- *   address under "guides" goes to parseGuideAddress (server/guide-head.ts)
+ * @returns the address, or null for any other path; every address under "guides" goes to
+ *   parseGuideAddress (server/guide-head.ts)
  */
 export function parseWebsiteAddress(pathname: string): WebsiteAddress | null {
   // Step 1: the country and language, when the path starts with them.
@@ -169,10 +174,26 @@ export function parseWebsiteAddress(pathname: string): WebsiteAddress | null {
     const guideAddress = parseGuideAddress(parts.slice(2));
     return guideAddress === null ? null : { ...guideAddress, place };
   }
-  // Otherwise "help" and the page's address.
-  if (parts.length !== 3 || parts[1] !== 'help') return null;
+  // Otherwise the help centre or one help page.
+  const helpAddress = parseHelpAddress(parts);
+  return helpAddress === null ? null : { ...helpAddress, place };
+}
+
+/**
+ * Reads a help address from a path's parts.
+ *
+ * @param parts - the path without its place, split on "/" ("", "help", "<address>")
+ * @returns the help centre for "help" alone (SEO-FIX-1: it went out with no head at all before),
+ *   a help page for "help/<address>", or null for anything else
+ */
+function parseHelpAddress(
+  parts: string[],
+): { kind: 'help_home' } | { kind: 'help_page'; entryKey: string } | null {
+  if (parts[1] !== 'help') return null;
+  if (parts.length === 2) return { kind: 'help_home' };
+  if (parts.length !== 3) return null;
   const entryKey = parts[2] ?? '';
-  return helpAddressPattern.test(entryKey) ? { kind: 'help_page', entryKey, place } : null;
+  return helpAddressPattern.test(entryKey) ? { kind: 'help_page', entryKey } : null;
 }
 
 /** The parts of a page's search fields the head reads (any of them may be missing). */
@@ -285,7 +306,7 @@ export function visibleWordsHtml(words: VisibleWords | undefined, siteName: stri
  * Asks the database for a website page's head.
  *
  * @param settings - the Supabase address and public anon key
- * @param address - the home page, a help page or a guides page
+ * @param address - the home page, the help centre, a help page or a guides page
  * @param place - the country and language to read the page in
  * @returns the head, or null when there is no live page at that address
  * Errors: throws when the database answers with an error or can't be reached.
@@ -295,6 +316,8 @@ export async function fetchWebsiteHead(
   address: WebsiteAddress,
   place: WebsitePlace,
 ): Promise<WebsiteHead | null> {
+  // SEO-FIX-1: the help centre's words are interface text, read from the locale files.
+  if (address.kind === 'help_home') return helpHomeHead(place);
   // The writing guides read their own kinds (server/guide-head.ts, GUIDES-2).
   if (address.kind !== 'home_page' && address.kind !== 'help_page') {
     return fetchGuideHead(settings, address, place);
@@ -546,7 +569,7 @@ export function documentTitleOf(head: WebsiteHead, siteName: string): string {
  * @param siteName - the site's name, kept on the element for the app
  * @returns the changed page
  */
-function withMarkedTitle(html: string, title: string, siteName: string): string {
+export function withMarkedTitle(html: string, title: string, siteName: string): string {
   const marked = `<title data-page-head data-site-name="${escapeHtml(siteName)}">${escapeHtml(title)}</title>`;
   return html.replace(/<title>[^<]*<\/title>/, marked);
 }
@@ -558,7 +581,7 @@ function withMarkedTitle(html: string, title: string, siteName: string): string 
  * @param language - a language code from the database ("ro", "en")
  * @returns the changed page; unchanged when the code isn't a plain language code
  */
-function withLanguage(html: string, language: string): string {
+export function withLanguage(html: string, language: string): string {
   if (!/^[a-z]{2,3}(-[A-Z]{2})?$/.test(language)) return html;
   return html.replace(/<html lang="[^"]*">/, `<html lang="${language}">`);
 }

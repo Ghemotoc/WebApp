@@ -73,6 +73,7 @@
 - [ ] Under-18 defaults checked for anything social.
 - [ ] Every new table for user content or user actions has a not-null `user_id` referencing `profiles.id`, and public views leave the user ID out (section 1.6).
 - [ ] Any new processor has a data processing agreement and is added to the processor list.
+- [ ] The website never promises more than the published legal pages: the FAQ, the About us page and the home page say only what the published Terms, Privacy notice and Community guidelines say, and where they differ the legal page wins and the website row is fixed. Any change to a legal draft (`content/legal/`, both languages, or `after-the-invited-test.json`), or any switch that brings hidden legal lines back (age check, parental consent, ad network, payments), gets a FAQ check in the same release: check each promise in `content/legal/promises.json` against the change, fix the rows it lists, then run `npm run promises:stamp`. `scripts/legal/legal-promises.test.ts` fails the build until the register is stamped, and `supabase/tests/database/462-faq-matches-legal-pages.test.sql` fails when live website copy brings back a dropped promise (Yoti, the waiting list, invitation-only joining, sponsors paying, blocked AI crawlers) (Robert, 4 Dec 2026; FAQ-LEGAL-1).
 
 **Security**
 

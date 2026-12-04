@@ -1,0 +1,144 @@
+/**
+ * Search and share words for two of the app's own pages, Discover ("/discover") and the forums'
+ * list ("/forums") (bundle SEO-FIX-2; Search Console, 4 Dec 2026).
+ *
+ * Why it exists: both pages are open to search engines (GROWTH-4, Robert, 26 Nov 2026: "Google
+ * and Bing may index Discover ... public forum threads") and both are in the sitemap, but they went
+ * out as the bare app page: the product's name as the title, no description, no canonical link and
+ * no words before the app starts. The help centre looked the same and Google filed it as
+ * "Duplicate without user-selected canonical" (fixed in SEO-FIX-1); these two pages would go the
+ * same way.
+ * What it writes: the same title, introduction and heading the app's own screens show
+ * (DiscoverPage's ReadHeader reads discovery:discover.title and discover.intro; ForumsPage reads
+ * forums:title and intro). They are interface text, so they come from the locale files. The
+ * interface opens in Romanian for everyone (CLAUDE.md, decided 17 Oct 2026), so these addresses
+ * carry no language of their own and the words are the Romanian ones, as the app shows them to a
+ * visitor (and to Google's crawler) who hasn't picked a language. Staff overrides of interface text
+ * (S1-E11-18) aren't read: the app lays them over these words as soon as it starts.
+ * Who calls it: functions/discover/index.ts and functions/forums/[[path]].ts on Cloudflare Pages,
+ * and server/pages-functions-plugin.ts locally.
+ * What it calls: nothing outside the page; it reuses the tag writers in server/website-head.ts and
+ * server/link-preview.ts. It needs no database, so it can't fail on one.
+ * Never logged: the request or the visitor (CLAUDE.md rule 12).
+ */
+import romanianDiscovery from '../src/locales/ro/discovery.json';
+import romanianForums from '../src/locales/ro/forums.json';
+import { injectIntoHead, injectIntoRoot, siteNameOf } from './link-preview.ts';
+import {
+  documentTitleOf,
+  visibleWordsHtml,
+  websiteHeadTags,
+  withLanguage,
+  withMarkedTitle,
+  type WebsiteHead,
+} from './website-head.ts';
+
+/** The app pages this file writes a head for. */
+export type AppPage = 'discover' | 'forums';
+
+/** Each page's own address: the canonical link always points here, never at a copy with a query. */
+const appPagePaths: Record<AppPage, string> = {
+  discover: '/discover',
+  forums: '/forums',
+};
+
+/** What the handler needs from its host (Cloudflare or the local plugin). */
+export interface AppPageHeadHost {
+  /** The app's index.html as the host would serve it. */
+  fetchIndexHtml: () => Promise<Response>;
+}
+
+/**
+ * Reads which app page a path is.
+ *
+ * @param pathname - the request's path, for example "/discover" or "/forums/"
+ * @returns "discover" or "forums" for those two addresses exactly, or null for anything else (a
+ *   forum, a thread, a category list: they keep their own handling or none)
+ */
+export function parseAppPageAddress(pathname: string): AppPage | null {
+  // A trailing slash is the same page.
+  const trimmed = pathname.replace(/\/+$/, '');
+  if (trimmed === appPagePaths.discover) return 'discover';
+  if (trimmed === appPagePaths.forums) return 'forums';
+  return null;
+}
+
+/**
+ * Builds the head for one app page from the Romanian locale files.
+ *
+ * @param page - Discover or the forums' list
+ * @returns the head: the tab title and share title are the page's heading ("Citește",
+ *   "Împreună"), the description is its introduction, and both also go into the first HTML as
+ *   real text, as GROWTH-1 does for the website pages. "{{productName}}" stays in the words;
+ *   the tag writers put the site's name in.
+ * Errors: none.
+ */
+export function appPageHead(page: AppPage): WebsiteHead {
+  // Step 1: the words the page's own screen shows.
+  const words =
+    page === 'discover'
+      ? { heading: romanianDiscovery.discover.title, intro: romanianDiscovery.discover.intro }
+      : { heading: romanianForums.title, intro: romanianForums.intro };
+  // Step 2: the head. Both pages are always listed: there is no switch that hides them.
+  return {
+    title: words.heading,
+    tabTitle: words.heading,
+    description: words.intro,
+    language: 'ro',
+    isHidden: false,
+    homeExtras: null,
+    visible: { heading: words.heading, paragraphs: [words.intro] },
+  };
+}
+
+/**
+ * Puts the site's name into a head's words ("{{productName}}" in the locale text), so the
+ * description tags read as the app shows them.
+ *
+ * @param head - the page's head
+ * @param siteName - the site's name from index.html
+ * @returns the head with the name filled in (the visible words are filled in by visibleWordsHtml)
+ */
+function withSiteName(head: WebsiteHead, siteName: string): WebsiteHead {
+  const named = (text: string) => text.replaceAll('{{productName}}', siteName);
+  return { ...head, title: named(head.title), description: named(head.description) };
+}
+
+/**
+ * Answers a request for Discover or the forums' list with the app's page and its head tags.
+ *
+ * @param request - the incoming GET request
+ * @param host - how to read index.html
+ * @returns the page with its title, description, canonical link, share tags, <html lang> and
+ *   visible words; any other address, or an index.html that didn't load, goes out unchanged
+ */
+export async function handleAppPage(request: Request, host: AppPageHeadHost): Promise<Response> {
+  // Step 1: the page itself; anything but these two addresses goes out as it is.
+  const page = await host.fetchIndexHtml();
+  const url = new URL(request.url);
+  const appPage = parseAppPageAddress(url.pathname);
+  if (appPage === null || !page.ok) return page;
+  const html = await page.text();
+  const headers = new Headers(page.headers);
+  headers.set('Content-Type', 'text/html; charset=utf-8');
+  // The page's text changes, so the static file's length and version tag no longer apply.
+  headers.delete('Content-Length');
+  headers.delete('ETag');
+  // Step 2: the tags. The canonical address carries no query (no tracking codes, S1-E4-05).
+  const siteName = siteNameOf(html);
+  const head = withSiteName(appPageHead(appPage), siteName);
+  const tags = websiteHeadTags(head, {
+    url: `${url.origin}${appPagePaths[appPage]}`,
+    siteName,
+    origin: url.origin,
+  });
+  const titled = withMarkedTitle(
+    withLanguage(html, head.language),
+    documentTitleOf(head, siteName),
+    siteName,
+  );
+  const changed = injectIntoHead(titled, null, tags);
+  // Step 3: the page's own heading and introduction as real text in the first HTML (GROWTH-1).
+  const withWords = injectIntoRoot(changed, visibleWordsHtml(head.visible, siteName));
+  return new Response(withWords, { status: page.status, headers });
+}

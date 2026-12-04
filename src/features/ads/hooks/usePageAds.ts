@@ -2,12 +2,11 @@
  * usePageAds: the ad slots of one page (bundle SPONSORS, part a1; story S1-E12-01; who sees ads
  * from bundle G7e).
  *
- * Ads show only to signed-in readers: a visitor who isn't signed in sees none, on any page
- * (Robert's design rules, 7 Nov 2026, "Content rules"; bundle G7e). So for a visitor the page
- * never asks the server at all, and the ad network's script never loads for them.
- * For a signed-in reader the server's answer still doesn't depend on who reads (S1-E12-01
- * criterion 2): only the page's own context is sent, so the cache is shared by everyone on the
- * same page and context, and kept for a few minutes.
+ * Every reader sees non-personalised ads, visitors included (ADS; Robert, 2 Dec 2026, replacing
+ * G7e's "no ads for visitors"); the server leaves them out in class spaces, on class-only stories
+ * and for ad-free readers. Only the page's own context is sent (S1-E12-01 criterion 2), and the
+ * answer is kept for a few minutes per page, context and account, because an ad-free reader's
+ * answer differs from everyone else's.
  * Who calls it: PageAdSlot on every page with an ad. What it calls next: useSession() and
  * fetchPageAds() in api/ads.ts.
  */
@@ -26,39 +25,34 @@ const adsFreshMilliseconds = 5 * 60 * 1000;
 export interface PageAdsState {
   /** True while it isn't known yet whether this page shows ads, or while they load. */
   isPending: boolean;
-  /** The page's slots; empty where no ad may show (a visitor, a class space); undefined on error. */
+  /** The page's slots; empty where no ad may show (a class space); undefined on error. */
   data: PageAdSlot[] | undefined;
 }
 
-/** A visitor's answer: settled at once, with no slot. */
-const noAds: PageAdsState = { isPending: false, data: [] };
-
 /**
- * Reads the page's slots once per page and context, for a signed-in reader only.
+ * Reads the page's slots once per page, context and account, for visitors and members alike.
  *
  * @param pageKey - which page
  * @param context - the page's category, tag and language, and its space or story
- * @returns whether the slots are pending, and the slots (none for a visitor)
+ * @returns whether the slots are pending, and the slots
  */
 export function usePageAds(pageKey: AdPageKey, context: AdPageContext = {}): PageAdsState {
   const session = useSession();
-  // Step 1: ask the server only once we know a reader is signed in (G7e: no ads for visitors).
-  const isSignedIn = session.isKnown && session.userId !== null;
+  // Step 1: ask the server once we know who reads (signed in or not), since an ad-free reader's
+  // answer differs; visitors get ads too (ADS; Robert, 2 Dec 2026).
   const sentContext = adContextFor(context);
   const query = useQuery({
-    queryKey: ['page-ads', pageKey, sentContext],
+    queryKey: ['page-ads', pageKey, sentContext, session.userId],
     staleTime: adsFreshMilliseconds,
     retry: 1,
-    enabled: isSignedIn,
+    enabled: session.isKnown,
     queryFn: async () => {
       const client = await getSupabaseClient();
       if (client === null) throw new Error('The app is not connected to its database.');
       return fetchPageAds(client, pageKey, context);
     },
   });
-  // Step 2: a visitor gets no slot, settled straight away, so nothing is held open for them.
-  if (session.isKnown && !isSignedIn) return noAds;
-  // Step 3: until the session is known, the slots count as on their way.
+  // Step 2: until the session is known, the slots count as on their way.
   if (!session.isKnown) return { isPending: true, data: undefined };
   return { isPending: query.isPending, data: query.data };
 }

@@ -35,10 +35,14 @@ const password = 'a long and private passphrase';
 const waitingEmail = `closed-market-${stamp}-waits@example.com`;
 const waitingHandle = `sweden.${stamp}`;
 
-/** Opens sign-up to the public (after March), or closes it again. */
+/**
+ * Opens sign-up to minors too (adults_only off), or puts the switches back as the migrations
+ * leave them: sign-up open to adults, invite_only off (OPEN-SIGNUP; Robert, 2 Dec 2026).
+ */
 function setPublicSignUp(isPublic: boolean) {
   runSql(
-    `update public.feature_flags set is_enabled = ${String(!isPublic)} where key in ('invite_only', 'adults_only');`,
+    `update public.feature_flags set is_enabled = ${String(!isPublic)} where key = 'adults_only';
+     update public.feature_flags set is_enabled = false where key = 'invite_only';`,
   );
 }
 
@@ -83,9 +87,12 @@ test.describe('sign-ups from a country outside the markets (MARKETS-2b; every co
   test.beforeAll(() => {
     useSignUpSecret();
     setPublicSignUp(true);
+    // The waiting list is off since OPEN-SIGNUP (Robert, 2 Dec 2026); these tests switch it on.
+    runSql(`update public.feature_flags set is_enabled = true where key = 'waitlist';`);
   });
   test.afterAll(() => {
     setPublicSignUp(false);
+    runSql(`update public.feature_flags set is_enabled = false where key = 'waitlist';`);
     cleanUp();
   });
 

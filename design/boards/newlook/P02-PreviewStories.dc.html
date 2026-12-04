@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link previews: stories, chapters and passages</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="kit/ag.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@700&amp;family=Inter:wght@400;600&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="sheet" data-theme="{{theme}}">
+<div class="lp dayframe"><header class="lp-head"><p class="kicker">Link previews · stories</p><h1 class="d-3">Stories, chapters and passages</h1><p class="lead">The cards a reader sends most. Each is drawn once, when the writer publishes or changes the story, and kept until the next change.</p></header><div class="lp-grid"><div class="lp-item"><p class="flabel">Story <span>· lilac, from the agreed story page</span></p><div class="lpc lilac"><div class="lp-left"><div class="cv c-ink" style="width:300px;" role="img" aria-label="The Salt Mine Choir by inkwolf"><b>The Salt Mine Choir</b></div></div><div class="lp-txt"><div class="lp-top"><div class="lp-facts"><span>Fiction</span><span>Mystery</span><span>Ongoing</span></div><p class="lp-t">The Salt Mine Choir</p><p class="lp-by"><span class="av pic" aria-hidden="true"><img src="avatars/inkwolf.svg" alt=""></span>inkwolf</p><p class="lp-l">Every winter the choir sings at the bottom of the Turda salt mine. This year one voice comes back from the dark.</p></div><div class="lp-foot"><div class="lp-fl">15 chapters · New chapters on Fridays</div><span class="lp-brand"><img src="kit/logo.svg" alt="">ghemotoc</span></div></div></div><p class="lp-alt"><b>Alt text:</b> The Salt Mine Choir by inkwolf, a mystery on ghemotoc.</p></div><div class="lp-item"><p class="flabel">Chapter <span>· sky, from the agreed Home</span></p><div class="lpc sky"><div class="lp-left"><div class="cv c-ink" style="width:260px;" role="img" aria-label="The Salt Mine Choir by inkwolf"><b>The Salt Mine Choir</b></div></div><div class="lp-txt"><div class="lp-top"><p class="lp-k">Chapter 15 of 15</p><p class="lp-t xl">The lamp room</p><p class="lp-m">The Salt Mine Choir · by inkwolf</p></div><div class="lp-foot"><div class="lp-fl">12 min read · Mystery</div><span class="lp-brand"><img src="kit/logo.svg" alt="">ghemotoc</span></div></div></div><p class="lp-alt"><b>Alt text:</b> Chapter 15, The lamp room, of The Salt Mine Choir by inkwolf.</p></div><div class="lp-item"><p class="flabel">Passage a reader shared <span>· yellow highlighter</span></p><div class="lpc yellow full"><div class="lp-txt"><div class="lp-top"><p class="lp-qm" aria-hidden="true">“</p><p class="lp-q">Salt remembers every song you sing to it.</p></div><div class="lp-foot"><div class="lp-fl"><span>From chapter 3, Salt remembers<br><span style="font-weight:400">The Salt Mine Choir by inkwolf</span></span></div><span class="lp-brand"><img src="kit/logo.svg" alt="">ghemotoc</span></div></div></div><p class="lp-alt"><b>Alt text:</b> “Salt remembers every song you sing to it.” From The Salt Mine Choir by inkwolf.</p></div><div class="lp-item"><p class="flabel">Adult story <span>· plain cover, For mature readers</span></p><div class="lpc box"><div class="lp-left"><div class="cv plainc" style="width:300px" role="img" aria-label="The Glass Orchard"><b>The Glass Orchard</b></div></div><div class="lp-txt"><div class="lp-top"><div class="lp-facts"><span>Fiction</span><span>Romance</span><span>Completed</span></div><p class="lp-t">The Glass Orchard</p><p class="lp-by"><span class="av pic" aria-hidden="true"><img src="avatars/ilinca.r.svg" alt=""></span>ilinca.r</p><p class="lp-l">Two sisters inherit an orchard of glass trees, and the debts that grow in it.</p></div><div class="lp-foot"><div class="lp-fl">22 chapters · For mature readers</div><span class="lp-brand"><img src="kit/logo.svg" alt="">ghemotoc</span></div></div></div><p class="lp-alt"><b>Alt text:</b> The Glass Orchard by ilinca.r, a story for mature readers on ghemotoc.</p></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","night"],"default":"light"},"$preview":{"width":2608,"height":1812}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Day or night comes from the Tweaks panel. Live controls in Play: each key opens or closes one thing on one frame (_d website, _t iPad, _p iPhone).
+    const v = { theme: (this.props.theme ?? 'light') === 'night' ? 'night' : 'light' };
+    // A control that shows the theme itself (Settings › Theme) reads these, so a night copy shows Night pressed.
+    v.themeday_aria = v.theme === 'night' ? 'false' : 'true'; v.themenight_aria = v.theme === 'night' ? 'true' : 'false';
+    const T = {};
+    const C = {};
+    const s = this.state || {};
+    const keys = Object.keys(T);
+    const on = (k) => (k in s ? !!s[k] : T[k].d);
+    for (const k of keys) {
+      const o = on(k);
+      v[k] = o; v[k + '_not'] = !o; v[k + '_aria'] = o ? 'true' : 'false';
+      v['t_' + k] = () => {
+        const next = {};
+        if (T[k].g) { for (const j of keys) { if (j !== k && T[j].g === T[k].g) next[j] = false; } }
+        next[k] = T[k].r ? true : !on(k);
+        this.setState(next);
+      };
+    }
+    for (const k of Object.keys(C)) {
+      const i = (k in s ? s[k] : 0);
+      for (let n = 0; n < C[k]; n++) v[k + '_' + n] = i === n;
+      v['n_' + k] = () => { const next = {}; next[k] = (i + 1) % C[k]; this.setState(next); };
+    }
+    return v;
+  }
+}
+</script>
+</body>
+</html>

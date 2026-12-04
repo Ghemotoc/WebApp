@@ -1,11 +1,11 @@
 -- Database tests for the ad network's gates (story S1-E12-04; bundle AD-GATES; Robert, 27 Nov
--- 2026, 17:40 UTC: no network ads in class spaces, for readers under 16, or on stories labelled
--- Erotica; every other mature story gets them).
+-- 2026, 17:40 UTC: no network ads in class spaces or on stories labelled Erotica; every other
+-- mature story gets them. ADS, Robert, 2 Dec 2026: readers under 16 get non-personalised ads too).
 -- What it proves:
 -- - an 18+ story with sexual content ticked gets the network now (the 2 Nov 2026 rule is gone);
 -- - a story with an 18+ genre (Erotica, Erotic romance, Erotic poetry) never does;
--- - a reader aged 13 to 15, or a member whose age isn't known, never gets it anywhere;
--- - a 17-year-old and an adult do, and our own ad fills the slot whenever the network can't;
+-- - a reader aged 13 to 15, a member whose age isn't known, a 17-year-old and an adult all get
+--   it (ADS), and our own ad fills the slot whenever the network can't;
 -- - no client role can ask network_ads_barred() directly.
 -- Personas: adult_writer (…01), teen_17 (…02), kid_14_ok (…03).
 -- Test data: settings, flags and stories changed here; rolled back.
@@ -60,17 +60,17 @@ select is(pg_temp.story_ad('statia-meteo-seed01'), 'ad',
 reset role;
 update public.stories set rating = 'all_ages' where slug = 'the-girl-who-fixed-radios-seed02';
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000003');
-select is(pg_temp.story_ad('the-girl-who-fixed-radios-seed02'), 'house',
-  'a 14-year-old never sees the network''s ad, even on an All ages story');
-select is(public.page_ads('discover') #>> '{0,ad,label}', 'house',
-  'nor on Discover');
+select is(pg_temp.story_ad('the-girl-who-fixed-radios-seed02'), 'ad',
+  'a 14-year-old sees the network''s non-personalised ad (ADS; Robert, 2 Dec 2026)');
+select is(public.page_ads('discover') #>> '{0,ad,label}', 'ad',
+  'and on Discover');
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000002');
 select is(pg_temp.story_ad('the-girl-who-fixed-radios-seed02'), 'ad',
   'a 17-year-old does');
 -- A signed-in session with no live profile behind it (an account mid-deletion) has no known age.
 select pg_temp.sign_in('00000000-0000-4000-8000-0000000000ff');
-select is(pg_temp.story_ad('the-girl-who-fixed-radios-seed02'), 'house',
-  'a member whose age isn''t known gets our own ad, the safe default');
+select is(pg_temp.story_ad('the-girl-who-fixed-radios-seed02'), 'ad',
+  'a member whose age isn''t known gets it too: age no longer bars ads');
 
 -- Step 4: the gate itself is internal.
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000002');

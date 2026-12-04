@@ -1,0 +1,33 @@
+{
+ "gl-god-s-poor": {
+  "removed": {},
+  "rows": [
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "gl-new-leaves": {
+  "removed": {},
+  "rows": [
+   "drop 1: Emilio Castelar's prologue",
+   "drop 2: the printer's errata list"
+  ]
+ },
+ "gl-the-artabri": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "gl-the-bee": {
+  "removed": {},
+  "rows": [
+   "drop 1: Wikisource's bibliography"
+  ]
+ },
+ "gl-the-fountain-of-the-oath": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ }
+}

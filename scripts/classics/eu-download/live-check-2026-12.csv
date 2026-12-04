@@ -1,0 +1,1085 @@
+id,pack,source,source_words,live_words,new_words,live_kept,new_kept,live_in_source,new_in_source,chapters_before,chapters_after,decision,removed,fixes,hidden_in_countries,free_from
+en-plato-charmides,works-ancient.jsonl.gz,en-plato-charmides.xhtml.gz,1152011,12809,12833,0.9977,1.0000,0.9996,1.0000,2,1,rebuilt and fixed by hand,,"removed Introduction (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-lysis,works-ancient.jsonl.gz,en-plato-lysis.xhtml.gz,1152011,12306,12330,0.9972,1.0000,0.9992,1.0000,3,1,rebuilt and fixed by hand,,"removed Introduction (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-laches,works-ancient.jsonl.gz,en-plato-laches.xhtml.gz,1152011,12129,12148,0.9980,1.0000,0.9996,1.0000,2,1,rebuilt and fixed by hand,,"removed Introduction (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-protagoras,works-ancient.jsonl.gz,en-plato-protagoras.xhtml.gz,1152011,27632,27665,0.9986,0.9999,0.9996,0.9996,3,2,rebuilt and fixed by hand,,"removed Introduction (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-euthydemus,works-ancient.jsonl.gz,en-plato-euthydemus.xhtml.gz,1152011,20541,20561,0.9988,1.0000,0.9998,1.0000,2,1,rebuilt and fixed by hand,,"removed Introduction (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-cratylus,works-ancient.jsonl.gz,en-plato-cratylus.xhtml.gz,1152011,51395,51401,0.9998,0.9999,0.9996,0.9996,4,2,rebuilt and fixed by hand,,"removed Introduction (part 1), Introduction (part 2) (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-phaedrus,works-ancient.jsonl.gz,en-plato-phaedrus.xhtml.gz,1152011,37819,37833,0.9994,0.9999,0.9996,0.9997,4,2,rebuilt and fixed by hand,,"removed Introduction (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-ion,works-ancient.jsonl.gz,en-plato-ion.xhtml.gz,1152011,6442,6448,0.9983,1.0000,0.9992,1.0000,2,1,rebuilt and fixed by hand,,"removed Introduction (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-symposium,works-ancient.jsonl.gz,en-plato-symposium.xhtml.gz,1152011,32325,32366,0.9986,0.9999,0.9996,0.9997,3,2,rebuilt and fixed by hand,,"removed Introduction (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-meno,works-ancient.jsonl.gz,en-plato-meno.xhtml.gz,1152011,21960,21971,0.9990,1.0000,0.9995,1.0000,3,1,rebuilt and fixed by hand,,"removed Introduction (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-euthyphro,works-ancient.jsonl.gz,en-plato-euthyphro.xhtml.gz,1152011,8965,8976,0.9982,1.0000,0.9994,1.0000,2,1,rebuilt and fixed by hand,,"removed Introduction (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-apology,works-ancient.jsonl.gz,en-plato-apology.xhtml.gz,1152011,15993,15993,0.9997,1.0000,0.9997,1.0000,2,1,rebuilt and fixed by hand,,"removed Introduction (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-crito,works-ancient.jsonl.gz,en-plato-crito.xhtml.gz,1152011,6508,6519,0.9975,1.0000,0.9992,1.0000,2,1,rebuilt and fixed by hand,,"removed Introduction (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-phaedo,works-ancient.jsonl.gz,en-plato-phaedo.xhtml.gz,1152011,42246,42282,0.9991,1.0000,0.9997,0.9997,3,2,rebuilt and fixed by hand,,"removed Introduction (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-gorgias,works-ancient.jsonl.gz,en-plato-gorgias.xhtml.gz,1152011,58453,58467,0.9995,0.9999,0.9995,0.9996,6,3,rebuilt and fixed by hand,,"removed Introduction (part 1), Introduction (part 2) (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-republic,works-ancient.jsonl.gz,en-plato-republic.xhtml.gz,1152011,212110,212110,1.0000,1.0000,0.9998,0.9998,16,10,kept and fixed by hand,,"removed Introduction and Analysis (part 1), Introduction and Analysis (part 2), Introduction and Analysis (part 3), Introduction and Analysis (part 4), Introduction and Analysis (part 5), Introduction and Analysis (part 6) (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-timaeus,works-ancient.jsonl.gz,en-plato-timaeus.xhtml.gz,1152011,70356,70349,0.9995,0.9999,0.9990,0.9996,11,2,rebuilt and fixed by hand,,"removed Introduction and Analysis (part 1), Introduction and Analysis (part 2), Introduction and Analysis (part 3) (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-critias,works-ancient.jsonl.gz,en-plato-critias.xhtml.gz,1152011,9617,9625,0.9986,1.0000,0.9995,1.0000,2,1,rebuilt and fixed by hand,,"removed Introduction and Analysis (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-parmenides,works-ancient.jsonl.gz,en-plato-parmenides.xhtml.gz,1152011,34612,34650,0.9988,0.9999,0.9993,0.9993,4,2,rebuilt and fixed by hand,,"removed Introduction and Analysis (part 1), Introduction and Analysis (part 2) (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-theaetetus,works-ancient.jsonl.gz,en-plato-theaetetus.xhtml.gz,1152011,64589,64553,0.9998,0.9992,0.9995,0.9995,5,2,kept and fixed by hand,,"removed Introduction and Analysis (part 1), Introduction and Analysis (part 2), Introduction and Analysis, On the Nature and Limits of Psychology (Jowett's introduction: the translator's essay, not Plato) | renamed Text (part 1) to Theaetetus (part 1) | renamed Text (part 2) to Theaetetus (part 2)",,
+en-plato-sophist,works-ancient.jsonl.gz,en-plato-sophist.xhtml.gz,1152011,44916,44938,0.9994,0.9999,0.9995,0.9995,4,2,rebuilt and fixed by hand,,"removed Introduction and Analysis (part 1), Introduction and Analysis (part 2) (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-statesman,works-ancient.jsonl.gz,en-plato-statesman.xhtml.gz,1152011,39109,39122,0.9996,0.9999,0.9997,0.9997,3,2,rebuilt and fixed by hand,,"removed Introduction and Analysis (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-philebus,works-ancient.jsonl.gz,en-plato-philebus.xhtml.gz,1152011,44958,44965,0.9998,1.0000,0.9995,0.9995,4,2,rebuilt and fixed by hand,,"removed Introduction and Analysis (part 1), Introduction and Analysis (part 2) (Jowett's introduction: the translator's essay, not Plato)",,
+en-plato-laws,works-ancient.jsonl.gz,en-plato-laws.xhtml.gz,1152011,232424,232435,0.9998,0.9999,0.9997,0.9998,19,12,rebuilt and fixed by hand,,"removed Introduction and Analysis (part 1), Introduction and Analysis (part 2), Introduction and Analysis (part 3), Introduction and Analysis (part 4), Introduction and Analysis (part 5), Introduction and Analysis (part 6), Introduction and Analysis (part 7) (Jowett's introduction: the translator's essay, not Plato)",,
+en-tao-te-ching,works-ancient.jsonl.gz,en-tao-te-ching.xhtml.gz,24401,10412,10325,0.9696,1.0000,0.9600,0.9984,3,3,rebuilt,,,,
+en-history-of-the-peloponnesian-war,works-ancient.jsonl.gz,en-history-of-the-peloponnesian-war.xhtml.gz,202030,202037,202066,0.9996,1.0000,0.9992,0.9995,26,28,rebuilt,,,,
+en-the-histories,works-ancient.jsonl.gz,en-the-histories.xhtml.gz,279526,278642,278642,1.0000,1.0000,0.9995,0.9995,21,21,kept,,,AS;GU;MP;PR;UM;US;VI,unknown (dates missing): AS GU MP PR UM US VI
+en-the-analects,works-ancient.jsonl.gz,en-the-analects.xhtml.gz,27469,27812,27469,0.9276,1.0000,0.9161,1.0000,20,20,rebuilt,,,,
+en-tusculan-disputations,works-ancient.jsonl.gz,en-tusculan-disputations.xhtml.gz,76538,76204,76205,0.9999,0.9999,0.9997,0.9997,7,7,kept,,,,
+de-a-country-doctor,works-de.jsonl.gz,de-a-country-doctor.json.gz,2131,2133,2133,1.0000,1.0000,0.9991,0.9991,1,1,kept and cleaned,page_number_bracket 1; page_number_inline 9,,,
+de-a-hunger-artist,works-de.jsonl.gz,de-a-hunger-artist.json.gz,3423,3425,3425,1.0000,1.0000,0.9994,0.9994,1,1,kept and cleaned,page_number_bracket 1; page_number_inline 9,,,
+de-a-report-to-an-academy,works-de.jsonl.gz,de-a-report-to-an-academy.json.gz,3178,3182,3182,1.0000,1.0000,0.9987,0.9987,1,1,kept and cleaned,page_number_bracket 1; page_number_inline 6,,,
+de-alemannic-poems,works-de.jsonl.gz,de-alemannic-poems.json.gz,26588,3150,26192,0.1184,0.9764,0.9997,0.9912,1,34,rebuilt and fixed by hand,,removed Vorwort (Wikisource's editing rules) | removed Worterklärungen (a second copy of Hebel's glossary from a later edition),,
+de-aquis-submersus,works-de.jsonl.gz,de-aquis-submersus.json.gz,24197,24205,24205,0.9993,0.9999,0.9990,0.9996,2,2,rebuilt and cleaned and fixed by hand,page_number_inline 59,trim_start in Aquis submersus (Teil 1): 21 words out (the printed edition's title page and imprint),,
+de-before-the-law,works-de.jsonl.gz,de-before-the-law.json.gz,588,593,591,0.9932,1.0000,0.9848,0.9949,1,1,rebuilt,,,,
+de-bracke,works-de.jsonl.gz,de-bracke.json.gz,35930,35936,35940,0.9998,0.9999,0.9996,0.9996,3,3,rebuilt and cleaned and fixed by hand,page_number_inline 49,trim_start in Bracke (Teil 1): 31 words out (the printed edition's title page and imprint) | drop_text in Bracke (Teil 3): 10 words out (the printer's line),AQ;CI;ER;MX;SO;SS,2028: CI; 2029: AQ ER MX SO SS
+de-clothes-make-the-man,works-de.jsonl.gz,de-clothes-make-the-man.json.gz,14366,14367,14367,0.9999,0.9999,0.9998,0.9998,1,1,kept and cleaned,page_number_bracket 1; page_number_inline 75,,,
+de-collected-poems,works-de.jsonl.gz,de-collected-poems.json.gz,15983,326,15948,0.0202,0.9573,0.9908,0.9594,1,166,rebuilt and fixed by hand,,removed Vorwort (Peter Hille's words about the poet: not her text),AQ;CI;ER;MX;SO;SS,2045: CI; 2046: AQ ER MX SO SS
+de-defy-blanke-hans,works-de.jsonl.gz,de-defy-blanke-hans.json.gz,373,374,374,0.9946,0.9946,0.9920,0.9920,1,1,kept and cleaned,page_number_inline 3,,,
+de-dream-story,works-de.jsonl.gz,de-dream-story.json.gz,25904,25908,25908,0.9998,0.9998,0.9997,0.9997,2,2,kept and fixed by hand,,trim_start in Traumnovelle (Teil 1): 37 words out (the printed edition's title page and imprint),AQ;CI;ER;MX;SO;SS,2031: CI; 2032: AQ ER MX SO SS
+de-emilia-galotti,works-de.jsonl.gz,de-emilia-galotti.json.gz,21161,21122,21122,0.9975,0.9975,0.9993,0.9993,2,2,kept and fixed by hand,,trim_start in Emilia Galotti (Teil 1): 99 words out (Wikisource's note on the play and the title page),,
+de-evening-song,works-de.jsonl.gz,de-evening-song.json.gz,200,204,204,1.0000,1.0000,0.9804,0.9804,1,1,kept and cleaned,page_number_inline 2,,,
+de-fairy-tale-almanac-for-1826-the-caravan,works-de.jsonl.gz,de-fairy-tale-almanac-for-1826-the-caravan.json.gz,38118,608,38099,0.0157,0.9970,0.9836,0.9975,2,14,rebuilt and fixed by hand,,removed Einleitung des Herausgebers. (a modern editor's introduction about Hauff),,
+de-fantasy-pieces-in-callot-s-manner,works-de.jsonl.gz,de-fantasy-pieces-in-callot-s-manner.json.gz,120904,309,120710,0.0026,0.9965,1.0000,0.9981,3,30,rebuilt and fixed by hand,,removed bei C. F. Kunz. (the publisher's title page) | removed Vorrede von Jean Paul (Jean Paul's preface: not Hoffmann's text),,
+de-faust-part-one,works-de.jsonl.gz,de-faust-part-one.json.gz,31158,30999,30999,0.9936,0.9935,0.9987,0.9986,3,3,kept and cleaned and fixed by hand,page_number_bracket 299; page_number_inline 10; wikisource_note 1,trim_start in Faust. Der Tragödie erster Teil (Teil 1): 13 words out (the printed edition's title page and imprint) | respace in Faust. Der Tragödie erster Teil (Teil 3): 13 words out (letter-spaced heading set as plain words),,
+de-faust-part-two,works-de.jsonl.gz,de-faust-part-two.json.gz,48410,48207,48215,0.9949,0.9951,0.9991,0.9991,4,4,rebuilt and cleaned and fixed by hand,page_mark_bracket 6; page_mark_inline 1; page_number_bracket 152; wikisource_note 1,trim_start in Faust. Der Tragödie zweiter Teil (Teil 1): 40 words out (the printed edition's title page and imprint and contents heading) | trim_end in Faust. Der Tragödie zweiter Teil (Teil 4): 13 words out (the printer's line),,
+de-fraulein-else,works-de.jsonl.gz,de-fraulein-else.json.gz,24085,24090,24090,0.9996,0.9996,0.9994,0.9994,2,2,kept and cleaned and fixed by hand,page_number_bracket 2; page_number_inline 130,trim_start in Fräulein Else (Teil 1): 36 words out (the printed edition's title page and imprint),AQ;CI;ER;MX;SO;SS,2031: CI; 2032: AQ ER MX SO SS
+de-germany-a-winter-s-tale,works-de.jsonl.gz,de-germany-a-winter-s-tale.json.gz,10857,10811,10856,0.9951,0.9993,0.9994,0.9994,1,1,rebuilt and fixed by hand,,trim_start in Deutschland. Ein Wintermärchen: 79 words out (Wikisource's note on the editions and its editing rules),,
+de-goetz-of-berlichingen-with-the-iron-hand,works-de.jsonl.gz,de-goetz-of-berlichingen-with-the-iron-hand.json.gz,28499,28504,28505,0.9995,0.9996,0.9993,0.9994,2,2,rebuilt and cleaned and fixed by hand,page_number_bracket 21; page_number_inline 62,trim_start in Götz von Berlichingen mit der eisernen Hand (Teil 1): 26 words out (the collected edition's title page and contents),,
+de-gold-elsie,works-de.jsonl.gz,de-gold-elsie.json.gz,91323,91335,91339,0.9997,0.9998,0.9996,0.9996,7,7,kept and cleaned,page_number_bracket 5; page_number_inline 79,,,
+de-grodek,works-de.jsonl.gz,de-grodek.json.gz,107,108,108,1.0000,1.0000,0.9907,0.9907,1,1,kept and cleaned,page_number_inline 1,,,
+de-herr-von-ribbeck-of-ribbeck-in-havelland,works-de.jsonl.gz,de-herr-von-ribbeck-of-ribbeck-in-havelland.json.gz,383,292,292,0.7624,0.7624,1.0000,1.0000,1,1,kept and cleaned,page_number_inline 2,,,
+de-immensee,works-de.jsonl.gz,de-immensee.json.gz,9564,9563,9563,0.9998,0.9998,0.9999,0.9999,1,1,kept and cleaned,page_number_bracket 6; page_number_inline 45,,,
+de-in-the-penal-colony,works-de.jsonl.gz,de-in-the-penal-colony.json.gz,10272,10277,10275,0.9996,1.0000,0.9991,0.9997,1,1,rebuilt and fixed by hand,,trim_start in In der Strafkolonie: 17 words out (the printed edition's title page and imprint),,
+de-intrigue-and-love,works-de.jsonl.gz,de-intrigue-and-love.json.gz,31189,31107,31158,0.9911,0.9926,0.9937,0.9936,37,38,rebuilt and cleaned,page_number_bracket 5; page_number_inline 88,,,
+de-jozef-filser-s-correspondence,works-de.jsonl.gz,de-jozef-filser-s-correspondence.json.gz,23701,23710,23713,0.9999,1.0000,0.9995,0.9995,2,2,rebuilt and cleaned and fixed by hand,page_number_inline 45,trim_start in Jozef Filsers Briefwexel (Teil 1): 25 words out (the printed edition's title page and imprint),,
+de-kate-of-heilbronn,works-de.jsonl.gz,de-kate-of-heilbronn.json.gz,25697,25347,25462,0.9854,0.9897,0.9990,0.9988,5,6,rebuilt and cleaned,page_number_bracket 43; page_number_inline 151,,,
+de-l-arrabbiata,works-de.jsonl.gz,de-l-arrabbiata.json.gz,6972,6974,6974,1.0000,1.0000,0.9997,0.9997,1,1,kept,,,,
+de-lenore,works-de.jsonl.gz,de-lenore.json.gz,1249,1250,1250,1.0000,1.0000,0.9992,0.9992,1,1,kept,,,,
+de-lenz,works-de.jsonl.gz,de-lenz.json.gz,8922,8921,8921,0.9998,0.9998,0.9999,0.9999,1,1,kept and cleaned,page_number_bracket 1; page_number_inline 33,,,
+de-lichtenstein,works-de.jsonl.gz,de-lichtenstein.json.gz,127147,121337,121337,0.9528,0.9528,0.9985,0.9985,36,36,kept and cleaned,page_number_bracket 38; page_number_inline 361,,,
+de-lieutenant-gustl,works-de.jsonl.gz,de-lieutenant-gustl.json.gz,12298,12300,12300,1.0000,1.0000,0.9998,0.9998,1,1,kept and cleaned and fixed by hand,page_number_bracket 3; page_number_inline 59,trim_start in Lieutenant Gustl: 25 words out (the printed edition's title page and imprint),AQ;CI;ER;MX;SO;SS,2031: CI; 2032: AQ ER MX SO SS
+de-little-hawelmann,works-de.jsonl.gz,de-little-hawelmann.json.gz,1204,1207,1207,1.0000,1.0000,0.9975,0.9975,1,1,kept and cleaned,page_number_bracket 1; page_number_inline 6,,,
+de-mary-stuart,works-de.jsonl.gz,de-mary-stuart.json.gz,30984,30849,30946,0.9948,0.9978,0.9992,0.9990,5,6,rebuilt,,,,
+de-max-and-moritz,works-de.jsonl.gz,de-max-and-moritz.json.gz,2167,1566,2129,0.6890,0.9635,0.9534,0.9807,7,8,rebuilt,,,,
+de-memoirs-of-a-good-for-nothing,works-de.jsonl.gz,de-memoirs-of-a-good-for-nothing.json.gz,31268,31248,31268,0.9989,0.9996,0.9996,0.9996,2,2,rebuilt and fixed by hand,,trim_start in Aus dem Leben eines Taugenichts (Teil 1): 20 words out (Wikisource's editing rules),,
+de-mendel-the-bibliophile,works-de.jsonl.gz,de-mendel-the-bibliophile.json.gz,9151,9166,9150,0.9928,0.9998,0.9912,0.9999,1,1,rebuilt and fixed by hand,,trim_start in Buchmendel: 5 words out (the newspaper's byline),AQ;CI;ER;MX;SO;SS,2042: CI; 2043: AQ ER MX SO SS
+de-mozart-s-journey-to-prague,works-de.jsonl.gz,de-mozart-s-journey-to-prague.json.gz,19917,19904,19908,0.9987,0.9989,0.9993,0.9993,2,2,rebuilt and cleaned and fixed by hand,page_number_inline 28,trim_start in Mozart auf der Reise nach Prag (Teil 1): 0 words out (Wikisource's editing rules),,
+de-ode-to-joy,works-de.jsonl.gz,de-ode-to-joy.json.gz,498,501,501,1.0000,1.0000,0.9940,0.9940,1,1,kept and cleaned,page_number_bracket 5,,,
+de-on-the-marionette-theatre,works-de.jsonl.gz,de-on-the-marionette-theatre.json.gz,2549,2496,2496,0.9780,0.9780,0.9988,0.9988,1,1,kept and cleaned,page_number_bracket 1; page_number_inline 11,,,
+de-on-the-tower,works-de.jsonl.gz,de-on-the-tower.json.gz,187,189,189,1.0000,1.0000,0.9894,0.9894,1,1,kept and cleaned,page_number_inline 2,,,
+de-paul-the-puppeteer,works-de.jsonl.gz,de-paul-the-puppeteer.json.gz,17875,17881,17885,0.9998,1.0000,0.9994,0.9994,2,2,rebuilt and cleaned,page_number_bracket 1; page_number_inline 15,,,
+de-restless-guests,works-de.jsonl.gz,de-restless-guests.json.gz,48932,48951,48955,0.9983,0.9986,0.9979,0.9982,4,4,rebuilt and cleaned,page_number_bracket 3; page_number_inline 15,,,
+de-roman-elegies,works-de.jsonl.gz,de-roman-elegies.json.gz,4502,4483,4495,0.9953,0.9980,0.9996,0.9996,1,1,rebuilt and fixed by hand,,trim_start in Römische Elegien: 20 words out (Wikisource's editing rules and the magazine's header),,
+de-romances-of-the-rosary,works-de.jsonl.gz,de-romances-of-the-rosary.json.gz,76215,70873,70836,0.9240,0.9271,0.9937,0.9975,23,21,rebuilt and cleaned and fixed by hand,page_number_bracket 368; page_number_inline 13,"removed Einführung (Teil 1), Einführung (Teil 2) (Alphons M. von Steinle's introduction, not Brentano's)",,
+de-romanzero,works-de.jsonl.gz,de-romanzero.json.gz,27574,2241,27489,0.0812,0.9844,0.9996,0.9874,1,70,rebuilt and fixed by hand,,removed Editionsrichtlinien: (Wikisource's editing rules and the title page),,
+de-shock-headed-peter,works-de.jsonl.gz,de-shock-headed-peter.json.gz,1960,1921,1909,0.9378,0.9403,0.9568,0.9654,12,12,rebuilt and cleaned,page_mark_bracket 1; page_number_bracket 23,,,
+de-songs-of-a-lost-woman,works-de.jsonl.gz,de-songs-of-a-lost-woman.json.gz,4214,3971,3971,0.9383,0.9383,0.9957,0.9957,5,5,kept and cleaned,page_number_bracket 79,,,
+de-sonnets-to-orpheus,works-de.jsonl.gz,de-sonnets-to-orpheus.json.gz,5328,5311,5325,0.9961,0.9987,0.9992,0.9992,1,1,rebuilt and fixed by hand,,trim_start in Die Sonette an Orpheus: 21 words out (Wikisource's editing rules and the title page) | drop_text in Die Sonette an Orpheus: 5 words out (the publisher's imprint),AQ;ER;MX;SO;SS,2027: AQ ER MX SO SS
+de-the-black-spider,works-de.jsonl.gz,de-the-black-spider.json.gz,30406,30412,30412,0.9998,0.9998,0.9996,0.9996,2,2,kept,,,,
+de-the-book-of-hours,works-de.jsonl.gz,de-the-book-of-hours.json.gz,16421,15968,15968,0.9233,0.9233,0.9495,0.9495,3,3,kept and cleaned,page_number_bracket 96,,AQ;ER;MX;SO;SS,2027: AQ ER MX SO SS
+de-the-boy-on-the-moor,works-de.jsonl.gz,de-the-boy-on-the-moor.json.gz,278,282,282,1.0000,1.0000,0.9858,0.9858,1,1,kept and cleaned,page_number_inline 2,,,
+de-the-bridge-on-the-tay,works-de.jsonl.gz,de-the-bridge-on-the-tay.json.gz,359,352,364,0.9526,0.9861,0.9716,0.9725,1,1,rebuilt,,,,
+de-the-broken-jug,works-de.jsonl.gz,de-the-broken-jug.json.gz,16811,16654,16658,0.9902,0.9904,0.9995,0.9995,2,2,rebuilt and cleaned and fixed by hand,page_number_bracket 24,trim_start in Text (Teil 1): 14 words out (the printed edition's title page and imprint),,
+de-the-condor,works-de.jsonl.gz,de-the-condor.json.gz,7190,6975,6975,0.9682,0.9682,0.9980,0.9980,4,4,kept and cleaned,page_number_bracket 4; page_number_inline 17,,,
+de-the-criminal-of-lost-honour,works-de.jsonl.gz,de-the-criminal-of-lost-honour.json.gz,7816,7824,7824,1.0000,1.0000,0.9990,0.9990,1,1,kept and cleaned,page_number_bracket 1; page_number_inline 38,,,
+de-the-demolished-literature,works-de.jsonl.gz,de-the-demolished-literature.json.gz,8072,7129,7129,0.8778,0.8778,0.9940,0.9940,1,1,kept and cleaned and fixed by hand,page_number_inline 21,trim_start in Die demolirte Literatur: 118 words out (Wikisource's note on the two versions and the magazine reference),AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+de-the-erl-king,works-de.jsonl.gz,de-the-erl-king.json.gz,222,223,223,1.0000,1.0000,0.9955,0.9955,1,1,kept and cleaned,page_number_inline 1,,,
+de-the-ghost-seer,works-de.jsonl.gz,de-the-ghost-seer.json.gz,17955,5607,17954,0.3122,0.9994,0.9996,0.9995,1,2,rebuilt and cleaned,page_number_bracket 1; page_number_inline 26,,,
+de-the-golden-pot,works-de.jsonl.gz,de-the-golden-pot.json.gz,29134,29143,29143,0.9996,0.9996,0.9993,0.9993,3,3,kept,,,,
+de-the-jew-s-beech,works-de.jsonl.gz,de-the-jew-s-beech.json.gz,16308,16312,16316,0.9996,0.9999,0.9994,0.9994,2,2,rebuilt and cleaned,page_number_inline 2,,,
+de-the-judgment,works-de.jsonl.gz,de-the-judgment.json.gz,3997,3999,3999,1.0000,1.0000,0.9995,0.9995,1,1,kept and cleaned,page_number_bracket 1; page_number_inline 12,,,
+de-the-lay-of-the-love-and-death-of-cornet-christoph-,works-de.jsonl.gz,de-the-lay-of-the-love-and-death-of-cornet-christoph-.json.gz,2560,2564,2564,1.0000,1.0000,0.9984,0.9984,1,1,kept and cleaned,page_number_bracket 2; page_number_inline 28,,AQ;ER;MX;SO;SS,2027: AQ ER MX SO SS
+de-the-marble-statue,works-de.jsonl.gz,de-the-marble-statue.json.gz,12355,12328,12348,0.9977,0.9993,0.9998,0.9998,1,1,rebuilt and fixed by hand,,trim_start in Das Marmorbild: 20 words out (Wikisource's editing rules),,
+de-the-metamorphosis,works-de.jsonl.gz,de-the-metamorphosis.json.gz,19139,19145,19145,0.9998,0.9998,0.9995,0.9995,2,2,kept and cleaned,page_number_bracket 1; page_number_inline 53,,,
+de-the-minstrel-s-curse,works-de.jsonl.gz,de-the-minstrel-s-curse.json.gz,581,584,584,1.0000,1.0000,0.9949,0.9949,1,1,kept and cleaned,page_number_bracket 1; page_number_inline 2,,,
+de-the-notes-of-herr-dame,works-de.jsonl.gz,de-the-notes-of-herr-dame.json.gz,34591,34566,34600,0.9987,0.9997,0.9994,0.9994,3,3,rebuilt and cleaned and fixed by hand,page_number_bracket 3; page_number_inline 26,trim_start in Herrn Dames Aufzeichnungen (Teil 1): 76 words out (the publisher's list and title page) | trim_end in Herrn Dames Aufzeichnungen (Teil 3): 29 words out (the binder's and printer's lines),,
+de-the-pastor-of-kirchfeld,works-de.jsonl.gz,de-the-pastor-of-kirchfeld.json.gz,21972,21917,21982,0.9969,0.9997,0.9994,0.9992,2,2,rebuilt and cleaned,page_number_bracket 7; page_number_inline 20,,,
+de-the-people-of-seldwyla,works-de.jsonl.gz,,,,,,,,,1,0,"withdrawn: Wikisource holds only the second volume, and its last story (Das verlorene Lachen) is missing; no whole source",,,,
+de-the-pledge,works-de.jsonl.gz,de-the-pledge.json.gz,873,865,865,0.9885,0.9885,0.9977,0.9977,1,1,kept and cleaned,page_number_bracket 7,,,
+de-the-rider-on-the-white-horse,works-de.jsonl.gz,de-the-rider-on-the-white-horse.json.gz,38663,38650,38650,0.9989,0.9992,0.9992,0.9996,3,3,rebuilt and cleaned and fixed by hand,page_number_bracket 1; page_number_inline 44,trim_start in Der Schimmelreiter (Teil 1): 22 words out (the printed edition's title page and imprint) | trim_end in Der Schimmelreiter (Teil 3): 14 words out (the printer's line and list of misprints),,
+de-the-robbers,works-de.jsonl.gz,de-the-robbers.json.gz,40736,40640,40699,0.9953,0.9975,0.9976,0.9984,6,7,rebuilt and cleaned,page_number_bracket 8; page_number_inline 42,,,
+de-the-silence-of-the-forest,works-de.jsonl.gz,de-the-silence-of-the-forest.json.gz,112808,112838,112846,0.9996,0.9997,0.9994,0.9994,8,8,rebuilt and cleaned,page_number_bracket 7; page_number_inline 16,,,
+de-the-silesian-weavers,works-de.jsonl.gz,de-the-silesian-weavers.json.gz,129,132,132,1.0000,1.0000,0.9773,0.9773,1,1,kept and cleaned,page_number_inline 2,,,
+de-the-song-of-the-bell,works-de.jsonl.gz,de-the-song-of-the-bell.json.gz,2079,2083,2083,1.0000,1.0000,0.9981,0.9981,1,1,kept and cleaned,page_number_bracket 22,,,
+de-the-song-of-the-germans,works-de.jsonl.gz,de-the-song-of-the-germans.json.gz,102,106,106,1.0000,1.0000,0.9623,0.9623,1,1,kept,,,,
+de-the-sorcerer-s-apprentice,works-de.jsonl.gz,de-the-sorcerer-s-apprentice.json.gz,388,390,390,1.0000,1.0000,0.9949,0.9949,1,1,kept and cleaned,page_number_bracket 6,,,
+de-the-story-of-just-casper-and-fair-annie,works-de.jsonl.gz,de-the-story-of-just-casper-and-fair-annie.json.gz,12184,12192,12192,1.0000,1.0000,0.9993,0.9993,1,1,kept and cleaned,page_number_inline 34,,,
+de-the-stuttgart-hutzelmannlein,works-de.jsonl.gz,de-the-stuttgart-hutzelmannlein.json.gz,32179,32133,32162,0.9859,0.9968,0.9873,0.9974,3,3,rebuilt and cleaned,page_number_inline 42,,,
+de-the-surprising-adventures-of-baron-munchausen,works-de.jsonl.gz,de-the-surprising-adventures-of-baron-munchausen.json.gz,14482,13660,14326,0.9390,0.9881,0.9955,0.9988,2,1,rebuilt and fixed by hand,,removed Entstehung und Publikationsgeschichte (Wikisource's note on the book's history) | renamed Text to Wunderbare Reisen zu Wasser und Lande,,
+de-the-treasure-chest-of-the-rhenish-family-friend,works-de.jsonl.gz,de-the-treasure-chest-of-the-rhenish-family-friend.json.gz,74079,323,74030,0.0040,0.9921,0.9257,0.9927,1,128,rebuilt and fixed by hand,,removed Vorwort (Wikisource's note on the first edition),,
+de-the-trial,works-de.jsonl.gz,de-the-trial.json.gz,71695,71595,71595,0.9978,0.9978,0.9992,0.9992,11,11,kept and cleaned,page_number_bracket 10; page_number_inline 391,,,
+de-transfigured-night,works-de.jsonl.gz,de-transfigured-night.json.gz,225,227,227,1.0000,1.0000,0.9912,0.9912,1,1,kept and cleaned,page_number_inline 3,,,
+de-under-the-pear-tree,works-de.jsonl.gz,de-under-the-pear-tree.json.gz,32898,32913,32917,0.9984,0.9985,0.9979,0.9979,3,3,rebuilt and cleaned,page_number_bracket 6; page_number_inline 14,,,
+de-william-tell,works-de.jsonl.gz,de-william-tell.json.gz,28275,28082,28214,0.9923,0.9958,0.9991,0.9979,5,6,rebuilt and cleaned,page_number_bracket 241,,,
+de-winter-journey,works-de.jsonl.gz,de-winter-journey.json.gz,2016,1951,1951,0.9658,0.9658,0.9979,0.9979,24,24,kept and cleaned,page_number_bracket 33,,,
+de-woyzeck,works-de.jsonl.gz,de-woyzeck.json.gz,7242,7241,7241,0.9997,0.9997,0.9999,0.9999,1,1,kept and cleaned,page_number_bracket 9; page_number_inline 31,,,
+en-pride-and-prejudice,works-en.jsonl.gz,en-pride-and-prejudice.xhtml.gz,122137,122195,122137,0.9980,1.0000,0.9975,1.0000,61,61,rebuilt,,,,
+en-emma,works-en.jsonl.gz,en-emma.xhtml.gz,159886,159911,159887,0.9985,1.0000,0.9983,1.0000,55,56,rebuilt,,,,
+en-sense-and-sensibility,works-en.jsonl.gz,en-sense-and-sensibility.xhtml.gz,119663,119713,119663,0.9984,1.0000,0.9979,1.0000,50,50,rebuilt,,,,
+en-persuasion,works-en.jsonl.gz,en-persuasion.xhtml.gz,83686,83710,83686,0.9989,1.0000,0.9986,1.0000,24,24,rebuilt,,,,
+en-northanger-abbey,works-en.jsonl.gz,en-northanger-abbey.xhtml.gz,77756,77652,77621,0.9985,1.0000,0.9981,1.0000,31,31,rebuilt,,,,
+en-jane-eyre,works-en.jsonl.gz,en-jane-eyre.xhtml.gz,188295,187420,187383,0.9992,1.0000,0.9990,1.0000,38,38,rebuilt,,,,
+en-wuthering-heights,works-en.jsonl.gz,en-wuthering-heights.xhtml.gz,118860,118894,118860,0.9989,1.0000,0.9986,1.0000,34,34,rebuilt,,,,
+en-agnes-grey,works-en.jsonl.gz,en-agnes-grey.xhtml.gz,68910,68910,68910,1.0000,1.0000,1.0000,1.0000,25,25,kept,,,,
+en-the-tenant-of-wildfell-hall,works-en.jsonl.gz,en-the-tenant-of-wildfell-hall.xhtml.gz,168299,167288,167235,0.9988,1.0000,0.9984,1.0000,53,53,rebuilt,,,,
+en-great-expectations,works-en.jsonl.gz,en-great-expectations.xhtml.gz,186396,186454,186396,0.9988,1.0000,0.9984,1.0000,59,59,rebuilt,,,,
+en-oliver-twist,works-en.jsonl.gz,en-oliver-twist.xhtml.gz,159991,159911,159923,1.0000,1.0000,0.9997,0.9996,53,53,kept,,,,
+en-a-tale-of-two-cities,works-en.jsonl.gz,en-a-tale-of-two-cities.xhtml.gz,136668,136649,136649,1.0000,1.0000,0.9975,0.9975,45,45,kept,,,,
+en-david-copperfield,works-en.jsonl.gz,en-david-copperfield.xhtml.gz,357746,357312,357326,1.0000,1.0000,1.0000,1.0000,64,64,kept,,,,
+en-frankenstein-1818-text,works-en.jsonl.gz,en-frankenstein-1818-text.xhtml.gz,77859,74998,75040,0.9994,1.0000,0.9999,0.9999,29,30,rebuilt,,,,
+en-strange-case-of-dr-jekyll-and-mr-hyde,works-en.jsonl.gz,en-strange-case-of-dr-jekyll-and-mr-hyde.xhtml.gz,25841,25841,25841,1.0000,1.0000,1.0000,1.0000,10,10,kept,,,,
+en-treasure-island,works-en.jsonl.gz,en-treasure-island.xhtml.gz,69564,69536,69676,0.9981,1.0000,0.9968,0.9968,34,36,rebuilt,,,,
+en-kidnapped,works-en.jsonl.gz,en-kidnapped.xhtml.gz,81413,80770,81275,0.9938,1.0000,1.0000,1.0000,30,31,rebuilt,,,,
+en-the-picture-of-dorian-gray,works-en.jsonl.gz,en-the-picture-of-dorian-gray.xhtml.gz,79425,79077,79057,0.9990,1.0000,0.9988,1.0000,20,20,rebuilt,,,,
+en-a-study-in-scarlet,works-en.jsonl.gz,en-a-study-in-scarlet.xhtml.gz,43761,43776,43787,0.9998,1.0000,0.9974,0.9974,14,14,rebuilt,,,AQ;CI;ER;MX;SO;SS,2030: CI; 2031: AQ ER MX SO SS
+en-the-hound-of-the-baskervilles,works-en.jsonl.gz,en-the-hound-of-the-baskervilles.xhtml.gz,59552,55940,59553,0.9393,1.0000,0.9999,1.0000,15,16,rebuilt,,,AQ;CI;ER;MX;SO;SS,2030: CI; 2031: AQ ER MX SO SS
+en-the-lost-world,works-en.jsonl.gz,en-the-lost-world.xhtml.gz,76574,76488,76518,0.9997,1.0000,1.0000,0.9999,16,17,rebuilt,,,AQ;CI;ER;MX;SO;SS,2030: CI; 2031: AQ ER MX SO SS
+en-alice-s-adventures-in-wonderland,works-en.jsonl.gz,en-alice-s-adventures-in-wonderland.xhtml.gz,27104,26869,27105,0.9913,1.0000,1.0000,1.0000,12,13,rebuilt,,,,
+en-through-the-looking-glass,works-en.jsonl.gz,en-through-the-looking-glass.xhtml.gz,30559,30191,30407,0.9928,1.0000,0.9997,0.9998,13,14,rebuilt,,,,
+en-anne-of-green-gables,works-en.jsonl.gz,en-anne-of-green-gables.xhtml.gz,105698,105696,105698,0.9999,1.0000,1.0000,1.0000,38,38,rebuilt,,,AQ;CI;ER;MX;SO;SS,2042: CI; 2043: AQ ER MX SO SS
+en-anne-of-avonlea,works-en.jsonl.gz,en-anne-of-avonlea.xhtml.gz,91436,91395,91438,0.9996,1.0000,1.0000,0.9999,30,32,rebuilt,,,AQ;CI;ER;MX;SO;SS,2042: CI; 2043: AQ ER MX SO SS
+en-the-blue-castle,works-en.jsonl.gz,en-the-blue-castle.xhtml.gz,70781,70826,70781,0.9975,1.0000,0.9969,1.0000,45,45,rebuilt,,,AQ;CI;ER;MX;SO;SS,2042: CI; 2043: AQ ER MX SO SS
+en-little-women,works-en.jsonl.gz,en-little-women.xhtml.gz,190398,190383,190489,0.9994,1.0000,0.9986,0.9986,47,48,rebuilt,,,,
+en-the-adventures-of-tom-sawyer,works-en.jsonl.gz,en-the-adventures-of-tom-sawyer.xhtml.gz,72993,72706,72706,1.0000,1.0000,1.0000,1.0000,35,35,kept,,,,
+en-adventures-of-huckleberry-finn,works-en.jsonl.gz,en-adventures-of-huckleberry-finn.xhtml.gz,114566,114355,114426,0.9975,1.0000,0.9981,1.0000,43,43,rebuilt,,,,
+en-the-call-of-the-wild,works-en.jsonl.gz,en-the-call-of-the-wild.xhtml.gz,32057,32039,32058,0.9994,1.0000,1.0000,1.0000,7,8,rebuilt,,,,
+en-white-fang,works-en.jsonl.gz,en-white-fang.xhtml.gz,72887,72927,72927,1.0000,1.0000,0.9984,0.9984,25,25,kept,,,,
+en-the-age-of-innocence,works-en.jsonl.gz,en-the-age-of-innocence.xhtml.gz,103875,103973,103939,0.9999,1.0000,0.9978,0.9982,34,34,rebuilt,,,AQ;CI;ER;MX;SO;SS,2037: CI; 2038: AQ ER MX SO SS
+en-ethan-frome,works-en.jsonl.gz,en-ethan-frome.xhtml.gz,36579,35558,35547,0.9990,1.0000,0.9985,0.9998,11,11,rebuilt,,,AQ;CI;ER;MX;SO;SS,2037: CI; 2038: AQ ER MX SO SS
+en-the-great-gatsby,works-en.jsonl.gz,en-the-great-gatsby.xhtml.gz,49749,49718,49751,0.9986,1.0000,0.9992,0.9999,9,11,rebuilt,,,AQ;CI;ER;MX;SO;SS,2040: CI; 2041: AQ ER MX SO SS
+en-this-side-of-paradise,works-en.jsonl.gz,en-this-side-of-paradise.xhtml.gz,83838,27185,84031,0.3239,1.0000,0.9975,0.9964,10,13,rebuilt,,,AQ;CI;ER;MX;SO;SS,2040: CI; 2041: AQ ER MX SO SS
+en-mrs-dalloway,works-en.jsonl.gz,en-mrs-dalloway.xhtml.gz,64126,64138,64134,1.0000,1.0000,0.9996,0.9997,4,4,kept,,,AQ;CI;ER;MX;SO;SS,2041: CI; 2042: AQ ER MX SO SS
+en-to-the-lighthouse,works-en.jsonl.gz,en-to-the-lighthouse.xhtml.gz,69760,69878,69837,0.9999,1.0000,0.9959,0.9967,42,42,rebuilt,,,AQ;CI;ER;MX;SO;SS,2041: CI; 2042: AQ ER MX SO SS
+en-a-portrait-of-the-artist-as-a-young-man,works-en.jsonl.gz,en-a-portrait-of-the-artist-as-a-young-man.xhtml.gz,84597,84597,84601,0.9997,1.0000,0.9996,0.9999,6,7,rebuilt,,,AQ;CI;ER;MX;SO;SS,2041: CI; 2042: AQ ER MX SO SS
+en-the-wind-in-the-willows,works-en.jsonl.gz,en-the-wind-in-the-willows.xhtml.gz,60122,60122,60122,1.0000,1.0000,1.0000,1.0000,12,12,kept,,,AQ;CI;ER;MX;SO;SS,2032: CI; 2033: AQ ER MX SO SS
+en-peter-and-wendy-peter-pan-novel,works-en.jsonl.gz,en-peter-and-wendy-peter-pan-novel.xhtml.gz,47558,47558,47558,1.0000,1.0000,1.0000,1.0000,17,17,kept,,,AQ;CI;ER;MX;SO;SS,2037: CI; 2038: AQ ER MX SO SS
+en-kim,works-en.jsonl.gz,en-kim.xhtml.gz,107240,107255,106433,0.9998,0.9923,0.9993,0.9995,15,15,kept,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+en-the-time-machine,works-en.jsonl.gz,en-the-time-machine.xhtml.gz,32532,32544,32532,0.9986,1.0000,0.9983,1.0000,13,13,rebuilt,,,AQ;CI;CO;ER;ES;GN;GQ;MX;SO;SS,2027: CO ES GN GQ; 2046: CI; 2047: AQ ER MX SO SS
+en-the-war-of-the-worlds,works-en.jsonl.gz,en-the-war-of-the-worlds.xhtml.gz,60556,60611,60657,0.9993,1.0000,0.9967,0.9966,27,29,rebuilt,,,AQ;CI;CO;ER;ES;GN;GQ;MX;SO;SS,2027: CO ES GN GQ; 2046: CI; 2047: AQ ER MX SO SS
+en-the-invisible-man,works-en.jsonl.gz,en-the-invisible-man.xhtml.gz,49374,49374,49374,1.0000,1.0000,0.9999,0.9999,29,29,kept,,,AQ;CI;CO;ER;ES;GN;GQ;MX;SO;SS,2027: CO ES GN GQ; 2046: CI; 2047: AQ ER MX SO SS
+en-dracula,works-en.jsonl.gz,en-dracula.xhtml.gz,161196,161075,161117,0.9986,1.0000,0.9987,0.9999,28,29,rebuilt,,,,
+en-moby-dick,works-en.jsonl.gz,en-moby-dick.xhtml.gz,214314,210630,210598,0.9999,0.9997,1.0000,0.9999,136,136,kept,,,,
+en-the-scarlet-letter,works-en.jsonl.gz,en-the-scarlet-letter.xhtml.gz,84639,69277,69277,1.0000,1.0000,1.0000,1.0000,24,24,kept,,,,
+en-the-awakening,works-en.jsonl.gz,en-the-awakening.xhtml.gz,50312,50351,50312,0.9970,1.0000,0.9962,1.0000,39,39,rebuilt,,,,
+en-the-secret-garden,works-en.jsonl.gz,en-the-secret-garden.xhtml.gz,82102,82096,82102,0.9998,1.0000,0.9999,1.0000,27,27,rebuilt,,,,
+en-a-little-princess,works-en.jsonl.gz,en-a-little-princess.xhtml.gz,67969,67408,67408,1.0000,1.0000,1.0000,1.0000,19,19,kept,,,,
+en-middlemarch,works-en.jsonl.gz,en-middlemarch.xhtml.gz,320387,320189,316596,0.9999,0.9885,0.9979,0.9977,87,87,kept,,,,
+en-heart-of-darkness,works-en.jsonl.gz,en-heart-of-darkness.xhtml.gz,457983,38844,38832,0.9998,1.0000,0.9995,1.0000,3,3,rebuilt,,,,
+en-gulliver-s-travels,works-en.jsonl.gz,en-gulliver-s-travels.xhtml.gz,103724,101909,101907,0.9998,1.0000,0.9971,0.9973,39,39,rebuilt,,,,
+en-robinson-crusoe,works-en.jsonl.gz,en-robinson-crusoe.xhtml.gz,119909,119907,119909,0.9999,1.0000,1.0000,1.0000,20,20,rebuilt,,,,
+en-tess-of-the-d-urbervilles,works-en.jsonl.gz,en-tess-of-the-d-urbervilles.xhtml.gz,152136,152171,152177,0.9997,1.0000,0.9970,0.9973,59,60,rebuilt,,,AQ;CI;ER;MX;SO;SS,2028: CI; 2029: AQ ER MX SO SS
+en-uncle-tom-s-cabin,works-en.jsonl.gz,en-uncle-tom-s-cabin.xhtml.gz,185789,185874,185536,1.0000,0.9980,0.9986,0.9984,45,45,kept,,,,
+en-the-turn-of-the-screw,works-en.jsonl.gz,en-the-turn-of-the-screw.xhtml.gz,43267,43291,43267,0.9978,1.0000,0.9972,1.0000,25,25,rebuilt,,,,
+en-the-wonderful-wizard-of-oz,works-en.jsonl.gz,en-the-wonderful-wizard-of-oz.xhtml.gz,39008,38824,38824,1.0000,1.0000,1.0000,1.0000,24,24,kept,,,,
+en-black-beauty,works-en.jsonl.gz,en-black-beauty.xhtml.gz,60190,60280,60280,1.0000,1.0000,0.9955,0.9955,49,49,kept,,,,
+en-the-railway-children,works-en.jsonl.gz,en-the-railway-children.xhtml.gz,61546,61531,61547,0.9998,1.0000,1.0000,1.0000,14,15,rebuilt,,,,
+en-herland,works-en.jsonl.gz,en-herland.xhtml.gz,53783,53783,53783,1.0000,1.0000,1.0000,1.0000,12,12,kept,,,AQ;CI;ER;MX;SO;SS,2035: CI; 2036: AQ ER MX SO SS
+en-the-adventures-of-sherlock-holmes,works-en.jsonl.gz,en-the-adventures-of-sherlock-holmes.xhtml.gz,104736,104745,104732,0.9999,1.0000,0.9994,0.9996,14,14,rebuilt,,,AQ;CI;ER;MX;SO;SS,2030: CI; 2031: AQ ER MX SO SS
+en-dubliners,works-en.jsonl.gz,en-dubliners.xhtml.gz,68601,68601,68601,1.0000,1.0000,1.0000,1.0000,15,15,kept,,,AQ;CI;ER;MX;SO;SS,2041: CI; 2042: AQ ER MX SO SS
+en-the-four-million-incl-the-gift-of-the-magi,works-en.jsonl.gz,en-the-four-million-incl-the-gift-of-the-magi.xhtml.gz,904927,53256,53256,0.9997,1.0000,0.9981,0.9983,25,25,rebuilt,,,,
+en-the-jungle-book,works-en.jsonl.gz,en-the-jungle-book.xhtml.gz,51746,51688,51268,0.9989,0.9903,1.0000,0.9995,7,7,kept,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+en-just-so-stories,works-en.jsonl.gz,en-just-so-stories.xhtml.gz,33338,28607,33338,0.8568,1.0000,0.9985,1.0000,12,12,rebuilt,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+en-the-call-of-cthulhu,works-en.jsonl.gz,en-the-call-of-cthulhu.xhtml.gz,216367,12031,11952,0.9993,0.9948,0.9980,1.0000,4,4,kept,,,AQ;CI;ER;MX;SO;SS,2037: CI; 2038: AQ ER MX SO SS
+en-leaves-of-grass,works-en.jsonl.gz,en-leaves-of-grass.xhtml.gz,133870,125446,127686,0.9755,0.9991,0.9923,0.9985,115,27,rebuilt,,,,
+en-shakespeare-s-sonnets,works-en.jsonl.gz,en-shakespeare-s-sonnets.xhtml.gz,50029,18203,18203,1.0000,1.0000,0.9987,0.9987,4,4,kept,,,,
+en-poems-published-in-1820,works-en.jsonl.gz,en-poems-published-in-1820.xhtml.gz,96650,23212,23431,0.9879,0.9993,0.9950,0.9971,15,6,rebuilt,,,,
+en-lyrical-ballads,works-en.jsonl.gz,en-lyrical-ballads.xhtml.gz,55453,43457,44189,0.9773,0.9994,0.9882,0.9938,30,26,rebuilt,,,,
+en-a-shropshire-lad,works-en.jsonl.gz,en-a-shropshire-lad.json.gz,8917,8789,8789,0.9308,0.9308,0.9444,0.9444,2,2,kept,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+en-sonnets-from-the-portuguese,works-en.jsonl.gz,en-sonnets-from-the-portuguese.xhtml.gz,5199,5201,5201,1.0000,1.0000,0.9996,0.9996,1,1,kept,,,,
+en-verses-1889-1896,works-en.jsonl.gz,en-verses-1889-1896.json.gz,27980,27806,27806,0.9865,0.9865,0.9926,0.9926,6,6,kept and fixed by hand,,trim_end in Cholera Camp – L'Envoi: 18 words out (the printer's line),AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+en-the-book-of-nonsense,works-en.jsonl.gz,en-the-book-of-nonsense.xhtml.gz,26940,3265,3224,1.0000,0.9898,0.9939,0.9963,1,1,kept,,,,
+en-wessex-poems,works-en.jsonl.gz,en-wessex-poems.json.gz,15518,15171,15171,0.9639,0.9639,0.9860,0.9860,3,3,kept,,,AQ;CI;ER;MX;SO;SS,2028: CI; 2029: AQ ER MX SO SS
+en-romeo-and-juliet,works-en.jsonl.gz,en-romeo-and-juliet.xhtml.gz,26525,26434,26567,0.9950,1.0000,0.9955,0.9955,26,27,rebuilt,,,,
+en-hamlet,works-en.jsonl.gz,en-hamlet.xhtml.gz,32590,32528,32623,0.9971,1.0000,0.9972,0.9972,20,21,rebuilt,,,,
+en-macbeth,works-en.jsonl.gz,en-macbeth.xhtml.gz,18745,18653,18769,0.9940,1.0000,0.9984,0.9982,5,6,rebuilt,,,,
+en-a-midsummer-night-s-dream,works-en.jsonl.gz,en-a-midsummer-night-s-dream.xhtml.gz,17497,17399,17507,0.9938,1.0000,0.9986,0.9986,9,10,rebuilt,,,,
+en-othello,works-en.jsonl.gz,en-othello.xhtml.gz,28463,28402,28484,0.9971,1.0000,0.9979,0.9979,15,16,rebuilt,,,,
+en-king-lear,works-en.jsonl.gz,en-king-lear.xhtml.gz,28457,28421,28500,0.9972,1.0000,0.9956,0.9956,26,27,rebuilt,,,,
+en-the-tempest,works-en.jsonl.gz,en-the-tempest.xhtml.gz,17933,17843,17941,0.9945,1.0000,0.9987,0.9987,10,11,rebuilt,,,,
+en-twelfth-night,works-en.jsonl.gz,en-twelfth-night.xhtml.gz,21532,21482,21562,0.9963,1.0000,0.9964,0.9964,18,19,rebuilt,,,,
+en-julius-caesar,works-en.jsonl.gz,en-julius-caesar.xhtml.gz,21185,21041,21212,0.9919,1.0000,0.9963,0.9963,18,19,rebuilt,,,,
+en-much-ado-about-nothing,works-en.jsonl.gz,en-much-ado-about-nothing.xhtml.gz,22727,22669,22751,0.9964,1.0000,0.9968,0.9968,17,18,rebuilt,,,,
+en-the-merchant-of-venice,works-en.jsonl.gz,en-the-merchant-of-venice.xhtml.gz,22527,22425,22559,0.9940,1.0000,0.9960,0.9961,20,21,rebuilt,,,,
+en-the-importance-of-being-earnest,works-en.jsonl.gz,en-the-importance-of-being-earnest.xhtml.gz,20617,20558,20585,0.9989,1.0000,1.0000,0.9998,3,4,rebuilt,,,,
+en-an-ideal-husband,works-en.jsonl.gz,en-an-ideal-husband.xhtml.gz,30634,30552,30634,0.9973,1.0000,1.0000,1.0000,4,5,rebuilt,,,,
+en-lady-windermere-s-fan,works-en.jsonl.gz,en-lady-windermere-s-fan.xhtml.gz,19959,19847,19898,0.9977,1.0000,1.0000,0.9997,4,6,rebuilt,,,,
+en-doctor-faustus,works-en.jsonl.gz,en-doctor-faustus.xhtml.gz,12795,12540,12608,0.9945,0.9997,0.9986,0.9983,3,3,rebuilt,,,,
+en-the-school-for-scandal,works-en.jsonl.gz,en-the-school-for-scandal.xhtml.gz,35130,28672,29730,0.9643,1.0000,0.9981,0.9982,16,18,rebuilt,,,,
+en-the-rivals,works-en.jsonl.gz,en-the-rivals.json.gz,30006,29921,29921,0.9970,0.9970,0.9998,0.9998,10,10,kept,,,,
+en-she-stoops-to-conquer,works-en.jsonl.gz,en-she-stoops-to-conquer.xhtml.gz,23881,15185,23887,0.6361,1.0000,0.9998,0.9992,4,13,rebuilt,,,,
+en-volpone,works-en.jsonl.gz,en-volpone.json.gz,31553,31341,31341,0.9885,0.9885,0.9952,0.9952,22,22,kept,,,,
+en-pygmalion,works-en.jsonl.gz,en-pygmalion.xhtml.gz,34587,33073,33073,1.0000,1.0000,1.0000,1.0000,6,6,kept,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;MF;MQ;MX;NC;PF;PM;RE;SO;SS;TF;WF;YT,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2050: CI; 2051: AQ ER MX SO SS
+en-arms-and-the-man,works-en.jsonl.gz,en-arms-and-the-man.xhtml.gz,25182,23712,23732,0.9992,1.0000,1.0000,1.0000,3,4,rebuilt,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;MF;MQ;MX;NC;PF;PM;RE;SO;SS;TF;WF;YT,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2050: CI; 2051: AQ ER MX SO SS
+en-mrs-warren-s-profession,works-en.jsonl.gz,en-mrs-warren-s-profession.xhtml.gz,35605,25344,25363,0.9993,1.0000,1.0000,1.0000,4,5,rebuilt,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;MF;MQ;MX;NC;PF;PM;RE;SO;SS;TF;WF;YT,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2050: CI; 2051: AQ ER MX SO SS
+en-man-and-superman,works-en.jsonl.gz,en-man-and-superman.xhtml.gz,85933,58268,69809,0.8346,1.0000,0.9998,0.9998,5,8,rebuilt,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;MF;MQ;MX;NC;PF;PM;RE;SO;SS;TF;WF;YT,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2050: CI; 2051: AQ ER MX SO SS
+en-saint-joan,works-en.jsonl.gz,en-saint-joan.xhtml.gz,56442,36899,37007,0.9971,1.0000,1.0000,1.0000,7,8,rebuilt,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;MF;MQ;MX;NC;PF;PM;RE;SO;SS;TF;WF;YT,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2050: CI; 2051: AQ ER MX SO SS
+en-the-playboy-of-the-western-world,works-en.jsonl.gz,en-the-playboy-of-the-western-world.xhtml.gz,21202,20632,20611,1.0000,0.9986,1.0000,0.9996,4,4,kept,,,,
+en-the-hairy-ape,works-en.jsonl.gz,en-the-hairy-ape.xhtml.gz,16552,16449,16445,0.9988,0.9976,1.0000,0.9990,8,8,kept,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;RU;SO;SS;TF;VC;WF;WS;YT,2028: RU; 2029: GT HN VC WS; 2032: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2034: CO ES GN GQ; 2053: CI; 2054: AQ ER MX SO SS
+en-a-doll-s-house-tr-r-farquharson-sharp-d-1945,works-en.jsonl.gz,en-a-doll-s-house-tr-r-farquharson-sharp-d-1945.xhtml.gz,26942,26909,26942,0.9988,1.0000,1.0000,1.0000,3,4,rebuilt,,,AQ;AS;CI;ER;GU;MP;MX;PR;SO;SS;UM;US;VI,2045: CI; 2046: AQ ER MX SO SS; unknown (dates missing): AS GU MP PR UM US VI
+es-abel-sanchez,works-es.jsonl.gz,es-abel-sanchez.json.gz,30274,30163,30163,0.9961,0.9961,0.9997,0.9997,39,39,kept,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+es-aimless,works-es.jsonl.gz,es-aimless.json.gz,33606,33481,33481,0.9910,0.9910,0.9947,0.9947,45,45,kept,,,,
+es-amalia,works-es.jsonl.gz,es-amalia.json.gz,229259,228756,228756,0.9972,0.9972,0.9994,0.9994,79,79,kept and cleaned,template_residue 1,,,
+es-an-expedition-to-the-ranquel-indians,works-es.jsonl.gz,es-an-expedition-to-the-ranquel-indians.json.gz,155145,155102,155102,0.9974,0.9974,0.9977,0.9977,69,69,kept and cleaned,template_residue 9,,,
+es-anaconda,works-es.jsonl.gz,es-anaconda.json.gz,10074,10074,10074,1.0000,1.0000,1.0000,1.0000,1,1,kept,,,AQ;CI;ER;MX;SO;SS,2037: CI; 2038: AQ ER MX SO SS
+es-ariel,works-es.jsonl.gz,es-ariel.json.gz,25237,25212,25212,0.9990,0.9990,1.0000,1.0000,8,8,kept,,,,
+es-aunt-tula,works-es.jsonl.gz,es-aunt-tula.json.gz,31203,16391,30989,0.5249,0.9931,0.9993,1.0000,2,26,rebuilt,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+es-birds-without-a-nest,works-es.jsonl.gz,es-birds-without-a-nest.json.gz,53033,53041,53041,0.9945,0.9945,0.9944,0.9944,52,52,kept and cleaned,next_link 4,,,
+es-bohemian-lights,works-es.jsonl.gz,es-bohemian-lights.json.gz,19664,19620,19620,0.9975,0.9975,0.9997,0.9997,16,16,kept,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+es-clemencia,works-es.jsonl.gz,es-clemencia.json.gz,50838,50813,50813,0.9949,0.9949,0.9954,0.9954,38,38,kept,,,,
+es-come-back-tomorrow,works-es.jsonl.gz,es-come-back-tomorrow.json.gz,3457,3460,3460,1.0000,1.0000,0.9991,0.9991,1,1,kept,,,,
+es-compassion,works-es.jsonl.gz,es-compassion.json.gz,83539,83592,83592,0.9917,0.9917,0.9911,0.9911,41,41,kept,,,,
+es-count-lucanor,works-es.jsonl.gz,es-count-lucanor.json.gz,72661,71532,71532,0.9834,0.9834,0.9989,0.9989,57,57,kept,,,,
+es-cumanda,works-es.jsonl.gz,es-cumanda.json.gz,70454,70203,70203,0.9950,0.9950,0.9986,0.9986,21,21,kept,,,,
+es-don-segundo-sombra,works-es.jsonl.gz,es-don-segundo-sombra.json.gz,61233,58743,61110,0.9576,0.9963,0.9981,0.9983,28,28,rebuilt,,,AQ;CI;ER;MX;SO;SS,2027: CI; 2028: AQ ER MX SO SS
+es-dona-perfecta,works-es.jsonl.gz,es-dona-perfecta.json.gz,65129,64933,64933,0.9950,0.9950,0.9980,0.9980,33,33,kept,,,,
+es-el-zarco-the-bandit,works-es.jsonl.gz,es-el-zarco-the-bandit.json.gz,50952,50944,50944,0.9970,0.9970,0.9971,0.9971,25,25,kept,,,,
+es-equatorial,works-es.jsonl.gz,es-equatorial.json.gz,1549,1282,1550,0.8089,1.0000,0.9774,0.9994,1,1,rebuilt,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;MF;MQ;MX;NC;PF;PM;RE;SO;SS;TF;WF;YT,2027: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2029: CO ES GN GQ; 2048: CI; 2049: AQ ER MX SO SS
+es-faust,works-es.jsonl.gz,es-faust.json.gz,6183,6107,6107,0.9875,0.9875,0.9998,0.9998,6,6,kept,,,,
+es-first-dream,works-es.jsonl.gz,es-first-dream.json.gz,4849,4851,4851,1.0000,1.0000,0.9996,0.9996,1,1,kept and fixed by hand,,drop_text in Primero sueño: 4 words out (the modern editor's name),,
+es-first-eclogue,works-es.jsonl.gz,es-first-eclogue.json.gz,2420,2420,2420,1.0000,1.0000,1.0000,1.0000,1,1,kept,,,,
+es-foolish-men,works-es.jsonl.gz,es-foolish-men.json.gz,331,336,336,1.0000,1.0000,0.9851,0.9851,1,1,kept,,,,
+es-fuenteovejuna,works-es.jsonl.gz,es-fuenteovejuna.json.gz,13283,8957,13265,0.6734,0.9974,0.9987,0.9988,3,3,rebuilt,,,,
+es-goodbye-cordera,works-es.jsonl.gz,es-goodbye-cordera.json.gz,3450,3450,3450,1.0000,1.0000,1.0000,1.0000,1,1,kept,,,,
+es-his-only-son,works-es.jsonl.gz,es-his-only-son.json.gz,89122,89092,89092,0.9996,0.9996,1.0000,1.0000,16,16,kept,,,,
+es-ismael,works-es.jsonl.gz,es-ismael.json.gz,76601,76512,76512,0.9985,0.9985,0.9997,0.9997,56,56,kept,,,,
+es-life-is-a-dream,works-es.jsonl.gz,es-life-is-a-dream.json.gz,18031,17558,17600,0.9732,0.9753,0.9994,0.9991,3,4,rebuilt,,,,
+es-mad-toy,works-es.jsonl.gz,es-mad-toy.json.gz,39655,39473,39513,0.9948,0.9956,0.9994,0.9991,4,5,rebuilt,,,AQ;CI;ER;MX;SO;SS,2042: CI; 2043: AQ ER MX SO SS
+es-maria,works-es.jsonl.gz,es-maria.json.gz,90052,89771,89771,0.9940,0.9940,0.9971,0.9971,67,67,kept,,,,
+es-marianela,works-es.jsonl.gz,es-marianela.json.gz,50967,50820,50820,0.9953,0.9953,0.9982,0.9982,22,22,kept and cleaned,template_residue 4,,,
+es-midsummer-madness,works-es.jsonl.gz,es-midsummer-madness.json.gz,42755,42643,42643,0.9954,0.9954,0.9980,0.9980,22,22,kept,,,,
+es-mist,works-es.jsonl.gz,es-mist.json.gz,56813,56739,56739,0.9983,0.9983,0.9996,0.9996,36,36,kept,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+es-moroccan-letters,works-es.jsonl.gz,es-moroccan-letters.json.gz,60616,57070,60374,0.9408,0.9954,0.9993,0.9994,90,91,rebuilt,,,,
+es-mother-nature,works-es.jsonl.gz,es-mother-nature.json.gz,87821,79570,87631,0.9045,0.9963,0.9983,0.9984,34,35,rebuilt and cleaned,template_residue 1,,,
+es-my-son-the-doctor,works-es.jsonl.gz,es-my-son-the-doctor.json.gz,13110,13051,13051,0.9946,0.9946,0.9991,0.9991,3,3,kept,,,,
+es-niagara,works-es.jsonl.gz,es-niagara.json.gz,798,798,798,1.0000,1.0000,1.0000,1.0000,1,1,kept,,,,
+es-nocturne,works-es.jsonl.gz,es-nocturne.json.gz,314,315,315,1.0000,1.0000,0.9968,0.9968,1,1,kept,,,,
+es-ode-to-the-retired-life,works-es.jsonl.gz,es-ode-to-the-retired-life.json.gz,416,421,421,1.0000,1.0000,0.9881,0.9881,1,1,kept,,,,
+es-ode-to-tropical-agriculture,works-es.jsonl.gz,es-ode-to-tropical-agriculture.json.gz,2114,2122,2122,1.0000,1.0000,0.9962,0.9962,1,1,kept,,,,
+es-on-the-banks-of-the-sar,works-es.jsonl.gz,es-on-the-banks-of-the-sar.json.gz,960,964,964,0.9969,0.9969,0.9927,0.9927,1,1,kept and cleaned,template_residue 1,,,
+es-our-america,works-es.jsonl.gz,es-our-america.json.gz,3771,3773,3773,1.0000,1.0000,0.9995,0.9995,1,1,kept,,,,
+es-painted-tales-for-children,works-es.jsonl.gz,es-painted-tales-for-children.json.gz,2674,371,2709,0.1372,0.9877,0.9892,0.9749,1,11,rebuilt and fixed by hand,,removed Vorwort (a second copy of El renacuajo paseador from the contents page),,
+es-pepita-jimenez,works-es.jsonl.gz,es-pepita-jimenez.json.gz,56567,56138,56138,0.9920,0.9920,0.9996,0.9996,5,5,kept,,,,
+es-reeds-and-mud,works-es.jsonl.gz,es-reeds-and-mud.json.gz,74650,74620,74625,0.9993,0.9994,0.9997,0.9998,10,10,rebuilt and cleaned,template_residue 2,,AQ;CI;ER;MX;SO;SS,2028: CI; 2029: AQ ER MX SO SS
+es-simple-verses,works-es.jsonl.gz,es-simple-verses.json.gz,4564,4560,4560,0.9485,0.9485,0.9493,0.9493,47,47,kept,,,,
+es-solitudes,works-es.jsonl.gz,es-solitudes.json.gz,7661,211,7626,0.0274,0.9926,0.9953,0.9971,1,0,withdrawn: Soledad Segunda incomplete at every source,,removed Vorwort (a second copy of the dedication run together as prose) | renamed Soledades (al Duque de Béjar) to Al Duque de Béjar,,
+es-sotileza,works-es.jsonl.gz,es-sotileza.json.gz,116862,115642,116676,0.9894,0.9983,0.9999,0.9999,31,31,rebuilt,,,,
+es-strange-forces,works-es.jsonl.gz,es-strange-forces.json.gz,43217,38758,43131,0.8946,0.9958,0.9975,0.9978,23,24,rebuilt,,,AQ;CI;ER;MX;SO;SS,2038: CI; 2039: AQ ER MX SO SS
+es-the-bonds-of-interest,works-es.jsonl.gz,es-the-bonds-of-interest.json.gz,15698,15783,15783,0.9910,0.9910,0.9857,0.9857,27,27,kept,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;RU;SO;SS;TF;VC;WF;WS;YT,2029: RU; 2030: GT HN VC WS; 2033: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2035: CO ES GN GQ; 2054: CI; 2055: AQ ER MX SO SS
+es-the-cabin,works-es.jsonl.gz,es-the-cabin.json.gz,54021,53996,53996,0.9995,0.9995,1.0000,1.0000,11,11,kept,,,AQ;CI;ER;MX;SO;SS,2028: CI; 2029: AQ ER MX SO SS
+es-the-captive,works-es.jsonl.gz,es-the-captive.json.gz,9535,9472,9472,0.9892,0.9892,0.9958,0.9958,10,10,kept and cleaned,template_residue 1,,,
+es-the-dark-night,works-es.jsonl.gz,es-the-dark-night.json.gz,206,209,209,1.0000,1.0000,0.9856,0.9856,1,1,kept,,,,
+es-the-fable-of-polyphemus-and-galatea,works-es.jsonl.gz,es-the-fable-of-polyphemus-and-galatea.json.gz,3242,3247,3247,1.0000,1.0000,0.9985,0.9985,1,1,kept,,,,
+es-the-four-horsemen-of-the-apocalypse,works-es.jsonl.gz,es-the-four-horsemen-of-the-apocalypse.json.gz,131537,131461,131461,0.9987,0.9987,0.9992,0.9992,20,20,kept and cleaned,template_residue 1,,AQ;CI;ER;MX;SO;SS,2028: CI; 2029: AQ ER MX SO SS
+es-the-gentle-homeland,works-es.jsonl.gz,es-the-gentle-homeland.json.gz,974,977,977,1.0000,1.0000,0.9969,0.9969,1,1,kept,,,,
+es-the-golden-age,works-es.jsonl.gz,es-the-golden-age.json.gz,64829,1557,64797,0.0239,0.9963,0.9949,0.9968,2,31,rebuilt,,,,
+es-the-knight-carmelo,works-es.jsonl.gz,es-the-knight-carmelo.json.gz,3538,3540,3540,0.9997,0.9997,0.9992,0.9992,1,1,kept,,,,
+es-the-lovers-of-teruel,works-es.jsonl.gz,es-the-lovers-of-teruel.json.gz,12745,12749,12749,1.0000,1.0000,0.9997,0.9997,1,1,kept,,,,
+es-the-mayor-of-zalamea,works-es.jsonl.gz,es-the-mayor-of-zalamea.json.gz,15224,15173,15173,0.9952,0.9952,0.9986,0.9986,4,4,kept,,,,
+es-the-motionless-beloved,works-es.jsonl.gz,es-the-motionless-beloved.json.gz,2723,2450,2450,0.8575,0.8575,0.9531,0.9531,19,19,kept,,,,
+es-the-pirate-s-song,works-es.jsonl.gz,es-the-pirate-s-song.json.gz,352,356,356,0.9915,0.9915,0.9803,0.9803,1,1,kept and cleaned,template_residue 1,,,
+es-the-regent-s-wife,works-es.jsonl.gz,es-the-regent-s-wife.json.gz,306715,306614,306614,0.9996,0.9996,1.0000,1.0000,31,30,kept and fixed by hand,,"removed Prólogo (Galdós's prologue to the 1901 edition, not Clarín's)",,
+es-the-seagull,works-es.jsonl.gz,es-the-seagull.json.gz,96486,93003,96379,0.9635,0.9985,0.9996,0.9996,33,33,rebuilt,,,,
+es-the-seven-madmen,works-es.jsonl.gz,es-the-seven-madmen.json.gz,79157,79148,79148,0.9971,0.9971,0.9972,0.9972,34,34,kept,,,AQ;CI;ER;MX;SO;SS,2042: CI; 2043: AQ ER MX SO SS
+es-the-slaughterhouse,works-es.jsonl.gz,es-the-slaughterhouse.json.gz,6061,6063,6063,1.0000,1.0000,0.9997,0.9997,1,1,kept,,,,
+es-the-student-of-salamanca,works-es.jsonl.gz,es-the-student-of-salamanca.json.gz,9653,9648,9648,0.9970,0.9970,0.9975,0.9975,4,4,kept,,,,
+es-the-swindler,works-es.jsonl.gz,es-the-swindler.json.gz,43009,42600,42600,0.9863,0.9863,0.9958,0.9958,23,23,kept,,,,
+es-the-tragic-sense-of-life,works-es.jsonl.gz,es-the-tragic-sense-of-life.json.gz,41312,41252,41260,0.9976,0.9977,0.9990,0.9990,9,9,rebuilt,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+es-the-vortex,works-es.jsonl.gz,es-the-vortex.json.gz,80600,80594,80594,0.9995,0.9995,0.9996,0.9996,10,10,kept,,,AQ;CI;ER;MX;SO;SS,2028: CI; 2029: AQ ER MX SO SS
+es-the-woman-of-the-future,works-es.jsonl.gz,es-the-woman-of-the-future.json.gz,24130,19640,24099,0.8138,0.9987,0.9998,1.0000,14,14,rebuilt,,,,
+es-trafalgar,works-es.jsonl.gz,es-trafalgar.json.gz,51031,50965,50965,0.9985,0.9985,0.9998,0.9998,17,17,kept,,,,
+es-trilce,works-es.jsonl.gz,es-trilce.json.gz,9614,9298,9298,0.9346,0.9346,0.9663,0.9663,77,77,kept,,,AQ;CI;ER;MX;SO;SS,2038: CI; 2039: AQ ER MX SO SS
+es-up-the-mountains,works-es.jsonl.gz,es-up-the-mountains.json.gz,134330,134239,134239,0.9992,0.9992,0.9999,0.9999,35,35,kept,,,,
+es-verses-on-the-death-of-his-father,works-es.jsonl.gz,es-verses-on-the-death-of-his-father.json.gz,1914,1873,1873,0.9760,0.9786,0.9973,1.0000,40,40,rebuilt,,,,
+fr-adolphe,works-fr.jsonl.gz,fr-adolphe.json.gz,45951,45849,45849,0.9961,0.9965,0.9983,0.9987,17,17,rebuilt,,,,
+fr-against-nature,works-fr.jsonl.gz,fr-against-nature.json.gz,74564,71772,74452,0.9598,0.9974,0.9972,0.9989,17,18,rebuilt,,,,
+fr-alcools,works-fr.jsonl.gz,fr-alcools.json.gz,16651,16554,16554,0.9938,0.9938,0.9996,0.9996,50,50,kept,,,,
+fr-aline,works-fr.jsonl.gz,fr-aline.json.gz,26517,26486,26486,0.9984,0.9984,0.9996,0.9996,3,3,kept,,,AQ;CI;CO;ER;ES;GN;GQ;MX;SO;SS,2028: CO ES GN GQ; 2047: CI; 2048: AQ ER MX SO SS
+fr-an-italian-straw-hat,works-fr.jsonl.gz,fr-an-italian-straw-hat.json.gz,19287,19214,19287,0.9923,0.9997,0.9961,0.9997,5,5,rebuilt,,,,
+fr-angeline-de-montbrun,works-fr.jsonl.gz,fr-angeline-de-montbrun.json.gz,49199,49204,49205,0.9955,0.9997,0.9954,0.9996,22,22,rebuilt and fixed by hand,,trim_start in ( Maurice Darville à sa sœur ): 41 words out (the fifth edition's title page (the epigraph is kept once)),,
+fr-around-the-world-in-eighty-days,works-fr.jsonl.gz,fr-around-the-world-in-eighty-days.json.gz,71675,70658,70713,0.9792,0.9800,0.9933,0.9934,37,37,rebuilt and cleaned,sort_key_warning 32,,,
+fr-arsene-lupin-gentleman-burglar,works-fr.jsonl.gz,fr-arsene-lupin-gentleman-burglar.json.gz,58964,58925,58928,0.9961,0.9994,0.9968,1.0000,11,10,rebuilt and fixed by hand,,"removed Préface (Jules Claretie's preface, not Leblanc's)",AQ;BL;CI;ER;FR;GF;GP;MF;MQ;MX;NC;PF;PM;RE;SO;SS;TF;WF;YT,2041: CI; 2042: AQ ER MX SO SS; unknown (dates missing): BL FR GF GP MF MQ NC PF PM RE TF WF YT
+fr-atala,works-fr.jsonl.gz,fr-atala.json.gz,24705,24708,24708,0.9998,0.9998,0.9997,0.9997,2,2,kept,,,,
+fr-aurelia,works-fr.jsonl.gz,fr-aurelia.json.gz,32088,32069,32070,0.9985,0.9988,0.9991,0.9994,5,4,rebuilt and fixed by hand,,"removed Préface (a modern editor's preface, not Nerval's)",,
+fr-bruges-la-morte,works-fr.jsonl.gz,fr-bruges-la-morte.json.gz,21771,21723,21723,0.9950,0.9950,0.9972,0.9972,16,16,kept,,,,
+fr-caliste-or-letters-written-from-lausanne,works-fr.jsonl.gz,fr-caliste-or-letters-written-from-lausanne.json.gz,107301,92135,92026,0.8532,0.8549,0.9936,0.9968,35,28,rebuilt and fixed by hand,,"removed Avertissement (Sainte-Beuve's edition notes and the critical essays and letters added after the novel) | removed Jugement (Sainte-Beuve's edition notes and the critical essays and letters added after the novel) | removed Benjamin Constant (partie 1), Benjamin Constant (partie 2) (Sainte-Beuve's edition notes and the critical essays and letters added after the novel) | removed Lettres à Benjamin Constant (Sainte-Beuve's edition notes and the critical essays and letters added after the novel) | removed Lettres de madame de Staël (Sainte-Beuve's edition notes and the critical essays and letters added after the novel) | removed Le Barbet (Sainte-Beuve's edition notes and the critical essays and letters added after the novel)",,
+fr-candide,works-fr.jsonl.gz,fr-candide.json.gz,33833,33285,33285,0.9734,0.9802,0.9895,0.9963,31,31,rebuilt and fixed by hand,,"trim_start in Beuchot 1829: 54 words out (Beuchot's collected-works title page) | renamed Beuchot 1829 to Candide, ou l’Optimisme",,
+fr-captain-fracasse,works-fr.jsonl.gz,fr-captain-fracasse.json.gz,198299,198152,198152,0.9985,0.9985,0.9993,0.9993,24,24,kept,,,,
+fr-carmen,works-fr.jsonl.gz,fr-carmen.json.gz,71207,71232,71232,0.9979,0.9981,0.9975,0.9978,24,24,rebuilt,,,,
+fr-carrot-top,works-fr.jsonl.gz,fr-carrot-top.json.gz,35118,34977,34977,0.9949,0.9952,0.9989,0.9992,49,49,rebuilt,,,,
+fr-cheri,works-fr.jsonl.gz,fr-cheri.json.gz,40842,40819,40819,0.9893,0.9994,0.9899,1.0000,12,12,rebuilt,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;RU;SO;SS;TF;VC;WF;WS;YT,2029: RU; 2030: GT HN VC WS; 2033: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2035: CO ES GN GQ; 2054: CI; 2055: AQ ER MX SO SS
+fr-claudine-at-school,works-fr.jsonl.gz,fr-claudine-at-school.json.gz,78371,78361,78371,0.9792,0.9941,0.9793,0.9941,7,7,rebuilt,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;RU;SO;SS;TF;VC;WF;WS;YT,2029: RU; 2030: GT HN VC WS; 2033: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2035: CO ES GN GQ; 2054: CI; 2055: AQ ER MX SO SS
+fr-corinne-or-italy,works-fr.jsonl.gz,fr-corinne-or-italy.json.gz,187002,186901,186901,0.9994,0.9994,1.0000,1.0000,20,20,kept,,,,
+fr-cruel-tales,works-fr.jsonl.gz,fr-cruel-tales.json.gz,77145,77056,77067,0.9969,0.9988,0.9980,0.9999,28,28,rebuilt,,,,
+fr-dangerous-liaisons,works-fr.jsonl.gz,fr-dangerous-liaisons.json.gz,145340,144062,144060,0.9896,0.9897,0.9984,0.9985,178,178,rebuilt,,,,
+fr-daughters-of-fire,works-fr.jsonl.gz,fr-daughters-of-fire.json.gz,81332,81263,81264,0.9976,0.9977,0.9985,0.9985,10,10,rebuilt,,,,
+fr-declaration-of-the-rights-of-woman,works-fr.jsonl.gz,fr-declaration-of-the-rights-of-woman.json.gz,930,930,930,1.0000,1.0000,1.0000,1.0000,1,1,kept,,,,
+fr-emile-nelligan-and-his-work,works-fr.jsonl.gz,fr-emile-nelligan-and-his-work.json.gz,23146,22814,22814,0.9824,0.9824,0.9967,0.9967,107,106,kept and fixed by hand,,"removed Préface (Louis Dantin's preface, not Nelligan's)",AQ;BL;CI;ER;FR;GF;GP;MF;MQ;MX;NC;PF;PM;RE;SO;SS;TF;WF;YT,2041: CI; 2042: AQ ER MX SO SS; unknown (dates missing): BL FR GF GP MF MQ NC PF PM RE TF WF YT
+fr-eugenie-grandet,works-fr.jsonl.gz,fr-eugenie-grandet.json.gz,66664,66674,66674,0.9998,0.9998,0.9997,0.9997,4,4,kept,,,,
+fr-fairy-tales,works-fr.jsonl.gz,fr-fairy-tales.json.gz,147344,147286,147286,0.9993,0.9993,0.9997,0.9997,17,17,kept,,,,
+fr-friend-fritz,works-fr.jsonl.gz,fr-friend-fritz.json.gz,66094,66048,66050,0.9981,0.9983,0.9988,0.9990,18,18,rebuilt,,,,
+fr-gargantua,works-fr.jsonl.gz,fr-gargantua.json.gz,42355,42163,42163,0.9778,0.9778,0.9822,0.9822,57,57,kept,,,,
+fr-germinal,works-fr.jsonl.gz,fr-germinal.json.gz,175820,175749,175752,0.9984,0.9985,0.9988,0.9989,40,40,rebuilt,,,,
+fr-germinie-lacerteux,works-fr.jsonl.gz,fr-germinie-lacerteux.json.gz,69753,69670,69672,0.9914,0.9988,0.9926,0.9999,71,71,rebuilt,,,,
+fr-imaginary-lives,works-fr.jsonl.gz,fr-imaginary-lives.json.gz,31469,31426,31426,0.9981,0.9984,0.9994,0.9998,23,23,rebuilt,,,,
+fr-impressions-of-africa,works-fr.jsonl.gz,fr-impressions-of-africa.json.gz,85369,85331,85340,0.9972,0.9981,0.9977,0.9985,26,26,rebuilt,,,AQ;CI;ER;MX;SO;SS,2033: CI; 2034: AQ ER MX SO SS
+fr-jean-rivard-settler,works-fr.jsonl.gz,fr-jean-rivard-settler.json.gz,55237,54927,54990,0.9922,0.9938,0.9978,0.9982,26,26,rebuilt,,,,
+fr-journey-around-my-room,works-fr.jsonl.gz,fr-journey-around-my-room.json.gz,19598,19602,19604,0.9993,0.9996,0.9991,0.9993,2,2,rebuilt,,,,
+fr-journey-to-the-centre-of-the-earth,works-fr.jsonl.gz,fr-journey-to-the-centre-of-the-earth.json.gz,71529,71055,71111,0.9864,0.9877,0.9929,0.9935,45,45,rebuilt and cleaned,sort_key_warning 27,,,
+fr-julie-or-the-new-heloise,works-fr.jsonl.gz,fr-julie-or-the-new-heloise.json.gz,308193,294893,308229,0.9565,0.9997,0.9996,0.9996,19,22,rebuilt,,,,
+fr-les-miserables,works-fr.jsonl.gz,fr-les-miserables.json.gz,527609,523251,523620,0.9883,0.9897,0.9965,0.9973,354,355,rebuilt,,,,
+fr-letters-from-my-windmill,works-fr.jsonl.gz,fr-letters-from-my-windmill.json.gz,49499,49402,49406,0.9972,0.9978,0.9992,0.9997,25,25,rebuilt,,,,
+fr-little-fadette,works-fr.jsonl.gz,fr-little-fadette.json.gz,65181,65081,65081,0.9960,0.9960,0.9975,0.9975,41,41,kept,,,,
+fr-lorenzaccio,works-fr.jsonl.gz,fr-lorenzaccio.json.gz,42106,37146,41795,0.8814,0.9919,0.9991,0.9993,7,7,rebuilt,,,,
+fr-madame-bovary,works-fr.jsonl.gz,fr-madame-bovary.json.gz,173486,164167,164250,0.9362,0.9450,0.9893,0.9981,49,36,rebuilt and cleaned and fixed by hand,empty_chapter 1,"removed L’écriture de Madame Bovary (the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel) | removed Scénario (the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel) | removed Le manuscrit de Madame Bovary (the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel) | removed Les dernières corrections (the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel) | removed Publication de Madame Bovary dans la Revue de Paris (the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel) | removed Les poursuites (the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel) | removed Madame Bovary et les auteurs contemporains (the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel) | removed La presse et la mort de Flaubert (the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel) | removed Opinion de la critique actuelle (the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel) | removed Réquisitoire (the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel) | removed Plaidoirie (partie 1), Plaidoirie (partie 2) (the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel) | removed Jugement (the Conard edition's notes, press cuttings and trial papers, not Flaubert's novel) | renamed 1 to Première partie, I | renamed 2 to Première partie, II | renamed 3 to Première partie, III | renamed 4 to Première partie, IV | renamed 5 to Première partie, V | renamed 6 to Première partie, VI | renamed 7 to Première partie, VII | renamed 8 to Première partie, VIII | renamed 9 to Première partie, IX | renamed 01 to Deuxième partie, I | renamed 02 to Deuxième partie, II | renamed 03 to Deuxième partie, III | renamed 04 to Deuxième partie, IV | renamed 05 to Deuxième partie, V | renamed 06 to Deuxième partie, VI | renamed 07 to Deuxième partie, VII | renamed 08 to Deuxième partie, VIII | renamed 09 to Deuxième partie, IX | renamed 10 to Deuxième partie, X | renamed 11 to Deuxième partie, XI | renamed 12 to Deuxième partie, XII | renamed 13 to Deuxième partie, XIII | renamed 14 to Deuxième partie, XIV | renamed 15 to Deuxième partie, XV | renamed 01 to Troisième partie, I | renamed 02 to Troisième partie, II | renamed 03 to Troisième partie, III | renamed 04 to Troisième partie, IV | renamed 05 to Troisième partie, V | renamed 06 to Troisième partie, VI | renamed 07 to Troisième partie, VII | renamed 08 to Troisième partie, VIII | renamed 09 to Troisième partie, IX | renamed 10 to Troisième partie, X | renamed 11 to Troisième partie, XI",,
+fr-manon-lescaut,works-fr.jsonl.gz,fr-manon-lescaut.json.gz,78484,70207,70207,0.8941,0.8941,0.9995,0.9996,6,5,rebuilt and fixed by hand,,removed Sur le roman de Prévost (a critic's essay printed after the novel),,
+fr-maria-chapdelaine,works-fr.jsonl.gz,fr-maria-chapdelaine.json.gz,57090,56628,56631,0.9905,0.9907,0.9986,0.9988,18,16,rebuilt and fixed by hand,,"removed Préface canadienne (Louvigny de Montigny's preface, not Hémon's) | removed Préface française (Émile Boutroux's preface, not Hémon's)",,
+fr-monsieur-venus,works-fr.jsonl.gz,fr-monsieur-venus.json.gz,44316,41625,41625,0.9289,0.9379,0.9890,0.9986,16,16,rebuilt,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;RU;SO;SS;TF;VC;WF;WS;YT,2028: RU; 2029: GT HN VC WS; 2032: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2034: CO ES GN GQ; 2053: CI; 2054: AQ ER MX SO SS
+fr-my-friend-from-limousin,works-fr.jsonl.gz,fr-my-friend-from-limousin.json.gz,67210,67174,67178,0.9970,0.9991,0.9975,0.9996,8,8,rebuilt,,,AQ;BL;CI;ER;FR;GF;GP;MF;MQ;MX;NC;PF;PM;RE;SO;SS;TF;WF;YT,2044: CI; 2045: AQ ER MX SO SS; unknown (dates missing): BL FR GF GP MF MQ NC PF PM RE TF WF YT
+fr-ourika,works-fr.jsonl.gz,fr-ourika.json.gz,11838,11838,11838,1.0000,1.0000,1.0000,1.0000,1,1,kept,,,,
+fr-pantagruel,works-fr.jsonl.gz,fr-pantagruel.json.gz,37396,37200,37200,0.9888,0.9888,0.9940,0.9940,3,3,kept,,,,
+fr-paul-and-virginia,works-fr.jsonl.gz,fr-paul-and-virginia.json.gz,64601,63946,63946,0.9891,0.9891,0.9992,0.9992,5,5,kept,,,,
+fr-pelleas-and-melisande,works-fr.jsonl.gz,fr-pelleas-and-melisande.json.gz,10612,10506,10499,0.9853,0.9880,0.9952,0.9987,5,5,rebuilt,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;MF;MQ;MX;NC;PF;PM;RE;SO;SS;TF;WF;YT,2028: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2030: CO ES GN GQ; 2049: CI; 2050: AQ ER MX SO SS
+fr-perceval-the-story-of-the-grail,works-fr.jsonl.gz,fr-perceval-the-story-of-the-grail.json.gz,53557,53576,53576,0.9998,0.9998,0.9994,0.9994,4,4,kept,,,,
+fr-persian-letters,works-fr.jsonl.gz,fr-persian-letters.json.gz,101295,94452,94458,0.9281,0.9289,0.9953,0.9962,164,163,rebuilt and fixed by hand,,"removed Préface de l’éditeur (André Lefèvre's preface, not Montesquieu's)",,
+fr-ruy-blas,works-fr.jsonl.gz,fr-ruy-blas.json.gz,33985,34250,33792,0.8910,0.9938,0.8841,0.9994,7,8,rebuilt,,,,
+fr-sophie-s-misfortunes,works-fr.jsonl.gz,fr-sophie-s-misfortunes.json.gz,35916,35612,35746,0.9892,0.9928,0.9976,0.9975,22,23,rebuilt,,,,
+fr-steles,works-fr.jsonl.gz,fr-steles.json.gz,11055,11025,11025,0.9736,0.9736,0.9762,0.9762,71,69,kept and cleaned,empty_chapter 2,,,
+fr-studies-and-preludes,works-fr.jsonl.gz,fr-studies-and-preludes.json.gz,4957,4937,4936,0.9685,0.9691,0.9725,0.9733,38,38,rebuilt,,,,
+fr-tales-of-mother-goose,works-fr.jsonl.gz,fr-tales-of-mother-goose.json.gz,18419,18245,18366,0.9793,0.9926,0.9887,0.9954,11,11,rebuilt,,,,
+fr-tartarin-of-tarascon,works-fr.jsonl.gz,fr-tartarin-of-tarascon.json.gz,28715,28329,28327,0.9812,0.9815,0.9945,0.9950,34,34,rebuilt,,,,
+fr-tartuffe,works-fr.jsonl.gz,fr-tartuffe.json.gz,33777,33398,33344,0.8267,0.8483,0.8361,0.8593,15,15,rebuilt,,,,
+fr-tears,works-fr.jsonl.gz,fr-tears.json.gz,26351,26228,26173,0.9917,0.9918,0.9963,0.9986,67,66,rebuilt and fixed by hand,,"removed Préface (Alexandre Dumas's preface, not Desbordes-Valmore's)",,
+fr-terror-on-the-mountain,works-fr.jsonl.gz,fr-terror-on-the-mountain.json.gz,52541,52481,52481,0.9977,0.9977,0.9989,0.9989,16,16,kept,,,AQ;CI;CO;ER;ES;GN;GQ;MX;SO;SS,2028: CO ES GN GQ; 2047: CI; 2048: AQ ER MX SO SS
+fr-the-afternoon-of-a-faun,works-fr.jsonl.gz,fr-the-afternoon-of-a-faun.json.gz,1017,1033,1012,0.9774,0.9853,0.9622,0.9901,1,1,rebuilt and fixed by hand,,trim_start in L'Après-midi d'un faune: 26 words out (the printed edition's title page and imprint) | trim_end in L'Après-midi d'un faune: 15 words out (the printer's colophon and price),,
+fr-the-blue-bird,works-fr.jsonl.gz,fr-the-blue-bird.json.gz,27708,27604,27623,0.9936,0.9958,0.9974,0.9988,8,8,rebuilt,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;MF;MQ;MX;NC;PF;PM;RE;SO;SS;TF;WF;YT,2028: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2030: CO ES GN GQ; 2049: CI; 2050: AQ ER MX SO SS
+fr-the-canadians-of-old,works-fr.jsonl.gz,fr-the-canadians-of-old.json.gz,121982,94656,94736,0.7754,0.7760,0.9992,0.9992,18,19,rebuilt,,,,
+fr-the-characters,works-fr.jsonl.gz,fr-the-characters.json.gz,153765,150026,150024,0.9750,0.9751,0.9993,0.9994,33,33,rebuilt, | check by hand: 12 scan pages not transcluded,,,
+fr-the-child,works-fr.jsonl.gz,fr-the-child.json.gz,90071,89897,89937,0.9967,0.9972,0.9987,0.9987,25,26,rebuilt,,,,
+fr-the-contemplations,works-fr.jsonl.gz,fr-the-contemplations.json.gz,90453,90032,89940,0.9837,0.9846,0.9883,0.9902,162,160,rebuilt and cleaned,empty_chapter 2,,,
+fr-the-count-of-monte-cristo,works-fr.jsonl.gz,fr-the-count-of-monte-cristo.json.gz,493336,492509,492546,0.9966,0.9972,0.9983,0.9988,117,117,rebuilt,,,,
+fr-the-counterfeiters,works-fr.jsonl.gz,fr-the-counterfeiters.json.gz,120009,119590,119609,0.9947,0.9952,0.9982,0.9986,43,44,rebuilt,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;SO;SS;TF;VC;WF;WS;YT,2027: GT HN VC WS; 2030: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2032: CO ES GN GQ; 2051: CI; 2052: AQ ER MX SO SS
+fr-the-devil-in-the-flesh,works-fr.jsonl.gz,fr-the-devil-in-the-flesh.json.gz,32535,32544,32544,0.9999,0.9999,0.9996,0.9996,2,2,kept,,,,
+fr-the-devil-s-pool,works-fr.jsonl.gz,fr-the-devil-s-pool.json.gz,40113,29487,39965,0.7333,0.9938,0.9975,0.9975,19,22,rebuilt and cleaned,editor_chapter 1,,,
+fr-the-diary-of-a-chambermaid,works-fr.jsonl.gz,fr-the-diary-of-a-chambermaid.json.gz,115452,115400,115400,0.9954,0.9990,0.9958,0.9994,18,18,rebuilt,,,,
+fr-the-drinking-den,works-fr.jsonl.gz,fr-the-drinking-den.json.gz,167889,167808,167865,0.9989,0.9995,0.9994,0.9996,13,13,rebuilt,,,,
+fr-the-dupe,works-fr.jsonl.gz,fr-the-dupe.json.gz,33509,33509,33509,1.0000,1.0000,1.0000,1.0000,4,4,kept,,,,
+fr-the-flying-canoe,works-fr.jsonl.gz,fr-the-flying-canoe.json.gz,17828,17811,17811,0.9987,0.9987,0.9996,0.9996,5,5,kept,,,,
+fr-the-game-of-love-and-chance,works-fr.jsonl.gz,fr-the-game-of-love-and-chance.json.gz,16305,16276,16276,0.9975,0.9979,0.9993,0.9996,4,4,rebuilt,,,,
+fr-the-gods-will-have-blood,works-fr.jsonl.gz,fr-the-gods-will-have-blood.json.gz,71481,71441,71441,0.9975,0.9975,0.9980,0.9980,29,29,kept,,,,
+fr-the-heptameron,works-fr.jsonl.gz,fr-the-heptameron.json.gz,326891,294559,294551,0.8937,0.8996,0.9917,0.9984,111,105,rebuilt and fixed by hand,,"removed Avertissement (Montaiglon's edition material, Sainte-Marthe's funeral oration and Brantôme, not Marguerite's text) | removed Oraison funèbre (partie 1), Oraison funèbre (partie 2), Oraison funèbre (partie 3) (Montaiglon's edition material, Sainte-Marthe's funeral oration and Brantôme, not Marguerite's text) | removed Extraits de Brantôme (Montaiglon's edition material, Sainte-Marthe's funeral oration and Brantôme, not Marguerite's text) | removed Indication de quelques portraits (Montaiglon's edition material, Sainte-Marthe's funeral oration and Brantôme, not Marguerite's text)",,
+fr-the-imaginary-invalid,works-fr.jsonl.gz,fr-the-imaginary-invalid.json.gz,24027,21841,23070,0.9080,0.9592,0.9989,0.9990,5,5,rebuilt,,,,
+fr-the-immoralist,works-fr.jsonl.gz,fr-the-immoralist.json.gz,41240,41170,41170,0.9979,0.9979,0.9996,0.9996,15,15,kept,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;SO;SS;TF;VC;WF;WS;YT,2027: GT HN VC WS; 2030: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2032: CO ES GN GQ; 2051: CI; 2052: AQ ER MX SO SS
+fr-the-innumerable-heart,works-fr.jsonl.gz,fr-the-innumerable-heart.json.gz,13133,12982,12982,0.9877,0.9877,0.9992,0.9992,59,59,kept,,,AQ;CI;ER;MX;SO;SS,2033: CI; 2034: AQ ER MX SO SS
+fr-the-ladies-paradise,works-fr.jsonl.gz,fr-the-ladies-paradise.json.gz,157425,157371,157371,0.9993,0.9993,0.9996,0.9997,14,14,kept,,,,
+fr-the-lady-of-the-camellias,works-fr.jsonl.gz,fr-the-lady-of-the-camellias.json.gz,74000,73943,73943,0.9985,0.9992,0.9992,1.0000,28,27,rebuilt and fixed by hand,,"removed Préface (Jules Janin's preface, not Dumas fils's)",,
+fr-the-legend-of-a-people,works-fr.jsonl.gz,fr-the-legend-of-a-people.json.gz,37999,37875,37995,0.9880,0.9914,0.9912,0.9915,50,50,rebuilt and fixed by hand,,"removed Préface (Jules Claretie's preface, not Fréchette's)",,
+fr-the-legend-of-thyl-ulenspiegel,works-fr.jsonl.gz,fr-the-legend-of-thyl-ulenspiegel.json.gz,165720,152863,165659,0.9204,0.9991,0.9978,0.9995,13,13,rebuilt and fixed by hand,,trim_end in Livre 5: 12 words out (the printer's line),,
+fr-the-misanthrope,works-fr.jsonl.gz,fr-the-misanthrope.json.gz,17827,17629,17629,0.7688,0.7688,0.7775,0.7775,5,5,kept,,,,
+fr-the-miser,works-fr.jsonl.gz,fr-the-miser.json.gz,22993,22865,22865,0.9927,0.9927,0.9983,0.9983,6,6,kept,,,,
+fr-the-mysteries-of-paris,works-fr.jsonl.gz,fr-the-mysteries-of-paris.json.gz,600184,595030,595038,0.9899,0.9903,0.9985,0.9989,170,170,rebuilt,,,,
+fr-the-other-world-comical-history-of-the-states-and-,works-fr.jsonl.gz,fr-the-other-world-comical-history-of-the-states-and-.json.gz,43569,43582,43584,0.9983,0.9995,0.9980,0.9992,3,3,rebuilt,,,,
+fr-the-phantom-of-the-opera,works-fr.jsonl.gz,fr-the-phantom-of-the-opera.json.gz,106401,106115,106121,0.9917,0.9959,0.9944,0.9985,29,29,rebuilt,,,AQ;CI;ER;MX;SO;SS,2027: CI; 2028: AQ ER MX SO SS
+fr-the-portal-of-the-mystery-of-hope,works-fr.jsonl.gz,fr-the-portal-of-the-mystery-of-hope.json.gz,36777,36786,36786,0.9996,0.9996,0.9993,0.9993,3,3,kept,,,,
+fr-the-princess-of-cleves,works-fr.jsonl.gz,fr-the-princess-of-cleves.json.gz,61323,61320,61320,0.9995,0.9995,0.9995,0.9995,5,5,kept,,,,
+fr-the-red-and-the-black,works-fr.jsonl.gz,fr-the-red-and-the-black.json.gz,182548,181181,182034,0.9892,0.9947,0.9967,0.9975,75,75,rebuilt,,,,
+fr-the-regrets,works-fr.jsonl.gz,fr-the-regrets.json.gz,25360,25367,25367,0.9997,0.9997,0.9994,0.9994,3,3,kept,,,,
+fr-the-she-devils,works-fr.jsonl.gz,fr-the-she-devils.json.gz,104525,104476,104496,0.9947,0.9991,0.9952,0.9994,13,12,rebuilt and fixed by hand,,removed Avertissement (the publisher's note on the reprint),,
+fr-the-songs-of-bilitis,works-fr.jsonl.gz,fr-the-songs-of-bilitis.json.gz,21067,21084,21080,0.9987,0.9994,0.9979,0.9988,2,2,rebuilt,,,,
+fr-the-testament,works-fr.jsonl.gz,fr-the-testament.json.gz,12533,12535,12535,1.0000,1.0000,0.9998,0.9998,1,1,kept,,,,
+fr-the-theatrical-illusion,works-fr.jsonl.gz,fr-the-theatrical-illusion.json.gz,17013,17264,16996,0.9784,0.9970,0.9642,0.9980,8,8,rebuilt,,,,
+fr-the-trophies,works-fr.jsonl.gz,fr-the-trophies.json.gz,22610,22386,22386,0.9718,0.9718,0.9815,0.9815,123,123,kept,,,,
+fr-the-wanderer,works-fr.jsonl.gz,fr-the-wanderer.json.gz,68166,67738,67738,0.9912,0.9912,0.9974,0.9974,46,46,kept,,,,
+fr-the-war-of-the-buttons,works-fr.jsonl.gz,fr-the-war-of-the-buttons.json.gz,73343,73242,73243,0.9961,0.9963,0.9974,0.9977,27,27,rebuilt,,,,
+fr-thoughts,works-fr.jsonl.gz,fr-thoughts.json.gz,206056,192689,194106,0.9309,0.9399,0.9955,0.9978,40,16,rebuilt and cleaned and fixed by hand,editor_chapter 1,"removed Avertissement (Brunschvicg's editorial note and contents list) | removed I, I (Brunschvicg's introduction and the papers he printed with it, not Pascal's text) | removed II-1, II-1 (Brunschvicg's introduction and the papers he printed with it, not Pascal's text) | removed II-2, II-2 (Brunschvicg's introduction and the papers he printed with it, not Pascal's text) | removed II-3 (Brunschvicg's introduction and the papers he printed with it, not Pascal's text) | removed II-4 (Brunschvicg's introduction and the papers he printed with it, not Pascal's text) | removed II-5 (Brunschvicg's introduction and the papers he printed with it, not Pascal's text) | removed II-6 (Brunschvicg's introduction and the papers he printed with it, not Pascal's text) | removed II-7 (Brunschvicg's introduction and the papers he printed with it, not Pascal's text) | removed III-1, III-1 (Brunschvicg's introduction and the papers he printed with it, not Pascal's text) | removed III-2, III-2 (Brunschvicg's introduction and the papers he printed with it, not Pascal's text) | removed III-3 (Brunschvicg's introduction and the papers he printed with it, not Pascal's text) | removed III-4 (Brunschvicg's introduction and the papers he printed with it, not Pascal's text) | removed IV-1 (Brunschvicg's introduction and the papers he printed with it, not Pascal's text) | removed IV-2 (Brunschvicg's introduction and the papers he printed with it, not Pascal's text) | removed IV-3 (Brunschvicg's introduction and the papers he printed with it, not Pascal's text) | removed V (Brunschvicg's introduction and the papers he printed with it, not Pascal's text) | removed VI (Brunschvicg's introduction and the papers he printed with it, not Pascal's text)",,
+fr-twenty-thousand-leagues-under-the-seas,works-fr.jsonl.gz,fr-twenty-thousand-leagues-under-the-seas.json.gz,147399,146465,146472,0.9899,0.9902,0.9962,0.9965,47,47,rebuilt,,,,
+fr-works-sonnets-and-elegies,works-fr.jsonl.gz,fr-works-sonnets-and-elegies.json.gz,74837,67803,67958,0.8999,0.9067,0.9933,0.9985,26,26,rebuilt,,,,
+fr-yellow-loves,works-fr.jsonl.gz,fr-yellow-loves.json.gz,29127,29411,29411,0.9948,0.9948,0.9852,0.9852,11,11,kept,,,,
+fr-zadig,works-fr.jsonl.gz,fr-zadig.json.gz,27673,27547,27547,0.9925,0.9925,0.9971,0.9971,22,22,kept,,,,
+en-nineteen-eighty-four,works-hidden.jsonl.gz,en-nineteen-eighty-four.html.gz,,,,,,,,24,24,source read by hand,,,AQ;AS;CI;CO;ER;ES;GN;GQ;GU;MP;MX;PR;SO;SS;UM;US;VI,2031: CO ES GN GQ; 2045: AS GU MP PR UM US VI; 2050: CI; 2051: AQ ER MX SO SS
+en-animal-farm,works-hidden.jsonl.gz,en-animal-farm.html.gz,,,,,,,,10,10,source read by hand,,,AQ;AS;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GU;MF;MP;MQ;MX;NC;PF;PM;PR;RE;SO;SS;TF;UM;US;VI;WF;YT,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2041: AS GU MP PR UM US VI; 2050: CI; 2051: AQ ER MX SO SS
+en-burmese-days,works-hidden.jsonl.gz,en-burmese-days.html.gz,,,,,,,,25,25,source read by hand,,,AQ;AS;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GU;MF;MP;MQ;MX;NC;PF;PM;PR;RE;SO;SS;TF;UM;US;VI;WF;YT,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2030: AS GU MP PR UM US VI; 2031: CO ES GN GQ; 2050: CI; 2051: AQ ER MX SO SS
+en-a-clergymans-daughter,works-hidden.jsonl.gz,en-a-clergymans-daughter.html.gz,,,,,,,,8,8,source read by hand,,,AQ;AS;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GU;MF;MP;MQ;MX;NC;PF;PM;PR;RE;SO;SS;TF;UM;US;VI;WF;YT,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: AS CO ES GN GQ GU MP PR UM US VI; 2050: CI; 2051: AQ ER MX SO SS
+en-keep-the-aspidistra-flying,works-hidden.jsonl.gz,en-keep-the-aspidistra-flying.html.gz,,,,,,,,12,12,source read by hand,,,AQ;AS;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GU;MF;MP;MQ;MX;NC;PF;PM;PR;RE;SO;SS;TF;UM;US;VI;WF;YT,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2032: AS GU MP PR UM US VI; 2050: CI; 2051: AQ ER MX SO SS
+en-coming-up-for-air,works-hidden.jsonl.gz,en-coming-up-for-air.html.gz,,,,,,,,23,23,source read by hand,,,AQ;AS;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GU;MF;MP;MQ;MX;NC;PF;PM;PR;RE;SO;SS;TF;UM;US;VI;WF;YT,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2035: AS GU MP PR UM US VI; 2050: CI; 2051: AQ ER MX SO SS
+en-down-and-out-in-paris-and-london,works-hidden.jsonl.gz,en-down-and-out-in-paris-and-london.html.gz,,,,,,,,38,38,source read by hand,,,AQ;AS;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GU;MF;MP;MQ;MX;NC;PF;PM;PR;RE;SO;SS;TF;UM;US;VI;WF;YT,2029: AS BL FR GF GP GU MF MP MQ NC PF PM PR RE TF UM US VI WF YT; 2031: CO ES GN GQ; 2050: CI; 2051: AQ ER MX SO SS
+en-the-road-to-wigan-pier,works-hidden.jsonl.gz,en-the-road-to-wigan-pier.html.gz,,,,,,,,13,13,source read by hand,,,AQ;AS;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GU;MF;MP;MQ;MX;NC;PF;PM;PR;RE;SO;SS;TF;UM;US;VI;WF;YT,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2033: AS GU MP PR UM US VI; 2050: CI; 2051: AQ ER MX SO SS
+en-homage-to-catalonia,works-hidden.jsonl.gz,en-homage-to-catalonia.html.gz,,,,,,,,14,14,source read by hand,,,AQ;AS;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GU;MF;MP;MQ;MX;NC;PF;PM;PR;RE;SO;SS;TF;UM;US;VI;WF;YT,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2034: AS GU MP PR UM US VI; 2050: CI; 2051: AQ ER MX SO SS
+en-peter-and-wendy,works-hidden.jsonl.gz,en-peter-and-wendy.xhtml.gz,47558,47558,47558,1.0000,1.0000,1.0000,1.0000,17,17,kept,,,AQ;CI;ER;GB;GG;IM;JE;MX;SO;SS,2037: CI; 2038: AQ ER MX SO SS
+it-a-life,works-it.jsonl.gz,it-a-life.json.gz,115477,106031,115349,0.9175,0.9981,0.9992,0.9993,21,21,rebuilt,,,AQ;CI;ER;MX;SO;SS,2028: CI; 2029: AQ ER MX SO SS
+it-a-provincial-marriage,works-it.jsonl.gz,it-a-provincial-marriage.json.gz,26425,26428,26428,0.9996,0.9996,0.9995,0.9995,2,2,kept,,,,
+it-alcyone,works-it.jsonl.gz,it-alcyone.json.gz,34821,34226,34800,0.9755,0.9921,0.9925,0.9927,64,64,rebuilt,,,AQ;CI;ER;MX;SO;SS,2038: CI; 2039: AQ ER MX SO SS
+it-aminta,works-it.jsonl.gz,it-aminta.json.gz,15070,15031,15025,0.9910,0.9918,0.9936,0.9947,17,17,rebuilt,,,,
+it-arcadia,works-it.jsonl.gz,it-arcadia.json.gz,62159,62038,62038,0.9954,0.9954,0.9974,0.9974,29,26,kept and fixed by hand,,"removed Agli editori (Portirelli's and Corniani's edition material, not Sannazaro's) | removed Elogio (Portirelli's and Corniani's edition material, not Sannazaro's) | removed Dichiarazione (Portirelli's and Corniani's edition material, not Sannazaro's)",,
+it-as-a-man-grows-older,works-it.jsonl.gz,it-as-a-man-grows-older.json.gz,67493,67448,67448,0.9993,0.9993,1.0000,1.0000,15,15,kept,,,AQ;CI;ER;MX;SO;SS,2028: CI; 2029: AQ ER MX SO SS
+it-ashes,works-it.jsonl.gz,it-ashes.json.gz,68813,62432,68710,0.9071,0.9983,0.9998,0.9998,16,17,rebuilt,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+it-barbarian-odes,works-it.jsonl.gz,it-barbarian-odes.json.gz,15199,14005,14584,0.9060,0.9443,0.9832,0.9842,57,57,rebuilt,,,,
+it-confessions-of-an-italian,works-it.jsonl.gz,it-confessions-of-an-italian.json.gz,340008,316514,340009,0.9303,0.9994,0.9994,0.9994,30,30,rebuilt,,,,
+it-dido-forsaken,works-it.jsonl.gz,it-dido-forsaken.json.gz,14120,14093,14093,0.9963,0.9963,0.9982,0.9982,7,6,kept and fixed by hand,,removed Varianti (the editor's list of variant readings),,
+it-elias-portolu,works-it.jsonl.gz,it-elias-portolu.json.gz,45583,45550,45550,0.9987,0.9987,0.9995,0.9995,10,10,kept,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+it-ettore-fieramosca,works-it.jsonl.gz,it-ettore-fieramosca.json.gz,91391,79722,91343,0.8711,0.9983,0.9986,0.9989,21,21,rebuilt,,,,
+it-fatality,works-it.jsonl.gz,it-fatality.json.gz,14057,14027,14027,0.9817,0.9817,0.9838,0.9838,62,61,kept and fixed by hand,,"removed Prefazione (Sofia Bisi Albini's preface, not Ada Negri's)",AQ;CI;ER;MX;SO;SS,2045: CI; 2046: AQ ER MX SO SS
+it-fosca,works-it.jsonl.gz,it-fosca.json.gz,57586,56638,57527,0.9792,0.9946,0.9956,0.9956,51,51,rebuilt,,,,
+it-giacinta,works-it.jsonl.gz,it-giacinta.json.gz,50721,50649,50649,0.9983,0.9983,0.9997,0.9997,49,49,kept,,,,
+it-gian-burrasca-s-diary,works-it.jsonl.gz,it-gian-burrasca-s-diary.json.gz,73972,68399,73701,0.9177,0.9895,0.9925,0.9931,104,104,rebuilt,,,,
+it-heart,works-it.jsonl.gz,it-heart.json.gz,83916,83136,83806,0.9852,0.9933,0.9944,0.9946,101,101,rebuilt,,,,
+it-henry-iv,works-it.jsonl.gz,it-henry-iv.json.gz,19606,19572,19572,0.9976,0.9976,0.9993,0.9993,4,4,kept,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+it-hymn-to-satan,works-it.jsonl.gz,it-hymn-to-satan.json.gz,644,639,639,0.9876,0.9876,0.9953,0.9953,1,1,kept,,,,
+it-jerusalem-delivered,works-it.jsonl.gz,it-jerusalem-delivered.json.gz,114661,114632,114628,0.9987,0.9987,0.9989,0.9990,20,20,kept,,,,
+it-life-in-the-fields,works-it.jsonl.gz,it-life-in-the-fields.json.gz,38632,35705,38617,0.9232,0.9986,0.9989,0.9990,9,9,rebuilt,,,,
+it-little-novels-of-sicily,works-it.jsonl.gz,it-little-novels-of-sicily.json.gz,38616,35844,38582,0.9270,0.9979,0.9987,0.9988,12,12,rebuilt,,,,
+it-little-useless-book,works-it.jsonl.gz,it-little-useless-book.json.gz,1662,1613,1613,0.9386,0.9386,0.9671,0.9671,8,8,kept,,,,
+it-malombra,works-it.jsonl.gz,it-malombra.json.gz,139633,132917,139495,0.9508,0.9980,0.9989,0.9990,27,27,rebuilt,,,,
+it-marco-visconti,works-it.jsonl.gz,it-marco-visconti.json.gz,83930,82424,83854,0.9799,0.9972,0.9978,0.9981,35,35,rebuilt, | check by hand: 1 scan pages not transcluded; 2 scan pages not transcluded; 3 scan pages not transcluded; 4 scan pages not transcluded; 5 scan pages not transcluded; 6 scan pages not transcluded,,,
+it-marianna-sirca,works-it.jsonl.gz,it-marianna-sirca.json.gz,53274,53227,53227,0.9991,0.9991,1.0000,1.0000,15,15,kept,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+it-mastro-don-gesualdo,works-it.jsonl.gz,it-mastro-don-gesualdo.json.gz,108381,106273,108349,0.9796,0.9987,0.9990,0.9990,21,21,rebuilt,,,,
+it-morgante,works-it.jsonl.gz,it-morgante.json.gz,202904,202789,202789,0.9986,0.9986,0.9992,0.9992,29,29,kept,,,,
+it-my-karst,works-it.jsonl.gz,it-my-karst.json.gz,28172,21215,28132,0.7529,0.9984,0.9998,0.9999,3,3,rebuilt,,,,
+it-my-prisons,works-it.jsonl.gz,it-my-prisons.json.gz,53570,53375,53638,0.9749,0.9798,0.9784,0.9785,99,99,rebuilt,,,,
+it-myricae,works-it.jsonl.gz,it-myricae.json.gz,20063,19567,19617,0.9292,0.9317,0.9527,0.9528,159,158,rebuilt and fixed by hand,,removed Nota bibliografica (the editor's bibliographical note),,
+it-myrrha,works-it.jsonl.gz,it-myrrha.json.gz,11445,11435,11435,0.9969,0.9969,0.9978,0.9978,7,7,kept,,,,
+it-new-rhymes,works-it.jsonl.gz,it-new-rhymes.json.gz,22108,18548,20009,0.8118,0.8767,0.9676,0.9686,101,105,rebuilt,,,,
+it-odes,works-it.jsonl.gz,it-odes.json.gz,14087,13967,13967,0.9801,0.9801,0.9885,0.9885,25,25,kept,,,,
+it-of-tombs,works-it.jsonl.gz,it-of-tombs.json.gz,7404,7350,7350,0.9901,0.9901,0.9974,0.9974,4,1,kept and cleaned and fixed by hand,previous_link 2,removed L'editore (the editor's note and the poems by Torti and Monti printed with Foscolo's) | removed Epistola sui sepolcri (Torti) (the editor's note and the poems by Torti and Monti printed with Foscolo's) | removed Versi (Monti) (the editor's note and the poems by Torti and Monti printed with Foscolo's),,
+it-on-humour,works-it.jsonl.gz,it-on-humour.json.gz,49496,44633,49443,0.9010,0.9983,0.9992,0.9994,9,9,rebuilt,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+it-once-upon-a-time,works-it.jsonl.gz,it-once-upon-a-time.json.gz,32851,31872,32816,0.9671,0.9966,0.9968,0.9976,21,21,rebuilt,,,,
+it-one-no-one-and-one-hundred-thousand,works-it.jsonl.gz,it-one-no-one-and-one-hundred-thousand.json.gz,46240,44490,46185,0.9612,0.9979,0.9990,0.9990,8,8,rebuilt,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+it-orlando-in-love,works-it.jsonl.gz,it-orlando-in-love.json.gz,243939,236396,243680,0.9671,0.9970,0.9980,0.9981,69,69,rebuilt,,,,
+it-orphic-songs,works-it.jsonl.gz,it-orphic-songs.json.gz,15729,15581,15649,0.9824,0.9870,0.9917,0.9920,30,30,rebuilt,,,AQ;CI;ER;MX;SO;SS,2032: CI; 2033: AQ ER MX SO SS
+it-penumbras,works-it.jsonl.gz,it-penumbras.json.gz,16927,16600,16792,0.9601,0.9718,0.9790,0.9796,56,56,rebuilt,,,,
+it-petrarch-s-songbook,works-it.jsonl.gz,it-petrarch-s-songbook.json.gz,59733,58282,58525,0.9271,0.9312,0.9502,0.9504,366,366,rebuilt,,,,
+it-poems,works-it.jsonl.gz,it-poems.json.gz,72325,67390,71604,0.9112,0.9694,0.9779,0.9792,195,195,rebuilt,,,,
+it-reeds-in-the-wind,works-it.jsonl.gz,it-reeds-in-the-wind.json.gz,60288,58295,60251,0.9667,0.9992,0.9998,0.9998,17,17,rebuilt,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+it-rhymes-803,works-it.jsonl.gz,it-rhymes-803.json.gz,38355,35218,37039,0.9025,0.9523,0.9829,0.9861,69,64,rebuilt and fixed by hand,,"removed Prefazione (Ercole Rivalta's edition essays, not Cavalcanti's) | removed I manoscritti delle Rime (Ercole Rivalta's edition essays, not Cavalcanti's) | removed Le Rime originali ed apocrife (Ercole Rivalta's edition essays, not Cavalcanti's) | removed La genealogia dei manoscritti (Ercole Rivalta's edition essays, not Cavalcanti's) | removed Riassunto estetico (Ercole Rivalta's edition essays, not Cavalcanti's)",,
+it-rhymes-817,works-it.jsonl.gz,it-rhymes-817.json.gz,47107,47155,47363,0.9702,0.9746,0.9692,0.9693,345,341,rebuilt and fixed by hand,,"removed A' leggitori (the editor's address, life of the poet, testimonies and list of editions) | removed La vita di Vittoria Colonna Marchesana di Pescara (the editor's address, life of the poet, testimonies and list of editions) | removed Testimonianze (the editor's address, life of the poet, testimonies and list of editions) | removed Catalogo delle principali edizioni delle Rime di Vittoria Colonna (the editor's address, life of the poet, testimonies and list of editions)",,
+it-rhymes-819,works-it.jsonl.gz,it-rhymes-819.json.gz,2830,2749,2749,0.9360,0.9360,0.9636,0.9636,13,13,kept,,,,
+it-rhymes,works-it.jsonl.gz,it-rhymes.json.gz,23516,23382,23382,0.9547,0.9547,0.9602,0.9602,118,118,kept,,,,
+it-right-you-are-if-you-think-so,works-it.jsonl.gz,it-right-you-are-if-you-think-so.json.gz,16507,12712,16493,0.7692,0.9984,0.9988,0.9992,4,4,rebuilt,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+it-satires,works-it.jsonl.gz,it-satires.json.gz,14422,14325,14327,0.9880,0.9913,0.9947,0.9978,7,7,rebuilt,,,,
+it-saul,works-it.jsonl.gz,it-saul.json.gz,12439,12429,12429,0.9972,0.9972,0.9980,0.9980,7,7,kept,,,,
+it-senso,works-it.jsonl.gz,it-senso.json.gz,59165,51633,59106,0.8713,0.9978,0.9984,0.9988,20,20,rebuilt,,,,
+it-shoot-the-notebooks-of-serafino-gubbio,works-it.jsonl.gz,it-shoot-the-notebooks-of-serafino-gubbio.json.gz,62370,60902,62306,0.9759,0.9984,0.9994,0.9994,7,7,rebuilt,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+it-six-characters-in-search-of-an-author,works-it.jsonl.gz,it-six-characters-in-search-of-an-author.json.gz,18797,18712,18712,0.9941,0.9941,0.9987,0.9987,4,4,kept,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+it-small-moral-works,works-it.jsonl.gz,it-small-moral-works.json.gz,81295,79561,80491,0.9739,0.9854,0.9952,0.9952,54,54,rebuilt,,,,
+it-songs-of-castelvecchio,works-it.jsonl.gz,it-songs-of-castelvecchio.json.gz,26112,22313,22388,0.8439,0.8472,0.9876,0.9881,67,67,rebuilt,,,,
+it-songs,works-it.jsonl.gz,it-songs.json.gz,47975,39395,42140,0.8102,0.8728,0.9866,0.9937,54,54,rebuilt,,,,
+it-sonnets,works-it.jsonl.gz,it-sonnets.json.gz,14665,14219,14219,0.8992,0.8992,0.9274,0.9274,130,130,kept,,,,
+it-stanzas-for-the-joust,works-it.jsonl.gz,it-stanzas-for-the-joust.json.gz,9825,9784,9784,0.9950,0.9950,0.9992,0.9992,2,2,kept,,,,
+it-story-of-a-blackcap,works-it.jsonl.gz,it-story-of-a-blackcap.json.gz,31423,29971,31070,0.9460,0.9809,0.9918,0.9921,50,50,rebuilt,,,,
+it-teresa,works-it.jsonl.gz,it-teresa.json.gz,53805,48621,53736,0.9024,0.9974,0.9986,0.9986,22,22,rebuilt,,,,
+it-the-adventures-of-pinocchio,works-it.jsonl.gz,it-the-adventures-of-pinocchio.json.gz,40821,40204,40560,0.9805,0.9892,0.9955,0.9956,36,36,rebuilt,,,,
+it-the-autobiography-of-benvenuto-cellini,works-it.jsonl.gz,it-the-autobiography-of-benvenuto-cellini.json.gz,163890,163373,163373,0.9880,0.9880,0.9911,0.9911,243,243,kept,,,,
+it-the-belly-of-naples,works-it.jsonl.gz,it-the-belly-of-naples.json.gz,14111,14001,14065,0.9919,0.9965,0.9997,0.9997,9,9,rebuilt,,,AQ;CI;ER;MX;SO;SS,2027: CI; 2028: AQ ER MX SO SS
+it-the-betrothed,works-it.jsonl.gz,it-the-betrothed.json.gz,222641,212192,222664,0.9521,0.9994,0.9990,0.9992,38,39,rebuilt,,,,
+it-the-black-corsair,works-it.jsonl.gz,it-the-black-corsair.json.gz,96434,92117,96310,0.9527,0.9962,0.9974,0.9975,36,36,rebuilt,,,,
+it-the-boors,works-it.jsonl.gz,it-the-boors.json.gz,24912,19610,19610,0.7855,0.7855,0.9979,0.9979,6,6,kept,,,,
+it-the-canticle-of-the-creatures,works-it.jsonl.gz,it-the-canticle-of-the-creatures.json.gz,272,267,267,0.9706,0.9706,0.9888,0.9888,1,1,kept,,,,
+it-the-child-of-pleasure,works-it.jsonl.gz,it-the-child-of-pleasure.json.gz,104485,99191,104430,0.9492,0.9994,0.9999,0.9999,17,17,rebuilt,,,AQ;CI;ER;MX;SO;SS,2038: CI; 2039: AQ ER MX SO SS
+it-the-chioggia-squabbles,works-it.jsonl.gz,it-the-chioggia-squabbles.json.gz,30579,17893,17892,0.5842,0.5844,0.9984,0.9987,5,5,rebuilt,,,,
+it-the-coffee-house,works-it.jsonl.gz,it-the-coffee-house.json.gz,22877,20609,20608,0.8991,0.8993,0.9980,0.9983,6,6,rebuilt,,,,
+it-the-colloquies,works-it.jsonl.gz,it-the-colloquies.json.gz,10857,10820,10820,0.9879,0.9879,0.9913,0.9913,24,24,kept,,,,
+it-the-column-of-infamy,works-it.jsonl.gz,it-the-column-of-infamy.json.gz,35424,22968,35407,0.6473,0.9984,0.9984,0.9989,7,8,rebuilt,,,,
+it-the-count-of-carmagnola,works-it.jsonl.gz,it-the-count-of-carmagnola.json.gz,22226,19998,22199,0.8938,0.9934,0.9934,0.9946,28,28,rebuilt,,,,
+it-the-daughter-of-jorio,works-it.jsonl.gz,it-the-daughter-of-jorio.json.gz,21880,5142,21864,0.2275,0.9991,0.9679,0.9998,4,4,rebuilt,,,AQ;CI;ER;MX;SO;SS,2038: CI; 2039: AQ ER MX SO SS
+it-the-day,works-it.jsonl.gz,it-the-day.json.gz,32029,31977,31983,0.9978,0.9980,0.9995,0.9994,7,7,rebuilt,,,,
+it-the-decameron,works-it.jsonl.gz,it-the-decameron.json.gz,286701,254850,254850,0.8866,0.8866,0.9975,0.9975,112,112,kept,,,,
+it-the-divine-comedy,works-it.jsonl.gz,it-the-divine-comedy.json.gz,106045,102954,105324,0.9671,0.9895,0.9962,0.9963,100,100,rebuilt,,,,
+it-the-elegy-of-lady-fiammetta,works-it.jsonl.gz,it-the-elegy-of-lady-fiammetta.json.gz,82993,70268,70268,0.8460,0.8460,0.9991,0.9991,11,11,kept,,,,
+it-the-facetious-nights,works-it.jsonl.gz,it-the-facetious-nights.json.gz,181196,173068,173081,0.9534,0.9535,0.9981,0.9982,80,78,rebuilt and fixed by hand,,"removed Prefazione (Giuseppe Rua's preface, not Straparola's) | removed Prefazione 2 (Giuseppe Rua's second preface, not Straparola's)",,
+it-the-fifth-of-may,works-it.jsonl.gz,it-the-fifth-of-may.json.gz,496,490,490,0.9819,0.9819,0.9939,0.9939,1,1,kept,,,,
+it-the-frenzy-of-orlando,works-it.jsonl.gz,it-the-frenzy-of-orlando.json.gz,293635,261135,293651,0.8873,0.9994,0.9977,0.9993,50,50,rebuilt,,,,
+it-the-house-by-the-medlar-tree,works-it.jsonl.gz,it-the-house-by-the-medlar-tree.json.gz,87281,74812,87246,0.8563,0.9987,0.9990,0.9991,16,16,rebuilt,,,,
+it-the-last-letters-of-jacopo-ortis,works-it.jsonl.gz,it-the-last-letters-of-jacopo-ortis.json.gz,49281,49261,49261,0.9988,0.9988,0.9992,0.9992,6,6,kept,,,,
+it-the-late-mattia-pascal,works-it.jsonl.gz,it-the-late-mattia-pascal.json.gz,75994,68899,75912,0.9063,0.9988,0.9997,0.9998,19,19,rebuilt,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+it-the-little-child,works-it.jsonl.gz,it-the-little-child.json.gz,88143,84066,84985,0.9516,0.9620,0.9978,0.9978,117,117,rebuilt,,,,
+it-the-little-world-of-the-past,works-it.jsonl.gz,it-the-little-world-of-the-past.json.gz,112199,108868,112141,0.9689,0.9981,0.9986,0.9986,22,22,rebuilt,,,,
+it-the-love-for-three-oranges,works-it.jsonl.gz,it-the-love-for-three-oranges.json.gz,7528,6431,7388,0.8526,0.9797,0.9980,0.9982,4,4,rebuilt,,,,
+it-the-mandrake,works-it.jsonl.gz,it-the-mandrake.json.gz,13482,13352,13352,0.9706,0.9706,0.9800,0.9800,44,44,kept,,,,
+it-the-marquis-of-roccaverdina,works-it.jsonl.gz,it-the-marquis-of-roccaverdina.json.gz,74351,74300,74300,0.9971,0.9971,0.9978,0.9978,34,34,kept,,,,
+it-the-mistress-of-the-inn,works-it.jsonl.gz,it-the-mistress-of-the-inn.json.gz,25988,20988,20987,0.8056,0.8058,0.9975,0.9978,6,6,rebuilt,,,,
+it-the-mother,works-it.jsonl.gz,it-the-mother.json.gz,36950,36588,36959,0.9860,0.9960,0.9958,0.9958,32,32,rebuilt,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+it-the-nymph-of-fiesole,works-it.jsonl.gz,it-the-nymph-of-fiesole.json.gz,26122,26064,26064,0.9968,0.9968,0.9990,0.9990,7,7,kept,,,,
+it-the-old-and-the-young,works-it.jsonl.gz,it-the-old-and-the-young.json.gz,149338,142752,149257,0.9552,0.9988,0.9993,0.9993,17,17,rebuilt,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+it-the-outcast,works-it.jsonl.gz,it-the-outcast.json.gz,57796,54344,55584,0.9378,0.9593,0.9973,0.9974,29,29,rebuilt,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+it-the-priest-s-hat,works-it.jsonl.gz,it-the-priest-s-hat.json.gz,57899,51553,57284,0.8900,0.9889,0.9995,0.9996,25,26,rebuilt,,,,
+it-the-prince,works-it.jsonl.gz,it-the-prince.json.gz,27999,27933,27933,0.9935,0.9935,0.9959,0.9959,27,27,kept,,,,
+it-the-rape-of-the-bucket,works-it.jsonl.gz,it-the-rape-of-the-bucket.json.gz,55363,55379,55379,0.9973,0.9973,0.9971,0.9971,13,12,kept and fixed by hand,,"removed Annotazioni (Barotti's annotations, not Tassoni's)",,
+it-the-servant-of-two-masters,works-it.jsonl.gz,it-the-servant-of-two-masters.json.gz,25060,24025,24024,0.9571,0.9573,0.9984,0.9986,6,6,rebuilt,,,,
+it-the-tale-of-tales-pentamerone,works-it.jsonl.gz,it-the-tale-of-tales-pentamerone.json.gz,99206,98401,98423,0.9896,0.9902,0.9977,0.9980,39,39,rebuilt,,,,
+it-the-tigers-of-mompracem,works-it.jsonl.gz,it-the-tigers-of-mompracem.json.gz,87208,82225,87099,0.9404,0.9963,0.9974,0.9975,32,32,rebuilt,,,,
+it-the-viceroys,works-it.jsonl.gz,it-the-viceroys.json.gz,208659,189707,208584,0.9086,0.9994,0.9994,0.9997,28,28,rebuilt,,,AQ;CI;ER;MX;SO;SS,2027: CI; 2028: AQ ER MX SO SS
+it-three-crosses,works-it.jsonl.gz,it-three-crosses.json.gz,28276,26501,28245,0.9347,0.9963,0.9973,0.9974,15,15,rebuilt,,,,
+it-turandot,works-it.jsonl.gz,it-turandot.json.gz,19185,19137,19137,0.9959,0.9959,0.9984,0.9984,6,6,kept,,,,
+it-with-eyes-closed,works-it.jsonl.gz,it-with-eyes-closed.json.gz,47373,38821,47380,0.8190,0.9997,0.9995,0.9996,3,3,rebuilt,,,,
+it-zeno-s-conscience,works-it.jsonl.gz,it-zeno-s-conscience.json.gz,145105,143338,145077,0.9873,0.9992,0.9994,0.9994,13,13,rebuilt,,,AQ;CI;ER;MX;SO;SS,2028: CI; 2029: AQ ER MX SO SS
+nl-a-posthumous-confession,works-nl.jsonl.gz,nl-a-posthumous-confession.json.gz,73750,73740,73740,0.9994,0.9994,0.9995,0.9995,5,5,kept,,,,
+nl-a-small-heroic-poem,works-nl.jsonl.gz,nl-a-small-heroic-poem.json.gz,12362,12309,12309,0.9956,0.9956,0.9999,0.9999,8,8,kept,,,AQ;CI;ER;MX;SO;SS,2027: CI; 2028: AQ ER MX SO SS
+nl-blades-of-grass,works-nl.jsonl.gz,nl-blades-of-grass.json.gz,6654,5464,5464,0.8189,0.8189,0.9973,0.9973,5,5,kept,,,AQ;CI;ER;MX;SO;SS,2032: CI; 2033: AQ ER MX SO SS
+nl-camera-obscura,works-nl.jsonl.gz,nl-camera-obscura.json.gz,119930,118554,118558,0.9860,0.9862,0.9974,0.9976,36,36,rebuilt,,,,
+nl-churchyard-flowers,works-nl.jsonl.gz,nl-churchyard-flowers.json.gz,5827,5802,5802,0.9957,0.9957,1.0000,1.0000,1,1,kept,,,,
+nl-emblems-of-morals-and-love,works-nl.jsonl.gz,nl-emblems-of-morals-and-love.json.gz,20291,19463,19463,0.9311,0.9313,0.9707,0.9709,88,88,rebuilt, | check by hand: 12 scan pages not transcluded,,,
+nl-footsteps-of-fate,works-nl.jsonl.gz,nl-footsteps-of-fate.json.gz,44683,44660,44660,0.9989,0.9989,0.9994,0.9994,6,6,kept,,,,
+nl-forgotten-songs,works-nl.jsonl.gz,nl-forgotten-songs.json.gz,6249,6187,6187,0.9626,0.9626,0.9722,0.9722,50,50,kept,,,AQ;CI;ER;MX;SO;SS,2043: CI; 2044: AQ ER MX SO SS
+nl-leicester-in-the-netherlands,works-nl.jsonl.gz,nl-leicester-in-the-netherlands.json.gz,359014,352372,352373,0.9805,0.9806,0.9990,0.9990,43,43,kept,,,,
+nl-lioba,works-nl.jsonl.gz,nl-lioba.json.gz,19701,19602,19602,0.9934,0.9934,0.9984,0.9984,7,7,kept,,,AQ;CI;ER;MX;SO;SS,2032: CI; 2033: AQ ER MX SO SS
+nl-lonely-songs,works-nl.jsonl.gz,nl-lonely-songs.json.gz,5330,5235,5235,0.9422,0.9422,0.9593,0.9593,37,37,kept,,,,
+nl-lucelle,works-nl.jsonl.gz,nl-lucelle.json.gz,25754,24246,24246,0.9360,0.9360,0.9943,0.9943,20,20,kept,,,,
+nl-major-frank,works-nl.jsonl.gz,nl-major-frank.json.gz,136469,136452,136452,0.9994,0.9994,0.9995,0.9995,14,14,kept,,,,
+nl-may,works-nl.jsonl.gz,nl-may.json.gz,9947,9915,9915,0.9967,0.9967,0.9999,0.9999,1,1,kept,,,AQ;CI;ER;MX;SO;SS,2027: CI; 2028: AQ ER MX SO SS
+nl-moortje,works-nl.jsonl.gz,nl-moortje.json.gz,36581,33692,33692,0.9171,0.9171,0.9958,0.9958,23,23,kept,,,,
+nl-of-sun-and-summer,works-nl.jsonl.gz,nl-of-sun-and-summer.json.gz,5014,4965,4965,0.9619,0.9619,0.9714,0.9714,38,38,kept,,,,
+nl-pallieter,works-nl.jsonl.gz,nl-pallieter.json.gz,28595,28540,28540,0.9956,0.9956,0.9975,0.9975,15,15,kept, | check by hand: 2 scan pages not transcluded,,AQ;CI;CO;ER;ES;GN;GQ;MX;SO;SS,2028: CO ES GN GQ; 2047: CI; 2048: AQ ER MX SO SS
+nl-psyche,works-nl.jsonl.gz,nl-psyche.json.gz,31913,31791,31791,0.9962,0.9962,1.0000,1.0000,27,27,kept,,,,
+nl-singing-voices,works-nl.jsonl.gz,nl-singing-voices.json.gz,4735,4675,4675,0.9649,0.9649,0.9773,0.9773,30,30,kept,,,,
+nl-the-blue-foot,works-nl.jsonl.gz,nl-the-blue-foot.json.gz,266,223,223,0.8158,0.8158,0.9731,0.9731,9,9,kept,,,,
+nl-the-books-of-the-small-souls,works-nl.jsonl.gz,nl-the-books-of-the-small-souls.json.gz,94691,94640,94640,0.9994,0.9994,0.9999,0.9999,40,40,kept,,,,
+nl-the-dutch-spectator,works-nl.jsonl.gz,nl-the-dutch-spectator.json.gz,8204,8050,8104,0.9775,0.9843,0.9961,0.9964,4,4,rebuilt,,,,
+nl-the-spanish-brabanter,works-nl.jsonl.gz,nl-the-spanish-brabanter.json.gz,27176,24098,24098,0.8857,0.8857,0.9988,0.9988,5,5,kept,,,,
+nl-those-in-whose-veins-dutch-blood-flows,works-nl.jsonl.gz,nl-those-in-whose-veins-dutch-blood-flows.json.gz,282,275,275,0.9504,0.9504,0.9745,0.9745,1,1,kept,,,,
+nl-when-i-was-still-young,works-nl.jsonl.gz,nl-when-i-was-still-young.json.gz,2655,2627,2608,0.9559,0.9808,0.9661,0.9985,1,1,rebuilt,,,,
+en-meditations,works-nonfiction.jsonl.gz,en-meditations.xhtml.gz,44939,44939,44939,1.0000,1.0000,1.0000,1.0000,12,12,kept,,,,
+en-walden,works-nonfiction.jsonl.gz,en-walden.xhtml.gz,107003,107006,107006,1.0000,1.0000,0.9999,0.9999,19,19,kept,,,,
+en-the-prophet,works-nonfiction.jsonl.gz,en-the-prophet.xhtml.gz,12270,12316,12304,0.9970,1.0000,0.9842,0.9881,3,3,rebuilt,,,AQ;CI;ER;MX;SO;SS,2031: CI; 2032: AQ ER MX SO SS
+en-essays,works-nonfiction.jsonl.gz,en-essays.xhtml.gz,133246,133246,131687,1.0000,0.9877,1.0000,0.9994,21,21,kept,,,,
+en-the-autobiography-of-benjamin-franklin,works-nonfiction.jsonl.gz,en-the-autobiography-of-benjamin-franklin.xhtml.gz,64588,61714,61836,0.9980,1.0000,0.9998,0.9999,19,20,rebuilt,,,,
+en-on-the-origin-of-species,works-nonfiction.jsonl.gz,en-on-the-origin-of-species.xhtml.gz,194405,184747,184705,0.9965,0.9999,0.9962,0.9998,100,19,rebuilt,,,,
+en-the-voyage-of-the-beagle,works-nonfiction.jsonl.gz,en-the-voyage-of-the-beagle.xhtml.gz,196783,195829,196130,0.9983,1.0000,0.9997,0.9999,21,22,rebuilt,,,,
+en-the-communist-manifesto,works-nonfiction.jsonl.gz,en-the-communist-manifesto.xhtml.gz,13121,11250,11234,0.9987,1.0000,0.9972,1.0000,8,4,rebuilt,,,AS;GU;MP;PR;UM;US;VI,unknown (dates missing): AS GU MP PR UM US VI
+en-beyond-good-and-evil,works-nonfiction.jsonl.gz,en-beyond-good-and-evil.xhtml.gz,63590,63223,62919,0.9818,1.0000,0.9760,0.9988,19,19,rebuilt,,,AQ;AS;CI;ER;GU;MP;MX;PR;SO;SS;UM;US;VI,2034: CI; 2035: AQ ER MX SO SS; unknown (dates missing): AS GU MP PR UM US VI
+en-thus-spake-zarathustra,works-nonfiction.jsonl.gz,en-thus-spake-zarathustra.xhtml.gz,90202,90506,90294,0.9955,0.9972,0.9907,0.9947,38,90,rebuilt,,,AS;GU;MP;PR;UM;US;VI,unknown (dates missing): AS GU MP PR UM US VI
+en-discourses,works-nonfiction.jsonl.gz,en-discourses.xhtml.gz,118462,116544,116354,0.9968,0.9998,0.9952,0.9999,95,95,rebuilt,,,,
+en-the-enchiridion-and-fragments,works-nonfiction.jsonl.gz,en-the-enchiridion-and-fragments.xhtml.gz,16256,16335,16249,0.9315,0.9996,0.9258,0.9988,7,4,rebuilt,,,,
+en-dialogues,works-nonfiction.jsonl.gz,en-dialogues.xhtml.gz,224084,224956,224709,0.9935,1.0000,0.9867,0.9942,57,176,rebuilt and cleaned,empty_chapter 7,,AS;GU;MP;PR;UM;US;VI,unknown (dates missing): AS GU MP PR UM US VI
+en-the-prince,works-nonfiction.jsonl.gz,en-the-prince.xhtml.gz,34685,30431,30867,0.9859,1.0000,1.0000,1.0000,26,27,rebuilt,,,AQ;AS;CI;ER;GU;MP;MX;PR;SO;SS;UM;US;VI,2027: CI; 2028: AQ ER MX SO SS; unknown (dates missing): AS GU MP PR UM US VI
+en-on-liberty,works-nonfiction.jsonl.gz,en-on-liberty.xhtml.gz,50829,46694,46896,0.9958,1.0000,1.0000,0.9999,5,7,rebuilt,,,,
+en-an-enquiry-concerning-human-understanding,works-nonfiction.jsonl.gz,en-an-enquiry-concerning-human-understanding.xhtml.gz,47431,47451,47431,0.9994,1.0000,0.9990,1.0000,19,12,rebuilt,,,,
+en-leviathan,works-nonfiction.jsonl.gz,en-leviathan.xhtml.gz,202315,201251,201664,0.9980,1.0000,0.9981,0.9980,49,50,rebuilt,,,,
+en-pragmatism,works-nonfiction.jsonl.gz,en-pragmatism.xhtml.gz,51394,50981,51019,0.9993,1.0000,0.9999,0.9999,8,9,rebuilt,,,,
+en-the-varieties-of-religious-experience,works-nonfiction.jsonl.gz,en-the-varieties-of-religious-experience.xhtml.gz,155122,152658,152645,0.9998,1.0000,0.9996,0.9999,21,16,rebuilt,,,,
+en-discourse-on-method-and-meditations,works-nonfiction.jsonl.gz,en-discourse-on-method-and-meditations.xhtml.gz,85138,82512,82368,0.9938,0.9989,0.9907,0.9975,23,22,rebuilt,,,,
+en-the-federalist-papers,works-nonfiction.jsonl.gz,en-the-federalist-papers.xhtml.gz,188669,183302,183302,1.0000,1.0000,0.9999,0.9999,85,85,kept,,,,
+en-reflections-on-the-revolution-in-france,works-nonfiction.jsonl.gz,en-reflections-on-the-revolution-in-france.xhtml.gz,94073,93829,93814,1.0000,1.0000,0.9995,0.9997,6,6,kept,,,,
+en-two-treatises-of-government,works-nonfiction.jsonl.gz,en-two-treatises-of-government.xhtml.gz,99286,98625,98623,0.9999,1.0000,0.9975,0.9976,31,31,rebuilt,,,,
+en-a-confession,works-nonfiction.jsonl.gz,en-a-confession.xhtml.gz,25701,24753,24737,0.9976,1.0000,0.9969,1.0000,16,16,rebuilt,,,AQ;AS;CI;ER;GU;MP;MX;PR;SO;SS;UM;US;VI,2038: CI; 2039: AQ ER MX SO SS; unknown (dates missing): AS GU MP PR UM US VI
+en-the-wealth-of-nations,works-nonfiction.jsonl.gz,en-the-wealth-of-nations.xhtml.gz,364372,350117,350381,0.9983,0.9999,0.9962,0.9971,84,56,rebuilt,,,,
+en-a-vindication-of-the-rights-of-woman,works-nonfiction.jsonl.gz,en-a-vindication-of-the-rights-of-woman.xhtml.gz,82992,56455,81117,0.6956,1.0000,0.9989,0.9994,13,14,rebuilt,,,,
+en-narrative-of-the-life-of-frederick-douglass,works-nonfiction.jsonl.gz,en-narrative-of-the-life-of-frederick-douglass.xhtml.gz,40446,34346,34335,0.9988,1.0000,0.9985,1.0000,11,11,rebuilt,,,,
+da-den-lille-havfrue,works-nordic.jsonl.gz,da-den-lille-havfrue.json.gz,7978,7947,7974,0.9957,0.9991,0.9996,0.9996,1,1,rebuilt,,,,
+da-nattergalen,works-nordic.jsonl.gz,da-nattergalen.json.gz,3252,3221,3248,0.9902,0.9985,0.9997,0.9997,1,1,rebuilt,,,,
+da-grantret,works-nordic.jsonl.gz,da-grantret.json.gz,2893,2862,2889,0.9889,0.9983,0.9997,0.9997,1,1,rebuilt,,,,
+da-iisjomfruen,works-nordic.jsonl.gz,da-iisjomfruen.json.gz,15774,15754,15754,0.9987,0.9987,1.0000,1.0000,1,1,kept,,,,
+no-peer-gynt,works-nordic.jsonl.gz,no-peer-gynt.json.gz,35885,35739,35739,0.9951,0.9951,0.9991,0.9991,5,5,kept,,,,
+no-et-dukkehjem,works-nordic.jsonl.gz,no-et-dukkehjem.json.gz,25353,25238,25238,0.9948,0.9948,0.9993,0.9993,3,3,kept,,,,
+sv-roda-rummet,works-nordic.jsonl.gz,sv-roda-rummet.json.gz,91866,91538,91538,0.9949,0.9949,0.9984,0.9984,30,30,kept,,,,
+sv-froken-julie,works-nordic.jsonl.gz,sv-froken-julie.json.gz,12530,12532,12532,1.0000,1.0000,0.9998,0.9998,1,1,kept,,,,
+da-lykke-per,works-nordic.jsonl.gz,da-lykke-per.json.gz,244039,243786,243786,0.9985,0.9985,0.9996,0.9996,28,28,kept,,,AQ;CI;ER;MX;SO;SS,2043: CI; 2044: AQ ER MX SO SS
+sv-gosta-berlings-saga,works-nordic.jsonl.gz,sv-gosta-berlings-saga.json.gz,128494,128298,128298,0.9960,0.9960,0.9976,0.9976,38,38,kept,,,AQ;CI;ER;MX;SO;SS,2040: CI; 2041: AQ ER MX SO SS
+sv-jerusalem,works-nordic.jsonl.gz,sv-jerusalem.json.gz,159198,159053,159053,0.9980,0.9980,0.9989,0.9989,36,36,kept,,,AQ;CI;ER;MX;SO;SS,2040: CI; 2041: AQ ER MX SO SS
+sv-nils-holgerssons-underbara-resa,works-nordic.jsonl.gz,sv-nils-holgerssons-underbara-resa.json.gz,196293,195540,195540,0.9937,0.9937,0.9976,0.9976,57,57,kept,,,AQ;CI;ER;MX;SO;SS,2040: CI; 2041: AQ ER MX SO SS
+sv-kejsarn-av-portugallien,works-nordic.jsonl.gz,sv-kejsarn-av-portugallien.json.gz,62771,62626,62626,0.9942,0.9942,0.9965,0.9965,46,46,kept,,,AQ;CI;ER;MX;SO;SS,2040: CI; 2041: AQ ER MX SO SS
+sv-lowenskoldska-ringen,works-nordic.jsonl.gz,sv-lowenskoldska-ringen.json.gz,29374,29349,29349,0.9974,0.9974,0.9983,0.9983,11,11,kept,,,AQ;CI;ER;MX;SO;SS,2040: CI; 2041: AQ ER MX SO SS
+no-sult,works-nordic.jsonl.gz,no-sult.json.gz,59635,59609,59609,0.9994,0.9994,0.9998,0.9998,5,5,kept,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;RU;SO;SS;TF;VC;WF;WS;YT,2027: RU; 2028: GT HN VC WS; 2031: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2033: CO ES GN GQ; 2052: CI; 2053: AQ ER MX SO SS
+no-pan,works-nordic.jsonl.gz,no-pan.json.gz,38132,38051,38051,0.9979,0.9979,1.0000,1.0000,8,8,kept,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;RU;SO;SS;TF;VC;WF;WS;YT,2027: RU; 2028: GT HN VC WS; 2031: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2033: CO ES GN GQ; 2052: CI; 2053: AQ ER MX SO SS
+no-victoria,works-nordic.jsonl.gz,no-victoria.json.gz,29614,29588,29588,0.9991,0.9991,1.0000,1.0000,13,13,kept,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;RU;SO;SS;TF;VC;WF;WS;YT,2027: RU; 2028: GT HN VC WS; 2031: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2033: CO ES GN GQ; 2052: CI; 2053: AQ ER MX SO SS
+no-markens-grde,works-nordic.jsonl.gz,no-markens-grde.json.gz,119015,118964,118964,0.9996,0.9996,1.0000,1.0000,32,32,kept,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;RU;SO;SS;TF;VC;WF;WS;YT,2027: RU; 2028: GT HN VC WS; 2031: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2033: CO ES GN GQ; 2052: CI; 2053: AQ ER MX SO SS
+sv-historietter,works-nordic.jsonl.gz,sv-historietter.json.gz,20236,20057,20223,0.9861,0.9956,0.9949,0.9962,20,20,rebuilt,,,AQ;CI;ER;MX;SO;SS,2041: CI; 2042: AQ ER MX SO SS
+sv-martin-bircks-ungdom,works-nordic.jsonl.gz,sv-martin-bircks-ungdom.json.gz,38510,38461,38461,0.9986,0.9986,0.9999,0.9999,33,33,kept,,,AQ;CI;ER;MX;SO;SS,2041: CI; 2042: AQ ER MX SO SS
+sv-doktor-glas,works-nordic.jsonl.gz,sv-doktor-glas.json.gz,41338,41022,41022,0.9882,0.9882,0.9958,0.9958,44,44,kept,,,AQ;CI;ER;MX;SO;SS,2041: CI; 2042: AQ ER MX SO SS
+sv-den-allvarsamma-leken,works-nordic.jsonl.gz,sv-den-allvarsamma-leken.json.gz,59137,59108,59112,0.9988,0.9989,0.9993,0.9993,7,7,rebuilt,,,AQ;CI;ER;MX;SO;SS,2041: CI; 2042: AQ ER MX SO SS
+no-synnve-solbakken,works-nordic.jsonl.gz,no-synnve-solbakken.json.gz,31790,31769,31769,0.9993,0.9993,1.0000,1.0000,9,9,kept,,,,
+no-skipper-worse,works-nordic.jsonl.gz,no-skipper-worse.json.gz,51902,51872,51872,0.9994,0.9994,1.0000,1.0000,15,15,kept,,,,
+no-gift,works-nordic.jsonl.gz,no-gift.json.gz,47521,47488,47500,0.9992,0.9996,0.9999,1.0000,13,13,rebuilt,,,,
+no-den-fremsynte,works-nordic.jsonl.gz,no-den-fremsynte.json.gz,31981,31928,31928,0.9983,0.9983,1.0000,1.0000,16,16,kept,,,,
+no-familjen-paa-gilje,works-nordic.jsonl.gz,no-familjen-paa-gilje.json.gz,48549,48508,48508,0.9991,0.9991,0.9999,0.9999,14,14,kept,,,,
+no-professor-hieronimus,works-nordic.jsonl.gz,no-professor-hieronimus.json.gz,54309,54207,54207,0.9981,0.9981,1.0000,1.0000,36,36,kept,,,,
+no-haugtussa,works-nordic.jsonl.gz,no-haugtussa.json.gz,20070,20019,20019,0.9772,0.9772,0.9797,0.9797,4,4,kept,,,,
+da-brudstykker-af-en-landsbydegns-dagbog,works-nordic.jsonl.gz,da-brudstykker-af-en-landsbydegns-dagbog.json.gz,10102,10087,10087,0.9981,0.9981,0.9996,0.9996,1,1,kept and fixed by hand,,trim_start in Brudstykker af en Landsbydegns Dagbog: 7 words out (the publisher's title page) | trim_end in Brudstykker af en Landsbydegns Dagbog: 408 words out (an editor's afterword),,
+da-enten-eller,works-nordic.jsonl.gz,da-enten-eller.json.gz,153298,279000,283677,0.9684,0.9989,0.5321,0.5398,26,27,rebuilt and fixed by hand,,"drop_text in Forord: 9 words out (the 1878 printing's title-page imprint, not Kierkegaard's)",,
+da-kongens-fald,works-nordic.jsonl.gz,da-kongens-fald.json.gz,70129,69752,69752,0.9923,0.9923,0.9976,0.9976,42,42,kept,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;MF;MQ;MX;NC;PF;PM;RE;SO;SS;TF;WF;YT,2029: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2031: CO ES GN GQ; 2050: CI; 2051: AQ ER MX SO SS
+da-to-tidsaldre,works-nordic.jsonl.gz,da-to-tidsaldre.json.gz,61647,61598,61598,0.9987,0.9987,0.9995,0.9995,6,6,kept,,,,
+sv-nya-dikter-froding,works-nordic.jsonl.gz,sv-nya-dikter-froding.json.gz,11571,11433,11433,0.9630,0.9630,0.9746,0.9746,3,3,kept,,,,
+sv-stank-och-flikar,works-nordic.jsonl.gz,sv-stank-och-flikar.json.gz,7196,7134,7134,0.9732,0.9732,0.9816,0.9816,2,2,kept,,,,
+sv-vallfart-och-vandringsar,works-nordic.jsonl.gz,sv-vallfart-och-vandringsar.json.gz,24525,24177,24177,0.9802,0.9802,0.9943,0.9943,6,6,kept,,,AQ;CI;ER;MX;SO;SS,2040: CI; 2041: AQ ER MX SO SS
+sv-det-gar-an,works-nordic.jsonl.gz,sv-det-gar-an.json.gz,33960,33917,33917,0.9975,0.9975,0.9988,0.9988,9,9,kept,,,,
+sv-children-of-the-lords-supper,works-nordic.jsonl.gz,sv-children-of-the-lords-supper.json.gz,3434,3435,3435,1.0000,1.0000,0.9997,0.9997,1,1,kept,,,,
+sv-axel,works-nordic.jsonl.gz,sv-axel.json.gz,5006,5007,5007,1.0000,1.0000,0.9998,0.9998,1,1,kept,,,,
+sv-frithiofs-saga,works-nordic.jsonl.gz,sv-frithiofs-saga.json.gz,22884,22797,22797,0.9897,0.9897,0.9935,0.9935,24,24,kept,,,,
+sv-bacchi-tempel,works-nordic.jsonl.gz,sv-bacchi-tempel.json.gz,2275,1934,1934,0.8185,0.8185,0.9628,0.9628,1,1,kept,,,,
+sv-fredmans-epistlar,works-nordic.jsonl.gz,sv-fredmans-epistlar.json.gz,31074,29955,29955,0.9476,0.9476,0.9830,0.9830,7,7,kept,,,,
+sv-fredmans-sanger,works-nordic.jsonl.gz,sv-fredmans-sanger.json.gz,17009,16241,16241,0.9199,0.9199,0.9634,0.9634,4,4,kept,,,,
+sv-moln,works-nordic.jsonl.gz,sv-moln.json.gz,3917,3567,3567,0.8522,0.8522,0.9358,0.9358,1,1,kept,,,AQ;CI;ER;MX;SO;SS,2041: CI; 2042: AQ ER MX SO SS
+pl-acropolis,works-pl.jsonl.gz,pl-acropolis.json.gz,14611,14540,14559,0.9890,0.9934,0.9939,0.9970,5,5,rebuilt and cleaned,audio_player 7,,,
+pl-after-bread,works-pl.jsonl.gz,pl-after-bread.json.gz,19675,19651,19669,0.9945,0.9992,0.9957,0.9995,3,3,rebuilt,,,,
+pl-agamemnon-s-tomb,works-pl.jsonl.gz,pl-agamemnon-s-tomb.json.gz,1189,1184,1184,0.9941,0.9941,0.9983,0.9983,1,1,kept,,,,
+pl-an-ancient-tale,works-pl.jsonl.gz,pl-an-ancient-tale.json.gz,116334,116087,116217,0.9959,0.9981,0.9981,0.9991,31,31,rebuilt,,,,
+pl-anhelli,works-pl.jsonl.gz,pl-anhelli.json.gz,9157,8993,9055,0.9714,0.9798,0.9891,0.9908,17,17,rebuilt,,,,
+pl-anielka,works-pl.jsonl.gz,pl-anielka.json.gz,46526,46430,46492,0.9954,0.9979,0.9975,0.9986,17,17,rebuilt,,,,
+pl-antek,works-pl.jsonl.gz,pl-antek.json.gz,7719,7702,7715,0.9971,0.9988,0.9994,0.9994,1,1,rebuilt,,,,
+pl-ashes,works-pl.jsonl.gz,pl-ashes.json.gz,222769,222465,222684,0.9947,0.9984,0.9961,0.9988,62,62,rebuilt,,,,
+pl-ballads-and-romances,works-pl.jsonl.gz,pl-ballads-and-romances.json.gz,18270,17944,18104,0.9664,0.9876,0.9840,0.9966,15,15,rebuilt,,,,
+pl-balladyna,works-pl.jsonl.gz,pl-balladyna.json.gz,23875,23771,23804,0.9936,0.9959,0.9980,0.9989,7,7,rebuilt,,,,
+pl-bartek-the-conqueror,works-pl.jsonl.gz,pl-bartek-the-conqueror.json.gz,15369,15305,15359,0.9930,0.9967,0.9971,0.9974,10,10,rebuilt,,,,
+pl-before-dawn,works-pl.jsonl.gz,pl-before-dawn.json.gz,8632,8620,8633,0.9973,1.0000,0.9987,0.9999,1,1,rebuilt,,,,
+pl-beniowski,works-pl.jsonl.gz,pl-beniowski.json.gz,21167,21133,21152,0.9955,0.9984,0.9971,0.9991,5,5,rebuilt,,,,
+pl-berry-picking,works-pl.jsonl.gz,pl-berry-picking.json.gz,1700,1689,1702,0.9924,1.0000,0.9988,0.9988,1,1,rebuilt,,,,
+pl-blue-almonds,works-pl.jsonl.gz,pl-blue-almonds.json.gz,5445,4461,5353,0.7815,0.9504,0.9538,0.9667,1,49,rebuilt,,,AQ;CI;ER;MX;SO;SS,2045: CI; 2046: AQ ER MX SO SS
+pl-bruhl,works-pl.jsonl.gz,pl-bruhl.json.gz,82822,82706,82787,0.9963,0.9985,0.9977,0.9989,22,22,rebuilt,,,,
+pl-characters,works-pl.jsonl.gz,pl-characters.json.gz,8332,7434,8109,0.8733,0.9532,0.9787,0.9794,1,27,rebuilt,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;RU;SO;SS;TF;VC;WF;WS;YT,2029: RU; 2030: GT HN VC WS; 2033: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2035: CO ES GN GQ; 2054: CI; 2055: AQ ER MX SO SS
+pl-charcoal-sketches,works-pl.jsonl.gz,pl-charcoal-sketches.json.gz,17867,17802,17861,0.9896,0.9971,0.9932,0.9975,12,12,rebuilt,,,,
+pl-chess,works-pl.jsonl.gz,pl-chess.json.gz,3666,3655,3668,0.9951,0.9986,0.9981,0.9981,1,1,rebuilt,,,,
+pl-children-of-the-soil,works-pl.jsonl.gz,pl-children-of-the-soil.json.gz,210189,209875,210122,0.9958,0.9986,0.9972,0.9989,70,70,rebuilt,,,,
+pl-children-of-the-street,works-pl.jsonl.gz,pl-children-of-the-street.json.gz,50167,50072,50139,0.9905,0.9982,0.9924,0.9988,16,16,rebuilt,,,AQ;CI;ER;MX;SO;SS,2042: CI; 2043: AQ ER MX SO SS
+pl-chorale-from-the-smoke-of-fires,works-pl.jsonl.gz,pl-chorale-from-the-smoke-of-fires.json.gz,291,279,292,0.9381,1.0000,0.9785,0.9966,1,1,rebuilt,,,,
+pl-countess-cosel,works-pl.jsonl.gz,pl-countess-cosel.json.gz,101511,101336,101465,0.9970,0.9985,0.9988,0.9990,30,30,rebuilt,,,,
+pl-crimean-sonnets,works-pl.jsonl.gz,pl-crimean-sonnets.json.gz,2727,3204,2633,0.6956,0.9171,0.5921,0.9499,1,21,rebuilt and fixed by hand,,removed Vorwort (the contents list of the collection's main page),,
+pl-dabrowski-s-mazurka,works-pl.jsonl.gz,pl-dabrowski-s-mazurka.json.gz,234,115,197,0.4786,0.8333,0.9739,0.9898,1,1,rebuilt,,,,
+pl-dewajtis,works-pl.jsonl.gz,pl-dewajtis.json.gz,67591,67473,67536,0.9955,0.9985,0.9972,0.9993,12,12,rebuilt,,,AQ;CI;ER;MX;SO;SS,2044: CI; 2045: AQ ER MX SO SS
+pl-doctor-piotr,works-pl.jsonl.gz,pl-doctor-piotr.json.gz,9035,9024,9037,0.9980,1.0000,0.9992,0.9998,1,1,rebuilt,,,,
+pl-fables-and-little-tales,works-pl.jsonl.gz,pl-fables-and-little-tales.json.gz,18443,16886,18361,0.8807,0.9630,0.9619,0.9673,2,154,rebuilt,,,,
+pl-father-mark,works-pl.jsonl.gz,pl-father-mark.json.gz,13879,13852,13869,0.9950,0.9986,0.9969,0.9993,3,3,rebuilt,,,,
+pl-ferments,works-pl.jsonl.gz,pl-ferments.json.gz,117977,117753,117935,0.9957,0.9984,0.9976,0.9987,44,44,rebuilt,,,,
+pl-fire-in-the-steppe,works-pl.jsonl.gz,pl-fire-in-the-steppe.json.gz,158622,157947,158103,0.9903,0.9953,0.9945,0.9986,57,57,rebuilt,,,,
+pl-forest-echoes,works-pl.jsonl.gz,pl-forest-echoes.json.gz,3416,3406,3418,0.9939,1.0000,0.9968,0.9994,1,1,rebuilt,,,,
+pl-froggy,works-pl.jsonl.gz,pl-froggy.json.gz,11852,11605,11636,0.9655,0.9765,0.9860,0.9946,25,25,rebuilt,,,,
+pl-gloria-victis,works-pl.jsonl.gz,pl-gloria-victis.json.gz,80346,79539,80276,0.9857,0.9980,0.9957,0.9989,6,20,rebuilt,,,,
+pl-grazyna,works-pl.jsonl.gz,pl-grazyna.json.gz,9849,7101,7118,0.7193,0.7222,0.9976,0.9993,2,2,rebuilt,,,,
+pl-in-desert-and-wilderness,works-pl.jsonl.gz,pl-in-desert-and-wilderness.json.gz,99539,99255,99492,0.9946,0.9977,0.9974,0.9981,47,47,rebuilt,,,,
+pl-in-switzerland,works-pl.jsonl.gz,pl-in-switzerland.json.gz,2689,2678,2691,0.9933,1.0000,0.9974,0.9993,1,1,rebuilt,,,,
+pl-in-the-valleys,works-pl.jsonl.gz,pl-in-the-valleys.json.gz,83609,83456,83550,0.9967,0.9984,0.9985,0.9991,22,22,rebuilt,,,AQ;CI;ER;MX;SO;SS,2030: CI; 2031: AQ ER MX SO SS
+pl-iridion,works-pl.jsonl.gz,pl-iridion.json.gz,33952,29966,33923,0.8798,0.9980,0.9968,0.9988,5,7,rebuilt and cleaned,lua_error 2,,,
+pl-janko-the-musician,works-pl.jsonl.gz,pl-janko-the-musician.json.gz,2175,2166,2160,0.9862,0.9922,0.9903,0.9991,1,1,rebuilt,,,,
+pl-jermola-the-potter,works-pl.jsonl.gz,pl-jermola-the-potter.json.gz,44290,44146,44244,0.9936,0.9966,0.9968,0.9976,22,22,rebuilt,,,,
+pl-kaska-the-caryatid,works-pl.jsonl.gz,pl-kaska-the-caryatid.json.gz,101043,100944,100981,0.9953,0.9987,0.9963,0.9993,15,15,rebuilt,,,,
+pl-king-matt-on-the-desert-island,works-pl.jsonl.gz,pl-king-matt-on-the-desert-island.json.gz,46154,45957,46130,0.9905,0.9995,0.9948,1.0000,37,37,rebuilt,,,AQ;CI;ER;MX;SO;SS,2042: CI; 2043: AQ ER MX SO SS
+pl-king-matt-the-first,works-pl.jsonl.gz,pl-king-matt-the-first.json.gz,67495,67164,67320,0.9886,0.9948,0.9935,0.9974,51,51,rebuilt,,,AQ;CI;ER;MX;SO;SS,2042: CI; 2043: AQ ER MX SO SS
+pl-kisses,works-pl.jsonl.gz,pl-kisses.json.gz,2961,1991,2888,0.5738,0.8794,0.8533,0.9017,1,71,rebuilt,,,AQ;CI;ER;MX;SO;SS,2045: CI; 2046: AQ ER MX SO SS
+pl-konrad-wallenrod,works-pl.jsonl.gz,pl-konrad-wallenrod.json.gz,13325,11464,12987,0.8581,0.9721,0.9974,0.9974,7,9,rebuilt,,,,
+pl-kordian,works-pl.jsonl.gz,pl-kordian.json.gz,18117,18121,18121,0.9943,0.9943,0.9941,0.9941,17,17,kept,,,,
+pl-labours-of-sisyphus,works-pl.jsonl.gz,pl-labours-of-sisyphus.json.gz,62094,61967,62062,0.9947,0.9983,0.9967,0.9988,18,18,rebuilt,,,,
+pl-ladies-and-hussars,works-pl.jsonl.gz,pl-ladies-and-hussars.json.gz,13075,12980,12993,0.9869,0.9927,0.9941,0.9989,3,3,rebuilt,,,,
+pl-laments,works-pl.jsonl.gz,pl-laments.json.gz,4650,3893,4630,0.7938,0.9557,0.9481,0.9598,1,22,rebuilt,,,,
+pl-liberation,works-pl.jsonl.gz,pl-liberation.json.gz,19468,19409,19424,0.9922,0.9971,0.9953,0.9993,3,3,rebuilt,,,,
+pl-life-annuity,works-pl.jsonl.gz,pl-life-annuity.json.gz,11658,11531,11607,0.9835,0.9948,0.9944,0.9991,3,3,rebuilt,,,,
+pl-lilla-weneda,works-pl.jsonl.gz,pl-lilla-weneda.json.gz,17702,17615,17691,0.9924,0.9962,0.9973,0.9968,6,7,rebuilt,,,,
+pl-maidens-vows,works-pl.jsonl.gz,pl-maidens-vows.json.gz,17107,17034,17053,0.9861,0.9956,0.9904,0.9987,6,6,rebuilt,,,,
+pl-maria,works-pl.jsonl.gz,pl-maria.json.gz,10565,10535,10552,0.9885,0.9977,0.9914,0.9990,3,3,rebuilt,,,,
+pl-marta,works-pl.jsonl.gz,pl-marta.json.gz,61859,61299,61333,0.9868,0.9904,0.9958,0.9989,10,10,rebuilt,,,,
+pl-mary-stuart,works-pl.jsonl.gz,pl-mary-stuart.json.gz,13005,12934,12960,0.9925,0.9952,0.9980,0.9986,5,5,rebuilt,,,,
+pl-mazeppa,works-pl.jsonl.gz,pl-mazeppa.json.gz,12888,12820,12846,0.9912,0.9953,0.9964,0.9986,5,5,rebuilt,,,,
+pl-memoirs-of-soplica,works-pl.jsonl.gz,pl-memoirs-of-soplica.json.gz,107975,107790,107921,0.9963,0.9981,0.9980,0.9986,27,27,rebuilt,,,,
+pl-mendel-of-gdansk,works-pl.jsonl.gz,pl-mendel-of-gdansk.json.gz,7408,7388,7401,0.9970,0.9988,0.9997,0.9997,1,1,rebuilt,,,,
+pl-monachomachia,works-pl.jsonl.gz,pl-monachomachia.json.gz,5047,5014,5043,0.9843,0.9948,0.9908,0.9956,6,6,rebuilt,,,,
+pl-mr-balcer-in-brazil,works-pl.jsonl.gz,pl-mr-balcer-in-brazil.json.gz,73839,73201,73590,0.9896,0.9953,0.9982,0.9986,31,31,rebuilt,,,,
+pl-mr-jowialski,works-pl.jsonl.gz,pl-mr-jowialski.json.gz,20224,20166,20165,0.9859,0.9964,0.9887,0.9993,4,4,rebuilt,,,,
+pl-mr-moneybags,works-pl.jsonl.gz,pl-mr-moneybags.json.gz,8826,8791,8808,0.9870,0.9965,0.9909,0.9985,4,4,rebuilt,,,,
+pl-november-night,works-pl.jsonl.gz,pl-november-night.json.gz,19327,19251,19284,0.9878,0.9953,0.9917,0.9975,10,10,rebuilt,,,,
+pl-of-the-dwarfs-and-little-orphan-mary,works-pl.jsonl.gz,pl-of-the-dwarfs-and-little-orphan-mary.json.gz,45558,44682,44785,0.9755,0.9787,0.9946,0.9956,43,43,rebuilt,,,,
+pl-old-tales-legends-and-folk-stories,works-pl.jsonl.gz,pl-old-tales-legends-and-folk-stories.json.gz,53885,9751,53792,0.1802,0.9979,0.9957,0.9996,3,35,rebuilt and fixed by hand,,removed Strona tytułowa (the publisher's title page) | removed WARSZAWA (the printer's and censor's lines) | removed Kazimierz Władysław Wójcicki (a life of the author and J. T. Hodi's letter to him: not his text) | trim_start in Klechda: 310 words out (W. Korotyński's poem to the author is not his text) | renamed Klechda to Dominikowi Magnuszewskiemu | trim_end in Zakończenie: 7645 words out (the list of subscribers after the book is the publisher's),,
+pl-on-the-silver-globe,works-pl.jsonl.gz,pl-on-the-silver-globe.json.gz,83189,83054,83107,0.9967,0.9982,0.9984,0.9992,14,14,rebuilt,,,,
+pl-ordon-s-redoubt,works-pl.jsonl.gz,pl-ordon-s-redoubt.json.gz,866,836,849,0.9654,0.9804,1.0000,1.0000,1,1,rebuilt,,,,
+pl-our-nag,works-pl.jsonl.gz,pl-our-nag.json.gz,9710,9699,9712,0.9956,1.0000,0.9967,0.9998,1,1,rebuilt,,,,
+pl-pan-tadeusz,works-pl.jsonl.gz,pl-pan-tadeusz.json.gz,69508,66967,66999,0.9605,0.9632,0.9970,0.9993,12,12,rebuilt,,,,
+pl-pharaoh,works-pl.jsonl.gz,pl-pharaoh.json.gz,193149,191192,191280,0.9871,0.9894,0.9972,0.9990,68,68,rebuilt,,,,
+pl-promethidion,works-pl.jsonl.gz,pl-promethidion.json.gz,6598,6353,6383,0.9595,0.9648,0.9965,0.9973,5,5,rebuilt,,,,
+pl-quidam,works-pl.jsonl.gz,pl-quidam.json.gz,23598,23273,23425,0.9792,0.9867,0.9929,0.9940,29,29,rebuilt,,,,
+pl-quo-vadis,works-pl.jsonl.gz,pl-quo-vadis.json.gz,167557,167380,167496,0.9962,0.9986,0.9972,0.9989,75,75,rebuilt,,,,
+pl-sachem,works-pl.jsonl.gz,pl-sachem.json.gz,2370,2356,2355,0.9878,0.9932,0.9936,0.9996,1,1,rebuilt,,,,
+pl-salomea-s-silver-dream,works-pl.jsonl.gz,pl-salomea-s-silver-dream.json.gz,18850,18797,18822,0.9951,0.9972,0.9979,0.9987,5,5,rebuilt,,,,
+pl-song-of-our-land,works-pl.jsonl.gz,pl-song-of-our-land.json.gz,5589,5574,5587,0.9966,0.9989,0.9993,0.9993,1,1,rebuilt,,,,
+pl-songs,works-pl.jsonl.gz,pl-songs.json.gz,11351,11155,11273,0.9551,0.9791,0.9719,0.9859,51,51,rebuilt,,,,
+pl-the-adventures-of-mr-nicholas-wisdom,works-pl.jsonl.gz,pl-the-adventures-of-mr-nicholas-wisdom.json.gz,37270,37090,37248,0.9819,0.9947,0.9867,0.9953,52,52,rebuilt,,,,
+pl-the-adventures-of-sindbad-the-sailor,works-pl.jsonl.gz,pl-the-adventures-of-sindbad-the-sailor.json.gz,58601,58539,58546,0.9982,0.9985,0.9993,0.9994,9,9,rebuilt,,,AQ;CI;ER;MX;SO;SS,2037: CI; 2038: AQ ER MX SO SS
+pl-the-bankruptcy-of-little-jack,works-pl.jsonl.gz,pl-the-bankruptcy-of-little-jack.json.gz,41644,41469,41623,0.9916,0.9961,0.9958,0.9966,29,29,rebuilt,,,AQ;CI;ER;MX;SO;SS,2042: CI; 2043: AQ ER MX SO SS
+pl-the-barrel-organ,works-pl.jsonl.gz,pl-the-barrel-organ.json.gz,3574,3562,3575,0.9964,1.0000,0.9997,0.9997,1,1,rebuilt,,,,
+pl-the-book-of-the-poor,works-pl.jsonl.gz,pl-the-book-of-the-poor.json.gz,11829,11525,11749,0.9597,0.9790,0.9850,0.9856,43,43,rebuilt,,,AQ;ER;MX;SO;SS,2027: AQ ER MX SO SS
+pl-the-boor,works-pl.jsonl.gz,pl-the-boor.json.gz,59387,59324,59362,0.9985,0.9991,0.9995,0.9995,7,7,rebuilt,,,,
+pl-the-castle-of-kaniow,works-pl.jsonl.gz,pl-the-castle-of-kaniow.json.gz,14471,14430,14447,0.9962,0.9974,0.9990,0.9990,3,3,rebuilt,,,,
+pl-the-charm-of-life,works-pl.jsonl.gz,pl-the-charm-of-life.json.gz,96613,96332,96527,0.9953,0.9975,0.9982,0.9984,42,42,rebuilt,,,,
+pl-the-coming-spring,works-pl.jsonl.gz,pl-the-coming-spring.json.gz,80947,80918,80960,0.9957,0.9980,0.9960,0.9978,9,9,rebuilt,,,,
+pl-the-conqueror,works-pl.jsonl.gz,pl-the-conqueror.json.gz,82192,81799,81887,0.9939,0.9954,0.9986,0.9992,21,21,rebuilt,,,,
+pl-the-cottage-beyond-the-village,works-pl.jsonl.gz,pl-the-cottage-beyond-the-village.json.gz,96073,54670,96117,0.5674,0.9971,0.9971,0.9967,5,53,rebuilt and fixed by hand,,removed Strona tytułowa (the censor's approval and printer's line) | renamed Strona tytułowa 2 to Dedykacja,,
+pl-the-crows-and-ravens-will-peck-us-to-pieces,works-pl.jsonl.gz,pl-the-crows-and-ravens-will-peck-us-to-pieces.json.gz,2603,2598,2607,0.9931,1.0000,0.9950,0.9985,1,1,rebuilt,,,,
+pl-the-curse,works-pl.jsonl.gz,pl-the-curse.json.gz,11040,10998,11041,0.9908,1.0000,0.9945,0.9999,1,1,rebuilt,,,,
+pl-the-deluge,works-pl.jsonl.gz,pl-the-deluge.json.gz,374399,175123,374403,0.4669,0.9994,0.9982,0.9994,52,96,rebuilt,,,,
+pl-the-dismissal-of-the-greek-envoys,works-pl.jsonl.gz,pl-the-dismissal-of-the-greek-envoys.json.gz,4317,4285,4323,0.9856,0.9965,0.9930,0.9951,1,1,rebuilt,,,,
+pl-the-envoy-s-return,works-pl.jsonl.gz,pl-the-envoy-s-return.json.gz,11517,11461,11485,0.9918,0.9961,0.9966,0.9989,4,4,rebuilt,,,,
+pl-the-faithful-river,works-pl.jsonl.gz,pl-the-faithful-river.json.gz,39403,39281,39372,0.9929,0.9976,0.9960,0.9983,17,17,rebuilt,,,,
+pl-the-good-lady,works-pl.jsonl.gz,pl-the-good-lady.json.gz,10334,10323,10336,0.9978,1.0000,0.9988,0.9998,1,1,rebuilt,,,,
+pl-the-hag,works-pl.jsonl.gz,pl-the-hag.json.gz,97473,97362,97460,0.9969,0.9990,0.9980,0.9991,21,21,rebuilt,,,AQ;CI;ER;MX;SO;SS,2044: CI; 2045: AQ ER MX SO SS
+pl-the-hare,works-pl.jsonl.gz,pl-the-hare.json.gz,44302,44155,44278,0.9877,0.9971,0.9910,0.9976,27,27,rebuilt,,,,
+pl-the-heathen,works-pl.jsonl.gz,pl-the-heathen.json.gz,54253,45253,54131,0.8325,0.9962,0.9981,0.9985,15,16,rebuilt,,,,
+pl-the-history-of-a-sin,works-pl.jsonl.gz,pl-the-history-of-a-sin.json.gz,146255,145988,146218,0.9938,0.9977,0.9957,0.9980,65,65,rebuilt,,,,
+pl-the-knights-of-the-cross,works-pl.jsonl.gz,pl-the-knights-of-the-cross.json.gz,221119,220771,221001,0.9946,0.9982,0.9962,0.9987,81,81,rebuilt,,,,
+pl-the-leper,works-pl.jsonl.gz,pl-the-leper.json.gz,161520,90577,161511,0.5597,0.9967,0.9981,0.9968,40,74,rebuilt and fixed by hand,,removed Strona tytułowa (the publisher's title page),AQ;CI;ER;MX;SO;SS,2043: CI; 2044: AQ ER MX SO SS
+pl-the-life-and-thoughts-of-zygmunt-podfilipski,works-pl.jsonl.gz,pl-the-life-and-thoughts-of-zygmunt-podfilipski.json.gz,56871,55329,55456,0.9709,0.9734,0.9980,0.9982,24,24,rebuilt,,,AQ;CI;ER;MX;SO;SS,2032: CI; 2033: AQ ER MX SO SS
+pl-the-lighthouse-keeper,works-pl.jsonl.gz,pl-the-lighthouse-keeper.json.gz,4670,4657,4657,0.9966,0.9966,0.9994,0.9994,1,1,kept,,,,
+pl-the-lodgers,works-pl.jsonl.gz,pl-the-lodgers.json.gz,29735,29596,29666,0.9935,0.9960,0.9982,0.9983,13,13,rebuilt,,,AQ;CI;ER;MX;SO;SS,2030: CI; 2031: AQ ER MX SO SS
+pl-the-meadow,works-pl.jsonl.gz,pl-the-meadow.json.gz,18578,17340,18465,0.9112,0.9739,0.9762,0.9799,2,93,rebuilt,,,AQ;CI;ER;MX;SO;SS,2037: CI; 2038: AQ ER MX SO SS
+pl-the-morality-of-mrs-dulska,works-pl.jsonl.gz,pl-the-morality-of-mrs-dulska.json.gz,15229,15153,15172,0.9941,0.9956,0.9991,0.9993,3,3,rebuilt,,,,
+pl-the-motion-demon,works-pl.jsonl.gz,pl-the-motion-demon.json.gz,27780,27005,27689,0.9640,0.9949,0.9916,0.9981,3,11,rebuilt,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+pl-the-mouseiad,works-pl.jsonl.gz,pl-the-mouseiad.json.gz,8776,8734,8775,0.9848,0.9956,0.9896,0.9957,10,10,rebuilt,,,,
+pl-the-new-women,works-pl.jsonl.gz,pl-the-new-women.json.gz,169302,168578,168881,0.9937,0.9960,0.9980,0.9985,76,76,rebuilt,,,,
+pl-the-oath,works-pl.jsonl.gz,pl-the-oath.json.gz,183,83,83,0.4481,0.4481,0.9880,0.9880,1,1,kept,,,,
+pl-the-old-earth,works-pl.jsonl.gz,pl-the-old-earth.json.gz,68269,68009,68120,0.9930,0.9966,0.9968,0.9988,22,22,rebuilt,,,,
+pl-the-orchard-at-the-crossroads,works-pl.jsonl.gz,pl-the-orchard-at-the-crossroads.json.gz,17845,16683,17727,0.9171,0.9755,0.9810,0.9820,2,78,rebuilt,,,AQ;CI;ER;MX;SO;SS,2037: CI; 2038: AQ ER MX SO SS
+pl-the-outpost,works-pl.jsonl.gz,pl-the-outpost.json.gz,68126,68041,68104,0.9980,0.9991,0.9993,0.9994,11,11,rebuilt,,,,
+pl-the-peasants,works-pl.jsonl.gz,pl-the-peasants.json.gz,304015,303766,303936,0.9972,0.9992,0.9980,0.9995,49,49,rebuilt,,,,
+pl-the-progress-of-the-chocim-war,works-pl.jsonl.gz,pl-the-progress-of-the-chocim-war.json.gz,88941,87901,87947,0.9867,0.9881,0.9984,0.9993,12,12,rebuilt,,,,
+pl-the-returning-wave,works-pl.jsonl.gz,pl-the-returning-wave.json.gz,20754,20704,20748,0.9960,0.9985,0.9984,0.9988,7,7,rebuilt,,,,
+pl-the-revenge,works-pl.jsonl.gz,pl-the-revenge.json.gz,12028,11944,11964,0.9871,0.9935,0.9941,0.9988,4,4,rebuilt,,,,
+pl-the-romance-of-teresa-hennert,works-pl.jsonl.gz,pl-the-romance-of-teresa-hennert.json.gz,44851,44721,44813,0.9928,0.9991,0.9957,0.9999,24,24,rebuilt,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;RU;SO;SS;TF;VC;WF;WS;YT,2029: RU; 2030: GT HN VC WS; 2033: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2035: CO ES GN GQ; 2054: CI; 2055: AQ ER MX SO SS
+pl-the-story-of-one-bullet,works-pl.jsonl.gz,pl-the-story-of-one-bullet.json.gz,62925,62914,62943,0.9961,0.9966,0.9963,0.9964,5,5,rebuilt,,,AQ;CI;ER;MX;SO;SS,2037: CI; 2038: AQ ER MX SO SS
+pl-the-strong-woman,works-pl.jsonl.gz,pl-the-strong-woman.json.gz,5985,5973,5986,0.9953,1.0000,0.9973,0.9998,1,1,rebuilt,,,,
+pl-the-summer-of-the-forest-people,works-pl.jsonl.gz,pl-the-summer-of-the-forest-people.json.gz,44793,44663,44732,0.9931,0.9968,0.9960,0.9982,17,17,rebuilt,,,AQ;CI;ER;MX;SO;SS,2044: CI; 2045: AQ ER MX SO SS
+pl-the-un-divine-comedy,works-pl.jsonl.gz,pl-the-un-divine-comedy.json.gz,15762,15667,15689,0.9901,0.9945,0.9961,0.9991,4,4,rebuilt,,,,
+pl-the-varsovienne,works-pl.jsonl.gz,pl-the-varsovienne.json.gz,6203,6093,6190,0.9739,0.9971,0.9915,0.9992,1,1,rebuilt,,,,
+pl-the-waistcoat,works-pl.jsonl.gz,pl-the-waistcoat.json.gz,2743,2731,2744,0.9953,1.0000,0.9996,0.9996,1,1,rebuilt,,,,
+pl-trifles,works-pl.jsonl.gz,pl-trifles.json.gz,12217,10931,10951,0.8917,0.8953,0.9966,0.9988,3,3,rebuilt,,,,
+pl-wiesaw,works-pl.jsonl.gz,pl-wiesaw.json.gz,3930,3925,3925,0.9975,0.9975,0.9987,0.9987,5,5,kept,,,,
+pl-winter-wheat,works-pl.jsonl.gz,pl-winter-wheat.json.gz,65872,65748,65821,0.9951,0.9992,0.9969,1.0000,18,18,rebuilt,,,AQ;CI;ER;MX;SO;SS,2040: CI; 2041: AQ ER MX SO SS
+pl-with-fire-and-sword,works-pl.jsonl.gz,pl-with-fire-and-sword.json.gz,237735,237586,237645,0.9964,0.9989,0.9971,0.9993,64,64,rebuilt,,,,
+pt-an-english-family,works-pt.jsonl.gz,pt-an-english-family.json.gz,124016,122300,124051,0.9846,0.9987,0.9984,0.9984,39,39,rebuilt,,,,
+pt-auto-of-filodemo,works-pt.jsonl.gz,pt-auto-of-filodemo.json.gz,12842,3290,12845,0.2555,0.9995,0.9973,0.9993,1,1,rebuilt,,,,
+pt-boarding-house,works-pt.jsonl.gz,pt-boarding-house.json.gz,95524,95444,95444,0.9981,0.9981,0.9989,0.9989,22,22,kept,,,,
+pt-brazilwood,works-pt.jsonl.gz,pt-brazilwood.json.gz,7166,6424,7072,0.8907,0.9812,0.9936,0.9942,11,11,rebuilt,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;RU;SO;SS;TF;VC;WF;WS;YT,2029: RU; 2030: GT HN VC WS; 2033: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2035: CO ES GN GQ; 2054: CI; 2055: AQ ER MX SO SS
+pt-caramuru,works-pt.jsonl.gz,pt-caramuru.json.gz,45384,45313,45313,0.9972,0.9972,0.9988,0.9988,11,11,kept,,,,
+pt-counselor-ayres-memorial,works-pt.jsonl.gz,pt-counselor-ayres-memorial.json.gz,50925,50883,50883,0.9816,0.9816,0.9824,0.9824,180,180,kept,,,,
+pt-dom-casmurro,works-pt.jsonl.gz,pt-dom-casmurro.json.gz,66159,64900,65694,0.9729,0.9850,0.9917,0.9920,146,146,rebuilt,,,,
+pt-esau-and-jacob,works-pt.jsonl.gz,pt-esau-and-jacob.json.gz,72307,71826,71826,0.9850,0.9850,0.9916,0.9916,122,122,kept,,,,
+pt-eurico-the-priest,works-pt.jsonl.gz,pt-eurico-the-priest.json.gz,56409,56388,56388,0.9979,0.9979,0.9983,0.9983,20,20,kept,,,,
+pt-fallen-leaves,works-pt.jsonl.gz,pt-fallen-leaves.json.gz,8754,679,8748,0.0775,0.9706,0.9985,0.9713,1,45,rebuilt,,,,
+pt-first-songs,works-pt.jsonl.gz,pt-first-songs.json.gz,21760,306,21784,0.0140,0.9855,0.9967,0.9844,1,49,rebuilt and fixed by hand,,removed Vorwort (the publisher's title page and contents),,
+pt-five-minutes,works-pt.jsonl.gz,pt-five-minutes.json.gz,14723,14679,14679,0.9970,0.9970,1.0000,1.0000,10,10,kept,,,,
+pt-floating-foam,works-pt.jsonl.gz,pt-floating-foam.json.gz,7840,7562,7564,0.9526,0.9534,0.9876,0.9882,21,21,rebuilt,,,,
+pt-garden,works-pt.jsonl.gz,pt-garden.json.gz,23853,22710,22710,0.9255,0.9255,0.9721,0.9721,131,131,kept,,,,
+pt-hallucinated-city,works-pt.jsonl.gz,,,,,,,,,8,0,"withdrawn: Wikisource holds 7 of the book's poems, without the Prefácio Interessantíssimo or As Enfibraturas do Ipiranga; no whole source",,,,
+pt-helena,works-pt.jsonl.gz,pt-helena.json.gz,56621,56553,56553,0.9964,0.9964,0.9976,0.9976,28,28,kept,,,,
+pt-i-juca-pirama,works-pt.jsonl.gz,pt-i-juca-pirama.json.gz,2541,2531,2531,0.9780,0.9780,0.9818,0.9818,10,10,kept,,,,
+pt-i,works-pt.jsonl.gz,pt-i.json.gz,16820,16637,16637,0.9881,0.9881,0.9990,0.9990,56,56,kept,,,,
+pt-iaia-garcia,works-pt.jsonl.gz,pt-iaia-garcia.json.gz,56941,56907,56907,0.9980,0.9980,0.9986,0.9986,17,17,kept,,,,
+pt-innocence,works-pt.jsonl.gz,pt-innocence.json.gz,51344,51228,51228,0.9948,0.9948,0.9971,0.9971,31,31,kept,,,,
+pt-iracema,works-pt.jsonl.gz,pt-iracema.json.gz,29884,25732,25732,0.8566,0.8566,0.9949,0.9949,36,36,kept,,,,
+pt-legends-and-tales,works-pt.jsonl.gz,pt-legends-and-tales.json.gz,114521,1120,114062,0.0097,0.9930,0.9920,0.9970,2,66,rebuilt and fixed by hand,,removed TOMO I. (the publisher's title page and contents),,
+pt-luciola,works-pt.jsonl.gz,pt-luciola.json.gz,46060,46040,46040,0.9975,0.9975,0.9979,0.9979,20,20,kept,,,,
+pt-macunaima,works-pt.jsonl.gz,pt-macunaima.json.gz,43840,43767,43767,0.9982,0.9982,0.9998,0.9998,19,19,kept,,,AQ;CI;ER;MX;SO;SS,2045: CI; 2046: AQ ER MX SO SS
+pt-maranus,works-pt.jsonl.gz,pt-maranus.json.gz,23563,23394,23394,0.9907,0.9907,0.9979,0.9979,11,11,kept,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;RU;SO;SS;TF;VC;WF;WS;YT,2027: RU; 2028: GT HN VC WS; 2031: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2033: CO ES GN GQ; 2052: CI; 2053: AQ ER MX SO SS
+pt-marbles,works-pt.jsonl.gz,pt-marbles.json.gz,7273,7174,7174,0.9526,0.9526,0.9657,0.9657,44,44,kept,,,,
+pt-marilia-de-dirceu,works-pt.jsonl.gz,pt-marilia-de-dirceu.json.gz,21490,21475,21475,0.9772,0.9772,0.9778,0.9778,96,96,kept,,,,
+pt-maritime-ode,works-pt.jsonl.gz,pt-maritime-ode.json.gz,7538,7443,7540,0.9858,1.0000,0.9984,0.9997,1,1,rebuilt,,,AQ;CI;ER;MX;SO;SS,2035: CI; 2036: AQ ER MX SO SS
+pt-memoirs-of-a-militia-sergeant,works-pt.jsonl.gz,pt-memoirs-of-a-militia-sergeant.json.gz,60500,60382,60382,0.9941,0.9941,0.9961,0.9961,48,48,kept,,,,
+pt-missal,works-pt.jsonl.gz,pt-missal.json.gz,22442,266,22433,0.0118,0.9881,0.9962,0.9885,1,45,rebuilt and fixed by hand,,removed Vorwort (the publisher's title page),,
+pt-night-at-the-tavern,works-pt.jsonl.gz,pt-night-at-the-tavern.json.gz,18140,18093,18093,0.9957,0.9957,0.9983,0.9983,7,7,kept,,,,
+pt-poems,works-pt.jsonl.gz,pt-poems.json.gz,11489,400,11473,0.0342,0.9819,0.9825,0.9833,1,27,rebuilt and fixed by hand,,removed Vorwort (the publisher's title page and contents),,
+pt-poetic-sighs-and-longings,works-pt.jsonl.gz,pt-poetic-sighs-and-longings.json.gz,35903,35741,35741,0.9842,0.9844,0.9886,0.9889,57,57,rebuilt,,,,
+pt-quincas-borba,works-pt.jsonl.gz,pt-quincas-borba.json.gz,77574,77340,77340,0.9841,0.9841,0.9870,0.9870,202,202,kept,,,,
+pt-recollections-of-the-clerk-isaias-caminha,works-pt.jsonl.gz,pt-recollections-of-the-clerk-isaias-caminha.json.gz,60744,60716,60716,0.9984,0.9984,0.9988,0.9988,15,15,kept,,,,
+pt-senhora,works-pt.jsonl.gz,pt-senhora.json.gz,78017,77993,77993,0.9970,0.9970,0.9973,0.9973,42,42,kept,,,,
+pt-sonnets,works-pt.jsonl.gz,pt-sonnets.json.gz,3029,2864,2864,0.9194,0.9194,0.9724,0.9724,21,21,kept,,,,
+pt-the-anarchist-banker,works-pt.jsonl.gz,pt-the-anarchist-banker.json.gz,10919,10922,10922,1.0000,1.0000,0.9997,0.9997,1,1,kept,,,AQ;CI;ER;MX;SO;SS,2035: CI; 2036: AQ ER MX SO SS
+pt-the-athenaeum,works-pt.jsonl.gz,pt-the-athenaeum.json.gz,62199,55537,62140,0.8920,0.9982,0.9990,0.9991,12,12,rebuilt,,,,
+pt-the-bankruptcy,works-pt.jsonl.gz,pt-the-bankruptcy.json.gz,73683,73657,73657,0.9980,0.9980,0.9984,0.9984,25,25,kept,,,AQ;CI;ER;MX;SO;SS,2034: CI; 2035: AQ ER MX SO SS
+pt-the-baron-of-lavos,works-pt.jsonl.gz,pt-the-baron-of-lavos.json.gz,22247,22166,22166,0.9953,0.9953,0.9990,0.9990,5,5,kept,,,,
+pt-the-country-justice-of-the-peace,works-pt.jsonl.gz,pt-the-country-justice-of-the-peace.json.gz,5658,5608,5608,0.9912,0.9912,1.0000,1.0000,2,2,kept,,,,
+pt-the-crime-of-father-amaro,works-pt.jsonl.gz,pt-the-crime-of-father-amaro.json.gz,142674,142656,142656,0.9988,0.9988,0.9989,0.9989,27,27,kept, | check by hand: 1 scan pages not transcluded,,,
+pt-the-flesh,works-pt.jsonl.gz,pt-the-flesh.json.gz,49595,49212,49212,0.9905,0.9905,0.9983,0.9983,18,18,kept,,,,
+pt-the-girl-with-the-turned-up-nose,works-pt.jsonl.gz,pt-the-girl-with-the-turned-up-nose.json.gz,6873,6809,6809,0.9862,0.9862,0.9954,0.9954,7,7,kept,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;MF;MQ;MX;NC;PF;PM;RE;SO;SS;TF;WF;YT,2027: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2029: CO ES GN GQ; 2048: CI; 2049: AQ ER MX SO SS
+pt-the-good-black-man,works-pt.jsonl.gz,pt-the-good-black-man.json.gz,36385,36373,36373,0.9981,0.9981,0.9985,0.9985,12,12,kept,,,,
+pt-the-guarani,works-pt.jsonl.gz,pt-the-guarani.json.gz,108314,108142,108142,0.9960,0.9960,0.9976,0.9976,55,55,kept, | check by hand: 1 scan pages not transcluded,,,
+pt-the-illustrious-house-of-ramires,works-pt.jsonl.gz,pt-the-illustrious-house-of-ramires.json.gz,106434,106446,106487,0.9866,0.9950,0.9865,0.9945,13,13,rebuilt,,,,
+pt-the-jester,works-pt.jsonl.gz,pt-the-jester.json.gz,61385,61334,61334,0.9978,0.9978,0.9987,0.9987,17,17,kept,,,,
+pt-the-lyre-of-twenty-years,works-pt.jsonl.gz,pt-the-lyre-of-twenty-years.json.gz,36512,558,33717,0.0152,0.9089,0.9928,0.9843,1,89,rebuilt and fixed by hand,,removed Prefacio do Editor (the publisher's preface) | removed Duas palavras (the first editors' note on the dead poet's papers),,
+pt-the-maias,works-pt.jsonl.gz,pt-the-maias.json.gz,181397,181327,181359,0.9985,0.9994,0.9988,0.9996,18,18,rebuilt,,,,
+pt-the-mandarin,works-pt.jsonl.gz,pt-the-mandarin.json.gz,20563,20511,20523,0.9952,0.9974,0.9978,0.9994,9,9,rebuilt,,,,
+pt-the-mulatto,works-pt.jsonl.gz,pt-the-mulatto.json.gz,95747,95728,95728,0.9989,0.9989,0.9990,0.9990,19,19,kept,,,,
+pt-the-mystery-of-the-sintra-road,works-pt.jsonl.gz,pt-the-mystery-of-the-sintra-road.json.gz,68403,68307,68307,0.9977,0.9977,0.9992,0.9992,12,12,kept,,,,
+pt-the-nobles-of-the-moorish-house,works-pt.jsonl.gz,pt-the-nobles-of-the-moorish-house.json.gz,66131,66121,66122,0.9989,0.9989,0.9990,0.9991,25,25,rebuilt, | check by hand: 10 scan pages not transcluded; 12 scan pages not transcluded; 14 scan pages not transcluded; 15 scan pages not transcluded; 16 scan pages not transcluded; 7 scan pages not transcluded; 8 scan pages not transcluded,,,
+pt-the-novice,works-pt.jsonl.gz,pt-the-novice.json.gz,3288,3274,3274,0.9939,0.9939,0.9982,0.9982,10,10,kept,,,,
+pt-the-old-age-of-the-eternal-father,works-pt.jsonl.gz,pt-the-old-age-of-the-eternal-father.json.gz,20647,20597,20597,0.9901,0.9901,0.9925,0.9925,28,28,kept,,,,
+pt-the-play-of-india,works-pt.jsonl.gz,pt-the-play-of-india.json.gz,2728,2731,2731,1.0000,1.0000,0.9989,0.9989,1,1,kept,,,,
+pt-the-play-of-the-soul,works-pt.jsonl.gz,pt-the-play-of-the-soul.json.gz,3363,3365,3365,0.9997,0.9997,0.9991,0.9991,1,1,kept,,,,
+pt-the-posthumous-memoirs-of-bras-cubas,works-pt.jsonl.gz,pt-the-posthumous-memoirs-of-bras-cubas.json.gz,62736,59018,62114,0.9299,0.9793,0.9885,0.9891,162,162,rebuilt,,,,
+pt-the-psychiatrist,works-pt.jsonl.gz,pt-the-psychiatrist.json.gz,16919,16834,16834,0.9914,0.9914,0.9964,0.9964,13,13,kept,,,,
+pt-the-rector-s-wards,works-pt.jsonl.gz,pt-the-rector-s-wards.json.gz,95067,95104,95104,0.9982,0.9982,0.9978,0.9978,42,42,kept,,,,
+pt-the-relic,works-pt.jsonl.gz,pt-the-relic.json.gz,84862,84830,84830,0.9992,0.9992,0.9996,0.9996,9,9,kept,,,,
+pt-the-sad-end-of-policarpo-quaresma,works-pt.jsonl.gz,pt-the-sad-end-of-policarpo-quaresma.json.gz,66631,66487,66568,0.9968,0.9980,0.9989,0.9989,15,15,rebuilt,,,,
+pt-the-ship-of-hell,works-pt.jsonl.gz,pt-the-ship-of-hell.json.gz,4850,4718,4718,0.9598,0.9598,0.9866,0.9866,10,10,kept,,,,
+pt-the-slave-isaura,works-pt.jsonl.gz,pt-the-slave-isaura.json.gz,53418,53354,53362,0.9950,0.9970,0.9962,0.9980,22,22,rebuilt,,,,
+pt-the-slave-ship,works-pt.jsonl.gz,pt-the-slave-ship.json.gz,1256,1259,1259,1.0000,1.0000,0.9976,0.9976,1,1,kept,,,,
+pt-the-slum,works-pt.jsonl.gz,pt-the-slum.json.gz,81561,81539,81539,0.9984,0.9984,0.9987,0.9987,23,23,kept,,,,
+pt-the-uruguay,works-pt.jsonl.gz,pt-the-uruguay.json.gz,9105,9100,9100,0.9971,0.9971,0.9977,0.9977,5,5,kept,,,,
+pt-traditional-tales-of-the-portuguese-people,works-pt.jsonl.gz,pt-traditional-tales-of-the-portuguese-people.json.gz,140569,120107,122407,0.8433,0.8597,0.9870,0.9873,249,249,rebuilt,,,,
+pt-triumphal-ode,works-pt.jsonl.gz,pt-triumphal-ode.json.gz,1887,1889,1889,1.0000,1.0000,0.9989,0.9989,1,1,kept,,,AQ;CI;ER;MX;SO;SS,2035: CI; 2036: AQ ER MX SO SS
+pt-ursula,works-pt.jsonl.gz,pt-ursula.json.gz,44406,44331,44331,0.9959,0.9959,0.9976,0.9976,22,22,kept,,,,
+ro-povestea-lui-harap-alb,works-ro.jsonl.gz,ro-povestea-lui-harap-alb.json.gz,18700,18707,18707,0.9997,0.9997,0.9993,0.9993,2,2,kept,,,,
+ro-soacra-cu-trei-nurori,works-ro.jsonl.gz,ro-soacra-cu-trei-nurori.json.gz,2548,2550,2550,0.9992,0.9992,0.9984,0.9984,1,1,kept,,,,
+ro-povestea-porcului,works-ro.jsonl.gz,ro-povestea-porcului.json.gz,5764,5764,5764,0.9997,0.9997,0.9997,0.9997,1,1,kept,,,,
+ro-ivan-turbinca,works-ro.jsonl.gz,ro-ivan-turbinca.json.gz,5194,5194,5194,0.9996,0.9996,0.9996,0.9996,1,1,kept,,,,
+ro-povestea-lui-stan-patitul,works-ro.jsonl.gz,ro-povestea-lui-stan-patitul.json.gz,8209,8211,8211,0.9998,0.9998,0.9995,0.9995,1,1,kept,,,,
+ro-amintiri-din-copilarie,works-ro.jsonl.gz,ro-amintiri-din-copilarie.json.gz,26503,26496,26496,0.9995,0.9995,0.9998,0.9998,4,4,kept,,,,
+ro-mos-nichifor-cotcariul,works-ro.jsonl.gz,ro-mos-nichifor-cotcariul.json.gz,6049,6052,6052,1.0000,1.0000,0.9995,0.9995,1,1,kept,,,,
+ro-scrisoarea-i,works-ro.jsonl.gz,ro-scrisoarea-i.json.gz,1375,1375,1375,0.9985,0.9985,0.9985,0.9985,1,1,kept,,,,
+ro-scrisoarea-iii,works-ro.jsonl.gz,ro-scrisoarea-iii.json.gz,2460,2460,2460,0.9992,0.9992,0.9992,0.9992,1,1,kept,,,,
+ro-glossa,works-ro.jsonl.gz,ro-glossa.json.gz,385,386,386,1.0000,1.0000,0.9974,0.9974,1,1,kept,,,,
+ro-oda-in-metru-antic,works-ro.jsonl.gz,ro-oda-in-metru-antic.json.gz,283,113,113,0.3852,0.3852,0.9646,0.9646,1,1,kept,,,,
+ro-mai-am-un-singur-dor,works-ro.jsonl.gz,ro-mai-am-un-singur-dor.json.gz,310,141,141,0.4419,0.4419,0.9716,0.9716,1,1,kept,,,,
+ro-dorinta,works-ro.jsonl.gz,ro-dorinta.json.gz,294,121,121,0.4082,0.4082,0.9917,0.9917,1,1,kept,,,,
+ro-rugaciunea-unui-dac,works-ro.jsonl.gz,ro-rugaciunea-unui-dac.json.gz,611,418,418,0.6792,0.6792,0.9928,0.9928,1,1,kept,,,,
+ro-revedere,works-ro.jsonl.gz,ro-revedere.json.gz,160,161,161,1.0000,1.0000,0.9938,0.9938,1,1,kept,,,,
+ro-epigonii,works-ro.jsonl.gz,ro-epigonii.json.gz,1160,985,985,0.8483,0.8483,0.9990,0.9990,1,1,kept,,,,
+ro-venere-si-madona,works-ro.jsonl.gz,ro-venere-si-madona.json.gz,630,437,437,0.6889,0.6889,0.9931,0.9931,1,1,kept,,,,
+ro-calin-file-din-poveste,works-ro.jsonl.gz,ro-calin-file-din-poveste.json.gz,2684,2502,2502,0.9314,0.9314,0.9992,0.9992,1,1,kept,,,,
+ro-fat-frumos-din-lacrima,works-ro.jsonl.gz,ro-fat-frumos-din-lacrima.json.gz,7399,7401,7401,0.9997,0.9997,0.9995,0.9995,1,1,kept,,,,
+ro-sarmanul-dionis,works-ro.jsonl.gz,ro-sarmanul-dionis.json.gz,15144,15146,15146,1.0000,1.0000,0.9999,0.9999,1,1,kept,,,,
+ro-cezara,works-ro.jsonl.gz,ro-cezara.json.gz,10650,10641,10641,0.9989,0.9989,0.9997,0.9997,8,8,kept,,,,
+ro-geniu-pustiu,works-ro.jsonl.gz,ro-geniu-pustiu.json.gz,31003,31017,31009,0.9997,0.9999,0.9993,0.9997,3,3,rebuilt,,,,
+ro-o-scrisoare-pierduta,works-ro.jsonl.gz,ro-o-scrisoare-pierduta.json.gz,21416,21364,21364,0.9973,0.9973,0.9997,0.9997,4,4,kept,,,,
+ro-o-noapte-furtunoasa,works-ro.jsonl.gz,ro-o-noapte-furtunoasa.json.gz,13074,13043,13043,0.9974,0.9974,0.9998,0.9998,1,1,kept,,,,
+ro-d-ale-carnavalului,works-ro.jsonl.gz,ro-d-ale-carnavalului.json.gz,15365,15322,15322,0.9970,0.9970,0.9998,0.9998,1,1,kept,,,,
+ro-conu-leonida-fata-cu-reactiunea,works-ro.jsonl.gz,ro-conu-leonida-fata-cu-reactiunea.json.gz,3047,3040,3040,0.9961,0.9961,0.9984,0.9984,1,1,kept,,,,
+ro-napasta,works-ro.jsonl.gz,ro-napasta.json.gz,10666,10635,10635,0.9970,0.9970,0.9999,0.9999,1,1,kept,,,,
+ro-vizita,works-ro.jsonl.gz,ro-vizita.json.gz,1351,1352,1352,1.0000,1.0000,0.9993,0.9993,1,1,kept,,,,
+ro-la-hanul-lui-manjoala,works-ro.jsonl.gz,ro-la-hanul-lui-manjoala.json.gz,2983,2987,2987,1.0000,1.0000,0.9987,0.9987,1,1,kept,,,,
+ro-kir-ianulea,works-ro.jsonl.gz,ro-kir-ianulea.json.gz,10218,10220,10220,1.0000,1.0000,0.9998,0.9998,1,1,kept,,,,
+ro-calul-dracului,works-ro.jsonl.gz,ro-calul-dracului.json.gz,2994,2996,2996,1.0000,1.0000,0.9993,0.9993,1,1,kept,,,,
+ro-o-faclie-de-paste,works-ro.jsonl.gz,ro-o-faclie-de-paste.json.gz,4698,4697,4697,0.9989,0.9989,0.9991,0.9991,1,1,kept,,,,
+ro-doua-loturi,works-ro.jsonl.gz,ro-doua-loturi.json.gz,4740,4738,4742,0.9983,1.0000,0.9987,0.9996,1,1,rebuilt,,,,
+ro-lantul-slabiciunilor,works-ro.jsonl.gz,ro-lantul-slabiciunilor.json.gz,1207,1209,1209,1.0000,1.0000,0.9983,0.9983,1,1,kept,,,,
+ro-moara-cu-noroc,works-ro.jsonl.gz,ro-moara-cu-noroc.json.gz,39724,39706,39706,0.9995,0.9995,1.0000,1.0000,17,17,kept,,,,
+ro-padureanca,works-ro.jsonl.gz,ro-padureanca.json.gz,39806,39781,39781,0.9994,0.9994,1.0000,1.0000,22,22,kept,,,,
+ro-budulea-taichii,works-ro.jsonl.gz,ro-budulea-taichii.json.gz,18425,18416,18416,0.9995,0.9995,1.0000,1.0000,8,8,kept,,,,
+ro-popa-tanda,works-ro.jsonl.gz,ro-popa-tanda.json.gz,6775,6773,6773,0.9997,0.9997,1.0000,1.0000,3,3,kept,,,,
+ro-mara,works-ro.jsonl.gz,ro-mara.json.gz,98594,98551,98551,0.9983,0.9983,0.9987,0.9987,21,21,kept,,,,
+ro-zana-zorilor,works-ro.jsonl.gz,ro-zana-zorilor.json.gz,13590,13590,13590,0.9999,0.9999,0.9999,0.9999,1,1,kept,,,,
+ro-florita-din-codru,works-ro.jsonl.gz,ro-florita-din-codru.json.gz,7127,7127,7127,0.9996,0.9996,0.9996,0.9996,1,1,kept,,,,
+ro-chirita-in-provincie,works-ro.jsonl.gz,ro-chirita-in-provincie.json.gz,14635,14569,14569,0.9951,0.9951,0.9996,0.9996,2,2,kept,,,,
+ro-chirita-in-iasi,works-ro.jsonl.gz,ro-chirita-in-iasi.json.gz,14450,14390,14390,0.9956,0.9956,0.9998,0.9998,1,1,kept,,,,
+ro-despot-voda,works-ro.jsonl.gz,ro-despot-voda.json.gz,25157,25090,25090,0.9971,0.9971,0.9998,0.9998,7,7,kept,,,,
+ro-iorgu-de-la-sadagura,works-ro.jsonl.gz,ro-iorgu-de-la-sadagura.json.gz,13701,13629,13629,0.9945,0.9945,0.9997,0.9997,1,1,kept,,,,
+ro-rusaliile,works-ro.jsonl.gz,ro-rusaliile.json.gz,7285,7251,7251,0.9931,0.9931,0.9978,0.9978,2,2,kept,,,,
+ro-sanziana-si-pepelea,works-ro.jsonl.gz,ro-sanziana-si-pepelea.json.gz,19570,19430,19430,0.9922,0.9922,0.9994,0.9994,2,2,kept,,,,
+ro-piatra-din-casa,works-ro.jsonl.gz,ro-piatra-din-casa.json.gz,7441,7412,7412,0.9940,0.9940,0.9978,0.9978,2,2,kept,,,,
+ro-cinel-cinel,works-ro.jsonl.gz,ro-cinel-cinel.json.gz,5973,5945,5945,0.9930,0.9930,0.9976,0.9976,2,2,kept,,,,
+ro-paracliserul-sau-florin-si-florica,works-ro.jsonl.gz,ro-paracliserul-sau-florin-si-florica.json.gz,7412,7388,7388,0.9939,0.9939,0.9972,0.9972,2,2,kept,,,,
+ro-miorita-alecsandri-s-text,works-ro.jsonl.gz,ro-miorita-alecsandri-s-text.json.gz,420,421,421,1.0000,1.0000,0.9976,0.9976,1,1,kept,,,,
+ro-penes-curcanul,works-ro.jsonl.gz,ro-penes-curcanul.json.gz,911,913,913,1.0000,1.0000,0.9978,0.9978,1,1,kept,,,,
+ro-dan-capitan-de-plai,works-ro.jsonl.gz,ro-dan-capitan-de-plai.json.gz,3165,3161,3161,0.9959,0.9959,0.9972,0.9972,1,1,kept,,,,
+ro-dumbrava-rosie,works-ro.jsonl.gz,ro-dumbrava-rosie.json.gz,6449,5662,5662,0.8767,0.8767,0.9986,0.9986,7,7,kept,,,,
+ro-malul-siretului,works-ro.jsonl.gz,ro-malul-siretului.json.gz,141,143,143,1.0000,1.0000,0.9860,0.9860,1,1,kept,,,,
+ro-iarna,works-ro.jsonl.gz,ro-iarna.json.gz,126,127,127,1.0000,1.0000,0.9921,0.9921,1,1,kept,,,,
+ro-legenda-ciocarliei,works-ro.jsonl.gz,ro-legenda-ciocarliei.json.gz,2705,2701,2701,0.9959,0.9959,0.9974,0.9974,1,1,kept,,,,
+ro-sergentul,works-ro.jsonl.gz,ro-sergentul.json.gz,342,343,343,1.0000,1.0000,0.9971,0.9971,1,1,kept,,,,
+ro-apus-de-soare,works-ro.jsonl.gz,ro-apus-de-soare.json.gz,16977,16935,16935,0.9969,0.9969,0.9994,0.9994,4,4,kept,,,,
+ro-viforul,works-ro.jsonl.gz,ro-viforul.json.gz,23589,23555,23555,0.9981,0.9981,0.9995,0.9995,4,4,kept,,,,
+ro-luceafarul-delavrancea,works-ro.jsonl.gz,ro-luceafarul-delavrancea.json.gz,28553,28516,28516,0.9983,0.9983,0.9996,0.9996,5,5,kept,,,,
+ro-hagi-tudose,works-ro.jsonl.gz,ro-hagi-tudose.json.gz,5424,5417,5417,0.9987,0.9987,1.0000,1.0000,6,6,kept,,,,
+ro-bunicul,works-ro.jsonl.gz,ro-bunicul.json.gz,711,712,712,1.0000,1.0000,0.9986,0.9986,1,1,kept,,,,
+ro-bunica,works-ro.jsonl.gz,ro-bunica.json.gz,987,988,988,1.0000,1.0000,0.9990,0.9990,1,1,kept,,,,
+ro-sultanica,works-ro.jsonl.gz,ro-sultanica.json.gz,7372,7357,7357,0.9959,0.9959,0.9980,0.9980,2,2,kept,,,,
+ro-noaptea-de-mai,works-ro.jsonl.gz,ro-noaptea-de-mai.json.gz,1002,880,880,0.8752,0.8752,0.9966,0.9966,1,1,kept,,,,
+ro-noaptea-de-decembrie,works-ro.jsonl.gz,ro-noaptea-de-decembrie.json.gz,1650,1526,1526,0.9230,0.9230,0.9980,0.9980,1,1,kept,,,,
+ro-lewki,works-ro.jsonl.gz,ro-lewki.json.gz,669,618,618,0.9223,0.9223,0.9984,0.9984,1,1,kept,,,,
+ro-excelsior,works-ro.jsonl.gz,ro-excelsior.json.gz,201,77,77,0.3781,0.3781,0.9870,0.9870,1,1,kept,,,,
+ro-thalassa,works-ro.jsonl.gz,ro-thalassa.json.gz,29507,29482,29482,0.9968,0.9968,0.9977,0.9977,12,12,kept,,,,
+ro-nunta-zamfirei,works-ro.jsonl.gz,ro-nunta-zamfirei.json.gz,1006,881,881,0.8738,0.8738,0.9977,0.9977,1,1,kept,,,,
+ro-moartea-lui-fulger,works-ro.jsonl.gz,ro-moartea-lui-fulger.json.gz,1443,1319,1319,0.9120,0.9120,0.9977,0.9977,1,1,kept,,,,
+ro-el-zorab,works-ro.jsonl.gz,ro-el-zorab.json.gz,1008,883,883,0.8740,0.8740,0.9977,0.9977,1,1,kept,,,,
+ro-mama,works-ro.jsonl.gz,ro-mama.json.gz,434,337,337,0.7742,0.7742,0.9970,0.9970,1,1,kept,,,,
+ro-noi-vrem-pamant,works-ro.jsonl.gz,ro-noi-vrem-pamant.json.gz,510,415,415,0.8078,0.8078,0.9928,0.9928,1,1,kept,,,,
+ro-viata-la-tara,works-ro.jsonl.gz,ro-viata-la-tara.json.gz,49921,49897,49897,0.9995,0.9995,1.0000,1.0000,23,23,kept,,,,
+ro-tanase-scatiu,works-ro.jsonl.gz,ro-tanase-scatiu.json.gz,27734,27720,27720,0.9995,0.9995,1.0000,1.0000,12,12,kept,,,,
+ro-in-razboi,works-ro.jsonl.gz,ro-in-razboi.json.gz,42271,42252,42252,0.9996,0.9996,1.0000,1.0000,18,18,kept,,,,
+ro-indreptari,works-ro.jsonl.gz,ro-indreptari.json.gz,10074,10052,10075,0.9977,1.0000,0.9999,0.9999,1,1,rebuilt,,,,
+ro-lume-noua-si-lume-veche,works-ro.jsonl.gz,ro-lume-noua-si-lume-veche.json.gz,841,832,846,0.9834,1.0000,0.9940,0.9941,1,1,rebuilt,,,,
+ro-ion,works-ro.jsonl.gz,ro-ion.json.gz,156907,156839,156839,0.9989,0.9989,0.9994,0.9994,15,15,kept,,,AQ;CI;ER;MX;SO;SS,2044: CI; 2045: AQ ER MX SO SS
+ro-padurea-spanzuratilor,works-ro.jsonl.gz,ro-padurea-spanzuratilor.json.gz,84698,84700,84700,0.9996,0.9996,0.9995,0.9995,7,7,kept,,,AQ;CI;ER;MX;SO;SS,2044: CI; 2045: AQ ER MX SO SS
+ro-adam-si-eva,works-ro.jsonl.gz,ro-adam-si-eva.json.gz,81451,81427,81427,0.9996,0.9996,0.9999,0.9999,9,9,kept,,,AQ;CI;ER;MX;SO;SS,2044: CI; 2045: AQ ER MX SO SS
+ro-ciuleandra,works-ro.jsonl.gz,ro-ciuleandra.json.gz,38724,38692,38692,0.9990,0.9990,0.9999,0.9999,31,31,kept,,,AQ;CI;ER;MX;SO;SS,2044: CI; 2045: AQ ER MX SO SS
+ro-in-muntii-neamtului,works-ro.jsonl.gz,ro-in-muntii-neamtului.json.gz,50324,50328,50315,0.9995,0.9997,0.9994,0.9999,5,5,rebuilt,,,,
+ro-amintiri-dintr-o-calatorie,works-ro.jsonl.gz,ro-amintiri-dintr-o-calatorie.json.gz,46554,46550,46531,0.9992,0.9995,0.9993,1.0000,10,10,rebuilt,,,,
+ro-cucoana-marieta,works-ro.jsonl.gz,ro-cucoana-marieta.json.gz,6406,6408,6408,1.0000,1.0000,0.9997,0.9997,1,1,kept,,,,
+ro-doamna-chiajna,works-ro.jsonl.gz,ro-doamna-chiajna.json.gz,14369,14358,14358,0.9992,0.9992,1.0000,1.0000,4,4,kept,,,,
+ro-mihnea-voda-cel-rau,works-ro.jsonl.gz,ro-mihnea-voda-cel-rau.json.gz,7973,7949,7949,0.9945,0.9945,0.9975,0.9975,4,4,kept,,,,
+ro-pseudo-kynegetikos,works-ro.jsonl.gz,ro-pseudo-kynegetikos.json.gz,38742,38684,38725,0.9949,0.9996,0.9964,1.0000,13,13,rebuilt,,,,
+ro-tigrul-pacalit,works-ro.jsonl.gz,ro-tigrul-pacalit.json.gz,2166,2168,2168,1.0000,1.0000,0.9991,0.9991,1,1,kept,,,,
+ro-jupan-ranica-vulpoiul,works-ro.jsonl.gz,ro-jupan-ranica-vulpoiul.json.gz,3225,3228,3228,1.0000,1.0000,0.9991,0.9991,1,1,kept,,,,
+ro-alexandru-lapusneanul,works-ro.jsonl.gz,ro-alexandru-lapusneanul.json.gz,6780,6763,6763,0.9975,0.9975,1.0000,1.0000,4,4,kept,,,,
+ro-sobieski-si-romanii,works-ro.jsonl.gz,ro-sobieski-si-romanii.json.gz,1903,1906,1906,1.0000,1.0000,0.9984,0.9984,1,1,kept,,,,
+ro-ciocoii-vechi-si-noi,works-ro.jsonl.gz,ro-ciocoii-vechi-si-noi.json.gz,72013,71738,71847,0.9927,0.9943,0.9965,0.9965,35,35,rebuilt,,,,
+ro-razvan-si-vidra,works-ro.jsonl.gz,ro-razvan-si-vidra.json.gz,24121,23897,24101,0.9874,0.9990,0.9967,0.9998,6,6,rebuilt,,,,
+ro-ursita,works-ro.jsonl.gz,ro-ursita.json.gz,23545,23517,23517,0.9950,0.9950,0.9962,0.9962,16,16,kept,,,,
+ro-craii-de-curtea-veche,works-ro.jsonl.gz,ro-craii-de-curtea-veche.json.gz,36528,36519,36519,0.9996,0.9996,0.9998,0.9998,4,4,kept,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+ro-remember,works-ro.jsonl.gz,ro-remember.json.gz,6615,6616,6616,1.0000,1.0000,0.9998,0.9998,1,1,kept,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+ro-bratul-andromedei,works-ro.jsonl.gz,ro-bratul-andromedei.json.gz,61788,61800,61800,0.9998,0.9998,0.9996,0.9996,4,4,kept,,,AQ;CI;ER;MX;SO;SS,2035: CI; 2036: AQ ER MX SO SS
+ro-povestea-vorbei,works-ro.jsonl.gz,ro-povestea-vorbei.json.gz,55685,55427,55427,0.9954,0.9954,1.0000,1.0000,38,38,kept,,,,
+ro-nazdravaniile-lui-nastratin-hogea,works-ro.jsonl.gz,ro-nazdravaniile-lui-nastratin-hogea.json.gz,3174,3113,3113,0.9770,0.9770,0.9961,0.9961,1,1,kept,,,,
+ro-legende-sau-basmele-romanilor,works-ro.jsonl.gz,ro-legende-sau-basmele-romanilor.json.gz,133684,118191,133755,0.8823,0.9985,0.9980,0.9980,33,38,rebuilt,,,,
+ro-tinerete-fara-batranete-si-viata-fara-de-moarte,works-ro.jsonl.gz,ro-tinerete-fara-batranete-si-viata-fara-de-moarte.json.gz,3458,3439,3439,0.9933,0.9933,0.9988,0.9988,1,1,kept,,,,
+ro-praslea-cel-voinic-si-merele-de-aur,works-ro.jsonl.gz,ro-praslea-cel-voinic-si-merele-de-aur.json.gz,4576,4581,4581,0.9996,0.9996,0.9985,0.9985,1,1,kept,,,,
+ro-greuceanu,works-ro.jsonl.gz,ro-greuceanu.json.gz,3642,3639,3639,0.9989,0.9989,0.9997,0.9997,1,1,kept,,,,
+ro-aleodor-imparat,works-ro.jsonl.gz,ro-aleodor-imparat.json.gz,2413,2415,2415,1.0000,1.0000,0.9992,0.9992,1,1,kept,,,,
+ro-balaurul-cel-cu-sapte-capete,works-ro.jsonl.gz,ro-balaurul-cel-cu-sapte-capete.json.gz,1922,1925,1925,0.9990,0.9990,0.9974,0.9974,1,1,kept,,,,
+ro-rugaciune,works-ro.jsonl.gz,ro-rugaciune.json.gz,242,243,243,1.0000,1.0000,0.9959,0.9959,1,1,kept,,,AQ;CI;ER;MX;SO;SS,2038: CI; 2039: AQ ER MX SO SS
+ro-oltul,works-ro.jsonl.gz,ro-oltul.json.gz,335,336,336,1.0000,1.0000,0.9970,0.9970,1,1,kept,,,AQ;CI;ER;MX;SO;SS,2038: CI; 2039: AQ ER MX SO SS
+ro-clacasii,works-ro.jsonl.gz,ro-clacasii.json.gz,787,740,740,0.9390,0.9390,0.9986,0.9986,1,1,kept,,,AQ;CI;ER;MX;SO;SS,2038: CI; 2039: AQ ER MX SO SS
+ro-rapsodii-de-toamna,works-ro.jsonl.gz,ro-rapsodii-de-toamna.json.gz,687,618,618,0.8952,0.8952,0.9951,0.9951,1,1,kept,,,AQ;CI;ER;MX;SO;SS,2037: CI; 2038: AQ ER MX SO SS
+ro-rapsodii-de-primavara,works-ro.jsonl.gz,ro-rapsodii-de-primavara.json.gz,378,315,315,0.8254,0.8254,0.9905,0.9905,1,1,kept,,,AQ;CI;ER;MX;SO;SS,2037: CI; 2038: AQ ER MX SO SS
+ro-balada-mortii,works-ro.jsonl.gz,ro-balada-mortii.json.gz,255,191,191,0.7412,0.7412,0.9895,0.9895,1,1,kept,,,AQ;CI;ER;MX;SO;SS,2037: CI; 2038: AQ ER MX SO SS
+ro-celei-care-pleaca,works-ro.jsonl.gz,ro-celei-care-pleaca.json.gz,127,130,130,1.0000,1.0000,0.9769,0.9769,1,1,kept,,,AQ;CI;ER;MX;SO;SS,2044: CI; 2045: AQ ER MX SO SS
+ro-cantec-de-drum,works-ro.jsonl.gz,ro-cantec-de-drum.json.gz,85,88,88,1.0000,1.0000,0.9659,0.9659,1,1,kept,,,AQ;CI;ER;MX;SO;SS,2044: CI; 2045: AQ ER MX SO SS
+ro-acuarela,works-ro.jsonl.gz,ro-acuarela.json.gz,105,106,106,1.0000,1.0000,0.9906,0.9906,1,1,kept,,,AQ;CI;ER;MX;SO;SS,2044: CI; 2045: AQ ER MX SO SS
+ro-la-medeleni,works-ro.jsonl.gz,ro-la-medeleni.json.gz,71025,70927,70936,0.9973,0.9981,0.9987,0.9993,8,8,rebuilt,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;RU;SO;SS;TF;VC;WF;WS;YT,2029: RU; 2030: GT HN VC WS; 2033: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2035: CO ES GN GQ; 2054: CI; 2055: AQ ER MX SO SS
+ro-ulita-copilariei,works-ro.jsonl.gz,ro-ulita-copilariei.json.gz,2403,2390,2390,0.9942,0.9942,0.9996,0.9996,1,1,kept,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;RU;SO;SS;TF;VC;WF;WS;YT,2029: RU; 2030: GT HN VC WS; 2033: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2035: CO ES GN GQ; 2054: CI; 2055: AQ ER MX SO SS
+ro-palnia-si-stamate,works-ro.jsonl.gz,ro-palnia-si-stamate.json.gz,1431,1429,1429,0.9965,0.9965,0.9979,0.9979,1,1,kept,,,,
+ro-fuchsiada,works-ro.jsonl.gz,ro-fuchsiada.json.gz,2381,2382,2382,1.0000,1.0000,0.9996,0.9996,1,1,kept,,,,
+ru-a-cloud-in-trousers,works-ru.jsonl.gz,ru-a-cloud-in-trousers.json.gz,2263,2263,2263,1.0000,1.0000,1.0000,1.0000,4,4,kept,,,AQ;CI;ER;MX;SO;SS,2030: CI; 2031: AQ ER MX SO SS
+ru-a-common-story,works-ru.jsonl.gz,ru-a-common-story.json.gz,92173,92068,92103,0.9977,0.9982,0.9989,0.9989,13,13,rebuilt,,,,
+ru-a-double-life,works-ru.jsonl.gz,ru-a-double-life.json.gz,22204,21582,21582,0.9715,0.9715,0.9995,0.9995,2,2,kept,,,,
+ru-a-hero-of-our-time,works-ru.jsonl.gz,ru-a-hero-of-our-time.json.gz,41898,41805,41805,0.9971,0.9971,0.9993,0.9993,8,8,kept,,,,
+ru-a-journey-from-st-petersburg-to-moscow,works-ru.jsonl.gz,ru-a-journey-from-st-petersburg-to-moscow.json.gz,51124,51094,51094,0.9993,0.9993,0.9999,0.9999,26,26,kept,,,,
+ru-a-month-in-the-country,works-ru.jsonl.gz,ru-a-month-in-the-country.json.gz,29406,29354,29372,0.9978,0.9988,0.9995,1.0000,6,6,rebuilt,,,,
+ru-a-nest-of-the-gentry,works-ru.jsonl.gz,ru-a-nest-of-the-gentry.json.gz,47374,47169,47169,0.9910,0.9910,0.9953,0.9953,46,46,kept,,,,
+ru-a-prisoner-of-the-caucasus,works-ru.jsonl.gz,ru-a-prisoner-of-the-caucasus.json.gz,6599,6592,6592,0.9989,0.9989,1.0000,1.0000,6,6,kept,,,,
+ru-a-provincial-tale,works-ru.jsonl.gz,ru-a-provincial-tale.json.gz,14531,14462,14462,0.9949,0.9949,0.9997,0.9997,26,26,kept,,,AQ;CI;ER;MX;SO;SS,2037: CI; 2038: AQ ER MX SO SS
+ru-a-sportsman-s-sketches,works-ru.jsonl.gz,ru-a-sportsman-s-sketches.json.gz,101641,101551,101551,0.9964,0.9964,0.9973,0.9973,40,40,kept,,,,
+ru-aelita,works-ru.jsonl.gz,ru-aelita.json.gz,39891,38819,38819,0.9728,0.9728,0.9996,0.9996,3,3,kept,,,AQ;CI;ER;MX;SO;SS,2045: CI; 2046: AQ ER MX SO SS
+ru-after-the-ball,works-ru.jsonl.gz,ru-after-the-ball.json.gz,3106,3108,3108,1.0000,1.0000,0.9994,0.9994,1,1,kept,,,,
+ru-anna-karenina,works-ru.jsonl.gz,ru-anna-karenina.json.gz,270547,270805,270805,0.9957,0.9957,0.9947,0.9947,239,239,kept,,,,
+ru-anna-snegina,works-ru.jsonl.gz,ru-anna-snegina.json.gz,2975,2974,2974,0.9997,0.9997,1.0000,1.0000,1,1,kept,,,,
+ru-antonov-apples,works-ru.jsonl.gz,ru-antonov-apples.json.gz,4905,4907,4907,1.0000,1.0000,0.9996,0.9996,1,1,kept,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;RU;SO;SS;TF;VC;WF;WS;YT,2028: RU; 2029: GT HN VC WS; 2032: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2034: CO ES GN GQ; 2053: CI; 2054: AQ ER MX SO SS
+ru-asya,works-ru.jsonl.gz,ru-asya.json.gz,13907,13993,13888,0.7584,0.9910,0.7537,0.9924,22,22,rebuilt,,,,
+ru-boris-godunov,works-ru.jsonl.gz,ru-boris-godunov.json.gz,11274,11656,11275,0.9509,0.9999,0.9197,0.9998,2,2,rebuilt,,,,
+ru-borodino,works-ru.jsonl.gz,ru-borodino.json.gz,536,409,409,0.7612,0.7612,0.9976,0.9976,1,1,kept,,,,
+ru-chapaev,works-ru.jsonl.gz,ru-chapaev.json.gz,82110,82110,82110,0.9989,0.9989,0.9989,0.9989,15,15,kept,,,AQ;ER;MX;SO;SS,2027: AQ ER MX SO SS
+ru-childhood,works-ru.jsonl.gz,ru-childhood.json.gz,30762,30325,30325,0.9822,0.9822,0.9964,0.9964,28,28,kept,,,,
+ru-crime-and-punishment,works-ru.jsonl.gz,ru-crime-and-punishment.json.gz,172676,172691,172691,0.9987,0.9987,0.9986,0.9986,41,41,kept,,,,
+ru-dead-souls,works-ru.jsonl.gz,ru-dead-souls.json.gz,113747,113578,113599,0.9974,0.9976,0.9989,0.9989,18,18,rebuilt,,,,
+ru-diaboliad,works-ru.jsonl.gz,ru-diaboliad.json.gz,9825,9788,9788,0.9961,0.9961,0.9999,0.9999,11,11,kept,,,AQ;CI;ER;MX;SO;SS,2040: CI; 2041: AQ ER MX SO SS
+ru-diary-of-a-madman,works-ru.jsonl.gz,ru-diary-of-a-madman.json.gz,6748,6706,6706,0.9930,0.9938,0.9993,1.0000,1,1,rebuilt,,,,
+ru-dubrovsky,works-ru.jsonl.gz,ru-dubrovsky.json.gz,20716,20610,20610,0.9943,0.9943,0.9994,0.9994,19,19,kept,,,,
+ru-eugene-onegin,works-ru.jsonl.gz,ru-eugene-onegin.json.gz,25894,24831,24825,0.9556,0.9562,0.9965,0.9974,11,11,rebuilt,,,,
+ru-fables,works-ru.jsonl.gz,ru-fables.json.gz,48441,40071,41518,0.8052,0.8335,0.9734,0.9724,212,212,rebuilt and fixed by hand,,removed Vorwort (Wikisource's list of the editions and fables) | removed Стихотворения (Wikisource's list of Krylov's other poems) | removed Иван Андреевич Крылов (Krylov's author page on Wikisource),,
+ru-falling-leaves,works-ru.jsonl.gz,ru-falling-leaves.json.gz,710,709,709,0.9986,0.9986,1.0000,1.0000,1,1,kept,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;RU;SO;SS;TF;VC;WF;WS;YT,2028: RU; 2029: GT HN VC WS; 2032: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2034: CO ES GN GQ; 2053: CI; 2054: AQ ER MX SO SS
+ru-fathers-and-sons,works-ru.jsonl.gz,ru-fathers-and-sons.json.gz,54889,54757,54757,0.9950,0.9950,0.9974,0.9974,28,28,kept,,,,
+ru-first-love,works-ru.jsonl.gz,ru-first-love.json.gz,19009,18928,18928,0.9900,0.9900,0.9942,0.9942,22,22,kept,,,,
+ru-grandfather-mazay-and-the-hares,works-ru.jsonl.gz,ru-grandfather-mazay-and-the-hares.json.gz,768,768,768,1.0000,1.0000,1.0000,1.0000,1,1,kept,,,,
+ru-hadji-murat,works-ru.jsonl.gz,ru-hadji-murat.json.gz,35561,35520,35520,0.9985,0.9985,0.9996,0.9996,25,25,kept,,,,
+ru-how-one-muzhik-fed-two-generals,works-ru.jsonl.gz,ru-how-one-muzhik-fed-two-generals.json.gz,2051,2059,2059,0.9995,0.9995,0.9956,0.9956,1,1,kept,,,,
+ru-humiliated-and-insulted,works-ru.jsonl.gz,ru-humiliated-and-insulted.json.gz,119561,119477,119477,0.9992,0.9992,0.9999,0.9999,46,46,kept,,,,
+ru-in-bad-company,works-ru.jsonl.gz,ru-in-bad-company.json.gz,17978,17966,17966,0.9961,0.9961,0.9967,0.9967,10,10,kept,,,,
+ru-in-the-world,works-ru.jsonl.gz,ru-in-the-world.json.gz,83176,82930,82930,0.9970,0.9970,1.0000,1.0000,20,20,kept,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+ru-it-s-a-family-affair,works-ru.jsonl.gz,ru-it-s-a-family-affair.json.gz,18095,18011,18011,0.9950,0.9950,0.9997,0.9997,4,4,kept,,,,
+ru-judas-iscariot,works-ru.jsonl.gz,ru-judas-iscariot.json.gz,18895,18875,18875,0.9988,0.9988,0.9998,0.9998,9,9,kept,,,,
+ru-kashtanka,works-ru.jsonl.gz,ru-kashtanka.json.gz,5954,5923,5923,0.9948,0.9948,1.0000,1.0000,7,7,kept,,,,
+ru-kyukhlya,works-ru.jsonl.gz,ru-kyukhlya.json.gz,85138,81216,81217,0.9538,0.9538,0.9998,0.9999,12,12,rebuilt,,,AQ;CI;ER;MX;SO;SS,2043: CI; 2044: AQ ER MX SO SS
+ru-lady-macbeth-of-the-mtsensk-district,works-ru.jsonl.gz,ru-lady-macbeth-of-the-mtsensk-district.json.gz,13879,13399,13399,0.9654,0.9654,1.0000,1.0000,1,1,kept,,,,
+ru-lieutenant-kije,works-ru.jsonl.gz,ru-lieutenant-kije.json.gz,7441,7402,7404,0.9942,0.9950,0.9995,1.0000,23,23,rebuilt,,,AQ;CI;ER;MX;SO;SS,2043: CI; 2044: AQ ER MX SO SS
+ru-light-breathing,works-ru.jsonl.gz,ru-light-breathing.json.gz,1670,1672,1672,1.0000,1.0000,0.9988,0.9988,1,1,kept,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;RU;SO;SS;TF;VC;WF;WS;YT,2028: RU; 2029: GT HN VC WS; 2032: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2034: CO ES GN GQ; 2053: CI; 2054: AQ ER MX SO SS
+ru-marriage,works-ru.jsonl.gz,ru-marriage.json.gz,13298,13169,13169,0.9903,0.9903,1.0000,1.0000,2,2,kept,,,,
+ru-masquerade,works-ru.jsonl.gz,ru-masquerade.json.gz,14931,15675,14654,0.8874,0.9808,0.8453,0.9994,4,5,rebuilt,,,,
+ru-mother,works-ru.jsonl.gz,ru-mother.json.gz,86829,86809,86809,0.9993,0.9993,0.9995,0.9995,7,7,kept,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+ru-mozart-and-salieri,works-ru.jsonl.gz,ru-mozart-and-salieri.json.gz,1389,1388,1388,0.9993,0.9993,1.0000,1.0000,2,2,kept,,,,
+ru-mtsyri,works-ru.jsonl.gz,ru-mtsyri.json.gz,3371,3368,3368,0.9961,0.9961,0.9970,0.9970,26,26,kept,,,,
+ru-mumu,works-ru.jsonl.gz,ru-mumu.json.gz,8503,8503,8503,0.9999,0.9999,0.9999,0.9999,1,1,kept,,,,
+ru-my-childhood,works-ru.jsonl.gz,ru-my-childhood.json.gz,54524,54508,54508,0.9996,0.9996,0.9999,0.9999,13,13,kept,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+ru-my-universities,works-ru.jsonl.gz,ru-my-universities.json.gz,35280,34632,34691,0.9809,0.9828,0.9993,0.9995,3,3,rebuilt,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+ru-nikita-s-childhood,works-ru.jsonl.gz,ru-nikita-s-childhood.json.gz,28437,26701,26701,0.9390,0.9390,1.0000,1.0000,34,34,kept,,,AQ;CI;ER;MX;SO;SS,2045: CI; 2046: AQ ER MX SO SS
+ru-notes-from-the-house-of-the-dead,works-ru.jsonl.gz,ru-notes-from-the-house-of-the-dead.json.gz,98366,97985,98140,0.9943,0.9962,0.9981,0.9985,22,22,rebuilt,,,,
+ru-notes-from-underground,works-ru.jsonl.gz,ru-notes-from-underground.json.gz,35345,35307,35311,0.9957,0.9959,0.9967,0.9969,21,21,rebuilt,,,,
+ru-notes-of-a-schoolgirl,works-ru.jsonl.gz,ru-notes-of-a-schoolgirl.json.gz,36822,36621,36815,0.9945,0.9998,0.9999,1.0000,25,25,rebuilt,,,AQ;CI;ER;MX;SO;SS,2037: CI; 2038: AQ ER MX SO SS
+ru-oblomov,works-ru.jsonl.gz,ru-oblomov.json.gz,148669,148639,148639,0.9983,0.9983,0.9985,0.9985,46,46,kept,,,,
+ru-old-izergil,works-ru.jsonl.gz,ru-old-izergil.json.gz,6976,6976,6976,1.0000,1.0000,1.0000,1.0000,3,3,kept,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+ru-olesya,works-ru.jsonl.gz,ru-olesya.json.gz,22440,22425,22425,0.9993,0.9993,1.0000,1.0000,14,14,kept,,,AQ;CI;ER;MX;SO;SS,2038: CI; 2039: AQ ER MX SO SS
+ru-on-the-eve,works-ru.jsonl.gz,ru-on-the-eve.json.gz,44111,43954,43954,0.9926,0.9926,0.9961,0.9961,35,35,kept,,,,
+ru-poor-folk,works-ru.jsonl.gz,ru-poor-folk.json.gz,42157,42108,42115,0.9966,0.9968,0.9977,0.9978,19,19,rebuilt,,,,
+ru-poor-liza,works-ru.jsonl.gz,ru-poor-liza.json.gz,5053,5055,5055,1.0000,1.0000,0.9996,0.9996,1,1,kept,,,,
+ru-prince-serebrenni,works-ru.jsonl.gz,ru-prince-serebrenni.json.gz,91942,91562,91559,0.9937,0.9937,0.9978,0.9979,41,41,rebuilt,,,,
+ru-professor-dowell-s-head,works-ru.jsonl.gz,ru-professor-dowell-s-head.json.gz,10148,9393,9393,0.9256,0.9256,1.0000,1.0000,1,1,kept,,,AQ;CI;ER;MX;SO;SS,2042: CI; 2043: AQ ER MX SO SS
+ru-red-nosed-frost,works-ru.jsonl.gz,ru-red-nosed-frost.json.gz,4531,4531,4531,1.0000,1.0000,1.0000,1.0000,1,1,kept,,,,
+ru-resurrection,works-ru.jsonl.gz,ru-resurrection.json.gz,136880,136682,136747,0.9938,0.9943,0.9953,0.9953,129,129,rebuilt,,,,
+ru-rudin,works-ru.jsonl.gz,ru-rudin.json.gz,35805,35739,35739,0.9965,0.9965,0.9983,0.9983,13,13,kept,,,,
+ru-ruslan-and-ludmila,works-ru.jsonl.gz,ru-ruslan-and-ludmila.json.gz,11860,11871,11861,0.8623,1.0000,0.8615,0.9999,1,1,rebuilt,,,,
+ru-russian-folk-tales,works-ru.jsonl.gz,ru-russian-folk-tales.json.gz,420946,421196,421221,0.9534,0.9889,0.9528,0.9883,444,444,rebuilt,,,,
+ru-scarlet-sails,works-ru.jsonl.gz,ru-scarlet-sails.json.gz,19994,19975,20000,0.9985,0.9998,0.9995,0.9995,2,2,rebuilt,,,AQ;CI;ER;MX;SO;SS,2032: CI; 2033: AQ ER MX SO SS
+ru-sevastopol-sketches,works-ru.jsonl.gz,ru-sevastopol-sketches.json.gz,35359,35496,35496,0.9947,0.9947,0.9908,0.9908,44,44,kept,,,,
+ru-she-who-runs-on-the-waves,works-ru.jsonl.gz,ru-she-who-runs-on-the-waves.json.gz,56106,56014,56014,0.9983,0.9983,0.9999,0.9999,36,36,kept,,,AQ;CI;ER;MX;SO;SS,2032: CI; 2033: AQ ER MX SO SS
+ru-silentium,works-ru.jsonl.gz,ru-silentium.json.gz,76,75,75,0.9868,0.9868,1.0000,1.0000,1,1,kept,,,,
+ru-svetlana,works-ru.jsonl.gz,ru-svetlana.json.gz,992,993,993,1.0000,1.0000,0.9990,0.9990,1,1,kept,,,,
+ru-taras-bulba,works-ru.jsonl.gz,ru-taras-bulba.json.gz,36922,36913,36913,0.9982,0.9982,0.9985,0.9985,12,12,kept,,,,
+ru-the-amphibian-man,works-ru.jsonl.gz,ru-the-amphibian-man.json.gz,45325,45244,45260,0.9981,0.9984,0.9999,0.9999,21,21,rebuilt,,,AQ;CI;ER;MX;SO;SS,2042: CI; 2043: AQ ER MX SO SS
+ru-the-artamonov-business,works-ru.jsonl.gz,ru-the-artamonov-business.json.gz,72033,71978,72035,0.9987,0.9996,0.9995,0.9996,7,7,rebuilt,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+ru-the-bedbug,works-ru.jsonl.gz,ru-the-bedbug.json.gz,7919,8056,7920,0.9735,1.0000,0.9569,0.9999,1,1,rebuilt,,,AQ;CI;ER;MX;SO;SS,2030: CI; 2031: AQ ER MX SO SS
+ru-the-black-hen,works-ru.jsonl.gz,ru-the-black-hen.json.gz,8637,8641,8641,0.9999,0.9999,0.9994,0.9994,1,1,kept,,,,
+ru-the-black-man,works-ru.jsonl.gz,ru-the-black-man.json.gz,497,499,499,1.0000,1.0000,0.9960,0.9960,1,1,kept,,,,
+ru-the-blind-musician,works-ru.jsonl.gz,ru-the-blind-musician.json.gz,36120,36108,36108,0.9970,0.9984,0.9973,0.9988,9,9,rebuilt,,,,
+ru-the-bronze-horseman,works-ru.jsonl.gz,ru-the-bronze-horseman.json.gz,2130,2152,2120,0.9850,0.9944,0.9749,0.9991,1,1,rebuilt,,,,
+ru-the-brothers-karamazov,works-ru.jsonl.gz,ru-the-brothers-karamazov.json.gz,297483,296339,296357,0.9939,0.9940,0.9977,0.9978,101,101,rebuilt,,,,
+ru-the-captain-s-daughter,works-ru.jsonl.gz,ru-the-captain-s-daughter.json.gz,33238,32814,32817,0.9853,0.9855,0.9980,0.9981,15,15,rebuilt,,,,
+ru-the-cave,works-ru.jsonl.gz,ru-the-cave.json.gz,2505,2505,2505,1.0000,1.0000,1.0000,1.0000,1,1,kept,,,AQ;CI;ER;MX;SO;SS,2037: CI; 2038: AQ ER MX SO SS
+ru-the-chameleon,works-ru.jsonl.gz,ru-the-chameleon.json.gz,1049,907,907,0.8618,0.8618,0.9967,0.9967,1,1,kept,,,,
+ru-the-cherry-orchard,works-ru.jsonl.gz,ru-the-cherry-orchard.json.gz,13171,13090,13090,0.9935,0.9935,0.9997,0.9997,4,4,kept,,,,
+ru-the-cossacks,works-ru.jsonl.gz,ru-the-cossacks.json.gz,45592,45601,45601,0.9995,0.9995,0.9993,0.9993,4,4,kept,,,,
+ru-the-darling,works-ru.jsonl.gz,ru-the-darling.json.gz,3877,3877,3877,0.9997,0.9997,0.9997,0.9997,1,1,kept,,,,
+ru-the-death-of-a-government-clerk,works-ru.jsonl.gz,ru-the-death-of-a-government-clerk.json.gz,686,687,687,0.9985,0.9985,0.9971,0.9971,1,1,kept,,,,
+ru-the-death-of-ivan-ilyich,works-ru.jsonl.gz,ru-the-death-of-ivan-ilyich.json.gz,18542,17473,17502,0.9417,0.9439,0.9993,1.0000,12,12,rebuilt,,,,
+ru-the-demon,works-ru.jsonl.gz,ru-the-demon.json.gz,4872,4870,4870,0.9945,0.9945,0.9949,0.9949,1,1,kept,,,,
+ru-the-dream-of-a-ridiculous-man,works-ru.jsonl.gz,ru-the-dream-of-a-ridiculous-man.json.gz,7276,7270,7270,0.9992,0.9992,1.0000,1.0000,5,5,kept,,,,
+ru-the-duel,works-ru.jsonl.gz,ru-the-duel.json.gz,66813,66759,66785,0.9989,0.9994,0.9997,0.9998,23,23,rebuilt,,,AQ;CI;ER;MX;SO;SS,2038: CI; 2039: AQ ER MX SO SS
+ru-the-enchanted-wanderer,works-ru.jsonl.gz,ru-the-enchanted-wanderer.json.gz,41887,41886,41886,0.9972,0.9972,0.9972,0.9972,20,20,kept,,,,
+ru-the-fatal-eggs,works-ru.jsonl.gz,ru-the-fatal-eggs.json.gz,20404,20381,20381,0.9966,0.9966,0.9977,0.9977,12,12,kept,,,AQ;CI;ER;MX;SO;SS,2040: CI; 2041: AQ ER MX SO SS
+ru-the-fiery-angel,works-ru.jsonl.gz,ru-the-fiery-angel.json.gz,105593,105346,105346,0.9972,0.9972,0.9996,0.9996,31,31,kept,,,,
+ru-the-forest,works-ru.jsonl.gz,ru-the-forest.json.gz,22919,22906,22906,0.9992,0.9992,0.9997,0.9997,5,5,kept,,,,
+ru-the-gambler,works-ru.jsonl.gz,ru-the-gambler.json.gz,45196,45182,45182,0.9981,0.9981,0.9984,0.9984,17,17,kept,,,,
+ru-the-garnet-bracelet,works-ru.jsonl.gz,ru-the-garnet-bracelet.json.gz,14061,14059,14059,0.9955,0.9955,0.9957,0.9957,13,13,kept,,,AQ;CI;ER;MX;SO;SS,2038: CI; 2039: AQ ER MX SO SS
+ru-the-gentleman-from-san-francisco,works-ru.jsonl.gz,ru-the-gentleman-from-san-francisco.json.gz,6575,6579,6579,1.0000,1.0000,0.9994,0.9994,1,1,kept,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;RU;SO;SS;TF;VC;WF;WS;YT,2028: RU; 2029: GT HN VC WS; 2032: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2034: CO ES GN GQ; 2053: CI; 2054: AQ ER MX SO SS
+ru-the-golovlyov-family,works-ru.jsonl.gz,ru-the-golovlyov-family.json.gz,90936,90631,90655,0.9949,0.9953,0.9982,0.9983,39,39,rebuilt,,,,
+ru-the-government-inspector,works-ru.jsonl.gz,ru-the-government-inspector.json.gz,21324,21116,21225,0.9884,0.9933,0.9981,0.9979,6,6,rebuilt,,,,
+ru-the-grey-neck,works-ru.jsonl.gz,ru-the-grey-neck.json.gz,2514,2510,2510,0.9984,0.9984,1.0000,1.0000,4,4,kept,,,,
+ru-the-history-of-a-town,works-ru.jsonl.gz,ru-the-history-of-a-town.json.gz,56338,56216,56212,0.9969,0.9969,0.9990,0.9991,17,17,kept,,,,
+ru-the-idiot,works-ru.jsonl.gz,ru-the-idiot.json.gz,209332,209297,209331,0.9983,0.9986,0.9985,0.9986,50,50,rebuilt,,,,
+ru-the-kreutzer-sonata,works-ru.jsonl.gz,ru-the-kreutzer-sonata.json.gz,25436,25407,25435,0.9987,0.9998,0.9998,0.9998,28,28,rebuilt,,,,
+ru-the-lady-with-the-dog,works-ru.jsonl.gz,ru-the-lady-with-the-dog.json.gz,5152,5148,5148,0.9992,0.9992,1.0000,1.0000,4,4,kept,,,,
+ru-the-lower-depths,works-ru.jsonl.gz,ru-the-lower-depths.json.gz,16633,16546,16624,0.9932,0.9991,0.9984,0.9996,4,4,rebuilt,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+ru-the-man-in-a-case,works-ru.jsonl.gz,ru-the-man-in-a-case.json.gz,4044,4046,4046,0.9998,0.9998,0.9993,0.9993,1,1,kept,,,,
+ru-the-nose,works-ru.jsonl.gz,ru-the-nose.json.gz,7728,7715,7715,0.9969,0.9969,0.9986,0.9986,3,3,kept,,,,
+ru-the-overcoat,works-ru.jsonl.gz,ru-the-overcoat.json.gz,10129,10129,10129,0.9999,0.9999,0.9999,0.9999,1,1,kept,,,,
+ru-the-petty-demon,works-ru.jsonl.gz,ru-the-petty-demon.json.gz,73206,73173,73173,0.9995,0.9995,1.0000,1.0000,32,32,kept,,,AQ;CI;ER;MX;SO;SS,2027: CI; 2028: AQ ER MX SO SS
+ru-the-precipice,works-ru.jsonl.gz,ru-the-precipice.json.gz,229384,229194,229385,0.9969,0.9978,0.9978,0.9978,102,102,rebuilt,,,,
+ru-the-queen-of-spades,works-ru.jsonl.gz,ru-the-queen-of-spades.json.gz,6986,6987,6987,0.9999,0.9999,0.9997,0.9997,1,1,kept,,,,
+ru-the-red-flower,works-ru.jsonl.gz,ru-the-red-flower.json.gz,4682,4674,4674,0.9972,0.9972,0.9989,0.9989,6,6,kept,,,,
+ru-the-red-laugh,works-ru.jsonl.gz,ru-the-red-laugh.json.gz,17933,17580,17914,0.9743,0.9931,0.9939,0.9942,18,18,rebuilt,,,,
+ru-the-scarlet-flower,works-ru.jsonl.gz,ru-the-scarlet-flower.json.gz,6715,6716,6716,0.9999,0.9999,0.9997,0.9997,1,1,kept,,,,
+ru-the-scythians,works-ru.jsonl.gz,ru-the-scythians.json.gz,403,403,403,1.0000,1.0000,1.0000,1.0000,1,1,kept,,,,
+ru-the-seagull,works-ru.jsonl.gz,ru-the-seagull.json.gz,13720,13617,13617,0.9919,0.9919,0.9994,0.9994,4,4,kept,,,,
+ru-the-seven-who-were-hanged,works-ru.jsonl.gz,ru-the-seven-who-were-hanged.json.gz,20950,20941,20941,0.9959,0.9959,0.9963,0.9963,12,12,kept,,,,
+ru-the-silver-dove,works-ru.jsonl.gz,ru-the-silver-dove.json.gz,87445,89035,87366,0.9876,0.9982,0.9700,0.9991,51,51,rebuilt,,,AQ;CI;ER;MX;SO;SS,2034: CI; 2035: AQ ER MX SO SS
+ru-the-snow-maiden,works-ru.jsonl.gz,ru-the-snow-maiden.json.gz,14845,14801,14801,0.9960,0.9960,0.9989,0.9989,2,2,kept,,,,
+ru-the-song-of-the-merchant-kalashnikov,works-ru.jsonl.gz,ru-the-song-of-the-merchant-kalashnikov.json.gz,2559,2478,2502,0.9597,0.9691,0.9911,0.9912,1,1,rebuilt,,,,
+ru-the-song-of-the-stormy-petrel,works-ru.jsonl.gz,ru-the-song-of-the-stormy-petrel.json.gz,262,265,265,1.0000,1.0000,0.9887,0.9887,1,1,kept,,,AQ;CI;ER;MX;SO;SS,2036: CI; 2037: AQ ER MX SO SS
+ru-the-steel-flea,works-ru.jsonl.gz,ru-the-steel-flea.json.gz,9018,9018,9018,0.9999,0.9999,0.9999,0.9999,1,1,kept,,,,
+ru-the-steppe,works-ru.jsonl.gz,ru-the-steppe.json.gz,28334,28323,28323,0.9996,0.9996,1.0000,1.0000,8,8,kept,,,,
+ru-the-storm,works-ru.jsonl.gz,ru-the-storm.json.gz,15567,15472,15472,0.9939,0.9939,1.0000,1.0000,6,6,kept,,,,
+ru-the-stranger,works-ru.jsonl.gz,ru-the-stranger.json.gz,220,220,220,0.9955,0.9955,0.9955,0.9955,1,1,kept,,,,
+ru-the-tale-of-the-dead-princess-and-the-seven-knight,works-ru.jsonl.gz,ru-the-tale-of-the-dead-princess-and-the-seven-knight.json.gz,2153,2101,2154,0.8532,1.0000,0.8743,0.9995,1,1,rebuilt,,,,
+ru-the-tale-of-the-fisherman-and-the-fish,works-ru.jsonl.gz,ru-the-tale-of-the-fisherman-and-the-fish.json.gz,1117,1017,1017,0.8594,0.8594,0.9440,0.9440,1,1,kept,,,,
+ru-the-tale-of-tsar-saltan,works-ru.jsonl.gz,ru-the-tale-of-tsar-saltan.json.gz,3088,3092,3092,1.0000,1.0000,0.9987,0.9987,1,1,kept,,,,
+ru-the-tales-of-belkin,works-ru.jsonl.gz,ru-the-tales-of-belkin.json.gz,19025,18987,18987,0.9978,0.9978,0.9998,0.9998,6,6,kept,,,,
+ru-the-town-in-a-snuffbox,works-ru.jsonl.gz,ru-the-town-in-a-snuffbox.json.gz,2105,2107,2107,0.9995,0.9995,0.9986,0.9986,1,1,kept,,,,
+ru-the-travelling-frog,works-ru.jsonl.gz,ru-the-travelling-frog.json.gz,1322,1304,1304,0.9864,0.9864,1.0000,1.0000,1,1,kept,,,,
+ru-the-twelve-chairs,works-ru.jsonl.gz,ru-the-twelve-chairs.json.gz,79710,78659,79074,0.9833,0.9895,0.9964,0.9975,40,40,rebuilt,,,AQ;CI;ER;MX;SO;SS,2042: CI; 2043: AQ ER MX SO SS
+ru-the-twelve,works-ru.jsonl.gz,ru-the-twelve.json.gz,1126,1125,1125,0.9991,0.9991,1.0000,1.0000,1,1,kept,,,,
+ru-the-village,works-ru.jsonl.gz,ru-the-village.json.gz,35765,35764,35761,0.9989,0.9990,0.9989,0.9991,4,4,rebuilt,,,AQ;BL;CI;CO;ER;ES;FR;GF;GN;GP;GQ;GT;HN;MF;MQ;MX;NC;PF;PM;RE;RU;SO;SS;TF;VC;WF;WS;YT,2028: RU; 2029: GT HN VC WS; 2032: BL FR GF GP MF MQ NC PF PM RE TF WF YT; 2034: CO ES GN GQ; 2053: CI; 2054: AQ ER MX SO SS
+ru-the-white-poodle,works-ru.jsonl.gz,ru-the-white-poodle.json.gz,9261,9261,9261,0.9998,0.9998,0.9998,0.9998,1,1,kept,,,AQ;CI;ER;MX;SO;SS,2038: CI; 2039: AQ ER MX SO SS
+ru-three-sisters,works-ru.jsonl.gz,ru-three-sisters.json.gz,16477,16335,16356,0.9903,0.9918,0.9989,0.9991,4,4,rebuilt,,,,
+ru-uncle-vanya,works-ru.jsonl.gz,ru-uncle-vanya.json.gz,12672,12596,12596,0.9931,0.9931,0.9990,0.9990,4,4,kept,,,,
+ru-viy,works-ru.jsonl.gz,ru-viy.json.gz,11712,11713,11713,1.0000,1.0000,0.9999,0.9999,1,1,kept,,,,
+ru-ward-no-6,works-ru.jsonl.gz,ru-ward-no-6.json.gz,16217,16175,16175,0.9918,0.9918,0.9944,0.9944,19,19,kept,,,,
+ru-white-nights,works-ru.jsonl.gz,ru-white-nights.json.gz,17074,17025,17025,0.9968,0.9968,0.9996,0.9996,6,6,kept,,,,
+ru-who-is-happy-in-russia,works-ru.jsonl.gz,ru-who-is-happy-in-russia.json.gz,24082,24085,24048,0.9918,0.9933,0.9917,0.9947,18,18,rebuilt,,,,
+ru-who-is-to-blame,works-ru.jsonl.gz,ru-who-is-to-blame.json.gz,63039,62487,62487,0.9901,0.9901,0.9988,0.9988,13,13,kept,,,,
+ru-without-a-dowry,works-ru.jsonl.gz,ru-without-a-dowry.json.gz,18313,18281,18281,0.9980,0.9980,0.9997,0.9997,4,4,kept,,,,
+ru-woe-from-wit,works-ru.jsonl.gz,ru-woe-from-wit.json.gz,14810,14734,14734,0.9874,0.9874,0.9925,0.9925,4,4,kept,,,,
+ru-yama-the-pit,works-ru.jsonl.gz,ru-yama-the-pit.json.gz,90194,90209,90209,0.9977,0.9977,0.9975,0.9975,38,38,kept,,,AQ;CI;ER;MX;SO;SS,2038: CI; 2039: AQ ER MX SO SS
+ru-years-of-childhood,works-ru.jsonl.gz,ru-years-of-childhood.json.gz,109063,104541,104657,0.9580,0.9590,0.9994,0.9994,8,8,rebuilt,,,,
+ru-zangezi,works-ru.jsonl.gz,ru-zangezi.json.gz,3891,3242,3242,0.7402,0.7402,0.8883,0.8883,1,1,kept,,,,

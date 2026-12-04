@@ -14630,6 +14630,8 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "headline" "text" DEFAULT ''::"text" NOT NULL,
     "website_url" "text",
     "is_staff_account" boolean DEFAULT false NOT NULL,
+    "pro_until" timestamp with time zone,
+    "pro_reason" "text",
     CONSTRAINT "profiles_avatar_recipe_shape" CHECK ("public"."avatar_recipe_valid"("avatar_recipe")),
     CONSTRAINT "profiles_bio_length" CHECK (("char_length"("bio") <= 300)),
     CONSTRAINT "profiles_birth_month_is_a_month" CHECK ((("birth_month" >= 1) AND ("birth_month" <= 12))),
@@ -14646,6 +14648,8 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     CONSTRAINT "profiles_locale_is_supported" CHECK ("public"."is_interface_language"("locale")),
     CONSTRAINT "profiles_look_known" CHECK (("look" = ANY (ARRAY['lilac'::"text", 'sorbet'::"text", 'seaglass'::"text", 'pistachio'::"text", 'candy'::"text", 'tmc'::"text"]))),
     CONSTRAINT "profiles_pen_name_length" CHECK ((("pen_name" IS NULL) OR (("char_length"("pen_name") >= 1) AND ("char_length"("pen_name") <= 50)))),
+    CONSTRAINT "profiles_pro_reason_known" CHECK ((("pro_reason" IS NULL) OR ("pro_reason" = ANY (ARRAY['invite_link'::"text", 'early_member'::"text"])))),
+    CONSTRAINT "profiles_pro_reason_with_end" CHECK ((("pro_until" IS NULL) = ("pro_reason" IS NULL))),
     CONSTRAINT "profiles_reading_languages_shape" CHECK ((("reading_languages" IS NULL) OR ((("cardinality"("reading_languages") >= 1) AND ("cardinality"("reading_languages") <= 10)) AND ("array_to_string"("reading_languages", ','::"text") ~ '^[a-z]{2,3}(-[A-Z]{2})?(,[a-z]{2,3}(-[A-Z]{2})?)*$'::"text")))),
     CONSTRAINT "profiles_signature_short" CHECK ((("signature" IS NULL) OR ((("char_length"("signature") >= 1) AND ("char_length"("signature") <= 300)) AND ("array_length"("string_to_array"("signature", '
 '::"text"), 1) <= 3)))),
@@ -14862,6 +14866,14 @@ COMMENT ON COLUMN "public"."profiles"."website_url" IS 'The person''s own websit
 
 
 COMMENT ON COLUMN "public"."profiles"."is_staff_account" IS 'True for an account made by the staff sign-in (finish_staff_sign_in(), S1-E2-07c): it has no year of birth and never acts as a member.';
+
+
+
+COMMENT ON COLUMN "public"."profiles"."pro_until" IS 'When this member''s free Pro ends; null for no Pro. Pro is every premium feature, with ads (OPEN-SIGNUP; Robert, 2 Dec 2026).';
+
+
+
+COMMENT ON COLUMN "public"."profiles"."pro_reason" IS 'Why the member has Pro: invite_link (24 months) or early_member (joined by 31 Dec 2026, 12 months) (OPEN-SIGNUP).';
 
 
 
@@ -19204,6 +19216,13 @@ CREATE OR REPLACE FUNCTION "public"."chapters_refresh_writer_rank"() RETURNS "tr
     SET "search_path" TO ''
     AS $$
 begin
+  -- Step 1: the classics bulk load asked to skip the refresh for its transaction (S1-E11-16).
+  -- A session from the API (members and staff) can't use the switch: its rank is always refreshed.
+  if coalesce(current_setting('classics.skip_writer_rank', true), '') = 'on'
+     and session_user not in ('authenticator', 'anon', 'authenticated', 'service_role') then
+    return null;
+  end if;
+  -- Step 2: everyone else, as before: the writer's rank is worked out again (S1-E8-09).
   if tg_op = 'DELETE' then
     perform public.refresh_writer_rank(old.user_id);
   else
@@ -19217,7 +19236,7 @@ $$;
 ALTER FUNCTION "public"."chapters_refresh_writer_rank"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."chapters_refresh_writer_rank"() IS 'Trigger: works out the writer''s rank again when a chapter is published, changed or deleted (S1-E8-09).';
+COMMENT ON FUNCTION "public"."chapters_refresh_writer_rank"() IS 'Trigger: works out the writer''s rank again when a chapter is published, changed or deleted (S1-E8-09). The classics bulk load may skip it for its own transaction with classics.skip_writer_rank (S1-E11-16).';
 
 
 
@@ -25122,18 +25141,26 @@ begin
     chosen_handle
   );
 
-  -- Step 5: the waiting list (WAITLIST-1), else the invite while the test is invite only
+  -- Step 5: the waiting list (WAITLIST-1), else the invite while sign-up is by invitation only
   -- (S1-E11-17), after the profile so the invite's audit row can name the new account. A class
-  -- link counts too, and joins the class (IDEAS-3c). MARKETS-2b: without a working invite, from a
-  -- closed market a code doesn't skip the queue. INVITE-MARKET: a working invite that let the
-  -- person in from a closed market is always used, so it takes one of its places.
+  -- link counts too, and joins the class (IDEAS-3c). INVITE-MARKET: a working invite that let the
+  -- person in from a closed market is always used, so it takes one of its places. OPEN-SIGNUP
+  -- (Robert, 2 Dec 2026): with sign-up open, a working code from a link is still used (it joins
+  -- a class, and an invite link earns 24 months of Pro), and a code that no longer works is
+  -- ignored, because nobody needs one to join.
   if waits_for_market then
     perform public.join_waitlist_at_sign_up(new_user_id, sign_up_data - 'invite_code');
   elsif public.is_feature_enabled('waitlist') then
     perform public.join_waitlist_at_sign_up(new_user_id, sign_up_data);
   elsif public.is_feature_enabled('invite_only') or invite_skips_market then
     perform public.use_sign_up_invite(sign_up_data ->> 'invite_code', new_user_id);
+  else
+    perform public.use_sign_up_invite_if_working(sign_up_data ->> 'invite_code', new_user_id);
   end if;
+
+  -- Step 5b: Pro for the first members (OPEN-SIGNUP; Robert, 2 Dec 2026): 24 months after an
+  -- invite link, else 12 months for anyone who joins by 31 Dec 2026.
+  perform public.grant_sign_up_pro(new_user_id);
 
   -- Step 6: which terms and privacy notice the person accepted, and when (Q15).
   perform public.record_sign_up_consent(new_user_id, 'terms', sign_up_data ->> 'accepted_terms_version_id');
@@ -25149,7 +25176,7 @@ $$;
 ALTER FUNCTION "public"."create_profile_from_sign_up"("new_user_id" "uuid", "sign_up_data" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."create_profile_from_sign_up"("new_user_id" "uuid", "sign_up_data" "jsonb") IS 'Internal: the sign-up rules and the new profile and consents, then the scrambled IP and the returning-user check (S1-E2-01, 02, 04, 10, S1-E11-17; shared since S1-E2-09; ADMIN-2 part f2; class codes IDEAS-3c; an invite lets in from a closed market, INVITE-MARKET).';
+COMMENT ON FUNCTION "public"."create_profile_from_sign_up"("new_user_id" "uuid", "sign_up_data" "jsonb") IS 'Internal: the sign-up rules and the new profile and consents, then the scrambled IP and the returning-user check (S1-E2-01, 02, 04, 10, S1-E11-17; shared since S1-E2-09; ADMIN-2 part f2; class codes IDEAS-3c; an invite lets in from a closed market, INVITE-MARKET; open sign-up and Pro, OPEN-SIGNUP).';
 
 
 
@@ -31227,6 +31254,46 @@ COMMENT ON FUNCTION "public"."give_class_points"("target_chapter_id" "uuid", "ne
 
 
 
+CREATE OR REPLACE FUNCTION "public"."grant_sign_up_pro"("new_user_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  used_invite boolean;
+  months integer;
+  reason text;
+begin
+  -- Step 1: did the account come in through an invite or class link?
+  used_invite := exists (
+    select 1 from public.audit_log
+    where audit_log.user_id = new_user_id and audit_log.action = 'invite.redeemed'
+  );
+  -- Step 2: how much Pro that earns, if any.
+  if used_invite then
+    months := coalesce(public.setting_value('pro_months_invite_link') #>> '{}', '24')::integer;
+    reason := 'invite_link';
+  elsif now() < coalesce(public.setting_value('pro_early_member_until') #>> '{}',
+                         '2027-01-01T00:00:00+02:00')::timestamptz then
+    months := coalesce(public.setting_value('pro_months_early_member') #>> '{}', '12')::integer;
+    reason := 'early_member';
+  else
+    return;
+  end if;
+  -- Step 3: the end date, counted from today.
+  update public.profiles
+  set pro_until = now() + make_interval(months => months), pro_reason = reason
+  where profiles.id = new_user_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."grant_sign_up_pro"("new_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."grant_sign_up_pro"("new_user_id" "uuid") IS 'Internal: 24 months of Pro after an invite link, else 12 months for a sign-up by 31 Dec 2026 (OPEN-SIGNUP; Robert, 2 Dec 2026).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."grant_teacher_badge"("target_user_id" "uuid") RETURNS "void"
     LANGUAGE "sql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -31424,6 +31491,24 @@ ALTER FUNCTION "public"."has_parental_consent"("target_user_id" "uuid") OWNER TO
 
 
 COMMENT ON FUNCTION "public"."has_parental_consent"("target_user_id" "uuid") IS 'Internal: whether a parent or guardian agreed for this writer (S1-E2-03).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."has_pro"() RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.profiles
+    where profiles.id = (select auth.uid()) and profiles.pro_until > now()
+  );
+$$;
+
+
+ALTER FUNCTION "public"."has_pro"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."has_pro"() IS 'Internal: true while the signed-in member''s free Pro lasts (OPEN-SIGNUP; Robert, 2 Dec 2026).';
 
 
 
@@ -32361,7 +32446,7 @@ CREATE OR REPLACE FUNCTION "public"."is_premium_reader"() RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  -- No paid plans yet: nobody is premium. A signed-out visitor never is.
+  -- No ad-free plan yet, and Pro shows ads (OPEN-SIGNUP). A signed-out visitor never is.
   select auth.uid() is not null and false;
 $$;
 
@@ -32369,7 +32454,7 @@ $$;
 ALTER FUNCTION "public"."is_premium_reader"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."is_premium_reader"() IS 'Internal: true when the signed-in reader has premium; false for everyone until paid plans exist (WIDE-3).';
+COMMENT ON FUNCTION "public"."is_premium_reader"() IS 'Internal: true when the signed-in reader pays to read without ads; false for everyone until the ad-free plan exists, Pro included (WIDE-3, OPEN-SIGNUP).';
 
 
 
@@ -32377,15 +32462,15 @@ CREATE OR REPLACE FUNCTION "public"."is_premium_writer"() RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  -- No paid plans yet: nobody is premium. A signed-out visitor never is.
-  select auth.uid() is not null and false;
+  -- Pro is every feature (OPEN-SIGNUP); a signed-out visitor never has it.
+  select public.has_pro();
 $$;
 
 
 ALTER FUNCTION "public"."is_premium_writer"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."is_premium_writer"() IS 'Internal: true when the signed-in writer has premium; false for everyone until paid plans exist (PREMIUM-1).';
+COMMENT ON FUNCTION "public"."is_premium_writer"() IS 'Internal: true when the signed-in writer has premium features: today that is Pro (PREMIUM-1, OPEN-SIGNUP).';
 
 
 
@@ -37843,10 +37928,17 @@ CREATE OR REPLACE FUNCTION "public"."my_premium"() RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
+declare
+  pro record;
 begin
+  -- Step 1: signed in.
   if auth.uid() is null then
     raise exception 'Sign in to see premium.' using errcode = 'insufficient_privilege';
   end if;
+  -- Step 2: the member's Pro, while it lasts.
+  select profiles.pro_until, profiles.pro_reason into pro
+  from public.profiles where profiles.id = (select auth.uid()) and profiles.pro_until > now();
+  -- Step 3: the answer.
   return jsonb_build_object(
     'openToAll', coalesce((public.setting_value('premium_open_to_all'))::boolean, false),
     'features', jsonb_build_object(
@@ -37854,7 +37946,9 @@ begin
       'atlas_pdf', public.can_use_premium('atlas_pdf'),
       'story_stats_deep', public.can_use_premium('story_stats_deep'),
       'atlas_unlimited', public.can_use_premium('atlas_unlimited')),
-    'freeLimits', public.setting_value('premium_free_limits'));
+    'freeLimits', public.setting_value('premium_free_limits'),
+    'proUntil', pro.pro_until,
+    'proReason', pro.pro_reason);
 end;
 $$;
 
@@ -39013,24 +39107,20 @@ CREATE OR REPLACE FUNCTION "public"."network_ads_barred"("context" "jsonb") RETU
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  -- Gate 1: a story labelled Erotica, that is one of its genres is an 18+ genre.
+  -- The one gate: a story labelled Erotica, that is one of its genres is an 18+ genre.
   select exists (
-      select 1
-      from public.stories
-      join public.genres on genres.slug = any(stories.genre_slugs)
-      where stories.slug = context ->> 'story_slug'
-        and genres.minimum_rating = '18_plus')
-    -- Gate 2: a reader under 16. A signed-out visitor's band is unknown and isn't barred here
-    -- (the app shows ads to signed-in readers only); a member whose age isn't known is.
-    or public.age_band() in ('under_13', '13_to_15')
-    or (auth.uid() is not null and public.age_band() = 'unknown');
+    select 1
+    from public.stories
+    join public.genres on genres.slug = any(stories.genre_slugs)
+    where stories.slug = context ->> 'story_slug'
+      and genres.minimum_rating = '18_plus');
 $$;
 
 
 ALTER FUNCTION "public"."network_ads_barred"("context" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."network_ads_barred"("context" "jsonb") IS 'Internal: no network ads on a story with an 18+ (erotica) genre, or for a reader under 16 or a member of unknown age (Robert, 27 Nov 2026).';
+COMMENT ON FUNCTION "public"."network_ads_barred"("context" "jsonb") IS 'Internal: no network ads on a story with an 18+ (erotica) genre; every reader may see non-personalised ads otherwise (Robert, 2 Dec 2026; replaces the under-16 bar of 27 Nov 2026).';
 
 
 
@@ -44263,20 +44353,16 @@ CREATE OR REPLACE FUNCTION "public"."reader_rail_ad"("context" "jsonb" DEFAULT '
 declare
   clean_context jsonb := coalesce(context, '{}'::jsonb);
 begin
-  -- Step 1: a signed-out visitor never sees an ad (G7e), so the rails stay empty for them.
-  if auth.uid() is null then
-    return null;
-  end if;
-  -- Step 2: the rails are the network's only, so nothing until AdSense is on and set up.
+  -- Step 1: the rails are the network's only, so nothing until AdSense is on and set up.
   if not public.ad_network_is_ready() then
     return null;
   end if;
-  -- Step 3: the same bars as every other ad: class spaces and class-only stories (Q70), Erotica
-  -- and readers under 16 or of unknown age (network_ads_barred()).
+  -- Step 2: the same bars as every other ad: class spaces, class-only stories and ad-free
+  -- readers (ads_are_barred()), and Erotica (network_ads_barred()).
   if public.ads_are_barred(clean_context) or public.network_ads_barred(clean_context) then
     return null;
   end if;
-  -- Step 4: the account and the ad unit, and nothing about the reader.
+  -- Step 3: the account and the ad unit, and nothing about the reader.
   return jsonb_build_object('key', 'network', 'label', 'ad', 'kind', 'network',
     'page_slug', null, 'title_ro', null, 'title_en', null,
     'publisher_id', public.setting_value('ad_network_publisher_id') #>> '{}',
@@ -44288,7 +44374,7 @@ $$;
 ALTER FUNCTION "public"."reader_rail_ad"("context" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") IS 'Public: the ad network''s ad for the wide reader''s two 160 x 600 rails, or null (WIDE-2).';
+COMMENT ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") IS 'Public: the ad network''s ad for the wide reader''s two 160 x 600 rails, or null; for visitors and members alike (WIDE-2; ADS, Robert, 2 Dec 2026).';
 
 
 
@@ -59684,6 +59770,26 @@ COMMENT ON FUNCTION "public"."story_matches_search"("target" "public"."stories",
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_missing_parts"("story_slug" "text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- Step 1: the story only when this caller may open it; then its missing parts in order.
+  select coalesce(jsonb_agg(
+           jsonb_build_object('after_position', parts.after_position, 'title', parts.title)
+           order by parts.after_position, parts.sequence), '[]'::jsonb)
+  from public.reader_visible_story_anywhere(story_slug) as story
+  join public.story_missing_parts as parts on parts.story_id = story.id;
+$$;
+
+
+ALTER FUNCTION "public"."story_missing_parts"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_missing_parts"("story_slug" "text") IS 'The parts of a classic not in the library, in order, for anyone who may open the story (B21, B22).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_more_signals"() RETURNS TABLE("story_id" "uuid", "follows" double precision, "finish_points" double precision, "growth" double precision)
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -63319,6 +63425,34 @@ ALTER FUNCTION "public"."use_sign_up_invite"("code" "text", "new_user_id" "uuid"
 
 
 COMMENT ON FUNCTION "public"."use_sign_up_invite"("code" "text", "new_user_id" "uuid") IS 'Internal: uses a platform invite, or a class code that also joins the class, at sign-up (S1-E11-17, IDEAS-3c).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."use_sign_up_invite_if_working"("code" "text", "new_user_id" "uuid") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: no code, or one that ended: sign-up goes on without it (nobody needs one now).
+  if nullif(btrim(coalesce(code, '')), '') is null or public.check_invite(code) <> 'valid' then
+    return false;
+  end if;
+  -- Step 2: the code works, so it is used the way it always was.
+  begin
+    perform public.use_sign_up_invite(code, new_user_id);
+  exception when check_violation then
+    -- Step 3: someone took the last place a moment ago; that part is undone and sign-up goes on.
+    return false;
+  end;
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."use_sign_up_invite_if_working"("code" "text", "new_user_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."use_sign_up_invite_if_working"("code" "text", "new_user_id" "uuid") IS 'Internal: while sign-up is open, uses a working code from a link and ignores one that ended (OPEN-SIGNUP).';
 
 
 
@@ -68800,6 +68934,27 @@ COMMENT ON COLUMN "public"."story_marketing"."own_details" IS 'kind: user_conten
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."story_missing_parts" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "story_id" "uuid" NOT NULL,
+    "after_position" integer NOT NULL,
+    "sequence" integer NOT NULL,
+    "title" "text" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "story_missing_parts_after_position_check" CHECK (("after_position" >= 0)),
+    CONSTRAINT "story_missing_parts_sequence_check" CHECK (("sequence" >= 1)),
+    CONSTRAINT "story_missing_parts_title_check" CHECK ((("char_length"("btrim"("title")) >= 1) AND ("char_length"("btrim"("title")) <= 200)))
+);
+
+
+ALTER TABLE "public"."story_missing_parts" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."story_missing_parts" IS 'kind: platform. The parts of a classic collection that are not in the library, greyed out in their place in the contents (B21, B22; Robert, 1 Dec 2026).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."story_pairs" (
     "story_id" "uuid" NOT NULL,
     "paired_story_id" "uuid" NOT NULL,
@@ -70854,6 +71009,16 @@ ALTER TABLE ONLY "public"."story_marketing"
 
 
 
+ALTER TABLE ONLY "public"."story_missing_parts"
+    ADD CONSTRAINT "story_missing_parts_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."story_missing_parts"
+    ADD CONSTRAINT "story_missing_parts_story_id_after_position_sequence_key" UNIQUE ("story_id", "after_position", "sequence");
+
+
+
 ALTER TABLE ONLY "public"."story_pairs"
     ADD CONSTRAINT "story_pairs_pkey" PRIMARY KEY ("story_id", "paired_story_id");
 
@@ -72403,6 +72568,10 @@ CREATE INDEX "story_marketing_user_id_fk_idx" ON "public"."story_marketing" USIN
 
 
 
+CREATE INDEX "story_missing_parts_story_order" ON "public"."story_missing_parts" USING "btree" ("story_id", "after_position", "sequence");
+
+
+
 CREATE INDEX "story_plan_acts_user_id_fk_idx" ON "public"."story_plan_acts" USING "btree" ("user_id");
 
 
@@ -73744,6 +73913,10 @@ CREATE OR REPLACE TRIGGER "story_marketing_refuse_user_id_change" BEFORE UPDATE 
 
 
 CREATE OR REPLACE TRIGGER "story_marketing_set_updated_at" BEFORE UPDATE ON "public"."story_marketing" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "story_missing_parts_set_updated_at" BEFORE UPDATE ON "public"."story_missing_parts" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
 
@@ -75936,6 +76109,11 @@ ALTER TABLE ONLY "public"."story_marketing"
 
 ALTER TABLE ONLY "public"."story_marketing"
     ADD CONSTRAINT "story_marketing_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."story_missing_parts"
+    ADD CONSTRAINT "story_missing_parts_story_id_fkey" FOREIGN KEY ("story_id") REFERENCES "public"."stories"("id") ON DELETE CASCADE;
 
 
 
@@ -78213,6 +78391,17 @@ CREATE POLICY "story_marketing_select_own" ON "public"."story_marketing" FOR SEL
 
 
 COMMENT ON POLICY "story_marketing_select_own" ON "public"."story_marketing" IS 'Allows a writer to read the marketing notes of their own stories, and nobody else (S1-E17-29).';
+
+
+
+ALTER TABLE "public"."story_missing_parts" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "story_missing_parts_select_staff" ON "public"."story_missing_parts" FOR SELECT TO "authenticated" USING ("public"."staff_may"('stories'::"text", 'view'::"text"));
+
+
+
+COMMENT ON POLICY "story_missing_parts_select_staff" ON "public"."story_missing_parts" IS 'Staff with Stories view read missing parts; members go through story_missing_parts() (B21).';
 
 
 
@@ -82413,6 +82602,10 @@ GRANT ALL ON FUNCTION "public"."give_class_points"("target_chapter_id" "uuid", "
 
 
 
+REVOKE ALL ON FUNCTION "public"."grant_sign_up_pro"("new_user_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."grant_teacher_badge"("target_user_id" "uuid") FROM PUBLIC;
 
 
@@ -82438,6 +82631,10 @@ REVOKE ALL ON FUNCTION "public"."has_html_tag"("body" "text") FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."has_parental_consent"("target_user_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."has_pro"() FROM PUBLIC;
 
 
 
@@ -84320,6 +84517,7 @@ REVOKE ALL ON FUNCTION "public"."reader_level_counts"("person_id" "uuid") FROM P
 
 REVOKE ALL ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."reader_rail_ad"("context" "jsonb") TO "anon";
 
 
 
@@ -86329,6 +86527,12 @@ REVOKE ALL ON FUNCTION "public"."story_matches_search"("target" "public"."storie
 
 
 
+REVOKE ALL ON FUNCTION "public"."story_missing_parts"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."story_missing_parts"("story_slug" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."story_missing_parts"("story_slug" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."story_more_signals"() FROM PUBLIC;
 
 
@@ -86791,6 +86995,10 @@ GRANT ALL ON FUNCTION "public"."use_series_item"("story_slug" "text", "item_kind
 
 
 REVOKE ALL ON FUNCTION "public"."use_sign_up_invite"("code" "text", "new_user_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."use_sign_up_invite_if_working"("code" "text", "new_user_id" "uuid") FROM PUBLIC;
 
 
 
@@ -87752,6 +87960,11 @@ GRANT SELECT ON TABLE "public"."story_likes" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."story_marketing" TO "service_role";
 GRANT SELECT ON TABLE "public"."story_marketing" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."story_missing_parts" TO "service_role";
+GRANT SELECT ON TABLE "public"."story_missing_parts" TO "authenticated";
 
 
 

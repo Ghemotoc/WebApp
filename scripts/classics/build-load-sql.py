@@ -13,6 +13,9 @@ work per line: {id, title, author, author_died, language, kind, category, rating
 blurb, source_title, source_url, chapters: [{title, body, kind?}], and for a translation
 original_language, translator_name, translator_died_year, translation_rights}. A chapter's kind is
 "prologue", "epilogue" or another of chapter_kinds(); "chapter" when left out (CHAPTER-KINDS).
+A collection we only partly have may also carry contents: [{title, missing}] in the work's order;
+the parts marked missing are listed greyed out in their place (boards B21 and B22; Robert,
+1 Dec 2026), and the chapters are the parts that aren't missing, in the same order.
 """
 import glob
 import gzip
@@ -59,14 +62,46 @@ def read_works(paths):
     return works
 
 
+def missing_parts(contents):
+    """Place each missing part of a collection after the chapter it follows.
+
+    Input: the work's contents, [{title, missing}] in the work's order (missing may be left out).
+    Returns: [{after_position, sequence, title}] for the missing parts: after_position is the
+    position of the chapter before it (0 when it comes before the first chapter), sequence its
+    order among the parts after that chapter.
+    Raises: ValueError when a part has no title.
+    """
+    placed, chapters_so_far, sequence = [], 0, 0
+    for part in contents:
+        title = (part.get("title") or "").strip()
+        if not title:
+            raise ValueError("A part in contents has no title.")
+        # A part we have is a chapter: the next missing ones follow it.
+        if not part.get("missing"):
+            chapters_so_far += 1
+            sequence = 0
+            continue
+        sequence += 1
+        placed.append(dict(after_position=chapters_so_far, sequence=sequence, title=title))
+    return placed
+
+
 def pieces(work):
     """Cut one work into payloads that each fit in a part; a chapter is never cut here.
 
     Input: one work dict. Yields: the work's details plus some of its numbered chapters, with
     chapter_total so the loader knows when every chapter has arrived and the work can go live.
     """
-    header = {key: value for key, value in work.items() if key not in ("chapters", "id")}
+    header = {key: value for key, value in work.items() if key not in ("chapters", "id", "contents")}
     header["chapter_total"] = len(work["chapters"])
+    # B21, B22: every piece carries the missing parts; the loader adds each only once.
+    if work.get("contents"):
+        header["missing_parts"] = missing_parts(work["contents"])
+    # A work being taken down has no chapters; it still needs its one call so the loader
+    # unpublishes it (load-classic.sql, the "withdraw" step).
+    if work.get("withdraw"):
+        yield dict(header, chapters=[])
+        return
     current, size = [], 0
     for position, chapter in enumerate(work["chapters"], 1):
         numbered = dict(position=position, **chapter)
@@ -102,10 +137,20 @@ def part_text(number, total, part, loader):
     head = (
         f"-- Classics bulk load: part {number} of {total} ({len(titles)} works).\n"
         "-- Run the parts in order. Each part is safe to run twice.\n"
-        f"-- Works: {'; '.join(titles)[:900]}\n\nbegin;\n\n"
+        f"-- Works: {'; '.join(titles)[:900]}\n\nbegin;\n"
+        # Supabase stops a statement after 2 minutes; a long novel's chapters can take longer to
+        # check and publish (part 298 of the 27 Nov load). This lifts it for this transaction only.
+        "set local statement_timeout = 0;\n"
+        # Every chapter added or published made the database count the classics account's whole
+        # library again for its writer rank, so a 300-chapter book took half an hour (4 Dec 2026).
+        # This switches that count off for this transaction only (migration
+        # s1_e11_16_classics_load_skips_rank_refresh); the rank is worked out once before commit.
+        "set local classics.skip_writer_rank = 'on';\n\n"
     )
     body = "".join(call for _, call in part)
     tail = (
+        # The classics account's rank, worked out once for everything this part added.
+        "\nselect public.refresh_writer_rank(public.classics_account_id());\n"
         "\ncommit;\n\n-- Check: how many classics are live now.\n"
         "select count(*) as live_classics from public.stories\n"
         "join public.classic_works on classic_works.story_id = stories.id\n"

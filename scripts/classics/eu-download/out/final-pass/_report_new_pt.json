@@ -1,0 +1,201 @@
+{
+ "pt-a-woman-s-soul": {
+  "removed": {
+   "image_placeholder": 3
+  },
+  "rows": []
+ },
+ "pt-adventures-of-diophanes": {
+  "removed": {
+   "image_placeholder": 1
+  },
+  "rows": []
+ },
+ "pt-backlands": {
+  "removed": {
+   "sort_key_warning": 2
+  },
+  "rows": []
+ },
+ "pt-echoes-of-my-soul": {
+  "removed": {
+   "sort_key_warning": 27
+  },
+  "rows": []
+ },
+ "pt-etelvina-s-honesty": {
+  "removed": {
+   "image_placeholder": 2
+  },
+  "rows": []
+ },
+ "pt-fantina": {
+  "removed": {},
+  "rows": [
+   "drop 0: a critic's letter"
+  ]
+ },
+ "pt-floating-foam": {
+  "removed": {
+   "sort_key_warning": 14
+  },
+  "rows": []
+ },
+ "pt-for-fun": {
+  "removed": {
+   "image_placeholder": 4
+  },
+  "rows": []
+ },
+ "pt-for-reading-on-holiday": {
+  "removed": {
+   "image_placeholder": 27
+  },
+  "rows": []
+ },
+ "pt-garden": {
+  "removed": {
+   "image_placeholder": 6,
+   "sort_key_warning": 115
+  },
+  "rows": []
+ },
+ "pt-gaucho-tales": {
+  "removed": {
+   "sort_key_warning": 16
+  },
+  "rows": []
+ },
+ "pt-henriqueta": {
+  "removed": {},
+  "rows": [
+   "drop 0: a biography of the author by another writer",
+   "drop 1: a biography of the author by another writer",
+   "drop 2: a biography of the author by another writer",
+   "drop 3: someone else's foreword, biography or notice, not the author's text",
+   "drop 4: someone else's foreword, biography or notice, not the author's text",
+   "drop 5: someone else's foreword, biography or notice, not the author's text"
+  ]
+ },
+ "pt-i": {
+  "removed": {
+   "sort_key_warning": 50
+  },
+  "rows": []
+ },
+ "pt-inspirations-of-the-cloister": {
+  "removed": {
+   "sort_key_warning": 7
+  },
+  "rows": [
+   "drop 1: a critic's judgment"
+  ]
+ },
+ "pt-marbles": {
+  "removed": {
+   "sort_key_warning": 36
+  },
+  "rows": []
+ },
+ "pt-pastoral-to-the-believers-in-love-and-death": {
+  "removed": {
+   "sort_key_warning": 7
+  },
+  "rows": []
+ },
+ "pt-romantic-springtimes": {
+  "removed": {
+   "sort_key_warning": 8
+  },
+  "rows": []
+ },
+ "pt-rose-rose-of-love": {
+  "removed": {
+   "sort_key_warning": 9
+  },
+  "rows": []
+ },
+ "pt-sonnets": {
+  "removed": {
+   "sort_key_warning": 18
+  },
+  "rows": []
+ },
+ "pt-stories-and-dreams": {
+  "removed": {
+   "sort_key_warning": 16
+  },
+  "rows": [
+   "drop 21: critics' opinions"
+  ]
+ },
+ "pt-the-cult-of-tea": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pt-the-fair-fairy": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "pt-the-goodness-of-women-vindicated-and-the-malice-of-men-expos": {
+  "removed": {
+   "image_placeholder": 1
+  },
+  "rows": []
+ },
+ "pt-the-mandarin": {
+  "removed": {},
+  "rows": [
+   "sub 0: first letter drawn as a picture (Letra capitular C)",
+   "sub 1: first letter drawn as a picture (E)",
+   "sub 2: first letter drawn as a picture (D)",
+   "sub 3: first letter drawn as a picture (E)",
+   "sub 4: first letter drawn as a picture (O)",
+   "sub 5: first letter drawn as a picture (F)",
+   "sub 6: first letter drawn as a picture (J)",
+   "sub 7: first letter drawn as a picture (D)",
+   "sub 8: first letter drawn as a picture (E)"
+  ]
+ },
+ "pt-the-mystery-of-the-sintra-road": {
+  "removed": {
+   "no_match": 1
+  },
+  "rows": []
+ },
+ "pt-ursula": {
+  "removed": {
+   "image_placeholder": 1
+  },
+  "rows": []
+ },
+ "pt-verses-of-youth": {
+  "removed": {
+   "sort_key_warning": 15
+  },
+  "rows": []
+ },
+ "pt-voices-of-america": {
+  "removed": {
+   "sort_key_warning": 15
+  },
+  "rows": []
+ },
+ "pt-winter-sun": {
+  "removed": {},
+  "rows": [
+   "drop 0: a preface by another writer, written after Feijó's death",
+   "drop 1: a preface by another writer",
+   "drop 2: a preface by another writer",
+   "drop 3: someone else's foreword, biography or notice, not the author's text",
+   "drop 4: someone else's foreword, biography or notice, not the author's text",
+   "drop 5: someone else's foreword, biography or notice, not the author's text",
+   "drop 6: someone else's foreword, biography or notice, not the author's text",
+   "drop 9: someone else's foreword, biography or notice, not the author's text"
+  ]
+ }
+}

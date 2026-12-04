@@ -1,0 +1,45 @@
+{
+ "et-cabbage-head": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "et-harald-takes-action": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "et-ivanhoe-estonian-translation": {
+  "removed": {},
+  "rows": [
+   "drop 0: a biography of Scott added by the edition"
+  ]
+ },
+ "et-the-last-feast": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "et-the-old-man-of-ulemiste": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "et-the-scouts": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "replace 0: lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+  ]
+ },
+ "et-the-white-monkey-estonian-translation": {
+  "removed": {},
+  "rows": [
+   "drop 0: a biography of Galsworthy added by the edition"
+  ]
+ }
+}

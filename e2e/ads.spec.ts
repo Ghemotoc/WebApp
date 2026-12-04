@@ -4,8 +4,8 @@
  *
  * Who runs it: `npm run test:e2e` (Supabase started first).
  * What it proves:
- * - a visitor who isn't signed in sees no ad on any page, and the page never asks for one
- *   (Robert's design rules, 7 Nov 2026, "Content rules"; G7e);
+ * - a visitor who isn't signed in sees the ads too, on every page with slots (ADS; Robert,
+ *   2 Dec 2026, replacing G7e's "no ads for visitors");
  * - a signed-in reader sees one of our own ads, labelled "From us", on the story page and two
  *   wide banners on Read (board A04), and "Why this ad?" opens by keyboard and says nothing about the reader was used;
  * - a story shared only with a class shows no ad at all (Q70);
@@ -55,17 +55,21 @@ async function openInEnglish(page: Page, address: string): Promise<void> {
   await page.goto(address);
 }
 
-/** Signs a reader in, so the page shows ads (G7e: only signed-in readers see them). */
+/** Signs a reader in, for the checks that need a member. */
 async function signInReader(page: Page, language: 'en' | 'ro' = 'en'): Promise<void> {
   await signInAdReader(page.context(), language);
 }
 
-/** The pages a visitor might land on, each of which has ad slots for a signed-in reader. */
+/**
+ * The pages a visitor might land on, each of which has ad slots. The See all list filters to
+ * Romanian, the seed story's language: a visitor reads in the interface's language (English), so
+ * the unfiltered list would be empty, and an empty list draws no banner.
+ */
 const visitorPages = [
   storyAddress,
   '/discover',
   '/s/statia-meteo-seed01/adse2e01',
-  '/discover/all/new',
+  '/discover/all/new?language=ro',
 ];
 
 test.describe('Ad slots', () => {
@@ -79,18 +83,12 @@ test.describe('Ad slots', () => {
     putLanguageBack();
   });
 
-  test('a visitor who isn’t signed in sees no ad, and no page asks for one', async ({ page }) => {
-    let askedForAds = false;
-    page.on('request', (request) => {
-      if (request.url().includes('/rpc/page_ads')) askedForAds = true;
-    });
+  test('a visitor who isn’t signed in sees an ad on every page with slots', async ({ page }) => {
     for (const address of visitorPages) {
       await openInEnglish(page, address);
       await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
-      await page.waitForTimeout(800);
-      await expect(page.locator('[data-ad]')).toHaveCount(0);
+      await expect(page.locator('[data-ad]').first()).toBeVisible();
     }
-    expect(askedForAds).toBe(false);
   });
 
   test('a signed-in reader sees our own ad on the story page and can ask why', async ({ page }) => {
