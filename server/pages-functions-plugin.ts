@@ -199,7 +199,7 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
     if (parseLandingAddress(new URL(request.url).pathname) !== null) {
       return handleLandingLink(request, {
         fetchIndexHtml,
-        findPreview: (slug) => fetchLandingPreview(settings, slug),
+        findPreview: (slug, language) => fetchLandingPreview(settings, slug, language),
       });
     }
     return handleSharedLink(request, {
