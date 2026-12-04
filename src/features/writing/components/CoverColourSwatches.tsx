@@ -1,11 +1,11 @@
 /**
  * CoverColourSwatches: "Change the colours": the background row and the pattern or accent row,
- * nine round swatches each (story S1-E3-01; board NewStory 4.2).
+ * twelve round swatches each (story S1-E3-01; board NewStory 4.2; NEWLOOK-1b, board Q01).
  *
  * Board values: 44 px round swatches; the chosen one has a white and violet double ring and a
  * tick whose colour follows the swatch's contrast. Each row is a radiogroup; each swatch is named
- * "Background: Plum" or "Pattern or accent: Gold" for screen readers.
- * Rules: the 9-colour palette only (decided 16 Oct 2026). The note under the rows changes with
+ * "Background: Raspberry" or "Pattern or accent: Yellow" for screen readers.
+ * Rules: the twelve new-look colours only, in the Rules tab's order (Robert, 4 Dec 2026). The note under the rows changes with
  * the design kind (plain: the line under the title; two-tone: the bottom band; else the pattern).
  * Who uses it: CoverSection.
  */
@@ -28,7 +28,7 @@ export interface CoverColourSwatchesProps {
   onChange: (choice: DrawnCoverChoice) => void;
 }
 
-/** One row of nine swatches. */
+/** One row of twelve swatches. */
 function SwatchRow({
   label,
   nameKey,

@@ -27,8 +27,11 @@
  * beside it. The title font is Literata 600 unless the writer picked another (choice.titleFont).
  * These replace the per-size padding and title tables of S1-E3-01; `size` stays as a label for
  * tests and styles.
- * Classic covers (Robert, 26 Nov 2026): three classics draw an approved backdrop picture under the
- * same paper label instead of a pattern (ArtworkBackdrop); the other classics are plain colours.
+ * Colours (bundle NEWLOOK-1b): the twelve new-look colours of coverDesigns.ts. Ink draws through
+ * the night-only --cover-ink token (#3A1547), falling back to #2A0E33 by day, so it stands off the
+ * black page
+ * (board Q01n); classics are plain colours like any other cover (the painted backdrops went on
+ * 4 Dec 2026, 21:13 UTC).
  * Who uses it: StoryCard (shelves), DrawnCoverPicker and StoryPreviewAside (the new story form),
  * WriterStoryCard (Your writing), and later the story page and the teaser.
  */
@@ -40,6 +43,7 @@ import { cn } from '@/lib/utils';
 import {
   coverDesignByKey,
   coverPalette,
+  coverWordsAreLight,
   titleColourOn,
   type DrawnCoverChoice,
 } from './coverDesigns';
@@ -99,42 +103,6 @@ function CoverArtwork({ choice }: { choice: DrawnCoverChoice }) {
   );
 }
 
-/**
- * Draws an artwork design's backdrop picture (the classic covers' three approved backdrops),
- * filling the 2:3 cover behind the label. It is decoration, so it has empty alt text.
- *
- * @returns the picture, or nothing for a design without one
- */
-function ArtworkBackdrop({ choice }: { choice: DrawnCoverChoice }) {
-  const { artworkUrl } = coverDesignByKey(choice.design);
-  if (artworkUrl === undefined) return null;
-  return (
-    <img
-      src={artworkUrl}
-      alt=""
-      aria-hidden="true"
-      loading="lazy"
-      decoding="async"
-      className="absolute inset-0 h-full w-full object-cover"
-    />
-  );
-}
-
-/**
- * What a Label cover draws behind its label: the backdrop picture for an artwork design, and the
- * pattern for a patterned one (a plain colour draws neither).
- *
- * @returns the backdrop and the pattern
- */
-function LabelBackground({ choice }: { choice: DrawnCoverChoice }) {
-  return (
-    <>
-      <ArtworkBackdrop choice={choice} />
-      <CoverArtwork choice={choice} />
-    </>
-  );
-}
-
 /** The title and pen name, shared by the three looks; each look places and sizes them. */
 interface CoverWordsProps {
   title: string;
@@ -190,8 +158,18 @@ function BigTitleWords({ title, penName }: CoverWordsProps) {
 }
 
 /**
- * Initial: the title and pen name at the top, above the title's first letter drawn huge in the
- * accent and cropped by the cover's bottom and right edges.
+ * How strong the Initial's big letter is (board Q01): 32% in white words, 14% in dark ones.
+ *
+ * @param background - the cover's background hex
+ * @returns the opacity the CSS reads as --cover-glyph-opacity
+ */
+function glyphStrengthOn(background: string): string {
+  return coverWordsAreLight(background) ? '0.32' : '0.14';
+}
+
+/**
+ * Initial: the title and pen name at the top, above the title's first letter drawn huge and faint
+ * in the words' own colour (board Q01) and cropped by the cover's bottom and right edges.
  *
  * @returns the words and the letter
  */
@@ -227,6 +205,19 @@ function InitialWords({ title, penName }: CoverWordsProps) {
 }
 
 /**
+ * The background colour the cover paints. Ink is the one colour that changes at night (board
+ * Q01n, NEWLOOK-1b): the night-only --cover-ink token draws it, falling back to the day value; the
+ * day value still picks the words' colour, which is white on both.
+ *
+ * @param choice - the cover's colours
+ * @returns a CSS colour
+ */
+function paintedBackground(choice: DrawnCoverChoice): string {
+  if (choice.background === 'ink') return 'var(--cover-ink, #2A0E33)';
+  return coverPalette[choice.background];
+}
+
+/**
  * Renders the cover: the background, then the look the writer picked. The box is 2:3 (DESIGN,
  * 20 Nov 2026, CALM-4 check: "covers are 2:3"; bundle.css aspect-ratio 2 / 3); an upload is
  * cropped to it with object-fit: cover (StoryCoverArt). Give it a width with className. It has 12 px corners and the hairline edge, and casts
@@ -249,8 +240,9 @@ export function DrawnCover({
   // the room the look leaves it) and, off the label, the ink that reads best on the background
   // (the label itself is always paper with dark ink).
   const coverStyle = {
-    backgroundColor: background,
+    backgroundColor: paintedBackground(choice),
     color: titleColourOn(background),
+    '--cover-glyph-opacity': glyphStrengthOn(background),
     '--book-accent': coverPalette[choice.accent],
     '--fit': String(coverTitleFit(title, style, choice.titleFont ?? 'reading')),
   } as CSSProperties;
@@ -268,7 +260,7 @@ export function DrawnCover({
       )}
       style={coverStyle}
     >
-      {style === 'label' && <LabelBackground choice={choice} />}
+      {style === 'label' && <CoverArtwork choice={choice} />}
       {style === 'label' && <LabelWords title={title} penName={penName} />}
       {style === 'big_title' && <BigTitleWords title={title} penName={penName} />}
       {style === 'initial' && <InitialWords title={title} penName={penName} />}

@@ -57,19 +57,41 @@ const roomForTitle: Record<
 };
 
 /**
- * How wide one letter is in each font, in em: lower case and capitals. Measured in Chromium on
- * 20 Nov 2026 (CALM-4 break test) on wide words such as "Neîmblânzitele" and "MAMMOTH", then
- * rounded up, so the estimate errs on the small side.
+ * How wide one letter is in each font, in em: lower case, the two wide lower-case letters m and
+ * w, and capitals. Measured in Chromium on 20 Nov 2026 (CALM-4 break test) on wide words such as
+ * "Neîmblânzitele" and "MAMMOTH", then rounded up, so the estimate errs on the small side.
+ * The wide letters were added in the NEWLOOK-1b break test (4 Dec 2026): counted as ordinary
+ * letters, "Moth Summer" on a 160 px Big title cover broke as "Summe / r" in the variable
+ * Literata, where m is 0.93 em and w 0.88 em on average, against 0.57 em for the other letters.
  */
-const letterWidths: Record<CoverTitleFontKey, { lower: number; upper: number }> = {
-  reading: { lower: 0.56, upper: 0.82 },
-  display: { lower: 0.53, upper: 0.78 },
-  sans: { lower: 0.53, upper: 0.78 },
-  hand: { lower: 0.64, upper: 1.1 },
+const letterWidths: Record<CoverTitleFontKey, { lower: number; wide: number; upper: number }> = {
+  reading: { lower: 0.56, wide: 0.94, upper: 0.82 },
+  display: { lower: 0.53, wide: 0.93, upper: 0.78 },
+  sans: { lower: 0.53, wide: 0.88, upper: 0.78 },
+  hand: { lower: 0.64, wide: 1.0, upper: 1.1 },
 };
+
+/** The lower-case letters about one and a half times as wide as the rest. */
+const wideLetters = new Set(['m', 'w']);
 
 /** A little extra width per word, for kerning and the measurement's rounding. */
 const SAFETY = 1.08;
+
+/**
+ * How wide one letter is, in em: a capital, a wide lower-case letter or any other.
+ *
+ * @param letter - one letter
+ * @param widths - the font's widths
+ * @returns the width in em
+ */
+function letterWidthInEm(
+  letter: string,
+  widths: { lower: number; wide: number; upper: number },
+): number {
+  if (letter !== letter.toLowerCase()) return widths.upper;
+  if (wideLetters.has(letter)) return widths.wide;
+  return widths.lower;
+}
 
 /**
  * Estimates how wide a word is, in em.
@@ -81,10 +103,9 @@ const SAFETY = 1.08;
 function wordWidthInEm(word: string, font: CoverTitleFontKey): number {
   const widths = letterWidths[font];
   let total = 0;
-  // Capitals are wider than lower-case letters, so count them apart.
+  // Capitals, m and w are wider than the other lower-case letters, so count them apart.
   for (const letter of Array.from(word)) {
-    const isCapital = letter !== letter.toLowerCase();
-    total += isCapital ? widths.upper : widths.lower;
+    total += letterWidthInEm(letter, widths);
   }
   return total * SAFETY;
 }

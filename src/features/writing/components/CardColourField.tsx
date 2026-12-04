@@ -12,7 +12,7 @@
  */
 import { useTranslation } from 'react-i18next';
 
-import { coverPalette, type CoverColourKey } from '@/components/covers/coverDesigns';
+import { legacyCoverPalette } from '@/components/covers/coverDesigns';
 import { Select } from '@/components/ui/Select';
 import { cardColourKeys } from '@/schemas/story';
 
@@ -33,9 +33,11 @@ export interface CardColourFieldProps {
  * @returns its colour, or null for a key the cover palette doesn't have
  */
 function previewColourOf(key: string): string | null {
-  const known = Object.keys(coverPalette).find((name) => name === key);
+  // The card colours are the nine of the palette before the new look; they are not covers, so
+  // they keep those values (NEWLOOK-1b leaves the quote card colours as they are).
+  const known = Object.keys(legacyCoverPalette).find((name) => name === key);
   if (known === undefined) return null;
-  return coverPalette[known as CoverColourKey];
+  return legacyCoverPalette[known as keyof typeof legacyCoverPalette];
 }
 
 /**

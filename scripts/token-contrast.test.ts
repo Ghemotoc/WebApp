@@ -411,7 +411,8 @@ describe('design token contrast', () => {
     // The night block also keeps --surface-box-solid, the box's solid look-alike from CALM-1c.
     // Since the new look (NEWLOOK-1a) the day field, rim and bar are solid too; only the day rim
     // of the old glass (--lg-rim) stays see-through, and the segmented track is solid by day only.
-    const solidOnlyAtNight = new Set(['lg-rim']);
+    // --cover-ink is night only: by day an Ink cover draws its own colour (NEWLOOK-1b, board Q01n).
+    const solidOnlyAtNight = new Set(['lg-rim', 'cover-ink']);
     const solidOnlyByDay = new Set(['track']);
     const nightKeys = [...themes.night.keys()].filter((name) => !solidOnlyAtNight.has(name));
     const lightKeys = [...themes.light.keys(), 'surface-box-solid'].filter(

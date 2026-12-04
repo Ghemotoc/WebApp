@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { coverPalette } from '@/components/covers/coverDesigns';
+import { legacyCoverPalette as coverPalette } from '@/components/covers/coverDesigns';
 import { contrastRatio } from '@/lib/contrast';
 
 import { beadColourFor, beadColourNames, beadColours, isBeadColourName } from './beadColours';
