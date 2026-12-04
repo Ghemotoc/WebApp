@@ -5,12 +5,14 @@
  * Cloudflare runs every file under functions/ next to the built site; [[path]] matches /s/ and
  * everything below it. The logic lives in server/link-preview.ts, shared with local development
  * and the tests: it takes the app's index.html, asks get_link_preview() what a visitor who isn't
- * logged in may see, and writes the Open Graph tags, the story page's JSON-LD and, for chapters,
- * noindex into the page. The app then starts in the browser as on any other address.
+ * logged in may see, and writes the Open Graph tags, the story page's JSON-LD, noindex for a
+ * writer's chapter and, for a classic's chapter, its heading and text (SEO-FIX-2,
+ * server/chapter-text-html.ts) into the page. The app then starts in the browser as on any other address.
  * Settings: VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, the same public values the app is built
  * with (Cloudflare → Workers & Pages → the Pages project → Settings → Variables and Secrets; Pages
  * gives them to Functions as well as to the build). Without them the page goes out without tags.
  */
+import { fetchChapterBody } from '../../server/chapter-text-html';
 import { fetchLinkPreview, handleSharedLink } from '../../server/link-preview';
 import { withSecurityHeaders } from '../../server/security-headers';
 
@@ -32,17 +34,16 @@ interface PagesContext {
  * @returns the app's page with the link preview for that story or chapter
  */
 export const onRequestGet = async (context: PagesContext): Promise<Response> => {
+  const settings = {
+    supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
+    anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
+  };
   const answer = await handleSharedLink(context.request, {
     // The app's index.html, the page every address of the single-page app starts from.
     fetchIndexHtml: () => context.env.ASSETS.fetch(new Request(new URL('/', context.request.url))),
-    findPreview: (address) =>
-      fetchLinkPreview(
-        {
-          supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
-          anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
-        },
-        address,
-      ),
+    findPreview: (address) => fetchLinkPreview(settings, address),
+    // A classic's chapter text, written into the first HTML (SEO-FIX-2).
+    findChapterBody: (address) => fetchChapterBody(settings, address),
   });
   // The security headers (QA-1c): Cloudflare's _headers file doesn't reach a function's answer.
   return withSecurityHeaders(answer, context.env.VITE_SUPABASE_URL ?? '');

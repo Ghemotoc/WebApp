@@ -69,6 +69,7 @@ import { oembedLookup } from './embeds/oembed.ts';
 import { fetchLandingPreview, handleLandingLink, parseLandingAddress } from './landing-preview.ts';
 import { fetchProfileHead, handleProfilePage, parseProfileAddress } from './profile-head.ts';
 import { handleAppPage, parseAppPageAddress } from './app-page-head.ts';
+import { fetchChapterBody } from './chapter-text-html.ts';
 import { fetchSpaceSearchable, handleSpacePage, parseSpaceAddress } from './space-head.ts';
 import { fetchLinkPreview, handleSharedLink, parseSharedAddress } from './link-preview.ts';
 import { databaseSitemapHost, handleSitemapFiles, sitemapPageFrom } from './sitemap.ts';
@@ -212,6 +213,8 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
     return handleSharedLink(request, {
       fetchIndexHtml,
       findPreview: (address) => fetchLinkPreview(settings, address),
+      // A classic's chapter text in the first HTML, as on Cloudflare (SEO-FIX-2).
+      findChapterBody: (address) => fetchChapterBody(settings, address),
     });
   };
 }
