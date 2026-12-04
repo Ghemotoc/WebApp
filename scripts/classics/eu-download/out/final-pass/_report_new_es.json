@@ -1,0 +1,124 @@
+{
+ "es-argentine-fables": {
+  "removed": {},
+  "rows": [
+   "drop 0: Roberto Payró's prologue"
+  ]
+ },
+ "es-brenda": {
+  "removed": {},
+  "rows": [
+   "drop 0: a prologue to a new edition, about the author"
+  ]
+ },
+ "es-buenos-aires-in-the-year-2080": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "replace 0: lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+  ]
+ },
+ "es-camila-or-virtue-triumphant": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "es-christmas-in-the-mountains": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "es-clemencia-2": {
+  "removed": {},
+  "rows": [
+   "drop 0: a critic's article reprinted as a prologue"
+  ]
+ },
+ "es-fibres": {
+  "removed": {},
+  "rows": [
+   "drop 0: Rubén Darío's letter-prologue"
+  ]
+ },
+ "es-horacio-kalibang-or-the-automata": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text",
+   "replace 0: lines that are not the author's text (imprint, contents list, censor's note, someone else's foreword)"
+  ]
+ },
+ "es-laucha-s-wedding": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "es-loose-pages": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "es-lucia-miranda": {
+  "removed": {},
+  "rows": [
+   "drop 1: Miguel Cané's prologue"
+  ]
+ },
+ "es-prometheus": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "es-song-to-the-homeland-on-its-first-centenary": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "es-stories": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "es-the-poet-and-the-soldier": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "es-the-restlessness-of-the-rose-bush": {
+  "removed": {},
+  "rows": [
+   "drop 0: a prologue by another writer"
+  ]
+ },
+ "es-the-tree": {
+  "removed": {},
+  "rows": [
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "es-the-well-of-yocci": {
+  "removed": {},
+  "rows": [
+   "drop 0: the Instituto de literatura argentina's notice"
+  ]
+ },
+ "es-the-well": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ },
+ "es-to-don-quixote": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the printer's title page, imprint and other front matter that is not the author's text"
+  ]
+ }
+}

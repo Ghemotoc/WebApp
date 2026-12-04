@@ -1,0 +1,50 @@
+{
+ "built": [],
+ "short": [
+  [
+   "grc-iliad",
+   "no author death year (anonymous)",
+   "Ιλιάς"
+  ],
+  [
+   "grc-odyssey",
+   "no author death year (anonymous)",
+   "Οδύσσεια"
+  ],
+  [
+   "grc-theogony",
+   "no author death year (anonymous)",
+   "Θεογονία"
+  ],
+  [
+   "grc-works-and-days",
+   "no author death year (anonymous)",
+   "Έργα και ημέραι"
+  ],
+  [
+   "grc-the-clouds",
+   "no author death year (anonymous)",
+   "Νεφέλαι"
+  ],
+  [
+   "grc-lysistrata",
+   "no author death year (anonymous)",
+   "Λυσιστράτη"
+  ],
+  [
+   "grc-aesop-s-fables",
+   "no author death year (anonymous)",
+   "Αισώπου Μύθοι"
+  ]
+ ],
+ "missing": [],
+ "no_meta": [
+  "grc-prometheus-bound",
+  "grc-agamemnon",
+  "grc-oedipus-the-king",
+  "grc-antigone",
+  "grc-electra",
+  "grc-medea",
+  "grc-the-bacchae"
+ ]
+}

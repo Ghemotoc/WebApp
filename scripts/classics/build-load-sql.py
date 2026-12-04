@@ -97,6 +97,11 @@ def pieces(work):
     # B21, B22: every piece carries the missing parts; the loader adds each only once.
     if work.get("contents"):
         header["missing_parts"] = missing_parts(work["contents"])
+    # A work being taken down has no chapters; it still needs its one call so the loader
+    # unpublishes it (load-classic.sql, the "withdraw" step).
+    if work.get("withdraw"):
+        yield dict(header, chapters=[])
+        return
     current, size = [], 0
     for position, chapter in enumerate(work["chapters"], 1):
         numbered = dict(position=position, **chapter)
@@ -132,10 +137,20 @@ def part_text(number, total, part, loader):
     head = (
         f"-- Classics bulk load: part {number} of {total} ({len(titles)} works).\n"
         "-- Run the parts in order. Each part is safe to run twice.\n"
-        f"-- Works: {'; '.join(titles)[:900]}\n\nbegin;\n\n"
+        f"-- Works: {'; '.join(titles)[:900]}\n\nbegin;\n"
+        # Supabase stops a statement after 2 minutes; a long novel's chapters can take longer to
+        # check and publish (part 298 of the 27 Nov load). This lifts it for this transaction only.
+        "set local statement_timeout = 0;\n"
+        # Every chapter added or published made the database count the classics account's whole
+        # library again for its writer rank, so a 300-chapter book took half an hour (4 Dec 2026).
+        # This switches that count off for this transaction only (migration
+        # s1_e11_16_classics_load_skips_rank_refresh); the rank is worked out once before commit.
+        "set local classics.skip_writer_rank = 'on';\n\n"
     )
     body = "".join(call for _, call in part)
     tail = (
+        # The classics account's rank, worked out once for everything this part added.
+        "\nselect public.refresh_writer_rank(public.classics_account_id());\n"
         "\ncommit;\n\n-- Check: how many classics are live now.\n"
         "select count(*) as live_classics from public.stories\n"
         "join public.classic_works on classic_works.story_id = stories.id\n"

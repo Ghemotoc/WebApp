@@ -19216,6 +19216,13 @@ CREATE OR REPLACE FUNCTION "public"."chapters_refresh_writer_rank"() RETURNS "tr
     SET "search_path" TO ''
     AS $$
 begin
+  -- Step 1: the classics bulk load asked to skip the refresh for its transaction (S1-E11-16).
+  -- A session from the API (members and staff) can't use the switch: its rank is always refreshed.
+  if coalesce(current_setting('classics.skip_writer_rank', true), '') = 'on'
+     and session_user not in ('authenticator', 'anon', 'authenticated', 'service_role') then
+    return null;
+  end if;
+  -- Step 2: everyone else, as before: the writer's rank is worked out again (S1-E8-09).
   if tg_op = 'DELETE' then
     perform public.refresh_writer_rank(old.user_id);
   else
@@ -19229,7 +19236,7 @@ $$;
 ALTER FUNCTION "public"."chapters_refresh_writer_rank"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."chapters_refresh_writer_rank"() IS 'Trigger: works out the writer''s rank again when a chapter is published, changed or deleted (S1-E8-09).';
+COMMENT ON FUNCTION "public"."chapters_refresh_writer_rank"() IS 'Trigger: works out the writer''s rank again when a chapter is published, changed or deleted (S1-E8-09). The classics bulk load may skip it for its own transaction with classics.skip_writer_rank (S1-E11-16).';
 
 
 

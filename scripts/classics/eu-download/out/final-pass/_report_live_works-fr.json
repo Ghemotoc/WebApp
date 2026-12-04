@@ -1,0 +1,65 @@
+{
+ "fr-daughters-of-fire": {
+  "removed": {},
+  "rows": [
+   "cut_before 1: Wikisource's contents list, marked by the site as not part of the book",
+   "title 1: the site's contents label in the title",
+   "title 2: the site's contents label in the title",
+   "cut_before 3: Wikisource's contents list, marked by the site as not part of the book",
+   "title 3: the site's contents label in the title"
+  ]
+ },
+ "fr-gargantua": {
+  "removed": {
+   "hidden_spacer": 22
+  },
+  "rows": [
+   "cut_before 0: the 1535 printer's title page (Françoys Juste, Lyon); Rabelais's verse to the readers stays"
+  ]
+ },
+ "fr-pantagruel": {
+  "removed": {
+   "hidden_spacer": 21
+  },
+  "rows": [
+   "sub 0: first letter drawn as a picture",
+   "sub 0: first letter drawn as a picture",
+   "sub 0: first letter drawn as a picture",
+   "sub 0: first letter drawn as a picture",
+   "sub 0: first letter drawn as a picture",
+   "sub 0: first letter drawn as a picture",
+   "sub 0: first letter drawn as a picture",
+   "sub 1: first letter drawn as a picture",
+   "cut_before 0: the 1530 printer's title page (Claude Nourry, Lyon)"
+  ]
+ },
+ "fr-the-miser": {
+  "removed": {},
+  "rows": [
+   "drop 0: Wikisource's contents list (Notice, Personnages, Acte I to V)"
+  ]
+ },
+ "fr-the-mysteries-of-paris": {
+  "removed": {},
+  "rows": [
+   "drop 167: Fanny Denoix's poem to Sue, not Sue's text",
+   "drop 168: the publisher's notice and a critic's review",
+   "drop 169: the rest of the critic's review"
+  ]
+ },
+ "fr-the-songs-of-bilitis": {
+  "removed": {
+   "contents_link": 1
+  },
+  "rows": [
+   "cut_before 0: the publisher's title page of the 10th edition (1898) above Louÿs's dedication"
+  ]
+ },
+ "fr-yellow-loves": {
+  "removed": {},
+  "rows": [
+   "cut_before 0: the publisher's title page (Glady frères, 1873); Corbière's dedication stays",
+   "cut_from 0: Wikisource's contents list"
+  ]
+ }
+}

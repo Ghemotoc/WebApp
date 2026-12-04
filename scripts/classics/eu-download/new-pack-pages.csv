@@ -1,0 +1,46 @@
+id,action,page,from,until,split,why
+it-the-decameron,keep,Introduzione,,,,Boccaccio's own introduction to each day
+pl-the-heathen,keep,Wstępny obrazek,,,,the novel's own opening chapter
+pl-iridion,keep,Wstęp,,,,Krasiński's own prologue to the drama
+pl-konrad-wallenrod,keep,Wstęp,,,,the poem's own opening section
+pl-konrad-wallenrod,keep,Objaśnienia poety,,,,the poet's own notes
+pl-grazyna,keep,Przypisy historyczne,,,,Mickiewicz's own historical notes
+pl-old-tales-legends-and-folk-stories,keep,Wstęp,,,,the collector's own introduction
+pl-old-tales-legends-and-folk-stories,keep,Przypisy,,,,the collector's own notes
+pl-old-tales-legends-and-folk-stories,keep,Przypisy II,,,,the collector's own notes
+pl-old-tales-legends-and-folk-stories,keep,Przypisy III,,,,the collector's own notes
+pl-the-rules-of-life,keep,Wstęp,,,,Korczak's own foreword
+pt-traditional-tales-of-the-portuguese-people,keep,Advertencia Preliminar,,,,the collector's own foreword
+pt-traditional-tales-of-the-portuguese-people,keep,Notas comparativas,,,,the collector's own notes
+pt-iracema,keep,Notas,,,,Alencar's own notes
+pt-last-songs,keep,Notas,,,,the poet's own notes
+pt-inspirations-of-the-cloister,keep,Notas,,,,the poet's own notes
+pt-a-woman-s-soul,keep,Introdução,,,,the author's own introduction
+ca-atlantis,keep,Notes,,,,Verdaguer's own notes
+ca-canigo,keep,Notes,,,,Verdaguer's own notes
+it-juvenilia,keep,Note,,,,Carducci's own notes
+it-iambics-and-epodes,keep,Note,,,,Carducci's own notes
+it-levia-gravia,keep,Note,,,,Carducci's own notes
+it-new-rhymes,keep,Note,,,,Carducci's own notes
+it-odes-and-hymns,keep,Note,,,,Pascoli's own notes
+it-songs-of-castelvecchio,keep,Note alla seconda edizione,,,,Pascoli's own notes
+it-songs-of-castelvecchio,keep,Note alla prima edizione,,,,Pascoli's own notes
+it-forbidden-book,keep,Note alle Poesie satiriche,,,,the author's own notes
+it-forbidden-book,keep,Note agli epigrammi,,,,the author's own notes
+it-songs,keep,Note,,,,Leopardi's own notes
+it-the-column-of-infamy,keep,Introduzione,,,,Manzoni's own introduction
+it-a-philosophical-history-of-future-centuries,keep,Introduzione,,,,Nievo's own introduction
+fr-la-guzla,keep,Notice sur Hyacinthe Maglanovitch,,,,Mérimée's own notice (part of the book)
+fr-la-guzla,keep,Introduction sur le mauvais œil,,,,Mérimée's own introduction (part of the book)
+fr-the-charnel-houses,keep,Introduction,,,,the author's own introduction
+fr-the-devil-s-pool,keep,00,,,,Sand's own notice
+fr-the-devil-s-pool,keep,Appendice 1,,,,Sand's own appendix (Les noces de campagne)
+fr-the-devil-s-pool,keep,Appendice 2,,,,Sand's own appendix
+fr-the-devil-s-pool,keep,Appendice 3,,,,Sand's own appendix
+fr-the-devil-s-pool,keep,Appendice 4,,,,Sand's own appendix
+ga-the-tain-as-a-drama,keep,Introduction,,,,the author's own introduction
+ga-the-tain-as-a-drama,keep,Notes,,,,the author's own notes
+el-my-journey,main_after,,Θ'. Cabinet de lecture.,Παροράματα,,chapters 9 to 27 are on the main page after the list of the first eight
+eu-later,main_after,,NOLA GEROTIK GERORA IBILTZEAZ GALTZEN DUGUN DENBORA KAP. XII,IAINKOAK HALA NAHI DUELA LIBURU HUNETAKO,KAP\. ?[IVXLC]+\.?\s*$,chapters 12 to the end are on the main page after the list of the first eleven
+nl-the-spanish-brabanter,main_before,,Spaanschen Brabander Jerolimo,,,"the author's dedication, foreword, plot and cast are on the main page"
+fr-the-canadians-of-old,keep,19,,,,the author's own Notes et éclaircissements

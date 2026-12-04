@@ -1,0 +1,26 @@
+{
+ "fi-arabialainen-yo": {
+  "removed": {},
+  "rows": [
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "fi-kaikuja-skandinaviasta": {
+  "removed": {},
+  "rows": [
+   "drop 1: the contents list"
+  ]
+ },
+ "fi-tervehdys-tovereille": {
+  "removed": {},
+  "rows": [
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ },
+ "fi-ystavyytta": {
+  "removed": {},
+  "rows": [
+   "cut_from 0: the publisher's adverts, imprint or source line after the author's text"
+  ]
+ }
+}
