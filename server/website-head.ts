@@ -569,7 +569,7 @@ export function documentTitleOf(head: WebsiteHead, siteName: string): string {
  * @param siteName - the site's name, kept on the element for the app
  * @returns the changed page
  */
-function withMarkedTitle(html: string, title: string, siteName: string): string {
+export function withMarkedTitle(html: string, title: string, siteName: string): string {
   const marked = `<title data-page-head data-site-name="${escapeHtml(siteName)}">${escapeHtml(title)}</title>`;
   return html.replace(/<title>[^<]*<\/title>/, marked);
 }
@@ -581,7 +581,7 @@ function withMarkedTitle(html: string, title: string, siteName: string): string 
  * @param language - a language code from the database ("ro", "en")
  * @returns the changed page; unchanged when the code isn't a plain language code
  */
-function withLanguage(html: string, language: string): string {
+export function withLanguage(html: string, language: string): string {
   if (!/^[a-z]{2,3}(-[A-Z]{2})?$/.test(language)) return html;
   return html.replace(/<html lang="[^"]*">/, `<html lang="${language}">`);
 }
