@@ -25,6 +25,8 @@ export default tseslint.config(
       'playwright-report',
       'test-results',
       'node_modules',
+      // Design boards are a reference, never app code (design/boards/newlook/README.md).
+      'design/boards',
       'src/lib/database.types.ts',
     ],
   },

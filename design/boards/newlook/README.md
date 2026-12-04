@@ -19,8 +19,12 @@ approved by Robert on 4 Dec 2026, 19:39 UTC, copied unchanged from the canvas ar
 | `avatars/` | The made-up members' pictures the boards show (`lia-b/` holds the avatar builder parts for J01b) |
 | `NOTES.md` | The note beside every board: its address, its bundle, what changed and what it does |
 | `CHECKSUMS.md5` | The md5 of every file copied from the archive (`md5sum -c CHECKSUMS.md5` checks them) |
+| `support.js` | Our own small preview runtime (not from the archive): it fills each board's placeholders, shows the right day or night colours and makes the "Live in Play" controls work, as the canvas does |
 
-Open any board in a browser straight from this folder: it finds `kit/` and `avatars/` beside it.
+Open any board in a browser straight from this folder: it finds `kit/`, `avatars/` and `support.js`
+beside it. Each board loads `./support.js`; the canvas has its own runtime with the same name, which
+is not in the repository, so this folder ships a small one that does the same few jobs. The fonts
+come from Google Fonts, so a board needs the internet to show them.
 
 ## How to use it
 
