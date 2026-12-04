@@ -145,7 +145,7 @@ def part_text(number, total, part, loader):
         # library again for its writer rank, so a 300-chapter book took half an hour (4 Dec 2026).
         # This switches that count off for this transaction only (migration
         # s1_e11_16_classics_load_skips_rank_refresh); the rank is worked out once before commit.
-        "set local ghemotoc.skip_writer_rank = 'on';\n\n"
+        "set local classics.skip_writer_rank = 'on';\n\n"
     )
     body = "".join(call for _, call in part)
     tail = (

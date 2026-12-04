@@ -2,7 +2,7 @@
 -- refresh for one transaction, and work the classics account's rank out once at the end instead.
 --
 -- Story: S1-E11-16 (Classics). Who calls it: the classics loader (scripts/classics/load-classic.sql,
---   run part by part by Actions › "Load classics"), which sets ghemotoc.skip_writer_rank for its
+--   run part by part by Actions › "Load classics"), which sets classics.skip_writer_rank for its
 --   own transaction.
 -- Why: chapters_refresh_writer_rank (S1-E8-09) runs refresh_writer_rank() after every chapter is
 --   added or published. That function counts every published chapter the writer has. For a member
@@ -23,7 +23,7 @@
  *
  * Inputs: the changed chapter row (new, or old for a delete).
  * Returns: null (an AFTER trigger).
- * Skips the work when the transaction set ghemotoc.skip_writer_rank = 'on' and the session did not
+ * Skips the work when the transaction set classics.skip_writer_rank = 'on' and the session did not
  *   come through the API (the classics bulk load, S1-E11-16); that caller refreshes the rank itself
  *   once at the end. Errors: none of its own; refresh_writer_rank's errors pass through.
  */
@@ -33,7 +33,7 @@ as $$
 begin
   -- Step 1: the classics bulk load asked to skip the refresh for its transaction (S1-E11-16).
   -- A session from the API (members and staff) can't use the switch: its rank is always refreshed.
-  if coalesce(current_setting('ghemotoc.skip_writer_rank', true), '') = 'on'
+  if coalesce(current_setting('classics.skip_writer_rank', true), '') = 'on'
      and session_user not in ('authenticator', 'anon', 'authenticated', 'service_role') then
     return null;
   end if;
@@ -48,6 +48,6 @@ end;
 $$;
 
 comment on function public.chapters_refresh_writer_rank() is
-  'Trigger: works out the writer''s rank again when a chapter is published, changed or deleted (S1-E8-09). The classics bulk load may skip it for its own transaction with ghemotoc.skip_writer_rank (S1-E11-16).';
+  'Trigger: works out the writer''s rank again when a chapter is published, changed or deleted (S1-E8-09). The classics bulk load may skip it for its own transaction with classics.skip_writer_rank (S1-E11-16).';
 
 revoke all on function public.chapters_refresh_writer_rank() from public;
