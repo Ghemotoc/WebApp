@@ -33370,6 +33370,32 @@ COMMENT ON FUNCTION "public"."keep_setting"("setting_key" "text", "default_value
 
 
 
+CREATE OR REPLACE FUNCTION "public"."keep_staff_shift_note_times"() RETURNS "trigger"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: only a signed-in person's writes are held; the table's owner (the database tests,
+  -- which back-date notes) may set the times.
+  if current_user in ('authenticated', 'anon') then
+    -- Step 2: a change never moves the note to another writer or another moment.
+    if tg_op = 'UPDATE' then
+      new.user_id := old.user_id;
+      new.created_at := old.created_at;
+    -- Step 3: a new note is written now.
+    else
+      new.created_at := now();
+    end if;
+  end if;
+  new.updated_at := now();
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."keep_staff_shift_note_times"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."keep_story_genres_within_rating"() RETURNS "trigger"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -34211,6 +34237,25 @@ ALTER FUNCTION "public"."latest_place_json"("target_story_id" "uuid") OWNER TO "
 
 COMMENT ON FUNCTION "public"."latest_place_json"("target_story_id" "uuid") IS 'Internal: the caller''s latest readable place in a story (S1-E4-03).';
 
+
+
+CREATE OR REPLACE FUNCTION "public"."latest_staff_shift_note"() RETURNS TABLE("id" "uuid", "body" "text", "created_at" timestamp with time zone, "updated_at" timestamp with time zone, "writer_handle" "text", "is_mine" boolean, "can_edit" boolean)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select notes.id, notes.body, notes.created_at, notes.updated_at, profiles.handle,
+    notes.user_id = (select auth.uid()),
+    notes.user_id = (select auth.uid()) and notes.created_at > now() - interval '1 hour'
+  from public.staff_shift_notes as notes
+  join public.profiles on profiles.id = notes.user_id
+  -- Only staff who may see the rota get a note, as in the select policy.
+  where public.staff_may('on_call_rota', 'view')
+  order by notes.created_at desc
+  limit 1;
+$$;
+
+
+ALTER FUNCTION "public"."latest_staff_shift_note"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."launch_task"() RETURNS "jsonb"
@@ -43622,6 +43667,12 @@ begin
   where compliance_log_entries.completed_at
         < now() - make_interval(years => public.keep_setting('compliance_log_keep_years', 5));
   get diagnostics step_count = row_count;
+  deleted_count := deleted_count + step_count;
+  -- Step 6: shift notes, 90 days after they were written (S1-E11-50).
+  delete from public.staff_shift_notes
+  where staff_shift_notes.created_at
+        < now() - make_interval(days => public.keep_setting('staff_shift_notes_keep_days', 90));
+  get diagnostics step_count = row_count;
   return deleted_count + step_count;
 end;
 $$;
@@ -43630,7 +43681,7 @@ $$;
 ALTER FUNCTION "public"."purge_old_staff_records"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."purge_old_staff_records"() IS 'Job: deletes old invites, on-call shifts, moderator mail, safety contact checks and compliance log entries (S1-E13-04).';
+COMMENT ON FUNCTION "public"."purge_old_staff_records"() IS 'Job: deletes old invites, on-call shifts, moderator mail, safety contact checks, compliance log entries and shift notes (S1-E13-04, S1-E11-50).';
 
 
 
@@ -68785,6 +68836,23 @@ Staff roles per person (architecture 1.8.3). Minimal in S1-E1-02; S1-E2-07a adds
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."staff_shift_notes" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" DEFAULT "auth"."uid"() NOT NULL,
+    "body" "text" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "staff_shift_notes_body_length" CHECK ((("char_length"("btrim"("body")) >= 1) AND ("char_length"("btrim"("body")) <= 1000)))
+);
+
+
+ALTER TABLE "public"."staff_shift_notes" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."staff_shift_notes" IS 'kind: staff. A note from the staff member on call to the next one, shown on Today; kept 90 days (S1-E11-50).';
+
+
+
 CREATE SEQUENCE IF NOT EXISTS "public"."statement_reference_seq"
     START WITH 1
     INCREMENT BY 1
@@ -70924,6 +70992,11 @@ ALTER TABLE ONLY "public"."staff_roles"
 
 
 
+ALTER TABLE ONLY "public"."staff_shift_notes"
+    ADD CONSTRAINT "staff_shift_notes_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."statements_of_reasons"
     ADD CONSTRAINT "statements_of_reasons_pkey" PRIMARY KEY ("id");
 
@@ -72380,6 +72453,14 @@ CREATE INDEX "staff_languages_language_code_fk_idx" ON "public"."staff_languages
 
 
 
+CREATE INDEX "staff_shift_notes_created_at_idx" ON "public"."staff_shift_notes" USING "btree" ("created_at" DESC);
+
+
+
+CREATE INDEX "staff_shift_notes_user_id_idx" ON "public"."staff_shift_notes" USING "btree" ("user_id");
+
+
+
 CREATE INDEX "statements_of_reasons_case_id_idx" ON "public"."statements_of_reasons" USING "btree" ("case_id");
 
 
@@ -73749,6 +73830,10 @@ CREATE OR REPLACE TRIGGER "staff_roles_refuse_user_id_change" BEFORE UPDATE ON "
 
 
 CREATE OR REPLACE TRIGGER "staff_roles_set_updated_at" BEFORE UPDATE ON "public"."staff_roles" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "staff_shift_notes_times" BEFORE INSERT OR UPDATE ON "public"."staff_shift_notes" FOR EACH ROW EXECUTE FUNCTION "public"."keep_staff_shift_note_times"();
 
 
 
@@ -75897,6 +75982,11 @@ ALTER TABLE ONLY "public"."staff_roles"
 
 
 
+ALTER TABLE ONLY "public"."staff_shift_notes"
+    ADD CONSTRAINT "staff_shift_notes_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
+
+
+
 ALTER TABLE ONLY "public"."statements_of_reasons"
     ADD CONSTRAINT "statements_of_reasons_case_id_fkey" FOREIGN KEY ("case_id") REFERENCES "public"."cases"("id") ON DELETE CASCADE;
 
@@ -77954,6 +78044,14 @@ COMMENT ON POLICY "retired_certificate_codes_select_admin" ON "public"."retired_
 
 
 
+CREATE POLICY "rota staff read shift notes" ON "public"."staff_shift_notes" FOR SELECT TO "authenticated" USING ("public"."staff_may"('on_call_rota'::"text", 'view'::"text"));
+
+
+
+CREATE POLICY "rota staff write their own shift notes" ON "public"."staff_shift_notes" FOR INSERT TO "authenticated" WITH CHECK (("public"."staff_may"('on_call_rota'::"text", 'view'::"text") AND ("user_id" = ( SELECT "auth"."uid"() AS "uid"))));
+
+
+
 ALTER TABLE "public"."safeguarding_referrals" ENABLE ROW LEVEL SECURITY;
 
 
@@ -78255,6 +78353,9 @@ CREATE POLICY "staff_roles_select_own" ON "public"."staff_roles" FOR SELECT TO "
 
 COMMENT ON POLICY "staff_roles_select_own" ON "public"."staff_roles" IS 'Allows a staff member to read their own roles, so the admin menu can show their areas (1.8.2).';
 
+
+
+ALTER TABLE "public"."staff_shift_notes" ENABLE ROW LEVEL SECURITY;
 
 
 ALTER TABLE "public"."statements_of_reasons" ENABLE ROW LEVEL SECURITY;
@@ -78734,6 +78835,10 @@ CREATE POLICY "writer_spotlights_select_own" ON "public"."writer_spotlights" FOR
 
 
 COMMENT ON POLICY "writer_spotlights_select_own" ON "public"."writer_spotlights" IS 'Allows the picked writer to read their own writer-of-the-week invitations that aren''t deleted (GAPS-12e).';
+
+
+
+CREATE POLICY "writers fix their shift note within an hour" ON "public"."staff_shift_notes" FOR UPDATE TO "authenticated" USING (("public"."staff_may"('on_call_rota'::"text", 'view'::"text") AND ("user_id" = ( SELECT "auth"."uid"() AS "uid")) AND ("created_at" > ("now"() - '01:00:00'::interval)))) WITH CHECK (("public"."staff_may"('on_call_rota'::"text", 'view'::"text") AND ("user_id" = ( SELECT "auth"."uid"() AS "uid")) AND ("created_at" > ("now"() - '01:00:00'::interval))));
 
 
 
@@ -83040,6 +83145,11 @@ REVOKE ALL ON FUNCTION "public"."latest_material_legal_version"("target_document
 
 
 REVOKE ALL ON FUNCTION "public"."latest_place_json"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."latest_staff_shift_note"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."latest_staff_shift_note"() TO "authenticated";
 
 
 
@@ -87931,6 +88041,11 @@ GRANT SELECT ON TABLE "public"."staff_role_areas" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."staff_roles" TO "service_role";
 GRANT SELECT ON TABLE "public"."staff_roles" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."staff_shift_notes" TO "service_role";
+GRANT SELECT,INSERT,UPDATE ON TABLE "public"."staff_shift_notes" TO "authenticated";
 
 
 

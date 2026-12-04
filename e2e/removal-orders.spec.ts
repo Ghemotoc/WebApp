@@ -9,7 +9,8 @@
  * - Emergency disable on the case takes the item down everywhere in one action, keeps it six
  *   months and fills in the timeline (criteria 3 and 4); the uploader gets a statement (5);
  * - /staff/on-call shows who is on call now; the owner adds and removes a shift; a moderator sees
- *   the rota but can't change it;
+ *   the rota but can't change it; a folded group says what is on and History links to the
+ *   rota's audit actions (S1-E11-49);
  * - /staff/on-call passes axe at 390, 768 and 1440 px.
  * Test data: an order case on the teacher persona's profile, made here and removed afterwards.
  */
@@ -123,6 +124,12 @@ test.describe('removal orders (S1-E10-09)', () => {
     await shifts.getByLabel('Why is the shift removed?').fill('Plans changed.');
     await shifts.getByRole('button', { name: 'Remove the shift', exact: true }).click();
     await expect(shifts.getByRole('listitem')).toHaveCount(1);
+    // The settings pattern (S1-E11-49): a folded group says what is on, and History is a link.
+    await page.getByRole('button', { name: 'Shifts', exact: true }).click();
+    await expect(page.getByText('On call now: @owner. 1 shift ahead.')).toBeVisible();
+    await expect(
+      page.getByRole('link', { name: 'See every rota change in History' }),
+    ).toHaveAttribute('href', '/staff/audit-log?action=on_call.');
 
     const moderatorPage = await openAs(browser, 'moderator', '/staff/on-call');
     await expect(moderatorPage.getByText('On call now: @owner.')).toBeVisible();

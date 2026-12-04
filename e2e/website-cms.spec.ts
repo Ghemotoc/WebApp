@@ -7,7 +7,10 @@
  * - a visitor sees the CMS home page (hero, safety lines, questions) and opens a question;
  * - an admin changes the English line under the headline, sees the counter, publishes, and a
  *   visitor reading in English sees it; the publish is in the audit log (S1-E11-06);
- * - an empty field stops the publish with the field named (criterion 5);
+ * - an empty field stops the publish with the field named (criterion 5) and the focus on it
+ *   (S1-E11-49);
+ * - the editor's sections fold from their headings, a folded Hero says its headline, and a refused
+ *   field opens its section again (S1-E11-49);
  * - an admin publishes a notice; it shows on every page, and closing it hides it for the visit
  *   (S1-E11-10);
  * - Help lists the seeded pages and opens one (S1-E11-12);
@@ -63,6 +66,28 @@ test.describe('Website CMS (S1-E11-06, S1-E11-10, S1-E11-12, S1-E5-08)', () => {
     ).toBeVisible();
   });
 
+  test('the editor folds its sections, and a refused field opens its section', async ({
+    browser,
+  }) => {
+    const page = await openAs(browser, 'admin', '/staff/website');
+    const hero = page.getByRole('button', { name: 'Hero', exact: true });
+    const lede = page.getByRole('textbox', { name: 'Line under the headline' });
+    // Step 1: every section starts open; folding the hero hides its fields and shows its headline.
+    await expect(hero).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByRole('region', { name: 'Preview' })).toBeVisible();
+    await lede.fill('');
+    await hero.click();
+    await expect(hero).toHaveAttribute('aria-expanded', 'false');
+    await expect(lede).toBeHidden();
+    // Step 2: Publish with the folded field empty opens the hero again and focuses the field.
+    await page.getByRole('button', { name: 'Publish' }).click();
+    await expect(hero).toHaveAttribute('aria-expanded', 'true');
+    await expect(lede).toBeFocused();
+    // The refused publish kept a draft with the empty line; drop it so the next test starts from
+    // the seeded version.
+    runSql(`delete from public.cms_versions where user_id is not null and status = 'draft';`);
+  });
+
   test('an admin publishes a new line and visitors see it, logged', async ({ browser }) => {
     const page = await openAs(browser, 'admin', '/staff/website');
     await expect(page.getByRole('heading', { level: 1, name: 'Website' })).toBeVisible();
@@ -75,6 +100,8 @@ test.describe('Website CMS (S1-E11-06, S1-E11-10, S1-E11-12, S1-E5-08)', () => {
     await page.getByRole('button', { name: 'Publish' }).click();
     await expect(page.getByText('Fix these fields before publishing')).toBeVisible();
     await expect(page.getByText('Line under the headline: Fill this in.')).toBeVisible();
+    // The focus goes to the field named first, as on member forms (S1-E11-49 criterion 5).
+    await expect(lede).toBeFocused();
     // Step 2: a new line, with its counter, goes live today.
     await lede.fill('Share a chapter today and meet your readers.');
     await expect(page.getByText('44 of 170 characters')).toBeVisible();

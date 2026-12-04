@@ -3,12 +3,13 @@
  * (story S1-E11-06 criteria 2 to 8; architecture 1.8.6).
  *
  * The admin edits the hero, "Why write here", the safety lines and the questions heading, with a
- * counter on every field and a live preview of the hero beside them. Save draft keeps the work;
+ * counter on every field and a live preview of the hero beside them. The fields sit in folding
+ * sections with the preview at the right, the staff editor pattern (S1-E11-49). Save draft keeps the work;
  * Publish (or Schedule, for a later date) sends it live at 00:00 Romanian time on the "show from"
  * date. Earlier versions can be restored as a draft.
  * Who shows it: WebsiteAdminPage, after the market and language are picked.
- * What it calls: useWebsiteEditor('home_page'), then CountedField, HeroPreview, PublishControls
- * and VersionHistory.
+ * What it calls: useWebsiteEditor('home_page'), then EditorColumns, EditorSection, CountedField,
+ * HeroPreview, PublishControls and VersionHistory.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -30,6 +31,9 @@ import {
   type HomePageField,
 } from '../../lib/homePageFields';
 import { romaniaDateOf, sortEntryVersions } from '../../lib/versionState';
+
+import { EditorSection } from '@/features/staff/components/editor/EditorSection';
+import { EditorColumns } from '@/features/staff/components/editor/StaffEditorLayout';
 
 import { CountedField } from './CountedField';
 import { HeroPreview } from './HeroPreview';
@@ -138,40 +142,69 @@ function withHomeText(page: HomePageContent, path: string, value: string): HomeP
   return withTextAt(page as unknown as Json, path, value) as unknown as HomePageContent;
 }
 
+/** What one folding section of home page fields needs. */
+type HomeSectionProps = { title: string; summary?: string } & Parameters<typeof FieldGroup>[0];
+
 /**
- * One titled group of home page fields (the hero, or the sections under it).
+ * One folding section of home page fields (the hero, the sections under it or the bands), on
+ * the staff editor pattern (S1-E11-49). It opens by itself while one of its fields is refused.
  *
- * @returns the fieldset
+ * @returns the section
  */
-function HomeFieldset({
-  legend,
-  ...groupProps
-}: { legend: string } & Parameters<typeof FieldGroup>[0]) {
+function HomeSection({ title, summary, ...groupProps }: HomeSectionProps) {
+  const hasProblem = groupProps.fields.some(
+    (field) => problemAt(groupProps.state.failure, field.path) !== null,
+  );
   return (
-    <fieldset className="m-0 flex min-w-0 flex-col gap-4 border-0 p-0">
-      <legend className="mb-2 type-subheading text-ink-heading">{legend}</legend>
+    <EditorSection title={title} summary={summary} hasProblem={hasProblem}>
       <FieldGroup {...groupProps} />
-    </fieldset>
+    </EditorSection>
   );
 }
 
 /**
- * The fields under the hero: the sections, then the bands (LOOK-3).
+ * The folding sections of text: the hero, the sections under it, the bands (LOOK-3) and the
+ * search and share fields (S1-E11-37).
  *
- * @returns the two fieldsets
+ * @returns the sections
  */
-function LowerFieldsets(props: Omit<Parameters<typeof FieldGroup>[0], 'fields'>) {
+function HomeSections({
+  page,
+  setPage,
+  ...props
+}: Omit<Parameters<typeof FieldGroup>[0], 'fields'> & {
+  setPage: (change: (current: HomePageContent) => HomePageContent) => void;
+}) {
   const { t } = useTranslation('websiteAdmin');
+  const headline = `${page.headlineFirst} ${page.headlineSecond}`.trim();
   return (
     <>
-      <HomeFieldset legend={t('home.sectionsLegend')} fields={sectionFields} {...props} />
-      <HomeFieldset legend={t('home.bandsLegend')} fields={bandFields} {...props} />
+      <HomeSection
+        title={t('home.heroLegend')}
+        summary={headline}
+        fields={heroFields}
+        page={page}
+        {...props}
+      />
+      <HomeSection title={t('home.sectionsLegend')} fields={sectionFields} page={page} {...props} />
+      <HomeSection title={t('home.bandsLegend')} fields={bandFields} page={page} {...props} />
+      <EditorSection title={t('search.legend')}>
+        <SearchFieldsBox
+          idPrefix="home"
+          isTitleShownBySection
+          search={page.search}
+          language={props.language}
+          problemOf={(path) => problemAt(props.state.failure, path)}
+          onChange={(search) => setPage((current) => ({ ...current, search }))}
+        />
+      </EditorSection>
     </>
   );
 }
 
 /**
- * The fields, the preview and the publish block for one version being edited.
+ * The fields, the preview and the publish block for one version being edited: the folding
+ * sections in the middle and the live hero preview at the right (S1-E11-49 criterion 1).
  *
  * @returns the form
  */
@@ -183,7 +216,6 @@ function HomePageForm({
   today,
   state,
 }: HomePageFormProps) {
-  const { t } = useTranslation('websiteAdmin');
   const labelOf = useHomeFieldLabel();
   const [page, setPage] = useState(initial);
   const [showFrom, setShowFrom] = useState(initialShowFrom);
@@ -199,37 +231,24 @@ function HomePageForm({
     showUntil: null,
   };
   return (
-    <div className="flex flex-col gap-6">
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
-        <HomeFieldset
-          legend={t('home.heroLegend')}
-          fields={heroFields}
+    <div data-editor-form="">
+      <EditorColumns preview={<HeroPreview page={page} language={language} />}>
+        <HomeSections
           page={page}
+          setPage={setPage}
           language={language}
           state={state}
           onChange={change}
         />
-        <div className="xl:sticky xl:top-28 xl:self-start">
-          <HeroPreview page={page} language={language} />
-        </div>
-      </div>
-      <LowerFieldsets page={page} language={language} state={state} onChange={change} />
-      {/* The search and share fields (S1-E11-37): empty ones use the headline and introduction. */}
-      <SearchFieldsBox
-        idPrefix="home"
-        search={page.search}
-        language={language}
-        problemOf={(path) => problemAt(state.failure, path)}
-        onChange={(search) => setPage((current) => ({ ...current, search }))}
-      />
-      <PublishControls
-        idPrefix="home"
-        draft={draft}
-        onShowFromChange={setShowFrom}
-        today={today}
-        state={state}
-        labelOf={labelOf}
-      />
+        <PublishControls
+          idPrefix="home"
+          draft={draft}
+          onShowFromChange={setShowFrom}
+          today={today}
+          state={state}
+          labelOf={labelOf}
+        />
+      </EditorColumns>
     </div>
   );
 }

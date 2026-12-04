@@ -2030,5 +2030,28 @@
     "closeAll": "Close all",
     "whatYouCanDo": "What you can do",
     "saveFailed": "Couldn't save that, so the section went back as it was. Try again in a moment."
+  },
+  "editor": {
+    "previewLabel": "Preview"
+  },
+  "shiftNote": {
+    "heading": "Shift note",
+    "latestLabel": "Latest shift note",
+    "byline": "From @{{handle}}, {{when}}",
+    "read": "Read",
+    "show": "Show",
+    "edit": "Edit",
+    "label": "Note for the next person on call",
+    "hint": "What is still open and what to watch. Never name the reporter of a safeguarding case.",
+    "counter": "{{count}} of {{limit}} characters",
+    "missing": "Write the note first.",
+    "save": "Leave the note",
+    "saveEdit": "Save the change",
+    "cancel": "Cancel",
+    "failures": {
+      "not_allowed": "Only staff on the on-call rota leave notes, and a note can be changed only in its first hour.",
+      "empty_or_long": "A note is 1 to 1,000 characters.",
+      "unreachable": "We couldn’t reach our server. Check your connection and try again."
+    }
   }
 }

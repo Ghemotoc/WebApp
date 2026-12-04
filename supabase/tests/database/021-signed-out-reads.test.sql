@@ -291,6 +291,8 @@ select results_eq(
        ('staff_preferences', 0::bigint),
        ('staff_role_areas', 0::bigint),
        ('staff_roles', 0::bigint),
+       -- Shift notes: staff on the on-call rota only (S1-E11-50).
+       ('staff_shift_notes', 0::bigint),
        ('statements_of_reasons', 0::bigint),
        ('stories', 0::bigint),
        ('story_archives', 0::bigint),

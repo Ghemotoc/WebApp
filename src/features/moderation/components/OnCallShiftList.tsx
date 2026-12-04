@@ -3,6 +3,7 @@
  * the gaps in the next 14 days when nobody is on call (story S1-E10-09; Regulation (EU) 2021/784
  * art. 3(3): an order can arrive at any hour and needs someone within the hour).
  *
+ * Each list sits in a settings group on the page (S1-E11-49), which gives it its heading.
  * Who shows it: OnCallRotaPage. What it calls: the remove() it is given (useOnCallRota).
  */
 import { useState } from 'react';
@@ -83,60 +84,52 @@ function ShiftRow({
   );
 }
 
-/**
- * Renders the shifts and the gaps.
- *
- * @returns the two sections
- */
-export function OnCallShiftList({
-  rotaData,
-  rota,
-}: {
+/** What the two lists need. */
+interface RotaListProps {
   rotaData: OnCallRota;
   rota: ReturnType<typeof useOnCallRota>;
-}) {
+}
+
+/**
+ * Renders the shifts that haven't ended, each with Remove for owners and admins. Its heading is
+ * the settings group around it ("Shifts", S1-E11-49).
+ *
+ * @returns the list
+ */
+export function OnCallShiftList({ rotaData, rota }: RotaListProps) {
   const { t } = useTranslation('moderation');
-  const timeOf = useRotaTime();
   return (
     <>
-      <section aria-labelledby="on-call-shifts-heading" className="flex flex-col gap-2">
-        <h2
-          id="on-call-shifts-heading"
-          className="m-0 font-heading type-subheading font-bold text-ink-heading"
-        >
-          {t('onCall.shiftsHeading')}
-        </h2>
-        {rota.removeFailure !== null && (
-          <Notice tone="error">{t(`failures.${rota.removeFailure}`)}</Notice>
-        )}
-        {rotaData.shifts.length === 0 && (
-          <p className="m-0 text-ink-muted">{t('onCall.noShifts')}</p>
-        )}
-        <ul className="m-0 list-none p-0">
-          {rotaData.shifts.map((shift) => (
-            <ShiftRow key={shift.id} shift={shift} canEdit={rotaData.canEdit} rota={rota} />
-          ))}
-        </ul>
-      </section>
-      <section aria-labelledby="on-call-gaps-heading" className="flex flex-col gap-2">
-        <h2
-          id="on-call-gaps-heading"
-          className="m-0 font-heading type-subheading font-bold text-ink-heading"
-        >
-          {t('onCall.gapsHeading')}
-        </h2>
-        {rotaData.gaps.length === 0 ? (
-          <p className="m-0 text-ink-muted">{t('onCall.noGaps')}</p>
-        ) : (
-          <ul className="m-0 flex flex-col gap-1 pl-4 text-ink-muted">
-            {rotaData.gaps.map((gap) => (
-              <li key={gap.startsAt}>
-                {t('onCall.gap', { from: timeOf(gap.startsAt), to: timeOf(gap.endsAt) })}
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      {rota.removeFailure !== null && (
+        <Notice tone="error">{t(`failures.${rota.removeFailure}`)}</Notice>
+      )}
+      {rotaData.shifts.length === 0 && <p className="m-0 text-ink-muted">{t('onCall.noShifts')}</p>}
+      <ul className="m-0 list-none p-0">
+        {rotaData.shifts.map((shift) => (
+          <ShiftRow key={shift.id} shift={shift} canEdit={rotaData.canEdit} rota={rota} />
+        ))}
+      </ul>
     </>
+  );
+}
+
+/**
+ * Renders the gaps in the next 14 days when nobody is on call. Its heading is the settings group
+ * around it ("Gaps in the next 14 days").
+ *
+ * @returns the list, or a line saying there are none
+ */
+export function OnCallGapList({ rotaData }: Pick<RotaListProps, 'rotaData'>) {
+  const { t } = useTranslation('moderation');
+  const timeOf = useRotaTime();
+  if (rotaData.gaps.length === 0) return <p className="m-0 text-ink-muted">{t('onCall.noGaps')}</p>;
+  return (
+    <ul className="m-0 flex flex-col gap-1 pl-4 text-ink-muted">
+      {rotaData.gaps.map((gap) => (
+        <li key={gap.startsAt}>
+          {t('onCall.gap', { from: timeOf(gap.startsAt), to: timeOf(gap.endsAt) })}
+        </li>
+      ))}
+    </ul>
   );
 }

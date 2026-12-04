@@ -141,15 +141,10 @@ export function AddShiftForm({
     <form
       noValidate
       onSubmit={handleSubmit}
-      aria-labelledby="add-shift-heading"
-      className="flex max-w-[560px] flex-col gap-4 rounded-card border border-border bg-surface p-6 shadow-card"
+      aria-label={t('onCall.addHeading')}
+      className="flex max-w-[560px] flex-col gap-4"
     >
-      <h2
-        id="add-shift-heading"
-        className="m-0 font-heading type-subheading font-bold text-ink-heading"
-      >
-        {t('onCall.addHeading')}
-      </h2>
+      {/* The settings group around the form gives it its visible heading (S1-E11-49). */}
       <ShiftInputs fields={fields} people={rotaData.people} onChange={change} />
       {isMissing && (
         <p role="alert" className="m-0 type-body text-destructive">

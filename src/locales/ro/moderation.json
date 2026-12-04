@@ -380,7 +380,18 @@
       "refused": "Baza de date a refuzat: persoana poate să nu aibă permisiunea de gardă sau tura se suprapune cu alta.",
       "unreachable": "Nu am putut ajunge la server. Verifică conexiunea și încearcă din nou.",
       "not_built": "Încă nu este construit."
-    }
+    },
+    "summaryNobody": "Nimeni nu e de gardă acum.",
+    "summaryShifts_zero": "Nicio tură înainte.",
+    "summaryShifts_one": "{{count}} tură înainte.",
+    "summaryShifts_few": "{{count}} ture înainte.",
+    "summaryShifts_other": "{{count}} de ture înainte.",
+    "summaryGaps_zero": "Cineva e de gardă în toate cele 14 zile următoare.",
+    "summaryGaps_one": "{{count}} gol fără nimeni de gardă.",
+    "summaryGaps_few": "{{count}} goluri fără nimeni de gardă.",
+    "summaryGaps_other": "{{count}} de goluri fără nimeni de gardă.",
+    "summaryAdd": "Cine, de când, până când și de ce. Fiecare schimbare rămâne în Istoric.",
+    "historyLink": "Vezi fiecare schimbare a turelor în Istoric"
   },
   "claims": {
     "heading": "Cine se ocupă",

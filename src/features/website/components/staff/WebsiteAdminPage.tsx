@@ -25,6 +25,7 @@ import { Link, Navigate, useParams } from 'react-router';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { StaffEditorLayout } from '@/features/staff/components/editor/StaffEditorLayout';
 import { useMyStaffAccess } from '@/features/staff/hooks/useMyStaffAccess';
 import { cn } from '@/lib/utils';
 
@@ -138,26 +139,25 @@ function MarketEditors({ area }: { area: string | undefined }) {
   }>({ marketCode: everyCountry, language: mainContentLanguage, languages: null });
   // Until a place is picked, the languages are the interface's own (they arrive after the page).
   const placeLanguages = place.languages ?? interfaceLanguages;
+  // The staff editor pattern (S1-E11-49): the market and language at the left, the editor beside.
+  const picker = (
+    <PagePlacePicker
+      marketCode={place.marketCode}
+      language={place.language}
+      isLanguageShown={area !== 'notices'}
+      onChange={(marketCode, language, languages) => setPlace({ marketCode, language, languages })}
+    />
+  );
   return (
-    <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:items-start">
-      <PagePlacePicker
-        marketCode={place.marketCode}
-        language={place.language}
-        isLanguageShown={area !== 'notices'}
-        onChange={(marketCode, language, languages) =>
-          setPlace({ marketCode, language, languages })
-        }
-      />
-      <div className="flex min-w-0 flex-col gap-6">
-        {area === undefined && (
-          <HomePageEditor marketCode={place.marketCode} language={place.language} />
-        )}
-        {area === 'notices' && (
-          <NoticeEditor marketCode={place.marketCode} marketLanguages={placeLanguages} />
-        )}
-        {area === 'help' && <HelpEditor marketCode={place.marketCode} language={place.language} />}
-      </div>
-    </div>
+    <StaffEditorLayout picker={picker}>
+      {area === undefined && (
+        <HomePageEditor marketCode={place.marketCode} language={place.language} />
+      )}
+      {area === 'notices' && (
+        <NoticeEditor marketCode={place.marketCode} marketLanguages={placeLanguages} />
+      )}
+      {area === 'help' && <HelpEditor marketCode={place.marketCode} language={place.language} />}
+    </StaffEditorLayout>
   );
 }
 
