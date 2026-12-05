@@ -331,7 +331,7 @@ test.describe('pictures in chapters (S1-E3-09)', () => {
       const page = await openAs(browser, 'adult_writer', editorAddress, { width, language });
       await expect(page.getByRole('figure').first()).toBeVisible();
       await expectAccessibleAndFitting(page, width);
-      await page.locator('button[aria-haspopup="menu"]').click();
+      await page.getByRole('button', { name: /^(Insert a picture|Inserează o imagine)/ }).click();
       await expectAccessibleAndFitting(page, width);
       // The menu's first item is Picture, in either language.
       await page.getByRole('menuitem').first().click();

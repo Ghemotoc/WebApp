@@ -5,7 +5,7 @@
  *
  * The writing month runs on the Romanian calendar, as my_writing_month() counts it (GAPS-12f),
  * so both numbers use the Bucharest date.
- * Who calls it: HubHero and HubMonthSummary. What it calls: lib/romania-time.ts.
+ * Who calls it: HubMonthSummary. What it calls: lib/romania-time.ts.
  */
 import { romaniaNowFields } from '@/lib/romania-time';
 

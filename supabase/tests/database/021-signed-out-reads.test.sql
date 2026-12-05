@@ -65,7 +65,7 @@ select results_eq(
        -- library_lower_wide), board D01 the two Write slots (write_wide, write_lower), bundle 7
        -- five forum and space slots (boards F02 to F08: forum_search_wide, forum_side,
        -- forum_wide, spaces_wide, space_side).
-       ('ad_slots', 29::bigint),
+       ('ad_slots', 30::bigint),
        ('age_check_attempts', 0::bigint),
        ('age_check_sessions', 0::bigint),
        ('appeals', 0::bigint),

@@ -75,7 +75,8 @@ function MemberLinks({ items, end }: { items: readonly NavigationItem[]; end?: R
   // Where "Home" goes: "/", the member's Home or the public home page (user story 1.1).
   const homeAddress = useHomeAddress();
   return (
-    <ul className="m-0 flex list-none flex-wrap items-center gap-x-6 p-0">
+    // 20 px apart under 1,200 px, 24 px from there (kit/ag.css .nav).
+    <ul className="m-0 flex list-none flex-wrap items-center gap-x-5 p-0 min-[1200px]:gap-x-6">
       {items.map((item) => (
         <li key={item.href} className="flex">
           <NavLink
@@ -101,7 +102,9 @@ function MemberLinks({ items, end }: { items: readonly NavigationItem[]; end?: R
 function VisitorMenus() {
   const { t } = useTranslation();
   return (
-    <ul className="m-0 flex list-none flex-wrap items-center gap-x-6 p-0">
+    // 16 px apart under 1,200 px (kit/ag.css .nav.vis), 24 px from there (the board's 28 px is off
+    // the spacing scale), so the bar stays one 72 px line at 1024 px in Romanian too.
+    <ul className="m-0 flex list-none flex-wrap items-center gap-x-4 p-0 min-[1200px]:gap-x-6">
       {visitorMenus.map((menu) => (
         <li key={menu.labelKey} className="flex">
           <MenuButton

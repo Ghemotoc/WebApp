@@ -25,7 +25,8 @@ test('a signed-out visitor opens the terms from the footer, in Romanian, marked 
   page,
 }) => {
   await page.goto('/');
-  await page.getByRole('contentinfo').getByRole('link', { name: 'Informații legale' }).click();
+  // NEWLOOK-2: the footer's Legal column starts with Terms, which opens the Legal centre.
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Termeni', exact: true }).click();
 
   await expect(page).toHaveURL(/\/legal\/terms$/);
   await expect(

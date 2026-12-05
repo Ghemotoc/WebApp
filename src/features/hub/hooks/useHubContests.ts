@@ -2,7 +2,7 @@
  * useHubContests: the contests the signed-in writer can enter today, for the Writers' hub
  * (bundle G9 WRITING, part a).
  *
- * Who calls it: HubContests. What it calls: api/hubContests.ts, and useSession so a visitor who
+ * Who calls it: HubLeadContest, HubMoreContests and HomeHubCard. What it calls: api/hubContests.ts, and useSession so a visitor who
  * isn't signed in never asks the database.
  */
 import { useQuery } from '@tanstack/react-query';

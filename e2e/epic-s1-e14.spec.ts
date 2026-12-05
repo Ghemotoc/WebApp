@@ -29,7 +29,8 @@ const documentTabs = [
 
 /** Walks the five tabs, checking each document opens and no cookie appears. */
 async function walkTheLegalCentre(page: Page): Promise<void> {
-  await page.getByRole('contentinfo').getByRole('link', { name: 'Legal', exact: true }).click();
+  // NEWLOOK-2: the footer's Legal column starts with Terms, which opens the Legal centre.
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Terms', exact: true }).click();
   const tabs = page.getByRole('navigation', { name: 'Legal documents' });
   for (const tab of documentTabs) {
     await tabs.getByRole('link', { name: tab, exact: true }).click();
@@ -59,7 +60,8 @@ test.describe('epic S1-E14 journeys', () => {
     await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
     await page.goto('/');
     await walkTheLegalCentre(page);
-    await page.getByRole('contentinfo').getByRole('link', { name: 'Contact us' }).click();
+    // NEWLOOK-2: the footer's link to the form is "Contact".
+    await page.getByRole('contentinfo').getByRole('link', { name: 'Contact', exact: true }).click();
     await expect(page).toHaveURL(/\/contact$/);
     expect(await page.context().cookies()).toEqual([]);
   });

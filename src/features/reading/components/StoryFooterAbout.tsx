@@ -40,9 +40,10 @@ function SentencePiece({
   if (piece.kind === 'title') return <cite className="font-semibold not-italic">{piece.text}</cite>;
   if (piece.kind === 'writer' && writerHandle !== null) {
     // Underlined: a link inside a sentence must not rely on colour alone (WCAG 1.4.1, axe
-    // link-in-text-block).
+    // link-in-text-block). White like the footer's words: raspberry on the Revolver band is 2.7:1
+    // (NEWLOOK-2).
     return (
-      <Link to={`/u/${writerHandle}`} className="underline underline-offset-2">
+      <Link to={`/u/${writerHandle}`} className="text-on-footer underline underline-offset-2">
         {piece.text}
       </Link>
     );
