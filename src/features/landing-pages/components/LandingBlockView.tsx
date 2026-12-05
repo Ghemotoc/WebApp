@@ -11,6 +11,8 @@
  * builder's blocks (S1-E11-34) are drawn by BuilderBlocks.
  * Who shows it: LandingPageView. What it calls: CmsMarkdown and the shared formatters.
  */
+import type { ReactNode } from 'react';
+
 import { CmsMarkdown } from '@/features/website/components/CmsMarkdown';
 import { formatCalendarDate } from '@/lib/local-time';
 import type { LandingBlock, LandingLanguage } from '@/schemas/landingPages';
@@ -24,6 +26,7 @@ import { useLandingPageTranslation } from '../registerLandingPageTranslations';
 import { BuilderBlockView } from './BuilderBlocks';
 import { FeaturedStoriesBlock } from './FeaturedStoriesBlock';
 import { LandingPicture } from './LandingPicture';
+import { LandingQuestions } from './LandingQuestions';
 import { RemindMeBlock } from './RemindMeBlock';
 
 /** What a block needs: the block and the language the visitor reads. */
@@ -37,6 +40,8 @@ interface BlockProps {
 interface LandingBlockViewProps extends BlockProps {
   extras: LandingExtras;
   isPreview?: boolean;
+  /** The page's main button, drawn again under the steps (board A10); omitted elsewhere. */
+  joinButton?: ReactNode;
 }
 
 /**
@@ -151,38 +156,6 @@ function Rules({ block, language }: BlockProps) {
 }
 
 /**
- * Questions and answers as board A10 draws them ("Before you start"): the heading on the left
- * from 1024 px, the questions on the right, each in bold with its answer under it and a hairline
- * between them, all open, so a visitor reads them at a glance (BOOKS-A10, NEWLOOK-3d; replaces
- * the closed disclosures of G5b).
- *
- * @returns the section
- */
-function Questions({ block, language }: BlockProps) {
-  const items = block[language].items ?? [];
-  return (
-    <section className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
-      <h2 className="m-0 type-h2 text-ink-heading lg:type-display">
-        {wordsOf(block, language, 'heading')}
-      </h2>
-      <dl className="m-0 flex min-w-0 flex-col border-t border-hairline">
-        {items.map((item, position) => (
-          <div
-            key={`${String(position)}-${item.question}`}
-            className="flex flex-col gap-2 border-b border-hairline py-4"
-          >
-            <dt className="type-long font-semibold text-ink-heading">{item.question}</dt>
-            <dd className="m-0 text-ink-muted">
-              <CmsMarkdown markdown={item.answer} language={language} />
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  );
-}
-
-/**
  * Draws the blocks that need data beyond their own words: featured stories and the reminder
  * sign-up. Anything else is a heading and Markdown text (text, prize and how to enter, and a text
  * block's picture too).
@@ -211,7 +184,7 @@ export function LandingBlockView(props: LandingBlockViewProps) {
   if (block.kind === 'key_dates') return <KeyDates block={block} language={language} />;
   if (block.kind === 'who_can_enter') return <WhoCanEnter block={block} language={language} />;
   if (block.kind === 'rules') return <Rules block={block} language={language} />;
-  if (block.kind === 'questions') return <Questions block={block} language={language} />;
+  if (block.kind === 'questions') return <LandingQuestions block={block} language={language} />;
   if (block.kind === 'hero') return null;
   // The page builder's blocks (S1-E11-34) live in BuilderBlocks.tsx.
   if (isBuilderKind(block.kind)) return <BuilderBlockView {...props} />;

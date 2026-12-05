@@ -8,7 +8,8 @@
  * admin's own). From the take-down date the page says "Ended on 30 November" above
  * everything else (criterion 11; user story 1.10).
  * Who shows it: LandingPageScreen for visitors, and the editor's phone and desktop previews.
- * What it calls: LandingHero, then LandingBlockView for every block after it.
+ * What it calls: LandingHero, then LandingBlockView for every block after it, handing each the
+ * page's main button (LandingJoinButton), which the Steps block draws again under its steps.
  */
 import { formatCalendarDate } from '@/lib/local-time';
 import type { LandingContent, LandingLanguage } from '@/schemas/landingPages';
@@ -19,6 +20,7 @@ import { useLandingPageTranslation } from '../registerLandingPageTranslations';
 import { ContestResultsBlock } from './ContestResultsBlock';
 import { LandingBlockView } from './LandingBlockView';
 import { LandingHero } from './LandingHero';
+import { LandingJoinButton } from './LandingJoinButton';
 import { languageAttributes } from '@/lib/text-direction';
 
 /** What the view needs. */
@@ -120,6 +122,7 @@ export function LandingPageView({
             language={language}
             extras={extras}
             isPreview={isPreview}
+            joinButton={<LandingJoinButton hero={hero} language={language} hasEnded={hasEnded} />}
           />
         ))}
         {/* Step 4: a contest's published results (contests part b2b). */}

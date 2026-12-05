@@ -3,12 +3,14 @@
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - the hero shows its kicker, its title with the violet second line, the live count once five
- *   writers wrote this month, and "How it works" jumps to the steps;
+ * - the hero shows its kicker, its title with the raspberry end, the note under the buttons, the
+ *   live count once five writers wrote this month with the writers line under it, and "How it
+ *   works" jumps to the steps;
  * - a visitor's "Join for free" opens Sign up with the hero's link remembered, and a member sees
  *   "Join writing month", which opens the link;
  * - a page that has ended says "Ended on …" and its button goes to Read;
- * - the steps have a line icon in a round tile, and the questions are open with a line between;
+ * - the steps have numbered circles and the page's main button again under them, and the
+ *   questions open and close (the first one open) beside the contact line (NEWLOOK-3d, board A10);
  * - the page follows the look rules and passes axe at 390, 768 and 1440 px, light and night,
  *   ro and en.
  * Test data: the page "writing-month-e2e" and five writing days marked with 1234567 words, on
@@ -48,6 +50,7 @@ const content = `{"theme": "plum", "blocks": [
     intro: 'Track your words and post chapter one by the end of the month.',
     button_label: 'Join for free',
     member_button_label: 'Join writing month',
+    note: 'Free. 18 or over for now.',
   })}},
   {"id": "steps", "kind": "steps", ${both({
     heading: 'Three steps to a first draft',
@@ -114,12 +117,21 @@ test.describe('campaign landing page (BOOKS-A10, board A10)', () => {
     await expect(page.getByText('Live count')).toBeVisible();
     await expect(page.getByText(/^\d+(\.\d)?[KMB]$/)).toBeVisible();
     await expect(page.getByText('words written so far this month')).toBeVisible();
+    // Five marked writers, so the writers line shows under the count (board A10).
+    await expect(page.getByText(/^[\d,]+ writers · updated every minute$/)).toBeVisible();
+    await expect(page.getByText('Free. 18 or over for now.')).toBeVisible();
     // Board A10 of the new look (NEWLOOK-3d): the steps are an ordered list, each under a round
     // mark with its number (decoration only; the list carries the order for screen readers).
     const steps = page.getByRole('list').filter({ hasText: 'Set a goal' });
     await expect(steps.locator('li > span[aria-hidden="true"]')).toHaveText(['1', '2', '3']);
-    // Questions are open: every answer reads without a click.
+    // The steps end with the page's main button again (board A10).
+    await expect(page.getByRole('link', { name: 'Join for free' })).toHaveCount(2);
+    // Questions open and close: the first is open, the second opens with a click (board A10).
+    await expect(page.getByText('Yes. Writing month is free.')).toBeVisible();
+    await expect(page.getByText('Yes. Write in Romanian or English.')).toBeHidden();
+    await page.getByText('Can I write in Romanian?').click();
     await expect(page.getByText('Yes. Write in Romanian or English.')).toBeVisible();
+    await expect(page.getByRole('link', { name: /@/ })).toBeVisible();
     // "How it works" jumps to the steps.
     await page.getByRole('link', { name: 'How it works' }).click();
     await expect(page).toHaveURL(/#landing-steps$/);
@@ -128,7 +140,7 @@ test.describe('campaign landing page (BOOKS-A10, board A10)', () => {
 
   test('Join for free opens Sign up with the campaign remembered', async ({ page }) => {
     await page.goto(`/c/${slug}`);
-    const join = page.getByRole('link', { name: 'Join for free' });
+    const join = page.getByRole('link', { name: 'Join for free' }).first();
     await expect(join).toHaveAttribute('href', '/sign-up?next=%2Fhub');
     await join.click();
     await expect(page).toHaveURL(/\/sign-up\?next=%2Fhub$/);
@@ -144,7 +156,7 @@ test.describe('campaign landing page (BOOKS-A10, board A10)', () => {
     await useSessionInBrowser(page.context(), (await signInPersona('adult_writer')).session);
     await page.goto(`/c/${slug}`);
     // The member's account language may be Romanian once the profile loads; both pages say it.
-    await expect(page.getByRole('link', { name: 'Join writing month' })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: 'Join writing month' }).first()).toHaveAttribute(
       'href',
       '/hub',
     );
@@ -156,7 +168,7 @@ test.describe('campaign landing page (BOOKS-A10, board A10)', () => {
     await expect(
       page.getByRole('status').filter({ hasText: /This campaign has ended\. Ended on / }),
     ).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Join for free' })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: 'Join for free' }).first()).toHaveAttribute(
       'href',
       '/discover',
     );

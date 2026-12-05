@@ -22,11 +22,16 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
   `lib/builderKinds.ts`: the easier page builder and its five blocks (story S1-E11-34, CMS-2b).
 - `lib/layouts.ts`, `components/staff/NewLandingPageForm.tsx` and `CopyPageForm.tsx`: ready-made
   layouts with starter words from the locale files, Copy block and Copy page (story S1-E11-35, CMS-2c).
-- `components/LandingHero.tsx`, `hooks/useLandingWordsThisMonth.ts` and `lib/anchors.ts`: the hero
-  of board A10 (the website new look since NEWLOOK-3d), with its kicker, raspberry second line,
-  Join buttons (a visitor's opens Sign up with the hero's link remembered,
-  `features/auth/lib/pathAfterSignUp.ts`), a quiet "How it works" and the live count in a yellow
-  box from `landing_words_this_month()` (BOOKS-A10, user story 1.10).
+- `components/LandingHero.tsx`, `components/LandingJoinButton.tsx`,
+  `hooks/useLandingWordsThisMonth.ts`, `hooks/useLandingWritersThisMonth.ts` and `lib/anchors.ts`:
+  the hero of board A10 (the website new look since NEWLOOK-3d), with its kicker, raspberry second
+  line, Join button (a visitor's opens Sign up with the hero's link remembered,
+  `features/auth/lib/pathAfterSignUp.ts`; the same button sits under the steps), a quiet "How it
+  works", the staff's optional note, and the live count in a yellow box from
+  `landing_words_this_month()` with the writers from `landing_writers_this_month()` (BOOKS-A10,
+  user story 1.10).
+- `components/LandingQuestions.tsx`: "Before you start" of board A10, questions that open and
+  close with the contact line under the heading (NEWLOOK-3d).
 - `lib/blocks.ts`: adding, moving and changing blocks without a server; `lib/problemLabels.ts`:
   names the fields the server says to fix.
 

@@ -33666,6 +33666,8 @@ CREATE OR REPLACE FUNCTION "public"."landing_block_field_rules"() RETURNS TABLE(
     -- BOOKS-A10: the kicker, the violet second line and the two buttons, all optional.
     ('hero', 'kicker', 80, false), ('hero', 'title_accent', 80, false),
     ('hero', 'button_label', 40, false), ('hero', 'member_button_label', 40, false),
+    -- NEWLOOK-3d: the note under the buttons, optional (board A10).
+    ('hero', 'note', 200, false),
     ('text', 'heading', 80, true), ('text', 'body', 4000, true),
     ('key_dates', 'heading', 80, true), ('key_dates', 'note', 300, false),
     ('who_can_enter', 'heading', 80, true), ('who_can_enter', 'body', 1000, true),
@@ -34262,6 +34264,25 @@ ALTER FUNCTION "public"."landing_words_this_month"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."landing_words_this_month"() IS 'The words every writer wrote this month, for a landing page''s live count; null under five writers (BOOKS-A10).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_writers_this_month"() RETURNS bigint
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case when count(distinct writing_days.user_id) < 5 then null
+              else count(distinct writing_days.user_id)::bigint end
+  from public.writing_days
+  where writing_days.day >= date_trunc('month', public.romania_today())::date
+    and writing_days.words > 0;
+$$;
+
+
+ALTER FUNCTION "public"."landing_writers_this_month"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_writers_this_month"() IS 'How many writers wrote this month, for a landing page''s live count; null under five writers (NEWLOOK-3d).';
 
 
 
@@ -83260,6 +83281,12 @@ REVOKE ALL ON FUNCTION "public"."landing_text_problem"("block" "jsonb", "languag
 REVOKE ALL ON FUNCTION "public"."landing_words_this_month"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."landing_words_this_month"() TO "anon";
 GRANT ALL ON FUNCTION "public"."landing_words_this_month"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_writers_this_month"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."landing_writers_this_month"() TO "anon";
+GRANT ALL ON FUNCTION "public"."landing_writers_this_month"() TO "authenticated";
 
 
 

@@ -442,6 +442,12 @@
   "hero": {
     "howItWorks": "Cum funcționează",
     "liveCount": "În direct",
-    "wordsSoFar": "cuvinte scrise luna aceasta până acum"
+    "wordsSoFar": "cuvinte scrise luna aceasta până acum",
+    "writersLine_one": "{{writers}} scriitor · se actualizează în fiecare minut",
+    "writersLine_few": "{{writers}} scriitori · se actualizează în fiecare minut",
+    "writersLine_other": "{{writers}} de scriitori · se actualizează în fiecare minut"
+  },
+  "questions": {
+    "contact": "Orice altceva trimite la <link>{{email}}</link>."
   }
 }

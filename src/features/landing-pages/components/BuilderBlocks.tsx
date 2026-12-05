@@ -10,6 +10,8 @@
  * links only to one of our pages or an https address, which the database checks before publishing.
  * Who shows it: LandingBlockView. What it calls: CmsMarkdown, LandingPicture and buttonClassName.
  */
+import type { ReactNode } from 'react';
+
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { CmsMarkdown } from '@/features/website/components/CmsMarkdown';
 import { cn } from '@/lib/utils';
@@ -29,6 +31,8 @@ interface BuilderBlockProps {
   language: LandingLanguage;
   extras: LandingExtras;
   isPreview?: boolean;
+  /** The page's main button, drawn under the steps as board A10 does; cards don't show it. */
+  joinButton?: ReactNode;
 }
 
 /**
@@ -91,9 +95,8 @@ function Entries(props: BuilderBlockProps) {
   const { block, language } = props;
   const entries = entriesOf(block, language);
   // Steps have an order, so they are a numbered list; cards sit side by side. Both share the
-  // row: steps three across from 1024 px, as the board draws them.
-  // Board A10 draws steps on the page itself, with no box around each; cards keep their box.
-  // Steps sit in one lilac box, centred (kit .steps3); cards keep a box each.
+  // row: steps three across from 1024 px, as the board draws them. Steps sit in one lilac box,
+  // centred (kit .steps3), with the page's main button under them; cards keep a box each.
   const isSteps = block.kind === 'steps';
   const ListTag = isSteps ? 'ol' : 'ul';
   const itemBox = isSteps ? 'items-center text-center' : 'box-surface rounded-card border p-6';
@@ -102,7 +105,7 @@ function Entries(props: BuilderBlockProps) {
       id={isSteps ? landingBlockAnchor(block) : undefined}
       className={cn(
         'flex scroll-mt-24 flex-col gap-8',
-        isSteps && 'rounded-card bg-tint px-6 py-8 text-center lg:px-16 lg:py-14',
+        isSteps && 'gap-10 rounded-card bg-tint px-6 py-8 text-center lg:px-16 lg:py-14',
       )}
     >
       {isSteps ? (
@@ -128,6 +131,9 @@ function Entries(props: BuilderBlockProps) {
           </li>
         ))}
       </ListTag>
+      {isSteps && props.joinButton != null && (
+        <div className="flex justify-center">{props.joinButton}</div>
+      )}
     </section>
   );
 }
