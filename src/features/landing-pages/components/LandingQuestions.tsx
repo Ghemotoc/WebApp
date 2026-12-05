@@ -63,7 +63,7 @@ function ContactLine({ language }: { language: LandingLanguage }) {
   return (
     <p className="m-0 type-body text-ink-muted">
       {before}
-      <a href={`mailto:${brand.contactEmail}`} className="text-link">
+      <a href={`mailto:${brand.contactEmail}`} className="text-link underline">
         {brand.contactEmail}
       </a>
       {after}
