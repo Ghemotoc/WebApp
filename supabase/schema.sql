@@ -80633,22 +80633,6 @@ GRANT ALL ON FUNCTION "public"."avatar_recipe_valid"("recipe" "jsonb") TO "authe
 
 
 
-REVOKE ALL ON FUNCTION "public"."cms_home_retired_problems"("page" "jsonb") FROM PUBLIC;
-
-
-
-REVOKE ALL ON FUNCTION "public"."cms_landing_lists_problems"("page" "jsonb") FROM PUBLIC;
-
-
-
-REVOKE ALL ON FUNCTION "public"."cms_landing_parts_problems"("parts" "jsonb") FROM PUBLIC;
-
-
-
-REVOKE ALL ON FUNCTION "public"."cms_optional_group_problems"("field_values" "text"[], "field_names" "text"[], "longest" integer[]) FROM PUBLIC;
-
-
-
 REVOKE ALL ON FUNCTION "public"."initials_colour_names"() FROM PUBLIC;
 
 
@@ -80660,16 +80644,6 @@ GRANT ALL ON FUNCTION "public"."is_interface_language"("code" "text") TO "authen
 
 REVOKE ALL ON FUNCTION "public"."is_profile_website"("address" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."is_profile_website"("address" "text") TO "authenticated";
-
-
-
-REVOKE ALL ON FUNCTION "public"."landing_paragraphs"("chapter_body" "text") FROM PUBLIC;
-
-
-
-REVOKE ALL ON FUNCTION "public"."landing_passage"("wanted_language" "text", "skip_slug" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."landing_passage"("wanted_language" "text", "skip_slug" "text") TO "anon";
-GRANT ALL ON FUNCTION "public"."landing_passage"("wanted_language" "text", "skip_slug" "text") TO "authenticated";
 
 
 
@@ -81802,7 +81776,19 @@ REVOKE ALL ON FUNCTION "public"."cms_home_page_problems"("page" "jsonb") FROM PU
 
 
 
+REVOKE ALL ON FUNCTION "public"."cms_home_retired_problems"("page" "jsonb") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."cms_is_fully_translated"("translation" "jsonb", "english_page" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_landing_lists_problems"("page" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_landing_parts_problems"("parts" "jsonb") FROM PUBLIC;
 
 
 
@@ -81815,6 +81801,10 @@ REVOKE ALL ON FUNCTION "public"."cms_live_content_of"("version_row" "public"."cm
 
 
 REVOKE ALL ON FUNCTION "public"."cms_live_versions"("wanted_kind" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_optional_group_problems"("field_values" "text"[], "field_names" "text"[], "longest" integer[]) FROM PUBLIC;
 
 
 
@@ -83233,6 +83223,16 @@ GRANT ALL ON FUNCTION "public"."landing_page_problems"("page_type" "text", "cont
 
 
 REVOKE ALL ON FUNCTION "public"."landing_page_slug_problem"("wanted_slug" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_paragraphs"("chapter_body" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_passage"("wanted_language" "text", "skip_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."landing_passage"("wanted_language" "text", "skip_slug" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."landing_passage"("wanted_language" "text", "skip_slug" "text") TO "authenticated";
 
 
 
