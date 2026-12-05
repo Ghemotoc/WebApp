@@ -76,6 +76,32 @@ function placeLine(item: ContinueReadingItem, t: Translate): string {
 }
 
 /**
+ * The block's cover, 96 px on phones and 140 px from 640 px. It names nothing itself; the title
+ * sits beside it as text.
+ *
+ * @param item - the story read last
+ * @returns the cover in its sized wrapper
+ */
+function BlockCover({ item }: { item: ContinueReadingItem }) {
+  const drawn = (
+    <DrawnCover
+      title={item.story.title}
+      choice={resolveCoverChoice(item.story)}
+      size="card"
+      isDecorative
+      className="w-full"
+    />
+  );
+  // The wrapper holds the width: a drawn cover comes back without StoryCoverArt's className, and
+  // on its own it would take the whole row and squeeze the words beside it to nothing.
+  return (
+    <div className="w-24 shrink-0 sm:w-[140px]">
+      <StoryCoverArt story={item.story} drawn={drawn} className="w-full" />
+    </div>
+  );
+}
+
+/**
  * Renders the block, or nothing while the Library loads or has no story in progress.
  *
  * @returns the section or null
@@ -89,22 +115,12 @@ export function HomeNewChapter() {
   const hasNewChapter = overview?.places[item.story.slug]?.hasNewChapter === true;
   const line = placeLine(item, t);
   const progress = t('hub.home.newChapter.progress', { percent: Math.round(item.place.percent) });
-  // Step 2: the cover names nothing itself; the title sits beside it as text.
-  const drawn = (
-    <DrawnCover
-      title={item.story.title}
-      choice={resolveCoverChoice(item.story)}
-      size="card"
-      isDecorative
-      className="w-full"
-    />
-  );
   return (
     <section
       aria-labelledby="home-new-chapter"
       className="flex flex-col gap-6 rounded-card bg-card-sky p-6 text-on-card sm:flex-row sm:items-center sm:p-8"
     >
-      <StoryCoverArt story={item.story} drawn={drawn} className="w-24 shrink-0 sm:w-[140px]" />
+      <BlockCover item={item} />
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <p className="eyebrow-type m-0 text-on-card">
           {hasNewChapter
@@ -115,7 +131,7 @@ export function HomeNewChapter() {
           {item.story.title}
         </h2>
         <p className="m-0 text-on-card">{line}</p>
-        {/* Step 3: the thread line for the place, with its words beside it (board A01). */}
+        {/* Step 2: the thread line for the place, with its words beside it (board A01). */}
         <div className="flex max-w-[420px] flex-col gap-2 pt-2 pb-2">
           <Meter label={item.story.title} value={item.place.percent} valueText={progress} />
           <p className="m-0 type-meta text-on-card">{progress}</p>
