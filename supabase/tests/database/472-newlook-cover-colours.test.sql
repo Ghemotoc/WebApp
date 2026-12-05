@@ -15,7 +15,7 @@ select plan(7);
 
 -- Every one of the twelve, as a plain design with itself as the background.
 select lives_ok(
-  $$do $body$
+  $test$do $body$
     declare colour text;
     begin
       foreach colour in array array['ink', 'violet', 'raspberry', 'coral', 'orange', 'yellow',
@@ -25,7 +25,7 @@ select lives_ok(
         where id = '00000000-0000-4000-9000-000000000001';
       end loop;
     end
-  $body$$$,
+  $body$$test$,
   'a drawn cover can use each of the twelve colours as its design and background'
 );
 
