@@ -15504,6 +15504,7 @@ export type Database = {
           results_on: string | null;
           results_published_at: string | null;
           rules_page_key: string | null;
+          sponsor_name: string;
           updated_at: string;
           user_id: string | null;
           what_counts_en: string;
@@ -20853,7 +20854,10 @@ export type Database = {
       writer_latest_comments: { Args: { writer_id: string }; Returns: Json };
       writer_live_works: {
         Args: { writer_id: string };
-        Returns: { main_category_slug: string; work_count: number }[];
+        Returns: {
+          main_category_slug: string;
+          work_count: number;
+        }[];
       };
       writer_loved_lines: { Args: { target_chapter_id: string; writer_id: string }; Returns: Json };
       writer_reader_stops: {
