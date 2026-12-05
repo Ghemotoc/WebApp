@@ -1,6 +1,6 @@
 /**
- * HubSpotlight: "Writer of the week" on the Writers' hub (GAPS-12e; since user story 1.3 drawn as
- * on board A03-WritersHub, at the top of the side column).
+ * HubSpotlight: "Writer of the week" on the Writers' hub (GAPS-12e; since NEWLOOK-3c a lilac box
+ * in the side column, board A03 of the website new look, kit .nowbox).
  *
  * The heading, then the writer's avatar beside their name (a link to their profile) and "Staff
  * pick", staff's line about them in the reading font in italics, and Follow. The card shows only
@@ -33,7 +33,7 @@ export function HubSpotlight() {
       <HubEmptySection
         headingId="hub-spotlight"
         heading={t('hub.spotlight.eyebrow')}
-        headingStyle="type-subheading"
+        size="side"
         line={t('hub.spotlight.empty')}
       />
     );
@@ -41,8 +41,11 @@ export function HubSpotlight() {
   // Staff's line in the interface language.
   const reason = i18n.language === 'ro' ? spotlight.reasonRo : spotlight.reasonEn;
   return (
-    <section aria-labelledby="hub-spotlight" className="flex flex-col gap-3">
-      <h2 id="hub-spotlight" className="m-0 type-subheading">
+    <section
+      aria-labelledby="hub-spotlight"
+      className="flex flex-col gap-3 rounded-card bg-tint p-6"
+    >
+      <h2 id="hub-spotlight" className="m-0 type-subheading text-ink-heading">
         {t('hub.spotlight.eyebrow')}
       </h2>
       <div className="flex min-w-0 items-center gap-3">

@@ -1,10 +1,10 @@
 /**
- * HubWordsThisMonth: "Words written this month" in the Writers' hub's hero (user story 1.3,
- * board A03-WritersHub: "Words written this month replaces the old count").
+ * HubWordsThisMonth: "Words written this month", a box in the Writers' hub's side column (user
+ * story 1.3; NEWLOOK-3c, board A03 of the website new look, kit .lbox and .meter).
  *
  * The heading, "6,240 of 15,000 words", the thread on its track and "5-day streak · 42% of the
  * goal". The numbers are the writer's own and private (GAPS-12f).
- * Who shows it: HubWritersHero. What it calls: useHubMonth and Meter.
+ * Who shows it: WritersHubPage. What it calls: useHubMonth and Meter.
  */
 import { MetaLine } from '@/components/ui/MetaLine';
 import { Meter } from '@/components/ui/Meter';
@@ -36,8 +36,11 @@ export function HubWordsThisMonth() {
       ? t('hub.month.streak', { count: month.streakDays })
       : t('hub.month.noStreak');
   return (
-    <section aria-labelledby="hub-month" className="flex flex-col gap-2">
-      <h2 id="hub-month" className="m-0 type-subheading">
+    <section
+      aria-labelledby="hub-month"
+      className="flex flex-col gap-2 rounded-card border border-hairline bg-paper p-6"
+    >
+      <h2 id="hub-month" className="m-0 type-subheading text-ink-heading">
         {t('hub.month.eyebrow')}
       </h2>
       <p className="m-0 type-label text-ink-heading">
@@ -47,7 +50,7 @@ export function HubWordsThisMonth() {
         label={t('hub.month.progressLabel', { percent, goal })}
         value={percent}
         valueText={t('hub.month.percentOfGoal', { percent })}
-        className="my-3 h-2 rounded-full bg-tint [&>span]:rounded-full"
+        className="my-2 h-2 rounded-full bg-hairline [&>span]:rounded-full"
       />
       <MetaLine facts={[{ text: streak }, { text: t('hub.month.percentOfGoal', { percent }) }]} />
     </section>

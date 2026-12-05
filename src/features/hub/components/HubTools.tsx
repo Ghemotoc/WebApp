@@ -1,7 +1,7 @@
 /**
- * HubTools: "Tools" on the Writers' hub (bundle G9 WRITING; since user story 1.3 drawn as plain
- * rows in the side column, board A03-WritersHub; rows and lines as the board words them since
- * HUBMATCH-3, Robert, 28 Nov 2026).
+ * HubTools: "Tools" on the Writers' hub (bundle G9 WRITING; rows and lines as the board words them
+ * since HUBMATCH-3, Robert, 28 Nov 2026; since NEWLOOK-3c a box in the side column with a line
+ * icon in a round lilac spot on each row, board A03 of the website new look, kit .since).
  *
  * Story Atlas, Cover in Canva, Writing and Export, each a title with one line under it. The board's
  * third row is "Word goals" (daily and monthly targets), which isn't built yet: the writing month's
@@ -10,6 +10,8 @@
  * the story there and "Design it in Canva" opens the blank cover-sized design (S1-E3-12).
  * Who shows it: WritersHubPage. What it calls: HubRows.
  */
+import type { ActionIconName } from '@/components/icons/ActionIcon';
+
 import { useHubTranslation } from '../registerHubTranslations';
 
 import { HubRows, type HubRow } from './HubRows';
@@ -18,15 +20,17 @@ import { HubRows, type HubRow } from './HubRows';
 interface HubTool {
   href: string;
   key: 'atlas' | 'canva' | 'write' | 'download';
+  /** The line icon in the row's round spot (board A03). */
+  icon: ActionIconName;
 }
 
 /** The tools, in the board's order. */
 const hubTools: HubTool[] = [
-  { href: '/plan', key: 'atlas' },
-  { href: '/write', key: 'canva' },
+  { href: '/plan', key: 'atlas', icon: 'map' },
+  { href: '/write', key: 'canva', icon: 'picture' },
   // The board's "Word goals" place: kept live as Writing until word goals are built.
-  { href: '/write', key: 'write' },
-  { href: '/settings#download-my-stories', key: 'download' },
+  { href: '/write', key: 'write', icon: 'target' },
+  { href: '/settings#download-my-stories', key: 'download', icon: 'download' },
 ];
 
 /**
@@ -41,6 +45,7 @@ export function HubTools() {
     title: t(`hub.tools.${tool.key}Title`),
     href: tool.href,
     facts: [{ text: t(`hub.tools.${tool.key}Line`) }],
+    icon: tool.icon,
   }));
-  return <HubRows headingId="hub-tools" heading={t('hub.tools.eyebrow')} rows={rows} />;
+  return <HubRows headingId="hub-tools" heading={t('hub.tools.eyebrow')} rows={rows} size="side" />;
 }

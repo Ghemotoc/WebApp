@@ -137,7 +137,7 @@ test.describe('Ad slots', () => {
   }) => {
     // Board A03 (user story 1.3): one advert on the hub, drawn where the board draws it. From
     // 1200 px it is the side box under the writer of the week (slot hub_side); below 1200 px side
-    // boxes are not drawn, so a banner sits between the guides and the learning path instead
+    // boxes are not drawn, so a banner sits between the contests and the learning path instead
     // (slot hub_wide). A member sees one of the two, never both.
     await page.setViewportSize({ width: 1440, height: 900 });
     await signInReader(page);

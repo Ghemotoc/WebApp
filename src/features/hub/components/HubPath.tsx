@@ -1,10 +1,11 @@
 /**
- * HubPath: the learning path on the Writers' hub (bundle GAPS-12g; since user story 1.3 drawn as
- * on board A03-WritersHub: "The 7-day path is seven columns, Day 1 to Day 7").
+ * HubPath: the learning path on the Writers' hub (bundle GAPS-12g; since NEWLOOK-3c drawn as on
+ * board A03 of the website new look, kit .steps7).
  *
- * The heading and "A short lesson and a small task each day.", then seven columns: a finished day
- * shows a tick, the next open day is outlined in plum, later days are quiet; phones swipe the
- * columns sideways. Each day opens its lesson. Under them one wide quiet button: "Start day 1"
+ * The heading and "A short lesson and a small task each day.", then the seven days one under
+ * another, "Day N · title", each with a round mark: filled with a tick once done, outlined in
+ * raspberry and in bold for the next open day, a thin edge for later days. Each day opens its
+ * lesson. Under them one quiet button: "Start day 1"
  * before any tick, "Continue day N" for the first day still open, or "Read the path again" once
  * every day is done. The lessons open at /hub/path.
  * Who shows it: WritersHubPage. What it calls: useLearningPath and learningPath.ts.
@@ -12,6 +13,7 @@
 import { Link } from 'react-router';
 
 import { CheckIcon } from '@/components/icons/CheckIcon';
+import { ButtonRow } from '@/components/ui/ButtonRow';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
 import { cn } from '@/lib/utils';
@@ -23,7 +25,7 @@ import { useHubTranslation } from '../registerHubTranslations';
 import { languageAttributes } from '@/lib/text-direction';
 
 /**
- * The wide button under the days.
+ * The quiet button under the days.
  *
  * @param props.steps - the seven days
  * @returns the link
@@ -39,7 +41,7 @@ function ContinueLink({ steps }: { steps: LearningStep[] }) {
   return (
     <Link
       to={`/hub/path?day=${nextDay ?? 1}`}
-      className={buttonClassName({ variant: 'secondary' }, 'w-full')}
+      className={buttonClassName({ variant: 'secondary' })}
     >
       {label}
     </Link>
@@ -47,42 +49,58 @@ function ContinueLink({ steps }: { steps: LearningStep[] }) {
 }
 
 /**
- * One day's column.
+ * The round mark's look: filled for a done day, a raspberry outline for the next, a thin edge else.
+ *
+ * @param step - the day
+ * @param isNext - whether it is the next open day
+ * @returns the classes
+ */
+function dayMarkClasses(step: LearningStep, isNext: boolean): string {
+  if (step.isDone) return 'bg-chip-on text-chip-on-text';
+  if (isNext) return 'border-2 border-primary text-ink-heading';
+  return 'border border-control-border text-ink-heading';
+}
+
+/**
+ * One day's row: the number (a tick once done) in a small round mark, then "Day N · title".
  *
  * @param props.step - the day
- * @param props.isNext - whether it is the next open day (outlined)
+ * @param props.isNext - whether it is the next open day (bold, its mark outlined in raspberry)
  * @returns the list item
  */
-function DayColumn({ step, isNext }: { step: LearningStep; isNext: boolean }) {
+function DayRow({ step, isNext }: { step: LearningStep; isNext: boolean }) {
   const { t, i18n } = useHubTranslation();
   // Done, the next open day, or still to come: in words for screen readers, as well as the look.
   let state = t('hub.path.notStarted');
   if (step.isDone) state = t('hub.path.done');
   else if (isNext) state = t('hub.path.next');
   return (
-    <li className="w-28 flex-none snap-start sm:w-auto">
+    <li className="border-b border-hairline">
       <Link
         to={`/hub/path?day=${step.day}`}
         aria-current={isNext ? 'step' : undefined}
         className={cn(
-          'flex h-full min-h-[104px] flex-col gap-2 rounded-card border p-3 no-underline hover:underline',
-          isNext ? 'border-2 border-primary bg-surface' : 'box-surface',
+          'flex items-center gap-4 py-3 no-underline hover:underline',
+          isNext ? 'font-semibold text-ink-heading' : 'text-ink',
         )}
       >
-        <span className="flex items-center justify-between type-meta font-semibold text-ink-muted">
-          {t('hub.path.dayNumber', { day: step.day })}
-          {step.isDone && <CheckIcon aria-hidden="true" className="text-primary" />}
-        </span>
-        {/* HUBMATCH-2 (audit item 2): words wrap whole and hyphenate in the page's language, so a
-            day card never splits "personajul" between two letters; break-words is only the last
-            resort for a word longer than the card. */}
+        {/* Step 1: the round mark: filled with a tick once done, outlined for the next day. */}
         <span
-          {...languageAttributes(i18n.language)}
+          aria-hidden="true"
           className={cn(
-            'type-body leading-[19px] break-words hyphens-auto',
-            step.isDone || isNext ? 'font-semibold text-ink-heading' : 'text-ink-muted',
+            'inline-flex size-7 flex-none items-center justify-center rounded-full type-meta font-semibold',
+            dayMarkClasses(step, isNext),
           )}
         >
+          {step.isDone ? <CheckIcon /> : step.day}
+        </span>
+        {/* Step 2: "Day N · title". HUBMATCH-2 (audit item 2): words wrap whole and hyphenate in
+            the page's language; break-words is only the last resort for a very long word. */}
+        <span
+          {...languageAttributes(i18n.language)}
+          className="min-w-0 type-body break-words hyphens-auto"
+        >
+          {t('hub.path.dayNumber', { day: step.day })} ·{' '}
           {i18n.language === 'ro' ? step.titleRo : step.titleEn}
         </span>
         <span className="sr-only">({state})</span>
@@ -104,21 +122,21 @@ export function HubPath() {
   const nextDay = nextOpenDay(steps);
   return (
     <section aria-labelledby="hub-path" className="flex flex-col gap-3">
-      <h2 id="hub-path" className="m-0 type-heading">
-        {t('hub.path.heading')}
-      </h2>
-      <p className="m-0 text-ink-muted">{t('hub.path.intro')}</p>
-      {/* Seven columns from 640 px; below that the days swipe sideways (story 1.3). "relative"
-          keeps each day's screen-reader text inside the scrolling list, so it can't widen the page. */}
-      <ol
-        aria-label={t('hub.path.listLabel')}
-        className="relative m-0 flex list-none snap-x snap-mandatory gap-2 overflow-x-auto p-0 sm:grid sm:grid-cols-7 sm:overflow-visible"
-      >
+      <div className="flex flex-col gap-1">
+        <h2 id="hub-path" className="m-0 type-h2">
+          {t('hub.path.heading')}
+        </h2>
+        <p className="m-0 text-ink-muted">{t('hub.path.intro')}</p>
+      </div>
+      {/* The seven days one under another, a hairline under each (board A03, kit .steps7). */}
+      <ol aria-label={t('hub.path.listLabel')} className="m-0 flex list-none flex-col p-0">
         {steps.map((step) => (
-          <DayColumn key={step.day} step={step} isNext={step.day === nextDay} />
+          <DayRow key={step.day} step={step} isNext={step.day === nextDay} />
         ))}
       </ol>
-      <ContinueLink steps={steps} />
+      <ButtonRow className="mt-1">
+        <ContinueLink steps={steps} />
+      </ButtonRow>
     </section>
   );
 }

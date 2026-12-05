@@ -1,7 +1,7 @@
 /**
  * contestFacts: the words the Writers' hub shows about an open contest (user story 1.3, board
  * A03-WritersHub): its deadline and its facts.
- * Who calls it: HubLeadContest and HubMoreContests. What it calls: hubDates.
+ * Who calls it: HubContests. What it calls: hubDates.
  */
 import type { HubContest } from '../api/hubContests';
 import type { MetaFact } from '@/components/ui/MetaLine';

@@ -2,8 +2,8 @@
  * HubWeek: "This week" in the Writers' hub's side column (bundle GAPS-12b; board WritersHub,
  * "Your week", named without the possessive: copy rule, 9 Nov 2026).
  *
- * Four numbers for the last 7 days, side by side: chapters posted, reads, comments and new
- * followers (user story 1.3, board A03-WritersHub). A number
+ * Four numbers for the last 7 days, two by two in a box: chapters posted, reads, comments and new
+ * followers (user story 1.3; NEWLOOK-3c, board A03 of the website new look). A number
  * that comes from fewer than 5 people reads "fewer than 5", as on the dashboard (S1-E3-07
  * criterion 2). "Every number" opens the full statistics on /write.
  * HUBMATCH-3 (Robert, 28 Nov 2026): the board's labels (Chapters posted, New reads, Comments,
@@ -50,9 +50,9 @@ function weekNumberText(key: string, shown: string, value: number | null): strin
 }
 
 /**
- * Renders the four numbers side by side, each with its label above (board A03-WritersHub: a
- * hairline on top, the label in meta, the number in the display font at 32/40). "Every number"
- * at the heading's right opens the full statistics on /write.
+ * Renders the four numbers two by two in a box (board A03 of the website new look, kit .lbox and
+ * .stats2: the number in Literata 28/34 over its label in meta). "Every number" at the heading's
+ * right opens the full statistics on /write.
  *
  * @returns the section
  */
@@ -61,9 +61,12 @@ export function HubWeek() {
   const { week, loadFailed } = useHubWeek();
   const fewerThanFive = t('hub.week.fewerThanFive');
   return (
-    <section aria-labelledby="hub-week" className="flex flex-col">
-      <div className="mb-3 flex items-start justify-between gap-4">
-        <h2 id="hub-week" className="m-0 type-heading">
+    <section
+      aria-labelledby="hub-week"
+      className="flex flex-col gap-4 rounded-card border border-hairline bg-paper p-6"
+    >
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 id="hub-week" className="m-0 type-subheading text-ink-heading">
           {t('hub.week.eyebrow')}
         </h2>
         <Link to="/write" className={buttonClassName({ variant: 'text' })}>
@@ -72,18 +75,19 @@ export function HubWeek() {
       </div>
       {loadFailed && <Notice tone="error">{t('hub.week.loadFailed')}</Notice>}
       {week !== null && (
-        <dl className="m-0 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <dl className="m-0 grid grid-cols-2 gap-4">
           {weekRows.map((row) => (
-            <div key={row.key} className="flex flex-col gap-1 border-t border-hairline py-4">
-              {/* Labels keep two lines' room, so the numbers line up when one label wraps. */}
-              <dt className="min-h-9 type-meta text-ink-muted">{t(`hub.week.${row.key}`)}</dt>
-              {/* A number in the display font; "fewer than 5" (a total from fewer than five
-                  people, kept hidden) reads as words, so it takes the label size instead. */}
+            <div key={row.key} className="flex flex-col gap-1">
+              {/* The label comes first for screen readers (a dt before its dd); order-first
+                  draws the number above it, as the board does. */}
+              <dt className="type-meta text-ink-muted">{t(`hub.week.${row.key}`)}</dt>
+              {/* A number in Literata; "fewer than 5" (a total from fewer than five people, kept
+                  hidden) reads as words, so it takes the label size instead. */}
               <dd
                 className={
                   week[row.field] === null
-                    ? 'm-0 type-label text-ink-heading'
-                    : 'm-0 font-heading type-title text-ink-heading'
+                    ? 'order-first m-0 type-label text-ink-heading'
+                    : 'order-first m-0 font-heading type-h2 text-ink-heading'
                 }
               >
                 {weekNumberText(
@@ -92,7 +96,7 @@ export function HubWeek() {
                   week[row.field],
                 )}
               </dd>
-              {/* The small line under the number; only chapters has one until the other counts
+              {/* The small line under the label; only chapters has one until the other counts
                   exist (see the header). */}
               {row.key === 'chapters' && (
                 <dd className="m-0 type-meta text-ink-muted">{t('hub.week.chaptersLine')}</dd>
