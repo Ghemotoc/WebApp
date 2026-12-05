@@ -8747,7 +8747,6 @@ COMMENT ON FUNCTION "public"."admin_prompt_picks_state"("prompt_id" "uuid") IS '
 
 
 
-
 CREATE OR REPLACE FUNCTION "public"."admin_publish_classic"("target_story_id" "uuid") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -12708,7 +12707,6 @@ COMMENT ON FUNCTION "public"."admin_set_prompt_picks"("prompt_id" "uuid", "story
 
 
 
-
 CREATE OR REPLACE FUNCTION "public"."admin_set_prompt_picks_shown"("turn_on" boolean) RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -12736,7 +12734,6 @@ ALTER FUNCTION "public"."admin_set_prompt_picks_shown"("turn_on" boolean) OWNER 
 
 
 COMMENT ON FUNCTION "public"."admin_set_prompt_picks_shown"("turn_on" boolean) IS 'Contest staff: switch Prompt picks on the Writers'' hub on or off, logged like a Settings flag (NEWLOOK-3c).';
-
 
 
 
@@ -12980,7 +12977,7 @@ COMMENT ON FUNCTION "public"."admin_set_writer_follow_picks"("handles" "text"[],
 CREATE OR REPLACE FUNCTION "public"."admin_set_writer_spotlight_interview"("spotlight_id" "uuid", "link" "text") RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
-    AS $$
+    AS $_$
 declare
   cleaned text := nullif(btrim(coalesce(link, '')), '');
   previous_row public.writer_spotlights;
@@ -13011,7 +13008,7 @@ begin
     jsonb_build_object('interview_url', saved.interview_url));
   return true;
 end;
-$$;
+$_$;
 
 
 ALTER FUNCTION "public"."admin_set_writer_spotlight_interview"("spotlight_id" "uuid", "link" "text") OWNER TO "postgres";
@@ -13021,7 +13018,7 @@ COMMENT ON FUNCTION "public"."admin_set_writer_spotlight_interview"("spotlight_i
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) RETURNS "boolean"
+CREATE OR REPLACE FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -24884,40 +24881,6 @@ COMMENT ON FUNCTION "public"."contest_writer_fits"("target" "public"."contests")
 
 
 
-CREATE TABLE IF NOT EXISTS "public"."conversations" (
-    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
-    "user_id" "uuid" NOT NULL,
-    "recipient_user_id" "uuid" NOT NULL,
-    "status" "public"."conversation_status" DEFAULT 'request'::"public"."conversation_status" NOT NULL,
-    "accepted_at" timestamp with time zone,
-    "last_message_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "said_no_thanks_at" timestamp with time zone,
-    CONSTRAINT "conversations_two_people" CHECK (("user_id" <> "recipient_user_id"))
-);
-
-
-ALTER TABLE "public"."conversations" OWNER TO "postgres";
-
-
-COMMENT ON TABLE "public"."conversations" IS 'kind: user_action
-A one-to-one chat between two people: who started it, who it went to and whether it is a request, accepted or declined (S1-E9-01). Read only through the messaging functions.';
-
-
-
-COMMENT ON COLUMN "public"."conversations"."user_id" IS 'Who started the chat; never shown publicly (rule 15).';
-
-
-
-COMMENT ON COLUMN "public"."conversations"."recipient_user_id" IS 'Who the first message went to.';
-
-
-
-COMMENT ON COLUMN "public"."conversations"."said_no_thanks_at" IS 'When the recipient answered the request with "No thanks" (IDEAS-2 idea 7); the sender may ask again 30 days later.';
-
-
-
 CREATE OR REPLACE FUNCTION "public"."contests_with_results"() RETURNS TABLE("contest_id" "uuid", "name_ro" "text", "name_en" "text", "page_slug" "text", "results_published_at" timestamp with time zone, "entry_count" integer, "winner_name" "text", "sponsor_name" "text")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -24954,6 +24917,40 @@ ALTER FUNCTION "public"."contests_with_results"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."contests_with_results"() IS 'Contests whose results are published, newest first, with the winner''s pen name, for the Contests and results page (NEWLOOK-3c, board A03). Public, like the landing pages that show the same results.';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."conversations" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "recipient_user_id" "uuid" NOT NULL,
+    "status" "public"."conversation_status" DEFAULT 'request'::"public"."conversation_status" NOT NULL,
+    "accepted_at" timestamp with time zone,
+    "last_message_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "said_no_thanks_at" timestamp with time zone,
+    CONSTRAINT "conversations_two_people" CHECK (("user_id" <> "recipient_user_id"))
+);
+
+
+ALTER TABLE "public"."conversations" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."conversations" IS 'kind: user_action
+A one-to-one chat between two people: who started it, who it went to and whether it is a request, accepted or declined (S1-E9-01). Read only through the messaging functions.';
+
+
+
+COMMENT ON COLUMN "public"."conversations"."user_id" IS 'Who started the chat; never shown publicly (rule 15).';
+
+
+
+COMMENT ON COLUMN "public"."conversations"."recipient_user_id" IS 'Who the first message went to.';
+
+
+
+COMMENT ON COLUMN "public"."conversations"."said_no_thanks_at" IS 'When the recipient answered the request with "No thanks" (IDEAS-2 idea 7); the sender may ask again 30 days later.';
 
 
 
@@ -32305,7 +32302,6 @@ COMMENT ON FUNCTION "public"."hub_prompt_picks"() IS 'Members: the most recent p
 
 
 
-
 CREATE OR REPLACE FUNCTION "public"."initials_colour_from_retired"("colour" "text") RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -39502,7 +39498,6 @@ COMMENT ON FUNCTION "public"."my_writing_days"() IS 'The caller''s writing days 
 
 
 
-
 CREATE OR REPLACE FUNCTION "public"."my_writing_month"() RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -43204,7 +43199,6 @@ ALTER FUNCTION "public"."prompt_pick_refusal"("target_prompt_id" "uuid", "target
 
 
 COMMENT ON FUNCTION "public"."prompt_pick_refusal"("target_prompt_id" "uuid", "target_story_id" "uuid") IS 'Internal: why a story can''t be one of a prompt''s picks (not from the prompt, not open to everyone), or null (NEWLOOK-3c).';
-
 
 
 
@@ -51320,7 +51314,6 @@ ALTER FUNCTION "public"."save_writing_habit"("wanted_days_per_week" smallint, "w
 
 
 COMMENT ON FUNCTION "public"."save_writing_habit"("wanted_days_per_week" smallint, "wanted_month_goal" integer, "wanted_shows_streak" boolean) IS 'Keeps the caller''s weekly target of writing days, the writing month''s goal and the streak choice (18 and over only) (NEWLOOK-3c, board J34).';
-
 
 
 
@@ -66655,7 +66648,6 @@ COMMENT ON FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_
 
 
 
-
 CREATE OR REPLACE FUNCTION "public"."writing_run_length"("written" "date"[], "last_day" "date") RETURNS integer
     LANGUAGE "plpgsql" IMMUTABLE
     SET "search_path" TO ''
@@ -66698,7 +66690,6 @@ COMMENT ON FUNCTION "public"."writing_run_length"("written" "date"[], "last_day"
 
 
 
-
 CREATE OR REPLACE FUNCTION "public"."writing_run_of"("writer_id" "uuid", "today" "date") RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -66732,7 +66723,6 @@ ALTER FUNCTION "public"."writing_run_of"("writer_id" "uuid", "today" "date") OWN
 
 
 COMMENT ON FUNCTION "public"."writing_run_of"("writer_id" "uuid", "today" "date") IS 'Internal: the writer''s running streak (two rest days a week allowed), or the last run once it has ended, never reset to zero (NEWLOOK-3c).';
-
 
 
 
@@ -69059,7 +69049,6 @@ COMMENT ON COLUMN "public"."prompt_picks"."user_id" IS 'The staff member who pic
 
 
 
-
 CREATE TABLE IF NOT EXISTS "public"."quote_cards" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -70698,7 +70687,6 @@ COMMENT ON COLUMN "public"."writing_habits"."shows_streak" IS 'Whether the membe
 
 
 
-
 CREATE TABLE IF NOT EXISTS "public"."writing_prompts" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "prompt_ro" "text" NOT NULL,
@@ -71716,7 +71704,6 @@ ALTER TABLE ONLY "public"."prompt_picks"
 
 
 
-
 ALTER TABLE ONLY "public"."public_notices"
     ADD CONSTRAINT "public_notices_pkey" PRIMARY KEY ("id");
 
@@ -72409,7 +72396,6 @@ ALTER TABLE ONLY "public"."writing_habits"
 
 ALTER TABLE ONLY "public"."writing_habits"
     ADD CONSTRAINT "writing_habits_user_id_key" UNIQUE ("user_id");
-
 
 
 
@@ -73339,7 +73325,6 @@ CREATE INDEX "prompt_picks_story_idx" ON "public"."prompt_picks" USING "btree" (
 
 
 CREATE INDEX "prompt_picks_user_idx" ON "public"."prompt_picks" USING "btree" ("user_id");
-
 
 
 
@@ -75323,7 +75308,6 @@ CREATE OR REPLACE TRIGGER "writing_habits_set_updated_at" BEFORE UPDATE ON "publ
 
 
 
-
 CREATE OR REPLACE TRIGGER "writing_prompts_set_updated_at" BEFORE UPDATE ON "public"."writing_prompts" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -76728,7 +76712,6 @@ ALTER TABLE ONLY "public"."prompt_picks"
 
 
 
-
 ALTER TABLE ONLY "public"."public_notices"
     ADD CONSTRAINT "public_notices_case_id_fkey" FOREIGN KEY ("case_id") REFERENCES "public"."cases"("id");
 
@@ -77656,7 +77639,6 @@ ALTER TABLE ONLY "public"."writing_days"
 
 ALTER TABLE ONLY "public"."writing_habits"
     ADD CONSTRAINT "writing_habits_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
-
 
 
 
@@ -79026,7 +79008,6 @@ COMMENT ON POLICY "prompt_picks_select_hub_staff" ON "public"."prompt_picks" IS 
 
 
 
-
 ALTER TABLE "public"."public_notices" ENABLE ROW LEVEL SECURITY;
 
 
@@ -80030,7 +80011,6 @@ COMMENT ON POLICY "writing_habits_select_own" ON "public"."writing_habits" IS 'T
 
 
 
-
 ALTER TABLE "public"."writing_prompts" ENABLE ROW LEVEL SECURITY;
 
 
@@ -80978,7 +80958,6 @@ GRANT ALL ON FUNCTION "public"."admin_prompt_picks_state"("prompt_id" "uuid") TO
 
 
 
-
 REVOKE ALL ON FUNCTION "public"."admin_publish_classic"("target_story_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_publish_classic"("target_story_id" "uuid") TO "authenticated";
 
@@ -81457,10 +81436,8 @@ GRANT ALL ON FUNCTION "public"."admin_set_prompt_picks"("prompt_id" "uuid", "sto
 
 
 
-
 REVOKE ALL ON FUNCTION "public"."admin_set_prompt_picks_shown"("turn_on" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_set_prompt_picks_shown"("turn_on" boolean) TO "authenticated";
-
 
 
 
@@ -81496,7 +81473,6 @@ GRANT ALL ON FUNCTION "public"."admin_set_writer_spotlight_interview"("spotlight
 
 REVOKE ALL ON FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) TO "authenticated";
-
 
 
 
@@ -84023,7 +83999,6 @@ GRANT ALL ON FUNCTION "public"."hub_prompt_picks"() TO "authenticated";
 
 
 
-
 REVOKE ALL ON FUNCTION "public"."initials_colour_from_retired"("colour" "text") FROM PUBLIC;
 
 
@@ -85126,7 +85101,6 @@ GRANT ALL ON FUNCTION "public"."my_writing_days"() TO "authenticated";
 
 
 
-
 REVOKE ALL ON FUNCTION "public"."my_writing_month"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_writing_month"() TO "authenticated";
 
@@ -85621,7 +85595,6 @@ REVOKE ALL ON FUNCTION "public"."profile_story_cards"("writer_id" "uuid", "is_ow
 
 
 REVOKE ALL ON FUNCTION "public"."prompt_pick_refusal"("target_prompt_id" "uuid", "target_story_id" "uuid") FROM PUBLIC;
-
 
 
 
@@ -86658,7 +86631,6 @@ GRANT ALL ON FUNCTION "public"."save_reading_settings"("wanted_font" "public"."r
 
 REVOKE ALL ON FUNCTION "public"."save_writing_habit"("wanted_days_per_week" smallint, "wanted_month_goal" integer, "wanted_shows_streak" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."save_writing_habit"("wanted_days_per_week" smallint, "wanted_month_goal" integer, "wanted_shows_streak" boolean) TO "authenticated";
-
 
 
 
@@ -88619,14 +88591,11 @@ REVOKE ALL ON FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "mon
 
 
 
-
 REVOKE ALL ON FUNCTION "public"."writing_run_length"("written" "date"[], "last_day" "date") FROM PUBLIC;
 
 
 
-
 REVOKE ALL ON FUNCTION "public"."writing_run_of"("writer_id" "uuid", "today" "date") FROM PUBLIC;
-
 
 
 
@@ -89157,7 +89126,6 @@ GRANT SELECT ON TABLE "public"."prompt_picks" TO "authenticated";
 
 
 
-
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."quote_cards" TO "service_role";
 GRANT SELECT ON TABLE "public"."quote_cards" TO "authenticated";
 
@@ -89520,7 +89488,6 @@ GRANT SELECT ON TABLE "public"."writing_days" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."writing_habits" TO "service_role";
 GRANT SELECT ON TABLE "public"."writing_habits" TO "authenticated";
-
 
 
 
