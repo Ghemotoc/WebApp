@@ -23079,25 +23079,69 @@ CREATE OR REPLACE FUNCTION "public"."cms_home_page_problems"("page" "jsonb") RET
 declare
   problems text[] := array[]::text[];
   headline text := coalesce(page ->> 'headlineFirst', '') || ' ' || coalesce(page ->> 'headlineSecond', '');
-  rights_card jsonb := coalesce(page -> 'rightsCard', '{}'::jsonb);
-  position integer;
 begin
-  -- Step 1: the hero (limits proposed in S1-E11-06: 50, 40 across both lines, 170, 20, 30).
+  -- Step 1: the hero. The two headline lines share 60 characters since the new look (the board's
+  -- headline has 45); the word once underlined is no longer checked, since nothing draws it.
   problems := problems || public.cms_text_problem(page ->> 'eyebrow', 'eyebrow', 50)
-    || public.cms_text_problem(page ->> 'headlineFirst', 'headlineFirst', 40)
-    || public.cms_text_problem(page ->> 'headlineSecond', 'headlineSecond', 40);
-  if char_length(btrim(headline)) > 40 then problems := problems || 'headlineSecond:too_long'::text; end if;
-  if position(coalesce(page ->> 'underlinedWord', '') in headline) = 0 or coalesce(page ->> 'underlinedWord', '') = '' then
-    problems := problems || 'underlinedWord:not_in_headline'::text;
-  end if;
+    || public.cms_text_problem(page ->> 'headlineFirst', 'headlineFirst', 60)
+    || public.cms_text_problem(page ->> 'headlineSecond', 'headlineSecond', 60);
+  if char_length(btrim(headline)) > 60 then problems := problems || 'headlineSecond:too_long'::text; end if;
   problems := problems || public.cms_text_problem(page ->> 'lede', 'lede', 170)
     || public.cms_text_problem(page ->> 'primaryButton', 'primaryButton', 20)
     || public.cms_text_problem(page ->> 'secondaryButton', 'secondaryButton', 20);
-  -- Step 2: the three short points.
-  for position in 0..2 loop
-    problems := problems || public.cms_text_problem(page -> 'points' ->> position, 'points.' || position, 30);
-  end loop;
-  -- Step 3: the "Your rights" card (LOOK-2): all empty hides it, otherwise all three are needed.
+  -- Step 2: the note under the buttons and the facts line, each optional.
+  if char_length(coalesce(page ->> 'heroNote', '')) > 160 then problems := problems || 'heroNote:too_long'::text; end if;
+  if char_length(coalesce(page ->> 'factsLine', '')) > 160 then problems := problems || 'factsLine:too_long'::text; end if;
+  -- Step 3: the optional blocks, in the page's order.
+  problems := problems
+    || public.cms_landing_parts_problems(coalesce(page -> 'storyParts', '{}'::jsonb))
+    || public.cms_landing_lists_problems(page);
+  -- Step 4: the questions heading.
+  problems := problems || public.cms_text_problem(page ->> 'questionsHeading', 'questionsHeading', 60);
+  -- Step 5: the parts the new landing no longer draws, while a page still holds them.
+  problems := problems || public.cms_home_retired_problems(page);
+  return array_remove(problems, null);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."cms_home_page_problems"("page" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_home_page_problems"("page" "jsonb") IS 'Internal: the home page''s field checks (S1-E11-06) for the landing in the new look: the hero, the optional note and facts line, the tabs, three steps and why people stay (NEWLOOK-3b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_home_retired_problems"("page" "jsonb") RETURNS "text"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := array[]::text[];
+  rights_card jsonb := coalesce(page -> 'rightsCard', '{}'::jsonb);
+  position integer;
+begin
+  -- Step 1: the three short points, the "Why write here" cards and the safety lines, only when
+  -- the page has them, with the limits they always had.
+  if page ? 'points' then
+    for position in 0..2 loop
+      if char_length(coalesce(page -> 'points' ->> position, '')) > 30 then
+        problems := problems || ('points.' || position || ':too_long');
+      end if;
+    end loop;
+  end if;
+  if char_length(coalesce(page ->> 'whyHeading', '')) > 60 then problems := problems || 'whyHeading:too_long'::text; end if;
+  if page ? 'whyCards' then
+    for position in 0..3 loop
+      if char_length(coalesce(page -> 'whyCards' -> position ->> 'title', '')) > 60 then
+        problems := problems || ('whyCards.' || position || '.title:too_long');
+      end if;
+      if char_length(coalesce(page -> 'whyCards' -> position ->> 'body', '')) > 260 then
+        problems := problems || ('whyCards.' || position || '.body:too_long');
+      end if;
+    end loop;
+  end if;
+  -- Step 2: the "Your rights" card (LOOK-2): all empty hides it, otherwise all three are needed.
   if btrim(coalesce(rights_card ->> 'eyebrow', '') || coalesce(rights_card ->> 'title', '')
        || coalesce(rights_card ->> 'body', '')) <> '' then
     problems := problems
@@ -23105,20 +23149,7 @@ begin
       || public.cms_text_problem(rights_card ->> 'title', 'rightsCard.title', 60)
       || public.cms_text_problem(rights_card ->> 'body', 'rightsCard.body', 60);
   end if;
-  -- Step 4: why write here, four cards.
-  problems := problems || public.cms_text_problem(page ->> 'whyHeading', 'whyHeading', 60);
-  for position in 0..3 loop
-    problems := problems
-      || public.cms_text_problem(page -> 'whyCards' -> position ->> 'title', 'whyCards.' || position || '.title', 60)
-      || public.cms_text_problem(page -> 'whyCards' -> position ->> 'body', 'whyCards.' || position || '.body', 260);
-  end loop;
-  -- Step 5: the safety block and the questions heading.
-  problems := problems || public.cms_text_problem(page ->> 'safetyHeading', 'safetyHeading', 60);
-  for position in 0..1 loop
-    problems := problems || public.cms_text_problem(page -> 'safetyLines' ->> position, 'safetyLines.' || position, 200);
-  end loop;
-  problems := problems || public.cms_text_problem(page ->> 'questionsHeading', 'questionsHeading', 60);
-  -- Step 6: the four bands (LOOK-3), each optional, in the page's order.
+  -- Step 3: the four bands (LOOK-3), each optional.
   problems := problems
     || public.cms_band_problems(page -> 'writeBand', 'writeBand', true)
     || public.cms_band_problems(page -> 'communityBand', 'communityBand', false)
@@ -23129,10 +23160,10 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."cms_home_page_problems"("page" "jsonb") OWNER TO "postgres";
+ALTER FUNCTION "public"."cms_home_retired_problems"("page" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."cms_home_page_problems"("page" "jsonb") IS 'Internal: the home page''s field checks (S1-E11-06), with the optional "Your rights" card (LOOK-2) and four bands (LOOK-3).';
+COMMENT ON FUNCTION "public"."cms_home_retired_problems"("page" "jsonb") IS 'Internal: the limits of the home page parts the new landing no longer draws, while a page still holds them (NEWLOOK-3b).';
 
 
 
@@ -23140,6 +23171,13 @@ CREATE OR REPLACE FUNCTION "public"."cms_is_fully_translated"("translation" "jso
     LANGUAGE "plpgsql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
+declare
+  -- The home page's retired parts, left out only on a page that is a home page (it has a
+  -- headline), so a field of the same name on another kind of page still counts.
+  retired_home_parts constant text[] := array['points', 'rightsCard', 'whyHeading', 'whyCards',
+    'safetyHeading', 'safetyLines', 'writeBand', 'communityBand', 'firstStoryBand', 'appsBand',
+    'underlinedWord'];
+  is_home_page boolean := jsonb_typeof(english_page) = 'object' and english_page ? 'headlineFirst';
 begin
   -- Step 1: nothing in English to compare with: nothing is missing.
   if english_page is null or english_page = 'null'::jsonb then return true; end if;
@@ -23151,14 +23189,15 @@ begin
       and btrim(translation #>> '{}') <> '';
   end if;
   -- Step 3: an object is checked field by field. A translation of another shape has no fields.
-  -- The search fields ("search", SEO-1b) are optional extras with defaults of their own, and the
-  -- footer note ("footerNote") is no longer shown or edited (this tidy-up), though older English
-  -- versions still carry it; neither holds a translation back.
+  -- The search fields ("search", SEO-1b) are optional extras with defaults of their own, the
+  -- footer note ("footerNote") is no longer shown or edited, and a home page's retired parts
+  -- (NEWLOOK-3b) are not drawn; none of them holds a translation back.
   if jsonb_typeof(english_page) = 'object' then
     return not exists (
       select 1
       from jsonb_each(english_page) as fields (name, english_value)
       where fields.name not in ('search', 'footerNote')
+        and not (is_home_page and fields.name = any(retired_home_parts))
         and not public.cms_is_fully_translated(
         case when jsonb_typeof(translation) = 'object' then translation -> fields.name end,
         fields.english_value)
@@ -23183,7 +23222,77 @@ $$;
 ALTER FUNCTION "public"."cms_is_fully_translated"("translation" "jsonb", "english_page" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."cms_is_fully_translated"("translation" "jsonb", "english_page" "jsonb") IS 'Internal: true when a translation has every text its English page has, leaving out the search fields and the retired footer note (LOCALISE-2, tidy-up).';
+COMMENT ON FUNCTION "public"."cms_is_fully_translated"("translation" "jsonb", "english_page" "jsonb") IS 'Internal: true when a translation has every text its English page has, leaving out the search fields, the retired footer note and a home page''s retired parts (LOCALISE-2, tidy-up, NEWLOOK-3b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_landing_lists_problems"("page" "jsonb") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select
+    -- Start in 3 steps: a heading, three steps with a title and a line each, and the button.
+    public.cms_optional_group_problems(
+      array[page #>> '{steps,heading}',
+        page #>> '{steps,items,0,title}', page #>> '{steps,items,0,body}',
+        page #>> '{steps,items,1,title}', page #>> '{steps,items,1,body}',
+        page #>> '{steps,items,2,title}', page #>> '{steps,items,2,body}',
+        page #>> '{steps,button}'],
+      array['steps.heading', 'steps.items.0.title', 'steps.items.0.body', 'steps.items.1.title',
+        'steps.items.1.body', 'steps.items.2.title', 'steps.items.2.body', 'steps.button'],
+      array[60, 60, 200, 60, 200, 60, 200, 30])
+    -- Why readers and writers stay: a heading, three cards with a title, a line and a link, and
+    -- the note and answer drawn on the middle card.
+    || public.cms_optional_group_problems(
+      array[page #>> '{stay,heading}',
+        page #>> '{stay,cards,0,title}', page #>> '{stay,cards,0,body}', page #>> '{stay,cards,0,link}',
+        page #>> '{stay,cards,1,title}', page #>> '{stay,cards,1,body}', page #>> '{stay,cards,1,link}',
+        page #>> '{stay,cards,2,title}', page #>> '{stay,cards,2,body}', page #>> '{stay,cards,2,link}',
+        page #>> '{stay,note}', page #>> '{stay,answer}'],
+      array['stay.heading', 'stay.cards.0.title', 'stay.cards.0.body', 'stay.cards.0.link',
+        'stay.cards.1.title', 'stay.cards.1.body', 'stay.cards.1.link', 'stay.cards.2.title',
+        'stay.cards.2.body', 'stay.cards.2.link', 'stay.note', 'stay.answer'],
+      array[60, 60, 200, 30, 60, 200, 30, 60, 200, 30, 120, 120]);
+$$;
+
+
+ALTER FUNCTION "public"."cms_landing_lists_problems"("page" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_landing_lists_problems"("page" "jsonb") IS 'Internal: the checks for the landing''s "Start in 3 steps" and "Why readers and writers stay" (NEWLOOK-3b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_landing_parts_problems"("parts" "jsonb") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  -- One group: the heading, the line under it and the four parts, each with its tab, heading,
+  -- text and link; Write adds the editor's button, Together a note and its answer, Classes a
+  -- figure and its words.
+  select public.cms_optional_group_problems(
+    array[parts ->> 'heading', parts ->> 'lede',
+      parts #>> '{write,tab}', parts #>> '{write,heading}', parts #>> '{write,body}', parts #>> '{write,link}', parts #>> '{write,button}',
+      parts #>> '{read,tab}', parts #>> '{read,heading}', parts #>> '{read,body}', parts #>> '{read,link}',
+      parts #>> '{together,tab}', parts #>> '{together,heading}', parts #>> '{together,body}', parts #>> '{together,link}',
+      parts #>> '{together,note}', parts #>> '{together,answer}',
+      parts #>> '{classes,tab}', parts #>> '{classes,heading}', parts #>> '{classes,body}', parts #>> '{classes,link}',
+      parts #>> '{classes,figure}', parts #>> '{classes,figureLabel}'],
+    array['storyParts.heading', 'storyParts.lede',
+      'storyParts.write.tab', 'storyParts.write.heading', 'storyParts.write.body', 'storyParts.write.link', 'storyParts.write.button',
+      'storyParts.read.tab', 'storyParts.read.heading', 'storyParts.read.body', 'storyParts.read.link',
+      'storyParts.together.tab', 'storyParts.together.heading', 'storyParts.together.body', 'storyParts.together.link',
+      'storyParts.together.note', 'storyParts.together.answer',
+      'storyParts.classes.tab', 'storyParts.classes.heading', 'storyParts.classes.body', 'storyParts.classes.link',
+      'storyParts.classes.figure', 'storyParts.classes.figureLabel'],
+    array[60, 160, 20, 60, 260, 30, 30, 20, 60, 260, 30, 20, 60, 260, 30, 120, 120, 20, 60, 260, 30, 6, 60]);
+$$;
+
+
+ALTER FUNCTION "public"."cms_landing_parts_problems"("parts" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_landing_parts_problems"("parts" "jsonb") IS 'Internal: the checks for the landing''s "Everything a story needs" tabs (NEWLOOK-3b).';
 
 
 
@@ -23273,6 +23382,32 @@ ALTER FUNCTION "public"."cms_live_versions"("wanted_kind" "text") OWNER TO "post
 
 
 COMMENT ON FUNCTION "public"."cms_live_versions"("wanted_kind" "text") IS 'Internal: the live version of each website entry of one kind (S1-E11-06).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."cms_optional_group_problems"("field_values" "text"[], "field_names" "text"[], "longest" integer[]) RETURNS "text"[]
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  problems text[] := array[]::text[];
+  position integer;
+begin
+  -- Step 1: an empty group (every field blank) is hidden on the page, so nothing is needed.
+  if btrim(coalesce(array_to_string(field_values, ''), '')) = '' then return problems; end if;
+  -- Step 2: once one field has words, every field is needed, so a block never shows half written.
+  for position in 1..coalesce(array_length(field_names, 1), 0) loop
+    problems := problems || public.cms_text_problem(field_values[position], field_names[position], longest[position]);
+  end loop;
+  return array_remove(problems, null);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."cms_optional_group_problems"("field_values" "text"[], "field_names" "text"[], "longest" integer[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."cms_optional_group_problems"("field_values" "text"[], "field_names" "text"[], "longest" integer[]) IS 'Internal: the checks for one optional group of CMS fields: all empty hides it, otherwise every field within its limit (NEWLOOK-3b).';
 
 
 
@@ -33892,6 +34027,84 @@ ALTER FUNCTION "public"."landing_page_slug_problem"("wanted_slug" "text") OWNER 
 
 
 COMMENT ON FUNCTION "public"."landing_page_slug_problem"("wanted_slug" "text") IS 'Internal: why a landing page address can''t be used (S1-E11-14 criterion 1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_paragraphs"("chapter_body" "text") RETURNS TABLE("place" bigint, "passage" "text")
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select pieces.place, btrim(regexp_replace(regexp_replace(pieces.piece, '[*_]+', '', 'g'), '\s+', ' ', 'g'))
+  from regexp_split_to_table(coalesce(chapter_body, ''), '\n\s*\n') with ordinality as pieces (piece, place)
+  -- Step 1: plain prose only: no Markdown block that starts with a sign, and no link or picture.
+  where btrim(pieces.piece) !~ '^[#>|!\[\-*+0-9]'
+    and pieces.piece !~ '\]\('
+    -- Step 2: long enough to say something, short enough to read in a breath.
+    and array_length(regexp_split_to_array(btrim(pieces.piece), '\s+'), 1) between 12 and 60;
+$$;
+
+
+ALTER FUNCTION "public"."landing_paragraphs"("chapter_body" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_paragraphs"("chapter_body" "text") IS 'Internal: the paragraphs of a chapter that read well alone, 12 to 60 words of plain prose (NEWLOOK-3b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."landing_passage"("wanted_language" "text" DEFAULT 'en'::"text", "skip_slug" "text" DEFAULT NULL::"text") RETURNS "jsonb"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with candidates as (
+    -- Step 1: up to 30 classics in random order, the wanted language first, then English.
+    select stories.id, stories.slug, stories.title, authors.name as author,
+      (stories.language_code = wanted_language) as is_wanted
+    from public.stories
+    join public.classic_authors as authors on authors.id = stories.classic_author_id
+    where stories.deleted_at is null and stories.visibility = 'public'
+      and stories.first_published_at is not null and stories.rating = 'all_ages'
+      and stories.title_hidden_at is null and not stories.class_only and not stories.is_app_only
+      and cardinality(stories.hidden_in_countries) = 0
+      and stories.language_code in (wanted_language, 'en')
+      and stories.slug is distinct from skip_slug
+      and not public.is_moderated_away('story', stories.id)
+    order by (stories.language_code = wanted_language) desc, random()
+    limit 30
+  )
+  -- Step 2: the first classic whose first published chapter has a paragraph that reads alone;
+  -- one of that chapter's first ten such paragraphs, at random.
+  select jsonb_build_object(
+      'passage', picked.passage,
+      'story_slug', candidates.slug,
+      'story_title', candidates.title,
+      'author', candidates.author,
+      'chapter_code', first_chapter.code,
+      'chapter_title', coalesce(first_chapter.published_title, ''))
+  from candidates
+  cross join lateral (
+    select chapters.id, chapters.code, chapters.published_title, chapters.published_body
+    from public.chapters
+    where chapters.story_id = candidates.id and chapters.status = 'published'
+      and chapters.deleted_at is null
+      and not public.is_moderated_away('chapter', chapters.id)
+    order by chapters.position
+    limit 1
+  ) as first_chapter
+  cross join lateral (
+    select paragraphs.passage
+    from (select * from public.landing_paragraphs(first_chapter.published_body) limit 10) as paragraphs
+    order by random()
+    limit 1
+  ) as picked
+  order by candidates.is_wanted desc
+  limit 1;
+$$;
+
+
+ALTER FUNCTION "public"."landing_passage"("wanted_language" "text", "skip_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_passage"("wanted_language" "text", "skip_slug" "text") IS 'The landing''s passage panel for anyone: a short passage from the first chapter of an all-ages classic every country may read, with its title, author and chapter (NEWLOOK-3b, board A02).';
 
 
 
@@ -81563,7 +81776,19 @@ REVOKE ALL ON FUNCTION "public"."cms_home_page_problems"("page" "jsonb") FROM PU
 
 
 
+REVOKE ALL ON FUNCTION "public"."cms_home_retired_problems"("page" "jsonb") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."cms_is_fully_translated"("translation" "jsonb", "english_page" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_landing_lists_problems"("page" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_landing_parts_problems"("parts" "jsonb") FROM PUBLIC;
 
 
 
@@ -81576,6 +81801,10 @@ REVOKE ALL ON FUNCTION "public"."cms_live_content_of"("version_row" "public"."cm
 
 
 REVOKE ALL ON FUNCTION "public"."cms_live_versions"("wanted_kind" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."cms_optional_group_problems"("field_values" "text"[], "field_names" "text"[], "longest" integer[]) FROM PUBLIC;
 
 
 
@@ -82994,6 +83223,16 @@ GRANT ALL ON FUNCTION "public"."landing_page_problems"("page_type" "text", "cont
 
 
 REVOKE ALL ON FUNCTION "public"."landing_page_slug_problem"("wanted_slug" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_paragraphs"("chapter_body" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."landing_passage"("wanted_language" "text", "skip_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."landing_passage"("wanted_language" "text", "skip_slug" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."landing_passage"("wanted_language" "text", "skip_slug" "text") TO "authenticated";
 
 
 

@@ -1,0 +1,64 @@
+/**
+ * The passage beside the landing's title (NEWLOOK-3b, board A02): one short passage from the
+ * first chapter of a classic rated for all ages, with its title, author and chapter.
+ *
+ * Who calls it: hooks/useLandingPassage.ts (the landing's passage panel).
+ * What it calls next: landing_passage() (migration newlook_3b_landing), which anyone may call,
+ * visitors included, and which picks only classics every country may read.
+ */
+import { z } from 'zod';
+
+import type { AppSupabaseClient } from '@/lib/supabase';
+
+/** The answer's shape, checked before the page uses it. */
+const passageRowSchema = z.object({
+  passage: z.string(),
+  story_slug: z.string(),
+  story_title: z.string(),
+  author: z.string(),
+  chapter_code: z.string(),
+  chapter_title: z.string(),
+});
+
+/** One passage and where it comes from. */
+export interface LandingPassage {
+  passage: string;
+  storySlug: string;
+  storyTitle: string;
+  author: string;
+  chapterCode: string;
+  chapterTitle: string;
+}
+
+/**
+ * Reads one passage.
+ *
+ * @param client - the shared Supabase client
+ * @param language - the interface language; a classic in it comes first, else one in English
+ * @param skipSlug - the story shown now, so "Another passage" moves on; null for the first one
+ * @returns the passage, or null when no classic fits (the panel then stays away)
+ * @throws when the read fails or the answer has another shape
+ */
+export async function fetchLandingPassage(
+  client: AppSupabaseClient,
+  language: string,
+  skipSlug: string | null,
+): Promise<LandingPassage | null> {
+  // Step 1: ask the database, which picks at random among the classics that fit.
+  const { data, error } = await client.rpc('landing_passage', {
+    wanted_language: language,
+    ...(skipSlug === null ? {} : { skip_slug: skipSlug }),
+  });
+  if (error !== null) throw new Error(`Could not read a passage: ${error.message}`);
+  if (data === null) return null;
+  // Step 2: check the shape, then give the page its own names.
+  const row = passageRowSchema.parse(data);
+  return {
+    passage: row.passage,
+    storySlug: row.story_slug,
+    storyTitle: row.story_title,
+    author: row.author,
+    chapterCode: row.chapter_code,
+    chapterTitle: row.chapter_title,
+  };
+}

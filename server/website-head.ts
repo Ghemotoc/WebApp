@@ -240,9 +240,12 @@ export function websiteHeadFrom(
 }
 
 /**
- * The page's own words for the first HTML (GROWTH-1): the home page's headline, introduction,
- * points and reasons, or a help page's title and its body as plain words. Only what the live page
- * already shows; staff's search fields never appear as page text.
+ * The page's own words for the first HTML (GROWTH-1): the home page's headline, the line under it
+ * and the headings and lines of its blocks (NEWLOOK-3b: the note under the buttons, "Everything a
+ * story needs", "Start in 3 steps" and "Why readers and writers stay"), or a help page's title and
+ * its body as plain words. Only what the live page already shows; staff's search fields never
+ * appear as page text, and the fields the new landing no longer draws (points, reasons) are left
+ * out.
  *
  * @param kind - the home page or a help page
  * @param content - the live version's content
@@ -258,18 +261,21 @@ export function visibleWordsOf(
     const body = plainWordsOf(textOf(content.body));
     return heading === '' ? undefined : { heading, paragraphs: body === '' ? [] : [body] };
   }
-  // Step 2: the home page is its headline, then its introduction, points and reasons.
+  // Step 2: the home page is its headline, then the line under it and each block in page order.
   const heading = `${textOf(content.headlineFirst)} ${textOf(content.headlineSecond)}`.trim();
   if (heading === '') return undefined;
-  const points = listOf(content.points)
-    .map(textOf)
-    .filter((point) => point !== '');
-  const reasons = listOf(content.whyCards).map(reasonOf);
+  const parts = recordOf(content.storyParts);
+  const steps = recordOf(content.steps);
+  const stay = recordOf(content.stay);
   const paragraphs = [
     textOf(content.lede),
-    points.join('. '),
-    textOf(content.whyHeading),
-    ...reasons,
+    textOf(content.heroNote),
+    textOf(parts.heading),
+    textOf(parts.lede),
+    textOf(steps.heading),
+    ...listOf(steps.items).map(titledLineOf),
+    textOf(stay.heading),
+    ...listOf(stay.cards).map(titledLineOf),
   ];
   return { heading, paragraphs: paragraphs.filter((paragraph) => paragraph !== '') };
 }
@@ -279,10 +285,16 @@ function listOf(value: unknown): unknown[] {
   return Array.isArray(value) ? value : [];
 }
 
-/** One "why" card as one sentence pair: "You keep your rights. Everything you write …". */
-function reasonOf(card: unknown): string {
-  if (typeof card !== 'object' || card === null) return '';
-  const { title, body } = card as { title?: unknown; body?: unknown };
+/** A stored block, or an empty one when the content holds anything else. */
+function recordOf(value: unknown): Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {};
+}
+
+/** One step or card as one sentence pair: "Join free. An email and a pen name …". */
+function titledLineOf(card: unknown): string {
+  const { title, body } = recordOf(card);
   return [textOf(title), textOf(body)].filter((part) => part !== '').join('. ');
 }
 

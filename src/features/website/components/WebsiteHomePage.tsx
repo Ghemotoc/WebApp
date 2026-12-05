@@ -1,30 +1,31 @@
 /**
- * WebsiteHomePage: the public home page at "/" (story S1-E5-08; board Website-Home, 1.1).
+ * WebsiteHomePage: the public home page at "/" (story S1-E5-08; NEWLOOK-3b, board A02).
  *
- * What it shows, top to bottom, in the board's order: the hero with its cover wall (LOOK-2),
- * "Why write here" with the quiet safety row, Trending this week with genre chips, Completed
- * stories and New and rising writers (HomeShelves), the dark writers' band, the forums band, the
- * gold "Start your first story" band, "Apps come later", the questions in two columns (one open at
- * a time, with FAQPage data for search engines and "Something else?" links; G5b) and the big
- * footer (LOOK-3). Every word of the page comes only from the published CMS content for the
- * visitor's market and language (S1-E11-06, S1-E11-12; decided 17 Oct 2026, 19:14); a band whose
- * heading is empty is left out. Shelf titles, the footer's columns and the top bar are interface
- * text from the locale files. The shelves keep to ratings, blocks and removed content
- * (S1-E5-01) and end with "View more" (S1-E5-09).
+ * What it shows, top to bottom, in Robert's order for the landing (4 Dec 2026, 12:52 UTC): the
+ * title and passage (LandingHero), the facts line (LandingFacts; the faces row with its opt-out
+ * comes in its own pull request after the page bundles), "Everything a story needs"
+ * (LandingStoryParts), Trending this week, "Start in 3 steps" (LandingSteps), Completed stories,
+ * "Why readers and writers stay" (LandingStay) and "Before you join" (the questions, one open at
+ * a time, with FAQPage data for search engines), then the footer. No adverts anywhere on this
+ * page (Robert, same message). Every word of the page comes only from the published CMS content
+ * for the visitor's market and language (S1-E11-06, S1-E11-12; decided 17 Oct 2026, 19:14); a
+ * block whose words are empty is left out. Shelf titles, the links under "Before you join" and the
+ * top bar are interface text from the locale files. The shelves keep to ratings, blocks and
+ * removed content (S1-E5-01) and end with "View more" (S1-E5-09).
  * A signed-in member sees their own Home here instead, MemberHomePage (board A01, user story 1.1;
  * until 25 Nov 2026 they were sent to /hub, TRIAL-WALL, 23 Nov 2026). Its code loads only for them.
  * Who shows it: the router for "/". What it calls: useWebsiteContent for the home page and the
- * questions, HomeShelves and the four bands; the shared footer follows (NIGHT-2).
+ * questions, the Landing* blocks and the two shelves; the shared footer follows (NIGHT-2).
  */
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { lazy, Suspense } from 'react';
 import { Link } from 'react-router';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
-import { useSession } from '@/features/auth/hooks/useSession';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { brand } from '@/config/brand';
+import { useSession } from '@/features/auth/hooks/useSession';
 import {
   homePageContentSchema,
   questionContentSchema,
@@ -34,22 +35,21 @@ import {
 
 import { useWebsiteContent, type ParsedEntry } from '../hooks/useWebsiteContent';
 import { withBrand } from '../lib/brandText';
-import { hasBand } from '../lib/homeBands';
 
-import { AppsBand } from './AppsBand';
-import { CommunityBand } from './CommunityBand';
-import { FirstStoryBand } from './FirstStoryBand';
-import { HomeHero } from './HomeHero';
-import { HomeShelves } from './HomeShelves';
+import { CompletedShelf, HomeShelves, TrendingShelf } from './HomeShelves';
+import { LandingFacts } from './landing/LandingFacts';
+import { LandingHero } from './landing/LandingHero';
+import { LandingStay } from './landing/LandingStay';
+import { LandingSteps } from './landing/LandingSteps';
+import { LandingStoryParts } from './landing/LandingStoryParts';
 import { QuestionList } from './QuestionList';
 import { QuestionsStructuredData } from './QuestionsStructuredData';
-import { homeQuestionsAnchor, SafetySection } from './SafetySection';
-import { WhyWriteSection } from './WhyWriteSection';
-import { WriteBand } from './WriteBand';
+
+/** Where the questions sit on the page, for links that jump straight to them. */
+const homeQuestionsAnchor = 'questions';
 
 /**
- * The questions marked for the home page (S1-E11-12). The same cached request serves the safety
- * row's link and the questions section, so the browser asks once.
+ * The questions marked for the home page (S1-E11-12), for "Before you join".
  *
  * @returns the questions, in their order; empty while loading or when none is marked
  */
@@ -58,32 +58,35 @@ function useHomeQuestions(): ParsedEntry<QuestionContent>[] {
   return entries.filter((entry) => entry.content.showOn !== 'help');
 }
 
-/** Where "Something else?" points, under the questions heading (board Website-Home). */
+/** The two links under "Before you join", after the line with the address (board A02). */
 const moreHelpLinks = [
-  { href: '/contact', labelKey: 'website.moreHelp.contact' },
-  { href: '/legal/guidelines', labelKey: 'website.moreHelp.guidelines' },
+  { href: '/help', labelKey: 'website.moreHelp.help' },
   { href: '/report', labelKey: 'website.moreHelp.report' },
 ] as const;
 
 /**
- * "Something else?" and three links, under the questions heading. They are navigation, like the
- * footer, so their words are interface text rather than CMS text (G5b).
+ * Where to go when the questions don't answer it: the support address, Help and the report form
+ * for people without an account. They are navigation, like the footer, so their words are
+ * interface text rather than CMS text (G5b); the address comes from the brand settings.
  *
- * @returns the lead line and the links
+ * @returns the line and the links
  */
 function MoreHelpLinks() {
   const { t } = useTranslation();
   return (
-    <nav aria-labelledby="more-help-lead" className="flex flex-col gap-1">
-      <p id="more-help-lead" className="m-0 text-ink-muted">
-        {t('website.moreHelp.lead')}
+    <nav aria-label={t('website.moreHelp.label')} className="flex flex-col gap-2">
+      <p className="m-0 text-ink">
+        {t('website.moreHelp.anythingElse')}{' '}
+        <a href={`mailto:${brand.contactEmail}`} className="font-semibold text-link">
+          {brand.contactEmail}
+        </a>
       </p>
       <ul className="m-0 flex list-none flex-col p-0">
         {moreHelpLinks.map((link) => (
           <li key={link.href}>
             <Link
               to={link.href}
-              className="inline-flex min-h-11 items-center font-semibold text-ink-heading underline-offset-4 hover:underline"
+              className="inline-flex min-h-11 items-center font-semibold text-link underline-offset-4 hover:underline"
             >
               {t(link.labelKey)}
             </Link>
@@ -95,7 +98,7 @@ function MoreHelpLinks() {
 }
 
 /**
- * The questions shown on the home page, under the page's own heading.
+ * "Before you join": the questions marked for the home page, under the page's own heading.
  *
  * @returns the section, or nothing when no question is marked for the home page
  */
@@ -106,7 +109,6 @@ function HomeQuestions({
   page: HomePageContent;
   questions: ParsedEntry<QuestionContent>[];
 }) {
-  const { t } = useTranslation();
   if (questions.length === 0) return null;
   return (
     <section
@@ -114,9 +116,8 @@ function HomeQuestions({
       aria-labelledby="questions-heading"
       className="grid scroll-mt-6 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12"
     >
-      {/* The heading and "Something else?" on one side, the questions on the other (board). */}
+      {/* The heading and where else to ask on one side, the questions on the other (board). */}
       <div className="flex flex-col gap-4">
-        <Eyebrow>{t('website.questionsEyebrow')}</Eyebrow>
         <h2 id="questions-heading" className="m-0 type-title text-ink-heading">
           {withBrand(page.questionsHeading)}
         </h2>
@@ -129,43 +130,37 @@ function HomeQuestions({
 }
 
 /**
- * The four bands lower down, each only when staff gave it a heading (LOOK-3).
+ * The blocks above Trending: "Everything a story needs", when staff filled it in.
  *
- * @returns the bands
+ * @returns the block, or nothing
  */
-function HomeBands({ page, language }: { page: HomePageContent; language: string }) {
-  return (
-    <>
-      {hasBand(page.writeBand) && <WriteBand band={page.writeBand} language={language} />}
-      {hasBand(page.communityBand) && (
-        <CommunityBand band={page.communityBand} language={language} />
-      )}
-      {hasBand(page.firstStoryBand) && (
-        <FirstStoryBand band={page.firstStoryBand} language={language} />
-      )}
-      {hasBand(page.appsBand) && <AppsBand band={page.appsBand} language={language} />}
-    </>
-  );
+function StoryPartsBlock({ page, language }: { page: HomePageContent; language: string }) {
+  if (page.storyParts === undefined || page.storyParts.heading.trim() === '') return null;
+  return <LandingStoryParts parts={page.storyParts} language={language} />;
 }
 
 /**
- * The CMS sections, once the home page has arrived.
+ * The CMS sections, once the home page has arrived, in the landing's order.
  *
- * @returns the hero and the sections around the shelves
+ * @returns the hero, the blocks and the rows
  */
 function HomeSections({ entry }: { entry: ParsedEntry<HomePageContent> }) {
   const { content: page, languageCode } = entry;
   const questions = useHomeQuestions();
+  // A block whose heading is empty is left out, so a half-written page never shows a gap.
+  const steps = page.steps?.heading.trim() === '' ? undefined : page.steps;
+  const stay = page.stay?.heading.trim() === '' ? undefined : page.stay;
   return (
     <>
-      <HomeHero page={page} language={languageCode} />
-      {/* "Why write here" and its quiet safety row sit close together, as on the board. */}
-      <div className="flex flex-col gap-6">
-        <WhyWriteSection page={page} language={languageCode} />
-        <SafetySection page={page} language={languageCode} hasQuestions={questions.length > 0} />
-      </div>
-      <HomeShelves />
-      <HomeBands page={page} language={languageCode} />
+      <LandingHero page={page} language={languageCode} />
+      <LandingFacts facts={page.factsLine} language={languageCode} />
+      <StoryPartsBlock page={page} language={languageCode} />
+      <TrendingShelf />
+      {steps !== undefined && <LandingSteps steps={steps} language={languageCode} />}
+      <CompletedShelf />
+      {stay !== undefined && (
+        <LandingStay stay={stay} parts={page.storyParts} language={languageCode} />
+      )}
       <HomeQuestions page={page} questions={questions} />
     </>
   );
@@ -221,15 +216,13 @@ function PublicHomePage() {
   const { entries, readFailed } = useWebsiteContent('home_page', homePageContentSchema);
   const homePage = entries.find((entry) => entry.entryKey === 'home');
   return (
-    <PageContainer className="tmc-rise flex flex-col gap-12 pt-12 pb-16">
+    <PageContainer className="tmc-rise flex flex-col gap-16 pb-16">
       <title>{homeDocumentTitle(homePage?.content.search?.title ?? '', t)}</title>
       {homePage !== undefined && <HomeSections entry={homePage} />}
       {homePage === undefined && readFailed && (
         <>
           {/* No copy at all: say so plainly, and still show the stories. */}
-          <h1 className="m-0 font-heading type-display font-bold text-ink-heading">
-            {t('home.welcome')}
-          </h1>
+          <h1 className="m-0 pt-12 type-display text-ink-heading">{t('home.welcome')}</h1>
           <Notice tone="error">{t('website.readFailed')}</Notice>
           <HomeShelves />
         </>

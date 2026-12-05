@@ -1,15 +1,17 @@
 /**
- * HomeShelves: the home page's rows (story S1-E5-08, bundle LOOK-3; board Website-Home):
- * "Trending this week" with genre chips that narrow the row and "Completed stories". "New and
- * rising writers" left the rows on 23 Nov 2026 (CALM-9, board A01): it now sits in the "Start
- * your first story" band, and on a member's home (/hub) in the Tools band.
+ * HomeShelves: the two rows of stories on the landing page (story S1-E5-08; NEWLOOK-3b, board
+ * A02) and on a member's Home (NEWLOOK-3a, board A01): "Trending this week" and "Completed
+ * stories". The landing places them apart, Trending after "Everything a story needs" and
+ * Completed after "Start in 3 steps" (Robert, 4 Dec 2026, 12:52 UTC), so each row is exported on
+ * its own. Since the new look the rows have no eyebrow (Robert: "not every section needs an
+ * eyebrow"). Trending's genre chips stay on a member's Home, where board A01 draws them under the
+ * row; the landing draws none.
  *
  * The rows are the shared Discover shelves, which already keep to ratings, blocks and removed
  * content (S1-E5-01) and end with "View more" (S1-E5-09, CLAUDE.md rule 20). The chips are one
- * radio group: "Every genre" or one category, under the row as board A01 draws them (Robert's
- * review of 25 Nov 2026; the copy rule allows no "All"); the row keeps its stories while the next
- * ones load, so the chips never move. Titles are interface text.
- * Who shows it: WebsiteHomePage. What it calls: DiscoverShelf, ChoiceChips.
+ * radio group: "Every genre" or one category (the copy rule allows no "All"); the row keeps its
+ * stories while the next ones load, so the chips never move. Titles are interface text.
+ * Who shows it: WebsiteHomePage and MemberHomePage. What it calls: DiscoverShelf, ChoiceChips.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -30,15 +32,23 @@ const allGenres = '';
  * @returns the request
  */
 function shelfRequest(kind: ListRequest['kind'], categorySlug: string | null = null): ListRequest {
-  return { kind, key: null, categorySlug, completion: null, languageCode: null, sortOrder: null };
+  return {
+    kind,
+    key: null,
+    categorySlug,
+    completion: null,
+    languageCode: null,
+    sortOrder: null,
+  };
 }
 
 /**
- * Trending this week, with its genre chips.
+ * Trending this week, with the genre chips under it when asked for.
  *
+ * @param props.withGenreChips - true on a member's Home (board A01), false on the landing
  * @returns the shelf
  */
-function TrendingShelf() {
+export function TrendingShelf({ withGenreChips = false }: { withGenreChips?: boolean }) {
   const { t } = useTranslation();
   const { categories } = useStoryCategories();
   const [genre, setGenre] = useState(allGenres);
@@ -50,45 +60,57 @@ function TrendingShelf() {
       label: t(`categories.${category.slug}`, { ns: 'writing' }),
     })),
   ];
+  const showChips = withGenreChips && categories.length > 0;
   // Step 2: the row for the chosen genre; an empty genre says so instead of vanishing.
   return (
     <DiscoverShelf
       anchorId="trending"
-      eyebrow={t('website.trendingEyebrow')}
       title={t('website.trending')}
       request={shelfRequest('popular', genre === allGenres ? null : genre)}
       emptyNote={t('website.noTrending')}
       toolbarPlacement="below"
       toolbar={
-        categories.length === 0 ? undefined : (
+        showChips ? (
           <ChoiceChips
             label={t('website.genreChips')}
             options={options}
             value={genre}
             onChange={setGenre}
           />
-        )
+        ) : undefined
       }
     />
   );
 }
 
 /**
- * Renders the rows.
+ * Completed stories.
  *
- * @returns the shelves
+ * @returns the shelf
  */
-export function HomeShelves() {
+export function CompletedShelf() {
   const { t } = useTranslation();
   return (
+    <DiscoverShelf
+      anchorId="completed"
+      title={t('website.completed')}
+      request={shelfRequest('completed')}
+    />
+  );
+}
+
+/**
+ * Both rows together: on a member's Home with the genre chips, and on the landing when it
+ * couldn't load its words, so the stories still show.
+ *
+ * @param props.withGenreChips - true on a member's Home
+ * @returns the shelves
+ */
+export function HomeShelves({ withGenreChips = false }: { withGenreChips?: boolean }) {
+  return (
     <>
-      <TrendingShelf />
-      <DiscoverShelf
-        anchorId="completed"
-        eyebrow={t('website.completedEyebrow')}
-        title={t('website.completed')}
-        request={shelfRequest('completed')}
-      />
+      <TrendingShelf withGenreChips={withGenreChips} />
+      <CompletedShelf />
     </>
   );
 }

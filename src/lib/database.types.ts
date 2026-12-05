@@ -15157,10 +15157,13 @@ export type Database = {
       cms_guide_problems: { Args: { body: Json }; Returns: string[] };
       cms_guide_steps_problems: { Args: { steps: Json }; Returns: string[] };
       cms_home_page_problems: { Args: { page: Json }; Returns: string[] };
+      cms_home_retired_problems: { Args: { page: Json }; Returns: string[] };
       cms_is_fully_translated: {
         Args: { english_page: Json; translation: Json };
         Returns: boolean;
       };
+      cms_landing_lists_problems: { Args: { page: Json }; Returns: string[] };
+      cms_landing_parts_problems: { Args: { parts: Json }; Returns: string[] };
       cms_link_problems: {
         Args: { field_name: string; markdown: string; market: string };
         Returns: string[];
@@ -15198,6 +15201,10 @@ export type Database = {
           isOneToOne: false;
           isSetofReturn: true;
         };
+      };
+      cms_optional_group_problems: {
+        Args: { field_names: string[]; field_values: string[]; longest: number[] };
+        Returns: string[];
       };
       cms_search_problems: { Args: { search: Json }; Returns: string[] };
       cms_text_problem: {
@@ -16475,6 +16482,14 @@ export type Database = {
       landing_page_pictures: { Args: { content: Json }; Returns: Json };
       landing_page_problems: { Args: { content: Json; page_type: string }; Returns: string[] };
       landing_page_slug_problem: { Args: { wanted_slug: string }; Returns: string };
+      landing_paragraphs: {
+        Args: { chapter_body: string };
+        Returns: {
+          passage: string;
+          place: number;
+        }[];
+      };
+      landing_passage: { Args: { skip_slug?: string; wanted_language?: string }; Returns: Json };
       landing_picture_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
       landing_picture_upload_allowed: { Args: { object_name: string }; Returns: boolean };
       landing_reminder_json: { Args: { content: Json; target_page_id: string }; Returns: Json };

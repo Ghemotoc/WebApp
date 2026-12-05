@@ -159,23 +159,31 @@ describe('websiteHeadFrom', () => {
 });
 
 describe('visibleWordsOf', () => {
-  it('gives the home page’s headline, introduction, points and reasons, never the search fields', () => {
+  it('gives the home page’s headline and the words of its blocks, never the search fields', () => {
     const words = visibleWordsOf('home_page', {
       headlineFirst: 'Write stories.',
       headlineSecond: 'Get read.',
       lede: 'Post stories one chapter at a time.',
-      points: ['You keep your rights', '', 'Free to read and write'],
-      whyHeading: 'You own your work.',
-      whyCards: [{ title: 'No tracking ads', body: 'Banners match the page.' }, 'not a card'],
+      heroNote: 'Free to read and write.',
+      points: ['A retired point the page no longer shows'],
+      storyParts: { heading: 'Everything a story needs', lede: '' },
+      steps: {
+        heading: 'Start in 3 steps',
+        items: [{ title: 'Join free', body: 'An email and a pen name.' }, 'not a step'],
+      },
+      stay: { heading: 'Why readers and writers stay', cards: [{ title: 'Kind notes', body: '' }] },
       search: { title: 'Search title', description: 'Search description' },
     });
     expect(words).toEqual({
       heading: 'Write stories. Get read.',
       paragraphs: [
         'Post stories one chapter at a time.',
-        'You keep your rights. Free to read and write',
-        'You own your work.',
-        'No tracking ads. Banners match the page.',
+        'Free to read and write.',
+        'Everything a story needs',
+        'Start in 3 steps',
+        'Join free. An email and a pen name.',
+        'Why readers and writers stay',
+        'Kind notes',
       ],
     });
   });

@@ -1,12 +1,12 @@
 /**
- * HomeCommentCard: one real reader comment on the home page's cover wall (bundle GAPS-13; story
- * S1-E5-13; board Website-Home, "A paragraph comment, the way readers talk to writers here").
+ * HomeCommentCard: one real reader comment beside the landing's passage (bundle GAPS-13; story
+ * S1-E5-13; since NEWLOOK-3b the board A02 note at the passage panel's bottom left).
  *
  * Shows who wrote it, the paragraph it was left on, the comment and the story and chapter. It
  * is a comment staff picked and whose reader agreed to show it here; the database decides which
  * one (home_comment_card(): adults only, public stories rated All ages or 13+, never a spoiler)
  * and the card stays away when there is none or the read fails.
- * Who shows it: HeroCollage, at the wall's bottom left. What it calls: useHomeComment,
+ * Who shows it: LandingPassagePanel. What it calls: useHomeComment,
  * PersonAvatar and HomeCommentWords (the comment's words, sanitised, never with a link).
  */
 import { useTranslation } from 'react-i18next';
@@ -17,24 +17,15 @@ import { useHomeComment } from '../hooks/useHomeComment';
 
 import { HomeCommentWords } from './HomeCommentWords';
 
-/** Where the card goes: over the wall's bottom left corner, or in the page's flow under it. */
-const placementClasses = {
-  onWall: 'absolute bottom-2 left-0 z-10',
-  underWall: 'relative mt-6',
-} as const;
-
-/** What the card needs. */
-interface HomeCommentCardProps {
-  placement: keyof typeof placementClasses;
-}
-
 /**
  * Renders the card.
  *
- * @param props.placement - onWall for a wall of two rows, underWall for a single row
+ * It sits under the passage in the panel's flow; from 1024 px it hangs 24 px out of the panel's
+ * bottom left corner, as the board's note does, without covering the passage's words.
+ *
  * @returns the card, or nothing without a comment to show
  */
-export function HomeCommentCard({ placement }: HomeCommentCardProps) {
+export function HomeCommentCard() {
   const { t } = useTranslation();
   const { comment } = useHomeComment();
   if (comment === null) return null;
@@ -44,9 +35,9 @@ export function HomeCommentCard({ placement }: HomeCommentCardProps) {
       ? t('website.homeComment.commented')
       : t('website.homeComment.onParagraph', { number: comment.paragraphNumber });
   return (
-    <figcaption
+    <aside
       aria-label={t('website.homeComment.label')}
-      className={`${placementClasses[placement]} flex w-[290px] max-w-[70%] rotate-2 flex-col gap-2 rounded-card border border-border bg-surface-solid px-4 py-4 shadow-[0_24px_44px_-20px_rgba(38,20,46,0.45)]`}
+      className="z-10 flex max-w-[320px] flex-col gap-2 rounded-card border border-hairline bg-paper p-4 shadow-popover lg:-mb-16 lg:-ml-16"
     >
       <div className="flex min-w-0 items-center gap-3">
         <PersonAvatar name={comment.displayName} handle={comment.handle} size="small" />
@@ -64,6 +55,6 @@ export function HomeCommentCard({ placement }: HomeCommentCardProps) {
           position: comment.chapterPosition,
         })}
       </p>
-    </figcaption>
+    </aside>
   );
 }
