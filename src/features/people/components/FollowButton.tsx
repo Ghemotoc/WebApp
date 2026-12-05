@@ -31,6 +31,8 @@ export interface FollowButtonProps {
   target: FollowTarget;
   /** The writer's name or the story's title, for the accessible name. */
   targetLabel: string;
+  /** The button's height: 44 px by default, 36 px for a small one in a card (board A03). */
+  size?: 'md' | 'small';
 }
 
 /**
@@ -55,7 +57,7 @@ function buttonTextKey(target: FollowTarget, isFollowing: boolean): string {
  *
  * @returns the control and, after a failed toggle, why it failed
  */
-export function FollowButton({ target, targetLabel }: FollowButtonProps) {
+export function FollowButton({ target, targetLabel, size = 'md' }: FollowButtonProps) {
   const { t } = usePeopleTranslation();
   const follow = useFollow(target);
   const { offerUndo } = useUndo();
@@ -95,6 +97,7 @@ export function FollowButton({ target, targetLabel }: FollowButtonProps) {
           so Follow stays quiet beside a page's one main button (canvas v38; CALM-1b). */}
       <Button
         variant="secondary"
+        size={size}
         aria-pressed={isFollowing}
         disabled={follow.isSaving}
         onClick={() => void press()}

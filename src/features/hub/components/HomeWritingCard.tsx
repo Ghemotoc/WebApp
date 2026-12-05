@@ -1,14 +1,18 @@
 /**
  * HomeWritingCard: the yellow Writing card at the top of Home's side column (NEWLOOK-3, board A01
- * of the website new look: "WRITING", "Under the Lift, chapter 4", "Draft · 1,240 words", a
- * full-width "Keep writing" and "Also in drafts: …" under it).
+ * of the website new look: "WRITING", "Under the Lift, chapter 4", "Draft · 1,240 words · 3 readers
+ * waiting", a full-width "Keep writing" and "Also in drafts: …" under it; also on the Writers' hub,
+ * board A03).
  *
  * It shows the chapter the writer saved last (my_discover_cards()) and opens it in the editor.
  * The writer's other live stories follow as plain links under "Also in drafts", at most two, each
  * with its state in words (Scheduled, Draft, Private and so on). A writer with nothing in progress
  * gets one line and "Start a story". The button is the plum quiet fill, not raspberry, because the
  * page's one main button is the New chapter block's (one raspberry button a view, NEWLOOK-1a).
- * Who shows it: MemberHomePage. What it calls: useDiscoverCards, useMyStories and liveOwnStories.
+ * "Readers waiting" counts readers who finished the story's last live chapter (NEWLOOK-3c); from 1 to
+ * 4 it reads "fewer than 5 readers waiting" (S1-E3-07 criterion 2), and with none it is left out.
+ * Who shows it: MemberHomePage and WritersHubPage. What it calls: useDiscoverCards, useMyStories,
+ * liveOwnStories and useReadersWaiting.
  */
 import { Fragment } from 'react';
 import { Link } from 'react-router';
@@ -21,6 +25,7 @@ import type { MyStory } from '@/features/writing/api/stories';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
 import { chapterPhrase } from '@/lib/chapter-kinds';
 
+import { useReadersWaiting } from '../hooks/useReadersWaiting';
 import { useHubTranslation } from '../registerHubTranslations';
 
 type Translate = ReturnType<typeof useHubTranslation>['t'];
@@ -61,6 +66,27 @@ function draftTitle(draft: DraftCardData, t: Translate): string {
 }
 
 /**
+ * "Draft · 1,240 words · 3 readers waiting": the chapter's words and, when there are any, the
+ * readers who finished the story's last chapter.
+ *
+ * @param props.draft - the chapter saved last
+ * @returns the line
+ */
+function DraftLine({ draft }: { draft: DraftCardData }) {
+  const { t, i18n } = useHubTranslation();
+  const waiting = useReadersWaiting(draft.storySlug);
+  const words = new Intl.NumberFormat(i18n.language).format(draft.wordCount);
+  const parts = [t('hub.home.writing.words', { count: draft.wordCount, words })];
+  // Only a real count above 0, or the hidden "fewer than 5", adds the readers.
+  if (waiting.kind === 'count' && waiting.count > 0) {
+    const shown = new Intl.NumberFormat(i18n.language).format(waiting.count);
+    parts.push(t('hub.home.writing.readersWaiting', { count: waiting.count, readers: shown }));
+  }
+  if (waiting.kind === 'fewerThanFive') parts.push(t('hub.home.writing.readersWaitingFew'));
+  return <p className="m-0 text-on-card">{parts.join(' · ')}</p>;
+}
+
+/**
  * "Also in drafts: Notes for a Winter Choir, scheduled, and Room 12, private."
  *
  * @param props.stories - the other stories, at most two
@@ -94,7 +120,7 @@ function AlsoInDrafts({ stories }: { stories: MyStory[] }) {
  * @returns the card, or nothing while the writer's stories load
  */
 export function HomeWritingCard() {
-  const { t, i18n } = useHubTranslation();
+  const { t } = useHubTranslation();
   const { stories, isKnown } = useMyStories();
   const { cards } = useDiscoverCards();
   if (!isKnown) return null;
@@ -103,7 +129,6 @@ export function HomeWritingCard() {
   const others = liveOwnStories(stories)
     .filter((story) => story.slug !== draft?.storySlug)
     .slice(0, alsoLimit);
-  const words = new Intl.NumberFormat(i18n.language).format(draft === null ? 0 : draft.wordCount);
   return (
     <section
       aria-labelledby="home-writing"
@@ -127,9 +152,7 @@ export function HomeWritingCard() {
           <h2 id="home-writing" className="m-0 type-subheading break-words text-on-card">
             {draftTitle(draft, t)}
           </h2>
-          <p className="m-0 text-on-card">
-            {t('hub.home.writing.words', { count: draft.wordCount, words })}
-          </p>
+          <DraftLine draft={draft} />
           <Link
             to={`/write/s/${encodeURIComponent(draft.storySlug)}/c/${draft.chapterCode}`}
             className={buttonClassName({ variant: 'plum' }, 'w-full')}

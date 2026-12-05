@@ -4,12 +4,14 @@
  *
  * Who calls it: hooks/useHubSpotlight.ts (the hub) and hooks/useStaffSpotlights.ts (the staff
  * page at /staff/hub).
- * What it calls next (migration gaps12e_writer_spotlights):
- * - writers_hub_spotlight(): this week's pick, only once the writer agreed;
+ * What it calls next (migration gaps12e_writer_spotlights; NEWLOOK-3c added the interview link):
+ * - writers_hub_spotlight(): this week's pick, only once the writer agreed, with their main
+ *   category, number of live stories and interview link (board A03);
  * - my_writer_spotlights() and answer_writer_spotlight(): the picked writer's invitations and
  *   their answer, which they can change until the week ends;
- * - admin_writer_spotlights(), admin_invite_writer_spotlight() and
- *   admin_delete_writer_spotlight(), which check the contests area and write the audit log.
+ * - admin_writer_spotlights(), admin_invite_writer_spotlight(),
+ *   admin_set_writer_spotlight_interview() and admin_delete_writer_spotlight(), which check the
+ *   contests area and write the audit log.
  */
 import type { AppSupabaseClient } from '@/lib/supabase';
 
@@ -25,11 +27,23 @@ export interface HubSpotlight {
   /** Staff's line on why, in each language. */
   reasonRo: string;
   reasonEn: string;
+  /** The interview staff linked ("Read the interview"), or null when there is none. */
+  interviewUrl: string | null;
 }
+
+/** The categories a story can be in (the category slugs; Settings › Categories). */
+export const spotlightCategories = ['fiction', 'poetry', 'nonfiction_essays', 'plays'] as const;
+
+/** One of those categories. */
+export type SpotlightCategory = (typeof spotlightCategories)[number];
 
 /** The hub's card: the writer, and whether the reader is that writer (no Follow then). */
 export interface HubSpotlightCard extends HubSpotlight {
   isMe: boolean;
+  /** The category most of their live stories are in, or null for none this version knows. */
+  category: SpotlightCategory | null;
+  /** How many live stories they have ("Poetry · 3 stories"). */
+  storyCount: number;
 }
 
 /** One of the caller's own invitations. */
@@ -61,6 +75,21 @@ export interface SpotlightDraft {
 /** The longest the line may be; the database checks the same limit. */
 export const spotlightReasonLimit = 300;
 
+/** The longest interview link the database keeps (NEWLOOK-3c). */
+export const interviewLinkLimit = 500;
+
+/**
+ * Whether a typed interview link can be saved: empty (to take it off) or an https address of at
+ * most 500 characters, the same rule the database checks.
+ *
+ * @param link - what staff typed, trimmed
+ * @returns true when it can be saved
+ */
+export function isInterviewLinkValid(link: string): boolean {
+  if (link === '') return true;
+  return /^https:\/\/\S+$/.test(link) && link.length <= interviewLinkLimit;
+}
+
 /**
  * Reads an answer the database sent, falling back to "waiting" for a word this version doesn't
  * know, so an unknown answer never shows a writer who hasn't agreed.
@@ -70,6 +99,18 @@ export const spotlightReasonLimit = 300;
  */
 export function spotlightAnswerFrom(answer: string): SpotlightAnswer {
   return answer === 'agreed' || answer === 'declined' ? answer : 'waiting';
+}
+
+/**
+ * Reads a category slug the database sent; a slug this version doesn't know is left out rather
+ * than shown raw.
+ *
+ * @param slug - the database's slug, or null
+ * @returns the category, or null
+ */
+export function spotlightCategoryFrom(slug: string | null): SpotlightCategory | null {
+  const known = spotlightCategories.find((category) => category === slug);
+  return known ?? null;
 }
 
 /**
@@ -92,6 +133,11 @@ export async function fetchHubSpotlight(
     reasonRo: row.reason_ro,
     reasonEn: row.reason_en,
     isMe: row.is_me,
+    // The generated type can't tell these may be null; the database sends null for a writer
+    // with no live story and a pick with no interview.
+    category: spotlightCategoryFrom(row.category_slug),
+    storyCount: row.story_count,
+    interviewUrl: row.interview_url as string | null,
   };
 }
 
@@ -153,6 +199,7 @@ export async function fetchStaffSpotlights(client: AppSupabaseClient): Promise<S
     reasonRo: row.reason_ro,
     reasonEn: row.reason_en,
     answer: spotlightAnswerFrom(row.answer),
+    interviewUrl: row.interview_url as string | null,
   }));
 }
 
@@ -176,6 +223,26 @@ export async function inviteSpotlight(
   });
   if (error !== null) throw hubStaffErrorFrom(error);
   return data;
+}
+
+/**
+ * Adds, changes or clears the "Read the interview" link of a pick. Logged.
+ *
+ * @param client - the shared Supabase client
+ * @param spotlightId - the pick
+ * @param link - an https address, or an empty text to clear it
+ * @throws HubStaffError (bad_link for an address that isn't https or is too long)
+ */
+export async function setSpotlightInterview(
+  client: AppSupabaseClient,
+  spotlightId: string,
+  link: string,
+): Promise<void> {
+  const { error } = await client.rpc('admin_set_writer_spotlight_interview', {
+    spotlight_id: spotlightId,
+    link,
+  });
+  if (error !== null) throw hubStaffErrorFrom(error);
 }
 
 /**

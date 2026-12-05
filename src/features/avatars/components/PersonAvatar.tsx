@@ -33,6 +33,8 @@ const sizeClasses = {
   /** 40 px: the writer in About this story at the end of a chapter (WIDE-4, board B18). */
   about: 'size-10 type-body',
   xlarge: 'size-12 type-long',
+  /** 56 px: the writer of the week on the Writers' hub (board A03, kit .av.l, NEWLOOK-3c). */
+  spotlight: 'size-14 type-subheading',
 } as const;
 
 /** What the avatar needs. */
@@ -44,7 +46,8 @@ export interface PersonAvatarProps {
   /**
    * small 32 px (comments and replies), medium 36 px (lists, posts, notification rows),
    * large 36 px (the account button and chats, kept apart so the bars can change on their own),
-   * xlarge 48 px (Writers to follow cards, LOOK-4c, until their page is redrawn in CALM-7).
+   * xlarge 48 px (Writers to follow cards, LOOK-4c, until their page is redrawn in CALM-7),
+   * spotlight 56 px (the writer of the week, board A03).
    */
   size?: keyof typeof sizeClasses;
 }

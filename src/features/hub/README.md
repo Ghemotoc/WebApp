@@ -19,11 +19,12 @@ The signed-in Home at `/` (`MemberHomePage`, shown by WebsiteHomePage), the Writ
 - `components/HubSpotlight.tsx` and `HubSpotlightInvitations.tsx` (GAPS-12e): "Writer of the week": the writer staff picked, with staff's line and Follow, shown only once the writer agreed; and the picked writer's own invitation with Agree, Decline and "Take the card down".
 - `components/ResourcesPage.tsx` and `ResourcesLinkList.tsx`: writers' rights, every how-to guide and More help (help centre, guidelines, contact, privacy and terms).
 - `api/hubContests.ts` and `hooks/useHubContests.ts`: `writers_hub_contests()`.
-- `api/hubWeek.ts` and `hooks/useHubWeek.ts`: `my_week_numbers()`, which counts only the caller's own activity.
+- `api/hubWeek.ts` and `hooks/useHubWeek.ts`: `my_week_numbers()`, which counts only the caller's own activity (with notes on paragraphs and the followers total since NEWLOOK-3c).
+- `api/readersWaiting.ts` and `hooks/useReadersWaiting.ts`: `my_story_readers_waiting()`, the "readers waiting" on the yellow writing card (NEWLOOK-3c).
 - `api/hubPath.ts`, `hooks/useLearningPath.ts`, `hooks/useStaffLearningPath.ts` and `lib/learningPath.ts`: `writers_hub_learning_path()`, `mark_learning_step()` and `admin_save_learning_step()`.
 - `api/hubPrompts.ts`, `hooks/useHubPrompts.ts` and `hooks/useStaffPrompts.ts`: `writers_hub_prompts()`, `start_story_from_prompt()`, the `writing_prompts` table for staff, `admin_save_writing_prompt()` and `admin_delete_writing_prompt()`.
 - `api/hubCalls.ts`, `hooks/useHubCalls.ts` and `hooks/useStaffCalls.ts`: `writers_hub_calls()`, the `submission_calls` table for staff, `admin_save_submission_call()` and `admin_delete_submission_call()`. `api/hubStaffErrors.ts` turns a refused staff change into the message to show.
-- `api/hubSpotlight.ts`, `hooks/useHubSpotlight.ts` and `hooks/useStaffSpotlights.ts`: `writers_hub_spotlight()`, `my_writer_spotlights()`, `answer_writer_spotlight()`, `admin_writer_spotlights()`, `admin_invite_writer_spotlight()` and `admin_delete_writer_spotlight()`.
+- `api/hubSpotlight.ts`, `hooks/useHubSpotlight.ts` and `hooks/useStaffSpotlights.ts`: `writers_hub_spotlight()`, `my_writer_spotlights()`, `answer_writer_spotlight()`, `admin_writer_spotlights()`, `admin_invite_writer_spotlight()`, `admin_delete_writer_spotlight()` and `admin_set_writer_spotlight_interview()` (the interview link, `staff/SpotlightInterviewForm.tsx`, NEWLOOK-3c); `components/SpotlightActions.tsx` draws Read the interview and Follow.
 - `hooks/useHomeAddress.ts`: where the logo leads (`/hub` signed in, `/` signed out); used by `TopBar` and `PhoneHeader`.
 - `lib/hubDates.ts`: the day in the hero and the days left on a contest, in Romanian time.
 - `lib/howToGuides.ts`: picks the how-to help pages for the Resources page.

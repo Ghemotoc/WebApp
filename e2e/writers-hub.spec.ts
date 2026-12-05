@@ -200,14 +200,24 @@ test.describe('the Writers’ hub and Resources (G9a)', () => {
     await page.goto('/hub');
     const week = page.getByRole('region', { name: 'Săptămâna aceasta' });
     await expect(week).toBeVisible();
-    // The seed writer reads in Romanian. Each label sits beside a number, or beside "fewer than
-    // 5" when it comes from under 5 people.
-    // The labels are board A03's (HUBMATCH-3); new followers carry a plus sign ("+9").
-    for (const label of ['Capitole publicate', 'Lecturi noi', 'Comentarii', 'Urmăritori']) {
-      const row = week.locator('div', { has: page.getByText(label, { exact: true }) }).last();
-      await expect(row.locator('dd').first()).toHaveText(/^(\+?\d[\d,.]*|mai puțin de 5)$/);
+    // The seed writer reads in Romanian. Each number sits over its words, or "fewer than 5" when
+    // it comes from under 5 people. The words are board A03's (NEWLOOK-3c): notes and followers
+    // may carry a second count ("comentarii, 18 pe paragrafe", "urmăritori, 147 în total");
+    // new followers carry a plus sign ("+9").
+    const labels = [
+      /^capitole publicate$/,
+      /^lecturi noi$/,
+      /^comentarii(, .+ pe paragrafe)?$/,
+      /^urmăritori(, .+ în total)?$/,
+    ];
+    const terms = week.locator('dt');
+    await expect(terms).toHaveCount(labels.length);
+    for (const [index, label] of labels.entries()) {
+      await expect(terms.nth(index)).toHaveText(label);
+      await expect(week.locator('dd').nth(index)).toHaveText(/^(\+?\d[\d,.]*|mai puțin de 5)$/);
     }
-    await expect(week.getByText('în ultimele 7 zile')).toBeVisible();
+    // Board A03 has no "in the last 7 days" line any more.
+    await expect(week.getByText('în ultimele 7 zile')).toHaveCount(0);
     await expect(week.getByRole('link', { name: 'Toate cifrele' })).toHaveAttribute(
       'href',
       '/write',

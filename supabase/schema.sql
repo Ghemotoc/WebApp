@@ -12976,6 +12976,50 @@ COMMENT ON FUNCTION "public"."admin_set_writer_follow_picks"("handles" "text"[],
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_set_writer_spotlight_interview"("spotlight_id" "uuid", "link" "text") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  cleaned text := nullif(btrim(coalesce(link, '')), '');
+  previous_row public.writer_spotlights;
+  saved public.writer_spotlights;
+begin
+  -- Step 1: staff with the contests area only (the server decides, architecture 1.8.1).
+  if not public.staff_may('contests', 'act') then
+    raise exception 'Only contest staff can change the writer of the week.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: a link must be a secure web address; the table's check says the same.
+  if cleaned is not null and (cleaned !~ '^https://[^\s]+$' or char_length(cleaned) > 500) then
+    raise exception 'The interview link must start with https:// and be at most 500 characters.'
+      using errcode = 'check_violation', hint = 'bad_link';
+  end if;
+  -- Step 3: the pick, if it is still there.
+  select * into previous_row from public.writer_spotlights
+  where writer_spotlights.id = spotlight_id and writer_spotlights.deleted_at is null;
+  if previous_row.id is null then
+    return false;
+  end if;
+  update public.writer_spotlights
+  set interview_url = cleaned, updated_by_user_id = (select auth.uid()), updated_at = now()
+  where writer_spotlights.id = previous_row.id
+  returning * into saved;
+  -- Step 4: the audit log, in the same transaction, with the link before and after.
+  perform public.log_staff_action('writer_spotlight.interview', 'writer_spotlights', saved.id::text, saved.user_id,
+    null, jsonb_build_object('interview_url', previous_row.interview_url),
+    jsonb_build_object('interview_url', saved.interview_url));
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_set_writer_spotlight_interview"("spotlight_id" "uuid", "link" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_set_writer_spotlight_interview"("spotlight_id" "uuid", "link" "text") IS 'Contest staff add, change or clear the interview link of a writer-of-the-week pick; logged (NEWLOOK-3c, board A03).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -14443,7 +14487,7 @@ COMMENT ON FUNCTION "public"."admin_writer_follow_picks"() IS 'Admins and the ow
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_writer_spotlights"() RETURNS TABLE("spotlight_id" "uuid", "handle" "text", "display_name" "text", "starts_on" "date", "reason_ro" "text", "reason_en" "text", "answer" "text")
+CREATE OR REPLACE FUNCTION "public"."admin_writer_spotlights"() RETURNS TABLE("spotlight_id" "uuid", "handle" "text", "display_name" "text", "starts_on" "date", "reason_ro" "text", "reason_en" "text", "answer" "text", "interview_url" "text")
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -14455,7 +14499,8 @@ begin
     select writer_spotlights.id, profiles.handle,
       public.display_name(profiles.handle, profiles.pen_name),
       writer_spotlights.starts_on, writer_spotlights.reason_ro, writer_spotlights.reason_en,
-      public.writer_spotlight_answer(writer_spotlights)
+      public.writer_spotlight_answer(writer_spotlights),
+      writer_spotlights.interview_url
     from public.writer_spotlights
     join public.profiles on profiles.id = writer_spotlights.user_id
     where writer_spotlights.deleted_at is null
@@ -14468,7 +14513,7 @@ $$;
 ALTER FUNCTION "public"."admin_writer_spotlights"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_writer_spotlights"() IS 'Contest staff list the writer-of-the-week picks with each writer''s answer (GAPS-12e).';
+COMMENT ON FUNCTION "public"."admin_writer_spotlights"() IS 'Contest staff list the writer-of-the-week picks with each writer''s answer and interview link (GAPS-12e, NEWLOOK-3c).';
 
 
 
@@ -38998,6 +39043,52 @@ COMMENT ON FUNCTION "public"."my_story_plans"() IS 'The caller''s story plans fo
 
 
 
+CREATE OR REPLACE FUNCTION "public"."my_story_readers_waiting"("story_slug" "text") RETURNS integer
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  last_chapter_id uuid;
+  waiting integer;
+begin
+  -- Step 1: only a signed-in writer asks about their own story.
+  if caller_id is null then
+    raise exception 'Log in to see your numbers.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: the story's last chapter readers can open, by its place in the story.
+  select chapters.id into last_chapter_id
+  from public.chapters
+  join public.stories on stories.id = chapters.story_id
+  where stories.slug = story_slug
+    and stories.user_id = caller_id
+    and stories.deleted_at is null
+    and chapters.deleted_at is null
+    and chapters.status = 'published'
+    and not public.is_moderated_away('chapter', chapters.id)
+  order by chapters.position desc
+  limit 1;
+  if last_chapter_id is null then
+    return 0;
+  end if;
+  -- Step 3: readers who got to its end (95 %, the same "finished" as the dashboard, IDEAS-2d).
+  select count(*)::integer into waiting
+  from public.reading_positions
+  where reading_positions.chapter_id = last_chapter_id
+    and reading_positions.user_id <> caller_id
+    and reading_positions.furthest_percent >= 95;
+  return public.shown_count(waiting);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."my_story_readers_waiting"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_story_readers_waiting"("story_slug" "text") IS 'Readers who finished the last live chapter of one of the caller''s stories, null when from fewer than 5 (NEWLOOK-3c, board A03).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."my_support_ticket"("ticket_number" bigint) RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -39145,7 +39236,9 @@ declare
   since timestamptz := now() - interval '7 days';
   chapters_posted integer;
   totals record;
+  paragraph_comments integer;
   new_followers integer;
+  all_followers integer;
 begin
   -- Step 1: only a signed-in writer has a week.
   if caller_id is null then
@@ -39166,17 +39259,32 @@ begin
   select coalesce(sum(numbers.reads), 0) as reads, coalesce(sum(numbers.comments), 0) as comments
   into totals
   from public.writer_chapter_numbers(caller_id, since) as numbers;
-  -- Step 4: people who started following the writer in the last 7 days.
-  select count(*)::integer into new_followers
+  -- Step 4: of those comments, the ones left on a paragraph (board A03: "18 on paragraphs"),
+  -- counted by the same rules as Step 3.
+  select count(*)::integer into paragraph_comments
+  from public.comments
+  join public.chapters on chapters.id = comments.chapter_id
+  join public.stories on stories.id = chapters.story_id
+  where stories.user_id = caller_id
+    and stories.deleted_at is null
+    and chapters.deleted_at is null
+    and comments.user_id <> caller_id
+    and comments.paragraph_key is not null
+    and comments.created_at >= since
+    and public.comment_is_shown_to_caller(comments);
+  -- Step 5: people who started following the writer in the last 7 days, and everyone who does.
+  select count(*) filter (where follows_users.created_at >= since)::integer, count(*)::integer
+  into new_followers, all_followers
   from public.follows_users
-  where follows_users.followed_user_id = caller_id
-    and follows_users.created_at >= since;
-  -- Step 5: the answer, with other people's numbers rounded by the "fewer than 5" rule.
+  where follows_users.followed_user_id = caller_id;
+  -- Step 6: the answer, with other people's numbers rounded by the "fewer than 5" rule.
   return jsonb_build_object(
     'chapters_posted', chapters_posted,
     'reads', public.shown_count(totals.reads),
     'comments', public.shown_count(totals.comments),
-    'followers', public.shown_count(new_followers)
+    'paragraph_comments', public.shown_count(paragraph_comments),
+    'followers', public.shown_count(new_followers),
+    'followers_total', public.shown_count(all_followers)
   );
 end;
 $$;
@@ -39185,7 +39293,7 @@ $$;
 ALTER FUNCTION "public"."my_week_numbers"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."my_week_numbers"() IS 'The signed-in writer''s last 7 days: chapters posted (exact), reads, comments and new followers (null when from fewer than 5) (GAPS-12b).';
+COMMENT ON FUNCTION "public"."my_week_numbers"() IS 'The signed-in writer''s last 7 days: chapters posted (exact), reads, comments, comments on a paragraph, new followers and followers in total (null when from fewer than 5) (GAPS-12b, NEWLOOK-3c).';
 
 
 
@@ -65868,6 +65976,37 @@ COMMENT ON FUNCTION "public"."writer_latest_comments"("writer_id" "uuid") IS 'In
 
 
 
+CREATE OR REPLACE FUNCTION "public"."writer_live_works"("writer_id" "uuid") RETURNS TABLE("work_count" integer, "main_category_slug" "text")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with live as (
+    select stories.category_id from public.stories
+    where stories.user_id = writer_id
+      and stories.deleted_at is null
+      and stories.visibility = 'public'
+      and not stories.class_only
+      and stories.edition_of_story_id is null
+      and not public.is_moderated_away('story', stories.id)
+      and public.story_has_readable_chapter(stories.id)
+  )
+  select
+    (select count(*)::integer from live),
+    (select categories.slug from live
+      join public.categories on categories.id = live.category_id
+      group by categories.slug, categories.position
+      order by count(*) desc, categories.position
+      limit 1);
+$$;
+
+
+ALTER FUNCTION "public"."writer_live_works"("writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writer_live_works"("writer_id" "uuid") IS 'Internal: a writer''s number of live works and the category most of them are in (NEWLOOK-3c, board A03).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."writer_loved_lines"("target_chapter_id" "uuid", "writer_id" "uuid") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -65951,6 +66090,8 @@ CREATE TABLE IF NOT EXISTS "public"."writer_spotlights" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "deleted_at" timestamp with time zone,
+    "interview_url" "text",
+    CONSTRAINT "writer_spotlights_interview_url_is_https" CHECK ((("interview_url" IS NULL) OR (("interview_url" ~ '^https://[^\s]+$'::"text") AND ("char_length"("interview_url") <= 500)))),
     CONSTRAINT "writer_spotlights_one_answer" CHECK ((("agreed_at" IS NULL) OR ("declined_at" IS NULL))),
     CONSTRAINT "writer_spotlights_reason_en_length" CHECK ((("char_length"("btrim"("reason_en")) >= 1) AND ("char_length"("btrim"("reason_en")) <= 300))),
     CONSTRAINT "writer_spotlights_reason_ro_length" CHECK ((("char_length"("btrim"("reason_ro")) >= 1) AND ("char_length"("btrim"("reason_ro")) <= 300)))
@@ -65962,6 +66103,10 @@ ALTER TABLE "public"."writer_spotlights" OWNER TO "postgres";
 
 COMMENT ON TABLE "public"."writer_spotlights" IS 'kind: user_action
 Writer of the week on the Writers'' hub: the writer staff picked, the first day, staff''s line on why in Romanian and English, and the writer''s own answer with its time (GAPS-12e). Personal data: that the person was picked and whether they agreed.';
+
+
+
+COMMENT ON COLUMN "public"."writer_spotlights"."interview_url" IS 'Optional https address of an interview with the writer, shown as "Read the interview" on the Writers'' hub (NEWLOOK-3c, board A03).';
 
 
 
@@ -66157,7 +66302,7 @@ COMMENT ON FUNCTION "public"."writers_hub_sessions"() IS 'The live sessions comi
 
 
 
-CREATE OR REPLACE FUNCTION "public"."writers_hub_spotlight"() RETURNS TABLE("handle" "text", "display_name" "text", "reason_ro" "text", "reason_en" "text", "is_me" boolean)
+CREATE OR REPLACE FUNCTION "public"."writers_hub_spotlight"() RETURNS TABLE("handle" "text", "display_name" "text", "reason_ro" "text", "reason_en" "text", "is_me" boolean, "category_slug" "text", "story_count" integer, "interview_url" "text")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -66167,9 +66312,13 @@ CREATE OR REPLACE FUNCTION "public"."writers_hub_spotlight"() RETURNS TABLE("han
     writer_spotlights.reason_ro,
     writer_spotlights.reason_en,
     -- The picked writer sees their own card without Follow.
-    profiles.id = (select auth.uid())
+    profiles.id = (select auth.uid()),
+    works.main_category_slug,
+    works.work_count,
+    writer_spotlights.interview_url
   from public.writer_spotlights
   join public.profiles on profiles.id = writer_spotlights.user_id
+  cross join lateral public.writer_live_works(profiles.id) as works
   where (select auth.uid()) is not null
     and writer_spotlights.deleted_at is null
     -- The writer's agreement comes first (GAPS-12 brief).
@@ -66191,7 +66340,7 @@ $$;
 ALTER FUNCTION "public"."writers_hub_spotlight"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."writers_hub_spotlight"() IS 'This week''s writer of the week, only once the writer agreed and while the account is active and adult; blocks respected (GAPS-12e).';
+COMMENT ON FUNCTION "public"."writers_hub_spotlight"() IS 'This week''s writer of the week with their main category, live works and interview link, only once the writer agreed and while the account is active and adult; blocks respected (GAPS-12e, NEWLOOK-3c).';
 
 
 
@@ -81102,6 +81251,11 @@ GRANT ALL ON FUNCTION "public"."admin_set_writer_follow_picks"("handles" "text"[
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_set_writer_spotlight_interview"("spotlight_id" "uuid", "link" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_set_writer_spotlight_interview"("spotlight_id" "uuid", "link" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) TO "authenticated";
 
@@ -84673,6 +84827,11 @@ GRANT ALL ON FUNCTION "public"."my_story_plans"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."my_story_readers_waiting"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_story_readers_waiting"("story_slug" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."my_support_ticket"("ticket_number" bigint) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_support_ticket"("ticket_number" bigint) TO "authenticated";
 
@@ -88132,6 +88291,10 @@ GRANT ALL ON FUNCTION "public"."writer_followers_line"("range_days" integer) TO 
 
 
 REVOKE ALL ON FUNCTION "public"."writer_latest_comments"("writer_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."writer_live_works"("writer_id" "uuid") FROM PUBLIC;
 
 
 

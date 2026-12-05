@@ -11992,6 +11992,7 @@ export type Database = {
           declined_at: string | null;
           deleted_at: string | null;
           id: string;
+          interview_url: string | null;
           reason_en: string;
           reason_ro: string;
           starts_on: string;
@@ -12007,6 +12008,7 @@ export type Database = {
           declined_at?: string | null;
           deleted_at?: string | null;
           id?: string;
+          interview_url?: string | null;
           reason_en: string;
           reason_ro: string;
           starts_on: string;
@@ -12020,6 +12022,7 @@ export type Database = {
           declined_at?: string | null;
           deleted_at?: string | null;
           id?: string;
+          interview_url?: string | null;
           reason_en?: string;
           reason_ro?: string;
           starts_on?: string;
@@ -13663,6 +13666,10 @@ export type Database = {
         Args: { handles: string[]; reason: string };
         Returns: undefined;
       };
+      admin_set_writer_spotlight_interview: {
+        Args: { link: string; spotlight_id: string };
+        Returns: boolean;
+      };
       admin_set_writing_feature_shown: {
         Args: { feature_key: string; turn_on: boolean };
         Returns: boolean;
@@ -13971,6 +13978,7 @@ export type Database = {
           answer: string;
           display_name: string;
           handle: string;
+          interview_url: string;
           reason_en: string;
           reason_ro: string;
           spotlight_id: string;
@@ -17468,6 +17476,7 @@ export type Database = {
         };
       };
       my_story_plans: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_story_readers_waiting: { Args: { story_slug: string }; Returns: number };
       my_support_ticket: { Args: { ticket_number: number }; Returns: Json };
       my_support_tickets: {
         Args: Record<PropertyKey, never>;
@@ -20769,6 +20778,10 @@ export type Database = {
       writer_follow_state: { Args: { wanted_handle: string }; Returns: Json };
       writer_followers_line: { Args: { range_days: number }; Returns: Json };
       writer_latest_comments: { Args: { writer_id: string }; Returns: Json };
+      writer_live_works: {
+        Args: { writer_id: string };
+        Returns: { main_category_slug: string; work_count: number }[];
+      };
       writer_loved_lines: { Args: { target_chapter_id: string; writer_id: string }; Returns: Json };
       writer_reader_stops: {
         Args: { target_chapter_id: string; writer_id: string };
@@ -20856,11 +20869,14 @@ export type Database = {
       writers_hub_spotlight: {
         Args: Record<PropertyKey, never>;
         Returns: {
+          category_slug: string;
           display_name: string;
           handle: string;
+          interview_url: string;
           is_me: boolean;
           reason_en: string;
           reason_ro: string;
+          story_count: number;
         }[];
       };
       writers_published_by_market: {

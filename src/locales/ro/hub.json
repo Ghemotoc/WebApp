@@ -71,15 +71,15 @@
     "tools": {
       "eyebrow": "Instrumente",
       "atlasTitle": "Story Atlas",
-      "atlasLine": "Plănuiește personaje, locuri și firul poveștii",
-      "writeTitle": "Scrieri",
-      "writeLine": "Povești, ciorne și statistici",
+      "atlasLine": "Personaje, locuri și firul poveștii",
+      "goalsTitle": "Ținte de cuvinte",
+      "goalsLine": "Ținte zilnice și lunare",
       "downloadTitle": "Export",
       "downloadLine": "PDF și EPUB pentru o poveste",
       "heading": "Unelte pentru capitolul următor",
       "guidesLink": "Ghiduri",
       "canvaTitle": "Copertă în Canva",
-      "canvaLine": "Un design gol de mărimea copertei, înapoi dintr-un clic"
+      "canvaLine": "Un design gol de mărimea copertei"
     },
     "calls": {
       "eyebrow": "Apeluri de texte",
@@ -96,18 +96,32 @@
     },
     "week": {
       "eyebrow": "Săptămâna aceasta",
-      "chapters": "Capitole publicate",
-      "reads": "Lecturi noi",
-      "comments": "Comentarii",
-      "followers": "Urmăritori",
+      "chapters": "capitole publicate",
+      "reads": "lecturi noi",
+      "comments": "comentarii",
+      "followers": "urmăritori",
       "fewerThanFive": "mai puțin de 5",
       "seeStatistics": "Toate cifrele",
       "loadFailed": "Nu am putut încărca cifrele săptămânii. Verifică conexiunea și încearcă din nou.",
-      "chaptersLine": "în ultimele 7 zile"
+      "commentsOnParagraphs": "comentarii, {{paragraphs}} pe paragrafe",
+      "followersInTotal": "urmăritori, {{total}} în total"
     },
     "spotlight": {
-      "eyebrow": "Scriitorul săptămânii",
-      "staffPick": "Alegerea echipei",
+      "heading": "Scriitorul săptămânii · alegerea echipei",
+      "works_one": "{{count}} poveste",
+      "works_few": "{{count}} povești",
+      "works_other": "{{count}} de povești",
+      "categoryWorks_one": "{{category}} · {{count}} poveste",
+      "categoryWorks_few": "{{category}} · {{count}} povești",
+      "categoryWorks_other": "{{category}} · {{count}} de povești",
+      "interview": "Citește interviul",
+      "interviewLabel": "Citește interviul cu {{name}}",
+      "categories": {
+        "fiction": "Ficțiune",
+        "poetry": "Poezie",
+        "nonfiction_essays": "Non-ficțiune",
+        "plays": "Teatru"
+      },
       "loadFailed": "Nu am putut încărca scriitorul săptămânii. Verifică conexiunea și încearcă din nou.",
       "empty": "Încă nu avem un scriitor al săptămânii. Echipa alege unul în fiecare săptămână."
     },
@@ -274,6 +288,10 @@
         "words_one": "Ciornă · {{words}} cuvânt",
         "words_few": "Ciornă · {{words}} cuvinte",
         "words_other": "Ciornă · {{words}} de cuvinte",
+        "readersWaiting_one": "{{readers}} cititor așteaptă",
+        "readersWaiting_few": "{{readers}} cititori așteaptă",
+        "readersWaiting_other": "{{readers}} de cititori așteaptă",
+        "readersWaitingFew": "mai puțin de 5 cititori așteaptă",
         "keepWriting": "Scrie mai departe",
         "noneHeading": "Nimic în lucru",
         "none": "O poveste, o poezie sau un eseu. Nimeni nu le vede până nu sunt publicate.",
@@ -419,7 +437,13 @@
       "empty": "Nicio alegere încă. Cardul apare în spațiu după ce un scriitor acceptă.",
       "listLabel": "Alegeri pentru scriitorul săptămânii, de la cea mai nouă",
       "refused": "Verifică numele de utilizator, că scriitorul este adult și are cont activ, și ambele rânduri (cel mult 300 de caractere).",
-      "dayTaken": "O altă alegere începe deja în ziua aceea. Alege altă zi."
+      "dayTaken": "O altă alegere începe deja în ziua aceea. Alege altă zi.",
+      "interviewLabel": "Link spre interviu",
+      "interviewHint": "Opțional. O adresă https; Spațiul scriitorilor arată „Citește interviul” sub rând. Lasă gol ca să îl scoți.",
+      "interviewSave": "Salvează linkul",
+      "interviewSaveNamed": "Salvează linkul spre interviu pentru {{name}}",
+      "interviewSaved": "Linkul spre interviu e salvat.",
+      "badLink": "Linkul trebuie să înceapă cu https:// și să aibă cel mult 500 de caractere."
     },
     "path": {
       "heading": "Traseu de învățare",

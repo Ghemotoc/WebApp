@@ -2586,3 +2586,19 @@ html[data-comment-bar] .tmc-quote-share-bar {
 .tmc-mark-list__note {
   margin-top: 10px;
 }
+/* Writer of the week on the Writers' hub (NEWLOOK-3c; board A03, kit .nowbox, .note-line,
+   .btn-row): the lilac box with 20 px above and below and 24 px at the sides, staff's line in
+   Literata 16/26, and the two small buttons 14 px under it (20 and 14 px sit between the spacing
+   steps, so they live here as the kit draws them). */
+.tmc-nowbox {
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: var(--tint);
+}
+.tmc-note-line {
+  font: 400 16px/26px var(--font-story);
+  color: var(--ink);
+}
+.tmc-nowbox__actions {
+  margin-top: 14px;
+}

@@ -71,15 +71,15 @@
     "tools": {
       "eyebrow": "Tools",
       "atlasTitle": "Story Atlas",
-      "atlasLine": "Plan characters, places and the storyline",
-      "writeTitle": "Writing",
-      "writeLine": "Stories, drafts and statistics",
+      "atlasLine": "Characters, places and the storyline",
+      "goalsTitle": "Word goals",
+      "goalsLine": "Daily and monthly targets",
       "downloadTitle": "Export",
       "downloadLine": "PDF and EPUB of a story",
       "heading": "Tools for the next chapter",
       "guidesLink": "Guides",
       "canvaTitle": "Cover in Canva",
-      "canvaLine": "A blank cover-sized design, back in one click"
+      "canvaLine": "A blank cover-sized design"
     },
     "calls": {
       "eyebrow": "Calls for submissions",
@@ -96,18 +96,32 @@
     },
     "week": {
       "eyebrow": "This week",
-      "chapters": "Chapters posted",
-      "reads": "New reads",
-      "comments": "Comments",
-      "followers": "Followers",
+      "chapters": "chapters posted",
+      "reads": "new reads",
+      "comments": "notes",
+      "followers": "followers",
       "fewerThanFive": "fewer than 5",
       "seeStatistics": "Every number",
       "loadFailed": "We couldn’t load this week’s numbers. Check the connection and try again.",
-      "chaptersLine": "in the last 7 days"
+      "commentsOnParagraphs": "notes, {{paragraphs}} on paragraphs",
+      "followersInTotal": "followers, {{total}} in total"
     },
     "spotlight": {
-      "eyebrow": "Writer of the week",
-      "staffPick": "Staff pick",
+      "heading": "Writer of the week · staff pick",
+      "works_one": "{{count}} story",
+      "works_few": "{{count}} stories",
+      "works_other": "{{count}} stories",
+      "categoryWorks_one": "{{category}} · {{count}} story",
+      "categoryWorks_few": "{{category}} · {{count}} stories",
+      "categoryWorks_other": "{{category}} · {{count}} stories",
+      "interview": "Read the interview",
+      "interviewLabel": "Read the interview with {{name}}",
+      "categories": {
+        "fiction": "Fiction",
+        "poetry": "Poetry",
+        "nonfiction_essays": "Non-fiction",
+        "plays": "Plays"
+      },
       "loadFailed": "We couldn’t load the writer of the week. Check the connection and try again.",
       "empty": "No writer of the week yet. Staff pick one each week."
     },
@@ -274,6 +288,10 @@
         "words_one": "Draft · {{words}} word",
         "words_few": "Draft · {{words}} words",
         "words_other": "Draft · {{words}} words",
+        "readersWaiting_one": "{{readers}} reader waiting",
+        "readersWaiting_few": "{{readers}} readers waiting",
+        "readersWaiting_other": "{{readers}} readers waiting",
+        "readersWaitingFew": "fewer than 5 readers waiting",
         "keepWriting": "Keep writing",
         "noneHeading": "Nothing in progress",
         "none": "A story, a poem or an essay. Nobody sees it until it is published.",
@@ -419,7 +437,13 @@
       "empty": "No pick yet. The hub shows the card once a writer agrees.",
       "listLabel": "Writer of the week picks, newest first",
       "refused": "Check the username, that the writer is an adult with an active account, and both lines (up to 300 characters).",
-      "dayTaken": "Another pick already starts on that day. Pick a different day."
+      "dayTaken": "Another pick already starts on that day. Pick a different day.",
+      "interviewLabel": "Interview link",
+      "interviewHint": "Optional. An https address; the hub shows “Read the interview” under the line. Leave empty to take it off.",
+      "interviewSave": "Save link",
+      "interviewSaveNamed": "Save the interview link for {{name}}",
+      "interviewSaved": "Interview link saved.",
+      "badLink": "The link must start with https:// and be at most 500 characters."
     },
     "path": {
       "heading": "Learning path",

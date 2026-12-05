@@ -3,8 +3,9 @@
  * GAPS-12b; board WritersHub, "Your week").
  *
  * Who calls it: hooks/useHubWeek.ts. What it calls next: the database function
- * my_week_numbers() (migration gaps12b_my_week_numbers), which counts only the signed-in
- * writer's own chapters, reads, comments and new followers. A number that comes from fewer than
+ * my_week_numbers() (migration gaps12b_my_week_numbers, widened in NEWLOOK-3c), which counts only
+ * the signed-in writer's own chapters, reads, comments (and those left on a paragraph), new
+ * followers and followers in total. A number that comes from fewer than
  * 5 people arrives as null (S1-E3-07 criterion 2), so nobody can be picked out.
  */
 import { z } from 'zod';
@@ -19,7 +20,9 @@ const weekSchema = z.object({
   chapters_posted: z.number().int(),
   reads: shownCount,
   comments: shownCount,
+  paragraph_comments: shownCount,
   followers: shownCount,
+  followers_total: shownCount,
 });
 
 /** The writer's last 7 days as the hub shows them. */
@@ -30,15 +33,19 @@ export interface HubWeek {
   reads: number | null;
   /** Readers' comments on the writer's chapters; null when fewer than 5. */
   comments: number | null;
+  /** Of those comments, the ones left on a paragraph (board A03); null when fewer than 5. */
+  paragraphComments: number | null;
   /** People who started following the writer; null when fewer than 5. */
   followers: number | null;
+  /** Everyone who follows the writer now (board A03, "147 in total"); null when fewer than 5. */
+  followersTotal: number | null;
 }
 
 /**
  * Reads the signed-in writer's last 7 days.
  *
  * @param client - the shared Supabase client
- * @returns the four numbers
+ * @returns the numbers
  * @throws when the database refuses (nobody signed in) or answers something unexpected
  */
 export async function fetchHubWeek(client: AppSupabaseClient): Promise<HubWeek> {
@@ -51,6 +58,8 @@ export async function fetchHubWeek(client: AppSupabaseClient): Promise<HubWeek> 
     chaptersPosted: week.chapters_posted,
     reads: week.reads,
     comments: week.comments,
+    paragraphComments: week.paragraph_comments,
     followers: week.followers,
+    followersTotal: week.followers_total,
   };
 }
