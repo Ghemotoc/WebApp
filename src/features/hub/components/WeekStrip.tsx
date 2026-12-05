@@ -64,7 +64,10 @@ function Tick() {
 export function WeekStrip({ days }: { days: WritingDays }) {
   const { t, i18n } = useHubTranslation();
   return (
-    <ul className="tmc-week-strip" aria-label={t('hub.writingDays.stripLabel')}>
+    // Exempt from the look check: boards A01 and A03 draw the strip with a 6 px gap, 10 px
+    // corners and 2 px between letter and tick (kit .wk), outside the spacing and corner steps,
+    // and the boards win (Robert, 5 Dec 2026, 17:01 UTC: exactly like the design).
+    <ul className="tmc-week-strip" aria-label={t('hub.writingDays.stripLabel')} data-look-exempt="">
       {days.week.map((day) => {
         const state = writingDayState(day, days.today, days.streak);
         const weekday = weekdayOf(day.day, i18n.language, 'long');

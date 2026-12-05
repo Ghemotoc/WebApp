@@ -271,13 +271,23 @@ test.describe('the Writers’ hub and Resources (G9a)', () => {
   }) => {
     // Board A03 (NEWLOOK-3c): the link at the right of the Contests heading.
     const page = await openSignedIn(browser);
+    // Errors the page throws, so a broken render says why instead of only timing out.
+    const pageErrors: string[] = [];
+    page.on('pageerror', (error) => pageErrors.push(error.message));
     await page.goto('/hub');
     const contests = page.getByRole('region', { name: 'Concursuri', exact: true });
+    await expect(contests)
+      .toBeVisible()
+      .catch((error: Error) => {
+        throw new Error(`${error.message}\nPage errors: ${pageErrors.join(' | ') || 'none'}`);
+      });
     await contests.getByRole('link', { name: 'Concursuri și rezultate' }).click();
     await expect(page).toHaveURL(/\/hub\/contests$/);
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'Concursuri și rezultate' }),
-    ).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Concursuri și rezultate' }))
+      .toBeVisible()
+      .catch((error: Error) => {
+        throw new Error(`${error.message}\nPage errors: ${pageErrors.join(' | ') || 'none'}`);
+      });
     await expect(page.getByRole('heading', { name: 'Deschise pentru înscrieri' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Rezultate', exact: true })).toBeVisible();
     await expectNoDoodles(page);
