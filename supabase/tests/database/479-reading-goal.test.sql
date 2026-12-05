@@ -106,9 +106,12 @@ select pg_temp.sign_in('00000000-0000-4000-8000-000000000007');
 select is((public.my_reading_goal() ->> 'finished_this_month')::integer, (select count(*)::integer from picked),
   'each story moved to Finished this month counts once');
 reset role;
+-- The updated_at trigger would stamp now() over the old date, so it rests for this one update.
+alter table public.library_entries disable trigger library_entries_set_updated_at;
 update public.library_entries set updated_at = date_trunc('month', now()) - interval '2 days'
 where user_id = '00000000-0000-4000-8000-000000000007'
   and story_id = (select story_id from picked where place = 1);
+alter table public.library_entries enable trigger library_entries_set_updated_at;
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000007');
 select is((public.my_reading_goal() ->> 'finished_this_month')::integer, (select count(*)::integer - 1 from picked),
   'a story finished last month doesn''t count this month');

@@ -248,10 +248,12 @@ as $$
     contests.sponsor_name
   from public.contests
   join public.landing_pages as pages on pages.id = contests.landing_page_id
-  -- Step 3: only published results on a page that still shows.
+  -- Step 3: only published results on a page that still shows. The live version is joined and
+  -- its id tested, because a whole row "is not null" only when every one of its columns is.
+  cross join lateral public.landing_page_live_version(pages.id) as live
   where contests.results_published_at is not null
     and pages.archived_at is null
-    and public.landing_page_live_version(pages.id) is not null
+    and live.id is not null
   order by contests.results_published_at desc, contests.name_en
   limit 50;
 $$;

@@ -17,7 +17,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(24);
+select plan(23);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -86,6 +86,12 @@ select is(public.admin_set_writer_spotlight_interview(gen_random_uuid(), 'https:
 
 /* ---------- 2. The hub's card ---------- */
 
+-- The seed has no chapters, so adult_writer's first story gets a published one: a live work.
+reset role;
+insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count,
+  status, published_title, published_body, published_word_count, first_published_at)
+values ('00000000-0000-4000-9000-000000000001', '00000000-0000-4000-8000-000000000001', 'q477aa01', 1,
+  'Unu', 'x', 1, 'published', 'Unu', 'Text.', 1, now() - interval '1 day');
 select pg_temp.sign_in(pg_temp.persona(7)::text);
 select is((select interview_url from public.writers_hub_spotlight()), 'https://example.org/interview-zq',
   'members see the interview link on the card');
