@@ -48,9 +48,7 @@ function TextSection({ block, language, extras, isPreview }: LandingBlockViewPro
   const body = wordsOf(block, language, 'body');
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="m-0 font-heading type-heading font-bold text-ink-heading">
-        {wordsOf(block, language, 'heading')}
-      </h2>
+      <h2 className="m-0 type-h2 text-ink-heading">{wordsOf(block, language, 'heading')}</h2>
       <LandingPicture
         block={block}
         language={language}
@@ -78,9 +76,7 @@ function KeyDates({ block, language }: BlockProps) {
   ];
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="m-0 font-heading type-heading font-bold text-ink-heading">
-        {wordsOf(block, language, 'heading')}
-      </h2>
+      <h2 className="m-0 type-h2 text-ink-heading">{wordsOf(block, language, 'heading')}</h2>
       {/* Label and value rows with a fine line between them (definition of done, design rules). */}
       <dl className="m-0 flex flex-col">
         {rows.map((row) => (
@@ -110,15 +106,20 @@ function WhoCanEnter({ block, language }: BlockProps) {
   const groups = block.age_groups ?? [];
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="m-0 font-heading type-heading font-bold text-ink-heading">
-        {wordsOf(block, language, 'heading')}
-      </h2>
-      <ul className="m-0 flex list-none flex-wrap gap-2 p-0" aria-label={t('ageGroupsLabel')}>
-        {groups.map((group) => (
-          <li
-            key={group}
-            className="inline-flex h-6 items-center rounded-full border border-(--pill-sage-border) bg-(--pill-sage-bg) px-3 type-body leading-none text-(--pill-sage-text)"
-          >
+      <h2 className="m-0 type-h2 text-ink-heading">{wordsOf(block, language, 'heading')}</h2>
+      {/* Small lists in words (Robert's rule for the new look): the age groups joined by middots,
+          still a list for screen readers. */}
+      <ul
+        className="m-0 flex list-none flex-wrap gap-x-2 p-0 type-label font-semibold text-ink-heading"
+        aria-label={t('ageGroupsLabel')}
+      >
+        {groups.map((group, position) => (
+          <li key={group}>
+            {position > 0 && (
+              <span aria-hidden="true" className="mr-2 text-ink-muted">
+                ·
+              </span>
+            )}
             {t(`ageGroups.${group}`)}
           </li>
         ))}
@@ -137,9 +138,7 @@ function Rules({ block, language }: BlockProps) {
   const body = wordsOf(block, language, 'body');
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="m-0 font-heading type-heading font-bold text-ink-heading">
-        {wordsOf(block, language, 'heading')}
-      </h2>
+      <h2 className="m-0 type-h2 text-ink-heading">{wordsOf(block, language, 'heading')}</h2>
       {body !== '' && <CmsMarkdown markdown={body} language={language} />}
       <a
         href={safeLandingLink(block.link)}
@@ -152,26 +151,27 @@ function Rules({ block, language }: BlockProps) {
 }
 
 /**
- * Questions and answers as board A10 draws them ("Before you start"): each question in bold with
- * its answer under it, a hairline between them, all open, so a visitor reads them at a glance
- * (BOOKS-A10; replaces the closed disclosures of G5b).
+ * Questions and answers as board A10 draws them ("Before you start"): the heading on the left
+ * from 1024 px, the questions on the right, each in bold with its answer under it and a hairline
+ * between them, all open, so a visitor reads them at a glance (BOOKS-A10, NEWLOOK-3d; replaces
+ * the closed disclosures of G5b).
  *
  * @returns the section
  */
 function Questions({ block, language }: BlockProps) {
   const items = block[language].items ?? [];
   return (
-    <section className="flex flex-col gap-4">
-      <h2 className="m-0 font-heading type-heading font-bold text-ink-heading">
+    <section className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+      <h2 className="m-0 type-h2 text-ink-heading lg:type-display">
         {wordsOf(block, language, 'heading')}
       </h2>
-      <dl className="m-0 flex flex-col border-t border-hairline">
+      <dl className="m-0 flex min-w-0 flex-col border-t border-hairline">
         {items.map((item, position) => (
           <div
             key={`${String(position)}-${item.question}`}
-            className="flex flex-col gap-1 border-b border-hairline py-4 last:border-b-0"
+            className="flex flex-col gap-2 border-b border-hairline py-4"
           >
-            <dt className="type-label font-semibold text-ink-heading">{item.question}</dt>
+            <dt className="type-long font-semibold text-ink-heading">{item.question}</dt>
             <dd className="m-0 text-ink-muted">
               <CmsMarkdown markdown={item.answer} language={language} />
             </dd>

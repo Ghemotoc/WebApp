@@ -114,10 +114,10 @@ test.describe('campaign landing page (BOOKS-A10, board A10)', () => {
     await expect(page.getByText('Live count')).toBeVisible();
     await expect(page.getByText(/^\d+(\.\d)?[KMB]$/)).toBeVisible();
     await expect(page.getByText('words written so far this month')).toBeVisible();
-    // Each step has a round tile with a line icon (an svg, never an emoji) and "Step 1".
+    // Board A10 of the new look (NEWLOOK-3d): the steps are an ordered list, each under a round
+    // mark with its number (decoration only; the list carries the order for screen readers).
     const steps = page.getByRole('list').filter({ hasText: 'Set a goal' });
-    await expect(steps.locator('li svg')).toHaveCount(3);
-    await expect(steps.getByText('Step 1')).toBeVisible();
+    await expect(steps.locator('li > span[aria-hidden="true"]')).toHaveText(['1', '2', '3']);
     // Questions are open: every answer reads without a click.
     await expect(page.getByText('Yes. Write in Romanian or English.')).toBeVisible();
     // "How it works" jumps to the steps.

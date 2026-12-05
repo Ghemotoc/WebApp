@@ -106,9 +106,7 @@ export function RemindMeBlock({ block, language, reminder }: RemindMeBlockProps)
   const intro = wordsOf(block, language, 'intro');
   return (
     <section className="flex flex-col gap-3 rounded-card border border-hairline bg-surface p-4">
-      <h2 className="m-0 font-heading type-heading font-bold text-ink-heading">
-        {wordsOf(block, language, 'heading')}
-      </h2>
+      <h2 className="m-0 type-h2 text-ink-heading">{wordsOf(block, language, 'heading')}</h2>
       {intro === '' ? null : <p className="m-0 text-ink">{intro}</p>}
       {reminder === null || reminder.state === null ? (
         <p className="m-0 text-ink-muted">{t('remindMe.previewNote')}</p>

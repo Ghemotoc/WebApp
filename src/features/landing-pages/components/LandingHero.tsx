@@ -1,7 +1,8 @@
 /**
- * LandingHero: the top of a landing page as board A10 draws it (BOOKS-A10, user story 1.10): a
- * box with a kicker line, the page's one h1 (its second line in violet), the introduction, one
- * main button and "How it works", and on the right the live count of words written this month.
+ * LandingHero: the top of a landing page as board A10 of the website new look draws it
+ * (NEWLOOK-3d; BOOKS-A10, user story 1.10): a kicker line, the page's one h1 in Literata (its
+ * second line in raspberry), the introduction, the main button and a quiet "How it works", and on
+ * the right the live count of words written this month in a yellow box.
  *
  * Buttons (story 1.10): a visitor sees the visitor's button ("Join for free"), which opens Sign
  * up with the hero's link remembered (/sign-up?next=/hub), so the new member lands there after
@@ -41,14 +42,15 @@ interface LandingHeroProps {
 }
 
 /**
- * Each theme's box: plum is the board's plain box (box surface); the others take a pill tint and
- * its edge, under the same dark text, which keeps at least 7:1 (S1-E11-14 criterion 2).
+ * Each theme's hero: plum is board A10's open hero on the white page, with no box; the others
+ * draw a box in a pill tint and its edge, under the same dark text, which keeps at least 7:1
+ * (S1-E11-14 criterion 2).
  */
 const themeBoxes: Record<LandingTheme, string> = {
-  plum: 'border-border bg-surface',
-  gold: 'border-(--pill-gold-border) bg-(--pill-gold-bg)',
-  sage: 'border-(--pill-sage-border) bg-(--pill-sage-bg)',
-  sky: 'border-(--pill-sky-border) bg-(--pill-sky-bg)',
+  plum: 'py-6 lg:py-12',
+  gold: 'rounded-card border border-(--pill-gold-border) bg-(--pill-gold-bg) p-6 sm:p-12',
+  sage: 'rounded-card border border-(--pill-sage-border) bg-(--pill-sage-bg) p-6 sm:p-12',
+  sky: 'rounded-card border border-(--pill-sky-border) bg-(--pill-sky-bg) p-6 sm:p-12',
 };
 
 /** Where the buttons go once a page has ended: Read (story 1.10). */
@@ -73,14 +75,14 @@ function HeroButton({ hero, language, hasEnded }: LandingHeroProps) {
   let href = isMember ? link : `/sign-up?next=${encodeURIComponent(link)}`;
   if (hasEnded) href = readPath;
   return (
-    <a href={href} className={buttonClassName({ variant: 'primary' })}>
+    <a href={href} className={buttonClassName({ variant: 'primary', size: 'hero' })}>
       {label}
     </a>
   );
 }
 
 /**
- * "How it works": a text link to the page's first Steps block, when it has one.
+ * "How it works": a quiet button-shaped link to the page's first Steps block, when it has one.
  *
  * @returns the link, or null
  */
@@ -91,7 +93,7 @@ function HowItWorks({ content }: Pick<LandingHeroProps, 'content'>) {
   return (
     <a
       href={`#${landingBlockAnchor(steps)}`}
-      className="inline-flex min-h-11 items-center type-label font-semibold text-ink-heading underline"
+      className={buttonClassName({ variant: 'secondary', size: 'hero' })}
     >
       {t('hero.howItWorks')}
     </a>
@@ -99,8 +101,9 @@ function HowItWorks({ content }: Pick<LandingHeroProps, 'content'>) {
 }
 
 /**
- * The live count: "Live count", the rounded total and "words written so far this month". Nothing
- * while it loads, fails or has fewer than five writers behind it.
+ * The live count: board A10's yellow box with "Live count", the rounded total in Literata and
+ * "words written so far this month", centred. Nothing while it loads, fails or has fewer than five
+ * writers behind it.
  *
  * @returns the block, or null
  */
@@ -115,10 +118,13 @@ function LiveCount({ hero, language, isPreview }: LandingHeroProps) {
     maximumFractionDigits: 1,
   }).format(count.data);
   return (
-    <div className="flex flex-col gap-2" aria-live="polite">
-      <p className="m-0 type-label font-semibold text-ink-heading">{t('hero.liveCount')}</p>
-      <p className="m-0 font-heading type-display font-bold text-ink-heading">{rounded}</p>
-      <p className="m-0 type-body text-ink-muted">{t('hero.wordsSoFar')}</p>
+    <div
+      className="flex flex-col items-center gap-2 rounded-card bg-card-yellow px-6 py-10 text-center text-on-card lg:px-10 lg:py-14"
+      aria-live="polite"
+    >
+      <p className="eyebrow-type m-0 text-on-card">{t('hero.liveCount')}</p>
+      <p className="m-0 font-heading type-display-1 text-on-card">{rounded}</p>
+      <p className="m-0 type-body text-on-card">{t('hero.wordsSoFar')}</p>
     </div>
   );
 }

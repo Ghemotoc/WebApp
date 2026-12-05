@@ -63,7 +63,7 @@ export function FeaturedStoriesBlock({ block, language, stories }: FeaturedStori
         />
       ) : (
         <section className="flex flex-col gap-2">
-          <h2 className="m-0 font-heading type-heading font-bold text-ink-heading">{heading}</h2>
+          <h2 className="m-0 type-h2 text-ink-heading">{heading}</h2>
           <p className="m-0 type-body text-ink-muted">
             {stories === null ? t('featured.previewNote') : t('featured.none')}
           </p>

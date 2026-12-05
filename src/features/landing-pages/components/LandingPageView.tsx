@@ -2,9 +2,10 @@
  * LandingPageView: a whole landing page, its hero box, then its blocks (story
  * S1-E11-14; bundle CONTESTS-13a1).
  *
- * Since BOOKS-A10 (board A10) the top is LandingHero: one box, the same in every theme, with the
- * live count beside the title. The plum theme is the board's plain box; gold, sage and sky tint
- * it from the pill palette (criterion 2: no colour of the admin's own). From the take-down date the page says "Ended on 30 November" above
+ * Since NEWLOOK-3d (board A10 of the website new look) the top is LandingHero: an open hero with
+ * the live count's yellow box beside the title. The plum theme is the board's open hero; gold,
+ * sage and sky draw it in a box tinted from the pill palette (criterion 2: no colour of the
+ * admin's own). From the take-down date the page says "Ended on 30 November" above
  * everything else (criterion 11; user story 1.10).
  * Who shows it: LandingPageScreen for visitors, and the editor's phone and desktop previews.
  * What it calls: LandingHero, then LandingBlockView for every block after it.
@@ -98,7 +99,7 @@ export function LandingPageView({
   const hero = content.blocks.find((block) => block.kind === 'hero');
   const rest = content.blocks.filter((block) => block.kind !== 'hero');
   return (
-    <article {...languageAttributes(language)} className="flex flex-col gap-12">
+    <article {...languageAttributes(language)} className="flex flex-col gap-16">
       {hasEnded && <EndedLine pageType={pageType} takeDownOn={takeDownOn} language={language} />}
       {/* Step 2: the hero box with the page's one h1 and the live count (board A10). */}
       <LandingHero
@@ -111,7 +112,7 @@ export function LandingPageView({
         isPreview={isPreview}
       />
       {/* Step 3: every other block, in the order the admin set, across the page (board A10). */}
-      <div className="flex min-w-0 flex-col gap-12">
+      <div className="flex min-w-0 flex-col gap-16">
         {rest.map((block) => (
           <LandingBlockView
             key={block.id}
