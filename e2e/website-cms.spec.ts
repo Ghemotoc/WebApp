@@ -4,7 +4,7 @@
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - a visitor sees the CMS home page (hero, safety lines, questions) and opens a question;
+ * - a visitor sees the CMS home page (hero with its age line, questions) and opens a question;
  * - an admin changes the English line under the headline, sees the counter, publishes, and a
  *   visitor reading in English sees it; the publish is in the audit log (S1-E11-06);
  * - an empty field stops the publish with the field named (criterion 5);
@@ -55,7 +55,9 @@ test.describe('Website CMS (S1-E11-06, S1-E11-10, S1-E11-12, S1-E5-08)', () => {
   test('a visitor reads the home page from the CMS', async ({ browser }) => {
     const page = await openAs(browser, null, '/', 'ro');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Scrie povești. Fii citit.');
-    await expect(page.getByText('Îți cerem doar anul nașterii', { exact: false })).toBeVisible();
+    // The age line under the buttons comes from the CMS too; the safety lines it replaced are
+    // no longer drawn on the landing (NEWLOOK-3b, board A02).
+    await expect(page.getByText('Deocamdată de la 18 ani', { exact: false })).toBeVisible();
     // The questions open one at a time.
     await page.getByText('Ce e un spațiu de clasă?').click();
     await expect(

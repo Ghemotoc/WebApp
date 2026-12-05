@@ -80,7 +80,7 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
     const page = await openLanding(browser, 'ro');
     const passage = page.getByRole('article', { name: 'Dintr-un clasic' });
     await expect(passage).toBeVisible();
-    const readFromHere = passage.getByRole('link', { name: /^Citește .+ de aici$/ });
+    const readFromHere = passage.getByRole('link', { name: /^Citește de aici: .+$/ });
     await expect(readFromHere).toHaveAttribute('href', /^\/s\/[a-z0-9-]+\/[a-z0-9]{8}$/);
     const firstAddress = await readFromHere.getAttribute('href');
 

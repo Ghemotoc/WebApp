@@ -304,7 +304,7 @@
     "landing": {
       "passageLabel": "From a classic",
       "readFromHere": "Read from here",
-      "readFromHereLabel": "Read {{title}} from here",
+      "readFromHereLabel": "Read from here: {{title}}",
       "anotherPassage": "Another passage",
       "sketch": {
         "prose": "Prose",
