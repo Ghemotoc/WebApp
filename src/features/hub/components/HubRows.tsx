@@ -1,17 +1,21 @@
 /**
  * HubRows: a titled list of plain rows, the Writers' hub's one way to list things (user story
- * 1.3, board A03-WritersHub: Writing guides, Live sessions, More contests, Calls for submissions
- * and Tools are all drawn the same way).
+ * 1.3; since NEWLOOK-3c board A03 of the website new look: Live sessions, Calls for submissions
+ * and Tools are drawn the same way, kit .rows, .talk and .since).
  *
- * The heading (24/30) with an optional text link at its right and an optional line under it; then
- * rows divided by a hairline, each a title link in Inter 600 with a meta line under it and an
- * optional action (Remind me) at its right.
- * Who uses it: the hub's sections. What it calls: MetaLine.
+ * The heading (Literata 28/34 in the main column, 20/26 in a side card) with an optional text
+ * link at its right and an optional line under it; then rows divided by a hairline under each,
+ * each with an optional line icon in a round lilac spot, a title link in Inter 600 with a meta
+ * line under it and an optional action (Remind me) at its right. In the side column the list
+ * sits in a box with a hairline edge.
+ * Who uses it: the hub's sections. What it calls: MetaLine and ActionIcon.
  */
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 
+import { ActionIcon, type ActionIconName } from '@/components/icons/ActionIcon';
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
+import { cn } from '@/lib/utils';
 import { languageAttributes } from '@/lib/text-direction';
 
 /** One row. */
@@ -29,6 +33,8 @@ export interface HubRow {
   note?: ReactNode;
   /** The language of the row's words when it differs from the page's. */
   lang?: string;
+  /** A line icon before the row's words (Tools, Live sessions). */
+  icon?: ActionIconName;
 }
 
 /** What the list needs. */
@@ -42,6 +48,8 @@ export interface HubRowsProps {
   rows: HubRow[];
   /** Words under the rows (a time note). */
   footer?: ReactNode;
+  /** 'main' for a main-column section, 'side' for a box in the side column. */
+  size?: 'main' | 'side';
 }
 
 /**
@@ -80,15 +88,30 @@ function RowTitle({ row }: { row: HubRow }) {
  *
  * @returns the section
  */
-export function HubRows({ headingId, heading, intro, headerAction, rows, footer }: HubRowsProps) {
+export function HubRows({
+  headingId,
+  heading,
+  intro,
+  headerAction,
+  rows,
+  footer,
+  size = 'main',
+}: HubRowsProps) {
+  const isSide = size === 'side';
   return (
-    <section aria-labelledby={headingId} className="flex flex-col">
-      <div className="mb-3 flex items-start justify-between gap-4">
+    <section
+      aria-labelledby={headingId}
+      className={cn('flex flex-col', isSide && 'rounded-card border border-hairline bg-paper p-6')}
+    >
+      <div className="mb-3 flex items-baseline justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h2 id={headingId} className="m-0 type-heading">
+          <h2
+            id={headingId}
+            className={cn('m-0 text-ink-heading', isSide ? 'type-subheading' : 'type-h2')}
+          >
             {heading}
           </h2>
-          {intro !== undefined && <p className="m-0 type-meta text-ink-muted">{intro}</p>}
+          {intro !== undefined && <p className="m-0 text-ink-muted">{intro}</p>}
         </div>
         {headerAction}
       </div>
@@ -97,8 +120,13 @@ export function HubRows({ headingId, heading, intro, headerAction, rows, footer 
           <li
             key={row.key}
             {...languageAttributes(row.lang)}
-            className="flex items-center gap-4 border-t border-hairline py-3"
+            className="flex items-center gap-4 border-b border-hairline py-3"
           >
+            {row.icon !== undefined && (
+              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-tint text-ink-heading">
+                <ActionIcon name={row.icon} size={20} />
+              </span>
+            )}
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <RowTitle row={row} />
               <MetaLine facts={row.facts} />
