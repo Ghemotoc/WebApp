@@ -201,65 +201,107 @@
       "withdraw": "Take the comment down"
     },
     "home": {
-      "welcomeLead": "Welcome back,",
-      "welcomeName": "{{name}}.",
-      "welcomeNoName": "Welcome back.",
-      "waiting": "Chapter {{number}} of {{story}} is waiting for you.",
-      "waitingNamed": "{{kind}} of {{story}} is waiting for you.",
-      "contestsClosing_one": "{{count}} contest closes this month.",
-      "contestsClosing_few": "{{count}} contests close this month.",
-      "contestsClosing_other": "{{count}} contests close this month.",
-      "fresh": "A story, a poem or an essay. Nobody sees it until you publish.",
-      "keepWriting": "Keep writing chapter {{number}}",
-      "keepWritingNamed": "Keep writing {{kindInSentence}}",
-      "newStory": "Start a new story",
-      "activity": {
-        "label": "This week",
-        "comments_one": "{{count}} new comment on chapters",
-        "comments_few": "{{count}} new comments on chapters",
-        "comments_other": "{{count}} new comments on chapters",
-        "followers_one": "{{count}} new follower this week",
-        "followers_few": "{{count}} new followers this week",
-        "followers_other": "{{count}} new followers this week",
-        "newChapter": "{{name}} posted a new chapter"
+      "sideLabel": "Writing and reading",
+      "greeting": {
+        "morning": "Good morning, {{name}}.",
+        "morningNoName": "Good morning.",
+        "afternoon": "Good afternoon, {{name}}.",
+        "afternoonNoName": "Good afternoon.",
+        "evening": "Good evening, {{name}}.",
+        "eveningNoName": "Good evening.",
+        "answered_one": "{{count}} reader answered.",
+        "answered_few": "{{count}} readers answered.",
+        "answered_other": "{{count}} readers answered."
+      },
+      "newChapter": {
+        "eyebrowNew": "New chapter from {{writer}}",
+        "progress": "{{percent}}% read",
+        "finish": "Finish chapter {{number}}",
+        "finishNamed": "Finish {{kindInSentence}}",
+        "start": "Start chapter {{number}}",
+        "startNamed": "Start {{kindInSentence}}",
+        "continue": "Continue chapter {{number}}",
+        "continueNamed": "Continue {{kindInSentence}}",
+        "storyPage": "Story page",
+        "storyPageLabel": "Story page: {{title}}"
+      },
+      "saying": {
+        "heading": "What people are saying",
+        "view_one": "View {{count}}",
+        "view_few": "View {{count}}",
+        "view_other": "View {{count}}",
+        "quote": "“{{words}}”",
+        "answer": "Answer {{name}}"
+      },
+      "since": {
+        "heading": "Since the last visit",
+        "notifications": "Notifications",
+        "comments_one": "{{count}} new comment",
+        "comments_few": "{{count}} new comments",
+        "comments_other": "{{count}} new comments",
+        "commentsRest": "on chapters",
+        "followers_one": "{{count}} new follower",
+        "followers_few": "{{count}} new followers",
+        "followers_other": "{{count}} new followers",
+        "followersRest": "this week",
+        "newChapterRest": "posted a new chapter"
+      },
+      "writing": {
+        "eyebrow": "Writing",
+        "title": "{{story}}, chapter {{number}}",
+        "titleNamed": "{{story}}, {{kindInSentence}}",
+        "words_one": "Draft · {{words}} word",
+        "words_few": "Draft · {{words}} words",
+        "words_other": "Draft · {{words}} words",
+        "keepWriting": "Keep writing",
+        "noneHeading": "Nothing in progress",
+        "none": "A story, a poem or an essay. Nobody sees it until it is published.",
+        "newStory": "Start a story",
+        "also": "Also in drafts:",
+        "and": "and",
+        "stateScheduled": "scheduled",
+        "stateDraft": "not published yet",
+        "state": {
+          "public": "public",
+          "unlisted": "unlisted",
+          "private": "private"
+        }
+      },
+      "sideContinue": {
+        "library": "Library",
+        "place": "Ch {{number}} of {{total}}",
+        "placeNumberOnly": "Ch {{number}}",
+        "placeNamed": "{{kind}}",
+        "label": "{{title}}, {{place}}"
+      },
+      "hubCard": {
+        "heading": "Writers’ hub",
+        "open": "Open",
+        "closesToday": "closes today",
+        "closesIn_one": "closes in {{count}} day",
+        "closesIn_few": "closes in {{count}} days",
+        "closesIn_other": "closes in {{count}} days"
       }
     },
     "continue": {
       "heading": "Continue reading",
-      "openLibrary": "Open library",
       "place": "{{writer}} · chapter {{number}} of {{total}}",
-      "continue": "Continue",
       "continueLabel": "Continue reading {{title}}",
       "placeNumberOnly": "{{writer}} · chapter {{number}}",
       "placeNamed": "{{writer}} · {{kindInSentence}}"
-    },
-    "drafts": {
-      "heading": "Drafts",
-      "write": "Write",
-      "draft": "Draft",
-      "scheduled": "Scheduled",
-      "private": "Private",
-      "unlisted": "Unlisted",
-      "public": "Public",
-      "editedWhen": "edited {{when}}",
-      "chapters_one": "{{count}} chapter",
-      "chapters_few": "{{count}} chapters",
-      "chapters_other": "{{count}} chapters",
-      "none": "Nothing in progress. A new story starts from Write.",
-      "loadFailed": "We couldn’t load the drafts. Check the connection and try again."
     },
     "following": {
       "heading": "New from writers you follow",
       "read": "Read"
     },
     "talk": {
-      "heading": "Talk about stories",
+      "heading": "Talk this week",
       "together": "Together",
-      "newPosts_one": "{{count}} new post",
-      "newPosts_few": "{{count}} new posts",
-      "newPosts_other": "{{count}} new posts",
       "empty": "Nothing new in Together since the last visit.",
-      "loadFailed": "We couldn’t load Together. Check the connection and try again."
+      "loadFailed": "We couldn’t load Together. Check the connection and try again.",
+      "meta_one": "{{forum}} · {{count}} new post",
+      "meta_few": "{{forum}} · {{count}} new posts",
+      "meta_other": "{{forum}} · {{count}} new posts"
     },
     "homeDocumentTitle": "Home · {{productName}}",
     "writersHub": {

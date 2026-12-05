@@ -7,7 +7,9 @@
  * The writer's own words this calendar month against the goal, the streak and the words a day
  * that would still reach the goal. Private: only the writer sees it, and nobody is ranked. The
  * badges are on the Writers' hub (HubMonth, board A03), so the link opens /hub at them.
- * Who shows it: HubHero. What it calls: useHubMonth and lib/monthPace.ts.
+ * Who shows it: nothing since NEWLOOK-3 took the old Home hero away; it waits for the "This week"
+ * card of the writing days feature (handover Features tab), and HubMonth reads its anchor.
+ * What it calls: useHubMonth and lib/monthPace.ts.
  */
 import { Link } from 'react-router';
 

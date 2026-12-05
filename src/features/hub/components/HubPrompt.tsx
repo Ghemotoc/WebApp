@@ -11,7 +11,7 @@
  * first. An earlier prompt can still be written from; it only loses "ends in". With no prompt yet
  * the card keeps its box and label with one quiet line, no mark and no buttons, and fills itself
  * once staff add a prompt.
- * Who shows it: WritersHubPage and HubToolsSection (Home). What it calls: useHubPrompts →
+ * Who shows it: WritersHubPage. What it calls: useHubPrompts →
  * writers_hub_prompts().
  */
 import { useId, useState } from 'react';

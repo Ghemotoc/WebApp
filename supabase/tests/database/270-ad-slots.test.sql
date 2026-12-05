@@ -20,7 +20,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(21);
+select plan(22);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -62,6 +62,8 @@ select set_config('role', 'anon', true), set_config('request.jwt.claims', '{"rol
 select ok((select count(*) from public.ad_slots) >= 16, 'allowed: ad_slots_select_all (a signed-out visitor can read the slot catalogue)');
 -- Board A01 (25 Nov 2026): Home has its wide banner after "Open for entries now".
 select ok(exists (select 1 from public.ad_slots where slot_key = 'home_wide' and page_key = 'home' and position = 1 and format = 'wide'), 'the Home page has one wide slot, home_wide');
+-- NEWLOOK-3, board A01: Home's side column has a side box under Continue reading.
+select ok(exists (select 1 from public.ad_slots where slot_key = 'home_side' and page_key = 'home' and position = 2 and format = 'side_box'), 'the Home page has one side box, home_side');
 -- Board A03: the Writers' hub has a side box in its right column.
 select ok(exists (select 1 from public.ad_slots where slot_key = 'hub_side' and page_key = 'hub' and position = 1 and format = 'side_box'), 'the Writers'' hub has one side box, hub_side');
 -- Board D01 (user story 5.1): the Write page has two wide banners, after the chart and after the comments.

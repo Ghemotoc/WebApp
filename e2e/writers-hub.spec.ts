@@ -121,37 +121,33 @@ test.describe('the Writers’ hub and Resources (G9a)', () => {
     removeTestAccount(account.email);
   });
 
-  test('signed in, the logo opens the hub with contests, guides and tools', async ({ browser }) => {
+  test('signed in, the logo opens Home, which points to the hub with its guides and tools', async ({
+    browser,
+  }) => {
     const page = await openSignedIn(browser);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/discover');
     // Step 1: the logo in the top bar leads to the member's own Home at "/" (user story 1.1).
     await page.getByRole('banner').getByRole('link').first().click();
     await expect(page).toHaveURL(memberHomeAddressPattern);
-    // CALM-7c: the hero greets the writer by name.
-    await expect(page.getByRole('heading', { level: 1, name: /^Welcome back/ })).toBeVisible();
-    // Step 2: a new writer has no draft, so "Start a new story" is the hero's main button.
-    await expect(page.getByRole('link', { name: 'Start a new story' })).toHaveAttribute(
+    // NEWLOOK-3 (board A01): the greeting names the part of the day.
+    await expect(
+      page.getByRole('heading', { level: 1, name: /^Good (morning|afternoon|evening)/ }),
+    ).toBeVisible();
+    // Step 2: a new writer has no draft, so the yellow Writing card offers "Start a story".
+    const writing = page.getByRole('region', { name: 'Nothing in progress' });
+    await expect(writing.getByRole('link', { name: 'Start a story' })).toHaveAttribute(
       'href',
       '/write/new',
     );
-    // Step 3: the contests section is there, whatever other specs left open.
-    await expect(
-      page.getByRole('heading', { level: 2, name: 'Open for entries now' }),
-    ).toBeVisible();
-    // Step 4: the Tools band lists writing guides staff picked for Home (GUIDES-5), each with its
-    // kind and minutes, never a help page; "Guides" opens the Guides home.
-    const guides = page.getByRole('region', { name: 'Writing guides' });
-    const pickedLink = guides.getByRole('link', { name: /Writing dialogue/ });
-    await expect(pickedLink).toHaveAttribute(
+    // Step 3: the side column points to the Writers' hub, with this week's prompt.
+    const hubCard = page.getByRole('region', { name: 'Writers’ hub' });
+    await expect(hubCard.getByRole('link', { name: 'Open', exact: true })).toHaveAttribute(
       'href',
-      /\/guides\/scenes-and-structure\/writing-dialogue$/,
+      '/hub',
     );
-    await expect(pickedLink).toContainText(
-      /Guide · \d+ min · People rarely say exactly what they mean\./,
-    );
-    await expect(guides.locator('a[href^="/help/"]')).toHaveCount(0);
-    // Step 5: the tools live on the Writers' hub at /hub (board A03), not on Home; its "Writing
+    await expect(hubCard.getByText('Prompt of the week')).toBeVisible();
+    // Step 4: the tools live on the Writers' hub at /hub (board A03), not on Home; its "Writing
     // guides" lists the hub's picks and "Guides" opens the Guides home (GUIDES-5, HUBMATCH-4).
     await page.goto('/hub');
     const hubGuides = page.getByRole('region', { name: 'Writing guides' });
@@ -165,23 +161,23 @@ test.describe('the Writers’ hub and Resources (G9a)', () => {
     await page.context().close();
   });
 
-  test('an open contest shows its cover picture and its entry count', async ({ browser }) => {
+  test('an open contest is on the hub and its picture on its own page', async ({ browser }) => {
     await seedContestWithCover();
     try {
       const context = await browser.newContext();
       await useSessionInBrowser(context, (await signInPersona('adult_writer')).session);
       const page = await context.newPage();
       await page.setViewportSize({ width: 390, height: 900 });
-      // The contest cards with their pictures are in Home's contests band (board A01, story 1.1).
-      await page.goto('/');
-      const card = page.getByRole('article', { name: 'Winter stories' });
-      await expect(card).toBeVisible();
-      // The picture is the landing page's, with the alt text the admin wrote, and it loads.
-      const cover = card.getByRole('img', { name: 'A snowy window' });
+      // NEWLOOK-3 (boards A01 and A03): Home no longer draws contest cards; the hub lists the
+      // open contests in words, and the picture stays on the contest's own page.
+      await page.goto('/hub');
+      await expect(page.getByText(/^(Winter stories|Povești de iarnă)$/).first()).toBeVisible();
+      await page.goto('/c/hub-cover-e2e');
+      const cover = page.getByRole('img', { name: /A snowy window|O fereastră ninsă/ }).first();
       await expect(cover).toBeVisible();
       await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(1);
-      await expect(card.getByText('1 entry', { exact: true })).toBeVisible();
-      // Nothing scrolls sideways at phone width with the picture in.
+      // Nothing scrolls sideways at phone width on the hub.
+      await page.goto('/hub');
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
