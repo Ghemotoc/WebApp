@@ -17,7 +17,11 @@ vi.mock('@/features/auth/hooks/useSession', () => ({ useSession: vi.fn() }));
 vi.mock('../hooks/useWebsiteContent', () => ({
   useWebsiteContent: () => ({ entries: [], readFailed: false }),
 }));
-vi.mock('./HomeShelves', () => ({ HomeShelves: () => null }));
+vi.mock('./HomeShelves', () => ({
+  HomeShelves: () => null,
+  TrendingShelf: () => null,
+  CompletedShelf: () => null,
+}));
 vi.mock('@/features/hub/components/MemberHomePage', () => ({
   MemberHomePage: () => <p>The member's Home</p>,
 }));

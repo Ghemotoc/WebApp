@@ -80,9 +80,11 @@
   --footer-band: #2a0e33;
   --on-footer: #ffffff;
   /* The coloured cards of the new look (NEWLOOK-3; kit --card-sky, --card-yellow, --on-card):
-     sky for Home's New chapter block, yellow for its Writing card, both with Revolver words. */
+     sky for Home's New chapter block, yellow for its Writing card, both with Revolver words; pink
+     for the landing's Together band (NEWLOOK-3b, kit --card-pink). */
   --card-sky: #b7e7fc;
   --card-yellow: #f5c700;
+  --card-pink: #ffd3f0;
   --on-card: #2a0e33;
   /* The "Report a bug" tab's words and edge (NEWLOOK-2, kit .bugtab). */
   --bug-tab-ink: #5b2a6e;
@@ -366,6 +368,7 @@
   /* The coloured cards at night: one dark grey box with white words (NEWLOOK-3, kit night). */
   --card-sky: #26262b;
   --card-yellow: #26262b;
+  --card-pink: #26262b;
   --on-card: #ffffff;
   --bug-tab-ink: #d9b8e6;
   /* The box edge: a solid grey line (NIGHT-2). */
@@ -1081,6 +1084,7 @@
   /* Home's coloured cards in high contrast: plain white with black words (NEWLOOK-3). */
   --card-sky: #ffffff;
   --card-yellow: #ffffff;
+  --card-pink: #ffffff;
   --on-card: #000000;
   /* Story Atlas relationship colours in high contrast: deeper still, so every line and dot
      stands 4.5:1 on white (CONTRAST-1's line for edges; CALM-9, board E25). */
@@ -1234,6 +1238,7 @@
   /* Home's coloured cards in high contrast at night: black with white words (NEWLOOK-3). */
   --card-sky: #000000;
   --card-yellow: #000000;
+  --card-pink: #000000;
   --on-card: #ffffff;
   /* Story Atlas relationship colours in high contrast at night: the night values already stand
      4.5:1 on black (CALM-9, board E25). */
@@ -1534,6 +1539,7 @@
   /* The new look's coloured cards and their words (NEWLOOK-3). */
   --color-card-sky: var(--card-sky);
   --color-card-yellow: var(--card-yellow);
+  --color-card-pink: var(--card-pink);
   --color-on-card: var(--on-card);
   --color-panel: var(--panel);
   --color-panel-border: var(--panel-border);

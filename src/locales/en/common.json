@@ -252,12 +252,8 @@
     }
   },
   "website": {
-    "whyEyebrow": "Why write here",
-    "coverWall": "Covers of stories on {{productName}}: {{titles}}",
     "trending": "Trending this week",
-    "trendingEyebrow": "Trending",
     "completed": "Completed stories",
-    "completedEyebrow": "Finished",
     "readFailed": "We couldn’t load this page’s text. Check your connection and try again.",
     "noticeLabel": "Notice",
     "noticeMore": "Find out more",
@@ -293,19 +289,10 @@
         "safetyLine": "Ages, messages, ratings and reports."
       }
     },
-    "allGenres": "Every genre",
-    "genreChips": "Show trending stories by genre",
-    "noTrending": "No stories in this genre are trending yet. Try another one.",
-    "spacesLabel": "Spaces people started",
-    "busyThreads": "Busy threads this week",
-    "threadLine_one": "Started by {{name}} · {{count}} reply",
-    "threadLine_few": "Started by {{name}} · {{count}} replies",
-    "threadLine_other": "Started by {{name}} · {{count}} replies",
-    "questionsEyebrow": "Questions",
     "moreHelp": {
-      "lead": "Something else?",
-      "contact": "Contact us",
-      "guidelines": "Read the community guidelines",
+      "label": "More help before joining",
+      "anythingElse": "Anything else goes to",
+      "help": "More questions in Help",
       "report": "Report something without an account"
     },
     "homeComment": {
@@ -313,7 +300,28 @@
       "onParagraph": "on paragraph {{number}}",
       "commented": "commented",
       "place": "{{story}} · Chapter {{position}}"
-    }
+    },
+    "landing": {
+      "passageLabel": "From a classic",
+      "readFromHere": "Read from here",
+      "readFromHereLabel": "Read from here: {{title}}",
+      "anotherPassage": "Another passage",
+      "sketch": {
+        "prose": "Prose",
+        "poem": "Poem",
+        "play": "Play",
+        "titleLabel": "Chapter title",
+        "titlePlaceholder": "Chapter title",
+        "textLabel": "Story text",
+        "textPlaceholder": "Start writing here. Nothing is saved until you join.",
+        "words_one": "{{count}} word",
+        "words_few": "{{count}} words",
+        "words_other": "{{count}} words"
+      }
+    },
+    "allGenres": "Every genre",
+    "genreChips": "Show trending stories by genre",
+    "noTrending": "No stories in this genre are trending yet. Try another one."
   },
   "sheet": {
     "close": "Close"

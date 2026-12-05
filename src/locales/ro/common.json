@@ -252,12 +252,8 @@
     }
   },
   "website": {
-    "whyEyebrow": "De ce să scrii aici",
-    "coverWall": "Coperte de povești de pe {{productName}}: {{titles}}",
     "trending": "Populare săptămâna asta",
-    "trendingEyebrow": "Populare",
     "completed": "Povești terminate",
-    "completedEyebrow": "Terminate",
     "readFailed": "Nu am putut încărca textul acestei pagini. Verifică conexiunea și încearcă din nou.",
     "noticeLabel": "Anunț",
     "noticeMore": "Află mai multe",
@@ -293,19 +289,10 @@
         "safetyLine": "Vârste, mesaje, clasificări și raportări."
       }
     },
-    "allGenres": "Orice gen",
-    "genreChips": "Arată poveștile populare pe genuri",
-    "noTrending": "Încă nu e populară nicio poveste din acest gen. Încearcă altul.",
-    "spacesLabel": "Spații pornite de oameni",
-    "busyThreads": "Discuții active săptămâna asta",
-    "threadLine_one": "Pornită de {{name}} · {{count}} răspuns",
-    "threadLine_few": "Pornită de {{name}} · {{count}} răspunsuri",
-    "threadLine_other": "Pornită de {{name}} · {{count}} de răspunsuri",
-    "questionsEyebrow": "Întrebări",
     "moreHelp": {
-      "lead": "Altceva?",
-      "contact": "Contactează-ne",
-      "guidelines": "Citește regulile comunității",
+      "label": "Mai mult ajutor înainte de înscriere",
+      "anythingElse": "Pentru orice altceva, scrie la",
+      "help": "Mai multe întrebări în Ajutor",
       "report": "Raportează ceva fără cont"
     },
     "homeComment": {
@@ -313,7 +300,28 @@
       "onParagraph": "la paragraful {{number}}",
       "commented": "a comentat",
       "place": "{{story}} · Capitolul {{position}}"
-    }
+    },
+    "landing": {
+      "passageLabel": "Dintr-un clasic",
+      "readFromHere": "Citește de aici",
+      "readFromHereLabel": "Citește de aici: {{title}}",
+      "anotherPassage": "Alt pasaj",
+      "sketch": {
+        "prose": "Proză",
+        "poem": "Poezie",
+        "play": "Piesă",
+        "titleLabel": "Titlul capitolului",
+        "titlePlaceholder": "Titlul capitolului",
+        "textLabel": "Textul poveștii",
+        "textPlaceholder": "Începe să scrii aici. Nimic nu se salvează până nu te înscrii.",
+        "words_one": "{{count}} cuvânt",
+        "words_few": "{{count}} cuvinte",
+        "words_other": "{{count}} de cuvinte"
+      }
+    },
+    "allGenres": "Orice gen",
+    "genreChips": "Arată poveștile populare pe genuri",
+    "noTrending": "Încă nu e populară nicio poveste din acest gen. Încearcă altul."
   },
   "sheet": {
     "close": "Închide"
