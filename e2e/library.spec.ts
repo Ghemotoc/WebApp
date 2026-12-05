@@ -128,7 +128,8 @@ test.describe('library and continue reading (S1-E4-03)', () => {
     );
     // Home's sky block carries the story read last (NEWLOOK-3, board A01, story 1.1).
     await again.goto('/');
-    const heroCard = again.getByRole('region', { name: 'Raftul bibliotecii' }).first();
+    const heroCard = again.locator('section[aria-labelledby="home-new-chapter"]');
+    await expect(heroCard.getByRole('heading', { name: 'Raftul bibliotecii' })).toBeVisible();
     await expect(heroCard.getByRole('meter')).toBeVisible();
     await expect(
       heroCard.getByRole('link', { name: /^(Finish|Continue|Start) chapter \d+$/ }),

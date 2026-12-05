@@ -60,7 +60,8 @@ test.describe('epic S1-E14 journeys', () => {
     await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
     await page.goto('/');
     await walkTheLegalCentre(page);
-    await page.getByRole('contentinfo').getByRole('link', { name: 'Contact us' }).click();
+    // NEWLOOK-2: the footer's link to the form is "Contact".
+    await page.getByRole('contentinfo').getByRole('link', { name: 'Contact', exact: true }).click();
     await expect(page).toHaveURL(/\/contact$/);
     expect(await page.context().cookies()).toEqual([]);
   });
