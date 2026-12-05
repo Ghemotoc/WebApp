@@ -9,13 +9,16 @@
  * the danger ink and keeps its word, so colour is never the only sign (DoD; user story 5.3).
  * An item can be for phones only (Earlier and Later on the Chapters page sit in More under 600
  * px); it is hidden from 600 px, and the arrow keys skip what is hidden.
- * Who uses it: ChapterRowActions. What it calls: the actions it is given.
+ * Who uses it: ChapterRowActions. What it calls: the actions it is given, and menuKeyboard for the
+ * keys and the open state it shares with MenuButton.
  */
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
+import { useId, useRef, type RefObject } from 'react';
 import { Link } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { cn } from '@/lib/utils';
+
+import { moveMenuFocus, useMenuState } from './menuKeyboard';
 
 /** One entry in the menu: a button with its action, or a link with its address. */
 export interface MoreMenuItem {
@@ -38,57 +41,6 @@ export interface MoreMenuProps {
   items: MoreMenuItem[];
   /** The "…" button's ref, when the caller puts focus back on it (after a rename). */
   triggerRef?: RefObject<HTMLButtonElement | null>;
-}
-
-/**
- * The menu's items a person can see: an item for phones only is hidden on wider screens.
- *
- * @param menu - the open menu
- * @returns the shown items, top to bottom
- */
-function shownItems(menu: HTMLElement | null): HTMLElement[] {
-  const items = [...(menu?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])];
-  return items.filter((item) => item.getClientRects().length > 0);
-}
-
-/** Moves focus between the menu's items with the arrow keys, Home and End. */
-function moveFocus(event: KeyboardEvent<HTMLElement>, menu: HTMLElement | null) {
-  const items = shownItems(menu);
-  const current = items.indexOf(event.target as HTMLElement);
-  const lastIndex = items.length - 1;
-  const nextIndexByKey: Record<string, number> = {
-    ArrowDown: current === lastIndex ? 0 : current + 1,
-    ArrowUp: current <= 0 ? lastIndex : current - 1,
-    Home: 0,
-    End: lastIndex,
-  };
-  const next = nextIndexByKey[event.key];
-  if (next === undefined) return;
-  event.preventDefault();
-  items[next]?.focus();
-}
-
-/**
- * The open state: closes on a click outside, and focuses the first item when it opens.
- *
- * @returns whether it is open, the setter and the refs for the wrapper and the menu
- */
-function useMenuState() {
-  const [isOpen, setIsOpen] = useState(false);
-  const wrapperRef = useRef<HTMLDivElement>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!isOpen) return undefined;
-    // Step 1: focus the first item, so the arrow keys work at once.
-    shownItems(menuRef.current)[0]?.focus();
-    // Step 2: a press anywhere outside the menu and its button closes it.
-    const closeOutside = (event: PointerEvent) => {
-      if (!wrapperRef.current?.contains(event.target as Node)) setIsOpen(false);
-    };
-    document.addEventListener('pointerdown', closeOutside);
-    return () => document.removeEventListener('pointerdown', closeOutside);
-  }, [isOpen]);
-  return { isOpen, setIsOpen, wrapperRef, menuRef };
 }
 
 /** The classes every item shares; a danger item swaps the ink. */
@@ -178,7 +130,7 @@ export function MoreMenu({ label, items, triggerRef }: MoreMenuProps) {
           onKeyDown={(event) => {
             if (event.key === 'Escape') closeToButton();
             else if (event.key === 'Tab') setIsOpen(false);
-            else moveFocus(event, menuRef.current);
+            else moveMenuFocus(event, menuRef.current);
           }}
           className="absolute top-full right-0 z-20 mt-1 flex w-56 flex-col gap-1 rounded-card border border-border bg-surface p-2 shadow-popover"
         >

@@ -5,7 +5,7 @@
  * - with trial_feedback on, a signed-in member sees the tab, sends a report, reads the thank-you
  *   line, and the support inbox gets "Bug report" with the kind, page, browser and screen;
  * - a signed-out visitor sees no tab; with the flag off, nobody does;
- * - with desktop_only on, a phone sees "For now, the test runs on a computer" instead of the page,
+ * - with desktop_only on, a phone sees "Apps on the way." (board J33) instead of the page,
  *   the Legal centre stays open, and a computer sees the page as usual;
  * - axe finds nothing serious on the panel or the computers-only page, in ro and en, day and night.
  * Who runs it: `npm run test:e2e`, and CI on every pull request. The flags are switched off again
@@ -70,10 +70,10 @@ test.describe('the trial (TRIAL-FEEDBACK, TRIAL-DESKTOP)', () => {
     await send.click();
     await expect(panel.getByText('Say what happened first.')).toBeVisible();
     await expect(panel.getByLabel('What happened?')).toBeFocused();
-    await panel.getByRole('radio', { name: 'Something looks wrong' }).click();
+    await panel.getByRole('radio', { name: 'Looks wrong' }).click();
     await panel.getByLabel('What happened?').fill(`The shelf overlaps the footer ${stamp}`);
     await send.click();
-    await expect(panel.getByText(/Thank you\. We have your report/)).toBeVisible();
+    await expect(panel.getByText('Thank you, the report is in')).toBeVisible();
 
     const staffCopy = await waitForEmail(brand.supportEmail, 15_000, 'Bug report');
     expect(staffCopy.Text).toContain(`The shelf overlaps the footer ${stamp}`);
@@ -122,20 +122,18 @@ test.describe('the trial (TRIAL-FEEDBACK, TRIAL-DESKTOP)', () => {
     const phonePage = await phone.newPage();
     await phonePage.goto('/library');
     await expect(
-      phonePage.getByRole('heading', { level: 1, name: 'For now, the test runs on a computer' }),
+      phonePage.getByRole('heading', { level: 1, name: 'Apps on the way.' }),
     ).toBeVisible();
     await expect(phonePage.getByRole('button', { name: 'Copy link' })).toBeVisible();
     // The Legal centre stays open (a DSA contact point).
     await phonePage.goto('/legal/terms');
-    await expect(phonePage.getByRole('heading', { level: 1 })).not.toHaveText(
-      'For now, the test runs on a computer',
-    );
+    await expect(phonePage.getByRole('heading', { level: 1 })).not.toHaveText('Apps on the way.');
 
     // A computer, even with a narrow window, sees the page itself.
     await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
-    await expect(page.getByText('For now, the test runs on a computer')).toHaveCount(0);
+    await expect(page.getByText('Apps on the way.')).toHaveCount(0);
   });
 
   test('axe: the panel and the computers-only page, in ro and en, day and night', async ({

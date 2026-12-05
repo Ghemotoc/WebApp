@@ -131,7 +131,7 @@ test('a person logs in, sees their devices and logs the others out', async ({ br
     // The account menu logs this device out too.
     await laptop.getByRole('button', { name: 'Account' }).click();
     await laptop.getByRole('button', { name: 'Log out' }).click();
-    await expect(laptop.getByRole('link', { name: 'Get in', exact: true })).toBeVisible();
+    await expect(laptop.getByRole('banner').locator('a[href="/sign-in"]')).toBeVisible();
   } finally {
     removeTestAccount(account.email);
   }

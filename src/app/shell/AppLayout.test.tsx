@@ -88,68 +88,64 @@ describe('the app shell', () => {
     expect(screen.queryByRole('link', { name: brand.companyName })).toBeNull();
   });
 
-  it("switches to night mode from the footer's Night mode button and remembers it on this device", () => {
+  it("switches to night from the footer's Night button and remembers it on this device", () => {
     renderApp();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Night mode' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Night' }));
 
     expect(document.documentElement.dataset.theme).toBe('night');
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('night');
     // At night the button names the other mode (Robert, 23 Nov 2026), and a press goes back.
-    fireEvent.click(screen.getByRole('button', { name: 'Day mode' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Day' }));
     expect(document.documentElement.dataset.theme).toBe('light');
-    expect(screen.getByRole('button', { name: 'Night mode' })).not.toHaveAttribute('aria-pressed');
+    expect(screen.getByRole('button', { name: 'Night' })).not.toHaveAttribute('aria-pressed');
   });
 
   it('follows the device by default (light in this test, whose device is not in dark mode)', () => {
     renderApp();
 
-    expect(screen.getByRole('button', { name: 'Night mode' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Night' })).toBeInTheDocument();
     expect(document.documentElement.dataset.theme).toBe('light');
   });
 
-  it('shows the three footer columns from the design files (NIGHT-2)', () => {
+  it("shows the new look's four footer columns: Read, Write, the site's name and Legal (NEWLOOK-2)", () => {
     renderApp();
 
     const footer = screen.getByRole('contentinfo');
-    for (const name of ['Read', 'Write and talk', 'Help and legal']) {
+    for (const name of ['Read', 'Write', brand.productName, 'Legal']) {
       expect(within(footer).getByRole('navigation', { name })).toBeInTheDocument();
     }
-    expect(within(footer).getByRole('link', { name: 'Report without an account' })).toHaveAttribute(
+    expect(within(footer).getByRole('link', { name: 'Report a problem' })).toHaveAttribute(
       'href',
       '/report',
     );
-    expect(within(footer).getByRole('link', { name: 'Join a class' })).toHaveAttribute(
+    expect(within(footer).getByRole('link', { name: 'Accessibility' })).toHaveAttribute(
       'href',
-      '/class',
+      '/legal/accessibility',
     );
+    // The footer's Language button opens a menu; no badge shows while no store link is set.
+    expect(within(footer).getByRole('button', { name: 'Language' })).toHaveAttribute(
+      'aria-haspopup',
+      'menu',
+    );
+    expect(within(footer).queryByRole('img', { name: /App Store|Google Play/ })).toBeNull();
   });
 });
 
-describe('the shell on a wide window (bundle G4 SHELL)', () => {
-  it('has the website top bar with a search button and no language menu', () => {
+describe('the shell on a wide window (NEWLOOK-2, boards A01 and A02)', () => {
+  it('gives a member Search as a word, and the language only in the footer', () => {
     signIn();
     renderApp('/discover');
 
-    // User story 1.7, boards A01 to A07: a round link to the Search page, after Write.
-    expect(
-      within(screen.getByRole('banner')).getByRole('link', {
-        name: 'Search stories, writers and Together',
-      }),
-    ).toHaveAttribute('href', '/search');
-    // The language menu sits only in the footer and in Settings (bundle FIX-3).
-    expect(
-      within(screen.getByRole('banner')).queryByRole('combobox', { name: 'Language' }),
-    ).not.toBeInTheDocument();
-    expect(
-      within(screen.getByRole('contentinfo')).getByRole('combobox', { name: 'Language' }),
-    ).toBeInTheDocument();
+    const banner = screen.getByRole('banner');
+    expect(within(banner).getByRole('link', { name: 'Search' })).toHaveAttribute('href', '/search');
+    expect(within(banner).queryByRole('button', { name: /^Language/ })).toBeNull();
+    expect(within(banner).queryByRole('link', { name: 'Log in' })).toBeNull();
     // No tab bar on a wide window: the only "Main" navigation is the top bar's.
     expect(screen.getAllByRole('navigation', { name: 'Main' })).toHaveLength(1);
-    expect(screen.queryByRole('link', { name: 'Search' })).not.toBeInTheDocument();
   });
 
-  it('lists Hub, Read, Library and Together for a member, Hub first and opening the hub (Robert, 25 Nov 2026)', () => {
+  it('lists Home, Read, Library, Write and Together for a member, the page on screen marked', () => {
     signIn();
     renderApp('/discover');
 
@@ -157,25 +153,46 @@ describe('the shell on a wide window (bundle G4 SHELL)', () => {
     const names = within(topBar)
       .getAllByRole('link')
       .map((link) => link.textContent);
-    expect(names).toEqual(['Hub', 'Read', 'Library', 'Together']);
-    // Signed in, the first link is the Writers' hub; the logo still opens the member's Home at "/".
-    expect(within(topBar).getByRole('link', { name: 'Hub' })).toHaveAttribute('href', '/hub');
+    expect(names).toEqual(['Home', 'Read', 'Library', 'Write', 'Together']);
+    expect(within(topBar).getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
+    expect(within(topBar).getByRole('link', { name: 'Write' })).toHaveAttribute('href', '/write');
     expect(within(topBar).getByRole('link', { name: 'Read' })).toHaveAttribute(
       'aria-current',
       'page',
     );
   });
 
-  it('shows a visitor only Home and Read, and no search (TRIAL-WALL, Robert 23 Nov 2026)', () => {
+  it('gives a visitor four menus, Help, Search, the language, Log in and Join free', () => {
     renderApp('/discover');
 
     const topBar = screen.getByRole('navigation', { name: 'Main' });
-    const names = within(topBar)
-      .getAllByRole('link')
-      .map((link) => link.textContent);
-    expect(names).toEqual(['Home', 'Read']);
-    expect(within(topBar).getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
-    expect(screen.queryByRole('search', { name: 'Search' })).not.toBeInTheDocument();
+    const menus = within(topBar)
+      .getAllByRole('button')
+      .map((button) => button.textContent);
+    expect(menus).toEqual(['Read', 'Write', 'Together', 'Classes']);
+    expect(within(topBar).getByRole('link', { name: 'Help' })).toHaveAttribute('href', '/help');
+    const banner = screen.getByRole('banner');
+    expect(within(banner).getByRole('link', { name: 'Search' })).toHaveAttribute('href', '/search');
+    expect(within(banner).getByRole('button', { name: 'Language: English' })).toBeInTheDocument();
+    expect(within(banner).getByRole('link', { name: 'Log in' })).toHaveAttribute(
+      'href',
+      '/sign-in',
+    );
+    expect(within(banner).getByRole('link', { name: 'Join free' })).toHaveAttribute(
+      'href',
+      '/sign-up',
+    );
+  });
+
+  it("opens a visitor's Classes menu with Join a class", () => {
+    renderApp('/discover');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Classes' }));
+
+    expect(screen.getByRole('menuitem', { name: 'Join a class' })).toHaveAttribute(
+      'href',
+      '/class',
+    );
   });
 });
 

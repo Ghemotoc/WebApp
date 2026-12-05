@@ -52,24 +52,64 @@ export function linksFor<Item extends NavigationItem>(
 export const homeNavigationPlaceholder = '#home';
 
 /**
- * Top bar links, in the simplified design's order (bundle CALM-2; the DESIGN handover, Step 2,
- * "Top bar"): Home, Read, Library and Together. Signed in, Home reads "Hub" and opens the Writers'
- * hub at /hub (Robert, 25 Nov 2026); the logo still opens the member's Home at "/". Read is the page at /discover (S1-E5-01) and
- * Together the page at /forums (FORUMS-1a, S1-E8-01): only the words changed, the addresses stay
- * (a new address is on hold). Library is S1-E4-03. Library and Together show only to members
- * (TRIAL-WALL, Robert, 23 Nov 2026). Messages
- * (S1-E9-01) is not in the track any more: it is an icon button beside the bell (MessagesHeaderLink).
+ * The member's top bar words, as board A01 of the website new look draws them (NEWLOOK-2;
+ * approved by Robert, 4 Dec 2026): Home, Read, Library, Write and Together. Home opens "/", the
+ * member's Home (A01; the Writers' hub, A03, stays at /hub, reached from Write and the account
+ * menu; it was the member's "Hub" link from 25 Nov 2026 until the new look). Read is the page at
+ * /discover (S1-E5-01), Write the writer's desk at /write (D01) and Together the page at /forums
+ * (FORUMS-1a, S1-E8-01). Library and Together show only to members (TRIAL-WALL, Robert, 23 Nov
+ * 2026); a visitor sees the menus in visitorMenus instead (A02).
  */
 export const primaryNavigation: NavigationItem[] = [
-  {
-    href: homeNavigationPlaceholder,
-    labelKey: 'nav.home',
-    memberHref: '/hub',
-    memberLabelKey: 'nav.hub',
-  },
+  { href: homeNavigationPlaceholder, labelKey: 'nav.home' },
   { href: '/discover', labelKey: 'nav.read' },
   { href: '/library', labelKey: 'nav.library', isForMembers: true },
+  { href: '/write', labelKey: 'nav.write', isForMembers: true },
   { href: '/forums', labelKey: 'nav.together', isForMembers: true },
+];
+
+/** One of the visitor's top bar menus: its word and the links it opens. */
+export interface NavigationMenu {
+  labelKey: string;
+  links: NavigationItem[];
+}
+
+/**
+ * The visitor's four top bar menus (board A02: "Read ▾", "Write ▾", "Together ▾", "Classes ▾").
+ * The boards draw the words, not what each menu holds; the links below are the builder's reading,
+ * one entry per page that already exists (noted in docs/board-fixes.md): Read opens Discover,
+ * Classics and Poetry; Write opens Start a story, Writing guides and Story Atlas; Together opens
+ * Forums and Spaces; Classes opens Join a class (/class, S1-E8-11). A page for members only asks a
+ * visitor to join first, as everywhere else (TRIAL-WALL).
+ */
+export const visitorMenus: NavigationMenu[] = [
+  {
+    labelKey: 'nav.read',
+    links: [
+      { href: '/discover', labelKey: 'nav.menu.discover' },
+      { href: '/discover/all/classics', labelKey: 'nav.menu.classics' },
+      { href: '/discover/c/poetry', labelKey: 'nav.menu.poetry' },
+    ],
+  },
+  {
+    labelKey: 'nav.write',
+    links: [
+      { href: '/write/new', labelKey: 'nav.menu.startStory' },
+      { href: '/guides', labelKey: 'nav.menu.writingGuides' },
+      { href: '/plan', labelKey: 'nav.menu.storyAtlas' },
+    ],
+  },
+  {
+    labelKey: 'nav.together',
+    links: [
+      { href: '/forums', labelKey: 'nav.menu.forums' },
+      { href: '/spaces', labelKey: 'nav.menu.spaces' },
+    ],
+  },
+  {
+    labelKey: 'nav.classes',
+    links: [{ href: '/class', labelKey: 'nav.menu.joinClass' }],
+  },
 ];
 
 /** One column of footer links: its heading's locale key and its links. */
@@ -79,57 +119,56 @@ export interface FooterColumn {
 }
 
 /**
- * The footer's three columns, exactly as every page's footer is drawn in the design files (NIGHT-2;
- * Robert, 23 Nov 2026: "the footer hasn't been updated", then "fix the footer" on his approved
- * canvas comments of 23 Nov 2026): Read, Write and talk (with Join a class), Help and legal.
- * "About the apps" and "For partners" open two landing pages staff write in the page builder
- * (/c/apps and /c/partners, seeded by …_books_footer_apps_partners_pages.sql; Robert, 25 Nov 2026:
- * no widget missing, and editable from the back end). The design's "For teachers" is "Join a
- * class", which opens the class page a teacher's students use.
- * "Legal" opens the Legal centre, whose document row reaches the terms, the privacy notice, the
- * company and legal contacts (S1-E14-02; DSA arts. 11 and 12) and the accessibility statement
- * (S1-E14-03) in one more tap; "Report without an account" is the one report form (S1-E10-02;
- * DSA art. 16).
+ * The footer's four columns, as every new-look board draws them (bundle NEWLOOK-2; Robert, 4 Dec
+ * 2026, 19:17 UTC: one slim band, the words for search engines beside the links): Read, Write,
+ * the site's own name and Legal.
+ * Board links and where they go: Discover, Classics (the Classics See all page) and Poetry (the
+ * poetry category) on Read; Start a story, Story Atlas (/plan) and Writing guides on Write; About
+ * us, Help, Contact and Report a problem (the one report form, S1-E10-02; DSA art. 16) under the
+ * site's name; Terms, Privacy and Community rules on Legal. Two differences from the boards, in
+ * docs/board-fixes.md: the boards' Cookies link has no page of its own (the privacy notice covers
+ * cookies), and Accessibility stays one click from every page (the European Accessibility Act and
+ * WCAG 2.2 conformance statement, S1-E14-03).
+ * The site's name heads the third column: its titleKey is left empty and the footer writes the
+ * brand name there (names are settings, CLAUDE.md).
  */
 export const footerColumns: FooterColumn[] = [
   {
     titleKey: 'shell.footer.read',
     links: [
-      // The Discover shelves' See all pages (S1-E5-09): Trending and New writers ("rising").
-      { href: '/discover/all/popular', labelKey: 'shell.footer.trending' },
-      { href: '/discover/all/rising', labelKey: 'shell.footer.newWriters' },
-      // A landing page staff edit in Website › Landing pages.
-      { href: '/c/apps', labelKey: 'shell.footer.aboutApps' },
+      { href: '/discover', labelKey: 'shell.footer.discover' },
+      { href: '/discover/all/classics', labelKey: 'shell.footer.classics' },
+      { href: '/discover/c/poetry', labelKey: 'shell.footer.poetry' },
+      { href: '/guides', labelKey: 'shell.footer.guides' },
     ],
   },
   {
-    titleKey: 'shell.footer.writeAndTalk',
+    titleKey: 'shell.footer.write',
     links: [
-      { href: '/write', labelKey: 'shell.footer.startWriting' },
-      { href: '/write/new', labelKey: 'shell.footer.firstStory' },
-      { href: '/forums', labelKey: 'nav.together' },
-      // Joining a class with the teacher's code (S1-E8-11).
-      { href: '/class', labelKey: 'shell.footer.joinClass' },
-      // A landing page staff edit in Website › Landing pages; it ends with a button to Contact us.
-      { href: '/c/partners', labelKey: 'shell.footer.forPartners' },
+      { href: '/write/new', labelKey: 'shell.footer.startStory' },
+      { href: '/plan', labelKey: 'shell.footer.storyAtlas' },
+      { href: '/guides', labelKey: 'shell.footer.writingGuides' },
     ],
   },
   {
-    titleKey: 'shell.footer.helpAndLegal',
+    titleKey: '',
     links: [
+      // About us (bundle ABOUT-1, board J35): a landing page staff edit in Website › Landing pages.
+      { href: '/about', labelKey: 'shell.footer.aboutUs' },
       // Help: the CMS help pages and questions (S1-E11-12).
       { href: '/help', labelKey: 'nav.help' },
-      { href: '/legal/terms', labelKey: 'shell.footer.legal' },
-      { href: '/legal/guidelines', labelKey: 'nav.guidelines' },
-      // The accessibility statement stays one click from every page (the European Accessibility
-      // Act and WCAG 2.2 conformance statement, S1-E14-03); the 23 Nov canvas footer left it out.
-      { href: '/legal/accessibility', labelKey: 'nav.accessibility' },
-      // About us (bundle ABOUT-1, board J35): a landing page staff edit in Website › Landing
-      // pages, just above Contact us.
-      { href: '/about', labelKey: 'shell.footer.aboutUs' },
       // The one "Contact us": the form (S1-E14-04).
-      { href: '/contact', labelKey: 'nav.contactUs' },
-      { href: '/report', labelKey: 'shell.footer.reportWithoutAccount' },
+      { href: '/contact', labelKey: 'shell.footer.contact' },
+      { href: '/report', labelKey: 'shell.footer.reportProblem' },
+    ],
+  },
+  {
+    titleKey: 'shell.footer.legal',
+    links: [
+      { href: '/legal/terms', labelKey: 'shell.footer.terms' },
+      { href: '/legal/privacy', labelKey: 'shell.footer.privacy' },
+      { href: '/legal/guidelines', labelKey: 'shell.footer.communityRules' },
+      { href: '/legal/accessibility', labelKey: 'nav.accessibility' },
     ],
   },
 ];

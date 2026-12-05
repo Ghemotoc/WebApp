@@ -32,8 +32,9 @@ export interface SheetProps {
   title: string;
   /** A short line under the title, in the meta type; left out, nothing shows. */
   subtitle?: string;
-  /** Beside the page at the right (the default), or in the middle of the screen from 600 px. */
-  placement?: 'side' | 'centre';
+  /** Beside the page at the right (the default), in the middle of the screen, or in the
+   *  bottom-right corner (the "Report a bug" panel), from 600 px. */
+  placement?: 'side' | 'centre' | 'corner';
   children: ReactNode;
 }
 
@@ -51,10 +52,14 @@ const sharedClasses = [
   'min-[600px]:bottom-0 min-[600px]:top-0 min-[600px]:my-auto min-[600px]:h-fit min-[600px]:rounded-dialog',
 ].join(' ');
 
-/** From 600 px: beside the page at the right, 400 px wide (side), or centred, 520 px (centre). */
+/** From 600 px: beside the page at the right, 400 px wide (side), centred, 520 px (centre), or in the corner. */
 const placementClasses = {
   side: 'min-[600px]:right-6 min-[600px]:left-auto min-[600px]:w-[400px]',
   centre: 'min-[600px]:inset-x-0 min-[600px]:mx-auto min-[600px]:w-[520px]',
+  // The "Report a bug" panel (NEWLOOK-2, boards J31 and J32, kit/ag.css .bugpanel): in the
+  // bottom-right corner, 32 px from both edges, 440 px wide, with the 16 px box corners.
+  corner:
+    'min-[600px]:top-auto min-[600px]:right-8 min-[600px]:bottom-8 min-[600px]:left-auto min-[600px]:my-0 min-[600px]:w-[440px] min-[600px]:rounded-card',
 } as const;
 
 /**

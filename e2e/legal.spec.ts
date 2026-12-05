@@ -15,6 +15,7 @@
  */
 import { type Page } from '@playwright/test';
 import { expect, test } from './support/test';
+import { chooseFooterLanguage } from './support/footerLanguage';
 
 import { checkScreen, everyView } from './support/accessibility';
 import { runSql } from './support/database';
@@ -56,7 +57,7 @@ test('each document opens from the row of documents, and English is one choice a
   page,
 }) => {
   await page.goto('/legal/terms');
-  await page.getByRole('contentinfo').getByRole('combobox', { name: 'Limbă' }).selectOption('en');
+  await chooseFooterLanguage(page, 'English');
   await expect(page.getByRole('heading', { level: 2, name: 'Terms of use' })).toBeVisible();
 
   const documents = page.getByRole('navigation', { name: 'Legal documents' });

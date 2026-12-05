@@ -72,7 +72,7 @@ test('the footer button switches to night mode and the choice survives a reload'
   page,
 }) => {
   await page.goto('/design');
-  await page.getByRole('button', { name: 'Mod de noapte' }).click();
+  await page.getByRole('button', { name: 'Noapte', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'night');
 
   await page.reload();
@@ -83,10 +83,10 @@ test('turning Night mode off wins over a device in dark mode', async ({ page }) 
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/design');
   // The device is dark, so the button names the other mode, Day; a press picks Light for good.
-  await page.getByRole('button', { name: 'Mod de zi' }).click();
+  await page.getByRole('button', { name: 'Zi', exact: true }).click();
 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(page.getByRole('button', { name: 'Mod de noapte' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Noapte', exact: true })).toBeVisible();
 });
 
 test('reduce motion removes the entrance animation', async ({ page }) => {

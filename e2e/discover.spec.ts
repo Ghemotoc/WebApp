@@ -82,7 +82,9 @@ test.describe('Discover and story lists (S1-E5-01, S1-E5-09)', () => {
     browser,
   }) => {
     const page = await openAsVisitor(browser, '/');
-    await page.getByRole('banner').getByRole('link', { name: 'Read', exact: true }).click();
+    // A visitor's Read is a menu on the website top bar (NEWLOOK-2, board A02): Discover opens it.
+    await page.getByRole('banner').getByRole('button', { name: 'Read', exact: true }).click();
+    await page.getByRole('menuitem', { name: 'Discover' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Read' })).toBeVisible();
     // The board's five shelves since LOOK-4b (D5); a visitor has no follows shelf.
     await expect(page.getByRole('region', { name: 'Popular', exact: true })).toBeVisible();
