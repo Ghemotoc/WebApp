@@ -28,7 +28,13 @@
       "more": "Mai multe concursuri",
       "emptyHeading": "Concursuri",
       "empty": "Niciun concurs nu e deschis acum. Cele noi apar aici.",
-      "moreEmpty": "Niciun alt concurs nu e deschis acum."
+      "moreEmpty": "Niciun alt concurs nu e deschis acum.",
+      "andResults": "Concursuri și rezultate",
+      "ourContest": "Concurs {{productName}}",
+      "sponsoredBy": "sponsorizat de {{sponsor}}",
+      "classTitle": "{{className}}: {{contestName}}",
+      "classContest": "Concurs de clasă",
+      "classOnly": "doar clasa îl vede"
     },
     "prompt": {
       "eyebrow": "Tema săptămânii",
@@ -348,6 +354,19 @@
       "titleFirst": "Totul pentru",
       "titleSecond": "capitolul următor.",
       "sideLabel": "Unelte de scris"
+    },
+    "contestsPage": {
+      "documentTitle": "Concursuri și rezultate · {{productName}}",
+      "backToHub": "Înapoi la Spațiul scriitorilor",
+      "intro": "Concursurile deschise pentru înscrieri, cele din clase și rezultatele de până acum. Pagina fiecărui concurs are regulile și clasamentul complet.",
+      "signedOut": "Conectează-te ca să vezi concursurile deschise pentru înscrieri.",
+      "openHeading": "Deschise pentru înscrieri",
+      "classesHeading": "În clase",
+      "resultsHeading": "Rezultate",
+      "resultsOn": "Rezultate pe {{day}}",
+      "winner": "Premiul I: {{name}}",
+      "resultsEmpty": "Încă nu sunt rezultate. Concursurile încheiate apar aici după ce juriul le publică.",
+      "resultsLoadFailed": "Nu am putut încărca rezultatele. Verifică conexiunea și încearcă din nou."
     }
   },
   "hubStaff": {

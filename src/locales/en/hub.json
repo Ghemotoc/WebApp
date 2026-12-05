@@ -28,7 +28,13 @@
       "more": "More contests",
       "emptyHeading": "Contests",
       "empty": "No contest is open right now. New ones show here.",
-      "moreEmpty": "No other contests open right now."
+      "moreEmpty": "No other contests open right now.",
+      "andResults": "Contests and results",
+      "ourContest": "{{productName}} contest",
+      "sponsoredBy": "sponsored by {{sponsor}}",
+      "classTitle": "{{className}}: {{contestName}}",
+      "classContest": "Class contest",
+      "classOnly": "only the class sees it"
     },
     "prompt": {
       "eyebrow": "Prompt of the week",
@@ -348,6 +354,19 @@
       "titleFirst": "Everything for the",
       "titleSecond": "next chapter.",
       "sideLabel": "Writing tools"
+    },
+    "contestsPage": {
+      "documentTitle": "Contests and results · {{productName}}",
+      "backToHub": "Back to the Writers’ hub",
+      "intro": "Contests open for entries, the ones in classes and the results so far. Each contest’s page has its rules and every placing.",
+      "signedOut": "Log in to see the contests open for entries.",
+      "openHeading": "Open for entries",
+      "classesHeading": "In classes",
+      "resultsHeading": "Results",
+      "resultsOn": "Results on {{day}}",
+      "winner": "Winner: {{name}}",
+      "resultsEmpty": "No results yet. Finished contests show here once the judges publish them.",
+      "resultsLoadFailed": "We couldn’t load the results. Check the connection and try again."
     }
   },
   "hubStaff": {

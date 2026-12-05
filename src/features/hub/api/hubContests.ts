@@ -6,10 +6,14 @@
  * writer can enter today. Members can't read the contests table itself (contests_select_staff),
  * so this function is the hub's only way in. GAPS-12a adds each contest's entry count and its
  * cover: the landing page's first picture, as a signed address once it passed its check
- * (features/pictures/api/pictures.ts).
+ * (features/pictures/api/pictures.ts). NEWLOOK-3c adds the sponsor staff typed in the contest editor.
  */
 import { pictureViewsFromJson } from '@/features/pictures/api/pictures';
+import type { Database } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
+
+/** A story rating, as the database names it. */
+type StoryRating = Database['public']['Enums']['story_rating'];
 
 /** One open contest as the hub shows it. */
 export interface HubContest {
@@ -30,6 +34,10 @@ export interface HubContest {
   coverUrl: string | null;
   coverAltRo: string;
   coverAltEn: string;
+  /** Who sponsors it ("Libris"); empty when the platform runs it (NEWLOOK-3c, board A03). */
+  sponsorName: string;
+  /** The rating the contest's youngest writers may read, its audience on the board (NEWLOOK-3c). */
+  audience: StoryRating;
 }
 
 /**
@@ -75,6 +83,8 @@ export async function fetchHubContests(client: AppSupabaseClient): Promise<HubCo
       coverUrl: await coverUrlFrom(client, row.cover),
       coverAltRo: row.cover_alt_ro,
       coverAltEn: row.cover_alt_en,
+      sponsorName: row.sponsor_name,
+      audience: row.audience,
     })),
   );
 }

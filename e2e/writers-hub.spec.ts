@@ -12,6 +12,8 @@
  * - the avatar menu has Resources, which lists the fifteen how-to guides from the CMS and the
  *   writers' rights page, and a guide opens as its help page;
  * - signed out, /hub asks the visitor to log in;
+ * - the Contests heading's "Contests and results" link opens /hub/contests, with the open contests
+ *   and the published results; signed out it shows the results and a log-in line (NEWLOOK-3c);
  * - both pages have no serious axe issue and no sideways scroll at 390, 768 and 1440 px, in light
  *   and night, Romanian and English (CLAUDE.md rules 9 and 21), and no doodle is drawn.
  * Test data: a throwaway account of its own, because the axe views change the account's language
@@ -264,7 +266,36 @@ test.describe('the Writers’ hub and Resources (G9a)', () => {
     ).toBeVisible();
   });
 
-  for (const view of everyView(['/hub', '/resources'])) {
+  test('the hub’s Contests and results link opens every contest and the results', async ({
+    browser,
+  }) => {
+    // Board A03 (NEWLOOK-3c): the link at the right of the Contests heading.
+    const page = await openSignedIn(browser);
+    await page.goto('/hub');
+    const contests = page.getByRole('region', { name: 'Concursuri', exact: true });
+    await contests.getByRole('link', { name: 'Concursuri și rezultate' }).click();
+    await expect(page).toHaveURL(/\/hub\/contests$/);
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Concursuri și rezultate' }),
+    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Deschise pentru înscrieri' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Rezultate', exact: true })).toBeVisible();
+    await expectNoDoodles(page);
+    await page.context().close();
+  });
+
+  test('signed out, Contests and results shows the results and asks to log in', async ({
+    page,
+  }) => {
+    await page.goto('/hub/contests');
+    await expect(
+      page.getByText('Conectează-te ca să vezi concursurile deschise pentru înscrieri.'),
+    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Rezultate', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Deschise pentru înscrieri' })).toHaveCount(0);
+  });
+
+  for (const view of everyView(['/hub', '/resources', '/hub/contests'])) {
     test(`no serious axe issue on ${view.address} at ${view.width} px, ${view.theme}, ${view.language}`, async ({
       browser,
     }) => {

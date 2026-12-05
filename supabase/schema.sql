@@ -10767,7 +10767,7 @@ begin
     what_counts_ro = changed.what_counts_ro, what_counts_en = changed.what_counts_en,
     word_limit = changed.word_limit, prize_ro = changed.prize_ro, prize_en = changed.prize_en,
     prize_delivered_by = changed.prize_delivered_by, judges = changed.judges,
-    rules_page_key = changed.rules_page_key
+    rules_page_key = changed.rules_page_key, sponsor_name = changed.sponsor_name
   where id = target_contest_id;
   perform public.log_staff_action('contest.saved', 'contests', target_contest_id::text, null, null,
     to_jsonb(current_row) - array['created_at', 'updated_at'], to_jsonb(changed) - array['created_at', 'updated_at']);
@@ -24519,8 +24519,10 @@ CREATE TABLE IF NOT EXISTS "public"."contests" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "results_published_at" timestamp with time zone,
+    "sponsor_name" "text" DEFAULT ''::"text" NOT NULL,
     CONSTRAINT "contests_age_groups_are_known" CHECK (("age_groups" <@ ARRAY['13_to_15'::"text", '16_to_17'::"text", '18_plus'::"text"])),
     CONSTRAINT "contests_rules_key_is_an_address" CHECK ((("rules_page_key" IS NULL) OR ("rules_page_key" ~ '^[a-z0-9][a-z0-9-]{0,59}$'::"text"))),
+    CONSTRAINT "contests_sponsor_name_length" CHECK (("char_length"("sponsor_name") <= 80)),
     CONSTRAINT "contests_word_limit_is_sensible" CHECK ((("word_limit" IS NULL) OR (("word_limit" >= 100) AND ("word_limit" <= 500000))))
 );
 
@@ -24534,6 +24536,10 @@ Writing contests run from the admin site (S1-E11-15). Staff-written platform dat
 
 
 COMMENT ON COLUMN "public"."contests"."results_published_at" IS 'When the results went public on the landing page (S1-E11-15 criterion 8).';
+
+
+
+COMMENT ON COLUMN "public"."contests"."sponsor_name" IS 'Who sponsors the contest, as staff type it ("Libris"); empty for a contest the platform runs itself. Shown on the Writers'' hub (NEWLOOK-3c, board A03).';
 
 
 
@@ -24584,10 +24590,13 @@ begin
   changed.prize_en := btrim(coalesce(details ->> 'prize_en', current_row.prize_en));
   changed.prize_delivered_by := btrim(coalesce(details ->> 'prize_delivered_by', current_row.prize_delivered_by));
   changed.judges := btrim(coalesce(details ->> 'judges', current_row.judges));
+  -- NEWLOOK-3c: the sponsor, shown on the hub as "sponsored by …".
+  changed.sponsor_name := btrim(coalesce(details ->> 'sponsor_name', current_row.sponsor_name));
   if greatest(length(changed.name_ro), length(changed.name_en)) > 120
      or greatest(length(changed.what_counts_ro), length(changed.what_counts_en)) > 1000
      or greatest(length(changed.prize_ro), length(changed.prize_en), length(changed.judges)) > 500
-     or length(changed.prize_delivered_by) > 200 then
+     or length(changed.prize_delivered_by) > 200
+     or length(changed.sponsor_name) > 80 then
     raise exception 'A field is too long.' using errcode = 'check_violation', hint = 'too_long';
   end if;
   -- Step 2: the dates (JSON null clears one).
@@ -24906,6 +24915,43 @@ COMMENT ON COLUMN "public"."conversations"."recipient_user_id" IS 'Who the first
 
 
 COMMENT ON COLUMN "public"."conversations"."said_no_thanks_at" IS 'When the recipient answered the request with "No thanks" (IDEAS-2 idea 7); the sender may ask again 30 days later.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."contests_with_results"() RETURNS TABLE("contest_id" "uuid", "name_ro" "text", "name_en" "text", "page_slug" "text", "results_published_at" timestamp with time zone, "entry_count" integer, "winner_name" "text", "sponsor_name" "text")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select contests.id, contests.name_ro, contests.name_en, pages.slug,
+    contests.results_published_at,
+    -- Step 1: the entries that counted (withdrawn and disqualified ones don't).
+    (select count(*)::integer from public.contest_entries
+     where contest_entries.contest_id = contests.id and contest_entries.status = 'valid'),
+    -- Step 2: the winner by pen name, as the landing page names them; the first by handle when
+    -- staff named more than one.
+    coalesce((select public.display_name(profiles.handle, profiles.pen_name)
+              from public.contest_entries as entries
+              join public.profiles on profiles.id = entries.user_id
+              where entries.contest_id = contests.id and entries.status = 'valid'
+                and entries.award = 'winner'
+              order by profiles.handle
+              limit 1), ''),
+    contests.sponsor_name
+  from public.contests
+  join public.landing_pages as pages on pages.id = contests.landing_page_id
+  -- Step 3: only published results on a page that still shows.
+  where contests.results_published_at is not null
+    and pages.archived_at is null
+    and public.landing_page_live_version(pages.id) is not null
+  order by contests.results_published_at desc, contests.name_en
+  limit 50;
+$$;
+
+
+ALTER FUNCTION "public"."contests_with_results"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."contests_with_results"() IS 'Contests whose results are published, newest first, with the winner''s pen name, for the Contests and results page (NEWLOOK-3c, board A03). Public, like the landing pages that show the same results.';
 
 
 
@@ -37574,6 +37620,34 @@ ALTER FUNCTION "public"."my_class_choices"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."my_class_choices"() IS 'Internal: the class spaces the caller could share a story with (S1-E8-11).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."my_class_contests"() RETURNS TABLE("space_slug" "text", "class_name" "text", "contest_name" "text", "ends_on" "date")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select spaces.slug, spaces.name, competitions.name, competitions.ends_on
+  from public.class_competitions as competitions
+  join public.spaces on spaces.id = competitions.space_id
+  where (select auth.uid()) is not null
+    -- Step 1: a class that is still running, not deleted or archived.
+    and spaces.kind = 'class' and spaces.deleted_at is null and spaces.archived_at is null
+    -- Step 2: the caller teaches it or belongs to it.
+    and (spaces.user_id = (select auth.uid())
+         or public.class_points_is_pupil(spaces, (select auth.uid())))
+    -- Step 3: still running (results not published), and not hidden from pupils.
+    and competitions.published_at is null
+    and (spaces.user_id = (select auth.uid())
+         or not public.is_moderated_away('class_competition', competitions.id))
+  order by competitions.ends_on, competitions.name;
+$$;
+
+
+ALTER FUNCTION "public"."my_class_contests"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_class_contests"() IS 'The competitions running now in the caller''s classes (teacher or pupil), for the Writers'' hub and Contests and results (NEWLOOK-3c, board A03; S1-E8-15).';
 
 
 
@@ -66161,7 +66235,7 @@ COMMENT ON FUNCTION "public"."writers_hub_calls"() IS 'The calls for submissions
 
 
 
-CREATE OR REPLACE FUNCTION "public"."writers_hub_contests"() RETURNS TABLE("contest_id" "uuid", "name_ro" "text", "name_en" "text", "page_slug" "text", "entries_close_on" "date", "word_limit" integer, "prize_ro" "text", "prize_en" "text", "entry_count" integer, "cover" "jsonb", "cover_alt_ro" "text", "cover_alt_en" "text")
+CREATE OR REPLACE FUNCTION "public"."writers_hub_contests"() RETURNS TABLE("contest_id" "uuid", "name_ro" "text", "name_en" "text", "page_slug" "text", "entries_close_on" "date", "word_limit" integer, "prize_ro" "text", "prize_en" "text", "entry_count" integer, "cover" "jsonb", "cover_alt_ro" "text", "cover_alt_en" "text", "sponsor_name" "text", "audience" "public"."story_rating")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -66177,7 +66251,16 @@ CREATE OR REPLACE FUNCTION "public"."writers_hub_contests"() RETURNS TABLE("cont
                 and picture_checks.kind = 'landing_picture' and picture_checks.deleted_at is null),
              '{}'::jsonb),
     coalesce(cover_block.block -> 'ro' ->> 'alt', ''),
-    coalesce(cover_block.block -> 'en' ->> 'alt', '')
+    coalesce(cover_block.block -> 'en' ->> 'alt', ''),
+    contests.sponsor_name,
+    -- The audience: the youngest age group the contest takes, as the rating those writers may
+    -- read (13 to 15 → 13+, 16 to 17 → 16+, adults only → 18+), so the hub writes the same words
+    -- as a story's rating.
+    case
+      when '13_to_15' = any (contests.age_groups) then '13_plus'::public.story_rating
+      when '16_to_17' = any (contests.age_groups) then '16_plus'::public.story_rating
+      else '18_plus'::public.story_rating
+    end
   from public.contests
   join public.landing_pages as pages on pages.id = contests.landing_page_id
   -- The live version's first block that carries a picture, top to bottom (the hero comes first).
@@ -66204,7 +66287,7 @@ $$;
 ALTER FUNCTION "public"."writers_hub_contests"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."writers_hub_contests"() IS 'The contests the signed-in writer can enter today, each with its entry count and cover picture, for the Writers'' hub (G9a, GAPS-12a; S1-E11-15 rules).';
+COMMENT ON FUNCTION "public"."writers_hub_contests"() IS 'The contests the signed-in writer can enter today, each with its entry count, cover picture, sponsor and audience, for the Writers'' hub (G9a, GAPS-12a, NEWLOOK-3c; S1-E11-15 rules).';
 
 
 
@@ -82825,6 +82908,12 @@ GRANT SELECT ON TABLE "public"."conversations" TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."contests_with_results"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."contests_with_results"() TO "anon";
+GRANT ALL ON FUNCTION "public"."contests_with_results"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."conversation_between"("first_user_id" "uuid", "second_user_id" "uuid") FROM PUBLIC;
 
 
@@ -84581,6 +84670,11 @@ REVOKE ALL ON FUNCTION "public"."my_chapter_scene"("target_scene_id" "uuid") FRO
 
 
 REVOKE ALL ON FUNCTION "public"."my_class_choices"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."my_class_contests"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_class_contests"() TO "authenticated";
 
 
 

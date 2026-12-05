@@ -3293,6 +3293,7 @@ export type Database = {
           results_on: string | null;
           results_published_at: string | null;
           rules_page_key: string | null;
+          sponsor_name: string;
           updated_at: string;
           user_id: string | null;
           what_counts_en: string;
@@ -3333,6 +3334,7 @@ export type Database = {
           results_on?: string | null;
           results_published_at?: string | null;
           rules_page_key?: string | null;
+          sponsor_name?: string;
           updated_at?: string;
           user_id?: string | null;
           what_counts_en?: string;
@@ -3358,6 +3360,7 @@ export type Database = {
           results_on?: string | null;
           results_published_at?: string | null;
           rules_page_key?: string | null;
+          sponsor_name?: string;
           updated_at?: string;
           user_id?: string | null;
           what_counts_en?: string;
@@ -15540,6 +15543,19 @@ export type Database = {
         };
         Returns: boolean;
       };
+      contests_with_results: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          contest_id: string;
+          entry_count: number;
+          name_en: string;
+          name_ro: string;
+          page_slug: string;
+          results_published_at: string;
+          sponsor_name: string;
+          winner_name: string;
+        }[];
+      };
       conversation_between: {
         Args: { first_user_id: string; second_user_id: string };
         Returns: {
@@ -17240,6 +17256,15 @@ export type Database = {
         };
       };
       my_class_choices: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_class_contests: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          class_name: string;
+          contest_name: string;
+          ends_on: string;
+          space_slug: string;
+        }[];
+      };
       my_conversations: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -20812,6 +20837,7 @@ export type Database = {
       writers_hub_contests: {
         Args: Record<PropertyKey, never>;
         Returns: {
+          audience: Database['public']['Enums']['story_rating'];
           contest_id: string;
           cover: Json;
           cover_alt_en: string;
@@ -20823,6 +20849,7 @@ export type Database = {
           page_slug: string;
           prize_en: string;
           prize_ro: string;
+          sponsor_name: string;
           word_limit: number;
         }[];
       };
