@@ -16506,6 +16506,7 @@ export type Database = {
         Returns: string;
       };
       landing_words_this_month: { Args: Record<PropertyKey, never>; Returns: number };
+      landing_writers_this_month: { Args: Record<PropertyKey, never>; Returns: number };
       landing_youngest_ratings: {
         Args: { content: Json };
         Returns: Database['public']['Enums']['story_rating'][];

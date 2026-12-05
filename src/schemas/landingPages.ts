@@ -83,6 +83,8 @@ export const landingFieldRules: Record<
     { field: 'title_accent', longest: 80, isRequired: false },
     { field: 'button_label', longest: 40, isRequired: false },
     { field: 'member_button_label', longest: 40, isRequired: false },
+    // NEWLOOK-3d (board A10): the note under the buttons, optional.
+    { field: 'note', longest: 200, isRequired: false },
   ],
   text: [
     { field: 'heading', longest: 80, isRequired: true },

@@ -145,6 +145,22 @@ export async function fetchLandingWordsThisMonth(
 }
 
 /**
+ * Reads how many writers wrote this month, for the line under a hero's live count (NEWLOOK-3d,
+ * board A10 "3,412 writers · updated every minute").
+ *
+ * @param client - the Supabase client (signed in or not)
+ * @returns the count, or null while fewer than five writers wrote this month
+ * @throws WebsiteContentError when the server can't be reached
+ */
+export async function fetchLandingWritersThisMonth(
+  client: AppSupabaseClient,
+): Promise<number | null> {
+  const { data, error } = await client.rpc('landing_writers_this_month');
+  if (error) throw websiteErrorFrom(error);
+  return data;
+}
+
+/**
  * Asks for, or cancels, the one notification when a page's entries open (part a2b, criterion 8).
  *
  * @param client - the signed-in reader's Supabase client

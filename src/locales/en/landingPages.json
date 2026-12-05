@@ -439,12 +439,15 @@
     "button": "Copy page",
     "hint": "The copy takes the saved draft, or the newest version, and stays a draft until it is published."
   },
-  "steps": {
-    "label": "Step {{number}}"
-  },
   "hero": {
     "howItWorks": "How it works",
     "liveCount": "Live count",
-    "wordsSoFar": "words written so far this month"
+    "wordsSoFar": "words written so far this month",
+    "writersLine_one": "{{writers}} writer · updated every minute",
+    "writersLine_few": "{{writers}} writers · updated every minute",
+    "writersLine_other": "{{writers}} writers · updated every minute"
+  },
+  "questions": {
+    "contact": "Anything else goes to {{email}}."
   }
 }

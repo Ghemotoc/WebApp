@@ -27,7 +27,7 @@
  * look's values since NEWLOOK-1a (Robert, 4 Dec 2026), applied to member and staff screens alike
  * (staff look matches the member site, S1-E11-40):
  *   7. No hand-typed text size (text-[15px], text-sm): a member screen uses the type styles in
- *      src/styles/index.css (type-display-1 to type-reading).
+ *      src/styles/index.css (type-figure to type-reading).
  *   8. Two weights for Inter and Literata (400 and 600), and Funnel Display 700 only in the
  *      wordmark: no font-medium, font-extrabold, font-black, font-light or font-thin, and the
  *      wordmark font only in the wordmark utility.

@@ -62,6 +62,8 @@
  * 23 Nov 2026: headings are Literata 600 (Funnel Display 700 is kept only for the wordmark, the
  * `wordmark` utility below), everything else Inter. Member screens never type a size of their own
  * (text-[15px], text-sm): src/test/designRules.test.ts fails the build when one does.
+ *   type-figure      Literata 120/120, 600, -0.03em: one big number, the live count on a campaign
+ *                    landing page (board A10's .count .n, NEWLOOK-3d)
  *   type-display-1   Literata 72/72, 600, -0.03em: the landing hero's big line
  *   type-display-2   Literata 56/60, 600, -0.02em: a hero on an inner landing page
  *   type-display     Literata 48/52, 600, -0.02em: the one page title on wide screens (d-3)
@@ -84,6 +86,15 @@
  * eyebrow colour. They come first in the stylesheet, so a colour, font, weight or line-height
  * class on the same element still wins over them. The kicker's capitals come from CSS only.
  */
+@utility type-figure {
+  font-family: var(--font-heading);
+  font-size: 120px;
+  line-height: 120px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--heading);
+}
+
 @utility type-display-1 {
   font-family: var(--font-heading);
   font-size: 72px;
