@@ -111,6 +111,52 @@
       "loadFailed": "Nu am putut încărca scriitorul săptămânii. Verifică conexiunea și încearcă din nou.",
       "empty": "Încă nu avem un scriitor al săptămânii. Echipa alege unul în fiecare săptămână."
     },
+    "writingDays": {
+      "heading": "Zile de scris",
+      "homeHeading": "Săptămâna aceasta",
+      "changeTarget": "Schimbă ținta",
+      "ofTargetThisWeek": "{{count}} din {{target}} zile de scris săptămâna aceasta",
+      "noTargetThisWeek_one": "{{count}} zi de scris săptămâna aceasta",
+      "noTargetThisWeek_few": "{{count}} zile de scris săptămâna aceasta",
+      "noTargetThisWeek_other": "{{count}} de zile de scris săptămâna aceasta",
+      "ofTarget": "{{count}} din {{target}} zile de scris",
+      "noTarget_one": "{{count}} zi de scris",
+      "noTarget_few": "{{count}} zile de scris",
+      "noTarget_other": "{{count}} de zile de scris",
+      "stripLabel": "Zilele de scris din săptămâna aceasta",
+      "day": {
+        "wrote": "{{weekday}}, ai scris",
+        "today": "{{weekday}}, azi",
+        "rest": "{{weekday}}, zi de pauză"
+      },
+      "missedDay": "O zi ratată nu costă nimic.",
+      "homeNote": "Ținta vine din Setări. O zi ratată nu costă nimic.",
+      "streak_one": "Serie de {{count}} zi, cu două zile de pauză pe săptămână",
+      "streak_few": "Serie de {{count}} zile, cu două zile de pauză pe săptămână",
+      "streak_other": "Serie de {{count}} de zile, cu două zile de pauză pe săptămână",
+      "lastStreak_one": "Ultima serie: {{count}} zi",
+      "lastStreak_few": "Ultima serie: {{count}} zile",
+      "lastStreak_other": "Ultima serie: {{count}} de zile",
+      "monthHeading": "Luna de scris",
+      "closesIn_one": "se încheie peste {{count}} zi",
+      "closesIn_few": "se încheie peste {{count}} zile",
+      "closesIn_other": "se încheie peste {{count}} de zile",
+      "closesToday": "se încheie azi",
+      "wordsOfGoal": "{{words}} din {{goal}} de cuvinte",
+      "monthLine": "{{words}} din {{goal}} de cuvinte · {{percent}}% din obiectiv",
+      "loadFailed": "Nu am putut încărca zilele de scris. Verifică conexiunea și încearcă din nou."
+    },
+    "milestones": {
+      "heading": "Repere luna aceasta",
+      "names": {
+        "first_5000": "Primele 5.000 de cuvinte",
+        "notes_10": "10 comentarii la un capitol",
+        "contest_entry": "Prima înscriere la un concurs",
+        "goal": "{{words}} de cuvinte"
+      },
+      "next": "urmează",
+      "note": "Doar repere în text, fără insigne de adunat."
+    },
     "invitation": {
       "eyebrow": "Invitație",
       "heading": "Echipa te-a ales scriitorul săptămânii",
@@ -125,42 +171,6 @@
       "withdraw": "Scoate cardul",
       "agreeAfterAll": "Accept totuși",
       "failed": "Nu am putut salva răspunsul. Încearcă din nou."
-    },
-    "month": {
-      "eyebrow": "Cuvinte scrise luna aceasta",
-      "ofGoal": "din {{goal}} de cuvinte",
-      "progressLabel": "{{percent}}% din {{goal}} de cuvinte luna aceasta",
-      "streak_one": "Serie de {{count}} zi",
-      "streak_few": "Serie de {{count}} zile",
-      "streak_other": "Serie de {{count}} de zile",
-      "noStreak": "Nicio serie încă",
-      "words_one": "{{formatted}} cuvânt",
-      "words_few": "{{formatted}} cuvinte",
-      "words_other": "{{formatted}} de cuvinte",
-      "badgesHeading": "Insigne luna aceasta",
-      "badges": {
-        "streak_5": "Serie de 5 zile",
-        "first_5000": "Primele 5.000",
-        "comments_10": "10 comentarii",
-        "contest_entry": "Înscriere la concurs",
-        "words_15000": "15.000 de cuvinte"
-      },
-      "earned": "Obținută",
-      "notYet": "Încă nu",
-      "note": "Se numără din salvările din editor. Nimeni altcineva nu vede asta.",
-      "loadFailed": "Nu am putut încărca luna de scris. Verifică conexiunea și încearcă din nou.",
-      "daysInRow_one": "{{count}} zi la rând",
-      "daysInRow_few": "{{count}} zile la rând",
-      "daysInRow_other": "{{count}} de zile la rând",
-      "pace_one": "{{formatted}} cuvânt pe zi te ține în ritm",
-      "pace_few": "{{formatted}} cuvinte pe zi te țin în ritm",
-      "pace_other": "{{formatted}} de cuvinte pe zi te țin în ritm",
-      "goalReached": "Ținta lunii e atinsă",
-      "barLabel": "{{percent}}% din ținta lunii de scris",
-      "wordsOfGoal": "{{words}} din {{goal}} de cuvinte",
-      "percentOfGoal": "{{percent}}% din obiectiv",
-      "heading": "Luna de scris · ziua {{day}}",
-      "seeBoard": "Vezi panoul lunii de scris"
     },
     "path": {
       "eyebrow": "Traseu de învățare",
@@ -444,6 +454,16 @@
       "empty": "Nicio sesiune încă. Spațiul arată lista după ce este adăugată prima.",
       "listLabel": "Sesiuni live, cele mai târzii primele",
       "refused": "Completează titlurile (cel mult 120 de caractere), locul (cel mult 80) și începutul. Un link trebuie să înceapă cu https://."
+    },
+    "writingDays": {
+      "heading": "Zile de scris și repere",
+      "intro": "Zilele de scris apar pe Acasă ca Săptămâna aceasta și în Spațiul scriitorilor cu luna de scris; Reperele lunii apar în Spațiul scriitorilor. Cifrele fiecărui membru rămân private: echipa nu le vede niciodată.",
+      "switches": {
+        "writing_days": "Arată zilele de scris și luna de scris",
+        "writing_milestones": "Arată Repere luna aceasta"
+      },
+      "shown": "Afișat",
+      "hidden": "Ascuns"
     }
   },
   "resources": {

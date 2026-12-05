@@ -11,12 +11,11 @@
  * (the board's "Last Sunday's shelf", NEWLOOK-3c); Contests, the leading one in a box and the others as a list; a wide
  * banner below 1200 px (slot hub_wide); the seven-day learning path (GAPS-12g); the writing
  * guides as four cards; the live sessions (GAPS-12h); the calls for submissions (GAPS-12d).
- * Side column ("Writing tools"): the yellow Writing card (as on Home), the words written this
- * month, this week's numbers (GAPS-12b), the month's badges (GAPS-12f), the writer of the week
- * (GAPS-12e), the tools and the side box from 1200 px (slot hub_side). A member sees one of the
- * two adverts, never both, because side boxes are not drawn under 1200 px.
- * The board's writing days and milestones are features of their own (the handover's Features
- * tab), each its own pull request; until they land their places stay empty.
+ * Side column ("Writing tools"): the yellow Writing card (as on Home), Writing days with the
+ * writing month (NEWLOOK-3c), this week's numbers (GAPS-12b), Milestones this month (NEWLOOK-3c;
+ * they replace the month's badges of GAPS-12f, which board A03 no longer draws), the writer of
+ * the week (GAPS-12e), the tools and the side box from 1200 px (slot hub_side). A member sees one
+ * of the two adverts, never both, because side boxes are not drawn under 1200 px.
  * Signed out, it says to log in, as Notifications does.
  * Who shows it: the router, at /hub. What it calls: the Hub* sections below, HomeWritingCard,
  * PageAdSlot and useSession.
@@ -35,7 +34,7 @@ import { HomeWritingCard } from './HomeWritingCard';
 import { HubCalls } from './HubCalls';
 import { HubContests } from './HubContests';
 import { HubGuideRows } from './HubGuideRows';
-import { HubMonth } from './HubMonth';
+import { HubMilestones } from './HubMilestones';
 import { HubPath } from './HubPath';
 import { HubPrompt } from './HubPrompt';
 import { HubPromptPicks } from './HubPromptPicks';
@@ -43,7 +42,7 @@ import { HubSessions } from './HubSessions';
 import { HubSpotlight } from './HubSpotlight';
 import { HubTools } from './HubTools';
 import { HubWeek } from './HubWeek';
-import { HubWordsThisMonth } from './HubWordsThisMonth';
+import { HubWritingDays } from './HubWritingDays';
 
 /**
  * The top of the page: the place and the day in small capitals, then the title.
@@ -99,9 +98,9 @@ function SideColumn() {
   return (
     <aside aria-label={t('hub.writersHub.sideLabel')} className="flex min-w-0 flex-col gap-5">
       <HomeWritingCard />
-      <HubWordsThisMonth />
+      <HubWritingDays />
       <HubWeek />
-      <HubMonth />
+      <HubMilestones />
       <HubSpotlight />
       <HubTools />
       {/* Board A03: the hub's side box (slot hub_side), hidden under 1200 px like every side box. */}

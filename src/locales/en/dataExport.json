@@ -316,6 +316,7 @@
       "teacher_checks": "The request for the Teacher badge.",
       "waitlist_entries": "Your place on the waiting list: when you joined, what you said you came for (write, read or both) and when you were let in.",
       "writer_spotlights": "Times you were picked as writer of the week, and the answer you gave.",
+      "writing_habits": "Your writing days target, writing month goal and whether you keep a streak.",
       "writing_days": "How many new words you wrote each day (never the words themselves)."
     },
     "empty": "(empty)",

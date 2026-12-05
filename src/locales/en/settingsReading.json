@@ -18,6 +18,23 @@
     "targetHint": "Any number from 1 to 600, or leave it empty for no target.",
     "remindHint": "One notification that day, at the time you pick. Never about a missed day. Not between 22:00 and 07:00: those are quiet hours for under-18s."
   },
+  "writing": {
+    "heading": "Writing days",
+    "intro": "Only you see this. A day counts when new words are saved in the editor. Home and the Writers’ hub show the week.",
+    "target": "Writing days a week",
+    "noTarget": "No target",
+    "daysOption_one": "{{count}} day",
+    "daysOption_few": "{{count}} days",
+    "daysOption_other": "{{count}} days",
+    "goal": "Writing month goal",
+    "goalOption": "{{words}} words",
+    "streak": "Keep a streak",
+    "streakHint": "Two rest days a week. A missed week ends it, and the last streak stays on show.",
+    "noStreakUnder18": "Under 18 there is no streak, only the days and the target.",
+    "saved": "Saved.",
+    "saveFailed": "That change wasn’t saved. Check the connection and try again.",
+    "loadFailed": "The writing days could not be loaded. Check the connection and try again."
+  },
   "offline": {
     "heading": "Offline reading",
     "label": "Comes with the apps",

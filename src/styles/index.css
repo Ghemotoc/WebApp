@@ -2525,3 +2525,64 @@ html[data-comment-bar] .tmc-quote-share-bar {
   background: var(--paper);
   color: var(--ink);
 }
+
+/* Writing days (NEWLOOK-3c; boards A01 "This week" and A03 "Writing days", kit .wk and .meter):
+   seven 48 px days with 10 px corners, a day with new words filled in the selected colour with a
+   tick, today ringed in raspberry (the main button's --plum-to, raspberry by day and at night, as the kit's --action), and, only while a member from 18 keeps a streak, a missed day
+   that the streak counts as rest drawn dashed. The month's bar is 8 px with 4 px ends. */
+.tmc-week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tmc-week-strip > li {
+  display: flex;
+  height: 48px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1px solid var(--line-box);
+  border-radius: 10px;
+  background: var(--surface-box-inner);
+  color: var(--meta);
+  font: 600 12px/14px var(--font-body);
+}
+.tmc-week-strip > li.tmc-week-strip__wrote {
+  border-color: var(--chip-on);
+  background: var(--chip-on);
+  color: var(--chip-on-text);
+}
+.tmc-week-strip > li.tmc-week-strip__today {
+  border: 2px solid var(--plum-to);
+  color: var(--ink);
+}
+.tmc-week-strip > li.tmc-week-strip__rest {
+  border-style: dashed;
+  background: transparent;
+}
+.tmc-writing-meter {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--line-box);
+}
+.tmc-writing-meter > span {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--plum-to);
+}
+/* Milestones this month (NEWLOOK-3c; board A03, kit .dl): each row 10 px above and below its
+   line, and the note 10 px under the list, as the kit draws them (10 px sits between the spacing
+   steps, so it lives here rather than in a class on the page). */
+.tmc-mark-list > div {
+  padding: 10px 0;
+}
+.tmc-mark-list__note {
+  margin-top: 10px;
+}

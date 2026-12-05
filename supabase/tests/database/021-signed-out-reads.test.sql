@@ -350,6 +350,8 @@ select results_eq(
        ('writer_spotlights', 0::bigint),
        -- Words per day: the writer only (GAPS-12f).
        ('writing_days', 0::bigint),
+       -- The writing days' target, month goal and streak choice: the member only (NEWLOOK-3c).
+       ('writing_habits', 0::bigint),
        ('writing_prompts', 0::bigint)
      ) as expected (table_name, visible_rows) order by 1 $$,
   'a signed-out visitor sees only public flags, settings, markets, published legal documents, languages, categories, genres, tags, counties and age rules by country, nothing else'

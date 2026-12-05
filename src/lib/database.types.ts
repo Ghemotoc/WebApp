@@ -12080,6 +12080,45 @@ export type Database = {
           },
         ];
       };
+      writing_habits: {
+        Row: {
+          created_at: string;
+          days_per_week: number | null;
+          id: string;
+          month_goal: number;
+          shows_streak: boolean;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          days_per_week?: number | null;
+          id?: string;
+          month_goal?: number;
+          shows_streak?: boolean;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          days_per_week?: number | null;
+          id?: string;
+          month_goal?: number;
+          shows_streak?: boolean;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'writing_habits_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       writing_prompts: {
         Row: {
           created_at: string;
@@ -13623,6 +13662,10 @@ export type Database = {
       admin_set_writer_follow_picks: {
         Args: { handles: string[]; reason: string };
         Returns: undefined;
+      };
+      admin_set_writing_feature_shown: {
+        Args: { feature_key: string; turn_on: boolean };
+        Returns: boolean;
       };
       admin_sign_out_everywhere: {
         Args: { reason_given: string; target_user_id: string };
@@ -17453,6 +17496,7 @@ export type Database = {
           starts_on: string;
         }[];
       };
+      my_writing_days: { Args: Record<PropertyKey, never>; Returns: Json };
       my_writing_month: { Args: Record<PropertyKey, never>; Returns: Json };
       name_has_listed_word: { Args: { name: string }; Returns: boolean };
       name_is_approved: {
@@ -18970,6 +19014,14 @@ export type Database = {
           wanted_side_panel?: boolean;
           wanted_text_size: number;
           wanted_time_left?: string;
+        };
+        Returns: undefined;
+      };
+      save_writing_habit: {
+        Args: {
+          wanted_days_per_week: number;
+          wanted_month_goal: number;
+          wanted_shows_streak: boolean;
         };
         Returns: undefined;
       };
@@ -20819,6 +20871,12 @@ export type Database = {
         }[];
       };
       writers_to_follow_now: { Args: Record<PropertyKey, never>; Returns: Json };
+      writing_milestones_of: {
+        Args: { goal: number; month_start: string; writer_id: string };
+        Returns: Json;
+      };
+      writing_run_length: { Args: { last_day: string; written: string[] }; Returns: number };
+      writing_run_of: { Args: { today: string; writer_id: string }; Returns: Json };
       writing_streak: { Args: { today: string; writer_id: string }; Returns: number };
       written_language_for: { Args: { code: string }; Returns: string };
       youngest_age: {

@@ -1575,7 +1575,8 @@ CREATE OR REPLACE FUNCTION "public"."account_deletion_rules"() RETURNS TABLE("ta
     ('waitlist_entries', 'delete', 1, null),
     ('writer_ranks', 'delete', 1, null),
     ('writer_spotlights', 'delete', 1, null),
-    ('writing_days', 'delete', 1, null);
+    ('writing_days', 'delete', 1, null),
+    ('writing_habits', 'delete', 1, null);
 $$;
 
 
@@ -12972,6 +12973,40 @@ ALTER FUNCTION "public"."admin_set_writer_follow_picks"("handles" "text"[], "rea
 
 
 COMMENT ON FUNCTION "public"."admin_set_writer_follow_picks"("handles" "text"[], "reason" "text") IS 'Admins and the owner: replace "To follow this week" by username, logged with before and after (user story 1.4).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  was_on boolean;
+begin
+  -- Step 1: the Writers' hub staff only, and only these two switches.
+  if not public.staff_may('contests', 'act') then
+    raise exception 'Only contest staff can switch writing days.' using errcode = 'insufficient_privilege';
+  end if;
+  if feature_key is null or feature_key not in ('writing_days', 'writing_milestones') then
+    raise exception 'Only writing_days and writing_milestones switch here.' using errcode = 'check_violation';
+  end if;
+  -- Step 2: the flag as it was, locked, then the change and its log line together.
+  select feature_flags.is_enabled into was_on from public.feature_flags
+  where feature_flags.key = feature_key for update;
+  update public.feature_flags set is_enabled = coalesce(turn_on, false), updated_at = now()
+  where feature_flags.key = feature_key;
+  perform public.log_staff_action('settings.flag', 'feature_flags', feature_key, null, null,
+    jsonb_build_object('is_enabled', was_on), jsonb_build_object('is_enabled', coalesce(turn_on, false)));
+  return coalesce(turn_on, false);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) IS 'Contest staff: switch the writing days week or the milestones on the Writers'' hub on or off, logged like a Settings flag (NEWLOOK-3c).';
+
 
 
 
@@ -25982,6 +26017,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_tables"() RETURNS TABLE("table_
     ('waitlist_entries', true, null),
     ('writer_spotlights', true, null),
     ('writing_days', true, null),
+    ('writing_habits', true, null),
     ('writer_ranks', false, 'worked out from the person''s published chapters, which are in the export; the rank itself shows on the profile');
 $$;
 
@@ -39180,6 +39216,67 @@ COMMENT ON FUNCTION "public"."my_writer_spotlights"() IS 'The caller''s own writ
 
 
 
+CREATE OR REPLACE FUNCTION "public"."my_writing_days"() RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  today date := public.romania_today();
+  week_monday date;
+  month_start date := date_trunc('month', public.romania_today())::date;
+  habit public.writing_habits;
+  goal integer;
+  may_show_streak boolean;
+begin
+  if caller_id is null then
+    raise exception 'Log in to see the writing days.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 1: the member's choices, or the defaults before the first save.
+  select * into habit from public.writing_habits where writing_habits.user_id = caller_id;
+  goal := coalesce(habit.month_goal, 15000);
+  -- Step 2: a streak only from 18 (handover Features tab, 6: "no streak under 18").
+  may_show_streak := not public.is_under_18_or_unknown(caller_id);
+  week_monday := today - (extract(isodow from today)::integer - 1);
+  return jsonb_build_object(
+    'today', to_char(today, 'YYYY-MM-DD'),
+    'is_week_shown', public.is_feature_enabled('writing_days'),
+    'are_milestones_shown', public.is_feature_enabled('writing_milestones'),
+    'days_per_week', habit.days_per_week,
+    'month_goal', goal,
+    'can_show_streak', may_show_streak,
+    'shows_streak', may_show_streak and coalesce(habit.shows_streak, false),
+    -- Step 3: Monday to Sunday, each with whether it has new words.
+    'week', (select jsonb_agg(jsonb_build_object(
+        'day', to_char(days.day, 'YYYY-MM-DD'),
+        'wrote', coalesce(writing_days.words, 0) > 0) order by days.day)
+      from generate_series(week_monday, week_monday + 6, interval '1 day') as days (day)
+      left join public.writing_days
+        on writing_days.user_id = caller_id and writing_days.day = days.day::date),
+    'streak', case when may_show_streak and coalesce(habit.shows_streak, false)
+                   then public.writing_run_of(caller_id, today) end,
+    -- Step 4: the writing month against the member's own goal.
+    'month', jsonb_build_object(
+      'start', to_char(month_start, 'YYYY-MM-DD'),
+      'last_day', to_char((month_start + interval '1 month' - interval '1 day')::date, 'YYYY-MM-DD'),
+      'words', (select least(coalesce(sum(writing_days.words), 0), 2000000000)::integer
+                from public.writing_days
+                where writing_days.user_id = caller_id and writing_days.day >= month_start),
+      'goal', goal),
+    'milestones', case when public.is_feature_enabled('writing_milestones')
+                       then public.writing_milestones_of(caller_id, month_start, goal) end);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."my_writing_days"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_writing_days"() IS 'The caller''s writing days this week against their target, the writing month against their goal, the streak (18 and over, by choice) and this month''s milestones, from their own activity only (NEWLOOK-3c; boards A01, A03).';
+
+
+
+
 CREATE OR REPLACE FUNCTION "public"."my_writing_month"() RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -50917,6 +51014,46 @@ ALTER FUNCTION "public"."save_reading_settings"("wanted_font" "public"."reading_
 
 
 COMMENT ON FUNCTION "public"."save_reading_settings"("wanted_font" "public"."reading_font", "wanted_text_size" smallint, "wanted_line_spacing" "public"."reading_line_spacing", "wanted_line_width" "public"."reading_line_width", "wanted_paper" "public"."reading_paper", "wanted_night_by_clock" boolean, "wanted_night_from" time without time zone, "wanted_night_until" time without time zone, "wanted_reading_ruler" boolean, "wanted_time_left" "text", "wanted_side_panel" boolean) IS 'Keeps the caller''s reading settings for every device (S1-E4-02; IDEAS-1 part a; CALM-5 time_left; BOOKS B04 paper; WIDE-1 side_panel).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."save_writing_habit"("wanted_days_per_week" smallint, "wanted_month_goal" integer, "wanted_shows_streak" boolean) RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+begin
+  -- Step 1: a signed-in member, and a staff account doesn't write (CLAUDE.md, staff view-only).
+  if caller_id is null or public.is_staff_account(caller_id) then
+    raise exception 'Log in to change the writing days.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: the choices the screen offers, and no streak under 18.
+  if wanted_days_per_week is not null and wanted_days_per_week not between 1 and 7 then
+    raise exception 'Pick 1 to 7 writing days a week, or none.' using errcode = 'check_violation';
+  end if;
+  if wanted_month_goal is null or wanted_month_goal not in (5000, 15000, 50000) then
+    raise exception 'Pick 5,000, 15,000 or 50,000 words.' using errcode = 'check_violation';
+  end if;
+  if coalesce(wanted_shows_streak, false) and public.is_under_18_or_unknown(caller_id) then
+    raise exception 'Streaks are for members 18 and over.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 3: one row per member, made on the first save.
+  insert into public.writing_habits (user_id, days_per_week, month_goal, shows_streak)
+  values (caller_id, wanted_days_per_week, wanted_month_goal, coalesce(wanted_shows_streak, false))
+  on conflict (user_id) do update
+    set days_per_week = excluded.days_per_week,
+        month_goal = excluded.month_goal,
+        shows_streak = excluded.shows_streak;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."save_writing_habit"("wanted_days_per_week" smallint, "wanted_month_goal" integer, "wanted_shows_streak" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."save_writing_habit"("wanted_days_per_week" smallint, "wanted_month_goal" integer, "wanted_shows_streak" boolean) IS 'Keeps the caller''s weekly target of writing days, the writing month''s goal and the streak choice (18 and over only) (NEWLOOK-3c, board J34).';
+
 
 
 
@@ -66149,6 +66286,139 @@ COMMENT ON FUNCTION "public"."writers_to_follow_now"() IS '"To follow this week"
 
 
 
+CREATE OR REPLACE FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start" "date", "goal" integer) RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with running_words as (
+    -- The month's words added up day by day.
+    select writing_days.day,
+           sum(writing_days.words) over (order by writing_days.day) as words_so_far
+    from public.writing_days
+    where writing_days.user_id = writer_id and writing_days.day >= month_start
+  ),
+  chapter_notes as (
+    -- Each note from someone else on one of the writer's chapters, numbered per chapter.
+    select (comments.created_at at time zone 'Europe/Bucharest')::date as noted_on,
+           row_number() over (partition by comments.chapter_id order by comments.created_at) as place
+    from public.comments
+    join public.chapters on chapters.id = comments.chapter_id
+    where chapters.user_id = writer_id and comments.user_id <> writer_id
+      and comments.deleted_at is null
+      and (comments.created_at at time zone 'Europe/Bucharest')::date >= month_start
+  ),
+  marks as (
+    select 1 as position, 'first_5000' as key, 5000 as words,
+           (select min(running_words.day) from running_words where running_words.words_so_far >= 5000) as reached_on
+    where goal <> 5000
+    union all
+    select 2, 'notes_10', null,
+           (select min(chapter_notes.noted_on) from chapter_notes where chapter_notes.place = 10)
+    union all
+    select 3, 'contest_entry', null,
+           (select min((contest_entries.entered_at at time zone 'Europe/Bucharest')::date)
+            from public.contest_entries
+            where contest_entries.user_id = writer_id and contest_entries.status = 'valid'
+              and (contest_entries.entered_at at time zone 'Europe/Bucharest')::date >= month_start)
+    union all
+    select 4, 'goal', goal,
+           (select min(running_words.day) from running_words where running_words.words_so_far >= goal)
+  )
+  select jsonb_agg(jsonb_build_object(
+           'key', marks.key, 'words', marks.words,
+           'reached_on', to_char(marks.reached_on, 'YYYY-MM-DD')) order by marks.position)
+  from marks;
+$$;
+
+
+ALTER FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start" "date", "goal" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start" "date", "goal" integer) IS 'Internal: the writer''s milestones this month (First 5,000 words, 10 notes on one chapter, first contest entry, the goal) and the day each was reached (NEWLOOK-3c, board A03).';
+
+
+
+
+CREATE OR REPLACE FUNCTION "public"."writing_run_length"("written" "date"[], "last_day" "date") RETURNS integer
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  day_in_question date := last_day;
+  run integer := 0;
+  week_monday date;
+  counted_week date;
+  rests_this_week integer := 0;
+begin
+  loop
+    -- A run can't reach further back than the 400 days writing_days keeps.
+    exit when day_in_question < last_day - 400;
+    -- Each Monday-to-Sunday week has its own two rest days.
+    week_monday := day_in_question - (extract(isodow from day_in_question)::integer - 1);
+    if counted_week is distinct from week_monday then
+      counted_week := week_monday;
+      rests_this_week := 0;
+    end if;
+    if day_in_question = any (written) then
+      run := run + 1;
+    elsif rests_this_week < 2 then
+      -- A rest day: the run carries on past it, but it isn't counted.
+      rests_this_week := rests_this_week + 1;
+    else
+      exit;
+    end if;
+    day_in_question := day_in_question - 1;
+  end loop;
+  return run;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."writing_run_length"("written" "date"[], "last_day" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writing_run_length"("written" "date"[], "last_day" "date") IS 'Internal: the writing days in a run back from a day, two rest days a week allowed (NEWLOOK-3c; handover Features tab, 6).';
+
+
+
+
+CREATE OR REPLACE FUNCTION "public"."writing_run_of"("writer_id" "uuid", "today" "date") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  written date[];
+  running integer;
+  last_written date;
+begin
+  -- Step 1: the days with words that a run could reach.
+  select coalesce(array_agg(writing_days.day), '{}'), max(writing_days.day) into written, last_written
+  from public.writing_days
+  where writing_days.user_id = writer_id and writing_days.words > 0
+    and writing_days.day between today - 800 and today;
+  -- Step 2: the run still going, from today when it has words, else from yesterday.
+  running := public.writing_run_length(written,
+    case when today = any (written) then today else today - 1 end);
+  if running > 0 then
+    return jsonb_build_object('days', running, 'is_running', true);
+  end if;
+  -- Step 3: no run going: the last one, counted back from its last day with words.
+  if last_written is null then
+    return jsonb_build_object('days', 0, 'is_running', false);
+  end if;
+  return jsonb_build_object('days', public.writing_run_length(written, last_written), 'is_running', false);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."writing_run_of"("writer_id" "uuid", "today" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writing_run_of"("writer_id" "uuid", "today" "date") IS 'Internal: the writer''s running streak (two rest days a week allowed), or the last run once it has ended, never reset to zero (NEWLOOK-3c).';
+
+
+
+
 CREATE OR REPLACE FUNCTION "public"."writing_streak"("writer_id" "uuid", "today" "date") RETURNS integer
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -70051,6 +70321,40 @@ A writer''s net new words per day in Romanian time, kept by a trigger on chapter
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."writing_habits" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "days_per_week" smallint,
+    "month_goal" integer DEFAULT 15000 NOT NULL,
+    "shows_streak" boolean DEFAULT false NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "writing_habits_days_per_week_range" CHECK ((("days_per_week" IS NULL) OR (("days_per_week" >= 1) AND ("days_per_week" <= 7)))),
+    CONSTRAINT "writing_habits_month_goal_known" CHECK (("month_goal" = ANY (ARRAY[5000, 15000, 50000])))
+);
+
+
+ALTER TABLE "public"."writing_habits" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."writing_habits" IS 'kind: user_action
+A writer''s private writing days choices: the weekly target of writing days, the writing month''s goal and whether a streak shows (from 18 only). Personal data: the person''s own targets; nobody else reads them (NEWLOOK-3c, boards A01, A03, J34).';
+
+
+
+COMMENT ON COLUMN "public"."writing_habits"."days_per_week" IS 'The weekly target of writing days, 1 to 7, or null for none.';
+
+
+
+COMMENT ON COLUMN "public"."writing_habits"."month_goal" IS 'The writing month''s goal in words: 5,000, 15,000 or 50,000 (board A10).';
+
+
+
+COMMENT ON COLUMN "public"."writing_habits"."shows_streak" IS 'Whether the member asked to see a streak; only members 18 and over may (handover Features tab, 6).';
+
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."writing_prompts" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "prompt_ro" "text" NOT NULL,
@@ -71741,6 +72045,17 @@ ALTER TABLE ONLY "public"."writing_days"
 
 ALTER TABLE ONLY "public"."writing_days"
     ADD CONSTRAINT "writing_days_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."writing_habits"
+    ADD CONSTRAINT "writing_habits_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."writing_habits"
+    ADD CONSTRAINT "writing_habits_user_id_key" UNIQUE ("user_id");
+
 
 
 
@@ -74634,6 +74949,15 @@ CREATE OR REPLACE TRIGGER "writing_days_set_updated_at" BEFORE UPDATE ON "public
 
 
 
+CREATE OR REPLACE TRIGGER "writing_habits_refuse_user_id_change" BEFORE UPDATE ON "public"."writing_habits" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('user_id');
+
+
+
+CREATE OR REPLACE TRIGGER "writing_habits_set_updated_at" BEFORE UPDATE ON "public"."writing_habits" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+
 CREATE OR REPLACE TRIGGER "writing_prompts_set_updated_at" BEFORE UPDATE ON "public"."writing_prompts" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -76951,6 +77275,12 @@ ALTER TABLE ONLY "public"."writer_spotlights"
 
 ALTER TABLE ONLY "public"."writing_days"
     ADD CONSTRAINT "writing_days_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."writing_habits"
+    ADD CONSTRAINT "writing_habits_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
 
 
 
@@ -79302,6 +79632,18 @@ COMMENT ON POLICY "writing_days_select_own" ON "public"."writing_days" IS 'Allow
 
 
 
+ALTER TABLE "public"."writing_habits" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "writing_habits_select_own" ON "public"."writing_habits" FOR SELECT TO "authenticated" USING (("user_id" = ( SELECT "auth"."uid"() AS "uid")));
+
+
+
+COMMENT ON POLICY "writing_habits_select_own" ON "public"."writing_habits" IS 'The member reads their own writing days choices; nobody else (NEWLOOK-3c). Changes go through save_writing_habit().';
+
+
+
+
 ALTER TABLE "public"."writing_prompts" ENABLE ROW LEVEL SECURITY;
 
 
@@ -80757,6 +81099,12 @@ GRANT ALL ON FUNCTION "public"."admin_set_story_visibility"("target_story_id" "u
 
 REVOKE ALL ON FUNCTION "public"."admin_set_writer_follow_picks"("handles" "text"[], "reason" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_set_writer_follow_picks"("handles" "text"[], "reason" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) TO "authenticated";
+
 
 
 
@@ -84360,6 +84708,12 @@ GRANT ALL ON FUNCTION "public"."my_writer_spotlights"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."my_writing_days"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_writing_days"() TO "authenticated";
+
+
+
+
 REVOKE ALL ON FUNCTION "public"."my_writing_month"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_writing_month"() TO "authenticated";
 
@@ -85881,6 +86235,12 @@ GRANT ALL ON FUNCTION "public"."save_reading_position"("story_slug" "text", "cha
 
 REVOKE ALL ON FUNCTION "public"."save_reading_settings"("wanted_font" "public"."reading_font", "wanted_text_size" smallint, "wanted_line_spacing" "public"."reading_line_spacing", "wanted_line_width" "public"."reading_line_width", "wanted_paper" "public"."reading_paper", "wanted_night_by_clock" boolean, "wanted_night_from" time without time zone, "wanted_night_until" time without time zone, "wanted_reading_ruler" boolean, "wanted_time_left" "text", "wanted_side_panel" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."save_reading_settings"("wanted_font" "public"."reading_font", "wanted_text_size" smallint, "wanted_line_spacing" "public"."reading_line_spacing", "wanted_line_width" "public"."reading_line_width", "wanted_paper" "public"."reading_paper", "wanted_night_by_clock" boolean, "wanted_night_from" time without time zone, "wanted_night_until" time without time zone, "wanted_reading_ruler" boolean, "wanted_time_left" "text", "wanted_side_panel" boolean) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."save_writing_habit"("wanted_days_per_week" smallint, "wanted_month_goal" integer, "wanted_shows_streak" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."save_writing_habit"("wanted_days_per_week" smallint, "wanted_month_goal" integer, "wanted_shows_streak" boolean) TO "authenticated";
+
 
 
 
@@ -87833,6 +88193,21 @@ GRANT ALL ON FUNCTION "public"."writers_to_follow_now"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start" "date", "goal" integer) FROM PUBLIC;
+
+
+
+
+REVOKE ALL ON FUNCTION "public"."writing_run_length"("written" "date"[], "last_day" "date") FROM PUBLIC;
+
+
+
+
+REVOKE ALL ON FUNCTION "public"."writing_run_of"("writer_id" "uuid", "today" "date") FROM PUBLIC;
+
+
+
+
 REVOKE ALL ON FUNCTION "public"."writing_streak"("writer_id" "uuid", "today" "date") FROM PUBLIC;
 
 
@@ -88713,6 +89088,12 @@ GRANT SELECT ON TABLE "public"."writer_ranks" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."writing_days" TO "service_role";
 GRANT SELECT ON TABLE "public"."writing_days" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."writing_habits" TO "service_role";
+GRANT SELECT ON TABLE "public"."writing_habits" TO "authenticated";
+
 
 
 

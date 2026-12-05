@@ -3,12 +3,13 @@
  * Writers' hub shows beyond contests: the prompt of the week (GAPS-12c), Prompt picks
  * (NEWLOOK-3c), the calls for
  * submissions (GAPS-12d), the writer of the week (GAPS-12e), the learning path (GAPS-12g) and
- * the live sessions (GAPS-12h). Every change is in the audit log with the before and after values.
+ * the live sessions (GAPS-12h), and the switches for the writing days and Milestones this month
+ * (NEWLOOK-3c). Every change is in the audit log with the before and after values.
  * Plain components (staff screens).
  *
  * Who shows it: the router, inside StaffLayout; the side menu lists it under Content.
- * What it calls: PromptsSection, PromptPicksSection, CallsSection, SpotlightsSection, LearningPathSection and
- * SessionsSection. The server decides who may: each table's
+ * What it calls: PromptsSection, PromptPicksSection, CallsSection, SpotlightsSection,
+ * LearningPathSection, SessionsSection and WritingDaysSection. The server decides who may: each table's
  * policy shows other staff no rows and the admin functions refuse them (architecture 1.8.1).
  */
 import { PageContainer } from '@/components/ui/PageContainer';
@@ -21,6 +22,7 @@ import { PromptPicksSection } from './PromptPicksSection';
 import { PromptsSection } from './PromptsSection';
 import { SessionsSection } from './SessionsSection';
 import { SpotlightsSection } from './SpotlightsSection';
+import { WritingDaysSection } from './WritingDaysSection';
 
 /**
  * Renders the page.
@@ -42,6 +44,7 @@ export function StaffHubPage() {
       <SpotlightsSection />
       <LearningPathSection />
       <SessionsSection />
+      <WritingDaysSection />
     </PageContainer>
   );
 }

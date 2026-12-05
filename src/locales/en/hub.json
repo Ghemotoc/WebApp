@@ -111,6 +111,52 @@
       "loadFailed": "We couldn’t load the writer of the week. Check the connection and try again.",
       "empty": "No writer of the week yet. Staff pick one each week."
     },
+    "writingDays": {
+      "heading": "Writing days",
+      "homeHeading": "This week",
+      "changeTarget": "Change target",
+      "ofTargetThisWeek": "{{count}} of {{target}} writing days this week",
+      "noTargetThisWeek_one": "{{count}} writing day this week",
+      "noTargetThisWeek_few": "{{count}} writing days this week",
+      "noTargetThisWeek_other": "{{count}} writing days this week",
+      "ofTarget": "{{count}} of {{target}} writing days",
+      "noTarget_one": "{{count}} writing day",
+      "noTarget_few": "{{count}} writing days",
+      "noTarget_other": "{{count}} writing days",
+      "stripLabel": "Writing days this week",
+      "day": {
+        "wrote": "{{weekday}}, wrote",
+        "today": "{{weekday}}, today",
+        "rest": "{{weekday}}, rest day"
+      },
+      "missedDay": "A missed day costs nothing.",
+      "homeNote": "The target comes from Settings. A missed day costs nothing.",
+      "streak_one": "{{count}}-day streak, with two rest days a week",
+      "streak_few": "{{count}}-day streak, with two rest days a week",
+      "streak_other": "{{count}}-day streak, with two rest days a week",
+      "lastStreak_one": "Last streak: {{count}} day",
+      "lastStreak_few": "Last streak: {{count}} days",
+      "lastStreak_other": "Last streak: {{count}} days",
+      "monthHeading": "Writing month",
+      "closesIn_one": "closes in {{count}} day",
+      "closesIn_few": "closes in {{count}} days",
+      "closesIn_other": "closes in {{count}} days",
+      "closesToday": "closes today",
+      "wordsOfGoal": "{{words}} of {{goal}} words",
+      "monthLine": "{{words}} of {{goal}} words · {{percent}}% of the goal",
+      "loadFailed": "The writing days could not be loaded. Check the connection and try again."
+    },
+    "milestones": {
+      "heading": "Milestones this month",
+      "names": {
+        "first_5000": "First 5,000 words",
+        "notes_10": "10 notes on one chapter",
+        "contest_entry": "First contest entry",
+        "goal": "{{words}} words"
+      },
+      "next": "next",
+      "note": "Text marks only, no badges to collect."
+    },
     "invitation": {
       "eyebrow": "Invitation",
       "heading": "The team picked you as writer of the week",
@@ -125,42 +171,6 @@
       "withdraw": "Take the card down",
       "agreeAfterAll": "Agree after all",
       "failed": "We couldn’t save the answer. Try again."
-    },
-    "month": {
-      "eyebrow": "Words written this month",
-      "ofGoal": "of {{goal}} words",
-      "progressLabel": "{{percent}}% of {{goal}} words this month",
-      "streak_one": "{{count}}-day streak",
-      "streak_few": "{{count}}-day streak",
-      "streak_other": "{{count}}-day streak",
-      "noStreak": "No streak yet",
-      "words_one": "{{formatted}} word",
-      "words_few": "{{formatted}} words",
-      "words_other": "{{formatted}} words",
-      "badgesHeading": "Badges this month",
-      "badges": {
-        "streak_5": "5-day streak",
-        "first_5000": "First 5,000",
-        "comments_10": "10 comments",
-        "contest_entry": "Contest entry",
-        "words_15000": "15,000 words"
-      },
-      "earned": "Earned",
-      "notYet": "Not yet",
-      "note": "Counted from saves in the editor. Nobody else sees this.",
-      "loadFailed": "We couldn’t load the writing month. Check the connection and try again.",
-      "daysInRow_one": "{{count}} day in a row",
-      "daysInRow_few": "{{count}} days in a row",
-      "daysInRow_other": "{{count}} days in a row",
-      "pace_one": "{{formatted}} word a day keeps you on track",
-      "pace_few": "{{formatted}} words a day keep you on track",
-      "pace_other": "{{formatted}} words a day keep you on track",
-      "goalReached": "Goal reached this month",
-      "barLabel": "{{percent}}% of the writing month goal",
-      "wordsOfGoal": "{{words}} of {{goal}} words",
-      "percentOfGoal": "{{percent}}% of the goal",
-      "heading": "Writing month · day {{day}}",
-      "seeBoard": "See the writing month board"
     },
     "path": {
       "eyebrow": "Learning path",
@@ -444,6 +454,16 @@
       "empty": "No session yet. The hub shows the list once the first one is added.",
       "listLabel": "Live sessions, latest start first",
       "refused": "Fill in the titles (up to 120 characters), where it happens (up to 80) and the start. A link must start with https://."
+    },
+    "writingDays": {
+      "heading": "Writing days and milestones",
+      "intro": "Writing days show on Home as This week and on the Writers’ hub with the writing month; Milestones this month show on the Writers’ hub. Each member’s numbers stay private: staff never see them.",
+      "switches": {
+        "writing_days": "Show writing days and the writing month",
+        "writing_milestones": "Show Milestones this month"
+      },
+      "shown": "Shown",
+      "hidden": "Hidden"
     }
   },
   "resources": {
