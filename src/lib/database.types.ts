@@ -16484,7 +16484,10 @@ export type Database = {
       landing_page_slug_problem: { Args: { wanted_slug: string }; Returns: string };
       landing_paragraphs: {
         Args: { chapter_body: string };
-        Returns: { passage: string; place: number }[];
+        Returns: {
+          passage: string;
+          place: number;
+        }[];
       };
       landing_passage: { Args: { skip_slug?: string; wanted_language?: string }; Returns: Json };
       landing_picture_problems: { Args: { block: Json; block_path: string }; Returns: string[] };
