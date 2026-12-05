@@ -24,8 +24,8 @@ test('the contact page lists every contact point, the languages and who runs the
   await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
   await page.goto('/');
   // The footer's one "Contact us" is the form (S1-E14-04); this page has its own name (LOOK-7) and
-  // is one tap from the footer's "Legal", in the Legal centre's row of documents.
-  await page.getByRole('contentinfo').getByRole('link', { name: 'Legal', exact: true }).click();
+  // is one tap from the footer's Terms (NEWLOOK-2), in the Legal centre's row of documents.
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Terms', exact: true }).click();
   await page
     .getByRole('navigation', { name: 'Legal documents' })
     .getByRole('link', { name: 'Contact', exact: true })

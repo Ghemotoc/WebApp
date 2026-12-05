@@ -85,6 +85,8 @@ for (const width of [768, 390]) {
     const page = await context.newPage();
     await page.goto('/discover');
     await expect(page.locator('header').first()).toBeVisible();
+    // The page column comes with the lazily loaded page, after the header.
+    await expect(page.locator('[data-page-column]').first()).toBeVisible();
     const inset = await measureInset(page, 'header');
     // The header's own 14 px side padding is where its pills start and end.
     expect(inset.left - 14).toBeGreaterThanOrEqual(10);

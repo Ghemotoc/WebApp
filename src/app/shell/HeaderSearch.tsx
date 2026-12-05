@@ -29,10 +29,12 @@ export interface HeaderSearchProps {
  */
 export function HeaderSearch({ look }: HeaderSearchProps) {
   const { t } = useTranslation();
-  const quietButton = buttonClassName({ variant: 'secondary', size: 'md' });
   if (look === 'words') {
     return (
-      <NavLink to="/search" className={`${quietButton} no-underline`}>
+      <NavLink
+        to="/search"
+        className={buttonClassName({ variant: 'secondary', size: 'md' }, 'no-underline')}
+      >
         {t('nav.search')}
       </NavLink>
     );
@@ -41,7 +43,9 @@ export function HeaderSearch({ look }: HeaderSearchProps) {
     <NavLink
       to="/search"
       aria-label={t('nav.search')}
-      className={`${quietButton} w-11 px-0 no-underline`}
+      // Merged by buttonClassName, so px-0 replaces the button's own side padding and the 18 px
+      // glass keeps its size inside the 44 px square.
+      className={buttonClassName({ variant: 'secondary', size: 'md' }, 'w-11 px-0 no-underline')}
     >
       <NavIcon name="search" size={18} />
     </NavLink>

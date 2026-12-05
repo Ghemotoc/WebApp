@@ -28,9 +28,11 @@ async function openHomeInEnglish(page: Page): Promise<void> {
 }
 
 test.describe('footer pages', () => {
-  test('a visitor opens About the apps from the footer', async ({ page }) => {
-    await openHomeInEnglish(page);
-    await page.getByRole('contentinfo').getByRole('link', { name: 'About the apps' }).click();
+  // NEWLOOK-2 (boards A01 and A02): the slim footer no longer lists About the apps or For
+  // partners; both pages stay at their addresses.
+  test('About the apps opens at its address', async ({ page }) => {
+    await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
+    await page.goto('/c/apps');
     await expect(page).toHaveURL(/\/c\/apps$/);
     await expect(page.getByRole('heading', { level: 1, name: 'The apps' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Start reading' })).toHaveAttribute(
@@ -39,9 +41,11 @@ test.describe('footer pages', () => {
     );
   });
 
-  test('For partners opens its page, which ends with a button to Contact us', async ({ page }) => {
-    await openHomeInEnglish(page);
-    await page.getByRole('contentinfo').getByRole('link', { name: 'For partners' }).click();
+  test('For partners opens at its address and ends with a button to Contact us', async ({
+    page,
+  }) => {
+    await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
+    await page.goto('/c/partners');
     await expect(page).toHaveURL(/\/c\/partners$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Work with us' })).toBeVisible();
     await page.getByRole('main').getByRole('link', { name: 'Contact us' }).click();

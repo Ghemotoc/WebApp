@@ -156,7 +156,11 @@ test.describe('the Writers’ hub and Resources (G9a)', () => {
       'href',
       /\/guides$/,
     );
-    await expect(page.getByRole('link', { name: /Story Atlas/ })).toHaveAttribute('href', '/plan');
+    // The footer has a Story Atlas link too (NEWLOOK-2), so the check stays inside the page.
+    await expect(page.locator('#main').getByRole('link', { name: /Story Atlas/ })).toHaveAttribute(
+      'href',
+      '/plan',
+    );
     await expectNoDoodles(page);
     await page.context().close();
   });

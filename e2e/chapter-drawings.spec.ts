@@ -185,7 +185,7 @@ test.describe('drawings in chapters (S1-E3-11)', () => {
   ] as const) {
     test(`the sketch pad passes axe and fits at ${width} px`, async ({ browser }) => {
       const page = await openAs(browser, 'adult_writer', editorAddress, { width, language });
-      await page.locator('button[aria-haspopup="menu"]').click();
+      await page.getByRole('button', { name: /^(Insert a picture|Inserează o imagine)/ }).click();
       // Drawing comes after Picture, Video link and Scene break in the menu (board D05).
       await page.getByRole('menuitem', { name: /^(Drawing|Desen)/ }).click();
       await expect(page.locator('dialog canvas')).toBeVisible();
