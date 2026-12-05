@@ -39,21 +39,24 @@ export type CoverTitleFontKey = 'reading' | 'display' | 'sans' | 'hand';
 /**
  * The room each look gives its title, in cqi (1% of the cover's width; a 2:3 cover is 150 tall):
  * the title's one size, the width and height it may fill and its line height. They mirror
- * index.css (cover-label, cover-big, cover-initial).
- * - Label: 80.8 wide less 8 padding each side. The label starts 12% from the top (18) and may
- *   grow down to 12% from the bottom (132), so it is at most 114 tall; less 9 padding top and
- *   bottom and the pen name (6 margin and 5.5 × 1.2 line), the title has about 83 (Robert, DESIGN
- *   card, 26 Nov 2026, 21:07 UTC). Its lines are 1.15 tall.
- * - Big title and Initial: 100 wide less 10.4 each side; the heights leave room for the rule, the
- *   pen name and, on Initial, the big letter. Their lines are 1.05 tall.
+ * index.css (cover-label, cover-big, cover-initial), which follow board Q01 (kit/ag.css .cv b,
+ * .cv.bigt b and .cv .ini; NEWLOOK-1b re-check, 5 Dec 2026).
+ * - Label: 80.8 wide less 4 padding each side. The label starts 12% from the top (18) and may
+ *   grow down to 12% from the bottom (132), so it is at most 114 tall; less 5 padding top and
+ *   bottom, the title has 104 (Robert, DESIGN card, 26 Nov 2026, 21:07 UTC). It holds the title
+ *   alone. Its lines are 1.25 tall.
+ * - Big title: 100 wide less 9 each side, from 13.5 down to the pen name's line at the foot
+ *   (5% up and 5.2 × 1.3 tall), about 122. Its lines are 1.04 tall.
+ * - Initial: the Big title's words, above the big letter, whose top sits at 62 (112 tall, 16%
+ *   below the foot), so about 48.
  */
 const roomForTitle: Record<
   CoverTitleLook,
   { baseSize: number; width: number; height: number; lineHeight: number }
 > = {
-  label: { baseSize: 9, width: 64.8, height: 83, lineHeight: 1.15 },
-  big_title: { baseSize: 20, width: 79.2, height: 95, lineHeight: 1.05 },
-  initial: { baseSize: 12.5, width: 79.2, height: 62, lineHeight: 1.05 },
+  label: { baseSize: 10, width: 72.8, height: 104, lineHeight: 1.25 },
+  big_title: { baseSize: 17, width: 82, height: 122, lineHeight: 1.04 },
+  initial: { baseSize: 17, width: 82, height: 48, lineHeight: 1.04 },
 };
 
 /**

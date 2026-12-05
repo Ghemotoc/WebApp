@@ -12,7 +12,7 @@ import { renderWithProviders } from '@/test/renderWithProviders';
 import { StoryCard } from './StoryCard';
 
 /** Draws one card, with or without the dot. */
-function renderCard(hasNewChapter?: boolean, coverPenName?: string) {
+function renderCard(hasNewChapter?: boolean) {
   return renderWithProviders(
     <MemoryRouter>
       <StoryCard
@@ -21,7 +21,6 @@ function renderCard(hasNewChapter?: boolean, coverPenName?: string) {
         cover={automaticCoverFor('00000000-0000-0000-0000-000000000001')}
         href="/s/lantern-keeper"
         hasNewChapter={hasNewChapter}
-        coverPenName={coverPenName}
       />
     </MemoryRouter>,
     'en',
@@ -42,12 +41,7 @@ describe('StoryCard', () => {
     expect(container.querySelector('[data-new-chapter-dot]')).toBeNull();
   });
 
-  it('writes the pen name on the cover under the title', () => {
-    const { container } = renderCard(false, 'Ana Vlad');
-    expect(container.querySelector('.cover-words-by')).toHaveTextContent('Ana Vlad');
-  });
-
-  it('draws the title alone when no pen name is given', () => {
+  it('draws the title alone on the cover, as the boards do (A04, C01)', () => {
     const { container } = renderCard();
     expect(container.querySelector('.cover-words-by')).toBeNull();
   });

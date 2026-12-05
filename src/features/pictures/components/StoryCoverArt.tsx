@@ -63,7 +63,7 @@ function CoverBox({ className, children }: { className?: string; children: React
 
 /**
  * The paper label over a Picture cover (CALM-4): the same label as a drawn Label cover, with the
- * title and pen name. The label is paper with dark ink, so it reads on any picture. Hidden from
+ * title alone (board Q01, NEWLOOK-1b re-check). The label is paper with dark ink, so it reads on any picture. Hidden from
  * screen readers, because the title is written beside every cover.
  *
  * @returns the label, or nothing when the cover is not a Picture cover
@@ -74,9 +74,6 @@ function PictureLabel({ story }: { story: StoryCoverArtProps['story'] }) {
   return (
     <span className="cover-label" aria-hidden="true" style={fit}>
       <span className="cover-words-title">{story.title}</span>
-      {story.writer !== undefined && (
-        <span className="cover-words-by">{story.writer.displayName}</span>
-      )}
     </span>
   );
 }
