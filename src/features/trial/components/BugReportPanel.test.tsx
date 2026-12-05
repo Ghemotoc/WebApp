@@ -62,7 +62,7 @@ describe('the Report a bug panel', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'An idea' }));
     fireEvent.change(box, { target: { value: 'A dark cover would be nice.' } });
     fireEvent.click(screen.getByRole('button', { name: 'Send' }));
-    expect(await screen.findByText(/Thank you\. We have your report/)).toBeTruthy();
+    expect(await screen.findByText('Thank you, the report is in')).toBeTruthy();
     const sent = vi.mocked(sendContactMessage).mock.calls[0]?.[0];
     expect(sent?.topic).toBe('bug_report');
     expect(sent?.bugKind).toBe('idea');

@@ -25,7 +25,24 @@
       "reportWithoutAccount": "Raportează fără cont",
       "aboutApps": "Despre aplicații",
       "forPartners": "Pentru parteneri",
-      "aboutUs": "Despre noi"
+      "aboutUs": "Despre noi",
+      "discover": "Descoperă",
+      "classics": "Clasici",
+      "poetry": "Poezie",
+      "guides": "Ghiduri",
+      "write": "Scrie",
+      "startStory": "Începe o poveste",
+      "storyAtlas": "Atlasul poveștii",
+      "writingGuides": "Ghiduri de scris",
+      "contact": "Contact",
+      "reportProblem": "Raportează o problemă",
+      "terms": "Termeni",
+      "privacy": "Confidențialitate",
+      "communityRules": "Regulile comunității",
+      "storeBadge": {
+        "appStore": "Descarcă din App Store",
+        "googlePlay": "Descarcă de pe Google Play"
+      }
     },
     "search": "Caută",
     "searchLabel": "Caută povești, scriitori și în Împreună",
@@ -79,7 +96,22 @@
     "help": "Ajutor",
     "write": "Scrie",
     "notificationsManyUnread": "Notificări, {{number}} noi",
-    "messagesManyUnread": "Mesaje, {{number}} conversații cu mesaje noi"
+    "messagesManyUnread": "Mesaje, {{number}} conversații cu mesaje noi",
+    "logIn": "Conectează-te",
+    "joinFree": "Înscrie-te gratuit",
+    "search": "Caută",
+    "classes": "Clase",
+    "menu": {
+      "discover": "Descoperă",
+      "classics": "Clasici",
+      "poetry": "Poezie",
+      "startStory": "Începe o poveste",
+      "writingGuides": "Ghiduri de scris",
+      "storyAtlas": "Atlasul poveștii",
+      "forums": "Forumuri",
+      "spaces": "Spații",
+      "joinClass": "Intră într-o clasă"
+    }
   },
   "theme": {
     "label": "Mod",
@@ -87,7 +119,8 @@
     "light": "Luminoasă",
     "night": "Noapte",
     "dayMode": "Mod de zi",
-    "nightMode": "Mod de noapte"
+    "nightMode": "Mod de noapte",
+    "day": "Zi"
   },
   "language": {
     "label": "Limbă",
@@ -110,7 +143,8 @@
     "readingSaving": "Se salvează…",
     "readingSaved": "Salvat. Listele de povești urmează acum aceste limbi.",
     "readingSaveFailed": "Nu am putut salva. Verifică conexiunea și încearcă din nou.",
-    "readingLoadFailed": "Nu am putut încărca limbile în care citești. Reîncarcă pagina ca să încerci din nou."
+    "readingLoadFailed": "Nu am putut încărca limbile în care citești. Reîncarcă pagina ca să încerci din nou.",
+    "barLabel": "Limbă: {{language}}"
   },
   "shelf": {
     "regionLabel": "{{title}}, se derulează lateral",

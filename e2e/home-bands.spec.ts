@@ -104,16 +104,13 @@ test.describe('home page bands, forums and footer (LOOK-3)', () => {
     await page.context().close();
   });
 
-  test('the footer’s columns link to the Read page and the help and legal pages (NIGHT-2)', async ({
+  test('the footer’s columns link to the Read page and the legal pages (NEWLOOK-2)', async ({
     browser,
   }) => {
     const page = await openHome(browser);
     const read = page.getByRole('contentinfo').getByRole('navigation', { name: 'Read' });
-    await expect(read.getByRole('link', { name: 'Trending this week' })).toHaveAttribute(
-      'href',
-      '/discover/all/popular',
-    );
-    await expect(page.getByRole('navigation', { name: 'Help and legal' })).toBeVisible();
+    await expect(read.getByRole('link', { name: 'Discover' })).toHaveAttribute('href', '/discover');
+    await expect(page.getByRole('navigation', { name: 'Legal' })).toBeVisible();
     await page.context().close();
   });
 });

@@ -5,25 +5,29 @@
     "kindLabel": "What is it?",
     "kinds": {
       "broke": "Something broke",
-      "looks_wrong": "Something looks wrong",
+      "looks_wrong": "Looks wrong",
       "idea": "An idea"
     },
     "message": "What happened?",
-    "whatWeSend": "We also send the page address, your browser and your screen size. Don’t write passwords or other private details.",
+    "whatWeSend": "The page address, browser and screen size go with it. Text only.",
     "send": "Send",
     "cancel": "Cancel",
-    "sentBody": "Thank you. We have your report and will read it. If we need more, we write to you by email.",
+    "sentTitle": "Thank you, the report is in",
+    "sentBody": "It reached the team as a ticket. The tab comes back when this closes.",
     "close": "Close",
     "unsent": "We couldn’t send the report. Your text is still here. Try again in a few minutes.",
     "missing": "Say what happened first."
   },
   "computerOnly": {
-    "documentTitle": "For now, the test runs on a computer · {{productName}}",
-    "heading": "For now, the test runs on a computer",
-    "body": "Open this link on a laptop or desktop.",
+    "documentTitle": "Apps on the way · {{productName}}",
+    "heading": "Apps on the way.",
+    "lead": "Phones and tablets get their own apps. Until then, this link opens on any computer.",
+    "cardTitle": "Open it on a computer",
+    "cardBody": "The website is made for computers. On a phone or tablet, {{productName}} comes as an app.",
+    "linkLabel": "Link",
     "copyLink": "Copy link",
-    "copied": "Link copied.",
-    "copyFailed": "We couldn’t copy the link. Copy it from the address bar.",
-    "later": "Phones and tablets are coming later."
+    "copied": "Copied.",
+    "copyFailed": "We couldn’t copy the link. Copy it from the field above.",
+    "later": "The apps for iPhone, iPad and Android arrive by March 2027."
   }
 }

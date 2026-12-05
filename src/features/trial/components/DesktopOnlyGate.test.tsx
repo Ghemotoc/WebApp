@@ -1,6 +1,6 @@
 /**
  * Tests for the computers-only trial gate (TRIAL-DESKTOP; board J33).
- * Proves: a phone sees "For now, the test runs on a computer" while the flag is on; a computer,
+ * Proves: a phone sees "Apps on the way." while the flag is on; a computer,
  * or a phone while the flag is off, sees the page; the DSA contact points stay open on a phone;
  * Copy link copies the address.
  */
@@ -49,11 +49,13 @@ describe('DesktopOnlyGate', () => {
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: 'For now, the test runs on a computer',
+        name: 'Apps on the way.',
       }),
     ).toBeTruthy();
     expect(screen.queryByText('The page itself')).toBeNull();
-    expect(screen.getByText('Phones and tablets are coming later.')).toBeTruthy();
+    expect(
+      screen.getByText('The apps for iPhone, iPad and Android arrive by March 2027.'),
+    ).toBeTruthy();
   });
 
   it('shows a computer the page, even while the flag is on, without reading the flags', () => {
@@ -84,7 +86,7 @@ describe('DesktopOnlyGate', () => {
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
     openPage('/stories/turnul');
     fireEvent.click(await screen.findByRole('button', { name: 'Copy link' }));
-    expect(await screen.findByText('Link copied.')).toBeTruthy();
+    expect(await screen.findByText('Copied.')).toBeTruthy();
     expect(writeText).toHaveBeenCalledWith(window.location.href);
   });
 });

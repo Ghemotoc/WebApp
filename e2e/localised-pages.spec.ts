@@ -21,6 +21,7 @@
  */
 import { type Browser, type Page } from '@playwright/test';
 import { expect, test } from './support/test';
+import { chooseFooterLanguage } from './support/footerLanguage';
 
 import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
@@ -98,7 +99,7 @@ test.describe('Website pages by country and language (LOCALISE-1)', () => {
     // and a pick made before that is undone by it (24 Nov 2026).
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
-    await page.getByRole('contentinfo').getByRole('combobox', { name: 'Limbă' }).selectOption('en');
+    await chooseFooterLanguage(page, 'English');
     await expect(page).toHaveURL(/\/ro\/en$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(englishHeading);

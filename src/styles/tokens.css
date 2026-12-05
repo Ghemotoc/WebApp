@@ -75,6 +75,12 @@
   --tint: #f6f2fa;
   --panel: #f6f2fa;
   --panel-border: #e6dcef;
+  /* The footer band (NEWLOOK-2; every board's footer, kit .foot): Revolver by day, #141416 at
+     night, with every word on it white (Robert, 27 Nov 2026: text on a dark fill is #FFFFFF). */
+  --footer-band: #2a0e33;
+  --on-footer: #ffffff;
+  /* The "Report a bug" tab's words and edge (NEWLOOK-2, kit .bugtab). */
+  --bug-tab-ink: #5b2a6e;
   --nav-glass: #f6f2fa;
   /* The bright rim of every glass surface (handoff: --glass-border). */
   --glass-border: #e6dcef;
@@ -349,6 +355,10 @@
   --panel: #18181b;
   --panel-border: #2a2a2f;
   --nav-glass: #141416;
+  /* The footer band at night: the top bar's #141416, white words (NEWLOOK-2). */
+  --footer-band: #141416;
+  --on-footer: #ffffff;
+  --bug-tab-ink: #d9b8e6;
   /* The box edge: a solid grey line (NIGHT-2). */
   --glass-border: #2a2a2f;
   --lg-rim: #2a2a2f;
@@ -1057,6 +1067,8 @@
  */
 [data-contrast='more'] [data-theme='light'],
 [data-contrast='more'][data-theme='light'] {
+  /* The footer band in high contrast: plain black with white words (NEWLOOK-2). */
+  --footer-band: #000000;
   /* Story Atlas relationship colours in high contrast: deeper still, so every line and dot
      stands 4.5:1 on white (CONTRAST-1's line for edges; CALM-9, board E25). */
   --atlas-swatch-blue: #2874d0;
@@ -1204,6 +1216,8 @@
    shape shows on black (CONTRAST-1). */
 [data-contrast='more'] [data-theme='night'],
 [data-contrast='more'][data-theme='night'] {
+  /* The footer band in high contrast: plain black with white words (NEWLOOK-2). */
+  --footer-band: #000000;
   /* Story Atlas relationship colours in high contrast at night: the night values already stand
      4.5:1 on black (CALM-9, board E25). */
   --atlas-swatch-blue: #3987e5;
@@ -1497,6 +1511,9 @@
   --color-story-paper: var(--story-paper);
   --color-story-ink: var(--story-ink);
   --color-tint: var(--tint);
+  /* The footer band and its white words (NEWLOOK-2). */
+  --color-footer-band: var(--footer-band);
+  --color-on-footer: var(--on-footer);
   --color-panel: var(--panel);
   --color-panel-border: var(--panel-border);
   --color-ink: var(--ink);

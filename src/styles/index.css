@@ -477,25 +477,26 @@
  * bug-tab: the quiet "Report a bug" tab on the window's right edge (TRIAL-FEEDBACK; Robert, DESIGN
  * thread, 26 Nov 2026, 10:53 to 10:54 UTC: "slightly smaller ... thinner in the background colour.
  * The outline is the purple, the writing inside is purple, and it has the bug icon"; "And use
- * Inter for the font"). The page colour inside, a 1 px edge and text in the theme's main colour,
- * no edge on the window side, 8 px outer corners. About 20 px drawn, with an invisible strip that
+ * Inter for the font"). The page colour inside, a 1 px edge and words in plum #5B2A6E (#D9B8E6 at
+ * night; NEWLOOK-2, kit .bugtab: Inter 600 12 px, 12 px by 4 px inside), no edge on the window
+ * side, 8 px outer corners. About 21 px drawn, with an invisible strip that
  * keeps the press area 24 px wide (WCAG 2.2, 2.5.8). Hover and focus take the soft buttons' fill
- * (--tint, the fill behind "Start a new story"; Robert, 10:54:53 UTC). At night the edge stays the
- * main colour (Valentino) and the words take the light accent, which reads on the dark page.
+ * (--tint, the fill behind "Start a new story"; Robert, 10:54:53 UTC).
  */
 @utility bug-tab {
   position: fixed;
   background-color: var(--paper);
-  color: var(--plum-to);
-  border: 1px solid var(--plum-to);
+  color: var(--bug-tab-ink);
+  border: 1px solid currentColor;
   /* The tab is turned half a circle (BugReportTab), so its left side ends up on the window's
      edge: no edge there, and the rounded corners on its right end up facing the page. */
   border-left-width: 0;
   border-radius: 0 8px 8px 0;
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   transition: background-color 120ms ease-out;
   &::before {
     content: '';
@@ -506,9 +507,6 @@
   &:hover,
   &:focus-visible {
     background-color: var(--tint);
-  }
-  [data-theme='night'] & {
-    color: var(--accent);
   }
 }
 
@@ -837,92 +835,18 @@ dialog.bg-surface,
 }
 
 /*
- * The top bar's links as the website's nav pills (GLASS-2): each link a pill in the lilac track,
- * and the current page on a raised white pill (the website's hover and active state) that NavTrack slides
- * under it. Hovering a link shows the same pill, fainter.
+ * The website top bar (NEWLOOK-2, kit/ag.css `.bar`): one flat strip, the matte lilac #F6F2FA with
+ * the #E6DCEF line by day and #141416 with the #2A2A2F line at night. No blur and no shadow: nothing
+ * is glass in the new look (Robert, 4 Dec 2026).
  */
-.nav-track {
-  /* The links sit in one lilac track (the surface tint, 4 px inside, full corners), with the
-     current page as a white chip (Robert, DESIGN thread, 26 Nov 2026, 20:56 UTC: the purplish
-     track behind Home, Read, Library and Together had gone flat). */
-  background-color: var(--tint);
-  box-shadow: none;
+.site-bar {
+  background-image: var(--nav-bar-bg, var(--lg-float-bg));
+  border-bottom-color: var(--glass-border);
 }
 
-/*
- * Hover and focus show the website's .nav-pill state in full (GLASS-3; Robert, 11 Nov 2026: "you
- * can't really see over which item you're in fact hovering"): the near-solid glass, the bright rim
- * and the raised shadow, the same pill the current page sits on. The bar behind it is see-through
- * at the top of a page, so the pill stands out against it, as on the website.
- */
-.nav-track-link {
-  transition:
-    background-image 200ms ease,
-    box-shadow 200ms ease,
-    border-color 200ms ease;
-}
-
-.nav-track a.nav-track-link:not([aria-current='page']):is(:hover, :focus-visible) {
-  background-image: var(--lg-float-bg);
-  border-color: var(--lg-rim);
-  box-shadow: var(--lg-card-shadow);
-}
-
-.nav-bubble {
-  background-color: transparent;
-  background-image: var(--lg-float-bg);
-  border: 1px solid var(--lg-rim);
-  box-shadow: var(--lg-card-shadow);
-}
-
-/*
- * The website top bar's two sizes (GLASS-3; the main website's Navbar: top 16 px and 12 px inside
- * at rest, 10 px and 8 px once the page has scrolled 12 px, in 300 ms). At rest the pill is the
- * website's see-through .lg-light glass; scrolled, glass-float's near-solid glass takes over.
- * Reduce motion makes the change jump.
- *
- * The tight bar is 14 px shorter and in the page's flow, so usePageScrolled tightens it only past
- * 26 px and relaxes it at 12 px: the 14 px the browser scrolls back never flip it again.
- */
-.top-bar {
-  padding-top: 16px;
-  transition: padding-top 300ms ease;
-}
-
-.top-bar[data-scrolled='true'] {
-  padding-top: 10px;
-}
-
-.top-bar-pill {
-  padding-top: 12px;
-  padding-bottom: 12px;
-  transition:
-    padding 300ms ease,
-    background-image 300ms ease;
-}
-
-.top-bar-pill[data-solid='true'] {
-  padding-top: 8px;
-  padding-bottom: 8px;
-}
-
-.top-bar-pill[data-solid='false']:not([data-area='staff'] *) {
-  background-image: var(--lg-card-bg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .top-bar,
-  .top-bar-pill,
-  .nav-track-link {
-    transition: none;
-  }
-}
-
-/* The same for a member who turned "Less motion" on in Settings › Appearance (bundle MOTION-1). */
-:root[data-motion='less'] .top-bar,
-:root[data-motion='less'] .top-bar-pill,
-:root[data-motion='less'] .nav-track-link {
-  transition: none;
+/* The same lilac behind a whole page: "Apps on the way." (board J33, ComputerOnlyPage). */
+.lilac-page {
+  background-image: var(--nav-bar-bg, var(--lg-float-bg));
 }
 
 /*
@@ -1288,8 +1212,7 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   }
 
   .glass-float,
-  .nav-bubble,
-  .top-bar-pill[data-solid='false'] {
+  .site-bar {
     background-color: var(--surface);
     background-image: none;
     -webkit-backdrop-filter: none;

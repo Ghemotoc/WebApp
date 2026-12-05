@@ -1,7 +1,7 @@
 /**
- * DesktopOnlyGate: while the desktop_only flag is on, a phone or a touch-only tablet sees "For
- * now, the test runs on a computer" instead of the page it opened (TRIAL-DESKTOP; Robert,
- * 21 Nov 2026: the trial is desktop only at first; board J33).
+ * DesktopOnlyGate: while the desktop_only flag is on, a phone or a touch-only tablet sees "Apps on
+ * the way." (NEWLOOK-2) instead of the page it opened (TRIAL-DESKTOP; Robert, 21 Nov 2026: the
+ * trial is desktop only at first; board J33).
  *
  * Who uses it: AppLayout (src/app/shell/AppLayout.tsx), around the whole frame, so a phone sees
  * the page alone, with no top bar or tab bar. Staff pages have their own frame and stay open.

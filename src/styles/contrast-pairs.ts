@@ -37,6 +37,18 @@ const textPairs: ContrastPair[] = [
   { foreground: 'eyebrow', background: 'surface', minimumRatio: 4.5, usedFor: 'eyebrows on cards' },
   { foreground: 'link', background: 'paper', minimumRatio: 4.5, usedFor: 'links' },
   {
+    foreground: 'on-footer',
+    background: 'footer-band',
+    minimumRatio: 4.5,
+    usedFor: 'footer words and links',
+  },
+  {
+    foreground: 'bug-tab-ink',
+    background: 'paper',
+    minimumRatio: 4.5,
+    usedFor: 'the Report a bug tab',
+  },
+  {
     foreground: 'on-plum',
     background: 'plum-from',
     minimumRatio: 4.5,

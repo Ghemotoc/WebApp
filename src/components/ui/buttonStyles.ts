@@ -22,6 +22,13 @@ export const buttonStyles = cva(
         // for tertiary actions inside bars and lists. The colour stays put on hover.
         text: 'h-11 bg-transparent px-0 text-link underline decoration-1 underline-offset-[3px] hover:text-link hover:decoration-2',
         destructive: 'button-glass border-destructive text-destructive',
+        // The footer's small buttons on the dark band (NEWLOOK-2; kit .btn-foot): no fill, a 1 px
+        // white edge and white words, underlined on hover.
+        onFooter: 'border border-on-footer bg-transparent text-on-footer hover:underline',
+        // The plum button (NEWLOOK-2; kit .btn-plum, board J31's Send): the selected colour,
+        // Revolver by day and violet at night, with white words, for a send inside a panel that
+        // sits over a page whose raspberry main button stays the one main action.
+        plum: 'border border-chip-on bg-chip-on text-chip-on-text hover:underline',
       },
       // The new look's five button heights (NEWLOOK-1a, Rules › Components; kit btn, btn-l,
       // btn-s, btn-xs): 44 px for every ordinary button, 52 px for a hero's main button, 36 px

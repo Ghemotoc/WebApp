@@ -83,10 +83,10 @@ export function BugReportForm({ isSending, hasFailed, onSend, onCancel }: BugRep
         </p>
       )}
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" isLoading={isSending}>
+        <Button type="submit" variant="plum" isLoading={isSending}>
           {t('bugReport.send')}
         </Button>
-        <Button variant="text" onClick={onCancel}>
+        <Button variant="secondary" onClick={onCancel}>
           {t('bugReport.cancel')}
         </Button>
       </div>

@@ -25,7 +25,24 @@
       "reportWithoutAccount": "Report without an account",
       "aboutApps": "About the apps",
       "forPartners": "For partners",
-      "aboutUs": "About us"
+      "aboutUs": "About us",
+      "discover": "Discover",
+      "classics": "Classics",
+      "poetry": "Poetry",
+      "guides": "Guides",
+      "write": "Write",
+      "startStory": "Start a story",
+      "storyAtlas": "Story Atlas",
+      "writingGuides": "Writing guides",
+      "contact": "Contact",
+      "reportProblem": "Report a problem",
+      "terms": "Terms",
+      "privacy": "Privacy",
+      "communityRules": "Community rules",
+      "storeBadge": {
+        "appStore": "Download on the App Store",
+        "googlePlay": "Get it on Google Play"
+      }
     },
     "search": "Search",
     "searchLabel": "Search stories, writers and Together",
@@ -79,7 +96,22 @@
     "help": "Help",
     "write": "Write",
     "notificationsManyUnread": "Notifications, {{number}} new",
-    "messagesManyUnread": "Messages, {{number}} chats with new messages"
+    "messagesManyUnread": "Messages, {{number}} chats with new messages",
+    "logIn": "Log in",
+    "joinFree": "Join free",
+    "search": "Search",
+    "classes": "Classes",
+    "menu": {
+      "discover": "Discover",
+      "classics": "Classics",
+      "poetry": "Poetry",
+      "startStory": "Start a story",
+      "writingGuides": "Writing guides",
+      "storyAtlas": "Story Atlas",
+      "forums": "Forums",
+      "spaces": "Spaces",
+      "joinClass": "Join a class"
+    }
   },
   "theme": {
     "label": "Mode",
@@ -87,7 +119,8 @@
     "light": "Light",
     "night": "Night",
     "dayMode": "Day mode",
-    "nightMode": "Night mode"
+    "nightMode": "Night mode",
+    "day": "Day"
   },
   "language": {
     "label": "Language",
@@ -110,7 +143,8 @@
     "readingSaving": "Saving…",
     "readingSaved": "Saved. The story lists follow these languages now.",
     "readingSaveFailed": "We couldn’t save that. Check your connection and try again.",
-    "readingLoadFailed": "We couldn’t load the languages you read. Refresh the page to try again."
+    "readingLoadFailed": "We couldn’t load the languages you read. Refresh the page to try again.",
+    "barLabel": "Language: {{language}}"
   },
   "shelf": {
     "regionLabel": "{{title}}, scrolls sideways",

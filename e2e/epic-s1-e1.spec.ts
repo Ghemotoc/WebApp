@@ -16,6 +16,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { type Browser, type Page } from '@playwright/test';
 import { expect, test } from './support/test';
+import { chooseFooterLanguage, expectFooterLanguage } from './support/footerLanguage';
 
 import { THEME_STORAGE_KEY } from '../src/lib/theme';
 
@@ -95,9 +96,10 @@ test.describe('journey 1: a visitor switches language and theme (S1-E1-01, 03, 0
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     expect(await pageBackground(page)).toBe(paperColour.light);
 
-    // English and Night, both from the footer (the top bar has neither; bundle FIX-3).
-    await page.getByRole('contentinfo').getByRole('combobox', { name: 'Limbă' }).selectOption('en');
-    await page.getByRole('contentinfo').getByRole('button', { name: 'Night mode' }).click();
+    // English and Night, both from the footer (its Language menu and Night button, NEWLOOK-2).
+    await page.getByRole('contentinfo').getByRole('button', { name: 'Limbă' }).click();
+    await page.getByRole('contentinfo').getByRole('menuitemradio', { name: 'English' }).click();
+    await page.getByRole('contentinfo').getByRole('button', { name: 'Night', exact: true }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(homeHeading.en);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'night');
     expect(await pageBackground(page)).toBe(paperColour.night);
@@ -137,20 +139,13 @@ test.describe('journeys 2 to 4: the personas (S1-E1-02 × S1-E1-04)', () => {
     // Device 1 opens in English, then they switch to Română from the footer. A member skips the
     // website home for the Writers' hub (TRIAL-WALL), so the footer's language menu is the proof.
     const firstDevice = await openAsPersona(browser, 'adult_writer');
-    await expect(
-      firstDevice.page.getByRole('contentinfo').getByRole('combobox', { name: 'Language' }),
-    ).toHaveValue('en');
-    await firstDevice.page
-      .getByRole('contentinfo')
-      .getByRole('combobox', { name: 'Language' })
-      .selectOption('ro');
+    await expectFooterLanguage(firstDevice.page, 'English');
+    await chooseFooterLanguage(firstDevice.page, 'Română');
     await expect(firstDevice.page.getByText('Limba a fost salvată în cont.')).toBeAttached();
 
     // Device 2 opens in Romanian.
     const secondDevice = await openAsPersona(browser, 'adult_writer');
-    await expect(
-      secondDevice.page.getByRole('contentinfo').getByRole('combobox', { name: 'Limbă' }),
-    ).toHaveValue('ro');
+    await expectFooterLanguage(secondDevice.page, 'Română');
     await firstDevice.context.close();
     await secondDevice.context.close();
   });
@@ -175,10 +170,7 @@ test.describe('journeys 2 to 4: the personas (S1-E1-02 × S1-E1-04)', () => {
 
     // The language still saves: a read-only account can choose how the app talks to it.
     const device = await openAsPersona(browser, 'teen_17');
-    await device.page
-      .getByRole('contentinfo')
-      .getByRole('combobox', { name: 'Limbă' })
-      .selectOption('en');
+    await chooseFooterLanguage(device.page, 'English');
     await expect(device.page.getByText('Language saved to the account.')).toBeAttached();
     await device.context.close();
   });
@@ -204,15 +196,10 @@ test.describe('journeys 2 to 4: the personas (S1-E1-02 × S1-E1-04)', () => {
 
       // The language still saves to their account and opens on a second device.
       const firstDevice = await openAsPersona(browser, persona);
-      await firstDevice.page
-        .getByRole('contentinfo')
-        .getByRole('combobox', { name: 'Limbă' })
-        .selectOption('en');
+      await chooseFooterLanguage(firstDevice.page, 'English');
       await expect(firstDevice.page.getByText('Language saved to the account.')).toBeAttached();
       const secondDevice = await openAsPersona(browser, persona);
-      await expect(
-        secondDevice.page.getByRole('contentinfo').getByRole('combobox', { name: 'Language' }),
-      ).toHaveValue('en');
+      await expectFooterLanguage(secondDevice.page, 'English');
       await firstDevice.context.close();
       await secondDevice.context.close();
     });

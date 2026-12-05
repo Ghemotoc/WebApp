@@ -21,10 +21,17 @@ import { expect, test } from './support/test';
 import { LANGUAGE_STORAGE_KEY, screenWidths } from './support/accessibility';
 import { waitForAnimationsToFinish } from './support/animations';
 import { runSql } from './support/database';
+import { footerLanguageButton } from './support/footerLanguage';
 
-/** The footer's language drop-down, named "Language" or "Limbă" (the footer also has the theme one). */
-function footerLanguage(page: Page) {
-  return page.getByRole('contentinfo').getByRole('combobox', { name: /^(Language|Limbă)$/ });
+/**
+ * Opens the footer's Language menu (NEWLOOK-2) and returns its choices.
+ *
+ * @param page - the browser page
+ * @returns the menu's languages
+ */
+async function footerLanguageChoices(page: Page) {
+  await footerLanguageButton(page).click();
+  return page.getByRole('contentinfo').getByRole('menuitemradio');
 }
 
 /**
@@ -45,7 +52,7 @@ test.describe('Nordic languages (MARKETS-2a)', () => {
 
   test('a closed language shows in no menu', async ({ page }) => {
     await page.goto('/');
-    const options = footerLanguage(page).locator('option');
+    const options = await footerLanguageChoices(page);
     await expect(options).toHaveText(['English', 'Română']);
   });
 
@@ -75,15 +82,12 @@ test.describe('Nordic languages (MARKETS-2a)', () => {
 
     // The page says it is Swedish, and the footer offers Svenska as the choice made.
     await expect(page.locator('html')).toHaveAttribute('lang', 'sv');
-    await expect(footerLanguage(page).locator('option')).toHaveText([
-      'English',
-      'Română',
-      'Svenska',
-    ]);
+    await expect(await footerLanguageChoices(page)).toHaveText(['English', 'Română', 'Svenska']);
     // No Swedish file has landed yet, so every interface text reads in English, never as a raw
     // key: the footer's own language label is the English one.
+    await page.keyboard.press('Escape');
     await expect(
-      page.getByRole('contentinfo').getByRole('combobox', { name: 'Language' }),
+      page.getByRole('contentinfo').getByRole('button', { name: 'Language', exact: true }),
     ).toBeVisible();
     await expect(page.getByText(/^[a-z]+(\.[a-zA-Z]+)+$/)).toHaveCount(0);
 
@@ -106,7 +110,7 @@ test.describe('Nordic languages (MARKETS-2a)', () => {
       runSql(`update public.languages set status = 'open' where code = 'sv';`);
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/');
-      await expect(footerLanguage(page).locator('option')).toHaveCount(3);
+      await expect(await footerLanguageChoices(page)).toHaveCount(3);
       const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
       expect(pageWidth).toBeLessThanOrEqual(width);
     });

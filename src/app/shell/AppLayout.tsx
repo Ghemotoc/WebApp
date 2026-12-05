@@ -4,9 +4,9 @@
  *
  * Who uses it: the router (src/app/router.tsx) wraps every public route in it; the page itself
  * appears where <Outlet /> is. The admin site gets its own frame with the staff bar (S1-E11-01).
- * Language (S1-E1-04): the English / Română drop-down sits only in the footer, and Settings has
- * a Language group (Robert, 9 Nov 2026, 12:20 UTC, bundle FIX-3; replaces Q11's "both the top
- * bar and the footer"). useAccountLanguage shows a signed-in person's account language on every device;
+ * Language (S1-E1-04): the footer's "Language" button opens a menu that names each language in
+ * itself, a visitor's top bar shows the language too (NEWLOOK-2, every new-look board; it
+ * replaces FIX-3's footer-only drop-down of 9 Nov 2026), and Settings has a Language group. useAccountLanguage shows a signed-in person's account language on every device;
  * useFirstVisitLanguage shows a first-time visitor the language for their country (MARKETS-2a);
  * useAccountAppearance does the same for their mode and look (bundle G2).
  * Accessibility: the first thing a keyboard user reaches is "Skip to content", which jumps past the
@@ -23,9 +23,9 @@
  * MaintenanceGate swaps the notices and the page for the maintenance page while maintenance mode is
  * on (staff and the log-in pages excepted); useTrackRoutePattern remembers which page is on screen
  * for error reports, as a pattern such as "/join/:code", never the address itself.
- * Notifications (S1-E7-01): the bell sits after "Write" and Messages while signed in, with a small
- * count (1 to 9, then 9+) when something is new and the full count in its name (bundle CALM-2:
- * search, Write, Messages, bell, avatar; the count replaced the dot in design books item 16).
+ * Notifications (S1-E7-01): the bell sits after Search and Messages while signed in, with a small
+ * count (1 to 9, then 9+) when something is new and the full count in its name (NEWLOOK-2:
+ * Search, Messages, bell, avatar; the count replaced the dot in design books item 16).
  * Investor numbers (S1-E15-04): ActiveMinutesCounter says "here" once a minute while someone is
  * signed in, for the day's totals; it draws nothing.
  * Pictures (S1-E10-05): usePendingPictureRetry asks once per signed-in visit for the check of any
@@ -57,8 +57,9 @@ import { shellScreenFor } from '@/app/shellScreens';
 
 import { ActiveMinutesCounter } from '@/features/analytics/components/ActiveMinutesCounter';
 import { AccountLinks } from '@/features/auth/components/AccountLinks';
+import { VisitorBarLinks } from '@/features/auth/components/VisitorBarLinks';
 import { BrandTabIcon } from '@/features/branding/components/BrandTabIcon';
-import { LanguageSelect } from '@/features/language/components/LanguageSelect';
+import { LanguageMenu } from '@/features/language/components/LanguageMenu';
 import type { StoryStatement } from '@/features/reading/api/storyStatement';
 import { StoryFooterAbout } from '@/features/reading/components/StoryFooterAbout';
 import { useRememberReadSource } from '@/features/reading/hooks/useRememberReadSource';
@@ -75,7 +76,6 @@ import { usePendingPictureRetry } from '@/features/pictures/hooks/usePictures';
 import { NoticeStrip } from '@/features/website/components/NoticeStrip';
 import { DesktopOnlyGate } from '@/features/trial/components/DesktopOnlyGate';
 import { TrialFeedback } from '@/features/trial/components/TrialFeedback';
-import { WriteLink } from '@/features/writing/components/WriteLink';
 
 import { PageGates } from './PageGates';
 import { FocusHeader } from './FocusHeader';
@@ -90,29 +90,43 @@ import { useIsNarrowScreen } from './useIsNarrowScreen';
 import { useServerHeadReset } from './useServerHeadReset';
 
 /**
- * The website top bar, for windows from 1024 px: Home, Read, Library and Together, then Write,
- * the round search link, Messages, Notifications and the account (the simplified design, bundle
- * CALM-2; user story 1.7 and boards A01 to A07 put search after Write as a button, so the Search
- * page's own field is the only search field).
+ * The website top bar, for windows from 1024 px (NEWLOOK-2, boards A01 and A02 of the website new
+ * look). A member's end: the quiet Search button, Messages and the bell (the boards' one Inbox
+ * button with its count comes with the Inbox page; until then the two icon buttons stand in for
+ * it, docs/board-fixes.md) and the avatar's menu. A visitor's end: Search as a magnifying glass,
+ * the language, Log in and Join free. Write is a word in the member's links (A01), so the quiet
+ * Write button of CALM-2 has left the end.
  *
  * @returns the top bar
  */
 function WideHeader() {
-  const { userId } = useSession();
+  const { userId, isKnown } = useSession();
+  if (userId !== null) {
+    return (
+      <TopBar
+        endSlot={
+          <>
+            <HeaderSearch look="words" />
+            {/* Messages as an icon button, while signed in (S1-E9-01; CALM-2). */}
+            <MessagesHeaderLink />
+            {/* The bell, with a small count when something is new (S1-E7-01). */}
+            <NotificationBell />
+            {/* The avatar and its menu (S1-E2-05). */}
+            <AccountLinks />
+          </>
+        }
+      />
+    );
+  }
   return (
     <TopBar
       endSlot={
         <>
-          {/* "Write", a quiet button, while signed in (S1-E3-01; CALM-2). */}
-          <WriteLink />
-          {/* Search, a round link to the Search page, while signed in (user story 1.7). */}
-          {userId !== null && <HeaderSearch />}
-          {/* Messages as an icon button, as on phones, while signed in (S1-E9-01; CALM-2). */}
-          <MessagesHeaderLink />
-          {/* The bell, with a small count when something is new, while signed in (S1-E7-01). */}
-          <NotificationBell />
-          {/* "Get in" while signed out (S1-E2-01, GETIN-1); the account bead after. */}
-          <AccountLinks />
+          <HeaderSearch look="icon" />
+          {/* The language by name, or its code under 1,200 px (A02). */}
+          <LanguageMenu placement="bar" />
+          {/* Drawn once the session is known, so a member never sees them flash (GETIN-1). */}
+          {isKnown && <VisitorBarLinks />}
         </>
       }
     />
@@ -210,7 +224,7 @@ export function AppLayout() {
           about={
             storyStatement === null ? undefined : <StoryFooterAbout statement={storyStatement} />
           }
-          endSlot={<LanguageSelect id="language-select-footer" size="sm" />}
+          endSlot={<LanguageMenu placement="footer" />}
         />
         {/* The floating tab bar, on narrow browse pages only (handoff "App header and tab bar"). */}
         {hasTabBar && <TabBar />}
