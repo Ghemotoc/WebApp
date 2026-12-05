@@ -9,7 +9,7 @@
  * Two tones (SuggestedWriterRow): plain, and band inside the dark writers' band on a member's
  * home page (board A01, 23 Nov 2026), where the heading is "Draw inspiration from new and rising
  * writers" in the display font at 20/28.
- * Who shows it: FirstStoryBand (visitors) and SearchPage. The Read
+ * Who shows it: SearchPage (the landing's "Start your first story" band left with NEWLOOK-3b). The Read
  * page's box draws its own two lists (ReadWritersBox). What it calls: useRisingWriters →
  * rising_writers() and SuggestedWriterRow.
  */

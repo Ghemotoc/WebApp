@@ -32,7 +32,8 @@ export type WebsiteContentKind = (typeof websiteContentKinds)[number];
  */
 export const homePageLimits = {
   eyebrow: 50,
-  headline: 40,
+  // The two headline lines share 60 characters since the new look (NEWLOOK-3b; 40 before).
+  headline: 60,
   lede: 170,
   button: 20,
   point: 30,
@@ -50,6 +51,22 @@ export const homePageLimits = {
   bandButton: 30,
   bandPointTitle: 60,
   bandPointBody: 200,
+  // The landing in the new look (NEWLOOK-3b, board A02).
+  heroNote: 160,
+  factsLine: 160,
+  partsLede: 160,
+  partTab: 20,
+  partHeading: 60,
+  partBody: 260,
+  partLink: 30,
+  partNote: 120,
+  partFigure: 6,
+  partFigureLabel: 60,
+  stepTitle: 60,
+  stepBody: 200,
+  stayTitle: 60,
+  stayBody: 200,
+  stayLink: 30,
 } as const;
 
 /**
@@ -101,6 +118,50 @@ const homeBandSchema = z.object({
 });
 export type HomeBand = z.infer<typeof homeBandSchema>;
 
+/** One part of "Everything a story needs" (NEWLOOK-3b): its tab, heading, text and link. */
+const storyPartSchema = z.object({
+  tab: z.string(),
+  heading: z.string(),
+  body: z.string(),
+  link: z.string(),
+});
+
+/**
+ * "Everything a story needs, in one place" (NEWLOOK-3b, board A02): a heading, a line and four
+ * parts behind tabs. Write adds the small editor's button, Together a reader's note and the
+ * writer's answer, Classes a figure and its words. Optional, so versions saved before the new
+ * look still read; the page leaves it out while it is empty.
+ */
+const storyPartsSchema = z.object({
+  heading: z.string(),
+  lede: z.string(),
+  write: storyPartSchema.extend({ button: z.string() }),
+  read: storyPartSchema,
+  together: storyPartSchema.extend({ note: z.string(), answer: z.string() }),
+  classes: storyPartSchema.extend({ figure: z.string(), figureLabel: z.string() }),
+});
+export type HomeStoryParts = z.infer<typeof storyPartsSchema>;
+
+/** "Start in 3 steps" (NEWLOOK-3b): a heading, three steps and the button under them. */
+const stepsSchema = z.object({
+  heading: z.string(),
+  items: z.array(z.object({ title: z.string(), body: z.string() })).length(3),
+  button: z.string(),
+});
+export type HomeSteps = z.infer<typeof stepsSchema>;
+
+/**
+ * "Why readers and writers stay" (NEWLOOK-3b): a heading, three cards with a title, a line and
+ * a link, and the note and answer drawn on the middle card.
+ */
+const staySchema = z.object({
+  heading: z.string(),
+  cards: z.array(z.object({ title: z.string(), body: z.string(), link: z.string() })).length(3),
+  note: z.string(),
+  answer: z.string(),
+});
+export type HomeStay = z.infer<typeof staySchema>;
+
 /** The home page, one per market and language. */
 export const homePageContentSchema = z.object({
   eyebrow: z.string(),
@@ -110,28 +171,32 @@ export const homePageContentSchema = z.object({
    * The word that once got a gold underline. Nothing draws it since LOGO-2 (Robert, 11 Nov 2026),
    * and the editor no longer shows it; it stays so every stored page version still reads.
    */
-  underlinedWord: z.string(),
+  underlinedWord: z.string().optional(),
   lede: z.string(),
   primaryButton: z.string(),
   secondaryButton: z.string(),
-  /** Three short points under the buttons. */
-  points: z.array(z.string()).length(3),
+  /**
+   * The parts below are retired since the new look (NEWLOOK-3b): nothing draws them and the
+   * editor no longer shows them. They stay optional so every stored page version still reads.
+   */
+  points: z.array(z.string()).optional(),
   rightsCard: rightsCardSchema.optional(),
-  whyHeading: z.string(),
-  /** Four cards under "Why write here". */
-  whyCards: z.array(whyCardSchema).length(4),
-  safetyHeading: z.string(),
-  /** The Yoti line and the one messaging line (S1-E5-08). */
-  safetyLines: z.array(z.string()).length(2),
+  whyHeading: z.string().optional(),
+  whyCards: z.array(whyCardSchema).optional(),
+  safetyHeading: z.string().optional(),
+  safetyLines: z.array(z.string()).optional(),
   questionsHeading: z.string(),
-  /** "Post your story one chapter at a time", with four points (LOOK-3). */
   writeBand: homeBandSchema.optional(),
-  /** "Talk about stories in the forums", beside the busiest threads (LOOK-3). */
   communityBand: homeBandSchema.optional(),
-  /** The gold "Start your first story" band (LOOK-3). */
   firstStoryBand: homeBandSchema.optional(),
-  /** "Desktop and phone apps come later" (LOOK-3). */
   appsBand: homeBandSchema.optional(),
+  /** The line under the hero's buttons ("No card needed. 18 or over for now…"). */
+  heroNote: z.string().default(''),
+  /** The facts line in the lilac strip under the hero. */
+  factsLine: z.string().default(''),
+  storyParts: storyPartsSchema.optional(),
+  steps: stepsSchema.optional(),
+  stay: staySchema.optional(),
   /** The search and share fields (S1-E11-37). */
   search: pageSearchSchema.optional(),
 });

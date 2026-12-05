@@ -1,141 +1,185 @@
 /**
- * The home page's hero in a real browser (bundle LOOK-2, the design catch-up; board
- * Website-Home): the cover wall, the gold "Your rights" card, the joined "Why write here" card
- * and the quiet safety row.
+ * The landing page of the new look in a real browser (bundle NEWLOOK-3b; board A02, approved by
+ * Robert 4 Dec 2026, 19:39 UTC).
  *
  * Who runs it: `npm run test:e2e` (Supabase started first).
  * What it proves:
- * - the cover wall shows Trending stories rated All ages and 13+ only, even to an adult who may
- *   read the 16+ and 18+ ones (brief LOOK-2: the wall must suit every visitor), as one picture
- *   named by its titles;
- * - the gold card shows the CMS's words (CLAUDE.md rule 4; seeded version 1);
- * - the safety row's link, worded with the CMS safety heading, jumps to the questions;
+ * - a visitor sees the CMS title beside a passage from the first chapter of an all-ages classic,
+ *   with its title and author, "Read from here" opening that chapter, and "Another passage"
+ *   moving to another classic;
+ * - the blocks come in Robert's order (4 Dec 2026, 12:52 UTC): "Everything a story needs",
+ *   Trending, "Start in 3 steps", Completed, "Why readers and writers stay", then the questions;
+ *   and the page shows no advert;
+ * - the four tabs answer the arrow keys, Home and End, and the small editor counts the words typed
+ *   without saving anything;
+ * - "Before you join" points to the support address, Help and the report form;
+ * - the footer's columns link to the Read page and the legal pages (NEWLOOK-2);
  * - at 390, 768 and 1440 px, light and night, Romanian and English: axe finds no serious or
- *   critical issue, nothing scrolls sideways and no doodle is drawn (DoD design
- *   rules; CLAUDE.md rules 9 and 21).
- * Test data: four stories of its own by adult_writer, one of each rating, scored by the ranking
- * job; removed afterwards.
+ *   critical issue, nothing scrolls sideways and no doodle is drawn (DoD design rules; CLAUDE.md
+ *   rules 9 and 21).
+ * Test data: two Romanian classics for all ages by a made-up author, removed afterwards.
  */
+import { type Browser } from '@playwright/test';
 import { expect, test } from './support/test';
 
-import { checkScreen, everyView } from './support/accessibility';
+import { brand } from '../src/config/brand';
+import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { expectNoDoodles } from './support/noDoodles';
 
-const adultWriterId = '00000000-0000-4000-8000-000000000001';
+const authorName = 'Autor Landing e2e';
 
-/** The stories this spec adds, one of each rating. */
-const wallTitles = {
-  all_ages: 'Wall lantern',
-  '13_plus': 'Wall harbour',
-  '16_plus': 'Wall storm',
-  '18_plus': 'Wall midnight',
-} as const;
-
-/** Removes this spec's stories and their chapters. */
+/** Removes this spec's classics, their chapters and their author. */
 function cleanUp() {
-  runSql(`delete from public.chapters where code like 'hwle2e%';
-    delete from public.stories where slug like 'hero-wall-e2e-%';`);
+  runSql(`delete from public.chapters where code like 'lnde2e%';
+    delete from public.stories where slug like 'landing-e2e-%';
+    delete from public.classic_authors where name = '${authorName}';`);
 }
 
-/** Four published stories, one per rating, each with one chapter, then the scores. */
-function seedStories() {
+/** Two published Romanian classics for all ages, each with a first chapter of real paragraphs. */
+function seedClassics() {
   cleanUp();
-  const rows = Object.entries(wallTitles)
-    .map(
-      ([
-        rating,
-        title,
-      ]) => `('${adultWriterId}', 'hero-wall-e2e-${rating.replace('_', '-')}', '${title}', 'x', 'en',
-       (select id from public.categories where slug = 'fiction'), 'ongoing', '${rating}',
-       now() - interval '1 day', now() - interval '1 day')`,
-    )
-    .join(',\n');
-  runSql(`insert into public.stories (user_id, slug, title, blurb, language_code, category_id,
-      completion_status, rating, first_published_at, last_chapter_published_at)
-    values ${rows};
+  runSql(`insert into public.classic_authors (name, died_year) values ('${authorName}', 1889);
+    insert into public.stories (user_id, slug, title, blurb, language_code, category_id,
+      completion_status, rating, first_published_at, last_chapter_published_at, classic_author_id)
+    select '00000000-0000-4000-8000-000000000001', 'landing-e2e-' || number, 'Pasaj clasic ' || number,
+      'x', 'ro', (select id from public.categories where slug = 'fiction'), 'completed', 'all_ages',
+      now(), now(), (select id from public.classic_authors where name = '${authorName}')
+    from generate_series(1, 2) as number;
     insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body,
       word_count, status, published_title, published_body, published_word_count, first_published_at)
-    select id, user_id, 'hwle2e' || substr(md5(slug), 1, 2), 1, 'One', 'x', 1, 'published', 'One',
-      'Text.', 1, first_published_at from public.stories where slug like 'hero-wall-e2e-%';
-    select public.compute_story_scores();`);
+    select id, user_id, 'lnde2e0' || right(slug, 1), 1, 'Unu', 'x', 40, 'published', 'Unu',
+      'A fost odată ca niciodată un crai care avea trei feciori și o grădină plină de meri bătrâni, '
+        || 'iar în fiecare toamnă merele se coceau înaintea tuturor celorlalte din țară.',
+      40, now()
+    from public.stories where slug like 'landing-e2e-%';`);
 }
 
-test.describe('the home page hero', () => {
-  test.beforeAll(seedStories);
+/**
+ * Opens the landing page signed out, in a language.
+ *
+ * @returns the page
+ */
+async function openLanding(browser: Browser, language: 'ro' | 'en') {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  await context.addInitScript(([key, value]) => localStorage.setItem(key, value), [
+    LANGUAGE_STORAGE_KEY,
+    language,
+  ] as const);
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  return page;
+}
+
+test.describe('the landing page (NEWLOOK-3b)', () => {
+  test.beforeAll(seedClassics);
   test.afterAll(cleanUp);
 
-  test('the cover wall shows a signed-out visitor only All ages and 13+ stories', async ({
+  test('a visitor sees a passage from a classic and can ask for another', async ({ browser }) => {
+    const page = await openLanding(browser, 'ro');
+    const passage = page.getByRole('article', { name: 'Dintr-un clasic' });
+    await expect(passage).toBeVisible();
+    const readFromHere = passage.getByRole('link', { name: /^Citește .+ de aici$/ });
+    await expect(readFromHere).toHaveAttribute('href', /^\/s\/[a-z0-9-]+\/[a-z0-9]{8}$/);
+    const firstAddress = await readFromHere.getAttribute('href');
+
+    // "Another passage" always moves to another classic.
+    await passage.getByRole('button', { name: 'Alt pasaj' }).click();
+    await expect(readFromHere).not.toHaveAttribute('href', firstAddress ?? '');
+    await page.context().close();
+  });
+
+  test('the blocks come in Robert’s order and the page shows no advert', async ({ browser }) => {
+    const page = await openLanding(browser, 'ro');
+    const headings = page.getByRole('heading', { level: 2 });
+    await expect(headings.filter({ hasText: 'De ce rămân cititorii și scriitorii' })).toBeVisible();
+    const order = await headings.allTextContents();
+    const positions = [
+      'Tot ce îi trebuie unei povești, într-un singur loc',
+      'Populare săptămâna asta',
+      'Începe în 3 pași',
+      'Povești terminate',
+      'De ce rămân cititorii și scriitorii',
+    ].map((heading) => order.findIndex((text) => text.startsWith(heading)));
+    expect(positions.every((position) => position >= 0)).toBe(true);
+    expect([...positions].sort((first, second) => first - second)).toEqual(positions);
+    // The questions close the page, after "Why readers and writers stay".
+    const questionsTop = await page.locator('#questions').boundingBox();
+    const stayTop = await page.locator('#landing-stay-heading').boundingBox();
+    expect(questionsTop !== null && stayTop !== null && questionsTop.y > stayTop.y).toBe(true);
+    // No adverts anywhere on this page (Robert, 4 Dec 2026, 12:52 UTC).
+    await expect(page.locator('[data-ad]')).toHaveCount(0);
+    await page.context().close();
+  });
+
+  test('the tabs answer the arrow keys and the small editor counts words', async ({ browser }) => {
+    const page = await openLanding(browser, 'ro');
+    const tabs = page.getByRole('tablist', {
+      name: 'Tot ce îi trebuie unei povești, într-un singur loc',
+    });
+    const write = tabs.getByRole('tab', { name: 'Scrie' });
+    await expect(write).toHaveAttribute('aria-selected', 'true');
+
+    // The small editor counts the words typed; nothing is saved.
+    const panel = page.getByRole('tabpanel');
+    await panel.getByRole('textbox', { name: 'Textul poveștii' }).fill('Era odată o fată');
+    await expect(panel.getByText('4 cuvinte')).toBeVisible();
+
+    // Arrow keys move along the tabs, End jumps to the last one.
+    await write.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(tabs.getByRole('tab', { name: 'Citește' })).toBeFocused();
+    await expect(
+      panel.getByRole('heading', { name: 'Citește gratuit, capitol cu capitol' }),
+    ).toBeVisible();
+    await page.keyboard.press('End');
+    await expect(tabs.getByRole('tab', { name: 'Clase' })).toHaveAttribute('aria-selected', 'true');
+    await expect(panel.getByRole('link', { name: /Pentru profesori/ })).toHaveAttribute(
+      'href',
+      '/class',
+    );
+    await page.context().close();
+  });
+
+  test('“Before you join” points to the support address, Help and the report form', async ({
     browser,
   }) => {
-    // Members skip the website home for the Writers' hub (TRIAL-WALL), so the wall is checked
-    // as a signed-out visitor sees it.
-    const context = await browser.newContext();
-    const page = await context.newPage();
-    await page.goto('/');
-
-    const wall = page.getByRole('img', { name: /^Coperte de povești/ });
-    await expect(wall).toBeVisible();
-    await expect(wall).toHaveAccessibleName(new RegExp(wallTitles.all_ages));
-    await expect(wall).toHaveAccessibleName(new RegExp(wallTitles['13_plus']));
-    const wallName = (await wall.getAttribute('aria-label')) ?? '';
-    expect(wallName).not.toContain(wallTitles['16_plus']);
-    expect(wallName).not.toContain(wallTitles['18_plus']);
-    await context.close();
+    const page = await openLanding(browser, 'ro');
+    const help = page.getByRole('navigation', { name: 'Mai mult ajutor înainte de înscriere' });
+    await expect(help.getByRole('link', { name: brand.contactEmail })).toHaveAttribute(
+      'href',
+      `mailto:${brand.contactEmail}`,
+    );
+    await expect(help.getByRole('link', { name: 'Mai multe întrebări în Ajutor' })).toHaveAttribute(
+      'href',
+      '/help',
+    );
+    await expect(help.getByRole('link', { name: 'Raportează ceva fără cont' })).toHaveAttribute(
+      'href',
+      '/report',
+    );
+    await page.context().close();
   });
 
-  test('the gold card shows the CMS words and the safety link jumps to the questions', async ({
-    page,
+  test('the footer’s columns link to the Read page and the legal pages (NEWLOOK-2)', async ({
+    browser,
   }) => {
-    await page.goto('/');
-
-    // Version 1 of the Romanian home page, seeded by the LOOK-2 migration.
-    await expect(
-      page.getByText('Toate drepturile asupra textelor tale rămân ale tale'),
-    ).toBeVisible();
-    await expect(page.getByText('Le poți publica și oriunde altundeva')).toBeVisible();
-
-    // The safety row is a list named by the safety heading; its last item links to the questions.
-    const safetyRow = page.getByRole('list', { name: 'Cum avem grijă de toți' });
-    await expect(
-      safetyRow.getByText('Îți cerem doar anul nașterii', { exact: false }),
-    ).toBeVisible();
-    await safetyRow.getByRole('link', { name: 'Cum avem grijă de toți' }).click();
-    await expect(page).toHaveURL(/#questions$/);
-    await expect(page.locator('#questions')).toBeInViewport();
+    const page = await openLanding(browser, 'en');
+    const read = page.getByRole('contentinfo').getByRole('navigation', { name: 'Read' });
+    await expect(read.getByRole('link', { name: 'Discover' })).toHaveAttribute('href', '/discover');
+    await expect(page.getByRole('navigation', { name: 'Legal' })).toBeVisible();
+    await page.context().close();
   });
-
-  for (const width of [390, 768]) {
-    test(`with no cover on the wall, the gold card never covers the next heading at ${String(width)} px`, async ({
-      page,
-    }) => {
-      // Every story list answers empty, as on a new market's first day: the wall has no cover, so
-      // the card stays in the page's flow instead of floating over what follows (UX-QA).
-      await page.route('**/rest/v1/rpc/browse_stories*', (route) =>
-        route.fulfill({ json: { total: 0, stories: [] } }),
-      );
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto('/');
-      const card = page.getByText('Toate drepturile asupra textelor tale rămân ale tale');
-      await expect(card).toBeVisible();
-      const cardBox = await card.locator('..').boundingBox();
-      const nextHeading = page.getByRole('heading', { level: 2 }).first();
-      const headingBox = await nextHeading.boundingBox();
-      expect(cardBox).not.toBeNull();
-      expect(headingBox).not.toBeNull();
-      if (cardBox === null || headingBox === null) return;
-      // The card ends above the heading starts (its 5 degree tilt stays inside its own box).
-      expect(cardBox.y + cardBox.height).toBeLessThanOrEqual(headingBox.y);
-    });
-  }
 
   for (const view of everyView(['/'])) {
-    test(`the hero passes axe and draws no doodle at ${view.width} px, ${view.theme}, ${view.language}`, async ({
+    test(`the landing passes axe and draws no doodle at ${view.width} px, ${view.theme}, ${view.language}`, async ({
       page,
     }) => {
       await checkScreen(page, view);
-      // Wait for the wall, so the covers are on the page when it is checked.
-      await expect(page.getByRole('img', { name: new RegExp(wallTitles.all_ages) })).toBeVisible();
+      // The passage panel shows only where a classic fits the language, so the title is the mark
+      // that the page is drawn.
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await expectNoDoodles(page);
     });
   }

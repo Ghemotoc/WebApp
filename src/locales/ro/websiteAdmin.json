@@ -107,7 +107,8 @@
   "home": {
     "preview": "Previzualizare",
     "heroLegend": "Partea de sus",
-    "sectionsLegend": "De ce să scrii aici, siguranță și întrebări",
+    "partsLegend": "Tot ce îi trebuie unei povești (las-o goală ca să o ascunzi)",
+    "lowerLegend": "Începe în 3 pași, de ce rămân oamenii și întrebările",
     "fields": {
       "eyebrow": "Rândul de deasupra titlului",
       "headlineFirst": "Titlul, primul rând",
@@ -115,44 +116,54 @@
       "lede": "Rândul de sub titlu",
       "primaryButton": "Primul buton",
       "secondaryButton": "Al doilea buton",
-      "points": "Punctul scurt {{number}}",
-      "whyHeading": "De ce să scrii aici: titlu",
-      "whyCards": {
-        "title": "Cardul {{number}}: titlu",
-        "body": "Cardul {{number}}: text"
+      "heroNote": "Notă sub butoane (opțională)",
+      "factsLine": "Rândul cu fapte de sub titlu (opțional)",
+      "storyParts": {
+        "heading": "Tot ce îi trebuie unei povești: titlu",
+        "lede": "Tot ce îi trebuie unei povești: rândul de sub titlu"
       },
-      "safetyHeading": "Siguranță: linkul spre întrebări",
-      "safetyLines": "Rândul de siguranță {{number}}",
+      "part": {
+        "tab": "{{part}}: filă",
+        "heading": "{{part}}: titlu",
+        "body": "{{part}}: text",
+        "link": "{{part}}: link",
+        "button": "{{part}}: butonul editorului",
+        "note": "{{part}}: notița cititorului",
+        "answer": "{{part}}: răspunsul scriitorului",
+        "figure": "{{part}}: cifra",
+        "figureLabel": "{{part}}: cuvintele de lângă cifră"
+      },
+      "partNames": {
+        "write": "Scrie",
+        "read": "Citește",
+        "together": "Împreună",
+        "classes": "Clase"
+      },
+      "steps": {
+        "heading": "Pași: titlu (lasă pașii goi ca să îi ascunzi)",
+        "items": {
+          "title": "Pasul {{number}}: titlu",
+          "body": "Pasul {{number}}: text"
+        },
+        "button": "Pași: buton"
+      },
+      "stay": {
+        "heading": "De ce rămân oamenii: titlu (las-o goală ca să o ascunzi)",
+        "cards": {
+          "title": "Cardul {{number}}: titlu",
+          "body": "Cardul {{number}}: text",
+          "link": "Cardul {{number}}: link"
+        },
+        "note": "Cardul 2: notița cititorului",
+        "answer": "Cardul 2: răspunsul scriitorului"
+      },
       "questionsHeading": "Întrebări: titlu",
-      "rightsCard": {
-        "eyebrow": "Cartonașul „Drepturile tale”: eticheta mică",
-        "title": "Cartonașul „Drepturile tale”: titlul (lasă cartonașul gol ca să nu apară)",
-        "body": "Cartonașul „Drepturile tale”: rândul de sub titlu"
-      },
-      "band": {
-        "eyebrow": "{{band}}: eticheta mică",
-        "heading": "{{band}}: titlul (las-o goală ca să o ascunzi)",
-        "lede": "{{band}}: textul",
-        "button": "{{band}}: butonul",
-        "secondaryButton": "{{band}}: al doilea buton (opțional)",
-        "points": {
-          "title": "{{band}}: titlul punctului {{number}}",
-          "body": "{{band}}: textul punctului {{number}}"
-        }
-      },
-      "bandNames": {
-        "writeBand": "Banda pentru scriitori",
-        "communityBand": "Banda forumurilor",
-        "firstStoryBand": "Banda aurie „prima poveste”",
-        "appsBand": "Banda aplicațiilor"
-      },
       "search": {
         "title": "Titlu pentru căutare",
         "description": "Descriere pentru căutare",
         "hidden": "Ascunsă de motoarele de căutare"
       }
-    },
-    "bandsLegend": "Benzile de mai jos și subsolul"
+    }
   },
   "notices": {
     "new": "Anunț nou",

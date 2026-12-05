@@ -49,6 +49,12 @@ const textPairs: ContrastPair[] = [
     usedFor: 'words on Home’s Writing card',
   },
   {
+    foreground: 'on-card',
+    background: 'card-pink',
+    minimumRatio: 4.5,
+    usedFor: 'words on the landing’s Together band',
+  },
+  {
     foreground: 'on-footer',
     background: 'footer-band',
     minimumRatio: 4.5,

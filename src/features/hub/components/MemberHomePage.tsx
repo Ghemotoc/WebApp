@@ -60,7 +60,7 @@ function MainColumn({ now }: { now: Date }) {
       {/* Board A01: the page's one wide banner, after the second row (slot home_wide; staff turn
           it off or book it in Sponsors › Placements). */}
       <PageAdSlot pageKey="home" position={1} className="w-full" />
-      <HomeShelves />
+      <HomeShelves withGenreChips />
     </div>
   );
 }
