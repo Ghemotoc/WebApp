@@ -297,7 +297,8 @@
   /* 9% and 8% of the cover's width, as the brand page's recipe (cover-label-recipe.css). */
   padding: 9cqi 8cqi;
   text-align: center;
-  background: #faf8f5;
+  /* The label's paper (board Q01, NEWLOOK-1b): ink on #FFFDF8 reads 17.1:1 on every colour. */
+  background: #fffdf8;
   color: #2a0e33;
   border-radius: 4px;
 }
@@ -371,7 +372,10 @@
   font-weight: var(--cover-weight);
   font-size: 170px;
   letter-spacing: -0.04em;
-  fill: var(--book-accent);
+  /* NEWLOOK-1b, board Q01: the big letter is the words' own colour, faint (white at 32% on a
+     dark cover, Revolver at 14% on a light one), so it reads as texture, never as a second title. */
+  fill: currentColor;
+  opacity: var(--cover-glyph-opacity, 0.32);
 }
 @container (max-width: 99px) {
   .cover-big-rule,

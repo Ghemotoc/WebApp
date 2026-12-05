@@ -30,7 +30,7 @@ select is_empty(
 -- 3. The "doodles" cover pattern is now "sparkles". The seed story of adult_writer (…01) is used.
 select lives_ok(
   $$ update public.stories set cover_kind = 'drawn', cover_design = 'sparkles',
-       cover_background = 'paper', cover_accent = 'violet'
+       cover_background = 'sky', cover_accent = 'violet'
      where id = '00000000-0000-4000-9000-000000000001' $$,
   'a drawn cover can use the Sparkles pattern'
 );

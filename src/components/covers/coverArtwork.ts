@@ -218,8 +218,6 @@ const artworkByKind: Record<CoverDesignKind, CoverArtwork> = {
   blushdots: blushDotsArtwork(),
   skylines: skyLinesArtwork(),
   goldgrid: goldGridArtwork(),
-  // An artwork design draws its backdrop picture instead (DrawnCover's ArtworkBackdrop).
-  artwork: noArtwork,
 };
 
 /**

@@ -9,13 +9,24 @@
  * scripts/make-link-preview-images.ts (which writes public/link-previews/<colour>.png).
  */
 export const linkPreviewPalette = {
+  // The twelve new-look cover colours (NEWLOOK-1b, board Q01).
+  ink: '#2A0E33',
+  violet: '#8C2BD6',
+  raspberry: '#BA1650',
+  coral: '#FF6B4A',
+  orange: '#FF8A1F',
+  yellow: '#F5C700',
+  green: '#00804F',
+  turquoise: '#22C7B8',
+  sky: '#B7E7FC',
+  blue: '#2B59F0',
+  lilac: '#C8A6FF',
+  pink: '#FFD3F0',
+  // The colours from before the new look whose names are not reused, kept until the migration
+  // moves every stored cover to the twelve (plum is still the picture of an automatic cover).
   plum: '#481C5F',
-  ink: '#26142E',
-  violet: '#672786',
   gold: '#E6C24C',
-  lilac: '#E9DDF0',
   blush: '#F6D3DC',
-  sky: '#D7E6F2',
   sage: '#C9D8BF',
   paper: '#FAF8F5',
   crimson: '#9F1239',

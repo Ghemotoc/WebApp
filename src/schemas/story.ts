@@ -33,8 +33,8 @@ export const storyCoverSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('upload'), tallPath: z.string().min(1).max(200) }),
   z.object({
     kind: z.literal('drawn'),
-    // Only what a writer can pick: the classic covers' colours and backdrops are the classics
-    // account's (Robert, 26 Nov 2026), and the database refuses them on anyone else's story.
+    // Only what a writer can pick: the twelve new-look colours and their designs (NEWLOOK-1b).
+    // The colours from before the new look are refused here and by the database.
     design: z.enum(writerCoverDesignKeys),
     background: z.enum(writerColourKeys as [CoverColourKey, ...CoverColourKey[]]),
     accent: z.enum(writerColourKeys as [CoverColourKey, ...CoverColourKey[]]),

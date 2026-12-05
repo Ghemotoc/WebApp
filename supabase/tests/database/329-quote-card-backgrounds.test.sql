@@ -67,7 +67,7 @@ insert into public.stories (id, user_id, slug, title, blurb, language_code, cate
 values ('32900000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000001',
   'quote-backgrounds-329', 'Fundaluri', 'x', 'ro',
   (select id from public.categories where slug = 'fiction'), 'ongoing', 'all_ages', now(), now(),
-  'drawn', 'stripes', 'sage', 'plum');
+  'drawn', 'stripes', 'sky', 'ink');
 insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count,
   status, published_title, published_body, published_word_count, first_published_at)
 values ('32900000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000001',
@@ -82,7 +82,7 @@ select pg_temp.sign_in('00000000-0000-4000-8000-000000000007');
 select is(public.share_options('quote-backgrounds-329', 'nosuch01') -> 'cover', 'null'::jsonb,
   'a chapter that doesn''t exist gets no cover');
 select is(public.share_options('quote-backgrounds-329', 'qcb1ch01') -> 'cover',
-  '{"kind": "drawn", "story_id": "32900000-0000-4000-8000-000000000001", "design": "stripes", "background": "sage", "accent": "plum", "style": "label", "title_font": "reading"}'::jsonb,
+  '{"kind": "drawn", "story_id": "32900000-0000-4000-8000-000000000001", "design": "stripes", "background": "sky", "accent": "ink", "style": "label", "title_font": "reading"}'::jsonb,
   'a reader gets the drawn cover''s design and colours');
 select is(public.share_options('quote-backgrounds-329', 'qcb1ch01')::text like '%00000000-0000-4000-8000-000000000001%', false,
   'and never the writer''s user ID');

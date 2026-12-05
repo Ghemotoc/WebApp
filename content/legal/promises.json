@@ -1,0 +1,252 @@
+{
+  "_about": "The promise register (FAQ-LEGAL-1; Robert, 4 Dec 2026). One row per promise the website makes to visitors, with the legal section that carries it, the feature switch it depends on (null when none), the decision behind it and every website row that repeats it (CMS kind and entry key, or a landing page slug). The rule: the FAQ, the About us page and the home page never promise more than the published Terms, Privacy notice and Community guidelines; where they differ, the legal page wins and the website row is fixed. legalFingerprint is a hash of every other file in content/legal/: when a legal draft or after-the-invited-test.json changes, scripts/legal/legal-promises.test.ts fails until someone checks each promise below against the change, fixes the rows that repeat it, and runs npm run promises:stamp. Staff edit the rows in Staff > Website without a pull request, so CI can't see those edits: supabase/tests/database/462-faq-matches-legal-pages.test.sql guards the seeded copy, and a staff review flag is a later story (layer 3 in the doc).",
+  "legalFingerprint": "393448739805fdbe5fb7a700e498e27a9efb110906b58b052071bd50f6a8014c",
+  "promises": [
+    {
+      "id": "who-can-join",
+      "promise": "Anyone 18 or over can join, from any country, without an invitation; under-18s only once the age check and parent consent exist.",
+      "legal": [
+        {
+          "document": "terms",
+          "section": "1. Who can join"
+        }
+      ],
+      "switch": "age_check",
+      "decision": "Robert, 2 Dec 2026: open sign-up; adults_only stays on until the age check and parental consent exist",
+      "pages": [
+        {
+          "kind": "question",
+          "key": "who-can-join"
+        },
+        {
+          "kind": "landing_page",
+          "key": "about"
+        }
+      ]
+    },
+    {
+      "id": "parent-consent",
+      "promise": "Younger members may need a parent or guardian to agree first, depending on their country.",
+      "legal": [
+        {
+          "document": "terms",
+          "section": "1. Who can join"
+        },
+        {
+          "document": "privacy",
+          "section": "3. Why we use it"
+        }
+      ],
+      "switch": "parental_consent",
+      "decision": "Robert, 16 Oct 2026 (Q15): consent is the legal basis; under-16s need a parent's consent",
+      "pages": [
+        {
+          "kind": "question",
+          "key": "who-can-join"
+        }
+      ]
+    },
+    {
+      "id": "age-from-year-of-birth",
+      "promise": "Sign-up asks only for the year of birth (the month only when needed), never a full date of birth or a photo.",
+      "legal": [
+        {
+          "document": "terms",
+          "section": "1. Who can join"
+        },
+        {
+          "document": "privacy",
+          "section": "2. What we collect"
+        }
+      ],
+      "switch": "age_check",
+      "decision": "Robert, 22 Nov 2026 (NO-YOTI-1) and 2 Dec 2026 (Didit replaces Yoti, not live yet)",
+      "pages": [
+        {
+          "kind": "question",
+          "key": "age-check"
+        },
+        {
+          "kind": "home_page",
+          "key": "home"
+        }
+      ]
+    },
+    {
+      "id": "writers-keep-rights",
+      "promise": "Writers keep every right to their work; publishing only lets the site show it, and they can publish it anywhere else.",
+      "legal": [
+        {
+          "document": "terms",
+          "section": "2. Your writing stays yours"
+        }
+      ],
+      "switch": null,
+      "decision": "Master plan: writers keep their rights (16 Oct 2026)",
+      "pages": [
+        {
+          "kind": "question",
+          "key": "who-owns-my-story"
+        },
+        {
+          "kind": "home_page",
+          "key": "home"
+        }
+      ]
+    },
+    {
+      "id": "no-ai-training",
+      "promise": "Stories are never used to train AI, sold or given to anyone for it, and AI crawlers are told so in machine-readable form.",
+      "legal": [
+        {
+          "document": "terms",
+          "section": "2. Your writing stays yours"
+        }
+      ],
+      "switch": null,
+      "decision": "LEGAL-1, 1 Dec 2026 (PR 756): the no-AI-training promise",
+      "pages": [
+        {
+          "kind": "question",
+          "key": "ai-training"
+        }
+      ]
+    },
+    {
+      "id": "ads-never-personalised",
+      "promise": "Ads are never personalised, never inside a story's text and never in class spaces.",
+      "legal": [
+        {
+          "document": "terms",
+          "section": "6. Ads and sponsors"
+        },
+        {
+          "document": "privacy",
+          "section": "7. Cookies and storage"
+        }
+      ],
+      "switch": "ad_network",
+      "decision": "Robert, 2 Dec 2026: non-personalised ads for everyone, none in class spaces, Premium or Erotica",
+      "pages": [
+        {
+          "kind": "question",
+          "key": "how-do-ads-work"
+        },
+        {
+          "kind": "question",
+          "key": "class-space"
+        },
+        {
+          "kind": "landing_page",
+          "key": "about"
+        },
+        {
+          "kind": "home_page",
+          "key": "home"
+        }
+      ]
+    },
+    {
+      "id": "free-to-read-and-write",
+      "promise": "Reading, writing and commenting are free; nobody can buy a paid plan yet; people who join by 31 Dec 2026 get Pro free for 12 months (24 through an invitation link).",
+      "legal": [
+        {
+          "document": "terms",
+          "section": "9. Your account and how it ends"
+        }
+      ],
+      "switch": "payments",
+      "decision": "Robert, 2 Dec 2026: free Pro for early members; no payments until the company exists",
+      "pages": [
+        {
+          "kind": "question",
+          "key": "is-it-free"
+        }
+      ]
+    },
+    {
+      "id": "people-moderate-reports",
+      "promise": "A person reads every report, decides what happens and says why; anyone can report, even without an account.",
+      "legal": [
+        {
+          "document": "terms",
+          "section": "4. How moderation works"
+        }
+      ],
+      "switch": null,
+      "decision": "Robert, 16 Oct 2026 (Q42, Q43): in-house moderation on reports",
+      "pages": [
+        {
+          "kind": "question",
+          "key": "keeping-safe"
+        }
+      ]
+    },
+    {
+      "id": "ratings-by-age",
+      "promise": "Every story has a rating, and nobody sees a story rated above their age.",
+      "legal": [
+        {
+          "document": "guidelines",
+          "section": "2. Keep people safe"
+        }
+      ],
+      "switch": null,
+      "decision": "CLAUDE.md rule 18: ratings hide a story from anyone younger",
+      "pages": [
+        {
+          "kind": "question",
+          "key": "keeping-safe"
+        }
+      ]
+    },
+    {
+      "id": "messages-and-minors",
+      "promise": "Adults can never message anyone under 16; 16 and 17-year-olds choose whether adults can message them.",
+      "legal": [
+        {
+          "document": "privacy",
+          "section": "3. Why we use it"
+        },
+        {
+          "document": "guidelines",
+          "section": "2. Keep people safe"
+        }
+      ],
+      "switch": "age_check",
+      "decision": "Robert, 16 Oct 2026 (Q50): private by default for under-18s",
+      "pages": [
+        {
+          "kind": "question",
+          "key": "keeping-safe"
+        },
+        {
+          "kind": "home_page",
+          "key": "home"
+        }
+      ]
+    },
+    {
+      "id": "class-spaces-private",
+      "promise": "A class space is private to one class, joined only with the teacher's code, never public and never with ads or sponsors.",
+      "legal": [
+        {
+          "document": "terms",
+          "section": "1. Who can join"
+        },
+        {
+          "document": "guidelines",
+          "section": "2. Keep people safe"
+        }
+      ],
+      "switch": null,
+      "decision": "S1-E8-11: class spaces; Robert, 2 Dec 2026: no ads in class subscriptions",
+      "pages": [
+        {
+          "kind": "question",
+          "key": "class-space"
+        }
+      ]
+    }
+  ]
+}

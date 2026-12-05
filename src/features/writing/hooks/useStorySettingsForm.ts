@@ -15,6 +15,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useState } from 'react';
 
+import { pickableColourFor, pickableDesignFor } from '@/components/covers/coverDesigns';
 import { requireClient } from '@/features/account/hooks/useMyNames';
 import { useSession } from '@/features/auth/hooks/useSession';
 import {
@@ -31,6 +32,8 @@ import { myStoriesKey } from './useMyStories';
 
 /**
  * The story's stored cover as the form keeps it: the upload, the drawn choice or automatic.
+ * A drawn cover saved in a colour from before the new look opens in the colour the approved map
+ * gives it (NEWLOOK-1b), so the picker shows one of the twelve and the form can save it.
  *
  * @param story - the writer's story
  * @returns the cover answer
@@ -39,7 +42,15 @@ function coverAnswerFor(story: MyStory): StoryCoverChoice {
   if (story.coverKind === 'upload' && story.coverTallPath !== null) {
     return { kind: 'upload', tallPath: story.coverTallPath };
   }
-  if (story.drawnCover !== null) return { kind: 'drawn', ...story.drawnCover };
+  if (story.drawnCover !== null) {
+    const { design, background, accent } = story.drawnCover;
+    return {
+      kind: 'drawn',
+      design: pickableDesignFor(design),
+      background: pickableColourFor(background),
+      accent: pickableColourFor(accent),
+    };
+  }
   return { kind: 'automatic' };
 }
 

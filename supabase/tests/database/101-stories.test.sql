@@ -21,7 +21,7 @@ create function pg_temp.sign_in(persona_id text) returns void language sql as $$
 $$;
 
 create function pg_temp.drawn_cover() returns jsonb language sql as $$
-  select '{"kind": "drawn", "design": "stripes", "background": "plum", "accent": "gold"}'::jsonb;
+  select '{"kind": "drawn", "design": "stripes", "background": "ink", "accent": "yellow"}'::jsonb;
 $$;
 
 -- The labels every story needs since S1-E3-06: a rating and the AI answer.
@@ -60,7 +60,7 @@ select is(
 );
 select results_eq(
   $$ select cover_kind::text, cover_design, cover_background, cover_accent from made $$,
-  $$ values ('drawn', 'stripes', 'plum', 'gold') $$,
+  $$ values ('drawn', 'stripes', 'ink', 'yellow') $$,
   'a drawn cover stores its design and two palette colours'
 );
 

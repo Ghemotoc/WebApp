@@ -446,6 +446,9 @@
 
   /* The cover hairline is white at night, so a dark cover keeps its shape on the night page. */
   --cover-edge: rgba(255, 255, 255, 0.16);
+  /* An Ink cover turns #3A1547 at night so it stands off the black page (board Q01n, NEWLOOK-1b).
+     By day there is no token: DrawnCover falls back to the Ink colour itself, #2A0E33. */
+  --cover-ink: #3a1547;
 
   /* Progress bars are flat white (canvas v117: "bars white"; no gradient, 23 Nov 2026). */
   --progress-from: #ffffff;
