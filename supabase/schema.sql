@@ -83034,14 +83034,14 @@ REVOKE ALL ON FUNCTION "public"."contest_writer_fits"("target" "public"."contest
 
 
 
-GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."conversations" TO "service_role";
-GRANT SELECT ON TABLE "public"."conversations" TO "authenticated";
-
-
-
 REVOKE ALL ON FUNCTION "public"."contests_with_results"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."contests_with_results"() TO "anon";
 GRANT ALL ON FUNCTION "public"."contests_with_results"() TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."conversations" TO "service_role";
+GRANT SELECT ON TABLE "public"."conversations" TO "authenticated";
 
 
 
