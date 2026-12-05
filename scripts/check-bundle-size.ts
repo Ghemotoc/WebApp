@@ -30,8 +30,13 @@ import { gzipSync } from 'node:zlib';
  * sign-up and sign-in lines (about 200 bytes) tipped it over; the reader budget goes to 352. The
  * next eager import to trim is the bundled Romanian text (about 28 KB): auth, account and legal
  * could load with their own pages, as editor.json already does.
+ * NEWLOOK-3c, 5 Dec 2026: newlook measured 352.2 KB; the board's footer Cookies link, the drawn
+ * top bar caret, the Contests page route and the cover's pen-name foot (about 340 bytes, all on
+ * the shell every page shares) made 352.6, so the reader budget goes to 353. The legal.json move
+ * above (about 2 KB) is still the trim to make, but LegalUpdateNotice shows on every page, so it
+ * needs its own change.
  */
-export const budgetsInKilobytes = { firstLoad: 280, chapterReader: 352 };
+export const budgetsInKilobytes = { firstLoad: 280, chapterReader: 353 };
 
 /** A static import inside a built chunk: `import…from"./name.js"` or `import"./name.js"`. */
 const staticImport = /\bimport(?:[^"'()]*?from)?\s*["']\.\/([^"']+\.js)["']/g;
