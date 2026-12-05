@@ -119,6 +119,11 @@ describe('the app shell', () => {
       'href',
       '/report',
     );
+    // Cookies (board A02) opens the privacy notice's cookies section; there is no page of its own.
+    expect(within(footer).getByRole('link', { name: 'Cookies' })).toHaveAttribute(
+      'href',
+      '/legal/privacy#section-7',
+    );
     expect(within(footer).getByRole('link', { name: 'Accessibility' })).toHaveAttribute(
       'href',
       '/legal/accessibility',

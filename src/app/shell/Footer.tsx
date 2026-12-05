@@ -53,13 +53,14 @@ function FooterLinkColumn({ column }: { column: FooterColumn }) {
   return (
     <nav aria-label={heading}>
       <h2 className="m-0 font-body type-body font-semibold text-on-footer">{heading}</h2>
-      <ul className="mt-3 mb-0 flex list-none flex-col gap-1 p-0">
+      <ul className="mt-3 mb-0 flex list-none flex-col p-0">
         {column.links.map((link) => (
           <li key={`${link.href}-${link.labelKey}`}>
-            {/* 32 px tall: above WCAG 2.2's 24 px target; underlined on hover and focus. */}
+            {/* One link every 30 px, as kit/ag.css .foot .links draws it (24 px lines 6 px apart):
+                each target is 30 px tall, above WCAG 2.2's 24 px; underlined on hover and focus. */}
             <Link
               to={link.href}
-              className="inline-flex min-h-8 items-center type-body text-on-footer no-underline hover:underline"
+              className="inline-flex min-h-[30px] items-center type-body text-on-footer no-underline hover:underline"
             >
               {t(link.labelKey)}
             </Link>
