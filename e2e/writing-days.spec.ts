@@ -108,7 +108,9 @@ test.describe('writing days and milestones (NEWLOOK-3c)', () => {
 
   test('staff switch the milestones off and the box leaves the hub', async ({ browser }) => {
     const staffPage = await openAs(browser, 'admin', '/staff/hub');
-    const section = staffPage.getByRole('region', { name: 'Zile de scris și repere' });
+    const section = staffPage.getByRole('region', {
+      name: 'Zile de scris, repere și ținta de citit',
+    });
     const milestonesSwitch = section.getByRole('switch', { name: 'Arată Repere luna aceasta' });
     await expect(milestonesSwitch).toHaveAttribute('aria-checked', 'true');
     await milestonesSwitch.click();

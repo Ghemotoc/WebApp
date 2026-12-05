@@ -2577,6 +2577,40 @@ html[data-comment-bar] .tmc-quote-share-bar {
   border-radius: 4px;
   background: var(--plum-to);
 }
+/* The reading goal (boards A01 This week and C01 Library, kit .goal): a 56 px ring, a 6 px track
+   in the box line and the finished share in raspberry (--plum-to, the kit's --action) with round
+   ends, the "3/5" in Inter 600 14 px in the body colour. In Home's card the goal sits 16 px under
+   the week behind a 1 px line (kit ag.css .goal); in the Library it starts the box. */
+.tmc-goal-ring {
+  flex: none;
+}
+.tmc-goal-ring__track {
+  stroke: var(--line-box);
+}
+.tmc-goal-ring__arc {
+  stroke: var(--plum-to);
+}
+.tmc-goal-ring__words {
+  fill: var(--ink);
+  font: 600 14px var(--font-body);
+}
+.tmc-goal {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.tmc-goal--under-week {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-box);
+}
+.tmc-goal-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  width: min(440px, calc(100vw - 32px));
+}
 /* Milestones this month (NEWLOOK-3c; board A03, kit .dl): each row 10 px above and below its
    line, and the note 10 px under the list, as the kit draws them (10 px sits between the spacing
    steps, so it lives here rather than in a class on the page). */

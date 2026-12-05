@@ -7365,6 +7365,49 @@ export type Database = {
           },
         ];
       };
+      reading_goals: {
+        Row: {
+          category_slug: string | null;
+          created_at: string;
+          id: string;
+          stories_per_month: number;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          category_slug?: string | null;
+          created_at?: string;
+          id?: string;
+          stories_per_month: number;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          category_slug?: string | null;
+          created_at?: string;
+          id?: string;
+          stories_per_month?: number;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'reading_goals_category_slug_fkey';
+            columns: ['category_slug'];
+            isOneToOne: false;
+            referencedRelation: 'categories';
+            referencedColumns: ['slug'];
+          },
+          {
+            foreignKeyName: 'reading_goals_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       reading_habits: {
         Row: {
           created_at: string;
@@ -17387,6 +17430,7 @@ export type Database = {
       my_premium: { Args: Record<PropertyKey, never>; Returns: Json };
       my_privacy_settings: { Args: Record<PropertyKey, never>; Returns: Json };
       my_quote_card_picture: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_reading_goal: { Args: Record<PropertyKey, never>; Returns: Json };
       my_reading_habit: { Args: Record<PropertyKey, never>; Returns: Json };
       my_reading_lists: { Args: Record<PropertyKey, never>; Returns: Json };
       my_report_detail_requests: {
@@ -19017,6 +19061,10 @@ export type Database = {
         Returns: undefined;
       };
       save_my_region: { Args: { wanted_region?: string }; Returns: undefined };
+      save_reading_goal: {
+        Args: { wanted_category_slug: string; wanted_stories_per_month: number };
+        Returns: undefined;
+      };
       save_reading_habit: {
         Args: {
           device_time_zone: string;

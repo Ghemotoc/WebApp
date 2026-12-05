@@ -27,8 +27,8 @@ export const milestoneKeys = ['first_5000', 'notes_10', 'contest_entry', 'goal']
 /** One milestone's key. */
 export type MilestoneKey = (typeof milestoneKeys)[number];
 
-/** The two staff switches (feature flags). */
-export type WritingFeature = 'writing_days' | 'writing_milestones';
+/** The staff switches (feature flags) on Staff › Hub › Writing days; reading_goal is the Library's. */
+export type WritingFeature = 'writing_days' | 'writing_milestones' | 'reading_goal';
 
 /** What my_writing_days() answers. */
 const writingDaysSchema = z.object({
@@ -165,7 +165,7 @@ export async function saveWritingHabit(
 }
 
 /**
- * Staff: switches the week or the milestones on or off.
+ * Staff: switches the week, the milestones or the reading goal on or off.
  *
  * @param client - the shared Supabase client
  * @param feature - which switch

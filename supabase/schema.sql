@@ -1536,6 +1536,7 @@ CREATE OR REPLACE FUNCTION "public"."account_deletion_rules"() RETURNS TABLE("ta
     ('picture_checks', 'own_step', 0, 'deleted unless a case or an authority''s order keeps the picture'),
     ('quote_cards', 'delete', 1, null),
     ('rate_limit_events', 'delete', 1, null),
+    ('reading_goals', 'delete', 1, null),
     ('reading_habits', 'delete', 1, null),
     ('reading_list_stories', 'delete', 1, null),
     ('reading_lists', 'delete', 2, null),
@@ -13020,19 +13021,19 @@ COMMENT ON FUNCTION "public"."admin_set_writer_spotlight_interview"("spotlight_i
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) RETURNS boolean
+CREATE OR REPLACE FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) RETURNS "boolean"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
 declare
   was_on boolean;
 begin
-  -- Step 1: the Writers' hub staff only, and only these two switches.
+  -- Step 1: the Writers' hub staff only, and only these three switches.
   if not public.staff_may('contests', 'act') then
     raise exception 'Only contest staff can switch writing days.' using errcode = 'insufficient_privilege';
   end if;
-  if feature_key is null or feature_key not in ('writing_days', 'writing_milestones') then
-    raise exception 'Only writing_days and writing_milestones switch here.' using errcode = 'check_violation';
+  if feature_key is null or feature_key not in ('writing_days', 'writing_milestones', 'reading_goal') then
+    raise exception 'Only writing_days, writing_milestones and reading_goal switch here.' using errcode = 'check_violation';
   end if;
   -- Step 2: the flag as it was, locked, then the change and its log line together.
   select feature_flags.is_enabled into was_on from public.feature_flags
@@ -13049,8 +13050,7 @@ $$;
 ALTER FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) IS 'Contest staff: switch the writing days week or the milestones on the Writers'' hub on or off, logged like a Settings flag (NEWLOOK-3c).';
-
+COMMENT ON FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) IS 'Contest staff: switch the writing days week, the milestones or the reading goal on or off, logged like a Settings flag (NEWLOOK-3c, reading goal).';
 
 
 
@@ -26069,6 +26069,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_tables"() RETURNS TABLE("table_
     ('picture_checks', true, null),
     ('quote_cards', true, null),
     ('rate_limit_events', false, 'a security counter kept for two days'),
+    ('reading_goals', true, null),
     ('reading_habits', true, null),
     ('reading_list_stories', true, null),
     ('reading_lists', true, null),
@@ -38600,6 +38601,47 @@ COMMENT ON FUNCTION "public"."my_quote_card_picture"() IS 'The caller''s own quo
 
 
 
+CREATE OR REPLACE FUNCTION "public"."my_reading_goal"() RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  month_start date := date_trunc('month', public.romania_today())::date;
+  goal public.reading_goals;
+begin
+  if caller_id is null then
+    raise exception 'Log in to see the reading goal.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 1: the goal, if the reader set one (it is opt-in).
+  select * into goal from public.reading_goals where reading_goals.user_id = caller_id;
+  -- Step 2: the stories finished since the month began, counted once each.
+  return jsonb_build_object(
+    'is_shown', public.is_feature_enabled('reading_goal'),
+    'month_start', to_char(month_start, 'YYYY-MM-DD'),
+    'goal', case when goal.id is null then null
+                 else jsonb_build_object('stories_per_month', goal.stories_per_month,
+                                         'category_slug', goal.category_slug) end,
+    'finished_this_month', (
+      select count(*)::integer
+      from public.library_entries
+      join public.stories on stories.id = library_entries.story_id and stories.deleted_at is null
+      join public.categories on categories.id = stories.category_id
+      where library_entries.user_id = caller_id
+        and library_entries.shelf = 'finished'
+        and (library_entries.updated_at at time zone 'Europe/Bucharest')::date >= month_start
+        and (goal.category_slug is null or categories.slug = goal.category_slug)));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."my_reading_goal"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_reading_goal"() IS 'The caller''s private reading goal and how many stories they finished this month, from their own library only (NEWLOOK reading goal; boards A01, C01, C08).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."my_reading_habit"() RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -51045,6 +51087,47 @@ ALTER FUNCTION "public"."save_my_region"("wanted_region" "text") OWNER TO "postg
 
 
 COMMENT ON FUNCTION "public"."save_my_region"("wanted_region" "text") IS 'Sets or clears the caller''s county, which must be in their own country (S1-E2-06, COUNTRY-2).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."save_reading_goal"("wanted_stories_per_month" smallint, "wanted_category_slug" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+begin
+  -- Step 1: a signed-in member, and a staff account doesn't write (CLAUDE.md, staff view-only).
+  if caller_id is null or public.is_staff_account(caller_id) then
+    raise exception 'Log in to set a reading goal.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: no number removes the goal (it is opt-in, board C08).
+  if wanted_stories_per_month is null then
+    delete from public.reading_goals where reading_goals.user_id = caller_id;
+    return;
+  end if;
+  -- Step 3: the choices the form offers.
+  if wanted_stories_per_month not between 1 and 50 then
+    raise exception 'Pick 1 to 50 stories a month.' using errcode = 'check_violation';
+  end if;
+  if wanted_category_slug is not null
+     and not exists (select 1 from public.categories where categories.slug = wanted_category_slug) then
+    raise exception 'Pick a story form from the list.' using errcode = 'check_violation';
+  end if;
+  -- Step 4: one row per reader.
+  insert into public.reading_goals (user_id, stories_per_month, category_slug)
+  values (caller_id, wanted_stories_per_month, wanted_category_slug)
+  on conflict (user_id) do update
+    set stories_per_month = excluded.stories_per_month,
+        category_slug = excluded.category_slug;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."save_reading_goal"("wanted_stories_per_month" smallint, "wanted_category_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."save_reading_goal"("wanted_stories_per_month" smallint, "wanted_category_slug" "text") IS 'Sets, changes or (with no number) removes the caller''s private reading goal (NEWLOOK reading goal, boards C01, C08).';
 
 
 
@@ -69010,6 +69093,33 @@ One row per limited action, read only by take_rate_limit() and purged after 2 da
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."reading_goals" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "stories_per_month" smallint NOT NULL,
+    "category_slug" "text",
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "reading_goals_stories_per_month_range" CHECK ((("stories_per_month" >= 1) AND ("stories_per_month" <= 50)))
+);
+
+
+ALTER TABLE "public"."reading_goals" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."reading_goals" IS 'kind: user_action
+A reader''s private reading goal: how many stories a month and, if they chose, of which form. Personal data: the person''s own goal; nobody else reads it (NEWLOOK reading goal, boards A01, C01, C08).';
+
+
+
+COMMENT ON COLUMN "public"."reading_goals"."stories_per_month" IS 'How many stories to finish each month, 1 to 50.';
+
+
+
+COMMENT ON COLUMN "public"."reading_goals"."category_slug" IS 'The story form the goal counts (fiction, poetry, nonfiction_essays, plays), or null for any story.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."reading_habits" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -71630,6 +71740,16 @@ ALTER TABLE ONLY "public"."rate_limit_events"
 
 
 
+ALTER TABLE ONLY "public"."reading_goals"
+    ADD CONSTRAINT "reading_goals_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."reading_goals"
+    ADD CONSTRAINT "reading_goals_user_id_key" UNIQUE ("user_id");
+
+
+
 ALTER TABLE ONLY "public"."reading_habits"
     ADD CONSTRAINT "reading_habits_pkey" PRIMARY KEY ("id");
 
@@ -73241,6 +73361,10 @@ CREATE INDEX "rate_limit_events_user_action_idx" ON "public"."rate_limit_events"
 
 
 
+CREATE INDEX "reading_goals_category_slug" ON "public"."reading_goals" USING "btree" ("category_slug");
+
+
+
 CREATE INDEX "reading_list_stories_person_story" ON "public"."reading_list_stories" USING "btree" ("user_id", "story_id");
 
 
@@ -74594,6 +74718,14 @@ CREATE OR REPLACE TRIGGER "public_notices_set_updated_at" BEFORE UPDATE ON "publ
 
 
 CREATE OR REPLACE TRIGGER "rate_limit_events_refuse_user_id_change" BEFORE UPDATE ON "public"."rate_limit_events" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('user_id');
+
+
+
+CREATE OR REPLACE TRIGGER "reading_goals_refuse_user_id_change" BEFORE UPDATE ON "public"."reading_goals" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('user_id');
+
+
+
+CREATE OR REPLACE TRIGGER "reading_goals_set_updated_at" BEFORE UPDATE ON "public"."reading_goals" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
 
@@ -76622,6 +76754,16 @@ ALTER TABLE ONLY "public"."quote_cards"
 
 ALTER TABLE ONLY "public"."rate_limit_events"
     ADD CONSTRAINT "rate_limit_events_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."reading_goals"
+    ADD CONSTRAINT "reading_goals_category_slug_fkey" FOREIGN KEY ("category_slug") REFERENCES "public"."categories"("slug") ON DELETE SET NULL;
+
+
+
+ALTER TABLE ONLY "public"."reading_goals"
+    ADD CONSTRAINT "reading_goals_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
 
 
@@ -78907,6 +79049,17 @@ CREATE POLICY "rate_limit_events_select_own" ON "public"."rate_limit_events" FOR
 
 
 COMMENT ON POLICY "rate_limit_events_select_own" ON "public"."rate_limit_events" IS 'Allows a person to read their own rate limit events, nobody else''s (S1-E10-12).';
+
+
+
+ALTER TABLE "public"."reading_goals" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "reading_goals_select_own" ON "public"."reading_goals" FOR SELECT TO "authenticated" USING (("user_id" = ( SELECT "auth"."uid"() AS "uid")));
+
+
+
+COMMENT ON POLICY "reading_goals_select_own" ON "public"."reading_goals" IS 'The reader reads their own reading goal; nobody else (NEWLOOK reading goal). Changes go through save_reading_goal().';
 
 
 
@@ -84826,6 +84979,11 @@ GRANT ALL ON FUNCTION "public"."my_quote_card_picture"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."my_reading_goal"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_reading_goal"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."my_reading_habit"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_reading_habit"() TO "authenticated";
 
@@ -86473,6 +86631,11 @@ GRANT ALL ON FUNCTION "public"."save_my_preferences"("read_categories" "text"[],
 
 REVOKE ALL ON FUNCTION "public"."save_my_region"("wanted_region" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."save_my_region"("wanted_region" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."save_reading_goal"("wanted_stories_per_month" smallint, "wanted_category_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."save_reading_goal"("wanted_stories_per_month" smallint, "wanted_category_slug" "text") TO "authenticated";
 
 
 
@@ -89000,6 +89163,11 @@ GRANT SELECT ON TABLE "public"."quote_cards" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."rate_limit_events" TO "service_role";
 GRANT SELECT ON TABLE "public"."rate_limit_events" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."reading_goals" TO "service_role";
+GRANT SELECT ON TABLE "public"."reading_goals" TO "authenticated";
 
 
 

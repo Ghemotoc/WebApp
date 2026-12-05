@@ -1,8 +1,8 @@
 /**
  * WritingDaysSection: Staff › Hub › Writing days and milestones (NEWLOOK-3c; Robert, 5 Dec 2026,
- * 17:03 UTC: every community feature the boards show is staff-arrangeable). Two switches: the
- * writing days (Home's This week and the Writers' hub's Writing days box with the writing month)
- * and Milestones this month. The members' own numbers stay private: staff see no one's days.
+ * 17:03 UTC: every community feature the boards show is staff-arrangeable). Three switches: the
+ * writing days (Home's This week and the Writers' hub's Writing days box with the writing month),
+ * Milestones this month and the reading goal (Home's This week and the Library, boards A01, C01). The members' own numbers stay private: staff see no one's days.
  * Who shows it: StaffHubPage. What it calls: useFeatureFlags (what is on now) and
  * useSetWritingFeatureShown (admin_set_writing_feature_shown(), logged with before and after).
  */
@@ -15,8 +15,8 @@ import type { WritingFeature } from '../../api/writingDays';
 import { useSetWritingFeatureShown } from '../../hooks/useWritingDays';
 import { useHubTranslation } from '../../registerHubTranslations';
 
-/** The two switches, in the order the pages show them. */
-const writingFeatures: WritingFeature[] = ['writing_days', 'writing_milestones'];
+/** The switches, in the order the pages show them. */
+const writingFeatures: WritingFeature[] = ['writing_days', 'writing_milestones', 'reading_goal'];
 
 /**
  * Renders the section.

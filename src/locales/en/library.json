@@ -216,5 +216,34 @@
     "state": "Comes with the apps",
     "body": "Offline reading comes with the {{productName}} apps for computers and phones, after the March 2027 test. Downloads stay locked inside the app, so they can’t be opened as files anywhere else, and they’re removed after 30 days or straight away when you log out.",
     "website": "Nothing to download on the website. Until the apps arrive, you read online here, on any device you log in on."
+  },
+  "goal": {
+    "heading": "Only you see this",
+    "progress_one": "{{done}} of {{count}} story this month",
+    "progress_few": "{{done}} of {{count}} stories this month",
+    "progress_other": "{{done}} of {{count}} stories this month",
+    "label": "Reading goal",
+    "change": "Change goal",
+    "noneTitle": "No reading goal yet",
+    "noneBody": "Optional. Pick what to read and how many.",
+    "set": "Set a goal",
+    "formHeading": "Reading goal",
+    "formIntro": "A story counts once it is on the Finished shelf. Only you see the goal.",
+    "form": "What to read",
+    "forms": {
+      "any": "Any story",
+      "fiction": "Fiction",
+      "poetry": "Poetry",
+      "nonfiction_essays": "Non-fiction",
+      "plays": "Plays"
+    },
+    "count": "Stories a month",
+    "countHint": "From 1 to 50.",
+    "countMissing": "Type how many stories a month, from 1 to 50.",
+    "save": "Save goal",
+    "cancel": "Cancel",
+    "remove": "Remove the goal",
+    "saveFailed": "The goal wasn't saved. Try again.",
+    "loadFailed": "The reading goal can't be read right now."
   }
 }

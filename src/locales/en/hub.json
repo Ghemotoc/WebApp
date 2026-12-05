@@ -367,6 +367,12 @@
       "winner": "Winner: {{name}}",
       "resultsEmpty": "No results yet. Finished contests show here once the judges publish them.",
       "resultsLoadFailed": "We couldn’t load the results. Check the connection and try again."
+    },
+    "readingGoal": {
+      "progress_one": "{{done}} of {{count}} story this month",
+      "progress_few": "{{done}} of {{count}} stories this month",
+      "progress_other": "{{done}} of {{count}} stories this month",
+      "note": "Reading goal · only you see it"
     }
   },
   "hubStaff": {
@@ -499,11 +505,12 @@
       "refused": "Fill in the titles (up to 120 characters), where it happens (up to 80) and the start. A link must start with https://."
     },
     "writingDays": {
-      "heading": "Writing days and milestones",
-      "intro": "Writing days show on Home as This week and on the Writers’ hub with the writing month; Milestones this month show on the Writers’ hub. Each member’s numbers stay private: staff never see them.",
+      "heading": "Writing days, milestones and reading goal",
+      "intro": "Writing days show on Home as This week and on the Writers’ hub with the writing month; Milestones this month show on the Writers’ hub; the reading goal shows on Home and in the Library. Each member’s numbers stay private: staff never see them.",
       "switches": {
         "writing_days": "Show writing days and the writing month",
-        "writing_milestones": "Show Milestones this month"
+        "writing_milestones": "Show Milestones this month",
+        "reading_goal": "Show the reading goal"
       },
       "shown": "Shown",
       "hidden": "Hidden"

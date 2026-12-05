@@ -367,6 +367,12 @@
       "winner": "Premiul I: {{name}}",
       "resultsEmpty": "Încă nu sunt rezultate. Concursurile încheiate apar aici după ce juriul le publică.",
       "resultsLoadFailed": "Nu am putut încărca rezultatele. Verifică conexiunea și încearcă din nou."
+    },
+    "readingGoal": {
+      "progress_one": "{{done}} din {{count}} poveste luna aceasta",
+      "progress_few": "{{done}} din {{count}} povești luna aceasta",
+      "progress_other": "{{done}} din {{count}} de povești luna aceasta",
+      "note": "Ținta de citit · doar tu o vezi"
     }
   },
   "hubStaff": {
@@ -499,11 +505,12 @@
       "refused": "Completează titlurile (cel mult 120 de caractere), locul (cel mult 80) și începutul. Un link trebuie să înceapă cu https://."
     },
     "writingDays": {
-      "heading": "Zile de scris și repere",
-      "intro": "Zilele de scris apar pe Acasă ca Săptămâna aceasta și în Spațiul scriitorilor cu luna de scris; Reperele lunii apar în Spațiul scriitorilor. Cifrele fiecărui membru rămân private: echipa nu le vede niciodată.",
+      "heading": "Zile de scris, repere și ținta de citit",
+      "intro": "Zilele de scris apar pe Acasă ca Săptămâna aceasta și în Spațiul scriitorilor cu luna de scris; Reperele lunii apar în Spațiul scriitorilor; ținta de citit apare pe Acasă și în Bibliotecă. Cifrele fiecărui membru rămân private: echipa nu le vede niciodată.",
       "switches": {
         "writing_days": "Arată zilele de scris și luna de scris",
-        "writing_milestones": "Arată Repere luna aceasta"
+        "writing_milestones": "Arată Repere luna aceasta",
+        "reading_goal": "Arată ținta de citit"
       },
       "shown": "Afișat",
       "hidden": "Ascuns"

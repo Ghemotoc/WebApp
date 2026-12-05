@@ -55,7 +55,7 @@ export function useSaveWritingHabit() {
 }
 
 /**
- * Staff: switches the writing days or the milestones on or off for everyone.
+ * Staff: switches the writing days, the milestones or the reading goal on or off for everyone.
  *
  * @returns the mutation; each change refreshes the flags and the member's own view
  */
@@ -66,6 +66,8 @@ export function useSetWritingFeatureShown() {
       setWritingFeatureShown(await requireClient(), change.feature, change.turnOn),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: [writingDaysQueryKey] });
+      // The reading goal's key (useReadingGoal), named here so the hub doesn't import the Library.
+      await queryClient.invalidateQueries({ queryKey: ['reading-goal'] });
       await queryClient.invalidateQueries({ queryKey: ['feature-flags'] });
     },
   });

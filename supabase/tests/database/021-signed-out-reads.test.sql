@@ -236,6 +236,8 @@ select results_eq(
        ('prompt_picks', 0::bigint),
        ('public_notices', 0::bigint),
        ('quote_cards', 0::bigint),
+       -- A private reading goal is the reader's only (NEWLOOK reading goal).
+       ('reading_goals', 0::bigint),
        -- A private reading streak is the reader's only (IDEAS-1b).
        ('reading_habits', 0::bigint),
        -- A reader's lists are theirs; a public one opens through reading_list() only (GAPS-6).
