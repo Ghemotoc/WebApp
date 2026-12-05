@@ -448,6 +448,6 @@
     "writersLine_other": "{{writers}} de scriitori · se actualizează în fiecare minut"
   },
   "questions": {
-    "contact": "Orice altceva trimite la <link>{{email}}</link>."
+    "contact": "Orice altceva trimite la {{email}}."
   }
 }

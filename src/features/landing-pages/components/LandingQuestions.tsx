@@ -10,8 +10,6 @@
  * (names are settings, not code).
  * Who shows it: LandingBlockView. What it calls: CmsMarkdown, wordsOf and brand.
  */
-import type { ReactNode } from 'react';
-import { Trans } from 'react-i18next';
 
 import { brand } from '@/config/brand';
 import { CmsMarkdown } from '@/features/website/components/CmsMarkdown';
@@ -41,36 +39,34 @@ function OpenSign() {
   );
 }
 
-/**
- * The mail link inside the contact line. Trans fills in its children (the
- * address), so the link always has words a screen reader can read.
- *
- * @returns the link
- */
-function ContactMailLink({ children }: { children?: ReactNode }) {
-  return (
-    <a href={`mailto:${brand.contactEmail}`} className="text-link">
-      {children}
-    </a>
-  );
-}
+/** Stands in for the address while the sentence is translated, so it can be split around it. */
+const addressMarker = '\u2063address\u2063';
 
 /**
- * The line under the heading that names the contact address, as a mail link.
+ * The line under the heading that names the contact address, as a mail link (board A10). The
+ * sentence is translated with a marker where the address goes and split around it, so the link
+ * always holds the address itself: a screen reader reads it and it is never an empty link (axe
+ * link-name; Trans had left the link empty in the e2e build).
  *
  * @returns the line
  */
 function ContactLine({ language }: { language: LandingLanguage }) {
   const { t } = useLandingPageTranslation();
+  // Step 1: the translated sentence with the marker in place of the address.
+  const sentence = t('questions.contact', {
+    email: addressMarker,
+    lng: language,
+    interpolation: { escapeValue: false },
+  });
+  // Step 2: the words before and after the address; a sentence without the marker keeps it all.
+  const [before, after = ''] = sentence.split(addressMarker);
   return (
     <p className="m-0 type-body text-ink-muted">
-      <Trans
-        t={t}
-        i18nKey="questions.contact"
-        values={{ email: brand.contactEmail }}
-        tOptions={{ lng: language }}
-        components={{ link: <ContactMailLink /> }}
-      />
+      {before}
+      <a href={`mailto:${brand.contactEmail}`} className="text-link">
+        {brand.contactEmail}
+      </a>
+      {after}
     </p>
   );
 }
