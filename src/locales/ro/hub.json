@@ -44,7 +44,18 @@
       "another": "Altă temă",
       "writingFrom": "Scrii pornind de la tema aceasta",
       "loadFailed": "Nu am putut încărca tema de scris. Verifică conexiunea și încearcă din nou.",
-      "empty": "Aici apare în curând o nouă temă."
+      "empty": "Aici apare în curând o nouă temă.",
+      "bestThree": "cele mai bune trei ajung în Alese din tema săptămânii",
+      "bestThreeFirst": "Cele mai bune trei ajung în Alese din tema săptămânii"
+    },
+    "promptPicks": {
+      "heading": "Alese din tema săptămânii",
+      "likes_one": "{{formatted}} apreciere",
+      "likes_few": "{{formatted}} aprecieri",
+      "likes_other": "{{formatted}} de aprecieri",
+      "reads_one": "{{formatted}} citire",
+      "reads_few": "{{formatted}} citiri",
+      "reads_other": "{{formatted}} de citiri"
     },
     "guides": {
       "eyebrow": "Ghiduri de scris",
@@ -342,6 +353,23 @@
       "empty": "Nicio temă încă. Cardul apare în spațiu când începe prima.",
       "listLabel": "Teme de scris, de la cea mai nouă",
       "refused": "Completează ambele texte, cel mult 300 de caractere fiecare, și ziua de început."
+    },
+    "promptPicks": {
+      "heading": "Alese din tema săptămânii",
+      "intro": "Până la trei povești scrise pornind de la o temă, arătate în Spațiul scriitorilor sub tema săptămânii. Sugestiile le pun întâi pe cele mai apreciate; la egalitate decid citirile. Nu apare nimic cât timp nu sunt publicate alegeri.",
+      "switchLabel": "Arată Alese din tema săptămânii în Spațiul scriitorilor",
+      "shown": "Se vede",
+      "hidden": "Ascuns",
+      "promptLabel": "Tema",
+      "noPrompts": "Nicio temă încă. Adaugă întâi una mai sus.",
+      "noStories": "Încă nicio poveste publicată și deschisă tuturor nu pornește de la tema aceasta.",
+      "suggestionsLabel": "Povești de la tema aceasta",
+      "storyLine": "{{writer}} · {{likes}} aprecieri · {{reads}} citiri",
+      "place": "locul {{place}}",
+      "reasonLabel": "Motivul schimbării",
+      "reasonMissing": "Spune de ce, pentru jurnalul de audit.",
+      "publish": "Publică alegerile",
+      "takeDown": "Retrage alegerile"
     },
     "calls": {
       "heading": "Apeluri de texte",

@@ -232,6 +232,8 @@ select results_eq(
        -- Staff changes to a member's details: staff with the Users area only (ADMIN-EDIT).
        ('profile_staff_changes', 0::bigint),
        ('profiles', 0::bigint),
+       -- Prompt picks: contest staff only; members read hub_prompt_picks() (NEWLOOK-3c).
+       ('prompt_picks', 0::bigint),
        ('public_notices', 0::bigint),
        ('quote_cards', 0::bigint),
        -- A private reading streak is the reader's only (IDEAS-1b).

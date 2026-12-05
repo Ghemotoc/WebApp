@@ -8698,6 +8698,54 @@ COMMENT ON FUNCTION "public"."admin_pictures_to_check"() IS 'Staff: the pictures
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_prompt_picks_state"("prompt_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  current_picks jsonb;
+  suggestions jsonb;
+begin
+  -- Step 1: the Writers' hub staff only (the server decides, architecture 1.8.1).
+  if not public.staff_may('contests', 'view') then
+    raise exception 'Only contest staff can see prompt picks.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: the prompt's picks as they stand, in order.
+  select coalesce(jsonb_agg(prompt_picks.story_id order by prompt_picks.position), '[]'::jsonb)
+  into current_picks
+  from public.prompt_picks
+  where prompt_picks.writing_prompt_id = prompt_id and prompt_picks.removed_at is null;
+  -- Step 3: the stories from this prompt that may be picked, the most liked first.
+  select coalesce(jsonb_agg(row_json order by likes desc, reads desc, title), '[]'::jsonb)
+  into suggestions
+  from (
+    select jsonb_build_object('story_id', stories.id, 'slug', stories.slug, 'title', stories.title,
+        'writer_handle', profiles.handle, 'likes', public.story_like_total(stories.id),
+        'reads', public.story_read_total(stories.id)) as row_json,
+      public.story_like_total(stories.id) as likes, public.story_read_total(stories.id) as reads,
+      stories.title
+    from public.stories
+    join public.profiles on profiles.id = stories.user_id
+    where stories.writing_prompt_id = prompt_id
+      and stories.deleted_at is null
+      and public.prompt_pick_refusal(prompt_id, stories.id) is null
+    order by likes desc, reads desc, stories.title
+    limit 20
+  ) as ranked;
+  return jsonb_build_object('is_shown', public.is_feature_enabled('prompt_picks'),
+    'picks', current_picks, 'suggestions', suggestions);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_prompt_picks_state"("prompt_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_prompt_picks_state"("prompt_id" "uuid") IS 'Contest staff: the Prompt picks switch, a prompt''s current picks and up to 20 suggestions, most likes first, reads breaking ties (NEWLOOK-3c).';
+
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_publish_classic"("target_story_id" "uuid") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -12593,6 +12641,100 @@ ALTER FUNCTION "public"."admin_set_permission"("target_user_id" "uuid", "changed
 
 
 COMMENT ON FUNCTION "public"."admin_set_permission"("target_user_id" "uuid", "changed_permission" "public"."staff_permission", "should_hold" boolean, "reason_given" "text") IS 'Ticks or unticks a staff permission for someone else, with a reason; logged (S1-E2-07a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_set_prompt_picks"("prompt_id" "uuid", "story_ids" "uuid"[], "reason" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  picks uuid[] := coalesce(story_ids, '{}');
+  before_list uuid[];
+  refused text;
+  pick_position integer;
+begin
+  -- Step 1: the Writers' hub staff only, with a reason.
+  if not public.staff_may('contests', 'act') then
+    raise exception 'Only contest staff can change prompt picks.' using errcode = 'insufficient_privilege';
+  end if;
+  if reason is null or btrim(reason) = '' then
+    raise exception 'Say why you are changing the prompt picks.' using errcode = 'check_violation';
+  end if;
+  if not exists (select 1 from public.writing_prompts
+                 where writing_prompts.id = prompt_id and writing_prompts.deleted_at is null) then
+    raise exception 'There is no such writing prompt.' using errcode = 'no_data_found';
+  end if;
+  -- Step 2: the list's shape: three places at most, no story twice.
+  if cardinality(picks) > 3 then
+    raise exception 'Prompt picks hold at most 3 stories.' using errcode = 'check_violation';
+  end if;
+  if cardinality(picks) <> (select count(distinct pick) from unnest(picks) as pick) then
+    raise exception 'A story is in the list twice.' using errcode = 'check_violation';
+  end if;
+  -- Step 3: every story must come from this prompt and be open to everyone.
+  select public.prompt_pick_refusal(prompt_id, pick) into refused
+  from unnest(picks) as pick
+  where public.prompt_pick_refusal(prompt_id, pick) is not null
+  limit 1;
+  if refused is not null then
+    raise exception 'A story in the list can''t be picked: %.', refused using errcode = 'check_violation';
+  end if;
+  -- Step 4: take the old picks out (kept as a record) and put the new ones in, in order.
+  select coalesce(array_agg(prompt_picks.story_id order by prompt_picks.position), '{}')
+  into before_list
+  from public.prompt_picks
+  where prompt_picks.writing_prompt_id = prompt_id and prompt_picks.removed_at is null;
+  update public.prompt_picks set removed_at = now(), updated_at = now()
+  where prompt_picks.writing_prompt_id = prompt_id and prompt_picks.removed_at is null;
+  for pick_position in 1 .. cardinality(picks) loop
+    insert into public.prompt_picks (writing_prompt_id, story_id, position, user_id)
+    values (prompt_id, picks[pick_position], pick_position, (select auth.uid()));
+  end loop;
+  -- Step 5: the audit row with both lists, in the same transaction.
+  perform public.log_staff_action('prompt_picks.set', 'writing_prompts', prompt_id::text, null, reason,
+    jsonb_build_object('story_ids', to_jsonb(before_list)),
+    jsonb_build_object('story_ids', to_jsonb(picks)));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_set_prompt_picks"("prompt_id" "uuid", "story_ids" "uuid"[], "reason" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_set_prompt_picks"("prompt_id" "uuid", "story_ids" "uuid"[], "reason" "text") IS 'Contest staff: replace a prompt''s picks (at most 3, each from the prompt and open to everyone), logged with before and after (NEWLOOK-3c).';
+
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_set_prompt_picks_shown"("turn_on" boolean) RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  was_on boolean;
+begin
+  -- Step 1: the Writers' hub staff only.
+  if not public.staff_may('contests', 'act') then
+    raise exception 'Only contest staff can switch prompt picks.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: the flag as it was, locked, then the change and its log line together.
+  select feature_flags.is_enabled into was_on from public.feature_flags
+  where feature_flags.key = 'prompt_picks' for update;
+  update public.feature_flags set is_enabled = coalesce(turn_on, false), updated_at = now()
+  where feature_flags.key = 'prompt_picks';
+  perform public.log_staff_action('settings.flag', 'feature_flags', 'prompt_picks', null, null,
+    jsonb_build_object('is_enabled', was_on), jsonb_build_object('is_enabled', coalesce(turn_on, false)));
+  return coalesce(turn_on, false);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_set_prompt_picks_shown"("turn_on" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_set_prompt_picks_shown"("turn_on" boolean) IS 'Contest staff: switch Prompt picks on the Writers'' hub on or off, logged like a Settings flag (NEWLOOK-3c).';
+
 
 
 
@@ -25707,6 +25849,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_held_tables"() RETURNS TABLE("t
     ('moderated_items', true, null),
     ('on_call_rota', true, null),
     ('profile_staff_changes', false, 'each change staff made to the member''s details reaches them as a notification naming the detail and quoting the reason, which is in their export; the record itself also holds the staff member''s user ID and the old value, which the audit log keeps too'),
+    ('prompt_picks', false, 'user_id is the staff member who chose a story for Prompt picks, not data about their account; the pick itself shows on the Writers'' hub, and the writer''s story is in their own export'),
     ('removed_passages', false, 'the exact words staff removed, which may be someone else''s personal data removed to protect them; the removal itself is in story_revisions'),
     ('safeguarding_referrals', false, 'referrals to the police or a prosecutor; handing them out could harm an investigation (GDPR art. 23; lawyer to check)'),
     ('sanctions', true, null),
@@ -25727,7 +25870,7 @@ $$;
 ALTER FUNCTION "public"."data_export_held_tables"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."data_export_held_tables"() IS 'Internal: every staff table with a user_id and whether Download my data''s "held_about_you" includes it, or why not (QA-7, LOGS-1a, LOOK-4a, S1-E11-33, S1-E11-42, user stories 1.4, 1.6 and 1.9; GDPR art. 15).';
+COMMENT ON FUNCTION "public"."data_export_held_tables"() IS 'Internal: every staff table with a user_id and whether Download my data''s "held_about_you" includes it, or why not (QA-7, LOGS-1a, LOOK-4a, S1-E11-33, S1-E11-42, NEWLOOK-3c, user stories 1.4, 1.6 and 1.9; GDPR art. 15).';
 
 
 
@@ -31968,6 +32111,68 @@ ALTER FUNCTION "public"."house_ad_for_slot"("wanted_page_key" "text", "used_keys
 
 
 COMMENT ON FUNCTION "public"."house_ad_for_slot"("wanted_page_key" "text", "used_keys" "text"[]) IS 'Internal: the next house ad not yet on the page (S1-E12-01, S1-E12-02).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."hub_prompt_picks"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with caller as (
+    select (select auth.uid()) as id
+  ),
+  blocked as (
+    select blocks.blocked_user_id as person_id from public.blocks, caller where blocks.user_id = caller.id
+    union
+    select blocks.user_id from public.blocks, caller where blocks.blocked_user_id = caller.id
+  ),
+  latest_prompt as (
+    -- The newest prompt that has started and still has picks.
+    select writing_prompts.id, writing_prompts.prompt_ro, writing_prompts.prompt_en
+    from public.writing_prompts
+    where writing_prompts.deleted_at is null
+      and writing_prompts.starts_on <= public.romania_today()
+      and exists (select 1 from public.prompt_picks
+                  where prompt_picks.writing_prompt_id = writing_prompts.id
+                    and prompt_picks.removed_at is null)
+    order by writing_prompts.starts_on desc
+    limit 1
+  ),
+  shown as (
+    select prompt_picks.position, (public.story_card_json(stories.id)) as card,
+      public.story_like_total(stories.id) as likes, public.story_read_total(stories.id) as reads
+    from latest_prompt
+    join public.prompt_picks on prompt_picks.writing_prompt_id = latest_prompt.id
+      and prompt_picks.removed_at is null
+    join public.stories on stories.id = prompt_picks.story_id
+    where public.prompt_pick_refusal(latest_prompt.id, stories.id) is null
+      -- CLAUDE.md rule 18: never above the reader's rating; rule 6: never across a block.
+      and public.rating_allows(stories.rating)
+      and not exists (select 1 from blocked where blocked.person_id = stories.user_id)
+      -- COUNTRY-1: never a story hidden in the reader's country.
+      and not public.story_hidden_here(stories.hidden_in_countries, stories.user_id)
+  )
+  select case
+    -- Signed in only, and only while staff keep the section on.
+    when (select caller.id from caller) is null or not public.is_feature_enabled('prompt_picks') then null
+    when not exists (select 1 from shown) then null
+    else (
+      select jsonb_build_object('prompt_id', latest_prompt.id, 'prompt_ro', latest_prompt.prompt_ro,
+        'prompt_en', latest_prompt.prompt_en,
+        'stories', (select jsonb_agg(jsonb_build_object('story_id', shown.card ->> 'id',
+            'slug', shown.card ->> 'slug', 'title', shown.card ->> 'title',
+            'writer_handle', shown.card -> 'writer' ->> 'handle',
+            'likes', shown.likes, 'reads', shown.reads) order by shown.position) from shown))
+      from latest_prompt)
+    end;
+$$;
+
+
+ALTER FUNCTION "public"."hub_prompt_picks"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."hub_prompt_picks"() IS 'Members: the most recent prompt''s picks this member may see (rating, blocks, country), or null while the switch is off or nothing shows (NEWLOOK-3c, board A03).';
+
 
 
 
@@ -42653,6 +42858,30 @@ ALTER FUNCTION "public"."profile_story_cards"("writer_id" "uuid", "is_owner" boo
 
 
 COMMENT ON FUNCTION "public"."profile_story_cards"("writer_id" "uuid", "is_owner" boolean) IS 'Internal: the stories a reader may see on a profile (S1-E5-05).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."prompt_pick_refusal"("target_prompt_id" "uuid", "target_story_id" "uuid") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when stories.id is null then 'there is no such story'
+    when stories.writing_prompt_id is distinct from target_prompt_id
+      then 'it was not written from this prompt'
+    -- Published, public, on the web and not hidden or removed by moderators.
+    when not public.story_is_searchable(stories.id) then 'it is not open to everyone'
+    else null end
+  from (select target_story_id as id) as wanted
+  left join public.stories on stories.id = wanted.id and stories.deleted_at is null;
+$$;
+
+
+ALTER FUNCTION "public"."prompt_pick_refusal"("target_prompt_id" "uuid", "target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."prompt_pick_refusal"("target_prompt_id" "uuid", "target_story_id" "uuid") IS 'Internal: why a story can''t be one of a prompt''s picks (not from the prompt, not open to everyone), or null (NEWLOOK-3c).';
+
 
 
 
@@ -68218,6 +68447,32 @@ Every staff change to a member''s account details: which detail, who, when, the 
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."prompt_picks" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "writing_prompt_id" "uuid" NOT NULL,
+    "story_id" "uuid" NOT NULL,
+    "position" integer NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "removed_at" timestamp with time zone,
+    CONSTRAINT "prompt_picks_position_range" CHECK ((("position" >= 1) AND ("position" <= 3)))
+);
+
+
+ALTER TABLE "public"."prompt_picks" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."prompt_picks" IS 'kind: staff
+Prompt picks: the stories staff picked from a writing prompt for the Writers'' hub, in order. A save replaces a prompt''s picks: old rows get removed_at, new rows are added (NEWLOOK-3c, board A03).';
+
+
+
+COMMENT ON COLUMN "public"."prompt_picks"."user_id" IS 'The staff member who picked the story.';
+
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."quote_cards" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -70808,6 +71063,12 @@ ALTER TABLE ONLY "public"."profiles"
 
 
 
+ALTER TABLE ONLY "public"."prompt_picks"
+    ADD CONSTRAINT "prompt_picks_pkey" PRIMARY KEY ("id");
+
+
+
+
 ALTER TABLE ONLY "public"."public_notices"
     ADD CONSTRAINT "public_notices_pkey" PRIMARY KEY ("id");
 
@@ -72396,6 +72657,23 @@ CREATE INDEX "profiles_signature_picture_id_fk_idx" ON "public"."profiles" USING
 
 
 
+CREATE UNIQUE INDEX "prompt_picks_current_position_idx" ON "public"."prompt_picks" USING "btree" ("writing_prompt_id", "position") WHERE ("removed_at" IS NULL);
+
+
+
+CREATE UNIQUE INDEX "prompt_picks_current_story_idx" ON "public"."prompt_picks" USING "btree" ("writing_prompt_id", "story_id") WHERE ("removed_at" IS NULL);
+
+
+
+CREATE INDEX "prompt_picks_story_idx" ON "public"."prompt_picks" USING "btree" ("story_id");
+
+
+
+CREATE INDEX "prompt_picks_user_idx" ON "public"."prompt_picks" USING "btree" ("user_id");
+
+
+
+
 CREATE INDEX "public_notices_case_id_idx" ON "public"."public_notices" USING "btree" ("case_id");
 
 
@@ -73757,6 +74035,10 @@ CREATE OR REPLACE TRIGGER "profiles_refuse_id_change" BEFORE UPDATE ON "public".
 
 
 CREATE OR REPLACE TRIGGER "profiles_set_updated_at" BEFORE UPDATE ON "public"."profiles" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "prompt_picks_set_updated_at" BEFORE UPDATE ON "public"."prompt_picks" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
 
@@ -75738,6 +76020,22 @@ ALTER TABLE ONLY "public"."profiles"
 
 ALTER TABLE ONLY "public"."profiles"
     ADD CONSTRAINT "profiles_signature_picture_id_fkey" FOREIGN KEY ("signature_picture_id") REFERENCES "public"."picture_checks"("id") ON DELETE SET NULL;
+
+
+
+ALTER TABLE ONLY "public"."prompt_picks"
+    ADD CONSTRAINT "prompt_picks_story_id_fkey" FOREIGN KEY ("story_id") REFERENCES "public"."stories"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."prompt_picks"
+    ADD CONSTRAINT "prompt_picks_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."prompt_picks"
+    ADD CONSTRAINT "prompt_picks_writing_prompt_id_fkey" FOREIGN KEY ("writing_prompt_id") REFERENCES "public"."writing_prompts"("id") ON DELETE CASCADE;
+
 
 
 
@@ -78011,6 +78309,18 @@ COMMENT ON POLICY "profiles_select_own" ON "public"."profiles" IS 'Allows a sign
 
 
 
+ALTER TABLE "public"."prompt_picks" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "prompt_picks_select_hub_staff" ON "public"."prompt_picks" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('contests'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+COMMENT ON POLICY "prompt_picks_select_hub_staff" ON "public"."prompt_picks" IS 'Allows staff with the contests area, who run the Writers'' hub, to read the picks; members read them only through hub_prompt_picks() (NEWLOOK-3c).';
+
+
+
+
 ALTER TABLE "public"."public_notices" ENABLE ROW LEVEL SECURITY;
 
 
@@ -79934,6 +80244,12 @@ GRANT ALL ON FUNCTION "public"."admin_pictures_to_check"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_prompt_picks_state"("prompt_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_prompt_picks_state"("prompt_id" "uuid") TO "authenticated";
+
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_publish_classic"("target_story_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_publish_classic"("target_story_id" "uuid") TO "authenticated";
 
@@ -80404,6 +80720,18 @@ GRANT ALL ON FUNCTION "public"."admin_set_on_call_shift"("on_call_user_id" "uuid
 
 REVOKE ALL ON FUNCTION "public"."admin_set_permission"("target_user_id" "uuid", "changed_permission" "public"."staff_permission", "should_hold" boolean, "reason_given" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_set_permission"("target_user_id" "uuid", "changed_permission" "public"."staff_permission", "should_hold" boolean, "reason_given" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_set_prompt_picks"("prompt_id" "uuid", "story_ids" "uuid"[], "reason" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_set_prompt_picks"("prompt_id" "uuid", "story_ids" "uuid"[], "reason" "text") TO "authenticated";
+
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_set_prompt_picks_shown"("turn_on" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_set_prompt_picks_shown"("turn_on" boolean) TO "authenticated";
+
 
 
 
@@ -82944,6 +83272,12 @@ REVOKE ALL ON FUNCTION "public"."house_ad_for_slot"("wanted_page_key" "text", "u
 
 
 
+REVOKE ALL ON FUNCTION "public"."hub_prompt_picks"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."hub_prompt_picks"() TO "authenticated";
+
+
+
+
 REVOKE ALL ON FUNCTION "public"."initials_colour_from_retired"("colour" "text") FROM PUBLIC;
 
 
@@ -84516,6 +84850,11 @@ GRANT ALL ON FUNCTION "public"."profile_signature"("wanted_handle" "text") TO "a
 
 
 REVOKE ALL ON FUNCTION "public"."profile_story_cards"("writer_id" "uuid", "is_owner" boolean) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."prompt_pick_refusal"("target_prompt_id" "uuid", "target_story_id" "uuid") FROM PUBLIC;
+
 
 
 
@@ -88013,6 +88352,12 @@ GRANT UPDATE ON SEQUENCE "public"."picture_case_reference_seq" TO "service_role"
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."profile_staff_changes" TO "service_role";
 GRANT SELECT ON TABLE "public"."profile_staff_changes" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."prompt_picks" TO "service_role";
+GRANT SELECT ON TABLE "public"."prompt_picks" TO "authenticated";
+
 
 
 

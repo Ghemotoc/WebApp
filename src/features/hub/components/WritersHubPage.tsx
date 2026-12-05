@@ -7,15 +7,16 @@
  * 1200 px, 48 px apart; one column below, the side cards after the main ones.
  * Main column, top to bottom: the small line with the day and the 48 px title (the page's one
  * h1); the prompt of the week as the sky block, with Write from this prompt as the page's one
- * main button (GAPS-12c); Contests, the leading one in a box and the others as a list; a wide
+ * main button (GAPS-12c); Prompt picks, the three stories staff picked from a recent prompt
+ * (the board's "Last Sunday's shelf", NEWLOOK-3c); Contests, the leading one in a box and the others as a list; a wide
  * banner below 1200 px (slot hub_wide); the seven-day learning path (GAPS-12g); the writing
  * guides as four cards; the live sessions (GAPS-12h); the calls for submissions (GAPS-12d).
  * Side column ("Writing tools"): the yellow Writing card (as on Home), the words written this
  * month, this week's numbers (GAPS-12b), the month's badges (GAPS-12f), the writer of the week
  * (GAPS-12e), the tools and the side box from 1200 px (slot hub_side). A member sees one of the
  * two adverts, never both, because side boxes are not drawn under 1200 px.
- * The board's Last Sunday's shelf, writing days and milestones are features of their own (the
- * handover's Features tab), each its own pull request; until they land their places stay empty.
+ * The board's writing days and milestones are features of their own (the handover's Features
+ * tab), each its own pull request; until they land their places stay empty.
  * Signed out, it says to log in, as Notifications does.
  * Who shows it: the router, at /hub. What it calls: the Hub* sections below, HomeWritingCard,
  * PageAdSlot and useSession.
@@ -37,6 +38,7 @@ import { HubGuideRows } from './HubGuideRows';
 import { HubMonth } from './HubMonth';
 import { HubPath } from './HubPath';
 import { HubPrompt } from './HubPrompt';
+import { HubPromptPicks } from './HubPromptPicks';
 import { HubSessions } from './HubSessions';
 import { HubSpotlight } from './HubSpotlight';
 import { HubTools } from './HubTools';
@@ -74,6 +76,7 @@ function MainColumn({ now }: { now: Date }) {
     <div className="flex min-w-0 flex-col gap-10">
       <HubHeader now={now} />
       <HubPrompt now={now} />
+      <HubPromptPicks />
       <HubContests now={now} />
       {/* Board A03: below 1200 px the advert is a banner here instead of the side box
           (slot hub_wide; staff turn it off or book it in Sponsors › Placements). */}

@@ -7116,6 +7116,62 @@ export type Database = {
           },
         ];
       };
+      prompt_picks: {
+        Row: {
+          created_at: string;
+          id: string;
+          position: number;
+          removed_at: string | null;
+          story_id: string;
+          updated_at: string;
+          user_id: string;
+          writing_prompt_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          position: number;
+          removed_at?: string | null;
+          story_id: string;
+          updated_at?: string;
+          user_id: string;
+          writing_prompt_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          position?: number;
+          removed_at?: string | null;
+          story_id?: string;
+          updated_at?: string;
+          user_id?: string;
+          writing_prompt_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'prompt_picks_story_id_fkey';
+            columns: ['story_id'];
+            isOneToOne: false;
+            referencedRelation: 'stories';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'prompt_picks_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'prompt_picks_writing_prompt_id_fkey';
+            columns: ['writing_prompt_id'];
+            isOneToOne: false;
+            referencedRelation: 'writing_prompts';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       public_notices: {
         Row: {
           authority_name: string | null;
@@ -13087,6 +13143,7 @@ export type Database = {
       };
       admin_picture_reject_reasons: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_pictures_to_check: { Args: Record<PropertyKey, never>; Returns: Json[] };
+      admin_prompt_picks_state: { Args: { prompt_id: string }; Returns: Json };
       admin_publish_classic: { Args: { target_story_id: string }; Returns: Json };
       admin_publish_cms_version: { Args: { version_id: string }; Returns: string };
       admin_publish_contest_results: { Args: { target_contest_id: string }; Returns: undefined };
@@ -13534,6 +13591,11 @@ export type Database = {
         };
         Returns: boolean;
       };
+      admin_set_prompt_picks: {
+        Args: { prompt_id: string; reason: string; story_ids: string[] };
+        Returns: undefined;
+      };
+      admin_set_prompt_picks_shown: { Args: { turn_on: boolean }; Returns: boolean };
       admin_set_setting: { Args: { new_value: Json; setting_key: string }; Returns: Json };
       admin_set_staff_languages: {
         Args: { language_codes: string[]; target_user_id: string };
@@ -16230,6 +16292,7 @@ export type Database = {
         }[];
       };
       house_ad_for_slot: { Args: { used_keys: string[]; wanted_page_key: string }; Returns: Json };
+      hub_prompt_picks: { Args: Record<PropertyKey, never>; Returns: Json };
       initials_colour_from_retired: { Args: { colour: string }; Returns: string };
       initials_colour_names: { Args: Record<PropertyKey, never>; Returns: string[] };
       insert_class_space: {
@@ -17899,6 +17962,10 @@ export type Database = {
       profile_search_head: { Args: { wanted_handle: string }; Returns: Json };
       profile_signature: { Args: { wanted_handle: string }; Returns: Json };
       profile_story_cards: { Args: { is_owner: boolean; writer_id: string }; Returns: Json };
+      prompt_pick_refusal: {
+        Args: { target_prompt_id: string; target_story_id: string };
+        Returns: string;
+      };
       public_character_json: {
         Args: {
           as_preview: boolean;

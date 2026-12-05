@@ -44,7 +44,18 @@
       "another": "Another prompt",
       "writingFrom": "Writing from this prompt",
       "loadFailed": "We couldn’t load the writing prompt. Check the connection and try again.",
-      "empty": "A new prompt shows here soon."
+      "empty": "A new prompt shows here soon.",
+      "bestThree": "the best three go on Prompt picks",
+      "bestThreeFirst": "The best three go on Prompt picks"
+    },
+    "promptPicks": {
+      "heading": "Prompt picks",
+      "likes_one": "{{formatted}} like",
+      "likes_few": "{{formatted}} likes",
+      "likes_other": "{{formatted}} likes",
+      "reads_one": "{{formatted}} read",
+      "reads_few": "{{formatted}} reads",
+      "reads_other": "{{formatted}} reads"
     },
     "guides": {
       "eyebrow": "Writing guides",
@@ -342,6 +353,23 @@
       "empty": "No prompt yet. The hub shows the card once the first one starts.",
       "listLabel": "Writing prompts, newest first",
       "refused": "Fill in both texts, up to 300 characters each, and the start day."
+    },
+    "promptPicks": {
+      "heading": "Prompt picks",
+      "intro": "Up to three stories written from a prompt, shown on the Writers’ hub under the prompt of the week. The suggestions put the most liked first; reads break ties. Nothing shows while no picks are published.",
+      "switchLabel": "Show Prompt picks on the Writers’ hub",
+      "shown": "Shown",
+      "hidden": "Hidden",
+      "promptLabel": "Prompt",
+      "noPrompts": "No prompts yet. Add one above first.",
+      "noStories": "No published story open to everyone comes from this prompt yet.",
+      "suggestionsLabel": "Stories from this prompt",
+      "storyLine": "{{writer}} · {{likes}} likes · {{reads}} reads",
+      "place": "place {{place}}",
+      "reasonLabel": "Reason for the change",
+      "reasonMissing": "Say why, for the audit log.",
+      "publish": "Publish picks",
+      "takeDown": "Take the picks down"
     },
     "calls": {
       "heading": "Calls for submissions",
