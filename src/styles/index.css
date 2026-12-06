@@ -1809,6 +1809,29 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 :root:not([data-theme='night']):not([data-contrast]) .tmc-reading-page--grey {
   --paper: var(--reading-paper-grey);
 }
+/* A paper's swatch on the reader's settings bar (board B04, kit .sws; NEWLOOK-5b): a 14 px
+   square with the control edge, drawn before each Paper choice's word. The board's 4 px corner
+   becomes the covers' 6 px, the nearest corner the look check allows (docs/board-fixes.md). */
+.tmc-paper-swatch {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+}
+.tmc-paper-swatch--white {
+  background-color: var(--paper-swatch-white);
+}
+.tmc-paper-swatch--sepia {
+  background-color: var(--paper-swatch-sepia);
+}
+.tmc-paper-swatch--grey {
+  background-color: var(--paper-swatch-grey);
+}
+.tmc-paper-swatch--black {
+  background-color: var(--paper-swatch-black);
+}
 /* The reader's row (bundle CALM-5; handover Step 3; board New-Reader): the chapter on the left
    and, from 1280 px, the 360 px side column "Reading tools" 48 px away, which stays in view under
    the chapter bar as the reader scrolls. --reader-bar-top is where the chapter bar sticks: at the

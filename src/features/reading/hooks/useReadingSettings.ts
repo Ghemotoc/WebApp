@@ -11,7 +11,7 @@
  *   set is saved 600 ms after the last change, so dragging the size slider saves once, not at
  *   every step. Leaving the chapter saves anything still waiting. A visitor's change is kept in
  *   the browser straight away.
- * Who calls it: useReadingLook (applies them) and ReadingSettingsPanel (changes them).
+ * Who calls it: useReadingLook (applies them) and ReadingSettingsBar (changes them).
  * What it calls: api/readingSettings.ts → reading_settings and save_reading_settings(), and
  * lib/browserReadingSettings.ts for visitors.
  */

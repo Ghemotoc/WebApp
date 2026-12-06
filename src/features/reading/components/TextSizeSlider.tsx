@@ -5,7 +5,7 @@
  * side of a 14 to 28 px range input on the same line, with the size under them. Until the reader moves it, the slider shows the size that follows
  * the device ("19 px, from your device"); once they pick one, "Use my device's size" brings the
  * device's size back (S1-E4-02, third criterion).
- * Who uses it: ReadingSettingsPanel. What it calls: nothing; onChange goes to useReadingSettings.
+ * Who uses it: Settings › Reading (ChapterLookSettings). What it calls: nothing; onChange goes to useReadingSettings.
  */
 import { useId } from 'react';
 

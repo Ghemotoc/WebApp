@@ -5,9 +5,10 @@
  *
  * From the top: the chapter bar (ChapterBar), then a row with the chapter on the left and, from
  * 1280 px, the side column "Reading tools" on the right (ReaderSideColumn through LazyReaderSideColumn, 360 px, 48 px apart).
- * The reader may hide the side column (WIDE-1, board B18-ReaderWide: the Side panel button and
- * the row in Reading settings): the paper then sits in the middle, the panels open under the bar
- * (tmc-reader-popover) and the box advert follows the comments.
+ * The reader may hide the side column (WIDE-1, board B18-ReaderWide: the Side panel button): the
+ * paper then sits in the middle, Contents and Characters open under the bar (tmc-reader-popover)
+ * and the box advert follows the comments. Reading settings open at every width as a second bar
+ * under the chapter bar (ReadingSettingsBar through ChapterBar's slot, board B04, NEWLOOK-5b).
  * The left side holds the paper (ReadingPaper), the chapter navigation (ChapterNavigation:
  * Previous, the dots and Next), after the latest chapter What next and the More by rows (StoryEnd,
  * BOOKS B06), About this story at the end of every chapter (ChapterEndAbout, WIDE-4), the 728 × 90
@@ -16,8 +17,8 @@
  * the bottom sheet; the side column keeps its own short About this story (AboutThisStory).
  * Each advert is drawn once, in the one place it belongs at this width.
  * Contents (the chapter list, user story 2.2), Reading settings and a paragraph's comments are
- * closed by default and only one is open at a time (useReaderTools); Contents and Reading
- * settings open in the same place (ToolPanel). Time left: in the chapter bar by default; "On the page" in Reading settings
+ * closed by default and only one is open at a time (useReaderTools); Contents and Characters
+ * open in the same place (ToolPanel). Time left: in the chapter bar by default; "On the page" in Reading settings
  * puts back the floating pill (ReadingTimeLeft) instead (handover Step 4, points 11 and 12).
  * Who uses it: ChapterReaderPage.
  * What it calls: useReadingProgress, useRecordRead → record_chapter_read(), useReadingMinutes,
@@ -68,10 +69,10 @@ import { CopyNotice } from './CopyNotice';
 import { LazyReaderSideColumn } from './LazyReaderSideColumn';
 import { AboveText, ChapterTextBlock, ReadingPaper } from './ReadingPaper';
 
-/** Reading settings' place, fetched when Aa is first pressed (the 1,320 KB budget, S1-E4-01b). */
-const ReaderToolPlace = lazy(async () => {
-  const module = await import('./ReaderToolPlace');
-  return { default: module.ReaderToolPlace };
+/** Reading settings' bar, fetched when Aa is first pressed (the reader budget, S1-E4-01b). */
+const ReadingSettingsBar = lazy(async () => {
+  const module = await import('./ReadingSettingsBar');
+  return { default: module.ReadingSettingsBar };
 });
 
 /** About this story in the side column, fetched with the column (the 1,320 KB budget, WIDE-4). */
@@ -105,7 +106,7 @@ const ChapterCharactersPlace = lazy(async () => {
 });
 
 /**
- * The open bar panel, Characters, Contents or Reading settings, in its place (the side column from 1280 px,
+ * The open bar panel, Characters or Contents, in its place (the side column from 1280 px,
  * the bottom sheet below), or nothing while neither is open. While a place's file loads, an empty
  * stand-in carries the panel's id, so the button's aria-controls never points at nothing (axe:
  * aria-valid-attr-value).
@@ -118,7 +119,7 @@ function ToolPanel(props: {
   screen: ReturnType<typeof useChapterScreen>;
 }) {
   const { chapter, story, screen } = props;
-  const { tools, look, isWide } = screen;
+  const { tools, isWide } = screen;
   if (tools.isCharactersOpen) {
     return (
       <Suspense fallback={<div id={chapterCharactersPanelId} hidden />}>
@@ -145,13 +146,27 @@ function ToolPanel(props: {
       </Suspense>
     );
   }
+  return null;
+}
+
+/**
+ * Reading settings, the second bar under the chapter bar while Aa has it open (board B04,
+ * NEWLOOK-5b), at every width. While its file loads, an empty stand-in carries its id, so Aa's
+ * aria-controls never points at nothing (axe: aria-valid-attr-value).
+ *
+ * @returns the bar, or null while it is closed
+ */
+function SettingsBarWhenOpen(props: {
+  chapter: ReaderChapter;
+  screen: ReturnType<typeof useChapterScreen>;
+}) {
+  const { tools, look } = props.screen;
   if (!tools.isSettingsOpen) return null;
   return (
     <Suspense fallback={<div id={readingSettingsPanelId} hidden />}>
-      <ReaderToolPlace
-        isInSideColumn={isWide}
+      <ReadingSettingsBar
         deviceSize={look.deviceSize}
-        chapterCode={chapter.code}
+        chapterCode={props.chapter.code}
         onClose={tools.closeSettings}
       />
     </Suspense>
@@ -543,6 +558,7 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
         contents={contents}
         characters={characters}
         sidePanel={sidePanel}
+        settingsBar={<SettingsBarWhenOpen chapter={chapter} screen={screen} />}
       />
       {/* WIDE-1: with the side column hidden, the panels open as a small panel under the bar. */}
       {isWide && !hasSideColumn && <div className="tmc-reader-popover">{settingsPanel}</div>}

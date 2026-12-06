@@ -8,7 +8,7 @@
  * - A paper picked by hand in the panel while the clock decides the paper is kept for this
  *   chapter only, in a small store shared by the panel and the page, so "my choice wins until
  *   the next chapter". Outside the hours a pick is the reader's usual paper and is saved as before.
- * Who calls it: useReadingLook (the page) and ReadingSettingsPanel (the Paper choice).
+ * Who calls it: useReadingLook (the page) and ReadingSettingsBarGroups (the Paper choice).
  * What it calls: lib/nightByClock.ts.
  */
 import { useSyncExternalStore } from 'react';

@@ -6,12 +6,11 @@
  * What it proves:
  * - at 1440 px the bar has a "Hide the side panel" toggle beside Aa, pressed while it is hidden;
  * - pressing it hides the side column: the paper sits in the middle of the window, Aa opens
- *   Reading settings as a small panel under the bar (with a Side panel row at its top), and About
+ *   Reading settings as the second bar under the chapter bar (board B04, NEWLOOK-5b), and About
  *   this story follows the comments;
  * - the choice is kept on the account: a fresh browser opens the chapter with the panel hidden,
- *   and Show in Reading settings brings the side column back;
- * - at 1100 px there is no side column, so there is no Side panel button and no Side panel row
- *   (the break test);
+ *   and the button brings the side column back;
+ * - at 1100 px there is no side column, so there is no Side panel button (the break test);
  * - the hidden reader passes axe and the no-doodles guard;
  * - WIDE-2: once AdSense is live, two thin 160 × 600 rails sit beside the paper with the side
  *   panel hidden (never with it shown), never over the text, and stay in view as the reader
@@ -137,17 +136,16 @@ test.describe('the wide reader (WIDE-1, board B18)', () => {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await expect(endAbout.getByRole('heading', { name: 'About this story' })).toBeVisible();
     await page.evaluate(() => window.scrollTo(0, 0));
-    // Step 4: Aa opens Reading settings under the bar, with the Side panel row at its top.
+    // Step 4: Aa opens Reading settings as the second bar under the chapter bar (board B04).
     await page.getByRole('button', { name: 'Reading settings' }).click();
-    const popover = page.locator('.tmc-reader-popover');
-    await expect(popover.getByRole('heading', { name: 'Reading settings' })).toBeVisible();
-    await expect(popover.getByRole('radio', { name: 'Hide' })).toBeChecked();
-    // The panel shows whole, not squeezed into the bar's height.
-    const popoverBox = await popover.locator('section').first().boundingBox();
-    expect(popoverBox?.height ?? 0).toBeGreaterThan(300);
+    const settingsBar = page.getByRole('region', { name: 'Reading settings' });
+    await expect(settingsBar).toBeVisible();
+    await expect(
+      page.locator('.tmc-chapter-bar').getByRole('region', { name: 'Reading settings' }),
+    ).toBeVisible();
     // Escape closes it and gives focus back to Aa.
     await page.keyboard.press('Escape');
-    await expect(popover.getByRole('heading', { name: 'Reading settings' })).toHaveCount(0);
+    await expect(settingsBar).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Reading settings' })).toBeFocused();
     // Step 5: the hidden reader passes axe and draws no doodle.
     const results = await new AxeBuilder({ page }).analyze();
@@ -168,13 +166,10 @@ test.describe('the wide reader (WIDE-1, board B18)', () => {
     const again = await openChapter(browser, 1440);
     await expect(sidePanelButton(again)).toHaveAttribute('aria-pressed', 'true');
     await expect(sideColumn(again)).toHaveCount(0);
-    await again.getByRole('button', { name: 'Reading settings' }).click();
-    // The segmented control draws its label over the radio, so the reader presses the label.
-    const againPopover = again.locator('.tmc-reader-popover');
-    await againPopover.locator('label[data-segment]', { hasText: /^Show$/ }).click();
-    // The side column is back, and the open panel moves into it.
+    // The bar's Side panel button brings the column back.
+    await sidePanelButton(again).click();
     await expect(sideColumn(again)).toBeVisible();
-    await expect(sideColumn(again).getByRole('radio', { name: 'Show' })).toBeChecked();
+    await expect(sidePanelButton(again)).toHaveAttribute('aria-pressed', 'false');
     await again.context().close();
   });
 
@@ -211,14 +206,13 @@ test.describe('the wide reader (WIDE-1, board B18)', () => {
     await narrow.context().close();
   });
 
-  test('at 1100 px there is no side column, so no Side panel button or row (break test)', async ({
+  test('at 1100 px there is no side column, so no Side panel button (break test)', async ({
     browser,
   }) => {
     const page = await openChapter(browser, 1100);
     await expect(sidePanelButton(page)).toHaveCount(0);
     await page.getByRole('button', { name: 'Reading settings' }).click();
-    await expect(page.getByRole('heading', { name: 'Reading settings' })).toBeVisible();
-    await expect(page.getByRole('radio', { name: 'Hide' })).toHaveCount(0);
+    await expect(page.getByRole('region', { name: 'Reading settings' })).toBeVisible();
     // Nothing scrolls sideways at this width.
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

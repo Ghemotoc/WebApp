@@ -53,6 +53,12 @@
       "hide": "Ascunde",
       "hint": "Despre poveste, note și reclama din casetă",
       "button": "Ascunde panoul lateral"
-    }
+    },
+    "smallerText": "Text mai mic",
+    "largerText": "Text mai mare",
+    "smallerSample": "A−",
+    "largerSample": "A+",
+    "savedEverywhere": "Salvate pe fiecare dispozitiv",
+    "savedHere": "Salvate în acest browser"
   }
 }

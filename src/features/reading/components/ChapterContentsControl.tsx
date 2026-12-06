@@ -15,6 +15,8 @@ import { useTranslation } from 'react-i18next';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { cn } from '@/lib/utils';
 
+import { openButtonClass } from './ReadingSettingsControl';
+
 /** The button's id, which ChapterContentsPlace gives focus back to when the panel closes. */
 export const chapterContentsButtonId = 'chapter-contents-button';
 
@@ -45,7 +47,7 @@ export function ChapterContentsControl({ isOpen, onToggle }: ChapterContentsCont
       onClick={onToggle}
       className={buttonClassName(
         { variant: 'secondary', size: 'md' },
-        cn('shrink-0', isOpen && 'bg-tint'),
+        cn('shrink-0', isOpen && openButtonClass),
       )}
     >
       {/* Board B02: the quiet button says "Contents", which is its name too. */}

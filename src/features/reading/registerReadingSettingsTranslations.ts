@@ -6,7 +6,7 @@
  * of the chapter reader's first download and its script budget (e2e/reader-performance.spec.ts,
  * S1-E4-01b), as the editions namespace does. Aa's own name and the panel's title stay in
  * reading.json, because the bar draws them on every chapter.
- * Who calls it: ReadingSettingsPanel, ReadingSettingsChoices, ReadingComfortFields,
+ * Who calls it: ReadingSettingsBar, ReadingSettingsBarGroups, ReadingSettingsMoreRow, NightHours,
  * TextSizeSlider and SidePanelControl, through the hook.
  * What it calls: src/lib/namespace-translations.ts.
  */

@@ -11,7 +11,7 @@
  * bar); with one open it scrolls with the text, so the box stays beside its paragraph.
  * Below 1280 px it isn't drawn: the panels open in the bottom sheet, and About this story and
  * the advert follow the chapter's comments (ChapterReading).
- * Who uses it: ChapterReading, which passes in what it holds (ReaderToolPlace, AboutThisStory and
+ * Who uses it: ChapterReading, which passes in what it holds (Contents or Characters, AboutThisStory and
  * PageAdSlot). What it calls: nothing.
  */
 import { useContext, useState, type ReactNode } from 'react';

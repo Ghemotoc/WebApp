@@ -1,8 +1,9 @@
 /**
  * ChapterCharactersControl: Characters, the chapter bar's button for a play (bundle LAYOUTS-3;
- * board B16-ReaderPlay: the people icon beside Contents and Aa).
+ * board B16-ReaderPlay: before Aa in the reader's bar; NEWLOOK-5b).
  *
- * A round 44 px quiet button with the two-people icon, named "Characters". Like Contents it only
+ * A 44 px quiet button with the two-people icon and the word "Characters", taking the selected
+ * fill while the list is open (kit .btn[aria-expanded=true]). Like Contents it only
  * reports presses: the reader page keeps whether the list is open, so one panel is open at a
  * time (useReaderTools). aria-expanded says whether it is open and aria-controls names the panel
  * while it is. The fixed id lets the panel give focus back when it closes (WCAG 2.4.3).
@@ -11,7 +12,10 @@
 import { useTranslation } from 'react-i18next';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { cn } from '@/lib/utils';
+
+import { openButtonClass } from './ReadingSettingsControl';
 
 /** The button's id, which ChapterCharactersPlace gives focus back to when the panel closes. */
 export const chapterCharactersButtonId = 'chapter-characters-button';
@@ -39,16 +43,17 @@ export function ChapterCharactersControl({ isOpen, onToggle }: ChapterCharacters
     <button
       id={chapterCharactersButtonId}
       type="button"
-      aria-label={t('play.charactersButton')}
       aria-expanded={isOpen}
       aria-controls={isOpen ? chapterCharactersPanelId : undefined}
       onClick={onToggle}
-      className={cn(
-        'inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink-heading',
-        isOpen ? 'bg-tint' : 'hover:bg-tint',
+      className={buttonClassName(
+        { variant: 'secondary', size: 'md' },
+        cn('shrink-0 gap-2', isOpen && openButtonClass),
       )}
     >
+      {/* Board B16: a quiet button with the people icon and the word. */}
       <ActionIcon name="people" size={20} />
+      {t('play.charactersButton')}
     </button>
   );
 }

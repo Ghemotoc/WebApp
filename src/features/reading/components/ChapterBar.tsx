@@ -22,6 +22,7 @@
  * Who uses it: ChapterReading. What it calls: ChapterCharactersControl, ChapterContentsControl,
  * LazySidePanelControl, ReadingSettingsControl, ReadInSwitch and ReportButton.
  */
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
@@ -59,6 +60,8 @@ export interface ChapterBarProps {
   characters?: ChapterCharactersControlProps | null;
   /** The side panel's state and its toggle, or null below 1280 px, where there is none (WIDE-1). */
   sidePanel?: SidePanelControlProps | null;
+  /** The settings bar Aa opens, drawn under the progress line while it is open (board B04). */
+  settingsBar?: ReactNode;
 }
 
 /**
@@ -153,7 +156,10 @@ export function ChapterBar(props: ChapterBarProps) {
       <nav
         aria-label={t('reader.chapterBar')}
         data-testid="chapter-bar"
-        className="flex h-16 items-center gap-4 bg-hero px-4 md:px-12"
+        // Board B02 draws the desktop bar: 64 px, 16 px gaps, 48 px at the sides. Below 768 px
+        // (rule 21: nothing scrolls sideways) the buttons wrap and the title takes a line of its
+        // own under them.
+        className="flex min-h-16 flex-wrap items-center gap-2 bg-hero px-4 py-2 md:h-16 md:flex-nowrap md:gap-4 md:px-12 md:py-0"
       >
         {/* Back to the story page, which lists every chapter. The name starts with the words
           "Back to" and holds the visible "story" (WCAG 2.5.3). */}
@@ -166,7 +172,8 @@ export function ChapterBar(props: ChapterBarProps) {
           {t('reader.storyButton')}
         </Link>
         {/* The title in the story's own language, so a screen reader says it right (WCAG 3.1.2). */}
-        <p className="m-0 max-w-none min-w-0 flex-1 truncate text-center text-ink">
+        <span aria-hidden="true" className="grow md:hidden" />
+        <p className="order-last m-0 max-w-none min-w-0 basis-full truncate text-ink md:order-none md:flex-1 md:basis-auto md:text-center">
           <span {...languageAttributes(chapter.story.languageCode)} className="font-semibold">
             {chapter.story.title}
           </span>{' '}
@@ -183,6 +190,8 @@ export function ChapterBar(props: ChapterBarProps) {
         <BarReport chapter={chapter} />
       </nav>
       <ProgressLine progress={progress} />
+      {/* Board B04: Aa's settings open as a second bar under the progress line. */}
+      {props.settingsBar}
       {/* Board B07 at 390 px: under 768 px the bar keeps the title readable, so "Read in" sits on
         its own row under the bar, at the right. */}
       {chapter.editions.length > 1 && (

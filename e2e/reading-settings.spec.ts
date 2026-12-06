@@ -3,18 +3,18 @@
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - the panel offers Paper (White, Sepia, Grey, Black), the typeface (with OpenDyslexic), text
+ * - the settings bar (board B04, NEWLOOK-5b) offers Paper (White, Sepia, Grey, Black), the typeface (with OpenDyslexic), text
  *   size, and line spacing and line width under More options, and each change shows on the text
  *   at once (first criterion; BOOKS B04, user story 2.4);
  * - the settings are saved to the account: a fresh browser (another device) opens the chapter
  *   with them (second criterion);
  * - with the device set to larger text, the default size follows it until the reader picks one,
- *   and "Use my device's size" brings it back (third criterion);
- * - Escape closes the panel and puts focus back on its button;
+ *   and the "Use the device's size" switch under More options brings it back (third criterion);
+ * - Escape closes the bar and puts focus back on Aa;
  * - time left sits in the chapter bar by default; "On the page" puts back the floating pill and
  *   takes the minutes out of the bar, and the choice is saved (CALM-5, handover Step 4, points 11
  *   and 12); Reading settings and a paragraph's comments are never open together;
- * - the open panel passes axe at 390 px in ro and en, on Black paper, and fits at 320 px.
+ * - the open bar passes axe at 390 px in ro and en, on Black paper, and fits at 320 px.
  * Test data: adult_writer's story "Ploaia de joi" with one chapter; pending_check reads it
  *   (no other spec reads as pending_check in the reader). All removed afterwards.
  */
@@ -85,6 +85,22 @@ async function openChapter(browser: Browser, options: OpenOptions = {}): Promise
   return page;
 }
 
+/**
+ * Sets the text size with the settings bar's A− and A+ (board B04), one pixel a press.
+ *
+ * @param page - the open chapter, with Reading settings open
+ * @param wanted - the size in px
+ */
+async function setTextSize(page: Page, wanted: number) {
+  const bar = page.getByRole('region', { name: 'Reading settings' });
+  const current = Number.parseInt(await textStyle(page, 'fontSize'), 10);
+  const button = wanted > current ? 'Larger text' : 'Smaller text';
+  for (let press = 0; press < Math.abs(wanted - current); press += 1) {
+    await bar.getByRole('button', { name: button }).click();
+  }
+  await expect(bar.getByRole('group', { name: 'Text size' })).toContainText(`${wanted} px`);
+}
+
 /** The chapter text's computed style. */
 function textStyle(page: Page, property: 'fontSize' | 'fontFamily' | 'lineHeight') {
   return page
@@ -105,10 +121,10 @@ test.describe('reading settings (S1-E4-02)', () => {
     const panel = page.getByRole('region', { name: 'Reading settings' });
     await panel.locator('label', { hasText: 'OpenDyslexic' }).click();
     await expect.poll(() => textStyle(page, 'fontFamily')).toContain('OpenDyslexic');
-    await panel.getByLabel('Text size').fill('24');
+    await setTextSize(page, 24);
     await expect.poll(() => textStyle(page, 'fontSize')).toBe('24px');
     // Line spacing and line width sit under More options (board B04-ReaderSettings).
-    await panel.getByText('More options').click();
+    await panel.getByRole('button', { name: 'More options' }).click();
     await panel.getByRole('radio', { name: 'Wide' }).first().click();
     await expect.poll(() => textStyle(page, 'lineHeight')).toBe('48px');
     await panel.getByRole('radio', { name: 'Narrow' }).click();
@@ -140,10 +156,14 @@ test.describe('reading settings (S1-E4-02)', () => {
     await expect.poll(() => textStyle(page, 'fontSize')).toBe('25px');
     await page.getByRole('button', { name: 'Reading settings' }).click();
     const panel = page.getByRole('region', { name: 'Reading settings' });
-    await expect(panel).toContainText('25 px, from the device');
-    await panel.getByLabel('Text size').fill('16');
-    await expect.poll(() => textStyle(page, 'fontSize')).toBe('16px');
-    await panel.getByRole('button', { name: 'Use the device’s size' }).click();
+    await expect(panel.getByRole('group', { name: 'Text size' })).toContainText('25 px');
+    await panel.getByRole('button', { name: 'More options' }).click();
+    const followDevice = panel.getByRole('switch', { name: 'Use the device’s size' });
+    await expect(followDevice).toBeChecked();
+    await setTextSize(page, 22);
+    await expect.poll(() => textStyle(page, 'fontSize')).toBe('22px');
+    await expect(followDevice).not.toBeChecked();
+    await followDevice.click();
     await expect.poll(() => textStyle(page, 'fontSize')).toBe('25px');
   });
 
@@ -151,7 +171,8 @@ test.describe('reading settings (S1-E4-02)', () => {
     const page = await openChapter(browser);
     const button = page.getByRole('button', { name: 'Reading settings' });
     await button.click();
-    await expect(page.getByRole('heading', { name: 'Reading settings' })).toBeFocused();
+    // Board B04: the bar has no heading; opening it moves focus into the bar itself.
+    await expect(page.getByRole('region', { name: 'Reading settings' })).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('region', { name: 'Reading settings' })).toBeHidden();
     await expect(button).toBeFocused();
@@ -180,6 +201,7 @@ test.describe('reading settings (S1-E4-02)', () => {
       )
       .toBe('page');
     // Step 3: a paragraph's comments close Reading settings (never both open).
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.locator('.tmc-paragraph-marker').first().click();
     await expect(panel).toBeHidden();
     await expect(page.getByRole('button', { name: 'Reading settings' })).toHaveAttribute(
@@ -190,7 +212,7 @@ test.describe('reading settings (S1-E4-02)', () => {
   });
 
   for (const language of ['ro', 'en'] as const) {
-    test(`axe: the open panel on Black paper at 390 px, ${language}, fitting at 320 px`, async ({
+    test(`axe: the open settings bar on Black paper at 390 px, ${language}, fitting at 320 px`, async ({
       browser,
     }) => {
       runSql(`insert into public.reading_settings (user_id, paper) values ('${readerId}', 'black')

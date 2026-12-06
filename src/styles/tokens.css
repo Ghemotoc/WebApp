@@ -256,6 +256,13 @@
      applies them outside Night mode and high contrast. */
   --reading-paper-white: #ffffff;
   --reading-paper-grey: #ededed;
+  /* The swatches beside each Paper choice on the reader's settings bar (board B04, kit .sws;
+     NEWLOOK-5b): each paper's own colour, the same by day and at night, so a swatch always says
+     which paper it picks. */
+  --paper-swatch-white: #ffffff;
+  --paper-swatch-sepia: #fffbf2;
+  --paper-swatch-grey: #ededed;
+  --paper-swatch-black: #141416;
 
   /* The hairline just inside every cover's edge, so a pale cover keeps its shape on the pale page
      (the simplified design, Robert, 20 Nov 2026; the cover-edge utility in index.css). */
@@ -479,6 +486,11 @@
   /* White and Grey paper are day papers; at night every paper is the night story paper. */
   --reading-paper-white: #141416;
   --reading-paper-grey: #141416;
+  /* The Paper swatches keep each paper's own colour at night too (NEWLOOK-5b). */
+  --paper-swatch-white: #ffffff;
+  --paper-swatch-sepia: #fffbf2;
+  --paper-swatch-grey: #ededed;
+  --paper-swatch-black: #141416;
   --story-ink: #ece7ef;
 
   /* The cover hairline is white at night, so a dark cover keeps its shape on the night page. */

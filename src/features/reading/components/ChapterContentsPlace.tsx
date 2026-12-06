@@ -3,8 +3,8 @@
  * 2.2, board B02: "Contents in the bar (the chapter list in a panel, the current chapter
  * marked)").
  *
- * It opens where Reading settings open (ReaderToolPlace): from 1280 px at the top of the reader's
- * side column, as its own box; below that in the reader's bottom sheet. Closed by default, it
+ * It opens from 1280 px at the top of the reader's side column, as its own box; below that in the
+ * reader's bottom sheet (Reading settings open as a bar under the chapter bar since NEWLOOK-5b). Closed by default, it
  * opens from Contents, closes with ×, Escape or Contents again, and closing gives focus back to
  * Contents (WCAG 2.4.3). Opening moves focus to its heading, so the next Tab is inside it.
  * The list: every chapter a reader can open, "14. The register", each a link; the chapter being

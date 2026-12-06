@@ -169,7 +169,7 @@ test.describe('reading place and comfort (IDEAS-1 part a)', () => {
   test('the reader sets Night by the clock themselves, with no preset hours', async ({
     browser,
   }) => {
-    // Saved earlier: Atkinson Hyperlegible, so the panel shows when the saved copy has arrived.
+    // Saved earlier: Atkinson Hyperlegible, so the bar shows when the saved copy has arrived.
     saveSettings(`'white', false, null, null`);
     runSql(
       `update public.reading_settings set font = 'atkinson_hyperlegible' where user_id = '${readerId}';`,
@@ -177,7 +177,7 @@ test.describe('reading place and comfort (IDEAS-1 part a)', () => {
     const page = await openAs(browser, firstChapter);
     await page.getByRole('button', { name: 'Reading settings' }).click();
     await expect(page.getByRole('radio', { name: 'Atkinson', exact: true })).toBeChecked();
-    await page.getByText('More options').click();
+    await page.getByRole('button', { name: 'More options' }).click();
     // click(), then wait: the box is drawn from the cached settings, which update a moment later.
     await page.getByLabel('Night by the clock').click();
     await expect(page.getByLabel('Night by the clock')).toBeChecked();
@@ -260,7 +260,7 @@ test.describe('reading place and comfort (IDEAS-1 part a)', () => {
   });
 
   for (const view of everyView([firstChapter])) {
-    test(`axe: the open panel at ${view.width} px, ${view.theme}, ${view.language}`, async ({
+    test(`axe: the open settings bar at ${view.width} px, ${view.theme}, ${view.language}`, async ({
       page,
     }) => {
       runSql(`update public.profiles set locale = '${view.language}' where handle = 'editor';`);
@@ -270,7 +270,7 @@ test.describe('reading place and comfort (IDEAS-1 part a)', () => {
         const button = view.language === 'ro' ? 'Setări de citire' : 'Reading settings';
         await opened.getByRole('button', { name: button }).click();
         const more = view.language === 'ro' ? 'Mai multe opțiuni' : 'More options';
-        await opened.getByText(more).click();
+        await opened.getByRole('button', { name: more }).click();
         await expect(opened.locator('#reading-night-from')).toBeVisible();
       });
     });
