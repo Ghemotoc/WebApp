@@ -26,19 +26,19 @@
         "sections": [],
         "passages": {
           "en": [
-            "You must be 13 or over. Yoti checks your age and we only get the result.",
+            "You must be 13 or over. Didit checks your age and we only get the result.",
             "You must be 13 or older.",
-            "Then Yoti checks your age. We only get the result, never a photo.",
+            "Then Didit checks your age. We only get the result, never a photo.",
             "You must be 13 or older. If you’re younger, you can’t sign up.",
-            "The age check. After you sign up, Yoti checks your age.",
+            "The age check. After you sign up, Didit checks your age.",
             "Stories rated 18+ and adult settings need an “18 or over” result."
           ],
           "ro": [
-            "Trebuie să ai cel puțin 13 ani. Yoti îți verifică vârsta și noi primim doar rezultatul.",
+            "Trebuie să ai cel puțin 13 ani. Didit îți verifică vârsta și noi primim doar rezultatul.",
             "Trebuie să ai cel puțin 13 ani.",
-            "Apoi Yoti îți verifică vârsta. Noi primim doar rezultatul, niciodată o fotografie.",
+            "Apoi Didit îți verifică vârsta. Noi primim doar rezultatul, niciodată o fotografie.",
             "Trebuie să ai cel puțin 13 ani. Dacă ești mai mic, nu te poți înscrie.",
-            "Verificarea vârstei. După ce te înscrii, Yoti îți verifică vârsta.",
+            "Verificarea vârstei. După ce te înscrii, Didit îți verifică vârsta.",
             "Poveștile cu clasificarea 18+ și setările pentru adulți cer rezultatul „18 ani sau peste”."
           ]
         }
@@ -135,33 +135,33 @@
         "sections": [],
         "passages": {
           "en": [
-            "The result of your Yoti age check: passed or not.",
-            "Yoti: the result of your age check",
+            "The result of your Didit age check: passed or not.",
+            "Didit: the result of your age check",
             "What you must give us. To create an account we need",
             "To keep people safe: age checks, parental consent and moderation.",
-            "Checking your age. Your year of birth, the Yoti check",
-            "The age check. Yoti’s selfie estimate decides which age group you’re in.",
-            "Yoti, for the age check.",
-            "Yoti (age check). Yoti processes the selfie or document",
+            "Checking your age. Your year of birth, the Didit check",
+            "The age check. Didit’s selfie estimate decides which age group you’re in.",
+            "Didit, for the age check.",
+            "Didit (age check). Didit processes the selfie or document",
             "Your result, its method and its date: for as long as you have an account.",
-            "The temporary link between your account and your Yoti session",
-            "At Yoti: the photo and document are deleted",
+            "The temporary link between your account and your Didit session",
+            "At Didit: the photo and document are deleted",
             "Age checks outside the EU.",
             "If no age check passes within 14 days",
             "Age check"
           ],
           "ro": [
-            "Rezultatul verificării vârstei la Yoti: a trecut sau nu.",
-            "Yoti: rezultatul verificării vârstei",
+            "Rezultatul verificării vârstei la Didit: a trecut sau nu.",
+            "Didit: rezultatul verificării vârstei",
             "Ce trebuie să ne dai. Ca să creăm un cont avem nevoie",
             "Ca să-i ținem pe oameni în siguranță: verificarea vârstei, acordul părinților și moderarea.",
-            "Verificarea vârstei. Anul nașterii, verificarea Yoti",
-            "Verificarea vârstei. Estimarea din selfie a Yoti decide în ce grupă de vârstă ești.",
-            "Yoti, pentru verificarea vârstei.",
-            "Yoti (verificarea vârstei). Yoti prelucrează selfie-ul sau actul",
+            "Verificarea vârstei. Anul nașterii, verificarea Didit",
+            "Verificarea vârstei. Estimarea din selfie a Didit decide în ce grupă de vârstă ești.",
+            "Didit, pentru verificarea vârstei.",
+            "Didit (verificarea vârstei). Didit prelucrează selfie-ul sau actul",
             "Rezultatul, metoda și data: cât timp ai un cont.",
-            "Legătura temporară dintre contul tău și sesiunea ta Yoti",
-            "La Yoti: fotografia și actul sunt șterse",
+            "Legătura temporară dintre contul tău și sesiunea ta Didit",
+            "La Didit: fotografia și actul sunt șterse",
             "Verificarea vârstei în afara UE.",
             "Dacă nicio verificare a vârstei nu trece în 14 zile",
             "Verificarea vârstei"
@@ -249,10 +249,10 @@
         "sections": [],
         "passages": {
           "en": [
-            "Ads. Ad-network code must not set cookies"
+            "Ads. When ads are on, Google AdSense shows only non-personalised ads"
           ],
           "ro": [
-            "Reclame. Codul rețelelor de publicitate nu are voie să pună cookie-uri"
+            "Reclame. Când reclamele sunt pornite, Google AdSense arată doar reclame nepersonalizate"
           ]
         }
       },
@@ -298,10 +298,10 @@
         "sections": [],
         "passages": {
           "en": [
-            "Parts we don’t fully control. Some parts of ghemotoc come from other companies: the Yoti age check page"
+            "Parts we don’t fully control. Some parts of ghemotoc come from other companies: the Didit age check page"
           ],
           "ro": [
-            "Părți pe care nu le controlăm pe deplin. Unele părți din ghemotoc vin de la alte companii: pagina Yoti"
+            "Părți pe care nu le controlăm pe deplin. Unele părți din ghemotoc vin de la alte companii: pagina Didit"
           ]
         }
       }
