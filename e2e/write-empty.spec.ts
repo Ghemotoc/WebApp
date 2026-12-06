@@ -3,12 +3,13 @@
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - one plain empty state: what the page is, why it is empty and "New story" as the page's one
- *   main button, with no buttons in the header and no reader numbers, followers graph or tables;
- * - "Open the Story Atlas" opens the Atlas, and the three guides open their guide pages, each with
- *   its kind and minutes and its one line (the writing guides staff pick for the Write page in
- *   Staff › Website › Guides, GUIDES-6);
- * - no "Join a class" in the page itself (it lives in the footer);
+ * - one plain empty state as drawn (NEWLOOK-7a): "Nothing written yet", the lead and "New story" as
+ *   the page's one main button, beside "Plan before you write" (the Story Atlas) and "Join a
+ *   class" (the class code page), then the big box and "Three steps to a first reader"; no reader
+ *   numbers, followers graph or tables;
+ * - the three guide cards open their guide pages, each with its area and minutes (the writing
+ *   guides staff pick for the Write page in Staff › Website › Guides, GUIDES-6), and "Writing
+ *   guides" opens the Guides home;
  * - a writer whose story has no chapter out yet sees the drafts list but still no figures, so
  *   nothing shows a row of zeros;
  * - axe finds nothing serious, nothing scrolls sideways and no doodle is drawn at 390, 768 and
@@ -55,7 +56,7 @@ async function openWrite(browser: Browser, width = 1440): Promise<Page> {
   // Reduce motion turns off the page's fade-in, so axe measures the colours the page settles on.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/write');
-  await expect(page.getByRole('heading', { level: 1, name: 'Writing' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   return page;
 }
 
@@ -67,51 +68,57 @@ test.describe('Write with no story yet (board D04)', () => {
   test('one plain empty state with New story as the one main button', async ({ browser }) => {
     const page = await openWrite(browser);
     const main = page.getByRole('main');
-    const box = main.getByRole('region', { name: 'No stories yet' });
-    await expect(box).toContainText(
-      'Only you can see it until you publish the first chapter; the reader numbers start then.',
-    );
-    await expect(box.getByRole('link', { name: 'New story' })).toHaveAttribute(
+    await expect(
+      main.getByRole('heading', { level: 1, name: 'Nothing written yet' }),
+    ).toBeVisible();
+    await expect(main).toContainText('Stories, poems and plays show here once they are started');
+    await expect(main.getByRole('link', { name: 'New story' })).toHaveAttribute(
       'href',
       '/write/new',
     );
-    // The box's New story is the only one, and the header has no buttons.
+    // The page's New story is the only one, and nothing waits to be continued.
     await expect(main.getByRole('link', { name: 'New story' })).toHaveCount(1);
     await expect(main.getByRole('link', { name: /^Continue chapter/ })).toHaveCount(0);
+    await expect(main.getByRole('link', { name: 'Plan before you write' })).toHaveAttribute(
+      'href',
+      '/plan',
+    );
+    await expect(main.getByRole('link', { name: 'Join a class' })).toHaveAttribute(
+      'href',
+      '/class',
+    );
+    await expect(main.getByText('The first story starts with one chapter')).toBeVisible();
+    // The side column's three steps.
+    const steps = main.getByRole('complementary', { name: 'What happens next' });
+    await expect(steps.getByRole('listitem')).toHaveCount(3);
+    await expect(steps.getByRole('listitem').first()).toContainText('Write chapter 1');
     // No reader numbers, followers graph or tables before the first chapter.
     await expect(main.getByRole('region', { name: 'How readers respond' })).toHaveCount(0);
     await expect(main.getByRole('heading', { name: 'Followers over time' })).toHaveCount(0);
     await expect(main.getByRole('heading', { name: 'Story by story' })).toHaveCount(0);
-    // Join a class lives in the footer, not in the page.
-    await expect(main.getByText('Join a class')).toHaveCount(0);
   });
 
-  test('the Atlas and the three guides open where they should', async ({ browser }) => {
+  test('the three guide cards and Writing guides open where they should', async ({ browser }) => {
     const page = await openWrite(browser);
-    const plan = page.getByRole('region', { name: 'Plan before you write' });
-    await expect(plan.getByRole('link', { name: 'Open the Story Atlas' })).toHaveAttribute(
-      'href',
-      '/plan',
-    );
     const guides = page.getByRole('region', { name: 'Guides for a first story' });
-    const rows = guides.locator(':scope > ul > li');
-    await expect(rows).toHaveCount(3);
-    await expect(rows.nth(0).getByRole('link')).toHaveText('Your first chapter in 5 steps');
-    // The rows are the writing guides staff picked for the Write page (GUIDES-6).
-    await expect(rows.nth(0).getByRole('link')).toHaveAttribute(
+    await expect(guides.getByRole('link', { name: 'Writing guides' })).toHaveAttribute(
       'href',
-      '/guides/start/your-first-chapter',
+      /\/guides$/,
     );
-    await expect(rows.nth(0).locator('.meta-line > li').first()).toHaveText('Guide');
-    await expect(rows.nth(0).locator('.meta-line > li').nth(1)).toHaveText(/^\d+ min$/);
-    await expect(rows.nth(0)).toContainText(
-      'Start late, end early, and give readers one question to carry.',
+    const cards = guides.locator('ul > li');
+    await expect(cards).toHaveCount(3);
+    // The cards are the writing guides staff picked for the Write page (GUIDES-6).
+    await expect(cards.nth(0).getByRole('link')).toContainText('Your first chapter in 5 steps');
+    await expect(cards.nth(0).getByRole('link')).toHaveAttribute(
+      'href',
+      /\/guides\/start\/your-first-chapter$/,
     );
-    await expect(rows.nth(1).getByRole('link')).toHaveText('Show, then tell (a little)');
-    await expect(rows.nth(2).getByRole('link')).toHaveText('Keeping the work yours');
+    await expect(cards.nth(0)).toContainText(/ · \d+ min$/);
+    await expect(cards.nth(1).getByRole('link')).toContainText('Show, then tell (a little)');
+    await expect(cards.nth(2).getByRole('link')).toContainText('Keeping the work yours');
     // The brand name comes from the settings, never a fixed word in the CMS text.
-    await expect(rows.nth(2)).not.toContainText('{{');
-    await rows.nth(0).getByRole('link').click();
+    await expect(cards.nth(2)).not.toContainText('{{');
+    await cards.nth(0).getByRole('link').click();
     await expect(
       page.getByRole('heading', { level: 1, name: 'Your first chapter in 5 steps' }),
     ).toBeVisible();
@@ -134,7 +141,7 @@ test.describe('Write with no story yet (board D04)', () => {
     await expect(main.getByRole('heading', { name: 'Not published yet' })).toBeVisible();
     await expect(main.getByRole('region', { name: 'How readers respond' })).toHaveCount(0);
     await expect(main.getByRole('heading', { name: 'Latest notes and comments' })).toHaveCount(0);
-    await expect(main.getByRole('region', { name: 'No stories yet' })).toHaveCount(0);
+    await expect(main.getByRole('heading', { name: 'Nothing written yet' })).toHaveCount(0);
     cleanUp();
   });
 

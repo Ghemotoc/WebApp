@@ -605,20 +605,35 @@
     "needsAdultRating": "Acest gen cere clasificarea 18+. Alege 18+ la Etichete, clasificare și AI."
   },
   "writeEmpty": {
-    "title": "Nicio poveste încă",
-    "line": "Începe o poveste, o poezie sau un eseu. Doar tu o vezi până publici primul capitol; numerele cititorilor încep atunci.",
+    "kicker": "Scrie",
+    "title": "Nimic scris încă",
+    "lead": "Poveștile, poeziile și piesele apar aici odată începute, iar după primul capitol publicat vezi și cum răspund cititorii.",
     "newStory": "Poveste nouă",
-    "plan": {
-      "heading": "Plănuiește înainte să scrii",
-      "line": "Atlasul poveștii ține personajele, locurile și ordinea lucrurilor lângă o poveste. Doar tu îl vezi, până alegi ce văd cititorii.",
-      "open": "Deschide Atlasul poveștii"
+    "plan": "Plănuiește înainte să scrii",
+    "joinClass": "Intră într-o clasă",
+    "box": {
+      "title": "Prima poveste începe cu un capitol",
+      "line": "Scrie-l, publică-l când e gata, iar cititorii care te urmăresc află de el."
     },
     "guides": {
       "heading": "Ghiduri pentru o primă poveste",
-      "kind": "Ghid",
-      "minutes_one": "{{count}} min",
-      "minutes_few": "{{count}} min",
-      "minutes_other": "{{count}} min"
+      "all": "Ghiduri de scris"
+    },
+    "steps": {
+      "label": "Ce urmează",
+      "kicker": "Trei pași până la primul cititor",
+      "write": {
+        "title": "Scrie capitolul 1",
+        "line": "Ciornele se salvează pe măsură ce scrii și doar tu le vezi."
+      },
+      "publish": {
+        "title": "Publică-l acum sau într-o zi aleasă",
+        "line": "Clasificarea și comentariile se setează o dată, pe poveste."
+      },
+      "readers": {
+        "title": "Cititorii îl găsesc",
+        "line": "Urmăritorii primesc o notificare, iar notițele și aprecierile lor apar aici."
+      }
     }
   },
   "linesLoved": {

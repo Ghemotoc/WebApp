@@ -5,7 +5,8 @@
  * waiting, and 3 readers with it.", lib/writingLead.ts), then a row of buttons at the left:
  * "Continue chapter 4" (the page's one main button, the latest draft's editor), "New story" and
  * "Story Atlas" (quiet, each with its line icon). With no draft the row starts at New story.
- * Board D04: with no story yet the header shows the title alone; WriteEmptyState holds New story.
+ * While the stories load, or signed out, the header shows the title alone. Board D04's empty page
+ * brings its own top (WriteEmptyState), so the header isn't drawn there.
  * Who uses it: YourWritingPage. What it calls: useReadersWaiting (readers_waiting(), only once a
  * draft is known) and writingLead.
  */
@@ -22,7 +23,7 @@ import { writingLead } from '../lib/writingLead';
 
 /** What the header needs. */
 export interface WritingHeaderProps {
-  /** False when signed out or with no story yet: only the title shows. */
+  /** False while the stories load or when signed out: only the title shows. */
   showsDetails: boolean;
   /** The live stories, counted in the lead. */
   storyCount: number;

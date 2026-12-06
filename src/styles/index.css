@@ -158,6 +158,16 @@
   color: var(--heading);
 }
 
+/* A card's title (kit .gcard .h-4, boards A13, A15 and D04): Literata 600 at 18/24. */
+@utility type-card-title {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--heading);
+}
+
 @utility type-lead {
   font-family: var(--font-body);
   font-size: 18px;

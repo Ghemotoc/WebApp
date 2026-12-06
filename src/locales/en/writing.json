@@ -605,20 +605,35 @@
     "needsAdultRating": "This genre needs the 18+ rating. Choose 18+ under Labels, rating and AI."
   },
   "writeEmpty": {
-    "title": "No stories yet",
-    "line": "Start a story, a poem or an essay. Only you can see it until you publish the first chapter; the reader numbers start then.",
+    "kicker": "Write",
+    "title": "Nothing written yet",
+    "lead": "Stories, poems and plays show here once they are started, with how readers respond after the first chapter is out.",
     "newStory": "New story",
-    "plan": {
-      "heading": "Plan before you write",
-      "line": "The Story Atlas keeps characters, places and the order of things beside a story. Only you see it, until you choose what readers see.",
-      "open": "Open the Story Atlas"
+    "plan": "Plan before you write",
+    "joinClass": "Join a class",
+    "box": {
+      "title": "The first story starts with one chapter",
+      "line": "Write it, publish it when it is ready, and readers who follow you hear about it."
     },
     "guides": {
       "heading": "Guides for a first story",
-      "kind": "Guide",
-      "minutes_one": "{{count}} min",
-      "minutes_few": "{{count}} min",
-      "minutes_other": "{{count}} min"
+      "all": "Writing guides"
+    },
+    "steps": {
+      "label": "What happens next",
+      "kicker": "Three steps to a first reader",
+      "write": {
+        "title": "Write chapter 1",
+        "line": "Drafts save as you type and only you see them."
+      },
+      "publish": {
+        "title": "Publish it now or on a day you pick",
+        "line": "Rating and comments are set once, on the story."
+      },
+      "readers": {
+        "title": "Readers find it",
+        "line": "Followers get a ping, and their notes and likes show here."
+      }
     }
   },
   "linesLoved": {

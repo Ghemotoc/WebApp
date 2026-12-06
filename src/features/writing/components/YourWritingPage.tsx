@@ -10,8 +10,8 @@
  * - StoryByStory: the stories as rows, the first one with a chapter out open with its table;
  * - "Lines readers loved" beside "Latest notes and comments", then the second advert;
  * - RecentlyDeleted, when a story was deleted in the last 30 days.
- * Board D04 (user story 5.4): a member with no story sees WriteEmptyState instead, with only the
- * title above it. The reader figures, the followers chart and the lower boxes wait until a chapter
+ * Board D04 (user story 5.4): a member with no story sees WriteEmptyState instead, which brings its
+ * own page top ("Nothing written yet") and side column. The reader figures, the followers chart and the lower boxes wait until a chapter
  * is out, so nothing shows a row of zeros; the drafts box shows from the first story.
  * What it calls: useMyStories (stories_select_own) and useWriterDashboard (writer_dashboard()).
  * After creating a story, NewStoryPage lands here with a "saved" notice (router state).
@@ -164,12 +164,14 @@ export function YourWritingPage() {
   return (
     <PageContainer className="tmc-rise flex flex-col gap-12 pt-12 pb-6">
       <title>{t('yourWriting.documentTitle')}</title>
-      <WritingHeader
-        showsDetails={parts.hasStories}
-        storyCount={parts.liveStories.length}
-        chapters={parts.chapters}
-        storyTitles={storyTitles}
-      />
+      {!parts.hasNoStory && (
+        <WritingHeader
+          showsDetails={parts.hasStories}
+          storyCount={parts.liveStories.length}
+          chapters={parts.chapters}
+          storyTitles={storyTitles}
+        />
+      )}
       {justCreated && <Notice tone="success">{t('yourWriting.created')}</Notice>}
       {chapterFailed && <Notice tone="warning">{t('errors.chapterCreateFailed')}</Notice>}
       {parts.hasStories && (

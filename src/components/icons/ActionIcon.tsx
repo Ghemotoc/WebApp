@@ -255,6 +255,21 @@ const drawings = {
     </>
   ),
   // Story Atlas: a folded map (CALM-9a, board D01).
+  // A class: a mortarboard (board D04's Join a class).
+  school: (
+    <>
+      <path d="M2 9l10-5 10 5-10 5z" />
+      <path d="M6 11v5c3 2 9 2 12 0v-5" />
+      <path d="M22 9v6" />
+    </>
+  ),
+  // A blank page with a pen: the first story starts with one chapter (board D04's empty box).
+  write: (
+    <>
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+    </>
+  ),
   map: (
     <>
       <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z" />

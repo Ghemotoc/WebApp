@@ -1421,9 +1421,10 @@ The word lists start in `content/username-word-lists/` and reach the database th
   │  board D01 (user story 5.1): "Story Atlas" (/plan) beside "New story"; the total beside
   │     "Latest comments" and each story's "last updated" come from lib/dashboardChapters.ts;
   │     two adverts, PageAdSlot pageKey="write" (slots write_wide and write_lower)
-  │  board D04 (user story 5.4): no live story → WriteEmptyState ("No stories yet" box with
-  │     New story, "Plan before you write" → /plan, FirstStoryGuides: the three writing
-  │     guides staff picked for the Write page, usePickedGuides('write', 3), GUIDES-6);
+  │  board D04 (user story 5.4, NEWLOOK-7a): no live story → WriteEmptyState ("Nothing written
+  │     yet", New story, "Plan before you write" → /plan, "Join a class" → /class, the empty
+  │     box, FirstStoryGuides: three guide cards staff picked for the Write page, GUIDES-6,
+  │     and FirstReaderSteps in the side column);
   │     figures only once a chapter is out (WriterDashboardTop hasChapterOut)
   │  the simplified look (CALM-7c): the figures on one glass Hero, each story a hairline row
   │     with one meta line (lib/writerStoryFacts.ts), quiet buttons, "Continue draft" the main one
