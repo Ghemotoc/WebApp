@@ -10,7 +10,6 @@
  * "Create account" then shows the full reason and clears the form (AgeRefusal).
  * Who uses it: SignUpForm.
  */
-import { useTranslation } from 'react-i18next';
 
 import { birthYearNeedsMonth, romanianToday } from '@/lib/age';
 import { ruleNeedsMonth } from '@/lib/age-rules';
@@ -19,6 +18,7 @@ import type { useSignUpForm } from '../hooks/useSignUpForm';
 
 import { MonthOfBirthField } from './MonthOfBirthField';
 import { YearOfBirthField } from './YearOfBirthField';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** What the fields need. */
 interface BirthFieldsProps {
@@ -32,7 +32,7 @@ interface BirthFieldsProps {
  * @returns the fields
  */
 export function BirthFields({ form, includesAgeCheck }: BirthFieldsProps) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const { answers, setField, problems, ageOutcome } = form;
   const today = romanianToday();
   const year = Number(answers.birthYear);

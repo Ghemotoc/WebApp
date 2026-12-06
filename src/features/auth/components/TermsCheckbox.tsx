@@ -7,7 +7,7 @@
  * The sign-up records which versions were shown, with the time (the sign-up trigger).
  * Who uses it: SignUpForm.
  */
-import { useTranslation } from 'react-i18next';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** What the box needs. */
 interface TermsCheckboxProps {
@@ -22,7 +22,7 @@ interface TermsCheckboxProps {
  * @returns the link
  */
 function LegalLink({ slug, text }: { slug: string; text: string }) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   return (
     <a
       href={`/legal/${slug}`}
@@ -42,7 +42,7 @@ function LegalLink({ slug, text }: { slug: string; text: string }) {
  * @returns the checkbox row and its error
  */
 export function TermsCheckbox({ isChecked, problem, onChange }: TermsCheckboxProps) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const errorId = problem === undefined ? undefined : 'sign-up-terms-error';
   return (
     <div className="flex flex-col gap-2">

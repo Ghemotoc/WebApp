@@ -7,13 +7,13 @@
  * long it lasts and when it ends. Errors use role="alert" (Notice), so they are read out at once.
  * Who shows it: SignInPage.
  */
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { Notice } from '@/components/ui/Notice';
 import { usePublicSettings } from '@/features/flags/hooks/usePublicSettings';
 
 import type { SignInMessage as Message } from '../hooks/useSignInForm';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /**
  * The "Reset password" link under the two messages that offer it.
@@ -21,7 +21,7 @@ import type { SignInMessage as Message } from '../hooks/useSignInForm';
  * @returns the link
  */
 function ResetLink() {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   return (
     <Link to="/forgot-password" className="text-link underline">
       {t('signIn.resetPassword')}
@@ -36,7 +36,7 @@ function ResetLink() {
  * @returns the message box
  */
 function PausedMessage({ until }: { until: Date }) {
-  const { t, i18n } = useTranslation('auth');
+  const { t, i18n } = useAuthTranslation();
   const settings = usePublicSettings();
   const time = new Intl.DateTimeFormat(i18n.language === 'en' ? 'en-GB' : 'ro', {
     timeStyle: 'short',
@@ -69,7 +69,7 @@ const simpleMessages: Record<string, { key: string; tone: 'error' | 'success' }>
  * @returns the message box
  */
 export function SignInMessage({ message }: { message: Message | null }) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   if (message === null || message.kind === 'signed_in') return null;
   if (message.kind === 'wrong_details') {
     return (

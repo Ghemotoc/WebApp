@@ -7,7 +7,7 @@
  * aria-current="step".
  * Who uses it: SignUpPage.
  */
-import { useTranslation } from 'react-i18next';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** What the steps need. */
 interface SignUpStepsProps {
@@ -21,7 +21,7 @@ interface SignUpStepsProps {
  * @returns an ordered list of pills
  */
 export function SignUpSteps({ includesAgeCheck }: SignUpStepsProps) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const stepKeys = includesAgeCheck ? ['account', 'ageCheck', 'profile'] : ['account', 'profile'];
   return (
     <ol aria-label={t('signUp.steps.label')} className="m-0 flex list-none flex-wrap gap-2 p-0">

@@ -10,7 +10,6 @@
  */
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Link, Navigate } from 'react-router';
 
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -22,6 +21,7 @@ import {
   settleSocialReturn,
   type SocialReturnOutcome,
 } from '../api/socialReturn';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** A link styled as the page's main button. */
 function ActionLink({ to, label }: { to: string; label: string }) {
@@ -52,7 +52,7 @@ const actionOf: Record<string, { to: string; labelKey: string }> = {
  * @returns the message with its button
  */
 function OutcomeMessage({ outcome }: { outcome: Exclude<SocialReturnOutcome, { kind: 'go' }> }) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const key = outcome.kind === 'refused' ? `refused.${outcome.rule}` : outcome.message;
   const action = actionOf[outcome.kind === 'refused' ? 'refused' : outcome.message];
   return (
@@ -72,7 +72,7 @@ function OutcomeMessage({ outcome }: { outcome: Exclude<SocialReturnOutcome, { k
  * @returns the body
  */
 function SocialReturnBody() {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   // Read once, at the first render, before Supabase removes the tokens from the address.
   const [address] = useState(() => readSocialReturnAddress(window.location));
   // The provider's answer is used once, so it is never fetched again.
@@ -106,7 +106,7 @@ function SocialReturnBody() {
  * @returns the return page
  */
 export function SocialReturnPage() {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   return (
     <PageContainer className="tmc-rise flex flex-col gap-4 pt-12 pb-6">
       <title>{t('socialReturn.documentTitle')}</title>

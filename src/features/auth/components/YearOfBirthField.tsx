@@ -10,12 +10,12 @@
  * 14 px from the right, a #8E7B99 border (DoD drop-down rule).
  * Who uses it: SignUpForm.
  */
-import { useTranslation } from 'react-i18next';
 
 import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon';
 import { InfoTooltip } from '@/components/ui/InfoTooltip';
 
 import { listBirthYears } from '../lib/birthYears';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** What the field needs. */
 interface YearOfBirthFieldProps {
@@ -37,7 +37,7 @@ export function YearOfBirthField({
   includesAgeCheck,
   onChange,
 }: YearOfBirthFieldProps) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const errorId = problem === undefined ? undefined : 'sign-up-birth-year-error';
   const describedBy = ['sign-up-birth-year-why', errorId].filter(Boolean).join(' ');
   return (

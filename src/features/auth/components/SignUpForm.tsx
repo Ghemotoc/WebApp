@@ -17,7 +17,6 @@
  * Who uses it: SignUpPage.
  */
 import type { FormEvent } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
@@ -35,6 +34,7 @@ import { SignUpCountryField } from './SignUpCountryField';
 import { SocialSignUp } from './SocialSignUp';
 import { TermsCheckbox } from './TermsCheckbox';
 import { WaitlistFields } from './WaitlistFields';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** The message key for each way a sign-up can fail. */
 const failureMessages: Record<SignUpFailure, string> = {
@@ -59,7 +59,7 @@ interface SignUpFormProps {
  * @returns the form with its fields, the failure message and the submit button
  */
 export function SignUpForm({ form, includesAgeCheck }: SignUpFormProps) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const { answers, setField, problems } = form;
   // Off in March: the buttons appear only once the providers are set up (S1-E2-09).
   const isSocialLoginOn = useFeatureFlags().isOn('social_login', false);

@@ -9,7 +9,7 @@
  * The rows preview other screens, so they hold no buttons.
  * Who uses it: SignUpPage. What it calls: the auth locale texts.
  */
-import { useTranslation } from 'react-i18next';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** One preview row: its title and the line under it. */
 interface PreviewCard {
@@ -25,7 +25,7 @@ interface PreviewCard {
  * @returns the cards
  */
 function usePreviewCards(isAdultsOnly: boolean): PreviewCard[] {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   // Step 1: confirming the email comes first for everyone (S1-E2-01).
   const cards: PreviewCard[] = [
     {
@@ -58,7 +58,7 @@ function usePreviewCards(isAdultsOnly: boolean): PreviewCard[] {
  * @returns the heading, the quiet line under it and the rows
  */
 export function SignUpWhatNext({ isAdultsOnly }: { isAdultsOnly: boolean }) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const cards = usePreviewCards(isAdultsOnly);
   return (
     <section aria-labelledby="sign-up-next-heading" className="flex flex-col gap-4 pt-8">

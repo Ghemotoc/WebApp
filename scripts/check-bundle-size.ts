@@ -42,6 +42,10 @@ import { gzipSync } from 'node:zlib';
  * files (about 40 bytes) and the first load, already at 280.5, rounds to 281, so the first-load
  * budget goes to 281. The trim to make next is still the bundled Romanian text above (the
  * writing namespace alone is about 29 KB of the first load).
+ * NEWLOOK-5b, 6 Dec 2026: boards B17 to B22 took the reader to 354 KB. The sign-up and log-in
+ * texts (auth.json, 5 KB compressed) now load with the auth screens only
+ * (src/features/auth/registerAuthTranslations.ts), which brings the first load to 277 and the
+ * reader to 350; the budgets stay where they are, so the next features have that room.
  */
 export const budgetsInKilobytes = { firstLoad: 281, chapterReader: 353 };
 

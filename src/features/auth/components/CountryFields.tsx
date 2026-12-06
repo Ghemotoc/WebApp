@@ -10,12 +10,12 @@
  * Changing the country clears the region, so a region never belongs to another country.
  */
 import { useId } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { Select, type SelectOption } from '@/components/ui/Select';
 import { countryName } from '@/features/safety/lib/countries';
 import type { AgeRule } from '@/lib/age-rules';
 import { countryCodes } from '@/lib/country-codes';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** What the fields need. */
 interface CountryFieldsProps {
@@ -88,7 +88,7 @@ export function CountryFields({
   problem,
   onChange,
 }: CountryFieldsProps) {
-  const { t, i18n } = useTranslation('auth');
+  const { t, i18n } = useAuthTranslation();
   const hintId = useId();
   const problemId = useId();
   const regions = regionOptions(

@@ -8,10 +8,10 @@
  * an eyebrow and dropped the hand-drawn gold underline, which counted as a doodle (G4: no doodles).
  * Who uses it: SignUpPage.
  */
-import { useTranslation } from 'react-i18next';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { MetaLine } from '@/components/ui/MetaLine';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** The four benefits, in the board's order, each with the board's icon. */
 const benefits = [
@@ -27,7 +27,7 @@ const benefits = [
  * @returns the hero column
  */
 export function SignUpHero() {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   return (
     <div className="flex max-w-[600px] flex-col gap-4">
       <MetaLine facts={[{ text: t('signUp.hero.tagMarch'), kind: 'state' }]} />

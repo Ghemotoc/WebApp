@@ -13,7 +13,6 @@
  * Who shows it: the router. What it calls: api/signUp.ts → confirmEmail().
  */
 import { useQuery } from '@tanstack/react-query';
-import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
 
 import { buttonClassName } from '@/components/ui/buttonStyles';
@@ -21,6 +20,7 @@ import { getSupabaseClient } from '@/lib/supabase';
 
 import { confirmEmail } from '../api/signUp';
 import { AuthCard } from './AuthCard';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** Where the link stands: still checking, confirmed, or no longer working. */
 type ConfirmationState = 'checking' | 'done' | 'failed';
@@ -60,7 +60,7 @@ const cardText: Record<ConfirmationState, { heading: string; body?: string }> = 
  * @returns the glass card: "Confirming…", then whether the link worked
  */
 export function ConfirmEmailPage() {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const [searchParams] = useSearchParams();
   const state = useConfirmation(searchParams.get('token_hash'));
   const text = cardText[state];

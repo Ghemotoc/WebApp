@@ -41,6 +41,7 @@ import { SignUpCardFlow } from './SignUpCardFlow';
 import { SignUpHero } from './SignUpHero';
 import { SignUpWhatNext } from './SignUpWhatNext';
 import { SignUpSteps } from './SignUpSteps';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /**
  * Works out what sign-up sends besides the answers, once everything it needs has loaded.
@@ -113,7 +114,7 @@ function inviteGateReason(
  * @returns the heading block
  */
 function SignUpHeading(props: { joinsWaitlist: boolean }) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   return (
     <div className="flex flex-col gap-2">
       <h2 id="sign-up-heading" className="m-0 font-heading type-title font-bold text-ink-heading">
@@ -142,7 +143,7 @@ function useRememberNextPath() {
  * @returns the sign-up screen
  */
 export function SignUpPage() {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const { code } = useParams();
   useRememberNextPath();
   const flags = useFeatureFlags();

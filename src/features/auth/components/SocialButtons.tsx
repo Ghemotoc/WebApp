@@ -10,13 +10,13 @@
  * Delete account (S1-E13-03) with only the providers the person has connected.
  * What it calls: onChoose, with the provider; the caller decides between sign-up and log-in.
  */
-import { useTranslation } from 'react-i18next';
 
 import appleLogo from '@/assets/brands/apple.svg';
 import googleLogo from '@/assets/brands/google.svg';
 import microsoftLogo from '@/assets/brands/microsoft.svg';
 
 import { socialProviders, type SocialProvider } from '../api/socialSignIn';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** Each provider's logo file. */
 const logoOf: Record<SocialProvider, string> = {
@@ -55,7 +55,7 @@ export function SocialButtons({
   isBusy,
   providers = socialProviders,
 }: SocialButtonsProps) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   return (
     <div role="group" aria-label={groupLabel} className="flex flex-col gap-3">
       {providers.map((provider) => (

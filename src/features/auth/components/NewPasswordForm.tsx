@@ -6,7 +6,6 @@
  * sign-up's (useNewPasswordForm); a problem shows under the field it belongs to.
  */
 import type { FormEvent } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
@@ -15,6 +14,7 @@ import type { useNewPasswordForm } from '../hooks/useNewPasswordForm';
 
 import { PasswordInput } from './PasswordInput';
 import { PasswordStrengthMeter } from './PasswordStrengthMeter';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** Problems that belong under the second field; the others go under the first. */
 const confirmProblems = new Set(['signUp.errors.passwordsDiffer']);
@@ -26,7 +26,7 @@ const confirmProblems = new Set(['signUp.errors.passwordsDiffer']);
  * @returns the form
  */
 export function NewPasswordForm({ form }: { form: ReturnType<typeof useNewPasswordForm> }) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const problem = form.problem;
   const isConnectionProblem = problem === 'signIn.unreachable';
   const isConfirmProblem = problem !== null && confirmProblems.has(problem);

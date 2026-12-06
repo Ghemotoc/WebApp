@@ -5,7 +5,6 @@
  * and "Email me a log-in link". Who shows it: SignInPage. What it calls: useSignInForm's actions.
  */
 import type { FormEvent } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
@@ -15,6 +14,7 @@ import type { useSignInForm } from '../hooks/useSignInForm';
 
 import { PasswordInput } from './PasswordInput';
 import { SignInMessage } from './SignInMessage';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /**
  * Renders the form.
@@ -23,7 +23,7 @@ import { SignInMessage } from './SignInMessage';
  * @returns the form
  */
 export function SignInForm({ form }: { form: ReturnType<typeof useSignInForm> }) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
 
   /** "Log in" submits the form. */
   function handleSubmit(event: FormEvent) {
