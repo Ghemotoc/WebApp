@@ -88,21 +88,26 @@ async function pastePlainText(page: Page, text: string) {
   }, text);
 }
 
-/** True when the caret sits at the very end of the text of the block it is in. */
+/**
+ * True when the editor's own caret (the one Enter acts on, not only the browser's) sits at the very
+ * end of the first line, after "Who left the lights on?". TipTap hangs the editor on its element.
+ */
 async function caretIsAtEndOfLine(page: Page): Promise<boolean> {
-  return page.evaluate(() => {
-    const selection = window.getSelection();
-    if (selection === null || !selection.isCollapsed || selection.anchorNode === null) return false;
-    const node = selection.anchorNode;
-    const block = (node instanceof Element ? node : node.parentElement)?.closest(
-      '[data-play-line]',
-    );
-    if (!block) return false;
-    // Measure the text from the caret to the end of the line: none left means the caret is last.
-    const rest = document.createRange();
-    rest.setStart(node, selection.anchorOffset);
-    rest.setEnd(block, block.childNodes.length);
-    return rest.toString().length === 0;
+  return chapterText(page).evaluate((element) => {
+    interface CaretPlace {
+      empty: boolean;
+      $head: {
+        parentOffset: number;
+        parent: { type: { name: string }; content: { size: number }; textContent: string };
+      };
+    }
+    const editor = (element as unknown as { editor?: { state: { selection: CaretPlace } } }).editor;
+    if (editor === undefined) return false;
+    const { empty, $head } = editor.state.selection;
+    const isInTheLine =
+      $head.parent.type.name === 'playLine' &&
+      $head.parent.textContent === 'Who left the lights on?';
+    return empty && isInTheLine && $head.parentOffset === $head.parent.content.size;
   });
 }
 
