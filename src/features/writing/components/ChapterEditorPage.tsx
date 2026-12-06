@@ -38,7 +38,7 @@ import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { Sheet } from '@/components/ui/Sheet';
 import { brand } from '@/config/brand';
-import { chapterHeading } from '@/lib/chapter-kinds';
+import { chapterHeading, chapterUnitOf, type ChapterUnit } from '@/lib/chapter-kinds';
 import { ChapterPlanPanel } from '@/features/atlas/components/ChapterPlanPanel';
 import { ChapterWordsLine } from '@/features/atlas/components/ChapterWordsLine';
 import { useOnlineStatus } from '@/features/offline/hooks/useOnlineStatus';
@@ -521,11 +521,12 @@ function EditorSheets(props: {
  * and the other unnumbered kinds (CHAPTER-KINDS).
  *
  * @param kind - the chapter's kind as chosen now (useChapterKind)
+ * @param unit - "poem" in a book of poems ("Poem 7", board D15), else "chapter"
  * @returns the heading
  */
-function useKindHeading(kind: ChapterKindState): string {
+function useKindHeading(kind: ChapterKindState, unit: ChapterUnit): string {
   const { t } = useEditorTranslation();
-  return chapterHeading(t, { kind: kind.kind, kindNumber: kind.numberAsChapter });
+  return chapterHeading(t, { kind: kind.kind, kindNumber: kind.numberAsChapter }, unit);
 }
 
 /**
@@ -571,6 +572,7 @@ function SideColumns(props: {
   loaded: ReturnType<typeof useLoadedEditor>;
   panels: ReturnType<typeof usePanels>;
   publishing: ReturnType<typeof useChapterPublishing>;
+  unit: ChapterUnit;
 }) {
   const { chapter, loaded, panels } = props;
   // The plan's fields and Kind carry fixed ids, so the right column is drawn only from 1024 px.
@@ -582,6 +584,7 @@ function SideColumns(props: {
         storySlug={chapter.story.slug}
         chapterCode={chapter.code}
         saveState={loaded.autosave.state}
+        unit={props.unit}
       />
     );
   }
@@ -599,6 +602,8 @@ function SideColumns(props: {
       layoutPanel={<LayoutPanel loaded={loaded} />}
       isPlanOpen={panels.isPlanOpen}
       onPlanOpenChange={panels.setPlanOpen}
+      layout={loaded.layout.layout}
+      unit={props.unit}
     />
   );
 }
@@ -614,9 +619,11 @@ function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorSta
   const story = useStoryOfChapter(chapter);
   // The story's language, which its words are written in (the reader's default until it loads).
   const storyLanguage = story?.languageCode ?? 'ro';
-  // "Chapter 3", or "Prologue" for a prologue (CHAPTER-KINDS).
-  const heading = useKindHeading(loaded.kind);
-  const sides = { chapter, story, heading, loaded, panels, publishing };
+  // A book of poems calls its parts poems (board D15); the rest call them chapters.
+  const unit = chapterUnitOf(story?.categorySlug ?? '');
+  // "Chapter 3", "Poem 7", or "Prologue" for a prologue (CHAPTER-KINDS).
+  const heading = useKindHeading(loaded.kind, unit);
+  const sides = { chapter, story, heading, loaded, panels, publishing, unit };
   return (
     <>
       <EditorDocumentTitle chapter={chapter} title={loaded.title} heading={heading} />

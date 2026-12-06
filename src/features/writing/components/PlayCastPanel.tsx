@@ -56,11 +56,9 @@ function CastRow(props: {
       <button
         type="button"
         onClick={props.onOpen}
-        className={`grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 rounded-field px-3 py-2 text-left hover:bg-tint ${props.isSpeaking ? 'bg-tint' : ''}`}
+        className={`grid min-h-11 w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 rounded-field py-2 text-left hover:bg-tint ${props.isSpeaking ? 'bg-tint' : ''}`}
       >
-        <span className="type-meta font-semibold tracking-wide wrap-anywhere text-ink-heading uppercase">
-          {member.name}
-        </span>
+        <span className="type-label wrap-anywhere text-ink-heading">{member.name}</span>
         <span className="row-span-2 type-meta font-semibold text-ink-muted">
           {t('play.lines', { count: props.lines })}
         </span>
@@ -129,20 +127,29 @@ function useCastEditing(editor: Editor | null, cast: PlayCastState) {
   return { openForm, setOpenForm, renamedNote, saveMember, removeMember };
 }
 
-/** The panel's heading with "Add" at its right, and the line under it. */
-function CastHeading({ onAdd }: { onAdd: () => void }) {
+/** The panel's heading in the eyebrow type (board D14: "Cast"). */
+function CastHeading() {
+  const { t } = useEditorTranslation();
+  return (
+    <h2 id="play-cast-heading" className="eyebrow m-0">
+      {t('play.cast.heading')}
+    </h2>
+  );
+}
+
+/** Under the list (board D14): "Add to the cast", then who sees the list. */
+function CastFoot({ onAdd }: { onAdd: () => void }) {
   const { t } = useEditorTranslation();
   return (
     <>
-      <div className="flex items-center justify-between gap-2">
-        <h2 id="play-cast-heading" className="m-0 type-subheading text-ink-heading">
-          {t('play.cast.heading')}
-        </h2>
-        <button type="button" onClick={onAdd} className={buttonClassName({ variant: 'text' })}>
-          <ActionIcon name="plus" />
-          {t('play.cast.add')}
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={onAdd}
+        className={buttonClassName({ variant: 'secondary', size: 'small' }, 'w-full')}
+      >
+        <ActionIcon name="plus" size={16} />
+        {t('play.cast.add')}
+      </button>
       <p className="m-0 type-meta text-ink-muted">{t('play.cast.intro')}</p>
     </>
   );
@@ -168,13 +175,13 @@ export function PlayCastPanel({ editor, cast, caret }: PlayCastPanelProps) {
   return (
     <section
       aria-labelledby="play-cast-heading"
-      className="box-surface flex flex-col gap-2 rounded-card p-6"
+      className="flex flex-col gap-3 rounded-card border border-border bg-editor-paper p-5"
     >
-      <CastHeading onAdd={() => editing.setOpenForm({ kind: 'new' })} />
+      <CastHeading />
       {members.length === 0 && openForm.kind === 'none' && (
         <p className="m-0 type-meta text-ink-muted">{t('play.cast.empty')}</p>
       )}
-      <ul className="m-0 flex list-none flex-col gap-1 p-0">
+      <ul className="m-0 flex list-none flex-col divide-y divide-hairline p-0">
         {members.map((member, index) =>
           index === openIndex ? null : (
             <CastRow
@@ -206,6 +213,7 @@ export function PlayCastPanel({ editor, cast, caret }: PlayCastPanelProps) {
       {cast.problem !== null && (
         <Notice tone="error">{t(`play.cast.problems.${problemKey(cast.problem)}`)}</Notice>
       )}
+      {openForm.kind === 'none' && <CastFoot onAdd={() => editing.setOpenForm({ kind: 'new' })} />}
       <KeysList />
     </section>
   );

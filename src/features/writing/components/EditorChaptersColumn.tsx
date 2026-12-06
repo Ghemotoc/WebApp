@@ -10,6 +10,7 @@
  * NewChapterButton and useWordsToday.
  */
 import { ActionIcon } from '@/components/icons/ActionIcon';
+import { unitContext, type ChapterUnit } from '@/lib/chapter-kinds';
 import { WritingChapterList } from '@/features/atlas/components/WritingChapterList';
 
 import type { SaveState } from '../hooks/useAutosave';
@@ -24,6 +25,8 @@ export interface EditorChaptersColumnProps {
   chapterCode: string;
   /** The save's state: each finished save reads today's words again. */
   saveState: SaveState;
+  /** "poem" in a book of poems (board D15: "Poems", "Add poem"), else "chapter". */
+  unit: ChapterUnit;
 }
 
 /** The yellow Today box: the words written today (kit .edtoday). */
@@ -58,11 +61,12 @@ export function EditorChaptersColumn(props: EditorChaptersColumnProps) {
       <WritingChapterList
         slug={props.storySlug}
         openChapterCode={props.chapterCode}
+        unit={props.unit}
         footer={
           // S1-E17-24: a new chapter from the list is an ordinary draft chapter.
           <NewChapterButton
             slug={props.storySlug}
-            label={t('addChapter')}
+            label={t('addChapter', unitContext(props.unit))}
             icon={<ActionIcon name="plus" size={16} />}
             variant="secondary"
             className="w-full"

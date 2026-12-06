@@ -8,7 +8,7 @@
  *    a typed "M" suggests "Mara" from the cast, Enter takes it and goes to the line, and the save
  *    stores `**Mara:** words`; the Direction button turns a block into a direction;
  * 2. pasted "NAME: words" lines become speeches and a line in brackets a direction;
- * 3. the Characters panel adds a character to the story's cast, and the footer counts lines and
+ * 3. the Cast panel adds a character to the story's cast, and the footer counts lines and
  *    directions;
  * 4. on a phone the cast's names ride above the formatting bar while a name is typed;
  * 5. a break test: another member's forged call can't change this story's cast;
@@ -167,16 +167,15 @@ test.describe('the play editor (LAYOUTS-2)', () => {
     await expect.poll(storedBody).toContain('*(He waves.)*');
   });
 
-  test('the Characters panel adds to the cast, and the foot counts lines and directions', async ({
+  test('the Cast panel adds to the cast, and the foot counts lines and directions', async ({
     browser,
   }) => {
     const page = await openEditor(browser);
-    const panel = page.getByRole('region', { name: 'Characters' });
-    await expect(
-      panel.getByText('For the whole story. Readers see this list at the start of the play.'),
-    ).toBeVisible();
+    // Board D14 (NEWLOOK-7b): "Cast", the rows, then "Add to the cast" and who sees the list.
+    const panel = page.getByRole('region', { name: 'Cast' });
+    await expect(panel.getByText('Readers see the cast on the story page.')).toBeVisible();
     await expect(page.getByText('9 words · 1 line · 1 direction')).toBeVisible();
-    await panel.getByRole('button', { name: 'Add', exact: true }).click();
+    await panel.getByRole('button', { name: 'Add to the cast' }).click();
     // Save stays pressable and says what is missing (design books item 9).
     await panel.getByRole('button', { name: 'Save' }).click();
     await expect(panel.getByText('Write the character’s name.')).toBeVisible();
@@ -222,7 +221,7 @@ test.describe('the play editor (LAYOUTS-2)', () => {
     }
     await context.close();
     await expectLookRulesByDayAndNight(browser, 'adult_writer', editorAddress, (ready) =>
-      expect(ready.getByRole('region', { name: /Characters|Personaje/ })).toBeVisible(),
+      expect(ready.getByRole('region', { name: /^(Cast|Distribuția)$/ })).toBeVisible(),
     );
   });
 });

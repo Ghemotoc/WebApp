@@ -2,9 +2,10 @@
  * PoemPanel: "This poem", the poem's settings beside the paper (LAYOUTS-4; board D15-EditorPoem,
  * the right column from 1024 px; in the plan's sheet below 1024 px).
  *
- * Board values: the box surface; "This poem" in the subheading type; "Alignment" over a two-way
- * choice, Left or Centre (Centre puts every line in the middle and ignores indents); the count
- * line "11 lines · 3 stanzas · 84 words" in the meta type; then, over a hairline, the keys:
+ * Board values (NEWLOOK-7b): a white box like Chapter settings; "This poem" in the eyebrow type;
+ * "Alignment" over the small Left | Centre track (Centre puts every line in the middle and ignores
+ * indents); the count line "11 lines · 3 stanzas · 84 words" sits at the paper's foot from 1024
+ * px (here only in the sheet below that); then, over a hairline, the keys:
  * Enter, Enter twice, Tab, Shift+Enter (and Esc, then Tab, which leaves the text: WCAG 2.1.2).
  * The board's "Line numbers for readers" is marked Later in its note, so it isn't drawn yet.
  * Who uses it: ChapterEditorPage. What it calls: SegmentedControl and poemCounts().
@@ -12,7 +13,7 @@
 import type { Editor } from '@tiptap/react';
 import { useId } from 'react';
 
-import { SegmentedControl } from '@/components/ui/SegmentedControl';
+import { CompactSegments } from '@/components/ui/CompactSegments';
 
 import { poemAlignments, type PoemAlignment } from '../api/chapters';
 import type { PoemAlignmentState } from '../hooks/usePoemAlignment';
@@ -83,13 +84,17 @@ export function PoemPanel({ editor, alignment, wordCount }: PoemPanelProps) {
   return (
     <aside
       aria-labelledby="poem-panel-heading"
-      className="box-surface flex flex-col gap-3 rounded-card p-6"
+      className="flex flex-col gap-3 rounded-card border border-border bg-editor-paper p-5"
     >
-      <h2 id="poem-panel-heading" className="m-0 type-subheading text-ink-heading">
+      <h2 id="poem-panel-heading" className="eyebrow m-0">
         {t('poem.panelTitle')}
       </h2>
-      <div aria-busy={alignment.isSaving}>
-        <SegmentedControl<PoemAlignment>
+      {/* Board D15: "Alignment" in the label type over the small Left | Centre track. */}
+      <div className="flex flex-col items-start gap-2" aria-busy={alignment.isSaving}>
+        <span aria-hidden="true" className="type-label text-ink-heading">
+          {t('poem.alignment')}
+        </span>
+        <CompactSegments<PoemAlignment>
           legend={t('poem.alignment')}
           name={`poem-alignment-${name}`}
           options={options}
@@ -97,7 +102,10 @@ export function PoemPanel({ editor, alignment, wordCount }: PoemPanelProps) {
           onChange={alignment.change}
         />
       </div>
-      <PoemCountLine editor={editor} wordCount={wordCount} />
+      {/* The counts sit at the paper's foot from 1024 px; the sheet below shows them here. */}
+      <div className="lg:hidden">
+        <PoemCountLine editor={editor} wordCount={wordCount} />
+      </div>
       <PoemKeysList />
     </aside>
   );

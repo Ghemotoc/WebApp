@@ -583,6 +583,7 @@
     "nearLimit": "This chapter is close to the most one chapter can hold. Think about splitting it into two.",
     "focusMode": "Focus mode",
     "listHeading": "Chapters",
+    "listHeading_poem": "Poems",
     "listLabel": "Chapters of this story",
     "untitled": "Untitled",
     "appearsIn": {
@@ -605,6 +606,7 @@
     "close": "Close the plan",
     "rowKinds": {
       "chapter": "{{number}}",
+      "chapter_poem": "Poem {{number}}",
       "prologue": "Prologue",
       "interlude": "Interlude",
       "epilogue": "Epilogue"

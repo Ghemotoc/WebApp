@@ -381,9 +381,9 @@
     "directions_few": "{{count}} indicații",
     "directions_other": "{{count}} de indicații",
     "cast": {
-      "heading": "Personaje",
-      "add": "Adaugă",
-      "intro": "Pentru toată povestea. Cititorii văd lista la începutul piesei.",
+      "heading": "Distribuția",
+      "add": "Adaugă în distribuție",
+      "intro": "Cititorii văd distribuția pe pagina poveștii.",
       "empty": "Încă nu sunt personaje. Adaugă-le aici sau scrie în text un nume urmat de două puncte.",
       "newHeading": "Personaj nou",
       "changeHeading": "Schimbă {{name}}",
@@ -499,5 +499,6 @@
     "words_one": "{{formatted}} cuvânt",
     "words_few": "{{formatted}} cuvinte",
     "words_other": "{{formatted}} de cuvinte"
-  }
+  },
+  "addChapter_poem": "Adaugă o poezie"
 }

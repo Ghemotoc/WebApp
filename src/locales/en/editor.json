@@ -381,9 +381,9 @@
     "directions_few": "{{count}} directions",
     "directions_other": "{{count}} directions",
     "cast": {
-      "heading": "Characters",
-      "add": "Add",
-      "intro": "For the whole story. Readers see this list at the start of the play.",
+      "heading": "Cast",
+      "add": "Add to the cast",
+      "intro": "Readers see the cast on the story page.",
       "empty": "No characters yet. Add them here, or type a name and a colon in the text.",
       "newHeading": "New character",
       "changeHeading": "Change {{name}}",
@@ -499,5 +499,6 @@
     "words_one": "{{formatted}} word",
     "words_few": "{{formatted}} words",
     "words_other": "{{formatted}} words"
-  }
+  },
+  "addChapter_poem": "Add poem"
 }

@@ -18,6 +18,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 
+import { unitContext, type ChapterUnit } from '@/lib/chapter-kinds';
 import { cn } from '@/lib/utils';
 
 import type { ChapterProgress } from '../api/chapterPlans';
@@ -31,6 +32,8 @@ export interface WritingChapterListProps {
   openChapterCode: string;
   /** What sits under the list (Add chapter), from the writing feature. */
   footer: ReactNode;
+  /** "poem" in a book of poems (board D15: "Poems", "Poem 7 · Radiator hymn"), else "chapter". */
+  unit?: ChapterUnit;
 }
 
 /**
@@ -39,8 +42,10 @@ export interface WritingChapterListProps {
  *
  * @returns the tag's key in atlas.json, or null
  */
-function rowTagKey(chapter: ChapterProgress, isOpen: boolean): string | null {
-  if (chapter.layout === 'play' || chapter.layout === 'poem') {
+function rowTagKey(chapter: ChapterProgress, isOpen: boolean, unit: ChapterUnit): string | null {
+  // In a book of poems every part is a poem, so only a play stands out (board D15).
+  const isPoemOfAPoemBook = chapter.layout === 'poem' && unit === 'poem';
+  if ((chapter.layout === 'play' || chapter.layout === 'poem') && !isPoemOfAPoemBook) {
     return `chapterPlan.rowTags.${chapter.layout}`;
   }
   if (chapter.status === 'draft' && !isOpen) return 'chapterPlan.rowTags.draft';
@@ -64,9 +69,11 @@ function ChapterLine({
   chapter,
   number,
   isOpen,
+  unit,
 }: {
   slug: string;
   chapter: ChapterProgress;
+  unit: ChapterUnit;
   /** Its number among the story's chapters of the type "chapter" (lib/boardColumns.ts). */
   number: number | undefined;
   isOpen: boolean;
@@ -78,6 +85,7 @@ function ChapterLine({
   const lead = t(`chapterPlan.rowKinds.${chapter.kind}`, {
     number: number ?? chapter.position,
     defaultValue: String(number ?? chapter.position),
+    ...unitContext(unit),
   });
   // Step 2: the words against the target, only for a chapter that has one (S1-E17-26).
   const wordsLine =
@@ -87,7 +95,7 @@ function ChapterLine({
           words: numbers.format(chapter.wordCount),
           target: numbers.format(chapter.wordTarget),
         });
-  const tagKey = rowTagKey(chapter, isOpen);
+  const tagKey = rowTagKey(chapter, isOpen, unit);
   return (
     <li>
       <Link
@@ -119,14 +127,19 @@ function ChapterLine({
  *
  * @returns the labelled navigation with every chapter and the footer
  */
-export function WritingChapterList({ slug, openChapterCode, footer }: WritingChapterListProps) {
+export function WritingChapterList({
+  slug,
+  openChapterCode,
+  footer,
+  unit = 'chapter',
+}: WritingChapterListProps) {
   const { t } = useAtlasTranslation();
   const { chapters } = useChapterProgress(slug);
   // Only chapters of the type "chapter" are numbered, as on the storyline board (S1-E17-19).
   const numbers = chapterNumbers(chapters ?? []);
   return (
     <nav aria-label={t('chapterPlan.listLabel')} className="flex min-w-0 flex-col">
-      <h2 className="eyebrow m-0">{t('chapterPlan.listHeading')}</h2>
+      <h2 className="eyebrow m-0">{t('chapterPlan.listHeading', unitContext(unit))}</h2>
       <ol className="m-0 mt-2 mb-3 flex list-none flex-col p-0">
         {(chapters ?? []).map((chapter) => (
           <ChapterLine
@@ -135,6 +148,7 @@ export function WritingChapterList({ slug, openChapterCode, footer }: WritingCha
             chapter={chapter}
             number={numbers.get(chapter.code)}
             isOpen={chapter.code === openChapterCode}
+            unit={unit}
           />
         ))}
       </ol>
