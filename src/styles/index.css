@@ -2029,26 +2029,26 @@ html:has(.tmc-chapter-bar) {
   text-align: start;
   overflow-wrap: anywhere;
 }
-/* LAYOUTS-4 (board B17-ReaderPoem): a long line wraps under a 4 em hanging indent (3 em on
-   phones), and an indented line's steps (lib/poemStanzas.ts, `tmc-poem-indent-1` to 4) are 1.5 em
-   each (1.2 em on phones), so the wrapped part still sits under the line's own start. */
+/* LAYOUTS-4 (board B17-ReaderPoem): a long line wraps under a 1.4 em hanging indent (the new
+   look's kit .ln, NEWLOOK-5b; it was 4 em), and an indented line's steps (lib/poemStanzas.ts,
+   `tmc-poem-indent-1` to 4) are 1.5 em each (1.2 em on phones), so the wrapped part still sits
+   under the line's own start. */
 .tmc-chapter-text.tmc-poem {
   --poem-step: 1.5em;
-  --poem-hang: 4em;
+  --poem-hang: 1.4em;
 }
 @media (max-width: 599px) {
   .tmc-chapter-text.tmc-poem {
     --poem-step: 1.2em;
-    --poem-hang: 3em;
   }
 }
 .tmc-chapter-text .tmc-poem-line {
   display: block;
   min-height: 1lh;
   padding-inline-start: calc(
-    var(--poem-indent, 0) * var(--poem-step, 1.5em) + var(--poem-hang, 4em)
+    var(--poem-indent, 0) * var(--poem-step, 1.5em) + var(--poem-hang, 1.4em)
   );
-  text-indent: calc(-1 * var(--poem-hang, 4em));
+  text-indent: calc(-1 * var(--poem-hang, 1.4em));
 }
 .tmc-poem-line.tmc-poem-indent-1 {
   --poem-indent: 1;
@@ -2061,6 +2061,30 @@ html:has(.tmc-chapter-bar) {
 }
 .tmc-poem-line.tmc-poem-indent-4 {
   --poem-indent: 4;
+}
+/* Every fifth line's number in the margin (board B17, the kit's .ln[data-n]): Inter 12 px, muted,
+   right-aligned in a 28 px box that ends 16 px before the line (lib/poemStanzas.ts marks the
+   lines). It is an inline box at the line's start whose margins take back its own width, so it
+   sits on the line's baseline and moves no word. The empty alt text after the slash keeps the
+   number out of what a screen reader reads. */
+.tmc-chapter-text .tmc-poem-line[data-line-number]::before {
+  content: attr(data-line-number) / '';
+  display: inline-block;
+  width: 28px;
+  margin-inline: -44px 16px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  text-align: end;
+  text-indent: 0;
+  color: var(--meta);
+}
+@media (max-width: 599px) {
+  .tmc-chapter-text .tmc-poem-line[data-line-number]::before {
+    width: 24px;
+    margin-inline: -32px 8px;
+  }
 }
 /* The poem column is narrower than prose's 66 characters (board B17's note). */
 .tmc-chapter-text--reader.tmc-poem p {

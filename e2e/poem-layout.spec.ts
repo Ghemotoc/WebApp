@@ -179,7 +179,8 @@ test.describe('poem layout (LAYOUTS-4)', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const indented = page.locator('.tmc-poem-line.tmc-poem-indent-1');
     await expect(indented).toHaveText('and every Thursday I count it:');
-    // One step (1.5 em) plus the 4 em hang, pulled back by the hang on the first line.
+    // One step (1.5 em) plus the 1.4 em hang (board B17, NEWLOOK-5b), pulled back by the hang on
+    // the first line.
     const box = await indented.evaluate((line) => {
       const computed = getComputedStyle(line);
       const em = Number.parseFloat(computed.fontSize);
@@ -188,8 +189,8 @@ test.describe('poem layout (LAYOUTS-4)', () => {
         textIndent: Number.parseFloat(computed.textIndent) / em,
       };
     });
-    expect(box.padding).toBeCloseTo(5.5, 1);
-    expect(box.textIndent).toBeCloseTo(-4, 1);
+    expect(box.padding).toBeCloseTo(2.9, 1);
+    expect(box.textIndent).toBeCloseTo(-1.4, 1);
     await page.context().close();
   });
 
