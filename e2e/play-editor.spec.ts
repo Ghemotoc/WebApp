@@ -94,7 +94,9 @@ async function caretIsAtEndOfLine(page: Page): Promise<boolean> {
     const selection = window.getSelection();
     if (selection === null || !selection.isCollapsed || selection.anchorNode === null) return false;
     const node = selection.anchorNode;
-    const block = (node instanceof Element ? node : node.parentElement)?.closest('[data-play-line]');
+    const block = (node instanceof Element ? node : node.parentElement)?.closest(
+      '[data-play-line]',
+    );
     if (!block) return false;
     // Measure the text from the caret to the end of the line: none left means the caret is last.
     const rest = document.createRange();
