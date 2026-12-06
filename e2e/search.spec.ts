@@ -123,7 +123,8 @@ test.describe('search (S1-E5-04)', () => {
     // Board A08: the filters apply at once, and the address keeps them.
     await page.getByRole('radio', { name: 'Most read' }).check();
     await expect(page).toHaveURL(/sort=popular/);
-    await expect(page.getByText('Sorted by Most read')).toBeVisible();
+    // The drop-down at the right of the heading follows the radios (NEWLOOK-4c, board A08).
+    await expect(page.getByRole('combobox', { name: 'Sort by' })).toHaveValue('popular');
   });
 
   test('Rating and Length narrow the list, and a visitor asking for 16+ gets nothing', async ({
@@ -179,10 +180,10 @@ test.describe('search (S1-E5-04)', () => {
   test('before a search, the Spaces chip makes the search open on the Spaces tab', async ({
     page,
   }) => {
-    // Board A07: the four chips sit under the field, Stories chosen first.
+    // Board A07: the four chips sit under the field, none chosen until the member picks one.
     await page.goto('/search');
     const scope = page.getByRole('radiogroup', { name: 'Search in' });
-    await expect(scope.getByRole('radio', { name: 'Stories' })).toBeChecked();
+    await expect(scope.getByRole('radio', { name: 'Stories' })).not.toBeChecked();
     await scope.getByRole('radio', { name: 'Spaces' }).click();
     await expect(page).toHaveURL(/\/search\?in=spaces$/);
     // The router writes the address before the page draws the new choice, so wait for the chip:

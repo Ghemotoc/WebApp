@@ -69,7 +69,7 @@ export function SearchFilterFields({ request, onChange }: SearchFilterFieldsProp
       {filtersOn(request) > 0 && (
         <Button
           variant="text"
-          className="self-start"
+          className="self-center"
           onClick={() =>
             onChange({
               ...request,

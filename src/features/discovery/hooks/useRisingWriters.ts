@@ -2,7 +2,7 @@
  * useRisingWriters: New and rising writers, for Read's "New and rising writers" cards
  * (story S1-E5-11, bundle LOOK-4c; board A04, NEWLOOK-4) and Search's list.
  *
- * Who calls it: components/RisingWritersCards.tsx and RisingWritersList.tsx. What it calls: api/risingWriters.ts →
+ * Who calls it: components/RisingWritersCards.tsx and the Search page (WriterSideBox). What it calls: api/risingWriters.ts →
  * rising_writers(). What each person sees differs (blocks, themselves, ratings), so the cache key
  * names the reader. Settings › Privacy reads it again after "Suggest me" changes.
  */

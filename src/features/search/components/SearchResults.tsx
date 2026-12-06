@@ -2,22 +2,23 @@
  * SearchResults: what a search found, under the search field (story S1-E5-04; user story 1.8,
  * board A08-SearchResults).
  *
- * Tabs, each with its count: Stories, Writers, Together and Spaces, as board A08 draws them; the
- * open tab sits on the white bubble (SegmentedControl) and lives in the address (?in=), so Back
- * and a shared link keep it. Stories: the filters column and the rows (SearchStoriesTab).
+ * Tabs, each with its count: Stories, Writers, Together and Spaces, as board A08 draws them: the
+ * 36 px chips (ChoiceChips; the open one in Revolver with a tick, NEWLOOK-4c), 16 px under the
+ * field. The open tab lives in the address (?in=), so Back and a shared link keep it. Stories: the filters column and the rows (SearchStoriesTab).
  * Writers: avatar, pen name, what they write and Follow. Together: threads and posts with their
  * forum. Spaces: the spaces whose name or description holds the term (search_spaces()). The
  * database leaves out what this reader may not see (ratings, age groups, classes, blocks,
- * moderation), so the page adds no rules; the safety line says so.
+ * moderation), so the page adds no rules; the filter column says ratings above the reader's age
+ * never show.
  * Who uses it: SearchPage. What it calls: useStoryList(), useFoundWritersList(),
  * useForumSearch() and useFoundSpaces().
  */
-import { useId, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
-import { SegmentedControl } from '@/components/ui/SegmentedControl';
+import { ChoiceChips } from '@/components/ui/ChoiceChips';
 import type { ListRequest } from '@/features/discovery/api/storyLists';
 import { useStoryList } from '@/features/discovery/hooks/useStoryList';
 import { ForumSearchResultRow } from '@/features/forums/components/ForumSearchResultRow';
@@ -64,7 +65,12 @@ function MoreRows({ label, hasMore, isLoadingMore, onMore, children, emptyText }
         {children}
       </ul>
       {hasMore && (
-        <Button variant="secondary" className="w-full" disabled={isLoadingMore} onClick={onMore}>
+        <Button
+          variant="secondary"
+          className="self-center"
+          disabled={isLoadingMore}
+          onClick={onMore}
+        >
           {t('stories.showMore')}
         </Button>
       )}
@@ -177,7 +183,6 @@ function useSearchTabs(term: string, request: ListRequest) {
  */
 export function SearchResults({ term }: { term: string }) {
   const { t } = useSearchTranslation();
-  const name = useId();
   const [params, setParams] = useSearchParams();
   const tab = tabFrom(params);
   const request = storiesRequest(term, params);
@@ -192,17 +197,19 @@ export function SearchResults({ term }: { term: string }) {
   const changeStories = (next: ListRequest) => setParams(paramsFor(next, tab), { replace: true });
   const chooseTab = (next: SearchTab) => setParams(paramsForTab(params, next), { replace: true });
   return (
-    <div className="flex flex-col gap-8">
-      <SegmentedControl
-        legend={t('tabs.label')}
-        isLegendVisible={false}
-        name={name}
+    <div className="flex flex-col gap-12">
+      {/* Board A08: the tabs are the chips the page showed before the search, with their counts. */}
+      <ChoiceChips
+        label={t('tabs.label')}
         options={searchTabs.map((value) => ({
           value,
           label: `${t(`tabs.${value}`)} ${counts[value]}`.trim(),
         }))}
         value={tab}
-        onChange={chooseTab}
+        onChange={(picked) => {
+          const chosen = searchTabs.find((each) => each === picked);
+          if (chosen !== undefined) chooseTab(chosen);
+        }}
       />
       {tab === 'stories' && (
         <SearchStoriesTab
@@ -215,7 +222,6 @@ export function SearchResults({ term }: { term: string }) {
       {tab === 'writers' && <WritersTab term={term} list={lists.writers} />}
       {tab === 'together' && <TogetherTab term={term} list={lists.together} />}
       {tab === 'spaces' && <SpacesTab term={term} list={lists.spaces} />}
-      <p className="m-0 type-meta text-ink-muted">{t('groups.safetyNote')}</p>
     </div>
   );
 }
