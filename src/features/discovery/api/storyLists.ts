@@ -229,8 +229,8 @@ export interface ListedStory {
   chapterCount: number;
   lastChapterPublishedAt: string | null;
   /**
-   * The story's public reads total, on a search's rows only (story_list_row_extras(); user story
-   * 1.8, board A08); null on other lists.
+   * The story's public reads total, on every list's rows (story_list_row_extras(); user story 1.8,
+   * board A08; every list since NEWLOOK-4a, board A04); null on cards built elsewhere.
    */
   reads?: number | null;
   /** The writer chose "In the app only" and it applies now: the card's label (GAPS-15, Q4). */
@@ -284,7 +284,7 @@ export interface ListedStoryRow {
   };
   chapter_count: number;
   last_chapter_published_at: string | null;
-  /** A search's rows only: the story's public reads total (user story 1.8, board A08). */
+  /** Every list's rows (NEWLOOK-4a): the story's public reads total (user story 1.8, board A08). */
   reads?: number;
   /** GAPS-15 (story_card_json()); missing from functions that build their own cards. */
   app_only?: boolean;

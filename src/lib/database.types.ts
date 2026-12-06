@@ -20831,6 +20831,7 @@ export type Database = {
         Args: { name: string; target_space_id: string };
         Returns: undefined;
       };
+      writer_card_extras: { Args: { person_id: string }; Returns: Json };
       writer_chapter_insights: {
         Args: { chapter_code: string; story_slug: string };
         Returns: Json;
