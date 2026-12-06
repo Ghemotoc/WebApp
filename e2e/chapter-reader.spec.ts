@@ -189,7 +189,7 @@ test.describe('chapter reader (S1-E4-01a)', () => {
       'href',
       `/s/${slug}`,
     );
-    await expect(about.getByText(/2 chapters · .* words so far · Ongoing/)).toBeVisible();
+    await expect(about.getByText(/2 chapters · .* words · Ongoing/)).toBeVisible();
     // The writer's part: the pen name opens the profile, and a reader can follow.
     await expect(about.getByRole('link', { name: 'Lia Scrie' })).toHaveAttribute('href', /^\/u\//);
     await expect(about.getByRole('button', { name: /Follow/ })).toBeVisible();
