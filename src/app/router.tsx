@@ -918,6 +918,16 @@ const writeRoutes: RouteObject[] = [
       return { Component: ChapterReaderPage };
     },
   },
+  // The Classics page (NEWLOOK-4e, board A18): the hero with a passage, the language chips and
+  // the classics shelves. The full list with its filters stays at /discover/all/classics.
+  {
+    path: '/classics',
+    HydrateFallback: () => null,
+    lazy: async () => {
+      const { ClassicsPage } = await import('@/features/discovery/components/ClassicsPage');
+      return { Component: ClassicsPage };
+    },
+  },
   // Discover (S1-E5-01) and every list's See all page (S1-E5-09): the Discover shelves, a
   // category, a tag, someone's library and a search share one page; the address decides the list.
   {

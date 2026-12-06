@@ -2,7 +2,8 @@
  * useLandingPassage: the passage beside the landing's title, and "Another passage" (NEWLOOK-3b,
  * board A02).
  *
- * Who calls it: LandingPassagePanel. What it calls: api/landingPassage.ts. The passage changes
+ * Who calls it: LandingPassagePanel, and the Classics page's passage card (board A18, NEWLOOK-4e),
+ * which asks for the language its chips picked. What it calls: api/landingPassage.ts. The passage changes
  * only when the visitor asks for another or opens the page again (Robert, 3 Dec 2026: the hero
  * passage is random per visit and changes only on refresh), so it is never refetched on its own.
  */
@@ -27,11 +28,13 @@ export interface LandingPassageState {
 /**
  * Follows the passage shown now.
  *
+ * @param wantedLanguage - the language of the classic to quote ('ro', 'en', …); left out, the
+ *   interface language
  * @returns the passage, whether it is loading, and showAnother()
  */
-export function useLandingPassage(): LandingPassageState {
+export function useLandingPassage(wantedLanguage?: string): LandingPassageState {
   const { i18n } = useTranslation();
-  const language = i18n.resolvedLanguage ?? 'en';
+  const language = wantedLanguage ?? i18n.resolvedLanguage ?? 'en';
   // Step 1: which passage this is (0 for the first); each press of "Another passage" adds one,
   // and remembers the story shown, so the next one comes from elsewhere.
   const [turn, setTurn] = useState(0);

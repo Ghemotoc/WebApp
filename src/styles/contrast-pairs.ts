@@ -61,6 +61,30 @@ const textPairs: ContrastPair[] = [
     usedFor: 'footer words and links',
   },
   {
+    foreground: 'band-text',
+    background: 'hero-deep',
+    minimumRatio: 4.5,
+    usedFor: 'words on the Classics page’s dark hero band (NEWLOOK-4e)',
+  },
+  {
+    foreground: 'story-ink',
+    background: 'hero-card',
+    minimumRatio: 4.5,
+    usedFor: 'the passage on the Classics page’s card (NEWLOOK-4e)',
+  },
+  {
+    foreground: 'meta',
+    background: 'hero-card',
+    minimumRatio: 4.5,
+    usedFor: 'where the Classics page’s passage comes from',
+  },
+  {
+    foreground: 'link',
+    background: 'hero-card',
+    minimumRatio: 4.5,
+    usedFor: 'Read from here on the Classics page’s passage card',
+  },
+  {
     foreground: 'bug-tab-ink',
     background: 'paper',
     minimumRatio: 4.5,

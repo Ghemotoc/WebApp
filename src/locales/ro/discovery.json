@@ -228,5 +228,53 @@
   "topicTags": {
     "top": "Etichete din acest gen",
     "related": "Înrudite"
+  },
+  "classicsPage": {
+    "documentTitle": "Clasici · {{productName}}",
+    "kicker": "Clasici",
+    "title_one": "{{formatted}} carte, gratuită și completă",
+    "title_few": "{{formatted}} cărți, gratuite și complete",
+    "title_other": "{{formatted}} de cărți, gratuite și complete",
+    "titleNoCount": "Cărți gratuite și complete",
+    "lead": "Fiecare cuvânt verificat cu sursa. Fiecare carte spune de unde provine și sub ce licență.",
+    "howLink": "Cum alegem și verificăm clasicii",
+    "passageLabel": "Un fragment din clasici",
+    "readFromHere": "Citește de aici",
+    "readFromHereLabel": "Citește de aici: {{title}}",
+    "anotherPassage": "Alt fragment",
+    "languageGroup": "Limba clasicilor",
+    "language": {
+      "ro": "Română",
+      "en": "Engleză",
+      "world": "Universali, traduși"
+    },
+    "searchLink": "Caută în clasici",
+    "shelf": {
+      "ro": "Clasici români",
+      "en": "Clasici englezi",
+      "world": "Clasici universali",
+      "poems": "Poezii",
+      "plays": "Piese de teatru",
+      "short": "Scurte și complete"
+    },
+    "steps": {
+      "heading": "Cum ajunge aici un clasic",
+      "found": {
+        "title": "Găsit într-o sursă publică",
+        "body": "Wikisource, Project Gutenberg sau o bibliotecă națională, și doar când autorul a murit în 1955 sau mai devreme, iar cartea a apărut înainte de 1931."
+      },
+      "checked": {
+        "title": "Verificat cuvânt cu cuvânt",
+        "body": "Fiecare rând, cu sursa. Se schimbă doar așezarea: capitolele, paragrafele și aspectul de citire."
+      },
+      "credited": {
+        "title": "Cu sursa numită",
+        "body": "Fiecare carte își numește sursa și licența, cu linkuri. Câteva sunt ascunse în țările unde au încă drepturi de autor."
+      }
+    },
+    "endTitle": "Acestea sunt toate rafturile",
+    "endMore": "Mai multe în",
+    "endSearch": "Căutare",
+    "endRest": "și pe pagina fiecărui gen."
   }
 }

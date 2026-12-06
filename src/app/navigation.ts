@@ -87,7 +87,7 @@ export const visitorMenus: NavigationMenu[] = [
     labelKey: 'nav.read',
     links: [
       { href: '/discover', labelKey: 'nav.menu.discover' },
-      { href: '/discover/all/classics', labelKey: 'nav.menu.classics' },
+      { href: '/classics', labelKey: 'nav.menu.classics' },
       { href: '/discover/c/poetry', labelKey: 'nav.menu.poetry' },
     ],
   },
@@ -137,7 +137,7 @@ export const footerColumns: FooterColumn[] = [
     titleKey: 'shell.footer.read',
     links: [
       { href: '/discover', labelKey: 'shell.footer.discover' },
-      { href: '/discover/all/classics', labelKey: 'shell.footer.classics' },
+      { href: '/classics', labelKey: 'shell.footer.classics' },
       { href: '/discover/c/poetry', labelKey: 'shell.footer.poetry' },
       { href: '/guides', labelKey: 'shell.footer.guides' },
     ],
