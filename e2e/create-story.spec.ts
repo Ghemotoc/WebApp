@@ -167,12 +167,11 @@ test.describe('create a story (S1-E3-01)', () => {
     await page.goto('/write');
     const card = page.getByRole('article', { name: longTitle });
     await expect(card).toBeVisible();
-    // The card's meta line names the category; tags live on the story page and in settings
-    // since board D01 (user story 5.1), and the one tag is checked in the database below.
-    await expect(card.getByText('Fiction', { exact: true })).toBeVisible();
-    await expect(
-      card.getByText('Only you can see this story until you publish its first chapter.'),
-    ).toBeVisible();
+    // Board D01: a story with nothing out says only that, "Only you · nothing published yet";
+    // the category, tags and rating live on the story page and in settings, and the database
+    // checks below cover them.
+    await expect(card.getByText('Only you', { exact: true })).toBeVisible();
+    await expect(card.getByText('nothing published yet', { exact: true })).toBeVisible();
 
     // In the database: owned by adult_writer's user ID, with the chosen cover, one tag and
     // Romania in "Set in".

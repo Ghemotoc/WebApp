@@ -77,10 +77,10 @@ test.describe('Write with no story yet (board D04)', () => {
     );
     // The box's New story is the only one, and the header has no buttons.
     await expect(main.getByRole('link', { name: 'New story' })).toHaveCount(1);
-    await expect(main.getByRole('link', { name: 'Continue draft' })).toHaveCount(0);
+    await expect(main.getByRole('link', { name: /^Continue chapter/ })).toHaveCount(0);
     // No reader numbers, followers graph or tables before the first chapter.
     await expect(main.getByRole('region', { name: 'How readers respond' })).toHaveCount(0);
-    await expect(main.getByRole('heading', { name: /followers?$/ })).toHaveCount(0);
+    await expect(main.getByRole('heading', { name: 'Followers over time' })).toHaveCount(0);
     await expect(main.getByRole('heading', { name: 'Story by story' })).toHaveCount(0);
     // Join a class lives in the footer, not in the page.
     await expect(main.getByText('Join a class')).toHaveCount(0);
@@ -133,7 +133,7 @@ test.describe('Write with no story yet (board D04)', () => {
     await expect(main.getByRole('heading', { name: 'Story by story' })).toBeVisible();
     await expect(main.getByRole('heading', { name: 'Not published yet' })).toBeVisible();
     await expect(main.getByRole('region', { name: 'How readers respond' })).toHaveCount(0);
-    await expect(main.getByRole('heading', { name: 'Latest comments' })).toHaveCount(0);
+    await expect(main.getByRole('heading', { name: 'Latest notes and comments' })).toHaveCount(0);
     await expect(main.getByRole('region', { name: 'No stories yet' })).toHaveCount(0);
     cleanUp();
   });

@@ -18,6 +18,7 @@ import { expect, test } from './support/test';
 import { checkScreen, screenWidths, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
+import { openStorySettingsFromWriting } from './support/writingRows';
 
 /** The seed story's address. */
 const slug = 'statia-meteo-seed01';
@@ -60,10 +61,7 @@ async function openAs(browser: Browser, persona: SignInPersonaName | null, path:
  */
 async function chooseWhoCanRead(browser: Browser, choice: 'Unlisted' | 'Private') {
   const page = await openAs(browser, 'adult_writer', '/write');
-  await page
-    .getByRole('article', { name: 'Stația meteo' })
-    .getByRole('link', { name: 'Story settings' })
-    .click();
+  await openStorySettingsFromWriting(page, 'Stația meteo');
   // Board D07: "Who can read this story?" holds Visibility as three radio rows.
   const group = page.getByRole('group', { name: 'Visibility' });
   await group.getByRole('radio', { name: choice, exact: true }).click();

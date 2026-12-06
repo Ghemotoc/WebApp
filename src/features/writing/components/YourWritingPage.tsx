@@ -1,225 +1,42 @@
 /**
- * YourWritingPage: "Writing", the writer's own stories, screen 4.1's lower half (story
- * S1-E3-01; design/boards/WriterDashboard.dc.html).
+ * YourWritingPage: "Writing", the writer's own stories and how readers respond (stories S1-E3-01,
+ * S1-E3-05 and S1-E3-07; board D01, NEWLOOK-7a; user story 5.1).
  *
- * Who shows it: the router, at /write; the top bar's "Write" button leads here.
- * What it shows: the header with "New story", then "Story by story" with one WriterStoryCard
- * per live story (filtered by Ongoing or Completed, S1-E3-05), or an empty state, and "Recently
- * deleted" with undo when a story was deleted in the last 30 days (S1-E3-05). Once the writer has
- * a story, the writer dashboard (S1-E3-07) joins it: "Continue draft" in the header, the tiles,
- * followers chart and drafts list above the stories (WriterDashboardTop), a numbers table in each
- * story card and "Latest comments" below. Between the two sits "Lines and stops"
- * (ChapterInsights, bundle IDEAS-1 part d): one chapter's most-loved lines and where readers stop.
- * Board D01 (user story 5.1) adds "Story Atlas" to the header and two adverts (PageAdSlot, page
- * write): one after the followers chart and one after the comments.
- * Board D04 (user story 5.4): a member with no story sees WriteEmptyState instead (New story as
- * the one main button, the Atlas and the first-story guides), with no buttons in the header. The
- * reader figures, the followers graph and the comment and line tables wait until a chapter is
- * out, so nothing shows a row of zeros; the drafts list shows from the first story.
- * What it calls: useMyStories (stories through stories_select_own) and useWriterDashboard
- * (writer_dashboard()). After creating a story, NewStoryPage lands here with a "saved" notice
- * (router state).
- * Simplified look (bundle CALM-7c, board simplified/New-Write; board D01): the display title with
- * the line under it and, under them, "Continue draft" (the page's one main button), "New story"
- * and "Story Atlas" (quiet);
- * "How readers respond" is the one glass hero; sections have plain headings, no eyebrows, no cards
- * and no info pills.
+ * Who shows it: the router, at /write; the top bar's "Write" leads here.
+ * What it shows, top to bottom, as board D01 draws it:
+ * - WritingHeader: "Writing", the lead line and Continue chapter N, New story and Story Atlas;
+ * - WriterDashboardTop: "How readers respond" (the sky card), then "Followers over time" beside
+ *   "Not published yet", then the first advert;
+ * - StoryByStory: the stories as rows, the first one with a chapter out open with its table;
+ * - "Lines readers loved" beside "Latest notes and comments", then the second advert;
+ * - RecentlyDeleted, when a story was deleted in the last 30 days.
+ * Board D04 (user story 5.4): a member with no story sees WriteEmptyState instead, with only the
+ * title above it. The reader figures, the followers chart and the lower boxes wait until a chapter
+ * is out, so nothing shows a row of zeros; the drafts box shows from the first story.
+ * What it calls: useMyStories (stories_select_own) and useWriterDashboard (writer_dashboard()).
+ * After creating a story, NewStoryPage lands here with a "saved" notice (router state).
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router';
+import { useLocation } from 'react-router';
 
-import { automaticCoverFor, designsForRow } from '@/components/covers/automaticCover';
-import { ActionIcon } from '@/components/icons/ActionIcon';
-import { buttonClassName } from '@/components/ui/buttonStyles';
-import { EmptyState } from '@/components/ui/EmptyState';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
-import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 
 import type { DashboardChapter, DashboardPeriod, WriterDashboard } from '../api/dashboard';
 import type { MyStory } from '../api/stories';
 import { useMyStories } from '../hooks/useMyStories';
 import { useWriterDashboard } from '../hooks/useWriterDashboard';
-import { allTimeCommentCount, waitingChapters } from '../lib/dashboardChapters';
+import { liveStoriesFor } from '../lib/liveStories';
 
-import { ChapterInsights } from './ChapterInsights';
 import { LatestComments } from './LatestComments';
+import { LinesReadersLoved } from './LinesReadersLoved';
 import { RecentlyDeleted } from './RecentlyDeleted';
+import { StoryByStory } from './StoryByStory';
 import { WriteEmptyState } from './WriteEmptyState';
 import { WriterDashboardTop } from './WriterDashboardTop';
-import { WriterStoryCard } from './WriterStoryCard';
-
-/** The status filter's choices: everything, Ongoing or Completed (S1-E3-05). */
-type StatusFilter = 'all' | 'ongoing' | 'completed';
-
-/**
- * The live stories that match the filter.
- *
- * @param stories - every story the writer has, deleted ones included
- * @param filter - the chosen status
- * @returns the stories to list
- */
-function liveStoriesFor(stories: MyStory[], filter: StatusFilter): MyStory[] {
-  return stories.filter(
-    (story) => story.deletedAt === null && (filter === 'all' || story.completionStatus === filter),
-  );
-}
-
-/** The board's "Continue draft", the page's one main button: the most recent draft's editor. */
-function ContinueDraftLink({ chapters }: { chapters: DashboardChapter[] }) {
-  const { t } = useTranslation('writing');
-  const latest = waitingChapters(chapters).find((chapter) => chapter.status === 'draft');
-  if (latest === undefined) return null;
-  return (
-    <Link
-      to={`/write/s/${latest.storySlug}/c/${latest.chapterCode}`}
-      className={buttonClassName({ variant: 'primary' })}
-    >
-      {t('dashboard.continueDraft')}
-    </Link>
-  );
-}
-
-/**
- * The "New story" link: a quiet button with a plus beside "Continue draft" (board D01). With no
- * story yet it is the empty state's main button instead (WriteEmptyState, board D04).
- */
-function NewStoryLink({ label }: { label: string }) {
-  return (
-    <Link to="/write/new" className={buttonClassName({ variant: 'secondary' })}>
-      <ActionIcon name="plus" />
-      {label}
-    </Link>
-  );
-}
-
-/** "Story Atlas", the quiet button with the map that opens the writer's Atlas (board D01). */
-function StoryAtlasLink() {
-  const { t } = useTranslation('writing');
-  return (
-    <Link to="/plan" className={buttonClassName({ variant: 'secondary' })}>
-      <ActionIcon name="map" />
-      {t('storyCard.atlas')}
-    </Link>
-  );
-}
-
-/**
- * The Ongoing / Completed filter ("Readers can filter by it"; the writer can too), drawn as the
- * Write board's glass switch (SegmentedControl, bundle G9 WRITING, part b).
- */
-function StatusFilterSwitch({
-  value,
-  onChange,
-}: {
-  value: StatusFilter;
-  onChange: (value: StatusFilter) => void;
-}) {
-  const { t } = useTranslation('writing');
-  return (
-    <SegmentedControl
-      legend={t('status.filterLabel')}
-      isLegendVisible={false}
-      name="writing-status-filter"
-      options={[
-        { value: 'all', label: t('status.all') },
-        { value: 'ongoing', label: t('status.ongoing') },
-        { value: 'completed', label: t('status.completed') },
-      ]}
-      value={value}
-      onChange={onChange}
-    />
-  );
-}
-
-/** What goes under the heading: a wait, a message, or the stories. */
-function StoriesBody({
-  writing,
-  filter,
-  chapterNumbers,
-}: {
-  writing: ReturnType<typeof useMyStories>;
-  filter: StatusFilter;
-  chapterNumbers: DashboardChapter[];
-}) {
-  const { t } = useTranslation('writing');
-  if (!writing.isKnown) return null;
-  if (!writing.isSignedIn)
-    return <p className="m-0 text-ink-muted">{t('yourWriting.signedOut')}</p>;
-  if (writing.loadFailed) return <Notice tone="error">{t('errors.loadFailed')}</Notice>;
-  const stories = liveStoriesFor(writing.stories, filter);
-  // With no story at all the page shows WriteEmptyState, so only a filter can empty this list.
-  if (stories.length === 0) return <EmptyState title={t('yourWriting.empty.filteredTitle')} />;
-  // Automatic covers come from each story's ID; two neighbours never share a design (S1-E3-13).
-  const covers = designsForRow(stories);
-  return (
-    <div className="flex flex-col">
-      {stories.map((story, index) => (
-        <WriterStoryCard
-          key={story.id}
-          story={story}
-          cover={covers[index] ?? automaticCoverFor(story.id)}
-          chapterNumbers={chapterNumbers.filter((chapter) => chapter.storySlug === story.slug)}
-        />
-      ))}
-    </div>
-  );
-}
-
-/**
- * The page's header (board D01, user story 5.1): the title, the line under it, then "Continue
- * draft", "New story" and "Story Atlas" in a row under them, at the left.
- */
-function YourWritingHeader({
-  showsButtons,
-  chapters,
-}: {
-  /** False when signed out, and with no story yet (board D04 puts New story in the box). */
-  showsButtons: boolean;
-  chapters: DashboardChapter[];
-}) {
-  const { t } = useTranslation('writing');
-  return (
-    <header className="flex flex-col gap-6">
-      <div className="flex min-w-0 flex-col gap-2">
-        <h1 className="m-0 type-display text-ink-heading">{t('yourWriting.heading')}</h1>
-        <p className="m-0 max-w-[62ch] type-body text-ink-muted">{t('yourWriting.intro')}</p>
-      </div>
-      {showsButtons && (
-        <div className="flex flex-wrap items-center gap-3">
-          <ContinueDraftLink chapters={chapters} />
-          <NewStoryLink label={t('yourWriting.newStory')} />
-          <StoryAtlasLink />
-        </div>
-      )}
-    </header>
-  );
-}
-
-/** "Story by story": the heading with the status filter at its right, then the stories. */
-function StoriesSection({
-  writing,
-  chapterNumbers,
-}: {
-  writing: ReturnType<typeof useMyStories>;
-  chapterNumbers: DashboardChapter[];
-}) {
-  const { t } = useTranslation('writing');
-  const [filter, setFilter] = useState<StatusFilter>('all');
-  return (
-    <section aria-labelledby="writing-stories-heading" className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <h2 id="writing-stories-heading" className="m-0 type-heading text-ink-heading">
-          {t('yourWriting.storiesHeading')}
-        </h2>
-        {writing.isSignedIn && <StatusFilterSwitch value={filter} onChange={setFilter} />}
-      </div>
-      <StoriesBody writing={writing} filter={filter} chapterNumbers={chapterNumbers} />
-    </section>
-  );
-}
+import { WritingHeader } from './WritingHeader';
 
 /**
  * Whether any chapter has ever been out, the moment reader numbers start (board D04: before it,
@@ -263,31 +80,28 @@ function DashboardTopWhenReady({
 }
 
 /**
- * The dashboard's lower half (board D01): "Lines and stops" beside "Latest comments" from 1024 px,
- * then the page's second advert (slot write_lower; staff turn it off or book it in Sponsors ›
- * Placements).
+ * The dashboard's lower half (board D01): "Lines readers loved" beside "Latest notes and comments"
+ * from 1024 px, then the page's second advert (slot write position 2; staff turn it off or book it
+ * in Sponsors › Placements).
  *
- * @param props.dashboard - the numbers and the latest comments
- * @param props.stories - the live stories, for the chapter titles
- * @returns the two sections and the advert
+ * @param props.dashboard - the chapters and the latest comments
+ * @param props.storyTitles - story titles by slug
+ * @returns the two boxes and the advert
  */
 function DashboardLowerHalf({
   dashboard,
-  stories,
+  storyTitles,
 }: {
   dashboard: WriterDashboard;
-  stories: MyStory[];
+  storyTitles: Map<string, string>;
 }) {
   return (
     <>
-      <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-        <ChapterInsights chapters={dashboard.chapters} storyTitles={titlesBySlug(stories)} />
-        <LatestComments
-          comments={dashboard.latestComments}
-          totalComments={allTimeCommentCount(dashboard.chapters)}
-        />
+      <div className="grid items-start gap-5 min-[1024px]:grid-cols-2">
+        <LinesReadersLoved chapters={dashboard.chapters} storyTitles={storyTitles} />
+        <LatestComments comments={dashboard.latestComments} storyTitles={storyTitles} />
       </div>
-      <PageAdSlot pageKey="write" position={2} className="mx-auto w-full max-w-[970px]" />
+      <PageAdSlot pageKey="write" position={2} className="w-full" />
     </>
   );
 }
@@ -345,12 +159,16 @@ export function YourWritingPage() {
   const { justCreated, chapterFailed } = useArrivalNotices();
   const parts = usePageParts(writing, dashboard);
 
+  const storyTitles = titlesBySlug(parts.liveStories);
+
   return (
     <PageContainer className="tmc-rise flex flex-col gap-12 pt-12 pb-6">
       <title>{t('yourWriting.documentTitle')}</title>
-      <YourWritingHeader
-        showsButtons={writing.isSignedIn && !parts.hasNoStory}
+      <WritingHeader
+        showsDetails={parts.hasStories}
+        storyCount={parts.liveStories.length}
         chapters={parts.chapters}
+        storyTitles={storyTitles}
       />
       {justCreated && <Notice tone="success">{t('yourWriting.created')}</Notice>}
       {chapterFailed && <Notice tone="warning">{t('errors.chapterCreateFailed')}</Notice>}
@@ -366,10 +184,10 @@ export function YourWritingPage() {
       {parts.hasNoStory ? (
         <WriteEmptyState />
       ) : (
-        <StoriesSection writing={writing} chapterNumbers={parts.chapters} />
+        <StoryByStory writing={writing} chapterNumbers={parts.chapters} />
       )}
       {parts.showsLowerHalf && dashboard !== null && (
-        <DashboardLowerHalf dashboard={dashboard} stories={parts.liveStories} />
+        <DashboardLowerHalf dashboard={dashboard} storyTitles={storyTitles} />
       )}
       <RecentlyDeleted stories={parts.deletedStories} />
     </PageContainer>

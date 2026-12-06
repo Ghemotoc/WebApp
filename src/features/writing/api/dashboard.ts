@@ -31,6 +31,25 @@ export interface DashboardTotals {
   followersAllTime: ShownCount;
   /** New follows since Monday, Romania time ("+21 this week" beside the heading; CALM-7b). */
   followersThisWeek: ShownCount;
+  /**
+   * Different readers who opened a chapter (board D01's "Readers"). Undefined until
+   * writer_dashboard() sends it (NEWLOOK-7a database part), so the tile stays out until then;
+   * null is "fewer than 5".
+   */
+  readers?: ShownCount;
+  /** Change on the 30 days before, in whole percent, per figure (board D01, "up 18%"). */
+  changes: DashboardChanges;
+}
+
+/**
+ * Each figure's change on the period before, in whole percent ("up 18% on the month before"); null
+ * when it can't be told (all time, fewer than 5 readers either side, or not sent yet).
+ */
+export interface DashboardChanges {
+  reads: number | null;
+  readers: number | null;
+  likes: number | null;
+  notes: number | null;
 }
 
 /** One chapter's row in a story's table, and in "Not published yet". */
@@ -98,6 +117,17 @@ function textOrNull(value: unknown): string | null {
   return typeof value === 'string' ? value : null;
 }
 
+/** Turns the optional changes object into DashboardChanges; a missing value is null. */
+function changesFrom(value: unknown): DashboardChanges {
+  const row = (value ?? {}) as JsonObject;
+  return {
+    reads: countFrom(row.reads),
+    readers: countFrom(row.readers),
+    likes: countFrom(row.likes),
+    notes: countFrom(row.notes),
+  };
+}
+
 /** Turns the totals object into DashboardTotals. */
 function totalsFrom(row: JsonObject): DashboardTotals {
   return {
@@ -110,6 +140,10 @@ function totalsFrom(row: JsonObject): DashboardTotals {
     shares: countFrom(row.shares),
     followersAllTime: countFrom(row.followers_all_time),
     followersThisWeek: countFrom(row.followers_this_week),
+    // Step: the readers tile and the changes come with the NEWLOOK-7a database part; until then
+    // the key is missing, which leaves readers undefined (no tile) rather than "fewer than 5".
+    readers: 'readers' in row ? countFrom(row.readers) : undefined,
+    changes: changesFrom(row.changes),
   };
 }
 

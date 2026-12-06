@@ -5,15 +5,36 @@
   "yourWriting": {
     "documentTitle": "Writing · {{productName}}",
     "heading": "Writing",
-    "intro": "See how each story is doing, pick up drafts and read what readers said.",
     "newStory": "New story",
     "storiesHeading": "Story by story",
     "signedOut": "Log in to see stories.",
     "empty": {
       "filteredTitle": "No stories with this status"
     },
-    "onlyYou": "Only you can see this story until you publish its first chapter.",
-    "created": "Your story is saved. Only you can see it until you publish its first chapter."
+    "created": "Your story is saved. Only you can see it until you publish its first chapter.",
+    "lead": {
+      "stories_one": "One story.",
+      "stories_few": "{{words}} stories.",
+      "stories_other": "{{words}} stories.",
+      "waiting": "Chapter {{number}} of {{title}} is waiting.",
+      "waitingWithReaders_one": "Chapter {{number}} of {{title}} is waiting, and {{readers}} reader with it.",
+      "waitingWithReaders_few": "Chapter {{number}} of {{title}} is waiting, and {{readers}} readers with it.",
+      "waitingWithReaders_other": "Chapter {{number}} of {{title}} is waiting, and {{readers}} readers with it.",
+      "numberWords": {
+        "2": "Two",
+        "3": "Three",
+        "4": "Four",
+        "5": "Five",
+        "6": "Six",
+        "7": "Seven",
+        "8": "Eight",
+        "9": "Nine",
+        "10": "Ten"
+      }
+    },
+    "storyCountLabel_one": "{{count}} story",
+    "storyCountLabel_few": "{{count}} stories",
+    "storyCountLabel_other": "{{count}} stories"
   },
   "breadcrumb": {
     "label": "Where you are",
@@ -247,25 +268,20 @@
     "seePage": "See story page",
     "writeChapterOne": "Write chapter one",
     "continueChapter": "Continue chapter {{number}}",
-    "chapterCount_one": "{{count}} chapter",
-    "chapterCount_few": "{{count}} chapters",
-    "chapterCount_other": "{{count}} chapters",
     "manageChapters": "Manage chapters",
     "languages": "Languages",
     "atlas": "Story Atlas",
-    "inAtlas": "In the Atlas:",
-    "atlasParts": {
-      "characters": "Characters",
-      "relationships": "Relationships",
-      "world": "Story world",
-      "storyline": "Storyline"
-    },
-    "notPublishedYet": "Not published yet",
-    "chaptersPublished_one": "{{count}} chapter published",
-    "chaptersPublished_few": "{{count}} chapters published",
-    "chaptersPublished_other": "{{count}} chapters published",
-    "lastUpdated": "last updated {{date}}",
-    "stats": "Story stats"
+    "chaptersOut_one": "{{count}} chapter out",
+    "chaptersOut_few": "{{count}} chapters out",
+    "chaptersOut_other": "{{count}} chapters out",
+    "inDraft": "chapter {{number}} in draft",
+    "nothingPublished": "nothing published yet",
+    "chapters": "Chapters",
+    "seeAllStats": "See all stats",
+    "open": "Open",
+    "reads_one": "{{value}} read",
+    "reads_few": "{{value}} reads",
+    "reads_other": "{{value}} reads"
   },
   "status": {
     "heading": "Status and comments",
@@ -369,8 +385,8 @@
   },
   "recentlyDeleted": {
     "heading": "Recently deleted",
-    "intro": "Deleted stories are hidden straight away and deleted for good after 30 days. Until then you can undo.",
-    "goneOn": "Gone for good on {{date}}"
+    "deletedWhen": "Deleted {{when}}",
+    "goneOnLine": "gone for good on {{date}}"
   },
   "labels": {
     "heading": "Labels",
@@ -456,7 +472,6 @@
     "saveFailed": "The badges couldn’t be saved. Try again in a moment."
   },
   "dashboard": {
-    "continueDraft": "Continue draft",
     "fewerThanFive": "fewer than 5",
     "fewerShort": "< 5",
     "loadFailed": "We couldn’t load your numbers. Refresh the page to try again.",
@@ -466,39 +481,18 @@
       "last30Days": "Last 30 days",
       "allTime": "All time",
       "reads": "Reads",
-      "readsSince": "Since chapter 1 on {{date}}",
-      "readsNone": "No chapter published yet",
-      "readsLast30": "Chapter openings in the last 30 days",
-      "readThrough": "Read-through",
-      "readThroughNote": "Share of readers who got to the end",
       "likes": "Likes",
-      "likesAcross_one": "Across {{count}} chapter",
-      "likesAcross_few": "Across {{count}} chapters",
-      "likesAcross_other": "Across {{count}} chapters",
-      "comments": "Comments",
-      "commentsNote": "From readers, on the chapters",
-      "followers": "Followers",
-      "followersNote": "People who follow you",
-      "followersLast30": "New followers in 30 days",
-      "privacyStrong": "These are totals only.",
-      "privacy": "You never see which readers opened a chapter. Any number that comes from fewer than 5 readers shows as “fewer than 5”, so nobody can be picked out.",
-      "seeAllStats": "See all stats"
+      "readers": "Readers",
+      "notes": "Notes",
+      "upFirst": "up {{value}}% on the month before",
+      "downFirst": "down {{value}}% on the month before",
+      "up": "up {{value}}%",
+      "down": "down {{value}}%",
+      "same": "same as the month before",
+      "privacyLine": "Writers never see who read. A number from fewer than 5 readers shows as “fewer than 5”."
     },
     "followers": {
-      "eyebrow": "Followers over time",
-      "heading_one": "{{value}} follower",
-      "heading_few": "{{value}} followers",
-      "heading_other": "{{value}} followers",
-      "headingFew": "Fewer than 5 followers",
-      "thisWeek": "+{{value}} this week",
-      "thisWeekFew": "fewer than 5 this week",
       "rangeLabel": "Time range",
-      "ranges": {
-        "7": "Last 7 days",
-        "30": "Last 30 days",
-        "90": "Last 90 days",
-        "365": "Last 365 days"
-      },
       "rangesInSentence": {
         "7": "last 7 days",
         "30": "last 30 days",
@@ -506,11 +500,6 @@
         "365": "last 365 days"
       },
       "plotName": "Followers over time, {{range}}",
-      "note": {
-        "day": "Followers at the end of each day.",
-        "week": "Followers at the end of each week. Weeks start on Monday.",
-        "month": "Followers at the end of each month."
-      },
       "tableCaption": {
         "day": "Followers at the end of each day, {{range}}",
         "week": "Followers at the end of each week, {{range}}",
@@ -538,59 +527,48 @@
       },
       "tipGained": "+{{value}}",
       "tipGainedFew": "fewer than 5 new",
-      "loadFailed": "The followers line couldn't load. Try again in a moment."
+      "loadFailed": "The followers line couldn't load. Try again in a moment.",
+      "boxHeading": "Followers over time",
+      "rangesShort": {
+        "7": "7 days",
+        "30": "30 days",
+        "90": "90 days",
+        "365": "12 months"
+      },
+      "viewLabel": "Show as",
+      "chart": "Chart",
+      "table": "Table"
     },
     "notPublished": {
       "heading": "Not published yet",
       "empty": "Nothing waiting: every chapter is out.",
-      "untitled": "Chapter {{number}}, untitled",
-      "titled": "Chapter {{number}}: {{title}}",
       "savedWhen": "saved {{when}}",
-      "scheduledMeta": "Publishes {{when}}, local time",
       "edit": "Edit",
-      "reschedule": "Reschedule"
+      "reschedule": "Reschedule",
+      "rowTitle": "{{story}} · chapter {{number}}"
     },
     "table": {
       "regionLabel": "Numbers per chapter for {{title}}. Scroll sideways on small screens.",
-      "caption": "Per chapter, all time. Read-through is the share of readers who got to the end of the chapter.",
+      "caption": "Numbers per chapter, all time.",
       "chapter": "Chapter",
-      "status": "Status",
+      "status": "State",
       "reads": "Reads",
-      "readThrough": "Read-through",
       "likes": "Likes",
-      "comments": "Comments",
-      "notPublished": "not published",
-      "row": "{{number}}. {{title}}"
+      "comments": "Notes",
+      "row": "{{number}} · {{title}}"
     },
-    "noNumbersYet": "No numbers yet.",
     "comments": {
-      "heading": "Latest comments",
       "onChapter": "on chapter {{number}} · {{when}}",
       "reply": "Reply",
       "replyLabel": "Reply to {{name}} on chapter {{number}}",
       "empty": "No comments yet. They appear here when readers write under your chapters.",
-      "seeAll": "More comments",
-      "viewCount_one": "View {{count}} comment",
-      "viewCount_few": "View {{count}} comments",
-      "viewCount_other": "View {{count}} comments",
-      "onChapterOf": "on chapter {{number}} of {{title}} · {{when}}"
+      "onChapterOf": "on chapter {{number}} of {{title}} · {{when}}",
+      "boxHeading": "Latest notes and comments",
+      "inbox": "Inbox",
+      "rowMeta": "{{name}} · comment on {{title}}, chapter {{number}} · {{when}}",
+      "rowLabel": "Comment from {{name}} on {{title}}, chapter {{number}}",
+      "quote": "“{{text}}”"
     }
-  },
-  "insights": {
-    "heading": "Lines and stops",
-    "chapterLabel": "Chapter",
-    "option": "{{story}} · Chapter {{number}}: {{title}}",
-    "lovedHeading": "Most-loved lines",
-    "lovedEmpty": "No shared passages or paragraph comments on this chapter yet.",
-    "paragraph": "Paragraph {{number}}",
-    "lineCounts": "Shares: {{shares}} · Paragraph comments: {{comments}}",
-    "stopsHeading": "Where readers stop",
-    "stopsIntro": "Where readers’ saved places are, in tenths of the chapter. The last tenth includes readers who reached the end.",
-    "stopsFewer": "Fewer than 5 readers have a saved place in this chapter, so there is no bar yet.",
-    "readers": "From {{readers}} readers",
-    "tenth": "{{from}} to {{to}}%",
-    "tenthValue": "{{percent}}% of readers",
-    "loadFailed": "We couldn’t load these numbers. Refresh the page to try again."
   },
   "allComments": {
     "documentTitle": "Comments on the chapters",
@@ -642,5 +620,13 @@
       "minutes_few": "{{count}} min",
       "minutes_other": "{{count}} min"
     }
+  },
+  "linesLoved": {
+    "heading": "Lines readers loved",
+    "caption": "{{title}}, chapter {{number}} · loved by {{count}}",
+    "captionFew": "{{title}}, chapter {{number}} · loved by fewer than 5",
+    "empty": "No loved lines yet. A line shows here once readers share it or write a note on it.",
+    "loadFailed": "We couldn’t load these lines. Refresh the page to try again.",
+    "quote": "“{{text}}”"
   }
 }

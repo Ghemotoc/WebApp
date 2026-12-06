@@ -21,6 +21,7 @@ import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessib
 import { runSql } from './support/database';
 import { expectNoDoodles } from './support/noDoodles';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
+import { openStorySettingsFromWriting } from './support/writingRows';
 
 /** The seed story under test (supabase/seed.sql) and its owner. IDs are used only in SQL. */
 const storyId = '00000000-0000-4000-9000-000000000001';
@@ -57,7 +58,8 @@ test.describe('story status, settings and deletion (S1-E3-05)', () => {
   }) => {
     const page = await openAsPersona(browser, 'adult_writer', '/write');
     const card = page.getByRole('article', { name: 'Stația meteo' });
-    await card.getByRole('link', { name: 'Story settings' }).click();
+    // Board D01: Story settings is reached through the story's Chapters page (board D03).
+    await openStorySettingsFromWriting(page, 'Stația meteo');
     // Board D07: "Story settings" is the heading; the story's title opens the line under it.
     await expect(page.getByRole('heading', { level: 1, name: 'Story settings' })).toBeVisible();
     await expect(page.getByText('Stația meteo. Readers see the changes')).toBeVisible();
@@ -84,12 +86,15 @@ test.describe('story status, settings and deletion (S1-E3-05)', () => {
     await page.goto('/write');
     await expect(card).toBeVisible();
     await expect(card.getByRole('listitem').first()).toHaveText('Completed');
-    // The filter is the glass switch (G9b): a press on a segment's words picks it.
+    // Board D01: the filter is a row of pressed buttons in the kit's tabs look.
     const filter = page.getByRole('group', { name: 'Show' });
-    await filter.getByText('Ongoing', { exact: true }).click();
+    await filter.getByRole('button', { name: 'Ongoing', exact: true }).click();
     await expect(card).toHaveCount(0);
-    await filter.getByText('Completed', { exact: true }).click();
-    await expect(filter.getByRole('radio', { name: 'Completed' })).toBeChecked();
+    await filter.getByRole('button', { name: 'Completed', exact: true }).click();
+    await expect(filter.getByRole('button', { name: 'Completed', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
     await expect(card).toBeVisible();
   });
 

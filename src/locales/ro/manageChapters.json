@@ -38,9 +38,9 @@
   },
   "meta": {
     "edited": "cititorii văd „Modificat pe {{date}}”",
-    "words_one": "{{count}} cuvânt",
-    "words_few": "{{count}} cuvinte",
-    "words_other": "{{count}} de cuvinte",
+    "words_one": "{{count, number}} cuvânt",
+    "words_few": "{{count, number}} cuvinte",
+    "words_other": "{{count, number}} de cuvinte",
     "saved": "salvat pe {{date}}"
   },
   "deleteDialog": {

@@ -5,7 +5,7 @@
  * What it proves:
  * - the new story form refuses to save without a rating and an AI answer, and a story about
  *   abuse or coercion without 16+ or 18+, a reason for the rating and a content note; with them
- *   it saves, and the preview and the card show the pills;
+ *   it saves, the preview shows the pills and the database keeps them;
  * - once its chapter is published (in SQL, as the Publish button does since S1-E3-03), a 16+ story shows its
  *   rating row and content note to teen_17 and is "not available" to kid_14_ok and to a
  *   signed-out visitor (who counts as under 16);
@@ -93,18 +93,17 @@ test.describe('ratings and labels (S1-E3-06)', () => {
       .fill('Violență în familie, povestită din perspectiva unui copil.');
     await page.getByRole('checkbox', { name: 'Fan fiction' }).check();
 
-    // The preview shows the pills before saving; the card shows them after.
+    // The preview shows the pills before saving; the database holds them after (board D01's row
+    // for a story with nothing out names no rating).
     const preview = page.getByRole('complementary');
     await expect(preview.getByText('16+', { exact: true })).toBeVisible();
     await expect(preview.getByText('Fan fiction', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Create and write chapter one' }).click();
-    // The editor opens on chapter one (S1-E3-02a); the card is on Your writing.
+    // The editor opens on chapter one (S1-E3-02a); the row is on Writing.
     await expect(page).toHaveURL(/\/c\/[a-z0-9]{8}$/);
     await page.goto('/write');
     const card = page.getByRole('article', { name: storyTitle });
     await expect(card).toBeVisible();
-    await expect(card.getByText('16+', { exact: true })).toBeVisible();
-    await expect(card.getByText('Fan fiction', { exact: true })).toBeVisible();
     expect(
       runSql(
         `select rating || ' ' || is_fan_fiction || ' ' || deals_with_abuse_or_coercion || ' ' || ai_disclosure from public.stories where title = '${storyTitle}'`,

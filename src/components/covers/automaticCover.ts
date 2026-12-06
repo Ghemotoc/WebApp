@@ -16,7 +16,7 @@
  *     taken from the ID, so the same row always looks the same. A design the writer chose is
  *     never changed.
  *   - The story ID is used for the choice but never shown (architecture 1.6).
- * Who uses it: resolveCoverChoice() in every screen that draws a cover (WriterStoryCard,
+ * Who uses it: resolveCoverChoice() in every screen that draws a cover (WriterStoryRow,
  * StoryPreviewAside, StoryCard rows through designsForRow(), the story page and the teaser);
  * the form's "Right now: Sky, picked for you automatically" line.
  */

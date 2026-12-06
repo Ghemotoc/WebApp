@@ -38,9 +38,9 @@
   },
   "meta": {
     "edited": "readers see “Edited on {{date}}”",
-    "words_one": "{{count}} word",
-    "words_few": "{{count}} words",
-    "words_other": "{{count}} words",
+    "words_one": "{{count, number}} word",
+    "words_few": "{{count, number}} words",
+    "words_other": "{{count, number}} words",
     "saved": "saved {{date}}"
   },
   "deleteDialog": {

@@ -2,7 +2,7 @@
  * TagNames: a story's tags as one line of text, "Fantezie · Familie", each in the interface
  * language (CMS-1e).
  *
- * Who shows it: WriterStoryCard and StoryPreviewAside (src/features/writing/components/).
+ * Who shows it: StoryPreviewAside (src/features/writing/components/).
  * What it calls: useTagCatalogue().
  */
 import { useTagCatalogue } from '../hooks/useTagCatalogue';
