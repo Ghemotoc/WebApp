@@ -196,10 +196,13 @@
       "emptyOther": "Nimic de pe acest raft nu îți este deschis acum.",
       "discover": "Caută povești",
       "removedUndo": "Ai scos „{{title}}” de pe raft.",
-      "rename": "Redenumește"
+      "rename": "Redenumește",
+      "orderNote": "Cărțile rămân în ordinea în care au fost adăugate. Până la 18 ani, doar tu vezi un raft.",
+      "chapterOf": "Capitolul {{number}} din {{total}}",
+      "chapterNumberOnly": "Capitolul {{number}}",
+      "chapterNamed": "{{kind}}"
     },
     "books": "{{filled}} din {{count}} cărți",
-    "findStories": "Caută povești pentru {{name}}",
     "coverLink": "{{title}}, {{penName}}",
     "filled": "{{filled}} din {{count}}",
     "rename": "Redenumește raftul",

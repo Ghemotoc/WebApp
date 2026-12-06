@@ -1,7 +1,7 @@
 /**
  * BookshelfPlaces: the pieces a bookshelf's places are drawn with (bundle CALM-4; redrawn for the
- * website new look in NEWLOOK-6): one book (its cover as a link to the story, BookshelfBook), the
- * dashed ghost place and the first ghost's + that links to Read (FindStoriesPlace).
+ * website new look in NEWLOOK-6): one book (its cover as a link to the story, BookshelfBook) and
+ * the 2 px reading thread under it (ReadingThread). The free places are EmptyPlace.
  * Each book is one link named by every word drawn on its cover. Covers this small show the title
  * only (DrawnCover under 100 px), so nothing is cut off.
  * Who uses it: BookshelfBand (the Library's coloured bands) and BookshelfBooks (a bookshelf's own
@@ -10,35 +10,29 @@
 import { Link } from 'react-router';
 
 import { DrawnCover } from '@/components/covers/DrawnCover';
-import { ActionIcon } from '@/components/icons/ActionIcon';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 
 import type { DrawnCoverChoice } from '@/components/covers/coverDesigns';
 import type { ListedStory } from '@/features/discovery/api/storyLists';
 
+import type { CardPlace } from '../api/library';
 import { useLibraryTranslation } from '../registerLibraryTranslations';
 
-/** A dashed ghost place, the size and shape of a cover (also used on a bookshelf's page). */
-export const ghostClasses =
-  'flex aspect-[2/3] w-full items-center justify-center rounded-cover border border-dashed border-dashed-border';
-
 /**
- * The first ghost: a + that links to Read, so an empty place says how to fill it. The bookshelf's
- * own page (BookshelfBooks) uses it too.
+ * The 2 px reading thread under a story in progress (kit .thr1): how far through it the reader
+ * is, by chapters. Its words are in the card's text, so the line is decoration. Drawn in the
+ * Library's bands (BookshelfBand) and on a bookshelf's page (BookshelfBooks).
  *
- * @param props.name - the bookshelf's name, for the link's name ("Find stories for …")
- * @returns the link
+ * @param props.place - the reader's place in the story, or undefined when not started
+ * @returns the line, or nothing for a story not started
  */
-export function FindStoriesPlace({ name }: { name: string }) {
-  const { t } = useLibraryTranslation();
+export function ReadingThread({ place }: { place: CardPlace | undefined }) {
+  if (place === undefined || place.total === 0) return null;
+  const percent = Math.min(100, Math.round((place.number / place.total) * 100));
   return (
-    <Link
-      to="/discover"
-      aria-label={t('lists.findStories', { name })}
-      className={`${ghostClasses} text-ink-muted hover:bg-tint hover:text-ink-heading`}
-    >
-      <ActionIcon name="plus" size={20} />
-    </Link>
+    <span aria-hidden="true" className="mt-1 block h-0.5 overflow-hidden rounded-full bg-ink/20">
+      <span className="block h-full bg-ink" style={{ width: `${String(percent)}%` }} />
+    </span>
   );
 }
 

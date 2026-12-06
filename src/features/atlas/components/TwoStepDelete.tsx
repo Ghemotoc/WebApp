@@ -8,7 +8,7 @@
  * Who uses it: the bible's section rows and entry view (S1-E17-17, S1-E17-18), and a bookshelf's
  * page (ReadingListOwnerTools).
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
@@ -30,6 +30,8 @@ export interface TwoStepDeleteProps {
    * button where a row of text actions draws it so (a bookshelf's page, board C02).
    */
   buttonVariant?: 'secondary' | 'text';
+  /** A line icon drawn before the first button's words (a bookshelf's bin, board C02). */
+  buttonIcon?: ReactNode;
 }
 
 /**
@@ -69,6 +71,7 @@ export function TwoStepDelete(props: TwoStepDeleteProps) {
             setIsAsking(true);
           }}
         >
+          {props.buttonIcon}
           {props.buttonLabel}
         </Button>
       )}

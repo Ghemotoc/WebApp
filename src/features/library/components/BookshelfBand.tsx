@@ -21,7 +21,7 @@ import type { ReadingList } from '../api/readingLists';
 import { readingListAddress } from '../lib/readingListAddress';
 import { useLibraryTranslation } from '../registerLibraryTranslations';
 
-import { BookshelfBook } from './BookshelfPlaces';
+import { BookshelfBook, ReadingThread } from './BookshelfPlaces';
 import { EmptyPlace, bookshelfPlacesGrid } from './EmptyPlace';
 
 /** The bands' colours, in turn (kit .sh-lilac, .sh-sky, .sh-yellow). */
@@ -36,22 +36,6 @@ export interface BookshelfBandProps {
   index: number;
   /** The reader's place in each story, by address, for the reading threads. */
   readingPlaces: Record<string, CardPlace>;
-}
-
-/**
- * The 2 px reading thread under a story in progress (kit .thr1): how far through it the reader
- * is, by chapters. Its words are in the cover link's name, so the line is decoration.
- *
- * @returns the line, or nothing for a story not started
- */
-function ReadingThread({ place }: { place: CardPlace | undefined }) {
-  if (place === undefined || place.total === 0) return null;
-  const percent = Math.min(100, Math.round((place.number / place.total) * 100));
-  return (
-    <span aria-hidden="true" className="mt-1 block h-0.5 overflow-hidden rounded-full bg-ink/20">
-      <span className="block h-full bg-ink" style={{ width: `${String(percent)}%` }} />
-    </span>
-  );
 }
 
 /**

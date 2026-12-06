@@ -111,9 +111,11 @@ test.describe('reading lists (GAPS-6)', () => {
     await page.getByRole('button', { name: 'Create bookshelf' }).click();
     await expect(page.getByRole('heading', { level: 1, name: listName })).toBeVisible();
     await expect(page).toHaveURL(/\/library\/lists\/[0-9a-f-]{36}$/);
-    // Board C02: the meta line says how full it is, and the first empty place leads to Read.
+    // Board C02: the meta line says how full it is, and every empty place leads to Read.
     await expect(page.getByText('0 of 10 books', { exact: true })).toBeVisible();
-    await expect(page.getByRole('link', { name: `Find stories for ${listName}` })).toBeVisible();
+    await expect(
+      page.getByRole('link', { name: `Empty place: find stories for ${listName}` }),
+    ).toHaveCount(10);
     // Step 2: the story page's "Add to a bookshelf" sheet puts the story on it.
     await page.goto(`/s/${storySlug}`);
     await page.getByRole('button', { name: /^(Add to|In) library$/ }).click();
@@ -217,7 +219,9 @@ test.describe('reading lists (GAPS-6)', () => {
     await expect(page.getByText('1 of 10 books', { exact: true })).toBeVisible();
     await remove.click();
     await expect(page.getByText('0 of 10 books', { exact: true })).toBeVisible();
-    await expect(page.getByRole('link', { name: `Find stories for ${listName}` })).toBeVisible();
+    await expect(
+      page.getByRole('link', { name: `Empty place: find stories for ${listName}` }),
+    ).toHaveCount(10);
     // Step 3: "Delete list" asks once more, then the Library no longer shows it.
     await page.getByRole('button', { name: 'Delete bookshelf' }).click();
     await expect(

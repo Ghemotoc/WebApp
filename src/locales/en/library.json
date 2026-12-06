@@ -196,10 +196,13 @@
       "emptyOther": "Nothing on this bookshelf is open to you right now.",
       "discover": "Find stories",
       "removedUndo": "{{title}} is off the bookshelf.",
-      "rename": "Rename"
+      "rename": "Rename",
+      "orderNote": "Books stay in the order they were added. Only you can see a bookshelf until 18.",
+      "chapterOf": "Chapter {{number}} of {{total}}",
+      "chapterNumberOnly": "Chapter {{number}}",
+      "chapterNamed": "{{kind}}"
     },
     "books": "{{filled}} of {{count}} books",
-    "findStories": "Find stories for {{name}}",
     "coverLink": "{{title}}, {{penName}}",
     "filled": "{{filled}} of {{count}}",
     "rename": "Rename shelf",
