@@ -160,6 +160,12 @@ test.describe('epic check S1-E5 (S1-E5-QA)', () => {
     );
     const reader = await openAs(browser, 'teacher', '/s/epic5-e2e-hidden');
     await reader.getByRole('link', { name: /One/ }).first().click();
+    // Wait for the reader itself before pressing Like: the story page can still be on screen for
+    // a moment after the click (CI, 6 Dec 2026: the press landed before the chapter had opened
+    // and the reader's Like stayed off).
+    await expect(reader).toHaveURL(/\/s\/epic5-e2e-hidden\/[^/]+$/);
+    await expect(reader.getByTestId('chapter-bar')).toBeVisible();
+    await expect(reader.getByRole('button', { name: /^Like/ }).first()).toBeEnabled();
     await reader.getByRole('button', { name: /^Like/ }).first().click();
     await expect(reader.getByRole('button', { name: /^Like/ }).first()).toHaveAttribute(
       'aria-pressed',
