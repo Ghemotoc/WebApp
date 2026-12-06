@@ -187,7 +187,18 @@ test.describe('publish, update, unpublish and schedule (S1-E3-03)', () => {
       .toBe('Caietele bunicii (2)');
     await visitor.reload();
     await expect(chapterTitle).toHaveText('Caietele bunicii (2)');
-    await expect(visitor.getByText(/Modificat|Edited/)).toBeVisible();
+    // Board B01's rows carry no Edited date (NEWLOOK-5a, board-fixes); the reader's header says
+    // "edited <date>" above the changed chapter (S1-E3-03, Q10).
+    await chapterTitle.click();
+    await expect(
+      visitor.getByRole('heading', { level: 1, name: 'Caietele bunicii (2)' }),
+    ).toBeVisible();
+    await expect(
+      visitor
+        .getByText(/modificat|edited/i)
+        .filter({ visible: true })
+        .first(),
+    ).toBeVisible();
   });
 
   test('Unpublish takes the chapter, and the story, away from readers', async ({
