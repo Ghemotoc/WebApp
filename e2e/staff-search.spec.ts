@@ -101,9 +101,15 @@ test.describe('Find anything (S1-E11-43)', () => {
     // Step 2: the exact case reference and Enter open the case.
     await field.fill('R-000001');
     await expect(dialog.getByRole('region', { name: 'Cases' })).toBeVisible();
+    // The case page keeps itself under Recent in the background (remember_staff_record()), so
+    // the test waits for that answer before opening the dialog again; reopening sooner raced it.
+    const remembered = page.waitForResponse((response) =>
+      response.url().includes('/rpc/remember_staff_record'),
+    );
     await field.press('Enter');
     await expect(page).toHaveURL(/\/staff\/moderation\/cases\/[0-9a-f-]{36}$/);
     await expect(dialog).toBeHidden();
+    await remembered;
     // Step 3: the empty field now lists the case under Recent.
     await pressFindKeys(page);
     await expect(

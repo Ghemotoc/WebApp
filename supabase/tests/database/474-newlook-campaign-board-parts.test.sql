@@ -1,5 +1,5 @@
 -- Database tests for the campaign landing page parts NEWLOOK-3d adds so the page matches board A10
--- of the website new look (migration 20270205100938_newlook_3d_board_parts).
+-- of the website new look (migration 20270205100939_newlook_3d_board_parts).
 -- What it proves:
 -- - the hero takes an optional note under its buttons, up to 200 characters;
 -- - landing_writers_this_month() says nothing under five writers and counts them from five,
