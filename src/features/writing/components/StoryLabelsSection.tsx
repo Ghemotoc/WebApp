@@ -4,8 +4,8 @@
  *
  * Board values, top to bottom, each part under a hairline: "Rating" as a row (the note that
  * changes with the choice at the left; the small segmented track and an "i" that explains the
- * chosen rating at the right), then, for 16+ and 18+, why (RatingReasons; SPONSORS-f) and the
- * rule line with the ratings guide link; "Labels" with the Fan fiction, Parody and "Deals with
+ * ratings and the rule above every rating at the right), then, for 16+ and 18+, why
+ * (RatingReasons; SPONSORS-f); "Labels" with the Fan fiction, Parody and "Deals with
  * abuse or coercion" tick boxes and the content note, because a story with that theme must be
  * 16+ or 18+ and carry a note (17 Oct 2026, 10:36; CLAUDE.md rule 18); "Did you use AI?" as a
  * row with a drop-down. Rating and AI are required: on the new story form they start empty. A
@@ -16,7 +16,6 @@
  * CompactSegments, InfoTooltip, Select, LabelCheckbox, Textarea, RatingReasons.
  */
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
 
 import { CompactSegments } from '@/components/ui/CompactSegments';
 import { InfoTooltip } from '@/components/ui/InfoTooltip';
@@ -136,15 +135,18 @@ function useRatingNote({ answers, errors }: Pick<StoryLabelsSectionProps, 'answe
   return isLimited ? `${note} ${t('labels.ratingUnderSixteen')}` : note;
 }
 
-/** The rating row, the reasons for 16+ and 18+, and the rule line with the guide link. */
+/** The rating row with its "i", and the reasons for 16+ and 18+. */
 function RatingChoice({ answers, errors, set }: StoryLabelsSectionProps) {
   const { t } = useTranslation('writing');
   const { ratings } = useRatingsIMayGive();
   const chosen = answers.rating;
   const note = useRatingNote({ answers, errors });
-  // The "i" explains the chosen rating, or All ages while none is picked (board D07).
-  const explained = chosen ?? 'all_ages';
-  const tooltipText = `${t(`rating.${explained}`)}: ${t(`labels.guide.${explained}.who`)}. ${t(`labels.guide.${explained}.what`)}`;
+  // The "i" explains each rating the writer may pick, then the rule above every rating (16 Oct
+  // 2026; Q17), as board D07's tooltip does.
+  const tooltipText = [
+    ...ratings.map((rating) => `${t(`rating.${rating}`)}: ${t(`labels.guide.${rating}.who`)}.`),
+    t('labels.guideRule'),
+  ].join(' ');
   return (
     <div className="flex flex-col gap-3">
       <SettingsRow
@@ -166,13 +168,6 @@ function RatingChoice({ answers, errors, set }: StoryLabelsSectionProps) {
         />
       </SettingsRow>
       <RatingReasons answers={answers} errors={errors} set={set} />
-      {/* The rule above every rating (16 Oct 2026; Q17), then the guide that explains them. */}
-      <p className="m-0 max-w-none type-meta text-ink-muted">
-        {t('labels.guideRule')}{' '}
-        <Link to="/help/how-to-ratings-and-labels" className="text-link underline">
-          {t('labels.ratingsLink')}
-        </Link>
-      </p>
     </div>
   );
 }
