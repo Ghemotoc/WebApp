@@ -171,10 +171,17 @@
   },
   "bookshelves": {
     "documentTitle": "Rafturile lui {{name}} · {{productName}}",
-    "open": "Deschide",
-    "openLabel": "Deschide raftul {{name}}",
     "none": "{{name}} nu are încă niciun raft public.",
-    "loadFailed": "Nu am putut încărca rafturile. Verifică conexiunea și încearcă din nou."
+    "loadFailed": "Nu am putut încărca rafturile. Verifică conexiunea și încearcă din nou.",
+    "readingLists": "Liste de lectură",
+    "publicHeading": "Rafturi publice",
+    "books_one": "{{count}} carte",
+    "books_few": "{{count}} cărți",
+    "books_other": "{{count}} de cărți",
+    "stories_one": "{{count}} poveste",
+    "stories_few": "{{count}} povești",
+    "stories_other": "{{count}} de povești",
+    "note": "Istoricul și aprecierile nu apar niciodată aici."
   },
   "stories": {
     "documentTitle": "Povești de {{name}} · {{productName}}",

@@ -171,10 +171,17 @@
   },
   "bookshelves": {
     "documentTitle": "Bookshelves of {{name}} · {{productName}}",
-    "open": "Open",
-    "openLabel": "Open the bookshelf {{name}}",
     "none": "{{name}} has no public bookshelf yet.",
-    "loadFailed": "We couldn’t load the bookshelves. Check your connection and try again."
+    "loadFailed": "We couldn’t load the bookshelves. Check your connection and try again.",
+    "readingLists": "Reading lists",
+    "publicHeading": "Public bookshelves",
+    "books_one": "{{count}} book",
+    "books_few": "{{count}} books",
+    "books_other": "{{count}} books",
+    "stories_one": "{{count}} story",
+    "stories_few": "{{count}} stories",
+    "stories_other": "{{count}} stories",
+    "note": "History and likes are never shown here."
   },
   "stories": {
     "documentTitle": "Stories by {{name}} · {{productName}}",

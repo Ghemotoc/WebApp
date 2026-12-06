@@ -18,14 +18,12 @@ import { cn } from '@/lib/utils';
 
 import type { CardPlace } from '../api/library';
 import type { ReadingList } from '../api/readingLists';
+import { bookshelfBandColour } from '../lib/bookshelfBandColours';
 import { readingListAddress } from '../lib/readingListAddress';
 import { useLibraryTranslation } from '../registerLibraryTranslations';
 
 import { BookshelfBook, ReadingThread } from './BookshelfPlaces';
 import { EmptyPlace, bookshelfPlacesGrid } from './EmptyPlace';
-
-/** The bands' colours, in turn (kit .sh-lilac, .sh-sky, .sh-yellow). */
-const bandColours = ['bg-card-lilac', 'bg-card-sky', 'bg-card-yellow'] as const;
 
 /** What one band needs. */
 export interface BookshelfBandProps {
@@ -83,7 +81,7 @@ export function BookshelfBand({ list, places, index, readingPlaces }: BookshelfB
   return (
     <section aria-labelledby={`bookshelf-${list.id}`} className="flex flex-col gap-3">
       <BandHeading list={list} places={places} />
-      <ul className={cn(bookshelfPlacesGrid, bandColours[index % bandColours.length])}>
+      <ul className={cn(bookshelfPlacesGrid, bookshelfBandColour(index))}>
         {books.map((story, position) => (
           <li key={story.slug} className="min-w-0">
             <BookshelfBook story={story} cover={covers[position] ?? resolveCoverChoice(story)} />

@@ -1755,8 +1755,9 @@ WriterProfilePage
   ▼  useProfileActivity → api/profileActivity.ts → profile_activity(handle, language)
         profile_is_shown_to_caller(): the same answer as get_writer_profile() (blocks, moderation)
         following, public bookshelves, posts the caller may read (forum_post_state_for_caller())
-/u/<username>/bookshelves → ProfileBookshelvesPage → useProfileBookshelves → profile_bookshelves()
-        public bookshelves only, never a private one, as rows of covers (Shelf) with Open
+/u/<username>/bookshelves → ProfileBookshelvesPage (board C06) → useProfileBookshelves →
+        profile_bookshelves(): public lists only, never a private one; lists longer than a
+        bookshelf in words (ProfileReadingLists), the rest as coloured bands (PublicBookshelfBand)
 /u/<username>/stories → ProfileStoriesPage (board C05): ProfileBand and ProfileTabs, then Ongoing,
         Completed and Both (CompactSegments, kept in ?status=) over ProfileStoryRow rows (cover,
         title, meta line, blurb, small Follow), 20 at a time, beside In numbers and the side ad

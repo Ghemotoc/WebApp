@@ -152,13 +152,16 @@ test.describe('the profile’s activity and public bookshelves (boards C04 to C0
       .getByRole('link', { name: 'Lists and bookshelves' })
       .click();
     await expect(page).toHaveURL(/\/u\/teacher\/bookshelves$/);
-    // Exact: the row of covers inside is a region of its own ("<name>, scrolls sideways").
-    const shelf = page.getByRole('region', { name: publicShelf, exact: true });
-    await expect(shelf.getByRole('heading', { name: publicShelf })).toBeVisible();
-    await expect(shelf).toContainText('1 of 10 books');
+    // Board C06 (NEWLOOK-6): under "Public bookshelves" each bookshelf is a band named by its
+    // heading, with "1 book" beside the name.
+    const shelves = page.getByRole('region', { name: 'Public bookshelves' });
+    const shelf = shelves.getByRole('region', { name: publicShelf, exact: true });
+    await expect(shelf.getByRole('heading', { level: 3, name: publicShelf })).toBeVisible();
+    await expect(shelf).toContainText('1 book');
     await expect(shelf.getByRole('link', { name: new RegExp(storyTitle) })).toBeVisible();
     await expect(page.getByText(privateShelf)).toHaveCount(0);
-    await shelf.getByRole('link', { name: `Open the bookshelf ${publicShelf}` }).click();
+    // The name opens the bookshelf's own page.
+    await shelf.getByRole('link', { name: publicShelf, exact: true }).click();
     await expect(page.getByRole('heading', { level: 1, name: publicShelf })).toBeVisible();
     await page.context().close();
   });
