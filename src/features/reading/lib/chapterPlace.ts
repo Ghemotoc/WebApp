@@ -6,8 +6,8 @@
  * Why two forms: readers see "of 15" only once the writer has marked a chapter as the last
  * (Robert's decision card "A switch when publishing", 20 Nov 2026, 12:43 UTC); until then the
  * app doesn't know how many chapters the story will have, so it says the number only.
- * Who calls it: ChapterBar, ChapterReaderHeader, ChapterNavigation, ChapterEnd, AboutThisStory
- * and the story page's chapter meta line.
+ * Who calls it: ChapterBar, ChapterReaderHeader, ChapterNavigation, ChapterEnd and the story
+ * page's chapter meta line.
  * What it calls: chapterDayWording() in src/lib/local-time.ts for the day, and chapterHeading() in
  * src/lib/chapter-kinds.ts for a prologue's or an epilogue's name (CHAPTER-KINDS).
  */

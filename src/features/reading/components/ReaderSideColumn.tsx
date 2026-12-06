@@ -1,67 +1,46 @@
 /**
- * ReaderSideColumn: the column beside the paper from 1280 px, "Reading tools" (bundle CALM-5;
- * design handover Step 3, "Reader on wide screens", points 6 and 7; board New-Reader).
+ * ReaderSideColumn: the reader's right-hand panel column, "Reading tools" (bundle CALM-5; redrawn
+ * to boards B02, B03 and B18 in NEWLOOK-5b, the kit's `.rgrid.open` and `.rgrid.two`).
  *
- * From the top: Contents or Reading settings while open (board B02), then About this story, then the comments on a
- * paragraph while open (LazyParagraphThread draws them into the slot here), then the 300 × 250
- * advert. With nothing open it starts with About this story (Robert, 20 Nov 2026, 12:08).
- * The comment box starts level with its paragraph, About this story above it (CALM-9, board B03,
- * Robert's canvas comment of 23 Nov 2026; useThreadLevelWithParagraph works out the gap).
- * With no thread open the column stays in view as the reader scrolls (sticky, under the chapter
- * bar); with one open it scrolls with the text, so the box stays beside its paragraph.
- * Below 1280 px it isn't drawn: the panels open in the bottom sheet, and About this story and
- * the advert follow the chapter's comments (ChapterReading).
- * Who uses it: ChapterReading, which passes in what it holds (Contents or Characters, AboutThisStory and
- * PageAdSlot). What it calls: nothing.
+ * It holds the one open panel: Contents or Characters (the bar's buttons), or the notes on a
+ * paragraph (LazyParagraphThread draws them into the slot here). With nothing open the column
+ * holds nothing and the reader's CSS doesn't draw it (`.tmc-reader-side` in styles/index.css), so
+ * the text keeps its place between the advert rails; with a panel open it takes the right rail's
+ * place, 360 px wide, from 1024 px. It stays in view as the reader scrolls (sticky under the
+ * chapter bar), so a paragraph's notes open beside the paragraph wherever the reader is: board
+ * B03 starts the notes box at the top of the column, which replaces the CALM-9 box that started
+ * level with its paragraph.
+ * Below 1024 px it isn't drawn: the panels open in the bottom sheet (ChapterReading).
+ * Who uses it: ChapterReading, through LazyReaderSideColumn, which passes in the open bar panel.
+ * What it calls: nothing.
  */
-import { useContext, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import { useThreadLevelWithParagraph } from '../hooks/useThreadLevelWithParagraph';
-import { ParagraphCommentsContext } from '../lib/paragraphCommentsContext';
+import type { ReactNode } from 'react';
 
 /** What the column needs. */
 export interface ReaderSideColumnProps {
   /** Hands the thread slot's element up, so an open thread can be drawn into it. */
   onThreadSlot: (element: HTMLElement | null) => void;
-  /** The open bar panel (Contents or Reading settings), otherwise nothing. */
-  settings: ReactNode;
-  /** About this story, which sits above the comment box. */
-  about: ReactNode;
-  /** The side advert, below everything else. */
-  children: ReactNode;
+  /** The open bar panel (Contents or Characters), otherwise nothing. */
+  panel: ReactNode;
 }
 
 /**
  * Renders the column.
  *
- * @returns the sticky complementary region
+ * @returns the complementary region, empty while nothing is open
  */
-export function ReaderSideColumn(props: ReaderSideColumnProps) {
-  const { onThreadSlot, settings, about, children } = props;
+export function ReaderSideColumn({ onThreadSlot, panel }: ReaderSideColumnProps) {
   const { t } = useTranslation('reading');
-  const comments = useContext(ParagraphCommentsContext);
-  // The slot is kept here as well as handed up, so its gap to the paragraph can be worked out.
-  const [slot, setSlot] = useState<HTMLElement | null>(null);
-  useThreadLevelWithParagraph(slot, comments?.openPlace ?? null);
-
-  /** Hands the slot to ChapterReading (for the portal) and keeps it for the measuring. */
-  function keepSlot(element: HTMLElement | null) {
-    setSlot(element);
-    onThreadSlot(element);
-  }
-
   return (
     <aside
       aria-label={t('reader.tools')}
       data-testid="reader-side-column"
-      className="tmc-reader-side flex flex-col gap-6"
+      className="tmc-reader-side flex-col gap-6"
     >
-      {settings}
-      {about}
-      {/* The open paragraph's comments are drawn here (a portal); empty while none is open. */}
-      <div ref={keepSlot} data-thread-slot className="empty:hidden" />
-      {children}
+      {panel}
+      {/* The open paragraph's notes are drawn here (a portal); empty while none is open. */}
+      <div ref={onThreadSlot} data-thread-slot className="empty:hidden" />
     </aside>
   );
 }

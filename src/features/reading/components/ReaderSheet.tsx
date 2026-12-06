@@ -1,5 +1,5 @@
 /**
- * ReaderSheet: the reader's bottom sheet below 1280 px, where Reading settings (Aa) and a
+ * ReaderSheet: the reader's bottom sheet below 1024 px, where Reading settings (Aa) and a
  * paragraph's comments open (bundle CALM-5; design handover Step 4, "Comments on a paragraph"
  * point 4 and "Reading settings" point 8; board New-PhoneReader; design system Sheet and
  * ParagraphComments).

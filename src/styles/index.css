@@ -1832,9 +1832,7 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 .tmc-paper-swatch--black {
   background-color: var(--paper-swatch-black);
 }
-/* The reader's row (bundle CALM-5; handover Step 3; board New-Reader): the chapter on the left
-   and, from 1280 px, the 360 px side column "Reading tools" 48 px away, which stays in view under
-   the chapter bar as the reader scrolls. --reader-bar-top is where the chapter bar sticks: at the
+/* The reader's chapter bar. --reader-bar-top is where the chapter bar sticks: at the
    top of the window at every width, because the reader's bar is the only bar while reading
    (board B02, NEWLOOK-5b; the website's top bar steps aside). */
 :root {
@@ -1864,28 +1862,63 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 html:has(.tmc-chapter-bar) {
   overflow-x: clip;
 }
-@media (min-width: 1280px) {
+/* NEWLOOK-5b (boards B02, B03 and B18; the kit's .rgrid): the reader's row. Below 1024 px it is
+   one column and every panel opens in the bottom sheet. From 1024 px the row runs the window's
+   whole width (as the chapter bar does) with the kit's side space, 32 px, 40 px from 1280 px and
+   60 px from 1440 px, and is a grid: the text column (at most 720 px) and the 160 × 600 advert
+   rails sit space-between, 40 px apart at the least. Each part has its own grid column, so the
+   text keeps its place whether a rail draws an ad or not (a rail draws nothing until AdSense is
+   live). With a panel open (the panel column holds Contents, Characters or a paragraph's notes)
+   a 360 px column takes the right rail's place: `minmax(0, 1fr) 360px` from 1024 px (.rgrid.two)
+   and `160px 720px 360px` from 1280 px (.rgrid.open). */
+.tmc-reader-side,
+.tmc-reader-rail {
+  display: none;
+}
+@media (min-width: 1024px) {
   .tmc-reader-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-columns: minmax(0, 720px) 160px;
+    justify-content: space-between;
     align-items: start;
-    gap: 48px;
+    column-gap: 40px;
+    margin-inline: calc(50% - 50vw);
+    padding-inline: 32px;
   }
+  .tmc-reader-text {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .tmc-reader-rail--right {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  /* The rails and the panel column stay in view under the chapter bar as the reader scrolls. */
+  .tmc-reader-rail,
   .tmc-reader-side {
     position: sticky;
     top: calc(var(--reader-bar-top) + 72px);
+  }
+  /* A panel is open when the column holds a part with something in it. */
+  .tmc-reader-row:has(> .tmc-reader-side > :not(:empty)) {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+  .tmc-reader-row:has(> .tmc-reader-side > :not(:empty)) > .tmc-reader-side {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
     max-height: calc(100dvh - var(--reader-bar-top) - 88px);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
-  /* WIDE-1 (board B18-ReaderWide): with the side panel hidden, the row is one column and the
-     paper sits in its middle, keeping its own measure. */
-  .tmc-reader-row--single {
-    grid-template-columns: minmax(0, 1fr);
+  .tmc-reader-row:has(> .tmc-reader-side > :not(:empty)) > .tmc-reader-rail {
+    display: none;
   }
-  /* WIDE-1: with no side column, Reading settings, Contents and Characters open as a small
-     420 px panel under the bar's right end. The holder is sticky and has no height, so it never
-     moves the paper; the panel hangs from it and scrolls inside itself when it is tall. */
+  /* WIDE-1: a reader who switched the panel column off in Settings › Reading (board J34) gets
+     Contents and Characters as a small 420 px panel under the bar's right end. The holder is
+     sticky and has no height, so it never moves the text; the panel hangs from it and scrolls
+     inside itself when it is tall. */
   .tmc-reader-popover {
     position: sticky;
     top: calc(var(--reader-bar-top) + 72px);
@@ -1901,53 +1934,39 @@ html:has(.tmc-chapter-bar) {
     max-height: calc(100dvh - var(--reader-bar-top) - 88px);
     overflow-y: auto;
     overscroll-behavior: contain;
-    box-shadow: var(--shadow-card);
-  }
-  /* With a paragraph's comments open, the column scrolls with the text, so the comment box
-     (lined up with its paragraph by useThreadLevelWithParagraph) stays beside it (CALM-9, B03). */
-  .tmc-reader-side:has(> [data-thread-slot]:not(:empty)) {
-    position: static;
-    max-height: none;
-    overflow-y: visible;
+    box-shadow: var(--shadow-popover);
   }
 }
-/* WIDE-2 (board B18-ReaderWide): the two thin 160 × 600 advert rails, only where there is no side
-   column and only once AdSense is live (RailAd draws them; the row turns into a grid only while one
-   is drawn, through :has). Each has its own column beside the
-   paper, so a rail never covers the text, and sticks under the chapter bar so it stays in view.
-   None below 1000 px, the right one only from 1000 px, both from 1200 px. */
-.tmc-reader-rail {
-  display: none;
-}
-@media (min-width: 1000px) {
-  .tmc-reader-row:has(> .tmc-reader-rail) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 160px;
-    align-items: start;
-    gap: 32px;
+@media (min-width: 1280px) {
+  .tmc-reader-row {
+    grid-template-columns: 160px minmax(0, 720px) 160px;
+    padding-inline: 40px;
   }
-  .tmc-reader-rail--right {
-    display: block;
-    position: sticky;
-    top: calc(var(--reader-bar-top) + 72px);
-  }
-}
-@media (min-width: 1200px) {
-  .tmc-reader-row:has(> .tmc-reader-rail) {
-    grid-template-columns: 160px minmax(0, 1fr) 160px;
+  .tmc-reader-text {
+    grid-column: 2;
   }
   .tmc-reader-rail--left {
     display: block;
-    position: sticky;
-    top: calc(var(--reader-bar-top) + 72px);
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .tmc-reader-rail--right {
+    grid-column: 3;
+  }
+  .tmc-reader-row:has(> .tmc-reader-side > :not(:empty)) {
+    grid-template-columns: 160px minmax(0, 720px) 360px;
+  }
+  .tmc-reader-row:has(> .tmc-reader-side > :not(:empty)) > .tmc-reader-side {
+    grid-column: 3;
+  }
+  .tmc-reader-row:has(> .tmc-reader-side > :not(:empty)) > .tmc-reader-rail--left {
+    display: block;
   }
 }
-/* WIDE-1 (board B18): the chapter bar's "Hide the side panel" toggle, pressed while the side
-   column is hidden, takes the pressed quiet button's reversed fill (see .button-glass above). */
-.tmc-side-panel-toggle[aria-pressed='true'],
-.tmc-side-panel-toggle[aria-pressed='true']:hover {
-  background-color: var(--quiet-pressed-bg, var(--plum-to));
-  color: var(--quiet-pressed-text, var(--on-plum));
+@media (min-width: 1440px) {
+  .tmc-reader-row {
+    padding-inline: 60px;
+  }
 }
 /* The reader's bottom sheet sits on the screen's bottom edge, so it has no bottom edge line (the
    box surface draws all four sides; CALM-7a). */

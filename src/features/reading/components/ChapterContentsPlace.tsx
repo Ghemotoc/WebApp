@@ -3,7 +3,7 @@
  * 2.2, board B02: "Contents in the bar (the chapter list in a panel, the current chapter
  * marked)").
  *
- * It opens from 1280 px at the top of the reader's side column, as its own box; below that in the
+ * It opens from 1024 px at the top of the reader's panel column, as its own box; below that in the
  * reader's bottom sheet (Reading settings open as a bar under the chapter bar since NEWLOOK-5b). Closed by default, it
  * opens from Contents, closes with ×, Escape or Contents again, and closing gives focus back to
  * Contents (WCAG 2.4.3). Opening moves focus to its heading, so the next Tab is inside it.
@@ -34,7 +34,7 @@ import { CloseIcon } from './ReaderIcons';
 
 /** What the place needs. */
 export interface ChapterContentsPlaceProps {
-  /** True in the side column (from 1280 px); false in the bottom sheet. */
+  /** True in the panel column (from 1024 px); false in the bottom sheet. */
   isInSideColumn: boolean;
   /** The story's address part, for the links. */
   storySlug: string;
@@ -62,9 +62,9 @@ function useCloseAndReturn(onClose: () => void) {
 }
 
 /**
- * Escape closes the panel in the side column (the sheet does it itself, as a dialog).
+ * Escape closes the panel in the panel column (the sheet does it itself, as a dialog).
  *
- * @param isActive - true in the side column
+ * @param isActive - true in the panel column
  * @param close - closes and gives focus back
  */
 function useEscapeCloses(isActive: boolean, close: () => void) {
@@ -166,7 +166,7 @@ function ContentsPanel(props: ChapterContentsPlaceProps & { close: () => void })
     <section
       id={chapterContentsPanelId}
       aria-labelledby={titleId}
-      // In the side column it is its own box; in the sheet the sheet is the box, with its padding.
+      // In the panel column it is its own box; in the sheet the sheet is the box, with its padding.
       className={cn('flex flex-col gap-4', props.isInSideColumn && 'box-surface rounded-card p-6')}
     >
       <div className="flex items-center justify-between gap-2">
@@ -215,7 +215,7 @@ function ContentsPanel(props: ChapterContentsPlaceProps & { close: () => void })
 /**
  * Renders the open list in its place.
  *
- * @returns the panel, in the side column or the sheet
+ * @returns the panel, in the panel column or the sheet
  */
 export function ChapterContentsPlace(props: ChapterContentsPlaceProps) {
   const { t } = useTranslation('reading');

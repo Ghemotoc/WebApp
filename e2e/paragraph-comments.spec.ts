@@ -5,8 +5,9 @@
  * What it proves:
  * - teacher opens a paragraph's marker, comments on that paragraph only, and the marker counts
  *   it; the thread closes with Close or Escape and hands focus back; the main list says "On
- *   paragraph 2" (criterion 1); at 1280 px and wider the thread opens in the side column
- *   "Reading tools" beside the paper and takes focus, and below that it opens in the bottom sheet,
+ *   paragraph 2" (criterion 1); at 1024 px and wider the thread opens in the panel column
+ *   "Reading tools" right of the text, from the top of the column (board B03, NEWLOOK-5b), and
+ *   takes focus, and below that it opens in the bottom sheet,
  *   a dialog that keeps focus inside (bundle CALM-5); its head is the paragraph's opening words
  *   and Close, with no title or count;
  * - the writer puts a new paragraph first: the comment follows its paragraph to number 3; the
@@ -86,31 +87,28 @@ function markerOf(page: Page, block: number) {
 }
 
 /**
- * Checks the open comment box lines up with its paragraph (CALM-9, board B03): About this story
- * ends above the box, and the box starts level with the paragraph, or just under About this story
- * when that reaches lower than the paragraph's top.
+ * Checks the open comment box sits in the panel column right of its paragraph, at the top of the
+ * column, as board B03 draws the notes (NEWLOOK-5b; it replaces CALM-9's box level with its
+ * paragraph).
  *
  * @param page - the reader
- * @param panel - the side column
+ * @param panel - the panel column
  * @param block - the open paragraph's number
  */
-async function expectBoxLevelWithParagraph(page: Page, panel: Locator, block: number) {
+async function expectBoxBesideParagraph(page: Page, panel: Locator, block: number) {
   const slot = panel.locator('[data-thread-slot]');
-  const row = page.locator('.tmc-paragraph-row', { has: page.locator(`p[data-block="${block}"]`) });
-  // Wait a frame for the measuring, then compare the tops.
+  const paragraph = page.locator(`p[data-block="${block}"]`);
   await expect
     .poll(async () => {
       const slotBox = await slot.boundingBox();
-      const rowBox = await row.boundingBox();
-      const aboveBox = await slot.locator('xpath=preceding-sibling::*[1]').boundingBox();
-      if (slotBox === null || rowBox === null || aboveBox === null) return 'not drawn';
-      if (aboveBox.y + aboveBox.height > slotBox.y + 1) return 'About this story overlaps';
-      if (slotBox.y < rowBox.y - 1) return 'box above its paragraph';
-      const aboutReachesLower = aboveBox.y + aboveBox.height > rowBox.y;
-      if (!aboutReachesLower && Math.abs(slotBox.y - rowBox.y) > 1) return 'box not level';
-      return 'level';
+      const panelBox = await panel.boundingBox();
+      const paragraphBox = await paragraph.boundingBox();
+      if (slotBox === null || panelBox === null || paragraphBox === null) return 'not drawn';
+      if (slotBox.x < paragraphBox.x + paragraphBox.width) return 'box over the text';
+      if (Math.abs(slotBox.y - panelBox.y) > 1) return 'box not at the top of the column';
+      return 'beside';
     })
-    .toBe('level');
+    .toBe('beside');
 }
 
 test.describe('comments on a paragraph (S1-E6-06)', () => {
@@ -124,16 +122,15 @@ test.describe('comments on a paragraph (S1-E6-06)', () => {
     await expect(marker).toHaveAccessibleName('Comment on this paragraph');
     await marker.click();
     await expect(marker).toHaveAttribute('aria-expanded', 'true');
-    // At 1280 px (Desktop Chrome) the thread opens in the side column and takes focus (CALM-5).
+    // At 1280 px (Desktop Chrome) the thread opens in the panel column and takes focus (CALM-5).
     const panel = page.getByRole('complementary', { name: 'Reading tools' });
     const thread = panel.getByRole('region', { name: 'Comments on paragraph 2' });
     await expect(thread).toContainText('No comments on this paragraph yet');
     // Its head: the paragraph's opening words, no title or count.
     await expect(thread.locator('blockquote')).toHaveText('The lift stopped between floors.');
     await expect(thread).toBeFocused();
-    // B03 (CALM-9): About this story sits above the box, and the box never starts above its
-    // paragraph; it starts level with it unless About this story reaches lower.
-    await expectBoxLevelWithParagraph(page, panel, 2);
+    // B03 (NEWLOOK-5b): the box sits right of the text, at the top of the panel column.
+    await expectBoxBesideParagraph(page, panel, 2);
     await thread
       .getByRole('textbox', { name: 'Comment on this paragraph' })
       .fill('That lift scared me.');
@@ -159,17 +156,13 @@ test.describe('comments on a paragraph (S1-E6-06)', () => {
     await page.context().close();
   });
 
-  test('on a wide screen the marker sits in the right margin, clear of the text and the side column', async ({
+  test('on a wide screen the marker sits in the right margin, clear of the text', async ({
     browser,
   }) => {
     // Robert, 24 Nov 2026: the comment mark goes on the right of the paragraph, not the left.
     const page = await openAs(browser, 'teacher');
     for (const width of [1024, 1280, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      // The side column (from 1280 px) loads only once the window is wide enough, and the text
-      // moves over when it arrives, so measure after it is drawn (WIDE-1).
-      const side = page.getByRole('complementary', { name: 'Reading tools' });
-      if (width >= 1280) await expect(side).toBeVisible();
       const marker = markerOf(page, 2);
       await expect(marker).toBeVisible();
       const markerBox = await marker.boundingBox();
@@ -180,23 +173,15 @@ test.describe('comments on a paragraph (S1-E6-06)', () => {
       // Right of the text, and still on the screen.
       expect(markerBox.x, `${width} px`).toBeGreaterThanOrEqual(textBox.x + textBox.width);
       expect(markerBox.x + markerBox.width, `${width} px`).toBeLessThanOrEqual(width);
-      // The side column (from 1280 px) starts to the right of the marker.
-      if (width >= 1280) {
-        const sideBox = await side.boundingBox();
-        expect(sideBox).not.toBeNull();
-        if (sideBox !== null) {
-          expect(markerBox.x + markerBox.width, `${width} px`).toBeLessThanOrEqual(sideBox.x);
-        }
-      }
     }
     await page.context().close();
   });
 
-  test('below 1280 px the thread opens in the bottom sheet, with no side column', async ({
+  test('below 1024 px the thread opens in the bottom sheet, with no panel column', async ({
     browser,
   }) => {
     const page = await openAs(browser, 'teacher');
-    await page.setViewportSize({ width: 1024, height: 800 });
+    await page.setViewportSize({ width: 900, height: 800 });
     await expect(page.getByTestId('reader-side-column')).toHaveCount(0);
     const marker = markerOf(page, 1);
     await marker.click();

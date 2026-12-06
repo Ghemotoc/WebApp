@@ -9,7 +9,7 @@
  * paragraph. The thread for an earlier version lists the comments left on paragraphs the writer
  * has since changed: its head says so in words, and it has no box, as there is no paragraph left
  * to comment on. Escape and Close shut it and hand focus back to what opened it.
- * Where it sits: from 1280 px in the reader's side column, as a glass card that takes focus when
+ * Where it sits: from 1024 px in the reader's panel column, as a glass card that takes focus when
  * the reader opened it (it sits away from its button); below that in the reader's bottom sheet,
  * which is the glass itself. LazyParagraphThread decides which.
  * data-paragraph-thread tells the copy protection and the "Share quote" bar that these are
@@ -59,9 +59,9 @@ export interface ParagraphThreadProps {
   place: ParagraphPlace;
   /** Shuts the thread; the opener puts focus back on itself. */
   onClose: () => void;
-  /** True in the side column beside the paper (from 1280 px); false under the paragraph. */
+  /** True in the panel column beside the paper (from 1024 px); false under the paragraph. */
   isInSidePanel?: boolean;
-  /** True when the thread should take focus as it opens (the side column, opened by the reader). */
+  /** True when the thread should take focus as it opens (the panel column, opened by the reader). */
   takesFocus?: boolean;
   /** The paragraph's opening words, ending in an ellipsis, for the head (not for 'earlier'). */
   openingWords?: string;
@@ -69,7 +69,7 @@ export interface ParagraphThreadProps {
   quote?: CommentQuote | null;
 }
 
-/** The card in the side column (board New-Reader): glass, round corners, no focus outline. */
+/** The card in the panel column (board New-Reader): glass, round corners, no focus outline. */
 const sidePanelCard = 'glass-pill rounded-card px-4 py-4 outline-none';
 
 /** In the bottom sheet the sheet is the glass, so the thread adds only the focus rule. */
@@ -167,7 +167,7 @@ function useThreadKeyboard(
     section.addEventListener('keydown', closeOnEscape);
     return () => section.removeEventListener('keydown', closeOnEscape);
   }, [sectionRef, onClose]);
-  // Step 2: in the side column the thread sits away from its button, so a reader who opened it
+  // Step 2: in the panel column the thread sits away from its button, so a reader who opened it
   // is taken into it (WCAG 2.4.3, focus order); preventScroll keeps the text where it is. The
   // flag is read once, as the thread opens: a later change must not pull focus back in.
   const takesFocusAtOpen = useRef(takesFocus);

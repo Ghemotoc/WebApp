@@ -47,13 +47,6 @@
     "timeLeftPage": "Pe pagină",
     "timeLeftHint": "Minute rămase din acest capitol",
     "moreOptions": "Mai multe opțiuni",
-    "sidePanel": {
-      "label": "Panou lateral",
-      "show": "Arată",
-      "hide": "Ascunde",
-      "hint": "Despre poveste, note și reclama din casetă",
-      "button": "Ascunde panoul lateral"
-    },
     "smallerText": "Text mai mic",
     "largerText": "Text mai mare",
     "smallerSample": "A−",

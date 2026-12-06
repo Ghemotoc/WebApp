@@ -10,7 +10,7 @@
     "sidePanel": "Side panel when a chapter opens",
     "shown": "Shown",
     "hidden": "Hidden",
-    "hint": "Hidden gives the chapter the whole width. Show and Hide in the reader still work, and the reader remembers the last choice."
+    "hint": "Hidden gives the chapter the whole width. The reader remembers the last choice."
   },
   "days": {
     "heading": "Reading days",

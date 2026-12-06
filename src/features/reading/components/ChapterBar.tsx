@@ -16,11 +16,11 @@
  * region, so screen readers aren't interrupted.
  * Where it sits: sticky at the top of the window. The website's top bar steps aside while it is
  * on screen, at every width (usePageOwnsEveryHeader), as board B02 draws the reader.
- * From 1280 px the Side panel button sits after Contents (WIDE-1): it hides or shows the reader's
- * side column (SidePanelControl, fetched only then through LazySidePanelControl, so the reader's
- * first download stays within its budget).
+ * The board draws no Side panel button (the WIDE-1 button left the bar in NEWLOOK-5b): whether
+ * panels open in the right column or under the bar is the "Side panel" row of Settings › Reading
+ * (board J34).
  * Who uses it: ChapterReading. What it calls: ChapterCharactersControl, ChapterContentsControl,
- * LazySidePanelControl, ReadingSettingsControl, ReadInSwitch and ReportButton.
+ * ReadingSettingsControl, ReadInSwitch and ReportButton.
  */
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -41,8 +41,6 @@ import {
 import { ChapterContentsControl, type ChapterContentsControlProps } from './ChapterContentsControl';
 import { LazyReadInSwitch } from './LazyReadInSwitch';
 import { ReadingSettingsControl, type ReadingSettingsControlProps } from './ReadingSettingsControl';
-import { LazySidePanelControl } from './LazySidePanelControl';
-import type { SidePanelControlProps } from './SidePanelControl';
 import { languageAttributes } from '@/lib/text-direction';
 
 /** What the bar needs. */
@@ -58,8 +56,6 @@ export interface ChapterBarProps {
   contents?: ChapterContentsControlProps | null;
   /** Characters' state and what it does, or null to leave it out (anything but a play with a cast). */
   characters?: ChapterCharactersControlProps | null;
-  /** The side panel's state and its toggle, or null below 1280 px, where there is none (WIDE-1). */
-  sidePanel?: SidePanelControlProps | null;
   /** The settings bar Aa opens, drawn under the progress line while it is open (board B04). */
   settingsBar?: ReactNode;
 }
@@ -80,22 +76,19 @@ function useMetaLine(chapter: ReaderChapter, minutesLeft: number | null): string
 }
 
 /**
- * The bar's panel buttons, in the board's order: Characters (a play, board B16), Aa, Contents,
- * then Side panel (from 1280 px, WIDE-1).
+ * The bar's panel buttons, in the board's order: Characters (a play, board B16), Aa, then
+ * Contents.
  *
  * @param props - each button's state, or null to leave it out
  * @returns the buttons
  */
-function PanelButtons(
-  props: Pick<ChapterBarProps, 'settings' | 'contents' | 'characters' | 'sidePanel'>,
-) {
-  const { settings, contents = null, characters = null, sidePanel = null } = props;
+function PanelButtons(props: Pick<ChapterBarProps, 'settings' | 'contents' | 'characters'>) {
+  const { settings, contents = null, characters = null } = props;
   return (
     <>
       {characters !== null && <ChapterCharactersControl {...characters} />}
       {settings !== null && <ReadingSettingsControl {...settings} />}
       {contents !== null && <ChapterContentsControl {...contents} />}
-      {sidePanel !== null && <LazySidePanelControl {...sidePanel} />}
     </>
   );
 }

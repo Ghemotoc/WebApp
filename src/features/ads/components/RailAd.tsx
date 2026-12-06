@@ -5,10 +5,10 @@
  * The rail shows the ad network's ad only (reader_rail_ad(), on once AdSense is live) under the
  * same "Ad" pill as every other ad (criterion 3; Q7), and draws nothing until then. It reads the
  * ad itself, so the reader's first download carries none of this: the reader fetches this file
- * (LazyRailAd) only on a window with room for rails and no side column. Where it sits (two from
- * about 1200 px, the right one only from about 1000 px) is the reader's CSS (.tmc-reader-rail in
- * styles/index.css); it stays in view as the reader scrolls and never covers the text, because it
- * has its own column beside the paper.
+ * (LazyRailAd) only on a window with room for rails. Where it sits (both from 1280 px, the right
+ * one from 1024 px, an open panel in the right one's place; boards B02 and B18) is the reader's
+ * CSS (.tmc-reader-rail in styles/index.css); it stays in view as the reader scrolls and never
+ * covers the text, because it has its own grid column beside the text.
  * Who shows it: the reader's ReaderRow, through LazyRailAd. What it calls: useRailAd and
  * NetworkAdCreative.
  */
@@ -24,7 +24,7 @@ import { NetworkAdCreative } from './NetworkAdCreative';
 export interface RailAdProps {
   /** The chapter's story and language, never anything about the reader. */
   context: AdPageContext;
-  /** Which edge: left from about 1200 px, right from about 1000 px. */
+  /** Which edge: left from 1280 px, right from 1024 px. */
   side: 'left' | 'right';
 }
 
