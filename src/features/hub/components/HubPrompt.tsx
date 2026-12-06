@@ -19,6 +19,7 @@ import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
+import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 
 import type { HubPrompt as HubPromptRow } from '../api/hubPrompts';
 import { useHubPrompts } from '../hooks/useHubPrompts';
@@ -45,6 +46,26 @@ function promptLine(
   const ends =
     daysLeft === 0 ? t('hub.prompt.endsToday') : t('hub.prompt.endsIn', { count: daysLeft });
   return `${t('hub.prompt.eyebrow')} · ${ends}`;
+}
+
+/**
+ * The line under a prompt: "412 writers tried it · the best three go on Prompt picks".
+ * The second half shows only for this week's prompt while staff keep Prompt picks on
+ * (NEWLOOK-3c; the board's "Sunday shelf" is Prompt picks, Robert, 5 Dec 2026, 17:05 UTC).
+ *
+ * @param props.prompt - the prompt shown
+ * @returns the line, or nothing when there is nothing to say
+ */
+function PromptMetaLine({ prompt }: { prompt: HubPromptRow }) {
+  const { t } = useHubTranslation();
+  const { isOn } = useFeatureFlags();
+  const parts: string[] = [];
+  if (prompt.writerCount > 0) parts.push(t('hub.prompt.tried', { count: prompt.writerCount }));
+  if (prompt.isCurrent && isOn('prompt_picks', false)) {
+    parts.push(parts.length === 0 ? t('hub.prompt.bestThreeFirst') : t('hub.prompt.bestThree'));
+  }
+  if (parts.length === 0) return null;
+  return <p className="m-0">{parts.join(' · ')}</p>;
 }
 
 /**
@@ -95,10 +116,9 @@ export function HubPrompt({ now }: { now: Date }) {
           {words}
         </p>
       </blockquote>
-      {/* Step 3: how many tried it, from the first writer, so a new prompt never reads "0". */}
-      {prompt.writerCount > 0 && (
-        <p className="m-0">{t('hub.prompt.tried', { count: prompt.writerCount })}</p>
-      )}
+      {/* Step 3: how many tried it, from the first writer, so a new prompt never reads "0",
+          and, while staff keep Prompt picks on, that the best three may go there (board A03). */}
+      <PromptMetaLine prompt={prompt} />
       <div className="mt-4 flex flex-wrap gap-3">
         <Link to={`/write/new?prompt=${prompt.promptId}`} className={buttonClassName()}>
           <ActionIcon name="pen" size={20} />

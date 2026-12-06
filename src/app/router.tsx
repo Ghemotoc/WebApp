@@ -461,6 +461,11 @@ const hubRoutes: RouteObject[] = [
     '/hub',
     async () => (await import('@/features/hub/components/WritersHubPage')).WritersHubPage,
   ),
+  // Contests and results (NEWLOOK-3c, board A03): open contests, class contests, published results.
+  lazyPage(
+    '/hub/contests',
+    async () => (await import('@/features/hub/components/ContestsPage')).ContestsPage,
+  ),
   // The learning path's lessons, one day at a time (GAPS-12g).
   lazyPage(
     '/hub/path',

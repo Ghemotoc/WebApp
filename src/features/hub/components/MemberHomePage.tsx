@@ -12,10 +12,10 @@
  * that second row (slot home_wide); then Trending this week with its genre chips and Completed
  * stories (the website home page's shelves, HomeShelves).
  * Side column: the yellow Writing card; Continue reading with 96 px covers; one side advert (slot
- * home_side, desktop only); the Writers' hub card; Talk this week.
- * The board's "This week" card (writing days and the reading goal) and the faces row are features
- * of their own (the handover's Features tab), each its own pull request; until they land their
- * places stay empty.
+ * home_side, desktop only); This week (the writing days, HomeWritingWeek, NEWLOOK-3c); the
+ * Writers' hub card; Talk this week.
+ * The board's reading goal under This week and the faces row are features of their own (the
+ * handover's Features tab), each its own pull request; until they land their places stay empty.
  * Who shows it: WebsiteHomePage, at /, when someone is signed in (the logo links to /).
  * What it calls: the Home* and Hub* sections below, BecauseYouReadShelf, PageAdSlot and
  * HomeShelves.
@@ -36,6 +36,7 @@ import { HomeSideContinue } from './HomeSideContinue';
 import { HomeSinceLastVisit } from './HomeSinceLastVisit';
 import { HomeTalk } from './HomeTalk';
 import { HomeWritingCard } from './HomeWritingCard';
+import { HomeWritingWeek } from './HomeWritingWeek';
 import { HubFollowingRow } from './HubFollowingRow';
 import { HubHomeCommentInvitations } from './HubHomeCommentInvitations';
 import { HubSpotlightInvitations } from './HubSpotlightInvitations';
@@ -79,6 +80,7 @@ function SideColumn({ now }: { now: Date }) {
       <HomeSideContinue />
       {/* Board A01: one side advert (slot home_side), hidden under 1200 px like every side box. */}
       <PageAdSlot pageKey="home" position={2} isSpaceReserved={false} />
+      <HomeWritingWeek />
       <HomeHubCard now={now} />
       <HomeTalk />
     </aside>

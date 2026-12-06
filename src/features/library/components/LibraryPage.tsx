@@ -9,7 +9,8 @@
  *      who can see the library, with Change (S1-E4-03, third criterion; S1-E13-01).
  *   2. ContinueReading, the page's one hero.
  *   3. LibraryShelves (Reading, Saved, Finished), then the first wide ad slot (S1-E12-01).
- *   4. ReadingListsCard, the bookshelves (GAPS-6, CALM-4).
+ *   4. ReadingListsCard, the bookshelves (GAPS-6, CALM-4), then ReadingGoalBox, "Only you see
+ *      this" with the private reading goal (boards C01 and C08; NEWLOOK reading goal).
  *   5. FollowingSection, writers and stories side by side from 900 px, then the second wide ad
  *      slot. The canvas draws a third, a box beside Reading days; a page holds at most two ad
  *      slots (decided 17 Oct 2026, 11:53), so it is left out (docs/board-fixes.md).
@@ -17,7 +18,7 @@
  *   7. The last row: ReadingHabitNote (Reading days, IDEAS-1b) and OfflineReadingNote side by
  *      side from 768 px, stacked below that (READSET-2, board C01; no advert beside them).
  * A brand-new library (nothing read, saved, on a bookshelf or followed, board C08) shows only
- * Continue reading with "Find a story", the bookshelves and the follows line, so a new member
+ * Continue reading with "Find a story", the bookshelves, Only you see this and the follows line, so a new member
  * isn't met by a page of empty sections.
  * A signed-out visitor gets a card asking them to log in.
  * What it calls: useLibraryOverview → my_library(); the sections call their own reads.
@@ -39,6 +40,7 @@ import { FollowingSection } from './FollowingSection';
 import { LibraryShelves } from './LibraryShelves';
 import { MyStoriesShelf } from './MyStoriesShelf';
 import { OfflineReadingNote } from './OfflineReadingNote';
+import { ReadingGoalBox } from './ReadingGoalBox';
 import { ReadingHabitNote } from './ReadingHabitNote';
 import { ReadingListsCard } from './ReadingListsCard';
 
@@ -101,6 +103,7 @@ function SignedInLibrary() {
       <>
         <ContinueReading items={overview.continueReading} />
         <ReadingListsCard />
+        <ReadingGoalBox />
         <FollowingSection />
       </>
     );
@@ -112,6 +115,7 @@ function SignedInLibrary() {
       {/* The page's first ad slot; a library has no single category, so it sends no context. */}
       <PageAdSlot pageKey="library" position={1} />
       <ReadingListsCard />
+      <ReadingGoalBox />
       <LibraryLowerSections />
     </>
   );

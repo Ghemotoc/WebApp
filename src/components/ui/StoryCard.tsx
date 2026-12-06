@@ -50,11 +50,6 @@ export interface StoryCardProps {
    * read it in that language (WCAG 3.1.2; S1-E3-01). Left out, the title takes the page's.
    */
   language?: string;
-  /**
-   * The name drawn on the cover under the title: the writer's pen name, or the author for a
-   * classic (boards A04, C01, A08). Left out, the cover shows the title only.
-   */
-  coverPenName?: string;
 }
 
 /**
@@ -85,20 +80,12 @@ export function StoryCard({
   progressPercent,
   hasNewChapter = false,
   language,
-  coverPenName,
 }: StoryCardProps) {
   const { t } = useTranslation();
-  // The drawn cover: decorative, because the title is repeated as text below. The pen name sits
-  // on its label under the title (boards A04, C01, A08).
+  // The drawn cover: decorative, because the title is repeated as text below. It draws the title
+  // alone, as boards A01, A04, C01 and A08 do: the pen name is written under the cover.
   const drawnCover = (
-    <DrawnCover
-      title={title}
-      penName={coverPenName}
-      choice={cover}
-      size="shelf"
-      isDecorative
-      className="w-full"
-    />
+    <DrawnCover title={title} choice={cover} size="shelf" isDecorative className="w-full" />
   );
   return (
     // min-w-0 with break-words on the title: a title that is one long word wraps inside the card

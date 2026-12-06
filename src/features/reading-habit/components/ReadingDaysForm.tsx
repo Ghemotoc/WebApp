@@ -11,7 +11,7 @@
  * Who shows it: ReadingDaysSettings. What it calls: checkHabitForm and the save mutation from
  * useReadingHabit.
  */
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { Switch } from '@/components/ui/Switch';
 import { TextInput } from '@/components/ui/TextInput';
@@ -135,6 +135,9 @@ export function ReadingDaysForm({ habit, save }: ReadingDaysFormProps) {
   const [problem, setProblem] = useState<HabitProblem | null>(null);
   // What was last sent, so leaving a field without changing it saves nothing.
   const [lastSent, setLastSent] = useState<HabitForm>(() => formFrom(habit));
+  // The saves in line: each waits for the one before, so an older save can never land after a
+  // newer one and undo it (leaving the target and then the time sends two saves close together).
+  const saveQueue = useRef<Promise<void>>(Promise.resolve());
   // Checks a set of values and saves them, or says what to fix first.
   const commit = (next: HabitForm) => {
     if (isSameForm(next, lastSent)) return;
@@ -145,8 +148,14 @@ export function ReadingDaysForm({ habit, save }: ReadingDaysFormProps) {
     }
     setProblem(null);
     setLastSent(next);
-    // A refused save is forgotten, so leaving the field again tries once more.
-    save.mutate(checked.choices, { onError: () => setLastSent(formFrom(habit)) });
+    // Sends it after any save still on its way. A refused save is forgotten, so leaving
+    // the field again tries once more; the refusal itself shows through save.isError.
+    saveQueue.current = saveQueue.current.then(() =>
+      save.mutateAsync(checked.choices).then(
+        () => undefined,
+        () => setLastSent(formFrom(habit)),
+      ),
+    );
   };
   const toggleReminder = () => {
     const next = { ...form, remindersOn: !form.remindersOn };

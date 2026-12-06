@@ -50,6 +50,7 @@ function detailsOf(contest: StaffContest): ContestDetails {
     prize_delivered_by: contest.prize_delivered_by,
     judges: contest.judges,
     rules_page_key: contest.rules_page_key,
+    sponsor_name: contest.sponsor_name,
   };
 }
 
@@ -78,6 +79,16 @@ function ContestPlainFields(props: {
         maxLength={contestFieldLimits.prizeDeliveredBy}
         value={details.prize_delivered_by}
         onChange={(event) => set({ prize_delivered_by: event.target.value })}
+      />
+      {/* NEWLOOK-3c (board A03): the hub names the sponsor, "sponsored by Libris"; empty means
+          the contest is the platform's own. */}
+      <TextInput
+        id="contest-sponsor-name"
+        label={t('staff.editor.fields.sponsor_name')}
+        hint={t('staff.editor.fields.sponsorNameHint')}
+        maxLength={contestFieldLimits.sponsorName}
+        value={details.sponsor_name}
+        onChange={(event) => set({ sponsor_name: event.target.value })}
       />
       <Textarea
         id="contest-judges"

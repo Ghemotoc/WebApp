@@ -32,7 +32,9 @@ if [ "$mode" = "gen" ]; then
   exit 0
 fi
 if ! diff -q "$committed_file" "$fresh_file" > /dev/null; then
-  diff -u "$committed_file" "$fresh_file" | head -60 || true
+  # Up to 400 lines, so one CI run shows the whole drift of a change made without a local
+  # database (cloud sessions can't start Supabase; NEWLOOK-3c, 5 Dec 2026).
+  diff -u "$committed_file" "$fresh_file" | head -400 || true
   echo "schema:check failed: $committed_file is out of date. Run: npx supabase db reset && npm run schema:gen, then commit it." >&2
   exit 1
 fi

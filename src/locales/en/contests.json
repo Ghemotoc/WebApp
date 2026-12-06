@@ -106,6 +106,8 @@
         "prize_ro": "Prize, in Română",
         "prize_en": "Prize, in English",
         "prize_delivered_by": "Who delivers the prize",
+        "sponsor_name": "Sponsor",
+        "sponsorNameHint": "Shown on the Writers’ hub as “sponsored by …”. Leave it empty for our own contest.",
         "judges": "Judges",
         "judgesHint": "Our staff plus any named partner judges. There is no public vote and a sponsor has no say in the result.",
         "rules_page_key": "Address of the rules help page",

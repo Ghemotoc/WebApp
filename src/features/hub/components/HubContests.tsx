@@ -4,11 +4,14 @@
  * how to enter, "Enter the contest" and "Rules and prizes"), then the other open contests as a
  * list of links, each with its closing words and facts.
  *
- * The board's "Contests and results" link at the heading's right is left out: there is no page
- * listing every contest yet (docs/board-fixes.md). With no contest open the section keeps its
- * heading with one quiet line (HUBMATCH-5).
+ * Since NEWLOOK-3c the heading carries the board's "Contests and results" link (to /hub/contests),
+ * each contest names who runs it ("<product name> contest", "sponsored by Libris"), and the
+ * competitions running in the member's own classes follow the open contests as rows ("Class 9B:
+ * My town in 2050 · Class contest · only the class sees it"), each a link to its class. With no
+ * contest open the section keeps its heading with one quiet line (HUBMATCH-5).
  * Who shows it: WritersHubPage. What it calls: useHubContests → writers_hub_contests(),
- * closingWords and contestFacts, HomeSectionHead.
+ * useMyClassContests → my_class_contests(), closingWords and contestFacts, HomeSectionHead and
+ * ClassContestItem.
  */
 import { Link } from 'react-router';
 
@@ -16,11 +19,14 @@ import { buttonClassName } from '@/components/ui/buttonStyles';
 import { MetaLine } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
 
+import type { ClassContest } from '../api/contestsAndResults';
 import type { HubContest } from '../api/hubContests';
 import { useHubContests } from '../hooks/useHubContests';
-import { closingWords, contestFacts } from '../lib/contestFacts';
+import { useMyClassContests } from '../hooks/useMyClassContests';
+import { closingWords, contestFacts, contestsPagePath } from '../lib/contestFacts';
 import { useHubTranslation } from '../registerHubTranslations';
 
+import { ClassContestItem } from './ClassContestItem';
 import { HomeSectionHead } from './HomeSectionHead';
 
 /**
@@ -69,15 +75,24 @@ function LeadContest({ contest, now }: { contest: HubContest; now: Date }) {
 }
 
 /**
- * The other open contests, as links.
+ * The other open contests, then the member's class contests, as links.
  *
  * @param props.contests - the contests after the first
+ * @param props.classContests - the competitions running in the member's classes
  * @param props.now - today, for the days left
  * @returns the list, or nothing when there is no other contest
  */
-function MoreContests({ contests, now }: { contests: HubContest[]; now: Date }) {
+function MoreContests({
+  contests,
+  classContests,
+  now,
+}: {
+  contests: HubContest[];
+  classContests: ClassContest[];
+  now: Date;
+}) {
   const { t, i18n } = useHubTranslation();
-  if (contests.length === 0) return null;
+  if (contests.length === 0 && classContests.length === 0) return null;
   const isRomanian = i18n.language === 'ro';
   return (
     <ul aria-label={t('hub.contests.more')} className="m-0 list-none p-0">
@@ -99,6 +114,12 @@ function MoreContests({ contests, now }: { contests: HubContest[]; now: Date }) 
           </Link>
         </li>
       ))}
+      {classContests.map((classContest) => (
+        <ClassContestItem
+          key={`${classContest.spaceSlug}-${classContest.contestName}`}
+          classContest={classContest}
+        />
+      ))}
     </ul>
   );
 }
@@ -112,17 +133,25 @@ function MoreContests({ contests, now }: { contests: HubContest[]; now: Date }) 
 export function HubContests({ now }: { now: Date }) {
   const { t } = useHubTranslation();
   const { contests, loadFailed } = useHubContests();
+  const { classContests } = useMyClassContests();
   const [lead, ...rest] = contests;
   return (
     <section aria-labelledby="hub-contests" className="flex flex-col gap-4">
-      <HomeSectionHead headingId="hub-contests" heading={t('hub.contests.emptyHeading')} />
+      {/* Board A03: "Contests and results" at the heading's right opens every contest and the
+          published results. */}
+      <HomeSectionHead
+        headingId="hub-contests"
+        heading={t('hub.contests.emptyHeading')}
+        linkTo={contestsPagePath}
+        linkWords={t('hub.contests.andResults')}
+      />
       {loadFailed && <Notice tone="error">{t('hub.contests.loadFailed')}</Notice>}
       {/* HUBMATCH-5: with no contest open the section keeps its place with one quiet line. */}
       {!loadFailed && lead === undefined && (
         <p className="m-0 text-ink-muted">{t('hub.contests.empty')}</p>
       )}
       {lead !== undefined && <LeadContest contest={lead} now={now} />}
-      <MoreContests contests={rest} now={now} />
+      <MoreContests contests={rest} classContests={classContests} now={now} />
     </section>
   );
 }

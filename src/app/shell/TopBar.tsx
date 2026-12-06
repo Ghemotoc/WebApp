@@ -31,7 +31,7 @@ import {
   visitorMenus,
   type NavigationItem,
 } from '@/app/navigation';
-import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon';
+import { CaretDownIcon } from '@/components/icons/CaretDownIcon';
 import { MenuButton } from '@/components/ui/MenuButton';
 import { brand } from '@/config/brand';
 import { BrandMark } from '@/features/branding/components/BrandMark';
@@ -118,7 +118,8 @@ function VisitorMenus() {
             }))}
           >
             {t(menu.labelKey)}
-            <ChevronDownIcon size={14} aria-hidden="true" />
+            {/* The board's "▾" after the name, as an SVG (DoD: icons are never glyphs). */}
+            <CaretDownIcon size={10} aria-hidden="true" />
           </MenuButton>
         </li>
       ))}
@@ -161,7 +162,7 @@ export function TopBar({
         aria-label={t('shell.home', { productName: brand.productName })}
         className="inline-flex min-h-11 items-center text-ink-heading no-underline"
       >
-        <BrandMark />
+        <BrandMark wordmarkSize="bar" />
       </Link>
       <nav aria-label={navigationLabel ?? t('shell.mainNavigation')}>
         {showsVisitorMenus ? (

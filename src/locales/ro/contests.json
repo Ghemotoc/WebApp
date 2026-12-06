@@ -106,6 +106,8 @@
         "prize_ro": "Premiul, în română",
         "prize_en": "Premiul, în engleză",
         "prize_delivered_by": "Cine oferă premiul",
+        "sponsor_name": "Sponsor",
+        "sponsorNameHint": "Apare în Spațiul scriitorilor ca „sponsorizat de …”. Lasă gol pentru un concurs al nostru.",
         "judges": "Juriul",
         "judgesHint": "Echipa noastră și eventualii jurați parteneri, numiți. Nu există vot public, iar sponsorul nu are niciun cuvânt în rezultat.",
         "rules_page_key": "Adresa paginii de ajutor cu regulamentul",

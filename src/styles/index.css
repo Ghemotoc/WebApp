@@ -179,6 +179,13 @@
   letter-spacing: -0.01em;
 }
 
+/* The top bar's larger name: kit/ag.css .logo draws it at 24/28 (boards A01, A02, A10; NEWLOOK-2
+   re-check). Used with `wordmark`, which sets the font and weight. */
+@utility wordmark-bar {
+  font-size: 24px;
+  line-height: 28px;
+}
+
 @utility type-long {
   font-family: var(--font-body);
   font-size: 17px;
@@ -266,10 +273,12 @@
  *   cover-book        the cover's box: a size container, so every size inside it is in cqi (1% of
  *                     the cover's width) and a cover looks the same at every size
  *   cover-label       Label: the paper label 12% from the top, 80.8% of the cover's width with
- *                     9.6% on each side, 4 px corners and no outline or rule (the brand page's
- *                     label; Robert, 23 Nov 2026, 20:26 UTC)
- *   cover-big         Big title: the title large at the top, a short rule, the pen name at the foot
- *   cover-initial     Initial: the title and pen name above one big letter, cropped by the edge
+ *                     9.6% on each side, 4 px corners and no outline or rule, holding the title
+ *                     only (board Q01, kit/ag.css .cv b: Literata 600 10cqi/1.25, padding 5% 4%)
+ *   cover-big         Big title: the title large at the top left (.cv.bigt b: 17cqi/1.04, 9% in)
+ *   cover-initial     Initial: the Big title's words over one big faint letter (.cv .ini: 112cqi,
+ *                     8% past the right edge and 16% past the foot)
+ *   cover-words-by    the pen name, where a place asks for it: centred at the foot (.cv .by)
  * The title's size comes from --fit (src/lib/cover-title.ts: x0.85 from 19 characters, x0.72 from
  * 29, x0.62 from 41, then smaller until the longest word and every line fit) and never goes below
  * 11 px; only at that floor does a word too long for its line break. Under 100 px a cover is a
@@ -305,8 +314,8 @@
   top: 12%;
   z-index: 2;
   box-sizing: border-box;
-  /* 9% and 8% of the cover's width, as the brand page's recipe (cover-label-recipe.css). */
-  padding: 9cqi 8cqi;
+  /* 5% and 4% of the cover's width (board Q01, kit/ag.css .cv b; NEWLOOK-1b re-check). */
+  padding: 5cqi 4cqi;
   text-align: center;
   /* The label's paper (board Q01, NEWLOOK-1b): ink on #FFFDF8 reads 17.1:1 on every colour. */
   background: #fffdf8;
@@ -325,21 +334,23 @@
   hyphens: none;
 }
 .cover-label .cover-words-title {
-  font-size: max(11px, calc(9cqi * var(--fit, 1)));
-  line-height: 1.15;
+  font-size: max(11px, calc(10cqi * var(--fit, 1)));
+  line-height: 1.25;
 }
-/* The pen name on the label: Inter 500 at 5.5cqi in the muted ink (the brand page's recipe). */
-.cover-label .cover-words-by {
-  margin-top: 6cqi;
-  font-size: max(11px, 5.5cqi);
-  font-weight: 500;
-  color: #4a3e60;
-}
+/* The pen name, only where a place passes one (the story page's big cover, board B01): centred
+   5% from the foot, Inter 600 at 5.2cqi, in the words' colour (.cv .by; NEWLOOK-1b re-check).
+   Shelf and list covers draw none, because the name is written under them. */
 .cover-words-by {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5%;
+  z-index: 2;
   display: block;
+  text-align: center;
   font-family: var(--font-body);
-  font-size: max(11px, 8.33cqi);
-  line-height: 1.2;
+  font-size: max(11px, 5.2cqi);
+  line-height: 1.3;
   font-weight: 600;
 }
 .cover-inner {
@@ -350,57 +361,51 @@
   display: flex;
   flex-direction: column;
 }
-.cover-big {
-  justify-content: space-between;
-  padding: 10cqi 10.4cqi 8.3cqi;
-}
-.cover-big .cover-words-title {
-  font-size: max(11px, calc(20cqi * var(--fit, 1)));
-}
-.cover-big-rule {
-  display: block;
-  width: 23.3cqi;
-  height: 2px;
-  margin-top: 8.3cqi;
-  border-radius: 1px;
-  background: var(--book-accent);
-}
-.cover-big .cover-words-by,
-.cover-initial .cover-words-by {
-  font-size: max(11px, 9.17cqi);
-}
+.cover-big,
 .cover-initial {
-  padding: 9.2cqi 10.4cqi 0;
+  /* 9% of the height from the top (13.5cqi on a 2:3 cover) and 9% of the width at each side
+     (.cv.bigt b). */
+  padding: 13.5cqi 9cqi 0;
 }
+.cover-big .cover-words-title,
 .cover-initial .cover-words-title {
-  font-size: max(11px, calc(12.5cqi * var(--fit, 1)));
-}
-.cover-initial .cover-words-by {
-  margin-top: 2.5cqi;
+  font-size: max(11px, calc(17cqi * var(--fit, 1)));
+  line-height: 1.04;
 }
 .cover-glyph {
+  position: absolute;
+  right: -8%;
+  bottom: -16%;
+  z-index: 1;
   font-family: var(--cover-font);
   font-weight: var(--cover-weight);
-  font-size: 170px;
-  letter-spacing: -0.04em;
+  font-size: 112cqi;
+  line-height: 1;
   /* NEWLOOK-1b, board Q01: the big letter is the words' own colour, faint (white at 32% on a
      dark cover, Revolver at 14% on a light one), so it reads as texture, never as a second title. */
-  fill: currentColor;
+  color: currentColor;
   opacity: var(--cover-glyph-opacity, 0.32);
+  pointer-events: none;
 }
 @container (max-width: 99px) {
-  .cover-big-rule,
   .cover-words-by {
     display: none;
   }
   .cover-label .cover-words-title {
-    font-size: calc(9cqi * var(--fit, 1));
+    font-size: calc(10cqi * var(--fit, 1));
   }
-  .cover-big .cover-words-title {
-    font-size: calc(20cqi * var(--fit, 1));
-  }
+  .cover-big .cover-words-title,
   .cover-initial .cover-words-title {
-    font-size: calc(12.5cqi * var(--fit, 1));
+    font-size: calc(17cqi * var(--fit, 1));
+  }
+}
+/* A small cover (64 px on board Q01, .cv.small b): a slightly larger title on a tighter label. */
+@container (max-width: 79px) {
+  .cover-label {
+    padding: 4cqi 3cqi;
+  }
+  .cover-label .cover-words-title {
+    font-size: calc(11cqi * var(--fit, 1));
   }
 }
 
@@ -2524,4 +2529,115 @@ html[data-comment-bar] .tmc-quote-share-bar {
   border-radius: var(--radius-card);
   background: var(--paper);
   color: var(--ink);
+}
+
+/* Writing days (NEWLOOK-3c; boards A01 "This week" and A03 "Writing days", kit .wk and .meter):
+   seven 48 px days with 10 px corners, a day with new words filled in the selected colour with a
+   tick, today ringed in raspberry (the main button's --plum-to, raspberry by day and at night, as the kit's --action), and, only while a member from 18 keeps a streak, a missed day
+   that the streak counts as rest drawn dashed. The month's bar is 8 px with 4 px ends. */
+.tmc-week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tmc-week-strip > li {
+  display: flex;
+  height: 48px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1px solid var(--line-box);
+  border-radius: 10px;
+  background: var(--surface-box-inner);
+  color: var(--meta);
+  font: 600 12px/14px var(--font-body);
+}
+.tmc-week-strip > li.tmc-week-strip__wrote {
+  border-color: var(--chip-on);
+  background: var(--chip-on);
+  color: var(--chip-on-text);
+}
+.tmc-week-strip > li.tmc-week-strip__today {
+  border: 2px solid var(--plum-to);
+  color: var(--ink);
+}
+.tmc-week-strip > li.tmc-week-strip__rest {
+  border-style: dashed;
+  background: transparent;
+}
+.tmc-writing-meter {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--line-box);
+}
+.tmc-writing-meter > span {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--plum-to);
+}
+/* The reading goal (boards A01 This week and C01 Library, kit .goal): a 56 px ring, a 6 px track
+   in the box line and the finished share in raspberry (--plum-to, the kit's --action) with round
+   ends, the "3/5" in Inter 600 14 px in the body colour. In Home's card the goal sits 16 px under
+   the week behind a 1 px line (kit ag.css .goal); in the Library it starts the box. */
+.tmc-goal-ring {
+  flex: none;
+}
+.tmc-goal-ring__track {
+  stroke: var(--line-box);
+}
+.tmc-goal-ring__arc {
+  stroke: var(--plum-to);
+}
+.tmc-goal-ring__words {
+  fill: var(--ink);
+  font: 600 14px var(--font-body);
+}
+.tmc-goal {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.tmc-goal--under-week {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-box);
+}
+.tmc-goal-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  width: min(440px, calc(100vw - 32px));
+}
+/* Milestones this month (NEWLOOK-3c; board A03, kit .dl): each row 10 px above and below its
+   line, and the note 10 px under the list, as the kit draws them (10 px sits between the spacing
+   steps, so it lives here rather than in a class on the page). */
+.tmc-mark-list > div {
+  padding: 10px 0;
+}
+.tmc-mark-list__note {
+  margin-top: 10px;
+}
+/* Writer of the week on the Writers' hub (NEWLOOK-3c; board A03, kit .nowbox, .note-line,
+   .btn-row): the lilac box with 20 px above and below and 24 px at the sides, staff's line in
+   Literata 16/26, and the two small buttons 14 px under it (20 and 14 px sit between the spacing
+   steps, so they live here as the kit draws them). */
+.tmc-nowbox {
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: var(--tint);
+}
+.tmc-note-line {
+  font: 400 16px/26px var(--font-story);
+  color: var(--ink);
+}
+.tmc-nowbox__actions {
+  margin-top: 14px;
 }

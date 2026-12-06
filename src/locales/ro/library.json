@@ -216,5 +216,34 @@
     "state": "Vine cu aplicațiile",
     "body": "Cititul offline vine cu aplicațiile {{productName}} pentru calculatoare și telefoane, după testul din martie 2027. Descărcările rămân încuiate în aplicație, așa că nu pot fi deschise ca fișiere în altă parte, și sunt șterse după 30 de zile sau imediat ce ieși din cont.",
     "website": "Pe site nu ai nimic de descărcat. Până apar aplicațiile, citești online aici, pe orice dispozitiv pe care intri în cont."
+  },
+  "goal": {
+    "heading": "Doar tu vezi asta",
+    "progress_one": "{{done}} din {{count}} poveste luna aceasta",
+    "progress_few": "{{done}} din {{count}} povești luna aceasta",
+    "progress_other": "{{done}} din {{count}} de povești luna aceasta",
+    "label": "Ținta de citit",
+    "change": "Schimbă ținta",
+    "noneTitle": "Încă nicio țintă de citit",
+    "noneBody": "Opțional. Alege ce citești și cât.",
+    "set": "Alege o țintă",
+    "formHeading": "Ținta de citit",
+    "formIntro": "O poveste se numără când ajunge pe raftul Terminate. Doar tu vezi ținta.",
+    "form": "Ce citești",
+    "forms": {
+      "any": "Orice poveste",
+      "fiction": "Ficțiune",
+      "poetry": "Poezie",
+      "nonfiction_essays": "Non-ficțiune",
+      "plays": "Teatru"
+    },
+    "count": "Povești pe lună",
+    "countHint": "Între 1 și 50.",
+    "countMissing": "Scrie câte povești pe lună, între 1 și 50.",
+    "save": "Salvează ținta",
+    "cancel": "Renunță",
+    "remove": "Șterge ținta",
+    "saveFailed": "Ținta nu s-a salvat. Încearcă din nou.",
+    "loadFailed": "Ținta de citit nu se poate citi acum."
   }
 }

@@ -167,6 +167,9 @@ export const footerColumns: FooterColumn[] = [
     links: [
       { href: '/legal/terms', labelKey: 'shell.footer.terms' },
       { href: '/legal/privacy', labelKey: 'shell.footer.privacy' },
+      // Cookies (board A02 footer): there is no cookie page of its own, so the link opens the
+      // privacy notice's "7. Cookies and storage" (LegalSectionCard scrolls to #section-7).
+      { href: '/legal/privacy#section-7', labelKey: 'shell.footer.cookies' },
       { href: '/legal/guidelines', labelKey: 'shell.footer.communityRules' },
       { href: '/legal/accessibility', labelKey: 'nav.accessibility' },
     ],

@@ -12,7 +12,7 @@
     "pageTitle": "{{title}} · {{productName}}",
     "mainNavigation": "Main",
     "footer": {
-      "about": "A free website for writing and reading stories, poems, plays and non-fiction. Writers keep the rights to their work, and there are no tracking ads. In Romanian and English, starting in Romania.",
+      "about": "A free website for writing and reading stories, poems, plays and non-fiction. No tracking ads.",
       "read": "Read",
       "trending": "Trending this week",
       "writeAndTalk": "Write and talk",
@@ -38,6 +38,7 @@
       "reportProblem": "Report a problem",
       "terms": "Terms",
       "privacy": "Privacy",
+      "cookies": "Cookies",
       "communityRules": "Community rules",
       "storeBadge": {
         "appStore": "Download on the App Store",

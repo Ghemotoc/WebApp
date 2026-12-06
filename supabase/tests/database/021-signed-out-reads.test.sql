@@ -232,8 +232,12 @@ select results_eq(
        -- Staff changes to a member's details: staff with the Users area only (ADMIN-EDIT).
        ('profile_staff_changes', 0::bigint),
        ('profiles', 0::bigint),
+       -- Prompt picks: contest staff only; members read hub_prompt_picks() (NEWLOOK-3c).
+       ('prompt_picks', 0::bigint),
        ('public_notices', 0::bigint),
        ('quote_cards', 0::bigint),
+       -- A private reading goal is the reader's only (NEWLOOK reading goal).
+       ('reading_goals', 0::bigint),
        -- A private reading streak is the reader's only (IDEAS-1b).
        ('reading_habits', 0::bigint),
        -- A reader's lists are theirs; a public one opens through reading_list() only (GAPS-6).
@@ -348,6 +352,8 @@ select results_eq(
        ('writer_spotlights', 0::bigint),
        -- Words per day: the writer only (GAPS-12f).
        ('writing_days', 0::bigint),
+       -- The writing days' target, month goal and streak choice: the member only (NEWLOOK-3c).
+       ('writing_habits', 0::bigint),
        ('writing_prompts', 0::bigint)
      ) as expected (table_name, visible_rows) order by 1 $$,
   'a signed-out visitor sees only public flags, settings, markets, published legal documents, languages, categories, genres, tags, counties and age rules by country, nothing else'

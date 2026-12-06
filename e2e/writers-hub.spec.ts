@@ -12,6 +12,8 @@
  * - the avatar menu has Resources, which lists the fifteen how-to guides from the CMS and the
  *   writers' rights page, and a guide opens as its help page;
  * - signed out, /hub asks the visitor to log in;
+ * - the Contests heading's "Contests and results" link opens /hub/contests, with the open contests
+ *   and the published results; signed out it shows the results and a log-in line (NEWLOOK-3c);
  * - both pages have no serious axe issue and no sideways scroll at 390, 768 and 1440 px, in light
  *   and night, Romanian and English (CLAUDE.md rules 9 and 21), and no doodle is drawn.
  * Test data: a throwaway account of its own, because the axe views change the account's language
@@ -200,14 +202,24 @@ test.describe('the Writers’ hub and Resources (G9a)', () => {
     await page.goto('/hub');
     const week = page.getByRole('region', { name: 'Săptămâna aceasta' });
     await expect(week).toBeVisible();
-    // The seed writer reads in Romanian. Each label sits beside a number, or beside "fewer than
-    // 5" when it comes from under 5 people.
-    // The labels are board A03's (HUBMATCH-3); new followers carry a plus sign ("+9").
-    for (const label of ['Capitole publicate', 'Lecturi noi', 'Comentarii', 'Urmăritori']) {
-      const row = week.locator('div', { has: page.getByText(label, { exact: true }) }).last();
-      await expect(row.locator('dd').first()).toHaveText(/^(\+?\d[\d,.]*|mai puțin de 5)$/);
+    // The seed writer reads in Romanian. Each number sits over its words, or "fewer than 5" when
+    // it comes from under 5 people. The words are board A03's (NEWLOOK-3c): notes and followers
+    // may carry a second count ("comentarii, 18 pe paragrafe", "urmăritori, 147 în total");
+    // new followers carry a plus sign ("+9").
+    const labels = [
+      /^capitole publicate$/,
+      /^lecturi noi$/,
+      /^comentarii(, .+ pe paragrafe)?$/,
+      /^urmăritori(, .+ în total)?$/,
+    ];
+    const terms = week.locator('dt');
+    await expect(terms).toHaveCount(labels.length);
+    for (const [index, label] of labels.entries()) {
+      await expect(terms.nth(index)).toHaveText(label);
+      await expect(week.locator('dd').nth(index)).toHaveText(/^(\+?\d[\d,.]*|mai puțin de 5)$/);
     }
-    await expect(week.getByText('în ultimele 7 zile')).toBeVisible();
+    // Board A03 has no "in the last 7 days" line any more.
+    await expect(week.getByText('în ultimele 7 zile')).toHaveCount(0);
     await expect(week.getByRole('link', { name: 'Toate cifrele' })).toHaveAttribute(
       'href',
       '/write',
@@ -254,7 +266,49 @@ test.describe('the Writers’ hub and Resources (G9a)', () => {
     ).toBeVisible();
   });
 
-  for (const view of everyView(['/hub', '/resources'])) {
+  test('the hub’s Contests and results link opens every contest and the results', async ({
+    browser,
+  }) => {
+    // Board A03 (NEWLOOK-3c): the link at the right of the Contests heading. The account reads
+    // Romanian here: the account's own language wins over the browser's, and the earlier tests
+    // leave it in English, so set it rather than depend on the order the tests ran in.
+    runSql(`update public.profiles set locale = 'ro' where handle = '${account.handle}';`);
+    const page = await openSignedIn(browser);
+    // Errors the page throws, so a broken render says why instead of only timing out.
+    const pageErrors: string[] = [];
+    page.on('pageerror', (error) => pageErrors.push(error.message));
+    await page.goto('/hub');
+    const contests = page.getByRole('region', { name: 'Concursuri', exact: true });
+    await expect(contests)
+      .toBeVisible()
+      .catch((error: Error) => {
+        throw new Error(`${error.message}\nPage errors: ${pageErrors.join(' | ') || 'none'}`);
+      });
+    await contests.getByRole('link', { name: 'Concursuri și rezultate' }).click();
+    await expect(page).toHaveURL(/\/hub\/contests$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Concursuri și rezultate' }))
+      .toBeVisible()
+      .catch((error: Error) => {
+        throw new Error(`${error.message}\nPage errors: ${pageErrors.join(' | ') || 'none'}`);
+      });
+    await expect(page.getByRole('heading', { name: 'Deschise pentru înscrieri' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Rezultate', exact: true })).toBeVisible();
+    await expectNoDoodles(page);
+    await page.context().close();
+  });
+
+  test('signed out, Contests and results shows the results and asks to log in', async ({
+    page,
+  }) => {
+    await page.goto('/hub/contests');
+    await expect(
+      page.getByText('Conectează-te ca să vezi concursurile deschise pentru înscrieri.'),
+    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Rezultate', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Deschise pentru înscrieri' })).toHaveCount(0);
+  });
+
+  for (const view of everyView(['/hub', '/resources', '/hub/contests'])) {
     test(`no serious axe issue on ${view.address} at ${view.width} px, ${view.theme}, ${view.language}`, async ({
       browser,
     }) => {

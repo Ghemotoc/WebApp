@@ -129,15 +129,28 @@ function Emblems({ light, dark, size }: EmblemsProps) {
   );
 }
 
+/** How big the name is drawn: 24/28 on the member and visitor top bar, 20/24 everywhere else. */
+type WordmarkSize = 'bar' | 'small';
+
+/** The utility classes for each wordmark size. */
+const wordmarkSizeClass: Record<WordmarkSize, string> = {
+  bar: 'wordmark wordmark-bar',
+  small: 'wordmark',
+};
+
 /**
- * The name as text: lower case, in the logo colour and in Funnel Display 700 at 20/24, the one
- * place that font is left in the new look (NEWLOOK-1a, the wordmark utility). Screen readers
- * still read the product name as written in the brand config.
+ * The name as text: lower case, in the logo colour and in Funnel Display 700, the one place that
+ * font is left in the new look (NEWLOOK-1a, the wordmark utility): 24/28 on the top bar (kit/ag.css
+ * .logo, NEWLOOK-2 re-check), 20/24 elsewhere. Screen readers still read the product name as
+ * written in the brand config.
  *
+ * @param props.size - which size to draw
  * @returns the wordmark
  */
-function Wordmark() {
-  return <span className="wordmark lowercase text-logo">{brand.productName}</span>;
+function Wordmark({ size }: { size: WordmarkSize }) {
+  return (
+    <span className={`${wordmarkSizeClass[size]} lowercase text-logo`}>{brand.productName}</span>
+  );
 }
 
 /**
@@ -145,17 +158,18 @@ function Wordmark() {
  *
  * @returns the logo picture or the wordmark
  */
-function NameOrLogo({ logo }: { logo: string | null }) {
-  if (logo === null) return <Wordmark />;
+function NameOrLogo({ logo, size }: { logo: string | null; size: WordmarkSize }) {
+  if (logo === null) return <Wordmark size={size} />;
   return <img src={logo} alt={brand.productName} className="h-8 w-auto max-w-[200px]" />;
 }
 
 /**
  * Renders the mark.
  *
+ * @param props.wordmarkSize - 'bar' on the top bar (24/28), 'small' elsewhere (the default, 20/24)
  * @returns the emblem and the name or logo
  */
-export function BrandMark() {
+export function BrandMark({ wordmarkSize = 'small' }: { wordmarkSize?: WordmarkSize }) {
   const pictures = useBrandAssets();
   const hasAnyLogo = pictures.logo_light !== null || pictures.logo_dark !== null;
   return (
@@ -165,14 +179,14 @@ export function BrandMark() {
       {hasAnyLogo ? (
         <>
           <span className="tmc-light-only inline-flex">
-            <NameOrLogo logo={pictures.logo_light} />
+            <NameOrLogo logo={pictures.logo_light} size={wordmarkSize} />
           </span>
           <span className="tmc-night-only inline-flex">
-            <NameOrLogo logo={pictures.logo_dark} />
+            <NameOrLogo logo={pictures.logo_dark} size={wordmarkSize} />
           </span>
         </>
       ) : (
-        <Wordmark />
+        <Wordmark size={wordmarkSize} />
       )}
     </span>
   );

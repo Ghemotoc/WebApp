@@ -279,6 +279,7 @@
       "parental_consents": "Ce a acceptat părintele sau tutorele tău și când.",
       "picture_checks": "Verificările pozelor încărcate de tine.",
       "quote_cards": "Cardurile cu citate făcute de tine.",
+      "reading_goals": "Ținta ta de citit: câte povești pe lună și de ce fel.",
       "reading_habits": "Setările private pentru seria de citit.",
       "reading_list_stories": "Ce povești sunt pe fiecare raft și când a fost adăugată fiecare.",
       "reading_lists": "Rafturile: numele fiecăruia și dacă este public.",
@@ -316,6 +317,7 @@
       "teacher_checks": "Cererea pentru insigna de profesor.",
       "waitlist_entries": "Locul tău pe lista de așteptare: când te-ai înscris, ce ai spus că vrei să faci (să scrii, să citești sau amândouă) și când ai fost primit.",
       "writer_spotlights": "Când ai fost ales scriitorul săptămânii și răspunsul dat de tine.",
+      "writing_habits": "Ținta ta de zile de scris, ținta lunii de scris și dacă ții o serie.",
       "writing_days": "Câte cuvinte noi ai scris în fiecare zi (niciodată cuvintele în sine)."
     },
     "empty": "(gol)",

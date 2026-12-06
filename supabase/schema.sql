@@ -1536,6 +1536,7 @@ CREATE OR REPLACE FUNCTION "public"."account_deletion_rules"() RETURNS TABLE("ta
     ('picture_checks', 'own_step', 0, 'deleted unless a case or an authority''s order keeps the picture'),
     ('quote_cards', 'delete', 1, null),
     ('rate_limit_events', 'delete', 1, null),
+    ('reading_goals', 'delete', 1, null),
     ('reading_habits', 'delete', 1, null),
     ('reading_list_stories', 'delete', 1, null),
     ('reading_lists', 'delete', 2, null),
@@ -1575,7 +1576,8 @@ CREATE OR REPLACE FUNCTION "public"."account_deletion_rules"() RETURNS TABLE("ta
     ('waitlist_entries', 'delete', 1, null),
     ('writer_ranks', 'delete', 1, null),
     ('writer_spotlights', 'delete', 1, null),
-    ('writing_days', 'delete', 1, null);
+    ('writing_days', 'delete', 1, null),
+    ('writing_habits', 'delete', 1, null);
 $$;
 
 
@@ -8698,6 +8700,53 @@ COMMENT ON FUNCTION "public"."admin_pictures_to_check"() IS 'Staff: the pictures
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_prompt_picks_state"("prompt_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  current_picks jsonb;
+  suggestions jsonb;
+begin
+  -- Step 1: the Writers' hub staff only (the server decides, architecture 1.8.1).
+  if not public.staff_may('contests', 'view') then
+    raise exception 'Only contest staff can see prompt picks.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: the prompt's picks as they stand, in order.
+  select coalesce(jsonb_agg(prompt_picks.story_id order by prompt_picks.position), '[]'::jsonb)
+  into current_picks
+  from public.prompt_picks
+  where prompt_picks.writing_prompt_id = prompt_id and prompt_picks.removed_at is null;
+  -- Step 3: the stories from this prompt that may be picked, the most liked first.
+  select coalesce(jsonb_agg(row_json order by likes desc, reads desc, title), '[]'::jsonb)
+  into suggestions
+  from (
+    select jsonb_build_object('story_id', stories.id, 'slug', stories.slug, 'title', stories.title,
+        'writer_handle', profiles.handle, 'likes', public.story_like_total(stories.id),
+        'reads', public.story_read_total(stories.id)) as row_json,
+      public.story_like_total(stories.id) as likes, public.story_read_total(stories.id) as reads,
+      stories.title
+    from public.stories
+    join public.profiles on profiles.id = stories.user_id
+    where stories.writing_prompt_id = prompt_id
+      and stories.deleted_at is null
+      and public.prompt_pick_refusal(prompt_id, stories.id) is null
+    order by likes desc, reads desc, stories.title
+    limit 20
+  ) as ranked;
+  return jsonb_build_object('is_shown', public.is_feature_enabled('prompt_picks'),
+    'picks', current_picks, 'suggestions', suggestions);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_prompt_picks_state"("prompt_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_prompt_picks_state"("prompt_id" "uuid") IS 'Contest staff: the Prompt picks switch, a prompt''s current picks and up to 20 suggestions, most likes first, reads breaking ties (NEWLOOK-3c).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_publish_classic"("target_story_id" "uuid") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -10718,7 +10767,7 @@ begin
     what_counts_ro = changed.what_counts_ro, what_counts_en = changed.what_counts_en,
     word_limit = changed.word_limit, prize_ro = changed.prize_ro, prize_en = changed.prize_en,
     prize_delivered_by = changed.prize_delivered_by, judges = changed.judges,
-    rules_page_key = changed.rules_page_key
+    rules_page_key = changed.rules_page_key, sponsor_name = changed.sponsor_name
   where id = target_contest_id;
   perform public.log_staff_action('contest.saved', 'contests', target_contest_id::text, null, null,
     to_jsonb(current_row) - array['created_at', 'updated_at'], to_jsonb(changed) - array['created_at', 'updated_at']);
@@ -12596,6 +12645,98 @@ COMMENT ON FUNCTION "public"."admin_set_permission"("target_user_id" "uuid", "ch
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_set_prompt_picks"("prompt_id" "uuid", "story_ids" "uuid"[], "reason" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  picks uuid[] := coalesce(story_ids, '{}');
+  before_list uuid[];
+  refused text;
+  pick_position integer;
+begin
+  -- Step 1: the Writers' hub staff only, with a reason.
+  if not public.staff_may('contests', 'act') then
+    raise exception 'Only contest staff can change prompt picks.' using errcode = 'insufficient_privilege';
+  end if;
+  if reason is null or btrim(reason) = '' then
+    raise exception 'Say why you are changing the prompt picks.' using errcode = 'check_violation';
+  end if;
+  if not exists (select 1 from public.writing_prompts
+                 where writing_prompts.id = prompt_id and writing_prompts.deleted_at is null) then
+    raise exception 'There is no such writing prompt.' using errcode = 'no_data_found';
+  end if;
+  -- Step 2: the list's shape: three places at most, no story twice.
+  if cardinality(picks) > 3 then
+    raise exception 'Prompt picks hold at most 3 stories.' using errcode = 'check_violation';
+  end if;
+  if cardinality(picks) <> (select count(distinct pick) from unnest(picks) as pick) then
+    raise exception 'A story is in the list twice.' using errcode = 'check_violation';
+  end if;
+  -- Step 3: every story must come from this prompt and be open to everyone.
+  select public.prompt_pick_refusal(prompt_id, pick) into refused
+  from unnest(picks) as pick
+  where public.prompt_pick_refusal(prompt_id, pick) is not null
+  limit 1;
+  if refused is not null then
+    raise exception 'A story in the list can''t be picked: %.', refused using errcode = 'check_violation';
+  end if;
+  -- Step 4: take the old picks out (kept as a record) and put the new ones in, in order.
+  select coalesce(array_agg(prompt_picks.story_id order by prompt_picks.position), '{}')
+  into before_list
+  from public.prompt_picks
+  where prompt_picks.writing_prompt_id = prompt_id and prompt_picks.removed_at is null;
+  update public.prompt_picks set removed_at = now(), updated_at = now()
+  where prompt_picks.writing_prompt_id = prompt_id and prompt_picks.removed_at is null;
+  for pick_position in 1 .. cardinality(picks) loop
+    insert into public.prompt_picks (writing_prompt_id, story_id, position, user_id)
+    values (prompt_id, picks[pick_position], pick_position, (select auth.uid()));
+  end loop;
+  -- Step 5: the audit row with both lists, in the same transaction.
+  perform public.log_staff_action('prompt_picks.set', 'writing_prompts', prompt_id::text, null, reason,
+    jsonb_build_object('story_ids', to_jsonb(before_list)),
+    jsonb_build_object('story_ids', to_jsonb(picks)));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_set_prompt_picks"("prompt_id" "uuid", "story_ids" "uuid"[], "reason" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_set_prompt_picks"("prompt_id" "uuid", "story_ids" "uuid"[], "reason" "text") IS 'Contest staff: replace a prompt''s picks (at most 3, each from the prompt and open to everyone), logged with before and after (NEWLOOK-3c).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_set_prompt_picks_shown"("turn_on" boolean) RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  was_on boolean;
+begin
+  -- Step 1: the Writers' hub staff only.
+  if not public.staff_may('contests', 'act') then
+    raise exception 'Only contest staff can switch prompt picks.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: the flag as it was, locked, then the change and its log line together.
+  select feature_flags.is_enabled into was_on from public.feature_flags
+  where feature_flags.key = 'prompt_picks' for update;
+  update public.feature_flags set is_enabled = coalesce(turn_on, false), updated_at = now()
+  where feature_flags.key = 'prompt_picks';
+  perform public.log_staff_action('settings.flag', 'feature_flags', 'prompt_picks', null, null,
+    jsonb_build_object('is_enabled', was_on), jsonb_build_object('is_enabled', coalesce(turn_on, false)));
+  return coalesce(turn_on, false);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_set_prompt_picks_shown"("turn_on" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_set_prompt_picks_shown"("turn_on" boolean) IS 'Contest staff: switch Prompt picks on the Writers'' hub on or off, logged like a Settings flag (NEWLOOK-3c).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_set_setting"("setting_key" "text", "new_value" "jsonb") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -12830,6 +12971,83 @@ ALTER FUNCTION "public"."admin_set_writer_follow_picks"("handles" "text"[], "rea
 
 
 COMMENT ON FUNCTION "public"."admin_set_writer_follow_picks"("handles" "text"[], "reason" "text") IS 'Admins and the owner: replace "To follow this week" by username, logged with before and after (user story 1.4).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_set_writer_spotlight_interview"("spotlight_id" "uuid", "link" "text") RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  cleaned text := nullif(btrim(coalesce(link, '')), '');
+  previous_row public.writer_spotlights;
+  saved public.writer_spotlights;
+begin
+  -- Step 1: staff with the contests area only (the server decides, architecture 1.8.1).
+  if not public.staff_may('contests', 'act') then
+    raise exception 'Only contest staff can change the writer of the week.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: a link must be a secure web address; the table's check says the same.
+  if cleaned is not null and (cleaned !~ '^https://[^\s]+$' or char_length(cleaned) > 500) then
+    raise exception 'The interview link must start with https:// and be at most 500 characters.'
+      using errcode = 'check_violation', hint = 'bad_link';
+  end if;
+  -- Step 3: the pick, if it is still there.
+  select * into previous_row from public.writer_spotlights
+  where writer_spotlights.id = spotlight_id and writer_spotlights.deleted_at is null;
+  if previous_row.id is null then
+    return false;
+  end if;
+  update public.writer_spotlights
+  set interview_url = cleaned, updated_by_user_id = (select auth.uid()), updated_at = now()
+  where writer_spotlights.id = previous_row.id
+  returning * into saved;
+  -- Step 4: the audit log, in the same transaction, with the link before and after.
+  perform public.log_staff_action('writer_spotlight.interview', 'writer_spotlights', saved.id::text, saved.user_id,
+    null, jsonb_build_object('interview_url', previous_row.interview_url),
+    jsonb_build_object('interview_url', saved.interview_url));
+  return true;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."admin_set_writer_spotlight_interview"("spotlight_id" "uuid", "link" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_set_writer_spotlight_interview"("spotlight_id" "uuid", "link" "text") IS 'Contest staff add, change or clear the interview link of a writer-of-the-week pick; logged (NEWLOOK-3c, board A03).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  was_on boolean;
+begin
+  -- Step 1: the Writers' hub staff only, and only these three switches.
+  if not public.staff_may('contests', 'act') then
+    raise exception 'Only contest staff can switch writing days.' using errcode = 'insufficient_privilege';
+  end if;
+  if feature_key is null or feature_key not in ('writing_days', 'writing_milestones', 'reading_goal') then
+    raise exception 'Only writing_days, writing_milestones and reading_goal switch here.' using errcode = 'check_violation';
+  end if;
+  -- Step 2: the flag as it was, locked, then the change and its log line together.
+  select feature_flags.is_enabled into was_on from public.feature_flags
+  where feature_flags.key = feature_key for update;
+  update public.feature_flags set is_enabled = coalesce(turn_on, false), updated_at = now()
+  where feature_flags.key = feature_key;
+  perform public.log_staff_action('settings.flag', 'feature_flags', feature_key, null, null,
+    jsonb_build_object('is_enabled', was_on), jsonb_build_object('is_enabled', coalesce(turn_on, false)));
+  return coalesce(turn_on, false);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) IS 'Contest staff: switch the writing days week, the milestones or the reading goal on or off, logged like a Settings flag (NEWLOOK-3c, reading goal).';
 
 
 
@@ -14266,7 +14484,7 @@ COMMENT ON FUNCTION "public"."admin_writer_follow_picks"() IS 'Admins and the ow
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_writer_spotlights"() RETURNS TABLE("spotlight_id" "uuid", "handle" "text", "display_name" "text", "starts_on" "date", "reason_ro" "text", "reason_en" "text", "answer" "text")
+CREATE OR REPLACE FUNCTION "public"."admin_writer_spotlights"() RETURNS TABLE("spotlight_id" "uuid", "handle" "text", "display_name" "text", "starts_on" "date", "reason_ro" "text", "reason_en" "text", "answer" "text", "interview_url" "text")
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -14278,7 +14496,8 @@ begin
     select writer_spotlights.id, profiles.handle,
       public.display_name(profiles.handle, profiles.pen_name),
       writer_spotlights.starts_on, writer_spotlights.reason_ro, writer_spotlights.reason_en,
-      public.writer_spotlight_answer(writer_spotlights)
+      public.writer_spotlight_answer(writer_spotlights),
+      writer_spotlights.interview_url
     from public.writer_spotlights
     join public.profiles on profiles.id = writer_spotlights.user_id
     where writer_spotlights.deleted_at is null
@@ -14291,7 +14510,7 @@ $$;
 ALTER FUNCTION "public"."admin_writer_spotlights"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_writer_spotlights"() IS 'Contest staff list the writer-of-the-week picks with each writer''s answer (GAPS-12e).';
+COMMENT ON FUNCTION "public"."admin_writer_spotlights"() IS 'Contest staff list the writer-of-the-week picks with each writer''s answer and interview link (GAPS-12e, NEWLOOK-3c).';
 
 
 
@@ -24297,8 +24516,10 @@ CREATE TABLE IF NOT EXISTS "public"."contests" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "results_published_at" timestamp with time zone,
+    "sponsor_name" "text" DEFAULT ''::"text" NOT NULL,
     CONSTRAINT "contests_age_groups_are_known" CHECK (("age_groups" <@ ARRAY['13_to_15'::"text", '16_to_17'::"text", '18_plus'::"text"])),
     CONSTRAINT "contests_rules_key_is_an_address" CHECK ((("rules_page_key" IS NULL) OR ("rules_page_key" ~ '^[a-z0-9][a-z0-9-]{0,59}$'::"text"))),
+    CONSTRAINT "contests_sponsor_name_length" CHECK (("char_length"("sponsor_name") <= 80)),
     CONSTRAINT "contests_word_limit_is_sensible" CHECK ((("word_limit" IS NULL) OR (("word_limit" >= 100) AND ("word_limit" <= 500000))))
 );
 
@@ -24312,6 +24533,10 @@ Writing contests run from the admin site (S1-E11-15). Staff-written platform dat
 
 
 COMMENT ON COLUMN "public"."contests"."results_published_at" IS 'When the results went public on the landing page (S1-E11-15 criterion 8).';
+
+
+
+COMMENT ON COLUMN "public"."contests"."sponsor_name" IS 'Who sponsors the contest, as staff type it ("Libris"); empty for a contest the platform runs itself. Shown on the Writers'' hub (NEWLOOK-3c, board A03).';
 
 
 
@@ -24362,10 +24587,13 @@ begin
   changed.prize_en := btrim(coalesce(details ->> 'prize_en', current_row.prize_en));
   changed.prize_delivered_by := btrim(coalesce(details ->> 'prize_delivered_by', current_row.prize_delivered_by));
   changed.judges := btrim(coalesce(details ->> 'judges', current_row.judges));
+  -- NEWLOOK-3c: the sponsor, shown on the hub as "sponsored by …".
+  changed.sponsor_name := btrim(coalesce(details ->> 'sponsor_name', current_row.sponsor_name));
   if greatest(length(changed.name_ro), length(changed.name_en)) > 120
      or greatest(length(changed.what_counts_ro), length(changed.what_counts_en)) > 1000
      or greatest(length(changed.prize_ro), length(changed.prize_en), length(changed.judges)) > 500
-     or length(changed.prize_delivered_by) > 200 then
+     or length(changed.prize_delivered_by) > 200
+     or length(changed.sponsor_name) > 80 then
     raise exception 'A field is too long.' using errcode = 'check_violation', hint = 'too_long';
   end if;
   -- Step 2: the dates (JSON null clears one).
@@ -24650,6 +24878,45 @@ ALTER FUNCTION "public"."contest_writer_fits"("target" "public"."contests") OWNE
 
 
 COMMENT ON FUNCTION "public"."contest_writer_fits"("target" "public"."contests") IS 'Internal: true when the caller''s age group and market are among the contest''s (S1-E11-15 criterion 1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."contests_with_results"() RETURNS TABLE("contest_id" "uuid", "name_ro" "text", "name_en" "text", "page_slug" "text", "results_published_at" timestamp with time zone, "entry_count" integer, "winner_name" "text", "sponsor_name" "text")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select contests.id, contests.name_ro, contests.name_en, pages.slug,
+    contests.results_published_at,
+    -- Step 1: the entries that counted (withdrawn and disqualified ones don't).
+    (select count(*)::integer from public.contest_entries
+     where contest_entries.contest_id = contests.id and contest_entries.status = 'valid'),
+    -- Step 2: the winner by pen name, as the landing page names them; the first by handle when
+    -- staff named more than one.
+    coalesce((select public.display_name(profiles.handle, profiles.pen_name)
+              from public.contest_entries as entries
+              join public.profiles on profiles.id = entries.user_id
+              where entries.contest_id = contests.id and entries.status = 'valid'
+                and entries.award = 'winner'
+              order by profiles.handle
+              limit 1), ''),
+    contests.sponsor_name
+  from public.contests
+  join public.landing_pages as pages on pages.id = contests.landing_page_id
+  -- Step 3: only published results on a page that still shows. The live version is joined and
+  -- its id tested, because a whole row "is not null" only when every one of its columns is.
+  cross join lateral public.landing_page_live_version(pages.id) as live
+  where contests.results_published_at is not null
+    and pages.archived_at is null
+    and live.id is not null
+  order by contests.results_published_at desc, contests.name_en
+  limit 50;
+$$;
+
+
+ALTER FUNCTION "public"."contests_with_results"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."contests_with_results"() IS 'Contests whose results are published, newest first, with the winner''s pen name, for the Contests and results page (NEWLOOK-3c, board A03). Public, like the landing pages that show the same results.';
 
 
 
@@ -25707,6 +25974,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_held_tables"() RETURNS TABLE("t
     ('moderated_items', true, null),
     ('on_call_rota', true, null),
     ('profile_staff_changes', false, 'each change staff made to the member''s details reaches them as a notification naming the detail and quoting the reason, which is in their export; the record itself also holds the staff member''s user ID and the old value, which the audit log keeps too'),
+    ('prompt_picks', false, 'user_id is the staff member who chose a story for Prompt picks, not data about their account; the pick itself shows on the Writers'' hub, and the writer''s story is in their own export'),
     ('removed_passages', false, 'the exact words staff removed, which may be someone else''s personal data removed to protect them; the removal itself is in story_revisions'),
     ('safeguarding_referrals', false, 'referrals to the police or a prosecutor; handing them out could harm an investigation (GDPR art. 23; lawyer to check)'),
     ('sanctions', true, null),
@@ -25727,7 +25995,7 @@ $$;
 ALTER FUNCTION "public"."data_export_held_tables"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."data_export_held_tables"() IS 'Internal: every staff table with a user_id and whether Download my data''s "held_about_you" includes it, or why not (QA-7, LOGS-1a, LOOK-4a, S1-E11-33, S1-E11-42, user stories 1.4, 1.6 and 1.9; GDPR art. 15).';
+COMMENT ON FUNCTION "public"."data_export_held_tables"() IS 'Internal: every staff table with a user_id and whether Download my data''s "held_about_you" includes it, or why not (QA-7, LOGS-1a, LOOK-4a, S1-E11-33, S1-E11-42, NEWLOOK-3c, user stories 1.4, 1.6 and 1.9; GDPR art. 15).';
 
 
 
@@ -25800,6 +26068,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_tables"() RETURNS TABLE("table_
     ('picture_checks', true, null),
     ('quote_cards', true, null),
     ('rate_limit_events', false, 'a security counter kept for two days'),
+    ('reading_goals', true, null),
     ('reading_habits', true, null),
     ('reading_list_stories', true, null),
     ('reading_lists', true, null),
@@ -25839,6 +26108,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_tables"() RETURNS TABLE("table_
     ('waitlist_entries', true, null),
     ('writer_spotlights', true, null),
     ('writing_days', true, null),
+    ('writing_habits', true, null),
     ('writer_ranks', false, 'worked out from the person''s published chapters, which are in the export; the rank itself shows on the profile');
 $$;
 
@@ -31971,6 +32241,67 @@ COMMENT ON FUNCTION "public"."house_ad_for_slot"("wanted_page_key" "text", "used
 
 
 
+CREATE OR REPLACE FUNCTION "public"."hub_prompt_picks"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with caller as (
+    select (select auth.uid()) as id
+  ),
+  blocked as (
+    select blocks.blocked_user_id as person_id from public.blocks, caller where blocks.user_id = caller.id
+    union
+    select blocks.user_id from public.blocks, caller where blocks.blocked_user_id = caller.id
+  ),
+  latest_prompt as (
+    -- The newest prompt that has started and still has picks.
+    select writing_prompts.id, writing_prompts.prompt_ro, writing_prompts.prompt_en
+    from public.writing_prompts
+    where writing_prompts.deleted_at is null
+      and writing_prompts.starts_on <= public.romania_today()
+      and exists (select 1 from public.prompt_picks
+                  where prompt_picks.writing_prompt_id = writing_prompts.id
+                    and prompt_picks.removed_at is null)
+    order by writing_prompts.starts_on desc
+    limit 1
+  ),
+  shown as (
+    select prompt_picks.position, (public.story_card_json(stories.id)) as card,
+      public.story_like_total(stories.id) as likes, public.story_read_total(stories.id) as reads
+    from latest_prompt
+    join public.prompt_picks on prompt_picks.writing_prompt_id = latest_prompt.id
+      and prompt_picks.removed_at is null
+    join public.stories on stories.id = prompt_picks.story_id
+    where public.prompt_pick_refusal(latest_prompt.id, stories.id) is null
+      -- CLAUDE.md rule 18: never above the reader's rating; rule 6: never across a block.
+      and public.rating_allows(stories.rating)
+      and not exists (select 1 from blocked where blocked.person_id = stories.user_id)
+      -- COUNTRY-1: never a story hidden in the reader's country.
+      and not public.story_hidden_here(stories.hidden_in_countries, stories.user_id)
+  )
+  select case
+    -- Signed in only, and only while staff keep the section on.
+    when (select caller.id from caller) is null or not public.is_feature_enabled('prompt_picks') then null
+    when not exists (select 1 from shown) then null
+    else (
+      select jsonb_build_object('prompt_id', latest_prompt.id, 'prompt_ro', latest_prompt.prompt_ro,
+        'prompt_en', latest_prompt.prompt_en,
+        'stories', (select jsonb_agg(jsonb_build_object('story_id', shown.card ->> 'id',
+            'slug', shown.card ->> 'slug', 'title', shown.card ->> 'title',
+            'writer_handle', shown.card -> 'writer' ->> 'handle',
+            'likes', shown.likes, 'reads', shown.reads) order by shown.position) from shown))
+      from latest_prompt)
+    end;
+$$;
+
+
+ALTER FUNCTION "public"."hub_prompt_picks"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."hub_prompt_picks"() IS 'Members: the most recent prompt''s picks this member may see (rating, blocks, country), or null while the switch is off or nothing shows (NEWLOOK-3c, board A03).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."initials_colour_from_retired"("colour" "text") RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -37291,6 +37622,34 @@ COMMENT ON FUNCTION "public"."my_class_choices"() IS 'Internal: the class spaces
 
 
 
+CREATE OR REPLACE FUNCTION "public"."my_class_contests"() RETURNS TABLE("space_slug" "text", "class_name" "text", "contest_name" "text", "ends_on" "date")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select spaces.slug, spaces.name, competitions.name, competitions.ends_on
+  from public.class_competitions as competitions
+  join public.spaces on spaces.id = competitions.space_id
+  where (select auth.uid()) is not null
+    -- Step 1: a class that is still running, not deleted or archived.
+    and spaces.kind = 'class' and spaces.deleted_at is null and spaces.archived_at is null
+    -- Step 2: the caller teaches it or belongs to it.
+    and (spaces.user_id = (select auth.uid())
+         or public.class_points_is_pupil(spaces, (select auth.uid())))
+    -- Step 3: still running (results not published), and not hidden from pupils.
+    and competitions.published_at is null
+    and (spaces.user_id = (select auth.uid())
+         or not public.is_moderated_away('class_competition', competitions.id))
+  order by competitions.ends_on, competitions.name;
+$$;
+
+
+ALTER FUNCTION "public"."my_class_contests"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_class_contests"() IS 'The competitions running now in the caller''s classes (teacher or pupil), for the Writers'' hub and Contests and results (NEWLOOK-3c, board A03; S1-E8-15).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."my_conversations"() RETURNS TABLE("other_handle" "text", "other_display_name" "text", "status" "public"."conversation_status", "is_request_to_me" boolean, "said_no_thanks" boolean, "last_message_preview" "text", "last_message_from_me" boolean, "last_message_at" timestamp with time zone, "has_unread" boolean)
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -38240,6 +38599,47 @@ COMMENT ON FUNCTION "public"."my_quote_card_picture"() IS 'The caller''s own quo
 
 
 
+CREATE OR REPLACE FUNCTION "public"."my_reading_goal"() RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  month_start date := date_trunc('month', public.romania_today())::date;
+  goal public.reading_goals;
+begin
+  if caller_id is null then
+    raise exception 'Log in to see the reading goal.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 1: the goal, if the reader set one (it is opt-in).
+  select * into goal from public.reading_goals where reading_goals.user_id = caller_id;
+  -- Step 2: the stories finished since the month began, counted once each.
+  return jsonb_build_object(
+    'is_shown', public.is_feature_enabled('reading_goal'),
+    'month_start', to_char(month_start, 'YYYY-MM-DD'),
+    'goal', case when goal.id is null then null
+                 else jsonb_build_object('stories_per_month', goal.stories_per_month,
+                                         'category_slug', goal.category_slug) end,
+    'finished_this_month', (
+      select count(*)::integer
+      from public.library_entries
+      join public.stories on stories.id = library_entries.story_id and stories.deleted_at is null
+      join public.categories on categories.id = stories.category_id
+      where library_entries.user_id = caller_id
+        and library_entries.shelf = 'finished'
+        and (library_entries.updated_at at time zone 'Europe/Bucharest')::date >= month_start
+        and (goal.category_slug is null or categories.slug = goal.category_slug)));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."my_reading_goal"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_reading_goal"() IS 'The caller''s private reading goal and how many stories they finished this month, from their own library only (NEWLOOK reading goal; boards A01, C01, C08).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."my_reading_habit"() RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -38757,6 +39157,52 @@ COMMENT ON FUNCTION "public"."my_story_plans"() IS 'The caller''s story plans fo
 
 
 
+CREATE OR REPLACE FUNCTION "public"."my_story_readers_waiting"("story_slug" "text") RETURNS integer
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  last_chapter_id uuid;
+  waiting integer;
+begin
+  -- Step 1: only a signed-in writer asks about their own story.
+  if caller_id is null then
+    raise exception 'Log in to see your numbers.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: the story's last chapter readers can open, by its place in the story.
+  select chapters.id into last_chapter_id
+  from public.chapters
+  join public.stories on stories.id = chapters.story_id
+  where stories.slug = story_slug
+    and stories.user_id = caller_id
+    and stories.deleted_at is null
+    and chapters.deleted_at is null
+    and chapters.status = 'published'
+    and not public.is_moderated_away('chapter', chapters.id)
+  order by chapters.position desc
+  limit 1;
+  if last_chapter_id is null then
+    return 0;
+  end if;
+  -- Step 3: readers who got to its end (95 %, the same "finished" as the dashboard, IDEAS-2d).
+  select count(*)::integer into waiting
+  from public.reading_positions
+  where reading_positions.chapter_id = last_chapter_id
+    and reading_positions.user_id <> caller_id
+    and reading_positions.furthest_percent >= 95;
+  return public.shown_count(waiting);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."my_story_readers_waiting"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_story_readers_waiting"("story_slug" "text") IS 'Readers who finished the last live chapter of one of the caller''s stories, null when from fewer than 5 (NEWLOOK-3c, board A03).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."my_support_ticket"("ticket_number" bigint) RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -38904,7 +39350,9 @@ declare
   since timestamptz := now() - interval '7 days';
   chapters_posted integer;
   totals record;
+  paragraph_comments integer;
   new_followers integer;
+  all_followers integer;
 begin
   -- Step 1: only a signed-in writer has a week.
   if caller_id is null then
@@ -38925,17 +39373,32 @@ begin
   select coalesce(sum(numbers.reads), 0) as reads, coalesce(sum(numbers.comments), 0) as comments
   into totals
   from public.writer_chapter_numbers(caller_id, since) as numbers;
-  -- Step 4: people who started following the writer in the last 7 days.
-  select count(*)::integer into new_followers
+  -- Step 4: of those comments, the ones left on a paragraph (board A03: "18 on paragraphs"),
+  -- counted by the same rules as Step 3.
+  select count(*)::integer into paragraph_comments
+  from public.comments
+  join public.chapters on chapters.id = comments.chapter_id
+  join public.stories on stories.id = chapters.story_id
+  where stories.user_id = caller_id
+    and stories.deleted_at is null
+    and chapters.deleted_at is null
+    and comments.user_id <> caller_id
+    and comments.paragraph_key is not null
+    and comments.created_at >= since
+    and public.comment_is_shown_to_caller(comments);
+  -- Step 5: people who started following the writer in the last 7 days, and everyone who does.
+  select count(*) filter (where follows_users.created_at >= since)::integer, count(*)::integer
+  into new_followers, all_followers
   from public.follows_users
-  where follows_users.followed_user_id = caller_id
-    and follows_users.created_at >= since;
-  -- Step 5: the answer, with other people's numbers rounded by the "fewer than 5" rule.
+  where follows_users.followed_user_id = caller_id;
+  -- Step 6: the answer, with other people's numbers rounded by the "fewer than 5" rule.
   return jsonb_build_object(
     'chapters_posted', chapters_posted,
     'reads', public.shown_count(totals.reads),
     'comments', public.shown_count(totals.comments),
-    'followers', public.shown_count(new_followers)
+    'paragraph_comments', public.shown_count(paragraph_comments),
+    'followers', public.shown_count(new_followers),
+    'followers_total', public.shown_count(all_followers)
   );
 end;
 $$;
@@ -38944,7 +39407,7 @@ $$;
 ALTER FUNCTION "public"."my_week_numbers"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."my_week_numbers"() IS 'The signed-in writer''s last 7 days: chapters posted (exact), reads, comments and new followers (null when from fewer than 5) (GAPS-12b).';
+COMMENT ON FUNCTION "public"."my_week_numbers"() IS 'The signed-in writer''s last 7 days: chapters posted (exact), reads, comments, comments on a paragraph, new followers and followers in total (null when from fewer than 5) (GAPS-12b, NEWLOOK-3c).';
 
 
 
@@ -38972,6 +39435,66 @@ ALTER FUNCTION "public"."my_writer_spotlights"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."my_writer_spotlights"() IS 'The caller''s own writer-of-the-week invitations that haven''t ended, with their answer (GAPS-12e).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."my_writing_days"() RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  today date := public.romania_today();
+  week_monday date;
+  month_start date := date_trunc('month', public.romania_today())::date;
+  habit public.writing_habits;
+  goal integer;
+  may_show_streak boolean;
+begin
+  if caller_id is null then
+    raise exception 'Log in to see the writing days.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 1: the member's choices, or the defaults before the first save.
+  select * into habit from public.writing_habits where writing_habits.user_id = caller_id;
+  goal := coalesce(habit.month_goal, 15000);
+  -- Step 2: a streak only from 18 (handover Features tab, 6: "no streak under 18").
+  may_show_streak := not public.is_under_18_or_unknown(caller_id);
+  week_monday := today - (extract(isodow from today)::integer - 1);
+  return jsonb_build_object(
+    'today', to_char(today, 'YYYY-MM-DD'),
+    'is_week_shown', public.is_feature_enabled('writing_days'),
+    'are_milestones_shown', public.is_feature_enabled('writing_milestones'),
+    'days_per_week', habit.days_per_week,
+    'month_goal', goal,
+    'can_show_streak', may_show_streak,
+    'shows_streak', may_show_streak and coalesce(habit.shows_streak, false),
+    -- Step 3: Monday to Sunday, each with whether it has new words.
+    'week', (select jsonb_agg(jsonb_build_object(
+        'day', to_char(days.day, 'YYYY-MM-DD'),
+        'wrote', coalesce(writing_days.words, 0) > 0) order by days.day)
+      from generate_series(week_monday, week_monday + 6, interval '1 day') as days (day)
+      left join public.writing_days
+        on writing_days.user_id = caller_id and writing_days.day = days.day::date),
+    'streak', case when may_show_streak and coalesce(habit.shows_streak, false)
+                   then public.writing_run_of(caller_id, today) end,
+    -- Step 4: the writing month against the member's own goal.
+    'month', jsonb_build_object(
+      'start', to_char(month_start, 'YYYY-MM-DD'),
+      'last_day', to_char((month_start + interval '1 month' - interval '1 day')::date, 'YYYY-MM-DD'),
+      'words', (select least(coalesce(sum(writing_days.words), 0), 2000000000)::integer
+                from public.writing_days
+                where writing_days.user_id = caller_id and writing_days.day >= month_start),
+      'goal', goal),
+    'milestones', case when public.is_feature_enabled('writing_milestones')
+                       then public.writing_milestones_of(caller_id, month_start, goal) end);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."my_writing_days"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_writing_days"() IS 'The caller''s writing days this week against their target, the writing month against their goal, the streak (18 and over, by choice) and this month''s milestones, from their own activity only (NEWLOOK-3c; boards A01, A03).';
 
 
 
@@ -42653,6 +43176,29 @@ ALTER FUNCTION "public"."profile_story_cards"("writer_id" "uuid", "is_owner" boo
 
 
 COMMENT ON FUNCTION "public"."profile_story_cards"("writer_id" "uuid", "is_owner" boolean) IS 'Internal: the stories a reader may see on a profile (S1-E5-05).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."prompt_pick_refusal"("target_prompt_id" "uuid", "target_story_id" "uuid") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when stories.id is null then 'there is no such story'
+    when stories.writing_prompt_id is distinct from target_prompt_id
+      then 'it was not written from this prompt'
+    -- Published, public, on the web and not hidden or removed by moderators.
+    when not public.story_is_searchable(stories.id) then 'it is not open to everyone'
+    else null end
+  from (select target_story_id as id) as wanted
+  left join public.stories on stories.id = wanted.id and stories.deleted_at is null;
+$$;
+
+
+ALTER FUNCTION "public"."prompt_pick_refusal"("target_prompt_id" "uuid", "target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."prompt_pick_refusal"("target_prompt_id" "uuid", "target_story_id" "uuid") IS 'Internal: why a story can''t be one of a prompt''s picks (not from the prompt, not open to everyone), or null (NEWLOOK-3c).';
 
 
 
@@ -50540,6 +51086,47 @@ COMMENT ON FUNCTION "public"."save_my_region"("wanted_region" "text") IS 'Sets o
 
 
 
+CREATE OR REPLACE FUNCTION "public"."save_reading_goal"("wanted_stories_per_month" smallint, "wanted_category_slug" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+begin
+  -- Step 1: a signed-in member, and a staff account doesn't write (CLAUDE.md, staff view-only).
+  if caller_id is null or public.is_staff_account(caller_id) then
+    raise exception 'Log in to set a reading goal.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: no number removes the goal (it is opt-in, board C08).
+  if wanted_stories_per_month is null then
+    delete from public.reading_goals where reading_goals.user_id = caller_id;
+    return;
+  end if;
+  -- Step 3: the choices the form offers.
+  if wanted_stories_per_month not between 1 and 50 then
+    raise exception 'Pick 1 to 50 stories a month.' using errcode = 'check_violation';
+  end if;
+  if wanted_category_slug is not null
+     and not exists (select 1 from public.categories where categories.slug = wanted_category_slug) then
+    raise exception 'Pick a story form from the list.' using errcode = 'check_violation';
+  end if;
+  -- Step 4: one row per reader.
+  insert into public.reading_goals (user_id, stories_per_month, category_slug)
+  values (caller_id, wanted_stories_per_month, wanted_category_slug)
+  on conflict (user_id) do update
+    set stories_per_month = excluded.stories_per_month,
+        category_slug = excluded.category_slug;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."save_reading_goal"("wanted_stories_per_month" smallint, "wanted_category_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."save_reading_goal"("wanted_stories_per_month" smallint, "wanted_category_slug" "text") IS 'Sets, changes or (with no number) removes the caller''s private reading goal (NEWLOOK reading goal, boards C01, C08).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."save_reading_habit"("wanted_target" smallint, "wanted_reminders_on" boolean, "wanted_reminder_time" time without time zone, "device_time_zone" "text") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -50688,6 +51275,45 @@ ALTER FUNCTION "public"."save_reading_settings"("wanted_font" "public"."reading_
 
 
 COMMENT ON FUNCTION "public"."save_reading_settings"("wanted_font" "public"."reading_font", "wanted_text_size" smallint, "wanted_line_spacing" "public"."reading_line_spacing", "wanted_line_width" "public"."reading_line_width", "wanted_paper" "public"."reading_paper", "wanted_night_by_clock" boolean, "wanted_night_from" time without time zone, "wanted_night_until" time without time zone, "wanted_reading_ruler" boolean, "wanted_time_left" "text", "wanted_side_panel" boolean) IS 'Keeps the caller''s reading settings for every device (S1-E4-02; IDEAS-1 part a; CALM-5 time_left; BOOKS B04 paper; WIDE-1 side_panel).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."save_writing_habit"("wanted_days_per_week" smallint, "wanted_month_goal" integer, "wanted_shows_streak" boolean) RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+begin
+  -- Step 1: a signed-in member, and a staff account doesn't write (CLAUDE.md, staff view-only).
+  if caller_id is null or public.is_staff_account(caller_id) then
+    raise exception 'Log in to change the writing days.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: the choices the screen offers, and no streak under 18.
+  if wanted_days_per_week is not null and wanted_days_per_week not between 1 and 7 then
+    raise exception 'Pick 1 to 7 writing days a week, or none.' using errcode = 'check_violation';
+  end if;
+  if wanted_month_goal is null or wanted_month_goal not in (5000, 15000, 50000) then
+    raise exception 'Pick 5,000, 15,000 or 50,000 words.' using errcode = 'check_violation';
+  end if;
+  if coalesce(wanted_shows_streak, false) and public.is_under_18_or_unknown(caller_id) then
+    raise exception 'Streaks are for members 18 and over.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 3: one row per member, made on the first save.
+  insert into public.writing_habits (user_id, days_per_week, month_goal, shows_streak)
+  values (caller_id, wanted_days_per_week, wanted_month_goal, coalesce(wanted_shows_streak, false))
+  on conflict (user_id) do update
+    set days_per_week = excluded.days_per_week,
+        month_goal = excluded.month_goal,
+        shows_streak = excluded.shows_streak;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."save_writing_habit"("wanted_days_per_week" smallint, "wanted_month_goal" integer, "wanted_shows_streak" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."save_writing_habit"("wanted_days_per_week" smallint, "wanted_month_goal" integer, "wanted_shows_streak" boolean) IS 'Keeps the caller''s weekly target of writing days, the writing month''s goal and the streak choice (18 and over only) (NEWLOOK-3c, board J34).';
 
 
 
@@ -65502,6 +66128,37 @@ COMMENT ON FUNCTION "public"."writer_latest_comments"("writer_id" "uuid") IS 'In
 
 
 
+CREATE OR REPLACE FUNCTION "public"."writer_live_works"("writer_id" "uuid") RETURNS TABLE("work_count" integer, "main_category_slug" "text")
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with live as (
+    select stories.category_id from public.stories
+    where stories.user_id = writer_id
+      and stories.deleted_at is null
+      and stories.visibility = 'public'
+      and not stories.class_only
+      and stories.edition_of_story_id is null
+      and not public.is_moderated_away('story', stories.id)
+      and public.story_has_readable_chapter(stories.id)
+  )
+  select
+    (select count(*)::integer from live),
+    (select categories.slug from live
+      join public.categories on categories.id = live.category_id
+      group by categories.slug, categories.position
+      order by count(*) desc, categories.position
+      limit 1);
+$$;
+
+
+ALTER FUNCTION "public"."writer_live_works"("writer_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writer_live_works"("writer_id" "uuid") IS 'Internal: a writer''s number of live works and the category most of them are in (NEWLOOK-3c, board A03).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."writer_loved_lines"("target_chapter_id" "uuid", "writer_id" "uuid") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -65585,6 +66242,8 @@ CREATE TABLE IF NOT EXISTS "public"."writer_spotlights" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "deleted_at" timestamp with time zone,
+    "interview_url" "text",
+    CONSTRAINT "writer_spotlights_interview_url_is_https" CHECK ((("interview_url" IS NULL) OR (("interview_url" ~ '^https://[^\s]+$'::"text") AND ("char_length"("interview_url") <= 500)))),
     CONSTRAINT "writer_spotlights_one_answer" CHECK ((("agreed_at" IS NULL) OR ("declined_at" IS NULL))),
     CONSTRAINT "writer_spotlights_reason_en_length" CHECK ((("char_length"("btrim"("reason_en")) >= 1) AND ("char_length"("btrim"("reason_en")) <= 300))),
     CONSTRAINT "writer_spotlights_reason_ro_length" CHECK ((("char_length"("btrim"("reason_ro")) >= 1) AND ("char_length"("btrim"("reason_ro")) <= 300)))
@@ -65596,6 +66255,10 @@ ALTER TABLE "public"."writer_spotlights" OWNER TO "postgres";
 
 COMMENT ON TABLE "public"."writer_spotlights" IS 'kind: user_action
 Writer of the week on the Writers'' hub: the writer staff picked, the first day, staff''s line on why in Romanian and English, and the writer''s own answer with its time (GAPS-12e). Personal data: that the person was picked and whether they agreed.';
+
+
+
+COMMENT ON COLUMN "public"."writer_spotlights"."interview_url" IS 'Optional https address of an interview with the writer, shown as "Read the interview" on the Writers'' hub (NEWLOOK-3c, board A03).';
 
 
 
@@ -65650,7 +66313,7 @@ COMMENT ON FUNCTION "public"."writers_hub_calls"() IS 'The calls for submissions
 
 
 
-CREATE OR REPLACE FUNCTION "public"."writers_hub_contests"() RETURNS TABLE("contest_id" "uuid", "name_ro" "text", "name_en" "text", "page_slug" "text", "entries_close_on" "date", "word_limit" integer, "prize_ro" "text", "prize_en" "text", "entry_count" integer, "cover" "jsonb", "cover_alt_ro" "text", "cover_alt_en" "text")
+CREATE OR REPLACE FUNCTION "public"."writers_hub_contests"() RETURNS TABLE("contest_id" "uuid", "name_ro" "text", "name_en" "text", "page_slug" "text", "entries_close_on" "date", "word_limit" integer, "prize_ro" "text", "prize_en" "text", "entry_count" integer, "cover" "jsonb", "cover_alt_ro" "text", "cover_alt_en" "text", "sponsor_name" "text", "audience" "public"."story_rating")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -65666,7 +66329,16 @@ CREATE OR REPLACE FUNCTION "public"."writers_hub_contests"() RETURNS TABLE("cont
                 and picture_checks.kind = 'landing_picture' and picture_checks.deleted_at is null),
              '{}'::jsonb),
     coalesce(cover_block.block -> 'ro' ->> 'alt', ''),
-    coalesce(cover_block.block -> 'en' ->> 'alt', '')
+    coalesce(cover_block.block -> 'en' ->> 'alt', ''),
+    contests.sponsor_name,
+    -- The audience: the youngest age group the contest takes, as the rating those writers may
+    -- read (13 to 15 → 13+, 16 to 17 → 16+, adults only → 18+), so the hub writes the same words
+    -- as a story's rating.
+    case
+      when '13_to_15' = any (contests.age_groups) then '13_plus'::public.story_rating
+      when '16_to_17' = any (contests.age_groups) then '16_plus'::public.story_rating
+      else '18_plus'::public.story_rating
+    end
   from public.contests
   join public.landing_pages as pages on pages.id = contests.landing_page_id
   -- The live version's first block that carries a picture, top to bottom (the hero comes first).
@@ -65693,7 +66365,7 @@ $$;
 ALTER FUNCTION "public"."writers_hub_contests"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."writers_hub_contests"() IS 'The contests the signed-in writer can enter today, each with its entry count and cover picture, for the Writers'' hub (G9a, GAPS-12a; S1-E11-15 rules).';
+COMMENT ON FUNCTION "public"."writers_hub_contests"() IS 'The contests the signed-in writer can enter today, each with its entry count, cover picture, sponsor and audience, for the Writers'' hub (G9a, GAPS-12a, NEWLOOK-3c; S1-E11-15 rules).';
 
 
 
@@ -65791,7 +66463,7 @@ COMMENT ON FUNCTION "public"."writers_hub_sessions"() IS 'The live sessions comi
 
 
 
-CREATE OR REPLACE FUNCTION "public"."writers_hub_spotlight"() RETURNS TABLE("handle" "text", "display_name" "text", "reason_ro" "text", "reason_en" "text", "is_me" boolean)
+CREATE OR REPLACE FUNCTION "public"."writers_hub_spotlight"() RETURNS TABLE("handle" "text", "display_name" "text", "reason_ro" "text", "reason_en" "text", "is_me" boolean, "category_slug" "text", "story_count" integer, "interview_url" "text")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -65801,9 +66473,13 @@ CREATE OR REPLACE FUNCTION "public"."writers_hub_spotlight"() RETURNS TABLE("han
     writer_spotlights.reason_ro,
     writer_spotlights.reason_en,
     -- The picked writer sees their own card without Follow.
-    profiles.id = (select auth.uid())
+    profiles.id = (select auth.uid()),
+    works.main_category_slug,
+    works.work_count,
+    writer_spotlights.interview_url
   from public.writer_spotlights
   join public.profiles on profiles.id = writer_spotlights.user_id
+  cross join lateral public.writer_live_works(profiles.id) as works
   where (select auth.uid()) is not null
     and writer_spotlights.deleted_at is null
     -- The writer's agreement comes first (GAPS-12 brief).
@@ -65825,7 +66501,7 @@ $$;
 ALTER FUNCTION "public"."writers_hub_spotlight"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."writers_hub_spotlight"() IS 'This week''s writer of the week, only once the writer agreed and while the account is active and adult; blocks respected (GAPS-12e).';
+COMMENT ON FUNCTION "public"."writers_hub_spotlight"() IS 'This week''s writer of the week with their main category, live works and interview link, only once the writer agreed and while the account is active and adult; blocks respected (GAPS-12e, NEWLOOK-3c).';
 
 
 
@@ -65917,6 +66593,136 @@ ALTER FUNCTION "public"."writers_to_follow_now"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."writers_to_follow_now"() IS '"To follow this week" for this reader: staff picks, else the week''s biggest follower gains; never a user ID (user story 1.4).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start" "date", "goal" integer) RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with running_words as (
+    -- The month's words added up day by day.
+    select writing_days.day,
+           sum(writing_days.words) over (order by writing_days.day) as words_so_far
+    from public.writing_days
+    where writing_days.user_id = writer_id and writing_days.day >= month_start
+  ),
+  chapter_notes as (
+    -- Each note from someone else on one of the writer's chapters, numbered per chapter.
+    select (comments.created_at at time zone 'Europe/Bucharest')::date as noted_on,
+           row_number() over (partition by comments.chapter_id order by comments.created_at) as place
+    from public.comments
+    join public.chapters on chapters.id = comments.chapter_id
+    where chapters.user_id = writer_id and comments.user_id <> writer_id
+      and comments.deleted_at is null
+      and (comments.created_at at time zone 'Europe/Bucharest')::date >= month_start
+  ),
+  marks as (
+    select 1 as position, 'first_5000' as key, 5000 as words,
+           (select min(running_words.day) from running_words where running_words.words_so_far >= 5000) as reached_on
+    where goal <> 5000
+    union all
+    select 2, 'notes_10', null,
+           (select min(chapter_notes.noted_on) from chapter_notes where chapter_notes.place = 10)
+    union all
+    select 3, 'contest_entry', null,
+           (select min((contest_entries.entered_at at time zone 'Europe/Bucharest')::date)
+            from public.contest_entries
+            where contest_entries.user_id = writer_id and contest_entries.status = 'valid'
+              and (contest_entries.entered_at at time zone 'Europe/Bucharest')::date >= month_start)
+    union all
+    select 4, 'goal', goal,
+           (select min(running_words.day) from running_words where running_words.words_so_far >= goal)
+  )
+  select jsonb_agg(jsonb_build_object(
+           'key', marks.key, 'words', marks.words,
+           'reached_on', to_char(marks.reached_on, 'YYYY-MM-DD')) order by marks.position)
+  from marks;
+$$;
+
+
+ALTER FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start" "date", "goal" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start" "date", "goal" integer) IS 'Internal: the writer''s milestones this month (First 5,000 words, 10 notes on one chapter, first contest entry, the goal) and the day each was reached (NEWLOOK-3c, board A03).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."writing_run_length"("written" "date"[], "last_day" "date") RETURNS integer
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  day_in_question date := last_day;
+  run integer := 0;
+  week_monday date;
+  counted_week date;
+  rests_this_week integer := 0;
+begin
+  loop
+    -- A run can't reach further back than the 400 days writing_days keeps.
+    exit when day_in_question < last_day - 400;
+    -- Each Monday-to-Sunday week has its own two rest days.
+    week_monday := day_in_question - (extract(isodow from day_in_question)::integer - 1);
+    if counted_week is distinct from week_monday then
+      counted_week := week_monday;
+      rests_this_week := 0;
+    end if;
+    if day_in_question = any (written) then
+      run := run + 1;
+    elsif rests_this_week < 2 then
+      -- A rest day: the run carries on past it, but it isn't counted.
+      rests_this_week := rests_this_week + 1;
+    else
+      exit;
+    end if;
+    day_in_question := day_in_question - 1;
+  end loop;
+  return run;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."writing_run_length"("written" "date"[], "last_day" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writing_run_length"("written" "date"[], "last_day" "date") IS 'Internal: the writing days in a run back from a day, two rest days a week allowed (NEWLOOK-3c; handover Features tab, 6).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."writing_run_of"("writer_id" "uuid", "today" "date") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  written date[];
+  running integer;
+  last_written date;
+begin
+  -- Step 1: the days with words that a run could reach.
+  select coalesce(array_agg(writing_days.day), '{}'), max(writing_days.day) into written, last_written
+  from public.writing_days
+  where writing_days.user_id = writer_id and writing_days.words > 0
+    and writing_days.day between today - 800 and today;
+  -- Step 2: the run still going, from today when it has words, else from yesterday.
+  running := public.writing_run_length(written,
+    case when today = any (written) then today else today - 1 end);
+  if running > 0 then
+    return jsonb_build_object('days', running, 'is_running', true);
+  end if;
+  -- Step 3: no run going: the last one, counted back from its last day with words.
+  if last_written is null then
+    return jsonb_build_object('days', 0, 'is_running', false);
+  end if;
+  return jsonb_build_object('days', public.writing_run_length(written, last_written), 'is_running', false);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."writing_run_of"("writer_id" "uuid", "today" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writing_run_of"("writer_id" "uuid", "today" "date") IS 'Internal: the writer''s running streak (two rest days a week allowed), or the last run once it has ended, never reset to zero (NEWLOOK-3c).';
 
 
 
@@ -68218,6 +69024,31 @@ Every staff change to a member''s account details: which detail, who, when, the 
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."prompt_picks" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "writing_prompt_id" "uuid" NOT NULL,
+    "story_id" "uuid" NOT NULL,
+    "position" integer NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "removed_at" timestamp with time zone,
+    CONSTRAINT "prompt_picks_position_range" CHECK ((("position" >= 1) AND ("position" <= 3)))
+);
+
+
+ALTER TABLE "public"."prompt_picks" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."prompt_picks" IS 'kind: staff
+Prompt picks: the stories staff picked from a writing prompt for the Writers'' hub, in order. A save replaces a prompt''s picks: old rows get removed_at, new rows are added (NEWLOOK-3c, board A03).';
+
+
+
+COMMENT ON COLUMN "public"."prompt_picks"."user_id" IS 'The staff member who picked the story.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."quote_cards" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -68250,6 +69081,33 @@ ALTER TABLE "public"."rate_limit_events" OWNER TO "postgres";
 
 COMMENT ON TABLE "public"."rate_limit_events" IS 'kind: user_action
 One row per limited action, read only by take_rate_limit() and purged after 2 days (S1-E10-12).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."reading_goals" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "stories_per_month" smallint NOT NULL,
+    "category_slug" "text",
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "reading_goals_stories_per_month_range" CHECK ((("stories_per_month" >= 1) AND ("stories_per_month" <= 50)))
+);
+
+
+ALTER TABLE "public"."reading_goals" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."reading_goals" IS 'kind: user_action
+A reader''s private reading goal: how many stories a month and, if they chose, of which form. Personal data: the person''s own goal; nobody else reads it (NEWLOOK reading goal, boards A01, C01, C08).';
+
+
+
+COMMENT ON COLUMN "public"."reading_goals"."stories_per_month" IS 'How many stories to finish each month, 1 to 50.';
+
+
+
+COMMENT ON COLUMN "public"."reading_goals"."category_slug" IS 'The story form the goal counts (fiction, poetry, nonfiction_essays, plays), or null for any story.';
 
 
 
@@ -69796,6 +70654,39 @@ A writer''s net new words per day in Romanian time, kept by a trigger on chapter
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."writing_habits" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "days_per_week" smallint,
+    "month_goal" integer DEFAULT 15000 NOT NULL,
+    "shows_streak" boolean DEFAULT false NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "writing_habits_days_per_week_range" CHECK ((("days_per_week" IS NULL) OR (("days_per_week" >= 1) AND ("days_per_week" <= 7)))),
+    CONSTRAINT "writing_habits_month_goal_known" CHECK (("month_goal" = ANY (ARRAY[5000, 15000, 50000])))
+);
+
+
+ALTER TABLE "public"."writing_habits" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."writing_habits" IS 'kind: user_action
+A writer''s private writing days choices: the weekly target of writing days, the writing month''s goal and whether a streak shows (from 18 only). Personal data: the person''s own targets; nobody else reads them (NEWLOOK-3c, boards A01, A03, J34).';
+
+
+
+COMMENT ON COLUMN "public"."writing_habits"."days_per_week" IS 'The weekly target of writing days, 1 to 7, or null for none.';
+
+
+
+COMMENT ON COLUMN "public"."writing_habits"."month_goal" IS 'The writing month''s goal in words: 5,000, 15,000 or 50,000 (board A10).';
+
+
+
+COMMENT ON COLUMN "public"."writing_habits"."shows_streak" IS 'Whether the member asked to see a streak; only members 18 and over may (handover Features tab, 6).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."writing_prompts" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "prompt_ro" "text" NOT NULL,
@@ -70808,6 +71699,11 @@ ALTER TABLE ONLY "public"."profiles"
 
 
 
+ALTER TABLE ONLY "public"."prompt_picks"
+    ADD CONSTRAINT "prompt_picks_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."public_notices"
     ADD CONSTRAINT "public_notices_pkey" PRIMARY KEY ("id");
 
@@ -70830,6 +71726,16 @@ ALTER TABLE ONLY "public"."quote_cards"
 
 ALTER TABLE ONLY "public"."rate_limit_events"
     ADD CONSTRAINT "rate_limit_events_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."reading_goals"
+    ADD CONSTRAINT "reading_goals_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."reading_goals"
+    ADD CONSTRAINT "reading_goals_user_id_key" UNIQUE ("user_id");
 
 
 
@@ -71480,6 +72386,16 @@ ALTER TABLE ONLY "public"."writing_days"
 
 ALTER TABLE ONLY "public"."writing_days"
     ADD CONSTRAINT "writing_days_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."writing_habits"
+    ADD CONSTRAINT "writing_habits_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."writing_habits"
+    ADD CONSTRAINT "writing_habits_user_id_key" UNIQUE ("user_id");
 
 
 
@@ -72396,6 +73312,22 @@ CREATE INDEX "profiles_signature_picture_id_fk_idx" ON "public"."profiles" USING
 
 
 
+CREATE UNIQUE INDEX "prompt_picks_current_position_idx" ON "public"."prompt_picks" USING "btree" ("writing_prompt_id", "position") WHERE ("removed_at" IS NULL);
+
+
+
+CREATE UNIQUE INDEX "prompt_picks_current_story_idx" ON "public"."prompt_picks" USING "btree" ("writing_prompt_id", "story_id") WHERE ("removed_at" IS NULL);
+
+
+
+CREATE INDEX "prompt_picks_story_idx" ON "public"."prompt_picks" USING "btree" ("story_id");
+
+
+
+CREATE INDEX "prompt_picks_user_idx" ON "public"."prompt_picks" USING "btree" ("user_id");
+
+
+
 CREATE INDEX "public_notices_case_id_idx" ON "public"."public_notices" USING "btree" ("case_id");
 
 
@@ -72413,6 +73345,10 @@ CREATE INDEX "quote_cards_chapter_id" ON "public"."quote_cards" USING "btree" ("
 
 
 CREATE INDEX "rate_limit_events_user_action_idx" ON "public"."rate_limit_events" USING "btree" ("user_id", "action", "created_at" DESC);
+
+
+
+CREATE INDEX "reading_goals_category_slug" ON "public"."reading_goals" USING "btree" ("category_slug");
 
 
 
@@ -73760,11 +74696,23 @@ CREATE OR REPLACE TRIGGER "profiles_set_updated_at" BEFORE UPDATE ON "public"."p
 
 
 
+CREATE OR REPLACE TRIGGER "prompt_picks_set_updated_at" BEFORE UPDATE ON "public"."prompt_picks" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
 CREATE OR REPLACE TRIGGER "public_notices_set_updated_at" BEFORE UPDATE ON "public"."public_notices" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
 
 CREATE OR REPLACE TRIGGER "rate_limit_events_refuse_user_id_change" BEFORE UPDATE ON "public"."rate_limit_events" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('user_id');
+
+
+
+CREATE OR REPLACE TRIGGER "reading_goals_refuse_user_id_change" BEFORE UPDATE ON "public"."reading_goals" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('user_id');
+
+
+
+CREATE OR REPLACE TRIGGER "reading_goals_set_updated_at" BEFORE UPDATE ON "public"."reading_goals" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
 
@@ -74349,6 +75297,14 @@ CREATE OR REPLACE TRIGGER "writing_days_refuse_user_id_change" BEFORE UPDATE ON 
 
 
 CREATE OR REPLACE TRIGGER "writing_days_set_updated_at" BEFORE UPDATE ON "public"."writing_days" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "writing_habits_refuse_user_id_change" BEFORE UPDATE ON "public"."writing_habits" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('user_id');
+
+
+
+CREATE OR REPLACE TRIGGER "writing_habits_set_updated_at" BEFORE UPDATE ON "public"."writing_habits" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
 
@@ -75741,6 +76697,21 @@ ALTER TABLE ONLY "public"."profiles"
 
 
 
+ALTER TABLE ONLY "public"."prompt_picks"
+    ADD CONSTRAINT "prompt_picks_story_id_fkey" FOREIGN KEY ("story_id") REFERENCES "public"."stories"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."prompt_picks"
+    ADD CONSTRAINT "prompt_picks_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."prompt_picks"
+    ADD CONSTRAINT "prompt_picks_writing_prompt_id_fkey" FOREIGN KEY ("writing_prompt_id") REFERENCES "public"."writing_prompts"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."public_notices"
     ADD CONSTRAINT "public_notices_case_id_fkey" FOREIGN KEY ("case_id") REFERENCES "public"."cases"("id");
 
@@ -75768,6 +76739,16 @@ ALTER TABLE ONLY "public"."quote_cards"
 
 ALTER TABLE ONLY "public"."rate_limit_events"
     ADD CONSTRAINT "rate_limit_events_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."reading_goals"
+    ADD CONSTRAINT "reading_goals_category_slug_fkey" FOREIGN KEY ("category_slug") REFERENCES "public"."categories"("slug") ON DELETE SET NULL;
+
+
+
+ALTER TABLE ONLY "public"."reading_goals"
+    ADD CONSTRAINT "reading_goals_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
 
 
@@ -76653,6 +77634,11 @@ ALTER TABLE ONLY "public"."writer_spotlights"
 
 ALTER TABLE ONLY "public"."writing_days"
     ADD CONSTRAINT "writing_days_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id");
+
+
+
+ALTER TABLE ONLY "public"."writing_habits"
+    ADD CONSTRAINT "writing_habits_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
 
 
@@ -78011,6 +78997,17 @@ COMMENT ON POLICY "profiles_select_own" ON "public"."profiles" IS 'Allows a sign
 
 
 
+ALTER TABLE "public"."prompt_picks" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "prompt_picks_select_hub_staff" ON "public"."prompt_picks" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('contests'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+COMMENT ON POLICY "prompt_picks_select_hub_staff" ON "public"."prompt_picks" IS 'Allows staff with the contests area, who run the Writers'' hub, to read the picks; members read them only through hub_prompt_picks() (NEWLOOK-3c).';
+
+
+
 ALTER TABLE "public"."public_notices" ENABLE ROW LEVEL SECURITY;
 
 
@@ -78035,6 +79032,17 @@ CREATE POLICY "rate_limit_events_select_own" ON "public"."rate_limit_events" FOR
 
 
 COMMENT ON POLICY "rate_limit_events_select_own" ON "public"."rate_limit_events" IS 'Allows a person to read their own rate limit events, nobody else''s (S1-E10-12).';
+
+
+
+ALTER TABLE "public"."reading_goals" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "reading_goals_select_own" ON "public"."reading_goals" FOR SELECT TO "authenticated" USING (("user_id" = ( SELECT "auth"."uid"() AS "uid")));
+
+
+
+COMMENT ON POLICY "reading_goals_select_own" ON "public"."reading_goals" IS 'The reader reads their own reading goal; nobody else (NEWLOOK reading goal). Changes go through save_reading_goal().';
 
 
 
@@ -78992,6 +80000,17 @@ COMMENT ON POLICY "writing_days_select_own" ON "public"."writing_days" IS 'Allow
 
 
 
+ALTER TABLE "public"."writing_habits" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "writing_habits_select_own" ON "public"."writing_habits" FOR SELECT TO "authenticated" USING (("user_id" = ( SELECT "auth"."uid"() AS "uid")));
+
+
+
+COMMENT ON POLICY "writing_habits_select_own" ON "public"."writing_habits" IS 'The member reads their own writing days choices; nobody else (NEWLOOK-3c). Changes go through save_writing_habit().';
+
+
+
 ALTER TABLE "public"."writing_prompts" ENABLE ROW LEVEL SECURITY;
 
 
@@ -79934,6 +80953,11 @@ GRANT ALL ON FUNCTION "public"."admin_pictures_to_check"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_prompt_picks_state"("prompt_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_prompt_picks_state"("prompt_id" "uuid") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_publish_classic"("target_story_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_publish_classic"("target_story_id" "uuid") TO "authenticated";
 
@@ -80407,6 +81431,16 @@ GRANT ALL ON FUNCTION "public"."admin_set_permission"("target_user_id" "uuid", "
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_set_prompt_picks"("prompt_id" "uuid", "story_ids" "uuid"[], "reason" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_set_prompt_picks"("prompt_id" "uuid", "story_ids" "uuid"[], "reason" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_set_prompt_picks_shown"("turn_on" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_set_prompt_picks_shown"("turn_on" boolean) TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_set_setting"("setting_key" "text", "new_value" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_set_setting"("setting_key" "text", "new_value" "jsonb") TO "authenticated";
 
@@ -80429,6 +81463,16 @@ GRANT ALL ON FUNCTION "public"."admin_set_story_visibility"("target_story_id" "u
 
 REVOKE ALL ON FUNCTION "public"."admin_set_writer_follow_picks"("handles" "text"[], "reason" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_set_writer_follow_picks"("handles" "text"[], "reason" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_set_writer_spotlight_interview"("spotlight_id" "uuid", "link" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_set_writer_spotlight_interview"("spotlight_id" "uuid", "link" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) TO "authenticated";
 
 
 
@@ -81990,6 +83034,12 @@ REVOKE ALL ON FUNCTION "public"."contest_writer_fits"("target" "public"."contest
 
 
 
+REVOKE ALL ON FUNCTION "public"."contests_with_results"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."contests_with_results"() TO "anon";
+GRANT ALL ON FUNCTION "public"."contests_with_results"() TO "authenticated";
+
+
+
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."conversations" TO "service_role";
 GRANT SELECT ON TABLE "public"."conversations" TO "authenticated";
 
@@ -82944,6 +83994,11 @@ REVOKE ALL ON FUNCTION "public"."house_ad_for_slot"("wanted_page_key" "text", "u
 
 
 
+REVOKE ALL ON FUNCTION "public"."hub_prompt_picks"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."hub_prompt_picks"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."initials_colour_from_retired"("colour" "text") FROM PUBLIC;
 
 
@@ -83748,6 +84803,11 @@ REVOKE ALL ON FUNCTION "public"."my_class_choices"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."my_class_contests"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_class_contests"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."my_conversations"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_conversations"() TO "authenticated";
 
@@ -83896,6 +84956,11 @@ GRANT ALL ON FUNCTION "public"."my_quote_card_picture"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."my_reading_goal"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_reading_goal"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."my_reading_habit"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_reading_habit"() TO "authenticated";
 
@@ -83991,6 +85056,11 @@ GRANT ALL ON FUNCTION "public"."my_story_plans"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."my_story_readers_waiting"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_story_readers_waiting"("story_slug" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."my_support_ticket"("ticket_number" bigint) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_support_ticket"("ticket_number" bigint) TO "authenticated";
 
@@ -84023,6 +85093,11 @@ GRANT ALL ON FUNCTION "public"."my_week_numbers"() TO "authenticated";
 
 REVOKE ALL ON FUNCTION "public"."my_writer_spotlights"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_writer_spotlights"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."my_writing_days"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_writing_days"() TO "authenticated";
 
 
 
@@ -84516,6 +85591,10 @@ GRANT ALL ON FUNCTION "public"."profile_signature"("wanted_handle" "text") TO "a
 
 
 REVOKE ALL ON FUNCTION "public"."profile_story_cards"("writer_id" "uuid", "is_owner" boolean) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."prompt_pick_refusal"("target_prompt_id" "uuid", "target_story_id" "uuid") FROM PUBLIC;
 
 
 
@@ -85530,6 +86609,11 @@ GRANT ALL ON FUNCTION "public"."save_my_region"("wanted_region" "text") TO "auth
 
 
 
+REVOKE ALL ON FUNCTION "public"."save_reading_goal"("wanted_stories_per_month" smallint, "wanted_category_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."save_reading_goal"("wanted_stories_per_month" smallint, "wanted_category_slug" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."save_reading_habit"("wanted_target" smallint, "wanted_reminders_on" boolean, "wanted_reminder_time" time without time zone, "device_time_zone" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."save_reading_habit"("wanted_target" smallint, "wanted_reminders_on" boolean, "wanted_reminder_time" time without time zone, "device_time_zone" "text") TO "authenticated";
 
@@ -85542,6 +86626,11 @@ GRANT ALL ON FUNCTION "public"."save_reading_position"("story_slug" "text", "cha
 
 REVOKE ALL ON FUNCTION "public"."save_reading_settings"("wanted_font" "public"."reading_font", "wanted_text_size" smallint, "wanted_line_spacing" "public"."reading_line_spacing", "wanted_line_width" "public"."reading_line_width", "wanted_paper" "public"."reading_paper", "wanted_night_by_clock" boolean, "wanted_night_from" time without time zone, "wanted_night_until" time without time zone, "wanted_reading_ruler" boolean, "wanted_time_left" "text", "wanted_side_panel" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."save_reading_settings"("wanted_font" "public"."reading_font", "wanted_text_size" smallint, "wanted_line_spacing" "public"."reading_line_spacing", "wanted_line_width" "public"."reading_line_width", "wanted_paper" "public"."reading_paper", "wanted_night_by_clock" boolean, "wanted_night_from" time without time zone, "wanted_night_until" time without time zone, "wanted_reading_ruler" boolean, "wanted_time_left" "text", "wanted_side_panel" boolean) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."save_writing_habit"("wanted_days_per_week" smallint, "wanted_month_goal" integer, "wanted_shows_streak" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."save_writing_habit"("wanted_days_per_week" smallint, "wanted_month_goal" integer, "wanted_shows_streak" boolean) TO "authenticated";
 
 
 
@@ -87436,6 +88525,10 @@ REVOKE ALL ON FUNCTION "public"."writer_latest_comments"("writer_id" "uuid") FRO
 
 
 
+REVOKE ALL ON FUNCTION "public"."writer_live_works"("writer_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."writer_loved_lines"("target_chapter_id" "uuid", "writer_id" "uuid") FROM PUBLIC;
 
 
@@ -87491,6 +88584,18 @@ REVOKE ALL ON FUNCTION "public"."writers_published_by_market"("for_day" "date") 
 REVOKE ALL ON FUNCTION "public"."writers_to_follow_now"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."writers_to_follow_now"() TO "anon";
 GRANT ALL ON FUNCTION "public"."writers_to_follow_now"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."writing_milestones_of"("writer_id" "uuid", "month_start" "date", "goal" integer) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."writing_run_length"("written" "date"[], "last_day" "date") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."writing_run_of"("writer_id" "uuid", "today" "date") FROM PUBLIC;
 
 
 
@@ -88016,6 +89121,11 @@ GRANT SELECT ON TABLE "public"."profile_staff_changes" TO "authenticated";
 
 
 
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."prompt_picks" TO "service_role";
+GRANT SELECT ON TABLE "public"."prompt_picks" TO "authenticated";
+
+
+
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."quote_cards" TO "service_role";
 GRANT SELECT ON TABLE "public"."quote_cards" TO "authenticated";
 
@@ -88023,6 +89133,11 @@ GRANT SELECT ON TABLE "public"."quote_cards" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."rate_limit_events" TO "service_role";
 GRANT SELECT ON TABLE "public"."rate_limit_events" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."reading_goals" TO "service_role";
+GRANT SELECT ON TABLE "public"."reading_goals" TO "authenticated";
 
 
 
@@ -88368,6 +89483,11 @@ GRANT SELECT ON TABLE "public"."writer_ranks" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."writing_days" TO "service_role";
 GRANT SELECT ON TABLE "public"."writing_days" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."writing_habits" TO "service_role";
+GRANT SELECT ON TABLE "public"."writing_habits" TO "authenticated";
 
 
 

@@ -12,7 +12,7 @@
     "pageTitle": "{{title}} · {{productName}}",
     "mainNavigation": "Principal",
     "footer": {
-      "about": "Un site gratuit pentru a scrie și a citi povești, poezii, piese de teatru și non-ficțiune. Scriitorii își păstrează drepturile asupra textelor și nu există reclame care urmăresc cititorii. În română și engleză, începând cu România.",
+      "about": "Un site gratuit pentru a scrie și a citi povești, poezii, piese de teatru și non-ficțiune. Fără reclame care urmăresc cititorii.",
       "read": "Citește",
       "trending": "În tendințe săptămâna aceasta",
       "writeAndTalk": "Scrie și discută",
@@ -38,6 +38,7 @@
       "reportProblem": "Raportează o problemă",
       "terms": "Termeni",
       "privacy": "Confidențialitate",
+      "cookies": "Cookie-uri",
       "communityRules": "Regulile comunității",
       "storeBadge": {
         "appStore": "Descarcă din App Store",

@@ -18,6 +18,23 @@
     "targetHint": "Orice număr de la 1 la 600 sau lasă gol dacă nu vrei o țintă.",
     "remindHint": "O singură notificare în ziua aceea, la ora aleasă. Niciodată despre o zi ratată. Nu între 22:00 și 07:00: sunt orele de liniște pentru cei sub 18 ani."
   },
+  "writing": {
+    "heading": "Zile de scris",
+    "intro": "Doar tu vezi asta. O zi contează când salvezi cuvinte noi în editor. Acasă și Spațiul scriitorilor arată săptămâna.",
+    "target": "Zile de scris pe săptămână",
+    "noTarget": "Fără țintă",
+    "daysOption_one": "{{count}} zi",
+    "daysOption_few": "{{count}} zile",
+    "daysOption_other": "{{count}} de zile",
+    "goal": "Ținta lunii de scris",
+    "goalOption": "{{words}} de cuvinte",
+    "streak": "Ține o serie",
+    "streakHint": "Două zile de pauză pe săptămână. O săptămână ratată o încheie, iar ultima serie rămâne la vedere.",
+    "noStreakUnder18": "Sub 18 ani nu există serie, doar zilele și ținta.",
+    "saved": "Salvat.",
+    "saveFailed": "Schimbarea nu s-a salvat. Verifică conexiunea și încearcă din nou.",
+    "loadFailed": "Nu am putut încărca zilele de scris. Verifică conexiunea și încearcă din nou."
+  },
   "offline": {
     "heading": "Citit offline",
     "label": "Vine odată cu aplicațiile",

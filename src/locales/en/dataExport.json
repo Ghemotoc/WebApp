@@ -279,6 +279,7 @@
       "parental_consents": "What your parent or guardian agreed to, and when.",
       "picture_checks": "The checks on pictures you uploaded.",
       "quote_cards": "The quote cards you made.",
+      "reading_goals": "Your reading goal: how many stories a month and of which form.",
       "reading_habits": "Private reading streak settings.",
       "reading_list_stories": "Which stories are on each bookshelf, and when each was added.",
       "reading_lists": "Bookshelves: each name and whether it is public.",
@@ -316,6 +317,7 @@
       "teacher_checks": "The request for the Teacher badge.",
       "waitlist_entries": "Your place on the waiting list: when you joined, what you said you came for (write, read or both) and when you were let in.",
       "writer_spotlights": "Times you were picked as writer of the week, and the answer you gave.",
+      "writing_habits": "Your writing days target, writing month goal and whether you keep a streak.",
       "writing_days": "How many new words you wrote each day (never the words themselves)."
     },
     "empty": "(empty)",
