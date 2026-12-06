@@ -220,7 +220,11 @@ test.describe('epic S1-E3 journeys', () => {
 
     // Mark the story Completed in its settings (S1-E3-05).
     await page.goto(`/write/s/${slug}/settings`);
-    await page.getByRole('radio', { name: 'Completed' }).click();
+    // Board D07's small segmented track: the label lies over its radio, so the label is clicked.
+    await page
+      .getByRole('group', { name: 'Status', exact: true })
+      .locator('label', { hasText: 'Completed' })
+      .click();
     await page.getByRole('button', { name: 'Save changes' }).click();
     await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
 

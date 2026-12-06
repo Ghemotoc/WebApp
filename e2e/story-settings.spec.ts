@@ -70,11 +70,15 @@ test.describe('story status, settings and deletion (S1-E3-05)', () => {
     const menu = page.getByRole('navigation', { name: 'Story settings sections' });
     await expect(menu.getByRole('link')).toHaveCount(8);
 
-    await page.getByRole('radio', { name: 'Completed' }).click();
-    // MUST-1a: "Who can comment" is one setting; Nobody is the old switch turned off.
-    const whoCanComment = page.getByRole('radiogroup', { name: 'Who can comment' });
-    await expect(whoCanComment.getByRole('radio', { name: 'Everyone' })).toBeChecked();
-    await whoCanComment.getByRole('radio', { name: 'Nobody' }).click();
+    // Board D07: Status is a small segmented track; its label lies over the radio, so it is clicked.
+    const status = page.getByRole('group', { name: 'Status', exact: true });
+    await status.locator('label', { hasText: 'Completed' }).click();
+    await expect(status.getByRole('radio', { name: 'Completed' })).toBeChecked();
+    // MUST-1a: "Who can comment" is one setting (a drop-down on board D07); Nobody is the old
+    // switch turned off.
+    const whoCanComment = page.getByRole('combobox', { name: 'Who can comment' });
+    await expect(whoCanComment).toHaveValue('everyone');
+    await whoCanComment.selectOption('nobody');
     await expect(
       page.getByText('Existing comments are hidden and nobody can add new ones.'),
     ).toBeVisible();

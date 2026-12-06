@@ -57,14 +57,15 @@ async function openAs(browser: Browser, persona: SignInPersonaName | null, path:
 /**
  * The writer opens the story's settings, picks who can read it and saves.
  *
- * @param choice - the chip's name
+ * @param choice - the drop-down's choice
  */
 async function chooseWhoCanRead(browser: Browser, choice: 'Unlisted' | 'Private') {
   const page = await openAs(browser, 'adult_writer', '/write');
   await openStorySettingsFromWriting(page, 'Stația meteo');
-  // Board D07: "Who can read this story?" holds Visibility as three radio rows.
-  const group = page.getByRole('group', { name: 'Visibility' });
-  await group.getByRole('radio', { name: choice, exact: true }).click();
+  // Board D07: "Who can read it" is a drop-down in its row.
+  await page
+    .getByRole('combobox', { name: 'Who can read it' })
+    .selectOption(choice === 'Unlisted' ? 'unlisted' : 'private');
   await page.getByRole('button', { name: 'Save changes' }).click();
   await expect(page.getByText('Saved.')).toBeVisible();
   await page.context().close();

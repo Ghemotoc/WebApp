@@ -339,7 +339,8 @@
       "public": "Oricine o poate găsi în Citește, în căutare, la etichete și pe profilul tău.",
       "unlisted": "O pot citi doar cei care au linkul. Nu apare în Citește, în căutare, la etichete sau pe profilul tău. Cine a salvat-o sau o urmărește o păstrează.",
       "private": "Doar tu o poți citi, chiar și după ce publici capitole. Nimeni nu află de capitolele noi."
-    }
+    },
+    "chosenHint": "{{name}}: {{hint}}"
   },
   "readOn": {
     "hints": {

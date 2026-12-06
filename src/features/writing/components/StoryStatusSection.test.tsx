@@ -67,7 +67,9 @@ describe('StoryCommentsSection: pausing new comments', () => {
 
   it('leaves the pause out once Who can comment is Nobody: there is nothing to pause', () => {
     renderWithProviders(<SectionWithAnswers first={answersWithComments} />, 'en');
-    fireEvent.click(screen.getByRole('radio', { name: /Nobody/ }));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Who can comment' }), {
+      target: { value: 'nobody' },
+    });
     expect(pauseSwitch()).toBeNull();
   });
 

@@ -4,8 +4,9 @@
  * (NEWLOOK-7a) they are two parts in two boxes: StoryStatusField ("Status and who reads it") and
  * StoryCommentsSection ("Comments and sharing").
  *
- * Board values: Status as a segmented Ongoing | Completed with "Shown on your story card.
- * Readers can filter by it."; then "Who can comment" (MUST-1a, IDEA-20261106-2), one setting in
+ * Board values: every setting is a row (SettingsRow): name and line at the left, control at the
+ * right. Status is a small segmented Ongoing | Completed with "Shown on your story card.
+ * Readers can filter by it."; then "Who can comment" (MUST-1a, IDEA-20261106-2), a drop-down, one setting in
  * place of the board's Comments switch: Everyone, Followers only or Nobody, with a line saying
  * what the choice means. Nobody is the old switch turned off (comments_enabled); Followers only
  * is stories.comment_audience. The database enforces both (S1-E6-01). Straight under it, while
@@ -13,17 +14,20 @@
  * (S1-E4-07, third criterion), hides "Share quote" on every chapter when it is off. Then the
  * picture switch (S1-E4-11) and the card colour drop-down (IDEAS-1c, CardColourField).
  * Who uses it: StorySettingsPage (the new story form keeps the defaults; docs/board-fixes.md).
- * What it calls: ChoiceChips, CommentPauseField, StorySwitch and CardColourField.
+ * What it calls: SettingsRow, CompactSegments, Select, CommentPauseField, StorySwitch and
+ * CardColourField.
  */
 import { useTranslation } from 'react-i18next';
 
-import { ChoiceChips } from '@/components/ui/ChoiceChips';
+import { CompactSegments } from '@/components/ui/CompactSegments';
+import { Select } from '@/components/ui/Select';
 
 import type { SetStoryAnswer, StoryAnswers } from '../hooks/storyAnswers';
+import { settingsRowHintId } from '../lib/settingsRowIds';
 
 import { CardColourField } from './CardColourField';
 import { CommentPauseField } from './CommentPauseField';
-import { FormSection } from './FormSection';
+import { SettingsRow } from './SettingsRow';
 import { StorySwitch } from './StorySwitch';
 
 /** What the section needs. */
@@ -48,9 +52,10 @@ function commentChoiceOf(answers: StoryAnswers): CommentChoice {
 }
 
 /**
- * "Who can comment" (MUST-1a): one chip group that sets both stored answers.
+ * "Who can comment" (MUST-1a): one drop-down in a row (board D07) that sets both stored answers;
+ * the row's line says what the choice means.
  *
- * @returns the chip group with its note
+ * @returns the row
  */
 function CommentAudienceField({ answers, set }: Pick<StoryStatusSectionProps, 'answers' | 'set'>) {
   const { t } = useTranslation('writing');
@@ -65,26 +70,29 @@ function CommentAudienceField({ answers, set }: Pick<StoryStatusSectionProps, 'a
     set('commentAudience', value === 'followers' ? 'followers' : 'everyone');
   }
   return (
-    <ChoiceChips
-      label={t('comments.label')}
-      isLabelVisible
-      options={[
-        { value: 'everyone', label: t('comments.everyone') },
-        { value: 'followers', label: t('comments.followers') },
-        { value: 'nobody', label: t('comments.nobody') },
-      ]}
-      value={choice}
-      onChange={pick}
-      descriptionId="story-comments-note"
-      description={t(`comments.${choice}Note`)}
-    />
+    <SettingsRow id="story-comments" label={t('comments.label')} hint={t(`comments.${choice}Note`)}>
+      <Select
+        id="story-comments-audience"
+        label={t('comments.label')}
+        options={[
+          { value: 'everyone', label: t('comments.everyone') },
+          { value: 'followers', label: t('comments.followers') },
+          { value: 'nobody', label: t('comments.nobody') },
+        ]}
+        value={choice}
+        onChange={pick}
+        placement="form"
+        descriptionId={settingsRowHintId('story-comments')}
+      />
+    </SettingsRow>
   );
 }
 
 /**
- * "Status" (Ongoing | Completed), on its own: board D07 puts it in "Status and who reads it".
+ * "Status" (Ongoing | Completed), on its own: board D07 puts it in "Status and who reads it", a
+ * row with the small segmented track at the right.
  *
- * @returns the chip group with its hint
+ * @returns the row
  */
 export function StoryStatusField({
   answers,
@@ -92,18 +100,18 @@ export function StoryStatusField({
 }: Pick<StoryStatusSectionProps, 'answers' | 'set'>) {
   const { t } = useTranslation('writing');
   return (
-    <ChoiceChips
-      label={t('status.label')}
-      isLabelVisible
-      options={[
-        { value: 'ongoing', label: t('status.ongoing') },
-        { value: 'completed', label: t('status.completed') },
-      ]}
-      value={answers.completionStatus}
-      onChange={(value) => set('completionStatus', value === 'completed' ? 'completed' : 'ongoing')}
-      descriptionId="story-status-hint"
-      description={t('status.hint')}
-    />
+    <SettingsRow id="story-status" label={t('status.label')} hint={t('status.hint')}>
+      <CompactSegments
+        legend={t('status.label')}
+        name="story-status"
+        options={[
+          { value: 'ongoing', label: t('status.ongoing') },
+          { value: 'completed', label: t('status.completed') },
+        ]}
+        value={answers.completionStatus}
+        onChange={(value) => set('completionStatus', value)}
+      />
+    </SettingsRow>
   );
 }
 
@@ -111,7 +119,7 @@ export function StoryStatusField({
  * "Comments and sharing" (board D07): who can comment, the pause, the quote card and picture
  * switches and the cards' colour.
  *
- * @returns the fieldset
+ * @returns the rows
  */
 export function StoryCommentsSection({
   answers,
@@ -120,7 +128,9 @@ export function StoryCommentsSection({
 }: StoryStatusSectionProps) {
   const { t } = useTranslation('writing');
   return (
-    <FormSection legend={t('settingsNav.comments')}>
+    // A fragment: each row is the box's own child, so the box draws a hairline between them; the
+    // box's heading names the part.
+    <>
       <CommentAudienceField answers={answers} set={set} />
       {/* CALM-8: with Nobody there is nothing to pause (the handover's Step 4, point 4). */}
       {answers.commentsEnabled && (
@@ -149,6 +159,6 @@ export function StoryCommentsSection({
         value={answers.cardColour}
         onChange={(colour) => set('cardColour', colour)}
       />
-    </FormSection>
+    </>
   );
 }
