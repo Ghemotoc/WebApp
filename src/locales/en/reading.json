@@ -458,6 +458,7 @@
     "minutes_other": "{{count}} min",
     "hiddenCount_one": "{{count}} missing part hidden.",
     "hiddenCount_few": "{{count}} missing parts hidden.",
-    "hiddenCount_other": "{{count}} missing parts hidden."
+    "hiddenCount_other": "{{count}} missing parts hidden.",
+    "navigationPlace": "{{number}} of {{count}} in the library"
   }
 }

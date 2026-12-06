@@ -14,8 +14,9 @@
  * readers, which hear "Chapter 15 of 15" instead: 6 px dots, the chapters read in the ink colour,
  * the current one a 16 px raspberry bar (white at night, --thread) and the ones ahead in the
  * line colour. A story with more than 15 chapters shows the 15 dots around the current one.
- * Who uses it: ChapterReading. What it calls: chapterDots() for which dots to draw and
- * chapterHeading() for each button's words.
+ * A classic we only partly have says "5 of 43 in the library" in the middle instead (B22).
+ * Who uses it: ChapterReading. What it calls: chapterDots() for which dots to draw,
+ * chapterHeading() for each button's words and useMissingParts() for a partial classic.
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -26,6 +27,7 @@ import { cn } from '@/lib/utils';
 
 import type { ReaderChapter } from '../api/chapter';
 import type { StoryPageData } from '../api/storyPage';
+import { useMissingParts } from '../hooks/useMissingParts';
 import { chapterPlaceText, isStoryEnd } from '../lib/chapterPlace';
 import { useReaderUnit } from '../lib/readerUnit';
 import { chapterDots, type ChapterDot } from '../lib/chapterDots';
@@ -129,13 +131,41 @@ function NextSide({ chapter, story }: ChapterNavigationProps) {
 }
 
 /**
+ * The middle: the dots, or for a classic we only partly have "5 of 43 in the library" in words
+ * (board B22), since dots would count only the parts we have.
+ *
+ * @returns the dots or the words
+ */
+function NavigationMiddle({ chapter }: { chapter: ReaderChapter }) {
+  const { t } = useTranslation('reading');
+  const unit = useReaderUnit();
+  const missing = useMissingParts(chapter.story.slug, chapter.story.isClassic);
+  if (missing.length > 0) {
+    return (
+      <span className="type-meta text-ink-muted">
+        {t('missingParts.navigationPlace', { number: chapter.number, count: chapter.total })}
+      </span>
+    );
+  }
+  return (
+    <>
+      <span aria-hidden="true" className="flex items-center gap-2">
+        {chapterDots(chapter.number, chapter.total).map((dot) => (
+          <i key={dot.number} className={cn('block h-1.5 rounded-full', dotLook[dot.kind])} />
+        ))}
+      </span>
+      <span className="sr-only">{chapterPlaceText(t, chapter, unit)}</span>
+    </>
+  );
+}
+
+/**
  * Renders the navigation.
  *
  * @returns the navigation, or nothing for a story of one chapter
  */
 export function ChapterNavigation({ chapter, story }: ChapterNavigationProps) {
   const { t } = useTranslation('reading');
-  const unit = useReaderUnit();
   if (chapter.total < 2) return null;
   return (
     <nav
@@ -146,12 +176,7 @@ export function ChapterNavigation({ chapter, story }: ChapterNavigationProps) {
         <PreviousSide chapter={chapter} story={story} />
       </div>
       <div className="flex justify-center">
-        <span aria-hidden="true" className="flex items-center gap-2">
-          {chapterDots(chapter.number, chapter.total).map((dot) => (
-            <i key={dot.number} className={cn('block h-1.5 rounded-full', dotLook[dot.kind])} />
-          ))}
-        </span>
-        <span className="sr-only">{chapterPlaceText(t, chapter, unit)}</span>
+        <NavigationMiddle chapter={chapter} />
       </div>
       <div className="justify-self-end">
         <NextSide chapter={chapter} story={story} />

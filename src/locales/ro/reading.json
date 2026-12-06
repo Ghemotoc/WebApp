@@ -458,6 +458,7 @@
     "minutes_other": "{{count}} min",
     "hiddenCount_one": "{{count}} parte lipsă ascunsă.",
     "hiddenCount_few": "{{count}} părți lipsă ascunse.",
-    "hiddenCount_other": "{{count}} de părți lipsă ascunse."
+    "hiddenCount_other": "{{count}} de părți lipsă ascunse.",
+    "navigationPlace": "{{number}} din {{count}} în bibliotecă"
   }
 }
