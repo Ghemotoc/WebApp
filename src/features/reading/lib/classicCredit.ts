@@ -7,7 +7,9 @@
  * sources the classics loads use each publish one licence for all their texts: Wikisource
  * (CC BY-SA 4.0), Standard Ebooks (CC0) and Project Gutenberg Australia (public-domain
  * transcriptions). Reading the host is sturdier than reading the edition's title.
- * Who uses it: StorySideColumn's ClassicCredit (the "About this story" author card).
+ * `classicSourceShortName()` gives the source's short name for the story's numbers ("Source
+ * Gutenberg", board B21).
+ * Who uses it: ClassicCredit (the credit line under a classic's blurb) and StoryAtGlance.
  * What it calls: nothing.
  */
 
@@ -19,18 +21,67 @@ export interface ClassicSourceLicence {
   url: string | null;
 }
 
+/** Which short name a source goes by in the story's numbers (a key under classicCredit.source). */
+export type ClassicSourceName = 'wikisource' | 'standard-ebooks' | 'gutenberg';
+
+/** One source we load classics from: its host, its short name and its licence. */
+interface KnownSource {
+  host: string;
+  name: ClassicSourceName;
+  licence: ClassicSourceLicence;
+}
+
 /** The hosts each licence covers, a subdomain included ("ro.wikisource.org"). */
-const LICENCES_BY_HOST: { host: string; licence: ClassicSourceLicence }[] = [
+const SOURCES_BY_HOST: KnownSource[] = [
   {
     host: 'wikisource.org',
+    name: 'wikisource',
     licence: { kind: 'cc-by-sa-4', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
   },
   {
     host: 'standardebooks.org',
+    name: 'standard-ebooks',
     licence: { kind: 'cc0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
   },
-  { host: 'gutenberg.net.au', licence: { kind: 'public-domain-transcription', url: null } },
+  {
+    host: 'gutenberg.net.au',
+    name: 'gutenberg',
+    licence: { kind: 'public-domain-transcription', url: null },
+  },
 ];
+
+/**
+ * The known source a link points to, from its host.
+ *
+ * @param sourceUrl - the edition's link, or null for a classic added before the staff form
+ * @returns the source, or null for no link, a broken link or a source not on the list
+ */
+function knownSourceOf(sourceUrl: string | null): KnownSource | null {
+  // Step 1: no link, no source to work out.
+  if (sourceUrl === null) return null;
+  // Step 2: read the host; a link that isn't a real address gives nothing.
+  let host: string;
+  try {
+    host = new URL(sourceUrl).hostname.toLowerCase();
+  } catch {
+    return null;
+  }
+  // Step 3: the host itself or any subdomain of it counts.
+  const match = SOURCES_BY_HOST.find(
+    (entry) => host === entry.host || host.endsWith(`.${entry.host}`),
+  );
+  return match ?? null;
+}
+
+/**
+ * The short name of a classic's source, for the "Source" row of the story's numbers (B21).
+ *
+ * @param sourceUrl - the edition's link
+ * @returns the short name's key, or null for a source not on the list
+ */
+export function classicSourceShortName(sourceUrl: string | null): ClassicSourceName | null {
+  return knownSourceOf(sourceUrl)?.name ?? null;
+}
 
 /**
  * The licence of a classic's source, from the host of its link.
@@ -39,18 +90,5 @@ const LICENCES_BY_HOST: { host: string; licence: ClassicSourceLicence }[] = [
  * @returns the licence, or null for no link, a broken link or a source not on the list
  */
 export function classicSourceLicence(sourceUrl: string | null): ClassicSourceLicence | null {
-  // Step 1: no link, no licence to work out.
-  if (sourceUrl === null) return null;
-  // Step 2: read the host; a link that isn't a real address gives no licence.
-  let host: string;
-  try {
-    host = new URL(sourceUrl).hostname.toLowerCase();
-  } catch {
-    return null;
-  }
-  // Step 3: the host itself or any subdomain of it counts.
-  const match = LICENCES_BY_HOST.find(
-    (entry) => host === entry.host || host.endsWith(`.${entry.host}`),
-  );
-  return match === undefined ? null : match.licence;
+  return knownSourceOf(sourceUrl)?.licence ?? null;
 }

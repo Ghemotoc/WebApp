@@ -59,7 +59,7 @@ function titleTypeClasses(title: string): string {
 
 /**
  * The writer's row (kit `.shero .who`): face, name, followers and Follow; for a classic, the
- * author's name alone (no account, S1-E5-06).
+ * author's name alone (no account, S1-E5-06) and "Translated by Gertrude Bell" (board B21).
  *
  * @returns the row
  */
@@ -67,8 +67,19 @@ function WriterRow({ story }: { story: StoryPageData }) {
   const { t, i18n } = useTranslation('reading');
   const { writer } = story;
   const follow = useFollow({ kind: 'writer', handle: writer.handle });
+  // A classic: the author's name, plain, and the translator in the meta type (board B21).
   if (writer.classicAuthor !== null) {
-    return <p className="m-0 font-semibold text-ink">{writer.displayName}</p>;
+    const translator = writer.classicAuthor.translatorName;
+    return (
+      <p className="m-0 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="font-semibold text-ink">{writer.displayName}</span>
+        {translator !== null && (
+          <span className="type-meta text-ink-muted">
+            {t('storyPage.classicTranslatedBy', { name: translator })}
+          </span>
+        )}
+      </p>
+    );
   }
   const followers = follow.state?.followerCount ?? null;
   return (

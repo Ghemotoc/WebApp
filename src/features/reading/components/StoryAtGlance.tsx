@@ -6,7 +6,8 @@
  * "Readers" on the board counts people; the platform keeps daily read totals only, never who read
  * (architecture 1.6, `chapter_reads`), so the row says Reads (docs/board-fixes.md, "B01 numbers").
  * Updates names the weekday the chapters come out on (lib/updateRhythm.ts), or the last chapter's
- * date when there is no rhythm. Block is the writer's, for a signed-in reader of someone else's
+ * date when there is no rhythm. A classic says "In the library 43 of 495" in place of Chapters and
+ * "Source Gutenberg" in place of Updates (board B21). Block is the writer's, for a signed-in reader of someone else's
  * story; a classic's author has no account to block.
  * Who shows it: StoryPage. What it calls: StoryShareButton, ReportButton, BlockDialog.
  */
@@ -20,6 +21,8 @@ import { StoryShareButton } from '@/features/sharing/components/StoryShareButton
 import { formatLocalShortDate } from '@/lib/local-time';
 
 import type { StoryPageData } from '../api/storyPage';
+import { useMissingParts } from '../hooks/useMissingParts';
+import { classicSourceShortName } from '../lib/classicCredit';
 import { sharedStoryOf } from '../lib/sharedStoryOf';
 import { updateWeekday } from '../lib/updateRhythm';
 
@@ -52,6 +55,48 @@ function useUpdatesRow(story: StoryPageData): { label: string; value: string } |
   return { label: t('storyPage.lastUpdateLabel'), value: date };
 }
 
+/** A label and value of the list. */
+interface GlanceFact {
+  label: string;
+  value: string;
+}
+
+/**
+ * A classic's rows (board B21): "In the library 43 of 495" in place of Chapters, and "Source
+ * Gutenberg" after Likes; a classic is finished, so it has no Updates row.
+ *
+ * @param story - the story the page shows
+ * @returns the first row and the last row, or null for a writer's own story
+ */
+function useClassicRows(
+  story: StoryPageData,
+): { first: GlanceFact; last: GlanceFact | null } | null {
+  const { t, i18n } = useTranslation('reading');
+  const author = story.writer.classicAuthor;
+  // Same cached read as the contents list; an empty list for a writer's own story.
+  const missing = useMissingParts(story.slug, author !== null);
+  if (author === null) return null;
+  // Step 1: the parts in the library, out of the whole work when some are missing.
+  const whole = new Intl.NumberFormat(i18n.language);
+  const have = story.chapters.filter((chapter) => chapter.status === 'published').length;
+  const inLibrary =
+    missing.length === 0
+      ? whole.format(have)
+      : t('storyPage.inLibraryValue', {
+          have: whole.format(have),
+          count: whole.format(have + missing.length),
+        });
+  // Step 2: the source's short name, for the three sources we load classics from.
+  const source = classicSourceShortName(author.sourceUrl);
+  return {
+    first: { label: t('storyPage.inLibraryLabel'), value: inLibrary },
+    last:
+      source === null
+        ? null
+        : { label: t('storyPage.sourceLabel'), value: t(`classicCredit.sourceName.${source}`) },
+  };
+}
+
 /**
  * The numbers list.
  *
@@ -62,15 +107,23 @@ function GlanceNumbers({ story }: { story: StoryPageData }) {
   const whole = new Intl.NumberFormat(i18n.language);
   const published = story.chapters.filter((chapter) => chapter.status === 'published').length;
   const updates = useUpdatesRow(story);
+  const classic = useClassicRows(story);
+  // A writer's story: Chapters, Reads, Likes and Updates; a classic: In the library, Reads,
+  // Likes and Source (board B21).
+  const first = classic?.first ?? {
+    label: t('storyPage.chaptersHeading'),
+    value: whole.format(published),
+  };
+  const last = classic === null ? updates : classic.last;
   return (
     // A dl has no role a name can sit on, so a named group holds it ("Story numbers"); a role on
     // the dl itself would break its terms and values for screen readers (axe `dlitem`).
     <div role="group" aria-label={t('storyPage.statsLabel')}>
       <dl className="m-0 grid">
-        <GlanceRow label={t('storyPage.chaptersHeading')} value={whole.format(published)} />
+        <GlanceRow label={first.label} value={first.value} />
         <GlanceRow label={t('storyPage.readsLabel')} value={whole.format(story.stats.reads)} />
         <GlanceRow label={t('storyPage.likesLabel')} value={whole.format(story.stats.likes)} />
-        {updates !== null && <GlanceRow label={updates.label} value={updates.value} />}
+        {last !== null && <GlanceRow label={last.label} value={last.value} />}
       </dl>
     </div>
   );

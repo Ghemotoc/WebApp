@@ -6,8 +6,6 @@
     "by": "by",
     "tags": "Tags",
     "writerEyebrow": "The writer",
-    "authorEyebrow": "The author",
-    "classicAuthorNote": "A classic in the public domain. Its author died in {{year}}.",
     "labelsHeading": "Labels from the writer",
     "languageLabel": "Language",
     "firstPublishedLabel": "First published",
@@ -47,8 +45,7 @@
     "likes_few": "{{value}} likes",
     "comments_few": "{{value}} comments",
     "chapterCount_few": "{{count}} chapters",
-    "classicSource": "Text from:",
-    "classicTranslator": "Translated by {{name}}.",
+    "classicSource": "Source:",
     "rankBadges": "Where this story ranks in its tags",
     "rankBadge": "#{{rank}} in {{tag}}",
     "world": {
@@ -147,7 +144,15 @@
     "threadChapterNamed": "{{kind}}",
     "threadBarLabel": "{{percent}}% read",
     "rankOf": "of {{value}}",
-    "rankedHeading": "Ranked"
+    "rankedHeading": "Ranked",
+    "classicTranslatedBy": "Translated by {{name}}",
+    "inLibraryLabel": "In the library",
+    "inLibraryValue": "{{have}} of {{count}}",
+    "sourceLabel": "Source",
+    "classicFact": "Classic",
+    "partsInLibraryFact_one": "{{have}} of {{count}} part",
+    "partsInLibraryFact_few": "{{have}} of {{count}} parts",
+    "partsInLibraryFact_other": "{{have}} of {{count}} parts"
   },
   "reader": {
     "documentTitle": "{{chapter}} · {{story}}",
@@ -374,7 +379,12 @@
       "cc0": "CC0 (public domain)",
       "public-domain-transcription": "Public-domain transcription"
     },
-    "sourceMissing": "Source to be added."
+    "sourceMissing": "Source to be added.",
+    "sourceName": {
+      "wikisource": "Wikisource",
+      "standard-ebooks": "Standard Ebooks",
+      "gutenberg": "Gutenberg"
+    }
   },
   "missingParts": {
     "heading": "Parts",

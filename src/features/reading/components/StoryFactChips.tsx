@@ -9,6 +9,8 @@
  * writer", as on the board.
  * The category box is a link to the category's page, which the old breadcrumb gave ("Read /
  * Fiction / title"; docs/board-fixes.md, "B01 breadcrumb").
+ * A classic starts with "Classic" in place of Completed and ends with "43 of 495 parts" when some
+ * of its parts aren't in the library (board B21; "parts" for every work, docs/board-fixes.md).
  * Who shows it: StoryHero. What it calls: InfoTooltip for the rating, listAddress for the link.
  */
 import { useTranslation } from 'react-i18next';
@@ -19,6 +21,7 @@ import { listAddress, plainList } from '@/features/discovery/lib/listAddresses';
 import { InfoTooltip } from '@/components/ui/InfoTooltip';
 
 import type { StoryPageData } from '../api/storyPage';
+import { useMissingParts } from '../hooks/useMissingParts';
 
 /** One fact box: 32 px, the field fill, the box line, Inter 600 13/18 (kit `.fact`). */
 const factClassName =
@@ -33,6 +36,8 @@ const factClassName =
  * @returns the words of each box
  */
 function plainFacts(story: StoryPageData, t: ReturnType<typeof useTranslation>['t']): string[] {
+  // A classic is always finished, so it says Classic instead (board B21; it goes first, below).
+  if (story.writer.classicAuthor !== null) return [];
   const facts = [t(`status.${story.completionStatus}`, { ns: 'writing' })];
   if (story.labels.isFanFiction) facts.push(t('pills.fanFiction', { ns: 'writing' }));
   if (story.labels.isParody) facts.push(t('pills.parody', { ns: 'writing' }));
@@ -53,8 +58,13 @@ export function StoryFactChips({ story }: { story: StoryPageData }) {
   const { t } = useTranslation('reading');
   const rating = story.labels.rating;
   const ratingName = t(`rating.${rating}`, { ns: 'writing' });
+  const isClassic = story.writer.classicAuthor !== null;
+  // B21: a classic we only partly have says how many of its parts are in the library.
+  const missing = useMissingParts(story.slug, isClassic);
+  const have = story.chapters.filter((chapter) => chapter.status === 'published').length;
   return (
     <ul aria-label={t('storyPage.factsLabel')} className="m-0 flex list-none flex-wrap gap-2 p-0">
+      {isClassic && <li className={factClassName}>{t('storyPage.classicFact')}</li>}
       <li>
         <Link
           to={listAddress(plainList('category', story.categorySlug))}
@@ -81,6 +91,11 @@ export function StoryFactChips({ story }: { story: StoryPageData }) {
           text={t(`storyPage.ratingTip.${rating}`)}
         />
       </li>
+      {missing.length > 0 && (
+        <li className={factClassName}>
+          {t('storyPage.partsInLibraryFact', { have, count: have + missing.length })}
+        </li>
+      )}
     </ul>
   );
 }

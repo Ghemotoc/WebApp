@@ -47,6 +47,7 @@ import { useStoryPreview } from '../hooks/useStoryPreview';
 
 import { NoPreviewNotice } from './NoPreviewNotice';
 import { ClassicContentsList } from './ClassicContentsList';
+import { ClassicCredit } from './ClassicCredit';
 import { StoryChapterList, type ChapterListEdition } from './StoryChapterList';
 import { CopiedWorkNote } from './CopiedWorkNote';
 import { StoryAtGlance } from './StoryAtGlance';
@@ -172,6 +173,10 @@ function StoryColumns({ story }: { story: StoryPageData }) {
           <p {...languageAttributes(story.languageCode)} className="m-0 type-lead text-ink">
             {story.blurb}
           </p>
+        )}
+        {/* B21: a classic's source and licence, in the meta type, under the blurb. */}
+        {story.writer.classicAuthor !== null && (
+          <ClassicCredit author={story.writer.classicAuthor} />
         )}
         <StoryLanguageNote story={story} />
       </div>

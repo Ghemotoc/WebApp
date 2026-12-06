@@ -6,8 +6,6 @@
     "by": "de",
     "tags": "Etichete",
     "writerEyebrow": "Autorul",
-    "authorEyebrow": "Autorul",
-    "classicAuthorNote": "Un clasic din domeniul public. Autorul a murit în {{year}}.",
     "labelsHeading": "Etichete de la autor",
     "languageLabel": "Limbă",
     "firstPublishedLabel": "Publicată prima dată",
@@ -47,8 +45,7 @@
     "chapterCount_few": "{{count}} capitole",
     "chapterCount_other": "{{count}} de capitole",
     "updated": "Actualizată pe {{date}}",
-    "classicSource": "Textul după:",
-    "classicTranslator": "Traducere de {{name}}.",
+    "classicSource": "Sursa:",
     "rankBadges": "Locul poveștii în etichetele ei",
     "rankBadge": "#{{rank}} în {{tag}}",
     "world": {
@@ -147,7 +144,15 @@
     "threadChapterNamed": "{{kind}}",
     "threadBarLabel": "{{percent}}% citit",
     "rankOf": "din {{value}}",
-    "rankedHeading": "În clasamente"
+    "rankedHeading": "În clasamente",
+    "classicTranslatedBy": "Traducere de {{name}}",
+    "inLibraryLabel": "În bibliotecă",
+    "inLibraryValue": "{{have}} din {{count}}",
+    "sourceLabel": "Sursa",
+    "classicFact": "Clasic",
+    "partsInLibraryFact_one": "{{have}} din {{count}} parte",
+    "partsInLibraryFact_few": "{{have}} din {{count}} părți",
+    "partsInLibraryFact_other": "{{have}} din {{count}} de părți"
   },
   "reader": {
     "documentTitle": "{{chapter}} · {{story}}",
@@ -374,7 +379,12 @@
       "cc0": "CC0 (domeniul public)",
       "public-domain-transcription": "Transcriere în domeniul public"
     },
-    "sourceMissing": "Sursa va fi adăugată."
+    "sourceMissing": "Sursa va fi adăugată.",
+    "sourceName": {
+      "wikisource": "Wikisource",
+      "standard-ebooks": "Standard Ebooks",
+      "gutenberg": "Gutenberg"
+    }
   },
   "missingParts": {
     "heading": "Părți",
