@@ -249,7 +249,6 @@ function ThreadFoot(props: ThreadFootProps) {
         address={address}
         end={pauseEnd}
         canResume={thread.pause.canResume}
-        className="pt-1"
         onResumed={() => setHasResumed(true)}
       />
     );

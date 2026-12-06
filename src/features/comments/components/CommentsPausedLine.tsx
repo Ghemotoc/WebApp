@@ -81,8 +81,15 @@ export function CommentsPausedLine({
   // The end in the viewer's own local time, the way the switch in Story settings names it.
   const when = formatLocalDayAndTime(end, i18n.language);
   return (
-    <div className={cn('flex flex-wrap items-center gap-x-3 gap-y-1', className)}>
-      <p className="m-0 type-body text-ink">{t('section.paused', { when })}</p>
+    // Board B10 (NEWLOOK-5b, the kit's .pausel): a lilac strip with the field corner, 12 px by
+    // 16 px inside, the words in the heading colour and Resume now at the far end.
+    <div
+      className={cn(
+        'flex flex-wrap items-center gap-x-4 gap-y-1 rounded-field bg-hero px-4 py-3',
+        className,
+      )}
+    >
+      <p className="m-0 grow type-body text-ink-heading">{t('section.paused', { when })}</p>
       {canResume && <ResumeNow address={address} onResumed={onResumed} />}
     </div>
   );
