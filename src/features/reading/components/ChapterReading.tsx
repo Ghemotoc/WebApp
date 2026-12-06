@@ -29,8 +29,8 @@
  * What it calls: useReadingProgress, useRecordRead → record_chapter_read(), useReadingMinutes,
  * useSavedPlace, useReadingLook, useReaderTools, useStoryPage → get_story_page() (the chapter
  * titles for the navigation and the facts in About this story), useIsWideReader. After a change of
- * language ("Read in", BOOKS B07) LanguageSwitchNote sits above the paper and brings back the
- * paragraph the reader was on.
+ * language ("Read in", BOOKS B07) LanguageSwitchNote brings back the paragraph the reader was on
+ * and tells a screen reader so.
  */
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -301,22 +301,21 @@ function ReaderRow(props: {
 }
 
 /**
- * The note after a change of language, above the paper, as wide as the paper (BOOKS B07, user
- * story 2.7): only when "Read in" opened this page and the chapter's text is on screen.
+ * After a change of language (BOOKS B07, user story 2.7): brings back the paragraph the reader was
+ * on and tells a screen reader the chapter stayed the same (board B07 draws no visible note), only
+ * when "Read in" opened this page and the chapter's text is on screen.
  *
- * @returns the note, or nothing
+ * @returns the hidden note, or nothing
  */
-function AfterLanguageSwitch(props: { chapter: ReaderChapter; look: ReadingLook }) {
-  const { chapter, look } = props;
+function AfterLanguageSwitch(props: { chapter: ReaderChapter }) {
+  const { chapter } = props;
   const change = languageSwitchFrom(useLocation().state);
   if (change === null || chapter.body === null) return null;
-  const style = { maxWidth: `calc(${look.columnWidth}px + 2 * var(--reading-page-pad))` };
   return (
     <Suspense fallback={null}>
       <LanguageSwitchNote
         chapter={{ kind: chapter.kind, kindNumber: chapter.kindNumber }}
         block={change.block}
-        style={style}
       />
     </Suspense>
   );
@@ -483,7 +482,7 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
       {isWide && !hasSideColumn && <div className="tmc-reader-popover">{panel}</div>}
       <ParagraphCommentsContext.Provider value={tools.paragraphComments}>
         <ReaderRow side={side} railContext={railContext}>
-          <AfterLanguageSwitch chapter={chapter} look={look} />
+          <AfterLanguageSwitch chapter={chapter} />
           <PaperWithText
             chapter={chapter}
             story={story}

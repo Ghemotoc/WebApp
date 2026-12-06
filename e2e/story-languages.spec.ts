@@ -168,9 +168,13 @@ test.describe('one story in several languages (TRANSLATE-1b)', () => {
       expect(Math.abs(top - 140)).toBeLessThan(8);
     }).toPass();
     await page.getByRole('button', { name: 'Read in: English' }).click();
-    // Board B07: one line per language, the one on screen ticked.
+    // Board B07: one row per language, the one on screen ticked, its note on a second line; the
+    // list says the chapter stays the same.
     const list = page.getByRole('navigation', { name: 'Read in' });
-    await expect(list.getByRole('link', { name: 'Română · Original' })).toBeVisible();
+    await expect(list.getByRole('link', { name: /Română\s*·\s*Original/ })).toBeVisible();
+    await expect(
+      list.getByText('The chapter stays the same. The choice is remembered for this story.'),
+    ).toBeVisible();
     // Something else moves the page right after the place is brought back (on a slow runner the
     // rest of the page can still be drawing): the reader must still end up on the paragraph.
     await page.evaluate((romanianAddress) => {

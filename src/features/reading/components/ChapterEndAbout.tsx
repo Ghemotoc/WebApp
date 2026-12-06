@@ -22,6 +22,7 @@ import { Link } from 'react-router';
 import { resolveCoverChoice } from '@/components/covers/automaticCover';
 import { DrawnCover } from '@/components/covers/DrawnCover';
 import { buttonClassName } from '@/components/ui/buttonStyles';
+import { languageNameIn } from '@/lib/language-names';
 import { PersonAvatar } from '@/features/avatars/components/PersonAvatar';
 import { FollowButton } from '@/features/people/components/FollowButton';
 import { useFollow } from '@/features/people/hooks/useFollow';
@@ -45,28 +46,57 @@ export interface ChapterEndAboutProps {
 const smallQuiet = buttonClassName({ variant: 'secondary', size: 'small' });
 
 /**
- * "15 chapters · 41.2k words · **Ongoing**", then the small quiet "Story page".
+ * The meta line's words after the chapter count: in a later language edition that isn't finished,
+ * how many chapters are in this language ("4 in English", board B07); then the words so far for a
+ * member's story (B02). A classic has no word count (B07).
  *
- * @returns the line and the button
+ * @returns the middle facts, each to be put after a middot
+ */
+function useMiddleFacts(story: StoryPageData): string[] {
+  const { t, i18n } = useTranslation('reading');
+  const { t: tAbout } = useChapterEndAboutTranslation();
+  const shortNumber = new Intl.NumberFormat(i18n.language, { notation: 'compact' });
+  const facts: string[] = [];
+  const edition = story.edition;
+  if (edition !== null && edition.chaptersHere < edition.chaptersInStory) {
+    const language = languageNameIn(story.languageCode, i18n.language);
+    facts.push(tAbout('inLanguage', { count: edition.chaptersHere, language }));
+  }
+  const words = story.writer.classicAuthor === null ? wordsSoFar(story) : null;
+  if (words !== null) {
+    facts.push(t('storyPage.words', { count: words, value: shortNumber.format(words) }));
+  }
+  return facts;
+}
+
+/**
+ * The story's facts and the Story page button (boards B02 and B07): "15 chapters · 36K words ·
+ * Ongoing", or for a classic "6 chapters · 4 in English · Classic"; the last word in bold. In a
+ * language edition the count is the whole story's chapters.
+ *
+ * @returns the meta line and the button
  */
 function StoryFacts({ story, chapterTotal }: ChapterEndAboutProps) {
   const { t, i18n } = useTranslation('reading');
   const { t: tAbout } = useChapterEndAboutTranslation();
   // Large numbers are shortened the reader's way ("41.2K", "41,2 K").
   const shortNumber = new Intl.NumberFormat(i18n.language, { notation: 'compact' });
-  const words = wordsSoFar(story);
+  const chapters = story.edition?.chaptersInStory ?? chapterTotal;
+  const isClassic = story.writer.classicAuthor !== null;
+  const lastWord = isClassic ? tAbout('classic') : tAbout(`status.${story.completionStatus}`);
+  const middleFacts = useMiddleFacts(story);
   return (
     <>
       <p className="m-0 max-w-none type-meta text-ink-muted">
-        {shortNumber.format(chapterTotal)} {t('reader.about.chapters', { count: chapterTotal })}
-        {words !== null && (
-          <>
+        {shortNumber.format(chapters)} {t('reader.about.chapters', { count: chapters })}
+        {middleFacts.map((fact) => (
+          <span key={fact}>
             {' · '}
-            {t('storyPage.words', { count: words, value: shortNumber.format(words) })}
-          </>
-        )}
+            {fact}
+          </span>
+        ))}
         {' · '}
-        <b className="font-semibold text-ink">{tAbout(`status.${story.completionStatus}`)}</b>
+        <b className="font-semibold text-ink">{lastWord}</b>
       </p>
       <div>
         <Link to={`/s/${story.slug}`} className={smallQuiet}>

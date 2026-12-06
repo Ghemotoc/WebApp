@@ -1,17 +1,17 @@
 /**
- * LanguageSwitchNote: "You stay on chapter 1. Your choice is remembered for this story.", shown
- * above the paper right after a reader changed language with "Read in" (BOOKS B07, user story
- * 2.7; board B07).
+ * LanguageSwitchNote: "You stay on chapter 1. Your choice is remembered for this story.", told
+ * to a screen reader right after a reader changed language with "Read in" (BOOKS B07, user story
+ * 2.7). Since NEWLOOK-5b board B07 draws no note above the paper, so it is not shown.
  *
  * It also brings back the paragraph the reader was on (lib/languageSwitchPlace.ts): once the new
  * text is drawn, that paragraph is put at the top of the screen, under the bars, at once. The note is
- * an information note (role="status", the info tint), so a screen reader hears it without losing its place.
+ * a status (role="status"), so a screen reader hears it without losing its place.
  * It is fetched only after a change of language, so its text (the editions namespace) never
  * weighs on the reader's first download (S1-E4-01b).
  * Who uses it: ChapterReading, lazily, when languageSwitchFrom() finds a change in the
  * navigation's state.
  */
-import { useEffect, type CSSProperties } from 'react';
+import { useEffect } from 'react';
 
 import { blockAtOrBefore } from '../lib/languageSwitchPlace';
 import { useEditionsTranslation } from '../registerEditionsTranslations';
@@ -133,8 +133,6 @@ export interface LanguageSwitchNoteProps {
   chapter: ChapterKindPlace;
   /** The paragraph to go back to, or null for the top of the chapter. */
   block: number | null;
-  /** The paper's width, so the note lines up with it. */
-  style: CSSProperties;
 }
 
 /**
@@ -142,18 +140,15 @@ export interface LanguageSwitchNoteProps {
  *
  * @returns the information notice
  */
-export function LanguageSwitchNote({ chapter, block, style }: LanguageSwitchNoteProps) {
+export function LanguageSwitchNote({ chapter, block }: LanguageSwitchNoteProps) {
   const { t } = useEditionsTranslation();
   useBackToParagraph(block);
+  // NEWLOOK-5b, board B07: the new look draws no note above the paper (the open list already said
+  // the chapter stays the same), so the words are for a screen reader only, which hears where it
+  // is without losing its place.
   return (
-    <div className="tmc-reading-width mx-auto mb-6 w-full" style={style}>
-      {/* Board B07: the information tint with the field corner (12 px), not the card's. */}
-      <div
-        role="status"
-        className="rounded-field border border-(--info-border) bg-(--info-bg) p-4 type-body text-(--info-text)"
-      >
-        {chapterPhrase(t, chapter, { numbered: 'staysOnChapter', named: 'staysOnChapterNamed' })}
-      </div>
+    <div role="status" className="sr-only">
+      {chapterPhrase(t, chapter, { numbered: 'staysOnChapter', named: 'staysOnChapterNamed' })}
     </div>
   );
 }
