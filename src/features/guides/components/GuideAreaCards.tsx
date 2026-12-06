@@ -37,7 +37,6 @@ function AreaCard({ area, count }: CountedArea) {
       <WebsiteLink
         to={guideAreaPath(area.entryKey)}
         {...languageAttributes(area.languageCode)}
-        aria-label={t('guides.areaLink', { area: title, count })}
         className="flex w-full flex-col gap-2 rounded-card bg-surface p-5 text-ink no-underline hover:underline"
       >
         <GuideAreaIcon name={areaIconOf(area)} className="text-ink-heading" />

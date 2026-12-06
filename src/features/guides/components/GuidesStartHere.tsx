@@ -55,8 +55,10 @@ function StartCard({
         {/* Step 2: the title and the card line. */}
         <span className="type-h2 text-on-card">{withBrand(guide.content.title)}</span>
         <span className="type-body text-on-card">{withBrand(guide.content.summary)}</span>
-        {/* Step 3: the words that say where the card goes, at the foot. */}
-        <span className="mt-auto font-semibold text-on-card underline underline-offset-3">
+        {/* Step 3: the words that say where the card goes, pushed to the foot by an empty
+            spacer (an automatic margin would break the look check's spacing steps). */}
+        <span aria-hidden="true" className="grow" />
+        <span className="font-semibold text-on-card underline underline-offset-3">
           {t('guides.readGuide')}
         </span>
       </WebsiteLink>
