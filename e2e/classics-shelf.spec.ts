@@ -126,12 +126,13 @@ test.describe('classics shelf and staff Classics, part 16b (S1-E5-06, S1-E11-16)
       'aria-checked',
       'true',
     );
-    const shelf = page.getByRole('region', { name: /Romanian classics/ });
+    // The shelf's section, not its scrolling row ("Romanian classics, scrolls sideways").
+    const shelf = page.getByRole('region', { name: 'Romanian classics', exact: true });
     await expect(shelf.getByRole('link', { name: /Raft clasic 1/ }).first()).toBeVisible();
     // Another chip changes the shelves and the address, so a shared link opens on the same ones.
     await page.getByRole('radio', { name: 'World, translated' }).click();
     await expect(page).toHaveURL(/language=world/);
-    await expect(page.getByRole('region', { name: /World classics/ })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'World classics', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'How a classic gets here' })).toBeVisible();
     await expect(page.getByText('That’s every shelf')).toBeVisible();
   });
