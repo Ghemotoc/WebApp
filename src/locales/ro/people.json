@@ -77,7 +77,8 @@
     "followNamed": "Urmărește {{name}}",
     "followingNamed": "Urmărești {{name}}",
     "followTag": "Urmărește eticheta",
-    "followingTag": "Urmărești eticheta"
+    "followingTag": "Urmărești eticheta",
+    "storyWord": "povestea"
   },
   "followers": {
     "eyebrow": "Doar tu vezi asta",
@@ -185,7 +186,12 @@
     "noneCompleted": "{{name}} nu are încă nicio poveste terminată.",
     "loadMore": "Arată încă {{count}}",
     "loadingMore": "Se încarcă…",
-    "loadFailed": "Nu am putut încărca poveștile. Verifică conexiunea și încearcă din nou."
+    "loadFailed": "Nu am putut încărca poveștile. Verifică conexiunea și încearcă din nou.",
+    "order": "Cele actualizate recent primele",
+    "reads_one": "{{shown}} citire",
+    "reads_few": "{{shown}} citiri",
+    "reads_other": "{{shown}} de citiri",
+    "chapterOut": "capitolul {{number}} a apărut {{when}}"
   },
   "band": {
     "joined": "aici din {{date}}",

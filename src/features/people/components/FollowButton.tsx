@@ -46,6 +46,11 @@ export interface FollowButtonProps {
    * raspberry); a quiet button everywhere else.
    */
   isMain?: boolean;
+  /**
+   * A story's button shows only "Follow" (board C05's rows); the rest of its name ("story <title>")
+   * stays for screen readers, so the name still starts with the visible word (WCAG 2.5.3).
+   */
+  isShortLabel?: boolean;
 }
 
 /**
@@ -63,6 +68,28 @@ function buttonTextKey(target: FollowTarget, isFollowing: boolean): string {
   if (target.kind === 'genre') return isFollowing ? 'follow.followingNamed' : 'follow.followNamed';
   if (target.kind === 'tag') return isFollowing ? 'follow.followingTag' : 'follow.followTag';
   return isFollowing ? 'follow.following' : 'follow.follow';
+}
+
+/**
+ * The visible words and the words only screen readers hear after them.
+ *
+ * @param props - the target, its label, the state and whether a story's words are short
+ * @returns the two strings; hidden is '' for a genre, whose name is already in the words
+ */
+function useButtonWords(props: {
+  target: FollowTarget;
+  targetLabel: string;
+  isFollowing: boolean;
+  isShortLabel: boolean;
+}) {
+  const { t } = usePeopleTranslation();
+  const { target, targetLabel, isFollowing } = props;
+  if (props.isShortLabel && target.kind === 'story') {
+    const visible = t(isFollowing ? 'follow.following' : 'follow.follow');
+    return { visible, hidden: `${t('follow.storyWord')} ${targetLabel}` };
+  }
+  const visible = t(buttonTextKey(target, isFollowing), { name: targetLabel });
+  return { visible, hidden: target.kind === 'genre' ? '' : targetLabel };
 }
 
 /**
@@ -106,6 +133,7 @@ export function FollowButton({
   size = 'md',
   showPlus = false,
   isMain = false,
+  isShortLabel = false,
 }: FollowButtonProps) {
   const { t } = usePeopleTranslation();
   const follow = useFollow(target);
@@ -120,6 +148,42 @@ export function FollowButton({
     );
   }
   const isFollowing = follow.state.following;
+  return (
+    <FollowToggle
+      follow={follow}
+      words={{ target, targetLabel, isFollowing, isShortLabel }}
+      size={size}
+      showPlus={showPlus}
+      isMain={isMain}
+      onUnfollowed={() =>
+        offerUndo({
+          message: t('follow.unfollowed', { name: targetLabel }),
+          undo: () => follow.setFollowing(true),
+        })
+      }
+    />
+  );
+}
+
+/** What the toggle needs: the follow state, the words and the look. */
+interface FollowToggleProps {
+  follow: ReturnType<typeof useFollow>;
+  words: Parameters<typeof useButtonWords>[0];
+  size: 'md' | 'small';
+  showPlus: boolean;
+  isMain: boolean;
+  /** Called once an unfollow has saved, to offer Undo. */
+  onUnfollowed: () => void;
+}
+
+/**
+ * The pressable button for a signed-in reader, and why the last press failed.
+ *
+ * @returns the button with its failure note
+ */
+function FollowToggle({ follow, words, size, showPlus, isMain, onUnfollowed }: FollowToggleProps) {
+  const { visible, hidden } = useButtonWords(words);
+  const isFollowing = words.isFollowing;
 
   /** Follows, or stops following and offers Undo once the database agreed. */
   async function press() {
@@ -133,10 +197,7 @@ export function FollowButton({
       // The failure note below already says what went wrong; nothing to undo.
       return;
     }
-    offerUndo({
-      message: t('follow.unfollowed', { name: targetLabel }),
-      undo: () => follow.setFollowing(true),
-    });
+    onUnfollowed();
   }
   return (
     <div className="flex flex-col items-start gap-2">
@@ -151,10 +212,9 @@ export function FollowButton({
         onClick={() => void press()}
       >
         <FollowIcon isFollowing={isFollowing} showPlus={showPlus} />
-        {t(buttonTextKey(target, isFollowing), { name: targetLabel })}
-        {/* The name says what is followed and starts with the visible words (WCAG 2.5.3); a
-            genre's button already shows its name. */}
-        {target.kind !== 'genre' && <span className="sr-only"> {targetLabel}</span>}
+        {visible}
+        {/* The name says what is followed and starts with the visible words (WCAG 2.5.3). */}
+        {hidden !== '' && <span className="sr-only"> {hidden}</span>}
       </Button>
       <FollowFailure failure={follow.failure} />
     </div>

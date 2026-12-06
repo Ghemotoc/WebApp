@@ -1757,8 +1757,9 @@ WriterProfilePage
         following, public bookshelves, posts the caller may read (forum_post_state_for_caller())
 /u/<username>/bookshelves → ProfileBookshelvesPage → useProfileBookshelves → profile_bookshelves()
         public bookshelves only, never a private one, as rows of covers (Shelf) with Open
-/u/<username>/stories → ProfileStoriesPage (board C05): ProfileHeader, then Ongoing, Completed
-        and Both (SegmentedControl, kept in ?status=) over ProfileStoryRow rows, 20 at a time
+/u/<username>/stories → ProfileStoriesPage (board C05): ProfileBand and ProfileTabs, then Ongoing,
+        Completed and Both (CompactSegments, kept in ?status=) over ProfileStoryRow rows (cover,
+        title, meta line, blurb, small Follow), 20 at a time, beside In numbers and the side ad
         → useStoryList → browse_stories('writer', handle, completion)
 ```
 

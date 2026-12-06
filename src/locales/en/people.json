@@ -77,7 +77,8 @@
     "followNamed": "Follow {{name}}",
     "followingNamed": "Following {{name}}",
     "followTag": "Follow this tag",
-    "followingTag": "Following this tag"
+    "followingTag": "Following this tag",
+    "storyWord": "story"
   },
   "followers": {
     "eyebrow": "Only you see this",
@@ -185,7 +186,12 @@
     "noneCompleted": "{{name}} has no completed story yet.",
     "loadMore": "Show {{count}} more",
     "loadingMore": "Loading…",
-    "loadFailed": "We couldn’t load the stories. Check your connection and try again."
+    "loadFailed": "We couldn’t load the stories. Check your connection and try again.",
+    "order": "Newest update first",
+    "reads_one": "{{shown}} read",
+    "reads_few": "{{shown}} reads",
+    "reads_other": "{{shown}} reads",
+    "chapterOut": "chapter {{number}} out {{when}}"
   },
   "band": {
     "joined": "joined {{date}}",
