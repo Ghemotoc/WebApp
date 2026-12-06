@@ -125,5 +125,15 @@
     "ping": "They get a ping the moment chapter {{number}} goes up.",
     "planHeading": "The plan",
     "planText": "Characters, places and scenes for this story in the Story Atlas."
+  },
+  "bookOfPoems": "A book of poems",
+  "newPoem": "New poem",
+  "bookSettings": "Book settings",
+  "poemLead": {
+    "chaptersOut_one": "{{count}} poem out",
+    "chaptersOut_few": "{{count}} poems out",
+    "chaptersOut_other": "{{count}} poems out",
+    "noneOut": "No poems out yet",
+    "inDraft": "poem {{number}} in draft"
   }
 }

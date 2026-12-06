@@ -42,21 +42,24 @@ export function chapterCounts(chapters: ManagedChapter[]): ChapterCounts {
 }
 
 /**
- * The chapter part of the lead line: "3 chapters out, chapter 4 in draft", "No chapters out yet".
+ * The chapter part of the lead line: "3 chapters out, chapter 4 in draft", "No chapters out yet";
+ * for a book of poems "6 poems out, poem 7 in draft" (board D18, NEWLOOK-7a).
  *
  * @param t - a translate function that reads manageChapters.json by prefix
  * @param counts - from chapterCounts()
+ * @param isPoetry - true for a book of poems
  * @returns the words
  */
-export function chaptersLeadPart(t: TFunction, counts: ChapterCounts): string {
+export function chaptersLeadPart(t: TFunction, counts: ChapterCounts, isPoetry = false): string {
+  const keys = isPoetry ? 'manageChapters:poemLead' : 'manageChapters:lead';
   // Step 1: how many are out.
   const out =
     counts.published === 0
-      ? t('manageChapters:lead.noneOut')
-      : t('manageChapters:lead.chaptersOut', { count: counts.published });
+      ? t(`${keys}.noneOut`)
+      : t(`${keys}.chaptersOut`, { count: counts.published });
   // Step 2: the draft the writer is on, when there is one.
   if (counts.firstDraftNumber === null) return out;
-  return `${out}, ${t('manageChapters:lead.inDraft', { number: counts.firstDraftNumber })}`;
+  return `${out}, ${t(`${keys}.inDraft`, { number: counts.firstDraftNumber })}`;
 }
 
 /**

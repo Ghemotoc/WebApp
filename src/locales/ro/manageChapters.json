@@ -125,5 +125,15 @@
     "ping": "Primesc o notificare în clipa în care apare capitolul {{number}}.",
     "planHeading": "Planul",
     "planText": "Personajele, locurile și scenele acestei povești în Atlasul poveștii."
+  },
+  "bookOfPoems": "O carte de poezii",
+  "newPoem": "Poezie nouă",
+  "bookSettings": "Setările cărții",
+  "poemLead": {
+    "chaptersOut_one": "{{count}} poezie publicată",
+    "chaptersOut_few": "{{count}} poezii publicate",
+    "chaptersOut_other": "{{count}} de poezii publicate",
+    "noneOut": "Nicio poezie publicată încă",
+    "inDraft": "poezia {{number}} în ciornă"
   }
 }

@@ -59,18 +59,22 @@ interface PendingMove {
 /**
  * The header (board D03): the breadcrumb (Writing / the story), the story's title in display
  * type, the lead line ("Ongoing · 13+ · 3 chapters out, chapter 4 in draft") and the buttons at
- * the left: New chapter (the one main button), Download, Story settings and Open the plan.
+ * the left: New chapter (the one main button), Download, Story settings and Open the plan. A book
+ * of poems (board D18) says "A book of poems · Everyone · 6 poems out, poem 7 in draft", New poem
+ * and Book settings.
  */
 function ManageChaptersHeader({ story, chapters }: { story: MyStory; chapters: ManagedChapter[] }) {
   const { t } = useManageChaptersTranslation();
   // Download opens "Download <title>" (board D19) over the page.
   const [isDownloadOpen, setIsDownloadOpen] = useState(false);
   const slug = story.slug;
-  // The lead: the story's state, its rating, then the chapters out and the one in draft.
+  // The lead: the story's state (a book of poems says so instead, board D18), its rating, then
+  // the chapters (or poems) out and the one in draft.
+  const isPoetry = story.categorySlug === 'poetry';
   const lead = [
-    t(`status.${story.completionStatus}`),
+    isPoetry ? t('manageChapters:bookOfPoems') : t(`status.${story.completionStatus}`),
     t(`rating.${story.rating}`),
-    chaptersLeadPart(t, chapterCounts(chapters)),
+    chaptersLeadPart(t, chapterCounts(chapters), isPoetry),
   ].join(' · ');
   return (
     <header className="flex flex-col items-start gap-3">
@@ -83,7 +87,7 @@ function ManageChaptersHeader({ story, chapters }: { story: MyStory; chapters: M
         <NewChapterButton
           slug={slug}
           icon={<ActionIcon name="plus" size={20} />}
-          label={t('manageChapters:newChapter')}
+          label={t(isPoetry ? 'manageChapters:newPoem' : 'manageChapters:newChapter')}
         />
         <Button type="button" variant="secondary" onClick={() => setIsDownloadOpen(true)}>
           <ActionIcon name="download" size={20} />
@@ -94,7 +98,7 @@ function ManageChaptersHeader({ story, chapters }: { story: MyStory; chapters: M
           className={buttonClassName({ variant: 'secondary' })}
         >
           <ActionIcon name="sliders" size={20} />
-          {t('storyCard.settings')}
+          {isPoetry ? t('manageChapters:bookSettings') : t('storyCard.settings')}
         </Link>
         <Link to={atlasEntryAddress(slug)} className={buttonClassName({ variant: 'secondary' })}>
           <ActionIcon name="map" size={20} />
