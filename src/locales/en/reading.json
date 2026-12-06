@@ -51,19 +51,24 @@
     "classicTranslator": "Translated by {{name}}.",
     "rankBadges": "Where this story ranks in its tags",
     "rankBadge": "#{{rank}} in {{tag}}",
-    "rankBadgeOutOf_one": "out of {{count}} story",
-    "rankBadgeOutOf_few": "out of {{count}} stories",
-    "rankBadgeOutOf_other": "out of {{count}} stories",
     "world": {
       "heading": "The story’s world",
       "areas": {
         "characters": "Characters",
-        "relationship_map": "Map",
+        "relationship_map": "Relationship map",
         "family_tree": "Family tree",
-        "bible": "World",
+        "bible": "Story world",
         "timeline": "Timeline"
       },
-      "sharedHeading": "Shared by the writer"
+      "sharedHeading": "Shared by the writer",
+      "areaNotes": {
+        "characters": "The people in the story",
+        "relationship_map": "Who is related to whom",
+        "family_tree": "Who descends from whom",
+        "bible": "Places, objects and rules",
+        "timeline": "What happens when"
+      },
+      "fromAtlas": "From the writer’s Story Atlas."
     },
     "youAreHere": "You are here, {{percent}}%",
     "youAreHereLink": "You are here, {{percent}}% through chapter {{number}}. Go back to that place",
@@ -107,7 +112,42 @@
     "readOnWebAndApps": "On the web, and in the apps once they launch",
     "webAndApp": "Web and app",
     "writerFollowers_few": "{{value}} followers",
-    "writerReads_few": "{{value}} reads"
+    "writerReads_few": "{{value}} reads",
+    "factsLabel": "About this story",
+    "ratingTipLabel": "What {{rating}} means",
+    "ratingTip": {
+      "all_ages": "All ages: anyone can read it.",
+      "13_plus": "13+: for readers 13 and over. Peril and strong feelings, no explicit scenes.",
+      "16_plus": "16+: for readers 16 and over. Stronger themes; the writer says why in the content note.",
+      "18_plus": "18+: for adults only. Hidden from anyone under 18."
+    },
+    "chapterRead": "Read",
+    "placePercent": "{{percent}}%",
+    "foldRange": "Chapters {{from}} to {{to}}",
+    "foldRead": "Read",
+    "showCount": "Show {{value}}",
+    "viewChapters": "View {{value}}",
+    "reportShort": "Report",
+    "reportShortEnd": "this story",
+    "blockWriter": "Block",
+    "updatesLabel": "Updates",
+    "lastUpdateLabel": "Last chapter",
+    "readsLabel": "Reads",
+    "likesLabel": "Likes",
+    "updatesOn": {
+      "0": "Sundays",
+      "1": "Mondays",
+      "2": "Tuesdays",
+      "3": "Wednesdays",
+      "4": "Thursdays",
+      "5": "Fridays",
+      "6": "Saturdays"
+    },
+    "threadChapter": "Chapter {{number}}",
+    "threadChapterNamed": "{{kind}}",
+    "threadBarLabel": "{{percent}}% read",
+    "rankOf": "of {{value}}",
+    "rankedHeading": "Ranked"
   },
   "reader": {
     "documentTitle": "{{chapter}} · {{story}}",

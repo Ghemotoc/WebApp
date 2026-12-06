@@ -148,7 +148,7 @@ test.describe('Story Atlas for readers (S1-E17-32 to S1-E17-35)', () => {
 
     // The story page links to the two areas, and only those.
     const visitor = await openAs(browser, null, `/s/${storySlug}`);
-    const world = visitor.getByRole('region', { name: 'The story’s world' });
+    const world = visitor.getByRole('region', { name: 'Shared by the writer' });
     await expect(world.getByRole('link', { name: 'Characters' })).toBeVisible();
     await expect(world.getByRole('link', { name: 'Timeline' })).toBeVisible();
     await expect(world.getByRole('link', { name: 'World' })).toHaveCount(0);

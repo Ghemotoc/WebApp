@@ -25,14 +25,27 @@ export interface InfoTooltipProps {
   buttonLabel: string;
   /** The explanation itself. */
   text: string;
+  /**
+   * The 20 px "i" inside a fact box (NEWLOOK-5a; kit `.tip`, board B01's rating); its touch area
+   * reaches 28 px (rule 9). Left out, the 32 px button beside a field.
+   */
+  isSmall?: boolean;
 }
+
+/** The 32 px "i" beside a field. */
+const buttonClassName =
+  'inline-flex size-8 items-center justify-center rounded-full border border-control-border bg-surface font-heading type-body font-bold text-ink-heading';
+
+/** The 20 px "i" inside a fact box; the ::after layer widens the touch area to 28 px. */
+const smallButtonClassName =
+  "relative inline-flex size-5 items-center justify-center rounded-full border border-control-border bg-field font-body type-kicker font-semibold text-ink-heading after:absolute after:-inset-1 after:content-['']";
 
 /**
  * Renders the button and its tooltip.
  *
  * @returns the "i" button with the tooltip under it when open
  */
-export function InfoTooltip({ tooltipId, buttonLabel, text }: InfoTooltipProps) {
+export function InfoTooltip({ tooltipId, buttonLabel, text, isSmall = false }: InfoTooltipProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   /**
@@ -61,7 +74,7 @@ export function InfoTooltip({ tooltipId, buttonLabel, text }: InfoTooltipProps) 
         onBlur={() => setIsOpen(false)}
         onKeyDown={handleKeyDown}
         onClick={() => setIsOpen((current) => !current)}
-        className="inline-flex size-8 items-center justify-center rounded-full border border-control-border bg-surface font-heading type-body font-bold text-ink-heading"
+        className={isSmall ? smallButtonClassName : buttonClassName}
       >
         i
       </button>

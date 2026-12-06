@@ -1472,15 +1472,20 @@ delete_my_story(): deleted_at = now(); restore within content_purge_days (30);
   │  null unless: not deleted, first_published_at set (or the caller owns it) and
   │  not is_moderated_away('story', id) (Lane C's contract) and rating_allows(rating) (S1-E3-06)
   ▼
-StoryHeader, the page's one glass Hero (CALM-7c, board New-Story): the cover from
-resolveCoverChoice() on the left, and beside it the meta line from lib/storyLabelFacts.ts
-("Fiction · Ongoing · No AI · 13+"; "Ongoing" only while unfinished), the title, "by <pen name>",
-the numbers (StoryStats, a MetaLine named "Story numbers"), blurb, tags as links and the buttons;
-then StoryChapterList ("15 chapters", two columns, the state in words; from 600 px a list over 11 chapters shows 1 to 10 and the latest until "Show all N chapters", lib/chapterFolding.ts, CALM-9) and StoryLabels
-("Labels from the writer" with "First published": a classic's first_published_year, copied from
-classic_works by a trigger, or the year of first_published_at; the content note under it);
-StorySideColumn ("About this story": the writer, the advert in StoryAdSlot and for readers
-Lane C's shared
+StoryHero, the lilac band of board B01 (NEWLOOK-5a): the 260 px cover hanging out of the band,
+the fact boxes (StoryFactChips: the category as a link to its list, the state, the writer's ticks,
+the rating with its (i)), the title, the writer with followers and Follow, Read in, and on the
+right StoryHeroActions (the main button, the reader's thread "Chapter 14 · 93% · 1 min left",
+Add to library, Follow story and, until NEWLOOK-5b, Like);
+then three columns: StoryAtGlance (the "Story numbers" group: Chapters, Reads, Likes, Updates
+from lib/updateRhythm.ts; then Share, Report and Block), the blurb, and StoryChapterList (the
+first two and last three chapters and the reader's own, the rest folded, lib/chapterFolding.ts;
+StoryChapterRow draws each row with its tick, percentage or New);
+then Tags (StoryTagChips) and Ranked (RankBadges), Shared by the writer (StoryWorldLinks) and
+StoryLabels ("Labels from the writer" with "First published": a classic's first_published_year,
+copied from classic_works by a trigger, or the year of first_published_at; the content note
+under it), and StorySideColumn (the writer's card and the advert in StoryAdSlot);
+the Report link is Lane C's shared
 <ReportButton itemType="story"> → report_item('story', id), S1-E10-01)
 ```
 
@@ -1767,7 +1772,7 @@ ChapterEnd
 
 The popularity job (S1-E5-03) reads `chapter_like_totals()`, which leaves out the writer's own like.
 
-The story page has its own Like too (bundle 2, board B01): `StoryHeader` → `StoryLikeButton` → `useStoryLike` → `api/storyLikes.ts` → `story_like_state()` / `like_story(story, should_like)` → `story_likes` (one row per reader and story, kept on the first edition so every language shows one total; the writer can't like their own story). Its count is the "likes" in the story page's numbers line, beside the public reads total (`story_read_total()`). Chapter likes stay on their chapters and in the popularity job.
+The story page has its own Like too (bundle 2; it moves into the reader in NEWLOOK-5b, board B02): `StoryHeroActions` → `StoryLikeButton` → `useStoryLike` → `api/storyLikes.ts` → `story_like_state()` / `like_story(story, should_like)` → `story_likes` (one row per reader and story, kept on the first edition so every language shows one total; the writer can't like their own story). Its count is the "likes" in the story page's numbers line, beside the public reads total (`story_read_total()`). Chapter likes stay on their chapters and in the popularity job.
 
 Comments (S1-E6-01) sit under the banner slot, in their own file, fetched when the reader nears the end of the chapter:
 
@@ -1867,7 +1872,7 @@ Tests: `183-notification-emails.test.sql`, `server/notification-emails.test.ts`,
 
 ## Discover and the story lists (S1-E5-01, S1-E5-09, S1-E5-02)
 
-`/discover` from the top bar; a shelf's "View more", a tag or the category in the story page's breadcrumb (`StoryBreadcrumb`, G7) or "View more" on a profile open a list page:
+`/discover` from the top bar; a shelf's "View more", a tag or the category box above a story's title (`StoryFactChips`, NEWLOOK-5a) or "View more" on a profile open a list page:
 
 ```
 DiscoverPage
@@ -1902,7 +1907,7 @@ pg_cron compute-story-scores (every hour) → compute_story_scores()
   read-through; story_share_points(): shares (chapter_shares totals, S1-E4-05); each halved every ranking_half_life_days; weights ranking_weight_*; never downvotes
   ▼  story_scores (one number per story; staff may read it, readers only see the order)
 browse_stories('popular' | 'rising', …, sort_order 'popular') orders by it; list_default_sort()
-get_story_page() → 'stats' {likes, comments} → StoryStats on the story page
+get_story_page() → 'stats' {reads, likes, comments} → StoryAtGlance's Reads and Likes rows
 ```
 
 Popular is every list's default except New stories (newest), Recently updated and the follows shelf (last chapter). New and rising holds writers whose first story came out within `rising_writer_days`. Discover's shelf order is the public setting `discover_shelves`, read through `usePublicSettings().wordsOf()`. "How ranking works" links to the terms, section 5 (DSA art. 27), which `LegalSectionCard` gives the id `section-5`.
@@ -2105,7 +2110,7 @@ What the discovery epic has in place. S1-E5-08, the public home page, and S1-E5-
 
 | Kind | Where | Story |
 | --- | --- | --- |
-| Screens | `/discover` (`DiscoverPage`), the See all, category, tag and writer list pages (`StoryListPage`) in `src/features/discovery/`; the writer profile `/u/:handle` in `src/features/people/`; the stats row on the story page (`StoryStats`) | 5-01, 5-09, 5-02, 5-03, 5-05 |
+| Screens | `/discover` (`DiscoverPage`), the See all, category, tag and writer list pages (`StoryListPage`) in `src/features/discovery/`; the writer profile `/u/:handle` in `src/features/people/`; the story numbers on the story page (`StoryAtGlance`) | 5-01, 5-09, 5-02, 5-03, 5-05 |
 | Tables | `story_scores` (staff may read it); `blocks` (S1-E5-05); the lists add no table of their own | 5-03, 5-05 |
 | Functions | `browse_stories()` with `listed_stories()`, `list_holds_story()`, `list_default_sort()`; `compute_story_scores()` and `story_signals()`; `get_writer_profile()`, `set_block()`; `get_story_page()`'s `stats` | 5-01, 5-02, 5-03, 5-05 |
 | Settings | `discover_shelves` and `rising_writer_days` (public), `ranking_weight_*`, `ranking_half_life_days`, `ranking_window_days` | 5-03 |
@@ -2290,7 +2295,7 @@ A contest belongs to one landing page of type contest (S1-E11-14): the page tell
 A tag is one idea with a name in each language (Fantasy, Fantezie). A name nobody used before waits for the moderation team; readers see approved tags only.
 
 - **Where it starts (writers):** the tag box, `TagInput` (`src/features/writing/components/`), reads `useTagCatalogue()` (`src/features/tags/`). A name typed in another language becomes the interface language's name, the recommended tags sit under the box (`TagSuggestions`), and a tag staff haven't approved says "(waiting for approval)". Saving calls `create_story()` or `update_my_story()` → `set_story_tags()`, which finds each name's tag in any language with `tag_for_name()` or makes a new waiting tag.
-- **Where it starts (readers):** `get_story_page()` sends approved tags only; `StoryHeader` shows each in the reader's language and links to the tag page, where `list_holds_story()` finds the tag by any of its names.
+- **Where it starts (readers):** `get_story_page()` sends approved tags only; `StoryTagChips` shows each in the reader's language and links to the tag page, where `list_holds_story()` finds the tag by any of its names.
 - **Where it starts (staff):** `/staff/tags` (`TagsAdminPage`), for owner, admin and moderator. Approve or Save the names → `admin_name_tag()` (a name in every interface language, none taken by another tag; logged `tag.approved` or `tag.named`). Reject → `admin_reject_tag()` (the tag leaves every story, each writer gets a `tag_rejected` notification, logged `tag.rejected` with the reason). `/staff/tags/missing` lists approved tags without a name in a newly opened language.
 - **Tests:** `supabase/tests/database/175-tags.test.sql`, `e2e/tags.spec.ts`, `src/features/tags/lib/tagCatalogue.test.ts`.
 
@@ -2298,7 +2303,7 @@ A tag is one idea with a name in each language (Fantasy, Fantezie). A name nobod
 
 Under a story's cover the story page shows where it stands in its tags ("#3 in Owls"), and the writer may pick which tags those badges show.
 
-- **Readers:** `StoryHeader` → `RankBadges` → `useTagRanks()` → `story_tag_ranks()`. For each approved tag it calls `story_rank_in_tag()`, which ranks the story inside `listed_stories('tag', …)` by the tag page's popular order (`story_scores`, then the newer story, then the address). `listed_stories()` holds only the stories this reader may see, so ranks follow the reader's age, blocks and moderation. A story with no score, or a tag with fewer than `rank_badge_min_stories` (5) stories, shows no rank. The hero shows the 3 best ranks, or the writer's picks, as links in one line under the numbers, with the category place after them (bundle 2, board B01).
+- **Readers:** `StoryPage` → `RankBadges` → `useTagRanks()` → `story_tag_ranks()`. For each approved tag it calls `story_rank_in_tag()`, which ranks the story inside `listed_stories('tag', …)` by the tag page's popular order (`story_scores`, then the newer story, then the address). `listed_stories()` holds only the stories this reader may see, so ranks follow the reader's age, blocks and moderation. A story with no score, or a tag with fewer than `rank_badge_min_stories` (5) stories, shows no rank. The hero shows the 3 best ranks, or the writer's picks, as links in one line under the numbers, with the category place after them (bundle 2, board B01).
 - **Writers:** Story settings → `RankBadgePicker` (one chip per approved tag with its rank) → `useSaveRankBadgePick()` → `set_rank_badge_tags()`, which saves up to 3 tag IDs in `stories.rank_badge_tag_ids` (null means automatic). It saves on its own, apart from the form's Save button.
 - **Tests:** `supabase/tests/database/176-tag-rank-badges.test.sql`, `e2e/tag-rank-badges.spec.ts`, `src/features/tags/lib/rankPick.test.ts`.
 
@@ -2359,7 +2364,7 @@ Idea IDEA-20261031-13, with Robert's comments of 31 Oct 2026.
 Ideas IDEA-20261031-3, -10 and -11, with Robert's comments of 31 Oct 2026.
 
 - "I finished it": on a story on the reader's Finished shelf, `StoryReadingActions` (`StoryFinishedThanks`, beside the main button) shows `FinishedThanksButton` (`src/features/library/components/`) → `useFinishedThanks()` → `send_finished_thanks()`, which checks the account gate, that the story is visible (so never across a block), not the reader's own and on their Finished shelf, records `finished_thanks` (once per reader per story) and calls `notify()` with the `story_finished` kind and the story's ID. No text from the reader, no email. `story_library_state()` says `thanks_sent`, so the button reads "Sent". The writer's row is worded by `finishedText()` in `src/features/notifications/lib/notificationText.ts` and opens the story.
-- Sharing a whole story: `StoryHeader` builds a `SharedStory` (`src/features/sharing/lib/sharedStory.ts`; no user ID) and shows `StoryShareButton` on every public story. It opens the system share sheet on a phone (`lib/systemShare.ts`, shared with the chapter's button) or copies `storyShareLink()` and opens `StoryShareDialog`, whose chat preview copies what `server/link-preview.ts` sends for `/s/<story>`: the cover colour, title, pen name, category and blurb, the same for every rating (S1-E11-36). Nothing is counted. `ShareLinkRow` and `SharePrivacyNote` are shared with the chapter's dialog.
+- Sharing a whole story: the story page builds a `SharedStory` (`reading/lib/sharedStoryOf.ts`, NEWLOOK-5a) (`src/features/sharing/lib/sharedStory.ts`; no user ID) and shows `StoryShareButton` on every public story. It opens the system share sheet on a phone (`lib/systemShare.ts`, shared with the chapter's button) or copies `storyShareLink()` and opens `StoryShareDialog`, whose chat preview copies what `server/link-preview.ts` sends for `/s/<story>`: the cover colour, title, pen name, category and blurb, the same for every rating (S1-E11-36). Nothing is counted. `ShareLinkRow` and `SharePrivacyNote` are shared with the chapter's dialog.
 - A writer's card colour: "Colour for quote and picture cards" (`CardColourField` in `StoryStatusSection`) → `update_my_story()` with `card_colour` → `stories.card_colour` (one of the nine palette keys, or null). `share_options()` returns it as `card_colour`; `QuoteCardDialog` and `PictureCardDialog` start in it (`backgroundByKey()` in `lib/quoteCard.ts`) and the reader can still change it with `BackgroundPicker`, which the picture card now has too.
 - Tests: `supabase/tests/database/217-readers-to-writers.test.sql`, `src/features/sharing/lib/sharedStory.test.ts`, `src/features/sharing/lib/shareLink.test.ts`, `e2e/readers-to-writers.spec.ts`.
 
@@ -3150,7 +3155,7 @@ that checks both. Then `get_chapter()` sends no text to anyone but the writer an
 so `ChapterReaderPage` shows `AppOnlyNotice`; `get_shared_passage()` (and so link previews of
 passages and pictures) answers nothing; `get_story_page()` and `story_card_json()` carry `app_only`
 for the notice on the story page and the "In the app only" pill on cards
-(`ListedStoryCard`, `StoryHeader`). Tests: `supabase/tests/database/342-app-only.test.sql` and
+(`ListedStoryCard`, `StoryHero`). Tests: `supabase/tests/database/342-app-only.test.sql` and
 `e2e/app-only.spec.ts`.
 
 ## Investor numbers (ANALYTICS-1a, S1-E15-04)
@@ -3163,7 +3168,7 @@ for the notice on the story page and the "In the app only" pill on cards
 
 ## Ranking place (ANALYTICS-1b, S1-E15-05)
 
-- Where it starts: the story page's rank line (`StoryHeader` → `RankBadges`) and the staff story page (`StaffStoryPage` → `StaffRankingPlace`). Both call `useRankingPlace(slug)` → `api/rankingPlace.ts` → `story_rank_place(story_slug)`.
+- Where it starts: the story page's Ranked list (`StoryPage` → `RankBadges`) and the staff story page (`StaffStoryPage` → `StaffRankingPlace`). Both call `useRankingPlace(slug)` → `api/rankingPlace.ts` → `story_rank_place(story_slug)`.
 - In the database: `story_rank_place()` checks the caller may see the story (rating, moderation, blocks; staff who may view stories always may), then counts the public, non-class-only stories in the same category with a higher `story_scores.score`. It answers `{place, category_slug}`, or null past `ranking_place_show_up_to` (100).
 - The score: the hourly `compute_story_scores()` now adds `story_more_signals()`: follows (decayed like likes, the writer's own left out), finished chapters times their reading minutes (from `chapter_finishes`) and growth against the score stored 7 days ago, capped at doubling. The weights are settings (`ranking_weight_follows`, `ranking_weight_finishes`, `ranking_weight_growth`).
 - Tests: `361-ranking-place.test.sql`, `src/features/reading/api/rankingPlace.test.ts`, `e2e/ranking-place.spec.ts`.
@@ -3219,7 +3224,7 @@ Robert, 16 Nov 2026: a classic can be read in translation with the translator na
 - **The writer's side:** `story_languages()` (the Languages table), `story_translation_chapters()`, `start_chapter_translation()`, `chapter_translation_source()` (the original beside the translation). `create_chapter()` answers `is_translation` on a later edition; `publish_chapter()` and `schedule_chapter()` answer `original_not_published` until the original is out. `delete_my_story()` takes the editions with the story; on one edition it removes that language only.
 - **Notifications:** `notify_chapter_published()` tells the story's followers (in any language) about a translated chapter, and not the writer's followers a second time.
 - Tests: `382-story-editions.test.sql` (rules and the writer's actions), `383-story-editions-reading.test.sql` (reading), `384-story-editions-misuse.test.sql` (the break test).
-- **The reader's screens (part 1b):** `src/lib/supabase.ts` sends the interface language as `Accept-Language` on every request (`fetchWithPageLanguage`). `src/features/reading/api/editions.ts` parses the editions; `components/ReadInSwitch.tsx` is the "Read in" control: on the story page (`StoryHeader`) a "Read in" label beside a field with the language (`look="field"`, board B09, BOOKS B09), and a pill in the reader (`ChapterBar`) and the teaser (the last two through `LazyReadInSwitch.tsx`, so a story in one language never downloads it; its text is the `editions` namespace, `registerEditionsTranslations.ts`); `hooks/useOpeningEdition.ts` moves a reader to the edition `story_opening_edition()` picks, unless `lib/rememberedEdition.ts` holds a language they chose for this story (kept in this browser only); `components/StoryLanguageNote.tsx` holds the "Shown in …" note, the translator credit and "About this edition"; `components/MissingTranslationNotice.tsx` is the reader's screen for a chapter the edition doesn't have yet (board B08, BOOKS B08): the original or the last translated chapter, and the remembered language stays as it was. Story cards show the language tags and the translator (`src/features/discovery/components/ListedStoryCard.tsx`). `src/lib/language-names.ts` names a language in its own language or inside a sentence.
+- **The reader's screens (part 1b):** `src/lib/supabase.ts` sends the interface language as `Accept-Language` on every request (`fetchWithPageLanguage`). `src/features/reading/api/editions.ts` parses the editions; `components/ReadInSwitch.tsx` is the "Read in" control: on the story page (`StoryHero`) a "Read in" label beside a field with the language (`look="field"`, board B09, BOOKS B09), and a pill in the reader (`ChapterBar`) and the teaser (the last two through `LazyReadInSwitch.tsx`, so a story in one language never downloads it; its text is the `editions` namespace, `registerEditionsTranslations.ts`); `hooks/useOpeningEdition.ts` moves a reader to the edition `story_opening_edition()` picks, unless `lib/rememberedEdition.ts` holds a language they chose for this story (kept in this browser only); `components/StoryLanguageNote.tsx` holds the "Shown in …" note, the translator credit and "About this edition"; `components/MissingTranslationNotice.tsx` is the reader's screen for a chapter the edition doesn't have yet (board B08, BOOKS B08): the original or the last translated chapter, and the remembered language stays as it was. Story cards show the language tags and the translator (`src/features/discovery/components/ListedStoryCard.tsx`). `src/lib/language-names.ts` names a language in its own language or inside a sentence.
 - **Same chapter, same paragraph (BOOKS B07, user story 2.7; board B07):** in the reader a pick in `ReadInSwitch` sends the paragraph at the top of the screen (`lib/languageSwitchPlace.ts`, `firstBlockInView()`, ChapterText's `data-block` numbers) in the navigation's state, never the address. `ChapterReading` reads it back (`languageSwitchFrom()`) and loads `components/LanguageSwitchNote.tsx`: "You stay on chapter n. Your choice is remembered for this story." above the paper, and a scroll to that paragraph (or the last one before it in a shorter translation). Each row of the list is one line: a tick on the language on screen, its name, then "· Original" or "· Translated by …". Under 768 px the pill leaves the chapter bar for a row of its own under it, so the title stays readable.
 - Tests for part 1b: `api/editions.test.ts`, `components/ReadInSwitch.test.tsx`, `components/ChapterReaderPage.test.tsx` (the notice), `lib/rememberedEdition.test.ts`, `src/lib/language-names.test.ts` and `e2e/story-languages.spec.ts`.
 - **The writer's screens (part 1c), `src/features/story-languages/`:** "Languages" in Story settings opens `/write/s/<story>/languages` (`StoryLanguagesPage`: the table of languages and "Add a language" → `add_story_language()`). "Translate" opens that language's own page, `/write/s/<edition>/translate` (`TranslateChaptersPage`: the original's chapters with where each translation stands, the title and description in that language → `update_story_language()`, and "Remove this language" → `delete_my_story()` on the edition). "Translate" or "Continue" on a chapter → `start_chapter_translation()` → `/write/s/<edition>/translate/<chapter>` (`TranslationEditorPage`): the original and the translation as two whole papers side by side, kept at the same paragraph while either scrolls (`hooks/useScrollTogether.ts`, CALM-9 D09; phones get a "Translate on a bigger screen" card instead); "Save draft" → `save_chapter_draft()`, "Publish in English" → `publish_chapter()`, which answers `original_not_published` while the original is a draft. A paragraph left empty is saved as the original (`lib/paragraphs.ts`). The Write page lists the story once (`fetchMyStories()` leaves live later editions out). See the folder's README.
@@ -3265,7 +3270,7 @@ Two switches for the invited-adults trial, both off until staff turn them on in 
 
 A writer (or staff, for a classic) hides a story in countries; readers connecting from there can't find or open it (migration `20270205100416_country1_hide_in_countries.sql`; boards D07, B11, S29). The shared screen parts live in `src/features/country-block/`.
 
-Search engines (COUNTRY-2, Robert, 27 Nov 2026): the book page of a story hidden in some countries stays indexable and in the sitemap everywhere (`story_is_searchable()`, `sitemap_entries()` step 4); its chapters never are (step 5, and `isIndexable()` in `server/link-preview.ts`). A reader or crawler connecting from a hidden country still gets the book page (COUNTRY-3, Robert, 28 Nov 2026: `get_story_page()` answers with `unavailable_here`, and `StoryHeader` puts "Sorry, this book isn't available in your country" in place of the read button, with only Share left), but every chapter path (reader, teaser, a visitor's full classic chapter) goes through `reader_visible_story()` with the signed country and shows `UnavailableHereNotice` instead of the text. Keeping a book page off search engines altogether is a future premium feature.
+Search engines (COUNTRY-2, Robert, 27 Nov 2026): the book page of a story hidden in some countries stays indexable and in the sitemap everywhere (`story_is_searchable()`, `sitemap_entries()` step 4); its chapters never are (step 5, and `isIndexable()` in `server/link-preview.ts`). A reader or crawler connecting from a hidden country still gets the book page (COUNTRY-3, Robert, 28 Nov 2026: `get_story_page()` answers with `unavailable_here`, and `StoryHeroActions` puts "Sorry, this book isn't available in your country" in place of the read button, with only Share left), but every chapter path (reader, teaser, a visitor's full classic chapter) goes through `reader_visible_story()` with the signed country and shows `UnavailableHereNotice` instead of the text. Keeping a book page off search engines altogether is a future premium feature.
 
 ```
 every Supabase request (src/lib/supabase.ts)

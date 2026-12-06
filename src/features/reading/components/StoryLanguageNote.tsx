@@ -12,7 +12,7 @@
  * Robert's rule (16 Nov 2026, 12:23 UTC): the note and the card show only when the story has
  * more than one language. A story in one language names its language only in "Labels from the
  * writer" (StorySideColumn).
- * Who uses them: StoryHeader and StorySideColumn.
+ * Who uses them: StoryPage (under the blurb) and StorySideColumn.
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';

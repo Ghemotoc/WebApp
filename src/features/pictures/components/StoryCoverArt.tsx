@@ -13,7 +13,7 @@
  * Picture covers (bundle CALM-4, cover.style 'picture'): the writer's picture with the same paper
  * label as a drawn Label cover on top of it, holding the title and pen name; a Custom cover
  * ('custom', and every upload saved before CALM-4) is the picture alone.
- * Who uses it: StoryCard rows (ListedStoryCard, ProfileStories), StoryHeader, TeaserStoryCard
+ * Who uses it: StoryCard rows (ListedStoryCard, ProfileStories), StoryHero, TeaserStoryCard
  * and WriterStoryCard. What it calls: useStoryCoverPicture.
  */
 import type { CSSProperties, ReactNode } from 'react';

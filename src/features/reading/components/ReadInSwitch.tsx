@@ -21,7 +21,7 @@
  * Accessibility: the pill is a button with aria-expanded; the list is a navigation of real links
  * (each opens a page), the current one marked with aria-current; Escape closes it and puts the
  * focus back on the pill; 44 px rows.
- * Who uses it: StoryHeader directly; ChapterBar and TeaserPage through LazyReadInSwitch.
+ * Who uses it: StoryHero directly; ChapterBar and TeaserPage through LazyReadInSwitch.
  */
 import { useEffect, useId, useRef, useState, type MouseEvent, type RefObject } from 'react';
 import { Link, useNavigate } from 'react-router';

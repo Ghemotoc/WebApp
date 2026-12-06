@@ -1,12 +1,13 @@
 /**
- * StoryWriterCard: "The writer" at the top of the story page's side column (story S1-E5-05;
- * redrawn to board B01 in bundle 2, user story 2.1).
+ * StoryWriterCard: the writer's box at the top of the story page's side column (story S1-E5-05;
+ * redrawn to board B01 in NEWLOOK-5a, kit `.wbox`).
  *
- * In the board's order: the heading "The writer"; the 72 px picture beside the name (a link to
- * the profile) and "Writes mystery and fantasy" (the categories of the writer's stories, the most
- * used first); the bio; "1,284 followers · 19.5k reads" (the same public totals the profile
- * shows); "Writing rank: Storyteller" as words, not a pill (IDEAS-3a); Follow (S1-E6-05; not on
- * one's own story) and "See profile"; then the line on who can see the followers.
+ * In the board's order, in one box: the 56 px face beside the name (a link to the profile) and
+ * "Writes mystery and fantasy" (the categories of the writer's stories, the most used first); the
+ * bio; "1,284 followers · 19.5k reads" (the same public totals the profile shows); the rank chip
+ * "Writing rank: Storyteller" (IDEAS-3a); the 36 px Follow (S1-E6-05; not on one's own story) and
+ * "See profile"; then the line on who can see the followers. "The writer" stays as a heading for
+ * screen readers.
  * Who uses it: StorySideColumn. What it calls: useWriterProfile → get_writer_profile() for the
  * reads and the categories, useFollow → follow_state() for the follower total, useProfileRank →
  * profile_rank() for the rank. Each part waits quietly for its answer and is left out on an error.
@@ -15,10 +16,10 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
+import { PersonAvatar } from '@/features/avatars/components/PersonAvatar';
 import { useForumsTranslation } from '@/features/forums/registerForumsTranslations';
 import { useProfileRank } from '@/features/forums/hooks/useWriterRank';
 import { FollowButton } from '@/features/people/components/FollowButton';
-import { ProfileAvatar } from '@/features/people/components/ProfileAvatar';
 import { useFollow } from '@/features/people/hooks/useFollow';
 import { useWriterProfile } from '@/features/people/hooks/useWriterProfile';
 
@@ -64,13 +65,13 @@ function WritingRankLine({ handle }: { handle: string }) {
   const rank = useProfileRank(handle).data ?? null;
   if (rank === null) return null;
   return (
+    // The rank chip (kit `.rk`): 28 px, the hero fill and its line, Inter 600 13/18.
     <p
       data-testid="rank-chip"
-      className="m-0 type-meta text-ink-muted"
+      className="m-0 inline-flex h-7 items-center self-start rounded-field border border-hero-line bg-hero px-3 type-meta font-semibold whitespace-nowrap text-ink"
       title={forumsText('rank.chipTitle')}
     >
-      {t('storyPage.writingRankLabel')}{' '}
-      <b className="font-semibold text-ink">{forumsText(`rank.names.${rank.rank}`)}</b>
+      {t('storyPage.writingRankLabel')} {forumsText(`rank.names.${rank.rank}`)}
     </p>
   );
 }
@@ -84,11 +85,11 @@ function WriterIdentity(props: { writer: StoryWriter; writes: string | null }) {
   const { writer, writes } = props;
   return (
     <div className="flex items-center gap-3">
-      <ProfileAvatar name={writer.displayName} handle={writer.handle} isSmall />
+      <PersonAvatar name={writer.displayName} handle={writer.handle} size="spotlight" />
       <div className="flex min-w-0 flex-col">
         <Link
           to={`/u/${encodeURIComponent(writer.handle)}`}
-          className="type-subheading break-words text-ink-heading no-underline hover:underline"
+          className="font-heading type-subheading break-words text-ink-heading no-underline hover:underline"
         >
           {writer.displayName}
         </Link>
@@ -110,24 +111,30 @@ export function StoryWriterCard({ writer, isOwner }: { writer: StoryWriter; isOw
   const { profile } = useWriterProfile(writer.handle);
   const writes = profile === null ? null : writesLine(profile.stories, t, i18n.language);
   return (
-    <section aria-labelledby="story-writer-heading" className="flex flex-col gap-3">
-      <h2 id="story-writer-heading" className="m-0 type-heading text-ink-heading">
+    // The writer's box (kit `.wbox`): the box fill, 16 px round, 24 px inside. The board names
+    // the writer in the box's first line, so "The writer" is a heading for screen readers only.
+    <section
+      aria-labelledby="story-writer-heading"
+      className="flex flex-col gap-3 rounded-card bg-surface p-6"
+    >
+      <h2 id="story-writer-heading" className="sr-only">
         {t('storyPage.writerHeading')}
       </h2>
       <WriterIdentity writer={writer} writes={writes} />
       {writer.bio !== '' && <p className="m-0 type-body break-words text-ink">{writer.bio}</p>}
       <WriterTotals handle={writer.handle} reads={profile?.counts.reads ?? null} />
       <WritingRankLine handle={writer.handle} />
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-4">
         {!isOwner && (
           <FollowButton
             target={{ kind: 'writer', handle: writer.handle }}
             targetLabel={writer.displayName}
+            size="small"
           />
         )}
         <Link
           to={`/u/${encodeURIComponent(writer.handle)}`}
-          className="inline-flex h-11 items-center px-3 type-body font-semibold text-ink underline underline-offset-2"
+          className="hit-target font-semibold text-link underline underline-offset-[3px]"
         >
           {t('storyPage.seeProfile')}
         </Link>

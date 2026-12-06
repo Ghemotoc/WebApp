@@ -19,6 +19,7 @@ import { expect, test } from './support/test';
 
 import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
+import { storyNumber } from './support/storyNumbers';
 
 const adultWriterId = '00000000-0000-4000-8000-000000000001';
 const teacherId = '00000000-0000-4000-8000-000000000007';
@@ -146,15 +147,12 @@ test.describe('popularity ranking (S1-E5-03)', () => {
     await expect(page.locator('#section-5')).toContainText(/rank/i);
   });
 
-  test('the story page shows reads, likes, comments, chapters and the update', async ({
-    browser,
-  }) => {
+  // Board B01 lists Chapters, Readers (Reads here: the platform keeps read totals, never who
+  // read), Likes and Updates; the comment count left the story page with NEWLOOK-5a.
+  test('the story page shows its chapters, reads and likes', async ({ browser }) => {
     const page = await openAsVisitor(browser, '/s/rank-e2e-liked');
-    const stats = page.getByRole('list', { name: 'Story numbers' });
-    await expect(stats).toContainText('3 reads');
-    await expect(stats).toContainText('2 likes');
-    await expect(stats).toContainText('1 comment');
-    await expect(stats).toContainText('1 chapter');
-    await expect(stats).toContainText('Updated');
+    await expect(storyNumber(page, 'Chapters')).toHaveText('1');
+    await expect(storyNumber(page, 'Reads')).toHaveText('3');
+    await expect(storyNumber(page, 'Likes')).toHaveText('2');
   });
 });

@@ -12,7 +12,8 @@
  * Nothing shows while the target can't be seen (a block, a hidden story).
  * Unfollowing happens at once and offers "Undo" for 8 seconds in the shared undo note instead of
  * asking first (design books item 14).
- * Who uses it: ProfileHeader, the story page's writer card, StoryHeader and PublicSeriesPage.
+ * Who uses it: ProfileHeader, the story page's writer card, StoryHero (the writer) and StoryHeroActions (the
+ * story), and PublicSeriesPage.
  * What it calls: useFollow → follow_writer() / follow_story() / follow_series(), and useUndo for
  * the note.
  */

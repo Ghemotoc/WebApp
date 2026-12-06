@@ -110,7 +110,7 @@ test.describe('rank badges (CMS-1g)', () => {
     const page = await openAs(browser, false, `/s/${slug}`, 'en');
     await expect(badges(page)).toContainText(`#3 in ${owls}`);
     await expect(badges(page)).toContainText(`#3 in ${lanterns}`);
-    await expect(badges(page)).toContainText('out of 6 stories');
+    await expect(badges(page)).toContainText('of 6');
   });
 
   test('a Romanian reader sees the tag in Romanian', async ({ browser }) => {

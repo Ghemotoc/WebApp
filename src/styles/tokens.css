@@ -1541,6 +1541,8 @@
   --color-surface: var(--surface-glass);
   --color-surface-solid: var(--surface);
   --color-field: var(--field);
+  /* A card inside a box: white by day, #232327 at night (kit --box-in; NEWLOOK-5a). */
+  --color-surface-inner: var(--surface-box-inner);
   --color-accent: var(--accent);
   /* The thread (the simplified design, CALM-1): bg-thread for the 2px progress and current lines. */
   --color-thread: var(--thread);

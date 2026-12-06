@@ -1,45 +1,37 @@
 /**
- * Tests for folding a long chapter list (CALM-9, board B01).
+ * Tests for chapterFolding (NEWLOOK-5a, board B01): the first two and last three chapters show,
+ * the reader's chapter always shows, and a single chapter never folds.
  */
 import { describe, expect, it } from 'vitest';
 
-import type { StoryPageChapter } from '../api/storyPage';
-import { foldedChapterCodes, phoneFoldedChapters } from './chapterFolding';
+import { chapterFolds } from './chapterFolding';
 
-/** A list of chapters numbered 1 to count, with codes "c1", "c2" and so on. */
-function chaptersUpTo(count: number): StoryPageChapter[] {
-  return Array.from(
-    { length: count },
-    (_, index) => ({ code: `c${index + 1}`, number: index + 1 }) as StoryPageChapter,
-  );
+/** Codes c1 … cN for a story with that many chapters. */
+function codes(count: number): string[] {
+  return Array.from({ length: count }, (_, index) => `c${index + 1}`);
 }
 
-describe('folding a long chapter list', () => {
-  it('a story with 11 chapters or fewer shows every chapter', () => {
-    expect(foldedChapterCodes(chaptersUpTo(11), null).size).toBe(0);
+describe('chapterFolds', () => {
+  it('folds chapters 3 to 12 of 15, as board B01 draws it', () => {
+    expect(chapterFolds(codes(15), 'c14')).toEqual([{ fromIndex: 2, toIndex: 11 }]);
   });
 
-  it('a story with 15 chapters shows 1 to 10 and the latest', () => {
-    expect([...foldedChapterCodes(chaptersUpTo(15), null)]).toEqual(['c11', 'c12', 'c13', 'c14']);
+  it('folds nothing in a story of six chapters, whose middle is one chapter', () => {
+    expect(chapterFolds(codes(6), null)).toEqual([]);
   });
 
-  it("the reader's own chapter stays in sight", () => {
-    expect(foldedChapterCodes(chaptersUpTo(15), 'c12').has('c12')).toBe(false);
-  });
-});
-
-describe('folding a long chapter list on a phone', () => {
-  it('a story with 8 chapters or fewer shows every chapter', () => {
-    expect(phoneFoldedChapters(chaptersUpTo(8), null).range).toBeNull();
+  it('folds nothing in a short story', () => {
+    expect(chapterFolds(codes(3), null)).toEqual([]);
   });
 
-  it('a story with 15 chapters shows the first 4 and the last 3', () => {
-    const fold = phoneFoldedChapters(chaptersUpTo(15), null);
-    expect(fold.range).toEqual({ from: 5, to: 12 });
-    expect([...fold.codes]).toEqual(['c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12']);
+  it("splits the fold around the reader's chapter, so it stays in sight", () => {
+    expect(chapterFolds(codes(15), 'c7')).toEqual([
+      { fromIndex: 2, toIndex: 5 },
+      { fromIndex: 7, toIndex: 11 },
+    ]);
   });
 
-  it("the reader's own chapter stays in sight on a phone", () => {
-    expect(phoneFoldedChapters(chaptersUpTo(15), 'c9').codes.has('c9')).toBe(false);
+  it('leaves a single chapter beside the place unfolded', () => {
+    expect(chapterFolds(codes(15), 'c4')).toEqual([{ fromIndex: 4, toIndex: 11 }]);
   });
 });

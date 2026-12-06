@@ -1,75 +1,60 @@
 /**
- * Which chapters a long story's chapter list folds away (CALM-9, Robert's canvas comments of
- * 23 Nov 2026, board B01: chapters 1 to 10 and the latest, then "Show all N chapters"), and
- * on phones the first 4 and the last 3, then "Show chapters 5 to 12" (user story 2.1, bundle 2).
- * Who calls it: components/StoryChapterList.tsx. It calls nothing.
- */
-import type { StoryPageChapter } from '../api/storyPage';
-
-/** How many chapters show from the start of a folded list, before the latest one (CALM-9). */
-const CHAPTERS_SHOWN_FOLDED = 10;
-
-/**
- * The chapters a folded list hides: everything after the first ten except the latest one and
- * the chapter the reader is in. A list of 11 or fewer never folds, since hiding nothing (or one
- * row) behind a button helps nobody.
+ * chapterFolding: which rows of a story's chapter list fold away until the reader opens them
+ * (CALM-9; redrawn for board B01 in NEWLOOK-5a).
  *
- * @param chapters - the chapters in order
- * @param placeCode - the code of the reader's current chapter, or null
- * @returns the codes of the chapters to hide while folded
+ * Board B01 lists the first two chapters, one fold row ("Chapters 3 to 12 · Read · Show 10") and
+ * the last three, at every width. The reader's own chapter (where "Continue chapter n" leads)
+ * always stays in sight, so a fold can split in two around it. A run of one chapter never folds:
+ * a "Show 1" row would take as much room as the chapter itself.
+ * Who calls it: StoryChapterList. What it calls: nothing; tested in chapterFolding.test.ts.
  */
-export function foldedChapterCodes(
-  chapters: StoryPageChapter[],
-  placeCode: string | null,
-): Set<string> {
-  const folded = new Set<string>();
-  if (chapters.length <= CHAPTERS_SHOWN_FOLDED + 1) return folded;
-  // Step 1: the middle of the list, between chapter 10 and the latest.
-  const middle = chapters.slice(CHAPTERS_SHOWN_FOLDED, -1);
-  // Step 2: hide each of them, except where the reader stopped.
-  for (const chapter of middle) {
-    if (chapter.code !== placeCode) folded.add(chapter.code);
-  }
-  return folded;
-}
 
-/** How many chapters a phone shows from the start of a folded list (user story 2.1). */
-const PHONE_CHAPTERS_FIRST = 4;
+/** How many chapters stay in sight at the top of the list (board B01: 1 and 2). */
+const CHAPTERS_KEPT_FIRST = 2;
 
-/** How many chapters a phone shows from the end of a folded list (user story 2.1). */
-const PHONE_CHAPTERS_LAST = 3;
+/** How many chapters stay in sight at the end (board B01: 13, 14 and 15). */
+const CHAPTERS_KEPT_LAST = 3;
 
-/** The chapters a phone folds away, and the numbers the fold button names ("5 to 12"). */
-export interface PhoneFold {
-  codes: Set<string>;
-  /** The first and last folded chapter numbers, or null when nothing is folded. */
-  range: { from: number; to: number } | null;
+/** The fewest chapters a fold row stands in for. */
+const SMALLEST_FOLD = 2;
+
+/** One fold row: the positions in the list it hides, first and last included. */
+export interface ChapterFold {
+  fromIndex: number;
+  toIndex: number;
 }
 
 /**
- * The chapters a folded list hides on a phone: everything between the first four and the last
- * three, except the chapter the reader is in. A list of 8 or fewer never folds (hiding one row
- * behind a button helps nobody).
+ * The positions that always show: the first two, the last three and the reader's place.
  *
- * @param chapters - the chapters in order
- * @param placeCode - the code of the reader's current chapter, or null
- * @returns the codes to hide and the range the button names
+ * @param count - how many chapters the list has
+ * @param placeIndex - the reader's chapter's position, or -1 when they have none here
+ * @returns a check for one position
  */
-export function phoneFoldedChapters(
-  chapters: StoryPageChapter[],
-  placeCode: string | null,
-): PhoneFold {
-  const codes = new Set<string>();
-  if (chapters.length <= PHONE_CHAPTERS_FIRST + PHONE_CHAPTERS_LAST + 1) {
-    return { codes, range: null };
+function keptPositions(count: number, placeIndex: number): (index: number) => boolean {
+  return (index) =>
+    index < CHAPTERS_KEPT_FIRST || index >= count - CHAPTERS_KEPT_LAST || index === placeIndex;
+}
+
+/**
+ * The fold rows, in list order.
+ *
+ * @param chapterCodes - the chapters' codes, in list order
+ * @param placeCode - the chapter the reader stopped in, or null
+ * @returns every run of two or more hidden chapters; empty when the list is short
+ */
+export function chapterFolds(chapterCodes: string[], placeCode: string | null): ChapterFold[] {
+  const isKept = keptPositions(chapterCodes.length, chapterCodes.indexOf(placeCode ?? ''));
+  const folds: ChapterFold[] = [];
+  let runStart: number | null = null;
+  // Step 1: walk the list one past its end, so a run that reaches the end still closes.
+  for (let index = 0; index <= chapterCodes.length; index += 1) {
+    const isHidden = index < chapterCodes.length && !isKept(index);
+    if (isHidden && runStart === null) runStart = index;
+    if (isHidden || runStart === null) continue;
+    // Step 2: a run just ended; it folds only when it is long enough.
+    if (index - runStart >= SMALLEST_FOLD) folds.push({ fromIndex: runStart, toIndex: index - 1 });
+    runStart = null;
   }
-  // Step 1: the middle of the list, between chapter 4 and the last three.
-  const middle = chapters.slice(PHONE_CHAPTERS_FIRST, -PHONE_CHAPTERS_LAST);
-  // Step 2: hide each of them except where the reader stopped, and name the range the button opens.
-  for (const chapter of middle) {
-    if (chapter.code !== placeCode) codes.add(chapter.code);
-  }
-  const first = middle[0]?.number ?? 0;
-  const last = middle[middle.length - 1]?.number ?? 0;
-  return { codes, range: { from: first, to: last } };
+  return folds;
 }
