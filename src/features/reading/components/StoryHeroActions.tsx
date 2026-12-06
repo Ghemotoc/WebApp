@@ -4,14 +4,15 @@
  * the reader's thread under it (a 4 px bar and "Chapter 14 · 93% · 1 min left"), then "Add to
  * library", "Follow story" and, once finished, "Tell the writer you finished it".
  *
- * Follow story is not on board B01; it stays as a quiet button so readers can still hear about new
- * chapters without following the whole writer (the builder's recommendation, asked of Robert on a
- * decision card on 6 Dec 2026; docs/board-fixes.md, "B01 Follow story"). The story's own Like is
+ * Follow story (StoryFollowButton) is drawn on board B01 since canvas Version 35 (Robert, 6 Dec
+ * 2026, 07:49 UTC): under Add to library, only while the story is Ongoing and never on a classic.
+ * The story's own Like is
  * not on B01 either: board B02 draws it in the reader, so it stays here as a quiet button only
  * until NEWLOOK-5b moves it there (docs/board-fixes.md, "B01 Like"). In a country where the story is hidden the
  * column says "Sorry, this book isn't available in your country" with Share alone (COUNTRY-3).
  * Who shows it: StoryHero. What it calls: StoryReadButton, StoryLibraryButton, StoryFinishedThanks
- * (useStoryLibraryState → story_library_state()), StoryLikeButton, FollowButton, StoryShareButton.
+ * (useStoryLibraryState → story_library_state()), StoryLikeButton, StoryFollowButton,
+ * StoryShareButton.
  */
 import { useTranslation } from 'react-i18next';
 
@@ -23,12 +24,12 @@ import {
   StoryReadButton,
 } from '@/features/library/components/StoryReadingActions';
 import { useStoryLibraryState } from '@/features/library/hooks/useStoryLibraryState';
-import { FollowButton } from '@/features/people/components/FollowButton';
 import { StoryShareButton } from '@/features/sharing/components/StoryShareButton';
 import { chapterPhrase } from '@/lib/chapter-kinds';
 
 import type { StoryPageData } from '../api/storyPage';
 import { sharedStoryOf } from '../lib/sharedStoryOf';
+import { StoryFollowButton } from './StoryFollowButton';
 import { StoryLikeButton } from './StoryLikeButton';
 import { minutesLeft } from '../lib/readingTimeLeft';
 
@@ -84,9 +85,12 @@ function MemberButtons({ story }: { story: StoryPageData }) {
       <StoryLibraryButton storySlug={story.slug} />
       {/* Until NEWLOOK-5b, when the Like moves into the reader (board B02). */}
       {story.isPublic && <StoryLikeButton storySlug={story.slug} />}
-      {story.isPublic && (
-        <FollowButton target={{ kind: 'story', slug: story.slug }} targetLabel={story.title} />
-      )}
+      {/* Board B01 (Version 35): Follow story only while the story is Ongoing, never a classic. */}
+      {story.isPublic &&
+        story.completionStatus === 'ongoing' &&
+        story.writer.classicAuthor === null && (
+          <StoryFollowButton storySlug={story.slug} storyTitle={story.title} />
+        )}
       <StoryFinishedThanks storySlug={story.slug} />
     </>
   );

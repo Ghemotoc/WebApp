@@ -134,7 +134,7 @@ test.describe('epic check: comments, reactions and follows (S1-E6-QA)', () => {
     );
     await page.goto(`/s/${slug}`);
     await page.getByRole('button', { name: 'Follow story Epica șase' }).click();
-    await expect(page.getByRole('button', { name: 'Following story Epica șase' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Following Epica șase' })).toBeVisible();
     // Step 5: the database holds each of them once.
     expect(
       countOf(`public.chapter_likes where user_id = '${personaIds.teacher}'

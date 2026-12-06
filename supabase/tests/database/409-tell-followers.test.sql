@@ -7,12 +7,14 @@
 -- - publishing with tell_followers off queues the job with the choice and tells nobody;
 --   publishing as before (the argument left out) tells followers;
 -- - a scheduled chapter keeps the choice until its time comes;
--- - the number reads in a read-only transaction, as the API runs a stable function.
+-- - the number reads in a read-only transaction, as the API runs a stable function;
+-- - a reader who follows both the writer and the story is told once per chapter (board B01's
+--   Follow story, NEWLOOK-5a: Robert, 6 Dec 2026).
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(13);
+select plan(14);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -43,10 +45,17 @@ create function pg_temp.publish_due() returns integer language sql security defi
 create function pg_temp.make_due(chapter_code text) returns void language sql security definer as $$
   update public.chapters set scheduled_for = now() - interval '1 second' where code = chapter_code $$;
 
--- teacher (…07) follows adult_writer (…01); the seed story is public.
+-- teacher (…07) follows adult_writer (…01) and the seed story itself; the story is public.
 insert into public.follows_users (user_id, followed_user_id)
 values ('00000000-0000-4000-8000-000000000007', '00000000-0000-4000-8000-000000000001')
 on conflict do nothing;
+insert into public.follows_stories (user_id, story_id)
+values ('00000000-0000-4000-8000-000000000007', '00000000-0000-4000-9000-000000000001')
+on conflict do nothing;
+create function pg_temp.teacher_times_in_audience() returns integer language sql security definer as $$
+  select count(*)::integer
+  from public.new_chapter_audience('00000000-0000-4000-9000-000000000001') as audience(user_id)
+  where audience.user_id = '00000000-0000-4000-8000-000000000007' $$;
 delete from public.notifications where kind in ('new_chapter', 'story_completed');
 delete from public.jobs where kind = 'chapter_published';
 
@@ -74,6 +83,10 @@ select is(pg_temp.writer_in_audience(), false, 'the writer is never counted or t
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000007');
 select is(public.chapter_followers_to_tell(pg_temp.quiet()), null,
   'another writer gets no number for someone else''s chapter');
+-- Following the writer and the story still means one alert per chapter (NEWLOOK-5a, B01).
+select is(pg_temp.teacher_times_in_audience(), 1,
+  'a reader who follows both the writer and the story is in the audience once');
+
 select throws_ok($$ select public.new_chapter_audience('00000000-0000-4000-9000-000000000001') $$,
   '42501', null, 'a member can''t list a story''s audience');
 select pg_temp.sign_out();
