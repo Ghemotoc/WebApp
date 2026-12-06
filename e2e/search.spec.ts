@@ -208,9 +208,10 @@ test.describe('search (S1-E5-04)', () => {
 
   test('the Writers tab finds a writer by username and opens their profile', async ({ page }) => {
     await page.goto('/search?q=teacher');
+    // Board A08: the result tabs are chips, one radio each, with their counts.
     await page
-      .getByRole('group', { name: 'Results' })
-      .getByText(/^Writers/)
+      .getByRole('radiogroup', { name: 'Results' })
+      .getByRole('radio', { name: /^Writers/ })
       .click();
     await expect(page).toHaveURL(/in=writers/);
     // The row's link carries the writer's name; the username sits in the meta line under it.

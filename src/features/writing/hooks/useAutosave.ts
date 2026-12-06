@@ -77,6 +77,8 @@ interface AutosaveRefs {
   version: MutableRefObject<number>;
   hasChanges: MutableRefObject<boolean>;
   isSaving: MutableRefObject<boolean>;
+  /** True when a save was asked for while another was in flight: it runs as soon as that ends. */
+  isSaveWaiting: MutableRefObject<boolean>;
   isStopped: MutableRefObject<boolean>;
   isOnline: MutableRefObject<boolean>;
   readDraft: MutableRefObject<() => { title: string; body: string }>;
@@ -93,6 +95,7 @@ function useAutosaveRefs(options: AutosaveOptions): AutosaveRefs {
     version: useRef(options.initialVersion),
     hasChanges: useRef(options.startsWithChanges === true),
     isSaving: useRef(false),
+    isSaveWaiting: useRef(false),
     isStopped: useRef(false),
     isOnline: useRef(options.isOnline ?? true),
     readDraft: useRef(options.readDraft),
@@ -152,35 +155,62 @@ function checkedDraft({ refs, setState }: AutosaveContext) {
 }
 
 /**
- * Builds the save: checks, sends and applies the answer.
+ * Sends one save: checks the draft, sends it and applies the answer.
+ *
+ * @param context - the refs, the device copy and the state setter
+ * @returns when the answer is applied
+ */
+async function sendOnce(context: AutosaveContext): Promise<void> {
+  const { chapterCode, refs, setState } = context;
+  // Step 1: offline, nothing is sent; the device copy already holds the text.
+  if (!refs.isOnline.current) return setState({ kind: 'offline' });
+  // Step 2: the rules (rule 8).
+  const draft = checkedDraft(context);
+  if (draft === null) return;
+  // Step 3: send. Changes made while the save is in flight are kept for the next one.
+  refs.isSaving.current = true;
+  refs.hasChanges.current = false;
+  setState({ kind: 'saving' });
+  try {
+    applyResult(context, await saveChapterDraft(await requireClient(), chapterCode, draft));
+  } catch {
+    // No connection, or the database refused: keep the changes and try again next time.
+    refs.hasChanges.current = true;
+    setState(refs.isOnline.current ? { kind: 'failed' } : { kind: 'offline' });
+  } finally {
+    refs.isSaving.current = false;
+  }
+}
+
+/**
+ * Builds the save: checks, sends and applies the answer. A save asked for while another is in
+ * flight (the pause after typing ends during a slow save, or a toolbar click blurs the text and
+ * changes it at once) waits and runs as soon as the first one ends, so the newest words never sit
+ * unsaved until the next keystroke.
  *
  * @returns save(), stable for the chapter
  */
 function useSave(context: AutosaveContext) {
-  const { chapterCode, refs, device, setState } = context;
+  const { refs } = context;
   return useCallback(async () => {
-    // Step 1: nothing to do while a save is in flight, after a conflict, or with no changes.
-    if (refs.isSaving.current || refs.isStopped.current || !refs.hasChanges.current) return;
-    // Step 2: offline, nothing is sent; the device copy already holds the text.
-    if (!refs.isOnline.current) return setState({ kind: 'offline' });
-    // Step 3: the rules (rule 8).
-    const draft = checkedDraft(context);
-    if (draft === null) return;
-    // Step 4: send. Changes made while the save is in flight are kept for the next one.
-    refs.isSaving.current = true;
-    refs.hasChanges.current = false;
-    setState({ kind: 'saving' });
-    try {
-      applyResult(context, await saveChapterDraft(await requireClient(), chapterCode, draft));
-    } catch {
-      // No connection, or the database refused: keep the changes and try again next time.
-      refs.hasChanges.current = true;
-      setState(refs.isOnline.current ? { kind: 'failed' } : { kind: 'offline' });
-    } finally {
-      refs.isSaving.current = false;
+    // Step 1: nothing to do after a conflict.
+    if (refs.isStopped.current) return;
+    // Step 2: a save in flight: remember the ask, it runs when that save ends.
+    if (refs.isSaving.current) {
+      refs.isSaveWaiting.current = true;
+      return;
     }
+    // Step 3: nothing changed, nothing to send.
+    if (!refs.hasChanges.current) return;
+    await sendOnce(context);
+    // Step 4: run the asks that waited, while there are still changes to send.
+    while (refs.isSaveWaiting.current && refs.hasChanges.current && !refs.isStopped.current) {
+      refs.isSaveWaiting.current = false;
+      await sendOnce(context);
+    }
+    refs.isSaveWaiting.current = false;
     // The refs and setState never change identity, so only the chapter and the device matter.
-  }, [chapterCode, device]);
+  }, [context.chapterCode, context.device]);
 }
 
 /**
