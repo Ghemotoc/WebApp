@@ -1654,7 +1654,9 @@ ChapterReaderPage → useChapter → api/chapter.ts → get_chapter(story_slug, 
   │  ChapterNavigation (Previous, the dots, Next) → ChapterEndAbout (WIDE-4: About this story,
   │     the story and the writer with Follow, fetched when near) → the 728 × 90 advert → ChapterComments
   │     (these and About this story wait one frame, useAfterFirstPaint, so the text paints first;
-  │      the copy notice and the "Share quote" watcher listen from the first paint)
+  │      the copy notice and the "Share quote" watcher listen from the first paint; the navigation,
+  │      About this story, the rows after the latest chapter and the comments come in one lazily
+  │      loaded file, TheRestUnderThePaper.tsx, to keep the reader in its script budget)
   │  ReaderRow (NEWLOOK-5b, boards B02/B03/B18, .tmc-reader-row): from 1024 px a grid of the
   │   text column (at most 720 px) and the 160 × 600 rails (RailAd once AdSense is live,
   │   reader_rail_ad(); the right one from 1024 px, both from 1280 px)

@@ -40,7 +40,6 @@ import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import { LazyRailAd } from '@/features/ads/components/LazyRailAd';
 import { useReadingMinutes } from '@/features/reading-habit/hooks/useReadingMinutes';
 import { QuoteShareWatcher } from '@/features/sharing/components/QuoteShareWatcher';
-import { StorySuggestionsWhenNear } from '@/features/suggestions/components/StorySuggestionsWhenNear';
 import { SharedChapterContext } from '@/features/sharing/lib/sharedChapterContext';
 import type { SpotRange } from '@/lib/chapter-blocks';
 import type { AdPageContext } from '@/schemas/ads';
@@ -67,13 +66,16 @@ import { ChapterBar } from './ChapterBar';
 import { chapterCharactersPanelId } from './ChapterCharactersControl';
 import { chapterContentsPanelId } from './ChapterContentsControl';
 import { readingSettingsPanelId } from './ReadingSettingsControl';
-import { ChapterComments } from './ChapterComments';
-import { ChapterEndAboutWhenNear } from './ChapterEndAboutWhenNear';
-import { ChapterNavigation } from './ChapterNavigation';
 import { CommentSelectionWatcher } from './CommentSelectionWatcher';
 import { CopyNotice } from './CopyNotice';
 import { LazyReaderSideColumn } from './LazyReaderSideColumn';
 import { AboveText, ChapterTextBlock, ReadingPaper } from './ReadingPaper';
+
+/** About this story, the rows after the latest chapter and the comments, fetched after the text. */
+const TheRestUnderThePaper = lazy(async () => {
+  const module = await import('./TheRestUnderThePaper');
+  return { default: module.TheRestUnderThePaper };
+});
 
 /** Reading settings' bar, fetched when Aa is first pressed (the reader budget, S1-E4-01b). */
 const ReadingSettingsBar = lazy(async () => {
@@ -91,6 +93,16 @@ const LanguageSwitchNote = lazy(() => import('./LanguageSwitchNote'));
 const WhatNext = lazy(async () => {
   const module = await import('./WhatNext');
   return { default: module.WhatNext };
+});
+
+/**
+ * The chapter navigation (boards B02, B05 and B06), fetched once the text has painted: it sits at
+ * the chapter's end, so it stays out of the first download (the reader's script budget,
+ * scripts/check-bundle-size.ts).
+ */
+const ChapterNavigation = lazy(async () => {
+  const module = await import('./TheRestUnderThePaper');
+  return { default: module.ChapterNavigation };
 });
 
 /** Contents' place, fetched when Contents is first pressed (the same budget). */
@@ -228,36 +240,20 @@ function UnderThePaper(props: {
           className="mx-auto mt-5 flex w-full max-w-[760px] justify-center"
         />
       )}
-      {hasPainted && <ChapterNavigation chapter={chapter} story={story} />}
+      {hasPainted && (
+        <Suspense fallback={null}>
+          <ChapterNavigation chapter={chapter} story={story} />
+        </Suspense>
+      )}
       {/* The copy notice is for writers' stories only; a classic copies freely (CLASSIC-COPY). */}
       {!chapter.story.isClassic && <CopyNotice penName={chapter.story.writer.displayName} />}
       <QuoteShareWatcher chapter={sharedChapter} />
       <CommentSelectionWatcher />
-      {hasPainted && <TheRestUnderThePaper chapter={chapter} story={story} />}
-    </>
-  );
-}
-
-/**
- * About this story (WIDE-4, boards B02, B05 and B18: after the navigation, fetched when near),
- * then after the latest chapter the "More by" and "Stories like this" rows (board B06, 56 px
- * below; S1-E15-06, fetched when near), then the comments, drawn once the text has painted.
- *
- * @returns About this story, the rows after the latest chapter, and the comments
- */
-function TheRestUnderThePaper(props: { chapter: ReaderChapter; story: StoryPageData | null }) {
-  const { chapter, story } = props;
-  return (
-    <>
-      <ChapterEndAboutWhenNear story={story} chapterTotal={chapter.total} />
-      {chapter.nextCode === null && (
-        <div className="mx-auto mt-14 w-full max-w-[760px]">
-          <StorySuggestionsWhenNear storySlug={chapter.story.slug} />
-        </div>
+      {hasPainted && (
+        <Suspense fallback={null}>
+          <TheRestUnderThePaper chapter={chapter} story={story} />
+        </Suspense>
       )}
-      <div className="mx-auto w-full max-w-[760px]">
-        <ChapterComments address={{ storySlug: chapter.story.slug, chapterCode: chapter.code }} />
-      </div>
     </>
   );
 }
