@@ -5,7 +5,7 @@
  * What it proves:
  * 1. the writer presses Footnote ("fn") in the toolbar; the note's box opens under its number
  *    with the focus in its field, Done closes it with the caret after the number, the Notes list
- *    under the text shows the note, the foot says "notes not counted", and the saved text holds
+ *    under the text shows the note, the foot says "1 note", and the saved text holds
  *    the note where its number sits (`[note](footnote:)`) while the word count leaves it out;
  * 2. a reader opens the number (a button named "Footnote 1"), reads the note in its box, closes
  *    it with Escape back to the number, and from the Notes list under the text goes back to the
@@ -95,18 +95,18 @@ test.describe('footnotes (BOOKS-D05b)', () => {
     await text.click();
     await page.keyboard.type('Liftul e vopsit');
 
-    // The toolbar's "fn" names its shortcut and puts the number at the caret, opening its note.
+    // The toolbar's Footnote button names its shortcut and puts the number at the caret, opening its note.
     const toolbar = page.getByRole('toolbar', { name: 'Formatting' });
     const footnoteButton = toolbar.getByRole('button', { name: 'Footnote', exact: true });
     await expect(footnoteButton).toHaveAttribute('aria-keyshortcuts', 'Control+Alt+F');
     await footnoteButton.click();
-    const box = page.getByRole('dialog', { name: 'Footnote 1' });
+    const box = page.getByRole('dialog', { name: 'Note 1' });
     await expect(box).toBeVisible();
     await expect(footnoteButton).toHaveAttribute('aria-pressed', 'true');
     const field = box.getByRole('textbox', { name: 'Footnote 1 text' });
     await expect(field).toBeFocused();
     await page.keyboard.type(note);
-    await expect(box).toContainText(`${note.length} of 600`);
+    await expect(box).toContainText(`${note.length} of 600 characters`);
 
     // Done closes the box and the writing goes on after the number.
     await box.getByRole('button', { name: 'Done', exact: true }).click();
@@ -117,7 +117,7 @@ test.describe('footnotes (BOOKS-D05b)', () => {
     await page.keyboard.type(' din nou.');
     const notes = page.getByRole('region', { name: 'Notes' });
     await expect(notes).toContainText(note);
-    await expect(page.getByText('5 words · notes not counted')).toBeVisible();
+    await expect(page.getByText('5 words · 1 min read · 1 note')).toBeVisible();
 
     // Saved: the note sits where its number is, and the database's count leaves it out.
     await page.getByRole('textbox', { name: 'Chapter title' }).focus();
@@ -203,9 +203,7 @@ test.describe('footnotes (BOOKS-D05b)', () => {
       const page = await context.newPage();
       await test.step(`axe at ${view.width} px, ${view.theme}, ${view.language}`, async () => {
         await checkScreen(page, view, openFirstNote);
-        await expect(
-          page.getByRole('dialog', { name: /^(Footnote|Nota de subsol) 1$/ }),
-        ).toBeVisible();
+        await expect(page.getByRole('dialog', { name: /^(Note|Nota) 1$/ })).toBeVisible();
       });
       await page.close();
     }

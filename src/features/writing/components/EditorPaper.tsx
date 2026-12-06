@@ -12,8 +12,8 @@
  * Below 1024 px "Chapter 16", Kind and Layout sit over the title (`hasChoices`); from 1024 px
  * Layout is in the bar and Kind in Chapter settings (EditorSettingsColumn).
  * Footnotes (BOOKS-D05b, board D13): the open note's box sits in the text area, under its number,
- * the chapter's notes are listed under the text ("Notes"), and while there are notes the word
- * count says "notes not counted".
+ * the chapter's notes are listed under the text ("Notes"), and the foot counts them ("1 note";
+ * their words stay out of the word count).
  * A play (LAYOUTS-2, board D14): the text takes the play's look (`.tmc-play`: names beside their
  * lines, stacked on phones), the block with the caret has its tag in the margin (PlayBlockTag),
  * names are suggested under the name being typed (PlayNameSuggestions), and the foot counts lines
@@ -83,7 +83,8 @@ export interface EditorPaperProps {
 /** What the foot's count line needs. */
 interface WordCountLineProps {
   wordCount: number;
-  hasNotes: boolean;
+  /** The chapter's footnotes, counted on the line (board D13: "1 note"). */
+  noteCount: number;
   /** A play's lines and directions, or null for prose and poems. */
   playCounts: { lines: number; directions: number } | null;
   /** A poem's lines and stanzas, or null for prose and plays (LAYOUTS-4). */
@@ -92,11 +93,11 @@ interface WordCountLineProps {
 
 /**
  * The foot's count line: the words and the minutes to read (board D05: "1,240 words · 6 min
- * read"), "notes not counted" while the chapter has notes (board D13), a play's lines and
+ * read"), "1 note" while the chapter has notes (board D13), a play's lines and
  * directions (board D14: "412 words · 7 lines · 2 directions") and a poem's lines and stanzas
  * (board D15: "84 words · 11 lines · 3 stanzas").
  */
-function WordCountLine({ wordCount, hasNotes, playCounts, poemCounts }: WordCountLineProps) {
+function WordCountLine({ wordCount, noteCount, playCounts, poemCounts }: WordCountLineProps) {
   const { t, i18n } = useEditorTranslation();
   // "1,240 words": the number with the language's own separators.
   const formatted = new Intl.NumberFormat(i18n.language).format(wordCount);
@@ -113,7 +114,8 @@ function WordCountLine({ wordCount, hasNotes, playCounts, poemCounts }: WordCoun
   if (playCounts === null && poemCounts === null) {
     parts.push(t('paper.minutes', { count: minutesForWords(wordCount) }));
   }
-  if (hasNotes) parts.push(t('footnote.notesNotCounted'));
+  // Board D13: the notes are counted at the end; their words aren't in the word count.
+  if (noteCount > 0) parts.push(t('footnote.notes', { count: noteCount }));
   return <span className="type-meta text-ink-muted">{parts.join(' · ')}</span>;
 }
 
@@ -239,7 +241,7 @@ export function EditorPaper(props: EditorPaperProps) {
       <div className="flex flex-wrap justify-between gap-4 border-t border-hairline px-6 py-3">
         <WordCountLine
           wordCount={props.wordCount}
-          hasNotes={props.footnotes.footnotes.length > 0}
+          noteCount={props.footnotes.footnotes.length}
           playCounts={isPlay ? props.playCaret.counts : null}
           poemCounts={isPoem ? poemCounts(props.editor?.getJSON() as EditorNode) : null}
         />

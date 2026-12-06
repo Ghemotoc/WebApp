@@ -1592,10 +1592,6 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   background: var(--chip-on);
   color: var(--chip-on-text);
 }
-/* The toolbar's Footnote button draws "fn" here, so the letters aren't part of its name. */
-.tmc-footnote-mark::before {
-  content: 'fn';
-}
 /* The reader's note box, under its number (from 768 px; a sheet below that). */
 .tmc-footnote-host {
   position: relative;

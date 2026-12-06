@@ -342,14 +342,17 @@
   "footnote": {
     "label": "Footnote {{number}}",
     "textLabel": "Footnote {{number}} text",
-    "count": "{{count}} of {{max}}",
+    "count": "{{count}} of {{max}} characters",
     "remove": "Remove",
     "done": "Done",
     "close": "Close",
     "notesHeading": "Notes",
     "edit": "Edit",
     "editLabel": "Edit footnote {{number}}",
-    "notesNotCounted": "notes not counted"
+    "title": "Note {{number}}",
+    "notes_one": "{{count}} note",
+    "notes_few": "{{count}} notes",
+    "notes_other": "{{count}} notes"
   },
   "play": {
     "toolbarLabel": "Formatting, play layout",

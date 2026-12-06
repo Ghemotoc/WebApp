@@ -98,16 +98,6 @@ export interface EditorToolbarProps {
   poemAlignment: PoemAlignmentState | null;
 }
 
-/**
- * The "fn" the board draws for Footnote: two small bold letters, in the toolbar's colour. They are
- * drawn by the stylesheet (`.tmc-footnote-mark::before`), not written in the page, so the button's
- * one name is "Footnote" in each language: axe counts letters in the page as part of the name and
- * refuses "fn" beside "Notă de subsol" (WCAG 2.5.3, label in name).
- */
-function FootnoteMark() {
-  return <span aria-hidden="true" className="tmc-footnote-mark type-kicker font-semibold" />;
-}
-
 /** What the toolbar's own buttons open. */
 interface ToolbarOpeners {
   onLink: () => void;
@@ -141,7 +131,7 @@ function footnoteAction({
   return {
     key: 'footnote',
     keyshortcuts: 'Control+Alt+F',
-    icon: <FootnoteMark />,
+    icon: <ActionIcon name="footnote" size={20} />,
     run: () => onFootnote(),
     isOn: () => isFootnoteOpen,
   };

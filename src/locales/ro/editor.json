@@ -342,14 +342,17 @@
   "footnote": {
     "label": "Nota de subsol {{number}}",
     "textLabel": "Textul notei de subsol {{number}}",
-    "count": "{{count}} din {{max}}",
+    "count": "{{count}} din {{max}} de caractere",
     "remove": "Scoate",
     "done": "Gata",
     "close": "Închide",
     "notesHeading": "Note",
     "edit": "Editează",
     "editLabel": "Editează nota de subsol {{number}}",
-    "notesNotCounted": "notele nu se numără"
+    "title": "Nota {{number}}",
+    "notes_one": "{{count}} notă",
+    "notes_few": "{{count}} note",
+    "notes_other": "{{count}} de note"
   },
   "play": {
     "toolbarLabel": "Formatare, piesă de teatru",
