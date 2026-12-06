@@ -38,7 +38,11 @@ function cleanUp() {
     update public.profiles set locale = 'ro' where handle = 'pending_check';`);
 }
 
-/** The story with one published chapter. */
+/**
+ * The story with one published chapter, long enough to run past a 400 px window: since board B02
+ * (NEWLOOK-5b) the White paper has no padding, and two paragraphs alone would fit, leaving no
+ * time left to show.
+ */
 function seedStory() {
   cleanUp();
   runSql(`insert into public.stories (user_id, slug, title, blurb, language_code, category_id,
@@ -48,7 +52,8 @@ function seedStory() {
     insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body,
       word_count, status, published_title, published_body, published_word_count, first_published_at)
     select id, user_id, 'setari01', 1, 'Capitol', 'x', 40, 'published', 'Capitolul unu',
-      'Primul paragraf al capitolului.\n\nAl doilea paragraf, cu ceva mai multe cuvinte.', 40, now()
+      'Primul paragraf al capitolului.\n\nAl doilea paragraf, cu ceva mai multe cuvinte.'
+        || repeat('\n\nÎncă un paragraf, ca textul să treacă de fereastră.', 6), 40, now()
     from public.stories where slug = '${storySlug}';`);
 }
 

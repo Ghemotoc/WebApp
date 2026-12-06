@@ -242,7 +242,8 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     await expect(contents).toBeFocused();
     // A chapter in the list opens it.
     await contents.click();
-    await panel.getByRole('link', { name: /1\. Caietele bunicii/ }).click();
+    // Named by the title alone, as above (board B22).
+    await panel.getByRole('link', { name: /Caietele bunicii/ }).click();
     await expect(page).toHaveURL(`/s/${slug}/readera1`);
     await page.context().close();
   });

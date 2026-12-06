@@ -96,7 +96,9 @@ export function TextSizeGroup({
   const isSmallest = size <= smallestTextSize;
   const isLargest = size >= largestTextSize;
   // A press at either end does nothing, so the button says it can't go further (aria-disabled
-  // keeps it in the Tab order, where the reader hears why).
+  // keeps it in the Tab order, where the reader hears why). The drawn "A−" and "A+" are hidden
+  // from screen readers, as the bar's "Aa" is: the names say what they do (axe
+  // label-content-name-mismatch, WCAG 2.5.3).
   const step = (by: number, isAtEnd: boolean) => {
     if (!isAtEnd) change({ textSize: size + by });
   };
@@ -114,7 +116,7 @@ export function TextSizeGroup({
           onClick={() => step(-1, isSmallest)}
           className={`${stepClass} type-meta`}
         >
-          {t('settings.smallerSample')}
+          <span aria-hidden="true">{t('settings.smallerSample')}</span>
         </button>
         <span
           aria-live="polite"
@@ -129,7 +131,7 @@ export function TextSizeGroup({
           onClick={() => step(1, isLargest)}
           className={`${stepClass} type-subheading font-body`}
         >
-          {t('settings.largerSample')}
+          <span aria-hidden="true">{t('settings.largerSample')}</span>
         </button>
       </div>
     </BarGroup>
