@@ -1,96 +1,104 @@
 /**
- * The four numbers at the top of a story's Chapters page (board D03, user story 5.3): how many
- * chapters and in which state ("16 · 15 out, 1 draft"), the words already out ("31.4k · 15
- * chapters out"), the reads of all time and the story's status ("Completed · Chapter 15 is the
- * last").
+ * The numbers on a story's Chapters page (board D03 of the website new look, NEWLOOK-7a; user
+ * story 5.3): the lead line under the story's title ("Ongoing · 13+ · 3 chapters out, chapter 4
+ * in draft") and each row's numbers at the right ("64 reads · 18 likes · 9 notes").
  *
- * Reads come from the writer dashboard's per-chapter totals (writer_dashboard(), S1-E3-07),
- * which already hide any count from one to four as null ("fewer than 5"). A story total built
- * from them never guesses: the hidden chapters count as at least one read each, and the number
- * then shows with a "+" ("18k+"), so it is always true and gives no reader away.
- * Who calls it: ChapterStats. What it calls: nothing; it only adds up what it is given.
+ * Reads, likes and comments come from the writer dashboard's per-chapter totals
+ * (writer_dashboard(), S1-E3-07), which already hide any count from one to four as null ("fewer
+ * than 5", S1-E3-07 criterion 2), so a hidden count is simply left out of the row and no reader
+ * is given away. A chapter readers can't open yet says "Not out yet" instead.
+ * Who calls it: ManageChaptersHeader (the lead) and ManagedChapterRow (the row's numbers). What it
+ * calls: nothing; it only counts and words what it is given.
  */
+import type { TFunction } from 'i18next';
+
 import type { DashboardChapter } from '../api/dashboard';
 import type { ManagedChapter } from '../api/manageChapters';
 
-/** The chapters by state, and the words of the published ones. */
+/** The chapters by state, as the lead line needs them. */
 export interface ChapterCounts {
   total: number;
   published: number;
-  drafts: number;
-  scheduled: number;
-  unpublished: number;
-  /** Words in the chapters readers can open now. */
-  publishedWords: number;
-  /** The number (place in the reading order) of the chapter marked as the last, or null. */
-  markedLastNumber: number | null;
-}
-
-/** A story's reads of all time: the smallest true total, and whether it is only a floor. */
-export interface StoryReads {
-  atLeast: number;
-  /** True when some chapter's count is hidden ("fewer than 5"), so the total shows with "+". */
-  isFloor: boolean;
+  /** The number (place in the reading order) of the first draft, or null when none is a draft. */
+  firstDraftNumber: number | null;
 }
 
 /**
- * Counts the live chapters by state.
+ * Counts the live chapters readers can open and finds the first draft.
  *
  * @param chapters - the story's live chapters, in reading order
- * @returns the counts, the published words and the marked last chapter's number
+ * @returns the counts
  */
 export function chapterCounts(chapters: ManagedChapter[]): ChapterCounts {
-  // Step 1: one pass by state.
-  const ofState = (state: ManagedChapter['state']) =>
-    chapters.filter((chapter) => chapter.state === state);
-  const published = ofState('published');
-  // Step 2: the marked chapter's place in the reading order, counted from 1.
-  const markedIndex = chapters.findIndex((chapter) => chapter.isMarkedLast);
+  // Step 1: the chapters readers can open now.
+  const published = chapters.filter((chapter) => chapter.state === 'published').length;
+  // Step 2: the first draft's place in the reading order, counted from 1.
+  const draftIndex = chapters.findIndex((chapter) => chapter.state === 'draft');
   return {
     total: chapters.length,
-    published: published.length,
-    drafts: ofState('draft').length,
-    scheduled: ofState('scheduled').length,
-    unpublished: ofState('unpublished').length,
-    publishedWords: published.reduce((total, chapter) => total + chapter.wordCount, 0),
-    markedLastNumber: markedIndex === -1 ? null : markedIndex + 1,
+    published,
+    firstDraftNumber: draftIndex === -1 ? null : draftIndex + 1,
   };
 }
 
 /**
- * Adds up one story's reads of all time from the dashboard's chapters.
+ * The chapter part of the lead line: "3 chapters out, chapter 4 in draft", "No chapters out yet".
  *
- * @param chapters - every chapter on the writer dashboard (all stories), all-time period
- * @param storySlug - the story to add up
- * @returns the total, or null when the story has no published chapter on the dashboard
+ * @param t - a translate function that reads manageChapters.json by prefix
+ * @param counts - from chapterCounts()
+ * @returns the words
  */
-export function storyReads(chapters: DashboardChapter[], storySlug: string): StoryReads | null {
-  // Step 1: only this story's chapters that readers could open at some point.
-  const counted = chapters.filter(
-    (chapter) => chapter.storySlug === storySlug && chapter.firstPublishedAt !== null,
-  );
-  if (counted.length === 0) return null;
-  // Step 2: known counts add up; a hidden one is at least one read.
-  let atLeast = 0;
-  let isFloor = false;
-  for (const chapter of counted) {
-    if (chapter.reads === null) {
-      atLeast += 1;
-      isFloor = true;
-    } else {
-      atLeast += chapter.reads;
-    }
-  }
-  return { atLeast, isFloor };
+export function chaptersLeadPart(t: TFunction, counts: ChapterCounts): string {
+  // Step 1: how many are out.
+  const out =
+    counts.published === 0
+      ? t('manageChapters:lead.noneOut')
+      : t('manageChapters:lead.chaptersOut', { count: counts.published });
+  // Step 2: the draft the writer is on, when there is one.
+  if (counts.firstDraftNumber === null) return out;
+  return `${out}, ${t('manageChapters:lead.inDraft', { number: counts.firstDraftNumber })}`;
 }
 
 /**
- * Finds one chapter's likes on the dashboard, for the row's meta line.
+ * Finds one chapter's numbers on the dashboard.
  *
  * @param chapters - every chapter on the writer dashboard
  * @param chapterCode - the chapter
- * @returns the likes, or null when unknown or hidden ("fewer than 5")
+ * @returns its dashboard row, or undefined while loading or when it isn't there
  */
-export function chapterLikes(chapters: DashboardChapter[], chapterCode: string): number | null {
-  return chapters.find((chapter) => chapter.chapterCode === chapterCode)?.likes ?? null;
+export function chapterNumbersOf(
+  chapters: DashboardChapter[],
+  chapterCode: string,
+): DashboardChapter | undefined {
+  return chapters.find((chapter) => chapter.chapterCode === chapterCode);
+}
+
+/**
+ * The numbers at the right of a row: "64 reads · 18 likes · 9 notes", or "Not out yet" for a
+ * chapter readers can't open. A count hidden by the "fewer than 5" rule, or still loading, is
+ * left out; with nothing left the line is empty.
+ *
+ * @param t - a translate function that reads manageChapters.json by prefix
+ * @param chapter - the row's chapter
+ * @param numbers - its dashboard row, or undefined
+ * @returns the line's words
+ */
+export function chapterNumbersText(
+  t: TFunction,
+  chapter: ManagedChapter,
+  numbers: DashboardChapter | undefined,
+): string {
+  // Step 1: a chapter readers can't open has no numbers yet.
+  if (chapter.state !== 'published') return t('manageChapters:numbers.notOutYet');
+  if (numbers === undefined) return '';
+  // Step 2: each shown count in the board's order; comments are the board's "notes".
+  const parts: string[] = [];
+  if (numbers.reads !== null)
+    parts.push(t('manageChapters:numbers.reads', { count: numbers.reads }));
+  if (numbers.likes !== null)
+    parts.push(t('manageChapters:numbers.likes', { count: numbers.likes }));
+  if (numbers.comments !== null) {
+    parts.push(t('manageChapters:numbers.notes', { count: numbers.comments }));
+  }
+  return parts.join(' · ');
 }

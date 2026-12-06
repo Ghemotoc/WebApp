@@ -1,12 +1,10 @@
 /**
  * Small rules for Manage chapters that need no screen (story S1-E3-04; liquid glass Chapters
  * board, bundle G9 WRITING, part d):
- * - which chapter a move or a new order moves, and the number it gets, so the page can ask
- *   before a published chapter changes number (readers already know it by that number);
- * - the three numbers in the "This story in numbers" row: chapters, words and the next
- *   scheduled chapter.
+ * which chapter a move or a new order moves, and the number it gets, so the page can ask before
+ * a published chapter changes number (readers already know it by that number).
  *
- * Who calls it: ManageChaptersPage (the move question) and ChapterStats (the numbers).
+ * Who calls it: ManageChaptersPage (the move question).
  * What it calls: nothing outside this feature. Kept apart from the components so it can be
  * tested on its own (chapterMoves.test.ts).
  */

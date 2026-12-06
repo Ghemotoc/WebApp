@@ -150,7 +150,9 @@ async function openManageChapters(
   await context.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
   const page = await context.newPage();
   await page.goto(address);
-  await expect(page.getByRole('heading', { name: 'Chapters', level: 1 })).toBeVisible();
+  // Board D03 (NEWLOOK-7a): the story's title is the page's heading; the list follows it.
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(chapterList(page)).toBeVisible();
   return page;
 }
 
@@ -320,7 +322,7 @@ test.describe('Manage chapters (S1-E3-04)', () => {
     // The board has no handle: the row's title and meta line are what a person drags.
     const handle = chapterRows(page)
       .nth(0)
-      .getByRole('link', { name: /^Chapter 1:/ });
+      .getByRole('link', { name: 'Caietele bunicii', exact: true });
     const target = chapterRows(page).nth(2);
     const from = await handle.boundingBox();
     const to = await target.boundingBox();
@@ -348,7 +350,7 @@ test.describe('Manage chapters (S1-E3-04)', () => {
     await expect(page.getByText(/was chapter|moved here from chapter/)).toHaveCount(2);
     // A drag from the top to third place: the dragged chapter says where it came from.
     await page.setViewportSize({ width: 1440, height: 1600 });
-    const handle = rows.nth(0).getByRole('link', { name: /^Chapter 1:/ });
+    const handle = rows.nth(0).getByRole('link', { name: 'Caietele bunicii', exact: true });
     const from = await handle.boundingBox();
     const to = await rows.nth(2).boundingBox();
     if (from === null || to === null) throw new Error('The title or the row is not on screen.');
@@ -402,25 +404,26 @@ test.describe('Manage chapters (S1-E3-04)', () => {
     await expect(dialog).toBeHidden();
   });
 
-  test('the four numbers count chapters by state, the words out and the last chapter', async ({
+  test('the lead counts the chapters out and the draft, and each row says its numbers', async ({
     browser,
   }) => {
     const page = await openManageChapters(browser);
-    const numbers = page.getByRole('region', { name: 'This story in numbers' });
-    await expect(numbers.getByRole('definition').first()).toHaveText('5');
-    await expect(numbers).toContainText('2 out, 1 draft, 1 scheduled, 1 unpublished');
-    await expect(numbers).toContainText('2 chapters out');
-    await expect(numbers).toContainText('All time');
-    await expect(numbers).toContainText('No last chapter yet');
-    // Marking chapter 2 as the last one names it under Status and on its row (CALM-6).
+    // Board D03 (NEWLOOK-7a): "Ongoing · <rating> · 2 chapters out, chapter 3 in draft".
+    await expect(
+      page.getByText(/^Ongoing · .+ · 2 chapters out, chapter 3 in draft$/),
+    ).toBeVisible();
+    // A chapter readers can't open has no numbers yet.
+    await expect(chapterRows(page).nth(2)).toContainText('Not out yet');
+    // Marking chapter 2 as the last one says so on its row (CALM-6).
     runSql(`update public.chapters set is_last = true where code = 'mgpub002';`);
     await page.reload();
-    await expect(numbers).toContainText('Chapter 2 is the last');
     expect(await metaLine(chapterRows(page).nth(1))).toContain('the last chapter');
-    // Chapter titles carry their number, which follows the reading order.
+    // The title stands alone; its number, which follows the reading order, has its own column.
+    const secondRow = chapterRows(page).nth(1);
     await expect(
-      chapterList(page).getByRole('link', { name: 'Chapter 2: Vântul de miercuri' }),
+      secondRow.getByRole('link', { name: 'Vântul de miercuri', exact: true }),
     ).toBeVisible();
+    await expect(secondRow).toContainText('2');
   });
 
   test('on a phone, Earlier and Later sit in More and move the chapter', async ({ browser }) => {
@@ -477,7 +480,7 @@ test.describe('Manage chapters (S1-E3-04)', () => {
     }
     const page = await openManageChapters(browser);
     await expect(chapterRows(page)).toHaveCount(6);
-    await expect(chapterRows(page).nth(0)).toContainText('Chapter 6: Capitolul 7');
+    await expect(chapterRows(page).nth(0)).toContainText('Capitolul 7');
     await page.getByRole('button', { name: 'Show chapters 1 to 5' }).click();
     await expect(chapterRows(page)).toHaveCount(11);
     await expect(page.getByRole('button', { name: /^Show chapters/ })).toHaveCount(0);

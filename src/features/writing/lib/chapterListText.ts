@@ -61,8 +61,6 @@ export interface RowFactOptions {
   language: string;
   /** The moment to count "today" from (the page passes new Date()). */
   now: Date;
-  /** The chapter's likes from the writer dashboard; null when unknown or "fewer than 5". */
-  likes: number | null;
 }
 
 /**
@@ -78,7 +76,7 @@ function dayText(t: TFunction, isoTime: string, options: RowFactOptions): string
   return shortLocalDate(isoTime, options.language);
 }
 
-/** The facts only a published chapter has: the day, the "Edited on" readers see, its likes. */
+/** The facts only a published chapter has: the day and the "Edited on" readers see. */
 function publishedFacts(t: TFunction, chapter: ManagedChapter, options: RowFactOptions) {
   const facts: MetaFact[] = [{ text: dayText(t, chapter.firstPublishedAt ?? '', options) }];
   if (chapter.editedAt !== null) {
@@ -123,14 +121,14 @@ function whenFacts(t: TFunction, chapter: ManagedChapter, options: RowFactOption
 }
 
 /**
- * The meta line under a live chapter's title (board D03, user story 5.3: "a row says what
- * readers know"): the state in bold, when, the words, then a move note, the likes and "the last
- * chapter" on the marked one. For example "Published · 9 Oct · 1,840 words · 212 likes · was
- * chapter 13".
+ * The meta line under a live chapter's title (board D03 of the website new look, NEWLOOK-7a;
+ * user story 5.3: "a row says what readers know"): the state in bold, when, then a move note and
+ * "the last chapter" on the marked one. For example "Published · 9 Oct · was chapter 13". The
+ * reads, likes and notes sit at the row's right instead (lib/chapterStats.ts).
  *
  * @param t - the writing namespace's t()
  * @param chapter - the chapter
- * @param options - the language, the moment to count from and the chapter's likes
+ * @param options - the language and the moment to count from
  * @returns the facts, in reading order
  */
 export function chapterRowFacts(
@@ -138,16 +136,12 @@ export function chapterRowFacts(
   chapter: ManagedChapter,
   options: RowFactOptions,
 ): MetaFact[] {
-  // Step 1: the state, then when, then the words.
+  // Step 1: the state, then when.
   const facts: MetaFact[] = [
     { text: t(`manageChapters:state.${chapter.state}`), kind: 'state' },
     ...whenFacts(t, chapter, options),
-    { text: t('manageChapters:meta.words', { count: chapter.wordCount }) },
   ];
   // Step 2: what only some chapters have.
-  if (chapter.state === 'published' && options.likes !== null && options.likes > 0) {
-    facts.push({ text: t('manageChapters:row.likes', { count: options.likes }) });
-  }
   const movedNote = chapterMovedNote(t, chapter);
   if (movedNote !== null) facts.push({ text: movedNote });
   if (chapter.isMarkedLast) facts.push({ text: t('manageChapters:row.lastChapter') });
@@ -167,7 +161,7 @@ export function deletedFacts(
   deletedAt: string,
   options: Pick<RowFactOptions, 'language' | 'now'>,
 ): MetaFact[] {
-  const day = dayText(t, deletedAt, { ...options, likes: null });
+  const day = dayText(t, deletedAt, options);
   // The undo lasts CONTENT_PURGE_DAYS from the deletion; never fewer than 0 days.
   const daysGone = localDaysBetween(new Date(deletedAt), options.now);
   const daysLeft = Math.max(CONTENT_PURGE_DAYS - daysGone, 0);

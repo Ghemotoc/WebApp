@@ -197,7 +197,7 @@ test.describe('epic S1-E3 journeys', () => {
     // Back to chapters, in the editor's bar, opens Manage chapters; add chapter two and schedule it.
     await page.keyboard.press('Escape');
     await page.getByRole('link', { name: 'Back to chapters' }).filter({ visible: true }).click();
-    await expect(page.getByRole('heading', { name: 'Chapters', level: 1 })).toBeVisible();
+    await expect(page.getByRole('list', { name: 'Chapters in reading order' })).toBeVisible();
     await page.getByRole('button', { name: 'New chapter' }).click();
     await writeChapter(page, 'Seara', 'Vântul se întoarce spre seară.');
     publishPanel = await openPublishSheet(page);

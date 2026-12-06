@@ -1,22 +1,23 @@
 /**
  * ManageChaptersPage: one story's chapters, to open, reorder, rename, preview, schedule,
- * unpublish, publish again, copy the link of, delete and undo (story S1-E3-04; board D03,
- * user story 5.3, "Chapters of a story").
+ * unpublish, publish again, copy the link of, delete and undo (story S1-E3-04; user story 5.3,
+ * "Chapters of a story"; redrawn as board D03 of the website new look, NEWLOOK-7a).
  *
- * Who shows it: the router, at /write/s/:storySlug/chapters; "Manage chapters" on Write and the
- * story link in the editor's breadcrumb lead here.
- * What it shows (board D03): the breadcrumb (Writing / the story), "Chapters" with the story's
- * title under it, New chapter (the one main button: an empty chapter after the last one), Story
- * settings and Open the chapter board; the four numbers (ChapterStats); the chapter list
- * (ChapterList); Recently deleted; and the delete or move question on top when asked.
+ * Who shows it: the router, at /write/s/:storySlug/chapters; Chapters on Writing and the story
+ * link in the editor's breadcrumb lead here.
+ * What it shows (board D03): the breadcrumb (Writing / the story), the story's title, the lead
+ * line ("Ongoing · 13+ · 3 chapters out, chapter 4 in draft"), New chapter (the one main button:
+ * an empty chapter after the last one), Download, Story settings and Open the plan; the chapter
+ * list (ChapterList) with each row's numbers; Recently deleted; ChaptersSide (readers waiting and
+ * the plan) beside it from 1200 px; and the delete or move question on top when asked.
  * Chapter numbers follow the reading order, so a move that gives a published chapter a new
  * number asks first ("Change the order readers see?", MoveChapterDialog); drafts and scheduled
  * chapters move straight away. Taking the last-chapter mark off when a chapter moves, is
  * unpublished or deleted is the database's job (CALM-6, check_last_chapter_mark()).
- * What it calls: useMyStories (the story's title and status), useManageChapters (the list and
- * every change), useWriterDashboard (all-time reads and each chapter's likes) and
- * lib/chapterMoves.ts (which moves ask first). After a delete or an undo, focus goes to the
- * list's heading, because the row the writer was on has moved.
+ * What it calls: useMyStories (the story's title, status and rating), useManageChapters (the list
+ * and every change), useWriterDashboard (each chapter's all-time numbers), lib/chapterStats.ts
+ * (the lead) and lib/chapterMoves.ts (which moves ask first). After a delete or an undo, focus
+ * goes to the list's heading, because the row the writer was on has moved.
  */
 import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
@@ -33,10 +34,10 @@ import { useManageChapters, type ChapterChange } from '../hooks/useManageChapter
 import { useMyStories } from '../hooks/useMyStories';
 import { useWriterDashboard } from '../hooks/useWriterDashboard';
 import { chapterMoveOf, needsMoveQuestion } from '../lib/chapterMoves';
-import { storyReads } from '../lib/chapterStats';
+import { chapterCounts, chaptersLeadPart } from '../lib/chapterStats';
 
 import { ChapterList } from './ChapterList';
-import { ChapterStats } from './ChapterStats';
+import { ChaptersSide } from './ChaptersSide';
 import { DeleteChapterDialog } from './DeleteChapterDialog';
 import { MoveChapterDialog } from './MoveChapterDialog';
 import { NewChapterButton } from './NewChapterButton';
@@ -51,36 +52,50 @@ interface PendingMove {
   newNumber: number;
 }
 
-/** The header: breadcrumb, "Chapters", the story's title and the three actions. */
-function ManageChaptersHeader({ slug, storyTitle }: { slug: string; storyTitle: string }) {
+/**
+ * The header (board D03): the breadcrumb (Writing / the story), the story's title in display
+ * type, the lead line ("Ongoing · 13+ · 3 chapters out, chapter 4 in draft") and the buttons at
+ * the left: New chapter (the one main button), Download, Story settings and Open the plan.
+ */
+function ManageChaptersHeader({ story, chapters }: { story: MyStory; chapters: ManagedChapter[] }) {
   const { t } = useManageChaptersTranslation();
+  const slug = story.slug;
+  // The lead: the story's state, its rating, then the chapters out and the one in draft.
+  const lead = [
+    t(`status.${story.completionStatus}`),
+    t(`rating.${story.rating}`),
+    chaptersLeadPart(t, chapterCounts(chapters)),
+  ].join(' · ');
   return (
-    <header className="flex flex-col gap-4">
+    <header className="flex flex-col items-start gap-3">
       <WritingBreadcrumb
-        crumbs={[{ label: t('breadcrumb.writing'), to: '/write' }, { label: storyTitle }]}
+        crumbs={[{ label: t('breadcrumb.writing'), to: '/write' }, { label: story.title }]}
       />
-      <div className="flex flex-col gap-2">
-        <h1 className="m-0 type-title lg:type-display">{t('manageChapters:heading')}</h1>
-        <p className="m-0 type-body text-ink-muted">{storyTitle}</p>
-      </div>
-      <div className="mt-2 flex flex-wrap items-center gap-3">
+      <h1 className="m-0 type-display text-ink-heading">{story.title}</h1>
+      <p className="m-0 type-lead text-ink">{lead}</p>
+      <div className="mt-1 flex flex-wrap items-center gap-3">
         <NewChapterButton
           slug={slug}
-          size="lg"
           icon={<ActionIcon name="plus" size={20} />}
           label={t('manageChapters:newChapter')}
         />
         <Link
-          to={`/write/s/${slug}/settings`}
-          className={buttonClassName({ variant: 'secondary', size: 'lg' })}
+          to="/settings#download-my-stories"
+          className={buttonClassName({ variant: 'secondary' })}
         >
-          {t('storyCard.settings')}
+          <ActionIcon name="download" size={20} />
+          {t('manageChapters:download')}
         </Link>
         <Link
-          to={atlasEntryAddress(slug)}
-          className={buttonClassName({ variant: 'secondary', size: 'lg' })}
+          to={`/write/s/${slug}/settings`}
+          className={buttonClassName({ variant: 'secondary' })}
         >
-          {t('manageChapters:chapterBoard')}
+          <ActionIcon name="sliders" size={20} />
+          {t('storyCard.settings')}
+        </Link>
+        <Link to={atlasEntryAddress(slug)} className={buttonClassName({ variant: 'secondary' })}>
+          <ActionIcon name="map" size={20} />
+          {t('manageChapters:openPlan')}
         </Link>
       </div>
     </header>
@@ -133,41 +148,46 @@ function useChapterQuestions(chapters: ReturnType<typeof useManageChapters>) {
   };
 }
 
-/** The numbers, the list, Recently deleted and the questions, once the story is known. */
+/**
+ * The page once the story is known (board D03): the header, the list and Recently deleted in the
+ * main column, ChaptersSide beside it from 1200 px, and the delete or move question on top.
+ */
 function ManageChaptersBody({ story }: { story: MyStory }) {
   const { t } = useManageChaptersTranslation();
   const slug = story.slug;
   const chapters = useManageChapters(slug);
-  // All-time numbers from the writer dashboard: the story's reads and each chapter's likes.
+  // All-time numbers from the writer dashboard: each chapter's reads, likes and comments.
   const { dashboard } = useWriterDashboard('all');
   const dashboardChapters = dashboard?.chapters ?? [];
   const { toDelete, setToDelete, pendingMove, setPendingMove, ...questions } =
     useChapterQuestions(chapters);
 
-  if (!chapters.isKnown) return null;
-  if (chapters.loadFailed) return <Notice tone="error">{t('errors.loadFailed')}</Notice>;
   return (
-    <>
-      <ChapterStats
-        chapters={chapters.live}
-        reads={storyReads(dashboardChapters, slug)}
-        completionStatus={story.completionStatus}
-      />
-      <ChapterList
-        slug={slug}
-        chapters={chapters.live}
-        dashboardChapters={dashboardChapters}
-        problem={chapters.problem}
-        isBusy={chapters.isBusy}
-        headingRef={questions.listHeadingRef}
-        onChange={questions.askOrChange}
-        onAskDelete={setToDelete}
-      />
-      <RecentlyDeletedChapters
-        chapters={chapters.deleted}
-        isBusy={chapters.isBusy}
-        onChange={questions.changeAndRefocus}
-      />
+    <div className="grid items-start gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="flex min-w-0 flex-col gap-10">
+        <ManageChaptersHeader story={story} chapters={chapters.live} />
+        {chapters.loadFailed && <Notice tone="error">{t('errors.loadFailed')}</Notice>}
+        {chapters.isKnown && !chapters.loadFailed && (
+          <>
+            <ChapterList
+              slug={slug}
+              chapters={chapters.live}
+              dashboardChapters={dashboardChapters}
+              problem={chapters.problem}
+              isBusy={chapters.isBusy}
+              headingRef={questions.listHeadingRef}
+              onChange={questions.askOrChange}
+              onAskDelete={setToDelete}
+            />
+            <RecentlyDeletedChapters
+              chapters={chapters.deleted}
+              isBusy={chapters.isBusy}
+              onChange={questions.changeAndRefocus}
+            />
+          </>
+        )}
+      </div>
+      <ChaptersSide slug={slug} draftNumber={chapterCounts(chapters.live).firstDraftNumber} />
       <DeleteChapterDialog
         title={toDelete === null ? null : toDelete.title || t('manageChapters:untitled')}
         onClose={() => setToDelete(null)}
@@ -185,7 +205,7 @@ function ManageChaptersBody({ story }: { story: MyStory }) {
           setPendingMove(null);
         }}
       />
-    </>
+    </div>
   );
 }
 
@@ -209,12 +229,7 @@ export function ManageChaptersPage() {
       {writing.isKnown && writing.isSignedIn && story === undefined && (
         <Notice tone="error">{t('settings.notFound')}</Notice>
       )}
-      {story !== undefined && (
-        <>
-          <ManageChaptersHeader slug={story.slug} storyTitle={story.title} />
-          <ManageChaptersBody story={story} />
-        </>
-      )}
+      {story !== undefined && <ManageChaptersBody story={story} />}
     </PageContainer>
   );
 }
