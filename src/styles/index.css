@@ -2392,52 +2392,80 @@ html {
   cursor: pointer;
 }
 
-/* The pill above a mouse selection (board B12, frame 1): 40 px, the main fill, a small tail. */
+/* The bar above a mouse selection (NEWLOOK-5b, board B12, the kit's .selbar): Revolver by day
+   and violet at night (the selected-control colour), 12 px corners, 4 px inside, the pop-over
+   shadow; its buttons 36 px, Inter 600 13/18 in white, with 6 px between the icon and the words. */
+/* Words selected in a chapter take the boards' raspberry tint (B12, B14), not the system blue. */
+.tmc-chapter-text ::selection {
+  background: var(--chapter-selection);
+}
+
 .tmc-select-pill {
   position: fixed;
   z-index: 40;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 9999px;
-  background: var(--plum-to);
-  color: var(--on-plum);
-  /* It sits inside the story text (Literata), so it names the interface font itself:
-     Inter 600 at the type-label size (design books, 15/20; the board draws 14 px). */
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--chip-on);
+  color: var(--chip-on-text);
+  /* It sits inside the story text (Literata), so it names the interface font itself. */
   font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 20px;
-  font-weight: 600;
+  font-size: 13px;
+  line-height: 18px;
   white-space: nowrap;
-  cursor: pointer;
   box-shadow: var(--shadow-popover);
 }
-.tmc-select-pill::after {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: 20px;
-  border: 7px solid transparent;
-  border-top-color: var(--plum-to);
+.tmc-select-pill .tmc-select-pill__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--chip-on-text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
 }
-.tmc-select-pill:focus-visible,
+.tmc-select-pill .tmc-select-pill__button:hover {
+  background: color-mix(in srgb, var(--chip-on-text) 12%, transparent);
+}
+/* Lines the passage buttons say (too long, link copied) read in white beside the buttons. */
+.tmc-select-pill p,
+.tmc-select-pill [role='status'] {
+  margin: 0;
+  padding: 0 8px;
+  color: var(--chip-on-text);
+  font-size: 13px;
+  line-height: 18px;
+}
+.tmc-select-pill [role='status']:empty {
+  display: none;
+}
+.tmc-select-pill__button:focus-visible,
 .tmc-select-bar__button:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
 /* Over 1,000 characters: grey, "Select less to comment" (board B14, frame 8). */
-.tmc-select-pill.is-off,
 .tmc-select-bar__button.is-off {
   background: var(--surface-box);
   color: var(--meta);
   cursor: default;
 }
-.tmc-select-pill.is-off::after {
-  border-top-color: var(--surface-box);
+/* In the dark bar the words stay white (contrast), with no hover fill: it does nothing. */
+.tmc-select-pill .tmc-select-pill__button.is-off {
+  font-weight: 400;
+  cursor: default;
+}
+.tmc-select-pill .tmc-select-pill__button.is-off:hover {
+  background: transparent;
 }
 
 /* The bar at the foot on a touch screen (board B12, frames 2 and 3). */

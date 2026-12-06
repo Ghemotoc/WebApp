@@ -234,7 +234,7 @@
       "button_one": "{{count}} comment on: {{words}}",
       "button_few": "{{count}} comments on: {{words}}",
       "button_other": "{{count}} comments on: {{words}}",
-      "comment": "Comment",
+      "comment": "Add a note",
       "tooLong": "Select less to comment",
       "tooLongHint": "Up to {{limit}} characters. These words have {{count}}.",
       "barLabel": "Comment on the chosen words"

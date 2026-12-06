@@ -142,12 +142,14 @@ test.describe('comments on chosen words (READER-SELECT)', () => {
   test.beforeAll(seedPoem);
   test.afterAll(cleanUp);
 
-  test('teacher selects two lines, presses Comment and posts on them', async ({ browser }) => {
+  test('teacher selects two lines, presses Add a note and posts on them', async ({ browser }) => {
     const page = await openAs(browser, 'teacher', { viewport: { width: 1440, height: 900 } });
     await selectLines(page, 2, 1, 2);
-    const pill = page.locator('.tmc-select-pill');
-    await expect(pill).toHaveText('Comment');
-    await pill.click();
+    // The dark bar over the words (board B12) starts with "Add a note".
+    const bar = page.getByRole('group', { name: 'Comment on the chosen words' });
+    const addNote = bar.getByRole('button', { name: 'Add a note' });
+    await expect(addNote).toBeVisible();
+    await addNote.click();
     // The stanza's panel opens at the words; the field says so and takes the focus.
     const panel = page.locator('[data-paragraph-thread]');
     await expect(
@@ -216,7 +218,7 @@ test.describe('comments on chosen words (READER-SELECT)', () => {
   test('over 1,000 characters the pill reads "Select less to comment"', async ({ browser }) => {
     const page = await openAs(browser, 'teacher', { viewport: { width: 1440, height: 900 } });
     await selectLines(page, 3, 0, 0);
-    const pill = page.locator('.tmc-select-pill');
+    const pill = page.locator('.tmc-select-pill__button').first();
     await expect(pill).toHaveText('Select less to comment');
     await expect(pill).toHaveAttribute('aria-disabled', 'true');
     // Pressing it does nothing (Playwright won't click an aria-disabled button, so send the click).
@@ -247,7 +249,7 @@ test.describe('comments on chosen words (READER-SELECT)', () => {
     await page.context().close();
   });
 
-  test('on a phone the bar at the foot shows the words and Comment', async ({ browser }) => {
+  test('on a phone the bar at the foot shows the words and Add a note', async ({ browser }) => {
     const page = await openAs(browser, 'teacher', {
       viewport: { width: 390, height: 844 },
       hasTouch: true,
@@ -261,7 +263,7 @@ test.describe('comments on chosen words (READER-SELECT)', () => {
     });
     const bar = page.getByRole('region', { name: 'Comment on the chosen words' });
     await expect(bar).toContainText('“the knife coming towards her heart”');
-    await bar.getByRole('button', { name: 'Comment' }).click();
+    await bar.getByRole('button', { name: 'Add a note' }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
     await expect(page.getByRole('textbox', { name: 'Comment on this part' })).toBeVisible();
     await page.context().close();

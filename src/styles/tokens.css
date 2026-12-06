@@ -73,6 +73,8 @@
      nav bars, the flat themes bundle, Robert, 23 Nov 2026, 19:26 UTC). */
   --surface-glass: var(--surface-box);
   --tint: #f6f2fa;
+  /* Selected words in a chapter (NEWLOOK-5b, boards B12 and B14, kit .sel): raspberry at 16%. */
+  --chapter-selection: rgba(186, 22, 80, 0.16);
   --panel: #f6f2fa;
   --panel-border: #e6dcef;
   /* The footer band (NEWLOOK-2; every board's footer, kit .foot): Revolver by day, #141416 at
@@ -358,6 +360,8 @@
 
 [data-theme='night'] {
   color-scheme: dark;
+  /* Selected words in a chapter at night (boards B12 and B14 night copies): pink at 28%. */
+  --chapter-selection: rgba(255, 141, 181, 0.28);
 
   /*
    * Night (bundle NIGHT-1; Robert, 8 Nov 2026, 11:19 to 12:33 UTC, DESIGN thread, canvas v117 to

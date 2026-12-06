@@ -2,8 +2,10 @@
  * SelectionComment: the Comment button for words a reader selects in the chapter text
  * (READER-SELECT; board B12-ReaderSelect, Robert's pick "Select any text, then Comment", 24 Nov 2026).
  *
- * - With a mouse, a pill (40 px tall, the main button colour) floats 8 px above the start of the
- *   selection, 150 ms after the mouse lets go, so it never jumps about while the reader drags.
+ * - With a mouse, a dark bar (NEWLOOK-5b, board B12: 44 px, Revolver by day, violet at night)
+ *   floats 8 px above the start of the selection, 150 ms after the mouse lets go, so it never
+ *   jumps about while the reader drags. It holds "Add a note" and, through lib/selectionBarSlot,
+ *   QuoteShareBar's "Quote card" and passage buttons.
  * - On a touch screen, where the phone's own menu sits above the words, a bar at the foot holds
  *   the chosen words in italic and a Comment button (board B12, frames 2 and 3).
  * - Over 1,000 characters the button turns grey and reads "Select less to comment" (board B14, 8).
@@ -23,14 +25,15 @@ import { ActionIcon } from '@/components/icons/ActionIcon';
 import { quoteForReading } from '@/features/comments/lib/commentParts';
 import { runningPauseEnd } from '@/lib/comment-pause';
 import { cn } from '@/lib/utils';
+import { setSelectionBarSlot } from '@/lib/selectionBarSlot';
 
 import { ParagraphCommentsContext } from '../lib/paragraphCommentsContext';
 import { chosenWordsOf, longestChosenWords, type ChosenWords } from '../lib/textParts';
 
 /** How long the pill waits after the mouse lets go (board B12: 150 ms). */
 const PILL_DELAY_MS = 150;
-/** The pill's height and its gap above the words (board B12: 40 px and 8 px). */
-const PILL_HEIGHT = 40;
+/** The bar's height and its gap above the words (board B12: 44 px, 36 px buttons in 4 px; 8 px). */
+const PILL_HEIGHT = 44;
 const PILL_GAP = 8;
 
 /** What is selected, and where the pill goes. */
@@ -132,7 +135,7 @@ function useChosenWords(): Chosen | null {
  * @returns the ref for the element
  */
 function useFixedPlace(place: { top: number; left: number } | undefined) {
-  const elementRef = useRef<HTMLButtonElement>(null);
+  const elementRef = useRef<HTMLDivElement>(null);
   const top = place?.top;
   const left = place?.left;
   useLayoutEffect(() => {
@@ -150,26 +153,18 @@ function useFixedPlace(place: { top: number; left: number } | undefined) {
 }
 
 /**
- * The Comment button itself, or the grey "Select less to comment" over 1,000 characters.
+ * The "Add a note" button itself, or the grey "Select less to comment" over 1,000 characters.
  *
  * @param props.words - the chosen words
- * @param props.className - the pill's or the bar's look
- * @param props.place - the pill's place in the window, when it floats
+ * @param props.className - the floating bar's or the touch bar's look
  * @param props.onComment - opens the panel at the words
  * @returns the button
  */
-function CommentButton(props: {
-  words: ChosenWords;
-  className: string;
-  place?: { top: number; left: number };
-  onComment: () => void;
-}) {
+function CommentButton(props: { words: ChosenWords; className: string; onComment: () => void }) {
   const { t } = useTranslation('reading');
   const isTooLong = props.words.length > longestChosenWords;
-  const buttonRef = useFixedPlace(props.place);
   return (
     <button
-      ref={buttonRef}
       type="button"
       className={cn(props.className, isTooLong && 'is-off')}
       aria-disabled={isTooLong || undefined}
@@ -194,7 +189,40 @@ function CommentButton(props: {
 }
 
 /**
- * Renders the pill or the bar while words in the chapter text are selected.
+ * The floating bar over a mouse selection (board B12, the kit's .selbar): "Add a note", then the
+ * slot where QuoteShareBar puts "Quote card" and the other passage buttons (lib/selectionBarSlot).
+ *
+ * @param props.words - the chosen words
+ * @param props.place - the bar's place in the window
+ * @param props.onComment - opens the panel at the words
+ * @returns the bar
+ */
+function FloatingBar(props: {
+  words: ChosenWords;
+  place: { top: number; left: number };
+  onComment: () => void;
+}) {
+  const { t } = useTranslation('reading');
+  const barRef = useFixedPlace(props.place);
+  return (
+    <div
+      ref={barRef}
+      role="group"
+      aria-label={t('reader.partComments.barLabel')}
+      className="tmc-select-pill"
+    >
+      <CommentButton
+        words={props.words}
+        className="tmc-select-pill__button"
+        onComment={props.onComment}
+      />
+      <span ref={setSelectionBarSlot} className="contents" />
+    </div>
+  );
+}
+
+/**
+ * Renders the floating bar or the touch bar while words in the chapter text are selected.
  *
  * @returns the button in its place, or nothing
  */
@@ -237,9 +265,8 @@ export function SelectionComment() {
   const slot =
     document.querySelector(`[data-selection-slot="${String(quote.endBlock)}"]`) ?? document.body;
   return createPortal(
-    <CommentButton
+    <FloatingBar
       words={chosen.words}
-      className="tmc-select-pill"
       place={{ top: chosen.top, left: chosen.left }}
       onComment={onComment}
     />,

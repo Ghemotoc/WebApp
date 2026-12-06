@@ -26,15 +26,18 @@ import type { SharedChapter } from '../lib/sharedChapter';
  *
  * @param props.chapter - the chapter being read
  * @param props.selection - what the reader selected
+ * @param props.className - the floating selection bar's button look (board B12), if it sits there
  * @returns the button, or nothing when the passage is too long for a quote or its blocks can't
  *   be told
  */
 export function DiscussPassageButton({
   chapter,
   selection,
+  className,
 }: {
   chapter: SharedChapter;
   selection: QuoteSelection;
+  className?: string;
 }) {
   const { t } = useTranslation('sharing');
   const navigate = useNavigate();
@@ -62,7 +65,12 @@ export function DiscussPassageButton({
   }
 
   return (
-    <Button variant="secondary" onMouseDown={(event) => event.preventDefault()} onClick={discuss}>
+    <Button
+      variant="secondary"
+      className={className}
+      onMouseDown={(event) => event.preventDefault()}
+      onClick={discuss}
+    >
       {t('button.discuss')}
     </Button>
   );

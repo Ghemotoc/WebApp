@@ -234,7 +234,7 @@
       "button_one": "{{count}} comentariu la: {{words}}",
       "button_few": "{{count}} comentarii la: {{words}}",
       "button_other": "{{count}} de comentarii la: {{words}}",
-      "comment": "Comentează",
+      "comment": "Adaugă o notă",
       "tooLong": "Alege mai puțin ca să comentezi",
       "tooLongHint": "Cel mult {{limit}} de caractere. Cuvintele alese au {{count}}.",
       "barLabel": "Comentează cuvintele alese"
