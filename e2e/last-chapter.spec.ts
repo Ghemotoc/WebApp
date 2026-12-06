@@ -5,8 +5,9 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
  * - the Publish panel's "This is the last chapter" switch publishes the chapter as the last;
- * - the reader then says "Chapter 1 of 1" and "That's the end of the story." over "Completed ·
- *   1 chapter", with "More by Lia Scrie" as the main button, and the story page says Completed;
+ * - the reader then says "Chapter 1 of 1 · the last chapter" and, at the end, "That's the end of
+ *   the story" with "Completed · 1 chapter" (board B06, NEWLOOK-5b), with "More by Lia Scrie" as
+ *   the main button, and the story page says Completed;
  * - followers get one "finished" notification and no new-chapter one (BOOKS B06, user story 2.6);
  * - another reader finds What next with the green note and Follow for the writer (story 2.6);
  * - the panel with the switch, and the reader, pass axe at 390 and 1440 px.
@@ -108,9 +109,13 @@ test.describe('the last chapter (CALM-6)', () => {
 
     // Step 3: the reader says where the story ends.
     await page.goto(`/s/${slug}/lastch01`);
-    await expect(page.locator('header').getByText('Chapter 1 of 1', { exact: true })).toBeVisible();
-    await expect(page.getByText('That’s the end of the story.')).toBeVisible();
-    await expect(page.getByText('Completed · 1 chapter', { exact: true })).toBeVisible();
+    // Board B06 (NEWLOOK-5b): the place line names the last chapter, and the end line says the
+    // story is over.
+    await expect(
+      page.getByText('Chapter 1 of 1 · the last chapter', { exact: true }),
+    ).toBeVisible();
+    await expect(page.getByText('That’s the end of the story', { exact: true })).toBeVisible();
+    await expect(page.getByText(/^Completed · 1 chapter/)).toBeVisible();
     await expect(page.getByRole('link', { name: 'More by Lia Scrie' })).toHaveAttribute(
       'href',
       '/u/adult_writer/stories',

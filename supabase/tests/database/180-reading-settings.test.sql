@@ -38,10 +38,10 @@ select is(pg_temp.refusal($$ select public.save_reading_settings('serif', 20::sm
   '42501', 'a signed-out visitor can''t save reading settings');
 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000002');
--- BOOKS B04: a reader who never chose a paper reads on Sepia, today's story paper.
+-- NEWLOOK-5b (board B04): a reader who never chose a paper reads on White.
 select is((select column_default from information_schema.columns
   where table_schema = 'public' and table_name = 'reading_settings' and column_name = 'paper'),
-  '''sepia''::reading_paper', 'the paper is Sepia until the reader picks another');
+  '''white''::reading_paper', 'the paper is White until the reader picks another');
 select lives_ok($$ select public.save_reading_settings('dyslexia_friendly', null, 'wide', 'narrow', 'grey') $$,
   'a reader saves their settings for the first time');
 select is((select font::text || ' ' || coalesce(text_size::text, 'device') || ' ' || paper::text from public.reading_settings),

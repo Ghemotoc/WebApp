@@ -1593,17 +1593,29 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   pointer-events: none;
 }
 
-/* Paragraph comments on the reader (S1-E6-06; the simplified design, bundle CALM-5, handover
-   Step 4, points 1 to 3; boards New-Reader and New-PhoneReader). The marker sits over the
-   paragraph's edge, so the text keeps the whole column and never moves when the counts arrive:
-   below 1024 px a small 28 px white pill at the paragraph's top right corner with a 44 px touch
-   area (::after), from 1024 px the comment mark and the number in the accent colour in the
-   paper's right margin, beside the first line (Robert, 24 Nov 2026; CALM-5 had the left). A paragraph without comments keeps a quiet plus in
-   the same place. The open paragraph is tinted with a 9% wash of the thread colour. On a narrow
+/* Paragraph notes on the reader (S1-E6-06; boards B02, B03 and B05 of the website new look,
+   kit `.para` and `.cnt`, NEWLOOK-5b). Each paragraph keeps room at its end for the count
+   (--reading-marker-room: 64 px from 1024 px, as drawn; 52 px below), and the count sits in
+   that room beside the paragraph's first line, so the text never moves when the counts arrive.
+   The count is a speech bubble, 32 px tall (28 px under 1024 px), at least 44 px wide, the box
+   colour with the heading colour's number in Inter 600 13 px; the board's 4 px corner at the
+   bottom start becomes 6 px, the nearest corner the look check allows (docs/board-fixes.md).
+   Open, it takes the raspberry with white words, and the paragraph is tinted with a 9% wash
+   of the thread colour. A paragraph without notes keeps a quiet plus in the same place, out of
+   sight on a wide screen until the paragraph is pointed at or the plus has focus. On a narrow
    screen the paragraph scrolls to just under the chapter bar before its sheet opens
    (scroll-margin-top). */
+:root {
+  --reading-marker-room: 52px;
+}
+@media (min-width: 1024px) {
+  :root {
+    --reading-marker-room: 64px;
+  }
+}
 .tmc-chapter-text .tmc-paragraph-row {
   position: relative;
+  padding-inline-end: var(--reading-marker-room);
   scroll-margin-top: 84px;
 }
 .tmc-chapter-text .tmc-paragraph-row > p {
@@ -1617,70 +1629,70 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 .tmc-paragraph-row--open > p {
   border-radius: 4px;
   background: color-mix(in srgb, var(--thread) 9%, transparent);
-  box-shadow: 0 0 0 10px color-mix(in srgb, var(--thread) 9%, transparent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--thread) 9%, transparent);
 }
 .tmc-paragraph-marker {
   position: absolute;
-  top: -18px;
-  inset-inline-end: -14px;
+  top: 0;
+  inset-inline-end: 0;
   display: inline-flex;
   height: 28px;
-  min-width: 28px;
+  min-width: 40px;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 0 9px;
+  padding: 0 8px;
   border: 0;
-  border-radius: 999px;
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
+  border-radius: 16px;
+  border-end-start-radius: 6px;
+  background: var(--surface-box);
   color: var(--heading);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: normal;
   cursor: pointer;
 }
-/* The 44 px touch area round the 28 px pill (WCAG 2.5.8 asks for 24 px; DoD asks for 44). */
+/* The 44 px touch area round the 28 px bubble (WCAG 2.5.8 asks for 24 px; DoD asks for 44). */
 .tmc-paragraph-marker::after {
   content: '';
   position: absolute;
-  inset: -8px -4px;
+  inset: -8px -2px;
 }
 .tmc-paragraph-marker--add {
-  padding: 0 7px;
   color: var(--meta);
   opacity: 0.75;
 }
 .tmc-paragraph-marker[aria-expanded='true'] {
-  background: var(--tint);
-  color: var(--heading);
+  background: var(--plum-to);
+  color: var(--on-plum);
   opacity: 1;
+}
+/* The writer answered in this thread (kit .cnt .wa): a 6 px raspberry dot after the number,
+   white while the bubble is open. */
+.tmc-paragraph-marker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--plum-to);
+}
+.tmc-paragraph-marker[aria-expanded='true'] .tmc-paragraph-marker-dot {
+  background: var(--on-plum);
 }
 @media (min-width: 1024px) {
   .tmc-paragraph-marker {
-    top: calc((var(--reading-line-height, 1.7) * var(--reading-font-size, 20px) - 32px) / 2);
-    /* Robert, 24 Nov 2026: in the right margin, not the left. The end side, so a right-to-left
-       story (RTL-1) has it in the left margin, mirrored with its text. */
-    inset-inline-end: -60px;
+    top: 2px;
     height: 32px;
     min-width: 44px;
-    padding: 0 8px;
-    background: none;
-    box-shadow: none;
-    color: var(--accent);
+    padding: 0 10px;
     font-size: 13px;
   }
   .tmc-paragraph-marker::after {
     inset: -6px 0;
   }
-  .tmc-paragraph-marker:hover {
-    background: var(--tint);
-  }
   /* The plus stays out of the way until the paragraph is pointed at or the plus has focus. */
   .tmc-paragraph-marker--add {
-    color: var(--meta);
     opacity: 0;
   }
   .tmc-paragraph-row:hover > .tmc-paragraph-marker--add,
@@ -1755,15 +1767,14 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 .tmc-chapter-text--reader[dir='rtl'] {
   letter-spacing: 0;
 }
-/* The reading paper (S1-E4-02; liquid glass look from bundle G7d, board WebReaderV1; Paper from
-   BOOKS B04, board B04-ReaderSettings): the whole chapter, title to Like, sits on one rounded
-   sheet of paper with a soft shadow. Sepia, the default, is the story paper (#FFFBF2 by day; the
-   dark story paper with light text when the site is at night), Black reuses the night tokens
-   (data-theme="night" on the same box) on the dark paper, and White (#FFFFFF) and Grey (#EDEDED)
-   set their own sheet by day only (DESIGN, 24 Nov 2026), so Night mode and high contrast still
-   turn every paper dark or plain. --reading-page-pad is the side
-   padding, which ChapterReaderPage adds to the text column's width so the line length stays the
-   reader's choice. */
+/* The reading paper (S1-E4-02; Paper from BOOKS B04; the website new look, boards B02, B04 and
+   B18, NEWLOOK-5b). White, the board's choice, is no sheet at all: the chapter sits on the page
+   as drawn, with no padding, corner or shadow, by day and at night. Sepia (the story paper,
+   #FFFBF2 by day), Grey (#EDEDED by day) and Black (the night tokens on the dark paper, set by
+   data-theme="night" on the same box) are a flat sheet of their colour with the box corner
+   (16 px) and no shadow, as every box in the new look; Night mode and high contrast still turn
+   them dark or plain. --reading-page-pad is the sheet's side padding, which ReadingPaper adds to
+   the text column's width so the line length stays the reader's choice. */
 /* .tmc-reading-width: a box above the paper as wide as the paper (the note after "Read in",
    BOOKS B07), so it shares the paper's side padding variable at every width. */
 .tmc-reading-page,
@@ -1771,11 +1782,10 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   --reading-page-pad: 20px;
 }
 .tmc-reading-page {
-  padding: 24px var(--reading-page-pad) 28px;
-  border-radius: 32px;
+  padding: 24px var(--reading-page-pad) 24px;
+  border-radius: 16px;
   background: var(--paper);
   color: var(--ink);
-  box-shadow: var(--shadow-card);
 }
 @media (min-width: 600px) {
   .tmc-reading-page,
@@ -1790,12 +1800,21 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 @media (min-width: 1024px) {
   .tmc-reading-page,
   .tmc-reading-width {
-    --reading-page-pad: 64px;
+    --reading-page-pad: 56px;
   }
   .tmc-reading-page {
     padding-top: 56px;
     padding-bottom: 56px;
   }
+}
+.tmc-reading-page.tmc-reading-page--white,
+.tmc-reading-width:has(+ .tmc-reading-page--white) {
+  --reading-page-pad: 0px;
+}
+.tmc-reading-page.tmc-reading-page--white {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
 }
 .tmc-reading-page--paper,
 .tmc-reading-page--sepia,
@@ -1980,17 +1999,16 @@ html:has(.tmc-chapter-bar) {
 :root[data-theme='night'] .tmc-reader-sheet::backdrop {
   background: rgb(0 0 0 / 0.5);
 }
-/* On phones the paper fills the screen's width (handover Step 3, phones; board New-PhoneReader):
-   it reaches past the page column's side space to both edges, with square corners and no shadow,
-   so only its top and bottom show the page colour. 24 px inside, as on the board. */
+/* On phones a coloured paper (Sepia, Grey, Black) fills the screen's width (handover Step 3,
+   phones): it reaches past the page column's side space to both edges, with square corners, so
+   only its top and bottom show the page colour, 24 px inside. White has no sheet to stretch. */
 @media (max-width: 599px) {
-  .tmc-reading-page {
+  .tmc-reading-page:not(.tmc-reading-page--white) {
     --reading-page-pad: 24px;
     margin-inline: calc(-1 * var(--page-column-side));
     width: auto;
     max-width: none !important;
     border-radius: 0;
-    box-shadow: none;
   }
 }
 /* Two classes, so this also beats the quote and list margins above. */

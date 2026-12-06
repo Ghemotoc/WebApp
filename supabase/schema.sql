@@ -927,7 +927,7 @@ CREATE TYPE "public"."reading_paper" AS ENUM (
 ALTER TYPE "public"."reading_paper" OWNER TO "postgres";
 
 
-COMMENT ON TYPE "public"."reading_paper" IS 'The colour of the paper the chapter is read on: white, sepia (the story paper, the default), grey or black (BOOKS B04).';
+COMMENT ON TYPE "public"."reading_paper" IS 'The colour of the paper the chapter is read on: white (the default), sepia (the story paper), grey or black (BOOKS B04; NEWLOOK-5b).';
 
 
 
@@ -19362,6 +19362,26 @@ ALTER FUNCTION "public"."chapter_publish_now"("chapter" "public"."chapters") OWN
 
 
 COMMENT ON FUNCTION "public"."chapter_publish_now"("chapter" "public"."chapters") IS 'Internal: puts a chapter live, stamps the story, writes a revision and queues chapter_published with the writer''s Tell followers choice (S1-E3-03, board D06).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."chapter_readers_reached_end"("target_chapter_id" "uuid") RETURNS integer
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case when total >= 5 then total end
+  from (
+    select coalesce(sum(finishes.total), 0)::integer as total
+    from public.chapter_finishes as finishes
+    where finishes.chapter_id = target_chapter_id
+  ) as summed;
+$$;
+
+
+ALTER FUNCTION "public"."chapter_readers_reached_end"("target_chapter_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."chapter_readers_reached_end"("target_chapter_id" "uuid") IS 'Internal: readers who finished a chapter, or null under 5 (NEWLOOK-5b).';
 
 
 
@@ -41665,7 +41685,8 @@ begin
   select * into story from public.stories where stories.id = chapter.story_id;
   if not story.comments_enabled then
     return jsonb_build_object('comments_enabled', false, 'paragraphs', '[]'::jsonb, 'earlier', 0,
-      'parts', '[]'::jsonb);
+      'parts', '[]'::jsonb, 'answered', '[]'::jsonb, 'chapter_comments', 0,
+      'readers_reached_end', public.chapter_readers_reached_end(chapter.id));
   end if;
   -- Step 2: each comment the caller may read, placed on the paragraph it shows on today.
   with shown as (
@@ -41676,7 +41697,8 @@ begin
       and public.comment_is_shown_to_caller(comments)
   ),
   placed as (
-    select public.paragraph_now(chapter.published_body, shown.paragraph_key, shown.paragraph_number) as block
+    select public.paragraph_now(chapter.published_body, shown.paragraph_key, shown.paragraph_number) as block,
+           shown.user_id = story.user_id as is_writer
     from shown
   ),
   counted as (
@@ -41692,7 +41714,8 @@ begin
     where shown.quote_text is not null and public.quote_still_there(chapter.published_body, shown)
     group by 1, 2, 3, 4, 5
   )
-  -- Step 4: the counts by paragraph, the earlier-version ones, the parts and, during a pause
+  -- Step 4: the counts by paragraph, the earlier-version ones, the parts, the paragraphs the
+  -- writer answered on, the chapter's own comments, the readers at the end and, during a pause
   -- (CALM-8), its end.
   select jsonb_build_object(
     'comments_enabled', true,
@@ -41703,7 +41726,14 @@ begin
                          'start_offset', parts.start_offset, 'end_offset', parts.end_offset,
                          'quote', parts.quote, 'count', parts.total)
                          order by parts.block, parts.start_offset, parts.end_block, parts.end_offset)
-                       from parts), '[]'::jsonb))
+                       from parts), '[]'::jsonb),
+    'answered', coalesce((select jsonb_agg(distinct placed.block order by placed.block)
+                          from placed where placed.block is not null and placed.is_writer), '[]'::jsonb),
+    'chapter_comments', (select count(*)::integer from public.comments
+                         where comments.chapter_id = chapter.id
+                           and comments.paragraph_key is null
+                           and public.comment_is_shown_to_caller(comments)),
+    'readers_reached_end', public.chapter_readers_reached_end(chapter.id))
     || public.comment_pause_json(story)
   into answer;
   return answer;
@@ -41714,7 +41744,7 @@ $$;
 ALTER FUNCTION "public"."paragraph_comment_counts"("story_slug" "text", "chapter_code" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."paragraph_comment_counts"("story_slug" "text", "chapter_code" "text") IS 'How many comments each paragraph has, how many are on an earlier version, and the chosen words with their counts; never a user ID (S1-E6-06, READER-SELECT).';
+COMMENT ON FUNCTION "public"."paragraph_comment_counts"("story_slug" "text", "chapter_code" "text") IS 'How many comments each paragraph has, how many are on an earlier version, the chosen words with their counts, the paragraphs the writer answered on, the chapter''s own comments and the readers who reached the end; never a user ID (S1-E6-06, READER-SELECT, NEWLOOK-5b).';
 
 
 
@@ -51248,13 +51278,13 @@ begin
   if caller is null then
     raise exception 'Log in to save your reading settings.' using errcode = '42501';
   end if;
-  -- Step 2: one row per reader, replaced as a whole. A null paper falls back to Sepia and a null
+  -- Step 2: one row per reader, replaced as a whole. A null paper falls back to White and a null
   -- side panel to shown, the defaults; the column's check refuses any time_left other than
   -- 'bar' or 'page'.
   insert into public.reading_settings (user_id, font, text_size, line_spacing, line_width, paper,
     night_by_clock, night_from, night_until, reading_ruler, time_left, side_panel)
   values (caller, wanted_font, wanted_text_size, wanted_line_spacing, wanted_line_width,
-    coalesce(wanted_paper, 'sepia'), coalesce(wanted_night_by_clock, false), wanted_night_from,
+    coalesce(wanted_paper, 'white'), coalesce(wanted_night_by_clock, false), wanted_night_from,
     wanted_night_until, coalesce(wanted_reading_ruler, false), coalesce(wanted_time_left, 'bar'),
     coalesce(wanted_side_panel, true))
   on conflict (user_id) do update
@@ -69266,7 +69296,7 @@ CREATE TABLE IF NOT EXISTS "public"."reading_settings" (
     "night_until" time without time zone,
     "reading_ruler" boolean DEFAULT false NOT NULL,
     "time_left" "text" DEFAULT 'bar'::"text" NOT NULL,
-    "paper" "public"."reading_paper" DEFAULT 'sepia'::"public"."reading_paper" NOT NULL,
+    "paper" "public"."reading_paper" DEFAULT 'white'::"public"."reading_paper" NOT NULL,
     "side_panel" boolean DEFAULT true NOT NULL,
     CONSTRAINT "reading_settings_text_size_check" CHECK ((("text_size" >= 14) AND ("text_size" <= 28))),
     CONSTRAINT "reading_settings_time_left_choice" CHECK (("time_left" = ANY (ARRAY['bar'::"text", 'page'::"text"])))
@@ -82340,6 +82370,10 @@ REVOKE ALL ON FUNCTION "public"."chapter_positions"("target_story_id" "uuid") FR
 
 
 REVOKE ALL ON FUNCTION "public"."chapter_publish_now"("chapter" "public"."chapters") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."chapter_readers_reached_end"("target_chapter_id" "uuid") FROM PUBLIC;
 
 
 

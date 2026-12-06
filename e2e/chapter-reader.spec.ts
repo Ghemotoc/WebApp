@@ -3,8 +3,9 @@
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - from the story page a reader opens a chapter: "Chapter 1" (no "of 2" while no chapter is marked last, CALM-6), the title as the H1, "by
- *   <pen name> · <date> · n min read", the text as real HTML paragraphs in the story's language;
+ * - from the story page a reader opens a chapter: "Chapter 1" (no "of 2" while no chapter is marked
+ *   last, CALM-6) over the title as the H1 with no byline (board B02, NEWLOOK-5b), the text as
+ *   real HTML paragraphs in the story's language;
  *   "Next: chapter 2" at the chapter's end, the chapter navigation's Previous (named for its
  *   chapter) and the chapter bar's Back move between chapters and back to the story (CALM-5); a
  *   draft between them is skipped; the last chapter ends with "That's the latest chapter so far.";
@@ -113,15 +114,11 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     await page.getByRole('link', { name: 'Caietele bunicii' }).click();
     await expect(page).toHaveURL(`/s/${slug}/readera1`);
 
-    // The header: the place, the title as H1, the meta line.
+    // The header (board B02, NEWLOOK-5b): the place over the title as H1, and no byline: the
+    // minutes are in the reader's bar and the writer in About this story at the chapter's end.
     await expect(page.locator('header').getByText('Chapter 1', { exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { level: 1, name: 'Caietele bunicii' })).toBeVisible();
-    await expect(page.getByText('by Lia Scrie · 9 Oct 2026 · 3 min read')).toBeVisible();
-    // The pen name opens the writer's profile (WIDE-5).
-    await expect(page.locator('header').getByRole('link', { name: 'Lia Scrie' })).toHaveAttribute(
-      'href',
-      /^\/u\/[^/]+$/,
-    );
+    await expect(page.getByText('by Lia Scrie · 9 Oct 2026 · 3 min read')).toHaveCount(0);
 
     // The text is real HTML, in the story's language.
     const text = page.locator('.tmc-chapter-text');
@@ -152,13 +149,13 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     await expect(page).toHaveURL(`/s/${slug}`);
   });
 
-  test('the chapter ends with one row: Like and Comment on the left, Next on the right (WIDE-6)', async ({
+  test('the chapter ends with one row: Like and Chapter comments on the left, Next on the right (WIDE-6, B02)', async ({
     browser,
   }) => {
     const page = await openAsPersona(browser, 'teacher', `/s/${slug}/readera1`);
-    const comment = page.getByRole('button', { name: 'Comment on the chapter' });
+    const comment = page.getByRole('button', { name: /^Chapter comments/ });
     const next = page.getByRole('link', { name: 'Next: chapter 2' });
-    // Wide: one row, Comment on the left of Next and level with it.
+    // Wide: one row, Chapter comments on the left of Next and level with it.
     await page.setViewportSize({ width: 1440, height: 900 });
     await next.scrollIntoViewIfNeeded();
     const commentBox = await boxOf(comment);

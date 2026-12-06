@@ -29,12 +29,12 @@ export interface ReadingPage {
 }
 
 /**
- * The box for a paper (BOOKS B04, board B04-ReaderSettings; colours from DESIGN, 24 Nov 2026):
- * every paper is a rounded sheet (index.css, tmc-reading-page). Sepia is the story paper
- * (#FFFBF2), White and Grey their own sheets (#FFFFFF, #EDEDED) with the paper ink, and Black the
- * story paper inside the night tokens, so it is the dark paper (#1A1A1C) with light text. With the
- * site's Night mode on, White, Sepia and Grey turn dark too ("Turns the whole page dark, paper
- * included"), because their own colours apply by day only.
+ * The box for a paper (BOOKS B04, board B04-ReaderSettings; colours from DESIGN, 24 Nov 2026;
+ * NEWLOOK-5b): White is no sheet, the chapter sits on the page (boards B02 and B18); Sepia is the
+ * story paper (#FFFBF2) and Grey its own sheet (#EDEDED), each a flat rounded box
+ * (index.css, tmc-reading-page), and Black the story paper inside the night tokens, so it is the
+ * dark paper with light text. With the site's Night mode on, Sepia and Grey turn dark too
+ * ("Turns the whole page dark, paper included"), because their own colours apply by day only.
  *
  * @param paper - the chapter's paper
  * @returns the class and the data-theme value

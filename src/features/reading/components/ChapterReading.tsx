@@ -360,14 +360,15 @@ type ReadingTrack = ReturnType<typeof useReadingTrack>;
  */
 function PaperWithText(props: {
   chapter: ReaderChapter;
+  story: StoryPageData | null;
   spot: SpotRange | null;
   look: ReadingLook;
   track: ReadingTrack;
 }) {
-  const { chapter, spot, look, track } = props;
+  const { chapter, story, spot, look, track } = props;
   const sharedChapter = useMemo(() => toSharedChapter(chapter), [chapter]);
   return (
-    <ReadingPaper look={look} chapter={chapter}>
+    <ReadingPaper look={look} chapter={chapter} story={story}>
       {chapter.body !== null && (
         <SharedChapterContext.Provider value={sharedChapter}>
           <ChapterTextBlock
@@ -492,7 +493,13 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
       <ParagraphCommentsContext.Provider value={tools.paragraphComments}>
         <ReaderRow side={side} railContext={railContext}>
           <AfterLanguageSwitch chapter={chapter} look={look} />
-          <PaperWithText chapter={chapter} spot={props.spot} look={look} track={screen.track} />
+          <PaperWithText
+            chapter={chapter}
+            story={story}
+            spot={props.spot}
+            look={look}
+            track={screen.track}
+          />
           {hasText && <UnderThePaper chapter={chapter} story={story} hasPainted={hasPainted} />}
         </ReaderRow>
       </ParagraphCommentsContext.Provider>

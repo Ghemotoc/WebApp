@@ -3,17 +3,15 @@
  * the simplified design, bundle CALM-5, design handover Step 4, "Comments on a paragraph",
  * points 1 to 3; boards New-Reader and New-PhoneReader).
  *
- * Where it sits (index.css, .tmc-paragraph-marker):
- *   - from 1024 px in the paper's right margin, beside the paragraph's first line (Robert,
- *     24 Nov 2026; CALM-5 had the left): the comment mark and the number in the accent colour,
- *     with no border;
- *   - below 1024 px at the paragraph's top right corner, as a small 28 px white pill with a soft
- *     shadow, as in the app today, with a 44 px touch area round it.
- * Open, it takes the tint (aria-expanded) and the paragraph is tinted too (a 9% wash of the
- * thread colour, .tmc-paragraph-row--open). On a narrow screen, opening first scrolls the
+ * Where it sits (index.css, .tmc-paragraph-marker; boards B02 and B05, kit `.cnt`, NEWLOOK-5b):
+ * in the room each paragraph keeps at its end, beside the first line (on the right, Robert,
+ * 24 Nov 2026), as a speech bubble with the number: 32 px from 1024 px, 28 px below, with a
+ * 44 px touch area round it. Open, it takes the raspberry (aria-expanded) and the paragraph is
+ * tinted (a 9% wash of the thread colour, .tmc-paragraph-row--open). On a narrow screen, opening first scrolls the
  * paragraph to just under the chapter bar, so it stays in sight above the sheet.
  * A paragraph without comments keeps a quiet plus in the same place, named "Comment on this
- * paragraph", so anyone can start a thread. While the writer has paused new comments (bundle
+ * paragraph", so anyone can start a thread. A raspberry dot after the number says the writer
+ * answered in the thread (boards B02 and B06; its name adds "the writer answered"). While the writer has paused new comments (bundle
  * CALM-8), a count still opens its thread for reading, but a paragraph without comments has
  * nothing to open. Its name says the count ("3 comments on this paragraph").
  * READER-SELECT (boards B13 and B14): the count is the total for the stanza, parts included,
@@ -36,7 +34,6 @@ import { ParagraphCommentsContext, type ParagraphComments } from '../lib/paragra
 
 import { LazyParagraphThread } from './LazyParagraphThread';
 import { PartButtons } from './PartButtons';
-import { CommentIcon } from './ReaderIcons';
 
 /** How many words of the paragraph the thread's head shows before the ellipsis. */
 const OPENING_WORD_COUNT = 14;
@@ -101,6 +98,8 @@ interface MarkerButtonProps {
   buttonRef: RefObject<HTMLButtonElement | null>;
   /** The paragraph's comments. */
   count: number;
+  /** The writer has a note in this paragraph's thread (the bubble's dot, boards B02 and B06). */
+  isAnswered: boolean;
   isOpen: boolean;
   /** The open thread's element ID, which aria-controls names. */
   threadId: string;
@@ -112,12 +111,15 @@ interface MarkerButtonProps {
  *
  * @returns the button
  */
-function MarkerButton({ buttonRef, count, isOpen, threadId, onClick }: MarkerButtonProps) {
+function MarkerButton(props: MarkerButtonProps) {
+  const { buttonRef, count, isAnswered, isOpen, threadId, onClick } = props;
   const { t } = useTranslation('reading');
-  const name =
-    count === 0
-      ? t('reader.paragraphComments.add')
-      : t('reader.paragraphComments.count', { count });
+  // The name says the count, and that the writer answered when the dot shows.
+  let name = t('reader.paragraphComments.add');
+  if (count > 0) name = t('reader.paragraphComments.count', { count });
+  if (count > 0 && isAnswered) {
+    name = t('reader.paragraphComments.writerAnswered', { name });
+  }
   return (
     <button
       ref={buttonRef}
@@ -128,8 +130,8 @@ function MarkerButton({ buttonRef, count, isOpen, threadId, onClick }: MarkerBut
       onClick={onClick}
       className={cn('tmc-paragraph-marker', count === 0 && 'tmc-paragraph-marker--add')}
     >
-      <CommentIcon size={14} />
       {count === 0 ? <PlusIcon /> : <span aria-hidden="true">{count}</span>}
+      {count > 0 && isAnswered && <span aria-hidden="true" className="tmc-paragraph-marker-dot" />}
     </button>
   );
 }
@@ -187,6 +189,7 @@ export function ParagraphCommentMarker({ block }: { block: number }) {
       <MarkerButton
         buttonRef={buttonRef}
         count={count}
+        isAnswered={comments.counts.answeredBlocks.includes(block)}
         isOpen={isOpen}
         threadId={threadId}
         onClick={toggle}

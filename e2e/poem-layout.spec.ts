@@ -9,7 +9,7 @@
  *    level-3 heading;
  * 2. "This poem" beside the paper: Centre saves the alignment, and the panel and the paper's foot
  *    count the lines and stanzas;
- * 3. a reader sees " · Poem" in the eyebrow, a centred poem in the middle with its indents left
+ * 3. a reader sees " · a poem" on the place line (board B17; NEWLOOK-5b's wording), a centred poem in the middle with its indents left
  *    out, and the poem title in Literata 600 22/30;
  * 4. the editor passes axe at 390, 768 and 1440 px, light and night, ro and en, and the look
  *    check by day and at night.
@@ -137,7 +137,7 @@ test.describe('poem layout (LAYOUTS-4)', () => {
     await page.context().close();
   });
 
-  test('a reader sees the poem centred, its title and " · Poem" in the eyebrow', async ({
+  test('a reader sees the poem centred, its title and " · a poem" on the place line', async ({
     browser,
   }) => {
     runSql(`update public.chapters set status = 'published', published_title = draft_title,
@@ -146,7 +146,7 @@ test.describe('poem layout (LAYOUTS-4)', () => {
     runSql(`update public.stories set first_published_at = coalesce(first_published_at, now()),
         last_chapter_published_at = now() where id = '${storyId}';`);
     const page = await openAsPersona(browser, 'teacher', `/s/${slug}/${code}`);
-    await expect(page.getByText(/· Poem$/).first()).toBeVisible();
+    await expect(page.getByText(/· a poem$/).first()).toBeVisible();
 
     // Criterion 3: centred lines, the indent left out, and the title in the board's type.
     const lines = page.locator('.tmc-poem--centre .tmc-poem-line');

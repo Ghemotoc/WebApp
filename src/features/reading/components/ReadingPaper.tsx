@@ -1,13 +1,13 @@
 /**
- * ReadingPaper: the sheet of paper a chapter sits on, and the text on it (story S1-E4-01a; bundle
- * G7d; the simplified design, bundle CALM-5, design handover Step 3; boards New-Reader and
- * New-PhoneReader).
+ * ReadingPaper: the paper a chapter sits on, and the text on it (story S1-E4-01a; boards B02,
+ * B04 and B18 of the website new look, NEWLOOK-5b).
  *
  * The paper takes the theme's colours (useReadingLook), the reader's text variables and the text
- * column's width plus its side padding, so the line length stays the reader's choice. On it the
- * chapter's <article>: ChapterReaderHeader, the text (ChapterTextBlock) and, once there is text,
- * ChapterEnd. On phones (under 600 px) the paper fills the width of the screen, with the page
- * colour showing only above and below it (index.css, .tmc-reading-page).
+ * column's width plus the paragraphs' room for their note counts (--reading-marker-room) and the
+ * sheet's side padding, so the line length stays the reader's choice. White, the boards' paper,
+ * is no sheet: the chapter sits straight on the page; Sepia, Grey and Black are a flat 16 px box
+ * of their colour (index.css, .tmc-reading-page). On it the chapter's <article>:
+ * ChapterReaderHeader, the text (ChapterTextBlock) and, once there is text, ChapterEnd.
  * ChapterTextBlock draws the text as real HTML (ProtectedChapterText: right-click and copy off,
  * S1-E4-06a), with a paragraph comment marker beside each paragraph (S1-E6-06), the reading
  * ruler for a reader who turned it on (IDEAS-1 part a) and, above the text, the shared passage's
@@ -21,6 +21,7 @@ import type { SpotRange } from '@/lib/chapter-blocks';
 import { cn } from '@/lib/utils';
 
 import type { ReaderChapter } from '../api/chapter';
+import type { StoryPageData } from '../api/storyPage';
 import type { useReadingLook } from '../hooks/useReadingLook';
 
 import { ChapterEnd } from './ChapterEnd';
@@ -92,6 +93,8 @@ export function AboveText(props: AboveTextProps) {
 interface ReadingPaperProps {
   look: ReadingLook;
   chapter: ReaderChapter;
+  /** The story page's facts, or null while they load (ChapterEnd's line names the next chapter). */
+  story: StoryPageData | null;
   children: ReactNode;
 }
 
@@ -100,10 +103,10 @@ interface ReadingPaperProps {
  *
  * @returns the paper
  */
-export function ReadingPaper({ look, chapter, children }: ReadingPaperProps) {
+export function ReadingPaper({ look, chapter, story, children }: ReadingPaperProps) {
   const paperStyle = {
     ...look.textVariables,
-    maxWidth: `calc(${look.columnWidth}px + 2 * var(--reading-page-pad))`,
+    maxWidth: `calc(${look.columnWidth}px + var(--reading-marker-room) + 2 * var(--reading-page-pad))`,
   };
   return (
     <div
@@ -115,11 +118,11 @@ export function ReadingPaper({ look, chapter, children }: ReadingPaperProps) {
       <article
         aria-labelledby="chapter-title"
         className="mx-auto w-full"
-        style={{ maxWidth: look.columnWidth }}
+        style={{ maxWidth: `calc(${look.columnWidth}px + var(--reading-marker-room))` }}
       >
         <ChapterReaderHeader chapter={chapter} />
         {children}
-        {chapter.body !== null && <ChapterEnd chapter={chapter} />}
+        {chapter.body !== null && <ChapterEnd chapter={chapter} story={story} />}
       </article>
     </div>
   );

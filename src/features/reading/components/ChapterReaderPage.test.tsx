@@ -206,27 +206,30 @@ describe('a chapter that isn’t in the chosen language yet', () => {
   });
 });
 
-describe('the date beside the writer (AUDIT-4)', () => {
+describe('the line under the title (board B02, NEWLOOK-5b; Q10; AUDIT-4)', () => {
   beforeEach(() => {
     slots = [];
   });
 
-  it('shows the publish date beside a member writer', () => {
+  it('draws no byline under the title: the bar holds the minutes', () => {
     chapter = publishedChapter;
     renderReader();
-    const metaLine = document.querySelector('#chapter-title + p');
-    expect(metaLine?.textContent).toMatch(/2026/);
+    expect(document.querySelector('#chapter-title + p')).toBeNull();
   });
 
-  it('leaves the load date out on a classic, so it never reads as a publish date', () => {
+  it('says when a member writer edited the chapter after it came out', () => {
+    chapter = { ...publishedChapter, editedAt: '2026-11-01T09:00:00Z' };
+    renderReader();
+    expect(document.querySelector('#chapter-title + p')?.textContent).toMatch(/2026/);
+  });
+
+  it('leaves the load date out on a classic, so it never reads as an edit date', () => {
     chapter = {
       ...publishedChapter,
       story: { ...publishedChapter.story, isClassic: true },
       editedAt: '2026-11-01T09:00:00Z',
     };
     renderReader();
-    const metaLine = document.querySelector('#chapter-title + p');
-    expect(metaLine?.textContent).not.toMatch(/2026/);
-    expect(metaLine?.textContent).toMatch(/min/);
+    expect(document.querySelector('#chapter-title + p')).toBeNull();
   });
 });
