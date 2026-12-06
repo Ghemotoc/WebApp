@@ -19,7 +19,7 @@ import { LandingCovers } from './LandingCovers';
 
 /** Each card's top colour, how its picture sits and where its link goes (the board's links). */
 const cardLooks = [
-  { top: 'bg-card-pink items-end', address: '/discover/all/classics' },
+  { top: 'bg-card-pink items-end', address: '/classics' },
   { top: 'bg-card-sky items-center', address: '/help' },
   { top: 'bg-card-yellow items-center', address: '/class' },
 ] as const;

@@ -90,6 +90,12 @@
      band at the foot of a guide (board A14 .vband), the same lilac as the top bar. */
   --hero: #f6f2fa;
   --hero-line: #e6dcef;
+  /* The dark hero band at the top of the Classics page (NEWLOOK-4e; board A18 .clhero): Revolver
+     by day (the footer's band, so high contrast swaps it with the footer) with white words; the
+     night band (kit night --band) after dark. */
+  --hero-deep: var(--footer-band);
+  /* The passage card on that band (kit --paper by day, #1c1c20 at night, board A18 .clpass). */
+  --hero-card: #fffdf8;
   /* The "Report a bug" tab's words and edge (NEWLOOK-2, kit .bugtab). */
   --bug-tab-ink: #5b2a6e;
   --nav-glass: #f6f2fa;
@@ -377,6 +383,8 @@
   /* The hero box at night: the top bar's #141416 with the night line (kit night --hero). */
   --hero: #141416;
   --hero-line: #2a2a2f;
+  --hero-deep: #26262b;
+  --hero-card: #1c1c20;
   --bug-tab-ink: #d9b8e6;
   /* The box edge: a solid grey line (NIGHT-2). */
   --glass-border: #2a2a2f;
@@ -1550,6 +1558,8 @@
   --color-on-card: var(--on-card);
   --color-hero: var(--hero);
   --color-hero-line: var(--hero-line);
+  --color-hero-deep: var(--hero-deep);
+  --color-hero-card: var(--hero-card);
   --color-panel: var(--panel);
   --color-panel-border: var(--panel-border);
   --color-ink: var(--ink);

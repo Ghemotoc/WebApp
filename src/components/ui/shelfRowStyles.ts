@@ -17,3 +17,9 @@ export const rowGridClasses =
 /** The covers in view at each width: 2.3 on phones, 4 from 600 px and 5 from 1024 px. */
 export const coversInViewClasses =
   '[--per-page:2.3] [--gap:16px] min-[600px]:[--per-page:4] min-[600px]:[--gap:24px] min-[1024px]:[--per-page:5]';
+
+/**
+ * Six covers in view from 1200 px (board A18's `.srow.six`, the Classics page, NEWLOOK-4e); the
+ * same 2.3, 4 and 5 below that.
+ */
+export const sixCoversInViewClasses = `${coversInViewClasses} min-[1200px]:[--per-page:6]`;

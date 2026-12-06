@@ -132,7 +132,7 @@ describe('LandingStay', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(3);
     expect(screen.getByRole('link', { name: /Explore classics/ })).toHaveAttribute(
       'href',
-      '/discover/all/classics',
+      '/classics',
     );
     expect(screen.getByRole('link', { name: /How notes work/ })).toHaveAttribute('href', '/help');
     expect(screen.getByText('This line made me stop.')).toBeTruthy();

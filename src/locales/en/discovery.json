@@ -228,5 +228,53 @@
   "topicTags": {
     "top": "Tags in this genre",
     "related": "Related"
+  },
+  "classicsPage": {
+    "documentTitle": "Classics · {{productName}}",
+    "kicker": "Classics",
+    "title_one": "{{formatted}} book, free and complete",
+    "title_few": "{{formatted}} books, free and complete",
+    "title_other": "{{formatted}} books, free and complete",
+    "titleNoCount": "Books free and complete",
+    "lead": "Every word checked against its source. Each book names where it came from and its licence.",
+    "howLink": "How classics are chosen and checked",
+    "passageLabel": "A passage from the classics",
+    "readFromHere": "Read from here",
+    "readFromHereLabel": "Read from here: {{title}}",
+    "anotherPassage": "Another passage",
+    "languageGroup": "Language of the classics",
+    "language": {
+      "ro": "Romanian",
+      "en": "English",
+      "world": "World, translated"
+    },
+    "searchLink": "Search the classics",
+    "shelf": {
+      "ro": "Romanian classics",
+      "en": "English classics",
+      "world": "World classics",
+      "poems": "Poems",
+      "plays": "Plays",
+      "short": "Short and complete"
+    },
+    "steps": {
+      "heading": "How a classic gets here",
+      "found": {
+        "title": "Found in a public source",
+        "body": "Wikisource, Project Gutenberg or a national library, and only when the writer died in 1955 or earlier and the book came out before 1931."
+      },
+      "checked": {
+        "title": "Checked word for word",
+        "body": "Every line against the source. Only the layout changes: chapters, paragraphs and the reading look."
+      },
+      "credited": {
+        "title": "Credited",
+        "body": "Each book names its source and licence, with links. A few are hidden in countries where they are still under copyright."
+      }
+    },
+    "endTitle": "That’s every shelf",
+    "endMore": "More in",
+    "endSearch": "Search",
+    "endRest": "and on each genre page."
   }
 }

@@ -57,6 +57,8 @@ export interface DiscoverShelfProps {
    * shelf stays, so its controls stay where the reader left them (LOOK-3).
    */
   emptyNote?: string;
+  /** Six covers in view from 1200 px instead of five (the Classics page, board A18). */
+  coversPerRow?: 5 | 6;
 }
 
 /**
@@ -105,6 +107,7 @@ export function DiscoverShelf({
   emptyNote,
   cardLines,
   headerAction,
+  coversPerRow,
 }: DiscoverShelfProps) {
   const { t, i18n } = useDiscoveryTranslation();
   const { shelf } = useStoryShelf(request);
@@ -147,6 +150,7 @@ export function DiscoverShelf({
       toolbarPlacement={toolbarPlacement}
       anchorId={anchorId}
       headerAction={headerAction}
+      {...(coversPerRow === undefined ? {} : { coversPerRow })}
       items={storyItems(shelf.stories, cardLines, t, i18n.language)}
     />
   );
