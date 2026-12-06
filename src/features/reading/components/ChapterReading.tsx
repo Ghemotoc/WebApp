@@ -14,10 +14,11 @@
  * bottom sheet. Reading settings open at every width as a second bar under the chapter bar
  * (ReadingSettingsBar through ChapterBar's slot, board B04). The row's CSS is
  * `.tmc-reader-row` in styles/index.css.
- * The text column holds the paper (ReadingPaper), the chapter navigation (ChapterNavigation:
- * Previous, the dots and Next), after the latest chapter What next and the More by rows (StoryEnd,
- * BOOKS B06), About this story at the end of every chapter (ChapterEndAbout, WIDE-4), the 728 × 90
- * advert (position 1, never inside the text, S1-E4-01b), then the chapter's comments (S1-E6-01).
+ * The text column holds the paper (ReadingPaper), the 728 × 90 advert (position 1, never inside
+ * the text, S1-E4-01b; boards B02, B05 and B06 put it right after the chapter's end), the chapter
+ * navigation (ChapterNavigation: the previous chapter, the dots and the next), after the latest
+ * chapter What next and the More by rows (StoryEnd, BOOKS B06), About this story at the end of
+ * every chapter (ChapterEndAbout, WIDE-4), then the chapter's comments (S1-E6-01).
  * The boards draw no 300 × 250 box advert in the reader, so it has none (NEWLOOK-5b).
  * Contents (the chapter list, user story 2.2), Reading settings and a paragraph's comments are
  * closed by default and only one is open at a time (useReaderTools); Contents and Characters
@@ -26,7 +27,7 @@
  * Who uses it: ChapterReaderPage.
  * What it calls: useReadingProgress, useRecordRead → record_chapter_read(), useReadingMinutes,
  * useSavedPlace, useReadingLook, useReaderTools, useStoryPage → get_story_page() (the chapter
- * titles for the arrows and the facts in About this story), useIsWideReader. After a change of
+ * titles for the navigation and the facts in About this story), useIsWideReader. After a change of
  * language ("Read in", BOOKS B07) LanguageSwitchNote sits above the paper and brings back the
  * paragraph the reader was on.
  */
@@ -177,18 +178,6 @@ const ReadingTimeLeft = lazy(async () => {
 });
 
 /**
- * A chapter's title in the story, by its code, for the navigation arrows' names.
- *
- * @param story - the story page, or null while it loads
- * @param code - the chapter's code, or null at either end
- * @returns the title, or null when not known
- */
-function chapterTitle(story: StoryPageData | null, code: string | null): string | null {
-  if (story === null || code === null) return null;
-  return story.chapters.find((chapter) => chapter.code === code)?.title ?? null;
-}
-
-/**
  * What the chapter tells its adverts: the story and its language, never anything about the
  * reader (S1-E12-01).
  *
@@ -200,12 +189,12 @@ function adContextOf(chapter: ReaderChapter): AdPageContext {
 }
 
 /**
- * What follows the paper: the chapter navigation, the copy notice, the "Share quote" watcher, the
- * selection's Comment watcher (READER-SELECT), What
- * next after the latest chapter (BOOKS B06), the 728 × 90 advert (S1-E12-01) and the comments (S1-E6-01).
+ * What follows the paper: the 728 × 90 advert (S1-E12-01), the chapter navigation, the copy
+ * notice, the "Share quote" watcher, the selection's Comment watcher (READER-SELECT), What next
+ * after the latest chapter (BOOKS B06), About this story and the comments (S1-E6-01).
  *
  * The copy notice and the "Share quote" watcher listen for a copy or a selection from the first
- * paint, so a reader who selects at once is never missed. The navigation, the advert and the
+ * paint, so a reader who selects at once is never missed. The advert, the navigation and the
  * comments wait for `hasPainted` (useAfterFirstPaint), so the text paints first on a slow phone.
  *
  * @returns the parts in reading order
@@ -219,13 +208,17 @@ function UnderThePaper(props: {
   const sharedChapter = useMemo(() => toSharedChapter(chapter), [chapter]);
   return (
     <>
+      {/* Boards B02, B05 and B06: the 728 × 90 advert comes between the chapter's end and the
+          navigation (S1-E12-01). */}
       {hasPainted && (
-        <ChapterNavigation
-          chapter={chapter}
-          previousTitle={chapterTitle(story, chapter.previousCode)}
-          nextTitle={chapterTitle(story, chapter.nextCode)}
+        <PageAdSlot
+          pageKey="chapter"
+          position={1}
+          context={adContextOf(chapter)}
+          className="mx-auto mt-5 flex w-full max-w-[760px] justify-center"
         />
       )}
+      {hasPainted && <ChapterNavigation chapter={chapter} story={story} />}
       {/* The copy notice is for writers' stories only; a classic copies freely (CLASSIC-COPY). */}
       {!chapter.story.isClassic && <CopyNotice penName={chapter.story.writer.displayName} />}
       <QuoteShareWatcher chapter={sharedChapter} />
@@ -237,10 +230,10 @@ function UnderThePaper(props: {
 
 /**
  * After the latest chapter, What next and the rows (board B06-ReaderLast), then About this story
- * (WIDE-4, board B18: after the navigation, before the advert and the comments, fetched when
- * near), the 728 × 90 advert and the comments, drawn once the text has painted.
+ * (WIDE-4, boards B05 and B18: after the navigation, before the comments, fetched when near) and
+ * the comments, drawn once the text has painted.
  *
- * @returns what follows the latest chapter, About this story, the advert and the comments
+ * @returns what follows the latest chapter, About this story and the comments
  */
 function TheRestUnderThePaper(props: { chapter: ReaderChapter; story: StoryPageData | null }) {
   const { chapter, story } = props;
@@ -254,12 +247,6 @@ function TheRestUnderThePaper(props: { chapter: ReaderChapter; story: StoryPageD
         </div>
       )}
       <ChapterEndAboutWhenNear story={story} chapterTotal={chapter.total} />
-      <PageAdSlot
-        pageKey="chapter"
-        position={1}
-        context={adContextOf(chapter)}
-        className="mx-auto mt-8 flex w-full max-w-[760px] justify-center"
-      />
       <div className="mx-auto w-full max-w-[760px]">
         <ChapterComments address={{ storySlug: chapter.story.slug, chapterCode: chapter.code }} />
       </div>

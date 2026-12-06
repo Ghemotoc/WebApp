@@ -212,6 +212,10 @@
     "chapterBar": "Chapter",
     "backTo": "Back to {{story}}",
     "chapterNavigation": "Chapter navigation",
+    "navigation": {
+      "latest": "Latest",
+      "theEnd": "The end"
+    },
     "previousChapter": "Previous chapter",
     "previousChapterNamed": "Previous chapter: {{title}}",
     "nextChapter": "Next chapter",

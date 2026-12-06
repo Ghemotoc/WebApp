@@ -212,6 +212,10 @@
     "chapterBar": "Capitol",
     "backTo": "Înapoi la {{story}}",
     "chapterNavigation": "Navigare între capitole",
+    "navigation": {
+      "latest": "Cel mai nou",
+      "theEnd": "Sfârșit"
+    },
     "previousChapter": "Capitolul anterior",
     "previousChapterNamed": "Capitolul anterior: {{title}}",
     "nextChapter": "Capitolul următor",

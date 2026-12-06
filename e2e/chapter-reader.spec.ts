@@ -6,7 +6,7 @@
  * - from the story page a reader opens a chapter: "Chapter 1" (no "of 2" while no chapter is marked
  *   last, CALM-6) over the title as the H1 with no byline (board B02, NEWLOOK-5b), the text as
  *   real HTML paragraphs in the story's language;
- *   "Next: chapter 2" at the chapter's end, the chapter navigation's Previous (named for its
+ *   "Next: chapter 2" at the chapter's end, the chapter navigation's "‹ Chapter 1" (named for its
  *   chapter) and the chapter bar's Back move between chapters and back to the story (CALM-5); a
  *   draft between them is skipped; the last chapter ends with "That's the latest chapter so far.";
  * - Contents in the chapter bar lists the published chapters with this one marked, takes turns
@@ -127,21 +127,22 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     await expect(text.locator('strong')).toHaveText('notează');
     await expectNoDoodles(page);
 
-    // Next skips the draft; the first chapter has no Previous.
-    await expect(chapterNav(page).getByRole('link', { name: /^Previous chapter/ })).toHaveCount(0);
+    // Next skips the draft; the first chapter has no previous one, so the navigation holds only
+    // "Chapter 2 ›" (board B05, NEWLOOK-5b).
+    await expect(chapterNav(page).getByRole('link')).toHaveCount(1);
     await page.getByRole('link', { name: 'Next: chapter 2' }).click();
     await expect(page).toHaveURL(`/s/${slug}/readerc3`);
     await expect(page.locator('header').getByText('Chapter 2', { exact: true })).toBeVisible();
     // WIDE-6: no "End of chapter" line, only the row of Like, Comment and the way on.
     await expect(page.getByText(/^End of chapter/)).toHaveCount(0);
     await expect(page.getByText('That’s the latest chapter so far.')).toBeVisible();
-    await expect(chapterNav(page).getByRole('link', { name: /^Next chapter/ })).toHaveCount(0);
+    // The latest chapter so far: the navigation's right side says "Latest" (board B02).
+    await expect(chapterNav(page).getByText('Latest', { exact: true })).toBeVisible();
+    await expect(chapterNav(page).getByRole('link')).toHaveCount(1);
     await expect(chapterBar(page).getByRole('link', { name: /^Next chapter/ })).toHaveCount(0);
 
     // Previous, named for its chapter, and the bar's Back to the story.
-    await chapterNav(page)
-      .getByRole('link', { name: 'Previous chapter: Caietele bunicii' })
-      .click();
+    await chapterNav(page).getByRole('link', { name: 'Chapter 1: Caietele bunicii' }).click();
     await expect(page).toHaveURL(`/s/${slug}/readera1`);
     await chapterBar(page)
       .getByRole('link', { name: /^Back to / })
