@@ -70,13 +70,45 @@ export function chapterKindName(t: Translate, kind: ChapterKind): string {
  *
  * @param t - any namespace's translate function (the texts are read from common)
  * @param place - the chapter's kind and number among chapters
+ * @param unit - "poem" in a Poetry story: "Poem 3" (board B19); "chapter" when left out
  * @returns the heading in the interface language
  */
-export function chapterHeading(t: Translate, place: ChapterKindPlace): string {
+export function chapterHeading(
+  t: Translate,
+  place: ChapterKindPlace,
+  unit: ChapterUnit = 'chapter',
+): string {
   if (place.kind === 'chapter' && place.kindNumber !== null) {
-    return t('common:chapterKinds.numbered', { number: place.kindNumber });
+    return t('common:chapterKinds.numbered', { number: place.kindNumber, ...unitContext(unit) });
   }
   return chapterKindName(t, place.kind);
+}
+
+/**
+ * What a story's numbered parts are called: "poem" in a Poetry story (board B19: "Poems",
+ * "8 poems", "Continue: poem 3"), "chapter" everywhere else (NEWLOOK-5b).
+ */
+export type ChapterUnit = 'chapter' | 'poem';
+
+/**
+ * The unit a story's category gives its parts.
+ *
+ * @param categorySlug - the story's category ("poetry", "fiction" and so on)
+ * @returns "poem" for Poetry, else "chapter"
+ */
+export function chapterUnitOf(categorySlug: string): ChapterUnit {
+  return categorySlug === 'poetry' ? 'poem' : 'chapter';
+}
+
+/**
+ * The i18next context for a unit: a poem looks for the key's "_poem" form ("threadChapter_poem")
+ * and falls back to the plain key where a phrase has none; a chapter uses the plain key.
+ *
+ * @param unit - the unit
+ * @returns the options to spread into t() or chapterPhrase()'s extra values
+ */
+export function unitContext(unit: ChapterUnit): { context?: 'poem' } {
+  return unit === 'poem' ? { context: 'poem' } : {};
 }
 
 /** The two locale keys of a phrase that names a chapter mid-sentence ("Next: chapter 2"). */

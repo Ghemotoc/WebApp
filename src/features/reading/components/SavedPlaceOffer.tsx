@@ -17,8 +17,10 @@ import { useTranslation } from 'react-i18next';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
+import { unitContext } from '@/lib/chapter-kinds';
 import { wantsLessMotion } from '@/lib/motion';
 
+import { useReaderUnit } from '../lib/readerUnit';
 import { scrollTopForPlace } from '../lib/savedPlace';
 
 /**
@@ -53,6 +55,7 @@ export function SavedPlaceOffer({
   goesAtOnce?: boolean;
 }) {
   const { t } = useTranslation('reading');
+  const unit = useReaderUnit();
   const [isUsed, setIsUsed] = useState(false);
   // "You are here": go back at once, then drop "#resume" from the address.
   useEffect(() => {
@@ -73,7 +76,7 @@ export function SavedPlaceOffer({
       className="mb-6 flex items-center gap-3 rounded-field bg-hero py-2 pr-2 pl-4 text-ink"
     >
       <ActionIcon name="bookmark" size={20} className="shrink-0" />
-      <p className="m-0 min-w-0 flex-1 type-body">{t('reader.savedPlace', { percent })}</p>
+      <p className="m-0 min-w-0 flex-1 type-body">{t('reader.savedPlace', { percent, ...unitContext(unit) })}</p>
       <Button variant="secondary" size="small" className="shrink-0" onClick={goBack}>
         {t('reader.goToSavedPlace')}
       </Button>

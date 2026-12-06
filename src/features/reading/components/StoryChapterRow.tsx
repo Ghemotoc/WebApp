@@ -17,7 +17,7 @@ import { Link } from 'react-router';
 import { CheckIcon } from '@/components/icons/CheckIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import type { StoryPlace } from '@/features/library/api/library';
-import { chapterHeading, chapterPhrase } from '@/lib/chapter-kinds';
+import { chapterHeading, chapterPhrase, unitContext, type ChapterUnit } from '@/lib/chapter-kinds';
 import { languageOwnName } from '@/lib/language-names';
 
 import type { StoryPageChapter } from '../api/storyPage';
@@ -186,6 +186,8 @@ export interface ChapterFoldRowProps {
   /** True when the reader is past every chapter in it. */
   isRead: boolean;
   onOpen: () => void;
+  /** "poem" in a Poetry story: "Poems 4 to 12" (board B19). */
+  unit?: ChapterUnit;
 }
 
 /**
@@ -194,13 +196,14 @@ export interface ChapterFoldRowProps {
  *
  * @returns the list item
  */
-export function ChapterFoldRow({ from, to, count, isRead, onOpen }: ChapterFoldRowProps) {
+export function ChapterFoldRow(props: ChapterFoldRowProps) {
+  const { from, to, count, isRead, onOpen, unit = 'chapter' } = props;
   const { t } = useTranslation('reading');
   return (
     <li className={`${rowClass} text-ink-muted`}>
       <span className={numberClass} />
       <span className="min-w-0 flex-1">
-        {t('storyPage.foldRange', { from, to })}
+        {t('storyPage.foldRange', { from, to, ...unitContext(unit) })}
         {isRead && <small className="block type-meta">{t('storyPage.foldRead')}</small>}
       </span>
       <button

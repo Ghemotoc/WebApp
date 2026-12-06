@@ -45,6 +45,7 @@ import type { SpotRange } from '@/lib/chapter-blocks';
 import type { AdPageContext } from '@/schemas/ads';
 import { releaseForReader } from '@/lib/readerFirst';
 import { useMinWidth } from '@/lib/useMinWidth';
+import { chapterUnitOf } from '@/lib/chapter-kinds';
 
 import type { ReaderChapter } from '../api/chapter';
 import type { StoryPageData } from '../api/storyPage';
@@ -61,6 +62,7 @@ import { languageSwitchFrom } from '../lib/languageSwitchPlace';
 import { ParagraphCommentsContext } from '../lib/paragraphCommentsContext';
 import { minutesLeft } from '../lib/readingTimeLeft';
 import { toSharedChapter } from '../lib/toSharedChapter';
+import { ReaderUnitContext } from '../lib/readerUnit';
 
 import { ChapterBar } from './ChapterBar';
 import { chapterCharactersPanelId } from './ChapterCharactersControl';
@@ -519,7 +521,8 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
   const { aa, contents, characters } = useBarControls(chapter, tools);
   const railContext = useRailContext(chapter);
   return (
-    <>
+    // Board B19: a Poetry story's parts are poems ("Poem 3 of 8"), once the story's facts are in.
+    <ReaderUnitContext.Provider value={chapterUnitOf(story?.categorySlug ?? '')}>
       {/* A chapter not translated yet names the page itself (MissingTranslationNotice). */}
       {chapter.missingTranslation === null && (
         <title>
@@ -548,6 +551,6 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
           <ReadingTimeLeft minutesToRead={chapter.minutesToRead} progress={screen.track.progress} />
         </Suspense>
       )}
-    </>
+    </ReaderUnitContext.Provider>
   );
 }

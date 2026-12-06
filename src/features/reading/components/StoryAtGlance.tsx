@@ -18,6 +18,7 @@ import { useSession } from '@/features/auth/hooks/useSession';
 import { BlockDialog } from '@/features/people/components/BlockDialog';
 import { ReportButton } from '@/features/reporting/components/ReportButton';
 import { StoryShareButton } from '@/features/sharing/components/StoryShareButton';
+import { chapterUnitOf, unitContext } from '@/lib/chapter-kinds';
 import { formatLocalShortDate } from '@/lib/local-time';
 
 import type { StoryPageData } from '../api/storyPage';
@@ -48,7 +49,8 @@ function useUpdatesRow(story: StoryPageData): { label: string; value: string } |
     .filter((date): date is string => date !== null);
   const weekday = story.completionStatus === 'ongoing' ? updateWeekday(dates) : null;
   if (weekday !== null) {
-    return { label: t('storyPage.updatesLabel'), value: t(`storyPage.updatesOn.${weekday}`) };
+    const label = t('storyPage.updatesLabel', unitContext(chapterUnitOf(story.categorySlug)));
+    return { label, value: t(`storyPage.updatesOn.${weekday}`) };
   }
   if (story.lastChapterPublishedAt === null) return null;
   const date = formatLocalShortDate(new Date(story.lastChapterPublishedAt), i18n.language);
@@ -111,7 +113,7 @@ function GlanceNumbers({ story }: { story: StoryPageData }) {
   // A writer's story: Chapters, Reads, Likes and Updates; a classic: In the library, Reads,
   // Likes and Source (board B21).
   const first = classic?.first ?? {
-    label: t('storyPage.chaptersHeading'),
+    label: t('storyPage.chaptersHeading', unitContext(chapterUnitOf(story.categorySlug))),
     value: whole.format(published),
   };
   const last = classic === null ? updates : classic.last;

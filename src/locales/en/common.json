@@ -351,6 +351,7 @@
   },
   "chapterKinds": {
     "numbered": "Chapter {{number}}",
+    "numbered_poem": "Poem {{number}}",
     "names": {
       "chapter": "Chapter",
       "prologue": "Prologue",

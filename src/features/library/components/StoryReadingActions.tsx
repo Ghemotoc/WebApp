@@ -21,7 +21,7 @@ import { Link } from 'react-router';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
 import { Select } from '@/components/ui/Select';
-import { chapterPhrase } from '@/lib/chapter-kinds';
+import { chapterPhrase, unitContext, type ChapterUnit } from '@/lib/chapter-kinds';
 
 import { libraryShelves, type LibraryShelf } from '../api/library';
 import { useStoryLibraryState } from '../hooks/useStoryLibraryState';
@@ -90,6 +90,8 @@ export interface StoryReadButtonProps {
    * chapter 14" written out instead of "Continue".
    */
   isHero?: boolean;
+  /** "poem" in a Poetry story: "Continue: poem 3" (board B19); "chapter" when left out. */
+  unit?: ChapterUnit;
 }
 
 /**
@@ -103,6 +105,7 @@ export function StoryReadButton({
   isMain = true,
   storyTitle,
   isHero = false,
+  unit = 'chapter',
 }: StoryReadButtonProps) {
   const { t } = useLibraryTranslation();
   const { state } = useStoryLibraryState(storySlug);
@@ -123,10 +126,12 @@ export function StoryReadButton({
     );
   }
   // Step 2: anyone else carries on where they stopped; the name says which chapter.
-  const continueName = chapterPhrase(t, continueChapterPlace(place), {
-    numbered: 'continueChapter',
-    named: 'continueChapterNamed',
-  });
+  const continueName = chapterPhrase(
+    t,
+    continueChapterPlace(place),
+    { numbered: 'continueChapter', named: 'continueChapterNamed' },
+    unitContext(unit),
+  );
   return (
     <Link
       to={continueAddress(storySlug, place)}

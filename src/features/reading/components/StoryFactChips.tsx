@@ -20,6 +20,8 @@ import { listAddress, plainList } from '@/features/discovery/lib/listAddresses';
 
 import { InfoTooltip } from '@/components/ui/InfoTooltip';
 
+import { chapterUnitOf } from '@/lib/chapter-kinds';
+
 import type { StoryPageData } from '../api/storyPage';
 import { useMissingParts } from '../hooks/useMissingParts';
 
@@ -91,6 +93,10 @@ export function StoryFactChips({ story }: { story: StoryPageData }) {
           text={t(`storyPage.ratingTip.${rating}`)}
         />
       </li>
+      {/* Board B19: a Poetry story ends its facts with how many poems readers can open. */}
+      {chapterUnitOf(story.categorySlug) === 'poem' && (
+        <li className={factClassName}>{t('storyPage.poemCountFact', { count: have })}</li>
+      )}
       {missing.length > 0 && (
         <li className={factClassName}>
           {t('storyPage.partsInLibraryFact', { have, count: have + missing.length })}

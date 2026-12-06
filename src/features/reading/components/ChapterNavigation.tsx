@@ -27,6 +27,7 @@ import { cn } from '@/lib/utils';
 import type { ReaderChapter } from '../api/chapter';
 import type { StoryPageData } from '../api/storyPage';
 import { chapterPlaceText, isStoryEnd } from '../lib/chapterPlace';
+import { useReaderUnit } from '../lib/readerUnit';
 import { chapterDots, type ChapterDot } from '../lib/chapterDots';
 
 /** The kit's small quiet button (btn-quiet btn-s: 36 px, 13 px words). */
@@ -70,12 +71,13 @@ function useSideChapter(
   direction: 'previous' | 'next',
 ): SideChapter {
   const { t } = useTranslation('reading');
+  const unit = useReaderUnit();
   const row = story?.chapters.find((chapter) => chapter.code === code);
   if (row !== undefined) {
-    const words = chapterHeading(t, { kind: row.kind, kindNumber: row.kindNumber });
+    const words = chapterHeading(t, { kind: row.kind, kindNumber: row.kindNumber }, unit);
     return { code, words, title: row.title };
   }
-  if (fallback !== null) return { code, words: chapterHeading(t, fallback), title: '' };
+  if (fallback !== null) return { code, words: chapterHeading(t, fallback, unit), title: '' };
   return { code, words: t(`reader.${direction}Chapter`), title: '' };
 }
 
@@ -133,6 +135,7 @@ function NextSide({ chapter, story }: ChapterNavigationProps) {
  */
 export function ChapterNavigation({ chapter, story }: ChapterNavigationProps) {
   const { t } = useTranslation('reading');
+  const unit = useReaderUnit();
   if (chapter.total < 2) return null;
   return (
     <nav
@@ -148,7 +151,7 @@ export function ChapterNavigation({ chapter, story }: ChapterNavigationProps) {
             <i key={dot.number} className={cn('block h-1.5 rounded-full', dotLook[dot.kind])} />
           ))}
         </span>
-        <span className="sr-only">{chapterPlaceText(t, chapter)}</span>
+        <span className="sr-only">{chapterPlaceText(t, chapter, unit)}</span>
       </div>
       <div className="justify-self-end">
         <NextSide chapter={chapter} story={story} />

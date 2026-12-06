@@ -34,6 +34,7 @@ import { languageNameIn } from '@/lib/language-names';
 
 import type { ReaderChapter } from '../api/chapter';
 import { chapterPlaceText } from '../lib/chapterPlace';
+import { useReaderUnit } from '../lib/readerUnit';
 
 import {
   ChapterCharactersControl,
@@ -71,7 +72,7 @@ export interface ChapterBarProps {
  */
 function useMetaLine(chapter: ReaderChapter, minutesLeft: number | null): string {
   const { t, i18n } = useTranslation('reading');
-  const where = chapterPlaceText(t, chapter);
+  const where = chapterPlaceText(t, chapter, useReaderUnit());
   // Board B08: a chapter this language doesn't have yet says so ("· not in English yet").
   if (chapter.missingTranslation !== null) {
     const language = languageNameIn(chapter.story.languageCode, i18n.language);

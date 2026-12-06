@@ -15,13 +15,14 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { chapterPhrase } from '@/lib/chapter-kinds';
+import { chapterPhrase, unitContext } from '@/lib/chapter-kinds';
 
 import type { ReaderChapter } from '../api/chapter';
 import type { StoryPageData } from '../api/storyPage';
 import { isStoryEnd } from '../lib/chapterPlace';
 import { nextChapterFacts } from '../lib/chapterEndLine';
 import { wordsSoFar } from '../lib/storyWords';
+import { useReaderUnit } from '../lib/readerUnit';
 
 /** The heading and the meta words beside it. */
 function LineBox({ heading, children }: { heading: string; children: ReactNode }) {
@@ -65,12 +66,14 @@ function StoryEndLine({ chapter, story }: { chapter: ReaderChapter; story: Story
  */
 function NextChapterLine({ chapter, story }: { chapter: ReaderChapter; story: StoryPageData }) {
   const { t, i18n } = useTranslation('reading');
+  const unit = useReaderUnit();
   const next = story.chapters.find((row) => row.code === chapter.nextCode);
   if (next === undefined) return null;
   const place = chapterPhrase(
     t,
     { kind: chapter.nextKind, kindNumber: chapter.nextKindNumber },
     { numbered: 'reader.readNext', named: 'reader.readNextNamed' },
+    unitContext(unit),
   );
   const heading =
     next.title === '' ? place : t('reader.endLine.next', { place, title: next.title });

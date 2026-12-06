@@ -20,11 +20,13 @@ import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
+import { unitContext, type ChapterUnit } from '@/lib/chapter-kinds';
 import { languageNameIn } from '@/lib/language-names';
 import { formatLocalShortDate } from '@/lib/local-time';
 
 import type { ReaderChapter } from '../api/chapter';
 import { chapterPlaceText, isStoryEnd } from '../lib/chapterPlace';
+import { useReaderUnit } from '../lib/readerUnit';
 
 import { PlayCastBox } from './PlayCastBox';
 import { languageAttributes } from '@/lib/text-direction';
@@ -65,13 +67,15 @@ function metaParts(chapter: ReaderChapter, language: string, t: TFunction<'readi
  *
  * @param chapter - the open chapter
  * @param t - the reading translations
+ * @param unit - "poem" in a Poetry story (board B19)
  * @returns the line's words
  */
-function placeLineText(chapter: ReaderChapter, t: TFunction<'reading'>) {
-  const place = chapterPlaceText(t, chapter);
-  if (isStoryEnd(chapter)) return `${place} · ${t('reader.theLastChapter')}`;
+function placeLineText(chapter: ReaderChapter, t: TFunction<'reading'>, unit: ChapterUnit) {
+  const place = chapterPlaceText(t, chapter, unit);
+  if (isStoryEnd(chapter)) return `${place} · ${t('reader.theLastChapter', unitContext(unit))}`;
   if (chapter.layout === 'play') return `${place} · ${t('play.layout')}`;
-  if (chapter.layout === 'poem') return `${place} · ${t('poem.layout')}`;
+  // In a Poetry story the place already says "Poem 3", so " · a poem" would say it twice.
+  if (chapter.layout === 'poem' && unit !== 'poem') return `${place} · ${t('poem.layout')}`;
   return place;
 }
 
@@ -100,11 +104,12 @@ function BylineName({ chapter }: { chapter: ReaderChapter }) {
 export function ChapterReaderHeader({ chapter }: { chapter: ReaderChapter }) {
   const { t, i18n } = useTranslation('reading');
   const parts = metaParts(chapter, i18n.language, t);
+  const unit = useReaderUnit();
   const hasTranslator = chapter.edition !== null && !chapter.edition.isOriginal;
   const isPlay = chapter.layout === 'play';
   return (
     <header className="flex flex-col gap-1 pb-8">
-      <p className="m-0 type-meta text-ink-muted">{placeLineText(chapter, t)}</p>
+      <p className="m-0 type-meta text-ink-muted">{placeLineText(chapter, t, unit)}</p>
       <h1
         id="chapter-title"
         {...languageAttributes(chapter.story.languageCode)}

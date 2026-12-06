@@ -29,13 +29,14 @@ import { Link } from 'react-router';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { ChapterClassPointsWhenNear } from '@/features/class-points/components/ChapterClassPointsWhenNear';
 import { ShareButtonWhenNear } from '@/features/sharing/components/ShareButtonWhenNear';
-import { chapterPhrase } from '@/lib/chapter-kinds';
+import { chapterPhrase, unitContext } from '@/lib/chapter-kinds';
 
 import type { ReaderChapter } from '../api/chapter';
 import type { StoryPageData } from '../api/storyPage';
 import { isStoryEnd, nextChapterText } from '../lib/chapterPlace';
 import { ParagraphCommentsContext } from '../lib/paragraphCommentsContext';
 import { toSharedChapter } from '../lib/toSharedChapter';
+import { useReaderUnit } from '../lib/readerUnit';
 
 import { ChapterEndLine } from './ChapterEndLine';
 import { ChapterEndMeta } from './ChapterEndMeta';
@@ -93,6 +94,7 @@ function ChapterCommentsButton() {
  */
 function WayOn({ chapter }: { chapter: ReaderChapter }) {
   const { t, i18n } = useTranslation('reading');
+  const unit = useReaderUnit();
   const writer = chapter.story.writer;
   // B06: the end of the story leads to the writer's other stories.
   if (isStoryEnd(chapter)) {
@@ -109,6 +111,7 @@ function WayOn({ chapter }: { chapter: ReaderChapter }) {
           t,
           { kind: chapter.nextKind, kindNumber: chapter.nextKindNumber },
           { numbered: 'reader.readNext', named: 'reader.readNextNamed' },
+          unitContext(unit),
         )}
       </Link>
     );

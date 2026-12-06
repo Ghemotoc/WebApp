@@ -37,6 +37,7 @@ import { UnavailableHereNotice } from '@/features/country-block/components/Unava
 import { useUnavailableHere } from '@/features/country-block/hooks/useUnavailableHere';
 import { StorySuggestions } from '@/features/suggestions/components/StorySuggestions';
 import { RankBadges } from '@/features/tags/components/RankBadges';
+import { chapterUnitOf } from '@/lib/chapter-kinds';
 import { languageAttributes } from '@/lib/text-direction';
 
 import type { StoryPageData } from '../api/storyPage';
@@ -130,6 +131,7 @@ function StoryChapters({ story }: { story: StoryPageData }) {
         storySlug={story.slug}
         edition={chapterListEdition(story)}
         nextChapter={story.nextChapter}
+        unit={chapterUnitOf(story.categorySlug)}
       />
     </>
   );

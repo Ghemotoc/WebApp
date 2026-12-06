@@ -95,6 +95,7 @@
   },
   "startReading": "Începe lectura",
   "continueChapter": "Continuă capitolul {{number}}",
+  "continueChapter_poem": "Continuă: poezia {{number}}",
   "continueChapterNamed": "Continuă {{kindInSentence}}",
   "habit": {
     "heading": "Zile de citit",

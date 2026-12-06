@@ -19,6 +19,7 @@ import { useTranslation } from 'react-i18next';
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import type { StoryPlace } from '@/features/library/api/library';
 import { useStoryLibraryState } from '@/features/library/hooks/useStoryLibraryState';
+import { unitContext, type ChapterUnit } from '@/lib/chapter-kinds';
 import { languageNameIn } from '@/lib/language-names';
 
 import type { EditionFacts } from '../api/editions';
@@ -109,6 +110,7 @@ function foldStartingAt(folds: ChapterFold[], index: number): ChapterFold | unde
  */
 function ChapterListHeading(props: {
   chapterCount: number;
+  unit: ChapterUnit;
   hasFolds: boolean;
   isOpen: boolean;
   onToggle: () => void;
@@ -117,7 +119,7 @@ function ChapterListHeading(props: {
   return (
     <div className="flex items-baseline justify-between gap-4">
       <h2 id="story-chapters-heading" className="m-0 type-h2 text-ink-heading">
-        {t('storyPage.chaptersHeading')}
+        {t('storyPage.chaptersHeading', unitContext(props.unit))}
       </h2>
       {props.hasFolds && (
         <button
@@ -161,12 +163,15 @@ export function StoryChapterList({
   storySlug,
   edition = null,
   nextChapter = null,
+  unit = 'chapter',
 }: {
   chapters: StoryPageChapter[];
   isOwner: boolean;
   storySlug: string;
   edition?: ChapterListEdition | null;
   nextChapter?: NextChapter | null;
+  /** "poem" in a Poetry story: the heading says "Poems" (board B19). */
+  unit?: ChapterUnit;
 }) {
   const { t } = useTranslation('reading');
   // Step 1: the reader's latest place in the story; null signed out or before they read.
@@ -181,6 +186,7 @@ export function StoryChapterList({
     <section aria-labelledby="story-chapters-heading" className="flex flex-col gap-1">
       <ChapterListHeading
         chapterCount={chapters.length}
+        unit={unit}
         hasFolds={hasFolds}
         isOpen={isOpen}
         onToggle={() => setIsOpen((wasOpen) => !wasOpen)}
@@ -198,6 +204,7 @@ export function StoryChapterList({
             chapters={chapters}
             states={states}
             onOpen={() => setIsOpen(true)}
+            unit={unit}
             row={{
               chapter,
               storySlug,
@@ -225,8 +232,9 @@ function ChapterWithFold(props: {
   states: ChapterRowState[];
   onOpen: () => void;
   row: Parameters<typeof StoryChapterRow>[0];
+  unit: ChapterUnit;
 }) {
-  const { fold, chapters, states, onOpen, row } = props;
+  const { fold, chapters, states, onOpen, row, unit } = props;
   if (fold === undefined) return <StoryChapterRow {...row} />;
   const first = chapters[fold.fromIndex];
   const last = chapters[fold.toIndex];
@@ -238,6 +246,7 @@ function ChapterWithFold(props: {
         count={fold.toIndex - fold.fromIndex + 1}
         isRead={states[fold.toIndex] === 'read'}
         onOpen={onOpen}
+        unit={unit}
       />
       <StoryChapterRow {...row} />
     </>
