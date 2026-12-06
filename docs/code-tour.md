@@ -853,21 +853,21 @@ staff: /staff/users/<id> → AccountActions "Correct birthday" → admin_set_bir
 the year of birth from sign-up never changes (trigger profiles_birth_year_never_changes)
 ```
 
-The Read page's greeting (S1-E2-13, S1-E5-12; in the meta line under the "Read" title since CALM-7c):
+The greeting (S1-E2-13, S1-E5-12; on Home's heading since NEWLOOK-4, because board A04 draws none on Read):
 
 ```
-/discover → ReadHeader → GreetingFact                   src/features/discovery/components/
-  │  useMyNames (pen name, else username) and useMyGreeting → api/greeting.ts → my_greeting()
+/ → MemberHomePage → HomeGreeting                       src/features/hub/components/
+  │  useGreetingSentence: useMyGreeting → api/greeting.ts → my_greeting()
   │  my_greeting() → greeting_for(month, joined, Romanian date): 'birthday_month' all that
   │     month, 'anniversary' in the joining month from year one, else null
   ▼
-lib/greeting.ts greetingKeyFor(): the special words, or good morning, afternoon or evening by the
-  reader's own clock (discovery.json "greeting")
+the special words (hub.json "home.greeting.birthdayMonth", "anniversary"), else good morning,
+  afternoon or evening by the reader's own clock (src/features/hub/lib/greeting.ts)
 ```
 
 Download my data also carries "held_about_you" (QA-7): what staff tables hold about the person (sanctions, moderated items, staff story changes, restrictions, copied-work notes, data requests, the scrambled sign-up IP, staff roles), from `export_held_about_of()`; `data_export_held_tables()` lists every staff table with a `user_id` and why any is left out (test 298).
 
-Tests: `supabase/tests/database/159-birthday-and-anniversary.test.sql`, `src/features/account/api/birthday.test.ts`, `src/features/account/api/greeting.test.ts`, `src/features/discovery/lib/greeting.test.ts`, `e2e/birthday.spec.ts`.
+Tests: `supabase/tests/database/159-birthday-and-anniversary.test.sql`, `src/features/account/api/birthday.test.ts`, `src/features/account/api/greeting.test.ts`, `src/features/hub/lib/greeting.test.ts`, `e2e/birthday.spec.ts`.
 
 ## Adding a public-domain classic (S1-E11-16, part 16a, added 26 Oct 2026)
 
@@ -1871,9 +1871,10 @@ Tests: `183-notification-emails.test.sql`, `server/notification-emails.test.ts`,
 
 ```
 DiscoverPage
-  │  ReadHeader ("Read", the date, GreetingFact, FollowedUpdatesFact) · FeaturedBand with, for a
-  │  member, ReadWritersBox beside it from 1024 px (board A04) · ReadSideColumn, a row of cards
-  │  (Continue, Draft, New story; the writers' box joins it when nothing is featured)
+  │  board A04 (NEWLOOK-4), two columns from 1200 px:
+  │  main: ReadHeader (the date, "Stories, poems, plays and essays.", the classics sentence and
+  │  "How ranking works") · FeaturedBand (sky card, "1 of 3" and arrows) · the rows
+  │  side: ReadSideColumn (HomeWritingCard and HomeSideContinue for a member, ReadWritersToFollow)
   ▼  DiscoverShelf × (the order of the setting discover_shelves) → useStoryShelf (21 rows)
 StoryListPage (listFromParams() picks the list from the address; requestFromAddress() the filters)
   │  StoryListHeader (breadcrumb, title, one line: what the list is · "n stories" · ratings; a deep genre band on a category)
@@ -1928,23 +1929,23 @@ Most screens draw their buttons, fields and cards with plain Tailwind classes, s
 
 - **Staff side:** Stories › Featured (`/staff/featured`, area `featured`: owner and admin) is `src/features/staff/components/featured/FeaturedPage.tsx`. It reads `admin_featured_candidates()` through `hooks/useFeaturedPicks.ts` and `api/featured.ts`, sorts the rows on screen only (`featuredColumns.tsx`) and saves with `admin_set_featured_picks()`, which checks the role, the staff session and `may_feature_writer()` (16 or over, active), writes `featured_picks`, the audit log and a `story_featured` notification in one transaction.
 - **The ranking's history:** `snapshot_story_ranks()` copies each story's rank from `story_scores` into `story_rank_snapshots` every night (pg_cron `snapshot-story-ranks`, kept 35 days), so the screen can show the change over 7 days.
-- **Reader side:** `src/features/discovery/components/FeaturedBand.tsx` opens Discover. `useFeaturedStories` calls `featured_stories_now()`, which re-checks every pick for this reader (rating, blocks, moderation, the writer still 16 or over and active) each time, so nothing needs undoing by hand. `useFeaturedRotation` turns the band every 7 seconds unless reduced motion, the pause button, or the focus or pointer inside it stops it.
+- **Reader side:** `src/features/discovery/components/FeaturedBand.tsx` opens Read (board A04, NEWLOOK-4): a sky card with `FeaturedSlide` (the 140 px cover with the staff-pick ribbon, the meta line, two lines of blurb, Read the story and Add to library), "1 of 3" and two arrows. It never turns on its own. `useFeaturedStories` calls `featured_stories_now()`, which re-checks every pick for this reader (rating, blocks, moderation, the writer still 16 or over and active) each time, so nothing needs undoing by hand.
 - **Tests:** `supabase/tests/database/303-featured-this-week.test.sql` and `e2e/featured-this-week.spec.ts`.
 
 ### Writers to follow and "Suggest me" (S1-E5-11, S1-E2-03b, LOOK-4c)
 
 - **The one rule:** `may_spotlight_writer()` decides whether a person may be suggested to strangers anywhere (Writers to follow, New and rising writers, Featured): active, their own `profiles.suggest_me` switch on (null means on for 18+, off for under-18s), and 16 or over, or 13 to 15 with the parent's separate yes (`has_spotlight_consent()`). `may_feature_writer()` adds "16 or over".
-- **Reader side:** `src/features/discovery/components/RisingWritersShelf.tsx` draws the `writers` word of `discover_shelves` with `WriterToFollowCard`; `useRisingWriters` calls `rising_writers()`, which applies the rule, blocks and ratings for this reader.
-- **To follow this week (user story 1.4, board A04):** the Read page's Writers box (`ReadWritersBox`) shows two lists. The first comes from `writers_to_follow_now()`: the writers an admin picks in Stories › Featured (`WriterFollowSection` → `useWriterFollowPicks` → `admin_set_writer_follow_picks()`, stored in `writer_follow_picks` and logged as `featured.writers_set`), or, with no pick this reader may see, the writers who gained the most followers in 7 days. Both lists follow `may_spotlight_writer()` and blocks, like `rising_writers()`.
+- **Reader side:** `src/features/discovery/components/RisingWritersCards.tsx` draws the `writers` word of `discover_shelves` as "New and rising writers", three cards (board A04, NEWLOOK-4); `useRisingWriters` calls `rising_writers()`, which applies the rule, blocks and ratings for this reader. Each card also carries the writer's headline, how many stories this reader may open and the public follower total (`writer_card_extras()`, NEWLOOK-4a), which `suggested_writer_card()` adds to Writers to follow too; every story list's cards carry the reads total (`story_list_row_extras()`).
+- **To follow this week (user story 1.4, board A04):** the Read page's side box "Writers to follow this week" (`ReadWritersToFollow`) comes from `writers_to_follow_now()`: the writers an admin picks in Stories › Featured (`WriterFollowSection` → `useWriterFollowPicks` → `admin_set_writer_follow_picks()`, stored in `writer_follow_picks` and logged as `featured.writers_set`), or, with no pick this reader may see, the writers who gained the most followers in 7 days. It follows `may_spotlight_writer()` and blocks, like `rising_writers()`.
 - **The writer's switch:** `src/features/privacy/components/SuggestMeSwitch.tsx` in Settings › Privacy saves with `set_suggest_me()`. For a 13 to 15-year-old it shows where the parent's yes stands and "Ask my parent", which posts to `/api/parent-consent/spotlight-request`.
 - **The parent's side:** the consent page's optional box (`ParentAnswerForm`, signed into `answer_parental_consent()` by `server/parent-consent.ts`), and the one-question page `/parent-consent/spotlight#<token>` (`ParentSpotlightPage`, `useSpotlightRequest`), answered through `server/parent-consent/spotlight.ts` → `answer_spotlight_consent()`. Staff withdraw it on the account page (`withdraw_spotlight_consent` in `AccountActions`).
 - **Tests:** `supabase/tests/database/304-rising-writers-and-spotlight-consent.test.sql`, `server/parent-consent/spotlight.test.ts` and `e2e/writers-to-follow.spec.ts`.
 
 ### Discover's greeting and cards (S1-E5-12, LOOK-4b)
 
-- **Heading:** `src/features/discovery/components/ReadHeader.tsx` titles the page "Read" for everyone (CALM-7c, board `design/boards/simplified/New-Read.dc.html`). The meta line under it holds the date and, once the member's name is known, `GreetingFact` ("Good morning, <name>.", the birthday month or the joining anniversary) and `FollowedUpdatesFact` (how many followed stories had a chapter this week, `lib/recentUpdates.ts`).
-- **Cards:** `ReadSideColumn` draws the member's side column ("For <name>"), beside Featured this week from 1024 px and under the shelves below that: `ContinueCard`, `DraftCard`, `NewStoryCard` and `RisingWritersList`, each a plain section shown only when it has something to show (CALM-7c). The row has as many columns as cards (four make two rows of two), so a lone Continue reading card fills the row instead of a third of it (AUDIT-3); `useSuggestedWriters` tells it whether the writers' box, which joins the row when nothing is featured, has anyone. Visitors get no column; they keep the Writers to follow shelf. `useDiscoverCards` calls `my_discover_cards()` (`supabase/migrations/…_look4b_01_discover_cards.sql`), which reads only the member's own places and drafts.
-- **Shelves:** the same migration sets `discover_shelves` to the board's five; `DiscoverPage` keeps the same five as its fallback.
+- **Heading:** `src/features/discovery/components/ReadHeader.tsx` (board A04, NEWLOOK-4): the date as a kicker, "Stories, poems, plays and essays." and one sentence: how many public-domain classics there are (the total of the classics list) and "How ranking works". The greeting moved to Home.
+- **Side column:** `ReadSideColumn` (board A04) draws Home's yellow `HomeWritingCard` and `HomeSideContinue` (every place, not skipping the first) for a member, then `ReadWritersToFollow` for everyone. `useDiscoverCards` calls `my_discover_cards()` (`supabase/migrations/…_look4b_01_discover_cards.sql`), which reads only the member's own places and drafts.
+- **Shelves:** `discover_shelves` holds the rows in order; board A04 (NEWLOOK-4) draws following, popular, classics, writers and categories, which `DiscoverPage` keeps as its fallback.
 - **Tests:** `supabase/tests/database/305-discover-cards.test.sql`, `src/features/discovery/api/discoverCards.test.ts` and `e2e/discover-cards.spec.ts`.
 
 ## The March test numbers (S1-E15-02)

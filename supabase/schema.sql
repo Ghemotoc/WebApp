@@ -50219,6 +50219,8 @@ CREATE OR REPLACE FUNCTION "public"."rising_writers"("page_size" integer DEFAULT
       'is_following', exists (select 1 from public.follows_users, caller
                               where follows_users.user_id = caller.id
                                 and follows_users.followed_user_id = rising.user_id))
+      -- NEWLOOK-4a (board A04): the headline and the two totals under the name.
+      || public.writer_card_extras(rising.user_id)
     order by rising.score desc, rising.gained desc, rising.handle), '[]'::jsonb)
   from rising;
 $$;
@@ -50227,7 +50229,7 @@ $$;
 ALTER FUNCTION "public"."rising_writers"("page_size" integer) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."rising_writers"("page_size" integer) IS 'New and rising writers: first chapter within rising_writer_days, best first, for this reader; never a user ID (S1-E5-11).';
+COMMENT ON FUNCTION "public"."rising_writers"("page_size" integer) IS 'New and rising writers: first chapter within rising_writer_days, best first, for this reader, with headline and totals; never a user ID (S1-E5-11, NEWLOOK-4a).';
 
 
 
@@ -60508,17 +60510,14 @@ CREATE OR REPLACE FUNCTION "public"."story_list_row_extras"("list_kind" "text", 
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select case
-    when list_kind = 'search' then jsonb_build_object('reads', public.story_read_total(target_story_id))
-    else '{}'::jsonb
-  end;
+  select jsonb_build_object('reads', public.story_read_total(target_story_id));
 $$;
 
 
 ALTER FUNCTION "public"."story_list_row_extras"("list_kind" "text", "target_story_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_list_row_extras"("list_kind" "text", "target_story_id" "uuid") IS 'Internal: the fields a story list adds to its cards; the reads for a search (user story 1.8).';
+COMMENT ON FUNCTION "public"."story_list_row_extras"("list_kind" "text", "target_story_id" "uuid") IS 'Internal: the fields a story list adds to its cards: the reads total, on every list (user story 1.8, NEWLOOK-4a).';
 
 
 
@@ -62173,6 +62172,8 @@ CREATE OR REPLACE FUNCTION "public"."suggested_writer_card"("person_id" "uuid", 
       'is_following', exists (select 1 from public.follows_users
                               where follows_users.user_id = (select auth.uid())
                                 and follows_users.followed_user_id = person_id))
+    -- NEWLOOK-4a (board A04): the headline and the two totals under the name.
+    || public.writer_card_extras(person_id)
   from public.profiles
   where profiles.id = person_id and profiles.deleted_at is null and profiles.handle is not null;
 $$;
@@ -62181,7 +62182,7 @@ $$;
 ALTER FUNCTION "public"."suggested_writer_card"("person_id" "uuid", "followers_gained" bigint) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."suggested_writer_card"("person_id" "uuid", "followers_gained" bigint) IS 'Internal: one suggested writer''s card for this reader, the rising_writers() shape; never a user ID (user story 1.4).';
+COMMENT ON FUNCTION "public"."suggested_writer_card"("person_id" "uuid", "followers_gained" bigint) IS 'Internal: one suggested writer''s card for this reader, the rising_writers() shape with headline and totals; never a user ID (user story 1.4, NEWLOOK-4a).';
 
 
 
@@ -65825,6 +65826,37 @@ ALTER FUNCTION "public"."write_space_forum_names"("target_space_id" "uuid", "nam
 
 
 COMMENT ON FUNCTION "public"."write_space_forum_names"("target_space_id" "uuid", "name" "text") IS 'Internal: names a space''s forum after the space (S1-E8-06).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."writer_card_extras"("person_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    -- Step 1: the writer's own one line (C04); an empty headline reads as none.
+    'headline', (select nullif(profiles.headline, '') from public.profiles
+                 where profiles.id = person_id and profiles.deleted_at is null),
+    -- Step 2: the stories this reader could open, the same test the cards' latest_story uses.
+    'story_count', (select count(*)::integer from public.stories
+                    where stories.user_id = person_id
+                      and stories.deleted_at is null and stories.visibility = 'public'
+                      and not stories.class_only
+                      and public.story_has_readable_chapter(stories.id)
+                      and not public.is_moderated_away('story', stories.id)
+                      and not exists (select 1 from public.story_restrictions
+                                      where story_restrictions.story_id = stories.id
+                                        and story_restrictions.lifted_at is null)
+                      and public.rating_allows(stories.rating)),
+    -- Step 3: the public follower total the profile shows (S1-E6-05).
+    'follower_count', public.follower_count_of(person_id));
+$$;
+
+
+ALTER FUNCTION "public"."writer_card_extras"("person_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."writer_card_extras"("person_id" "uuid") IS 'Internal: a writer card''s headline, story count for this reader and follower total; never a user ID (NEWLOOK-4a, board A04).';
 
 
 
@@ -88490,6 +88522,10 @@ REVOKE ALL ON FUNCTION "public"."write_member_detail"("target_user_id" "uuid", "
 
 
 REVOKE ALL ON FUNCTION "public"."write_space_forum_names"("target_space_id" "uuid", "name" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."writer_card_extras"("person_id" "uuid") FROM PUBLIC;
 
 
 

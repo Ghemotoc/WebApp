@@ -7,7 +7,9 @@
  * the first one: that one already fills the New chapter block above. Each cover opens the reader
  * at the place. Continue reading keeps 96 px covers (Robert, 4 Dec 2026). Hidden while nothing
  * else is being read.
- * Who shows it: MemberHomePage. What it calls: useLibraryOverview, continueAddress, DrawnCover
+ * On the Read page (NEWLOOK-4, board A04) nothing fills a New chapter block, so it starts from the
+ * first story (skipFirst false).
+ * Who shows it: MemberHomePage and DiscoverPage. What it calls: useLibraryOverview, continueAddress, DrawnCover
  * and StoryCoverArt.
  */
 import { Link } from 'react-router';
@@ -66,14 +68,18 @@ function ContinueCover({ item }: { item: ContinueReadingItem }) {
 }
 
 /**
- * Renders the card, or nothing while the Library loads or holds no second story in progress.
+ * Renders the card, or nothing while the Library loads or holds no story to show.
  *
+ * @param props.skipFirst - true on Home, where the first story fills the New chapter block above
+ *   (the default); false on the Read page, which has no such block
  * @returns the section or null
  */
-export function HomeSideContinue() {
+export function HomeSideContinue({ skipFirst = true }: { skipFirst?: boolean }) {
   const { t } = useHubTranslation();
   const { overview } = useLibraryOverview();
-  const items = (overview?.continueReading ?? []).slice(1, 1 + coverLimit);
+  // Step 1: Home skips the story its New chapter block already shows; Read starts at the first.
+  const firstIndex = skipFirst ? 1 : 0;
+  const items = (overview?.continueReading ?? []).slice(firstIndex, firstIndex + coverLimit);
   if (items.length === 0) return null;
   return (
     <section

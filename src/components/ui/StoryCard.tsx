@@ -32,6 +32,11 @@ export interface StoryCardProps {
   title: string;
   /** For example "Ana Pop · 3.4k reads"; the caller formats it in the reader's language. */
   metaLine: string;
+  /**
+   * A second meta line under the first, such as the Read page's "**New chapter 22** · 5 hours ago"
+   * or "18k reads" (board A04, kit `.m1`, NEWLOOK-4); bold words in it draw in the heading colour.
+   */
+  secondLine?: ReactNode;
   cover: DrawnCoverChoice;
   href: string;
   /** An optional InfoPill such as "Chapter 15". */
@@ -73,6 +78,7 @@ function ProgressLine({ percent }: { percent: number }) {
 export function StoryCard({
   title,
   metaLine,
+  secondLine,
   cover,
   href,
   pill,
@@ -111,6 +117,11 @@ export function StoryCard({
         {title}
       </span>
       <span className="type-meta break-words">{metaLine}</span>
+      {secondLine !== undefined && (
+        <span className="type-meta break-words text-ink-muted [&_b]:font-semibold [&_b]:text-ink-heading">
+          {secondLine}
+        </span>
+      )}
       {progressPercent !== undefined && (
         <span className="sr-only">
           {t('shelf.percentRead', { percent: Math.round(progressPercent) })}

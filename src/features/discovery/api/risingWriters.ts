@@ -23,6 +23,15 @@ export interface RisingWriter {
   latestStory: ListedStory | null;
   /** Followers gained in 7 days, only when 5 or more (the writer stats' rule); otherwise null. */
   followersThisWeek: number | null;
+  /**
+   * NEWLOOK-4 (board A04): the writer's own one-line headline from the profile (C04), shown under
+   * the name; null when they wrote none or the answer predates it.
+   */
+  headline: string | null;
+  /** NEWLOOK-4 (board A04): how many stories this reader may see, or null when not answered. */
+  storyCount: number | null;
+  /** NEWLOOK-4 (board A04): the writer's public follower total, or null when not answered. */
+  followerCount: number | null;
 }
 
 /** One card as rising_writers() and writers_to_follow_now() write it. */
@@ -32,6 +41,10 @@ export interface RisingWriterRow {
   category_slug: string | null;
   latest_story: ListedStoryRow | null;
   followers_this_week: number | null;
+  /** NEWLOOK-4: missing from answers built before the headline and the totals joined them. */
+  headline?: string | null;
+  story_count?: number | null;
+  follower_count?: number | null;
 }
 
 /**
@@ -47,6 +60,9 @@ export function toRisingWriter(row: RisingWriterRow): RisingWriter {
     categorySlug: row.category_slug,
     latestStory: row.latest_story === null ? null : toListedStory(row.latest_story),
     followersThisWeek: row.followers_this_week,
+    headline: row.headline ?? null,
+    storyCount: row.story_count ?? null,
+    followerCount: row.follower_count ?? null,
   };
 }
 

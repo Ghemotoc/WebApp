@@ -67,22 +67,29 @@ export function parseAppPageAddress(pathname: string): AppPage | null {
  * Builds the head for one app page from the Romanian locale files.
  *
  * @param page - Discover or the forums' list
- * @returns the head: the tab title and share title are the page's heading ("Citește",
- *   "Împreună"), the description is its introduction, and both also go into the first HTML as
+ * @returns the head: the tab title and share title are the page's name ("Citește",
+ *   "Împreună"), the description is its introduction and the visible heading the screen's own;
+ *   the heading and introduction also go into the first HTML as
  *   real text, as GROWTH-1 does for the website pages. "{{productName}}" stays in the words;
  *   the tag writers put the site's name in.
  * Errors: none.
  */
 export function appPageHead(page: AppPage): WebsiteHead {
-  // Step 1: the words the page's own screen shows.
+  // Step 1: the words the page's own screen shows. Read's tab title is its name ("Citește");
+  // since NEWLOOK-4 (board A04) its heading is "Povești, poezii, piese și eseuri." and its lead
+  // line the introduction, here without the classics count, which only the live page knows.
   const words =
     page === 'discover'
-      ? { heading: romanianDiscovery.discover.title, intro: romanianDiscovery.discover.intro }
-      : { heading: romanianForums.title, intro: romanianForums.intro };
+      ? {
+          title: romanianDiscovery.discover.title,
+          heading: romanianDiscovery.discover.heading,
+          intro: romanianDiscovery.discover.introNoClassics,
+        }
+      : { title: romanianForums.title, heading: romanianForums.title, intro: romanianForums.intro };
   // Step 2: the head. Both pages are always listed: there is no switch that hides them.
   return {
-    title: words.heading,
-    tabTitle: words.heading,
+    title: words.title,
+    tabTitle: words.title,
     description: words.intro,
     language: 'ro',
     isHidden: false,

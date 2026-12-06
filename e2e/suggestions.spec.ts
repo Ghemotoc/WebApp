@@ -117,6 +117,9 @@ test.describe('suggestions from reading (S1-E15-06)', () => {
       row.getByRole('heading', { name: 'Because you read Harbour Lights' }),
     ).toBeVisible();
     await expect(row.getByRole('link', { name: /The Lighthouse Clock/ })).toBeVisible();
+    // Board A04 (NEWLOOK-4): the reason sits open under the row, in one line, no button.
+    await expect(row.getByText(/^Why this row\? /)).toBeVisible();
+    await expect(row.getByRole('button', { name: 'Why am I seeing this?' })).toHaveCount(0);
     // Settings › Privacy: the switch starts on for an adult; turning it off hides the row.
     await page.goto('/settings#privacy');
     const toggle = page.getByRole('switch', { name: /Suggestions from reading/ });

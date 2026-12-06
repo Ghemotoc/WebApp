@@ -1,15 +1,21 @@
 {
   "discover": {
     "documentTitle": "Read · {{productName}}",
-    "intro": "New chapters from writers on {{productName}}, by category and tag. Nothing here is picked from what you read.",
     "loadFailed": "We couldn’t load the stories. Check your connection and try again.",
     "empty": "No stories are published yet. Be the first: start writing.",
     "writeLink": "Start writing",
     "howRanking": "How ranking works",
-    "title": "Read",
-    "followedUpdates_one": "Writers you follow updated {{count}} story this week",
-    "followedUpdates_other": "Writers you follow updated {{count}} stories this week",
-    "followedUpdates_few": "Writers you follow updated {{count}} stories this week"
+    "eyebrow": "Read · {{date}}",
+    "heading": "Stories, poems, plays and essays.",
+    "introClassics_one": "New chapters from writers on {{productName}} and {{formatted}} classic, by genre and tag.",
+    "introClassics_few": "New chapters from writers on {{productName}} and {{formatted}} classics, by genre and tag.",
+    "introClassics_other": "New chapters from writers on {{productName}} and {{formatted}} classics, by genre and tag.",
+    "introNoClassics": "New chapters from writers on {{productName}}, by genre and tag.",
+    "everyShelf": "That’s every shelf",
+    "everyShelfMore": "More in",
+    "everyShelfLink": "Search and on each genre page.",
+    "sideLabel": "Writing, reading and writers to follow",
+    "title": "Read"
   },
   "lists": {
     "following": "New from writers you follow",
@@ -53,7 +59,14 @@
     "appOnly": "In the app only",
     "languageOriginal": "{{code}} · original",
     "originalHidden": ", the original",
-    "writerAndTranslator": "{{writer}} · Translated by {{translator}}"
+    "writerAndTranslator": "{{writer}} · Translated by {{translator}}",
+    "completed": "Completed",
+    "newPoem": "New poem",
+    "newStory": "New story",
+    "newChapter": "New chapter {{number}}",
+    "reads_one": "{{formatted}} read",
+    "reads_few": "{{formatted}} reads",
+    "reads_other": "{{formatted}} reads"
   },
   "seeAll": {
     "documentTitle": "{{title}} · {{productName}}",
@@ -122,40 +135,30 @@
     "writer": "Writer, A to Z",
     "shared": "Most shared this week"
   },
-  "greeting": {
-    "morning": "Good morning, <name>{{name}}.</name>",
-    "afternoon": "Good afternoon, <name>{{name}}.</name>",
-    "evening": "Good evening, <name>{{name}}.</name>",
-    "birthdayMonth": "Happy birthday month, <name>{{name}}!</name>",
-    "anniversary": "Happy {{productName}} anniversary, <name>{{name}}!</name>"
-  },
   "featured": {
     "carousel": "carousel",
     "slide": "slide",
     "label": "Featured this week",
-    "eyebrow": "Featured this week",
     "slideLabel": "{{position}} of {{count}}: {{title}}",
     "readStory": "Read the story",
-    "showSlide": "Show story {{position}}: {{title}}",
-    "previous": "Previous story",
-    "next": "Next story",
-    "pause": "Pause slideshow",
-    "play": "Play slideshow",
-    "newChapter": "New chapter",
-    "by": "by",
+    "previous": "Previous featured story",
+    "next": "Next featured story",
     "chapters_one": "{{count}} chapter",
     "chapters_other": "{{count}} chapters",
     "addToLibrary": "Add to library",
     "inLibrary": "In library",
     "addFailed": "That didn’t save. Check your connection and try again.",
-    "chapters_few": "{{count}} chapters"
+    "chapters_few": "{{count}} chapters",
+    "eyebrowPick": "Featured this week · staff pick",
+    "position": "{{position}} of {{count}}",
+    "staffPick": "Staff pick",
+    "logInToSave": "Log in to save",
+    "reads_one": "{{formatted}} read",
+    "reads_few": "{{formatted}} reads",
+    "reads_other": "{{formatted}} reads"
   },
   "writersToFollow": {
-    "title": "Writers to follow this week",
-    "growth_one": "+{{count}} follower this week",
-    "growth_few": "+{{count}} followers this week",
-    "growth_other": "+{{count}} followers this week",
-    "latest": "Latest:"
+    "title": "Writers to follow this week"
   },
   "cards": {
     "label": "Dashboard",
@@ -184,12 +187,13 @@
   "risingWriters": {
     "title": "New and rising writers",
     "bandTitle": "Draw inspiration from new and rising writers",
-    "writes": "Writes {{category}}"
-  },
-  "writersBox": {
-    "title": "Writers",
-    "toFollow": "To follow this week",
-    "rising": "New and rising"
+    "writes": "Writes {{category}}",
+    "stories_one": "{{formatted}} story",
+    "stories_few": "{{formatted}} stories",
+    "stories_other": "{{formatted}} stories",
+    "followers_one": "{{formatted}} follower",
+    "followers_few": "{{formatted}} followers",
+    "followers_other": "{{formatted}} followers"
   },
   "popularIn": {
     "label": "Popular in",
@@ -203,7 +207,8 @@
     "why": "Why am I seeing this?",
     "whyMoreBy": "Other stories by the writer of this one that you can read.",
     "whyLikeThis": "At least 5 readers who finished this story also finished these. Only totals are counted, never who.",
-    "whyBecause": "You finished {{title}}, and at least 5 readers who finished it also finished these. Turn this off in Settings › Privacy, under Suggestions from reading."
+    "whyBecause": "You finished {{title}}, and at least 5 readers who finished it also finished these. Turn this off in Settings › Privacy, under Suggestions from reading.",
+    "whyRow": "Why this row?"
   },
   "topicTags": {
     "top": "Tags in this genre",

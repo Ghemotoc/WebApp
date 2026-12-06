@@ -9,7 +9,7 @@
  * - band: inside the dark writers' band on a member's home page (board A01, 23 Nov 2026): names in
  *   the band's text colour, meta at 72 %, row lines at 14 % (the `band-writers` rules in
  *   src/styles/index.css). At night the band's text colour is the page's ink (NIGHT-2).
- * Who shows it: RisingWritersList and ReadWritersBox. What it calls: PersonAvatar and
+ * Who shows it: RisingWritersList (Search). What it calls: PersonAvatar and
  * FollowButton (follow_writer()).
  */
 import { Link } from 'react-router';

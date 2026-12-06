@@ -1,27 +1,25 @@
 /**
- * FeaturedSlide: one story in Featured this week, the Read page's hero (story S1-E5-10; since
- * CALM-7c the simplified board New-Read, "Hero: today's featured carousel").
+ * FeaturedSlide: one story in Featured this week, the sky block at the top of the Read page
+ * (story S1-E5-10; redrawn in NEWLOOK-4 to board A04 of the website new look, kit `.newch.feat`).
  *
- * Board values: the cover on the left (220 px from 640 px, a 140 px cover above the words on a
- * phone); on the right the meta line with the state first ("**New chapter** · Featured this
- * week", the state only when a chapter came out in the last seven days), the title, "by
- * <writer>" with the writer's name as a profile link, the facts as a second meta line (category,
- * rating, chapters), the blurb, then "Read the story" (the page's one main button) and "Add to
- * library" (quiet). The board's read count isn't in the list the band reads, so it is left out.
- * The cover is decorative here (the title is the heading beside it), so it is hidden from screen
- * readers.
+ * Board values: the 140 px cover on the left with the staff-pick ribbon; beside it the eyebrow
+ * "Featured this week · staff pick", the title (Literata 32/38), one meta line "writer · category
+ * · rating · 18k reads · 15 chapters", the blurb in two lines at most, then "Read the story" (the
+ * page's one main button) and "Add to library" (quiet, with a plus). The reads total shows only
+ * when the list carries it. The cover is decorative here (the title is the heading beside it), so
+ * it is hidden from screen readers; the ribbon's "Staff pick" is said by the eyebrow.
  * Who shows it: FeaturedBand. What it calls: StoryCoverArt and DrawnCover (the cover every shelf
- * draws), MetaLine, lib/recentUpdates and FeaturedLibraryButton.
+ * draws), StaffPickRibbon, buttonClassName and FeaturedLibraryButton.
  */
 import { Link } from 'react-router';
 
 import { resolveCoverChoice } from '@/components/covers/automaticCover';
 import { DrawnCover } from '@/components/covers/DrawnCover';
-import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
+import { StaffPickRibbon } from '@/components/covers/StaffPickRibbon';
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 
 import type { ListedStory } from '../api/storyLists';
-import { hadChapterThisWeek } from '../lib/recentUpdates';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
 import { FeaturedLibraryButton } from './FeaturedLibraryButton';
@@ -29,18 +27,20 @@ import { FeaturedLibraryButton } from './FeaturedLibraryButton';
 /** What a slide needs. */
 export interface FeaturedSlideProps {
   story: ListedStory;
-  /** Its place in the band, from 1, and how many there are, for the slide's name. */
+  /** Its place in the block, from 1, and how many there are, for the slide's name. */
   position: number;
   count: number;
 }
 
 /**
- * The cover, the same drawing every shelf uses, so the whole title shows (DoD covers).
+ * The 140 px cover with the ribbon, the same drawing every shelf uses, so the whole title shows
+ * (DoD covers).
  *
  * @param props.story - the featured story
+ * @param props.ribbonLabel - "Staff pick", for the ribbon
  * @returns the decorative cover
  */
-function SlideCover({ story }: { story: ListedStory }) {
+function SlideCover({ story, ribbonLabel }: { story: ListedStory; ribbonLabel: string }) {
   const drawn = (
     <DrawnCover
       title={story.title}
@@ -52,39 +52,43 @@ function SlideCover({ story }: { story: ListedStory }) {
     />
   );
   return (
-    <div aria-hidden="true" className="w-[140px] shrink-0 sm:w-[220px]">
-      <StoryCoverArt story={story} drawn={drawn} className="w-full" />
+    <div className="relative w-[140px] shrink-0">
+      <div aria-hidden="true">
+        <StoryCoverArt story={story} drawn={drawn} className="w-full" />
+      </div>
+      <StaffPickRibbon label={ribbonLabel} />
     </div>
   );
 }
 
 /**
- * The two meta lines' facts: the state line above the title and the story's facts under the byline.
+ * The one meta line under the title: writer, category, rating, reads (when known) and chapters,
+ * joined by middots the way board A04 writes it.
  *
  * @param story - the featured story
  * @param t - the discovery namespace's translate function
- * @returns the state facts and the story facts
+ * @param language - the interface language, for the short reads number ("18k")
+ * @returns the line's text
  */
-function slideFacts(
+function slideLine(
   story: ListedStory,
   t: ReturnType<typeof useDiscoveryTranslation>['t'],
-): { stateFacts: MetaFact[]; storyFacts: MetaFact[] } {
-  // Step 1: "New chapter" first, only when one came out this week; then the band's own name.
-  const stateFacts: MetaFact[] = [];
-  if (hadChapterThisWeek(story)) stateFacts.push({ text: t('featured.newChapter'), kind: 'state' });
-  stateFacts.push({ text: t('featured.eyebrow') });
-  // Step 2: the category, the rating and the chapter count, the way the story page writes them.
-  const storyFacts: MetaFact[] = [
-    {
-      text: t(`categories.${story.categorySlug}`, {
-        ns: 'writing',
-        defaultValue: story.categorySlug,
-      }),
-    },
-    { text: t(`rating.${story.rating}`, { ns: 'writing' }) },
-    { text: t('featured.chapters', { count: story.chapterCount }) },
+  language: string,
+): string {
+  // Step 1: who wrote it, then the category and the rating in the story page's words.
+  const parts = [
+    story.writer.displayName,
+    t(`categories.${story.categorySlug}`, { ns: 'writing', defaultValue: story.categorySlug }),
+    t(`rating.${story.rating}`, { ns: 'writing' }),
   ];
-  return { stateFacts, storyFacts };
+  // Step 2: the reads total, short ("18k"), only when the list carries it.
+  if (typeof story.reads === 'number') {
+    const formatted = new Intl.NumberFormat(language, { notation: 'compact' }).format(story.reads);
+    parts.push(t('featured.reads', { count: story.reads, formatted }));
+  }
+  // Step 3: how many chapters it has.
+  parts.push(t('featured.chapters', { count: story.chapterCount }));
+  return parts.join(' · ');
 }
 
 /**
@@ -93,8 +97,7 @@ function slideFacts(
  * @returns the slide group
  */
 export function FeaturedSlide({ story, position, count }: FeaturedSlideProps) {
-  const { t } = useDiscoveryTranslation();
-  const { stateFacts, storyFacts } = slideFacts(story, t);
+  const { t, i18n } = useDiscoveryTranslation();
   return (
     <div
       role="group"
@@ -102,29 +105,16 @@ export function FeaturedSlide({ story, position, count }: FeaturedSlideProps) {
       aria-label={t('featured.slideLabel', { position, count, title: story.title })}
       className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8"
     >
-      <SlideCover story={story} />
-      <div className="flex min-w-0 flex-1 flex-col items-start gap-3">
-        <MetaLine facts={stateFacts} />
-        {/* Board A04: the title at 32 px, so the writers' box beside it keeps its share. */}
-        <h2 className="m-0 type-title break-words">{story.title}</h2>
-        <p className="m-0 type-body text-ink-muted">
-          {t('featured.by')}{' '}
-          <Link
-            to={`/u/${encodeURIComponent(story.writer.handle)}`}
-            className="font-semibold text-link underline"
-          >
-            {story.writer.displayName}
-          </Link>
-        </p>
-        <MetaLine facts={storyFacts} />
+      <SlideCover story={story} ribbonLabel={t('featured.staffPick')} />
+      <div className="flex min-w-0 flex-1 flex-col items-start">
+        <p className="m-0 eyebrow-type">{t('featured.eyebrowPick')}</p>
+        <h2 className="mt-2 mb-1 type-title break-words">{story.title}</h2>
+        <p className="m-0 type-body">{slideLine(story, t, i18n.language)}</p>
         {story.blurb !== '' && (
-          <p className="m-0 max-w-[62ch] type-body text-ink-muted">{story.blurb}</p>
+          <p className="mt-3 mb-0 line-clamp-2 max-w-[56ch] type-body">{story.blurb}</p>
         )}
-        <div className="mt-2 flex flex-wrap items-center gap-3">
-          <Link
-            to={`/s/${story.slug}`}
-            className="inline-flex h-11 items-center rounded-full button-main px-6 font-semibold no-underline"
-          >
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <Link to={`/s/${story.slug}`} className={buttonClassName({ variant: 'primary' })}>
             {t('featured.readStory')}
           </Link>
           <FeaturedLibraryButton storySlug={story.slug} />

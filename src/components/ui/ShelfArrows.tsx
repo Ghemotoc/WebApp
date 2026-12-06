@@ -9,7 +9,7 @@
  *     focusable, so keyboard focus doesn't jump away when the row reaches its end.
  *   - Phones (under 600 px) have no arrows: a swipe moves the row, and the third cover's edge
  *     shows there is more.
- * Who uses it: Shelf (src/components/ui/Shelf.tsx).
+ * Who uses it: Shelf (src/components/ui/Shelf.tsx); ShelfArrow alone, FeaturedBand on the Read page.
  */
 import { useTranslation } from 'react-i18next';
 
@@ -27,12 +27,24 @@ export interface ShelfArrowsProps {
   onScroll: (direction: ScrollDirection) => void;
 }
 
-/** The classes both arrows share: quiet, a 44 px target, dimmed at an end. */
+/**
+ * The classes both arrows share. NEWLOOK-4 (boards A01 and A04, kit `.ib.s`): a 36 px quiet box
+ * with the 12 px field corner and the control edge, 8 px apart, dimmed to 40% at an end (the kit's
+ * `.sbk .ib[aria-disabled]`). 36 px is above the 24 px target minimum (WCAG 2.2, 2.5.8).
+ */
 const arrowClasses =
-  'inline-flex h-11 w-11 items-center justify-center rounded-full text-ink-heading hover:bg-tint aria-disabled:cursor-default aria-disabled:text-control-border aria-disabled:hover:bg-transparent';
+  'button-glass inline-flex size-9 items-center justify-center rounded-field aria-disabled:cursor-default aria-disabled:opacity-40';
 
-/** One arrow. A press at the end does nothing, because the button says it is disabled. */
-function ShelfArrow({
+/**
+ * One arrow. A press at the end does nothing, because the button says it is disabled. Exported
+ * for the Read page's Featured block, whose "1 of 3" arrows are the same 36 px boxes (board A04).
+ *
+ * @param props.label - the button's accessible name ("Next in Trending")
+ * @param props.isDisabled - true at the end the arrow points to
+ * @param props.onPress - what a press does when the arrow isn't disabled
+ * @returns the arrow button
+ */
+export function ShelfArrow({
   label,
   isDisabled,
   onPress,
@@ -72,7 +84,7 @@ export function ShelfArrows({
   const { t } = useTranslation();
 
   return (
-    <div className="hidden gap-1 min-[600px]:flex">
+    <div className="hidden gap-2 min-[600px]:flex">
       <ShelfArrow
         label={t('shelf.previousIn', { title: rowTitle })}
         isDisabled={isBackDisabled}
