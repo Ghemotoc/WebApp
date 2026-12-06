@@ -19,8 +19,10 @@
 import { usePeopleTranslation } from '../registerPeopleTranslations';
 import { Link } from 'react-router';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { CheckIcon } from '@/components/icons/CheckIcon';
 import { Button } from '@/components/ui/Button';
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { useUndo } from '@/lib/undo/useUndo';
 
 import type { FollowTarget } from '../api/follows';
@@ -33,6 +35,11 @@ export interface FollowButtonProps {
   targetLabel: string;
   /** The button's height: 44 px by default, 36 px for a small one in a card (board A03). */
   size?: 'md' | 'small';
+  /**
+   * Draws a plus before "Follow" while not following (NEWLOOK-4: boards A04, A06, A07, A09, C04
+   * and C05 draw "+ Follow"; the Writers' hub board A03 doesn't, so it is off by default).
+   */
+  showPlus?: boolean;
 }
 
 /**
@@ -53,21 +60,38 @@ function buttonTextKey(target: FollowTarget, isFollowing: boolean): string {
 }
 
 /**
+ * The icon before the words: a tick while following, a plus before "Follow" where the board
+ * draws one, else none.
+ *
+ * @param props.isFollowing - whether the reader follows
+ * @param props.showPlus - whether "Follow" gets its plus
+ * @returns the icon or null
+ */
+function FollowIcon({ isFollowing, showPlus }: { isFollowing: boolean; showPlus: boolean }) {
+  if (isFollowing) return <CheckIcon />;
+  if (showPlus) return <ActionIcon name="plus" size={18} />;
+  return null;
+}
+
+/**
  * Renders the button, the log-in link or nothing.
  *
  * @returns the control and, after a failed toggle, why it failed
  */
-export function FollowButton({ target, targetLabel, size = 'md' }: FollowButtonProps) {
+export function FollowButton({
+  target,
+  targetLabel,
+  size = 'md',
+  showPlus = false,
+}: FollowButtonProps) {
   const { t } = usePeopleTranslation();
   const follow = useFollow(target);
   const { offerUndo } = useUndo();
   if (!follow.isSessionKnown || follow.state === null) return null;
   if (!follow.isSignedIn) {
     return (
-      <Link
-        to="/sign-in"
-        className="inline-flex h-11 items-center justify-center rounded-full button-glass px-4 type-body font-semibold no-underline"
-      >
+      // The new look's quiet button, the same size as the Follow button it stands in for.
+      <Link to="/sign-in" className={buttonClassName({ variant: 'secondary', size })}>
         {t('follow.logIn')}
       </Link>
     );
@@ -102,7 +126,7 @@ export function FollowButton({ target, targetLabel, size = 'md' }: FollowButtonP
         disabled={follow.isSaving}
         onClick={() => void press()}
       >
-        {isFollowing && <CheckIcon />}
+        <FollowIcon isFollowing={isFollowing} showPlus={showPlus} />
         {t(buttonTextKey(target, isFollowing), { name: targetLabel })}
         {/* The name says what is followed and starts with the visible words (WCAG 2.5.3); a
             genre's button already shows its name. */}

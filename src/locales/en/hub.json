@@ -252,7 +252,9 @@
         "eveningNoName": "Good evening.",
         "answered_one": "{{count}} reader answered.",
         "answered_few": "{{count}} readers answered.",
-        "answered_other": "{{count}} readers answered."
+        "answered_other": "{{count}} readers answered.",
+        "birthdayMonth": "Happy birthday month, {{name}}!",
+        "anniversary": "Happy {{productName}} anniversary, {{name}}!"
       },
       "newChapter": {
         "eyebrowNew": "New chapter from {{writer}}",

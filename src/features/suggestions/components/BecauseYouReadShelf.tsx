@@ -31,6 +31,7 @@ export function BecauseYouReadShelf() {
       anchorId="because-you-read"
       title={t('suggestions.becauseYouRead', { title: row.source.title })}
       why={t('suggestions.whyBecause', { title: row.source.title })}
+      whyStyle="line"
       stories={row.stories}
     />
   );

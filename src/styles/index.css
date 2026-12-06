@@ -243,6 +243,23 @@
 }
 
 /*
+ * cover-ribbon: the small staff-pick ribbon hanging from a cover's top edge (NEWLOOK-4, boards
+ * A04 and B01 of the website new look; kit `.rib`): 9% of the cover's width, 14.7% of its height,
+ * 12% in from the right, in the main button's colour, cut into a swallowtail. Drawn by
+ * StaffPickRibbon over the cover, so it sits above the picture and the label.
+ */
+@utility cover-ribbon {
+  position: absolute;
+  top: 0;
+  right: 12%;
+  width: 9%;
+  height: 14.7%;
+  z-index: 5;
+  background-color: var(--plum-from);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 81.6%, 0 100%);
+}
+
+/*
  * cover-edge: the hairline just inside every cover's edge (the simplified design, Robert,
  * 20 Nov 2026; the design system's .gh-book::after). A 1 px line in --cover-edge (dark at 16% by
  * day, white at 16% at night) lies over the cover's own edge, so a pale cover keeps its shape on

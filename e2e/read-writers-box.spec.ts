@@ -6,7 +6,7 @@
  * What it proves:
  * - an admin picks a writer for "To follow this week" in Stories › Featured, with a reason, and
  *   the screen lists the pick;
- * - a member then sees the box "Writers" on Read with that writer under "To follow this week";
+ * - a member then sees the side box "Writers to follow this week" on Read with that writer;
  * - an unknown username is refused with a plain sentence;
  * - the staff section passes axe at 390 px by day, in English and Romanian.
  * Test data: one story with a chapter out for adult_writer; the picks are cleared after.
@@ -101,11 +101,10 @@ test.describe('The Writers box on Read (user story 1.4)', () => {
       section.getByRole('list', { name: 'Writers picked now' }).getByText('@adult_writer'),
     ).toBeVisible();
     await staffPage.context().close();
-    // Step 2: a member opens Read and finds the writer in the box.
+    // Step 2: a member opens Read and finds the writer in the side box (board A04, NEWLOOK-4).
     const page = await openAs(browser, 'teacher', '/discover', 'en');
-    const box = page.getByRole('region', { name: 'Writers', exact: true });
-    const toFollow = box.getByRole('list', { name: 'To follow this week' });
-    await expect(toFollow.getByRole('link', { name: adultWriterName() })).toBeVisible();
+    const box = page.getByRole('region', { name: 'Writers to follow this week', exact: true });
+    await expect(box.getByRole('link', { name: adultWriterName() })).toBeVisible();
     await page.context().close();
   });
 

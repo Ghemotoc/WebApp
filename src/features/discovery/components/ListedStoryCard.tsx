@@ -14,6 +14,8 @@
  * story in one language gets no tag (Robert, 16 Nov 2026).
  * Who uses it: DiscoverShelf and StoryGrid.
  */
+import type { ReactNode } from 'react';
+
 import type { DrawnCoverChoice } from '@/components/covers/coverDesigns';
 import { InfoPill } from '@/components/ui/InfoPill';
 import { StoryCard } from '@/components/ui/StoryCard';
@@ -59,12 +61,16 @@ function LanguageTags({ languages }: { languages: ListedStory['languages'] }) {
  * @param props.cover - the cover this list gives it
  * @param props.metaLine - the line under the title when the row wants its own (the follows row's
  *   "poppyverse · 2 hours ago", CALM-7c); the writer and the chapter count otherwise
+ * @param props.secondLine - a second line under it (board A04: "New chapter 22 · 5 hours ago")
+ * @param props.withPills - false for the Read page's rows, whose cards carry no pills (board A04)
  * @returns the card, one link to the story page
  */
 export function ListedStoryCard(props: {
   story: ListedStory;
   cover: DrawnCoverChoice;
   metaLine?: string;
+  secondLine?: ReactNode;
+  withPills?: boolean;
 }) {
   const { story, cover } = props;
   const { t } = useDiscoveryTranslation();
@@ -76,24 +82,29 @@ export function ListedStoryCard(props: {
           writer: story.writer.displayName,
           translator: story.translatorName,
         });
+  // Board A04's shelf cards carry no pills (NEWLOOK-4): the Read page's rows turn them off.
+  const withPills = props.withPills ?? true;
   return (
     <StoryCard
       title={story.title}
       language={story.languageCode}
       metaLine={props.metaLine ?? t('card.meta', { writer: writerLine, count: story.chapterCount })}
+      secondLine={props.secondLine}
       cover={cover}
       href={`/s/${story.slug}`}
       wrapCover={(drawn) => <StoryCoverArt story={story} drawn={drawn} className="w-full" />}
       pill={
-        <span className="flex flex-wrap gap-2">
-          {/* Robert, 6 Nov 2026: only "Ongoing" shows as a pill; "Completed" is a filter. */}
-          {story.completionStatus === 'ongoing' && (
-            <InfoPill tone="sage">{t('status.ongoing', { ns: 'writing' })}</InfoPill>
-          )}
-          {story.appOnly && <InfoPill tone="plum">{t('card.appOnly')}</InfoPill>}
-          {story.writer.rank !== null && <RankChip rank={story.writer.rank} />}
-          <LanguageTags languages={story.languages} />
-        </span>
+        withPills ? (
+          <span className="flex flex-wrap gap-2">
+            {/* Robert, 6 Nov 2026: only "Ongoing" shows as a pill; "Completed" is a filter. */}
+            {story.completionStatus === 'ongoing' && (
+              <InfoPill tone="sage">{t('status.ongoing', { ns: 'writing' })}</InfoPill>
+            )}
+            {story.appOnly && <InfoPill tone="plum">{t('card.appOnly')}</InfoPill>}
+            {story.writer.rank !== null && <RankChip rank={story.writer.rank} />}
+            <LanguageTags languages={story.languages} />
+          </span>
+        ) : undefined
       }
     />
   );

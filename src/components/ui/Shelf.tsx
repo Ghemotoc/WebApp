@@ -71,7 +71,7 @@ function SeeAllLink({ href, count, title }: { href: string; count: number; title
   return (
     <a
       href={href}
-      className="inline-flex min-h-11 items-center px-2 type-body font-semibold text-link"
+      className="inline-flex min-h-9 items-center whitespace-nowrap type-label font-semibold text-link underline underline-offset-[3px]"
     >
       {t('shelf.viewCount', { count })}{' '}
       <span className="sr-only">{t('shelf.inRow', { title })}</span>
@@ -146,14 +146,16 @@ export function Shelf({
 
   return (
     <section id={anchorId} aria-labelledby={headingId} className="scroll-mt-6">
+      {/* NEWLOOK-4 (boards A01 and A04, kit `.sh`): the heading in Literata 28/34, then View N
+          (underlined) and the arrows 16 px apart, 16 px above the covers. */}
       <div className="mb-4 flex items-center justify-between gap-4">
         <div className="min-w-0">
           {eyebrow !== undefined && <Eyebrow>{eyebrow}</Eyebrow>}
-          <h2 id={headingId} className="m-0 type-heading">
+          <h2 id={headingId} className="m-0 type-h2">
             {title}
           </h2>
         </div>
-        <div className="flex flex-none items-center gap-1">
+        <div className="flex flex-none items-center gap-4">
           {headerAction}
           {hasMore && <SeeAllLink href={seeAllHref} count={listSize} title={title} />}
           {state.overflows && (

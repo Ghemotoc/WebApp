@@ -1,12 +1,12 @@
 /**
- * The optional birthday month and the Discover greeting in a real browser (stories S1-E2-12 and
+ * The optional birthday month and Home's greeting in a real browser (stories S1-E2-12 and
  * S1-E2-13; Robert, 25 Oct 2026, 07:07 to 07:11; QA-7, 6 Nov 2026: the month only, never a day).
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - a signed-in person saves this month (Romanian date) in Settings › Birthday, and Discover says
+ * - a signed-in person saves this month (Romanian date) in Settings › Birthday, and Home says
  *   "Happy birthday month" to them by name; the panel offers no day at all;
- * - with no birthday, in the month they joined (from the first anniversary on), Discover says
+ * - with no birthday, in the month they joined (from the first anniversary on), Home says
  *   "Happy … anniversary"; on any other day it says good morning, afternoon or evening;
  * - a moderator corrects the birthday month from the account page, with a reason, and it lands in the
  *   audit log;
@@ -46,9 +46,12 @@ async function openAs(browser: Browser, persona: SignInPersonaName, address: str
   return page;
 }
 
-/** The greeting line on Discover: the only line that ends with the persona's name. */
+/**
+ * Home's greeting, the page's one h1 (NEWLOOK-4 moved the special days there from the Read page;
+ * board A01). A busy week adds "2 readers answered." after it, so the checks match its start.
+ */
 function greeting(page: Page) {
-  return page.getByText(/, Lia Scrie[.!]$/);
+  return page.getByRole('heading', { level: 1 });
 }
 
 // The joining date before this spec moves it, so it can be put back.
@@ -78,8 +81,8 @@ test.describe('birthday and anniversary greetings (S1-E2-12, S1-E2-13)', () => {
     await panel.getByLabel('Month').selectOption(romanianMonth());
     await panel.getByRole('button', { name: 'Save birthday' }).click();
     await expect(panel.getByText('Saved.')).toBeVisible();
-    await page.goto('/discover');
-    await expect(greeting(page)).toHaveText('Happy birthday month, Lia Scrie!');
+    await page.goto('/');
+    await expect(greeting(page)).toHaveText(/^Happy birthday month, Lia Scrie!/);
   });
 
   test('the joining month gets the anniversary, other days a plain greeting', async ({
@@ -88,13 +91,13 @@ test.describe('birthday and anniversary greetings (S1-E2-12, S1-E2-13)', () => {
     // No birthday, and an account that joined two years ago this month.
     runSql(`update public.profiles set birthday_month = null,
       created_at = now() - interval '2 years' where id = '${adultWriterId}';`);
-    const page = await openAs(browser, 'adult_writer', '/discover');
+    const page = await openAs(browser, 'adult_writer', '/');
     await expect(greeting(page)).toContainText('anniversary, Lia Scrie!');
     // Joined five months ago: an ordinary day.
     runSql(`update public.profiles set created_at = now() - interval '5 months'
       where id = '${adultWriterId}';`);
     await page.reload();
-    await expect(greeting(page)).toHaveText(/^Good (morning|afternoon|evening), Lia Scrie\.$/);
+    await expect(greeting(page)).toHaveText(/^Good (morning|afternoon|evening), Lia Scrie\./);
   });
 
   test('a moderator corrects the birthday month with a reason, logged', async ({ browser }) => {

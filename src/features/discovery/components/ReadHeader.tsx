@@ -1,29 +1,27 @@
 /**
- * ReadHeader: the top of the Read page (stories S1-E5-01 and S1-E5-12; since CALM-7c the
- * simplified board New-Read).
+ * ReadHeader: the top of the Read page (stories S1-E5-01 and S1-E5-12; redrawn in NEWLOOK-4 to
+ * board A04 of the website new look, approved by Robert on 4 Dec 2026, 19:39 UTC; kit `.hm-h`).
  *
- * What it shows: the title "Read" in the display style, then one meta line with today's date and,
- * for someone signed in, the greeting ("Good morning, Lia.", or the birthday month or anniversary
- * greeting) and how many stories by writers they follow were updated this week. Under it one line
- * says nothing on the page is picked from what the reader reads, with "How ranking works" (the
- * terms' ranking section, DSA art. 27; S1-E5-03), which the board leaves out but the law needs.
- * Who shows it: DiscoverPage. What it calls: useMyNames (the name), GreetingFact and
- * FollowedUpdatesFact.
+ * What it shows: the eyebrow "Read · Friday 20 November" (the page's name and today's date), the
+ * heading "Stories, poems, plays and essays." in the 48 px display style, then the lead line:
+ * new chapters from writers here and how many classics there are, with "How ranking works" (the
+ * terms' ranking section, DSA art. 27; S1-E5-03). The classics count is the classics list's own
+ * total, so it stays true as staff load more; while it loads, or when there are none, the line
+ * leaves the classics out.
+ * Who shows it: DiscoverPage. What it calls: useStoryShelf (the classics list, the same cached
+ * read the Classics row uses) and brand (the product name).
  */
 import { Link } from 'react-router';
 
 import { brand } from '@/config/brand';
-import { useMyNames } from '@/features/account/hooks/useMyNames';
-import { displayName } from '@/features/account/lib/nameRules';
 import { dateLocaleFor } from '@/lib/romania-time';
 
+import { useStoryShelf } from '../hooks/useStoryShelf';
+import { plainList } from '../lib/listAddresses';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
-import { FollowedUpdatesFact } from './FollowedUpdatesFact';
-import { GreetingFact } from './GreetingFact';
-
 /**
- * Today's date written the reader's way ("Sunday 22 November", "duminică, 22 noiembrie").
+ * Today's date written the reader's way ("Friday 20 November", "vineri, 20 noiembrie").
  *
  * @param language - the interface language
  * @returns the date words
@@ -37,27 +35,45 @@ function todayWords(language: string): string {
 }
 
 /**
+ * The lead line's first sentence, with the classics count when there are classics.
+ *
+ * @returns the sentence
+ */
+function useIntroSentence(): string {
+  const { t, i18n } = useDiscoveryTranslation();
+  const { shelf } = useStoryShelf(plainList('classics'));
+  const classicsTotal = shelf?.total ?? 0;
+  // Step 1: no classics yet (or still loading): the sentence without them.
+  if (classicsTotal === 0) {
+    return t('discover.introNoClassics', { productName: brand.productName });
+  }
+  // Step 2: the count written the reader's way ("1,084", "1.084").
+  const formatted = new Intl.NumberFormat(i18n.language).format(classicsTotal);
+  return t('discover.introClassics', {
+    productName: brand.productName,
+    count: classicsTotal,
+    formatted,
+  });
+}
+
+/**
  * Renders the header.
  *
  * @returns the header
  */
 export function ReadHeader() {
   const { t, i18n } = useDiscoveryTranslation();
-  const { names } = useMyNames();
-  // The pen name, or the username; null for a visitor or while it loads (rule 5: no real name).
-  const name = names === null ? null : displayName(names.handle, names.penName);
+  const intro = useIntroSentence();
   return (
-    <header className="flex flex-col gap-3">
-      <h1 className="m-0 type-display">{t('discover.title')}</h1>
-      {/* One meta line: the date first, then the member's own facts (CSS draws the middots). */}
-      <ul className="meta-line">
-        <li>{todayWords(i18n.language)}</li>
-        {name !== null && <GreetingFact name={name} />}
-        {name !== null && <FollowedUpdatesFact />}
-      </ul>
-      <p className="m-0 max-w-[62ch] type-body text-ink-muted">
-        {t('discover.intro', { productName: brand.productName })}{' '}
-        <Link to="/legal/terms#section-5" className="font-semibold underline underline-offset-2">
+    <header className="flex flex-col">
+      <p className="m-0 eyebrow">{t('discover.eyebrow', { date: todayWords(i18n.language) })}</p>
+      <h1 className="mt-2 mb-0 type-display">{t('discover.heading')}</h1>
+      <p className="mt-3 mb-0 type-lead">
+        {intro}{' '}
+        <Link
+          to="/legal/terms#section-5"
+          className="font-semibold text-link underline underline-offset-[3px]"
+        >
           {t('discover.howRanking')}
         </Link>
       </p>

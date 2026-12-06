@@ -252,7 +252,9 @@
         "eveningNoName": "Bună seara.",
         "answered_one": "{{count}} cititor a răspuns.",
         "answered_few": "{{count}} cititori au răspuns.",
-        "answered_other": "{{count}} de cititori au răspuns."
+        "answered_other": "{{count}} de cititori au răspuns.",
+        "birthdayMonth": "Lună de naștere fericită, {{name}}!",
+        "anniversary": "La mulți ani pe {{productName}}, {{name}}!"
       },
       "newChapter": {
         "eyebrowNew": "Capitol nou de la {{writer}}",

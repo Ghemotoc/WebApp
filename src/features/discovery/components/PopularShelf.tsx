@@ -9,7 +9,7 @@
  */
 import { useState } from 'react';
 
-import type { ListRequest } from '../api/storyLists';
+import { popularInFor, type ListRequest } from '../api/storyLists';
 import { useStartingPopularIn } from '../hooks/usePopularIn';
 import { useStoryShelf } from '../hooks/useStoryShelf';
 import { plainList } from '../lib/listAddresses';
@@ -20,28 +20,49 @@ import { PopularInNote } from './PopularInNote';
 import { PopularInSelect } from './PopularInSelect';
 
 /**
- * The drop-down and the note above the row.
+ * The note under the heading, only when the country asked for had too few ranked stories, so the
+ * row doesn't keep an empty space above it the rest of the time.
  *
- * @returns the toolbar
+ * @param props.request - the row's list
+ * @returns the note, or nothing
  */
-function PopularToolbar({
-  request,
-  onChange,
-}: {
-  request: ListRequest;
-  onChange: (country: string) => void;
-}) {
+function PopularNoteToolbar({ request }: { request: ListRequest }) {
   // The same cached list as the shelf, so this asks the server for nothing more.
   const { shelf } = useStoryShelf(request);
+  return <PopularInNote request={request} rankedCountry={shelf?.popularIn} />;
+}
+
+/**
+ * The row for one country. Board A04 (NEWLOOK-4) puts "Popular in" and its drop-down in the
+ * heading row, before "View 54"; the note, when there is one, sits under the heading.
+ *
+ * @param props.country - the country the row ranks by ("everywhere" for the overall ranking)
+ * @param props.onChange - called with the country the reader picks
+ * @returns the shelf
+ */
+function PopularRow({
+  country,
+  onChange,
+}: {
+  country: string;
+  onChange: (country: string) => void;
+}) {
+  const { t } = useDiscoveryTranslation();
+  const request: ListRequest = { ...plainList('popular'), popularIn: country };
+  // The same cached list as the shelf, so this asks the server for nothing more.
+  const { shelf } = useStoryShelf(request);
+  // The note shows only when a country was asked for and the database fell back to everywhere.
+  const fellBack = popularInFor(request) !== null && shelf !== null && shelf.popularIn === null;
   return (
-    <div className="flex flex-col gap-2">
-      <PopularInSelect
-        id="discover-popular-in"
-        value={request.popularIn ?? ''}
-        onChange={onChange}
-      />
-      <PopularInNote request={request} rankedCountry={shelf?.popularIn} />
-    </div>
+    <DiscoverShelf
+      title={t('lists.popular')}
+      request={request}
+      cardLines="reads"
+      headerAction={
+        <PopularInSelect id="discover-popular-in" value={country} onChange={onChange} />
+      }
+      toolbar={fellBack ? <PopularNoteToolbar request={request} /> : undefined}
+    />
   );
 }
 
@@ -51,18 +72,10 @@ function PopularToolbar({
  * @returns the shelf, or nothing while the reader's country loads
  */
 export function PopularShelf() {
-  const { t } = useDiscoveryTranslation();
   const starting = useStartingPopularIn();
   // The reader's pick on this page; until they pick, the starting country.
   const [picked, setPicked] = useState<string | null>(null);
   const country = picked ?? starting;
   if (country === null) return null;
-  const request: ListRequest = { ...plainList('popular'), popularIn: country };
-  return (
-    <DiscoverShelf
-      title={t('lists.popular')}
-      request={request}
-      toolbar={<PopularToolbar request={request} onChange={setPicked} />}
-    />
-  );
+  return <PopularRow country={country} onChange={setPicked} />;
 }

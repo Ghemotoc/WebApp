@@ -38,7 +38,8 @@ describe('appPageHead', () => {
   it('uses the Romanian words the Discover screen shows', () => {
     const head = appPageHead('discover');
     expect(head.title).toBe(romanianDiscovery.discover.title);
-    expect(head.description).toBe(romanianDiscovery.discover.intro);
+    expect(head.description).toBe(romanianDiscovery.discover.introNoClassics);
+    expect(head.visible?.heading).toBe(romanianDiscovery.discover.heading);
     expect(head.language).toBe('ro');
     expect(head.isHidden).toBe(false);
   });
@@ -62,9 +63,12 @@ describe('the Discover page', () => {
     expect(html).toContain(`>${romanianDiscovery.discover.title} · Brand</title>`);
     expect(html).toContain('<html lang="ro">');
     // "{{productName}}" in the introduction becomes the site's name.
-    const description = romanianDiscovery.discover.intro.replaceAll('{{productName}}', 'Brand');
+    const description = romanianDiscovery.discover.introNoClassics.replaceAll(
+      '{{productName}}',
+      'Brand',
+    );
     expect(html).toContain(`<meta name="description" content="${description}">`);
-    expect(html).toContain(`<h1>${romanianDiscovery.discover.title}</h1>`);
+    expect(html).toContain(`<h1>${romanianDiscovery.discover.heading}</h1>`);
     expect(html).not.toContain('{{productName}}');
     expect(html).not.toContain('noindex');
   });
