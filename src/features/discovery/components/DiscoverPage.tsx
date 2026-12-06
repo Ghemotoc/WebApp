@@ -151,16 +151,21 @@ function FirstShelfAd({ word }: { word: string }) {
 }
 
 /**
- * The second wide banner, after the third row (board A04; lib/secondAdPlace.ts), drawn only once
- * that row has stories, so the two banners never end up next to each other above empty rows. It
- * reads the same cached list as the row (Popular without its country), so it asks for nothing new.
+ * The second wide banner, after the third row (board A04; lib/secondAdPlace.ts). It waits until
+ * the two rows between the banners (the second and the third) have loaded, and shows only when
+ * at least one of them has stories, so the two banners are never next to each other. An empty
+ * row (Classics for a reader whose languages have none) hides itself, so the banner then follows
+ * the row before it. It reads the same cached lists as the rows, so it asks for nothing new.
  *
- * @param props.word - the word of discover_shelves the banner follows
- * @returns the slot, or nothing while the row loads or when it is empty
+ * @param props.wordsBetween - the words of the second and third rows of discover_shelves
+ * @returns the slot, or nothing while those rows load or when both are empty
  */
-function LowerRowAd({ word }: { word: string }) {
-  const { shelf } = useStoryShelf(plainList(shelfKindFrom(word) ?? 'updated'));
-  if (shelf === null || shelf.stories.length === 0) return null;
+function LowerRowAd({ wordsBetween }: { wordsBetween: readonly [string, string] }) {
+  const second = useStoryShelf(plainList(shelfKindFrom(wordsBetween[0]) ?? 'updated'));
+  const third = useStoryShelf(plainList(shelfKindFrom(wordsBetween[1]) ?? 'updated'));
+  if (second.shelf === null || third.shelf === null) return null;
+  const storiesBetween = second.shelf.stories.length + third.shelf.stories.length;
+  if (storiesBetween === 0) return null;
   return <PageAdSlot pageKey="discover" position={2} />;
 }
 
@@ -203,7 +208,9 @@ function ShelfRows({ words, isSignedIn }: { words: string[]; isSignedIn: boolean
           {index === 0 && <BecauseYouReadShelf />}
           {/* The wide ad slot comes after them, so the reader meets stories first (board A04). */}
           {index === 0 && <FirstShelfAd word={word} />}
-          {secondAd.kind === 'afterRow' && secondAd.index === index && <LowerRowAd word={word} />}
+          {secondAd.kind === 'afterRow' && secondAd.index === index && (
+            <LowerRowAd wordsBetween={[words[index - 1] ?? word, word]} />
+          )}
         </Fragment>
       ))}
       <EveryShelfMark />
