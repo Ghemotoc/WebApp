@@ -136,7 +136,8 @@ test.describe('story status, settings and deletion (S1-E3-05)', () => {
     await page.getByRole('button', { name: 'Delete story' }).click();
     // Board D12: the dialog says what goes and asks for the title before it deletes.
     const dialog = page.getByRole('dialog', { name: 'Delete Stația meteo?' });
-    await expect(dialog.getByText(/For 30 days it waits in Recently deleted/)).toBeVisible();
+    await expect(dialog.getByText(/waits 30 days in Recently deleted, with Undo/)).toBeVisible();
+    await expect(dialog.getByText(/go with it\.$/)).toBeVisible();
     await dialog.getByRole('button', { name: 'Delete the story' }).click();
     await expect(dialog.getByText('The title doesn’t match yet.', { exact: false })).toBeVisible();
     await expect(dialog.getByLabel('Type the title to delete it')).toBeFocused();

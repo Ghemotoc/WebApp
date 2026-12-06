@@ -798,6 +798,27 @@ dialog.bg-surface,
 }
 
 /*
+ * Dialogs and sheets are white by day with no edge, and #18181B with the #2A2A2F edge at night,
+ * as the kit's .dlg and .bsheet draw them on every new-look board (NEWLOOK-7a, board D12). Boxes
+ * inside one keep the box colour, so they still show on the white. --surface-dialog and
+ * --line-dialog are set per theme in tokens.css (staff and high contrast keep the box itself).
+ * Who uses it: Sheet (every placement), which carries box-surface on its <dialog>.
+ */
+dialog.box-surface {
+  background-color: var(--surface-dialog);
+  border-color: var(--line-dialog);
+}
+
+dialog.box-surface .box-surface,
+dialog.box-surface
+  :is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surface.border-border:not(
+    dialog,
+    .shadow-popover
+  ) {
+  background-color: var(--surface-box);
+}
+
+/*
  * The profile card at the top of the account menu (AccountMenu.tsx): the box colour and edge, and
  * the soft-button lilac with a slightly darker edge on hover, so it clearly reacts to the pointer
  * (Robert, DESIGN card, 26 Nov 2026, 21:07 UTC). Keyboard focus keeps the usual ring.
