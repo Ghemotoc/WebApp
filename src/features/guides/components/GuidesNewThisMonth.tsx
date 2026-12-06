@@ -5,11 +5,13 @@
  * December" under it, and a chevron at the end.
  *
  * Which guides: newThisMonth() (lib/guidesHome.ts). Nothing shows in a month with no new guide.
- * Who shows it: GuidesHomePage. What it calls: WebsiteLink and Intl.DateTimeFormat for the day.
+ * Who shows it: GuidesHomePage. What it calls: WebsiteLink and Intl.DateTimeFormat for the day (British order in English,
+ * dateLocaleFor).
  */
 import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
 import { WebsiteLink } from '@/features/website/components/WebsiteLink';
 import { withBrand } from '@/features/website/lib/brandText';
+import { dateLocaleFor } from '@/lib/romania-time';
 import { languageAttributes } from '@/lib/text-direction';
 
 import type { GuideEntry } from '../lib/arrangeGuides';
@@ -26,7 +28,7 @@ import { useGuidesTranslation } from '../registerGuidesTranslations';
 function dayInWords(showFrom: string, language: string): string {
   // Read the parts as local calendar numbers, so the day never shifts with the time zone.
   const [year = 1970, month = 1, day = 1] = showFrom.slice(0, 10).split('-').map(Number);
-  return new Intl.DateTimeFormat(language, { day: 'numeric', month: 'long' }).format(
+  return new Intl.DateTimeFormat(dateLocaleFor(language), { day: 'numeric', month: 'long' }).format(
     new Date(year, month - 1, day),
   );
 }
