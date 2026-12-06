@@ -47,7 +47,7 @@
  * sticky, and `scroll-padding-top` in src/styles/index.css keeps anchors and focus below it.
  * A page that draws its own bar (the reader's chapter bar, CALM-5) says so through
  * PageHeaderContext, and on a narrow screen header A then steps aside, so one bar floats over
- * the paper.
+ * the paper; the reader's bar stands in for the website's top bar too (board B02, NEWLOOK-5b).
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -80,7 +80,7 @@ import { TrialFeedback } from '@/features/trial/components/TrialFeedback';
 import { PageGates } from './PageGates';
 import { FocusHeader } from './FocusHeader';
 import { HeaderSearch } from './HeaderSearch';
-import { PageHeaderContext } from './pageHeaderContext';
+import { PageHeaderContext, type PageHeaderOwnership } from './pageHeaderContext';
 import { Footer } from './Footer';
 import { FooterAboutContext } from './footerAboutContext';
 import { PhoneHeader } from './PhoneHeader';
@@ -136,12 +136,15 @@ function WideHeader() {
 /**
  * Picks the header for the window's width and the page on screen.
  *
- * @param isOwnedByPage - true while the page draws its own narrow-screen bar (CALM-5)
+ * @param ownership - which headers the page draws its own bar in place of (CALM-5, NEWLOOK-5b)
  * @returns the header (null when the page draws its own), and whether the tab bar is on screen
  */
-function useShellHeader(isOwnedByPage: boolean) {
+function useShellHeader(ownership: PageHeaderOwnership) {
   const isNarrow = useIsNarrowScreen();
   const { pathname } = useLocation();
+  // NEWLOOK-5b, board B02: the reader's bar is the only bar at every width.
+  if (ownership === 'every') return { header: null, hasTabBar: false };
+  const isOwnedByPage = ownership === 'narrow';
   if (!isNarrow) {
     return { header: <WideHeader />, hasTabBar: false };
   }
@@ -180,11 +183,11 @@ export function AppLayout() {
   const { userId } = useSession();
   usePendingPictureRetry(userId);
   // Whether the page draws its own narrow-screen bar (the reader's chapter bar, CALM-5).
-  const [isHeaderOwnedByPage, setIsHeaderOwnedByPage] = useState(false);
+  const [headerOwnership, setHeaderOwnership] = useState<PageHeaderOwnership>('none');
   // The story statement a story's page puts in the footer, or null (CALM-9s).
   const [storyStatement, setStoryStatement] = useState<StoryStatement | null>(null);
   // Header A, header B with the tab bar, or the website top bar (bundle G4 SHELL).
-  const { header, hasTabBar } = useShellHeader(isHeaderOwnedByPage);
+  const { header, hasTabBar } = useShellHeader(headerOwnership);
 
   // No background of its own: the flat page colour comes from <html> (src/styles/index.css), so
   // every page and theme share one place for it.
@@ -210,7 +213,7 @@ export function AppLayout() {
         {/* The notice banner staff publish from Website › Notice banners (S1-E11-10). */}
         <NoticeStrip />
         <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
-          <PageHeaderContext.Provider value={setIsHeaderOwnedByPage}>
+          <PageHeaderContext.Provider value={setHeaderOwnership}>
             <FooterAboutContext.Provider value={setStoryStatement}>
               <PageGates />
             </FooterAboutContext.Provider>

@@ -238,7 +238,9 @@
       "tooLong": "Select less to comment",
       "tooLongHint": "Up to {{limit}} characters. These words have {{count}}.",
       "barLabel": "Comment on the chosen words"
-    }
+    },
+    "storyButton": "Story",
+    "backToStoryPage": "Back to the story page"
   },
   "teaser": {
     "shared": "Shared with you · chapter {{number}} of {{total}}",

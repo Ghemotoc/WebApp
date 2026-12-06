@@ -7,6 +7,7 @@
  * item's type, its reference (a username for a profile, a row ID for anything else) and the words
  * the reporter sees. It opens ReportDialog; nothing else is needed on the screen.
  * Board (Reader): a plain text button "Report" beside Like, Comments and Share; no doodle.
+ * `look="quiet"` is the 44 px quiet button with the word only (the reader's bar, board B02).
  * Looks (bundle G8c, boards Chat and ModMail): `look="pill"` draws a small grey glass pill with a
  * flag and the word, and `look="icon"` a round glass button with only the flag (the chat's
  * per-message Report); the accessible name names the item either way.
@@ -50,7 +51,7 @@ export interface ReportButtonProps {
 }
 
 /** The looks of the button (bundle G8c; flaggedText from board B01, bundle 2). */
-export type ReportButtonLook = 'text' | 'flaggedText' | 'pill' | 'icon' | 'meta';
+export type ReportButtonLook = 'text' | 'flaggedText' | 'pill' | 'icon' | 'meta' | 'quiet';
 
 /** The Button variant and extra classes for each look. */
 const lookStyles: Record<ReportButtonLook, { variant: 'text' | 'secondary'; className: string }> = {
@@ -60,7 +61,12 @@ const lookStyles: Record<ReportButtonLook, { variant: 'text' | 'secondary'; clas
   icon: { variant: 'secondary', className: 'size-9 shrink-0 px-0' },
   // NEWLOOK-5a, board B01 `.slinks`: a small underlined word in the meta colour.
   meta: { variant: 'text', className: 'hit-target h-6 type-meta text-ink-muted' },
+  // NEWLOOK-5b, board B02 `.rbar`: the 44 px quiet button with the word only.
+  quiet: { variant: 'secondary', className: 'shrink-0' },
 };
+
+/** The looks that draw the flag before the word (or alone, for the icon). */
+const lookShowsFlag: ReadonlySet<ReportButtonLook> = new Set(['flaggedText', 'pill', 'icon']);
 
 /** The longest passage the database keeps (reports_copy_field_lengths). */
 const longestPassage = 4000;
@@ -124,9 +130,7 @@ export function ReportButton({
         onClick={open}
       >
         {/* The flag is decorative: the accessible name says what is reported. */}
-        {look !== 'text' && look !== 'meta' && (
-          <NavIcon name="flag" size={look === 'icon' ? 16 : 14} />
-        )}
+        {lookShowsFlag.has(look) && <NavIcon name="flag" size={look === 'icon' ? 16 : 14} />}
         {look !== 'icon' && (visibleLabel ?? t('actions.report'))}
         {screenReaderEnd !== undefined && <span className="sr-only"> {screenReaderEnd}</span>}
       </Button>

@@ -538,6 +538,7 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
       <ChapterBar
         chapter={chapter}
         minutesLeft={screen.barMinutes}
+        progress={screen.track.progress}
         settings={aa}
         contents={contents}
         characters={characters}

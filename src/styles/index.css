@@ -1811,22 +1811,20 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 }
 /* The reader's row (bundle CALM-5; handover Step 3; board New-Reader): the chapter on the left
    and, from 1280 px, the 360 px side column "Reading tools" 48 px away, which stays in view under
-   the chapter bar as the reader scrolls. --reader-bar-top is where the chapter bar sticks: under
-   the website's top bar from 1024 px, 12 px from the top (clear of the notch) below that, where
-   the bar is the only one while reading (handover Step 2). */
+   the chapter bar as the reader scrolls. --reader-bar-top is where the chapter bar sticks: at the
+   top of the window at every width, because the reader's bar is the only bar while reading
+   (board B02, NEWLOOK-5b; the website's top bar steps aside). */
 :root {
-  --reader-bar-top: calc(12px + env(safe-area-inset-top));
+  --reader-bar-top: env(safe-area-inset-top);
 }
-@media (min-width: 1024px) {
-  :root {
-    --reader-bar-top: 96px;
-  }
-}
+/* Board B02 `.rbar`: the band runs the whole window, past the page column on both sides. The
+   page has no sideways scroll (html overflow-x: clip below), so 100vw's scrollbar width is cut. */
 .tmc-chapter-bar {
   top: var(--reader-bar-top);
+  margin-inline: calc(50% - 50vw);
 }
-/* The page column's side space (PageContainer: px-6 md:px-8 lg:px-16), which the reader's bar and
-   paper reach past on smaller screens. Keep the two in step when the column changes. */
+/* The page column's side space (PageContainer: px-6 md:px-8 lg:px-16). Keep it in step when the
+   column changes. */
 :root {
   --page-column-side: 24px;
 }
@@ -1840,12 +1838,8 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
     --page-column-side: 64px;
   }
 }
-/* Below 1024 px the bar sits 12 px from each edge of the screen (board New-PhoneReader), so it
-   reaches past the page column's side space. */
-@media (max-width: 1023px) {
-  .tmc-chapter-bar {
-    margin-inline: calc(12px - var(--page-column-side));
-  }
+html:has(.tmc-chapter-bar) {
+  overflow-x: clip;
 }
 @media (min-width: 1280px) {
   .tmc-reader-row {
