@@ -269,7 +269,10 @@ test.describe('the Writers’ hub and Resources (G9a)', () => {
   test('the hub’s Contests and results link opens every contest and the results', async ({
     browser,
   }) => {
-    // Board A03 (NEWLOOK-3c): the link at the right of the Contests heading.
+    // Board A03 (NEWLOOK-3c): the link at the right of the Contests heading. The account reads
+    // Romanian here: the account's own language wins over the browser's, and the earlier tests
+    // leave it in English, so set it rather than depend on the order the tests ran in.
+    runSql(`update public.profiles set locale = 'ro' where handle = '${account.handle}';`);
     const page = await openSignedIn(browser);
     // Errors the page throws, so a broken render says why instead of only timing out.
     const pageErrors: string[] = [];
