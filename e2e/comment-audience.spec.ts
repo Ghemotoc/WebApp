@@ -69,7 +69,7 @@ test.describe('who can comment on a story (MUST-1a)', () => {
     browser,
   }) => {
     const page = await openAs(browser, 'teacher');
-    await expect(page.getByRole('heading', { name: '0 comments' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '0 chapter comments' })).toBeVisible();
     await expect(page.getByText(followersOnlyLine)).toBeVisible();
     await expect(page.getByLabel('Add a comment')).toHaveCount(0);
     await page.context().close();
@@ -79,7 +79,7 @@ test.describe('who can comment on a story (MUST-1a)', () => {
     const page = await openAs(browser, 'blocker');
     await page.getByLabel('Add a comment').fill('I follow this writer.');
     await page.getByRole('button', { name: 'Post comment' }).click();
-    await expect(page.getByRole('heading', { name: '1 comment' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '1 chapter comment' })).toBeVisible();
     await expect(page.getByText(followersOnlyLine)).toHaveCount(0);
     await page.context().close();
   });

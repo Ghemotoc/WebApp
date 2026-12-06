@@ -1,9 +1,9 @@
 {
   "section": {
     "eyebrow": "Comments",
-    "heading_one": "{{count}} comment",
-    "heading_few": "{{count}} comments",
-    "heading_other": "{{count}} comments",
+    "heading_one": "{{count}} chapter comment",
+    "heading_few": "{{count}} chapter comments",
+    "heading_other": "{{count}} chapter comments",
     "newestFirst": "Newest first",
     "oldestFirst": "Oldest first",
     "order": "Order of comments",
@@ -28,7 +28,7 @@
     "post": "Post comment",
     "postReply": "Post reply",
     "cancel": "Cancel",
-    "kind": "Be kind. Every report is read by a person.",
+    "kind": "Be kind. A person reads every report.",
     "posted": "Comment posted.",
     "paragraphLabel": "Comment on this paragraph",
     "missing": "Write a comment first."
@@ -53,8 +53,7 @@
   },
   "comment": {
     "writer": "Writer",
-    "spoilerLabel": "Spoiler.",
-    "spoilerNote": "This comment is marked as a spoiler.",
+    "spoilerNote": "Marked as a spoiler.",
     "showSpoiler": "Show spoiler",
     "reply": "Reply",
     "delete": "Delete",
@@ -87,6 +86,7 @@
   },
   "downvote": {
     "label": "Downvote",
+    "onlyModerators": "only moderators see it",
     "sent": "Downvote sent. It’s private: nobody sees a count, not even the writer. Only moderators look at it.",
     "failures": {
       "read_only": "This account can’t downvote yet.",

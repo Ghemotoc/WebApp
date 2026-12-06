@@ -1,9 +1,9 @@
 {
   "section": {
     "eyebrow": "Comentarii",
-    "heading_one": "{{count}} comentariu",
-    "heading_few": "{{count}} comentarii",
-    "heading_other": "{{count}} de comentarii",
+    "heading_one": "{{count}} comentariu la capitol",
+    "heading_few": "{{count}} comentarii la capitol",
+    "heading_other": "{{count}} de comentarii la capitol",
     "newestFirst": "Cele mai noi primele",
     "oldestFirst": "Cele mai vechi primele",
     "order": "Ordinea comentariilor",
@@ -28,7 +28,7 @@
     "post": "Publică comentariul",
     "postReply": "Publică răspunsul",
     "cancel": "Renunță",
-    "kind": "Fii blând. Fiecare raportare e citită de un om.",
+    "kind": "Fii blând. Un om citește fiecare raportare.",
     "posted": "Comentariu publicat.",
     "paragraphLabel": "Comentează acest paragraf",
     "missing": "Scrie mai întâi un comentariu."
@@ -53,8 +53,7 @@
   },
   "comment": {
     "writer": "Scriitor",
-    "spoilerLabel": "Spoiler.",
-    "spoilerNote": "Comentariul acesta e marcat ca spoiler.",
+    "spoilerNote": "Marcat ca spoiler.",
     "showSpoiler": "Arată spoilerul",
     "reply": "Răspunde",
     "delete": "Șterge",
@@ -87,6 +86,7 @@
   },
   "downvote": {
     "label": "Vot negativ",
+    "onlyModerators": "doar moderatorii îl văd",
     "sent": "Vot negativ trimis. E privat: nimeni nu vede un număr, nici măcar scriitorul. Doar moderatorii se uită la el.",
     "failures": {
       "read_only": "Contul nu poate da încă vot negativ.",

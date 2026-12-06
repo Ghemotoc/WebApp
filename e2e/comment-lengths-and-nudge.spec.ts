@@ -79,8 +79,12 @@ test.describe('comment lengths and the kind-words nudge', () => {
   test('the chapter box counts to 3,000 and a paragraph’s box to 500', async ({ browser }) => {
     const page = await openAs(browser, 'teacher', chapterAddress);
     const box = chapterBox(page);
-    await expect(box.getByText('0 / 3,000')).toBeVisible();
+    // Board B03: the empty box shows no counter; it appears once something is typed.
+    await expect(box.getByText('0 / 3,000')).toHaveCount(0);
     await expect(box.getByRole('textbox')).toHaveAttribute('maxlength', '3000');
+    await box.getByRole('textbox').fill('Hello');
+    await expect(box.getByText('5 / 3,000')).toBeVisible();
+    await box.getByRole('textbox').fill('');
     // A paragraph's thread has the shorter limit.
     await page
       .locator('.tmc-paragraph-row', { has: page.locator('p[data-block="2"]') })

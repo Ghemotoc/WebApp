@@ -139,7 +139,7 @@ test.describe('comments on a paragraph (S1-E6-06)', () => {
     await expect(marker).toHaveAccessibleName('1 comment on this paragraph');
     // The other paragraphs have none, and the main list says where the comment is.
     await expect(markerOf(page, 1)).toHaveAccessibleName('Comment on this paragraph');
-    await expect(page.locator('#comments-heading')).toHaveText('1 comment');
+    await expect(page.locator('#comments-heading')).toHaveText('1 chapter comment');
     await expect(page.getByText('On paragraph 2', { exact: true })).toBeVisible();
     // Close and Escape shut the thread and give focus back to the marker.
     await thread.getByRole('button', { name: 'Close' }).click();

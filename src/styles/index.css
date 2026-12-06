@@ -2557,6 +2557,19 @@ html[data-comment-bar] .tmc-quote-share-bar {
   text-decoration: underline;
 }
 
+/*
+ * The writer's reply under a chapter comment is a raspberry bubble with white words (board
+ * B03-ReaderComments, the kit's `.bub.wr`; NEWLOOK-5b): the name, the meta line, the words and any
+ * link in them take the colour on the main fill.
+ */
+.tmc-comment-on-raspberry .text-ink,
+.tmc-comment-on-raspberry .text-link,
+.tmc-comment-on-raspberry a,
+.tmc-comment-on-raspberry .meta-line,
+.tmc-comment-on-raspberry .meta-line > li + li::before {
+  color: var(--on-plum);
+}
+
 /* The quote above a comment whose words the writer has since changed (board B13). */
 .tmc-comment-quote {
   margin: 0 0 4px;

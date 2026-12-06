@@ -56,7 +56,7 @@ async function openAs(browser: Browser, persona: SignInPersonaName): Promise<Pag
   await context.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
   const page = await context.newPage();
   await page.goto(chapterAddress);
-  await expect(page.getByRole('heading', { name: '1 comment' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '1 chapter comment' })).toBeVisible();
   return page;
 }
 

@@ -75,9 +75,9 @@ test.describe('comments on a chapter (S1-E6-01)', () => {
 
   test('teacher comments; the writer replies one level deep', async ({ browser }) => {
     const teacher = await openAs(browser, 'teacher');
-    await expect(teacher.getByRole('heading', { name: '0 comments' })).toBeVisible();
+    await expect(teacher.getByRole('heading', { name: '0 chapter comments' })).toBeVisible();
     await postComment(teacher, 'I had to put my phone down for a minute.');
-    await expect(teacher.getByRole('heading', { name: '1 comment' })).toBeVisible();
+    await expect(teacher.getByRole('heading', { name: '1 chapter comment' })).toBeVisible();
     await expect(teacher.getByRole('article', { name: 'teacher' })).toContainText(
       'put my phone down',
     );
@@ -90,7 +90,7 @@ test.describe('comments on a chapter (S1-E6-01)', () => {
     await writer.getByRole('button', { name: 'Post reply' }).click();
     const replies = writer.getByRole('group', { name: 'Replies to teacher' });
     await expect(replies.getByRole('article', { name: 'Lia Scrie' })).toContainText('four drafts');
-    await expect(replies.getByText('Writer', { exact: true })).toBeVisible();
+    await expect(replies.getByText('· Writer', { exact: true })).toBeVisible();
     await expect(replies.getByRole('button', { name: /^Reply/ })).toHaveCount(0);
     await writer.context().close();
   });
@@ -98,11 +98,11 @@ test.describe('comments on a chapter (S1-E6-01)', () => {
   test('a spoiler stays hidden until “Show spoiler”', async ({ browser }) => {
     const teacher = await openAs(browser, 'teacher');
     await postComment(teacher, 'Chapter 15 tells you who was in the lift.', true);
-    await expect(teacher.getByRole('heading', { name: '3 comments' })).toBeVisible();
+    await expect(teacher.getByRole('heading', { name: '3 chapter comments' })).toBeVisible();
     await teacher.context().close();
 
     const reader = await openAs(browser, 'blocker');
-    await expect(reader.getByText('This comment is marked as a spoiler.')).toBeVisible();
+    await expect(reader.getByText('Marked as a spoiler.')).toBeVisible();
     await expect(reader.getByText('who was in the lift')).toHaveCount(0);
     await reader.getByRole('button', { name: 'Show spoiler' }).click();
     await expect(reader.getByText('Chapter 15 tells you who was in the lift.')).toBeVisible();
@@ -122,10 +122,10 @@ test.describe('comments on a chapter (S1-E6-01)', () => {
     const spoiler = writer.getByRole('article', { name: 'teacher' }).filter({ hasText: 'Spoiler' });
     // Design books item 14: no question first; the undo note offers Undo for 8 seconds.
     await spoiler.getByRole('button', { name: 'Delete the comment by teacher' }).click();
-    await expect(writer.getByRole('heading', { name: '2 comments' })).toBeVisible();
+    await expect(writer.getByRole('heading', { name: '2 chapter comments' })).toBeVisible();
     const note = writer.locator('[aria-live]').filter({ hasText: 'Comment deleted.' });
     await note.getByRole('button', { name: 'Undo' }).click();
-    await expect(writer.getByRole('heading', { name: '3 comments' })).toBeVisible();
+    await expect(writer.getByRole('heading', { name: '3 chapter comments' })).toBeVisible();
     await writer.context().close();
   });
 
@@ -142,8 +142,8 @@ test.describe('comments on a chapter (S1-E6-01)', () => {
     await expect(
       writer.locator('[aria-live]').filter({ hasText: 'couldn’t be undone' }),
     ).toContainText('That couldn’t be undone. Try again from the page.');
-    await expect(writer.getByRole('heading', { name: '2 comments' })).toBeVisible();
-    await expect(writer.getByText('This comment is marked as a spoiler.')).toHaveCount(0);
+    await expect(writer.getByRole('heading', { name: '2 chapter comments' })).toBeVisible();
+    await expect(writer.getByText('Marked as a spoiler.')).toHaveCount(0);
     await writer.context().close();
   });
 

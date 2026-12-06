@@ -60,7 +60,7 @@ const lookStyles: Record<ReportButtonLook, { variant: 'text' | 'secondary'; clas
   pill: { variant: 'secondary', className: 'h-9 px-4 type-meta' },
   icon: { variant: 'secondary', className: 'size-9 shrink-0 px-0' },
   // NEWLOOK-5a, board B01 `.slinks`: a small underlined word in the meta colour.
-  meta: { variant: 'text', className: 'hit-target h-6 type-meta text-ink-muted' },
+  meta: { variant: 'text', className: 'hit-target h-6 type-meta font-normal text-ink-muted' },
   // NEWLOOK-5b, board B02 `.rbar`: the 44 px quiet button with the word only.
   quiet: { variant: 'secondary', className: 'shrink-0' },
 };
@@ -117,6 +117,8 @@ export function ReportButton({
     <>
       <Button
         variant={lookStyles[look].variant}
+        // The meta look is 13 px words: the tiny size keeps the default 15 px label from winning.
+        size={look === 'meta' ? 'tiny' : undefined}
         className={lookStyles[look].className}
         aria-haspopup="dialog"
         // Visible words that already say what is reported ("Report this story") are the name, so

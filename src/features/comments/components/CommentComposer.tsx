@@ -2,12 +2,13 @@
  * CommentComposer: "Add a comment" under the chapter, and the smaller reply box under a comment
  * (story S1-E6-01; board 3.5).
  *
- * Board values (B05-ReaderEnd, BOOKS B05): the label, a 3-row text box, "Hide as a spoiler" with
- * the "0 / 3,000" counter at the end of its line, the quiet "Post comment" button (the chapter's
- * one main button is Next chapter) and "Be kind. Every report is read by a person." The board
- * draws no card round the box and puts Post at the right; the box keeps no card here either, and
- * Post sits on the left (ButtonRow, design books item 8). The counter is linked to the box with
- * aria-describedby, so a screen reader hears it with the field. A refusal is said in plain words,
+ * Board values (B03-ReaderComments, the kit's `.cmp`; NEWLOOK-5b): the label "Add a comment", a
+ * 3-row text box with the 12 px field corner, then one line: "Hide as a spoiler", "Be kind. A person
+ * reads every report." in meta type, and the small quiet "Post comment" at its far end (the
+ * chapter's one main button is in the end row). The board shows the empty box with no counter, so
+ * the chapter's box shows "12 / 3,000" only once something is typed; a reply and a paragraph's
+ * note (board B03's notes panel, "25 / 500") always show theirs. The counter is linked to the box
+ * with aria-describedby while it shows, so a screen reader hears it with the field. A refusal is said in plain words,
  * the limit with the minutes to wait (criterion 4), a pause of new comments with its end in
  * the viewer's own local time (bundles CALM-8 and CALM-8b: the writer paused them after the box
  * was drawn). When the box comes
@@ -28,7 +29,6 @@
 import { useEffect, useId, useRef, type RefObject } from 'react';
 
 import { Button } from '@/components/ui/Button';
-import { ButtonRow } from '@/components/ui/ButtonRow';
 import { FieldProblem } from '@/components/ui/FieldProblem';
 import { PersonalDetailsNote } from '@/features/privacy/components/PersonalDetailsNote';
 import { RulesWalkthrough } from '@/features/safety/components/RulesWalkthrough';
@@ -129,68 +129,75 @@ interface ComposerControlsProps {
   counterId: string;
   limit: string;
   isReply: boolean;
+  /** A reply or a paragraph's note: no kind line, and the counter always shows. */
+  isCompact: boolean;
+  isCounterShown: boolean;
   onCancel?: () => void;
 }
 
 /**
- * "Hide as a spoiler", the counter, Cancel (replies) and the Post button.
+ * The counter, "12 / 3,000", linked to the box (aria-describedby) while it shows.
  *
- * @returns the line under the text box
+ * @returns the counter
  */
-function ComposerControls({
-  composer,
-  counterId,
-  limit,
-  isReply,
-  onCancel,
-}: ComposerControlsProps) {
+function ComposerCounter(props: { id: string; count: number; limit: string }) {
   const { t } = useCommentsTranslation();
-  const count = composer.text.length;
+  const values = { count: props.count, limit: props.limit };
   return (
-    <>
-      <div className="flex flex-wrap items-center gap-3">
-        <label className="inline-flex min-h-11 cursor-pointer items-center gap-3 type-body text-ink">
-          <input
-            type="checkbox"
-            checked={composer.isSpoiler}
-            onChange={(event) => composer.setIsSpoiler(event.target.checked)}
-            className="m-0 size-[18px] accent-link"
-          />
-          {t('composer.spoiler')}
-        </label>
-        {/* Board B05-ReaderEnd: the counter sits at the end of the spoiler line. */}
-        <span id={counterId} className="ml-auto type-meta text-ink-muted">
-          <span aria-hidden="true">{t('composer.counter', { count, limit })}</span>
-          <span className="sr-only">{t('composer.counterLabel', { count, limit })}</span>
-        </span>
-      </div>
-      {/* Buttons on the left (ButtonRow rule); Post is quiet, as the chapter's main button is
-          Next chapter (one main button a screen, CALM-2; board B05-ReaderEnd). */}
-      <ButtonRow>
-        <Button type="submit" variant="secondary" disabled={composer.posting.isPosting}>
-          {t(isReply ? 'composer.postReply' : 'composer.post')}
-        </Button>
-        {isReply && (
-          <Button variant="text" onClick={onCancel}>
-            {t('composer.cancel')}
-          </Button>
-        )}
-      </ButtonRow>
-    </>
+    <span id={props.id} className="type-meta text-ink-muted">
+      <span aria-hidden="true">{t('composer.counter', values)}</span>
+      <span className="sr-only">{t('composer.counterLabel', values)}</span>
+    </span>
   );
 }
 
 /**
- * Under the form: a refusal in plain words, the "Your comment is up." status for screen readers
- * and, on the full box, "Be kind. Every report is read by a person."
+ * The line under the text box (board B03): "Hide as a spoiler", the kind line (the chapter's box)
+ * or the counter (a reply, a paragraph's note, or once something is typed), then Post comment at
+ * the far end and Cancel on a reply. Post is quiet: the chapter's one main button is in the end row
+ * (one main button a screen, CALM-2).
+ *
+ * @returns the line under the text box
+ */
+function ComposerControls(props: ComposerControlsProps) {
+  const { composer, isReply } = props;
+  const { t } = useCommentsTranslation();
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <label className="inline-flex min-h-11 cursor-pointer items-center gap-3 type-body text-ink">
+        <input
+          type="checkbox"
+          checked={composer.isSpoiler}
+          onChange={(event) => composer.setIsSpoiler(event.target.checked)}
+          className="m-0 size-[22px] accent-link"
+        />
+        {t('composer.spoiler')}
+      </label>
+      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-3">
+        {!props.isCompact && <span className="type-meta text-ink-muted">{t('composer.kind')}</span>}
+        {props.isCounterShown && (
+          <ComposerCounter id={props.counterId} count={composer.text.length} limit={props.limit} />
+        )}
+      </span>
+      <Button type="submit" variant="secondary" size="small" disabled={composer.posting.isPosting}>
+        {t(isReply ? 'composer.postReply' : 'composer.post')}
+      </Button>
+      {isReply && (
+        <Button variant="text" size="small" onClick={props.onCancel}>
+          {t('composer.cancel')}
+        </Button>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Under the form: a refusal in plain words and the "Your comment is up." status for screen
+ * readers.
  *
  * @returns the feedback lines
  */
-function ComposerFeedback(props: {
-  composer: CommentComposerState;
-  limit: string;
-  isCompact: boolean;
-}) {
+function ComposerFeedback(props: { composer: CommentComposerState; limit: string }) {
   const { t, i18n } = useCommentsTranslation();
   const failure = props.composer.posting.failure;
   return (
@@ -203,7 +210,6 @@ function ComposerFeedback(props: {
       <p role="status" className="sr-only">
         {props.composer.justPosted ? t('composer.posted') : ''}
       </p>
-      {!props.isCompact && <p className="m-0 type-meta text-ink-muted">{t('composer.kind')}</p>}
     </>
   );
 }
@@ -253,6 +259,30 @@ function labelText(props: CommentComposerProps): [string, Record<string, unknown
 }
 
 /**
+ * Whether the counter shows: always on a reply or a paragraph's note, and on the chapter's box once
+ * something is typed (board B03 draws the empty box with none).
+ *
+ * @param isCompact - a reply or a paragraph's note
+ * @param text - what is typed
+ * @returns true when the counter shows
+ */
+function counterIsShown(isCompact: boolean, text: string): boolean {
+  return isCompact || text !== '';
+}
+
+/**
+ * The box's aria-describedby: the counter while it shows and the missing-words line while it
+ * shows.
+ *
+ * @param ids - each ID, or false when its part isn't on screen
+ * @returns the IDs joined by spaces, or undefined when neither shows
+ */
+function describedByOf(...ids: (string | false)[]): string | undefined {
+  const shown = ids.filter((id): id is string => id !== false);
+  return shown.length === 0 ? undefined : shown.join(' ');
+}
+
+/**
  * Renders the form.
  *
  * @returns the composer
@@ -272,21 +302,22 @@ export function CommentComposer(props: CommentComposerProps) {
     onDone: props.onDone,
   });
   useFocusWhenAsked(textBoxRef, props.focusOnMount === true);
-  const limitNumber = useCommentLimit(
-    props.paragraph !== undefined || props.isOnParagraph === true,
-  );
+  const isOnParagraph = props.paragraph !== undefined || props.isOnParagraph === true;
+  const limitNumber = useCommentLimit(isOnParagraph);
   const limit = new Intl.NumberFormat(i18n.language).format(limitNumber);
   const isReply = props.replyTo !== undefined;
   // Design books item 9: Post stays pressable and says what is missing beside the box.
   const missing = useMissingField(composer.text.trim() === '', fieldId);
   // A reply and a paragraph's comment get the smaller box, with no placeholder or kind line.
   const isCompact = isReply || props.paragraph !== undefined;
+  const isCounterShown = counterIsShown(isCompact, composer.text);
+  const describedBy = describedByOf(isCounterShown && counterId, missing.isShown && missingId);
   return (
     <form
       onSubmit={missing.submitWhenReady((event) => void composer.send(event))}
       className="flex flex-col gap-3"
     >
-      <label htmlFor={fieldId} className="type-body font-semibold text-ink">
+      <label htmlFor={fieldId} className="type-label font-semibold text-ink">
         {props.label ?? t(...labelText(props))}
       </label>
       <textarea
@@ -297,9 +328,9 @@ export function CommentComposer(props: CommentComposerProps) {
         value={composer.text}
         onChange={(event) => composer.setText(event.target.value)}
         placeholder={isCompact ? undefined : t('composer.placeholder')}
-        aria-describedby={missing.isShown ? `${counterId} ${missingId}` : counterId}
+        aria-describedby={describedBy}
         aria-invalid={missing.isShown ? true : undefined}
-        className="w-full resize-y rounded-card border border-control-border bg-paper px-4 py-4 type-body leading-normal text-ink"
+        className="w-full resize-y rounded-field border border-control-border bg-field px-3 py-2 type-body text-ink"
       />
       <FieldProblem id={missingId} isShown={missing.isShown}>
         {t('composer.missing')}
@@ -310,9 +341,11 @@ export function CommentComposer(props: CommentComposerProps) {
         counterId={counterId}
         limit={limit}
         isReply={isReply}
+        isCompact={isCompact}
+        isCounterShown={isCounterShown}
         onCancel={props.onDone}
       />
-      <ComposerFeedback composer={composer} limit={limit} isCompact={isCompact} />
+      <ComposerFeedback composer={composer} limit={limit} />
     </form>
   );
 }
