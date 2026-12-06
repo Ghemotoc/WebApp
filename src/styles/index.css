@@ -1503,41 +1503,50 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   color: var(--link);
   text-decoration: underline;
 }
-/* Footnotes (BOOKS-D05b; boards D13-EditorFootnotes and B15-ReaderFootnotes). The number in the
-   text is a button: a small raised number in the link colour, in a 24 px box so it is a WCAG 2.2
-   target, lifted half a line by `top` (which moves it without making the line taller). In the
-   editor it sits in a soft tint chip, so the writer sees it isn't typed text; an open note fills
-   the chip with the main colour there and with the tint in the reader. */
+/* Footnotes (BOOKS-D05b; boards D13-EditorFootnotes and B15-ReaderFootnotes; the kit's .fn and
+   .fnnum, NEWLOOK-5b). The number in the text is a button: a small raised 20 px chip with 6 px
+   corners, the control edge and Inter 600 12 px, lifted half a line by `top` (which moves it
+   without making the line taller), in a 24 px target (the ::after). Open, it is Revolver with
+   white words (violet at night), as every open control. In the editor it is the lilac chip of
+   board D13, so the writer sees it isn't typed text. */
 .tmc-footnote-marker {
   position: relative;
   top: -0.5em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 24px;
-  height: 24px;
-  margin: 0 1px;
+  min-width: 20px;
+  height: 20px;
+  margin: 0 2px;
   padding: 0 4px;
-  border: 0;
-  border-radius: 9999px;
-  background: none;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-cover);
+  background: var(--field);
   font-family: var(--font-body);
   font-size: 12px;
   font-weight: 600;
   line-height: 16px;
-  color: var(--link);
+  color: var(--ink);
   cursor: pointer;
 }
+.tmc-footnote-marker::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+}
 .tmc-footnote-marker[aria-expanded='true'] {
-  background: var(--tint);
-  color: var(--heading);
+  border-color: var(--chip-on);
+  background: var(--chip-on);
+  color: var(--chip-on-text);
 }
 .tmc-chapter-text--editor .tmc-footnote-marker {
-  background: var(--tint);
+  border-color: var(--hero-line);
+  background: var(--hero);
 }
 .tmc-chapter-text--editor .tmc-footnote-marker[aria-expanded='true'] {
-  background: var(--primary);
-  color: var(--on-primary);
+  border-color: var(--chip-on);
+  background: var(--chip-on);
+  color: var(--chip-on-text);
 }
 /* The toolbar's Footnote button draws "fn" here, so the letters aren't part of its name. */
 .tmc-footnote-mark::before {
