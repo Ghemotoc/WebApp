@@ -11,6 +11,8 @@
  * - moving a published chapter asks "Change the order readers see?" ("Keep the order" keeps it),
  *   a draft moves straight away, titles carry their chapter number, and the four numbers count
  *   chapters by state, the words out and the status with the marked last chapter (board D03);
+ * - Download opens the D19 dialog; Published chapters only as Markdown counts the chapters out
+ *   and saves "<slug>.md" made in the browser (NEWLOOK-7a);
  * - a long story opens on its newest six chapters with "Show chapters 1 to N";
  * - More holds Preview, Schedule, Copy link and Delete, with the addresses the editor reads;
  * - a chapter whose number changed says where it was ("moved here from chapter 2" for the one
@@ -22,6 +24,8 @@
  *   with the days left (30), and Restore brings it back at the end of the list.
  * Test data: chapters made in SQL on adult_writer's seed story "Stația meteo"; deleted after.
  */
+import { readFile } from 'node:fs/promises';
+
 import AxeBuilder from '@axe-core/playwright';
 import { type Browser, type Locator, type Page } from '@playwright/test';
 import { expect, test } from './support/test';
@@ -424,6 +428,38 @@ test.describe('Manage chapters (S1-E3-04)', () => {
       secondRow.getByRole('link', { name: 'Vântul de miercuri', exact: true }),
     ).toBeVisible();
     await expect(secondRow).toContainText('2');
+  });
+
+  test('Download makes the published chapters as a Markdown file in the browser', async ({
+    browser,
+  }) => {
+    const page = await openManageChapters(browser);
+    // Board D19 (NEWLOOK-7a): Download opens "Download <title>" over the page.
+    await page.getByRole('button', { name: 'Download', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: /^Download / });
+    await expect(dialog).toBeVisible();
+    await expect(
+      dialog.getByRole('radio', { name: 'The whole story, drafts included' }),
+    ).toBeChecked();
+    await expect(dialog.getByRole('radio', { name: 'Word (.docx)' })).toBeChecked();
+    // Published chapters only: the two chapters out, said under the choices.
+    await dialog.getByRole('radio', { name: 'Published chapters only' }).check();
+    await dialog.getByRole('radio', { name: 'Markdown (.md)' }).check();
+    await expect(
+      dialog.getByText(
+        /^2 chapters( · \d+ footnotes?)? · made on this device, nothing is emailed\.$/,
+      ),
+    ).toBeVisible();
+    expect(await seriousAxeIssues(page)).toEqual([]);
+    // The file is made in the tab and saved straight away; the dialog closes.
+    const downloadStarted = page.waitForEvent('download');
+    await dialog.getByRole('button', { name: 'Download Markdown file' }).click();
+    const download = await downloadStarted;
+    expect(download.suggestedFilename()).toBe(`${slug}.md`);
+    const text = await readFile((await download.path()) ?? '', 'utf8');
+    expect(text).toMatch(/^# .+\n/);
+    expect(text).toMatch(/^## Chapter \d+/m);
+    await expect(dialog).toBeHidden();
   });
 
   test('on a phone, Earlier and Later sit in More and move the chapter', async ({ browser }) => {

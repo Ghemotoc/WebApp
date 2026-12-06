@@ -10,6 +10,7 @@
  * an empty chapter after the last one), Download, Story settings and Open the plan; the chapter
  * list (ChapterList) with each row's numbers; Recently deleted; ChaptersSide (readers waiting and
  * the plan) beside it from 1200 px; and the delete or move question on top when asked.
+ * Download opens "Download <title>" (StoryDownloadDialog, board D19).
  * Chapter numbers follow the reading order, so a move that gives a published chapter a new
  * number asks first ("Change the order readers see?", MoveChapterDialog); drafts and scheduled
  * chapters move straight away. Taking the last-chapter mark off when a chapter moves, is
@@ -23,10 +24,13 @@ import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
+import { Button } from '@/components/ui/Button';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { atlasEntryAddress } from '@/features/atlas/lib/atlasSections';
+import { StoryDownloadDialog } from '@/features/data-export/components/StoryDownloadDialog';
+import { chapterHeading } from '@/lib/chapter-kinds';
 
 import type { ManagedChapter } from '../api/manageChapters';
 import type { MyStory } from '../api/stories';
@@ -59,6 +63,8 @@ interface PendingMove {
  */
 function ManageChaptersHeader({ story, chapters }: { story: MyStory; chapters: ManagedChapter[] }) {
   const { t } = useManageChaptersTranslation();
+  // Download opens "Download <title>" (board D19) over the page.
+  const [isDownloadOpen, setIsDownloadOpen] = useState(false);
   const slug = story.slug;
   // The lead: the story's state, its rating, then the chapters out and the one in draft.
   const lead = [
@@ -79,13 +85,10 @@ function ManageChaptersHeader({ story, chapters }: { story: MyStory; chapters: M
           icon={<ActionIcon name="plus" size={20} />}
           label={t('manageChapters:newChapter')}
         />
-        <Link
-          to="/settings#download-my-stories"
-          className={buttonClassName({ variant: 'secondary' })}
-        >
+        <Button type="button" variant="secondary" onClick={() => setIsDownloadOpen(true)}>
           <ActionIcon name="download" size={20} />
           {t('manageChapters:download')}
-        </Link>
+        </Button>
         <Link
           to={`/write/s/${slug}/settings`}
           className={buttonClassName({ variant: 'secondary' })}
@@ -98,7 +101,41 @@ function ManageChaptersHeader({ story, chapters }: { story: MyStory; chapters: M
           {t('manageChapters:openPlan')}
         </Link>
       </div>
+      <ChaptersDownload
+        story={story}
+        chapters={chapters}
+        isOpen={isDownloadOpen}
+        onClose={() => setIsDownloadOpen(false)}
+      />
     </header>
+  );
+}
+
+/**
+ * "Download <title>" (board D19) for this story, its chapters named as the list names them
+ * ("Chapter 3: Oranges", "Prologue: The storm").
+ */
+function ChaptersDownload(props: {
+  story: MyStory;
+  chapters: ManagedChapter[];
+  isOpen: boolean;
+  onClose: () => void;
+}) {
+  const { t } = useManageChaptersTranslation();
+  const choices = props.chapters.map((chapter) => ({
+    position: chapter.position,
+    label: t('manageChapters:namedRowTitle', {
+      kind: chapterHeading(t, chapter),
+      title: chapter.title || t('manageChapters:untitled'),
+    }),
+  }));
+  return (
+    <StoryDownloadDialog
+      isOpen={props.isOpen}
+      onClose={props.onClose}
+      story={{ id: props.story.id, title: props.story.title }}
+      chapters={choices}
+    />
   );
 }
 

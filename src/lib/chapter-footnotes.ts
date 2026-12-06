@@ -104,6 +104,52 @@ export function footnotesIn(markdown: string): string[] {
   return notes;
 }
 
+/** A chapter's text with Markdown's own footnotes, and the notes they point to. */
+export interface MarkdownFootnotes {
+  /** The text, each note replaced by its reference ("[^3]"). */
+  text: string;
+  /** The notes' words, in order, the first one numbered firstNumber. */
+  notes: string[];
+}
+
+/**
+ * Turns every note in a stored text into a plain Markdown footnote reference ("[^1]"), read
+ * straight from the Markdown in the same way as footnotesIn(), so a .md download (board D19)
+ * opens with numbered notes in any Markdown editor.
+ *
+ * @param markdown - the chapter as stored
+ * @param firstNumber - the first note's number, so notes count on through a whole story
+ * @returns the text with references and the notes' words, in order
+ */
+export function footnotesAsMarkdown(markdown: string, firstNumber = 1): MarkdownFootnotes {
+  const notes: string[] = [];
+  let text = '';
+  let place = 0;
+  while (place < markdown.length) {
+    const character = markdown[place] ?? '';
+    // Step 1: an escaped character is copied as it is ("\[" never opens a note).
+    if (character === '\\') {
+      text += markdown.slice(place, place + 2);
+      place += 2;
+      continue;
+    }
+    // Step 2: a note becomes its numbered reference; its words go to the list.
+    if (character === '[') {
+      const closing = closingBracketAfter(markdown, place);
+      if (closing !== -1 && markdown.startsWith(FOOTNOTE_ENDING, closing)) {
+        notes.push(markdown.slice(place + 1, closing).replace(/\\(.)/g, '$1'));
+        text += `[^${firstNumber + notes.length - 1}]`;
+        place = closing + FOOTNOTE_ENDING.length;
+        continue;
+      }
+    }
+    // Step 3: everything else is copied as it is.
+    text += character;
+    place += 1;
+  }
+  return { text, notes };
+}
+
 /**
  * The words of a parsed Markdown node, flattened.
  *

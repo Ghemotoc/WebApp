@@ -656,6 +656,17 @@ Download my stories, one Completed story chosen → EpubSection → "Make an EPU
 
 Only the writer, only a Completed story, only published chapters, never the Atlas. The copyright page's words are interface text (`dataExport:epub.book.*`), so admins edit them in Interface text; `{{year}}`, `{{author}}`, `{{productName}}`, `{{siteUrl}}` and `{{date}}` are locked there. Tests: `src/lib/epub/buildEpub.test.ts`, `src/features/data-export/lib/runEpub.test.ts`, `e2e/epub.spec.ts`.
 
+
+### Download on the Chapters page (NEWLOOK-7a, board D19)
+
+```
+/write/s/:slug/chapters → Download → StoryDownloadDialog (What: whole story, published only, one
+  chapter; Format: Word, PDF, Markdown) → useStoryDownloadDocument (my_data_export()) →
+  storyDownloadCounts() ("4 chapters · 1 footnote") → Download → import('lib/storyDownload') →
+  buildWordFiles() or storyToMarkdown() → saveStoryDownload() (the browser's downloads)
+```
+
+Nothing is uploaded or kept: the file is made in the tab and saved straight away. `storyDownloadChoice.ts` holds the choices and counts and stays light; `storyDownload.ts` loads the Word and PDF builders only when Download is pressed. Markdown notes come from `footnotesAsMarkdown()` in `src/lib/chapter-footnotes.ts`. Tests: `src/features/data-export/lib/storyDownload.test.ts`, `e2e/manage-chapters.spec.ts`.
 ## Delete my account (S1-E13-03)
 
 ```
