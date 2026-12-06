@@ -91,10 +91,9 @@ test.describe('classics show their real author (S1-E5-06)', () => {
 
     // A classic says Classic first in the facts line, never Completed (board B21); the labels
     // give the year it was first published.
-    const header = page.locator('header').filter({ has: title });
     const facts = page.getByRole('list', { name: 'About this story' });
     await expect(facts.getByText('Classic', { exact: true })).toBeVisible();
-    await expect(header.getByText('Completed', { exact: true })).toHaveCount(0);
+    await expect(facts.getByText('Completed', { exact: true })).toHaveCount(0);
     const labels = page.getByRole('heading', { name: 'Labels from the writer' }).locator('..');
     await expect(labels.getByText('Completed', { exact: true })).toHaveCount(0);
     await expect(labels.getByText('First published')).toBeVisible();
