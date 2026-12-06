@@ -1770,23 +1770,27 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   content: '';
 }
 
-/* The editor's paper (board D05, user story 5.5): the story's own type, Literata 20/34 (17/28 on
-   phones), 16 px between paragraphs, the title in Literata 700 32/38 (24/32 on phones) over a
-   1 px control line. The paper itself is the story paper, 48 px by 64 px inside from 1024 px,
-   48 by 32 on tablets and 32 by 16 on phones (EditorPaper). */
+/* The editor's paper (board D05, NEWLOOK-7b; kit .edtext, .edtitle and .edp): the story's own
+   type, Literata 20/34 (17/28 on phones), 20 px between paragraphs, each at most 62 characters
+   wide, and the title in Literata 600 48/52 drawn 2% tighter, with no line under it. The white
+   paper itself is drawn by EditorPaper. */
 .tmc-chapter-text.tmc-chapter-text--editor {
   font-family: var(--font-story);
   font-size: 20px;
   line-height: 34px;
 }
 .tmc-chapter-text--editor .ProseMirror > * + * {
-  margin-top: 16px;
+  margin-top: 20px;
+}
+.tmc-chapter-text--editor .ProseMirror > p {
+  max-width: 62ch;
 }
 .tmc-editor-title {
   font-family: var(--font-story);
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 38px;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 52px;
+  letter-spacing: -0.02em;
 }
 @media (max-width: 599px) {
   .tmc-chapter-text.tmc-chapter-text--editor {

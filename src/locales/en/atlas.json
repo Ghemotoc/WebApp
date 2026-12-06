@@ -536,12 +536,6 @@
       "interlude": "Interlude",
       "epilogue": "Epilogue"
     },
-    "listKinds": {
-      "chapter": "{{number}}.",
-      "prologue": "Prologue:",
-      "interlude": "Interlude:",
-      "epilogue": "Epilogue:"
-    },
     "status": "Status",
     "statuses": {
       "idea": "Idea",
@@ -609,15 +603,17 @@
     "addChip": "+ Add",
     "addCharacter": "Add a character",
     "close": "Close the plan",
-    "chapterStates": {
-      "draft": "Draft",
-      "scheduled": "Scheduled",
-      "published": "Published"
+    "rowKinds": {
+      "chapter": "{{number}}",
+      "prologue": "Prologue",
+      "interlude": "Interlude",
+      "epilogue": "Epilogue"
     },
-    "layouts": {
-      "prose": "Prose",
+    "rowName": "{{lead}} · {{name}}",
+    "rowTags": {
       "play": "Play",
-      "poem": "Poem"
+      "poem": "Poem",
+      "draft": "Draft"
     }
   },
   "storyline": {

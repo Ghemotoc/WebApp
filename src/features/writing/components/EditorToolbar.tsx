@@ -2,24 +2,27 @@
  * EditorToolbar: the formatting bar above the chapter's paper (story S1-E3-02a; board D05, user
  * story 5.5).
  *
- * In board order: Bold, Italic, Heading, Quote, List, Link and Footnote ("fn", Ctrl+Alt+F, pressed
- * while a note is open; BOOKS-D05b, board D13), a thin divider, then Insert (a
- * round "+" that opens Picture, Video link and Scene break, ChapterInsertControls) and Undo. The
- * "Poem" button moved to the paper's Layout choice (LAYOUTS-1, LayoutChoice). Below 1024 px a last button opens the chapter's plan as a
- * sheet, and the bar floats just above the on-screen keyboard (EditorToolbarDock). The word count
- * moved to the editor's bar and the foot of the paper.
+ * From 1024 px it runs across the top of the white paper over a hairline, its 44 px buttons
+ * centred with the 12 px corner and the selected fill while pressed (NEWLOOK-7b, kit .edtools and
+ * .tool). In board order: Bold, Italic, Heading, Quote, List, Link and Footnote ("fn",
+ * Ctrl+Alt+F, pressed while a note is open; BOOKS-D05b, board D13), then Insert (a "+" that opens
+ * Picture, Video link, Scene break, Drawing and Music, ChapterInsertControls; the board draws
+ * Scene break, Picture and Embed as their own buttons, docs/board-fixes.md, D05). Undo left the
+ * bar with the new look (the board draws none; Ctrl+Z still undoes). The chapter's layout is in
+ * the editor's bar (EditorBar). Below 1024 px a last button opens the chapter's plan as a sheet,
+ * and the bar floats just above the on-screen keyboard (EditorToolbarDock).
  * Every formatting button has an accessible name, a title with its shortcut, aria-keyshortcuts,
  * aria-pressed (for the toggles) and a focus ring; the formatting buttons are one tab stop with
- * the arrow keys moving between them (WCAG 2.1.1), and the controls after the divider each have
+ * the arrow keys moving between them (WCAG 2.1.1), and the controls after them each have
  * their own tab stop. Scene break keeps its shortcut (Ctrl+Enter) in the text.
  * In a play (LAYOUTS-2, board D14) the bar is "Formatting, play layout": Bold and Italic, then the
  * block buttons "Act or scene", "Character", "Line" and "Direction" (pressed for the block with
- * the caret), then fn and Undo; on phones Italic, "Scene", "Name", "Line", "Direction" and Undo.
+ * the caret), then fn; on phones Italic, "Scene", "Name", "Line" and "Direction".
  * Headings, quotes, lists, links and Insert are left out of a play's bar.
  * In a poem (LAYOUTS-4, board D15) the bar is "Formatting, poem layout": Bold, Italic, Poem title
  * (H, a level-3 heading that starts another poem in the chapter), Indent, Outdent, Stanza break,
- * Align left and Centre (pressed for the poem's alignment), Link and fn, then Undo (no Insert); on
- * phones Italic, Indent, Outdent, Stanza break, Centre, fn and Undo.
+ * Align left and Centre (pressed for the poem's alignment), Link and fn (no Insert); on phones
+ * Italic, Indent, Outdent, Stanza break, Centre and fn.
  * Who uses it: EditorToolbarDock. What it calls: ChapterInsertControls, setPlayBlockKind() and
  * the poem commands (indentPoemLine(), breakPoemStanza()).
  */
@@ -313,7 +316,7 @@ function PlayButtonWords({ actionKey }: { actionKey: PlayButtonKey }) {
   );
 }
 
-/** One round 40 px icon button after the divider (Undo, the plan), named by its label. */
+/** The 44 px plan button at the end of the phone's bar, named by its label. */
 function ToolButton(props: {
   label: string;
   onClick: () => void;
@@ -326,7 +329,7 @@ function ToolButton(props: {
       aria-label={props.label}
       title={props.label}
       onClick={props.onClick}
-      className={`inline-flex size-10 items-center justify-center rounded-full text-ink-heading hover:bg-tint ${props.className ?? ''}`}
+      className={`inline-flex size-10 lg:size-11 items-center justify-center rounded-field text-ink-heading hover:bg-tint ${props.className ?? ''}`}
     >
       {props.children}
     </button>
@@ -364,8 +367,9 @@ export function EditorToolbar(props: EditorToolbarProps) {
     <div
       role="toolbar"
       aria-label={t(toolbarLabelKey(props))}
-      // Scrolling sideways if the screen is narrow.
-      className={`box-surface flex items-center gap-1 rounded-full p-1 ${isOneLineOnPhones ? 'flex-wrap max-lg:flex-nowrap max-lg:overflow-x-auto' : 'flex-wrap'}`}
+      // From 1024 px the bar runs across the top of the paper over a hairline, its buttons
+      // centred (kit .edtools); below, it is the floating pill, scrolling sideways if need be.
+      className={`flex items-center gap-1 max-lg:box-surface max-lg:rounded-full max-lg:p-1 lg:justify-center lg:border-b lg:border-hairline lg:p-2 ${isOneLineOnPhones ? 'flex-wrap max-lg:flex-nowrap max-lg:overflow-x-auto' : 'flex-wrap'}`}
     >
       {actions.map((action, index) => (
         <ToolbarActionButton
@@ -377,18 +381,11 @@ export function EditorToolbar(props: EditorToolbarProps) {
           onFocus={() => setFocusedIndex(index)}
         />
       ))}
-      <span
-        aria-hidden="true"
-        className={`mx-2 h-6 w-px shrink-0 bg-border ${isOneLineOnPhones ? 'max-lg:hidden' : ''}`}
-      />
       {/* Insert is for prose: a play has no pictures or cards between its speeches, and the
-          poem's bar (board D15) goes from fn straight to Undo. */}
+          poem's bar (board D15) has none either. */}
       {!isPlay && poemAlignment === null && (
         <ChapterInsertControls editor={editor} chapterId={chapterId} />
       )}
-      <ToolButton label={t('toolbar.undo')} onClick={() => editor.chain().focus().undo().run()}>
-        <ActionIcon name="undo" size={20} />
-      </ToolButton>
       {/* The plan: beside the paper from 1024 px, a sheet below (board D05, tablets and phones). */}
       <ToolButton label={t('toolbar.plan')} onClick={onOpenPlan} className="lg:hidden">
         <ActionIcon name="list" size={20} />
@@ -416,8 +413,8 @@ function buttonTitle(
 }
 
 /**
- * One formatting or block button: an icon in a 40 px circle, or a play block's words in a 36 px
- * pill, pressed when it applies to the caret.
+ * One formatting or block button: an icon in a 44 px square with the 12 px corner, or a play
+ * block's words in a 36 px button, pressed when it applies to the caret.
  *
  * @returns the button
  */
@@ -435,7 +432,7 @@ function ToolbarActionButton(props: {
   const name = isWord ? undefined : t(`toolbar.${action.key}`);
   const shape = isWord
     ? 'h-9 shrink-0 px-3 font-body type-meta font-semibold whitespace-nowrap'
-    : 'size-10 shrink-0';
+    : 'size-10 shrink-0 lg:size-11';
   return (
     <button
       id={`chapter-toolbar-${action.key}`}
@@ -449,8 +446,9 @@ function ToolbarActionButton(props: {
       onClick={() => action.run(editor)}
       onKeyDown={props.onKeyDown}
       onFocus={props.onFocus}
-      className={`inline-flex items-center justify-center rounded-full ${shape} ${
-        isOn === true ? 'bg-tint text-link' : 'text-ink-heading hover:bg-tint'
+      // Kit .tool: 44 px with the 12 px corner; pressed, the selected fill (Revolver by day).
+      className={`inline-flex items-center justify-center rounded-field ${shape} ${
+        isOn === true ? 'bg-chip-on text-chip-on-text' : 'text-ink-heading hover:bg-tint'
       } ${action.className ?? ''}`}
     >
       {action.playKey === undefined ? action.icon : <PlayButtonWords actionKey={action.playKey} />}

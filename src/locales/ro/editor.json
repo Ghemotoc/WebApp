@@ -33,7 +33,6 @@
       "outdent": "Shift+Tab",
       "stanza": "Enter de două ori"
     },
-    "undo": "Anulează",
     "plan": "Planul capitolului",
     "poemTitle": "Titlul poeziei",
     "indent": "Retrage versul",
@@ -328,7 +327,14 @@
     "back": "Înapoi la capitole",
     "focusMode": "Mod concentrare",
     "preview": "Previzualizare",
-    "publish": "Publică"
+    "publish": "Publică",
+    "schedule": "Programează",
+    "publishChapter": "Publică capitolul",
+    "status": {
+      "draft": "Ciornă",
+      "scheduled": "Programat",
+      "published": "Publicat"
+    }
   },
   "plan": {
     "open": "Planul capitolului"
@@ -461,5 +467,37 @@
   "kind": {
     "label": "Tip",
     "failed": "Nu am putut schimba tipul capitolului. Încearcă din nou."
+  },
+  "settingsBox": {
+    "heading": "Setările capitolului",
+    "comments": {
+      "label": "Comentarii",
+      "on": "Pornite",
+      "off": "Oprite",
+      "paused": "În pauză"
+    },
+    "rating": "Clasificarea poveștii"
+  },
+  "waiting": {
+    "heading_one": "{{count}} cititor așteaptă",
+    "heading_few": "{{count}} cititori așteaptă",
+    "heading_other": "{{count}} de cititori așteaptă",
+    "ping": "Primesc o notificare în clipa în care apare {{chapter}}."
+  },
+  "today": {
+    "heading": "Azi",
+    "words_one": "cuvânt scris",
+    "words_few": "cuvinte scrise",
+    "words_other": "de cuvinte scrise"
+  },
+  "addChapter": "Adaugă un capitol",
+  "paper": {
+    "minutes_one": "{{count}} minut de citit",
+    "minutes_few": "{{count}} minute de citit",
+    "minutes_other": "{{count}} de minute de citit",
+    "typeface": "Literata · 20 px",
+    "words_one": "{{formatted}} cuvânt",
+    "words_few": "{{formatted}} cuvinte",
+    "words_other": "{{formatted}} de cuvinte"
   }
 }

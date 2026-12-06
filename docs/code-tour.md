@@ -1542,18 +1542,22 @@ Tests: `supabase/tests/database/104-ratings-and-labels.test.sql`, `e2e/ratings.s
   │  useChapterDraft → the chapters table (chapters_select_own: the owner only)
   │  useChapterEditor → TipTap with chapterEditorExtensions (only the allowed formatting);
   │    the stored Markdown becomes a document (lib/chapterMarkdown.ts) and back on every save
-  │  EditorBar (board D05): Back to chapters, the story's title, "Chapter 16 · Saved · 240 words"
-  │    (SaveWord), Focus mode, Compare versions after a conflict, Preview and Publish (a Sheet)
+  │  EditorBar (board D05, NEWLOOK-7b): Back with the story's title, "Chapter 4 · Draft · Saved"
+  │    (SaveWord), the Layout, Focus mode, Compare versions after a conflict, Preview, Schedule
+  │    and Publish chapter (a Sheet)
   │  EditorToolbar (role=toolbar, one tab stop, aria-keyshortcuts) in EditorToolbarDock (at the
   │    bottom over the keyboard below 1024 px, useKeyboardInset): the "+" InsertMenu (picture,
-  │    video link, scene break, drawing, music), Undo, the Poem button; LinkDialog (Ctrl+K)
-  │  EditorPaper: "Chapter 16", the title, the text, the words and "Saved at 14:02" at its foot
+  │    video link, scene break, drawing, music), the Poem button; LinkDialog (Ctrl+K)
+  │  EditorPaper: the white paper, the toolbar across its top from 1024 px, the title, the text,
+  │    the words, the minutes and the typeface at its foot
   │  useAutosave: half a second after typing stops, every 10 s while a save is owed, and on blur
   │    → chapterDraftSchema (src/schemas/chapter.ts: no HTML, safe links, ş/ţ corrected)
   │    → api/chapters.ts → save_chapter_draft(code, title, body, expected_version)
   │  SaveStatus (role=status, hidden unless the writer must act: conflict, refused save with
-  │    Retry, a rule broken, an account that can't save); WritingChapterList on the left and
-  │    ChapterPlanPanel with EditorStoryDetails on the right from 1024 px (the plan is a Sheet below)
+  │    Retry, a rule broken, an account that can't save); EditorChaptersColumn on the left
+  │    (WritingChapterList, Add chapter, the Today box from writing_days) and EditorSettingsColumn
+  │    on the right from 1024 px (Chapter settings, readers waiting, the folded ChapterPlanPanel;
+  │    the plan is a Sheet below)
   ▼
 save_chapter_draft(): is_active_member(), the caller's own live chapter (locked), a stale
   expected_version → {status: conflict} (S1-E3-02b shows it), check_chapter_text() (the same

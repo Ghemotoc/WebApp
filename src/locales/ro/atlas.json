@@ -536,12 +536,6 @@
       "interlude": "Interludiu",
       "epilogue": "Epilog"
     },
-    "listKinds": {
-      "chapter": "{{number}}.",
-      "prologue": "Prolog:",
-      "interlude": "Interludiu:",
-      "epilogue": "Epilog:"
-    },
     "status": "Stadiu",
     "statuses": {
       "idea": "Idee",
@@ -609,15 +603,17 @@
     "addChip": "+ Adaugă",
     "addCharacter": "Adaugă un personaj",
     "close": "Închide planul",
-    "chapterStates": {
-      "draft": "Ciornă",
-      "scheduled": "Programat",
-      "published": "Publicat"
+    "rowKinds": {
+      "chapter": "{{number}}",
+      "prologue": "Prolog",
+      "interlude": "Interludiu",
+      "epilogue": "Epilog"
     },
-    "layouts": {
-      "prose": "Proză",
+    "rowName": "{{lead}} · {{name}}",
+    "rowTags": {
       "play": "Teatru",
-      "poem": "Poezie"
+      "poem": "Poezie",
+      "draft": "Ciornă"
     }
   },
   "storyline": {

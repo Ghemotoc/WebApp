@@ -1,26 +1,34 @@
 /**
- * EditorBar: the chapter editor's own bar (board D05, user story 5.5; design system FocusBar,
- * the same glass bar as the reader's ChapterBar).
+ * EditorBar: the chapter editor's own bar (board D05, user story 5.5; NEWLOOK-7b).
  *
- * From 1024 px it sits under the website's top bar: Back to chapters (a round button), the
- * story's title with "Chapter 16 · Saved · 240 words" under it, centred, then Focus mode, Compare
- * versions (only after the chapter changed on another device, S1-E3-02b), Preview and Publish,
- * the page's one main button. Below 1024 px it is header A and the only bar on the screen (no
- * tab bar, usePageOwnsNarrowHeader): Back, "Chapter 16" with "Saved · 240 words", and Publish.
- * Both bars stay at the top while the writer scrolls (sticky, like the reader's).
- * Who uses it: ChapterEditorPage. What it calls: SaveWord; the buttons call back to the page.
+ * From 1024 px it is the only bar on the page, as every editor board draws it (D05, D06, D13 to
+ * D15, D20): 64 px on the lilac ground with its line under it, 32 px in from each side. At the
+ * left a quiet button with a chevron and the story's title leads back to the story's chapters,
+ * then the meta line "Chapter 4 · Draft · Saved". At the right: the chapter's layout as a small
+ * segmented track (Prose, Poem, Play; LayoutChoice moved here from the paper), Focus mode (kept
+ * from the editor's notes, docs/board-fixes.md), Compare versions (only after the chapter changed
+ * on another device, S1-E3-02b), the quiet Preview and Schedule buttons, and Publish chapter, the
+ * page's one raspberry button. Schedule opens the publish dialog on Later (board D06).
+ * Below 1024 px it is header A and the only bar on the screen (no tab bar): Back, "Chapter 16"
+ * with "Saved · 240 words", and Publish.
+ * Who uses it: ChapterEditorPage. What it calls: SaveWord, CompactSegments and
+ * usePageOwnsEveryHeader (so the website's top bar steps aside); the buttons call back to the page.
  */
 import { Link } from 'react-router';
 
-import { usePageOwnsNarrowHeader } from '@/app/shell/pageHeaderContext';
+import { usePageOwnsEveryHeader } from '@/app/shell/pageHeaderContext';
+import { ChevronLeftIcon } from '@/components/icons/ChevronLeftIcon';
+import { CompactSegments } from '@/components/ui/CompactSegments';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { BackArrowIcon } from '@/features/reading/components/ReaderIcons';
+import { languageAttributes } from '@/lib/text-direction';
 
+import type { ChapterLayout, ChapterStatus } from '../api/chapters';
 import type { SaveState } from '../hooks/useAutosave';
+import type { ChapterLayoutState } from '../hooks/useChapterLayout';
 import { useEditorTranslation } from '../registerEditorTranslations';
 
 import { SaveWord } from './SaveWord';
-import { languageAttributes } from '@/lib/text-direction';
 
 /** What the bar needs. */
 export interface EditorBarProps {
@@ -30,26 +38,33 @@ export interface EditorBarProps {
   storyLanguage: string;
   /** "Chapter 3", or "Prologue" for a prologue (CHAPTER-KINDS). */
   chapterHeading: string;
+  /** Draft, Scheduled or Published: the meta line's second word (board D05). */
+  chapterStatus: ChapterStatus;
   wordCount: number;
   saveState: SaveState;
+  /** The chapter's layout and its change (useChapterLayout). */
+  layout: ChapterLayoutState;
   isFocusMode: boolean;
   onFocusModeChange: (isOn: boolean) => void;
   /** True after a conflict: Compare versions shows. */
   canCompare: boolean;
   onCompare: () => void;
   onPreview: () => void;
+  /** Opens the publish dialog on Later (board D06). */
+  onSchedule: () => void;
   onPublish: () => void;
 }
 
-/** The round 44 px quiet icon button's classes, as the reader's bar. */
+/** The layouts in the board's order: Prose, Poem, Play. */
+const barLayoutOrder: ChapterLayout[] = ['prose', 'poem', 'play'];
+
+/** The round 44 px quiet icon button's classes, for header A. */
 const iconButton =
   'inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink-heading no-underline hover:bg-tint';
 
-/** The bar's frame: the glass bar, sticky under the top bar (or at the top on phones). */
-const barClasses = 'tmc-chapter-bar glass-float sticky z-20 items-center gap-2 rounded-full p-2';
-
 /**
- * The meta line's parts after "Chapter 16": the save words and the word count, joined by dots.
+ * The meta line's parts after "Chapter 16": the save words and the word count, joined by dots
+ * (header A only; from 1024 px the count sits at the foot of the paper).
  *
  * @returns the line, as elements, so the save words keep their colour
  */
@@ -65,61 +80,123 @@ function SaveAndWords({ saveState, wordCount }: { saveState: SaveState; wordCoun
   );
 }
 
-/** Back to the story's chapters (board D05: "Back to chapters"). */
-function BackToChapters({ storySlug }: { storySlug: string }) {
+/**
+ * The quiet button back to the story's chapters, named by the story's title (board D05: "‹ Under
+ * the Lift"). Its name starts with "Back to chapters" for screen readers and keeps the visible
+ * title in it (WCAG 2.5.3, label in name).
+ */
+function BackToStory(props: { storySlug: string; storyTitle: string; storyLanguage: string }) {
   const { t } = useEditorTranslation();
   return (
-    <Link to={`/write/s/${storySlug}/chapters`} aria-label={t('bar.back')} className={iconButton}>
-      <BackArrowIcon />
+    <Link
+      to={`/write/s/${props.storySlug}/chapters`}
+      className={buttonClassName({ variant: 'secondary' }, 'max-w-60 min-w-0 shrink-0 xl:max-w-80')}
+    >
+      <ChevronLeftIcon size={16} className="shrink-0" />
+      <span className="sr-only">{t('bar.back')}: </span>
+      <span {...languageAttributes(props.storyLanguage)} className="truncate">
+        {props.storyTitle}
+      </span>
     </Link>
   );
 }
 
-/** The bar from 1024 px. */
+/** "Chapter 4 · Draft · Saved": the chapter, its state and the save (board D05). */
+function ChapterMetaLine(props: EditorBarProps) {
+  const { t } = useEditorTranslation();
+  const hasSaveWord = props.saveState.kind !== 'idle';
+  return (
+    <p className="m-0 max-w-none min-w-0 truncate type-meta text-ink-muted">
+      {props.chapterHeading}
+      {' · '}
+      {t(`bar.status.${props.chapterStatus}`)}
+      {hasSaveWord && ' · '}
+      <SaveWord state={props.saveState} />
+    </p>
+  );
+}
+
+/** Prose, Poem and Play as the bar's small segmented track (board D05; LAYOUTS-1). */
+function BarLayoutChoice({ layout }: { layout: ChapterLayoutState }) {
+  const { t } = useEditorTranslation();
+  return (
+    <div className="shrink-0" aria-busy={layout.isSaving}>
+      <CompactSegments<ChapterLayout>
+        legend={t('layout.label')}
+        name="chapter-layout"
+        options={barLayoutOrder.map((value) => ({ value, label: t(`layout.options.${value}`) }))}
+        value={layout.layout}
+        onChange={layout.change}
+      />
+      {/* What the picked layout does, said once it changes (the track shows no hint). */}
+      <span className="sr-only" aria-live="polite">
+        {t(`layout.hints.${layout.layout}`)}
+      </span>
+    </div>
+  );
+}
+
+/** The buttons at the right end: Focus mode, Compare, Preview, Schedule and Publish chapter. */
+function BarActions(props: EditorBarProps) {
+  const { t } = useEditorTranslation();
+  return (
+    <div className="flex shrink-0 items-center gap-4">
+      <button
+        type="button"
+        aria-pressed={props.isFocusMode}
+        onClick={() => props.onFocusModeChange(!props.isFocusMode)}
+        // From 1280 px only: at 1024 the board's five controls fill the bar (docs/board-fixes.md).
+        className={buttonClassName({ variant: 'text' }, 'hidden xl:inline-flex')}
+      >
+        {t('bar.focusMode')}
+      </button>
+      {props.canCompare && (
+        <button
+          type="button"
+          onClick={props.onCompare}
+          className={buttonClassName({ variant: 'text' })}
+        >
+          {t('conflict.compare')}
+        </button>
+      )}
+      <button
+        type="button"
+        onClick={props.onPreview}
+        className={buttonClassName({ variant: 'secondary' })}
+      >
+        {t('bar.preview')}
+      </button>
+      <button
+        type="button"
+        onClick={props.onSchedule}
+        className={buttonClassName({ variant: 'secondary' })}
+      >
+        {t('bar.schedule')}
+      </button>
+      <button type="button" onClick={props.onPublish} className={buttonClassName()}>
+        {t('bar.publishChapter')}
+      </button>
+    </div>
+  );
+}
+
+/** The bar from 1024 px: 64 px on the lilac ground, sticky at the top (kit .edbar). */
 function WideBar(props: EditorBarProps) {
   const { t } = useEditorTranslation();
   return (
-    <nav aria-label={t('bar.label')} className={`${barClasses} hidden lg:flex`}>
-      <BackToChapters storySlug={props.storySlug} />
-      <p className="m-0 max-w-none min-w-0 flex-1 text-center type-body leading-5 font-semibold text-ink-heading">
-        <span {...languageAttributes(props.storyLanguage)} className="block truncate">
-          {props.storyTitle}
-        </span>
-        <span className="block truncate type-meta font-normal text-ink-muted">
-          {props.chapterHeading}
-          {' · '}
-          <SaveAndWords saveState={props.saveState} wordCount={props.wordCount} />
-        </span>
-      </p>
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          aria-pressed={props.isFocusMode}
-          onClick={() => props.onFocusModeChange(!props.isFocusMode)}
-          className={buttonClassName({ variant: 'text' }, 'mx-2')}
-        >
-          {t('bar.focusMode')}
-        </button>
-        {props.canCompare && (
-          <button
-            type="button"
-            onClick={props.onCompare}
-            className={buttonClassName({ variant: 'text' }, 'mx-2')}
-          >
-            {t('conflict.compare')}
-          </button>
-        )}
-        <button
-          type="button"
-          onClick={props.onPreview}
-          className={buttonClassName({ variant: 'secondary' })}
-        >
-          {t('bar.preview')}
-        </button>
-        <button type="button" onClick={props.onPublish} className={buttonClassName()}>
-          {t('bar.publish')}
-        </button>
-      </div>
+    <nav
+      aria-label={t('bar.label')}
+      className="sticky top-0 z-20 hidden h-16 items-center gap-4 border-b border-hero-line bg-hero px-8 lg:flex"
+    >
+      <BackToStory
+        storySlug={props.storySlug}
+        storyTitle={props.storyTitle}
+        storyLanguage={props.storyLanguage}
+      />
+      <ChapterMetaLine {...props} />
+      <span className="flex-1" />
+      <BarLayoutChoice layout={props.layout} />
+      <BarActions {...props} />
     </nav>
   );
 }
@@ -128,8 +205,17 @@ function WideBar(props: EditorBarProps) {
 function NarrowBar(props: EditorBarProps) {
   const { t } = useEditorTranslation();
   return (
-    <nav aria-label={t('bar.label')} className={`${barClasses} flex lg:hidden`}>
-      <BackToChapters storySlug={props.storySlug} />
+    <nav
+      aria-label={t('bar.label')}
+      className="tmc-chapter-bar glass-float sticky z-20 flex items-center gap-2 rounded-full p-2 lg:hidden"
+    >
+      <Link
+        to={`/write/s/${props.storySlug}/chapters`}
+        aria-label={t('bar.back')}
+        className={iconButton}
+      >
+        <BackArrowIcon />
+      </Link>
       <p className="m-0 max-w-none min-w-0 flex-1 text-center type-body leading-5 font-semibold text-ink-heading">
         <span className="block truncate">{props.chapterHeading}</span>
         <span className="block truncate type-meta font-normal text-ink-muted">
@@ -153,8 +239,8 @@ function NarrowBar(props: EditorBarProps) {
  * @returns both bars; CSS shows the one for the screen's width
  */
 export function EditorBar(props: EditorBarProps) {
-  // Below 1024 px this is the only bar on the screen (board D05: "header A only").
-  usePageOwnsNarrowHeader();
+  // The editor's bar stands in for the website's top bar at every width (board D05).
+  usePageOwnsEveryHeader();
   return (
     <>
       <WideBar {...props} />

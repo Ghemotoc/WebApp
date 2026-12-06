@@ -92,10 +92,9 @@ test.describe('chapter editor (S1-E3-02a)', () => {
     // Leaving the text saves at once.
     await page.getByRole('textbox', { name: 'Chapter title' }).focus();
     await expect(editorSaveStatus(page)).toHaveText(/Saved at \d/);
-    // The bar says "Saved"; the foot of the paper names the time (user story 5.5).
+    // The bar says "Saved" (board D05: "Chapter 4 · Draft · Saved"; NEWLOOK-7b).
     const saveWords = page.locator('[data-save-word]').filter({ visible: true });
-    await expect(saveWords.first()).toHaveText('Saved');
-    await expect(saveWords.last()).toHaveText(/^Saved at \d{2}:\d{2}$/);
+    await expect(saveWords).toHaveText(['Saved']);
     expect(
       runSql(
         `select draft_title || ' | ' || draft_body from public.chapters where code = '${firstChapterCode()}'`,

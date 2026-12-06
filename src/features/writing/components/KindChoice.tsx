@@ -22,10 +22,18 @@ import { useEditorTranslation } from '../registerEditorTranslations';
 /**
  * Renders the choice.
  *
- * @param props - useChapterKind's answer
+ * @param props - useChapterKind's answer, and whether the label sits above
  * @returns the labelled drop-down
  */
-export function KindChoice({ kind, change, isSaving }: ChapterKindState) {
+export function KindChoice({
+  kind,
+  change,
+  isSaving,
+  isStacked = false,
+}: ChapterKindState & {
+  /** True in Chapter settings (board D05): the label above a full-size drop-down. */
+  isStacked?: boolean;
+}) {
   const { t } = useEditorTranslation();
   const id = useId();
   const options = chapterKinds.map((value) => ({ value, label: chapterKindName(t, value) }));
@@ -35,7 +43,8 @@ export function KindChoice({ kind, change, isSaving }: ChapterKindState) {
         id={`chapter-kind-${id}`}
         label={t('kind.label')}
         isLabelVisible
-        size="sm"
+        isLabelAbove={isStacked}
+        size={isStacked ? undefined : 'sm'}
         options={options}
         value={kind}
         onChange={(value) => change(chapterKindOf(value))}

@@ -1,14 +1,18 @@
 /**
- * WritingChapterList: the story's chapters on the left of the writing view (stories S1-E17-23:
+ * WritingChapterList: the story's chapters on the left of the chapter editor (stories S1-E17-23:
  * "the chapter list on the left, the chapter on the right"; S1-E17-26: each chapter's progress
- * shows in the chapter list; board D05, user story 5.5).
+ * shows in the chapter list; board D05, NEWLOOK-7b).
  *
- * As board D05 draws it: "Chapters" in the label type, then one row a chapter, "16. Epilogue:
- * Spring" over its layout and state ("Play · Draft", "Prose · Published"; LAYOUTS-1, board D14), the open one tinted and marked aria-current,
- * each row a link to its editor. A chapter with a target adds its words against it to the state
- * line ("Draft · 240 of 1,500 words", S1-E17-26). The caller adds the way out underneath
- * ("Manage chapters"). No card around it: the list sits on the page. Hidden in focus mode and
- * below 1024 px.
+ * As board D05 draws it: "Chapters" in the eyebrow type, then one row a chapter, "4 · Between
+ * floors" (a prologue, an interlude or an epilogue is named instead of numbered: "Prologue ·
+ * Before"), each row a link to its editor, 44 px tall with a 12 px corner. The open one takes the
+ * selected fill (Revolver by day) and is marked aria-current. A chapter with a target adds its
+ * words against it under its name ("240 / 1,500 words", S1-E17-26; the board's chapters have no
+ * target, docs/board-fixes.md). A small tag at the row's end says what sets a chapter apart:
+ * "Play" or "Poem" for a chapter laid out that way (board D14: "5 · Two voices  Play"), else
+ * "Draft" for a draft that isn't the open one (board D15: "Poem 8 · Untitled  Draft"); the open
+ * row and the published ones carry none (board D05). The caller adds Add chapter underneath. No card around it: the
+ * list sits on the page. Hidden in focus mode and below 1024 px.
  * Who uses it: ChapterEditorPage (src/features/writing). What it calls: useChapterProgress.
  */
 import type { ReactNode } from 'react';
@@ -25,11 +29,36 @@ import { useAtlasTranslation } from '../registerAtlasTranslations';
 export interface WritingChapterListProps {
   slug: string;
   openChapterCode: string;
-  /** The way out under the list ("Manage chapters"), from the writing feature. */
+  /** What sits under the list (Add chapter), from the writing feature. */
   footer: ReactNode;
 }
 
-/** One chapter's line: its name, its words against its target and the bar. */
+/**
+ * The small tag at a row's end: the layout for a play or a poem, else "Draft" for a draft that
+ * isn't open, else none (boards D05, D14, D15).
+ *
+ * @returns the tag's key in atlas.json, or null
+ */
+function rowTagKey(chapter: ChapterProgress, isOpen: boolean): string | null {
+  if (chapter.layout === 'play' || chapter.layout === 'poem') {
+    return `chapterPlan.rowTags.${chapter.layout}`;
+  }
+  if (chapter.status === 'draft' && !isOpen) return 'chapterPlan.rowTags.draft';
+  return null;
+}
+
+/** The tag itself, muted on a row that isn't open; nothing when the row has none. */
+function RowTag({ tagKey, isOpen }: { tagKey: string | null; isOpen: boolean }) {
+  const { t } = useAtlasTranslation();
+  if (tagKey === null) return null;
+  return (
+    <span className={cn('shrink-0 type-meta font-normal', !isOpen && 'text-ink-muted')}>
+      {t(tagKey)}
+    </span>
+  );
+}
+
+/** One chapter's row: "4 · Between floors", with its words against its target when it has one. */
 function ChapterLine({
   slug,
   chapter,
@@ -45,10 +74,12 @@ function ChapterLine({
   const { t, i18n } = useAtlasTranslation();
   const numbers = new Intl.NumberFormat(i18n.language);
   const name = chapter.title === '' ? t('chapterPlan.untitled') : chapter.title;
-  // The state line: the chapter's layout and state, then its words against its target. Each
-  // part is its own span, so the state reads on its own ("Published") as it did before LAYOUTS-1.
-  const layoutWord = t(`chapterPlan.layouts.${chapter.layout}`, { defaultValue: chapter.layout });
-  const status = t(`chapterPlan.chapterStates.${chapter.status}`, { defaultValue: chapter.status });
+  // Step 1: the lead, the chapter's number or its kind's name (CHAPTER-KINDS).
+  const lead = t(`chapterPlan.rowKinds.${chapter.kind}`, {
+    number: number ?? chapter.position,
+    defaultValue: String(number ?? chapter.position),
+  });
+  // Step 2: the words against the target, only for a chapter that has one (S1-E17-26).
   const wordsLine =
     chapter.wordTarget === null
       ? null
@@ -56,24 +87,28 @@ function ChapterLine({
           words: numbers.format(chapter.wordCount),
           target: numbers.format(chapter.wordTarget),
         });
+  const tagKey = rowTagKey(chapter, isOpen);
   return (
     <li>
       <Link
         to={`/write/s/${slug}/c/${chapter.code}`}
         aria-current={isOpen ? 'page' : undefined}
         className={cn(
-          'flex min-h-11 flex-col rounded-field px-3 py-2 type-label text-ink no-underline hover:bg-tint',
-          isOpen && 'bg-tint font-semibold text-ink-heading',
+          'flex min-h-11 flex-col justify-center rounded-field px-3 py-2 type-body text-ink no-underline',
+          isOpen ? 'bg-chip-on font-semibold text-chip-on-text' : 'hover:bg-tint',
         )}
       >
-        <span className="break-words">
-          {t(`chapterPlan.listKinds.${chapter.kind}`, { number: number ?? chapter.position })}{' '}
-          {name}
+        <span className="flex items-baseline gap-2">
+          <span className="min-w-0 flex-1 break-words">
+            {t('chapterPlan.rowName', { lead, name })}
+          </span>
+          <RowTag tagKey={tagKey} isOpen={isOpen} />
         </span>
-        <span className="type-meta font-normal text-ink-muted">
-          <span>{layoutWord}</span> · <span>{status}</span>
-          {wordsLine !== null && <> · {wordsLine}</>}
-        </span>
+        {wordsLine !== null && (
+          <span className={cn('type-meta font-normal', !isOpen && 'text-ink-muted')}>
+            {wordsLine}
+          </span>
+        )}
       </Link>
     </li>
   );
@@ -91,10 +126,8 @@ export function WritingChapterList({ slug, openChapterCode, footer }: WritingCha
   const numbers = chapterNumbers(chapters ?? []);
   return (
     <nav aria-label={t('chapterPlan.listLabel')} className="flex min-w-0 flex-col">
-      <h2 className="m-0 mb-2 type-label font-semibold text-ink-muted">
-        {t('chapterPlan.listHeading')}
-      </h2>
-      <ol className="m-0 flex list-none flex-col gap-1 p-0">
+      <h2 className="eyebrow m-0">{t('chapterPlan.listHeading')}</h2>
+      <ol className="m-0 mt-2 mb-3 flex list-none flex-col p-0">
         {(chapters ?? []).map((chapter) => (
           <ChapterLine
             key={chapter.code}
@@ -105,7 +138,7 @@ export function WritingChapterList({ slug, openChapterCode, footer }: WritingCha
           />
         ))}
       </ol>
-      <div className="mt-2">{footer}</div>
+      {footer}
     </nav>
   );
 }

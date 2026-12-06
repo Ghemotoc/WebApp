@@ -36,6 +36,7 @@ import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessib
 import { runSql } from './support/database';
 import { expectNoDoodles } from './support/noDoodles';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
+import { openChapterPlan } from './support/chapterEditor';
 
 const writerId = '00000000-0000-4000-8000-000000000001';
 const suspendedUserId = '00000000-0000-4000-8000-000000000013';
@@ -210,10 +211,9 @@ async function dragCard(
 
 /** Opens the chapter plan's "More details" fold, where the point of view sits (CALM-9, D05). */
 async function openMoreDetails(page: Page) {
-  await page
-    .getByRole('region', { name: 'Plan for this chapter' })
-    .getByText('More details', { exact: true })
-    .click();
+  // Board D05 (NEWLOOK-7b): the plan starts folded to its button.
+  const plan = await openChapterPlan(page);
+  await plan.getByText('More details', { exact: true }).click();
 }
 
 test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {

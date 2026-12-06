@@ -33,7 +33,6 @@
       "outdent": "Shift+Tab",
       "stanza": "Enter twice"
     },
-    "undo": "Undo",
     "plan": "Chapter plan",
     "poemTitle": "Poem title",
     "indent": "Indent",
@@ -328,7 +327,14 @@
     "back": "Back to chapters",
     "focusMode": "Focus mode",
     "preview": "Preview",
-    "publish": "Publish"
+    "publish": "Publish",
+    "schedule": "Schedule",
+    "publishChapter": "Publish chapter",
+    "status": {
+      "draft": "Draft",
+      "scheduled": "Scheduled",
+      "published": "Published"
+    }
   },
   "plan": {
     "open": "Plan for this chapter"
@@ -461,5 +467,37 @@
   "kind": {
     "label": "Kind",
     "failed": "We couldn’t change the kind of chapter. Try again."
+  },
+  "settingsBox": {
+    "heading": "Chapter settings",
+    "comments": {
+      "label": "Comments",
+      "on": "On",
+      "off": "Off",
+      "paused": "Paused"
+    },
+    "rating": "Story rating"
+  },
+  "waiting": {
+    "heading_one": "{{count}} reader waiting",
+    "heading_few": "{{count}} readers waiting",
+    "heading_other": "{{count}} readers waiting",
+    "ping": "They get a ping the moment {{chapter}} goes up."
+  },
+  "today": {
+    "heading": "Today",
+    "words_one": "word written",
+    "words_few": "words written",
+    "words_other": "words written"
+  },
+  "addChapter": "Add chapter",
+  "paper": {
+    "minutes_one": "{{count}} min read",
+    "minutes_few": "{{count}} min read",
+    "minutes_other": "{{count}} min read",
+    "typeface": "Literata · 20 px",
+    "words_one": "{{formatted}} word",
+    "words_few": "{{formatted}} words",
+    "words_other": "{{formatted}} words"
   }
 }

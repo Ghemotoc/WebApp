@@ -233,6 +233,10 @@
      edge, so they lift off the dimmed page; boxes inside them keep the box colour. */
   --surface-dialog: #ffffff;
   --line-dialog: #ffffff;
+  /* The chapter editor (NEWLOOK-7b; board D05, kit .edpage and .edpaper): the Isabelline page
+     under its three columns and the white paper the writer types on; #141416 paper at night. */
+  --editor-page: var(--surface-box);
+  --editor-paper: #ffffff;
   --dashed-border: #b3a5c8;
   /* Focus ring: 3 px plum with a 6 px soft white halo, so it shows on any glass (handoff). */
   --focus-ring: #2a0e33;
@@ -491,6 +495,8 @@
   /* Dialogs and sheets at night: the kit's #18181B with the #2A2A2F edge. */
   --surface-dialog: #18181b;
   --line-dialog: var(--line-box);
+  --editor-page: var(--surface-box);
+  --editor-paper: #141416;
   --dashed-border: #5c5c63;
   --focus-ring: #ffffff;
   --focus-halo: #0e0e10;
@@ -925,6 +931,8 @@
   /* Staff dialogs keep the staff box until NEWLOOK-14. */
   --surface-dialog: var(--surface-box);
   --line-dialog: var(--line-box);
+  --editor-page: var(--surface-box);
+  --editor-paper: var(--paper);
   --tint: #ebe3f7;
   --panel: #eee8f7;
   --panel-border: #d9cdea;
@@ -1007,6 +1015,8 @@
   --line-box: #3a3a3a;
   --surface-dialog: var(--surface-box);
   --line-dialog: var(--line-box);
+  --editor-page: var(--surface-box);
+  --editor-paper: var(--paper);
   --tint: #242424;
   --panel: #121212;
   --panel-border: #3a3a3a;
@@ -1152,6 +1162,8 @@
   /* High contrast: dialogs are the box itself, with its strong edge. */
   --surface-dialog: var(--surface-box);
   --line-dialog: var(--line-box);
+  --editor-page: var(--surface-box);
+  --editor-paper: var(--paper);
   /* Surfaces: plain white, solid (Robert, 13 Nov 2026). */
   --paper: #ffffff;
   --surface: #ffffff;
@@ -1309,6 +1321,8 @@
   --line-box: var(--border);
   --surface-dialog: var(--surface-box);
   --line-dialog: var(--line-box);
+  --editor-page: var(--surface-box);
+  --editor-paper: var(--paper);
   --paper: #000000;
   /* No galaxy in high contrast, so the phone's bars stay plain black (CALM-1). */
   --browser-bar: #000000;
@@ -1447,6 +1461,8 @@
   --line-box: var(--border);
   --surface-dialog: var(--surface-box);
   --line-dialog: var(--line-box);
+  --editor-page: var(--surface-box);
+  --editor-paper: var(--paper);
   /* Declared again here so they follow this block's black, not the colours worked out above. */
   --tab-current: var(--link);
   --thread: var(--accent);
@@ -1599,6 +1615,8 @@
   --color-card-pink: var(--card-pink);
   --color-card-lilac: var(--card-lilac);
   --color-on-card: var(--on-card);
+  --color-editor-page: var(--editor-page);
+  --color-editor-paper: var(--editor-paper);
   --color-hero: var(--hero);
   --color-hero-line: var(--hero-line);
   --color-hero-deep: var(--hero-deep);
