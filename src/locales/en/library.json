@@ -1,7 +1,6 @@
 {
   "documentTitle": "Library",
   "title": "Library",
-  "intro": "Carry on from where you stopped. The place in every chapter is saved on every device you log in on.",
   "signedOut": {
     "title": "Keep a library",
     "body": "Log in to save stories for later and carry on from where you stopped, on any device.",
@@ -50,17 +49,16 @@
     "empty": {
       "reading": "Nothing here yet. Open any chapter and the story joins this shelf.",
       "saved": "Nothing saved for later. Use “Library” on a story’s page to save it.",
-      "finished": "Stories you read to the end land here.",
-      "mine": "Stories you write show here, drafts included. Only you see this shelf."
+      "finished": "Stories you read to the end land here."
     },
     "mine": {
       "label": "Written by you",
       "draft": "Draft",
       "ongoing": "Ongoing",
       "completed": "Completed",
-      "newStory": "Start a new story",
       "loadFailed": "We couldn’t load your stories. Check your connection and try again.",
-      "openWrite": "Open Write"
+      "openWrite": "Open Write",
+      "footer": "Only you see this list. Numbers, notes and every story tool live in Write."
     },
     "tabs": {
       "reading": "Reading",
@@ -123,17 +121,13 @@
     "chartDay_few": "{{day}}: {{count}} minutes",
     "chartDay_other": "{{day}}: {{count}} minutes",
     "done": "Done",
-    "todayOf": "Minutes read today: {{minutes}} of {{target}}",
+    "todayOf": "{{minutes}} of {{target}} minutes today",
     "todayMinutes_one": "Minutes read today: {{count}}",
     "todayMinutes_few": "Minutes read today: {{count}}",
     "todayMinutes_other": "Minutes read today: {{count}}",
-    "targetReached": "Today’s target reached",
-    "planTarget_one": "Target: {{count}} minute a day.",
-    "planTarget_few": "Target: {{count}} minutes a day.",
-    "planTarget_other": "Target: {{count}} minutes a day.",
-    "planNoTarget": "No daily target.",
-    "planReminder": "Reminder at {{time}}.",
-    "changeInSettings": "Change in Settings"
+    "changeTarget": "Change target",
+    "todayBar": "Today",
+    "targetLine": "{{count}} min"
   },
   "thanks": {
     "button": "Tell the writer you finished it",
@@ -145,8 +139,6 @@
   },
   "lists": {
     "heading": "Bookshelves",
-    "intro": "Keep stories on a bookshelf under any name. A bookshelf stays private until you make it public.",
-    "empty": "No bookshelves yet. Make one, then add stories from a story’s page.",
     "loadFailed": "The bookshelves couldn’t be loaded. Check your connection and try again.",
     "count_one": "{{count}} story",
     "count_few": "{{count}} stories",
@@ -207,10 +199,14 @@
       "rename": "Rename"
     },
     "books": "{{filled}} of {{count}} books",
-    "full": "Full",
-    "shelvesUsed": "{{filled}} of {{shelves}} bookshelves · {{books}} books each on the free plan",
     "findStories": "Find stories for {{name}}",
-    "coverLink": "{{title}}, {{penName}}"
+    "coverLink": "{{title}}, {{penName}}",
+    "filled": "{{filled}} of {{count}}",
+    "rename": "Rename shelf",
+    "renameLabel": "Rename {{name}}",
+    "emptyPlace": "Empty place: find stories for {{name}}",
+    "slotEmpty": "Empty",
+    "shelvesLine": "{{filled}} of {{shelves}} bookshelves · free members keep {{shelves}} bookshelves of {{books}} books. A bookshelf stays private until you make it public."
   },
   "offline": {
     "heading": "Downloaded to read offline",
@@ -246,5 +242,24 @@
     "remove": "Remove the goal",
     "saveFailed": "The goal wasn't saved. Try again.",
     "loadFailed": "The reading goal can't be read right now."
+  },
+  "tabs": {
+    "label": "Library",
+    "shelves": "Shelves",
+    "lists": "Reading lists",
+    "following": "Following",
+    "history": "History"
+  },
+  "limits": {
+    "full": "{{shelves}} shelves of {{books}}, free",
+    "some": "{{filled}} of {{shelves}} shelves of {{books}}, free"
+  },
+  "start": {
+    "heading": "Stories that belong together",
+    "body": "Make a bookshelf: up to {{books}} stories each, {{shelves}} bookshelves on the free plan. Stories you start show in History.",
+    "findStory": "Find a story",
+    "makeFirst": "Make the first bookshelf",
+    "firstName": "First bookshelf",
+    "writersToTry": "Writers to try"
   }
 }

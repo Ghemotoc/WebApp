@@ -87,6 +87,8 @@
   --card-sky: #b7e7fc;
   --card-yellow: #f5c700;
   --card-pink: #ffd3f0;
+  /* The Library's first bookshelf band (NEWLOOK-6; kit --card-lilac, board C01 Reading now). */
+  --card-lilac: #f6f2fa;
   --on-card: #2a0e33;
   /* The lilac hero box and its edge (NEWLOOK-4d; kit --hero, --hero-line): the visitor's sign-up
      band at the foot of a guide (board A14 .vband), the same lilac as the top bar. */
@@ -390,6 +392,7 @@
   --card-sky: #26262b;
   --card-yellow: #26262b;
   --card-pink: #26262b;
+  --card-lilac: #26262b;
   --on-card: #ffffff;
   /* The hero box at night: the top bar's #141416 with the night line (kit night --hero). */
   --hero: #141416;
@@ -1116,6 +1119,7 @@
   --card-sky: #ffffff;
   --card-yellow: #ffffff;
   --card-pink: #ffffff;
+  --card-lilac: #ffffff;
   --on-card: #000000;
   /* Story Atlas relationship colours in high contrast: deeper still, so every line and dot
      stands 4.5:1 on white (CONTRAST-1's line for edges; CALM-9, board E25). */
@@ -1270,6 +1274,7 @@
   --card-sky: #000000;
   --card-yellow: #000000;
   --card-pink: #000000;
+  --card-lilac: #000000;
   --on-card: #ffffff;
   /* Story Atlas relationship colours in high contrast at night: the night values already stand
      4.5:1 on black (CALM-9, board E25). */
@@ -1573,6 +1578,7 @@
   --color-card-sky: var(--card-sky);
   --color-card-yellow: var(--card-yellow);
   --color-card-pink: var(--card-pink);
+  --color-card-lilac: var(--card-lilac);
   --color-on-card: var(--on-card);
   --color-hero: var(--hero);
   --color-hero-line: var(--hero-line);

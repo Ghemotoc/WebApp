@@ -1,31 +1,25 @@
 /**
- * MyStoriesShelf: "Written by you" in the Library, the writer's own stories, drafts included
- * (bundle NAV-1; Robert, 6 Nov 2026, 18:40 UTC: "It's a bit confusing to see your stories. Like,
- * you need to go and press on Write so you can see them. I'd rather see them connected to
- * library").
+ * MyStoriesShelf: "Written by you" on the Library's Shelves tab, the writer's own stories, drafts
+ * included (bundle NAV-1; Robert, 6 Nov 2026, 18:40 UTC: "I'd rather see them connected to
+ * library"). Redrawn to board C01 of the website new look (approved by Robert on 4 Dec 2026,
+ * 19:39 UTC; NEWLOOK-6): a list in words, two columns, not a row of covers.
  *
- * As drawn on the full canvas (board C01-Library; Robert, 25 Nov 2026, 09:50 UTC: no widget
- * missing between the canvas and the live site): one row of covers across the page, the shared
- * Shelf, with "Open Write" at the top right beside the arrows. Each card is one link to the
- * story's chapters in the writing tools (/write/s/<story>/chapters), with a meta line saying the
- * state, then who can read it ("Draft · Private", "Ongoing · Public"). Under the row, one line
- * says drafts show here and only the writer sees them. A deleted story (still restorable for 30
- * days) is left out, as on Write. With no stories, a line says where they will appear and links
- * to a new story. (It was a list of rows in a right-hand column in bundle CALM-7c.)
- * Who shows it: LibraryPage. What it calls: useMyStories (the writing feature's read of the
- * writer's own stories), Shelf and StoryCard.
+ * As drawn: the heading in the 28 px heading type with "Open Write" at the top right, then one
+ * row per story between hairlines: the title, a meta line with who can read it in bold first
+ * ("Public · Ongoing", "Private · Draft") and a chevron; each row is one link to the story's
+ * chapters in the writing tools (/write/s/<story>/chapters). Under the list: "Only you see this
+ * list. Numbers, notes and every story tool live in Write." The board's chapter counts ("7
+ * chapters · chapter 8 in draft") wait for a database read (docs/board-fixes.md). A deleted story
+ * (still restorable for 30 days) is left out, as on Write. With no stories the section isn't
+ * drawn, as on board C08.
+ * Who shows it: LibraryPage (the Shelves tab). What it calls: useMyStories (the writing
+ * feature's read of the writer's own stories) and liveOwnStories.
  */
-import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import { automaticCoverFor, designsForRow } from '@/components/covers/automaticCover';
-import type { DrawnCoverChoice } from '@/components/covers/coverDesigns';
-import type { MetaFact } from '@/components/ui/MetaLine';
+import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
 import { Notice } from '@/components/ui/Notice';
-import { Shelf } from '@/components/ui/Shelf';
-import { StoryCard } from '@/components/ui/StoryCard';
-import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 import type { MyStory } from '@/features/writing/api/stories';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
 
@@ -33,90 +27,67 @@ import { liveOwnStories } from '../lib/ownStories';
 import { useLibraryTranslation } from '../registerLibraryTranslations';
 
 /**
- * The row's meta line: "Draft" in bold until the first chapter is published, else Ongoing or
- * Completed (S1-E3-05); then who can read it (NEW-1).
+ * The story's state in words: "Draft" until the first chapter is published, then Ongoing or
+ * Completed (S1-E3-05).
  *
  * @param story - the writer's story
- * @param t - the library translations
- * @param visibilityText - who can read it, already translated
- * @returns the facts, in reading order
+ * @returns the locale key under shelves.mine
  */
-function storyFacts(
-  story: MyStory,
-  t: (key: string) => string,
-  visibilityText: string,
-): MetaFact[] {
-  if (story.firstPublishedAt === null) {
-    return [{ text: t('shelves.mine.draft'), kind: 'state' }, { text: visibilityText }];
-  }
-  return [{ text: t(`shelves.mine.${story.completionStatus}`) }, { text: visibilityText }];
+function stateKey(story: MyStory): string {
+  if (story.firstPublishedAt === null) return 'shelves.mine.draft';
+  return `shelves.mine.${story.completionStatus}`;
 }
 
-/**
- * One card in the row: the cover and title linking to the story's chapters in the writing
- * tools, then the meta line ("Draft · Private"). The cover draws the title alone, as board C01
- * does in the new look (approved 4 Dec 2026; it replaces the pen name on the label of 27 Nov).
- */
-function MyStoryCard(props: { story: MyStory; cover: DrawnCoverChoice }) {
-  const { story, cover } = props;
+/** One row: the title, then who can read it in bold and the state, then the chevron. */
+function MyStoryRow({ story }: { story: MyStory }) {
   const { t } = useLibraryTranslation();
   const { t: tWriting } = useTranslation('writing');
-  const visibilityText = tWriting(`visibility.options.${story.visibility}`);
-  const metaLine = storyFacts(story, t, visibilityText)
-    .map((fact) => fact.text)
-    .join(' · ');
   return (
-    <StoryCard
-      title={story.title}
-      metaLine={metaLine}
-      cover={cover}
-      href={`/write/s/${encodeURIComponent(story.slug)}/chapters`}
-      wrapCover={(drawn) => <StoryCoverArt story={story} drawn={drawn} className="w-full" />}
-    />
+    <li className="border-b border-hairline">
+      <Link
+        to={`/write/s/${encodeURIComponent(story.slug)}/chapters`}
+        className="flex min-h-14 items-center gap-3 px-1 py-3 text-ink no-underline hover:bg-paper"
+      >
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="type-label font-semibold break-words text-ink-heading">
+            {story.title}
+          </span>
+          <span className="type-meta text-ink-muted">
+            <b className="font-semibold text-ink">
+              {tWriting(`visibility.options.${story.visibility}`)}
+            </b>
+            {' · '}
+            {t(stateKey(story))}
+          </span>
+        </span>
+        <ChevronRightIcon size={16} className="flex-none text-ink-muted" />
+      </Link>
+    </li>
   );
 }
 
-/** "Open Write", the link at the top right of the row or of the empty section. */
-function OpenWriteLink() {
-  const { t } = useLibraryTranslation();
-  return (
-    <Link
-      to="/write"
-      className="inline-flex min-h-11 items-center type-body font-semibold text-link underline"
-    >
-      {t('shelves.mine.openWrite')}
-    </Link>
-  );
-}
-
-/** The section's heading with "Open Write" at the top right, for the empty and error states. */
+/** The heading with "Open Write" at the top right. */
 function WrittenByYouHeading() {
   const { t } = useLibraryTranslation();
   return (
-    <div className="mb-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-      <h2 id="library-mine-heading" className="m-0 type-heading">
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+      <h2 id="library-mine-heading" className="m-0 type-h2 text-ink-heading">
         {t('shelves.mine.label')}
       </h2>
-      <OpenWriteLink />
+      <Link
+        to="/write"
+        className="inline-flex min-h-11 items-center type-body font-semibold text-link underline"
+      >
+        {t('shelves.mine.openWrite')}
+      </Link>
     </div>
   );
 }
 
-/** The heading and a line, while there is no row to show: an error, or no stories yet. */
-function WrittenByYouWithoutRow({ children }: { children: ReactNode }) {
-  return (
-    <section aria-labelledby="library-mine-heading" className="flex min-w-0 flex-col">
-      <WrittenByYouHeading />
-      {children}
-    </section>
-  );
-}
-
 /**
- * Renders the section: the writer's stories as one row of covers, with "Open Write" at the top
- * right and the line under it saying drafts show here and only the writer sees them (board C01).
+ * Renders the section.
  *
- * @returns the row, an empty line with a way to start, or a plain error; nothing while loading
+ * @returns the list, a plain error, or nothing while loading or with no stories
  */
 export function MyStoriesShelf() {
   const { t } = useLibraryTranslation();
@@ -124,43 +95,26 @@ export function MyStoriesShelf() {
   // Step 1: a failed read says so in plain words; nothing shows while it loads.
   if (loadFailed) {
     return (
-      <WrittenByYouWithoutRow>
+      <section aria-labelledby="library-mine-heading" className="flex min-w-0 flex-col gap-3">
+        <WrittenByYouHeading />
         <Notice tone="error">{t('shelves.mine.loadFailed')}</Notice>
-      </WrittenByYouWithoutRow>
+      </section>
     );
   }
   if (!isKnown) return null;
-  // Step 2: no stories yet: say where they will appear and how to start one.
+  // Step 2: no stories yet: the section isn't drawn (board C08).
   const live = liveOwnStories(stories);
-  if (live.length === 0) {
-    return (
-      <WrittenByYouWithoutRow>
-        <div className="flex flex-col items-start gap-2">
-          <p className="m-0 type-body text-ink-muted">{t('shelves.empty.mine')}</p>
-          <Link to="/write/new" className="type-body font-semibold text-link underline">
-            {t('shelves.mine.newStory')}
-          </Link>
-        </div>
-      </WrittenByYouWithoutRow>
-    );
-  }
-  // Step 3: one row of covers, worked out together so neighbours differ (S1-E3-13), then the
-  // line that says who sees it.
-  const covers = designsForRow(live);
+  if (live.length === 0) return null;
+  // Step 3: the stories in words, two columns from 768 px, then who sees the list.
   return (
-    <div className="flex min-w-0 flex-col gap-3">
-      <Shelf
-        title={t('shelves.mine.label')}
-        anchorId="library-mine"
-        headerAction={<OpenWriteLink />}
-        items={live.map((story, index) => ({
-          key: story.slug,
-          content: (
-            <MyStoryCard story={story} cover={covers[index] ?? automaticCoverFor(story.id)} />
-          ),
-        }))}
-      />
-      <p className="m-0 type-meta text-ink-muted">{t('shelves.empty.mine')}</p>
-    </div>
+    <section aria-labelledby="library-mine-heading" className="flex min-w-0 flex-col gap-3">
+      <WrittenByYouHeading />
+      <ul className="m-0 grid list-none grid-cols-1 gap-x-8 border-t border-hairline p-0 md:grid-cols-2">
+        {live.map((story) => (
+          <MyStoryRow key={story.slug} story={story} />
+        ))}
+      </ul>
+      <p className="m-0 type-meta text-ink-muted">{t('shelves.mine.footer')}</p>
+    </section>
   );
 }

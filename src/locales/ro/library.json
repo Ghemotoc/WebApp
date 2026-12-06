@@ -1,7 +1,6 @@
 {
   "documentTitle": "Bibliotecă",
   "title": "Bibliotecă",
-  "intro": "Continuă de unde ai rămas. Locul din fiecare capitol e păstrat pe orice dispozitiv pe care intri în cont.",
   "signedOut": {
     "title": "Păstrează o bibliotecă",
     "body": "Intră în cont ca să păstrezi povești pentru mai târziu și să continui de unde ai rămas, pe orice dispozitiv.",
@@ -50,17 +49,16 @@
     "empty": {
       "reading": "Încă nimic aici. Deschide orice capitol și povestea ajunge pe acest raft.",
       "saved": "Nimic păstrat pentru mai târziu. Folosește „Bibliotecă” pe pagina unei povești ca s-o păstrezi.",
-      "finished": "Poveștile citite până la capăt ajung aici.",
-      "mine": "Poveștile pe care le scrii apar aici, inclusiv ciornele. Doar tu vezi acest raft."
+      "finished": "Poveștile citite până la capăt ajung aici."
     },
     "mine": {
       "label": "Scrise de tine",
       "draft": "Ciornă",
       "ongoing": "În curs",
       "completed": "Terminată",
-      "newStory": "Începe o poveste nouă",
       "loadFailed": "Nu ți-am putut încărca poveștile. Verifică-ți conexiunea și încearcă din nou.",
-      "openWrite": "Deschide Scrie"
+      "openWrite": "Deschide Scrie",
+      "footer": "Doar tu vezi lista asta. Cifrele, notițele și toate uneltele poveștii sunt în Scrie."
     },
     "tabs": {
       "reading": "Citesc acum",
@@ -123,17 +121,13 @@
     "chartDay_few": "{{day}}: {{count}} minute",
     "chartDay_other": "{{day}}: {{count}} de minute",
     "done": "Gata",
-    "todayOf": "Minute citite azi: {{minutes}} din {{target}}",
+    "todayOf": "{{minutes}} din {{target}} minute azi",
     "todayMinutes_one": "Minute citite azi: {{count}}",
     "todayMinutes_few": "Minute citite azi: {{count}}",
     "todayMinutes_other": "Minute citite azi: {{count}}",
-    "targetReached": "Ținta de azi e atinsă",
-    "planTarget_one": "Ținta: un minut pe zi.",
-    "planTarget_few": "Ținta: {{count}} minute pe zi.",
-    "planTarget_other": "Ținta: {{count}} de minute pe zi.",
-    "planNoTarget": "Fără țintă zilnică.",
-    "planReminder": "Memento la {{time}}.",
-    "changeInSettings": "Schimbă în Setări"
+    "changeTarget": "Schimbă ținta",
+    "todayBar": "Azi",
+    "targetLine": "{{count}} min"
   },
   "thanks": {
     "button": "Spune că ai terminat povestea",
@@ -145,8 +139,6 @@
   },
   "lists": {
     "heading": "Rafturi",
-    "intro": "Păstrează povești pe un raft, sub orice nume. Un raft rămâne privat până îl faci public.",
-    "empty": "Niciun raft încă. Fă unul, apoi adaugă povești din pagina unei povești.",
     "loadFailed": "Rafturile nu au putut fi încărcate. Verifică conexiunea și încearcă din nou.",
     "count_one": "{{count}} poveste",
     "count_few": "{{count}} povești",
@@ -207,10 +199,14 @@
       "rename": "Redenumește"
     },
     "books": "{{filled}} din {{count}} cărți",
-    "full": "Plin",
-    "shelvesUsed": "{{filled}} din {{shelves}} rafturi · câte {{books}} cărți pe fiecare în planul gratuit",
     "findStories": "Caută povești pentru {{name}}",
-    "coverLink": "{{title}}, {{penName}}"
+    "coverLink": "{{title}}, {{penName}}",
+    "filled": "{{filled}} din {{count}}",
+    "rename": "Redenumește raftul",
+    "renameLabel": "Redenumește {{name}}",
+    "emptyPlace": "Loc gol: găsește povești pentru {{name}}",
+    "slotEmpty": "Gol",
+    "shelvesLine": "{{filled}} din {{shelves}} rafturi · membrii gratuiți păstrează {{shelves}} rafturi de câte {{books}} cărți. Un raft rămâne privat până îl faci public."
   },
   "offline": {
     "heading": "Descărcate pentru citit offline",
@@ -246,5 +242,24 @@
     "remove": "Șterge ținta",
     "saveFailed": "Ținta nu s-a salvat. Încearcă din nou.",
     "loadFailed": "Ținta de citit nu se poate citi acum."
+  },
+  "tabs": {
+    "label": "Bibliotecă",
+    "shelves": "Rafturi",
+    "lists": "Liste de lectură",
+    "following": "Urmărite",
+    "history": "Istoric"
+  },
+  "limits": {
+    "full": "{{shelves}} rafturi de câte {{books}}, gratuit",
+    "some": "{{filled}} din {{shelves}} rafturi de câte {{books}}, gratuit"
+  },
+  "start": {
+    "heading": "Povești care merg împreună",
+    "body": "Fă un raft: până la {{books}} povești pe fiecare, {{shelves}} rafturi în planul gratuit. Poveștile începute apar în Istoric.",
+    "findStory": "Găsește o poveste",
+    "makeFirst": "Fă primul raft",
+    "firstName": "Primul raft",
+    "writersToTry": "Scriitori de încercat"
   }
 }

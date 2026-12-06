@@ -8,8 +8,8 @@
  *   reading in a chapter, showing the last seven days as bars and today's minutes (criteria 1
  *   and 2; the chart since READSET-2, board C01);
  * - the reader picks any target and an optional reminder time in Settings › Reading (READSET-1),
- *   and the Library shows "Minutes read today: n of m" and the plan with "Change in Settings"
- *   (criterion 2; READSET-2);
+ *   and the Library shows "n of m minutes today", the target line and "Change target" (criterion
+ *   2; READSET-2, redrawn to board C01 in NEWLOOK-6);
  * - an under-18 can't pick a reminder in quiet hours, 22:00 to 07:00 (criterion 3, Q50);
  * - the reminder notification reads "Your library: a few minutes of reading today?" and opens
  *   the Library's note (criterion 3);
@@ -181,18 +181,13 @@ test.describe('the private reading streak (IDEAS-1 part b)', () => {
     await days.getByRole('switch', { name: 'Remind me if I haven’t reached it' }).click();
     await expect.poll(editorStreak).toBe('17 true 20:15 1');
     await expect(days.getByText('Saved.')).toBeVisible();
-    // The Library shows today's minutes against the target, and the plan with its link back.
+    // The Library shows today's minutes against the target, the dashed target line and "Change
+    // target", which leads back to Settings (board C01, NEWLOOK-6).
     const library = await openAs(browser, 'editor', '/library#reading-days');
     const note = library.getByRole('region', { name: 'Reading days' });
-    await expect(note.getByText('Minutes read today: 1 of 17')).toBeVisible();
-    await expect(note.getByText('Target: 17 minutes a day. Reminder at 20:15.')).toBeVisible();
-    // Reading days and Downloaded to read offline share the last row on a computer (board C01).
-    const offline = library.getByRole('heading', { name: 'Downloaded to read offline' });
-    const daysBox = await note.boundingBox();
-    const offlineBox = await offline.boundingBox();
-    expect(Math.abs((daysBox?.y ?? 0) - (offlineBox?.y ?? 999))).toBeLessThan(4);
-    expect(offlineBox?.x ?? 0).toBeGreaterThan(daysBox?.x ?? 0);
-    await note.getByRole('link', { name: 'Change in Settings' }).click();
+    await expect(note.getByText('1 of 17 minutes today')).toBeVisible();
+    await expect(note.getByText('17 min', { exact: true })).toBeVisible();
+    await note.getByRole('link', { name: 'Change target' }).click();
     await expect(library).toHaveURL(/\/settings#reading-days$/);
     await expect(library.getByLabel('Daily target, in minutes')).toHaveValue('17');
     await closeAll(settings, library);

@@ -17,7 +17,7 @@
  * delete_reading_list().
  */
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
@@ -131,7 +131,10 @@ export function ReadingListOwnerTools({ list }: { list: ReadingListDetails }) {
   const { t } = useLibraryTranslation();
   const navigate = useNavigate();
   const { deleteList } = useReadingListActions();
-  const [isRenaming, setIsRenaming] = useState(false);
+  // The Library's "Rename shelf" links here with #rename, so the name field opens at once
+  // (board C01, NEWLOOK-6).
+  const { hash } = useLocation();
+  const [isRenaming, setIsRenaming] = useState(hash === '#rename');
 
   /** Deletes the bookshelf, then goes back to the Library, where it is gone from the rows. */
   async function deleteThenLeave(): Promise<null> {

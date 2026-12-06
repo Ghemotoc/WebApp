@@ -5,7 +5,7 @@
  * The limits are public settings (reading_lists_max and reading_list_stories_max, migration
  * …_calm4_bookshelf_limits.sql), so a new limit needs no release; the database enforces them in
  * create_reading_list() and set_story_in_reading_list(), this only writes them in words.
- * Who calls it: ReadingListsCard and AddToReadingList.
+ * Who calls it: LibraryBookshelves, LibraryHeader and AddToReadingList.
  * What it calls: usePublicSettings → the public settings.
  */
 import { usePublicSettings } from '@/features/flags/hooks/usePublicSettings';

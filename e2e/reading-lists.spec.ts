@@ -5,8 +5,9 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
  * - a reader makes a bookshelf from the Library, lands on its page, and adds a story from the
- *   story page's "Add to a bookshelf" sheet; the Library then says "1 of 10 books · Only you" and
- *   draws the book, nine ghost places and the + that links to Read;
+ *   story page's "Add to a bookshelf" sheet; the Library's band then says "1 of 10", draws the
+ *   book and nine Empty places that link to Read, and "Rename shelf" opens the name field
+ *   (board C01, NEWLOOK-6);
  * - a private list shows "There is no such list" to another account and to a visitor; once its
  *   owner makes it public, a visitor sees its name, whose it is and its story, and another
  *   account gets the Report action, never the owner's tools;
@@ -93,13 +94,18 @@ test.describe('reading lists (GAPS-6)', () => {
   test.afterAll(cleanUp);
 
   test('a reader makes a list and adds a story from the story page', async ({ browser }) => {
-    // Step 1: "New list" in the Library, a name, and the list's own page opens.
+    // Step 1: with no bookshelf yet the Library invites one (board C08); "Make the first
+    // bookshelf", a name, and the list's own page opens.
     const page = await openAs(browser, 'teacher', '/library');
-    await expect(page.getByRole('heading', { level: 2, name: 'Bookshelves' })).toBeVisible();
     await expect(
-      page.getByText('0 of 3 bookshelves · 10 books each on the free plan'),
+      page.getByRole('heading', { level: 2, name: 'Stories that belong together' }),
     ).toBeVisible();
-    await page.getByRole('button', { name: 'New bookshelf' }).click();
+    await expect(
+      page.getByText('Make a bookshelf: up to 10 stories each, 3 bookshelves on the free plan.', {
+        exact: false,
+      }),
+    ).toBeVisible();
+    await page.getByRole('button', { name: 'Make the first bookshelf' }).click();
     await expect(page.getByLabel('Bookshelf name')).toBeFocused();
     await page.getByLabel('Bookshelf name').fill(listName);
     await page.getByRole('button', { name: 'Create bookshelf' }).click();
@@ -129,13 +135,23 @@ test.describe('reading lists (GAPS-6)', () => {
         ).trim(),
       )
       .toBe('1');
-    // Step 3: the Library counts it, says who sees the bookshelf and offers the + to Read.
+    // Step 3: the Library's band counts it, and each empty place leads to Read (board C01).
     await page.goto('/library');
-    await expect(page.getByText('1 of 10 books · Only you')).toBeVisible();
-    await expect(page.getByRole('link', { name: `Find stories for ${listName}` })).toHaveAttribute(
+    const band = page.getByRole('region', { name: listName });
+    await expect(band.getByText('1 of 10', { exact: true })).toBeVisible();
+    await expect(
+      band.getByRole('link', { name: `Empty place: find stories for ${listName}` }),
+    ).toHaveCount(9);
+    await expect(
+      band.getByRole('link', { name: `Empty place: find stories for ${listName}` }).first(),
+    ).toHaveAttribute('href', '/discover');
+    await expect(band.getByRole('link', { name: `Rename ${listName}` })).toHaveAttribute(
       'href',
-      '/discover',
+      /\/library\/lists\/[0-9a-f-]{36}#rename$/,
     );
+    await band.getByRole('link', { name: `Rename ${listName}` }).click();
+    await expect(page.getByLabel('Bookshelf name')).toHaveValue(listName);
+    await page.goto('/library');
     await page.getByRole('link', { name: listName, exact: true }).click();
     await expect(page.getByRole('link', { name: /Lista de ploaie/ }).first()).toBeVisible();
     await page.context().close();
@@ -209,7 +225,9 @@ test.describe('reading lists (GAPS-6)', () => {
     ).toBeFocused();
     await page.getByRole('button', { name: 'Yes, delete' }).click();
     await expect(page).toHaveURL(/\/library$/);
-    await expect(page.getByText('No bookshelves yet.')).toBeVisible();
+    await expect(
+      page.getByRole('heading', { level: 2, name: 'Stories that belong together' }),
+    ).toBeVisible();
     expect(
       runSql(`select count(*) from public.reading_lists where user_id = '${readerId}';`).trim(),
     ).toBe('0');
@@ -217,7 +235,7 @@ test.describe('reading lists (GAPS-6)', () => {
   });
 
   test('"Notification settings" opens Settings at its notifications part', async ({ browser }) => {
-    const page = await openAs(browser, 'teacher', '/library');
+    const page = await openAs(browser, 'teacher', '/library?tab=following');
     await page.getByRole('link', { name: 'Notification settings' }).click();
     await expect(page).toHaveURL(/\/settings#notifications$/);
     await page.context().close();

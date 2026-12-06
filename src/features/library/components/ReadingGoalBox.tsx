@@ -135,7 +135,7 @@ export function ReadingGoalBox() {
   return (
     <section
       aria-labelledby="library-only-you"
-      className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6"
+      className="flex flex-col gap-3 rounded-card border border-hairline bg-paper p-6"
     >
       <p id="library-only-you" className="eyebrow m-0">
         {t('goal.heading')}
