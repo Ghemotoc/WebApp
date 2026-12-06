@@ -33,8 +33,54 @@ const mostTimeToTry = 10000;
  */
 const timeToHold = 1500;
 
+/**
+ * How long, in milliseconds, to wait for the paragraph itself before settling on the one before
+ * it: a translation can have fewer paragraphs than the chapter the reader came from.
+ */
+const timeToAcceptEarlier = 3000;
+
+/**
+ * Whether a drawn block is the paragraph wanted (a block can cover several, from data-block to
+ * data-block-end).
+ *
+ * @param element - the block found at or before the paragraph
+ * @param wanted - the paragraph's number
+ * @returns true when the block holds it
+ */
+function holdsParagraph(element: HTMLElement, wanted: number): boolean {
+  const first = Number(element.dataset.block);
+  const last = Number(element.dataset.blockEnd ?? element.dataset.block);
+  return first <= wanted && wanted <= last;
+}
+
+/**
+ * Whether the hold can start on this block: at once on the paragraph itself, on an earlier one
+ * only once the paragraph has had time to appear.
+ *
+ * @param element - the block found at or before the paragraph
+ * @param wanted - the paragraph's number
+ * @param timeSoFar - milliseconds since the job started
+ * @returns true when the hold starts now
+ */
+function holdStart(element: HTMLElement, wanted: number, timeSoFar: number): boolean {
+  return holdsParagraph(element, wanted) || timeSoFar >= timeToAcceptEarlier;
+}
+
 /** How many frames in a row the paragraph must stay in place, after that, before the job is done. */
 const framesToSettle = 10;
+
+/**
+ * Whether the job is done: held long enough, then still for a few frames.
+ *
+ * @param heldSince - when the hold started (performance.now()), or null when it hasn't yet
+ * @param now - the time now, from performance.now()
+ * @param framesInPlace - frames in a row the paragraph has stayed in its place
+ * @returns true when the job can stop
+ */
+function hasSettled(heldSince: number | null, now: number, framesInPlace: number): boolean {
+  if (heldSince === null) return false;
+  return now - heldSince >= timeToHold && framesInPlace >= framesToSettle;
+}
 
 /** How far, in pixels, the paragraph may sit from its place and still count as there. */
 const closeEnough = 4;
@@ -100,7 +146,10 @@ function useBackToParagraph(block: number | null) {
         if (now - startedAt < mostTimeToTry) frame = requestAnimationFrame(keepParagraphInPlace);
         return;
       }
-      foundAt ??= now;
+      // The hold starts once the paragraph itself is drawn. An earlier one only counts after a
+      // while, for a translation that is shorter than the chapter the reader came from (CI, 6 Dec
+      // 2026: the job settled on an early paragraph while the rest of the text was still coming).
+      foundAt ??= holdStart(paragraph, block, now - startedAt) ? now : null;
       // Step 2: put the paragraph under the bars, unless it is already there. While the page is
       // still too short to reach it, it doesn't count as in place: what is drawn below makes room.
       const place = placeFor(paragraph);
@@ -112,7 +161,7 @@ function useBackToParagraph(block: number | null) {
       }
       // Step 3: done once it has been held for a while and has then stayed put for a few frames
       // (CI, 24 Nov 2026: the rest of the page moved the reader after an earlier, shorter job).
-      const isSettled = now - foundAt >= timeToHold && framesInPlace >= framesToSettle;
+      const isSettled = hasSettled(foundAt, now, framesInPlace);
       if (!isSettled && now - startedAt < mostTimeToTry) {
         frame = requestAnimationFrame(keepParagraphInPlace);
       }
