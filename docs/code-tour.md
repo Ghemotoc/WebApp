@@ -3324,7 +3324,7 @@ story_hidden_here()       stories.hidden_in_countries holds that country; never 
 - **Daily digest by default:** `email_delivery_for()` turns a kind that is Instant by default into a Daily digest for anyone under 18 (or whose age isn't known yet); a choice saved in Settings still wins, and required emails stay required.
 - **Quiet hours for instant emails:** `queue_instant_email()` sets `send_after` from `instant_email_send_time()`, so an instant email to an under-18 made in their quiet hours (21:00 to 07:00 by default, the same hours as message emails) waits for the morning.
 - **A rest day keeps the streak:** `writing_streak()` counts days with words and lets one day without words a week pass; `my_writing_month()` reads its `streak_days` from it, so the Writers' hub streak shows it. Today never breaks it.
-- **Follow at the end:** the offer to follow the writer after the last chapter is `StoryEnd`'s "What next" note (BOOKS B06, story 2.6), tested in `e2e/last-chapter.spec.ts`. Tests for the rest: `supabase/tests/database/401-under-18-defaults.test.sql`.
+- **Follow at the end:** after the last chapter, `WhatNext` says what happens now and About this story (`ChapterEndAbout`) offers Follow for the writer (board B06, story 2.6), tested in `e2e/last-chapter.spec.ts`. Tests for the rest: `supabase/tests/database/401-under-18-defaults.test.sql`.
 
 ## Footnotes (BOOKS-D05b)
 

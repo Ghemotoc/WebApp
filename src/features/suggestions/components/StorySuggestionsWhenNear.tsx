@@ -6,7 +6,7 @@
  * script budget (e2e/reader-performance.spec.ts, S1-E4-01b). So, like the Share button, their
  * file is fetched only when the end of the chapter comes within about a screen. Until then an
  * empty marker holds the place; the rows have no fixed height, and they draw nothing when empty.
- * Who uses it: ChapterEnd. What it calls: useIsNear, then StorySuggestions.
+ * Who uses it: ChapterReading, under About this story after the latest chapter. What it calls: useIsNear, then StorySuggestions.
  */
 import { lazy, Suspense, useRef } from 'react';
 

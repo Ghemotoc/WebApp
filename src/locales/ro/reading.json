@@ -173,7 +173,7 @@
     "latestChapter": "Acesta e cel mai nou capitol de până acum.",
     "moreBy": "Mai multe de {{name}}",
     "whatNext": "Ce urmează",
-    "storyComplete": "{{story}} e încheiată. Trece la Terminate în Bibliotecă, iar cititorii care o urmăresc primesc o ultimă notificare.",
+    "storyComplete": "{{story}} trece la Terminate în Bibliotecă, iar cei care o urmăresc primesc o ultimă notificare.",
     "nextChapterDay": "Următorul capitol {{day}}",
     "lastChapterDay": "Ultimul capitol {{day}}",
     "chapterDay": {

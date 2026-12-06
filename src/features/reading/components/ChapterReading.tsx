@@ -14,11 +14,12 @@
  * bottom sheet. Reading settings open at every width as a second bar under the chapter bar
  * (ReadingSettingsBar through ChapterBar's slot, board B04). The row's CSS is
  * `.tmc-reader-row` in styles/index.css.
- * The text column holds the paper (ReadingPaper), the 728 × 90 advert (position 1, never inside
- * the text, S1-E4-01b; boards B02, B05 and B06 put it right after the chapter's end), the chapter
- * navigation (ChapterNavigation: the previous chapter, the dots and the next), after the latest
- * chapter What next and the More by rows (StoryEnd, BOOKS B06), About this story at the end of
- * every chapter (ChapterEndAbout, WIDE-4), then the chapter's comments (S1-E6-01).
+ * The text column holds the paper (ReadingPaper), at the end of a story the "What next" box
+ * (WhatNext, board B06), the 728 × 90 advert (position 1, never inside the text, S1-E4-01b;
+ * boards B02, B05 and B06 put it right after the chapter's end), the chapter navigation
+ * (ChapterNavigation: the previous chapter, the dots and the next), About this story at the end
+ * of every chapter (ChapterEndAbout, WIDE-4), after the latest chapter the More by rows
+ * (StorySuggestionsWhenNear, S1-E15-06), then the chapter's comments (S1-E6-01).
  * The boards draw no 300 × 250 box advert in the reader, so it has none (NEWLOOK-5b).
  * Contents (the chapter list, user story 2.2), Reading settings and a paragraph's comments are
  * closed by default and only one is open at a time (useReaderTools); Contents and Characters
@@ -39,6 +40,7 @@ import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import { LazyRailAd } from '@/features/ads/components/LazyRailAd';
 import { useReadingMinutes } from '@/features/reading-habit/hooks/useReadingMinutes';
 import { QuoteShareWatcher } from '@/features/sharing/components/QuoteShareWatcher';
+import { StorySuggestionsWhenNear } from '@/features/suggestions/components/StorySuggestionsWhenNear';
 import { SharedChapterContext } from '@/features/sharing/lib/sharedChapterContext';
 import type { SpotRange } from '@/lib/chapter-blocks';
 import type { AdPageContext } from '@/schemas/ads';
@@ -55,6 +57,7 @@ import { useReadingProgress } from '../hooks/useReadingProgress';
 import { useRecordRead } from '../hooks/useRecordRead';
 import { useSavedPlace } from '../hooks/useSavedPlace';
 import { useStoryPage } from '../hooks/useStoryPage';
+import { isStoryEnd } from '../lib/chapterPlace';
 import { languageSwitchFrom } from '../lib/languageSwitchPlace';
 import { ParagraphCommentsContext } from '../lib/paragraphCommentsContext';
 import { minutesLeft } from '../lib/readingTimeLeft';
@@ -82,12 +85,12 @@ const ReadingSettingsBar = lazy(async () => {
 const LanguageSwitchNote = lazy(() => import('./LanguageSwitchNote'));
 
 /**
- * What follows the latest chapter (What next and the rows, BOOKS B06), fetched only after the
- * latest chapter, so Follow and the rows stay out of the first download (the same budget).
+ * The "What next" box (board B06), fetched only after the last chapter of a story, so it stays
+ * out of the first download (the same budget).
  */
-const StoryEnd = lazy(async () => {
-  const module = await import('./StoryEnd');
-  return { default: module.StoryEnd };
+const WhatNext = lazy(async () => {
+  const module = await import('./WhatNext');
+  return { default: module.WhatNext };
 });
 
 /** Contents' place, fetched when Contents is first pressed (the same budget). */
@@ -189,9 +192,10 @@ function adContextOf(chapter: ReaderChapter): AdPageContext {
 }
 
 /**
- * What follows the paper: the 728 × 90 advert (S1-E12-01), the chapter navigation, the copy
- * notice, the "Share quote" watcher, the selection's Comment watcher (READER-SELECT), What next
- * after the latest chapter (BOOKS B06), About this story and the comments (S1-E6-01).
+ * What follows the paper: What next at the end of a story (board B06), the 728 × 90 advert
+ * (S1-E12-01), the chapter navigation, the copy notice, the "Share quote" watcher, the selection's
+ * Comment watcher (READER-SELECT), About this story, the rows after the latest chapter and the
+ * comments (S1-E6-01).
  *
  * The copy notice and the "Share quote" watcher listen for a copy or a selection from the first
  * paint, so a reader who selects at once is never missed. The advert, the navigation and the
@@ -208,6 +212,12 @@ function UnderThePaper(props: {
   const sharedChapter = useMemo(() => toSharedChapter(chapter), [chapter]);
   return (
     <>
+      {/* Board B06: at the end of the story, What next comes first, under the end's meta line. */}
+      {hasPainted && isStoryEnd(chapter) && (
+        <Suspense fallback={null}>
+          <WhatNext chapter={chapter} />
+        </Suspense>
+      )}
       {/* Boards B02, B05 and B06: the 728 × 90 advert comes between the chapter's end and the
           navigation (S1-E12-01). */}
       {hasPainted && (
@@ -229,24 +239,22 @@ function UnderThePaper(props: {
 }
 
 /**
- * After the latest chapter, What next and the rows (board B06-ReaderLast), then About this story
- * (WIDE-4, boards B05 and B18: after the navigation, before the comments, fetched when near) and
- * the comments, drawn once the text has painted.
+ * About this story (WIDE-4, boards B02, B05 and B18: after the navigation, fetched when near),
+ * then after the latest chapter the "More by" and "Stories like this" rows (board B06, 56 px
+ * below; S1-E15-06, fetched when near), then the comments, drawn once the text has painted.
  *
- * @returns what follows the latest chapter, About this story and the comments
+ * @returns About this story, the rows after the latest chapter, and the comments
  */
 function TheRestUnderThePaper(props: { chapter: ReaderChapter; story: StoryPageData | null }) {
   const { chapter, story } = props;
   return (
     <>
+      <ChapterEndAboutWhenNear story={story} chapterTotal={chapter.total} />
       {chapter.nextCode === null && (
-        <div className="mx-auto w-full max-w-[760px]">
-          <Suspense fallback={null}>
-            <StoryEnd chapter={chapter} />
-          </Suspense>
+        <div className="mx-auto mt-14 w-full max-w-[760px]">
+          <StorySuggestionsWhenNear storySlug={chapter.story.slug} />
         </div>
       )}
-      <ChapterEndAboutWhenNear story={story} chapterTotal={chapter.total} />
       <div className="mx-auto w-full max-w-[760px]">
         <ChapterComments address={{ storySlug: chapter.story.slug, chapterCode: chapter.code }} />
       </div>

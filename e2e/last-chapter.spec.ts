@@ -9,7 +9,7 @@
  *   the story" with "Completed · 1 chapter" (board B06, NEWLOOK-5b), with "More by Lia Scrie" as
  *   the main button, and the story page says Completed;
  * - followers get one "finished" notification and no new-chapter one (BOOKS B06, user story 2.6);
- * - another reader finds What next with the green note and Follow for the writer (story 2.6);
+ * - another reader finds What next, and Follow for the writer in About this story (board B06, story 2.6);
  * - the panel with the switch, and the reader, pass axe at 390 and 1440 px.
  * Test data: one chapter made in SQL on the seed story "Stația meteo"; deleted after, and the
  * story set back to Ongoing.
@@ -135,11 +135,16 @@ test.describe('the last chapter (CALM-6)', () => {
     await expect(page.getByText('Completed', { exact: true }).first()).toBeVisible();
     await page.context().close();
 
-    // Step 5: another reader gets What next, the note and Follow for the writer (story 2.6).
+    // Step 5: another reader gets What next, and Follow for the writer in About this story
+    // (board B06, story 2.6).
     const reader = await openAsReader(browser);
     const whatNext = reader.getByRole('region', { name: 'What next' });
-    await expect(whatNext).toContainText('Stația meteo is complete.');
-    await expect(whatNext.getByRole('button', { name: /^Follow/ })).toBeVisible();
+    await expect(whatNext).toContainText(
+      'Stația meteo moves to Finished in the Library, and followers get one last notification.',
+    );
+    const about = reader.getByTestId('chapter-end-about');
+    await about.scrollIntoViewIfNeeded();
+    await expect(about.getByRole('button', { name: /^Follow/ })).toBeVisible();
     await expectAccessibleAt(reader, [390, 1440]);
     await reader.context().close();
   });

@@ -173,7 +173,7 @@
     "latestChapter": "That’s the latest chapter so far.",
     "moreBy": "More by {{name}}",
     "whatNext": "What next",
-    "storyComplete": "{{story}} is complete. It moves to Finished in the Library, and readers who follow it get one last notification.",
+    "storyComplete": "{{story}} moves to Finished in the Library, and followers get one last notification.",
     "nextChapterDay": "Next chapter {{day}}",
     "lastChapterDay": "Last chapter {{day}}",
     "chapterDay": {
