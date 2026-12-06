@@ -9,7 +9,7 @@
  * page's heading, so screen readers skip it. The initials sit in their own one-line box in the
  * circle's middle. The rank shows as a text pill beside the name, never as a sticker on the
  * picture (bundle G4; the liquid glass design has no doodles).
- * Who uses it: ProfileHeader, and the story page's writer card (StorySideColumn, small).
+ * Who uses it: ProfileBand.
  */
 import { AvatarImage } from '@/features/avatars/components/AvatarImage';
 import { useAvatarLook } from '@/features/avatars/hooks/useAvatarRecipe';

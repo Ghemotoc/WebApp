@@ -6,7 +6,7 @@
  * device with its own share menu, "Share with an app". The link is the profile's own address,
  * /u/<username>, never the user ID (architecture 1.6), with no sharer ID or tracking code (rule
  * 7); whoever opens it sees only what the profile shows their account.
- * Who uses it: ProfileHeader. What it calls: the sharing feature's SharingModal, ShareLinkRow
+ * Who uses it: ProfileBandActions. What it calls: the sharing feature's SharingModal, ShareLinkRow
  * and systemShare (the same pieces "Share this space" uses), and lib/profileShareLink.ts.
  */
 import { useState } from 'react';

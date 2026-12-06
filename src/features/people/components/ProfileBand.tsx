@@ -23,15 +23,11 @@ import { TeacherBadgePill } from '@/features/teacher-badge/components/TeacherBad
 import type { WriterProfile } from '../api/writerProfile';
 import { useFollow } from '../hooks/useFollow';
 import { formatJoinedMonth } from '../lib/formatting';
+import { websiteHost } from '../lib/websiteHost';
 import { usePeopleTranslation } from '../registerPeopleTranslations';
 
 import { ProfileAvatar } from './ProfileAvatar';
 import { ProfileBandActions } from './ProfileBandActions';
-
-/** The website's address without "https://", as the band writes it ("inkwolf.ro"). */
-function shortAddress(websiteUrl: string): string {
-  return websiteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
-}
 
 /** "Online · joined May 2026 · inkwolf.ro": the meta words after the marks. */
 function PresenceLine({ profile }: { profile: WriterProfile }) {
@@ -56,7 +52,7 @@ function PresenceLine({ profile }: { profile: WriterProfile }) {
             rel="nofollow ugc noopener noreferrer"
             className="font-semibold text-on-card underline"
           >
-            {shortAddress(profile.websiteUrl)}
+            {websiteHost(profile.websiteUrl)}
             <span className="sr-only"> {t('profile.opensInNewTab')}</span>
           </a>
         </>

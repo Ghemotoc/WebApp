@@ -193,7 +193,6 @@ const infoPillUsers = new Set([
   '/src/features/support/components/StaffSupportInboxPage.tsx',
   '/src/features/support/lib/ticketStatusPill.ts',
   '/src/features/teacher-badge/components/TeacherBadgePill.tsx',
-  '/src/features/waitlist/components/FoundingMemberPill.tsx',
   '/src/features/website/api/staff/listPageBackgrounds.ts',
   '/src/features/website/components/staff/ListBackgroundEditor.tsx',
   '/src/features/website/components/staff/SearchSharingTab.tsx',

@@ -1,7 +1,7 @@
 /**
  * A profile's reading level as a React hook (bundle G7a).
  *
- * Who calls it: ReaderLevelPill in the profile header and ProfileLevelsBox in the side column;
+ * Who calls it: ProfileLevelsBox in the profile's side column;
  * both share one read through the query cache. Settings › Privacy reads it again after the
  * switch changes (readerLevelQueryKey). What it calls: api/readerLevel.ts.
  */
