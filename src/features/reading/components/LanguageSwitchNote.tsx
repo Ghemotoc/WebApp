@@ -18,8 +18,13 @@ import { useEditionsTranslation } from '../registerEditionsTranslations';
 
 import { chapterPhrase, type ChapterKindPlace } from '@/lib/chapter-kinds';
 
-/** How long, in milliseconds, to keep at it before giving up, whatever happens. */
-const mostTimeToTry = 4000;
+/**
+ * How long, in milliseconds, to keep at it before giving up, whatever happens. The parts under the
+ * text load after it, and until they are there the page can be too short to reach the paragraph:
+ * on a slow computer that took longer than four seconds (CI, 6 Dec 2026: the reader stayed a few
+ * paragraphs short), so the job waits up to ten. The reader still takes over the moment they move.
+ */
+const mostTimeToTry = 10000;
 
 /**
  * How long, in milliseconds, the paragraph is held in place after it first appears. The rest of
