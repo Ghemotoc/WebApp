@@ -6,8 +6,8 @@
  *   a place in the story (the chapter to carry on with, the next one when they finished theirs),
  *   and "Read again" once the story is on their Finished shelf.
  * - StoryLibraryButton, a quiet button: "Add to library", or "In library" once the story is on a
- *   Library shelf. It opens the "Add to a bookshelf" sheet (AddToReadingList), which also holds
- *   the Library drop-down (Reading, Saved for later, Finished) until board C03 redraws it
+ *   Library shelf. It opens the "Add to a bookshelf" panel (AddToReadingList), which also holds
+ *   the Library drop-down (Reading, Saved for later, Finished)
  *   (bundle 3, user story 3.3). A change saves at once.
  * - StoryFinishedThanks: on a story on the Finished shelf, "Tell the writer you finished it"
  *   beside the main button (FinishedThanksButton, IDEAS-1c), which turns into "Sent" once it went.
@@ -144,7 +144,7 @@ export function StoryReadButton({
 }
 
 /**
- * The Library drop-down inside the sheet (Reading, Saved for later, Finished), with the note when
+ * The Library drop-down inside the panel (Reading, Saved for later, Finished), with the note when
  * a change didn't save.
  *
  * @returns the drop-down
@@ -177,7 +177,8 @@ function LibraryShelfChoice({ storySlug }: { storySlug: string }) {
 }
 
 /**
- * "Add to library" or "In library": opens the bookshelf sheet, with the Library drop-down on top.
+ * "Add to library" or "In library": opens the bookshelf panel (board C03), with the Library
+ * drop-down under the limits.
  *
  * @returns the button, or nothing signed out or while the state loads
  */
@@ -186,12 +187,15 @@ export function StoryLibraryButton({ storySlug }: { storySlug: string }) {
   const library = useStoryLibraryState(storySlug);
   if (!library.isSignedIn || library.state === null) return null;
   const isInLibrary = library.state.shelf !== null;
+  // Board C03: a story the reader has opened is in History already, so bookshelves are extra.
+  const isInHistory = library.state.shelf === 'reading' || library.state.shelf === 'finished';
   return (
     <AddToReadingList
       storySlug={storySlug}
       buttonLabel={isInLibrary ? t('button.inLibrary') : t('button.addToLibrary')}
       isPressed={isInLibrary}
-      sheetTop={<LibraryShelfChoice storySlug={storySlug} />}
+      subline={isInHistory ? t('lists.add.inHistory') : null}
+      panelBottom={<LibraryShelfChoice storySlug={storySlug} />}
     />
   );
 }

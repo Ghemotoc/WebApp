@@ -162,7 +162,10 @@
       "addLabel": "Adaugă pe {{name}}",
       "removeLabel": "Scoate de pe {{name}}",
       "fullLabel": "{{name}} e plin",
-      "limitNote": "În planul gratuit: {{shelves}} rafturi, câte {{books}} cărți pe fiecare."
+      "close": "Închide",
+      "rowOn": "{{count}} · povestea e pe el",
+      "inHistory": "Povestea e deja în Istoric. Rafturile sunt în plus.",
+      "limitLine": "{{filled}} din {{shelves}} rafturi · membrii gratuiți păstrează {{shelves}} rafturi a câte {{books}} cărți. Până la 18 ani, doar tu vezi un raft."
     },
     "errors": {
       "nameLength": "Numele unui raft are între 1 și 60 de caractere.",

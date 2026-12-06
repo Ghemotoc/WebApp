@@ -162,7 +162,10 @@
       "addLabel": "Add to {{name}}",
       "removeLabel": "Take off {{name}}",
       "fullLabel": "{{name}} is full",
-      "limitNote": "On the free plan: {{shelves}} bookshelves, {{books}} books on each."
+      "close": "Close",
+      "rowOn": "{{count}} · this story is on it",
+      "inHistory": "The story is in History already. Bookshelves are extra.",
+      "limitLine": "{{filled}} of {{shelves}} bookshelves · free members keep {{shelves}} bookshelves of {{books}} books. Only you can see a bookshelf until 18."
     },
     "errors": {
       "nameLength": "A bookshelf name has 1 to 60 characters.",

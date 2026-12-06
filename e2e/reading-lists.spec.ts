@@ -5,7 +5,7 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
  * - a reader makes a bookshelf from the Library, lands on its page, and adds a story from the
- *   story page's "Add to a bookshelf" sheet; the Library's band then says "1 of 10", draws the
+ *   story page's "Add to a bookshelf" panel; the Library's band then says "1 of 10", draws the
  *   book and nine Empty places that link to Read, and "Rename shelf" opens the name field
  *   (board C01, NEWLOOK-6);
  * - a private list shows "There is no such list" to another account and to a visitor; once its
@@ -116,14 +116,16 @@ test.describe('reading lists (GAPS-6)', () => {
     await expect(
       page.getByRole('link', { name: `Empty place: find stories for ${listName}` }),
     ).toHaveCount(10);
-    // Step 2: the story page's "Add to a bookshelf" sheet puts the story on it.
+    // Step 2: the story page's "Add to a bookshelf" panel (board C03) puts the story on it.
     await page.goto(`/s/${storySlug}`);
     await page.getByRole('button', { name: /^(Add to|In) library$/ }).click();
     const sheet = page.getByRole('dialog', { name: 'Add to a bookshelf' });
     await expect(sheet).toBeVisible();
     await expect(sheet.getByText('0 of 10', { exact: true })).toBeVisible();
     await expect(
-      sheet.getByText('On the free plan: 3 bookshelves, 10 books on each.'),
+      sheet.getByText(
+        '1 of 3 bookshelves · free members keep 3 bookshelves of 10 books. Only you can see a bookshelf until 18.',
+      ),
     ).toBeVisible();
     await sheet.getByRole('button', { name: `Add to ${listName}` }).click();
     await expect(sheet.getByRole('button', { name: `Take off ${listName}` })).toHaveAttribute(
@@ -137,6 +139,10 @@ test.describe('reading lists (GAPS-6)', () => {
         ).trim(),
       )
       .toBe('1');
+    // Close × shuts the panel and gives the focus back to the library button (board C03).
+    await sheet.getByRole('button', { name: 'Close' }).click();
+    await expect(sheet).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^(Add to|In) library$/ })).toBeFocused();
     // Step 3: the Library's band counts it, and each empty place leads to Read (board C01).
     await page.goto('/library');
     const band = page.getByRole('region', { name: listName });
