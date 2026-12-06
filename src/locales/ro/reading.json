@@ -225,7 +225,8 @@
     "chapterNavigation": "Navigare între capitole",
     "navigation": {
       "latest": "Cel mai nou",
-      "theEnd": "Sfârșit"
+      "theEnd": "Sfârșit",
+      "sideName": "{{words}}: {{title}}"
     },
     "previousChapter": "Capitolul anterior",
     "previousChapterNamed": "Capitolul anterior: {{title}}",

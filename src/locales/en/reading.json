@@ -225,7 +225,8 @@
     "chapterNavigation": "Chapter navigation",
     "navigation": {
       "latest": "Latest",
-      "theEnd": "The end"
+      "theEnd": "The end",
+      "sideName": "{{words}}: {{title}}"
     },
     "previousChapter": "Previous chapter",
     "previousChapterNamed": "Previous chapter: {{title}}",

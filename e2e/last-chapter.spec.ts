@@ -120,7 +120,8 @@ test.describe('the last chapter (CALM-6)', () => {
       'href',
       '/u/adult_writer/stories',
     );
-    await expect(page.getByRole('link', { name: 'Back to the story' })).toHaveCount(0);
+    // Exact, because the bar's Story button is named "Back to the story page" (board B02).
+    await expect(page.getByRole('link', { name: 'Back to the story', exact: true })).toHaveCount(0);
     await expectAccessibleAt(page, [390, 1440]);
 
     // Step 3b: followers hear once that the story is finished (BOOKS B06, story 2.6).

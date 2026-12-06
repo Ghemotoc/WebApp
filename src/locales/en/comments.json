@@ -110,7 +110,8 @@
     "notesTitleLoading": "Notes",
     "stanzaNumber": "Stanza {{number}}",
     "paragraphNumber": "Paragraph {{number}}",
-    "writerAnswered": "The writer answered here."
+    "writerAnswered": "The writer answered here.",
+    "quotedWords": "“{{words}}”"
   },
   "nudge": {
     "question": "We’re a supportive place. Still want to send this?",

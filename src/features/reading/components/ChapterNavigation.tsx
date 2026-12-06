@@ -90,11 +90,17 @@ function useSideChapter(
  */
 function SideLink(props: { storySlug: string; side: SideChapter; direction: 'previous' | 'next' }) {
   const { storySlug, side, direction } = props;
+  const { t } = useTranslation('reading');
+  // The name carries the title the button doesn't show. An aria-label, not a hidden span: a
+  // hidden span is a block of its own to the browser, which would read "Chapter 14 : <title>".
+  const name =
+    side.title === ''
+      ? undefined
+      : t('reader.navigation.sideName', { words: side.words, title: side.title });
   return (
-    <Link to={`/s/${storySlug}/${side.code}`} className={smallQuiet}>
+    <Link to={`/s/${storySlug}/${side.code}`} aria-label={name} className={smallQuiet}>
       {direction === 'previous' && <span aria-hidden="true">‹ </span>}
       {side.words}
-      {side.title !== '' && <span className="sr-only">: {side.title}</span>}
       {direction === 'next' && <span aria-hidden="true"> ›</span>}
     </Link>
   );

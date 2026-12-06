@@ -110,7 +110,8 @@
     "notesTitleLoading": "Note",
     "stanzaNumber": "Strofa {{number}}",
     "paragraphNumber": "Paragraful {{number}}",
-    "writerAnswered": "Scriitorul a răspuns aici."
+    "writerAnswered": "Scriitorul a răspuns aici.",
+    "quotedWords": "„{{words}}”"
   },
   "nudge": {
     "question": "Aici ne susținem unii pe alții. Vrei totuși să trimiți asta?",

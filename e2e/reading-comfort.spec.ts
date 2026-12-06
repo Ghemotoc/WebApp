@@ -221,10 +221,8 @@ test.describe('reading place and comfort (IDEAS-1 part a)', () => {
     ).toBe('sepia');
     // The next chapter opens in Night again.
     await page.keyboard.press('Escape');
-    await page
-      .getByRole('link', { name: /Next chapter/ })
-      .first()
-      .click();
+    // Board B02 (NEWLOOK-5b): the chapter's end says "Next: chapter 2".
+    await page.getByRole('link', { name: 'Next: chapter 2' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'A doua oră' })).toBeVisible();
     await expect(pageBox(page)).toHaveAttribute('data-theme', 'night');
   });

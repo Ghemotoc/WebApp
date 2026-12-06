@@ -1901,7 +1901,7 @@ html:has(.tmc-chapter-bar) {
 /* NEWLOOK-5b (boards B02, B03 and B18; the kit's .rgrid): the reader's row. Below 1024 px it is
    one column and every panel opens in the bottom sheet. From 1024 px the row runs the window's
    whole width (as the chapter bar does) with the kit's side space, 32 px, 40 px from 1280 px and
-   60 px from 1440 px, and is a grid: the text column (at most 720 px) and the 160 × 600 advert
+   56 px from 1440 px (the kit's 60 px on the spacing steps), and is a grid: the text column (at most 720 px) and the 160 × 600 advert
    rails sit space-between, 40 px apart at the least. Each part has its own grid column, so the
    text keeps its place whether a rail draws an ad or not (a rail draws nothing until AdSense is
    live). With a panel open (the panel column holds Contents, Characters or a paragraph's notes)
@@ -2000,8 +2000,10 @@ html:has(.tmc-chapter-bar) {
   }
 }
 @media (min-width: 1440px) {
+  /* The kit draws 60 px; 56 px is the nearest spacing step that still fits the open row
+     (160 + 720 + 360 + 2 × 40 = 1320 px) inside 1440 px (docs/board-fixes.md). */
   .tmc-reader-row {
-    padding-inline: 60px;
+    padding-inline: 56px;
   }
 }
 /* The reader's bottom sheet sits on the screen's bottom edge, so it has no bottom edge line (the

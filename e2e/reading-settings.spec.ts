@@ -125,10 +125,19 @@ test.describe('reading settings (S1-E4-02)', () => {
     await expect.poll(() => textStyle(page, 'fontSize')).toBe('24px');
     // Line spacing and line width sit under More options (board B04-ReaderSettings).
     await panel.getByRole('button', { name: 'More options' }).click();
-    await panel.getByRole('radio', { name: 'Wide' }).first().click();
+    // Board B04's segments are labels over hidden radios, so the reader presses the words.
+    await panel
+      .getByRole('group', { name: 'Line spacing' })
+      .locator('label', { hasText: 'Wide' })
+      .click();
     await expect.poll(() => textStyle(page, 'lineHeight')).toBe('48px');
-    await panel.getByRole('radio', { name: 'Narrow' }).click();
-    await expect(page.locator('article')).toHaveCSS('max-width', '560px');
+    await panel
+      .getByRole('group', { name: 'Line width' })
+      .locator('label', { hasText: 'Narrow' })
+      .click();
+    // The 560 px column plus the room on its right for the paragraphs' note counts (64 px from
+    // 1024 px, board B03; NEWLOOK-5b).
+    await expect(page.locator('article')).toHaveCSS('max-width', '624px');
     await panel.locator('label', { hasText: 'Grey' }).click();
     await expect(page.locator('.tmc-reading-page--grey')).toHaveCSS(
       'background-color',

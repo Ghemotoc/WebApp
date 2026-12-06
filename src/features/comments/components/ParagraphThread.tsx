@@ -151,7 +151,10 @@ function ThreadHead({ place, openingWords, total, partsHead, onClose }: ThreadHe
       {place !== 'earlier' && quoteWords !== undefined && quoteWords !== null && (
         <blockquote className="m-0 rounded-field bg-card-yellow px-3 py-2 font-story type-body text-ink">
           {/* The two-line clamp sits on the words, not the padded box, so no third line peeks out. */}
-          <span className="tmc-thread-quote">“{quoteWords}”</span>
+          {/* The quote marks come from the locale: „…” in Romanian, “…” in English (CLAUDE.md rule 4). */}
+          <span className="tmc-thread-quote">
+            {t('paragraph.quotedWords', { words: quoteWords })}
+          </span>
         </blockquote>
       )}
     </>

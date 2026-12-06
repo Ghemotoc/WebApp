@@ -150,12 +150,16 @@ test.describe('the wide reader (boards B02, B03 and B18)', () => {
     const text = await boxOf(page.locator('.tmc-reader-text'));
     expect(Math.abs(text.x + text.width / 2 - 720)).toBeLessThan(40);
     expect(text.width).toBeLessThanOrEqual(720);
-    // Step 2: Contents opens in a 360 px column right of the text, and the text keeps its place.
+    // Step 2: Contents opens in a 360 px column right of the text, in the right rail's place. The
+    // row becomes the kit's .rgrid.open (160 px rail, the text, the 360 px panel, board B03), so
+    // the text moves left to make room and keeps its width.
     await contentsButton(page).click();
     await expect(sideColumn(page)).toBeVisible();
     const panel = await boxOf(sideColumn(page));
+    const textBesidePanel = await boxOf(page.locator('.tmc-reader-text'));
     expect(panel.width).toBe(360);
-    expect(panel.x).toBeGreaterThanOrEqual(text.x + text.width);
+    expect(textBesidePanel.width).toBe(text.width);
+    expect(panel.x).toBeGreaterThanOrEqual(textBesidePanel.x + textBesidePanel.width);
     expect(panel.x + panel.width).toBeLessThanOrEqual(1440);
     // Step 3: the page passes axe and draws no doodle with the panel open.
     await expectNoSeriousAxe(page);
