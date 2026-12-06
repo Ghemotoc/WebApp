@@ -267,7 +267,8 @@
       "readers_one": "{{shown}} reader reached the end",
       "readers_few": "{{shown}} readers reached the end",
       "readers_other": "{{shown}} readers reached the end"
-    }
+    },
+    "notInLanguageYet": "not in {{language}} yet"
   },
   "teaser": {
     "shared": "Shared with you · chapter {{number}} of {{total}}",

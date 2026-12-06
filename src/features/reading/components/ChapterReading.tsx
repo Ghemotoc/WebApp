@@ -71,6 +71,12 @@ import { CopyNotice } from './CopyNotice';
 import { LazyReaderSideColumn } from './LazyReaderSideColumn';
 import { AboveText, ChapterTextBlock, ReadingPaper } from './ReadingPaper';
 
+/** The reader's part for a chapter not translated yet: rare, so fetched only when needed (B08). */
+const MissingTranslationNotice = lazy(async () => {
+  const module = await import('./MissingTranslationNotice');
+  return { default: module.MissingTranslationNotice };
+});
+
 /** About this story, the rows after the latest chapter and the comments, fetched after the text. */
 const TheRestUnderThePaper = lazy(async () => {
   const module = await import('./TheRestUnderThePaper');
@@ -449,6 +455,47 @@ function useBarControls(chapter: ReaderChapter, tools: ReaderTools) {
 }
 
 /**
+ * What the text column holds: after a change of language the way back to the paragraph, then the
+ * paper with the text and the parts under it, or for a chapter this language doesn't have yet the
+ * notice of board B08 with its navigation.
+ *
+ * @returns the column's parts
+ */
+function RowText(props: {
+  chapter: ReaderChapter;
+  spot: SpotRange | null;
+  screen: ReturnType<typeof useChapterScreen>;
+}) {
+  const { chapter, screen } = props;
+  const { story, look, hasText, hasPainted } = screen;
+  if (chapter.missingTranslation !== null) {
+    // TRANSLATE-1b, board B08: a chapter this language doesn't have yet.
+    return (
+      <Suspense fallback={null}>
+        <MissingTranslationNotice
+          chapter={chapter}
+          missing={chapter.missingTranslation}
+          story={story}
+        />
+      </Suspense>
+    );
+  }
+  return (
+    <>
+      <AfterLanguageSwitch chapter={chapter} />
+      <PaperWithText
+        chapter={chapter}
+        story={story}
+        spot={props.spot}
+        look={look}
+        track={screen.track}
+      />
+      {hasText && <UnderThePaper chapter={chapter} story={story} hasPainted={hasPainted} />}
+    </>
+  );
+}
+
+/**
  * Renders the chapter; `spot` is the shared passage, if any (S1-E4-11).
  *
  * @returns the bar, the row with the text, its panel column and rails, and the floating parts
@@ -457,7 +504,7 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
   const { chapter } = props;
   const { t } = useTranslation('reading');
   const screen = useChapterScreen(chapter);
-  const { hasText, look, isWide, hasSideColumn, tools, story, hasPainted } = screen;
+  const { hasText, look, isWide, hasSideColumn, tools, story } = screen;
   const panel = <ToolPanel chapter={chapter} story={story} screen={screen} />;
   const side = hasSideColumn ? (
     <LazyReaderSideColumn onThreadSlot={screen.setThreadSlot} panel={panel} />
@@ -466,9 +513,12 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
   const railContext = useRailContext(chapter);
   return (
     <>
-      <title>
-        {t('reader.documentTitle', { chapter: chapter.title, story: chapter.story.title })}
-      </title>
+      {/* A chapter not translated yet names the page itself (MissingTranslationNotice). */}
+      {chapter.missingTranslation === null && (
+        <title>
+          {t('reader.documentTitle', { chapter: chapter.title, story: chapter.story.title })}
+        </title>
+      )}
       <ChapterBar
         chapter={chapter}
         minutesLeft={screen.barMinutes}
@@ -482,15 +532,7 @@ export function ChapterReading(props: { chapter: ReaderChapter; spot: SpotRange 
       {isWide && !hasSideColumn && <div className="tmc-reader-popover">{panel}</div>}
       <ParagraphCommentsContext.Provider value={tools.paragraphComments}>
         <ReaderRow side={side} railContext={railContext}>
-          <AfterLanguageSwitch chapter={chapter} />
-          <PaperWithText
-            chapter={chapter}
-            story={story}
-            spot={props.spot}
-            look={look}
-            track={screen.track}
-          />
-          {hasText && <UnderThePaper chapter={chapter} story={story} hasPainted={hasPainted} />}
+          <RowText chapter={chapter} spot={props.spot} screen={screen} />
         </ReaderRow>
       </ParagraphCommentsContext.Provider>
       {!isWide && panel}

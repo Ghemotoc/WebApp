@@ -267,7 +267,8 @@
       "readers_one": "{{shown}} cititor a ajuns la final",
       "readers_few": "{{shown}} cititori au ajuns la final",
       "readers_other": "{{shown}} de cititori au ajuns la final"
-    }
+    },
+    "notInLanguageYet": "încă nu e în {{language}}"
   },
   "teaser": {
     "shared": "Trimis ție · capitolul {{number}} din {{total}}",

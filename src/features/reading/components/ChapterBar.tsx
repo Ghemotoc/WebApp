@@ -30,6 +30,7 @@ import { usePageOwnsEveryHeader } from '@/app/shell/pageHeaderContext';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { ReportButton } from '@/features/reporting/components/ReportButton';
 import { chapterPhrase } from '@/lib/chapter-kinds';
+import { languageNameIn } from '@/lib/language-names';
 
 import type { ReaderChapter } from '../api/chapter';
 import { chapterPlaceText } from '../lib/chapterPlace';
@@ -61,16 +62,21 @@ export interface ChapterBarProps {
 }
 
 /**
- * The meta line under the title: "Chapter 14 of 15", then " · 3 min left" while there are
- * minutes to show.
+ * The meta line beside the title: "Chapter 14 of 15", then " · 3 min left" while there are
+ * minutes to show, or " · not in English yet" for a chapter not translated yet (board B08).
  *
  * @param chapter - the chapter being read
  * @param minutesLeft - the minutes left, or null
  * @returns the line's words
  */
 function useMetaLine(chapter: ReaderChapter, minutesLeft: number | null): string {
-  const { t } = useTranslation('reading');
+  const { t, i18n } = useTranslation('reading');
   const where = chapterPlaceText(t, chapter);
+  // Board B08: a chapter this language doesn't have yet says so ("· not in English yet").
+  if (chapter.missingTranslation !== null) {
+    const language = languageNameIn(chapter.story.languageCode, i18n.language);
+    return `${where} · ${t('reader.notInLanguageYet', { language })}`;
+  }
   if (minutesLeft === null) return where;
   return `${where} · ${t('reader.minutesLeft', { count: minutesLeft })}`;
 }
@@ -140,6 +146,7 @@ export function ChapterBar(props: ChapterBarProps) {
   const { t } = useTranslation('reading');
   const storyAddress = `/s/${chapter.story.slug}`;
   const metaLine = useMetaLine(chapter, minutesLeft);
+  const isMissing = chapter.missingTranslation !== null;
   // Board B02: the reader's bar is the only bar while reading, at every width.
   usePageOwnsEveryHeader();
   return (
@@ -176,18 +183,22 @@ export function ChapterBar(props: ChapterBarProps) {
         </p>
         {/* TRANSLATE-1b: nothing for a story in one language (Robert, 16 Nov 2026). From 768 px
           it sits in the bar; on phones it has a row of its own below (board B07). */}
-        <div className="hidden md:block">
-          <LazyReadInSwitch editions={chapter.editions} chapterNumber={chapter.number} />
-        </div>
+        {/* Board B08 draws neither the switch nor Report for a chapter not translated yet: the
+          box offers the original, and there is no text to report. */}
+        {!isMissing && (
+          <div className="hidden md:block">
+            <LazyReadInSwitch editions={chapter.editions} chapterNumber={chapter.number} />
+          </div>
+        )}
         <PanelButtons {...props} />
-        <BarReport chapter={chapter} />
+        {!isMissing && <BarReport chapter={chapter} />}
       </nav>
       <ProgressLine progress={progress} />
       {/* Board B04: Aa's settings open as a second bar under the progress line. */}
       {props.settingsBar}
       {/* Board B07 at 390 px: under 768 px the bar keeps the title readable, so "Read in" sits on
         its own row under the bar, at the right. */}
-      {chapter.editions.length > 1 && (
+      {chapter.editions.length > 1 && !isMissing && (
         <div className="mt-4 flex justify-end md:hidden">
           <LazyReadInSwitch editions={chapter.editions} chapterNumber={chapter.number} />
         </div>
