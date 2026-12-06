@@ -17300,6 +17300,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      my_chapter_versions: { Args: { chapter_code: string }; Returns: Json };
       my_class_choices: { Args: Record<PropertyKey, never>; Returns: Json };
       my_class_contests: {
         Args: Record<PropertyKey, never>;
@@ -18173,6 +18174,7 @@ export type Database = {
       purge_old_age_check_attempts: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_audit_log: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_call_log: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_old_chapter_autosaves: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_client_errors: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_notifications: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_public_notices: { Args: Record<PropertyKey, never>; Returns: number };
@@ -18915,6 +18917,10 @@ export type Database = {
       };
       restore_archived_story: { Args: { document: Json; new_user_id: string }; Returns: undefined };
       restore_chapter: { Args: { chapter_code: string }; Returns: Json };
+      restore_chapter_version: {
+        Args: { expected_version: number; version_id: string };
+        Returns: Json;
+      };
       restore_character_relationship: { Args: { removed: Json }; Returns: Json };
       restore_comment: { Args: { comment_id: string }; Returns: boolean };
       restore_my_story: { Args: { story_slug: string }; Returns: Json };
@@ -21153,7 +21159,7 @@ export type Database = {
         | 'class_teacher_note'
         | 'class_competition'
         | 'story_series';
-      revision_reason: 'published' | 'edited' | 'restored';
+      revision_reason: 'published' | 'edited' | 'restored' | 'autosave';
       safety_contact_kind:
         | 'emergency'
         | 'child_helpline'
@@ -21572,7 +21578,7 @@ export const Constants = {
         'class_competition',
         'story_series',
       ],
-      revision_reason: ['published', 'edited', 'restored'],
+      revision_reason: ['published', 'edited', 'restored', 'autosave'],
       safety_contact_kind: [
         'emergency',
         'child_helpline',

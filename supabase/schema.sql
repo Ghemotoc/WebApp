@@ -949,14 +949,15 @@ COMMENT ON TYPE "public"."remembered_place_kind" IS 'What a remembered place hol
 CREATE TYPE "public"."revision_reason" AS ENUM (
     'published',
     'edited',
-    'restored'
+    'restored',
+    'autosave'
 );
 
 
 ALTER TYPE "public"."revision_reason" OWNER TO "postgres";
 
 
-COMMENT ON TYPE "public"."revision_reason" IS 'Why a chapter revision was written: published, edited or restored (S1-E3-03, S1-E11-08).';
+COMMENT ON TYPE "public"."revision_reason" IS 'Why a chapter revision was written: published, edited, restored (S1-E3-03, S1-E11-08) or autosave, a snapshot the editor keeps at most every 10 minutes for History (NEWLOOK-7b, board D20).';
 
 
 
@@ -33762,6 +33763,50 @@ COMMENT ON FUNCTION "public"."jsonb_values_text"("document" "jsonb") IS 'Interna
 
 
 
+CREATE OR REPLACE FUNCTION "public"."keep_chapter_autosave"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+begin
+  -- Step 1: only the writer's own saves.
+  if caller_id is null or caller_id <> new.user_id then
+    return new;
+  end if;
+  -- Step 2: only when the words changed (a status change or a reorder keeps nothing).
+  if new.draft_body is not distinct from old.draft_body
+    and new.draft_title is not distinct from old.draft_title then
+    return new;
+  end if;
+  -- Step 3: an empty draft is nothing to go back to.
+  if btrim(coalesce(old.draft_body, '')) = '' and btrim(coalesce(old.draft_title, '')) = '' then
+    return new;
+  end if;
+  -- Step 4: at most one snapshot in any 10 minutes of writing.
+  if exists (
+    select 1 from public.chapter_revisions as kept
+    where kept.chapter_id = new.id
+      and kept.reason = 'autosave'
+      and kept.created_at > now() - interval '10 minutes'
+  ) then
+    return new;
+  end if;
+  -- Step 5: keep the words as they stood until now.
+  insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body)
+  values (new.id, new.user_id, caller_id, 'autosave', old.draft_title, old.draft_body);
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."keep_chapter_autosave"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."keep_chapter_autosave"() IS 'Trigger: keeps the words a writer''s own save replaces as an autosave revision, at most once every 10 minutes (NEWLOOK-7b, board D20).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."keep_furthest_reading_place"() RETURNS "trigger"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -37615,6 +37660,53 @@ ALTER FUNCTION "public"."my_chapter_scene"("target_scene_id" "uuid") OWNER TO "p
 
 
 COMMENT ON FUNCTION "public"."my_chapter_scene"("target_scene_id" "uuid") IS 'Internal: one of the caller''s scenes, in a live chapter of theirs (S1-E17-25).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."my_chapter_versions"("chapter_code" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  target_chapter_id uuid;
+  listed jsonb;
+begin
+  if caller_id is null then
+    raise exception 'Sign in to see a chapter''s history.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 1: the caller's own live chapter.
+  select chapters.id into target_chapter_id from public.chapters
+  where chapters.code = chapter_code and chapters.user_id = caller_id and chapters.deleted_at is null;
+  if target_chapter_id is null then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  -- Step 2: its versions of the last 90 days ("Kept for 90 days", board D20).
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id', recent.id,
+      'created_at', recent.created_at,
+      'reason', recent.reason,
+      'word_count', public.count_words(recent.body)
+    ) order by recent.created_at desc), '[]'::jsonb)
+  into listed
+  from (
+    select kept.id, kept.created_at, kept.reason, kept.body
+    from public.chapter_revisions as kept
+    where kept.chapter_id = target_chapter_id
+      and kept.user_id = caller_id
+      and kept.created_at > now() - interval '90 days'
+    order by kept.created_at desc
+    limit 50
+  ) as recent;
+  return jsonb_build_object('outcome', 'ok', 'versions', listed);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."my_chapter_versions"("chapter_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_chapter_versions"("chapter_code" "text") IS 'History (board D20): the caller''s own chapter''s versions of the last 90 days, newest first, at most 50: {outcome: ok, versions: [{id, created_at, reason, word_count}]} | {outcome: not_found} (NEWLOOK-7b).';
 
 
 
@@ -44286,6 +44378,29 @@ COMMENT ON FUNCTION "public"."purge_old_call_log"() IS 'Deletes call log rows ol
 
 
 
+CREATE OR REPLACE FUNCTION "public"."purge_old_chapter_autosaves"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  removed integer;
+begin
+  delete from public.chapter_revisions
+  where chapter_revisions.reason = 'autosave'
+    and chapter_revisions.created_at < now() - interval '90 days';
+  get diagnostics removed = row_count;
+  return removed;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."purge_old_chapter_autosaves"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."purge_old_chapter_autosaves"() IS 'Daily: deletes autosave snapshots older than 90 days ("Kept for 90 days", board D20); returns how many went (NEWLOOK-7b).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."purge_old_client_errors"() RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -49696,6 +49811,64 @@ ALTER FUNCTION "public"."restore_chapter"("chapter_code" "text") OWNER TO "postg
 
 
 COMMENT ON FUNCTION "public"."restore_chapter"("chapter_code" "text") IS 'Undoes the caller''s own chapter deletion within content_purge_days; it comes back at the end (S1-E3-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."restore_chapter_version"("version_id" "uuid", "expected_version" integer) RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  chosen public.chapter_revisions;
+  chapter public.chapters;
+  saved_time timestamptz := now();
+begin
+  if caller_id is null then
+    raise exception 'Sign in to restore a version.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 1: the account gate, as for every save (is_active_member, S1-E1-02).
+  if not public.is_active_member() then
+    return jsonb_build_object('status', 'not_active');
+  end if;
+  -- Step 2: the caller's own version and its live chapter, locked against a save in between.
+  select * into chosen from public.chapter_revisions
+  where chapter_revisions.id = version_id and chapter_revisions.user_id = caller_id;
+  if not found then
+    return jsonb_build_object('status', 'not_found');
+  end if;
+  select * into chapter from public.chapters
+  where chapters.id = chosen.chapter_id and chapters.user_id = caller_id and chapters.deleted_at is null
+  for update;
+  if not found then
+    return jsonb_build_object('status', 'not_found');
+  end if;
+  -- Step 3: the same conflict rule as the autosave (S1-E3-02b).
+  if chapter.draft_version <> expected_version then
+    return jsonb_build_object('status', 'conflict', 'version', chapter.draft_version,
+      'saved_at', chapter.draft_saved_at);
+  end if;
+  -- Step 4: "Now stays as a version, so nothing is lost" (board D20).
+  insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body)
+  values (chapter.id, chapter.user_id, caller_id, 'autosave', chapter.draft_title, chapter.draft_body);
+  -- Step 5: the draft takes the chosen words; the published text stays as it is.
+  update public.chapters set
+    draft_title = chosen.title,
+    draft_body = chosen.body,
+    draft_version = chapter.draft_version + 1,
+    draft_saved_at = saved_time,
+    word_count = public.count_words(chosen.body)
+  where chapters.id = chapter.id;
+  return jsonb_build_object('status', 'saved', 'version', chapter.draft_version + 1,
+    'saved_at', saved_time, 'word_count', public.count_words(chosen.body));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."restore_chapter_version"("version_id" "uuid", "expected_version" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."restore_chapter_version"("version_id" "uuid", "expected_version" integer) IS 'History''s Restore this version (board D20): keeps the draft as a version, then puts the chosen version''s words in the draft: {status: saved, version, saved_at, word_count} | conflict | not_active | not_found (NEWLOOK-7b).';
 
 
 
@@ -74182,6 +74355,10 @@ CREATE OR REPLACE TRIGGER "chapters_count_writing_day" AFTER INSERT OR UPDATE OF
 
 
 
+CREATE OR REPLACE TRIGGER "chapters_keep_autosave" AFTER UPDATE OF "draft_title", "draft_body" ON "public"."chapters" FOR EACH ROW EXECUTE FUNCTION "public"."keep_chapter_autosave"();
+
+
+
 CREATE OR REPLACE TRIGGER "chapters_keep_layout_in_step" BEFORE UPDATE OF "layout", "is_poem" ON "public"."chapters" FOR EACH ROW EXECUTE FUNCTION "public"."chapters_keep_layout_in_step"();
 
 
@@ -84288,6 +84465,10 @@ REVOKE ALL ON FUNCTION "public"."jsonb_values_text"("document" "jsonb") FROM PUB
 
 
 
+REVOKE ALL ON FUNCTION "public"."keep_chapter_autosave"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."keep_furthest_reading_place"() FROM PUBLIC;
 
 
@@ -84862,6 +85043,11 @@ GRANT SELECT ON TABLE "public"."chapter_scenes" TO "authenticated";
 
 
 REVOKE ALL ON FUNCTION "public"."my_chapter_scene"("target_scene_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."my_chapter_versions"("chapter_code" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_chapter_versions"("chapter_code" "text") TO "authenticated";
 
 
 
@@ -85802,6 +85988,10 @@ REVOKE ALL ON FUNCTION "public"."purge_old_call_log"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."purge_old_chapter_autosaves"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."purge_old_client_errors"() FROM PUBLIC;
 
 
@@ -86509,6 +86699,11 @@ REVOKE ALL ON FUNCTION "public"."restore_archived_story"("document" "jsonb", "ne
 
 REVOKE ALL ON FUNCTION "public"."restore_chapter"("chapter_code" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."restore_chapter"("chapter_code" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."restore_chapter_version"("version_id" "uuid", "expected_version" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."restore_chapter_version"("version_id" "uuid", "expected_version" integer) TO "authenticated";
 
 
 
