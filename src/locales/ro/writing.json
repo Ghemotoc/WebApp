@@ -265,7 +265,10 @@
       "saveCoverFirst": "Salvează întâi coperta, apoi alege-i aspectul.",
       "saved": "Aspect salvat.",
       "failed": "Nu am putut salva aspectul. Încearcă din nou.",
-      "doesNotFit": "Aspectul nu se potrivește cu această copertă. Salvează întâi coperta."
+      "doesNotFit": "Aspectul nu se potrivește cu această copertă. Salvează întâi coperta.",
+      "needsForAutomatic": "Titlu mare și Inițială au nevoie de un fundal ales mai jos; Imagine și Personalizată au nevoie de o imagine încărcată.",
+      "needsForDrawn": "Imagine și Personalizată au nevoie de o imagine încărcată.",
+      "needsForUpload": "Etichetă, Titlu mare și Inițială au nevoie de un fundal ales mai jos."
     }
   },
   "preview": {

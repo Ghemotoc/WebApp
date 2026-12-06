@@ -118,6 +118,8 @@ function CoverFields({
 }) {
   return (
     <>
+      {/* Board D07: the five looks first, then the backgrounds, then Canva and Upload. */}
+      <CoverLookPicker story={story} formCoverKind={form.answers.cover.kind} />
       <CoverSection
         storyId={story.id}
         title={form.answers.title}
@@ -126,8 +128,8 @@ function CoverFields({
         onChange={(cover) => form.set('cover', cover)}
         canUpload
         look={coverLookOf(story)}
+        isPreviewShown={false}
       />
-      <CoverLookPicker story={story} formCoverKind={form.answers.cover.kind} />
       {form.arrivedCoverPath !== null && (
         <ArrivedCoverNote story={{ id: story.id, slug: story.slug, title: story.title }} />
       )}

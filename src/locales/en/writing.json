@@ -265,7 +265,10 @@
       "saveCoverFirst": "Save the cover first, then pick its look.",
       "saved": "Look saved.",
       "failed": "We couldn’t save the look. Try again.",
-      "doesNotFit": "That look doesn’t fit this cover. Save the cover first."
+      "doesNotFit": "That look doesn’t fit this cover. Save the cover first.",
+      "needsForAutomatic": "Big title and Initial need a background picked below; Picture and Custom need an uploaded picture.",
+      "needsForDrawn": "Picture and Custom need an uploaded picture.",
+      "needsForUpload": "Label, Big title and Initial need a background picked below."
     }
   },
   "preview": {
