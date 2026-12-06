@@ -1096,7 +1096,6 @@
       "books_other": "{{count}} de cărți",
       "notFound": "Seria nu e aici. Poate e ascunsă sau cărțile ei nu îți sunt deschise.",
       "line": "Cartea {{number}} din",
-      "read": "Citește",
       "booksHeading": "Cărțile, în ordine",
       "share": {
         "button": "Distribuie",
@@ -1108,8 +1107,38 @@
       },
       "inEveryBook": {
         "heading": "În fiecare carte",
-        "seeAtlas": "Vezi personajele și locurile"
-      }
+        "seeAtlas": "Vezi personajele și locurile",
+        "lead": "Împărtășite de scriitor din Atlasul seriei."
+      },
+      "factsLabel": "Despre serie",
+      "ratingTipLabel": "Ce înseamnă {{rating}}",
+      "ratingTip": {
+        "all_ages": "Toate vârstele: o poate citi oricine.",
+        "13_plus": "13+: pentru cititori de la 13 ani. Pericol și emoții puternice, fără scene explicite.",
+        "16_plus": "16+: pentru cititori de la 16 ani. Teme mai grele; scriitorul spune de ce în nota despre conținut.",
+        "18_plus": "18+: doar pentru adulți. Ascunsă de oricine are sub 18 ani."
+      },
+      "startReading": "Începe să citești",
+      "startBook": "Începe cartea {{book}}",
+      "readAgain": "Citește din nou",
+      "continueBook": "Continuă cartea {{book}}, capitolul {{number}}",
+      "continueBookNamed": "Continuă cartea {{book}}, {{kindInSentence}}",
+      "threadChapter": "capitolul {{number}}",
+      "threadChapterNamed": "{{kindInSentence}}",
+      "threadLine": "Cartea {{book}} · {{chapter}} · {{percent}}%",
+      "threadBarLabel": "{{percent}}% citit",
+      "numbersLabel": "Cifrele seriei",
+      "booksLabel": "Cărți",
+      "chaptersLabel": "Capitole",
+      "reportShort": "Raportează",
+      "reportShortEnd": "seria",
+      "blockWriter": "Blochează",
+      "bookFinished": "Citită · {{read}} din {{count}} capitole",
+      "bookChapter": "Capitolul {{number}}",
+      "bookChapterNamed": "{{kind}}",
+      "bookPlace": "{{chapter}} · {{percent}}%",
+      "storyPage": "Pagina poveștii",
+      "storyPageLabel": "Pagina poveștii: {{title}}"
     },
     "items": {
       "fromSeries": "Din serie",
