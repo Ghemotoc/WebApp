@@ -112,7 +112,10 @@ select ok(not exists (select 1 from jsonb_array_elements(public.browse_stories('
 
 /* ---------- 5. Board A04's row order ---------- */
 
-select is(public.setting_value('discover_shelves'),
+-- Back to the test's own role: the settings table is read by staff only.
+reset role;
+
+select is((select value from public.settings where key = 'discover_shelves'),
   '["following", "popular", "classics", "writers", "categories"]'::jsonb,
   'Read''s rows run Following, Popular, Classics, New and rising writers, then the categories');
 

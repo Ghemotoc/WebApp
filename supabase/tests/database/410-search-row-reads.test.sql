@@ -2,7 +2,7 @@
 -- A08-SearchResults: "pen name · reads · chapters · when it last changed").
 -- What it proves:
 -- - a search's cards carry the story's public reads total, the one its story page shows;
--- - other lists' cards don't carry it, so they don't pay for it;
+-- - since NEWLOOK-4a every other list's cards carry it too (story_list_row_extras());
 -- - the helper isn't callable from the app.
 -- Seed: seed01 "Stația meteo" by adult_writer (…01). Rolled back.
 begin;
@@ -37,8 +37,9 @@ select is((pg_temp.card(public.browse_stories('search', 'statia meteo')) ->> 're
 select is((pg_temp.card(public.browse_stories('search', 'statia meteo')) ->> 'reads')::integer,
   current_setting('test.page_reads')::integer,
   'the same total the story page shows');
-select ok(not (pg_temp.card(public.browse_stories('updated', page_size => 60)) ? 'reads'),
-  'another list''s card has no reads');
+-- Since NEWLOOK-4a every list's card carries its reads (boards A05 and A08 show them on each card).
+select ok(pg_temp.card(public.browse_stories('updated', page_size => 60)) ? 'reads',
+  'another list''s card carries its reads too');
 select throws_ok($$ select public.story_list_row_extras('search', '00000000-0000-4000-9000-000000000001') $$,
   '42501', null, 'the helper isn''t callable from the app');
 

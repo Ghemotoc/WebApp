@@ -74,8 +74,10 @@ where user_id in ('00000000-0000-4000-8000-000000000007', '00000000-0000-4000-80
 
 /* ---------- 1. The five shelves ---------- */
 
+-- Since NEWLOOK-4a the rows follow board A04 of the website new look: New and rising writers
+-- comes after Classics, the categories close the page, and the rising stories row is gone.
 select is((select value from public.settings where key = 'discover_shelves'),
-  '["following", "popular", "rising", "classics", "writers"]'::jsonb,
+  '["following", "popular", "classics", "writers", "categories"]'::jsonb,
   'Discover has the board''s five shelves, in order');
 
 /* ---------- 2. Continue reading ---------- */
