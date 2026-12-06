@@ -385,7 +385,6 @@
     "readerSummary_few": "{{have}} of {{count}} parts are in the library.",
     "readerSummary_other": "{{have}} of {{count}} parts are in the library.",
     "switchLabel": "Show missing parts",
-    "switchHint": "Greyed out, in their place. Turn off to list only the ones you can read.",
     "notInLibrary": "Not in the library",
     "runTitle": "{{first}} to {{last}}",
     "runCount_one": "{{count}} not in the library",
@@ -402,6 +401,12 @@
     "whyHeading": "Why some are missing",
     "whyText": "This edition has {{have}} of the {{count}} parts. The others have no free edition in the library yet.",
     "tellUs": "Tell us about a free edition",
-    "reading": "Reading"
+    "reading": "Reading",
+    "minutes_one": "{{count}} min",
+    "minutes_few": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "hiddenCount_one": "{{count}} missing part hidden.",
+    "hiddenCount_few": "{{count}} missing parts hidden.",
+    "hiddenCount_other": "{{count}} missing parts hidden."
   }
 }

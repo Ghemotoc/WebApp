@@ -106,6 +106,8 @@ test.describe('missing parts of a classic (B21, B22)', () => {
     await expect(toggle).toHaveAttribute('aria-checked', 'false');
     await expect(contents.locator('[data-missing-part], [data-missing-run]')).toHaveCount(0);
     await expect(contents.getByRole('link', { name: /Ghazal/ })).toHaveCount(2);
+    // B21: with the switch off, the list ends by saying how many are hidden.
+    await expect(contents.getByText('6 missing parts hidden.')).toBeVisible();
   });
 
   test('the reader’s Contents lists the missing parts and marks the part being read', async ({

@@ -4,7 +4,8 @@
  *
  * From 1024 px it sits right of Tags and Labels; narrower, it moves under them. In the board's
  * order: the writer's box (StoryWriterCard), "About this edition" for a story in several languages
- * (TRANSLATE-1b), then the 300 by 250 advert (S1-E12-01; none on a class-only story, Q70). The
+ * (TRANSLATE-1b), "Why some are missing" for a classic we only partly have (MissingPartsBox,
+ * board B21), then the 300 by 250 advert (S1-E12-01; none on a class-only story, Q70). The
  * board's "First readers" box comes with its database part (docs/board-fixes.md).
  * A public-domain classic shows its real author, the translator, the source edition and its
  * licence instead of the writer (S1-E5-06, S1-E11-16; ClassicCredit, CLASSIC-CREDIT).
@@ -17,6 +18,7 @@ import { useTranslation } from 'react-i18next';
 import type { ClassicAuthor, StoryPageData } from '../api/storyPage';
 
 import { ClassicCredit } from './ClassicCredit';
+import { MissingPartsBox } from './MissingPartsBox';
 import { StoryAdSlot } from './StoryAdSlot';
 import { AboutEditionCard } from './StoryLanguageNote';
 import { StoryWriterCard } from './StoryWriterCard';
@@ -66,6 +68,8 @@ export function StorySideColumn({ story }: { story: StoryPageData }) {
       )}
       {/* TRANSLATE-1b: only for a story in several languages. */}
       <AboutEditionCard story={story} />
+      {/* B21: why a classic collection lists parts that aren't in the library. */}
+      <MissingPartsBox story={story} />
       <StoryAdSlot story={story} />
     </aside>
   );

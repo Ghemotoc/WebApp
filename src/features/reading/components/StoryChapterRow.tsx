@@ -21,24 +21,17 @@ import { chapterHeading, chapterPhrase } from '@/lib/chapter-kinds';
 import { languageOwnName } from '@/lib/language-names';
 
 import type { StoryPageChapter } from '../api/storyPage';
+import {
+  chapterNumberClass as numberClass,
+  chapterRightClass as rightClass,
+  chapterRowClass as rowClass,
+  currentChapterRowClass as currentRowClass,
+} from '../lib/chapterRowClasses';
 import { isNewChapter } from '../lib/storyPageNumbers';
 import { useEditionsTranslation } from '../registerEditionsTranslations';
 
 /** Where a row stands for the reader. */
 export type ChapterRowState = 'unread' | 'read' | 'place';
-
-/** Board B01's row: 12 px above and below, the line under it, 16 px between the parts. */
-const rowClass = 'flex items-center gap-4 border-b border-border py-3 text-ink';
-
-/** The chapter to read next (kit `.chl li.cur`): the hero fill, 12 px round, semibold. */
-const currentRowClass =
-  'mt-2 -mx-3 flex items-center gap-4 rounded-field bg-hero p-3 font-semibold text-ink';
-
-/** The number column: 24 px, in the meta type (kit `.chl li .n`). */
-const numberClass = 'w-6 flex-none type-meta';
-
-/** The right-hand part: meta type, never wrapping (kit `.chl li .r`). */
-const rightClass = 'inline-flex items-center gap-2 type-meta whitespace-nowrap text-ink-muted';
 
 /**
  * The title as the list shows it: a chapter's own title (its number has a column of its own), or
