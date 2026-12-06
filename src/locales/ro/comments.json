@@ -107,7 +107,10 @@
     "notesTitle_one": "{{count}} notă",
     "notesTitle_few": "{{count}} note",
     "notesTitle_other": "{{count}} de note",
-    "notesTitleLoading": "Note"
+    "notesTitleLoading": "Note",
+    "stanzaNumber": "Strofa {{number}}",
+    "paragraphNumber": "Paragraful {{number}}",
+    "writerAnswered": "Scriitorul a răspuns aici."
   },
   "nudge": {
     "question": "Aici ne susținem unii pe alții. Vrei totuși să trimiți asta?",
@@ -129,7 +132,9 @@
     "pickHintProse": "Tab până la numărul paragrafului, Enter, apoi Alege propoziții. Spațiu bifează o propoziție.",
     "composerLabel": "Comentează această parte",
     "linesLabel": "Comentează aceste versuri",
-    "sentencesLabel": "Comentează aceste propoziții"
+    "sentencesLabel": "Comentează aceste propoziții",
+    "addNoteOn": "Adaugă o notă la „{{words}}”",
+    "addNoteOnWords": "Adaugă o notă la aceste cuvinte · cel mult {{limit}} de caractere"
   },
   "note": {
     "like": "Apreciază",

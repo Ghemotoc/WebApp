@@ -77,7 +77,8 @@ function bubbleClassName(isOnRaspberry: boolean, isNote: boolean): string {
     const corner = isNote ? 'rounded-br-cover' : 'rounded-bl-cover';
     return `tmc-comment-on-raspberry bg-plum-to text-on-plum ${corner}`;
   }
-  return isNote ? 'bg-paper rounded-bl-cover' : 'bg-surface rounded-bl-cover';
+  // tmc-note-bubble lets the open group of chosen words turn its notes the box colour (B13).
+  return isNote ? 'tmc-note-bubble bg-paper rounded-bl-cover' : 'bg-surface rounded-bl-cover';
 }
 
 /**

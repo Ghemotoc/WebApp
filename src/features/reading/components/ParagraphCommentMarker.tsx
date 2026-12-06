@@ -6,8 +6,8 @@
  * Where it sits (index.css, .tmc-paragraph-marker; boards B02 and B05, kit `.cnt`, NEWLOOK-5b):
  * in the room each paragraph keeps at its end, beside the first line (on the right, Robert,
  * 24 Nov 2026), as a speech bubble with the number: 32 px from 1024 px, 28 px below, with a
- * 44 px touch area round it. Open, it takes the raspberry (aria-expanded) and the paragraph is
- * tinted (a 9% wash of the thread colour, .tmc-paragraph-row--open). On a narrow screen, opening first scrolls the
+ * 44 px touch area round it. Open, it takes the raspberry (aria-expanded); the paragraph isn't
+ * tinted (boards B03 and B13). On a narrow screen, opening first scrolls the
  * paragraph to just under the chapter bar, so it stays in sight above the sheet.
  * A paragraph without comments keeps a quiet plus in the same place, named "Comment on this
  * paragraph", so anyone can start a thread. A raspberry dot after the number says the writer
@@ -69,27 +69,21 @@ function openingWordsOf(row: Element | null): string {
 }
 
 /**
- * Tints the open paragraph (handover Step 4, point 3) and, while open, reads its opening words.
- * The row belongs to ChapterText, so the class is set on it here rather than through React.
+ * While open, reads the paragraph's opening words for the panel's yellow box. The paragraph itself
+ * isn't tinted: boards B03 and B13 show only the raspberry count (NEWLOOK-5b; it replaces the 9%
+ * wash of handover Step 4, point 3).
  *
  * @param buttonRef - the marker, inside the row
  * @param isOpen - its thread is open
  * @returns the opening words while open
  */
-function useOpenParagraph(
-  buttonRef: RefObject<HTMLButtonElement | null>,
-  isOpen: boolean,
-  isOnPart: boolean,
-): string {
+function useOpenParagraph(buttonRef: RefObject<HTMLButtonElement | null>, isOpen: boolean): string {
   const [words, setWords] = useState('');
   useEffect(() => {
     const row = buttonRef.current?.parentElement ?? null;
-    if (row === null) return;
-    // READER-SELECT: a panel open at some words tints those words (PartHighlights), not the stanza.
-    row.classList.toggle('tmc-paragraph-row--open', isOpen && !isOnPart);
-    if (isOpen) setWords(openingWordsOf(row));
-    return () => row.classList.remove('tmc-paragraph-row--open');
-  }, [buttonRef, isOpen, isOnPart]);
+    if (row === null || !isOpen) return;
+    setWords(openingWordsOf(row));
+  }, [buttonRef, isOpen]);
   return words;
 }
 
@@ -160,7 +154,7 @@ export function ParagraphCommentMarker({ block }: { block: number }) {
   const isWide = useIsWideReader();
   const isOpen = comments !== null && comments.openPlace === block;
   const panelQuote = openPanelQuote(comments, isOpen);
-  const openingWords = useOpenParagraph(buttonRef, isOpen, panelQuote !== null);
+  const openingWords = useOpenParagraph(buttonRef, isOpen);
   if (comments === null) return null;
   const count = comments.counts.byParagraph[block] ?? 0;
   const threadId = `paragraph-thread-${block}`;

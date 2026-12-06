@@ -19,8 +19,9 @@
  * under the chapter ("New comments are paused until …") and Reply is hidden (bundle CALM-8; the
  * design handover's Step 4, points 6 and 7); the comments already there can still be read.
  * READER-SELECT (boards B12 to B14): the panel is one per stanza, grouped (ParagraphThreadGroups),
- * and can open at chosen words: the field then reads "Comment on this part" with "Commenting on …"
- * and "Whole stanza instead" above it (PassageTarget). "Choose lines" ("Choose sentences" in
+ * and can open at chosen words: new words show in the yellow box with only the field under them
+ * (B14), underlined words open their group with "Add a note on “…” · Whole stanza instead" above
+ * the field (B13; PassageTarget). "Choose lines" ("Choose sentences" in
  * prose) turns the stanza into tick boxes for keyboard and screen reader users (LinePicker).
  * Who uses it: ParagraphCommentMarker and EarlierVersionComments (src/features/reading/), through
  * LazyParagraphThread, which fetches this file only when a reader opens a thread.
@@ -39,9 +40,10 @@ import { runningPauseEnd } from '@/lib/comment-pause';
 
 import type { CommentQuote } from '../api/comments';
 import type { ParagraphThread as ParagraphThreadData } from '../api/paragraphComments';
-import { composerKey, partKey, quoteOfPart } from '../lib/commentParts';
+import { composerKey, partKey, quoteForReading, quoteOfPart } from '../lib/commentParts';
 
 import { useParagraphComments } from '../hooks/useParagraphComments';
+import { useCommentLimit } from '../hooks/useCommentLimit';
 import { useCommentsTranslation } from '../registerCommentsTranslations';
 
 import { CommentComposer } from './CommentComposer';
@@ -49,7 +51,7 @@ import { CommentItem } from './CommentItem';
 import { CommentsPausedLine } from './CommentsPausedLine';
 import { LinePicker } from './LinePicker';
 import { ParagraphThreadGroups } from './ParagraphThreadGroups';
-import { PassageTarget } from './PassageTarget';
+import { PassageTarget, WholeInsteadButton } from './PassageTarget';
 
 /** What the thread needs. */
 export interface ParagraphThreadProps {
@@ -103,22 +105,36 @@ interface ThreadHeadProps {
   openingWords: string | undefined;
   /** The earlier version's comment count, once loaded. */
   total: number | null;
+  /** How the stanza's head reads when it has chosen words (boards B13 and B14), or null. */
+  partsHead: PartsHead | null;
   onClose: () => void;
 }
 
+/** The head of a stanza with chosen words (boards B13 and B14). */
+interface PartsHead {
+  /** True when one of the notes here is the writer's: "The writer answered here." */
+  isAnswered: boolean;
+  /** New words the reader just chose (B14), shown in the yellow box; null otherwise. */
+  newWords: string | null;
+}
+
 /**
- * The head (board B03): "12 notes" with Close at the far end, then the paragraph's opening words
- * in a yellow box. The earlier version's thread says so in words instead of a quote.
+ * The head: "12 notes" with Close at the far end, then the paragraph's opening words in a yellow
+ * box (board B03). A stanza with chosen words reads "Stanza 2 · 5 notes" with "The writer answered
+ * here." under it, and the yellow box holds only new words (boards B13 and B14). The earlier
+ * version's thread says so in words instead of a quote.
  *
  * @returns the head
  */
-function ThreadHead({ place, openingWords, total, onClose }: ThreadHeadProps) {
+function ThreadHead({ place, openingWords, total, partsHead, onClose }: ThreadHeadProps) {
   const { t } = useCommentsTranslation();
+  const isPoem = useContext(ParagraphCommentsContext)?.isPoem ?? false;
+  const quoteWords = partsHead === null ? openingWords : partsHead.newWords;
   return (
     <>
       <div className="flex items-center justify-between gap-3">
         <p className="m-0 min-w-0 font-heading type-subheading font-semibold text-ink-heading">
-          {threadTitle(place, total, t)}
+          {threadTitle({ place, total, isNumbered: partsHead !== null, isPoem }, t)}
         </p>
         <button
           type="button"
@@ -129,38 +145,54 @@ function ThreadHead({ place, openingWords, total, onClose }: ThreadHeadProps) {
           <CloseMark />
         </button>
       </div>
-      {place !== 'earlier' && (
+      {partsHead?.isAnswered === true && (
+        <p className="m-0 type-meta text-ink-muted">{t('paragraph.writerAnswered')}</p>
+      )}
+      {place !== 'earlier' && quoteWords !== undefined && quoteWords !== null && (
         <blockquote className="m-0 rounded-field bg-card-yellow px-3 py-2 font-story type-body text-ink">
           {/* The two-line clamp sits on the words, not the padded box, so no third line peeks out. */}
-          <span className="tmc-thread-quote">“{openingWords}”</span>
+          <span className="tmc-thread-quote">“{quoteWords}”</span>
         </blockquote>
       )}
     </>
   );
 }
 
+/** What the title needs. */
+interface TitleFacts {
+  place: ParagraphPlace;
+  /** How many, once loaded. */
+  total: number | null;
+  /** True to put the stanza's number first (boards B13 and B14). */
+  isNumbered: boolean;
+  isPoem: boolean;
+}
+
 /**
- * The head's title: "12 notes" (board B03), "Notes" until the count is in, or the earlier
- * version's "3 comments on an earlier version".
+ * The head's title: "12 notes" (board B03), "Stanza 2 · 5 notes" (B13), "Notes" until the count
+ * is in, or the earlier version's "3 comments on an earlier version".
  *
- * @param place - the paragraph, or 'earlier'
- * @param total - how many, once loaded
+ * @param facts - the place, the count and how to name it
  * @param t - the comments texts
  * @returns the title
  */
 function threadTitle(
-  place: ParagraphPlace,
-  total: number | null,
+  facts: TitleFacts,
   t: (key: string, values?: Record<string, unknown>) => string,
 ): string {
+  const { place, total } = facts;
   if (place === 'earlier') {
     return total === null
       ? t('paragraph.earlierLabel')
       : t('paragraph.earlierTitle', { count: total });
   }
-  return total === null
-    ? t('paragraph.notesTitleLoading')
-    : t('paragraph.notesTitle', { count: total });
+  const notes =
+    total === null ? t('paragraph.notesTitleLoading') : t('paragraph.notesTitle', { count: total });
+  if (!facts.isNumbered) return notes;
+  const name = t(facts.isPoem ? 'paragraph.stanzaNumber' : 'paragraph.paragraphNumber', {
+    number: place,
+  });
+  return `${name} · ${notes}`;
 }
 
 /**
@@ -262,6 +294,32 @@ function ThreadFoot(props: ThreadFootProps) {
 }
 
 /**
+ * What the box says about its words: new words carry their own label and "Whole stanza instead"
+ * beside Post note (board B14); underlined words keep the label for screen readers only, as the
+ * line above says it (B13); otherwise the label of fieldLabel().
+ *
+ * @param props - the foot's props
+ * @param limit - the note's limit, formatted
+ * @returns the label, whether it is hidden and what sits beside Post note
+ */
+function useComposerWords(props: ThreadFootProps, limit: string) {
+  const { t } = useCommentsTranslation();
+  const isPoem = useContext(ParagraphCommentsContext)?.isPoem ?? false;
+  const { quote, isPicking } = props;
+  const isNewWords = quote !== null && props.isNewSelection && !isPicking;
+  if (isNewWords) {
+    return {
+      isNewWords,
+      label: t('part.addNoteOnWords', { limit }),
+      isLabelHidden: false,
+      footAside: <WholeInsteadButton onPress={() => props.onPicking(false)} />,
+    };
+  }
+  const label = fieldLabel(quote, isPicking, isPoem, t);
+  return { isNewWords, label, isLabelHidden: quote !== null && !isPicking, footAside: undefined };
+}
+
+/**
  * The box at the foot: the line saying what the comment will be on, then the field (boards B13
  * and B14).
  *
@@ -269,16 +327,19 @@ function ThreadFoot(props: ThreadFootProps) {
  */
 function ThreadComposer(props: ThreadFootProps & { place: number; hasResumed: boolean }) {
   const { address, place, quote, isPicking } = props;
-  const { t } = useCommentsTranslation();
-  const isPoem = useContext(ParagraphCommentsContext)?.isPoem ?? false;
+  const { i18n } = useCommentsTranslation();
+  const limit = new Intl.NumberFormat(i18n.language).format(useCommentLimit(true));
+  const words = useComposerWords(props, limit);
   return (
     <div className="flex flex-col gap-3">
-      <PassageTarget
-        block={place}
-        quote={quote}
-        isPicking={isPicking}
-        onPicking={props.onPicking}
-      />
+      {!words.isNewWords && (
+        <PassageTarget
+          block={place}
+          quote={quote}
+          isPicking={isPicking}
+          onPicking={props.onPicking}
+        />
+      )}
       <CommentComposer
         // A new set of words is a new comment: the box starts empty for it. While lines are being
         // ticked the box stays, so ticking another line keeps what was typed.
@@ -286,7 +347,9 @@ function ThreadComposer(props: ThreadFootProps & { place: number; hasResumed: bo
         address={address}
         paragraph={place}
         quote={quote ?? undefined}
-        label={fieldLabel(quote, isPicking, isPoem, t)}
+        label={words.label}
+        isLabelHidden={words.isLabelHidden}
+        footAside={words.footAside}
         focusOnMount={props.hasResumed || (props.isNewSelection && !isPicking)}
         onDone={isPicking ? props.onPosted : undefined}
       />
@@ -400,6 +463,8 @@ function ThreadMiddle(
   },
 ) {
   const { place, words } = props;
+  // Board B14: new words open a panel with only the box; the notes come back with the whole stanza.
+  if (words.isNewSelection && !props.isPicking) return null;
   if (props.isPicking && typeof place === 'number') {
     return (
       <LinePicker
@@ -421,6 +486,28 @@ function ThreadMiddle(
       activeKey={words.activeKey}
     />
   );
+}
+
+/**
+ * The stanza's head when it has chosen words, underlined or new (boards B13 and B14), or null for
+ * the plain head of board B03.
+ *
+ * @param place - the stanza, or 'earlier'
+ * @param quote - the words the panel is open at, or null
+ * @param words - the panel's state for chosen words
+ * @returns the head's facts, or null
+ */
+function partsHeadOf(
+  place: ParagraphPlace,
+  quote: CommentQuote | null,
+  words: ReturnType<typeof usePanelWords>,
+): PartsHead | null {
+  if (place === 'earlier' || (words.parts.length === 0 && quote === null)) return null;
+  const answered = words.comments?.counts.answeredBlocks ?? [];
+  return {
+    isAnswered: answered.includes(place),
+    newWords: words.isNewSelection && quote !== null ? quoteForReading(quote.text) : null,
+  };
 }
 
 /**
@@ -463,6 +550,7 @@ export function ParagraphThread(props: ParagraphThreadProps) {
         place={place}
         openingWords={props.openingWords}
         total={thread?.total ?? null}
+        partsHead={partsHeadOf(place, quote, words)}
         onClose={onClose}
       />
       <ThreadMiddle

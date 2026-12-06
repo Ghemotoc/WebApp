@@ -107,7 +107,10 @@
     "notesTitle_one": "{{count}} note",
     "notesTitle_few": "{{count}} notes",
     "notesTitle_other": "{{count}} notes",
-    "notesTitleLoading": "Notes"
+    "notesTitleLoading": "Notes",
+    "stanzaNumber": "Stanza {{number}}",
+    "paragraphNumber": "Paragraph {{number}}",
+    "writerAnswered": "The writer answered here."
   },
   "nudge": {
     "question": "We’re a supportive place. Still want to send this?",
@@ -129,7 +132,9 @@
     "pickHintProse": "Tab to a paragraph's count, Enter, then Choose sentences. Space ticks a sentence.",
     "composerLabel": "Comment on this part",
     "linesLabel": "Comment on these lines",
-    "sentencesLabel": "Comment on these sentences"
+    "sentencesLabel": "Comment on these sentences",
+    "addNoteOn": "Add a note on “{{words}}”",
+    "addNoteOnWords": "Add a note on these words · up to {{limit}} characters"
   },
   "note": {
     "like": "Like",

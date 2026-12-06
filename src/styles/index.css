@@ -1626,11 +1626,6 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
 .tmc-chapter-text--reader {
   overflow-wrap: break-word;
 }
-.tmc-paragraph-row--open > p {
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--thread) 9%, transparent);
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--thread) 9%, transparent);
-}
 .tmc-paragraph-marker {
   position: absolute;
   top: 0;
@@ -2373,18 +2368,18 @@ html {
  * (components/PartHighlights.tsx), so the writer's words are never wrapped in new elements.
  * ------------------------------------------------------------------------------------------- */
 
-/* The underline under words readers commented on: 2 px in the theme colour, a little faded. */
+/* The underline under words readers commented on: 2 px raspberry, 5 px under (the kit's .part). */
 ::highlight(tmc-part) {
-  text-decoration: underline 2px color-mix(in srgb, var(--plum-to) 45%, transparent);
-  text-underline-offset: 4px;
+  text-decoration: underline 2px var(--plum-to);
+  text-underline-offset: 5px;
 }
 
 /* The part the panel is open at, and the part the pointer is on, in the text or in the panel. */
 ::highlight(tmc-part-open),
 ::highlight(tmc-part-hover) {
-  background-color: var(--tint);
+  background-color: var(--hero);
   text-decoration: underline 2px var(--plum-to);
-  text-underline-offset: 4px;
+  text-underline-offset: 5px;
 }
 
 /* The hand over underlined words: they open their group like a button does. */
@@ -2392,14 +2387,14 @@ html {
   cursor: pointer;
 }
 
-/* The bar above a mouse selection (NEWLOOK-5b, board B12, the kit's .selbar): Revolver by day
-   and violet at night (the selected-control colour), 12 px corners, 4 px inside, the pop-over
-   shadow; its buttons 36 px, Inter 600 13/18 in white, with 6 px between the icon and the words. */
 /* Words selected in a chapter take the boards' raspberry tint (B12, B14), not the system blue. */
 .tmc-chapter-text ::selection {
   background: var(--chapter-selection);
 }
 
+/* The bar above a mouse selection (NEWLOOK-5b, board B12, the kit's .selbar): Revolver by day
+   and violet at night (the selected-control colour), 12 px corners, 4 px inside, the pop-over
+   shadow; its buttons 36 px, Inter 600 13/18 in white, with 6 px between the icon and the words. */
 .tmc-select-pill {
   position: fixed;
   z-index: 40;
@@ -2556,32 +2551,45 @@ html[data-comment-bar] .tmc-quote-share-bar {
   outline-offset: 2px;
 }
 
-/* A part's group in the panel (board B13): its words in small italic with a thin bar. */
+/* A group of notes in a stanza's panel (board B13, the kit's .ngr): no edge, 12 px inside. */
 .tmc-comment-group {
-  margin-top: 16px;
-  padding: 8px 0 0 12px;
-  border-left: 2px solid var(--thread);
-  border-radius: 0 12px 12px 0;
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
 }
-.tmc-comment-group--active {
-  background: var(--tint);
+/* The group the panel opened at, and the one the pointer is on: a white card (the kit's .ngr.on). */
+.tmc-comment-group--active,
+.tmc-comment-group--pointed {
+  background: var(--surface-box-inner);
 }
+/* Inside the white card the notes take the box colour, so they still stand apart (B13). */
+.tmc-comment-group--active .tmc-note-bubble,
+.tmc-comment-group--pointed .tmc-note-bubble {
+  background: var(--surface-box);
+}
+/* The group's words (the kit's .gq): Literata 15/24 on lilac, yellow in the open group. */
 .tmc-comment-group__words {
   display: block;
-  margin: 0 0 4px;
-  padding: 4px 8px 4px 0;
+  width: 100%;
+  margin: 0;
+  padding: 8px 12px;
   border: 0;
-  background: none;
-  color: var(--meta);
+  border-radius: 12px;
+  background: var(--hero);
+  color: var(--ink);
+  font: inherit;
   font-family: var(--font-story);
-  font-style: italic;
-  font-size: 13px;
-  line-height: 18px;
-  text-align: left;
+  font-size: 15px;
+  line-height: 24px;
+  text-align: start;
   cursor: pointer;
 }
+.tmc-comment-group--active .tmc-comment-group__words {
+  background: var(--card-yellow);
+  color: var(--on-card);
+}
 .tmc-comment-group__words:hover {
-  color: var(--ink);
   text-decoration: underline;
 }
 

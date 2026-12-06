@@ -26,7 +26,7 @@
  * PersonalDetailsNote, which asks before words that look like contact details go out (MUST-1b);
  * and RulesWalkthrough, before an under-18's first comment (MUST-1c).
  */
-import { useEffect, useId, useRef, type RefObject } from 'react';
+import { useEffect, useId, useRef, type ReactNode, type RefObject } from 'react';
 
 import { Button } from '@/components/ui/Button';
 import { FieldProblem } from '@/components/ui/FieldProblem';
@@ -61,6 +61,13 @@ export interface CommentComposerProps {
    * these lines" (READER-SELECT, boards B13 and B14).
    */
   label?: string;
+  /**
+   * True when the line above the box already says what the note is on (board B13's "Add a note on
+   * “…” · Whole stanza instead"): the label is kept for screen readers only.
+   */
+  isLabelHidden?: boolean;
+  /** Beside Post note on a paragraph's note: board B14's "Whole stanza instead". */
+  footAside?: ReactNode;
   /**
    * True to put the focus in the text box when it appears: after "Resume now" the box comes back
    * where the button was (CALM-8).
@@ -135,6 +142,8 @@ interface ComposerControlsProps {
   isNote: boolean;
   isCounterShown: boolean;
   onCancel?: () => void;
+  /** Beside Post note on a paragraph's note (board B14). */
+  footAside?: ReactNode;
 }
 
 /**
@@ -166,9 +175,12 @@ function NoteControls(props: ComposerControlsProps) {
     <>
       <SpoilerBox composer={composer} />
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Button type="submit" disabled={composer.posting.isPosting}>
-          {t('composer.postNote')}
-        </Button>
+        <span className="flex flex-wrap items-center gap-4">
+          <Button type="submit" disabled={composer.posting.isPosting}>
+            {t('composer.postNote')}
+          </Button>
+          {props.footAside}
+        </span>
         <ComposerCounter id={props.counterId} count={composer.text.length} limit={props.limit} />
       </div>
     </>
@@ -308,11 +320,13 @@ function ComposerLabel(props: {
 }) {
   const { composerProps } = props;
   const { t } = useCommentsTranslation();
-  const isNote = composerProps.paragraph !== undefined && composerProps.label === undefined;
+  // Every label over a paragraph's note is the muted 13 px of the boards' `.flab` (B03, B13, B14).
+  const isNote = composerProps.paragraph !== undefined;
+  const look = isNote ? 'type-meta text-ink-muted' : 'type-label font-semibold text-ink';
   return (
     <label
       htmlFor={props.fieldId}
-      className={isNote ? 'type-meta text-ink-muted' : 'type-label font-semibold text-ink'}
+      className={composerProps.isLabelHidden === true ? 'sr-only' : look}
     >
       {composerProps.label ?? t(...labelText(composerProps, props.limit))}
     </label>
@@ -404,6 +418,7 @@ export function CommentComposer(props: CommentComposerProps) {
         isNote={props.paragraph !== undefined}
         isCounterShown={isCounterShown}
         onCancel={props.onDone}
+        footAside={props.footAside}
       />
       <ComposerFeedback composer={composer} limit={limit} />
     </form>

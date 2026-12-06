@@ -4,9 +4,9 @@
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - a reader selects two lines of a stanza with the mouse; a Comment pill appears above them;
- *   pressing it opens the stanza's panel at those words ("Commenting on …", "Comment on this
- *   part") and the comment posts on them;
+ * - a reader selects two lines of a stanza with the mouse; a dark bar with "Add a note" appears above them;
+ *   pressing it opens the stanza's panel at those words (the words in the yellow box, "Add a
+ *   note on these words") and the comment posts on them;
  * - the words are then underlined, and the margin count is the stanza's total; the part has a
  *   button for keyboards and screen readers ("1 comment on: …") that opens the panel at its
  *   group, tinted, under the whole stanza's comments;
@@ -14,7 +14,7 @@
  *   back to the whole stanza;
  * - over 1,000 characters the pill turns grey and reads "Select less to comment";
  * - the pill goes when the selection goes, and the chapter's title gets none;
- * - on a touch screen the bar at the foot shows the words and a Comment button;
+ * - on a touch screen the bar at the foot shows the words and an "Add a note" button;
  * - the open panel at a part passes axe and doesn't scroll sideways at 390, 768 and 1440 px,
  *   by day and at night.
  * Test data: one published poem on adult_writer's "Stația meteo"; its comments go with it.
@@ -150,12 +150,11 @@ test.describe('comments on chosen words (READER-SELECT)', () => {
     const addNote = bar.getByRole('button', { name: 'Add a note' });
     await expect(addNote).toBeVisible();
     await addNote.click();
-    // The stanza's panel opens at the words; the field says so and takes the focus.
+    // The stanza's panel opens with the words in its yellow box and only the field under them
+    // (board B14); the field says so and takes the focus.
     const panel = page.locator('[data-paragraph-thread]');
-    await expect(
-      panel.getByText(/^Commenting on “the knife coming towards her heart/),
-    ).toBeVisible();
-    const field = panel.getByRole('textbox', { name: 'Comment on this part' });
+    await expect(panel.getByText(/^“the knife coming towards her heart/)).toBeVisible();
+    const field = panel.getByRole('textbox', { name: /^Add a note on these words/ });
     await expect(field).toBeFocused();
     await field.fill('That knife line stops me every time.');
     await panel.getByRole('button', { name: 'Post note' }).click();
@@ -265,7 +264,7 @@ test.describe('comments on chosen words (READER-SELECT)', () => {
     await expect(bar).toContainText('“the knife coming towards her heart”');
     await bar.getByRole('button', { name: 'Add a note' }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
-    await expect(page.getByRole('textbox', { name: 'Comment on this part' })).toBeVisible();
+    await expect(page.getByRole('textbox', { name: /^Add a note on these words/ })).toBeVisible();
     await page.context().close();
   });
 
