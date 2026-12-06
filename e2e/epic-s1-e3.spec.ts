@@ -181,7 +181,7 @@ test.describe('epic S1-E3 journeys', () => {
     });
     await goToLastNewStoryStep(page);
     await page.getByRole('radio', { name: 'All ages', exact: true }).click();
-    await page.getByRole('radio', { name: 'No AI', exact: true }).click();
+    await page.getByRole('combobox', { name: /Did you use AI\?/ }).selectOption('no_ai');
     await page.getByRole('button', { name: 'Create and write chapter one' }).click();
 
     // Chapter one opens in the editor; write it and publish it now (S1-E3-02a, S1-E3-03).
@@ -247,7 +247,7 @@ test.describe('epic S1-E3 journeys', () => {
       await startNewStory(page, { title: `${storyTitle} (${persona})` });
       await goToLastNewStoryStep(page);
       await page.getByRole('radio', { name: 'All ages', exact: true }).click();
-      await page.getByRole('radio', { name: 'No AI', exact: true }).click();
+      await page.getByRole('combobox', { name: /Did you use AI\?/ }).selectOption('no_ai');
       await page.getByRole('button', { name: 'Create and write chapter one' }).click();
       await expect(
         page.getByText('Your account can’t create stories yet.', { exact: false }),

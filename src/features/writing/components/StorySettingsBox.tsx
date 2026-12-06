@@ -41,7 +41,9 @@ export function StorySettingsBox({ id, heading, hint, children }: StorySettingsB
         {hint !== undefined && <p className="m-0 type-meta text-ink-muted">{hint}</p>}
       </div>
       {/* Each part after the first starts with a hairline, as the board's rows do. */}
-      <div className="flex min-w-0 flex-col gap-4 [&>*+*]:border-t [&>*+*]:border-hairline [&>*+*]:pt-4">
+      {/* A hairline between the parts: between the box's own children, and between the parts
+          of a section that is one fieldset (its hidden legend doesn't count). */}
+      <div className="flex min-w-0 flex-col gap-4 [&>*+*]:border-t [&>*+*]:border-hairline [&>*+*]:pt-4 [&>fieldset>:not(legend)~:not(legend)]:border-t [&>fieldset>:not(legend)~:not(legend)]:border-hairline [&>fieldset>:not(legend)~:not(legend)]:pt-4">
         <InWizardFormSections>{children}</InWizardFormSections>
       </div>
     </section>

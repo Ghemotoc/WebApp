@@ -480,7 +480,10 @@
     "ai": "Ai folosit AI?",
     "aiHint": "Apare ca etichetă pe povestea ta. Dacă cineva raportează o etichetă lipsă, decide o persoană din echipa noastră. Nu folosim niciodată detectoare de AI ca să judecăm ce scrii.",
     "previewBanner": "{{rating}}: ascunsă de cititorii sub {{age}} ani",
-    "ratingsLink": "Ce înseamnă clasificările"
+    "ratingsLink": "Ce înseamnă clasificările",
+    "abuseWithNeeds": "Vorbește despre abuz sau constrângere (are nevoie de 16+ sau 18+ și de o notă de conținut)",
+    "ratingExplained": "Ce înseamnă clasificarea",
+    "choose": "Alege"
   },
   "rating": {
     "all_ages": "Toate vârstele",

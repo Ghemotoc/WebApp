@@ -84,7 +84,7 @@ async function createStory(page: Page, title: string) {
   await startNewStory(page, { title, category: 'Fiction', language: 'Romanian (ro)' });
   await goToLastNewStoryStep(page);
   await page.getByRole('radio', { name: 'All ages', exact: true }).click();
-  await page.getByRole('radio', { name: 'No AI', exact: true }).click();
+  await page.getByRole('combobox', { name: /Did you use AI\?/ }).selectOption('no_ai');
   await page.getByRole('button', { name: /^Create/ }).click();
 }
 

@@ -163,7 +163,7 @@ test.describe('create a story (S1-E3-01)', () => {
     await goToNewStoryStep(page, 'Labels, rating and AI');
     // Every story needs a rating and an AI answer before it saves (S1-E3-06).
     await page.getByRole('radio', { name: 'All ages', exact: true }).click();
-    await page.getByRole('radio', { name: 'No AI', exact: true }).click();
+    await page.getByRole('combobox', { name: /Did you use AI\?/ }).selectOption('no_ai');
     // Create: the story appears on Your writing, only to its writer until published.
     await page.getByRole('button', { name: 'Create and write chapter one' }).click();
     // Chapter one is made with the story and the editor opens on it (S1-E3-02a).
@@ -224,7 +224,7 @@ test.describe('create a story (S1-E3-01)', () => {
     await goToLastNewStoryStep(page);
     // Every story needs a rating and an AI answer before it saves (S1-E3-06).
     await page.getByRole('radio', { name: 'All ages', exact: true }).click();
-    await page.getByRole('radio', { name: 'No AI', exact: true }).click();
+    await page.getByRole('combobox', { name: /Did you use AI\?/ }).selectOption('no_ai');
     await page.getByRole('button', { name: 'Create and write chapter one' }).click();
     await expect(
       page.getByText('Your account can’t create stories yet.', { exact: false }),

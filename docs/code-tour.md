@@ -1510,7 +1510,7 @@ Tests: `supabase/tests/database/103-story-settings.test.sql`, `e2e/story-setting
 ```
 /write/new and /write/s/<slug>/settings → StoryLabelsSection                  src/features/writing/
   │  LabelCheckbox (Fan fiction, Parody, Deals with abuse or coercion), the content note,
-  │  the Rating chips with RatingGuide, "Did you use AI?"
+  │  the Rating track with its "i", "Did you use AI?"
   │  checked by storyLabelsSchema (src/schemas/story.ts): a rating and an AI answer are required;
   │  abuse or coercion needs 16+ or 18+ and a content note (17 Oct 2026)
   ▼

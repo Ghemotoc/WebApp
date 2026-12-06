@@ -74,7 +74,7 @@ test.describe('ratings and labels (S1-E3-06)', () => {
     // Abuse or coercion at 13+ is refused; 16+ with a note is accepted.
     await page.getByRole('checkbox', { name: 'Deals with abuse or coercion' }).check();
     await page.getByRole('radio', { name: '13+', exact: true }).click();
-    await page.getByRole('radio', { name: 'No AI', exact: true }).click();
+    await page.getByRole('combobox', { name: /Did you use AI\?/ }).selectOption('no_ai');
     await page.getByRole('button', { name: 'Create and write chapter one' }).click();
     await expect(
       page.getByText('A story about abuse or coercion must be rated 16+ or 18+.'),
@@ -148,7 +148,9 @@ test.describe('ratings and labels (S1-E3-06)', () => {
     const page = await openAsPersona(browser, 'adult_writer', `/write/s/${slug}/settings`);
     await page.getByRole('checkbox', { name: 'Deals with abuse or coercion' }).uncheck();
     await page.getByRole('radio', { name: '18+', exact: true }).click();
-    await page.getByRole('radio', { name: 'Partly AI-written', exact: true }).click();
+    await page
+      .getByRole('combobox', { name: /Did you use AI\?/ })
+      .selectOption('partly_ai_written');
     await page.getByRole('button', { name: 'Save changes' }).click();
     await expect(page.getByText('Saved.')).toBeVisible();
 

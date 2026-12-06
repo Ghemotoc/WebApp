@@ -480,7 +480,10 @@
     "ai": "Did you use AI?",
     "aiHint": "Shown as a label on your story. If someone reports a missing label, a person on our team decides. We never use AI detectors to judge your writing.",
     "previewBanner": "{{rating}}: hidden from readers under {{age}}",
-    "ratingsLink": "What the ratings mean"
+    "ratingsLink": "What the ratings mean",
+    "abuseWithNeeds": "Deals with abuse or coercion (needs 16+ or 18+ and a content note)",
+    "ratingExplained": "What the rating means",
+    "choose": "Choose"
   },
   "rating": {
     "all_ages": "All ages",
