@@ -95,6 +95,8 @@ interface ReadingPaperProps {
   chapter: ReaderChapter;
   /** The story page's facts, or null while they load (ChapterEnd's line names the next chapter). */
   story: StoryPageData | null;
+  /** What sits above the chapter's header: the saved place or a shared passage's notice (AboveText; board B18 draws the offer first). */
+  aboveHeader?: ReactNode;
   children: ReactNode;
 }
 
@@ -103,7 +105,7 @@ interface ReadingPaperProps {
  *
  * @returns the paper
  */
-export function ReadingPaper({ look, chapter, story, children }: ReadingPaperProps) {
+export function ReadingPaper({ look, chapter, story, aboveHeader, children }: ReadingPaperProps) {
   const paperStyle = {
     ...look.textVariables,
     maxWidth: `calc(${look.columnWidth}px + var(--reading-marker-room) + 2 * var(--reading-page-pad))`,
@@ -120,6 +122,7 @@ export function ReadingPaper({ look, chapter, story, children }: ReadingPaperPro
         className="mx-auto w-full"
         style={{ maxWidth: `calc(${look.columnWidth}px + var(--reading-marker-room))` }}
       >
+        {aboveHeader}
         <ChapterReaderHeader chapter={chapter} />
         {children}
         {chapter.body !== null && <ChapterEnd chapter={chapter} story={story} />}
@@ -135,8 +138,6 @@ interface ChapterTextBlockProps {
   textRef: RefObject<HTMLDivElement | null>;
   look: ReadingLook;
   spot: SpotRange | null;
-  /** What sits above the text (AboveText). */
-  children: ReactNode;
 }
 
 /**
@@ -154,12 +155,11 @@ const FIRST_DRAW_BLOCKS = 12;
  * @returns the text block
  */
 export function ChapterTextBlock(props: ChapterTextBlockProps) {
-  const { chapter, body, textRef, look, spot, children } = props;
+  const { chapter, body, textRef, look, spot } = props;
   // The page box, which the reading ruler sits inside (IDEAS-1 part a).
   const pageRef = useRef<HTMLDivElement>(null);
   return (
     <div ref={textRef}>
-      {children}
       <div ref={pageRef} className={cn(look.hasRuler && 'tmc-has-ruler')}>
         {look.hasRuler && (
           <Suspense fallback={null}>

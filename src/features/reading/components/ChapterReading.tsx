@@ -364,7 +364,22 @@ function PaperWithText(props: {
   const { chapter, story, spot, look, track } = props;
   const sharedChapter = useMemo(() => toSharedChapter(chapter), [chapter]);
   return (
-    <ReadingPaper look={look} chapter={chapter} story={story}>
+    <ReadingPaper
+      look={look}
+      chapter={chapter}
+      story={story}
+      aboveHeader={
+        chapter.body !== null && (
+          <AboveText
+            chapter={chapter}
+            spot={spot}
+            savedPercent={track.savedPercent}
+            placePercent={track.placePercent}
+            textRef={track.textRef}
+          />
+        )
+      }
+    >
       {chapter.body !== null && (
         <SharedChapterContext.Provider value={sharedChapter}>
           <ChapterTextBlock
@@ -373,15 +388,7 @@ function PaperWithText(props: {
             textRef={track.textRef}
             look={look}
             spot={spot}
-          >
-            <AboveText
-              chapter={chapter}
-              spot={spot}
-              savedPercent={track.savedPercent}
-              placePercent={track.placePercent}
-              textRef={track.textRef}
-            />
-          </ChapterTextBlock>
+          />
         </SharedChapterContext.Provider>
       )}
     </ReadingPaper>

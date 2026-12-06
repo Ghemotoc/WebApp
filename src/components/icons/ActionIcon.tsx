@@ -364,6 +364,8 @@ const drawings = {
       <path d="m20 20-3.5-3.5" />
     </>
   ),
+  // Bookmark: a ribbon, on the reader's "You stopped 93% of the way" offer (NEWLOOK-5b, board B18).
+  bookmark: <path d="M6 3h12v18l-6-4-6 4z" />,
 } as const;
 
 /** The icons there are. */
