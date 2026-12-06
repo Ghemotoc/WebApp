@@ -94,15 +94,23 @@ test.describe('the landing page (NEWLOOK-3b)', () => {
     const page = await openLanding(browser, 'ro');
     const headings = page.getByRole('heading', { level: 2 });
     await expect(headings.filter({ hasText: 'De ce rămân cititorii și scriitorii' })).toBeVisible();
-    const order = await headings.allTextContents();
-    const positions = [
+    const expectedOrder = [
       'Tot ce îi trebuie unei povești, într-un singur loc',
       'Populare săptămâna asta',
       'Începe în 3 pași',
       'Povești terminate',
       'De ce rămân cititorii și scriitorii',
-    ].map((heading) => order.findIndex((text) => text.startsWith(heading)));
-    expect(positions.every((position) => position >= 0)).toBe(true);
+    ];
+    /** Each expected heading's place on the page, or -1 while its shelf is still loading. */
+    async function headingPositions(): Promise<number[]> {
+      const order = await headings.allTextContents();
+      return expectedOrder.map((heading) => order.findIndex((text) => text.startsWith(heading)));
+    }
+    // The shelves draw their headings once their stories arrive, so wait until every one is there.
+    await expect
+      .poll(async () => (await headingPositions()).every((place) => place >= 0))
+      .toBe(true);
+    const positions = await headingPositions();
     expect([...positions].sort((first, second) => first - second)).toEqual(positions);
     // The questions close the page, after "Why readers and writers stay".
     const questionsTop = await page.locator('#questions').boundingBox();

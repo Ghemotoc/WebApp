@@ -88,6 +88,29 @@ async function pastePlainText(page: Page, text: string) {
   }, text);
 }
 
+/**
+ * True when the editor's own caret (the one Enter acts on, not only the browser's) sits at the very
+ * end of the first line, after "Who left the lights on?". TipTap hangs the editor on its element.
+ */
+async function caretIsAtEndOfLine(page: Page): Promise<boolean> {
+  return chapterText(page).evaluate((element) => {
+    interface CaretPlace {
+      empty: boolean;
+      $head: {
+        parentOffset: number;
+        parent: { type: { name: string }; content: { size: number }; textContent: string };
+      };
+    }
+    const editor = (element as unknown as { editor?: { state: { selection: CaretPlace } } }).editor;
+    if (editor === undefined) return false;
+    const { empty, $head } = editor.state.selection;
+    const isInTheLine =
+      $head.parent.type.name === 'playLine' &&
+      $head.parent.textContent === 'Who left the lights on?';
+    return empty && isInTheLine && $head.parentOffset === $head.parent.content.size;
+  });
+}
+
 test.describe('the play editor (LAYOUTS-2)', () => {
   test.describe.configure({ mode: 'serial' });
   test.beforeEach(seedPlay);
@@ -101,11 +124,17 @@ test.describe('the play editor (LAYOUTS-2)', () => {
     // The stored play opens as a speech beside its name and a direction.
     await expect(text.locator('[data-play-name]').first()).toHaveText('TEO');
     await expect(text.locator('[data-play-direction]')).toHaveText('The lift stops.');
+    // Let the late answers (the cast, the remembered caret) land first: one that arrives after the
+    // click can move the caret, and Enter at the start of Teo's line would split it instead.
+    await page.waitForLoadState('networkidle');
     // The caret at the end of Teo's line: Enter starts the next name.
     await text.locator('[data-play-line]').first().click();
     // Wait until the toolbar shows the caret in a line, so the keys land once the editor is ready.
     await expect(page.getByRole('button', { name: 'Line', pressed: true })).toBeVisible();
-    await page.keyboard.press('End');
+    await expect(async () => {
+      await page.keyboard.press('End');
+      expect(await caretIsAtEndOfLine(page)).toBe(true);
+    }).toPass();
     await page.keyboard.press('Enter');
     await expect(page.getByRole('button', { name: 'Character', pressed: true })).toBeVisible();
     await page.keyboard.type('M');
