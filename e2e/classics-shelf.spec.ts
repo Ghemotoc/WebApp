@@ -10,7 +10,9 @@
  *   checking, a repeated row is skipped and a bad row is named with its reason;
  * - the import's author shows under "Newly in the public domain" when their year comes round;
  * - an admin fixes a typo in a published classic with a reason, and readers see the fix;
- * - the Classics page and the classics list pass axe at 390 px, light, ro and en.
+ * - the Classics page (/classics, board A18, NEWLOOK-4e) shows the count, the language chips, the
+ *   shelves and the steps, and a chip changes the shelves and the address;
+ * - staff Classics, the Classics page and the classics list pass axe at 390 px, light, ro and en.
  * Test data: two published classics of the spec's own (owned by adult_writer as a stand-in for
  * the classics account, with a made-up author), and the drafts the import makes under the house
  * classics account; all removed afterwards.
@@ -114,6 +116,26 @@ test.describe('classics shelf and staff Classics, part 16b (S1-E5-06, S1-E11-16)
     await expect(page.getByRole('link', { name: /Raft clasic 2/ }).first()).toBeVisible();
   });
 
+  test('the Classics page shows the count, the language chips, the shelves and the steps (A18)', async ({
+    page,
+  }) => {
+    await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
+    await page.goto('/classics?language=ro');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/free and complete$/);
+    await expect(page.getByRole('radio', { name: 'Romanian' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    const shelf = page.getByRole('region', { name: /Romanian classics/ });
+    await expect(shelf.getByRole('link', { name: /Raft clasic 1/ }).first()).toBeVisible();
+    // Another chip changes the shelves and the address, so a shared link opens on the same ones.
+    await page.getByRole('radio', { name: 'World, translated' }).click();
+    await expect(page).toHaveURL(/language=world/);
+    await expect(page.getByRole('region', { name: /World classics/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'How a classic gets here' })).toBeVisible();
+    await expect(page.getByText('That’s every shelf')).toBeVisible();
+  });
+
   test('an admin imports a research list; new rows wait for a check, bad rows are named', async ({
     browser,
   }) => {
@@ -157,6 +179,10 @@ test.describe('classics shelf and staff Classics, part 16b (S1-E5-06, S1-E11-16)
     test(`axe: the Classics page at 390 px, light, ${language}`, async ({ browser }) => {
       const page = await openAsAdmin(browser, '/staff/classics', language);
       await checkScreen(page, { address: '/staff/classics', width: 390, theme: 'light', language });
+    });
+
+    test(`axe: the Classics page (A18) at 390 px, light, ${language}`, async ({ page }) => {
+      await checkScreen(page, { address: '/classics', width: 390, theme: 'light', language });
     });
 
     test(`axe: the classics list at 390 px, light, ${language}`, async ({ page }) => {
