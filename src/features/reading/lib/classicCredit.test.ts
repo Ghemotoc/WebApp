@@ -1,7 +1,7 @@
 /** Tests for classicCredit (bundle CLASSIC-CREDIT): the licence from a source link. */
 import { describe, expect, it } from 'vitest';
 
-import { classicSourceLicence } from './classicCredit';
+import { classicSourceLicence, classicSourceShortName } from './classicCredit';
 
 describe('classicSourceLicence', () => {
   it('a Wikisource text, in any language, is CC BY-SA 4.0', () => {
@@ -29,5 +29,22 @@ describe('classicSourceLicence', () => {
     expect(classicSourceLicence('https://notwikisource.org/book')).toBeNull();
     expect(classicSourceLicence('not a link')).toBeNull();
     expect(classicSourceLicence(null)).toBeNull();
+  });
+});
+
+describe('classicSourceShortName', () => {
+  it('names each source we load classics from by its short name', () => {
+    expect(classicSourceShortName('https://ro.wikisource.org/wiki/Amintiri')).toBe('wikisource');
+    expect(classicSourceShortName('https://standardebooks.org/ebooks/plato')).toBe(
+      'standard-ebooks',
+    );
+    expect(classicSourceShortName('http://gutenberg.net.au/ebooks01/0100021h.html')).toBe(
+      'gutenberg',
+    );
+  });
+
+  it('a source not on the list or no link has no short name', () => {
+    expect(classicSourceShortName('https://example.org/book')).toBeNull();
+    expect(classicSourceShortName(null)).toBeNull();
   });
 });

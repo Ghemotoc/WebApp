@@ -98,7 +98,7 @@ test.describe('follows (S1-E6-05)', () => {
   test('teacher follows and unfollows the story from its page', async ({ browser }) => {
     const page = await openAs(browser, 'teacher', '/s/statia-meteo-seed01');
     await page.getByRole('button', { name: 'Follow story Stația meteo' }).click();
-    const following = page.getByRole('button', { name: 'Following story Stația meteo' });
+    const following = page.getByRole('button', { name: 'Following Stația meteo' });
     await expect(following).toHaveAttribute('aria-pressed', 'true');
     // The button turns pressed as soon as it is clicked, before the save lands, so wait for it.
     await expect

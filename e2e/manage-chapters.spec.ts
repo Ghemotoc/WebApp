@@ -217,11 +217,9 @@ async function readerTitles(browser: Browser): Promise<string[]> {
   const chapters = page.getByRole('region', { name: /capitol|chapter/i });
   await expect(chapters).toBeVisible();
   // Each row's title is its heading-font line (StoryChapterList).
-  // Each title carries its number ("1. Dimineața", board B01); the order is what these checks
-  // compare, so the number is taken off here and checked on its own where it matters.
-  const titles = (await chapters.locator('[data-chapter-title]').allTextContents()).map((title) =>
-    title.replace(/^\d+\. /, ''),
-  );
+  // Each title stands alone, its number in a column of its own (board B01, NEWLOOK-5a); the
+  // order is what these checks compare.
+  const titles = await chapters.locator('[data-chapter-title]').allTextContents();
   await context.close();
   return titles;
 }
@@ -304,9 +302,14 @@ test.describe('Manage chapters (S1-E3-04)', () => {
     // The numbers follow the new order: the chapter moved up is now chapter 1.
     const reader = await browser.newPage();
     await reader.goto(`/s/${slug}`);
-    await expect(reader.locator('[data-chapter-title]').first()).toHaveText(
-      '1. Vântul de miercuri',
-    );
+    // Board B01 (NEWLOOK-5a): the number has its own column in the row, so the row reads
+    // "1" then the title, and the title link holds the title alone.
+    const firstRow = reader
+      .getByRole('listitem')
+      .filter({ has: reader.locator('[data-chapter-title]') })
+      .first();
+    await expect(firstRow.locator('[data-chapter-title]')).toHaveText('Vântul de miercuri');
+    await expect(firstRow.locator('span').first()).toHaveText('1');
     await reader.context().close();
   });
 

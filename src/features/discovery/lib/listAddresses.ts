@@ -13,7 +13,7 @@
  *   /library/lists/<list ID>                          one reading list (GAPS-6; its own page, ReadingListPage)
  * and ?category=…&status=…&language=…&sort=… for the filters, plus ?rating=… and ?length=… on the
  * search results (user story 1.8).
- * Who uses it: DiscoverPage (each shelf's "View more"), StoryListPage, StoryBreadcrumb, the story
+ * Who uses it: DiscoverPage (each shelf's "View more"), StoryListPage, StoryFactChips (the category box), the story
  * page's tags.
  */
 import {

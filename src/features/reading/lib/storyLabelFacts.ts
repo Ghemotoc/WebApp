@@ -9,7 +9,8 @@
  * rating, "Fan fiction" and "Parody" when ticked, "AI-written, not disclosed" in bold when staff
  * added that label (Q24), and where to read: "Web and app", or "In the app only" when that
  * applies (S1-E3-08; board B01, bundle 2).
- * Who uses it: StoryHeader. It calls nothing; it is pure.
+ * Who uses it: writing/lib/storyPreviewFacts.ts (the new-story preview); the story page itself
+ * shows its facts as boxes since NEWLOOK-5a (StoryFactChips). It calls nothing; it is pure.
  */
 import type { TFunction } from 'i18next';
 

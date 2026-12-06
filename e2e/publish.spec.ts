@@ -172,12 +172,13 @@ test.describe('publish, update, unpublish and schedule (S1-E3-03)', () => {
     await expect(editorSaveStatus(page)).toHaveText(/Saved at \d/);
 
     await visitor.goto(`/s/${slug}`);
-    // The story page's chapter list numbers each title ("1. Caietele bunicii", board B01), so the
-    // check reads the title in that list: the published title, not the saved draft's.
+    // The story page's chapter list shows each title on its own, its number in a column before
+    // it (board B01, NEWLOOK-5a), so the check reads the title in that list: the published title,
+    // not the saved draft's.
     const chapterTitle = visitor
       .getByRole('region', { name: /capitol|chapter/i })
       .locator('[data-chapter-title]');
-    await expect(chapterTitle).toHaveText(/^\d+\. Caietele bunicii$/);
+    await expect(chapterTitle).toHaveText('Caietele bunicii');
 
     await openPublishSheet(page);
     await publishPanel(page).getByRole('button', { name: 'Update chapter' }).click();
@@ -185,8 +186,23 @@ test.describe('publish, update, unpublish and schedule (S1-E3-03)', () => {
       .poll(() => runSql(`select published_title from public.chapters where code = 'publish1'`))
       .toBe('Caietele bunicii (2)');
     await visitor.reload();
-    await expect(chapterTitle).toHaveText(/^\d+\. Caietele bunicii \(2\)$/);
-    await expect(visitor.getByText(/Modificat|Edited/)).toBeVisible();
+    await expect(chapterTitle).toHaveText('Caietele bunicii (2)');
+    // Board B01's rows carry no Edited date (NEWLOOK-5a, board-fixes); the reader's header says
+    // "edited <date>" above the changed chapter (S1-E3-03, Q10). A signed-out visitor gets the
+    // teaser page, so a signed-in reader opens the chapter.
+    const readerContext = await browser.newContext();
+    await useSessionInBrowser(readerContext, (await signInPersona('teacher')).session);
+    await readerContext.addInitScript(
+      (key) => localStorage.setItem(key, 'en'),
+      LANGUAGE_STORAGE_KEY,
+    );
+    const reader = await readerContext.newPage();
+    await reader.goto(`/s/${slug}/publish1`);
+    await expect(
+      reader.getByRole('heading', { level: 1, name: 'Caietele bunicii (2)' }),
+    ).toBeVisible();
+    await expect(reader.getByText(/\b(edited|modificat) /).first()).toBeVisible();
+    await readerContext.close();
   });
 
   test('Unpublish takes the chapter, and the story, away from readers', async ({

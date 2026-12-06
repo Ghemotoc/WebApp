@@ -7,7 +7,7 @@
  * plain square in the drawn cover's background colour (plum for an automatic or uploaded cover),
  * the title, "by <pen name>" and the blurb. A 16+ or 18+ story shows only its title and rating,
  * on plum, as for chapters (S1-E4-11, criterion 4; Q6).
- * Who uses it: StoryShareButton and StoryShareDialog; StoryHeader builds it.
+ * Who uses it: StoryShareButton and StoryShareDialog; the story page builds it (reading/lib/sharedStoryOf.ts).
  */
 import { coverPalette, type CoverColourKey } from '@/components/covers/coverDesigns';
 import type { StoryRating } from '@/schemas/story';

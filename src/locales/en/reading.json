@@ -6,8 +6,6 @@
     "by": "by",
     "tags": "Tags",
     "writerEyebrow": "The writer",
-    "authorEyebrow": "The author",
-    "classicAuthorNote": "A classic in the public domain. Its author died in {{year}}.",
     "labelsHeading": "Labels from the writer",
     "languageLabel": "Language",
     "firstPublishedLabel": "First published",
@@ -47,23 +45,27 @@
     "likes_few": "{{value}} likes",
     "comments_few": "{{value}} comments",
     "chapterCount_few": "{{count}} chapters",
-    "classicSource": "Text from:",
-    "classicTranslator": "Translated by {{name}}.",
+    "classicSource": "Source:",
     "rankBadges": "Where this story ranks in its tags",
     "rankBadge": "#{{rank}} in {{tag}}",
-    "rankBadgeOutOf_one": "out of {{count}} story",
-    "rankBadgeOutOf_few": "out of {{count}} stories",
-    "rankBadgeOutOf_other": "out of {{count}} stories",
     "world": {
       "heading": "The story’s world",
       "areas": {
         "characters": "Characters",
-        "relationship_map": "Map",
+        "relationship_map": "Relationship map",
         "family_tree": "Family tree",
-        "bible": "World",
+        "bible": "Story world",
         "timeline": "Timeline"
       },
-      "sharedHeading": "Shared by the writer"
+      "sharedHeading": "Shared by the writer",
+      "areaNotes": {
+        "characters": "The people in the story",
+        "relationship_map": "Who is related to whom",
+        "family_tree": "Who descends from whom",
+        "bible": "Places, objects and rules",
+        "timeline": "What happens when"
+      },
+      "fromAtlas": "From the writer’s Story Atlas."
     },
     "youAreHere": "You are here, {{percent}}%",
     "youAreHereLink": "You are here, {{percent}}% through chapter {{number}}. Go back to that place",
@@ -107,7 +109,50 @@
     "readOnWebAndApps": "On the web, and in the apps once they launch",
     "webAndApp": "Web and app",
     "writerFollowers_few": "{{value}} followers",
-    "writerReads_few": "{{value}} reads"
+    "writerReads_few": "{{value}} reads",
+    "factsLabel": "About this story",
+    "ratingTipLabel": "What {{rating}} means",
+    "ratingTip": {
+      "all_ages": "All ages: anyone can read it.",
+      "13_plus": "13+: for readers 13 and over. Peril and strong feelings, no explicit scenes.",
+      "16_plus": "16+: for readers 16 and over. Stronger themes; the writer says why in the content note.",
+      "18_plus": "18+: for adults only. Hidden from anyone under 18."
+    },
+    "chapterRead": "Read",
+    "placePercent": "{{percent}}%",
+    "foldRange": "Chapters {{from}} to {{to}}",
+    "foldRead": "Read",
+    "showCount": "Show {{value}}",
+    "viewChapters": "View {{value}}",
+    "reportShort": "Report",
+    "reportShortEnd": "this story",
+    "blockWriter": "Block",
+    "updatesLabel": "Updates",
+    "lastUpdateLabel": "Last chapter",
+    "readsLabel": "Reads",
+    "likesLabel": "Likes",
+    "updatesOn": {
+      "0": "Sundays",
+      "1": "Mondays",
+      "2": "Tuesdays",
+      "3": "Wednesdays",
+      "4": "Thursdays",
+      "5": "Fridays",
+      "6": "Saturdays"
+    },
+    "threadChapter": "Chapter {{number}}",
+    "threadChapterNamed": "{{kind}}",
+    "threadBarLabel": "{{percent}}% read",
+    "rankOf": "of {{value}}",
+    "rankedHeading": "Ranked",
+    "classicTranslatedBy": "Translated by {{name}}",
+    "inLibraryLabel": "In the library",
+    "inLibraryValue": "{{have}} of {{count}}",
+    "sourceLabel": "Source",
+    "classicFact": "Classic",
+    "partsInLibraryFact_one": "{{have}} of {{count}} part",
+    "partsInLibraryFact_few": "{{have}} of {{count}} parts",
+    "partsInLibraryFact_other": "{{have}} of {{count}} parts"
   },
   "reader": {
     "documentTitle": "{{chapter}} · {{story}}",
@@ -334,7 +379,12 @@
       "cc0": "CC0 (public domain)",
       "public-domain-transcription": "Public-domain transcription"
     },
-    "sourceMissing": "Source to be added."
+    "sourceMissing": "Source to be added.",
+    "sourceName": {
+      "wikisource": "Wikisource",
+      "standard-ebooks": "Standard Ebooks",
+      "gutenberg": "Gutenberg"
+    }
   },
   "missingParts": {
     "heading": "Parts",
@@ -345,7 +395,6 @@
     "readerSummary_few": "{{have}} of {{count}} parts are in the library.",
     "readerSummary_other": "{{have}} of {{count}} parts are in the library.",
     "switchLabel": "Show missing parts",
-    "switchHint": "Greyed out, in their place. Turn off to list only the ones you can read.",
     "notInLibrary": "Not in the library",
     "runTitle": "{{first}} to {{last}}",
     "runCount_one": "{{count}} not in the library",
@@ -362,6 +411,12 @@
     "whyHeading": "Why some are missing",
     "whyText": "This edition has {{have}} of the {{count}} parts. The others have no free edition in the library yet.",
     "tellUs": "Tell us about a free edition",
-    "reading": "Reading"
+    "reading": "Reading",
+    "minutes_one": "{{count}} min",
+    "minutes_few": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "hiddenCount_one": "{{count}} missing part hidden.",
+    "hiddenCount_few": "{{count}} missing parts hidden.",
+    "hiddenCount_other": "{{count}} missing parts hidden."
   }
 }

@@ -87,11 +87,9 @@ async function readerTitles(browser: Browser, slug: string): Promise<string[]> {
   await page.goto(`/s/${slug}`);
   const chapters = page.getByRole('region', { name: /capitol|chapter/i });
   await expect(chapters).toBeVisible();
-  // Each title carries its number ("1. Dimineața", board B01); the order is what these checks
-  // compare, so the number is taken off here and checked on its own where it matters.
-  const titles = (await chapters.locator('[data-chapter-title]').allTextContents()).map((title) =>
-    title.replace(/^\d+\. /, ''),
-  );
+  // Each title stands alone, its number in a column of its own (board B01, NEWLOOK-5a); the
+  // order is what these checks compare.
+  const titles = await chapters.locator('[data-chapter-title]').allTextContents();
   await context.close();
   return titles;
 }

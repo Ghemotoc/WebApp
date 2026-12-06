@@ -12,6 +12,8 @@
 import type { RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { buttonClassName } from '@/components/ui/buttonStyles';
+
 import type { MissingPart } from '../api/missingParts';
 import type { StoryPageChapter } from '../api/storyPage';
 import { useMissingContents } from '../hooks/useMissingContents';
@@ -51,7 +53,7 @@ export function ReaderMissingContents({
   const workSize = chapters.length + missing.length;
   return (
     <>
-      <p className="m-0 type-body text-ink-muted">
+      <p className="m-0 type-meta text-ink-muted">
         {t('missingParts.readerSummary', { have: chapters.length, count: workSize })}
       </p>
       <MissingPartsSwitch isOn={contents.isShowingMissing} onToggle={contents.toggleMissing} />
@@ -69,7 +71,9 @@ export function ReaderMissingContents({
             );
           }
           // Step 2: a missing part, or a folded run of them.
-          if (row.type === 'missing') return <MissingPartRow key={row.key} title={row.title} />;
+          if (row.type === 'missing') {
+            return <MissingPartRow key={row.key} title={row.title} partNumber={row.partNumber} />;
+          }
           return (
             <MissingRunRow
               key={row.key}
@@ -87,7 +91,7 @@ export function ReaderMissingContents({
           <button
             type="button"
             onClick={contents.showNext}
-            className="button-glass inline-flex min-h-11 items-center rounded-full px-4 type-label font-semibold"
+            className={buttonClassName({ variant: 'secondary', size: 'sm' })}
           >
             {t('missingParts.showNext', { count: partsPerLoad })}
           </button>

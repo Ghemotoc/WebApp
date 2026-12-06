@@ -36,15 +36,21 @@ export interface ReportButtonProps {
   itemLabel: string;
   /**
    * How it looks: underlined words (the default), underlined words after a flag (the story page,
-   * board B01), a glass pill, or a round icon button.
+   * board B01), a glass pill, a round icon button, or a small word in the meta colour (meta,
+   * the new story page's links, NEWLOOK-5a).
    */
   look?: ReportButtonLook;
   /** The visible words, when they say more than "Report" ("Report this story", board B01). */
   visibleLabel?: string;
+  /**
+   * Words only screen readers hear after the visible ones, so a short visible "Report" is still
+   * named "Report this story" (WCAG 2.5.3: the name starts with the visible words).
+   */
+  screenReaderEnd?: string;
 }
 
 /** The looks of the button (bundle G8c; flaggedText from board B01, bundle 2). */
-export type ReportButtonLook = 'text' | 'flaggedText' | 'pill' | 'icon';
+export type ReportButtonLook = 'text' | 'flaggedText' | 'pill' | 'icon' | 'meta';
 
 /** The Button variant and extra classes for each look. */
 const lookStyles: Record<ReportButtonLook, { variant: 'text' | 'secondary'; className: string }> = {
@@ -52,6 +58,8 @@ const lookStyles: Record<ReportButtonLook, { variant: 'text' | 'secondary'; clas
   flaggedText: { variant: 'text', className: '' },
   pill: { variant: 'secondary', className: 'h-9 px-4 type-meta' },
   icon: { variant: 'secondary', className: 'size-9 shrink-0 px-0' },
+  // NEWLOOK-5a, board B01 `.slinks`: a small underlined word in the meta colour.
+  meta: { variant: 'text', className: 'hit-target h-6 type-meta text-ink-muted' },
 };
 
 /** The longest passage the database keeps (reports_copy_field_lengths). */
@@ -78,6 +86,7 @@ export function ReportButton({
   itemLabel,
   look = 'text',
   visibleLabel,
+  screenReaderEnd,
 }: ReportButtonProps) {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
@@ -115,8 +124,11 @@ export function ReportButton({
         onClick={open}
       >
         {/* The flag is decorative: the accessible name says what is reported. */}
-        {look !== 'text' && <NavIcon name="flag" size={look === 'icon' ? 16 : 14} />}
+        {look !== 'text' && look !== 'meta' && (
+          <NavIcon name="flag" size={look === 'icon' ? 16 : 14} />
+        )}
         {look !== 'icon' && (visibleLabel ?? t('actions.report'))}
+        {screenReaderEnd !== undefined && <span className="sr-only"> {screenReaderEnd}</span>}
       </Button>
       {hasOpened && (
         <Suspense fallback={null}>

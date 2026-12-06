@@ -6,7 +6,7 @@
  * - an admin adds a new author with their year of death, saves a work with its source edition,
  *   and sees where it is free (Romania, the EU, the UK, the US);
  * - the admin pastes the text, sees it split into chapters at its headings, fixes a title and
- *   saves the chapters; then publishes, and a reader sees the work with "Text from:" and the
+ *   saves the chapters; then publishes, and a reader sees the work with "Source:" and the
  *   source edition's link on the story page, under the real author's name;
  * - the admin unpublishes it with a reason; every step is in the audit log;
  * - a moderator gets no Classics menu item and the page refuses them;
@@ -95,7 +95,10 @@ test.describe('staff Classics (S1-E11-16)', () => {
     await expect(card.getByText('Published', { exact: true })).toBeVisible();
     const slug = runSql(`select slug from public.stories where title = '${workTitle}';`);
     const reader = await openAs(browser, 'adult_writer', `/s/${slug}`);
-    await expect(reader.getByRole('heading', { name: authorName })).toBeVisible();
+    // Board B21: the author in the hero, the source in the numbers and under the blurb.
+    await expect(reader.getByText(authorName, { exact: true }).first()).toBeVisible();
+    const numbers = reader.getByRole('group', { name: 'Story numbers' });
+    await expect(numbers).toContainText('Wikisource');
     await expect(reader.getByRole('link', { name: 'Wikisource, ediția 1892' })).toHaveAttribute(
       'href',
       'https://ro.wikisource.org/wiki/Test',
