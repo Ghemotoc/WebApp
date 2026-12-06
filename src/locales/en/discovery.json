@@ -50,7 +50,16 @@
     "readerLibrary": "{{name}}",
     "readerLibraryEyebrow": "Library",
     "shared": "Most shared this week",
-    "sharedEyebrow": "Passed on by readers"
+    "sharedEyebrow": "Passed on by readers",
+    "followingLead": "New chapters and stories from writers you follow, the newest first.",
+    "pickedLead": "Stories in the genres picked when joining.",
+    "updatedLead": "Stories with a new chapter, the latest first.",
+    "newLead": "Stories that started most recently.",
+    "completedLead": "Stories with every chapter out, ready to read to the end.",
+    "popularLead": "Stories readers read and liked most lately.",
+    "risingLead": "Stories by writers who started publishing recently.",
+    "classicsLead": "Public-domain works, free to read for good.",
+    "sharedLead": "Stories readers passed on most in the last 7 days."
   },
   "card": {
     "meta_one": "{{writer}} · {{count}} chapter",
@@ -122,7 +131,13 @@
     "leaveOutHint": "Stories rated 16+ or 18+ for these reasons stay off the list.",
     "leavingOut_one": "Leaving out {{count}} label",
     "leavingOut_few": "Leaving out {{count}} labels",
-    "leavingOut_other": "Leaving out {{count}} labels"
+    "leavingOut_other": "Leaving out {{count}} labels",
+    "countSentence_one": "{{formatted}} story.",
+    "countSentence_few": "{{formatted}} stories.",
+    "countSentence_other": "{{formatted}} stories.",
+    "ratingSentence": "Ratings above the reader’s age never show.",
+    "otherLists": "Other lists",
+    "sideLabel": "More lists"
   },
   "sort": {
     "relevance": "Best match",

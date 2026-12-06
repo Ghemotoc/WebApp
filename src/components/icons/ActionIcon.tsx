@@ -21,7 +21,7 @@
  * and Story Atlas's Delete on a note (bin, user stories bundle 6, board E31); and the Marketing
  * page's Download PNG and Download SVG (download, board E32); and the series label on Story Atlas
  * lists (books, PREMIUM-2b, board E42); and the missing parts of a classic (missing, boards B21
- * and B22).
+ * and B22); and the story lists' "Filter and sort" (filter, NEWLOOK-4b).
  */
 import type { SVGProps } from 'react';
 
@@ -335,6 +335,8 @@ const drawings = {
   ),
   // Missing: a dashed circle, for a part of a classic that isn't in the library (B21, B22).
   missing: <circle cx="12" cy="12" r="8" strokeDasharray="3 3" />,
+  // Filter: a funnel, on "Filter and sort" of the story lists (NEWLOOK-4b, boards A05, A06, A09).
+  filter: <path d="M4 5h16l-6 8v6l-4-2v-4z" />,
   // Moon and sun: the footer's Night and Day button (NEWLOOK-2; every board's footer).
   moon: <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" />,
   sun: (

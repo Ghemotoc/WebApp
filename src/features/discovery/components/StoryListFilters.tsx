@@ -18,6 +18,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
 import { ChoiceChips, type ChoiceOption } from '@/components/ui/ChoiceChips';
@@ -259,8 +260,10 @@ export function StoryListFilters({ request, sortOrder, onChange }: StoryListFilt
   const [isOpen, setIsOpen] = useState(false);
   const summary = useFilterSummary({ request, sortOrder });
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-4">
+      {/* Board A05 (NEWLOOK-4b): the quiet button with a funnel, 16 px from the line. */}
       <Button variant="secondary" aria-haspopup="dialog" onClick={() => setIsOpen(true)}>
+        <ActionIcon name="filter" size={20} />
         {t('seeAll.filterAndSort')}
       </Button>
       <p className="m-0 type-meta text-ink-muted">{summary}</p>

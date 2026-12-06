@@ -68,6 +68,22 @@ function followingLine(story: ListedStory, t: Translate, language: string): Reac
 }
 
 /**
+ * The writer under a card's title; a translated classic adds its translator ("Ion Creangă ·
+ * Translated by Ana Vlad"), the only card with a second credit (TRANSLATE-1b).
+ *
+ * @param story - the story
+ * @param t - the discovery namespace's translate function
+ * @returns the credit
+ */
+export function writerCredit(story: ListedStory, t: Translate): string {
+  if (story.translatorName === null) return story.writer.displayName;
+  return t('card.writerAndTranslator', {
+    writer: story.writer.displayName,
+    translator: story.translatorName,
+  });
+}
+
+/**
  * Works out a card's lines for one of the Read page's rows.
  *
  * @param story - the story
@@ -82,7 +98,7 @@ export function readCardLines(
   t: Translate,
   language: string,
 ): CardLines {
-  const metaLine = story.writer.displayName;
+  const metaLine = writerCredit(story, t);
   if (kind === 'following') return { metaLine, secondLine: followingLine(story, t, language) };
   if (kind === 'reads' && typeof story.reads === 'number') {
     const formatted = new Intl.NumberFormat(language, { notation: 'compact' }).format(story.reads);

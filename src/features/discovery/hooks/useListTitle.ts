@@ -1,5 +1,6 @@
 /**
- * useListTitle: the eyebrow and title of a story list page (story S1-E5-09; board 3.10).
+ * useListTitle: the eyebrow, title and lead of a story list page (story S1-E5-09; board 3.10;
+ * the lead sentence since board A05, NEWLOOK-4b).
  *
  * Who calls it: StoryListPage and StoryListHeader. A category page is named after its category
  * (unknown until the categories load, and "no such list" for a slug that isn't one); a writer's
@@ -16,6 +17,11 @@ import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 export interface ListTitle {
   eyebrow: string;
   title: string;
+  /**
+   * One sentence on what the list holds, under the title (board A05: "Stories readers opened
+   * most…"), or null for a list whose title says it all (a genre, a tag, a writer, a search).
+   */
+  lead: string | null;
   /** True for a category slug that isn't a category. */
   isUnknown: boolean;
 }
@@ -35,6 +41,7 @@ function namedListTitle(kind: ListKind, key: string, t: TFunction<'discovery'>):
     return {
       eyebrow: t('lists.libraryEyebrow'),
       title: t(`lists.libraryShelves.${key}`, { defaultValue: '' }),
+      lead: null,
       isUnknown: false,
     };
   }
@@ -43,10 +50,18 @@ function namedListTitle(kind: ListKind, key: string, t: TFunction<'discovery'>):
     return {
       eyebrow: t('lists.readerLibraryEyebrow'),
       title: t('lists.readerLibrary', { name: `@${key}` }),
+      lead: null,
       isUnknown: false,
     };
   }
-  return { eyebrow: t(`lists.${kind}Eyebrow`), title: t(`lists.${kind}`), isUnknown: false };
+  // The lead: one sentence per list in the locale files; a list without one gets none.
+  const lead = t(`lists.${kind}Lead`, { defaultValue: '' });
+  return {
+    eyebrow: t(`lists.${kind}Eyebrow`),
+    title: t(`lists.${kind}`),
+    lead: lead === '' ? null : lead,
+    isUnknown: false,
+  };
 }
 
 /**
@@ -67,6 +82,7 @@ export function useListTitle(request: ListRequest, stories: ListedStory[]): List
       return {
         eyebrow: t('lists.categoryEyebrow'),
         title: isKnown ? t(`categories.${key}`, { ns: 'writing' }) : '',
+        lead: null,
         isUnknown: isLoaded && !isKnown,
       };
     }
@@ -74,6 +90,7 @@ export function useListTitle(request: ListRequest, stories: ListedStory[]): List
       return {
         eyebrow: t('lists.tagEyebrow'),
         title: t('lists.tag', { tag: key }),
+        lead: null,
         isUnknown: false,
       };
     case 'writer': {
@@ -82,6 +99,7 @@ export function useListTitle(request: ListRequest, stories: ListedStory[]): List
       return {
         eyebrow: t('lists.writerEyebrow'),
         title: t('lists.writer', { name }),
+        lead: null,
         isUnknown: false,
       };
     }
@@ -90,6 +108,7 @@ export function useListTitle(request: ListRequest, stories: ListedStory[]): List
       return {
         eyebrow: t('lists.searchEyebrow'),
         title: t('lists.search', { term: key }),
+        lead: null,
         isUnknown: false,
       };
     default:

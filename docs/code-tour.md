@@ -1877,10 +1877,11 @@ DiscoverPage
   │  side: ReadSideColumn (HomeWritingCard and HomeSideContinue for a member, ReadWritersToFollow)
   ▼  DiscoverShelf × (the order of the setting discover_shelves) → useStoryShelf (21 rows)
 StoryListPage (listFromParams() picks the list from the address; requestFromAddress() the filters)
-  │  StoryListHeader (breadcrumb, title, one line: what the list is · "n stories" · ratings; a deep genre band on a category)
+  │  ListColumns: from 1200 px a 400 px side column with OtherLists ("Other lists", lib/otherLists.ts) beside a list named by its kind alone (NEWLOOK-4b, board A05)
+  │  StoryListHeader (breadcrumb with a chevron, title, then a lead: the list's sentence (lists.<kind>Lead) or the staff line · "n stories." · the rating sentence; a deep genre band on a category)
   │  on a genre: "Most read in …" (DiscoverShelf) and the "… stories" heading
   │  StoryListFilters ("Filter and sort" and a summary line; a Sheet with sort, status, language, genre, category, then StoryListReaderChoices: "Ratings up to", Length and "Leave out", user story 1.5)
-  ▼  StoryGrid ("Show 20 more", 20 a page) → useStoryList
+  ▼  StoryGrid ("Show 20 more", 20 a page; cards say the writer and the reads, a classic its author; Popular and Most shared number their cards in their own order) → useStoryList
 both → api/storyLists.ts → browse_stories(list_kind, list_key, filters, sort_order, page_size, page_offset)
          listed_stories(): published, readable chapter, not moderated, rating_allows(), not is_blocked_with()
          list_holds_story(): which list; story_card_json(): one card, never a user ID
@@ -2204,7 +2205,7 @@ The owner and admins upload a logo and an emblem for the light and the night the
 
 **The line under a genre or tag title (BOOKS-A06, BOOKS-A09).** Under the backgrounds, the same tab has "Lines under the title" (`ListLinesSection` and `ListLineForm`): one short sentence per genre or tag and language, as boards A06 ("Maps, magic and long journeys.") and A09 draw it. Website text comes only from staff, never from the locale files (decided 17 Oct 2026, 19:14).
 - **How one click travels:** Save line → `useSaveListPageLine()` → `saveListPageLine()` (`api/staff/listPageLines.ts`) → `admin_set_list_page_line(kind, key, language, line)` (owner or admin; a real genre or approved tag through `list_page_target()`, a language from `languages`, at most 200 characters; an empty line takes it off; logs `website.list_line_set` only when the line changed). The card lists the saved lines through `admin_list_page_lines()`.
-- **What visitors read:** `StoryListHeader`'s `ListHeading` asks `useListPageLine()` → `fetchListPageLine()` (`src/features/discovery/api/listPageLine.ts`) → `list_page_line(kind, key, page_language)`: `{line, language}` in the page's language, else in English (LOCALISE-1), else null. The line leads the muted line under the title in place of the list's description, with `lang` set to the language it is written in.
+- **What visitors read:** `StoryListHeader`'s `ListHeading` asks `useListPageLine()` → `fetchListPageLine()` (`src/features/discovery/api/listPageLine.ts`) → `list_page_line(kind, key, page_language)`: `{line, language}` in the page's language, else in English (LOCALISE-1), else null. The line leads the lead under the title in place of the list's own sentence, with `lang` set to the language it is written in.
 - **Table:** `list_page_lines` (one row per genre or tag and language; `user_id` is the admin who wrote it, left out of Download my data with its reason).
 - **Tests:** `supabase/tests/database/408-list-page-lines.test.sql`, `e2e/list-page-lines.spec.ts`.
 

@@ -117,7 +117,7 @@ export function SuggestionShelf({
             story={story}
             cover={covers[index] ?? resolveCoverChoice(story)}
             {...(whyStyle === 'line'
-              ? { metaLine: story.writer.displayName, withPills: false }
+              ? { metaLine: story.writer.displayName, pillSet: 'none' as const }
               : {})}
           />
         ),

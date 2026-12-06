@@ -50,7 +50,16 @@
     "readerLibrary": "{{name}}",
     "readerLibraryEyebrow": "Bibliotecă",
     "shared": "Cele mai distribuite săptămâna asta",
-    "sharedEyebrow": "Recomandate de cititori"
+    "sharedEyebrow": "Recomandate de cititori",
+    "followingLead": "Capitole și povești noi de la scriitorii pe care îi urmărești, cele mai noi primele.",
+    "pickedLead": "Povești din genurile alese la înscriere.",
+    "updatedLead": "Povești cu un capitol nou, cele mai recente primele.",
+    "newLead": "Poveștile începute cel mai recent.",
+    "completedLead": "Povești cu toate capitolele publicate, gata de citit până la capăt.",
+    "popularLead": "Poveștile cele mai citite și apreciate în ultima vreme.",
+    "risingLead": "Povești de la scriitori care au început să publice de curând.",
+    "classicsLead": "Opere din domeniul public, libere de citit pentru totdeauna.",
+    "sharedLead": "Poveștile pe care cititorii le-au dat mai departe cel mai des în ultimele 7 zile."
   },
   "card": {
     "meta_one": "{{writer}} · {{count}} capitol",
@@ -122,7 +131,13 @@
     "leaveOutHint": "Poveștile cu 16+ sau 18+ pentru aceste motive nu apar în listă.",
     "leavingOut_one": "Fără {{count}} etichetă",
     "leavingOut_few": "Fără {{count}} etichete",
-    "leavingOut_other": "Fără {{count}} de etichete"
+    "leavingOut_other": "Fără {{count}} de etichete",
+    "countSentence_one": "{{formatted}} poveste.",
+    "countSentence_few": "{{formatted}} povești.",
+    "countSentence_other": "{{formatted}} de povești.",
+    "ratingSentence": "Clasificările peste vârsta cititorului nu apar niciodată.",
+    "otherLists": "Alte liste",
+    "sideLabel": "Mai multe liste"
   },
   "sort": {
     "relevance": "Cele mai potrivite",

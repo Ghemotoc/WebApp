@@ -13,6 +13,10 @@
  * A06 and A09; lib/gridAdPlaces.ts). useGridColumns says how many cards a row holds, so a banner
  * always sits between two full rows. A place whose ad doesn't come (a visitor, no ad today)
  * takes no room at all.
+ * Each card says the writer and the reads under its title (a classic's card the author only,
+ * board A18), shows a language pill only when a story is in more than one language, and on a
+ * ranked list (Popular and Most shared in their own order) carries its place number before the
+ * title (NEWLOOK-4b, board A05).
  * Who uses it: StoryListPage.
  */
 import type { ReactNode } from 'react';
@@ -24,6 +28,7 @@ import type { ListedStory } from '../api/storyLists';
 import { useGridColumns } from '../hooks/useGridColumns';
 import { storiesPerPage } from '../hooks/useStoryList';
 import { isAdAfterStory, storiesBetweenBanners, type GridAdPlaces } from '../lib/gridAdPlaces';
+import { readCardLines } from '../lib/readCardLines';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
 import { ListedStoryCard } from './ListedStoryCard';
@@ -44,6 +49,13 @@ export interface StoryGridProps {
   onLoadMore: () => void;
   /** The list's ad among the stories, or nothing for a list without one. */
   ad?: StoryGridAd;
+  /**
+   * The words under each cover (board A05, NEWLOOK-4b): 'reads' for the writer and "3.8k reads",
+   * 'writer' for the writer alone (classics, board A18).
+   */
+  cardLines?: 'reads' | 'writer';
+  /** True on a ranked list in its own order (Popular, Most shared): "1", "2"… before titles. */
+  isRanked?: boolean;
 }
 
 /**
@@ -70,8 +82,16 @@ function bannerPlaces(cardsPerRow: number, isShortListAdded: boolean): GridAdPla
  *
  * @returns the list of cards
  */
-export function StoryGrid({ stories, hasMore, isLoadingMore, onLoadMore, ad }: StoryGridProps) {
-  const { t } = useDiscoveryTranslation();
+export function StoryGrid({
+  stories,
+  hasMore,
+  isLoadingMore,
+  onLoadMore,
+  ad,
+  cardLines = 'reads',
+  isRanked = false,
+}: StoryGridProps) {
+  const { t, i18n } = useDiscoveryTranslation();
   const covers = designsForRow(stories);
   // Step 1: the banners' places follow the cards a row holds at this width.
   const cardsPerRow = useGridColumns();
@@ -85,7 +105,13 @@ export function StoryGrid({ stories, hasMore, isLoadingMore, onLoadMore, ad }: S
           const hasAdAfter = places !== null && isAdAfterStory(storyNumber, stories.length, places);
           return [
             <li key={story.slug} className="w-full min-w-0">
-              <ListedStoryCard story={story} cover={covers[index] ?? resolveCoverChoice(story)} />
+              <ListedStoryCard
+                story={story}
+                cover={covers[index] ?? resolveCoverChoice(story)}
+                {...readCardLines(story, cardLines, t, i18n.language)}
+                pillSet="languages"
+                rank={isRanked ? storyNumber : undefined}
+              />
             </li>,
             hasAdAfter && (
               <li key={`ad-after-${storyNumber}`} className={adPlaceClasses}>
