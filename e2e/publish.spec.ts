@@ -188,17 +188,21 @@ test.describe('publish, update, unpublish and schedule (S1-E3-03)', () => {
     await visitor.reload();
     await expect(chapterTitle).toHaveText('Caietele bunicii (2)');
     // Board B01's rows carry no Edited date (NEWLOOK-5a, board-fixes); the reader's header says
-    // "edited <date>" above the changed chapter (S1-E3-03, Q10).
-    await chapterTitle.click();
+    // "edited <date>" above the changed chapter (S1-E3-03, Q10). A signed-out visitor gets the
+    // teaser page, so a signed-in reader opens the chapter.
+    const readerContext = await browser.newContext();
+    await useSessionInBrowser(readerContext, (await signInPersona('teacher')).session);
+    await readerContext.addInitScript(
+      (key) => localStorage.setItem(key, 'en'),
+      LANGUAGE_STORAGE_KEY,
+    );
+    const reader = await readerContext.newPage();
+    await reader.goto(`/s/${slug}/publish1`);
     await expect(
-      visitor.getByRole('heading', { level: 1, name: 'Caietele bunicii (2)' }),
+      reader.getByRole('heading', { level: 1, name: 'Caietele bunicii (2)' }),
     ).toBeVisible();
-    await expect(
-      visitor
-        .getByText(/modificat|edited/i)
-        .filter({ visible: true })
-        .first(),
-    ).toBeVisible();
+    await expect(reader.getByText(/\b(edited|modificat) /).first()).toBeVisible();
+    await readerContext.close();
   });
 
   test('Unpublish takes the chapter, and the story, away from readers', async ({
