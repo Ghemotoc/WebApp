@@ -23,6 +23,11 @@ interface CmsMarkdownProps {
   markdown: string;
   /** The language of this text, which can differ from the interface (WCAG 2.2, 3.1.2). */
   language: string;
+  /**
+   * True for a writing guide's article text (NEWLOOK-4d, board A13 .art-txt): Inter 18/30 in the
+   * body colour with 20 px between paragraphs, instead of the default type-long in muted text.
+   */
+  isArticle?: boolean;
 }
 
 /**
@@ -70,12 +75,14 @@ const cmsComponents: Components = {
 /**
  * Renders the Markdown, in type-long (17/28): CMS text (Help, answers, legal notes, landing
  * pages) is read for more than a few lines (design books item 11, Robert, approved 23 Nov 2026).
+ * A guide's article text (isArticle) takes the board's 18/30 in the body colour instead.
  *
  * @returns the text as real HTML
  */
-export function CmsMarkdown({ markdown, language }: CmsMarkdownProps) {
+export function CmsMarkdown({ markdown, language, isArticle = false }: CmsMarkdownProps) {
+  const textClass = isArticle ? 'gap-5 type-lead text-ink' : 'gap-3 type-long text-ink-muted';
   return (
-    <div {...languageAttributes(language)} className="flex flex-col gap-3 type-long text-ink-muted">
+    <div {...languageAttributes(language)} className={`flex flex-col ${textClass}`}>
       <Markdown components={cmsComponents} skipHtml>
         {fillBrandTokens(markdown, brand)}
       </Markdown>

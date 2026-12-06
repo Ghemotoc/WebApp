@@ -8,7 +8,9 @@
  * lesson. Under them one quiet button: "Start day 1"
  * before any tick, "Continue day N" for the first day still open, or "Read the path again" once
  * every day is done. The lessons open at /hub/path.
- * Who shows it: WritersHubPage. What it calls: useLearningPath and learningPath.ts.
+ * Since NEWLOOK-4d the Guides home (board A11) shows the same path as a side box: a page-coloured
+ * box with a hairline edge, the heading in the subheading type and the small quiet button.
+ * Who shows it: WritersHubPage, and GuidesHomePage as a side box. What it calls: useLearningPath and learningPath.ts.
  */
 import { Link } from 'react-router';
 
@@ -28,9 +30,10 @@ import { languageAttributes } from '@/lib/text-direction';
  * The quiet button under the days.
  *
  * @param props.steps - the seven days
+ * @param props.isSmall - the 36 px button of a side box (board A11)
  * @returns the link
  */
-function ContinueLink({ steps }: { steps: LearningStep[] }) {
+function ContinueLink({ steps, isSmall }: { steps: LearningStep[]; isSmall: boolean }) {
   const { t } = useHubTranslation();
   const nextDay = nextOpenDay(steps);
   const hasStarted = steps.some((step) => step.isDone);
@@ -41,7 +44,7 @@ function ContinueLink({ steps }: { steps: LearningStep[] }) {
   return (
     <Link
       to={`/hub/path?day=${nextDay ?? 1}`}
-      className={buttonClassName({ variant: 'secondary' })}
+      className={buttonClassName({ variant: 'secondary', size: isSmall ? 'small' : 'md' })}
     >
       {label}
     </Link>
@@ -112,18 +115,25 @@ function DayRow({ step, isNext }: { step: LearningStep; isNext: boolean }) {
 /**
  * Renders the path.
  *
+ * @param props.isSideBox - drawn as the Guides home's side box (board A11), not a hub section
  * @returns the section, or nothing when staff have not written the days yet
  */
-export function HubPath() {
+export function HubPath({ isSideBox = false }: { isSideBox?: boolean }) {
   const { t } = useHubTranslation();
   const { steps, loadFailed } = useLearningPath();
   if (loadFailed) return <Notice tone="error">{t('hub.path.loadFailed')}</Notice>;
   if (steps.length === 0) return null;
   const nextDay = nextOpenDay(steps);
   return (
-    <section aria-labelledby="hub-path" className="flex flex-col gap-3">
+    <section
+      aria-labelledby="hub-path"
+      className={cn(
+        'flex flex-col gap-3',
+        isSideBox && 'rounded-card border border-border bg-paper p-6',
+      )}
+    >
       <div className="flex flex-col gap-1">
-        <h2 id="hub-path" className="m-0 type-h2">
+        <h2 id="hub-path" className={cn('m-0', isSideBox ? 'type-subheading' : 'type-h2')}>
           {t('hub.path.heading')}
         </h2>
         <p className="m-0 text-ink-muted">{t('hub.path.intro')}</p>
@@ -135,7 +145,7 @@ export function HubPath() {
         ))}
       </ol>
       <ButtonRow className="mt-1">
-        <ContinueLink steps={steps} />
+        <ContinueLink steps={steps} isSmall={isSideBox} />
       </ButtonRow>
     </section>
   );

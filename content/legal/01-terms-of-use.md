@@ -7,7 +7,7 @@
 ## In short
 
 - This is the agreement between you and Robert Marian Stănescu, the founder who runs ghemotoc.
-- You must be 13 or over. Yoti checks your age and we only get the result. Under-16s also need a parent or guardian to say yes.
+- You must be 13 or over. Didit checks your age and we only get the result. Under-16s also need a parent or guardian to say yes.
 - Your writing stays yours. You give us a narrow, free permission to host and show it, which ends when you delete it.
 - A person reads every report. We may hide, limit or cut an unlawful part, but we never change your words, and we always tell you why.
 - Ads are labelled, never personalised and never inside a story or a class space.
@@ -17,22 +17,22 @@
 
 **In short**
 
-- During the invited test, ghemotoc is open only to adults (18 or over) who have an invitation.
+- Anyone 18 or over can sign up. You don’t need an invitation. Under-18s can join once our age check is ready.
 - You must be 13 or older.
-- When you sign up, we ask for your year of birth, and the month if we need it to work out your age. Then Yoti checks your age. We only get the result, never a photo.
+- When you sign up, we ask for your year of birth, and the month if we need it to work out your age. Then Didit checks your age. We only get the result, never a photo.
 - If you’re below the age the law sets where you live (16 in Romania, 13 in the UK), a parent or guardian also has to say yes. “Ages by country”, under these terms, lists every country.
 
 **Full text**
 
 These terms are the agreement between you and Robert Marian Stănescu (“we”, “us”), the founder who runs ghemotoc as a private person until the company being set up for it takes over. We will tell you before that happens. Our contact details are on the Contact and company details page. When you create an account, you agree to these terms. The Privacy notice and the Community guidelines go with them, so please read those too.
 
-During the invited test, ghemotoc is open only to adults (18 or over) who have an invitation.
+Anyone 18 or over can sign up. You don’t need an invitation. Until our age check is ready, ghemotoc is open only to adults: if you’re under 18, you can’t sign up yet.
 
 You must be 13 or older. If you’re younger, you can’t sign up. We don’t keep anything you typed, and you can try again once you turn 13.
 
 Your year of birth. When you sign up, we ask for your year of birth. If the year alone can’t tell us whether you are under or over 13 or 16, we also ask for the month. We never ask for your full date of birth. Nobody else on ghemotoc can see your age, your year of birth or your age check result.
 
-The age check. After you sign up, Yoti checks your age. You choose how: a quick selfie that estimates your age, or an ID document. Yoti only tells us the result (for example “13 or over” or “18 or over”), how the check was done and when. We never get the photo or the document. If the check doesn’t work, you can try again, use an ID document instead or ask for a check by a person. Until a check passes, your account is read-only: you can read and report, but you can’t publish, comment, post or message. If no check passes within 14 days of sign-up and you haven’t asked for a check by a person, we delete the account.
+The age check. After you sign up, Didit checks your age. You choose how: a quick selfie that estimates your age, or an ID document. Didit only tells us the result (for example “13 or over” or “18 or over”), how the check was done and when. We never get the photo or the document. If the check doesn’t work, you can try again, use an ID document instead or ask for a check by a person. Until a check passes, your account is read-only: you can read and report, but you can’t publish, comment, post or message. If no check passes within 14 days of sign-up and you haven’t asked for a check by a person, we delete the account.
 
 Stories rated 18+ and adult settings need an “18 or over” result. If your year of birth says you’re 18 or over but the check only confirms “13 or over”, the protections for under-18s stay on until an “18 or over” result comes through.
 
@@ -183,6 +183,7 @@ Sponsors. Items from our sponsors are always labelled “Sponsored”. A sponsor
 - Ads match the chapter or page on screen. They are never personalised, for anyone.
 - Ads are never inside the text of a story and never fill the whole screen.
 - Class spaces never show ads, sponsored items or sponsor credits.
+- Ads show to everyone, signed in or not, except in Erotica stories and for members on an ad-free plan, once we offer one.
 
 **Full text**
 
@@ -190,15 +191,17 @@ Ads and sponsors help keep ghemotoc running. Here is how they work.
 
 Two labels. Ads from ad networks are labelled “Ad” (“Reclamă” in Romanian). Items from our own sponsors, for example a bookshop or a public body, are labelled “Sponsored” (“Sponsorizat”) and name the sponsor.
 
-Never personalised. Ads are chosen only from the page you’re on: its category, tags and language. We never use anything about you to choose an ad: not your age, your reading, your account or your device. This is the same for everyone. “Why this ad?” next to an ad explains this.
+Never personalised. Ads are chosen only from the page you’re on: its category, tags and language. We never use anything about you to choose an ad: not your age, your reading, your account or your device. This is the same for everyone, whatever your age and whether or not you’re signed in. “Why this ad?” next to an ad explains this.
 
-Where ads go. Ads can appear on public pages, such as Discover, Search, story pages, the end of a chapter, your Library, forums, public spaces and writer profiles. They are never inside the text of a story, never pop up and never fill the whole screen. There are no ads on sign-up and log-in, the age check, parent or guardian consent, your writing tools, messages, notifications or Settings. There are none on reporting and appeal pages or on the legal and help pages either.
+Where ads go. Ads can appear on public pages, such as Discover, Search, story pages, the free classics, the end of a chapter, your Library, forums, public spaces and writer profiles. They are never inside the text of a story, never pop up and never fill the whole screen. There are no ads on sign-up and log-in, the age check, parent or guardian consent, your writing tools, messages, notifications or Settings. There are none on reporting and appeal pages or on the legal and help pages either.
 
 Class spaces. Class spaces never show ads, sponsored items or sponsor credits.
 
+No ads. Stories in the Erotica genre never show ads. Members on an ad-free plan, once we offer one, see no ads anywhere. Members on the free plan or on Pro see ads.
+
 What sponsors can’t do. Sponsors have no say over what we publish, how we rank it or what we remove. Before any sponsor item goes live, we check it is suitable for young readers: nothing about alcohol, gambling, tobacco, dating or anything similar.
 
-Ad networks. We only work with ad networks that show non-personalised ads to everyone. Their code must not set cookies or read anything stored on your device. If a network can’t promise that, we show our own banners instead.
+Ad networks. We only work with ad networks that show non-personalised ads to everyone. Google AdSense uses cookies to limit how often you see the same ad and to stop fraud, but only if you agree in the cookie banner. If you say no, you see limited ads, which use no cookies. If a network can’t keep to this, we show our own banners instead.
 
 Your stories. Ads may appear on your story page and at the end of your chapters, but never inside your text. Writers aged 18 or over will get a share of the ad income from their own stories once payments start. We will explain how in these terms before it begins.
 
@@ -246,12 +249,15 @@ Two languages. These terms are in Romanian and English. Both versions are equall
 - Keep your log-in details to yourself and tell us if someone else gets in.
 - You can delete your account at any time. You have 14 days to change your mind.
 - We may suspend or close an account that breaks the rules, and we always tell you why.
+- If you joined through an invitation link, or join by 31 December 2026, you get Pro free for a while. It never turns into a paid plan by itself.
 
 **Full text**
 
 Keeping your account safe. Use an email address you can get into, and keep your password to yourself. If you think someone else has got into your account, change your password and tell us. In Settings you can see where you’re signed in and sign out everywhere.
 
 Your username and pen name. You choose a username, and you can add a pen name. Both must follow the Community guidelines. You can change your pen name once every 30 days.
+
+Pro, free for early members. If you joined through an invitation link, you get Pro free for 24 months from the day you joined. If you join by 31 December 2026 (Romanian time), you get Pro free for 12 months. If both apply, you get the longer one. Free Pro costs nothing, we never ask for your card, and it never turns into a paid plan by itself: when it ends, your account goes back to the free plan unless you choose a paid plan yourself. Members on Pro still see ads. We show on ghemotoc what Pro includes, and we tell you at least 30 days before your free Pro ends.
 
 Leaving. You can delete your account at any time from Settings, on any device or on the website. We switch it off straight away and delete it for good after 14 days, unless you change your mind before then. Your stories, chapters and comments are deleted with it. Your forum posts stay, shown under “Deleted user”. Before you go, you can download your data and your stories.
 
@@ -285,6 +291,10 @@ The law. These terms are governed by Swedish law. If you live in the EU, you kee
 
 ## Drafting notes for the lawyer
 
+- Version 0.3 (3 December 2026), why each change: (1) Open sign-up, no invitation (Robert, 2 Dec 2026; PR #780): adults only stays until the age check is live, so the 18+ rule is unchanged. (2) Free Pro for invitation-link joiners (24 months) and everyone who joins by 31 December 2026, Romanian time (12 months) (Robert, 2 Dec 2026): written as a free benefit with no card, no automatic renewal into a paid plan and 30 days' notice before it ends. Basis: Directive 2005/29/EC and Law 363/2007 (no misleading "free" claims), and Directive 2011/83/EU art. 22 and OUG 34/2014 (no extra payment without express consent) for when paid plans start. (3) Didit replaces Yoti for the age check (Robert, 2 Dec 2026); these lines stay hidden until the age check is switched on. (4) Ads for everyone, never personalised, none in Erotica stories, class spaces or ad-free plans (Robert, 2 Dec 2026; PR #781); section 6 stays hidden until the ad network is switched on. DSA art. 26 and 28(2) are still met because no ad uses profiling.
+- Version 0.3 is not an important change under section 8: it removes a limit (the invitation), adds a free benefit and only edits hidden lines. Recommendation: publish without asking members to accept again (not --material), with a notice. The version that switches on the age check (Didit) or the ad network is important and needs 30 days' notice and acceptance.
+- The Yoti notes above are history: Didit replaces Yoti (2 Dec 2026). Before the age check is switched on, confirm from Didit's data processing agreement where it processes data, which suppliers it uses, how long it keeps the result and that it sends us no photo, then update section 1 and the Privacy notice.
+- Ratings are being renamed to Everyone, Young Adult and Adult, with Erotica as a genre that forces Adult (3 Dec 2026, not built yet). The ratings lines here still say All ages, 13+, 16+ and 18+; change them in the version that ships the rename.
 - Plain language a 13-year-old can follow: DSA art. 14(3) and S1-E14-01.
 - Some features described here (private messages, forums, spaces, ads and the apps) arrive after the March MVP (CTO pack section 1.13). The text says so where it matters; you may prefer “when available” wording for version 0.1.
 - Accepted terms and privacy notice versions are stored with a timestamp at sign-up (S1-E2-01).

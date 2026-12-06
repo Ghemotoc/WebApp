@@ -10,14 +10,12 @@
   },
   "form": {
     "label": "Search stories, writers and Together",
-    "placeholder": "Titles, pen names, tags",
+    "placeholder": "Titles, pen names, tags and Together",
     "submit": "Search",
     "clear": "Clear",
     "clearLabel": "Clear the search"
   },
-  "groups": {
-    "safetyNote": "Search never shows a story rated 13+, 16+ or 18+ to anyone younger. It also hides people you blocked and anything moderators removed."
-  },
+  "groups": {},
   "results": {
     "stories_one": "{{count}} story",
     "stories_few": "{{count}} stories",
@@ -29,7 +27,12 @@
     "reads_one": "{{value}} read",
     "reads_few": "{{value}} reads",
     "reads_other": "{{value}} reads",
-    "updated": "updated {{when}}"
+    "state": {
+      "ongoing": "Ongoing",
+      "completed": "Completed",
+      "completedWhen": "Completed {{when}}",
+      "updatedWhen": "Updated {{when}}"
+    }
   },
   "seeAll": {
     "writersEyebrow": "Search",
@@ -45,7 +48,8 @@
   "recent": {
     "heading": "Recent searches",
     "clear": "Clear",
-    "remove": "Remove “{{term}}” from recent searches"
+    "remove": "Remove “{{term}}” from recent searches",
+    "note": "Kept in this browser only. Only you see them."
   },
   "tabs": {
     "label": "Results",
@@ -86,7 +90,6 @@
     "heading_one": "{{count}} story for “{{term}}”",
     "heading_few": "{{count}} stories for “{{term}}”",
     "heading_other": "{{count}} stories for “{{term}}”",
-    "sortedBy": "Sorted by {{sort}}",
     "showMore": "Show more results",
     "none": "No stories match “{{term}}”",
     "tipSpelling": "Check the spelling.",
