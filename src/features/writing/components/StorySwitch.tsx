@@ -38,12 +38,7 @@ export function StorySwitch(props: StorySwitchProps) {
   const describedBy = [settingsRowHintId(idPrefix), alsoDescribedBy].filter(Boolean).join(' ');
   return (
     <SettingsRow id={idPrefix} label={label} hint={note}>
-      <Switch
-        label={label}
-        isOn={isOn}
-        onToggle={onToggle}
-        describedBy={describedBy}
-      />
+      <Switch label={label} isOn={isOn} onToggle={onToggle} describedBy={describedBy} />
     </SettingsRow>
   );
 }
