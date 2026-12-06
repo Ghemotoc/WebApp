@@ -82,7 +82,7 @@ function storyItems(
       <ListedStoryCard
         story={story}
         cover={covers[index] ?? resolveCoverChoice(story)}
-        withPills={cardLines === undefined}
+        pillSet={cardLines === undefined ? 'every' : 'none'}
         {...(cardLines === undefined ? {} : readCardLines(story, cardLines, t, language))}
       />
     ),

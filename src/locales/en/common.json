@@ -148,6 +148,7 @@
     "barLabel": "Language: {{language}}"
   },
   "shelf": {
+    "rankNumber": "Number {{rank}},",
     "regionLabel": "{{title}}, scrolls sideways",
     "previousIn": "Previous in {{title}}",
     "nextIn": "Next in {{title}}",

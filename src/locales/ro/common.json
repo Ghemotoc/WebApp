@@ -148,6 +148,7 @@
     "barLabel": "Limbă: {{language}}"
   },
   "shelf": {
+    "rankNumber": "Numărul {{rank}},",
     "regionLabel": "{{title}}, se derulează lateral",
     "previousIn": "Înapoi în {{title}}",
     "nextIn": "Mai departe în {{title}}",

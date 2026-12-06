@@ -124,14 +124,14 @@ test.describe('Discover and story lists (S1-E5-01, S1-E5-09)', () => {
     // User story 1.9, board A09: the tag is the title, with its hash.
     await expect(page.getByRole('heading', { level: 1, name: `#${tag}` })).toBeVisible();
     // An English visitor reads English first; "Any language" shows the Romanian story too.
-    await expect(page.getByText('1 story', { exact: true })).toBeVisible();
+    await expect(page.getByText(/(^| )1 story\./)).toBeVisible();
     // The filters live in the "Filter and sort" panel (user story 1.5).
     await page.getByRole('button', { name: 'Filter and sort' }).click();
     await page
       .getByRole('group', { name: 'Filters' })
       .getByRole('combobox', { name: 'Language' })
       .selectOption({ label: 'Any language' });
-    await expect(page.getByText('2 stories')).toBeVisible();
+    await expect(page.getByText(/(^| )2 stories\./)).toBeVisible();
     // Completed only: the status is a segmented control, so the reader clicks the segment's
     // visible label (its radio button is hidden inside it, G7c).
     const status = page.getByRole('group', { name: 'Status' });
@@ -139,7 +139,7 @@ test.describe('Discover and story lists (S1-E5-01, S1-E5-09)', () => {
     await expect(status.getByRole('radio', { name: 'Completed' })).toBeChecked();
     await expect(page).toHaveURL(/status=completed/);
     await page.getByRole('button', { name: 'Done' }).click();
-    await expect(page.getByText('1 story', { exact: true })).toBeVisible();
+    await expect(page.getByText(/(^| )1 story\./)).toBeVisible();
     await page.reload();
     await expect(page.getByRole('link', { name: /Tide Tables/ })).toBeVisible();
     await expect(page.getByRole('link', { name: /Farul de la Sulina/ })).toHaveCount(0);

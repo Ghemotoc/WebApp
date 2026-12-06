@@ -55,6 +55,29 @@ export interface StoryCardProps {
    * read it in that language (WCAG 3.1.2; S1-E3-01). Left out, the title takes the page's.
    */
   language?: string;
+  /**
+   * The story's place on a ranked list ("1" before the title, board A05's `.rkn`: Literata 600
+   * 20/20; NEWLOOK-4b), or nothing on an unranked one. A screen reader hears "Number 1,".
+   */
+  rank?: number;
+}
+
+/**
+ * The rank before a ranked list's title: the number for the eye, "Number 1," for a screen reader.
+ *
+ * @param props.rank - the place, from 1
+ * @returns the number
+ */
+function RankNumber({ rank }: { rank: number }) {
+  const { t } = useTranslation();
+  return (
+    <>
+      <span aria-hidden="true" className="mr-2 inline-block min-w-6 type-subheading">
+        {rank}
+      </span>
+      <span className="sr-only">{t('shelf.rankNumber', { ns: 'common', rank })} </span>
+    </>
+  );
 }
 
 /**
@@ -86,6 +109,7 @@ export function StoryCard({
   progressPercent,
   hasNewChapter = false,
   language,
+  rank,
 }: StoryCardProps) {
   const { t } = useTranslation();
   // The drawn cover: decorative, because the title is repeated as text below. It draws the title
@@ -110,11 +134,9 @@ export function StoryCard({
       </span>
       {progressPercent !== undefined && <ProgressLine percent={progressPercent} />}
       {pill !== undefined && <span className="mt-3">{pill}</span>}
-      <span
-        {...languageAttributes(language)}
-        className={`${pill === undefined ? 'mt-2' : 'mt-2'} type-label break-words text-ink-heading`}
-      >
-        {title}
+      <span className="mt-2 type-label break-words text-ink-heading">
+        {rank !== undefined && <RankNumber rank={rank} />}
+        <span {...languageAttributes(language)}>{title}</span>
       </span>
       <span className="type-meta break-words">{metaLine}</span>
       {secondLine !== undefined && (
