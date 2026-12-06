@@ -5,7 +5,8 @@
  * Built like "Set in" (SetInCountriesField, CALM-9): up to three genres as chips, each with a
  * remove button, and a search field whose pop-up list shows the genres that match what is typed.
  * While the field is empty, the pop-up list offers the 14 most common genres; once the writer
- * types, it offers every genre that matches (Robert, 29 Nov 2026, 12:58 UTC).
+ * types, it offers every genre that matches (Robert, 29 Nov 2026, 12:58 UTC). Under the hint, the
+ * first five of those common genres sit as chips with a plus (GenreSuggestions; board D02).
  * Picking one from the list (or typing its full name and pressing Enter) adds it; at three the
  * field closes with a line saying to remove one first. An 18+ genre (erotica) is offered only to
  * adults (the database's genres_select_public), and the field says when the story must be rated
@@ -33,6 +34,8 @@ import {
   type GenreChoice,
 } from '../lib/genreChoices';
 
+import { GenreSuggestions } from './GenreSuggestions';
+
 /** What the field needs. */
 export interface GenrePickerFieldProps {
   /** The genre slugs chosen so far, in the order picked. */
@@ -49,13 +52,13 @@ export interface GenrePickerFieldProps {
 function GenreChip({ name, onRemove }: { name: string; onRemove: () => void }) {
   const { t } = useTranslation('writing');
   return (
-    <li className="inline-flex h-10 items-center gap-2 rounded-full border border-(--pill-plum-border) bg-(--pill-plum-bg) pl-3 type-body leading-none font-semibold text-(--pill-plum-text)">
+    <li className="inline-flex h-9 items-center gap-1 pr-1 rounded-field border border-hero-line bg-hero pl-3 type-meta leading-none font-semibold text-ink-heading">
       {name}
       <button
         type="button"
         aria-label={t('genres.remove', { genre: name })}
         onClick={onRemove}
-        className="inline-flex size-9 items-center justify-center rounded-full hover:bg-tint"
+        className="inline-flex size-7 items-center justify-center rounded-cover text-ink-heading hover:bg-tint"
       >
         <CrossIcon />
       </button>
@@ -143,6 +146,29 @@ function useGenreHint(count: number): string {
   return t('genres.hint', { count, max: MAXIMUM_GENRES });
 }
 
+/** The lines under the field: the 18+ rating a genre needs, and a mistake. */
+function GenreFieldNotes({
+  needsAdult,
+  errorMessage,
+}: {
+  needsAdult: boolean;
+  errorMessage: string | undefined;
+}) {
+  const { t } = useTranslation('writing');
+  return (
+    <>
+      {needsAdult && (
+        <p className="m-0 type-meta font-semibold text-ink">{t('genres.needsAdultRating')}</p>
+      )}
+      {errorMessage !== undefined && (
+        <p role="alert" className="m-0 type-meta font-semibold text-destructive">
+          {errorMessage}
+        </p>
+      )}
+    </>
+  );
+}
+
 /**
  * Renders the label, the chips, the search field with its pop-up list and the hints.
  *
@@ -196,14 +222,17 @@ export function GenrePickerField({
       <p id={`${fieldId}-hint`} className="m-0 type-meta text-ink-muted">
         {hint}
       </p>
-      {needsAdultRating(genreSlugs, genres, rating) && (
-        <p className="m-0 type-meta font-semibold text-ink">{t('genres.needsAdultRating')}</p>
+      {/* Board D02: five common genres to add with one press, while there is room for one. */}
+      {!isFull && (
+        <GenreSuggestions
+          suggestions={suggestedGenres(choices, listedGenres)}
+          onAdd={(slug) => onChange([...genreSlugs, slug])}
+        />
       )}
-      {errorMessage !== undefined && (
-        <p role="alert" className="m-0 type-meta font-semibold text-destructive">
-          {errorMessage}
-        </p>
-      )}
+      <GenreFieldNotes
+        needsAdult={needsAdultRating(genreSlugs, genres, rating)}
+        errorMessage={errorMessage}
+      />
     </div>
   );
 }

@@ -13,7 +13,8 @@
  * - A later step shows only its number and title, in muted text.
  * Keyboard: every button is a real button; when a step opens, focus moves to its title, so a
  * keyboard or screen reader user lands at the start of the new step.
- * Who uses it: NewStoryPage (D02) and the waiting list's WaitlistProfileSteps (H08). What it
+ * Who uses it: the waiting list's WaitlistProfileSteps (H08); New story draws its own step row
+ * since NEWLOOK-7a (NewStoryStepBar, board D16). What it
  * calls: nothing; useStepWizard keeps its place and the page decides what "Next" checks first.
  */
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
@@ -52,8 +53,7 @@ export interface StepWizardProps {
   onSkip: () => void;
   /** "Back": opens the step before, without checking (shown from the second step). */
   onBack: () => void;
-  /** The last step's own buttons, before its Back; null when the page puts them elsewhere (the
-   * new story form keeps Create and Cancel under every step, board D02). */
+  /** The last step's own buttons, before its Back; null when the page puts them elsewhere. */
   lastStepActions: ReactNode;
 }
 

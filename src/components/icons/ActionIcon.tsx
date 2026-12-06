@@ -255,6 +255,54 @@ const drawings = {
     </>
   ),
   // Story Atlas: a folded map (CALM-9a, board D01).
+  // Fiction: an open book seen from above (board D16's Fiction card).
+  fiction: (
+    <>
+      <path d="M12 7c-2-1.6-5-2.2-9-2v13c4-.2 7 .4 9 2 2-1.6 5-2.2 9-2V5c-4-.2-7 .4-9 2z" />
+      <path d="M12 7v13" />
+    </>
+  ),
+  // Non-fiction: a page with a folded corner and two lines (board D16).
+  nonfiction: (
+    <>
+      <path d="M6 3h9l4 4v14H6z" />
+      <path d="M14 3v5h5" />
+      <path d="M9 13h7" />
+      <path d="M9 17h5" />
+    </>
+  ),
+  // Poetry: two quotation marks (board D16).
+  poetry: (
+    <>
+      <path d="M10 7H6a2 2 0 0 0-2 2v3h6V7z" />
+      <path d="M10 12c0 3-1.5 5-5 5" />
+      <path d="M20 7h-4a2 2 0 0 0-2 2v3h6V7z" />
+      <path d="M20 12c0 3-1.5 5-5 5" />
+    </>
+  ),
+  // Plays: two people, a cast (board D16).
+  plays: (
+    <>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5" />
+      <circle cx="17" cy="9" r="2.5" />
+      <path d="M17 14.5c2.4.2 4 1.8 4.5 4.5" />
+    </>
+  ),
+  // Next: an arrow to the right (board D16's Next).
+  arrowRight: (
+    <>
+      <path d="M5 12h14" />
+      <path d="m13 6 6 6-6 6" />
+    </>
+  ),
+  // Back: an arrow to the left (board D02's Back).
+  arrowLeft: (
+    <>
+      <path d="M19 12H5" />
+      <path d="m11 6-6 6 6 6" />
+    </>
+  ),
   // A class: a mortarboard (board D04's Join a class).
   school: (
     <>

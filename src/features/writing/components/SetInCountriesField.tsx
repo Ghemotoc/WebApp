@@ -36,14 +36,14 @@ function SetInChip({ code, onRemove }: { code: string; onRemove: () => void }) {
   const { t, i18n } = useTranslation('writing');
   const name = countryName(code, i18n.language);
   return (
-    <li className="inline-flex h-10 items-center gap-2 rounded-full border border-(--pill-plum-border) bg-(--pill-plum-bg) pl-3 type-body leading-none font-semibold text-(--pill-plum-text)">
+    <li className="inline-flex h-9 items-center gap-1 pr-1 rounded-field border border-hero-line bg-hero pl-3 type-meta leading-none font-semibold text-ink-heading">
       <ActionIcon name="pin" size={14} />
       {name}
       <button
         type="button"
         aria-label={t('setIn.remove', { country: name })}
         onClick={onRemove}
-        className="inline-flex size-9 items-center justify-center rounded-full hover:bg-tint"
+        className="inline-flex size-7 items-center justify-center rounded-cover text-ink-heading hover:bg-tint"
       >
         <CrossIcon />
       </button>

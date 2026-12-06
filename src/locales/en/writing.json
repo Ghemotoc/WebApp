@@ -42,10 +42,10 @@
   },
   "newStory": {
     "documentTitle": "Start a new story · {{productName}}",
-    "back": "Writer dashboard",
+    "back": "Back",
     "crumb": "New story",
     "heading": "Start a new story",
-    "intro": "Five short steps, then you write chapter one. Everything can change later in story settings.",
+    "intro": "Five short steps, then chapter one. Everything can change later in story settings.",
     "basics": "The basics",
     "title": "Title",
     "blurb": "Blurb",
@@ -65,7 +65,6 @@
     "tagsFull": "{{max}} of {{max}} tags. Remove one to add another.",
     "tagPlaceholder": "Add a tag",
     "removeTag": "Remove tag {{tag}}",
-    "rights": "The work stays yours: you keep the rights and can publish it anywhere. Only you can see this story until you publish its first chapter.",
     "missing": "Still to finish: {{steps}}.",
     "cancel": "Cancel",
     "create": "Create and write chapter one",
@@ -82,21 +81,55 @@
     "fewerSuggestions": "Show fewer suggestions",
     "stepsLabel": "Steps to start a story",
     "steps": {
+      "categoryLanguage": "Category and language",
       "basics": "The basics",
-      "categoryTags": "Category, tags and setting",
+      "book": "The book",
       "cover": "Cover",
       "whoCanRead": "Who can read it",
       "labels": "Labels, rating and AI"
     },
     "summary": {
       "noTitle": "No title yet",
-      "tags_one": "{{count}} tag",
-      "tags_few": "{{count}} tags",
-      "tags_other": "{{count}} tags",
       "setIn": "Set in {{countries}}",
       "coverAutomatic": "Automatic cover",
       "coverDrawn": "Drawn cover",
       "coverUpload": "Your picture"
+    },
+    "whatAreYouWriting": "What are you writing?",
+    "languageStartsHint": "Starts as the language of the site. Other languages come later, as editions of the same story.",
+    "blurbPlaceholder": "Who is it about, and what happens?",
+    "categoryCards": {
+      "fiction": "Chapters, Set in and the full plan in the Story Atlas",
+      "nonfiction_essays": "Chapters, Set in and a plan with sources",
+      "poetry": "A book of poems, each in the poem layout",
+      "plays": "Scenes in the play layout, a cast list and a plan in acts"
+    },
+    "stepBar": {
+      "step": "Step {{number}}",
+      "now": "Step {{number}} · now",
+      "done": "Step {{number}} · {{summary}}"
+    },
+    "next": "Next",
+    "nothingPublic": "Nothing is public until the first chapter is published.",
+    "createPoem": "Create and write poem one",
+    "poetry": {
+      "title": "Title of the book",
+      "blurb": "About the poems",
+      "blurbHint": "One or two sentences. {{count}} of {{max}} characters.",
+      "note": "Every part of this book is a poem: Poem 1, Poem 2, each in the poem layout."
+    },
+    "preview": {
+      "kicker": "Preview",
+      "untitled": "Untitled story",
+      "noFacts": "Category and rating show here",
+      "fillsIn": "The cover and the card fill in as the steps go.",
+      "noBlurb": "The blurb shows here.",
+      "coverNote": "The automatic cover is a Label; step 3 offers four more looks. Rating and labels come in step 5.",
+      "poems_one": "{{count}} poem",
+      "poems_few": "{{count}} poems",
+      "poems_other": "{{count}} poems",
+      "changesTitle": "What each pick changes",
+      "changesText": "Plays write in scenes with a cast list. Poetry calls every part a poem and opens the poem layout. The category can change later in story settings, and what was typed stays."
     }
   },
   "categories": {
@@ -261,7 +294,9 @@
     "setInInvalid": "Choose a country from the list.",
     "setInTooMany": "A story can be set in at most 5 countries.",
     "genreInvalid": "Choose a genre from the list.",
-    "genresTooMany": "A story can have at most 3 genres."
+    "genresTooMany": "A story can have at most 3 genres.",
+    "pickCategory": "Pick one to go on.",
+    "blurbMissing": "Write a blurb to go on: one or two sentences."
   },
   "storyCard": {
     "settings": "Story settings",
@@ -602,7 +637,9 @@
     "full": "{{max}} of {{max}} genres. Remove one to add another.",
     "remove": "Remove {{genre}}",
     "groupLabel": "Genres of the story",
-    "needsAdultRating": "This genre needs the 18+ rating. Choose 18+ under Labels, rating and AI."
+    "needsAdultRating": "This genre needs the 18+ rating. Choose 18+ under Labels, rating and AI.",
+    "suggested": "Suggested genres",
+    "addSuggested": "Add the genre {{genre}}"
   },
   "writeEmpty": {
     "kicker": "Write",

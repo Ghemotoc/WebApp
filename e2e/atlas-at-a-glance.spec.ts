@@ -24,7 +24,7 @@
 import { type Browser, type Page } from '@playwright/test';
 import { expect, test } from './support/test';
 
-import { goToLastNewStoryStep, goToNewStoryStep } from './support/newStoryWizard';
+import { goToLastNewStoryStep, startNewStory } from './support/newStoryWizard';
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { expectNoDoodles } from './support/noDoodles';
@@ -79,11 +79,9 @@ function firstPlanLink(page: Page) {
 
 /** Fills New story's required answers and creates the story. */
 async function createStory(page: Page, title: string) {
-  await page.getByRole('textbox', { name: 'Title' }).fill(title);
-  await page.getByLabel('Language of the story').fill('Romanian (ro)');
-  // The form is a five-step wizard (CALM-9, board D02): the category is step 2, the rating step 5.
-  await goToNewStoryStep(page, 'Category, tags and setting');
-  await page.getByRole('radio', { name: 'Fiction', exact: true }).click();
+  // The five steps (NEWLOOK-7a, boards D16 and D02): category and language, the basics, then on
+  // to the rating on step 5.
+  await startNewStory(page, { title, category: 'Fiction', language: 'Romanian (ro)' });
   await goToLastNewStoryStep(page);
   await page.getByRole('radio', { name: 'All ages', exact: true }).click();
   await page.getByRole('radio', { name: 'No AI', exact: true }).click();

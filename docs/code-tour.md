@@ -1430,9 +1430,11 @@ The word lists start in `content/username-word-lists/` and reach the database th
   │     with one meta line (lib/writerStoryFacts.ts), quiet buttons, "Continue draft" the main one
   │  the choices: useStoryFormOptions → every language (lib/world-languages.ts, S1-E3-01)
   │     and useStoryCategories → api/stories.ts → categories
-  │  typing: StoryBasicsSection, CategoryTagsSection (TagInput merges look-alikes with
-  │     lib/tags.ts, the same rule as the database's normalise_tag()), CoverSection
-  │     (DrawnCoverPicker, CoverColourSwatches; StoryPreviewAside draws the card live)
+  │  typing (NEWLOOK-7a, boards D16, D02, D17): NewStoryStepBar over one step at a time,
+  │     NewStoryCategoryStep (CategoryPickCards, LanguagePicker), NewStoryBasicsStep (TagInput
+  │     merges look-alikes with lib/tags.ts, the same rule as the database's normalise_tag()),
+  │     CoverSection (DrawnCoverPicker, CoverColourSwatches); NewStoryPreview draws the card live
+  │     (lib/newStoryPreviewFacts.ts) and NewStoryFormFoot holds Next, Back and Create
   │  saving: useNewStoryForm → src/schemas/story.ts (zod) → api/stories.ts → create_story()
   ▼
 create_story(title, blurb, language_code, category_slug, tag_names, cover)   …_s1_e3_01_stories.sql

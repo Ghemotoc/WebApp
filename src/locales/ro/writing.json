@@ -42,10 +42,10 @@
   },
   "newStory": {
     "documentTitle": "Începe o poveste nouă · {{productName}}",
-    "back": "Panoul scriitorului",
+    "back": "Înapoi",
     "crumb": "Poveste nouă",
     "heading": "Începe o poveste nouă",
-    "intro": "Cinci pași scurți, apoi scrii primul capitol. Poți schimba totul mai târziu, din setările poveștii.",
+    "intro": "Cinci pași scurți, apoi primul capitol. Totul se poate schimba mai târziu, din setările poveștii.",
     "basics": "Lucrurile de bază",
     "title": "Titlu",
     "blurb": "Descriere scurtă",
@@ -65,7 +65,6 @@
     "tagsFull": "{{max}} din {{max}} etichete. Scoate una ca să adaugi alta.",
     "tagPlaceholder": "Adaugă o etichetă",
     "removeTag": "Scoate eticheta {{tag}}",
-    "rights": "Munca rămâne a ta: păstrezi drepturile și o poți publica oriunde. Doar tu vezi această poveste până îi publici primul capitol.",
     "missing": "Mai ai de completat: {{steps}}.",
     "cancel": "Renunță",
     "create": "Creează și scrie primul capitol",
@@ -82,21 +81,55 @@
     "fewerSuggestions": "Arată mai puține sugestii",
     "stepsLabel": "Pașii pentru o poveste nouă",
     "steps": {
+      "categoryLanguage": "Categorie și limbă",
       "basics": "Lucrurile de bază",
-      "categoryTags": "Categorie, etichete și loc",
+      "book": "Cartea",
       "cover": "Copertă",
       "whoCanRead": "Cine o poate citi",
       "labels": "Etichete, clasificare și AI"
     },
     "summary": {
       "noTitle": "Încă fără titlu",
-      "tags_one": "{{count}} etichetă",
-      "tags_few": "{{count}} etichete",
-      "tags_other": "{{count}} de etichete",
       "setIn": "Are loc în {{countries}}",
       "coverAutomatic": "Copertă automată",
       "coverDrawn": "Copertă desenată",
       "coverUpload": "Poza ta"
+    },
+    "whatAreYouWriting": "Ce scrii?",
+    "languageStartsHint": "Pornește în limba site-ului. Alte limbi vin mai târziu, ca ediții ale aceleiași povești.",
+    "blurbPlaceholder": "Despre cine este și ce se întâmplă?",
+    "categoryCards": {
+      "fiction": "Capitole, Are loc în și planul întreg în Story Atlas",
+      "nonfiction_essays": "Capitole, Are loc în și un plan cu surse",
+      "poetry": "O carte de poezii, fiecare în așezarea pentru poezie",
+      "plays": "Scene în așezarea pentru teatru, o listă de personaje și un plan pe acte"
+    },
+    "stepBar": {
+      "step": "Pasul {{number}}",
+      "now": "Pasul {{number}} · acum",
+      "done": "Pasul {{number}} · {{summary}}"
+    },
+    "next": "Mai departe",
+    "nothingPublic": "Nimic nu e public până la publicarea primului capitol.",
+    "createPoem": "Creează și scrie prima poezie",
+    "poetry": {
+      "title": "Titlul cărții",
+      "blurb": "Despre poezii",
+      "blurbHint": "Una sau două propoziții. {{count}} din {{max}} caractere.",
+      "note": "Fiecare parte a acestei cărți este o poezie: Poezia 1, Poezia 2, fiecare în așezarea pentru poezie."
+    },
+    "preview": {
+      "kicker": "Previzualizare",
+      "untitled": "Poveste fără titlu",
+      "noFacts": "Categoria și clasificarea apar aici",
+      "fillsIn": "Coperta și fișa se completează pe măsură ce treci prin pași.",
+      "noBlurb": "Descrierea apare aici.",
+      "coverNote": "Coperta automată este o Etichetă; pasul 3 oferă încă patru variante. Clasificarea și etichetele vin la pasul 5.",
+      "poems_one": "{{count}} poezie",
+      "poems_few": "{{count}} poezii",
+      "poems_other": "{{count}} de poezii",
+      "changesTitle": "Ce schimbă fiecare alegere",
+      "changesText": "Teatrul se scrie în scene, cu o listă de personaje. La poezie, fiecare parte e o poezie și se deschide așezarea pentru poezie. Categoria se poate schimba mai târziu, din setările poveștii, iar ce ai scris rămâne."
     }
   },
   "categories": {
@@ -261,7 +294,9 @@
     "setInInvalid": "Alege o țară din listă.",
     "setInTooMany": "O poveste poate avea loc în cel mult 5 țări.",
     "genreInvalid": "Alege un gen din listă.",
-    "genresTooMany": "O poveste poate avea cel mult 3 genuri."
+    "genresTooMany": "O poveste poate avea cel mult 3 genuri.",
+    "pickCategory": "Alege una ca să mergi mai departe.",
+    "blurbMissing": "Scrie o descriere ca să mergi mai departe: una sau două propoziții."
   },
   "storyCard": {
     "settings": "Setările poveștii",
@@ -602,7 +637,9 @@
     "full": "{{max}} din {{max}} genuri. Scoate unul ca să adaugi altul.",
     "remove": "Scoate {{genre}}",
     "groupLabel": "Genurile poveștii",
-    "needsAdultRating": "Acest gen cere clasificarea 18+. Alege 18+ la Etichete, clasificare și AI."
+    "needsAdultRating": "Acest gen cere clasificarea 18+. Alege 18+ la Etichete, clasificare și AI.",
+    "suggested": "Genuri sugerate",
+    "addSuggested": "Adaugă genul {{genre}}"
   },
   "writeEmpty": {
     "kicker": "Scrie",

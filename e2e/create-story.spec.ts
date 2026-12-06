@@ -3,12 +3,13 @@
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - adult_writer goes through the five-step wizard (CALM-9, board D02) and creates a story with
+ * - adult_writer goes through the five steps (NEWLOOK-7a, boards D16 and D02: Next asks for a
+ *   category, then for a blurb) and creates a story with
  *   tags "Fantezie" and "fantezie": one tag, shown as "Fantasy" in the English interface (CMS-1e),
  *   set in Romania (its own field, not a tag), the genre Cosy mystery picked by typing (S1-E3-01;
  *   the 18+ genres are offered to adults only), a drawn cover
  *   with a long title at phone width, recoloured within the palette, and sees it on Your writing;
- * - Next refuses to leave the basics without a title;
+ * - Next refuses to leave the basics without a title or a blurb;
  * - the upload tab is not offered while picture_uploads is off (no uploads in the demo);
  * - teen_17 (read-only while the test is adults only) can't create a story, never sees
  *   adult_writer's new story and is never offered an 18+ genre (rule 18);
@@ -22,7 +23,12 @@ import { expect, test } from './support/test';
 
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
-import { goToLastNewStoryStep, goToNewStoryStep } from './support/newStoryWizard';
+import {
+  goToLastNewStoryStep,
+  goToNewStoryStep,
+  openNewStoryStep,
+  startNewStory,
+} from './support/newStoryWizard';
 import { expectNoDoodles } from './support/noDoodles';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
 
@@ -74,31 +80,32 @@ test.describe('create a story (S1-E3-01)', () => {
     // No upload tab while picture_uploads is off (decided 23 Oct 2026).
     await expect(page.getByText('Upload a picture')).toHaveCount(0);
 
-    // The basics.
-    await page.getByRole('textbox', { name: 'Title' }).fill(longTitle);
+    // Step 1 (board D16): nothing is picked at first, and Next says to pick a category
+    // (FORMS-1, Robert, 27 Nov 2026).
+    await expect(openNewStoryStep(page)).toHaveText('Category and language');
+    const cards = page.getByRole('group', { name: 'What are you writing?' });
+    await expect(cards.getByRole('button', { pressed: true })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    await expect(page.getByText('Pick one to go on.')).toBeVisible();
+    await expect(openNewStoryStep(page)).toHaveText('Category and language');
+    // Step 2 (board D02): the step row says what step 1 holds; the blurb is required.
+    await startNewStory(page, {
+      title: longTitle,
+      blurb: '',
+      category: 'Fiction',
+      language: 'Romanian (ro)',
+    });
+    await expect(page.getByText('Step 1 · Fiction, Romanian')).toBeVisible();
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    await expect(page.getByText('Write a blurb to go on: one or two sentences.')).toBeVisible();
+    await expect(openNewStoryStep(page)).toHaveText('The basics');
     await page.getByLabel('Blurb').fill('O vară în atelierul bunicului din Ploiești.');
-    await page.getByLabel('Language of the story').fill('Romanian (ro)');
-    await expect(page.locator('li[aria-current="step"] h2')).toHaveText('The basics');
 
-    // Step 2: category, tags and setting. The basics fold to their summary with a Change button.
-    await goToNewStoryStep(page, 'Category, tags and setting');
-    // Since S1-E3-01 (26 Nov 2026) the language is named in the interface language, here English.
-    await expect(page.getByText(`${longTitle} · Romanian`)).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Change The basics' })).toBeVisible();
-    // FORMS-1 (Robert, 27 Nov 2026): no category is picked at first, and "Next" says one is missing.
-    const categoryGroup = page.getByRole('radiogroup', { name: 'Category', exact: true });
-    await expect(categoryGroup.getByRole('radio', { checked: true })).toHaveCount(0);
-    await page.getByRole('button', { name: /^Next: / }).click();
-    await expect(page.getByText('Choose a category.')).toBeVisible();
-    await page.getByRole('radio', { name: 'Fiction', exact: true }).click();
-
-    // "Set in" (board D02): Romania is a country chip with a pin, not a tag, and the preview says
-    // so on its own line.
+    // "Set in" (board D02): Romania is a country chip, not a tag.
     const setInField = page.getByRole('combobox', { name: 'Set in' });
     await setInField.fill('Romania');
     await setInField.press('Enter');
     await expect(page.getByRole('button', { name: 'Remove Romania' })).toBeVisible();
-    await expect(page.getByRole('complementary').getByText('Set in Romania')).toBeVisible();
 
     // Genres (S1-E3-01): the empty field offers the 14 most common genres (GENRES, Robert,
     // 29 Nov 2026); typing a few letters searches every genre, and picking one adds it as a chip.
@@ -152,10 +159,8 @@ test.describe('create a story (S1-E3-01)', () => {
       390,
     );
 
-    // Step 4 can be skipped (the story stays public); step 5 holds the labels.
-    await goToNewStoryStep(page, 'Who can read it');
-    await page.getByRole('button', { name: 'Skip this step' }).click();
-    await expect(page.locator('li[aria-current="step"] h2')).toHaveText('Labels, rating and AI');
+    // Step 4 starts public, so Next moves straight on; step 5 holds the labels.
+    await goToNewStoryStep(page, 'Labels, rating and AI');
     // Every story needs a rating and an AI answer before it saves (S1-E3-06).
     await page.getByRole('radio', { name: 'All ages', exact: true }).click();
     await page.getByRole('radio', { name: 'No AI', exact: true }).click();
@@ -207,9 +212,8 @@ test.describe('create a story (S1-E3-01)', () => {
     await expect(page.getByRole('article', { name: 'Scrisori din cutia poștală' })).toBeVisible();
 
     await page.goto('/write/new');
-    await page.getByRole('textbox', { name: 'Title' }).fill('Fata care repara radiouri (teen)');
     // The genre list has loaded, and holds no 18+ genre for a 17-year-old (genres_select_public).
-    await goToNewStoryStep(page, 'Category, tags and setting');
+    await startNewStory(page, { title: 'Fata care repara radiouri (teen)' });
     // Typing searches every genre the teen may use (the empty field offers only the 14 most common).
     const teenGenreField = page.getByRole('combobox', { name: 'Genres' });
     await teenGenreField.fill('Cosy');
@@ -230,10 +234,11 @@ test.describe('create a story (S1-E3-01)', () => {
 
   test('the form refuses an empty title before asking the database', async ({ browser }) => {
     const page = await openAsPersona(browser, 'adult_writer', '/write/new');
-    // The wizard's first step won't move on without a title (CALM-9, board D02).
-    await page.getByRole('button', { name: 'Next: category, tags and setting' }).click();
+    // The basics won't move on without a title (board D02).
+    await startNewStory(page, { title: '' });
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
     await expect(page.getByText('Give the story a title.')).toBeVisible();
-    await expect(page.locator('li[aria-current="step"] h2')).toHaveText('The basics');
+    await expect(openNewStoryStep(page)).toHaveText('The basics');
     await expect(page.getByRole('textbox', { name: 'Title' })).toHaveAttribute(
       'aria-invalid',
       'true',
