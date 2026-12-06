@@ -4,7 +4,9 @@ This folder is a design reference, never app code. It holds the boards of the we
 approved by Robert on 4 Dec 2026, 19:39 UTC, copied unchanged from the canvas archive of
 **Version 33** (`2026-12-04_newlook-boards-version-33_archive.tar.gz`, md5
 `9125b50f13247138dba48788c1eac738`, in the project files under
-`05_design/board-refresh/2026-12-04_newlook-kit/`). Bundle NEWLOOK-0 brought it in.
+`05_design/board-refresh/2026-12-04_newlook-kit/`). Bundle NEWLOOK-0 brought it in. Later
+versions replace single boards: B01 and B01 at night come from **Version 35** (Follow story, approved
+by Robert on 6 Dec 2026, 07:49 UTC; `out-project-v27-follow/`, NEWLOOK-5a).
 
 - Canvas: https://claude.ai/artifact/G3XiCQMhuaBTvpkKVnGKN2 (Version 33)
 - Builder handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
