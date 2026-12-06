@@ -78,13 +78,14 @@
       "title": "Titlu pentru căutare",
       "description": "Descriere pentru căutare",
       "hidden": "Ascuns de motoarele de căutare"
-    }
+    },
+    "icon": "Pictograma de pe pagina ghidurilor"
   },
   "hints": {
     "summary": "Rândul de pe cardul ghidului.",
     "subtitle": "Gol, apare rândul de pe card.",
     "example": "O carte din bibliotecă în care se vede primul pas. Lasă titlul gol dacă nu există.",
-    "exampleLink": "Una dintre adresele noastre, de exemplu /s/metamorfoza.",
+    "exampleLink": "Primul capitol al cărții, la una dintre adresele noastre, de exemplu /s/metamorfoza.",
     "related": "Cel mult trei. Gol, apar ghidurile următoare din domeniu.",
     "reviewBy": "Ziua în care ghidul e verificat din nou. Vizitatorii nu o văd.",
     "areaHome": "Domeniul cu adresa „home” ține titlul și rândul paginii principale a ghidurilor."
@@ -117,5 +118,14 @@
   },
   "takeDown": "Scoate de pe site",
   "takeDownLabel": "Scoate de pe site {{title}}",
-  "publishHint": "Doar proprietarul și administratorii publică. Un editor de conținut cere în schimb o verificare."
+  "publishHint": "Doar proprietarul și administratorii publică. Un editor de conținut cere în schimb o verificare.",
+  "areaIcons": {
+    "auto": "Aleasă după temă",
+    "spark": "Scânteie",
+    "people": "Doi oameni",
+    "book": "Carte deschisă",
+    "list": "Listă",
+    "quote": "Ghilimele",
+    "send": "Avion de hârtie"
+  }
 }

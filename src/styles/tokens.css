@@ -86,6 +86,10 @@
   --card-yellow: #f5c700;
   --card-pink: #ffd3f0;
   --on-card: #2a0e33;
+  /* The lilac hero box and its edge (NEWLOOK-4d; kit --hero, --hero-line): the visitor's sign-up
+     band at the foot of a guide (board A14 .vband), the same lilac as the top bar. */
+  --hero: #f6f2fa;
+  --hero-line: #e6dcef;
   /* The "Report a bug" tab's words and edge (NEWLOOK-2, kit .bugtab). */
   --bug-tab-ink: #5b2a6e;
   --nav-glass: #f6f2fa;
@@ -370,6 +374,9 @@
   --card-yellow: #26262b;
   --card-pink: #26262b;
   --on-card: #ffffff;
+  /* The hero box at night: the top bar's #141416 with the night line (kit night --hero). */
+  --hero: #141416;
+  --hero-line: #2a2a2f;
   --bug-tab-ink: #d9b8e6;
   /* The box edge: a solid grey line (NIGHT-2). */
   --glass-border: #2a2a2f;
@@ -1541,6 +1548,8 @@
   --color-card-yellow: var(--card-yellow);
   --color-card-pink: var(--card-pink);
   --color-on-card: var(--on-card);
+  --color-hero: var(--hero);
+  --color-hero-line: var(--hero-line);
   --color-panel: var(--panel);
   --color-panel-border: var(--panel-border);
   --color-ink: var(--ink);

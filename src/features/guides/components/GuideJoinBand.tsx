@@ -1,17 +1,18 @@
 /**
  * GuideJoinBand: the sign-up band at the foot of every guide, for visitors only (story GUIDES-2;
- * board A14; Robert, 28 Nov 2026).
+ * Robert, 28 Nov 2026; redrawn in NEWLOOK-4d to board A14 .vband of the website new look).
  *
- * A deep plum band with "Write the next chapter here", one line and the button "Join" ("Join the
- * waitlist" while the waiting list is on). Signed-in members never see it: Try it already offers
- * them "Start a draft". The words are interface text in the locale files, so staff can change them
- * from Interface text (S1-E11-18). Text on the dark band is white (DoD, Robert 27 Nov 2026), and
- * its button takes the band's own first-button look (BandButtons' dark tone).
+ * The lilac hero box (the top bar's lilac with its edge; #141416 at night) with "Write the next
+ * chapter here", one line, and a large quiet button "Join free" at the right ("Join the waitlist"
+ * while the waiting list is on). Signed-in members never see it: Try it already offers them "Start
+ * a draft". The words are interface text in the locale files, so staff can change them from
+ * Interface text (S1-E11-18).
  * Pressing Join counts guide_signup_started for the guide (GUIDES-6; docs/analytics-events.md).
  * Who shows it: GuidePage. What it calls: useSession, useFeatureFlags, trackEvent.
  */
 import { Link } from 'react-router';
 
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 import { trackEvent } from '@/lib/analytics/track';
@@ -34,19 +35,18 @@ export function GuideJoinBand({ guideKey }: { guideKey: string }) {
   return (
     <section
       aria-labelledby="guide-join-heading"
-      className="flex flex-col gap-4 rounded-card bg-primary glass-band-deep p-6 sm:p-12"
+      className="flex flex-col items-start gap-6 rounded-card border border-hero-line bg-hero p-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:p-10"
     >
-      <h2
-        id="guide-join-heading"
-        className="m-0 font-heading type-heading font-bold text-on-primary"
-      >
-        {t('guides.joinHeading')}
-      </h2>
-      <p className="m-0 type-long text-on-primary">{t('guides.joinLine')}</p>
+      <div className="flex flex-col gap-2">
+        <h2 id="guide-join-heading" className="m-0 type-h2 text-ink-heading">
+          {t('guides.joinHeading')}
+        </h2>
+        <p className="m-0 type-body text-ink">{t('guides.joinLine')}</p>
+      </div>
       <Link
         to="/sign-up"
         onClick={() => trackEvent('guide_signup_started', { guide: guideKey })}
-        className="inline-flex h-11 items-center self-start rounded-full bg-gold px-6 type-label font-semibold text-on-gold no-underline band-first-on-dark hover:opacity-90"
+        className={buttonClassName({ variant: 'secondary', size: 'hero' }, 'shrink-0')}
       >
         {label}
       </Link>

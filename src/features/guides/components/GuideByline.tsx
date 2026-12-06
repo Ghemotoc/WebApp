@@ -2,8 +2,9 @@
  * GuideByline: "By Robert · updated 28 November 2026 · 5 min read" under a guide's title (story
  * GUIDES-2; board A13).
  *
- * The author's initial sits in a small filled circle (no photo, and never a generated one: board
- * A15), hidden from screen readers because the name follows it. The name links to the author's
+ * The author's initial sits in a 32 px yellow circle (board A13 .av.s; no photo, and never a
+ * generated one: board A15), hidden from screen readers because the name follows it. The name is
+ * the board's .lk link: raspberry, 600 and underlined. The name links to the author's
  * page (GUIDES-3) when the author is live; the date is the day this version went live.
  * Who shows it: GuidePage. What it calls: WebsiteLink, formatCalendarDate.
  */
@@ -37,11 +38,11 @@ export function GuideByline({ author, updatedOn, minutes }: GuideBylineProps) {
   const name = author === undefined ? '' : withBrand(author.content.name);
   const updated = t('guides.updated', { date: formatCalendarDate(updatedOn, i18n.language) });
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-2">
       {name !== '' && (
         <span
           aria-hidden="true"
-          className="grid size-8 shrink-0 place-items-center rounded-full bg-tint type-label font-semibold text-ink-heading"
+          className="grid size-8 shrink-0 place-items-center rounded-full bg-card-yellow type-meta font-semibold text-on-card"
         >
           {name.charAt(0).toUpperCase()}
         </span>
@@ -52,7 +53,7 @@ export function GuideByline({ author, updatedOn, minutes }: GuideBylineProps) {
             {`${t('guides.by')} `}
             <WebsiteLink
               to={guideAuthorPath(author.entryKey)}
-              className="inline-flex min-h-6 items-center text-link underline underline-offset-3"
+              className="inline-flex min-h-6 items-center font-semibold text-link underline underline-offset-3"
             >
               {name}
             </WebsiteLink>
