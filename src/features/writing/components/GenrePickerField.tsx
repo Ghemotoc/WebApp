@@ -15,11 +15,10 @@
  * What it calls: hooks/useGenres.ts for the list, useStoryListGenres() for how common each genre
  * is, and lib/genreChoices.ts for the matching and the suggestions.
  */
-import { useId, useState, type ChangeEvent, type KeyboardEvent } from 'react';
+import { useId, useState, type ChangeEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { CrossIcon } from '@/components/icons/CrossIcon';
-import { SearchInput } from '@/components/ui/SearchInput';
 import { useStoryListGenres } from '@/features/discovery/hooks/useStoryListGenres';
 import { MAXIMUM_GENRES, type StoryRating } from '@/schemas/story';
 
@@ -169,6 +168,46 @@ function GenreFieldNotes({
   );
 }
 
+/** What the field's box needs. */
+interface GenreBoxProps {
+  fieldId: string;
+  listId: string;
+  typing: ReturnType<typeof useGenreTyping>;
+  isDisabled: boolean;
+  isInvalid: boolean;
+  /** The chosen genres' chips, drawn before the place to type. */
+  chosen: ReactNode;
+}
+
+/**
+ * The field's box: the chosen genres sit inside it, before the place to type, as Tags do
+ * (board D07, NEWLOOK-7a).
+ *
+ * @returns the box
+ */
+function GenreBox({ fieldId, listId, typing, isDisabled, isInvalid, chosen }: GenreBoxProps) {
+  const { t } = useTranslation('writing');
+  return (
+    <div className="flex min-h-12 flex-wrap items-center gap-2 rounded-field border border-control-border bg-field p-2 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--focus-ring)">
+      {chosen}
+      <input
+        id={fieldId}
+        type="text"
+        placeholder={t('genres.search')}
+        list={listId}
+        value={typing.typed}
+        disabled={isDisabled}
+        autoComplete="off"
+        aria-describedby={`${fieldId}-hint`}
+        aria-invalid={isInvalid ? true : undefined}
+        onChange={typing.handleChange}
+        onKeyDown={typing.handleKeyDown}
+        className="h-10 min-w-[160px] flex-1 border-0 bg-transparent px-3 font-body type-body text-ink outline-none placeholder:text-ink-muted"
+      />
+    </div>
+  );
+}
+
 /**
  * Renders the label, the chips, the search field with its pop-up list and the hints.
  *
@@ -196,23 +235,16 @@ export function GenrePickerField({
   const hint = useGenreHint(genreSlugs.length);
   return (
     <div className="flex flex-col gap-3">
-      {/* The visible label; SearchInput carries the same words as the field's own label. */}
-      <span aria-hidden="true" className="type-body font-semibold text-ink">
+      <label htmlFor={fieldId} className="type-label font-semibold text-ink-heading">
         {t('genres.label')}
-      </span>
-      <ChosenGenres genreSlugs={genreSlugs} genres={genres} onChange={onChange} />
-      <SearchInput
-        id={fieldId}
-        label={t('genres.label')}
-        placeholder={t('genres.search')}
-        list={listId}
-        value={typing.typed}
-        disabled={isFull || isWaitingForList}
-        autoComplete="off"
-        aria-describedby={`${fieldId}-hint`}
-        aria-invalid={errorMessage === undefined ? undefined : true}
-        onChange={typing.handleChange}
-        onKeyDown={typing.handleKeyDown}
+      </label>
+      <GenreBox
+        fieldId={fieldId}
+        listId={listId}
+        typing={typing}
+        isDisabled={isFull || isWaitingForList}
+        isInvalid={errorMessage !== undefined}
+        chosen={<ChosenGenres genreSlugs={genreSlugs} genres={genres} onChange={onChange} />}
       />
       <datalist id={listId}>
         {offered.map((choice) => (
