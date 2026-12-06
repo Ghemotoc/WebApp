@@ -31,14 +31,15 @@ export async function openPublishSheet(page: Page, language: 'en' | 'ro' = 'en')
   // The wide bar's button says "Publish chapter" (board D05, NEWLOOK-7b), the narrow bar's
   // "Publish"; the dialog's heading says "Publish chapter" too (board D06).
   const name = language === 'en' ? /^Publish( chapter)?$/ : /^Publică( capitolul)?$/;
-  const sheetName = language === 'en' ? 'Publish chapter' : 'Publică capitolul';
+  // Board D06: the dialog is named "Publish chapter 4" once the chapter's number is known.
+  const sheetName = language === 'en' ? /^Publish chapter( \d+)?$/ : /^Publică capitolul( \d+)?$/;
   // Step 1: the bar's Publish button; two bars exist (wide and narrow), only one is shown.
   const bar = page.getByRole('navigation', {
     name: language === 'en' ? 'Chapter editor' : 'Editorul capitolului',
   });
   await bar.getByRole('button', { name }).filter({ visible: true }).click();
   // Step 2: the sheet is a dialog named after its heading.
-  const sheet = page.getByRole('dialog', { name: sheetName, exact: true });
+  const sheet = page.getByRole('dialog', { name: sheetName });
   await expect(sheet).toBeVisible();
   return sheet;
 }

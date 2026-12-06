@@ -28,6 +28,7 @@
  * against the chapter's target with the long-chapter warning under the paper (ChapterWordsLine).
  */
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useParams, useSearchParams } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
@@ -441,6 +442,30 @@ function PlanSheet(props: {
   );
 }
 
+/**
+ * The Publish dialog's heading and the line under it (board D06): "Publish chapter 4", then
+ * "Between floors · 1,240 words · Young Adult".
+ */
+function usePublishHeading(props: {
+  loaded: ReturnType<typeof useLoadedEditor>;
+  publishing: ReturnType<typeof useChapterPublishing>;
+  story: MyStory | null;
+}) {
+  const { t, i18n } = useEditorTranslation();
+  const { t: tWriting } = useTranslation('writing');
+  const number = props.publishing.lastState?.number ?? null;
+  const words = new Intl.NumberFormat(i18n.language).format(props.loaded.wordCount);
+  return {
+    publishHeading:
+      number === null ? t('publish.heading') : t('publish.headingNumbered', { number }),
+    publishLine: publishChapterLine({
+      title: props.loaded.title,
+      words: t('paper.words', { count: props.loaded.wordCount, formatted: words }),
+      rating: props.story === null ? null : tWriting(`rating.${props.story.rating}`),
+    }),
+  };
+}
+
 /** The sheets and dialogs that sit outside the columns: preview, publish and the phone plan. */
 function EditorSheets(props: {
   chapter: MyChapter;
@@ -449,9 +474,10 @@ function EditorSheets(props: {
   publishing: ReturnType<typeof useChapterPublishing>;
   panels: ReturnType<typeof usePanels>;
   language: string;
+  story: MyStory | null;
 }) {
-  const { t } = useEditorTranslation();
   const { chapter, loaded, panels, publishing } = props;
+  const { publishHeading, publishLine } = usePublishHeading(props);
   return (
     <>
       <EditorDialogs chapterCode={chapter.code} loaded={loaded} conflict={props.conflict} />
@@ -469,8 +495,8 @@ function EditorSheets(props: {
       <Sheet
         isOpen={panels.isPublishOpen}
         onClose={panels.closePublish}
-        title={t('publish.heading')}
-        subtitle={publishChapterLine(t, publishing.lastState?.number ?? null, loaded.title)}
+        title={publishHeading}
+        subtitle={publishLine}
         placement="centre"
       >
         <PublishPanel
@@ -632,6 +658,7 @@ function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorSta
         publishing={publishing}
         panels={panels}
         language={storyLanguage}
+        story={story}
       />
     </>
   );

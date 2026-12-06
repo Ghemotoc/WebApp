@@ -105,8 +105,6 @@
     "lastHint": "Readers see “of {{number}}”, and the story turns Completed when this chapter is out.",
     "lastMarked": "This is the last chapter.",
     "markedBefore": "Chapter {{number}} is marked as the last. Publishing this one takes that mark off.",
-    "chapterLine": "Chapter {{number}} · {{title}}",
-    "chapterLineUntitled": "Chapter {{number}}",
     "tellSwitch": "Tell followers",
     "tellHint_one": "{{formatted}} follower gets a notification when it goes out.",
     "tellHint_few": "{{formatted}} followers get a notification when it goes out.",
@@ -114,7 +112,9 @@
     "tellHintNone": "No followers yet, so nobody gets a notification.",
     "staysCompleted": "Readers see “Chapter {{number}} of {{number}}”, and the story stays Completed.",
     "backToOngoing": "The story goes back to Ongoing, and readers see “Chapter {{number}}”.",
-    "saveDraft": "Save draft"
+    "saveDraft": "Save draft",
+    "lastHintOngoing": "Readers see chapter {{number}} of an ongoing story.",
+    "headingNumbered": "Publish chapter {{number}}"
   },
   "details": {
     "heading": "Story details",

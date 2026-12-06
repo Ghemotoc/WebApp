@@ -105,8 +105,6 @@
     "lastHint": "Cititorii văd „din {{number}}”, iar povestea devine Terminată când apare acest capitol.",
     "lastMarked": "Acesta e ultimul capitol.",
     "markedBefore": "Capitolul {{number}} e marcat ca ultimul. Dacă îl publici pe acesta, marcajul se scoate.",
-    "chapterLine": "Capitolul {{number}} · {{title}}",
-    "chapterLineUntitled": "Capitolul {{number}}",
     "tellSwitch": "Anunță urmăritorii",
     "tellHint_one": "{{formatted}} urmăritor primește o notificare când apare.",
     "tellHint_few": "{{formatted}} urmăritori primesc o notificare când apare.",
@@ -114,7 +112,9 @@
     "tellHintNone": "Încă nu ai urmăritori, deci nu primește nimeni o notificare.",
     "staysCompleted": "Cititorii văd „Capitolul {{number}} din {{number}}”, iar povestea rămâne Încheiată.",
     "backToOngoing": "Povestea redevine În curs, iar cititorii văd „Capitolul {{number}}”.",
-    "saveDraft": "Salvează ciorna"
+    "saveDraft": "Salvează ciorna",
+    "lastHintOngoing": "Cititorii văd capitolul {{number}} dintr-o poveste în desfășurare.",
+    "headingNumbered": "Publică capitolul {{number}}"
   },
   "details": {
     "heading": "Detaliile poveștii",
