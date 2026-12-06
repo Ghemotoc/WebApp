@@ -88,15 +88,17 @@ function EveryPill({ story }: { story: ListedStory }) {
  */
 function pillsFor(pillSet: ListedCardPills, story: ListedStory): ReactNode {
   if (pillSet === 'every') return <EveryPill story={story} />;
-  // A story in one language has no tags, so the card draws no pill row at all.
-  if (pillSet === 'languages' && story.languages.length >= 2) {
-    return (
-      <span className="flex flex-wrap gap-2">
-        <LanguageTags languages={story.languages} />
-      </span>
-    );
-  }
-  return undefined;
+  // The list pages keep the writer's rank pill (IDEAS-3a, a decision that wins over board A05)
+  // and the language tags of a story in two or more languages; with neither, no pill row at all.
+  const hasRank = story.writer.rank !== null;
+  const hasLanguages = story.languages.length >= 2;
+  if (!hasRank && !hasLanguages) return undefined;
+  return (
+    <span className="flex flex-wrap gap-2">
+      {story.writer.rank !== null && <RankChip rank={story.writer.rank} />}
+      {hasLanguages && <LanguageTags languages={story.languages} />}
+    </span>
+  );
 }
 
 /**
