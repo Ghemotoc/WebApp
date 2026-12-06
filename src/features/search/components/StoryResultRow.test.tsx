@@ -1,7 +1,8 @@
 /**
- * Unit tests for one story row in the search results (user story 1.8, board A08-SearchResults:
- * "inkwolf · 18k reads · 15 chapters · completed today"): the reads and the last change join the
- * pen name and the chapters, and a list without reads leaves them out.
+ * Unit tests for one story row in the search results (user story 1.8; board A08 of the website new
+ * look, NEWLOOK-4c: "inkwolf · Mystery · 18k reads · 15 chapters", then "Completed today"): the
+ * reads join the pen name and the chapters, the state line says when the story last changed, a
+ * list without reads leaves them out and the searched word is marked.
  */
 import { screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
@@ -46,24 +47,42 @@ function drawRow(shown: ListedStory) {
   renderWithProviders(
     <MemoryRouter>
       <ul>
-        <StoryResultRow story={shown} cover={cover} />
+        <StoryResultRow story={shown} cover={cover} term="salt" />
       </ul>
     </MemoryRouter>,
     'en',
   );
 }
 
+/** A moment some days before now, as the database gives it. */
+function daysAgo(days: number): string {
+  return new Date(Date.now() - days * 24 * 60 * 60 * 1000 - 60 * 60 * 1000).toISOString();
+}
+
 describe('StoryResultRow', () => {
-  it('shows the reads, the chapters and when the story last changed', () => {
+  it('shows the reads and the chapters, and when a completed story last changed', () => {
     drawRow(story);
     expect(screen.getByText('18K reads')).toBeInTheDocument();
     expect(screen.getByText('15 chapters')).toBeInTheDocument();
-    expect(screen.getByText(/^updated /)).toBeInTheDocument();
+    expect(screen.getByText('Completed yesterday')).toBeInTheDocument();
+  });
+
+  it('says Ongoing for a story with a chapter this week, and Updated after that', () => {
+    drawRow({ ...story, completionStatus: 'ongoing', lastChapterPublishedAt: daysAgo(2) });
+    expect(screen.getByText('Ongoing')).toBeInTheDocument();
+    drawRow({ ...story, completionStatus: 'ongoing', lastChapterPublishedAt: daysAgo(10) });
+    expect(screen.getByText('Updated last week')).toBeInTheDocument();
   });
 
   it('leaves the reads out on a list that doesn’t give them', () => {
     drawRow({ ...story, reads: null, lastChapterPublishedAt: null });
     expect(screen.queryByText(/reads?$/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/^updated /)).not.toBeInTheDocument();
+    expect(screen.getByText('Completed')).toBeInTheDocument();
+  });
+
+  it('marks the searched word in the title and the blurb', () => {
+    drawRow(story);
+    const marks = document.querySelectorAll('mark');
+    expect(Array.from(marks, (mark) => mark.textContent)).toEqual(['Salt', 'salt']);
   });
 });

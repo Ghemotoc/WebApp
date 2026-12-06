@@ -6,6 +6,7 @@
  * (WCAG 1.4.1), and the arrow keys move inside a group. An optional hint sits under the group
  * and is tied to it with aria-describedby.
  * Who uses it: SearchFilterFields and SearchRangeFilters.
+ * Look (NEWLOOK-4c, board A08): 32 px rows in the 15 px body type, the group closed by a line.
  * What it calls: nothing; the parent applies the choice.
  */
 import { useId, useState } from 'react';
@@ -47,14 +48,14 @@ export function FilterRadios({ legend, choices, value, onChoose, hint }: FilterR
   }
   return (
     <fieldset
-      className="m-0 flex flex-col gap-1 border-0 p-0"
+      className="m-0 flex flex-col border-0 border-b border-border p-0 pb-4"
       aria-describedby={hint === undefined ? undefined : hintId}
     >
-      <legend className="mb-2 p-0 type-label font-semibold text-ink-heading">{legend}</legend>
+      <legend className="mb-1 p-0 type-label font-semibold text-ink-heading">{legend}</legend>
       {choices.map((choice) => (
         <label
           key={choice.value}
-          className="flex min-h-11 cursor-pointer items-center gap-3 type-label text-ink"
+          className="flex min-h-8 cursor-pointer items-center gap-2 type-body text-ink"
         >
           <input
             type="radio"

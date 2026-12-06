@@ -85,7 +85,8 @@ export function SearchForm({ initialTerm = '', scope = 'stories' }: SearchFormPr
   }
 
   return (
-    <form role="search" onSubmit={handleSubmit} className="flex items-center gap-3">
+    // Board A07 (the kit's `.sbox`): a 56 px field and button, the row at most 880 px wide.
+    <form role="search" onSubmit={handleSubmit} className="flex max-w-[880px] items-center gap-3">
       <div className="relative min-w-0 flex-1">
         <SearchInput
           ref={field}
@@ -94,13 +95,13 @@ export function SearchForm({ initialTerm = '', scope = 'stories' }: SearchFormPr
           placeholder={t('form.placeholder')}
           value={term}
           onChange={(event) => setTerm(event.target.value)}
-          className="h-11 w-full rounded-field border border-control-border bg-surface pr-12 pl-12 font-body type-body text-ink"
+          className="h-14 w-full rounded-field border border-control-border bg-field pr-14 pl-12 font-body type-long text-ink"
         />
         {term !== '' && (
           <button
             type="button"
             aria-label={t('form.clearLabel')}
-            className="absolute top-0 right-0 inline-flex size-11 items-center justify-center rounded-full text-ink-heading hover:bg-tint"
+            className="absolute top-1/2 right-2 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-field border border-control-border bg-field text-ink-heading hover:bg-tint"
             onClick={() => {
               setTerm('');
               field.current?.focus();
@@ -110,7 +111,7 @@ export function SearchForm({ initialTerm = '', scope = 'stories' }: SearchFormPr
           </button>
         )}
       </div>
-      <Button type="submit" variant="secondary" className="max-md:hidden">
+      <Button type="submit" variant="secondary" className="h-14 max-md:hidden">
         {t('form.submit')}
       </Button>
     </form>

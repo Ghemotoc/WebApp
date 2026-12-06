@@ -68,7 +68,7 @@ function chipClasses(isChosen: boolean, isDisabled: boolean): string {
   return cn(
     "relative inline-flex h-9 items-center justify-center gap-2 rounded-field border px-4 font-body type-meta leading-none font-semibold whitespace-nowrap after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-['']",
     isChosen && 'border-chip-on bg-chip-on text-chip-on-text',
-    !isChosen && !isDisabled && 'border-control-border bg-surface text-ink-heading hover:bg-tint',
+    !isChosen && !isDisabled && 'border-control-border bg-field text-ink-heading hover:bg-tint',
     isDisabled && 'cursor-not-allowed border-dashed border-dashed-border bg-panel text-ink-muted',
   );
 }

@@ -17,12 +17,13 @@ import { designsForRow, resolveCoverChoice } from '@/components/covers/automatic
 import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
 import { Notice } from '@/components/ui/Notice';
+import { Select } from '@/components/ui/Select';
 import { Sheet } from '@/components/ui/Sheet';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import type { ListRequest } from '@/features/discovery/api/storyLists';
 import type { useStoryList } from '@/features/discovery/hooks/useStoryList';
 
-import { filtersOn, sortInUse } from '../lib/searchFilters';
+import { filtersOn, searchSorts, sortInUse } from '../lib/searchFilters';
 import { useSearchTranslation } from '../registerSearchTranslations';
 
 import { SearchFilterFields } from './SearchFilterFields';
@@ -93,6 +94,31 @@ function NoStories({ term, request, onChange }: Omit<SearchStoriesTabProps, 'lis
 }
 
 /**
+ * The sort as a drop-down at the right of the results' heading (board A08: "Best match"), the
+ * same setting as the Sort by radios in the filter column, so changing one moves the other.
+ *
+ * @param props.request - the search's list
+ * @param props.onChange - applies the new sort
+ * @returns the drop-down
+ */
+function SortSelect({ request, onChange }: Pick<SearchStoriesTabProps, 'request' | 'onChange'>) {
+  const { t } = useSearchTranslation();
+  const id = useId();
+  return (
+    <Select
+      id={id}
+      label={t('filters.sortBy')}
+      options={searchSorts.map((sort) => ({ value: sort, label: t(`filters.sort.${sort}`) }))}
+      value={sortInUse(request)}
+      onChange={(sort) => {
+        const sortOrder = searchSorts.find((choice) => choice === sort) ?? null;
+        onChange({ ...request, sortOrder });
+      }}
+    />
+  );
+}
+
+/**
  * The heading, the rows and "Show more results".
  *
  * @param props - the term, the list and how to change it
@@ -107,18 +133,17 @@ function StoryRows({ term, request, list, onChange }: SearchStoriesTabProps) {
   const covers = designsForRow(list.stories);
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 id={headingId} aria-live="polite" className="m-0 type-subheading text-ink-heading">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pb-4">
+        <h2 id={headingId} aria-live="polite" className="m-0 type-h2 text-ink-heading">
           {t('stories.heading', { count: list.total, term })}
         </h2>
-        <p className="m-0 type-meta text-ink-muted">
-          {t('stories.sortedBy', { sort: t(`filters.sort.${sortInUse(request)}`) })}
-        </p>
+        <SortSelect request={request} onChange={onChange} />
       </div>
-      <ul aria-labelledby={headingId} className="m-0 list-none border-t border-hairline p-0">
+      <ul aria-labelledby={headingId} className="m-0 list-none border-t border-border p-0">
         {list.stories.map((story, index) => (
           <StoryResultRow
             key={story.slug}
+            term={term}
             story={story}
             cover={covers[index] ?? resolveCoverChoice(story)}
           />
@@ -127,7 +152,7 @@ function StoryRows({ term, request, list, onChange }: SearchStoriesTabProps) {
       {list.hasMore && (
         <Button
           variant="secondary"
-          className="w-full"
+          className="mt-4 self-center"
           disabled={list.isLoadingMore}
           onClick={list.loadMore}
         >
@@ -147,7 +172,7 @@ function StoryRows({ term, request, list, onChange }: SearchStoriesTabProps) {
 export function SearchStoriesTab(props: SearchStoriesTabProps) {
   const { t } = useSearchTranslation();
   return (
-    <div className="grid gap-8 min-[1024px]:grid-cols-[minmax(0,300px)_minmax(0,1fr)] min-[1024px]:items-start min-[1024px]:gap-12">
+    <div className="grid gap-8 min-[1024px]:grid-cols-[280px_minmax(0,1fr)] min-[1024px]:items-start min-[1024px]:gap-12">
       <aside
         aria-labelledby="search-filters-heading"
         className="flex flex-col gap-8 max-[1023px]:hidden"

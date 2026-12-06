@@ -1,8 +1,9 @@
 /**
- * GuideTryIt: a guide's "Try it" exercise band (story GUIDES-2; boards A13 and A14).
+ * GuideTryIt: a guide's "Try it" exercise band (story GUIDES-2; redrawn in NEWLOOK-4d to boards
+ * A13 and A14 .newch.tryit of the website new look).
  *
- * A tinted band with the label "Try it · 10 minutes", the exercise's title (h2) and words, and one
- * main button. A signed-in member gets "Start a draft", which opens a new private draft with the
+ * A sky card (Revolver words; dark grey with white words at night) with the label "Try it · 10
+ * minutes", the exercise's title (h2, 28/34) and words, and one main button with a pen icon. A signed-in member gets "Start a draft", which opens a new private draft with the
  * exercise above it (/write/new?guide=<address>, GuideExerciseNote). A visitor gets "Join to try
  * it": sign-up remembers the same address (?next=), so the exercise waits for them in a new draft
  * once they are in (BOOKS-A10, rememberPathAfterSignUp). Pressing the button counts
@@ -11,6 +12,7 @@
  */
 import { Link } from 'react-router';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { withBrand } from '@/features/website/lib/brandText';
@@ -43,23 +45,26 @@ export function GuideTryIt({ tryIt, guideKey }: GuideTryItProps) {
   return (
     <section
       aria-labelledby="guide-try-it"
-      className="flex flex-col gap-3 rounded-card bg-tint p-6 sm:p-8"
+      className="flex flex-col gap-2 rounded-card bg-card-sky p-6 text-on-card sm:p-8"
     >
-      <p className="eyebrow m-0">{t('guides.tryLabel', { count: tryIt.minutes })}</p>
-      <h2 id="guide-try-it" className="m-0 font-heading type-heading font-bold text-ink-heading">
+      <p className="eyebrow-type m-0 text-on-card">
+        {t('guides.tryLabel', { count: tryIt.minutes })}
+      </p>
+      <h2 id="guide-try-it" className="m-0 type-h2 text-on-card">
         {withBrand(tryIt.title)}
       </h2>
-      <p className="m-0 type-long text-ink">{withBrand(tryIt.text)}</p>
+      <p className="m-0 max-w-none type-body text-on-card">{withBrand(tryIt.text)}</p>
       {/* Step 2: the button and the line that says what it does. */}
-      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+      <div className="mt-4 flex flex-wrap items-center gap-3">
         <Link
           to={to}
           className={buttonClassName({ variant: 'primary' })}
           onClick={() => trackEvent('guide_exercise_started', { guide: guideKey })}
         >
+          {isMember && <ActionIcon name="pen" size={20} />}
           {t(isMember ? 'guides.startDraft' : 'guides.joinToTry')}
         </Link>
-        <p className="m-0 type-meta text-ink-muted">
+        <p className="m-0 type-meta text-on-card">
           {t(isMember ? 'guides.startDraftNote' : 'guides.joinToTryNote')}
         </p>
       </div>

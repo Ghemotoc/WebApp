@@ -10,14 +10,12 @@
   },
   "form": {
     "label": "Caută povești, scriitori și în Împreună",
-    "placeholder": "Titluri, pseudonime, etichete",
+    "placeholder": "Titluri, pseudonime, etichete și Împreună",
     "submit": "Caută",
     "clear": "Șterge",
     "clearLabel": "Golește căutarea"
   },
-  "groups": {
-    "safetyNote": "Căutarea nu arată niciodată o poveste pentru 13+, 16+ sau 18+ cuiva mai tânăr. Ascunde și persoanele pe care le-ai blocat și tot ce au eliminat moderatorii."
-  },
+  "groups": {},
   "results": {
     "stories_one": "o poveste",
     "stories_few": "{{count}} povești",
@@ -29,7 +27,12 @@
     "reads_one": "{{value}} citire",
     "reads_few": "{{value}} citiri",
     "reads_other": "{{value}} de citiri",
-    "updated": "actualizată {{when}}"
+    "state": {
+      "ongoing": "În curs",
+      "completed": "Terminată",
+      "completedWhen": "Terminată {{when}}",
+      "updatedWhen": "Actualizată {{when}}"
+    }
   },
   "seeAll": {
     "writersEyebrow": "Căutare",
@@ -45,7 +48,8 @@
   "recent": {
     "heading": "Căutări recente",
     "clear": "Șterge",
-    "remove": "Scoate „{{term}}” din căutările recente"
+    "remove": "Scoate „{{term}}” din căutările recente",
+    "note": "Păstrate doar în acest browser. Doar tu le vezi."
   },
   "tabs": {
     "label": "Rezultate",
@@ -86,7 +90,6 @@
     "heading_one": "{{count}} poveste pentru „{{term}}”",
     "heading_few": "{{count}} povești pentru „{{term}}”",
     "heading_other": "{{count}} de povești pentru „{{term}}”",
-    "sortedBy": "Ordonate după: {{sort}}",
     "showMore": "Arată mai multe rezultate",
     "none": "Nicio poveste nu se potrivește cu „{{term}}”",
     "tipSpelling": "Verifică scrierea.",

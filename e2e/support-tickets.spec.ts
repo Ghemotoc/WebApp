@@ -89,8 +89,9 @@ test.describe('support tickets (S1-E11-13, ADMIN-2h1)', () => {
     await expect(
       page.getByRole('navigation', { name: 'Where you are' }).getByText(requestLabel),
     ).toBeVisible();
+    // The meta line's own item: the breadcrumb's last item says the same words since NEWLOOK-4d.
     await expect(
-      page.getByRole('listitem').filter({ hasText: new RegExp(`^${requestLabel}$`) }),
+      page.locator('.meta-line > li').filter({ hasText: new RegExp(`^${requestLabel}$`) }),
     ).toBeVisible();
     await expect(page.getByText('New', { exact: true })).toBeVisible();
   });

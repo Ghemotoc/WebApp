@@ -14,7 +14,7 @@ import { useSession } from '@/features/auth/hooks/useSession';
 import { fetchTrendingTags } from '../api/search';
 
 /** How many tags board A07 draws. */
-const trendingTagCount = 6;
+const trendingTagCount = 8;
 
 /**
  * Reads the trending tags once a quarter of an hour at most; they change with the week's reads.

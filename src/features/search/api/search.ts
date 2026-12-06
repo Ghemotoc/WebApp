@@ -130,7 +130,7 @@ export async function fetchFoundTags(
  * The tags most read this week, over the stories the reader may see (user story 1.7, board A07).
  *
  * @param client - the shared Supabase client
- * @param howMany - how many tags (board A07 draws six)
+ * @param howMany - how many tags (board A07 draws eight)
  * @returns the tag names, the most read first; empty in a week with no reads
  * Errors: throws when the database can't be reached.
  */
