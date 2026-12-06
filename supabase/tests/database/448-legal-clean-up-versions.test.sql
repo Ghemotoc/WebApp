@@ -25,11 +25,13 @@ select results_eq(
 );
 
 -- Only the Terms and the Privacy notice changed in a way members must accept (LEGAL brief).
+-- The 5 Dec 2026 versions (Terms and Privacy 0.3, LEGAL-2) are left out here; 463 covers them.
 select results_eq(
   $$ select distinct documents.slug, versions.is_material
      from public.legal_document_versions as versions
      join public.legal_documents as documents on documents.id = versions.document_id
      where versions.version_label in ('0.2', '0.3') and versions.published_at >= '2026-11-30'
+       and versions.published_at < '2026-12-05'
      order by documents.slug $$,
   $$ values ('accessibility', false), ('contact', false), ('guidelines', false), ('privacy', true), ('terms', true) $$,
   'the Terms and the Privacy notice 0.2 are important changes; the other three are not'
