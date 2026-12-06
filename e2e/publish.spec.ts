@@ -172,12 +172,13 @@ test.describe('publish, update, unpublish and schedule (S1-E3-03)', () => {
     await expect(editorSaveStatus(page)).toHaveText(/Saved at \d/);
 
     await visitor.goto(`/s/${slug}`);
-    // The story page's chapter list numbers each title ("1. Caietele bunicii", board B01), so the
-    // check reads the title in that list: the published title, not the saved draft's.
+    // The story page's chapter list shows each title on its own, its number in a column before
+    // it (board B01, NEWLOOK-5a), so the check reads the title in that list: the published title,
+    // not the saved draft's.
     const chapterTitle = visitor
       .getByRole('region', { name: /capitol|chapter/i })
       .locator('[data-chapter-title]');
-    await expect(chapterTitle).toHaveText(/^\d+\. Caietele bunicii$/);
+    await expect(chapterTitle).toHaveText('Caietele bunicii');
 
     await openPublishSheet(page);
     await publishPanel(page).getByRole('button', { name: 'Update chapter' }).click();
@@ -185,7 +186,7 @@ test.describe('publish, update, unpublish and schedule (S1-E3-03)', () => {
       .poll(() => runSql(`select published_title from public.chapters where code = 'publish1'`))
       .toBe('Caietele bunicii (2)');
     await visitor.reload();
-    await expect(chapterTitle).toHaveText(/^\d+\. Caietele bunicii \(2\)$/);
+    await expect(chapterTitle).toHaveText('Caietele bunicii (2)');
     await expect(visitor.getByText(/Modificat|Edited/)).toBeVisible();
   });
 
