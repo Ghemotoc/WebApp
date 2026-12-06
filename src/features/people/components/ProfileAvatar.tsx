@@ -18,6 +18,17 @@ import { beadStyleFor } from '@/features/avatars/lib/beadColours';
 import { initialsOf } from '../lib/formatting';
 
 /**
+ * The circle's size and the initials' type for each place it is drawn.
+ *
+ * @returns the classes
+ */
+function avatarSizes(isSmall: boolean, isOnBand: boolean) {
+  if (isOnBand) return { boxSize: 'size-24 sm:size-36', initialsType: 'type-display-1' };
+  if (isSmall) return { boxSize: 'size-[72px]', initialsType: 'type-heading' };
+  return { boxSize: 'size-[104px] sm:size-[136px]', initialsType: 'type-title sm:type-display' };
+}
+
+/**
  * Renders the circle.
  *
  * @param props.name - the pen name or username the initials come from
@@ -28,23 +39,33 @@ export function ProfileAvatar({
   name,
   handle,
   isSmall = false,
+  isOnBand = false,
 }: {
   name: string;
   handle: string;
   /** The 72 px circle beside a name, as the story page's writer card draws it (board B01). */
   isSmall?: boolean;
+  /**
+   * The profile's 144 px circle on its sky band (board C04, kit .av.xl): white with a 4 px ink
+   * edge and the initial in Literata, instead of the person's circle colour.
+   */
+  isOnBand?: boolean;
 }) {
   // The person's circle colour (null only when it couldn't be read).
   const look = useAvatarLook(handle);
-  const boxSize = isSmall ? 'size-[72px]' : 'size-[104px] sm:size-[136px]';
-  const initialsType = isSmall ? 'type-heading' : 'type-title sm:type-display';
+  const { boxSize, initialsType } = avatarSizes(isSmall, isOnBand);
+  const beadStyle = isOnBand ? undefined : beadStyleFor(handle, look.data?.initialsColour ?? null);
+  // .avatar-bead paints the person's colour outside Tailwind's layers, so the band leaves it off.
+  const colourLook = isOnBand
+    ? 'border-4 border-on-card bg-paper font-heading text-on-card'
+    : 'avatar-bead font-body';
   return (
     <span className={`relative inline-flex flex-none ${boxSize}`}>
       <span
         aria-hidden="true"
         data-avatar-bead
-        style={beadStyleFor(handle, look.data?.initialsColour ?? null)}
-        className={`avatar-bead inline-flex size-full items-center justify-center rounded-full font-body font-semibold ${initialsType}`}
+        style={beadStyle}
+        className={`inline-flex size-full items-center justify-center rounded-full font-semibold ${initialsType} ${colourLook}`}
       >
         {/* The initials sit in their own box, one line high, so only the letters count as text. */}
         <span className="avatar-bead-initials">{initialsOf(name)}</span>

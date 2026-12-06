@@ -5,7 +5,7 @@
  * Blocking is instant and the other person isn't told (board 6.1). The dialog says what changes
  * before anything happens, because a block also ends follows both ways. No doodles (DoD: safety
  * screens).
- * Who uses it: ProfileSafetyCard. What it calls: useBlock → set_block().
+ * Who uses it: ProfileBandActions. What it calls: useBlock → set_block().
  */
 import { usePeopleTranslation } from '../registerPeopleTranslations';
 

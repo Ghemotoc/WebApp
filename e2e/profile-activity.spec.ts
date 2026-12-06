@@ -4,11 +4,11 @@
  * between the canvas and the live site).
  *
  * What it proves:
- * - the profile shows the Following number, "Recent posts in Together" linking to the post, and
- *   "Also on" with the public bookshelves, the posts and the spaces;
- * - "1 public bookshelf" opens /u/<username>/bookshelves, which lists the public bookshelf with
- *   its books and never the private one;
- * - the story rows carry "Follow story" and "See every story";
+ * - the profile shows the Following number, "Recent posts in Together" linking to the post with
+ *   "View N" to Together, and the tabs (board C04 since NEWLOOK-6, which drops "Also on");
+ * - the "Lists and bookshelves" tab opens /u/<username>/bookshelves, which lists the public
+ *   bookshelf with its books and never the private one;
+ * - the story covers carry "View N" to every story;
  * - Share gives the profile's own link, never the user ID;
  * - someone the owner blocks sees neither the profile nor its bookshelves;
  * - the bookshelves page passes axe and never scrolls sideways at 390, 768 and 1440 px, by day
@@ -110,7 +110,7 @@ test.describe('the profile’s activity and public bookshelves (boards C04 to C0
   test.beforeAll(seedActivity);
   test.afterAll(cleanUp);
 
-  test('the profile shows Following, the latest post and "Also on"', async ({ browser }) => {
+  test('the profile shows Following, the latest post and the tabs', async ({ browser }) => {
     const page = await openAs(browser, 'adult_writer', '/u/teacher');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     // Following: the number of live accounts the teacher follows, as the database counts them.
@@ -126,19 +126,31 @@ test.describe('the profile’s activity and public bookshelves (boards C04 to C0
       'href',
       /^\/forums\/first-chapters\/\d+\?post=1$/,
     );
-    // Also on: one public bookshelf (never the private one) and the post.
-    const alsoOn = page.getByRole('region', { name: /^Also on / });
-    await expect(alsoOn.getByRole('link', { name: '1 public bookshelf' })).toBeVisible();
-    await expect(alsoOn).toContainText(/\d+ posts?/);
+    // "View N" counts the posts the reader may read and opens Together, as the board links it.
+    await expect(
+      posts.getByRole('link', { name: /^View \d+ posts? in Together$/ }),
+    ).toHaveAttribute('href', '/forums');
+    const tabs = page.getByRole('navigation', { name: 'Profile' });
+    await expect(tabs.getByRole('link', { name: 'Overview' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    await expect(tabs.getByRole('link', { name: 'Lists and bookshelves' })).toHaveAttribute(
+      'href',
+      '/u/teacher/bookshelves',
+    );
     expect(await page.locator('main').innerText()).not.toContain(teacherId);
     await page.context().close();
   });
 
-  test('"1 public bookshelf" opens the public bookshelves, never the private one', async ({
+  test('"Lists and bookshelves" opens the public bookshelves, never the private one', async ({
     browser,
   }) => {
     const page = await openAs(browser, null, '/u/teacher');
-    await page.getByRole('link', { name: '1 public bookshelf' }).click();
+    await page
+      .getByRole('navigation', { name: 'Profile' })
+      .getByRole('link', { name: 'Lists and bookshelves' })
+      .click();
     await expect(page).toHaveURL(/\/u\/teacher\/bookshelves$/);
     // Exact: the row of covers inside is a region of its own ("<name>, scrolls sideways").
     const shelf = page.getByRole('region', { name: publicShelf, exact: true });
@@ -151,15 +163,12 @@ test.describe('the profile’s activity and public bookshelves (boards C04 to C0
     await page.context().close();
   });
 
-  test('the story rows carry Follow story and "See every story"', async ({ browser }) => {
+  test('the story covers carry "View N" to every story', async ({ browser }) => {
     const page = await openAs(browser, 'teacher', '/u/adult_writer');
-    const stories = page.getByRole('region', { name: 'Stories by Lia Scrie' });
-    // The spec's own story is Lia's latest, so it is among the five rows whatever else she wrote.
+    const stories = page.getByRole('region', { name: 'Stories', exact: true });
+    // The spec's own story is Lia's latest, so it is among the three covers whatever else she wrote.
     await expect(stories.getByRole('link', { name: storyTitle })).toBeVisible();
-    await expect(
-      stories.getByRole('button', { name: new RegExp(`^Follow(ing)? story ${storyTitle}$`) }),
-    ).toBeVisible();
-    await stories.getByRole('link', { name: 'See every story' }).click();
+    await stories.getByRole('link', { name: /^View \d+ stor(y|ies)$/ }).click();
     await expect(page).toHaveURL(/\/u\/adult_writer\/stories$/);
     await page.context().close();
   });

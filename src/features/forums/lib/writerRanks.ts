@@ -5,7 +5,7 @@
  * The database decides the rank (rank_for() in supabase/migrations/…_forums2_e_ranks.sql); this
  * file mirrors the same thresholds only to draw the ladder and the progress bar, never to decide.
  * If the two ever disagree, the rank shown is still the database's.
- * Who calls it: RankPanel, RankLadder and RankProgressBar in ../components. It calls nothing.
+ * Who calls it: RankProgressBar in ../components and the profile's ProfileLevelsBox. It calls nothing.
  */
 import type { Enums } from '@/lib/database.types';
 

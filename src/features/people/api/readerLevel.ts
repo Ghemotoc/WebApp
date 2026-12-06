@@ -4,7 +4,7 @@
  * The level is worked out in the database from chapters read and stories finished, never from
  * time spent, and nobody can set it by hand. Others see it only when its owner turned on "Show it
  * on my profile" in Settings › Privacy; the owner always sees their own.
- * Who calls it: hooks/useReaderLevel.ts, and ReaderLevelPanel and WriterProfilePage for
+ * Who calls it: hooks/useReaderLevel.ts, and ProfileLevelsBox for
  * showsReaderLevelPanel(). What it calls next: profile_reader_level()
  * (supabase/migrations/…_g7a_reader_levels.sql).
  */

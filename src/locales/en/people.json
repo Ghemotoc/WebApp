@@ -50,7 +50,8 @@
     "body": "Report this profile and a moderator will read it. Blocking is instant and the other person isn’t told.",
     "block": "Block {{name}}",
     "unblock": "Unblock {{name}}",
-    "unblockFailed": "We couldn’t unblock them. Try again."
+    "unblockFailed": "We couldn’t unblock them. Try again.",
+    "blockShort": "Block"
   },
   "blockDialog": {
     "eyebrow": "Block",
@@ -185,5 +186,45 @@
     "loadMore": "Show {{count}} more",
     "loadingMore": "Loading…",
     "loadFailed": "We couldn’t load the stories. Check your connection and try again."
+  },
+  "band": {
+    "joined": "joined {{date}}",
+    "online": "Online",
+    "followers_one": "{{shown}} follower",
+    "followers_few": "{{shown}} followers",
+    "followers_other": "{{shown}} followers",
+    "stories_one": "{{shown}} story",
+    "stories_few": "{{shown}} stories",
+    "stories_other": "{{shown}} stories",
+    "chapters_one": "{{shown}} chapter",
+    "chapters_few": "{{shown}} chapters",
+    "chapters_other": "{{shown}} chapters"
+  },
+  "levels": {
+    "heading": "Writing rank and reading level",
+    "place": "{{name}} · {{place}} of {{total}}",
+    "shownBecause": "Shown because {{name}} turned it on."
+  },
+  "numbers": {
+    "heading": "In numbers"
+  },
+  "overview": {
+    "stories": "Stories",
+    "view": "View {{shown}}",
+    "viewStoriesLabel_one": "View {{shown}} story",
+    "viewStoriesLabel_few": "View {{shown}} stories",
+    "viewStoriesLabel_other": "View {{shown}} stories",
+    "viewPostsLabel_one": "View {{shown}} post in Together",
+    "viewPostsLabel_few": "View {{shown}} posts in Together",
+    "viewPostsLabel_other": "View {{shown}} posts in Together",
+    "readingLists_one": "{{count}} reading list",
+    "readingLists_few": "{{count}} reading lists",
+    "readingLists_other": "{{count}} reading lists"
+  },
+  "tabs": {
+    "label": "Profile",
+    "overview": "Overview",
+    "stories": "Stories {{shown}}",
+    "lists": "Lists and bookshelves"
   }
 }

@@ -10,7 +10,7 @@
  * this person (S1-E9-01) and Share (ProfileShareButton); on one's own profile "Edit profile" and
  * Share. A visitor who may not message this person sees "<name> isn't taking messages right
  * now" (S1-E9-03), the same note whatever the reason, so it never tells anyone an age. The
- * board's "…" menu isn't drawn: Report and Block sit in ProfileSafetyCard instead, so they're
+ * board's "…" menu isn't drawn: Report and Block sit on the Overview's band (ProfileBandActions) instead, so they're
  * never hidden behind a menu (docs/board-fixes.md).
  * Board values: the name in the type scale's title (32 px), display (48 px) from 1024 px, the
  * handle line in the meta colour, the bio up to 640 px wide; the card's two columns 1.6 to 1,

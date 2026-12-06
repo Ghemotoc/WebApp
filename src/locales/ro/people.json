@@ -50,7 +50,8 @@
     "body": "Raportează profilul și un moderator îl va citi. Blocarea are loc imediat, iar celeilalte persoane nu i se spune.",
     "block": "Blochează {{name}}",
     "unblock": "Deblochează {{name}}",
-    "unblockFailed": "Nu am putut debloca persoana. Încearcă din nou."
+    "unblockFailed": "Nu am putut debloca persoana. Încearcă din nou.",
+    "blockShort": "Blochează"
   },
   "blockDialog": {
     "eyebrow": "Blocare",
@@ -185,5 +186,45 @@
     "loadMore": "Arată încă {{count}}",
     "loadingMore": "Se încarcă…",
     "loadFailed": "Nu am putut încărca poveștile. Verifică conexiunea și încearcă din nou."
+  },
+  "band": {
+    "joined": "aici din {{date}}",
+    "online": "Online",
+    "followers_one": "{{shown}} urmăritor",
+    "followers_few": "{{shown}} urmăritori",
+    "followers_other": "{{shown}} de urmăritori",
+    "stories_one": "{{shown}} poveste",
+    "stories_few": "{{shown}} povești",
+    "stories_other": "{{shown}} de povești",
+    "chapters_one": "{{shown}} capitol",
+    "chapters_few": "{{shown}} capitole",
+    "chapters_other": "{{shown}} de capitole"
+  },
+  "levels": {
+    "heading": "Rang de scriitor și nivel de cititor",
+    "place": "{{name}} · {{place}} din {{total}}",
+    "shownBecause": "Apare pentru că {{name}} a ales asta."
+  },
+  "numbers": {
+    "heading": "În cifre"
+  },
+  "overview": {
+    "stories": "Povești",
+    "view": "Vezi {{shown}}",
+    "viewStoriesLabel_one": "Vezi {{shown}} poveste",
+    "viewStoriesLabel_few": "Vezi {{shown}} povești",
+    "viewStoriesLabel_other": "Vezi {{shown}} de povești",
+    "viewPostsLabel_one": "Vezi {{shown}} postare în Împreună",
+    "viewPostsLabel_few": "Vezi {{shown}} postări în Împreună",
+    "viewPostsLabel_other": "Vezi {{shown}} de postări în Împreună",
+    "readingLists_one": "{{count}} listă de lectură",
+    "readingLists_few": "{{count}} liste de lectură",
+    "readingLists_other": "{{count}} de liste de lectură"
+  },
+  "tabs": {
+    "label": "Profil",
+    "overview": "Pe scurt",
+    "stories": "Povești {{shown}}",
+    "lists": "Liste și rafturi"
   }
 }

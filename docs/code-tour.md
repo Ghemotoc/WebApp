@@ -1728,11 +1728,14 @@ WriterProfilePage → useWriterProfile → api/writerProfile.ts → get_writer_p
   │                  profile_for_handle(): live, look-alike letters match (username_skeleton())
   │                  null when unknown, moderated away, or this person blocks the reader
   │                  profile_story_cards(): published, not moderated, rating_allows()
-  │  ProfileHeader (ProfileAvatar: initials; name; "@handle · Joined"; bio; ProfileStats)
-  │     FollowButton → useFollow → writer_follow_state() / follow_writer(handle, should_follow)
-  │     ProfileStats' "See who follows you" (own profile) → FollowersDialog → my_followers()
-  │  ProfileStories (the shared Shelf of StoryCards, max 20, then "View more")
-  ▼  ProfileSafetyCard: ReportButton (profile, by username) · BlockDialog → set_block()
+  │  ProfileBand (board C04, NEWLOOK-6: ProfileAvatar, the rank and badge marks, the name, the
+  │     headline, "1,284 followers · 7 stories · 43 chapters") with ProfileBandActions:
+  │     FollowButton → useFollow → writer_follow_state() / follow_writer(handle, should_follow),
+  │     Message, Share, ReportButton (profile, by username) · BlockDialog → set_block()
+  │  ProfileTabs: Overview, Stories (/u/<username>/stories), Lists and bookshelves
+  │  ProfileStories (three covers and the reading lists box), ProfileRecentPosts
+  ▼  ProfileStats ("In numbers"; "See who follows you" → FollowersDialog → my_followers()),
+     ProfileLevelsBox (profile_rank(), profile_reader_level())
 ```
 
 Blocks: `blocks` (the blocker's own rows only) and `is_blocked_with()`, which replaced Lane A's stub, so `get_chapter()`, `record_chapter_read()`, `get_story_page()`, the profile and the follow functions all respect a block in both directions. A block ends follows both ways; the blocked person sees "This profile isn't available", never "you are blocked". Follows: `follows_users` and `follows_stories`, written only through `follow_writer()` and `follow_story()` (account gate; a blocked pair silently stays "not following"); the count is public, the list is the writer's only (Q50). The story page shows `FollowButton` twice: on the writer card and as "Follow story" under the title. Settings › "Headline and bio" saves the headline and website with `set_my_headline_and_website()` (C04: one line of at most 80 characters under the name, and an http or https address shown by its host as a `rel="nofollow ugc noopener"` link that opens in a new tab, `ProfileWebsite`) and the bio with `set_my_bio()`; "Blocked accounts" lists `my_blocked_accounts()` with Unblock.
@@ -1745,10 +1748,10 @@ Since bundle 3 of the user stories (boards C04 to C06; Robert, 25 Nov 2026, 09:5
 
 ```
 WriterProfilePage
-  │  ProfileHeader: ProfileStats (Following ← useProfileActivity), ProfileShareButton
-  │     (SharingModal with the /u/<username> link, lib/profileShareLink.ts), ProfileFollowersNote
-  │  ProfileStories: up to five rows, Follow story on each, "See every story" → /u/<username>/stories
-  │  ProfileRecentPosts, and in the side column ProfileAlsoOn and the profile_side banner
+  │  ProfileBand: ProfileShareButton (SharingModal with the /u/<username> link,
+  │     lib/profileShareLink.ts); ProfileStats (Following ← useProfileActivity), ProfileFollowersNote
+  │  ProfileStories: three covers, "View 7" → /u/<username>/stories, the reading lists box
+  │  ProfileRecentPosts ("View 128" → Together)
   ▼  useProfileActivity → api/profileActivity.ts → profile_activity(handle, language)
         profile_is_shown_to_caller(): the same answer as get_writer_profile() (blocks, moderation)
         following, public bookshelves, posts the caller may read (forum_post_state_for_caller())
@@ -2874,7 +2877,7 @@ The app draws no doodles, stickers or hand-drawn icons anywhere (Robert, 7 Nov 2
 
 ## Writer ranks (S1-E8-09; FORUMS-2e)
 
-- Where it lives: `supabase/migrations/…_forums2_e_ranks.sql` (the `writer_rank` enum, `rank_for()`, the `writer_ranks` table, `refresh_writer_rank()` and its triggers, `profile_rank()`); `src/features/forums/lib/writerRanks.ts` (the ladder and the progress bar), `api/writerRanks.ts`, `hooks/useWriterRank.ts`; the components `RankChip`, `ProfileRankChip`, `RankPanel` with `RankLadder` and `RankProgressBar`. A rank is always a text pill, never a sticker (bundle G4).
+- Where it lives: `supabase/migrations/…_forums2_e_ranks.sql` (the `writer_rank` enum, `rank_for()`, the `writer_ranks` table, `refresh_writer_rank()` and its triggers, `profile_rank()`); `src/features/forums/lib/writerRanks.ts` (the ladder and the progress bar), `api/writerRanks.ts`, `hooks/useWriterRank.ts`; the components `RankChip`, `ProfileRankChip`, `RankProgressBar` (drawn in the profile's `ProfileLevelsBox`, NEWLOOK-6). A rank is always a text pill, never a sticker (bundle G4).
 - The ladder (criterion 2): New writer at the first published chapter, Writer at 5, Storyteller at 15 chapters or 30,000 words, Novelist at 100,000 words. Only published, undeleted chapters of undeleted stories that no moderator hid or removed count; forum posts never do (criterion 1). Nobody can set a rank: there is no `admin_*` function for it.
 - How it stays current: triggers on `chapters` (publish, unpublish, delete, words), `stories` (delete) and `moderated_items` (hide, remove, restore) call `refresh_writer_rank()`, which counts again and saves one row per writer. The row is private to its owner; everyone else reads the rank through `profile_rank(handle)` (rank, chapters, words; null for a blocked reader or a private profile) or a post's `author_rank`, never a user ID.
 - Where it shows: the glass pill above the name on the profile (`ProfileHeader`; G7a, with the reading level beside it) and on every forum post (`ForumPostCard`, criterion 5), the rank card at the top of the profile's side column, and the "new rank" notification row (`NotificationRow`).
@@ -2884,7 +2887,7 @@ The app draws no doodles, stickers or hand-drawn icons anywhere (Robert, 7 Nov 2
 
 ### Reader levels (G7a)
 
-- Where it lives: `supabase/migrations/…_g7a_reader_levels.sql` (the `reader_level` enum, `profiles.shows_reader_level`, `reader_level_from()`, the internal `reader_level_counts()`, `profile_reader_level()` and `set_shows_reader_level()`); `src/features/people/lib/readerLevels.ts` (the ladder and the progress), `api/readerLevel.ts`, `hooks/useReaderLevel.ts`; the components `ReaderLevelPill`, `ReaderLevelPanel` with `ReaderLevelLadder` and `ReaderLevelProgressBar`.
+- Where it lives: `supabase/migrations/…_g7a_reader_levels.sql` (the `reader_level` enum, `profiles.shows_reader_level`, `reader_level_from()`, the internal `reader_level_counts()`, `profile_reader_level()` and `set_shows_reader_level()`); `src/features/people/lib/readerLevels.ts` (the ladder and the progress), `api/readerLevel.ts`, `hooks/useReaderLevel.ts`; the components `ReaderLevelPill`, `ReaderLevelProgressBar` (in `ProfileLevelsBox`, NEWLOOK-6).
 - The ladder: New reader at the first chapter read, Reader at 50 chapters, Bookworm at 10 stories finished, Story devourer at 40. A chapter counts at 95 per cent (the same mark as the Finished shelf); a story counts when the last chapter of a completed story is read. A writer's own chapters never count. Nothing is stored: the counts are worked out from the private `reading_positions` each time, and only the counts leave the database.
 - Who sees it: the owner always sees their own card (with "Only you can see this" while hidden); everyone else only after Settings › Privacy › "Your reading level" is set to "Show it on my profile", the profile is open to them and the owner hasn't blocked them. It starts hidden for everyone.
 - Where it shows: the pill beside the writing rank above the name (`ProfileHeader`, both are `Badge` marks, CALM-7a) and the Reading level card under the rank card on the profile.

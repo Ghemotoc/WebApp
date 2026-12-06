@@ -41,6 +41,11 @@ export interface FollowButtonProps {
    * and C05 draw "+ Follow"; the Writers' hub board A03 doesn't, so it is off by default).
    */
   showPlus?: boolean;
+  /**
+   * The page's one main button (board C04: the profile's band draws Follow and "✓ Following" in
+   * raspberry); a quiet button everywhere else.
+   */
+  isMain?: boolean;
 }
 
 /**
@@ -75,6 +80,22 @@ function FollowIcon({ isFollowing, showPlus }: { isFollowing: boolean; showPlus:
 }
 
 /**
+ * Why the last toggle failed, or nothing.
+ *
+ * @param props.failure - the failure from useFollow, null when the last toggle worked
+ * @returns the alert or null
+ */
+function FollowFailure({ failure }: { failure: ReturnType<typeof useFollow>['failure'] }) {
+  const { t } = usePeopleTranslation();
+  if (failure === null) return null;
+  return (
+    <p role="alert" className="m-0 type-body text-destructive">
+      {t(failure === 'read_only' ? 'follow.readOnly' : 'follow.failed')}
+    </p>
+  );
+}
+
+/**
  * Renders the button, the log-in link or nothing.
  *
  * @returns the control and, after a failed toggle, why it failed
@@ -84,6 +105,7 @@ export function FollowButton({
   targetLabel,
   size = 'md',
   showPlus = false,
+  isMain = false,
 }: FollowButtonProps) {
   const { t } = usePeopleTranslation();
   const follow = useFollow(target);
@@ -118,10 +140,11 @@ export function FollowButton({
   }
   return (
     <div className="flex flex-col items-start gap-2">
-      {/* Always the quiet button: pressed (Following) reverses it to the filled look in index.css,
-          so Follow stays quiet beside a page's one main button (canvas v38; CALM-1b). */}
+      {/* The quiet button unless it is the page's main one: pressed (Following) reverses it to
+          the filled look in index.css, so Follow stays quiet beside a page's one main button
+          (canvas v38; CALM-1b). */}
       <Button
-        variant="secondary"
+        variant={isMain ? 'primary' : 'secondary'}
         size={size}
         aria-pressed={isFollowing}
         disabled={follow.isSaving}
@@ -133,11 +156,7 @@ export function FollowButton({
             genre's button already shows its name. */}
         {target.kind !== 'genre' && <span className="sr-only"> {targetLabel}</span>}
       </Button>
-      {follow.failure !== null && (
-        <p role="alert" className="m-0 type-body text-destructive">
-          {t(follow.failure === 'read_only' ? 'follow.readOnly' : 'follow.failed')}
-        </p>
-      )}
+      <FollowFailure failure={follow.failure} />
     </div>
   );
 }

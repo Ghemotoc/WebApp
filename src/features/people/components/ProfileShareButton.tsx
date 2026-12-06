@@ -22,6 +22,9 @@ import { registerSharingTranslations } from '@/features/sharing/registerSharingT
 import { profileShareLink } from '../lib/profileShareLink';
 import { usePeopleTranslation } from '../registerPeopleTranslations';
 
+/** A small underlined word in the band's text colour (board C04 `.plinks`). */
+const bandLinkClasses = 'hit-target h-6 type-meta font-normal text-on-card hover:text-on-card';
+
 /**
  * "Share with an app", only where the browser has a share menu.
  *
@@ -56,7 +59,16 @@ function SystemShareButton({ name, link }: { name: string; link: string }) {
  * @param props.name - the name on the profile, for the button's accessible name and the dialog
  * @returns the button and the dialog
  */
-export function ProfileShareButton({ handle, name }: { handle: string; name: string }) {
+export function ProfileShareButton({
+  handle,
+  name,
+  isOnBand = false,
+}: {
+  handle: string;
+  name: string;
+  /** True on the profile's sky band (board C04 `.plinks`): a small underlined word. */
+  isOnBand?: boolean;
+}) {
   const { t } = usePeopleTranslation();
   const { i18n } = useTranslation();
   // The link row's words live in the sharing feature's namespace.
@@ -66,7 +78,8 @@ export function ProfileShareButton({ handle, name }: { handle: string; name: str
   return (
     <>
       <Button
-        variant="secondary"
+        variant={isOnBand ? 'text' : 'secondary'}
+        className={isOnBand ? bandLinkClasses : undefined}
         aria-haspopup="dialog"
         aria-label={t('share.buttonLabel', { name })}
         onClick={() => setIsOpen(true)}
