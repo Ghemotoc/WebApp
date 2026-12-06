@@ -3,15 +3,16 @@
  * S1-E6-06; the simplified design, bundle CALM-5, design handover Step 4, "Comments on a
  * paragraph"; boards New-Reader and New-PhoneReader; design system ParagraphComments).
  *
- * No title, no count and no paragraph number (Robert, 20 Nov 2026): the head is a small comment
- * mark, the paragraph's opening words in Literata italic ending in an ellipsis, and Close (×).
- * Then the comments, each with its avatar, fine lines between them, and the box to comment on the
- * paragraph. The thread for an earlier version lists the comments left on paragraphs the writer
+ * Board B03-ReaderComments (the kit's `.notes`, NEWLOOK-5b; it replaces the 20 Nov 2026 head with
+ * no title): a box with "12 notes" and a square Close (×), the paragraph's opening words in a yellow
+ * box, then the notes as chat bubbles (the writer's raspberry on the right, each with "Reply · 31
+ * likes · Report" inside), and "Add a note · up to 500 characters" with the box and the main Post
+ * note. The thread for an earlier version lists the comments left on paragraphs the writer
  * has since changed: its head says so in words, and it has no box, as there is no paragraph left
  * to comment on. Escape and Close shut it and hand focus back to what opened it.
- * Where it sits: from 1024 px in the reader's panel column, as a glass card that takes focus when
- * the reader opened it (it sits away from its button); below that in the reader's bottom sheet,
- * which is the glass itself. LazyParagraphThread decides which.
+ * Where it sits: from 1024 px in the reader's panel column, as a box that takes focus when the
+ * reader opened it (it sits away from its button); below that in the reader's bottom sheet, which
+ * is the box itself. LazyParagraphThread decides which.
  * data-paragraph-thread tells the copy protection and the "Share quote" bar that these are
  * readers' words, not the writer's.
  * While the writer has paused new comments, the box at the foot gives way to the same line as
@@ -33,7 +34,6 @@ import { Notice } from '@/components/ui/Notice';
 import { PlaceholderComments } from '@/components/ui/PlaceholderComments';
 import type { ChapterAddress } from '@/features/reading/api/likes';
 import type { CommentPart, ParagraphPlace } from '@/features/reading/api/paragraphComments';
-import { CommentIcon } from '@/features/reading/components/ReaderIcons';
 import { ParagraphCommentsContext } from '@/features/reading/lib/paragraphCommentsContext';
 import { runningPauseEnd } from '@/lib/comment-pause';
 
@@ -69,15 +69,18 @@ export interface ParagraphThreadProps {
   quote?: CommentQuote | null;
 }
 
-/** The card in the panel column (board New-Reader): glass, round corners, no focus outline. */
-const sidePanelCard = 'glass-pill rounded-card px-4 py-4 outline-none';
+/**
+ * The box in the panel column (board B03, the kit's `.notes`): the box colour, the 16 px corner,
+ * 20 px inside, 12 px between its parts; no glass anywhere in the new look.
+ */
+const sidePanelCard = 'flex flex-col gap-3 rounded-card bg-surface p-5 outline-none';
 
-/** In the bottom sheet the sheet is the glass, so the thread adds only the focus rule. */
-const sheetCard = 'outline-none';
+/** In the bottom sheet the sheet is the box, so the thread adds only its gaps and the focus rule. */
+const sheetCard = 'flex flex-col gap-3 outline-none';
 
-/** The head's Close: a round 44 px icon button (handover Step 4, point 4). */
+/** The head's Close (board B03, the kit's `.xb`): a 36 px quiet square button with the ×. */
 const closeButton =
-  'inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink-muted hover:bg-tint -mr-2 -mt-1';
+  'inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-field border border-control-border bg-field text-ink-heading hover:bg-tint';
 
 /** The × in Close, 18 px. */
 function CloseMark() {
@@ -104,42 +107,60 @@ interface ThreadHeadProps {
 }
 
 /**
- * The head: the comment mark, what the comments are on, and Close.
+ * The head (board B03): "12 notes" with Close at the far end, then the paragraph's opening words
+ * in a yellow box. The earlier version's thread says so in words instead of a quote.
  *
- * @returns the head row
+ * @returns the head
  */
 function ThreadHead({ place, openingWords, total, onClose }: ThreadHeadProps) {
   const { t } = useCommentsTranslation();
   return (
-    <div className="flex items-start gap-3">
-      <span
-        aria-hidden="true"
-        className="mt-1 grid size-8 shrink-0 place-items-center rounded-full bg-tint text-ink-heading"
-      >
-        <CommentIcon />
-      </span>
-      {place === 'earlier' ? (
-        <p className="m-0 min-w-0 flex-1 pt-2 type-body leading-[22px] font-semibold text-ink-heading">
-          {total === null
-            ? t('paragraph.earlierLabel')
-            : t('paragraph.earlierTitle', { count: total })}
+    <>
+      <div className="flex items-center justify-between gap-3">
+        <p className="m-0 min-w-0 font-heading type-subheading font-semibold text-ink-heading">
+          {threadTitle(place, total, t)}
         </p>
-      ) : (
-        <blockquote className="m-0 min-w-0 flex-1 rounded-field bg-tint px-3 py-2 font-story type-body leading-[22px] text-ink-muted italic">
+        <button
+          type="button"
+          aria-label={t('paragraph.close')}
+          onClick={onClose}
+          className={closeButton}
+        >
+          <CloseMark />
+        </button>
+      </div>
+      {place !== 'earlier' && (
+        <blockquote className="m-0 rounded-field bg-card-yellow px-3 py-2 font-story type-body text-ink">
           {/* The two-line clamp sits on the words, not the padded box, so no third line peeks out. */}
-          <span className="tmc-thread-quote">{openingWords}</span>
+          <span className="tmc-thread-quote">“{openingWords}”</span>
         </blockquote>
       )}
-      <button
-        type="button"
-        aria-label={t('paragraph.close')}
-        onClick={onClose}
-        className={closeButton}
-      >
-        <CloseMark />
-      </button>
-    </div>
+    </>
   );
+}
+
+/**
+ * The head's title: "12 notes" (board B03), "Notes" until the count is in, or the earlier
+ * version's "3 comments on an earlier version".
+ *
+ * @param place - the paragraph, or 'earlier'
+ * @param total - how many, once loaded
+ * @param t - the comments texts
+ * @returns the title
+ */
+function threadTitle(
+  place: ParagraphPlace,
+  total: number | null,
+  t: (key: string, values?: Record<string, unknown>) => string,
+): string {
+  if (place === 'earlier') {
+    return total === null
+      ? t('paragraph.earlierLabel')
+      : t('paragraph.earlierTitle', { count: total });
+  }
+  return total === null
+    ? t('paragraph.notesTitleLoading')
+    : t('paragraph.notesTitle', { count: total });
 }
 
 /**
@@ -219,7 +240,7 @@ function ThreadFoot(props: ThreadFootProps) {
   // the line then takes the focus, so the writer isn't left on a button that has gone.
   const [hasResumed, setHasResumed] = useState(false);
   if (place === 'earlier') {
-    return <p className="m-0 mt-3 type-body text-ink-muted">{t('paragraph.earlierNote')}</p>;
+    return <p className="m-0 type-body text-ink-muted">{t('paragraph.earlierNote')}</p>;
   }
   // CALM-8: the same line as under the chapter, where the box was; nobody can post during a pause.
   if (thread !== null && pauseEnd !== null) {
@@ -228,7 +249,7 @@ function ThreadFoot(props: ThreadFootProps) {
         address={address}
         end={pauseEnd}
         canResume={thread.pause.canResume}
-        className="mt-3 border-t border-hairline pt-4"
+        className="pt-1"
         onResumed={() => setHasResumed(true)}
       />
     );
@@ -236,7 +257,7 @@ function ThreadFoot(props: ThreadFootProps) {
   // MUST-1a: on a followers-only story, someone who doesn't follow the writer sees why. Until the
   // thread loads, the box shows; the database refuses a comment it mustn't take.
   if (thread !== null && !thread.audienceAllowsMe) {
-    return <p className="m-0 mt-3 type-body text-ink-muted">{t('section.followersOnly')}</p>;
+    return <p className="m-0 type-body text-ink-muted">{t('section.followersOnly')}</p>;
   }
   return <ThreadComposer {...props} place={place} hasResumed={hasResumed} />;
 }
@@ -252,7 +273,7 @@ function ThreadComposer(props: ThreadFootProps & { place: number; hasResumed: bo
   const { t } = useCommentsTranslation();
   const isPoem = useContext(ParagraphCommentsContext)?.isPoem ?? false;
   return (
-    <div className="mt-3 border-t border-hairline pt-4">
+    <div className="flex flex-col gap-3">
       <PassageTarget
         block={place}
         quote={quote}
@@ -320,12 +341,12 @@ function ThreadBody(props: ThreadBodyProps) {
     return <PlaceholderComments label={t('paragraph.loading')} isBoxed={false} />;
   if (thread.comments.length === 0) {
     if (place === 'earlier') return null;
-    return <p className="m-0 mt-3 type-body text-ink-muted">{t('paragraph.emptyTitle')}</p>;
+    return <p className="m-0 type-body text-ink-muted">{t('paragraph.emptyTitle')}</p>;
   }
   // The earlier version's list has no parts: its paragraphs are gone.
   if (place === 'earlier') {
     return (
-      <div className="mt-2 divide-y divide-hairline">
+      <div className="flex flex-col gap-3">
         {thread.comments.map((comment) => (
           <CommentItem
             key={comment.id}

@@ -30,6 +30,7 @@ import { useDeleteComment } from '../hooks/useCommentActions';
 import { useCommentsTranslation } from '../registerCommentsTranslations';
 
 import { DownvoteButton } from './DownvoteButton';
+import { NoteLikeButton } from './NoteLikeButton';
 import { metaActionClassName } from './metaActionClassName';
 
 /** What the row needs. */
@@ -40,6 +41,11 @@ export interface CommentActionsProps {
   onReply: (() => void) | null;
   /** What comes first in the row (the reactions, S1-E6-02). */
   before?: ReactNode;
+  /**
+   * True for a note in a paragraph's notes (board B03's `.notes .acts`): one line inside the
+   * bubble, "Reply · 31 likes · Downvote · Report", with no reaction chips.
+   */
+  isNote?: boolean;
 }
 
 /**
@@ -115,56 +121,95 @@ function ReplyButton({ name, onReply }: { name: string; onReply: () => void }) {
 }
 
 /**
+ * The words in the row: Reply, the likes on a note, Downvote, Delete and Report, joined by middots.
+ *
+ * @returns the list of words
+ */
+function ActionWords(props: CommentActionsProps & { may: ReturnType<typeof whatTheReaderMayDo> }) {
+  const { address, comment, onReply, may } = props;
+  const { t } = useCommentsTranslation();
+  const name = comment.author.displayName;
+  return (
+    <ul className="meta-line items-center">
+      {may.mayReply && onReply !== null && (
+        <li>
+          <ReplyButton name={name} onReply={onReply} />
+        </li>
+      )}
+      {props.isNote === true && comment.state === 'live' && (
+        <NoteLikeItem address={address} comment={comment} />
+      )}
+      {may.mayDownvote && (
+        <li>
+          <DownvoteButton address={address} comment={comment} />
+        </li>
+      )}
+      {comment.canDelete && (
+        <li>
+          <DeleteControl address={address} comment={comment} />
+        </li>
+      )}
+      {may.mayReport && (
+        <li>
+          <ReportButton
+            itemType="comment"
+            itemReference={comment.id}
+            itemLabel={t('comment.reportLabel', { name })}
+            look="meta"
+          />
+        </li>
+      )}
+    </ul>
+  );
+}
+
+/**
+ * The likes on a note as one item of the line; no item while there is nothing to show.
+ *
+ * @returns the item, or nothing
+ */
+function NoteLikeItem(props: { address: ChapterAddress; comment: ChapterComment }) {
+  const { userId } = useSession();
+  const hasLikes = (props.comment.reactions.counts.heart ?? 0) > 0;
+  if (userId === null && !hasLikes) return null;
+  return (
+    <li>
+      <NoteLikeButton address={props.address} comment={props.comment} />
+    </li>
+  );
+}
+
+/**
  * Renders the row.
  *
  * @returns the actions this reader may take
  */
-export function CommentActions({ address, comment, onReply, before }: CommentActionsProps) {
+export function CommentActions(props: CommentActionsProps) {
   const { t } = useCommentsTranslation();
   const { userId } = useSession();
-  const name = comment.author.displayName;
-  const { mayReply, mayDownvote, mayReport } = whatTheReaderMayDo(
-    comment,
-    userId !== null,
-    onReply !== null,
+  const { comment, onReply } = props;
+  const may = whatTheReaderMayDo(comment, userId !== null, onReply !== null);
+  const sentLine = may.mayDownvote && comment.isDownvotedByMe && (
+    <p className="m-0 type-meta text-ink-muted">{t('downvote.sent')}</p>
   );
-  // Board B03: the reactions at the start, then the words at the far end, joined by middots.
+  // Board B03's notes: the words alone, one line inside the bubble.
+  if (props.isNote === true) {
+    return (
+      <div className="mt-1 flex flex-col gap-1">
+        <ActionWords {...props} may={may} />
+        {sentLine}
+      </div>
+    );
+  }
+  // Board B03: the reactions at the start, then the words at the far end.
   return (
     <div className="mt-2 flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-2">
-        {before}
+        {props.before}
         <span className="flex-1" aria-hidden="true" />
-        <ul className="meta-line items-center">
-          {mayReply && onReply !== null && (
-            <li>
-              <ReplyButton name={name} onReply={onReply} />
-            </li>
-          )}
-          {mayDownvote && (
-            <li>
-              <DownvoteButton address={address} comment={comment} />
-            </li>
-          )}
-          {comment.canDelete && (
-            <li>
-              <DeleteControl address={address} comment={comment} />
-            </li>
-          )}
-          {mayReport && (
-            <li>
-              <ReportButton
-                itemType="comment"
-                itemReference={comment.id}
-                itemLabel={t('comment.reportLabel', { name })}
-                look="meta"
-              />
-            </li>
-          )}
-        </ul>
+        <ActionWords {...props} may={may} />
       </div>
-      {mayDownvote && comment.isDownvotedByMe && (
-        <p className="m-0 type-meta text-ink-muted">{t('downvote.sent')}</p>
-      )}
+      {sentLine}
     </div>
   );
 }

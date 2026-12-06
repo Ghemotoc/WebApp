@@ -131,6 +131,8 @@ interface ComposerControlsProps {
   isReply: boolean;
   /** A reply or a paragraph's note: no kind line, and the counter always shows. */
   isCompact: boolean;
+  /** A paragraph's note (board B03's notes): the main Post note with the counter beside it. */
+  isNote: boolean;
   isCounterShown: boolean;
   onCancel?: () => void;
 }
@@ -152,6 +154,48 @@ function ComposerCounter(props: { id: string; count: number; limit: string }) {
 }
 
 /**
+ * The foot of a paragraph's note (board B03's `.nfoot`): "Hide as a spoiler" on its own line, then
+ * the main "Post note" with the counter at the far end.
+ *
+ * @returns the foot
+ */
+function NoteControls(props: ComposerControlsProps) {
+  const { composer } = props;
+  const { t } = useCommentsTranslation();
+  return (
+    <>
+      <SpoilerBox composer={composer} />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Button type="submit" disabled={composer.posting.isPosting}>
+          {t('composer.postNote')}
+        </Button>
+        <ComposerCounter id={props.counterId} count={composer.text.length} limit={props.limit} />
+      </div>
+    </>
+  );
+}
+
+/**
+ * "Hide as a spoiler" with its tick box.
+ *
+ * @returns the label and box
+ */
+function SpoilerBox({ composer }: { composer: CommentComposerState }) {
+  const { t } = useCommentsTranslation();
+  return (
+    <label className="inline-flex min-h-11 cursor-pointer items-center gap-3 type-body text-ink">
+      <input
+        type="checkbox"
+        checked={composer.isSpoiler}
+        onChange={(event) => composer.setIsSpoiler(event.target.checked)}
+        className="m-0 size-[22px] accent-link"
+      />
+      {t('composer.spoiler')}
+    </label>
+  );
+}
+
+/**
  * The line under the text box (board B03): "Hide as a spoiler", the kind line (the chapter's box)
  * or the counter (a reply, a paragraph's note, or once something is typed), then Post comment at
  * the far end and Cancel on a reply. Post is quiet: the chapter's one main button is in the end row
@@ -162,17 +206,10 @@ function ComposerCounter(props: { id: string; count: number; limit: string }) {
 function ComposerControls(props: ComposerControlsProps) {
   const { composer, isReply } = props;
   const { t } = useCommentsTranslation();
+  if (props.isNote) return <NoteControls {...props} />;
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <label className="inline-flex min-h-11 cursor-pointer items-center gap-3 type-body text-ink">
-        <input
-          type="checkbox"
-          checked={composer.isSpoiler}
-          onChange={(event) => composer.setIsSpoiler(event.target.checked)}
-          className="m-0 size-[22px] accent-link"
-        />
-        {t('composer.spoiler')}
-      </label>
+      <SpoilerBox composer={composer} />
       <span className="flex min-w-0 flex-1 flex-wrap items-center gap-3">
         {!props.isCompact && <span className="type-meta text-ink-muted">{t('composer.kind')}</span>}
         {props.isCounterShown && (
@@ -251,11 +288,35 @@ function ComposerQuestions({ composer }: { composer: CommentComposerState }) {
  * @param props - the composer's props
  * @returns the translation key and its values: a reply, a paragraph or the chapter
  */
-function labelText(props: CommentComposerProps): [string, Record<string, unknown>] {
+function labelText(props: CommentComposerProps, limit: string): [string, Record<string, unknown>] {
   if (props.replyTo !== undefined)
     return ['composer.replyLabel', { name: props.replyTo.authorName }];
-  if (props.paragraph !== undefined) return ['composer.paragraphLabel', {}];
+  if (props.paragraph !== undefined) return ['composer.paragraphLabel', { limit }];
   return ['composer.label', {}];
+}
+
+/**
+ * The label above the box: "Add a comment" in 15 px semibold, or on a paragraph's note "Add a note
+ * · up to 500 characters" in the muted 13 px of board B03's notes.
+ *
+ * @returns the label
+ */
+function ComposerLabel(props: {
+  composerProps: CommentComposerProps;
+  fieldId: string;
+  limit: string;
+}) {
+  const { composerProps } = props;
+  const { t } = useCommentsTranslation();
+  const isNote = composerProps.paragraph !== undefined && composerProps.label === undefined;
+  return (
+    <label
+      htmlFor={props.fieldId}
+      className={isNote ? 'type-meta text-ink-muted' : 'type-label font-semibold text-ink'}
+    >
+      {composerProps.label ?? t(...labelText(composerProps, props.limit))}
+    </label>
+  );
 }
 
 /**
@@ -317,9 +378,7 @@ export function CommentComposer(props: CommentComposerProps) {
       onSubmit={missing.submitWhenReady((event) => void composer.send(event))}
       className="flex flex-col gap-3"
     >
-      <label htmlFor={fieldId} className="type-label font-semibold text-ink">
-        {props.label ?? t(...labelText(props))}
-      </label>
+      <ComposerLabel composerProps={props} fieldId={fieldId} limit={limit} />
       <textarea
         id={fieldId}
         ref={textBoxRef}
@@ -342,6 +401,7 @@ export function CommentComposer(props: CommentComposerProps) {
         limit={limit}
         isReply={isReply}
         isCompact={isCompact}
+        isNote={props.paragraph !== undefined}
         isCounterShown={isCounterShown}
         onCancel={props.onDone}
       />

@@ -132,9 +132,9 @@ test.describe('comments on a paragraph (S1-E6-06)', () => {
     // B03 (NEWLOOK-5b): the box sits right of the text, at the top of the panel column.
     await expectBoxBesideParagraph(page, panel, 2);
     await thread
-      .getByRole('textbox', { name: 'Comment on this paragraph' })
+      .getByRole('textbox', { name: 'Add a note · up to 500 characters' })
       .fill('That lift scared me.');
-    await thread.getByRole('button', { name: 'Post comment' }).click();
+    await thread.getByRole('button', { name: 'Post note' }).click();
     await expect(thread.getByRole('article', { name: 'teacher' })).toContainText('That lift');
     await expect(marker).toHaveAccessibleName('1 comment on this paragraph');
     // The other paragraphs have none, and the main list says where the comment is.

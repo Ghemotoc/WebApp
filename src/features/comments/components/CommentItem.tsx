@@ -16,7 +16,7 @@
  * CommentActions (with CommentReactions at the start of its row, S1-E6-02), CommentComposer (the
  * reply box).
  */
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 
 import { PersonAvatar } from '@/features/avatars/components/PersonAvatar';
@@ -52,14 +52,32 @@ export interface CommentItemProps {
 }
 
 /**
- * Whether a comment is the story's writer's reply, which the board draws in the main raspberry.
+ * Whether a comment's bubble is the main raspberry with white words (board B03): the writer's
+ * reply under the chapter, and every live note of the writer's in a paragraph's notes.
  *
  * @param comment - the comment
  * @param isReply - true for a reply
- * @returns true for the writer's reply
+ * @param isNote - true inside a paragraph's notes
+ * @returns true for a raspberry bubble
  */
-function isWritersReply(comment: ChapterComment, isReply: boolean): boolean {
-  return isReply && comment.isWriter && comment.state === 'live';
+function isOnRaspberryBubble(comment: ChapterComment, isReply: boolean, isNote: boolean): boolean {
+  if (!comment.isWriter || comment.state !== 'live') return false;
+  return isNote || isReply;
+}
+
+/**
+ * The bubble's colour and its small corner (board B03): raspberry for the writer, white in the
+ * notes' box, the box colour under the chapter; the writer's note sits on the right, so its small
+ * corner is lower right.
+ *
+ * @returns the classes
+ */
+function bubbleClassName(isOnRaspberry: boolean, isNote: boolean): string {
+  if (isOnRaspberry) {
+    const corner = isNote ? 'rounded-br-cover' : 'rounded-bl-cover';
+    return `tmc-comment-on-raspberry bg-plum-to text-on-plum ${corner}`;
+  }
+  return isNote ? 'bg-paper rounded-bl-cover' : 'bg-surface rounded-bl-cover';
 }
 
 /**
@@ -67,16 +85,16 @@ function isWritersReply(comment: ChapterComment, isReply: boolean): boolean {
  * line with "On paragraph 3" on a top-level comment about one paragraph and the date (board B03).
  *
  * @param props.comment - the comment
- * @param props.isReply - true for a reply, which never names a paragraph
+ * @param props.isParagraphShown - false on a reply and on a note, which never name a paragraph
  * @param props.isOnRaspberry - true in the writer's raspberry reply, where every word is white
  * @returns the comment's header line
  */
 function CommentHeader(props: {
   comment: ChapterComment;
-  isReply: boolean;
   isOnRaspberry: boolean;
+  isParagraphShown: boolean;
 }) {
-  const { comment, isReply, isOnRaspberry } = props;
+  const { comment, isOnRaspberry } = props;
   const { t, i18n } = useCommentsTranslation();
   const nameColour = isOnRaspberry ? 'text-on-plum' : 'text-ink';
   return (
@@ -94,7 +112,7 @@ function CommentHeader(props: {
         <span className={cn('type-label font-semibold', nameColour)}>· {t('comment.writer')}</span>
       )}
       <ul className={cn('meta-line items-baseline', isOnRaspberry && 'text-on-plum')}>
-        {!isReply && comment.paragraph !== null && (
+        {props.isParagraphShown && comment.paragraph !== null && (
           <li>
             <CommentParagraphLink place={comment.paragraph} />
           </li>
@@ -184,8 +202,8 @@ function linkTargetProps(comment: ChapterComment, isInParagraphThread: boolean) 
 }
 
 /**
- * The bubble: the header, the chosen words and the comment's words, in the box colour, or in the
- * main raspberry for the writer's reply (board B03).
+ * The bubble: the header, the chosen words and the comment's words; in a paragraph's notes the
+ * line "Reply · 31 likes · Report" too (board B03).
  *
  * @returns the bubble
  */
@@ -193,20 +211,48 @@ function CommentBubble(props: {
   comment: ChapterComment;
   isReply: boolean;
   isQuoteShown: boolean;
+  isNote: boolean;
+  actions: ReactNode;
 }) {
-  const { comment, isReply } = props;
-  const isOnRaspberry = isWritersReply(comment, isReply);
+  const { comment, isReply, isNote } = props;
+  const isOnRaspberry = isOnRaspberryBubble(comment, isReply, isNote);
   return (
-    <div
-      className={cn(
-        'min-w-0 rounded-card rounded-bl-cover px-4 py-3',
-        isOnRaspberry ? 'tmc-comment-on-raspberry bg-plum-to text-on-plum' : 'bg-surface',
-      )}
-    >
-      <CommentHeader comment={comment} isReply={isReply} isOnRaspberry={isOnRaspberry} />
+    <div className={cn('min-w-0 rounded-card px-4 py-3', bubbleClassName(isOnRaspberry, isNote))}>
+      <CommentHeader
+        comment={comment}
+        isOnRaspberry={isOnRaspberry}
+        isParagraphShown={!isReply && !isNote}
+      />
       <CommentQuoteLine quote={shownQuote(comment, isReply, props.isQuoteShown)} />
       <CommentBody comment={comment} />
+      {isNote && props.actions}
     </div>
+  );
+}
+
+/**
+ * The face's size (board B03): 32 px on a reply and on a note, 40 px on a comment under the
+ * chapter.
+ *
+ * @param isSmall - a reply or a note
+ * @returns the PersonAvatar size
+ */
+function avatarSize(isSmall: boolean): 'small' | 'about' {
+  return isSmall ? 'small' : 'about';
+}
+
+/**
+ * The row's classes: the face beside the bubble, 12 px apart; in the notes the writer's note sits
+ * on the right with the face after it (board B03's `.msg.me`).
+ *
+ * @returns the classes
+ */
+function articleClassName(comment: ChapterComment, isReply: boolean, isNote: boolean): string {
+  const isWritersNote = isNote && isOnRaspberryBubble(comment, isReply, isNote);
+  return cn(
+    'flex items-start gap-3 rounded-field',
+    isReply && 'mt-3',
+    isWritersNote && 'flex-row-reverse',
   );
 }
 
@@ -228,6 +274,16 @@ export function CommentItem({
   // Replies are one level deep, and nobody replies during a pause (CALM-8): a box left open when
   // the pause began closes too, as the database would refuse what it sends.
   const canReply = !isReply && !isPaused;
+  const isNote = isInParagraphThread;
+  const actions = (
+    <CommentActions
+      address={address}
+      comment={comment}
+      onReply={canReply ? () => setIsReplying(true) : null}
+      before={<CommentReactions address={address} comment={comment} />}
+      isNote={isNote}
+    />
+  );
   return (
     <article
       // E11: a link such as "#comment-<id>" brings this comment into view and focuses it. Only the
@@ -235,18 +291,23 @@ export function CommentItem({
       // so an ID is never on the page twice.
       {...linkTargetProps(comment, isInParagraphThread)}
       aria-label={name}
-      className={cn('flex items-start gap-3 rounded-field', isReply && 'mt-3')}
+      className={articleClassName(comment, isReply, isNote)}
     >
-      {/* Board B03: 40 px on a comment, 32 px on a reply. */}
-      <PersonAvatar name={name} handle={comment.author.handle} size={isReply ? 'small' : 'about'} />
+      {/* Board B03: 40 px on a comment under the chapter, 32 px on a reply and on a note. */}
+      <PersonAvatar
+        name={name}
+        handle={comment.author.handle}
+        size={avatarSize(isReply || isNote)}
+      />
       <div className="min-w-0 flex-1">
-        <CommentBubble comment={comment} isReply={isReply} isQuoteShown={isQuoteShown} />
-        <CommentActions
-          address={address}
+        <CommentBubble
           comment={comment}
-          onReply={canReply ? () => setIsReplying(true) : null}
-          before={<CommentReactions address={address} comment={comment} />}
+          isReply={isReply}
+          isQuoteShown={isQuoteShown}
+          isNote={isNote}
+          actions={actions}
         />
+        {!isNote && actions}
         <CommentReplies
           address={address}
           comment={comment}

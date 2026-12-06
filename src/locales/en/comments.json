@@ -21,16 +21,17 @@
   "composer": {
     "label": "Add a comment",
     "replyLabel": "Reply to {{name}}",
-    "placeholder": "What did you think of this chapter?",
+    "placeholder": "What did this chapter do to you?",
     "spoiler": "Hide as a spoiler",
     "counter": "{{count}} / {{limit}}",
     "counterLabel": "{{count}} of {{limit}} characters",
     "post": "Post comment",
     "postReply": "Post reply",
+    "postNote": "Post note",
     "cancel": "Cancel",
     "kind": "Be kind. A person reads every report.",
     "posted": "Comment posted.",
-    "paragraphLabel": "Comment on this paragraph",
+    "paragraphLabel": "Add a note · up to {{limit}} characters",
     "missing": "Write a comment first."
   },
   "failures": {
@@ -102,7 +103,11 @@
     "earlierTitle_few": "{{count}} comments on an earlier version",
     "earlierTitle_other": "{{count}} comments on an earlier version",
     "earlierNote": "The writer has changed these paragraphs since these comments were left.",
-    "close": "Close"
+    "close": "Close",
+    "notesTitle_one": "{{count}} note",
+    "notesTitle_few": "{{count}} notes",
+    "notesTitle_other": "{{count}} notes",
+    "notesTitleLoading": "Notes"
   },
   "nudge": {
     "question": "We’re a supportive place. Still want to send this?",
@@ -125,5 +130,12 @@
     "composerLabel": "Comment on this part",
     "linesLabel": "Comment on these lines",
     "sentencesLabel": "Comment on these sentences"
+  },
+  "note": {
+    "like": "Like",
+    "likes_one": "{{count}} like",
+    "likes_few": "{{count}} likes",
+    "likes_other": "{{count}} likes",
+    "likeLabel": "Like {{name}}’s note"
   }
 }

@@ -91,7 +91,7 @@ test.describe('comment lengths and the kind-words nudge', () => {
       .locator('.tmc-paragraph-marker')
       .click();
     const thread = page.getByRole('region', { name: 'Comments on paragraph 2' });
-    const paragraphBox = thread.getByRole('textbox', { name: 'Comment on this paragraph' });
+    const paragraphBox = thread.getByRole('textbox', { name: 'Add a note · up to 500 characters' });
     await expect(thread.getByText('0 / 500')).toBeVisible();
     await paragraphBox.fill('a'.repeat(600));
     await expect(paragraphBox).toHaveValue('a'.repeat(500));

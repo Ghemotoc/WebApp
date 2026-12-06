@@ -21,16 +21,17 @@
   "composer": {
     "label": "Adaugă un comentariu",
     "replyLabel": "Răspunde-i lui {{name}}",
-    "placeholder": "Ce ți s-a părut capitolul?",
+    "placeholder": "Ce ți-a făcut capitolul acesta?",
     "spoiler": "Ascunde ca spoiler",
     "counter": "{{count}} / {{limit}}",
     "counterLabel": "{{count}} din {{limit}} de caractere",
     "post": "Publică comentariul",
     "postReply": "Publică răspunsul",
+    "postNote": "Publică nota",
     "cancel": "Renunță",
     "kind": "Fii blând. Un om citește fiecare raportare.",
     "posted": "Comentariu publicat.",
-    "paragraphLabel": "Comentează acest paragraf",
+    "paragraphLabel": "Adaugă o notă · cel mult {{limit}} de caractere",
     "missing": "Scrie mai întâi un comentariu."
   },
   "failures": {
@@ -102,7 +103,11 @@
     "earlierTitle_few": "{{count}} comentarii la o versiune mai veche",
     "earlierTitle_other": "{{count}} de comentarii la o versiune mai veche",
     "earlierNote": "Scriitorul a schimbat aceste paragrafe după ce au fost lăsate comentariile.",
-    "close": "Închide"
+    "close": "Închide",
+    "notesTitle_one": "{{count}} notă",
+    "notesTitle_few": "{{count}} note",
+    "notesTitle_other": "{{count}} de note",
+    "notesTitleLoading": "Note"
   },
   "nudge": {
     "question": "Aici ne susținem unii pe alții. Vrei totuși să trimiți asta?",
@@ -125,5 +130,12 @@
     "composerLabel": "Comentează această parte",
     "linesLabel": "Comentează aceste versuri",
     "sentencesLabel": "Comentează aceste propoziții"
+  },
+  "note": {
+    "like": "Apreciază",
+    "likes_one": "{{count}} apreciere",
+    "likes_few": "{{count}} aprecieri",
+    "likes_other": "{{count}} de aprecieri",
+    "likeLabel": "Apreciază nota lui {{name}}"
   }
 }

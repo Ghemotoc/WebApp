@@ -2566,7 +2566,9 @@ html[data-comment-bar] .tmc-quote-share-bar {
 .tmc-comment-on-raspberry .text-link,
 .tmc-comment-on-raspberry a,
 .tmc-comment-on-raspberry .meta-line,
-.tmc-comment-on-raspberry .meta-line > li + li::before {
+.tmc-comment-on-raspberry .meta-line > li + li::before,
+.tmc-comment-on-raspberry .text-ink-muted,
+.tmc-comment-on-raspberry button {
   color: var(--on-plum);
 }
 

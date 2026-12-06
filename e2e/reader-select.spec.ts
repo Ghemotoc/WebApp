@@ -156,7 +156,7 @@ test.describe('comments on chosen words (READER-SELECT)', () => {
     const field = panel.getByRole('textbox', { name: 'Comment on this part' });
     await expect(field).toBeFocused();
     await field.fill('That knife line stops me every time.');
-    await panel.getByRole('button', { name: 'Post comment' }).click();
+    await panel.getByRole('button', { name: 'Post note' }).click();
     // The comment sits in its part's group, headed by the words.
     const group = panel.getByRole('group', { name: /^Comments on: the knife coming/ });
     await expect(group).toContainText('That knife line stops me every time.');
@@ -206,7 +206,7 @@ test.describe('comments on chosen words (READER-SELECT)', () => {
     const panel = page.locator('[data-paragraph-thread]');
     const field = panel.getByRole('textbox', { name: 'Comment on these lines' });
     await field.fill('The radio talking to itself is perfect.');
-    await panel.getByRole('button', { name: 'Post comment' }).click();
+    await panel.getByRole('button', { name: 'Post note' }).click();
     await expect(
       page.getByRole('group', { name: 'Comments on: and lets the radio talk to itself' }),
     ).toContainText('The radio talking to itself is perfect.');

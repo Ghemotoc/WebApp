@@ -145,9 +145,9 @@ export function ParagraphThreadGroups(props: ParagraphThreadGroupsProps) {
   const { address, isPaused, activeKey } = props;
   const [whole, ...partGroups] = groupStanzaComments(props.comments, props.parts);
   return (
-    <div className="mt-2">
+    <div className="flex flex-col gap-3">
       {whole !== undefined && whole.comments.length > 0 && (
-        <div className="divide-y divide-hairline">
+        <div className="flex flex-col gap-3">
           {whole.comments.map((comment) => (
             <CommentItem
               key={comment.id}
