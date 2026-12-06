@@ -1581,6 +1581,11 @@ History (NEWLOOK-7b, board D20) → the bar's History button → useEditorHistor
   (lib/wordDiff.ts) and the box; Restore → restore_chapter_version() keeps the draft as an
   autosave and puts the version back; the trigger keep_chapter_autosave() keeps a version at
   most every 10 minutes of the writer's own saves; purge_old_chapter_autosaves() nightly
+a poem's "This poem" box (NEWLOOK-7b, board D15) → PoemPanel → usePoemSettings →
+  set_chapter_line_numbers() (chapters.show_line_numbers: get_chapter() answers it and the
+  reader's poemStanzas numbers every fifth line only then; the editor's poemLineNumbers()
+  decorations always show them) and set_chapter_rating() (chapters.own_rating, never below the
+  book's; chapter_is_readable() checks it per poem)
 paste → TipTap's transformPastedHTML → lib/pasteCleaning.ts (Word lists, Docs wrappers,
   headings snapped, scripts and pictures out; in a Poem chapter each line's leading tabs and
   em spaces become indent steps through lib/leadingIndent.ts) → the editor's schema → Markdown

@@ -46,7 +46,11 @@ function CopyButton({ text }: { text: string | null }) {
   }
   return (
     <>
-      <Button variant="secondary" className="h-auto min-h-11 w-full py-2 text-center whitespace-normal" onClick={() => void copy()}>
+      <Button
+        variant="secondary"
+        className="h-auto min-h-11 w-full py-2 text-center whitespace-normal"
+        onClick={() => void copy()}
+      >
         <ActionIcon name="copy" size={18} />
         {t('history.copy')}
       </Button>

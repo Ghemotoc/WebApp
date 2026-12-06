@@ -2910,3 +2910,27 @@ html[data-comment-bar] .tmc-quote-share-bar {
     overflow-y: visible;
   }
 }
+
+/* A poem's line numbers while writing (board D15, NEWLOOK-7b): every fifth line's number sits in
+   the margin before the line, drawn like the reader's (`.tmc-poem-line[data-line-number]`) and
+   taking no room, so no word moves. poemMode.ts adds them as decorations, never as text. */
+.tmc-chapter-text--editor .tmc-poem-gutter-number {
+  display: inline-block;
+  width: 28px;
+  margin-inline: -44px 16px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  text-align: end;
+  text-indent: 0;
+  color: var(--meta);
+  user-select: none;
+  pointer-events: none;
+}
+@media (max-width: 599px) {
+  .tmc-chapter-text--editor .tmc-poem-gutter-number {
+    width: 24px;
+    margin-inline: -32px 8px;
+  }
+}

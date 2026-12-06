@@ -439,6 +439,13 @@
       "centre": "Centrat"
     },
     "alignmentFailed": "Nu am putut schimba alinierea. Încearcă din nou.",
+    "lineNumbers": "Numerotarea versurilor",
+    "lineNumbersNote": "Cititorii o văd doar când e pornită",
+    "lineNumbersFailed": "Nu am putut schimba numerotarea versurilor. Încearcă din nou.",
+    "rating": "Clasificare",
+    "ratingSame": "Ca volumul · {{rating}}",
+    "ratingNote": "O poezie poate avea aceeași clasificare ca volumul sau una mai mare, niciodată mai mică.",
+    "ratingFailed": "Nu am putut schimba clasificarea. Încearcă din nou.",
     "lines_one": "{{count}} vers",
     "lines_few": "{{count}} versuri",
     "lines_other": "{{count}} de versuri",

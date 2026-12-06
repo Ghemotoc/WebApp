@@ -194,6 +194,35 @@ test.describe('poem layout (LAYOUTS-4)', () => {
     await page.context().close();
   });
 
+  test('a writer turns line numbers on for readers and rates the poem above its book (D15)', async ({
+    browser,
+  }) => {
+    const fiveLines = 'One  \nTwo  \nThree  \nFour  \nFive';
+    runSql(`update public.chapters set draft_body = '${fiveLines}', published_body = '${fiveLines}',
+        show_line_numbers = false, own_rating = null where code = '${code}';`);
+    const bookRating = runSql(`select rating from public.stories where id = '${storyId}'`);
+    const page = await openAsPersona(browser, 'adult_writer', `/write/s/${slug}/c/${code}`);
+    // The editor always shows every fifth line's number beside the text (board D15).
+    await expect(page.locator('.tmc-poem-gutter-number')).toHaveText(['5']);
+    // Readers see them only once the switch is on.
+    const lineNumbers = page.getByRole('switch', { name: 'Line numbers' });
+    await expect(lineNumbers).toHaveAttribute('aria-checked', 'false');
+    await lineNumbers.click();
+    await expect.poll(() => storedColumn('show_line_numbers')).toBe('t');
+    // A higher rating is the poem's own; the book's own rating is stored as none.
+    const rating = page.getByLabel('Rating', { exact: true });
+    await rating.selectOption('16_plus');
+    await expect.poll(() => storedColumn('own_rating')).toBe('16_plus');
+    await rating.selectOption(bookRating);
+    await expect.poll(() => storedColumn('own_rating')).toBe('');
+    await page.context().close();
+
+    // A reader now sees the fifth line's number in the margin.
+    const reader = await openAsPersona(browser, 'teacher', `/s/${slug}/${code}`);
+    await expect(reader.locator('.tmc-poem-line[data-line-number="5"]')).toHaveText('Five');
+    await reader.context().close();
+  });
+
   test('the poem editor passes axe on every screen and the look check by day and at night', async ({
     browser,
   }) => {

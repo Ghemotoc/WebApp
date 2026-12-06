@@ -439,6 +439,13 @@
       "centre": "Centre"
     },
     "alignmentFailed": "We couldn’t change the alignment. Try again.",
+    "lineNumbers": "Line numbers",
+    "lineNumbersNote": "Readers see them only when this is on",
+    "lineNumbersFailed": "We couldn’t change the line numbers. Try again.",
+    "rating": "Rating",
+    "ratingSame": "Same as the book · {{rating}}",
+    "ratingNote": "A poem can be rated the same as the book or higher, never lower.",
+    "ratingFailed": "We couldn’t change the rating. Try again.",
     "lines_one": "{{count}} line",
     "lines_few": "{{count}} lines",
     "lines_other": "{{count}} lines",

@@ -57,6 +57,7 @@ import { useFootnoteEditing } from '../hooks/useFootnoteEditing';
 import { useMyStories } from '../hooks/useMyStories';
 import { usePlayCast } from '../hooks/usePlayCast';
 import { usePoemAlignment } from '../hooks/usePoemAlignment';
+import { usePoemSettings } from '../hooks/usePoemSettings';
 import { usePlayCaret } from '../hooks/usePlayCaret';
 import { useRememberedCaret } from '../hooks/useRememberedCaret';
 import type { DeviceDraft } from '../lib/draftStore';
@@ -144,6 +145,17 @@ interface ReplacingText {
   version: number;
 }
 
+/**
+ * A poem's settings in the "This poem" box: its alignment (LAYOUTS-4) and its line numbers for
+ * readers and own rating (NEWLOOK-7b), all from board D15.
+ *
+ * @param chapter - the chapter being edited
+ * @returns poemAlignment and poemSettings
+ */
+function usePoemBox(chapter: MyChapter) {
+  return { poemAlignment: usePoemAlignment(chapter), poemSettings: usePoemSettings(chapter) };
+}
+
 /** The loaded editor's state: the title, the word count, the TipTap editor and the autosave. */
 function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
   const { t } = useEditorTranslation();
@@ -184,8 +196,8 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
   // A play's cast and caret (LAYOUTS-2, board D14): the Characters panel, the suggested names.
   const playCast = usePlayCast(chapter.story.slug, editing.editor);
   const playCaret = usePlayCaret(editing.editor, layout.layout === 'play');
-  // A poem's alignment (LAYOUTS-4, board D15): Left or Centre.
-  const poemAlignment = usePoemAlignment(chapter);
+  // A poem's "This poem" box (board D15): alignment, line numbers for readers and own rating.
+  const poemBox = usePoemBox(chapter);
   /** A title change: keep it and mark the draft as changed. */
   function changeTitle(value: string) {
     setTitle(value);
@@ -212,7 +224,7 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
     footnotes,
     playCast,
     playCaret,
-    poemAlignment,
+    ...poemBox,
   };
 }
 
@@ -309,14 +321,26 @@ function usePanels() {
  * The layout's own box: a play's Characters (board D14), a poem's "This poem" (board D15), or
  * nothing for prose.
  */
-function LayoutPanel({ loaded }: { loaded: ReturnType<typeof useLoadedEditor> }) {
+function LayoutPanel({
+  loaded,
+  story,
+}: {
+  loaded: ReturnType<typeof useLoadedEditor>;
+  story: MyStory | null;
+}) {
   const editor = loaded.editing.editor;
   if (loaded.layout.layout === 'play') {
     return <PlayCastPanel editor={editor} cast={loaded.playCast} caret={loaded.playCaret} />;
   }
   if (loaded.layout.layout !== 'poem') return null;
   return (
-    <PoemPanel editor={editor} alignment={loaded.poemAlignment} wordCount={loaded.wordCount} />
+    <PoemPanel
+      editor={editor}
+      alignment={loaded.poemAlignment}
+      settings={loaded.poemSettings}
+      bookRating={story?.rating ?? null}
+      wordCount={loaded.wordCount}
+    />
   );
 }
 
@@ -353,6 +377,12 @@ function AboveThePaper(props: {
       {props.loaded.kind.hasFailed && <Notice tone="error">{t('kind.failed')}</Notice>}
       {props.loaded.poemAlignment.hasFailed && (
         <Notice tone="error">{t('poem.alignmentFailed')}</Notice>
+      )}
+      {props.loaded.poemSettings.failed === 'lineNumbers' && (
+        <Notice tone="error">{t('poem.lineNumbersFailed')}</Notice>
+      )}
+      {props.loaded.poemSettings.failed === 'rating' && (
+        <Notice tone="error">{t('poem.ratingFailed')}</Notice>
       )}
     </>
   );
@@ -451,6 +481,7 @@ function PlanSheet(props: {
   chapter: MyChapter;
   loaded: ReturnType<typeof useLoadedEditor>;
   panels: ReturnType<typeof usePanels>;
+  story: MyStory | null;
 }) {
   const { t } = useEditorTranslation();
   const { chapter, loaded, panels } = props;
@@ -462,7 +493,7 @@ function PlanSheet(props: {
       title={t('plan.open')}
     >
       {/* A play's characters come first, as beside the paper (LAYOUTS-2, board D14). */}
-      {panels.isPlanSheetOpen && !isWide && <LayoutPanel loaded={loaded} />}
+      {panels.isPlanSheetOpen && !isWide && <LayoutPanel loaded={loaded} story={props.story} />}
       {/* Only while open, and only under 1024 px: the side panel uses the same field ids. */}
       {panels.isPlanSheetOpen && !isWide && (
         <ChapterPlanPanel
@@ -521,6 +552,7 @@ function EditorSheets(props: {
         markdown={panels.isPreviewOpen ? loaded.editing.readBody() : ''}
         isPoem={loaded.layout.layout === 'poem'}
         isCentredPoem={loaded.poemAlignment.alignment === 'centre'}
+        hasLineNumbers={loaded.poemSettings.showLineNumbers}
         isPlay={loaded.layout.layout === 'play'}
         language={props.language}
         onClose={() => panels.setPreviewOpen(false)}
@@ -545,7 +577,7 @@ function EditorSheets(props: {
           startsLater={panels.startsLater}
         />
       </Sheet>
-      <PlanSheet chapter={chapter} loaded={loaded} panels={panels} />
+      <PlanSheet chapter={chapter} loaded={loaded} panels={panels} story={props.story} />
     </>
   );
 }
@@ -633,7 +665,7 @@ function SideColumns(props: {
       story={props.story}
       followersToTell={props.publishing.followersToTell}
       wordCount={loaded.wordCount}
-      layoutPanel={<LayoutPanel loaded={loaded} />}
+      layoutPanel={<LayoutPanel loaded={loaded} story={props.story} />}
       isPlanOpen={panels.isPlanOpen}
       onPlanOpenChange={panels.setPlanOpen}
       layout={loaded.layout.layout}

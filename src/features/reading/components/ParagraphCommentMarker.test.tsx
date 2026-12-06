@@ -40,6 +40,7 @@ function renderMarkers(commentsPausedUntil: string | null) {
     layout: 'prose',
     playCast: [],
     isCentredPoem: false,
+    hasLineNumbers: false,
     language: 'ro',
     panelQuote: null,
     openPanel: vi.fn(),

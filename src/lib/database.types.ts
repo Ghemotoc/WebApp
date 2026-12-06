@@ -1912,12 +1912,14 @@ export type Database = {
           kind: string;
           last_published_at: string | null;
           layout: string;
+          own_rating: Database['public']['Enums']['story_rating'] | null;
           poem_alignment: string;
           position: number;
           published_body: string | null;
           published_title: string | null;
           published_word_count: number | null;
           scheduled_for: string | null;
+          show_line_numbers: boolean;
           status: Database['public']['Enums']['chapter_status'];
           story_id: string;
           tell_followers: boolean;
@@ -1947,12 +1949,14 @@ export type Database = {
           kind?: string;
           last_published_at?: string | null;
           layout?: string;
+          own_rating?: Database['public']['Enums']['story_rating'] | null;
           poem_alignment?: string;
           position: number;
           published_body?: string | null;
           published_title?: string | null;
           published_word_count?: number | null;
           scheduled_for?: string | null;
+          show_line_numbers?: boolean;
           status?: Database['public']['Enums']['chapter_status'];
           story_id: string;
           tell_followers?: boolean;
@@ -1978,12 +1982,14 @@ export type Database = {
           kind?: string;
           last_published_at?: string | null;
           layout?: string;
+          own_rating?: Database['public']['Enums']['story_rating'] | null;
           poem_alignment?: string;
           position?: number;
           published_body?: string | null;
           published_title?: string | null;
           published_word_count?: number | null;
           scheduled_for?: string | null;
+          show_line_numbers?: boolean;
           status?: Database['public']['Enums']['chapter_status'];
           story_id?: string;
           tell_followers?: boolean;
@@ -19199,6 +19205,7 @@ export type Database = {
         Args: { chapter_code: string; chapter_layout: string };
         Returns: string;
       };
+      set_chapter_line_numbers: { Args: { chapter_code: string; is_on: boolean }; Returns: string };
       set_chapter_order: {
         Args: { chapter_codes: string[]; moved_chapter_code?: string; story_slug: string };
         Returns: Json;
@@ -19208,6 +19215,13 @@ export type Database = {
         Returns: string;
       };
       set_chapter_poem_mode: { Args: { chapter_code: string; poem: boolean }; Returns: string };
+      set_chapter_rating: {
+        Args: {
+          chapter_code: string;
+          new_rating: Database['public']['Enums']['story_rating'];
+        };
+        Returns: string;
+      };
       set_character_map_position: {
         Args: { character_id: string; in_story_slug?: string; x: number; y: number };
         Returns: Json;

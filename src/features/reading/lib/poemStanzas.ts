@@ -16,6 +16,8 @@
  * Line numbers (board B17, the kit's `.ln[data-n]`, NEWLOOK-5b): every fifth line with words gets
  * `data-line-number`, which the styles draw small and muted in the margin; empty lines and wrapped
  * parts of a line don't count, and a poem title inside the chapter (h3) starts the count again.
+ * Readers see them only when the writer switched them on in the editor's "This poem" box
+ * (board D15, NEWLOOK-7b: chapters.show_line_numbers), so they are off unless asked for.
  * Who uses it: ChapterText (src/features/reading/components/), for chapters whose is_poem is true.
  */
 import type { Element, ElementContent, Root } from 'hast';
@@ -26,6 +28,8 @@ export interface PoemStanzasOptions {
   stanzaLabel: (number: number) => string;
   /** True for a centred poem (LAYOUTS-4): indents are left out. */
   isCentred?: boolean;
+  /** True when every fifth line carries its number (board D15's Line numbers switch). */
+  hasLineNumbers?: boolean;
 }
 
 /** Spaces in one indent step, as the editor writes them (poemCommands.ts). */
@@ -155,7 +159,7 @@ export function poemStanzas(options: PoemStanzasOptions) {
       part.properties.ariaLabel = options.stanzaLabel(stanzaNumber);
       const lines = splitPoemLines(part.children);
       lines.forEach((line) => applyLineIndent(line, options.isCentred === true));
-      lines.forEach((line) => numberLine(line, lineCount));
+      if (options.hasLineNumbers === true) lines.forEach((line) => numberLine(line, lineCount));
       part.children = lines;
     }
   };
