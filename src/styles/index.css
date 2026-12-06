@@ -2116,18 +2116,18 @@ html:has(.tmc-chapter-bar) {
 .tmc-play h2 {
   margin-top: 8px;
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
-  line-height: 20px;
-  letter-spacing: 0.14em;
+  line-height: 18px;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   text-align: center;
 }
 .tmc-play h3 {
   font-family: var(--font-story);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 600;
-  line-height: 28px;
+  line-height: 26px;
   text-align: center;
 }
 .tmc-play .tmc-play-say {
@@ -2161,7 +2161,7 @@ html:has(.tmc-chapter-bar) {
   font-size: 18px;
   font-style: italic;
   line-height: 29px;
-  opacity: 0.82;
+  color: var(--meta);
 }
 @media (min-width: 1024px) {
   .tmc-play .tmc-play-current::before {
@@ -2193,12 +2193,28 @@ html:has(.tmc-chapter-bar) {
   }
 }
 
-/* A play in the reader (LAYOUTS-3; board B16-ReaderPlay): the editor's names column and
-   directions (lib/playScript.ts gives the reader's text the same classes), with the lines at the
-   reader's own text size and spacing (Aa) instead of the editor's fixed sizes, and 16 px between
-   speeches. The direction that opens a scene (`tmc-play-setting`) is centred, without the indent. */
+/* A play in the reader (LAYOUTS-3; board B16-ReaderPlay, the kit's .play, NEWLOOK-5b): the
+   editor's names column and directions (lib/playScript.ts gives the reader's text the same
+   classes), with the lines at the reader's own text size and spacing (Aa) instead of the editor's
+   fixed sizes, and 16 px between speeches. From 600 px the names sit right-aligned in a 160 px
+   column 16 px before their lines. The direction that opens a scene (`tmc-play-setting`) is
+   centred, without the indent, in 17/28 italic. */
+@media (min-width: 600px) {
+  .tmc-chapter-text--reader.tmc-play {
+    --play-who: 176px;
+  }
+  .tmc-chapter-text--reader.tmc-play .tmc-play-who {
+    text-align: end;
+  }
+}
 .tmc-chapter-text--reader.tmc-play > * + * {
   margin-top: 16px;
+}
+/* The act, its scene and the scene's setting sit close together, 4 px apart (the kit's .act,
+   .scene and .where margins). */
+.tmc-chapter-text--reader.tmc-play h2 + h3,
+.tmc-chapter-text--reader.tmc-play h3 + .tmc-play-setting {
+  margin-top: 4px;
 }
 .tmc-chapter-text--reader.tmc-play .tmc-play-say {
   font-size: inherit;
@@ -2211,17 +2227,18 @@ html:has(.tmc-chapter-bar) {
    `.tmc-paragraph-row > p { margin: 0 }` would otherwise win. */
 .tmc-chapter-text--reader.tmc-play .tmc-play-direction {
   margin-inline-start: var(--play-who);
-  font-size: 0.95em;
+  font-size: 0.9em;
   line-height: inherit;
 }
 .tmc-chapter-text.tmc-play .tmc-play-direction.tmc-play-setting {
   margin-inline-start: 0;
+  font-size: 17px;
+  line-height: 28px;
   text-align: center;
-  opacity: 1;
 }
 
-/* A cast member's name in the Characters box and panel (LAYOUTS-3, board B16): drawn like a
-   speaker's name in the play, Inter 600 13 px capitals in the heading colour. */
+/* A cast member's name in the Characters box and panel (LAYOUTS-3, board B16, the kit's .cast dt):
+   drawn like a speaker's name in the play, Inter 600 13 px capitals in the heading colour. */
 .tmc-play-cast-name {
   font-family: var(--font-body);
   font-size: 13px;
