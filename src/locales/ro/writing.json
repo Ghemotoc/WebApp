@@ -130,7 +130,8 @@
       "poems_other": "{{count}} de poezii",
       "changesTitle": "Ce schimbă fiecare alegere",
       "changesText": "Teatrul se scrie în scene, cu o listă de personaje. La poezie, fiecare parte e o poezie și se deschide așezarea pentru poezie. Categoria se poate schimba mai târziu, din setările poveștii, iar ce ai scris rămâne."
-    }
+    },
+    "categoryRowHint": "{{category}}. Dacă o schimbi, ce ai scris rămâne."
   },
   "categories": {
     "fiction": "Ficțiune",

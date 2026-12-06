@@ -130,7 +130,8 @@
       "poems_other": "{{count}} poems",
       "changesTitle": "What each pick changes",
       "changesText": "Plays write in scenes with a cast list. Poetry calls every part a poem and opens the poem layout. The category can change later in story settings, and what was typed stays."
-    }
+    },
+    "categoryRowHint": "{{category}}. Changing it keeps what was typed."
   },
   "categories": {
     "fiction": "Fiction",
