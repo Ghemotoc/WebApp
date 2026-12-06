@@ -398,7 +398,8 @@
     "notFound": "We can’t find this story on this account.",
     "intro": "{{title}}. Readers see the changes as soon as you save.",
     "unsaved": "You have unsaved changes.",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "applyNote": "Changes apply when Save changes is pressed."
   },
   "deleteStory": {
     "heading": "Delete this story",
@@ -680,5 +681,29 @@
     "empty": "No loved lines yet. A line shows here once readers share it or write a note on it.",
     "loadFailed": "We couldn’t load these lines. Refresh the page to try again.",
     "quote": "“{{text}}”"
+  },
+  "settingsNav": {
+    "label": "Story settings sections",
+    "basics": "The basics",
+    "cover": "Cover",
+    "rating": "Rating and labels",
+    "comments": "Comments and sharing",
+    "status": "Status and who reads it",
+    "where": "Where it shows",
+    "languages": "Languages and class",
+    "delete": "Delete story",
+    "ratingHint": "Readers see the rating before they open the story.",
+    "deleteHint": "Hidden at once, kept 30 days in Recently deleted with Undo, then deleted for good.",
+    "preview": "Preview",
+    "previewNote": "Changes show here before they are saved.",
+    "chapterCount_one": "{{count}} chapter",
+    "chapterCount_few": "{{count}} chapters",
+    "chapterCount_other": "{{count}} chapters",
+    "languagesLabel": "Languages",
+    "manageLanguages": "Manage languages",
+    "original": "{{language}}, the original",
+    "edition_one": "{{language}} edition, {{published}} of {{count}} chapter translated",
+    "edition_few": "{{language}} edition, {{published}} of {{count}} chapters translated",
+    "edition_other": "{{language}} edition, {{published}} of {{count}} chapters translated"
   }
 }

@@ -60,9 +60,15 @@ test.describe('story status, settings and deletion (S1-E3-05)', () => {
     const card = page.getByRole('article', { name: 'Stația meteo' });
     // Board D01: Story settings is reached through the story's Chapters page (board D03).
     await openStorySettingsFromWriting(page, 'Stația meteo');
-    // Board D07: "Story settings" is the heading; the story's title opens the line under it.
+    // Board D07: "Story settings" is the heading; the breadcrumb names the story and leads back to
+    // its chapters, and the side menu lists the boxes.
     await expect(page.getByRole('heading', { level: 1, name: 'Story settings' })).toBeVisible();
-    await expect(page.getByText('Stația meteo. Readers see the changes')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Stația meteo', exact: true })).toHaveAttribute(
+      'href',
+      /\/write\/s\/.+\/chapters$/,
+    );
+    const menu = page.getByRole('navigation', { name: 'Story settings sections' });
+    await expect(menu.getByRole('link')).toHaveCount(8);
 
     await page.getByRole('radio', { name: 'Completed' }).click();
     // MUST-1a: "Who can comment" is one setting; Nobody is the old switch turned off.

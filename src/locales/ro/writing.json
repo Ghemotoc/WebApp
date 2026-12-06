@@ -398,7 +398,8 @@
     "notFound": "Nu găsim această poveste în cont.",
     "intro": "{{title}}. Cititorii văd schimbările imediat ce salvezi.",
     "unsaved": "Ai modificări nesalvate.",
-    "cancel": "Renunță"
+    "cancel": "Renunță",
+    "applyNote": "Schimbările se aplică la apăsarea Salvează modificările."
   },
   "deleteStory": {
     "heading": "Șterge această poveste",
@@ -680,5 +681,29 @@
     "empty": "Încă niciun rând îndrăgit. Un rând apare aici după ce cititorii îl distribuie sau îi scriu o notă.",
     "loadFailed": "Nu am putut încărca aceste rânduri. Reîncarcă pagina ca să încerci din nou.",
     "quote": "„{{text}}”"
+  },
+  "settingsNav": {
+    "label": "Secțiunile setărilor poveștii",
+    "basics": "Lucrurile de bază",
+    "cover": "Copertă",
+    "rating": "Clasificare și etichete",
+    "comments": "Comentarii și distribuire",
+    "status": "Stare și cine o citește",
+    "where": "Unde apare",
+    "languages": "Limbi și clasă",
+    "delete": "Șterge povestea",
+    "ratingHint": "Cititorii văd clasificarea înainte să deschidă povestea.",
+    "deleteHint": "Ascunsă imediat, păstrată 30 de zile în Șterse recent, cu Anulează, apoi ștearsă definitiv.",
+    "preview": "Previzualizare",
+    "previewNote": "Schimbările apar aici înainte să fie salvate.",
+    "chapterCount_one": "{{count}} capitol",
+    "chapterCount_few": "{{count}} capitole",
+    "chapterCount_other": "{{count}} de capitole",
+    "languagesLabel": "Limbi",
+    "manageLanguages": "Gestionează limbile",
+    "original": "{{language}}, originalul",
+    "edition_one": "ediția în {{language}}, {{published}} din {{count}} capitol tradus",
+    "edition_few": "ediția în {{language}}, {{published}} din {{count}} capitole traduse",
+    "edition_other": "ediția în {{language}}, {{published}} din {{count}} de capitole traduse"
   }
 }

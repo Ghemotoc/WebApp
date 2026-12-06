@@ -49,6 +49,17 @@ const drawings = {
     </>
   ),
   // Story settings: three sliders, as the new look's Chapters page draws them (board D03, NEWLOOK-7a).
+  // Two scripts: "Manage languages" on Story settings (board D07, NEWLOOK-7a).
+  translate: (
+    <>
+      <path d="M4 5h9" />
+      <path d="M8.5 3v2" />
+      <path d="M6 5c0 4 3 7 6 8" />
+      <path d="M11 5c0 4-3 8-6 9" />
+      <path d="M13 21l4-9 4 9" />
+      <path d="M14.5 18h5" />
+    </>
+  ),
   sliders: (
     <>
       <path d="M4 6h9" />

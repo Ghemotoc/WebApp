@@ -1,6 +1,8 @@
 /**
- * StoryStatusSection: "Status and comments" (story S1-E3-05; board NewStory 4.2 section 4 and
- * Chapters 4.4, "The whole story").
+ * StoryStatusSection: the story's status and its comment settings (story S1-E3-05; board NewStory
+ * 4.2 section 4 and Chapters 4.4, "The whole story"). Since board D07 of the new look
+ * (NEWLOOK-7a) they are two parts in two boxes: StoryStatusField ("Status and who reads it") and
+ * StoryCommentsSection ("Comments and sharing").
  *
  * Board values: Status as a segmented Ongoing | Completed with "Shown on your story card.
  * Readers can filter by it."; then "Who can comment" (MUST-1a, IDEA-20261106-2), one setting in
@@ -80,28 +82,45 @@ function CommentAudienceField({ answers, set }: Pick<StoryStatusSectionProps, 'a
 }
 
 /**
- * Renders the section.
+ * "Status" (Ongoing | Completed), on its own: board D07 puts it in "Status and who reads it".
+ *
+ * @returns the chip group with its hint
+ */
+export function StoryStatusField({
+  answers,
+  set,
+}: Pick<StoryStatusSectionProps, 'answers' | 'set'>) {
+  const { t } = useTranslation('writing');
+  return (
+    <ChoiceChips
+      label={t('status.label')}
+      isLabelVisible
+      options={[
+        { value: 'ongoing', label: t('status.ongoing') },
+        { value: 'completed', label: t('status.completed') },
+      ]}
+      value={answers.completionStatus}
+      onChange={(value) => set('completionStatus', value === 'completed' ? 'completed' : 'ongoing')}
+      descriptionId="story-status-hint"
+      description={t('status.hint')}
+    />
+  );
+}
+
+/**
+ * "Comments and sharing" (board D07): who can comment, the pause, the quote card and picture
+ * switches and the cards' colour.
  *
  * @returns the fieldset
  */
-export function StoryStatusSection({ answers, set, pausedUntil = null }: StoryStatusSectionProps) {
+export function StoryCommentsSection({
+  answers,
+  set,
+  pausedUntil = null,
+}: StoryStatusSectionProps) {
   const { t } = useTranslation('writing');
   return (
-    <FormSection legend={t('status.heading')}>
-      <ChoiceChips
-        label={t('status.label')}
-        isLabelVisible
-        options={[
-          { value: 'ongoing', label: t('status.ongoing') },
-          { value: 'completed', label: t('status.completed') },
-        ]}
-        value={answers.completionStatus}
-        onChange={(value) =>
-          set('completionStatus', value === 'completed' ? 'completed' : 'ongoing')
-        }
-        descriptionId="story-status-hint"
-        description={t('status.hint')}
-      />
+    <FormSection legend={t('settingsNav.comments')}>
       <CommentAudienceField answers={answers} set={set} />
       {/* CALM-8: with Nobody there is nothing to pause (the handover's Step 4, point 4). */}
       {answers.commentsEnabled && (
