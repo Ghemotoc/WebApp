@@ -14,7 +14,6 @@ import { useTranslation } from 'react-i18next';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { CrossIcon } from '@/components/icons/CrossIcon';
-import { SearchInput } from '@/components/ui/SearchInput';
 import { withCountry, withoutCountry } from '@/features/country-block/lib/hiddenCountries';
 import { countryName } from '@/features/discovery/lib/countryNames';
 import { MAXIMUM_SET_IN_COUNTRIES } from '@/schemas/story';
@@ -96,6 +95,30 @@ function useSetInTyping({
 }
 
 /**
+ * The chosen countries as chips, inside the field; nothing while none is chosen.
+ *
+ * @returns the list, or null
+ */
+function SetInChips({
+  countries,
+  onChange,
+}: Pick<SetInCountriesFieldProps, 'countries' | 'onChange'>) {
+  const { t } = useTranslation('writing');
+  if (countries.length === 0) return null;
+  return (
+    <ul aria-label={t('setIn.groupLabel')} className="m-0 flex list-none flex-wrap gap-2 p-0">
+      {countries.map((code) => (
+        <SetInChip
+          key={code}
+          code={code}
+          onRemove={() => onChange(withoutCountry(countries, code))}
+        />
+      ))}
+    </ul>
+  );
+}
+
+/**
  * Renders the label, the chips, the search field and the hint.
  *
  * @returns the field
@@ -117,34 +140,28 @@ export function SetInCountriesField({
     : t('setIn.hint', { count: countries.length, max: MAXIMUM_SET_IN_COUNTRIES });
   return (
     <div className="flex flex-col gap-3">
-      {/* The visible label; SearchInput carries the same words as the field's own label. */}
-      <span aria-hidden="true" className="type-body font-semibold text-ink">
-        {t('setIn.label')}
-      </span>
-      {countries.length > 0 && (
-        <ul aria-label={t('setIn.groupLabel')} className="m-0 flex list-none flex-wrap gap-2 p-0">
-          {countries.map((code) => (
-            <SetInChip
-              key={code}
-              code={code}
-              onRemove={() => onChange(withoutCountry(countries, code))}
-            />
-          ))}
-        </ul>
-      )}
-      <SearchInput
-        id={fieldId}
-        label={t('setIn.label')}
-        placeholder={t('setIn.search')}
-        list={listId}
-        value={typing.typed}
-        disabled={isFull}
-        autoComplete="off"
-        aria-describedby={`${fieldId}-hint`}
-        aria-invalid={errorMessage === undefined ? undefined : true}
-        onChange={typing.handleChange}
-        onKeyDown={typing.handleKeyDown}
-      />
+      <label htmlFor={fieldId} className="type-label font-semibold text-ink-heading">
+        {t('setIn.label')}{' '}
+        <span className="type-meta font-normal text-ink-muted">{t('newStory.optional')}</span>
+      </label>
+      {/* Board D07: the chosen countries sit inside the field, before the place to type. */}
+      <div className="flex min-h-12 flex-wrap items-center gap-2 rounded-field border border-control-border bg-field p-2 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--focus-ring)">
+        <SetInChips countries={countries} onChange={onChange} />
+        <input
+          id={fieldId}
+          type="text"
+          placeholder={t('setIn.search')}
+          list={listId}
+          value={typing.typed}
+          disabled={isFull}
+          autoComplete="off"
+          aria-describedby={`${fieldId}-hint`}
+          aria-invalid={errorMessage === undefined ? undefined : true}
+          onChange={typing.handleChange}
+          onKeyDown={typing.handleKeyDown}
+          className="h-10 min-w-[160px] flex-1 border-0 bg-transparent px-3 font-body type-body text-ink outline-none placeholder:text-ink-muted"
+        />
+      </div>
       <datalist id={listId}>
         {choices.map((choice) => (
           <option key={choice.code} value={choice.name} />

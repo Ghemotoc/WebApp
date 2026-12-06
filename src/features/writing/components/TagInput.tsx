@@ -166,8 +166,9 @@ export function TagInput({ tags, onChange, errorMessage }: TagInputProps) {
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="type-body font-semibold text-ink">
-        {t('newStory.tags')}
+      <label htmlFor={id} className="type-label font-semibold text-ink-heading">
+        {t('newStory.tags')}{' '}
+        <span className="type-meta font-normal text-ink-muted">{t('newStory.optional')}</span>
       </label>
       <div className="flex min-h-12 flex-wrap items-center gap-2 rounded-field border border-control-border bg-field p-2">
         {tags.map((tag) => (
