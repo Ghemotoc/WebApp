@@ -36,6 +36,7 @@ import { breakPoemStanza, indentPoemLine } from '../lib/poemCommands';
 import { setPlayBlockKind, type PlayBlockKind } from '../lib/playCommands';
 
 import { ChapterInsertControls } from './ChapterInsertControls';
+import { HistoryButton } from './HistoryButton';
 import {
   AlignCentreIcon,
   AlignLeftIcon,
@@ -87,6 +88,8 @@ export interface EditorToolbarProps {
   chapterId: string;
   /** Opens the chapter's plan as a sheet; the button shows below 1024 px only. */
   onOpenPlan: () => void;
+  /** Opens History, the chapter's earlier versions (board D20, NEWLOOK-7b). */
+  onOpenHistory: () => void;
   /** The kind of play block the caret is in, or null when the chapter isn't a play (LAYOUTS-2). */
   playKind: PlayBlockKind | null;
   /** True when the chapter's layout is Play: the bar shows the play's buttons. */
@@ -386,6 +389,8 @@ export function EditorToolbar(props: EditorToolbarProps) {
       {!isPlay && poemAlignment === null && (
         <ChapterInsertControls editor={editor} chapterId={chapterId} />
       )}
+      {/* History at the end of the bar, after a thin line (boards D05 and D20). */}
+      <HistoryButton isPressed={false} onClick={props.onOpenHistory} />
       {/* The plan: beside the paper from 1024 px, a sheet below (board D05, tablets and phones). */}
       <ToolButton label={t('toolbar.plan')} onClick={onOpenPlan} className="lg:hidden">
         <ActionIcon name="list" size={20} />

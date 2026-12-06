@@ -1803,6 +1803,28 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   }
 }
 
+/* History's comparison (board D20, NEWLOOK-7b): the same paper type, paragraphs as the editor
+   spaces them; the words only the earlier version has are struck through in the meta colour, and
+   the words only the text of now has are underlined in the heading colour. The legend in the
+   paper's foot ("Added", "Removed") uses the same marks, and the words themselves stay in the
+   page for screen readers, inside <del> and <ins>. */
+.tmc-chapter-text--history > * + * {
+  margin-top: 20px;
+}
+.tmc-chapter-text--history > p {
+  max-width: 62ch;
+  white-space: pre-line;
+}
+.tmc-history-removed {
+  color: var(--color-ink-muted);
+  text-decoration: line-through;
+}
+.tmc-history-added {
+  color: var(--color-ink-heading);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 /* The chapter reader's text (story S1-E4-01a; board 3.5): Inter 19 px with 1.7 line height and
    24 px between paragraphs. The editor and its preview keep the smaller sizes above. */
 /* The reader's own settings (S1-E4-02) arrive as variables from useReadingLook; without them the

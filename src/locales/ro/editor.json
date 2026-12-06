@@ -500,5 +500,55 @@
     "words_few": "{{formatted}} cuvinte",
     "words_other": "{{formatted}} de cuvinte"
   },
-  "addChapter_poem": "Adaugă o poezie"
+  "addChapter_poem": "Adaugă o poezie",
+  "history": {
+    "button": "Istoric",
+    "versionsHeading": "Versiuni",
+    "now": "Acum",
+    "nowLine": "Ciornă · {{words}}",
+    "reasons": {
+      "autosave": "Salvare automată",
+      "published": "Publicat",
+      "edited": "Actualizat",
+      "restored": "Restaurat"
+    },
+    "kept": "Păstrate 90 de zile.",
+    "loading": "Se încarcă versiunile…",
+    "failed": "Versiunile nu s-au putut încărca. Încearcă din nou peste puțin timp.",
+    "empty": "Nicio versiune anterioară încă. Cât scrii, o versiune se păstrează la fiecare 10 minute.",
+    "describe": {
+      "publishedUntil": "Publicat · ce au citit cititorii până {{day}}",
+      "publishedNow": "Publicat · ce citesc cititorii acum",
+      "editedUntil": "Actualizat · ce au citit cititorii până {{day}}",
+      "editedNow": "Actualizat · ce citesc cititorii acum",
+      "autosave": "Salvare automată · ciorna așa cum era atunci",
+      "restored": "Restaurat · o versiune adusă înapoi",
+      "publishedLast": "Publicat · ultimul text pe care l-au citit cititorii",
+      "editedLast": "Actualizat · ultimul text pe care l-au citit cititorii"
+    },
+    "nowBox": "Textul așa cum este acum. Alege o versiune cu care să-l compari.",
+    "showOnly": "Arată doar această versiune",
+    "restore": "Restaurează această versiune",
+    "copy": "Copiază textul",
+    "copied": "Copiat.",
+    "copyFailed": "Nu s-a putut copia. Pornește „Arată doar această versiune”, apoi selectează textul și copiază-l.",
+    "restoreNote": "Textul de acum rămâne ca versiune, așa că nu se pierde nimic. Cititorii văd o versiune restaurată doar după Publică.",
+    "restoredNotice": "Versiunea din {{moment}} este din nou în ciornă. Cititorii o văd după Publică.",
+    "problems": {
+      "conflict": "Capitolul s-a schimbat pe alt dispozitiv. Întoarce-te la scris ca să-l vezi, apoi încearcă din nou.",
+      "notActive": "Contul nu poate salva capitole încă.",
+      "notFound": "Versiunea nu mai există. Versiunile se păstrează 90 de zile.",
+      "notSaved": "Ultimele cuvinte nu sunt salvate încă. Încearcă din nou când ciorna arată Salvat.",
+      "failed": "Versiunea nu s-a putut restaura. Încearcă din nou peste puțin timp."
+    },
+    "barMeta": "{{heading}} · comparat cu {{moment}}",
+    "barMetaNow": "{{heading}} · Istoric",
+    "backToWriting": "Înapoi la scris",
+    "added": "Adăugat",
+    "removed": "Șters",
+    "comparing": "Comparăm {{moment}} cu Acum",
+    "textLoading": "Se încarcă versiunea…",
+    "textFailed": "Versiunea nu s-a putut încărca. Încearcă din nou peste puțin timp.",
+    "paperLabel": "Textul capitolului comparat"
+  }
 }

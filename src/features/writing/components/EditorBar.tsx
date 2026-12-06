@@ -11,6 +11,8 @@
  * page's one raspberry button. Schedule opens the publish dialog on Later (board D06).
  * Below 1024 px it is header A and the only bar on the screen (no tab bar): Back, "Chapter 16"
  * with "Saved · 240 words", and Publish.
+ * In History (board D20) the bar keeps the way back to the story and reads "Chapter 4 · comparing
+ * with Yesterday, 21:40", with only the quiet "Back to writing" at the right.
  * Who uses it: ChapterEditorPage. What it calls: SaveWord, CompactSegments and
  * usePageOwnsEveryHeader (so the website's top bar steps aside); the buttons call back to the page.
  */
@@ -53,6 +55,9 @@ export interface EditorBarProps {
   /** Opens the publish dialog on Later (board D06). */
   onSchedule: () => void;
   onPublish: () => void;
+  /** In History (board D20): the moment compared with Now (null with Now picked) and the way
+   *  back; null while writing. */
+  history: { comparingWith: string | null; onBack: () => void } | null;
 }
 
 /** The layouts in the board's order: Prose, Poem, Play. */
@@ -101,9 +106,23 @@ function BackToStory(props: { storySlug: string; storyTitle: string; storyLangua
   );
 }
 
+/** In History: "Chapter 4 · comparing with Yesterday, 21:40" (board D20). */
+function HistoryMetaLine(props: EditorBarProps) {
+  const { t } = useEditorTranslation();
+  const comparingWith = props.history?.comparingWith ?? null;
+  return (
+    <p className="m-0 max-w-none min-w-0 truncate type-meta text-ink-muted">
+      {comparingWith === null
+        ? t('history.barMetaNow', { heading: props.chapterHeading })
+        : t('history.barMeta', { heading: props.chapterHeading, moment: comparingWith })}
+    </p>
+  );
+}
+
 /** "Chapter 4 · Draft · Saved": the chapter, its state and the save (board D05). */
 function ChapterMetaLine(props: EditorBarProps) {
   const { t } = useEditorTranslation();
+  if (props.history !== null) return <HistoryMetaLine {...props} />;
   const hasSaveWord = props.saveState.kind !== 'idle';
   return (
     <p className="m-0 max-w-none min-w-0 truncate type-meta text-ink-muted">
@@ -136,9 +155,24 @@ function BarLayoutChoice({ layout }: { layout: ChapterLayoutState }) {
   );
 }
 
+/** In History the bar's one button: the quiet "Back to writing" (board D20). */
+function BackToWriting({ onBack, className }: { onBack: () => void; className?: string }) {
+  const { t } = useEditorTranslation();
+  return (
+    <button
+      type="button"
+      onClick={onBack}
+      className={buttonClassName({ variant: 'secondary' }, className)}
+    >
+      {t('history.backToWriting')}
+    </button>
+  );
+}
+
 /** The buttons at the right end: Focus mode, Compare, Preview, Schedule and Publish chapter. */
 function BarActions(props: EditorBarProps) {
   const { t } = useEditorTranslation();
+  if (props.history !== null) return <BackToWriting onBack={props.history.onBack} />;
   return (
     <div className="flex shrink-0 items-center gap-4">
       <button
@@ -195,7 +229,7 @@ function WideBar(props: EditorBarProps) {
       />
       <ChapterMetaLine {...props} />
       <span className="flex-1" />
-      <BarLayoutChoice layout={props.layout} />
+      {props.history === null && <BarLayoutChoice layout={props.layout} />}
       <BarActions {...props} />
     </nav>
   );
@@ -222,13 +256,17 @@ function NarrowBar(props: EditorBarProps) {
           <SaveAndWords saveState={props.saveState} wordCount={props.wordCount} />
         </span>
       </p>
-      <button
-        type="button"
-        onClick={props.onPublish}
-        className={buttonClassName({}, 'h-10 shrink-0')}
-      >
-        {t('bar.publish')}
-      </button>
+      {props.history === null ? (
+        <button
+          type="button"
+          onClick={props.onPublish}
+          className={buttonClassName({}, 'h-10 shrink-0')}
+        >
+          {t('bar.publish')}
+        </button>
+      ) : (
+        <BackToWriting onBack={props.history.onBack} className="h-10 shrink-0" />
+      )}
     </nav>
   );
 }

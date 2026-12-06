@@ -333,7 +333,7 @@ function conflictResult(answer: SaveDraftAnswer): SaveDraftResult {
  * @returns the result
  * Errors: throws on anything else.
  */
-function toSaveDraftResult(data: unknown): SaveDraftResult {
+export function toSaveDraftResult(data: unknown): SaveDraftResult {
   const answer = (data ?? {}) as SaveDraftAnswer;
   switch (answer.status) {
     case 'saved':

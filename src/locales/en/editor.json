@@ -500,5 +500,55 @@
     "words_few": "{{formatted}} words",
     "words_other": "{{formatted}} words"
   },
-  "addChapter_poem": "Add poem"
+  "addChapter_poem": "Add poem",
+  "history": {
+    "button": "History",
+    "versionsHeading": "Versions",
+    "now": "Now",
+    "nowLine": "Draft · {{words}}",
+    "reasons": {
+      "autosave": "Autosave",
+      "published": "Published",
+      "edited": "Updated",
+      "restored": "Restored"
+    },
+    "kept": "Kept for 90 days.",
+    "loading": "Loading the versions…",
+    "failed": "The versions couldn’t load. Try again in a moment.",
+    "empty": "No earlier versions yet. While you write, a version is kept every 10 minutes.",
+    "describe": {
+      "publishedUntil": "Published · what readers saw until {{day}}",
+      "publishedNow": "Published · what readers see now",
+      "editedUntil": "Updated · what readers saw until {{day}}",
+      "editedNow": "Updated · what readers see now",
+      "autosave": "Autosave · the draft as it stood then",
+      "restored": "Restored · a version brought back",
+      "publishedLast": "Published · the last text readers saw",
+      "editedLast": "Updated · the last text readers saw"
+    },
+    "nowBox": "The text as it is now. Pick a version to compare it with.",
+    "showOnly": "Show this version only",
+    "restore": "Restore this version",
+    "copy": "Copy its text",
+    "copied": "Copied.",
+    "copyFailed": "Couldn’t copy. Turn on “Show this version only”, then select the text and copy it.",
+    "restoreNote": "Now stays as a version, so nothing is lost. Readers see a restored version only after Publish.",
+    "restoredNotice": "The version from {{moment}} is back in the draft. Readers see it after Publish.",
+    "problems": {
+      "conflict": "This chapter changed on another device. Go back to writing to see it, then try again.",
+      "notActive": "This account can’t save chapters yet.",
+      "notFound": "This version is gone. Versions are kept for 90 days.",
+      "notSaved": "The latest words aren’t saved yet. Try again once the draft says Saved.",
+      "failed": "The version couldn’t be restored. Try again in a moment."
+    },
+    "barMeta": "{{heading}} · comparing with {{moment}}",
+    "barMetaNow": "{{heading}} · History",
+    "backToWriting": "Back to writing",
+    "added": "Added",
+    "removed": "Removed",
+    "comparing": "Comparing {{moment}} with Now",
+    "textLoading": "Loading the version…",
+    "textFailed": "This version couldn’t load. Try again in a moment.",
+    "paperLabel": "Chapter text compared"
+  }
 }

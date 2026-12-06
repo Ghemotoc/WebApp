@@ -248,7 +248,7 @@ function useConflictExits(context: AutosaveContext, save: () => Promise<void>) {
  * Runs the autosave.
  *
  * @returns state; markChanged (on every edit, saves after the pause); saveNow (on blur); isAllSaved (asked before
- *   publishing); keepMine and acceptOther (the two ways out of a conflict)
+ *   publishing); readVersion (History's restore); keepMine and acceptOther (the two ways out of a conflict)
  */
 export function useAutosave(options: AutosaveOptions) {
   const { chapterCode, isOnline = true } = options;
@@ -297,5 +297,12 @@ export function useAutosave(options: AutosaveOptions) {
     [],
   );
 
-  return { state: shownState, markChanged, saveNow: save, isAllSaved, ...exits };
+  /** The draft_version the text on screen is based on, for History's restore (NEWLOOK-7b). */
+  const readVersion = useCallback(
+    () => refs.version.current,
+    // The refs never change identity.
+    [],
+  );
+
+  return { state: shownState, markChanged, saveNow: save, isAllSaved, readVersion, ...exits };
 }

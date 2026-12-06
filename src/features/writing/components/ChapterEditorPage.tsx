@@ -50,6 +50,7 @@ import { useChapterDraft } from '../hooks/useChapterDraft';
 import { useChapterKind, type ChapterKindState } from '../hooks/useChapterKind';
 import { useChapterLayout } from '../hooks/useChapterLayout';
 import { useChapterEditor } from '../hooks/useChapterEditor';
+import { useEditorHistory } from '../hooks/useEditorHistory';
 import { useChapterPublishing } from '../hooks/useChapterPublishing';
 import { useDeviceDraft } from '../hooks/useDeviceDraft';
 import { useFootnoteEditing } from '../hooks/useFootnoteEditing';
@@ -61,6 +62,7 @@ import { useRememberedCaret } from '../hooks/useRememberedCaret';
 import type { DeviceDraft } from '../lib/draftStore';
 import { useEditorTranslation } from '../registerEditorTranslations';
 
+import { ChapterHistoryView } from './ChapterHistoryView';
 import { ChapterPreviewDialog } from './ChapterPreviewDialog';
 import { CompareVersionsDialog } from './CompareVersionsDialog';
 import { useIsWideEditor } from '../hooks/useIsWideEditor';
@@ -134,6 +136,14 @@ function editorStartFor(chapter: MyChapter, deviceDraft: DeviceDraft | null): Ed
   };
 }
 
+/** Saved text that replaces what is on screen, with the draft's version and word count. */
+interface ReplacingText {
+  title: string;
+  body: string;
+  wordCount: number;
+  version: number;
+}
+
 /** The loaded editor's state: the title, the word count, the TipTap editor and the autosave. */
 function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
   const { t } = useEditorTranslation();
@@ -181,12 +191,13 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
     setTitle(value);
     autosave.markChanged();
   }
-  /** "Keep the other version": its title and text replace what is on screen. */
-  function loadOther(other: MyChapter) {
-    setTitle(other.draftTitle);
-    editing.loadBody(other.draftBody);
-    setWordCount(other.wordCount);
-    autosave.acceptOther(other.draftVersion);
+  /** Text the server already has replaces what is on screen: "Keep the other version" after a
+   *  conflict, and History's restore (board D20). */
+  function replaceText(saved: ReplacingText) {
+    setTitle(saved.title);
+    editing.loadBody(saved.body);
+    setWordCount(saved.wordCount);
+    autosave.acceptOther(saved.version);
   }
   return {
     title,
@@ -195,7 +206,7 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
     characterCount,
     autosave,
     editing,
-    loadOther,
+    replaceText,
     layout,
     kind,
     footnotes,
@@ -220,7 +231,12 @@ function useConflictChoices(loaded: ReturnType<typeof useLoadedEditor>) {
     },
     keepOther: (other: MyChapter) => {
       setComparing(false);
-      loaded.loadOther(other);
+      loaded.replaceText({
+        title: other.draftTitle,
+        body: other.draftBody,
+        wordCount: other.wordCount,
+        version: other.draftVersion,
+      });
     },
   };
 }
@@ -308,12 +324,15 @@ function LayoutPanel({ loaded }: { loaded: ReturnType<typeof useLoadedEditor> })
 function AboveThePaper(props: {
   loaded: ReturnType<typeof useLoadedEditor>;
   conflict: ReturnType<typeof useConflictChoices>;
+  /** "The version from Yesterday, 21:40 is back in the draft" after History's restore. */
+  restoredNotice: string | null;
 }) {
   const { t } = useEditorTranslation();
   const { autosave, layout } = props.loaded;
   return (
     <>
       <SaveStatus state={autosave.state} />
+      {props.restoredNotice !== null && <Notice tone="success">{props.restoredNotice}</Notice>}
       {/* A refused save tries again every 10 seconds; Retry saves at once (design books item 13). */}
       {autosave.state.kind === 'failed' && (
         <ButtonRow>
@@ -344,6 +363,7 @@ function PaperToolbar(props: {
   chapter: MyChapter;
   loaded: ReturnType<typeof useLoadedEditor>;
   onOpenPlan: () => void;
+  onOpenHistory: () => void;
 }) {
   const { chapter, loaded } = props;
   const editor = loaded.editing.editor;
@@ -356,6 +376,7 @@ function PaperToolbar(props: {
       isFootnoteOpen={loaded.footnotes.openNote !== null}
       chapterId={chapter.id}
       onOpenPlan={props.onOpenPlan}
+      onOpenHistory={props.onOpenHistory}
       isPlay={loaded.layout.layout === 'play'}
       playKind={loaded.playCaret.kind}
       poemAlignment={loaded.layout.layout === 'poem' ? loaded.poemAlignment : null}
@@ -372,6 +393,8 @@ function PaperColumn(props: {
   loaded: ReturnType<typeof useLoadedEditor>;
   conflict: ReturnType<typeof useConflictChoices>;
   onOpenPlan: () => void;
+  onOpenHistory: () => void;
+  restoredNotice: string | null;
   /** The story's language, which the title and the text are written in (RTL-1). */
   language: string;
 }) {
@@ -380,7 +403,11 @@ function PaperColumn(props: {
   const isWide = useIsWideEditor();
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      <AboveThePaper loaded={loaded} conflict={props.conflict} />
+      <AboveThePaper
+        loaded={loaded}
+        conflict={props.conflict}
+        restoredNotice={props.restoredNotice}
+      />
       <EditorPaper
         chapterId={chapter.id}
         title={loaded.title}
@@ -391,7 +418,14 @@ function PaperColumn(props: {
         kind={loaded.kind}
         poemAlignment={loaded.poemAlignment.alignment}
         wordCount={loaded.wordCount}
-        toolbar={<PaperToolbar chapter={chapter} loaded={loaded} onOpenPlan={props.onOpenPlan} />}
+        toolbar={
+          <PaperToolbar
+            chapter={chapter}
+            loaded={loaded}
+            onOpenPlan={props.onOpenPlan}
+            onOpenHistory={props.onOpenHistory}
+          />
+        }
         hasChoices={!isWide}
         footnotes={loaded.footnotes}
         playCaret={loaded.playCaret}
@@ -608,6 +642,77 @@ function SideColumns(props: {
   );
 }
 
+/** The editor's history (board D20), wired to the loaded editor's text and save. */
+function useLoadedHistory(chapter: MyChapter, loaded: ReturnType<typeof useLoadedEditor>) {
+  return useEditorHistory({
+    chapterCode: chapter.code,
+    readBody: loaded.editing.readBody,
+    saveNow: loaded.autosave.saveNow,
+    isAllSaved: loaded.autosave.isAllSaved,
+    readVersion: loaded.autosave.readVersion,
+    applyRestored: loaded.replaceText,
+  });
+}
+
+/** Everything the three columns read. */
+interface EditorColumnsProps {
+  chapter: MyChapter;
+  story: MyStory | null;
+  heading: string;
+  loaded: ReturnType<typeof useLoadedEditor>;
+  conflict: ReturnType<typeof useConflictChoices>;
+  panels: ReturnType<typeof usePanels>;
+  publishing: ReturnType<typeof useChapterPublishing>;
+  unit: ChapterUnit;
+  editorHistory: ReturnType<typeof useLoadedHistory>;
+  language: string;
+}
+
+/**
+ * The three columns: the chapters, the paper and the settings; or History (board D20) in the
+ * same columns. The editor stays on the page while History shows, hidden, so going back finds
+ * the text and the caret as they were.
+ */
+function EditorColumns(props: EditorColumnsProps) {
+  const { chapter, loaded, panels, editorHistory } = props;
+  const history = editorHistory.history;
+  const sides = { ...props };
+  return (
+    <>
+      {history.isOpen && (
+        <ChapterHistoryView
+          history={history}
+          nowTitle={loaded.title}
+          nowText={editorHistory.nowText}
+          wordCount={loaded.wordCount}
+          language={props.language}
+          isPublished={props.publishing.state.status === 'published'}
+          isRestoring={editorHistory.restoring.isRestoring}
+          restoreProblem={editorHistory.restoring.problem}
+          onRestore={editorHistory.restoring.restore}
+          columnClassName={columnClasses.all}
+        />
+      )}
+      <div
+        hidden={history.isOpen}
+        className={panels.isFocusMode ? columnClasses.focus : columnClasses.all}
+      >
+        <SideColumns side="left" {...sides} />
+        <PaperColumn
+          chapter={chapter}
+          loaded={loaded}
+          conflict={props.conflict}
+          onOpenPlan={() => panels.setPlanSheetOpen(true)}
+          onOpenHistory={editorHistory.openHistory}
+          restoredNotice={editorHistory.restoredNotice}
+          language={props.language}
+        />
+        <SideColumns side="right" {...sides} />
+      </div>
+    </>
+  );
+}
+
 /**
  * The editor itself, once the chapter is loaded: the bar, the three columns and the sheets.
  */
@@ -617,13 +722,14 @@ function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorSta
   const publishing = useChapterPublishing(chapter, loaded.autosave);
   const panels = usePanels();
   const story = useStoryOfChapter(chapter);
+  const editorHistory = useLoadedHistory(chapter, loaded);
   // The story's language, which its words are written in (the reader's default until it loads).
   const storyLanguage = story?.languageCode ?? 'ro';
   // A book of poems calls its parts poems (board D15); the rest call them chapters.
   const unit = chapterUnitOf(story?.categorySlug ?? '');
   // "Chapter 3", "Poem 7", or "Prologue" for a prologue (CHAPTER-KINDS).
   const heading = useKindHeading(loaded.kind, unit);
-  const sides = { chapter, story, heading, loaded, panels, publishing, unit };
+  const columns = { chapter, story, heading, loaded, conflict, panels, publishing, unit };
   return (
     <>
       <EditorDocumentTitle chapter={chapter} title={loaded.title} heading={heading} />
@@ -643,20 +749,15 @@ function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorSta
         onPreview={() => panels.setPreviewOpen(true)}
         onSchedule={() => panels.openPublish(true)}
         onPublish={() => panels.openPublish(false)}
+        history={
+          editorHistory.history.isOpen
+            ? { comparingWith: editorHistory.comparingWith, onBack: editorHistory.history.close }
+            : null
+        }
       />
       {/* Below 1024 px the formatting bar floats at the bottom, so the page keeps room for it. */}
       <div className="px-3 pt-3 pb-20 sm:px-6 lg:px-8 lg:pt-6 lg:pb-8">
-        <div className={panels.isFocusMode ? columnClasses.focus : columnClasses.all}>
-          <SideColumns side="left" {...sides} />
-          <PaperColumn
-            chapter={chapter}
-            loaded={loaded}
-            conflict={conflict}
-            onOpenPlan={() => panels.setPlanSheetOpen(true)}
-            language={storyLanguage}
-          />
-          <SideColumns side="right" {...sides} />
-        </div>
+        <EditorColumns {...columns} editorHistory={editorHistory} language={storyLanguage} />
       </div>
       <EditorSheets
         chapter={chapter}

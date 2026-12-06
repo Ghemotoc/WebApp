@@ -1575,6 +1575,12 @@ back online, or the editor opens with a device copy → that copy is sent at onc
 the server has the text → the device copy is forgotten
 a conflict → "Keep this version" (save over the server's version) or "Compare versions"
   (CompareVersionsDialog: both side by side; "Keep this one" on the other loads it)
+History (NEWLOOK-7b, board D20) → the bar's History button → useEditorHistory saves first, then
+  useChapterHistory reads my_chapter_versions() (the writer's own, 90 days) and the chosen
+  chapter_revisions row; ChapterHistoryView draws the versions, the word compare
+  (lib/wordDiff.ts) and the box; Restore → restore_chapter_version() keeps the draft as an
+  autosave and puts the version back; the trigger keep_chapter_autosave() keeps a version at
+  most every 10 minutes of the writer's own saves; purge_old_chapter_autosaves() nightly
 paste → TipTap's transformPastedHTML → lib/pasteCleaning.ts (Word lists, Docs wrappers,
   headings snapped, scripts and pictures out; in a Poem chapter each line's leading tabs and
   em spaces become indent steps through lib/leadingIndent.ts) → the editor's schema → Markdown

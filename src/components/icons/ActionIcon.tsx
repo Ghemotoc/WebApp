@@ -21,7 +21,8 @@
  * and Story Atlas's Delete on a note (bin, user stories bundle 6, board E31); and the Marketing
  * page's Download PNG and Download SVG (download, board E32); and the series label on Story Atlas
  * lists (books, PREMIUM-2b, board E42); and the missing parts of a classic (missing, boards B21
- * and B22); and the story lists' "Filter and sort" (filter, NEWLOOK-4b).
+ * and B22); and the story lists' "Filter and sort" (filter, NEWLOOK-4b); and the chapter editor's
+ * History and "Copy its text" (history, copy, board D20, NEWLOOK-7b).
  */
 import type { SVGProps } from 'react';
 
@@ -179,6 +180,8 @@ const drawings = {
   ),
   // A recent search: a clock with an arrow turning back (board A07, NEWLOOK-4c).
   history: <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2" />,
+  // Copy: two squares, one over the other (History's "Copy its text", board D20, NEWLOOK-7b).
+  copy: <path d="M8 8h12v12H8zM16 8V4H4v12h4" />,
   // Likes: a heart.
   heart: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />,
   // Email: an envelope.
