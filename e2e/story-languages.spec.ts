@@ -177,15 +177,23 @@ test.describe('one story in several languages (TRANSLATE-1b)', () => {
     ).toBeVisible();
     // Something else moves the page right after the place is brought back (on a slow runner the
     // rest of the page can still be drawing): the reader must still end up on the paragraph.
+    // The knock comes on the first frame the Romanian paragraph is on the page, while the
+    // restore is still holding it. (Waiting for a scroll event instead was flaky: when the
+    // English page already sat where the Romanian paragraph goes, the restore never scrolled,
+    // and a later scroll knocked the page to the top after the restore had finished. CI,
+    // 6 Dec 2026.)
     await page.evaluate((romanianAddress) => {
-      function knockToTop() {
-        // Only once the Romanian page is scrolling down to the paragraph (the list opening may
-        // scroll the English page first, and the new page may start at the top).
-        if (window.location.pathname !== romanianAddress || window.scrollY === 0) return;
-        window.removeEventListener('scroll', knockToTop);
+      function knockOnceRomanianIsDrawn() {
+        const isRomanianDrawn =
+          window.location.pathname === romanianAddress &&
+          document.querySelector('.tmc-chapter-text[lang="ro"] [data-block="8"]') !== null;
+        if (!isRomanianDrawn) {
+          requestAnimationFrame(knockOnceRomanianIsDrawn);
+          return;
+        }
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
-      window.addEventListener('scroll', knockToTop);
+      requestAnimationFrame(knockOnceRomanianIsDrawn);
     }, `/s/${slug}/langro02`);
     await list.getByRole('link', { name: /Română/ }).click();
     await expect(page).toHaveURL(`/s/${slug}/langro02`);
