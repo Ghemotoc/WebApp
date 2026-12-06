@@ -403,8 +403,7 @@
     "title": "Contents",
     "close": "Close contents",
     "youAreHere": "You are here",
-    "loading": "Loading the chapters…",
-    "row": "{{number}}. {{title}}"
+    "loading": "Loading the chapters…"
   },
   "footnote": {
     "label": "Footnote {{number}}",

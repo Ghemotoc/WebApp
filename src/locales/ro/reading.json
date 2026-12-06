@@ -403,8 +403,7 @@
     "title": "Cuprins",
     "close": "Închide cuprinsul",
     "youAreHere": "Ești aici",
-    "loading": "Se încarcă capitolele…",
-    "row": "{{number}}. {{title}}"
+    "loading": "Se încarcă capitolele…"
   },
   "footnote": {
     "label": "Nota de subsol {{number}}",

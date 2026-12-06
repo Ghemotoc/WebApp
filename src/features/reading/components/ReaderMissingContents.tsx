@@ -6,7 +6,7 @@
  * parts in the work's order: each part in the library a link (the one being read marked with
  * aria-current and "You are here"), each missing one greyed out and opening nothing, three or more
  * in a row folded into one row with "Show N". 60 parts load at a time, with "Show the next 60".
- * The list scrolls inside the panel, like the plain chapter list.
+ * The list shows whole in the panel column and scrolls inside the bottom sheet, like the plain list.
  * Who uses it: ChapterContentsPlace. What it calls: useMissingContents and MissingPartRows.
  */
 import type { RefObject } from 'react';
@@ -19,7 +19,7 @@ import type { StoryPageChapter } from '../api/storyPage';
 import { useMissingContents } from '../hooks/useMissingContents';
 import { partsPerLoad } from '../lib/missingParts';
 
-import { ContentsRow } from './ChapterContentsPlace';
+import { ContentsRow, type ContentsRowReader } from './ChapterContentsPlace';
 import { MissingPartRow, MissingPartsSwitch, MissingRunRow } from './MissingPartRows';
 
 /** What the list needs. */
@@ -31,10 +31,44 @@ interface ReaderMissingContentsProps {
   missing: MissingPart[];
   storySlug: string;
   currentCode: string;
+  /** The reader's place and each chapter's state, for the ticks and the percentage. */
+  reader: ContentsRowReader;
+  /** The list's classes: whole in the panel column, scrolling in the sheet. */
+  listClassName: string;
 }
 
 /** A chapter's position in the story: its number among the chapters shown. */
 const positionOf = (chapter: StoryPageChapter) => chapter.number;
+
+/**
+ * The line under the list: "Parts 1 to 60 of 495" and "Show the next 60" while there are more.
+ *
+ * @returns the row
+ */
+function MissingContentsFooter(props: {
+  partsShown: number;
+  partCount: number;
+  hasMore: boolean;
+  onShowNext: () => void;
+}) {
+  const { t } = useTranslation('reading');
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <p className="m-0 type-meta text-ink-muted">
+        {t('missingParts.listRange', { shown: props.partsShown, count: props.partCount })}
+      </p>
+      {props.hasMore && (
+        <button
+          type="button"
+          onClick={props.onShowNext}
+          className={buttonClassName({ variant: 'secondary', size: 'sm' })}
+        >
+          {t('missingParts.showNext', { count: partsPerLoad })}
+        </button>
+      )}
+    </div>
+  );
+}
 
 /**
  * Renders the summary, the switch and the list.
@@ -47,6 +81,8 @@ export function ReaderMissingContents({
   missing,
   storySlug,
   currentCode,
+  reader,
+  listClassName,
 }: ReaderMissingContentsProps) {
   const { t } = useTranslation('reading');
   const contents = useMissingContents(chapters, positionOf, missing);
@@ -57,7 +93,7 @@ export function ReaderMissingContents({
         {t('missingParts.readerSummary', { have: chapters.length, count: workSize })}
       </p>
       <MissingPartsSwitch isOn={contents.isShowingMissing} onToggle={contents.toggleMissing} />
-      <ol ref={listRef} className="m-0 flex max-h-[60dvh] list-none flex-col overflow-y-auto p-0">
+      <ol ref={listRef} className={listClassName}>
         {contents.rows.map((row) => {
           // Step 1: a part in the library, as in the plain list.
           if (row.type === 'chapter') {
@@ -67,6 +103,8 @@ export function ReaderMissingContents({
                 chapter={row.chapter}
                 storySlug={storySlug}
                 isCurrent={row.chapter.code === currentCode}
+                reader={reader}
+                number={row.partNumber}
               />
             );
           }
@@ -83,20 +121,12 @@ export function ReaderMissingContents({
           );
         })}
       </ol>
-      <div className="flex flex-wrap items-center gap-4">
-        <p className="m-0 type-meta text-ink-muted">
-          {t('missingParts.listRange', { shown: contents.partsShown, count: contents.partCount })}
-        </p>
-        {contents.hasMore && (
-          <button
-            type="button"
-            onClick={contents.showNext}
-            className={buttonClassName({ variant: 'secondary', size: 'sm' })}
-          >
-            {t('missingParts.showNext', { count: partsPerLoad })}
-          </button>
-        )}
-      </div>
+      <MissingContentsFooter
+        partsShown={contents.partsShown}
+        partCount={contents.partCount}
+        hasMore={contents.hasMore}
+        onShowNext={contents.showNext}
+      />
     </>
   );
 }

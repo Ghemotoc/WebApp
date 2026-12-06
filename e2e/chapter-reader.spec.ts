@@ -226,7 +226,8 @@ test.describe('chapter reader (S1-E4-01a)', () => {
     await expect(contents).toHaveAttribute('aria-expanded', 'true');
     // The two published chapters, not the draft between them; this one is marked in words.
     await expect(panel.getByRole('link')).toHaveCount(2);
-    const current = panel.getByRole('link', { name: /2\. Vântul de miercuri/ });
+    // The number has its own column (board B22), so the link is named by the title.
+    const current = panel.getByRole('link', { name: /Vântul de miercuri/ });
     await expect(current).toHaveAttribute('aria-current', 'page');
     await expect(current).toContainText('You are here');
     // Aa takes its place: one panel at a time.

@@ -76,7 +76,9 @@ export function SavedPlaceOffer({
       className="mb-6 flex items-center gap-3 rounded-field bg-hero py-2 pr-2 pl-4 text-ink"
     >
       <ActionIcon name="bookmark" size={20} className="shrink-0" />
-      <p className="m-0 min-w-0 flex-1 type-body">{t('reader.savedPlace', { percent, ...unitContext(unit) })}</p>
+      <p className="m-0 min-w-0 flex-1 type-body">
+        {t('reader.savedPlace', { percent, ...unitContext(unit) })}
+      </p>
       <Button variant="secondary" size="small" className="shrink-0" onClick={goBack}>
         {t('reader.goToSavedPlace')}
       </Button>

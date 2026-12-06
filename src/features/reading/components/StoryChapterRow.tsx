@@ -10,17 +10,17 @@
  * when the reader is past them, and a small "Show 10" button.
  * Who uses it: StoryChapterList. What it calls: chapter-kinds for the names, languageOwnName.
  */
-import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { CheckIcon } from '@/components/icons/CheckIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import type { StoryPlace } from '@/features/library/api/library';
-import { chapterHeading, chapterPhrase, unitContext, type ChapterUnit } from '@/lib/chapter-kinds';
+import { chapterPhrase, unitContext, type ChapterUnit } from '@/lib/chapter-kinds';
 import { languageOwnName } from '@/lib/language-names';
 
 import type { StoryPageChapter } from '../api/storyPage';
+import { chapterListTitle } from '../lib/chapterListTitle';
 import {
   chapterNumberClass as numberClass,
   chapterRightClass as rightClass,
@@ -32,26 +32,6 @@ import { useEditionsTranslation } from '../registerEditionsTranslations';
 
 /** Where a row stands for the reader. */
 export type ChapterRowState = 'unread' | 'read' | 'place';
-
-/**
- * The title as the list shows it: a chapter's own title (its number has a column of its own), or
- * the kind's name for a prologue, an epilogue or another named kind ("Prologue: The fire").
- *
- * @param chapter - the chapter
- * @param t - the reading namespace's translate function
- * @returns the words of the title
- */
-function chapterListTitle(chapter: StoryPageChapter, t: TFunction<'reading'>): string {
-  // Step 1: a numbered chapter shows its title alone; an empty one says "Untitled".
-  if (chapter.kind === 'chapter' && chapter.kindNumber !== null) {
-    return chapter.title === '' ? t('storyPage.untitledChapter') : chapter.title;
-  }
-  // Step 2: the other kinds are named; a title that only repeats the name isn't said twice.
-  const kindName = chapterHeading(t, chapter);
-  const title = chapter.title.trim();
-  if (title === '' || title.toLocaleLowerCase() === kindName.toLocaleLowerCase()) return kindName;
-  return t('storyPage.namedChapter', { kind: kindName, title });
-}
 
 /**
  * The title: a link to the reader for a published chapter (to the reader's own place, "#resume",

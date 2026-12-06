@@ -1199,6 +1199,19 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   color: var(--bead-initials);
 }
 
+/*
+ * An "on" switch takes the action colour, raspberry by day (kit `.sw[aria-checked=true]`,
+ * NEWLOOK-5b; each other look's own button colour), the same fill as the main button. Staff pages
+ * keep their own set until NEWLOOK-14, so their switch stays the primary colour.
+ */
+.switch-track-on {
+  background-color: var(--plum-to);
+}
+
+[data-area='staff'] .switch-track-on {
+  background-color: var(--primary);
+}
+
 [data-theme='night'] .switch-track-on {
   /* An "on" switch at night takes the theme's main button colour (Valentino in Lilac mist; the
      flat themes bundle, 23 Nov 2026, replacing the cobalt of NIGHT-1) with a 35% white rim, so its
