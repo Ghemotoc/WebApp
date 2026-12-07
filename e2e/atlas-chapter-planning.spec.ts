@@ -150,8 +150,10 @@ test.describe('Story Atlas chapter planning (S1-E17-23 to S1-E17-26)', () => {
     await expect(page.locator('#atlas-chapter-target-save')).toHaveText(
       'Type a whole number from 1 to 1,000,000, or leave it empty.',
     );
-    // After a reload, everything that saved is still there (the fold opens again first).
+    // After a reload, everything that saved is still there. The plan starts folded again (board
+    // D05), so it and its "More details" fold are opened first.
     await page.reload();
+    await openChapterPlan(page);
     await plan.getByText('More details', { exact: true }).click();
     await expect(page.locator('#atlas-chapter-kind')).toHaveValue('prologue');
     await expect(page.locator('#atlas-chapter-target')).toHaveValue('3000');

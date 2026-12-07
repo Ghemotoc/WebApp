@@ -218,7 +218,10 @@ test.describe('publish, update, unpublish and schedule (S1-E3-03)', () => {
     await expect(
       publishPanel(page).getByRole('button', { name: /^Publish chapter \d+$/ }),
     ).toBeVisible();
-    await expect(page.getByRole('navigation').getByText('Draft', { exact: true })).toBeVisible();
+    // The editor's bar says "Chapter 1 · Draft · Saved" (board D05, NEWLOOK-7b).
+    await expect(
+      page.getByRole('navigation', { name: 'Chapter editor' }).filter({ visible: true }),
+    ).toContainText('· Draft');
     await visitor.goto(`/s/${slug}`);
     await expect(
       visitor.getByRole('heading', { name: /nu este disponibilă|isn’t available/ }),
