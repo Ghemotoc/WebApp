@@ -5,8 +5,8 @@
  * Step 4, point 8; boards B02 and B16).
  *
  * All are closed when a chapter opens. Contents, Reading settings and Characters open from the chapter bar
- * and a paragraph's comments from its count; opening one closes the others, so the side column
- * (from 1280 px) or the bottom sheet (below that) holds one panel at a time. A link such as a
+ * and a paragraph's comments from its count; opening one closes the others, so the panel column
+ * (from 1024 px) or the bottom sheet (below that) holds one panel at a time. A link such as a
  * notification's "#paragraph-4" is the one way a thread starts open (IDEAS-1e).
  * READER-SELECT (boards B12 to B14): a stanza's panel can also open at chosen words, from the
  * Comment button on a selection or from underlined words; pointing at a part is shared too.
@@ -90,7 +90,7 @@ function usePanelState(linkedPlace: ParagraphPlace | null) {
   // READER-SELECT: the words the open panel is on (null: the whole stanza), and the part pointed at.
   const [panelQuote, setPanelQuote] = useState<CommentQuote | null>(null);
   const [hoverKey, setHoverKey] = useState<string | null>(null);
-  // Whether the reader opened the thread themselves (not a link), so a thread in the side column
+  // Whether the reader opened the thread themselves (not a link), so a thread in the panel column
   // takes focus: it sits away from its button (WCAG 2.4.3).
   const [isOpenedByReader, setIsOpenedByReader] = useState(false);
   const closeThread = useCallback(() => setOpenPlaceNow(null), []);
@@ -136,7 +136,7 @@ function usePanelState(linkedPlace: ParagraphPlace | null) {
  *
  * @param chapter - the chapter being read
  * @param hasText - false while there is no text (no counts are read then)
- * @param sidePanel - the side column's slot for a thread, or null below 1280 px
+ * @param sidePanel - the panel column's slot for a thread, or null below 1024 px
  * @returns the markers' facts and the panels' state
  */
 export function useReaderTools(

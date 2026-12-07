@@ -3,11 +3,11 @@
  *
  * Who shows it: ForgotPasswordPage, under the form and under "Send the link again".
  */
-import { useTranslation } from 'react-i18next';
 
 import { Notice } from '@/components/ui/Notice';
 
 import type { SendState } from '../hooks/useResetRequest';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** The words for each problem. */
 const problemKeys: Partial<Record<SendState, string>> = {
@@ -23,7 +23,7 @@ const problemKeys: Partial<Record<SendState, string>> = {
  * @returns the message box
  */
 export function SendProblem({ state }: { state: SendState }) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const key = problemKeys[state];
   return key === undefined ? null : <Notice tone="error">{t(key)}</Notice>;
 }

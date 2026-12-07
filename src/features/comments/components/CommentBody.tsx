@@ -1,8 +1,8 @@
 /**
  * CommentBody: what sits in a comment's place under its name (story S1-E6-01; board 3.5).
  *
- * - live: the words; a spoiler first shows a box, "Spoiler. This comment is marked as a spoiler.",
- *   with an underlined "Show spoiler" text button (criterion 2; board B05-ReaderEnd, BOOKS B05),
+ * - live: the words; a spoiler first shows a crossed-out eye, "Marked as a spoiler." and an
+ *   underlined "Show spoiler" text button (criterion 2; board B03-ReaderComments, NEWLOOK-5b),
  *   which reveals the words in place (aria-expanded says which).
  * - hidden: the author's own comment that staff hid: the words and a note that only they see it.
  * - removed: "[Removed by the moderation team]" (architecture 1.8.5's marker).
@@ -10,6 +10,8 @@
  * Who uses it: CommentItem. What it calls: CommentText.
  */
 import { useId, useState } from 'react';
+
+import { ActionIcon } from '@/components/icons/ActionIcon';
 
 import type { ChapterComment } from '../api/comments';
 import { useCommentsTranslation } from '../registerCommentsTranslations';
@@ -32,18 +34,17 @@ function SpoilerBody({ text }: { text: string }) {
       </div>
     );
   }
+  // Board B03: inside the bubble, a crossed-out eye, "Marked as a spoiler." and Show spoiler.
   return (
-    <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-field bg-tint px-4 py-3">
-      <p className="m-0 type-body text-ink">
-        <span className="font-semibold">{t('comment.spoilerLabel')}</span>{' '}
-        {t('comment.spoilerNote')}
-      </p>
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <ActionIcon name="eyeOff" size={18} />
+      <p className="m-0 min-w-0 flex-1 type-body text-ink">{t('comment.spoilerNote')}</p>
       <button
         type="button"
         aria-expanded={false}
         aria-controls={wordsId}
         onClick={() => setIsShown(true)}
-        className="hit-target min-h-11 cursor-pointer border-0 bg-transparent p-0 type-body font-semibold text-link underline underline-offset-2"
+        className="hit-target cursor-pointer border-0 bg-transparent p-0 type-body font-semibold text-link underline underline-offset-2"
       >
         {t('comment.showSpoiler')}
       </button>

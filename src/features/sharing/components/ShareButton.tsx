@@ -1,5 +1,8 @@
 /**
  * ShareButton: "Share" at the end of a chapter (story S1-E4-05; boards 3.5 Reader and 3.6 Share).
+ * Since NEWLOOK-5b it is the new look's tiny quiet button (24 px, kit btn-xs) at the end of the
+ * meta line under the chapter's row: boards B02, B05 and B06 draw no Share in the reader, so it
+ * keeps S1-E4-05 without taking a place in the row (docs/board-fixes.md).
  *
  * What it does (first criterion): on a phone or tablet whose browser has a share menu, it opens
  * the system share sheet; on a computer it copies the link and opens "Share this chapter", which
@@ -74,6 +77,7 @@ export function ShareButton({ chapter }: { chapter: SharedChapter }) {
     <>
       <Button
         variant="secondary"
+        size="tiny"
         aria-haspopup="dialog"
         aria-label={chapterPhrase(t, chapter.place, {
           numbered: 'button.buttonLabel',

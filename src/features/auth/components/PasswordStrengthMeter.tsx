@@ -11,7 +11,6 @@
  * Who shows it: PasswordFields (sign-up) and NewPasswordForm (a new password after a reset).
  * What it calls: lib/passwordStrength.ts.
  */
-import { useTranslation } from 'react-i18next';
 
 import { CheckIcon } from '@/components/icons/CheckIcon';
 import { minimumPasswordLength } from '@/schemas/signUp';
@@ -21,6 +20,7 @@ import {
   passwordStrengths,
   type PasswordStrength,
 } from '../lib/passwordStrength';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** Each step's colour token. */
 const stepColour: Record<PasswordStrength, string> = {
@@ -41,7 +41,7 @@ const stepsWithTick = new Set<PasswordStrength>(['strong', 'very-strong']);
  * @returns the bar and the line
  */
 export function PasswordStrengthMeter({ password, id }: { password: string; id: string }) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   // Step 1: nothing typed yet, so the field's own hint shows instead.
   const strength = passwordStrength(password);
   if (strength === null) return null;

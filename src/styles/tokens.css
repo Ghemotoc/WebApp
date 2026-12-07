@@ -73,6 +73,8 @@
      nav bars, the flat themes bundle, Robert, 23 Nov 2026, 19:26 UTC). */
   --surface-glass: var(--surface-box);
   --tint: #f6f2fa;
+  /* Selected words in a chapter (NEWLOOK-5b, boards B12 and B14, kit .sel): raspberry at 16%. */
+  --chapter-selection: rgba(186, 22, 80, 0.16);
   --panel: #f6f2fa;
   --panel-border: #e6dcef;
   /* The footer band (NEWLOOK-2; every board's footer, kit .foot): Revolver by day, #141416 at
@@ -256,6 +258,13 @@
      applies them outside Night mode and high contrast. */
   --reading-paper-white: #ffffff;
   --reading-paper-grey: #ededed;
+  /* The swatches beside each Paper choice on the reader's settings bar (board B04, kit .sws;
+     NEWLOOK-5b): each paper's own colour, the same by day and at night, so a swatch always says
+     which paper it picks. */
+  --paper-swatch-white: #ffffff;
+  --paper-swatch-sepia: #fffbf2;
+  --paper-swatch-grey: #ededed;
+  --paper-swatch-black: #141416;
 
   /* The hairline just inside every cover's edge, so a pale cover keeps its shape on the pale page
      (the simplified design, Robert, 20 Nov 2026; the cover-edge utility in index.css). */
@@ -351,6 +360,8 @@
 
 [data-theme='night'] {
   color-scheme: dark;
+  /* Selected words in a chapter at night (boards B12 and B14 night copies): pink at 28%. */
+  --chapter-selection: rgba(255, 141, 181, 0.28);
 
   /*
    * Night (bundle NIGHT-1; Robert, 8 Nov 2026, 11:19 to 12:33 UTC, DESIGN thread, canvas v117 to
@@ -479,6 +490,11 @@
   /* White and Grey paper are day papers; at night every paper is the night story paper. */
   --reading-paper-white: #141416;
   --reading-paper-grey: #141416;
+  /* The Paper swatches keep each paper's own colour at night too (NEWLOOK-5b). */
+  --paper-swatch-white: #ffffff;
+  --paper-swatch-sepia: #fffbf2;
+  --paper-swatch-grey: #ededed;
+  --paper-swatch-black: #141416;
   --story-ink: #ece7ef;
 
   /* The cover hairline is white at night, so a dark cover keeps its shape on the night page. */

@@ -22,6 +22,10 @@
     "aiLabel": "AI use",
     "contentNoteHeading": "Content notes from the writer",
     "chaptersHeading": "Chapters",
+    "poemCountFact_other": "{{count}} poems",
+    "poemCountFact_few": "{{count}} poems",
+    "poemCountFact_one": "{{count}} poem",
+    "chaptersHeading_poem": "Poems",
     "chapterNumber": "Chapter {{number}}",
     "untitledChapter": "Untitled",
     "editedOn": "Edited {{date}}",
@@ -121,6 +125,7 @@
     "chapterRead": "Read",
     "placePercent": "{{percent}}%",
     "foldRange": "Chapters {{from}} to {{to}}",
+    "foldRange_poem": "Poems {{from}} to {{to}}",
     "foldRead": "Read",
     "showCount": "Show {{value}}",
     "viewChapters": "View {{value}}",
@@ -128,6 +133,7 @@
     "reportShortEnd": "this story",
     "blockWriter": "Block",
     "updatesLabel": "Updates",
+    "updatesLabel_poem": "Updates",
     "lastUpdateLabel": "Last chapter",
     "readsLabel": "Reads",
     "likesLabel": "Likes",
@@ -141,6 +147,7 @@
       "6": "Saturdays"
     },
     "threadChapter": "Chapter {{number}}",
+    "threadChapter_poem": "Poem {{number}}",
     "threadChapterNamed": "{{kind}}",
     "threadBarLabel": "{{percent}}% read",
     "rankOf": "of {{value}}",
@@ -158,7 +165,9 @@
     "documentTitle": "{{chapter}} · {{story}}",
     "next": "Next chapter",
     "kicker": "Chapter {{number}} of {{total}}",
+    "kicker_poem": "Poem {{number}} of {{total}}",
     "kickerNumberOnly": "Chapter {{number}}",
+    "kickerNumberOnly_poem": "Poem {{number}}",
     "by": "by",
     "minutes_one": "{{count}} min read",
     "minutes_few": "{{count}} min read",
@@ -169,15 +178,12 @@
     "edited": "edited {{date}}",
     "untitled": "Untitled chapter",
     "readNext": "Next: chapter {{number}}",
+    "readNext_poem": "Next: poem {{number}}",
     "readNextNamed": "Next: {{kind}}",
     "latestChapter": "That’s the latest chapter so far.",
-    "endOfStory": "That’s the end of the story.",
-    "completedChapters_one": "Completed · {{count}} chapter",
-    "completedChapters_few": "Completed · {{count}} chapters",
-    "completedChapters_other": "Completed · {{count}} chapters",
     "moreBy": "More by {{name}}",
     "whatNext": "What next",
-    "storyComplete": "{{story}} is complete. It moves to Finished in the Library, and readers who follow it get one last notification.",
+    "storyComplete": "{{story}} moves to Finished in the Library, and followers get one last notification.",
     "nextChapterDay": "Next chapter {{day}}",
     "lastChapterDay": "Last chapter {{day}}",
     "chapterDay": {
@@ -195,6 +201,7 @@
     "reportLabel": "chapter {{number}} of {{story}}",
     "reportLabelNamed": "{{kind}} of {{story}}",
     "savedPlace": "You stopped {{percent}}% of the way through this chapter.",
+    "savedPlace_poem": "You stopped {{percent}}% of the way through this poem.",
     "goToSavedPlace": "Go back there",
     "sharedPassage": {
       "found": "You opened a link to a passage. It’s highlighted below.",
@@ -210,16 +217,21 @@
       "earlier_few": "{{count}} comments on an earlier version of this chapter",
       "earlier_other": "{{count}} comments on an earlier version of this chapter",
       "sheetLabel": "Comments on this paragraph",
-      "earlierSheetLabel": "Comments on an earlier version"
+      "earlierSheetLabel": "Comments on an earlier version",
+      "writerAnswered": "{{name}}, the writer answered"
     },
     "chapterBar": "Chapter",
     "backTo": "Back to {{story}}",
     "chapterNavigation": "Chapter navigation",
+    "navigation": {
+      "latest": "Latest",
+      "theEnd": "The end",
+      "sideName": "{{words}}: {{title}}"
+    },
     "previousChapter": "Previous chapter",
     "previousChapterNamed": "Previous chapter: {{title}}",
     "nextChapter": "Next chapter",
     "nextChapterNamed": "Next chapter: {{title}}",
-    "commentOnChapter": "Comment on the chapter",
     "tools": "Reading tools",
     "about": {
       "title": "About this story",
@@ -234,11 +246,42 @@
       "button_one": "{{count}} comment on: {{words}}",
       "button_few": "{{count}} comments on: {{words}}",
       "button_other": "{{count}} comments on: {{words}}",
-      "comment": "Comment",
+      "comment": "Add a note",
       "tooLong": "Select less to comment",
       "tooLongHint": "Up to {{limit}} characters. These words have {{count}}.",
       "barLabel": "Comment on the chosen words"
-    }
+    },
+    "storyButton": "Story",
+    "backToStoryPage": "Back to the story page",
+    "theLastChapter": "the last chapter",
+    "theLastChapter_poem": "the last poem",
+    "chapterComments": "Chapter comments",
+    "endLine": {
+      "storyEnd": "That’s the end of the story",
+      "completed": "Completed",
+      "chapters_one": "{{count}} chapter",
+      "chapters_few": "{{count}} chapters",
+      "chapters_other": "{{count}} chapters",
+      "next": "{{place}}, {{title}}",
+      "newToday": "New today",
+      "minutes_one": "{{count}} min",
+      "minutes_few": "{{count}} min",
+      "minutes_other": "{{count}} min"
+    },
+    "endMeta": {
+      "notes_one": "{{shown}} note",
+      "notes_few": "{{shown}} notes",
+      "notes_other": "{{shown}} notes",
+      "comments_one": "{{shown}} comment",
+      "comments_few": "{{shown}} comments",
+      "comments_other": "{{shown}} comments",
+      "both": "{{notes}} and {{comments}} on this chapter",
+      "onChapter": "{{words}} on this chapter",
+      "readers_one": "{{shown}} reader reached the end",
+      "readers_few": "{{shown}} readers reached the end",
+      "readers_other": "{{shown}} readers reached the end"
+    },
+    "notInLanguageYet": "not in {{language}} yet"
   },
   "teaser": {
     "shared": "Shared with you · chapter {{number}} of {{total}}",
@@ -323,13 +366,13 @@
   },
   "poem": {
     "stanza": "Stanza {{number}}",
-    "layout": "Poem"
+    "layout": "a poem"
   },
   "play": {
     "characters": "Characters",
     "charactersButton": "Characters",
     "close": "Close characters",
-    "layout": "Play"
+    "layout": "a play"
   },
   "editions": {
     "translatedFromBy": "Translated from {{language}} by {{name}}"
@@ -361,8 +404,7 @@
     "title": "Contents",
     "close": "Close contents",
     "youAreHere": "You are here",
-    "loading": "Loading the chapters…",
-    "row": "{{number}}. {{title}}"
+    "loading": "Loading the chapters…"
   },
   "footnote": {
     "label": "Footnote {{number}}",
@@ -417,6 +459,7 @@
     "minutes_other": "{{count}} min",
     "hiddenCount_one": "{{count}} missing part hidden.",
     "hiddenCount_few": "{{count}} missing parts hidden.",
-    "hiddenCount_other": "{{count}} missing parts hidden."
+    "hiddenCount_other": "{{count}} missing parts hidden.",
+    "navigationPlace": "{{number}} of {{count}} in the library"
   }
 }

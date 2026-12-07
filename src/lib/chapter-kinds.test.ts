@@ -10,7 +10,13 @@ import { describe, expect, it } from 'vitest';
 
 import { createI18n } from '@/lib/i18n';
 
-import { chapterHeading, chapterPhrase, chapterKindOf, chapterKinds } from './chapter-kinds';
+import {
+  chapterHeading,
+  chapterPhrase,
+  chapterKindOf,
+  chapterKinds,
+  chapterUnitOf,
+} from './chapter-kinds';
 
 /**
  * The kinds inside public.chapter_kinds() in the live schema.
@@ -49,6 +55,21 @@ describe('the kinds of chapter', () => {
     const inRomanian = romanian.t.bind(romanian);
     expect(chapterHeading(inRomanian, { kind: 'chapter', kindNumber: 3 })).toBe('Capitolul 3');
     expect(chapterHeading(inRomanian, { kind: 'epilogue', kindNumber: null })).toBe('Epilog');
+  });
+
+  it('calls the parts of a Poetry story poems and keeps chapters everywhere else (board B19)', () => {
+    expect(chapterUnitOf('poetry')).toBe('poem');
+    expect(chapterUnitOf('fiction')).toBe('chapter');
+    const english = createI18n('en');
+    const inEnglish = english.t.bind(english);
+    expect(chapterHeading(inEnglish, { kind: 'chapter', kindNumber: 3 }, 'poem')).toBe('Poem 3');
+    // A prologue keeps its name in a book of poems.
+    expect(chapterHeading(inEnglish, { kind: 'prologue', kindNumber: null }, 'poem')).toBe(
+      'Prologue',
+    );
+    const romanian = createI18n('ro');
+    const inRomanian = romanian.t.bind(romanian);
+    expect(chapterHeading(inRomanian, { kind: 'chapter', kindNumber: 3 }, 'poem')).toBe('Poezia 3');
   });
 
   it('says "Next: chapter 2" for a chapter and "Next: Epilogue" for an epilogue', () => {

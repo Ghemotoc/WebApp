@@ -3,5 +3,7 @@
     "ongoing": "În curs",
     "completed": "Încheiată"
   },
-  "storyPage": "Pagina poveștii"
+  "storyPage": "Pagina poveștii",
+  "classic": "Clasic",
+  "inLanguage": "{{count}} în {{language}}"
 }

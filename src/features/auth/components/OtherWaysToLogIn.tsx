@@ -10,7 +10,6 @@
  * /auth/social-return; a passkey log-in happens here and calls onSignedIn.
  */
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
@@ -22,6 +21,7 @@ import { signInWithPasskey, startSocialLogIn, type SocialProvider } from '../api
 
 import { OrDivider } from './OrDivider';
 import { SocialButtons } from './SocialButtons';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** What went wrong, as a message key in auth.json. */
 type Problem = 'social.logInFailed' | 'passkey.failed' | 'passkey.cancelled';
@@ -71,7 +71,7 @@ function useOtherWays(onSignedIn: () => void) {
  * @returns the buttons and the "or" divider
  */
 export function OtherWaysToLogIn({ onSignedIn }: { onSignedIn: () => void }) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const flags = useFeatureFlags();
   const isSocialLoginOn = flags.isOn('social_login', false);
   const isPasskeyLoginOn = flags.isOn('passkey_login', false);

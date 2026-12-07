@@ -14806,6 +14806,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      chapter_readers_reached_end: { Args: { target_chapter_id: string }; Returns: number };
       chapter_scenes_json: { Args: { target_chapter_id: string }; Returns: Json };
       chapter_translation_source: { Args: { chapter_code: string }; Returns: Json };
       character_appearances: {

@@ -1,26 +1,25 @@
 /**
- * The wide reader's side panel, in a real browser (bundle WIDE-1; board B18-ReaderWide, approved
- * by Robert, 27 Nov 2026, 17:47 UTC).
+ * The wide reader's row, in a real browser (bundles WIDE-1 and WIDE-2; redrawn to boards B02, B03
+ * and B18 in NEWLOOK-5b, the kit's `.rgrid`).
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - at 1440 px the bar has a "Hide the side panel" toggle beside Aa, pressed while it is hidden;
- * - pressing it hides the side column: the paper sits in the middle of the window, Aa opens
- *   Reading settings as a small panel under the bar (with a Side panel row at its top), and About
- *   this story follows the comments;
- * - the choice is kept on the account: a fresh browser opens the chapter with the panel hidden,
- *   and Show in Reading settings brings the side column back;
- * - at 1100 px there is no side column, so there is no Side panel button and no Side panel row
- *   (the break test);
- * - the hidden reader passes axe and the no-doodles guard;
- * - WIDE-2: once AdSense is live, two thin 160 × 600 rails sit beside the paper with the side
- *   panel hidden (never with it shown), never over the text, and stay in view as the reader
- *   scrolls; at 1100 px only the right one shows, and at 900 px none.
- * Test data: adult_writer's story "Sala de lectură" with one chapter, read by the support persona
+ * - at 1440 px the text column sits in the middle of the window with nothing beside it but the
+ *   rails' places, and the bar has no Side panel button (no board draws one);
+ * - Contents opens in a 360 px column in the right rail's place, right of the text, and Escape
+ *   closes it; About this story is at the end of the chapter (WIDE-4);
+ * - a reader who set "Side panel when a chapter opens" to Hidden (Settings › Reading, board J34)
+ *   gets Contents as a small panel under the bar instead, and the text keeps its place;
+ * - WIDE-2: once AdSense is live, two thin 160 × 600 rails sit beside the text, never over it,
+ *   and stay in view as the reader scrolls; an open panel takes the right rail's place; at
+ *   1100 px only the right rail shows, and at 900 px none;
+ * - at 1100 px Contents opens in the right column and nothing scrolls sideways (the break test);
+ * - the reader passes axe and the no-doodles guard.
+ * Test data: adult_writer's story "Sala de lectură" with two chapters, read by the support persona
  *   (no other spec keeps reading settings for it). All removed afterwards.
  */
 import AxeBuilder from '@axe-core/playwright';
-import { type Browser, type Page } from '@playwright/test';
+import { type Browser, type Locator, type Page } from '@playwright/test';
 import { expect, test } from './support/test';
 
 import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
@@ -44,12 +43,12 @@ function cleanUp() {
     update public.settings set value = '""'::jsonb
       where key in ('ad_network_publisher_id', 'ad_network_slot_id');
     delete from public.reading_settings where user_id = '${readerId}';
-    delete from public.chapters where code = 'lat00001';
+    delete from public.chapters where code in ('lat00001', 'lat00002');
     delete from public.stories where slug = '${storySlug}';
     update public.profiles set locale = 'ro' where handle = 'support';`);
 }
 
-/** The story with one published chapter. */
+/** The story with two published chapters, so the bar has Contents (user story 2.2). */
 function seedStory() {
   cleanUp();
   runSql(`insert into public.stories (user_id, slug, title, blurb, language_code, category_id,
@@ -60,6 +59,11 @@ function seedStory() {
       word_count, status, published_title, published_body, published_word_count, first_published_at)
     select id, user_id, 'lat00001', 1, 'Capitol', 'x', 40, 'published', 'Capitolul lat',
       'Primul paragraf al capitolului.\n\nAl doilea paragraf, cu ceva mai multe cuvinte.', 40, now()
+    from public.stories where slug = '${storySlug}';
+    insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body,
+      word_count, status, published_title, published_body, published_word_count, first_published_at)
+    select id, user_id, 'lat00002', 2, 'Capitol 2', 'x', 4, 'published', 'Al doilea capitol',
+      'Un paragraf scurt.', 4, now()
     from public.stories where slug = '${storySlug}';`);
 }
 
@@ -83,122 +87,131 @@ async function openChapter(browser: Browser, width: number): Promise<Page> {
   return page;
 }
 
-/** The reader's side column. */
+/** The reader's panel column (drawn only while a panel is open). */
 function sideColumn(page: Page) {
   return page.getByRole('complementary', { name: 'Reading tools' });
 }
 
-/** The bar's "Hide the side panel" toggle. */
-function sidePanelButton(page: Page) {
-  return page.getByRole('button', { name: 'Hide the side panel' });
+/** The bar's Contents button. */
+function contentsButton(page: Page) {
+  return page.getByRole('button', { name: 'Contents', exact: true });
+}
+
+/** The box of one element, or a failure when it has none. */
+async function boxOf(locator: Locator) {
+  const box = await locator.boundingBox();
+  if (box === null) throw new Error('the element has no box');
+  return box;
 }
 
 /**
- * Checks that the left rail ends before the paper starts and the right rail starts after it ends,
- * so neither covers the text, and that a rail is no wider than 160 px (WIDE-2).
+ * Checks that the left rail ends before the text column starts and the right rail starts after
+ * it ends, so neither covers the text, and that a rail is no wider than 160 px (WIDE-2).
  *
  * @param page - the reader, with both rails drawn
  */
-async function expectRailsBesidePaper(page: Page) {
+async function expectRailsBesideText(page: Page) {
   const rails = page.locator('[data-ad="rail"]');
-  const paper = await page.locator('.tmc-reading-page').boundingBox();
-  const left = await rails.first().boundingBox();
-  const right = await rails.last().boundingBox();
-  // Without a box the check can't pass, so a missing element fails here.
-  if (paper === null || left === null || right === null) {
-    throw new Error('a rail or the paper has no box');
-  }
-  expect(left.x + left.width).toBeLessThanOrEqual(paper.x);
-  expect(right.x).toBeGreaterThanOrEqual(paper.x + paper.width);
+  const text = await boxOf(page.locator('.tmc-reader-text'));
+  const left = await boxOf(rails.first());
+  const right = await boxOf(rails.last());
+  expect(left.x + left.width).toBeLessThanOrEqual(text.x);
+  expect(right.x).toBeGreaterThanOrEqual(text.x + text.width);
   expect(right.width).toBeLessThanOrEqual(160);
 }
 
-test.describe('the wide reader (WIDE-1, board B18)', () => {
+/** Saves "Side panel when a chapter opens" for the reader, as Settings › Reading does. */
+function setSidePanel(isShown: boolean) {
+  runSql(`insert into public.reading_settings (user_id, side_panel)
+    values ('${readerId}', ${isShown})
+    on conflict (user_id) do update set side_panel = excluded.side_panel;`);
+}
+
+/** Fails on any serious or critical axe finding on the page. */
+async function expectNoSeriousAxe(page: Page) {
+  const results = await new AxeBuilder({ page }).analyze();
+  const serious = results.violations.filter((violation) =>
+    ['serious', 'critical'].includes(violation.impact ?? ''),
+  );
+  expect(serious).toEqual([]);
+}
+
+test.describe('the wide reader (boards B02, B03 and B18)', () => {
   test.beforeAll(seedStory);
   test.afterAll(cleanUp);
 
-  test('the reader hides the side panel, the paper centres and the choice is kept', async ({
+  test("the text sits in the middle and Contents opens in the right rail's place", async ({
     browser,
   }) => {
-    // Step 1: at 1440 px the side column shows and its button is pressed.
+    // Step 1: at 1440 px the text column is in the middle, with no panel and no Side panel button.
     const page = await openChapter(browser, 1440);
-    await expect(sideColumn(page)).toBeVisible();
-    await expect(sidePanelButton(page)).toHaveAttribute('aria-pressed', 'false');
-    // Step 2: hiding it centres the paper in the window.
-    await sidePanelButton(page).click();
     await expect(sideColumn(page)).toHaveCount(0);
-    await expect(sidePanelButton(page)).toHaveAttribute('aria-pressed', 'true');
-    const paper = await page.locator('.tmc-reading-page').boundingBox();
-    expect(paper).not.toBeNull();
-    const paperMiddle = (paper?.x ?? 0) + (paper?.width ?? 0) / 2;
-    expect(Math.abs(paperMiddle - 720)).toBeLessThan(40);
-    // Step 3: About this story is at the end of the chapter, as on a narrower screen (WIDE-4).
+    await expect(page.getByRole('button', { name: 'Hide the side panel' })).toHaveCount(0);
+    const text = await boxOf(page.locator('.tmc-reader-text'));
+    expect(Math.abs(text.x + text.width / 2 - 720)).toBeLessThan(40);
+    expect(text.width).toBeLessThanOrEqual(720);
+    // Step 2: Contents opens in a 360 px column right of the text, in the right rail's place. The
+    // row becomes the kit's .rgrid.open (160 px rail, the text, the 360 px panel, board B03), so
+    // the text moves left to make room and keeps its width.
+    await contentsButton(page).click();
+    await expect(sideColumn(page)).toBeVisible();
+    const panel = await boxOf(sideColumn(page));
+    const textBesidePanel = await boxOf(page.locator('.tmc-reader-text'));
+    expect(panel.width).toBe(360);
+    expect(textBesidePanel.width).toBe(text.width);
+    expect(panel.x).toBeGreaterThanOrEqual(textBesidePanel.x + textBesidePanel.width);
+    expect(panel.x + panel.width).toBeLessThanOrEqual(1440);
+    // Step 3: the page passes axe and draws no doodle with the panel open.
+    await expectNoSeriousAxe(page);
+    await expectNoDoodles(page);
+    // Step 4: Escape closes it and gives focus back to Contents.
+    await page.keyboard.press('Escape');
+    await expect(sideColumn(page)).toHaveCount(0);
+    await expect(contentsButton(page)).toBeFocused();
+    // Step 5: About this story is at the end of the chapter (WIDE-4).
     const endAbout = page.getByTestId('chapter-end-about');
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await expect(endAbout.getByRole('heading', { name: 'About this story' })).toBeVisible();
-    await page.evaluate(() => window.scrollTo(0, 0));
-    // Step 4: Aa opens Reading settings under the bar, with the Side panel row at its top.
-    await page.getByRole('button', { name: 'Reading settings' }).click();
-    const popover = page.locator('.tmc-reader-popover');
-    await expect(popover.getByRole('heading', { name: 'Reading settings' })).toBeVisible();
-    await expect(popover.getByRole('radio', { name: 'Hide' })).toBeChecked();
-    // The panel shows whole, not squeezed into the bar's height.
-    const popoverBox = await popover.locator('section').first().boundingBox();
-    expect(popoverBox?.height ?? 0).toBeGreaterThan(300);
-    // Escape closes it and gives focus back to Aa.
-    await page.keyboard.press('Escape');
-    await expect(popover.getByRole('heading', { name: 'Reading settings' })).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Reading settings' })).toBeFocused();
-    // Step 5: the hidden reader passes axe and draws no doodle.
-    const results = await new AxeBuilder({ page }).analyze();
-    const serious = results.violations.filter((violation) =>
-      ['serious', 'critical'].includes(violation.impact ?? ''),
-    );
-    expect(serious).toEqual([]);
-    await expectNoDoodles(page);
     await page.context().close();
-
-    // Step 6: a fresh browser opens with the panel still hidden (kept on the account) and Show
-    // brings it back.
-    await expect
-      .poll(() =>
-        runSql(`select side_panel from public.reading_settings where user_id = '${readerId}';`),
-      )
-      .toBe('f');
-    const again = await openChapter(browser, 1440);
-    await expect(sidePanelButton(again)).toHaveAttribute('aria-pressed', 'true');
-    await expect(sideColumn(again)).toHaveCount(0);
-    await again.getByRole('button', { name: 'Reading settings' }).click();
-    // The segmented control draws its label over the radio, so the reader presses the label.
-    const againPopover = again.locator('.tmc-reader-popover');
-    await againPopover.locator('label[data-segment]', { hasText: /^Show$/ }).click();
-    // The side column is back, and the open panel moves into it.
-    await expect(sideColumn(again)).toBeVisible();
-    await expect(sideColumn(again).getByRole('radio', { name: 'Show' })).toBeChecked();
-    await again.context().close();
   });
 
-  test('once AdSense is live, two thin rails sit beside the paper and stay in view (WIDE-2)', async ({
+  test('with the side panel set to Hidden, Contents opens under the bar instead', async ({
+    browser,
+  }) => {
+    setSidePanel(false);
+    const page = await openChapter(browser, 1440);
+    const before = await boxOf(page.locator('.tmc-reader-text'));
+    await contentsButton(page).click();
+    // No panel column: the list hangs under the bar, and the text doesn't move.
+    await expect(sideColumn(page)).toHaveCount(0);
+    await expect(page.locator('.tmc-reader-popover').getByRole('link').first()).toBeVisible();
+    const after = await boxOf(page.locator('.tmc-reader-text'));
+    expect(after.x).toBe(before.x);
+    await expectNoSeriousAxe(page);
+    await page.context().close();
+    setSidePanel(true);
+  });
+
+  test('once AdSense is live, two thin rails sit beside the text and stay in view (WIDE-2)', async ({
     browser,
   }) => {
     runSql(networkOnSql);
     const rails = (page: Page) => page.locator('[data-ad="rail"]');
-    // Step 1: with the side panel shown there are no rails; the side column has its own advert.
+    // Step 1: at 1440 px a rail at each edge, each beside the text and never over it.
     const page = await openChapter(browser, 1440);
-    await expect(sideColumn(page)).toBeVisible();
-    await expect(rails(page)).toHaveCount(0);
-    // Step 2: hidden, a rail at each edge, each beside the paper and never over it.
-    await sidePanelButton(page).click();
     await expect(rails(page)).toHaveCount(2);
     await expect(rails(page).first().getByText('Ad', { exact: true })).toBeVisible();
-    await expectRailsBesidePaper(page);
-    // Step 3: they stay in view as the reader scrolls.
+    await expectRailsBesideText(page);
+    // Step 2: they stay in view as the reader scrolls.
     await page.mouse.wheel(0, 600);
     await expect(rails(page).last()).toBeInViewport();
-    const serious = (await new AxeBuilder({ page }).analyze()).violations.filter((violation) =>
-      ['serious', 'critical'].includes(violation.impact ?? ''),
-    );
-    expect(serious).toEqual([]);
+    await expectNoSeriousAxe(page);
+    // Step 3: an open panel takes the right rail's place; the left rail stays.
+    await page.mouse.wheel(0, -600);
+    await contentsButton(page).click();
+    await expect(sideColumn(page)).toBeVisible();
+    await expect(rails(page).last()).toBeHidden();
+    await expect(rails(page).first()).toBeVisible();
     await page.context().close();
     // Step 4: at 1100 px only the right rail shows, and at 900 px none (the break test).
     const laptop = await openChapter(browser, 1100);
@@ -206,20 +219,22 @@ test.describe('the wide reader (WIDE-1, board B18)', () => {
     await expect(rails(laptop).first()).toBeHidden();
     await laptop.context().close();
     const narrow = await openChapter(browser, 900);
-    await expect(rails(narrow).last()).toBeHidden();
-    await expect(rails(narrow).first()).toBeHidden();
+    await expect(rails(narrow)).toHaveCount(0);
     await narrow.context().close();
   });
 
-  test('at 1100 px there is no side column, so no Side panel button or row (break test)', async ({
+  test('at 1100 px Contents opens in the right column and nothing scrolls sideways (break test)', async ({
     browser,
   }) => {
     const page = await openChapter(browser, 1100);
-    await expect(sidePanelButton(page)).toHaveCount(0);
+    await contentsButton(page).click();
+    await expect(sideColumn(page)).toBeVisible();
+    const text = await boxOf(page.locator('.tmc-reader-text'));
+    const panel = await boxOf(sideColumn(page));
+    expect(panel.x).toBeGreaterThanOrEqual(text.x + text.width);
+    await page.keyboard.press('Escape');
     await page.getByRole('button', { name: 'Reading settings' }).click();
-    await expect(page.getByRole('heading', { name: 'Reading settings' })).toBeVisible();
-    await expect(page.getByRole('radio', { name: 'Hide' })).toHaveCount(0);
-    // Nothing scrolls sideways at this width.
+    await expect(page.getByRole('region', { name: 'Reading settings' })).toBeVisible();
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );

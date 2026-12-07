@@ -67,12 +67,21 @@ describe('contents with missing parts', () => {
     ]);
   });
 
-  it('loads whole rows until the parts shown reach the limit', () => {
+  it('cuts a folded run at the limit, so the parts shown never run past it', () => {
     const rows = testRows();
-    const { shown, partsShown } = firstParts(rows, 6);
-    // Opening, 1, 2, 3, 4 make five parts; the folded run brings seven more in one row.
-    expect(shown).toHaveLength(6);
-    expect(partsShown).toBe(12);
+    // Opening, 1, 2, 3, 4 make five parts; three of the seven-part run fill the eight.
+    const { shown, partsShown } = firstParts(rows, 8);
+    expect(partsShown).toBe(8);
+    expect(shown[shown.length - 1]).toMatchObject({
+      type: 'missingRun',
+      titles: ['Ghazal 5', 'Ghazal 6', 'Ghazal 7'],
+    });
     expect(rows.map(partsInEntry).reduce((sum, count) => sum + count, 0)).toBe(13);
+  });
+
+  it('shows the last one or two parts of a cut run one by one, greyed out', () => {
+    const { shown, partsShown } = firstParts(testRows(), 6);
+    expect(partsShown).toBe(6);
+    expect(shown[shown.length - 1]).toMatchObject({ type: 'missing', title: 'Ghazal 5' });
   });
 });

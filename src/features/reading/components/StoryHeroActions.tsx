@@ -25,7 +25,7 @@ import {
 } from '@/features/library/components/StoryReadingActions';
 import { useStoryLibraryState } from '@/features/library/hooks/useStoryLibraryState';
 import { StoryShareButton } from '@/features/sharing/components/StoryShareButton';
-import { chapterPhrase } from '@/lib/chapter-kinds';
+import { chapterPhrase, chapterUnitOf, unitContext } from '@/lib/chapter-kinds';
 
 import type { StoryPageData } from '../api/storyPage';
 import { sharedStoryOf } from '../lib/sharedStoryOf';
@@ -54,10 +54,12 @@ function ReadingThread({ story }: { story: StoryPageData }) {
       ? null
       : minutesLeft(Math.max(1, Math.ceil(words / WORDS_PER_MINUTE)), place.percent);
   // Step 2: the line, the chapter's name first ("Chapter 14" or "Prologue").
-  const chapterName = chapterPhrase(t, place.kindPlace, {
-    numbered: 'storyPage.threadChapter',
-    named: 'storyPage.threadChapterNamed',
-  });
+  const chapterName = chapterPhrase(
+    t,
+    place.kindPlace,
+    { numbered: 'storyPage.threadChapter', named: 'storyPage.threadChapterNamed' },
+    unitContext(chapterUnitOf(story.categorySlug)),
+  );
   const parts = [chapterName, t('storyPage.placePercent', { percent: place.percent })];
   if (minutes !== null) parts.push(t('reader.minutesLeft', { count: minutes }));
   return (
@@ -119,7 +121,12 @@ export function StoryHeroActions({ story }: { story: StoryPageData }) {
   return (
     <div className="flex flex-col items-stretch gap-2 min-[1200px]:min-w-[200px]">
       {isReader && (
-        <StoryReadButton storySlug={story.slug} firstChapterCode={firstChapterCode} isHero />
+        <StoryReadButton
+          storySlug={story.slug}
+          firstChapterCode={firstChapterCode}
+          isHero
+          unit={chapterUnitOf(story.categorySlug)}
+        />
       )}
       {isReader && <ReadingThread story={story} />}
       {isReader && userId !== null && <MemberButtons story={story} />}

@@ -11,13 +11,13 @@
  * Who uses it: SignUpCardFlow. The database refuses a sign-up without a working invite anyway.
  * What it calls: hooks/useInviteGateForm.ts.
  */
-import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { TextInput } from '@/components/ui/TextInput';
 
 import { inviteCodeFieldId, useInviteGateForm } from '../hooks/useInviteGateForm';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** Why the gate is showing. */
 export type InviteGateReason = 'no_code' | 'ended' | 'unknown' | 'unreachable';
@@ -46,7 +46,7 @@ function fieldErrorKey(reason: InviteGateReason, isEmptyCode: boolean): string |
  * @returns the explanation, the code field with its error, and Continue
  */
 export function InviteGate({ reason, codeFromAddress }: InviteGateProps) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const form = useInviteGateForm(reason === 'no_code' ? null : codeFromAddress);
   const errorKey = fieldErrorKey(reason, form.isEmptyCode);
 

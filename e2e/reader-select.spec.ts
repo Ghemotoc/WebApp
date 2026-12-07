@@ -4,9 +4,9 @@
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - a reader selects two lines of a stanza with the mouse; a Comment pill appears above them;
- *   pressing it opens the stanza's panel at those words ("Commenting on …", "Comment on this
- *   part") and the comment posts on them;
+ * - a reader selects two lines of a stanza with the mouse; a dark bar with "Add a note" appears above them;
+ *   pressing it opens the stanza's panel at those words (the words in the yellow box, "Add a
+ *   note on these words") and the comment posts on them;
  * - the words are then underlined, and the margin count is the stanza's total; the part has a
  *   button for keyboards and screen readers ("1 comment on: …") that opens the panel at its
  *   group, tinted, under the whole stanza's comments;
@@ -14,7 +14,7 @@
  *   back to the whole stanza;
  * - over 1,000 characters the pill turns grey and reads "Select less to comment";
  * - the pill goes when the selection goes, and the chapter's title gets none;
- * - on a touch screen the bar at the foot shows the words and a Comment button;
+ * - on a touch screen the bar at the foot shows the words and an "Add a note" button;
  * - the open panel at a part passes axe and doesn't scroll sideways at 390, 768 and 1440 px,
  *   by day and at night.
  * Test data: one published poem on adult_writer's "Stația meteo"; its comments go with it.
@@ -142,21 +142,22 @@ test.describe('comments on chosen words (READER-SELECT)', () => {
   test.beforeAll(seedPoem);
   test.afterAll(cleanUp);
 
-  test('teacher selects two lines, presses Comment and posts on them', async ({ browser }) => {
+  test('teacher selects two lines, presses Add a note and posts on them', async ({ browser }) => {
     const page = await openAs(browser, 'teacher', { viewport: { width: 1440, height: 900 } });
     await selectLines(page, 2, 1, 2);
-    const pill = page.locator('.tmc-select-pill');
-    await expect(pill).toHaveText('Comment');
-    await pill.click();
-    // The stanza's panel opens at the words; the field says so and takes the focus.
+    // The dark bar over the words (board B12) starts with "Add a note".
+    const bar = page.getByRole('group', { name: 'Comment on the chosen words' });
+    const addNote = bar.getByRole('button', { name: 'Add a note' });
+    await expect(addNote).toBeVisible();
+    await addNote.click();
+    // The stanza's panel opens with the words in its yellow box and only the field under them
+    // (board B14); the field says so and takes the focus.
     const panel = page.locator('[data-paragraph-thread]');
-    await expect(
-      panel.getByText(/^Commenting on “the knife coming towards her heart/),
-    ).toBeVisible();
-    const field = panel.getByRole('textbox', { name: 'Comment on this part' });
+    await expect(panel.getByText(/^“the knife coming towards her heart/)).toBeVisible();
+    const field = panel.getByRole('textbox', { name: /^Add a note on these words/ });
     await expect(field).toBeFocused();
     await field.fill('That knife line stops me every time.');
-    await panel.getByRole('button', { name: 'Post comment' }).click();
+    await panel.getByRole('button', { name: 'Post note' }).click();
     // The comment sits in its part's group, headed by the words.
     const group = panel.getByRole('group', { name: /^Comments on: the knife coming/ });
     await expect(group).toContainText('That knife line stops me every time.');
@@ -206,7 +207,7 @@ test.describe('comments on chosen words (READER-SELECT)', () => {
     const panel = page.locator('[data-paragraph-thread]');
     const field = panel.getByRole('textbox', { name: 'Comment on these lines' });
     await field.fill('The radio talking to itself is perfect.');
-    await panel.getByRole('button', { name: 'Post comment' }).click();
+    await panel.getByRole('button', { name: 'Post note' }).click();
     await expect(
       page.getByRole('group', { name: 'Comments on: and lets the radio talk to itself' }),
     ).toContainText('The radio talking to itself is perfect.');
@@ -216,7 +217,7 @@ test.describe('comments on chosen words (READER-SELECT)', () => {
   test('over 1,000 characters the pill reads "Select less to comment"', async ({ browser }) => {
     const page = await openAs(browser, 'teacher', { viewport: { width: 1440, height: 900 } });
     await selectLines(page, 3, 0, 0);
-    const pill = page.locator('.tmc-select-pill');
+    const pill = page.locator('.tmc-select-pill__button').first();
     await expect(pill).toHaveText('Select less to comment');
     await expect(pill).toHaveAttribute('aria-disabled', 'true');
     // Pressing it does nothing (Playwright won't click an aria-disabled button, so send the click).
@@ -247,7 +248,7 @@ test.describe('comments on chosen words (READER-SELECT)', () => {
     await page.context().close();
   });
 
-  test('on a phone the bar at the foot shows the words and Comment', async ({ browser }) => {
+  test('on a phone the bar at the foot shows the words and Add a note', async ({ browser }) => {
     const page = await openAs(browser, 'teacher', {
       viewport: { width: 390, height: 844 },
       hasTouch: true,
@@ -261,9 +262,9 @@ test.describe('comments on chosen words (READER-SELECT)', () => {
     });
     const bar = page.getByRole('region', { name: 'Comment on the chosen words' });
     await expect(bar).toContainText('“the knife coming towards her heart”');
-    await bar.getByRole('button', { name: 'Comment' }).click();
+    await bar.getByRole('button', { name: 'Add a note' }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
-    await expect(page.getByRole('textbox', { name: 'Comment on this part' })).toBeVisible();
+    await expect(page.getByRole('textbox', { name: /^Add a note on these words/ })).toBeVisible();
     await page.context().close();
   });
 

@@ -2,10 +2,11 @@
  * ReaderLayoutSettings: "Reader layout" in Settings › Reading (bundle READSET-1, board
  * J34-SettingsReading), drawn from 768 px only: phones have no side panel to hide.
  *
- * "Side panel when a chapter opens": Shown (the default) or Hidden. Hidden opens the wide reader
- * (WIDE-1, board B18-ReaderWide). It is the same setting as the reader's Side panel button and
- * the Side panel row in Aa (reading_settings.side_panel), so Show and Hide in the reader still
- * work and this choice changes with them: the reader remembers the last choice.
+ * "Side panel when a chapter opens": Shown (the default) or Hidden (reading_settings.side_panel,
+ * WIDE-1). Shown opens Contents, Characters and a paragraph's notes in the reader's right-hand
+ * column from 1024 px (boards B03 and B18); Hidden keeps the chapter's whole width, with Contents
+ * and Characters under the bar and the notes in the bottom sheet. The reader has no button for it
+ * since NEWLOOK-5b (board B02 draws none), so this row is the one place to change it.
  * Who shows it: ReadingSettingsGroup. What it calls: useReadingSettings and SegmentedControl.
  */
 import { SegmentedControl } from '@/components/ui/SegmentedControl';

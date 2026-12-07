@@ -105,7 +105,10 @@ export function partsInEntry<Chapter>(entry: ContentsEntry<Chapter>): number {
 }
 
 /**
- * The rows of the first pages: whole rows until the parts shown reach the limit.
+ * The rows of the first pages: rows until the parts shown reach the limit. A folded run that
+ * crosses the limit is cut there (board B22: the footer says "60 of 495", never "1 to 495" because
+ * one long run of missing parts came in whole); its first part folds again, or shows part by part
+ * when fewer than three are left, and the rest comes with "Show the next 60".
  *
  * @param entries - every row
  * @param partLimit - how many parts to show (60, then 120, …)
@@ -118,7 +121,15 @@ export function firstParts<Chapter>(
   const shown: ContentsEntry<Chapter>[] = [];
   let partsShown = 0;
   for (const entry of entries) {
-    if (partsShown >= partLimit) break;
+    const room = partLimit - partsShown;
+    if (room <= 0) break;
+    // Step 1: a run longer than the room left is cut to it.
+    if (entry.type === 'missingRun' && entry.titles.length > room) {
+      shown.push(...runEntries<Chapter>(entry.titles.slice(0, room), entry.firstPartNumber));
+      partsShown += room;
+      break;
+    }
+    // Step 2: any other row comes in whole.
     shown.push(entry);
     partsShown += partsInEntry(entry);
   }

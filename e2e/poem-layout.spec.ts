@@ -9,7 +9,7 @@
  *    level-3 heading;
  * 2. "This poem" beside the paper: Centre saves the alignment, and the panel and the paper's foot
  *    count the lines and stanzas;
- * 3. a reader sees " · Poem" in the eyebrow, a centred poem in the middle with its indents left
+ * 3. a reader sees " · a poem" on the place line (board B17; NEWLOOK-5b's wording), a centred poem in the middle with its indents left
  *    out, and the poem title in Literata 600 22/30;
  * 4. the editor passes axe at 390, 768 and 1440 px, light and night, ro and en, and the look
  *    check by day and at night.
@@ -137,7 +137,7 @@ test.describe('poem layout (LAYOUTS-4)', () => {
     await page.context().close();
   });
 
-  test('a reader sees the poem centred, its title and " · Poem" in the eyebrow', async ({
+  test('a reader sees the poem centred, its title and " · a poem" on the place line', async ({
     browser,
   }) => {
     runSql(`update public.chapters set status = 'published', published_title = draft_title,
@@ -146,7 +146,7 @@ test.describe('poem layout (LAYOUTS-4)', () => {
     runSql(`update public.stories set first_published_at = coalesce(first_published_at, now()),
         last_chapter_published_at = now() where id = '${storyId}';`);
     const page = await openAsPersona(browser, 'teacher', `/s/${slug}/${code}`);
-    await expect(page.getByText(/· Poem$/).first()).toBeVisible();
+    await expect(page.getByText(/· a poem$/).first()).toBeVisible();
 
     // Criterion 3: centred lines, the indent left out, and the title in the board's type.
     const lines = page.locator('.tmc-poem--centre .tmc-poem-line');
@@ -179,7 +179,8 @@ test.describe('poem layout (LAYOUTS-4)', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const indented = page.locator('.tmc-poem-line.tmc-poem-indent-1');
     await expect(indented).toHaveText('and every Thursday I count it:');
-    // One step (1.5 em) plus the 4 em hang, pulled back by the hang on the first line.
+    // One step (1.5 em) plus the 1.4 em hang (board B17, NEWLOOK-5b), pulled back by the hang on
+    // the first line.
     const box = await indented.evaluate((line) => {
       const computed = getComputedStyle(line);
       const em = Number.parseFloat(computed.fontSize);
@@ -188,8 +189,8 @@ test.describe('poem layout (LAYOUTS-4)', () => {
         textIndent: Number.parseFloat(computed.textIndent) / em,
       };
     });
-    expect(box.padding).toBeCloseTo(5.5, 1);
-    expect(box.textIndent).toBeCloseTo(-4, 1);
+    expect(box.padding).toBeCloseTo(2.9, 1);
+    expect(box.textIndent).toBeCloseTo(-1.4, 1);
     await page.context().close();
   });
 

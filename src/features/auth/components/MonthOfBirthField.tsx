@@ -7,11 +7,11 @@
  * Month names come from the browser in the interface language (Intl), in Romanian or English.
  * Who uses it: SignUpForm.
  */
-import { useTranslation } from 'react-i18next';
 
 import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon';
 import { InfoTooltip } from '@/components/ui/InfoTooltip';
 import { dateLocaleFor } from '../../../lib/romania-time';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** What the field needs. */
 interface MonthOfBirthFieldProps {
@@ -49,7 +49,7 @@ export function MonthOfBirthField({
   problem,
   onChange,
 }: MonthOfBirthFieldProps) {
-  const { t, i18n } = useTranslation('auth');
+  const { t, i18n } = useAuthTranslation();
   const errorId = problem === undefined ? undefined : 'sign-up-birth-month-error';
   const describedBy = ['sign-up-birth-month-why', errorId].filter(Boolean).join(' ');
   return (

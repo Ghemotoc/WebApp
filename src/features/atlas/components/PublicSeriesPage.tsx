@@ -1,80 +1,76 @@
 /**
- * PublicSeriesPage: /series/:seriesSlug, the reader's series page (story PREMIUM-2a, board B20).
+ * PublicSeriesPage: /series/:seriesSlug, the reader's series page (story PREMIUM-2a; redrawn to
+ * board B20 in NEWLOOK-5b, built like the story page B01).
  *
- * "Read / @writer / The Salt Mine books", "A series by <writer>", the name, a meta line with the
- * books and chapters, Report for anyone but the writer, then "Books, in order". Ratings apply per
- * book: a book above the reader's age is not listed at all and the totals leave it out (the
- * database does this, public_series()). PREMIUM-2d adds Follow the series and Share beside Report,
- * "In every book" and each book's own Start reading, Continue or Read again.
+ * The hero band (PublicSeriesHero: two covers, the facts, "A series by inkwolf", the name, the
+ * main button with the reader's thread, Follow the series), then the story page's three columns
+ * (kit `.srows`): the numbers with Share, Report and Block (SeriesAtGlance); "Books, in order"
+ * (PublicSeriesBook); "In every book" (SeriesInEveryBook). Last, "More by inkwolf" across the
+ * page's width. Ratings apply per book: a book above the reader's age is not listed at all and the
+ * totals leave it out (the database does this, public_series()).
+ * The board's 300 × 250 advert under "In every book" waits for the 5b database part, which adds
+ * the series page's ad slot (docs/board-fixes.md, "B20 advert").
  * Who calls it: src/app/router.tsx. What it calls: usePublicSeries → public_series(),
- * FollowButton (follow_series()), SeriesShareButton, ReportButton, SeriesInEveryBook and
- * PublicSeriesBook.
+ * useSeriesLibraryStates → story_library_state(), and the components above.
  */
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
 
-import { Breadcrumb } from '@/components/ui/Breadcrumb';
-import { MetaLine } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
-import { FollowButton } from '@/features/people/components/FollowButton';
-import { ReportButton } from '@/features/reporting/components/ReportButton';
+import { StorySuggestions } from '@/features/suggestions/components/StorySuggestions';
 
 import type { PublicSeries } from '../api/series';
+import { useSeriesLibraryStates } from '../hooks/useSeriesLibraryStates';
 import { usePublicSeries } from '../hooks/useSeries';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { PublicSeriesBook } from './PublicSeriesBook';
+import { PublicSeriesHero } from './PublicSeriesHero';
+import { SeriesAtGlance } from './SeriesAtGlance';
 import { SeriesInEveryBook } from './SeriesInEveryBook';
-import { SeriesShareButton } from './SeriesShareButton';
 
-/** The header: breadcrumb, "A series by", the name, the totals and Report. */
-function PublicSeriesHeader({ page }: { page: PublicSeries }) {
+/** The three columns' widths, the story page's (kit `.srows`). */
+const columnGrid =
+  'grid gap-8 min-[1024px]:grid-cols-[200px_minmax(0,1fr)] min-[1024px]:gap-10 min-[1200px]:grid-cols-[260px_minmax(0,1fr)_380px] min-[1200px]:gap-12';
+
+/**
+ * The page under the hero: the three columns, then "More by".
+ *
+ * @returns the columns and the shelf
+ */
+function SeriesBody({ page }: { page: PublicSeries }) {
   const { t } = useAtlasTranslation();
-  const writerName = page.writer.penName ?? page.writer.handle;
-  const chapterTotal = page.books.reduce((total, book) => total + book.chapterCount, 0);
+  const states = useSeriesLibraryStates(page.books);
+  const lastBook = page.books[page.books.length - 1];
   return (
-    <header className="flex flex-col gap-4">
-      <Breadcrumb
-        label={t('breadcrumb.label')}
-        steps={[
-          { label: t('series.reader.read'), to: '/discover' },
-          { label: page.writer.handle, to: `/u/${page.writer.handle}` },
-          { label: page.series.name },
-        ]}
-      />
-      <p className="m-0 type-body font-semibold text-ink-heading">
-        {t('series.reader.by')}{' '}
-        <Link to={`/u/${page.writer.handle}`} className="underline">
-          {writerName}
-        </Link>
-      </p>
-      <h1 className="m-0 type-title break-words text-ink-heading lg:type-display">
-        {page.series.name}
-      </h1>
-      <MetaLine
-        facts={[
-          { text: t('series.reader.books', { count: page.books.length }) },
-          { text: t('series.chapters', { count: chapterTotal }) },
-        ]}
-      />
-      <div className="flex flex-wrap items-start gap-3">
-        {/* A writer doesn't follow or report their own series. */}
-        {!page.isMine && (
-          <FollowButton
-            target={{ kind: 'series', slug: page.series.slug }}
-            targetLabel={page.series.name}
-          />
+    <>
+      <PublicSeriesHero page={page} states={states} />
+      <PageContainer className="pt-8 pb-16">
+        {/* 32 + 96 px from 1024 px: room for the covers hanging out of the band (board 128 px). */}
+        <div className={`${columnGrid} items-start min-[1024px]:pt-24`}>
+          <SeriesAtGlance page={page} />
+          <section aria-labelledby="public-series-books" className="grid min-w-0 gap-4">
+            <h2 id="public-series-books" className="m-0 type-h2 text-ink-heading">
+              {t('series.reader.booksHeading')}
+            </h2>
+            <ol className="m-0 list-none p-0">
+              {page.books.map((book, index) => (
+                <PublicSeriesBook key={book.storyId} book={book} state={states[index] ?? null} />
+              ))}
+            </ol>
+          </section>
+          <aside className="grid min-w-0 content-start gap-6 min-[1024px]:col-start-2 min-[1200px]:col-start-3">
+            <SeriesInEveryBook inEveryBook={page.inEveryBook} />
+          </aside>
+        </div>
+        {/* "More by" the writer, across the page's width (board B20 `.sfull`). */}
+        {lastBook !== undefined && (
+          <div className="pt-16 min-[1024px]:pt-20">
+            <StorySuggestions storySlug={lastBook.slug} isMoreByOnly />
+          </div>
         )}
-        <SeriesShareButton seriesSlug={page.series.slug} seriesName={page.series.name} />
-        {!page.isMine && (
-          <ReportButton
-            itemType="story_series"
-            itemReference={page.series.id}
-            itemLabel={page.series.name}
-          />
-        )}
-      </div>
-    </header>
+      </PageContainer>
+    </>
   );
 }
 
@@ -87,32 +83,18 @@ export function PublicSeriesPage() {
   const { t } = useAtlasTranslation();
   const { seriesSlug = '' } = useParams();
   const { page, loadFailed } = usePublicSeries(seriesSlug);
+  if (page !== undefined && page !== null) {
+    return (
+      <div className="tmc-rise">
+        <title>{page.series.name}</title>
+        <SeriesBody page={page} />
+      </div>
+    );
+  }
   return (
-    <PageContainer className="tmc-rise flex flex-col gap-12 pt-8 pb-16">
+    <PageContainer className="flex flex-col gap-4 pt-8 pb-16">
       {loadFailed && <Notice tone="error">{t('loadFailed')}</Notice>}
       {page === null && <Notice tone="info">{t('series.reader.notFound')}</Notice>}
-      {page !== undefined && page !== null && (
-        <>
-          <title>{page.series.name}</title>
-          <PublicSeriesHeader page={page} />
-          <section aria-labelledby="public-series-books" className="flex max-w-3xl flex-col gap-6">
-            <h2 id="public-series-books" className="m-0 type-heading text-ink-heading">
-              {t('series.reader.booksHeading')}
-            </h2>
-            <ol className="m-0 flex list-none flex-col gap-6 p-0">
-              {page.books.map((book, index) => (
-                <PublicSeriesBook
-                  key={book.storyId}
-                  book={book}
-                  writerName={page.writer.penName ?? page.writer.handle}
-                  isMain={index === 0}
-                />
-              ))}
-            </ol>
-          </section>
-          <SeriesInEveryBook inEveryBook={page.inEveryBook} />
-        </>
-      )}
     </PageContainer>
   );
 }

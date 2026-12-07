@@ -2,7 +2,7 @@
  * ShareButtonWhenNear: the Share button, fetched when the reader nears the end of the chapter
  * (story S1-E4-05).
  *
- * Why: the button sits in the end-of-chapter row, far below the first paragraph, so its file is
+ * Why: the button sits at the end of the chapter's meta line (NEWLOOK-5b), far below the first paragraph, so its file is
  * fetched only when the row comes within about a screen, as the comments are. That keeps the
  * chapter reader inside its 40 KB script budget (e2e/reader-performance.spec.ts, S1-E4-01b).
  * Until then an empty, button-sized place holds the row's layout still.
@@ -31,7 +31,8 @@ const fetchMargin = '800px';
 export function ShareButtonWhenNear({ chapter }: { chapter: SharedChapter }) {
   const marker = useRef<HTMLSpanElement>(null);
   const isNear = useIsNear(marker, fetchMargin);
-  const place = <span aria-hidden="true" className="inline-block h-11 w-24" />;
+  // The tiny button's size (24 px tall, NEWLOOK-5b), so the meta line doesn't jump.
+  const place = <span aria-hidden="true" className="inline-block h-6 w-20" />;
   return (
     <span ref={marker} className="inline-flex">
       {isNear ? (

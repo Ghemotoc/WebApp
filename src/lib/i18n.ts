@@ -10,7 +10,7 @@
  * Romanian is bundled; English downloads only when someone reads in English, or in a Nordic language
  * whose missing keys fall back to it (src/lib/i18n-loading.ts; the reader speed fix, 21 Nov 2026).
  * Where things come in from: src/locales/<language>/common.json, legal.json (the Legal centre,
- * S1-E14-01) and auth.json (sign-up and sign-in, S1-E2-01), account.json (setup and Settings, S1-E2-04), writing.json (the writer screens, S1-E3-01), reading.json (the story page and reader, S1-E3-05); editor.json (the chapter editor, S1-E3-02a) loads with the editor instead (src/features/writing/registerEditorTranslations.ts); email.json is for the emails only (Auth, S1-E11-19, and notifications, S1-E7-02)
+ * S1-E14-01), account.json (setup and Settings, S1-E2-04), writing.json (the writer screens, S1-E3-01), reading.json (the story page and reader, S1-E3-05); editor.json (the chapter editor, S1-E3-02a) loads with the editor instead (src/features/writing/registerEditorTranslations.ts), and auth.json (sign-up and sign-in, S1-E2-01) with the auth screens (src/features/auth/registerAuthTranslations.ts, NEWLOOK-5b); email.json is for the emails only (Auth, S1-E11-19, and notifications, S1-E7-02)
  * (scripts/build-auth-email-templates.ts) (the /design page adds its own
  * design.json when it loads, so production builds never carry it), and the product and company names from
  * src/config/brand.ts, which every translation can use as {{productName}} and {{companyName}}.
@@ -35,7 +35,6 @@ import {
 } from '@/schemas/interfaceLanguages';
 import { loadEnglishBeforeSwitching, preloadedResources } from '@/lib/i18n-loading';
 import romanianAccount from '@/locales/ro/account.json';
-import romanianAuth from '@/locales/ro/auth.json';
 import romanianCommon from '@/locales/ro/common.json';
 import romanianLegal from '@/locales/ro/legal.json';
 // Lane A: writing and reading (S1-E3, S1-E4).
@@ -97,7 +96,6 @@ function nordicTranslations(): Record<string, Record<string, Record<string, unkn
 const romanianTranslations = {
   common: romanianCommon,
   legal: romanianLegal,
-  auth: romanianAuth,
   account: romanianAccount,
   writing: romanianWriting,
   reading: romanianReading,
@@ -133,7 +131,7 @@ export function createI18n(language: SupportedLanguage = defaultLanguage): I18nI
     fallbackLng: { sv: ['en'], da: ['en'], nb: ['en'], default: [defaultLanguage] },
     supportedLngs: [...supportedLanguages],
     defaultNS: 'common',
-    ns: ['common', 'legal', 'auth', 'account'],
+    ns: ['common', 'legal', 'account'],
     initAsync: false,
     interpolation: {
       // React already escapes text it renders, so i18next must not escape it a second time.

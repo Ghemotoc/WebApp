@@ -1,45 +1,54 @@
 /**
- * ChapterEnd: what follows a chapter's text on the paper (story S1-E4-01a; the simplified design,
- * bundle CALM-5; design handover Step 3, "Reader on wide screens", point 4; board New-Reader).
+ * ChapterEnd: what follows a chapter's text (story S1-E4-01a; boards B02, B05 and B06 of the
+ * website new look, kit `.endline`, `.endrow` and `.endmeta`; NEWLOOK-5b).
  *
- * One row under a hairline, in every reader layout (WIDE-6; board B18, "How it acts" point 7;
- * Robert, 27 Nov 2026, 18:06 UTC): the quiet Like (S1-E6-03) and "Comment on the chapter", which
- * takes the reader to the comment field under the chapter (it moves focus there), on the left,
- * and the one main button, "Next: chapter 15", on the right; on a narrow screen Next wraps to its
- * own line below. There is no "End of chapter 14 of 15" line any more. Under the row, Share
- * (S1-E4-05, fetched when the row nears the screen) and "Report chapter" (the shared
- * ReportButton, S1-E10-01, reportable type "chapter" with the chapter's row ID) as text buttons.
- * After the latest chapter: "That's the latest chapter so far." takes Next's place, with a way
- * back to the story beside Comment (and "Next chapter Thursday" while one is scheduled, CALM-6). After the chapter the writer
- * marked as the last (board B06-ReaderLast; BOOKS B06, user story 2.6): "That's the end of the
- * story." over "Completed · 15 chapters" on the left, and the main button becomes "More by
- * inkwolf", the writer's stories. What next and the More by rows follow under the paper
- * (StoryEnd, in ChapterReading).
- * Who uses it: ReadingPaper. What it calls: LikeButton, ShareButtonWhenNear, ReportButton and
- * ChapterClassPointsWhenNear.
+ * As drawn, under the last paragraph with no rule:
+ *   1. the end line (ChapterEndLine): "Next: chapter 15, The lamp room · New today · 12 min"
+ *      when the next chapter is out (B05), "That's the end of the story · Completed · 9
+ *      chapters" after the chapter the writer marked as the last (B06), nothing after the latest
+ *      chapter so far (B02);
+ *   2. the row: the quiet "Like · 639" (S1-E6-03) and the quiet "Chapter comments · 86", which
+ *      takes the reader to the comment field under the chapter (it moves focus there), then at
+ *      the far end the one main button: "Next: chapter 15";
+ *      "Next chapter Friday" while the next one is scheduled (CALM-6), which opens the story page
+ *      where Follow is; "More by inkwolf" at the end of a story; or, after the latest chapter with
+ *      nothing scheduled, the words "That's the latest chapter so far.";
+ *   3. the meta line (ChapterEndMeta): "212 notes and 86 comments on this chapter · 1,240
+ *      readers reached the end", with the tiny quiet Share at its end (S1-E4-05, fetched when the
+ *      line nears the screen; the boards draw no Share in the reader, so it stays out of the row,
+ *      docs/board-fixes.md).
+ * Report sits in the reader's bar (board B02), so the end has none. Class points follow, only on
+ * a chapter shared with a class that has them on (CLASS-POINTS).
+ * Who uses it: ReadingPaper. What it calls: ChapterEndLine, LikeButton, ShareButtonWhenNear,
+ * ChapterEndMeta and ChapterClassPointsWhenNear.
  */
+import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { ChapterClassPointsWhenNear } from '@/features/class-points/components/ChapterClassPointsWhenNear';
-import { ReportButton } from '@/features/reporting/components/ReportButton';
 import { ShareButtonWhenNear } from '@/features/sharing/components/ShareButtonWhenNear';
-import { chapterPhrase } from '@/lib/chapter-kinds';
+import { chapterPhrase, unitContext } from '@/lib/chapter-kinds';
 
 import type { ReaderChapter } from '../api/chapter';
+import type { StoryPageData } from '../api/storyPage';
 import { isStoryEnd, nextChapterText } from '../lib/chapterPlace';
+import { ParagraphCommentsContext } from '../lib/paragraphCommentsContext';
 import { toSharedChapter } from '../lib/toSharedChapter';
+import { useReaderUnit } from '../lib/readerUnit';
 
+import { ChapterEndLine } from './ChapterEndLine';
+import { ChapterEndMeta } from './ChapterEndMeta';
 import { LikeButton } from './LikeButton';
-import { CommentIcon, ForwardArrowIcon } from './ReaderIcons';
 
-/** The quiet 44 px button's classes ("Comment on the chapter", "Back to the story"). */
-const quietButton =
-  'inline-flex h-11 items-center gap-2 rounded-full button-glass px-4 type-body font-semibold text-ink-heading no-underline';
+/** The quiet and main buttons of the row (the new look's 44 px buttons). */
+const quietButton = buttonClassName({ variant: 'secondary' });
+const mainButton = buttonClassName({ variant: 'primary' });
 
 /**
- * Takes the reader to the chapter's comment field and gives it focus (handover Step 3, point 4),
- * or to the comments' heading while the field isn't on the page (comments off, still loading).
+ * Takes the reader to the chapter's comment field and gives it focus, or to the comments'
+ * heading while the field isn't on the page (comments off, still loading).
  */
 function goToCommentField() {
   const section = document.querySelector('[aria-labelledby="comments-heading"]');
@@ -51,131 +60,98 @@ function goToCommentField() {
   document.getElementById('comments-heading')?.scrollIntoView({ block: 'start' });
 }
 
-/** The main button's classes ("Next: chapter 15", "More by inkwolf"). */
-const mainButton =
-  'inline-flex h-11 items-center gap-2 rounded-full button-main px-4 type-body font-semibold no-underline';
+/**
+ * "Chapter comments · 86": the chapter's own comments, once the counts are in. With the
+ * writer's comments off there is no button.
+ *
+ * @returns the button, or nothing
+ */
+function ChapterCommentsButton() {
+  const { t, i18n } = useTranslation('reading');
+  const comments = useContext(ParagraphCommentsContext);
+  if (comments !== null && !comments.counts.commentsEnabled) return null;
+  const count = comments?.counts.chapterComments ?? null;
+  return (
+    <button type="button" onClick={goToCommentField} className={quietButton}>
+      {/* One span, so the button's gap doesn't open up "Chapter comments  · 86" (as LikeWords). */}
+      <span>
+        {t('reader.chapterComments')}
+        {count !== null && (
+          <span className="font-normal">
+            {' · '}
+            {new Intl.NumberFormat(i18n.language).format(count)}
+          </span>
+        )}
+      </span>
+    </button>
+  );
+}
 
 /**
- * The right of the row: Next, or after the latest chapter why there is none yet. The end of a
- * story has its own row above (StoryEndRow), so nothing here.
+ * The far end of the row: Next, the scheduled next chapter, More by, or the latest-chapter words.
  *
- * @returns Next, the latest-chapter lines, or nothing
+ * @returns the main button, or the words when there is nowhere to go yet
  */
 function WayOn({ chapter }: { chapter: ReaderChapter }) {
-  const { t } = useTranslation('reading');
-  if (isStoryEnd(chapter)) return null;
-  if (chapter.nextCode === null) return <NoNextYet chapter={chapter} />;
-  return (
-    <Link to={`/s/${chapter.story.slug}/${chapter.nextCode}`} className={mainButton}>
-      {chapterPhrase(
-        t,
-        { kind: chapter.nextKind, kindNumber: chapter.nextKindNumber },
-        { numbered: 'reader.readNext', named: 'reader.readNextNamed' },
-      )}
-      <ForwardArrowIcon />
-    </Link>
-  );
-}
-
-/**
- * The left of the row: Like and "Comment on the chapter", and after the latest chapter so far a
- * way back to the story (the end of a story has "More by" instead).
- *
- * @returns the quiet buttons
- */
-function ChapterActions({ chapter }: { chapter: ReaderChapter }) {
-  const { t } = useTranslation('reading');
-  return (
-    <div className="flex flex-wrap items-center gap-2">
-      <LikeButton address={{ storySlug: chapter.story.slug, chapterCode: chapter.code }} />
-      <button type="button" onClick={goToCommentField} className={quietButton}>
-        <CommentIcon />
-        {t('reader.commentOnChapter')}
-      </button>
-      {chapter.nextCode === null && !isStoryEnd(chapter) && (
-        <Link to={`/s/${chapter.story.slug}`} className={quietButton}>
-          {t('reader.backToStory')}
-        </Link>
-      )}
-    </div>
-  );
-}
-
-/**
- * The top row at the end of a story (board B06-ReaderLast; user story 2.6): "That's the end of
- * the story." over "Completed · 15 chapters", and "More by inkwolf" as the main button, which
- * opens the writer's stories.
- */
-function StoryEndRow({ chapter }: { chapter: ReaderChapter }) {
-  const { t } = useTranslation('reading');
+  const { t, i18n } = useTranslation('reading');
+  const unit = useReaderUnit();
   const writer = chapter.story.writer;
-  return (
-    <div className="mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-hairline pt-6">
-      <div>
-        <p className="m-0 type-label font-semibold text-ink-heading">{t('reader.endOfStory')}</p>
-        <p className="m-0 type-meta text-ink-muted">
-          {t('reader.completedChapters', { count: chapter.number })}
-        </p>
-      </div>
+  // B06: the end of the story leads to the writer's other stories.
+  if (isStoryEnd(chapter)) {
+    return (
       <Link to={`/u/${writer.handle}/stories`} className={mainButton}>
         {t('reader.moreBy', { name: writer.displayName })}
       </Link>
-    </div>
-  );
-}
-
-/**
- * After the latest chapter so far (CALM-6): "That's the latest chapter so far.", with "Next
- * chapter Thursday" while one is scheduled. The end of a story has StoryEndRow instead.
- */
-function NoNextYet({ chapter }: { chapter: ReaderChapter }) {
-  const { t, i18n } = useTranslation('reading');
+    );
+  }
+  if (chapter.nextCode !== null) {
+    return (
+      <Link to={`/s/${chapter.story.slug}/${chapter.nextCode}`} className={mainButton}>
+        {chapterPhrase(
+          t,
+          { kind: chapter.nextKind, kindNumber: chapter.nextKindNumber },
+          { numbered: 'reader.readNext', named: 'reader.readNextNamed' },
+          unitContext(unit),
+        )}
+      </Link>
+    );
+  }
+  // B02: the latest chapter so far, with the next one's day while one is scheduled (CALM-6).
   const nextLine = nextChapterText(t, chapter.nextChapter, i18n.language, new Date());
+  if (nextLine === null) {
+    return <p className="m-0 type-body text-ink-muted">{t('reader.latestChapter')}</p>;
+  }
   return (
-    <div className="flex flex-col gap-1">
-      <p className="m-0 type-body text-ink-muted">{t('reader.latestChapter')}</p>
-      {nextLine !== null && <p className="m-0 type-body text-ink-muted">{nextLine}</p>}
-    </div>
+    <Link to={`/s/${chapter.story.slug}`} className={mainButton}>
+      {nextLine}
+    </Link>
   );
 }
 
 /**
  * Renders the end of the chapter.
  *
- * @returns the row of Like, Comment and Next, then Share and Report, and class points
+ * @param props.chapter - the open chapter
+ * @param props.story - the story page's facts, or null while they load (for the end line)
+ * @returns the end line, the row, the meta line and class points
  */
-export function ChapterEnd({ chapter }: { chapter: ReaderChapter }) {
-  const { t } = useTranslation('reading');
-  const isEnd = isStoryEnd(chapter);
+export function ChapterEnd(props: { chapter: ReaderChapter; story: StoryPageData | null }) {
+  const { chapter, story } = props;
   return (
     <>
-      {/* BOOKS B06: the end of the story keeps its own row first. */}
-      {isEnd && <StoryEndRow chapter={chapter} />}
-      <div
-        className={
-          isEnd
-            ? 'mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3'
-            : 'mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-hairline pt-6'
-        }
-      >
-        <ChapterActions chapter={chapter} />
+      <ChapterEndLine chapter={chapter} story={story} />
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <LikeButton address={{ storySlug: chapter.story.slug, chapterCode: chapter.code }} />
+        <ChapterCommentsButton />
+        <span className="hidden flex-1 min-[600px]:block" aria-hidden="true" />
         <WayOn chapter={chapter} />
       </div>
-      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <ChapterEndMeta />
         <ShareButtonWhenNear chapter={toSharedChapter(chapter)} />
-        <ReportButton
-          itemType="chapter"
-          itemReference={chapter.id}
-          itemLabel={chapterPhrase(
-            t,
-            chapter,
-            { numbered: 'reader.reportLabel', named: 'reader.reportLabelNamed' },
-            { story: chapter.story.title },
-          )}
-        />
       </div>
       {/* CLASS-POINTS: class points, only on a chapter shared with a class that has them on. */}
-      <div className="mt-8">
+      <div className="mt-8 empty:hidden">
         <ChapterClassPointsWhenNear chapterId={chapter.id} />
       </div>
     </>

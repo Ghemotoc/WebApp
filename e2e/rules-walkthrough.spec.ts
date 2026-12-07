@@ -87,7 +87,7 @@ test.describe('the rules walkthrough before a first comment (MUST-1c)', () => {
     await expect(box).toHaveValue('Loved the ending');
     await expect(box).toBeFocused();
     await page.getByRole('button', { name: 'Post comment' }).click();
-    await expect(page.getByRole('heading', { name: '1 comment' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '1 chapter comment' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Be kind' })).toHaveCount(0);
     await expect
       .poll(() =>

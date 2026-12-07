@@ -127,7 +127,7 @@ test.describe('play reader (LAYOUTS-3)', () => {
 
   test('from 600 px each name sits in a column beside its line', async ({ browser }) => {
     const page = await openPlay(browser, 1440);
-    await expect(page.getByText(/^Chapter \d+( of \d+)? · Play$/)).toBeVisible();
+    await expect(page.getByText(/^Chapter \d+( of \d+)? · a play$/)).toBeVisible();
     const speech = page.locator('.tmc-play-say').first();
     const { name, line } = await speechBoxes(page);
     // The name is at the left and the line starts to its right, on the same row: the two sit on

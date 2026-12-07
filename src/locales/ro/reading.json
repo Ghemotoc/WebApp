@@ -22,6 +22,10 @@
     "aiLabel": "Folosirea AI",
     "contentNoteHeading": "Note despre conținut de la autor",
     "chaptersHeading": "Capitole",
+    "poemCountFact_other": "{{count}} de poezii",
+    "poemCountFact_few": "{{count}} poezii",
+    "poemCountFact_one": "{{count}} poezie",
+    "chaptersHeading_poem": "Poezii",
     "chapterNumber": "Capitolul {{number}}",
     "untitledChapter": "Fără titlu",
     "editedOn": "Modificat {{date}}",
@@ -121,6 +125,7 @@
     "chapterRead": "Citit",
     "placePercent": "{{percent}}%",
     "foldRange": "Capitolele {{from}} până la {{to}}",
+    "foldRange_poem": "Poeziile {{from}} până la {{to}}",
     "foldRead": "Citite",
     "showCount": "Arată {{value}}",
     "viewChapters": "Vezi {{value}}",
@@ -128,6 +133,7 @@
     "reportShortEnd": "povestea",
     "blockWriter": "Blochează",
     "updatesLabel": "Capitole noi",
+    "updatesLabel_poem": "Poezii noi",
     "lastUpdateLabel": "Ultimul capitol",
     "readsLabel": "Citiri",
     "likesLabel": "Aprecieri",
@@ -141,6 +147,7 @@
       "6": "Sâmbăta"
     },
     "threadChapter": "Capitolul {{number}}",
+    "threadChapter_poem": "Poezia {{number}}",
     "threadChapterNamed": "{{kind}}",
     "threadBarLabel": "{{percent}}% citit",
     "rankOf": "din {{value}}",
@@ -158,7 +165,9 @@
     "documentTitle": "{{chapter}} · {{story}}",
     "next": "Capitolul următor",
     "kicker": "Capitolul {{number}} din {{total}}",
+    "kicker_poem": "Poezia {{number}} din {{total}}",
     "kickerNumberOnly": "Capitolul {{number}}",
+    "kickerNumberOnly_poem": "Poezia {{number}}",
     "by": "de",
     "minutes_one": "{{count}} minut de citit",
     "minutes_few": "{{count}} minute de citit",
@@ -169,15 +178,12 @@
     "edited": "modificat {{date}}",
     "untitled": "Capitol fără titlu",
     "readNext": "Următorul: capitolul {{number}}",
+    "readNext_poem": "Următoarea: poezia {{number}}",
     "readNextNamed": "Următorul: {{kind}}",
     "latestChapter": "Acesta e cel mai nou capitol de până acum.",
-    "endOfStory": "Acesta e sfârșitul poveștii.",
-    "completedChapters_one": "Încheiată · {{count}} capitol",
-    "completedChapters_few": "Încheiată · {{count}} capitole",
-    "completedChapters_other": "Încheiată · {{count}} de capitole",
     "moreBy": "Mai multe de {{name}}",
     "whatNext": "Ce urmează",
-    "storyComplete": "{{story}} e încheiată. Trece la Terminate în Bibliotecă, iar cititorii care o urmăresc primesc o ultimă notificare.",
+    "storyComplete": "{{story}} trece la Terminate în Bibliotecă, iar cei care o urmăresc primesc o ultimă notificare.",
     "nextChapterDay": "Următorul capitol {{day}}",
     "lastChapterDay": "Ultimul capitol {{day}}",
     "chapterDay": {
@@ -195,6 +201,7 @@
     "reportLabel": "capitolul {{number}} din {{story}}",
     "reportLabelNamed": "{{kind}} din {{story}}",
     "savedPlace": "Te-ai oprit la {{percent}}% din acest capitol.",
+    "savedPlace_poem": "Te-ai oprit la {{percent}}% din această poezie.",
     "goToSavedPlace": "Mergi acolo",
     "sharedPassage": {
       "found": "Ai deschis un link către un pasaj. E evidențiat mai jos.",
@@ -210,16 +217,21 @@
       "earlier_few": "{{count}} comentarii la o versiune mai veche a capitolului",
       "earlier_other": "{{count}} de comentarii la o versiune mai veche a capitolului",
       "sheetLabel": "Comentarii la acest paragraf",
-      "earlierSheetLabel": "Comentarii la o versiune mai veche"
+      "earlierSheetLabel": "Comentarii la o versiune mai veche",
+      "writerAnswered": "{{name}}, scriitorul a răspuns"
     },
     "chapterBar": "Capitol",
     "backTo": "Înapoi la {{story}}",
     "chapterNavigation": "Navigare între capitole",
+    "navigation": {
+      "latest": "Cel mai nou",
+      "theEnd": "Sfârșit",
+      "sideName": "{{words}}: {{title}}"
+    },
     "previousChapter": "Capitolul anterior",
     "previousChapterNamed": "Capitolul anterior: {{title}}",
     "nextChapter": "Capitolul următor",
     "nextChapterNamed": "Capitolul următor: {{title}}",
-    "commentOnChapter": "Comentează capitolul",
     "tools": "Unelte de citire",
     "about": {
       "title": "Despre poveste",
@@ -234,11 +246,42 @@
       "button_one": "{{count}} comentariu la: {{words}}",
       "button_few": "{{count}} comentarii la: {{words}}",
       "button_other": "{{count}} de comentarii la: {{words}}",
-      "comment": "Comentează",
+      "comment": "Adaugă o notă",
       "tooLong": "Alege mai puțin ca să comentezi",
       "tooLongHint": "Cel mult {{limit}} de caractere. Cuvintele alese au {{count}}.",
       "barLabel": "Comentează cuvintele alese"
-    }
+    },
+    "storyButton": "Povestea",
+    "backToStoryPage": "Povestea, înapoi la pagina ei",
+    "theLastChapter": "ultimul capitol",
+    "theLastChapter_poem": "ultima poezie",
+    "chapterComments": "Comentarii la capitol",
+    "endLine": {
+      "storyEnd": "Aici se termină povestea",
+      "completed": "Încheiată",
+      "chapters_one": "{{count}} capitol",
+      "chapters_few": "{{count}} capitole",
+      "chapters_other": "{{count}} de capitole",
+      "next": "{{place}}, {{title}}",
+      "newToday": "Nou azi",
+      "minutes_one": "{{count}} min",
+      "minutes_few": "{{count}} min",
+      "minutes_other": "{{count}} min"
+    },
+    "endMeta": {
+      "notes_one": "{{shown}} notă",
+      "notes_few": "{{shown}} note",
+      "notes_other": "{{shown}} de note",
+      "comments_one": "{{shown}} comentariu",
+      "comments_few": "{{shown}} comentarii",
+      "comments_other": "{{shown}} de comentarii",
+      "both": "{{notes}} și {{comments}} la acest capitol",
+      "onChapter": "{{words}} la acest capitol",
+      "readers_one": "{{shown}} cititor a ajuns la final",
+      "readers_few": "{{shown}} cititori au ajuns la final",
+      "readers_other": "{{shown}} de cititori au ajuns la final"
+    },
+    "notInLanguageYet": "încă nu e în {{language}}"
   },
   "teaser": {
     "shared": "Trimis ție · capitolul {{number}} din {{total}}",
@@ -323,13 +366,13 @@
   },
   "poem": {
     "stanza": "Strofa {{number}}",
-    "layout": "Poezie"
+    "layout": "o poezie"
   },
   "play": {
     "characters": "Personaje",
     "charactersButton": "Personaje",
     "close": "Închide personajele",
-    "layout": "Teatru"
+    "layout": "o piesă de teatru"
   },
   "editions": {
     "translatedFromBy": "Tradus din {{language}} de {{name}}"
@@ -361,8 +404,7 @@
     "title": "Cuprins",
     "close": "Închide cuprinsul",
     "youAreHere": "Ești aici",
-    "loading": "Se încarcă capitolele…",
-    "row": "{{number}}. {{title}}"
+    "loading": "Se încarcă capitolele…"
   },
   "footnote": {
     "label": "Nota de subsol {{number}}",
@@ -417,6 +459,7 @@
     "minutes_other": "{{count}} min",
     "hiddenCount_one": "{{count}} parte lipsă ascunsă.",
     "hiddenCount_few": "{{count}} părți lipsă ascunse.",
-    "hiddenCount_other": "{{count}} de părți lipsă ascunse."
+    "hiddenCount_other": "{{count}} de părți lipsă ascunse.",
+    "navigationPlace": "{{number}} din {{count}} în bibliotecă"
   }
 }

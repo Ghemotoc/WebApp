@@ -4,7 +4,7 @@
  * It opens "Share this series": the series page's link with "Copy link" and, on a device with its
  * own share menu, "Share with an app". Nothing is stored or counted (rule 7). The link names the
  * series only; each book's own rules still apply to whoever opens it.
- * Who uses it: PublicSeriesPage. What it calls: the sharing feature's SharingModal, ShareLinkRow
+ * Who uses it: SeriesAtGlance (as a small text link since NEWLOOK-5b). What it calls: the sharing feature's SharingModal, ShareLinkRow
  * and shareWithSystem(); the site's address comes from the brand config.
  */
 import { useState } from 'react';
@@ -24,6 +24,11 @@ import { useAtlasTranslation } from '../registerAtlasTranslations';
 export interface SeriesShareButtonProps {
   seriesSlug: string;
   seriesName: string;
+  /**
+   * "meta" draws the small text link of the series page's left column (board B20 `.slinks`,
+   * NEWLOOK-5b); "button" (the default) the quiet button.
+   */
+  look?: 'button' | 'meta';
 }
 
 /**
@@ -63,7 +68,11 @@ function SystemShareButton({ name, link }: { name: string; link: string }) {
  *
  * @returns the button and the dialog
  */
-export function SeriesShareButton({ seriesSlug, seriesName }: SeriesShareButtonProps) {
+export function SeriesShareButton({
+  seriesSlug,
+  seriesName,
+  look = 'button',
+}: SeriesShareButtonProps) {
   const { t } = useAtlasTranslation();
   const { i18n } = useTranslation();
   // The link row's own words live in the sharing feature.
@@ -73,7 +82,8 @@ export function SeriesShareButton({ seriesSlug, seriesName }: SeriesShareButtonP
   return (
     <>
       <Button
-        variant="secondary"
+        variant={look === 'meta' ? 'text' : 'secondary'}
+        className={look === 'meta' ? 'hit-target h-6 type-meta' : undefined}
         aria-haspopup="dialog"
         aria-label={t('series.reader.share.buttonLabel', { name: seriesName })}
         onClick={() => setIsOpen(true)}

@@ -27,14 +27,17 @@ type CopyOutcome = 'none' | 'copied' | 'failed';
  *
  * @param props.address - the chapter
  * @param props.blocks - the blocks the selection covers, or null when they can't be told
+ * @param props.className - the floating selection bar's button look (board B12), if it sits there
  * @returns the button and its outcome line
  */
 export function PassageLinkButton({
   address,
   blocks,
+  className,
 }: {
   address: ChapterAddress;
   blocks: SpotRange | null;
+  className?: string;
 }) {
   const { t } = useTranslation('sharing');
   const [outcome, setOutcome] = useState<CopyOutcome>('none');
@@ -58,6 +61,7 @@ export function PassageLinkButton({
     <>
       <Button
         variant="secondary"
+        className={className}
         onMouseDown={(event) => event.preventDefault()}
         onClick={() => void copyLink(blocks)}
       >

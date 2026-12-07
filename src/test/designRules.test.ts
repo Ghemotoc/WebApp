@@ -107,7 +107,7 @@ const plainDateInput = /type(=|: ?)["'](date|datetime-local|time)["']/;
 /** Files that may keep a plain date or time input, with why. */
 const plainDateInputExceptions = [
   '/src/components/ui/DateTimeField.tsx', // the one field everyone else uses
-  '/src/features/reading/components/ReadingComfortFields.tsx', // a time of day on its own
+  '/src/features/reading/components/NightHours.tsx', // a time of day on its own
   // Staff forms the staff sweep moves to DateTimeField (S1-E11-49, S1-E11-55); the list only shrinks.
   '/src/features/contests/components/staff/ContestFieldGroups.tsx',
   '/src/features/data-requests/components/staff/NewDataRequestForm.tsx',

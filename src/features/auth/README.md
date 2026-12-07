@@ -46,3 +46,6 @@ Google, Apple, Microsoft and passkeys (S1-E2-09), behind the `social_login` and 
 The country and its age rules (MARKETS-1):
 - `components/CountryFields.tsx`: "Country you live in" and, where a region has its own law, "Province or state"; used at sign-up and in Settings.
 - `api/ageRules.ts` and `hooks/useAgeRules.ts`: the age rules by country (`country_age_rules`, public read); the rules themselves are mirrored in `src/lib/age-rules.ts`.
+
+Texts (NEWLOOK-5b):
+- `registerAuthTranslations.ts`: the "auth" namespace (`src/locales/ro/auth.json`, `en/auth.json`) loads with the auth screens, not with every page. Every component that shows auth text calls `useAuthTranslation()` instead of `useTranslation('auth')`, so the text is registered on its first render, wherever the component is borrowed (Settings, the staff sign-in, the account deletion check).

@@ -95,6 +95,7 @@
   },
   "startReading": "Start reading",
   "continueChapter": "Continue chapter {{number}}",
+  "continueChapter_poem": "Continue: poem {{number}}",
   "continueChapterNamed": "Continue {{kindInSentence}}",
   "habit": {
     "heading": "Reading days",

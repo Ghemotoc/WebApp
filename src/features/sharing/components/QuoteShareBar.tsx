@@ -12,14 +12,21 @@
  * five blocks. Both share the writer's passage switch, which is off for 16+ and 18+ stories.
  * IDEAS-3f adds "Discuss in the forums" (DiscussPassageButton, IDEA-20261102-10) for a public story,
  * asked with usePassageDiscussion.
+ * NEWLOOK-5b (board B12): with a mouse, when the comments' bar floats over the selection, the
+ * buttons sit in that bar instead ("Quote card" with its icon, beside "Add a note"; through
+ * lib/selectionBarSlot), and the bar at the foot is left out. It stays at the foot where there is
+ * no floating bar: comments off or paused, or a touch screen.
  * Who uses it: QuoteShareWatcher, which fetches this file on the first selection. What it calls: useQuoteCardState,
  * useQuoteSelection and, on the first press, LoadedQuoteDialog (fetched then, for the reader's
  * 40 KB script budget).
  */
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
+import { useSelectionBarSlot } from '@/lib/selectionBarSlot';
 
 import { usePassageDiscussion } from '../hooks/usePassageDiscussion';
 import { useQuoteCardState } from '../hooks/useQuoteCardState';
@@ -71,6 +78,86 @@ function QuotePart({ selection, onQuote }: { selection: QuoteSelection; onQuote:
   );
 }
 
+/** The look of a button in the floating bar (src/styles/index.css, board B12). */
+const inBarButton = 'tmc-select-pill__button';
+
+/**
+ * The buttons inside the floating bar (board B12): "Quote card" with its icon while the passage
+ * fits a card, then the passage link and Discuss, as in the bar at the foot.
+ *
+ * @returns the buttons
+ */
+function BarButtons(props: {
+  chapter: SharedChapter;
+  selection: QuoteSelection;
+  mayDiscuss: boolean;
+  onQuote: () => void;
+}) {
+  const { t } = useTranslation('sharing');
+  const { chapter, selection } = props;
+  return (
+    <>
+      {selection.fits ? (
+        <button
+          type="button"
+          className={inBarButton}
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={props.onQuote}
+        >
+          <ActionIcon name="quote" size={16} />
+          {t('button.quoteButton')}
+        </button>
+      ) : (
+        <p>{t('button.quoteTooLong', { count: selection.length })}</p>
+      )}
+      <PassageLinkButton
+        address={chapter.address}
+        blocks={selection.blocks}
+        className={inBarButton}
+      />
+      {props.mayDiscuss && (
+        <DiscussPassageButton chapter={chapter} selection={selection} className={inBarButton} />
+      )}
+    </>
+  );
+}
+
+/**
+ * True once `isWanted` has held for a short while: the bar at the foot waits that long for the
+ * floating bar, which comes 150 ms after the mouse lets go, so it never flashes up first.
+ *
+ * @param isWanted - whether the foot bar would show now
+ * @returns whether to show it
+ */
+function useAfterAWhile(isWanted: boolean): boolean {
+  const [hasWaited, setHasWaited] = useState(false);
+  useEffect(() => {
+    if (!isWanted) return undefined;
+    const timer = window.setTimeout(() => setHasWaited(true), 300);
+    // Starting again (a new selection, or the floating bar went) waits again.
+    return () => {
+      window.clearTimeout(timer);
+      setHasWaited(false);
+    };
+  }, [isWanted]);
+  return isWanted && hasWaited;
+}
+
+/**
+ * The bar at the foot, used where no floating bar is drawn.
+ *
+ * @returns the bar
+ */
+function FootBar({ children }: { children: ReactNode }) {
+  return (
+    <div className="tmc-quote-share-bar fixed inset-x-0 bottom-4 z-30 flex justify-center px-4">
+      <div className="flex max-w-full flex-wrap items-center gap-3 rounded-card border border-border bg-surface px-4 py-2 shadow-popover">
+        {children}
+      </div>
+    </div>
+  );
+}
+
 /**
  * Renders the bar while a passage is selected, and the dialog once pressed.
  *
@@ -85,22 +172,34 @@ export function QuoteShareBar({ chapter }: { chapter: SharedChapter }) {
   // The dialog keeps the passage and the limit as they were when the reader pressed the button.
   const [openQuote, setOpenQuote] = useState<OpenQuote | null>(null);
   const [isOpen, setIsOpen] = useState(false);
+  const slot = useSelectionBarSlot();
+  const isShown = selection !== null && !isOpen;
+  const isFootShown = useAfterAWhile(isShown && slot === null);
+  /** Opens the card with the passage as it is now. */
+  function onQuote() {
+    if (selection === null) return;
+    setOpenQuote({ passage: selection.passage, isAlreadyMade: state.alreadyMade });
+    setIsOpen(true);
+  }
   return (
     <>
-      {selection !== null && !isOpen && (
-        <div className="tmc-quote-share-bar fixed inset-x-0 bottom-4 z-30 flex justify-center px-4">
-          <div className="flex max-w-full flex-wrap items-center gap-3 rounded-card border border-border bg-surface px-4 py-2 shadow-popover">
-            <QuotePart
-              selection={selection}
-              onQuote={() => {
-                setOpenQuote({ passage: selection.passage, isAlreadyMade: state.alreadyMade });
-                setIsOpen(true);
-              }}
-            />
-            <PassageLinkButton address={chapter.address} blocks={selection.blocks} />
-            {mayDiscuss && <DiscussPassageButton chapter={chapter} selection={selection} />}
-          </div>
-        </div>
+      {isShown &&
+        slot !== null &&
+        createPortal(
+          <BarButtons
+            chapter={chapter}
+            selection={selection}
+            mayDiscuss={mayDiscuss}
+            onQuote={onQuote}
+          />,
+          slot,
+        )}
+      {isFootShown && selection !== null && (
+        <FootBar>
+          <QuotePart selection={selection} onQuote={onQuote} />
+          <PassageLinkButton address={chapter.address} blocks={selection.blocks} />
+          {mayDiscuss && <DiscussPassageButton chapter={chapter} selection={selection} />}
+        </FootBar>
       )}
       {openQuote !== null && (
         <Suspense fallback={null}>

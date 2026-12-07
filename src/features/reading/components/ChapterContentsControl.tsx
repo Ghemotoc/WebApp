@@ -12,8 +12,10 @@
  */
 import { useTranslation } from 'react-i18next';
 
-import { ActionIcon } from '@/components/icons/ActionIcon';
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { cn } from '@/lib/utils';
+
+import { openButtonClass } from './ReadingSettingsControl';
 
 /** The button's id, which ChapterContentsPlace gives focus back to when the panel closes. */
 export const chapterContentsButtonId = 'chapter-contents-button';
@@ -40,16 +42,16 @@ export function ChapterContentsControl({ isOpen, onToggle }: ChapterContentsCont
     <button
       id={chapterContentsButtonId}
       type="button"
-      aria-label={t('contents.button')}
       aria-expanded={isOpen}
       aria-controls={isOpen ? chapterContentsPanelId : undefined}
       onClick={onToggle}
-      className={cn(
-        'inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink-heading',
-        isOpen ? 'bg-tint' : 'hover:bg-tint',
+      className={buttonClassName(
+        { variant: 'secondary', size: 'md' },
+        cn('shrink-0', isOpen && openButtonClass),
       )}
     >
-      <ActionIcon name="list" size={20} />
+      {/* Board B02: the quiet button says "Contents", which is its name too. */}
+      {t('contents.button')}
     </button>
   );
 }

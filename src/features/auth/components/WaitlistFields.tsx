@@ -11,11 +11,11 @@
  * code (an invite skips the queue, so its question isn't needed).
  * What it calls: nothing; the answers go with the sign-up (api/signUp.ts, waitlistData()).
  */
-import { useTranslation } from 'react-i18next';
 
 import { ChoiceChips } from '@/components/ui/ChoiceChips';
 
 import type { useSignUpForm } from '../hooks/useSignUpForm';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** The choices, in the order the question reads. */
 const interests = ['write', 'read', 'both'] as const;
@@ -27,7 +27,7 @@ const interests = ['write', 'read', 'both'] as const;
  * @returns the fields and the note
  */
 export function WaitlistFields({ form }: { form: ReturnType<typeof useSignUpForm> }) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const { answers, setField, problems } = form;
   const problem = problems.waitlistInterest;
   return (

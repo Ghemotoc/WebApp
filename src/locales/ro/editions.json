@@ -3,6 +3,7 @@
   "readInList": "Citește în",
   "staysOnChapter": "Rămâi la capitolul {{number}}. Alegerea ta se păstrează pentru această poveste.",
   "staysOnChapterNamed": "Rămâi la {{kindInSentence}}. Alegerea ta se păstrează pentru această poveste.",
+  "chapterStays": "Capitolul rămâne același. Alegerea se păstrează pentru această poveste.",
   "original": "Original",
   "translatedBy": "Tradus de {{name}}",
   "shownForPage": "Afișat în {{language}} pentru că pagina este în {{language}}. Disponibil și în {{others}}. Alegerea se păstrează pentru această poveste.",

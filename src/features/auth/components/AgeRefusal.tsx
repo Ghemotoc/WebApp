@@ -10,10 +10,10 @@
  * By the time this shows, the form's answers have been cleared and nothing was sent.
  * Who uses it: SignUpCardBody, in place of the form.
  */
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import type { AgeRefusalReason } from '../hooks/useSignUpForm';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** What the refusal needs. */
 interface AgeRefusalProps {
@@ -31,7 +31,7 @@ interface AgeRefusalProps {
  * @returns the sentence, in the interface language
  */
 function useRefusalText({ reason, country, minimumAge }: AgeRefusalProps): string {
-  const { t, i18n } = useTranslation('auth');
+  const { t, i18n } = useAuthTranslation();
   if (reason === 'under_13') return t('signUp.refusal.under13');
   if (reason === 'adults_only') return t('signUp.refusal.adultsOnly');
   const countryName =
@@ -47,7 +47,7 @@ function useRefusalText({ reason, country, minimumAge }: AgeRefusalProps): strin
  * @returns an alert with the reason and a link to who can join
  */
 export function AgeRefusal(props: AgeRefusalProps) {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const text = useRefusalText(props);
   return (
     <div role="alert" className="flex flex-col gap-3 border-t-[3px] border-destructive pt-4">

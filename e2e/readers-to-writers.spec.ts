@@ -263,7 +263,7 @@ test.describe('readers to writers (IDEAS-1 part c)', () => {
     const page = await openAs(browser, 'teacher', `/s/${storySlug}/${chapterCode}`);
     await expect(page.getByRole('heading', { level: 1, name: 'Lumina' })).toBeVisible();
     await selectParagraph(page);
-    await page.getByRole('button', { name: 'Share quote' }).click();
+    await page.getByRole('button', { name: 'Quote card', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: 'Quote card' });
     await expect(dialog.getByRole('button', { name: 'Sage' })).toHaveAttribute(
       'aria-pressed',

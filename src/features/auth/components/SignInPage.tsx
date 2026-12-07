@@ -11,7 +11,6 @@
  * DASH-1), otherwise to the home page.
  */
 import { useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 
 import { useSignInForm } from '../hooks/useSignInForm';
@@ -20,6 +19,7 @@ import { pathAfterSignIn } from '../lib/nextPath';
 import { AuthCard } from './AuthCard';
 import { OtherWaysToLogIn } from './OtherWaysToLogIn';
 import { SignInForm } from './SignInForm';
+import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /**
  * Renders the page.
@@ -27,7 +27,7 @@ import { SignInForm } from './SignInForm';
  * @returns the log-in screen
  */
 export function SignInPage() {
-  const { t } = useTranslation('auth');
+  const { t } = useAuthTranslation();
   const navigate = useNavigate();
   const form = useSignInForm();
   const [searchParams] = useSearchParams();

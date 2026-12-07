@@ -68,7 +68,7 @@ test.describe('the heads-up before sharing personal details (MUST-1b)', () => {
     const page = await openAsTeacher(browser, chapterAddress);
     await page.getByLabel('Add a comment').fill('Call 0722 123 456');
     await page.getByRole('button', { name: 'Post comment' }).click();
-    await expect(page.getByRole('heading', { name: '1 comment' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '1 chapter comment' })).toBeVisible();
     await expect(page.getByText(question)).toHaveCount(0);
     await page.context().close();
   });
@@ -96,7 +96,7 @@ test.describe('the heads-up before sharing personal details (MUST-1b)', () => {
     await box.fill('Text me on 0722 123 456');
     await page.getByRole('button', { name: 'Post comment' }).click();
     await expect(page.getByText(question)).toBeVisible();
-    await expect(page.getByRole('heading', { name: '1 comment' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '1 chapter comment' })).toBeVisible();
     // Reduce motion ends every animation at once, so axe measures the colours the screen
     // settles on, not a fade half-way through (as in e2e/support/accessibility.ts; FINAL-1).
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -113,7 +113,7 @@ test.describe('the heads-up before sharing personal details (MUST-1b)', () => {
     await expect(box).toBeFocused();
     await page.getByRole('button', { name: 'Post comment' }).click();
     await page.getByRole('button', { name: 'Post anyway' }).click();
-    await expect(page.getByRole('heading', { name: '2 comments' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '2 chapter comments' })).toBeVisible();
     await expect(page.getByText('Text me on 0722 123 456')).toBeVisible();
     await page.context().close();
   });

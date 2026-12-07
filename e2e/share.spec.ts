@@ -9,11 +9,11 @@
  * - the link is the chapter's address with no query string: no sharer ID, no tracking code
  *   (second criterion);
  * - each share adds one to the chapter's daily total (third criterion);
- * - selecting up to 280 characters offers "Share quote", which makes a card with the passage and
+ * - selecting up to 280 characters offers "Quote card", which makes a card with the passage and
  *   alt text written for the reader; a longer selection is told to shorten (S1-E4-07, first and
  *   fifth criteria); the palette colours can be picked (fourth criterion);
  * - a second card from the same chapter shows the "One quote card per chapter" pop-up (second);
- * - the writer's Quote cards switch in story settings hides "Share quote" (third);
+ * - the writer's Quote cards switch in story settings hides "Quote card" (third);
  * - both dialogs pass axe at 390 px in ro and en and fit at 320 px;
  * - "Send in Messages" opens Messages with only the chapter's path in the address, counts one
  *   share, and "Don't send" drops it; a visitor isn't offered it (GAPS-7a).
@@ -204,7 +204,7 @@ test.describe('share a chapter and the quote card (S1-E4-05, S1-E4-07)', () => {
   test('a selected passage becomes a quote card, once per chapter', async ({ browser }) => {
     const page = await openChapter(browser);
     await selectParagraph(page, 0);
-    await page.getByRole('button', { name: 'Share quote' }).click();
+    await page.getByRole('button', { name: 'Quote card', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: 'Quote card' });
     await expect(dialog).toContainText(`${Array.from(shortParagraph).length} of 280 characters`);
     await expect(dialog.getByLabel('Alt text for the image')).toHaveValue(
@@ -233,7 +233,7 @@ test.describe('share a chapter and the quote card (S1-E4-05, S1-E4-07)', () => {
     await page.reload();
     await expect(page.getByRole('heading', { level: 1, name: 'Treisprezece' })).toBeVisible();
     await selectParagraph(page, 0);
-    await page.getByRole('button', { name: 'Share quote' }).click();
+    await page.getByRole('button', { name: 'Quote card', exact: true }).click();
     const limit = page.getByRole('alertdialog', { name: 'One quote card per chapter' });
     await expect(limit).toContainText('can’t be shared bit by bit');
     await limit.getByRole('button', { name: 'Copy the link instead' }).click();
@@ -244,7 +244,7 @@ test.describe('share a chapter and the quote card (S1-E4-05, S1-E4-07)', () => {
     const page = await openChapter(browser);
     await selectParagraph(page, 1);
     await expect(page.getByText('Select 280 characters or fewer to share a quote.')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Share quote' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Quote card', exact: true })).toHaveCount(0);
   });
 
   test('the quote card takes the story cover or the reader’s own checked picture as its background', async ({
@@ -261,7 +261,7 @@ test.describe('share a chapter and the quote card (S1-E4-05, S1-E4-07)', () => {
     const page = await openAs(browser, 'teacher', chapterPath);
     await expect(page.getByRole('heading', { level: 1, name: 'Treisprezece' })).toBeVisible();
     await selectParagraph(page, 0);
-    await page.getByRole('button', { name: 'Share quote' }).click();
+    await page.getByRole('button', { name: 'Quote card', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: 'Quote card' });
     const pressed = (name: string) => dialog.getByRole('button', { name, exact: true });
 
@@ -330,7 +330,10 @@ test.describe('share a chapter and the quote card (S1-E4-05, S1-E4-07)', () => {
       await page.setViewportSize({ width: 390, height: 900 });
       await selectParagraph(page, 0);
       await page
-        .getByRole('button', { name: language === 'ro' ? 'Distribuie citatul' : 'Share quote' })
+        .getByRole('button', {
+          name: language === 'ro' ? 'Card cu citat' : 'Quote card',
+          exact: true,
+        })
         .click();
       await expect(page.getByRole('dialog')).toBeVisible();
       await checkAccessible(page);
@@ -338,7 +341,7 @@ test.describe('share a chapter and the quote card (S1-E4-05, S1-E4-07)', () => {
     }
   });
 
-  test('the writer switches quote cards off, and Share quote no longer appears', async ({
+  test('the writer switches quote cards off, and Quote card no longer appears', async ({
     browser,
   }) => {
     const writer = await openAs(browser, 'adult_writer', `/write/s/${storySlug}/settings`);
@@ -352,14 +355,14 @@ test.describe('share a chapter and the quote card (S1-E4-05, S1-E4-07)', () => {
       runSql(`select quote_cards_enabled from public.stories where slug = '${storySlug}';`).trim(),
     ).toBe('f');
     // The reader: once the page has asked (network idle) and two frames have passed after the
-    // selection (the bar reads it on the next frame), no Share quote appears.
+    // selection (the bar reads it on the next frame), no Quote card appears.
     const page = await openChapter(browser);
     await page.waitForLoadState('networkidle');
     await selectParagraph(page, 0);
     await page.evaluate(
       () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
     );
-    await expect(page.getByRole('button', { name: 'Share quote' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Quote card', exact: true })).toHaveCount(0);
     // Sharing the link still works.
     await expect(page.getByRole('button', { name: 'Share chapter 1' })).toBeVisible();
   });

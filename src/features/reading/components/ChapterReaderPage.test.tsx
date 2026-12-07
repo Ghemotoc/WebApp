@@ -197,36 +197,41 @@ describe('a chapter that isn’t in the chosen language yet', () => {
       'href',
       '/s/the-weather-station/enfour44',
     );
-    // Board B08: the meta line names the chapter, and nothing else sits above the notice.
-    expect(container.querySelector('.meta-line')?.textContent).toContain('Chapter 5');
+    // Board B08 (NEWLOOK-5b): the eyebrow names the chapter, and the reader's bar says the
+    // chapter isn't in this language yet, with no language switch and no Report.
+    expect(container.querySelector('.eyebrow')?.textContent).toContain('Chapter 5');
+    expect(screen.getByTestId('chapter-bar-meta')).toHaveTextContent('not in English yet');
     expect(screen.queryByRole('button', { name: /Read in/ })).toBeNull();
-    // No chapter text and no ad on a page with nothing to read.
+    expect(screen.queryByRole('button', { name: /^Report/ })).toBeNull();
+    // No chapter text on a page with nothing to read.
     expect(container.querySelector('.tmc-chapter-text')).toBeNull();
-    expect(container.querySelector('[data-ad]')).toBeNull();
   });
 });
 
-describe('the date beside the writer (AUDIT-4)', () => {
+describe('the line under the title (board B02, NEWLOOK-5b; Q10; AUDIT-4)', () => {
   beforeEach(() => {
     slots = [];
   });
 
-  it('shows the publish date beside a member writer', () => {
+  it('draws no byline under the title: the bar holds the minutes', () => {
     chapter = publishedChapter;
     renderReader();
-    const metaLine = document.querySelector('#chapter-title + p');
-    expect(metaLine?.textContent).toMatch(/2026/);
+    expect(document.querySelector('#chapter-title + p')).toBeNull();
   });
 
-  it('leaves the load date out on a classic, so it never reads as a publish date', () => {
+  it('says when a member writer edited the chapter after it came out', () => {
+    chapter = { ...publishedChapter, editedAt: '2026-11-01T09:00:00Z' };
+    renderReader();
+    expect(document.querySelector('#chapter-title + p')?.textContent).toMatch(/2026/);
+  });
+
+  it('leaves the load date out on a classic, so it never reads as an edit date', () => {
     chapter = {
       ...publishedChapter,
       story: { ...publishedChapter.story, isClassic: true },
       editedAt: '2026-11-01T09:00:00Z',
     };
     renderReader();
-    const metaLine = document.querySelector('#chapter-title + p');
-    expect(metaLine?.textContent).not.toMatch(/2026/);
-    expect(metaLine?.textContent).toMatch(/min/);
+    expect(document.querySelector('#chapter-title + p')).toBeNull();
   });
 });

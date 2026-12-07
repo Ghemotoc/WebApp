@@ -2,10 +2,12 @@
  * FootnoteMarker: a footnote's raised number in the chapter text, and its note when the reader
  * opens it (BOOKS-D05b; board B15-ReaderFootnotes, approved "as drawn").
  *
- * Board values: the number is a button named "Footnote 2" in the link colour, a 24 px target
- * (`.tmc-footnote-marker`, src/styles/index.css), with aria-expanded and aria-controls. From
- * 768 px it opens a small solid box under the number (the box surface, 16 px corners, the popover
- * shadow, at most 360 px wide): "Note 2" with a Close ×, then the note in the story font. Below
+ * Board values (B15, the kit's `.fn` and `.fnpop`, NEWLOOK-5b): the number is a button named
+ * "Footnote 2", a small raised 20 px chip with 6 px corners and the control edge, Revolver with
+ * white words while open, in a 24 px target (`.tmc-footnote-marker`, src/styles/index.css), with
+ * aria-expanded and aria-controls. From 768 px it opens a small white box under the number (16 px
+ * corners, the line edge, the popover shadow, at most 360 px wide): "Note 2" with the square
+ * Close ×, then the note in Inter 15/24. Below
  * 768 px the note opens in the reader's bottom sheet (ReaderSheet) with its scrim, so it never
  * sits under the reader's thumb. Escape, Close or a press outside the box closes it, and focus
  * goes back to the number (WCAG 2.4.3). Every note is also listed under the text
@@ -107,7 +109,7 @@ function NoteHeading(props: { id: string; number: number; onClose: () => void })
         type="button"
         aria-label={t('footnote.close')}
         onClick={props.onClose}
-        className="inline-flex size-11 items-center justify-center rounded-full text-ink-heading hover:bg-tint"
+        className="hit-target inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-field border border-control-border bg-field text-ink-heading hover:bg-tint"
       >
         <CrossIcon />
       </button>
@@ -135,10 +137,10 @@ function NotePopover(props: {
       aria-labelledby={headingId}
       tabIndex={-1}
       style={{ transform: `translateX(${shift}px)` }}
-      className="tmc-footnote-popover box-surface flex flex-col gap-2 rounded-card p-4 text-left shadow-popover"
+      className="tmc-footnote-popover flex flex-col gap-2 rounded-card border border-border bg-surface p-4 text-left shadow-popover"
     >
       <NoteHeading id={headingId} number={props.number} onClose={props.onClose} />
-      <span className="font-story type-body break-words text-ink">{props.children}</span>
+      <span className="type-body break-words text-ink">{props.children}</span>
     </span>
   );
 }
@@ -183,7 +185,7 @@ export function FootnoteMarker({ number, idPrefix, children }: FootnoteMarkerPro
         <ReaderSheet label={t('footnote.heading', { number })} onClose={close}>
           <span id={noteId} className="flex flex-col gap-2">
             <NoteHeading id={`${noteId}-heading`} number={number} onClose={close} />
-            <span className="font-story type-body break-words text-ink">{children}</span>
+            <span className="type-body break-words text-ink">{children}</span>
           </span>
         </ReaderSheet>
       )}

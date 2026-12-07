@@ -42,7 +42,25 @@ describe('fetchParagraphCounts', () => {
       earlier: 2,
       commentsPausedUntil: null,
       parts: [],
+      answeredBlocks: [],
+      chapterComments: 0,
+      readersReachedEnd: null,
     });
+  });
+
+  it('reads the writer-answered paragraphs, the chapter comments and the readers at the end (NEWLOOK-5b)', async () => {
+    const { client } = clientAnswering({
+      comments_enabled: true,
+      paragraphs: [{ block: 2, count: 12 }],
+      earlier: 0,
+      answered: [2],
+      chapter_comments: 86,
+      readers_reached_end: 1240,
+    });
+    const counts = await fetchParagraphCounts(client, address);
+    expect(counts?.answeredBlocks).toEqual([2]);
+    expect(counts?.chapterComments).toBe(86);
+    expect(counts?.readersReachedEnd).toBe(1240);
   });
 
   it('says when a pause of new comments ends, while one runs (CALM-8)', async () => {

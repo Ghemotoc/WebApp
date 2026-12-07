@@ -1096,7 +1096,6 @@
       "books_other": "{{count}} books",
       "notFound": "This series isn't here. It may be hidden, or its books may not be open to you.",
       "line": "Book {{number}} of",
-      "read": "Read",
       "booksHeading": "Books, in order",
       "share": {
         "button": "Share",
@@ -1108,8 +1107,38 @@
       },
       "inEveryBook": {
         "heading": "In every book",
-        "seeAtlas": "See the cast and places"
-      }
+        "seeAtlas": "See the cast and places",
+        "lead": "Shared by the writer from the series Atlas."
+      },
+      "factsLabel": "About this series",
+      "ratingTipLabel": "What {{rating}} means",
+      "ratingTip": {
+        "all_ages": "All ages: anyone can read it.",
+        "13_plus": "13+: for readers 13 and over. Peril and strong feelings, no explicit scenes.",
+        "16_plus": "16+: for readers 16 and over. Stronger themes; the writer says why in the content note.",
+        "18_plus": "18+: for adults only. Hidden from anyone under 18."
+      },
+      "startReading": "Start reading",
+      "startBook": "Start book {{book}}",
+      "readAgain": "Read again",
+      "continueBook": "Continue book {{book}}, chapter {{number}}",
+      "continueBookNamed": "Continue book {{book}}, {{kindInSentence}}",
+      "threadChapter": "chapter {{number}}",
+      "threadChapterNamed": "{{kindInSentence}}",
+      "threadLine": "Book {{book}} · {{chapter}} · {{percent}}%",
+      "threadBarLabel": "{{percent}}% read",
+      "numbersLabel": "Series numbers",
+      "booksLabel": "Books",
+      "chaptersLabel": "Chapters",
+      "reportShort": "Report",
+      "reportShortEnd": "this series",
+      "blockWriter": "Block",
+      "bookFinished": "Read · {{read}} of {{count}} chapters",
+      "bookChapter": "Chapter {{number}}",
+      "bookChapterNamed": "{{kind}}",
+      "bookPlace": "{{chapter}} · {{percent}}%",
+      "storyPage": "Story page",
+      "storyPageLabel": "Story page: {{title}}"
     },
     "items": {
       "fromSeries": "From the series",

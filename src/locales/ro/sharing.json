@@ -3,7 +3,7 @@
     "button": "Distribuie",
     "buttonLabel": "Distribuie capitolul {{number}}",
     "buttonLabelNamed": "Distribuie {{kindInSentence}}",
-    "quoteButton": "Distribuie citatul",
+    "quoteButton": "Card cu citat",
     "quoteCount": "{{count}} din 280 de caractere",
     "quoteTooLong": "Selectează cel mult 280 de caractere ca să distribui un citat. Ai selectat {{count}}.",
     "passageLink": "Copiază linkul către acest pasaj",

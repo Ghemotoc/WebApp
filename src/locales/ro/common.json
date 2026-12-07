@@ -351,6 +351,7 @@
   },
   "chapterKinds": {
     "numbered": "Capitolul {{number}}",
+    "numbered_poem": "Poezia {{number}}",
     "names": {
       "chapter": "Capitol",
       "prologue": "Prolog",
