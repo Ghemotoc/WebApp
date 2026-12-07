@@ -34,6 +34,15 @@ function issuesOf(answers: unknown) {
 }
 
 describe('newStorySchema', () => {
+  it('asks a new story for a blurb, but lets story settings keep an empty one (NEWLOOK-7a)', () => {
+    expect(issuesOf({ ...good, blurb: '  ' })).toEqual([['blurb', 'errors.blurbMissing']]);
+    const settingsResult = storySettingsSchema.safeParse({ ...good, blurb: '' });
+    const blurbIssues = settingsResult.success
+      ? []
+      : settingsResult.error.issues.filter((issue) => issue.path[0] === 'blurb');
+    expect(blurbIssues).toEqual([]);
+  });
+
   it('accepts a complete story', () => {
     expect(newStorySchema.safeParse(good).success).toBe(true);
     expect(newStorySchema.safeParse({ ...good, cover: { kind: 'automatic' } }).success).toBe(true);

@@ -54,7 +54,7 @@ export function startingStoryLanguage(interfaceLanguage: string | undefined): st
  * @param languageCode - the story language to start with
  * @returns the empty answers
  */
-function emptyAnswers(languageCode: string): StoryAnswers {
+export function emptyAnswers(languageCode: string): StoryAnswers {
   return {
     storyId: crypto.randomUUID(),
     title: '',
@@ -170,6 +170,18 @@ function mistakesIn(
 }
 
 /**
+ * The answers as they are sent: a book of poems shows no genres and no "Set in" (board D17), so
+ * any picked before the writer switched to Poetry are left out rather than saved unseen.
+ *
+ * @param answers - every answer so far
+ * @returns the answers to check and send
+ */
+function answersToSend(answers: StoryAnswers): StoryAnswers {
+  if (answers.categorySlug !== 'poetry') return answers;
+  return { ...answers, genreSlugs: [], setInCountries: [] };
+}
+
+/**
  * Keeps the answers, checks them and creates the story.
  *
  * @returns answers, set (changes one field), errors, formError ('notActive' | 'createFailed'
@@ -248,7 +260,7 @@ export function useNewStoryForm() {
    */
   function submit(): (keyof StoryAnswers)[] {
     // Step 1: the shared rules; the database checks them again (architecture 1.7.1).
-    const result = newStorySchema.safeParse(answers);
+    const result = newStorySchema.safeParse(answersToSend(answers));
     if (!result.success) {
       const fieldErrors = toStoryFieldErrors(result.error.issues);
       setErrors(fieldErrors);

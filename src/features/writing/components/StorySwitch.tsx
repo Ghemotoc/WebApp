@@ -1,61 +1,44 @@
 /**
- * StorySwitch: one on/off switch in Story settings › Status and comments (story S1-E3-05; board
- * NewStory 4.2 section 4): role="switch", 60 x 34 px, with the line saying what on or off means
- * now beside it. There is no shared Switch component yet; CALM-4 and CALM-5 restyle this one.
+ * StorySwitch: one on/off setting in Story settings › Comments and sharing (story S1-E3-05),
+ * drawn as board D07's row since NEWLOOK-7a: the name and the line saying what on or off means
+ * now at the left, the switch at the right (the shared Switch: 52 x 32 px, raspberry when on).
  * Moved out of StoryStatusSection.tsx in bundle CALM-8, when "Pause new comments" became its
  * third user.
  * Who uses it: StoryStatusSection (quote cards, picture sharing) and CommentPauseField.
- * What it calls: nothing; it reports the flip upwards.
+ * What it calls: SettingsRow, Switch; it reports the flip upwards.
  */
+import { Switch } from '@/components/ui/Switch';
+
+import { settingsRowHintId } from '../lib/settingsRowIds';
+
+import { SettingsRow } from './SettingsRow';
 
 /** What one switch needs. */
 export interface StorySwitchProps {
-  /** Starts the ids of the label and the note, which must be unique on the page. */
+  /** Starts the ids of the name and the line, which must be unique on the page. */
   idPrefix: string;
   label: string;
   isOn: boolean;
-  /** The line beside the switch saying what on or off means now. */
+  /** The line under the name saying what on or off means now. */
   note: string;
   onToggle: () => void;
+  /** The id of one more line the switch is described by, such as the pause's end under it. */
+  alsoDescribedBy?: string;
 }
 
 /**
- * One on/off switch as the board draws it: the label above, the switch and its note beside it.
- * Screen readers hear the label, "switch", on or off, and the note (aria-describedby).
+ * One on/off row. Screen readers hear the name, "switch", on or off, and the line
+ * (aria-describedby).
  *
- * @returns the label, the switch and the note
+ * @returns the row
  */
-export function StorySwitch({ idPrefix, label, isOn, note, onToggle }: StorySwitchProps) {
-  const labelId = `${idPrefix}-label`;
-  const noteId = `${idPrefix}-note`;
+export function StorySwitch(props: StorySwitchProps) {
+  const { idPrefix, label, isOn, note, onToggle, alsoDescribedBy } = props;
+  // The row's own line first, then the extra line when there is one.
+  const describedBy = [settingsRowHintId(idPrefix), alsoDescribedBy].filter(Boolean).join(' ');
   return (
-    <div className="flex flex-col gap-2">
-      <span id={labelId} className="type-body font-semibold text-ink">
-        {label}
-      </span>
-      <div className="flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          role="switch"
-          aria-checked={isOn}
-          aria-labelledby={labelId}
-          aria-describedby={noteId}
-          onClick={onToggle}
-          className={`relative inline-flex h-[34px] w-[60px] shrink-0 items-center rounded-full border transition-colors ${
-            isOn ? 'border-chip-on bg-chip-on' : 'border-dashed-border bg-panel'
-          }`}
-        >
-          <span
-            aria-hidden="true"
-            className={`absolute top-[3px] size-[26px] rounded-full bg-surface shadow-card transition-[left] ${
-              isOn ? 'left-[29px]' : 'left-[3px]'
-            }`}
-          />
-        </button>
-        <p id={noteId} className="m-0 type-body text-ink-muted">
-          {note}
-        </p>
-      </div>
-    </div>
+    <SettingsRow id={idPrefix} label={label} hint={note}>
+      <Switch label={label} isOn={isOn} onToggle={onToggle} describedBy={describedBy} />
+    </SettingsRow>
   );
 }

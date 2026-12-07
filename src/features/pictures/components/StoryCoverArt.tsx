@@ -14,7 +14,7 @@
  * label as a drawn Label cover on top of it, holding the title and pen name; a Custom cover
  * ('custom', and every upload saved before CALM-4) is the picture alone.
  * Who uses it: StoryCard rows (ListedStoryCard, ProfileStories), StoryHero, TeaserStoryCard
- * and WriterStoryCard. What it calls: useStoryCoverPicture.
+ * and WriterStoryRow. What it calls: useStoryCoverPicture.
  */
 import type { CSSProperties, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';

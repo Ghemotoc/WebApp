@@ -29,8 +29,8 @@
  * black page
  * (board Q01n); classics are plain colours like any other cover (the painted backdrops went on
  * 4 Dec 2026, 21:13 UTC).
- * Who uses it: StoryCard (shelves), DrawnCoverPicker and StoryPreviewAside (the new story form),
- * WriterStoryCard (Your writing), and later the story page and the teaser.
+ * Who uses it: StoryCard (shelves), DrawnCoverPicker, NewStoryPreview and StorySettingsSide (the writer's previews),
+ * WriterStoryRow (Writing), and later the story page and the teaser.
  */
 import type { CSSProperties } from 'react';
 

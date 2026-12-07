@@ -1,9 +1,9 @@
 /**
  * Which state a dashboard chapter is in, and which chapters are still waiting (story S1-E3-07).
  *
- * Who calls it: ChapterStatsTable (the pills), NotPublishedYet (the waiting list) and
- * YourWritingPage ("Continue draft", the comment total beside "Latest comments" and each story's
- * "last updated"). What it calls: nothing; it reads writer_dashboard()'s rows.
+ * Who calls it: ChapterStatsTable (the state words), NotPublishedYet (the waiting list),
+ * YourWritingHeader ("Continue chapter 4") and WriterStoryRow (the reads and the draft named on a
+ * closed row, NEWLOOK-7a). What it calls: nothing; it reads writer_dashboard()'s rows.
  */
 import type { DashboardChapter } from '../api/dashboard';
 
@@ -43,39 +43,30 @@ export function waitingChapters(chapters: DashboardChapter[]): DashboardChapter[
 }
 
 /**
- * Every comment on the writer's chapters, all time, for "View 72 comments" beside "Latest
- * comments" (board D01, user story 5.1). It adds up each chapter's count; when any chapter shows
- * "fewer than 5" (null), the total can't be told without giving that number away, so it is null.
+ * A story's reads, all time, for its meta line in "Story by story" ("153 reads", board D01): the
+ * sum of its published chapters' shown counts. A chapter at "fewer than 5" (null) adds nothing, so
+ * the total never gives a hidden number away.
  *
- * @param chapters - every chapter of every story, with its all-time comment count
- * @returns the total, or null when a chapter's count is hidden
+ * @param chapters - the story's own chapters
+ * @returns the total, or null when no chapter has a count to show
  */
-export function allTimeCommentCount(chapters: DashboardChapter[]): number | null {
-  let total = 0;
+export function storyReadsTotal(chapters: DashboardChapter[]): number | null {
+  let total: number | null = null;
   for (const chapter of chapters) {
-    // A draft or scheduled chapter has no comments yet and no count at all.
-    if (chapter.status !== 'published') continue;
-    if (chapter.comments === null) return null;
-    total += chapter.comments;
+    // Only a published chapter with a shown count adds to the total.
+    if (chapter.status !== 'published' || chapter.reads === null) continue;
+    total = (total ?? 0) + chapter.reads;
   }
   return total;
 }
 
 /**
- * When a story last changed for readers: the newest first publication or edit among its published
- * chapters ("last updated 10 October" in the story's meta line, board D01, user story 5.1).
+ * The draft a story's closed row names ("chapter 8 in draft", board D01): its most recently saved
+ * draft, a chapter taken back from readers included.
  *
  * @param chapters - the story's own chapters
- * @returns the timestamp, or null while nothing is published
+ * @returns the draft, or undefined when nothing is in draft
  */
-export function storyLastUpdatedAt(chapters: DashboardChapter[]): string | null {
-  let newest: string | null = null;
-  for (const chapter of chapters) {
-    if (chapter.status !== 'published') continue;
-    // Step 1: the chapter's own newest moment, an edit after publishing or the publishing.
-    const moment = chapter.editedAt ?? chapter.firstPublishedAt;
-    // Step 2: keep it when it is newer than the newest so far (ISO timestamps sort as text).
-    if (moment !== null && (newest === null || moment > newest)) newest = moment;
-  }
-  return newest;
+export function latestDraftOf(chapters: DashboardChapter[]): DashboardChapter | undefined {
+  return waitingChapters(chapters).find((chapter) => chapter.status === 'draft');
 }

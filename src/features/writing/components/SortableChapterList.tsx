@@ -34,7 +34,7 @@ import type { DashboardChapter } from '../api/dashboard';
 import type { ManagedChapter } from '../api/manageChapters';
 import type { ChapterChange } from '../hooks/useManageChapters';
 import { blockClickAfterDrag } from '../lib/blockClickAfterDrag';
-import { chapterLikes } from '../lib/chapterStats';
+import { chapterNumbersOf } from '../lib/chapterStats';
 
 import { ManagedChapterRow } from './ManagedChapterRow';
 import { useManageChaptersTranslation } from '../registerManageChaptersTranslations';
@@ -43,7 +43,7 @@ import { useManageChaptersTranslation } from '../registerManageChaptersTranslati
 export interface SortableChapterListProps {
   slug: string;
   chapters: ManagedChapter[];
-  /** The writer dashboard's chapters, for each row's likes. */
+  /** The writer dashboard's chapters, for each row's reads, likes and comments. */
   dashboardChapters: DashboardChapter[];
   /** How many of the earliest chapters are hidden (0 shows them all). */
   firstShown: number;
@@ -150,7 +150,7 @@ export function SortableChapterList(props: SortableChapterListProps) {
         <ol
           aria-label={t('manageChapters:listLabel')}
           start={firstShown + 1}
-          className="m-0 list-none p-0"
+          className="m-0 list-none border-t border-hairline p-0"
         >
           {shownChapters.map((chapter, index) => (
             <ManagedChapterRow
@@ -159,7 +159,7 @@ export function SortableChapterList(props: SortableChapterListProps) {
               chapter={chapter}
               number={firstShown + index + 1}
               isLast={firstShown + index === chapters.length - 1}
-              likes={chapterLikes(props.dashboardChapters, chapter.code)}
+              numbers={chapterNumbersOf(props.dashboardChapters, chapter.code)}
               isBusy={props.isBusy}
               onChange={props.onChange}
               onAskDelete={props.onAskDelete}

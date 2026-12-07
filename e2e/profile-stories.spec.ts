@@ -93,12 +93,12 @@ test.describe('a writer’s every story (board C05)', () => {
     await expect(stories.getByRole('link', { name: ongoingTitle })).toBeVisible();
     await expect(stories.getByRole('link', { name: completedTitle })).toBeVisible();
     // Step 2: Ongoing keeps the ongoing story, and says so in the address.
-    await status.getByText('Ongoing', { exact: true }).click();
+    await status.getByRole('radio', { name: 'Ongoing', exact: true }).click();
     await expect(page).toHaveURL(/\?status=ongoing$/);
     await expect(stories.getByRole('link', { name: ongoingTitle })).toBeVisible();
     await expect(stories.getByRole('link', { name: completedTitle })).toHaveCount(0);
     // Step 3: Completed keeps the completed one, and a reload keeps the choice.
-    await status.getByText('Completed', { exact: true }).click();
+    await status.getByRole('radio', { name: 'Completed', exact: true }).click();
     await page.reload();
     await expect(status.getByRole('radio', { name: 'Completed' })).toBeChecked();
     await expect(stories.getByRole('link', { name: completedTitle })).toBeVisible();

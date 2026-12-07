@@ -3,8 +3,9 @@
  * rule for every page: "Long forms are wizards: one step open, done steps fold to a one-line
  * summary with a check, later steps wait below"; boards D02 New story and H08 Waitlist).
  *
- * Who calls it: a page with a long form (NewStoryPage and the waiting list's holding page, H08),
- * which hands the result to StepWizard. What it calls: nothing; it only keeps two numbers.
+ * Who calls it: a page with a long form: the waiting list's holding page (H08), which hands the
+ * result to StepWizard, and NewStoryPage, which draws its own step row (NEWLOOK-7a). What it
+ * calls: nothing; it only keeps two numbers.
  */
 import { useState } from 'react';
 

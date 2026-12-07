@@ -202,8 +202,20 @@ const newStoryShape = z.object({
   ...storyLabelsShape,
 });
 
-/** The new story form's answers, with the label rules (S1-E3-06). */
-export const newStorySchema = newStoryShape.superRefine(labelRules);
+/**
+ * The new story form's answers, with the label rules (S1-E3-06). A new story needs a blurb
+ * (NEWLOOK-7a, board D02: "Write a blurb to go on: one or two sentences"); story settings keeps
+ * it optional, so a story saved before can still change its other settings.
+ */
+export const newStorySchema = newStoryShape
+  .extend({
+    blurb: z
+      .string()
+      .trim()
+      .min(1, 'errors.blurbMissing')
+      .max(MAXIMUM_BLURB_LENGTH, 'errors.blurbTooLong'),
+  })
+  .superRefine(labelRules);
 
 /** The checked answers. */
 export type NewStoryInput = z.infer<typeof newStorySchema>;

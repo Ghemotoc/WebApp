@@ -5,15 +5,36 @@
   "yourWriting": {
     "documentTitle": "Scrieri · {{productName}}",
     "heading": "Scrieri",
-    "intro": "Vezi cum merge fiecare poveste, reia ciornele și citește ce au spus cititorii.",
     "newStory": "Poveste nouă",
     "storiesHeading": "Poveste cu poveste",
     "signedOut": "Conectează-te ca să vezi poveștile.",
     "empty": {
       "filteredTitle": "Nicio poveste cu această stare"
     },
-    "onlyYou": "Doar tu vezi această poveste până îi publici primul capitol.",
-    "created": "Povestea ta e salvată. Doar tu o vezi până îi publici primul capitol."
+    "created": "Povestea ta e salvată. Doar tu o vezi până îi publici primul capitol.",
+    "lead": {
+      "stories_one": "O poveste.",
+      "stories_few": "{{words}} povești.",
+      "stories_other": "{{words}} de povești.",
+      "waiting": "Capitolul {{number}} din {{title}} așteaptă.",
+      "waitingWithReaders_one": "Capitolul {{number}} din {{title}} așteaptă, și {{readers}} cititor odată cu el.",
+      "waitingWithReaders_few": "Capitolul {{number}} din {{title}} așteaptă, și {{readers}} cititori odată cu el.",
+      "waitingWithReaders_other": "Capitolul {{number}} din {{title}} așteaptă, și {{readers}} de cititori odată cu el.",
+      "numberWords": {
+        "2": "Două",
+        "3": "Trei",
+        "4": "Patru",
+        "5": "Cinci",
+        "6": "Șase",
+        "7": "Șapte",
+        "8": "Opt",
+        "9": "Nouă",
+        "10": "Zece"
+      }
+    },
+    "storyCountLabel_one": "{{count}} poveste",
+    "storyCountLabel_few": "{{count}} povești",
+    "storyCountLabel_other": "{{count}} de povești"
   },
   "breadcrumb": {
     "label": "Unde ești",
@@ -21,10 +42,10 @@
   },
   "newStory": {
     "documentTitle": "Începe o poveste nouă · {{productName}}",
-    "back": "Panoul scriitorului",
+    "back": "Înapoi",
     "crumb": "Poveste nouă",
     "heading": "Începe o poveste nouă",
-    "intro": "Cinci pași scurți, apoi scrii primul capitol. Poți schimba totul mai târziu, din setările poveștii.",
+    "intro": "Cinci pași scurți, apoi primul capitol. Totul se poate schimba mai târziu, din setările poveștii.",
     "basics": "Lucrurile de bază",
     "title": "Titlu",
     "blurb": "Descriere scurtă",
@@ -44,7 +65,6 @@
     "tagsFull": "{{max}} din {{max}} etichete. Scoate una ca să adaugi alta.",
     "tagPlaceholder": "Adaugă o etichetă",
     "removeTag": "Scoate eticheta {{tag}}",
-    "rights": "Munca rămâne a ta: păstrezi drepturile și o poți publica oriunde. Doar tu vezi această poveste până îi publici primul capitol.",
     "missing": "Mai ai de completat: {{steps}}.",
     "cancel": "Renunță",
     "create": "Creează și scrie primul capitol",
@@ -61,22 +81,58 @@
     "fewerSuggestions": "Arată mai puține sugestii",
     "stepsLabel": "Pașii pentru o poveste nouă",
     "steps": {
+      "categoryLanguage": "Categorie și limbă",
       "basics": "Lucrurile de bază",
-      "categoryTags": "Categorie, etichete și loc",
+      "book": "Cartea",
       "cover": "Copertă",
       "whoCanRead": "Cine o poate citi",
       "labels": "Etichete, clasificare și AI"
     },
     "summary": {
       "noTitle": "Încă fără titlu",
-      "tags_one": "{{count}} etichetă",
-      "tags_few": "{{count}} etichete",
-      "tags_other": "{{count}} de etichete",
       "setIn": "Are loc în {{countries}}",
       "coverAutomatic": "Copertă automată",
       "coverDrawn": "Copertă desenată",
       "coverUpload": "Poza ta"
-    }
+    },
+    "whatAreYouWriting": "Ce scrii?",
+    "languageStartsHint": "Pornește în limba site-ului. Alte limbi vin mai târziu, ca ediții ale aceleiași povești.",
+    "blurbPlaceholder": "Despre cine este și ce se întâmplă?",
+    "categoryCards": {
+      "fiction": "Capitole, Are loc în și planul întreg în Story Atlas",
+      "nonfiction_essays": "Capitole, Are loc în și un plan cu surse",
+      "poetry": "O carte de poezii, fiecare în așezarea pentru poezie",
+      "plays": "Scene în așezarea pentru teatru, o listă de personaje și un plan pe acte"
+    },
+    "stepBar": {
+      "step": "Pasul {{number}}",
+      "now": "Pasul {{number}} · acum",
+      "done": "Pasul {{number}} · {{summary}}"
+    },
+    "next": "Mai departe",
+    "nothingPublic": "Nimic nu e public până la publicarea primului capitol.",
+    "createPoem": "Creează și scrie prima poezie",
+    "poetry": {
+      "title": "Titlul cărții",
+      "blurb": "Despre poezii",
+      "blurbHint": "Una sau două propoziții. {{count}} din {{max}} caractere.",
+      "note": "Fiecare parte a acestei cărți este o poezie: Poezia 1, Poezia 2, fiecare în așezarea pentru poezie."
+    },
+    "preview": {
+      "kicker": "Previzualizare",
+      "untitled": "Poveste fără titlu",
+      "noFacts": "Categoria și clasificarea apar aici",
+      "fillsIn": "Coperta și fișa se completează pe măsură ce treci prin pași.",
+      "noBlurb": "Descrierea apare aici.",
+      "coverNote": "Coperta automată este o Etichetă; pasul 3 oferă încă patru variante. Clasificarea și etichetele vin la pasul 5.",
+      "poems_one": "{{count}} poezie",
+      "poems_few": "{{count}} poezii",
+      "poems_other": "{{count}} de poezii",
+      "changesTitle": "Ce schimbă fiecare alegere",
+      "changesText": "Teatrul se scrie în scene, cu o listă de personaje. La poezie, fiecare parte e o poezie și se deschide așezarea pentru poezie. Categoria se poate schimba mai târziu, din setările poveștii, iar ce ai scris rămâne."
+    },
+    "categoryRowHint": "{{category}}. Dacă o schimbi, ce ai scris rămâne.",
+    "optional": "opțional"
   },
   "categories": {
     "fiction": "Ficțiune",
@@ -210,7 +266,10 @@
       "saveCoverFirst": "Salvează întâi coperta, apoi alege-i aspectul.",
       "saved": "Aspect salvat.",
       "failed": "Nu am putut salva aspectul. Încearcă din nou.",
-      "doesNotFit": "Aspectul nu se potrivește cu această copertă. Salvează întâi coperta."
+      "doesNotFit": "Aspectul nu se potrivește cu această copertă. Salvează întâi coperta.",
+      "needsForAutomatic": "Titlu mare și Inițială au nevoie de un fundal ales mai jos; Imagine și Personalizată au nevoie de o imagine încărcată.",
+      "needsForDrawn": "Imagine și Personalizată au nevoie de o imagine încărcată.",
+      "needsForUpload": "Etichetă, Titlu mare și Inițială au nevoie de un fundal ales mai jos."
     }
   },
   "preview": {
@@ -240,32 +299,29 @@
     "setInInvalid": "Alege o țară din listă.",
     "setInTooMany": "O poveste poate avea loc în cel mult 5 țări.",
     "genreInvalid": "Alege un gen din listă.",
-    "genresTooMany": "O poveste poate avea cel mult 3 genuri."
+    "genresTooMany": "O poveste poate avea cel mult 3 genuri.",
+    "pickCategory": "Alege una ca să mergi mai departe.",
+    "blurbMissing": "Scrie o descriere ca să mergi mai departe: una sau două propoziții."
   },
   "storyCard": {
     "settings": "Setările poveștii",
     "seePage": "Vezi pagina poveștii",
     "writeChapterOne": "Scrie capitolul unu",
     "continueChapter": "Continuă capitolul {{number}}",
-    "chapterCount_one": "{{count}} capitol",
-    "chapterCount_few": "{{count}} capitole",
-    "chapterCount_other": "{{count}} de capitole",
     "manageChapters": "Gestionează capitolele",
     "languages": "Limbi",
     "atlas": "Story Atlas",
-    "inAtlas": "În Atlas:",
-    "atlasParts": {
-      "characters": "Personaje",
-      "relationships": "Relații",
-      "world": "Lumea poveștii",
-      "storyline": "Firul poveștii"
-    },
-    "notPublishedYet": "Încă nepublicată",
-    "chaptersPublished_one": "{{count}} capitol publicat",
-    "chaptersPublished_few": "{{count}} capitole publicate",
-    "chaptersPublished_other": "{{count}} de capitole publicate",
-    "lastUpdated": "actualizată la {{date}}",
-    "stats": "Statisticile poveștii"
+    "chaptersOut_one": "{{count}} capitol publicat",
+    "chaptersOut_few": "{{count}} capitole publicate",
+    "chaptersOut_other": "{{count}} de capitole publicate",
+    "inDraft": "capitolul {{number}} în ciornă",
+    "nothingPublished": "nimic publicat încă",
+    "chapters": "Capitole",
+    "seeAllStats": "Vezi toate statisticile",
+    "open": "Deschide",
+    "reads_one": "{{value}} citire",
+    "reads_few": "{{value}} citiri",
+    "reads_other": "{{value}} de citiri"
   },
   "status": {
     "heading": "Stare și comentarii",
@@ -288,7 +344,8 @@
       "public": "Oricine o poate găsi în Citește, în căutare, la etichete și pe profilul tău.",
       "unlisted": "O pot citi doar cei care au linkul. Nu apare în Citește, în căutare, la etichete sau pe profilul tău. Cine a salvat-o sau o urmărește o păstrează.",
       "private": "Doar tu o poți citi, chiar și după ce publici capitole. Nimeni nu află de capitolele noi."
-    }
+    },
+    "chosenHint": "{{name}}: {{hint}}"
   },
   "readOn": {
     "hints": {
@@ -347,7 +404,8 @@
     "notFound": "Nu găsim această poveste în cont.",
     "intro": "{{title}}. Cititorii văd schimbările imediat ce salvezi.",
     "unsaved": "Ai modificări nesalvate.",
-    "cancel": "Renunță"
+    "cancel": "Renunță",
+    "applyNote": "Schimbările se aplică la apăsarea Salvează modificările."
   },
   "deleteStory": {
     "heading": "Șterge această poveste",
@@ -357,20 +415,26 @@
     "deleted": "Povestea a fost ștearsă. E ascunsă de cititori și va dispărea definitiv pe {{date}}.",
     "undo": "Anulează ștergerea",
     "dialogTitle": "Ștergi {{title}}?",
-    "dialogBody_one": "Dispare imediat de pe {{productName}}: {{count}} capitol, comentariile lui și locul ei din rafturile cititorilor. Timp de 30 de zile așteaptă la Șterse recent, pe pagina Scrieri, unde „Anulează ștergerea” aduce totul înapoi. După aceea dispare definitiv.",
-    "dialogBody_few": "Dispare imediat de pe {{productName}}: {{count}} capitole, comentariile lor și locul ei din rafturile cititorilor. Timp de 30 de zile așteaptă la Șterse recent, pe pagina Scrieri, unde „Anulează ștergerea” aduce totul înapoi. După aceea dispare definitiv.",
-    "dialogBody_other": "Dispare imediat de pe {{productName}}: {{count}} de capitole, comentariile lor și locul ei din rafturile cititorilor. Timp de 30 de zile așteaptă la Șterse recent, pe pagina Scrieri, unde „Anulează ștergerea” aduce totul înapoi. După aceea dispare definitiv.",
     "typeTitle": "Scrie titlul ca s-o ștergi",
-    "typeTitleHint": "Scrie {{title}}",
     "titleMismatch": "Titlul nu se potrivește încă. Scrie-l exact ca în rândul de mai sus.",
-    "confirm": "Da, șterge povestea",
+    "confirm": "Șterge povestea",
     "failed": "Povestea nu a fost ștearsă. Verifică conexiunea și încearcă din nou.",
-    "undoFailed": "Povestea nu a fost adusă înapoi. Verifică conexiunea și încearcă din nou."
+    "undoFailed": "Povestea nu a fost adusă înapoi. Verifică conexiunea și încearcă din nou.",
+    "dialogBody": "Povestea e ascunsă imediat și așteaptă 30 de zile la Șterse recent, cu „Anulează ștergerea”. După aceea e ștearsă definitiv.",
+    "goesPublished_one": "{{count}} capitol publicat",
+    "goesPublished_few": "{{count}} capitole publicate",
+    "goesPublished_other": "{{count}} de capitole publicate",
+    "goesDrafts_one": "{{count}} ciornă",
+    "goesDrafts_few": "{{count}} ciorne",
+    "goesDrafts_other": "{{count}} de ciorne",
+    "goesComments": "comentariile și notele lor",
+    "goesWith": "Pleacă odată cu ea {{list}}.",
+    "goesNothing": "Nu are încă niciun capitol, așa că nu pleacă nimic altceva odată cu ea."
   },
   "recentlyDeleted": {
     "heading": "Șterse recent",
-    "intro": "Poveștile șterse sunt ascunse imediat și șterse definitiv după 30 de zile. Până atunci poți reveni.",
-    "goneOn": "Dispare definitiv pe {{date}}"
+    "deletedWhen": "Ștearsă {{when}}",
+    "goneOnLine": "dispare definitiv pe {{date}}"
   },
   "labels": {
     "heading": "Etichete",
@@ -421,7 +485,10 @@
     "ai": "Ai folosit AI?",
     "aiHint": "Apare ca etichetă pe povestea ta. Dacă cineva raportează o etichetă lipsă, decide o persoană din echipa noastră. Nu folosim niciodată detectoare de AI ca să judecăm ce scrii.",
     "previewBanner": "{{rating}}: ascunsă de cititorii sub {{age}} ani",
-    "ratingsLink": "Ce înseamnă clasificările"
+    "ratingsLink": "Ce înseamnă clasificările",
+    "abuseWithNeeds": "Vorbește despre abuz sau constrângere (are nevoie de 16+ sau 18+ și de o notă de conținut)",
+    "ratingExplained": "Ce înseamnă clasificarea",
+    "choose": "Alege"
   },
   "rating": {
     "all_ages": "Toate vârstele",
@@ -456,7 +523,6 @@
     "saveFailed": "Insignele nu au putut fi salvate. Încearcă din nou peste puțin timp."
   },
   "dashboard": {
-    "continueDraft": "Continuă ciorna",
     "fewerThanFive": "mai puțin de 5",
     "fewerShort": "< 5",
     "loadFailed": "Nu ți-am putut încărca cifrele. Reîncarcă pagina ca să încerci din nou.",
@@ -466,39 +532,18 @@
       "last30Days": "Ultimele 30 de zile",
       "allTime": "De la început",
       "reads": "Citiri",
-      "readsSince": "De la capitolul 1, pe {{date}}",
-      "readsNone": "Niciun capitol publicat încă",
-      "readsLast30": "Capitole deschise în ultimele 30 de zile",
-      "readThrough": "Citite până la capăt",
-      "readThroughNote": "Partea cititorilor care au ajuns la final",
       "likes": "Aprecieri",
-      "likesAcross_one": "Pe {{count}} capitol",
-      "likesAcross_few": "Pe {{count}} capitole",
-      "likesAcross_other": "Pe {{count}} de capitole",
-      "comments": "Comentarii",
-      "commentsNote": "De la cititori, la capitole",
-      "followers": "Urmăritori",
-      "followersNote": "Oamenii care te urmăresc",
-      "followersLast30": "Urmăritori noi în 30 de zile",
-      "privacyStrong": "Acestea sunt doar totaluri.",
-      "privacy": "Nu vezi niciodată ce cititori au deschis un capitol. Orice cifră care vine de la mai puțin de 5 cititori apare ca „mai puțin de 5”, ca nimeni să nu poată fi identificat.",
-      "seeAllStats": "Vezi toate statisticile"
+      "readers": "Cititori",
+      "notes": "Note",
+      "upFirst": "cu {{value}}% mai mult decât luna dinainte",
+      "downFirst": "cu {{value}}% mai puțin decât luna dinainte",
+      "up": "cu {{value}}% mai mult",
+      "down": "cu {{value}}% mai puțin",
+      "same": "la fel ca luna dinainte",
+      "privacyLine": "Scriitorii nu văd niciodată cine a citit. O cifră care vine de la mai puțin de 5 cititori apare ca „mai puțin de 5”."
     },
     "followers": {
-      "eyebrow": "Urmăritori în timp",
-      "heading_one": "{{value}} urmăritor",
-      "heading_few": "{{value}} urmăritori",
-      "heading_other": "{{value}} de urmăritori",
-      "headingFew": "Mai puțin de 5 urmăritori",
-      "thisWeek": "+{{value}} săptămâna asta",
-      "thisWeekFew": "mai puțin de 5 săptămâna asta",
       "rangeLabel": "Perioada",
-      "ranges": {
-        "7": "Ultimele 7 zile",
-        "30": "Ultimele 30 de zile",
-        "90": "Ultimele 90 de zile",
-        "365": "Ultimele 365 de zile"
-      },
       "rangesInSentence": {
         "7": "ultimele 7 zile",
         "30": "ultimele 30 de zile",
@@ -506,11 +551,6 @@
         "365": "ultimele 365 de zile"
       },
       "plotName": "Urmăritori în timp, {{range}}",
-      "note": {
-        "day": "Urmăritori la sfârșitul fiecărei zile.",
-        "week": "Urmăritori la sfârșitul fiecărei săptămâni. Săptămânile încep lunea.",
-        "month": "Urmăritori la sfârșitul fiecărei luni."
-      },
       "tableCaption": {
         "day": "Urmăritori la sfârșitul fiecărei zile, {{range}}",
         "week": "Urmăritori la sfârșitul fiecărei săptămâni, {{range}}",
@@ -538,59 +578,47 @@
       },
       "tipGained": "+{{value}}",
       "tipGainedFew": "mai puțin de 5 noi",
-      "loadFailed": "Graficul urmăritorilor nu s-a putut încărca. Încearcă din nou peste câteva momente."
+      "loadFailed": "Graficul urmăritorilor nu s-a putut încărca. Încearcă din nou peste câteva momente.",
+      "boxHeading": "Urmăritori în timp",
+      "rangesShort": {
+        "7": "7 zile",
+        "30": "30 de zile",
+        "90": "90 de zile",
+        "365": "12 luni"
+      },
+      "viewLabel": "Arată ca",
+      "chart": "Grafic",
+      "table": "Tabel"
     },
     "notPublished": {
       "heading": "Încă nepublicate",
       "empty": "Nimic în așteptare: toate capitolele sunt publicate.",
-      "untitled": "Capitolul {{number}}, fără titlu",
-      "titled": "Capitolul {{number}}: {{title}}",
       "savedWhen": "salvat {{when}}",
-      "scheduledMeta": "Se publică {{when}}, ora locală",
       "edit": "Editează",
-      "reschedule": "Reprogramează"
+      "reschedule": "Reprogramează",
+      "rowTitle": "{{story}} · capitolul {{number}}"
     },
     "table": {
       "regionLabel": "Cifrele pe capitole pentru {{title}}. Derulează lateral pe ecranele mici.",
-      "caption": "Pe capitole, de la început. „Citite până la capăt” este partea cititorilor care au ajuns la finalul capitolului.",
+      "caption": "Cifrele pe capitole, de la început.",
       "chapter": "Capitol",
       "status": "Stare",
       "reads": "Citiri",
-      "readThrough": "Până la capăt",
       "likes": "Aprecieri",
-      "comments": "Comentarii",
-      "notPublished": "nepublicat",
-      "row": "{{number}}. {{title}}"
+      "comments": "Note",
+      "row": "{{number}} · {{title}}"
     },
-    "noNumbersYet": "Încă nu sunt cifre.",
     "comments": {
-      "heading": "Cele mai noi comentarii",
       "onChapter": "la capitolul {{number}} · {{when}}",
       "reply": "Răspunde",
       "replyLabel": "Răspunde-i lui {{name}} la capitolul {{number}}",
       "empty": "Încă nu ai comentarii. Apar aici când cititorii scriu sub capitolele tale.",
-      "seeAll": "Mai multe comentarii",
-      "viewCount_one": "Vezi {{count}} comentariu",
-      "viewCount_few": "Vezi {{count}} comentarii",
-      "viewCount_other": "Vezi {{count}} de comentarii",
-      "onChapterOf": "la capitolul {{number}} din {{title}} · {{when}}"
+      "onChapterOf": "la capitolul {{number}} din {{title}} · {{when}}",
+      "boxHeading": "Cele mai noi note și comentarii",
+      "inbox": "Inbox",
+      "rowMeta": "{{name}} · comentariu la {{title}}, capitolul {{number}} · {{when}}",
+      "quote": "„{{text}}”"
     }
-  },
-  "insights": {
-    "heading": "Rânduri și opriri",
-    "chapterLabel": "Capitol",
-    "option": "{{story}} · Capitolul {{number}}: {{title}}",
-    "lovedHeading": "Cele mai iubite rânduri",
-    "lovedEmpty": "Încă nu există pasaje distribuite sau comentarii la paragrafe în acest capitol.",
-    "paragraph": "Paragraful {{number}}",
-    "lineCounts": "Distribuiri: {{shares}} · Comentarii la paragraf: {{comments}}",
-    "stopsHeading": "Unde se opresc cititorii",
-    "stopsIntro": "Unde sunt locurile salvate de cititori, pe zecimi din capitol. Ultima zecime îi include pe cititorii care au ajuns la final.",
-    "stopsFewer": "Mai puțin de 5 cititori au un loc salvat în acest capitol, așa că încă nu există o bară.",
-    "readers": "Din {{readers}} cititori",
-    "tenth": "{{from}}–{{to}}%",
-    "tenthValue": "{{percent}}% dintre cititori",
-    "loadFailed": "Nu am putut încărca aceste cifre. Reîncarcă pagina ca să încerci din nou."
   },
   "allComments": {
     "documentTitle": "Comentarii la capitole",
@@ -624,23 +652,72 @@
     "full": "{{max}} din {{max}} genuri. Scoate unul ca să adaugi altul.",
     "remove": "Scoate {{genre}}",
     "groupLabel": "Genurile poveștii",
-    "needsAdultRating": "Acest gen cere clasificarea 18+. Alege 18+ la Etichete, clasificare și AI."
+    "needsAdultRating": "Acest gen cere clasificarea 18+. Alege 18+ la Etichete, clasificare și AI.",
+    "suggested": "Genuri sugerate",
+    "addSuggested": "Adaugă genul {{genre}}"
   },
   "writeEmpty": {
-    "title": "Nicio poveste încă",
-    "line": "Începe o poveste, o poezie sau un eseu. Doar tu o vezi până publici primul capitol; numerele cititorilor încep atunci.",
+    "kicker": "Scrie",
+    "title": "Nimic scris încă",
+    "lead": "Poveștile, poeziile și piesele apar aici odată începute, iar după primul capitol publicat vezi și cum răspund cititorii.",
     "newStory": "Poveste nouă",
-    "plan": {
-      "heading": "Plănuiește înainte să scrii",
-      "line": "Atlasul poveștii ține personajele, locurile și ordinea lucrurilor lângă o poveste. Doar tu îl vezi, până alegi ce văd cititorii.",
-      "open": "Deschide Atlasul poveștii"
+    "plan": "Plănuiește înainte să scrii",
+    "joinClass": "Intră într-o clasă",
+    "box": {
+      "title": "Prima poveste începe cu un capitol",
+      "line": "Scrie-l, publică-l când e gata, iar cititorii care te urmăresc află de el."
     },
     "guides": {
       "heading": "Ghiduri pentru o primă poveste",
-      "kind": "Ghid",
-      "minutes_one": "{{count}} min",
-      "minutes_few": "{{count}} min",
-      "minutes_other": "{{count}} min"
+      "all": "Ghiduri de scris"
+    },
+    "steps": {
+      "label": "Ce urmează",
+      "kicker": "Trei pași până la primul cititor",
+      "write": {
+        "title": "Scrie capitolul 1",
+        "line": "Ciornele se salvează pe măsură ce scrii și doar tu le vezi."
+      },
+      "publish": {
+        "title": "Publică-l acum sau într-o zi aleasă",
+        "line": "Clasificarea și comentariile se setează o dată, pe poveste."
+      },
+      "readers": {
+        "title": "Cititorii îl găsesc",
+        "line": "Urmăritorii primesc o notificare, iar notițele și aprecierile lor apar aici."
+      }
     }
+  },
+  "linesLoved": {
+    "heading": "Rânduri îndrăgite de cititori",
+    "caption": "{{title}}, capitolul {{number}} · îndrăgit de {{count}}",
+    "captionFew": "{{title}}, capitolul {{number}} · îndrăgit de mai puțin de 5",
+    "empty": "Încă niciun rând îndrăgit. Un rând apare aici după ce cititorii îl distribuie sau îi scriu o notă.",
+    "loadFailed": "Nu am putut încărca aceste rânduri. Reîncarcă pagina ca să încerci din nou.",
+    "quote": "„{{text}}”"
+  },
+  "settingsNav": {
+    "label": "Secțiunile setărilor poveștii",
+    "basics": "Lucrurile de bază",
+    "cover": "Copertă",
+    "rating": "Clasificare și etichete",
+    "comments": "Comentarii și distribuire",
+    "status": "Stare și cine o citește",
+    "where": "Unde apare",
+    "languages": "Limbi și clasă",
+    "delete": "Șterge povestea",
+    "ratingHint": "Cititorii văd clasificarea înainte să deschidă povestea.",
+    "deleteHint": "Ascunsă imediat, păstrată 30 de zile în Șterse recent, cu Anulează, apoi ștearsă definitiv.",
+    "preview": "Previzualizare",
+    "previewNote": "Schimbările apar aici înainte să fie salvate.",
+    "chapterCount_one": "{{count}} capitol",
+    "chapterCount_few": "{{count}} capitole",
+    "chapterCount_other": "{{count}} de capitole",
+    "languagesLabel": "Limbi",
+    "manageLanguages": "Gestionează limbile",
+    "original": "{{language}}, originalul",
+    "edition_one": "ediția în {{language}}, {{published}} din {{count}} capitol tradus",
+    "edition_few": "ediția în {{language}}, {{published}} din {{count}} capitole traduse",
+    "edition_other": "ediția în {{language}}, {{published}} din {{count}} de capitole traduse"
   }
 }

@@ -16,6 +16,10 @@ import { legacyCoverPalette } from '@/components/covers/coverDesigns';
 import { Select } from '@/components/ui/Select';
 import { cardColourKeys } from '@/schemas/story';
 
+import { settingsRowHintId } from '../lib/settingsRowIds';
+
+import { SettingsRow } from './SettingsRow';
+
 /** The drop-down's value for "our default" (stored as null). */
 const ourDefault = 'default';
 
@@ -41,7 +45,8 @@ function previewColourOf(key: string): string | null {
 }
 
 /**
- * Renders the drop-down, its preview and the hint.
+ * Renders the row: the name and hint at the left, the preview circle and the drop-down at the
+ * right (board D07's row, NEWLOOK-7a).
  *
  * @returns the field
  */
@@ -54,29 +59,24 @@ export function CardColourField({ value, onChange }: CardColourFieldProps) {
   ];
   const preview = value === null ? null : previewColourOf(value);
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center gap-3">
-        <Select
-          id="story-card-colour"
-          label={t('cardColour.label')}
-          isLabelVisible
-          options={options}
-          value={value ?? ourDefault}
-          // Step 2: "our default" is stored as null, so the database default can change later.
-          onChange={(chosen) => onChange(chosen === ourDefault ? null : chosen)}
-          descriptionId="story-card-colour-hint"
+    <SettingsRow id="story-card-colour" label={t('cardColour.label')} hint={t('cardColour.hint')}>
+      {preview !== null && (
+        <span
+          aria-hidden="true"
+          className="inline-block size-8 rounded-full border border-(--swatch-edge)"
+          style={{ backgroundColor: preview }}
         />
-        {preview !== null && (
-          <span
-            aria-hidden="true"
-            className="inline-block size-8 rounded-full border border-(--swatch-edge)"
-            style={{ backgroundColor: preview }}
-          />
-        )}
-      </div>
-      <p id="story-card-colour-hint" className="m-0 type-body text-ink-muted">
-        {t('cardColour.hint')}
-      </p>
-    </div>
+      )}
+      <Select
+        id="story-card-colour-select"
+        label={t('cardColour.label')}
+        options={options}
+        value={value ?? ourDefault}
+        // Step 2: "our default" is stored as null, so the database default can change later.
+        onChange={(chosen) => onChange(chosen === ourDefault ? null : chosen)}
+        placement="form"
+        descriptionId={settingsRowHintId('story-card-colour')}
+      />
+    </SettingsRow>
   );
 }

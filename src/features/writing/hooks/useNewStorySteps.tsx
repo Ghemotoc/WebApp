@@ -1,12 +1,14 @@
 /**
- * useNewStorySteps: the five steps of the new story wizard and which answers each holds (CALM-9,
- * board D02: "1 The basics, 2 Category, tags and setting, 3 Cover, 4 Who can read it, 5 Labels,
- * rating and AI").
+ * useNewStorySteps: the five steps of a new story and which answers each holds (NEWLOOK-7a,
+ * boards D16, D02 and D17: "1 Category and language, 2 The basics (The book for poetry), 3 Cover,
+ * 4 Who can read it, 5 Labels, rating and AI").
  *
- * Who uses it: NewStoryPage, which hands the steps to StepWizard. Each step wraps the same form
- * section story settings uses, drawn without its own card (InWizardFormSections), and says in one
- * line what a done step holds ("The Weather Station · English").
- * What it calls: the five form sections, lib/setInCountries.ts for the "Set in" summary and
+ * Who uses it: NewStoryPage, which shows the open step's fields under NewStoryStepBar. Steps 1
+ * and 2 are drawn for the new story only (NewStoryCategoryStep, NewStoryBasicsStep); steps 3 to
+ * 5 wrap the same form sections story settings uses, drawn without their own card
+ * (InWizardFormSections). Each step says in a few words what it holds once done ("Fiction,
+ * English").
+ * What it calls: the step and form sections, lib/setInCountries.ts for the "Set in" summary and
  * useGenres with lib/genreChoices.ts for the genres in it (S1-E3-01).
  */
 import type { TFunction } from 'i18next';
@@ -22,17 +24,17 @@ import { chosenGenreNames } from '../lib/genreChoices';
 import { setInPhrase } from '../lib/setInCountries';
 import { useGenres } from './useGenres';
 
-import { CategoryTagsSection } from '../components/CategoryTagsSection';
 import { CoverSection } from '../components/CoverSection';
 import { InWizardFormSections } from '../components/FormSection';
-import { StoryBasicsSection } from '../components/StoryBasicsSection';
+import { NewStoryBasicsStep } from '../components/NewStoryBasicsStep';
+import { NewStoryCategoryStep } from '../components/NewStoryCategoryStep';
 import { StoryLabelsSection } from '../components/StoryLabelsSection';
 import { StoryVisibilitySection } from '../components/StoryVisibilitySection';
 
 /** Which answers each step asks for, in step order; every other answer belongs to the last step. */
 export const newStoryStepFields: readonly (readonly (keyof StoryAnswers)[])[] = [
-  ['storyId', 'title', 'blurb', 'languageCode'],
-  ['categorySlug', 'genreSlugs', 'tags', 'setInCountries'],
+  ['categorySlug', 'languageCode'],
+  ['storyId', 'title', 'blurb', 'genreSlugs', 'tags', 'setInCountries'],
   ['cover'],
   ['visibility'],
 ];
@@ -66,15 +68,21 @@ interface SummaryInput {
   language: string;
 }
 
-/** The done summaries, one line per step. */
+/** The done summaries, a few words per step. */
 function stepSummaries({ answers, genres, t, language }: SummaryInput): string[] {
   const title = answers.title.trim() === '' ? t('newStory.summary.noTitle') : answers.title.trim();
-  const categoryTags = [
-    t(`categories.${answers.categorySlug}`, { defaultValue: answers.categorySlug }),
-    // S1-E3-01: the genres' names, as picked ("Cosy mystery, Family saga").
-    chosenGenreNames(answers.genreSlugs, genres, language).join(', '),
-    answers.tags.length > 0 ? t('newStory.summary.tags', { count: answers.tags.length }) : '',
-    answers.setInCountries.length > 0
+  // Board D02: "Step 1 · Fiction, English"; the language named in the interface language (S1-E3-01).
+  const categoryLanguage = [
+    answers.categorySlug === '' ? '' : t(`categories.${answers.categorySlug}`),
+    languageMenuName(answers.languageCode, language),
+  ];
+  const basics = [
+    title,
+    // S1-E3-01: the genres' names, as picked ("Cosy mystery, Family saga"); none for poetry.
+    answers.categorySlug === 'poetry'
+      ? ''
+      : chosenGenreNames(answers.genreSlugs, genres, language).join(', '),
+    answers.setInCountries.length > 0 && answers.categorySlug !== 'poetry'
       ? t('newStory.summary.setIn', { countries: setInPhrase(answers.setInCountries, language) })
       : '',
   ];
@@ -84,9 +92,8 @@ function stepSummaries({ answers, genres, t, language }: SummaryInput): string[]
     upload: 'newStory.summary.coverUpload',
   } as const;
   return [
-    // S1-E3-01: any language of the world, named in the interface language.
-    `${title} · ${languageMenuName(answers.languageCode, language)}`,
-    categoryTags.filter((part) => part !== '').join(' · '),
+    categoryLanguage.filter((part) => part !== '').join(', '),
+    basics.filter((part) => part !== '').join(', '),
     t(coverKeys[answers.cover.kind]),
     t(`visibility.options.${answers.visibility}`),
     '',
@@ -97,7 +104,7 @@ function stepSummaries({ answers, genres, t, language }: SummaryInput): string[]
  * Builds the wizard's steps.
  *
  * @param input - the form's answers, mistakes and setter, the choices and the pen name
- * @returns the five steps, for StepWizard
+ * @returns the five steps, for NewStoryPage
  */
 export function useNewStorySteps(input: NewStoryStepsInput): WizardStep[] {
   const { t, i18n } = useTranslation('writing');
@@ -105,40 +112,40 @@ export function useNewStorySteps(input: NewStoryStepsInput): WizardStep[] {
   const { genres } = useGenres();
   const summaries = stepSummaries({ answers, genres, t, language: i18n.language });
   const contents = [
-    <StoryBasicsSection
-      key="basics"
-      answers={answers}
-      errors={errors}
-      languages={input.languages}
-      set={set}
-    />,
-    <CategoryTagsSection
-      key="categoryTags"
+    <NewStoryCategoryStep
+      key="categoryLanguage"
       answers={answers}
       errors={errors}
       categories={input.categories}
+      languages={input.languages}
       set={set}
     />,
-    <CoverSection
-      key="cover"
-      storyId={answers.storyId}
-      title={answers.title}
-      penName={input.penName}
-      cover={answers.cover}
-      onChange={(cover) => set('cover', cover)}
-    />,
-    <StoryVisibilitySection key="whoCanRead" answers={answers} set={set} />,
-    <StoryLabelsSection key="labels" answers={answers} errors={errors} set={set} />,
+    <NewStoryBasicsStep key="basics" answers={answers} errors={errors} set={set} />,
+    <InWizardFormSections key="cover">
+      <CoverSection
+        storyId={answers.storyId}
+        title={answers.title}
+        penName={input.penName}
+        cover={answers.cover}
+        onChange={(cover) => set('cover', cover)}
+      />
+    </InWizardFormSections>,
+    <InWizardFormSections key="whoCanRead">
+      <StoryVisibilitySection answers={answers} set={set} />
+    </InWizardFormSections>,
+    <InWizardFormSections key="labels">
+      <StoryLabelsSection answers={answers} errors={errors} set={set} />
+    </InWizardFormSections>,
   ];
-  // Steps 2 to 4 have answers that start sensibly, so they can be skipped; the basics need a
-  // title and the last step needs a rating and an AI answer (S1-E3-06).
-  const optionalSteps = ['categoryTags', 'cover', 'whoCanRead'];
-  const keys = ['basics', 'categoryTags', 'cover', 'whoCanRead', 'labels'] as const;
+  // Board D17: a book of poems calls its second step "The book".
+  const basicsTitle = answers.categorySlug === 'poetry' ? 'book' : 'basics';
+  const keys = ['categoryLanguage', 'basics', 'cover', 'whoCanRead', 'labels'] as const;
   return keys.map((key, index) => ({
     key,
-    title: t(`newStory.steps.${key}`),
+    title: t(`newStory.steps.${key === 'basics' ? basicsTitle : key}`),
     summary: summaries[index] ?? '',
-    isOptional: optionalSteps.includes(key),
-    content: <InWizardFormSections>{contents[index]}</InWizardFormSections>,
+    // Steps 3 and 4 start with good answers; the board's foot has no Skip, so none is skippable.
+    isOptional: false,
+    content: contents[index],
   }));
 }

@@ -3,9 +3,11 @@
  * handover Step 2, Sheets).
  *
  * The rules (the simplified design, Robert, 20 Nov 2026):
- *   - The one solid box surface with the dialog shadow and 20 px corners (the new look,
- *     NEWLOOK-1a, Rules › Components: dialogs 20 px, shadow-dialog), the title in the
- *     subheading type and a Close × at the top right.
+ *   - A solid panel with the dialog shadow and 20 px corners (the new look, NEWLOOK-1a, Rules ›
+ *     Components: dialogs 20 px, shadow-dialog): white by day and #18181B at night, as the kit's
+ *     .dlg and .bsheet draw it (the dialog.box-surface rule in index.css, NEWLOOK-7a), the title
+ *     in the heading type (the kit's .h-3) and Close × at the top right, a 36 px quiet button
+ *     with the control edge (the kit's .ib.s).
  *   - Its rows are split by hairlines (divide-y divide-border on the list inside it).
  *   - On phones (under 600 px) it rises from the bottom edge, full width, with square bottom
  *     corners; on wider screens it sits beside the page, at the right, 400 px wide. With
@@ -97,7 +99,7 @@ export function Sheet({
       <div className="flex flex-col gap-4 p-6">
         <div className="flex items-start justify-between gap-4">
           <div className="flex min-w-0 flex-col gap-1">
-            <h2 id={titleId} className="m-0 type-subheading text-ink-heading">
+            <h2 id={titleId} className="m-0 type-heading text-ink-heading">
               {title}
             </h2>
             {subtitle !== undefined && subtitle !== '' && (
@@ -108,7 +110,7 @@ export function Sheet({
             type="button"
             onClick={onClose}
             aria-label={t('sheet.close')}
-            className="-m-2 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink-heading hover:bg-tint"
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-field border border-control-border bg-field text-ink-heading hover:bg-tint"
           >
             <CrossIcon size={18} />
           </button>

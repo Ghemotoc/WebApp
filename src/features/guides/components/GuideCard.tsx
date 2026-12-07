@@ -3,10 +3,12 @@
  * NEWLOOK-4d to boards A13 "Next" and A15 .gcard of the website new look).
  *
  * A card is one link on the box surface (16 px corners, 20 px inside, no edge and no shadow): the
- * folded-page icon, the guide's title and a meta line with the area's name and the reading time
- * ("Characters · 5 min"). The board's cards carry no summary line, so neither do these.
- * Who shows it: GuidePage ("Next", two a row) and GuideAuthorPage (four a row). What it calls:
- * WebsiteLink, GuideAreaIcon and the guide addresses.
+ * folded-page icon, the guide's title (type-card-title, the kit's .gcard .h-4 at 18/24) and a meta
+ * line with the area's name and the reading time ("Characters · 5 min"). The board's cards carry
+ * no summary line, so neither do these.
+ * Who shows it: GuidePage ("Next", two a row), GuideAuthorPage (four a row) and the empty Write
+ * page's FirstStoryGuides (three a row, board D04). What it calls: WebsiteLink, GuideAreaIcon and
+ * the guide addresses.
  */
 import { GuideAreaIcon } from '@/components/icons/GuideAreaIcon';
 import { WebsiteLink } from '@/features/website/components/WebsiteLink';
@@ -44,9 +46,7 @@ export function GuideCard({ guide, areaTitle }: GuideCardProps) {
         className="flex w-full flex-col gap-2 rounded-card bg-surface p-5 text-ink-heading no-underline hover:underline"
       >
         <GuideAreaIcon name="page" />
-        <span className="font-heading type-subheading font-bold text-ink-heading">
-          {withBrand(guide.content.title)}
-        </span>
+        <span className="type-card-title text-ink-heading">{withBrand(guide.content.title)}</span>
         <span className="type-meta text-ink-muted">{meta}</span>
       </WebsiteLink>
     </li>
@@ -56,8 +56,8 @@ export function GuideCard({ guide, areaTitle }: GuideCardProps) {
 /** What a grid needs. */
 interface GuideCardGridProps {
   guides: readonly GuideEntry[];
-  /** How many cards share a row on a desktop: 2 (board A13 .g2c) or 4 (board A15 .g4). */
-  columns: 2 | 4;
+  /** How many cards share a row on a desktop: 2 (board A13 .g2c), 3 (board D04 .g3) or 4 (A15 .g4). */
+  columns: 2 | 3 | 4;
   /** The area names by area address, for each card's meta line. */
   areaTitles: ReadonlyMap<string, string>;
 }
@@ -65,6 +65,7 @@ interface GuideCardGridProps {
 /** The grid classes for each column count: one card a row on phones, two on tablets. */
 const gridColumns = {
   2: 'gap-5 sm:grid-cols-2',
+  3: 'gap-4 sm:grid-cols-3',
   4: 'gap-4 sm:grid-cols-2 lg:grid-cols-4',
 } as const;
 

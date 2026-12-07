@@ -350,7 +350,7 @@ test.describe('share a chapter and the quote card (S1-E4-05, S1-E4-07)', () => {
     await quoteSwitch.click();
     await expect(quoteSwitch).toHaveAttribute('aria-checked', 'false');
     await writer.getByRole('button', { name: 'Save changes' }).click();
-    await expect(writer.getByText('Saved.')).toBeVisible();
+    await expect(writer.getByText('Saved.', { exact: true })).toBeVisible();
     expect(
       runSql(`select quote_cards_enabled from public.stories where slug = '${storySlug}';`).trim(),
     ).toBe('f');

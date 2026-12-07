@@ -2,7 +2,7 @@
  * End-to-end tests for Story stats (story PREMIUM-4; Robert, 30 Nov 2026; boards D22 and D23).
  *
  * What it proves:
- * - each story card on Writing has "Story stats", which opens the story's page;
+ * - the open story row on Writing has "See all stats", which opens the story's page (board D01);
  * - while premium is open to all, the page shows the "Free while we test" notice, the totals,
  *   "fewer than 5" for a small total, and the premium sections, each with Chart and Table;
  * - Download CSV saves a file with the same totals and no user ID;
@@ -79,9 +79,13 @@ test.describe('Story stats (PREMIUM-4)', () => {
   });
   test.afterAll(cleanUp);
 
-  test('a story card on Writing opens its Story stats', async ({ browser }) => {
+  test('the open story row on Writing opens its Story stats', async ({ browser }) => {
     const page = await openAsWriter(browser, '/write');
-    await page.getByRole('link', { name: 'Story stats' }).first().click();
+    // Board D01: the first story with a chapter out opens by itself, with "See all stats".
+    await page
+      .getByRole('link', { name: /^See all stats/ })
+      .first()
+      .click();
     await expect(page).toHaveURL(/\/write\/stats\/[a-z0-9-]+$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Story stats' })).toBeVisible();
     await page.context().close();

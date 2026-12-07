@@ -1,141 +1,120 @@
 /**
- * DashboardTotals: "How readers respond", the five figures on the glass hero at the top of the writer dashboard
- * (story S1-E3-07; board WriterDashboard 4.1, "Totals for all stories").
+ * DashboardTotals: "How readers respond", the sky card at the top of Writing (story S1-E3-07;
+ * board D01's `.ccard.cc-sky.respond`, NEWLOOK-7a; user story 5.1).
  *
- * Simplified look (bundle CALM-7c, board simplified/New-Write): the page's one glass hero
- * (`Hero`), with the heading and the "Last 30 days / All time" switch (SegmentedControl) on one
- * line, then five figures in a row (two a line on phones), each under a 1 px hairline (board D01's
- * `.stat`, user story 5.1): a meta label, the number in 32/38 Funnel Display and a meta line; then "These are totals only" as a meta line.
- * No tiles, icons or eyebrows.
+ * The card: the sky fill with Revolver words, 16 px corners (the kit's 20 px card corner follows
+ * Home's sky card, FeaturedBand) and 32 px inside; the heading as the kicker ("HOW READERS
+ * RESPOND") with the Last 30 days / All time switch at its right (CompactSegments, kit .seg); then
+ * four figures in a row (two a line on phones): a meta label, the number in Literata 600 at the
+ * title size (the kit's 40/44 is off the type scale, so type-title 34/38) and, over the last 30
+ * days, the change on the month before ("up 18% on the month before", then "up 9%"); then one meta
+ * line saying writers never see who read and that small numbers show as "fewer than 5".
+ * The figures are Reads, Readers, Likes and Notes. Readers and the changes come with the
+ * NEWLOOK-7a database part: until writer_dashboard() sends them, the Readers figure stays out and
+ * no change line shows (docs/board-fixes.md). Notes counts the comments on the chapters until
+ * paragraph notes join the total in the same database part.
  * A count from fewer than 5 readers reads "fewer than 5" (criterion 2); the numbers are totals,
  * never a list of readers (criterion 3).
  * Who uses it: WriterDashboardTop. Its numbers come from useWriterDashboard (writer_dashboard()).
  */
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 
-import { Hero } from '@/components/ui/Hero';
-import { SegmentedControl } from '@/components/ui/SegmentedControl';
-import { formatLocalDate } from '@/lib/local-time';
+import { CompactSegments } from '@/components/ui/CompactSegments';
 
-import type { DashboardPeriod, WriterDashboard } from '../api/dashboard';
-import { formatShownCount, formatShownPercent } from '../lib/dashboardNumbers';
+import type { DashboardChanges, DashboardPeriod, WriterDashboard } from '../api/dashboard';
+import { formatShownCount } from '../lib/dashboardNumbers';
 
-/** One figure: label, value and note. */
-interface TileContent {
+/** One figure: label, value and the change line (empty when none shows). */
+interface Figure {
   label: string;
   value: string;
-  note: string;
+  change: string;
   /** True when the value is words ("fewer than 5"), which take a smaller size than a number. */
-  isWords?: boolean;
+  isWords: boolean;
 }
 
 /**
- * One figure: its label, the number (words such as "fewer than 5" a size smaller) and the note,
- * under the hairline (board D01).
+ * The change line under a figure: "up 18% on the month before" under the first, "up 9%" under the
+ * others (board D01); nothing for all time or while the database part isn't there.
  *
- * @param props.tile - the figure
- * @returns one list item
+ * @param change - the change in whole percent, or null
+ * @param isFirst - whether this is the first figure, which says what it compares with
+ * @param t - the writing translations
+ * @returns the words, or an empty string
  */
-function StatTile({ tile }: { tile: TileContent }) {
+function changeWords(change: number | null, isFirst: boolean, t: TFunction<'writing'>): string {
+  if (change === null) return '';
+  if (change === 0) return t('dashboard.totals.same');
+  const direction = change > 0 ? 'up' : 'down';
+  const key = isFirst ? `${direction}First` : direction;
+  return t(`dashboard.totals.${key}`, { value: Math.abs(change) });
+}
+
+/**
+ * The four figures' words and numbers, in the board's order.
+ *
+ * @param dashboard - the numbers
+ * @param language - the interface language
+ * @param t - the writing translations
+ * @returns the figures; Readers only once the database sends it
+ */
+function figuresFor(
+  dashboard: WriterDashboard,
+  language: string,
+  t: TFunction<'writing'>,
+): Figure[] {
+  const fewer = t('dashboard.fewerThanFive');
+  const { totals } = dashboard;
+  // The changes compare with the month before, so they show only over the last 30 days.
+  const changes = dashboard.period === 'last_30_days' ? totals.changes : null;
+  const changeOf = (key: keyof DashboardChanges) => (changes === null ? null : changes[key]);
+  const rows: { label: string; count: number | null; change: number | null }[] = [
+    { label: t('dashboard.totals.reads'), count: totals.reads, change: changeOf('reads') },
+  ];
+  // Readers joins once the database sends it (the D01 database part).
+  if (totals.readers !== undefined) {
+    rows.push({
+      label: t('dashboard.totals.readers'),
+      count: totals.readers,
+      change: changeOf('readers'),
+    });
+  }
+  rows.push(
+    { label: t('dashboard.totals.likes'), count: totals.likes, change: changeOf('likes') },
+    { label: t('dashboard.totals.notes'), count: totals.comments, change: changeOf('notes') },
+  );
+  return rows.map((row, index) => {
+    const value = formatShownCount(row.count, language, fewer);
+    return {
+      label: row.label,
+      value,
+      change: changeWords(row.change, index === 0, t),
+      isWords: value === fewer,
+    };
+  });
+}
+
+/** One figure under its label (kit .stat): label, number, change. */
+function FigureItem({ figure }: { figure: Figure }) {
   return (
-    <li className="flex min-w-0 flex-col gap-1 border-t border-hairline pt-4">
-      <span className="type-meta">{tile.label}</span>
+    <li className="flex min-w-0 flex-col gap-1">
+      <span className="type-meta text-on-card">{figure.label}</span>
       <span
         className={
-          tile.isWords === true
-            ? 'font-heading type-heading leading-[30px] font-bold text-ink-heading'
-            : 'font-heading type-title leading-[38px] font-bold text-ink-heading'
+          figure.isWords
+            ? 'font-heading type-heading font-semibold text-on-card'
+            : 'font-heading type-title font-semibold text-on-card'
         }
       >
-        {tile.value}
+        {figure.value}
       </span>
-      <span className="type-meta">{tile.note}</span>
+      {figure.change !== '' && <span className="type-meta text-on-card">{figure.change}</span>}
     </li>
   );
 }
 
-/**
- * The note under Reads: since when (all time) or the last 30 days.
- *
- * @param dashboard - the numbers
- * @param language - the interface language
- * @param t - the writing translations
- * @returns the note
- */
-function readsNote(
-  dashboard: WriterDashboard,
-  language: string,
-  t: (key: string, options?: Record<string, unknown>) => string,
-): string {
-  if (dashboard.period === 'last_30_days') return t('dashboard.totals.readsLast30');
-  if (dashboard.firstPublishedAt === null) return t('dashboard.totals.readsNone');
-  return t('dashboard.totals.readsSince', {
-    date: formatLocalDate(new Date(dashboard.firstPublishedAt), language),
-  });
-}
-
-/**
- * The five figures' words and numbers.
- *
- * @param dashboard - the numbers
- * @param language - the interface language
- * @param t - the writing translations
- * @returns the tiles, in the board's order
- */
-function tilesFor(
-  dashboard: WriterDashboard,
-  language: string,
-  t: (key: string, options?: Record<string, unknown>) => string,
-): TileContent[] {
-  const fewer = t('dashboard.fewerThanFive');
-  const { totals } = dashboard;
-  const count = (value: number | null) => formatShownCount(value, language, fewer);
-  const isLast30 = dashboard.period === 'last_30_days';
-  const tiles: TileContent[] = [
-    {
-      label: t('dashboard.totals.reads'),
-      value: count(totals.reads),
-      note: readsNote(dashboard, language, t),
-    },
-    {
-      label: t('dashboard.totals.readThrough'),
-      value: formatShownPercent(totals.readThrough, language, fewer),
-      note: t('dashboard.totals.readThroughNote'),
-    },
-    {
-      label: t('dashboard.totals.likes'),
-      value: count(totals.likes),
-      note: t('dashboard.totals.likesAcross', { count: totals.likedChapters }),
-    },
-    {
-      label: t('dashboard.totals.comments'),
-      value: count(totals.comments),
-      note: t('dashboard.totals.commentsNote'),
-    },
-    {
-      label: t('dashboard.totals.followers'),
-      value: count(totals.followers),
-      note: t(isLast30 ? 'dashboard.totals.followersLast30' : 'dashboard.totals.followersNote'),
-    },
-  ];
-  // A "fewer than 5" value is words, drawn smaller so it fits the tile.
-  return tiles.map((tile) => ({ ...tile, isWords: tile.value === fewer }));
-}
-
-/** "These are totals only" as a meta line under the figures (board, "Privacy rule for the numbers"). */
-function TotalsOnlyNote() {
-  const { t } = useTranslation('writing');
-  return (
-    <p className="m-0 max-w-[90ch] type-meta">
-      <strong className="font-semibold text-ink-heading">
-        {t('dashboard.totals.privacyStrong')}
-      </strong>{' '}
-      {t('dashboard.totals.privacy')}
-    </p>
-  );
-}
-
-/** What the section needs. */
+/** What the card needs. */
 export interface DashboardTotalsProps {
   dashboard: WriterDashboard;
   period: DashboardPeriod;
@@ -143,7 +122,7 @@ export interface DashboardTotalsProps {
 }
 
 /**
- * Renders the section.
+ * Renders the card.
  *
  * @param props.dashboard - the numbers
  * @param props.period - the chosen period (it can run ahead of the numbers while they load)
@@ -152,16 +131,18 @@ export interface DashboardTotalsProps {
  */
 export function DashboardTotals({ dashboard, period, onPeriodChange }: DashboardTotalsProps) {
   const { t, i18n } = useTranslation('writing');
-  const tiles = tilesFor(dashboard, i18n.language, t);
+  const figures = figuresFor(dashboard, i18n.language, t);
   return (
-    <Hero labelledBy="dashboard-totals-heading" className="gap-6">
+    <section
+      aria-labelledby="dashboard-totals-heading"
+      className="flex flex-col gap-6 rounded-card bg-card-sky p-6 text-on-card sm:p-8"
+    >
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <h2 id="dashboard-totals-heading" className="m-0 type-heading text-ink-heading">
+        <h2 id="dashboard-totals-heading" className="m-0 eyebrow-type text-on-card">
           {t('dashboard.totals.heading')}
         </h2>
-        <SegmentedControl
+        <CompactSegments
           legend={t('dashboard.totals.periodLabel')}
-          isLegendVisible={false}
           name="dashboard-period"
           options={[
             { value: 'last_30_days', label: t('dashboard.totals.last30Days') },
@@ -171,13 +152,13 @@ export function DashboardTotals({ dashboard, period, onPeriodChange }: Dashboard
           onChange={onPeriodChange}
         />
       </div>
-      {/* Five figures in a row from 1024 px, two a line on phones (board New-Write). */}
-      <ul className="m-0 grid list-none grid-cols-2 gap-6 p-0 md:grid-cols-3 lg:grid-cols-5">
-        {tiles.map((tile) => (
-          <StatTile key={tile.label} tile={tile} />
+      {/* Four figures in a row from 768 px, two a line on phones (kit .stats4, 24 px apart). */}
+      <ul className="m-0 grid list-none grid-cols-2 gap-6 p-0 md:grid-cols-4">
+        {figures.map((figure) => (
+          <FigureItem key={figure.label} figure={figure} />
         ))}
       </ul>
-      <TotalsOnlyNote />
-    </Hero>
+      <p className="m-0 max-w-none type-meta text-on-card">{t('dashboard.totals.privacyLine')}</p>
+    </section>
   );
 }

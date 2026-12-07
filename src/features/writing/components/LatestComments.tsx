@@ -1,68 +1,110 @@
 /**
- * LatestComments: "Latest comments" on the writer dashboard (story S1-E3-07; board
- * WriterDashboard 4.1; board D01, user story 5.1).
+ * LatestComments: "Latest notes and comments" on Writing (story S1-E3-07; board D01's fourth
+ * `.lbox`, NEWLOOK-7a; user story 5.1).
  *
- * Simplified look (bundle CALM-7c, board simplified/New-Write): the plain heading with "View 72
- * comments" as a text button at its right (board D01; "More comments" when a chapter's count is
- * "fewer than 5", so the total can't be told), and up to three rows split by the hairline: the
- * commenter's picture or initial, their name, "on chapter n · 2 hours ago", the words, and a
- * "Reply" link to the comments under that chapter. These are the public comments the writer can
- * already read under the chapter, with the same rules (deleted, blocked and moderated comments
- * left out); never a list of readers (criterion 3). The link beside the heading opens
- * /write/comments, every comment a page at a time (GAPS-5); it shows once there is a comment.
- * Who uses it: YourWritingPage. Its cards (WriterCommentCard) come from writer_dashboard()
- * (latest_comments).
+ * The box (1 px line, 16 px corners, 24 px inside) with the heading in Literata 20/26 and "Inbox"
+ * as a text link at its right, then one word row per comment (kit .words): the words in quotes in
+ * semibold, a meta line "corbu · comment on Under the Lift, chapter 3 · 3 hours ago", and a
+ * chevron; the whole row is one link to the comment under its chapter. "Inbox" opens every comment
+ * on the writer's chapters (/write/comments) until the Inbox of NEWLOOK-9a gathers them there; the
+ * notes on paragraphs join the list with the NEWLOOK-7a database part (docs/board-fixes.md).
+ * Who uses it: YourWritingPage, once a chapter is out. Its rows come from writer_dashboard().
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
+import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
+import { timeAgo } from '@/features/comments/lib/timeAgo';
 
 import type { LatestComment } from '../api/dashboard';
 
-import { WriterCommentCard } from './WriterCommentCard';
+/** The most characters a row quotes before it stops at "…", so a long comment stays one row. */
+const quotedCharacters = 140;
 
 /**
- * Renders the section.
+ * The words a row quotes: the comment, cut at a word near the limit when it runs long.
  *
- * @param props.comments - the newest comments, newest first
- * @param props.totalComments - every comment on the chapters, all time; null when it can't be told
+ * @param body - the comment's text
+ * @returns the words to quote
+ */
+function quotedWords(body: string): string {
+  const flat = body.replace(/\s+/g, ' ').trim();
+  if (flat.length <= quotedCharacters) return flat;
+  const cut = flat.slice(0, quotedCharacters);
+  return `${cut.slice(0, cut.lastIndexOf(' ') > 0 ? cut.lastIndexOf(' ') : cut.length)}…`;
+}
+
+/**
+ * One comment's row: a link with the quote, the meta line and the chevron.
+ *
+ * @param props.comment - the comment
+ * @param props.storyTitle - its story's title
+ * @returns the list item
+ */
+function CommentRow({ comment, storyTitle }: { comment: LatestComment; storyTitle: string }) {
+  const { t, i18n } = useTranslation('writing');
+  const place = { name: comment.displayName, title: storyTitle, number: comment.chapterPosition };
+  return (
+    <li data-testid="writer-comment" className="border-b border-border">
+      <Link
+        to={`/s/${comment.storySlug}/${comment.chapterCode}#comments-heading`}
+        className="flex min-h-14 items-center gap-3 px-1 py-3 text-ink no-underline hover:underline"
+      >
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="type-label font-semibold break-words text-ink-heading">
+            {t('dashboard.comments.quote', { text: quotedWords(comment.body) })}
+          </span>
+          <span className="type-meta break-words">
+            {t('dashboard.comments.rowMeta', {
+              ...place,
+              when: timeAgo(comment.createdAt, i18n.language),
+            })}
+          </span>
+        </span>
+        <ChevronRightIcon className="shrink-0 text-ink-muted" />
+      </Link>
+    </li>
+  );
+}
+
+/**
+ * Renders the box.
+ *
+ * @param props.comments - the latest comments, newest first
+ * @param props.storyTitles - story titles by slug, for the meta lines
  * @returns the section
  */
 export function LatestComments({
   comments,
-  totalComments,
+  storyTitles,
 }: {
   comments: LatestComment[];
-  totalComments: number | null;
+  storyTitles: Map<string, string>;
 }) {
   const { t } = useTranslation('writing');
-  // "View 72 comments" when the total can be told, else "More comments" (board D01).
-  const linkText =
-    totalComments === null || totalComments === 0
-      ? t('dashboard.comments.seeAll')
-      : t('dashboard.comments.viewCount', { count: totalComments });
   return (
-    <section aria-labelledby="dashboard-comments-heading" className="flex min-w-0 flex-col gap-1">
+    <section
+      aria-labelledby="dashboard-comments-heading"
+      className="flex min-w-0 flex-col gap-3 rounded-card border border-border p-5 sm:p-6"
+    >
       <div className="flex flex-wrap items-center justify-between gap-x-6">
-        <h2 id="dashboard-comments-heading" className="m-0 type-heading text-ink-heading">
-          {t('dashboard.comments.heading')}
+        <h2 id="dashboard-comments-heading" className="m-0 type-subheading text-ink-heading">
+          {t('dashboard.comments.boxHeading')}
         </h2>
-        {comments.length > 0 && (
-          <Link to="/write/comments" className={buttonClassName({ variant: 'text' })}>
-            {linkText}
-          </Link>
-        )}
+        <Link to="/write/comments" className={buttonClassName({ variant: 'text' }, 'h-auto')}>
+          {t('dashboard.comments.inbox')}
+        </Link>
       </div>
       {comments.length === 0 ? (
         <p className="m-0 type-body text-ink-muted">{t('dashboard.comments.empty')}</p>
       ) : (
-        <ul className="m-0 list-none p-0">
+        <ul className="m-0 list-none border-t border-border p-0">
           {comments.map((comment) => (
-            <WriterCommentCard
+            <CommentRow
               key={`${comment.chapterCode}-${comment.createdAt}`}
               comment={comment}
-              look="row"
+              storyTitle={storyTitles.get(comment.storySlug) ?? ''}
             />
           ))}
         </ul>

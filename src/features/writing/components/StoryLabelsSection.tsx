@@ -1,20 +1,25 @@
 /**
- * StoryLabelsSection: "Labels" on the new story form and in story settings (story S1-E3-06;
- * board NewStory 4.2, section "Labels").
+ * StoryLabelsSection: "Rating and labels" on the new story form (step 5) and in story settings
+ * (story S1-E3-06), as board D07 draws the box since NEWLOOK-7a.
  *
- * Board values: the intro line, the Fan fiction and Parody tick boxes with their hints, the
- * Rating chips (required) with the note that changes with the choice and the four-row guide,
- * the rule line, and "Did you use AI?" (required) with its hint. Not on the board, from the
- * decisions: "Deals with abuse or coercion" and the content note, because a story with that
- * theme must be 16+ or 18+ and carry a note (17 Oct 2026, 10:36; CLAUDE.md rule 18). A writer
- * under 16 sees only the All ages and 13+ chips (useRatingsIMayGive; Robert, 2 Nov 2026). For 16+
- * and 18+ the writer ticks why (RatingReasons; bundle SPONSORS-f).
+ * Board values, top to bottom, each part under a hairline: "Rating" as a row (the note that
+ * changes with the choice at the left; the small segmented track and an "i" that explains the
+ * ratings and the rule above every rating at the right), then, for 16+ and 18+, why
+ * (RatingReasons; SPONSORS-f); "Labels" with the Fan fiction, Parody and "Deals with
+ * abuse or coercion" tick boxes and the content note, because a story with that theme must be
+ * 16+ or 18+ and carry a note (17 Oct 2026, 10:36; CLAUDE.md rule 18); "Did you use AI?" as a
+ * row with a drop-down. Rating and AI are required: on the new story form they start empty. A
+ * writer under 16 sees only the All ages and 13+ segments (useRatingsIMayGive; Robert, 2 Nov
+ * 2026).
  * Who uses it: NewStoryPage and StorySettingsPage. The database checks the same rules again
- * (check_story_labels(); architecture 1.1, principle 3).
+ * (check_story_labels(); architecture 1.1, principle 3). What it calls: SettingsRow,
+ * CompactSegments, InfoTooltip, Select, LabelCheckbox, Textarea, RatingReasons.
  */
 import { useTranslation } from 'react-i18next';
 
-import { ChoiceChips } from '@/components/ui/ChoiceChips';
+import { CompactSegments } from '@/components/ui/CompactSegments';
+import { InfoTooltip } from '@/components/ui/InfoTooltip';
+import { Select } from '@/components/ui/Select';
 import { Textarea } from '@/components/ui/Textarea';
 import {
   aiDisclosures,
@@ -27,11 +32,12 @@ import {
 
 import type { SetStoryAnswer, StoryAnswers, StoryFieldErrors } from '../hooks/storyAnswers';
 import { useRatingsIMayGive } from '../hooks/useRatingsIMayGive';
+import { settingsRowHintId } from '../lib/settingsRowIds';
 
 import { FormSection } from './FormSection';
 import { LabelCheckbox } from './LabelCheckbox';
-import { RatingGuide } from './RatingGuide';
 import { RatingReasons } from './RatingReasons';
+import { SettingsRow } from './SettingsRow';
 
 /** What the section needs. */
 export interface StoryLabelsSectionProps {
@@ -40,102 +46,33 @@ export interface StoryLabelsSectionProps {
   set: SetStoryAnswer;
 }
 
-/** The three tick boxes: fan fiction, parody, abuse or coercion. */
-function LabelTicks({ answers, set }: { answers: StoryAnswers; set: SetStoryAnswer }) {
+/** The drop-down's value while no AI answer is picked yet (the new story form). */
+const notPicked = '';
+
+/** "Labels": the three tick boxes and the content note. */
+function LabelTicks({ answers, errors, set }: StoryLabelsSectionProps) {
   const { t } = useTranslation('writing');
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3">
+      <span className="type-label font-semibold text-ink-heading">{t('labels.heading')}</span>
       <LabelCheckbox
         id="story-fan-fiction"
         label={t('labels.fanFiction')}
-        hint={t('labels.fanFictionHint')}
         isChecked={answers.isFanFiction}
         onChange={(isChecked) => set('isFanFiction', isChecked)}
       />
       <LabelCheckbox
         id="story-parody"
         label={t('labels.parody')}
-        hint={t('labels.parodyHint')}
         isChecked={answers.isParody}
         onChange={(isChecked) => set('isParody', isChecked)}
       />
       <LabelCheckbox
         id="story-abuse"
-        label={t('labels.abuse')}
-        hint={t('labels.abuseHint')}
+        label={t('labels.abuseWithNeeds')}
         isChecked={answers.dealsWithAbuseOrCoercion}
         onChange={(isChecked) => set('dealsWithAbuseOrCoercion', isChecked)}
       />
-    </div>
-  );
-}
-
-/**
- * Sets the rating and keeps the reasons in step: below 16+ there are none, and 18+ picked with
- * nothing ticked starts on "Sexual content", the usual reason, so network ads stay off until the
- * writer says otherwise (the safer default; SPONSORS-f).
- *
- * @param rating - the chip picked
- * @param answers - the form's answers now
- * @param set - changes one answer
- */
-function chooseRating(rating: StoryRating, answers: StoryAnswers, set: SetStoryAnswer) {
-  set('rating', rating);
-  if (!ratingsWithReasons.includes(rating)) {
-    set('ratingReasons', []);
-    return;
-  }
-  if (rating === '18_plus' && answers.ratingReasons.length === 0) {
-    set('ratingReasons', ['sexual_content']);
-  }
-}
-
-/** The rating chips, the note under them and the guide. */
-function RatingChoice({ answers, errors, set }: StoryLabelsSectionProps) {
-  const { t } = useTranslation('writing');
-  const chosen = answers.rating;
-  // A writer under 16 sees only All ages and 13+ (Robert, 2 Nov 2026; bundle ADMIN-2, part e1).
-  const { ratings, isLimited } = useRatingsIMayGive();
-  // The note follows the choice: All ages says anyone can read it; the rest say who is kept out.
-  let note = t('labels.ratingNoteAllAges');
-  if (chosen !== null && chosen !== 'all_ages') {
-    note = t('labels.ratingNoteHidden', { age: ratingMinimumAge[chosen] });
-  }
-  if (isLimited) note = `${note} ${t('labels.ratingUnderSixteen')}`;
-  return (
-    <div className="flex flex-col gap-3">
-      <ChoiceChips
-        label={`${t('labels.rating')} ${t('labels.required')}`}
-        isLabelVisible
-        options={ratings.map((rating) => ({ value: rating, label: t(`rating.${rating}`) }))}
-        value={chosen ?? ''}
-        onChange={(value) => chooseRating(value as StoryRating, answers, set)}
-        descriptionId="story-rating-note"
-        description={
-          errors.rating === undefined ? (
-            note
-          ) : (
-            <span className="text-destructive">{t(errors.rating)}</span>
-          )
-        }
-      />
-      <RatingReasons answers={answers} errors={errors} set={set} />
-      <RatingGuide chosen={chosen} />
-    </div>
-  );
-}
-
-/**
- * Renders the section.
- *
- * @returns the fieldset
- */
-export function StoryLabelsSection({ answers, errors, set }: StoryLabelsSectionProps) {
-  const { t } = useTranslation('writing');
-  return (
-    <FormSection legend={t('labels.heading')}>
-      <p className="m-0 -mt-2 type-body leading-normal text-ink-muted">{t('labels.intro')}</p>
-      <LabelTicks answers={answers} set={set} />
       <Textarea
         id="story-content-note"
         label={t('labels.contentNote')}
@@ -153,25 +90,136 @@ export function StoryLabelsSection({ answers, errors, set }: StoryLabelsSectionP
             : t(errors.contentNote, { max: MAXIMUM_CONTENT_NOTE_LENGTH })
         }
       />
-      <RatingChoice answers={answers} errors={errors} set={set} />
-      <ChoiceChips
+    </div>
+  );
+}
+
+/**
+ * Sets the rating and keeps the reasons in step: below 16+ there are none, and 18+ picked with
+ * nothing ticked starts on "Sexual content", the usual reason, so network ads stay off until the
+ * writer says otherwise (the safer default; SPONSORS-f).
+ *
+ * @param rating - the segment picked
+ * @param answers - the form's answers now
+ * @param set - changes one answer
+ */
+function chooseRating(rating: StoryRating, answers: StoryAnswers, set: SetStoryAnswer) {
+  set('rating', rating);
+  if (!ratingsWithReasons.includes(rating)) {
+    set('ratingReasons', []);
+    return;
+  }
+  if (rating === '18_plus' && answers.ratingReasons.length === 0) {
+    set('ratingReasons', ['sexual_content']);
+  }
+}
+
+/**
+ * The line under "Rating": who the choice keeps out, or the error when none is picked.
+ *
+ * @returns the line
+ */
+function useRatingNote({ answers, errors }: Pick<StoryLabelsSectionProps, 'answers' | 'errors'>) {
+  const { t } = useTranslation('writing');
+  const { isLimited } = useRatingsIMayGive();
+  if (errors.rating !== undefined) {
+    return <span className="text-destructive">{t(errors.rating)}</span>;
+  }
+  // The note follows the choice: All ages says anyone can read it; the rest say who is kept out.
+  const chosen = answers.rating;
+  let note = t('labels.ratingNoteAllAges');
+  if (chosen !== null && chosen !== 'all_ages') {
+    note = t('labels.ratingNoteHidden', { age: ratingMinimumAge[chosen] });
+  }
+  // A writer under 16 sees only All ages and 13+ (Robert, 2 Nov 2026; bundle ADMIN-2, part e1).
+  return isLimited ? `${note} ${t('labels.ratingUnderSixteen')}` : note;
+}
+
+/** The rating row with its "i", and the reasons for 16+ and 18+. */
+function RatingChoice({ answers, errors, set }: StoryLabelsSectionProps) {
+  const { t } = useTranslation('writing');
+  const { ratings } = useRatingsIMayGive();
+  const chosen = answers.rating;
+  const note = useRatingNote({ answers, errors });
+  // The "i" explains each rating the writer may pick, then the rule above every rating (16 Oct
+  // 2026; Q17), as board D07's tooltip does.
+  const tooltipText = [
+    ...ratings.map((rating) => `${t(`rating.${rating}`)}: ${t(`labels.guide.${rating}.who`)}.`),
+    t('labels.guideRule'),
+  ].join(' ');
+  return (
+    <div className="flex flex-col gap-3">
+      <SettingsRow
+        id="story-rating"
+        label={`${t('labels.rating')} ${t('labels.required')}`}
+        hint={note}
+      >
+        <CompactSegments<string>
+          legend={`${t('labels.rating')} ${t('labels.required')}`}
+          name="story-rating"
+          options={ratings.map((rating) => ({ value: rating, label: t(`rating.${rating}`) }))}
+          value={chosen ?? ''}
+          onChange={(value) => chooseRating(value as StoryRating, answers, set)}
+        />
+        <InfoTooltip
+          tooltipId="story-rating-explained"
+          buttonLabel={t('labels.ratingExplained')}
+          text={tooltipText}
+        />
+      </SettingsRow>
+      <RatingReasons answers={answers} errors={errors} set={set} />
+    </div>
+  );
+}
+
+/** "Did you use AI?": a row with a drop-down, empty on the new story form until picked. */
+function AiChoice({ answers, errors, set }: StoryLabelsSectionProps) {
+  const { t } = useTranslation('writing');
+  const hint =
+    errors.aiDisclosure === undefined ? (
+      t('labels.aiHint')
+    ) : (
+      <span className="text-destructive">{t(errors.aiDisclosure)}</span>
+    );
+  // Step 1: a "Choose" line first while nothing is picked, so nothing is chosen for the writer.
+  const options: { value: string; label: string }[] = aiDisclosures.map((answer) => ({
+    value: answer,
+    label: t(`aiDisclosure.${answer}`),
+  }));
+  if (answers.aiDisclosure === null) {
+    options.unshift({ value: notPicked, label: t('labels.choose') });
+  }
+  return (
+    <SettingsRow id="story-ai" label={`${t('labels.ai')} ${t('labels.required')}`} hint={hint}>
+      <Select
+        id="story-ai-select"
         label={`${t('labels.ai')} ${t('labels.required')}`}
-        isLabelVisible
-        options={aiDisclosures.map((answer) => ({
-          value: answer,
-          label: t(`aiDisclosure.${answer}`),
-        }))}
-        value={answers.aiDisclosure ?? ''}
-        onChange={(value) => set('aiDisclosure', value as AiDisclosure)}
-        descriptionId="story-ai-hint"
-        description={
-          errors.aiDisclosure === undefined ? (
-            t('labels.aiHint')
-          ) : (
-            <span className="text-destructive">{t(errors.aiDisclosure)}</span>
-          )
-        }
+        options={options}
+        value={answers.aiDisclosure ?? notPicked}
+        onChange={(value) => {
+          // Step 2: only a real answer is kept; the "Choose" line is not one.
+          const picked = aiDisclosures.find((answer) => answer === value);
+          if (picked !== undefined) set('aiDisclosure', picked as AiDisclosure);
+        }}
+        placement="form"
+        descriptionId={settingsRowHintId('story-ai')}
       />
+    </SettingsRow>
+  );
+}
+
+/**
+ * Renders the section.
+ *
+ * @returns the fieldset
+ */
+export function StoryLabelsSection({ answers, errors, set }: StoryLabelsSectionProps) {
+  const { t } = useTranslation('writing');
+  return (
+    <FormSection legend={t('settingsNav.rating')}>
+      <RatingChoice answers={answers} errors={errors} set={set} />
+      <LabelTicks answers={answers} errors={errors} set={set} />
+      <AiChoice answers={answers} errors={errors} set={set} />
     </FormSection>
   );
 }

@@ -1,13 +1,11 @@
 {
   "documentTitle": "Chapters",
-  "heading": "Chapters",
   "newChapter": "New chapter",
   "noChapters": "No chapters yet",
-  "note": "Drag a chapter, or use Earlier and Later. Moving a published chapter asks first, because it changes the order for everyone reading.",
+  "note": "Drag a row, or use Earlier and Later. Moving a published chapter asks first, because readers see the new order.",
   "listLabel": "Chapters in reading order",
   "moveUp": "Move chapter {{number}} earlier",
   "moveDown": "Move chapter {{number}} later",
-  "edit": "Edit",
   "rename": "Rename",
   "renameLabel": "New title for chapter {{number}}",
   "save": "Save",
@@ -38,9 +36,9 @@
   },
   "meta": {
     "edited": "readers see “Edited on {{date}}”",
-    "words_one": "{{count}} word",
-    "words_few": "{{count}} words",
-    "words_other": "{{count}} words",
+    "words_one": "{{count, number}} word",
+    "words_few": "{{count, number}} words",
+    "words_other": "{{count, number}} words",
     "saved": "saved {{date}}"
   },
   "deleteDialog": {
@@ -72,30 +70,7 @@
     "dropped": "Dropped {{title}} at position {{position}} of {{total}}.",
     "cancelled": "Move cancelled. {{title}} stays where it was."
   },
-  "rowTitle": "Chapter {{number}}: {{title}}",
   "namedRowTitle": "{{kind}}: {{title}}",
-  "chapterBoard": "Open the chapter board",
-  "stats": {
-    "label": "This story in numbers",
-    "chapters": "Chapters",
-    "out": "{{count}} out",
-    "drafts_one": "{{count}} draft",
-    "drafts_few": "{{count}} drafts",
-    "drafts_other": "{{count}} drafts",
-    "scheduled": "{{count}} scheduled",
-    "unpublished": "{{count}} unpublished",
-    "noChapters": "No chapters yet",
-    "words": "Words",
-    "chaptersOut_one": "{{count}} chapter out",
-    "chaptersOut_few": "{{count}} chapters out",
-    "chaptersOut_other": "{{count}} chapters out",
-    "noneOut": "Nothing out yet",
-    "reads": "Reads",
-    "allTime": "All time",
-    "status": "Status",
-    "lastIs": "Chapter {{number}} is the last",
-    "noLast": "No last chapter yet"
-  },
   "moveDialog": {
     "title": "Change the order readers see?",
     "body": "“{{title}}” becomes chapter {{number}}. Readers see the new numbers at once, and their saved places stay with the chapters.",
@@ -117,11 +92,48 @@
     "goesLive": "goes live {{when}}, local time",
     "notOpen": "readers can’t open it",
     "commentsKept": "comments hidden but kept",
-    "likes_one": "{{count}} like",
-    "likes_few": "{{count}} likes",
-    "likes_other": "{{count}} likes",
     "movedFrom": "moved here from chapter {{number}}",
     "wasChapter": "was chapter {{number}}",
     "lastChapter": "the last chapter"
+  },
+  "download": "Download",
+  "openPlan": "Open the plan",
+  "lead": {
+    "chaptersOut_one": "{{count}} chapter out",
+    "chaptersOut_few": "{{count}} chapters out",
+    "chaptersOut_other": "{{count}} chapters out",
+    "noneOut": "No chapters out yet",
+    "inDraft": "chapter {{number}} in draft"
+  },
+  "numbers": {
+    "notOutYet": "Not out yet",
+    "reads_one": "{{count, number}} read",
+    "reads_few": "{{count, number}} reads",
+    "reads_other": "{{count, number}} reads",
+    "likes_one": "{{count, number}} like",
+    "likes_few": "{{count, number}} likes",
+    "likes_other": "{{count, number}} likes",
+    "notes_one": "{{count, number}} note",
+    "notes_few": "{{count, number}} notes",
+    "notes_other": "{{count, number}} notes"
+  },
+  "side": {
+    "label": "About this story",
+    "waiting_one": "{{count}} reader waiting",
+    "waiting_few": "{{count}} readers waiting",
+    "waiting_other": "{{count}} readers waiting",
+    "ping": "They get a ping the moment chapter {{number}} goes up.",
+    "planHeading": "The plan",
+    "planText": "Characters, places and scenes for this story in the Story Atlas."
+  },
+  "bookOfPoems": "A book of poems",
+  "newPoem": "New poem",
+  "bookSettings": "Book settings",
+  "poemLead": {
+    "chaptersOut_one": "{{count}} poem out",
+    "chaptersOut_few": "{{count}} poems out",
+    "chaptersOut_other": "{{count}} poems out",
+    "noneOut": "No poems out yet",
+    "inDraft": "poem {{number}} in draft"
   }
 }

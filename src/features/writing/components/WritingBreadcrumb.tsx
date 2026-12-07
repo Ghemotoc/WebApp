@@ -5,7 +5,7 @@
  * Every step but the last is a link in the muted ink, underlined; the last is the page itself,
  * marked aria-current and not a link. The steps sit in a list, so a screen reader hears how many
  * there are; the slashes between them are drawn only.
- * Who shows it: NewStoryPage, ManageChaptersPage, StorySettingsHeader and, for the Languages
+ * Who shows it: NewStoryPage, ManageChaptersPage, StorySettingsSide and, for the Languages
  * screens (board D08), LanguagesBreadcrumb. What it calls: nothing.
  */
 import { useTranslation } from 'react-i18next';

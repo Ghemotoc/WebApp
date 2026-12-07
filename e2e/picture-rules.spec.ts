@@ -15,7 +15,7 @@
 import { type Browser } from '@playwright/test';
 import { expect, test } from './support/test';
 
-import { goToLastNewStoryStep } from './support/newStoryWizard';
+import { goToLastNewStoryStep, startNewStory } from './support/newStoryWizard';
 import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
@@ -40,8 +40,8 @@ async function openNewStoryAs(browser: Browser, persona: SignInPersonaName) {
   await context.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
   const page = await context.newPage();
   await page.goto('/write/new');
-  // The ratings are on the wizard's last step (CALM-9, board D02), reached once there is a title.
-  await page.getByRole('textbox', { name: 'Title' }).fill('Ratings by age');
+  // The ratings are on the last step (NEWLOOK-7a, board D02), after steps 1 and 2.
+  await startNewStory(page, { title: 'Ratings by age' });
   await goToLastNewStoryStep(page);
   return page;
 }

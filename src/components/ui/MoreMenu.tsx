@@ -41,6 +41,8 @@ export interface MoreMenuProps {
   items: MoreMenuItem[];
   /** The "…" button's ref, when the caller puts focus back on it (after a rename). */
   triggerRef?: RefObject<HTMLButtonElement | null>;
+  /** The "…" button's classes, when a board draws it another way (the Chapters page's 36 px box). */
+  triggerClassName?: string;
 }
 
 /** The classes every item shares; a danger item swaps the ink. */
@@ -89,9 +91,10 @@ function MenuEntry({ item, onDone }: { item: MoreMenuItem; onDone: () => void })
  * @param props.label - the name of the button and the menu
  * @param props.items - the actions, in the order shown
  * @param props.triggerRef - the "…" button's ref, when the caller needs it
+ * @param props.triggerClassName - the "…" button's look, when a board draws it another way
  * @returns the button and its menu
  */
-export function MoreMenu({ label, items, triggerRef }: MoreMenuProps) {
+export function MoreMenu({ label, items, triggerRef, triggerClassName }: MoreMenuProps) {
   const menuId = useId();
   const ownButtonRef = useRef<HTMLButtonElement>(null);
   const buttonRef = triggerRef ?? ownButtonRef;
@@ -116,7 +119,10 @@ export function MoreMenu({ label, items, triggerRef }: MoreMenuProps) {
           event.preventDefault();
           setIsOpen(true);
         }}
-        className="grid size-11 cursor-pointer place-items-center rounded-full text-ink-heading hover:bg-tint"
+        className={
+          triggerClassName ??
+          'grid size-11 cursor-pointer place-items-center rounded-full text-ink-heading hover:bg-tint'
+        }
       >
         <ActionIcon name="more" size={20} />
       </button>

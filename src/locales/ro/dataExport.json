@@ -327,5 +327,40 @@
     "heading": "Descarcă întâi poveștile",
     "body": "După ce contul e șters, poveștile tale dispar definitiv. Salvează acum fiecare poveste și planul ei ca fișiere Word. Rămâi la acest pas.",
     "button": "Descarcă întâi poveștile"
+  },
+  "storyDownload": {
+    "title": "Descarcă {{title}}",
+    "what": "Ce",
+    "whats": {
+      "whole": "Toată povestea, cu ciornele",
+      "published": "Doar capitolele publicate",
+      "chapter": "Un capitol"
+    },
+    "chapter": "Capitol",
+    "format": "Format",
+    "formats": {
+      "word": "Word (.docx)",
+      "pdf": "PDF",
+      "markdown": "Markdown (.md)"
+    },
+    "chapters_one": "{{count}} capitol",
+    "chapters_few": "{{count}} capitole",
+    "chapters_other": "{{count}} de capitole",
+    "footnotes_one": "{{count}} notă de subsol",
+    "footnotes_few": "{{count}} note de subsol",
+    "footnotes_other": "{{count}} de note de subsol",
+    "noChapters": "Niciun capitol",
+    "privacy": "făcut pe acest dispozitiv, nu se trimite nimic pe email.",
+    "privacyAlone": "Făcut pe acest dispozitiv, nu se trimite nimic pe email.",
+    "buttons": {
+      "word": "Descarcă fișierul Word",
+      "pdf": "Descarcă PDF",
+      "markdown": "Descarcă fișierul Markdown"
+    },
+    "cancel": "Anulează",
+    "making": "Se face fișierul…",
+    "nothing": "Nu e nimic de descărcat încă: niciun capitol nu se potrivește cu alegerea.",
+    "failed": "Fișierul nu a putut fi făcut. Încearcă din nou peste puțin timp.",
+    "loadFailed": "Povestea nu a putut fi citită. Închide fereastra și încearcă din nou peste puțin timp."
   }
 }

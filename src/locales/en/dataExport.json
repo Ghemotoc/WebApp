@@ -327,5 +327,40 @@
     "heading": "Download stories first",
     "body": "Once your account is deleted, your stories are gone for good. Save every story and its plan as Word files now. You’ll stay on this step.",
     "button": "Download stories first"
+  },
+  "storyDownload": {
+    "title": "Download {{title}}",
+    "what": "What",
+    "whats": {
+      "whole": "The whole story, drafts included",
+      "published": "Published chapters only",
+      "chapter": "One chapter"
+    },
+    "chapter": "Chapter",
+    "format": "Format",
+    "formats": {
+      "word": "Word (.docx)",
+      "pdf": "PDF",
+      "markdown": "Markdown (.md)"
+    },
+    "chapters_one": "{{count}} chapter",
+    "chapters_few": "{{count}} chapters",
+    "chapters_other": "{{count}} chapters",
+    "footnotes_one": "{{count}} footnote",
+    "footnotes_few": "{{count}} footnotes",
+    "footnotes_other": "{{count}} footnotes",
+    "noChapters": "No chapters",
+    "privacy": "made on this device, nothing is emailed.",
+    "privacyAlone": "Made on this device, nothing is emailed.",
+    "buttons": {
+      "word": "Download Word file",
+      "pdf": "Download PDF",
+      "markdown": "Download Markdown file"
+    },
+    "cancel": "Cancel",
+    "making": "Making the file…",
+    "nothing": "There is nothing to download yet: no chapter matches this choice.",
+    "failed": "The file could not be made. Try again in a moment.",
+    "loadFailed": "The story could not be read. Close this and try again in a moment."
   }
 }

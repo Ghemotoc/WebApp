@@ -79,9 +79,10 @@ test.describe('the writer adds and translates a language (TRANSLATE-1c)', () => 
   test.afterAll(cleanUp);
 
   test('add a language, translate a chapter side by side and publish it', async ({ browser }) => {
-    // Story settings leads to Languages; the original is the only row.
+    // Story settings' "Languages and class" box leads to Languages (board D07); the original is
+    // the only row.
     const page = await openAsWriter(browser, `/write/s/${slug}/settings`);
-    await page.getByRole('link', { name: 'Languages', exact: true }).click();
+    await page.getByRole('link', { name: 'Manage languages' }).click();
     await expect(page).toHaveURL(`/write/s/${slug}/languages`);
     await expect(page.getByRole('heading', { level: 1, name: 'Languages' })).toBeVisible();
     await expect(page.getByRole('row')).toHaveCount(2);
@@ -172,7 +173,7 @@ test.describe('the writer adds and translates a language (TRANSLATE-1c)', () => 
     await expect(page).toHaveURL(`/write/s/${editionSlug}/translate`);
     await page.getByLabel('Title in English', { exact: true }).fill('The Weather Hut');
     await page.getByRole('button', { name: 'Save', exact: true }).click();
-    await expect(page.getByText('Saved.')).toBeVisible();
+    await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { level: 1, name: 'The Weather Hut' })).toBeVisible();
 
     // Removing asks first, then goes back to the story's languages: one row left.

@@ -10,7 +10,6 @@ the moderation team approves, renames or rejects the tags writers add (CMS-1e; R
 - `api/tagStore.ts`: the approved tags with their names (anyone), and `admin_list_tags()`,
   `admin_name_tag()` and `admin_reject_tag()` for staff.
 - `hooks/useTagCatalogue.ts` (every screen that shows tags) and `hooks/useTagQueue.ts` (staff).
-- `components/TagNames.tsx`: a story's tags as one line in the interface language.
 - Rank badges (CMS-1g): `api/tagRanks.ts` (`story_tag_ranks()`, `set_rank_badge_tags()`),
   `hooks/useTagRanks.ts`, `lib/rankPick.ts` (at most 3 picks), `components/RankBadges.tsx` (the rank
   line in the story page's hero, as links) and `components/RankBadgePicker.tsx` (Story settings).

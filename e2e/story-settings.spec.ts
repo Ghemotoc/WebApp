@@ -21,6 +21,7 @@ import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessib
 import { runSql } from './support/database';
 import { expectNoDoodles } from './support/noDoodles';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
+import { openStorySettingsFromWriting } from './support/writingRows';
 
 /** The seed story under test (supabase/seed.sql) and its owner. IDs are used only in SQL. */
 const storyId = '00000000-0000-4000-9000-000000000001';
@@ -57,21 +58,32 @@ test.describe('story status, settings and deletion (S1-E3-05)', () => {
   }) => {
     const page = await openAsPersona(browser, 'adult_writer', '/write');
     const card = page.getByRole('article', { name: 'Stația meteo' });
-    await card.getByRole('link', { name: 'Story settings' }).click();
-    // Board D07: "Story settings" is the heading; the story's title opens the line under it.
+    // Board D01: Story settings is reached through the story's Chapters page (board D03).
+    await openStorySettingsFromWriting(page, 'Stația meteo');
+    // Board D07: "Story settings" is the heading; the breadcrumb names the story and leads back to
+    // its chapters, and the side menu lists the boxes.
     await expect(page.getByRole('heading', { level: 1, name: 'Story settings' })).toBeVisible();
-    await expect(page.getByText('Stația meteo. Readers see the changes')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Stația meteo', exact: true })).toHaveAttribute(
+      'href',
+      /\/write\/s\/.+\/chapters$/,
+    );
+    const menu = page.getByRole('navigation', { name: 'Story settings sections' });
+    await expect(menu.getByRole('link')).toHaveCount(8);
 
-    await page.getByRole('radio', { name: 'Completed' }).click();
-    // MUST-1a: "Who can comment" is one setting; Nobody is the old switch turned off.
-    const whoCanComment = page.getByRole('radiogroup', { name: 'Who can comment' });
-    await expect(whoCanComment.getByRole('radio', { name: 'Everyone' })).toBeChecked();
-    await whoCanComment.getByRole('radio', { name: 'Nobody' }).click();
+    // Board D07: Status is a small segmented track; its label lies over the radio, so it is clicked.
+    const status = page.getByRole('group', { name: 'Status', exact: true });
+    await status.locator('label', { hasText: 'Completed' }).click();
+    await expect(status.getByRole('radio', { name: 'Completed' })).toBeChecked();
+    // MUST-1a: "Who can comment" is one setting (a drop-down on board D07); Nobody is the old
+    // switch turned off.
+    const whoCanComment = page.getByRole('combobox', { name: 'Who can comment' });
+    await expect(whoCanComment).toHaveValue('everyone');
+    await whoCanComment.selectOption('nobody');
     await expect(
       page.getByText('Existing comments are hidden and nobody can add new ones.'),
     ).toBeVisible();
     await page.getByRole('button', { name: 'Save changes' }).click();
-    await expect(page.getByText('Saved.')).toBeVisible();
+    await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
     expect(
       runSql(
         `select completion_status || ' ' || comments_enabled from public.stories where id = '${storyId}'`,
@@ -84,12 +96,15 @@ test.describe('story status, settings and deletion (S1-E3-05)', () => {
     await page.goto('/write');
     await expect(card).toBeVisible();
     await expect(card.getByRole('listitem').first()).toHaveText('Completed');
-    // The filter is the glass switch (G9b): a press on a segment's words picks it.
+    // Board D01: the filter is a row of pressed buttons in the kit's tabs look.
     const filter = page.getByRole('group', { name: 'Show' });
-    await filter.getByText('Ongoing', { exact: true }).click();
+    await filter.getByRole('button', { name: 'Ongoing', exact: true }).click();
     await expect(card).toHaveCount(0);
-    await filter.getByText('Completed', { exact: true }).click();
-    await expect(filter.getByRole('radio', { name: 'Completed' })).toBeChecked();
+    await filter.getByRole('button', { name: 'Completed', exact: true }).click();
+    await expect(filter.getByRole('button', { name: 'Completed', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
     await expect(card).toBeVisible();
   });
 
@@ -125,7 +140,11 @@ test.describe('story status, settings and deletion (S1-E3-05)', () => {
     await page.getByRole('button', { name: 'Delete story' }).click();
     // Board D12: the dialog says what goes and asks for the title before it deletes.
     const dialog = page.getByRole('dialog', { name: 'Delete Stația meteo?' });
-    await expect(dialog.getByText(/For 30 days it waits in Recently deleted/)).toBeVisible();
+    await expect(dialog.getByText(/waits 30 days in Recently deleted, with Undo/)).toBeVisible();
+    // This story has no chapters, so the dialog says nothing else goes with it.
+    await expect(
+      dialog.getByText('It has no chapters yet, so nothing else goes with it.'),
+    ).toBeVisible();
     await dialog.getByRole('button', { name: 'Delete the story' }).click();
     await expect(dialog.getByText('The title doesn’t match yet.', { exact: false })).toBeVisible();
     await expect(dialog.getByLabel('Type the title to delete it')).toBeFocused();

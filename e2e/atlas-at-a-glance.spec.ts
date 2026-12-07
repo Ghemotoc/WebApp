@@ -14,8 +14,7 @@
  * - the switcher moves between stories, and /plan lists every story's plan, the newest edit
  *   first, with its writing status, genre, words and last edit in one line (S1-E17-02; board E20,
  *   user stories bundle 6, story 6.1);
- * - "Story Atlas" sits beside "Continue chapter n" on Writing, with the line "In the Atlas:
- *   Characters · Relationships · Story world · Storyline" under it (CALM-9a); another writer can't
+ * - "Story Atlas" sits in the Writing header and opens /plan (board D01); another writer can't
  *   open someone else's plan;
  * - at a glance and /plan pass axe, don't scroll sideways and draw no doodle at 390, 768 and
  *   1440 px, light and night, Romanian and English.
@@ -25,7 +24,7 @@
 import { type Browser, type Page } from '@playwright/test';
 import { expect, test } from './support/test';
 
-import { goToLastNewStoryStep, goToNewStoryStep } from './support/newStoryWizard';
+import { goToLastNewStoryStep, startNewStory } from './support/newStoryWizard';
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { expectNoDoodles } from './support/noDoodles';
@@ -80,14 +79,12 @@ function firstPlanLink(page: Page) {
 
 /** Fills New story's required answers and creates the story. */
 async function createStory(page: Page, title: string) {
-  await page.getByRole('textbox', { name: 'Title' }).fill(title);
-  await page.getByLabel('Language of the story').fill('Romanian (ro)');
-  // The form is a five-step wizard (CALM-9, board D02): the category is step 2, the rating step 5.
-  await goToNewStoryStep(page, 'Category, tags and setting');
-  await page.getByRole('radio', { name: 'Fiction', exact: true }).click();
+  // The five steps (NEWLOOK-7a, boards D16 and D02): category and language, the basics, then on
+  // to the rating on step 5.
+  await startNewStory(page, { title, category: 'Fiction', language: 'Romanian (ro)' });
   await goToLastNewStoryStep(page);
   await page.getByRole('radio', { name: 'All ages', exact: true }).click();
-  await page.getByRole('radio', { name: 'No AI', exact: true }).click();
+  await page.getByRole('combobox', { name: /Did you use AI\?/ }).selectOption('no_ai');
   await page.getByRole('button', { name: /^Create/ }).click();
 }
 
@@ -164,25 +161,17 @@ test.describe('Story Atlas at a glance (S1-E17-01 to S1-E17-06)', () => {
   test('the switcher moves between stories, and /plan puts the newest edit first', async ({
     browser,
   }) => {
-    // A card shows "Story Atlas" and its Atlas line once the story is out (board D01, user story
-    // 5.1); before that it offers only "Write chapter one" and "Story settings".
-    runSql(`update public.stories set first_published_at = now()
-      where title = 'Atlas test: harta nopții';`);
     const page = await openAs(browser, 'adult_writer', '/write');
-    // "Story Atlas" sits on each story card, and its Atlas line links straight to each part.
-    const card = page.getByRole('article').filter({ hasText: 'Atlas test: harta nopții' });
-    const atlasParts = card.getByRole('list', { name: 'In the Atlas:' });
-    await expect(atlasParts.getByRole('link', { name: 'Relationships' })).toHaveAttribute(
-      'href',
-      /\/plan\/s\/[^/]+\/connections$/,
-    );
-    await expect(atlasParts.getByRole('link')).toHaveText([
-      'Characters',
-      'Relationships',
-      'Story world',
-      'Storyline',
-    ]);
-    await card.getByRole('link', { name: 'Story Atlas', exact: true }).click();
+    // Board D01: "Story Atlas" sits once, in the Writing header, and opens the list of plans
+    // (board E20), the newest edit first.
+    await page
+      .locator('header')
+      .filter({ has: page.getByRole('heading', { level: 1 }) })
+      .getByRole('link', { name: 'Story Atlas', exact: true })
+      .click();
+    await expect(page).toHaveURL(/\/plan$/);
+    await expect(firstPlanLink(page)).toHaveText('Atlas test: harta nopții');
+    await firstPlanLink(page).click();
     await expect(page).toHaveURL(/\/plan\/s\//);
     await page.getByLabel('Story', { exact: true }).selectOption('statia-meteo-seed01');
     await expect(page).toHaveURL(/\/plan\/s\/statia-meteo-seed01$/);
@@ -208,12 +197,8 @@ test.describe('Story Atlas at a glance (S1-E17-01 to S1-E17-06)', () => {
   });
 
   test('Delete asks twice, then hides the story with undo', async ({ browser }) => {
-    const page = await openAs(browser, 'adult_writer', '/write');
-    await page
-      .getByRole('article')
-      .filter({ hasText: 'Atlas test: harta nopții' })
-      .getByRole('link', { name: 'Story Atlas', exact: true })
-      .click();
+    const page = await openAs(browser, 'adult_writer', '/plan');
+    await firstPlanLink(page).click();
     const deleteSection = page.getByRole('region', { name: 'Delete this story' });
     await deleteSection.getByRole('button', { name: 'Delete story' }).click();
     // Board D12: the dialog asks for the title before it deletes.

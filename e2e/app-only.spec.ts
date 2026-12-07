@@ -76,7 +76,7 @@ test.describe('app only stories behind their switch (GAPS-15)', () => {
     await page.getByRole('switch', { name: 'App only' }).click();
     await expect(page.getByText('aren’t out yet', { exact: false })).toBeVisible();
     await page.getByRole('button', { name: 'Save changes' }).click();
-    await expect(page.getByText('Saved.')).toBeVisible();
+    await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
     await page.context().close();
   });
 

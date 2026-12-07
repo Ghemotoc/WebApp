@@ -1,25 +1,24 @@
 /**
- * The writer dashboard on /write, in a real browser (story S1-E3-07; board WriterDashboard 4.1).
+ * The writer dashboard on /write, in a real browser (story S1-E3-07; board D01, NEWLOOK-7a).
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - the tiles show reads, read-through, likes, comments and followers for all the writer's
- *   stories, and each story's table shows them per chapter (criterion 1);
+ * - "How readers respond" shows reads, likes and notes for every story, and the open story row
+ *   shows them per chapter (criterion 1);
  * - a count from fewer than 5 readers reads "fewer than 5" (criterion 2);
  * - the page names no reader who opened a chapter: only the commenter, whose words are public
  *   under the chapter, appears (criterion 3);
- * - "Lines and stops" (bundle IDEAS-1, part d) shows the most-loved paragraph and where readers'
- *   saved places are, as totals only;
- * - the tiles open on "Last 30 days" and "All time" changes them; "Not published yet" lists the
- *   draft with an Edit link and "Continue draft" opens it;
- * - board D01 (user story 5.1): "New story" and "Story Atlas" in the header, the story's meta line
- *   from its state to when it last changed, and the page's two wide adverts;
+ * - "Lines readers loved" (bundle IDEAS-1, part d) shows the chapter's most-loved line;
+ * - the figures open on "Last 30 days" and "All time" changes them; "Not published yet" lists the
+ *   draft with an Edit link and "Continue chapter 2" in the header opens it;
+ * - board D01 (user story 5.1): the lead line, "New story" and "Story Atlas" in the header, the
+ *   story row's meta line, and the page's two wide adverts;
  * - axe finds nothing serious, nothing scrolls sideways and no doodle is drawn at 390, 768
  *   and 1440 px;
- * - "View 22 comments" opens /write/comments: every comment newest first, 20 at a time with "Show
- *   older", each naming its story and chapter; comments written at the same moment are all
- *   shown, and the story picker keeps its place and focus while another story loads (bundle
- *   GAPS-5 and its break test, 10 Nov 2026).
+ * - "Inbox" opens /write/comments: every comment newest first, 20 at a time with "Show older",
+ *   each naming its story and chapter; comments written at the same moment are all shown, and
+ *   the story picker keeps its place and focus while another story loads (bundle GAPS-5 and its
+ *   break test, 10 Nov 2026).
  * Test data: a story by the editor persona (…12, which no other spec writes with) with one
  * published chapter and one draft; reading places, likes, follows and a comment from seeded
  * personas. All removed afterwards.
@@ -118,7 +117,7 @@ async function openDashboard(browser: Browser, width = 1440): Promise<Page> {
   return page;
 }
 
-/** A figure (its list item), found by its label inside "How readers respond" (CALM-7c). */
+/** A figure (its list item), found by its label inside "How readers respond" (board D01). */
 function tileValue(page: Page, label: string) {
   return page
     .getByRole('region', { name: 'How readers respond' })
@@ -131,40 +130,40 @@ test.describe('The writer dashboard', () => {
   test.beforeAll(seedDashboard);
   test.afterAll(cleanUp);
 
-  test('the tiles show totals, with "fewer than 5" for small counts', async ({ browser }) => {
+  test('the figures show totals, with "fewer than 5" for small counts', async ({ browser }) => {
     const page = await openDashboard(browser);
     await expect(tileValue(page, 'Reads')).toContainText('12');
-    await expect(tileValue(page, 'Read-through')).toContainText('50%');
     await expect(tileValue(page, 'Likes')).toContainText('fewer than 5');
-    await expect(tileValue(page, 'Comments')).toContainText('fewer than 5');
-    await expect(tileValue(page, 'Followers')).toContainText('5');
-    await expect(page.getByText('These are totals only.')).toBeVisible();
+    await expect(tileValue(page, 'Notes')).toContainText('fewer than 5');
+    await expect(page.getByText(/^Writers never see who read\./)).toBeVisible();
     await page.context().close();
   });
 
-  test('each story has a table of numbers per chapter', async ({ browser }) => {
+  test('the open story row has a table of numbers per chapter', async ({ browser }) => {
     const page = await openDashboard(browser);
+    // Board D01: the first story with a chapter out opens by itself, with its table.
     const table = page.getByRole('region', { name: /Numbers per chapter for Tabloul din pod/ });
-    const published = table.getByRole('row', { name: /1\. Podul/ });
+    const published = table.getByRole('row', { name: /1 · Podul/ });
     await expect(published.getByRole('cell')).toHaveText([
-      /Published/,
+      /^Published · /,
       '12',
-      '50%',
       'fewer than 5',
       'fewer than 5',
     ]);
-    await expect(table.getByRole('row', { name: /2\. Rama/ })).toContainText('not published');
+    await expect(table.getByRole('row', { name: /2 · Rama/ })).toContainText('Draft');
     await page.context().close();
   });
 
   test('the page names no reader, only the public comment', async ({ browser }) => {
     const page = await openDashboard(browser);
-    const comments = page.getByRole('region', { name: 'Latest comments' });
-    await expect(comments.getByText('Ce praf frumos!')).toBeVisible();
-    await expect(comments.getByRole('link', { name: /Reply to .* on chapter 1/ })).toHaveAttribute(
-      'href',
-      `/s/${storySlug}/${publishedCode}#comments-heading`,
-    );
+    const comments = page.getByRole('region', { name: 'Latest notes and comments' });
+    await expect(comments.getByText('“Ce praf frumos!”')).toBeVisible();
+    await expect(
+      // The link's name is its visible words (WCAG 2.5.3): the quote, then who, where and when.
+      comments.getByRole('link', {
+        name: /^“Ce praf frumos!”.* comment on Tabloul din pod, chapter 1 · /,
+      }),
+    ).toHaveAttribute('href', `/s/${storySlug}/${publishedCode}#comments-heading`);
     // The readers who only opened or liked the chapter are nowhere on the page.
     for (const handle of ['teen_17', 'kid_14_ok', 'owner', 'admin', 'moderator']) {
       await expect(page.getByText(handle)).toHaveCount(0);
@@ -172,30 +171,32 @@ test.describe('The writer dashboard', () => {
     await page.context().close();
   });
 
-  test('the period, the waiting draft and "Continue draft"', async ({ browser }) => {
+  test('the period, the waiting draft and "Continue chapter 2"', async ({ browser }) => {
     const page = await openDashboard(browser);
-    // The period is the glass switch (G9b): a press on a segment's words picks it.
     // Board D01 (user story 5.1): the figures open on the last 30 days.
     const period = page.getByRole('group', { name: 'Time period' });
     await expect(period.getByRole('radio', { name: 'Last 30 days' })).toBeChecked();
-    await expect(page.getByText('New followers in 30 days')).toBeVisible();
-    await period.getByText('All time', { exact: true }).click();
+    // Each segment's radio lies over it (CompactSegments, NEWLOOK-7a), so the radio is pressed.
+    await period.getByRole('radio', { name: 'All time' }).click();
     await expect(period.getByRole('radio', { name: 'All time' })).toBeChecked();
-    await expect(page.getByText('New followers in 30 days')).toHaveCount(0);
+    await expect(tileValue(page, 'Reads')).toContainText('12');
     const waiting = page.getByRole('region', { name: 'Not published yet' });
-    await expect(waiting.getByText('Chapter 2: Rama')).toBeVisible();
-    await expect(waiting.getByRole('link', { name: 'Edit: Chapter 2: Rama' })).toBeVisible();
-    await page.getByRole('link', { name: 'Continue draft' }).click();
+    await expect(waiting.getByText('Tabloul din pod · chapter 2')).toBeVisible();
+    await expect(
+      waiting.getByRole('link', { name: 'Edit: Tabloul din pod · chapter 2' }),
+    ).toBeVisible();
+    await page.getByRole('link', { name: 'Continue chapter 2' }).click();
     await expect(page).toHaveURL(new RegExp(`/write/s/${storySlug}/c/${draftCode}$`));
     await page.context().close();
   });
 
-  test('the header has its three actions and the page its two adverts (board D01)', async ({
-    browser,
-  }) => {
+  test('the header, the story row and the two adverts (board D01)', async ({ browser }) => {
     const page = await openDashboard(browser);
-    // User story 5.1: "Continue draft", "New story" and "Story Atlas" sit under the intro.
+    // User story 5.1: the lead line, then Continue chapter 2, New story and Story Atlas.
     const header = page.locator('header').filter({ has: page.getByRole('heading', { level: 1 }) });
+    await expect(
+      header.getByText(/^One story\. Chapter 2 of Tabloul din pod is waiting/),
+    ).toBeVisible();
     await expect(header.getByRole('link', { name: 'New story' })).toHaveAttribute(
       'href',
       '/write/new',
@@ -204,12 +205,17 @@ test.describe('The writer dashboard', () => {
       'href',
       '/plan',
     );
-    // The story's meta line starts with its state and ends with when it last changed.
+    // The open row's meta line: state, rating, chapters out and reads (the draft is in its table).
     const story = page.getByRole('article', { name: 'Tabloul din pod' });
-    await expect(story.getByText(/^Ongoing/)).toBeVisible();
-    await expect(story.getByText(/^last updated /)).toBeVisible();
-    // Two wide adverts: after the followers chart and after the comments (slots write_wide and
-    // write_lower, which staff turn off or book in Sponsors › Placements).
+    await expect(story).toContainText('Ongoing');
+    await expect(story).toContainText('1 chapter out');
+    await expect(story).toContainText('12 reads');
+    await expect(story.getByRole('link', { name: /^See all stats/ })).toHaveAttribute(
+      'href',
+      `/write/stats/${storySlug}`,
+    );
+    // Two wide adverts: after the followers and drafts boxes, and after the comments (slots
+    // write 1 and 2, which staff turn off or book in Sponsors › Placements).
     await expect(page.locator('[data-ad="wide"]')).toHaveCount(2);
     await page.context().close();
   });
@@ -224,8 +230,12 @@ test.describe('The writer dashboard', () => {
     await expect(
       page.getByRole('table', { name: 'Followers at the end of each week, last 90 days' }),
     ).toBeAttached();
-    // A shorter range switches to one point a day.
-    await page.getByLabel('Time range').selectOption({ label: 'Last 7 days' });
+    // Board D01: a shorter range switches to one point a day.
+    const followers = page.getByRole('region', { name: 'Followers over time' });
+    await followers
+      .getByRole('group', { name: 'Time range' })
+      .getByRole('radio', { name: '7 days' })
+      .click();
     await expect(page.getByRole('img', { name: 'Followers over time, last 7 days' })).toBeVisible();
     const days = page.getByRole('table', { name: 'Followers at the end of each day, last 7 days' });
     await expect(days.getByRole('row')).toHaveCount(8);
@@ -234,27 +244,23 @@ test.describe('The writer dashboard', () => {
     await weekPlot.focus();
     await page.keyboard.press('End');
     await expect(weekPlot.locator('b')).toHaveText('5 followers');
+    // "Table" swaps the drawing for the table itself.
+    await followers
+      .getByRole('group', { name: 'Show as' })
+      .getByRole('radio', { name: 'Table' })
+      .click();
+    await expect(days).toBeVisible();
+    await expect(followers.getByRole('img')).toHaveCount(0);
     await page.context().close();
   });
 
-  test('"Lines and stops" shows the most-loved line and where readers stop, as totals', async ({
-    browser,
-  }) => {
+  test('"Lines readers loved" shows the most-loved line, as a total', async ({ browser }) => {
     const page = await openDashboard(browser);
-    const section = page.getByRole('region', { name: 'Lines and stops' });
-    await expect(section.getByLabel('Chapter')).toHaveValue(`${storySlug}/${publishedCode}`);
-    // Idea 1: the paragraph readers shared 7 times; its one comment shows as "fewer than 5".
-    const line = section.getByRole('listitem').filter({ hasText: 'Paragraph 1' });
-    await expect(line).toContainText('Era praf peste tot.');
-    await expect(line).toContainText('Shares: 7 · Paragraph comments: fewer than 5');
-    // Idea 5: six saved places, three at the end and three at 30%.
-    await expect(section.getByText('From 6 readers')).toBeVisible();
-    await expect(section.getByRole('listitem').filter({ hasText: '90 to 100%' })).toContainText(
-      '50% of readers',
-    );
-    await expect(section.getByRole('listitem').filter({ hasText: '30 to 40%' })).toContainText(
-      '50% of readers',
-    );
+    const section = page.getByRole('region', { name: 'Lines readers loved' });
+    // Idea 1: the paragraph readers shared 7 times, with one note on it.
+    const line = section.getByRole('figure');
+    await expect(line).toContainText('“Era praf peste tot.”');
+    await expect(line).toContainText(/^Tabloul din pod, chapter 1 · loved by /);
     // No reader's name is anywhere in the section.
     await expect(section.getByText('kid_14_ok')).toHaveCount(0);
     await page.context().close();
@@ -263,7 +269,7 @@ test.describe('The writer dashboard', () => {
   for (const width of [390, 768, 1440]) {
     test(`passes axe, fits and draws no doodle at ${width} px`, async ({ browser }) => {
       const page = await openDashboard(browser, width);
-      await expect(page.getByRole('heading', { name: /followers?$/ })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Followers over time' })).toBeVisible();
       // Reduce motion ends every animation at once, so axe measures the colours the screen
       // settles on, not a fade half-way through (as in e2e/support/accessibility.ts; FINAL-1).
       await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -280,7 +286,7 @@ test.describe('The writer dashboard', () => {
       await page.context().close();
     });
   }
-  test('"View 22 comments" opens every comment, a page at a time', async ({ browser }) => {
+  test('"Inbox" opens every comment, a page at a time', async ({ browser }) => {
     // 21 older comments join the one already there, so the list needs a second page. All 21
     // were written at the very same moment: none may be skipped between the two pages (break
     // test, 10 Nov 2026).
@@ -290,9 +296,10 @@ test.describe('The writer dashboard', () => {
       where chapters.code = '${publishedCode}';`);
     const page = await openDashboard(browser);
     await page
-      .getByRole('region', { name: 'Latest comments' })
-      // Board D01: the link names the all-time total once every chapter's count can be shown.
-      .getByRole('link', { name: 'View 22 comments' })
+      .getByRole('region', { name: 'Latest notes and comments' })
+      // Board D01: "Inbox" at the box's top right; until the inbox (NEWLOOK-9a) it opens the
+      // page of every comment (docs/board-fixes.md).
+      .getByRole('link', { name: 'Inbox' })
       .click();
     await expect(page).toHaveURL(/\/write\/comments$/);
     await expect(

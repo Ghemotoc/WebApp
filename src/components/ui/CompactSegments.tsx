@@ -70,7 +70,9 @@ export function CompactSegments<Value extends string>({
               value={option.value}
               checked={option.value === value}
               onChange={() => onChange(option.value)}
-              className="sr-only"
+              // The radio lies over its whole segment, unseen, so a click anywhere on the segment
+              // (or straight on the radio, as tests do) picks it.
+              className="absolute inset-0 m-0 size-full cursor-pointer appearance-none opacity-0"
             />
             {option.before}
             <span className={option.labelClassName}>{option.label}</span>

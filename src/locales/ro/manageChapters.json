@@ -1,13 +1,11 @@
 {
   "documentTitle": "Capitole",
-  "heading": "Capitole",
   "newChapter": "Capitol nou",
   "noChapters": "Niciun capitol încă",
-  "note": "Trage un capitol sau folosește Mai devreme și Mai târziu. Când muți un capitol publicat, te întrebăm înainte, pentru că se schimbă ordinea pentru toți cititorii.",
+  "note": "Trage un rând sau folosește Mai devreme și Mai târziu. Când muți un capitol publicat, te întrebăm înainte, pentru că cititorii văd noua ordine.",
   "listLabel": "Capitolele în ordinea lecturii",
   "moveUp": "Mută capitolul {{number}} mai devreme",
   "moveDown": "Mută capitolul {{number}} mai târziu",
-  "edit": "Editează",
   "rename": "Redenumește",
   "renameLabel": "Titlul nou al capitolului {{number}}",
   "save": "Salvează",
@@ -38,9 +36,9 @@
   },
   "meta": {
     "edited": "cititorii văd „Modificat pe {{date}}”",
-    "words_one": "{{count}} cuvânt",
-    "words_few": "{{count}} cuvinte",
-    "words_other": "{{count}} de cuvinte",
+    "words_one": "{{count, number}} cuvânt",
+    "words_few": "{{count, number}} cuvinte",
+    "words_other": "{{count, number}} de cuvinte",
     "saved": "salvat pe {{date}}"
   },
   "deleteDialog": {
@@ -72,30 +70,7 @@
     "dropped": "Ai lăsat {{title}} pe locul {{position}} din {{total}}.",
     "cancelled": "Mutare anulată. {{title}} rămâne unde era."
   },
-  "rowTitle": "Capitolul {{number}}: {{title}}",
   "namedRowTitle": "{{kind}}: {{title}}",
-  "chapterBoard": "Deschide tabla capitolelor",
-  "stats": {
-    "label": "Povestea în cifre",
-    "chapters": "Capitole",
-    "out": "{{count}} publicate",
-    "drafts_one": "{{count}} ciornă",
-    "drafts_few": "{{count}} ciorne",
-    "drafts_other": "{{count}} de ciorne",
-    "scheduled": "{{count}} programate",
-    "unpublished": "{{count}} retrase",
-    "noChapters": "Niciun capitol încă",
-    "words": "Cuvinte",
-    "chaptersOut_one": "{{count}} capitol publicat",
-    "chaptersOut_few": "{{count}} capitole publicate",
-    "chaptersOut_other": "{{count}} de capitole publicate",
-    "noneOut": "Nimic publicat încă",
-    "reads": "Citiri",
-    "allTime": "De la început",
-    "status": "Stare",
-    "lastIs": "Capitolul {{number}} e ultimul",
-    "noLast": "Niciun capitol final încă"
-  },
   "moveDialog": {
     "title": "Schimbi ordinea pe care o văd cititorii?",
     "body": "„{{title}}” devine capitolul {{number}}. Cititorii văd imediat numerele noi, iar locurile salvate rămân la capitolele lor.",
@@ -117,11 +92,48 @@
     "goesLive": "apare {{when}}, ora locală",
     "notOpen": "cititorii nu-l pot deschide",
     "commentsKept": "comentariile sunt ascunse, dar păstrate",
-    "likes_one": "{{count}} apreciere",
-    "likes_few": "{{count}} aprecieri",
-    "likes_other": "{{count}} de aprecieri",
     "movedFrom": "mutat aici de la capitolul {{number}}",
     "wasChapter": "a fost capitolul {{number}}",
     "lastChapter": "ultimul capitol"
+  },
+  "download": "Descarcă",
+  "openPlan": "Deschide planul",
+  "lead": {
+    "chaptersOut_one": "{{count}} capitol publicat",
+    "chaptersOut_few": "{{count}} capitole publicate",
+    "chaptersOut_other": "{{count}} de capitole publicate",
+    "noneOut": "Niciun capitol publicat încă",
+    "inDraft": "capitolul {{number}} în ciornă"
+  },
+  "numbers": {
+    "notOutYet": "Nepublicat încă",
+    "reads_one": "{{count, number}} citire",
+    "reads_few": "{{count, number}} citiri",
+    "reads_other": "{{count, number}} de citiri",
+    "likes_one": "{{count, number}} apreciere",
+    "likes_few": "{{count, number}} aprecieri",
+    "likes_other": "{{count, number}} de aprecieri",
+    "notes_one": "{{count, number}} notă",
+    "notes_few": "{{count, number}} note",
+    "notes_other": "{{count, number}} de note"
+  },
+  "side": {
+    "label": "Despre această poveste",
+    "waiting_one": "{{count}} cititor așteaptă",
+    "waiting_few": "{{count}} cititori așteaptă",
+    "waiting_other": "{{count}} de cititori așteaptă",
+    "ping": "Primesc o notificare în clipa în care apare capitolul {{number}}.",
+    "planHeading": "Planul",
+    "planText": "Personajele, locurile și scenele acestei povești în Atlasul poveștii."
+  },
+  "bookOfPoems": "O carte de poezii",
+  "newPoem": "Poezie nouă",
+  "bookSettings": "Setările cărții",
+  "poemLead": {
+    "chaptersOut_one": "{{count}} poezie publicată",
+    "chaptersOut_few": "{{count}} poezii publicate",
+    "chaptersOut_other": "{{count}} de poezii publicate",
+    "noneOut": "Nicio poezie publicată încă",
+    "inDraft": "poezia {{number}} în ciornă"
   }
 }

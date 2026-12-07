@@ -1,9 +1,10 @@
 /**
  * ChapterRowActions: the buttons at the end of each row on a story's Chapters page (story
- * S1-E3-04; board D03, user story 5.3): Earlier and Later, Edit, then "…" (More) with Rename,
- * Preview, Schedule or Unpublish (or Publish again), Copy link and Delete.
+ * S1-E3-04; user story 5.3; board D03 of the website new look, NEWLOOK-7a): Earlier and Later,
+ * then "…" (More) with Rename, Preview, Schedule or Unpublish (or Publish again), Copy link and
+ * Delete. The title opens the editor, so the row has no Edit button (board D03).
  *
- * Board values: 44 px round icon buttons for the arrows and More, Edit as a quiet button. The
+ * Board values: 36 px square icon buttons with the control edge (the kit's .ib.s). The
  * arrows at the ends use aria-disabled, not disabled, so a keyboard user who just moved a chapter
  * to the top keeps focus on the button instead of losing it to the page. On phones (under 600
  * px) the arrows move into More, as the story asks. Delete is last, in the danger ink, with its
@@ -11,14 +12,14 @@
  * Preview and Schedule open the editor on that chapter with its preview, or its publish panel
  * on Later (the editor reads `?preview` and `?publish=later`); a scheduled chapter's item says
  * "Change the schedule". Copy link copies the chapter's public address (sharing/lib/shareLink).
+ * Rename isn't on board D03's menu; the story asks for it (S1-E3-04), so it stays first
+ * (docs/board-fixes.md, NEWLOOK-7a).
  * Who uses it: ManagedChapterRow. What it calls: MoreMenu; the row passes the changes up to
  * useManageChapters.
  */
 import type { ReactNode, RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
 
-import { buttonClassName } from '@/components/ui/buttonStyles';
 import { MoreMenu, type MoreMenuItem } from '@/components/ui/MoreMenu';
 import { cn } from '@/lib/utils';
 
@@ -44,7 +45,11 @@ export interface ChapterRowActionsProps {
   moreButtonRef: RefObject<HTMLButtonElement | null>;
 }
 
-/** One round arrow button; inactive at the end of the list. Hidden on phones (they use More). */
+/** The 36 px square the arrows and "…" share (board D03, the kit's .ib.s). */
+const SMALL_ICON_BUTTON =
+  'grid size-9 cursor-pointer place-items-center rounded-field border border-control-border bg-field text-ink-heading hover:bg-tint';
+
+/** One square arrow button; inactive at the end of the list. Hidden on phones (they use More). */
 function ArrowButton(props: {
   label: string;
   isOff: boolean;
@@ -60,8 +65,9 @@ function ArrowButton(props: {
         if (!props.isOff) props.onMove();
       }}
       className={cn(
-        'grid size-11 place-items-center rounded-full text-ink-heading max-sm:hidden',
-        props.isOff ? 'cursor-not-allowed opacity-50' : 'cursor-pointer hover:bg-tint',
+        SMALL_ICON_BUTTON,
+        'max-sm:hidden',
+        props.isOff && 'cursor-not-allowed opacity-50 hover:bg-field',
       )}
     >
       {props.children}
@@ -161,13 +167,13 @@ function moreItems(
 /**
  * Renders the actions.
  *
- * @returns the arrows, Edit and More
+ * @returns the arrows and More
  */
 export function ChapterRowActions(props: ChapterRowActionsProps) {
   const { t } = useManageChaptersTranslation();
   const { chapter, number } = props;
   return (
-    <div className="flex flex-none items-center gap-1">
+    <div className="flex flex-none items-center gap-2">
       <ArrowButton
         label={t('manageChapters:moveUp', { number })}
         isOff={number === 1 || props.isBusy}
@@ -182,17 +188,11 @@ export function ChapterRowActions(props: ChapterRowActionsProps) {
       >
         <ArrowLaterIcon />
       </ArrowButton>
-      <Link
-        to={`/write/s/${props.slug}/c/${chapter.code}`}
-        draggable={false}
-        className={buttonClassName({ variant: 'secondary' })}
-      >
-        {t('manageChapters:edit')}
-      </Link>
       <MoreMenu
         label={t('manageChapters:more', { number })}
         items={moreItems(props, t)}
         triggerRef={props.moreButtonRef}
+        triggerClassName={SMALL_ICON_BUTTON}
       />
     </div>
   );

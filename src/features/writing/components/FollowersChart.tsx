@@ -1,26 +1,23 @@
 /**
- * FollowersChart: the followers section on the Write page, a line graph with a time range menu
- * (bundle CALM-7b; Robert, 20 Nov 2026, 12:07 UTC: "followers as a line graph with a time range
- * menu, like LinkedIn"; design handover Step 4; board New-Write, "147 followers").
+ * FollowersChart: "Followers over time" on Writing, a line graph in a framed box (bundle CALM-7b;
+ * Robert, 20 Nov 2026, 12:07 UTC: "followers as a line graph with a time range menu, like
+ * LinkedIn"; board D01's first `.lbox`, NEWLOOK-7a).
  *
- * Board values: the heading with the total ("147 followers", or "Fewer than 5 followers" from 1
- * to 4), a meta line with the state first ("+21 this week", "fewer than 5 this week", nothing at
- * 0) and "Followers over time", the "Time range" drop-down at the right (Last 7, 30, 90 or 365
- * days, 90 when the page opens, not saved), then the line and a caption saying what one point is.
- * The heading and the meta line always state the numbers, so the drawing is never the only place
- * a number lives; a hidden table repeats every point for screen readers. Since CALM-7c it sits on
- * the page with no card around it (board simplified/New-Write).
+ * Board values: the box (1 px line, 16 px corners, 24 px inside), the heading "Followers over time"
+ * in Literata 20/26, then a row with the time range switch at the left (7 days, 30 days, 90 days,
+ * 12 months; 90 when the page opens, not saved) and the Chart / Table switch at the right (kit
+ * .seg), then the line, whose last point names the total ("301 followers"). With "Table" chosen
+ * the numbers show as a table instead; with "Chart" the same table stays for screen readers, so the
+ * drawing is never the only place a number lives.
  * Who uses it: WriterDashboardTop. What it calls: useFollowersLine → writer_followers_line(), and
  * FollowersLinePlot and FollowersTable to draw it.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
+import { CompactSegments } from '@/components/ui/CompactSegments';
 import { Notice } from '@/components/ui/Notice';
-import { Select } from '@/components/ui/Select';
 
-import type { ShownCount } from '../api/dashboard';
 import {
   defaultFollowersRange,
   followersRanges,
@@ -28,113 +25,92 @@ import {
   type FollowersRange,
 } from '../api/followersLine';
 import { useFollowersLine } from '../hooks/useFollowersLine';
-import { formatShownCount } from '../lib/dashboardNumbers';
 
 import { FollowersLinePlot } from './FollowersLinePlot';
 import { FollowersTable } from './FollowersTable';
 
-/** What the card needs. */
-export interface FollowersChartProps {
-  /** Every follower, for the heading; null for "fewer than 5". */
-  allTimeFollowers: ShownCount;
-  /** New follows since Monday; null for "fewer than 5". */
-  thisWeek: ShownCount;
-}
+/** How the numbers show: the line, or the table. */
+type FollowersView = 'chart' | 'table';
 
-/**
- * The heading's words: "147 followers", or "Fewer than 5 followers".
- *
- * @param allTimeFollowers - the total
- * @returns the heading
- */
-function useHeading(allTimeFollowers: ShownCount): string {
-  const { t, i18n } = useTranslation('writing');
-  if (allTimeFollowers === null) return t('dashboard.followers.headingFew');
-  return t('dashboard.followers.heading', {
-    count: allTimeFollowers,
-    value: formatShownCount(allTimeFollowers, i18n.language, ''),
-  });
-}
-
-/**
- * The meta line's facts: the week's change first, as a state, then "Followers over time".
- *
- * @param thisWeek - new follows since Monday
- * @returns the facts
- */
-function useMetaFacts(thisWeek: ShownCount): MetaFact[] {
-  const { t, i18n } = useTranslation('writing');
-  const label: MetaFact = { text: t('dashboard.followers.eyebrow') };
-  if (thisWeek === 0) return [label];
-  const change =
-    thisWeek === null
-      ? t('dashboard.followers.thisWeekFew')
-      : t('dashboard.followers.thisWeek', { value: formatShownCount(thisWeek, i18n.language, '') });
-  return [{ text: change, kind: 'state' }, label];
-}
-
-/** The "Time range" drop-down, with its label read by screen readers only (board). */
-function RangeMenu({
+/** The two switches over the line: the time range at the left, Chart / Table at the right. */
+function FollowersSwitches({
   range,
-  onChange,
+  onRangeChange,
+  view,
+  onViewChange,
 }: {
   range: FollowersRange;
-  onChange: (range: FollowersRange) => void;
+  onRangeChange: (range: FollowersRange) => void;
+  view: FollowersView;
+  onViewChange: (view: FollowersView) => void;
 }) {
   const { t } = useTranslation('writing');
   return (
-    <Select
-      id="followers-range"
-      label={t('dashboard.followers.rangeLabel')}
-      placement="form"
-      options={followersRanges.map((days) => ({
-        value: String(days),
-        label: t(`dashboard.followers.ranges.${days}`),
-      }))}
-      value={String(range)}
-      onChange={(value) => {
-        // Only the four offered values come back from the drop-down.
-        const chosen = followersRanges.find((days) => String(days) === value);
-        if (chosen !== undefined) onChange(chosen);
-      }}
-    />
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <CompactSegments
+        legend={t('dashboard.followers.rangeLabel')}
+        name="followers-range"
+        options={followersRanges.map((days) => ({
+          value: String(days),
+          label: t(`dashboard.followers.rangesShort.${days}`),
+        }))}
+        value={String(range)}
+        onChange={(value) => {
+          // Only the four offered values come back from the switch.
+          const chosen = followersRanges.find((days) => String(days) === value);
+          if (chosen !== undefined) onRangeChange(chosen);
+        }}
+      />
+      <CompactSegments
+        legend={t('dashboard.followers.viewLabel')}
+        name="followers-view"
+        options={[
+          { value: 'chart', label: t('dashboard.followers.chart') },
+          { value: 'table', label: t('dashboard.followers.table') },
+        ]}
+        value={view}
+        onChange={onViewChange}
+      />
+    </div>
   );
 }
 
 /**
- * Renders the card.
+ * Renders the box.
  *
- * @param props.allTimeFollowers - the total for the heading
- * @param props.thisWeek - the week's new follows for the meta line
- * @returns the card
+ * @returns the section
  */
-export function FollowersChart({ allTimeFollowers, thisWeek }: FollowersChartProps) {
+export function FollowersChart() {
   const { t } = useTranslation('writing');
-  // Step 1: the range (90 days when the page opens; not saved) and its points.
+  // Step 1: the range (90 days when the page opens; not saved), the view and the points.
   const [range, setRange] = useState<FollowersRange>(defaultFollowersRange);
+  const [view, setView] = useState<FollowersView>('chart');
   const { points, loadFailed } = useFollowersLine(range);
   const step = stepOf(range);
-  const heading = useHeading(allTimeFollowers);
-  const facts = useMetaFacts(thisWeek);
-  // Step 2: the heading row, then the line with its caption and hidden table.
+  // Step 2: the heading, the switches, then the line (with its hidden table) or the table.
   return (
-    <section aria-labelledby="dashboard-followers-heading" className="flex min-w-0 flex-col gap-4">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex min-w-0 flex-col gap-1">
-          <h2 id="dashboard-followers-heading" className="type-heading m-0 text-ink-heading">
-            {heading}
-          </h2>
-          <MetaLine facts={facts} />
-        </div>
-        <RangeMenu range={range} onChange={setRange} />
-      </div>
+    <section
+      aria-labelledby="dashboard-followers-heading"
+      className="flex min-w-0 flex-col gap-4 rounded-card border border-border p-5 sm:p-6"
+    >
+      <h2 id="dashboard-followers-heading" className="m-0 type-subheading text-ink-heading">
+        {t('dashboard.followers.boxHeading')}
+      </h2>
+      <FollowersSwitches
+        range={range}
+        onRangeChange={setRange}
+        view={view}
+        onViewChange={setView}
+      />
       {loadFailed && <Notice tone="error">{t('dashboard.followers.loadFailed')}</Notice>}
-      {points !== null && (
-        <figure className="m-0 flex flex-col gap-2">
+      {points !== null && view === 'chart' && (
+        <figure className="m-0">
           <FollowersLinePlot points={points} step={step} range={range} />
           <FollowersTable points={points} step={step} range={range} />
-          <figcaption className="type-meta">{t(`dashboard.followers.note.${step}`)}</figcaption>
         </figure>
+      )}
+      {points !== null && view === 'table' && (
+        <FollowersTable points={points} step={step} range={range} isVisible />
       )}
     </section>
   );
