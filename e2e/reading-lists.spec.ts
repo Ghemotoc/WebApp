@@ -153,11 +153,11 @@ test.describe('reading lists (GAPS-6)', () => {
     await expect(
       band.getByRole('link', { name: `Empty place: find stories for ${listName}` }).first(),
     ).toHaveAttribute('href', '/discover');
-    await expect(band.getByRole('link', { name: `Rename ${listName}` })).toHaveAttribute(
+    await expect(band.getByRole('link', { name: `Rename shelf: ${listName}` })).toHaveAttribute(
       'href',
       /\/library\/lists\/[0-9a-f-]{36}#rename$/,
     );
-    await band.getByRole('link', { name: `Rename ${listName}` }).click();
+    await band.getByRole('link', { name: `Rename shelf: ${listName}` }).click();
     await expect(page.getByLabel('Bookshelf name')).toHaveValue(listName);
     await page.goto('/library');
     await page.getByRole('link', { name: listName, exact: true }).click();
