@@ -73,11 +73,11 @@ function publishPanel(page: Page) {
   return page.getByRole('dialog', { name: /^Publish chapter( \d+)?$/ });
 }
 
-/** "When to publish" › Later: the segment's radio is hidden, so the click goes to its words. */
+/** "When to publish" › Later: the segment's radio lies over its words, so the click goes to the radio. */
 async function pickLater(panel: Locator) {
   await panel
     .getByRole('group', { name: 'When to publish' })
-    .getByText('Later', { exact: true })
+    .getByRole('radio', { name: 'Later', exact: true })
     .click();
 }
 

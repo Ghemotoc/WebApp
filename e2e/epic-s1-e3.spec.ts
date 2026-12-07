@@ -201,8 +201,8 @@ test.describe('epic S1-E3 journeys', () => {
     await page.getByRole('button', { name: 'New chapter' }).click();
     await writeChapter(page, 'Seara', 'Vântul se întoarce spre seară.');
     publishPanel = await openPublishSheet(page);
-    // "When to publish" › Later; the segment's radio is hidden, so the click goes to its words.
-    await publishPanel.getByText('Later', { exact: true }).click();
+    // "When to publish" › Later; the segment's radio lies over its words, so the click goes to the radio.
+    await publishPanel.getByRole('radio', { name: 'Later', exact: true }).click();
     await publishPanel
       .getByLabel('Day', { exact: true })
       .fill(`${new Date().getFullYear() + 1}-01-01`);
