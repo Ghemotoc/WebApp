@@ -7,8 +7,8 @@
  * 1. the bar is "Formatting, poem layout"; Tab indents the line one step (four non-breaking spaces
  *    once saved) and Shift+Tab takes it back; Stanza break starts a new stanza; Poem title makes a
  *    level-3 heading;
- * 2. "This poem" beside the paper: Centre saves the alignment, and the panel and the paper's foot
- *    count the lines and stanzas;
+ * 2. "This poem" beside the paper: Centre saves the alignment, and the paper's foot counts the
+ *    lines and stanzas (the panel's own count line is only for the sheet under 1024 px);
  * 3. a reader sees " · a poem" on the place line (board B17; NEWLOOK-5b's wording), a centred poem in the middle with its indents left
  *    out, and the poem title in Literata 600 22/30;
  * 4. the editor passes axe at 390, 768 and 1440 px, light and night, ro and en, and the look
@@ -102,9 +102,9 @@ test.describe('poem layout (LAYOUTS-4)', () => {
     await expect(text).toBeFocused();
     await page.keyboard.type('Nobody signed the note.');
 
-    // Criterion 2: the panel's count and the paper's foot follow the text.
+    // Criterion 2: the paper's foot follows the text. From 1024 px the count sits there only;
+    // the panel's own count line is for the narrower sheet (board D15, NEWLOOK-7b).
     const panel = page.getByRole('complementary', { name: 'This poem' });
-    await expect(panel.getByText('3 lines · 2 stanzas · 18 words')).toBeVisible();
     await expect(page.getByText(/18 words · 3 lines · 2 stanzas/)).toBeVisible();
 
     await page.getByRole('textbox', { name: 'Chapter title' }).focus();
@@ -126,7 +126,8 @@ test.describe('poem layout (LAYOUTS-4)', () => {
     await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
 
     // Centre, from the panel: saved, and the bar's Centre shows as pressed.
-    await panel.getByText('Centre', { exact: true }).click();
+    // The segment's radio lies over its words, so the click goes to the radio.
+    await panel.getByRole('radio', { name: 'Centre', exact: true }).click();
     await expect.poll(() => storedColumn('poem_alignment')).toBe('centre');
     await expect(bar.getByRole('button', { name: 'Centre' })).toHaveAttribute(
       'aria-pressed',

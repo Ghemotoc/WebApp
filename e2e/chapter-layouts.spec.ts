@@ -66,7 +66,8 @@ test.describe('chapter layouts (LAYOUTS-1)', () => {
     const page = await openEditor(browser);
     const layout = page.getByRole('group', { name: 'Layout' });
     await expect(layout.getByRole('radio', { name: 'Prose' })).toBeChecked();
-    await layout.getByText('Play', { exact: true }).click();
+    // The segment's radio lies over its words, so the click goes to the radio.
+    await layout.getByRole('radio', { name: 'Play' }).click();
     await expect(layout.getByRole('radio', { name: 'Play' })).toBeChecked();
     await expect.poll(storedLayout).toBe('play');
     // The chapter list on the left (board D14: "5 · Two voices  Play").

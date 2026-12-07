@@ -122,8 +122,11 @@ test.describe('publish, update, unpublish and schedule (S1-E3-03)', () => {
     const page = await openEditor(browser, 'publish1');
     await expectAccessibleAt(page, [390, 1440]);
 
-    // Board D06: the dialog names the chapter and says how many followers hear.
-    await expect(publishPanel(page).getByText(/^Chapter \d+ · Caietele bunicii$/)).toBeVisible();
+    // Board D06: the dialog names the chapter (title · words · rating) and says how many
+    // followers hear.
+    await expect(
+      publishPanel(page).getByText(/^Caietele bunicii · [\d,]+ words?( · .+)?$/),
+    ).toBeVisible();
     const tellSwitch = publishPanel(page).getByRole('switch', { name: 'Tell followers' });
     await expect(tellSwitch).toBeChecked();
     // The number comes from the database (chapter_followers_to_tell()), read through the API.

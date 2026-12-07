@@ -76,7 +76,8 @@ test.describe('poem mode (MUST-2)', () => {
     // The Layout choice at the top of the paper, a radio group (LAYOUTS-1, board D15).
     const layout = page.getByRole('group', { name: 'Layout' });
     await expect(layout.getByRole('radio', { name: 'Prose' })).toBeChecked();
-    await layout.getByText('Poem', { exact: true }).click();
+    // The segment's radio lies over its words, so the click goes to the radio.
+    await layout.getByRole('radio', { name: 'Poem' }).click();
     await expect(layout.getByRole('radio', { name: 'Poem' })).toBeChecked();
     await expect
       .poll(() =>
