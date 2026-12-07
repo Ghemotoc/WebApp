@@ -78,7 +78,7 @@ export function BarSwitch(props: {
 
 /** A step button inside the Text size track: 36 px, the 12 px corner (kit .seg button). */
 const stepClass =
-  'inline-flex h-9 items-center rounded-field px-3 font-semibold text-ink-heading hover:bg-tint aria-disabled:cursor-not-allowed aria-disabled:opacity-60';
+  'inline-flex h-9 items-center rounded-field px-3 font-semibold text-ink-heading before:content-[attr(data-glyph)] hover:bg-tint aria-disabled:cursor-not-allowed aria-disabled:opacity-60';
 
 /**
  * Text size: A− and A+ either side of the size, one pixel a press, from 14 to 28 px. Until the
@@ -96,9 +96,10 @@ export function TextSizeGroup({
   const isSmallest = size <= smallestTextSize;
   const isLargest = size >= largestTextSize;
   // A press at either end does nothing, so the button says it can't go further (aria-disabled
-  // keeps it in the Tab order, where the reader hears why). The drawn "A−" and "A+" are hidden
-  // from screen readers, as the bar's "Aa" is: the names say what they do (axe
-  // label-content-name-mismatch, WCAG 2.5.3).
+  // keeps it in the Tab order, where the reader hears why). The drawn "A−" and "A+" are a picture
+  // of the action, drawn from data-glyph by CSS rather than written as text: written text would
+  // have to be part of the name (axe label-content-name-mismatch, WCAG 2.5.3), and the names say
+  // what the buttons do.
   const step = (by: number, isAtEnd: boolean) => {
     if (!isAtEnd) change({ textSize: size + by });
   };
@@ -112,12 +113,11 @@ export function TextSizeGroup({
         <button
           type="button"
           aria-label={t('settings.smallerText')}
+          data-glyph={t('settings.smallerSample')}
           aria-disabled={isSmallest}
           onClick={() => step(-1, isSmallest)}
           className={`${stepClass} type-meta`}
-        >
-          <span aria-hidden="true">{t('settings.smallerSample')}</span>
-        </button>
+        ></button>
         <span
           aria-live="polite"
           className="px-2 type-meta font-semibold whitespace-nowrap text-ink-heading"
@@ -127,12 +127,11 @@ export function TextSizeGroup({
         <button
           type="button"
           aria-label={t('settings.largerText')}
+          data-glyph={t('settings.largerSample')}
           aria-disabled={isLargest}
           onClick={() => step(1, isLargest)}
           className={`${stepClass} type-subheading font-body`}
-        >
-          <span aria-hidden="true">{t('settings.largerSample')}</span>
-        </button>
+        ></button>
       </div>
     </BarGroup>
   );
