@@ -205,6 +205,8 @@ test.describe('reading settings (S1-E4-02)', () => {
     // Step 2: On the page: the pill comes back and the bar keeps only the place.
     await page.getByRole('button', { name: 'Reading settings' }).click();
     const panel = page.getByRole('region', { name: 'Reading settings' });
+    // Time left sits under More options (board B04).
+    await panel.getByRole('button', { name: 'More options' }).click();
     await panel.locator('label', { hasText: 'On the page' }).click();
     await expect(barMeta).toHaveText('· Chapter 1');
     await expect(page.getByTestId('reading-time-left')).toHaveText('1 min left');
