@@ -65,8 +65,12 @@ select is(public.set_chapter_rating('poem0002', 'all_ages'), 'below_book',
   'a rating below the book''s is refused');
 select is(public.set_chapter_rating('poem0002', '18_plus'), 'ok',
   'an under-18 writer may rate their own poem Adult');
+-- readable_chapter() is internal (no grant to members): it is called as the owner with the
+-- member's claims still set, so auth.uid() and age_band() answer for that member.
+reset role;
 select is((select count(*)::int from public.readable_chapter('scrisori-din-cutia-postala-seed03', 'poem0002')), 1,
   'the writer still opens their own Adult poem');
+select pg_temp.sign_in('00000000-0000-4000-8000-000000000002');
 select is(public.set_chapter_rating('poem0001', '18_plus'), 'not_found',
   'nobody else can change a poem''s rating');
 
@@ -74,10 +78,12 @@ select is(public.set_chapter_rating('poem0001', '18_plus'), 'not_found',
 
 -- kid_14_ok (…03) is 15: the All ages book opens, its 16+ poem doesn't.
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000003');
+reset role;
 select is((select count(*)::int from public.readable_chapter('statia-meteo-seed01', 'poem0001')), 0,
   'a 15-year-old can''t open a 16+ poem in an All ages book');
 -- teacher (…07) is an adult.
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000007');
+reset role;
 select is((select count(*)::int from public.readable_chapter('statia-meteo-seed01', 'poem0001')), 1,
   'an adult opens it');
 

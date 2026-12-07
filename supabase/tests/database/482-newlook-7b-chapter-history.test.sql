@@ -74,8 +74,11 @@ select is(
 
 /* ---------- 3. Restore ---------- */
 
+-- Read as the owner: the teacher signed in above sees none of the writer's versions.
+reset role;
 insert into named select 'version', id from public.chapter_revisions
 where chapter_id = (select id from named where label = 'chapter') and reason = 'autosave';
+select pg_temp.sign_in('00000000-0000-4000-8000-000000000007');
 
 select is(public.restore_chapter_version((select id from named where label = 'version'), 3) ->> 'status',
   'not_found',
