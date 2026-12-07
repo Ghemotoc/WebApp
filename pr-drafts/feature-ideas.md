@@ -10,6 +10,10 @@ Format when sent: a user story (As a, I want, so that), Given/When/Then criteria
 
 ## Sent
 
+### Sent 7 Dec 2026 (doc "Product: feature ideas", by category; Notion skipped, deleted 27 Nov)
+
+12 ideas, IDEA-20261207-1 to 12: reading settings remembered for each story, help me find a story I half remember, a one-line hook on story cards, a narrator for each chapter, a short note from the judges on each contest entry, follow a comment thread without replying, a round-robin story in a space, a story plan frame with an assignment, quiet mode for messages, mentions and comments, the sentence being read aloud is highlighted, a dyslexia-friendly preset, British or American English for the interface.
+
 ### Sent 5 Dec 2026 (doc "Product: feature ideas", by category; Notion skipped, deleted 27 Nov)
 
 11 ideas, IDEA-20261205-1 to 11: hold notifications while a chapter is open, gift a story link with a note from a short list, a frozen copy of a contest entry, a story style sheet for names and spellings, feedback hours on a writer's profile, snooze a notification, a pinned summary on long threads, two levels of one assignment, report an account pretending to be me, a tinted page for visual stress, mark words in another language inside a story.
