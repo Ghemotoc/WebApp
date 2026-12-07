@@ -113,7 +113,10 @@ async function expectNoSeriousAxeIssue(page: Page) {
  */
 async function checkPreviewDialog(page: Page) {
   const preview = page.getByRole('button', { name: /^(Preview|Previzualizare)$/ });
-  const publishSheet = page.getByRole('dialog', { name: /^(Publish chapter|Publică capitolul)$/ });
+  // Board D06 numbers the dialog's heading: "Publish chapter 2".
+  const publishSheet = page.getByRole('dialog', {
+    name: /^(Publish chapter|Publică capitolul)( \d+)?$/,
+  });
   const throughSheet = (await preview.count()) === 0;
   if (throughSheet) {
     await page

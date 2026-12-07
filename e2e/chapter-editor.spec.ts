@@ -68,9 +68,8 @@ test.describe('chapter editor (S1-E3-02a)', () => {
     const card = page.getByRole('article', { name: 'Stația meteo' });
     await card.getByRole('button', { name: 'Write chapter one' }).click();
     await expect(page).toHaveURL(new RegExp(`/write/s/${slug}/c/[a-z0-9]{8}$`));
-    await expect(
-      page.getByText('Chapter 1', { exact: true }).filter({ visible: true }),
-    ).toBeVisible();
+    // The editor's bar names the chapter and its state (board D05: "Chapter 1 · Draft").
+    await expect(page.getByText(/^Chapter 1 · Draft/).filter({ visible: true })).toBeVisible();
     // Nothing is said before the first change (board D05: no save words before typing).
     await expect(editorSaveStatus(page)).toHaveText('');
     // Hold the clock still, so the editor's 10-second autosave tick can't save between the typing
@@ -83,10 +82,9 @@ test.describe('chapter editor (S1-E3-02a)', () => {
     await text.click();
     await page.keyboard.type('Bunica mea notează vremea în fiecare dimineaţă.');
     await expect(editorSaveStatus(page)).toHaveText('Unsaved changes.');
-    // The words in the bar and at the foot of the paper say the same at a glance (design books
-    // item 16; board D05).
+    // The editor's bar says it at a glance (design books item 16; board D05 keeps the save words
+    // in the bar only, NEWLOOK-7b).
     await expect(page.locator('[data-save-word]').filter({ visible: true })).toHaveText([
-      'Not saved yet',
       'Not saved yet',
     ]);
     // Leaving the text saves at once.
@@ -100,7 +98,8 @@ test.describe('chapter editor (S1-E3-02a)', () => {
         `select draft_title || ' | ' || draft_body from public.chapters where code = '${firstChapterCode()}'`,
       ),
     ).toBe('Caietele bunicii | Bunica mea notează vremea în fiecare dimineață.');
-    await expect(page.getByText('7 words', { exact: true })).toBeVisible();
+    // The paper's foot: "7 words · 1 min read" (board D05).
+    await expect(page.getByText(/^7 words · /).filter({ visible: true })).toBeVisible();
   });
 
   test('the toolbar works by keyboard, bold is stored as Markdown, and a typed <script> stays text', async ({

@@ -136,7 +136,9 @@ test.describe('Story Atlas chapter planning (S1-E17-23 to S1-E17-26)', () => {
     await expect(page.getByTestId('atlas-chapter-words')).toHaveText('4 / 3,000 words');
     await expect(plan.getByText('4 of 3,000 words', { exact: true })).toBeVisible();
     await expect(chapters.getByRole('link', { name: /Furtuna/ })).toContainText('4 / 3,000 words');
-    await expect(chapters.getByRole('link', { name: /Furtuna/ })).toContainText('Prologue:');
+    await expect(chapters.getByRole('link', { name: /Furtuna/ })).toContainText(
+      'Prologue · Furtuna',
+    );
     await type(page, 'atlas-chapter-world-date', 'Spring, year 3');
     await type(page, 'atlas-chapter-world-sort', '3,5');
     await type(page, 'atlas-chapter-location', 'The lighthouse');
