@@ -19222,10 +19222,7 @@ export type Database = {
       };
       set_chapter_poem_mode: { Args: { chapter_code: string; poem: boolean }; Returns: string };
       set_chapter_rating: {
-        Args: {
-          chapter_code: string;
-          new_rating: Database['public']['Enums']['story_rating'];
-        };
+        Args: { chapter_code: string; new_rating: Database['public']['Enums']['story_rating'] };
         Returns: string;
       };
       set_character_map_position: {
