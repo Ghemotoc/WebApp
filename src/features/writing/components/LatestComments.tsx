@@ -49,7 +49,6 @@ function CommentRow({ comment, storyTitle }: { comment: LatestComment; storyTitl
     <li data-testid="writer-comment" className="border-b border-border">
       <Link
         to={`/s/${comment.storySlug}/${comment.chapterCode}#comments-heading`}
-        aria-label={t('dashboard.comments.rowLabel', place)}
         className="flex min-h-14 items-center gap-3 px-1 py-3 text-ink no-underline hover:underline"
       >
         <span className="flex min-w-0 flex-1 flex-col">

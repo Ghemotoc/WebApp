@@ -617,7 +617,6 @@
       "boxHeading": "Latest notes and comments",
       "inbox": "Inbox",
       "rowMeta": "{{name}} · comment on {{title}}, chapter {{number}} · {{when}}",
-      "rowLabel": "Comment from {{name}} on {{title}}, chapter {{number}}",
       "quote": "“{{text}}”"
     }
   },

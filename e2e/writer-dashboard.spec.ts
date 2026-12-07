@@ -159,7 +159,10 @@ test.describe('The writer dashboard', () => {
     const comments = page.getByRole('region', { name: 'Latest notes and comments' });
     await expect(comments.getByText('“Ce praf frumos!”')).toBeVisible();
     await expect(
-      comments.getByRole('link', { name: /^Comment from .* on Tabloul din pod, chapter 1$/ }),
+      // The link's name is its visible words (WCAG 2.5.3): the quote, then who, where and when.
+      comments.getByRole('link', {
+        name: /^“Ce praf frumos!”.* comment on Tabloul din pod, chapter 1 · /,
+      }),
     ).toHaveAttribute('href', `/s/${storySlug}/${publishedCode}#comments-heading`);
     // The readers who only opened or liked the chapter are nowhere on the page.
     for (const handle of ['teen_17', 'kid_14_ok', 'owner', 'admin', 'moderator']) {

@@ -617,7 +617,6 @@
       "boxHeading": "Cele mai noi note și comentarii",
       "inbox": "Inbox",
       "rowMeta": "{{name}} · comentariu la {{title}}, capitolul {{number}} · {{when}}",
-      "rowLabel": "Comentariul lui {{name}} la {{title}}, capitolul {{number}}",
       "quote": "„{{text}}”"
     }
   },
