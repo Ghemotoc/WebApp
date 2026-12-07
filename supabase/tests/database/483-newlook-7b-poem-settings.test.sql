@@ -16,7 +16,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(16);
+select plan(17);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -89,7 +89,8 @@ select is((select count(*)::int from public.readable_chapter('statia-meteo-seed0
 
 -- A visitor answers the 18+ question first for an 18+ poem in an All ages book.
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
-select public.set_chapter_rating('poem0001', '18_plus');
+-- Asserted, not bare: a bare row reading "ok" is taken for a TAP line.
+select is(public.set_chapter_rating('poem0001', '18_plus'), 'ok', 'the writer rates the poem Adult');
 select pg_temp.sign_out();
 select is((public.get_chapter('statia-meteo-seed01', 'poem0001') ->> 'needs_adult_answer')::boolean, true,
   'a visitor is asked whether they are 18 before an 18+ poem in a lower-rated book');
