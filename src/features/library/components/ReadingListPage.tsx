@@ -3,19 +3,21 @@
  * 25 Nov 2026, 09:50 UTC: no widget missing between the canvas and the live site).
  *
  * Who shows it: the router, at /library/lists/:listId.
- * What it shows, top to bottom (board C02): the way back to the Library; a meta line saying how
- * full it is and who sees it ("3 of 10 books · Only you"); the name; for the owner, the row of
- * actions (ReadingListOwnerTools: Find stories, Rename, who sees it, Delete bookshelf); for
- * anyone else looking at a public bookshelf, whose it is and the Report action (CLAUDE.md rule
- * 6); then the books with their places (BookshelfBooks), and for the owner the note on what a
- * public bookshelf shows.
+ * What it shows, top to bottom (board C02, NEWLOOK-6): the trail "Library › name"; the name at
+ * the display size; a meta line saying how full it is and who sees it ("6 of 10 books · Only
+ * you"); for the owner, the row of actions (ReadingListOwnerTools: Find stories, Rename, Delete
+ * bookshelf, then who sees it); for anyone else looking at a public bookshelf, whose it is and the
+ * Report action (CLAUDE.md rule 6); then the books in their lilac band (BookshelfBooks), and for
+ * the owner the line on the books' order and who sees a bookshelf.
  * A private bookshelf, a deleted one, one moderators took away and a mistyped address all show
  * the same "There is no such bookshelf", so nobody learns that a private one exists.
  * What it calls: useReadingList → reading_list(), whose covers leave out what this reader may not
- * see (ratings, blocks, moderation); useBookshelfLimits for the places on a bookshelf.
+ * see (ratings, blocks, moderation); useBookshelfLimits for the places on a bookshelf;
+ * useLibraryOverview → my_library() for the owner's place in each story.
  */
 import { Link, useParams } from 'react-router';
 
+import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { MetaLine } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
@@ -25,6 +27,7 @@ import { ReportButton } from '@/features/reporting/components/ReportButton';
 
 import type { ReadingListDetails } from '../api/readingLists';
 import { useBookshelfLimits } from '../hooks/useBookshelfLimits';
+import { useLibraryOverview } from '../hooks/useLibraryOverview';
 import { useReadingList } from '../hooks/useReadingLists';
 import { isReadingListId } from '../lib/readingListAddress';
 import { useLibraryTranslation } from '../registerLibraryTranslations';
@@ -44,29 +47,16 @@ function UnknownReadingList() {
   );
 }
 
-/** "Library / Rainy day reads": the way back, with the list's name as the current step. */
+/** "Library › Reading now": the way back, with the bookshelf's name as the current step. */
 function ListBreadcrumb({ name }: { name: string }) {
   const { t } = useLibraryTranslation();
   return (
-    <nav aria-label={t('lists.page.breadcrumb')}>
-      <ol className="m-0 flex list-none flex-wrap items-center gap-2 p-0 type-body text-ink-muted">
-        <li>
-          <Link
-            to="/library"
-            className="inline-flex min-h-6 items-center text-link underline underline-offset-2"
-          >
-            {t('title')}
-          </Link>
-        </li>
-        {/* max-w-full and min-w-0 let one long word wrap inside a phone screen (GAPS-6 break test). */}
-        <li className="flex max-w-full min-w-0 items-center gap-2">
-          <span aria-hidden="true">/</span>
-          <span aria-current="page" className="min-w-0 break-words text-ink-heading">
-            {name}
-          </span>
-        </li>
-      </ol>
-    </nav>
+    <div className="type-meta">
+      <Breadcrumb
+        label={t('lists.page.breadcrumb')}
+        steps={[{ label: t('title'), to: '/library' }, { label: name }]}
+      />
+    </div>
   );
 }
 
@@ -113,26 +103,21 @@ function ListFacts({ list, places }: { list: ReadingListDetails; places: number 
 /** The top of the page: breadcrumb, the meta line, the name and, for a visitor, whose it is. */
 function ListHeader({ list, places }: { list: ReadingListDetails; places: number }) {
   return (
-    <header className="flex flex-col gap-3">
+    <header className="flex flex-col gap-2">
       <ListBreadcrumb name={list.name} />
+      <h1 className="m-0 mt-2 type-title break-words text-ink-heading min-[1024px]:type-display-1">
+        {list.name}
+      </h1>
       <ListFacts list={list} places={places} />
-      <h1 className="m-0 type-title lg:type-display break-words text-ink-heading">{list.name}</h1>
       {!list.isOwn && <OwnerLine list={list} />}
     </header>
   );
 }
 
-/** The note under the owner's books: what a public bookshelf shows (the drop-down's hint). */
-function AudienceNote() {
+/** The line under the owner's books (board C02): the order they keep and who sees them. */
+function BookshelfNote() {
   const { t } = useLibraryTranslation();
-  return (
-    <p
-      id="reading-list-audience-hint"
-      className="m-0 rounded-card border border-border bg-surface px-4 py-3 type-body text-ink-muted"
-    >
-      {t('lists.page.audienceHint')}
-    </p>
-  );
+  return <p className="m-0 max-w-none type-meta text-ink-muted">{t('lists.page.orderNote')}</p>;
 }
 
 /** The page once the address holds a well-formed ID. */
@@ -140,6 +125,8 @@ function KnownAddressPage({ listId }: { listId: string }) {
   const { t } = useLibraryTranslation();
   const { list, loadFailed } = useReadingList(listId);
   const limits = useBookshelfLimits();
+  // The owner's own places draw the reading threads and "Chapter 14 of 15" (my_library()).
+  const { overview } = useLibraryOverview();
   if (loadFailed) return <Notice tone="error">{t('lists.loadFailed')}</Notice>;
   if (list === undefined) return null;
   if (list === null) return <UnknownReadingList />;
@@ -150,8 +137,12 @@ function KnownAddressPage({ listId }: { listId: string }) {
       </title>
       <ListHeader list={list} places={limits.books} />
       {list.isOwn && <ReadingListOwnerTools list={list} />}
-      <BookshelfBooks list={list} places={limits.books} />
-      {list.isOwn && <AudienceNote />}
+      <BookshelfBooks
+        list={list}
+        places={limits.books}
+        readingPlaces={list.isOwn ? (overview?.places ?? {}) : {}}
+      />
+      {list.isOwn && <BookshelfNote />}
     </>
   );
 }

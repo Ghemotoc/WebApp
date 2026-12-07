@@ -2,7 +2,7 @@
  * A profile's activity and public bookshelves as React hooks (bundle 3 of "Build: the full design
  * as user stories", boards C04 and C06).
  *
- * Who calls it: ProfileStats (the Following number), ProfileRecentPosts, ProfileAlsoOn and
+ * Who calls it: ProfileStats (the Following number), ProfileRecentPosts and
  * ProfileBookshelvesPage; the profile's parts share one read through the query cache.
  * What it calls: api/profileActivity.ts.
  */

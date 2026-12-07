@@ -3,7 +3,7 @@
  * the ladder): an 8 px plum bar on the tint, then "41,200 of 100,000 words to Novelist" in 13 px.
  * A Novelist gets "<name> has reached the top rank." instead.
  * Numbers use the reader's locale (DoD, internationalisation).
- * Who uses it: RankPanel. What it calls: progressToNextRank() in ../lib/writerRanks.
+ * Who uses it: ProfileLevelsBox on the profile (board C04, NEWLOOK-6). What it calls: progressToNextRank() in ../lib/writerRanks.
  */
 import type { ProfileRank } from '../api/writerRanks';
 import { progressToNextRank } from '../lib/writerRanks';
@@ -40,9 +40,9 @@ export function RankProgressBar({ rank, name }: RankProgressBarProps) {
         aria-valuenow={percent}
         aria-valuemin={0}
         aria-valuemax={100}
-        className="h-2 overflow-hidden rounded-full bg-tint"
+        className="h-2 overflow-hidden rounded-full bg-hairline"
       >
-        <div className="h-full rounded-full bg-thread" style={{ width: `${percent}%` }} />
+        <div className="h-full rounded-full bg-plum-to" style={{ width: `${percent}%` }} />
       </div>
       <p className="m-0 type-meta text-ink-muted">
         {t(wordsKey, {

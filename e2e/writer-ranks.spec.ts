@@ -3,8 +3,9 @@
  *
  * Who runs it: `npm run test:e2e` (Supabase started first).
  * What it proves:
- * - a writer with 15 published chapters shows a "Storyteller" pill above their name, the rank
- *   card with the ladder and "41,200 of 100,000 words to Novelist" (criterion 2; board 6.1; no
+ * - a writer with 15 published chapters shows a "Storyteller" mark above their name and, in
+ *   "Writing rank and reading level", "Storyteller · 3 of 4", the meter and "41,200 of 100,000
+ *   words to Novelist" (criterion 2; board C04 since NEWLOOK-6, which drops the ladder; no
  *   sticker on the picture since bundle G4);
  * - their forum post shows the rank beside their name, at phone width too (criterion 5);
  * - unpublishing chapters lowers the rank on the next visit (criterion 2);
@@ -85,21 +86,20 @@ test.describe('writer ranks (FORUMS-2e, S1-E8-09)', () => {
     const page = await openSignedOut(browser, '/u/pending_check');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByTestId('rank-chip')).toHaveCount(0);
-    await expect(page.getByText('The four ranks')).toHaveCount(0);
+    await expect(page.getByRole('region', { name: 'Writing rank and reading level' })).toHaveCount(
+      0,
+    );
     await page.context().close();
   });
 
-  test('the profile shows the rank, the ladder and the way to the next rank', async ({
+  test('the profile shows the rank, its place and the way to the next rank', async ({
     browser,
   }) => {
     publishChapters();
     const page = await openSignedOut(browser, '/u/pending_check');
     await expect(page.getByTestId('rank-chip')).toHaveText('Writing rank: Storyteller');
-    const card = page.getByRole('region', { name: 'Storyteller' });
-    await expect(card.getByText('Forum posts don’t count.', { exact: false })).toBeVisible();
-    const ladder = card.getByRole('list', { name: 'The four ranks' });
-    await expect(ladder.getByRole('listitem')).toHaveCount(4);
-    await expect(ladder.locator('[aria-current="step"]')).toContainText('Storyteller');
+    const card = page.getByRole('region', { name: 'Writing rank and reading level' });
+    await expect(card.getByText('Storyteller · 3 of 4')).toBeVisible();
     await expect(card.getByText('41,200 of 100,000 words to Novelist')).toBeVisible();
     await expect(
       card.getByRole('progressbar', { name: 'Progress to Novelist, 41 per cent' }),

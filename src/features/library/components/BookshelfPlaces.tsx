@@ -1,109 +1,63 @@
 /**
- * BookshelfPlaces: one bookshelf's row of places: its books, then dashed ghost places up to the
- * number one bookshelf holds (bundle CALM-4; handover Step 2, Bookshelves).
- *
- * The rules (the simplified design, Robert, 20 Nov 2026):
- *   - No wooden plank: the books and the ghosts stand on the page.
- *   - Each book is one link to its story, named by its title. Covers this small show the title
- *     only (DrawnCover under 100 px), so nothing is cut off.
- *   - The first ghost holds a + that links to Read, named "Find stories for <name>"; the other
- *     ghosts are decoration, hidden from screen readers.
- *   - The row never scrolls sideways: 5 places a line on phones and tablets, all 10 on one line
- *     from 1024 px.
- * Who uses it: ReadingListsCard (the Library); BookshelfBooks reuses the ghost place. What it calls: DrawnCover through
- * designsForRow(), and StoryCoverArt for uploaded covers.
+ * BookshelfPlaces: the pieces a bookshelf's places are drawn with (bundle CALM-4; redrawn for the
+ * website new look in NEWLOOK-6): one book (its cover as a link to the story, BookshelfBook) and
+ * the 2 px reading thread under it (ReadingThread). The free places are EmptyPlace.
+ * Each book is one link named by every word drawn on its cover. Covers this small show the title
+ * only (DrawnCover under 100 px), so nothing is cut off.
+ * Who uses it: BookshelfBand (the Library's coloured bands) and BookshelfBooks (a bookshelf's own
+ * page). What it calls: DrawnCover and StoryCoverArt for uploaded covers.
  */
 import { Link } from 'react-router';
 
-import { designsForRow, resolveCoverChoice } from '@/components/covers/automaticCover';
 import { DrawnCover } from '@/components/covers/DrawnCover';
-import { ActionIcon } from '@/components/icons/ActionIcon';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 
-import type { ReadingList } from '../api/readingLists';
+import type { DrawnCoverChoice } from '@/components/covers/coverDesigns';
+import type { ListedStory } from '@/features/discovery/api/storyLists';
+
+import type { CardPlace } from '../api/library';
 import { useLibraryTranslation } from '../registerLibraryTranslations';
 
-/** The grid: 5 places a line until 1024 px, then 10 on one line (16 px gaps, 24 from 600 px). */
-const placesGrid =
-  'm-0 grid list-none grid-cols-5 gap-4 p-0 min-[600px]:gap-6 min-[1024px]:grid-cols-10';
-
-/** A dashed ghost place, the size and shape of a cover (also used on a bookshelf's page). */
-export const ghostClasses =
-  'flex aspect-[2/3] w-full items-center justify-center rounded-cover border border-dashed border-dashed-border';
-
 /**
- * The first ghost: a + that links to Read, so an empty place says how to fill it. The bookshelf's
- * own page (BookshelfBooks) uses it too.
+ * The 2 px reading thread under a story in progress (kit .thr1): how far through it the reader
+ * is, by chapters. Its words are in the card's text, so the line is decoration. Drawn in the
+ * Library's bands (BookshelfBand) and on a bookshelf's page (BookshelfBooks).
  *
- * @param props.name - the bookshelf's name, for the link's name ("Find stories for …")
- * @returns the link
+ * @param props.place - the reader's place in the story, or undefined when not started
+ * @returns the line, or nothing for a story not started
  */
-export function FindStoriesPlace({ name }: { name: string }) {
-  const { t } = useLibraryTranslation();
+export function ReadingThread({ place }: { place: CardPlace | undefined }) {
+  if (place === undefined || place.total === 0) return null;
+  const percent = Math.min(100, Math.round((place.number / place.total) * 100));
   return (
-    <Link
-      to="/discover"
-      aria-label={t('lists.findStories', { name })}
-      className={`${ghostClasses} text-ink-muted hover:bg-tint hover:text-ink-heading`}
-    >
-      <ActionIcon name="plus" size={20} />
-    </Link>
+    <span aria-hidden="true" className="mt-1 block h-0.5 overflow-hidden rounded-full bg-ink/20">
+      <span className="block h-full bg-ink" style={{ width: `${String(percent)}%` }} />
+    </span>
   );
 }
 
 /**
- * Renders the places.
+ * One book on a bookshelf: its cover as a link to the story (also drawn in the Library's coloured
+ * bands, BookshelfBand).
  *
- * @param props.list - the bookshelf, with its latest covers (as many as one bookshelf holds)
- * @param props.places - how many places one bookshelf has (reading_list_stories_max)
- * @returns the row
+ * @param props.story - the story
+ * @param props.cover - its drawn cover's design, so neighbours never share one
+ * @returns the link
  */
-export function BookshelfPlaces({ list, places }: { list: ReadingList; places: number }) {
+export function BookshelfBook({ story, cover }: { story: ListedStory; cover: DrawnCoverChoice }) {
   const { t } = useLibraryTranslation();
-  // Step 1: the books, as many places as the bookshelf has; neighbours never share a design.
-  const books = list.covers.slice(0, places);
-  const covers = designsForRow(books);
-  // Step 2: the empty places after them.
-  const ghostCount = Math.max(0, places - books.length);
+  const drawn = (
+    <DrawnCover title={story.title} choice={cover} size="tile" isDecorative className="w-full" />
+  );
+  // The cover draws the title alone (board C01); the link's name adds the pen name, so a voice
+  // user can say the title they see and a screen reader hears who wrote it (WCAG 2.5.3).
   return (
-    <ul className={placesGrid}>
-      {books.map((story, index) => {
-        const drawn = (
-          <DrawnCover
-            title={story.title}
-            penName={story.writer.displayName}
-            choice={covers[index] ?? resolveCoverChoice(story)}
-            size="tile"
-            isDecorative
-            className="w-full"
-          />
-        );
-        return (
-          <li key={story.slug} className="min-w-0">
-            {/* The link's name holds every word drawn on the cover, title and pen name, so a
-                voice user can say what they see (WCAG 2.5.3, Label in Name). */}
-            <Link
-              to={`/s/${story.slug}`}
-              aria-label={t('lists.coverLink', {
-                title: story.title,
-                penName: story.writer.displayName,
-              })}
-              className="block"
-            >
-              <StoryCoverArt story={story} drawn={drawn} className="w-full" />
-            </Link>
-          </li>
-        );
-      })}
-      {Array.from({ length: ghostCount }, (_, index) => (
-        <li key={`ghost-${String(index)}`} className="min-w-0">
-          {index === 0 ? (
-            <FindStoriesPlace name={list.name} />
-          ) : (
-            <span aria-hidden="true" className={ghostClasses} />
-          )}
-        </li>
-      ))}
-    </ul>
+    <Link
+      to={`/s/${story.slug}`}
+      aria-label={t('lists.coverLink', { title: story.title, penName: story.writer.displayName })}
+      className="block"
+    >
+      <StoryCoverArt story={story} drawn={drawn} className="w-full" />
+    </Link>
   );
 }

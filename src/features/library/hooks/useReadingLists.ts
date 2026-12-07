@@ -2,7 +2,7 @@
  * useReadingLists, useReadingList, useStoryListChoices and useReadingListActions: the reads and
  * changes behind reading lists (bundle GAPS-6; board Library, "Your lists").
  *
- * Who calls them: ReadingListsCard (the Library), ReadingListPage (/library/lists/:listId) and
+ * Who calls them: LibraryBookshelves and LibraryHeader (the Library), ReadingListPage (/library/lists/:listId) and
  * AddToReadingList (the story page).
  * What they call: api/readingLists.ts → my_reading_lists(), reading_list(),
  * story_reading_lists() and the four change functions. Every change refreshes each read that

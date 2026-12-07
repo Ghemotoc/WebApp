@@ -5,11 +5,13 @@
  * site).
  *
  * Who shows it: the router, at /u/:handle/stories.
- * What it shows: the profile's header (ProfileHeader, the same card as the profile), then
- * "Stories by <name>" with Ongoing, Completed and Both (Both first, kept in ?status= so a shared
- * link or the Back button keeps the choice), then one ProfileStoryRow per story, 20 at a time with
- * "Show 20 more". Follow story shows only for someone signed in who isn't the writer, as on the
- * profile. When the profile can't be shown the page says "This profile isn't available".
+ * What it shows (board C05, NEWLOOK-6): the profile's band and tabs ("Stories 7" current), then two
+ * columns from 1024 px: on the left Ongoing, Completed and Both in the small segmented track (Both
+ * by default, kept in ?status= so a shared link or the Back button keeps the choice) with "Newest
+ * update first" at the right, one ProfileStoryRow per story, 20 at a time with "Show 20 more", and
+ * the wide ad slot; on the right "In numbers" and the side box ad slot. Follow shows only for
+ * someone signed in who isn't the writer. When the profile can't be shown the page says "This
+ * profile isn't available".
  * What it calls: useWriterProfile → get_writer_profile(), and useStoryList → browse_stories() with
  * the 'writer' list, which already leaves out what this reader may not see (rating, blocks,
  * moderation) and filters by status in the database.
@@ -20,7 +22,8 @@ import { designsForRow, resolveCoverChoice } from '@/components/covers/automatic
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
-import { SegmentedControl } from '@/components/ui/SegmentedControl';
+import { CompactSegments } from '@/components/ui/CompactSegments';
+import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import { useSession } from '@/features/auth/hooks/useSession';
 import {
   everyLanguage,
@@ -33,8 +36,10 @@ import type { WriterProfile } from '../api/writerProfile';
 import { useWriterProfile } from '../hooks/useWriterProfile';
 import { usePeopleTranslation } from '../registerPeopleTranslations';
 
-import { ProfileHeader } from './ProfileHeader';
+import { ProfileBand } from './ProfileBand';
+import { ProfileStats } from './ProfileStats';
 import { ProfileStoryRow } from './ProfileStoryRow';
+import { ProfileTabs } from './ProfileTabs';
 import { ProfileUnavailable } from './ProfileUnavailable';
 
 /** The three choices the board draws, in its order. */
@@ -123,7 +128,7 @@ function WriterStoryRows({ profile, choice }: WriterStoryRowsProps) {
   const covers = designsForRow(list.stories);
   return (
     <div className="flex flex-col items-center gap-6">
-      <ul className="m-0 w-full list-none p-0">
+      <ul className="m-0 w-full list-none border-t border-border p-0">
         {list.stories.map((story, index) => (
           <ProfileStoryRow
             key={story.slug}
@@ -145,26 +150,59 @@ function WriterStoryRows({ profile, choice }: WriterStoryRowsProps) {
   );
 }
 
-/** "Stories by <name>", the three tabs and the rows. */
+/** The three choices in the small track, with "Newest update first" at the right, and the rows. */
 function WriterStories({ profile }: { profile: WriterProfile }) {
   const { t } = usePeopleTranslation();
   const { choice, choose } = useStatusChoice();
   const options = statusChoices.map((value) => ({ value, label: t(`stories.${value}`) }));
   return (
     <section aria-labelledby="writer-stories-heading" className="flex min-w-0 flex-col gap-4">
-      <h2 id="writer-stories-heading" className="m-0 type-heading">
+      {/* The board draws no heading here (the tab says it); screen readers still get one. */}
+      <h2 id="writer-stories-heading" className="sr-only">
         {t('profile.storiesHeading', { name: profile.displayName })}
       </h2>
-      <SegmentedControl
-        legend={t('stories.statusLegend')}
-        isLegendVisible={false}
-        name="writer-stories-status"
-        options={options}
-        value={choice}
-        onChange={choose}
-      />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <CompactSegments
+          legend={t('stories.statusLegend')}
+          name="writer-stories-status"
+          options={options}
+          value={choice}
+          onChange={choose}
+        />
+        <p className="m-0 type-meta text-ink-muted">{t('stories.order')}</p>
+      </div>
       <WriterStoryRows profile={profile} choice={choice} />
     </section>
+  );
+}
+
+/** The two columns from 1024 px (board C05's `.pcols`: the rest and 480 px, 48 px apart). */
+const columnsClasses =
+  'grid gap-12 pt-8 pb-12 min-[1024px]:grid-cols-[minmax(0,1fr)_480px] min-[1024px]:items-start';
+
+/**
+ * The tab's two columns: the stories and the wide ad, then In numbers and the side box ad.
+ *
+ * @param props.profile - the profile
+ * @returns the columns
+ */
+function StoriesTab({ profile }: { profile: WriterProfile }) {
+  return (
+    <>
+      <ProfileTabs handle={profile.handle} storyCount={profile.counts.stories} current="stories" />
+      <PageContainer className={columnsClasses}>
+        <div className="flex min-w-0 flex-col gap-8">
+          <WriterStories profile={profile} />
+          {/* The wide ad slot under the rows (S1-E12-01), the profile's own placements. */}
+          <PageAdSlot pageKey="profile" position={1} />
+        </div>
+        <div className="flex min-w-0 flex-col gap-6">
+          <ProfileStats profile={profile} />
+          {/* The 300×250 side box under the numbers (board C05). */}
+          <PageAdSlot pageKey="profile" position={2} />
+        </div>
+      </PageContainer>
+    </>
   );
 }
 
@@ -193,10 +231,10 @@ export function ProfileStoriesPage() {
     );
   }
   return (
-    <PageContainer className="tmc-rise flex flex-col gap-12 pt-8 pb-6">
+    <div className="tmc-rise">
       <title>{t('stories.documentTitle', { name: profile.displayName })}</title>
-      <ProfileHeader profile={profile} />
-      {!profile.iBlocked && <WriterStories profile={profile} />}
-    </PageContainer>
+      <ProfileBand profile={profile} />
+      {!profile.iBlocked && <StoriesTab profile={profile} />}
+    </div>
   );
 }

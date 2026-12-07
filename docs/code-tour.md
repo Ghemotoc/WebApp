@@ -516,7 +516,7 @@ the parent's email → /parent-consent/answer#<token> (ParentAnswerPage, signed 
 ```
 /u/:handle (WriterProfilePage → useWriterProfile → get_writer_profile())   src/features/people/
   → can_message(visitor, writer): blocks, age rules, the writer's messages_from
-  → ProfileHeader: "<name> isn't taking messages right now" when it says no, whatever the reason
+  → ProfileBandActions: "<name> isn't taking messages right now" when it says no, whatever the reason
 ```
 
 `can_message()` is the one rule the private messages functions (S1-E9-01 onwards) ask first. Tests: `205` in `supabase/tests/database/`, `e2e/messaging-rules.spec.ts`.
@@ -526,7 +526,7 @@ the parent's email → /parent-consent/answer#<token> (ParentAnswerPage, signed 
 Sending a message, from the profile to the other person's top bar:
 
 ```
-/u/:handle → ProfileHeader "Message" (only when can_message is true) → /messages/:handle
+/u/:handle → ProfileBandActions "Message" (only when can_message is true) → /messages/:handle
 MessagesPage → ChatList (useConversations → my_conversations())          src/features/messages/
             → ChatPanel (useConversation → conversation_with()) + AboutChatPanel
   MessageComposer → send_message(handle, words)
@@ -601,7 +601,7 @@ Tests: `208` in `supabase/tests/database/`, `e2e/message-settings.spec.ts`. The 
 /u/:handle → get_writer_profile() → is_limited (no bio, no join month), library_open
   → ProfileLibrary → browse_stories('reader_library', handle) → "View more" → /u/:readerHandle/library
 AppLayout → PresenceHeartbeat → note_i_am_online() every minute while switched on
-ProfileHeader, ChatHeader, ChatList → useOnlineHandles → who_is_online(handles) → OnlineDot
+ProfileBand, ChatHeader, ChatList → useOnlineHandles → who_is_online(handles) → OnlineDot
 ```
 
 Under-18s start on the most private value of each choice; the database fills the defaults in. Tests: `209` in `supabase/tests/database/`, `e2e/privacy-settings.spec.ts`.
@@ -1728,14 +1728,17 @@ WriterProfilePage → useWriterProfile → api/writerProfile.ts → get_writer_p
   │                  profile_for_handle(): live, look-alike letters match (username_skeleton())
   │                  null when unknown, moderated away, or this person blocks the reader
   │                  profile_story_cards(): published, not moderated, rating_allows()
-  │  ProfileHeader (ProfileAvatar: initials; name; "@handle · Joined"; bio; ProfileStats)
-  │     FollowButton → useFollow → writer_follow_state() / follow_writer(handle, should_follow)
-  │     ProfileStats' "See who follows you" (own profile) → FollowersDialog → my_followers()
-  │  ProfileStories (the shared Shelf of StoryCards, max 20, then "View more")
-  ▼  ProfileSafetyCard: ReportButton (profile, by username) · BlockDialog → set_block()
+  │  ProfileBand (board C04, NEWLOOK-6: ProfileAvatar, the rank and badge marks, the name, the
+  │     headline, "1,284 followers · 7 stories · 43 chapters") with ProfileBandActions:
+  │     FollowButton → useFollow → writer_follow_state() / follow_writer(handle, should_follow),
+  │     Message, Share, ReportButton (profile, by username) · BlockDialog → set_block()
+  │  ProfileTabs: Overview, Stories (/u/<username>/stories), Lists and bookshelves
+  │  ProfileStories (three covers and the reading lists box), ProfileRecentPosts
+  ▼  ProfileStats ("In numbers"; "See who follows you" → FollowersDialog → my_followers()),
+     ProfileLevelsBox (profile_rank(), profile_reader_level())
 ```
 
-Blocks: `blocks` (the blocker's own rows only) and `is_blocked_with()`, which replaced Lane A's stub, so `get_chapter()`, `record_chapter_read()`, `get_story_page()`, the profile and the follow functions all respect a block in both directions. A block ends follows both ways; the blocked person sees "This profile isn't available", never "you are blocked". Follows: `follows_users` and `follows_stories`, written only through `follow_writer()` and `follow_story()` (account gate; a blocked pair silently stays "not following"); the count is public, the list is the writer's only (Q50). The story page shows `FollowButton` twice: on the writer card and as "Follow story" under the title. Settings › "Headline and bio" saves the headline and website with `set_my_headline_and_website()` (C04: one line of at most 80 characters under the name, and an http or https address shown by its host as a `rel="nofollow ugc noopener"` link that opens in a new tab, `ProfileWebsite`) and the bio with `set_my_bio()`; "Blocked accounts" lists `my_blocked_accounts()` with Unblock.
+Blocks: `blocks` (the blocker's own rows only) and `is_blocked_with()`, which replaced Lane A's stub, so `get_chapter()`, `record_chapter_read()`, `get_story_page()`, the profile and the follow functions all respect a block in both directions. A block ends follows both ways; the blocked person sees "This profile isn't available", never "you are blocked". Follows: `follows_users` and `follows_stories`, written only through `follow_writer()` and `follow_story()` (account gate; a blocked pair silently stays "not following"); the count is public, the list is the writer's only (Q50). The story page shows `FollowButton` twice: on the writer card and as "Follow story" under the title. Settings › "Headline and bio" saves the headline and website with `set_my_headline_and_website()` (C04: one line of at most 80 characters under the name, and an http or https address shown by its host (`lib/websiteHost.ts`) as a `rel="nofollow ugc noopener"` link that opens in a new tab, on the profile's band, `ProfileBand`) and the bio with `set_my_bio()`; "Blocked accounts" lists `my_blocked_accounts()` with Unblock.
 
 Genre and tag follows (BOOKS-A06, BOOKS-A09): a genre or tag page shows `TopicFollowBar` under its title (`src/features/discovery/components/`): the shared `FollowButton` ("Follow Fiction", "Follow this tag") writes `topic_follows` only through `set_topic_follow()` (a slug or tag name, never an ID; account gate; only approved tags), and the "#tag" links come from `topic_tags()`, counted only over stories `listed_stories()` lets the reader see. Library's "What you follow" lists them from `my_follows()` (`FollowingSection`). Tests: `407-topic-follows` and `e2e/topic-follows.spec.ts`.
 
@@ -1745,17 +1748,19 @@ Since bundle 3 of the user stories (boards C04 to C06; Robert, 25 Nov 2026, 09:5
 
 ```
 WriterProfilePage
-  │  ProfileHeader: ProfileStats (Following ← useProfileActivity), ProfileShareButton
-  │     (SharingModal with the /u/<username> link, lib/profileShareLink.ts), ProfileFollowersNote
-  │  ProfileStories: up to five rows, Follow story on each, "See every story" → /u/<username>/stories
-  │  ProfileRecentPosts, and in the side column ProfileAlsoOn and the profile_side banner
+  │  ProfileBand: ProfileShareButton (SharingModal with the /u/<username> link,
+  │     lib/profileShareLink.ts); ProfileStats (Following ← useProfileActivity), ProfileFollowersNote
+  │  ProfileStories: three covers, "View 7" → /u/<username>/stories, the reading lists box
+  │  ProfileRecentPosts ("View 128" → Together)
   ▼  useProfileActivity → api/profileActivity.ts → profile_activity(handle, language)
         profile_is_shown_to_caller(): the same answer as get_writer_profile() (blocks, moderation)
         following, public bookshelves, posts the caller may read (forum_post_state_for_caller())
-/u/<username>/bookshelves → ProfileBookshelvesPage → useProfileBookshelves → profile_bookshelves()
-        public bookshelves only, never a private one, as rows of covers (Shelf) with Open
-/u/<username>/stories → ProfileStoriesPage (board C05): ProfileHeader, then Ongoing, Completed
-        and Both (SegmentedControl, kept in ?status=) over ProfileStoryRow rows, 20 at a time
+/u/<username>/bookshelves → ProfileBookshelvesPage (board C06) → useProfileBookshelves →
+        profile_bookshelves(): public lists only, never a private one; lists longer than a
+        bookshelf in words (ProfileReadingLists), the rest as coloured bands (PublicBookshelfBand)
+/u/<username>/stories → ProfileStoriesPage (board C05): ProfileBand and ProfileTabs, then Ongoing,
+        Completed and Both (CompactSegments, kept in ?status=) over ProfileStoryRow rows (cover,
+        title, meta line, blurb, small Follow), 20 at a time, beside In numbers and the side ad
         → useStoryList → browse_stories('writer', handle, completion)
 ```
 
@@ -2403,10 +2408,10 @@ The liquid glass Library board draws "Your lists": lists of stories a reader mak
 - Tables: `reading_lists` (name, owner, `is_public`) and `reading_list_stories` (which stories are in which list). Each has one policy, the owner reading their own rows; every write goes through a function. Migration `…_gaps6_reading_lists.sql`; the enum value `reading_list` is in `…_gaps6_reading_list_enum.sql`.
 - One gate, `reading_list_is_visible()`: the owner's own list, or a public one that moderators haven't taken away and whose owner isn't blocked either way. `reading_list()`, the report form and `browse_stories('reading_list', <id>)` all ask it, so a private list looks the same as no list.
 - A list's stories are a story list like any other: `listed_stories()` finds them through the list's own rows and then applies every reader rule (rating, blocks, moderation, unlisted and private stories), so a 14-year-old never sees a 16+ story in someone's public list and the count on the row matches the page.
-- How a click travels: `ReadingListsCard` on `/library` → `useReadingLists` → `my_reading_lists()`. "New bookshelf" (once "New list") → `NewReadingListForm` → `create_reading_list()` → the list's page, `ReadingListPage` at `/library/lists/:listId` → `reading_list()` and `browse_stories()`. On the story page, `AddToReadingList` (inside `StoryReadingActions`) → `story_reading_lists()` and `set_story_in_reading_list()`.
+- How a click travels: `LibraryBookshelves` on `/library` (one `BookshelfBand` per bookshelf, NEWLOOK-6) → `useReadingLists` → `my_reading_lists()`. "New bookshelf" (once "New list") → `NewReadingListForm` → `create_reading_list()` → the list's page, `ReadingListPage` at `/library/lists/:listId` → `reading_list()` and `browse_stories()`. On the story page, `AddToReadingList` (inside `StoryReadingActions`) → `story_reading_lists()` and `set_story_in_reading_list()`.
 - The owner's tools (`ReadingListOwnerTools`): rename and "Who sees it" (`update_reading_list()`; making a list public needs an active account), "Remove" per story, and "Delete list" with a second click (`delete_reading_list()`; a list an open case holds is only marked deleted).
 - Limits: 3 bookshelves per person and 10 books on each on the free plan (CALM-4, Robert, 20 Nov 2026; settings `reading_lists_max` and `reading_list_stories_max`, both public so the Library and the sheet can say them through `useBookshelfLimits`); a member already over either keeps everything. A name is one line of 1 to 60 characters, used once per person, capitals aside.
-- The look (CALM-4): the interface calls them bookshelves ("raft", "rafturi"). `ReadingListsCard` draws each one with `BookshelfPlaces`: its books, then dashed ghost places up to 10, the first a + to Read named "Find stories for <name>"; its meta line is "7 of 10 books · Only you" or "10 of 10 books · Full", never red; no plank. "Add to a bookshelf" is a `Sheet` with one `BookshelfChoiceRow` per bookshelf ("7 of 10", a + or a tick; a full one shows a lock), "New bookshelf" last and the limit written once at the bottom (`story_reading_lists()` now sends `book_count`).
+- The look (CALM-4): the interface calls them bookshelves ("raft", "rafturi"). On the Library's Shelves tab (board C01, NEWLOOK-6) `BookshelfBand` draws each one as a coloured band of 10 places: its books (`BookshelfBook`) with a 2 px reading line, then "Empty" places (`EmptyPlace`, links to Read), with "6 of 10" and "Rename shelf" over it; with none yet, board C08's "Stories that belong together" and an `EmptyBookshelfBand`. "Add to a bookshelf" (board C03) is a panel under the story page's library button (`BookshelfPopover`, a non-modal dialog that Escape, Close × or a press outside closes) with one `BookshelfChoiceRow` per bookshelf (its colour, "4 of 10", a + or a pressed tick; a full one shows a lock), "New bookshelf" last while there is room, the limits written once and the Library drop-down under them (`story_reading_lists()` now sends `book_count`).
 - Reportable as `reading_list` (CLAUDE.md rule 6): `<ReportButton>` on a public list someone else opens; branches in `reportable_item_owner()`, `reportable_item_summary()`, `case_item_content()` and `notification_item_json()`. Both tables are in Download my data and go with the account.
 - "Notification settings" in "What you follow" (`FollowingSection`) opens `/settings#notifications`.
 - Tests: `supabase/tests/database/328-reading-lists.test.sql`, `src/features/library/lib/readingListAddress.test.ts`, `e2e/reading-lists.spec.ts`.
@@ -2874,20 +2879,20 @@ The app draws no doodles, stickers or hand-drawn icons anywhere (Robert, 7 Nov 2
 
 ## Writer ranks (S1-E8-09; FORUMS-2e)
 
-- Where it lives: `supabase/migrations/…_forums2_e_ranks.sql` (the `writer_rank` enum, `rank_for()`, the `writer_ranks` table, `refresh_writer_rank()` and its triggers, `profile_rank()`); `src/features/forums/lib/writerRanks.ts` (the ladder and the progress bar), `api/writerRanks.ts`, `hooks/useWriterRank.ts`; the components `RankChip`, `ProfileRankChip`, `RankPanel` with `RankLadder` and `RankProgressBar`. A rank is always a text pill, never a sticker (bundle G4).
+- Where it lives: `supabase/migrations/…_forums2_e_ranks.sql` (the `writer_rank` enum, `rank_for()`, the `writer_ranks` table, `refresh_writer_rank()` and its triggers, `profile_rank()`); `src/features/forums/lib/writerRanks.ts` (the ladder and the progress bar), `api/writerRanks.ts`, `hooks/useWriterRank.ts`; the components `RankChip`, `RankProgressBar` (drawn in the profile's `ProfileLevelsBox`, NEWLOOK-6). A rank is always a text pill, never a sticker (bundle G4).
 - The ladder (criterion 2): New writer at the first published chapter, Writer at 5, Storyteller at 15 chapters or 30,000 words, Novelist at 100,000 words. Only published, undeleted chapters of undeleted stories that no moderator hid or removed count; forum posts never do (criterion 1). Nobody can set a rank: there is no `admin_*` function for it.
 - How it stays current: triggers on `chapters` (publish, unpublish, delete, words), `stories` (delete) and `moderated_items` (hide, remove, restore) call `refresh_writer_rank()`, which counts again and saves one row per writer. The row is private to its owner; everyone else reads the rank through `profile_rank(handle)` (rank, chapters, words; null for a blocked reader or a private profile) or a post's `author_rank`, never a user ID.
-- Where it shows: the glass pill above the name on the profile (`ProfileHeader`; G7a, with the reading level beside it) and on every forum post (`ForumPostCard`, criterion 5), the rank card at the top of the profile's side column, and the "new rank" notification row (`NotificationRow`).
+- Where it shows: the mark above the name on the profile's band (`ProfileBand`, NEWLOOK-6) and on every forum post (`ForumPostCard`, criterion 5), the "Writing rank and reading level" box in the profile's side column (`ProfileLevelsBox`), and the "new rank" notification row (`NotificationRow`).
 - Tests: `supabase/tests/database/231-writer-ranks.test.sql`, `src/features/forums/lib/writerRanks.test.ts`, `e2e/writer-ranks.spec.ts`.
 - **The look (G13a):** `ClassResultsForm` shows `CertificateLookPicker` (eight colours and the cover patterns, as radio buttons, with a preview built from `CertificateFrame` and `CertificateSeal`). `issue_class_certificates()` takes the look as a fourth argument, checks it in `certificate_look_from()` and saves it on each certificate (`look_colour`, `look_pattern`); `my_certificates()` and `class_certificates()` return it, so `CertificateSheet` draws the frame and the teacher's page starts from the last look used. Colours and patterns live in `lib/certificateLook.ts`. Tests: `supabase/tests/database/354-certificate-look.test.sql`, `e2e/certificates.spec.ts`.
 - **The crest (G13b):** `CertificateSealChoices` picks the cat or the school's crest and its colours; `CertificateCrestField` uploads the crest (`api/certificateCrest.ts`: an SVG is redrawn as a PNG by `src/features/pictures/lib/svgToPng.ts`, then `storePicture()`, `register_certificate_crest()`, the picture check and `set_class_certificate_crest()`). `issue_class_certificates()` saves the seal, the crest colours and the crest on each certificate; `CertificateSeal` draws the crest once its check passed, the cat until then. Tests: `supabase/tests/database/355-certificate-crest.test.sql`, `e2e/certificates.spec.ts`.
 
 ### Reader levels (G7a)
 
-- Where it lives: `supabase/migrations/…_g7a_reader_levels.sql` (the `reader_level` enum, `profiles.shows_reader_level`, `reader_level_from()`, the internal `reader_level_counts()`, `profile_reader_level()` and `set_shows_reader_level()`); `src/features/people/lib/readerLevels.ts` (the ladder and the progress), `api/readerLevel.ts`, `hooks/useReaderLevel.ts`; the components `ReaderLevelPill`, `ReaderLevelPanel` with `ReaderLevelLadder` and `ReaderLevelProgressBar`.
+- Where it lives: `supabase/migrations/…_g7a_reader_levels.sql` (the `reader_level` enum, `profiles.shows_reader_level`, `reader_level_from()`, the internal `reader_level_counts()`, `profile_reader_level()` and `set_shows_reader_level()`); `src/features/people/lib/readerLevels.ts` (the ladder and the progress), `api/readerLevel.ts`, `hooks/useReaderLevel.ts`; the component `ReaderLevelProgressBar` (in `ProfileLevelsBox`, NEWLOOK-6).
 - The ladder: New reader at the first chapter read, Reader at 50 chapters, Bookworm at 10 stories finished, Story devourer at 40. A chapter counts at 95 per cent (the same mark as the Finished shelf); a story counts when the last chapter of a completed story is read. A writer's own chapters never count. Nothing is stored: the counts are worked out from the private `reading_positions` each time, and only the counts leave the database.
 - Who sees it: the owner always sees their own card (with "Only you can see this" while hidden); everyone else only after Settings › Privacy › "Your reading level" is set to "Show it on my profile", the profile is open to them and the owner hasn't blocked them. It starts hidden for everyone.
-- Where it shows: the pill beside the writing rank above the name (`ProfileHeader`, both are `Badge` marks, CALM-7a) and the Reading level card under the rank card on the profile.
+- Where it shows: the "Writing rank and reading level" box on the profile (`ProfileLevelsBox`, NEWLOOK-6); board C04 draws no reading level mark on the band.
 - Tests: `supabase/tests/database/314-reader-levels.test.sql`, `src/features/people/lib/readerLevels.test.ts`, `e2e/reader-levels.spec.ts`.
 
 ### One journey through the whole epic (S1-E8-QA)
@@ -3079,7 +3084,7 @@ The account gate is the one place minors are held back: while `adults_only` is o
 
 - Ranks are worked out by `refresh_writer_rank()` (FORUMS-2e). Its new last step calls `announce_writer_rank()`, which sends one quiet `rank_reached` notification (category "stories", never an email) only when the new rank is above `profiles.highest_rank_notified`, then raises that mark. New writer, the rank a first chapter gives, is remembered but never announced. A writer who drops a rank and climbs back is not told twice.
 - The bell: `notification_json()` adds `writer_rank` and the writer's own handle; `src/features/notifications/lib/rankReachedText.ts` writes "Your rank: you’re now a Storyteller. Well done." with a link to the profile, and `NotificationIcon` shows the rank's sticker.
-- Story cards: `story_card_json()` adds `writer.rank` through `story_card_writer_rank()`, which leaves it out for classics, for a profile the reader may not open and when the writer blocked the reader. `ListedStoryCard` shows the compact `RankChip`; the story page's writer card (`StorySideColumn`) shows `ProfileRankChip`.
+- Story cards: `story_card_json()` adds `writer.rank` through `story_card_writer_rank()`, which leaves it out for classics, for a profile the reader may not open and when the writer blocked the reader. `ListedStoryCard` shows the compact `RankChip`.
 - Migrations `…_ideas3_a_rank_enums.sql` (the enum value, alone because Postgres can't use a new value in the same transaction) and `…_ideas3_a_ranks.sql`. Tests: `supabase/tests/database/284-rank-notifications.test.sql`, `src/features/notifications/lib/notificationText.test.ts`, `e2e/rank-notifications.spec.ts`.
 
 ## A printable class invite sheet and "Who has replied" (IDEAS-3b)
@@ -3115,7 +3120,7 @@ The account gate is the one place minors are held back: while `adults_only` is o
 
 ## The waiting list (WAITLIST-1)
 
-- Sign-up: while the `waitlist` flag is on, `SignUpPage` passes `isWaitlistOn` to `useSignUpForm`, and `SignUpForm` shows `WaitlistFields` ("write, read or both" and the separate news opt-in). `api/signUp.ts` (`waitlistData()`) sends `waitlist_interest`, `news_emails` and `joins_waitlist` with the sign-up. In the database, `create_profile_from_sign_up()` step 5 calls `join_waitlist_at_sign_up()`: an invite code is used up and the entry starts admitted; without one the entry waits. Everyone who joins while the list is on gets `profiles.founding_member_since` (the founding member badge, `FoundingMemberPill`). News emails are kept only for someone 18 or over (`marketing_email_opt_in`, Q50).
+- Sign-up: while the `waitlist` flag is on, `SignUpPage` passes `isWaitlistOn` to `useSignUpForm`, and `SignUpForm` shows `WaitlistFields` ("write, read or both" and the separate news opt-in). `api/signUp.ts` (`waitlistData()`) sends `waitlist_interest`, `news_emails` and `joins_waitlist` with the sign-up. In the database, `create_profile_from_sign_up()` step 5 calls `join_waitlist_at_sign_up()`: an invite code is used up and the entry starts admitted; without one the entry waits. Everyone who joins while the list is on gets `profiles.founding_member_since` (the Founding member mark on the profile's band, `ProfileBand`). News emails are kept only for someone 18 or over (`marketing_email_opt_in`, Q50).
 - The emails: `server/send-email.ts` (`authEmailKindOf()`) words the confirmation email "You're on the list" when `joins_waitlist` is true. Letting someone in writes a `waitlist_admitted` notification that can't be switched off; `server/notification-emails.ts` sends "You're in" with a link to sign in, never a code.
 - Waiting: `account_state()` returns 'waitlisted' (after the staff check, so a staff account never waits), so `is_active_member()` is false and every write policy refuses. In the app, `WaitlistGate` (inside `AppLayout`) → `useMyWaitlist()` → `my_waitlist()` shows `WaitlistHoldingPage` instead of the page, with `WaitlistProfileSteps`, a three-step optional wizard (`StepWizard`, CALM-9 H08): the answer (`set_my_waitlist_interest()`), the avatar builder (`may_change_own_avatar()` allows 'waitlisted') and favourite genres. Sign-in, legal, help, Contact us, support and Settings stay open.
 - Staff › Waitlist (`/staff/waitlist`, owner and admin, People group): `StaffWaitlistPage` → `useStaffWaitlist()` → `admin_waitlist()` (counts, countries, one page of people; never the user ID or the email). Tick people → `admin_admit_from_waitlist()`; a wave → `admin_admit_waitlist_wave()` (confirmed emails only, oldest first, by answer and country). Both go through `admit_waitlist_entry()`, which sets `admitted_at`, writes the notice and the audit log (`waitlist.admitted`). The dashboard tile counts the people waiting (`staff_dashboard()` step 9).

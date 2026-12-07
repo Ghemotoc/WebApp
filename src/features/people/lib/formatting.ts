@@ -3,7 +3,7 @@
  * short numbers in the stats row, both in the reader's language (DoD: dates, numbers and plurals
  * use locale-aware formatting).
  *
- * Who calls it: ProfileHeader and ProfileStats.
+ * Who calls it: ProfileBand, ProfileAvatar and ProfileStats.
  */
 import { dateLocaleFor } from '@/lib/romania-time';
 

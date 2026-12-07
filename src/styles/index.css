@@ -2828,3 +2828,28 @@ html[data-comment-bar] .tmc-quote-share-bar {
 .tmc-nowbox__actions {
   margin-top: 14px;
 }
+/* "Add to a bookshelf" (NEWLOOK-6; board C03, kit .pop): from 1024 px, 8 px under the library
+   button with its right edge on the button's, 440 px wide. Narrower, wherever the button sits, it
+   rises from the window's foot 16 px in from each side, so it never runs off the screen. */
+.tmc-shelf-pop {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 40;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}
+@media (min-width: 1024px) {
+  .tmc-shelf-pop {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    bottom: auto;
+    left: auto;
+    z-index: 30;
+    width: 440px;
+    max-height: none;
+    overflow-y: visible;
+  }
+}

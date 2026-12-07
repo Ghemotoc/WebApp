@@ -1,10 +1,11 @@
 /**
  * ReadingListOwnerTools: the owner's actions on a bookshelf's page, one row under the name as
- * drawn on board C02: "Find stories", "Rename", who sees it and "Delete bookshelf" (bundle GAPS-6
- * built them as a "Manage bookshelf" card; redrawn as the row for Robert, 25 Nov 2026, 09:50 UTC:
- * no widget missing between the canvas and the live site).
+ * drawn on board C02 (NEWLOOK-6, kit .btn with line icons): "Find stories" (the view's one main
+ * button), "Rename" and "Delete bookshelf" as quiet buttons, then who sees it under the row
+ * (bundle GAPS-6 built them as a "Manage bookshelf" card; a row since 25 Nov 2026).
  *
- * - Find stories: a quiet button to Discover, where "Add to a bookshelf" fills the places.
+ * - Find stories: the raspberry main button with the search icon, to Read, where "Add to a
+ *   bookshelf" fills the places.
  * - Rename: opens the name field with Save under the row; the database's refusal (a name already
  *   used, HTML, too long) is said under the field.
  * - Who sees it: a drop-down in the shared style, "Only you" or "Anyone with the link"; it saves
@@ -17,9 +18,11 @@
  * delete_reading_list().
  */
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
 import { Select } from '@/components/ui/Select';
 import { TextInput } from '@/components/ui/TextInput';
@@ -84,7 +87,7 @@ function RenameForm({ list }: { list: ReadingListDetails }) {
   );
 }
 
-/** "Who sees it": Only you, or Anyone with the link. The hint is the note under the books. */
+/** "Who sees it": Only you, or Anyone with the link, with what a public bookshelf shows. */
 function AudienceChoice({ list }: { list: ReadingListDetails }) {
   const { t } = useLibraryTranslation();
   const { changeList } = useReadingListActions();
@@ -114,6 +117,9 @@ function AudienceChoice({ list }: { list: ReadingListDetails }) {
         onChange={choose}
         descriptionId="reading-list-audience-hint"
       />
+      <p id="reading-list-audience-hint" className="m-0 type-meta text-ink-muted">
+        {t('lists.page.audienceHint')}
+      </p>
       <div aria-live="polite">
         {errorMessage !== null && <Notice tone="error">{errorMessage}</Notice>}
       </div>
@@ -131,7 +137,10 @@ export function ReadingListOwnerTools({ list }: { list: ReadingListDetails }) {
   const { t } = useLibraryTranslation();
   const navigate = useNavigate();
   const { deleteList } = useReadingListActions();
-  const [isRenaming, setIsRenaming] = useState(false);
+  // The Library's "Rename shelf" links here with #rename, so the name field opens at once
+  // (board C01, NEWLOOK-6).
+  const { hash } = useLocation();
+  const [isRenaming, setIsRenaming] = useState(hash === '#rename');
 
   /** Deletes the bookshelf, then goes back to the Library, where it is gone from the rows. */
   async function deleteThenLeave(): Promise<null> {
@@ -142,25 +151,23 @@ export function ReadingListOwnerTools({ list }: { list: ReadingListDetails }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
-        <Link
-          to="/discover"
-          className="inline-flex h-11 items-center rounded-full button-glass px-4 type-body font-semibold no-underline"
-        >
+      <div className="flex flex-wrap items-start gap-3">
+        <Link to="/discover" className={buttonClassName({ variant: 'primary' })}>
+          <ActionIcon name="search" size={16} />
           {t('lists.page.discover')}
         </Link>
         <Button
-          variant="text"
+          variant="secondary"
           aria-expanded={isRenaming}
           aria-controls={isRenaming ? 'reading-list-rename' : undefined}
           onClick={() => setIsRenaming((open) => !open)}
         >
+          <ActionIcon name="pen" size={16} />
           {t('lists.page.rename')}
         </Button>
-        <AudienceChoice list={list} />
         <TwoStepDelete
           buttonLabel={t('lists.page.delete')}
-          buttonVariant="text"
+          buttonIcon={<ActionIcon name="bin" size={16} />}
           question={t('lists.page.deleteQuestion', { name: list.name })}
           yesLabel={t('lists.page.deleteYes')}
           keepLabel={t('lists.page.deleteKeep')}
@@ -169,6 +176,7 @@ export function ReadingListOwnerTools({ list }: { list: ReadingListDetails }) {
         />
       </div>
       {isRenaming && <RenameForm list={list} />}
+      <AudienceChoice list={list} />
     </div>
   );
 }

@@ -12,7 +12,7 @@
  * optional 14 px line icon 6 px before the words. It tells, never does, so it has no focus; the
  * `title` gives the hover explanation, and `hiddenPrefix` gives screen readers the same meaning
  * ("Writing rank:"), because a hover title alone is not read reliably.
- * Who uses it: RankChip (forums) and ReaderLevelPill (people). It calls nothing.
+ * Who uses it: RankChip (forums). It calls nothing.
  */
 import type { ReactNode } from 'react';
 

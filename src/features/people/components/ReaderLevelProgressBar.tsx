@@ -3,7 +3,7 @@
  * Story devourer" (bundle G7a; the Profile board, under the reading ladder). The same bar as the
  * writing rank's: 8 px on the tint, the words in 13 px. A Story devourer gets "<name> has reached
  * the top reading level." instead. Numbers use the reader's locale (DoD, internationalisation).
- * Who uses it: ReaderLevelPanel. What it calls: progressToNextReaderLevel() in ../lib/readerLevels.
+ * Who uses it: ProfileLevelsBox on the profile (board C04, NEWLOOK-6). What it calls: progressToNextReaderLevel() in ../lib/readerLevels.
  */
 import type { ProfileReaderLevel } from '../api/readerLevel';
 import { progressToNextReaderLevel } from '../lib/readerLevels';
@@ -45,9 +45,9 @@ export function ReaderLevelProgressBar({ reading, name }: ReaderLevelProgressBar
         aria-valuenow={percent}
         aria-valuemin={0}
         aria-valuemax={100}
-        className="h-2 overflow-hidden rounded-full bg-tint"
+        className="h-2 overflow-hidden rounded-full bg-hairline"
       >
-        <div className="h-full rounded-full bg-heading" style={{ width: `${percent}%` }} />
+        <div className="h-full rounded-full bg-plum-to" style={{ width: `${percent}%` }} />
       </div>
       <p className="m-0 type-meta text-ink-muted">
         {t(wordsKey, {

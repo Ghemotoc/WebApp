@@ -50,7 +50,8 @@
     "body": "Report this profile and a moderator will read it. Blocking is instant and the other person isn’t told.",
     "block": "Block {{name}}",
     "unblock": "Unblock {{name}}",
-    "unblockFailed": "We couldn’t unblock them. Try again."
+    "unblockFailed": "We couldn’t unblock them. Try again.",
+    "blockShort": "Block"
   },
   "blockDialog": {
     "eyebrow": "Block",
@@ -76,7 +77,8 @@
     "followNamed": "Follow {{name}}",
     "followingNamed": "Following {{name}}",
     "followTag": "Follow this tag",
-    "followingTag": "Following this tag"
+    "followingTag": "Following this tag",
+    "storyWord": "story"
   },
   "followers": {
     "eyebrow": "Only you see this",
@@ -169,10 +171,17 @@
   },
   "bookshelves": {
     "documentTitle": "Bookshelves of {{name}} · {{productName}}",
-    "open": "Open",
-    "openLabel": "Open the bookshelf {{name}}",
     "none": "{{name}} has no public bookshelf yet.",
-    "loadFailed": "We couldn’t load the bookshelves. Check your connection and try again."
+    "loadFailed": "We couldn’t load the bookshelves. Check your connection and try again.",
+    "readingLists": "Reading lists",
+    "publicHeading": "Public bookshelves",
+    "books_one": "{{count}} book",
+    "books_few": "{{count}} books",
+    "books_other": "{{count}} books",
+    "stories_one": "{{count}} story",
+    "stories_few": "{{count}} stories",
+    "stories_other": "{{count}} stories",
+    "note": "History and likes are never shown here."
   },
   "stories": {
     "documentTitle": "Stories by {{name}} · {{productName}}",
@@ -184,6 +193,51 @@
     "noneCompleted": "{{name}} has no completed story yet.",
     "loadMore": "Show {{count}} more",
     "loadingMore": "Loading…",
-    "loadFailed": "We couldn’t load the stories. Check your connection and try again."
+    "loadFailed": "We couldn’t load the stories. Check your connection and try again.",
+    "order": "Newest update first",
+    "reads_one": "{{shown}} read",
+    "reads_few": "{{shown}} reads",
+    "reads_other": "{{shown}} reads",
+    "chapterOut": "chapter {{number}} out {{when}}"
+  },
+  "band": {
+    "joined": "joined {{date}}",
+    "online": "Online",
+    "followers_one": "{{shown}} follower",
+    "followers_few": "{{shown}} followers",
+    "followers_other": "{{shown}} followers",
+    "stories_one": "{{shown}} story",
+    "stories_few": "{{shown}} stories",
+    "stories_other": "{{shown}} stories",
+    "chapters_one": "{{shown}} chapter",
+    "chapters_few": "{{shown}} chapters",
+    "chapters_other": "{{shown}} chapters"
+  },
+  "levels": {
+    "heading": "Writing rank and reading level",
+    "place": "{{name}} · {{place}} of {{total}}",
+    "shownBecause": "Shown because {{name}} turned it on."
+  },
+  "numbers": {
+    "heading": "In numbers"
+  },
+  "overview": {
+    "stories": "Stories",
+    "view": "View {{shown}}",
+    "viewStoriesLabel_one": "View {{shown}} story",
+    "viewStoriesLabel_few": "View {{shown}} stories",
+    "viewStoriesLabel_other": "View {{shown}} stories",
+    "viewPostsLabel_one": "View {{shown}} post in Together",
+    "viewPostsLabel_few": "View {{shown}} posts in Together",
+    "viewPostsLabel_other": "View {{shown}} posts in Together",
+    "readingLists_one": "{{count}} reading list",
+    "readingLists_few": "{{count}} reading lists",
+    "readingLists_other": "{{count}} reading lists"
+  },
+  "tabs": {
+    "label": "Profile",
+    "overview": "Overview",
+    "stories": "Stories {{shown}}",
+    "lists": "Lists and bookshelves"
   }
 }

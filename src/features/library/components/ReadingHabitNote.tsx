@@ -5,13 +5,13 @@
  *
  * - Off (the start): the heading "Keep a private reading streak", a short line on what it does
  *   and "Turn it on". Nothing is counted until then.
- * - On: "Reading days", the line that only the reader sees it, the last seven days as bars
- *   (ReadingDaysChart), today's line ("Done · Minutes read today: 20 of 20 · Today's target
- *   reached") and the plan ("Target: 20 minutes a day. Reminder at 19:30.") with "Change in
- *   Settings", which opens Settings › Reading. The target, the reminder and "Turn off and delete
- *   the minutes" live there since READSET-1.
+ * - On (board C01 of the website new look, NEWLOOK-6): a bordered box with "Reading days" and
+ *   "Change target" at the top right (Settings › Reading, where the target, the reminder and
+ *   "Turn off and delete the minutes" live since READSET-1), the last seven days as bars
+ *   (ReadingDaysChart), today's line ("Done · 20 of 20 minutes today") and the line that only the
+ *   reader sees it, which keeps how long the minutes are kept (docs/board-fixes.md).
  * Only the reader sees it: it is never a public badge (criterion 1). No advert sits beside it.
- * Who uses it: LibraryPage, beside OfflineReadingNote. What it calls: useReadingHabit
+ * Who uses it: LibraryPage, beside the reading goal on the Shelves tab. What it calls: useReadingHabit
  * (my_reading_habit() and start_reading_habit()) and ReadingDaysChart.
  */
 import { Link } from 'react-router';
@@ -38,32 +38,7 @@ function useTodayFacts(habit: ReadingHabit): MetaFact[] {
   }
   const minutesLine = t('habit.todayOf', { minutes: habit.minutesToday, target: habit.target });
   if (habit.minutesToday < habit.target) return [{ text: minutesLine }];
-  return [
-    { text: t('habit.done'), kind: 'state' },
-    { text: minutesLine },
-    { text: t('habit.targetReached') },
-  ];
-}
-
-/** The plan in words, with the way to change it: "Target: 20 minutes a day. Reminder at 19:30." */
-function PlanLine({ habit }: { habit: ReadingHabit }) {
-  const { t } = useLibraryTranslation();
-  const target =
-    habit.target === null
-      ? t('habit.planNoTarget')
-      : t('habit.planTarget', { count: habit.target });
-  // The reminder is named only while it is on and has a time.
-  const hasReminder = habit.remindersOn && habit.reminderTime !== null;
-  const reminder = hasReminder ? ` ${t('habit.planReminder', { time: habit.reminderTime })}` : '';
-  return (
-    <p className="m-0 type-meta text-ink-muted">
-      {target}
-      {reminder}{' '}
-      <Link to="/settings#reading-days" className="text-link underline">
-        {t('habit.changeInSettings')}
-      </Link>
-    </p>
-  );
+  return [{ text: t('habit.done'), kind: 'state' }, { text: minutesLine }];
 }
 
 /** The note's body while the streak is on. */
@@ -72,11 +47,10 @@ function HabitOn({ habit }: { habit: ReadingHabit }) {
   const todayFacts = useTodayFacts(habit);
   return (
     <>
-      <p className="m-0 type-body text-ink-muted">{t('habit.privateNote')}</p>
       <ReadingDaysChart days={habit.lastSevenDays} target={habit.target} />
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-1">
         <MetaLine facts={todayFacts} />
-        <PlanLine habit={habit} />
+        <p className="m-0 type-meta text-ink-muted">{t('habit.privateNote')}</p>
       </div>
     </>
   );
@@ -115,11 +89,21 @@ export function ReadingHabitNote() {
     <section
       id="reading-days"
       aria-labelledby="reading-days-heading"
-      className="flex min-w-0 flex-col items-start gap-4"
+      className="flex min-w-0 flex-col items-stretch gap-3 rounded-card border border-hairline bg-paper p-6"
     >
-      <h2 id="reading-days-heading" className="m-0 type-heading">
-        {heading}
-      </h2>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h2 id="reading-days-heading" className="m-0 type-subheading">
+          {heading}
+        </h2>
+        {habit !== null && (
+          <Link
+            to="/settings#reading-days"
+            className="type-meta font-semibold text-link no-underline hover:underline"
+          >
+            {t('habit.changeTarget')}
+          </Link>
+        )}
+      </div>
       {habit === null ? <HabitOff start={readingHabit.start} /> : <HabitOn habit={habit} />}
     </section>
   );

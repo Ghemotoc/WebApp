@@ -2,7 +2,7 @@
  * websiteHost: the short form of a profile's website the page shows ("inkwolf.ro"), as board
  * C04-Profile draws it (C04).
  *
- * Who calls it: ProfileWebsite. What it calls: the browser's URL parser only.
+ * Who calls it: ProfileBand (the band's meta line, NEWLOOK-6). What it calls: the browser's URL parser only.
  */
 
 /**

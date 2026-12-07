@@ -51,7 +51,8 @@ export interface ReportButtonProps {
 }
 
 /** The looks of the button (bundle G8c; flaggedText from board B01, bundle 2). */
-export type ReportButtonLook = 'text' | 'flaggedText' | 'pill' | 'icon' | 'meta' | 'quiet';
+export type ReportButtonLook =
+  'text' | 'flaggedText' | 'pill' | 'icon' | 'meta' | 'quiet' | 'onCard';
 
 /** The Button variant and extra classes for each look. */
 const lookStyles: Record<ReportButtonLook, { variant: 'text' | 'secondary'; className: string }> = {
@@ -63,6 +64,11 @@ const lookStyles: Record<ReportButtonLook, { variant: 'text' | 'secondary'; clas
   meta: { variant: 'text', className: 'hit-target h-6 type-meta font-normal text-ink-muted' },
   // NEWLOOK-5b, board B02 `.rbar`: the 44 px quiet button with the word only.
   quiet: { variant: 'secondary', className: 'shrink-0' },
+  // NEWLOOK-6, board C04 `.plinks`: the same small word in the band's own text colour.
+  onCard: {
+    variant: 'text',
+    className: 'hit-target h-6 type-meta font-normal text-on-card hover:text-on-card',
+  },
 };
 
 /** The looks that draw the flag before the word (or alone, for the icon). */
