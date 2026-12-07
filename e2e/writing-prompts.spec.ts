@@ -110,7 +110,8 @@ test.describe('the prompt of the week (GAPS-12c)', () => {
     // The rating and the AI answer sit on the last step (NEWLOOK-7a, board D02).
     await goToLastNewStoryStep(page);
     await page.getByRole('radio', { name: 'Toate vârstele', exact: true }).click();
-    await page.getByRole('radio', { name: 'Fără AI', exact: true }).click();
+    // Board D07: "Did you use AI?" is a drop-down row (NEWLOOK-7a).
+    await page.getByRole('combobox', { name: /Ai folosit AI\?/ }).selectOption('no_ai');
     await page.getByRole('button', { name: 'Creează și scrie primul capitol' }).click();
     await expect(page).toHaveURL(/\/write\/s\/[a-z0-9-]+\/c\/[a-z0-9]{8}$/);
     // The story remembers its prompt, and the hub counts its writer.

@@ -83,7 +83,7 @@ test.describe('story status, settings and deletion (S1-E3-05)', () => {
       page.getByText('Existing comments are hidden and nobody can add new ones.'),
     ).toBeVisible();
     await page.getByRole('button', { name: 'Save changes' }).click();
-    await expect(page.getByText('Saved.')).toBeVisible();
+    await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
     expect(
       runSql(
         `select completion_status || ' ' || comments_enabled from public.stories where id = '${storyId}'`,
@@ -141,7 +141,10 @@ test.describe('story status, settings and deletion (S1-E3-05)', () => {
     // Board D12: the dialog says what goes and asks for the title before it deletes.
     const dialog = page.getByRole('dialog', { name: 'Delete Stația meteo?' });
     await expect(dialog.getByText(/waits 30 days in Recently deleted, with Undo/)).toBeVisible();
-    await expect(dialog.getByText(/go with it\.$/)).toBeVisible();
+    // This story has no chapters, so the dialog says nothing else goes with it.
+    await expect(
+      dialog.getByText('It has no chapters yet, so nothing else goes with it.'),
+    ).toBeVisible();
     await dialog.getByRole('button', { name: 'Delete the story' }).click();
     await expect(dialog.getByText('The title doesn’t match yet.', { exact: false })).toBeVisible();
     await expect(dialog.getByLabel('Type the title to delete it')).toBeFocused();

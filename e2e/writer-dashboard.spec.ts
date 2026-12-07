@@ -176,7 +176,8 @@ test.describe('The writer dashboard', () => {
     // Board D01 (user story 5.1): the figures open on the last 30 days.
     const period = page.getByRole('group', { name: 'Time period' });
     await expect(period.getByRole('radio', { name: 'Last 30 days' })).toBeChecked();
-    await period.getByText('All time', { exact: true }).click();
+    // Each segment's radio lies over it (CompactSegments, NEWLOOK-7a), so the radio is pressed.
+    await period.getByRole('radio', { name: 'All time' }).click();
     await expect(period.getByRole('radio', { name: 'All time' })).toBeChecked();
     await expect(tileValue(page, 'Reads')).toContainText('12');
     const waiting = page.getByRole('region', { name: 'Not published yet' });
@@ -231,7 +232,10 @@ test.describe('The writer dashboard', () => {
     ).toBeAttached();
     // Board D01: a shorter range switches to one point a day.
     const followers = page.getByRole('region', { name: 'Followers over time' });
-    await followers.getByRole('group', { name: 'Time range' }).getByText('7 days').click();
+    await followers
+      .getByRole('group', { name: 'Time range' })
+      .getByRole('radio', { name: '7 days' })
+      .click();
     await expect(page.getByRole('img', { name: 'Followers over time, last 7 days' })).toBeVisible();
     const days = page.getByRole('table', { name: 'Followers at the end of each day, last 7 days' });
     await expect(days.getByRole('row')).toHaveCount(8);
@@ -241,7 +245,10 @@ test.describe('The writer dashboard', () => {
     await page.keyboard.press('End');
     await expect(weekPlot.locator('b')).toHaveText('5 followers');
     // "Table" swaps the drawing for the table itself.
-    await followers.getByRole('group', { name: 'Show as' }).getByText('Table').click();
+    await followers
+      .getByRole('group', { name: 'Show as' })
+      .getByRole('radio', { name: 'Table' })
+      .click();
     await expect(days).toBeVisible();
     await expect(followers.getByRole('img')).toHaveCount(0);
     await page.context().close();

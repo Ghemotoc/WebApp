@@ -299,7 +299,7 @@ test.describe('share a passage or a picture (S1-E4-11)', () => {
     await expect(pictureSwitch).toHaveAttribute('aria-checked', 'true');
     await pictureSwitch.click();
     await writer.getByRole('button', { name: 'Save changes' }).click();
-    await expect(writer.getByText('Saved.')).toBeVisible();
+    await expect(writer.getByText('Saved.', { exact: true })).toBeVisible();
     expect(
       runSql(
         `select picture_sharing_enabled from public.stories where slug = '${storySlug}';`,

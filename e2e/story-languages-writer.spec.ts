@@ -173,7 +173,7 @@ test.describe('the writer adds and translates a language (TRANSLATE-1c)', () => 
     await expect(page).toHaveURL(`/write/s/${editionSlug}/translate`);
     await page.getByLabel('Title in English', { exact: true }).fill('The Weather Hut');
     await page.getByRole('button', { name: 'Save', exact: true }).click();
-    await expect(page.getByText('Saved.')).toBeVisible();
+    await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { level: 1, name: 'The Weather Hut' })).toBeVisible();
 
     // Removing asks first, then goes back to the story's languages: one row left.

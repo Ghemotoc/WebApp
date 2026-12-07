@@ -158,7 +158,7 @@ test.describe('epic check S1-E12 (S1-E12-QA)', () => {
     await writer.getByRole('combobox', { name: 'Genres' }).fill('Erotica');
     await expect(writer.getByRole('button', { name: 'Remove Erotica' })).toBeVisible();
     await writer.getByRole('button', { name: 'Save changes' }).click();
-    await expect(writer.getByText('Saved.')).toBeVisible();
+    await expect(writer.getByText('Saved.', { exact: true })).toBeVisible();
     await writer.context().close();
 
     // Step 3: the adult now sees our own ad there, and Google is never asked.

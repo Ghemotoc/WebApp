@@ -84,6 +84,17 @@ function OpenRowLinks({ slug, title }: { slug: string; title: string }) {
 }
 
 /**
+ * Whether one of the story's live chapters is out (board D01: a story with none offers its first
+ * chapter instead of "Open").
+ *
+ * @param story - the writer's story with its live chapters
+ * @returns true when a live chapter is published
+ */
+function hasPublishedChapter(story: MyStory): boolean {
+  return story.chapters.some((chapter) => chapter.status === 'published');
+}
+
+/**
  * The row's right side: the open row's links, "Open" on a closed one, or "Write chapter one".
  *
  * @param props - the story, whether it is open and the toggle
@@ -102,8 +113,9 @@ function RowAction({
 }) {
   const { t } = useTranslation('writing');
   // Step 1: nothing out yet: the writer's next step is the first chapter (board D01, "Room 12"),
-  // or the draft already started.
-  if (story.firstPublishedAt === null) {
+  // or the draft already started. Read from the live chapters, not first_published_at: that stamp
+  // stays after every chapter is deleted, and such a story starts again from chapter one.
+  if (!hasPublishedChapter(story)) {
     const started = story.chapters.at(-1);
     if (started !== undefined) {
       return (
@@ -161,7 +173,7 @@ export function WriterStoryRow({
   });
   const titleId = `story-${story.id}-title`;
   const tableId = `story-${story.id}-numbers`;
-  const showsTable = isOpen && story.firstPublishedAt !== null && chapterNumbers.length > 0;
+  const showsTable = isOpen && hasPublishedChapter(story) && chapterNumbers.length > 0;
   return (
     <article aria-labelledby={titleId} className="flex gap-5 border-t border-border py-4">
       <RowCover story={story} cover={cover} />

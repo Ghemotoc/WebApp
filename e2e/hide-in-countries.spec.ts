@@ -87,7 +87,7 @@ test.describe('hide a story in chosen countries (COUNTRY-1)', () => {
       'true',
     );
     await page.getByRole('button', { name: 'Save changes' }).click();
-    await expect(page.getByText('Saved.')).toBeVisible();
+    await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
     await page.context().close();
   });
 

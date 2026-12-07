@@ -253,7 +253,7 @@ test.describe('readers to writers (IDEAS-1 part c)', () => {
     await expect(colour).toHaveValue('default');
     await colour.selectOption('sage');
     await settings.getByRole('button', { name: 'Save changes' }).click();
-    await expect(settings.getByText('Saved.')).toBeVisible();
+    await expect(settings.getByText('Saved.', { exact: true })).toBeVisible();
     expect(
       runSql(`select card_colour from public.stories where slug = '${storySlug}';`).trim(),
     ).toBe('sage');

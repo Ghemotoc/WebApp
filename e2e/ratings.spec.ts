@@ -93,11 +93,11 @@ test.describe('ratings and labels (S1-E3-06)', () => {
       .fill('Violență în familie, povestită din perspectiva unui copil.');
     await page.getByRole('checkbox', { name: 'Fan fiction' }).check();
 
-    // The preview shows the pills before saving; the database holds them after (board D01's row
-    // for a story with nothing out names no rating).
+    // The preview's meta line names the rating before saving (boards D16 and D02 draw category,
+    // genres, language and rating, no labels); the database holds the labels after (board D01's
+    // row for a story with nothing out names no rating).
     const preview = page.getByRole('complementary');
     await expect(preview.getByText('16+', { exact: true })).toBeVisible();
-    await expect(preview.getByText('Fan fiction', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Create and write chapter one' }).click();
     // The editor opens on chapter one (S1-E3-02a); the row is on Writing.
     await expect(page).toHaveURL(/\/c\/[a-z0-9]{8}$/);
@@ -152,7 +152,7 @@ test.describe('ratings and labels (S1-E3-06)', () => {
       .getByRole('combobox', { name: /Did you use AI\?/ })
       .selectOption('partly_ai_written');
     await page.getByRole('button', { name: 'Save changes' }).click();
-    await expect(page.getByText('Saved.')).toBeVisible();
+    await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
 
     await page.goto(`/s/${slug}`);
     await expect(page.getByText('18+ · hidden from readers under 18')).toBeVisible();
