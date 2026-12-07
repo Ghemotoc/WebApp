@@ -420,7 +420,8 @@ test.describe('Manage chapters (S1-E3-04)', () => {
     // Marking chapter 2 as the last one says so on its row (CALM-6).
     runSql(`update public.chapters set is_last = true where code = 'mgpub002';`);
     await page.reload();
-    expect(await metaLine(chapterRows(page).nth(1))).toContain('the last chapter');
+    // Polled: right after the reload the rows aren't drawn yet, and a single read finds none.
+    await expect.poll(() => metaLine(chapterRows(page).nth(1))).toContain('the last chapter');
     // The title stands alone; its number, which follows the reading order, has its own column.
     const secondRow = chapterRows(page).nth(1);
     await expect(
