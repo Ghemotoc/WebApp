@@ -209,7 +209,7 @@
     "coverLink": "{{title}}, {{penName}}",
     "filled": "{{filled}} of {{count}}",
     "rename": "Rename shelf",
-    "renameLabel": "Rename {{name}}",
+    "renameLabel": "Rename shelf: {{name}}",
     "emptyPlace": "Empty place: find stories for {{name}}",
     "slotEmpty": "Empty",
     "shelvesLine": "{{filled}} of {{shelves}} bookshelves · free members keep {{shelves}} bookshelves of {{books}} books. A bookshelf stays private until you make it public."

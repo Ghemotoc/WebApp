@@ -59,6 +59,7 @@ function BandHeading({ list, places }: { list: ReadingList; places: number }) {
       </span>
       <Link
         to={`${readingListAddress(list.id)}#rename`}
+        // The name starts with the visible words, so speech users can say "Rename shelf" (WCAG 2.5.3).
         aria-label={t('lists.renameLabel', { name: list.name })}
         className="ml-auto type-meta font-semibold text-link no-underline hover:underline"
       >

@@ -209,7 +209,7 @@
     "coverLink": "{{title}}, {{penName}}",
     "filled": "{{filled}} din {{count}}",
     "rename": "Redenumește raftul",
-    "renameLabel": "Redenumește {{name}}",
+    "renameLabel": "Redenumește raftul: {{name}}",
     "emptyPlace": "Loc gol: găsește povești pentru {{name}}",
     "slotEmpty": "Gol",
     "shelvesLine": "{{filled}} din {{shelves}} rafturi · membrii gratuiți păstrează {{shelves}} rafturi de câte {{books}} cărți. Un raft rămâne privat până îl faci public."
