@@ -244,14 +244,13 @@ test.describe('Manage chapters (S1-E3-04)', () => {
     ).toBeVisible();
     const rows = chapterRows(page);
     await expect(rows).toHaveCount(5);
-    expect(await metaLine(rows.nth(0))).toMatch(/^Published · \d+ \w+ · 228 words$/);
+    // Board D03 (NEWLOOK-7a): a row says the state and when; the words left the row.
+    expect(await metaLine(rows.nth(0))).toMatch(/^Published · \d+ \w+$/);
     // The state is the bold first fact (MetaLine), so the word, not a colour, says it.
     await expect(rows.nth(0).locator('.meta-line > li').first()).toHaveClass(/font-semibold/);
     expect(await metaLine(rows.nth(1))).toMatch(/readers see “Edited on \d+ \w+”/);
-    expect(await metaLine(rows.nth(2))).toMatch(/^Draft · saved \d+ \w+ · 228 words$/);
-    expect(await metaLine(rows.nth(3))).toMatch(
-      /^Scheduled · goes live .*, local time · 228 words$/,
-    );
+    expect(await metaLine(rows.nth(2))).toMatch(/^Draft · saved \d+ \w+$/);
+    expect(await metaLine(rows.nth(3))).toMatch(/^Scheduled · goes live .*, local time$/);
     expect(await metaLine(rows.nth(4))).toContain(
       'readers can’t open it · comments hidden but kept',
     );
