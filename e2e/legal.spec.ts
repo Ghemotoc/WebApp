@@ -4,8 +4,8 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request (the local Supabase is started first).
  * What it proves:
  * - a signed-out visitor reaches the terms, privacy notice and guidelines from the footer, in
- *   Romanian (the draft translation, said so) and in English, with the draft status and the
- *   version history, and no drafting notes (AUDIT-1);
+ *   Romanian and in English, with no "Draft" label, version history or drafting notes (AUDIT-1;
+ *   Robert, 9 Dec 2026);
  * - after a new important version of the terms, adult_writer sees "We've updated our Terms", can
  *   still read, accepts, and the notice goes;
  * - axe finds no serious issue and nothing scrolls sideways at 390, 768 and 1440 px.
@@ -20,7 +20,7 @@ import { checkScreen, everyView } from './support/accessibility';
 import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser } from './support/personas';
 
-test('a signed-out visitor opens the terms from the footer, in Romanian, marked as a draft', async ({
+test('a signed-out visitor opens the terms from the footer, in Romanian, with no draft label', async ({
   page,
 }) => {
   await page.goto('/');
@@ -33,13 +33,12 @@ test('a signed-out visitor opens the terms from the footer, in Romanian, marked 
   await expect(
     page.getByRole('heading', { level: 2, name: 'Termeni de utilizare' }),
   ).toHaveAttribute('lang', 'ro');
-  await expect(
-    page.getByText('Ciornă: un avocat român o verifică înainte de lansare'),
-  ).toBeVisible();
-  await expect(page.getByText(/Traducerea în română este o ciornă/)).toBeVisible();
+  await expect(page.getByText('Versiunea', { exact: false }).first()).toBeVisible();
+  // Robert, 9 Dec 2026: nothing public says "draft" (ciornă), and there is no version history.
+  await expect(page.getByText(/ciornă/i)).toHaveCount(0);
   // AUDIT-1: the "after the test" drafting labels no longer show to readers.
   await expect(page.getByText('După testul cu invitație')).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'Istoricul versiunilor' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Istoricul versiunilor' })).toHaveCount(0);
 });
 
 /**

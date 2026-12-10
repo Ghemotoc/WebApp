@@ -74,16 +74,15 @@ function openLegalCentre(path: string, language: 'ro' | 'en' = 'en') {
 describe('LegalCentrePage', () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it('shows the terms with their sections, the draft status, the version history and the questions', () => {
+  it('shows the terms with their sections, the version line and the questions, and no draft label or version history', () => {
     loadedVersions([version('en'), version('ro')]);
     openLegalCentre('/legal/terms');
     expect(screen.getByRole('heading', { level: 2, name: 'Terms of use' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: '1. Who can join' })).toBeInTheDocument();
-    expect(
-      screen.getByText('Draft: a Romanian lawyer reviews this before launch'),
-    ).toBeInTheDocument();
     expect(screen.getByText('In Romanian and English')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Version history' })).toBeInTheDocument();
+    // Robert, 9 Dec 2026: nothing public says "draft", and the version history is gone.
+    expect(screen.queryByText(/Draft/)).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Version history' })).not.toBeInTheDocument();
     // Bundle 10 (board J08): every document has the side column's ways to ask or report.
     expect(screen.getByRole('link', { name: 'Write to us' })).toHaveAttribute('href', '/contact');
     expect(screen.getByRole('link', { name: 'the report form' })).toHaveAttribute(
@@ -115,12 +114,12 @@ describe('LegalCentrePage', () => {
     expect(screen.getByText(/The agreement with/).textContent).not.toContain('{{productName}}');
   });
 
-  it('shows the Romanian draft in Romanian, says it is an unchecked translation and marks its language', () => {
+  it('shows the Romanian text in Romanian, marks its language and calls it no draft', () => {
     loadedVersions([version('en'), version('ro')]);
     openLegalCentre('/legal/terms', 'ro');
     const title = screen.getByRole('heading', { level: 2, name: 'Termeni de utilizare' });
     expect(title).toHaveAttribute('lang', 'ro');
-    expect(screen.getByText(/nu a fost verificată de un avocat/)).toBeInTheDocument();
+    expect(screen.queryByText(/ciornă/i)).not.toBeInTheDocument();
   });
 
   it('shows the English text, and says so, when there is no text in the reader’s language', () => {

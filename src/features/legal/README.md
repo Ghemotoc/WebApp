@@ -4,7 +4,7 @@ The Legal centre (screen 7.2) and the "We've updated our Terms" notice. Built by
 
 - `components/LegalCentrePage.tsx`: the page at `/legal/:documentSlug` (`/legal` opens the terms): the board's header, the row of documents and the chosen document.
 - `components/LegalDocumentNav.tsx`: the row of documents. Links with their own addresses, not tabs, so sign-up, Settings and the footer can link to one document.
-- `components/LegalDocumentView.tsx`: one document: title, introduction, status pills (draft, version, date, languages), notes, the document's "In short", the section cards and the version history.
+- `components/LegalDocumentView.tsx`: one document: title, introduction, status line (version, date, languages), the English-fallback note, the document's "In short" and the section cards. No draft label or version history shows (Robert, 9 Dec 2026).
 - `components/LegalSectionCard.tsx`: one numbered section: "In short", then the full text in a dashed box that scrolls on its own.
 - `components/LegalMarkdown.tsx`: renders a part of the text with react-markdown (no raw HTML), with highlighted `[placeholders]`; the drafts' "after the invited test" marker is taken off and never shown (AUDIT-1).
 - `components/LegalUpdateNotice.tsx`: shown at the top of every page (AppLayout) when a signed-in person must accept a new important version before posting.
@@ -20,4 +20,4 @@ Contact and company details (S1-E14-02): the fourth document, `contact`, at `/le
 
 Your country and Ages by country (MARKETS-1, S1-E2-23): `components/CountryLegalSections.tsx` and `AgesByCountryTable.tsx`, under the privacy notice and the terms. A country's own text is a Website › Help page with the address `legal-your-country` in that country's market; the Help centre leaves `legal-` pages out of its list.
 
-Bundle 10 (board J08): `LegalDocumentView` sets the document beside an aside of `LegalVersionHistory` and `LegalQuestions` (Contact us, the report form, a removal order); `LegalSectionCard` folds each section's full text in a `<details>` under its short version.
+Bundle 10 (board J08): `LegalDocumentView` sets the document beside an aside of `LegalQuestions` (the version history left the page on 9 Dec 2026) (Contact us, the report form, a removal order); `LegalSectionCard` folds each section's full text in a `<details>` under its short version.
