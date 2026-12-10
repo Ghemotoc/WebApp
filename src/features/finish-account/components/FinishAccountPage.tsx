@@ -14,6 +14,7 @@
 import { useEffect } from 'react';
 import { Navigate, useSearchParams } from 'react-router';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 import { isFinishOwed, useMyFinishAccount } from '../hooks/useMyFinishAccount';
@@ -24,7 +25,7 @@ import { FinishAccountCard } from './FinishAccountCard';
 /**
  * Renders the page, or sends the member on.
  *
- * @returns the card, a redirect, the load problem, or nothing while loading
+ * @returns the card, a redirect, the load problem, or grey placeholder blocks while loading
  */
 export function FinishAccountPage() {
   const { t } = useAuthTranslation();
@@ -45,7 +46,8 @@ export function FinishAccountPage() {
       </p>
     );
   }
-  if (finish === undefined) return null;
+  // Grey blocks while the account loads, never an empty page (Robert, 10 Dec 2026; NEWLOOK-QA).
+  if (finish === undefined) return <PagePlaceholder shape="text" />;
   if (!isFinishOwed(finish) || finish === null) return <Navigate to={nextPath} replace />;
   return (
     <FinishAccountCard
