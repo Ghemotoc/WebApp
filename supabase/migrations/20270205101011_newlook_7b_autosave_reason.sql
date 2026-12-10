@@ -2,7 +2,7 @@
 -- for the snapshots the editor keeps while the writer types (at most one every 10 minutes).
 --
 -- Its own migration because Postgres can't use an enum value in the same transaction that adds
--- it; 20270205100951_newlook_7b_chapter_history.sql uses it.
+-- it; 20270205101012_newlook_7b_chapter_history.sql uses it.
 -- Who reads it: my_chapter_versions(), restore_chapter_version() and
 -- purge_old_chapter_autosaves(), all in the next migration.
 

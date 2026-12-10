@@ -89,7 +89,11 @@ test.describe('Staff › Safety contacts (S1-E10-13b)', () => {
       update public.safety_contacts set last_checked_on = current_date - 50 where country_code = 'GB' and kind = 'emergency';`,
     );
     const ownerPage = await openAs(browser, 'owner', '/staff');
-    await expect(ownerPage.getByText(/been checked for (up to )?50 days/)).toBeVisible();
+    // The warning names the oldest contact's age, and the seeded contacts (checked 17 Oct 2026)
+    // pass 50 days on their own from 6 Dec 2026, so the number is any count of 50 or more.
+    await expect(
+      ownerPage.getByText(/been checked for (up to )?(5\d|[6-9]\d|\d{3,}) days/),
+    ).toBeVisible();
     await ownerPage.getByRole('link', { name: 'Check them now' }).click();
     await expect(ownerPage).toHaveURL(/\/staff\/safety-contacts$/);
 
