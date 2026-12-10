@@ -81,8 +81,12 @@ test.describe('Staff › Safety contacts (S1-E10-13b)', () => {
   test('a contact unchecked for 50 days warns staff; a moderator only reads', async ({
     browser,
   }) => {
+    // Every other contact counts as checked today, so the warning's "up to N days" names this one's
+    // 50 days whatever the calendar says (the seeded contacts were checked on 17 Oct 2026, so from
+    // 7 Dec 2026 they alone are older than 50 days). afterAll puts the dates back.
     runSql(
-      `update public.safety_contacts set last_checked_on = current_date - 50 where country_code = 'GB' and kind = 'emergency';`,
+      `update public.safety_contacts set last_checked_on = current_date;
+       update public.safety_contacts set last_checked_on = current_date - 50 where country_code = 'GB' and kind = 'emergency';`,
     );
     const ownerPage = await openAs(browser, 'owner', '/staff');
     await expect(ownerPage.getByText(/been checked for (up to )?50 days/)).toBeVisible();
