@@ -1161,14 +1161,44 @@
     "atlas": {
       "documentTitle": "{{name}} · Atlasul poveștii",
       "eyebrow": "Serie",
-      "lead": "Un singur Atlas pentru fiecare carte din serie. Schimbi un personaj al seriei în orice carte și fiecare carte arată schimbarea.",
+      "lead": "Un singur Atlas pentru fiecare carte din serie. O schimbare la un personaj al seriei apare în fiecare carte.",
       "addStory": "Adaugă o poveste",
       "seriesPage": "Pagina seriei",
       "settings": "Setările seriei",
       "books": "Cărțile, în ordine",
       "notFound": "Nu există o asemenea serie în Atlasul tău.",
       "earlier": "Mai devreme: {{title}}",
-      "later": "Mai târziu: {{title}}"
+      "later": "Mai târziu: {{title}}",
+      "sharedHeading": "Comune seriei",
+      "sharedTitle": "Comune seriei",
+      "shared": {
+        "characters": "Personaje",
+        "relationships": "Relații",
+        "world": "Lumea poveștii",
+        "ideas": "Idei",
+        "charactersLong": "Personaje",
+        "relationshipsLong": "Relații și arbore genealogic",
+        "worldLong": "Lumea poveștii",
+        "ideasLong": "Idei"
+      },
+      "sharedCards": {
+        "namesAndMore": "{{names}} și încă {{count}}",
+        "charactersLine": "Scrise o dată pentru fiecare carte",
+        "relationshipsLine": "Între personajele seriei",
+        "worldLine": "Locuri și lucruri din fiecare carte",
+        "ideasLine": "Păstrate pentru cărțile următoare"
+      },
+      "sharedNote": "Firul poveștii, planurile capitolelor și pagina de promovare rămân la fiecare carte.",
+      "bookCharacters_one": "{{count}} personaj al seriei, {{own}} doar în această carte",
+      "bookCharacters_few": "{{count}} personaje ale seriei, {{own}} doar în această carte",
+      "bookCharacters_other": "{{count}} de personaje ale seriei, {{own}} doar în această carte",
+      "side": {
+        "pageHeading": "Pe pagina seriei",
+        "pageText": "Cititorii văd cărțile în ordine. Fiecare carte arată personajele pe care autorul le împărtășește de aici.",
+        "pageLink": "Vezi pagina seriei",
+        "howHeading": "Cum funcționează",
+        "howText": "Un personaj scris o dată rămâne la fel în fiecare carte. Fiecare carte își poate adăuga și personajele ei."
+      }
     },
     "add": {
       "lead": "Alege una dintre poveștile tale care nu e încă într-o serie. Se adaugă la sfârșit.",

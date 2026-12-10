@@ -1161,14 +1161,44 @@
     "atlas": {
       "documentTitle": "{{name}} · Story Atlas",
       "eyebrow": "Series",
-      "lead": "One Atlas for every book in the series. Change a series character in any book and every book shows the change.",
+      "lead": "One Atlas for every book in the series. A change to a series character shows in every book.",
       "addStory": "Add a story",
       "seriesPage": "Series page",
       "settings": "Series settings",
       "books": "Books, in order",
       "notFound": "There is no such series in your Atlas.",
       "earlier": "Earlier: {{title}}",
-      "later": "Later: {{title}}"
+      "later": "Later: {{title}}",
+      "sharedHeading": "Shared by the series",
+      "sharedTitle": "Shared by the series",
+      "shared": {
+        "characters": "Characters",
+        "relationships": "Relationships",
+        "world": "Story world",
+        "ideas": "Ideas",
+        "charactersLong": "Characters",
+        "relationshipsLong": "Relationships and family tree",
+        "worldLong": "Story world",
+        "ideasLong": "Ideas"
+      },
+      "sharedCards": {
+        "namesAndMore": "{{names}} and {{count}} more",
+        "charactersLine": "Written once for every book",
+        "relationshipsLine": "Between the series characters",
+        "worldLine": "Places and things every book uses",
+        "ideasLine": "Kept for later books"
+      },
+      "sharedNote": "Storyline, chapter plans and the marketing page stay with each book.",
+      "bookCharacters_one": "{{count}} series character, {{own}} only in this book",
+      "bookCharacters_few": "{{count}} series characters, {{own}} only in this book",
+      "bookCharacters_other": "{{count}} series characters, {{own}} only in this book",
+      "side": {
+        "pageHeading": "On the series page",
+        "pageText": "Readers see the books in order. Every book shows the cast the writer shares from here.",
+        "pageLink": "See the series page",
+        "howHeading": "How it works",
+        "howText": "A character written once stays the same in every book. Each book can still add its own."
+      }
     },
     "add": {
       "lead": "Choose one of your stories that is in no series yet. It joins at the end.",
