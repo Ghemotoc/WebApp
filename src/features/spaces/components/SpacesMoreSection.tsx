@@ -12,14 +12,15 @@
  */
 import { useState } from 'react';
 
-import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 
 import type { SpaceSort } from '../api/spaces';
 import { useMyAgeGroup, useSpaceList } from '../hooks/useSpaces';
 import { useSpacesTranslation } from '../registerSpacesTranslations';
 
+import { SpaceCount } from './SpaceCount';
 import { SpaceRow } from './SpaceRow';
+import { SpacesMoreRow } from './SpacesMoreRow';
 import { SpaceSortSegments } from './SpaceSortSegments';
 import { spacesPageSize } from './SpacesJoinedSection';
 
@@ -28,7 +29,15 @@ import { spacesPageSize } from './SpacesJoinedSection';
  *
  * @returns the section's head
  */
-function MoreSpacesHead({ sort, onSort }: { sort: SpaceSort; onSort: (sort: SpaceSort) => void }) {
+function MoreSpacesHead({
+  sort,
+  onSort,
+  total,
+}: {
+  sort: SpaceSort;
+  onSort: (sort: SpaceSort) => void;
+  total: number | null;
+}) {
   const { t } = useSpacesTranslation();
   // The age group the database sorts the member into; null when signed out.
   const group = useMyAgeGroup().data ?? null;
@@ -38,6 +47,7 @@ function MoreSpacesHead({ sort, onSort }: { sort: SpaceSort; onSort: (sort: Spac
       <div className="flex min-w-0 flex-col gap-1">
         <h2 id="spaces-more" className="m-0 type-heading">
           {t('list.more')}
+          {total !== null && <SpaceCount count={total} />}
         </h2>
         <p className="m-0 type-meta text-ink-muted">{t(`list.line.${lineGroup}.${sort}`)}</p>
       </div>
@@ -57,7 +67,7 @@ export function SpacesMoreSection() {
   const list = useSpaceList(spacesPageSize, { sort, joined: false });
   return (
     <section aria-labelledby="spaces-more" className="flex flex-col gap-4">
-      <MoreSpacesHead sort={sort} onSort={setSort} />
+      <MoreSpacesHead sort={sort} onSort={setSort} total={list.total} />
       {list.loadFailed && <Notice tone="error">{t('loadFailed')}</Notice>}
       {list.spaces !== null && list.spaces.length === 0 && (
         <p className="m-0 type-body text-ink-muted">{t('list.emptyMore')}</p>
@@ -69,13 +79,14 @@ export function SpacesMoreSection() {
               <SpaceRow key={space.id} space={space} isJoinOffered />
             ))}
           </ul>
-          {list.hasMore && (
-            <div className="flex">
-              <Button variant="secondary" onClick={list.showMore} disabled={list.isLoadingMore}>
-                {t('list.showMore', { count: spacesPageSize })}
-              </Button>
-            </div>
-          )}
+          <SpacesMoreRow
+            shown={list.spaces.length}
+            total={list.total}
+            pageSize={spacesPageSize}
+            hasMore={list.hasMore}
+            isLoadingMore={list.isLoadingMore}
+            onShowMore={list.showMore}
+          />
         </div>
       )}
     </section>
