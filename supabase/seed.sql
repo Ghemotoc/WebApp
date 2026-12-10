@@ -456,3 +456,9 @@ from (
   limit 2
 ) as picked
 where not exists (select 1 from public.featured_picks where removed_at is null);
+
+-- Ads stay on locally and in CI (ADS-PAUSE): the live site pauses every advert with the
+-- `ads_paused` flag (Robert, 9 Dec 2026), but the ad tests (database and e2e) must keep proving how
+-- ads behave for the day the flag goes off again. supabase/tests/database/470-ads-paused.test.sql
+-- switches it on inside its own transaction to prove the pause.
+update public.feature_flags set is_enabled = false where key = 'ads_paused';

@@ -8,6 +8,13 @@ ads and "Why this ad?"); part a2 placed them on every remaining public page, par
 "Sponsored by" line (the staff screens are in `src/features/sponsors/`), and part d adds the
 non-personalised ad network.
 
+**Paused (ADS-PAUSE; Robert, 9 Dec 2026).** Google AdSense did not approve the site, so no ads show
+until about 1,000 members post regularly. The `ads_paused` flag (on, Staff › Settings) makes
+`ads_are_barred()` answer true for everyone, so `page_ads()` returns no slots and `reader_rail_ad()`
+null, and `hooks/useAdsPaused.ts` lets `PageAdSlot` and `LazyRailAd` draw and ask for nothing, with
+no reserved space. Nothing else is removed: switching the flag off brings every ad back.
+`supabase/seed.sql` keeps the flag off locally and in CI, so the ad tests keep proving how ads behave.
+
 - `api/ads.ts`: `fetchPageAds()` reads `page_ads(page_key, context)`; `adContextFor()` turns the
   page's context into what the server accepts. Only the page's context is sent, never anything
   about the reader.
