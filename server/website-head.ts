@@ -301,7 +301,7 @@ function titledLineOf(card: unknown): string {
 /**
  * Writes the page's own words as HTML for the app's root, where they show until the app starts
  * and the app replaces them with the same words (as the story page's footer does, CALM-9s). It is
- * never hidden text. Every word is escaped; "{{productName}}" in CMS text becomes the site's name.
+ * never hidden text: it waits only 1.2 seconds for the app before showing (injectIntoRoot). Every word is escaped; "{{productName}}" in CMS text becomes the site's name.
  *
  * @param words - the heading and paragraphs, or undefined
  * @param siteName - the site's name from index.html

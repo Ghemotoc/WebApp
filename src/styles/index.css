@@ -763,6 +763,50 @@
     cursor: not-allowed;
     opacity: 0.55;
   }
+
+  /*
+   * The page's own words the server writes into the app's root for search engines and link
+   * previews (injectIntoRoot in server/link-preview.ts: a <main>, <footer> or <article>, never a
+   * <div>, which is what the app itself draws there). Robert, 9 Dec 2026: they flashed up as raw
+   * text before every page. Now they wait out of sight for the first 1.2 seconds, which is all the
+   * app usually needs to replace them, and only on a slow start do they show, in the new look's
+   * type (Literata heading, Inter long text, a 720 px column like the reader's). The words stay in
+   * the HTML the whole time, so search engines read them as before. Under "Reduce motion" the
+   * wait is an animation that doesn't run, so the words simply show at once, styled.
+   */
+  #root > :not(div) {
+    box-sizing: border-box;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 96px 24px;
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 28px;
+    color: var(--ink);
+    animation: tmc-before-app-wait 1.2s step-end both;
+  }
+
+  #root > :not(div) h1 {
+    margin: 0 0 24px;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 38px;
+  }
+
+  #root > :not(div) p {
+    margin: 0 0 16px;
+  }
+}
+
+/* Keeps the words above out of sight until the wait ends, then shows them for good. */
+@keyframes tmc-before-app-wait {
+  from {
+    visibility: hidden;
+  }
+
+  to {
+    visibility: visible;
+  }
 }
 
 /*
