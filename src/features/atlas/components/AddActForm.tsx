@@ -5,8 +5,10 @@
  * comes after the story's other acts, as a column before "No act". The cap of 12 acts went in
  * PREMIUM-1; FreeLimitNotice says where the story stands against the free plan's 3, and a refused
  * add shows the Premium note. "Add" waits while a save is on its way and a name another act has is
- * refused in plain words (break test, 10 Nov 2026). Who uses it: StorylinePage, on the Board view.
- * What it calls: useStoryline's addAct.
+ * refused in plain words (break test, 10 Nov 2026). A book of poems calls its acts parts ("Add a
+ * part", "Part name"; NEWLOOK-8a-2, board E38).
+ * Who uses it: StorylinePage, on the Board view, and BookPartsSection on a book of poems' At a
+ * glance. What it calls: useStoryline's addAct.
  */
 import { useEffect, useState } from 'react';
 
@@ -32,9 +34,18 @@ const boxId = 'atlas-add-act-name';
  *
  * @param props.actCount - how many acts the story has
  * @param props.onOpen - opens the form
+ * @param props.isPart - true for a book of poems, whose acts are parts
  * @returns the notice and the button
  */
-function ClosedAddAct({ actCount, onOpen }: { actCount: number; onOpen: () => void }) {
+function ClosedAddAct({
+  actCount,
+  onOpen,
+  isPart,
+}: {
+  actCount: number;
+  onOpen: () => void;
+  isPart: boolean;
+}) {
   const { t } = useAtlasTranslation();
   return (
     <>
@@ -42,9 +53,48 @@ function ClosedAddAct({ actCount, onOpen }: { actCount: number; onOpen: () => vo
       {/* Board E28: a quiet button of its own size, on its own line under the hint. */}
       <Button variant="secondary" className="self-start" onClick={onOpen}>
         <ActionIcon name="plus" size={16} />
-        {t('storyline.board.acts.add')}
+        {t(isPart ? 'poetry.parts.add' : 'storyline.board.acts.add')}
       </Button>
     </>
+  );
+}
+
+/**
+ * The open form's row: the name box, Add and Cancel.
+ *
+ * @param props.isPart - true for a book of poems: the box says "Part name" (board E38)
+ * @param props.name - what is typed so far
+ * @param props.onNameChange - called with the new text on every key
+ * @param props.isBusy - true while the act is being saved, so Add can't be pressed twice
+ * @param props.onCancel - closes the form
+ * @returns the row
+ */
+function ActNameRow(props: {
+  isPart: boolean;
+  name: string;
+  onNameChange: (name: string) => void;
+  isBusy: boolean;
+  onCancel: () => void;
+}) {
+  const { t } = useAtlasTranslation();
+  return (
+    <div className="flex flex-wrap items-end gap-3">
+      <div className="min-w-0 flex-1 basis-48">
+        <TextInput
+          id={boxId}
+          label={t(props.isPart ? 'poetry.parts.name' : 'storyline.board.acts.name')}
+          maxLength={80}
+          value={props.name}
+          onChange={(event) => props.onNameChange(event.target.value)}
+        />
+      </div>
+      <Button type="submit" disabled={props.isBusy}>
+        {t('storyline.board.acts.addSubmit')}
+      </Button>
+      <Button variant="secondary" onClick={props.onCancel}>
+        {t('storyline.board.acts.cancel')}
+      </Button>
+    </div>
   );
 }
 
@@ -52,9 +102,10 @@ function ClosedAddAct({ actCount, onOpen }: { actCount: number; onOpen: () => vo
  * Renders the button or the open form.
  *
  * @param props.slug - the story's address
+ * @param props.isPart - true for a book of poems: "Add a part" and "Part name" (board E38)
  * @returns "Add act", or the form with its message
  */
-export function AddActForm({ slug }: { slug: string }) {
+export function AddActForm({ slug, isPart = false }: { slug: string; isPart?: boolean }) {
   const { t } = useAtlasTranslation();
   const { addAct, storyline } = useStoryline(slug);
   const [isOpen, setIsOpen] = useState(false);
@@ -91,7 +142,13 @@ export function AddActForm({ slug }: { slug: string }) {
   }
 
   if (!isOpen) {
-    return <ClosedAddAct actCount={storyline?.acts.length ?? 0} onOpen={() => setIsOpen(true)} />;
+    return (
+      <ClosedAddAct
+        actCount={storyline?.acts.length ?? 0}
+        onOpen={() => setIsOpen(true)}
+        isPart={isPart}
+      />
+    );
   }
   return (
     <form
@@ -101,23 +158,13 @@ export function AddActForm({ slug }: { slug: string }) {
         void add();
       }}
     >
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="min-w-0 flex-1 basis-48">
-          <TextInput
-            id={boxId}
-            label={t('storyline.board.acts.name')}
-            maxLength={80}
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-          />
-        </div>
-        <Button type="submit" disabled={isBusy}>
-          {t('storyline.board.acts.addSubmit')}
-        </Button>
-        <Button variant="secondary" onClick={close}>
-          {t('storyline.board.acts.cancel')}
-        </Button>
-      </div>
+      <ActNameRow
+        isPart={isPart}
+        name={name}
+        onNameChange={setName}
+        isBusy={isBusy}
+        onCancel={close}
+      />
       <AddFormMessage message={message} isAtFreeLimit={isAtFreeLimit} kind="acts" />
     </form>
   );

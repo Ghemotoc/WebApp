@@ -22,9 +22,15 @@ import { SaveNote } from './SaveNote';
 export function WordTargetField({
   savedTarget,
   save,
+  label,
+  invalidMessage,
 }: {
   savedTarget: number;
   save: (target: number) => Promise<void>;
+  /** The field's label; "Word target" when not given ("Target" for a book of poems, E38). */
+  label?: string;
+  /** What a wrong number says; the word target's message when not given. */
+  invalidMessage?: string;
 }) {
   const { t, i18n } = useAtlasTranslation();
   const field = useAutosaveField({
@@ -40,7 +46,7 @@ export function WordTargetField({
     <div className="flex min-w-0 flex-col gap-1">
       <TextInput
         id="atlas-word-target"
-        label={t('details.wordTarget')}
+        label={label ?? t('details.wordTarget')}
         inputMode="numeric"
         className="w-full"
         value={field.value}
@@ -51,7 +57,7 @@ export function WordTargetField({
       <SaveNote
         id="atlas-word-target-save"
         status={field.status}
-        invalidMessage={t('details.wordTargetInvalid')}
+        invalidMessage={invalidMessage ?? t('details.wordTargetInvalid')}
       />
     </div>
   );

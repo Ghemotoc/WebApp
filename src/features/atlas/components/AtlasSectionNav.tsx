@@ -14,7 +14,11 @@
  * Real links with aria-current on the one open now, so a screen reader says where the writer is.
  * A book in a series shows the series first in a lilac box, linking to the series Atlas
  * (PREMIUM-2b, board E42; the kit's .atser).
- * Who uses it: AtlasFrame. What it calls: useBookSeries and useAtlasSectionCounts.
+ * Since NEWLOOK-8a-2 (board E38) the menu shows only the areas the plan shows (a book of poems:
+ * Notes and Order of poems, named for its category), Readers says "off" while readers see
+ * nothing, and "+ Add Characters and Relationships" under the list adds the missing areas.
+ * Who uses it: AtlasFrame. What it calls: useBookSeries, useAtlasSectionCounts, useSectionName and
+ * AddPlanAreasLink.
  */
 import { Link } from 'react-router';
 
@@ -23,9 +27,13 @@ import { cn } from '@/lib/utils';
 
 import type { AtlasSectionCounts } from '../api/sectionCounts';
 import { useAtlasSectionCounts } from '../hooks/useAtlasSectionCounts';
+import { useSectionName } from '../hooks/useSectionName';
 import { useBookSeries } from '../hooks/useSeriesItems';
 import { atlasSectionPaths, type AtlasSection } from '../lib/atlasSections';
+import { isSectionShown } from '../lib/planAreas';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
+
+import { AddPlanAreasLink } from './AddPlanAreasLink';
 
 export type { AtlasSection } from '../lib/atlasSections';
 
@@ -42,7 +50,10 @@ const sections: AtlasSection[] = [
 ];
 
 /** Which count stands beside each section; At a glance and Marketing have none (boards E21 to E34). */
-const sectionCountKeys: Partial<Record<AtlasSection, keyof AtlasSectionCounts>> = {
+/** The count fields only: the counts also carry the category and the areas shown. */
+type CountField = 'characters' | 'relationships' | 'world' | 'storyline' | 'ideas' | 'readers';
+
+const sectionCountKeys: Partial<Record<AtlasSection, CountField>> = {
   characters: 'characters',
   connections: 'relationships',
   bible: 'world',
@@ -55,24 +66,24 @@ const sectionCountKeys: Partial<Record<AtlasSection, keyof AtlasSectionCounts>> 
 export type AtlasNavLayout = 'side' | 'line';
 
 /**
- * The words beside one section: its count, "3 on" for Readers, or nothing (no count for the
- * section, the counts still loading, or no area on for readers).
+ * The words beside one section: its count, "3 on" or "off" for Readers (board E38), or nothing
+ * (no count for the section, or the counts still loading).
  *
  * @param section - the section
  * @param counts - the story's counts, or undefined while they load
- * @param formatOn - turns a count of areas into "3 on"
+ * @param readersWords - turns a count of areas into "3 on", or 0 into "off"
  * @returns the text, or null
  */
 function countText(
   section: AtlasSection,
   counts: AtlasSectionCounts | undefined,
-  formatOn: (count: number) => string,
+  readersWords: (count: number) => string,
 ): string | null {
   const key = sectionCountKeys[section];
   if (key === undefined || counts === undefined) return null;
   const count = counts[key];
   if (section !== 'readers') return String(count);
-  return count > 0 ? formatOn(count) : null;
+  return readersWords(count);
 }
 
 /**
@@ -94,6 +105,10 @@ export function AtlasSectionNav({
 }) {
   const { t } = useAtlasTranslation();
   const counts = useAtlasSectionCounts(slug);
+  const sectionName = useSectionName(slug);
+  /** "3 on", or "off" while readers see nothing (board E38). */
+  const readersWords = (count: number) =>
+    count > 0 ? t('nav.readersOn', { count }) : t('nav.readersOff');
   // The side column stacks the links; the line keeps them on one row that scrolls.
   const listLayout =
     layout === 'side' ? 'flex-col gap-1' : 'flex-nowrap gap-1 overflow-x-auto pb-1';
@@ -103,17 +118,20 @@ export function AtlasSectionNav({
       {layout === 'side' && <p className="m-0 eyebrow">{t('nav.label')}</p>}
       <ul className={cn('m-0 flex list-none p-0', listLayout)}>
         {layout === 'line' && <SeriesLineItem slug={slug} />}
-        {sections.map((section) => (
-          <li key={section} className="shrink-0">
-            <SectionLink
-              address={`/plan/s/${slug}${atlasSectionPaths[section]}`}
-              isCurrent={section === current}
-              label={t(`nav.${section}`)}
-              count={countText(section, counts, (count) => t('nav.readersOn', { count }))}
-            />
-          </li>
-        ))}
+        {sections
+          .filter((section) => isSectionShown(section, counts?.areas))
+          .map((section) => (
+            <li key={section} className="shrink-0">
+              <SectionLink
+                address={`/plan/s/${slug}${atlasSectionPaths[section]}`}
+                isCurrent={section === current}
+                label={sectionName(section)}
+                count={countText(section, counts, readersWords)}
+              />
+            </li>
+          ))}
       </ul>
+      {layout === 'side' && <AddPlanAreasLink slug={slug} areas={counts?.areas} />}
     </nav>
   );
 }

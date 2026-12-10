@@ -6,7 +6,9 @@
  * - story_plan(): the at-a-glance page: the story's title, category and rating, the plan's own
  *   fields, its acts, the chapter numbers and the cast count (supabase/migrations/…_s1_e17_01_story_plans.sql),
  *   with the recent chapters' status and the recent characters' role and line (…_g10a_atlas_glance.sql).
- * - update_story_plan(): the plan's own fields, one change at a time (S1-E17-03, S1-E17-04).
+ * - update_story_plan(): the plan's own fields, one change at a time (S1-E17-03, S1-E17-04); since
+ *   NEWLOOK-8a-2 also what the target counts, the kind of poems and the added areas (board E38,
+ *   …_newlook_8a2_poetry_plan.sql), which story_plan() answers with the lines written.
  * - update_my_story() (S1-E3-05): the title, genre and audience, which are the story's own, so a
  *   change in Story Atlas is the same change as in Story settings (S1-E17-03).
  * A plan is private: only its writer can read it (story_plans_select_own).
@@ -14,6 +16,8 @@
 import type { Json } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
 import type { StoryRating } from '@/schemas/story';
+
+import type { PlanArea, PoemKind, TargetUnit } from '../lib/planAreas';
 
 import type { CharacterRole } from './characters';
 import type { PlanningStatus } from './chapterPlans';
@@ -42,7 +46,17 @@ export type PublishingRoute = (typeof publishingRoutes)[number];
 export interface PlanFields {
   logline: string;
   seriesName: string;
+  /** The target's number, in the unit below (the name is from when it counted only words). */
   wordTarget: number;
+  /** What the target counts: words, poems or lines (NEWLOOK-8a-2, board E38). */
+  targetUnit: TargetUnit;
+  /** The kind of poems in a book of poems; '' when not said (board E38). */
+  poemKind: PoemKind;
+  /**
+   * The areas the plan shows, in menu order (plan_areas()). Saving it sets the areas the writer
+   * added, so "Add Characters and Relationships" saves these plus the new ones (board E38).
+   */
+  areas: PlanArea[];
   writingStatus: WritingStatus;
   publishingRoute: PublishingRoute;
   linkedProjectLabel: string;
@@ -80,8 +94,12 @@ export interface StoryPlanPage {
   acts: { position: number; name: string }[];
   chapters: {
     wordsWritten: number;
+    /** The lines with words in the drafts (board E38: "154 lines"). */
+    linesWritten: number;
     chapterCount: number;
     publishedCount: number;
+    draftCount: number;
+    scheduledCount: number;
     recent: RecentChapter[];
   };
   /** How many characters, and the five edited last (S1-E17-06, S1-E17-08, G10a). */
@@ -100,6 +118,9 @@ interface PlanRow {
   logline: string;
   series_name: string;
   word_target: number;
+  target_unit: TargetUnit;
+  poem_kind: PoemKind;
+  areas: PlanArea[];
   writing_status: WritingStatus;
   publishing_route: PublishingRoute;
   linked_project_label: string;
@@ -114,8 +135,11 @@ interface StoryPlanRow {
   acts: { position: number; name: string }[];
   chapters: {
     words_written: number;
+    lines_written: number;
     chapter_count: number;
     published_count: number;
+    draft_count: number;
+    scheduled_count: number;
     recent: {
       code: string;
       position: number;
@@ -136,6 +160,9 @@ function toPlanFields(row: PlanRow): PlanFields {
     logline: row.logline,
     seriesName: row.series_name,
     wordTarget: row.word_target,
+    targetUnit: row.target_unit,
+    poemKind: row.poem_kind,
+    areas: row.areas,
     writingStatus: row.writing_status,
     publishingRoute: row.publishing_route,
     linkedProjectLabel: row.linked_project_label,
@@ -156,8 +183,11 @@ function toStoryPlanPage(row: StoryPlanRow): StoryPlanPage {
     acts: row.acts,
     chapters: {
       wordsWritten: row.chapters.words_written,
+      linesWritten: row.chapters.lines_written,
       chapterCount: row.chapters.chapter_count,
       publishedCount: row.chapters.published_count,
+      draftCount: row.chapters.draft_count,
+      scheduledCount: row.chapters.scheduled_count,
       recent: row.chapters.recent.map((chapter) => ({
         code: chapter.code,
         position: chapter.position,
@@ -204,10 +234,13 @@ export async function fetchStoryPlan(
 }
 
 /** The database names of the plan's own fields. */
-const planColumnNames: Record<keyof PlanFields, keyof PlanRow> = {
+const planColumnNames: Record<keyof PlanFields, string> = {
   logline: 'logline',
   seriesName: 'series_name',
   wordTarget: 'word_target',
+  targetUnit: 'target_unit',
+  poemKind: 'poem_kind',
+  areas: 'added_areas',
   writingStatus: 'writing_status',
   publishingRoute: 'publishing_route',
   linkedProjectLabel: 'linked_project_label',

@@ -3428,6 +3428,13 @@ story_hidden_here()       stories.hidden_in_countries holds that country; never 
 - The plan's words and parts are Download my data's own (`src/features/data-export/lib/planForWord.ts`: `storyRowsFrom()`, `planPartsOf()`), so both files read alike; Download my data keeps the plan file for everyone.
 - Tests: `supabase/tests/database/443-atlas-download.test.sql`, `src/features/atlas/lib/atlasPdfPlan.test.ts`, `src/lib/pdf/storyToPdf.test.ts` (the Atlas PDF with ș and ț), `e2e/atlas-download.spec.ts`.
 
+## The plan of a book of poems (NEWLOOK-8a-2)
+
+- Where it starts: At a glance (`AtAGlance`) asks the story's category (`atlas_section_counts()` carries `category_slug` and the `areas` shown). A book of poems (board E38) draws `BookDetailsSection` (title, kind of poems, rating, writing status, the target in poems, lines or words), `BookPartsSection` (the acts, called parts, with their poems) and `NotesOverviewSection` (the Notes sections with their first notes), with `PlanStartsWithCard` and `SharedWithReadersCard` beside them; its hero shows `PoemNumbers` (lines written, poems out, drafts, scheduled).
+- The side menu (`AtlasSectionNav`) shows only the plan's areas (`lib/planAreas.ts`: `isSectionShown()`) under their category's names (`hooks/useSectionName.ts`: Notes, Order of poems, Outline); `AddPlanAreasLink` adds the missing ones through `update_story_plan({added_areas})`.
+- The database: `plan_areas()` picks the areas, `chapter_line_count()` counts a poem's lines, `story_plans.target_unit`, `poem_kind` and `added_areas` hold the choices; `make_story_plan()` and `make_bible_sections()` give a new book of poems 30 poems, three parts and five Notes sections.
+- Tests: `supabase/tests/database/485-newlook-8a2-poetry-plan.test.sql`, `src/features/atlas/lib/planRowFacts.test.ts`.
+
 ## Story stats (PREMIUM-4)
 
 - Where it starts: "See all stats" on an open story row on Writing (`WriterStoryRow`, board D01) opens `/write/stats/<story>`; `/write/stats` (every story) stays reachable from Story stats itself; both are `src/features/story-stats/components/StoryStatsPage.tsx` (boards D22 premium, D23 free).

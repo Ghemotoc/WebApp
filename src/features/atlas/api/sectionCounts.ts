@@ -1,6 +1,7 @@
 /**
  * sectionCounts: how many things each Story Atlas section of one story holds, for the numbers
- * beside the sections (NEWLOOK-8a, boards E21 to E34: "Characters 10", "Readers 3 on").
+ * beside the sections (NEWLOOK-8a, boards E21 to E34: "Characters 10", "Readers 3 on"), with the
+ * story's category and the areas its menu shows (NEWLOOK-8a-2, board E38).
  *
  * Who calls it: hooks/useAtlasSectionCounts.ts. What it calls: the atlas_section_counts() database
  * function (supabase/migrations/…_newlook_8a_atlas_section_counts.sql), which answers only for the
@@ -8,8 +9,14 @@
  */
 import type { AppSupabaseClient } from '@/lib/supabase';
 
+import type { PlanArea } from '../lib/planAreas';
+
 /** The counts, one per section that has one (At a glance and Marketing have none). */
 export interface AtlasSectionCounts {
+  /** The story's category, which names some sections (Notes, Order of poems; board E38). */
+  categorySlug: string;
+  /** The areas the menu shows (plan_areas(), NEWLOOK-8a-2). */
+  areas: PlanArea[];
   characters: number;
   relationships: number;
   world: number;
@@ -27,8 +34,9 @@ export const atlasSectionCountsQueryKey = (userId: string | null, slug: string) 
 ];
 
 /** The answer as atlas_section_counts() gives it. */
-interface CountsRow extends AtlasSectionCounts {
+interface CountsRow extends Omit<AtlasSectionCounts, 'categorySlug'> {
   outcome: 'ok';
+  category_slug: string;
 }
 
 /**
@@ -52,6 +60,8 @@ export async function fetchAtlasSectionCounts(
   }
   const row = answer as CountsRow;
   return {
+    categorySlug: row.category_slug,
+    areas: row.areas,
     characters: row.characters,
     relationships: row.relationships,
     world: row.world,

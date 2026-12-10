@@ -10722,15 +10722,18 @@ export type Database = {
       };
       story_plans: {
         Row: {
+          added_areas: string[];
           created_at: string;
           linked_project_label: string;
           linked_project_url: string;
           logline: string;
+          poem_kind: string;
           public_areas: string[];
           publishing_route: string;
           relationship_colours: NonNullable<Json>;
           series_name: string;
           story_id: string;
+          target_unit: string;
           updated_at: string;
           user_id: string;
           word_target: number;
@@ -10738,30 +10741,36 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          added_areas?: string[];
           created_at?: string;
           linked_project_label?: string;
           linked_project_url?: string;
           logline?: string;
+          poem_kind?: string;
           public_areas?: string[];
           publishing_route?: string;
           relationship_colours?: NonNullable<Json>;
           series_name?: string;
           story_id: string;
+          target_unit?: string;
           updated_at?: string;
           user_id: string;
           word_target?: number;
           writing_status?: string;
         };
         Update: {
+          added_areas?: string[];
           created_at?: string;
           linked_project_label?: string;
           linked_project_url?: string;
           logline?: string;
+          poem_kind?: string;
           public_areas?: string[];
           publishing_route?: string;
           relationship_colours?: NonNullable<Json>;
           series_name?: string;
           story_id?: string;
+          target_unit?: string;
           updated_at?: string;
           user_id?: string;
           word_target?: number;
@@ -14762,6 +14771,7 @@ export type Database = {
           story_id: string;
         }[];
       };
+      chapter_line_count: { Args: { draft: string }; Returns: number };
       chapter_move_notes: {
         Args: { story_slug: string };
         Returns: {
@@ -17922,6 +17932,7 @@ export type Database = {
         Returns: Json;
       };
       plan_area_names: { Args: Record<PropertyKey, never>; Returns: string[] };
+      plan_areas: { Args: { plan_story_id: string }; Returns: string[] };
       plan_guard_json: { Args: { as_preview: boolean; show_from: string }; Returns: Json };
       plan_item_address: { Args: { target_item_id: string }; Returns: string };
       plan_item_area_is_public: { Args: { areas: string[]; item_kind: string }; Returns: boolean };

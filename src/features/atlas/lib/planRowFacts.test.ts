@@ -17,7 +17,10 @@ function plan(changes: Partial<StoryPlanSummary> = {}): StoryPlanSummary {
     logline: '',
     writingStatus: 'drafting',
     wordTarget: 40000,
+    targetUnit: 'words',
     wordsWritten: 31640,
+    linesWritten: 0,
+    chapterCount: 12,
     publishedChapters: 0,
     editedAt: '2026-11-23T12:00:00Z',
     ...changes,
@@ -26,14 +29,32 @@ function plan(changes: Partial<StoryPlanSummary> = {}): StoryPlanSummary {
 
 describe('planWordsFact', () => {
   it('shows the words against the target while the story is being written', () => {
-    expect(planWordsFact(plan())).toEqual({ kind: 'ofTarget', written: 31640, target: 40000 });
+    expect(planWordsFact(plan())).toEqual({
+      kind: 'ofTarget',
+      written: 31640,
+      target: 40000,
+      unit: 'words',
+    });
   });
 
   it('shows the words alone once the story is finished', () => {
     expect(planWordsFact(plan({ writingStatus: 'finished' }))).toEqual({
       kind: 'wordsOnly',
       written: 31640,
+      unit: 'words',
     });
+  });
+
+  it('counts poems or lines when the target does (board E38)', () => {
+    const poems = plan({ targetUnit: 'poems', wordTarget: 30, chapterCount: 8 });
+    expect(planWordsFact(poems)).toEqual({
+      kind: 'ofTarget',
+      written: 8,
+      target: 30,
+      unit: 'poems',
+    });
+    const lines = plan({ targetUnit: 'lines', wordTarget: 600, linesWritten: 154 });
+    expect(planWordsFact(lines)).toMatchObject({ written: 154, unit: 'lines' });
   });
 
   it('shows the words alone when there is no target', () => {

@@ -35,6 +35,13 @@ export interface PlanCardProps {
   cover: DrawnCoverChoice;
 }
 
+/** The locale keys that put a count in each unit into words. */
+const unitKeys = {
+  words: { ofTarget: 'words.count', only: 'home.wordsOnly' },
+  poems: { ofTarget: 'words.countPoems', only: 'home.poemsOnly' },
+  lines: { ofTarget: 'words.countLines', only: 'home.linesOnly' },
+} as const;
+
 /**
  * Puts the words, the published parts and the edit into the meta line's facts.
  *
@@ -47,14 +54,16 @@ function useNumbersLine(facts: PlanCardFacts): MetaFact[] {
   const line: MetaFact[] = [];
   // Step 1: "31,640 of 40,000 words", or "14,800 words" once finished.
   const { words } = facts;
+  // A target in poems or lines says so ("8 of 30 poems", NEWLOOK-8a-2, board E38).
+  const unitWord = unitKeys[words.unit];
   line.push({
     text:
       words.kind === 'ofTarget'
-        ? t('words.count', {
+        ? t(unitWord.ofTarget, {
             written: numbers.format(words.written),
             target: numbers.format(words.target),
           })
-        : t('home.wordsOnly', { count: words.written, formatted: numbers.format(words.written) }),
+        : t(unitWord.only, { count: words.written, formatted: numbers.format(words.written) }),
   });
   // Step 2: the published parts, or "not published".
   const { published } = facts;

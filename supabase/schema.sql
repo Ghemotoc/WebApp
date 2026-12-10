@@ -16352,9 +16352,16 @@ begin
     return jsonb_build_object('outcome', 'not_found');
   end if;
 
-  -- Step 2: one count per section, each read the way its own page reads it.
+  -- Step 2: the category and the areas, then one count per section, each read the way its own
+  -- page reads it.
   return jsonb_build_object(
     'outcome', 'ok',
+    'category_slug', (
+      select categories.slug from public.stories
+      join public.categories on categories.id = stories.category_id
+      where stories.id = target_story_id
+    ),
+    'areas', to_jsonb(public.plan_areas(target_story_id)),
     'characters', (select count(*) from public.book_characters(target_story_id)),
     'relationships', (select count(*) from public.book_relationships(target_story_id)),
     'world', (select count(*) from public.book_bible_entries(target_story_id)),
@@ -16380,7 +16387,7 @@ $$;
 ALTER FUNCTION "public"."atlas_section_counts"("story_slug" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."atlas_section_counts"("story_slug" "text") IS 'How many things each Story Atlas section of one of the caller''s live stories holds: characters, relationships, world entries, chapters, open ideas and areas readers see (NEWLOOK-8a, boards E21 to E34).';
+COMMENT ON FUNCTION "public"."atlas_section_counts"("story_slug" "text") IS 'How many things each Story Atlas section of one of the caller''s live stories holds, with its category and the plan areas it shows: characters, relationships, world entries, chapters, open ideas and areas readers see (NEWLOOK-8a, NEWLOOK-8a-2, boards E21 to E38).';
 
 
 
@@ -17238,7 +17245,7 @@ CREATE TABLE IF NOT EXISTS "public"."story_bible_sections" (
     "is_private" boolean DEFAULT false NOT NULL,
     CONSTRAINT "story_bible_sections_named" CHECK ((("char_length"("name") <= 80) AND (("preset" IS NOT NULL) OR ("char_length"("btrim"("name")) >= 1)))),
     CONSTRAINT "story_bible_sections_position_counts_from_one" CHECK (("position" >= 1)),
-    CONSTRAINT "story_bible_sections_preset_known" CHECK ((("preset" IS NULL) OR ("preset" = ANY (ARRAY['premise'::"text", 'world'::"text", 'magic'::"text", 'cosmology'::"text", 'factions'::"text", 'history'::"text", 'glossary'::"text"]))))
+    CONSTRAINT "story_bible_sections_preset_known" CHECK ((("preset" IS NULL) OR ("preset" = ANY (ARRAY['premise'::"text", 'world'::"text", 'magic'::"text", 'cosmology'::"text", 'factions'::"text", 'history'::"text", 'glossary'::"text", 'themes'::"text", 'images'::"text", 'forms'::"text", 'people_places'::"text", 'sources'::"text"]))))
 );
 
 
@@ -19140,6 +19147,23 @@ ALTER FUNCTION "public"."chapter_like_totals"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."chapter_like_totals"() IS 'Internal: each readable chapter''s likes without the writer''s own, for the popularity job (S1-E6-03 for S1-E5-03).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."chapter_line_count"("draft" "text") RETURNS integer
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select count(*)::integer
+  from regexp_split_to_table(coalesce(draft, ''), E'\n') as text_line
+  where text_line ~ '[[:alnum:]]' and text_line !~ '^\s{0,3}#';
+$$;
+
+
+ALTER FUNCTION "public"."chapter_line_count"("draft" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."chapter_line_count"("draft" "text") IS 'Internal: the lines with words in a chapter''s draft, headings and empty lines aside (NEWLOOK-8a-2, board E38).';
 
 
 
@@ -35732,16 +35756,24 @@ CREATE OR REPLACE FUNCTION "public"."make_bible_sections"("plan_story_id" "uuid"
     AS $$
   insert into public.story_bible_sections (story_id, user_id, preset, position)
   select plan_story_id, writer_id, defaults.preset, defaults.position
-  from (values (1, 'premise'), (2, 'world'), (3, 'magic'), (4, 'cosmology'), (5, 'factions'),
-               (6, 'history'), (7, 'glossary')) as defaults (position, preset)
-  where not exists (select 1 from public.story_bible_sections where story_id = plan_story_id);
+  from (values (1, 'premise', false), (2, 'world', false), (3, 'magic', false),
+               (4, 'cosmology', false), (5, 'factions', false), (6, 'history', false),
+               (7, 'glossary', false),
+               (1, 'themes', true), (2, 'images', true), (3, 'forms', true),
+               (4, 'people_places', true), (5, 'sources', true))
+    as defaults (position, preset, is_for_poems)
+  where defaults.is_for_poems = exists (
+          select 1 from public.stories
+          join public.categories on categories.id = stories.category_id
+          where stories.id = plan_story_id and categories.slug = 'poetry')
+    and not exists (select 1 from public.story_bible_sections where story_id = plan_story_id);
 $$;
 
 
 ALTER FUNCTION "public"."make_bible_sections"("plan_story_id" "uuid", "writer_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."make_bible_sections"("plan_story_id" "uuid", "writer_id" "uuid") IS 'Internal: the seven default bible sections for a plan that has none (S1-E17-17).';
+COMMENT ON FUNCTION "public"."make_bible_sections"("plan_story_id" "uuid", "writer_id" "uuid") IS 'Internal: the default note sections for a plan that has none: poetry''s five for a book of poems, the seven of S1-E17-17 otherwise (S1-E17-17, NEWLOOK-8a-2).';
 
 
 
@@ -35848,15 +35880,27 @@ CREATE OR REPLACE FUNCTION "public"."make_story_plan"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
+declare
+  is_poetry boolean;
 begin
-  -- Step 1: the plan, with the defaults of S1-E17-01 (a 90,000-word target).
-  insert into public.story_plans (story_id, user_id) values (new.id, new.user_id)
+  -- Step 1: is the new story a book of poems?
+  select categories.slug = 'poetry' into is_poetry
+  from public.categories where categories.id = new.category_id;
+  is_poetry := coalesce(is_poetry, false);
+  -- Step 2: the plan, with its category's target (S1-E17-01; board E38).
+  insert into public.story_plans (story_id, user_id, word_target, target_unit)
+  values (new.id, new.user_id,
+          case when is_poetry then 30 else 90000 end,
+          case when is_poetry then 'poems' else 'words' end)
   on conflict (story_id) do nothing;
-  -- Step 2: the three acts every plan starts with.
+  -- Step 3: the three acts every plan starts with; a book of poems calls them parts.
   insert into public.story_plan_acts (story_id, user_id, position, name)
-  values (new.id, new.user_id, 1, 'Act I'), (new.id, new.user_id, 2, 'Act II'), (new.id, new.user_id, 3, 'Act III')
+  select new.id, new.user_id, names.position,
+         case when is_poetry then names.part_name else names.act_name end
+  from (values (1, 'Act I', 'Part one'), (2, 'Act II', 'Part two'), (3, 'Act III', 'Part three'))
+    as names (position, act_name, part_name)
   on conflict (story_id, position) do nothing;
-  -- Step 3: the bible's seven default sections (S1-E17-17).
+  -- Step 4: the default note sections (S1-E17-17; poetry's own since NEWLOOK-8a-2).
   perform public.make_bible_sections(new.id, new.user_id);
   return new;
 end;
@@ -35866,7 +35910,7 @@ $$;
 ALTER FUNCTION "public"."make_story_plan"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."make_story_plan"() IS 'Trigger: makes a new story''s plan, its three acts and its default bible sections (S1-E17-01, S1-E17-17).';
+COMMENT ON FUNCTION "public"."make_story_plan"() IS 'Trigger: makes a new story''s plan, its three acts (parts for a book of poems) and its default note sections (S1-E17-01, S1-E17-17, NEWLOOK-8a-2).';
 
 
 
@@ -39300,28 +39344,37 @@ begin
     raise exception 'Sign in to see your plans.' using errcode = 'insufficient_privilege';
   end if;
 
-  -- Step 2: the caller's live stories and their plans. The words come from the chapters' own
-  -- counts, the same sum the at-a-glance page shows (story_plan_chapters()); a chapter counts as
-  -- out once it is published; the edit time is the newest of the plan, the story and its chapters.
+  -- Step 2: the caller's live stories and their plans. The words and lines come from the
+  -- chapters' drafts, the same sums the at-a-glance page shows (story_plan_chapters()); a chapter
+  -- counts as out once it is published; the edit time is the newest of the plan, the story and
+  -- its chapters.
   return coalesce((
     select jsonb_agg(jsonb_build_object(
              'slug', listed.slug,
              'logline', listed.logline,
              'writing_status', listed.writing_status,
              'word_target', listed.word_target,
+             'target_unit', listed.target_unit,
              'words_written', listed.words_written,
+             'lines_written', listed.lines_written,
+             'chapter_count', listed.chapter_count,
              'published_chapters', listed.published_chapters,
              'edited_at', listed.edited_at)
            order by listed.edited_at desc)
     from (
       select stories.slug, plans.logline, plans.writing_status, plans.word_target,
+        plans.target_unit,
         coalesce(chapter_totals.words_written, 0) as words_written,
+        coalesce(chapter_totals.lines_written, 0) as lines_written,
+        coalesce(chapter_totals.chapter_count, 0) as chapter_count,
         coalesce(chapter_totals.published_chapters, 0) as published_chapters,
         greatest(plans.updated_at, stories.updated_at, chapter_totals.last_chapter_edit) as edited_at
       from public.stories
       join public.story_plans as plans on plans.story_id = stories.id
       left join lateral (
         select sum(chapters.word_count) as words_written,
+          sum(public.chapter_line_count(chapters.draft_body)) as lines_written,
+          count(*) as chapter_count,
           count(*) filter (where chapters.status = 'published') as published_chapters,
           max(chapters.updated_at) as last_chapter_edit
         from public.chapters
@@ -39337,7 +39390,7 @@ $$;
 ALTER FUNCTION "public"."my_story_plans"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."my_story_plans"() IS 'The caller''s story plans for the /plan list, newest edit first: slug, logline, writing status, word target, words written, published chapters and the last edit (G10a; bundle 6, board E20).';
+COMMENT ON FUNCTION "public"."my_story_plans"() IS 'The caller''s story plans for the /plan list, newest edit first: slug, logline, writing status, target and what it counts, words and lines written, chapters, published chapters and the last edit (G10a; bundle 6, board E20; NEWLOOK-8a-2).';
 
 
 
@@ -42495,6 +42548,43 @@ ALTER FUNCTION "public"."plan_area_names"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."plan_area_names"() IS 'Internal: the plan''s areas a writer can make public (S1-E17-32).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."plan_areas"("plan_story_id" "uuid") RETURNS "text"[]
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(array_agg(areas.area order by areas.position), '{}')
+  from (values (1, 'characters'), (2, 'relationships'), (3, 'world'), (4, 'storyline'))
+    as areas (position, area)
+  cross join (
+    select categories.slug as category_slug, plans.added_areas
+    from public.stories
+    join public.categories on categories.id = stories.category_id
+    join public.story_plans as plans on plans.story_id = stories.id
+    where stories.id = plan_story_id
+  ) as book
+  where areas.area = any (book.added_areas)
+     -- What each category starts with (board E38's right column).
+     or areas.area = any (case book.category_slug
+                            when 'poetry' then array['world', 'storyline']
+                            when 'plays' then array['characters', 'world', 'storyline']
+                            when 'nonfiction_essays' then array['world', 'storyline']
+                            else array['characters', 'relationships', 'world', 'storyline']
+                          end)
+     -- An area that already holds something stays in sight.
+     or (areas.area = 'characters'
+         and exists (select 1 from public.book_characters(plan_story_id)))
+     or (areas.area = 'relationships'
+         and exists (select 1 from public.book_relationships(plan_story_id)));
+$$;
+
+
+ALTER FUNCTION "public"."plan_areas"("plan_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."plan_areas"("plan_story_id" "uuid") IS 'Internal: the plan areas a story''s Atlas shows, from its category, the areas the writer added and the ones that hold something (NEWLOOK-8a-2, board E38).';
 
 
 
@@ -61185,6 +61275,8 @@ begin
     ),
     'plan', jsonb_build_object(
       'logline', plans.logline, 'series_name', plans.series_name, 'word_target', plans.word_target,
+      'target_unit', plans.target_unit, 'poem_kind', plans.poem_kind,
+      'areas', to_jsonb(public.plan_areas(stories.id)),
       'writing_status', plans.writing_status, 'publishing_route', plans.publishing_route,
       'linked_project_label', plans.linked_project_label, 'linked_project_url', plans.linked_project_url,
       'updated_at', plans.updated_at
@@ -61222,7 +61314,7 @@ $$;
 ALTER FUNCTION "public"."story_plan"("story_slug" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_plan"("story_slug" "text") IS 'The at-a-glance page of one of the caller''s stories: the story, its plan, acts, chapter numbers and cast (S1-E17-06, G10a).';
+COMMENT ON FUNCTION "public"."story_plan"("story_slug" "text") IS 'The at-a-glance page of one of the caller''s stories: the story, its plan (with the target''s unit, the kind of poems and the areas it shows), acts, chapter numbers and cast (S1-E17-06, G10a, NEWLOOK-8a-2).';
 
 
 
@@ -61233,8 +61325,11 @@ CREATE OR REPLACE FUNCTION "public"."story_plan_chapters"("plan_story_id" "uuid"
   select jsonb_build_object(
     -- The words in the writer's current drafts, published or not (S1-E17-06).
     'words_written', coalesce(sum(chapters.word_count), 0),
+    'lines_written', coalesce(sum(public.chapter_line_count(chapters.draft_body)), 0),
     'chapter_count', count(*),
     'published_count', count(*) filter (where chapters.status = 'published'),
+    'draft_count', count(*) filter (where chapters.status = 'draft'),
+    'scheduled_count', count(*) filter (where chapters.status = 'scheduled'),
     'recent', coalesce((
       select jsonb_agg(recent_chapter order by recent_chapter ->> 'edited_at' desc)
       from (
@@ -61261,7 +61356,7 @@ $$;
 ALTER FUNCTION "public"."story_plan_chapters"("plan_story_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_plan_chapters"("plan_story_id" "uuid") IS 'Internal: words written, chapter counts and the recently edited chapters of one story, with their status (S1-E17-06, G10a).';
+COMMENT ON FUNCTION "public"."story_plan_chapters"("plan_story_id" "uuid") IS 'Internal: words and lines written, chapter counts by status and the recently edited chapters of one story (S1-E17-06, G10a, NEWLOOK-8a-2).';
 
 
 
@@ -64461,6 +64556,7 @@ declare
   caller_id uuid := (select auth.uid());
   target_story_id uuid;
   saved_at timestamptz;
+  new_areas text[];
 begin
   -- Step 1: a signed-in writer and their own live story. A plan is private, so a read-only
   -- account may still plan; the account gate guards what others can see, not the writer's notes.
@@ -64472,12 +64568,21 @@ begin
     return jsonb_build_object('outcome', 'not_found');
   end if;
 
-  -- Step 2: change only the fields given; the text is trimmed, and the table's checks refuse
+  -- Step 2: the added areas, when given, as a sorted list without repeats.
+  if jsonb_typeof(changes -> 'added_areas') = 'array' then
+    select coalesce(array_agg(distinct area order by area), '{}') into new_areas
+    from jsonb_array_elements_text(changes -> 'added_areas') as area;
+  end if;
+
+  -- Step 3: change only the fields given; the text is trimmed, and the table's checks refuse
   -- anything out of range.
   update public.story_plans set
     logline = coalesce(btrim(changes ->> 'logline'), logline),
     series_name = coalesce(btrim(changes ->> 'series_name'), series_name),
     word_target = coalesce((changes ->> 'word_target')::integer, word_target),
+    target_unit = coalesce(changes ->> 'target_unit', target_unit),
+    poem_kind = coalesce(changes ->> 'poem_kind', poem_kind),
+    added_areas = coalesce(new_areas, added_areas),
     writing_status = coalesce(changes ->> 'writing_status', writing_status),
     publishing_route = coalesce(changes ->> 'publishing_route', publishing_route),
     linked_project_label = coalesce(btrim(changes ->> 'linked_project_label'), linked_project_label),
@@ -64493,7 +64598,7 @@ $$;
 ALTER FUNCTION "public"."update_story_plan"("story_slug" "text", "changes" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."update_story_plan"("story_slug" "text", "changes" "jsonb") IS 'Changes the plan''s own fields of one of the caller''s stories: logline, series, word target, writing status, publishing route and linked project (S1-E17-03, S1-E17-04).';
+COMMENT ON FUNCTION "public"."update_story_plan"("story_slug" "text", "changes" "jsonb") IS 'Changes the plan''s own fields of one of the caller''s stories: logline, series, target and what it counts, kind of poems, added areas, writing status, publishing route and linked project (S1-E17-03, S1-E17-04, NEWLOOK-8a-2).';
 
 
 
@@ -70489,13 +70594,19 @@ CREATE TABLE IF NOT EXISTS "public"."story_plans" (
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "public_areas" "text"[] DEFAULT '{}'::"text"[] NOT NULL,
     "relationship_colours" "jsonb" DEFAULT '{}'::"jsonb" NOT NULL,
+    "target_unit" "text" DEFAULT 'words'::"text" NOT NULL,
+    "poem_kind" "text" DEFAULT ''::"text" NOT NULL,
+    "added_areas" "text"[] DEFAULT '{}'::"text"[] NOT NULL,
+    CONSTRAINT "story_plans_added_areas_known" CHECK (("added_areas" <@ ARRAY['characters'::"text", 'relationships'::"text", 'world'::"text", 'storyline'::"text"])),
     CONSTRAINT "story_plans_linked_project_label_length" CHECK (("char_length"("linked_project_label") <= 60)),
     CONSTRAINT "story_plans_linked_project_url_web" CHECK ((("linked_project_url" = ''::"text") OR (("linked_project_url" ~* '^https?://[^\s]+$'::"text") AND ("char_length"("linked_project_url") <= 2000)))),
     CONSTRAINT "story_plans_logline_length" CHECK (("char_length"("logline") <= 400)),
+    CONSTRAINT "story_plans_poem_kind_known" CHECK (("poem_kind" = ANY (ARRAY[''::"text", 'free_verse'::"text", 'rhyming'::"text", 'sonnets'::"text", 'short_forms'::"text", 'prose_poems'::"text", 'mixed'::"text"]))),
     CONSTRAINT "story_plans_public_areas_known" CHECK (("public_areas" <@ ARRAY['characters'::"text", 'relationship_map'::"text", 'family_tree'::"text", 'bible'::"text", 'timeline'::"text"])),
     CONSTRAINT "story_plans_publishing_route_known" CHECK (("publishing_route" = ANY (ARRAY['undecided'::"text", 'serial_here'::"text", 'complete_here'::"text", 'here_and_elsewhere'::"text"]))),
     CONSTRAINT "story_plans_relationship_colours_known" CHECK ("public"."relationship_colours_are_valid"("relationship_colours")),
     CONSTRAINT "story_plans_series_name_length" CHECK (("char_length"("series_name") <= 120)),
+    CONSTRAINT "story_plans_target_unit_known" CHECK (("target_unit" = ANY (ARRAY['words'::"text", 'poems'::"text", 'lines'::"text"]))),
     CONSTRAINT "story_plans_word_target_range" CHECK ((("word_target" >= 1) AND ("word_target" <= 5000000))),
     CONSTRAINT "story_plans_writing_status_known" CHECK (("writing_status" = ANY (ARRAY['planning'::"text", 'drafting'::"text", 'revising'::"text", 'editing'::"text", 'finished'::"text", 'on_hold'::"text"])))
 );
@@ -70526,6 +70637,18 @@ COMMENT ON COLUMN "public"."story_plans"."public_areas" IS 'The plan''s areas re
 
 
 COMMENT ON COLUMN "public"."story_plans"."relationship_colours" IS 'The swatch the writer picked for each relationship category, only those changed (CALM-9, E25).';
+
+
+
+COMMENT ON COLUMN "public"."story_plans"."target_unit" IS 'What the target counts: words, poems or lines (NEWLOOK-8a-2, board E38). word_target holds the number.';
+
+
+
+COMMENT ON COLUMN "public"."story_plans"."poem_kind" IS 'The kind of poems in a book of poems: free_verse, rhyming, sonnets, short_forms, prose_poems or mixed; empty when not said (NEWLOOK-8a-2, board E38).';
+
+
+
+COMMENT ON COLUMN "public"."story_plans"."added_areas" IS 'Plan areas the writer added beyond the ones the category starts with: characters, relationships, world, storyline (NEWLOOK-8a-2, board E38).';
 
 
 
@@ -82647,6 +82770,10 @@ REVOKE ALL ON FUNCTION "public"."chapter_like_totals"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."chapter_line_count"("draft" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."chapter_move_notes"("story_slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."chapter_move_notes"("story_slug" "text") TO "authenticated";
 
@@ -85842,6 +85969,10 @@ GRANT ALL ON FUNCTION "public"."place_chapter_on_board"("chapter_code" "text", "
 
 
 REVOKE ALL ON FUNCTION "public"."plan_area_names"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."plan_areas"("plan_story_id" "uuid") FROM PUBLIC;
 
 
 

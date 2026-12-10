@@ -17,14 +17,20 @@
  */
 import type { StoryPlanSummary } from '../api/storyPlanList';
 
+import type { TargetUnit } from './planAreas';
 import { planGroupOf } from './planGroups';
+import { writtenInUnit } from './planProgress';
 
 /** How long an edit counts as recent enough to stand in for the published parts: one day. */
 const recentEditMilliseconds = 24 * 60 * 60 * 1000;
 
-/** The words fact: "X of Y words", or "X words" alone. */
+/**
+ * The words fact: "X of Y words", or "X words" alone; for a target in poems or lines the unit
+ * says which ("8 of 30 poems", NEWLOOK-8a-2, board E38).
+ */
 export type PlanWordsFact =
-  { kind: 'ofTarget'; written: number; target: number } | { kind: 'wordsOnly'; written: number };
+  | { kind: 'ofTarget'; written: number; target: number; unit: TargetUnit }
+  | { kind: 'wordsOnly'; written: number; unit: TargetUnit };
 
 /** The published parts, before they are put into words. */
 export type PlanPublishedFact =
@@ -48,11 +54,18 @@ export interface PlanCardFacts {
  * @returns "of target" while the story has a target and isn't finished, otherwise the words alone
  */
 export function planWordsFact(plan: StoryPlanSummary): PlanWordsFact {
-  // Step: a finished story has reached its end, so the target no longer says anything (board E20).
+  // Step 1: count in the target's own unit (words, poems or lines; board E38).
+  const unit = plan.targetUnit;
+  const written = writtenInUnit(unit, {
+    words: plan.wordsWritten,
+    lines: plan.linesWritten,
+    poems: plan.chapterCount,
+  });
+  // Step 2: a finished story has reached its end, so the target no longer says anything (E20).
   if (plan.writingStatus === 'finished' || plan.wordTarget <= 0) {
-    return { kind: 'wordsOnly', written: plan.wordsWritten };
+    return { kind: 'wordsOnly', written, unit };
   }
-  return { kind: 'ofTarget', written: plan.wordsWritten, target: plan.wordTarget };
+  return { kind: 'ofTarget', written, target: plan.wordTarget, unit };
 }
 
 /**
