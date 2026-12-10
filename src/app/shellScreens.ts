@@ -61,7 +61,6 @@ const focusScreens: readonly FocusScreenRule[] = [
   { pattern: '/s/:storySlug/:chapterCode', titleKey: 'reading', backTo: '/s/:storySlug' },
   { pattern: '/s/:storySlug/:chapterCode/:spot', titleKey: 'reading', backTo: '/s/:storySlug' },
   // Talking.
-  { pattern: '/messages/:handle', titleKey: 'chat', backTo: '/messages' },
   { pattern: '/forums/:forumSlug/new', titleKey: 'newThread', backTo: '/forums/:forumSlug' },
   { pattern: '/forums/:forumSlug/:threadNumber', titleKey: 'thread', backTo: '/forums/:forumSlug' },
 ];

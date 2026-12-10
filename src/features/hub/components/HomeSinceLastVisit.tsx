@@ -86,14 +86,14 @@ export function HomeSinceLastVisit({ now }: { now: Date }) {
       <HomeSectionHead
         headingId="home-since"
         heading={t('hub.home.since.heading')}
-        linkTo="/notifications"
+        linkTo="/inbox?show=notes"
         linkWords={t('hub.home.since.notifications')}
       />
       <ul className="m-0 list-none border-t border-hairline p-0">
         {rows.map((row) => (
           <li key={row.key} className="border-b border-hairline">
             <Link
-              to="/notifications"
+              to="/inbox?show=notes"
               className="flex min-h-11 items-center gap-4 px-1 py-3 text-ink no-underline hover:underline"
             >
               {/* The round icon is decoration: the words say everything. */}

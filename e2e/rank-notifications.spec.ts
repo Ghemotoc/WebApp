@@ -105,7 +105,7 @@ test.describe('rank notices and rank pills (IDEAS-3a)', () => {
     await page.context().close();
   });
 
-  for (const view of everyView(['/notifications'])) {
+  for (const view of everyView(['/inbox?show=notes'])) {
     test(`axe: a rank notice at ${view.width} px, ${view.theme}, ${view.language}`, async ({
       browser,
     }) => {

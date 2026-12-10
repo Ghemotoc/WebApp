@@ -6,8 +6,7 @@
  * The kind of writer comes from that story's category (fiction, poetry or essays); the database
  * picks the story (chat_partner_story(), through conversation_with()), so the line never names a
  * story the reader couldn't open. Someone with no readable story gets no line.
- * Who calls it: ChatHeader (the whole line) and ChatFocusBar (the kind of writer only, as the
- * phone board draws it). What it calls: the messages translations.
+ * Who calls it: InboxChatPanel's header (NEWLOOK-9a). What it calls: the messages translations.
  */
 import type { Conversation } from '../api/messages';
 import { useMessagesTranslation } from '../registerMessagesTranslations';

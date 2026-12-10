@@ -23,7 +23,7 @@ import { Notice } from '@/components/ui/Notice';
 import { PersonAvatar } from '@/features/avatars/components/PersonAvatar';
 import type { Conversation } from '@/features/messages/api/messages';
 import { ChatBlockDialog } from '@/features/messages/components/ChatBlockDialog';
-import { ChatBottom, MessagesRegion } from '@/features/messages/components/ChatPanel';
+import { ChatBottom, MessagesRegion } from '@/features/messages/components/ChatParts';
 import { usePartnerLine } from '@/features/messages/hooks/usePartnerLine';
 import { useConversation } from '@/features/messages/hooks/useMessages';
 import { useMessagesTranslation } from '@/features/messages/registerMessagesTranslations';
@@ -112,7 +112,7 @@ function LoadedPanel(props: {
         <MessagesRegion chat={chat} />
       </div>
       <div className={cn('border-t border-border px-6 py-4', isStopped && 'bg-surface')}>
-        <ChatBottom chat={chat} state={props.state} composerLook="labelled" />
+        <ChatBottom chat={chat} state={props.state} />
       </div>
     </>
   );

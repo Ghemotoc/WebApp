@@ -7,7 +7,7 @@
  * for good), then "Delete chat" in the danger colour and "Keep the chat". It is a native <dialog>
  * opened with showModal(), so focus moves inside and Escape keeps the chat; focus starts on "Keep
  * the chat", the safe choice, because the main button comes first (design books item 8).
- * Who shows it: DeleteChatControl and InboxChatMoreMenu. What it calls: nothing; the caller
+ * Who shows it: InboxChatMoreMenu. What it calls: nothing; the caller
  * deletes.
  */
 import { useEffect, useRef } from 'react';

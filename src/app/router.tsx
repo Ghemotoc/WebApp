@@ -480,23 +480,34 @@ const hubRoutes: RouteObject[] = [
 ];
 
 /**
- * The Inbox (NEWLOOK-9a) and Notifications (S1-E7-01), loaded when opened; the top bar's Inbox
- * button opens the Inbox, and /notifications stays for the email choices and decisions until
- * DESIGN places them in the Inbox (docs/board-fixes.md). And the
- * one-click unsubscribe from a notification email (S1-E7-02), which works signed out.
+ * A route that forwards an old address into the Inbox (NEWLOOK-9a). The forward is loaded when
+ * opened, so the first load carries none of the Inbox's code.
+ *
+ * @param path - the old address
+ * @param to - the part of the Inbox it opens: messages or notes
+ * @returns the route
+ */
+function forwardToInbox(path: string, to: 'messages' | 'notes'): RouteObject {
+  return {
+    path,
+    HydrateFallback: PageFallback,
+    lazy: async () => {
+      const { ForwardToInbox } = await import('@/features/inbox/components/ForwardToInbox');
+      return { Component: () => <ForwardToInbox to={to} /> };
+    },
+  };
+}
+
+/**
+ * The Inbox (NEWLOOK-9a), loaded when opened: messages, notes and requests in one place. The old
+ * /notifications (S1-E7-01) and /messages (S1-E9-01) addresses forward into it (ForwardToInbox),
+ * since boards E14 to E17 placed their last pieces in the Inbox. And the one-click unsubscribe
+ * from a notification email (S1-E7-02), which works signed out.
  */
 const notificationRoutes: RouteObject[] = [
   // The Inbox (NEWLOOK-9a, boards E11 to E13): messages, notes and requests in one place.
   lazyPage('/inbox', async () => (await import('@/features/inbox/components/InboxPage')).InboxPage),
-  {
-    path: '/notifications',
-    HydrateFallback: PageFallback,
-    lazy: async () => {
-      const { NotificationsPage } =
-        await import('@/features/notifications/components/NotificationsPage');
-      return { Component: NotificationsPage };
-    },
-  },
+  forwardToInbox('/notifications', 'notes'),
   {
     path: '/unsubscribe',
     HydrateFallback: PageFallback,
@@ -509,17 +520,14 @@ const notificationRoutes: RouteObject[] = [
 ];
 
 /**
- * Private messages (S1-E9-01): the chats at /messages and one chat, by the other person's
- * username, at /messages/:handle. The page is loaded when opened.
+ * Private messages (S1-E9-01) live in the Inbox since NEWLOOK-9a: /messages forwards to the Inbox
+ * on Messages and /messages/:handle to that chat in the Inbox's panel, so emails and old links
+ * keep working.
  */
-const messagesRoutes: RouteObject[] = ['/messages', '/messages/:handle'].map((path) => ({
-  path,
-  HydrateFallback: PageFallback,
-  lazy: async () => {
-    const { MessagesPage } = await import('@/features/messages/components/MessagesPage');
-    return { Component: MessagesPage };
-  },
-}));
+const messagesRoutes: RouteObject[] = [
+  forwardToInbox('/messages', 'messages'),
+  forwardToInbox('/messages/:handle', 'messages'),
+];
 
 /**
  * My certificates, one certificate and the public check of a code (bundle CLASSES, part e;

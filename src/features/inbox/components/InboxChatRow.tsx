@@ -10,6 +10,7 @@ import { Link } from 'react-router';
 
 import { PersonAvatar } from '@/features/avatars/components/PersonAvatar';
 import type { ConversationSummary } from '@/features/messages/api/messages';
+import { useSharedLink } from '@/features/messages/hooks/useSharedLink';
 import { cn } from '@/lib/utils';
 
 import { inboxHref, type InboxFilter, type InboxMessageItem } from '../lib/inboxItems';
@@ -49,10 +50,12 @@ export function InboxChatRow(props: {
   const { t } = useInboxTranslation();
   const { chat } = props.item;
   const preview = usePreview(chat);
+  // A story link being sent rides along while a chat is picked (GAPS-7a).
+  const shared = useSharedLink();
   return (
     <li>
       <Link
-        to={inboxHref({ filter: props.filter, chat: chat.otherHandle })}
+        to={inboxHref({ filter: props.filter, chat: chat.otherHandle, share: shared.path })}
         aria-current={props.isOpen ? 'true' : undefined}
         className={cn(rowBoxClasses, props.isOpen ? 'bg-hero' : 'hover:bg-tint')}
       >

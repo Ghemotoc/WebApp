@@ -31,8 +31,7 @@ const memberPages = [
   '/write',
   '/write/new',
   '/together',
-  '/notifications',
-  '/messages',
+  '/inbox',
   '/settings',
 ];
 

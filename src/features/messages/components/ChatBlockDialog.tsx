@@ -5,9 +5,9 @@
  *
  * It uses the same block as the profile (useBlock → set_block(), S1-E5-05), which ends the
  * follows both ways; the database then refuses messages both ways. Nothing is sent to the other
- * person. Once blocked, the chat is gone from both lists, so the reader goes back to Messages.
+ * person. Once blocked, the chat is gone from both lists, so the reader goes back to the Inbox.
  * No doodles (DoD: safety screens).
- * Who shows it: ChatHeader. What it calls: useBlock, then refreshes every Messages query.
+ * Who shows it: InboxChatPanel and InboxRequestRow (NEWLOOK-9a). What it calls: useBlock, then refreshes every Messages query.
  */
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
@@ -43,7 +43,7 @@ export function ChatBlockDialog({
   onClose,
   handle,
   name,
-  afterBlockTo = '/messages',
+  afterBlockTo = '/inbox?show=messages',
 }: ChatBlockDialogProps) {
   const { t } = useMessagesTranslation();
   const block = useBlock();

@@ -13,7 +13,7 @@
  * and opens inside the app; lib/storyLinks.ts decides what counts, and the story's own rules
  * (rating, blocks, visibility) still decide whether the reader may open it. A message the
  * moderation team removed reads "[Removed by the moderation team]".
- * Who shows it: ChatPanel. What it calls: ReportButton (S1-E10-01) and lib/storyLinks.ts.
+ * Who shows it: MessagesRegion (ChatParts). What it calls: ReportButton (S1-E10-01) and lib/storyLinks.ts.
  */
 import { useId, useState } from 'react';
 import { Link } from 'react-router';

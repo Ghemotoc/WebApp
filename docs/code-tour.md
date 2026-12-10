@@ -526,28 +526,30 @@ the parent's email → /parent-consent/answer#<token> (ParentAnswerPage, signed 
 Sending a message, from the profile to the other person's top bar:
 
 ```
-/u/:handle → ProfileBandActions "Message" (only when can_message is true) → /messages/:handle
-MessagesPage → ChatList (useConversations → my_conversations())          src/features/messages/
-            → ChatPanel (useConversation → conversation_with()) + AboutChatPanel
+/u/:handle → ProfileBandActions "Message" (only when can_message is true) → /inbox?show=messages&chat=:handle
+InboxPage → the list (useInbox → my_conversations() and my_notifications())    src/features/inbox/
+          → InboxChatPanel (useConversation → conversation_with())
+            → ChatParts: MessagesRegion + ChatBottom                         src/features/messages/
   MessageComposer → send_message(handle, words)
     → conversation_can_send(): can_message() for a new chat, may_keep_writing() for one going on
     → take_rate_limit('message'); a new chat: start_conversation() → accepted, or a request
     → messages, conversations.last_message_at
 the other person: InboxHeaderLink (useUnreadMessageCount → unread_message_count(), every minute)
-  → /messages → Requests: RequestActions → answer_message_request(accept or delete)
+  → /inbox?show=requests: the row's Accept or Decline → answer_message_request(accept or delete)
   → opening the chat → mark_conversation_read()
 ```
 
-The open chat asks again every 5 seconds and the list every 15, instead of Realtime (the bell's choice, READ-3). Each message from the other person has `<ReportButton itemType="message">`, behind its "…" button (board E13). Tests: `206` in `supabase/tests/database/`, `e2e/messages.spec.ts`.
+Since NEWLOOK-9a the old `/messages` and `/messages/:handle` addresses forward into the Inbox (`ForwardToInbox`), and `/notifications` too. The open chat asks again every 5 seconds and the list every 15, instead of Realtime (the bell's choice, READ-3). Each message from the other person has `<ReportButton itemType="message">`, behind its "…" button (board E13). Tests: `206` in `supabase/tests/database/`, `e2e/messages.spec.ts`.
 
 Boards E12 and E13 (BOOKS-4) added three reads, all in `…_books_e12_e13_chat_partner_and_new_chat.sql` (tests `412`), none of them changing who may write to whom:
 
 ```
-NewChatButton → useNewChatPeople → new_chat_people()
+InboxNewChatDialog (board E14) → InboxNewChatPeople → useNewChatPeople → new_chat_people()
   → the people the caller follows, live and not staff, kept only when conversation_can_send() says yes
-ChatHeader / ChatFocusBar → usePartnerLine(chat.latestStory)
+  → useStartChat → send_message() → /inbox?show=messages&chat=:handle
+InboxChatPanel's header → usePartnerLine(chat.latestStory)
   → conversation_with().latest_story ← chat_partner_story(): their newest story the reader may open
-AboutChatPanel / ChatPanel → chat.adultsSwitchStops
+ChatBottom → chat.adultsSwitchStops
   → conversation_with().adults_switch_stops ← my_adults_switch_stops_chat(): a 16 or 17-year-old's own switch
 ```
 
@@ -556,8 +558,8 @@ AboutChatPanel / ChatPanel → chat.adultsSwitchStops
 From a chat to the moderator's case page, and blocking:
 
 ```
-ChatPanel → ChatHeader                                                    src/features/messages/
-  Block → ChatBlockDialog → useBlock → set_block() (ends the follows both ways) → back to /messages
+InboxChatPanel's header                                                    src/features/inbox/
+  Block → ChatBlockDialog → useBlock → set_block() (ends the follows both ways) → back to the Inbox
     send_message() and conversation_with() then refuse the pair both ways (S1-E9-01)
   Report → <ReportButton itemType="profile">; each message from the other person → itemType="message"
     ReportDialog says the message and up to 20 before it go with it → report_item('message', id)
@@ -582,9 +584,11 @@ Settings shows one group at a time (Profile, Email and sign-in, Privacy, Notific
 ## Message settings and Delete chat (S1-E9-04)
 
 ```
-/messages "Message settings" or a "Change" link → /settings#messages → MessageSettingsSection     src/features/messages/
+A "Change" link → /settings#messages → MessageSettingsSection     src/features/messages/
+/inbox?panel=settings (board E15) → InboxSettingsPanel → the same MessageAudienceChoices and
+  MessageAdultsSwitch, then InboxEmailChoices (useSaveMessageEmails, useEmailSettings)
   useSaveMessageSettings → set_message_audience() and set_adults_may_message() (16 and 17 only)
-About this chat → DeleteChatControl → useDeleteChat → delete_conversation(handle)
+Inbox chat's More (board E16) → InboxChatMoreMenu → DeleteChatDialog → useDeleteChat → delete_conversation(handle)
   → conversation_members.deleted_at for the caller; my_conversations(), conversation_with() and the
     messages_select_member policy leave out what came before it (chat_cleared_at(), which answers a signed-in caller about their own chats only; FINAL-2)
 pg_cron 'purge-deleted-chats' nightly → purge_deleted_chats() → keeps held_message_ids() (reported + context)
@@ -601,7 +605,7 @@ Tests: `208` in `supabase/tests/database/`, `e2e/message-settings.spec.ts`. The 
 /u/:handle → get_writer_profile() → is_limited (no bio, no join month), library_open
   → ProfileLibrary → browse_stories('reader_library', handle) → "View more" → /u/:readerHandle/library
 AppLayout → PresenceHeartbeat → note_i_am_online() every minute while switched on
-ProfileBand, ChatHeader, ChatList → useOnlineHandles → who_is_online(handles) → OnlineDot
+ProfileBand → useOnlineHandles → who_is_online(handles) → "Online" in words (NEWLOOK-6)
 ```
 
 Under-18s start on the most private value of each choice; the database fills the defaults in. Tests: `209` in `supabase/tests/database/`, `e2e/privacy-settings.spec.ts`.
@@ -1240,7 +1244,7 @@ Story settings › Cover / Settings › Profile picture (only while the picture_
 
 **Possible returning users (ADMIN-2f2).** `/api/signup-context` (`functions/api/signup-context.ts`, locally `server/pages-functions-plugin.ts`) adds `ipToken` from `server/signup-ip.ts`: the visitor's IP scrambled under this month's and last month's key (`IP_SCRAMBLE_SECRET`), signed with `SIGNUP_CONTEXT_SECRET`. The sign-up form passes it as `signup_ip` (`src/features/auth/api/signUp.ts`); `create_profile_from_sign_up()` step 7 calls `record_sign_up_ips()`, which checks it with `verified_signup_ips()`, keeps the values in `sign_up_ips` and, through `recently_banned_ip_matches()`, calls `flag_possible_returning_user()`: a `returning_user` case on the new profile and `case_account_links` rows. Never a block. The case page shows them in `CaseAccountLinks` (`src/features/moderation/components/`, with `LinkAccountForm`), through `useCaseAccountLinks` and `admin_case_account_links()`, `admin_link_returning_user()` and `admin_unlink_returning_user()`, which write the audit log.
 
-**Drawn avatars (ADMIN-2g).** Settings › Profile shows `AvatarBuilderSection` (`src/features/avatars/`): a live preview, three tabs of picture tiles and colour swatches with the background colour under them whichever tab is open (`AvatarEditorTabs`, on the shared `src/components/ui/Tabs.tsx`; parts, tabs, `avatarPartsUnderTabs` and `avatarPartsNotOffered` from `lib/avatarOptions.ts`; no drop-downs since AVATAR-1, no clothes since 7 Nov 2026), Surprise me, Undo, Save and "Use my initials instead". Save calls `set_my_avatar_recipe()`, which checks the recipe with `avatar_recipe_valid()` and keeps it in `profiles.avatar_recipe`. Every round avatar (`ProfileAvatar`, `ChatAvatar`) asks `profile_avatar_look()` (the recipe and the initials colour in one read, G11a) through `AvatarImage` and draws it with `lib/drawAvatar.ts` (DiceBear's Micah art, head and shoulders so the clothes show, loaded on first use; credited under the editor; ADR 0016). Profile picture uploads are gone: no insert policy on the `avatars` bucket any more.
+**Drawn avatars (ADMIN-2g).** Settings › Profile shows `AvatarBuilderSection` (`src/features/avatars/`): a live preview, three tabs of picture tiles and colour swatches with the background colour under them whichever tab is open (`AvatarEditorTabs`, on the shared `src/components/ui/Tabs.tsx`; parts, tabs, `avatarPartsUnderTabs` and `avatarPartsNotOffered` from `lib/avatarOptions.ts`; no drop-downs since AVATAR-1, no clothes since 7 Nov 2026), Surprise me, Undo, Save and "Use my initials instead". Save calls `set_my_avatar_recipe()`, which checks the recipe with `avatar_recipe_valid()` and keeps it in `profiles.avatar_recipe`. Every round avatar (`ProfileAvatar`, `PersonAvatar`) asks `profile_avatar_look()` (the recipe and the initials colour in one read, G11a) through `AvatarImage` and draws it with `lib/drawAvatar.ts` (DiceBear's Micah art, head and shoulders so the clothes show, loaded on first use; credited under the editor; ADR 0016). Profile picture uploads are gone: no insert policy on the `avatars` bucket any more.
 
 ```
 admin_pictures_to_check() / admin_case_picture()
@@ -1899,7 +1903,7 @@ Tests: `148-chapter-likes.test.sql`, `149-comments.test.sql`, `150-comment-react
 
 ## Notifications (S1-E7-01)
 
-The Inbox button in the top bar (`InboxHeaderLink` in `src/features/inbox/`, while signed in, NEWLOOK-9a) adds the unread notes to the chats with new messages and opens `/inbox`; `/notifications` still lists the notes:
+The Inbox button in the top bar (`InboxHeaderLink` in `src/features/inbox/`, while signed in, NEWLOOK-9a) adds the unread notes to the chats with new messages and opens `/inbox`, which lists the notes (`/notifications` forwards to it):
 
 ```
 chapter_publish_now() ─┐ queues chapter_published        follows_users ─ trigger follows_users_notify
@@ -1911,14 +1915,14 @@ post_comment() ────────┘ queues comment_posted            comm
                                              ▼  notify(): never one's own action, never across a block;
                                                 grouped rows (reactions an hour, followers a day) count people
                                              notifications (the person told reads only their own rows)
-NotificationsPage → hooks/useNotifications → api/notifications.ts → my_notifications()
+InboxPage (Notes) → useInbox → hooks/useNotifications → api/notifications.ts → my_notifications()
 InboxHeaderLink → hooks/useUnreadNotificationCount (every 60 s and on focus) → my_unread_notification_count()
 "Mark as read" / opening a row → hooks/useMarkNotificationsRead → mark_notifications_read()
 ```
 
-Reading applies the reader's rules again (`notification_is_shown()`): a chapter they can no longer open (rating, block, moderation) or someone either side now blocks is left out, so the badge and the list always agree. A moderation decision is always shown and `is_required` (DSA art. 17). Answers carry usernames and display names, never a user ID. The words for each kind are picked in `lib/notificationText.ts`; the day headings in `lib/dayGroups.ts` (Romanian time).
+Reading applies the reader's rules again (`notification_is_shown()`): a chapter they can no longer open (rating, block, moderation) or someone either side now blocks is left out, so the badge and the list always agree. A moderation decision is always shown and `is_required` (DSA art. 17). Answers carry usernames and display names, never a user ID. The words for each kind are picked in `lib/notificationText.ts`. Since NEWLOOK-9a the notes are part of the Inbox (`/notifications` forwards to `/inbox?show=notes`).
 
-Tests: `154-notifications.test.sql`, `lib/notificationText.test.ts`, `lib/dayGroups.test.ts`, `e2e/notifications.spec.ts`.
+Tests: `154-notifications.test.sql`, `lib/notificationText.test.ts`, `e2e/notifications.spec.ts`.
 
 **The end of a followed story (BOOKS B06, user story 2.6).** When the chapter a `chapter_published` job names is the writer's marked last chapter (`chapters.is_last`), `notify_chapter_published()` tells the story's and the writer's followers once with the kind `story_completed` instead of `new_chapter` ("Lia Scrie finished Stația meteo.", opening the story page). It sits under Stories, and its email follows the person's New chapters choice (`email_delivery_for()`, the `storyCompleted` line in `email.json`). Tests: `404-story-completed-notification.test.sql`, `e2e/last-chapter.spec.ts`.
 
@@ -2176,7 +2180,7 @@ What the notifications epic left in place for March. The epic report is `docs/ep
 
 | Kind | Where | Story |
 | --- | --- | --- |
-| Screens | the Inbox button in the top bar (`InboxHeaderLink`, NEWLOOK-9a) and `/notifications` (`NotificationsPage`, in `src/features/notifications/`) | 7-01 |
+| Screens | the Inbox button in the top bar (`InboxHeaderLink`, NEWLOOK-9a) and the Inbox's notes at `/inbox?show=notes` (`/notifications` forwards there; `src/features/inbox/`) | 7-01 |
 | Tables | `notifications` (the person told reads their own) | 7-01 |
 | Functions | `notify()`, `run_notification_jobs()`, the triggers on `follows_users`, `comment_reactions` and `cases`; `my_notifications()`, `my_unread_notification_count()`, `mark_notifications_read()`; `notification_is_shown()` applies the reader's rules when they look | 7-01 |
 | Jobs | `run-notification-jobs` every minute, `purge-old-notifications` nightly | 7-01 |
@@ -2493,7 +2497,7 @@ The liquid glass Library board draws "Your lists": lists of stories a reader mak
 - Where it lives: `src/features/sharing/` (see its README). The reader screen adds `ShareButtonWhenNear` to `ChapterEnd`'s row (it fetches `ShareButton` when the row nears the screen, `src/lib/use-is-near.ts`) and `QuoteShareWatcher` under the chapter (it fetches `QuoteShareBar` on the first selection). With a mouse, `SelectionComment`'s dark bar over the words (boards B12, B14) opens a slot (`src/lib/selectionBarSlot.ts`) and `QuoteShareBar` portals Quote card, the passage link and Discuss into it after "Add a note"; on touch, or with notes off, they stay in the bar at the foot (NEWLOOK-5b); `reading/lib/toSharedChapter.ts` hands them only public things (address, titles, number, pen name).
 - How a share travels: Share → on a touch screen with a share menu, `navigator.share()`; otherwise `copyText()` and the lazily loaded `ShareDialog` → `lib/countShare.ts` (fetched after the share) → `record_chapter_share()` → `chapter_shares` (a total per chapter per day, never who) → the hourly `compute_story_scores()` adds `story_share_points()` with the `ranking_weight_shares` setting. The link is `lib/shareLink.ts`: the chapter's address on the brand's website, with no query string.
 - How a quote card travels: selecting text in `[data-protected-text]` → `useQuoteSelection` (once per frame) → the bar, if `quote_card_state()` allows it (fetched on the first selection by `QuoteShareWatcher`; signed in, readable, the writer's `stories.quote_cards_enabled` on) → `LoadedQuoteDialog` (fetched on the first press) → `QuoteCardDialog` draws the card on a canvas (`lib/quoteCard.ts`, never stored) → the first Copy image or Save image calls `make_quote_card()`, which records `quote_cards` (one per reader per chapter, Q17) and counts a share. "already_made" opens `QuoteLimitDialog`.
-- Send in Messages (GAPS-7): `SendInMessagesLink` in both share dialogs (signed-in readers only) → `/messages?share=<story path>` (`src/lib/storyLinks.ts` accepts only a story, chapter or passage path of this website) → `useSharedLink` keeps the link while the reader picks or starts a chat → `MessageComposer` opens with it (`initialBody`) → it is sent only when the reader presses Send. `ChatMessages` draws story links of this website as router links (`splitStoryLinks()`); every other link stays plain text.
+- Send in Messages (GAPS-7): `SendInMessagesLink` in both share dialogs (signed-in readers only) → `/inbox?show=messages&share=<story path>` (`src/lib/storyLinks.ts` accepts only a story, chapter or passage path of this website) → `useSharedLink` keeps the link while the reader picks a chat in the Inbox or starts one with New chat (`SharedLinkNotice` above the Inbox) → `MessageComposer` opens with it (`initialBody`) → it is sent only when the reader presses Send. `ChatMessages` draws story links of this website as router links (`splitStoryLinks()`); every other link stays plain text.
 - Quote card backgrounds (GAPS-7): `useCardBackground` decides the card's background from a colour, the story's cover or the reader's own picture. The cover comes with `share_options()` (`cover`: its kind and, for a drawn one, its colours; `lib/coverBackground.ts`), an uploaded one through `story_cover_picture()`. The reader's own picture: `OwnPictureChoice` → `useQuoteCardPicture` → `pictures/api/quoteCardPicture.ts` → the private `quote-card-pictures` bucket → `register_quote_card_picture()` (one per reader; the earlier one is retired) → the picture check, as every upload → `my_quote_card_picture()`; `remove_my_quote_card_picture()` takes it away. `lib/quoteCard.ts` draws a picture blurred under a veil (`paintPicture`). Tests: `supabase/tests/database/329-quote-card-backgrounds.test.sql`.
 - The writer's switch: "Quote cards" in `StoryStatusSection` → `update_my_story()` with `quote_cards_enabled`.
 - Both actions have hourly limits in the `rate_limits` setting (`chapter_share`, `quote_card`). Tests: `supabase/tests/database/181-share-and-quote-cards.test.sql`, `src/features/sharing/lib/*.test.ts`, `e2e/share.spec.ts`.
@@ -3130,7 +3134,7 @@ The account gate is the one place minors are held back: while `adults_only` is o
 ## An email when a private message arrives, with quiet hours (IDEAS-2c1)
 
 - Settings › Messages ends with "Emails about messages" (`MessageEmailSettings`), read through `my_message_settings()` (its `email` part, parsed in `api/messageEmails.ts`) and saved with `set_message_emails()` via `useSaveMessageEmails()`. The choices are four columns on `profiles`; empty means the default for the age group (`message_email_choices()`). Under-18s keep quiet hours that cover 22:00 to 07:00 (Q50).
-- A new message → trigger `queue_message_email()` → one `email_outbox` row per chat (delivery `message`, `conversation_id`, `send_after` from `message_email_send_time()`: 5 minutes on, or the end of quiet hours, Romanian time). `email_worker_claim()` waits for `send_after`, then asks `message_email_items()`, which drops the email when the chat was read, declined or blocked. `server/notification-emails.ts` writes it: who wrote and a link to `/messages/<username>`, never the words.
+- A new message → trigger `queue_message_email()` → one `email_outbox` row per chat (delivery `message`, `conversation_id`, `send_after` from `message_email_send_time()`: 5 minutes on, or the end of quiet hours, Romanian time). `email_worker_claim()` waits for `send_after`, then asks `message_email_items()`, which drops the email when the chat was read, declined or blocked. `server/notification-emails.ts` writes it: who wrote and a link to `/messages/<username>` (which forwards to that chat in the Inbox), never the words.
 - Migration `…_ideas2_c1_message_emails.sql`. Tests: `supabase/tests/database/280-message-emails.test.sql`, `server/notification-emails.test.ts`, `e2e/message-emails.spec.ts`.
 
 ## A kind "No thanks" and what a teen's parent agreed to (IDEAS-2c2)
@@ -3482,7 +3486,8 @@ story_hidden_here()       stories.hidden_in_countries holds that country; never 
 - `/inbox` (`src/features/inbox/components/InboxPage.tsx`) puts chats, message requests and notifications in one list beside a bordered panel (boards E11 to E13). Nothing new is stored: `hooks/useInbox.ts` reads the same `useConversations()` and `useNotifications()` that Messages and Notifications read, and `lib/inboxItems.ts` merges them newest first and counts them for the four filter buttons.
 - The address carries the view: `?show=messages|notes|requests` picks the filter, `&chat=<username>` opens a chat in the panel (`InboxChatPanel`, which reuses Messages' `ChatBottom`, so `conversation_with()` still decides whether the field, a request's buttons or the line saying why shows), `&note=<id>` opens a note on a chapter (`InboxNotePanel`, whose reply goes through `post_comment()` with `reply_to`, into the chapter's notes).
 - A request is answered on its row (`hooks/useRequestAnswer.ts`): Accept, or Decline (the database's delete; the sender isn't told); Block opens Messages' `ChatBlockDialog`.
-- Part 2 put one Inbox button in the top bar and the phone header (`InboxHeaderLink`, board A01): a quiet button with one raspberry count of chats with new messages plus unread notes, its name saying the same ("Inbox, 3 new"); it replaced the Messages icon and the bell. `/messages` and `/notifications` stay as pages until DESIGN places what only they hold (New chat, message settings and emails, notification emails, decisions) in the Inbox (docs/board-fixes.md). e2e: `e2e/support/inboxButton.ts`.
+- Part 2 put one Inbox button in the top bar and the phone header (`InboxHeaderLink`, board A01): a quiet button with one raspberry count of chats with new messages plus unread notes, its name saying the same ("Inbox, 3 new"); it replaced the Messages icon and the bell. e2e: `e2e/support/inboxButton.ts`.
+- Part 3 drew what only the old pages held into the Inbox, from boards E14 to E17 (approved by Robert, 10 Dec 2026, 22:07 UTC): New chat as a dialog (`?dialog=new-chat`, `InboxNewChatDialog`), Inbox settings in the panel (`?panel=settings`, `InboxSettingsPanel`: who can message, messages from adults, and the emails), More with Delete chat on an open chat (`InboxChatMoreMenu`, `DeleteChatDialog`) and a decision about a post in the panel with its reasons and "Ask for another look" (`InboxDecisionPanel`, the AppealForm from `src/features/statements/`). Then `/messages`, `/messages/:handle` and `/notifications` forward into the Inbox (`ForwardToInbox`, keeping `?share=`), and the old pages and their parts were deleted.
 
 ## Story stats (PREMIUM-4)
 
