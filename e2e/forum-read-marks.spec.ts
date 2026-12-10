@@ -131,7 +131,7 @@ test.describe('read and unread in the forums (FORUMS-1d, S1-E8-04)', () => {
     addReply('Second post, written later.');
     addReply('Third post, written later.');
     await page.reload();
-    await expect(threadRow(page).getByText('New posts since the last visit')).toBeAttached();
+    await expect(threadRow(page).getByText(/^(\d+ new|New posts)$/)).toBeAttached();
     await threadRow(page).getByRole('link', { name: threadTitle }).click();
     await expect(page).toHaveURL(/\?post=2$/);
     await expect(page.locator('#post-2')).toBeFocused();
@@ -141,7 +141,7 @@ test.describe('read and unread in the forums (FORUMS-1d, S1-E8-04)', () => {
   test('Mark as read on a forum, and Mark all as read on the index', async ({ browser }) => {
     addReply('Fourth post.');
     const page = await openAs(browser, 'teacher', '/forums/first-chapters');
-    await expect(threadRow(page).getByText('New posts since the last visit')).toBeAttached();
+    await expect(threadRow(page).getByText(/^(\d+ new|New posts)$/)).toBeAttached();
     await page.getByRole('button', { name: 'Mark as read: First chapters' }).click();
     await expect(threadRow(page).getByText('No new posts')).toBeAttached();
 
@@ -159,7 +159,7 @@ test.describe('read and unread in the forums (FORUMS-1d, S1-E8-04)', () => {
   test('a visitor sees no dots and nothing to mark', async ({ browser }) => {
     const page = await openAs(browser, null, '/forums');
     await expect(forumRow(page)).toBeVisible();
-    await expect(page.getByText('New posts since the last visit')).toHaveCount(0);
+    await expect(page.getByText(/^\d+ new$/)).toHaveCount(0);
     await expect(page.getByText('New posts', { exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Mark (all )?as read/ })).toHaveCount(0);
     await expect(page.getByRole('region', { name: 'New for you' })).toHaveCount(0);

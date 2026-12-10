@@ -33,16 +33,15 @@
     "inside": "Subforumuri",
     "noThreads": "Încă nu sunt discuții aici.",
     "notFound": "Nu există niciun forum la această adresă.",
-    "back": "Înapoi la forumuri"
+    "back": "Înapoi la forumuri",
+    "beforePosting": "Înainte să postezi aici"
   },
   "list": {
     "heading": "Discuții",
     "start": "Începe o discuție",
-    "startedBy": "Începută de {{name}}",
     "replies_one": "{{count, number}} răspuns",
     "replies_few": "{{count, number}} răspunsuri",
     "replies_other": "{{count, number}} de răspunsuri",
-    "lastReply": "Ultimul mesaj {{time}}, de {{name}}",
     "showMore": "Arată mai multe discuții",
     "loadFailed": "Nu am putut încărca discuțiile. Verifică-ți conexiunea și încearcă din nou.",
     "logInToStart": "Intră ca să începi o discuție",
@@ -53,12 +52,18 @@
     "sortLabel": "Ordinea firelor",
     "sort": {
       "latest": "Activitate recentă",
-      "newest": "Cele mai noi",
+      "newest": "Cele mai noi fire",
       "replies": "Cele mai multe răspunsuri"
     },
     "shownOf_one": "{{shown, number}} din {{count, number}} fir",
     "shownOf_few": "{{shown, number}} din {{count, number}} fire",
-    "shownOf_other": "{{shown, number}} din {{count, number}} de fire"
+    "shownOf_other": "{{shown, number}} din {{count, number}} de fire",
+    "by": "de {{name}}",
+    "lastReplyAgo": "ultimul răspuns {{time}}",
+    "readOnly": "doar de citit",
+    "newCount_one": "{{count, number}} nouă",
+    "newCount_few": "{{count, number}} noi",
+    "newCount_other": "{{count, number}} de noi"
   },
   "person": {
     "deleted": "Cont șters",

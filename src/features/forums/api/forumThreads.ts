@@ -193,6 +193,8 @@ export interface ForumThreadSummary {
   isUnread: boolean | null;
   /** The first post new to the reader, where the list opens it; null when none is. */
   firstUnreadPost: number | null;
+  /** How many posts are new to the reader (board F03's "3 new"); 0 when none, null for a visitor. */
+  newCount: number | null;
   /** Pinned to the top of its forum (S1-E8-05). */
   isSticky: boolean;
   /** Locked: readable, no replies (S1-E8-05). */
@@ -460,6 +462,7 @@ function summaryFrom(row: JsonObject): ForumThreadSummary {
     lastPoster: personFrom(row['last_poster']),
     isUnread: typeof row['is_unread'] === 'boolean' ? row['is_unread'] : null,
     firstUnreadPost: typeof row['first_unread_post'] === 'number' ? row['first_unread_post'] : null,
+    newCount: typeof row['new_count'] === 'number' ? row['new_count'] : null,
     isSticky: row['is_sticky'] === true,
     isLocked: row['is_locked'] === true,
     isAnswered: row['is_answered'] === true,

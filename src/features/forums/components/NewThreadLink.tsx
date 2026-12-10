@@ -4,8 +4,9 @@
  * New thread with the forum to pick first. Signed out, it reads Log in to post and opens Log in").
  * Since NEWLOOK-9b it is the shared main button with the plus icon of board F01.
  *
- * Who shows it: ForumsPage's header. What it calls: useSession; the link opens /forums/new
- * (NewThreadPage) or /sign-in.
+ * Who shows it: the headings of ForumsPage and ForumPage (board F03: New thread with the forum
+ * already picked). What it calls: useSession; the link opens /forums/new (NewThreadPage), a
+ * forum's own new-thread page, or /sign-in.
  */
 import { Link } from 'react-router';
 
@@ -21,9 +22,10 @@ const mainLink = buttonClassName();
 /**
  * Renders the link.
  *
+ * @param props.to - where New thread goes: the forum picker by default, or one forum's page
  * @returns "New thread", "Log in to post", or nothing while the session is unknown
  */
-export function NewThreadLink() {
+export function NewThreadLink({ to = '/forums/new' }: { to?: string }) {
   const { t } = useForumsTranslation();
   const { userId, isKnown } = useSession();
   if (!isKnown) return null;
@@ -35,7 +37,7 @@ export function NewThreadLink() {
     );
   }
   return (
-    <Link to="/forums/new" className={mainLink}>
+    <Link to={to} className={mainLink}>
       <ActionIcon name="plus" size={20} />
       {t('header.newThread')}
     </Link>

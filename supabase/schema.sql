@@ -31098,7 +31098,10 @@ CREATE OR REPLACE FUNCTION "public"."forum_thread_summary_json"("target" "public
     SET "search_path" TO ''
     AS $$
 declare
+  -- The first post the caller has not read yet, or null when nothing is new.
   first_unread integer := public.forum_first_unread_post(target);
+  -- A visitor has no read marks, so the unread facts stay null for them (S1-E8-04).
+  is_visitor boolean := (select auth.uid()) is null;
 begin
   return jsonb_build_object(
     'number', target.thread_number,
@@ -31112,8 +31115,10 @@ begin
                     where latest.thread_id = target.id
                       and public.forum_post_state_for_caller(latest) in ('live', 'hidden')
                     order by latest.post_number desc limit 1),
-    'is_unread', case when (select auth.uid()) is null then null else first_unread is not null end,
+    'is_unread', case when is_visitor then null else first_unread is not null end,
     'first_unread_post', first_unread,
+    -- NEWLOOK-9b: how many posts are new, counted the same way as New for you.
+    'new_count', case when is_visitor then null else public.forum_unread_post_count(target) end,
     'is_sticky', target.is_sticky,
     'is_locked', target.locked_at is not null,
     -- IDEAS-3f: the starter marked a reply that answered it, and that reply can still be read.

@@ -33,15 +33,14 @@
     "inside": "Subforums",
     "noThreads": "No threads here yet.",
     "notFound": "There’s no forum at this address.",
-    "back": "Back to the forums"
+    "back": "Back to the forums",
+    "beforePosting": "Before posting here"
   },
   "list": {
     "heading": "Threads",
     "start": "Start a thread",
-    "startedBy": "Started by {{name}}",
     "replies_one": "{{count, number}} reply",
     "replies_other": "{{count, number}} replies",
-    "lastReply": "Last post {{time}} by {{name}}",
     "showMore": "Show more threads",
     "loadFailed": "We couldn’t load the threads. Check your connection and try again.",
     "logInToStart": "Get in to start a thread",
@@ -50,15 +49,21 @@
     "pinned": "Pinned",
     "locked": "Locked",
     "answered": "Answered",
-    "sortLabel": "Order of the threads",
+    "sortLabel": "Sort threads",
     "sort": {
       "latest": "Latest activity",
-      "newest": "Newest",
+      "newest": "Newest threads",
       "replies": "Most replies"
     },
     "shownOf_one": "{{shown, number}} of {{count, number}} thread",
     "shownOf_few": "{{shown, number}} of {{count, number}} threads",
-    "shownOf_other": "{{shown, number}} of {{count, number}} threads"
+    "shownOf_other": "{{shown, number}} of {{count, number}} threads",
+    "by": "by {{name}}",
+    "lastReplyAgo": "last reply {{time}}",
+    "readOnly": "read only",
+    "newCount_one": "{{count, number}} new",
+    "newCount_few": "{{count, number}} new",
+    "newCount_other": "{{count, number}} new"
   },
   "person": {
     "deleted": "Deleted account",
