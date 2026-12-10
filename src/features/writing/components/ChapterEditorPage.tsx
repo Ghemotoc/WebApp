@@ -3,13 +3,14 @@
  *
  * Who shows it: the router, at /write/s/:storySlug/c/:chapterCode; "Create and write chapter
  * one" (NewStoryPage), Manage chapters and the cards on the Write page lead here.
- * What it shows, as board D05 draws it at 1440 px: the editor's own bar under the top bar (Back
- * to chapters, the story with "Chapter 16 · Saved · 240 words", Focus mode, Compare versions after
- * a conflict, Preview and Publish; EditorBar), then three columns: the chapter list on the left
- * (WritingChapterList, with Manage chapters and New chapter), the formatting bar and the paper in
- * the middle (EditorToolbarDock, EditorPaper) and, on the right, the chapter's plan
- * (ChapterPlanPanel, which closes to a "Plan for this chapter" button) over "Story details"
- * (EditorStoryDetails). Focus mode hides everything but the bar, the formatting bar and the paper.
+ * What it shows, as board D05 draws it at 1440 px (NEWLOOK-7b): the editor's own 64 px lilac bar
+ * in place of the website's top bar (Back to the chapters with the story's title, "Chapter 4 ·
+ * Draft · Saved", the Layout, Focus mode, Compare versions after a conflict, Preview, Schedule and
+ * Publish chapter; EditorBar), then three columns on the Isabelline ground: the chapter list with
+ * Add chapter and the yellow Today box on the left (EditorChaptersColumn), the white paper with the
+ * formatting bar across its top in the middle (EditorPaper, EditorToolbarDock), and Chapter
+ * settings, the readers waiting, a play's or a poem's panel and the folded plan on the right
+ * (EditorSettingsColumn). Focus mode hides everything but the bar and the paper.
  * Below 1024 px: header A only (Back, the chapter, the save and Publish), no tab bar, the
  * formatting bar floating above the keyboard and the plan as a sheet from the bottom.
  * Publish opens the publish panel (PublishPanel, S1-E3-03; its own design is D06) in a sheet.
@@ -27,21 +28,19 @@
  * against the chapter's target with the long-chapter warning under the paper (ChapterWordsLine).
  */
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useParams, useSearchParams } from 'react-router';
 
-import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
-import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { Sheet } from '@/components/ui/Sheet';
 import { brand } from '@/config/brand';
-import { chapterHeading } from '@/lib/chapter-kinds';
+import { chapterHeading, chapterUnitOf, type ChapterUnit } from '@/lib/chapter-kinds';
 import { ChapterPlanPanel } from '@/features/atlas/components/ChapterPlanPanel';
 import { ChapterWordsLine } from '@/features/atlas/components/ChapterWordsLine';
-import { WritingChapterList } from '@/features/atlas/components/WritingChapterList';
 import { useOnlineStatus } from '@/features/offline/hooks/useOnlineStatus';
 
 import type { MyChapter } from '../api/chapters';
@@ -51,26 +50,29 @@ import { useChapterDraft } from '../hooks/useChapterDraft';
 import { useChapterKind, type ChapterKindState } from '../hooks/useChapterKind';
 import { useChapterLayout } from '../hooks/useChapterLayout';
 import { useChapterEditor } from '../hooks/useChapterEditor';
+import { useEditorHistory } from '../hooks/useEditorHistory';
 import { useChapterPublishing } from '../hooks/useChapterPublishing';
 import { useDeviceDraft } from '../hooks/useDeviceDraft';
 import { useFootnoteEditing } from '../hooks/useFootnoteEditing';
 import { useMyStories } from '../hooks/useMyStories';
 import { usePlayCast } from '../hooks/usePlayCast';
 import { usePoemAlignment } from '../hooks/usePoemAlignment';
+import { usePoemSettings } from '../hooks/usePoemSettings';
 import { usePlayCaret } from '../hooks/usePlayCaret';
 import { useRememberedCaret } from '../hooks/useRememberedCaret';
 import type { DeviceDraft } from '../lib/draftStore';
 import { useEditorTranslation } from '../registerEditorTranslations';
 
+import { ChapterHistoryView } from './ChapterHistoryView';
 import { ChapterPreviewDialog } from './ChapterPreviewDialog';
 import { CompareVersionsDialog } from './CompareVersionsDialog';
 import { useIsWideEditor } from '../hooks/useIsWideEditor';
 import { EditorBar } from './EditorBar';
+import { EditorChaptersColumn } from './EditorChaptersColumn';
 import { EditorPaper } from './EditorPaper';
-import { EditorStoryDetails } from './EditorStoryDetails';
+import { EditorSettingsColumn } from './EditorSettingsColumn';
 import { EditorToolbarDock } from './EditorToolbarDock';
 import { LinkDialog } from './LinkDialog';
-import { NewChapterButton } from './NewChapterButton';
 import { PlayCastPanel } from './PlayCastPanel';
 import { PoemPanel } from './PoemPanel';
 import { PlayNameBar } from './PlayNameBar';
@@ -135,6 +137,25 @@ function editorStartFor(chapter: MyChapter, deviceDraft: DeviceDraft | null): Ed
   };
 }
 
+/** Saved text that replaces what is on screen, with the draft's version and word count. */
+interface ReplacingText {
+  title: string;
+  body: string;
+  wordCount: number;
+  version: number;
+}
+
+/**
+ * A poem's settings in the "This poem" box: its alignment (LAYOUTS-4) and its line numbers for
+ * readers and own rating (NEWLOOK-7b), all from board D15.
+ *
+ * @param chapter - the chapter being edited
+ * @returns poemAlignment and poemSettings
+ */
+function usePoemBox(chapter: MyChapter) {
+  return { poemAlignment: usePoemAlignment(chapter), poemSettings: usePoemSettings(chapter) };
+}
+
 /** The loaded editor's state: the title, the word count, the TipTap editor and the autosave. */
 function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
   const { t } = useEditorTranslation();
@@ -175,19 +196,20 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
   // A play's cast and caret (LAYOUTS-2, board D14): the Characters panel, the suggested names.
   const playCast = usePlayCast(chapter.story.slug, editing.editor);
   const playCaret = usePlayCaret(editing.editor, layout.layout === 'play');
-  // A poem's alignment (LAYOUTS-4, board D15): Left or Centre.
-  const poemAlignment = usePoemAlignment(chapter);
+  // A poem's "This poem" box (board D15): alignment, line numbers for readers and own rating.
+  const poemBox = usePoemBox(chapter);
   /** A title change: keep it and mark the draft as changed. */
   function changeTitle(value: string) {
     setTitle(value);
     autosave.markChanged();
   }
-  /** "Keep the other version": its title and text replace what is on screen. */
-  function loadOther(other: MyChapter) {
-    setTitle(other.draftTitle);
-    editing.loadBody(other.draftBody);
-    setWordCount(other.wordCount);
-    autosave.acceptOther(other.draftVersion);
+  /** Text the server already has replaces what is on screen: "Keep the other version" after a
+   *  conflict, and History's restore (board D20). */
+  function replaceText(saved: ReplacingText) {
+    setTitle(saved.title);
+    editing.loadBody(saved.body);
+    setWordCount(saved.wordCount);
+    autosave.acceptOther(saved.version);
   }
   return {
     title,
@@ -196,13 +218,13 @@ function useLoadedEditor(chapter: MyChapter, start: EditorStart) {
     characterCount,
     autosave,
     editing,
-    loadOther,
+    replaceText,
     layout,
     kind,
     footnotes,
     playCast,
     playCaret,
-    poemAlignment,
+    ...poemBox,
   };
 }
 
@@ -221,7 +243,12 @@ function useConflictChoices(loaded: ReturnType<typeof useLoadedEditor>) {
     },
     keepOther: (other: MyChapter) => {
       setComparing(false);
-      loaded.loadOther(other);
+      loaded.replaceText({
+        title: other.draftTitle,
+        body: other.draftBody,
+        wordCount: other.wordCount,
+        version: other.draftVersion,
+      });
     },
   };
 }
@@ -259,23 +286,28 @@ function EditorDialogs(props: {
 }
 
 /** The editor's open panels: preview, publish, the plan (beside or as a sheet) and focus mode. */
-function usePanels(hasLayoutPanel: boolean) {
+function usePanels() {
   // Manage chapters' More menu opens the preview or the publish panel straight away (board D03).
   const [searchParams] = useSearchParams();
   const [isPreviewOpen, setPreviewOpen] = useState(searchParams.has('preview'));
   const [isPublishOpen, setPublishOpen] = useState(searchParams.has('publish'));
-  // "?publish=later" (the Schedule item) opens the dialog on Later.
-  const startsLater = searchParams.get('publish') === 'later';
-  // A play or a poem opens with its own panel and the plan folded to its button (boards D14, D15).
-  const [isPlanOpen, setPlanOpen] = useState(!hasLayoutPanel);
+  // "?publish=later" (the Schedule item) and the bar's Schedule open the dialog on Later.
+  const [startsLater, setStartsLater] = useState(searchParams.get('publish') === 'later');
+  // Board D05 leaves the plan out of the first screen, so it starts folded to its button.
+  const [isPlanOpen, setPlanOpen] = useState(false);
   const [isPlanSheetOpen, setPlanSheetOpen] = useState(false);
   const [isFocusMode, setFocusMode] = useState(false);
   return {
     isPreviewOpen,
     setPreviewOpen,
     isPublishOpen,
-    setPublishOpen,
     startsLater,
+    /** Opens the publish dialog, on Now or on Later. */
+    openPublish: (isLater: boolean) => {
+      setStartsLater(isLater);
+      setPublishOpen(true);
+    },
+    closePublish: () => setPublishOpen(false),
     isPlanOpen,
     setPlanOpen,
     isPlanSheetOpen,
@@ -289,77 +321,26 @@ function usePanels(hasLayoutPanel: boolean) {
  * The layout's own box: a play's Characters (board D14), a poem's "This poem" (board D15), or
  * nothing for prose.
  */
-function LayoutPanel({ loaded }: { loaded: ReturnType<typeof useLoadedEditor> }) {
+function LayoutPanel({
+  loaded,
+  story,
+}: {
+  loaded: ReturnType<typeof useLoadedEditor>;
+  story: MyStory | null;
+}) {
   const editor = loaded.editing.editor;
   if (loaded.layout.layout === 'play') {
     return <PlayCastPanel editor={editor} cast={loaded.playCast} caret={loaded.playCaret} />;
   }
   if (loaded.layout.layout !== 'poem') return null;
   return (
-    <PoemPanel editor={editor} alignment={loaded.poemAlignment} wordCount={loaded.wordCount} />
-  );
-}
-
-/**
- * The right column from 1024 px: in a play the Characters panel first (board D14), then the
- * chapter's plan (or its button) over Story details.
- */
-function PlanColumn(props: {
-  chapter: MyChapter;
-  story: MyStory | null;
-  loaded: ReturnType<typeof useLoadedEditor>;
-  panels: ReturnType<typeof usePanels>;
-}) {
-  const { t } = useEditorTranslation();
-  const { chapter, panels, loaded } = props;
-  // The plan's fields have fixed ids, so it is drawn here only when this column shows (1024 px).
-  const isWide = useIsWideEditor();
-  return (
-    <div className="hidden min-w-0 flex-col gap-4 lg:flex">
-      {isWide && <LayoutPanel loaded={loaded} />}
-      {isWide && panels.isPlanOpen ? (
-        <ChapterPlanPanel
-          slug={chapter.story.slug}
-          chapterCode={chapter.code}
-          wordCount={loaded.wordCount}
-          onClose={() => panels.setPlanOpen(false)}
-        />
-      ) : (
-        <button
-          type="button"
-          aria-expanded={false}
-          onClick={() => panels.setPlanOpen(true)}
-          className={buttonClassName({ variant: 'secondary' }, 'self-start')}
-        >
-          <ActionIcon name="list" />
-          {t('plan.open')}
-        </button>
-      )}
-      {props.story !== null && <EditorStoryDetails story={props.story} />}
-    </div>
-  );
-}
-
-/** The left column from 1024 px: the story's chapters, Manage chapters and New chapter. */
-function ChaptersColumn({ chapter }: { chapter: MyChapter }) {
-  const { t } = useEditorTranslation();
-  const slug = chapter.story.slug;
-  return (
-    <div className="hidden min-w-0 lg:block">
-      <WritingChapterList
-        slug={slug}
-        openChapterCode={chapter.code}
-        footer={
-          <div className="flex flex-col items-start gap-2">
-            <Link to={`/write/s/${slug}/chapters`} className={buttonClassName({ variant: 'text' })}>
-              {t('manageChapters')}
-            </Link>
-            {/* S1-E17-24: a new chapter from the list is an ordinary draft chapter. */}
-            <NewChapterButton slug={slug} label={t('newChapter')} variant="secondary" />
-          </div>
-        }
-      />
-    </div>
+    <PoemPanel
+      editor={editor}
+      alignment={loaded.poemAlignment}
+      settings={loaded.poemSettings}
+      bookRating={story?.rating ?? null}
+      wordCount={loaded.wordCount}
+    />
   );
 }
 
@@ -367,12 +348,15 @@ function ChaptersColumn({ chapter }: { chapter: MyChapter }) {
 function AboveThePaper(props: {
   loaded: ReturnType<typeof useLoadedEditor>;
   conflict: ReturnType<typeof useConflictChoices>;
+  /** "The version from Yesterday, 21:40 is back in the draft" after History's restore. */
+  restoredNotice: string | null;
 }) {
   const { t } = useEditorTranslation();
   const { autosave, layout } = props.loaded;
   return (
     <>
       <SaveStatus state={autosave.state} />
+      {props.restoredNotice !== null && <Notice tone="success">{props.restoredNotice}</Notice>}
       {/* A refused save tries again every 10 seconds; Retry saves at once (design books item 13). */}
       {autosave.state.kind === 'failed' && (
         <ButtonRow>
@@ -394,58 +378,90 @@ function AboveThePaper(props: {
       {props.loaded.poemAlignment.hasFailed && (
         <Notice tone="error">{t('poem.alignmentFailed')}</Notice>
       )}
+      {props.loaded.poemSettings.failed === 'lineNumbers' && (
+        <Notice tone="error">{t('poem.lineNumbersFailed')}</Notice>
+      )}
+      {props.loaded.poemSettings.failed === 'rating' && (
+        <Notice tone="error">{t('poem.ratingFailed')}</Notice>
+      )}
     </>
   );
 }
 
-/** The middle column: the formatting bar, the paper and the lines under it. */
+/** The formatting bar: across the top of the paper from 1024 px, floating on phones. */
+function PaperToolbar(props: {
+  chapter: MyChapter;
+  loaded: ReturnType<typeof useLoadedEditor>;
+  onOpenPlan: () => void;
+  onOpenHistory: () => void;
+}) {
+  const { chapter, loaded } = props;
+  const editor = loaded.editing.editor;
+  if (editor === null) return null;
+  return (
+    <EditorToolbarDock
+      editor={editor}
+      onLink={loaded.editing.openLinkDialog}
+      onFootnote={loaded.footnotes.insert}
+      isFootnoteOpen={loaded.footnotes.openNote !== null}
+      chapterId={chapter.id}
+      onOpenPlan={props.onOpenPlan}
+      onOpenHistory={props.onOpenHistory}
+      isPlay={loaded.layout.layout === 'play'}
+      playKind={loaded.playCaret.kind}
+      poemAlignment={loaded.layout.layout === 'poem' ? loaded.poemAlignment : null}
+      nameBar={
+        loaded.layout.layout === 'play' && <PlayNameBar editor={editor} caret={loaded.playCaret} />
+      }
+    />
+  );
+}
+
+/** The middle column: what needs the writer, the paper with its bar, and the lines under it. */
 function PaperColumn(props: {
   chapter: MyChapter;
   loaded: ReturnType<typeof useLoadedEditor>;
   conflict: ReturnType<typeof useConflictChoices>;
   onOpenPlan: () => void;
+  onOpenHistory: () => void;
+  restoredNotice: string | null;
   /** The story's language, which the title and the text are written in (RTL-1). */
   language: string;
 }) {
   const { chapter, loaded } = props;
-  const { editing, autosave } = loaded;
+  // Under 1024 px the paper carries the heading, Kind and Layout itself (board D05, header A).
+  const isWide = useIsWideEditor();
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      {editing.editor !== null && (
-        <EditorToolbarDock
-          editor={editing.editor}
-          onLink={editing.openLinkDialog}
-          onFootnote={loaded.footnotes.insert}
-          isFootnoteOpen={loaded.footnotes.openNote !== null}
-          chapterId={chapter.id}
-          onOpenPlan={props.onOpenPlan}
-          isPlay={loaded.layout.layout === 'play'}
-          playKind={loaded.playCaret.kind}
-          poemAlignment={loaded.layout.layout === 'poem' ? loaded.poemAlignment : null}
-          nameBar={
-            loaded.layout.layout === 'play' && (
-              <PlayNameBar editor={editing.editor} caret={loaded.playCaret} />
-            )
-          }
-        />
-      )}
-      <AboveThePaper loaded={loaded} conflict={props.conflict} />
+      <AboveThePaper
+        loaded={loaded}
+        conflict={props.conflict}
+        restoredNotice={props.restoredNotice}
+      />
       <EditorPaper
         chapterId={chapter.id}
         title={loaded.title}
         onTitleChange={loaded.changeTitle}
-        onTitleBlur={() => void autosave.saveNow()}
-        editor={editing.editor}
+        onTitleBlur={() => void loaded.autosave.saveNow()}
+        editor={loaded.editing.editor}
         layout={loaded.layout}
         kind={loaded.kind}
         poemAlignment={loaded.poemAlignment.alignment}
         wordCount={loaded.wordCount}
-        saveState={autosave.state}
+        toolbar={
+          <PaperToolbar
+            chapter={chapter}
+            loaded={loaded}
+            onOpenPlan={props.onOpenPlan}
+            onOpenHistory={props.onOpenHistory}
+          />
+        }
+        hasChoices={!isWide}
         footnotes={loaded.footnotes}
         playCaret={loaded.playCaret}
         language={props.language}
       />
-      {/* Words against the chapter's target, live (Story Atlas, S1-E17-23 and S1-E17-26). */}
+      {/* Words against the chapter's target and the long-chapter warning (S1-E17-23, S1-E17-26). */}
       <ChapterWordsLine
         slug={chapter.story.slug}
         chapterCode={chapter.code}
@@ -465,6 +481,7 @@ function PlanSheet(props: {
   chapter: MyChapter;
   loaded: ReturnType<typeof useLoadedEditor>;
   panels: ReturnType<typeof usePanels>;
+  story: MyStory | null;
 }) {
   const { t } = useEditorTranslation();
   const { chapter, loaded, panels } = props;
@@ -476,7 +493,7 @@ function PlanSheet(props: {
       title={t('plan.open')}
     >
       {/* A play's characters come first, as beside the paper (LAYOUTS-2, board D14). */}
-      {panels.isPlanSheetOpen && !isWide && <LayoutPanel loaded={loaded} />}
+      {panels.isPlanSheetOpen && !isWide && <LayoutPanel loaded={loaded} story={props.story} />}
       {/* Only while open, and only under 1024 px: the side panel uses the same field ids. */}
       {panels.isPlanSheetOpen && !isWide && (
         <ChapterPlanPanel
@@ -490,6 +507,30 @@ function PlanSheet(props: {
   );
 }
 
+/**
+ * The Publish dialog's heading and the line under it (board D06): "Publish chapter 4", then
+ * "Between floors · 1,240 words · Young Adult".
+ */
+function usePublishHeading(props: {
+  loaded: ReturnType<typeof useLoadedEditor>;
+  publishing: ReturnType<typeof useChapterPublishing>;
+  story: MyStory | null;
+}) {
+  const { t, i18n } = useEditorTranslation();
+  const { t: tWriting } = useTranslation('writing');
+  const number = props.publishing.lastState?.number ?? null;
+  const words = new Intl.NumberFormat(i18n.language).format(props.loaded.wordCount);
+  return {
+    publishHeading:
+      number === null ? t('publish.heading') : t('publish.headingNumbered', { number }),
+    publishLine: publishChapterLine({
+      title: props.loaded.title,
+      words: t('paper.words', { count: props.loaded.wordCount, formatted: words }),
+      rating: props.story === null ? null : tWriting(`rating.${props.story.rating}`),
+    }),
+  };
+}
+
 /** The sheets and dialogs that sit outside the columns: preview, publish and the phone plan. */
 function EditorSheets(props: {
   chapter: MyChapter;
@@ -498,9 +539,10 @@ function EditorSheets(props: {
   publishing: ReturnType<typeof useChapterPublishing>;
   panels: ReturnType<typeof usePanels>;
   language: string;
+  story: MyStory | null;
 }) {
-  const { t } = useEditorTranslation();
   const { chapter, loaded, panels, publishing } = props;
+  const { publishHeading, publishLine } = usePublishHeading(props);
   return (
     <>
       <EditorDialogs chapterCode={chapter.code} loaded={loaded} conflict={props.conflict} />
@@ -510,6 +552,7 @@ function EditorSheets(props: {
         markdown={panels.isPreviewOpen ? loaded.editing.readBody() : ''}
         isPoem={loaded.layout.layout === 'poem'}
         isCentredPoem={loaded.poemAlignment.alignment === 'centre'}
+        hasLineNumbers={loaded.poemSettings.showLineNumbers}
         isPlay={loaded.layout.layout === 'play'}
         language={props.language}
         onClose={() => panels.setPreviewOpen(false)}
@@ -517,9 +560,9 @@ function EditorSheets(props: {
       {/* Board D06: a dialog in the middle of the screen, the chapter named under its heading. */}
       <Sheet
         isOpen={panels.isPublishOpen}
-        onClose={() => panels.setPublishOpen(false)}
-        title={t('publish.heading')}
-        subtitle={publishChapterLine(t, publishing.lastState?.number ?? null, loaded.title)}
+        onClose={panels.closePublish}
+        title={publishHeading}
+        subtitle={publishLine}
         placement="centre"
       >
         <PublishPanel
@@ -529,12 +572,12 @@ function EditorSheets(props: {
           onSaveDraft={() => {
             // Board D06: "Save draft" saves at once and closes the dialog.
             void loaded.autosave.saveNow();
-            panels.setPublishOpen(false);
+            panels.closePublish();
           }}
           startsLater={panels.startsLater}
         />
       </Sheet>
-      <PlanSheet chapter={chapter} loaded={loaded} panels={panels} />
+      <PlanSheet chapter={chapter} loaded={loaded} panels={panels} story={props.story} />
     </>
   );
 }
@@ -544,16 +587,20 @@ function EditorSheets(props: {
  * and the other unnumbered kinds (CHAPTER-KINDS).
  *
  * @param kind - the chapter's kind as chosen now (useChapterKind)
+ * @param unit - "poem" in a book of poems ("Poem 7", board D15), else "chapter"
  * @returns the heading
  */
-function useKindHeading(kind: ChapterKindState): string {
+function useKindHeading(kind: ChapterKindState, unit: ChapterUnit): string {
   const { t } = useEditorTranslation();
-  return chapterHeading(t, { kind: kind.kind, kindNumber: kind.numberAsChapter });
+  return chapterHeading(t, { kind: kind.kind, kindNumber: kind.numberAsChapter }, unit);
 }
 
-/** The three columns from 1024 px; focus mode keeps only the paper, in the middle. */
+/**
+ * The three columns from 1024 px on the Isabelline ground (board D05: 240 | paper | 300, 32 px
+ * apart, 24 px under the bar and 32 px in from each side); focus mode keeps only the paper.
+ */
 const columnClasses = {
-  all: 'flex flex-col gap-6 lg:grid lg:grid-cols-[220px_minmax(0,1fr)_300px] lg:items-start lg:gap-8',
+  all: 'flex flex-col gap-6 lg:grid lg:grid-cols-[200px_minmax(0,1fr)_240px] lg:items-start lg:gap-6 xl:grid-cols-[240px_minmax(0,1fr)_300px] xl:gap-8',
   focus: 'mx-auto flex w-full max-w-[800px] flex-col gap-6',
 };
 
@@ -576,20 +623,145 @@ function EditorDocumentTitle(props: { chapter: MyChapter; title: string; heading
   );
 }
 
+/** The chapter's story in the writer's list (its language, rating and comments), once loaded. */
+function useStoryOfChapter(chapter: MyChapter): MyStory | null {
+  const writing = useMyStories();
+  return writing.stories.find((candidate) => candidate.slug === chapter.story.slug) ?? null;
+}
+
+/** The two side columns, or nothing in focus mode: chapters on the left, settings on the right. */
+function SideColumns(props: {
+  side: 'left' | 'right';
+  chapter: MyChapter;
+  story: MyStory | null;
+  heading: string;
+  loaded: ReturnType<typeof useLoadedEditor>;
+  panels: ReturnType<typeof usePanels>;
+  publishing: ReturnType<typeof useChapterPublishing>;
+  unit: ChapterUnit;
+}) {
+  const { chapter, loaded, panels } = props;
+  // The plan's fields and Kind carry fixed ids, so the right column is drawn only from 1024 px.
+  const isWide = useIsWideEditor();
+  if (panels.isFocusMode) return null;
+  if (props.side === 'left') {
+    return (
+      <EditorChaptersColumn
+        storySlug={chapter.story.slug}
+        chapterCode={chapter.code}
+        saveState={loaded.autosave.state}
+        unit={props.unit}
+      />
+    );
+  }
+  if (!isWide) return null;
+  return (
+    <EditorSettingsColumn
+      storySlug={chapter.story.slug}
+      chapterCode={chapter.code}
+      chapterStatus={props.publishing.state.status}
+      chapterHeading={props.heading}
+      kind={loaded.kind}
+      story={props.story}
+      followersToTell={props.publishing.followersToTell}
+      wordCount={loaded.wordCount}
+      layoutPanel={<LayoutPanel loaded={loaded} story={props.story} />}
+      isPlanOpen={panels.isPlanOpen}
+      onPlanOpenChange={panels.setPlanOpen}
+      layout={loaded.layout.layout}
+      unit={props.unit}
+    />
+  );
+}
+
+/** The editor's history (board D20), wired to the loaded editor's text and save. */
+function useLoadedHistory(chapter: MyChapter, loaded: ReturnType<typeof useLoadedEditor>) {
+  return useEditorHistory({
+    chapterCode: chapter.code,
+    readBody: loaded.editing.readBody,
+    saveNow: loaded.autosave.saveNow,
+    isAllSaved: loaded.autosave.isAllSaved,
+    readVersion: loaded.autosave.readVersion,
+    applyRestored: loaded.replaceText,
+  });
+}
+
+/** Everything the three columns read. */
+interface EditorColumnsProps {
+  chapter: MyChapter;
+  story: MyStory | null;
+  heading: string;
+  loaded: ReturnType<typeof useLoadedEditor>;
+  conflict: ReturnType<typeof useConflictChoices>;
+  panels: ReturnType<typeof usePanels>;
+  publishing: ReturnType<typeof useChapterPublishing>;
+  unit: ChapterUnit;
+  editorHistory: ReturnType<typeof useLoadedHistory>;
+  language: string;
+}
+
+/**
+ * The three columns: the chapters, the paper and the settings; or History (board D20) in the
+ * same columns. The editor stays on the page while History shows, hidden, so going back finds
+ * the text and the caret as they were.
+ */
+function EditorColumns(props: EditorColumnsProps) {
+  const { chapter, loaded, panels, editorHistory } = props;
+  const history = editorHistory.history;
+  const sides = { ...props };
+  return (
+    <>
+      {history.isOpen && (
+        <ChapterHistoryView
+          history={history}
+          nowTitle={loaded.title}
+          nowText={editorHistory.nowText}
+          wordCount={loaded.wordCount}
+          language={props.language}
+          isPublished={props.publishing.state.status === 'published'}
+          isRestoring={editorHistory.restoring.isRestoring}
+          restoreProblem={editorHistory.restoring.problem}
+          onRestore={editorHistory.restoring.restore}
+          columnClassName={columnClasses.all}
+        />
+      )}
+      <div
+        hidden={history.isOpen}
+        className={panels.isFocusMode ? columnClasses.focus : columnClasses.all}
+      >
+        <SideColumns side="left" {...sides} />
+        <PaperColumn
+          chapter={chapter}
+          loaded={loaded}
+          conflict={props.conflict}
+          onOpenPlan={() => panels.setPlanSheetOpen(true)}
+          onOpenHistory={editorHistory.openHistory}
+          restoredNotice={editorHistory.restoredNotice}
+          language={props.language}
+        />
+        <SideColumns side="right" {...sides} />
+      </div>
+    </>
+  );
+}
+
 /**
  * The editor itself, once the chapter is loaded: the bar, the three columns and the sheets.
  */
 function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorStart }) {
-  const writing = useMyStories();
   const loaded = useLoadedEditor(chapter, start);
   const conflict = useConflictChoices(loaded);
   const publishing = useChapterPublishing(chapter, loaded.autosave);
-  const panels = usePanels(chapter.layout !== 'prose');
-  const story = writing.stories.find((candidate) => candidate.slug === chapter.story.slug) ?? null;
+  const panels = usePanels();
+  const story = useStoryOfChapter(chapter);
+  const editorHistory = useLoadedHistory(chapter, loaded);
   // The story's language, which its words are written in (the reader's default until it loads).
   const storyLanguage = story?.languageCode ?? 'ro';
-  // "Chapter 3", or "Prologue" for a prologue (CHAPTER-KINDS).
-  const heading = useKindHeading(loaded.kind);
+  // A book of poems calls its parts poems (board D15); the rest call them chapters.
+  const unit = chapterUnitOf(story?.categorySlug ?? '');
+  // "Chapter 3", "Poem 7", or "Prologue" for a prologue (CHAPTER-KINDS).
+  const heading = useKindHeading(loaded.kind, unit);
+  const columns = { chapter, story, heading, loaded, conflict, panels, publishing, unit };
   return (
     <>
       <EditorDocumentTitle chapter={chapter} title={loaded.title} heading={heading} />
@@ -598,27 +770,26 @@ function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorSta
         storyTitle={chapter.story.title}
         storyLanguage={storyLanguage}
         chapterHeading={heading}
+        chapterStatus={publishing.state.status}
         wordCount={loaded.wordCount}
         saveState={loaded.autosave.state}
+        layout={loaded.layout}
         isFocusMode={panels.isFocusMode}
         onFocusModeChange={panels.setFocusMode}
         canCompare={loaded.autosave.state.kind === 'conflict'}
         onCompare={conflict.openCompare}
         onPreview={() => panels.setPreviewOpen(true)}
-        onPublish={() => panels.setPublishOpen(true)}
+        onSchedule={() => panels.openPublish(true)}
+        onPublish={() => panels.openPublish(false)}
+        history={
+          editorHistory.history.isOpen
+            ? { comparingWith: editorHistory.comparingWith, onBack: editorHistory.history.close }
+            : null
+        }
       />
-      <div className={panels.isFocusMode ? columnClasses.focus : columnClasses.all}>
-        {!panels.isFocusMode && <ChaptersColumn chapter={chapter} />}
-        <PaperColumn
-          chapter={chapter}
-          loaded={loaded}
-          conflict={conflict}
-          onOpenPlan={() => panels.setPlanSheetOpen(true)}
-          language={storyLanguage}
-        />
-        {!panels.isFocusMode && (
-          <PlanColumn chapter={chapter} story={story} loaded={loaded} panels={panels} />
-        )}
+      {/* Below 1024 px the formatting bar floats at the bottom, so the page keeps room for it. */}
+      <div className="px-3 pt-3 pb-20 sm:px-6 lg:px-8 lg:pt-6 lg:pb-8">
+        <EditorColumns {...columns} editorHistory={editorHistory} language={storyLanguage} />
       </div>
       <EditorSheets
         chapter={chapter}
@@ -627,6 +798,7 @@ function LoadedEditor({ chapter, start }: { chapter: MyChapter; start: EditorSta
         publishing={publishing}
         panels={panels}
         language={storyLanguage}
+        story={story}
       />
     </>
   );
@@ -698,13 +870,13 @@ export function ChapterEditorPage() {
   if (message !== null || chapter === null)
     return <EditorPageMessage kind={message ?? 'loading'} />;
   return (
-    // Below 1024 px the formatting bar floats at the bottom, so the page keeps room under the paper.
-    <PageContainer className="tmc-rise flex flex-col gap-6 pt-3 pb-20 lg:pt-6 lg:pb-12">
+    // Board D05: the whole editor sits on the Isabelline ground, the paper white on it.
+    <div className="tmc-rise min-h-dvh bg-editor-page">
       <LoadedEditor
         key={chapter.code}
         chapter={chapter}
         start={editorStartFor(chapter, device.deviceDraft)}
       />
-    </PageContainer>
+    </div>
   );
 }

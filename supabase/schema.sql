@@ -949,14 +949,15 @@ COMMENT ON TYPE "public"."remembered_place_kind" IS 'What a remembered place hol
 CREATE TYPE "public"."revision_reason" AS ENUM (
     'published',
     'edited',
-    'restored'
+    'restored',
+    'autosave'
 );
 
 
 ALTER TYPE "public"."revision_reason" OWNER TO "postgres";
 
 
-COMMENT ON TYPE "public"."revision_reason" IS 'Why a chapter revision was written: published, edited or restored (S1-E3-03, S1-E11-08).';
+COMMENT ON TYPE "public"."revision_reason" IS 'Why a chapter revision was written: published, edited, restored (S1-E3-03, S1-E11-08) or autosave, a snapshot the editor keeps at most every 10 minutes for History (NEWLOOK-7b, board D20).';
 
 
 
@@ -13759,6 +13760,8 @@ CREATE TABLE IF NOT EXISTS "public"."chapters" (
     "layout" "text" DEFAULT 'prose'::"text" NOT NULL,
     "poem_alignment" "text" DEFAULT 'left'::"text" NOT NULL,
     "kind" "text" DEFAULT 'chapter'::"text" NOT NULL,
+    "show_line_numbers" boolean DEFAULT false NOT NULL,
+    "own_rating" "public"."story_rating",
     CONSTRAINT "chapters_code_shape" CHECK (("code" ~ '^[a-z0-9]{8}$'::"text")),
     CONSTRAINT "chapters_draft_title_length" CHECK (("char_length"("draft_title") <= 120)),
     CONSTRAINT "chapters_draft_version_positive" CHECK (("draft_version" >= 1)),
@@ -13825,6 +13828,14 @@ COMMENT ON COLUMN "public"."chapters"."poem_alignment" IS 'How a poem''s lines s
 
 
 COMMENT ON COLUMN "public"."chapters"."kind" IS 'chapter (numbered) or a named part such as prologue or epilogue (CHAPTER-KINDS). A translation reads the original''s.';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."show_line_numbers" IS 'Readers see a poem''s line numbers only when this is on (board D15, NEWLOOK-7b). Set with set_chapter_line_numbers().';
+
+
+
+COMMENT ON COLUMN "public"."chapters"."own_rating" IS 'A poem''s own rating, never lower than its book''s; null means the same as the book (board D15, NEWLOOK-7b). Checked by chapter_is_readable(). Set with set_chapter_rating().';
 
 
 
@@ -18952,6 +18963,10 @@ CREATE OR REPLACE FUNCTION "public"."chapter_is_readable"("chapter_id" "uuid") R
       -- TRANSLATE-1a: a translated chapter can be read only while the chapter it translates can.
       and (chapters.translation_of_chapter_id is null
            or public.chapter_is_readable(chapters.translation_of_chapter_id))
+      -- NEWLOOK-7b (board D15): a poem rated above its book, only for readers its rating suits.
+      and (chapters.own_rating is null
+           or chapters.user_id = (select auth.uid())
+           or public.visitor_may_open_rating(chapters.own_rating))
   );
 $$;
 
@@ -31157,7 +31172,9 @@ begin
     and story.user_id is distinct from caller_id;
   -- CALM-9m (Robert, 23 Nov 2026, 09:04 UTC): a visitor opens an 18+ story's page, but its text
   -- only once they have said in this browser that they are 18 or over.
-  awaits_adult_answer := caller_id is null and story.rating = '18_plus'
+  -- NEWLOOK-7b (board D15): a poem rated above its book counts with its own rating.
+  awaits_adult_answer := caller_id is null
+    and greatest(story.rating, coalesce(chapter.own_rating, story.rating)) = '18_plus'
     and not public.visitor_said_adult();
   -- GROWTH-2 (Robert, 26 Nov 2026, 15:11 UTC): a public-domain classic is read whole by
   -- visitors too, so search engines can list its chapters; a writer's own story keeps the teaser.
@@ -31221,6 +31238,8 @@ begin
     'play_cast', case when chapter.layout = 'play' then story.play_cast else '[]'::jsonb end,
     -- LAYOUTS-4: a poem's alignment, left or centre (board D15's "This poem" panel).
     'poem_alignment', chapter.poem_alignment,
+    -- NEWLOOK-7b (board D15): readers see a poem's line numbers only when its writer turned them on.
+    'show_line_numbers', chapter.show_line_numbers,
     'text_continues', not app_only and not awaits_adult_answer
       and public.word_total(text_to_send) < public.word_total(chapter.published_body),
     'body', text_to_send,
@@ -33759,6 +33778,50 @@ ALTER FUNCTION "public"."jsonb_values_text"("document" "jsonb") OWNER TO "postgr
 
 
 COMMENT ON FUNCTION "public"."jsonb_values_text"("document" "jsonb") IS 'Internal: a jsonb object''s text values joined by spaces (S1-E17-30, S1-E17-12).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."keep_chapter_autosave"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+begin
+  -- Step 1: only the writer's own saves.
+  if caller_id is null or caller_id <> new.user_id then
+    return new;
+  end if;
+  -- Step 2: only when the words changed (a status change or a reorder keeps nothing).
+  if new.draft_body is not distinct from old.draft_body
+    and new.draft_title is not distinct from old.draft_title then
+    return new;
+  end if;
+  -- Step 3: an empty draft is nothing to go back to.
+  if btrim(coalesce(old.draft_body, '')) = '' and btrim(coalesce(old.draft_title, '')) = '' then
+    return new;
+  end if;
+  -- Step 4: at most one snapshot in any 10 minutes of writing.
+  if exists (
+    select 1 from public.chapter_revisions as kept
+    where kept.chapter_id = new.id
+      and kept.reason = 'autosave'
+      and kept.created_at > now() - interval '10 minutes'
+  ) then
+    return new;
+  end if;
+  -- Step 5: keep the words as they stood until now.
+  insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body)
+  values (new.id, new.user_id, caller_id, 'autosave', old.draft_title, old.draft_body);
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."keep_chapter_autosave"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."keep_chapter_autosave"() IS 'Trigger: keeps the words a writer''s own save replaces as an autosave revision, at most once every 10 minutes (NEWLOOK-7b, board D20).';
 
 
 
@@ -37615,6 +37678,53 @@ ALTER FUNCTION "public"."my_chapter_scene"("target_scene_id" "uuid") OWNER TO "p
 
 
 COMMENT ON FUNCTION "public"."my_chapter_scene"("target_scene_id" "uuid") IS 'Internal: one of the caller''s scenes, in a live chapter of theirs (S1-E17-25).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."my_chapter_versions"("chapter_code" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  target_chapter_id uuid;
+  listed jsonb;
+begin
+  if caller_id is null then
+    raise exception 'Sign in to see a chapter''s history.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 1: the caller's own live chapter.
+  select chapters.id into target_chapter_id from public.chapters
+  where chapters.code = chapter_code and chapters.user_id = caller_id and chapters.deleted_at is null;
+  if target_chapter_id is null then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  -- Step 2: its versions of the last 90 days ("Kept for 90 days", board D20).
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'id', recent.id,
+      'created_at', recent.created_at,
+      'reason', recent.reason,
+      'word_count', public.count_words(recent.body)
+    ) order by recent.created_at desc), '[]'::jsonb)
+  into listed
+  from (
+    select kept.id, kept.created_at, kept.reason, kept.body
+    from public.chapter_revisions as kept
+    where kept.chapter_id = target_chapter_id
+      and kept.user_id = caller_id
+      and kept.created_at > now() - interval '90 days'
+    order by kept.created_at desc
+    limit 50
+  ) as recent;
+  return jsonb_build_object('outcome', 'ok', 'versions', listed);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."my_chapter_versions"("chapter_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_chapter_versions"("chapter_code" "text") IS 'History (board D20): the caller''s own chapter''s versions of the last 90 days, newest first, at most 50: {outcome: ok, versions: [{id, created_at, reason, word_count}]} | {outcome: not_found} (NEWLOOK-7b).';
 
 
 
@@ -44286,6 +44396,29 @@ COMMENT ON FUNCTION "public"."purge_old_call_log"() IS 'Deletes call log rows ol
 
 
 
+CREATE OR REPLACE FUNCTION "public"."purge_old_chapter_autosaves"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  removed integer;
+begin
+  delete from public.chapter_revisions
+  where chapter_revisions.reason = 'autosave'
+    and chapter_revisions.created_at < now() - interval '90 days';
+  get diagnostics removed = row_count;
+  return removed;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."purge_old_chapter_autosaves"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."purge_old_chapter_autosaves"() IS 'Daily: deletes autosave snapshots older than 90 days ("Kept for 90 days", board D20); returns how many went (NEWLOOK-7b).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."purge_old_client_errors"() RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -49699,6 +49832,64 @@ COMMENT ON FUNCTION "public"."restore_chapter"("chapter_code" "text") IS 'Undoes
 
 
 
+CREATE OR REPLACE FUNCTION "public"."restore_chapter_version"("version_id" "uuid", "expected_version" integer) RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  chosen public.chapter_revisions;
+  chapter public.chapters;
+  saved_time timestamptz := now();
+begin
+  if caller_id is null then
+    raise exception 'Sign in to restore a version.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 1: the account gate, as for every save (is_active_member, S1-E1-02).
+  if not public.is_active_member() then
+    return jsonb_build_object('status', 'not_active');
+  end if;
+  -- Step 2: the caller's own version and its live chapter, locked against a save in between.
+  select * into chosen from public.chapter_revisions
+  where chapter_revisions.id = version_id and chapter_revisions.user_id = caller_id;
+  if not found then
+    return jsonb_build_object('status', 'not_found');
+  end if;
+  select * into chapter from public.chapters
+  where chapters.id = chosen.chapter_id and chapters.user_id = caller_id and chapters.deleted_at is null
+  for update;
+  if not found then
+    return jsonb_build_object('status', 'not_found');
+  end if;
+  -- Step 3: the same conflict rule as the autosave (S1-E3-02b).
+  if chapter.draft_version <> expected_version then
+    return jsonb_build_object('status', 'conflict', 'version', chapter.draft_version,
+      'saved_at', chapter.draft_saved_at);
+  end if;
+  -- Step 4: "Now stays as a version, so nothing is lost" (board D20).
+  insert into public.chapter_revisions (chapter_id, user_id, created_by_user_id, reason, title, body)
+  values (chapter.id, chapter.user_id, caller_id, 'autosave', chapter.draft_title, chapter.draft_body);
+  -- Step 5: the draft takes the chosen words; the published text stays as it is.
+  update public.chapters set
+    draft_title = chosen.title,
+    draft_body = chosen.body,
+    draft_version = chapter.draft_version + 1,
+    draft_saved_at = saved_time,
+    word_count = public.count_words(chosen.body)
+  where chapters.id = chapter.id;
+  return jsonb_build_object('status', 'saved', 'version', chapter.draft_version + 1,
+    'saved_at', saved_time, 'word_count', public.count_words(chosen.body));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."restore_chapter_version"("version_id" "uuid", "expected_version" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."restore_chapter_version"("version_id" "uuid", "expected_version" integer) IS 'History''s Restore this version (board D20): keeps the draft as a version, then puts the chosen version''s words in the draft: {status: saved, version, saved_at, word_count} | conflict | not_active | not_found (NEWLOOK-7b).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."restore_character_relationship"("removed" "jsonb") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -52929,6 +53120,35 @@ COMMENT ON FUNCTION "public"."set_chapter_layout"("chapter_code" "text", "chapte
 
 
 
+CREATE OR REPLACE FUNCTION "public"."set_chapter_line_numbers"("chapter_code" "text", "is_on" boolean) RETURNS "text"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+begin
+  if caller_id is null then
+    raise exception 'Sign in to change a chapter.' using errcode = 'insufficient_privilege';
+  end if;
+  update public.chapters set show_line_numbers = coalesce(is_on, false), updated_at = now()
+  where chapters.code = chapter_code
+    and chapters.user_id = caller_id
+    and chapters.deleted_at is null;
+  if not found then
+    return 'not_found';
+  end if;
+  return 'ok';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_chapter_line_numbers"("chapter_code" "text", "is_on" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_chapter_line_numbers"("chapter_code" "text", "is_on" boolean) IS 'Turns the caller''s own chapter''s line numbers for readers on or off: ok | not_found (board D15, NEWLOOK-7b).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."set_chapter_order"("story_slug" "text", "chapter_codes" "text"[], "moved_chapter_code" "text" DEFAULT NULL::"text") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -53048,6 +53268,44 @@ ALTER FUNCTION "public"."set_chapter_poem_mode"("chapter_code" "text", "poem" bo
 
 
 COMMENT ON FUNCTION "public"."set_chapter_poem_mode"("chapter_code" "text", "poem" boolean) IS 'Switches the caller''s own chapter to poem mode or back (MUST-2).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."set_chapter_rating"("chapter_code" "text", "new_rating" "public"."story_rating") RETURNS "text"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  book_rating public.story_rating;
+begin
+  if caller_id is null then
+    raise exception 'Sign in to change a chapter.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 1: the caller's own live chapter and its book's rating.
+  select stories.rating into book_rating
+  from public.chapters join public.stories on stories.id = chapters.story_id
+  where chapters.code = chapter_code and chapters.user_id = caller_id and chapters.deleted_at is null;
+  if not found then
+    return 'not_found';
+  end if;
+  -- Step 2: the same as the book or higher, never lower.
+  if new_rating is not null and new_rating < book_rating then
+    return 'below_book';
+  end if;
+  update public.chapters
+  set own_rating = case when new_rating is null or new_rating = book_rating then null else new_rating end,
+      updated_at = now()
+  where chapters.code = chapter_code and chapters.user_id = caller_id and chapters.deleted_at is null;
+  return 'ok';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_chapter_rating"("chapter_code" "text", "new_rating" "public"."story_rating") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_chapter_rating"("chapter_code" "text", "new_rating" "public"."story_rating") IS 'Sets the caller''s own chapter''s rating, the same as its book''s (null) or higher: ok | below_book | not_found (board D15, NEWLOOK-7b).';
 
 
 
@@ -74182,6 +74440,10 @@ CREATE OR REPLACE TRIGGER "chapters_count_writing_day" AFTER INSERT OR UPDATE OF
 
 
 
+CREATE OR REPLACE TRIGGER "chapters_keep_autosave" AFTER UPDATE OF "draft_title", "draft_body" ON "public"."chapters" FOR EACH ROW EXECUTE FUNCTION "public"."keep_chapter_autosave"();
+
+
+
 CREATE OR REPLACE TRIGGER "chapters_keep_layout_in_step" BEFORE UPDATE OF "layout", "is_poem" ON "public"."chapters" FOR EACH ROW EXECUTE FUNCTION "public"."chapters_keep_layout_in_step"();
 
 
@@ -84288,6 +84550,10 @@ REVOKE ALL ON FUNCTION "public"."jsonb_values_text"("document" "jsonb") FROM PUB
 
 
 
+REVOKE ALL ON FUNCTION "public"."keep_chapter_autosave"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."keep_furthest_reading_place"() FROM PUBLIC;
 
 
@@ -84862,6 +85128,11 @@ GRANT SELECT ON TABLE "public"."chapter_scenes" TO "authenticated";
 
 
 REVOKE ALL ON FUNCTION "public"."my_chapter_scene"("target_scene_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."my_chapter_versions"("chapter_code" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_chapter_versions"("chapter_code" "text") TO "authenticated";
 
 
 
@@ -85802,6 +86073,10 @@ REVOKE ALL ON FUNCTION "public"."purge_old_call_log"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."purge_old_chapter_autosaves"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."purge_old_client_errors"() FROM PUBLIC;
 
 
@@ -86512,6 +86787,11 @@ GRANT ALL ON FUNCTION "public"."restore_chapter"("chapter_code" "text") TO "auth
 
 
 
+REVOKE ALL ON FUNCTION "public"."restore_chapter_version"("version_id" "uuid", "expected_version" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."restore_chapter_version"("version_id" "uuid", "expected_version" integer) TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."restore_character_relationship"("removed" "jsonb") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."restore_character_relationship"("removed" "jsonb") TO "authenticated";
 
@@ -86884,6 +87164,11 @@ GRANT ALL ON FUNCTION "public"."set_chapter_layout"("chapter_code" "text", "chap
 
 
 
+REVOKE ALL ON FUNCTION "public"."set_chapter_line_numbers"("chapter_code" "text", "is_on" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_chapter_line_numbers"("chapter_code" "text", "is_on" boolean) TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."set_chapter_order"("story_slug" "text", "chapter_codes" "text"[], "moved_chapter_code" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_chapter_order"("story_slug" "text", "chapter_codes" "text"[], "moved_chapter_code" "text") TO "authenticated";
 
@@ -86896,6 +87181,11 @@ GRANT ALL ON FUNCTION "public"."set_chapter_poem_alignment"("chapter_code" "text
 
 REVOKE ALL ON FUNCTION "public"."set_chapter_poem_mode"("chapter_code" "text", "poem" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_chapter_poem_mode"("chapter_code" "text", "poem" boolean) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."set_chapter_rating"("chapter_code" "text", "new_rating" "public"."story_rating") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_chapter_rating"("chapter_code" "text", "new_rating" "public"."story_rating") TO "authenticated";
 
 
 

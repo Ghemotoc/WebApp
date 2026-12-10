@@ -1592,10 +1592,6 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   background: var(--chip-on);
   color: var(--chip-on-text);
 }
-/* The toolbar's Footnote button draws "fn" here, so the letters aren't part of its name. */
-.tmc-footnote-mark::before {
-  content: 'fn';
-}
 /* The reader's note box, under its number (from 768 px; a sheet below that). */
 .tmc-footnote-host {
   position: relative;
@@ -1770,23 +1766,27 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
   content: '';
 }
 
-/* The editor's paper (board D05, user story 5.5): the story's own type, Literata 20/34 (17/28 on
-   phones), 16 px between paragraphs, the title in Literata 700 32/38 (24/32 on phones) over a
-   1 px control line. The paper itself is the story paper, 48 px by 64 px inside from 1024 px,
-   48 by 32 on tablets and 32 by 16 on phones (EditorPaper). */
+/* The editor's paper (board D05, NEWLOOK-7b; kit .edtext, .edtitle and .edp): the story's own
+   type, Literata 20/34 (17/28 on phones), 20 px between paragraphs, each at most 62 characters
+   wide, and the title in Literata 600 48/52 drawn 2% tighter, with no line under it. The white
+   paper itself is drawn by EditorPaper. */
 .tmc-chapter-text.tmc-chapter-text--editor {
   font-family: var(--font-story);
   font-size: 20px;
   line-height: 34px;
 }
 .tmc-chapter-text--editor .ProseMirror > * + * {
-  margin-top: 16px;
+  margin-top: 20px;
+}
+.tmc-chapter-text--editor .ProseMirror > p {
+  max-width: 62ch;
 }
 .tmc-editor-title {
   font-family: var(--font-story);
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 38px;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 52px;
+  letter-spacing: -0.02em;
 }
 @media (max-width: 599px) {
   .tmc-chapter-text.tmc-chapter-text--editor {
@@ -1797,6 +1797,28 @@ button:is(.rounded-card, [class*='rounded-[2'], [class*='rounded-[3']).bg-surfac
     font-size: 24px;
     line-height: 32px;
   }
+}
+
+/* History's comparison (board D20, NEWLOOK-7b): the same paper type, paragraphs as the editor
+   spaces them; the words only the earlier version has are struck through in the meta colour, and
+   the words only the text of now has are underlined in the heading colour. The legend in the
+   paper's foot ("Added", "Removed") uses the same marks, and the words themselves stay in the
+   page for screen readers, inside <del> and <ins>. */
+.tmc-chapter-text--history > * + * {
+  margin-top: 20px;
+}
+.tmc-chapter-text--history > p {
+  max-width: 62ch;
+  white-space: pre-line;
+}
+.tmc-history-removed {
+  color: var(--color-ink-muted);
+  text-decoration: line-through;
+}
+.tmc-history-added {
+  color: var(--color-ink-heading);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* The chapter reader's text (story S1-E4-01a; board 3.5): Inter 19 px with 1.7 line height and
@@ -2882,5 +2904,29 @@ html[data-comment-bar] .tmc-quote-share-bar {
     width: 440px;
     max-height: none;
     overflow-y: visible;
+  }
+}
+
+/* A poem's line numbers while writing (board D15, NEWLOOK-7b): every fifth line's number sits in
+   the margin before the line, drawn like the reader's (`.tmc-poem-line[data-line-number]`) and
+   taking no room, so no word moves. poemMode.ts adds them as decorations, never as text. */
+.tmc-chapter-text--editor .tmc-poem-gutter-number {
+  display: inline-block;
+  width: 28px;
+  margin-inline: -44px 16px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  text-align: end;
+  text-indent: 0;
+  color: var(--meta);
+  user-select: none;
+  pointer-events: none;
+}
+@media (max-width: 599px) {
+  .tmc-chapter-text--editor .tmc-poem-gutter-number {
+    width: 24px;
+    margin-inline: -32px 8px;
   }
 }

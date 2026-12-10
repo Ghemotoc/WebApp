@@ -536,12 +536,6 @@
       "interlude": "Interlude",
       "epilogue": "Epilogue"
     },
-    "listKinds": {
-      "chapter": "{{number}}.",
-      "prologue": "Prologue:",
-      "interlude": "Interlude:",
-      "epilogue": "Epilogue:"
-    },
     "status": "Status",
     "statuses": {
       "idea": "Idea",
@@ -589,6 +583,7 @@
     "nearLimit": "This chapter is close to the most one chapter can hold. Think about splitting it into two.",
     "focusMode": "Focus mode",
     "listHeading": "Chapters",
+    "listHeading_poem": "Poems",
     "listLabel": "Chapters of this story",
     "untitled": "Untitled",
     "appearsIn": {
@@ -609,15 +604,18 @@
     "addChip": "+ Add",
     "addCharacter": "Add a character",
     "close": "Close the plan",
-    "chapterStates": {
-      "draft": "Draft",
-      "scheduled": "Scheduled",
-      "published": "Published"
+    "rowKinds": {
+      "chapter": "{{number}}",
+      "chapter_poem": "Poem {{number}}",
+      "prologue": "Prologue",
+      "interlude": "Interlude",
+      "epilogue": "Epilogue"
     },
-    "layouts": {
-      "prose": "Prose",
+    "rowName": "{{lead}} · {{name}}",
+    "rowTags": {
       "play": "Play",
-      "poem": "Poem"
+      "poem": "Poem",
+      "draft": "Draft"
     }
   },
   "storyline": {

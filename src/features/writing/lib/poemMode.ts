@@ -13,14 +13,19 @@
  * - Tab indents the line one step, up to four, and Shift+Tab takes a step back (LAYOUTS-4, board
  *   D15; poemCommands.ts). Escape, then Tab, leaves the text as everywhere else (WCAG 2.1.2, no
  *   keyboard trap).
+ * - Every fifth line with words shows its number in the margin, as board D15 draws "5" and "10"
+ *   beside the text (NEWLOOK-7b; poemLineNumbers). The editor always shows them; readers see them
+ *   only when the "This poem" box's Line numbers switch is on. They are decorations, never text,
+ *   so they are not saved and a screen reader doesn't read them.
  * The switch itself is stored per chapter (chapters.is_poem); the editor learns it through the
  * extension's storage (editor.storage.poemMode.isPoem).
  * Who uses it: editorExtensions.ts (the extension), useChapterEditor (keepLineIndents on save),
  * usePoemMode (sets the switch).
  */
 import { Extension, type Editor } from '@tiptap/core';
-import { Fragment, Slice } from '@tiptap/pm/model';
+import { Fragment, Slice, type Node as ProseMirrorNode } from '@tiptap/pm/model';
 import { Plugin, PluginKey } from '@tiptap/pm/state';
+import { Decoration, DecorationSet } from '@tiptap/pm/view';
 
 import type { EditorNode } from './chapterMarkdown';
 import { indentPoemLine } from './poemCommands';
@@ -148,6 +153,79 @@ function handlePoemTab(editor: Editor, direction: 1 | -1): boolean {
   return indentPoemLine(editor, direction);
 }
 
+/** Every how many lines a number shows in the margin (board D15: 5, 10, …), as the reader does. */
+const NUMBER_EVERY = 5;
+
+/**
+ * Where each line of one stanza starts, and whether it holds words: the stanza's start and each
+ * spot right after a hard break.
+ *
+ * @param stanza - a top-level paragraph
+ * @param stanzaStart - the position of the paragraph's content
+ * @returns the start of each line that holds words, in order
+ */
+function wordLineStarts(stanza: ProseMirrorNode, stanzaStart: number): number[] {
+  const starts: number[] = [];
+  let lineStart = stanzaStart;
+  let lineHasWords = false;
+  stanza.forEach((child, offset) => {
+    // A hard break ends the line; the next one starts right after it.
+    if (child.type.name === 'hardBreak') {
+      if (lineHasWords) starts.push(lineStart);
+      lineStart = stanzaStart + offset + child.nodeSize;
+      lineHasWords = false;
+      return;
+    }
+    if (child.isText && (child.text ?? '').trim() !== '') lineHasWords = true;
+  });
+  if (lineHasWords) starts.push(lineStart);
+  return starts;
+}
+
+/** The small number drawn at a line's start (styled by `.tmc-poem-gutter-number`). */
+function gutterNumber(lineNumber: number): HTMLElement {
+  const element = document.createElement('span');
+  element.className = 'tmc-poem-gutter-number';
+  element.textContent = String(lineNumber);
+  element.setAttribute('aria-hidden', 'true');
+  element.contentEditable = 'false';
+  return element;
+}
+
+/**
+ * The line numbers of a poem in the editor: every fifth line with words, counted across stanzas
+ * the way the reader counts them (lib/poemStanzas.ts in reading): empty lines don't count, and a
+ * poem title inside the chapter (a level-3 heading) starts the count again.
+ *
+ * @param doc - the editor's document
+ * @param isPoem - true while the chapter is a poem
+ * @returns the decorations, none outside a poem
+ */
+export function poemLineNumbers(doc: ProseMirrorNode, isPoem: boolean): DecorationSet {
+  if (!isPoem) return DecorationSet.empty;
+  const decorations: Decoration[] = [];
+  let count = 0;
+  doc.forEach((block, offset) => {
+    // Step 1: a poem title starts another poem; only paragraphs are stanzas.
+    if (block.type.name === 'heading' && block.attrs.level === 3) count = 0;
+    if (block.type.name !== 'paragraph') return;
+    // Step 2: each line with words counts; every fifth gets its number at its start.
+    for (const lineStart of wordLineStarts(block, offset + 1)) {
+      count += 1;
+      if (count % NUMBER_EVERY !== 0) continue;
+      const lineNumber = count;
+      decorations.push(
+        Decoration.widget(lineStart, () => gutterNumber(lineNumber), {
+          side: -1,
+          key: `poem-line-${lineNumber}`,
+          ignoreSelection: true,
+        }),
+      );
+    }
+  });
+  return DecorationSet.create(doc, decorations);
+}
+
 /** The key of the paste plugin, so it can be found in the editor's state when debugging. */
 const poemPasteKey = new PluginKey('poemPaste');
 
@@ -197,6 +275,8 @@ export const PoemMode = Extension.create<Record<string, never>, PoemModeStorage>
       new Plugin({
         key: poemPasteKey,
         props: {
+          // Board D15: every fifth line's number in the margin while writing a poem.
+          decorations: (state) => poemLineNumbers(state.doc, storage.isPoem),
           // Any typing means Tab indents again (Escape only lends it for one press).
           handleTextInput: () => {
             storage.tabLeaves = false;

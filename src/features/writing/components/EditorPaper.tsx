@@ -1,17 +1,19 @@
 /**
- * EditorPaper: the sheet of story paper the writer types on (board D05, user story 5.5).
+ * EditorPaper: the white paper the writer types on (board D05, user story 5.5; NEWLOOK-7b).
  *
- * Top to bottom, as the board draws it: "Chapter 16" in the meta type, the chapter's title as a
- * big Literata line over a 1 px control line (its label "Chapter title" is for screen readers
- * only), the text itself 24 px below in Literata 20/34, and the foot: the word count at the left
- * and the save ("Saved at 14:02") at the right, over a hairline. The paper is the story paper
- * (--story-paper), 48 by 64 px inside from 1024 px, 48 by 32 on tablets and 32 by 16 on phones;
- * poems keep their lines and stanzas through `.tmc-poem` (MUST-2).
- * Layout (LAYOUTS-1, boards D14 and D15): Prose, Play or Poem at the right of the "Chapter 16"
- * line (LayoutChoice); it wraps under it on a phone.
+ * Top to bottom, as the board draws it (kit .edpaper): the formatting bar across the top over a
+ * hairline (passed in as `toolbar`), then the chapter's title in Literata 600 48/52 (its label
+ * "Chapter title" is for screen readers only), the text 24 px below in Literata 20/34, and the
+ * foot over a hairline: "1,240 words · 6 min read" at the left and the paper's type, "Literata ·
+ * 20 px", at the right. The paper is white with the line edge and a 16 px corner, at least 888 px
+ * tall from 1024 px, 48 px above and 96 px beside the words inside (32 and 16 below 1024 px); at
+ * night it is #141416 (--editor-paper). Poems keep their lines and stanzas through `.tmc-poem`
+ * (MUST-2). The save shows in the editor's bar (EditorBar).
+ * Below 1024 px "Chapter 16", Kind and Layout sit over the title (`hasChoices`); from 1024 px
+ * Layout is in the bar and Kind in Chapter settings (EditorSettingsColumn).
  * Footnotes (BOOKS-D05b, board D13): the open note's box sits in the text area, under its number,
- * the chapter's notes are listed under the text ("Notes"), and while there are notes the word
- * count says "notes not counted".
+ * the chapter's notes are listed under the text ("Notes"), and the foot counts them ("1 note";
+ * their words stay out of the word count).
  * A play (LAYOUTS-2, board D14): the text takes the play's look (`.tmc-play`: names beside their
  * lines, stacked on phones), the block with the caret has its tag in the margin (PlayBlockTag),
  * names are suggested under the name being typed (PlayNameSuggestions), and the foot counts lines
@@ -19,16 +21,18 @@
  * A poem (LAYOUTS-4, board D15): a faint dashed line marks each gap between stanzas while writing
  * (`.tmc-chapter-text--editor.tmc-poem`), a centred poem is centred on the paper too
  * (`tmc-poem--centre`), and the foot counts lines and stanzas ("84 words · 11 lines · 3 stanzas").
- * Who uses it: ChapterEditorPage. What it calls: TipTap's EditorContent, SaveWord,
- * FootnoteNotePanel, EditorFootnoteList, LayoutChoice, PlayBlockTag and PlayNameSuggestions.
+ * Who uses it: ChapterEditorPage. What it calls: TipTap's EditorContent, minutesForWords,
+ * FootnoteNotePanel, EditorFootnoteList, KindChoice, LayoutChoice, PlayBlockTag and
+ * PlayNameSuggestions.
  */
 import { EditorContent, type Editor } from '@tiptap/react';
-import { useRef, type RefObject } from 'react';
+import { useRef, type ReactNode, type RefObject } from 'react';
 
+import { minutesForWords } from '@/features/reading/lib/chapterEndLine';
 import { chapterHeading } from '@/lib/chapter-kinds';
+import { languageAttributes } from '@/lib/text-direction';
 import { MAXIMUM_CHAPTER_TITLE_LENGTH } from '@/schemas/chapter';
 
-import type { SaveState } from '../hooks/useAutosave';
 import type { ChapterKindState } from '../hooks/useChapterKind';
 import type { ChapterLayoutState } from '../hooks/useChapterLayout';
 import type { FootnoteEditing } from '../hooks/useFootnoteEditing';
@@ -45,8 +49,6 @@ import { KindChoice } from './KindChoice';
 import { LayoutChoice } from './LayoutChoice';
 import { PlayBlockTag } from './PlayBlockTag';
 import { PlayNameSuggestions } from './PlayNameSuggestions';
-import { SaveWord } from './SaveWord';
-import { languageAttributes } from '@/lib/text-direction';
 
 /** What the paper needs. */
 export interface EditorPaperProps {
@@ -63,7 +65,10 @@ export interface EditorPaperProps {
   /** How a poem's lines sit (usePoemAlignment), read only while the layout is Poem. */
   poemAlignment: PoemAlignment;
   wordCount: number;
-  saveState: SaveState;
+  /** The formatting bar, drawn across the top of the paper (EditorToolbarDock). */
+  toolbar: ReactNode;
+  /** True below 1024 px: "Chapter 16", Kind and Layout sit over the title. */
+  hasChoices: boolean;
   /** The chapter's footnotes and the open note (useFootnoteEditing). */
   footnotes: FootnoteEditing;
   /** The play's caret and counts (usePlayCaret), read only while the layout is Play. */
@@ -78,7 +83,8 @@ export interface EditorPaperProps {
 /** What the foot's count line needs. */
 interface WordCountLineProps {
   wordCount: number;
-  hasNotes: boolean;
+  /** The chapter's footnotes, counted on the line (board D13: "1 note"). */
+  noteCount: number;
   /** A play's lines and directions, or null for prose and poems. */
   playCounts: { lines: number; directions: number } | null;
   /** A poem's lines and stanzas, or null for prose and plays (LAYOUTS-4). */
@@ -86,13 +92,16 @@ interface WordCountLineProps {
 }
 
 /**
- * The foot's word count, with "notes not counted" while the chapter has notes (board D13), a
- * play's lines and directions (board D14: "412 words · 7 lines · 2 directions") and a poem's lines
- * and stanzas (board D15: "84 words · 11 lines · 3 stanzas").
+ * The foot's count line: the words and the minutes to read (board D05: "1,240 words · 6 min
+ * read"), "1 note" while the chapter has notes (board D13), a play's lines and
+ * directions (board D14: "412 words · 7 lines · 2 directions") and a poem's lines and stanzas
+ * (board D15: "84 words · 11 lines · 3 stanzas").
  */
-function WordCountLine({ wordCount, hasNotes, playCounts, poemCounts }: WordCountLineProps) {
-  const { t } = useEditorTranslation();
-  const parts = [t('wordCount', { count: wordCount })];
+function WordCountLine({ wordCount, noteCount, playCounts, poemCounts }: WordCountLineProps) {
+  const { t, i18n } = useEditorTranslation();
+  // "1,240 words": the number with the language's own separators.
+  const formatted = new Intl.NumberFormat(i18n.language).format(wordCount);
+  const parts = [t('paper.words', { count: wordCount, formatted })];
   if (playCounts !== null) {
     parts.push(t('play.lines', { count: playCounts.lines }));
     parts.push(t('play.directions', { count: playCounts.directions }));
@@ -101,7 +110,12 @@ function WordCountLine({ wordCount, hasNotes, playCounts, poemCounts }: WordCoun
     parts.push(t('poem.lines', { count: poemCounts.lines }));
     parts.push(t('poem.stanzas', { count: poemCounts.stanzas }));
   }
-  if (hasNotes) parts.push(t('footnote.notesNotCounted'));
+  // Board D05: prose adds the minutes a reader needs, as the reader counts them.
+  if (playCounts === null && poemCounts === null) {
+    parts.push(t('paper.minutes', { count: minutesForWords(wordCount) }));
+  }
+  // Board D13: the notes are counted at the end; their words aren't in the word count.
+  if (noteCount > 0) parts.push(t('footnote.notes', { count: noteCount }));
   return <span className="type-meta text-ink-muted">{parts.join(' · ')}</span>;
 }
 
@@ -129,6 +143,22 @@ function layoutClass(props: EditorPaperProps): string {
   return '';
 }
 
+/** Below 1024 px: "Chapter 16" with Kind and Layout over the title. */
+function PaperChoices(props: EditorPaperProps) {
+  const { t } = useEditorTranslation();
+  return (
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <p className="m-0 type-meta text-ink-muted">
+        {chapterHeading(t, { kind: props.kind.kind, kindNumber: props.kind.numberAsChapter })}
+      </p>
+      <div className="flex flex-wrap items-center gap-4">
+        <KindChoice {...props.kind} />
+        <LayoutChoice {...props.layout} />
+      </div>
+    </div>
+  );
+}
+
 /**
  * The chapter's title: a plain field in the story's own language and direction (RTL-1).
  *
@@ -150,34 +180,21 @@ function ChapterTitleField(props: EditorPaperProps) {
         {...languageAttributes(props.language)}
         onChange={(event) => props.onTitleChange(event.target.value)}
         onBlur={props.onTitleBlur}
-        className="tmc-editor-title min-h-11 w-full border-0 border-b border-control-border bg-transparent p-0 text-ink-heading"
+        className="tmc-editor-title min-h-11 w-full border-0 bg-transparent p-0 text-ink-heading"
       />
     </>
   );
 }
 
-/**
- * Renders the paper.
- *
- * @returns the paper with the title, the text and the foot
- */
-export function EditorPaper(props: EditorPaperProps) {
-  const { t } = useEditorTranslation();
+/** The title, the text with its notes and overlays: the paper's middle. */
+function PaperText(props: EditorPaperProps) {
   // The text area, where the open note's box is placed under its number.
   const textAreaRef = useRef<HTMLDivElement>(null);
   const isPlay = props.layout.layout === 'play';
   const isPoem = props.layout.layout === 'poem' && props.editor !== null;
   return (
-    <div className="rounded-card bg-story-paper px-4 py-8 text-ink sm:px-8 sm:py-12 lg:px-16">
-      <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
-        <p className="m-0 type-meta text-ink-muted">
-          {chapterHeading(t, { kind: props.kind.kind, kindNumber: props.kind.numberAsChapter })}
-        </p>
-        <div className="flex flex-wrap items-center gap-4">
-          <KindChoice {...props.kind} />
-          <LayoutChoice {...props.layout} />
-        </div>
-      </div>
+    <div className="flex-1 px-4 py-8 sm:px-8 lg:px-12 lg:pt-12 xl:px-24">
+      {props.hasChoices && <PaperChoices {...props} />}
       <ChapterTitleField {...props} />
       <div
         ref={textAreaRef}
@@ -204,14 +221,31 @@ export function EditorPaper(props: EditorPaperProps) {
         )}
       </div>
       <EditorFootnoteList footnotes={props.footnotes} />
-      <div className="mt-4 flex flex-wrap justify-between gap-2 border-t border-hairline pt-4">
+    </div>
+  );
+}
+
+/**
+ * Renders the paper.
+ *
+ * @returns the paper with the formatting bar, the title, the text and the foot
+ */
+export function EditorPaper(props: EditorPaperProps) {
+  const { t } = useEditorTranslation();
+  const isPlay = props.layout.layout === 'play';
+  const isPoem = props.layout.layout === 'poem' && props.editor !== null;
+  return (
+    <div className="flex flex-col rounded-card border border-border bg-editor-paper text-ink lg:min-h-[888px]">
+      {props.toolbar}
+      <PaperText {...props} />
+      <div className="flex flex-wrap justify-between gap-4 border-t border-hairline px-6 py-3">
         <WordCountLine
           wordCount={props.wordCount}
-          hasNotes={props.footnotes.footnotes.length > 0}
+          noteCount={props.footnotes.footnotes.length}
           playCounts={isPlay ? props.playCaret.counts : null}
           poemCounts={isPoem ? poemCounts(props.editor?.getJSON() as EditorNode) : null}
         />
-        <SaveWord state={props.saveState} withTime />
+        <span className="type-meta text-ink-muted">{t('paper.typeface')}</span>
       </div>
     </div>
   );

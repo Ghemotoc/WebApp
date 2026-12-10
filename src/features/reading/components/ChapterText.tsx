@@ -133,6 +133,8 @@ export interface ChapterTextProps {
   isPoem?: boolean;
   /** True for a poem whose lines are centred, indents left out (LAYOUTS-4, board B17). */
   isCentredPoem?: boolean;
+  /** True when a poem shows every fifth line's number in the margin (board D15's switch). */
+  hasLineNumbers?: boolean;
   /**
    * True for a play (LAYOUTS-3): each speech is drawn with its name in a column, each stage
    * direction in italics (lib/playScript.ts).
@@ -332,9 +334,15 @@ const layoutClassName: Record<TextLayout, string> = {
  * @param markdown - the chapter body
  * @param spot - the shared passage, or null
  * @param layout - the text's layout
+ * @param hasLineNumbers - true when a poem numbers every fifth line (board D15)
  * @returns the plugin list for SafeMarkdown
  */
-function useChapterPlugins(markdown: string, spot: SpotRange | null, layout: TextLayout) {
+function useChapterPlugins(
+  markdown: string,
+  spot: SpotRange | null,
+  layout: TextLayout,
+  hasLineNumbers: boolean,
+) {
   const { t } = useTranslation('reading');
   return useMemo<Options['rehypePlugins']>(() => {
     const numbered: NonNullable<Options['rehypePlugins']> = [
@@ -344,8 +352,9 @@ function useChapterPlugins(markdown: string, spot: SpotRange | null, layout: Tex
     if (layout === 'play') return [...numbered, playScript];
     if (layout === 'prose') return numbered;
     const stanzaLabel = (number: number) => t('poem.stanza', { number });
-    return [...numbered, [poemStanzas, { stanzaLabel, isCentred: layout === 'centredPoem' }]];
-  }, [markdown, spot, layout, t]);
+    const isCentred = layout === 'centredPoem';
+    return [...numbered, [poemStanzas, { stanzaLabel, isCentred, hasLineNumbers }]];
+  }, [markdown, spot, layout, hasLineNumbers, t]);
 }
 
 /**
@@ -449,7 +458,8 @@ export function ChapterText(props: ChapterTextProps) {
   const media = useChapterMedia(props);
   // The first screenful first, when the caller asks for it; then the whole text.
   const { drawnMarkdown, isPartial } = useDrawnMarkdown(markdown, props.firstDrawBlocks);
-  const rehypePlugins = useChapterPlugins(drawnMarkdown, spot, layout);
+  const hasLineNumbers = props.hasLineNumbers === true;
+  const rehypePlugins = useChapterPlugins(drawnMarkdown, spot, layout, hasLineNumbers);
   // The words themselves, read from the Markdown again only when the text, the spot or the layout
   // changes. react-markdown reads the whole text on every draw, and the reader draws again for
   // each small change around the text (the progress, the settings, the comment counts): each of

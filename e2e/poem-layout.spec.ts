@@ -7,8 +7,8 @@
  * 1. the bar is "Formatting, poem layout"; Tab indents the line one step (four non-breaking spaces
  *    once saved) and Shift+Tab takes it back; Stanza break starts a new stanza; Poem title makes a
  *    level-3 heading;
- * 2. "This poem" beside the paper: Centre saves the alignment, and the panel and the paper's foot
- *    count the lines and stanzas;
+ * 2. "This poem" beside the paper: Centre saves the alignment, and the paper's foot counts the
+ *    lines and stanzas (the panel's own count line is only for the sheet under 1024 px);
  * 3. a reader sees " · a poem" on the place line (board B17; NEWLOOK-5b's wording), a centred poem in the middle with its indents left
  *    out, and the poem title in Literata 600 22/30;
  * 4. the editor passes axe at 390, 768 and 1440 px, light and night, ro and en, and the look
@@ -102,9 +102,9 @@ test.describe('poem layout (LAYOUTS-4)', () => {
     await expect(text).toBeFocused();
     await page.keyboard.type('Nobody signed the note.');
 
-    // Criterion 2: the panel's count and the paper's foot follow the text.
+    // Criterion 2: the paper's foot follows the text. From 1024 px the count sits there only;
+    // the panel's own count line is for the narrower sheet (board D15, NEWLOOK-7b).
     const panel = page.getByRole('complementary', { name: 'This poem' });
-    await expect(panel.getByText('3 lines · 2 stanzas · 18 words')).toBeVisible();
     await expect(page.getByText(/18 words · 3 lines · 2 stanzas/)).toBeVisible();
 
     await page.getByRole('textbox', { name: 'Chapter title' }).focus();
@@ -126,7 +126,8 @@ test.describe('poem layout (LAYOUTS-4)', () => {
     await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
 
     // Centre, from the panel: saved, and the bar's Centre shows as pressed.
-    await panel.getByText('Centre', { exact: true }).click();
+    // The segment's radio lies over its words, so the click goes to the radio.
+    await panel.getByRole('radio', { name: 'Centre', exact: true }).click();
     await expect.poll(() => storedColumn('poem_alignment')).toBe('centre');
     await expect(bar.getByRole('button', { name: 'Centre' })).toHaveAttribute(
       'aria-pressed',
@@ -192,6 +193,35 @@ test.describe('poem layout (LAYOUTS-4)', () => {
     expect(box.padding).toBeCloseTo(2.9, 1);
     expect(box.textIndent).toBeCloseTo(-1.4, 1);
     await page.context().close();
+  });
+
+  test('a writer turns line numbers on for readers and rates the poem above its book (D15)', async ({
+    browser,
+  }) => {
+    const fiveLines = 'One  \nTwo  \nThree  \nFour  \nFive';
+    runSql(`update public.chapters set draft_body = '${fiveLines}', published_body = '${fiveLines}',
+        show_line_numbers = false, own_rating = null where code = '${code}';`);
+    const bookRating = runSql(`select rating from public.stories where id = '${storyId}'`);
+    const page = await openAsPersona(browser, 'adult_writer', `/write/s/${slug}/c/${code}`);
+    // The editor always shows every fifth line's number beside the text (board D15).
+    await expect(page.locator('.tmc-poem-gutter-number')).toHaveText(['5']);
+    // Readers see them only once the switch is on.
+    const lineNumbers = page.getByRole('switch', { name: 'Line numbers' });
+    await expect(lineNumbers).toHaveAttribute('aria-checked', 'false');
+    await lineNumbers.click();
+    await expect.poll(() => storedColumn('show_line_numbers')).toBe('t');
+    // A higher rating is the poem's own; the book's own rating is stored as none.
+    const rating = page.getByLabel('Rating', { exact: true });
+    await rating.selectOption('16_plus');
+    await expect.poll(() => storedColumn('own_rating')).toBe('16_plus');
+    await rating.selectOption(bookRating);
+    await expect.poll(() => storedColumn('own_rating')).toBe('');
+    await page.context().close();
+
+    // A reader now sees the fifth line's number in the margin.
+    const reader = await openAsPersona(browser, 'teacher', `/s/${slug}/${code}`);
+    await expect(reader.locator('.tmc-poem-line[data-line-number="5"]')).toHaveText('Five');
+    await reader.context().close();
   });
 
   test('the poem editor passes axe on every screen and the look check by day and at night', async ({

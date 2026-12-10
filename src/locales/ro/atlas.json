@@ -536,12 +536,6 @@
       "interlude": "Interludiu",
       "epilogue": "Epilog"
     },
-    "listKinds": {
-      "chapter": "{{number}}.",
-      "prologue": "Prolog:",
-      "interlude": "Interludiu:",
-      "epilogue": "Epilog:"
-    },
     "status": "Stadiu",
     "statuses": {
       "idea": "Idee",
@@ -589,6 +583,7 @@
     "nearLimit": "Capitolul e aproape de cât poate cuprinde un capitol. Gândește-te să-l împarți în două.",
     "focusMode": "Mod concentrare",
     "listHeading": "Capitole",
+    "listHeading_poem": "Poezii",
     "listLabel": "Capitolele poveștii",
     "untitled": "Fără titlu",
     "appearsIn": {
@@ -609,15 +604,18 @@
     "addChip": "+ Adaugă",
     "addCharacter": "Adaugă un personaj",
     "close": "Închide planul",
-    "chapterStates": {
-      "draft": "Ciornă",
-      "scheduled": "Programat",
-      "published": "Publicat"
+    "rowKinds": {
+      "chapter": "{{number}}",
+      "chapter_poem": "Poezia {{number}}",
+      "prologue": "Prolog",
+      "interlude": "Interludiu",
+      "epilogue": "Epilog"
     },
-    "layouts": {
-      "prose": "Proză",
+    "rowName": "{{lead}} · {{name}}",
+    "rowTags": {
       "play": "Teatru",
-      "poem": "Poezie"
+      "poem": "Poezie",
+      "draft": "Ciornă"
     }
   },
   "storyline": {

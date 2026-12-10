@@ -40,7 +40,7 @@ export function LastChapterSwitch({
     <div className="flex flex-col gap-1">
       <div className="flex items-center justify-between gap-3">
         {/* The visible label; the switch carries the same words as its accessible name. */}
-        <span aria-hidden="true" className="type-body text-ink">
+        <span aria-hidden="true" className="type-label text-ink-heading">
           {t('publish.lastSwitch')}
         </span>
         <Switch
@@ -52,7 +52,8 @@ export function LastChapterSwitch({
         />
       </div>
       <p id={hintId} className="m-0 type-meta leading-normal text-ink-muted">
-        {t('publish.lastHint', { number })}
+        {/* Board D06: off, "Readers see chapter 4 of an ongoing story."; on, what changes. */}
+        {isOn ? t('publish.lastHint', { number }) : t('publish.lastHintOngoing', { number })}
       </p>
     </div>
   );

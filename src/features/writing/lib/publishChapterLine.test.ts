@@ -1,31 +1,26 @@
 /**
- * The line under the Publish chapter dialog's heading (board D06, user story 5.6).
+ * Tests for the line under the Publish chapter dialog's heading (board D06; NEWLOOK-7b).
  */
 import { describe, expect, it } from 'vitest';
 
-import englishEditor from '@/locales/en/editor.json';
-
 import { publishChapterLine } from './publishChapterLine';
 
-/** A stand-in for t(): the English words with their values filled in. */
-function englishT(key: string, values: Record<string, unknown>): string {
-  const name = key.replace('publish.', '') as keyof typeof englishEditor.publish;
-  const words = String(englishEditor.publish[name]);
-  return words.replace(/\{\{(\w+)\}\}/g, (_match, field: string) => String(values[field]));
-}
-
 describe('publishChapterLine (board D06)', () => {
-  it('names the chapter by its number and title', () => {
-    expect(publishChapterLine(englishT, 16, 'Epilogue: Spring')).toBe(
-      'Chapter 16 · Epilogue: Spring',
+  it('joins the title, the words and the rating with middots, as the board draws it', () => {
+    expect(
+      publishChapterLine({ title: 'Between floors', words: '1,240 words', rating: 'Young Adult' }),
+    ).toBe('Between floors · 1,240 words · Young Adult');
+  });
+
+  it('leaves out a title of spaces alone', () => {
+    expect(publishChapterLine({ title: '   ', words: '12 words', rating: 'Adult' })).toBe(
+      '12 words · Adult',
     );
   });
 
-  it('an untitled chapter shows its number only', () => {
-    expect(publishChapterLine(englishT, 16, '   ')).toBe('Chapter 16');
-  });
-
-  it('waits for the number', () => {
-    expect(publishChapterLine(englishT, null, 'Epilogue: Spring')).toBe('');
+  it('leaves out the rating while the story loads', () => {
+    expect(publishChapterLine({ title: 'Spring', words: '1 word', rating: null })).toBe(
+      'Spring · 1 word',
+    );
   });
 });

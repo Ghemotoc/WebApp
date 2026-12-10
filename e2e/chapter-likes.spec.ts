@@ -72,10 +72,14 @@ test.describe('liking a chapter (S1-E6-03)', () => {
     await like.click();
     const liked = page.getByRole('button', { name: 'Liked 1 like' });
     await expect(liked).toHaveAttribute('aria-pressed', 'true');
-    expect(
-      runSql(`select count(*) from public.chapter_likes
+    // Polled: the button turns at once while the save is still on its way (CI, 7 Dec 2026: the
+    // database was read before the like landed).
+    await expect
+      .poll(() =>
+        runSql(`select count(*) from public.chapter_likes
         join public.chapters on chapters.id = chapter_likes.chapter_id where chapters.code = 'likee001'`),
-    ).toBe('1');
+      )
+      .toBe('1');
     await liked.click();
     await expect(page.getByRole('button', { name: 'Like this chapter 0 likes' })).toBeVisible();
     await page.context().close();

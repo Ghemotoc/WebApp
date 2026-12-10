@@ -70,14 +70,14 @@ async function openEditor(
 
 /** The Publish panel: a sheet the editor's bar opens since board D05 (user story 5.5). */
 function publishPanel(page: Page) {
-  return page.getByRole('dialog', { name: 'Publish chapter', exact: true });
+  return page.getByRole('dialog', { name: /^Publish chapter( \d+)?$/ });
 }
 
-/** "When to publish" › Later: the segment's radio is hidden, so the click goes to its words. */
+/** "When to publish" › Later: the segment's radio lies over its words, so the click goes to the radio. */
 async function pickLater(panel: Locator) {
   await panel
     .getByRole('group', { name: 'When to publish' })
-    .getByText('Later', { exact: true })
+    .getByRole('radio', { name: 'Later', exact: true })
     .click();
 }
 
@@ -122,8 +122,11 @@ test.describe('publish, update, unpublish and schedule (S1-E3-03)', () => {
     const page = await openEditor(browser, 'publish1');
     await expectAccessibleAt(page, [390, 1440]);
 
-    // Board D06: the dialog names the chapter and says how many followers hear.
-    await expect(publishPanel(page).getByText(/^Chapter \d+ · Caietele bunicii$/)).toBeVisible();
+    // Board D06: the dialog names the chapter (title · words · rating) and says how many
+    // followers hear.
+    await expect(
+      publishPanel(page).getByText(/^Caietele bunicii · [\d,]+ words?( · .+)?$/),
+    ).toBeVisible();
     const tellSwitch = publishPanel(page).getByRole('switch', { name: 'Tell followers' });
     await expect(tellSwitch).toBeChecked();
     // The number comes from the database (chapter_followers_to_tell()), read through the API.
@@ -147,9 +150,10 @@ test.describe('publish, update, unpublish and schedule (S1-E3-03)', () => {
       .getByRole('button', { name: /^Publish chapter \d+$/ })
       .click();
     await expect(publishPanel(page).getByText(/^Published /)).toBeVisible();
+    // The editor's bar says "Chapter 1 · Published · Saved" (board D05, NEWLOOK-7b).
     await expect(
-      page.getByRole('navigation').getByText('Published', { exact: true }),
-    ).toBeVisible();
+      page.getByRole('navigation', { name: 'Chapter editor' }).filter({ visible: true }),
+    ).toContainText('· Published');
     await expect(
       publishPanel(page).getByRole('button', { name: 'Unpublish chapter' }),
     ).toBeEnabled();
@@ -214,7 +218,10 @@ test.describe('publish, update, unpublish and schedule (S1-E3-03)', () => {
     await expect(
       publishPanel(page).getByRole('button', { name: /^Publish chapter \d+$/ }),
     ).toBeVisible();
-    await expect(page.getByRole('navigation').getByText('Draft', { exact: true })).toBeVisible();
+    // The editor's bar says "Chapter 1 · Draft · Saved" (board D05, NEWLOOK-7b).
+    await expect(
+      page.getByRole('navigation', { name: 'Chapter editor' }).filter({ visible: true }),
+    ).toContainText('· Draft');
     await visitor.goto(`/s/${slug}`);
     await expect(
       visitor.getByRole('heading', { name: /nu este disponibilă|isn’t available/ }),

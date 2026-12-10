@@ -33,7 +33,6 @@
       "outdent": "Shift+Tab",
       "stanza": "Enter twice"
     },
-    "undo": "Undo",
     "plan": "Chapter plan",
     "poemTitle": "Poem title",
     "indent": "Indent",
@@ -106,8 +105,6 @@
     "lastHint": "Readers see “of {{number}}”, and the story turns Completed when this chapter is out.",
     "lastMarked": "This is the last chapter.",
     "markedBefore": "Chapter {{number}} is marked as the last. Publishing this one takes that mark off.",
-    "chapterLine": "Chapter {{number}} · {{title}}",
-    "chapterLineUntitled": "Chapter {{number}}",
     "tellSwitch": "Tell followers",
     "tellHint_one": "{{formatted}} follower gets a notification when it goes out.",
     "tellHint_few": "{{formatted}} followers get a notification when it goes out.",
@@ -115,7 +112,9 @@
     "tellHintNone": "No followers yet, so nobody gets a notification.",
     "staysCompleted": "Readers see “Chapter {{number}} of {{number}}”, and the story stays Completed.",
     "backToOngoing": "The story goes back to Ongoing, and readers see “Chapter {{number}}”.",
-    "saveDraft": "Save draft"
+    "saveDraft": "Save draft",
+    "lastHintOngoing": "Readers see chapter {{number}} of an ongoing story.",
+    "headingNumbered": "Publish chapter {{number}}"
   },
   "details": {
     "heading": "Story details",
@@ -328,7 +327,14 @@
     "back": "Back to chapters",
     "focusMode": "Focus mode",
     "preview": "Preview",
-    "publish": "Publish"
+    "publish": "Publish",
+    "schedule": "Schedule",
+    "publishChapter": "Publish chapter",
+    "status": {
+      "draft": "Draft",
+      "scheduled": "Scheduled",
+      "published": "Published"
+    }
   },
   "plan": {
     "open": "Plan for this chapter"
@@ -336,14 +342,17 @@
   "footnote": {
     "label": "Footnote {{number}}",
     "textLabel": "Footnote {{number}} text",
-    "count": "{{count}} of {{max}}",
+    "count": "{{count}} of {{max}} characters",
     "remove": "Remove",
     "done": "Done",
     "close": "Close",
     "notesHeading": "Notes",
     "edit": "Edit",
     "editLabel": "Edit footnote {{number}}",
-    "notesNotCounted": "notes not counted"
+    "title": "Note {{number}}",
+    "notes_one": "{{count}} note",
+    "notes_few": "{{count}} notes",
+    "notes_other": "{{count}} notes"
   },
   "play": {
     "toolbarLabel": "Formatting, play layout",
@@ -375,9 +384,9 @@
     "directions_few": "{{count}} directions",
     "directions_other": "{{count}} directions",
     "cast": {
-      "heading": "Characters",
-      "add": "Add",
-      "intro": "For the whole story. Readers see this list at the start of the play.",
+      "heading": "Cast",
+      "add": "Add to the cast",
+      "intro": "Readers see the cast on the story page.",
       "empty": "No characters yet. Add them here, or type a name and a colon in the text.",
       "newHeading": "New character",
       "changeHeading": "Change {{name}}",
@@ -433,6 +442,13 @@
       "centre": "Centre"
     },
     "alignmentFailed": "We couldn’t change the alignment. Try again.",
+    "lineNumbers": "Line numbers",
+    "lineNumbersNote": "Readers see them only when this is on",
+    "lineNumbersFailed": "We couldn’t change the line numbers. Try again.",
+    "rating": "Rating",
+    "ratingSame": "Same as the book · {{rating}}",
+    "ratingNote": "A poem can be rated the same as the book or higher, never lower.",
+    "ratingFailed": "We couldn’t change the rating. Try again.",
     "lines_one": "{{count}} line",
     "lines_few": "{{count}} lines",
     "lines_other": "{{count}} lines",
@@ -461,5 +477,88 @@
   "kind": {
     "label": "Kind",
     "failed": "We couldn’t change the kind of chapter. Try again."
+  },
+  "settingsBox": {
+    "heading": "Chapter settings",
+    "comments": {
+      "label": "Comments",
+      "on": "On",
+      "off": "Off",
+      "paused": "Paused"
+    },
+    "rating": "Story rating"
+  },
+  "waiting": {
+    "heading_one": "{{count}} reader waiting",
+    "heading_few": "{{count}} readers waiting",
+    "heading_other": "{{count}} readers waiting",
+    "ping": "They get a ping the moment {{chapter}} goes up."
+  },
+  "today": {
+    "heading": "Today",
+    "words_one": "word written",
+    "words_few": "words written",
+    "words_other": "words written"
+  },
+  "addChapter": "Add chapter",
+  "paper": {
+    "minutes_one": "{{count}} min read",
+    "minutes_few": "{{count}} min read",
+    "minutes_other": "{{count}} min read",
+    "typeface": "Literata · 20 px",
+    "words_one": "{{formatted}} word",
+    "words_few": "{{formatted}} words",
+    "words_other": "{{formatted}} words"
+  },
+  "addChapter_poem": "Add poem",
+  "history": {
+    "button": "History",
+    "versionsHeading": "Versions",
+    "now": "Now",
+    "nowLine": "Draft · {{words}}",
+    "reasons": {
+      "autosave": "Autosave",
+      "published": "Published",
+      "edited": "Updated",
+      "restored": "Restored"
+    },
+    "kept": "Kept for 90 days.",
+    "loading": "Loading the versions…",
+    "failed": "The versions couldn’t load. Try again in a moment.",
+    "empty": "No earlier versions yet. While you write, a version is kept every 10 minutes.",
+    "describe": {
+      "publishedUntil": "Published · what readers saw until {{day}}",
+      "publishedNow": "Published · what readers see now",
+      "editedUntil": "Updated · what readers saw until {{day}}",
+      "editedNow": "Updated · what readers see now",
+      "autosave": "Autosave · the draft as it stood then",
+      "restored": "Restored · a version brought back",
+      "publishedLast": "Published · the last text readers saw",
+      "editedLast": "Updated · the last text readers saw"
+    },
+    "nowBox": "The text as it is now. Pick a version to compare it with.",
+    "showOnly": "Show this version only",
+    "restore": "Restore this version",
+    "copy": "Copy its text",
+    "copied": "Copied.",
+    "copyFailed": "Couldn’t copy. Turn on “Show this version only”, then select the text and copy it.",
+    "restoreNote": "Now stays as a version, so nothing is lost. Readers see a restored version only after Publish.",
+    "restoredNotice": "The version from {{moment}} is back in the draft. Readers see it after Publish.",
+    "problems": {
+      "conflict": "This chapter changed on another device. Go back to writing to see it, then try again.",
+      "notActive": "This account can’t save chapters yet.",
+      "notFound": "This version is gone. Versions are kept for 90 days.",
+      "notSaved": "The latest words aren’t saved yet. Try again once the draft says Saved.",
+      "failed": "The version couldn’t be restored. Try again in a moment."
+    },
+    "barMeta": "{{heading}} · comparing with {{moment}}",
+    "barMetaNow": "{{heading}} · History",
+    "backToWriting": "Back to writing",
+    "added": "Added",
+    "removed": "Removed",
+    "comparing": "Comparing {{moment}} with Now",
+    "textLoading": "Loading the version…",
+    "textFailed": "This version couldn’t load. Try again in a moment.",
+    "paperLabel": "Chapter text compared"
   }
 }

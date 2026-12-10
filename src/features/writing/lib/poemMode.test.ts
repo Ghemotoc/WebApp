@@ -11,7 +11,7 @@ import {
   type EditorNode,
 } from './chapterMarkdown';
 import { chapterEditorExtensions } from './editorExtensions';
-import { keepLineIndents, poemTextToParagraphs } from './poemMode';
+import { keepLineIndents, poemLineNumbers, poemTextToParagraphs } from './poemMode';
 
 const NBSP = ' ';
 
@@ -110,5 +110,47 @@ describe('Enter in poem mode', () => {
     prose.commands.keyboardShortcut('Enter');
     prose.commands.insertContent('Altul');
     expect(editorDocumentToMarkdown(prose.getJSON() as EditorNode)).toBe('Un paragraf\n\nAltul');
+  });
+});
+
+describe('poemLineNumbers (board D15)', () => {
+  /** The numbers the editor draws, and the text each sits before, for some HTML. */
+  function numbersFor(html: string, isPoem = true): [number, string][] {
+    editor = new Editor({
+      extensions: chapterEditorExtensions({ openLinkDialog: () => undefined }),
+      content: html,
+    });
+    const doc = editor.state.doc;
+    return poemLineNumbers(doc, isPoem)
+      .find()
+      .map((decoration) => {
+        const key = (decoration.spec as { key: string }).key;
+        const after = doc.textBetween(
+          decoration.from,
+          doc.resolve(decoration.from).end(),
+          '|',
+          '|',
+        );
+        return [Number(key.replace('poem-line-', '')), after.split('|')[0] ?? ''];
+      });
+  }
+
+  it('numbers every fifth line with words, across stanzas, skipping empty lines', () => {
+    const numbers = numbersFor(
+      '<p>One<br>Two<br><br>Three<br>Four</p><p>Five<br>Six<br>Seven<br>Eight<br>Nine<br>Ten</p>',
+    );
+    expect(numbers).toEqual([
+      [5, 'Five'],
+      [10, 'Ten'],
+    ]);
+  });
+
+  it('starts again after a poem title inside the chapter', () => {
+    const numbers = numbersFor('<p>A<br>B<br>C</p><h3>Next</h3><p>1<br>2<br>3<br>4<br>5</p>');
+    expect(numbers).toEqual([[5, '5']]);
+  });
+
+  it('draws nothing in prose', () => {
+    expect(numbersFor('<p>One<br>Two<br>Three<br>Four<br>Five</p>', false)).toEqual([]);
   });
 });
