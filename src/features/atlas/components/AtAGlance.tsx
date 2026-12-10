@@ -18,10 +18,14 @@ import { useStoryPlan } from '../hooks/useStoryPlan';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { AtlasPageHeading } from './AtlasPageHeading';
+import { BookDetailsSection } from './BookDetailsSection';
+import { BookPartsSection } from './BookPartsSection';
 import { CastAtAGlance } from './CastAtAGlance';
 import { CharacterFieldsSection } from './CharacterFieldsSection';
 import { FirstStepsCard } from './FirstStepsCard';
 import { LinkedProjectSection } from './LinkedProjectSection';
+import { NotesOverviewSection } from './NotesOverviewSection';
+import { PlanStartsWithCard, SharedWithReadersCard } from './PlanStartsWithCard';
 import { RecentChaptersList } from './RecentChaptersList';
 import { StoryDetailsSection } from './StoryDetailsSection';
 import { StorySummary } from './StorySummary';
@@ -58,13 +62,26 @@ function DeleteSection({ story }: { story: MyStory }) {
 export function AtAGlance({ page, story }: { page: StoryPlanPage; story: MyStory | undefined }) {
   const { t } = useAtlasTranslation();
   const { savePlan, saveStory } = useStoryPlan(page.story.slug);
+  const slug = page.story.slug;
+  // A book of poems has its own sections (board E38); every other book keeps board E21's.
+  const isPoetry = page.story.categorySlug === 'poetry';
   return (
     <>
       <AtlasPageHeading title={t('atAGlance')} />
       <StorySummary page={page} story={story} />
-      <StoryDetailsSection page={page} saveStory={saveStory} savePlan={savePlan} />
-      <LinkedProjectSection page={page} savePlan={savePlan} />
-      <CharacterFieldsSection slug={page.story.slug} />
+      {isPoetry ? (
+        <>
+          <BookDetailsSection page={page} saveStory={saveStory} savePlan={savePlan} />
+          <BookPartsSection slug={slug} />
+          <NotesOverviewSection slug={slug} />
+        </>
+      ) : (
+        <>
+          <StoryDetailsSection page={page} saveStory={saveStory} savePlan={savePlan} />
+          <LinkedProjectSection page={page} savePlan={savePlan} />
+          <CharacterFieldsSection slug={slug} />
+        </>
+      )}
       {story !== undefined && <DeleteSection story={story} />}
     </>
   );
@@ -80,9 +97,19 @@ export function GlanceAside({ page }: { page: StoryPlanPage }) {
   const { t } = useAtlasTranslation();
   return (
     <aside aria-label={t('glanceAside')} className="flex min-w-0 flex-col gap-4">
-      <FirstStepsCard page={page} />
-      <CastAtAGlance page={page} />
-      <RecentChaptersList page={page} />
+      {page.story.categorySlug === 'poetry' ? (
+        // Board E38: what each category's plan starts with, then what readers see.
+        <>
+          <PlanStartsWithCard />
+          <SharedWithReadersCard slug={page.story.slug} />
+        </>
+      ) : (
+        <>
+          <FirstStepsCard page={page} />
+          <CastAtAGlance page={page} />
+          <RecentChaptersList page={page} />
+        </>
+      )}
     </aside>
   );
 }

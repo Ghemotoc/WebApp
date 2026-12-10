@@ -91,7 +91,8 @@ export function AtlasFrame({
 
 /**
  * The left column: the story picker, then the plan's sections, then the Words card on every page
- * but At a glance (which shows the words in its own hero). From 1024 px the sections are a list
+ * but a novel's At a glance (which shows the words in its own hero; a book of poems keeps the
+ * card there, board E38). From 1024 px the sections are a list
  * down the column; under it they are one sideways line and the Words card stays out (the paper
  * follows straight away). One picker serves both, so a page never has two fields named "Story".
  */
@@ -105,11 +106,8 @@ function PlanColumn({ slug, section }: { slug: string; section: AtlasSection | n
       <div className="min-w-0 min-[1024px]:hidden">
         <AtlasSectionNav slug={slug} current={section} layout="line" />
       </div>
-      {section !== 'glance' && (
-        <div className="hidden min-[1024px]:block">
-          <AtlasWordsCard slug={slug} />
-        </div>
-      )}
+      {/* Desktop only: under 1024 px the paper follows the sections straight away. */}
+      <AtlasWordsCard slug={slug} isOnGlance={section === 'glance'} />
     </div>
   );
 }

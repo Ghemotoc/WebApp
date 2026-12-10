@@ -14,7 +14,11 @@ import type { AppSupabaseClient } from '@/lib/supabase';
 import { checkedAnswer } from './checkedAnswer';
 import { toBookSeries, type BookSeries, type BookSeriesRow } from './seriesItems';
 
-/** The seven default sections every plan starts with (S1-E17-17). */
+/**
+ * The default sections a plan starts with: the seven of S1-E17-17, then the five a book of poems
+ * starts with instead (NEWLOOK-8a-2, board E38: Themes, Images and motifs, Forms, People and
+ * places, Sources and epigraphs).
+ */
 export const bibleSectionPresets = [
   'premise',
   'world',
@@ -23,6 +27,11 @@ export const bibleSectionPresets = [
   'factions',
   'history',
   'glossary',
+  'themes',
+  'images',
+  'forms',
+  'people_places',
+  'sources',
 ] as const;
 export type BibleSectionPreset = (typeof bibleSectionPresets)[number];
 

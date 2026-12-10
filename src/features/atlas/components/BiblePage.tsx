@@ -30,6 +30,7 @@ import type { StoryBible } from '../api/bible';
 import { useStoryBible } from '../hooks/useStoryBible';
 import { filterBySeries, type SeriesFilter } from '../lib/seriesFilter';
 import { writeAddressFor } from '../lib/writeAddress';
+import { useSectionName } from '../hooks/useSectionName';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { AtlasPageHeading } from './AtlasPageHeading';
@@ -198,6 +199,8 @@ function NewEntryButton({
 export function BiblePage() {
   const { t } = useAtlasTranslation();
   const { storySlug = '', entryId } = useParams();
+  // A book of poems or non-fiction calls this section "Notes" (board E38).
+  const sectionName = useSectionName(storySlug);
   const { userId, isKnown } = useSession();
   const { bible, loadFailed } = useStoryBible(storySlug);
   const { stories } = useMyStories();
@@ -220,7 +223,7 @@ export function BiblePage() {
       {bible !== undefined && bible !== null && (
         <>
           <AtlasPageHeading
-            title={t('bible.heading')}
+            title={sectionName('bible')}
             action={
               <>
                 <NewEntryButton slug={storySlug} bible={bible} entryId={entryId} />

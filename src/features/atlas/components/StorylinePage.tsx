@@ -30,6 +30,8 @@ import {
   type StorylineView,
 } from '../lib/storylineView';
 import { writeAddressFor } from '../lib/writeAddress';
+import { useAtlasSectionCounts } from '../hooks/useAtlasSectionCounts';
+import { useSectionName } from '../hooks/useSectionName';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { AddActForm } from './AddActForm';
@@ -93,6 +95,8 @@ function ViewToggle({
   onChange: (view: StorylineView) => void;
 }) {
   const { t } = useAtlasTranslation();
+  // A book of poems has parts, not acts (board E38).
+  const isPoetry = useAtlasSectionCounts(slug)?.categorySlug === 'poetry';
   return (
     <div className="flex min-w-0 flex-col gap-3">
       <SegmentedControl
@@ -110,7 +114,7 @@ function ViewToggle({
       {view === 'board' && (
         <p className="m-0 mt-3 type-meta text-ink-muted">{t(`storyline.${view}.hint`)}</p>
       )}
-      {view === 'board' && <AddActForm slug={slug} />}
+      {view === 'board' && <AddActForm slug={slug} isPart={isPoetry} />}
     </div>
   );
 }
@@ -123,6 +127,8 @@ function ViewToggle({
 export function StorylinePage() {
   const { t } = useAtlasTranslation();
   const { storySlug = '' } = useParams();
+  // A book of poems calls this section "Order of poems", non-fiction "Outline" (board E38).
+  const sectionName = useSectionName(storySlug);
   const { userId, isKnown } = useSession();
   const { storyline, loadFailed } = useStoryline(storySlug);
   const { stories } = useMyStories();
@@ -152,7 +158,7 @@ export function StorylinePage() {
       {storyline === null && <Notice tone="error">{t('notFound')}</Notice>}
       {storyline !== undefined && storyline !== null && (
         <>
-          <AtlasPageHeading title={t('storyline.heading')} />
+          <AtlasPageHeading title={sectionName('storyline')} />
           <ViewToggle
             slug={storySlug}
             view={view}

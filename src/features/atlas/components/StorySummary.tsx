@@ -8,7 +8,8 @@
  * by chapter on the site"); then the numbers: Words (the big number, "of 40,000 · 79% of the
  * target" and a bar), Chapters ("16 · 15 published, 1 draft") and a small quiet "Manage
  * chapters". Between 1024 and 1440 px the numbers drop under the words; on a phone everything
- * stacks.
+ * stacks. A book of poems shows its own numbers (PoemNumbers: Poems against the target, then Lines,
+ * NEWLOOK-8a-2, board E38) and "Poem by poem" for its route.
  * Who uses it: AtAGlance. What it calls: StoryCoverArt and DrawnCover for the cover, MetaLine,
  * useMyNames (the handle), useStoryKindName, WordsProgress and ChaptersAtAGlance.
  */
@@ -26,6 +27,7 @@ import { useStoryKindName } from '../hooks/useStoryKindName';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { ChaptersAtAGlance } from './ChaptersAtAGlance';
+import { PoemNumbers } from './PoemNumbers';
 import { WordsProgress } from './WordsProgress';
 
 /** The cover, once the writer's story list has loaded (it holds the cover's choice). */
@@ -47,6 +49,18 @@ function SummaryCover({ story }: { story: MyStory | undefined }) {
       }
     />
   );
+}
+
+/**
+ * The publishing route in words: a book of poems published one at a time says "Poem by poem"
+ * (board E38) instead of "Chapter by chapter on …".
+ */
+function routeWords(t: ReturnType<typeof useAtlasTranslation>['t'], page: StoryPlanPage): string {
+  const route = page.plan.publishingRoute;
+  if (route === 'serial_here' && page.story.categorySlug === 'poetry') {
+    return t('publishingRoute.serial_here_poems');
+  }
+  return t(`publishingRoute.${route}`);
 }
 
 /** The handle kicker, the title, the logline and the meta line beside the cover. */
@@ -77,7 +91,7 @@ function SummaryText({ page, story }: { page: StoryPlanPage; story: MyStory | un
           { text: t(`writingStatus.${plan.writingStatus}`), kind: 'state' },
           { text: kindName },
           { text: tWriting(`rating.${page.story.rating}`) },
-          { text: t(`publishingRoute.${plan.publishingRoute}`) },
+          { text: routeWords(t, page) },
         ]}
       />
     </div>
@@ -101,11 +115,17 @@ export function StorySummary({ page, story }: { page: StoryPlanPage; story: MySt
       <SummaryCover story={story} />
       <SummaryText page={page} story={story} />
       <div className="flex min-w-0 flex-col gap-4 min-[640px]:col-start-2 min-[1440px]:col-start-3">
-        <WordsProgress
-          wordsWritten={page.chapters.wordsWritten}
-          wordTarget={page.plan.wordTarget}
-        />
-        <ChaptersAtAGlance page={page} />
+        {page.story.categorySlug === 'poetry' ? (
+          <PoemNumbers page={page} />
+        ) : (
+          <>
+            <WordsProgress
+              wordsWritten={page.chapters.wordsWritten}
+              wordTarget={page.plan.wordTarget}
+            />
+            <ChaptersAtAGlance page={page} />
+          </>
+        )}
       </div>
     </section>
   );

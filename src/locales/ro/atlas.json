@@ -44,7 +44,13 @@
     "shelfCount_few": "{{count}} planuri",
     "shelfCount_other": "{{count}} de planuri",
     "newestFirst": "cele modificate recent primele",
-    "onHoldNote": "Un plan în pauză păstrează tot. Schimbă stadiul scrisului în „Pe scurt” ca să-l reiei."
+    "onHoldNote": "Un plan în pauză păstrează tot. Schimbă stadiul scrisului în „Pe scurt” ca să-l reiei.",
+    "poemsOnly_one": "{{formatted}} poem",
+    "poemsOnly_few": "{{formatted}} poeme",
+    "poemsOnly_other": "{{formatted}} de poeme",
+    "linesOnly_one": "{{formatted}} vers",
+    "linesOnly_few": "{{formatted}} versuri",
+    "linesOnly_other": "{{formatted}} de versuri"
   },
   "signedOut": "Intră în cont ca să plănuiești povești.",
   "notFound": "Nu am găsit povestea în cont. Poate a fost ștearsă.",
@@ -83,7 +89,8 @@
     "undecided": "Nu m-am hotărât",
     "serial_here": "Capitol cu capitol pe {{productName}}",
     "complete_here": "Dintr-odată pe {{productName}}",
-    "here_and_elsewhere": "Pe {{productName}} și în altă parte"
+    "here_and_elsewhere": "Pe {{productName}} și în altă parte",
+    "serial_here_poems": "Poem cu poem"
   },
   "summary": {
     "heading": "Povestea",
@@ -92,8 +99,10 @@
   "words": {
     "heading": "Cuvinte",
     "count": "{{written}} din {{target}} de cuvinte",
-    "percent": "{{percent}}% din ținta de cuvinte",
-    "numbers": "{{written}} din {{target}}"
+    "percent": "{{percent}}% din țintă",
+    "numbers": "{{written}} din {{target}}",
+    "countPoems": "{{written}} din {{target}} poeme",
+    "countLines": "{{written}} din {{target}} de versuri"
   },
   "chapters": {
     "heading": "Capitole",
@@ -144,7 +153,13 @@
     "readers": "Cititori",
     "readersOn_one": "{{count}} activă",
     "readersOn_few": "{{count}} active",
-    "readersOn_other": "{{count}} active"
+    "readersOn_other": "{{count}} active",
+    "notes": "Note",
+    "orderOfPoems": "Ordinea poemelor",
+    "outline": "Schiță",
+    "readersOff": "oprit",
+    "addAreas": "Adaugă {{areas}}",
+    "addAreasFailed": "Nu s-a adăugat. Verifică legătura și încearcă din nou."
   },
   "characters": {
     "heading": "Personaje",
@@ -459,7 +474,12 @@
       "cosmology": "Cosmologie și credințe",
       "factions": "Facțiuni și organizații",
       "history": "Istorie",
-      "glossary": "Glosar"
+      "glossary": "Glosar",
+      "themes": "Teme",
+      "images": "Imagini și motive",
+      "forms": "Forme",
+      "people_places": "Oameni și locuri",
+      "sources": "Surse și motto-uri"
     },
     "contents": {
       "heading": "Secțiuni",
@@ -1279,10 +1299,84 @@
     "heading": "Cuvinte",
     "target": "din {{target}} · {{percent}}% din țintă",
     "noTarget": "Nicio țintă de cuvinte încă",
-    "meter": "{{percent}}% din ținta de cuvinte"
+    "meter": "{{percent}}% din țintă",
+    "headingPoems": "Poeme",
+    "headingLines": "Versuri"
   },
   "firstSteps": {
     "heading": "Primii pași",
     "lead": "Începe cu oamenii: <newCharacter>Personaj nou</newCharacter> sau <addRelationship>Adaugă o relație</addRelationship>."
+  },
+  "poetry": {
+    "linesHeading": "Versuri",
+    "lines_one": "{{formatted}} vers",
+    "lines_few": "{{formatted}} versuri",
+    "lines_other": "{{formatted}} de versuri",
+    "out": "{{count}} publicate",
+    "drafts_one": "{{count}} ciornă",
+    "drafts_few": "{{count}} ciorne",
+    "drafts_other": "{{count}} de ciorne",
+    "scheduled": "{{count}} programate",
+    "manage": "Gestionează poemele",
+    "none": "Niciun poem încă.",
+    "details": {
+      "heading": "Detaliile cărții",
+      "kind": "Felul poemelor",
+      "kindNone": "Nespus",
+      "target": "Țintă",
+      "targetInvalid": "Folosește un număr întreg de la 1 la 5.000.000.",
+      "unitLegend": "Ce numără ținta"
+    },
+    "kinds": {
+      "free_verse": "Vers liber",
+      "rhyming": "Cu rimă",
+      "sonnets": "Sonete",
+      "short_forms": "Haiku și forme scurte",
+      "prose_poems": "Poeme în proză",
+      "mixed": "Forme amestecate"
+    },
+    "units": {
+      "poems": "poeme",
+      "lines": "versuri",
+      "words": "cuvinte"
+    },
+    "parts": {
+      "heading": "Părțile cărții",
+      "add": "Adaugă o parte",
+      "name": "Numele părții",
+      "note": "Doar autorul le vede. Cititorii văd părțile doar dacă apar ca titluri.",
+      "poems_one": "{{count}} poem",
+      "poems_few": "{{count}} poeme",
+      "poems_other": "{{count}} de poeme",
+      "empty": "Niciun poem aici încă.",
+      "untitled": "Fără titlu",
+      "loose": "În afara părților"
+    },
+    "notes": {
+      "heading": "Note",
+      "add": "Adaugă o secțiune de note",
+      "count_one": "{{count}} notă",
+      "count_few": "{{count}} note",
+      "count_other": "{{count}} de note"
+    },
+    "startsWith": {
+      "heading": "Cu ce începe un plan",
+      "note": "Îl alege categoria luată la Poveste nouă. Orice secțiune se poate adăuga mai târziu.",
+      "fiction": "Ficțiune",
+      "fictionAreas": "Personaje, Relații, Lumea poveștii și Firul poveștii",
+      "poetry": "Poezie",
+      "poetryAreas": "Note și Ordinea poemelor",
+      "plays": "Teatru",
+      "playsAreas": "Personaje ca distribuție, Lumea poveștii și Firul poveștii",
+      "nonfiction": "Non-ficțiune",
+      "nonfictionAreas": "Note, Firul poveștii ca schiță și Idei"
+    },
+    "shared": {
+      "heading": "Văzute de cititori",
+      "none": "Nimic încă. Pornește o zonă la Cititori ca să apară pe pagina cărții.",
+      "some_one": "{{count}} zonă apare pe pagina cărții. Schimb-o la Cititori.",
+      "some_few": "{{count}} zone apar pe pagina cărții. Schimbă-le la Cititori.",
+      "some_other": "{{count}} de zone apar pe pagina cărții. Schimbă-le la Cititori."
+    }
   }
 }

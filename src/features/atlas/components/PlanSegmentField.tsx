@@ -21,6 +21,8 @@ export interface PlanSegmentFieldProps {
   savedValue: string;
   /** Saves the picked value; throws when it can't. */
   save: (value: string) => Promise<void>;
+  /** False hides the label (screen readers still read it), for a group beside its field. */
+  isLabelVisible?: boolean;
 }
 
 /**
@@ -28,7 +30,14 @@ export interface PlanSegmentFieldProps {
  *
  * @returns the labelled group, saving on every pick
  */
-export function PlanSegmentField({ id, label, options, savedValue, save }: PlanSegmentFieldProps) {
+export function PlanSegmentField({
+  id,
+  label,
+  options,
+  savedValue,
+  save,
+  isLabelVisible = true,
+}: PlanSegmentFieldProps) {
   const field = useAutosaveField({ savedValue, save });
 
   /** Takes the pick and saves it straight away. */
@@ -41,6 +50,7 @@ export function PlanSegmentField({ id, label, options, savedValue, save }: PlanS
     <div className="flex min-w-0 flex-col gap-1">
       <SegmentedControl
         legend={label}
+        isLegendVisible={isLabelVisible}
         name={id}
         options={options}
         value={field.value}

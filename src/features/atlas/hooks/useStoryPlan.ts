@@ -13,6 +13,7 @@ import { requireClient } from '@/features/account/hooks/useMyNames';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { myStoriesKey } from '@/features/writing/hooks/useMyStories';
 
+import { atlasSectionCountsQueryKey } from '../api/sectionCounts';
 import {
   fetchStoryPlan,
   savePlanField,
@@ -40,10 +41,14 @@ export function useStoryPlan(slug: string) {
     queryFn: async () => fetchStoryPlan(await requireClient(), slug),
   });
 
-  /** Saves one of the plan's own fields, then refreshes the plan so the summary shows it. */
+  /**
+   * Saves one of the plan's own fields, then refreshes the plan so the summary shows it, and the
+   * menu's counts, which carry the areas it shows (NEWLOOK-8a-2).
+   */
   async function savePlan<Field extends keyof PlanFields>(field: Field, value: PlanFields[Field]) {
     await savePlanField(await requireClient(), slug, field, value);
     await queryClient.invalidateQueries({ queryKey });
+    await queryClient.invalidateQueries({ queryKey: atlasSectionCountsQueryKey(userId, slug) });
   }
 
   /** Saves the story's title, genre or audience, then refreshes the plan and the story list. */
@@ -51,6 +56,8 @@ export function useStoryPlan(slug: string) {
     await saveStoryField(await requireClient(), slug, field, value);
     await queryClient.invalidateQueries({ queryKey: myStoriesKey(userId) });
     await queryClient.invalidateQueries({ queryKey });
+    // The category names some sections and picks the areas (board E38).
+    await queryClient.invalidateQueries({ queryKey: atlasSectionCountsQueryKey(userId, slug) });
   }
 
   return { page: plan.data, loadFailed: plan.isError, savePlan, saveStory };

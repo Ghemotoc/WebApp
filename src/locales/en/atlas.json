@@ -44,7 +44,13 @@
     "shelfCount_few": "{{count}} plans",
     "shelfCount_other": "{{count}} plans",
     "newestFirst": "newest edit first",
-    "onHoldNote": "A plan on hold keeps everything. Change its writing status on At a glance to bring it back."
+    "onHoldNote": "A plan on hold keeps everything. Change its writing status on At a glance to bring it back.",
+    "poemsOnly_one": "{{formatted}} poem",
+    "poemsOnly_few": "{{formatted}} poems",
+    "poemsOnly_other": "{{formatted}} poems",
+    "linesOnly_one": "{{formatted}} line",
+    "linesOnly_few": "{{formatted}} lines",
+    "linesOnly_other": "{{formatted}} lines"
   },
   "signedOut": "Sign in to plan stories.",
   "notFound": "We couldn’t find that story on this account. It may have been deleted.",
@@ -83,7 +89,8 @@
     "undecided": "Not decided yet",
     "serial_here": "Chapter by chapter on {{productName}}",
     "complete_here": "At once on {{productName}}",
-    "here_and_elsewhere": "On {{productName}} and elsewhere"
+    "here_and_elsewhere": "On {{productName}} and elsewhere",
+    "serial_here_poems": "Poem by poem"
   },
   "summary": {
     "heading": "The story",
@@ -92,8 +99,10 @@
   "words": {
     "heading": "Words",
     "count": "{{written}} of {{target}} words",
-    "percent": "{{percent}}% of the word target",
-    "numbers": "{{written}} of {{target}}"
+    "percent": "{{percent}}% of the target",
+    "numbers": "{{written}} of {{target}}",
+    "countPoems": "{{written}} of {{target}} poems",
+    "countLines": "{{written}} of {{target}} lines"
   },
   "chapters": {
     "heading": "Chapters",
@@ -144,7 +153,13 @@
     "readers": "Readers",
     "readersOn_one": "{{count}} on",
     "readersOn_few": "{{count}} on",
-    "readersOn_other": "{{count}} on"
+    "readersOn_other": "{{count}} on",
+    "notes": "Notes",
+    "orderOfPoems": "Order of poems",
+    "outline": "Outline",
+    "readersOff": "off",
+    "addAreas": "Add {{areas}}",
+    "addAreasFailed": "That wasn’t added. Check your connection and try again."
   },
   "characters": {
     "heading": "Characters",
@@ -459,7 +474,12 @@
       "cosmology": "Cosmology and belief",
       "factions": "Factions and organisations",
       "history": "History",
-      "glossary": "Glossary"
+      "glossary": "Glossary",
+      "themes": "Themes",
+      "images": "Images and motifs",
+      "forms": "Forms",
+      "people_places": "People and places",
+      "sources": "Sources and epigraphs"
     },
     "contents": {
       "heading": "Sections",
@@ -1279,10 +1299,84 @@
     "heading": "Words",
     "target": "of {{target}} · {{percent}}% of the target",
     "noTarget": "No word target yet",
-    "meter": "{{percent}}% of the word target"
+    "meter": "{{percent}}% of the target",
+    "headingPoems": "Poems",
+    "headingLines": "Lines"
   },
   "firstSteps": {
     "heading": "First steps",
     "lead": "Start with the people: <newCharacter>New character</newCharacter> or <addRelationship>Add a relationship</addRelationship>."
+  },
+  "poetry": {
+    "linesHeading": "Lines",
+    "lines_one": "{{formatted}} line",
+    "lines_few": "{{formatted}} lines",
+    "lines_other": "{{formatted}} lines",
+    "out": "{{count}} out",
+    "drafts_one": "{{count}} draft",
+    "drafts_few": "{{count}} drafts",
+    "drafts_other": "{{count}} drafts",
+    "scheduled": "{{count}} scheduled",
+    "manage": "Manage poems",
+    "none": "No poems yet.",
+    "details": {
+      "heading": "Book details",
+      "kind": "Kind of poems",
+      "kindNone": "Not said",
+      "target": "Target",
+      "targetInvalid": "Use a whole number from 1 to 5,000,000.",
+      "unitLegend": "What the target counts"
+    },
+    "kinds": {
+      "free_verse": "Free verse",
+      "rhyming": "Rhyming",
+      "sonnets": "Sonnets",
+      "short_forms": "Haiku and short forms",
+      "prose_poems": "Prose poems",
+      "mixed": "Mixed forms"
+    },
+    "units": {
+      "poems": "poems",
+      "lines": "lines",
+      "words": "words"
+    },
+    "parts": {
+      "heading": "Parts of the book",
+      "add": "Add a part",
+      "name": "Part name",
+      "note": "Private to the writer. Readers see parts only if they show as headings.",
+      "poems_one": "{{count}} poem",
+      "poems_few": "{{count}} poems",
+      "poems_other": "{{count}} poems",
+      "empty": "No poems here yet.",
+      "untitled": "Untitled",
+      "loose": "Not in a part"
+    },
+    "notes": {
+      "heading": "Notes",
+      "add": "Add a section of notes",
+      "count_one": "{{count}} note",
+      "count_few": "{{count}} notes",
+      "count_other": "{{count}} notes"
+    },
+    "startsWith": {
+      "heading": "What a plan starts with",
+      "note": "Set by the category picked in New story. Any section can be added later.",
+      "fiction": "Fiction",
+      "fictionAreas": "Characters, Relationships, Story world and Storyline",
+      "poetry": "Poetry",
+      "poetryAreas": "Notes and Order of poems",
+      "plays": "Plays",
+      "playsAreas": "Characters as the cast, Story world and Storyline",
+      "nonfiction": "Non-fiction",
+      "nonfictionAreas": "Notes, Storyline as the outline, and Ideas"
+    },
+    "shared": {
+      "heading": "Shared with readers",
+      "none": "Nothing yet. Turn an area on under Readers to show it on the book’s page.",
+      "some_one": "{{count}} area is on the book’s page. Change it under Readers.",
+      "some_few": "{{count}} areas are on the book’s page. Change them under Readers.",
+      "some_other": "{{count}} areas are on the book’s page. Change them under Readers."
+    }
   }
 }
