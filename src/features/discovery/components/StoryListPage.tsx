@@ -22,6 +22,7 @@
 import type { ReactNode } from 'react';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Notice } from '@/components/ui/Notice';
@@ -150,7 +151,7 @@ function ListResults({
 }) {
   const { t } = useDiscoveryTranslation();
   if (list.loadFailed) return <Notice tone="error">{t('discover.loadFailed')}</Notice>;
-  if (!list.isLoaded) return null;
+  if (!list.isLoaded) return <PagePlaceholder shape="list" isInsidePage />;
   if (list.stories.length > 0) {
     return (
       <StoryGrid

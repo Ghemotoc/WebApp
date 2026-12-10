@@ -761,8 +761,8 @@ export function visibleStatementFor(preview: LinkPreview, siteName: string): str
 /**
  * Puts HTML inside the app's root element, where it shows until the app starts. The content must be
  * a <main>, <footer> or <article>, never a <div>: src/styles/index.css (`#root > :not(div)`) keeps
- * it out of sight for the first 1.2 seconds and draws it in the new look's type after that, so a
- * quick start never flashes raw words (the page-load fix, Robert, 9 Dec 2026).
+ * it out of sight (search engines and screen readers still read it) while index.html's start-up
+ * placeholder draws grey blocks, so the page never flashes raw words (Robert, 9 and 10 Dec 2026).
  *
  * @param html - the app's index.html
  * @param content - the HTML to show, or an empty text to leave the page as it is

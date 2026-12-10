@@ -18,6 +18,7 @@
  */
 import { useParams, useSearchParams } from 'react-router';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { designsForRow, resolveCoverChoice } from '@/components/covers/automaticCover';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
@@ -222,7 +223,7 @@ export function ProfileStoriesPage() {
       </PageContainer>
     );
   }
-  if (!isLoaded) return null;
+  if (!isLoaded) return <PagePlaceholder shape="list" />;
   if (profile === null) {
     return (
       <PageContainer className="tmc-rise pt-12 pb-6">

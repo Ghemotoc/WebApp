@@ -26,6 +26,7 @@ import { lazy, Suspense, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { parseSpot, type SpotRange } from '@/lib/chapter-blocks';
@@ -160,7 +161,7 @@ export function ChapterReaderPage() {
       </PageContainer>
     );
   }
-  if (!isLoaded) return null;
+  if (!isLoaded) return <PagePlaceholder shape="reader" />;
   return (
     <PageContainer className="tmc-rise flex flex-col pt-3 pb-12 lg:pt-6">
       <ChapterShown

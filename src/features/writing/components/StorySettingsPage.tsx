@@ -22,6 +22,7 @@
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { ButtonRow } from '@/components/ui/ButtonRow';
 import { coverLookOf } from '@/components/covers/automaticCover';
 import { Button } from '@/components/ui/Button';
@@ -241,7 +242,7 @@ function SettingsBody({
   penName: string;
 }) {
   const { t } = useTranslation('writing');
-  if (!writing.isKnown) return null;
+  if (!writing.isKnown) return <PagePlaceholder shape="text" isInsidePage />;
   if (!writing.isSignedIn) return <p className="m-0 text-ink-muted">{t('newStory.signedOut')}</p>;
   if (story === undefined) return <Notice tone="error">{t('settings.notFound')}</Notice>;
   return <SettingsForm story={story} penName={penName} />;

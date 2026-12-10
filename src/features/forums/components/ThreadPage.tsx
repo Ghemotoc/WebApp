@@ -22,6 +22,7 @@
 import { useEffect } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
@@ -161,7 +162,8 @@ function ThreadContent({
 }) {
   const { entries } = useForumIndex();
   const thread = read.thread;
-  if (thread === undefined || thread === null) return null;
+  if (thread === undefined || thread === null)
+    return <PagePlaceholder shape="people" isInsidePage />;
   const path = entries === null ? [] : forumPath(entries, thread.forumSlug);
   return (
     <>

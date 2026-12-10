@@ -16,6 +16,7 @@
  */
 import { Link, Navigate, useParams } from 'react-router';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
@@ -76,7 +77,7 @@ function ForumChildren({ entries, forum }: { entries: ForumEntry[]; forum: Forum
 function ForumContent({ entries, path }: { entries: ForumEntry[]; path: ForumEntry[] }) {
   const { t } = useForumsTranslation();
   const forum = path.at(-1);
-  if (forum === undefined) return null;
+  if (forum === undefined) return <PagePlaceholder shape="people" isInsidePage />;
   // The eyebrow names the forum's category (board Forum); a category's own page has none.
   const category = path.length > 1 ? path[0] : undefined;
   return (

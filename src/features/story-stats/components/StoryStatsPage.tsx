@@ -11,6 +11,7 @@
 import { useState, type ReactNode } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
@@ -81,8 +82,7 @@ function StatsResult({
   const { t } = useStoryStatsTranslation();
   if (query.loadFailed) return <Notice tone="error">{t('loadFailed')}</Notice>;
   if (query.stats === null) return <Notice tone="info">{t('notFound')}</Notice>;
-  if (query.stats === undefined)
-    return <p className="m-0 type-body text-ink-muted">{t('loading')}</p>;
+  if (query.stats === undefined) return <PagePlaceholder shape="text" isInsidePage />;
   return (
     <StoryStatsBody stats={query.stats} isComparing={isComparing} isEveryStory={isEveryStory} />
   );

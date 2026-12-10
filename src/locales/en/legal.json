@@ -49,7 +49,6 @@
     "draft": "Draft",
     "note": "Every version stays here, in Romanian and English. You can also find these pages at sign-up and in Settings."
   },
-  "loading": "Loading the document…",
   "loadFailed": {
     "title": "We couldn’t load this page",
     "body": "Check the connection and try again.",

@@ -12,6 +12,7 @@
  */
 import { Link } from 'react-router';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { MetaLine } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
@@ -65,7 +66,7 @@ function SignedInList() {
   const { t } = useSupportTranslation();
   const tickets = useMyTickets(true);
   if (tickets.isError) return <Notice tone="error">{t('list.loadFailed')}</Notice>;
-  if (tickets.isPending) return null;
+  if (tickets.isPending) return <PagePlaceholder shape="people" isInsidePage />;
   if (tickets.data.length === 0) return <p className="m-0 text-ink-muted">{t('list.empty')}</p>;
   return (
     <ul aria-label={t('list.title')} className="m-0 list-none border-t border-hairline p-0">

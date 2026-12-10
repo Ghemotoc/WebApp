@@ -26,6 +26,7 @@
  */
 import { useParams } from 'react-router';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
@@ -108,7 +109,7 @@ export function WriterProfilePage() {
       </PageContainer>
     );
   }
-  if (!isLoaded) return null;
+  if (!isLoaded) return <PagePlaceholder shape="list" />;
   if (profile === null) {
     return (
       <PageContainer className="tmc-rise pt-12 pb-6">

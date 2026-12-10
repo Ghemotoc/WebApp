@@ -767,45 +767,86 @@
   /*
    * The page's own words the server writes into the app's root for search engines and link
    * previews (injectIntoRoot in server/link-preview.ts: a <main>, <footer> or <article>, never a
-   * <div>, which is what the app itself draws there). Robert, 9 Dec 2026: they flashed up as raw
-   * text before every page. Now they wait out of sight for the first 1.2 seconds, which is all the
-   * app usually needs to replace them, and only on a slow start do they show, in the new look's
-   * type (Literata heading, Inter long text, a 720 px column like the reader's). The words stay in
-   * the HTML the whole time, so search engines read them as before. Under "Reduce motion" the
-   * wait is an animation that doesn't run, so the words simply show at once, styled.
+   * <div>, which is what the app itself draws there). Robert, 9 and 10 Dec 2026: they flashed up as
+   * raw text before every page; he wants grey placeholder blocks instead, like YouTube, Medium and
+   * LinkedIn. So the words are kept out of sight (still in the HTML for search engines and still read
+   * by screen readers, the sr-only pattern) while index.html's start-up placeholder (#boot-skeleton)
+   * draws the top bar and grey blocks. Without JavaScript the <noscript> rule in index.html shows
+   * the words again, since the app will never replace them.
    */
   #root > :not(div) {
-    box-sizing: border-box;
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 96px 24px;
-    font-family: var(--font-body);
-    font-size: 17px;
-    line-height: 28px;
-    color: var(--ink);
-    animation: tmc-before-app-wait 1.2s step-end both;
-  }
-
-  #root > :not(div) h1 {
-    margin: 0 0 24px;
-    font-size: 34px;
-    font-weight: 600;
-    line-height: 38px;
-  }
-
-  #root > :not(div) p {
-    margin: 0 0 16px;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
 }
 
-/* Keeps the words above out of sight until the wait ends, then shows them for good. */
-@keyframes tmc-before-app-wait {
-  from {
-    visibility: hidden;
-  }
+/*
+ * Skeleton screens (Robert, 10 Dec 2026, 19:16 and 19:19 UTC, with YouTube, Medium and LinkedIn
+ * examples): while a page loads, grey blocks in the page's own shape take the place of what is
+ * coming, and a soft band of light sweeps across them so the page looks alive. Used by
+ * PagePlaceholder, PlaceholderShelf and PlaceholderComments (src/components/ui/). The blocks are
+ * Isabelline #F4F0EC on the white page and #232327 at night (--skeleton in tokens.css); inside a
+ * box, where Isabelline wouldn't show, they take the box's edge colour instead. The sweep is the one
+ * gradient in the new look: it is drawn by ::after and stops under "Reduce motion" and the "Less
+ * motion" switch (the rules near the end of this file), leaving still grey blocks.
+ */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--skeleton);
+}
 
+:is(.box-surface, .bg-surface, .bg-surface-solid, .bg-surface-inner) .skeleton {
+  background-color: var(--skeleton-on-box);
+}
+
+.skeleton::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    var(--skeleton-shine) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  animation: tmc-skeleton-sweep 1.6s ease-in-out infinite;
+}
+
+/* Right to left (an Arabic or Persian story, Robert, 10 Dec 2026): the wave runs the other way. */
+.skeleton:dir(rtl)::after {
+  transform: translateX(100%);
+  animation-name: tmc-skeleton-sweep-rtl;
+}
+
+@keyframes tmc-skeleton-sweep-rtl {
   to {
-    visibility: visible;
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    display: none;
+  }
+}
+
+:root[data-motion='less'] .skeleton::after {
+  display: none;
+}
+
+/* The band of light moves from the left edge of each block to past its right edge. */
+@keyframes tmc-skeleton-sweep {
+  to {
+    transform: translateX(100%);
   }
 }
 

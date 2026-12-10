@@ -13,6 +13,7 @@
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { SafetyContactsBlock } from '@/features/safety/components/SafetyContactsBlock';
@@ -29,14 +30,14 @@ import { LegalDocumentView } from './LegalDocumentView';
 /**
  * Loads one document and shows it, or says plainly why it can't.
  *
- * @returns the loading line, an error with "Try again", or the document
+ * @returns grey placeholder lines while it loads, an error with "Try again", or the document
  */
 function LegalDocumentLoader({ documentSlug }: { documentSlug: LegalDocumentSlug }) {
   const { t, i18n } = useTranslation('legal');
   const versions = useLegalVersions(documentSlug);
 
   // Step 1: still loading.
-  if (versions.isPending) return <p className="m-0 text-ink-muted">{t('loading')}</p>;
+  if (versions.isPending) return <PagePlaceholder shape="text" isInsidePage />;
   // Step 2: the database couldn't be reached; say so and offer to try again.
   if (versions.isError) {
     return (

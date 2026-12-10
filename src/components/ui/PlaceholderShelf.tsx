@@ -71,8 +71,8 @@ export function PlaceholderShelf({
         <ul className={`${coversInViewClasses} ${rowGridClasses}`}>
           {Array.from({ length: SHAPE_COUNT }, (_, index) => (
             <li key={index} className="flex min-w-0 flex-col gap-2">
-              <div className="aspect-[2/3] w-full rounded-cover bg-hairline motion-safe:animate-pulse" />
-              <div className="h-4 w-3/4 rounded-full bg-hairline motion-safe:animate-pulse" />
+              <div className="aspect-[2/3] w-full rounded-cover skeleton" />
+              <div className="h-4 w-3/4 rounded-cover skeleton" />
             </li>
           ))}
         </ul>
