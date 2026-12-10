@@ -30,7 +30,7 @@ export function SpacesJoinedSection() {
   if (list.spaces === null || list.spaces.length === 0) return null;
   return (
     <section aria-labelledby="spaces-joined" className="flex flex-col gap-4">
-      <h2 id="spaces-joined" className="m-0 type-heading font-heading font-bold text-ink-heading">
+      <h2 id="spaces-joined" className="m-0 type-heading">
         {t('list.joined')}
       </h2>
       <div className="flex flex-col gap-4">

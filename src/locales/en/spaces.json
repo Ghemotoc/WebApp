@@ -818,5 +818,11 @@
   "mini": {
     "membersOnly": "members-only posting",
     "anyonePosts": "anyone can post"
+  },
+  "how": {
+    "title": "How spaces work",
+    "join": "Join adds a member at once. Ask to join sends a request the owner or a moderator answers; the button reads Asked until then.",
+    "ages": "Spaces keep age groups apart: under-16s see only under-16 spaces, and adults see one only if its owner opened it to everybody.",
+    "classes": "Class spaces never show here: only their pupils and teacher see them, under Joined."
   }
 }

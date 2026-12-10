@@ -2,12 +2,14 @@
  * SpacesPage: the spaces a member can see, at /spaces (bundle FORUMS-2, part a; S1-E8-06; redrawn
  * as board F06 in bundle BOOKS-7, user story 7.6).
  *
- * As the board draws it: the breadcrumb "Together / Spaces", the title, the lead line and
- * "Create a space" (the plum main button) under it; then "Joined", the spaces the member is in
- * (class spaces included, only for their members), then "More spaces" with its order drop-down,
+ * As the board draws it (NEWLOOK-9b, board F06): the breadcrumb "Together › Spaces", the display
+ * title, the lead line and "Create a space" (the raspberry main button) under it; then "Joined",
+ * the spaces the member is in (class spaces included, only for their members), then "More spaces"
+ * with its order segments,
  * Join or Ask to join on each row and "Show 20 more"; then one advert banner after the lists
- * (slot spaces_wide; never on a class space, which this page isn't). A student with a class code
- * finds "Join a class" beside "Create a space" (bundle CLASSES, part b).
+ * (slot spaces_wide; never on a class space, which this page isn't), and "How spaces work" in the
+ * side column. A student with a class code finds "Join a class" beside "Create a space" (bundle
+ * CLASSES, part b).
  * Who shows it: the router; "See all spaces" on Together and a space's breadcrumb link here.
  * Anyone can read it; the database leaves out the spaces the reader may not see.
  * What it calls: SpacesJoinedSection and SpacesMoreSection (space_list()), PageAdSlot.
@@ -15,6 +17,7 @@
 import { Link } from 'react-router';
 
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 
@@ -32,17 +35,12 @@ function SpacesHeader() {
   const { t } = useSpacesTranslation();
   const steps = [{ label: t('space.forums'), to: '/forums' }, { label: t('title') }];
   return (
-    <header className="flex flex-col gap-6">
+    <header className="flex flex-col gap-3">
       <Breadcrumb label={t('space.breadcrumb')} steps={steps} />
-      <div className="flex flex-col gap-2">
-        <h1 className="page-title m-0">{t('title')}</h1>
-        <p className="m-0 max-w-[34em] type-body text-ink-muted">{t('intro')}</p>
-      </div>
-      <div className="flex flex-wrap items-center gap-4">
-        <Link
-          to="/spaces/new"
-          className="inline-flex h-11 items-center rounded-full button-main px-6 type-label font-semibold no-underline"
-        >
+      <h1 className="m-0 type-display">{t('title')}</h1>
+      <p className="m-0 type-lead">{t('intro')}</p>
+      <div className="mt-1 flex flex-wrap items-center gap-4">
+        <Link to="/spaces/new" className={buttonClassName()}>
           {t('create')}
         </Link>
         {/* A student with a class code types it on /class (bundle CLASSES, part b). */}
@@ -57,6 +55,33 @@ function SpacesHeader() {
   );
 }
 
+/** The three rules of the side box, in the board's order. */
+const howKeys = ['how.join', 'how.ages', 'how.classes'] as const;
+
+/**
+ * "How spaces work" (board F06): the outlined box of the side column with three rules.
+ *
+ * @returns the box
+ */
+function HowSpacesWork() {
+  const { t } = useSpacesTranslation();
+  return (
+    <aside
+      aria-labelledby="spaces-how"
+      className="flex flex-col gap-3 rounded-card border border-hairline p-6"
+    >
+      <h2 id="spaces-how" className="m-0 type-subheading">
+        {t('how.title')}
+      </h2>
+      <ul className="m-0 flex list-disc flex-col gap-2 pl-5 type-body">
+        {howKeys.map((key) => (
+          <li key={key}>{t(key)}</li>
+        ))}
+      </ul>
+    </aside>
+  );
+}
+
 /**
  * Renders the page.
  *
@@ -64,12 +89,19 @@ function SpacesHeader() {
  */
 export function SpacesPage() {
   return (
-    <PageContainer className="flex flex-col gap-16 pt-12 pb-20">
-      <SpacesHeader />
-      <SpacesJoinedSection />
-      <SpacesMoreSection />
-      {/* One banner after the lists (user story 7.6), 728 × 90, centred as the board draws it. */}
-      <PageAdSlot pageKey="spaces" position={1} className="flex justify-center" />
+    <PageContainer className="pt-10 pb-12">
+      {/* Board F06 (NEWLOOK-9b): the lists in the main column, "How spaces work" in the 400 px
+          side column from 1200 px; below that it follows the lists. */}
+      <div className="grid items-start gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">
+        <div className="flex min-w-0 flex-col gap-10">
+          <SpacesHeader />
+          <SpacesJoinedSection />
+          <SpacesMoreSection />
+          {/* One banner after the lists (user story 7.6), 728 × 90, as the board draws it. */}
+          <PageAdSlot pageKey="spaces" position={1} />
+        </div>
+        <HowSpacesWork />
+      </div>
     </PageContainer>
   );
 }

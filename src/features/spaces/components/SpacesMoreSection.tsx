@@ -1,6 +1,6 @@
 /**
  * SpacesMoreSection: "More spaces", every space the member may see and isn't in, never a class,
- * with the order drop-down (bundle BOOKS-7, board F06, user story 7.6).
+ * with the order segments (bundle BOOKS-7, board F06, user story 7.6; segments since NEWLOOK-9b).
  *
  * The line under the heading says which age group the member sees and the order ("Spaces for
  * members 16 and over, the latest activity first"); the database keeps under-16s to under-16
@@ -8,7 +8,7 @@
  * (space_card_visible()). Signed out, the line gives the order only. Each row ends with Join,
  * Ask to join or Asked; "Show 20 more" adds the next twenty.
  * Who shows it: SpacesPage. What it calls: useSpaceList → space_list(joined false), useMyAgeGroup
- * → my_space_age_group(); SpaceSortSelect and SpaceRow.
+ * → my_space_age_group(); SpaceSortSegments and SpaceRow.
  */
 import { useState } from 'react';
 
@@ -20,11 +20,11 @@ import { useMyAgeGroup, useSpaceList } from '../hooks/useSpaces';
 import { useSpacesTranslation } from '../registerSpacesTranslations';
 
 import { SpaceRow } from './SpaceRow';
-import { SpaceSortSelect } from './SpaceSortSelect';
+import { SpaceSortSegments } from './SpaceSortSegments';
 import { spacesPageSize } from './SpacesJoinedSection';
 
 /**
- * The heading, the line under it and the drop-down.
+ * The heading, the line under it and the order segments.
  *
  * @returns the section's head
  */
@@ -36,12 +36,12 @@ function MoreSpacesHead({ sort, onSort }: { sort: SpaceSort; onSort: (sort: Spac
   return (
     <div className="flex flex-wrap items-center justify-between gap-4">
       <div className="flex min-w-0 flex-col gap-1">
-        <h2 id="spaces-more" className="m-0 type-heading font-heading font-bold text-ink-heading">
+        <h2 id="spaces-more" className="m-0 type-heading">
           {t('list.more')}
         </h2>
         <p className="m-0 type-meta text-ink-muted">{t(`list.line.${lineGroup}.${sort}`)}</p>
       </div>
-      <SpaceSortSelect value={sort} onChange={onSort} />
+      <SpaceSortSegments value={sort} onChange={onSort} />
     </div>
   );
 }
@@ -70,9 +70,11 @@ export function SpacesMoreSection() {
             ))}
           </ul>
           {list.hasMore && (
-            <Button variant="secondary" onClick={list.showMore} disabled={list.isLoadingMore}>
-              {t('list.showMore', { count: spacesPageSize })}
-            </Button>
+            <div className="flex">
+              <Button variant="secondary" onClick={list.showMore} disabled={list.isLoadingMore}>
+                {t('list.showMore', { count: spacesPageSize })}
+              </Button>
+            </div>
           )}
         </div>
       )}
