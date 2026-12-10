@@ -3,7 +3,8 @@
  * and E13, kit .ixp).
  *
  * As the boards draw it: the header on the box colour (the avatar, the name, the line about what
- * they write, then Profile, Report and Block as quiet buttons), the messages, and at the bottom
+ * they write, then Profile, Report and Block as quiet buttons and More with Delete chat, board
+ * E16), the messages, and at the bottom
  * the field with Send, the one raspberry button in the panel. When the rules stop the chat (board
  * E13: an adult who just turned 18 and a 16-year-old with messages from adults off), the field is
  * replaced by a line saying why on the box colour, with Change for the one who can change it, and
@@ -11,7 +12,7 @@
  * request there (S1-E9-01). Everything the bottom does is decided by the database through the
  * same conversation_with() that Messages reads (ChatBottom).
  * Who shows it: InboxPanel. What it calls: useConversation, ChatBottom, MessagesRegion,
- * ChatBlockDialog and ReportButton.
+ * ChatBlockDialog, ReportButton and InboxChatMoreMenu.
  */
 import { useState } from 'react';
 import { Link } from 'react-router';
@@ -31,11 +32,13 @@ import { cn } from '@/lib/utils';
 
 import { useInboxTranslation } from '../registerInboxTranslations';
 
+import { InboxChatMoreMenu } from './InboxChatMoreMenu';
+
 /**
- * The panel's header: who, what they write, and Profile, Report and Block.
+ * The panel's header: who, what they write, and Profile, Report, Block and More.
  *
  * @param props.chat - the open chat
- * @param props.afterBlockTo - where the reader goes once blocked
+ * @param props.afterBlockTo - where the reader goes once blocked or once the chat is deleted
  * @returns the header
  */
 function PanelHeader({ chat, afterBlockTo }: { chat: Conversation; afterBlockTo: string }) {
@@ -76,6 +79,13 @@ function PanelHeader({ chat, afterBlockTo }: { chat: Conversation; afterBlockTo:
         name={chat.displayName}
         afterBlockTo={afterBlockTo}
       />
+      {chat.status !== null && !chat.isRequestToMe && (
+        <InboxChatMoreMenu
+          handle={chat.handle}
+          name={chat.displayName}
+          afterDeleteTo={afterBlockTo}
+        />
+      )}
     </header>
   );
 }

@@ -10,7 +10,10 @@
  * the Back button work. No adverts anywhere in the Inbox. It reads today's notifications,
  * messages and message requests; nothing new is stored.
  * Below 1024 px one thing at a time: the list, or the open item under a Back link (rule 21).
- * Who shows it: the router, at /inbox. What it calls: useInbox, InboxListColumn and InboxPanel.
+ * New chat (board E14, ?dialog=new-chat) opens over the page; Inbox settings (board E15,
+ * ?panel=settings) open in the panel.
+ * Who shows it: the router, at /inbox. What it calls: useInbox, InboxListColumn, InboxPanel and
+ * InboxNewChatDialog.
  */
 import { Link, useSearchParams } from 'react-router';
 
@@ -19,29 +22,60 @@ import { useMyNames } from '@/features/account/hooks/useMyNames';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useMarkNotificationsRead } from '@/features/notifications/hooks/useMarkNotificationsRead';
 
-import { useInbox } from '../hooks/useInbox';
+import { useInbox, type InboxState } from '../hooks/useInbox';
 import { filterFromAddress, inboxHref, type InboxFilter } from '../lib/inboxItems';
 import { useInboxTranslation } from '../registerInboxTranslations';
 
 import { InboxListColumn } from './InboxListColumn';
+import { InboxNewChatDialog } from './InboxNewChatDialog';
 import { InboxPanel } from './InboxPanel';
 
 /**
- * What the address says: the filter, and the chat or note open.
+ * What the address says: the filter, the chat or note open, and whether Inbox settings or the New
+ * chat dialog are open.
  *
- * @returns the filter, the chat's username, the note's id and a way to change the filter
+ * @returns the filter, the chat's username, the note's id, the two switches and a way to change
+ *   the filter
  */
 function useInboxAddress() {
   const [query, setQuery] = useSearchParams();
   const filter = filterFromAddress(query.get('show'));
   const chatHandle = query.get('chat');
   const noteId = query.get('note');
+  // Inbox settings in the panel (board E15) and the New chat dialog (board E14).
+  const isSettingsOpen = query.get('panel') === 'settings';
+  const isNewChatOpen = query.get('dialog') === 'new-chat';
   /** Pressing a filter keeps what is open, so the panel doesn't jump. */
   const choose = (next: InboxFilter) => {
-    const href = inboxHref({ filter: next, chat: chatHandle, note: noteId });
+    const panel = isSettingsOpen ? 'settings' : null;
+    const href = inboxHref({ filter: next, chat: chatHandle, note: noteId, panel });
     setQuery(new URLSearchParams(href.split('?')[1] ?? ''));
   };
-  return { filter, chatHandle, noteId, choose };
+  /** Takes the New chat dialog out of the address, keeping everything else (Escape, ×, Cancel). */
+  const closeNewChat = () => {
+    if (!isNewChatOpen) return;
+    const panel = isSettingsOpen ? 'settings' : null;
+    const href = inboxHref({ filter, chat: chatHandle, note: noteId, panel });
+    setQuery(new URLSearchParams(href.split('?')[1] ?? ''));
+  };
+  return { filter, chatHandle, noteId, isSettingsOpen, isNewChatOpen, choose, closeNewChat };
+}
+
+/**
+ * What is open: the note (once it is among the notes loaded) and the open row's key, so the list
+ * can mark it.
+ *
+ * @param inbox - the Inbox's items
+ * @param chatHandle - the chat open, or null
+ * @param noteId - the note open, or null
+ * @returns the note, or null, and the open row's key, or null
+ */
+function openItemOf(inbox: InboxState, chatHandle: string | null, noteId: string | null) {
+  const openNote =
+    inbox.items.find((item) => item.kind === 'note' && item.notification.id === noteId) ?? null;
+  const note = openNote?.kind === 'note' ? openNote.notification : null;
+  if (chatHandle !== null) return { note, openKey: `chat:${chatHandle.toLowerCase()}` };
+  return { note, openKey: openNote?.key ?? null };
 }
 
 /**
@@ -56,16 +90,10 @@ function InboxBody() {
   const { names } = useMyNames();
   const ownHandle = names?.handle ?? null;
   const markRead = mark.markRead;
-  // The open note, once it is among the notes loaded.
-  const openNote =
-    inbox.items.find((item) => item.kind === 'note' && item.notification.id === address.noteId) ??
-    null;
-  const note = openNote?.kind === 'note' ? openNote.notification : null;
-  const isSomethingOpen = address.chatHandle !== null || note !== null;
-  const openKey =
-    address.chatHandle !== null
-      ? `chat:${address.chatHandle.toLowerCase()}`
-      : (openNote?.key ?? null);
+  const { note, openKey } = openItemOf(inbox, address.chatHandle, address.noteId);
+  // The Inbox as it is now, for the New chat and settings links beside the title.
+  const here = { filter: address.filter, chat: address.chatHandle, note: address.noteId };
+  const isSomethingOpen = address.isSettingsOpen || address.chatHandle !== null || note !== null;
   return (
     <div className="grid min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-[460px_minmax(0,1fr)]">
       <InboxListColumn
@@ -77,6 +105,8 @@ function InboxBody() {
         onOpenNote={markRead}
         mark={mark}
         isHiddenOnPhones={isSomethingOpen}
+        newChatHref={inboxHref({ ...here, dialog: 'new-chat' })}
+        settingsHref={inboxHref({ ...here, panel: 'settings' })}
       />
       <InboxPanel
         filter={address.filter}
@@ -84,7 +114,9 @@ function InboxBody() {
         note={note}
         ownHandle={ownHandle}
         onOpenNote={markRead}
+        isSettingsOpen={address.isSettingsOpen}
       />
+      <InboxNewChatDialog isOpen={address.isNewChatOpen} onClose={address.closeNewChat} />
     </div>
   );
 }

@@ -4,8 +4,8 @@
  * names, or a line asking the reader to pick one. On phones and tablets it takes the whole width
  * while something is open, under a "Back to the Inbox" link (CLAUDE.md rule 21: one thing at a
  * time below 1024 px).
- * Who shows it: InboxPage. What it calls: InboxChatPanel, InboxNotePanel and InboxDecisionPanel
- * (a decision about the reader's post, board E17).
+ * Who shows it: InboxPage. What it calls: InboxChatPanel, InboxNotePanel, InboxDecisionPanel (a
+ * decision about the reader's post, board E17) and InboxSettingsPanel (board E15).
  */
 import { Link } from 'react-router';
 
@@ -18,6 +18,7 @@ import { useInboxTranslation } from '../registerInboxTranslations';
 import { InboxChatPanel } from './InboxChatPanel';
 import { InboxDecisionPanel } from './InboxDecisionPanel';
 import { InboxNotePanel } from './InboxNotePanel';
+import { InboxSettingsPanel } from './InboxSettingsPanel';
 
 /** What the panel needs. */
 export interface InboxPanelProps {
@@ -28,15 +29,26 @@ export interface InboxPanelProps {
   note: AppNotification | null;
   ownHandle: string | null;
   onOpenNote: (notificationId: string) => void;
+  /** True while Inbox settings are open in the panel (board E15, ?panel=settings). */
+  isSettingsOpen: boolean;
 }
 
 /**
  * What sits inside the panel.
  *
- * @returns the chat, the decision, the note or the line asking to pick one
+ * @returns the settings, the chat, the decision, the note or the line asking to pick one
  */
 function PanelInside(props: InboxPanelProps) {
   const { t } = useInboxTranslation();
+  // Step 1: Inbox settings cover whatever was open; "Back to chat" goes back to it.
+  if (props.isSettingsOpen) {
+    const backTo = inboxHref({
+      filter: props.filter,
+      chat: props.chatHandle,
+      note: props.note?.id,
+    });
+    return <InboxSettingsPanel backTo={backTo} />;
+  }
   if (props.chatHandle !== null) {
     return (
       <InboxChatPanel
@@ -75,7 +87,7 @@ function PanelInside(props: InboxPanelProps) {
  */
 export function InboxPanel(props: InboxPanelProps) {
   const { t } = useInboxTranslation();
-  const isSomethingOpen = props.chatHandle !== null || props.note !== null;
+  const isSomethingOpen = props.isSettingsOpen || props.chatHandle !== null || props.note !== null;
   return (
     <div className={cn('min-w-0 flex-col gap-4', isSomethingOpen ? 'flex' : 'hidden lg:flex')}>
       {isSomethingOpen && (
