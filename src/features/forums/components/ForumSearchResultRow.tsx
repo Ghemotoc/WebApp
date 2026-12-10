@@ -2,15 +2,19 @@
  * ForumSearchResultRow: one thread or post a forum search found (bundle FORUMS-1, part f;
  * S1-E8-10; drawn as board F02 in BOOKS-7).
  *
- * Board F02: the thread's title as a link to the post itself (?post=N, which the thread page
- * scrolls to), "Re: " before it for a reply (a post after the first), then one meta line ("Thread · First chapters ·
- * inkwolf · 14 Oct · 23 replies", or "Post 3 · poppyverse · 14 Oct") and the start of the words.
+ * Board F02 (NEWLOOK-9b; kit .fores): one meta line first ("Thread · First chapters · inkwolf ·
+ * 14 Oct · 23 replies", or "Post 3 · First chapters · poppyverse · 14 Oct"), then the thread's
+ * title as a link to the post itself (?post=N, which the thread page scrolls to), "Re: " before it
+ * for a reply (a post after the first), and the start of the words. The words searched are marked
+ * in yellow in the title and the words, which stay unchanged.
  * A deleted account shows as "Deleted account"; a user ID never.
- * Who uses it: ForumSearchPage. What it calls: MetaLine and the forum address and date helpers.
+ * Who uses it: ForumSearchPage and the site search's Together tab. What it calls: MetaLine, MarkedText (the search feature's marks)
+ * and the forum address and date helpers.
  */
 import { Link } from 'react-router';
 
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
+import { MarkedText } from '@/features/search/components/MarkedText';
 
 import type { ForumSearchResult } from '../api/forumSearch';
 import { postAddress } from '../lib/forumAddresses';
@@ -31,6 +35,7 @@ function useResultFacts(result: ForumSearchResult): MetaFact[] {
   if (result.kind === 'post') {
     return [
       { text: t('search.kindPost', { number: result.postNumber }), kind: 'state' },
+      { text: result.forumName },
       { text: name },
       { text: day },
     ];
@@ -48,9 +53,16 @@ function useResultFacts(result: ForumSearchResult): MetaFact[] {
  * Renders the row.
  *
  * @param props.result - the thread or post found
+ * @param props.term - the words searched, to mark
  * @returns a list item
  */
-export function ForumSearchResultRow({ result }: { result: ForumSearchResult }) {
+export function ForumSearchResultRow({
+  result,
+  term,
+}: {
+  result: ForumSearchResult;
+  term: string;
+}) {
   const { t } = useForumsTranslation();
   const facts = useResultFacts(result);
   // A thread opens at its start; a post at itself.
@@ -61,16 +73,18 @@ export function ForumSearchResultRow({ result }: { result: ForumSearchResult }) 
     ? t('search.replyTitle', { title: result.threadTitle })
     : result.threadTitle;
   return (
-    <li className="flex flex-col gap-1 border-t border-border py-4">
+    <li className="flex flex-col gap-1 border-t border-hairline py-4">
+      <MetaLine facts={facts} />
       <Link
         to={address}
-        className="type-label font-semibold break-words text-ink-heading no-underline underline-offset-2 hover:underline"
+        className="type-label break-words text-ink-heading no-underline underline-offset-2 hover:underline"
       >
-        {title}
+        <MarkedText text={title} term={term} />
       </Link>
-      <MetaLine facts={facts} />
       {result.snippet !== '' && (
-        <p className="m-0 type-body break-words text-ink">{result.snippet}</p>
+        <p className="m-0 type-body break-words text-ink">
+          <MarkedText text={result.snippet} term={term} />
+        </p>
       )}
     </li>
   );
