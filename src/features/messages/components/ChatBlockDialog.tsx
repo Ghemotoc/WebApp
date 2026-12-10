@@ -29,6 +29,8 @@ export interface ChatBlockDialogProps {
   handle: string;
   /** Their pen name or username, as the chat shows it. */
   name: string;
+  /** Where the reader goes once blocked: Messages, or the Inbox when blocked from there. */
+  afterBlockTo?: string;
 }
 
 /**
@@ -36,7 +38,13 @@ export interface ChatBlockDialogProps {
  *
  * @returns the dialog
  */
-export function ChatBlockDialog({ isOpen, onClose, handle, name }: ChatBlockDialogProps) {
+export function ChatBlockDialog({
+  isOpen,
+  onClose,
+  handle,
+  name,
+  afterBlockTo = '/messages',
+}: ChatBlockDialogProps) {
   const { t } = useMessagesTranslation();
   const block = useBlock();
   const queryClient = useQueryClient();
@@ -54,9 +62,9 @@ export function ChatBlockDialog({ isOpen, onClose, handle, name }: ChatBlockDial
     if (isBlocked !== true) return;
     // Step 1: the list, the top bar's count and this chat all change with a block.
     await queryClient.invalidateQueries({ queryKey: messagesKeys.all });
-    // Step 2: the chat is gone, so the reader goes back to Messages.
+    // Step 2: the chat is gone, so the reader goes back to Messages (or the Inbox).
     handleClose();
-    await navigate('/messages');
+    await navigate(afterBlockTo);
   }
 
   return (
