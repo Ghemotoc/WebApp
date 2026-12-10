@@ -4,7 +4,8 @@
  * One column per act, then "No act", side by side in a box that scrolls sideways when they don't
  * fit (story 6.9, board E28: "The board scrolls sideways inside its box on tablets and phones"). A move (a drag, or a card's
  * "…" menu) shows at once and saves, and the chapter numbers follow (a failed save puts it back); a move that would renumber published
- * chapters asks first (BoardMoveDialog). After a move, focus goes back to the moved card, so a
+ * chapters asks first: the card waits in its new place and the yellow note over the board asks
+ * (BoardMoveNotice; board E28, NEWLOOK-8b). After a move, focus goes back to the moved card, so a
  * keyboard user can keep moving it. While a card is dragged (CALM-9, board E28), a lifted copy
  * follows the pointer and a polite live region says where it would land ("Becomes chapter 4").
  * Who uses it: StorylinePage. What it calls: useBoardMoves, useBoardDrag, lib/boardColumns.ts,
@@ -15,17 +16,17 @@ import { useEffect, useState, type ReactNode } from 'react';
 
 import { Notice } from '@/components/ui/Notice';
 
-import type { Storyline } from '../api/storyline';
+import type { BoardMove, Storyline } from '../api/storyline';
 import { useBoardDrag } from '../hooks/useBoardDrag';
 import { useBoardMoves } from '../hooks/useBoardMoves';
 import { useChapterLabels } from '../hooks/useChapterLabels';
-import { boardColumns, type BoardTarget } from '../lib/boardColumns';
+import { boardColumns, chapterNumbers, type BoardTarget } from '../lib/boardColumns';
 import { numberAfterMove } from '../lib/boardDrag';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { BoardCardFace } from './BoardCardFace';
 import { BoardColumnSection } from './BoardColumnSection';
-import { BoardMoveDialog } from './BoardMoveDialog';
+import { BoardMoveNotice } from './BoardMoveNotice';
 
 /** What the board needs. */
 export interface ChapterBoardProps {
@@ -43,6 +44,22 @@ function useGapLabel(storyline: Storyline, draggedCode: string | null, target: B
   // A prologue, interlude or epilogue has no number, so the gap only says where it goes.
   if (number === null) return t('storyline.board.landsHere');
   return t('storyline.board.becomesChapter', { number });
+}
+
+/**
+ * The card whose move waits for "Move it" or "Put it back", and its words ("Becomes chapter 11";
+ * board E28), or null while no move waits.
+ */
+function useWaitingCard(storyline: Storyline, pendingMove: BoardMove | null) {
+  const { t } = useAtlasTranslation();
+  if (pendingMove === null) return null;
+  // The storyline already draws the waiting move, so its numbers are the new ones.
+  const number = chapterNumbers(storyline.chapters).get(pendingMove.chapterCode);
+  const words =
+    number === undefined
+      ? t('storyline.board.landsHere')
+      : t('storyline.board.becomesChapter', { number });
+  return { code: pendingMove.chapterCode, words };
 }
 
 /** The lifted copy of the dragged card that follows the pointer (board E28). */
@@ -64,10 +81,34 @@ function LiftedCard(props: { slug: string; storyline: Storyline; code: string | 
         chapter={chapter}
         label={labelOf(chapter.code)}
         povName={teller}
-        menu={<span className="size-11 flex-none" />}
+        menu={<span className="size-8 flex-none" />}
         isCopy
       />
     </div>
+  );
+}
+
+/** Over the board: the plain message after a failed move, and the note for a waiting move. */
+function BoardNotes({
+  moves,
+  savedStoryline,
+}: {
+  moves: ReturnType<typeof useBoardMoves>;
+  savedStoryline: Storyline;
+}) {
+  const { t } = useAtlasTranslation();
+  return (
+    <>
+      {moves.failed && <Notice tone="error">{t('storyline.board.moveFailed')}</Notice>}
+      {moves.pendingMove !== null && (
+        <BoardMoveNotice
+          storyline={savedStoryline}
+          move={moves.pendingMove}
+          onConfirm={() => void moves.confirm()}
+          onClose={moves.cancel}
+        />
+      )}
+    </>
   );
 }
 
@@ -108,7 +149,11 @@ export function ChapterBoard({
   const storyline = moves.shownStoryline;
   const [movedCode, setMovedCode] = useState<string | null>(null);
   const columns = boardColumns(storyline.chapters, storyline.acts);
-  const labelOf = useChapterLabels(storyline.chapters);
+  // While a move waits, the cards keep the numbers readers see now (board E28: nothing has moved
+  // yet); the waiting card says its new one.
+  const labelOf = useChapterLabels(
+    moves.pendingMove === null ? storyline.chapters : savedStoryline.chapters,
+  );
 
   // Focus follows the moved card once the board has redrawn with it in its new place.
   useEffect(() => {
@@ -123,10 +168,11 @@ export function ChapterBoard({
 
   const drag = useBoardDrag(storyline, move);
   const gapLabel = useGapLabel(storyline, drag.draggedCode, drag.target);
+  const waiting = useWaitingCard(storyline, moves.pendingMove);
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      {moves.failed && <Notice tone="error">{t('storyline.board.moveFailed')}</Notice>}
+      <BoardNotes moves={moves} savedStoryline={savedStoryline} />
       {/* Says where a dragged card would land, in the interface language. */}
       <p aria-live="polite" className="sr-only">
         {gapLabel}
@@ -144,6 +190,7 @@ export function ChapterBoard({
               draggedCode={drag.draggedCode}
               dropTarget={drag.target}
               gapLabel={gapLabel}
+              waiting={waiting}
               move={move}
               addChapter={addChapter}
             />
@@ -153,11 +200,8 @@ export function ChapterBoard({
           <LiftedCard slug={slug} storyline={storyline} code={drag.draggedCode} />
         </DragOverlay>
       </DndContext>
-      <BoardMoveDialog
-        isOpen={moves.pendingMove !== null}
-        onConfirm={() => void moves.confirm()}
-        onClose={moves.cancel}
-      />
+      {/* Board E28: how a card moves, under the board. */}
+      <p className="m-0 type-meta text-ink-muted">{t('storyline.board.moveHint')}</p>
     </div>
   );
 }

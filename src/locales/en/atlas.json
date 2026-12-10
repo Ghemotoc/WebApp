@@ -642,17 +642,16 @@
     "views": {
       "board": "Board",
       "timeline": "Timeline",
-      "lanes": "Point-of-view lanes"
+      "lanes": "Point of view"
     },
     "board": {
       "heading": "Chapter board",
-      "hint": "Drag a card, or use its menu (Earlier, Later, Previous act, Next act). Moving a chapter that’s already published asks first.",
+      "hint": "Acts group the chapters in book order. Moving a published chapter asks first.",
       "regionLabel": "Chapter board; scrolls sideways on small screens",
       "noAct": "No act",
       "empty": "No chapters here yet.",
       "chapterNumber": "Chapter {{number}}",
       "untitled": "Untitled chapter",
-      "pov": "POV: {{name}}",
       "noPov": "No point of view yet",
       "published": "Published",
       "draft": "Draft",
@@ -694,11 +693,28 @@
         "group": "Move {{title}}"
       },
       "confirm": {
-        "heading": "Change the order readers see?",
+        "heading": "Move a published chapter?",
         "body": "This move puts published chapters in a new order. Readers will see the new order and the new chapter numbers straight away.",
-        "keep": "Keep the order",
-        "move": "Move it"
-      }
+        "keep": "Put it back",
+        "move": "Move it",
+        "was": "{{title}} is published as chapter {{from}}.",
+        "wasDraft": "{{title}} is chapter {{from}}.",
+        "becomesIn": "In {{act}} it becomes chapter {{to}}",
+        "becomesNoAct": "Under No act it becomes chapter {{to}}",
+        "becomesHere": "It becomes chapter {{to}}",
+        "othersOne": ", and chapter {{from}} becomes {{to}}.",
+        "othersMany": ", and chapters {{from}} become {{to}}.",
+        "othersNone": ".",
+        "readersKeep": "Readers keep their place and their comments."
+      },
+      "moveHint": "Drag a card by its dots, or use its More menu: Earlier, Later, Previous act, Next act.",
+      "toldBy": "Told by {{name}}",
+      "scheduled": "Scheduled",
+      "actNumber": "Act {{number}}",
+      "actLabel": "{{act}} · {{name}}",
+      "chapters_one": "{{count}} chapter",
+      "chapters_few": "{{count}} chapters",
+      "chapters_other": "{{count}} chapters"
     },
     "timeline": {
       "heading": "Timeline",

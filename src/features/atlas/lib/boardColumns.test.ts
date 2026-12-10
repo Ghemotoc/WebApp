@@ -5,7 +5,13 @@ import { describe, expect, it } from 'vitest';
 
 import type { StorylineAct, StorylineChapter } from '../api/storyline';
 
-import { boardColumns, chapterNumbers, chaptersAfterMove, orderAfterMove } from './boardColumns';
+import {
+  boardColumns,
+  chapterNumbers,
+  chaptersAfterMove,
+  orderAfterMove,
+  waitingMoveSummary,
+} from './boardColumns';
 
 /** A chapter in an act (or none). */
 function chapter(code: string, actId: string | null, kind = 'chapter'): StorylineChapter {
@@ -128,5 +134,38 @@ describe('chaptersAfterMove', () => {
     const chapters = [chapter('a', 'act1'), chapter('b', null)];
     chaptersAfterMove(chapters, { chapterCode: 'b', actId: 'act1', order: ['b', 'a'] });
     expect(chapters[1]?.actId).toBeNull();
+  });
+});
+
+describe('waitingMoveSummary', () => {
+  it('says the moved chapter’s new number and which others change, for the note over the board', () => {
+    const published = book.map((each) => ({ ...each, status: 'published' }));
+    // b (chapter 2) goes to the end of Act II, after c: b becomes 3 and c becomes 2.
+    const summary = waitingMoveSummary(published, {
+      chapterCode: 'b',
+      actId: 'two',
+      order: ['a', 'c', 'b', 'd'],
+    });
+    expect(summary).toEqual({
+      title: 'b',
+      isPublished: true,
+      fromNumber: 2,
+      toNumber: 3,
+      actId: 'two',
+      isSameAct: false,
+      othersFrom: [3],
+      othersTo: [2],
+    });
+  });
+
+  it('has nothing to say about a chapter without a number, such as a prologue', () => {
+    const withPrologue = [chapter('p', 'one', 'prologue'), ...book];
+    expect(
+      waitingMoveSummary(withPrologue, {
+        chapterCode: 'p',
+        actId: 'two',
+        order: ['a', 'p', 'b', 'c', 'd'],
+      }),
+    ).toBeNull();
   });
 });

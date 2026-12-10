@@ -3,10 +3,11 @@
  * new order (story S1-E17-19; as Manage chapters does, S1-E3-04).
  *
  * A move shows on the board at once (design books item 13: a drag answers within 100 ms) and goes
- * to the database. When the database answers that published chapters would change order, the
- * card goes back, because nothing has moved yet: the move waits as `pendingMove` until the writer
- * confirms (it shows again and is sent, confirmed) or keeps the order. A failed move puts the
- * card back and says so plainly.
+ * to the database. When the database answers that published chapters would change order, nothing
+ * has moved yet: the move waits as `pendingMove`, and the card stays drawn in its new place with
+ * "Becomes chapter N" (board E28, NEWLOOK-8b) until the writer answers "Move it" (it is sent,
+ * confirmed) or "Put it back" (the card goes back). Another move first drops the waiting one. A
+ * failed move puts the card back and says so plainly.
  * Who calls it: ChapterBoard. What it calls: lib/boardColumns.ts for the new order and
  * api/storyline.ts → place_chapter_on_board(); then the refresh it is given.
  */
@@ -31,10 +32,15 @@ export function useBoardMoves(storyline: Storyline, refresh: () => Promise<void>
   const [failed, setFailed] = useState(false);
   // The move on its way to the database, drawn on the board until the fresh storyline arrives.
   const [shownMove, setShownMove] = useState<BoardMove | null>(null);
-  const shownStoryline: Storyline =
+  const movedStoryline: Storyline =
     shownMove === null
       ? storyline
       : { ...storyline, chapters: chaptersAfterMove(storyline.chapters, shownMove) };
+  // A move waiting for the writer's answer is drawn in its new place too (board E28).
+  const shownStoryline: Storyline =
+    pendingMove === null
+      ? movedStoryline
+      : { ...storyline, chapters: chaptersAfterMove(storyline.chapters, pendingMove) };
 
   /** Sends one move; keeps it waiting when the writer has to agree first. */
   async function send(boardMove: BoardMove, isConfirmed: boolean): Promise<void> {
@@ -44,7 +50,7 @@ export function useBoardMoves(storyline: Storyline, refresh: () => Promise<void>
     try {
       const outcome = await placeChapterOnBoard(await requireClient(), boardMove, isConfirmed);
       if (outcome === 'needs_confirmation') {
-        // Step 2a: nothing moved yet, so the card goes back while the question is asked.
+        // Step 2a: nothing moved yet; the card waits in its new place while the note asks.
         setShownMove(null);
         setPendingMove(boardMove);
         return;
@@ -67,9 +73,11 @@ export function useBoardMoves(storyline: Storyline, refresh: () => Promise<void>
     pendingMove,
     failed,
     move: async (chapterCode: string, target: BoardTarget) => {
+      // A new move drops the one still waiting, and starts from the order as it is saved.
+      setPendingMove(null);
       const order = orderAfterMove(
-        shownStoryline.chapters,
-        shownStoryline.acts,
+        movedStoryline.chapters,
+        movedStoryline.acts,
         chapterCode,
         target,
       );

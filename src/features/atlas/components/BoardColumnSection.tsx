@@ -1,8 +1,8 @@
 /**
  * BoardColumnSection: one act's column on the chapter board (story S1-E17-19), or "No act".
  *
- * A tinted box (story 6.9, board E28, .acol): the act's name as a label with its chapter count,
- * its chapters as cards in book order, then the text button "Add chapter", which adds a draft at
+ * The Isabelline box (story 6.9, board E28, .actcol): "Act 1 · Fifteen" with "5 chapters · 11,110
+ * words" under it, its chapters as white cards in book order, then the text button "Add chapter", which adds a draft at
  * the end of this act. An act (never "No act") also has a pen button, "Edit act", to rename or
  * delete it (bundle GAPS-2a). The column is a drop zone too (CALM-9, board E28): while a card is dragged
  * over it, it gets a ring in the main colour, and a dashed gap saying "Becomes chapter N" opens
@@ -39,6 +39,8 @@ export interface BoardColumnSectionProps {
   dropTarget: BoardTarget | null;
   /** The words in the gap ("Becomes chapter 4"). */
   gapLabel: string;
+  /** The card whose move waits for the writer, with its words ("Becomes chapter 11"), or null. */
+  waiting: { code: string; words: string } | null;
   move: (code: string, target: BoardTarget) => void;
   addChapter: (actId: string | null) => Promise<void>;
 }
@@ -126,7 +128,7 @@ function ColumnCards(props: BoardColumnSectionProps & { column: BoardColumn }) {
       : (storyline.characters.find((character) => character.id === chapter.povCharacterId)?.name ??
         null);
   return (
-    <ol className="m-0 flex list-none flex-col gap-3 p-0 empty:hidden">
+    <ol className="m-0 flex list-none flex-col gap-2 p-0 empty:hidden">
       {column.chapters.map((chapter, index) => (
         <ColumnCardSlot key={chapter.code} showGap={gapAt === index} gapLabel={props.gapLabel}>
           <BoardCard
@@ -134,6 +136,7 @@ function ColumnCards(props: BoardColumnSectionProps & { column: BoardColumn }) {
             chapter={chapter}
             label={props.labelOf(chapter.code)}
             povName={tellerOf(chapter)}
+            waitingWords={props.waiting?.code === chapter.code ? props.waiting.words : undefined}
             {...movesFor(props, index, chapter.code)}
           />
         </ColumnCardSlot>
@@ -153,11 +156,61 @@ function ColumnCardSlot(props: { showGap: boolean; gapLabel: string; children: R
   );
 }
 
+/** "Act 1 · Fifteen" for an act, counted among the acts; "No act" for the last column. */
+function useColumnHeading(columns: BoardColumn[], columnIndex: number, name: string): string {
+  const { t } = useAtlasTranslation();
+  const column = columns[columnIndex];
+  if (column === undefined || column.actId === null) return name;
+  const act = t('storyline.board.actNumber', { number: columnIndex + 1 });
+  return t('storyline.board.actLabel', { act, name });
+}
+
+/** "5 chapters · 11,110 words": the column's chapters and their words together. */
+function useColumnFacts(column: BoardColumn): string {
+  const { t, i18n } = useAtlasTranslation();
+  const count = column.chapters.length;
+  const wordCount = column.chapters.reduce((sum, chapter) => sum + chapter.wordCount, 0);
+  const words = new Intl.NumberFormat(i18n.language).format(wordCount);
+  const chapters = t('storyline.board.chapters', { count });
+  return `${chapters} · ${t('storyline.board.words', { count: wordCount, words })}`;
+}
+
+/** The column's head: "Act 1 · Fifteen", "5 chapters · 11,110 words" and "Edit act". */
+function ColumnHead(props: BoardColumnSectionProps & { column: BoardColumn; name: string }) {
+  const { column, columnIndex, name } = props;
+  const heading = useColumnHeading(props.columns, columnIndex, name);
+  const facts = useColumnFacts(column);
+  const headingId = `atlas-board-column-${columnIndex}`;
+  return (
+    <div className="flex items-start gap-2 px-1 pt-1">
+      <div className="flex min-w-0 flex-1 flex-col">
+        <h2
+          id={headingId}
+          className="m-0 font-heading type-card-title break-words text-ink-heading"
+        >
+          {heading}
+        </h2>
+        {/* "5 chapters · 11,110 words" (board E28). */}
+        <p className="m-0 type-meta text-ink-muted">{facts}</p>
+      </div>
+      {column.actId !== null && (
+        <EditActForm
+          // A fresh form for each name, so a rename closes it and shows the new name.
+          key={name}
+          slug={props.slug}
+          act={{ id: column.actId, name }}
+          chapterCount={column.chapters.length}
+        />
+      )}
+    </div>
+  );
+}
+
 /** The column's drop zone look: a ring in the main colour while a card would land in it. */
 function columnClasses(isTargeted: boolean): string {
-  // Board E28 (.acol): a tinted box with 16 px inside; while a card would land in it
-  // (.acol.is-over), an inset 2 px ring in the main colour.
-  const base = 'flex h-full flex-col gap-3 rounded-card bg-tint p-4';
+  // Board E28 (.actcol): the Isabelline box with 12 px inside; while a card would land in it, an
+  // inset 2 px ring in the main colour.
+  const base = 'flex h-full flex-col gap-3 rounded-card bg-surface p-3';
   return isTargeted ? `${base} shadow-[inset_0_0_0_2px_var(--plum-to)]` : base;
 }
 
@@ -180,27 +233,7 @@ export function BoardColumnSection(props: BoardColumnSectionProps) {
   return (
     <section aria-labelledby={headingId} data-testid="atlas-board-column" className="min-w-0">
       <div ref={setNodeRef} className={columnClasses(isTargeted)}>
-        <div className="flex flex-wrap items-center gap-2">
-          <h2
-            id={headingId}
-            className="m-0 min-w-0 flex-1 type-label font-semibold break-words text-ink-heading"
-          >
-            {name}
-          </h2>
-          {/* How many chapters the act holds; the list below says the same to a screen reader. */}
-          <span aria-hidden="true" className="type-meta text-ink-muted">
-            {column.chapters.length}
-          </span>
-          {column.actId !== null && (
-            <EditActForm
-              // A fresh form for each name, so a rename closes it and shows the new name.
-              key={name}
-              slug={props.slug}
-              act={{ id: column.actId, name }}
-              chapterCount={column.chapters.length}
-            />
-          )}
-        </div>
+        <ColumnHead {...props} column={column} name={name} />
         {column.chapters.length === 0 && !isTargeted && (
           <p className="m-0 type-meta text-ink-muted">{t('storyline.board.empty')}</p>
         )}

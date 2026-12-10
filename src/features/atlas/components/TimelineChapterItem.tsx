@@ -32,9 +32,9 @@ export interface TimelineChapterItemProps {
 export function TimelineChapterItem({ slug, chapter, label, povName }: TimelineChapterItemProps) {
   const { t } = useAtlasTranslation();
   const title = chapter.title === '' ? t('storyline.board.untitled') : chapter.title;
-  // The meta line: "POV: Mara Rus", with "draft" after it until the chapter is published.
+  // The meta line: "Told by Mara Rus" (board E29), with "draft" after it until it is published.
   const facts: string[] = [];
-  if (povName !== null) facts.push(t('storyline.board.pov', { name: povName }));
+  if (povName !== null) facts.push(t('storyline.board.toldBy', { name: povName }));
   if (chapter.status !== 'published') facts.push(t('storyline.timeline.draft'));
   return (
     <TimelineRow kind="chapter" date={chapter.worldDate} sortValue={chapter.worldSort}>

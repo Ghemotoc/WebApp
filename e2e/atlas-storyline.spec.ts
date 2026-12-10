@@ -11,7 +11,7 @@
  * - a move shows on the board before it is saved and goes back, with a note, when the save fails
  *   (design books item 13);
  * - the move buttons move a card within and between acts, and a drag does the same; a move that
- *   renumbers published chapters asks first, and "Keep the order" changes nothing;
+ *   renumbers published chapters asks first in a note over the board, and "Put it back" changes nothing;
  * - "Add chapter" adds a draft at the end of its act;
  * - "Add act" adds a column, "Edit act" renames it, and deleting it asks first and moves its
  *   chapters to "No act" without deleting any (GAPS-2a); a double click adds one act and another
@@ -135,16 +135,25 @@ async function openAs(browser: Browser, persona: SignInPersonaName, path: string
 }
 
 /**
- * Picks Board, Timeline or Point-of-view lanes. The switch's radios are visually hidden, so the click goes
+ * Picks Board, Timeline or Point of view. The switch's radios are visually hidden, so the click goes
  * to the segment's words, as a person's would.
  */
 async function showView(page: Page, name: string) {
   await page.getByRole('group', { name: 'View' }).getByText(name, { exact: true }).click();
 }
 
+/**
+ * One column of the board by its act's name: "Act 2 · Act II" on the board (board E28,
+ * NEWLOOK-8b), or "No act".
+ */
+function actColumn(page: Page, name: string) {
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return page.getByRole('region', { name: new RegExp(`^(Act \\d+ · )?${escaped}$`) });
+}
+
 /** The titles of the cards in one column, in order. */
 async function columnTitles(page: Page, name: string): Promise<string[]> {
-  const column = page.getByRole('region', { name, exact: true });
+  const column = actColumn(page, name);
   return column.getByTestId('atlas-board-card').getByRole('link').allTextContents();
 }
 
@@ -230,21 +239,21 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     const page = await openAs(browser, 'adult_writer', storylineAddress);
     await showView(page, 'Board');
     for (const name of ['Act I', 'Act II', 'Act III', 'No act']) {
-      await expect(page.getByRole('region', { name, exact: true })).toBeVisible();
+      await expect(actColumn(page, name)).toBeVisible();
     }
     expect(await columnTitles(page, 'Act I')).toEqual(['Furtuna', 'Calmul']);
     const storm = page.getByTestId('atlas-board-card').filter({ hasText: 'Furtuna' });
     await expect(storm).toContainText('Chapter 1');
-    await expect(storm).toContainText('Drafting');
-    await expect(storm).toContainText('Published');
-    await expect(storm).toContainText('POV: Ana');
+    // The new look's card (board E28, NEWLOOK-8b): what readers see first, then who tells it.
+    await expect(storm).toContainText('Published · Chapter 1');
+    await expect(storm).toContainText('Told by Ana');
     await expect(storm).toContainText('4 words');
     // Story 6.9: the in-world date shows on the Timeline, not on the card.
     await expect(storm).not.toContainText('In-world date');
     const calm = page.getByTestId('atlas-board-card').filter({ hasText: 'Calmul' });
     await expect(calm).toContainText('Chapter 2');
     await expect(calm).not.toContainText('Published');
-    await expect(calm).toContainText('· Draft');
+    await expect(calm).toContainText('Draft · Chapter 2');
     await expect(page.getByTestId('atlas-board-card').filter({ hasText: 'Zorii' })).toContainText(
       'Epilogue',
     );
@@ -280,7 +289,7 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     const page = await openAs(browser, 'adult_writer', storylineAddress);
     await moveByMenu(page, 'Calmul', 'Earlier');
     await expect.poll(() => columnTitles(page, 'Act I')).toEqual(['Calmul', 'Furtuna']);
-    await expect(page.getByRole('alertdialog')).toHaveCount(0);
+    await expect(page.getByTestId('atlas-board-move-notice')).toHaveCount(0);
     await expect.poll(bookOrder).toBe('Calmul,Furtuna,Zorii');
     // The chapter numbers follow by themselves.
     await expect(page.getByTestId('atlas-board-card').filter({ hasText: 'Calmul' })).toContainText(
@@ -324,9 +333,11 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     await dragCard(page, 'Zorii', 'Furtuna', async () => {
       await expect(page.getByTestId('atlas-board-gap')).toHaveText('Lands here');
     });
-    const question = page.getByRole('alertdialog', { name: 'Change the order readers see?' });
+    // The yellow note over the board asks (board E28, NEWLOOK-8b); "Put it back" is the safe choice.
+    const question = page.getByRole('group', { name: 'Move a published chapter?' });
     await expect(question).toBeVisible();
-    await question.getByRole('button', { name: 'Keep the order' }).click();
+    await expect(question.getByRole('button', { name: 'Put it back' })).toBeFocused();
+    await question.getByRole('button', { name: 'Put it back' }).click();
     await expect(question).toBeHidden();
     await expect.poll(bookOrder).toBe('Furtuna,Calmul,Zorii');
     await dragCard(page, 'Zorii', 'Furtuna');
@@ -344,16 +355,11 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
   test('"Add chapter" adds a draft at the end of its act', async ({ browser }) => {
     const page = await openAs(browser, 'adult_writer', storylineAddress);
     await page.getByRole('button', { name: 'Add chapter to Act I', exact: true }).click();
-    await expect(
-      page.getByRole('region', { name: 'Act I', exact: true }).getByTestId('atlas-board-card'),
-    ).toHaveCount(3);
+    await expect(actColumn(page, 'Act I').getByTestId('atlas-board-card')).toHaveCount(3);
     await expect.poll(bookOrder).toBe('Furtuna,Zorii,,Calmul');
-    await expect(
-      page
-        .getByRole('region', { name: 'Act I', exact: true })
-        .getByTestId('atlas-board-card')
-        .last(),
-    ).toContainText('Untitled chapter');
+    await expect(actColumn(page, 'Act I').getByTestId('atlas-board-card').last()).toContainText(
+      'Untitled chapter',
+    );
     await page.context().close();
   });
 
@@ -391,7 +397,7 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     await expect(lines.nth(1)).toContainText('Chapter');
     await expect(lines.nth(1)).toContainText('Spring 2055');
     await expect(lines.nth(1)).toContainText('Furtuna');
-    await expect(lines.nth(1)).toContainText('POV: Ana');
+    await expect(lines.nth(1)).toContainText('Told by Ana');
     await expect(lines.nth(2)).toContainText('Peace');
     // The undated chapters are counted under the list, and Show them lists them.
     const undated = page.getByRole('region', { name: 'Chapters without a date' });
@@ -434,7 +440,7 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     browser,
   }) => {
     const page = await openAs(browser, 'adult_writer', storylineAddress);
-    await showView(page, 'Point-of-view lanes');
+    await showView(page, 'Point of view');
     // Story 6.11: the counts say how the telling is shared, the word "chapters" said once.
     await expect(
       page.getByRole('list', { name: 'Chapters by teller' }).getByRole('listitem'),
@@ -462,7 +468,7 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
   }) => {
     const page = await openAs(browser, 'adult_writer', storylineAddress);
     await page.setViewportSize({ width: 390, height: 844 });
-    await showView(page, 'Point-of-view lanes');
+    await showView(page, 'Point of view');
     const box = page.getByRole('region', { name: 'Chapters by point-of-view character' });
     await expect(box).toBeVisible();
     const widths = await box.evaluate((element) => ({
@@ -491,10 +497,10 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     await page.goto(storylineAddress);
     await showView(page, 'Board');
     await expect(page.getByTestId('atlas-board-card').filter({ hasText: 'Zorii' })).toContainText(
-      'POV: Narrator',
+      'Told by Narrator',
     );
     // The lanes give the Narrator the last column and a count of their own.
-    await showView(page, 'Point-of-view lanes');
+    await showView(page, 'Point of view');
     const table = page.getByRole('table', { name: 'Chapters by point-of-view character' });
     await expect(table.getByRole('columnheader')).toHaveText([
       'Chapter',
@@ -542,14 +548,14 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     await page.getByRole('button', { name: 'Add', exact: true }).dblclick();
     // The new act is a column after the others, before "No act".
     await expect(page.getByTestId('atlas-board-column').getByRole('heading')).toHaveText([
-      'Act I',
-      'Act II',
-      'Act III',
-      'Epilogue',
+      'Act 1 · Act I',
+      'Act 2 · Act II',
+      'Act 3 · Act III',
+      'Act 4 · Epilogue',
       'No act',
     ]);
     await page.getByRole('button', { name: 'Add chapter to Epilogue', exact: true }).click();
-    const epilogue = page.getByRole('region', { name: 'Epilogue', exact: true });
+    const epilogue = actColumn(page, 'Epilogue');
     await expect(epilogue.getByTestId('atlas-board-card')).toHaveCount(1);
     const chaptersBefore = chapterCount();
     // "Edit act" renames it.
@@ -559,7 +565,7 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     await expect(page.getByText('Another act has that name. Try a different one.')).toBeVisible();
     await page.getByRole('textbox', { name: 'Act name' }).fill('Aftermath');
     await page.getByRole('button', { name: 'Save', exact: true }).click();
-    const aftermath = page.getByRole('region', { name: 'Aftermath', exact: true });
+    const aftermath = actColumn(page, 'Aftermath');
     await expect(aftermath.getByTestId('atlas-board-card')).toHaveCount(1);
     // Deleting asks first; "Keep act" changes nothing.
     await page.getByRole('button', { name: 'Edit act: Aftermath', exact: true }).click();

@@ -642,17 +642,16 @@
     "views": {
       "board": "Panou",
       "timeline": "Cronologie",
-      "lanes": "Perspective"
+      "lanes": "Perspectivă"
     },
     "board": {
       "heading": "Panoul capitolelor",
-      "hint": "Trage un card sau folosește meniul lui (Mai devreme, Mai târziu, Actul anterior, Actul următor). Mutarea unui capitol deja publicat întreabă întâi.",
+      "hint": "Actele grupează capitolele în ordinea din carte. Mutarea unui capitol publicat întreabă întâi.",
       "regionLabel": "Panoul capitolelor; pe ecrane mici se derulează în lateral",
       "noAct": "Fără act",
       "empty": "Încă nu e niciun capitol aici.",
       "chapterNumber": "Capitolul {{number}}",
       "untitled": "Capitol fără titlu",
-      "pov": "Perspectivă: {{name}}",
       "noPov": "Încă fără perspectivă",
       "published": "Publicat",
       "draft": "Ciornă",
@@ -694,11 +693,28 @@
         "group": "Mută {{title}}"
       },
       "confirm": {
-        "heading": "Schimbi ordinea pe care o văd cititorii?",
+        "heading": "Muți un capitol publicat?",
         "body": "Mutarea aceasta pune capitolele publicate într-o ordine nouă. Cititorii vor vedea imediat ordinea nouă și numerele noi ale capitolelor.",
-        "keep": "Păstrează ordinea",
-        "move": "Mută-l"
-      }
+        "keep": "Pune-l înapoi",
+        "move": "Mută-l",
+        "was": "{{title}} e publicat drept capitolul {{from}}.",
+        "wasDraft": "{{title}} e capitolul {{from}}.",
+        "becomesIn": "În {{act}} devine capitolul {{to}}",
+        "becomesNoAct": "La Fără act devine capitolul {{to}}",
+        "becomesHere": "Devine capitolul {{to}}",
+        "othersOne": ", iar capitolul {{from}} devine {{to}}.",
+        "othersMany": ", iar capitolele {{from}} devin {{to}}.",
+        "othersNone": ".",
+        "readersKeep": "Cititorii își păstrează locul și comentariile."
+      },
+      "moveHint": "Trage un card de puncte sau folosește meniul Mai mult: Mai devreme, Mai târziu, Actul anterior, Actul următor.",
+      "toldBy": "Povestit de {{name}}",
+      "scheduled": "Programat",
+      "actNumber": "Actul {{number}}",
+      "actLabel": "{{act}} · {{name}}",
+      "chapters_one": "{{count}} capitol",
+      "chapters_few": "{{count}} capitole",
+      "chapters_other": "{{count}} de capitole"
     },
     "timeline": {
       "heading": "Cronologie",
