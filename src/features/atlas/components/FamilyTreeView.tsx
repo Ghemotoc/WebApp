@@ -9,24 +9,21 @@
  * - A real tree with branches (FamilyTreeDrawing): partners side by side, children hanging from
  *   their line, siblings under one dashed "Sibling of" bracket.
  * - Characters with no family link are named under the tree, so nobody silently disappears.
- * - "Add a relationship", the one plum button, opens the same dialog as on a sheet (the writer's
- *   tree only; readers' trees don't have it).
+ * - "Add a relationship" is the Relationships page's heading button, over the map and the tree alike
+ *   (boards E25 and E26, NEWLOOK-8b); readers' trees don't have it.
  * - "Generations" repeats the tree in words, for screen readers and small screens.
  * Who uses it: ConnectionsPage and PublicConnections. What it calls: lib/familyTree.ts,
- * FamilyTreeDrawing, FamilyTreeGenerations and AddRelationshipDialog.
+ * FamilyTreeDrawing and FamilyTreeGenerations.
  */
 import { useState } from 'react';
 
-import { Button } from '@/components/ui/Button';
-import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Select } from '@/components/ui/Select';
 
-import type { NewRelationship, StoryCast } from '../api/characters';
+import type { StoryCast } from '../api/characters';
 import type { RelationshipWords } from '../hooks/useRelationshipWords';
 import { buildFamilyTree, type FamilyTree } from '../lib/familyTree';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
-import { AddRelationshipDialog } from './AddRelationshipDialog';
 import { FamilyTreeDrawing } from './FamilyTreeDrawing';
 import { FamilyTreeGenerations } from './FamilyTreeGenerations';
 
@@ -36,8 +33,6 @@ export interface FamilyTreeViewProps {
   addressOf: (characterId: string) => string | null;
   cast: StoryCast;
   words: RelationshipWords;
-  /** Saves a relationship added from the tree; left out on readers' trees. */
-  onAdd?: (relationship: NewRelationship) => Promise<void>;
 }
 
 /**
@@ -103,7 +98,7 @@ function TreeOrNone({
   words,
   tree,
   rootId,
-}: Omit<FamilyTreeViewProps, 'onAdd'> & { tree: FamilyTree; rootId: string }) {
+}: FamilyTreeViewProps & { tree: FamilyTree; rootId: string }) {
   const { t } = useAtlasTranslation();
   // Step 1: nobody in the story has a family link yet (story 6.7's empty state).
   if (tree.leftOff.length === cast.characters.length) {
@@ -145,39 +140,12 @@ function LeftOffLine({ leftOff, words }: { leftOff: string[]; words: Relationshi
   );
 }
 
-/** "Add a relationship": the tree's one main button and the dialog it opens. */
-function AddRelationshipButton({
-  cast,
-  onAdd,
-}: {
-  cast: StoryCast;
-  onAdd: (relationship: NewRelationship) => Promise<void>;
-}) {
-  const { t } = useAtlasTranslation();
-  const [isOpen, setOpen] = useState(false);
-  return (
-    <>
-      <Button className="self-start" onClick={() => setOpen(true)}>
-        <ActionIcon name="plus" />
-        {t('connections.add.heading')}
-      </Button>
-      <AddRelationshipDialog
-        isOpen={isOpen}
-        onClose={() => setOpen(false)}
-        cast={cast}
-        idPrefix="atlas-tree-relationship"
-        onAdd={onAdd}
-      />
-    </>
-  );
-}
-
 /**
  * Renders the tree with its controls, key line, names left off, button and generations.
  *
  * @returns the whole Family tree view
  */
-export function FamilyTreeView({ addressOf, cast, words, onAdd }: FamilyTreeViewProps) {
+export function FamilyTreeView({ addressOf, cast, words }: FamilyTreeViewProps) {
   const { t } = useAtlasTranslation();
   const [includeMade, setIncludeMade] = useState(false);
   const characterIds = cast.characters.map((character) => character.id);
@@ -201,9 +169,6 @@ export function FamilyTreeView({ addressOf, cast, words, onAdd }: FamilyTreeView
         <TreeOrNone addressOf={addressOf} cast={cast} words={words} tree={tree} rootId={rootId} />
         {tree.leftOff.length > 0 && tree.leftOff.length < cast.characters.length && (
           <LeftOffLine leftOff={tree.leftOff} words={words} />
-        )}
-        {onAdd !== undefined && cast.characters.length > 1 && (
-          <AddRelationshipButton cast={cast} onAdd={onAdd} />
         )}
       </div>
       {tree.generations.length > 0 && <FamilyTreeGenerations tree={tree} words={words} />}

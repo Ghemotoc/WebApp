@@ -4,24 +4,23 @@
  * until bundle CALM-9a renamed it, Robert, 22 Nov 2026).
  *
  * The Story Atlas top bar, the heading, then Map and Family tree, two views of the same
- * relationships (user stories bundle 6, story 6.6, board E25). The Map view holds the map, the
- * list of relationships in words and the "Add a relationship" form at its foot
- * (ConnectionsMapView); the family tree has its own "Add a relationship" (story 6.7, board E26). The old List view
- * (?view=list) opens the map, whose list is under it. "Add a relationship" at the right of the
- * heading (board E25; it was in the Atlas top bar until NEWLOOK-8a) and At a glance's "First
- * steps" card come here with ?add=1, which brings the form into view and puts the focus on its
- * first picker. With
- * fewer than two characters the page points to the Characters page instead. Only the writer sees
- * any of it.
+ * relationships (user stories bundle 6, story 6.6, boards E25 and E26). The Map view holds the map
+ * and the list of relationships in words (ConnectionsMapView); the family tree draws generations
+ * (FamilyTreeView). The old List view (?view=list) opens the map, whose list is under it.
+ * "Add a relationship" at the right of the heading is the page's main button over both views and
+ * opens the dialog of board E24 (NEWLOOK-8b; it was in the Atlas top bar until NEWLOOK-8a); At a
+ * glance's "First steps" card comes here with ?add=1, which opens that dialog at once. With fewer
+ * than two characters the page points to the Characters page instead. Only the writer sees any of
+ * it.
  * Who calls it: src/app/router.tsx (loaded only when a writer opens it). What it calls:
- * useStoryCast → story_cast(), useRelationshipChangers → the relationship functions, and
- * useMyStories for the top bar.
+ * useStoryCast → story_cast(), useRelationshipChangers → the relationship functions,
+ * AddRelationshipDialog, and useMyStories for the top bar.
  */
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
-import { buttonClassName } from '@/components/ui/buttonStyles';
+import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { useSession } from '@/features/auth/hooks/useSession';
@@ -35,8 +34,9 @@ import { useStoryCast } from '../hooks/useStoryCast';
 import { writeAddressFor } from '../lib/writeAddress';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
-import { AtlasPageHeading } from './AtlasPageHeading';
+import { AddRelationshipDialog } from './AddRelationshipDialog';
 import { AtlasFrame } from './AtlasFrame';
+import { AtlasPageHeading } from './AtlasPageHeading';
 import { ConnectionsMapView } from './ConnectionsMapView';
 import { FamilyTreeView } from './FamilyTreeView';
 
@@ -56,37 +56,48 @@ function useConnectionsView() {
 }
 
 /**
- * ?add=1 (the heading's "Add a relationship"): shows the map, brings the form into view and puts
- * the focus on its first picker, then takes ?add=1 out of the address so a second press works too.
+ * ?add=1 (At a glance's "First steps" card links here with it): opens the "Add a relationship"
+ * dialog at once, then takes ?add=1 out of the address so the link works again next time.
+ *
+ * @returns whether the dialog is open, and the function that opens or closes it
  */
-function useAddFromTopBar() {
+function useAddDialog() {
   const [searchParams, setSearchParams] = useSearchParams();
   const isAsked = searchParams.get('add') === '1';
+  // The button mounts once the cast has loaded, while ?add=1 is still in the address, so the
+  // dialog starts open; the effect only tidies the address.
+  const [isOpen, setOpen] = useState(isAsked);
   useEffect(() => {
     if (!isAsked) return;
     setSearchParams({}, { replace: true });
-    requestAnimationFrame(() => {
-      document.getElementById('atlas-add-relationship')?.scrollIntoView({ block: 'start' });
-      document.getElementById('atlas-relationship-from')?.focus({ preventScroll: true });
-    });
   }, [isAsked, setSearchParams]);
+  return { isOpen, setOpen };
 }
 
 /**
- * "Add a relationship" at the right of the heading (board E25): brings the form at the foot of the
- * map into view (?add=1). Quiet for now, because the form's own "Add relationship" is the page's
- * main button until NEWLOOK-8b redraws E25 (DoD: one main button a view).
+ * "Add a relationship" at the right of the heading, the page's one main button (boards E25 and
+ * E26, NEWLOOK-8b): it opens the same dialog as a character's sheet (board E24), with both
+ * characters to pick, over the Map and the Family tree alike. The form that sat at the foot of the
+ * map and the tree's own button are gone, so the page keeps one main action.
  */
-function AddRelationshipLink({ slug }: { slug: string }) {
+function AddRelationshipButton({ slug, cast }: { slug: string; cast: StoryCast }) {
   const { t } = useAtlasTranslation();
+  const { relate } = useRelationshipChangers(slug);
+  const { isOpen, setOpen } = useAddDialog();
   return (
-    <Link
-      to={`/plan/s/${slug}/connections?add=1`}
-      className={buttonClassName({ variant: 'secondary' })}
-    >
-      <ActionIcon name="plus" />
-      {t('connections.add.open')}
-    </Link>
+    <>
+      <Button onClick={() => setOpen(true)}>
+        <ActionIcon name="plus" />
+        {t('connections.add.heading')}
+      </Button>
+      <AddRelationshipDialog
+        isOpen={isOpen}
+        onClose={() => setOpen(false)}
+        cast={cast}
+        idPrefix="atlas-relationship"
+        onAdd={relate}
+      />
+    </>
   );
 }
 
@@ -117,10 +128,8 @@ function ViewSwitch({
 /** The views, or the pointer to the Characters page. */
 function ConnectionsBody({ slug, cast }: { slug: string; cast: StoryCast }) {
   const { t } = useAtlasTranslation();
-  const { relate } = useRelationshipChangers(slug);
   const words = useRelationshipWords(cast);
   const { view, setView } = useConnectionsView();
-  useAddFromTopBar();
   // Each card and box opens that character's sheet.
   const sheetAddress = (characterId: string) => `/plan/s/${slug}/characters/${characterId}`;
   if (cast.characters.length < 2) {
@@ -140,9 +149,7 @@ function ConnectionsBody({ slug, cast }: { slug: string; cast: StoryCast }) {
         <ConnectionsMapView slug={slug} cast={cast} words={words} addressOf={sheetAddress} />
       )}
       {/* The tree sits straight on the page, as board E26 draws it. */}
-      {view === 'tree' && (
-        <FamilyTreeView addressOf={sheetAddress} cast={cast} words={words} onAdd={relate} />
-      )}
+      {view === 'tree' && <FamilyTreeView addressOf={sheetAddress} cast={cast} words={words} />}
     </div>
   );
 }
@@ -179,7 +186,9 @@ export function ConnectionsPage() {
           <AtlasPageHeading
             title={t('connections.heading')}
             action={
-              cast.characters.length >= 2 ? <AddRelationshipLink slug={storySlug} /> : undefined
+              cast.characters.length >= 2 ? (
+                <AddRelationshipButton slug={storySlug} cast={cast} />
+              ) : undefined
             }
           />
           <ConnectionsBody slug={storySlug} cast={cast} />
