@@ -36,7 +36,8 @@ CREATE TYPE "public"."account_status" AS ENUM (
     'legal_acceptance_required',
     'suspended',
     'banned',
-    'waitlisted'
+    'waitlisted',
+    'birth_date_missing'
 );
 
 
@@ -1697,6 +1698,7 @@ declare
   email_confirmed_on timestamptz;
   band public.age_band;
   adults_only boolean := public.is_feature_enabled('adults_only');
+  today date := (now() at time zone 'Europe/Bucharest')::date;
 begin
   -- Step 1: no live profile, no account.
   select * into profile_row from public.profiles where profiles.id = target_user_id;
@@ -1732,17 +1734,32 @@ begin
     return 'waitlisted';
   end if;
 
-  -- Step 5: the age rules (S1-E2-02, S1-E2-08), the age check before a parent is asked.
+  -- Step 4c: no date of birth yet. Once the date-of-birth rules are on, a member who joined with a
+  -- year gives the full date on the Finish account page before writing again; reading stays open
+  -- (DOB-1; Robert, 9 Dec 2026).
+  if public.is_feature_enabled('date_of_birth_rules') and profile_row.birth_date is null then
+    return 'birth_date_missing';
+  end if;
+
+  -- Step 5: the age rules (S1-E2-02, S1-E2-08), the age check before a parent is asked. The age is
+  -- exact from the date of birth when there is one (DOB-1), and a date below the country's own
+  -- minimum age follows the same path as a sign-up would.
   if profile_row.age_check_result = 'failed' then
     return 'age_check_failed';
   end if;
-  band := public.age_band_from_birth(
+  band := public.person_age_band(
+    profile_row.birth_date,
     profile_row.birth_year,
     profile_row.birth_month,
     profile_row.age_check_result,
-    (now() at time zone 'Europe/Bucharest')::date
+    today
   );
   if band = 'under_13' or (adults_only and band <> '18_plus') then
+    return 'minor_not_admitted';
+  end if;
+  if profile_row.birth_date is not null
+     and public.age_rule_outcome_for_age(public.age_on(profile_row.birth_date, today),
+           profile_row.country_code, profile_row.legal_region_code) in ('blocked', 'under_minimum') then
     return 'minor_not_admitted';
   end if;
   if profile_row.age_check_result = 'pending' and not (adults_only and band = '18_plus') then
@@ -11650,6 +11667,53 @@ COMMENT ON FUNCTION "public"."admin_set_ai_undisclosed_label"("target_story_id" 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_set_birth_date"("target_user_id" "uuid", "new_birth_date" "date", "reason_given" "text") RETURNS "date"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  old_date date;
+  change_id uuid;
+begin
+  -- Step 1: the shared checks: a staff role that may act on accounts, not their own, a reason,
+  -- a live account.
+  perform public.require_account_action_allowed(target_user_id, reason_given);
+  -- Step 2: a real past day, and a real change.
+  if public.birth_date_problem(new_birth_date) is not null then
+    raise exception 'A date of birth must be a day in the past.'
+      using errcode = 'check_violation', hint = 'not_a_past_day';
+  end if;
+  select profiles.birth_date into old_date from public.profiles
+  where profiles.id = target_user_id for update;
+  if old_date is not distinct from new_birth_date then
+    raise exception 'That is already the account''s date of birth.'
+      using errcode = 'check_violation', hint = 'unchanged';
+  end if;
+  -- Step 3: save it; the trigger brings the year and month along.
+  update public.profiles set birth_date = new_birth_date where profiles.id = target_user_id;
+  -- Step 4: the record, the audit row and the notice, in the same transaction. The record that
+  -- other staff and the member's notice read keeps no dates (staff see the age group only,
+  -- architecture 1.8.3); the dates stay in the append-only audit log, which only admins read.
+  insert into public.profile_staff_changes (user_id, changed_by_user_id, detail, reason_text, before_value, after_value)
+  values (target_user_id, (select auth.uid()), 'birth_date', btrim(reason_given), null, null)
+  returning id into change_id;
+  perform public.log_staff_action(
+    'account.birth_date_changed_by_staff', 'profiles', target_user_id::text, target_user_id, btrim(reason_given),
+    jsonb_build_object('birth_date', old_date), jsonb_build_object('birth_date', new_birth_date));
+  insert into public.notifications (user_id, kind, profile_change_id, is_required)
+  values (target_user_id, 'profile_changed_by_staff', change_id, true);
+  return new_birth_date;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_set_birth_date"("target_user_id" "uuid", "new_birth_date" "date", "reason_given" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_set_birth_date"("target_user_id" "uuid", "new_birth_date" "date", "reason_given" "text") IS 'Staff correct a member''s date of birth with a reason: recorded, logged and the member told (DOB-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_set_birthday"("target_user_id" "uuid", "reason_given" "text", "wanted_month" integer DEFAULT NULL::integer) RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -14594,10 +14658,12 @@ CREATE OR REPLACE FUNCTION "public"."age_band"() RETURNS "public"."age_band"
     -- Step 1: a staff account (a staff role or the staff domain) reads as an adult.
     when (select auth.uid()) is not null and public.is_staff_account((select auth.uid()))
       then '18_plus'::public.age_band
-    -- Step 2: anyone else: the group from the year of birth and the age check, unknown if signed out.
+    -- Step 2: anyone else: the group from the date (or year) of birth and the age check, unknown if
+    -- signed out (DOB-1: exact from the date of birth).
     else coalesce(
       (
-        select public.age_band_from_birth(
+        select public.person_age_band(
+          profiles.birth_date,
           profiles.birth_year,
           profiles.birth_month,
           profiles.age_check_result,
@@ -14616,6 +14682,29 @@ ALTER FUNCTION "public"."age_band"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."age_band"() IS 'The signed-in user''s age group; 18_plus for a staff account, unknown when signed out (architecture 1.7.8; Robert, 1 Dec 2026).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."age_band_for_age"("age" integer, "check_result" "public"."age_check_result") RETURNS "public"."age_band"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when age is null then 'unknown'::public.age_band
+    when age < 13 then 'under_13'
+    when age < 16 then '13_to_15'
+    when age < 18 then '16_to_17'
+    -- A "13 or over" check result keeps under-18 protections on (S1-E2-02).
+    when check_result = '13_or_over' then '16_to_17'
+    else '18_plus'
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."age_band_for_age"("age" integer, "check_result" "public"."age_check_result") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."age_band_for_age"("age" integer, "check_result" "public"."age_check_result") IS 'The age group for an age in whole years; 13_or_over caps below 18 (DOB-1, as age_band_from_birth).';
 
 
 
@@ -14668,7 +14757,7 @@ CREATE OR REPLACE FUNCTION "public"."age_band_of"("person_id" "uuid") RETURNS "p
     SET "search_path" TO ''
     AS $$
   select coalesce(
-    (select public.age_band_from_birth(profiles.birth_year, profiles.birth_month,
+    (select public.person_age_band(profiles.birth_date, profiles.birth_year, profiles.birth_month,
        profiles.age_check_result, (now() at time zone 'Europe/Bucharest')::date)
      from public.profiles where profiles.id = person_id),
     'unknown');
@@ -14867,8 +14956,10 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "is_staff_account" boolean DEFAULT false NOT NULL,
     "pro_until" timestamp with time zone,
     "pro_reason" "text",
+    "birth_date" "date",
     CONSTRAINT "profiles_avatar_recipe_shape" CHECK ("public"."avatar_recipe_valid"("avatar_recipe")),
     CONSTRAINT "profiles_bio_length" CHECK (("char_length"("bio") <= 300)),
+    CONSTRAINT "profiles_birth_date_is_plausible" CHECK (("birth_date" >= '1900-01-01'::"date")),
     CONSTRAINT "profiles_birth_month_is_a_month" CHECK ((("birth_month" >= 1) AND ("birth_month" <= 12))),
     CONSTRAINT "profiles_birth_year_is_plausible" CHECK ((("birth_year" >= 1900) AND ("birth_year" <= 2100))),
     CONSTRAINT "profiles_birth_year_while_live" CHECK ((("birth_year" IS NOT NULL) OR ("deleted_at" IS NOT NULL) OR "is_staff_account")),
@@ -15112,6 +15203,10 @@ COMMENT ON COLUMN "public"."profiles"."pro_reason" IS 'Why the member has Pro: i
 
 
 
+COMMENT ON COLUMN "public"."profiles"."birth_date" IS 'The full date of birth (DOB-1; Robert, 9 Dec 2026). Null only for members who joined with a year and haven''t given the date yet. Read only by the member (profiles_select_own); staff change it through admin_set_birth_date().';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."age_check_can_ask_manual"("person" "public"."profiles") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -15280,6 +15375,21 @@ Age rules by country or region: minimum age, parental consent below, sign-up blo
 
 
 
+CREATE OR REPLACE FUNCTION "public"."age_on"("birth_date" "date", "on_date" "date") RETURNS integer
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select extract(year from age(on_date, birth_date))::integer;
+$$;
+
+
+ALTER FUNCTION "public"."age_on"("birth_date" "date", "on_date" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."age_on"("birth_date" "date", "on_date" "date") IS 'A person''s age in whole years on a day, from the full date of birth (DOB-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."age_rule_for"("country_code" "text", "region_code" "text" DEFAULT ''::"text") RETURNS "public"."country_age_rules"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -15318,12 +15428,28 @@ COMMENT ON FUNCTION "public"."age_rule_needs_review"("rule" "public"."country_ag
 
 
 CREATE OR REPLACE FUNCTION "public"."age_rule_outcome"("birth_year" integer, "birth_month" integer, "country_code" "text", "region_code" "text" DEFAULT ''::"text") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.age_rule_outcome_for_age(
+    public.youngest_age(birth_year, birth_month, (now() at time zone 'Europe/Bucharest')::date),
+    country_code, region_code);
+$$;
+
+
+ALTER FUNCTION "public"."age_rule_outcome"("birth_year" integer, "birth_month" integer, "country_code" "text", "region_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."age_rule_outcome"("birth_year" integer, "birth_month" integer, "country_code" "text", "region_code" "text") IS 'What a country''s age rule means for someone: blocked, under_minimum, consent_needed or ok (MARKETS-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."age_rule_outcome_for_age"("age" integer, "country_code" "text", "region_code" "text" DEFAULT ''::"text") RETURNS "text"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
 declare
   rule public.country_age_rules := public.age_rule_for(country_code, region_code);
-  age integer := public.youngest_age(birth_year, birth_month, (now() at time zone 'Europe/Bucharest')::date);
 begin
   if age is null then
     return 'unknown';
@@ -15342,10 +15468,10 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."age_rule_outcome"("birth_year" integer, "birth_month" integer, "country_code" "text", "region_code" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."age_rule_outcome_for_age"("age" integer, "country_code" "text", "region_code" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."age_rule_outcome"("birth_year" integer, "birth_month" integer, "country_code" "text", "region_code" "text") IS 'What a country''s age rule means for someone: blocked, under_minimum, consent_needed or ok (MARKETS-1).';
+COMMENT ON FUNCTION "public"."age_rule_outcome_for_age"("age" integer, "country_code" "text", "region_code" "text") IS 'What a country''s age rule says about an age: blocked, under_minimum, consent_needed, ok or unknown (MARKETS-1, DOB-1).';
 
 
 
@@ -17050,6 +17176,25 @@ ALTER FUNCTION "public"."bio_for_caller"("person" "public"."profiles") OWNER TO 
 
 
 COMMENT ON FUNCTION "public"."bio_for_caller"("person" "public"."profiles") IS 'Internal: the bio, or nothing when the owner keeps their profile from the caller (S1-E13-01).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."birth_date_problem"("typed_date" "date") RETURNS "text"
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when typed_date is null
+      or typed_date < date '1900-01-01'
+      or typed_date > (now() at time zone 'Europe/Bucharest')::date then 'not_a_past_day'
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."birth_date_problem"("typed_date" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."birth_date_problem"("typed_date" "date") IS 'Internal: not_a_past_day when a date of birth is missing, in the future or before 1900; else null (DOB-1).';
 
 
 
@@ -22991,6 +23136,25 @@ COMMENT ON FUNCTION "public"."closed_market_age_outcome"("country_code" "text", 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."closed_market_age_outcome_for_age"("country_code" "text", "age" integer, "region_code" "text" DEFAULT ''::"text") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when public.age_rule_outcome_for_age(age, country_code, coalesce(region_code, ''))
+      in ('blocked', 'under_minimum') then 'under_market_age'
+    else 'ok'
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."closed_market_age_outcome_for_age"("country_code" "text", "age" integer, "region_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."closed_market_age_outcome_for_age"("country_code" "text", "age" integer, "region_code" "text") IS 'Internal: the country''s ages still apply to a person an invite lets in from a closed market (INVITE-MARKET, DOB-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."cms_band_problems"("band" "jsonb", "field_prefix" "text", "has_points" boolean) RETURNS "text"[]
     LANGUAGE "plpgsql" IMMUTABLE
     SET "search_path" TO ''
@@ -25588,8 +25752,7 @@ CREATE OR REPLACE FUNCTION "public"."create_profile_from_sign_up"("new_user_id" 
 declare
   chosen_locale text := sign_up_data ->> 'locale';
   place jsonb := public.sign_up_country(sign_up_data);
-  birth_year smallint;
-  birth_month smallint;
+  birth record;
   country text;
   chosen_handle text;
   outcome text;
@@ -25602,23 +25765,24 @@ begin
       using errcode = 'check_violation';
   end if;
 
-  -- Step 1: the year (and month) of birth, and the product's own age rules (S1-E2-02).
-  birth_year := public.sign_up_birth_year(sign_up_data);
-  birth_month := public.sign_up_birth_month(sign_up_data, birth_year);
-  outcome := public.sign_up_age_outcome(birth_year, birth_month);
-  if outcome <> 'ok' then
-    raise exception 'Sign-up refused by the age rules: %.', outcome using errcode = 'check_violation';
-  end if;
+  -- Step 1: the date of birth (DOB-1; the year and month while its rules are off) and the
+  -- product's own age rules (S1-E2-02).
+  select * into birth from public.sign_up_age(sign_up_data);
 
   -- Step 2: the country: the person's own answer, else the connection's (S1-E2-10), and its rules.
+  -- DOB-1 (Robert, 10 Dec 2026): sign-up from the UK, Australia and Brazil waits for the age check.
   -- INVITE-MARKET (Robert, 26 Nov 2026): a working invite lets the person in from a country that
   -- isn't open yet; the country's own age rule still applies. Otherwise (MARKETS-2b) a closed or
   -- unknown market waits on the list while it is on.
   country := coalesce(place ->> 'country', public.verified_signup_country(sign_up_data ->> 'signup_context'));
-  outcome := public.sign_up_market_outcome(country, birth_year, birth_month, place ->> 'region');
+  if public.is_age_check_country_closed(country) then
+    raise exception 'Sign-up refused by the market rules: age_check_country_closed.'
+      using errcode = 'check_violation';
+  end if;
+  outcome := public.sign_up_market_outcome_for_age(country, birth.age, place ->> 'region');
   if outcome = 'market_closed' and public.invite_opens_closed_market(sign_up_data ->> 'invite_code') then
     invite_skips_market := true;
-    outcome := public.closed_market_age_outcome(country, birth_year, birth_month, place ->> 'region');
+    outcome := public.closed_market_age_outcome_for_age(country, birth.age, place ->> 'region');
   end if;
   if outcome = 'market_closed' and public.is_feature_enabled('waitlist') then
     waits_for_market := true;
@@ -25629,13 +25793,15 @@ begin
   -- Step 3: the username (S1-E2-04).
   chosen_handle := public.sign_up_handle(sign_up_data);
 
-  -- Step 4: the profile, with the form's language, the country (and region) and the username.
-  insert into public.profiles (id, birth_year, birth_month, locale, country_code, legal_region_code,
-    country_chosen_at, handle)
+  -- Step 4: the profile, with the date (or year) of birth, the form's language, the country (and
+  -- region) and the username.
+  insert into public.profiles (id, birth_date, birth_year, birth_month, locale, country_code,
+    legal_region_code, country_chosen_at, handle)
   values (
     new_user_id,
-    birth_year,
-    birth_month,
+    birth.birth_date,
+    birth.birth_year,
+    birth.birth_month,
     -- MARKETS-2a: any open interface language (sv, da, nb once staff open them), else Romanian.
     case when public.is_open_interface_language(chosen_locale) then chosen_locale else 'ro' end,
     country,
@@ -25679,7 +25845,7 @@ $$;
 ALTER FUNCTION "public"."create_profile_from_sign_up"("new_user_id" "uuid", "sign_up_data" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."create_profile_from_sign_up"("new_user_id" "uuid", "sign_up_data" "jsonb") IS 'Internal: the sign-up rules and the new profile and consents, then the scrambled IP and the returning-user check (S1-E2-01, 02, 04, 10, S1-E11-17; shared since S1-E2-09; ADMIN-2 part f2; class codes IDEAS-3c; an invite lets in from a closed market, INVITE-MARKET; open sign-up and Pro, OPEN-SIGNUP).';
+COMMENT ON FUNCTION "public"."create_profile_from_sign_up"("new_user_id" "uuid", "sign_up_data" "jsonb") IS 'Internal: the sign-up rules and the new profile and consents, then the scrambled IP and the returning-user check (S1-E2-01, 02, 04, 10, S1-E11-17; shared since S1-E2-09; ADMIN-2 part f2; class codes IDEAS-3c; an invite lets in from a closed market, INVITE-MARKET; open sign-up and Pro, OPEN-SIGNUP; date of birth and the age-check countries, DOB-1).';
 
 
 
@@ -28348,9 +28514,9 @@ CREATE OR REPLACE FUNCTION "public"."erase_closed_account"("target_user_id" "uui
     SET "search_path" TO ''
     AS $$
 begin
-  -- Step 1: the profile: deleted, with its personal details gone.
+  -- Step 1: the profile: deleted, with its personal details gone (the date of birth included).
   update public.profiles
-  set deleted_at = coalesce(profiles.deleted_at, now()), birth_year = null, birth_month = null,
+  set deleted_at = coalesce(profiles.deleted_at, now()), birth_date = null, birth_year = null, birth_month = null,
       age_checked_at = null, age_check_method = null, pen_name = null, pen_name_changed_at = null,
       bio = '', headline = '', website_url = null, birthday_month = null, region_code = null, country_code = null,
       shows_online_status = false, last_active_at = null, marketing_email_opt_in = false,
@@ -32805,6 +32971,23 @@ COMMENT ON FUNCTION "public"."is_active_member"() IS 'True only when the signed-
 
 
 
+CREATE OR REPLACE FUNCTION "public"."is_age_check_country_closed"("country_code" "text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.is_feature_enabled('date_of_birth_rules')
+    and not public.is_feature_enabled('didit_live')
+    and coalesce(public.setting_value('age_check_countries'), '[]'::jsonb) ? upper(coalesce(country_code, ''));
+$$;
+
+
+ALTER FUNCTION "public"."is_age_check_country_closed"("country_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."is_age_check_country_closed"("country_code" "text") IS 'Whether sign-up from this country is closed until the age check (Didit) is live: GB, AU and BR (DOB-1; Robert, 10 Dec 2026).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."is_blocked_with"("other_user_id" "uuid") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -33856,6 +34039,44 @@ ALTER FUNCTION "public"."jsonb_values_text"("document" "jsonb") OWNER TO "postgr
 
 
 COMMENT ON FUNCTION "public"."jsonb_values_text"("document" "jsonb") IS 'Internal: a jsonb object''s text values joined by spaces (S1-E17-30, S1-E17-12).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."keep_birth_year_with_birth_date"() RETURNS "trigger"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+begin
+  if new.birth_date is null then
+    return new;
+  end if;
+  -- Step 1: a day that hasn't come yet can't be a date of birth (Romanian time, like every age rule).
+  if new.birth_date > (now() at time zone 'Europe/Bucharest')::date then
+    raise exception 'A date of birth must be a day in the past.'
+      using errcode = 'check_violation', hint = 'not_a_past_day';
+  end if;
+  -- Step 2: the year of birth set at sign-up never changes, for anyone (S1-E2-12; Robert,
+  -- 25 Oct 2026), and nor does a month given with it, so the full date must agree with them.
+  -- profiles_birth_year_never_changes only fires when a statement names birth_year, so the
+  -- check is repeated here for a statement that names only birth_date.
+  if tg_op = 'UPDATE' and old.birth_year is not null and (
+       extract(year from new.birth_date)::smallint <> old.birth_year
+       or (old.birth_month is not null and extract(month from new.birth_date)::smallint <> old.birth_month)) then
+    raise exception 'The date of birth must match the year of birth given at sign-up.'
+      using errcode = 'check_violation', hint = 'birth_year_fixed';
+  end if;
+  -- Step 3: the year and month follow the date.
+  new.birth_year := extract(year from new.birth_date)::smallint;
+  new.birth_month := extract(month from new.birth_date)::smallint;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."keep_birth_year_with_birth_date"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."keep_birth_year_with_birth_date"() IS 'Trigger: refuses a future date of birth or one that disagrees with the year (and month) given at sign-up, and keeps birth_year and birth_month in step with birth_date (DOB-1).';
 
 
 
@@ -38110,6 +38331,30 @@ COMMENT ON FUNCTION "public"."my_embeds"("embed_ids" "uuid"[]) IS 'The caller''s
 
 
 
+CREATE OR REPLACE FUNCTION "public"."my_finish_account"() RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'needs_birth_date', public.is_feature_enabled('date_of_birth_rules')
+      and profiles.birth_date is null and not public.is_staff_account(profiles.id),
+    'needs_email', users.email_confirmed_at is null,
+    -- The member's own address, for "Link sent to {email}"; nobody else reads this.
+    'email', users.email,
+    'email_sent_at', users.confirmation_sent_at)
+  from public.profiles
+  join auth.users on users.id = profiles.id
+  where profiles.id = (select auth.uid()) and profiles.deleted_at is null;
+$$;
+
+
+ALTER FUNCTION "public"."my_finish_account"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_finish_account"() IS 'What the Finish account page still asks of the caller: the date of birth, the email confirmation (DOB-1, board H17).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."my_followers"() RETURNS TABLE("handle" "text", "display_name" "text", "followed_at" timestamp with time zone)
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -40008,8 +40253,10 @@ CREATE OR REPLACE FUNCTION "public"."needs_country_consent"("target_user_id" "uu
     SET "search_path" TO ''
     AS $$
   select public.is_feature_enabled('parental_consent')
-    and public.age_rule_outcome(profiles.birth_year, profiles.birth_month, profiles.country_code,
-          profiles.legal_region_code) = 'consent_needed'
+    and public.age_rule_outcome_for_age(
+          public.person_age(profiles.birth_date, profiles.birth_year, profiles.birth_month,
+            (now() at time zone 'Europe/Bucharest')::date),
+          profiles.country_code, profiles.legal_region_code) = 'consent_needed'
     and not public.has_parental_consent(target_user_id)
   from public.profiles where profiles.id = target_user_id;
 $$;
@@ -42272,6 +42519,42 @@ ALTER FUNCTION "public"."passage_text"("body" "text", "first_block" integer, "la
 
 
 COMMENT ON FUNCTION "public"."passage_text"("body" "text", "first_block" integer, "last_block" integer) IS 'Internal: a run of a chapter''s paragraphs as one text, or null when one is missing (READER-SELECT).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."person_age"("birth_date" "date", "birth_year" integer, "birth_month" integer, "on_date" "date") RETURNS integer
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when birth_date is not null then public.age_on(birth_date, on_date)
+    else public.youngest_age(birth_year, birth_month, on_date)
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."person_age"("birth_date" "date", "birth_year" integer, "birth_month" integer, "on_date" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."person_age"("birth_date" "date", "birth_year" integer, "birth_month" integer, "on_date" "date") IS 'A person''s age on a day: exact from birth_date, else the youngest the year and month allow (DOB-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."person_age_band"("birth_date" "date", "birth_year" integer, "birth_month" integer, "check_result" "public"."age_check_result", "on_date" "date") RETURNS "public"."age_band"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when birth_date is not null then public.age_band_for_age(public.age_on(birth_date, on_date), check_result)
+    else public.age_band_from_birth(birth_year, birth_month, check_result, on_date)
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."person_age_band"("birth_date" "date", "birth_year" integer, "birth_month" integer, "check_result" "public"."age_check_result", "on_date" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."person_age_band"("birth_date" "date", "birth_year" integer, "birth_month" integer, "check_result" "public"."age_check_result", "on_date" "date") IS 'A person''s age group on a day: exact from birth_date, else from the year and month (DOB-1).';
 
 
 
@@ -54203,6 +54486,51 @@ COMMENT ON FUNCTION "public"."set_my_bio"("new_bio" "text") IS 'Saves the signed
 
 
 
+CREATE OR REPLACE FUNCTION "public"."set_my_birth_date"("new_birth_date" "date") RETURNS "text"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  profile_row public.profiles;
+begin
+  -- Step 1: a signed-in member's live profile (staff accounts have no date of birth).
+  if caller_id is null then
+    raise exception 'Log in first.' using errcode = 'insufficient_privilege';
+  end if;
+  if public.is_staff_account(caller_id) then
+    raise exception 'A staff account has no date of birth.' using errcode = 'insufficient_privilege';
+  end if;
+  select * into profile_row from public.profiles
+  where profiles.id = caller_id and profiles.deleted_at is null
+  for update;
+  if not found then
+    raise exception 'Log in first.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: only once; a mistake afterwards goes to staff.
+  if profile_row.birth_date is not null then
+    raise exception 'The date of birth is already saved. Staff can correct it.'
+      using errcode = 'check_violation', hint = 'already_set';
+  end if;
+  -- Step 3: a real past day.
+  if public.birth_date_problem(new_birth_date) is not null then
+    raise exception 'A date of birth must be a day in the past.'
+      using errcode = 'check_violation', hint = 'not_a_past_day';
+  end if;
+  -- Step 4: save it (the trigger brings the year and month along) and say where the account stands.
+  update public.profiles set birth_date = new_birth_date where profiles.id = caller_id;
+  return public.account_state(caller_id)::text;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_my_birth_date"("new_birth_date" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_my_birth_date"("new_birth_date" "date") IS 'The member gives their date of birth once, on the Finish account page; answers the account''s state (DOB-1, board H17).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."set_my_birthday"("wanted_month" integer DEFAULT NULL::integer) RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -55990,6 +56318,49 @@ COMMENT ON FUNCTION "public"."sign_out_everywhere"("target_user_id" "uuid") IS '
 
 
 
+CREATE OR REPLACE FUNCTION "public"."sign_up_age"("sign_up_data" "jsonb") RETURNS TABLE("age" integer, "birth_date" "date", "birth_year" smallint, "birth_month" smallint)
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  today date := (now() at time zone 'Europe/Bucharest')::date;
+begin
+  -- Step 1: the date of birth, the form's answer since DOB-1.
+  if sign_up_data ? 'birth_date' then
+    birth_date := public.sign_up_birth_date(sign_up_data);
+    birth_year := extract(year from birth_date)::smallint;
+    birth_month := extract(month from birth_date)::smallint;
+    age := public.age_on(birth_date, today);
+  -- Step 2: once the date-of-birth rules are on, nothing else will do.
+  elsif public.is_feature_enabled('date_of_birth_rules') then
+    raise exception 'Sign-up refused by the age rules: date_needed.' using errcode = 'check_violation';
+  -- Step 3: until then a year (and month) still works, with the year's own question (S1-E2-02).
+  else
+    birth_year := public.sign_up_birth_year(sign_up_data);
+    birth_month := public.sign_up_birth_month(sign_up_data, birth_year);
+    if public.sign_up_age_outcome(birth_year, birth_month) <> 'ok' then
+      raise exception 'Sign-up refused by the age rules: %.', public.sign_up_age_outcome(birth_year, birth_month)
+        using errcode = 'check_violation';
+    end if;
+    age := public.youngest_age(birth_year, birth_month, today);
+  end if;
+  -- Step 4: the product's own age rules for that age.
+  if public.sign_up_age_outcome_for_age(age) <> 'ok' then
+    raise exception 'Sign-up refused by the age rules: %.', public.sign_up_age_outcome_for_age(age)
+      using errcode = 'check_violation';
+  end if;
+  return next;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."sign_up_age"("sign_up_data" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."sign_up_age"("sign_up_data" "jsonb") IS 'Internal: the new member''s age from the date of birth (or, while date_of_birth_rules is off, the year), after the age rules (S1-E2-02, DOB-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."sign_up_age_outcome"("birth_year" integer, "birth_month" integer DEFAULT NULL::integer) RETURNS "text"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -56027,6 +56398,60 @@ ALTER FUNCTION "public"."sign_up_age_outcome"("birth_year" integer, "birth_month
 
 
 COMMENT ON FUNCTION "public"."sign_up_age_outcome"("birth_year" integer, "birth_month" integer) IS 'What sign-up says about a year (and month): ok, year_needed, month_needed, under_13 or adults_only (S1-E2-02).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."sign_up_age_outcome_for_age"("age" integer) RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when age is null then 'date_needed'
+    when public.age_band_for_age(age, 'pending') = 'under_13' then 'under_13'
+    when public.is_feature_enabled('adults_only') and age < 18 then 'adults_only'
+    else 'ok'
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."sign_up_age_outcome_for_age"("age" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."sign_up_age_outcome_for_age"("age" integer) IS 'The product''s own age rules at sign-up for an age: under_13, adults_only, date_needed or ok (S1-E2-02, DOB-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."sign_up_birth_date"("sign_up_data" "jsonb") RETURNS "date"
+    LANGUAGE "plpgsql" STABLE
+    SET "search_path" TO ''
+    AS $_$
+declare
+  date_text text := sign_up_data ->> 'birth_date';
+  typed_date date;
+begin
+  -- Step 1: the shape the form sends, YYYY-MM-DD.
+  if date_text is null or date_text !~ '^\d{4}-\d{2}-\d{2}$' then
+    raise exception 'Sign-up refused by the age rules: date_needed.' using errcode = 'check_violation';
+  end if;
+  -- Step 2: a real day (no 31 February).
+  begin
+    typed_date := date_text::date;
+  exception when others then
+    raise exception 'Sign-up refused by the age rules: date_needed.' using errcode = 'check_violation';
+  end;
+  -- Step 3: a day from 1900 on and not in the future.
+  if typed_date < date '1900-01-01' or typed_date > (now() at time zone 'Europe/Bucharest')::date then
+    raise exception 'Sign-up refused by the age rules: date_needed.' using errcode = 'check_violation';
+  end if;
+  return typed_date;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."sign_up_birth_date"("sign_up_data" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."sign_up_birth_date"("sign_up_data" "jsonb") IS 'Internal: the date of birth from the sign-up data, checked: a real past day from 1900 (DOB-1).';
 
 
 
@@ -56139,22 +56564,11 @@ COMMENT ON FUNCTION "public"."sign_up_handle"("sign_up_data" "jsonb") IS 'Intern
 
 
 CREATE OR REPLACE FUNCTION "public"."sign_up_market_outcome"("country_code" "text", "birth_year" integer, "birth_month" integer DEFAULT NULL::integer, "region_code" "text" DEFAULT ''::"text") RETURNS "text"
-    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-begin
-  -- Step 1: the invited test admits adults from anywhere (Q6b, Q6c), as before.
-  if public.is_feature_enabled('invite_only') and public.is_feature_enabled('adults_only') then
-    return 'ok';
-  end if;
-  -- Step 2: every country is open (Robert, 30 Nov 2026); only the country's own ages can refuse
-  -- (S1-E2-22, MARKETS-1). An unknown country gets the default rule ('ZZ') through age_rule_for().
-  if public.age_rule_outcome(birth_year, birth_month, country_code, coalesce(region_code, ''))
-     in ('blocked', 'under_minimum') then
-    return 'under_market_age';
-  end if;
-  return 'ok';
-end;
+  select public.sign_up_market_outcome_for_age(country_code,
+    public.youngest_age(birth_year, birth_month, (now() at time zone 'Europe/Bucharest')::date), region_code);
 $$;
 
 
@@ -56165,11 +56579,39 @@ COMMENT ON FUNCTION "public"."sign_up_market_outcome"("country_code" "text", "bi
 
 
 
+CREATE OR REPLACE FUNCTION "public"."sign_up_market_outcome_for_age"("country_code" "text", "age" integer, "region_code" "text" DEFAULT ''::"text") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: the invited test admits adults from anywhere (Q6b, Q6c), as before.
+  if public.is_feature_enabled('invite_only') and public.is_feature_enabled('adults_only') then
+    return 'ok';
+  end if;
+  -- Step 2: every country is open (Robert, 30 Nov 2026); only the country's own ages can refuse.
+  -- An unknown country gets the default rule ('ZZ') through age_rule_for().
+  if public.age_rule_outcome_for_age(age, country_code, coalesce(region_code, ''))
+     in ('blocked', 'under_minimum') then
+    return 'under_market_age';
+  end if;
+  return 'ok';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."sign_up_market_outcome_for_age"("country_code" "text", "age" integer, "region_code" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."sign_up_market_outcome_for_age"("country_code" "text", "age" integer, "region_code" "text") IS 'Whether someone this old may join from this country: ok or under_market_age (S1-E2-10, MARKETS-1, DOB-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."sign_up_rule_of"("message" "text") RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
     AS $$
   select case
+    when message like '%age_check_country_closed%' then 'age_check_country'
     when message like '%age rules%' then 'age'
     when message like '%market rules%' then 'market'
     when message like '%username%' or message like '%profiles_handle%' then 'username'
@@ -56183,7 +56625,7 @@ $$;
 ALTER FUNCTION "public"."sign_up_rule_of"("message" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."sign_up_rule_of"("message" "text") IS 'Internal: names the rule behind a sign-up refusal (S1-E2-09).';
+COMMENT ON FUNCTION "public"."sign_up_rule_of"("message" "text") IS 'Internal: names the rule behind a sign-up refusal; age_check_country for GB, AU and BR until Didit (S1-E2-09, DOB-1).';
 
 
 
@@ -69490,7 +69932,7 @@ CREATE TABLE IF NOT EXISTS "public"."profile_staff_changes" (
     "after_value" "text",
     "created_at" timestamp with time zone DEFAULT "clock_timestamp"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    CONSTRAINT "profile_staff_changes_detail_is_known" CHECK (("detail" = ANY (ARRAY['handle'::"text", 'pen_name'::"text", 'bio'::"text", 'avatar'::"text", 'country'::"text", 'locale'::"text"]))),
+    CONSTRAINT "profile_staff_changes_detail_is_known" CHECK (("detail" = ANY (ARRAY['handle'::"text", 'pen_name'::"text", 'bio'::"text", 'avatar'::"text", 'country'::"text", 'locale'::"text", 'birth_date'::"text"]))),
     CONSTRAINT "profile_staff_changes_reason_is_written" CHECK ((("btrim"("reason_text") <> ''::"text") AND ("char_length"("reason_text") <= 1000)))
 );
 
@@ -75174,6 +75616,10 @@ CREATE OR REPLACE TRIGGER "picture_checks_set_updated_at" BEFORE UPDATE ON "publ
 
 
 CREATE OR REPLACE TRIGGER "profile_staff_changes_set_updated_at" BEFORE UPDATE ON "public"."profile_staff_changes" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "profiles_birth_date_sets_year" BEFORE INSERT OR UPDATE OF "birth_date" ON "public"."profiles" FOR EACH ROW EXECUTE FUNCTION "public"."keep_birth_year_with_birth_date"();
 
 
 
@@ -81812,6 +82258,11 @@ GRANT ALL ON FUNCTION "public"."admin_set_ai_undisclosed_label"("target_story_id
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_set_birth_date"("target_user_id" "uuid", "new_birth_date" "date", "reason_given" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_set_birth_date"("target_user_id" "uuid", "new_birth_date" "date", "reason_given" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_set_birthday"("target_user_id" "uuid", "reason_given" "text", "wanted_month" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_set_birthday"("target_user_id" "uuid", "reason_given" "text", "wanted_month" integer) TO "authenticated";
 
@@ -82282,6 +82733,12 @@ GRANT ALL ON FUNCTION "public"."age_rule_outcome"("birth_year" integer, "birth_m
 
 
 
+REVOKE ALL ON FUNCTION "public"."age_rule_outcome_for_age"("age" integer, "country_code" "text", "region_code" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."age_rule_outcome_for_age"("age" integer, "country_code" "text", "region_code" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."age_rule_outcome_for_age"("age" integer, "country_code" "text", "region_code" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."ages_allow_messages"("first_person" "public"."profiles", "second_person" "public"."profiles") FROM PUBLIC;
 
 
@@ -82496,6 +82953,10 @@ REVOKE ALL ON FUNCTION "public"."best_edition_id"("first_edition_id" "uuid", "wa
 
 
 REVOKE ALL ON FUNCTION "public"."bio_for_caller"("person" "public"."profiles") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."birth_date_problem"("typed_date" "date") FROM PUBLIC;
 
 
 
@@ -83310,6 +83771,10 @@ REVOKE ALL ON FUNCTION "public"."close_unused_accounts"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."closed_market_age_outcome"("country_code" "text", "birth_year" integer, "birth_month" integer, "region_code" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."closed_market_age_outcome_for_age"("country_code" "text", "age" integer, "region_code" "text") FROM PUBLIC;
 
 
 
@@ -84559,6 +85024,12 @@ REVOKE ALL ON FUNCTION "public"."is_account_closed_email"("queued" "public"."ema
 
 
 
+REVOKE ALL ON FUNCTION "public"."is_age_check_country_closed"("country_code" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."is_age_check_country_closed"("country_code" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."is_age_check_country_closed"("country_code" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."is_blocked_with"("other_user_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."is_blocked_with"("other_user_id" "uuid") TO "authenticated";
 
@@ -84733,6 +85204,10 @@ REVOKE ALL ON FUNCTION "public"."join_waitlist_at_sign_up"("new_user_id" "uuid",
 
 
 REVOKE ALL ON FUNCTION "public"."jsonb_values_text"("document" "jsonb") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."keep_birth_year_with_birth_date"() FROM PUBLIC;
 
 
 
@@ -85361,6 +85836,11 @@ GRANT ALL ON FUNCTION "public"."my_embeds"("embed_ids" "uuid"[]) TO "authenticat
 
 
 
+REVOKE ALL ON FUNCTION "public"."my_finish_account"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_finish_account"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."my_followers"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_followers"() TO "authenticated";
 
@@ -85925,6 +86405,14 @@ GRANT ALL ON FUNCTION "public"."parental_spotlight_request"("token" "text") TO "
 REVOKE ALL ON FUNCTION "public"."passage_discussion_allowed"("story_slug" "text", "chapter_code" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."passage_discussion_allowed"("story_slug" "text", "chapter_code" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."passage_discussion_allowed"("story_slug" "text", "chapter_code" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."person_age"("birth_date" "date", "birth_year" integer, "birth_month" integer, "on_date" "date") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."person_age_band"("birth_date" "date", "birth_year" integer, "birth_month" integer, "check_result" "public"."age_check_result", "on_date" "date") FROM PUBLIC;
 
 
 
@@ -87483,6 +87971,11 @@ GRANT ALL ON FUNCTION "public"."set_my_bio"("new_bio" "text") TO "authenticated"
 
 
 
+REVOKE ALL ON FUNCTION "public"."set_my_birth_date"("new_birth_date" "date") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_my_birth_date"("new_birth_date" "date") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."set_my_birthday"("wanted_month" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_my_birthday"("wanted_month" integer) TO "authenticated";
 
@@ -87720,9 +88213,23 @@ REVOKE ALL ON FUNCTION "public"."sign_out_everywhere"("target_user_id" "uuid") F
 
 
 
+REVOKE ALL ON FUNCTION "public"."sign_up_age"("sign_up_data" "jsonb") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."sign_up_age_outcome"("birth_year" integer, "birth_month" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."sign_up_age_outcome"("birth_year" integer, "birth_month" integer) TO "anon";
 GRANT ALL ON FUNCTION "public"."sign_up_age_outcome"("birth_year" integer, "birth_month" integer) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."sign_up_age_outcome_for_age"("age" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."sign_up_age_outcome_for_age"("age" integer) TO "anon";
+GRANT ALL ON FUNCTION "public"."sign_up_age_outcome_for_age"("age" integer) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."sign_up_birth_date"("sign_up_data" "jsonb") FROM PUBLIC;
 
 
 
@@ -87740,6 +88247,12 @@ REVOKE ALL ON FUNCTION "public"."sign_up_handle"("sign_up_data" "jsonb") FROM PU
 
 GRANT ALL ON FUNCTION "public"."sign_up_market_outcome"("country_code" "text", "birth_year" integer, "birth_month" integer, "region_code" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."sign_up_market_outcome"("country_code" "text", "birth_year" integer, "birth_month" integer, "region_code" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."sign_up_market_outcome_for_age"("country_code" "text", "age" integer, "region_code" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."sign_up_market_outcome_for_age"("country_code" "text", "age" integer, "region_code" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."sign_up_market_outcome_for_age"("country_code" "text", "age" integer, "region_code" "text") TO "authenticated";
 
 
 

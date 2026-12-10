@@ -315,7 +315,7 @@ Five tables exist, each with row-level security and only read policies; every wr
 
 | Table | Holds | Who can read it |
 | --- | --- | --- |
-| `profiles` | one row per account: the user ID, year of birth (and month when needed), the age check result, and the interface language (`locale`, S1-E1-04; changed only through `set_my_locale()`) | the account's owner only |
+| `profiles` | one row per account: the user ID, the date of birth (`birth_date`, DOB-1) with the year and month kept in step, the age check result, and the interface language (`locale`, S1-E1-04; changed only through `set_my_locale()`) | the account's owner only |
 | `staff_roles` | which staff role each team member holds | the person themselves; owner and admin see all |
 | `feature_flags`, `settings` | switches and values (`adults_only` on; `invite_only` and `waitlist` off since OPEN-SIGNUP, Robert, 2 Dec 2026, so anyone may sign up without a code) | anyone, for rows marked public; owner and admin see all |
 | `audit_log` | every staff action, written only by `log_staff_action()`; nobody can change or delete a row | owner and admin |
@@ -862,6 +862,26 @@ Tests: `e2e/email-change.spec.ts`, `src/features/account/api/emailAddress.test.t
 staff: /staff/users/<id> → AccountActions "Correct birthday" → admin_set_birthday()
   owner, admin and moderator only, with a reason; before and after go to the audit log
 the year of birth from sign-up never changes (trigger profiles_birth_year_never_changes)
+```
+
+The full date of birth (DOB-1, part a; the screens come in part b). Dormant until the
+`date_of_birth_rules` flag is switched on with the new look:
+
+```
+sign-up → create_profile_from_sign_up() → sign_up_age(data)
+  │  'birth_date' → sign_up_birth_date() (a real past day from 1900) → age_on()
+  │  else, while the flag is off, the year (and month) as before
+  │  → sign_up_age_outcome_for_age() → is_age_check_country_closed(country)
+  │     (age_check_countries GB, AU, BR, closed until didit_live; refusal named age_check_country)
+  │  → sign_up_market_outcome_for_age() → profiles.birth_date
+  ▼  trigger profiles_birth_date_sets_year → keep_birth_year_with_birth_date():
+     copies year and month, refuses a future day or another year than the one given at sign-up
+account_state(): step 4c birth_date_missing (flag on, no date) → reads only
+  /finish-account (board H17) → my_finish_account() → set_my_birth_date(date): once
+staff: admin_set_birth_date(user, date, reason): day and month only; the audit log keeps the dates,
+  profile_staff_changes and the member's notice keep none
+ages: person_age() / person_age_band() read birth_date when there is one, else the year and month;
+  age_band(), age_band_of(), needs_country_consent() and account_state() use them. Tests: 486.
 ```
 
 The greeting (S1-E2-13, S1-E5-12; on Home's heading since NEWLOOK-4, because board A04 draws none on Read):
