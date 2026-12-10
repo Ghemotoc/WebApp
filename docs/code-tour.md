@@ -3435,6 +3435,13 @@ story_hidden_here()       stories.hidden_in_countries holds that country; never 
 - The database: `plan_areas()` picks the areas, `chapter_line_count()` counts a poem's lines, `story_plans.target_unit`, `poem_kind` and `added_areas` hold the choices; `make_story_plan()` and `make_bible_sections()` give a new book of poems 30 poems, three parts and five Notes sections.
 - Tests: `supabase/tests/database/485-newlook-8a2-poetry-plan.test.sql`, `src/features/atlas/lib/planRowFacts.test.ts`.
 
+## The Inbox (NEWLOOK-9a)
+
+- `/inbox` (`src/features/inbox/components/InboxPage.tsx`) puts chats, message requests and notifications in one list beside a bordered panel (boards E11 to E13). Nothing new is stored: `hooks/useInbox.ts` reads the same `useConversations()` and `useNotifications()` that Messages and Notifications read, and `lib/inboxItems.ts` merges them newest first and counts them for the four filter buttons.
+- The address carries the view: `?show=messages|notes|requests` picks the filter, `&chat=<username>` opens a chat in the panel (`InboxChatPanel`, which reuses Messages' `ChatBottom`, so `conversation_with()` still decides whether the field, a request's buttons or the line saying why shows), `&note=<id>` opens a note on a chapter (`InboxNotePanel`, whose reply goes through `post_comment()` with `reply_to`, into the chapter's notes).
+- A request is answered on its row (`hooks/useRequestAnswer.ts`): Accept, or Decline (the database's delete; the sender isn't told); Block opens Messages' `ChatBlockDialog`.
+- Part 2 moves the top bar, /notifications and /messages onto the Inbox (docs/board-fixes.md).
+
 ## Story stats (PREMIUM-4)
 
 - Where it starts: "See all stats" on an open story row on Writing (`WriterStoryRow`, board D01) opens `/write/stats/<story>`; `/write/stats` (every story) stays reachable from Story stats itself; both are `src/features/story-stats/components/StoryStatsPage.tsx` (boards D22 premium, D23 free).
