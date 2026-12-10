@@ -915,9 +915,8 @@
   "search": {
     "label": "Caută în această poveste",
     "placeholder": "Caută în poveste",
-    "button": "Caută",
     "documentTitle": "Caută „{{query}}”: Story Atlas",
-    "heading": "Căutare",
+    "heading": "Caută în această poveste",
     "tooShort_one": "Scrie cel puțin {{count}} literă ca să cauți.",
     "tooShort_few": "Scrie cel puțin {{count}} litere ca să cauți.",
     "tooShort_other": "Scrie cel puțin {{count}} de litere ca să cauți.",
@@ -927,27 +926,26 @@
     "count_other": "{{count}} de rezultate pentru „{{query}}”",
     "failed": "N-am putut căuta în poveste. Verifică conexiunea și încearcă din nou.",
     "kinds": {
-      "character_one": "Personaje ({{count}})",
-      "character_few": "Personaje ({{count}})",
-      "character_other": "Personaje ({{count}})",
-      "entry_one": "Intrări din lumea poveștii ({{count}})",
-      "entry_few": "Intrări din lumea poveștii ({{count}})",
-      "entry_other": "Intrări din lumea poveștii ({{count}})",
-      "chapter_one": "Capitole ({{count}})",
-      "chapter_few": "Capitole ({{count}})",
-      "chapter_other": "Capitole ({{count}})",
-      "scene_one": "Scene ({{count}})",
-      "scene_few": "Scene ({{count}})",
-      "scene_other": "Scene ({{count}})",
-      "idea_one": "Întrebări și idei ({{count}})",
-      "idea_few": "Întrebări și idei ({{count}})",
-      "idea_other": "Întrebări și idei ({{count}})",
-      "event_one": "Evenimente din cronologie ({{count}})",
-      "event_few": "Evenimente din cronologie ({{count}})",
-      "event_other": "Evenimente din cronologie ({{count}})",
-      "marketing_one": "Note de marketing ({{count}})",
-      "marketing_few": "Note de marketing ({{count}})",
-      "marketing_other": "Note de marketing ({{count}})"
+      "character": "Personaje",
+      "entry": "Intrări din lumea poveștii",
+      "chapter": "Capitole",
+      "scene": "Scene",
+      "idea": "Întrebări și idei",
+      "event": "Evenimente din cronologie",
+      "marketing": "Note de marketing"
+    },
+    "side": {
+      "heading": "Caută în",
+      "legend": "Părți din plan",
+      "parts": {
+        "characters": "Personaje",
+        "world": "Lumea poveștii",
+        "chapters": "Capitole",
+        "ideas": "Întrebări și idei",
+        "timeline": "Cronologie",
+        "marketing": "Marketing"
+      },
+      "noneTicked": "Bifează o parte din plan ca să-i vezi rezultatele."
     }
   },
   "links": {

@@ -70,7 +70,7 @@ export function AtlasFrame({
   const hasAside = aside !== undefined;
   return (
     <div className="tmc-rise min-h-dvh bg-editor-page pb-8">
-      <AtlasTopBar slug={slug} writeAddress={writeAddress} section={section} />
+      <AtlasTopBar slug={slug} writeAddress={writeAddress} />
       <div
         className={cn(
           'grid min-w-0 items-start gap-6 px-4 pt-5 min-[640px]:px-6 min-[1024px]:grid-cols-[240px_minmax(0,1fr)] min-[1024px]:gap-8 min-[1024px]:px-8',

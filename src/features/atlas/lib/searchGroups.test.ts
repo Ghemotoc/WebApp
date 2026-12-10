@@ -1,11 +1,12 @@
 /**
- * Tests for lib/searchGroups.ts: search results grouped by type (story S1-E17-30).
+ * Tests for lib/searchGroups.ts: search results grouped by type (story S1-E17-30) and narrowed
+ * by the parts of the plan ticked in "Search in" (NEWLOOK-8b, board E34).
  */
 import { describe, expect, it } from 'vitest';
 
 import type { SearchResult } from '../api/search';
 
-import { groupSearchResults } from './searchGroups';
+import { groupSearchResults, resultsInParts, searchParts } from './searchGroups';
 
 /** A result of a kind with a title. */
 const result = (kind: SearchResult['kind'], title: string): SearchResult => ({
@@ -33,5 +34,29 @@ describe('groupSearchResults', () => {
 
   it('gives no groups for no results', () => {
     expect(groupSearchResults([])).toEqual([]);
+  });
+});
+
+describe('resultsInParts', () => {
+  const every = [
+    result('character', 'Ana'),
+    result('chapter', 'Focul'),
+    result('scene', 'Pe stâncă'),
+    result('marketing', 'Blurb'),
+  ];
+
+  it('keeps every result while every part is ticked', () => {
+    expect(resultsInParts(every, searchParts)).toEqual(every);
+  });
+
+  it('keeps a chapter’s scenes with Chapters', () => {
+    expect(resultsInParts(every, ['chapters']).map((each) => each.title)).toEqual([
+      'Focul',
+      'Pe stâncă',
+    ]);
+  });
+
+  it('keeps nothing when no part is ticked', () => {
+    expect(resultsInParts(every, [])).toEqual([]);
   });
 });

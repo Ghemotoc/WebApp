@@ -915,9 +915,8 @@
   "search": {
     "label": "Search this story",
     "placeholder": "Search this story",
-    "button": "Search",
     "documentTitle": "Search “{{query}}”: Story Atlas",
-    "heading": "Search",
+    "heading": "Search this story",
     "tooShort_one": "Type at least {{count}} letter to search.",
     "tooShort_few": "Type at least {{count}} letters to search.",
     "tooShort_other": "Type at least {{count}} letters to search.",
@@ -927,27 +926,26 @@
     "count_other": "{{count}} results for “{{query}}”",
     "failed": "We couldn’t search the story. Check your connection and try again.",
     "kinds": {
-      "character_one": "Characters ({{count}})",
-      "character_few": "Characters ({{count}})",
-      "character_other": "Characters ({{count}})",
-      "entry_one": "Story world entries ({{count}})",
-      "entry_few": "Story world entries ({{count}})",
-      "entry_other": "Story world entries ({{count}})",
-      "chapter_one": "Chapters ({{count}})",
-      "chapter_few": "Chapters ({{count}})",
-      "chapter_other": "Chapters ({{count}})",
-      "scene_one": "Scenes ({{count}})",
-      "scene_few": "Scenes ({{count}})",
-      "scene_other": "Scenes ({{count}})",
-      "idea_one": "Questions and ideas ({{count}})",
-      "idea_few": "Questions and ideas ({{count}})",
-      "idea_other": "Questions and ideas ({{count}})",
-      "event_one": "Timeline events ({{count}})",
-      "event_few": "Timeline events ({{count}})",
-      "event_other": "Timeline events ({{count}})",
-      "marketing_one": "Marketing notes ({{count}})",
-      "marketing_few": "Marketing notes ({{count}})",
-      "marketing_other": "Marketing notes ({{count}})"
+      "character": "Characters",
+      "entry": "Story world entries",
+      "chapter": "Chapters",
+      "scene": "Scenes",
+      "idea": "Questions and ideas",
+      "event": "Timeline events",
+      "marketing": "Marketing notes"
+    },
+    "side": {
+      "heading": "Search in",
+      "legend": "Parts of the plan",
+      "parts": {
+        "characters": "Characters",
+        "world": "Story world",
+        "chapters": "Chapters",
+        "ideas": "Questions and ideas",
+        "timeline": "Timeline",
+        "marketing": "Marketing"
+      },
+      "noneTicked": "Tick a part of the plan to see its results."
     }
   },
   "links": {
