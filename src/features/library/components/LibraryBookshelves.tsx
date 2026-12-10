@@ -19,6 +19,7 @@ import { Link, useNavigate } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
+import { FactTip } from '@/components/ui/FactTip';
 import { Notice } from '@/components/ui/Notice';
 
 import type { CardPlace } from '../api/library';
@@ -102,13 +103,13 @@ function BookshelvesLine({ shelfCount }: { shelfCount: number }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <p className="m-0 max-w-none type-meta text-ink-muted">
-          {t('lists.shelvesLine', {
-            filled: shelfCount,
-            shelves: limits.shelves,
-            books: limits.books,
-          })}
-        </p>
+        {/* "3 of 3 bookshelves" with the plan and privacy in the i (canvas Version 41, C01). */}
+        <FactTip
+          className="text-ink-muted"
+          fact={t('lists.shelvesCount', { filled: shelfCount, shelves: limits.shelves })}
+          text={t('lists.shelvesTip', { shelves: limits.shelves, books: limits.books })}
+          buttonLabel={t('lists.shelvesTipLabel')}
+        />
         {hasRoom && !isAdding && (
           <NewBookshelfButton label={t('lists.new.button')} onAdd={() => setIsAdding(true)} />
         )}

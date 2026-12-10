@@ -77,6 +77,8 @@
     "rating": "Clasificare",
     "anyRating": "Orice clasificare",
     "ratingHint": "Clasificările peste vârsta ta nu apar.",
+    "ratingHiddenFact": "Ascunse după vârstă",
+    "ratingHiddenTipLabel": "Despre clasificările ascunse",
     "length": "Lungime",
     "anyLength": "Orice lungime",
     "lengths": {

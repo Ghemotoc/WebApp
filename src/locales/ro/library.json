@@ -99,7 +99,9 @@
     "heading": "Zile de citit",
     "offBody": "Numără zilele în care citești și pune-ți o țintă zilnică. Doar tu o vezi.",
     "turnOn": "Pornește",
-    "privateNote": "Doar tu vezi asta. Păstrăm minutele din fiecare zi, timp de două săptămâni.",
+    "privateFact": "Privat",
+    "privateTip": "Nimeni altcineva nu vede zilele de citit. Păstrăm minutele din fiecare zi, timp de două săptămâni.",
+    "privateTipLabel": "Despre zilele de citit",
     "target": "Ținta zilnică, în minute",
     "remindMe": "Amintește-mi dacă n-am atins-o",
     "reminderTime": "Ora",
@@ -165,7 +167,7 @@
       "close": "Închide",
       "rowOn": "{{count}} · povestea e pe el",
       "inHistory": "Povestea e deja în Istoric. Rafturile sunt în plus.",
-      "limitLine": "{{filled}} din {{shelves}} rafturi · membrii gratuiți păstrează {{shelves}} rafturi a câte {{books}} cărți. Până la 18 ani, doar tu vezi un raft."
+      "limitTip": "Planul gratuit păstrează {{shelves}} rafturi de câte {{books}} cărți. Un raft e privat."
     },
     "errors": {
       "nameLength": "Numele unui raft are între 1 și 60 de caractere.",
@@ -212,7 +214,9 @@
     "renameLabel": "Redenumește raftul: {{name}}",
     "emptyPlace": "Loc gol: găsește povești pentru {{name}}",
     "slotEmpty": "Gol",
-    "shelvesLine": "{{filled}} din {{shelves}} rafturi · membrii gratuiți păstrează {{shelves}} rafturi de câte {{books}} cărți. Un raft rămâne privat până îl faci public."
+    "shelvesCount": "{{filled}} din {{shelves}} rafturi",
+    "shelvesTip": "Planul gratuit păstrează {{shelves}} rafturi de câte {{books}} cărți. Un raft rămâne privat până îl faci public.",
+    "shelvesTipLabel": "Despre rafturi"
   },
   "offline": {
     "heading": "Descărcate pentru citit offline",

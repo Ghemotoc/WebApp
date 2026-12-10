@@ -13,7 +13,8 @@
  * Where it opens: under the row that holds the button, from the row's left edge; that row needs
  * the class `relative`.
  * Who uses it: YearOfBirthField and MonthOfBirthField (src/features/auth/components/) and
- * PictureRulesNote (src/features/pictures/components/), on every picture upload.
+ * PictureRulesNote (src/features/pictures/components/), on every picture upload, and FactTip
+ * (the 24 px "i" after a short fact, canvas Version 41).
  */
 import { useState, type KeyboardEvent } from 'react';
 
@@ -30,6 +31,12 @@ export interface InfoTooltipProps {
    * reaches 28 px (rule 9). Left out, the 32 px button beside a field.
    */
   isSmall?: boolean;
+  /**
+   * The 24 px "i" after a short fact (NEWLOOK canvas Version 41, kit `.hjtip` and `.itipbox`): a
+   * light box (the box surface with its line) opens under it instead of the dark tooltip. Used
+   * through FactTip.
+   */
+  isFact?: boolean;
 }
 
 /** The 32 px "i" beside a field. */
@@ -40,12 +47,36 @@ const buttonClassName =
 const smallButtonClassName =
   "relative inline-flex size-5 items-center justify-center rounded-full border border-control-border bg-field font-body type-kicker font-semibold text-ink-heading after:absolute after:-inset-1 after:content-['']";
 
+/** The 24 px "i" after a short fact (kit .hjtip: 1 px control edge, 12 px Inter 600). */
+const factButtonClassName =
+  'ml-2 inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-control-border bg-field font-body type-kicker font-semibold text-ink';
+
+/** The dark tooltip beside a field or in a fact box. */
+const darkBoxClassName =
+  'absolute top-full left-0 z-20 w-[260px] max-w-[calc(100vw-48px)] rounded-card bg-ink px-4 py-3 type-meta leading-normal font-normal text-on-primary shadow-popover';
+
+/** The light box after a fact (kit .itipbox: the box surface, 12 px corners, 300 px at most). */
+const factBoxClassName =
+  'absolute top-full left-0 z-20 mt-2 w-max max-w-[min(300px,calc(100vw-48px))] rounded-field border border-border bg-surface px-4 py-3 type-meta font-normal text-ink normal-case tracking-normal shadow-popover';
+
+/** Picks the button's classes for the three looks. */
+function buttonClassFor(isSmall: boolean, isFact: boolean): string {
+  if (isFact) return factButtonClassName;
+  return isSmall ? smallButtonClassName : buttonClassName;
+}
+
 /**
  * Renders the button and its tooltip.
  *
  * @returns the "i" button with the tooltip under it when open
  */
-export function InfoTooltip({ tooltipId, buttonLabel, text, isSmall = false }: InfoTooltipProps) {
+export function InfoTooltip({
+  tooltipId,
+  buttonLabel,
+  text,
+  isSmall = false,
+  isFact = false,
+}: InfoTooltipProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   /**
@@ -63,10 +94,12 @@ export function InfoTooltip({ tooltipId, buttonLabel, text, isSmall = false }: I
   return (
     // No positioning here: the tooltip opens under the row that holds the button (which must be
     // `relative`), lined up with the field, so it never runs off a 390 px screen.
-    <span className="inline-flex">
+    // A fact's tip opens under its own "i" (the wrapper is the anchor), as the kit's .itip does.
+    <span className={isFact ? 'relative inline-flex' : 'inline-flex'}>
       <button
         type="button"
         aria-label={buttonLabel}
+        aria-describedby={isFact ? tooltipId : undefined}
         aria-expanded={isOpen}
         onMouseEnter={() => setIsOpen(true)}
         onMouseLeave={() => setIsOpen(false)}
@@ -74,7 +107,7 @@ export function InfoTooltip({ tooltipId, buttonLabel, text, isSmall = false }: I
         onBlur={() => setIsOpen(false)}
         onKeyDown={handleKeyDown}
         onClick={() => setIsOpen((current) => !current)}
-        className={isSmall ? smallButtonClassName : buttonClassName}
+        className={buttonClassFor(isSmall, isFact)}
       >
         i
       </button>
@@ -87,7 +120,7 @@ export function InfoTooltip({ tooltipId, buttonLabel, text, isSmall = false }: I
         hidden={!isOpen}
         onMouseEnter={() => setIsOpen(true)}
         onMouseLeave={() => setIsOpen(false)}
-        className="absolute top-full left-0 z-20 w-[260px] max-w-[calc(100vw-48px)] rounded-card bg-ink px-4 py-3 type-meta leading-normal font-normal text-on-primary shadow-popover"
+        className={isFact ? factBoxClassName : darkBoxClassName}
       >
         {text}
       </span>

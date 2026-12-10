@@ -21,6 +21,7 @@ import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 
 import { CompactSegments } from '@/components/ui/CompactSegments';
+import { FactTip } from '@/components/ui/FactTip';
 
 import type { DashboardChanges, DashboardPeriod, WriterDashboard } from '../api/dashboard';
 import { formatShownCount } from '../lib/dashboardNumbers';
@@ -158,7 +159,13 @@ export function DashboardTotals({ dashboard, period, onPeriodChange }: Dashboard
           <FigureItem key={figure.label} figure={figure} />
         ))}
       </ul>
-      <p className="m-0 max-w-none type-meta text-on-card">{t('dashboard.totals.privacyLine')}</p>
+      {/* "Totals only" with the why in the i (canvas Version 41, board D01). */}
+      <FactTip
+        className="text-on-card"
+        fact={t('dashboard.totals.privacyFact')}
+        text={t('dashboard.totals.privacyLine')}
+        buttonLabel={t('dashboard.totals.privacyTipLabel')}
+      />
     </section>
   );
 }

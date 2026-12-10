@@ -12,8 +12,8 @@
  * BOOKS-A06, BOOKS-A09). A sponsored category says "Sponsored by" under its heading (bundle SPONSORS-b3;
  * S1-E12-02 criterion 3), with or without a band.
  * Under the title, the lead (board A05, NEWLOOK-4b): the list's own sentence, or the line staff
- * wrote for the genre or tag (useListPageLine; BOOKS-A06, BOOKS-A09), then "4,812 stories." and
- * "Ratings above the reader's age never show." The breadcrumb is board A05's: muted 13 px words
+ * wrote for the genre or tag (useListPageLine; BOOKS-A06, BOOKS-A09), then "4,812 stories." (the
+ * rating rule moved to "Hidden by age" in the filters, canvas Version 41). The breadcrumb is board A05's: muted 13 px words
  * with a chevron.
  * Who uses it: StoryListPage. What it calls: useListPageBackground, useListPageLine,
  * TopicFollowBar and SponsoredByLine.
@@ -74,8 +74,8 @@ function ListBreadcrumb({ title }: { title: string }) {
 }
 
 /**
- * The lead under the title (board A05's `.lead`, Inter 18/30): what the list holds, how many
- * stories it has and that ratings above the reader's age never show (rule 18).
+ * The lead under the title (board A05's `.lead`, Inter 18/30): what the list holds and how many
+ * stories it has. Rule 18's sentence sits in the filters' "Hidden by age" tip since Version 41.
  *
  * @param props - the list, its words and its total
  * @returns the paragraph
@@ -94,9 +94,8 @@ function ListLead({ request, heading, total }: StoryListHeaderProps) {
       )}
       {pageLine === null && heading.lead !== null && <>{heading.lead} </>}
       <span aria-live="polite">
-        {total === null ? '' : `${t('seeAll.countSentence', { count: total, formatted })} `}
+        {total === null ? '' : t('seeAll.countSentence', { count: total, formatted })}
       </span>
-      {t('seeAll.ratingSentence')}
     </p>
   );
 }

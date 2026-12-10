@@ -135,6 +135,9 @@ test.describe('The writer dashboard', () => {
     await expect(tileValue(page, 'Reads')).toContainText('12');
     await expect(tileValue(page, 'Likes')).toContainText('fewer than 5');
     await expect(tileValue(page, 'Notes')).toContainText('fewer than 5');
+    // "Totals only" on the card, the why in its i (canvas Version 41).
+    await expect(page.getByText('Totals only', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'About totals only' }).hover();
     await expect(page.getByText(/^Writers never see who read\./)).toBeVisible();
     await page.context().close();
   });
