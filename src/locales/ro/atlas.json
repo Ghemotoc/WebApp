@@ -17,14 +17,9 @@
   },
   "home": {
     "heading": "Atlasul poveștii",
-    "lead": "Personaje, locuri, legături și ordinea lucrurilor, ținute lângă fiecare poveste.",
+    "lead": "Personaje, locuri, legături și ordinea lucrurilor, ținute lângă fiecare poveste. Doar scriitorul vede un plan, până când o parte e arătată cititorilor.",
     "privateNote": "Doar tu vezi un plan, dacă nu alegi ce văd cititorii.",
     "loadFailed": "Planurile nu s-au încărcat. Verifică conexiunea și încearcă din nou.",
-    "count_one": "{{count}} poveste",
-    "count_few": "{{count}} povești",
-    "count_other": "{{count}} de povești",
-    "order": "Cele modificate cel mai recent sunt primele.",
-    "listLabel": "Povești cu plan",
     "wordsOnly_one": "{{formatted}} cuvânt",
     "wordsOnly_few": "{{formatted}} cuvinte",
     "wordsOnly_other": "{{formatted}} de cuvinte",
@@ -38,7 +33,18 @@
     "essaysOut_one": "{{count}} eseu publicat",
     "essaysOut_few": "{{count}} eseuri publicate",
     "essaysOut_other": "{{count}} de eseuri publicate",
-    "notPublished": "nepublicată"
+    "notPublished": "nepublicată",
+    "writing": "Scrieri",
+    "shelf": {
+      "inProgress": "În lucru",
+      "finished": "Terminate",
+      "onHold": "În pauză"
+    },
+    "shelfCount_one": "{{count}} plan",
+    "shelfCount_few": "{{count}} planuri",
+    "shelfCount_other": "{{count}} de planuri",
+    "newestFirst": "cele modificate recent primele",
+    "onHoldNote": "Un plan în pauză păstrează tot. Schimbă stadiul scrisului în „Pe scurt” ca să-l reiei."
   },
   "signedOut": "Intră în cont ca să plănuiești povești.",
   "notFound": "Nu am găsit povestea în cont. Poate a fost ștearsă.",

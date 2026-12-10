@@ -11,20 +11,15 @@
     "storyPage": "Story page"
   },
   "empty": {
-    "title": "Plan a first story",
+    "title": "Plan your first story",
     "description": "Story Atlas keeps each story’s plan beside its chapters: what it’s about, how long it should be and where you are with it. Only you see it.",
     "action": "New story"
   },
   "home": {
     "heading": "Story Atlas",
-    "lead": "Characters, places, connections and the order of things, kept beside each story.",
+    "lead": "Characters, places, connections and the order of things, kept beside each story. Only the writer sees a plan, until an area is shared with readers.",
     "privateNote": "Only you can see a plan, unless you choose what readers see.",
     "loadFailed": "The plans didn’t load. Check the connection and try again.",
-    "count_one": "{{count}} story",
-    "count_few": "{{count}} stories",
-    "count_other": "{{count}} stories",
-    "order": "Most recently edited first.",
-    "listLabel": "Stories with a plan",
     "wordsOnly_one": "{{formatted}} word",
     "wordsOnly_few": "{{formatted}} words",
     "wordsOnly_other": "{{formatted}} words",
@@ -38,7 +33,18 @@
     "essaysOut_one": "{{count}} essay out",
     "essaysOut_few": "{{count}} essays out",
     "essaysOut_other": "{{count}} essays out",
-    "notPublished": "not published"
+    "notPublished": "not published",
+    "writing": "Writing",
+    "shelf": {
+      "inProgress": "In progress",
+      "finished": "Finished",
+      "onHold": "On hold"
+    },
+    "shelfCount_one": "{{count}} plan",
+    "shelfCount_few": "{{count}} plans",
+    "shelfCount_other": "{{count}} plans",
+    "newestFirst": "newest edit first",
+    "onHoldNote": "A plan on hold keeps everything. Change its writing status on At a glance to bring it back."
   },
   "signedOut": "Sign in to plan stories.",
   "notFound": "We couldn’t find that story on this account. It may have been deleted.",
