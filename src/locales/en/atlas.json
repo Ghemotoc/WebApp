@@ -849,11 +849,11 @@
       "launch_notes": "Launch notes"
     },
     "hints": {
-      "back_cover_blurb": "What a reader turning the book over would read.",
-      "comparable_titles": "Books or stories like yours.",
+      "back_cover_blurb": "What a reader turning the book over would read. {{countText}} of {{max}} characters.",
+      "comparable_titles": "Books or stories like this one.",
       "hooks_keywords": "What makes it stand out, and the words a reader might search for.",
       "query_pitch": "The pitch you’d send to an agent or a publisher.",
-      "launch_notes": "Dates, places to share it, who to tell."
+      "launch_notes": "Dates, places to share it and who to tell."
     },
     "details": {
       "add": "Add detail",
@@ -880,22 +880,36 @@
       "toggle": "Back cover",
       "forReadersOf": "For readers of",
       "empty": "Write a logline, a blurb or comparable titles and they’ll show here.",
-      "byline": "{{name}} · {{productName}}"
+      "byline": "{{name}} · {{productName}}",
+      "downloadPng": "Download PNG",
+      "downloadFailed": "We couldn’t draw the back cover. Try again."
     },
     "qr": {
       "heading": "QR code",
-      "hint": "For posters, flyers and bookmarks. People scan it with a phone camera and land on the story.",
+      "hint": "For posters, flyers and bookmarks. A phone camera opens the story.",
       "destination": "Where it takes people",
       "destinations": {
         "story": "The story page",
-        "world": "The story’s world",
-        "profile": "The writer’s profile"
+        "world": "The story world",
+        "profile": "The profile"
       },
       "whoCanOpen": "The link opens for readers who can see that page. Nothing counts the scans.",
       "downloadPng": "Download PNG",
       "downloadSvg": "Download SVG",
       "codeLabel": "QR code for {{path}}",
-      "failed": "We couldn’t make the picture. Try Download SVG."
+      "failed": "We couldn’t make the picture. Try Download SVG.",
+      "whoCanOpenLabel": "Who can open the link"
+    },
+    "placeholders": {
+      "query_pitch": "The pitch to send to an agent or a publisher"
+    },
+    "useOnStoryPage": {
+      "button": "Use on the story page",
+      "hint": "The story page keeps its own blurb until then.",
+      "done": "The blurb is on the story page now.",
+      "empty": "Write the back-cover blurb first.",
+      "tooLong": "The story page takes up to {{count}} characters. Shorten the blurb.",
+      "failed": "We couldn’t copy the blurb. Try again."
     }
   },
   "search": {

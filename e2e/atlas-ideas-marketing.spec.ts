@@ -13,10 +13,13 @@
  * - every marketing note saves by itself, and the logline written on At a glance shows on the
  *   back cover, which the page doesn't ask for again; "Back cover" shows and hides a preview of
  *   the title, logline, blurb and comparable titles as real text (S1-E17-29; story 6.13, E32);
+ * - "Use on the story page" copies the saved blurb to the story in one press, and the blurb box
+ *   counts against the story page's 500 characters (board E32, NEWLOOK-8b);
  * - "Add detail" adds a detail of the writer's own that saves by itself, renames, is found by
  *   search and deletes after a question; the back cover is signed with the pen name (GAPS-2b);
- * - a note reads as a row and the pen opens its fields; the QR code points at the story page,
- *   the story's world (while shared) or the profile, and downloads as PNG and SVG (G10c3);
+ * - a note reads as a row and Edit in its More menu opens its fields; the QR code's radio
+ *   buttons point it at the story page, the story world (while shared) or the profile, and it
+ *   downloads as PNG and SVG (G10c3; board E32);
  * - with a note's field still focused, the page holds still where it rests: the top bar's change
  *   of size at 12 px no longer starts the browser scrolling back and forth (index.css, .top-bar);
  * - both pages pass axe, don't scroll sideways and draw no doodle at 390, 768 and
@@ -305,6 +308,24 @@ test.describe('Story Atlas questions and ideas, and marketing (S1-E17-27 to S1-E
     await page.context().close();
   });
 
+  test('"Use on the story page" copies the saved back-cover blurb to the story in one press', async ({
+    browser,
+  }) => {
+    const page = await openAs(browser, 'adult_writer', marketingAddress);
+    // The blurb box counts against the story page's 500 characters (board E32).
+    await expect(
+      page.getByRole('textbox', { name: 'Back-cover blurb' }),
+    ).toHaveAccessibleDescription(/37 of 500 characters\./);
+    const button = page.getByRole('button', { name: 'Use on the story page' });
+    await expect(page.getByText('The story page keeps its own blurb until then.')).toBeVisible();
+    await button.click();
+    await expect(page.getByText('The blurb is on the story page now.')).toBeVisible();
+    await expect
+      .poll(() => runSql(`select blurb from public.stories where slug = '${slug}'`))
+      .toBe('A dark lighthouse and a quiet island.');
+    await page.context().close();
+  });
+
   test('a writer adds a marketing detail, fills it in, renames it, finds it by search and deletes it (GAPS-2b)', async ({
     browser,
   }) => {
@@ -368,9 +389,10 @@ test.describe('Story Atlas questions and ideas, and marketing (S1-E17-27 to S1-E
     await expect(card.getByRole('img', { name: `QR code for /s/${slug}` })).toBeVisible();
     await expect(address).toHaveText(new RegExp(`^[^/]+/s/${slug}$`));
     // The story's world is offered only while it is shared; the profile always is.
-    const where = card.getByLabel('Where it takes people');
-    await expect(where.locator('option')).toHaveText(['The story page', 'The writer’s profile']);
-    await where.selectOption({ label: 'The writer’s profile' });
+    const where = card.getByRole('group', { name: 'Where it takes people' });
+    await expect(where.getByRole('radio')).toHaveCount(2);
+    await expect(where.getByRole('radio', { name: 'The story page' })).toBeChecked();
+    await where.getByRole('radio', { name: 'The profile' }).check();
     await expect(address).toHaveText(/^[^/]+\/u\/adult_writer$/);
     // Both files are made in the browser and named after the story and the place.
     const svg = page.waitForEvent('download');
@@ -385,8 +407,8 @@ test.describe('Story Atlas questions and ideas, and marketing (S1-E17-27 to S1-E
     await page.reload();
     await page
       .getByRole('region', { name: 'QR code' })
-      .getByLabel('Where it takes people')
-      .selectOption({ label: 'The story’s world' });
+      .getByRole('radio', { name: 'The story world' })
+      .check();
     await expect(
       page.getByRole('region', { name: 'QR code' }).getByTestId('atlas-story-qr-address'),
     ).toHaveText(new RegExp(`^[^/]+/s/${slug}/atlas/world$`));

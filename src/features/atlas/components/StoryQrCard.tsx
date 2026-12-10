@@ -3,22 +3,25 @@
  * story 6.13, board E32: "QR code: pick where it goes (the story page; the story's world when it
  * is shared; the profile), then Download PNG or SVG. It works only while the story is published").
  *
- * A section between hairlines, as board E32 draws it: the line saying what it is for, then the
- * code beside its controls: "Where it takes people", the address it holds, who can open it, and
- * the quiet "Download PNG" and "Download SVG" with their icons. The code is drawn in the browser
+ * A white box in the side column, as board E32 draws it (NEWLOOK-8b): the heading, the line
+ * saying what it is for, "Where it takes people" as radio buttons, the code in its own white
+ * frame, the address it holds (who can open it in an "i"), and the small quiet "Download PNG" and
+ * "Download SVG" with their icons. The code is drawn in the browser
  * the moment a place is picked, so there is no separate "Create" step, and nothing is stored or
  * counted (rule 7). The address comes from the brand settings, never a hard-coded domain.
  * Who uses it: MarketingPage. What it calls: lib/storyQr.ts, lib/downloadQr.ts, useMyNames (the
- * username), usePlanVisibility (whether the story's world is shared) and AtlasSection.
+ * username), usePlanVisibility (whether the story's world is shared), FilterRadios and
+ * InfoTooltip.
  */
 import { useMemo, useState } from 'react';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
-import { Select } from '@/components/ui/Select';
+import { InfoTooltip } from '@/components/ui/InfoTooltip';
 import { brand } from '@/config/brand';
 import { useMyNames } from '@/features/account/hooks/useMyNames';
+import { FilterRadios } from '@/features/search/components/FilterRadios';
 import { qrModulesFor, qrPathFor } from '@/features/spaces/lib/qrModules';
 
 import { usePlanVisibility } from '../hooks/usePlanVisibility';
@@ -26,14 +29,13 @@ import { downloadQrPng, downloadQrSvg } from '../lib/downloadQr';
 import {
   qrChoices,
   qrFileName,
+  qrInk,
   qrQuietZone,
   qrSvgFile,
   type QrChoice,
   type QrDestination,
 } from '../lib/storyQr';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
-
-import { AtlasSection } from './AtlasSection';
 
 /** The choices for this story and writer, read from what is already loaded. */
 function useQrChoices(slug: string): QrChoice[] {
@@ -54,18 +56,20 @@ function QrFigure({ address, path }: { address: string; path: string }) {
   }, [address]);
   return (
     // White whatever the theme: scanners need dark squares on a light ground. The quiet zone
-    // is drawn inside the picture, so the box needs no padding of its own.
-    <svg
-      role="img"
-      aria-label={t('marketing.qr.codeLabel', { path })}
-      viewBox={`0 0 ${drawing.size} ${drawing.size}`}
-      shapeRendering="crispEdges"
-      data-testid="atlas-story-qr"
-      className="size-[148px] shrink-0 rounded-field"
-    >
-      <rect width={drawing.size} height={drawing.size} fill="#fff" />
-      <path d={drawing.path} fill="#000" />
-    </svg>
+    // is drawn inside the picture; board E32's frame (.qrw) adds 12 px of white around it.
+    <div className="grid justify-items-center rounded-field border border-border bg-white p-3">
+      <svg
+        role="img"
+        aria-label={t('marketing.qr.codeLabel', { path })}
+        viewBox={`0 0 ${drawing.size} ${drawing.size}`}
+        shapeRendering="crispEdges"
+        data-testid="atlas-story-qr"
+        className="size-42 shrink-0"
+      >
+        <rect width={drawing.size} height={drawing.size} fill="#fff" />
+        <path d={drawing.path} fill={qrInk} />
+      </svg>
+    </div>
   );
 }
 
@@ -90,12 +94,12 @@ function QrDownloads({
   return (
     <>
       <div className="flex flex-wrap items-center gap-2">
-        <Button variant="secondary" onClick={() => void download('png')}>
-          <ActionIcon name="download" size={16} />
+        <Button variant="secondary" size="small" onClick={() => void download('png')}>
+          <ActionIcon name="download" size={18} />
           {t('marketing.qr.downloadPng')}
         </Button>
-        <Button variant="secondary" onClick={() => void download('svg')}>
-          <ActionIcon name="download" size={16} />
+        <Button variant="secondary" size="small" onClick={() => void download('svg')}>
+          <ActionIcon name="download" size={18} />
           {t('marketing.qr.downloadSvg')}
         </Button>
       </div>
@@ -122,41 +126,44 @@ export function StoryQrCard({ slug }: { slug: string }) {
   const address = `${brand.siteUrl}${choice.path}`;
 
   return (
-    <AtlasSection id="atlas-story-qr-heading" heading={t('marketing.qr.heading')}>
-      <p className="m-0 type-meta text-ink-muted">{t('marketing.qr.hint')}</p>
-      <div className="flex flex-wrap items-start gap-6">
-        <QrFigure address={address} path={choice.path} />
-        <div className="flex min-w-0 flex-col gap-3">
-          <Select
-            id="atlas-story-qr-destination"
-            label={t('marketing.qr.destination')}
-            isLabelVisible
-            isLabelAbove
-            options={choices.map((option) => ({
-              value: option.destination,
-              label: t(`marketing.qr.destinations.${option.destination}`),
-            }))}
-            value={choice.destination}
-            onChange={(value) =>
-              setPicked(
-                choices.find((option) => option.destination === value)?.destination ?? 'story',
-              )
-            }
-          />
-          {/* The address the code holds, without "https://", as board E32 writes it. */}
-          <p
-            data-testid="atlas-story-qr-address"
-            className="m-0 type-meta break-all text-ink-muted"
-          >
-            {`${brand.siteDomain}${choice.path}`}
-          </p>
-          <p className="m-0 type-meta text-ink-muted">{t('marketing.qr.whoCanOpen')}</p>
-          <QrDownloads
-            address={address}
-            fileBase={(kind) => qrFileName(slug, choice.destination, kind)}
-          />
-        </div>
+    <section
+      aria-labelledby="atlas-story-qr-heading"
+      className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-editor-paper p-6"
+    >
+      <h2 id="atlas-story-qr-heading" className="m-0 font-heading type-subheading text-ink-heading">
+        {t('marketing.qr.heading')}
+      </h2>
+      {/* Who can open the link sits in the "i" after the line (Robert, 10 Dec 2026: "use the i
+          when possible"), so the address below keeps one line as board E32 draws it. */}
+      <div className="flex items-start gap-2">
+        <p className="m-0 type-meta text-ink-muted">{t('marketing.qr.hint')}</p>
+        <InfoTooltip
+          tooltipId="atlas-story-qr-who"
+          buttonLabel={t('marketing.qr.whoCanOpenLabel')}
+          text={t('marketing.qr.whoCanOpen')}
+          isSmall
+        />
       </div>
-    </AtlasSection>
+      <FilterRadios
+        legend={t('marketing.qr.destination')}
+        choices={choices.map((option) => ({
+          value: option.destination,
+          label: t(`marketing.qr.destinations.${option.destination}`),
+        }))}
+        value={choice.destination}
+        onChoose={(value) =>
+          setPicked(choices.find((option) => option.destination === value)?.destination ?? 'story')
+        }
+      />
+      <QrFigure address={address} path={choice.path} />
+      {/* The address the code holds, without "https://", as board E32 writes it. */}
+      <p data-testid="atlas-story-qr-address" className="m-0 type-meta break-words text-ink-muted">
+        {`${brand.siteDomain}${choice.path}`}
+      </p>
+      <QrDownloads
+        address={address}
+        fileBase={(kind) => qrFileName(slug, choice.destination, kind)}
+      />
+    </section>
   );
 }

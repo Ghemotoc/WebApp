@@ -11,7 +11,7 @@
 const pngSize = 1024;
 
 /** Starts a download of a blob under a file name, then lets the blob go. */
-function saveBlob(blob: Blob, fileName: string) {
+export function saveBlob(blob: Blob, fileName: string) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;

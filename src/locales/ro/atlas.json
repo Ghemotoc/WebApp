@@ -849,11 +849,11 @@
       "launch_notes": "Note pentru lansare"
     },
     "hints": {
-      "back_cover_blurb": "Ce ar citi cineva care întoarce cartea.",
-      "comparable_titles": "Cărți sau povești ca a ta.",
+      "back_cover_blurb": "Ce ar citi cineva care întoarce cartea. {{countText}} din {{max}} de caractere.",
+      "comparable_titles": "Cărți sau povești ca aceasta.",
       "hooks_keywords": "Ce o face să iasă în evidență și cuvintele pe care le-ar căuta un cititor.",
       "query_pitch": "Prezentarea pe care ai trimite-o unui agent sau unei edituri.",
-      "launch_notes": "Date, locuri unde s-o împarți, cui să-i spui."
+      "launch_notes": "Date, locuri unde o împărtășești și cui să spui."
     },
     "details": {
       "add": "Adaugă detaliu",
@@ -880,22 +880,36 @@
       "toggle": "Coperta a patra",
       "forReadersOf": "Pentru cititorii cărților",
       "empty": "Scrie rezumatul, textul sau titlurile asemănătoare și vor apărea aici.",
-      "byline": "{{name}} · {{productName}}"
+      "byline": "{{name}} · {{productName}}",
+      "downloadPng": "Descarcă PNG",
+      "downloadFailed": "Nu am putut desena coperta. Încearcă din nou."
     },
     "qr": {
       "heading": "Cod QR",
-      "hint": "Pentru afișe, pliante și semne de carte. Oamenii îl scanează cu camera telefonului și ajung la poveste.",
+      "hint": "Pentru afișe, fluturași și semne de carte. Camera telefonului deschide povestea.",
       "destination": "Unde duce",
       "destinations": {
         "story": "Pagina poveștii",
         "world": "Lumea poveștii",
-        "profile": "Profilul scriitorului"
+        "profile": "Profilul"
       },
       "whoCanOpen": "Linkul se deschide pentru cititorii care pot vedea pagina. Scanările nu sunt numărate.",
       "downloadPng": "Descarcă PNG",
       "downloadSvg": "Descarcă SVG",
       "codeLabel": "Cod QR pentru {{path}}",
-      "failed": "Nu am putut face imaginea. Încearcă „Descarcă SVG”."
+      "failed": "Nu am putut face imaginea. Încearcă „Descarcă SVG”.",
+      "whoCanOpenLabel": "Cine poate deschide linkul"
+    },
+    "placeholders": {
+      "query_pitch": "Prezentarea pentru un agent sau o editură"
+    },
+    "useOnStoryPage": {
+      "button": "Folosește pe pagina poveștii",
+      "hint": "Pagina poveștii își păstrează descrierea până atunci.",
+      "done": "Descrierea e acum pe pagina poveștii.",
+      "empty": "Scrie întâi descrierea de pe copertă.",
+      "tooLong": "Pagina poveștii primește cel mult {{count}} de caractere. Scurtează descrierea.",
+      "failed": "Nu am putut copia descrierea. Încearcă din nou."
     }
   },
   "search": {
