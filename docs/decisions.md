@@ -614,3 +614,4 @@ The website new look was approved and handed to the website Builder; the handove
 | Phones and tablets (told by the device, not the window width) see "Apps on the way" with Copy link until the apps are in the stores; staff switch it off with one setting | Robert, 1 Dec 2026 |
 | Long story titles: 72 px, 56 px over 40 characters and 44 px over 70; under 1,200 px 56, 44 and 36 px | Claude for Robert, 4 Dec 2026 |
 | The new look's KPIs: bundles merged, the look and accessibility checks, tester reports about the look, plus joins a week and members active in a week, counted as weekly totals in the database, with no tracking | Claude for Robert, 4 Dec 2026 |
+| No ads of any kind for now (Google AdSense did not approve the site): every advert, placeholder and our own "From us" ads are off until about 1,000 members post regularly, switched by the `ads_paused` flag (on); everything ads need stays built | Robert, 9 Dec 2026 |

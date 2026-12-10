@@ -14336,9 +14336,14 @@ CREATE OR REPLACE FUNCTION "public"."ads_are_barred"("context" "jsonb") RETURNS 
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select public.is_premium_reader()
+  -- The pause comes first: while it is on, nothing else matters (ADS-PAUSE).
+  select public.is_feature_enabled('ads_paused')
+      -- A reader who pays to read without ads (WIDE-3).
+      or public.is_premium_reader()
+      -- A class space shows no ads (Q70).
       or exists (select 1 from public.spaces
                  where spaces.slug = context ->> 'space_slug' and spaces.kind = 'class')
+      -- Nor does a story shared only with a class (Q70).
       or exists (select 1 from public.stories
                  where stories.slug = context ->> 'story_slug' and stories.class_only);
 $$;
@@ -14347,7 +14352,7 @@ $$;
 ALTER FUNCTION "public"."ads_are_barred"("context" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."ads_are_barred"("context" "jsonb") IS 'Internal: no ads in a class space, on a class-only story (S1-E12-01, Q70) or for a premium reader (WIDE-3).';
+COMMENT ON FUNCTION "public"."ads_are_barred"("context" "jsonb") IS 'Internal: no ads while ads_paused is on (ADS-PAUSE), for a premium reader (WIDE-3), in a class space or on a class-only story (S1-E12-01, Q70).';
 
 
 
