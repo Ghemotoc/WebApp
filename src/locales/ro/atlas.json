@@ -782,12 +782,13 @@
     "heading": "Întrebări și idei",
     "add": {
       "heading": "Notează repede",
-      "kind": "Tip",
+      "kind": "Fel",
       "line": "Întrebare sau idee",
-      "lineHint": "Ajunge un rând. Apasă Enter ca s-o adaugi.",
+      "lineHint": "Și Enter o adaugă. Scrie [[un nume]] ca s-o legi de un personaj sau o intrare.",
       "button": "Adaugă",
       "empty": "Scrie ceva mai întâi.",
-      "failed": "N-am putut s-o adăugăm. Verifică conexiunea și încearcă din nou."
+      "failed": "N-am putut s-o adăugăm. Verifică conexiunea și încearcă din nou.",
+      "linePlaceholder": "Ajunge un rând"
     },
     "kinds": {
       "question": "Întrebare",
@@ -813,11 +814,26 @@
     "body": "Notiță",
     "outcome": "Acțiune sau rezultat",
     "outcomeHint": "Ce ai hotărât sau ce ai făcut.",
-    "editNamed": "Editează „{{body}}”",
     "closeEditor": "Gata",
-    "deleteNamed": "Șterge „{{body}}”",
     "removed": "Ștearsă.",
-    "deleteFailed": "N-am putut s-o ștergem. Încearcă din nou."
+    "deleteFailed": "N-am putut s-o ștergem. Încearcă din nou.",
+    "about": "despre",
+    "moreNamed": "Mai multe pentru „{{body}}”",
+    "edit": "Editează",
+    "delete": "Șterge",
+    "openLabel": "Note deschise",
+    "doneHeading": "Gata",
+    "byKind": {
+      "heading": "După fel",
+      "question": "Întrebări",
+      "idea": "Idei",
+      "todo": "De făcut",
+      "decision": "Decizii"
+    },
+    "whereNotesShow": {
+      "heading": "Unde apar notele",
+      "body": "O notă despre un personaj sau o intrare apare și pe pagina aceea, la Menționat în."
+    }
   },
   "marketing": {
     "documentTitle": "Marketing pentru {{title}}: Story Atlas",

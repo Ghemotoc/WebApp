@@ -4,14 +4,15 @@
  * Nov” and the outcome the writer added (Action or outcome) … Delete (the bin) takes the note away
  * with “Removed. Undo” for 8 seconds. The type is a word in bold, never colour alone").
  *
- * A plain row between hairlines: the Done tick-box, then the type as a bold word, the note (in the
- * muted colour once done) with its [[Name]] links as links (S1-E17-31), and once done "Done on 2
- * Nov." with the outcome. At the end a pen opens the note's text, "Action or outcome" and type in
- * place, each saving by itself, with Done to close them (the board draws no way to write the
- * outcome, which the story asks for; docs/board-fixes.md), and the bin deletes it at once and
+ * A row under a hairline, as the kit's .inote draws it (NEWLOOK-8b): the 28 px Done tick-box,
+ * then the kind as a bold word with "· about" and the first character or entry the note links to,
+ * the note with its [[Name]] links as links (S1-E17-31), and once done "Done on 2 Nov." with the
+ * outcome. At the end the "…" More menu: Edit opens the note's text, "Action or outcome" and kind
+ * in place, each saving by itself, with Done to close them (the board draws no way to write the
+ * outcome, which the story asks for; docs/board-fixes.md), and Delete deletes it at once and
  * offers Undo in the shared note (design books item 14).
  * Who uses it: IdeasPage. What it calls: the save, remove, putBack and onRemoved props
- * (useStoryIdeas), useUndo, CrossLinkText and CrossLinkChips.
+ * (useStoryIdeas), useUndo, RowMoreMenu, CrossLink, CrossLinkText and CrossLinkChips.
  */
 import { useState } from 'react';
 
@@ -20,7 +21,6 @@ import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { dateLocaleFor, withShortSeptember } from '@/lib/romania-time';
 import { useUndo } from '@/lib/undo/useUndo';
-import { cn } from '@/lib/utils';
 
 import {
   ideaKinds,
@@ -29,12 +29,16 @@ import {
   type StoryIdeaChange,
 } from '../api/ideas';
 import type { BookSeries } from '../api/seriesItems';
+import { useCrossLinks } from '../hooks/useCrossLinks';
+import { resolveCrossLink, splitCrossLinks } from '../lib/crossLinks';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
+import { CrossLink } from './CrossLink';
 import { CrossLinkChips } from './CrossLinkChips';
 import { CrossLinkText } from './CrossLinkText';
 import { PlanSelectField } from './PlanSelectField';
 import { PlanTextField } from './PlanTextField';
+import { RowMoreMenu } from './RowMoreMenu';
 import { SeriesItemLabel } from './SeriesItemLabel';
 import { SeriesShareLine } from './SeriesShareLine';
 
@@ -86,11 +90,11 @@ function IdeaSeriesParts({
   );
 }
 
-/** The round 44 px quiet icon button at the end of a row (board E31's gh-iconbtn). */
-const iconButtonClass =
-  'inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink-heading hover:bg-tint aria-pressed:bg-tint';
-
-/** The Done tick-box: 20 px as board E31 draws it, inside a 24 px target (rule 9). */
+/**
+ * The Done tick-box as the kit's .itick draws it: a 28 px square with the control edge, filled with
+ * the selected colour and a white tick once done. The real checkbox is the square itself (drawn
+ * with appearance-none), so it keeps its keyboard and screen reader behaviour.
+ */
 function DoneTick({ idea, save }: Pick<IdeaItemProps, 'idea' | 'save'>) {
   const { t } = useAtlasTranslation();
   // While a tick saves, the box shows the writer's choice instead of the last saved state.
@@ -108,21 +112,50 @@ function DoneTick({ idea, save }: Pick<IdeaItemProps, 'idea' | 'save'>) {
 
   return (
     <div className="flex flex-none flex-col">
-      <label className="inline-flex size-6 items-center justify-center">
+      <label className="relative inline-flex size-7 items-center justify-center">
         <input
           type="checkbox"
-          className="size-5 accent-primary"
+          className="peer size-7 cursor-pointer appearance-none rounded-cover border border-(--control-border) bg-editor-paper checked:border-(--quiet-pressed-bg) checked:bg-(--quiet-pressed-bg)"
           checked={isDone}
           aria-label={t('ideas.doneNamed', { body: idea.body })}
           onChange={(changed) => void tick(changed.target.checked)}
         />
+        <span className="pointer-events-none absolute hidden text-(--quiet-pressed-text) peer-checked:inline-flex">
+          <ActionIcon name="check" size={18} />
+        </span>
       </label>
       {hasFailed && <Notice tone="error">{t('ideas.tickFailed')}</Notice>}
     </div>
   );
 }
 
-/** The note as it reads: the type in bold, the words, and "Done on 2 Nov." with the outcome. */
+/**
+ * "Question · about Mara Rus": the kind in bold, then the first character or entry the note links
+ * to with [[their name]], as a link to it (board E31).
+ */
+function IdeaKindLine({ idea }: { idea: StoryIdea }) {
+  const { t } = useAtlasTranslation();
+  const { slug, index, isLoaded } = useCrossLinks();
+  const firstLink = splitCrossLinks(idea.body).find((piece) => piece.kind === 'link');
+  return (
+    <p className="m-0 type-meta text-ink-muted">
+      <b className="font-semibold text-ink-heading">{t(`ideas.kinds.${idea.kind}`)}</b>
+      {firstLink !== undefined && firstLink.kind === 'link' && (
+        <>
+          {' · '}
+          {t('ideas.about')}{' '}
+          <CrossLink
+            slug={slug}
+            name={firstLink.name}
+            target={isLoaded ? resolveCrossLink(firstLink.name, index) : undefined}
+          />
+        </>
+      )}
+    </p>
+  );
+}
+
+/** The note as it reads: the kind line, the words, and "Done on 2 Nov." with the outcome. */
 function IdeaReading({ idea }: { idea: StoryIdea }) {
   const { t, i18n } = useAtlasTranslation();
   const isDone = idea.doneAt !== null;
@@ -138,13 +171,9 @@ function IdeaReading({ idea }: { idea: StoryIdea }) {
     : null;
   return (
     <>
-      <p className="m-0 type-meta font-semibold text-ink">{t(`ideas.kinds.${idea.kind}`)}</p>
-      {/* A done note is muted and also says "Done on …", so it isn't shown by colour alone
-          (WCAG 1.4.1). */}
-      <p
-        data-testid="atlas-idea-body"
-        className={cn('m-0 type-body break-words', isDone ? 'text-ink-muted' : 'text-ink')}
-      >
+      <IdeaKindLine idea={idea} />
+      {/* A done note keeps the ink colour (board E31); the tick and "Done on …" say it is done. */}
+      <p data-testid="atlas-idea-body" className="m-0 type-body break-words text-ink">
         <CrossLinkText text={idea.body} />
       </p>
       {doneDate !== null && (
@@ -249,7 +278,7 @@ export function IdeaItem(props: IdeaItemProps) {
     <li
       id={`atlas-idea-${idea.id}`}
       data-testid="atlas-idea-item"
-      className="flex items-start gap-3 border-t border-hairline py-3"
+      className="flex items-start gap-3 border-b border-hairline py-3"
     >
       <DoneTick idea={idea} save={save} />
       <div className="flex min-w-0 flex-1 flex-col">
@@ -267,25 +296,15 @@ export function IdeaItem(props: IdeaItemProps) {
           {hasFailed && <Notice tone="error">{t('ideas.deleteFailed')}</Notice>}
         </div>
       </div>
-      <div className="-mt-2 flex flex-none">
-        <button
-          type="button"
-          className={iconButtonClass}
-          aria-pressed={isEditing}
-          aria-label={t('ideas.editNamed', { body: idea.body })}
-          onClick={() => setIsEditing(!isEditing)}
-        >
-          <ActionIcon name="pen" size={22} />
-        </button>
-        <button
-          type="button"
-          className={iconButtonClass}
-          aria-label={t('ideas.deleteNamed', { body: idea.body })}
-          onClick={() => void deleteNow()}
-        >
-          <ActionIcon name="bin" size={22} />
-        </button>
-      </div>
+      {/* Board E31: the "…" More menu holds Edit and Delete. */}
+      <RowMoreMenu
+        isCompact
+        label={t('ideas.moreNamed', { body: idea.body })}
+        items={[
+          { key: 'edit', label: t('ideas.edit'), onSelect: () => setIsEditing(true) },
+          { key: 'delete', label: t('ideas.delete'), onSelect: () => void deleteNow() },
+        ]}
+      />
     </li>
   );
 }

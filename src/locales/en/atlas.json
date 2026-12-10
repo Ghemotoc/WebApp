@@ -782,12 +782,13 @@
     "heading": "Questions and ideas",
     "add": {
       "heading": "Jot it down",
-      "kind": "Type",
+      "kind": "Kind",
       "line": "Question or idea",
-      "lineHint": "One line is enough. Press Enter to add it.",
+      "lineHint": "Enter adds it too. Write [[a name]] to link it to a character or an entry.",
       "button": "Add",
       "empty": "Write something first.",
-      "failed": "We couldn’t add it. Check your connection and try again."
+      "failed": "We couldn’t add it. Check your connection and try again.",
+      "linePlaceholder": "One line is enough"
     },
     "kinds": {
       "question": "Question",
@@ -813,11 +814,26 @@
     "body": "Note",
     "outcome": "Action or outcome",
     "outcomeHint": "What you decided or did about it.",
-    "editNamed": "Edit “{{body}}”",
     "closeEditor": "Done",
-    "deleteNamed": "Delete “{{body}}”",
     "removed": "Removed.",
-    "deleteFailed": "We couldn’t delete it. Try again."
+    "deleteFailed": "We couldn’t delete it. Try again.",
+    "about": "about",
+    "moreNamed": "More for “{{body}}”",
+    "edit": "Edit",
+    "delete": "Delete",
+    "openLabel": "Open notes",
+    "doneHeading": "Done",
+    "byKind": {
+      "heading": "By kind",
+      "question": "Questions",
+      "idea": "Ideas",
+      "todo": "To-dos",
+      "decision": "Decisions"
+    },
+    "whereNotesShow": {
+      "heading": "Where notes show",
+      "body": "A note about a character or an entry also shows on that page, under Mentioned in."
+    }
   },
   "marketing": {
     "documentTitle": "Marketing for {{title}}: Story Atlas",

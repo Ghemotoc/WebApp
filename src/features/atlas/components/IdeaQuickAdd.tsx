@@ -3,9 +3,9 @@
  * 6, story 6.12, board E31: "pick Question, Idea, To-do or Decision, write one line, press Enter
  * or Add (the one plum button). Empty: “Write something first.”").
  *
- * A section between hairlines, as board E31 draws it: the type as a switch under its visible
- * label "Type", then "Question or idea" with the line and the main "Add" side by side and the hint
- * under them. Enter in the line sends the form; the type stays as chosen, so a run of questions
+ * The Isabelline box at the top of the paper, as board E31 draws it (the kit's .jot): "Jot it
+ * down" as a kicker, the kind as a switch under its visible label "Kind", then "Question or idea"
+ * with the line and the main "Add" (with its plus) side by side and the hint under them. Enter in the line sends the form; the type stays as chosen, so a run of questions
  * needs no more clicks. Add stays pressable: pressed with an empty line it says "Write something
  * first." beside the field and puts the focus there (design books item 9, useMissingField).
  * A free writer at the free plan's limit sees the Premium note instead of the error (PREMIUM-1).
@@ -13,6 +13,7 @@
  */
 import { useState, type ChangeEvent } from 'react';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { FieldProblem } from '@/components/ui/FieldProblem';
 import { Notice } from '@/components/ui/Notice';
@@ -67,13 +68,17 @@ function LineField({
           id={lineId}
           type="text"
           maxLength={1000}
+          placeholder={t('ideas.add.linePlaceholder')}
           value={line}
           aria-describedby={describedBy}
           aria-invalid={isMissingShown ? true : undefined}
           className="field-box h-12 min-w-0 flex-1 px-4 font-body type-body"
           onChange={typed}
         />
-        <Button type="submit">{t('ideas.add.button')}</Button>
+        <Button type="submit">
+          <ActionIcon name="plus" />
+          {t('ideas.add.button')}
+        </Button>
       </div>
       <p id={`${lineId}-hint`} className="m-0 type-meta text-ink-muted">
         {t('ideas.add.lineHint')}
@@ -114,17 +119,15 @@ export function IdeaQuickAdd({ onAdd }: IdeaQuickAddProps) {
   return (
     <section
       aria-labelledby="atlas-idea-add-heading"
-      className="flex flex-col gap-4 border-t border-hairline pt-6"
+      className="flex min-w-0 flex-col gap-3 rounded-card bg-surface px-6 py-5"
     >
-      <h2
-        id="atlas-idea-add-heading"
-        className="m-0 font-heading type-heading font-bold text-ink-heading"
-      >
+      {/* The board's kicker, kept a heading so a screen reader can jump to it. */}
+      <h2 id="atlas-idea-add-heading" className="m-0 eyebrow">
         {t('ideas.add.heading')}
       </h2>
       <form
         noValidate
-        className="flex min-w-0 flex-col gap-4"
+        className="flex min-w-0 flex-col gap-3"
         onSubmit={(submitted) => {
           submitted.preventDefault();
           void add();

@@ -8,7 +8,7 @@
  *   "Write something first." beside the field and keeps the focus there (S1-E17-27; story 6.12);
  * - a note has a Done tick-box, editable text and "Action or outcome"; ticking it records the
  *   date it was done ("Done on 2 Nov."); Open, Done and Both filter the list, Both first; its
- *   type changes; the bin deletes it at once and Undo puts it back as it was (S1-E17-28; story
+ *   kind changes; Delete in its More menu removes it at once and Undo puts it back (S1-E17-28; story
  *   6.12, board E31);
  * - every marketing note saves by itself, and the logline written on At a glance shows on the
  *   back cover, which the page doesn't ask for again; "Back cover" shows and hides a preview of
@@ -102,7 +102,7 @@ async function shownNotes(page: Page): Promise<string[]> {
 }
 
 /**
- * Picks a segment of a switch ("Type", "Show"). The switch's radios are visually hidden, so the
+ * Picks a segment of a switch ("Kind", "Show"). The switch's radios are visually hidden, so the
  * click goes to the segment's words, as a person's would.
  */
 async function pickSegment(page: Page, group: string, segment: string) {
@@ -146,7 +146,7 @@ test.describe('Story Atlas questions and ideas, and marketing (S1-E17-27 to S1-E
     await line.fill('Who put the light out?');
     await line.press('Enter');
     await expect(line).toHaveValue('');
-    await pickSegment(page, 'Type', 'To-do');
+    await pickSegment(page, 'Kind', 'To-do');
     await line.fill('Check the tide tables');
     await page.getByRole('button', { name: 'Add', exact: true }).click();
     await expect(line).toHaveValue('');
@@ -187,14 +187,16 @@ test.describe('Story Atlas questions and ideas, and marketing (S1-E17-27 to S1-E
     await page.context().close();
   });
 
-  test('a note’s text, outcome and type save by themselves, and the bin deletes it with Undo', async ({
+  test('a note’s text, outcome and kind save by themselves, and Delete removes it with Undo', async ({
     browser,
   }) => {
     const page = await openAs(browser, 'adult_writer', ideasAddress);
     const item = page.getByTestId('atlas-idea-item').filter({ hasText: 'Done on' });
-    // The type is a word on the row; the pen opens the note's fields in place.
+    // The kind is a word on the row; Edit in the row's More menu opens the fields in place
+    // (board E31).
     await expect(item).toContainText('Question');
-    await item.getByRole('button', { name: 'Edit “Who put the light out?”' }).click();
+    await item.getByRole('button', { name: 'More for “Who put the light out?”' }).click();
+    await page.getByRole('menuitem', { name: 'Edit' }).click();
     const idBase = await item.getByRole('textbox', { name: 'Note' }).getAttribute('id');
     await item
       .getByRole('textbox', { name: 'Action or outcome' })
@@ -202,7 +204,7 @@ test.describe('Story Atlas questions and ideas, and marketing (S1-E17-27 to S1-E
     await expect(page.locator(`#${idBase?.replace('-body', '-outcome')}-save`)).toHaveText('Saved');
     await item.getByRole('textbox', { name: 'Note' }).fill('Who put the lighthouse out?');
     await expect(page.locator(`#${idBase}-save`)).toHaveText('Saved');
-    await item.getByLabel('Type', { exact: true }).selectOption('decision');
+    await item.getByLabel('Kind', { exact: true }).selectOption('decision');
     await expect(item).toContainText('Decision');
     await item.getByRole('button', { name: 'Done', exact: true }).click();
     await expect(item.getByRole('textbox')).toHaveCount(0);
@@ -213,14 +215,16 @@ test.describe('Story Atlas questions and ideas, and marketing (S1-E17-27 to S1-E
     await expect
       .poll(() => savedIdea('Who put the lighthouse out?'))
       .toBe('decision|Who put the lighthouse out?|The keeper did. Chapter 4.|true');
-    // With a field still focused, bring the bin into view: the page must then hold still where
+    // With a field still focused, bring the More button into view: the page must then hold still where
     // it rests (index.css, .top-bar), which is what the click below waits for.
     const done = page.getByTestId('atlas-idea-item').filter({ hasText: 'Done on' });
-    const doneBin = done.getByRole('button', { name: 'Delete “Who put the lighthouse out?”' });
-    await doneBin.scrollIntoViewIfNeeded();
+    const doneMore = done.getByRole('button', { name: 'More for “Who put the lighthouse out?”' });
+    await doneMore.scrollIntoViewIfNeeded();
     expect(await scrollPositionsAtRest(page)).toHaveLength(1);
-    // The bin deletes at once; Undo puts the note back with its type, outcome and Done date.
-    await doneBin.click();
+    // Delete in the More menu deletes at once; Undo puts the note back with its kind, outcome
+    // and Done date.
+    await doneMore.click();
+    await page.getByRole('menuitem', { name: 'Delete' }).click();
     await expect(page.getByTestId('atlas-idea-item')).toHaveCount(1);
     await expect(page.getByText('Removed.')).toBeVisible();
     await page.getByRole('button', { name: 'Undo' }).click();
@@ -230,7 +234,8 @@ test.describe('Story Atlas questions and ideas, and marketing (S1-E17-27 to S1-E
       .toBe('decision|Who put the lighthouse out?|The keeper did. Chapter 4.|true');
     // Deleted without Undo, it stays gone.
     const todo = page.getByTestId('atlas-idea-item').filter({ hasText: 'To-do' });
-    await todo.getByRole('button', { name: 'Delete “Check the tide tables”' }).click();
+    await todo.getByRole('button', { name: 'More for “Check the tide tables”' }).click();
+    await page.getByRole('menuitem', { name: 'Delete' }).click();
     await expect(page.getByTestId('atlas-idea-item')).toHaveCount(1);
     await expect.poll(() => savedIdea('Check the tide tables')).toBe('');
     await page.context().close();
