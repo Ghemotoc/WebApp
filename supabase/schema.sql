@@ -15338,6 +15338,21 @@ COMMENT ON FUNCTION "public"."age_check_threshold_for"("person" "public"."profil
 
 
 
+CREATE OR REPLACE FUNCTION "public"."age_on"("birth_date" "date", "on_date" "date") RETURNS integer
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select extract(year from age(on_date, birth_date))::integer;
+$$;
+
+
+ALTER FUNCTION "public"."age_on"("birth_date" "date", "on_date" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."age_on"("birth_date" "date", "on_date" "date") IS 'A person''s age in whole years on a day, from the full date of birth (DOB-1).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."country_age_rules" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "country_code" "text" NOT NULL,
@@ -15372,21 +15387,6 @@ ALTER TABLE "public"."country_age_rules" OWNER TO "postgres";
 
 COMMENT ON TABLE "public"."country_age_rules" IS 'kind: platform
 Age rules by country or region: minimum age, parental consent below, sign-up blocked below, with source, date checked, confidence and status; "ZZ" is the default (MARKETS-1, S1-E2-21).';
-
-
-
-CREATE OR REPLACE FUNCTION "public"."age_on"("birth_date" "date", "on_date" "date") RETURNS integer
-    LANGUAGE "sql" IMMUTABLE
-    SET "search_path" TO ''
-    AS $$
-  select extract(year from age(on_date, birth_date))::integer;
-$$;
-
-
-ALTER FUNCTION "public"."age_on"("birth_date" "date", "on_date" "date") OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."age_on"("birth_date" "date", "on_date" "date") IS 'A person''s age in whole years on a day, from the full date of birth (DOB-1).';
 
 
 

@@ -19475,7 +19475,12 @@ export type Database = {
       sign_out_everywhere: { Args: { target_user_id: string }; Returns: undefined };
       sign_up_age: {
         Args: { sign_up_data: Json };
-        Returns: { age: number; birth_date: string; birth_month: number; birth_year: number }[];
+        Returns: {
+          age: number;
+          birth_date: string;
+          birth_month: number;
+          birth_year: number;
+        }[];
       };
       sign_up_age_outcome: { Args: { birth_month?: number; birth_year: number }; Returns: string };
       sign_up_age_outcome_for_age: { Args: { age: number }; Returns: string };
