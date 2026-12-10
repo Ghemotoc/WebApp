@@ -40,7 +40,7 @@ export function AtlasDownloadChoiceRow({
         id={id}
         type={type}
         name={name}
-        className="mt-1 size-6 shrink-0"
+        className="mt-1 size-6 shrink-0 accent-(--quiet-pressed-bg)"
         checked={isChosen}
         onChange={onChange}
         aria-describedby={note === undefined ? undefined : `${id}-note`}

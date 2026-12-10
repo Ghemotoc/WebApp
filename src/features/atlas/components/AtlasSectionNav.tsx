@@ -145,7 +145,8 @@ function useSeriesLink(slug: string) {
 
 /**
  * Desktop: the series in a lilac box above the sections, "Series" over its name (PREMIUM-2b,
- * board E42; the kit's .atser). The box opens the series Atlas. Nothing for a book in no series.
+ * boards E41 and E42, with their folder icon; the kit's .atser). The box opens the series Atlas.
+ * Nothing for a book in no series.
  */
 function SeriesHeading({ slug }: { slug: string }) {
   const { t } = useAtlasTranslation();
@@ -156,7 +157,7 @@ function SeriesHeading({ slug }: { slug: string }) {
       to={link.address}
       className="mb-2 flex items-center gap-3 rounded-field border border-hero-line bg-hero p-3 type-label font-semibold text-ink-heading no-underline"
     >
-      <ActionIcon name="books" />
+      <ActionIcon name="folder" />
       <span className="flex min-w-0 flex-col">
         <span className="type-meta font-normal">{t('series.atlas.eyebrow')}</span>
         <span className="wrap-anywhere">{link.name}</span>
@@ -165,7 +166,7 @@ function SeriesHeading({ slug }: { slug: string }) {
   );
 }
 
-/** Tablet and phone: the series' name first in the sideways line, with the books icon. */
+/** Tablet and phone: the series' name first in the sideways line, with the folder icon. */
 function SeriesLineItem({ slug }: { slug: string }) {
   const { t } = useAtlasTranslation();
   const link = useSeriesLink(slug);
