@@ -972,7 +972,7 @@
   "readers": {
     "documentTitle": "Ce văd cititorii în {{title}}: Story Atlas",
     "heading": "Ce văd cititorii",
-    "intro": "Tot ce e în planul tău rămâne privat până când pornești o zonă. Ca să păstrezi ceva doar pentru tine, bifează Păstrează privat pe pagina lui: un personaj, o relație sau o intrare.",
+    "intro": "Planul rămâne privat până când o zonă e pornită. Ca să păstrezi ceva doar pentru tine, folosește Păstrează privat pe pagina lui: un personaj, o relație sau o intrare.",
     "notPublished": "Povestea ta nu e publicată încă, așa că cititorii nu văd nimic din toate acestea.",
     "previewLink": "Vezi ca un cititor",
     "areas": {
@@ -986,10 +986,10 @@
         "timeline": "Cronologie"
       },
       "hints": {
-        "characters": "Pagina fiecărui personaj, doar cu părțile din fișă pe care le deschizi.",
-        "relationship_map": "Harta legăturilor dintre personaje, cu lista ei.",
-        "family_tree": "Arborele genealogic.",
-        "bible": "Lumea poveștii tale, în modul de citire.",
+        "characters": "Pagina fiecărui personaj, doar cu părțile din fișă pe care le deschide autorul.",
+        "relationship_map": "Legăturile dintre personaje, cu lista în cuvinte.",
+        "family_tree": "Arborele genealogic, cu generațiile în cuvinte.",
+        "bible": "Lumea poveștii, în modul de citire.",
         "timeline": "Evenimentele din cronologie, în ordine."
       }
     },
@@ -1022,7 +1022,7 @@
     },
     "characters": {
       "heading": "Personaje",
-      "hint": "Alege capitolul de la care apare fiecare și părțile din fișă. Cititorii care n-au ajuns la acel capitol nu îl văd.",
+      "hint": "Capitolul de la care apare fiecare și părțile din fișă. Cititorii care n-au ajuns la acel capitol nu îl văd.",
       "listLabel": "Ce văd cititorii din fiecare personaj",
       "none": "Niciun personaj încă.",
       "keptPrivate": "Păstrat privat",
@@ -1044,6 +1044,26 @@
       "ownDetails_one": "{{count}} detaliu propriu",
       "ownDetails_few": "{{count}} detalii proprii",
       "ownDetails_other": "{{count}} de detalii proprii"
+    },
+    "side": {
+      "heading": "Pe pagina poveștii",
+      "lead": "La Împărtășite de autor, cititorii găsesc:",
+      "none": "Nicio zonă nu e pornită încă, așa că pagina poveștii nu arată nimic din plan.",
+      "note": "Fiecare cititor vede doar ce începe la capitolul la care a ajuns sau înainte de el.",
+      "characters_one": "{{count}} personaj",
+      "characters_few": "{{count}} personaje",
+      "characters_other": "{{count}} de personaje",
+      "keptPrivateNamed": "privat: {{name}}",
+      "keptPrivate_one": "{{count}} privat",
+      "keptPrivate_few": "{{count}} private",
+      "keptPrivate_other": "{{count}} private",
+      "relationships_one": "{{count}} relație",
+      "relationships_few": "{{count}} relații",
+      "relationships_other": "{{count}} de relații",
+      "entries_one": "{{count}} intrare",
+      "entries_few": "{{count}} intrări",
+      "entries_other": "{{count}} de intrări",
+      "listLabel": "Zone pe pagina poveștii"
     }
   },
   "publicPlan": {

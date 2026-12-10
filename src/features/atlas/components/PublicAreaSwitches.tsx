@@ -1,5 +1,5 @@
 /**
- * PublicAreaSwitches: "Areas readers see", the five area switches on "What readers can see"
+ * PublicAreaSwitches: "Areas readers see", the five area switches on "What readers see"
  * (story S1-E17-32: "when I turn on an area (Characters, Relationship map, Family tree, Story
  * bible, Timeline), then that area shows with the story once it is published"; redrawn by user
  * stories bundle 6, story 6.14, board E33: "An area that's on shows on the story page under
@@ -84,7 +84,7 @@ export function PublicAreaSwitches({ savedAreas, save }: PublicAreaSwitchesProps
   }
 
   return (
-    <AtlasSection id="atlas-reader-areas" heading={t('readers.areas.legend')}>
+    <AtlasSection id="atlas-reader-areas" hasRule={false} heading={t('readers.areas.legend')}>
       <p className="m-0 -mt-2 max-w-none type-meta text-ink-muted">{t('readers.areas.hint')}</p>
       <ul aria-label={t('readers.areas.legend')} className="m-0 flex list-none flex-col p-0">
         {planAreas.map((area) => (

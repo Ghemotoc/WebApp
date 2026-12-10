@@ -143,6 +143,14 @@ const drawings = {
       <path d="M5 17a3 3 0 0 1 3-3h10" />
     </>
   ),
+  // An open book, two pages from the spine: the story world on "What readers see" (NEWLOOK-8b,
+  // board E33).
+  openBook: (
+    <>
+      <path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z" />
+      <path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z" />
+    </>
+  ),
   // Books on a shelf, two upright and one leaning: "From the series" on Story Atlas lists
   // (PREMIUM-2b, board E42).
   books: (

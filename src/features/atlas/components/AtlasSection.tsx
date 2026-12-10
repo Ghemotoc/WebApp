@@ -16,6 +16,8 @@ export interface AtlasSectionProps {
   id: string;
   heading: string;
   children: ReactNode;
+  /** False drops the hairline above, where a board draws none (E33). Defaults to true. */
+  hasRule?: boolean;
 }
 
 /**
@@ -23,12 +25,10 @@ export interface AtlasSectionProps {
  *
  * @returns the hairline, the heading and what goes under it, 16 px apart
  */
-export function AtlasSection({ id, heading, children }: AtlasSectionProps) {
+export function AtlasSection({ id, heading, children, hasRule = true }: AtlasSectionProps) {
+  const ruleClass = hasRule ? 'border-t border-hairline pt-6' : '';
   return (
-    <section
-      aria-labelledby={id}
-      className="flex min-w-0 flex-col gap-4 border-t border-hairline pt-6"
-    >
+    <section aria-labelledby={id} className={`flex min-w-0 flex-col gap-4 ${ruleClass}`}>
       <h2 id={id} className="m-0 font-heading type-heading font-bold text-ink-heading">
         {heading}
       </h2>

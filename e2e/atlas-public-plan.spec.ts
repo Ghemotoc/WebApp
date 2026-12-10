@@ -4,7 +4,7 @@
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - nothing is public until the writer turns an area on in "What readers can see"; an area
+ * - nothing is public until the writer turns an area on in "What readers see"; an area
  *   turned on shows on the story page and on its own reader page, and turning it off takes it
  *   away at once (S1-E17-32);
  * - "Keep private" on a character keeps it from readers, and only the parts of a sheet the
@@ -128,9 +128,7 @@ test.describe('Story Atlas for readers (S1-E17-32 to S1-E17-35)', () => {
     browser,
   }) => {
     const page = await openAs(browser, 'adult_writer', settingsAddress);
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'What readers can see' }),
-    ).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'What readers see' })).toBeVisible();
     const areas = page.getByRole('region', { name: 'Areas readers see' });
     await areas.getByRole('switch', { name: 'Characters' }).click();
     await expect(areas.getByRole('switch', { name: 'Characters' })).toBeChecked();
@@ -144,6 +142,9 @@ test.describe('Story Atlas for readers (S1-E17-32 to S1-E17-35)', () => {
           from public.story_plans where story_id = '${storyId}'`),
       )
       .toBe('characters,timeline');
+    // "On the story page" (board E33) lists the two areas that are on, in the switches' order.
+    const storyPageSide = page.getByRole('list', { name: 'Areas on the story page' });
+    await expect(storyPageSide.getByRole('listitem')).toHaveText([/^Characters/, /^Timeline/]);
     await page.context().close();
 
     // The story page links to the two areas, and only those.
@@ -160,7 +161,7 @@ test.describe('Story Atlas for readers (S1-E17-32 to S1-E17-35)', () => {
   });
 
   test('“Keep private” and the sheet’s parts decide what a reader sees', async ({ browser }) => {
-    // "What readers can see" lists every character with its role and what readers see of it;
+    // "What readers see" lists every character with its role and what readers see of it;
     // "Change" opens the same controls the sheet has (story 6.14, board E33).
     const page = await openAs(browser, 'adult_writer', settingsAddress);
     const cezar = page.getByTestId('atlas-reader-character').filter({ hasText: 'Cezar' });

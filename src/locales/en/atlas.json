@@ -970,14 +970,14 @@
     }
   },
   "readers": {
-    "documentTitle": "What readers can see in {{title}}: Story Atlas",
-    "heading": "What readers can see",
-    "intro": "Everything in your plan is private until you turn an area on. To hold one thing back, tick Keep private on its own page: a character, a relationship or an entry.",
+    "documentTitle": "What readers see in {{title}}: Story Atlas",
+    "heading": "What readers see",
+    "intro": "The plan is private until an area is on. To hold one thing back, use Keep private on its own page: a character, a relationship or an entry.",
     "notPublished": "Your story isn’t published yet, so readers can’t see any of this yet.",
     "previewLink": "Preview as a reader",
     "areas": {
       "legend": "Areas readers see",
-      "hint": "An area you turn on shows on the story page, under Shared by the writer.",
+      "hint": "An area that is on shows on the story page, under Shared by the writer.",
       "names": {
         "characters": "Characters",
         "relationship_map": "Relationship map",
@@ -986,11 +986,11 @@
         "timeline": "Timeline"
       },
       "hints": {
-        "characters": "Each character’s page, with only the parts of the sheet you open.",
-        "relationship_map": "The map of how your characters are connected, with its list.",
-        "family_tree": "The family tree.",
-        "bible": "Your story world, in reading mode.",
-        "timeline": "The events on your timeline, in order."
+        "characters": "Each character’s page, with only the parts of the sheet the writer opens.",
+        "relationship_map": "How the characters are connected, with the list in words.",
+        "family_tree": "The family tree, with the generations in words.",
+        "bible": "The story world, in reading mode.",
+        "timeline": "The events on the timeline, in order."
       }
     },
     "item": {
@@ -1022,7 +1022,7 @@
     },
     "characters": {
       "heading": "Characters",
-      "hint": "Pick the chapter each one shows from, and the parts of the sheet. Readers who haven’t reached that chapter don’t see it.",
+      "hint": "The chapter each one shows from, and the parts of the sheet. Readers who haven’t reached that chapter don’t see it.",
       "listLabel": "What readers see of each character",
       "none": "No characters yet.",
       "keptPrivate": "Kept private",
@@ -1044,6 +1044,26 @@
       "ownDetails_one": "{{count}} own detail",
       "ownDetails_few": "{{count}} own details",
       "ownDetails_other": "{{count}} own details"
+    },
+    "side": {
+      "heading": "On the story page",
+      "lead": "Under Shared by the writer, readers get:",
+      "none": "No area is on yet, so the story page shows nothing from the plan.",
+      "note": "Each reader sees only what starts at or before the chapter they reached.",
+      "characters_one": "{{count}} character",
+      "characters_few": "{{count}} characters",
+      "characters_other": "{{count}} characters",
+      "keptPrivateNamed": "{{name}} kept private",
+      "keptPrivate_one": "{{count}} kept private",
+      "keptPrivate_few": "{{count}} kept private",
+      "keptPrivate_other": "{{count}} kept private",
+      "relationships_one": "{{count}} relationship",
+      "relationships_few": "{{count}} relationships",
+      "relationships_other": "{{count}} relationships",
+      "entries_one": "{{count}} entry",
+      "entries_few": "{{count}} entries",
+      "entries_other": "{{count}} entries",
+      "listLabel": "Areas on the story page"
     }
   },
   "publicPlan": {
