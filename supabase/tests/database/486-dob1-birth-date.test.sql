@@ -75,14 +75,25 @@ returns text
 language sql
 as $$ select (((now() at time zone 'Europe/Bucharest')::date) - make_interval(years => years))::date::text; $$;
 
--- adult_writer's own year and month, as given at sign-up.
-create function pg_temp.writer_day(day integer, year_shift integer default 0)
-returns date
-language sql
-as $$
-  select make_date(profiles.birth_year + year_shift, coalesce(profiles.birth_month, 1), day)
-  from public.profiles where profiles.id = '00000000-0000-4000-8000-000000000001';
-$$;
+-- adult_writer's own year and month, as given at sign-up. They are read once here, as the
+-- test owner, and written into the helper as fixed numbers: later steps call it while signed
+-- in as staff, who can't read the writer's profile row, so a helper that read the table then
+-- would answer null.
+do $do$
+declare
+  writer_year integer;
+  writer_month integer;
+begin
+  select profiles.birth_year, coalesce(profiles.birth_month, 1)
+    into writer_year, writer_month
+    from public.profiles where profiles.id = '00000000-0000-4000-8000-000000000001';
+  execute format(
+    'create function pg_temp.writer_day(day integer, year_shift integer default 0) '
+    'returns date language sql immutable as %L',
+    format('select make_date(%s + year_shift, %s, day)', writer_year, writer_month)
+  );
+end
+$do$;
 
 /* ---------- Exact ages ---------- */
 
