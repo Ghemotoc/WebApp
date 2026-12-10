@@ -1,26 +1,26 @@
 /**
  * CastList: a story's characters on the Characters page, with the filter above them (user stories
- * bundle 6, stories 6.3 and 6.4; boards E22 and E23).
+ * bundle 6, stories 6.3 and 6.4; boards E22 and E23, redrawn in NEWLOOK-8a).
  *
- * "Filter characters" with its hint (not beside an open sheet, board E23), how many characters
- * there are, then one hairline row per character in role order (Protagonist, Deuteragonist, Antagonist, Supporting, Minor, Mentioned
- * only): a circle of initials until a drawn picture passes the check, the name (a link to the
- * sheet) and a meta line with the role in bold and the character in a line. The filter narrows the
- * rows as the writer types, by name or "also known as", without minding accents; nothing found
- * says "No one matches “…”". The open character's row carries aria-current and sits on the tint,
- * so it isn't told by colour alone. In a book of a series each row ends with "From the series" or
- * "This book only" (PREMIUM-2b, board E42).
- * Who uses it: CharactersPage. What it calls: lib/castGroups.ts, TextInput, MetaLine and
- * CharacterFace and SeriesItemLabel.
+ * "Filter characters" (a search field whose example says what it matches), how many characters
+ * there are, then the characters in role order (Protagonist, Deuteragonist, Antagonist,
+ * Supporting, Minor, Mentioned only), each role a small heading over its rows. A row is the 40 px
+ * face (initials until a drawn picture passes the check), the name and the character in a line;
+ * the whole row opens the sheet, while the link's name stays the character's name. The filter
+ * narrows the rows as the writer types, by name or "also known as", without minding accents;
+ * nothing found says "No one matches “…”". The open character's row carries aria-current and
+ * sits on the lilac tint with a 2 px ink edge, so it isn't told by colour alone. In a book of a
+ * series each row ends with "From the series" or "This book only" (PREMIUM-2b, board E42).
+ * Who uses it: CharactersPage. What it calls: lib/castGroups.ts, SearchInput, CharacterFace and
+ * SeriesItemLabel.
  */
 import { Link } from 'react-router';
 
-import { MetaLine } from '@/components/ui/MetaLine';
-import { TextInput } from '@/components/ui/TextInput';
+import { SearchInput } from '@/components/ui/SearchInput';
 import { cn } from '@/lib/utils';
 
 import type { StoryCharacter } from '../api/characters';
-import { groupCast } from '../lib/castGroups';
+import { groupCast, type CastGroup } from '../lib/castGroups';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { CharacterFace } from './CharacterFace';
@@ -35,14 +35,12 @@ export interface CastListProps {
   onFilterChange: (filter: string) => void;
   /** The character whose sheet is open, if any. */
   openCharacterId: string | undefined;
-  /** False beside an open sheet, where board E23 draws the list without the filter. */
-  showsFilter: boolean;
   /** True for a book in a series: each row says "From the series" or "This book only", and the
    * count moves to the line under the series filter (PREMIUM-2b, board E42). */
   showsSeriesLabels?: boolean;
 }
 
-/** One character's row: the face, the name as a link and the meta line. */
+/** One character's row: the face, the name as a link over the whole row, and the line. */
 function CastRow({
   slug,
   character,
@@ -54,35 +52,62 @@ function CastRow({
   isOpen: boolean;
   showsSeriesLabel: boolean;
 }) {
-  const { t } = useAtlasTranslation();
+  const summary = character.sheet.summary ?? '';
   return (
     <li
       className={cn(
-        'flex items-start gap-4 border-t border-hairline px-2 py-3 first:border-t-0',
-        isOpen && 'rounded-field bg-tint',
+        'relative flex items-center gap-3 rounded-field px-3 py-2 hover:bg-hero',
+        isOpen && 'bg-hero ring-2 ring-chip-on ring-inset',
       )}
     >
-      <CharacterFace id={character.id} name={character.name} character={character} />
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
+      <CharacterFace id={character.id} name={character.name} character={character} size="medium" />
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* The link stretches over the row, so a click anywhere opens the sheet. */}
         <Link
           to={`/plan/s/${slug}/characters/${character.id}`}
           aria-current={isOpen ? 'page' : undefined}
-          className="type-body font-semibold wrap-anywhere text-ink-heading no-underline hover:underline"
+          className="type-label font-semibold wrap-anywhere text-ink-heading no-underline after:absolute after:inset-0 after:rounded-field"
         >
           {character.name}
         </Link>
-        <MetaLine
-          facts={[
-            { text: t(`characters.role.${character.role}`), kind: 'state' },
-            { text: character.sheet.summary ?? '' },
-          ]}
-        />
+        {summary !== '' && <p className="m-0 type-meta wrap-anywhere">{summary}</p>}
       </div>
       {showsSeriesLabel && (
-        <div className="self-center">
+        <div className="relative self-center">
           <SeriesItemLabel fromSeries={character.fromSeries} />
         </div>
       )}
+    </li>
+  );
+}
+
+/** One role: its small heading, then its rows. */
+function RoleGroup({
+  slug,
+  group,
+  openCharacterId,
+  showsSeriesLabels,
+}: {
+  slug: string;
+  group: CastGroup;
+  openCharacterId: string | undefined;
+  showsSeriesLabels: boolean;
+}) {
+  const { t } = useAtlasTranslation();
+  return (
+    <li className="flex flex-col gap-1 not-first:pt-3">
+      <p className="m-0 eyebrow px-3">{t(`characters.role.${group.role}`)}</p>
+      <ul className="m-0 flex list-none flex-col p-0">
+        {group.characters.map((character) => (
+          <CastRow
+            key={character.id}
+            slug={slug}
+            character={character}
+            isOpen={character.id === openCharacterId}
+            showsSeriesLabel={showsSeriesLabels}
+          />
+        ))}
+      </ul>
     </li>
   );
 }
@@ -98,7 +123,6 @@ export function CastList({
   filter,
   onFilterChange,
   openCharacterId,
-  showsFilter,
   showsSeriesLabels = false,
 }: CastListProps) {
   const { t } = useAtlasTranslation();
@@ -108,35 +132,34 @@ export function CastList({
   }
   // Step 2: role order, then name order inside each role (lib/castGroups.ts), narrowed by the
   // filter.
-  const shown = groupCast(characters, filter).flatMap((group) => group.characters);
+  const groups = groupCast(characters, filter);
   return (
     <div className="flex min-w-0 flex-col gap-3">
-      {showsFilter && (
-        <TextInput
-          id="atlas-cast-filter"
-          type="search"
-          label={t('characters.filter')}
-          hint={t('characters.filterHint')}
-          value={filter}
-          onChange={(event) => onFilterChange(event.target.value)}
-        />
-      )}
+      <SearchInput
+        id="atlas-cast-filter"
+        label={t('characters.filter')}
+        placeholder={t('characters.filterHint')}
+        isCompact
+        isLabelShown
+        value={filter}
+        onChange={(event) => onFilterChange(event.target.value)}
+      />
       {!showsSeriesLabels && (
         <p className="m-0 type-meta">{t('characters.count', { count: characters.length })}</p>
       )}
-      {shown.length === 0 ? (
+      {groups.length === 0 ? (
         <p className="m-0 type-body text-ink-muted">
           {t('characters.noMatch', { filter: filter.trim() })}
         </p>
       ) : (
-        <ul aria-label={t('characters.heading')} className="m-0 list-none p-0">
-          {shown.map((character) => (
-            <CastRow
-              key={character.id}
+        <ul aria-label={t('characters.heading')} className="m-0 flex list-none flex-col p-0">
+          {groups.map((group) => (
+            <RoleGroup
+              key={group.role}
               slug={slug}
-              character={character}
-              isOpen={character.id === openCharacterId}
-              showsSeriesLabel={showsSeriesLabels}
+              group={group}
+              openCharacterId={openCharacterId}
+              showsSeriesLabels={showsSeriesLabels}
             />
           ))}
         </ul>

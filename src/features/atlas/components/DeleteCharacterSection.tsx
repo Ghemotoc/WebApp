@@ -12,6 +12,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 
@@ -55,12 +56,22 @@ export function DeleteCharacterSection({
   return (
     <section
       aria-label={t('characters.delete.heading')}
-      className="flex min-w-0 flex-col gap-3 border-t border-hairline pt-6"
+      className="flex min-w-0 flex-col gap-3 border-t border-hairline pt-5"
     >
+      {/* A setting row as board E23 draws it: the words at the left, the small button at the right. */}
       {!isAsking && (
-        <Button variant="destructive" className="self-start" onClick={() => setIsAsking(true)}>
-          {t('characters.delete.button')}
-        </Button>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex min-w-0 flex-col gap-1">
+            <p className="m-0 type-label font-semibold text-ink-heading">
+              {t('characters.delete.button')}
+            </p>
+            <p className="m-0 type-meta">{t('characters.delete.note')}</p>
+          </div>
+          <Button variant="destructive" size="small" onClick={() => setIsAsking(true)}>
+            <ActionIcon name="bin" />
+            {t('characters.delete.button')}
+          </Button>
+        </div>
       )}
       {isAsking && (
         <>

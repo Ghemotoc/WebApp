@@ -7,7 +7,7 @@
  * (S1-E17-10). A group whose details are all removed doesn't show; bringing one back on the
  * at-a-glance page brings the group back. The card folds shut, with the details' names as its
  * hint (CALM-9, board E23).
- * Who uses it: CharacterSheet. What it calls: FoldingCard, OwnDetailBoxes, AddDetailForm and
+ * Who uses it: CharacterSheet. What it calls: SheetSection, OwnDetailBoxes, AddDetailForm and
  * useDetailChangers'
  * renameDetailGroup and useDetailFormSave.
  */
@@ -21,10 +21,9 @@ import type { CharacterField, StoryCharacter } from '../api/characters';
 import { useDetailChangers } from '../hooks/useDetailChangers';
 import { useBuiltInGroupNames, useDetailFormSave } from '../hooks/useDetailFormSave';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
-import { detailNames } from '../lib/detailNames';
 
 import { AddDetailForm } from './AddDetailForm';
-import { FoldingCard } from './FoldingCard';
+import { SheetSection } from './SheetSection';
 import { OwnDetailBoxes } from './OwnDetailBoxes';
 
 /** What the section needs. */
@@ -122,7 +121,7 @@ export function OwnDetailGroupSection(props: OwnDetailGroupSectionProps) {
   const { slug, name, index, character, fields, saveValue } = props;
   return (
     // A writer's own group folds shut; its hint names the details in it (CALM-9, board E23).
-    <FoldingCard title={name} hint={detailNames(fields)}>
+    <SheetSection title={name}>
       <OwnDetailBoxes character={character} fields={fields} saveValue={saveValue} />
       <div className="flex flex-wrap items-start gap-3">
         <AddDetailForm
@@ -133,6 +132,6 @@ export function OwnDetailGroupSection(props: OwnDetailGroupSectionProps) {
         />
         <RenameGroupForm slug={slug} name={name} index={index} />
       </div>
-    </FoldingCard>
+    </SheetSection>
   );
 }

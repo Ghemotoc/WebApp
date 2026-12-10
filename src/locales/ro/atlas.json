@@ -155,10 +155,11 @@
     "count_few": "{{count}} personaje",
     "count_other": "{{count}} de personaje",
     "filter": "Filtrează personajele",
-    "filterHint": "După nume sau după cum mai sunt cunoscute.",
+    "filterHint": "După nume sau după cum mai sunt cunoscute",
     "none": "Încă nu ai personaje. Adaugă-l pe primul cu Personaj nou.",
     "noMatch": "Niciun personaj nu se potrivește cu „{{filter}}”.",
-    "choose": "Alege un personaj ca să-i deschizi fișa.",
+    "choose": "Alege un personaj ca să-i deschizi fișa",
+    "chooseNote": "Sau adaugă unul cu Personaj nou. Indiciul dispare după 3 vizite.",
     "backToCast": "Personaje",
     "notFound": "Personajul acesta nu mai este în poveste.",
     "createFailed": "Personajul nu a fost adăugat. Verifică-ți conexiunea și încearcă din nou.",
@@ -265,6 +266,7 @@
     "delete": {
       "heading": "Șterge personajul",
       "button": "Șterge personajul",
+      "note": "Întreabă întâi: pleacă și imaginea, iar asta nu se poate anula.",
       "confirm": "Ștergi personajul {{name}}? Pleacă și imaginea lui, iar asta nu se poate anula.",
       "yes": "Da, șterge",
       "keep": "Păstrează-l pe {{name}}",
@@ -275,20 +277,7 @@
       "open": "Deschide personajele",
       "recentList": "Personaje · modificate recent"
     },
-    "foldHints": {
-      "lookAndVoice": "Înfățișare, voce și ticuri",
-      "inside": "Dorințe, nevoi, temeri și secrete",
-      "inTheStory": "Arc și replici-cheie",
-      "relationships_one": "{{count}} relație",
-      "relationships_few": "{{count}} relații",
-      "relationships_other": "{{count}} de relații",
-      "chapters_one": "{{count}} capitol",
-      "chapters_few": "{{count}} capitole",
-      "chapters_other": "{{count}} de capitole",
-      "places_one": "{{count}} loc",
-      "places_few": "{{count}} locuri",
-      "places_other": "{{count}} de locuri"
-    }
+    "where": "Unde apare"
   },
   "fieldsSection": {
     "heading": "Câmpuri pentru personaje",

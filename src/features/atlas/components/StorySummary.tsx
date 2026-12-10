@@ -5,7 +5,7 @@
  * Three columns from 1440 px: the 120 px cover; the writer's handle as a kicker, the title, the
  * logline in Literata and a meta line with the writer's own writing status first in bold, then
  * the genre, the audience and the publishing route ("Drafting · Mystery · Young Adult · Chapter
- * by chapter on ghemotoc"); then the numbers: Words (the big number, "of 40,000 · 79% of the
+ * by chapter on the site"); then the numbers: Words (the big number, "of 40,000 · 79% of the
  * target" and a bar), Chapters ("16 · 15 published, 1 draft") and a small quiet "Manage
  * chapters". Between 1024 and 1440 px the numbers drop under the words; on a phone everything
  * stacks.

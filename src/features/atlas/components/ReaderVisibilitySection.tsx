@@ -4,18 +4,17 @@
  *
  * A short line on how it works (only while Characters is public, and only once the story is
  * published), "Keep private", "Readers see it from" and the sheet's part switches, plus a link
- * to the story's "What readers can see" settings. No doodles: a working screen. The card folds
- * shut with a summary of what is shared beside its title (CALM-9, board E23).
- * Who uses it: CharacterSheet. What it calls: FoldingCard, useReaderSummary,
+ * to the story's "What readers can see" settings. No doodles: a working screen. Open like every
+ * group of the sheet (board E23, NEWLOOK-8a).
+ * Who uses it: CharacterSheet. What it calls: SheetSection,
  * ItemVisibilityControls and SheetPartsControls.
  */
 import { Link } from 'react-router';
 
 import type { CharacterField } from '../api/characters';
-import { useReaderSummary } from '../hooks/useReaderSummary';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
-import { FoldingCard } from './FoldingCard';
+import { SheetSection } from './SheetSection';
 import { ItemVisibilityControls } from './ItemVisibilityControls';
 import { SheetPartsControls } from './SheetPartsControls';
 
@@ -41,20 +40,16 @@ export function ReaderVisibilitySection({
 }) {
   const { t } = useAtlasTranslation();
   return (
-    // Folds shut with a summary of what is shared beside the title (CALM-9, board E23).
-    <FoldingCard
-      title={t('readers.item.heading')}
-      hint={useReaderSummary(slug, characterId)}
-      contentClassName="gap-3"
-    >
+    // Open like every group of the sheet (board E23, NEWLOOK-8a).
+    <SheetSection title={t('readers.item.heading')} contentClassName="gap-3">
       <p className="m-0 type-body text-ink-muted">
         {t('readers.item.characterHint')}{' '}
-        <Link to={`/plan/s/${slug}/readers`} className="font-semibold text-link">
+        <Link to={`/plan/s/${slug}/readers`} className="text-link underline">
           {t('readers.item.settingsLink')}
         </Link>
       </p>
       <ItemVisibilityControls slug={slug} itemId={characterId} itemName={name} allowsGuard />
       <SheetPartsControls slug={slug} characterId={characterId} fields={fields} />
-    </FoldingCard>
+    </SheetSection>
   );
 }

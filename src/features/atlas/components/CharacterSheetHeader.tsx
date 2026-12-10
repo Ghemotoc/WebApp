@@ -4,9 +4,9 @@
  *
  * The name as the heading, then a meta line: the role in bold, the chapters told from the
  * character's point of view ("point of view in 10 chapters", bundle GAPS-1) and the first
- * appearance ("first appears in chapter 1"). Under it the face (a circle of initials until a drawn
- * picture passes the check, story 6.3) beside "Choose a picture" and its line. Flat on the page,
- * as the board draws it: no card. For a book in a series, a line under the meta line says how
+ * appearance ("first appears in chapter 1"), then "Choose a picture" and its line; the 104 px face
+ * (a circle of initials until a drawn picture passes the check, story 6.3) sits at the left of it
+ * all (board E23 in the new look, NEWLOOK-8a). Flat on the page, as the board draws it: no card. For a book in a series, a line under the meta line says how
  * many books share a series character, or offers "Move into the series" (PREMIUM-2b, board E42).
  * Who uses it: CharacterSheet. What it calls: MetaLine, useCharacterAppearances (for the point of
  * view count), CharacterFace, CharacterPictureSection and SeriesShareLine.
@@ -63,30 +63,31 @@ function useHeaderFacts({
 export function CharacterSheetHeader(props: CharacterSheetHeaderProps) {
   const { cast, character, saveChange } = props;
   const facts = useHeaderFacts({ cast, character });
+  // The face at the left, the name, facts and picture controls beside it (board E23).
   return (
-    <div className="flex min-w-0 flex-col gap-4">
-      <div className="flex min-w-0 flex-col gap-1">
-        <h2 id="atlas-character-heading" className="m-0 type-title wrap-anywhere text-ink-heading">
-          {character.name}
-        </h2>
-        <MetaLine facts={facts} />
-      </div>
-      {/* A book in a series: "Shared with 2 books", or "Move into the series" (PREMIUM-2b, E42). */}
-      <SeriesShareLine
-        storySlug={cast.storySlug}
-        series={cast.series}
-        kind="character"
-        itemId={character.id}
-        fromSeries={character.fromSeries}
-        sharedWith={character.sharedWith}
+    <div className="flex min-w-0 flex-wrap items-start gap-5 border-b border-hairline pb-6">
+      <CharacterFace
+        id={character.id}
+        name={character.name}
+        character={character}
+        size="large"
+        alt={character.pictureAlt}
       />
-      <div className="flex min-w-0 items-start gap-4">
-        <CharacterFace
-          id={character.id}
-          name={character.name}
-          character={character}
-          size="large"
-          alt={character.pictureAlt}
+      <div className="flex min-w-0 flex-1 basis-72 flex-col gap-3">
+        <div className="flex min-w-0 flex-col gap-1">
+          <h2 id="atlas-character-heading" className="m-0 type-h2 wrap-anywhere text-ink-heading">
+            {character.name}
+          </h2>
+          <MetaLine facts={facts} />
+        </div>
+        {/* A book in a series: "Shared with 2 books", or "Move into the series" (PREMIUM-2b, E42). */}
+        <SeriesShareLine
+          storySlug={cast.storySlug}
+          series={cast.series}
+          kind="character"
+          itemId={character.id}
+          fromSeries={character.fromSeries}
+          sharedWith={character.sharedWith}
         />
         <CharacterPictureSection
           character={character}

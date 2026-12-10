@@ -97,10 +97,9 @@ async function newCharacter(page: Page, name: string) {
   await expect(page.locator('#atlas-character-name-save')).toHaveText('Saved');
 }
 
-/** Opens a folded card on the sheet by its title, unless it is open already (CALM-9, board E23). */
+/** Finds a group on the sheet by its heading: every group is open (board E23, NEWLOOK-8a). */
 async function openCard(page: Page, title: RegExp) {
-  const button = page.getByRole('button', { name: title }).first();
-  if ((await button.getAttribute('aria-expanded')) === 'false') await button.click();
+  await expect(page.getByRole('region', { name: title }).first()).toBeVisible();
 }
 
 test.describe('Story Atlas characters (S1-E17-08 to S1-E17-13)', () => {
@@ -122,9 +121,8 @@ test.describe('Story Atlas characters (S1-E17-08 to S1-E17-13)', () => {
     await expect(page.locator('#atlas-character-role-save')).toHaveText('Saved');
     await page.getByRole('textbox', { name: 'Pronouns' }).fill('she/her');
     await expect(page.locator('#atlas-character-pronouns-save')).toHaveText('Saved');
-    // A long box grows with the text (S1-E17-09). "What they want" sits in the Inside card,
-    // which folds shut until opened (CALM-9, board E23).
-    await page.getByRole('button', { name: /^Inside/ }).click();
+    // A long box grows with the text (S1-E17-09). "What they want" sits in the Inside group,
+    // open like every group of the sheet (board E23, NEWLOOK-8a).
     const wants = page.getByRole('textbox', { name: 'What they want' });
     const shortHeight = (await wants.boundingBox())?.height ?? 0;
     await wants.fill(
@@ -132,8 +130,7 @@ test.describe('Story Atlas characters (S1-E17-08 to S1-E17-13)', () => {
     );
     await expect(page.locator('#atlas-character-wants-save')).toHaveText('Saved');
     expect((await wants.boundingBox())?.height ?? 0).toBeGreaterThan(shortHeight);
-    // First appearance sits in the In the story card, folded shut too.
-    await page.getByRole('button', { name: /^In the story/ }).click();
+    // First appearance sits in the In the story group.
     await page.getByLabel('First appearance').selectOption('e2ecast1');
     await expect(page.locator('#atlas-character-first-appearance-save')).toHaveText('Saved');
 
@@ -155,7 +152,9 @@ test.describe('Story Atlas characters (S1-E17-08 to S1-E17-13)', () => {
   }) => {
     const page = await openAs(browser, 'adult_writer', castAddress);
     // Board E22: with no character open, the place beside the list says what to do.
-    await expect(page.getByText('Choose a character to open their sheet.')).toBeVisible();
+    await expect(
+      page.getByText('Choose a character to open their sheet', { exact: true }),
+    ).toBeVisible();
     await newCharacter(page, 'Ștefan the Keeper');
     await page.getByLabel('Role').selectOption('antagonist');
     await expect(page.locator('#atlas-character-role-save')).toHaveText('Saved');
@@ -165,8 +164,8 @@ test.describe('Story Atlas characters (S1-E17-08 to S1-E17-13)', () => {
     await expect(rows.nth(1)).toContainText('Ștefan the Keeper');
     await expect(rows.nth(1)).toContainText('Antagonist');
     await expect(rows.nth(1)).toContainText('ȘT');
-    // Beside an open sheet the list has no filter (board E23); with none open it has (E22).
-    await expect(page.getByRole('searchbox', { name: 'Filter characters' })).toHaveCount(0);
+    // The filter stays above the list beside an open sheet too (boards E22 and E23, NEWLOOK-8a).
+    await expect(page.getByRole('searchbox', { name: 'Filter characters' })).toBeVisible();
     const sheet = await page
       .getByRole('heading', { level: 2, name: 'Ștefan the Keeper' })
       .boundingBox();
@@ -211,8 +210,7 @@ test.describe('Story Atlas characters (S1-E17-08 to S1-E17-13)', () => {
     );
 
     await page.getByRole('link', { name: 'Ana Mureșan' }).click();
-    // A field of the writer's own sits in the Character fields section, folded shut (story 6.4).
-    await page.getByRole('button', { name: /^Character fields/ }).click();
+    // A field of the writer's own sits in the Character fields section, open (board E23).
     await page.getByRole('textbox', { name: 'Turned by' }).fill('Nobody yet');
     await expect(page.locator('[id$="-save"]').filter({ hasText: 'Saved' }).first()).toBeVisible();
     await page.getByRole('textbox', { name: 'Turned by' }).blur();
@@ -226,7 +224,6 @@ test.describe('Story Atlas characters (S1-E17-08 to S1-E17-13)', () => {
     await fields.getByRole('button', { name: 'Bring back Turned by' }).click();
     await expect(fields.getByRole('button', { name: 'Remove Turned by' })).toBeVisible();
     await page.getByRole('link', { name: 'Ana Mureșan' }).click();
-    await page.getByRole('button', { name: /^Character fields/ }).click();
     await expect(page.getByRole('textbox', { name: 'Turned by' })).toHaveValue('Nobody yet');
     await page.context().close();
   });

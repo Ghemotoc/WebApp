@@ -155,10 +155,11 @@
     "count_few": "{{count}} characters",
     "count_other": "{{count}} characters",
     "filter": "Filter characters",
-    "filterHint": "By name, or by what they’re also known as.",
+    "filterHint": "By name, or by what they’re also known as",
     "none": "No characters yet. Add the first with New character.",
     "noMatch": "No one matches “{{filter}}”.",
-    "choose": "Choose a character to open their sheet.",
+    "choose": "Choose a character to open their sheet",
+    "chooseNote": "Or add one with New character. The hint folds away after 3 visits.",
     "backToCast": "Characters",
     "notFound": "That character isn’t in this story any more.",
     "createFailed": "The character wasn’t added. Check your connection and try again.",
@@ -265,6 +266,7 @@
     "delete": {
       "heading": "Delete this character",
       "button": "Delete character",
+      "note": "Asks first: the picture goes too, and this can’t be undone.",
       "confirm": "Delete {{name}}? Their picture goes too, and this can’t be undone.",
       "yes": "Yes, delete",
       "keep": "Keep {{name}}",
@@ -275,20 +277,7 @@
       "open": "Open characters",
       "recentList": "Characters · edited recently"
     },
-    "foldHints": {
-      "lookAndVoice": "Appearance, voice and mannerisms",
-      "inside": "Wants, needs, fears and secrets",
-      "inTheStory": "Arc and key lines",
-      "relationships_one": "{{count}} relationship",
-      "relationships_few": "{{count}} relationships",
-      "relationships_other": "{{count}} relationships",
-      "chapters_one": "{{count}} chapter",
-      "chapters_few": "{{count}} chapters",
-      "chapters_other": "{{count}} chapters",
-      "places_one": "{{count}} place",
-      "places_few": "{{count}} places",
-      "places_other": "{{count}} places"
-    }
+    "where": "Where they are"
   },
   "fieldsSection": {
     "heading": "Character fields",

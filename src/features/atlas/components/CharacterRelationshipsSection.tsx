@@ -22,7 +22,7 @@ import { useRelationshipWords } from '../hooks/useRelationshipWords';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { AddRelationshipDialog } from './AddRelationshipDialog';
-import { FoldingCard } from './FoldingCard';
+import { SheetSection } from './SheetSection';
 import { RelationshipList } from './RelationshipList';
 
 /** The address's sign that the dialog is open: ?add=relationship (the top bar links to it). */
@@ -76,11 +76,8 @@ export function CharacterRelationshipsSection({
   const { isOpen, setOpen } = useAddDialogState();
   return (
     <>
-      {/* Folds shut with the count beside the title (CALM-9, board E23: "[N] relationships"). */}
-      <FoldingCard
-        title={t('connections.list.sheetHeading')}
-        hint={t('characters.foldHints.relationships', { count: mine.length })}
-      >
+      {/* Open, with the count at the right of the heading (board E23, NEWLOOK-8a). */}
+      <SheetSection title={t('connections.list.sheetHeading')} count={mine.length}>
         <RelationshipList
           relationships={mine}
           words={words}
@@ -90,14 +87,19 @@ export function CharacterRelationshipsSection({
         />
         {cast.characters.length > 1 && (
           <>
-            <Button variant="secondary" className="self-start" onClick={() => setOpen(true)}>
-              <ActionIcon name="link" />
+            <Button
+              variant="secondary"
+              size="small"
+              className="self-start"
+              onClick={() => setOpen(true)}
+            >
+              <ActionIcon name="plus" />
               {t('connections.add.open')}
             </Button>
             <p className="m-0 type-meta">{t('connections.add.sheetNote')}</p>
           </>
         )}
-      </FoldingCard>
+      </SheetSection>
       <AddRelationshipDialog
         isOpen={isOpen && cast.characters.length > 1}
         onClose={() => setOpen(false)}

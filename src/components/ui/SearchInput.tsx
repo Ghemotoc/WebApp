@@ -26,6 +26,8 @@ export interface SearchInputProps extends InputHTMLAttributes<HTMLInputElement> 
    * left out, the 52 px search field of a page.
    */
   isCompact?: boolean;
+  /** True to show the label above the field (the Characters filter, board E22); hidden otherwise. */
+  isLabelShown?: boolean;
 }
 
 /**
@@ -39,6 +41,7 @@ export function SearchInput({
   onChange,
   ref,
   isCompact = false,
+  isLabelShown = false,
   ...inputProps
 }: SearchInputProps) {
   /** Corrects Romanian letters, then hands the change to the form. */
@@ -47,11 +50,13 @@ export function SearchInput({
     onChange?.(event);
   }
 
-  return (
+  const field = (
     <div className="relative">
-      <label htmlFor={id} className="sr-only">
-        {label}
-      </label>
+      {!isLabelShown && (
+        <label htmlFor={id} className="sr-only">
+          {label}
+        </label>
+      )}
       <SearchIcon
         className={cn(
           'pointer-events-none absolute top-1/2 -translate-y-1/2 text-ink-muted',
@@ -69,6 +74,16 @@ export function SearchInput({
         {...inputProps}
         onChange={handleChange}
       />
+    </div>
+  );
+  // Step 2: a shown label sits above the field, as every field's label does.
+  if (!isLabelShown) return field;
+  return (
+    <div className="flex flex-col gap-2">
+      <label htmlFor={id} className="type-label font-semibold text-ink-heading">
+        {label}
+      </label>
+      {field}
     </div>
   );
 }

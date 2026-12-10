@@ -119,12 +119,11 @@ async function openAs(
 }
 
 /**
- * Opens the Relationships card on a character's sheet: every card but Basics folds shut on a
- * fresh sheet (CALM-9, board E23). Does nothing when it is open already.
+ * Waits for the Relationships group on a character's sheet: every group is open on the new-look
+ * sheet (board E23, NEWLOOK-8a).
  */
 async function openRelationshipsCard(page: Page) {
-  const button = page.getByRole('button', { name: /^Relationships/ });
-  if ((await button.getAttribute('aria-expanded')) === 'false') await button.click();
+  await expect(page.getByRole('region', { name: 'Relationships', exact: true })).toBeVisible();
 }
 
 /** Opens "Add a relationship" over a character's sheet (story 6.5) and returns the dialog. */
