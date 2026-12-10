@@ -86,11 +86,21 @@ function NoThanksNote({ chat }: { chat: Conversation }) {
 }
 
 /**
- * What the reader can do at the bottom of the chat.
+ * What the reader can do at the bottom of the chat. The Inbox (NEWLOOK-9a) shows the same bottom
+ * with the labelled Send of its board.
  *
+ * @param props.composerLook - the Send button's look (round in Messages, labelled in the Inbox)
  * @returns the request's buttons, the box, or a note
  */
-function ChatBottom({ chat, state }: { chat: Conversation; state: ChatState }) {
+export function ChatBottom({
+  chat,
+  state,
+  composerLook = 'round',
+}: {
+  chat: Conversation;
+  state: ChatState;
+  composerLook?: 'round' | 'labelled';
+}) {
   const { t } = useMessagesTranslation();
   const name = chat.displayName;
   const shared = useSharedLink();
@@ -123,6 +133,7 @@ function ChatBottom({ chat, state }: { chat: Conversation; state: ChatState }) {
           waitMinutes={state.sendState.waitMinutes}
           onSend={sendAndForgetLink}
           initialBody={shared.link ?? ''}
+          sendLook={composerLook}
         />
       </>
     );
@@ -137,7 +148,7 @@ function ChatBottom({ chat, state }: { chat: Conversation; state: ChatState }) {
  *
  * @returns the scroll region
  */
-function MessagesRegion({ chat }: { chat: Conversation }) {
+export function MessagesRegion({ chat }: { chat: Conversation }) {
   const { t } = useMessagesTranslation();
   const regionRef = useRef<HTMLDivElement>(null);
   const newest = chat.messages.at(-1)?.id;

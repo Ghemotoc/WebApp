@@ -37,6 +37,11 @@ export interface MessageComposerProps {
   onSend: (body: string) => Promise<unknown>;
   /** Words the box starts with (a story link being shared); empty when left out. */
   initialBody?: string;
+  /**
+   * round (Messages, board E13 of the user stories): the round Send inside a pill field.
+   * labelled (the Inbox, new-look board E11): a field with the raspberry "Send" button beside it.
+   */
+  sendLook?: 'round' | 'labelled';
 }
 
 /**
@@ -75,6 +80,31 @@ function SendButton({ label, isSending }: { label: string; isSending: boolean })
 }
 
 /**
+ * The Inbox's Send (new-look board E11, kit .ixcomp): the raspberry main button beside the field,
+ * 48 px tall, with the paper-plane icon and the word.
+ *
+ * @returns the submit button
+ */
+function LabelledSendButton({ label, isSending }: { label: string; isSending: boolean }) {
+  return (
+    <button
+      type="submit"
+      disabled={isSending}
+      className="button-main inline-flex h-12 flex-none cursor-pointer items-center justify-center gap-2 rounded-field px-5 type-label disabled:cursor-not-allowed disabled:opacity-50"
+    >
+      <ActionIcon name="send" size={20} />
+      {label}
+    </button>
+  );
+}
+
+/** The text box's classes for each look: a pill around the round Send, or a plain field. */
+const boxClasses = {
+  round: 'rounded-[22px] pr-12 pl-4',
+  labelled: 'min-h-12 rounded-field px-4',
+} as const;
+
+/**
  * Sends a message at most once at a time. A double click fires two submits before Send can turn
  * off, so a ref (which changes at once, unlike state) lets only the first through until it settles.
  *
@@ -108,6 +138,7 @@ export function MessageComposer({
   waitMinutes,
   onSend,
   initialBody = '',
+  sendLook = 'round',
 }: MessageComposerProps) {
   const { t } = useMessagesTranslation();
   const [body, setBody] = useState(initialBody);
@@ -128,8 +159,9 @@ export function MessageComposer({
       onSubmit={missing.submitWhenReady(gate.submit)}
       className="flex flex-col gap-2"
     >
-      {/* Board E13: one pill field with the round Send inside at the right, the one main button. */}
-      <div className="relative">
+      {/* Board E13: one pill field with the round Send inside at the right, the one main button.
+          The Inbox (new-look E11) puts a labelled Send beside a plain field instead. */}
+      <div className={sendLook === 'round' ? 'relative' : 'flex items-end gap-3'}>
         <label htmlFor="message-body" className="sr-only">
           {t('chat.composerLabel', { name: otherName })}
         </label>
@@ -143,9 +175,13 @@ export function MessageComposer({
           onChange={(event) => gate.whileEditing(setBody)(event.target.value)}
           aria-describedby={missing.isShown ? 'message-body-missing' : undefined}
           aria-invalid={missing.isShown ? true : undefined}
-          className="block max-h-40 min-h-11 w-full resize-none rounded-[22px] border border-control-border bg-surface py-2 pr-12 pl-4 type-body text-ink [field-sizing:content] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus-ring)"
+          className={`block max-h-40 min-h-11 w-full resize-none border border-control-border bg-surface py-2 type-body text-ink [field-sizing:content] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus-ring) ${boxClasses[sendLook]}`}
         />
-        <SendButton label={t('chat.send')} isSending={isSending} />
+        {sendLook === 'round' ? (
+          <SendButton label={t('chat.send')} isSending={isSending} />
+        ) : (
+          <LabelledSendButton label={t('chat.send')} isSending={isSending} />
+        )}
       </div>
       <FieldProblem id="message-body-missing" isShown={missing.isShown}>
         {t('chat.missing')}

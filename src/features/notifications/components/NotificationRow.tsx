@@ -75,7 +75,7 @@ function Sentence({
  *
  * @returns the row's text
  */
-function RowWords({
+export function RowWords({
   text,
   notification,
 }: {
@@ -121,7 +121,7 @@ function BrandInitial() {
  *
  * @returns the decorative avatar or icon
  */
-function RowStart({ notification }: { notification: AppNotification }) {
+export function RowStart({ notification }: { notification: AppNotification }) {
   const firstActor = notification.actors[0];
   if (notification.category === 'staff') return <BrandInitial />;
   if (firstActor === undefined) return <NotificationIcon category={notification.category} />;

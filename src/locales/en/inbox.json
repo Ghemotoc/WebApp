@@ -1,0 +1,64 @@
+{
+  "title": "Inbox",
+  "documentTitle": "Inbox",
+  "signedOut": "Log in to see the Inbox.",
+  "logIn": "Log in",
+  "loadFailed": "The Inbox couldn't load. Try again in a moment.",
+  "listLabel": "Inbox list",
+  "markAllRead": "Mark everything as read",
+  "markFailed": "The notes couldn't be marked as read. Try again.",
+  "showOlder": "Show older notes",
+  "filters": {
+    "label": "Show",
+    "everything": "Everything",
+    "messages": "Messages",
+    "notes": "Notes",
+    "requests": "Requests"
+  },
+  "empty": {
+    "everything": "Nothing here yet.",
+    "messages": "No messages yet.",
+    "notes": "No notes yet.",
+    "requests": "No requests waiting."
+  },
+  "row": {
+    "new": "New",
+    "message": "message",
+    "request": "message request",
+    "you": "You: {{text}}",
+    "removed": "[Removed by the moderation team]",
+    "waiting": "Waiting for an answer",
+    "saidNoThanks": "Said no thanks",
+    "notFollowed": "Not followed yet. {{text}}",
+    "notFollowedOnly": "Not followed yet."
+  },
+  "request": {
+    "accept": "Accept",
+    "decline": "Decline",
+    "block": "Block",
+    "acceptName": "Accept the request from {{name}}",
+    "declineName": "Decline the request from {{name}}",
+    "blockName": "Block {{name}}",
+    "accepted": "Accepted",
+    "inMessages": "{{name}} is in Messages now",
+    "declined": "Declined. {{name}} isn't told.",
+    "failed": "That didn't work. Try again in a moment."
+  },
+  "panel": {
+    "pick": "Pick a message or a note to read it here.",
+    "back": "Back to the Inbox",
+    "profile": "Profile",
+    "chatLabel": "Chat with {{name}}",
+    "noteLabel": "Note from {{name}}"
+  },
+  "note": {
+    "openIn": "Open in chapter {{number}}",
+    "openNote": "Open in the chapter",
+    "replyLabel": "Reply to {{name}}",
+    "replyHint": "The reply goes into the chapter's notes, not into Messages.",
+    "reply": "Reply",
+    "missing": "Write a reply first.",
+    "sent": "Reply posted in the chapter's notes.",
+    "failed": "The reply couldn't be posted. Try again in a moment."
+  }
+}
