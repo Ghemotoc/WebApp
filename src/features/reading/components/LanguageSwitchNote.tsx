@@ -22,16 +22,20 @@ import { chapterPhrase, type ChapterKindPlace } from '@/lib/chapter-kinds';
  * How long, in milliseconds, to keep at it before giving up, whatever happens. The parts under the
  * text load after it, and until they are there the page can be too short to reach the paragraph:
  * on a slow computer that took longer than four seconds (CI, 6 Dec 2026: the reader stayed a few
- * paragraphs short), so the job waits up to ten. The reader still takes over the moment they move.
+ * paragraphs short), so the job waits up to ten, plus the hold after it (timeToHold). The reader
+ * still takes over the moment they move.
  */
-const mostTimeToTry = 10000;
+const mostTimeToTry = 15000;
 
 /**
  * How long, in milliseconds, the paragraph is held in place after it first appears. The rest of
- * the page (the comments, the bars, the parts under the text) can still be drawing and push it
- * about well after the text itself is there, above all on a slow computer.
+ * the page (the comments, the bars, the parts above and under the text) can still be drawing and
+ * push it about well after the text itself is there, above all on a slow computer: a second and a
+ * half was too short there (CI, 10 Dec 2026: something drawn above the text after the hold had
+ * ended pushed the paragraph down, off the screen). Holding longer costs a reader nothing, because
+ * the hold stops the moment they scroll, tap or press a key.
  */
-const timeToHold = 1500;
+const timeToHold = 5000;
 
 /**
  * How long, in milliseconds, to wait for the paragraph itself before settling on the one before
@@ -122,7 +126,7 @@ const readerScrollEvents = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as 
  * The scroll is instant, not smooth: this puts the reader back where they were, like the
  * browser's own back button, and a smooth scroll can be cut short by anything else that moves
  * the page in the first moments (the rest of the chapter, the comments and the bars still
- * drawing). For a second and a half afterwards (timeToHold) the paragraph is checked on every
+ * drawing). For five seconds afterwards (timeToHold) the paragraph is checked on every
  * frame and put back if the page moved under it (CI, 24 Nov 2026: the reader sometimes stayed
  * near the top of the chapter).
  * The moment the reader scrolls, taps or presses a key, the page is theirs and this stops.
