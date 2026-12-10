@@ -1,12 +1,15 @@
 /**
- * ThreadFollowButton: "Follow thread" in the thread's side column (bundle GAPS-16, part a; story
- * S1-E8-02; board 5.2).
+ * ThreadFollowButton: "Follow thread" under the thread's title (bundle GAPS-16, part a; story
+ * S1-E8-02; NEWLOOK-9b, board F05).
  *
- * A grey glass button that switches: "Follow thread" before, a tick and "Following" after, with
- * aria-pressed so the state is never shown by its words or colour alone. A line under it says
- * what following does. Shown only to a signed-in reader; a failure says so in plain words.
- * Who uses it: ThreadSidePanel. What it calls: useThreadFollow → follow_forum_thread().
+ * A quiet button that switches: "Follow thread" before, a tick and "Following" after, with
+ * aria-pressed so the state is never shown by its words or colour alone. What following does is
+ * read out with the button (a hidden line it points at). Shown only to a signed-in reader; a
+ * failure says so in plain words.
+ * Who uses it: ThreadHeader. What it calls: useThreadFollow → follow_forum_thread().
  */
+import { useId } from 'react';
+
 import { CheckIcon } from '@/components/icons/CheckIcon';
 import { Button } from '@/components/ui/Button';
 import { useSession } from '@/features/auth/hooks/useSession';
@@ -29,19 +32,22 @@ export function ThreadFollowButton({ threadNumber, isFollowing }: ThreadFollowBu
   const { t } = useForumsTranslation();
   const { userId } = useSession();
   const following = useThreadFollow();
+  const hintId = useId();
   if (userId === null) return null;
   return (
     <div className="flex flex-col gap-2">
       <Button
         variant="secondary"
         aria-pressed={isFollowing}
+        aria-describedby={hintId}
         disabled={following.isRunning}
         onClick={() => following.run({ threadNumber, wanted: !isFollowing })}
       >
         {isFollowing && <CheckIcon />}
         {t(isFollowing ? 'thread.follow.following' : 'thread.follow.follow')}
       </Button>
-      <p className="m-0 type-body text-ink-muted">
+      {/* Board F05 draws the button alone; what it does is read out with it, not shown. */}
+      <p id={hintId} className="sr-only">
         {t(isFollowing ? 'thread.follow.hintOn' : 'thread.follow.hintOff')}
       </p>
       {following.failed && (

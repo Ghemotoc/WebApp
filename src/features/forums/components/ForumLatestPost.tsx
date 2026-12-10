@@ -30,7 +30,11 @@ function WriterCircle({ post }: { post: LatestPost }) {
   return (
     <Link
       to={`/u/${post.writerHandle}`}
-      aria-label={post.writerName}
+      // A shortcut for the mouse only, left out for screen readers and the keyboard: a circle
+      // named after the writer would not match its visible initials (axe), and the row's own
+      // link already leads on.
+      aria-hidden="true"
+      tabIndex={-1}
       className="inline-flex size-8 flex-none rounded-full"
     >
       {circle}

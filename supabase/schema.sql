@@ -30941,6 +30941,9 @@ CREATE OR REPLACE FUNCTION "public"."forum_thread_header_json"("target" "public"
     'view_count', coalesce((select views.total from public.forum_thread_views as views
                             where views.thread_id = target.id), 0),
     'last_post_number', target.last_post_number,
+    -- NEWLOOK-9b (board F05): the first post new to the reader, for "First new post" and the
+    -- "New since the last visit" line; null for a visitor or when nothing is new.
+    'first_unread_post', public.forum_first_unread_post(target),
     -- MUST-1d, CALM-7d: the moment a class assignment is due (null for every other thread).
     'due_at', target.due_at,
     'is_sticky', target.is_sticky,
