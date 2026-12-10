@@ -37,7 +37,7 @@ import { AtlasPageHeading } from './AtlasPageHeading';
 import { AtlasFrame } from './AtlasFrame';
 import { IdeaItem } from './IdeaItem';
 import { IdeasSide } from './IdeasSide';
-import { SeriesListTools } from './SeriesListTools';
+import { SeriesListNote, SeriesListTools } from './SeriesListTools';
 import { IdeaQuickAdd } from './IdeaQuickAdd';
 
 /** The list's id, so the focus can land on it once a note is deleted. */
@@ -181,6 +181,9 @@ function IdeaList({ slug, ideas }: { slug: string; ideas: StoryIdeas }) {
           <p className="m-0 type-body text-ink-muted">{t(`ideas.empty.${filter}`)}</p>
         )}
         <ShownNotes slug={slug} ideas={ideas} shown={shown} filter={filter} />
+        {ideas.series !== null && ideas.items.length > 0 && (
+          <SeriesListNote kind="ideas" seriesName={ideas.series.name} />
+        )}
       </div>
     </section>
   );

@@ -40,7 +40,7 @@ import { AddFromSeriesButton } from './AddFromSeriesDialog';
 import { BibleContents } from './BibleContents';
 import { BibleEntryView } from './BibleEntryView';
 import { BibleSectionsManager } from './BibleSectionsManager';
-import { SeriesListTools } from './SeriesListTools';
+import { SeriesListNote, SeriesListTools } from './SeriesListTools';
 
 /** "Sections": on a phone, the way back from an open entry to the list (board E27). */
 function BackToSections({ slug }: { slug: string }) {
@@ -77,6 +77,12 @@ function OpenEntry({ slug, bible, entryId }: { slug: string; bible: StoryBible; 
       }}
     />
   );
+}
+
+/** Under the contents of a book in a series: what a series entry means (board E42's note). */
+function EntriesSeriesNote({ bible }: { bible: StoryBible }) {
+  if (bible.series === null || bible.entries.length === 0) return null;
+  return <SeriesListNote kind="entries" seriesName={bible.series.name} />;
 }
 
 /** The contents and the right-hand side: the open entry, or the section manager. */
@@ -120,13 +126,14 @@ function BibleBody({
           />
         </div>
       )}
-      <div className={`${contentsClass} min-w-0 flex-col`}>
+      <div className={`${contentsClass} min-w-0 flex-col gap-4`}>
         <BibleContents
           slug={slug}
           bible={shownBible}
           openEntryId={entryId}
           onCreateEntry={createEntry}
         />
+        <EntriesSeriesNote bible={bible} />
       </div>
       <div className="flex min-w-0 flex-col gap-4">
         {entryId !== undefined && <BackToSections slug={slug} />}

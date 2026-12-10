@@ -43,7 +43,7 @@ import { AtlasFrame } from './AtlasFrame';
 import { CastList } from './CastList';
 import { CharacterSheet } from './CharacterSheet';
 import { NewCharacterButton } from './NewCharacterButton';
-import { SeriesListTools } from './SeriesListTools';
+import { SeriesListNote, SeriesListTools } from './SeriesListTools';
 
 /** The open character's sheet, or a plain line when the address names no character. */
 function OpenCharacter({
@@ -168,7 +168,8 @@ function CastBody({
   const [seriesFilter, setSeriesFilter] = useState<SeriesFilter>('all');
   return (
     <div className="grid items-start gap-6 min-[1024px]:grid-cols-[220px_minmax(0,1fr)] min-[1280px]:grid-cols-[300px_minmax(0,1fr)] min-[1280px]:gap-8">
-      {/* A book in a series: the filter and its count line across the page (board E42). */}
+      {/* A book in a series: the filter and its count line across the page, and its note under the
+          list (board E42). */}
       {cast.series !== null && !isOpen && (
         <div className="min-w-0 min-[1024px]:col-span-2">
           <SeriesListTools
@@ -200,6 +201,11 @@ function CastBody({
             <ChooseCharacter />
           </div>
         )
+      )}
+      {cast.series !== null && !isOpen && cast.characters.length > 0 && (
+        <div className="min-w-0 min-[1024px]:col-span-2">
+          <SeriesListNote kind="characters" seriesName={cast.series.name} />
+        </div>
       )}
     </div>
   );

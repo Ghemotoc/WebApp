@@ -13,6 +13,7 @@
  */
 import { useState } from 'react';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { MetaLine } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
@@ -119,6 +120,7 @@ export function AddFromSeriesButton({ storySlug, kind }: { storySlug: string; ki
   return (
     <>
       <Button variant="secondary" onClick={() => setIsOpen(true)}>
+        <ActionIcon name="folder" />
         {t('series.items.add.button')}
       </Button>
       <Sheet
