@@ -152,6 +152,29 @@ function boxLinks(whyId: string, errorId: string, problem: string | undefined): 
 }
 
 /**
+ * The group's legend, "Date of birth", with its fact "i". The tip opens from the legend's left
+ * edge (opensFromRow), so it fits a 390 px screen.
+ *
+ * @param props.whyId - the tooltip's id, which the day, month and year boxes point to
+ * @returns the legend
+ */
+function BirthDateLegend({ whyId }: { whyId: string }) {
+  const { t } = useAuthTranslation();
+  return (
+    <legend className="relative mb-2 flex items-center gap-2 p-0 type-body font-semibold text-ink">
+      {t('signUp.birthDate.label')}
+      <InfoTooltip
+        tooltipId={whyId}
+        buttonLabel={t('signUp.birthDate.why')}
+        text={t('signUp.birthDate.tooltip')}
+        isFact
+        opensFromRow
+      />
+    </legend>
+  );
+}
+
+/**
  * Renders the fieldset.
  *
  * @returns the legend with its "i", the three boxes, the lines and any problem
@@ -169,15 +192,7 @@ export function DateOfBirthField({
   const links = boxLinks(whyId, errorId, problem);
   return (
     <fieldset className="relative m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
-      <legend className="mb-2 flex items-center gap-2 p-0 type-body font-semibold text-ink">
-        {t('signUp.birthDate.label')}
-        <InfoTooltip
-          tooltipId={whyId}
-          buttonLabel={t('signUp.birthDate.why')}
-          text={t('signUp.birthDate.tooltip')}
-          isFact
-        />
-      </legend>
+      <BirthDateLegend whyId={whyId} />
       <div className="grid grid-cols-[88px_minmax(0,1fr)_112px] gap-3">
         <DatePart label={t('signUp.birthDate.day')} htmlFor={`${idPrefix}-birth-day`}>
           <NumberBox
