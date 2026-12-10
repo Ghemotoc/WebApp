@@ -5,14 +5,14 @@
  *
  * The entry reads like a page (user stories bundle 6, story 6.17, board E36): its section's name
  * as a quiet line, the title, the text in the story's font with [[Name]] links that open only
- * public items, and Report; the writer's tags stay on the writer's side. Beside it, "More from the
- * world" lists the other public entries as rows. The preview leaves Report out and marks an entry
+ * public items, and Report; the writer's tags stay on the writer's side. Under it, "More from the
+ * world" lists the other public entries as rows that are links, each with a chevron. The preview leaves Report out and marks an entry
  * waiting for a chapter (S1-E17-35). Who uses it: PublicPlanView. What it calls: BibleMarkdown,
- * MetaLine, useBibleSectionName, ReportButton, PlanGuardPill and lib/worldEntries.ts.
+ * ChevronRightIcon, useBibleSectionName, ReportButton, PlanGuardPill and lib/worldEntries.ts.
  */
 import { Link } from 'react-router';
 
-import { MetaLine } from '@/components/ui/MetaLine';
+import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
 import { ReportButton } from '@/features/reporting/components/ReportButton';
 
 import type { PublicPlan } from '../api/publicPlan';
@@ -51,20 +51,27 @@ function MoreFromWorld({
     <aside aria-labelledby="atlas-world-more-heading" className="flex min-w-0 flex-col gap-4">
       <h2
         id="atlas-world-more-heading"
-        className="m-0 font-heading type-heading font-bold text-ink-heading"
+        className="m-0 font-heading type-subheading font-semibold text-ink-heading"
       >
         {t('publicPlan.world.more')}
       </h2>
-      <ul className="m-0 flex list-none flex-col p-0">
+      <ul className="m-0 flex list-none flex-col border-b border-hairline p-0">
         {others.map(({ entry, section }) => (
-          <li key={entry.id} className="flex min-w-0 flex-col gap-1 border-t border-hairline py-3">
+          <li key={entry.id} className="border-t border-hairline">
+            {/* Board E36: the whole row is the link, the entry's title over its section and a
+                chevron at the end. */}
             <Link
               to={`${base}/world/${entry.id}`}
-              className="self-start type-label font-semibold wrap-anywhere text-ink-heading no-underline hover:underline"
+              className="group flex min-h-14 min-w-0 items-center gap-3 px-1 py-3 text-ink no-underline"
             >
-              {entry.title}
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="type-label font-semibold wrap-anywhere text-ink-heading group-hover:underline">
+                  {entry.title}
+                </span>
+                <span className="type-meta wrap-anywhere text-ink-muted">{nameOf(section)}</span>
+              </span>
+              <ChevronRightIcon />
             </Link>
-            <MetaLine facts={[{ text: nameOf(section) }]} />
           </li>
         ))}
       </ul>
@@ -75,24 +82,24 @@ function MoreFromWorld({
 /**
  * Renders the page.
  *
- * @returns the entry's article and "More from the world" beside it
+ * @returns the entry's article and "More from the world" under it
  */
 export function PublicWorldEntry({ plan, placed, base, isPreview }: PublicWorldEntryProps) {
   const nameOf = useBibleSectionName();
   const { entry, section } = placed;
-  // Board E36: the entry reads like a page (about 680 px wide), "More from the world" beside it
-  // on wide screens (1.6 to 1); the tabs above lead back to the world, so no back link.
+  // Board E36 (NEWLOOK-8b): the entry reads like a page (about 680 px wide), "More from the world"
+  // under it across the column; the tabs above lead back to the world, so no back link.
   return (
-    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-12">
+    <div className="flex min-w-0 flex-col gap-12">
       <article
         aria-labelledby="atlas-world-entry-heading"
         data-testid="atlas-public-entry"
         className="flex max-w-[680px] min-w-0 flex-col gap-3"
       >
-        <p className="m-0 type-meta wrap-anywhere text-ink-muted">{nameOf(section)}</p>
+        <p className="m-0 eyebrow wrap-anywhere">{nameOf(section)}</p>
         <h2
           id="atlas-world-entry-heading"
-          className="m-0 font-heading type-title font-bold wrap-anywhere text-ink-heading"
+          className="m-0 mt-1 mb-2 font-heading type-h2 font-semibold wrap-anywhere text-ink-heading"
         >
           {entry.title}
         </h2>
@@ -102,7 +109,7 @@ export function PublicWorldEntry({ plan, placed, base, isPreview }: PublicWorldE
             <PlanGuardPill guard={entry.showFrom} />
           </div>
         )}
-        <BibleMarkdown text={entry.body} readsLikePage />
+        <BibleMarkdown text={entry.body} isReaderPage />
         {!isPreview && (
           <div className="self-start">
             <ReportButton itemType="atlas_item" itemReference={entry.id} itemLabel={entry.title} />

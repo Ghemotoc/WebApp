@@ -15,7 +15,7 @@
  * - a title and a name of one very long word stay inside a phone screen (break test);
  * - every page opens with "The story's world" and "<story> by <writer>, shared by the writer",
  *   with the story's cover in the side card (NEWLOOK-8b), and each
- *   world entry has its own page with "More from the world" beside it (GAPS-4);
+ *   world entry has its own page with "More from the world" under it (GAPS-4, board E36);
  * - the reader pages pass axe, don't scroll sideways and draw no doodle at 390, 768
  *   and 1440 px, light and night, Romanian and English.
  * Test data: adult_writer gets one story of its own with two published chapters, two
@@ -318,7 +318,7 @@ test.describe('Story Atlas for readers (S1-E17-32 to S1-E17-35)', () => {
     await expect(visitor.getByText('Moara macină noaptea.', { exact: false })).toHaveCount(0);
 
     // One entry's page (board E36): its section, its text with a link to a public character, and
-    // the rest of the world beside it, the same section's entry first.
+    // the rest of the world under it, the same section's entry first.
     await visitor.getByRole('link', { name: 'Moara', exact: true }).click();
     await expect(visitor).toHaveURL(new RegExp(`/atlas/world/${millEntryId}$`));
     await expect(visitor).toHaveTitle(/^Moara: Moara de pe deal/);

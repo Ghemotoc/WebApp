@@ -46,7 +46,7 @@ export function PublicPlanNav({
                 'inline-flex h-10 items-center rounded-field border px-4 type-label whitespace-nowrap no-underline',
                 area === current
                   ? 'border-chip-on bg-chip-on font-semibold text-chip-on-text'
-                  : 'border-control-border bg-surface text-ink-heading hover:bg-tint',
+                  : 'border-control-border bg-editor-paper font-normal text-ink-heading hover:bg-tint',
               )}
             >
               {t(`publicPlan.areas.${area}`)}
