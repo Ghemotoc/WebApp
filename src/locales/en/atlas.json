@@ -11,20 +11,15 @@
     "storyPage": "Story page"
   },
   "empty": {
-    "title": "Plan a first story",
+    "title": "Plan your first story",
     "description": "Story Atlas keeps each story’s plan beside its chapters: what it’s about, how long it should be and where you are with it. Only you see it.",
     "action": "New story"
   },
   "home": {
     "heading": "Story Atlas",
-    "lead": "Characters, places, connections and the order of things, kept beside each story.",
+    "lead": "Characters, places, connections and the order of things, kept beside each story. Only the writer sees a plan, until an area is shared with readers.",
     "privateNote": "Only you can see a plan, unless you choose what readers see.",
     "loadFailed": "The plans didn’t load. Check the connection and try again.",
-    "count_one": "{{count}} story",
-    "count_few": "{{count}} stories",
-    "count_other": "{{count}} stories",
-    "order": "Most recently edited first.",
-    "listLabel": "Stories with a plan",
     "wordsOnly_one": "{{formatted}} word",
     "wordsOnly_few": "{{formatted}} words",
     "wordsOnly_other": "{{formatted}} words",
@@ -38,12 +33,23 @@
     "essaysOut_one": "{{count}} essay out",
     "essaysOut_few": "{{count}} essays out",
     "essaysOut_other": "{{count}} essays out",
-    "notPublished": "not published"
+    "notPublished": "not published",
+    "writing": "Writing",
+    "shelf": {
+      "inProgress": "In progress",
+      "finished": "Finished",
+      "onHold": "On hold"
+    },
+    "shelfCount_one": "{{count}} plan",
+    "shelfCount_few": "{{count}} plans",
+    "shelfCount_other": "{{count}} plans",
+    "newestFirst": "newest edit first",
+    "onHoldNote": "A plan on hold keeps everything. Change its writing status on At a glance to bring it back."
   },
   "signedOut": "Sign in to plan stories.",
   "notFound": "We couldn’t find that story on this account. It may have been deleted.",
   "loadFailed": "Your plan didn’t load. Check your connection and try again.",
-  "privateNote": "Only you can see this plan.",
+  "privateNote": "Only the writer sees the plan, until an area is shared with readers.",
   "save": {
     "saving": "Saving…",
     "saved": "Saved",
@@ -51,14 +57,15 @@
   },
   "details": {
     "heading": "Story details",
-    "sharedHint": "The title, genre and audience are the story’s own: changing them here changes them in Story settings too.",
+    "sharedHint": "Title, genre and rating are the story’s own: changing them here changes them on the story page too. Everything else on this page is private.",
     "title": "Title",
     "titleRequired": "Give the story a title.",
     "genre": "Genre",
-    "audience": "Audience",
+    "audience": "Rating",
     "logline": "Logline",
-    "loglineHint": "The story in a sentence or two, to remind yourself what it’s about.",
+    "loglineHint": "The story in a sentence or two, to remember what it is about.",
     "seriesName": "Series name",
+    "seriesNameHint": "Make a series from the Atlas home to share one Atlas.",
     "wordTarget": "Word target",
     "wordTargetInvalid": "Use a whole number of words, from 1 to 5,000,000.",
     "writingStatus": "Writing status",
@@ -123,10 +130,10 @@
   },
   "delete": {
     "heading": "Delete this story",
-    "note": "Its whole plan goes with it."
+    "note": "Its whole plan goes with it. Asks for the title first."
   },
   "nav": {
-    "label": "Story Atlas sections",
+    "label": "The plan",
     "glance": "At a glance",
     "characters": "Characters",
     "connections": "Relationships",
@@ -134,7 +141,10 @@
     "storyline": "Storyline",
     "ideas": "Ideas",
     "marketing": "Marketing",
-    "readers": "Readers"
+    "readers": "Readers",
+    "readersOn_one": "{{count}} on",
+    "readersOn_few": "{{count}} on",
+    "readersOn_other": "{{count}} on"
   },
   "characters": {
     "heading": "Characters",
@@ -145,10 +155,11 @@
     "count_few": "{{count}} characters",
     "count_other": "{{count}} characters",
     "filter": "Filter characters",
-    "filterHint": "By name, or by what they’re also known as.",
+    "filterHint": "By name, or by what they’re also known as",
     "none": "No characters yet. Add the first with New character.",
     "noMatch": "No one matches “{{filter}}”.",
-    "choose": "Choose a character to open their sheet.",
+    "choose": "Choose a character to open their sheet",
+    "chooseNote": "Or add one with New character. The hint folds away after 3 visits.",
     "backToCast": "Characters",
     "notFound": "That character isn’t in this story any more.",
     "createFailed": "The character wasn’t added. Check your connection and try again.",
@@ -255,6 +266,7 @@
     "delete": {
       "heading": "Delete this character",
       "button": "Delete character",
+      "note": "Asks first: the picture goes too, and this can’t be undone.",
       "confirm": "Delete {{name}}? Their picture goes too, and this can’t be undone.",
       "yes": "Yes, delete",
       "keep": "Keep {{name}}",
@@ -262,29 +274,17 @@
     },
     "glance": {
       "none": "No characters yet.",
-      "open": "Open characters ({{count}})",
+      "open": "Open characters",
       "recentList": "Characters · edited recently"
     },
-    "foldHints": {
-      "lookAndVoice": "Appearance, voice and mannerisms",
-      "inside": "Wants, needs, fears and secrets",
-      "inTheStory": "Arc and key lines",
-      "relationships_one": "{{count}} relationship",
-      "relationships_few": "{{count}} relationships",
-      "relationships_other": "{{count}} relationships",
-      "chapters_one": "{{count}} chapter",
-      "chapters_few": "{{count}} chapters",
-      "chapters_other": "{{count}} chapters",
-      "places_one": "{{count}} place",
-      "places_few": "{{count}} places",
-      "places_other": "{{count}} places"
-    }
+    "where": "Where they are"
   },
   "fieldsSection": {
     "heading": "Character fields",
-    "hint": "A field you add here shows on every character’s sheet in this story, such as “Turned by”.",
+    "hint": "A field added here shows on every character’s sheet in this story.",
     "none": "No custom fields yet.",
     "name": "New field",
+    "placeholder": "New field, such as “Locker number”",
     "add": "Add field",
     "remove": "Remove",
     "restore": "Bring back",
@@ -363,6 +363,7 @@
       "customLabel": "What is {{from}} to {{to}}?",
       "customHint": "For example “godmother of” or “owes a debt to”.",
       "note": "Note (optional)",
+      "notePlaceholder": "A line only the writer sees",
       "button": "Add relationship",
       "sheetNote": "Each one shows on both characters’ sheets and fills in the map and the family tree.",
       "added": "Relationship added.",
@@ -436,12 +437,8 @@
       "generationsNote": "The same tree in words."
     },
     "clash": {
-      "title": "This clashes with a relationship already here",
-      "explain": "Already here: “{{existing}}”. Saving adds “{{proposed}}” as well.",
-      "bothTrue": "Both can be true in a story. If they are, add a note so you remember how.",
-      "note": "How both are true (optional)",
-      "noteHint": "Only you see this note. It shows with the relationship.",
-      "notePlaceholder": "For example: they share a father",
+      "title": "This clashes with one already there",
+      "explain": "Already there: “{{existing}}”. Saving adds “{{proposed}}” as well, and both show on the sheets, the map and the family tree.",
       "back": "Go back",
       "save": "Save anyway"
     },
@@ -1274,5 +1271,18 @@
     "saved": "Saved as “{{fileName}}”.",
     "failed": "The PDF couldn’t be made. Try again in a moment.",
     "atlasWord": "Atlas"
+  },
+  "paper": {
+    "label": "Plan"
+  },
+  "wordsCard": {
+    "heading": "Words",
+    "target": "of {{target}} · {{percent}}% of the target",
+    "noTarget": "No word target yet",
+    "meter": "{{percent}}% of the word target"
+  },
+  "firstSteps": {
+    "heading": "First steps",
+    "lead": "Start with the people: <newCharacter>New character</newCharacter> or <addRelationship>Add a relationship</addRelationship>."
   }
 }

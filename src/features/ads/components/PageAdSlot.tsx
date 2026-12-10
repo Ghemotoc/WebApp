@@ -10,11 +10,15 @@
  * class space or on a class-only story the server answers with no slot and nothing is drawn
  * (Q70); if the read fails, the slot quietly stays empty, because an ad is never worth an error
  * on someone's page.
+ * While ads are paused (the `ads_paused` flag, ADS-PAUSE; Robert, 9 Dec 2026: no ads until about
+ * 1,000 members post regularly) the slot draws nothing and asks for nothing, not even a reserved
+ * space, so no page shows an empty ad placeholder.
  * Who shows it: the app's pages (the chapter's end, the story page, Discover, Library, …).
- * What it calls: usePageAds() and AdBox.
+ * What it calls: useAdsPaused(), usePageAds() and AdBox.
  */
 import type { AdPageContext, AdPageKey } from '@/schemas/ads';
 
+import { useAdsPaused } from '../hooks/useAdsPaused';
 import { usePageAds } from '../hooks/usePageAds';
 
 import { AdBox } from './AdBox';
@@ -36,11 +40,24 @@ export interface PageAdSlotProps {
 }
 
 /**
- * Renders the slot.
+ * Renders the slot, or nothing at all while ads are paused (ADS-PAUSE).
+ *
+ * @param props - the page's key, the slot's position and context (see PageAdSlotProps)
+ * @returns the slot, or nothing
+ */
+export function PageAdSlot(props: PageAdSlotProps) {
+  // The pause is checked in its own component, so the slot's ad request only runs when ads are on.
+  const areAdsPaused = useAdsPaused();
+  if (areAdsPaused) return null;
+  return <ActivePageAdSlot {...props} />;
+}
+
+/**
+ * Renders the slot while ads are on.
  *
  * @returns the filled slot, a reserved space while loading, or nothing
  */
-export function PageAdSlot({
+function ActivePageAdSlot({
   pageKey,
   position,
   context = {},

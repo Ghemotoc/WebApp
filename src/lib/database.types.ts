@@ -14220,6 +14220,7 @@ export type Database = {
       atlas_picture_file_may_go: { Args: { object_name: string }; Returns: boolean };
       atlas_picture_is_public: { Args: { object_name: string }; Returns: boolean };
       atlas_picture_upload_allowed: { Args: { object_name: string }; Returns: boolean };
+      atlas_section_counts: { Args: { story_slug: string }; Returns: Json };
       atlas_snippet: { Args: { haystack: string; needle: string }; Returns: string };
       attach_notice_to_case: {
         Args: {

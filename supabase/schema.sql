@@ -14566,9 +14566,14 @@ CREATE OR REPLACE FUNCTION "public"."ads_are_barred"("context" "jsonb") RETURNS 
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select public.is_premium_reader()
+  -- The pause comes first: while it is on, nothing else matters (ADS-PAUSE).
+  select public.is_feature_enabled('ads_paused')
+      -- A reader who pays to read without ads (WIDE-3).
+      or public.is_premium_reader()
+      -- A class space shows no ads (Q70).
       or exists (select 1 from public.spaces
                  where spaces.slug = context ->> 'space_slug' and spaces.kind = 'class')
+      -- Nor does a story shared only with a class (Q70).
       or exists (select 1 from public.stories
                  where stories.slug = context ->> 'story_slug' and stories.class_only);
 $$;
@@ -14577,7 +14582,7 @@ $$;
 ALTER FUNCTION "public"."ads_are_barred"("context" "jsonb") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."ads_are_barred"("context" "jsonb") IS 'Internal: no ads in a class space, on a class-only story (S1-E12-01, Q70) or for a premium reader (WIDE-3).';
+COMMENT ON FUNCTION "public"."ads_are_barred"("context" "jsonb") IS 'Internal: no ads while ads_paused is on (ADS-PAUSE), for a premium reader (WIDE-3), in a class space or on a class-only story (S1-E12-01, Q70).';
 
 
 
@@ -16327,6 +16332,55 @@ ALTER FUNCTION "public"."atlas_picture_upload_allowed"("object_name" "text") OWN
 
 
 COMMENT ON FUNCTION "public"."atlas_picture_upload_allowed"("object_name" "text") IS 'True for the story''s writer, a random file name under the story''s ID and picture_uploads on (S1-E17-11).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."atlas_section_counts"("story_slug" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  target_story_id uuid;
+begin
+  -- Step 1: a signed-in writer and their own live story (the same gate as story_plan()).
+  if caller_id is null then
+    raise exception 'Sign in to see your plan.' using errcode = 'insufficient_privilege';
+  end if;
+  target_story_id := public.my_live_story_id(story_slug);
+  if target_story_id is null then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+
+  -- Step 2: one count per section, each read the way its own page reads it.
+  return jsonb_build_object(
+    'outcome', 'ok',
+    'characters', (select count(*) from public.book_characters(target_story_id)),
+    'relationships', (select count(*) from public.book_relationships(target_story_id)),
+    'world', (select count(*) from public.book_bible_entries(target_story_id)),
+    -- The Storyline board shows one card per live chapter.
+    'storyline', (
+      select count(*) from public.chapters
+      where chapters.story_id = target_story_id and chapters.deleted_at is null
+    ),
+    -- Ideas still open: a note marked done leaves the count (it stays on the page under Done).
+    'ideas', (
+      select count(*) from public.book_ideas(target_story_id) as ideas where ideas.done_at is null
+    ),
+    -- How many areas readers can see ("3 on"); 0 when the plan is fully private.
+    'readers', coalesce((
+      select cardinality(story_plans.public_areas) from public.story_plans
+      where story_plans.story_id = target_story_id
+    ), 0)
+  );
+end;
+$$;
+
+
+ALTER FUNCTION "public"."atlas_section_counts"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."atlas_section_counts"("story_slug" "text") IS 'How many things each Story Atlas section of one of the caller''s live stories holds: characters, relationships, world entries, chapters, open ideas and areas readers see (NEWLOOK-8a, boards E21 to E34).';
 
 
 
@@ -82238,6 +82292,11 @@ GRANT ALL ON FUNCTION "public"."atlas_picture_is_public"("object_name" "text") T
 
 REVOKE ALL ON FUNCTION "public"."atlas_picture_upload_allowed"("object_name" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."atlas_picture_upload_allowed"("object_name" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."atlas_section_counts"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."atlas_section_counts"("story_slug" "text") TO "authenticated";
 
 
 

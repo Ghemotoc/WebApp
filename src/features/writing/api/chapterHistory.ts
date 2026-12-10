@@ -11,7 +11,7 @@
  *   ({status: saved, version, saved_at, word_count} | conflict | not_active | not_found); the
  *   draft as it was is kept as a version first, and readers see the words only after Publish.
  * The versions are written by the database itself (keep_chapter_autosave, publish_chapter and
- * the rest); see supabase/migrations/20270205100951_newlook_7b_chapter_history.sql.
+ * the rest); see supabase/migrations/20270205101012_newlook_7b_chapter_history.sql.
  */
 import type { Database } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';

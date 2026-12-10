@@ -1,7 +1,7 @@
 /**
  * ChaptersAtAGlance: the Chapters block in the story card at the top of the at-a-glance page
- * (story S1-E17-06; redrawn as board E21 in user stories bundle 6: "Chapters", "16 chapters",
- * "15 published · 1 draft", "Manage chapters").
+ * (story S1-E17-06; redrawn in NEWLOOK-8a as board E21's hero draws it: "Chapters",
+ * "16 · 15 published, 1 draft", then a small quiet "Manage chapters").
  *
  * How many chapters there are, how many are out and how many are not yet, then "Manage chapters"
  * (S1-E3-04). A story with no chapters offers "Write chapter one" (NewChapterButton, S1-E3-02a).
@@ -17,7 +17,7 @@ import type { StoryPlanPage } from '../api/storyPlans';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 /**
- * Words the published line: "15 published · 1 draft", or "8 published" when every chapter is out.
+ * Words the published line: "15 published, 1 draft", or "8 published" when every chapter is out.
  *
  * @param t - the Atlas translator
  * @param chapterCount - the story's chapters
@@ -32,7 +32,7 @@ function publishedLine(
   const published = t('chapters.published', { published: publishedCount });
   const notYetOut = chapterCount - publishedCount;
   if (notYetOut === 0) return published;
-  return `${published} · ${t('chapters.drafts', { count: notYetOut })}`;
+  return `${published}, ${t('chapters.drafts', { count: notYetOut })}`;
 }
 
 /**
@@ -46,8 +46,8 @@ export function ChaptersAtAGlance({ page }: { page: StoryPlanPage }) {
   const { chapterCount, publishedCount } = page.chapters;
   const slug = page.story.slug;
   return (
-    <div className="flex min-w-0 flex-col gap-1">
-      <h3 className="m-0 type-label text-ink-heading">{t('chapters.heading')}</h3>
+    <div className="flex min-w-0 flex-col">
+      <h3 className="m-0 type-meta font-normal">{t('chapters.heading')}</h3>
       {chapterCount === 0 ? (
         <>
           <p className="m-0 type-body text-ink-muted">{t('chapters.none')}</p>
@@ -57,13 +57,16 @@ export function ChaptersAtAGlance({ page }: { page: StoryPlanPage }) {
         </>
       ) : (
         <>
-          <p className="m-0 type-subheading text-ink-heading">
-            {t('chapters.count', { count: chapterCount })}
+          <p className="m-0 type-body">
+            <span className="sr-only">{t('chapters.count', { count: chapterCount })}</span>
+            <span aria-hidden="true" className="font-semibold text-ink-heading">
+              {chapterCount}
+            </span>{' '}
+            · {publishedLine(t, chapterCount, publishedCount)}
           </p>
-          <p className="m-0 type-meta">{publishedLine(t, chapterCount, publishedCount)}</p>
           <Link
             to={`/write/s/${slug}/chapters`}
-            className={`${buttonClassName({ variant: 'text' })} self-start`}
+            className={`${buttonClassName({ variant: 'secondary', size: 'small' })} mt-4 self-start`}
           >
             {t('chapters.manage')}
           </Link>

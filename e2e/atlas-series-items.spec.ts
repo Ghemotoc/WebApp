@@ -79,12 +79,16 @@ async function openAsWriter(browser: Browser, path: string): Promise<Page> {
 
 /** One character's row in the list, found by name. */
 function castRow(page: Page, name: string) {
-  return page
-    .getByRole('list', { name: 'Characters' })
-    .getByRole('listitem')
-    .filter({
-      has: page.getByRole('link', { name, exact: true }),
-    });
+  return (
+    page
+      .getByRole('list', { name: 'Characters' })
+      .getByRole('listitem')
+      .filter({
+        has: page.getByRole('link', { name, exact: true }),
+      })
+      // The rows sit inside their role's item (board E22): the row is the last item holding the link.
+      .last()
+  );
 }
 
 test.describe('Series items in a book’s Atlas (PREMIUM-2b)', () => {

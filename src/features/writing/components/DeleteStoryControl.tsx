@@ -49,9 +49,18 @@ function DeletedNotice({ story }: { story: MyStory }) {
 /**
  * Renders the control for a story (deleted or not).
  *
+ * @param props.story - the story
+ * @param props.hasIntro - false where the place around it already says what deleting does (the
+ *   Story Atlas row, board E21, NEWLOOK-8a); left out, the intro line shows above the button
  * @returns the card's contents
  */
-export function DeleteStoryControl({ story }: { story: MyStory }) {
+export function DeleteStoryControl({
+  story,
+  hasIntro = true,
+}: {
+  story: MyStory;
+  hasIntro?: boolean;
+}) {
   const { t } = useTranslation('writing');
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const { deleteStory } = useStoryActions();
@@ -62,7 +71,7 @@ export function DeleteStoryControl({ story }: { story: MyStory }) {
   // Steps 1 and 2: the line and the button, which opens the dialog.
   return (
     <div className="flex flex-col gap-3">
-      <p className="m-0 type-body text-ink-muted">{t('deleteStory.intro')}</p>
+      {hasIntro && <p className="m-0 type-body text-ink-muted">{t('deleteStory.intro')}</p>}
       <div>
         <Button variant="destructive" onClick={() => setIsDialogOpen(true)}>
           {t('deleteStory.button')}

@@ -3,14 +3,15 @@
  * (story S1-E17-14: "when I pick another character, a relationship type and an optional note,
  * then the relationship is saved"; bundle G10 ATLAS, part b, handoff A4 and A5).
  *
- * On a sheet the first character is the sheet's own, shown alone in its drop-down; on the
- * Relationships page both are picked. Character, Relationship (the twelve kinds, Cousin of and
- * Custom) and Other character stand one under the other in the sheet's dialog (user stories
- * bundle 6, story 6.5, board E24), and side by side at the foot of the Relationships page (story
- * 6.6, board E25), where the "Read it from the first character…" hint shows for the first three
- * visits only. A cousin also says which cousin; Custom asks for the writer's own label both ways. When
- * the new relationship clashes with one already there, a warning explains it and offers a note on
- * how both are true, and the button turns to Save anyway: it is advice, never a block. In the
+ * On a sheet the first character is the sheet's own, shown read-only with its face; on the
+ * Relationships page both are picked. In the sheet's dialog (user stories bundle 6, story 6.5,
+ * board E24) Relationship (the twelve kinds, Cousin of and Custom) and Other character sit side
+ * by side under it; at the foot of the Relationships page (story 6.6, board E25) the three
+ * pickers sit side by side, and the "Read it from the first character…" hint shows for the first
+ * three visits only. A cousin also says which cousin; Custom asks for the writer's own label both
+ * ways. The note is one line. When the new relationship clashes with one already there, a yellow
+ * box explains it under the note and the buttons turn to Save anyway and Go back: it is advice,
+ * never a block. In the
  * dialog, Go back closes it (onCancel). A relationship is saved once: a double click saves once,
  * and one that is already there is refused in plain words (GAPS-3 break test, 10 Nov 2026). Who
  * uses it: CharacterRelationshipsSection and ConnectionsPage. What it calls: useRelationshipAdd
@@ -23,7 +24,7 @@ import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
 import { Notice } from '@/components/ui/Notice';
 import { Select } from '@/components/ui/Select';
-import { Textarea } from '@/components/ui/Textarea';
+import { TextInput } from '@/components/ui/TextInput';
 
 import type { CharacterRelationship, NewRelationship, StoryCast } from '../api/characters';
 import { toneOf, useRelationshipAdd } from '../hooks/useRelationshipAdd';
@@ -31,6 +32,7 @@ import { useRelationshipWords } from '../hooks/useRelationshipWords';
 import { findClash } from '../lib/relationshipClash';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
+import { CharacterFace } from './CharacterFace';
 import { CousinPickers } from './CousinPickers';
 import { RelationshipClashPanel } from './RelationshipClashPanel';
 import { RelationshipKindPicker } from './RelationshipKindPicker';
@@ -104,9 +106,40 @@ interface RelationshipPickersProps {
   change: (part: Partial<NewRelationship>) => void;
 }
 
+/** What the fixed first character needs. */
+interface FixedCharacterProps {
+  idPrefix: string;
+  cast: StoryCast;
+  characterId: string;
+}
+
 /**
- * The first character, the relationship and the other one: one under the other (board E24), or
- * side by side on the Relationships page (board E25).
+ * The sheet's own character, read-only: its face and name in a field-like box under the
+ * Character label (board E24 draws it this way instead of a drop-down with one choice).
+ */
+function FixedCharacter({ idPrefix, cast, characterId }: FixedCharacterProps) {
+  const { t } = useAtlasTranslation();
+  const labelId = `${idPrefix}-from-label`;
+  const character = cast.characters.find((candidate) => candidate.id === characterId) ?? null;
+  const name = character?.name ?? '';
+  return (
+    <div role="group" aria-labelledby={labelId} className="flex flex-col gap-2">
+      <span id={labelId} className="type-body font-semibold text-ink">
+        {t('connections.add.from')}
+      </span>
+      <span className="field-box flex h-12 items-center gap-3 px-4 type-body">
+        <CharacterFace id={characterId} name={name} character={character} />
+        {name}
+      </span>
+    </div>
+  );
+}
+
+/**
+ * The first character, the relationship and the other one. In the sheet's dialog (board E24)
+ * the sheet's character stands alone, read-only, with Relationship and Other character side by
+ * side under it from 640 px; on the Relationships page (board E25) the three pickers stand side
+ * by side from 768 px.
  */
 function RelationshipPickers({
   idPrefix,
@@ -118,17 +151,37 @@ function RelationshipPickers({
 }: RelationshipPickersProps) {
   const { t } = useAtlasTranslation();
   const pickLabel = t('connections.add.pickCharacter');
-  // On a sheet the first character is fixed: its drop-down holds the sheet's character alone.
-  const fromOptions = isFromPicked
-    ? characterOptions(cast, draft.toId, pickLabel)
-    : cast.characters
-        .filter((character) => character.id === draft.fromId)
-        .map((character) => ({ value: character.id, label: character.name }));
+  const toPicker = (
+    <Select
+      id={`${idPrefix}-to`}
+      label={t('connections.add.to')}
+      isLabelVisible
+      isLabelAbove
+      options={characterOptions(cast, draft.fromId, pickLabel)}
+      value={draft.toId}
+      onChange={(toId) => change({ toId })}
+    />
+  );
+  const kindPicker = (
+    <RelationshipKindPicker idPrefix={idPrefix} kind={draft.kind} change={change} />
+  );
+  // On a sheet the first character is fixed: it shows as read-only text, never as a drop-down.
+  if (!isFromPicked) {
+    return (
+      <>
+        <FixedCharacter idPrefix={idPrefix} cast={cast} characterId={draft.fromId} />
+        <div className="grid items-start gap-x-6 gap-y-4 min-[640px]:grid-cols-2">
+          {kindPicker}
+          {toPicker}
+        </div>
+      </>
+    );
+  }
   return (
     <div
       className={
         layout === 'row'
-          ? 'grid items-start gap-4 md:grid-cols-3'
+          ? 'grid items-start gap-4 min-[768px]:grid-cols-3'
           : 'flex flex-col items-start gap-4'
       }
     >
@@ -137,20 +190,12 @@ function RelationshipPickers({
         label={t('connections.add.from')}
         isLabelVisible
         isLabelAbove
-        options={fromOptions}
+        options={characterOptions(cast, draft.toId, pickLabel)}
         value={draft.fromId}
         onChange={(fromId) => change({ fromId })}
       />
-      <RelationshipKindPicker idPrefix={idPrefix} kind={draft.kind} change={change} />
-      <Select
-        id={`${idPrefix}-to`}
-        label={t('connections.add.to')}
-        isLabelVisible
-        isLabelAbove
-        options={characterOptions(cast, draft.fromId, pickLabel)}
-        value={draft.toId}
-        onChange={(toId) => change({ toId })}
-      />
+      {kindPicker}
+      {toPicker}
     </div>
   );
 }
@@ -204,37 +249,45 @@ interface NoteOrClashProps extends KindDetailsProps {
   onCancel?: () => void;
 }
 
-/** The note and Add relationship, or, on a clash, the warning with its own note and buttons. */
+/**
+ * The note, then Add relationship or, on a clash, the warning with Save anyway and Go back. The
+ * note stays above the warning (board E24): it is the relationship's own private note, and the
+ * writer can say there how both are true.
+ */
 function NoteOrClash(props: NoteOrClashProps) {
   const { idPrefix, cast, draft, clash, isBusy, change, onBack, onSave, onCancel } = props;
   const { t } = useAtlasTranslation();
   const words = useRelationshipWords(cast);
+  const note = (
+    <TextInput
+      id={`${idPrefix}-note`}
+      label={t('connections.add.note')}
+      placeholder={t('connections.add.notePlaceholder')}
+      maxLength={1000}
+      value={draft.note}
+      onChange={(event) => change({ note: event.target.value })}
+    />
+  );
   if (clash !== null) {
     return (
-      <RelationshipClashPanel
-        idPrefix={idPrefix}
-        existing={words.sentence(clash)}
-        proposed={words.sentence(asRelationship(draft))}
-        note={draft.note}
-        onNote={(note) => change({ note })}
-        onBack={() => {
-          // Back to the pickers: the Relationship drop-down takes the focus once the warning closes.
-          onBack();
-          requestAnimationFrame(() => document.getElementById(`${idPrefix}-kind`)?.focus());
-        }}
-        onSave={onSave}
-      />
+      <>
+        {note}
+        <RelationshipClashPanel
+          existing={words.sentence(clash)}
+          proposed={words.sentence(asRelationship(draft))}
+          onBack={() => {
+            // Back to the pickers: the Relationship drop-down takes the focus once the warning closes.
+            onBack();
+            requestAnimationFrame(() => document.getElementById(`${idPrefix}-kind`)?.focus());
+          }}
+          onSave={onSave}
+        />
+      </>
     );
   }
   return (
     <>
-      <Textarea
-        id={`${idPrefix}-note`}
-        label={t('connections.add.note')}
-        maxLength={1000}
-        value={draft.note}
-        onChange={(event) => change({ note: event.target.value })}
-      />
+      {note}
       {/* The main button first, then Go back in the dialog (ButtonRow; design books item 8). */}
       <ButtonRow>
         <Button type="submit" disabled={isBusy}>

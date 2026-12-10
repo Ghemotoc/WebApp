@@ -3,11 +3,11 @@
  * where the character is the POV or marked present, when I view the sheet, then 'Appears in'
  * lists them"; "when I choose an item, then it opens with one click").
  *
- * Each chapter is a link to its editor, with whether the character is the point of view, present
- * or both. The card folds shut with the number of chapters beside its title; "Mentioned in" is
- * its own card since CALM-9 (board E23).
- * Who uses it: CharacterSheet. What it calls: useCharacterAppearances → character_appearances()
- * and FoldingCard.
+ * One line of the sheet's "Where they are" group (board E23, NEWLOOK-8a): "Appears in" in bold,
+ * then each chapter as a link to its editor with whether the character is the point of view,
+ * present or both, one after the other with a middot between them.
+ * Who uses it: CharacterWhereSection. What it calls: useCharacterAppearances →
+ * character_appearances().
  */
 import { Link } from 'react-router';
 
@@ -17,7 +17,7 @@ import type { CharacterAppearance } from '../api/chapterPlans';
 import { useCharacterAppearances } from '../hooks/useCharacterAppearances';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
-import { FoldingCard } from './FoldingCard';
+import { inlineItemClassName, inlineListClassName } from './inlineListClasses';
 
 /** The words for how the character is in one chapter. */
 function roleKey(appearance: CharacterAppearance): string {
@@ -31,7 +31,7 @@ function roleKey(appearance: CharacterAppearance): string {
  *
  * @param props.slug - the story's address, for the chapter links
  * @param props.characterId - the character's ID
- * @returns the card with both lists, a note when there is nothing yet, or a plain message
+ * @returns the line with the chapters, a note when there is none yet, or a plain message
  */
 export function CharacterAppearancesSection({
   slug,
@@ -42,34 +42,30 @@ export function CharacterAppearancesSection({
 }) {
   const { t } = useAtlasTranslation();
   const { appearances, loadFailed } = useCharacterAppearances(characterId, slug);
-  // The hint counts the chapters once they have loaded (CALM-9, board E23: "[N] chapters").
-  const hint = appearances
-    ? t('characters.foldHints.chapters', { count: appearances.length })
-    : undefined;
   return (
-    <FoldingCard title={t('chapterPlan.appearsIn.heading')} hint={hint} contentClassName="gap-3">
+    <div className="flex flex-col gap-1">
+      <p className="m-0 type-body font-semibold text-ink-heading">
+        {t('chapterPlan.appearsIn.heading')}
+      </p>
       {loadFailed && <Notice tone="error">{t('chapterPlan.appearsIn.loadFailed')}</Notice>}
       {appearances?.length === 0 && (
         <p className="m-0 type-body text-ink-muted">{t('chapterPlan.appearsIn.none')}</p>
       )}
       {appearances !== undefined && appearances !== null && appearances.length > 0 && (
-        <ul className="m-0 flex list-none flex-col gap-1 p-0">
+        <ul className={inlineListClassName} data-testid="atlas-appears-in">
           {appearances.map((appearance) => (
-            <li key={appearance.code} className="flex flex-wrap items-baseline gap-x-2">
-              <Link
-                to={`/write/s/${slug}/c/${appearance.code}`}
-                className="inline-flex min-h-11 items-center font-semibold"
-              >
+            <li key={appearance.code} className={inlineItemClassName}>
+              <Link to={`/write/s/${slug}/c/${appearance.code}`} className="text-link underline">
                 {t('chapterPlan.appearsIn.chapter', {
                   number: appearance.position,
                   title: appearance.title === '' ? t('chapterPlan.untitled') : appearance.title,
                 })}
-              </Link>
-              <span className="type-body text-ink-muted">{t(roleKey(appearance))}</span>
+              </Link>{' '}
+              <span className="text-ink-muted">{t(roleKey(appearance))}</span>
             </li>
           ))}
         </ul>
       )}
-    </FoldingCard>
+    </div>
   );
 }

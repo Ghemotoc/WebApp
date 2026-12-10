@@ -26,7 +26,7 @@ import { writeAddressFor } from '../lib/writeAddress';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { AtlasFrame } from './AtlasFrame';
-import { AtAGlance } from './AtAGlance';
+import { AtAGlance, GlanceAside } from './AtAGlance';
 
 /** What shows under the bar: a wait, a plain message or the page. */
 function AtlasBody({
@@ -71,6 +71,7 @@ export function StoryAtlasPage() {
       writeAddress={writeAddressFor(story)}
       section="glance"
       showsChrome={userId !== null}
+      aside={page ? <GlanceAside page={page} /> : undefined}
     >
       <title>
         {page ? t('documentTitle', { title: page.story.title }) : t('homeDocumentTitle')}

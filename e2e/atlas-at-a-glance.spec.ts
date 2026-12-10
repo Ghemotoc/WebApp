@@ -67,9 +67,12 @@ function storyTitle(page: Page) {
   return page.locator('#atlas-summary-title');
 }
 
-/** The first row on /plan (board E20's list of stories). */
+/** The first plan card on /plan's In progress shelf (board E20, NEWLOOK-8a). */
 function firstPlanRow(page: Page) {
-  return page.getByRole('list', { name: 'Stories with a plan' }).getByRole('listitem').first();
+  return page
+    .getByRole('list', { name: 'In progress', exact: true })
+    .locator(':scope > li')
+    .first();
 }
 
 /** The first row's title link, which opens that story's plan. */
@@ -102,7 +105,8 @@ test.describe('Story Atlas at a glance (S1-E17-01 to S1-E17-06)', () => {
     await expect(page).toHaveURL(/\/plan\/s\/[a-z0-9-]+$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('At a glance');
     await expect(storyTitle(page)).toHaveText('Atlas test: harta');
-    await expect(page.getByText('0 of 90,000', { exact: true })).toBeVisible();
+    // The hero's numbers (board E21): the count, then the target line under it.
+    await expect(page.locator('#atlas-words-percent')).toHaveText('of 90,000 · 0% of the target');
     await expect(page.getByText('No chapters yet.')).toBeVisible();
 
     // The plan's own fields save by themselves (S1-E17-03).
@@ -130,7 +134,7 @@ test.describe('Story Atlas at a glance (S1-E17-01 to S1-E17-06)', () => {
     const summary = page.getByRole('region', { name: 'The story' });
     await expect(summary).toContainText('A map that changes at night.');
     await expect(summary).toContainText('Drafting');
-    await expect(page.getByText('0 of 60,000', { exact: true })).toBeVisible();
+    await expect(page.locator('#atlas-words-percent')).toHaveText('of 60,000 · 0% of the target');
     await expect(storyTitle(page)).toHaveText('Atlas test: harta nopții');
     await page.context().close();
   });
@@ -140,7 +144,7 @@ test.describe('Story Atlas at a glance (S1-E17-01 to S1-E17-06)', () => {
     // /plan lists the plans, the newest edit first: here the one just edited (story 6.1). Its
     // title opens the plan.
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Story Atlas');
-    await expect(page.getByText('Most recently edited first.')).toBeVisible();
+    await expect(page.getByText(/· newest edit first$/)).toBeVisible();
     await expect(firstPlanLink(page)).toHaveText('Atlas test: harta nopții');
     await firstPlanLink(page).click();
     await expect(storyTitle(page)).toHaveText('Atlas test: harta nopții');

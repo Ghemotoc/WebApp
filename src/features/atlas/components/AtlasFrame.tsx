@@ -1,25 +1,34 @@
 /**
- * AtlasFrame: the layout every Story Atlas page shares (bundle CALM-9a, boards D01 and E20 to E34,
- * approved by Robert on 22 Nov 2026).
+ * AtlasFrame: the layout every Story Atlas page shares (redrawn in NEWLOOK-8a as boards E21 to
+ * E34 draw it; bundle CALM-9a before).
  *
- * The top bar runs across the page. Under it, on a desktop (from 1024 px), the sections are a
- * 232 px side menu with the page's own content beside it, 48 px apart; on tablets and phones the
- * sections are one line that scrolls sideways above the content. A signed-out visitor sees the
- * content only (the page says why), with no bar or menu.
+ * The page sits on the Isabelline ground of the writing pages (the kit's .edpage, like the chapter
+ * editor). The top bar runs across it. Under it, from 1024 px, a 240 px left column holds the
+ * story picker, "The plan" and its sections (and, on every page but At a glance, the yellow Words
+ * card), and the page's own content sits on a white sheet of paper beside it, 32 px apart (the
+ * kit's .ed.at and .atpaper). At a glance adds a 300 px right column from 1440 px (board E21);
+ * between 1024 and 1440 px that column drops under the paper. Under 1024 px the sections are one
+ * line that scrolls sideways above the paper. A signed-out visitor sees the content only (the page
+ * says why), with no bar or menu.
  * Both menus are drawn and CSS shows one: a screen reader and the keyboard meet only the one on
  * screen, because the other is display:none.
  * Who uses it: StoryAtlasPage, CharactersPage, ConnectionsPage, BiblePage, StorylinePage,
  * IdeasPage, MarketingPage, ReaderViewPage, PlanPreviewPage and AtlasSearchPage. What it calls:
- * PageContainer, AtlasTopBar and AtlasSectionNav; useRememberAtlasSection keeps the open section
- * for the story, so links into the Atlas come back to it (design books item 17).
+ * PageContainer, AtlasTopBar, StorySwitcher, AtlasSectionNav and AtlasWordsCard; useRememberAtlasSection keeps
+ * the open section for the story, so links into the Atlas come back to it (design books item 17).
  */
 import type { ReactNode } from 'react';
 
 import { PageContainer } from '@/components/ui/PageContainer';
+import { cn } from '@/lib/utils';
 
 import { useRememberAtlasSection } from '../hooks/useLastAtlasSection';
+import { useAtlasTranslation } from '../registerAtlasTranslations';
+
 import { AtlasSectionNav, type AtlasSection } from './AtlasSectionNav';
 import { AtlasTopBar } from './AtlasTopBar';
+import { AtlasWordsCard } from './AtlasWordsCard';
+import { StorySwitcher } from './StorySwitcher';
 
 /** What the frame needs. */
 export interface AtlasFrameProps {
@@ -31,20 +40,23 @@ export interface AtlasFrameProps {
   section: AtlasSection | null;
   /** False while nobody is signed in: then only the content shows. */
   showsChrome: boolean;
-  /** The page's own content. */
+  /** The right-hand column (At a glance only, board E21), or nothing. */
+  aside?: ReactNode;
+  /** The page's own content, drawn on the paper. */
   children: ReactNode;
 }
 
 /**
  * Renders the frame.
  *
- * @returns the page with the top bar, the sections menu and the content
+ * @returns the page with the top bar, the plan's column, the paper and any right column
  */
 export function AtlasFrame({
   slug,
   writeAddress,
   section,
   showsChrome,
+  aside,
   children,
 }: AtlasFrameProps) {
   // The writer's own Atlas: keep the open section for the next visit (design books item 17).
@@ -55,20 +67,62 @@ export function AtlasFrame({
       <PageContainer className="tmc-rise flex flex-col gap-8 pt-8 pb-12">{children}</PageContainer>
     );
   }
+  const hasAside = aside !== undefined;
   return (
-    <PageContainer className="tmc-rise flex flex-col gap-6 pt-8 pb-12">
+    <div className="tmc-rise min-h-dvh bg-editor-page pb-8">
       <AtlasTopBar slug={slug} writeAddress={writeAddress} section={section} />
-      <div className="flex min-w-0 flex-col gap-6 lg:flex-row lg:items-start lg:gap-12">
-        {/* Desktop: the side menu, kept in view while the content scrolls. */}
-        <aside className="hidden w-[232px] shrink-0 lg:sticky lg:top-24 lg:block">
-          <AtlasSectionNav slug={slug} current={section} layout="side" />
-        </aside>
-        {/* Tablet and phone: one sideways line above the content. */}
-        <div className="min-w-0 lg:hidden">
-          <AtlasSectionNav slug={slug} current={section} layout="line" />
-        </div>
-        <div className="flex min-w-0 flex-1 flex-col gap-8">{children}</div>
+      <div
+        className={cn(
+          'grid min-w-0 items-start gap-6 px-4 pt-5 min-[640px]:px-6 min-[1024px]:grid-cols-[240px_minmax(0,1fr)] min-[1024px]:gap-8 min-[1024px]:px-8',
+          hasAside && 'min-[1440px]:grid-cols-[240px_minmax(0,1fr)_300px]',
+        )}
+      >
+        <PlanColumn slug={slug} section={section} />
+        <AtlasPaper>{children}</AtlasPaper>
+        {hasAside && (
+          <div className="flex min-w-0 flex-col gap-4 min-[1024px]:col-start-2 min-[1440px]:col-start-3">
+            {aside}
+          </div>
+        )}
       </div>
-    </PageContainer>
+    </div>
+  );
+}
+
+/**
+ * The left column: the story picker, then the plan's sections, then the Words card on every page
+ * but At a glance (which shows the words in its own hero). From 1024 px the sections are a list
+ * down the column; under it they are one sideways line and the Words card stays out (the paper
+ * follows straight away). One picker serves both, so a page never has two fields named "Story".
+ */
+function PlanColumn({ slug, section }: { slug: string; section: AtlasSection | null }) {
+  return (
+    <div className="flex min-w-0 flex-col gap-4">
+      <StorySwitcher id="atlas-story-switcher" currentSlug={slug} />
+      <div className="hidden min-[1024px]:block">
+        <AtlasSectionNav slug={slug} current={section} layout="side" />
+      </div>
+      <div className="min-w-0 min-[1024px]:hidden">
+        <AtlasSectionNav slug={slug} current={section} layout="line" />
+      </div>
+      {section !== 'glance' && (
+        <div className="hidden min-[1024px]:block">
+          <AtlasWordsCard slug={slug} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** The white sheet the page's own content is drawn on (the kit's .atpaper). */
+function AtlasPaper({ children }: { children: ReactNode }) {
+  const { t } = useAtlasTranslation();
+  return (
+    <section
+      aria-label={t('paper.label')}
+      className="flex min-w-0 flex-col gap-8 rounded-card border border-border bg-editor-paper p-5 min-[640px]:p-6 min-[1440px]:px-10 min-[1440px]:pt-8 min-[1440px]:pb-10"
+    >
+      {children}
+    </section>
   );
 }

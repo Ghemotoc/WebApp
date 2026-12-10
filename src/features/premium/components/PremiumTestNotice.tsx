@@ -6,6 +6,9 @@
  * page title or above its main button, so testers can judge it. It is a note, never a pop-up, and
  * it never stops anything. Who shows it: the series Atlas, the Atlas download, Story stats and
  * FreeLimitNotice. What it calls: nothing; the sentence comes from the caller.
+ * The look (NEWLOOK-8a, kit `.freenote` on boards E20, E39, E40 and E44): a gift icon, the
+ * sentence in the meta type on the lilac hero tint with its line, 12 px corners, and "What
+ * premium adds" as an underlined raspberry link.
  */
 import { Link } from 'react-router';
 
@@ -28,15 +31,12 @@ export function PremiumTestNotice({ sentence }: { sentence: string }) {
     <p
       role="note"
       data-testid="premium-test-notice"
-      className="m-0 flex w-fit max-w-full items-start gap-2 rounded-field border border-border bg-surface px-3 py-2 type-body text-ink-heading"
+      className="m-0 flex w-fit max-w-full items-start gap-2 rounded-field border border-hero-line bg-hero px-4 py-3 type-meta text-ink-heading"
     >
-      <ActionIcon name="star" size={16} className="mt-1 shrink-0 text-link" />
+      <ActionIcon name="gift" size={18} className="shrink-0" />
       <span>
         <strong className="font-semibold">{t('freeWhileTesting')}</strong> {sentence}{' '}
-        <Link
-          to={premiumHelpPath}
-          className="font-semibold whitespace-nowrap text-ink-heading underline"
-        >
+        <Link to={premiumHelpPath} className="whitespace-nowrap text-link underline">
           {t('whatPremiumAdds')}
         </Link>
       </span>

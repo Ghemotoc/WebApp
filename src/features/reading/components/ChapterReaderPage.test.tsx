@@ -112,6 +112,9 @@ vi.mock('../hooks/useChapter', () => ({
 vi.mock('@/features/ads/hooks/usePageAds', () => ({
   usePageAds: () => ({ isPending: false, data: slots }),
 }));
+// This test is about where the slot sits when ads are on, so the pause (ADS-PAUSE) is off here;
+// PageAdSlot.test.tsx proves the paused slot draws nothing.
+vi.mock('@/features/ads/hooks/useAdsPaused', () => ({ useAdsPaused: () => false }));
 vi.mock('../hooks/useRecordRead', () => ({ useRecordRead: () => undefined }));
 // The Like button and the comments read the database; this test is about the banner slot only.
 vi.mock('./LikeButton', () => ({ LikeButton: () => null }));

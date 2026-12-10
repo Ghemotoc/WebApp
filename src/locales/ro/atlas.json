@@ -17,14 +17,9 @@
   },
   "home": {
     "heading": "Atlasul poveștii",
-    "lead": "Personaje, locuri, legături și ordinea lucrurilor, ținute lângă fiecare poveste.",
+    "lead": "Personaje, locuri, legături și ordinea lucrurilor, ținute lângă fiecare poveste. Doar scriitorul vede un plan, până când o parte e arătată cititorilor.",
     "privateNote": "Doar tu vezi un plan, dacă nu alegi ce văd cititorii.",
     "loadFailed": "Planurile nu s-au încărcat. Verifică conexiunea și încearcă din nou.",
-    "count_one": "{{count}} poveste",
-    "count_few": "{{count}} povești",
-    "count_other": "{{count}} de povești",
-    "order": "Cele modificate cel mai recent sunt primele.",
-    "listLabel": "Povești cu plan",
     "wordsOnly_one": "{{formatted}} cuvânt",
     "wordsOnly_few": "{{formatted}} cuvinte",
     "wordsOnly_other": "{{formatted}} de cuvinte",
@@ -38,12 +33,23 @@
     "essaysOut_one": "{{count}} eseu publicat",
     "essaysOut_few": "{{count}} eseuri publicate",
     "essaysOut_other": "{{count}} de eseuri publicate",
-    "notPublished": "nepublicată"
+    "notPublished": "nepublicată",
+    "writing": "Scrieri",
+    "shelf": {
+      "inProgress": "În lucru",
+      "finished": "Terminate",
+      "onHold": "În pauză"
+    },
+    "shelfCount_one": "{{count}} plan",
+    "shelfCount_few": "{{count}} planuri",
+    "shelfCount_other": "{{count}} de planuri",
+    "newestFirst": "cele modificate recent primele",
+    "onHoldNote": "Un plan în pauză păstrează tot. Schimbă stadiul scrisului în „Pe scurt” ca să-l reiei."
   },
   "signedOut": "Intră în cont ca să plănuiești povești.",
   "notFound": "Nu am găsit povestea în cont. Poate a fost ștearsă.",
   "loadFailed": "Planul nu s-a încărcat. Verifică-ți conexiunea și încearcă din nou.",
-  "privateNote": "Doar tu vezi acest plan.",
+  "privateNote": "Doar scriitorul vede planul, până când o parte e arătată cititorilor.",
   "save": {
     "saving": "Se salvează…",
     "saved": "Salvat",
@@ -51,14 +57,15 @@
   },
   "details": {
     "heading": "Detaliile poveștii",
-    "sharedHint": "Titlul, genul și publicul sunt ale poveștii: dacă le schimbi aici, se schimbă și în Setările poveștii.",
+    "sharedHint": "Titlul, genul și clasificarea sunt ale poveștii: dacă le schimbi aici, se schimbă și pe pagina poveștii. Restul paginii e privat.",
     "title": "Titlu",
     "titleRequired": "Dă-i poveștii un titlu.",
     "genre": "Gen",
-    "audience": "Public",
+    "audience": "Clasificare",
     "logline": "Rezumat",
     "loglineHint": "Povestea în una-două propoziții, ca să-ți amintești despre ce e.",
     "seriesName": "Numele seriei",
+    "seriesNameHint": "Fă o serie din pagina Story Atlas ca să împarți un singur Atlas.",
     "wordTarget": "Ținta de cuvinte",
     "wordTargetInvalid": "Scrie un număr întreg de cuvinte, de la 1 la 5.000.000.",
     "writingStatus": "Stadiul scrierii",
@@ -123,10 +130,10 @@
   },
   "delete": {
     "heading": "Șterge povestea",
-    "note": "Tot planul ei se șterge odată cu ea."
+    "note": "Tot planul ei se șterge odată cu ea. Cere întâi titlul."
   },
   "nav": {
-    "label": "Secțiunile Story Atlas",
+    "label": "Planul",
     "glance": "Pe scurt",
     "characters": "Personaje",
     "connections": "Relații",
@@ -134,7 +141,10 @@
     "storyline": "Firul poveștii",
     "ideas": "Idei",
     "marketing": "Marketing",
-    "readers": "Cititori"
+    "readers": "Cititori",
+    "readersOn_one": "{{count}} activă",
+    "readersOn_few": "{{count}} active",
+    "readersOn_other": "{{count}} active"
   },
   "characters": {
     "heading": "Personaje",
@@ -145,10 +155,11 @@
     "count_few": "{{count}} personaje",
     "count_other": "{{count}} de personaje",
     "filter": "Filtrează personajele",
-    "filterHint": "După nume sau după cum mai sunt cunoscute.",
+    "filterHint": "După nume sau după cum mai sunt cunoscute",
     "none": "Încă nu ai personaje. Adaugă-l pe primul cu Personaj nou.",
     "noMatch": "Niciun personaj nu se potrivește cu „{{filter}}”.",
-    "choose": "Alege un personaj ca să-i deschizi fișa.",
+    "choose": "Alege un personaj ca să-i deschizi fișa",
+    "chooseNote": "Sau adaugă unul cu Personaj nou. Indiciul dispare după 3 vizite.",
     "backToCast": "Personaje",
     "notFound": "Personajul acesta nu mai este în poveste.",
     "createFailed": "Personajul nu a fost adăugat. Verifică-ți conexiunea și încearcă din nou.",
@@ -255,6 +266,7 @@
     "delete": {
       "heading": "Șterge personajul",
       "button": "Șterge personajul",
+      "note": "Întreabă întâi: pleacă și imaginea, iar asta nu se poate anula.",
       "confirm": "Ștergi personajul {{name}}? Pleacă și imaginea lui, iar asta nu se poate anula.",
       "yes": "Da, șterge",
       "keep": "Păstrează-l pe {{name}}",
@@ -262,29 +274,17 @@
     },
     "glance": {
       "none": "Încă nu ai personaje.",
-      "open": "Deschide personajele ({{count}})",
+      "open": "Deschide personajele",
       "recentList": "Personaje · modificate recent"
     },
-    "foldHints": {
-      "lookAndVoice": "Înfățișare, voce și ticuri",
-      "inside": "Dorințe, nevoi, temeri și secrete",
-      "inTheStory": "Arc și replici-cheie",
-      "relationships_one": "{{count}} relație",
-      "relationships_few": "{{count}} relații",
-      "relationships_other": "{{count}} de relații",
-      "chapters_one": "{{count}} capitol",
-      "chapters_few": "{{count}} capitole",
-      "chapters_other": "{{count}} de capitole",
-      "places_one": "{{count}} loc",
-      "places_few": "{{count}} locuri",
-      "places_other": "{{count}} de locuri"
-    }
+    "where": "Unde apare"
   },
   "fieldsSection": {
     "heading": "Câmpuri pentru personaje",
-    "hint": "Un câmp adăugat aici apare pe fișa fiecărui personaj din poveste, de exemplu „Transformat de”.",
+    "hint": "Un câmp adăugat aici apare pe fișa fiecărui personaj din această poveste.",
     "none": "Încă nu ai câmpuri proprii.",
     "name": "Câmp nou",
+    "placeholder": "Câmp nou, de pildă „Numărul dulapului”",
     "add": "Adaugă câmpul",
     "remove": "Scoate",
     "restore": "Adu-l înapoi",
@@ -363,6 +363,7 @@
       "customLabel": "Ce este {{from}} pentru {{to}}?",
       "customHint": "De exemplu „nașă pentru” sau „îi datorează lui”.",
       "note": "Notă (opțional)",
+      "notePlaceholder": "Un rând pe care îl vede doar scriitorul",
       "button": "Adaugă legătura",
       "sheetNote": "Fiecare apare pe fișele ambelor personaje și completează harta și arborele genealogic.",
       "added": "Legătura a fost adăugată.",
@@ -436,12 +437,8 @@
       "generationsNote": "Același arbore, în cuvinte."
     },
     "clash": {
-      "title": "Se contrazice cu o legătură care există deja",
-      "explain": "Există deja: „{{existing}}”. Salvarea adaugă și „{{proposed}}”.",
-      "bothTrue": "Pot fi adevărate amândouă într-o poveste. Dacă sunt, adaugă o notă ca să știi cum.",
-      "note": "Cum sunt adevărate amândouă (opțional)",
-      "noteHint": "Doar tu vezi nota. Apare lângă legătură.",
-      "notePlaceholder": "De exemplu: au același tată",
+      "title": "Se contrazice cu una care există deja",
+      "explain": "Există deja: „{{existing}}”. Salvarea adaugă și „{{proposed}}”, iar amândouă apar pe fișe, pe hartă și în arborele genealogic.",
       "back": "Înapoi",
       "save": "Salvează oricum"
     },
@@ -1274,5 +1271,18 @@
     "saved": "Salvat ca „{{fileName}}”.",
     "failed": "PDF-ul nu a putut fi făcut. Încearcă din nou peste puțin timp.",
     "atlasWord": "Atlas"
+  },
+  "paper": {
+    "label": "Plan"
+  },
+  "wordsCard": {
+    "heading": "Cuvinte",
+    "target": "din {{target}} · {{percent}}% din țintă",
+    "noTarget": "Nicio țintă de cuvinte încă",
+    "meter": "{{percent}}% din ținta de cuvinte"
+  },
+  "firstSteps": {
+    "heading": "Primii pași",
+    "lead": "Începe cu oamenii: <newCharacter>Personaj nou</newCharacter> sau <addRelationship>Adaugă o relație</addRelationship>."
   }
 }

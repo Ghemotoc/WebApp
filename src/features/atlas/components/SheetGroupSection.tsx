@@ -12,7 +12,7 @@
  * Every group folds; Basics is open at first, and Look and voice, Inside and In the story start
  * shut, each with a short hint beside its title (CALM-9, board E23; story 6.4).
  * Who uses it: CharacterSheet. What it calls: PlanTextField with the save it is given,
- * OwnDetailBoxes, AddDetailForm and FoldingCard.
+ * OwnDetailBoxes, AddDetailForm and SheetSection.
  */
 import type { ReactNode } from 'react';
 
@@ -26,7 +26,7 @@ import {
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { AddDetailForm } from './AddDetailForm';
-import { FoldingCard } from './FoldingCard';
+import { SheetSection } from './SheetSection';
 import { OwnDetailBoxes } from './OwnDetailBoxes';
 import { PlanTextField } from './PlanTextField';
 
@@ -100,18 +100,6 @@ export function SheetGroupSection(props: SheetGroupSectionProps) {
       />
     </>
   );
-  // Basics opens at first; the other three groups start shut (story 6.4: "Sections fold; Basics
-  // is open by default").
-  if (group === 'basics') {
-    return (
-      <FoldingCard title={groupLabel} isOpenAtFirst>
-        {contents}
-      </FoldingCard>
-    );
-  }
-  return (
-    <FoldingCard title={groupLabel} hint={t(`characters.foldHints.${group}`)}>
-      {contents}
-    </FoldingCard>
-  );
+  // Every group is open: the new-look sheet is one long page of groups (board E23, NEWLOOK-8a).
+  return <SheetSection title={groupLabel}>{contents}</SheetSection>;
 }

@@ -13,7 +13,7 @@
  *   the width and, zoomed in, scrolls inside its own region while the page doesn't (S1-E17-15);
  * - a card dragged to an empty spot keeps its place, Arrange for me puts it back, and a card
  *   dropped on another opens Add a relationship with both picked (G10b2);
- * - "Add a relationship" in the top bar of another Atlas page opens this page with the form open,
+ * - "Add a relationship" at the head of this page opens the form at its foot (NEWLOOK-8a moved it out of the top bar),
  *   and the page is called Relationships (CALM-9a);
  * - the family tree opens on a character with a family and puts generations top to bottom with
  *   partners side by side, "Include turned or made" counts makers, "Whose tree" picks any
@@ -119,12 +119,11 @@ async function openAs(
 }
 
 /**
- * Opens the Relationships card on a character's sheet: every card but Basics folds shut on a
- * fresh sheet (CALM-9, board E23). Does nothing when it is open already.
+ * Waits for the Relationships group on a character's sheet: every group is open on the new-look
+ * sheet (board E23, NEWLOOK-8a).
  */
 async function openRelationshipsCard(page: Page) {
-  const button = page.getByRole('button', { name: /^Relationships/ });
-  if ((await button.getAttribute('aria-expanded')) === 'false') await button.click();
+  await expect(page.getByRole('region', { name: 'Relationships', exact: true })).toBeVisible();
 }
 
 /** Opens "Add a relationship" over a character's sheet (story 6.5) and returns the dialog. */
@@ -189,10 +188,10 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     await expect(section.getByText('No relationships yet.')).toBeVisible();
     // Add a relationship opens a dialog over the sheet (story 6.5, board E24).
     const dialog = await openAddDialog(page);
-    // The first character is the sheet's own, alone in its drop-down.
-    await expect(dialog.getByLabel('Character', { exact: true }).locator('option')).toHaveText([
+    // The first character is the sheet's own, read-only with its face (board E24).
+    await expect(dialog.getByRole('group', { name: 'Character', exact: true })).toContainText(
       'Ana',
-    ]);
+    );
     // One Relationship drop-down: the twelve kinds, Cousin of and Custom.
     const kinds = dialog.getByLabel('Relationship', { exact: true });
     await expect(kinds.locator('option')).toHaveText([
@@ -234,8 +233,8 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
       section.getByText('Ana is the parent of Vali', { exact: true }).first(),
     ).toBeVisible();
     await expect(section.getByText('Raised him alone.')).toBeVisible();
-    // The top bar's Add a relationship opens the same dialog here; Esc closes it.
-    await page.getByRole('link', { name: 'Add a relationship' }).click();
+    // ?add=relationship (the First steps link, NEWLOOK-8a) opens the same dialog here; Esc closes it.
+    await page.goto(`${page.url().split('?')[0]}?add=relationship`);
     await expect(page.getByRole('dialog', { name: 'Add a relationship' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog', { name: 'Add a relationship' })).toBeHidden();
@@ -251,17 +250,17 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     await page.context().close();
   });
 
-  test('Add a relationship in the top bar brings the form at the foot of the Relationships page', async ({
+  test('Add a relationship at the head of the Relationships page brings the form at its foot', async ({
     browser,
   }) => {
-    const page = await openAs(browser, 'adult_writer', `${planAddress}/characters`);
-    await page.getByRole('link', { name: 'Add a relationship' }).click();
+    const page = await openAs(browser, 'adult_writer', `${planAddress}/connections`);
     await expect(page.getByRole('heading', { name: 'Relationships', level: 1 })).toBeVisible();
+    await page.getByRole('link', { name: 'Add a relationship' }).click();
     // The form takes the focus on its first picker, and ?add=1 leaves the address.
     const form = page.getByRole('region', { name: 'Add a relationship', exact: true });
     await expect(form.getByLabel('Character', { exact: true })).toBeFocused();
     await expect(page).toHaveURL(/\/connections$/);
-    // The bar keeps the button on this page too (board E25); a second press works again.
+    // The head keeps the link (board E25, NEWLOOK-8a); a second press works again.
     await page.locator('body').click({ position: { x: 5, y: 5 } });
     await page.getByRole('link', { name: 'Add a relationship' }).click();
     await expect(form.getByLabel('Character', { exact: true })).toBeFocused();
@@ -563,16 +562,16 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     await dialog.getByLabel('Relationship', { exact: true }).selectOption({ label: 'Sibling of' });
     await dialog.getByLabel('Other character', { exact: true }).selectOption({ label: 'Ana' });
     await dialog.getByRole('button', { name: 'Add relationship' }).click();
-    await expect(dialog.getByText('This clashes with a relationship already here')).toBeVisible();
-    await expect(dialog.getByText(/Already here: “Ana is the parent of Vali”/)).toBeVisible();
+    await expect(dialog.getByText('This clashes with one already there')).toBeVisible();
+    await expect(dialog.getByText(/Already there: “Ana is the parent of Vali”/)).toBeVisible();
     // Go back closes the warning and saves nothing.
     await dialog.getByRole('button', { name: 'Go back' }).click();
     await expect(dialog.getByLabel('Relationship', { exact: true })).toBeFocused();
     await expect(section.getByText('Vali is the sibling of Ana', { exact: true })).toHaveCount(0);
-    // Never a block: Save anyway keeps it, with the note on how both are true.
+    // Never a block: Save anyway keeps it, with the note (above the warning) on how both are true.
     await dialog.getByRole('button', { name: 'Add relationship' }).click();
     await dialog
-      .getByRole('textbox', { name: 'How both are true (optional)' })
+      .getByRole('textbox', { name: 'Note (optional)' })
       .fill('A spell swapped their ages.');
     await dialog.getByRole('button', { name: 'Save anyway' }).click();
     await expect(dialog.getByText('Relationship added.')).toBeVisible();

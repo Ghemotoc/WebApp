@@ -1,17 +1,14 @@
 /**
  * CastAtAGlance: "Characters" on the at-a-glance page: the five characters edited last, then
- * "Open characters" (story S1-E17-06; redrawn as board E21 in user stories bundle 6).
+ * "Open characters" (story S1-E17-06; redrawn in NEWLOOK-8a as board E21's right column draws it).
  *
- * Flat under a fine line with "Edited recently" under the heading. Each row: the character's face
- * (picture or initials), the name as a link to the sheet, and a meta line with the role in bold
- * and the character's one-line summary.
+ * A white box with "Edited recently" under the heading. Each row is one link to the sheet: the
+ * character's face (picture or initials), the name in bold and the role under it (the kit's
+ * .acrow; the one-line summary of G10a left the row with the board).
  * Who uses it: AtAGlance. What it calls: useStoryCast (the cached cast, for the pictures),
- * AtlasFlatSection, CharacterFace and MetaLine.
+ * AtlasFlatSection and CharacterFace.
  */
 import { Link } from 'react-router';
-
-import { buttonClassName } from '@/components/ui/buttonStyles';
-import { MetaLine } from '@/components/ui/MetaLine';
 
 import type { RecentCharacter, StoryPlanPage } from '../api/storyPlans';
 import { useStoryCast } from '../hooks/useStoryCast';
@@ -20,7 +17,7 @@ import { useAtlasTranslation } from '../registerAtlasTranslations';
 import { AtlasFlatSection } from './AtlasFlatSection';
 import { CharacterFace } from './CharacterFace';
 
-/** One character's row. */
+/** One character's row: the face, the name and the role, the whole row one link (the kit's .acrow). */
 function CastRow({
   character,
   address,
@@ -32,22 +29,19 @@ function CastRow({
 }) {
   const { t } = useAtlasTranslation();
   return (
-    <li className="flex items-start gap-4 border-t border-hairline py-3">
-      <CharacterFace id={character.id} name={character.name} character={full} />
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <Link
-          to={address}
-          className="type-body font-semibold break-words text-ink-heading no-underline hover:underline"
-        >
-          {character.name}
-        </Link>
-        <MetaLine
-          facts={[
-            { text: t(`characters.role.${character.role}`), kind: 'state' },
-            { text: character.summary },
-          ]}
-        />
-      </div>
+    <li>
+      <Link
+        to={address}
+        className="flex min-h-11 items-center gap-3 rounded-field px-3 py-2 text-ink no-underline hover:bg-tint"
+      >
+        <CharacterFace id={character.id} name={character.name} character={full} />
+        <span className="flex min-w-0 flex-col">
+          <span className="type-label font-semibold break-words text-ink-heading">
+            {character.name}
+          </span>
+          <span className="type-meta">{t(`characters.role.${character.role}`)}</span>
+        </span>
+      </Link>
     </li>
   );
 }
@@ -67,11 +61,15 @@ export function CastAtAGlance({ page }: { page: StoryPlanPage }) {
       headingId="atlas-cast-glance-heading"
       heading={t('characters.heading')}
       note={t('glance.editedRecently')}
+      look="box"
     >
       {page.cast.recent.length === 0 ? (
         <p className="m-0 type-body text-ink-muted">{t('characters.glance.none')}</p>
       ) : (
-        <ul aria-label={t('characters.glance.recentList')} className="m-0 list-none p-0">
+        <ul
+          aria-label={t('characters.glance.recentList')}
+          className="m-0 flex list-none flex-col gap-1 p-0"
+        >
           {page.cast.recent.map((character) => (
             <CastRow
               key={character.id}
@@ -82,8 +80,8 @@ export function CastAtAGlance({ page }: { page: StoryPlanPage }) {
           ))}
         </ul>
       )}
-      <Link to={castAddress} className={`${buttonClassName({ variant: 'text' })} self-start`}>
-        {t('characters.glance.open', { count: page.cast.count })}
+      <Link to={castAddress} className="self-start text-link underline">
+        {t('characters.glance.open')}
       </Link>
     </AtlasFlatSection>
   );

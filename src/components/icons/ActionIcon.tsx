@@ -22,7 +22,8 @@
  * page's Download PNG and Download SVG (download, board E32); and the series label on Story Atlas
  * lists (books, PREMIUM-2b, board E42); and the missing parts of a classic (missing, boards B21
  * and B22); and the story lists' "Filter and sort" (filter, NEWLOOK-4b); and the chapter editor's
- * History and "Copy its text" (history, copy, board D20, NEWLOOK-7b).
+ * History and "Copy its text" (history, copy, board D20, NEWLOOK-7b); and Story Atlas's "Make a
+ * series" and the "Free while we test" note (folder, gift, board E20, NEWLOOK-8a).
  */
 import type { SVGProps } from 'react';
 
@@ -459,6 +460,15 @@ const drawings = {
   ),
   // Bookmark: a ribbon, on the reader's "You stopped 93% of the way" offer (NEWLOOK-5b, board B18).
   bookmark: <path d="M6 3h12v18l-6-4-6 4z" />,
+  // Folder: Story Atlas's "Make a series" (NEWLOOK-8a, board E20).
+  folder: <path d="M3 6h7l2 2h9v11H3z" />,
+  // Gift: the "Free while we test" note (NEWLOOK-8a, boards E20, E39, E40 and E44).
+  gift: (
+    <>
+      <path d="M4 10h16v11H4zM3 7h18v3H3zM12 7v14" />
+      <path d="M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0" />
+    </>
+  ),
 } as const;
 
 /** The icons there are. */
