@@ -17,6 +17,7 @@ import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { useSession } from '@/features/auth/hooks/useSession';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import { useMyMail } from '../hooks/useMyMail';
 import { useMailTranslation } from '../registerMailTranslations';
@@ -33,7 +34,7 @@ function SignedInList() {
   const { t } = useMailTranslation();
   const mail = useMyMail(true);
   if (mail.isError) return <Notice tone="error">{t('list.loadFailed')}</Notice>;
-  if (mail.isPending) return null;
+  if (mail.isPending) return <PagePlaceholder shape="people" isInsidePage />;
   if (mail.data.length === 0) return <p className="m-0 text-ink-muted">{t('list.empty')}</p>;
   return <MailThreadRows threads={mail.data} />;
 }

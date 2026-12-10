@@ -18,6 +18,7 @@ import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { NewThreadForm } from '@/features/forums/components/NewThreadForm';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { Space } from '../api/spaces';
 import { useSpace } from '../hooks/useSpaces';
@@ -35,7 +36,7 @@ import { SpaceRulesCard } from './SpaceRulesCard';
 function SpaceNewThreadBody({ space }: { space: Space }) {
   const { t } = useSpacesTranslation();
   const { userId, isKnown } = useSession();
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder shape="text" isInsidePage />;
   if (userId === null)
     return (
       <Link to="/sign-in" className="inline-flex min-h-6 items-center text-link underline">

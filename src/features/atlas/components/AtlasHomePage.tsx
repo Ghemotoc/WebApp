@@ -27,6 +27,7 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { PremiumTestNotice } from '@/features/premium/components/PremiumTestNotice';
 import type { MyStory } from '@/features/writing/api/stories';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { StoryPlanSummary } from '../api/storyPlanList';
 import { useMyStoryPlans } from '../hooks/useMyStoryPlans';
@@ -173,7 +174,7 @@ function WriterView() {
 export function AtlasHomePage() {
   const { t } = useAtlasTranslation();
   const { isSignedIn, isKnown } = useMyStories();
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder />;
   return (
     <PageContainer className="tmc-rise flex flex-col gap-10 pt-10 pb-12">
       <title>{t('homeDocumentTitle')}</title>

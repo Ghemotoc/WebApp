@@ -24,6 +24,7 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { PremiumTestNotice } from '@/features/premium/components/PremiumTestNotice';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { SeriesAtlas } from '../api/series';
 import { useSeriesAtlas } from '../hooks/useSeries';
@@ -174,7 +175,7 @@ export function SeriesAtlasPage() {
   const { seriesSlug = '' } = useParams();
   const { userId, isKnown } = useSession();
   const { atlas, loadFailed, change } = useSeriesAtlas(seriesSlug);
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder />;
   return (
     <PageContainer className="tmc-rise flex flex-col gap-12 pt-8 pb-12">
       {userId === null && <p className="m-0 text-ink-muted">{t('signedOut')}</p>}

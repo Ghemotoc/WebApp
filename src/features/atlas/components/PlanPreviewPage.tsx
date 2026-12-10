@@ -15,6 +15,7 @@ import { Link, useParams } from 'react-router';
 import { Notice } from '@/components/ui/Notice';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { PublicPlan } from '../api/publicPlan';
 import { usePlanPreview } from '../hooks/usePlanPreview';
@@ -66,7 +67,7 @@ export function PlanPreviewPage() {
   const { stories } = useMyStories();
   const story = stories.find((candidate) => candidate.slug === storySlug);
 
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder shape="text" />;
   return (
     <AtlasFrame
       slug={storySlug}

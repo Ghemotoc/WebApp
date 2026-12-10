@@ -17,6 +17,7 @@ import { Link, useParams } from 'react-router';
 import { MetaLine } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { MyTicket } from '../api/supportTickets';
 import { useMyTicket } from '../hooks/useMySupport';
@@ -122,7 +123,7 @@ function ReplyCard({ ticket, state }: { ticket: MyTicket; state: ReturnType<type
 function TicketBody({ state }: { state: ReturnType<typeof useMyTicket> }) {
   const { t } = useSupportTranslation();
   if (state.ticket.isError) return <Notice tone="error">{t('ticket.loadFailed')}</Notice>;
-  if (state.ticket.isPending) return null;
+  if (state.ticket.isPending) return <PagePlaceholder shape="people" isInsidePage />;
   if (state.ticket.data === null)
     return <p className="m-0 text-ink-muted">{t('ticket.notFound')}</p>;
   return <LoadedTicket ticket={state.ticket.data} state={state} />;

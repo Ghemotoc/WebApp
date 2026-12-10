@@ -21,6 +21,7 @@ import { FreeLimitNotice } from '@/features/premium/components/FreeLimitNotice';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { StoryIdea, StoryIdeas } from '../api/ideas';
 import { useScrollToHash } from '../hooks/useScrollToHash';
@@ -140,7 +141,7 @@ export function IdeasPage() {
   const { stories } = useMyStories();
   const story = stories.find((candidate) => candidate.slug === storySlug);
 
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder />;
   return (
     <AtlasFrame
       slug={storySlug}

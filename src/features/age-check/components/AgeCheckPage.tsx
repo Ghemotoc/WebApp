@@ -16,6 +16,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { useSession } from '@/features/auth/hooks/useSession';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { MyAgeCheck } from '../api/ageCheck';
 import { useMyAgeCheck } from '../hooks/useMyAgeCheck';
@@ -61,7 +62,7 @@ function AgeCheckCardBody() {
   const { t } = useTranslation('account');
   const { userId, isKnown } = useSession();
   const { check, loadFailed } = useMyAgeCheck();
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder shape="text" isInsidePage />;
   if (userId === null) {
     return (
       <div className="flex flex-col gap-3">

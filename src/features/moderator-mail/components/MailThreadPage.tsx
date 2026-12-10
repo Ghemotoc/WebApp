@@ -15,6 +15,7 @@ import { useParams } from 'react-router';
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { MailThread } from '../api/moderatorMail';
 import { useMyMailThread } from '../hooks/useMyMail';
@@ -58,7 +59,7 @@ function ThreadHeader({ thread }: { thread: MailThread }) {
 function ThreadBody({ state }: { state: ReturnType<typeof useMyMailThread> }) {
   const { t } = useMailTranslation();
   if (state.thread.isError) return <Notice tone="error">{t('thread.loadFailed')}</Notice>;
-  if (state.thread.isPending) return null;
+  if (state.thread.isPending) return <PagePlaceholder shape="people" isInsidePage />;
   const thread = state.thread.data;
   if (thread === null) return <p className="m-0 text-ink-muted">{t('thread.notFound')}</p>;
   return (

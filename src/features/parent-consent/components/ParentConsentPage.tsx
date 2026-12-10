@@ -27,6 +27,7 @@ import { AskParentForm } from './AskParentForm';
 import { ConsentSentPanel } from './ConsentSentPanel';
 import { errorShownByHook } from '@/lib/errorShownByHook';
 import { writtenLanguageFor } from '@/schemas/interfaceLanguages';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { useTranslation } from 'react-i18next';
 import { useParentConsentTranslation } from '../registerParentConsentTranslations';
 
@@ -131,7 +132,7 @@ function ParentConsentCardBody() {
   const { t } = useParentConsentTranslation();
   const { userId, isKnown } = useSession();
   const state = useMyParentConsent();
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder shape="text" isInsidePage />;
   if (userId === null) {
     return (
       <div className="flex flex-col gap-3">

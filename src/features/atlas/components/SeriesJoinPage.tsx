@@ -18,6 +18,7 @@ import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { PremiumTestNotice } from '@/features/premium/components/PremiumTestNotice';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { SeriesJoinChoices } from '../api/seriesJoin';
 import { useSeriesJoin } from '../hooks/useSeriesJoin';
@@ -112,7 +113,7 @@ export function SeriesJoinPage() {
     if (hasNothing) void navigate(nextAddress, { replace: true });
   }, [hasNothing, navigate, nextAddress]);
 
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder shape="text" />;
   return (
     <PageContainer className="tmc-rise flex flex-col gap-12 pt-8 pb-12">
       <JoinProblems

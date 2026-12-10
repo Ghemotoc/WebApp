@@ -27,6 +27,7 @@ import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { initialBodyFrom } from '@/features/sharing/lib/passageThread';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { ForumEntry } from '../api/forumIndex';
 import { useForumIndex } from '../hooks/useForumIndex';
@@ -56,7 +57,7 @@ function NewThreadBody({ entries, forum, onPick }: NewThreadBodyProps) {
   const { userId, isKnown } = useSession();
   // A passage sent from the chapter reader starts the post (IDEAS-3f).
   const initialBody = initialBodyFrom(useLocation().state);
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder shape="text" isInsidePage />;
   if (userId === null)
     return (
       <p className="m-0 type-body text-ink-muted">

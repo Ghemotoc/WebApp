@@ -18,6 +18,7 @@ import { Notice } from '@/components/ui/Notice';
 import { useSession } from '@/features/auth/hooks/useSession';
 import type { MyStory } from '@/features/writing/api/stories';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { StoryPlanPage } from '../api/storyPlans';
 import { useStoryPlan } from '../hooks/useStoryPlan';
@@ -64,7 +65,7 @@ export function StoryAtlasPage() {
   // A link from outside the Atlas (?resume) opens the section the writer had open last (item 17).
   const isResuming = useResumeAtlasSection(storySlug);
 
-  if (!isKnown || isResuming) return null;
+  if (!isKnown || isResuming) return <PagePlaceholder />;
   return (
     <AtlasFrame
       slug={storySlug}
