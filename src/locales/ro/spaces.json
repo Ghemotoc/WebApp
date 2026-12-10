@@ -818,5 +818,11 @@
   "mini": {
     "membersOnly": "postează doar membrii",
     "anyonePosts": "oricine poate posta"
+  },
+  "how": {
+    "title": "Cum funcționează spațiile",
+    "join": "Intră adaugă un membru pe loc. Cere să intri trimite o cerere la care răspunde proprietarul sau un moderator; până atunci butonul arată Cerere trimisă.",
+    "ages": "Spațiile țin grupele de vârstă separat: cei sub 16 ani văd doar spații pentru sub 16 ani, iar adulții văd unul doar dacă proprietarul l-a deschis pentru toți.",
+    "classes": "Spațiile claselor nu apar aici: le văd doar elevii și profesorul, la Te-ai alăturat."
   }
 }
