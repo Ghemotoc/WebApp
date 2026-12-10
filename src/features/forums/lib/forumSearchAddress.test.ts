@@ -4,7 +4,10 @@
  */
 import { describe, expect, it } from 'vitest';
 
+import type { ForumEntry } from '../api/forumIndex';
+
 import {
+  forumRadioChoices,
   forumSearchAddress,
   forumSearchFromAddress,
   spaceFilterOptions,
@@ -64,5 +67,46 @@ describe('the spaces in the forum filter', () => {
 
   it('adds nothing for a main forum that is chosen', () => {
     expect(spaceFilterOptions([circle], labelFor, 'first-chapters')).toHaveLength(1);
+  });
+});
+
+describe('the forum choices beside the results (board F02)', () => {
+  /** An index entry with what the choices read. */
+  function entry(slug: string, level: number, parentId: string | null): ForumEntry {
+    return {
+      id: slug,
+      parentId,
+      level,
+      slug,
+      position: 0,
+      isPinned: true,
+      accent: 'plum',
+      name: `Name of ${slug}`,
+      description: '',
+      threadCount: 0,
+      postCount: 0,
+      latestActivityAt: null,
+      latestPost: null,
+      hasUnread: null,
+    };
+  }
+  const entries = [
+    entry('craft', 0, null),
+    entry('first-chapters', 1, 'craft'),
+    entry('openings', 2, 'first-chapters'),
+  ];
+
+  it('lists Any forum, then the forums but not their categories or subforums', () => {
+    expect(forumRadioChoices(entries, null, 'Any forum')).toEqual([
+      { value: '', label: 'Any forum' },
+      { value: 'first-chapters', label: 'Name of first-chapters' },
+    ]);
+  });
+
+  it('adds a subforum that is searched now, so the choice shows', () => {
+    expect(forumRadioChoices(entries, 'openings', 'Any forum').at(-1)).toEqual({
+      value: 'openings',
+      label: 'Name of openings',
+    });
   });
 });

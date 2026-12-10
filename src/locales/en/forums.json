@@ -295,12 +295,12 @@
     "label": "Search forum threads and posts",
     "submit": "Search",
     "forum": "Forum",
-    "allForums": "Every forum",
+    "allForums": "Any forum",
     "author": "Author",
     "authorPlaceholder": "Username",
     "title": "Search the forums",
     "tooShort": "Type at least 2 letters to search.",
-    "none": "Nothing found for “{{term}}”. Try another word, or search every forum.",
+    "none": "Nothing matches “{{term}}”. Try fewer words or Any forum.",
     "loadFailed": "We couldn’t search the forums. Check your connection and try again.",
     "showMore": "Show more results",
     "kindThread": "Thread",
@@ -309,18 +309,22 @@
     "sortLabel": "Sort",
     "sort": {
       "best": "Best match",
-      "newest": "Newest",
+      "newest": "Newest first",
       "replies": "Most replies"
     },
     "resultsFor_one": "{{count, number}} result for “{{term}}”",
     "resultsFor_few": "{{count, number}} results for “{{term}}”",
     "resultsFor_other": "{{count, number}} results for “{{term}}”",
     "orderNote": {
-      "best": "Thread titles first, then posts",
+      "best": "Thread titles first, then posts. Each opens the thread at that post.",
       "newest": "Newest first",
       "replies": "Threads with the most replies first"
     },
-    "replyTitle": "Re: {{title}}"
+    "replyTitle": "Re: {{title}}",
+    "narrow": "Narrow it down",
+    "shownOf_one": "{{shown, number}} of {{count, number}} result",
+    "shownOf_few": "{{shown, number}} of {{count, number}} results",
+    "shownOf_other": "{{shown, number}} of {{count, number}} results"
   },
   "space": {
     "spaces": "Spaces"
