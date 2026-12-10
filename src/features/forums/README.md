@@ -36,7 +36,14 @@ S1-E8-02; board 5.2 Forum thread).
   `components/ForumQuoteBlock.tsx`, `lib/forumAddresses.ts`; "Quote" and "Add to quotes" in
   `PostActions`, the picked quotes in `ReplyForm`.
 - Read and unread (S1-E8-04, FORUMS-1d): `api/forumReads.ts`, `hooks/useForumReads.ts`,
-  `components/UnreadDot.tsx`, `MarkReadButton.tsx` and `NewForYou.tsx`.
+  `MarkReadButton.tsx` and `NewForYou.tsx`; rows say "New posts" (a forum) or "2 new" (a thread,
+  `new_count` from `forum_thread_summary_json()`, NEWLOOK-9b) in words, with no dot.
+- The new look (NEWLOOK-9b, boards F01 Together, F02 forum search, F03 one forum): `ForumsPage`
+  with a 400 px side column (`NewForYou`, `TogetherPrompt`, `SpacesCard`, `ForumRulesCard`),
+  `ForumSearchPage` with `ForumSearchFilters` ("Narrow it down"), and `ForumPage` with a header
+  (`NewThreadLink`, `MarkReadButton` with a tick), the subforums, `ThreadList` (sorted by
+  `ThreadSortSegments`, rows by `ThreadRow`: starter's circle, meta line, replies and new count)
+  and "Before posting here" in the side column.
 - Sticky, locked and "Don't bump" (S1-E8-05, FORUMS-1e): `api/forumModeration.ts`,
   `hooks/useForumModeration.ts`, `components/ThreadModeration.tsx` (moderators only) and
   `LockedThreadNote.tsx`; the pills in `ThreadRow` and "Don't bump" in `ReplyForm`.
