@@ -8,8 +8,9 @@ import { signUpData, type SignUpContext, type SignUpDataAnswers } from './signUp
 
 /** A form's answers with the waiting list's question answered. */
 const answers: SignUpDataAnswers = {
+  birthDay: '4',
+  birthMonth: '3',
   birthYear: '1990',
-  birthMonth: '',
   handle: 'new.writer',
   country: 'RO',
   legalRegion: '',
@@ -29,10 +30,18 @@ function contextWith(isWaitlistOn: boolean, inviteCode: string | null): SignUpCo
     country: null,
     ageRules: [],
     isWaitlistOn,
+    ageCheckCountries: [],
+    isAgeCheckLive: false,
   };
 }
 
 describe('signUpData', () => {
+  it('sends the full date of birth as the database writes it, and no year alone (DOB-1)', () => {
+    const data = signUpData(answers, contextWith(false, 'GOOD'));
+    expect(data).toMatchObject({ birth_date: '1990-03-04' });
+    expect(data).not.toHaveProperty('birth_year');
+  });
+
   it('sends nothing about the waiting list while it is off', () => {
     const data = signUpData(answers, contextWith(false, 'GOOD'));
     expect(data).not.toHaveProperty('waitlist_interest');

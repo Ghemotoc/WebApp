@@ -10,8 +10,7 @@
  */
 import { z } from 'zod';
 
-import { birthYearNeedsMonth, romanianToday } from '@/lib/age';
-import { ruleFor, ruleNeedsMonth, type AgeRule } from '@/lib/age-rules';
+import { readBirthDate, romanianDay } from '@/lib/birthDate';
 
 /** At least 10 characters (canvas 2.1; also set in supabase/config.toml and on staging). */
 export const minimumPasswordLength = 10;
@@ -30,10 +29,12 @@ export const signUpSchema = z
     handle: z.string().refine((value) => [...value].length >= 3, 'too_short'),
     password: z.string(),
     confirmPassword: z.string(),
-    birthYear: z.string().regex(/^\d{4}$/, 'signUp.errors.birthYearMissing'),
-    // '' when not asked; '1' to '12' when the year leaves the age unclear at 13 or 16 (S1-E2-02),
-    // or at one of the chosen country's own ages (MARKETS-1).
+    // The full date of birth as three boxes (DOB-1; Robert, 9 Dec 2026): the day and year as
+    // typed, the month '1' to '12'. birthDateProblem() below checks they make a real day in the
+    // past, outside the schema, so the date's problem shows together with every other field's.
+    birthDay: z.string(),
     birthMonth: z.string(),
+    birthYear: z.string(),
     // The country the person lives in, which sets the ages that apply (MARKETS-1, S1-E2-20).
     country: z.string().regex(/^[A-Z]{2}$/, 'signUp.errors.countryMissing'),
     // A region with its own age law (Quebec, Florida …), or '' for the rest of the country.
@@ -46,15 +47,6 @@ export const signUpSchema = z
     newsEmails: z.boolean(),
   })
   .superRefine((answers, context) => {
-    // The month, when the year needs it (decided 16 Oct 2026, Q16).
-    const needsMonth = birthYearNeedsMonth(Number(answers.birthYear), romanianToday());
-    if (needsMonth && answers.birthMonth === '') {
-      context.addIssue({
-        code: 'custom',
-        path: ['birthMonth'],
-        message: 'signUp.errors.birthMonthMissing',
-      });
-    }
     // A password is checked only when the person chose one; the emailed link needs none.
     if (answers.method === 'link') return;
     if (answers.password.length < minimumPasswordLength) {
@@ -80,42 +72,44 @@ export type SignUpAnswers = z.infer<typeof signUpSchema>;
 export type SignUpProblems = Partial<Record<keyof SignUpAnswers, string>>;
 
 /**
- * Whether the chosen country's own ages need the month although 13 and 16 don't (Quebec's 14,
- * MARKETS-1). The schema itself only knows 13 and 16, because it has no rules to read.
+ * What is wrong with the date of birth, if anything: a box left empty, or boxes that make no real
+ * day before today (31 February, a day in the future, a year before 1900). DOB-1.
  *
  * @param answers - what the form holds
- * @param ageRules - the age rules by country
- * @returns true when the month is missing and the country's rule needs it
+ * @returns a translation key, or undefined when the date is fine
  */
-function countryNeedsMissingMonth(answers: unknown, ageRules: readonly AgeRule[]): boolean {
-  const draft = answers as Partial<SignUpAnswers>;
-  if (draft.birthMonth !== '' || draft.birthYear === undefined || !/^\d{4}$/.test(draft.birthYear))
-    return false;
-  const rule = ruleFor(ageRules, draft.country ?? null, draft.legalRegion ?? '');
-  return ruleNeedsMonth(rule, Number(draft.birthYear), romanianToday());
+export function birthDateProblem(answers: {
+  birthDay?: string;
+  birthMonth?: string;
+  birthYear?: string;
+}): string | undefined {
+  // A box missing from the answers counts as empty.
+  const day = answers.birthDay ?? '';
+  const month = answers.birthMonth ?? '';
+  const year = answers.birthYear ?? '';
+  if ([day, month, year].some((part) => part.trim() === ''))
+    return 'signUp.errors.birthDateMissing';
+  const birthDate = readBirthDate(day, month, year, romanianDay());
+  return birthDate === null ? 'signUp.errors.birthDateInvalid' : undefined;
 }
 
 /**
  * Checks the answers and lists the first problem of each field.
  *
  * @param answers - what the form holds
- * @param ageRules - the age rules by country, so the month is asked at a country's own ages
  * @returns the problems (an empty object when everything is fine)
  */
-export function findSignUpProblems(
-  answers: unknown,
-  ageRules: readonly AgeRule[] = [],
-): SignUpProblems {
+export function findSignUpProblems(answers: unknown): SignUpProblems {
   const result = signUpSchema.safeParse(answers);
   const problems: SignUpProblems = {};
+  // The date of birth first: one message for the three boxes, focused on the day (DOB-1).
+  const dateProblem = birthDateProblem((answers ?? {}) as Parameters<typeof birthDateProblem>[0]);
+  if (dateProblem !== undefined) problems.birthDay = dateProblem;
   if (!result.success) {
     for (const issue of result.error.issues) {
       const field = issue.path[0] as keyof SignUpAnswers;
       problems[field] ??= issue.message;
     }
-  }
-  if (countryNeedsMissingMonth(answers, ageRules)) {
-    problems.birthMonth ??= 'signUp.errors.birthMonthMissing';
   }
   return problems;
 }

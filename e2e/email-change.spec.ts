@@ -22,6 +22,7 @@ import { expect, test } from './support/test';
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { appPathFromEmail, waitForEmail } from './support/mailpit';
+import { fillBirthDate } from './support/birthDate';
 
 /** The seeded invite that works (supabase/seed.sql). */
 const workingInvite = 'PERSONAS-TEST-INVITE';
@@ -87,7 +88,7 @@ async function signUpAndConfirm(page: Page) {
   await page.getByRole('textbox', { name: 'Username' }).fill(username);
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByLabel('Confirm password').fill(password);
-  await page.getByRole('combobox', { name: 'Year of birth' }).selectOption('1990');
+  await fillBirthDate(page, '1990-03-14');
   await page.getByRole('checkbox').check();
   await page.getByRole('button', { name: 'Create account' }).click();
   await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();

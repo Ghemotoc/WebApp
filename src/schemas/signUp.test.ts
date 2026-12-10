@@ -12,8 +12,9 @@ const goodAnswers = {
   handle: 'new.writer',
   password: 'a long passphrase',
   confirmPassword: 'a long passphrase',
+  birthDay: '14',
+  birthMonth: '3',
   birthYear: '1990',
-  birthMonth: '',
   country: 'RO',
   legalRegion: '',
   acceptsTerms: true,
@@ -55,25 +56,31 @@ describe('the sign-up rules', () => {
     ).toEqual({});
   });
 
-  it('needs an email address, a year of birth and the terms accepted', () => {
+  it('needs an email address, a date of birth and the terms accepted, all at once', () => {
     expect(
       findSignUpProblems({
         ...goodAnswers,
         email: 'not an email',
-        birthYear: '',
+        birthDay: '',
         acceptsTerms: false,
       }),
     ).toEqual({
       email: 'signUp.errors.emailInvalid',
-      birthYear: 'signUp.errors.birthYearMissing',
+      birthDay: 'signUp.errors.birthDateMissing',
       acceptsTerms: 'signUp.errors.termsNotAccepted',
     });
   });
 
-  it('asks for the month when the year leaves the age unclear at 13 or 16', () => {
-    const thirteenThisYear = String(new Date().getFullYear() - 13);
-    expect(findSignUpProblems({ ...goodAnswers, birthYear: thirteenThisYear })).toEqual({
-      birthMonth: 'signUp.errors.birthMonthMissing',
+  it('refuses a date of birth that is no real day, such as 31 February (DOB-1)', () => {
+    expect(findSignUpProblems({ ...goodAnswers, birthDay: '31', birthMonth: '2' })).toEqual({
+      birthDay: 'signUp.errors.birthDateInvalid',
+    });
+  });
+
+  it('refuses a date of birth in the future (DOB-1)', () => {
+    const nextYear = String(new Date().getFullYear() + 1);
+    expect(findSignUpProblems({ ...goodAnswers, birthYear: nextYear })).toEqual({
+      birthDay: 'signUp.errors.birthDateInvalid',
     });
   });
 });

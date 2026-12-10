@@ -21,6 +21,7 @@ import { checkScreen, everyView } from './support/accessibility';
 import { runSql } from './support/database';
 import { memberHomeAddressPattern } from './support/homeAddress';
 import { appPathFromEmail, waitForEmail } from './support/mailpit';
+import { fillBirthDate } from './support/birthDate';
 
 /** The seeded invite that works (supabase/seed.sql, supabase/README.md). */
 const workingInvite = 'PERSONAS-TEST-INVITE';
@@ -62,7 +63,7 @@ async function fillSignUp(page: Page, address: string, password: string) {
   await page.getByRole('textbox', { name: 'Username' }).fill(usernameFor(address));
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByLabel('Confirm password').fill(password);
-  await page.getByRole('combobox', { name: 'Year of birth' }).selectOption('1990');
+  await fillBirthDate(page, '1990-03-14');
   await page.getByRole('checkbox').check();
 }
 

@@ -4,14 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import {
-  ageRuleOutcome,
-  joiningAge,
-  ruleFor,
-  ruleNeedsMonth,
-  ruleNeedsReview,
-  type AgeRule,
-} from './age-rules';
+import { ageRuleOutcome, joiningAge, ruleFor, ruleNeedsReview, type AgeRule } from './age-rules';
 
 /**
  * A rule with the fields the tests don't care about filled in.
@@ -51,9 +44,6 @@ const rules: AgeRule[] = [
   rule('CA', 'QC', [13, 14]),
   rule('AU', '', [13, 15, 16]),
 ];
-const today = { year: 2026, month: 11 };
-/** Born in 2011: 14 by the year alone, in 2026. */
-const fourteen = 2011;
 /** The rules the tests below pick out by name, so each one is a defined value. */
 const romania = rule('RO', '', [13, 16]);
 const britain = rule('GB', '', [13, 13]);
@@ -78,24 +68,19 @@ describe('the age rules by country', () => {
       ['AU', ''],
     ];
     const outcomes = places.map(([country, region]) =>
-      ageRuleOutcome(ruleFor(rules, country, region), fourteen, null, today),
+      ageRuleOutcome(ruleFor(rules, country, region), 14),
     );
     expect(outcomes).toEqual(['ok', 'ok', 'consent_needed', 'blocked']);
   });
 
-  it('a 12-year-old is under the minimum, and an unknown year is unknown', () => {
-    expect(ageRuleOutcome(ruleFor(rules, 'GB'), 2013, null, today)).toBe('under_minimum');
-    expect(ageRuleOutcome(ruleFor(rules, 'GB'), null, null, today)).toBe('unknown');
+  it('a 12-year-old is under the minimum, and an unknown age is unknown', () => {
+    expect(ageRuleOutcome(ruleFor(rules, 'GB'), 12)).toBe('under_minimum');
+    expect(ageRuleOutcome(ruleFor(rules, 'GB'), null)).toBe('unknown');
   });
 
   it('the refusal names the age below which nobody may join', () => {
     expect(joiningAge(australia)).toBe(16);
     expect(joiningAge(britain)).toBe(13);
-  });
-
-  it('the month is asked at a place’s own ages, such as 14 in Quebec', () => {
-    expect(ruleNeedsMonth(ruleFor(rules, 'CA', 'QC'), 2012, today)).toBe(true);
-    expect(ruleNeedsMonth(ruleFor(rules, 'RO'), 2012, today)).toBe(false);
   });
 
   it('a rule needs another look when its confidence is low or it is six months old', () => {

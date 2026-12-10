@@ -2793,6 +2793,70 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - The same browser can’t try again with another year for 24 hours (proposal); trying shows this page again.
 - Reading stays open to visitors everywhere.
 
+
+## H01d-SignUpBirthDate · Getting in: join with the full date of birth
+- Address: /sign-up
+- Bundle: DOB-1b (date of birth; Version 40 copy pass)
+- Canvas page: Getting in
+
+**What changed**
+- DOB-1 (Robert, 9 Dec 2026): Year of birth becomes the full date of birth, as Day, Month and Year in one labelled group (the DateTimeField rule). It takes its own row under Username, so the three parts never squeeze.
+- The i beside Date of birth says: Sets which stories show. Nobody else sees it. One line under it: A false date of birth closes the account. (Copy pass, Robert 10 Dec 2026: shorter lines.)
+- Shown as Luca, 14, in Romania. Members join from 13 on the date of birth alone (Robert, 10 Dec 2026); below the country’s age of consent (16 in Romania) one line says a parent or guardian agrees after joining, and the steps go on to Ask a parent or guardian (H11).
+
+**What it does**
+- Copy (en / ro): “Date of birth” / “Data nașterii”; Day, Month, Year / Zi, Lună, An; “Sets which stories show. Nobody else sees it.” / “Stabilește ce povești apar. Nu o vede nimeni altcineva.”; “A false date of birth closes the account.” / “O dată a nașterii falsă închide contul.”; “Under 16: a parent or guardian approves next.” / “Sub 16 ani: urmează acordul unui părinte sau tutore.”
+- Day and Year are typed (numbers only), Month is a drop-down with month names in the page language. Pressing Join free with a part missing says which one beside the group.
+- Below the age to join on that exact day (13, or the country’s higher age): the stop page (H16); nothing is kept. Below the country’s age of consent: the parent or guardian step (H11) before posting. A future date or 30 February is refused beside the field.
+- Google, Apple and Microsoft don’t share an age, so after their way back (H04) the same date of birth group shows before the account is made.
+- The date is never shown to anyone else and can’t be changed by the member; staff correct it with a reason, logged.
+
+## H01e-SignUpAgeCheckCountry · Getting in: join from the UK, Australia or Brazil
+- Address: /sign-up (country GB, AU or BR)
+- Bundle: DOB-1b (date of birth; Version 40 copy pass)
+- Canvas page: Getting in
+
+**What changed**
+- DOB-1: the same Join card, with one more line under the date of birth for the three countries where the law asks for a real check: “In the UK the law asks for an age check. After joining, Didit confirms the age with a selfie or an ID.” The country name follows the connection.
+- After Confirm the email, the steps continue to Confirm the age with Didit (H09) and its result (H10): read-only until the check passes, deleted after 14 days without one.
+- The countries come from a staff setting (age_check_countries), so more can be added without new code.
+- Drawn for when Didit is live. Until then (Robert, 10 Dec 2026) sign-up from these three countries is closed: H16b.
+
+**What it does**
+- Copy (en / ro): “{Country} law asks for an age check: a selfie or an ID, after joining.” / “Legea din {country} cere o verificare a vârstei: un selfie sau un act, după înscriere.”
+- ghemotoc keeps only the result, its date and the method; never the photo or the document.
+
+## H16b-NotOpenCountry · Getting in: joining from the UK, Australia or Brazil opens soon
+- Address: /sign-up (country GB, AU or BR, before Didit is live)
+- Bundle: DOB-1b (date of birth; Version 40 copy pass)
+- Canvas page: Getting in
+
+**What changed**
+- DOB-1 (Robert, 10 Dec 2026): until Didit is live (data processing agreement signed and listed in the privacy notice), joining from the UK, Australia and Brazil is closed. Drawn on the stop page (H16) with the reason given plainly, because here it teaches nothing to get round.
+- No raspberry button: nothing to push. Reading stays open, so Read classics is the quiet way on.
+
+**What it does**
+- Opened by Join free, any Join button, the join prompt (A19) and the way back from Google, Apple or Microsoft when the connection is from GB, AU or BR. The join prompt doesn’t show in these countries while this is on.
+- Members who joined from these countries before keep their accounts; at the next log-in they get the date of birth step (H17) and then Didit once it is live.
+- Nothing typed is kept. Staff switch it off country by country (age_check_countries) once Didit is live there.
+- Copy (en / ro): “Joining from the UK opens soon” / “Înscrierea din Regatul Unit se deschide în curând”; “UK law needs an age check first. Reading stays open.” / “Legea din Regatul Unit cere întâi o verificare a vârstei. Cititul rămâne deschis.”
+
+## H17-FinishAccount · Getting in: two things before posting (members who joined before 1.0)
+- Address: /finish-account
+- Bundle: DOB-1b (date of birth; Version 40 copy pass)
+- Canvas page: Getting in
+
+**What changed**
+- DOB-1 (Robert, 9 Dec 2026): a member with no date of birth, or an email not confirmed yet, sees this one calm page after logging in. Drawn on the agreed Join board with the setup bar.
+- Two numbered parts in the card: 1 Confirm the email (sent to the address, Send again), 2 Date of birth (the same group and lines as Join). Save is the one raspberry button; Keep reading is a quiet text button, because reading stays open.
+- A part already done shows as done (green tick) and drops its control; when only one part is left, the heading says One thing before posting.
+
+**What it does**
+- Search engines: /finish-account and the closed page are noindex; Join (/sign-up) stays indexable with its title “Join free · ghemotoc” and one-line description.
+- Shown once per log-in, before Home. Keep reading goes where the member was heading; posting, comments, likes, follows and messages show “Finish the account to post” with a link back here until both parts are done (is_active_member()).
+- Send again: at most once a minute; the line says when it was sent. The email link confirms and comes back here.
+- A date that puts the member under the age rules follows the same path as a new sign-up: under the age to join, the account is closed with the closing email; below the country’s age of consent, the parent or guardian step (H11). In the UK, Australia and Brazil the Didit step (H09) follows.
+- Copy (en / ro): “Two things before posting” / “Două lucruri înainte de a posta”; “New terms today. Reading stays open.” / “Termeni noi de azi. Cititul rămâne deschis.”; “Confirm the email” / “Confirmă emailul”; “Send again” / “Trimite din nou”; “Keep reading” / “Citește mai departe”.
 ## J01-Settings · Settings: profile
 - Address: /settings#profile
 - Bundle: NEWLOOK-12 (Settings, account and help)
