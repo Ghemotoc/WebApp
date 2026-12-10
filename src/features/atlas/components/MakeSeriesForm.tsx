@@ -13,6 +13,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
 import { Notice } from '@/components/ui/Notice';
@@ -129,6 +130,23 @@ function MakeSeriesFailure({ failure }: { failure: Failure }) {
 }
 
 /**
+ * The line saying old plans already share a series name (board E39, NEWLOOK-8b): plain words with
+ * the i, not a tinted box. Two plans read "Two plans … Both books", as the board words it; more
+ * give the count.
+ */
+function SuggestionLine({ suggestion }: { suggestion: SeriesSuggestion }) {
+  const { t } = useAtlasTranslation();
+  const count = suggestion.storyIds.length;
+  const key = count === 2 ? 'series.dialog.suggestionTwo' : 'series.dialog.suggestion';
+  return (
+    <p className="m-0 flex items-start gap-2 type-body text-ink">
+      <ActionIcon name="info" size={16} className="mt-1 shrink-0" />
+      {t(key, { count, name: suggestion.name })}
+    </p>
+  );
+}
+
+/**
  * Renders the form.
  *
  * @param props.suggestion - the old plans' series name to start from, if any
@@ -165,14 +183,7 @@ export function MakeSeriesForm({
         errorMessage={form.nameProblem}
         onChange={(event) => form.setName(event.target.value)}
       />
-      {suggestion !== undefined && (
-        <Notice tone="info">
-          {t('series.dialog.suggestion', {
-            count: suggestion.storyIds.length,
-            name: suggestion.name,
-          })}
-        </Notice>
-      )}
+      {suggestion !== undefined && <SuggestionLine suggestion={suggestion} />}
       <SeriesStoryPicker
         stories={liveStories}
         otherSeriesOf={otherSeriesNames(series ?? [])}
@@ -184,7 +195,7 @@ export function MakeSeriesForm({
         <Button type="submit" disabled={form.isSaving}>
           {t('series.dialog.next')}
         </Button>
-        <Button variant="text" onClick={onCancel}>
+        <Button variant="secondary" onClick={onCancel}>
           {t('series.dialog.cancel')}
         </Button>
       </ButtonRow>
