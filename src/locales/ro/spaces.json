@@ -714,7 +714,10 @@
     "ask": "Cere să intri",
     "askLabel": "Cere să intri în {{name}}",
     "asked": "Cerere trimisă",
-    "askedLabel": "Ai cerut să intri în {{name}}. Apasă ca să retragi cererea."
+    "askedLabel": "Ai cerut să intri în {{name}}. Apasă ca să retragi cererea.",
+    "shownOf_one": "{{shown, number}} din {{count, number}} spațiu",
+    "shownOf_few": "{{shown, number}} din {{count, number}} spații",
+    "shownOf_other": "{{shown, number}} din {{count, number}} de spații"
   },
   "invite": {
     "title": "Ajuți la conducerea spațiului {{name}}?",

@@ -714,7 +714,10 @@
     "ask": "Ask to join",
     "askLabel": "Ask to join {{name}}",
     "asked": "Asked",
-    "askedLabel": "Asked to join {{name}}. Press to take back the request."
+    "askedLabel": "Asked to join {{name}}. Press to take back the request.",
+    "shownOf_one": "{{shown, number}} of {{count, number}} space",
+    "shownOf_few": "{{shown, number}} of {{count, number}} spaces",
+    "shownOf_other": "{{shown, number}} of {{count, number}} spaces"
   },
   "invite": {
     "title": "Help run {{name}}?",
