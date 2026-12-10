@@ -62,7 +62,11 @@ function StarterCircle({ person, deletedName }: { person: ForumPerson; deletedNa
   return (
     <Link
       to={`/u/${person.handle}`}
-      aria-label={person.displayName}
+      // A shortcut for the mouse only, left out for screen readers and the keyboard: a circle
+      // named after the writer would not match its visible initials (axe), and the row's own
+      // link already leads on.
+      aria-hidden="true"
+      tabIndex={-1}
       className="inline-flex size-10 rounded-full"
     >
       {circle}

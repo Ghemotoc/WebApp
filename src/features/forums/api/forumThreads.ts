@@ -121,6 +121,8 @@ export interface ForumThreadHeader {
   viewCount: number;
   /** A class assignment's due moment (ISO), or null (MUST-1d; a moment since CALM-7d). */
   dueAt: string | null;
+  /** The first post new to the reader when the page loaded (board F05), or null. */
+  firstUnreadPost: number | null;
   /** Pinned to the top of its forum by a moderator (S1-E8-05). */
   isSticky: boolean;
   /** Null while open; when and why the moderation team locked it (S1-E8-05). */
@@ -387,6 +389,7 @@ function headerFrom(row: JsonObject): ForumThreadHeader {
     lastPostAt: String(row['last_post_at']),
     viewCount: Number(row['view_count'] ?? 0),
     dueAt: typeof row['due_at'] === 'string' ? row['due_at'] : null,
+    firstUnreadPost: typeof row['first_unread_post'] === 'number' ? row['first_unread_post'] : null,
     isSticky: row['is_sticky'] === true,
     lock: lockFrom(row['lock']),
     canReply: row['can_reply'] === true,

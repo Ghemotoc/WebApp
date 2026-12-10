@@ -1,6 +1,11 @@
 /**
  * ForumPostCard: one post in a thread (bundle FORUMS-1, part b; S1-E8-02; board 5.2).
  *
+ * New look (NEWLOOK-9b, board F05): the writer's 48 px circle beside the post, the post in an
+ * Isabelline box (lilac with its line for one's own post), the name, its states and the time on
+ * one line with "#3" at the right, the words in the long-reading type. The older values below are
+ * kept for the record.
+ *
  * Board values: a white card with 24 px corners; a 40 px round avatar (PersonAvatar, LOOK-7), the
  * name (15 px bold) as a link to the profile, "Thread starter" and "Staff" (bold words since CALM-9b), the time ("14
  * Oct, 19:02 · Edited 14 Oct, 19:20", 12 px), the post's number at the right as its permalink
@@ -89,16 +94,15 @@ function PostHeader({ post, forumSlug, threadNumber }: ForumPostCardProps) {
   const name = nameOf(post.author, t('person.deleted'));
   const created = postTime(post.createdAt, i18n.language);
   return (
-    <header className="flex items-start gap-3">
-      <PersonAvatar name={name} handle={handleOf(post)} />
+    <header className="flex items-start gap-2">
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="flex flex-wrap items-center gap-2">
           {post.author === null ? (
-            <span className="type-body font-semibold text-ink-muted">{name}</span>
+            <span className="type-label font-semibold text-ink-muted">{name}</span>
           ) : (
             <Link
               to={`/u/${post.author.handle}`}
-              className="type-body font-semibold text-ink no-underline hover:underline"
+              className="type-label font-semibold text-ink no-underline hover:underline"
             >
               {name}
             </Link>
@@ -127,7 +131,7 @@ function PostHeader({ post, forumSlug, threadNumber }: ForumPostCardProps) {
       </div>
       <Link
         to={postAddress(forumSlug, threadNumber, post.number)}
-        className="inline-flex min-h-6 items-center type-body font-semibold text-link no-underline hover:underline"
+        className="inline-flex min-h-6 items-center type-meta text-ink-muted no-underline hover:underline"
       >
         <span className="sr-only">{t('post.permalinkPrefix')} </span>
         {t('post.permalink', { number: post.number })}
@@ -193,51 +197,56 @@ export function ForumPostCard(props: ForumPostCardProps) {
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const historyRegionId = useId();
   const name = nameOf(post.author, t('person.deleted'));
+  // Board F05: one's own post sits on the lilac box with its line; every other on Isabelline.
+  const boxColours = post.isMine ? 'border border-hero-line bg-hero' : 'bg-surface';
   return (
     <article
       id={`post-${post.number}`}
       tabIndex={-1}
       aria-label={t('post.label', { number: post.number, name })}
-      className="flex scroll-mt-24 flex-col gap-4 rounded-card border border-border bg-surface p-4 shadow-card md:p-6"
+      className="grid scroll-mt-24 grid-cols-[48px_minmax(0,1fr)] items-start gap-4"
     >
-      <PostHeader {...props} />
-      {mode === 'editing' ? (
-        <PostEditForm
-          post={post}
-          threadTitle={props.threadTitle}
-          onDone={() => setMode('reading')}
-        />
-      ) : (
-        <PostBody {...props} />
-      )}
-      {isHistoryOpen && <PostHistory postId={post.id} id={historyRegionId} />}
-      {mode !== 'editing' && (
-        <PostActions
-          post={post}
-          authorName={name}
-          forumSlug={props.forumSlug}
-          threadNumber={props.threadNumber}
-          isConfirmingDelete={mode === 'deleting'}
-          onEdit={() => setMode('editing')}
-          onAskDelete={(asking) => setMode(asking ? 'deleting' : 'reading')}
-          historyRegionId={historyRegionId}
-          isHistoryOpen={isHistoryOpen}
-          onToggleHistory={() => setIsHistoryOpen(!isHistoryOpen)}
-          quotePicks={props.quotePicks}
-        />
-      )}
-      {mode === 'reading' && <PostSpaceModeration post={post} forumSlug={props.forumSlug} />}
-      {/* CLASS-POINTS: the teacher's points on a pupil's reply; nothing outside a class. */}
-      {mode === 'reading' && props.spaceThreadId !== null && (
-        <Suspense fallback={null}>
-          <ReplyTeacherPoints
-            threadId={props.spaceThreadId}
-            postId={post.id}
-            postNumber={post.number}
-            isMine={post.isMine}
+      <PersonAvatar name={name} handle={handleOf(post)} size="xlarge" />
+      <div className={`flex min-w-0 flex-col gap-3 rounded-card px-5 py-4 ${boxColours}`}>
+        <PostHeader {...props} />
+        {mode === 'editing' ? (
+          <PostEditForm
+            post={post}
+            threadTitle={props.threadTitle}
+            onDone={() => setMode('reading')}
           />
-        </Suspense>
-      )}
+        ) : (
+          <PostBody {...props} />
+        )}
+        {isHistoryOpen && <PostHistory postId={post.id} id={historyRegionId} />}
+        {mode !== 'editing' && (
+          <PostActions
+            post={post}
+            authorName={name}
+            forumSlug={props.forumSlug}
+            threadNumber={props.threadNumber}
+            isConfirmingDelete={mode === 'deleting'}
+            onEdit={() => setMode('editing')}
+            onAskDelete={(asking) => setMode(asking ? 'deleting' : 'reading')}
+            historyRegionId={historyRegionId}
+            isHistoryOpen={isHistoryOpen}
+            onToggleHistory={() => setIsHistoryOpen(!isHistoryOpen)}
+            quotePicks={props.quotePicks}
+          />
+        )}
+        {mode === 'reading' && <PostSpaceModeration post={post} forumSlug={props.forumSlug} />}
+        {/* CLASS-POINTS: the teacher's points on a pupil's reply; nothing outside a class. */}
+        {mode === 'reading' && props.spaceThreadId !== null && (
+          <Suspense fallback={null}>
+            <ReplyTeacherPoints
+              threadId={props.spaceThreadId}
+              postId={post.id}
+              postNumber={post.number}
+              isMine={post.isMine}
+            />
+          </Suspense>
+        )}
+      </div>
     </article>
   );
 }

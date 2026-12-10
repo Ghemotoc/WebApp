@@ -1,5 +1,6 @@
 -- Database tests for the thread list's new-post count (NEWLOOK-9b, board F03; S1-E8-04).
--- What it proves: forum_thread_summary_json() carries `new_count`, the number of posts new to
+-- What it proves: forum_thread_header_json() carries `first_unread_post` (board F05);
+-- forum_thread_summary_json() carries `new_count`, the number of posts new to
 -- the caller, counted the same way as "New for you"; one's own posts are never new; reading
 -- lowers the count; a visitor gets null. No policy changes, so no allowed/denied pair.
 -- Personas: adult_writer (…01) and teacher (…07). Rolled back.
@@ -7,7 +8,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(6);
+select plan(9);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -41,13 +42,19 @@ select is(pg_temp.listed() -> 'new_count',
   (select item -> 'new_count' from jsonb_array_elements(public.forum_new_for_you(5, 'en')) as item
    where (item ->> 'number') = pg_temp.named('thread')),
   'the list counts the same way as "New for you"');
+select is((public.forum_thread(pg_temp.named('thread')::bigint)) -> 'thread' -> 'first_unread_post', '1'::jsonb,
+  'the thread''s page knows the first new post (F05)');
 select public.mark_forum_thread_read(pg_temp.named('thread')::bigint, 2);
 select is(pg_temp.listed() -> 'new_count', '1'::jsonb, 'reading to #2 leaves one new post');
+select is((public.forum_thread(pg_temp.named('thread')::bigint)) -> 'thread' -> 'first_unread_post', '3'::jsonb,
+  'and the first new post moves on to #3');
 select public.mark_forum_thread_read(pg_temp.named('thread')::bigint, 3);
 select is(pg_temp.listed() -> 'new_count', '0'::jsonb, 'reading to the end leaves none');
 
 select pg_temp.sign_out();
 select is(pg_temp.listed() -> 'new_count', 'null'::jsonb, 'a visitor gets no count');
+select is((public.forum_thread(pg_temp.named('thread')::bigint)) -> 'thread' -> 'first_unread_post', 'null'::jsonb,
+  'nor a first new post');
 
 select * from finish();
 rollback;

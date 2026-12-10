@@ -37,6 +37,24 @@ interface RadioChoice {
 }
 
 /**
+ * The radio picked now. A pick shows at once, before the new address arrives: the choice lives
+ * in the address, and without this the radio would spring back until the navigation ends. A new
+ * address (back button, shared link) wins again.
+ *
+ * @param chosen - the value the address holds
+ * @returns the value to show and its setter
+ */
+function usePickedValue(chosen: string) {
+  const [picked, setPicked] = useState({ value: chosen, from: chosen });
+  // Step 1: the address changed since the last pick: follow it.
+  if (picked.from !== chosen) setPicked({ value: chosen, from: chosen });
+  return {
+    value: picked.from === chosen ? picked.value : chosen,
+    set: (value: string) => setPicked({ value, from: chosen }),
+  };
+}
+
+/**
  * A group of radios with its legend (kit .fset): 20 px radios in the control colour, one under
  * the other, each row at least 32 px tall (CLAUDE.md rule 9).
  *
@@ -55,6 +73,7 @@ function RadioGroup({
   chosen: string;
   onPick: (value: string) => void;
 }) {
+  const picked = usePickedValue(chosen);
   return (
     <fieldset className="m-0 flex flex-col gap-1 border-0 p-0">
       <legend className="mb-2 p-0 type-label text-ink-heading">{legend}</legend>
@@ -64,8 +83,11 @@ function RadioGroup({
             type="radio"
             name={name}
             value={choice.value}
-            checked={chosen === choice.value}
-            onChange={() => onPick(choice.value)}
+            checked={picked.value === choice.value}
+            onChange={() => {
+              picked.set(choice.value);
+              onPick(choice.value);
+            }}
             className="size-5 shrink-0 cursor-pointer accent-(--link)"
           />
           {choice.label}

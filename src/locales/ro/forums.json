@@ -70,7 +70,7 @@
     "starter": "A început discuția"
   },
   "thread": {
-    "startedBy": "Începută de <author>{{name}}</author> pe {{date}}",
+    "startedBy": "Începută de <author>{{name}}</author> · {{date}}",
     "replies_one": "{{count, number}} răspuns",
     "replies_few": "{{count, number}} răspunsuri",
     "replies_other": "{{count, number}} de răspunsuri",
@@ -90,7 +90,7 @@
     },
     "help": {
       "title": "Ceva nu e în regulă?",
-      "text": "Apasă Raportează la orice mesaj. Un om din echipa noastră citește fiecare raport și îți spune ce am hotărât."
+      "text": "Apasă Raportează la orice mesaj. Un om din echipă citește fiecare raport și spune ce s-a hotărât."
     },
     "reportLabel": "discuția „{{title}}”",
     "follow": {
@@ -100,7 +100,13 @@
       "hintOn": "Primești o notificare când răspunde cineva.",
       "failed": "Nu a mers. Încearcă din nou."
     },
-    "due": "Termen: {{day}}"
+    "due": "Termen: {{day}}",
+    "views_one": "{{count, number}} vizualizare",
+    "views_few": "{{count, number}} vizualizări",
+    "views_other": "{{count, number}} de vizualizări",
+    "crumb": "Discuție",
+    "firstNew": "Prima postare nouă",
+    "newSince": "Nou de la ultima vizită"
   },
   "post": {
     "label": "Mesajul {{number}}, de {{name}}",
@@ -468,7 +474,7 @@
     "failed": "Nu a mers. Încearcă din nou.",
     "help": {
       "title": "Cum funcționează voturile",
-      "text": "Toată lumea vede voturile pozitive. Voturile negative sunt private. Nu apar niciodată ca scor. Îi ajută doar pe moderatori să găsească postările de verificat."
+      "text": "Toată lumea vede voturile pozitive. Voturile negative sunt private: nu apar niciodată ca scor și îi ajută doar pe moderatori să găsească postările de verificat."
     }
   },
   "beforePost": {
