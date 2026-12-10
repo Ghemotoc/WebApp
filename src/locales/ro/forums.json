@@ -193,7 +193,8 @@
       "body": "Titlul și postarea rămân pe acest dispozitiv până le postezi.",
       "keep": "Scrie mai departe",
       "leave": "Pleacă"
-    }
+    },
+    "draftNote": "Ciorna rămâne pe acest dispozitiv până la postare."
   },
   "failures": {
     "signed_out": "Intră mai întâi în cont.",
@@ -472,7 +473,10 @@
   },
   "beforePost": {
     "title": "Înainte să postezi",
-    "text": "Comentează textul, nu persoana care l-a scris. Păstrează pentru tine adresa, școala și numărul de telefon. Fiecare mesaj are un buton de raportare."
+    "text": "Comentează textul, nu persoana care l-a scris. Păstrează pentru tine adresa, școala și numărul de telefon. Fiecare mesaj are un buton de raportare.",
+    "first": "Comentează textul, nu persoana care l-a scris.",
+    "second": "Păstrează pentru tine adresa de acasă, școala și numărul de telefon.",
+    "third": "Fiecare mesaj are un buton de raportare."
   },
   "header": {
     "newThread": "Fir nou",

@@ -193,7 +193,8 @@
       "body": "The title and the post stay on this device until you post them.",
       "keep": "Keep writing",
       "leave": "Leave"
-    }
+    },
+    "draftNote": "The draft stays on this device until it is posted."
   },
   "failures": {
     "signed_out": "Log in first.",
@@ -472,7 +473,10 @@
   },
   "beforePost": {
     "title": "Before you post",
-    "text": "Comment on the writing, not the writer. Keep your address, school and phone number private. Every post has Report."
+    "text": "Comment on the writing, not the writer. Keep your address, school and phone number private. Every post has Report.",
+    "first": "Comment on the writing, not the writer.",
+    "second": "Keep a home address, school and phone number private.",
+    "third": "Every post has Report."
   },
   "header": {
     "newThread": "New thread",
