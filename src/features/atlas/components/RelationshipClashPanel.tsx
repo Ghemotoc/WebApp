@@ -1,31 +1,27 @@
 /**
  * RelationshipClashPanel: the warning shown when a new relationship clashes with one already
- * there (bundle G10 ATLAS, part b; handoff A5: "This clashes with a relationship already here",
- * an explanation, an optional "How both are true" note, Go back and Save anyway; never a block).
+ * there (bundle G10 ATLAS, part b; handoff A5; NEWLOOK-8a, board E24: a yellow box with an info
+ * icon, "This clashes with one already there" and what saving does, then Save anyway and Go
+ * back; never a block).
  *
- * The note is the relationship's own private note (only the writer sees it; readers never get
- * it), so "How both are true" takes the place of the plain note box while the panel is open.
- * The panel takes the focus when it opens, so a screen reader hears the warning first. Who uses
- * it: AddRelationshipForm. What it calls: the onNote, onBack and onSave props.
+ * The form's own note stays above the panel, so the writer can say there how both are true. The
+ * panel takes the focus when it opens, so a screen reader hears the warning first. Who uses it:
+ * AddRelationshipForm. What it calls: the onBack and onSave props.
  */
 import { useEffect, useRef } from 'react';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
-import { Notice } from '@/components/ui/Notice';
-import { Textarea } from '@/components/ui/Textarea';
 
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 /** What the panel needs. */
 export interface RelationshipClashPanelProps {
-  idPrefix: string;
   /** The relationship already saved, as a sentence. */
   existing: string;
   /** The one about to be saved, as a sentence. */
   proposed: string;
-  note: string;
-  onNote: (note: string) => void;
   /** Closes the panel without saving. */
   onBack: () => void;
   /** Saves the relationship as it is. */
@@ -33,16 +29,13 @@ export interface RelationshipClashPanelProps {
 }
 
 /**
- * Renders the warning, the note box and the two buttons.
+ * Renders the warning and the two buttons.
  *
  * @returns the panel
  */
 export function RelationshipClashPanel({
-  idPrefix,
   existing,
   proposed,
-  note,
-  onNote,
   onBack,
   onSave,
 }: RelationshipClashPanelProps) {
@@ -55,20 +48,17 @@ export function RelationshipClashPanel({
   }, []);
 
   return (
-    <div ref={panel} tabIndex={-1} className="flex flex-col gap-3 outline-none">
-      <Notice tone="warning" title={t('connections.clash.title')}>
-        <span className="block">{t('connections.clash.explain', { existing, proposed })}</span>
-        <span className="block">{t('connections.clash.bothTrue')}</span>
-      </Notice>
-      <Textarea
-        id={`${idPrefix}-clash-note`}
-        label={t('connections.clash.note')}
-        hint={t('connections.clash.noteHint')}
-        placeholder={t('connections.clash.notePlaceholder')}
-        maxLength={1000}
-        value={note}
-        onChange={(event) => onNote(event.target.value)}
-      />
+    <div ref={panel} tabIndex={-1} className="flex flex-col gap-4 outline-none">
+      {/* The yellow box of the new look (kit .clash): the info icon, the title, what saving does. */}
+      <div className="flex items-start gap-3 rounded-field bg-card-yellow px-4 py-3 text-on-card">
+        <ActionIcon name="info" size={20} className="shrink-0" />
+        <div>
+          <p className="m-0 type-body font-semibold text-on-card">{t('connections.clash.title')}</p>
+          <p className="m-0 type-body text-on-card">
+            {t('connections.clash.explain', { existing, proposed })}
+          </p>
+        </div>
+      </div>
       {/* Save anyway first, then Go back (ButtonRow; design books item 8). */}
       <ButtonRow>
         <Button type="button" variant="primary" onClick={onSave}>

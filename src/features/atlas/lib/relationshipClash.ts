@@ -1,7 +1,7 @@
 /**
  * Spots a relationship that clashes with one already there (bundle G10 ATLAS, part b; handoff
- * A5: "This clashes with a relationship already here … Both can be true in a story"; never a
- * block).
+ * A5: "This clashes with a relationship already here … Both can be true in a story"; board E24
+ * since NEWLOOK-8a: "This clashes with one already there"; never a block).
  *
  * Two family ties between the same two characters clash when they differ ("parent of" and
  * "sibling of"), or when the same parent tie runs both ways (Ana parent of Vali, Vali parent of

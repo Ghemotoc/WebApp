@@ -363,6 +363,7 @@
       "customLabel": "Ce este {{from}} pentru {{to}}?",
       "customHint": "De exemplu „nașă pentru” sau „îi datorează lui”.",
       "note": "Notă (opțional)",
+      "notePlaceholder": "Un rând pe care îl vede doar scriitorul",
       "button": "Adaugă legătura",
       "sheetNote": "Fiecare apare pe fișele ambelor personaje și completează harta și arborele genealogic.",
       "added": "Legătura a fost adăugată.",
@@ -436,12 +437,8 @@
       "generationsNote": "Același arbore, în cuvinte."
     },
     "clash": {
-      "title": "Se contrazice cu o legătură care există deja",
-      "explain": "Există deja: „{{existing}}”. Salvarea adaugă și „{{proposed}}”.",
-      "bothTrue": "Pot fi adevărate amândouă într-o poveste. Dacă sunt, adaugă o notă ca să știi cum.",
-      "note": "Cum sunt adevărate amândouă (opțional)",
-      "noteHint": "Doar tu vezi nota. Apare lângă legătură.",
-      "notePlaceholder": "De exemplu: au același tată",
+      "title": "Se contrazice cu una care există deja",
+      "explain": "Există deja: „{{existing}}”. Salvarea adaugă și „{{proposed}}”, iar amândouă apar pe fișe, pe hartă și în arborele genealogic.",
       "back": "Înapoi",
       "save": "Salvează oricum"
     },

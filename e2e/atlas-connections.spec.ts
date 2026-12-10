@@ -188,10 +188,10 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     await expect(section.getByText('No relationships yet.')).toBeVisible();
     // Add a relationship opens a dialog over the sheet (story 6.5, board E24).
     const dialog = await openAddDialog(page);
-    // The first character is the sheet's own, alone in its drop-down.
-    await expect(dialog.getByLabel('Character', { exact: true }).locator('option')).toHaveText([
+    // The first character is the sheet's own, read-only with its face (board E24).
+    await expect(dialog.getByRole('group', { name: 'Character', exact: true })).toContainText(
       'Ana',
-    ]);
+    );
     // One Relationship drop-down: the twelve kinds, Cousin of and Custom.
     const kinds = dialog.getByLabel('Relationship', { exact: true });
     await expect(kinds.locator('option')).toHaveText([
@@ -562,16 +562,16 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     await dialog.getByLabel('Relationship', { exact: true }).selectOption({ label: 'Sibling of' });
     await dialog.getByLabel('Other character', { exact: true }).selectOption({ label: 'Ana' });
     await dialog.getByRole('button', { name: 'Add relationship' }).click();
-    await expect(dialog.getByText('This clashes with a relationship already here')).toBeVisible();
-    await expect(dialog.getByText(/Already here: “Ana is the parent of Vali”/)).toBeVisible();
+    await expect(dialog.getByText('This clashes with one already there')).toBeVisible();
+    await expect(dialog.getByText(/Already there: “Ana is the parent of Vali”/)).toBeVisible();
     // Go back closes the warning and saves nothing.
     await dialog.getByRole('button', { name: 'Go back' }).click();
     await expect(dialog.getByLabel('Relationship', { exact: true })).toBeFocused();
     await expect(section.getByText('Vali is the sibling of Ana', { exact: true })).toHaveCount(0);
-    // Never a block: Save anyway keeps it, with the note on how both are true.
+    // Never a block: Save anyway keeps it, with the note (above the warning) on how both are true.
     await dialog.getByRole('button', { name: 'Add relationship' }).click();
     await dialog
-      .getByRole('textbox', { name: 'How both are true (optional)' })
+      .getByRole('textbox', { name: 'Note (optional)' })
       .fill('A spell swapped their ages.');
     await dialog.getByRole('button', { name: 'Save anyway' }).click();
     await expect(dialog.getByText('Relationship added.')).toBeVisible();

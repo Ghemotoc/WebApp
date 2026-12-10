@@ -363,6 +363,7 @@
       "customLabel": "What is {{from}} to {{to}}?",
       "customHint": "For example “godmother of” or “owes a debt to”.",
       "note": "Note (optional)",
+      "notePlaceholder": "A line only the writer sees",
       "button": "Add relationship",
       "sheetNote": "Each one shows on both characters’ sheets and fills in the map and the family tree.",
       "added": "Relationship added.",
@@ -436,12 +437,8 @@
       "generationsNote": "The same tree in words."
     },
     "clash": {
-      "title": "This clashes with a relationship already here",
-      "explain": "Already here: “{{existing}}”. Saving adds “{{proposed}}” as well.",
-      "bothTrue": "Both can be true in a story. If they are, add a note so you remember how.",
-      "note": "How both are true (optional)",
-      "noteHint": "Only you see this note. It shows with the relationship.",
-      "notePlaceholder": "For example: they share a father",
+      "title": "This clashes with one already there",
+      "explain": "Already there: “{{existing}}”. Saving adds “{{proposed}}” as well, and both show on the sheets, the map and the family tree.",
       "back": "Go back",
       "save": "Save anyway"
     },
