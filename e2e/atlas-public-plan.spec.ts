@@ -13,7 +13,8 @@
  *   and a reader who reached that chapter does (S1-E17-35);
  * - a reader can report a public character (S1-E17-34);
  * - a title and a name of one very long word stay inside a phone screen (break test);
- * - every page opens with the story's cover and "by <writer> · shared by the writer", and each
+ * - every page opens with "The story's world" and "<story> by <writer>, shared by the writer",
+ *   with the story's cover in the side card (NEWLOOK-8b), and each
  *   world entry has its own page with "More from the world" beside it (GAPS-4);
  * - the reader pages pass axe, don't scroll sideways and draw no doodle at 390, 768
  *   and 1440 px, light and night, Romanian and English.
@@ -101,7 +102,9 @@ async function openAs(
 /** The names a visitor sees on the public Characters page. */
 async function publicCharacterNames(browser: Browser, persona: SignInPersonaName | null) {
   const page = await openAs(browser, persona, `${readerBase}/characters`);
-  await expect(page.getByRole('heading', { level: 1, name: 'Moara de pe deal' })).toBeVisible();
+  // The page's heading is "The story's world"; the story's title leads the line under it.
+  await expect(page.getByRole('heading', { level: 1, name: 'The story’s world' })).toBeVisible();
+  await expect(page.getByTestId('atlas-public-byline')).toContainText('Moara de pe deal');
   // Each character's card holds its picture (when it has one), its name and one quiet line.
   const names = await page.getByTestId('atlas-public-character-name').allInnerTexts();
   await page.context().close();
@@ -240,7 +243,8 @@ test.describe('Story Atlas for readers (S1-E17-32 to S1-E17-35)', () => {
       const context = await browser.newContext();
       const page = await context.newPage();
       await checkScreen(page, view);
-      await expect(page.getByRole('heading', { level: 1, name: 'Moara de pe deal' })).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await expect(page.getByTestId('atlas-public-byline')).toContainText('Moara de pe deal');
       await expectNoDoodles(page);
       await context.close();
     });
@@ -305,8 +309,11 @@ test.describe('Story Atlas for readers (S1-E17-32 to S1-E17-35)', () => {
     await visitor.emulateMedia({ reducedMotion: 'reduce' });
     await expect(visitor.getByTestId('atlas-public-cover')).toBeVisible();
     await expect(visitor.getByTestId('atlas-public-byline')).toHaveText(
-      /^by .+ · shared by the writer$/,
+      /^.+ by .+, shared by the writer\. Only what the writer shares/,
     );
+    await expect(
+      visitor.getByRole('heading', { level: 1, name: 'The story’s world' }),
+    ).toBeVisible();
     await expect(visitor.getByTestId('atlas-public-entry-row')).toHaveCount(3);
     await expect(visitor.getByText('Moara macină noaptea.', { exact: false })).toHaveCount(0);
 

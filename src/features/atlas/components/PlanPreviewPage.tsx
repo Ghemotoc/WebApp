@@ -2,13 +2,13 @@
  * PlanPreviewPage: /plan/s/:storySlug/preview/:area, "Preview as a reader" (story S1-E17-32:
  * "when I open it, then I see exactly what a reader would see").
  *
- * The Story Atlas top bar, the same band readers get with the story's cover, title and writer's
- * name (PublicPlanHero), a
- * line saying this is a preview (and, before publishing, that readers can't see any of it yet),
- * then the same PublicPlanView readers get, with the items that wait
- * for a chapter marked instead of left out (S1-E17-35) and no Report buttons. Only the writer
- * sees it. Who calls it: src/app/router.tsx. What it calls: usePlanPreview, PublicPlanHero,
- * PublicPlanView and AtlasFrame.
+ * The Story Atlas frame with a line saying this is a preview (and, before publishing, that
+ * readers can't see any of it yet), then the same head readers get ("The story's world" and the
+ * lead, PublicPlanHero) and the same PublicPlanView, with the items that wait for a chapter
+ * marked instead of left out (S1-E17-35) and no Report buttons; the right column is the same
+ * story card readers get (PublicPlanStoryCard, NEWLOOK-8b). Only the writer sees it.
+ * Who calls it: src/app/router.tsx. What it calls: usePlanPreview, PublicPlanHero,
+ * PublicPlanView, PublicPlanStoryCard and AtlasFrame.
  */
 import { Link, useParams } from 'react-router';
 
@@ -25,6 +25,7 @@ import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { AtlasFrame } from './AtlasFrame';
 import { PublicPlanHero } from './PublicPlanHero';
+import { PublicPlanStoryCard } from './PublicPlanStoryCard';
 import { PublicPlanView } from './PublicPlanView';
 
 /** The view of the open area (the first public one by default), or a line when none is on. */
@@ -55,6 +56,16 @@ function PreviewBody({ slug, plan }: { slug: string; plan: PublicPlan }) {
 }
 
 /**
+ * The right column: the story card readers get, once the preview has loaded.
+ *
+ * @returns PublicPlanStoryCard, or undefined while there is no preview
+ */
+function previewCardFor(preview: { plan: PublicPlan } | null | undefined) {
+  if (!preview) return undefined;
+  return <PublicPlanStoryCard plan={preview.plan} />;
+}
+
+/**
  * Renders the page.
  *
  * @returns the preview, a wait or a plain message
@@ -74,6 +85,7 @@ export function PlanPreviewPage() {
       writeAddress={writeAddressFor(story)}
       section="readers"
       showsChrome={userId !== null}
+      aside={previewCardFor(preview)}
     >
       <title>{t('readers.preview.documentTitle', { title: story?.title ?? '' })}</title>
       {userId === null && <p className="m-0 text-ink-muted">{t('signedOut')}</p>}

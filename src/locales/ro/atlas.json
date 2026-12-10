@@ -1080,7 +1080,12 @@
     },
     "cast": {
       "none": "Niciun personaj de arătat încă.",
-      "lead": "Doar ce împărtășește autorul și doar până la capitolul la care ai ajuns."
+      "count_one": "{{count}} personaj",
+      "count_few": "{{count}} personaje",
+      "count_other": "{{count}} de personaje",
+      "countReached_one": "{{count}} personaj, până la capitolul {{number}}",
+      "countReached_few": "{{count}} personaje, până la capitolul {{number}}",
+      "countReached_other": "{{count}} de personaje, până la capitolul {{number}}"
     },
     "character": {
       "back": "Personaje",
@@ -1095,8 +1100,19 @@
     "timeline": {
       "none": "Niciun eveniment de arătat încă."
     },
-    "byline": "de {{name}} · împărtășit de autor",
-    "bylineLinked": "de <writer>{{name}}</writer> · împărtășit de autor"
+    "breadcrumbRead": "Citește",
+    "lead": "{{title}} de {{name}}, împărtășită de autor. Doar ce împărtășește autorul și doar până la capitolul la care ai ajuns.",
+    "leadLinked": "{{title}} de <writer>{{name}}</writer>, împărtășită de autor. Doar ce împărtășește autorul și doar până la capitolul la care ai ajuns.",
+    "storyCard": {
+      "label": "Povestea",
+      "chapters_one": "{{count}} capitol",
+      "chapters_few": "{{count}} capitole",
+      "chapters_other": "{{count}} de capitole",
+      "reading": "Citești {{chapter}}",
+      "hiddenNote": "Personajele și locurile din capitolele următoare rămân ascunse până atunci.",
+      "keepReading": "Citește mai departe",
+      "startReading": "Începe să citești"
+    }
   },
   "breadcrumb": {
     "label": "Unde ești"

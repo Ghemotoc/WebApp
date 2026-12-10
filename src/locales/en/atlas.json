@@ -1080,7 +1080,12 @@
     },
     "cast": {
       "none": "No characters to show yet.",
-      "lead": "Only what the writer shares, and only up to the chapter you’ve reached."
+      "count_one": "{{count}} character",
+      "count_few": "{{count}} characters",
+      "count_other": "{{count}} characters",
+      "countReached_one": "{{count}} character, up to chapter {{number}}",
+      "countReached_few": "{{count}} characters, up to chapter {{number}}",
+      "countReached_other": "{{count}} characters, up to chapter {{number}}"
     },
     "character": {
       "back": "Characters",
@@ -1095,8 +1100,19 @@
     "timeline": {
       "none": "No events to show yet."
     },
-    "byline": "by {{name}} · shared by the writer",
-    "bylineLinked": "by <writer>{{name}}</writer> · shared by the writer"
+    "breadcrumbRead": "Read",
+    "lead": "{{title}} by {{name}}, shared by the writer. Only what the writer shares, and only up to the chapter reached.",
+    "leadLinked": "{{title}} by <writer>{{name}}</writer>, shared by the writer. Only what the writer shares, and only up to the chapter reached.",
+    "storyCard": {
+      "label": "The story",
+      "chapters_one": "{{count}} chapter",
+      "chapters_few": "{{count}} chapters",
+      "chapters_other": "{{count}} chapters",
+      "reading": "Reading {{chapter}}",
+      "hiddenNote": "Characters and places from later chapters stay hidden until then.",
+      "keepReading": "Keep reading",
+      "startReading": "Start reading"
+    }
   },
   "breadcrumb": {
     "label": "Where you are"
