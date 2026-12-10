@@ -814,5 +814,9 @@
     "title": "School",
     "save": "Save the school",
     "saved": "Saved."
+  },
+  "mini": {
+    "membersOnly": "members-only posting",
+    "anyonePosts": "anyone can post"
   }
 }

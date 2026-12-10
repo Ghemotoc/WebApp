@@ -7,9 +7,11 @@
  * A failure says so in plain words beside it.
  * Since CALM-7c (board New-Together) it has no tick: the board-wide one and a forum's are quiet
  * buttons, a category's is a text button in its heading row.
- * Who uses it: ForumsPage, ForumCategorySection and ForumPage. What it calls: useMarkForumsRead
+ * Board F01 (NEWLOOK-9b) gives the board-wide one a tick again, beside New thread.
+ * Who uses it: ForumsPage and ForumPage. What it calls: useMarkForumsRead
  * → mark_forums_read().
  */
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { useSession } from '@/features/auth/hooks/useSession';
 
@@ -46,6 +48,7 @@ export function MarkReadButton({ forumSlug, forumName = '', look = 'quiet' }: Ma
         disabled={marking.isRunning}
         onClick={() => marking.run(forumSlug)}
       >
+        {isWholeBoard && <ActionIcon name="check" size={20} />}
         {t(isWholeBoard ? 'unread.markAll' : 'unread.mark')}
       </Button>
       {marking.failed && (

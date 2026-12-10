@@ -8,7 +8,7 @@
  * so the state never rests on colour alone.
  * Since CALM-7c (board simplified/New-Together) it is an 8 px dot in the thread colour, or an
  * 8 px ring with a 1.5 px control border edge.
- * Who uses it: ForumRow, ThreadRow and the legend on the forum index.
+ * Who uses it: ThreadRow (Together's forum rows say "New posts" in words since NEWLOOK-9b).
  */
 import { cn } from '@/lib/utils';
 

@@ -3,7 +3,7 @@
   "eyebrow_few": "{{count, number}} discuții",
   "eyebrow_other": "{{count, number}} de discuții",
   "title": "Împreună",
-  "intro": "Pune întrebări despre scris, fă schimb de păreri și cunoaște alți scriitori. Oricine poate citi forumurile. Ca să scrii, ai nevoie de un cont.",
+  "intro": "Pune întrebări despre scris, fă schimb de păreri și cunoaște alți scriitori. Oricine poate citi forumurile. Ca să postezi, ai nevoie de un cont.",
   "loadFailed": "Nu am putut încărca forumurile. Verifică-ți conexiunea și încearcă din nou.",
   "empty": "Încă nu există forumuri.",
   "forumCount_one": "{{count}} forum",
@@ -24,8 +24,8 @@
   "rules": {
     "title": "Regulile forumului, pe scurt",
     "first": "Comentează textul, nu persoana care l-a scris.",
-    "second": "Nu trimite mesaje celor care ți-au cerut să nu le scrii.",
-    "third": "Fiecare mesaj are un buton de raportare. Un om citește fiecare raport.",
+    "second": "Nu trimite mesaje celor care au cerut să nu primească mesaje.",
+    "third": "Fiecare mesaj are Raportează. Un om citește fiecare raport.",
     "guidelines": "Citește regulile comunității"
   },
   "forum": {
@@ -234,10 +234,11 @@
     "markAll": "Marchează tot ca citit",
     "mark": "Marchează ca citit",
     "markLabel": "Marchează ca citit: {{name}}",
-    "markFailed": "Nu am putut marca drept citit. Încearcă din nou."
+    "markFailed": "Nu am putut marca drept citit. Încearcă din nou.",
+    "newPosts": "Postări noi"
   },
   "newForYou": {
-    "eyebrow": "De la ultima vizită",
+    "eyebrow": "de la ultima vizită",
     "heading": "Noutăți pentru tine",
     "note": "Fiecare link se deschide la prima postare pe care n-ai citit-o.",
     "count_one": "{{count}} nouă",
@@ -466,6 +467,17 @@
   },
   "header": {
     "newThread": "Fir nou",
-    "getIn": "Intră ca să postezi"
+    "getIn": "Intră în cont ca să postezi"
+  },
+  "prompt": {
+    "eyebrow": "Tema săptămânii",
+    "endsToday": "se încheie azi",
+    "endsIn_one": "se încheie într-o zi",
+    "endsIn_few": "se încheie în {{count}} zile",
+    "endsIn_other": "se încheie în {{count}} de zile",
+    "tried_one": "{{count, number}} scriitor a încercat-o",
+    "tried_few": "{{count, number}} scriitori au încercat-o",
+    "tried_other": "{{count, number}} de scriitori au încercat-o",
+    "talk": "Vorbește despre temă"
   }
 }

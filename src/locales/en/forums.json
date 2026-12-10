@@ -3,7 +3,7 @@
   "eyebrow_few": "{{count, number}} threads",
   "eyebrow_other": "{{count, number}} threads",
   "title": "Together",
-  "intro": "Ask questions about writing, swap feedback and meet other writers. Anyone can read the forums. You need an account to post.",
+  "intro": "Ask questions about writing, swap feedback and meet other writers. Anyone can read the forums. Posting needs an account.",
   "loadFailed": "We couldn’t load the forums. Check your connection and try again.",
   "empty": "There are no forums yet.",
   "forumCount_one": "{{count}} forum",
@@ -24,8 +24,8 @@
   "rules": {
     "title": "Forum rules in short",
     "first": "Comment on the writing, not the writer.",
-    "second": "Don’t message people who asked you not to.",
-    "third": "Every post has a Report button. A person reads every report.",
+    "second": "Don’t message people who asked not to be messaged.",
+    "third": "Every post has Report. A person reads every report.",
     "guidelines": "Read the community guidelines"
   },
   "forum": {
@@ -234,10 +234,11 @@
     "markAll": "Mark all as read",
     "mark": "Mark as read",
     "markLabel": "Mark as read: {{name}}",
-    "markFailed": "We couldn’t mark that as read. Try again."
+    "markFailed": "We couldn’t mark that as read. Try again.",
+    "newPosts": "New posts"
   },
   "newForYou": {
-    "eyebrow": "Since the last visit",
+    "eyebrow": "since the last visit",
     "heading": "New for you",
     "note": "Each link opens at the first post you haven’t read.",
     "count_one": "{{count}} new",
@@ -466,6 +467,17 @@
   },
   "header": {
     "newThread": "New thread",
-    "getIn": "Get in to post"
+    "getIn": "Log in to post"
+  },
+  "prompt": {
+    "eyebrow": "Prompt of the week",
+    "endsToday": "ends today",
+    "endsIn_one": "ends in {{count}} day",
+    "endsIn_few": "ends in {{count}} days",
+    "endsIn_other": "ends in {{count}} days",
+    "tried_one": "{{count, number}} writer tried it",
+    "tried_few": "{{count, number}} writers tried it",
+    "tried_other": "{{count, number}} writers tried it",
+    "talk": "Talk about the prompt"
   }
 }
