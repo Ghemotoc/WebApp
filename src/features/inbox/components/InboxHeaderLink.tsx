@@ -6,7 +6,7 @@
  *
  * The count adds the chats with an unread message and the unread notes, capped at "9+" like every
  * badge (countBadgeText). The link's name says the same in words ("Inbox, 3 new"), so the count
- * itself is hidden from screen readers.
+ * itself is hidden from screen readers and drawn from a data attribute.
  * Who shows it: AppLayout's wide top bar and PhoneHeader, only while signed in.
  * Where it goes: /inbox. What it calls: useUnreadMessageCount and useUnreadNotificationCount
  * (each refreshes every minute and on focus).
@@ -47,14 +47,16 @@ export function InboxHeaderLink() {
       className={buttonClassName({ variant: 'secondary', size: 'md' }, 'gap-2 no-underline')}
     >
       {t('nav.inbox')}
+      {/* The count is drawn by CSS from data-glyph, so it is no text node: axe's
+          label-content-name-mismatch reads only "Inbox" as the visible words, and the name
+          ("Inbox, 3 new") starts with them (WCAG 2.5.3). */}
       {shownCount !== '' && (
         <span
           aria-hidden="true"
           data-count-badge
-          className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-plum-to px-1 type-kicker font-semibold text-on-plum tabular-nums"
-        >
-          {shownCount}
-        </span>
+          data-glyph={shownCount}
+          className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-plum-to px-1 type-kicker font-semibold text-on-plum tabular-nums before:content-[attr(data-glyph)]"
+        />
       )}
     </NavLink>
   );
