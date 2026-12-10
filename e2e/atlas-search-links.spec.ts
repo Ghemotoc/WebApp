@@ -206,9 +206,9 @@ test.describe('Story Atlas search, cross-links and "Mentioned in" (S1-E17-30, 31
     // "Mentioned in" is a line of the open "Where they are" group (board E23, NEWLOOK-8a).
     const mentions = page.getByTestId('atlas-mentions');
     await expect(mentions.getByRole('listitem')).toHaveText([
-      'Farulstory world entry',
-      'Furtunachapter',
-      'Plecareatimeline event',
+      'Farul story world entry',
+      'Furtuna chapter',
+      'Plecarea timeline event',
     ]);
     await mentions.getByRole('link', { name: 'Farul' }).click();
     await expect(page).toHaveURL(new RegExp(`/plan/s/${slug}/world/${entryId}$`));
