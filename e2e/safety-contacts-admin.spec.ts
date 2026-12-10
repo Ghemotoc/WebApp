@@ -81,8 +81,11 @@ test.describe('Staff › Safety contacts (S1-E10-13b)', () => {
   test('a contact unchecked for 50 days warns staff; a moderator only reads', async ({
     browser,
   }) => {
+    // The seed's contacts were last checked on 17 Oct 2026, so after 6 Dec 2026 they are older than
+    // 50 days and the warning would name their age instead. Mark every contact checked today first,
+    // then make one 50 days old, so the test reads the same on any date.
     runSql(
-      `update public.safety_contacts set last_checked_on = current_date - 50 where country_code = 'GB' and kind = 'emergency';`,
+      `update public.safety_contacts set last_checked_on = current_date; update public.safety_contacts set last_checked_on = current_date - 50 where country_code = 'GB' and kind = 'emergency';`,
     );
     const ownerPage = await openAs(browser, 'owner', '/staff');
     await expect(ownerPage.getByText(/been checked for (up to )?50 days/)).toBeVisible();
