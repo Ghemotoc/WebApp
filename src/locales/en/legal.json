@@ -1,7 +1,7 @@
 {
   "documentTitle": "{{documentTitle}} · Legal centre · {{productName}}",
   "heading": "The rules, in plain words",
-  "lead": "Every page starts with a short version that anyone aged 13 and up can follow. The full legal text sits under each part. If the two ever seem to disagree, ask us.",
+  "lead": "Every page starts with a short version that anyone can follow. The full legal text sits under each part. If the two ever seem to disagree, ask us.",
   "documentsNavLabel": "Legal documents",
   "documents": {
     "terms": {

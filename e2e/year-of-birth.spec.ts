@@ -79,7 +79,7 @@ test('while adults_only is on, an under-18 year is refused kindly and nothing is
   await fillTheRest(page, address);
   await page.getByRole('combobox', { name: 'Year of birth' }).selectOption(yearsAgo(17));
   await page.getByRole('button', { name: 'Create account' }).click();
-  await expect(page.getByText(/This early test is for invited adults only/)).toBeVisible();
+  await expect(page.getByText(/Right now .* is for adults only/)).toBeVisible();
   expect(runSql(`select count(*) from auth.users where email = '${address}'`)).toBe('0');
 });
 

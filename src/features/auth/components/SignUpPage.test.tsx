@@ -302,9 +302,7 @@ describe('the year of birth (S1-E2-02)', () => {
     fillForm();
     fireEvent.change(screen.getByLabelText('Year of birth'), { target: { value: yearsAgo(17) } });
     fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
-    expect(
-      await screen.findByText(/This early test is for invited adults only/),
-    ).toBeInTheDocument();
+    expect(await screen.findByText(/Right now .* is for adults only/)).toBeInTheDocument();
     expect(signUp).not.toHaveBeenCalled();
   });
 });
