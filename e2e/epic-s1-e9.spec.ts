@@ -20,6 +20,7 @@
  */
 import { type Browser, type Page } from '@playwright/test';
 import { expect, test } from './support/test';
+import { inboxButtonWithCount } from './support/inboxButton';
 
 import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
@@ -119,7 +120,9 @@ test.describe('epic S1-E9 journeys', () => {
     await expect(writer.getByLabel('Message to teen_17')).toBeVisible();
     // Step 4: teen_17 sees the count, opens the chat and answers.
     await teen.goto('/discover');
-    await teen.getByRole('link', { name: 'Messages, 1 chat with new messages' }).click();
+    await inboxButtonWithCount(teen).click();
+    await expect(teen).toHaveURL(/\/inbox$/);
+    await teen.goto('/messages');
     await teen.locator('a[href="/messages/adult_writer"]').click();
     await send(teen, 'Lia Scrie', 'The one about the lighthouse!');
   });

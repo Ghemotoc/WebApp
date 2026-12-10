@@ -51,7 +51,7 @@ export function InboxHeaderLink() {
         <span
           aria-hidden="true"
           data-count-badge
-          className="inline-flex h-5 min-w-5 items-center justify-center rounded-field bg-primary px-1 type-kicker font-semibold text-on-primary tabular-nums"
+          className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-plum-to px-1 type-kicker font-semibold text-on-plum tabular-nums"
         >
           {shownCount}
         </span>

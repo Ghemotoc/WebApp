@@ -478,8 +478,9 @@ const hubRoutes: RouteObject[] = [
 ];
 
 /**
- * The Inbox (NEWLOOK-9a) and Notifications (S1-E7-01), loaded when opened; the bell in the top
- * bar links to Notifications until the Inbox replaces it (NEWLOOK-9a part 2). And the
+ * The Inbox (NEWLOOK-9a) and Notifications (S1-E7-01), loaded when opened; the top bar's Inbox
+ * button opens the Inbox, and /notifications stays for the email choices and decisions until
+ * DESIGN places them in the Inbox (docs/board-fixes.md). And the
  * one-click unsubscribe from a notification email (S1-E7-02), which works signed out.
  */
 const notificationRoutes: RouteObject[] = [

@@ -5,7 +5,7 @@
  * Below 1024 px the website shows the simpler phone and tablet screens:
  * - header A ("focus") for places where a person types, edits or reads: a back button and a short
  *   title, and no tab bar, so nothing floats over the words;
- * - header B ("browse") everywhere else: the logo pill, a pill with the bell, chats and avatar, and
+ * - header B ("browse") everywhere else: the logo pill, a pill with the Inbox and the avatar, and
  *   the floating tab bar at the bottom.
  * From 1024 px every page has the full website top bar instead.
  * Who calls it: AppLayout (through useShellScreen). What it calls: React Router's matchPath.

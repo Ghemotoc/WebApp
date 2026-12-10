@@ -2,7 +2,6 @@
 
 In-app notifications (S1-E7-01), built by READ-3: the bell in the top bar and the Notifications page at `/notifications` (board 6.2).
 
-- `components/NotificationBell.tsx`: the bell with the unread count, in the top bar while signed in (`src/app/shell/AppLayout.tsx`); its words are in `common.json` because it is on every page.
 - `components/NotificationsPage.tsx`: "Notifications" and the unread line, then the filters, the "Unread only" switch and "Mark as read", the list and "Show older", with the two side cards beside the list (board E11, BOOKS-4).
 - `components/NotificationFilters.tsx`: a `SegmentedControl` of Everything, Replies, Follows, Stories and "From <product name>", each with its count ("Replies · 3").
 - `components/NotificationList.tsx`, `NotificationRow.tsx`, `NotificationIcon.tsx`: the rows under Today, Yesterday, Earlier this week and Older; opening one marks it as read.

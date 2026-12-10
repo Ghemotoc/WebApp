@@ -6,11 +6,11 @@
  *
  * Below 1024 px AppLayout draws this instead of the website top bar, together with the floating
  * TabBar at the bottom. The logo pill is the link home ("/", since user story 1.1); the right-hand pill holds the chats
- * button, the bell and the account avatar while signed in (that order since bundle CALM-2, to
- * match the top bar), or "Log in" and "Join for free" for a
+ * button and the bell (one Inbox button since NEWLOOK-9a) and the account avatar while signed in,
+ * in the top bar's order, or "Log in" and "Join for free" for a
  * visitor. Each control is 44 px, the handoff's touch size (WCAG 2.5.8 asks for 24 px at least).
- * Who uses it: AppLayout. What it calls: BrandMark, MessagesHeaderLink, NotificationBell and
- * AccountLinks.
+ * Who uses it: AppLayout. What it calls: BrandMark, InboxHeaderLink (the chats button and the
+ * bell until NEWLOOK-9a) and AccountLinks.
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -18,9 +18,8 @@ import { Link } from 'react-router';
 import { brand } from '@/config/brand';
 import { AccountLinks } from '@/features/auth/components/AccountLinks';
 import { BrandMark } from '@/features/branding/components/BrandMark';
+import { InboxHeaderLink } from '@/features/inbox/components/InboxHeaderLink';
 import { useHomeAddress } from '@/features/hub/hooks/useHomeAddress';
-import { MessagesHeaderLink } from '@/features/messages/components/MessagesHeaderLink';
-import { NotificationBell } from '@/features/notifications/components/NotificationBell';
 
 /**
  * Renders header B.
@@ -53,9 +52,8 @@ export function PhoneHeader() {
         aria-label={t('shell.accountTools')}
         className="glass-float pointer-events-auto flex min-h-13 flex-wrap items-center justify-end gap-1 rounded-card p-1"
       >
-        {/* Messages, Notifications, then the account, in the top bar's order (CALM-2). */}
-        <MessagesHeaderLink />
-        <NotificationBell />
+        {/* The Inbox, then the account, in the top bar's order (NEWLOOK-9a). */}
+        <InboxHeaderLink />
         <AccountLinks />
       </div>
     </header>

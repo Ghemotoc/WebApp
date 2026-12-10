@@ -23,9 +23,9 @@
  * MaintenanceGate swaps the notices and the page for the maintenance page while maintenance mode is
  * on (staff and the log-in pages excepted); useTrackRoutePattern remembers which page is on screen
  * for error reports, as a pattern such as "/join/:code", never the address itself.
- * Notifications (S1-E7-01): the bell sits after Search and Messages while signed in, with a small
- * count (1 to 9, then 9+) when something is new and the full count in its name (NEWLOOK-2:
- * Search, Messages, bell, avatar; the count replaced the dot in design books item 16).
+ * Inbox (NEWLOOK-9a, board A01): one quiet Inbox button sits after Search while signed in, with a
+ * small count (1 to 9, then 9+) of chats and notes when something is new and the full count in its
+ * name; it replaced the Messages icon and the bell of S1-E7-01 and CALM-2.
  * Investor numbers (S1-E15-04): ActiveMinutesCounter says "here" once a minute while someone is
  * signed in, for the day's totals; it draws nothing.
  * Pictures (S1-E10-05): usePendingPictureRetry asks once per signed-in visit for the check of any
@@ -67,8 +67,7 @@ import { useTrackRoutePattern } from '@/features/errors/hooks/useTrackRoutePatte
 import { useAccountLanguage } from '@/features/language/hooks/useAccountLanguage';
 import { useFirstVisitLanguage } from '@/features/language/hooks/useFirstVisitLanguage';
 import { useAccountAppearance } from '@/features/theme/hooks/useAccountAppearance';
-import { MessagesHeaderLink } from '@/features/messages/components/MessagesHeaderLink';
-import { NotificationBell } from '@/features/notifications/components/NotificationBell';
+import { InboxHeaderLink } from '@/features/inbox/components/InboxHeaderLink';
 import { OfflineBanner } from '@/features/offline/components/OfflineBanner';
 import { PresenceHeartbeat } from '@/features/privacy/components/PresenceHeartbeat';
 import { useSession } from '@/features/auth/hooks/useSession';
@@ -91,9 +90,9 @@ import { useServerHeadReset } from './useServerHeadReset';
 
 /**
  * The website top bar, for windows from 1024 px (NEWLOOK-2, boards A01 and A02 of the website new
- * look). A member's end: the quiet Search button, Messages and the bell (the boards' one Inbox
- * button with its count comes with the Inbox page; until then the two icon buttons stand in for
- * it, docs/board-fixes.md) and the avatar's menu. A visitor's end: Search as a magnifying glass,
+ * look). A member's end: the quiet Search button, the quiet Inbox button with one count for chats
+ * and notes (NEWLOOK-9a, which replaced the Messages and bell icon buttons) and the avatar's menu.
+ * A visitor's end: Search as a magnifying glass,
  * the language, Log in and Join free. Write is a word in the member's links (A01), so the quiet
  * Write button of CALM-2 has left the end.
  *
@@ -107,10 +106,8 @@ function WideHeader() {
         endSlot={
           <>
             <HeaderSearch look="words" />
-            {/* Messages as an icon button, while signed in (S1-E9-01; CALM-2). */}
-            <MessagesHeaderLink />
-            {/* The bell, with a small count when something is new (S1-E7-01). */}
-            <NotificationBell />
+            {/* The quiet Inbox button with one count for chats and notes (A01; NEWLOOK-9a). */}
+            <InboxHeaderLink />
             {/* The avatar and its menu (S1-E2-05). */}
             <AccountLinks />
           </>
