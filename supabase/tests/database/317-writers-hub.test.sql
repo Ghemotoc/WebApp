@@ -145,8 +145,11 @@ insert into guide_keys values
   ('how-to-messages'), ('how-to-class-space'), ('how-to-reading-settings'), ('how-to-story-atlas'),
   ('how-to-download-data'), ('how-to-delete-account');
 
+-- Counted per guide and language, so a later wording fix (a second published version of one guide,
+-- such as AGEFREE-1's) doesn't change the count.
 select is(
-  (select count(*) from public.cms_versions as versions join guide_keys using (entry_key)
+  (select count(distinct (versions.entry_key, versions.language_code))
+   from public.cms_versions as versions join guide_keys using (entry_key)
    where versions.content_kind = 'help_page' and versions.market_code is null and versions.status = 'published'),
   30::bigint, 'each of the fifteen guides is published in English and Romanian');
 select is(
