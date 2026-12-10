@@ -34,8 +34,12 @@ test('a signed-out visitor opens the terms from the footer, in Romanian, with no
     page.getByRole('heading', { level: 2, name: 'Termeni de utilizare' }),
   ).toHaveAttribute('lang', 'ro');
   await expect(page.getByText('Versiunea', { exact: false }).first()).toBeVisible();
-  // Robert, 9 Dec 2026: nothing public says "draft" (ciornă), and there is no version history.
-  await expect(page.getByText(/ciornă/i)).toHaveCount(0);
+  // Robert, 9 Dec 2026: no draft label or "unchecked translation" note, and no version history.
+  // The terms themselves use "ciornă" for a writer's unpublished story, so the test looks for the
+  // labels that were removed, not for the word.
+  await expect(page.getByText(/^Ciornă\b/)).toHaveCount(0);
+  await expect(page.getByText(/un avocat român o verifică înainte de lansare/)).toHaveCount(0);
+  await expect(page.getByText(/Traducerea în română este o ciornă/)).toHaveCount(0);
   // AUDIT-1: the "after the test" drafting labels no longer show to readers.
   await expect(page.getByText('După testul cu invitație')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Istoricul versiunilor' })).toHaveCount(0);
