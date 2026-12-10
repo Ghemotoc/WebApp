@@ -152,7 +152,7 @@ test.describe('epic check: notifications (S1-E7-QA)', () => {
     runSql(`update public.stories set rating = '16_plus' where slug = '${slug}';`);
     for (const persona of ['kid_14_ok', 'kid_14_waiting'] as const) {
       const kid = await openAs(browser, persona, '/notifications');
-      await expect(kid.getByRole('heading', { level: 1, name: 'Notifications' })).toBeVisible();
+      await expect(kid.getByRole('heading', { level: 1, name: 'Inbox' })).toBeVisible();
       await expect(kid.getByText('Epica șapte', { exact: false })).toHaveCount(0);
       await kid.context().close();
     }
@@ -174,11 +174,16 @@ test.describe('epic check: notifications (S1-E7-QA)', () => {
   });
 
   for (const width of screenWidths) {
-    test(`journey 5: the Notifications page at ${width} px, at night, in Romanian`, async ({
+    test(`journey 5: the Inbox's notes at ${width} px, at night, in Romanian`, async ({
       browser,
     }) => {
       const page = await openAs(browser, 'adult_writer', '/notifications', 'ro');
-      await checkScreen(page, { address: '/notifications', width, theme: 'night', language: 'ro' });
+      await checkScreen(page, {
+        address: '/inbox?show=notes',
+        width,
+        theme: 'night',
+        language: 'ro',
+      });
       await page.context().close();
     });
   }

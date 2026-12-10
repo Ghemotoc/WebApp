@@ -65,7 +65,7 @@ const memberPages = [
   `/plan/s/${storySlug}/search`,
   `/plan/s/${storySlug}/readers`,
   '/library',
-  '/notifications',
+  '/inbox',
   '/settings',
   '/my-reports',
   '/support',

@@ -11,16 +11,20 @@
  * messages and message requests; nothing new is stored.
  * Below 1024 px one thing at a time: the list, or the open item under a Back link (rule 21).
  * New chat (board E14, ?dialog=new-chat) opens over the page; Inbox settings (board E15,
- * ?panel=settings) open in the panel.
+ * ?panel=settings) open in the panel. A story link sent from a share dialog (?share=, GAPS-7a)
+ * shows a notice above the Inbox and rides along while a chat is picked. The old /messages and
+ * /notifications addresses forward here (router.tsx).
  * Who shows it: the router, at /inbox. What it calls: useInbox, InboxListColumn, InboxPanel and
- * InboxNewChatDialog.
+ * InboxNewChatDialog and SharedLinkNotice.
  */
 import { Link, useSearchParams } from 'react-router';
 
 import { PageContainer } from '@/components/ui/PageContainer';
 import { useMyNames } from '@/features/account/hooks/useMyNames';
 import { useSession } from '@/features/auth/hooks/useSession';
+import { SharedLinkNotice } from '@/features/messages/components/SharedLinkNotice';
 import { useMarkNotificationsRead } from '@/features/notifications/hooks/useMarkNotificationsRead';
+import { sharedPathFrom, shareParameter } from '@/lib/storyLinks';
 
 import { useInbox, type InboxState } from '../hooks/useInbox';
 import { filterFromAddress, inboxHref, type InboxFilter } from '../lib/inboxItems';
@@ -42,23 +46,34 @@ function useInboxAddress() {
   const filter = filterFromAddress(query.get('show'));
   const chatHandle = query.get('chat');
   const noteId = query.get('note');
+  // A story link being sent into a chat (GAPS-7a) stays in every Inbox link until it is sent.
+  const share = sharedPathFrom(query.get(shareParameter));
   // Inbox settings in the panel (board E15) and the New chat dialog (board E14).
   const isSettingsOpen = query.get('panel') === 'settings';
   const isNewChatOpen = query.get('dialog') === 'new-chat';
   /** Pressing a filter keeps what is open, so the panel doesn't jump. */
   const choose = (next: InboxFilter) => {
     const panel = isSettingsOpen ? 'settings' : null;
-    const href = inboxHref({ filter: next, chat: chatHandle, note: noteId, panel });
+    const href = inboxHref({ filter: next, chat: chatHandle, note: noteId, panel, share });
     setQuery(new URLSearchParams(href.split('?')[1] ?? ''));
   };
   /** Takes the New chat dialog out of the address, keeping everything else (Escape, ×, Cancel). */
   const closeNewChat = () => {
     if (!isNewChatOpen) return;
     const panel = isSettingsOpen ? 'settings' : null;
-    const href = inboxHref({ filter, chat: chatHandle, note: noteId, panel });
+    const href = inboxHref({ filter, chat: chatHandle, note: noteId, panel, share });
     setQuery(new URLSearchParams(href.split('?')[1] ?? ''));
   };
-  return { filter, chatHandle, noteId, isSettingsOpen, isNewChatOpen, choose, closeNewChat };
+  return {
+    filter,
+    chatHandle,
+    noteId,
+    share,
+    isSettingsOpen,
+    isNewChatOpen,
+    choose,
+    closeNewChat,
+  };
 }
 
 /**
@@ -92,32 +107,40 @@ function InboxBody() {
   const markRead = mark.markRead;
   const { note, openKey } = openItemOf(inbox, address.chatHandle, address.noteId);
   // The Inbox as it is now, for the New chat and settings links beside the title.
-  const here = { filter: address.filter, chat: address.chatHandle, note: address.noteId };
+  const here = {
+    filter: address.filter,
+    chat: address.chatHandle,
+    note: address.noteId,
+    share: address.share,
+  };
   const isSomethingOpen = address.isSettingsOpen || address.chatHandle !== null || note !== null;
   return (
-    <div className="grid min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-[460px_minmax(0,1fr)]">
-      <InboxListColumn
-        inbox={inbox}
-        filter={address.filter}
-        onChoose={address.choose}
-        openKey={openKey}
-        ownHandle={ownHandle}
-        onOpenNote={markRead}
-        mark={mark}
-        isHiddenOnPhones={isSomethingOpen}
-        newChatHref={inboxHref({ ...here, dialog: 'new-chat' })}
-        settingsHref={inboxHref({ ...here, panel: 'settings' })}
-      />
-      <InboxPanel
-        filter={address.filter}
-        chatHandle={address.chatHandle}
-        note={note}
-        ownHandle={ownHandle}
-        onOpenNote={markRead}
-        isSettingsOpen={address.isSettingsOpen}
-      />
-      <InboxNewChatDialog isOpen={address.isNewChatOpen} onClose={address.closeNewChat} />
-    </div>
+    <>
+      <SharedLinkNotice hasOpenChat={address.chatHandle !== null} />
+      <div className="grid min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-[460px_minmax(0,1fr)]">
+        <InboxListColumn
+          inbox={inbox}
+          filter={address.filter}
+          onChoose={address.choose}
+          openKey={openKey}
+          ownHandle={ownHandle}
+          onOpenNote={markRead}
+          mark={mark}
+          isHiddenOnPhones={isSomethingOpen}
+          newChatHref={inboxHref({ ...here, dialog: 'new-chat' })}
+          settingsHref={inboxHref({ ...here, panel: 'settings' })}
+        />
+        <InboxPanel
+          filter={address.filter}
+          chatHandle={address.chatHandle}
+          note={note}
+          ownHandle={ownHandle}
+          onOpenNote={markRead}
+          isSettingsOpen={address.isSettingsOpen}
+        />
+        <InboxNewChatDialog isOpen={address.isNewChatOpen} onClose={address.closeNewChat} />
+      </div>
+    </>
   );
 }
 

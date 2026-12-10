@@ -37,8 +37,8 @@ export interface InboxNoteRowProps {
 }
 
 /**
- * The words of the row: "New" in bold while unread, then the same sentence, quote and time as the
- * Notifications page (RowWords), so every kind of note keeps its own words and action ("Read the
+ * The words of the row: "New" in bold while unread, then the sentence, quote and time (RowWords,
+ * from the notifications feature), so every kind of note keeps its own words and action ("Read the
  * reasons") in both languages.
  *
  * @returns the words

@@ -91,7 +91,7 @@ export function HomeSaying() {
       <HomeSectionHead
         headingId="home-saying"
         heading={t('hub.home.saying.heading')}
-        linkTo="/notifications"
+        linkTo="/inbox?show=notes"
         linkWords={t('hub.home.saying.view', { count: sayings.length })}
       />
       <div className="grid gap-4 sm:grid-cols-2">

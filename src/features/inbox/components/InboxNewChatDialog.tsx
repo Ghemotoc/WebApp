@@ -7,7 +7,7 @@
  * then, once someone is picked, "Message to mara.writes" and the buttons Send (the one main
  * button, with the send icon) and Cancel. Send opens the chat in the Inbox; someone who doesn't
  * follow the reader back gets it as a message request (board E11). Escape, the × and Cancel close
- * it. Send stays pressable and says what is missing beside the field (design books item 9).
+ * it. A story link being sent from a share dialog starts in the message box. Send stays pressable and says what is missing beside the field (design books item 9).
  * Who shows it: InboxPage, while the address says so. What it calls: InboxNewChatPeople,
  * useStartChat and the router.
  */
@@ -21,6 +21,7 @@ import { DialogCloseButton } from '@/components/ui/DialogCloseButton';
 import { Notice } from '@/components/ui/Notice';
 import { Textarea } from '@/components/ui/Textarea';
 import type { NewChatPerson } from '@/features/messages/api/messages';
+import { useSharedLink } from '@/features/messages/hooks/useSharedLink';
 import { useMessagesTranslation } from '@/features/messages/registerMessagesTranslations';
 import { useMissingField } from '@/lib/forms/useMissingField';
 
@@ -45,7 +46,9 @@ function NewChatForm({ onClose }: { onClose: () => void }) {
   const navigate = useNavigate();
   const starting = useStartChat();
   const [person, setPerson] = useState<NewChatPerson | null>(null);
-  const [body, setBody] = useState('');
+  // A story link being sent (GAPS-7a) starts in the message box; sending opens the chat without it.
+  const shared = useSharedLink();
+  const [body, setBody] = useState(shared.link ?? '');
   // Design books item 9: Send says what is missing, the person first, then the words.
   const whoMissing = useMissingField(person === null, 'new-chat-first-person');
   const bodyMissing = useMissingField(body.trim() === '', 'new-chat-message');

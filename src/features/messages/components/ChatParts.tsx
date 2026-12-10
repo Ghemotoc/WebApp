@@ -1,7 +1,8 @@
 /**
- * ChatPanel: one chat: the person at the top with Block and Report (ChatHeader from 1024 px,
- * ChatFocusBar below; S1-E9-02), the messages, and at the bottom whatever the reader can do now
- * (story S1-E9-01; user story 4.3, board E13-Chat), with About this chat beside or under it.
+ * ChatParts: the two parts of a chat the Inbox's chat panel draws (story S1-E9-01; user story 4.3;
+ * new-look board E13-InboxChat, NEWLOOK-9a): the messages, and at the bottom whatever the reader
+ * can do now. The old Messages page (and its own chat panel, bar and About column) retired into
+ * the Inbox in NEWLOOK-9a.
  *
  * The bottom is one of six things, decided by the database (conversation_with()):
  * - a request to the reader: Accept request, No thanks and Delete request (criterion 2);
@@ -14,21 +15,16 @@
  * The messages scroll inside their own region, which keeps the newest in view.
  * A story link being sent from a share dialog (GAPS-7a) starts in the message box and leaves the
  * address once the message is sent.
- * Who shows it: MessagesPage. What it calls: useConversation, ChatFocusBar, ChatHeader,
- * ChatMessages, the composer or a note, and AboutChatPanel.
+ * Who shows it: InboxChatPanel. What it calls: ChatMessages, MessageComposer, RequestActions and
+ * MessageSettingsLink.
  */
-import { useEffect, useRef, type ReactNode } from 'react';
-
-import { Notice } from '@/components/ui/Notice';
+import { useEffect, useRef } from 'react';
 
 import type { Conversation } from '../api/messages';
 import { useConversation } from '../hooks/useMessages';
 import { useSharedLink } from '../hooks/useSharedLink';
 import { useMessagesTranslation } from '../registerMessagesTranslations';
 
-import { AboutChatPanel } from './AboutChatPanel';
-import { ChatFocusBar } from './ChatFocusBar';
-import { ChatHeader } from './ChatHeader';
 import { ChatMessages } from './ChatMessages';
 import { MessageComposer } from './MessageComposer';
 import { MessageSettingsLink } from './MessageSettingsLink';
@@ -86,21 +82,11 @@ function NoThanksNote({ chat }: { chat: Conversation }) {
 }
 
 /**
- * What the reader can do at the bottom of the chat. The Inbox (NEWLOOK-9a) shows the same bottom
- * with the labelled Send of its board.
+ * What the reader can do at the bottom of the chat.
  *
- * @param props.composerLook - the Send button's look (round in Messages, labelled in the Inbox)
  * @returns the request's buttons, the box, or a note
  */
-export function ChatBottom({
-  chat,
-  state,
-  composerLook = 'round',
-}: {
-  chat: Conversation;
-  state: ChatState;
-  composerLook?: 'round' | 'labelled';
-}) {
+export function ChatBottom({ chat, state }: { chat: Conversation; state: ChatState }) {
   const { t } = useMessagesTranslation();
   const name = chat.displayName;
   const shared = useSharedLink();
@@ -133,7 +119,6 @@ export function ChatBottom({
           waitMinutes={state.sendState.waitMinutes}
           onSend={sendAndForgetLink}
           initialBody={shared.link ?? ''}
-          sendLook={composerLook}
         />
       </>
     );
@@ -166,61 +151,6 @@ export function MessagesRegion({ chat }: { chat: Conversation }) {
       className="max-h-[min(560px,65vh)] overflow-y-auto p-1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--focus-ring)"
     >
       <ChatMessages messages={chat.messages} otherName={chat.displayName} />
-    </div>
-  );
-}
-
-/**
- * The chat, once loaded: the header (from 1024 px), the messages and the bottom, then About.
- *
- * @returns the chat section and the About column
- */
-function LoadedChat({ chat, state }: { chat: Conversation; state: ChatState }) {
-  const { t } = useMessagesTranslation();
-  return (
-    <>
-      <title>{t('chatDocumentTitle', { name: chat.displayName })}</title>
-      <section aria-labelledby="chat-heading" className="flex min-w-0 flex-col gap-6">
-        <ChatHeader chat={chat} />
-        <MessagesRegion chat={chat} />
-        <ChatBottom chat={chat} state={state} />
-      </section>
-      <AboutChatPanel chat={chat} />
-    </>
-  );
-}
-
-/**
- * The middle of the columns while the chat loads, can't load or can't be found.
- *
- * @returns the chat and About, a notice, a plain line or nothing
- */
-function ChatMiddle({ state }: { state: ChatState }) {
-  const { t } = useMessagesTranslation();
-  if (state.chat.isError) return <Notice tone="error">{t('chat.loadFailed')}</Notice>;
-  if (state.chat.isPending) return null;
-  if (state.chat.data === null) return <p className="m-0 text-ink-muted">{t('chat.notFound')}</p>;
-  return <LoadedChat chat={state.chat.data} state={state} />;
-}
-
-/**
- * Renders the chat with this person, with the chats beside it from 1024 px (board E13: columns
- * of 320 px, the rest and 280 px, 48 px apart) and, below 1024 px, its own bar on top.
- *
- * @param props.handle - the other person's username from the address
- * @param props.chatList - the chats, shown in the first column from 1024 px
- * @returns the bar and the columns
- */
-export function ChatPanel({ handle, chatList }: { handle: string; chatList: ReactNode }) {
-  const state = useConversation(handle);
-  const chat = state.chat.data ?? null;
-  return (
-    <div className="flex flex-col gap-6">
-      {chat !== null && <ChatFocusBar chat={chat} />}
-      <div className="grid min-w-0 grid-cols-1 items-start gap-12 lg:grid-cols-[320px_minmax(0,1fr)_280px]">
-        <div className="hidden min-w-0 lg:block">{chatList}</div>
-        <ChatMiddle state={state} />
-      </div>
     </div>
   );
 }

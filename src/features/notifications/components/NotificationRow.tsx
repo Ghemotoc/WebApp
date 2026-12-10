@@ -1,43 +1,30 @@
 /**
- * NotificationRow: one notification in the list (story S1-E7-01; user story 4.1, board
- * E11-Notifications).
+ * NotificationRow: the parts of one note's row that the Inbox's note rows draw (story S1-E7-01;
+ * user story 4.1; new-look board E11-Inbox, NEWLOOK-9a): the start (avatar, icon or the team's
+ * letter) and the words. The old Notifications page and its own rows retired into the Inbox.
  *
- * As the board draws it: 16 px padding, a hairline above each row, the 36 px avatar, the sentence
- * "<b>who</b> what" with the titles in it in bold (emphasisedWords), a quote in the reading face
- * (Literata italic, muted) when there is one, and a line with the time only. Unread rows sit on
- * the tint; story 4.1 says "No coloured bar on the left edge", so there is none, and screen
- * readers hear "Unread", so colour is never the only sign. The whole sentence is one link that
- * opens the exact place, and opening it marks the row read. Rows from the team (moderation
+ * The words: the sentence "<b>who</b> what" with the titles in it in bold (emphasisedWords), a
+ * quote in the reading face (Literata italic, muted) when there is one, and a line with the time
+ * only. Rows from the team (moderation
  * decisions, the account's own news) start with a plum circle with the product's first letter,
  * so a moderator is never shown; their one action ("Read the reasons") is written in the
  * sentence as a link-coloured phrase, as the board does. A "new rank" row also names the rank in
  * its pill (IDEAS-3a; no sticker). A row whose item is gone (no address) is plain text.
- * Who uses it: NotificationList. What it calls: lib/notificationText.ts and lib/emphasisedWords.ts
+ * Who uses it: InboxNoteRow. What it calls: lib/notificationText.ts and lib/emphasisedWords.ts
  * for the words, PersonAvatar, NotificationIcon or BrandInitial at the start.
  */
-import { Link } from 'react-router';
 
 import { brand } from '@/config/brand';
 import { timeAgo } from '@/features/comments/lib/timeAgo';
 import { PersonAvatar } from '@/features/avatars/components/PersonAvatar';
 import { RankChip } from '@/features/forums/components/RankChip';
-import { cn } from '@/lib/utils';
 
 import type { AppNotification } from '../api/notifications';
 import { emphasisedWords, titlesOf } from '../lib/emphasisedWords';
-import { notificationText, type NotificationText } from '../lib/notificationText';
+import type { NotificationText } from '../lib/notificationText';
 import { useNotificationsTranslation } from '../registerNotificationsTranslations';
 
 import { NotificationIcon } from './NotificationIcon';
-
-/** What a row needs. */
-export interface NotificationRowProps {
-  notification: AppNotification;
-  /** The reader's own username, for "See who" on several new followers. */
-  ownHandle: string | null;
-  /** Called when the reader opens an unread row. */
-  onOpen: (notificationId: string) => void;
-}
 
 /**
  * The sentence: who in bold, then what happened with its titles in bold, then the action, where the
@@ -126,43 +113,4 @@ export function RowStart({ notification }: { notification: AppNotification }) {
   if (notification.category === 'staff') return <BrandInitial />;
   if (firstActor === undefined) return <NotificationIcon category={notification.category} />;
   return <PersonAvatar name={firstActor.displayName} handle={firstActor.handle} size="medium" />;
-}
-
-/**
- * Renders the row.
- *
- * @returns the list item
- */
-export function NotificationRow({ notification, ownHandle, onOpen }: NotificationRowProps) {
-  const { t } = useNotificationsTranslation();
-  const text = notificationText(t, notification, ownHandle);
-  const isUnread = !notification.isRead;
-  const wordsClasses = 'flex min-w-0 flex-1 flex-col gap-1 text-inherit no-underline';
-  return (
-    // Board E11: an unread row is tinted with a 2 px line down its left edge; a read row keeps a
-    // see-through line of the same width, so the words never move when it is read.
-    <li
-      className={cn(
-        'flex items-start gap-3 border-t border-l-2 border-hairline border-l-transparent p-4',
-        isUnread && 'border-l-ink-heading bg-tint',
-      )}
-    >
-      <RowStart notification={notification} />
-      {text.href === null ? (
-        <div className={wordsClasses}>
-          <RowWords text={text} notification={notification} />
-        </div>
-      ) : (
-        <Link
-          to={text.href}
-          className={cn(wordsClasses, 'rounded-field hover:[&_b]:underline')}
-          onClick={() => {
-            if (isUnread) onOpen(notification.id);
-          }}
-        >
-          <RowWords text={text} notification={notification} />
-        </Link>
-      )}
-    </li>
-  );
 }

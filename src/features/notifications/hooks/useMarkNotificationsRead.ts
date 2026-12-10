@@ -2,7 +2,7 @@
  * useMarkNotificationsRead: "Mark all as read", and marking one as read when it is opened
  * (story S1-E7-01, criterion 3).
  *
- * Who calls it: NotificationsPage and NotificationRow. What it calls: api/notifications.ts →
+ * Who calls it: the Inbox (InboxPage, InboxListColumn; NEWLOOK-9a). What it calls: api/notifications.ts →
  * mark_notifications_read(). Afterwards the list and the bell are read again, so both show what
  * the database holds.
  */

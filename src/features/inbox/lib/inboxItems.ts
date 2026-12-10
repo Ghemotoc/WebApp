@@ -10,6 +10,7 @@
  */
 import type { ConversationSummary } from '@/features/messages/api/messages';
 import type { AppNotification } from '@/features/notifications/api/notifications';
+import { shareParameter } from '@/lib/storyLinks';
 
 /** The four filter buttons over the list (board E11): Everything first. */
 export const inboxFilters = ['everything', 'messages', 'notes', 'requests'] as const;
@@ -156,6 +157,8 @@ export interface InboxPlace {
   note?: string | null;
   panel?: 'settings' | null;
   dialog?: 'new-chat' | null;
+  /** A story path being sent into a chat (GAPS-7a), kept while a chat is picked. */
+  share?: string | null;
 }
 
 /**
@@ -171,6 +174,7 @@ export function inboxHref(place: InboxPlace): string {
   if (place.note) query.set('note', place.note);
   if (place.panel) query.set('panel', place.panel);
   if (place.dialog) query.set('dialog', place.dialog);
+  if (place.share) query.set(shareParameter, place.share);
   const text = query.toString();
   return text === '' ? '/inbox' : `/inbox?${text}`;
 }

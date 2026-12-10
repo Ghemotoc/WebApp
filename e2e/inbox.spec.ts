@@ -10,6 +10,10 @@
  *   turned 18) stays readable, the field is replaced by the line saying why with Change, and
  *   nothing can be sent (the bundle's "Done when");
  * - a message request is answered from its row: Accept moves the person to Messages;
+ * - New chat (E14) lists only followed people the database allows, sends the first message and
+ *   opens the chat; Inbox settings (E15) open in the panel and a change saves at once; a decision
+ *   about a post (E17) opens in the panel with its reasons and "Ask for another look" (Delete chat,
+ *   E16, is proven in e2e/message-settings.spec.ts and e2e/epic-s1-e9.spec.ts);
  * - axe at 390, 768 and 1440 px, light and night, ro and en, on /inbox and one chat open, with no
  *   sideways scroll.
  * Test data: the seed personas adult_writer, teacher, blocker and teen_17, and the seeded chat;
@@ -25,6 +29,9 @@ import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './su
 
 /** The seeded chat between teacher and adult_writer (supabase/seed.sql). */
 const seededChatId = '00000000-0000-4000-a000-000000000901';
+
+/** The blocker persona: the account the moderation decision in E17's test is about. */
+const blockerId = '00000000-0000-4000-8000-000000000015';
 
 /** Whether adults_only was on before this file, so it is put back as it was. */
 let wasAdultsOnly = 'true';
@@ -62,8 +69,67 @@ function resetChats() {
     update public.conversation_members set last_read_at = now() where conversation_id = '${seededChatId}';
     delete from public.rate_limit_events where action in ('message', 'new_conversation');
     update public.profiles set adults_may_message = false where handle = 'teen_17';
+    update public.profiles set message_emails_on = true where handle = 'adult_writer';
+    delete from public.follows_users
+      where user_id = (select id from public.profiles where handle = 'adult_writer')
+        and followed_user_id in (select id from public.profiles where handle in ('teacher', 'kid_14_waiting'));
     update public.profiles set locale = 'ro'
       where handle in ('adult_writer', 'teacher', 'blocker', 'teen_17');`);
+}
+
+/** Takes away the report, case, decision and notes E17's test made about blocker. */
+function resetDecision() {
+  runSql(`
+    delete from public.notifications where user_id = '${blockerId}';
+    delete from public.appeals where user_id = '${blockerId}';
+    delete from public.sanctions where user_id = '${blockerId}'
+      and case_id in (select case_id from public.reports where details = 'e2e inbox decision');
+    delete from public.case_actions
+      where case_id in (select case_id from public.reports where details = 'e2e inbox decision');
+    with made as (
+      delete from public.reports where details = 'e2e inbox decision' returning case_id
+    )
+    delete from public.cases where id in (select case_id from made);
+    delete from public.rate_limit_events where user_id = '${blockerId}';`);
+}
+
+/**
+ * Warns blocker through a report by adult_writer and a moderator's decision, which sends blocker
+ * a moderation_decision note (S1-E10-04).
+ *
+ * @returns the note's id and the statement's reference
+ */
+async function warnTheBlocker(): Promise<{ noteId: string; reference: string }> {
+  const { client: reporter } = await signInPersona('adult_writer');
+  const reported = await reporter.rpc('report_item', {
+    item_type: 'profile',
+    item_reference: 'blocker',
+    reason: 'spam',
+    details: 'e2e inbox decision',
+  });
+  expect(reported.error).toBeNull();
+  const caseId = runSql(
+    `select case_id from public.reports where details = 'e2e inbox decision' limit 1`,
+  );
+  const { client: moderator } = await signInPersona('moderator');
+  const decided = await moderator.rpc('admin_decide_case', {
+    target_case_id: caseId,
+    chosen_action: 'warn',
+    note_text: 'Advert in the bio.',
+    suspension_days: undefined,
+    message_to_person: 'The bio advertises a paid service.',
+  });
+  expect(decided.error).toBeNull();
+  return {
+    noteId: runSql(
+      `select id from public.notifications where user_id = '${blockerId}'
+         and kind = 'moderation_decision' order by created_at desc limit 1`,
+    ),
+    reference: runSql(
+      `select reference from public.statements_of_reasons where user_id = '${blockerId}'
+         order by created_at desc limit 1`,
+    ),
+  };
 }
 
 /**
@@ -100,10 +166,12 @@ test.describe('the Inbox (NEWLOOK-9a)', () => {
     ).trim();
     runSql(`update public.feature_flags set is_enabled = false where key = 'adults_only';`);
     resetChats();
+    resetDecision();
   });
 
   test.afterAll(() => {
     resetChats();
+    resetDecision();
     const isOn = wasAdultsOnly === 't' || wasAdultsOnly === 'true';
     runSql(
       `update public.feature_flags set is_enabled = ${String(isOn)} where key = 'adults_only';`,
@@ -151,7 +219,7 @@ test.describe('the Inbox (NEWLOOK-9a)', () => {
 
   test('a request is accepted from its row and moves to Messages', async ({ browser }) => {
     // Step 1: teacher writes to blocker, who doesn't follow them, so it is a request.
-    const teacher = await openAs(browser, 'teacher', '/messages/blocker');
+    const teacher = await openAs(browser, 'teacher', '/inbox?show=messages&chat=blocker');
     await teacher.getByLabel('Message to blocker').fill('Would your class like a visit?');
     await teacher.getByRole('button', { name: 'Send' }).click();
     await expect(teacher.getByText(/is waiting in blocker’s requests/)).toBeVisible();
@@ -172,7 +240,82 @@ test.describe('the Inbox (NEWLOOK-9a)', () => {
     await expect(blocker.locator('a[href="/inbox?show=messages&chat=teacher"]')).toBeVisible();
   });
 
-  for (const view of everyView(['/inbox', '/inbox?show=messages&chat=teacher'])) {
+  test('New chat lists only allowed people, sends and opens the chat (E14)', async ({
+    browser,
+  }) => {
+    // Step 1: adult_writer follows teacher (an adult) and kid_14_waiting, whom no adult may
+    // write to (can_message(), S1-E9-03), so only teacher can be found.
+    runSql(`
+      insert into public.follows_users (user_id, followed_user_id)
+      select me.id, other.id from public.profiles me, public.profiles other
+      where me.handle = 'adult_writer' and other.handle in ('teacher', 'kid_14_waiting')
+      on conflict do nothing;`);
+    const page = await openAs(browser, 'adult_writer', '/inbox');
+    await page.getByRole('link', { name: 'New chat' }).click();
+    await expect(page).toHaveURL(/dialog=new-chat/);
+    const dialog = page.getByRole('dialog', { name: 'New chat' });
+    const people = dialog.getByRole('group', { name: 'People found' });
+    await expect(people.getByRole('radio')).toHaveCount(1);
+    await expect(dialog.getByText('kid_14_waiting')).toHaveCount(0);
+    // Step 2: Send with nobody picked says what is missing beside the list.
+    await dialog.getByRole('button', { name: 'Send' }).click();
+    await expect(dialog.getByText('Pick who the message is for.')).toBeVisible();
+    // Step 3: To narrows the list; nobody matches a name nobody has.
+    await dialog.getByLabel('To').fill('nobody-here');
+    await expect(
+      dialog.getByText('Nobody with that name among the people you follow.'),
+    ).toBeVisible();
+    await dialog.getByLabel('To').fill('teach');
+    await people.getByRole('radio', { name: /teacher/ }).check();
+    // Step 4: the message sends and the chat opens in the panel; the dialog closes.
+    await dialog.getByLabel('Message to teacher').fill('A new chat from the Inbox.');
+    await dialog.getByRole('button', { name: 'Send' }).click();
+    await expect(page).toHaveURL(/\/inbox\?show=messages&chat=teacher$/);
+    await expect(dialog).toBeHidden();
+    await expect(chatOn(page).getByText('A new chat from the Inbox.')).toBeVisible();
+  });
+
+  test('Inbox settings open in the panel and a change saves at once (E15)', async ({ browser }) => {
+    const page = await openAs(browser, 'adult_writer', '/inbox?show=messages&chat=teacher');
+    await page.getByRole('link', { name: 'Inbox settings' }).click();
+    await expect(page).toHaveURL(/panel=settings/);
+    await expect(page.getByRole('heading', { name: 'Inbox settings' })).toBeVisible();
+    await expect(page.getByText('Saved as soon as they change')).toBeVisible();
+    // The email for new messages goes off and stays off after a reload.
+    await page.getByLabel('Email for New messages').selectOption('off');
+    await expect
+      .poll(() =>
+        runSql(`select message_emails_on from public.profiles where handle = 'adult_writer'`),
+      )
+      .toMatch(/^f/);
+    await page.reload();
+    await expect(page.getByLabel('Email for New messages')).toHaveValue('off');
+    // Back to chat closes the settings and keeps the chat open.
+    await page.getByRole('link', { name: 'Back to chat' }).click();
+    await expect(page).toHaveURL(/\/inbox\?show=messages&chat=teacher$/);
+    await expect(page.getByLabel('Message to teacher')).toBeVisible();
+  });
+
+  test('a decision about a post opens in the panel with its reasons (E17)', async ({ browser }) => {
+    const { noteId, reference } = await warnTheBlocker();
+    const page = await openAs(browser, 'blocker', `/inbox?show=notes&note=${noteId}`);
+    await expect(page.getByRole('heading', { name: 'Decision about the profile' })).toBeVisible();
+    await expect(page.getByText('From the moderation team · always sent')).toBeVisible();
+    await expect(page.getByText(/^A person on the team, /)).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Reports and decisions' })).toHaveAttribute(
+      'href',
+      `/my-reports#${encodeURIComponent(reference)}`,
+    );
+    // Ask for another look opens the appeal form in place.
+    await page.getByRole('button', { name: 'Ask for another look' }).click();
+    await expect(page.getByLabel('Why is this decision wrong?')).toBeVisible();
+  });
+
+  for (const view of everyView([
+    '/inbox',
+    '/inbox?show=messages&chat=teacher',
+    '/inbox?show=messages&chat=teacher&panel=settings',
+  ])) {
     test(`axe: ${view.address} at ${view.width} px, ${view.theme}, ${view.language}`, async ({
       page,
     }) => {

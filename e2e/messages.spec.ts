@@ -1,23 +1,24 @@
 /**
- * Private messages and message requests, end to end (story S1-E9-01; board Messages 5.5).
+ * Private messages and message requests, end to end (story S1-E9-01; board Messages 5.5). Since
+ * NEWLOOK-9a the chats live in the Inbox (new-look boards E11 to E16), and /messages forwards there.
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - the seeded chat between adult_writer and teacher shows in Messages; a message sent appears,
- *   the other person sees "Messages" with a count in the top bar, and opening the chat reads it;
+ * - the seeded chat between adult_writer and teacher shows in the Inbox's Messages; a message sent
+ *   appears, the other person sees a count on the Inbox button, and opening the chat reads it;
  * - a first message to someone who doesn't follow the sender is a request: the sender is told it
  *   waits and gets no box; the recipient finds it under Requests and accepts it, and both can
  *   write (criterion 2);
  * - "Delete request" takes it out of the recipient's lists, and the sender still only waits;
- * - New chat lists only the people the member follows whom they may write to (not a
- *   14-year-old), and pressing one opens the chat (user story 4.2);
+ * - (New chat, user story 4.2, is proven in e2e/inbox.spec.ts with board E14's dialog;)
  * - the profile shows Message only to someone who may write (S1-E9-03): not to an adult on a
  *   14-year-old's profile; each message from the other person has its own Report (rule 6);
  * - text only: the box says so (criterion 4); a double click on Send sends once (BOOKS-4);
  * - a story link sent from a share dialog rides into the chat picked, is sent once and can be
  *   pressed there; anything else in the address, and other websites' links, stay inert (GAPS-7a);
- * - axe at 390, 768 and 1440 px, light and night, ro and en, on /messages and one chat, and no
- *   sideways scroll.
+ * - the old addresses forward: /messages to the Inbox's Messages, /messages/:handle to that chat;
+ * - axe at 390, 768 and 1440 px, light and night, ro and en, on the Inbox's Messages (one chat
+ *   open is checked in e2e/inbox.spec.ts), and no sideways scroll.
  * Test data: the seed personas adult_writer, teacher, blocker (an adult) and kid_14_waiting, and
  * the seeded chat; chats this file makes are deleted at the start and the end. adults_only is
  * switched off for the run (minors' profiles are hidden while it is on) and put back as it was.
@@ -99,10 +100,11 @@ test.describe('private messages (S1-E9-01)', () => {
   test('a message in the seeded chat reaches the other person, who sees the count', async ({
     browser,
   }) => {
-    // Step 1: adult_writer opens Messages and the chat with teacher.
+    // Step 1: adult_writer opens Messages (the old address forwards to the Inbox) and the chat.
     const page = await openAs(browser, 'adult_writer', '/messages');
-    await page.locator('a[href="/messages/teacher"]').click();
-    await expect(page).toHaveURL(/\/messages\/teacher$/);
+    await expect(page).toHaveURL(/\/inbox\?show=messages$/);
+    await page.locator('a[href="/inbox?show=messages&chat=teacher"]').click();
+    await expect(page).toHaveURL(/\/inbox\?show=messages&chat=teacher$/);
     await expect(
       chatOn(page).getByText('Of course. Send them over whenever you like.'),
     ).toBeVisible();
@@ -121,9 +123,9 @@ test.describe('private messages (S1-E9-01)', () => {
     const countBefore = await inboxCount(teacher);
     await link.click();
     await expect(teacher).toHaveURL(/\/inbox$/);
-    // adult_writer writes as their pen name, Lia Scrie. The chat page holds the full chat.
-    await teacher.goto('/messages');
-    await teacher.locator('a[href="/messages/adult_writer"]').click();
+    // adult_writer writes as their pen name, Lia Scrie. The panel holds the full chat.
+    await teacher.goto('/inbox?show=messages');
+    await teacher.locator('a[href="/inbox?show=messages&chat=adult_writer"]').click();
     await expect(chatOn(teacher).getByText('Here are my answers for Friday.')).toBeVisible();
     // The other person's message has its own Report, in its "…" (rule 6; user story 4.3).
     await expect(
@@ -138,7 +140,7 @@ test.describe('private messages (S1-E9-01)', () => {
     // Step 1: adult_writer opens blocker's profile and chooses Message.
     const page = await openAs(browser, 'adult_writer', '/u/blocker');
     await page.getByRole('link', { name: 'Message blocker' }).click();
-    await expect(page).toHaveURL(/\/messages\/blocker$/);
+    await expect(page).toHaveURL(/\/inbox\?show=messages&chat=blocker$/);
     await expect(page.getByText(/your first message goes to their requests/)).toBeVisible();
     await page.getByLabel('Message to blocker').fill('Hi! Want to swap feedback?');
     await page.getByRole('button', { name: 'Send' }).click();
@@ -147,10 +149,9 @@ test.describe('private messages (S1-E9-01)', () => {
       page.getByText('Your message is waiting in blocker’s requests.', { exact: false }),
     ).toBeVisible();
     await expect(page.getByLabel('Message to blocker')).toHaveCount(0);
-    // Step 3: blocker finds it under Requests and accepts.
-    const blocker = await openAs(browser, 'blocker', '/messages');
-    await blocker.getByRole('radio', { name: /Requests/ }).check({ force: true });
-    await blocker.locator('a[href="/messages/adult_writer"]').click();
+    // Step 3: blocker finds it under Requests, opens it and accepts.
+    const blocker = await openAs(browser, 'blocker', '/inbox?show=requests');
+    await blocker.locator('a[href="/inbox?show=requests&chat=adult_writer"]').click();
     await expect(chatOn(blocker).getByText('Hi! Want to swap feedback?')).toBeVisible();
     await blocker.getByRole('button', { name: 'Accept request' }).click();
     await blocker.getByLabel('Message to Lia Scrie').fill('Yes, gladly!');
@@ -165,47 +166,23 @@ test.describe('private messages (S1-E9-01)', () => {
   test('a deleted request leaves the recipient’s lists, and the sender still only waits', async ({
     browser,
   }) => {
+    // The old chat address forwards to that chat in the Inbox.
     const teacher = await openAs(browser, 'teacher', '/messages/blocker');
+    await expect(teacher).toHaveURL(/\/inbox\?show=messages&chat=blocker$/);
     await teacher.getByLabel('Message to blocker').fill('Would your class like a visit?');
     await teacher.getByRole('button', { name: 'Send' }).click();
     await expect(teacher.getByText(/is waiting in blocker’s requests/)).toBeVisible();
-    const blocker = await openAs(browser, 'blocker', '/messages/teacher');
+    const blocker = await openAs(browser, 'blocker', '/inbox?show=requests&chat=teacher');
     await blocker.getByRole('button', { name: 'Delete request' }).click();
     await expect(blocker.getByText('teacher isn’t taking messages right now.')).toHaveCount(0);
-    await blocker.goto('/messages');
-    await blocker.getByRole('radio', { name: /Requests/ }).check({ force: true });
-    await expect(blocker.getByText('No message requests.')).toBeVisible();
+    await blocker.goto('/inbox?show=requests');
+    await expect(blocker.getByText('No requests waiting.')).toBeVisible();
     await teacher.reload();
     await expect(teacher.getByText(/is waiting in blocker’s requests/)).toBeVisible();
   });
 
-  test('New chat lists only followed people who can get messages, and opens the chat', async ({
-    browser,
-  }) => {
-    // Step 1: adult_writer follows teacher (an adult) and kid_14_waiting (a 14-year-old, whom no
-    // adult may write to: can_message(), S1-E9-03).
-    runSql(`
-      insert into public.follows_users (user_id, followed_user_id)
-      select me.id, other.id from public.profiles me, public.profiles other
-      where me.handle = 'adult_writer' and other.handle in ('teacher', 'kid_14_waiting')
-      on conflict do nothing;`);
-    const page = await openAs(browser, 'adult_writer', '/messages');
-    // Step 2: New chat opens the dialog with the one person the database allows.
-    await page.getByRole('button', { name: 'New chat' }).first().click();
-    const dialog = page.getByRole('dialog', { name: 'Start a new chat' });
-    const people = dialog.getByRole('list', { name: 'People you follow' });
-    await expect(people.getByRole('link')).toHaveCount(1);
-    await expect(people.getByRole('link', { name: /teacher/ })).toBeVisible();
-    await expect(dialog.getByText('kid_14_waiting')).toHaveCount(0);
-    // Step 3: pressing the person opens the chat with them and closes the dialog.
-    await people.getByRole('link', { name: /teacher/ }).click();
-    await expect(page).toHaveURL(/\/messages\/teacher$/);
-    await expect(dialog).toHaveCount(0);
-    await expect(page.getByLabel('Message to teacher')).toBeVisible();
-  });
-
   test('a double click on Send sends the message once', async ({ browser }) => {
-    const page = await openAs(browser, 'adult_writer', '/messages/teacher');
+    const page = await openAs(browser, 'adult_writer', '/inbox?show=messages&chat=teacher');
     await page.getByLabel('Message to teacher').fill('Only once, please.');
     await page.getByRole('button', { name: 'Send', exact: true }).dblclick();
     await expect(page.getByLabel('Message to teacher')).toHaveValue('');
@@ -216,7 +193,7 @@ test.describe('private messages (S1-E9-01)', () => {
     const page = await openAs(browser, 'adult_writer', '/u/kid_14_waiting');
     await expect(page.getByText('kid_14_waiting isn’t taking messages right now.')).toBeVisible();
     await expect(page.getByRole('link', { name: /^Message / })).toHaveCount(0);
-    await page.goto('/messages/kid_14_waiting');
+    await page.goto('/inbox?show=messages&chat=kid_14_waiting');
     await expect(page.getByText('kid_14_waiting isn’t taking messages right now.')).toBeVisible();
     await expect(page.getByLabel('Message to kid_14_waiting')).toHaveCount(0);
   });
@@ -224,18 +201,20 @@ test.describe('private messages (S1-E9-01)', () => {
   test('a shared story link rides into the chat picked, is sent once and can be pressed', async ({
     browser,
   }) => {
-    // Step 1: arriving from a share dialog, the notice shows the link and the chats keep it.
+    // Step 1: arriving from a share dialog (the old address forwards, keeping the link), the
+    // notice shows the link and the chats keep it.
     const sharedPath = '/s/a-shared-story/abcd1234';
     const page = await openAs(
       browser,
       'adult_writer',
       `/messages?share=${encodeURIComponent(sharedPath)}`,
     );
+    await expect(page).toHaveURL(/\/inbox\?show=messages&share=/);
     await expect(
       page.getByText('Pick a chat, or start a new one, to send this link.'),
     ).toBeVisible();
-    await page.locator('a[href^="/messages/teacher"]').click();
-    await expect(page).toHaveURL(/\/messages\/teacher\?share=/);
+    await page.locator('a[href^="/inbox?show=messages&chat=teacher&share="]').click();
+    await expect(page).toHaveURL(/\/inbox\?show=messages&chat=teacher&share=/);
     // Step 2: the link sits in the box; a few words are added and it is sent.
     const box = page.getByLabel('Message to teacher');
     await expect(box).toHaveValue(new RegExp(`${sharedPath}$`));
@@ -244,7 +223,7 @@ test.describe('private messages (S1-E9-01)', () => {
     // Exact, because "Don’t send" in the notice also holds the word.
     await page.getByRole('button', { name: 'Send', exact: true }).click();
     // Step 3: the address forgets the link, the box is empty and the notice is gone.
-    await expect(page).toHaveURL(/\/messages\/teacher$/);
+    await expect(page).toHaveURL(/\/inbox\?show=messages&chat=teacher$/);
     await expect(box).toHaveValue('');
     await expect(page.getByText('The link is in the message box.')).toHaveCount(0);
     // Step 4: in the chat, the story link can be pressed and stays inside the website.
@@ -268,7 +247,7 @@ test.describe('private messages (S1-E9-01)', () => {
     await expect(chatOn(page).getByRole('link', { name: /evil\.example/ })).toHaveCount(0);
   });
 
-  for (const view of everyView(['/messages', '/messages/teacher'])) {
+  for (const view of everyView(['/inbox?show=messages'])) {
     test(`axe: ${view.address} at ${view.width} px, ${view.theme}, ${view.language}`, async ({
       page,
     }) => {

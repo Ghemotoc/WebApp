@@ -6,7 +6,7 @@
  * What it proves:
  * - idea 7: blocker answers adult_writer's request with "No thanks"; it leaves blocker's
  *   requests, and adult_writer sees the fixed, polite reply with the day they may ask again, and
- *   "Said no thanks for now" in their list (criterion 1);
+ *   "Said no thanks" on its row in the Inbox (criterion 1);
  * - idea 8: kid_14_ok sees "Your parent or guardian agreed on …" in Settings with what it covers
  *   (criterion 1); after the consent is withdrawn, every page tells them plainly, and Settings
  *   lists what they can still do (criterion 2);
@@ -108,7 +108,8 @@ test.describe('"No thanks" and what a parent agreed to (IDEAS-2c2)', () => {
       }),
     ).toBeVisible();
     await expect(sender.getByText(/You can send a new request from/)).toBeVisible();
-    await expect(sender.getByText('Said no thanks for now')).toBeVisible();
+    // The Inbox's row for the chat says it too (board E11).
+    await expect(sender.getByText('Said no thanks', { exact: true })).toBeVisible();
     await sender.context().close();
   });
 

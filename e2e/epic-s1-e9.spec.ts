@@ -13,7 +13,7 @@
  * 3. under-16s: an adult never gets Message on kid_14_waiting's profile, and kid_14_waiting (still
  *    waiting for a parent) can't write to anyone; kid_14_ok, an active 14-year-old, can write to
  *    teen_17, who follows them, and the message reaches teen_17's list;
- * 4. Delete chat × the clean-up: blocker and adult_writer (who follows blocker) chat, both delete it, and the
+ * 4. Delete chat (More in the Inbox, board E16) × the clean-up: blocker and adult_writer (who follows blocker) chat, both delete it, and the
  *    nightly clean-up deletes the messages for good.
  * Test data: everything this file makes is deleted at the start and the end; adults_only is
  * switched off for the run and put back as it was.
@@ -122,8 +122,8 @@ test.describe('epic S1-E9 journeys', () => {
     await teen.goto('/discover');
     await inboxButtonWithCount(teen).click();
     await expect(teen).toHaveURL(/\/inbox$/);
-    await teen.goto('/messages');
-    await teen.locator('a[href="/messages/adult_writer"]').click();
+    await teen.goto('/inbox?show=messages');
+    await teen.locator('a[href="/inbox?show=messages&chat=adult_writer"]').click();
     await send(teen, 'Lia Scrie', 'The one about the lighthouse!');
   });
 
@@ -163,10 +163,10 @@ test.describe('epic S1-E9 journeys', () => {
       .getByRole('dialog', { name: 'Block Lia Scrie?' })
       .getByRole('button', { name: 'Block Lia Scrie' })
       .click();
-    await expect(teen).toHaveURL(/\/messages$/);
-    await expect(teen.locator('a[href="/messages/adult_writer"]')).toHaveCount(0);
-    const writer = await openAs(browser, 'adult_writer', '/messages');
-    await expect(writer.locator('a[href="/messages/teen_17"]')).toHaveCount(0);
+    await expect(teen).toHaveURL(/\/inbox\?show=messages$/);
+    await expect(teen.locator('a[href="/inbox?show=messages&chat=adult_writer"]')).toHaveCount(0);
+    const writer = await openAs(browser, 'adult_writer', '/inbox?show=messages');
+    await expect(writer.locator('a[href="/inbox?show=messages&chat=teen_17"]')).toHaveCount(0);
   });
 
   test('journey 3: under-16s and adults never meet; under-18s write to each other', async ({
@@ -186,8 +186,8 @@ test.describe('epic S1-E9 journeys', () => {
       on conflict do nothing;`);
     const kid = await openAs(browser, 'kid_14_ok', '/messages/teen_17');
     await send(kid, 'teen_17', 'Hi! Are you in the poetry group too?');
-    const teen = await openAs(browser, 'teen_17', '/messages');
-    await expect(teen.locator('a[href="/messages/kid_14_ok"]')).toContainText(
+    const teen = await openAs(browser, 'teen_17', '/inbox?show=messages');
+    await expect(teen.locator('a[href="/inbox?show=messages&chat=kid_14_ok"]')).toContainText(
       'Hi! Are you in the poetry group too?',
     );
   });
@@ -201,18 +201,19 @@ test.describe('epic S1-E9 journeys', () => {
       on conflict do nothing;`);
     const blocker = await openAs(browser, 'blocker', '/messages/adult_writer');
     await send(blocker, 'Lia Scrie', 'Loved your last chapter.');
-    // Step 2: both delete the chat from About this chat.
-    for (const [page, other] of [
-      [blocker, 'adult_writer'],
-      [await openAs(browser, 'adult_writer', '/messages/blocker'), 'blocker'],
+    // Step 2: both delete the chat from More in the chat's header (board E16).
+    for (const [page, other, name] of [
+      [blocker, 'adult_writer', 'Lia Scrie'],
+      [await openAs(browser, 'adult_writer', '/messages/blocker'), 'blocker', 'blocker'],
     ] as const) {
-      await page.goto(`/messages/${other}`);
-      await page.getByRole('button', { name: 'Delete chat' }).click();
+      await page.goto(`/inbox?show=messages&chat=${other}`);
+      await page.getByRole('button', { name: `More for the chat with ${name}` }).click();
+      await page.getByRole('menuitem', { name: 'Delete chat' }).click();
       await page
-        .getByRole('alertdialog', { name: 'Delete this chat?' })
-        .getByRole('button', { name: 'Delete the chat' })
+        .getByRole('alertdialog', { name: `Delete the chat with ${name}?` })
+        .getByRole('button', { name: 'Delete chat' })
         .click();
-      await expect(page).toHaveURL(/\/messages$/);
+      await expect(page).toHaveURL(/\/inbox\?show=messages$/);
     }
     // Step 3: the nightly job runs; the message is gone for good.
     runSql('select public.purge_deleted_chats();');

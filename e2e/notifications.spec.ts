@@ -1,13 +1,16 @@
 /**
- * In-app notifications in a real browser (story S1-E7-01; board 6.2 Notifications).
+ * In-app notifications in a real browser (story S1-E7-01; board 6.2 Notifications). Since
+ * NEWLOOK-9a they are the Inbox's notes (new-look boards E11, E12 and E15), and /notifications
+ * forwards to /inbox?show=notes.
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
  * - new followers, a comment on the reader's chapter and a moderation decision reach the reader
  *   through the real triggers and the notification job (criteria 1 and 4);
  * - in night mode the Inbox button's count is raspberry with white figures (NEWLOOK-9a, A01);
- * - the Inbox button counts the unread ones, the tabs narrow the list, and "Mark as read" clears
- *   the count (criteria 2 and 3; user story 4.1, board E11);
+ * - the Inbox button counts the unread ones, the filter buttons narrow the list, and "Mark
+ *   everything as read" clears the count (criteria 2 and 3; user story 4.1, board E11); Inbox
+ *   settings link to Settings › Notifications (board E15);
  * - the page has no serious axe issue and no sideways scroll at 390, 768 and 1440 px, in light
  *   and night, Romanian and English (CLAUDE.md rules 9 and 21), and no doodle is drawn.
  * Test data: a throwaway account of its own (so other specs' notifications never mix in) with a
@@ -124,35 +127,34 @@ test.describe('in-app notifications (S1-E7-01)', () => {
     await expect(inbox).toBeVisible();
     await inbox.click();
     await expect(page).toHaveURL(/\/inbox$/);
+    // The old address forwards to the Inbox's notes.
     await page.goto('/notifications');
-    await expect(page.getByRole('heading', { level: 1, name: 'Notifications' })).toBeVisible();
-    await expect(page.getByText('3 new since you last looked.')).toBeVisible();
-    // Step 2: the rows, under Today.
-    const today = page.getByRole('region', { name: 'Today' });
-    await expect(today.getByText(/and .+ started following you\./)).toBeVisible();
-    await expect(today.getByText('commented on Chapter 1 of Clopoțelul.')).toBeVisible();
-    await expect(today.getByText('“Ce început frumos.”')).toBeVisible();
-    await expect(today.getByText('Moderation team:')).toBeVisible();
-    // Step 3: a tab narrows the list; the tabs are a radio group, Everything first, each with
-    // its count (user story 4.1). The radio itself is hidden under its label (SegmentedControl),
-    // so the check is forced, as in the other segmented controls' specs.
-    const follows = page.getByRole('radio', { name: /^Follows · \d+$/ });
-    await follows.check({ force: true });
-    await expect(follows).toBeChecked();
+    await expect(page).toHaveURL(/\/inbox\?show=notes$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Inbox' })).toBeVisible();
+    // Step 2: the rows.
+    const list = page.getByRole('list', { name: 'Notes' });
+    await expect(list.getByText(/and .+ started following you\./)).toBeVisible();
+    await expect(list.getByText('commented on Chapter 1 of Clopoțelul.')).toBeVisible();
+    await expect(list.getByText('“Ce început frumos.”')).toBeVisible();
+    await expect(list.getByText('Moderation team:')).toBeVisible();
+    // Step 3: a filter button narrows the list; each says its number (user story 4.1).
+    const filters = page.getByRole('group', { name: 'Show' });
+    await filters.getByRole('button', { name: /^Messages/ }).click();
     await expect(page.getByText('Moderation team:')).toHaveCount(0);
-    await page.getByRole('radio', { name: /^Everything · \d+$/ }).check({ force: true });
-    // Step 4: "Mark as read" clears the count and the badge.
-    await page.getByRole('button', { name: 'Mark as read' }).click();
-    await expect(page.getByText('You’re caught up.')).toBeVisible();
+    await expect(page.getByText('No messages yet.')).toBeVisible();
+    await filters.getByRole('button', { name: /^Notes/ }).click();
+    // Step 4: "Mark everything as read" clears the count on the Inbox button.
+    await page.getByRole('button', { name: 'Mark everything as read' }).click();
     await expect(inboxButton(page)).toHaveAccessibleName('Inbox');
     await expectNoDoodles(page);
-    // Step 5: "How you’re told" opens Settings › Notifications (board E11).
-    await page.getByRole('link', { name: 'Change notification settings' }).click();
+    // Step 5: Inbox settings (board E15) link to Settings › Notifications.
+    await page.getByRole('link', { name: 'Inbox settings' }).click();
+    await page.getByRole('link', { name: 'Settings › Notifications' }).click();
     await expect(page).toHaveURL(/\/settings#notifications$/);
     await page.context().close();
   });
 
-  for (const view of everyView(['/notifications'])) {
+  for (const view of everyView(['/inbox?show=notes'])) {
     test(`no serious axe issue at ${view.width} px, ${view.theme}, ${view.language}`, async ({
       browser,
     }) => {

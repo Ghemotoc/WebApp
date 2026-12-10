@@ -3,7 +3,7 @@
  * (NEWLOOK-9a; board E13: "The rules sit above the list in words, with Change opening Message
  * settings"; kit .ixrules).
  *
- * The same words as Messages' rules box (MessagesRulesNotice): the age rule everyone reads, then
+ * The words of the old Messages page's rules box: the age rule everyone reads, then
  * the reader's own setting, and Change to Settings › Messages. Drawn as the board does: the box
  * colour, 12 px corners, the i icon before the words.
  * Who shows it: InboxListColumn. What it calls: useMyMessageSettings and MessageSettingsLink.
