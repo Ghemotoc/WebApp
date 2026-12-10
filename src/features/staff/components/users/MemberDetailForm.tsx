@@ -1,7 +1,8 @@
 /**
  * MemberDetailForm: the small form under one detail's Change button in the "Member details" panel
- * (bundle ADMIN-EDIT): the new value (a text field, the bio box, or a drop-down for the country
- * and the language; nothing for the avatar, which goes back to the initials), then the reason and
+ * (bundle ADMIN-EDIT): the new value (a text field, the bio box, a drop-down for the country
+ * and the language, a date box for the date of birth, DOB-1; nothing for the avatar, which goes
+ * back to the initials), then the reason and
  * the confirm and Cancel buttons.
  *
  * Who shows it: MemberDetails. What it calls: onSave(change), which useMemberDetails sends to the
@@ -11,6 +12,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { DateTimeField } from '@/components/ui/DateTimeField';
 import { Select, type SelectOption } from '@/components/ui/Select';
 import { Textarea } from '@/components/ui/Textarea';
 import { TextInput } from '@/components/ui/TextInput';
@@ -75,6 +77,18 @@ function ValueField({
   const id = `member-detail-${detail}`;
   const label = t('users.details.newValue');
   if (detail === 'avatar') return null;
+  // The date of birth: one date box, typed fresh (the saved date is never shown to staff).
+  if (detail === 'birth_date') {
+    return (
+      <DateTimeField
+        id={id}
+        isDateOnly
+        dateLabel={t('users.details.birthDateNewValue')}
+        value={{ date: value, time: '' }}
+        onChange={(typed) => onChange(typed.date)}
+      />
+    );
+  }
   if (detail === 'bio') {
     return (
       <Textarea

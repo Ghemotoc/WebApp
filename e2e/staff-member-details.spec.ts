@@ -8,7 +8,7 @@
  * - the moderator opens an account, reads its Member details and changes the bio and the
  *   language with a reason; the row shows the new value, the audit log has the change, and the
  *   member has a required notice naming the detail and quoting the reason, never the moderator;
- * - the panel says the year of birth changes only through the age check;
+ * - the panel says the year of birth changes only through the age check, and hides the date (DOB-1);
  * - support reads the details but has no Change button.
  * The account page's axe and width checks are in user-management.spec.ts and now include the
  * panel. Test data: the failed_check persona, whose bio and language are put back afterwards.
@@ -57,8 +57,10 @@ test.describe('staff edit member details (ADMIN-EDIT)', () => {
     const panel = page.getByRole('region', { name: 'Member details' });
     await expect(panel).toBeVisible();
     await expect(
-      panel.getByText('The year of birth changes only through the age check, with proof.'),
+      panel.getByText(/The year changes only through the age check, with proof\./),
     ).toBeVisible();
+    // The date of birth row never shows the date: staff see the age group only (DOB-1).
+    await expect(panel.getByText('Hidden: staff see the age group only')).toBeVisible();
 
     // Step 1: the bio.
     await panel.getByRole('button', { name: 'Change Bio' }).click();

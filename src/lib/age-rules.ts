@@ -10,9 +10,9 @@
  *
  * Rules (Robert, 6 Nov 2026; research H1 refresh): a region with its own law (Quebec, Florida …)
  * wins over its country; a country without a row gets the strictest default, "ZZ" (13 to join,
- * a parent's consent under 16). The person counts as the younger possible age (src/lib/age.ts).
+ * a parent's consent under 16). Since DOB-1 the age is exact, from the full date of birth
+ * (src/lib/birthDate.ts), as the database's age_rule_outcome_for_age().
  */
-import { youngestPossibleAge, type CalendarDate } from './age';
 
 /** The code of the default rule, used for any country without its own row. */
 export const defaultRuleCountry = 'ZZ';
@@ -69,22 +69,14 @@ export function ruleFor(
 }
 
 /**
- * What a rule says about a year (and month) of birth.
+ * What a rule says about an exact age (DOB-1; as age_rule_outcome_for_age() in the database).
  *
  * @param rule - the rule where the person lives
- * @param birthYear - the year, or null
- * @param birthMonth - the month, or null when only the year is known
- * @param today - today's Romanian date
- * @returns the outcome; 'unknown' without a year or a rule
+ * @param age - the age in whole years, or null while the date of birth isn't complete
+ * @returns the outcome; 'unknown' without an age or a rule
  */
-export function ageRuleOutcome(
-  rule: AgeRule | undefined,
-  birthYear: number | null,
-  birthMonth: number | null,
-  today: CalendarDate,
-): AgeRuleOutcome {
-  if (rule === undefined || birthYear === null) return 'unknown';
-  const age = youngestPossibleAge(birthYear, birthMonth, today);
+export function ageRuleOutcome(rule: AgeRule | undefined, age: number | null): AgeRuleOutcome {
+  if (rule === undefined || age === null) return 'unknown';
   if (rule.signupBlockedBelow !== null && age < rule.signupBlockedBelow) return 'blocked';
   if (age < rule.minimumAge) return 'under_minimum';
   if (age < rule.parentalConsentBelow) return 'consent_needed';
@@ -100,26 +92,6 @@ export function ageRuleOutcome(
  */
 export function joiningAge(rule: AgeRule): number {
   return Math.max(rule.minimumAge, rule.signupBlockedBelow ?? 0);
-}
-
-/**
- * Whether the year leaves the age unclear at one of this rule's own ages, so the month is asked
- * too (as birth_year_needs_month_where() in the database).
- *
- * @param rule - the rule, or undefined while loading
- * @param birthYear - the year chosen
- * @param today - today's Romanian date
- * @returns true when the person turns one of the rule's ages this year
- */
-export function ruleNeedsMonth(
-  rule: AgeRule | undefined,
-  birthYear: number,
-  today: CalendarDate,
-): boolean {
-  if (rule === undefined) return false;
-  const ageThisYear = today.year - birthYear;
-  const ages = [rule.minimumAge, rule.parentalConsentBelow, rule.signupBlockedBelow];
-  return ages.includes(ageThisYear);
 }
 
 /**

@@ -20,6 +20,7 @@ import { LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { memberHomeAddressPattern } from './support/homeAddress';
 import { appPathFromEmail, waitForEmail } from './support/mailpit';
+import { fillBirthDate, bornYearsAgo } from './support/birthDate';
 
 /** The seeded invite that works (supabase/seed.sql). */
 const workingInvite = 'PERSONAS-TEST-INVITE';
@@ -39,8 +40,8 @@ async function openSignUpFrom(page: Page, country: string, path = `/join/${worki
   await page.goto(path);
 }
 
-/** Fills the sign-up form. */
-async function fillSignUp(page: Page, address: string, birthYear: string) {
+/** Fills the sign-up form, with the date of birth as YYYY-MM-DD. */
+async function fillSignUp(page: Page, address: string, birthDate: string) {
   await page.getByLabel('Email', { exact: true }).fill(address);
   // A username from the unique address (S1-E2-04): letters, digits and dots only.
   await page
@@ -48,7 +49,7 @@ async function fillSignUp(page: Page, address: string, birthYear: string) {
     .fill(address.replace(/@.*/, '').replace(/[^a-z0-9]+/g, '.'));
   await page.getByLabel('Password', { exact: true }).fill('a long and private passphrase');
   await page.getByLabel('Confirm password').fill('a long and private passphrase');
-  await page.getByRole('combobox', { name: 'Year of birth' }).selectOption(birthYear);
+  await fillBirthDate(page, birthDate);
   await page.getByRole('checkbox', { name: /I agree to the/ }).check();
 }
 
@@ -88,7 +89,7 @@ test.describe('country from the connection (S1-E2-10)', () => {
     const address = `country-ro-${Date.now()}@example.com`;
     try {
       await openSignUpFrom(page, 'RO');
-      await fillSignUp(page, address, '1990');
+      await fillSignUp(page, address, '1990-03-14');
       await page.getByRole('button', { name: 'Create account' }).click();
       await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();
       expect(
@@ -115,7 +116,7 @@ test.describe('country from the connection (S1-E2-10)', () => {
     const address = `country-gb-${Date.now()}@example.com`;
     try {
       await openSignUpFrom(page, 'GB');
-      await fillSignUp(page, address, '1990');
+      await fillSignUp(page, address, '1990-03-14');
       await page.getByRole('button', { name: 'Create account' }).click();
       await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();
       expect(
@@ -158,7 +159,7 @@ test.describe('country from the connection (S1-E2-10)', () => {
     );
     try {
       await openSignUpFrom(page, 'AU', '/sign-up');
-      await fillSignUp(page, address, String(new Date().getFullYear() - 14));
+      await fillSignUp(page, address, bornYearsAgo(14));
       await page.getByRole('button', { name: 'Create account' }).click();
       await expect(page.getByText(/isn’t open to under-16s in Australia yet/)).toBeVisible();
       expect(runSql(`select count(*) from auth.users where email = '${address}'`)).toBe('0');

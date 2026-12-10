@@ -1362,6 +1362,13 @@ const signInRoutes: RouteObject[] = [
     '/setup',
     async () => (await import('@/features/onboarding/components/OnboardingPage')).OnboardingPage,
   ),
+  // Finish account (DOB-1b, board H17): the date of birth and the email confirmation an older
+  // account still owes, asked once per log-in while the date-of-birth rules are on.
+  lazyPage(
+    '/finish-account',
+    async () =>
+      (await import('@/features/finish-account/components/FinishAccountPage')).FinishAccountPage,
+  ),
 ];
 
 /**

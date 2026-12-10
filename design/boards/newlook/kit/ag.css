@@ -2794,6 +2794,36 @@ del{text-decoration:line-through;color:var(--muted)}
 .sheet[data-theme=night] .lp .flabel{color:#ffffff}
 .sheet[data-theme=night] .lp .flabel span{color:#a1a1aa}
 .sheet[data-theme=night] .lp-chat .meta{color:#5f5266}
+/* A19 Join prompt for visitors (9 Dec 2026): three covers, the text, Join free, or join with, Log in, then Not now last */
+.jp{gap:16px}
+.jpcov{display:flex;gap:12px}
+.jpcov .cover{flex:none}
+.jplog{margin:0;text-align:center}
+.jpnot{display:flex;justify-content:center;border-top:1px solid var(--line);padding-top:8px}
+.jpcov{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.jpcov li{min-width:0}
+.jpcov a{display:block;border-radius:12px}
+.jpcov .cover{width:100%}
+.jp .jpsmall{font-size:13px;line-height:18px;min-height:24px;height:auto;padding:0 4px}
+.jp .btn.btn-text.jpsmall{font-size:12px;line-height:16px;font-weight:400;color:var(--muted);min-height:24px}
+/* Smart search (SEARCH-2, 10 Dec 2026): understood-filter chips, Did you mean, and the corrected-search line */
+.sqchips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sqchip svg{flex:none}
+.sqdym{margin:0;font:400 15px/24px Inter;color:var(--ink)}
+.sqdym a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.sqfix{display:grid;gap:4px;padding:16px;border-radius:16px;background:var(--box);border:1px solid var(--line)}
+.sqfix p{margin:0}
+/* DOB-1 (10 Dec 2026): the date of birth group, the country note and the two-part finish card */
+.dob{border:0;margin:0;padding:0;display:grid;gap:6px;min-width:0}
+.dob legend{padding:0;margin-bottom:6px}
+.dobrow{display:grid;grid-template-columns:88px minmax(0,1fr) 112px;gap:12px}
+.dobp{display:grid;gap:4px;min-width:0}
+.dobsel{justify-content:space-between}
+.dobnote{display:flex;gap:8px;align-items:flex-start}
+.dobnote svg{flex:none;margin-top:1px}
+.fstep{display:flex;gap:12px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}
+.fnum{margin:0;flex:none;width:28px;height:28px;border-radius:50%;background:var(--sel);color:var(--on-sel);display:flex;align-items:center;justify-content:center;font:600 13px/1 Inter,sans-serif}
+.fnot{display:flex;justify-content:center}
 
 /* ---------- derived at build time: one frame or box in the other theme ---------- */
 .sheet .nightframe{

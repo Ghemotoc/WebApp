@@ -23,6 +23,7 @@ import { expect, test } from './support/test';
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { signInPersona, useSessionInBrowser } from './support/personas';
+import { fillBirthDate } from './support/birthDate';
 
 /** The seeded invite that works (supabase/seed.sql). */
 const workingInvite = 'PERSONAS-TEST-INVITE';
@@ -61,7 +62,7 @@ async function fillSignUp(page: Page, address: string) {
     .fill(address.replace(/@.*/, '').replace(/[^a-z0-9]+/g, '.'));
   await page.getByLabel('Password', { exact: true }).fill('a long and private passphrase');
   await page.getByLabel('Confirm password').fill('a long and private passphrase');
-  await page.getByRole('combobox', { name: 'Year of birth' }).selectOption('1990');
+  await fillBirthDate(page, '1990-03-14');
   await page.getByRole('checkbox').check();
 }
 

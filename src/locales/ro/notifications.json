@@ -320,6 +320,7 @@
     "avatar": "avatarul",
     "country": "țara",
     "locale": "limba",
+    "birth_date": "data nașterii",
     "account": "datele"
   }
 }

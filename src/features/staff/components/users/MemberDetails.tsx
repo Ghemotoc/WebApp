@@ -2,7 +2,8 @@
  * MemberDetails: the account page's "Member details" panel (bundle ADMIN-EDIT; Robert, 28 Nov
  * 2026: "Yes, admins can edit member details"). One row per detail staff may change (username, pen
  * name, bio, avatar, country, language), each with a Change button that opens MemberDetailForm.
- * The year of birth is not here: it changes only through the age check, with proof, and the panel
+ * The date of birth row never shows the date (staff see the age group only): Change corrects the
+ * day and month (DOB-1); the year changes only through the age check, with proof, and the panel
  * says so.
  *
  * Who shows it: AccountPage. Everyone who may open the account reads the rows; the Change buttons
@@ -51,6 +52,7 @@ function rawValue(details: Details, detail: MemberDetailName): string {
 function useShownValue() {
   const { t, i18n } = useTranslation('staff');
   return (details: Details, detail: MemberDetailName): string => {
+    if (detail === 'birth_date') return t('users.details.birthDateHidden');
     if (detail === 'avatar') {
       return details.hasOwnAvatar
         ? t('users.details.avatarOwn')

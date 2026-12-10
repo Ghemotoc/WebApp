@@ -635,7 +635,8 @@
         "bio": "Bio",
         "avatar": "Avatar",
         "country": "Country",
-        "locale": "Language"
+        "locale": "Language",
+        "birth_date": "Date of birth"
       },
       "none": "None",
       "avatarOwn": "A picture or drawn avatar",
@@ -651,7 +652,8 @@
         "bio": "The bio the profile shows, at most 300 characters.",
         "avatar": "Removes the picture or drawn avatar. The profile shows the initials until the member picks a new one.",
         "country": "The country the account belongs to. Its age rule must allow the member’s age.",
-        "locale": "The language the app and emails use for the account. Only open languages are saved."
+        "locale": "The language the app and emails use for the account. Only open languages are saved.",
+        "birth_date": "Corrects the day and the month of the member’s date of birth. The year changes only through the age check, with proof. Staff never see the saved date; it stays in the audit log."
       },
       "confirm": {
         "handle": "Save username",
@@ -659,10 +661,11 @@
         "bio": "Save bio",
         "avatar": "Remove avatar",
         "country": "Save country",
-        "locale": "Save language"
+        "locale": "Save language",
+        "birth_date": "Save date of birth"
       },
       "done": "{{detail}} changed. The member has a notice with the reason.",
-      "birthYear": "The year of birth changes only through the age check, with proof.",
+      "birthYear": "Staff correct the day and the month of the date of birth here. The year changes only through the age check, with proof.",
       "failures": {
         "not_allowed": "This role can’t change member details.",
         "own_account": "Use Settings for your own account.",
@@ -678,8 +681,12 @@
         "under_country_age": "The member’s age is below that country’s rule.",
         "unknown_language": "That language isn’t open yet.",
         "refused": "That wasn’t saved. It breaks a name rule, or a field is missing.",
-        "unreachable": "We couldn’t reach our server. Check your connection and try again."
-      }
+        "unreachable": "We couldn’t reach our server. Check your connection and try again.",
+        "not_a_past_day": "Type a day in the past.",
+        "birth_year_fixed": "The year can’t change here. Only the age check changes it, with proof."
+      },
+      "birthDateHidden": "Hidden: staff see the age group only",
+      "birthDateNewValue": "Corrected date of birth"
     },
     "sections": {
       "about": "About the account",

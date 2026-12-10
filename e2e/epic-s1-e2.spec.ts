@@ -4,7 +4,7 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase with Mailpit started first).
  * It adds no feature: it walks the epic's main journeys across its March stories, in a real browser.
  * - Journey 1, an invited adult (S1-E14-01 × S1-E2-01 × S1-E2-02 × S1-E2-10 × S1-E2-04 × S1-E2-05):
- *   signs up from Romania with an invite code and a year of birth, confirms the email, chooses a
+ *   signs up from Romania with an invite code and a date of birth, confirms the email, chooses a
  *   username and pen name, logs out, logs back in through the log-in screen, sees the country "from
  *   your connection" and this device in Settings, resets the password by email and logs in with
  *   the new one.
@@ -27,6 +27,7 @@ import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessib
 import { runSql } from './support/database';
 import { forwardedHomeAddressPattern, memberHomeAddressPattern } from './support/homeAddress';
 import { appPathFromEmail, waitForEmail } from './support/mailpit';
+import { fillBirthDate } from './support/birthDate';
 
 /** Turns sign-up by invitation only on or off (off since OPEN-SIGNUP; Robert, 2 Dec 2026). */
 function setInviteOnly(isOn: boolean) {
@@ -78,7 +79,7 @@ test.describe('epic S1-E2 journeys', () => {
       await expect(page.getByText(`@epic.${stamp} is free.`)).toBeVisible();
       await page.getByLabel('Password', { exact: true }).fill(firstPassword);
       await page.getByLabel('Confirm password').fill(firstPassword);
-      await page.getByRole('combobox', { name: 'Year of birth' }).selectOption('1990');
+      await fillBirthDate(page, '1990-03-14');
       await page.getByRole('checkbox').check();
       await page.getByRole('button', { name: 'Create account' }).click();
       await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();

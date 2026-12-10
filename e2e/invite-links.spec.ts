@@ -21,6 +21,7 @@ import { expect, test } from './support/test';
 
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
+import { fillBirthDate } from './support/birthDate';
 import {
   makeTestClient,
   signInPersona,
@@ -52,7 +53,7 @@ async function signUpWith(page: Page, link: string, email: string) {
     .fill(email.replace(/@.*/, '').replace(/[^a-z0-9]+/g, '.'));
   await page.getByLabel('Password', { exact: true }).fill('a long enough passphrase');
   await page.getByLabel('Confirm password').fill('a long enough passphrase');
-  await page.getByRole('combobox', { name: 'Year of birth' }).selectOption('1990');
+  await fillBirthDate(page, '1990-03-14');
   await page.getByRole('checkbox').check();
   await page.getByRole('button', { name: 'Create account' }).click();
   await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();
@@ -219,7 +220,7 @@ test.describe('invite links (S1-E11-17)', () => {
           password: 'a long enough passphrase',
           options: {
             data: {
-              birth_year: 1990,
+              birth_date: '1990-03-14',
               invite_code: code,
               accepted_terms_version_id: termsVersion,
               accepted_privacy_version_id: privacyVersion,

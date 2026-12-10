@@ -2,7 +2,8 @@
  * Member details in the admin site: read a member's username, pen name, bio, avatar, country and
  * language, and change one of them with a reason (bundle ADMIN-EDIT; Robert, 28 Nov 2026: "Yes,
  * admins can edit member details", each change with a reason, a staff log entry and a notice to
- * the member; the year of birth only through the age check).
+ * the member; the year of birth only through the age check). DOB-1 adds the date of birth's day
+ * and month, through admin_set_birth_date() (…_dob1_birth_date.sql).
  *
  * Who calls it: hooks/useMemberDetails.ts. What it calls next: admin_member_details() and
  * admin_set_member_detail() (migration 20270205100833_adminedit1_02_member_details.sql). Both
@@ -20,6 +21,9 @@ export const memberDetailNames = [
   'avatar',
   'country',
   'locale',
+  // DOB-1: the day and month of the date of birth (the year only through the age check). The
+  // panel never shows the saved date: staff see the age group only (architecture 1.8.3).
+  'birth_date',
 ] as const;
 
 /** One detail staff may change. */
@@ -40,6 +44,8 @@ export const memberDetailFailures = [
   'unknown_country',
   'under_country_age',
   'unknown_language',
+  'not_a_past_day',
+  'birth_year_fixed',
   'refused',
   'unreachable',
 ] as const;
@@ -130,6 +136,16 @@ export async function changeMemberDetail(
   userId: string,
   change: MemberDetailChange,
 ): Promise<string | null> {
+  // The date of birth has its own function, which also keeps the year as it is (DOB-1).
+  if (change.detail === 'birth_date') {
+    const { data, error } = await client.rpc('admin_set_birth_date', {
+      target_user_id: userId,
+      new_birth_date: change.value,
+      reason_given: change.reason,
+    });
+    if (error !== null) throw new MemberDetailError(memberDetailFailureOf(error));
+    return data;
+  }
   const { data, error } = await client.rpc('admin_set_member_detail', {
     target_user_id: userId,
     detail_name: change.detail,

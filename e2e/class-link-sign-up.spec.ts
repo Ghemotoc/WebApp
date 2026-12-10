@@ -20,6 +20,7 @@ import { expect, test } from './support/test';
 
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
+import { fillBirthDate } from './support/birthDate';
 
 const className = 'Clasa a XII-a link test';
 const classSlug = 'clasa-a-xii-a-link-test';
@@ -98,7 +99,7 @@ test.describe('the class link as the invitation (IDEAS-3c)', () => {
     await page.getByRole('textbox', { name: 'Username' }).fill(`class.link.${stamp}`);
     await page.getByLabel('Password', { exact: true }).fill('a long enough passphrase');
     await page.getByLabel('Confirm password').fill('a long enough passphrase');
-    await page.getByRole('combobox', { name: 'Year of birth' }).selectOption('1990');
+    await fillBirthDate(page, '1990-03-14');
     await page.getByRole('checkbox').check();
     await page.getByRole('button', { name: 'Create account' }).click();
     await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();

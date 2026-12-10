@@ -451,5 +451,10 @@
         "likes": "Alegerile se pot schimba oricând"
       }
     }
+  },
+  "finishAccountNotice": {
+    "heading": "Finalizează contul ca să postezi",
+    "body": "Cititul rămâne deschis. Postările, comentariile, aprecierile, urmăririle și mesajele se deschid după finalizarea contului.",
+    "action": "Finalizează contul"
   }
 }
