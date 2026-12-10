@@ -718,7 +718,7 @@
     },
     "timeline": {
       "heading": "Timeline",
-      "hint": "Events and dated chapters, earliest first. A chapter gets its place from the sort value in its plan.",
+      "hint": "Events and dated chapters, earliest first. A chapter takes its place from the date and sort value in its plan.",
       "listLabel": "Events and chapters in story order",
       "event": "Event",
       "chapter": "Chapter",
@@ -727,17 +727,19 @@
         "heading": "Add an event",
         "title": "Title",
         "displayDate": "Date as it shows",
-        "displayDateHint": "For example “Spring 2055”.",
+        "displayDateHint": "Readers see it as typed.",
         "sortValue": "Sort value",
-        "sortValueHint": "A number that places it, such as 2055.3.",
+        "sortValueHint": "A number that places it. Readers never see it.",
         "description": "Description",
         "button": "Add event",
         "titleRequired": "Give the event a title.",
         "sortRequired": "Give the event a number to sort by, such as 2055.3.",
         "failed": "We couldn’t add the event. Try again in a moment.",
-        "titlePlaceholder": "The lift breaks down",
-        "displayDatePlaceholder": "Spring 2027",
-        "sortValuePlaceholder": "2027.3"
+        "titlePlaceholder": "What happens",
+        "displayDatePlaceholder": "Spring 2055",
+        "sortValuePlaceholder": "2055.3",
+        "descriptionPlaceholder": "A line or two",
+        "optional": "optional"
       },
       "edit": "Edit",
       "done": "Done",
@@ -745,7 +747,7 @@
       "delete": "Delete",
       "deleteFailed": "We couldn’t delete the event. Try again in a moment.",
       "undatedHeading": "Chapters without a date",
-      "undatedHint": "Open a chapter and fill in its in-world date and sort value to place it on the timeline.",
+      "undatedHint": "Open a chapter and fill in its date and sort value to place it here.",
       "undatedNone": "Every chapter has a place on the timeline.",
       "sortLine": "sort {{value}}",
       "sideLabel": "Add an event and undated chapters",
@@ -756,7 +758,9 @@
       "undatedNumbers_few": "Chapters {{list}}",
       "undatedNumbers_other": "Chapters {{list}}",
       "showUndated": "Show them",
-      "hideUndated": "Hide them"
+      "hideUndated": "Hide them",
+      "learnedIn": "Readers learn this in chapter {{number}}.",
+      "openInEditor": "Open in the editor"
     },
     "lanes": {
       "heading": "Point-of-view lanes",

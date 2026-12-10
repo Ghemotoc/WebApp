@@ -40,7 +40,7 @@ import { AtlasPageHeading } from './AtlasPageHeading';
 import { AtlasFrame } from './AtlasFrame';
 import { ChapterBoard } from './ChapterBoard';
 import { PovLanesView } from './PovLanesView';
-import { TimelineView } from './TimelineView';
+import { TimelineSide, TimelineView } from './TimelineView';
 
 /** The view chosen, in a section named after it ("Chapter board", "Timeline" …). */
 function StorylineBody({
@@ -70,7 +70,6 @@ function StorylineBody({
           slug={slug}
           storyline={storyline}
           labelOf={labelOf}
-          addEvent={changers.addEvent}
           saveEvent={changers.saveEvent}
           removeEvent={changers.removeEvent}
           putBackEvent={changers.putBackEvent}
@@ -82,9 +81,38 @@ function StorylineBody({
 }
 
 /**
- * Board, Timeline or Point of view (S1-E17-22) and, on the board, its hint beside the switch
- * (board E28: "Acts group the chapters in book order…"); the timeline and the lanes draw their
- * own hint under it (boards E29 and E30). Under them, on the board, where the story stands against
+ * "Add an event" and "Chapters without a date" for the Atlas's right-hand column, on the timeline
+ * only (board E29).
+ */
+function TimelineAside({ slug, storyline }: { slug: string; storyline: Storyline }) {
+  const changers = useStoryline(slug);
+  const labelOf = useChapterLabels(storyline.chapters);
+  return (
+    <TimelineSide
+      slug={slug}
+      storyline={storyline}
+      labelOf={labelOf}
+      addEvent={changers.addEvent}
+    />
+  );
+}
+
+/** The right-hand column: on the timeline once the storyline has loaded, else nothing. */
+function timelineAsideFor(
+  view: StorylineView,
+  slug: string,
+  storyline: Storyline | null | undefined,
+) {
+  if (view !== 'timeline' || !storyline) return undefined;
+  return <TimelineAside slug={slug} storyline={storyline} />;
+}
+
+/** The views whose hint sits beside the switch (boards E28 and E29); the lanes keep their own. */
+const viewsWithHintBeside: StorylineView[] = ['board', 'timeline'];
+
+/**
+ * Board, Timeline or Point of view (S1-E17-22) and, on the board and the timeline, the view's hint
+ * beside the switch (boards E28 and E29); the lanes draw their own hint under it (board E30). Under them, on the board, where the story stands against
  * the free plan's acts and the "Add act" form once the heading's button opened it.
  */
 function ViewToggle({
@@ -118,8 +146,10 @@ function ViewToggle({
           value={view}
           onChange={onChange}
         />
-        {view === 'board' && (
-          <p className="m-0 min-w-0 flex-1 type-meta text-ink-muted">{t('storyline.board.hint')}</p>
+        {viewsWithHintBeside.includes(view) && (
+          <p className="m-0 min-w-0 flex-1 type-meta text-ink-muted">
+            {t(`storyline.${view}.hint`)}
+          </p>
         )}
       </div>
       {view === 'board' && (
@@ -161,6 +191,7 @@ export function StorylinePage() {
       writeAddress={writeAddressFor(story)}
       section="storyline"
       showsChrome={userId !== null}
+      aside={timelineAsideFor(view, storySlug, storyline)}
     >
       <title>
         {storyline

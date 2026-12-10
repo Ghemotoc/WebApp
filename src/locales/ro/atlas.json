@@ -718,7 +718,7 @@
     },
     "timeline": {
       "heading": "Cronologie",
-      "hint": "Evenimentele și capitolele cu dată, de la cele mai vechi. Un capitol își ia locul după valoarea de sortare din planul lui.",
+      "hint": "Evenimentele și capitolele cu dată, de la cele mai vechi. Un capitol își ia locul după data și valoarea de sortare din planul lui.",
       "listLabel": "Evenimente și capitole în ordinea poveștii",
       "event": "Eveniment",
       "chapter": "Capitol",
@@ -727,17 +727,19 @@
         "heading": "Adaugă un eveniment",
         "title": "Titlu",
         "displayDate": "Data așa cum apare",
-        "displayDateHint": "De exemplu „Primăvara lui 2055”.",
+        "displayDateHint": "Cititorii o văd așa cum ai scris-o.",
         "sortValue": "Valoare de sortare",
-        "sortValueHint": "Un număr care îl așază, de exemplu 2055,3.",
+        "sortValueHint": "Un număr care îl așază. Cititorii nu-l văd niciodată.",
         "description": "Descriere",
         "button": "Adaugă evenimentul",
         "titleRequired": "Dă-i evenimentului un titlu.",
         "sortRequired": "Dă-i evenimentului un număr după care să fie sortat, de exemplu 2055,3.",
         "failed": "Nu am putut adăuga evenimentul. Încearcă din nou peste puțin timp.",
-        "titlePlaceholder": "Liftul se strică",
-        "displayDatePlaceholder": "Primăvara lui 2027",
-        "sortValuePlaceholder": "2027,3"
+        "titlePlaceholder": "Ce se întâmplă",
+        "displayDatePlaceholder": "Primăvara lui 2055",
+        "sortValuePlaceholder": "2055,3",
+        "descriptionPlaceholder": "Un rând sau două",
+        "optional": "opțional"
       },
       "edit": "Modifică",
       "done": "Gata",
@@ -745,7 +747,7 @@
       "delete": "Șterge",
       "deleteFailed": "Nu am putut șterge evenimentul. Încearcă din nou peste puțin timp.",
       "undatedHeading": "Capitole fără dată",
-      "undatedHint": "Deschide un capitol și completează-i data în poveste și valoarea de sortare ca să-l așezi în cronologie.",
+      "undatedHint": "Deschide un capitol și completează-i data și valoarea de sortare ca să-l așezi aici.",
       "undatedNone": "Fiecare capitol are un loc în cronologie.",
       "sortLine": "sortare {{value}}",
       "sideLabel": "Adaugă un eveniment și capitole fără dată",
@@ -756,7 +758,9 @@
       "undatedNumbers_few": "Capitolele {{list}}",
       "undatedNumbers_other": "Capitolele {{list}}",
       "showUndated": "Arată-le",
-      "hideUndated": "Ascunde-le"
+      "hideUndated": "Ascunde-le",
+      "learnedIn": "Cititorii află asta în capitolul {{number}}.",
+      "openInEditor": "Deschide în editor"
     },
     "lanes": {
       "heading": "Culoarele perspectivelor",

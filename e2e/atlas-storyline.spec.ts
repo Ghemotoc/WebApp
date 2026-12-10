@@ -399,6 +399,10 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     await expect(lines.nth(1)).toContainText('Furtuna');
     await expect(lines.nth(1)).toContainText('Told by Ana');
     await expect(lines.nth(2)).toContainText('Peace');
+    // Every row has More (board E29); a chapter's holds Open in the editor, where its plan lives.
+    await page.getByRole('button', { name: /^More for Chapter \d+: Furtuna$/ }).click();
+    await expect(page.getByRole('menuitem', { name: 'Open in the editor' })).toBeVisible();
+    await page.keyboard.press('Escape');
     // The undated chapters are counted under the list, and Show them lists them.
     const undated = page.getByRole('region', { name: 'Chapters without a date' });
     await expect(undated).toContainText(/Chapters \d+ and \d+/);
