@@ -12,7 +12,8 @@
  * It always links to moderator mail for a question that isn't an appeal (S1-E10-11).
  * The main button stays pressable; pressed with nothing typed, it says what is missing beside the
  * field and puts the focus there (design books item 9).
- * Who shows it: StatementCard (not on the staff case page). What it calls: useAppeal.
+ * Who shows it: StatementCard (not on the staff case page); the Inbox decision panel (board E17,
+ * NEWLOOK-9a) reuses AppealState and AppealForm. What it calls: useAppeal.
  */
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
@@ -32,7 +33,7 @@ import { useStatementsTranslation } from '../registerStatementsTranslations';
  *
  * @returns the notice
  */
-function AppealState({ statement }: { statement: StatementOfReasons }) {
+export function AppealState({ statement }: { statement: StatementOfReasons }) {
   const { t, i18n } = useStatementsTranslation();
   const appeal = statement.appeal;
   if (appeal === null) return null;
@@ -61,7 +62,7 @@ function AppealState({ statement }: { statement: StatementOfReasons }) {
  *
  * @returns the form
  */
-function AppealForm({
+export function AppealForm({
   statement,
   onCancel,
 }: {

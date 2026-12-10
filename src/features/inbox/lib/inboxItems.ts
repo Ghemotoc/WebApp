@@ -145,11 +145,17 @@ export function filterFromAddress(value: string | null): InboxFilter {
   return inboxFilters.find((filter) => filter === value) ?? 'everything';
 }
 
-/** What the Inbox address can carry: the filter, and one chat or one note open in the panel. */
+/**
+ * What the Inbox address can carry: the filter, one chat or one note open in the panel, Inbox
+ * settings in the panel (board E15, ?panel=settings) and the New chat dialog (board E14,
+ * ?dialog=new-chat).
+ */
 export interface InboxPlace {
   filter: InboxFilter;
   chat?: string | null;
   note?: string | null;
+  panel?: 'settings' | null;
+  dialog?: 'new-chat' | null;
 }
 
 /**
@@ -163,19 +169,23 @@ export function inboxHref(place: InboxPlace): string {
   if (place.filter !== 'everything') query.set('show', place.filter);
   if (place.chat) query.set('chat', place.chat);
   if (place.note) query.set('note', place.note);
+  if (place.panel) query.set('panel', place.panel);
+  if (place.dialog) query.set('dialog', place.dialog);
   const text = query.toString();
   return text === '' ? '/inbox' : `/inbox?${text}`;
 }
 
 /**
- * True when a note opens in the panel beside the list (board E12): a note on a chapter, which the
- * reader can answer there. Other notes (a new chapter, a follower, a decision) open their own
+ * True when a note opens in the panel beside the list: a note on a chapter, which the reader can
+ * answer there (board E12), and a decision about the reader's post, with its reasons and the way
+ * to ask for another look (board E17). Other notes (a new chapter, a follower) open their own
  * page straight away.
  *
  * @param notification - the note
- * @returns true for a note on a chapter that is still up
+ * @returns true for a note on a chapter that is still up, or a decision
  */
 export function opensInPanel(notification: AppNotification): boolean {
+  if (notification.kind === 'moderation_decision') return true;
   const isNote =
     notification.kind === 'comment_on_chapter' || notification.kind === 'comment_reply';
   return (

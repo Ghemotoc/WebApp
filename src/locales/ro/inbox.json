@@ -60,5 +60,31 @@
     "missing": "Scrie mai întâi un răspuns.",
     "sent": "Răspunsul a fost publicat în notele capitolului.",
     "failed": "Răspunsul nu a putut fi publicat. Încearcă din nou peste puțin timp."
+  },
+  "decision": {
+    "titles": {
+      "comment": "Decizie despre un comentariu",
+      "story": "Decizie despre o poveste",
+      "chapter": "Decizie despre un capitol",
+      "forum_post": "Decizie despre o postare",
+      "forum_thread": "Decizie despre un fir de discuție",
+      "message": "Decizie despre un mesaj",
+      "profile": "Decizie despre profil",
+      "picture": "Decizie despre o imagine",
+      "other": "Decizie despre o postare",
+      "account": "Decizie despre cont"
+    },
+    "from": "De la echipa de moderare · se trimite mereu",
+    "on": "Despre",
+    "decision": "Decizie",
+    "why": "De ce",
+    "decidedBy": "Decisă de",
+    "byPerson": "O persoană din echipă, {{date}}",
+    "wrong": "Crezi că e o greșeală?",
+    "howToAsk": "Cere în cel mult 6 luni. Un alt moderator verifică din nou.",
+    "ask": "Cere o nouă verificare",
+    "history": "Rapoarte și decizii",
+    "notFound": "Detaliile acestei decizii sunt în",
+    "loadFailed": "Decizia nu s-a putut încărca aici. O găsești și în"
   }
 }
