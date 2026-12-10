@@ -177,7 +177,7 @@ function SeriesLineItem({ slug }: { slug: string }) {
         to={link.address}
         className="flex min-h-11 items-center gap-3 rounded-field px-3 type-body font-semibold whitespace-nowrap text-ink-heading no-underline hover:bg-tint"
       >
-        <ActionIcon name="books" />
+        <ActionIcon name="folder" />
         <span className="sr-only">{t('series.atlas.eyebrow')}: </span>
         {link.name}
       </Link>
