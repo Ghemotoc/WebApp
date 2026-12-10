@@ -12,7 +12,7 @@
  * Board values (design/boards/Main.dc.html): #26142E background, #FBF7EC text, 260 px wide.
  * Where it opens: under the row that holds the button, from the row's left edge; that row needs
  * the class `relative`.
- * Who uses it: YearOfBirthField and MonthOfBirthField (src/features/auth/components/) and
+ * Who uses it: DateOfBirthField (src/features/auth/components/) and
  * PictureRulesNote (src/features/pictures/components/), on every picture upload, and FactTip
  * (the 24 px "i" after a short fact, canvas Version 41).
  */

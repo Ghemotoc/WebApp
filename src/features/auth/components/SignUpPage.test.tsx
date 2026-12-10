@@ -93,6 +93,24 @@ function openSignUp(path: string) {
   return renderWithProviders(<RouterProvider router={router} />, 'en');
 }
 
+/**
+ * Types a date of birth into the Day, Month and Year boxes (DOB-1).
+ *
+ * @param day - the day, as typed
+ * @param month - the month number, '1' to '12' ('' leaves the drop-down unchosen)
+ * @param year - the year, as typed
+ */
+function typeBirthDate(day: string, month: string, year: string) {
+  fireEvent.change(screen.getByLabelText('Day'), { target: { value: day } });
+  fireEvent.change(screen.getByLabelText('Month'), { target: { value: month } });
+  fireEvent.change(screen.getByLabelText('Year'), { target: { value: year } });
+}
+
+/** A 1 January that makes the person this old today (their birthday has passed this year). */
+function bornYearsAgo(years: number) {
+  typeBirthDate('1', '1', String(new Date().getFullYear() - years));
+}
+
 /** Fills the whole form correctly. */
 function fillForm() {
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'new.writer@example.com' } });
@@ -102,7 +120,7 @@ function fillForm() {
     target: { value: 'a long passphrase' },
   });
   fireEvent.change(screen.getByLabelText('Country you live in'), { target: { value: 'RO' } });
-  fireEvent.change(screen.getByLabelText('Year of birth'), { target: { value: '1990' } });
+  typeBirthDate('14', '3', '1990');
   fireEvent.click(screen.getByRole('checkbox'));
 }
 
@@ -155,7 +173,7 @@ describe('SignUpPage while the test is invite only', () => {
     expect(screen.getByLabelText('Username')).toBeInTheDocument();
     expect(screen.getByLabelText('Password')).toBeInTheDocument();
     expect(screen.getByLabelText('Confirm password')).toBeInTheDocument();
-    expect(screen.getByLabelText('Year of birth')).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: /Date of birth/ })).toBeInTheDocument();
     expect(screen.getByRole('checkbox')).not.toBeChecked();
     expect(screen.queryByLabelText(/pen name/i)).not.toBeInTheDocument();
   });
@@ -203,7 +221,7 @@ describe('the sign-up form', () => {
     expect(signUp).not.toHaveBeenCalled();
   });
 
-  it('sends the invite, the year, the legal versions shown and the language, then says to check the email', async () => {
+  it('sends the invite, the date of birth, the legal versions shown and the language, then says to check the email', async () => {
     openSignUp('/join/GOOD');
     fillForm();
     fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
@@ -219,8 +237,16 @@ describe('the sign-up form', () => {
       country: null,
       ageRules,
       isWaitlistOn: false,
+      ageCheckCountries: [],
+      isAgeCheckLive: false,
     });
-    expect(vi.mocked(signUp).mock.calls[0]?.[1]).toMatchObject({ country: 'RO', legalRegion: '' });
+    expect(vi.mocked(signUp).mock.calls[0]?.[1]).toMatchObject({
+      country: 'RO',
+      legalRegion: '',
+      birthDay: '14',
+      birthMonth: '3',
+      birthYear: '1990',
+    });
     expect(await screen.findByText(/We sent a link to new.writer@example.com/)).toBeInTheDocument();
   });
 
@@ -258,32 +284,62 @@ describe('the sign-up form', () => {
   });
 });
 
-describe('the year of birth (S1-E2-02)', () => {
+describe('the date of birth (DOB-1)', () => {
   beforeEach(() => inviteAnswer('valid'));
 
-  /** A year that makes the person this old by year this year. */
-  const yearsAgo = (years: number) => String(new Date().getFullYear() - years);
+  /** The flags once minors may join (adults_only off), with the date rules on or off. */
+  function minorsFlags(areDateRulesOn: boolean) {
+    vi.mocked(useFeatureFlags).mockReturnValue({
+      isOn: (key: string) =>
+        key === 'invite_only' || (areDateRulesOn && key === 'date_of_birth_rules'),
+      isLoaded: true,
+      hasFailed: false,
+    });
+  }
 
-  it('asks for the month only when the year leaves the age unclear at 13 or 16', () => {
+  it('asks for Day, Month and Year in one labelled group, the same for every age', () => {
     openSignUp('/join/GOOD');
-    fireEvent.change(screen.getByLabelText('Year of birth'), { target: { value: yearsAgo(16) } });
-    expect(screen.getByLabelText('Month of birth')).toBeInTheDocument();
-    fireEvent.change(screen.getByLabelText('Year of birth'), { target: { value: yearsAgo(30) } });
-    expect(screen.queryByLabelText('Month of birth')).not.toBeInTheDocument();
+    const group = screen.getByRole('group', { name: /Date of birth/ });
+    expect(group).toContainElement(screen.getByLabelText('Day'));
+    expect(group).toContainElement(screen.getByLabelText('Month'));
+    expect(group).toContainElement(screen.getByLabelText('Year'));
+    expect(screen.getByText('A false date of birth closes the account.')).toBeInTheDocument();
   });
 
-  it('explains why in a tooltip, without promising an age check while the test is adults only', () => {
+  it('explains why in the "i", linked to each part of the date', () => {
     openSignUp('/join/GOOD');
-    expect(screen.getByLabelText('Year of birth')).toHaveAccessibleDescription(
-      'We ask for the year, and sometimes the month, to pick the right safety settings.',
+    expect(screen.getByLabelText('Day')).toHaveAccessibleDescription(
+      'Sets which stories show. Nobody else sees it.',
     );
-    expect(screen.queryByText('A quick age check comes next.')).not.toBeInTheDocument();
+  });
+
+  it('says beside the group when a part is missing, and sends nothing', async () => {
+    openSignUp('/join/GOOD');
+    fillForm();
+    typeBirthDate('14', '', '1990');
+    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    expect(
+      await screen.findByText('Fill in the day, the month and the year of birth.'),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText('Day')).toHaveAttribute('aria-invalid', 'true');
+    expect(signUp).not.toHaveBeenCalled();
+  });
+
+  it('refuses 30 February beside the group, and sends nothing', async () => {
+    openSignUp('/join/GOOD');
+    fillForm();
+    typeBirthDate('30', '2', '1990');
+    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    expect(
+      await screen.findByText(/This date doesn’t exist or is in the future/),
+    ).toBeInTheDocument();
+    expect(signUp).not.toHaveBeenCalled();
   });
 
   it('refuses an under-13, keeps nothing and sends nothing', async () => {
     openSignUp('/join/GOOD');
     fillForm();
-    fireEvent.change(screen.getByLabelText('Year of birth'), { target: { value: yearsAgo(10) } });
+    bornYearsAgo(10);
     expect(screen.getByRole('alert')).toHaveTextContent(
       'Sorry, you can’t create an account right now.',
     );
@@ -297,23 +353,49 @@ describe('the year of birth (S1-E2-02)', () => {
     expect(signUp).not.toHaveBeenCalled();
   });
 
-  it('while the test is adults only, refuses a 15-year-old kindly and sends nothing', async () => {
+  it('while the test is adults only, refuses a 17-year-old kindly and sends nothing', async () => {
     openSignUp('/join/GOOD');
     fillForm();
-    fireEvent.change(screen.getByLabelText('Year of birth'), { target: { value: yearsAgo(17) } });
+    bornYearsAgo(17);
     fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
     expect(
       await screen.findByText(/This early test is for invited adults only/),
     ).toBeInTheDocument();
     expect(signUp).not.toHaveBeenCalled();
   });
+
+  it('once minors may join, says a parent or guardian approves next below the consent age', () => {
+    minorsFlags(false);
+    openSignUp('/join/GOOD');
+    fillForm();
+    bornYearsAgo(14);
+    expect(screen.getByText('Under 16: a parent or guardian approves next.')).toBeInTheDocument();
+    bornYearsAgo(30);
+    expect(
+      screen.queryByText('Under 16: a parent or guardian approves next.'),
+    ).not.toBeInTheDocument();
+  });
+
+  it('with the date rules on, closes joining from the UK until the age check is live', async () => {
+    minorsFlags(true);
+    openSignUp('/join/GOOD');
+    fillForm();
+    fireEvent.change(screen.getByLabelText('Country you live in'), { target: { value: 'GB' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    expect(
+      await screen.findByRole('heading', { name: 'Joining from the UK opens soon' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Nothing typed was kept')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Read classics' })).toHaveAttribute(
+      'href',
+      '/classics',
+    );
+    expect(signUp).not.toHaveBeenCalled();
+  });
 });
 
 describe('the country you live in (MARKETS-1)', () => {
   beforeEach(() => inviteAnswer('valid'));
-
-  /** A year that makes the person this old by year this year. */
-  const yearsAgo = (years: number) => String(new Date().getFullYear() - years);
 
   it('asks for the country and sends nothing without one', async () => {
     openSignUp('/join/GOOD');
@@ -324,14 +406,12 @@ describe('the country you live in (MARKETS-1)', () => {
     expect(signUp).not.toHaveBeenCalled();
   });
 
-  it('asks for the province only where one has its own ages, and the month at Quebec’s 14', () => {
+  it('asks for the province only where one has its own ages', () => {
     openSignUp('/join/GOOD');
     fireEvent.change(screen.getByLabelText('Country you live in'), { target: { value: 'RO' } });
     expect(screen.queryByLabelText('Province or state')).not.toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Country you live in'), { target: { value: 'CA' } });
-    fireEvent.change(screen.getByLabelText('Province or state'), { target: { value: 'QC' } });
-    fireEvent.change(screen.getByLabelText('Year of birth'), { target: { value: yearsAgo(14) } });
-    expect(screen.getByLabelText('Month of birth')).toBeInTheDocument();
+    expect(screen.getByLabelText('Province or state')).toBeInTheDocument();
   });
 
   it('once minors may join, refuses a 14-year-old in Australia by name and sends nothing', async () => {
@@ -343,7 +423,7 @@ describe('the country you live in (MARKETS-1)', () => {
     openSignUp('/join/GOOD');
     fillForm();
     fireEvent.change(screen.getByLabelText('Country you live in'), { target: { value: 'AU' } });
-    fireEvent.change(screen.getByLabelText('Year of birth'), { target: { value: yearsAgo(15) } });
+    bornYearsAgo(15);
     fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
     expect(await screen.findByText(/isn’t open to under-16s in Australia yet/)).toBeInTheDocument();
     expect(signUp).not.toHaveBeenCalled();
@@ -371,7 +451,7 @@ describe('SignUpPage with the waiting list (WAITLIST-1)', () => {
       target: { value: 'a long passphrase' },
     });
     fireEvent.change(screen.getByLabelText('Country you live in'), { target: { value: 'RO' } });
-    fireEvent.change(screen.getByLabelText('Year of birth'), { target: { value: '1990' } });
+    typeBirthDate('14', '3', '1990');
     fireEvent.click(screen.getByRole('checkbox', { name: /I agree to the/ }));
   }
 

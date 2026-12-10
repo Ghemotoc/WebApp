@@ -30,7 +30,6 @@ interface SignUpCardFlowProps {
   form: ReturnType<typeof useSignUpForm>;
   context: SignUpContext | null;
   legalFailed: boolean;
-  includesAgeCheck: boolean;
 }
 
 /**
@@ -55,11 +54,7 @@ export function SignUpCardFlow(props: SignUpCardFlowProps) {
         <Notice tone="info">{t('invite.notNeeded')}</Notice>
       )}
       {props.legalFailed && <Notice tone="error">{t('signUp.errors.legalNotLoaded')}</Notice>}
-      <SignUpCardBody
-        form={form}
-        context={props.context}
-        includesAgeCheck={props.includesAgeCheck}
-      />
+      <SignUpCardBody form={form} context={props.context} />
     </>
   );
 }

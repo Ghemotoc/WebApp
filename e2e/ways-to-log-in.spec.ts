@@ -28,6 +28,7 @@ import { checkScreen, everyView } from './support/accessibility';
 import { runSql } from './support/database';
 import { makeTestClient, signInPersona, useSessionInBrowser } from './support/personas';
 import { createTestAccount, removeTestAccount } from './support/testAccounts';
+import { fillBirthDate } from './support/birthDate';
 
 /** A number unique to this run, so its accounts never meet an earlier run's. */
 const stamp = Date.now() % 100_000_000;
@@ -74,7 +75,7 @@ function createGoogleAccount(name: string): string {
 /**
  * The answers the sign-up form keeps while the person is at Google, in English, with the invite.
  *
- * @param birthYear - the year of birth
+ * @param birthYear - the year of birth (the form sends 1 January of it as the date, DOB-1)
  * @param handle - the username
  * @returns the JSON text
  */
@@ -85,8 +86,7 @@ function keptAnswers(birthYear: number, handle: string): string {
       where documents.slug = '${slug}' and versions.language = 'en' and versions.published_at <= now()
       order by versions.published_at desc limit 1`);
   return JSON.stringify({
-    birth_year: String(birthYear),
-    birth_month: null,
+    birth_date: `${birthYear}-01-01`,
     invite_code: workingInvite,
     accepted_terms_version_id: versionOf('terms'),
     accepted_privacy_version_id: versionOf('privacy'),
@@ -184,17 +184,19 @@ test.describe('ways to log in', () => {
 
     // Nothing filled in: the form says what is missing and stays here.
     await page.getByRole('button', { name: 'Continue with Google' }).click();
-    await expect(page.getByText('Choose a year of birth.', { exact: false })).toBeVisible();
+    await expect(
+      page.getByText('Fill in the day, the month and the year of birth.', { exact: false }),
+    ).toBeVisible();
     expect(new URL(page.url()).pathname).toBe(`/join/${workingInvite}`);
 
-    // The year, username and terms are enough: no email or password.
+    // The date of birth, username and terms are enough: no email or password.
     let providerAddress: URL | null = null;
     await page.route('**/auth/v1/authorize**', async (route) => {
       providerAddress = new URL(route.request().url());
       await route.fulfill({ status: 200, contentType: 'text/html', body: '<p>Google</p>' });
     });
     await page.getByRole('textbox', { name: 'Username' }).fill(`social_form_${stamp}`);
-    await page.getByRole('combobox', { name: 'Year of birth' }).selectOption('1990');
+    await fillBirthDate(page, '1990-03-14');
     await page.getByRole('checkbox').check();
     await page.getByRole('button', { name: 'Continue with Google' }).click();
     await expect(page.getByText('Google', { exact: true })).toBeVisible();
@@ -207,7 +209,7 @@ test.describe('ways to log in', () => {
     const kept = await page.evaluate(() => window.sessionStorage.getItem('social-sign-up-answers'));
     expect(JSON.parse(kept ?? '{}')).toMatchObject({
       handle: `social_form_${stamp}`,
-      birth_year: '1990',
+      birth_date: '1990-03-14',
     });
   });
 

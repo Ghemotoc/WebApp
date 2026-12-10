@@ -7,18 +7,17 @@ Who is signed in, signing up, confirming the email, logging in and out, and pass
 Sign-up (S1-E2-01):
 
 - `components/SignUpPage.tsx`: `/sign-up` and `/join/<code>` (board 2.1): the hero and the card. While `invite_only` is on and there is no working invite, the card shows `InviteGate` (off since OPEN-SIGNUP, Robert, 2 Dec 2026: a code is optional, a working one is still used and a dead one is dropped with a note); once sent, `CheckYourEmail`; otherwise the steps and `SignUpForm`. `hooks/useInviteGateForm.ts` keeps the gate's code field: an empty code gets its own error, and after a code that didn't work the field keeps it, takes the focus and shows why (S1-E2-QA).
-- `components/SignUpForm.tsx` with `PasswordFields`, `YearOfBirthField` and `TermsCheckbox`; `hooks/useSignUpForm.ts` holds the answers and runs the checks.
+- `components/SignUpForm.tsx` with `PasswordFields`, `DateOfBirthField` and `TermsCheckbox`; `hooks/useSignUpForm.ts` holds the answers and runs the checks.
 - `components/ConfirmEmailPage.tsx`: `/auth/confirm`, where the confirmation and log-in emails land, drawn in the shared glass `AuthCard` (bundle G6); a used link offers "Sign up again".
 - `components/AccountLinks.tsx`: the top bar's "Join for free" while signed out.
-- `api/signUp.ts` (Supabase Auth), `api/invites.ts` (`check_invite()`), `lib/passwordLeak.ts` (the leaked-password check, ADR 0003), `lib/birthYears.ts`.
+- `api/signUp.ts` (Supabase Auth), `api/invites.ts` (`check_invite()`), `lib/passwordLeak.ts` (the leaked-password check, ADR 0003), `lib/monthNames.ts`.
 - The database side is one trigger (ADR 0002); see `supabase/README.md`, "Sign-up".
 
 Year of birth (S1-E2-02):
 
-- `components/BirthFields.tsx`: the year, the month only when the year leaves the age unclear at 13 or 16, and the inline "Sorry, you can't create an account right now." alert.
-- `components/YearOfBirthField.tsx`, `components/MonthOfBirthField.tsx`: the drop-downs, each with the shared `InfoTooltip` explaining why.
+- `components/DateOfBirthField.tsx` (DOB-1, boards H01d, H01e, H17): the full date of birth as Day, Month and Year boxes with the 24 px "i" ("Sets which stories show") and the "false date closes the account" line; `components/SignUpBirthDate.tsx` adds the sign-up's own lines (the parent step, the age check) and the inline "Sorry, you can't create an account right now." alert.
 - `components/AgeRefusal.tsx`: the full refusal (under 13, or under 18 while `adults_only` is on); the answers are cleared and nothing is sent.
-- The rules are in `src/lib/age.ts`, and the database applies the same ones (`sign_up_age_outcome()`).
+- The rules are in `src/lib/birthDate.ts` (DOB-1: the exact age from the full date of birth), and the database applies the same ones (`sign_up_birth_date()`, `sign_up_age_outcome_for_age()`).
 
 Logging in (S1-E2-05):
 
@@ -31,7 +30,7 @@ Logging in (S1-E2-05):
 Country from the connection (S1-E2-10):
 
 - `hooks/useSignUpMarket.ts` with `api/signupContext.ts`: the country and its signed token from `/api/signup-context` (`functions/api/signup-context.ts`, `server/signup-context.ts`). Every country may sign up (Robert, 30 Nov 2026; MARKETS-3), so there is no "not open" page.
-- `components/AgeRefusal.tsx` also refuses someone under their country's minimum age (16 in Australia, Q19); `src/lib/age.ts` has `isUnderMarketAge()`.
+- `components/AgeRefusal.tsx` also refuses someone under their country's minimum age (16 in Australia, Q19); `src/lib/age-rules.ts` has `ageRuleOutcome()`, which takes the exact age.
 - `components/SignUpCardFlow.tsx`: the changing part of the sign-up card (invite gate or form).
 
 Google, Apple, Microsoft and passkeys (S1-E2-09), behind the `social_login` and `passkey_login` flags:

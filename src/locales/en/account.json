@@ -451,5 +451,10 @@
         "likes": "Picks can change any time"
       }
     }
+  },
+  "finishAccountNotice": {
+    "heading": "Finish the account to post",
+    "body": "Reading stays open. Posting, comments, likes, follows and messages open once the account is finished.",
+    "action": "Finish the account"
   }
 }

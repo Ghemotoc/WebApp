@@ -29,6 +29,7 @@ import { useLegalVersions } from '@/features/legal/hooks/useLegalVersions';
 import { chooseLegalVersion } from '@/features/legal/lib/chooseLegalVersion';
 
 import type { SignUpContext } from '../api/signUp';
+import { useAgeCheckCountries } from '../hooks/useAgeCheckCountries';
 import { useAgeRules } from '../hooks/useAgeRules';
 import { useInviteAndMarket } from '../hooks/useInviteAndMarket';
 import type { useInviteCheck } from '../hooks/useInviteCheck';
@@ -61,6 +62,8 @@ function useSignUpContext(
   const { i18n } = useTranslation();
   // The age rules by country (MARKETS-1); if they can't be read, the database still applies them.
   const ageRules = useAgeRules();
+  // The age-check countries (DOB-1): closed until the check runs, then told it follows.
+  const ageCheck = useAgeCheckCountries();
   const terms = useLegalVersions('terms');
   const privacy = useLegalVersions('privacy');
   const termsVersion = chooseLegalVersion(terms.data ?? [], i18n.language).current;
@@ -79,6 +82,7 @@ function useSignUpContext(
       country: market.country,
       ageRules: ageRules.data ?? [],
       isWaitlistOn,
+      ...ageCheck,
     },
     legalFailed: false,
   };
@@ -179,7 +183,6 @@ export function SignUpPage() {
             form={form}
             context={context}
             legalFailed={legalFailed}
-            includesAgeCheck={!isAdultsOnly}
           />
           {/* "Already have an account? Log in" (S1-E2-05). */}
           <p className="m-0 type-body text-ink-muted">

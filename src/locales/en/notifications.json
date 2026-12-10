@@ -320,6 +320,7 @@
     "avatar": "avatar",
     "country": "country",
     "locale": "language",
+    "birth_date": "date of birth",
     "account": "details"
   }
 }

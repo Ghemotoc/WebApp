@@ -3,7 +3,7 @@
  *
  * Fields (S1-E2-01 criterion 1): email; a password typed twice, or "Email me a log-in link
  * instead"; the country the person lives in (MARKETS-1, SignUpCountryField, starting on the country of
- * the connection); year of birth, and the month only when needed (S1-E2-02, BirthFields); and
+ * the connection); the full date of birth (DOB-1, SignUpBirthDate, boards H01d and H01e); and
  * acceptance of the current terms with consent to the privacy notice.
  * The username sits under the email, with the same live "is it free?" check as setup (Robert,
  * 25 Oct 2026: chosen with the password, so the account has a name from the start); the pen name
@@ -27,8 +27,8 @@ import type { HandleOutcome } from '@/features/account/lib/nameRules';
 import type { SignUpFailure } from '../api/signUp';
 import type { useSignUpForm } from '../hooks/useSignUpForm';
 
-import { BirthFields } from './BirthFields';
 import { PasswordFields } from './PasswordFields';
+import { SignUpBirthDate } from './SignUpBirthDate';
 import { SignUpEmailField } from './SignUpEmailField';
 import { SignUpCountryField } from './SignUpCountryField';
 import { SocialSignUp } from './SocialSignUp';
@@ -49,8 +49,10 @@ const failureMessages: Record<SignUpFailure, string> = {
 /** What the form needs: the state from useSignUpForm. */
 interface SignUpFormProps {
   form: ReturnType<typeof useSignUpForm>;
-  /** True while sign-up is followed by the age check; false in March (adults_only on). */
-  includesAgeCheck: boolean;
+  /** The age-check countries (DOB-1), empty until date_of_birth_rules is on. */
+  ageCheckCountries: readonly string[];
+  /** The didit_live flag. */
+  isAgeCheckLive: boolean;
 }
 
 /**
@@ -58,7 +60,7 @@ interface SignUpFormProps {
  *
  * @returns the form with its fields, the failure message and the submit button
  */
-export function SignUpForm({ form, includesAgeCheck }: SignUpFormProps) {
+export function SignUpForm({ form, ageCheckCountries, isAgeCheckLive }: SignUpFormProps) {
   const { t } = useAuthTranslation();
   const { answers, setField, problems } = form;
   // Off in March: the buttons appear only once the providers are set up (S1-E2-09).
@@ -97,9 +99,13 @@ export function SignUpForm({ form, includesAgeCheck }: SignUpFormProps) {
         onPasswordChange={(value) => setField('password', value)}
         onConfirmChange={(value) => setField('confirmPassword', value)}
       />
-      {/* The country before the year: its law can make the month matter (MARKETS-1). */}
+      {/* The country before the date: its law sets the parent step and the age check (MARKETS-1). */}
       <SignUpCountryField form={form} />
-      <BirthFields form={form} includesAgeCheck={includesAgeCheck} />
+      <SignUpBirthDate
+        form={form}
+        ageCheckCountries={ageCheckCountries}
+        isAgeCheckLive={isAgeCheckLive}
+      />
       {form.joinsWaitlist && <WaitlistFields form={form} />}
       <TermsCheckbox
         isChecked={answers.acceptsTerms}
