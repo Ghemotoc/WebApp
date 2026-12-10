@@ -7,7 +7,7 @@
  *   (name, grade, school; board G07, BOOKS-8b), which names what is missing, and lands in a
  *   private class with its first code; "How a class space starts" is in the class settings
  *   (criterion 1);
- * - a student types the teacher's code on Forums › Join a class and is shown the class
+ * - a student types the teacher's code on Spaces › Join a class and is shown the class
  *   (criterion 5);
  * - the teacher sees who is waiting to read and why, never their age (criterion 5);
  * - the class has a lock date at the end of the school year; "Lock the space now" stops posting
@@ -135,7 +135,8 @@ test.describe('class tools (CLASSES-b, S1-E8-11)', () => {
   });
 
   test('a student types the code on Join a class', async ({ browser }) => {
-    const page = await openAs(browser, 'pending_check', '/forums');
+    // Since NEWLOOK-9b "Join a class" sits on the Spaces page (board F06), not in Together's box.
+    const page = await openAs(browser, 'pending_check', '/spaces');
     await page.getByRole('link', { name: 'Join a class' }).click();
     await expect(page).toHaveURL(/\/class$/);
     await page.getByRole('button', { name: 'Find the class' }).click();

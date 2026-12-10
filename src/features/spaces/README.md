@@ -18,7 +18,7 @@ Each space owns one hidden forum, so its threads reuse the forums feature (`Thre
   `lib/pictureOutcome.ts`: what the logo and banner upload fields say after an upload.
 - `components/SpacesPage.tsx` (`/spaces`) with a `SpaceCard` per space (G8b), each starting with
   a 64 px `SpaceTile` (the logo or the colour, CALM-9 F06); `SpacesCard` on the forum index with
-  a `SpaceCoverCard` per space (CALM-9 F01).
+  a 40 px `SpaceTile` row per space (board F01, NEWLOOK-9b).
 - `components/SpacePage.tsx` (`/spaces/:spaceSlug`): `SpaceBreadcrumb`, `SpaceHeaderCard`
   (`SpaceBannerBand`, `SpaceLogo`, `SpaceFacts`, `SpaceJoinActions`, Report: everything on the
   banner, in the colour that reads on it; G8b), the forums' `ThreadList`,

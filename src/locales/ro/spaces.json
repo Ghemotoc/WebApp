@@ -814,5 +814,9 @@
     "title": "Școala",
     "save": "Salvează școala",
     "saved": "Salvat."
+  },
+  "mini": {
+    "membersOnly": "postează doar membrii",
+    "anyonePosts": "oricine poate posta"
   }
 }

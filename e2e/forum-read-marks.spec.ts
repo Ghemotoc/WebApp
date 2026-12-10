@@ -104,7 +104,7 @@ test.describe('read and unread in the forums (FORUMS-1d, S1-E8-04)', () => {
     await writer.context().close();
 
     const page = await openAs(browser, 'teacher', '/forums');
-    await expect(forumRow(page).getByText('New posts since the last visit')).toBeAttached();
+    await expect(forumRow(page).getByText('New posts', { exact: true })).toBeVisible();
     const newForYou = page.getByRole('region', { name: 'New for you' });
     await expect(newForYou.getByRole('link', { name: new RegExp(threadTitle) })).toHaveAttribute(
       'href',
@@ -147,7 +147,7 @@ test.describe('read and unread in the forums (FORUMS-1d, S1-E8-04)', () => {
 
     addReply('Fifth post.');
     await page.goto('/forums');
-    await expect(forumRow(page).getByText('New posts since the last visit')).toBeAttached();
+    await expect(forumRow(page).getByText('New posts', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Mark all as read', exact: true }).click();
     await expect(forumRow(page).getByText('No new posts')).toBeAttached();
     await expect(
@@ -160,6 +160,7 @@ test.describe('read and unread in the forums (FORUMS-1d, S1-E8-04)', () => {
     const page = await openAs(browser, null, '/forums');
     await expect(forumRow(page)).toBeVisible();
     await expect(page.getByText('New posts since the last visit')).toHaveCount(0);
+    await expect(page.getByText('New posts', { exact: true })).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Mark (all )?as read/ })).toHaveCount(0);
     await expect(page.getByRole('region', { name: 'New for you' })).toHaveCount(0);
     await page.context().close();
