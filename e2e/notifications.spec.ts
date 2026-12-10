@@ -106,7 +106,7 @@ test.describe('in-app notifications (S1-E7-01)', () => {
     const name = (await inbox.getAttribute('aria-label')) ?? '';
     const count = Number(/(\d+) new/.exec(name)?.[1] ?? '0');
     const badge = inbox.locator('[data-count-badge]');
-    await expect(badge).toHaveText(count > 9 ? '9+' : String(count));
+    await expect(badge).toHaveAttribute('data-glyph', count > 9 ? '9+' : String(count));
     await expect(badge).toHaveAttribute('aria-hidden', 'true');
     await expect(badge).toHaveCSS('background-color', 'rgb(186, 22, 80)');
     await expect(badge).toHaveCSS('color', 'rgb(255, 255, 255)');
