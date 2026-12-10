@@ -212,6 +212,13 @@
   /* Lines. control-border reaches 3:1 for form fields and chips (WCAG 2.2, 1.4.11). */
   --border: #e4dcd3;
   --hairline: #e4dcd3;
+  /* Loading placeholders (skeleton screens; Robert, 10 Dec 2026, 19:16 UTC): grey blocks in the
+     shape of the page while it loads, Isabelline on the white page, a deeper shade inside a box so
+     they still show there, and the soft light band that sweeps across them. index.html's start-up
+     placeholder repeats the first and the last of these (scripts/boot-placeholder.test.ts). */
+  --skeleton: #f4f0ec;
+  --skeleton-on-box: #e4dcd3;
+  --skeleton-shine: rgb(255 255 255 / 0.7);
   /* #725F88 since CALM-1b (canvas v38): a firmer edge on fields and chips. */
   --control-border: #6f5a78;
   /* A pressed quiet button (Following) by day takes the main button's fill and text (canvas v38;
@@ -480,6 +487,10 @@
   /* Lines are solid greys; field and chip edges stay at 3:1 or more (WCAG 2.2, 1.4.11). */
   --border: #2a2a2f;
   --hairline: #2a2a2f;
+  /* Loading placeholders at night: #232327 blocks on the black page, a lighter grey in a box. */
+  --skeleton: #232327;
+  --skeleton-on-box: #2a2a2f;
+  --skeleton-shine: rgb(255 255 255 / 0.06);
   /* #8E8E96 since NIGHT-2: 5.7:1 on a box. */
   --control-border: #6b6b75;
   /* A pressed quiet button (Following) at night: a near-white fill with dark text, because a
@@ -1599,6 +1610,8 @@
   --color-field: var(--field);
   /* A card inside a box: white by day, #232327 at night (kit --box-in; NEWLOOK-5a). */
   --color-surface-inner: var(--surface-box-inner);
+  /* Loading placeholders (skeleton screens): bg-skeleton; the .skeleton class adds the sweep. */
+  --color-skeleton: var(--skeleton);
   --color-accent: var(--accent);
   /* The thread (the simplified design, CALM-1): bg-thread for the 2px progress and current lines. */
   --color-thread: var(--thread);

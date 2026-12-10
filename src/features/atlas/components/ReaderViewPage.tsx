@@ -15,6 +15,7 @@ import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Notice } from '@/components/ui/Notice';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import { usePlanPreview } from '../hooks/usePlanPreview';
 import { usePlanVisibility } from '../hooks/usePlanVisibility';
@@ -73,7 +74,7 @@ export function ReaderViewPage() {
   const story = stories.find((candidate) => candidate.slug === storySlug);
   const storyTitle = story?.title ?? '';
 
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder />;
   return (
     <AtlasFrame
       slug={storySlug}

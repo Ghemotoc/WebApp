@@ -17,6 +17,7 @@
  */
 import { Link, useParams } from 'react-router';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { MetaLine } from '@/components/ui/MetaLine';
@@ -128,7 +129,7 @@ function KnownAddressPage({ listId }: { listId: string }) {
   // The owner's own places draw the reading threads and "Chapter 14 of 15" (my_library()).
   const { overview } = useLibraryOverview();
   if (loadFailed) return <Notice tone="error">{t('lists.loadFailed')}</Notice>;
-  if (list === undefined) return null;
+  if (list === undefined) return <PagePlaceholder shape="list" />;
   if (list === null) return <UnknownReadingList />;
   return (
     <>

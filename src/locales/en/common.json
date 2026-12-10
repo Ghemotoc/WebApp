@@ -343,6 +343,7 @@
     "done": ", done"
   },
   "loading": {
+    "page": "Loading the page…",
     "shelf": "Loading the stories…"
   },
   "undo": {

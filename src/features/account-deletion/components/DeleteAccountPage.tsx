@@ -17,6 +17,7 @@ import { NoticeCard } from '@/components/ui/NoticeCard';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { brand } from '@/config/brand';
 import { useSession } from '@/features/auth/hooks/useSession';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import { useAccountDeletionTranslation } from '../registerAccountDeletionTranslations';
 
@@ -54,7 +55,7 @@ function StepList() {
 export function DeleteAccountPage() {
   const { t } = useAccountDeletionTranslation();
   const { userId, isKnown } = useSession();
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder shape="text" />;
   if (userId !== null) return <Navigate to="/settings#delete-account" replace />;
   return (
     <NoticeCard

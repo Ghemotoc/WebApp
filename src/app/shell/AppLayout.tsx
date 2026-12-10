@@ -49,6 +49,7 @@
  * PageHeaderContext, and on a narrow screen header A then steps aside, so one bar floats over
  * the paper; the reader's bar stands in for the website's top bar too (board B02, NEWLOOK-5b).
  */
+import { useRemoveBootPlaceholder } from '@/lib/loading/bootPlaceholder';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
@@ -173,6 +174,8 @@ export function AppLayout() {
   useFirstVisitLanguage();
   // The member's mode and look, from their account on every device (bundle G2).
   useAccountAppearance();
+  // The grey start-up page from index.html goes once this frame has drawn (skeleton screens).
+  useRemoveBootPlaceholder();
   // Remember the page on screen for error reports (S1-E1-05).
   useTrackRoutePattern();
   // Where a read starts, as one of six words, for Story stats (PREMIUM-4).

@@ -21,6 +21,7 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { SetupForm } from '@/features/account/components/SetupForm';
 import { useMyNames } from '@/features/account/hooks/useMyNames';
 import { useSession } from '@/features/auth/hooks/useSession';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import { useMyOnboarding } from '../hooks/useMyOnboarding';
 
@@ -74,7 +75,7 @@ function SetupBody() {
   const { t } = useTranslation('account');
   const { userId, isKnown } = useSession();
   const state = useMyOnboarding();
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder shape="text" isInsidePage />;
   if (userId === null) return <p className="m-0 text-ink-muted">{t('settings.signedOut')}</p>;
   if (state.loadFailed) return <Notice tone="error">{t('onboarding.loadFailed')}</Notice>;
   if (state.onboarding === undefined || state.onboarding === null) return null;

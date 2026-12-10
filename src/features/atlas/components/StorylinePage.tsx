@@ -19,6 +19,7 @@ import { Notice } from '@/components/ui/Notice';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { Storyline } from '../api/storyline';
 import { useChapterLabels } from '../hooks/useChapterLabels';
@@ -140,7 +141,7 @@ export function StorylinePage() {
       storylineViews.find((option) => option === searchParams.get('view')) ?? readStorylineView(),
   );
 
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder />;
   return (
     <AtlasFrame
       slug={storySlug}

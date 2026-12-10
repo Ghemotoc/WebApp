@@ -15,6 +15,7 @@ import { ACCOUNT_CLOSING_PATH } from '@/lib/account-closing-path';
 
 import { AppLayout } from './shell/AppLayout';
 import { NotFoundPage } from './shell/NotFoundPage';
+import { PageFallback, ReaderFallback, StoryFallback } from './shell/PageFallbacks';
 
 /**
  * A page that is loaded only when someone opens it (QA-6, finding S4: the home page, help, landing pages, the
@@ -23,12 +24,13 @@ import { NotFoundPage } from './shell/NotFoundPage';
  *
  * @param path - the page's address
  * @param loadPage - imports the page's module and returns its component
- * @returns the route; nothing is shown for the moment the code downloads on a first visit
+ * @returns the route; grey placeholder blocks (PageFallback) show while the code downloads on a
+ *   first visit
  */
 function lazyPage(path: string, loadPage: () => Promise<ComponentType>): RouteObject {
   return {
     path,
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => ({ Component: await loadPage() }),
   };
 }
@@ -60,7 +62,7 @@ export const isDesignPageIncluded =
 const designRoute: RouteObject = {
   path: '/design',
   // Shown for the moment the page's code is loading when /design is the first page opened.
-  HydrateFallback: () => null,
+  HydrateFallback: PageFallback,
   lazy: async () => {
     const { DesignPage } = await import('@/features/design-system/DesignPage');
     return { Component: DesignPage };
@@ -351,7 +353,7 @@ const staffRoutes: RouteObject = {
 const accountDeletionRoutes: RouteObject[] = [
   {
     path: '/delete-account',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { DeleteAccountPage } =
         await import('@/features/account-deletion/components/DeleteAccountPage');
@@ -363,7 +365,7 @@ const accountDeletionRoutes: RouteObject[] = [
     // closing, AccountClosingGate shows the closing page here instead; this route only sends
     // everyone else on.
     path: ACCOUNT_CLOSING_PATH,
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { AccountClosingRedirect } =
         await import('@/features/account-deletion/components/AccountClosingRedirect');
@@ -379,7 +381,7 @@ const accountDeletionRoutes: RouteObject[] = [
 const ageCheckRoutes: RouteObject[] = [
   {
     path: '/age-check',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { AgeCheckPage } = await import('@/features/age-check/components/AgeCheckPage');
       return { Component: AgeCheckPage };
@@ -387,7 +389,7 @@ const ageCheckRoutes: RouteObject[] = [
   },
   {
     path: '/age-check/return',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { AgeCheckReturnPage } =
         await import('@/features/age-check/components/AgeCheckReturnPage');
@@ -404,7 +406,7 @@ const ageCheckRoutes: RouteObject[] = [
 const parentConsentRoutes: RouteObject[] = [
   {
     path: '/parent-consent',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { ParentConsentPage } =
         await import('@/features/parent-consent/components/ParentConsentPage');
@@ -413,7 +415,7 @@ const parentConsentRoutes: RouteObject[] = [
   },
   {
     path: '/parent-consent/answer',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { ParentAnswerPage } =
         await import('@/features/parent-consent/components/ParentAnswerPage');
@@ -423,7 +425,7 @@ const parentConsentRoutes: RouteObject[] = [
   // The parent's separate yes to suggestions (S1-E2-03b, LOOK-4c): works signed out.
   {
     path: '/parent-consent/spotlight',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { ParentSpotlightPage } =
         await import('@/features/parent-consent/components/ParentSpotlightPage');
@@ -433,7 +435,7 @@ const parentConsentRoutes: RouteObject[] = [
   // A data request's link for an under-16's parent or guardian (ADMIN-2c3): works signed out.
   {
     path: '/data-request/parent',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { DataRequestParentPage } =
         await import('@/features/data-requests/components/parent/DataRequestParentPage');
@@ -443,7 +445,7 @@ const parentConsentRoutes: RouteObject[] = [
   // The Teacher badge's school email link (S1-E2-11): works signed out, on any device.
   {
     path: '/teacher-check/confirm',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { TeacherConfirmPage } =
         await import('@/features/teacher-badge/components/TeacherConfirmPage');
@@ -484,7 +486,7 @@ const hubRoutes: RouteObject[] = [
 const notificationRoutes: RouteObject[] = [
   {
     path: '/notifications',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { NotificationsPage } =
         await import('@/features/notifications/components/NotificationsPage');
@@ -493,7 +495,7 @@ const notificationRoutes: RouteObject[] = [
   },
   {
     path: '/unsubscribe',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { UnsubscribePage } =
         await import('@/features/notifications/components/UnsubscribePage');
@@ -508,7 +510,7 @@ const notificationRoutes: RouteObject[] = [
  */
 const messagesRoutes: RouteObject[] = ['/messages', '/messages/:handle'].map((path) => ({
   path,
-  HydrateFallback: () => null,
+  HydrateFallback: PageFallback,
   lazy: async () => {
     const { MessagesPage } = await import('@/features/messages/components/MessagesPage');
     return { Component: MessagesPage };
@@ -522,7 +524,7 @@ const messagesRoutes: RouteObject[] = ['/messages', '/messages/:handle'].map((pa
 const certificateRoutes: RouteObject[] = [
   {
     path: '/certificates',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { MyCertificatesPage } =
         await import('@/features/certificates/components/MyCertificatesPage');
@@ -531,7 +533,7 @@ const certificateRoutes: RouteObject[] = [
   },
   {
     path: '/certificates/:certificateId',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { CertificatePage } =
         await import('@/features/certificates/components/CertificatePage');
@@ -540,7 +542,7 @@ const certificateRoutes: RouteObject[] = [
   },
   {
     path: '/verify',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { VerifyCertificatePage } =
         await import('@/features/certificates/components/VerifyCertificatePage');
@@ -556,7 +558,7 @@ const certificateRoutes: RouteObject[] = [
 const supportRoutes: RouteObject[] = [
   {
     path: '/support',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { MySupportPage } = await import('@/features/support/components/MySupportPage');
       return { Component: MySupportPage };
@@ -564,7 +566,7 @@ const supportRoutes: RouteObject[] = [
   },
   {
     path: '/support/new',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { NewSupportRequestPage } =
         await import('@/features/support/components/NewSupportRequestPage');
@@ -573,7 +575,7 @@ const supportRoutes: RouteObject[] = [
   },
   {
     path: '/support/:number',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { MySupportTicketPage } =
         await import('@/features/support/components/MySupportTicketPage');
@@ -590,7 +592,7 @@ const supportRoutes: RouteObject[] = [
 const moderatorMailRoutes: RouteObject[] = [
   {
     path: '/moderator-mail',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { MyMailPage } = await import('@/features/moderator-mail/memberMailPages');
       return { Component: MyMailPage };
@@ -598,7 +600,7 @@ const moderatorMailRoutes: RouteObject[] = [
   },
   {
     path: '/moderator-mail/new',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { NewMailPage } = await import('@/features/moderator-mail/memberMailPages');
       return { Component: NewMailPage };
@@ -606,7 +608,7 @@ const moderatorMailRoutes: RouteObject[] = [
   },
   {
     path: '/moderator-mail/:reference',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { MailThreadPage } = await import('@/features/moderator-mail/memberMailPages');
       return { Component: MailThreadPage };
@@ -621,7 +623,7 @@ const moderatorMailRoutes: RouteObject[] = [
 const writeRoutes: RouteObject[] = [
   {
     path: '/write',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { YourWritingPage } = await import('@/features/writing/components/YourWritingPage');
       return { Component: YourWritingPage };
@@ -630,7 +632,7 @@ const writeRoutes: RouteObject[] = [
   // Story stats (PREMIUM-4): every story, or one story, opened from the dashboard and each story card.
   ...['/write/stats', '/write/stats/:storySlug'].map((path): RouteObject => ({
     path,
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { StoryStatsPage } = await import('@/features/story-stats/components/StoryStatsPage');
       return { Component: StoryStatsPage };
@@ -639,7 +641,7 @@ const writeRoutes: RouteObject[] = [
   // Every comment on the writer's chapters (GAPS-5), opened from "See all comments" on /write.
   {
     path: '/write/comments',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { ChapterCommentsPage } =
         await import('@/features/writing/components/ChapterCommentsPage');
@@ -648,7 +650,7 @@ const writeRoutes: RouteObject[] = [
   },
   {
     path: '/write/new',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { NewStoryPage } = await import('@/features/writing/components/NewStoryPage');
       return { Component: NewStoryPage };
@@ -658,7 +660,7 @@ const writeRoutes: RouteObject[] = [
   // planned last on this device; /plan/s/:storySlug is that story's at-a-glance page.
   {
     path: '/plan',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { AtlasHomePage } = await import('@/features/atlas/components/AtlasHomePage');
       return { Component: AtlasHomePage };
@@ -667,7 +669,7 @@ const writeRoutes: RouteObject[] = [
   // A writer's series (PREMIUM-2a, board E40): its books in order and its settings.
   {
     path: '/plan/series/:seriesSlug',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { SeriesAtlasPage } = await import('@/features/atlas/components/SeriesAtlasPage');
       return { Component: SeriesAtlasPage };
@@ -677,7 +679,7 @@ const writeRoutes: RouteObject[] = [
   // story send the writer here, one book at a time.
   {
     path: '/plan/series/:seriesSlug/add/:storySlug',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { SeriesJoinPage } = await import('@/features/atlas/components/SeriesJoinPage');
       return { Component: SeriesJoinPage };
@@ -686,7 +688,7 @@ const writeRoutes: RouteObject[] = [
   // The reader's series page (PREMIUM-2a, board B20); a book above the reader's age isn't listed.
   {
     path: '/series/:seriesSlug',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { PublicSeriesPage } = await import('@/features/atlas/components/PublicSeriesPage');
       return { Component: PublicSeriesPage };
@@ -694,7 +696,7 @@ const writeRoutes: RouteObject[] = [
   },
   {
     path: '/plan/s/:storySlug',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { StoryAtlasPage } = await import('@/features/atlas/components/StoryAtlasPage');
       return { Component: StoryAtlasPage };
@@ -703,7 +705,7 @@ const writeRoutes: RouteObject[] = [
   // A story's characters in Story Atlas (S1-E17-08): the cast list, and one character's sheet.
   {
     path: '/plan/s/:storySlug/characters/:characterId?',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { CharactersPage } = await import('@/features/atlas/components/CharactersPage');
       return { Component: CharactersPage };
@@ -713,7 +715,7 @@ const writeRoutes: RouteObject[] = [
   // list of relationships.
   {
     path: '/plan/s/:storySlug/connections',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { ConnectionsPage } = await import('@/features/atlas/components/ConnectionsPage');
       return { Component: ConnectionsPage };
@@ -724,7 +726,7 @@ const writeRoutes: RouteObject[] = [
   // /bible address still works through OldBibleAddressRedirect.
   {
     path: '/plan/s/:storySlug/bible/:entryId?',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { OldBibleAddressRedirect } =
         await import('@/features/atlas/components/OldBibleAddressRedirect');
@@ -733,7 +735,7 @@ const writeRoutes: RouteObject[] = [
   },
   {
     path: '/plan/s/:storySlug/world/:entryId?',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { BiblePage } = await import('@/features/atlas/components/BiblePage');
       return { Component: BiblePage };
@@ -743,7 +745,7 @@ const writeRoutes: RouteObject[] = [
   // point-of-view lanes, one toggle apart.
   {
     path: '/plan/s/:storySlug/storyline',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { StorylinePage } = await import('@/features/atlas/components/StorylinePage');
       return { Component: StorylinePage };
@@ -752,7 +754,7 @@ const writeRoutes: RouteObject[] = [
   // A story's questions and ideas (S1-E17-27 and 28): the quick-add box and the list to tick off.
   {
     path: '/plan/s/:storySlug/ideas',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { IdeasPage } = await import('@/features/atlas/components/IdeasPage');
       return { Component: IdeasPage };
@@ -761,7 +763,7 @@ const writeRoutes: RouteObject[] = [
   // A story's marketing notes (S1-E17-29), with the back-cover preview.
   {
     path: '/plan/s/:storySlug/marketing',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { MarketingPage } = await import('@/features/atlas/components/MarketingPage');
       return { Component: MarketingPage };
@@ -770,7 +772,7 @@ const writeRoutes: RouteObject[] = [
   // Search across one story (S1-E17-30): the results of the top bar's search box.
   {
     path: '/plan/s/:storySlug/search',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { AtlasSearchPage } = await import('@/features/atlas/components/AtlasSearchPage');
       return { Component: AtlasSearchPage };
@@ -780,7 +782,7 @@ const writeRoutes: RouteObject[] = [
   // "Preview as a reader" of one area (or of one character's page).
   {
     path: '/plan/s/:storySlug/readers',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { ReaderViewPage } = await import('@/features/atlas/components/ReaderViewPage');
       return { Component: ReaderViewPage };
@@ -792,7 +794,7 @@ const writeRoutes: RouteObject[] = [
     '/plan/s/:storySlug/preview/:areaPath/:itemId',
   ].map((path): RouteObject => ({
     path,
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { PlanPreviewPage } = await import('@/features/atlas/components/PlanPreviewPage');
       return { Component: PlanPreviewPage };
@@ -802,7 +804,7 @@ const writeRoutes: RouteObject[] = [
   // or deletes it.
   {
     path: '/write/s/:storySlug/settings',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { StorySettingsPage } = await import('@/features/writing/components/StorySettingsPage');
       return { Component: StorySettingsPage };
@@ -812,7 +814,7 @@ const writeRoutes: RouteObject[] = [
   // one language's chapter list, and one chapter translated side by side with its original.
   {
     path: '/write/s/:storySlug/languages',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { StoryLanguagesPage } =
         await import('@/features/story-languages/components/StoryLanguagesPage');
@@ -821,7 +823,7 @@ const writeRoutes: RouteObject[] = [
   },
   {
     path: '/write/s/:storySlug/translate',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { TranslateChaptersPage } =
         await import('@/features/story-languages/components/TranslateChaptersPage');
@@ -830,7 +832,7 @@ const writeRoutes: RouteObject[] = [
   },
   {
     path: '/write/s/:storySlug/translate/:chapterCode',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { TranslationEditorPage } =
         await import('@/features/story-languages/components/TranslationEditorPage');
@@ -840,7 +842,7 @@ const writeRoutes: RouteObject[] = [
   // Design it in Canva (S1-E3-12): the new tab's two pages, on the way to Canva and back.
   {
     path: '/canva/start',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { CanvaStartPage } = await import('@/features/canva/components/CanvaStartPage');
       return { Component: CanvaStartPage };
@@ -848,7 +850,7 @@ const writeRoutes: RouteObject[] = [
   },
   {
     path: '/canva/return',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { CanvaReturnPage } = await import('@/features/canva/components/CanvaReturnPage');
       return { Component: CanvaReturnPage };
@@ -857,7 +859,7 @@ const writeRoutes: RouteObject[] = [
   // Manage chapters (S1-E3-04): reorder, rename, unpublish, delete and undo one story's chapters.
   {
     path: '/write/s/:storySlug/chapters',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { ManageChaptersPage } =
         await import('@/features/writing/components/ManageChaptersPage');
@@ -868,7 +870,7 @@ const writeRoutes: RouteObject[] = [
   // chapter's 8-character code (never a position, so reordering keeps links alive).
   {
     path: '/write/s/:storySlug/c/:chapterCode',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { ChapterEditorPage } = await import('@/features/writing/components/ChapterEditorPage');
       return { Component: ChapterEditorPage };
@@ -879,7 +881,7 @@ const writeRoutes: RouteObject[] = [
   ...['/s/:storySlug/atlas/:areaPath', '/s/:storySlug/atlas/:areaPath/:itemId'].map(
     (path): RouteObject => ({
       path,
-      HydrateFallback: () => null,
+      HydrateFallback: PageFallback,
       lazy: async () => {
         const { PublicPlanPage } = await import('@/features/atlas/components/PublicPlanPage');
         return { Component: PublicPlanPage };
@@ -890,7 +892,7 @@ const writeRoutes: RouteObject[] = [
   // same rules as the story page, through get_chapter() (ADR 0004).
   {
     path: '/s/:storySlug/:chapterCode',
-    HydrateFallback: () => null,
+    HydrateFallback: ReaderFallback,
     // Starts reading the chapter while the reader's code downloads (S1-E4-01b, the 2-second
     // budget); it returns at once, so it never holds the page back.
     loader: ({ params }) => {
@@ -906,7 +908,7 @@ const writeRoutes: RouteObject[] = [
   // the blocks to highlight; the link preview for this address shows the passage.
   {
     path: '/s/:storySlug/:chapterCode/:spot',
-    HydrateFallback: () => null,
+    HydrateFallback: ReaderFallback,
     // Starts reading the chapter while the reader's code downloads (S1-E4-01b, the 2-second
     // budget); it returns at once, so it never holds the page back.
     loader: ({ params }) => {
@@ -922,7 +924,7 @@ const writeRoutes: RouteObject[] = [
   // the classics shelves. The full list with its filters stays at /discover/all/classics.
   {
     path: '/classics',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { ClassicsPage } = await import('@/features/discovery/components/ClassicsPage');
       return { Component: ClassicsPage };
@@ -932,7 +934,7 @@ const writeRoutes: RouteObject[] = [
   // category, a tag, someone's library and a search share one page; the address decides the list.
   {
     path: '/discover',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { DiscoverPage } = await import('@/features/discovery/components/DiscoverPage');
       return { Component: DiscoverPage };
@@ -948,7 +950,7 @@ const writeRoutes: RouteObject[] = [
     '/search/stories',
   ].map((path): RouteObject => ({
     path,
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { StoryListPage } = await import('@/features/discovery/components/StoryListPage');
       return { Component: StoryListPage };
@@ -957,7 +959,7 @@ const writeRoutes: RouteObject[] = [
   // The forums (FORUMS-1a, S1-E8-01): the index and one forum or subforum. Anyone can read them.
   {
     path: '/forums',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { ForumsPage } = await import('@/features/forums/components/ForumsPage');
       return { Component: ForumsPage };
@@ -967,7 +969,7 @@ const writeRoutes: RouteObject[] = [
   // may take "search" as its address (the forums_slug_not_reserved constraint).
   {
     path: '/forums/search',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { ForumSearchPage } = await import('@/features/forums/components/ForumSearchPage');
       return { Component: ForumSearchPage };
@@ -978,7 +980,7 @@ const writeRoutes: RouteObject[] = [
   // forums_slug_not_reserved constraint).
   {
     path: '/forums/new',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { NewThreadPage } = await import('@/features/forums/components/NewThreadPage');
       return { Component: NewThreadPage };
@@ -986,7 +988,7 @@ const writeRoutes: RouteObject[] = [
   },
   {
     path: '/forums/:forumSlug',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { ForumPage } = await import('@/features/forums/components/ForumPage');
       return { Component: ForumPage };
@@ -995,7 +997,7 @@ const writeRoutes: RouteObject[] = [
   // Threads and posts (FORUMS-1b, S1-E8-02): start a thread, and one thread with its posts.
   {
     path: '/forums/:forumSlug/new',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { NewThreadPage } = await import('@/features/forums/components/NewThreadPage');
       return { Component: NewThreadPage };
@@ -1003,7 +1005,7 @@ const writeRoutes: RouteObject[] = [
   },
   {
     path: '/forums/:forumSlug/:threadNumber',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { ThreadPage } = await import('@/features/forums/components/ThreadPage');
       return { Component: ThreadPage };
@@ -1014,7 +1016,7 @@ const writeRoutes: RouteObject[] = [
   // "new" as its address (the spaces_slug_not_new constraint).
   {
     path: '/spaces',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { SpacesPage } = await import('@/features/spaces/components/SpacesPage');
       return { Component: SpacesPage };
@@ -1022,7 +1024,7 @@ const writeRoutes: RouteObject[] = [
   },
   {
     path: '/spaces/new',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { NewSpacePage } = await import('@/features/spaces/components/NewSpacePage');
       return { Component: NewSpacePage };
@@ -1030,7 +1032,7 @@ const writeRoutes: RouteObject[] = [
   },
   {
     path: '/spaces/:spaceSlug',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { SpacePage } = await import('@/features/spaces/components/SpacePage');
       return { Component: SpacePage };
@@ -1038,7 +1040,7 @@ const writeRoutes: RouteObject[] = [
   },
   {
     path: '/spaces/:spaceSlug/new',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { SpaceNewThreadPage } =
         await import('@/features/spaces/components/SpaceNewThreadPage');
@@ -1050,7 +1052,7 @@ const writeRoutes: RouteObject[] = [
   // With no code, the same page asks for one (bundle CLASSES, part b).
   {
     path: '/class',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { JoinClassPage } = await import('@/features/spaces/components/JoinClassPage');
       return { Component: JoinClassPage };
@@ -1058,7 +1060,7 @@ const writeRoutes: RouteObject[] = [
   },
   {
     path: '/class/:code',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { JoinClassPage } = await import('@/features/spaces/components/JoinClassPage');
       return { Component: JoinClassPage };
@@ -1066,7 +1068,7 @@ const writeRoutes: RouteObject[] = [
   },
   {
     path: '/spaces/:spaceSlug/settings',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { SpaceSettingsPage } = await import('@/features/spaces/components/SpaceSettingsPage');
       return { Component: SpaceSettingsPage };
@@ -1075,7 +1077,7 @@ const writeRoutes: RouteObject[] = [
   // Every story shared only with a class, the See all of its shelf (bundle CLASSES, part c).
   {
     path: '/spaces/:spaceSlug/stories',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { ClassStoriesPage } = await import('@/features/spaces/components/ClassStoriesPage');
       return { Component: ClassStoriesPage };
@@ -1084,7 +1086,7 @@ const writeRoutes: RouteObject[] = [
   // A class's points table, for its teacher (bundle CLASS-POINTS; S1-E8-14).
   {
     path: '/spaces/:spaceSlug/points',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { ClassPointsPage } =
         await import('@/features/class-points/components/ClassPointsPage');
@@ -1095,7 +1097,7 @@ const writeRoutes: RouteObject[] = [
   // the form, the teacher's criteria templates and the results. One file holds the three pages.
   {
     path: '/spaces/:spaceSlug/competition',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const pages = await import('@/features/class-competitions/competitionPages');
       return { Component: pages.CompetitionFormPage };
@@ -1103,7 +1105,7 @@ const writeRoutes: RouteObject[] = [
   },
   {
     path: '/spaces/:spaceSlug/competition/templates',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const pages = await import('@/features/class-competitions/competitionPages');
       return { Component: pages.CriteriaTemplatesPage };
@@ -1111,7 +1113,7 @@ const writeRoutes: RouteObject[] = [
   },
   {
     path: '/spaces/:spaceSlug/competition/:competitionId/results',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const pages = await import('@/features/class-competitions/competitionPages');
       return { Component: pages.CompetitionResultsPage };
@@ -1120,7 +1122,7 @@ const writeRoutes: RouteObject[] = [
   // A class's certificates, for its teacher (bundle CLASSES, part e; S1-E8-12).
   {
     path: '/spaces/:spaceSlug/certificates',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { ClassCertificatesPage } =
         await import('@/features/certificates/components/ClassCertificatesPage');
@@ -1130,7 +1132,7 @@ const writeRoutes: RouteObject[] = [
   // A space's members and its moderation log (FORUMS-2b, S1-E8-07).
   {
     path: '/spaces/:spaceSlug/members',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { SpaceMembersPage } = await import('@/features/spaces/components/SpaceMembersPage');
       return { Component: SpaceMembersPage };
@@ -1138,7 +1140,7 @@ const writeRoutes: RouteObject[] = [
   },
   {
     path: '/spaces/:spaceSlug/log',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { SpaceLogPage } = await import('@/features/spaces/components/SpaceLogPage');
       return { Component: SpaceLogPage };
@@ -1147,7 +1149,7 @@ const writeRoutes: RouteObject[] = [
   // The reader's library (S1-E4-03) and each shelf's See all page, which is a story list.
   {
     path: '/library',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { LibraryPage } = await import('@/features/library/components/LibraryPage');
       return { Component: LibraryPage };
@@ -1157,7 +1159,7 @@ const writeRoutes: RouteObject[] = [
   // "lists" part above a shelf's name, so the two never mix.
   {
     path: '/library/lists/:listId',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { ReadingListPage } = await import('@/features/library/components/ReadingListPage');
       return { Component: ReadingListPage };
@@ -1165,7 +1167,7 @@ const writeRoutes: RouteObject[] = [
   },
   {
     path: '/library/:shelf',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { StoryListPage } = await import('@/features/discovery/components/StoryListPage');
       return { Component: StoryListPage };
@@ -1175,7 +1177,7 @@ const writeRoutes: RouteObject[] = [
   // See all pages; the term is in ?q=.
   {
     path: '/search',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { SearchPage } = await import('@/features/search/components/SearchPage');
       return { Component: SearchPage };
@@ -1183,7 +1185,7 @@ const writeRoutes: RouteObject[] = [
   },
   ...(['writers', 'tags'] as const).map((group): RouteObject => ({
     path: `/search/${group}`,
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { SearchGroupPage } = await import('@/features/search/components/SearchGroupPage');
       return { Component: () => <SearchGroupPage group={group} /> };
@@ -1193,7 +1195,7 @@ const writeRoutes: RouteObject[] = [
   // end of a story (board C05, bundle 3 of the user stories): Ongoing, Completed and Both.
   {
     path: '/u/:handle/stories',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { ProfileStoriesPage } =
         await import('@/features/people/components/ProfileStoriesPage');
@@ -1204,7 +1206,7 @@ const writeRoutes: RouteObject[] = [
   // user stories): only public bookshelves, through profile_bookshelves().
   {
     path: '/u/:handle/bookshelves',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { ProfileBookshelvesPage } =
         await import('@/features/people/components/ProfileBookshelvesPage');
@@ -1215,7 +1217,7 @@ const writeRoutes: RouteObject[] = [
   // the page reaches the profile only through get_writer_profile() (ADR 0004).
   {
     path: '/u/:handle',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => {
       const { WriterProfilePage } = await import('@/features/people/components/WriterProfilePage');
       return { Component: WriterProfilePage };
@@ -1225,7 +1227,7 @@ const writeRoutes: RouteObject[] = [
   // (ADR 0004); the address carries the story's slug, never an ID.
   {
     path: '/s/:storySlug',
-    HydrateFallback: () => null,
+    HydrateFallback: StoryFallback,
     lazy: async () => {
       const { StoryPage } = await import('@/features/reading/components/StoryPage');
       return { Component: StoryPage };
@@ -1237,7 +1239,7 @@ const websitePages: RouteObject[] = [
   // The public home page, all of its copy from the website CMS (S1-E5-08, S1-E11-06).
   {
     index: true,
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => ({
       Component: (await import('@/features/website/components/WebsiteHomePage')).WebsiteHomePage,
     }),
@@ -1293,7 +1295,7 @@ function forwardedPage(path: string): RouteObject {
 const websiteRoutes: RouteObject[] = [
   {
     path: '/:country/:language',
-    HydrateFallback: () => null,
+    HydrateFallback: PageFallback,
     lazy: async () => ({
       Component: (await import('@/features/website/components/LocalisedWebsiteLayout'))
         .LocalisedWebsiteLayout,
@@ -1398,7 +1400,7 @@ function pageRoutes(): RouteObject[] {
     // shouldn't carry.
     {
       path: '/settings',
-      HydrateFallback: () => null,
+      HydrateFallback: PageFallback,
       lazy: async () => {
         const { SettingsPage } = await import('@/features/account/components/SettingsPage');
         return { Component: SettingsPage };
@@ -1413,7 +1415,7 @@ function pageRoutes(): RouteObject[] {
     // a decision's notification links here. Loaded when opened.
     {
       path: '/my-reports',
-      HydrateFallback: () => null,
+      HydrateFallback: PageFallback,
       lazy: async () => {
         const { MyReportsPage } = await import('@/features/statements/components/MyReportsPage');
         return { Component: MyReportsPage };

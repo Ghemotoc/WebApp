@@ -18,6 +18,7 @@
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 
@@ -73,7 +74,7 @@ function SettingsGroups({ account }: { account: ReturnType<typeof useMyNames> })
  */
 function SettingsBody({ account }: { account: ReturnType<typeof useMyNames> }) {
   const { t } = useTranslation('account');
-  if (!account.isKnown) return null;
+  if (!account.isKnown) return <PagePlaceholder shape="text" isInsidePage />;
   if (!account.isSignedIn) return <p className="m-0 text-ink-muted">{t('settings.signedOut')}</p>;
   if (account.loadFailed || account.names === null) {
     return <Notice tone="error">{t('errors.loadFailed')}</Notice>;

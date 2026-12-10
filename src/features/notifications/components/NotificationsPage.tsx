@@ -15,6 +15,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
@@ -121,7 +122,8 @@ function NotificationsBody() {
   const { names } = useMyNames();
   // Step 1: a wait, or a plain message when the list can't be read.
   if (list.loadFailed) return <Notice tone="error">{t('page.loadFailed')}</Notice>;
-  if (!list.isLoaded || list.counts === null) return null;
+  if (!list.isLoaded || list.counts === null)
+    return <PagePlaceholder shape="people" isInsidePage />;
   // Step 2: the chosen tab's rows, and only the unread ones when "Unread only" is on.
   const shown = list.notifications.filter(
     (item) => (chosen === 'all' || item.category === chosen) && (!isUnreadOnly || !item.isRead),

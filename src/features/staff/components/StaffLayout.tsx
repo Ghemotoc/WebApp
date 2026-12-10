@@ -17,6 +17,7 @@
  * StaffPinButton, StaffSearchButton, StaffAccessRefused, StaffWorkspaceSignIn, StaffSessionEnded and StaffBrowserBars (the phone's
  * bars in the staff area's page colour, CALM-1).
  */
+import { useRemoveBootPlaceholder } from '@/lib/loading/bootPlaceholder';
 import { useTranslation } from 'react-i18next';
 import { Outlet, useNavigate } from 'react-router';
 
@@ -77,6 +78,8 @@ export function StaffLayout() {
   // The account's language (S1-E1-04) and its mode and look (bundle G2), on every device.
   useAccountLanguage();
   useAccountAppearance();
+  // The grey start-up page from index.html goes once this frame has drawn (skeleton screens).
+  useRemoveBootPlaceholder();
 
   // Step 1: wait until Supabase has said who is signed in, so the page never flashes.
   if (!isKnown) return null;

@@ -26,6 +26,7 @@ import { Notice } from '@/components/ui/Notice';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { StoryCast } from '../api/characters';
 import { useRelationshipChangers } from '../hooks/useRelationshipChangers';
@@ -159,7 +160,7 @@ export function ConnectionsPage() {
   const { stories } = useMyStories();
   const story = stories.find((candidate) => candidate.slug === storySlug);
 
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder />;
   return (
     <AtlasFrame
       slug={storySlug}

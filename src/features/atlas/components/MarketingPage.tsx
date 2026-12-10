@@ -20,6 +20,7 @@ import { Notice } from '@/components/ui/Notice';
 import { useMyNames } from '@/features/account/hooks/useMyNames';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { MarketingNotes } from '../api/marketing';
 import type { StoryPlanPage } from '../api/storyPlans';
@@ -115,7 +116,7 @@ export function MarketingPage() {
   const isNotFound = plan.page === null || marketing.notes === null;
   const title = plan.page ? t('marketing.documentTitle', { title: plan.page.story.title }) : null;
 
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder />;
   return (
     <AtlasFrame
       slug={storySlug}

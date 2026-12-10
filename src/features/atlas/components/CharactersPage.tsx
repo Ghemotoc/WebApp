@@ -28,6 +28,7 @@ import { Notice } from '@/components/ui/Notice';
 import { FreeLimitNotice } from '@/features/premium/components/FreeLimitNotice';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { StoryCast } from '../api/characters';
 import { useStoryCast } from '../hooks/useStoryCast';
@@ -239,7 +240,7 @@ export function CharactersPage() {
   const { stories } = useMyStories();
   const story = stories.find((candidate) => candidate.slug === storySlug);
 
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder shape="people" />;
   return (
     <AtlasFrame
       slug={storySlug}

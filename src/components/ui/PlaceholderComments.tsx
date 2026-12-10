@@ -38,10 +38,10 @@ export function PlaceholderComments({
       <ul aria-hidden="true" className="m-0 flex list-none flex-col divide-y divide-hairline p-0">
         {SECOND_LINE_WIDTHS.map((width) => (
           <li key={width} className="flex gap-3 py-4">
-            <div className="size-8 flex-none rounded-full bg-hairline motion-safe:animate-pulse" />
+            <div className="size-8 flex-none rounded-full skeleton" />
             <div className="flex min-w-0 flex-1 flex-col gap-2">
-              <div className="h-4 w-1/3 rounded-full bg-hairline motion-safe:animate-pulse" />
-              <div className={`h-4 ${width} rounded-full bg-hairline motion-safe:animate-pulse`} />
+              <div className="h-4 w-1/3 rounded-cover skeleton" />
+              <div className={`h-4 ${width} rounded-cover skeleton`} />
             </div>
           </li>
         ))}

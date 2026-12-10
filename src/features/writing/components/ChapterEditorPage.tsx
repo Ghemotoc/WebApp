@@ -31,6 +31,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams, useSearchParams } from 'react-router';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
 import { Eyebrow } from '@/components/ui/Eyebrow';
@@ -827,7 +828,7 @@ function pageMessage(
 /** The page while the editor can't show: signed out, a failed load, loading or not found. */
 function EditorPageMessage({ kind }: { kind: PageMessageKind }) {
   const { t } = useEditorTranslation();
-  if (kind === 'loading') return <PageContainer className="pt-12 pb-6" />;
+  if (kind === 'loading') return <PagePlaceholder shape="text" />;
   if (kind === 'signedOut') {
     return (
       <PageContainer className="tmc-rise pt-12 pb-6">

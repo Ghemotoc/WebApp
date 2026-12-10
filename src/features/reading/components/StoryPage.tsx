@@ -30,6 +30,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
@@ -234,7 +235,7 @@ export function StoryPage() {
       </PageContainer>
     );
   }
-  if (!isLoaded) return null;
+  if (!isLoaded) return <PagePlaceholder shape="story" />;
   if (story === null) {
     return (
       <PageContainer className="tmc-rise pt-12 pb-6">

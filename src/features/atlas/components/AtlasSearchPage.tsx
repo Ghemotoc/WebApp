@@ -18,6 +18,7 @@ import { useParams, useSearchParams } from 'react-router';
 import { Notice } from '@/components/ui/Notice';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import { shortestSearch } from '../api/search';
 import { useStorySearch } from '../hooks/useStorySearch';
@@ -110,7 +111,7 @@ export function AtlasSearchPage() {
   const { stories } = useMyStories();
   const story = stories.find((candidate) => candidate.slug === storySlug);
 
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder shape="list" />;
   return (
     <AtlasFrame
       slug={storySlug}

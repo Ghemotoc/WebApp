@@ -20,6 +20,7 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { useSession } from '@/features/auth/hooks/useSession';
 
 import { useMyTeacherCheck } from '@/features/teacher-badge/hooks/useMyTeacherCheck';
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 
 import type { SpaceAgeGroup, SpaceKind, SpaceSettings } from '../api/spaces';
 import { useCreateSpace, useMyAgeGroup } from '../hooks/useSpaces';
@@ -150,7 +151,7 @@ function NewSpaceBody() {
   const ageGroup = useMyAgeGroup();
   const { teacherCheck } = useMyTeacherCheck();
   const formKind = useFormKind(ageGroup.data);
-  if (!isKnown) return null;
+  if (!isKnown) return <PagePlaceholder shape="text" isInsidePage />;
   if (userId === null)
     return (
       <p className="m-0 type-body text-ink-muted">

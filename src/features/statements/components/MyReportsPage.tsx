@@ -17,6 +17,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router';
 
+import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
@@ -161,7 +162,7 @@ function SignedInBody() {
   const { t } = useStatementsTranslation();
   const lists = useMyReportsAndDecisions(true);
   if (lists.loadFailed) return <Notice tone="error">{t('page.loadFailed')}</Notice>;
-  if (lists.isLoading) return null;
+  if (lists.isLoading) return <PagePlaceholder shape="people" isInsidePage />;
   return (
     <div className="flex flex-wrap items-start gap-8 pb-16">
       <ShownLists lists={lists} />
