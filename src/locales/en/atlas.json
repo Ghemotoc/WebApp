@@ -1088,7 +1088,7 @@
       "countReached_other": "{{count}} characters, up to chapter {{number}}"
     },
     "character": {
-      "back": "Characters",
+      "back": "Back to characters",
       "connections": "Connections",
       "notShown": "This character isn’t shown here."
     },

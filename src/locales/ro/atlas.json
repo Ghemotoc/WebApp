@@ -1088,7 +1088,7 @@
       "countReached_other": "{{count}} de personaje, până la capitolul {{number}}"
     },
     "character": {
-      "back": "Personaje",
+      "back": "Înapoi la personaje",
       "connections": "Legături",
       "notShown": "Acest personaj nu apare aici."
     },

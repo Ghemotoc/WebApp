@@ -184,7 +184,7 @@ test.describe('Story Atlas for readers (S1-E17-32 to S1-E17-35)', () => {
     // Board E37 (story 6.18): the facts sit under a "Basics" heading, with a way back to the cast.
     await expect(visitor.getByRole('heading', { name: 'Basics' })).toBeVisible();
     await expect(
-      visitor.getByRole('article').getByRole('link', { name: 'Characters' }),
+      visitor.getByRole('article').getByRole('link', { name: 'Back to characters' }),
     ).toBeVisible();
     await expect(visitor.getByRole('heading', { name: 'Inside' })).toHaveCount(0);
     // A private character's own address shows nothing of them.
