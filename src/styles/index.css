@@ -643,18 +643,19 @@
   border-color: transparent;
 }
 /*
- * The segmented control (bundle G3; SegmentedControl.tsx): a recessed, slightly darker track and
- * a white water bubble that slides to the picked option in 280 ms (handoff motion table). At
- * night the bubble is a soft white glass so the light text stays readable on it.
+ * The segmented control (bundle G3; SegmentedControl.tsx), in the new look's drawing (the kit's
+ * .seg, boards E25, E28 and every other board with a view switch; NEWLOOK-8b): the quiet
+ * button's white field with the 1 px control edge, 3 px inside, and the picked segment filled
+ * like a pressed quiet button (Revolver by day, violet at night) with white words. The fill slides
+ * to the picked option in 280 ms (handoff motion table).
  */
 .segmented-track {
-  background-color: var(--track);
+  background-color: var(--field);
+  border: 1px solid var(--control-border);
 }
 
 .segmented-bubble {
-  background-color: var(--bubble);
-  /* Flat (CALM-7a, canvas v47): the design system's soft rest shadow, no top edge light. */
-  box-shadow: var(--lg-card-shadow);
+  background-color: var(--quiet-pressed-bg);
   transition:
     left 280ms ease-out,
     top 280ms ease-out,

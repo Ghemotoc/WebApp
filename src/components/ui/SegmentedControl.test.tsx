@@ -15,7 +15,7 @@ const modes = [
 ] as const;
 
 describe('SegmentedControl', () => {
-  it('is a named group of radio buttons with the picked one checked and bold', () => {
+  it('is a named group of radio buttons with the picked one checked and filled', () => {
     render(
       <SegmentedControl
         legend="Mode"
@@ -29,9 +29,10 @@ describe('SegmentedControl', () => {
     expect(screen.getAllByRole('radio')).toHaveLength(3);
     const night = screen.getByRole('radio', { name: 'Night' });
     expect(night).toBeChecked();
-    expect(night.closest('label')).toHaveClass('font-semibold');
+    // The picked segment takes the white words of the filled box; the others stay ink (NEWLOOK-8b).
+    expect(night.closest('label')).toHaveClass('text-(--quiet-pressed-text)');
     expect(screen.getByRole('radio', { name: 'Light' }).closest('label')).toHaveClass(
-      'font-normal',
+      'text-ink-heading',
     );
   });
 
