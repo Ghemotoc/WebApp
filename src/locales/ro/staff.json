@@ -434,7 +434,8 @@
       "staff_account": "Echipă",
       "suspended": "Suspendat",
       "banned": "Interzis",
-      "waitlisted": "Pe lista de așteptare"
+      "waitlisted": "Pe lista de așteptare",
+      "birth_date_missing": "Fără data nașterii încă"
     },
     "ageBands": {
       "under_13": "Sub 13 ani",

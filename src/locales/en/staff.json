@@ -434,7 +434,8 @@
       "staff_account": "Staff",
       "suspended": "Suspended",
       "banned": "Banned",
-      "waitlisted": "On the waitlist"
+      "waitlisted": "On the waitlist",
+      "birth_date_missing": "No date of birth yet"
     },
     "ageBands": {
       "under_13": "Under 13",
