@@ -540,7 +540,9 @@
       "up": "up {{value}}%",
       "down": "down {{value}}%",
       "same": "same as the month before",
-      "privacyLine": "Writers never see who read. A number from fewer than 5 readers shows as “fewer than 5”."
+      "privacyLine": "Writers never see who read. A number from fewer than 5 readers shows as “fewer than 5”.",
+      "privacyFact": "Totals only",
+      "privacyTipLabel": "About totals only"
     },
     "followers": {
       "rangeLabel": "Time range",

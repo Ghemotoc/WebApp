@@ -99,7 +99,9 @@
     "heading": "Reading days",
     "offBody": "Count the days you read and set a daily target. Only you see it.",
     "turnOn": "Turn it on",
-    "privateNote": "Only you see this. We keep the minutes for each day, for two weeks.",
+    "privateFact": "Private",
+    "privateTip": "Nobody else sees reading days. We keep the minutes for each day, for two weeks.",
+    "privateTipLabel": "About reading days",
     "target": "Daily target, in minutes",
     "remindMe": "Remind me if I haven’t reached it",
     "reminderTime": "Time",
@@ -165,7 +167,7 @@
       "close": "Close",
       "rowOn": "{{count}} · this story is on it",
       "inHistory": "The story is in History already. Bookshelves are extra.",
-      "limitLine": "{{filled}} of {{shelves}} bookshelves · free members keep {{shelves}} bookshelves of {{books}} books. Only you can see a bookshelf until 18."
+      "limitTip": "The free plan keeps {{shelves}} bookshelves of {{books}} books. A bookshelf is private."
     },
     "errors": {
       "nameLength": "A bookshelf name has 1 to 60 characters.",
@@ -212,7 +214,9 @@
     "renameLabel": "Rename shelf: {{name}}",
     "emptyPlace": "Empty place: find stories for {{name}}",
     "slotEmpty": "Empty",
-    "shelvesLine": "{{filled}} of {{shelves}} bookshelves · free members keep {{shelves}} bookshelves of {{books}} books. A bookshelf stays private until you make it public."
+    "shelvesCount": "{{filled}} of {{shelves}} bookshelves",
+    "shelvesTip": "The free plan keeps {{shelves}} bookshelves of {{books}} books. A bookshelf stays private until you make it public.",
+    "shelvesTipLabel": "About bookshelves"
   },
   "offline": {
     "heading": "Downloaded to read offline",

@@ -15,6 +15,7 @@
 import { useState, type RefObject } from 'react';
 
 import { Button } from '@/components/ui/Button';
+import { FactTip } from '@/components/ui/FactTip';
 import { Notice } from '@/components/ui/Notice';
 
 import type { DashboardChapter } from '../api/dashboard';
@@ -70,7 +71,13 @@ export function ChapterList({ problem, headingRef, ...listProps }: ChapterListPr
         </Button>
       )}
       <SortableChapterList {...listProps} firstShown={firstShown} />
-      <p className="m-0 mt-2 max-w-none type-meta">{t('manageChapters:note')}</p>
+      {/* The how on the page, the why in the i (canvas Version 41, board D03). */}
+      <FactTip
+        className="mt-2"
+        fact={t('manageChapters:note')}
+        text={t('manageChapters:noteTip')}
+        buttonLabel={t('manageChapters:noteTipLabel')}
+      />
     </section>
   );
 }

@@ -24,6 +24,7 @@ import { useCallback, useId, useRef, useState, type ReactNode } from 'react';
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { NavIcon } from '@/components/icons/NavIcon';
 import { Button } from '@/components/ui/Button';
+import { FactTip } from '@/components/ui/FactTip';
 import { Notice } from '@/components/ui/Notice';
 
 import { readingListFailureKey, type StoryListChoice } from '../api/readingLists';
@@ -69,13 +70,13 @@ function BookshelfRows(props: {
       {props.choices.length === 0 && (
         <p className="m-0 type-body text-ink-muted">{t('lists.add.none')}</p>
       )}
-      <p className="m-0 max-w-none border-t border-hairline pt-3 type-meta text-ink-muted">
-        {t('lists.add.limitLine', {
-          filled: props.choices.length,
-          shelves: limits.shelves,
-          books: limits.books,
-        })}
-      </p>
+      {/* "3 of 3 bookshelves" with the plan in the i (canvas Version 41, C03). */}
+      <FactTip
+        className="border-t border-hairline pt-3 text-ink-muted"
+        fact={t('lists.shelvesCount', { filled: props.choices.length, shelves: limits.shelves })}
+        text={t('lists.add.limitTip', { shelves: limits.shelves, books: limits.books })}
+        buttonLabel={t('lists.shelvesTipLabel')}
+      />
     </>
   );
 }

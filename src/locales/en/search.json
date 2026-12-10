@@ -77,6 +77,8 @@
     "rating": "Rating",
     "anyRating": "Any rating",
     "ratingHint": "Ratings above your age never show.",
+    "ratingHiddenFact": "Hidden by age",
+    "ratingHiddenTipLabel": "About hidden ratings",
     "length": "Length",
     "anyLength": "Any length",
     "lengths": {

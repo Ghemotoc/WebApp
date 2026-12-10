@@ -11,6 +11,7 @@
  */
 import { useTranslation } from 'react-i18next';
 
+import { FactTip } from '@/components/ui/FactTip';
 import { storyLengths } from '@/features/discovery/api/storyLists';
 import type { ListRequest } from '@/features/discovery/api/storyLists';
 import { storyRatings } from '@/schemas/story';
@@ -47,12 +48,18 @@ export function SearchRangeFilters({ request, onChange }: SearchRangeFiltersProp
           ...storyRatings.map((rating) => ({ value: rating, label: tWriting(`rating.${rating}`) })),
         ]}
         value={request.storyRating ?? anyValue}
-        hint={t('filters.ratingHint')}
         onChoose={(picked) => {
           // Only a known rating becomes a filter; "Any rating" clears it.
           const storyRating = storyRatings.find((rating) => rating === picked) ?? null;
           onChange({ ...request, storyRating });
         }}
+      />
+      {/* "Hidden by age" with the rule in the i (canvas Version 41, board A08). */}
+      <FactTip
+        className="text-ink-muted"
+        fact={t('filters.ratingHiddenFact')}
+        text={t('filters.ratingHint')}
+        buttonLabel={t('filters.ratingHiddenTipLabel')}
       />
       <FilterRadios
         legend={t('filters.length')}

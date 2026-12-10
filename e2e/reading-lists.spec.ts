@@ -122,10 +122,11 @@ test.describe('reading lists (GAPS-6)', () => {
     const sheet = page.getByRole('dialog', { name: 'Add to a bookshelf' });
     await expect(sheet).toBeVisible();
     await expect(sheet.getByText('0 of 10', { exact: true })).toBeVisible();
+    // The count on the panel, the plan in its i (canvas Version 41, board C03).
+    await expect(sheet.getByText('1 of 3 bookshelves', { exact: true })).toBeVisible();
+    await sheet.getByRole('button', { name: 'About bookshelves' }).hover();
     await expect(
-      sheet.getByText(
-        '1 of 3 bookshelves · free members keep 3 bookshelves of 10 books. Only you can see a bookshelf until 18.',
-      ),
+      sheet.getByText('The free plan keeps 3 bookshelves of 10 books. A bookshelf is private.'),
     ).toBeVisible();
     await sheet.getByRole('button', { name: `Add to ${listName}` }).click();
     await expect(sheet.getByRole('button', { name: `Take off ${listName}` })).toHaveAttribute(

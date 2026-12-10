@@ -540,7 +540,9 @@
       "up": "cu {{value}}% mai mult",
       "down": "cu {{value}}% mai puțin",
       "same": "la fel ca luna dinainte",
-      "privacyLine": "Scriitorii nu văd niciodată cine a citit. O cifră care vine de la mai puțin de 5 cititori apare ca „mai puțin de 5”."
+      "privacyLine": "Scriitorii nu văd niciodată cine a citit. O cifră care vine de la mai puțin de 5 cititori apare ca „mai puțin de 5”.",
+      "privacyFact": "Doar totaluri",
+      "privacyTipLabel": "Despre totaluri"
     },
     "followers": {
       "rangeLabel": "Perioada",

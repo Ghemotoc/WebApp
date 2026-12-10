@@ -17,6 +17,7 @@
 import { Link } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
+import { FactTip } from '@/components/ui/FactTip';
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
 import type { ReadingHabit } from '@/features/reading-habit/api/readingHabit';
@@ -50,7 +51,13 @@ function HabitOn({ habit }: { habit: ReadingHabit }) {
       <ReadingDaysChart days={habit.lastSevenDays} target={habit.target} />
       <div className="flex flex-col gap-1">
         <MetaLine facts={todayFacts} />
-        <p className="m-0 type-meta text-ink-muted">{t('habit.privateNote')}</p>
+        {/* "Private" with who sees it and how long the minutes stay in the i (Version 41, C01). */}
+        <FactTip
+          className="text-ink-muted"
+          fact={t('habit.privateFact')}
+          text={t('habit.privateTip')}
+          buttonLabel={t('habit.privateTipLabel')}
+        />
       </div>
     </>
   );
