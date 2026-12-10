@@ -12,6 +12,7 @@
  */
 import { useState } from 'react';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { ButtonRow } from '@/components/ui/ButtonRow';
 import { Notice } from '@/components/ui/Notice';
@@ -33,6 +34,8 @@ interface AtlasDownloadFormProps {
   bookTitle: string;
   /** The story's series, or null when it is in none. */
   seriesName: string | null;
+  /** How many books the series holds (0 for a story in none). */
+  seriesBookCount: number;
   /** Show the "Free while we test" notice (premium open to everyone). */
   isOpenToAll: boolean;
   onCancel: () => void;
@@ -112,6 +115,7 @@ export function AtlasDownloadForm(props: AtlasDownloadFormProps) {
         <AtlasDownloadScope
           bookTitle={props.bookTitle}
           seriesName={props.seriesName}
+          bookCount={props.seriesBookCount}
           wholeSeries={choices.wholeSeries}
           onChange={setters.setWholeSeries}
         />
@@ -128,14 +132,15 @@ export function AtlasDownloadForm(props: AtlasDownloadFormProps) {
         onPrivateChange={setters.setWithPrivate}
       />
       {props.isOpenToAll && <PremiumTestNotice sentence={t('download.premiumSentence')} />}
-      <p className="m-0 type-meta text-ink-muted">
+      <p className="m-0 type-body text-ink">
         {t('download.fileLine', { fileName, brand: brand.productName })}
       </p>
       <ButtonRow>
         <Button type="submit" disabled={form.state.kind === 'making'}>
+          <ActionIcon name="download" />
           {form.state.kind === 'making' ? t('download.making') : t('download.submit')}
         </Button>
-        <Button variant="text" onClick={props.onCancel}>
+        <Button variant="secondary" onClick={props.onCancel}>
           {t('download.cancel')}
         </Button>
       </ButtonRow>

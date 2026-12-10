@@ -1378,6 +1378,7 @@
     "thisBookNote": "{{title}}, cu elementele seriei pe care le folosește",
     "wholeSeries": "Toată seria",
     "wholeSeriesNote": "{{name}}: fiecare carte în ordine, elementele seriei o singură dată",
+    "wholeSeriesNoteTwo": "{{name}}: ambele cărți în ordine, elementele seriei o singură dată",
     "parts": "Părți",
     "part": {
       "cast": "Distribuția",
@@ -1399,7 +1400,7 @@
     "pictures": "Imagini",
     "picturesNote": "Doar imaginile care au trecut verificarea. Celelalte arată inițialele.",
     "private": "Notițe private",
-    "privateNote": "Notițe pe care doar tu le vezi. Oprește-le înainte să-l trimiți unui editor.",
+    "privateNote": "Notițe pe care le vede doar scriitorul. Oprite înainte să le trimiți unui editor.",
     "premiumSentence": "Descărcarea Atlasului va face parte din premium mai târziu.",
     "premiumNote": "Descărcarea Atlasului face parte din premium.",
     "fileLine": "Un PDF numit „{{fileName}}”, făcut pe acest dispozitiv. {{brand}} nu păstrează nicio copie.",

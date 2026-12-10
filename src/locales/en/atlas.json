@@ -1378,6 +1378,7 @@
     "thisBookNote": "{{title}}, with the series items it uses",
     "wholeSeries": "Whole series",
     "wholeSeriesNote": "{{name}}: every book in order, series items once",
+    "wholeSeriesNoteTwo": "{{name}}: both books in order, series items once",
     "parts": "Parts",
     "part": {
       "cast": "Cast",
@@ -1399,7 +1400,7 @@
     "pictures": "Pictures",
     "picturesNote": "Only pictures that passed the picture check. Others show initials.",
     "private": "Private notes",
-    "privateNote": "Notes only you can see. Turn off before sending it to an editor.",
+    "privateNote": "Notes only the writer sees. Off before sending it to an editor.",
     "premiumSentence": "Downloading the Atlas will be part of premium later.",
     "premiumNote": "Downloading the Atlas is part of premium.",
     "fileLine": "A PDF named “{{fileName}}”, made on this device. {{brand}} keeps no copy.",

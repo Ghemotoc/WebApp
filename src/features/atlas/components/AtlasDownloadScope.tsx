@@ -1,16 +1,19 @@
 /**
  * AtlasDownloadScope: "What" in "Download the Atlas" (story PREMIUM-3, board E43): This book, or
  * the Whole series with every book in order. It shows only when the story is in a series.
- * Who uses it: AtlasDownloadForm. What it calls: AtlasDownloadChoiceRow.
+ * Each is a bordered card with a tick at the right (AtlasChoiceCard, NEWLOOK-8b).
+ * Who uses it: AtlasDownloadForm. What it calls: AtlasChoiceCard.
  */
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
-import { AtlasDownloadChoiceRow } from './AtlasDownloadChoiceRow';
+import { AtlasChoiceCard } from './AtlasChoiceCard';
 
 /** What the choice needs. */
 interface AtlasDownloadScopeProps {
   bookTitle: string;
   seriesName: string;
+  /** How many books the series holds: two say "both books" (board E43). */
+  bookCount: number;
   wholeSeries: boolean;
   onChange: (wholeSeries: boolean) => void;
 }
@@ -23,6 +26,7 @@ interface AtlasDownloadScopeProps {
 export function AtlasDownloadScope({
   bookTitle,
   seriesName,
+  bookCount,
   wholeSeries,
   onChange,
 }: AtlasDownloadScopeProps) {
@@ -32,23 +36,23 @@ export function AtlasDownloadScope({
       <legend className="mb-2 type-label font-semibold text-ink-heading">
         {t('download.what')}
       </legend>
-      <AtlasDownloadChoiceRow
+      <AtlasChoiceCard
         id="atlas-download-this-book"
-        type="radio"
         name="atlas-download-scope"
         label={t('download.thisBook')}
         note={t('download.thisBookNote', { title: bookTitle })}
         isChosen={!wholeSeries}
-        onChange={() => onChange(false)}
+        onChoose={() => onChange(false)}
       />
-      <AtlasDownloadChoiceRow
+      <AtlasChoiceCard
         id="atlas-download-whole-series"
-        type="radio"
         name="atlas-download-scope"
         label={t('download.wholeSeries')}
-        note={t('download.wholeSeriesNote', { name: seriesName })}
+        note={t(bookCount === 2 ? 'download.wholeSeriesNoteTwo' : 'download.wholeSeriesNote', {
+          name: seriesName,
+        })}
         isChosen={wholeSeries}
-        onChange={() => onChange(true)}
+        onChoose={() => onChange(true)}
       />
     </fieldset>
   );
