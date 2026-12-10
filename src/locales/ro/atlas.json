@@ -764,18 +764,17 @@
     },
     "lanes": {
       "heading": "Culoarele perspectivelor",
-      "hint": "Fiecare rând e un capitol, în ordinea cărții, cu un semn în coloana celui care îl povestește.",
+      "hint": "Câte un culoar pentru fiecare personaj care povestește un capitol, în ordinea cărții.",
       "caption": "Capitolele după personajul din perspectiva căruia sunt spuse",
-      "chapterColumn": "Capitol",
       "none": "Niciun capitol nu are încă o perspectivă. Alege una în planul fiecărui capitol.",
       "noChapters": "Povestea nu are încă niciun capitol.",
-      "countsLabel": "Capitole după narator",
-      "countFirst_one": "{{name}}: {{count}} capitol",
-      "countFirst_few": "{{name}}: {{count}} capitole",
-      "countFirst_other": "{{name}}: {{count}} de capitole",
-      "count": "{{name}}: {{count}}",
-      "rowName": "{{number}}. {{title}}",
-      "tellsIt": "povestește"
+      "countsLabel": "Capitolele povestite de fiecare personaj",
+      "tellsIt": "povestește",
+      "chapterWord": "Capitolul",
+      "longestRun": "Cel mai lung șir într-o singură voce: {{name}}, capitolele {{from}} până la {{to}}.",
+      "singles_one": "{{names}} povestește un singur capitol, {{chapters}}.",
+      "singles_few": "{{names}} povestesc câte un capitol, {{chapters}}.",
+      "singles_other": "{{names}} povestesc câte un capitol, {{chapters}}."
     }
   },
   "ideas": {

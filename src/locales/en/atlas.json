@@ -764,18 +764,17 @@
     },
     "lanes": {
       "heading": "Point-of-view lanes",
-      "hint": "Each row is a chapter in book order, with a mark in the column of whoever tells it.",
+      "hint": "One lane for each character who tells a chapter, in book order.",
       "caption": "Chapters by point-of-view character",
-      "chapterColumn": "Chapter",
       "none": "No chapter has a point of view yet. Pick one in each chapter’s plan.",
       "noChapters": "This story has no chapters yet.",
-      "countsLabel": "Chapters by teller",
-      "countFirst_one": "{{name}}: {{count}} chapter",
-      "countFirst_few": "{{name}}: {{count}} chapters",
-      "countFirst_other": "{{name}}: {{count}} chapters",
-      "count": "{{name}}: {{count}}",
-      "rowName": "{{number}}. {{title}}",
-      "tellsIt": "tells it"
+      "countsLabel": "Chapters told by each character",
+      "tellsIt": "tells it",
+      "chapterWord": "Chapter",
+      "longestRun": "Longest run in one voice: {{name}}, chapters {{from}} to {{to}}.",
+      "singles_one": "{{names}} tells one chapter, {{chapters}}.",
+      "singles_few": "{{names}} tell one chapter each, {{chapters}}.",
+      "singles_other": "{{names}} tell one chapter each, {{chapters}}."
     }
   },
   "ideas": {

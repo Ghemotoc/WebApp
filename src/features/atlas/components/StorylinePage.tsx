@@ -107,12 +107,12 @@ function timelineAsideFor(
   return <TimelineAside slug={slug} storyline={storyline} />;
 }
 
-/** The views whose hint sits beside the switch (boards E28 and E29); the lanes keep their own. */
-const viewsWithHintBeside: StorylineView[] = ['board', 'timeline'];
+/** Every view's hint sits beside the switch (boards E28, E29 and E30). */
+const viewsWithHintBeside: StorylineView[] = ['board', 'timeline', 'lanes'];
 
 /**
- * Board, Timeline or Point of view (S1-E17-22) and, on the board and the timeline, the view's hint
- * beside the switch (boards E28 and E29); the lanes draw their own hint under it (board E30). Under them, on the board, where the story stands against
+ * Board, Timeline or Point of view (S1-E17-22) and the view's hint beside the switch (boards E28
+ * to E30). Under them, on the board, where the story stands against
  * the free plan's acts and the "Add act" form once the heading's button opened it.
  */
 function ViewToggle({

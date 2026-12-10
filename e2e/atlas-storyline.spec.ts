@@ -20,8 +20,9 @@
  * - the timeline adds, sorts, changes and deletes events beside dated chapters, says beside a
  *   field what is missing, deletes with Undo and counts the undated chapters apart, with Show
  *   them (S1-E17-20; story 6.10, board E29);
- * - the lanes mark each chapter with "tells it" in its teller's column, count the tellers above
- *   and scroll sideways inside their box on a phone (S1-E17-21; story 6.11, board E30);
+ * - the lanes give each voice a lane across the chapters in book order, mark its chapters with
+ *   "tells it", show each voice's share above and scroll sideways inside their box on a phone
+ *   (S1-E17-21; story 6.11, board E30);
  * - the view toggle remembers the last choice (S1-E17-22);
  * - the page passes axe, doesn't scroll sideways and draws no doodle at 390, 768 and
  *   1440 px, light and night, Romanian and English, each view at every width.
@@ -29,7 +30,7 @@
  * two characters; suspended_user (whose language no other spec changes) gets one small story for
  * the accessibility checks. Both go at the end.
  */
-import { type Browser, type Page } from '@playwright/test';
+import { type Browser, type Locator, type Page } from '@playwright/test';
 import { expect, test } from './support/test';
 
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
@@ -219,6 +220,19 @@ async function dragCard(
 }
 
 /** Opens the chapter plan's "More details" fold, where the point of view sits (CALM-9, D05). */
+/**
+ * Finds a chapter's column in the point-of-view lanes (board E30): the place of its number among
+ * the chapter headings, each of which names the chapter in its title.
+ */
+async function columnOf(table: Locator, title: string): Promise<number> {
+  const titles = await table
+    .locator('thead th[scope="col"]')
+    .evaluateAll((headings) => headings.map((heading) => heading.getAttribute('title') ?? ''));
+  const index = titles.findIndex((heading) => heading.includes(title));
+  expect(index).toBeGreaterThanOrEqual(0);
+  return index;
+}
+
 async function openMoreDetails(page: Page) {
   // Board D05 (NEWLOOK-7b): the plan starts folded to its button.
   const plan = await openChapterPlan(page);
@@ -440,30 +454,31 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     await page.context().close();
   });
 
-  test('the lanes mark each chapter’s teller with “tells it”, with the counts above', async ({
+  test('the lanes mark each chapter’s teller with “tells it”, with the shares above', async ({
     browser,
   }) => {
     const page = await openAs(browser, 'adult_writer', storylineAddress);
     await showView(page, 'Point of view');
-    // Story 6.11: the counts say how the telling is shared, the word "chapters" said once.
-    await expect(
-      page.getByRole('list', { name: 'Chapters by teller' }).getByRole('listitem'),
-    ).toHaveText([/^Ana: \d+ chapters?$/, /^Bogdan: \d+$/]);
+    // Board E30: each voice's share, the numbers written beside the bar.
+    const shares = page
+      .getByRole('list', { name: 'Chapters told by each character' })
+      .getByRole('listitem');
+    await expect(shares).toHaveCount(2);
+    await expect(shares.nth(0)).toContainText('Ana');
+    await expect(shares.nth(0)).toContainText(/\d+ chapters? · [\d,]+ words?/);
+    await expect(shares.nth(1)).toContainText('Bogdan');
+    // One lane per voice, in a real table; the chapters are its columns in book order.
     const table = page.getByRole('table', { name: 'Chapters by point-of-view character' });
-    await expect(table.getByRole('columnheader')).toHaveText(['Chapter', 'Ana', 'Bogdan']);
-    // The mark is the words "tells it", never a colour alone.
-    const stormRow = table.getByRole('row', { name: /Furtuna/ });
-    await expect(stormRow.getByRole('cell').nth(0)).toHaveText('tells it');
-    await expect(stormRow.getByRole('cell').nth(1)).toHaveText('');
-    await expect(
-      table
-        .getByRole('row', { name: /Calmul/ })
-        .getByRole('cell')
-        .nth(1),
-    ).toHaveText('tells it');
-    await expect(table.getByTestId('atlas-lane-row')).toHaveCount(4);
-    // Rows go by number and title ("1. Furtuna"), in book order.
-    await expect(table.getByRole('rowheader').first()).toHaveText(/^\d+\. /);
+    await expect(table.getByTestId('atlas-lane-row')).toHaveCount(2);
+    await expect(table.getByRole('rowheader')).toHaveText([/Ana$/, /Bogdan$/]);
+    const storm = await columnOf(table, 'Furtuna');
+    // The mark is the words "tells it" for a screen reader, never a colour alone.
+    const anaLane = table.getByRole('row', { name: /Ana/ });
+    const bogdanLane = table.getByRole('row', { name: /Bogdan/ });
+    await expect(anaLane.getByRole('cell').nth(storm)).toContainText('tells it');
+    await expect(bogdanLane.getByRole('cell').nth(storm)).toHaveText('');
+    const calm = await columnOf(table, 'Calmul');
+    await expect(bogdanLane.getByRole('cell').nth(calm)).toContainText('tells it');
     await page.context().close();
   });
 
@@ -503,21 +518,23 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     await expect(page.getByTestId('atlas-board-card').filter({ hasText: 'Zorii' })).toContainText(
       'Told by Narrator',
     );
-    // The lanes give the Narrator the last column and a count of their own.
+    // The lanes give the Narrator the last lane and a share of their own.
     await showView(page, 'Point of view');
     const table = page.getByRole('table', { name: 'Chapters by point-of-view character' });
-    await expect(table.getByRole('columnheader')).toHaveText([
-      'Chapter',
-      'Ana',
-      'Bogdan',
-      'Narratoroutside the story',
-    ]);
-    await expect(table.getByRole('row', { name: /Zorii/ }).getByRole('cell').nth(2)).toHaveText(
-      'tells it',
-    );
+    await expect(table.getByRole('rowheader')).toHaveText([/Ana$/, /Bogdan$/, /Narrator$/]);
+    const dawn = await columnOf(table, 'Zorii');
     await expect(
-      page.getByRole('list', { name: 'Chapters by teller' }).getByRole('listitem'),
-    ).toHaveText(['Ana: 1 chapter', 'Bogdan: 1', 'Narrator: 1']);
+      table
+        .getByRole('row', { name: /Narrator/ })
+        .getByRole('cell')
+        .nth(dawn),
+    ).toContainText('tells it');
+    const shares = page
+      .getByRole('list', { name: 'Chapters told by each character' })
+      .getByRole('listitem');
+    await expect(shares).toHaveCount(3);
+    await expect(shares.nth(2)).toContainText('Narrator');
+    await expect(shares.nth(2)).toContainText('1 chapter');
     // A character takes the Narrator off again (one teller at a time).
     await page.goto(`/write/s/${slug}/c/e2estor3`);
     await openMoreDetails(page);

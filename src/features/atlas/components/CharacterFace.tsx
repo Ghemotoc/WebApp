@@ -7,8 +7,9 @@
  * The circle's colour comes from the character's ID, so it stays the same everywhere. The name is
  * always written beside it, so the face is hidden from screen readers.
  * The large size (104 px) heads a character's sheet and the medium one (40 px) marks a row of the
- * Characters list (boards E22 and E23 in the new look, NEWLOOK-8a).
- * Who uses it: CastAtAGlance, CastList, CharacterSheetHeader, PublicCast and
+ * Characters list (boards E22 and E23 in the new look, NEWLOOK-8a); the tiny one (32 px) marks a
+ * voice in the point-of-view lanes (board E30, NEWLOOK-8b).
+ * Who uses it: PovShareBars, PovLanesTable, CastAtAGlance, CastList, CharacterSheetHeader, PublicCast and
  * PublicCharacter. What it calls: initialsOf, beadStyleFor and lib/characterPicture.ts.
  */
 import { beadStyleFor } from '@/features/avatars/lib/beadColours';
@@ -17,8 +18,13 @@ import { initialsOf } from '@/features/people/lib/formatting';
 import type { StoryCharacter } from '../api/characters';
 import { visiblePictureUrl } from '../lib/characterPicture';
 
-/** Each size's box: 36, 40 and 104 px (kit .cini, .cini and .cini.xl). */
-const faceSizeClasses = { small: 'size-9', medium: 'size-10', large: 'size-26' } as const;
+/** Each size's box: 32, 36, 40 and 104 px (kit .cini.s, .cini, .cini and .cini.xl). */
+const faceSizeClasses = {
+  tiny: 'size-8',
+  small: 'size-9',
+  medium: 'size-10',
+  large: 'size-26',
+} as const;
 
 /**
  * Renders the face: 36 px in a list, 64 px at the top of a sheet.
@@ -26,7 +32,8 @@ const faceSizeClasses = { small: 'size-9', medium: 'size-10', large: 'size-26' }
  * @param props.id - the character's ID, which picks the circle's colour
  * @param props.name - the character's name, for the initials
  * @param props.character - the full character when known, for the picture; null shows initials
- * @param props.size - small (36 px, the default), medium (40 px) or large (104 px)
+ * @param props.size - tiny (32 px, the point-of-view lanes, board E30), small (36 px, the
+ *   default), medium (40 px) or large (104 px)
  * @param props.alt - the picture's description where the face stands for the picture itself (the
  *   sheet's header, story 6.4: "with alt text to describe it"); left out in a list, where the name
  *   beside it says who it is
@@ -42,7 +49,7 @@ export function CharacterFace({
   id: string;
   name: string;
   character: Pick<StoryCharacter, 'picture' | 'pictureAlt'> | null;
-  size?: 'small' | 'medium' | 'large';
+  size?: 'tiny' | 'small' | 'medium' | 'large';
   alt?: string;
 }) {
   const pictureUrl = character === null ? null : visiblePictureUrl(character);
