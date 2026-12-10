@@ -179,3 +179,6 @@ IDEA-20261121-2 Scroll a chapter by itself at a chosen pace; -3 A "Just finished
 
 ### Sent 29 Nov 2026 (doc tabs by category in "Product: feature ideas"; Notion skipped, it was deleted on 27 Nov)
 IDEA-20261129-1 Go to a chapter by its number; -2 Browse classics by the writer's country; -3 A scene break that looks the same everywhere; -4 Thank my first readers; -5 Keep an unsent comment if I leave the page; -6 Offer to help moderate a space; -7 See how many pupils have joined the class; -8 A reference number for every report; -9 Screen readers hear new comments as they arrive; -10 The original title beside a translated classic.
+
+### Sent 10 Dec 2026 (Tracker rows plus category tabs in "Product: feature ideas"; the 8 and 9 Dec runs were missed because of the usage limit)
+IDEA-20261210-1 Read a story with one friend; -2 Peek at the first paragraph from a story card; -3 A story timeline that checks ages and dates; -4 Revision passes: tick each chapter off a checklist; -5 How my writing changed: first chapter against my latest; -6 Thank everyone who commented on a chapter in one go; -7 A weekly prompt inside a space; -8 Show where a hand-in matches a classic in the library; -9 A short wait before a new contact can message a teen; -10 Hear where I am in a chapter with one key; -11 Sámi letters and a Sámi shelf.
