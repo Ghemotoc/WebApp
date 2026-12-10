@@ -12,7 +12,7 @@
  *   semibold and underlined (A01);
  * - for a visitor, Read, Write, Together and Classes as menus, then Help, which steps aside under
  *   1,200 px (A02);
- * - the end slot AppLayout fills: Search, Messages, the bell and the avatar for a member; Search,
+ * - the end slot AppLayout fills: Search, the Inbox and the avatar for a member; Search,
  *   the language, Log in and Join free for a visitor.
  * Below 1024 px AppLayout draws PhoneHeader or FocusHeader instead.
  * Decisions: links appear only when their page exists (src/app/navigation.ts).
@@ -41,7 +41,7 @@ import { useHomeAddress } from '@/features/hub/hooks/useHomeAddress';
 /** What the top bar needs. All optional: AppLayout uses the defaults. */
 export interface TopBarProps {
   navigationItems?: NavigationItem[];
-  /** Controls at the right-hand end: Search, the bell and the account, or Log in and Join free. */
+  /** Controls at the right-hand end: Search, the Inbox and the account, or Log in and Join free. */
   endSlot?: ReactNode;
   /** The navigation's accessible name; a specimen on /design passes its own so it isn't a second "Main". */
   navigationLabel?: string;

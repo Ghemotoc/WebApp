@@ -1,9 +1,8 @@
 /**
- * countBadgeText: the words on a CountBadge (design books item 16; Robert's decision card
- * "Small number, 9+ cap", 24 Nov 2026, 05:17 UTC). Kept apart from the component so the
- * component file exports only a component (React fast refresh).
- * Who uses it: CountBadge, NotificationBell and MessagesHeaderLink (badgeLinkName), and their
- * tests. What it calls: nothing.
+ * countBadgeText: the words of a small count in the top bar (design books item 16; Robert's
+ * decision card "Small number, 9+ cap", 24 Nov 2026, 05:17 UTC).
+ * Who uses it: InboxHeaderLink (NEWLOOK-9a; the bell and the Messages link used it before) and
+ * its tests. What it calls: nothing.
  */
 
 /** The biggest number the badge spells out; anything above shows as "9+". */
@@ -31,9 +30,9 @@ export interface BadgeLinkNameKeys {
 }
 
 /**
- * The accessible name of a top-bar link that carries a CountBadge, so the name always holds what
- * the badge shows (WCAG 2.5.3, label in name): "Notifications, 3 new", and "Notifications, 9+
- * new" once the badge says "9+" (axe's label-content-name-mismatch otherwise).
+ * The accessible name of a top-bar link that carries a count, so the name always holds what
+ * the count shows (WCAG 2.5.3, label in name): "Inbox, 3 new", and "Inbox, 9+ new" once the
+ * count says "9+" (axe's label-content-name-mismatch otherwise).
  *
  * @param t - a translation function
  * @param keys - the three locale keys; `some` is plural on {{count}}, `many` says {{number}}

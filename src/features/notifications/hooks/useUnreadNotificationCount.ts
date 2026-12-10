@@ -1,7 +1,7 @@
 /**
  * useUnreadNotificationCount: the number on the top bar's bell (story S1-E7-01, criterion 3).
  *
- * Who calls it: NotificationBell. What it calls: api/notifications.ts →
+ * Who calls it: InboxHeaderLink (NEWLOOK-9a). What it calls: api/notifications.ts →
  * my_unread_notification_count().
  * Decision (READ-3): the count is read every minute and whenever the person comes back to the
  * tab, instead of a Realtime channel; Realtime can replace this later without changing the table.

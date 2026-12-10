@@ -5,9 +5,9 @@
  * What it proves:
  * - new followers, a comment on the reader's chapter and a moderation decision reach the reader
  *   through the real triggers and the notification job (criteria 1 and 4);
- * - in night mode the bell's count is near-black on a white badge (accessibility check, 6 Nov 2026);
- * - the bell's badge counts the unread ones, the tabs narrow the list, and "Mark as read" clears
- *   the badge (criteria 2 and 3; user story 4.1, board E11);
+ * - in night mode the Inbox button's count is raspberry with white figures (NEWLOOK-9a, A01);
+ * - the Inbox button counts the unread ones, the tabs narrow the list, and "Mark as read" clears
+ *   the count (criteria 2 and 3; user story 4.1, board E11);
  * - the page has no serious axe issue and no sideways scroll at 390, 768 and 1440 px, in light
  *   and night, Romanian and English (CLAUDE.md rules 9 and 21), and no doodle is drawn.
  * Test data: a throwaway account of its own (so other specs' notifications never mix in) with a
@@ -20,6 +20,7 @@ import { THEME_STORAGE_KEY } from '../src/lib/theme';
 
 import { checkScreen, everyView } from './support/accessibility';
 import { runSql } from './support/database';
+import { inboxButton, inboxButtonWithCount } from './support/inboxButton';
 import { expectNoDoodles } from './support/noDoodles';
 import { makeTestClient, useSessionInBrowser } from './support/personas';
 import { createTestAccount, removeTestAccount } from './support/testAccounts';
@@ -88,39 +89,42 @@ test.describe('in-app notifications (S1-E7-01)', () => {
   test.beforeAll(seedNotifications);
   test.afterAll(cleanUp);
 
-  test('in night mode the bell shows a small count in white; the full count is in its name', async ({
+  test('in night mode the Inbox button shows a raspberry count; the full count is in its name', async ({
     browser,
   }) => {
     // Design books item 16 (Robert's pick, 24 Nov 2026): something new shows a small count, 1 to 9
-    // then 9+, in place of the CALM-2 dot. At night the count badge is white (#f5f5f5) with
-    // near-black text; the link's name ("Notifications, 3 new") carries the full count, so the
-    // badge is aria-hidden and never the only cue.
+    // then 9+. Since NEWLOOK-9a (board A01) it sits on the quiet Inbox button, raspberry #BA1650
+    // with white figures by day and at night; the link's name ("Inbox, 3 new") carries the full
+    // count, so the count is aria-hidden and never the only cue.
     const page = await openSignedIn(browser);
     await page
       .context()
       .addInitScript(([key]) => localStorage.setItem(key, 'night'), [THEME_STORAGE_KEY] as const);
     await page.goto('/discover');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'night');
-    const bell = page.getByRole('link', { name: /^Notifications, (\d|9\+) new$/ });
-    const name = (await bell.getAttribute('aria-label')) ?? '';
+    const inbox = inboxButtonWithCount(page);
+    const name = (await inbox.getAttribute('aria-label')) ?? '';
     const count = Number(/(\d+) new/.exec(name)?.[1] ?? '0');
-    const badge = bell.locator('[data-count-badge]');
+    const badge = inbox.locator('[data-count-badge]');
     await expect(badge).toHaveText(count > 9 ? '9+' : String(count));
     await expect(badge).toHaveAttribute('aria-hidden', 'true');
-    await expect(badge).toHaveCSS('background-color', 'rgb(245, 245, 245)');
-    await expect(badge).toHaveCSS('color', 'rgb(14, 14, 16)');
+    await expect(badge).toHaveCSS('background-color', 'rgb(186, 22, 80)');
+    await expect(badge).toHaveCSS('color', 'rgb(255, 255, 255)');
     await page.context().close();
   });
 
-  test('the bell counts what is new, the page lists it and "Mark as read" clears it', async ({
+  test('the Inbox button counts what is new, the page lists it and "Mark as read" clears it', async ({
     browser,
   }) => {
     const page = await openSignedIn(browser);
     await page.goto('/discover');
-    // Step 1: the bell says three are new: the grouped followers, the comment and the decision.
-    const bell = page.getByRole('link', { name: 'Notifications, 3 new' });
-    await expect(bell).toBeVisible();
-    await bell.click();
+    // Step 1: the Inbox button says three are new: the grouped followers, the comment and the
+    // decision (this fresh account has no chats, so every count is a note; NEWLOOK-9a).
+    const inbox = page.getByRole('link', { name: 'Inbox, 3 new' });
+    await expect(inbox).toBeVisible();
+    await inbox.click();
+    await expect(page).toHaveURL(/\/inbox$/);
+    await page.goto('/notifications');
     await expect(page.getByRole('heading', { level: 1, name: 'Notifications' })).toBeVisible();
     await expect(page.getByText('3 new since you last looked.')).toBeVisible();
     // Step 2: the rows, under Today.
@@ -140,7 +144,7 @@ test.describe('in-app notifications (S1-E7-01)', () => {
     // Step 4: "Mark as read" clears the count and the badge.
     await page.getByRole('button', { name: 'Mark as read' }).click();
     await expect(page.getByText('You’re caught up.')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Notifications', exact: true })).toBeVisible();
+    await expect(inboxButton(page)).toHaveAccessibleName('Inbox');
     await expectNoDoodles(page);
     // Step 5: "How you’re told" opens Settings › Notifications (board E11).
     await page.getByRole('link', { name: 'Change notification settings' }).click();
