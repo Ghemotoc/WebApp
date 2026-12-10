@@ -8,6 +8,8 @@
  * (BoardMoveNotice; board E28, NEWLOOK-8b). After a move, focus goes back to the moved card, so a
  * keyboard user can keep moving it. While a card is dragged (CALM-9, board E28), a lifted copy
  * follows the pointer and a polite live region says where it would land ("Becomes chapter 4").
+ * With the keyboard, Space picks the focused card up, the arrow keys move it and Space puts it
+ * down (useBoardPickUp; board E28, NEWLOOK-8b); a second live region says each step.
  * Who uses it: StorylinePage. What it calls: useBoardMoves, useBoardDrag, lib/boardColumns.ts,
  * lib/boardDrag.ts, BoardColumnSection and BoardCardFace.
  */
@@ -19,11 +21,13 @@ import { Notice } from '@/components/ui/Notice';
 import type { BoardMove, Storyline } from '../api/storyline';
 import { useBoardDrag } from '../hooks/useBoardDrag';
 import { useBoardMoves } from '../hooks/useBoardMoves';
+import { BoardPickUpContext } from '../hooks/useBoardPickUp';
 import { useChapterLabels } from '../hooks/useChapterLabels';
 import { boardColumns, chapterNumbers, type BoardTarget } from '../lib/boardColumns';
 import { numberAfterMove } from '../lib/boardDrag';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
+import { boardMoveHintId } from './BoardCard';
 import { BoardCardFace } from './BoardCardFace';
 import { BoardColumnSection } from './BoardColumnSection';
 import { BoardMoveNotice } from './BoardMoveNotice';
@@ -88,6 +92,89 @@ function LiftedCard(props: { slug: string; storyline: Storyline; code: string | 
   );
 }
 
+/**
+ * The keyboard's pick-up (board E28): which card is held, and the words a screen reader hears
+ * ("Chapter 4: picked up …", then "Chapter 5: put down.").
+ *
+ * @param labelOf - each chapter's label as the board shows it now
+ * @returns the context value for the cards and the words for the live region
+ */
+function useKeyboardPickUp(labelOf: (code: string) => string) {
+  const { t } = useAtlasTranslation();
+  const [pickedCode, setPicked] = useState<string | null>(null);
+  const [droppedCode, setDroppedCode] = useState<string | null>(null);
+
+  /** Picks a card up (a code) or puts the held one down (null), remembering it for the words. */
+  function setPickedCode(code: string | null) {
+    setDroppedCode(code === null ? pickedCode : null);
+    setPicked(code);
+  }
+
+  // The held card's label follows its moves ("Chapter 4" becomes "Chapter 5"), so each move is
+  // heard again with the card's new place.
+  let words = '';
+  if (pickedCode !== null) {
+    words = t('storyline.board.keyboard.pickedUp', { label: labelOf(pickedCode) });
+  } else if (droppedCode !== null) {
+    words = t('storyline.board.keyboard.putDown', { label: labelOf(droppedCode) });
+  }
+  return { pickUp: { pickedCode, setPickedCode }, words };
+}
+
+/**
+ * What a screen reader hears while a card moves: where a dragged card would land ("Becomes
+ * chapter 4"), and what the keyboard's pick-up did (picked up, moved, put down).
+ */
+function BoardLiveWords({
+  dragWords,
+  keyboardWords,
+}: {
+  dragWords: string;
+  keyboardWords: string;
+}) {
+  return (
+    <>
+      <p aria-live="polite" className="sr-only">
+        {dragWords}
+      </p>
+      <p aria-live="polite" className="sr-only">
+        {keyboardWords}
+      </p>
+    </>
+  );
+}
+
+/** Board E28: how a card moves, under the board; every card's grip points to it. */
+function BoardMoveHint() {
+  const { t } = useAtlasTranslation();
+  return (
+    <p id={boardMoveHintId} className="m-0 type-meta text-ink-muted">
+      {t('storyline.board.moveHint')}
+    </p>
+  );
+}
+
+/**
+ * Focus follows the moved card once the board has redrawn with it in its new place: its grip
+ * while the keyboard holds it picked up, so the arrow keys keep moving it, else the card itself.
+ *
+ * @param storyline - the board as drawn now (a new one after each move)
+ * @param movedCode - the card moved last, or null
+ * @param pickedCode - the card the keyboard holds, or null
+ */
+function useFocusMovedCard(
+  storyline: Storyline,
+  movedCode: string | null,
+  pickedCode: string | null,
+) {
+  useEffect(() => {
+    if (movedCode === null) return;
+    const gripId = `atlas-board-grip-${movedCode}`;
+    const targetId = pickedCode === movedCode ? gripId : `atlas-board-card-${movedCode}`;
+    document.getElementById(targetId)?.focus();
+  }, [storyline, movedCode, pickedCode]);
+}
+
 /** Over the board: the plain message after a failed move, and the note for a waiting move. */
 function BoardNotes({
   moves,
@@ -143,7 +230,6 @@ export function ChapterBoard({
   refresh,
   addChapter,
 }: ChapterBoardProps) {
-  const { t } = useAtlasTranslation();
   const moves = useBoardMoves(savedStoryline, refresh);
   // The board draws a move as soon as it is made, before the database answers (design books 13).
   const storyline = moves.shownStoryline;
@@ -155,10 +241,10 @@ export function ChapterBoard({
     moves.pendingMove === null ? storyline.chapters : savedStoryline.chapters,
   );
 
-  // Focus follows the moved card once the board has redrawn with it in its new place.
-  useEffect(() => {
-    if (movedCode !== null) document.getElementById(`atlas-board-card-${movedCode}`)?.focus();
-  }, [storyline, movedCode]);
+  const keyboard = useKeyboardPickUp(labelOf);
+  const { pickedCode } = keyboard.pickUp;
+
+  useFocusMovedCard(storyline, movedCode, pickedCode);
 
   /** Moves a card and remembers it for the focus. */
   function move(code: string, target: BoardTarget) {
@@ -173,35 +259,33 @@ export function ChapterBoard({
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <BoardNotes moves={moves} savedStoryline={savedStoryline} />
-      {/* Says where a dragged card would land, in the interface language. */}
-      <p aria-live="polite" className="sr-only">
-        {gapLabel}
-      </p>
-      <DndContext {...drag.contextProps}>
-        <BoardRegion>
-          {columns.map((column, columnIndex) => (
-            <BoardColumnSection
-              key={column.actId ?? 'no-act'}
-              slug={slug}
-              storyline={storyline}
-              columns={columns}
-              columnIndex={columnIndex}
-              labelOf={labelOf}
-              draggedCode={drag.draggedCode}
-              dropTarget={drag.target}
-              gapLabel={gapLabel}
-              waiting={waiting}
-              move={move}
-              addChapter={addChapter}
-            />
-          ))}
-        </BoardRegion>
-        <DragOverlay>
-          <LiftedCard slug={slug} storyline={storyline} code={drag.draggedCode} />
-        </DragOverlay>
-      </DndContext>
-      {/* Board E28: how a card moves, under the board. */}
-      <p className="m-0 type-meta text-ink-muted">{t('storyline.board.moveHint')}</p>
+      <BoardLiveWords dragWords={gapLabel} keyboardWords={keyboard.words} />
+      <BoardPickUpContext value={keyboard.pickUp}>
+        <DndContext {...drag.contextProps}>
+          <BoardRegion>
+            {columns.map((column, columnIndex) => (
+              <BoardColumnSection
+                key={column.actId ?? 'no-act'}
+                slug={slug}
+                storyline={storyline}
+                columns={columns}
+                columnIndex={columnIndex}
+                labelOf={labelOf}
+                draggedCode={drag.draggedCode}
+                dropTarget={drag.target}
+                gapLabel={gapLabel}
+                waiting={waiting}
+                move={move}
+                addChapter={addChapter}
+              />
+            ))}
+          </BoardRegion>
+          <DragOverlay>
+            <LiftedCard slug={slug} storyline={storyline} code={drag.draggedCode} />
+          </DragOverlay>
+        </DndContext>
+      </BoardPickUpContext>
+      <BoardMoveHint />
     </div>
   );
 }

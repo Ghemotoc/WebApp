@@ -707,14 +707,20 @@
         "othersNone": ".",
         "readersKeep": "Readers keep their place and their comments."
       },
-      "moveHint": "Drag a card by its dots, or use its More menu: Earlier, Later, Previous act, Next act.",
+      "moveHint": "Drag a card by its dots, or use its More menu: Earlier, Later, Previous act, Next act. With a keyboard, Space picks a card up, the arrow keys move it and Space puts it down.",
       "toldBy": "Told by {{name}}",
       "scheduled": "Scheduled",
       "actNumber": "Act {{number}}",
       "actLabel": "{{act}} · {{name}}",
       "chapters_one": "{{count}} chapter",
       "chapters_few": "{{count}} chapters",
-      "chapters_other": "{{count}} chapters"
+      "chapters_other": "{{count}} chapters",
+      "cardName": "{{label}}: {{title}}",
+      "keyboard": {
+        "pickedUp": "{{label}}: picked up. The arrow keys move it: up and down within the act, left and right to another act. Space puts it down.",
+        "putDown": "{{label}}: put down.",
+        "gripName": "Pick up {{name}}"
+      }
     },
     "timeline": {
       "heading": "Timeline",

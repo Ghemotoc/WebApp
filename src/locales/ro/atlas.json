@@ -707,14 +707,20 @@
         "othersNone": ".",
         "readersKeep": "Cititorii își păstrează locul și comentariile."
       },
-      "moveHint": "Trage un card de puncte sau folosește meniul Mai mult: Mai devreme, Mai târziu, Actul anterior, Actul următor.",
+      "moveHint": "Trage un card de puncte sau folosește meniul Mai mult: Mai devreme, Mai târziu, Actul anterior, Actul următor. De la tastatură, Spațiu ridică un card, săgețile îl mută, iar Spațiu îl lasă jos.",
       "toldBy": "Povestit de {{name}}",
       "scheduled": "Programat",
       "actNumber": "Actul {{number}}",
       "actLabel": "{{act}} · {{name}}",
       "chapters_one": "{{count}} capitol",
       "chapters_few": "{{count}} capitole",
-      "chapters_other": "{{count}} de capitole"
+      "chapters_other": "{{count}} de capitole",
+      "cardName": "{{label}}: {{title}}",
+      "keyboard": {
+        "pickedUp": "{{label}}: ridicat. Săgețile îl mută: sus și jos în act, stânga și dreapta în alt act. Spațiu îl lasă jos.",
+        "putDown": "{{label}}: lăsat jos.",
+        "gripName": "Ridică {{name}}"
+      }
     },
     "timeline": {
       "heading": "Cronologie",

@@ -12,6 +12,8 @@
  *   (design books item 13);
  * - the move buttons move a card within and between acts, and a drag does the same; a move that
  *   renumbers published chapters asks first in a note over the board, and "Put it back" changes nothing;
+ * - with a keyboard, Space on a card's grip picks it up, the arrow keys move it between acts with
+ *   the focus kept on the grip, and Space puts it down (board E28, NEWLOOK-8b);
  * - "Add chapter" adds a draft at the end of its act;
  * - "Add act" adds a column, "Edit act" renames it, and deleting it asks first and moves its
  *   chapters to "No act" without deleting any (GAPS-2a); a double click adds one act and another
@@ -314,6 +316,29 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     await expect.poll(() => columnTitles(page, 'Act II')).toEqual(['Calmul']);
     await expect.poll(bookOrder).toBe('Furtuna,Calmul,Zorii');
     await expectMoveUnavailable(page, 'Zorii', 'Next act');
+    await page.context().close();
+  });
+
+  test('with a keyboard, Space picks a card up by its grip, the arrow keys move it and Space puts it down', async ({
+    browser,
+  }) => {
+    // Board E28 (NEWLOOK-8b). The test before leaves Calmul alone in Act II; this one takes it to
+    // Act I and back, so the order the next tests start from stays the same.
+    const page = await openAs(browser, 'adult_writer', storylineAddress);
+    const grip = page.getByRole('button', { name: 'Pick up Chapter 2: Calmul', exact: true });
+    await grip.focus();
+    await page.keyboard.press('Space');
+    await expect(grip).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.press('ArrowLeft');
+    await expect.poll(() => columnTitles(page, 'Act I')).toEqual(['Furtuna', 'Calmul']);
+    // Focus stays on the grip, so the next arrow key moves the same card again.
+    await expect(grip).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => columnTitles(page, 'Act II')).toEqual(['Calmul']);
+    await expect(grip).toBeFocused();
+    await page.keyboard.press('Space');
+    await expect(grip).toHaveAttribute('aria-pressed', 'false');
+    await expect.poll(bookOrder).toBe('Furtuna,Calmul,Zorii');
     await page.context().close();
   });
 

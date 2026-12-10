@@ -33,6 +33,8 @@ export interface BoardCardFaceProps {
   povName: string | null;
   /** The card's "…" menu; null on the lifted copy. */
   menu: ReactNode;
+  /** The grip as a pick-up button (BoardCardGrip) on the board; left out, a plain picture. */
+  grip?: ReactNode;
   /** True for the lifted copy that follows the pointer. */
   isCopy?: boolean;
 }
@@ -101,20 +103,31 @@ function CardTitle({
  *
  * @returns the grip, the meta line, the title, the menu and the facts
  */
-export function BoardCardFace({ slug, chapter, label, povName, menu, isCopy }: BoardCardFaceProps) {
+export function BoardCardFace({
+  slug,
+  chapter,
+  label,
+  povName,
+  menu,
+  grip,
+  isCopy,
+}: BoardCardFaceProps) {
   const { t } = useAtlasTranslation();
   return (
     // Board E28 (.chcard): 12 px above and below, the grip's 24 px on the left, 4 px on the
     // right beside the "…", 4 px between the lines.
     <div className="relative flex flex-col gap-1 py-3 pr-1 pl-6">
-      {/* The grip only shows that the card can be dragged: the whole card is the handle. It sits
-          in the card's left padding, so the words keep the full width board E28 gives them. */}
-      <span
-        aria-hidden="true"
-        className="absolute top-3 left-1 grid h-8 w-4 cursor-grab place-items-center text-ink-muted"
-      >
-        <ActionIcon name="grip" size={16} />
-      </span>
+      {/* The grip shows that the card can be dragged (the whole card is the handle); on the board
+          it is also the keyboard's pick-up button (BoardCardGrip). It sits in the card's left
+          padding, so the words keep the full width board E28 gives them. */}
+      {grip ?? (
+        <span
+          aria-hidden="true"
+          className="absolute top-3 left-0 grid h-8 w-6 cursor-grab place-items-center text-ink-muted"
+        >
+          <ActionIcon name="grip" size={16} />
+        </span>
+      )}
       <div className="flex items-start gap-2">
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <MetaLine
