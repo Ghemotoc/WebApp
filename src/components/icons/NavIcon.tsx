@@ -5,7 +5,7 @@
  * The liquid glass design has no doodles (Robert, 7 Nov 2026), so the header and the tab bar use
  * these plain icons, each always with a written label or an accessible name beside it.
  * Decorative: hidden from screen readers.
- * Who uses it: TabBar, PhoneHeader, NotificationBell, MessagesHeaderLink, the back links of
+ * Who uses it: TabBar, PhoneHeader, the back links of
  * Messages and moderator mail, and ReportButton's pill and icon looks (the flag, bundle G8c). The
  * action icons of the messages pages live in ActionIcon, so this file stays small: every page,
  * the chapter reader included, loads it. What it calls: nothing.

@@ -27,6 +27,7 @@ import { expect, test } from './support/test';
 
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
+import { inboxButtonWithCount, inboxCount } from './support/inboxButton';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
 
 /** The seeded chat between teacher and adult_writer (supabase/seed.sql). */
@@ -112,19 +113,23 @@ test.describe('private messages (S1-E9-01)', () => {
     await page.getByRole('button', { name: 'Send' }).click();
     await expect(chatOn(page).getByText('Here are my answers for Friday.')).toBeVisible();
     await expect(page.getByLabel('Message to teacher')).toHaveValue('');
-    // Step 3: teacher sees the count in the top bar, opens the chat and the count goes.
+    // Step 3: teacher sees a count on the Inbox button (NEWLOOK-9a: one count for chats and
+    // notes), opens the chat and the count drops by one.
     const teacher = await openAs(browser, 'teacher', '/discover');
-    const link = teacher.getByRole('link', { name: 'Messages, 1 chat with new messages' });
+    const link = inboxButtonWithCount(teacher);
     await expect(link).toBeVisible();
+    const countBefore = await inboxCount(teacher);
     await link.click();
-    // adult_writer writes as their pen name, Lia Scrie.
+    await expect(teacher).toHaveURL(/\/inbox$/);
+    // adult_writer writes as their pen name, Lia Scrie. The chat page holds the full chat.
+    await teacher.goto('/messages');
     await teacher.locator('a[href="/messages/adult_writer"]').click();
     await expect(chatOn(teacher).getByText('Here are my answers for Friday.')).toBeVisible();
     // The other person's message has its own Report, in its "…" (rule 6; user story 4.3).
     await expect(
       teacher.getByRole('button', { name: /^More for the message from Lia Scrie/ }),
     ).toHaveCount(2);
-    await expect(teacher.getByRole('link', { name: 'Messages', exact: true })).toBeVisible();
+    if (countBefore < 10) await expect.poll(() => inboxCount(teacher)).toBe(countBefore - 1);
   });
 
   test('a first message to someone who doesn’t follow you is a request until they accept', async ({
