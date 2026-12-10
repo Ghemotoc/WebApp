@@ -6895,6 +6895,7 @@ export type Database = {
           avatar_picture_id: string | null;
           avatar_recipe: Json | null;
           bio: string;
+          birth_date: string | null;
           birth_month: number | null;
           birth_year: number | null;
           birthday_month: number | null;
@@ -6982,6 +6983,7 @@ export type Database = {
           avatar_picture_id?: string | null;
           avatar_recipe?: Json | null;
           bio?: string;
+          birth_date?: string | null;
           birth_month?: number | null;
           birth_year?: number | null;
           birthday_month?: number | null;
@@ -7046,6 +7048,7 @@ export type Database = {
           avatar_picture_id?: string | null;
           avatar_recipe?: Json | null;
           bio?: string;
+          birth_date?: string | null;
           birth_month?: number | null;
           birth_year?: number | null;
           birthday_month?: number | null;
@@ -13575,6 +13578,10 @@ export type Database = {
         Args: { reason_given: string; target_story_id: string };
         Returns: string;
       };
+      admin_set_birth_date: {
+        Args: { new_birth_date: string; reason_given: string; target_user_id: string };
+        Returns: string;
+      };
       admin_set_birthday: {
         Args: { reason_given: string; target_user_id: string; wanted_month?: number };
         Returns: boolean;
@@ -14052,6 +14059,10 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: Database['public']['Enums']['age_band'];
       };
+      age_band_for_age: {
+        Args: { age: number; check_result: Database['public']['Enums']['age_check_result'] };
+        Returns: Database['public']['Enums']['age_band'];
+      };
       age_band_from_birth: {
         Args: {
           birth_month: number;
@@ -14103,6 +14114,7 @@ export type Database = {
         };
         Returns: number;
       };
+      age_on: { Args: { birth_date: string; on_date: string }; Returns: number };
       age_rule_for: {
         Args: { country_code: string; region_code?: string };
         Returns: {
@@ -14146,6 +14158,10 @@ export type Database = {
           country_code: string;
           region_code?: string;
         };
+        Returns: string;
+      };
+      age_rule_outcome_for_age: {
+        Args: { age: number; country_code: string; region_code?: string };
         Returns: string;
       };
       ages_allow_messages: {
@@ -14305,6 +14321,7 @@ export type Database = {
         };
         Returns: string;
       };
+      birth_date_problem: { Args: { typed_date: string }; Returns: string };
       birth_year_needs_month: { Args: { birth_year: number; on_date: string }; Returns: boolean };
       birth_year_needs_month_where: {
         Args: { birth_year: number; country_code: string; on_date: string; region_code?: string };
@@ -14510,6 +14527,7 @@ export type Database = {
           avatar_picture_id: string | null;
           avatar_recipe: Json | null;
           bio: string;
+          birth_date: string | null;
           birth_month: number | null;
           birth_year: number | null;
           birthday_month: number | null;
@@ -15304,6 +15322,10 @@ export type Database = {
           country_code: string;
           region_code?: string;
         };
+        Returns: string;
+      };
+      closed_market_age_outcome_for_age: {
+        Args: { age: number; country_code: string; region_code?: string };
         Returns: string;
       };
       cms_band_problems: {
@@ -16515,6 +16537,7 @@ export type Database = {
         Returns: boolean;
       };
       is_active_member: { Args: Record<PropertyKey, never>; Returns: boolean };
+      is_age_check_country_closed: { Args: { country_code: string }; Returns: boolean };
       is_blocked_with: { Args: { other_user_id: string }; Returns: boolean };
       is_classics_account: { Args: { person_id: string }; Returns: boolean };
       is_email_banned: { Args: { email: string }; Returns: boolean };
@@ -17108,6 +17131,7 @@ export type Database = {
           avatar_picture_id: string | null;
           avatar_recipe: Json | null;
           bio: string;
+          birth_date: string | null;
           birth_month: number | null;
           birth_year: number | null;
           birthday_month: number | null;
@@ -17347,6 +17371,7 @@ export type Database = {
       my_data_requests: { Args: Record<PropertyKey, never>; Returns: Json };
       my_discover_cards: { Args: Record<PropertyKey, never>; Returns: Json };
       my_embeds: { Args: { embed_ids: string[] }; Returns: Json };
+      my_finish_account: { Args: Record<PropertyKey, never>; Returns: Json };
       my_followers: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -17869,6 +17894,20 @@ export type Database = {
         Args: { body: string; first_block: number; last_block: number };
         Returns: string;
       };
+      person_age: {
+        Args: { birth_date: string; birth_month: number; birth_year: number; on_date: string };
+        Returns: number;
+      };
+      person_age_band: {
+        Args: {
+          birth_date: string;
+          birth_month: number;
+          birth_year: number;
+          check_result: Database['public']['Enums']['age_check_result'];
+          on_date: string;
+        };
+        Returns: Database['public']['Enums']['age_band'];
+      };
       picture_check_is_signed: { Args: { payload: string; signature: string }; Returns: boolean };
       picture_is_visible: { Args: { bucket: string; path: string }; Returns: boolean };
       picture_item_content: { Args: { picture_id: string }; Returns: Json };
@@ -18016,6 +18055,7 @@ export type Database = {
           avatar_picture_id: string | null;
           avatar_recipe: Json | null;
           bio: string;
+          birth_date: string | null;
           birth_month: number | null;
           birth_year: number | null;
           birthday_month: number | null;
@@ -19297,6 +19337,7 @@ export type Database = {
       };
       set_my_avatar_recipe: { Args: { recipe: Json }; Returns: Json };
       set_my_bio: { Args: { new_bio: string }; Returns: string };
+      set_my_birth_date: { Args: { new_birth_date: string }; Returns: string };
       set_my_birthday: { Args: { wanted_month?: number }; Returns: Json };
       set_my_country: { Args: { country_code: string; region_code?: string }; Returns: Json };
       set_my_handle: { Args: { new_handle: string }; Returns: string };
@@ -19432,7 +19473,18 @@ export type Database = {
       shown_count: { Args: { total: number }; Returns: number };
       sign_in_pause_until: { Args: { email_hash: string }; Returns: string };
       sign_out_everywhere: { Args: { target_user_id: string }; Returns: undefined };
+      sign_up_age: {
+        Args: { sign_up_data: Json };
+        Returns: {
+          age: number;
+          birth_date: string;
+          birth_month: number;
+          birth_year: number;
+        }[];
+      };
       sign_up_age_outcome: { Args: { birth_month?: number; birth_year: number }; Returns: string };
+      sign_up_age_outcome_for_age: { Args: { age: number }; Returns: string };
+      sign_up_birth_date: { Args: { sign_up_data: Json }; Returns: string };
       sign_up_birth_month: { Args: { birth_year: number; sign_up_data: Json }; Returns: number };
       sign_up_birth_year: { Args: { sign_up_data: Json }; Returns: number };
       sign_up_country: { Args: { sign_up_data: Json }; Returns: Json };
@@ -19444,6 +19496,10 @@ export type Database = {
           country_code: string;
           region_code?: string;
         };
+        Returns: string;
+      };
+      sign_up_market_outcome_for_age: {
+        Args: { age: number; country_code: string; region_code?: string };
         Returns: string;
       };
       sign_up_rule_of: { Args: { message: string }; Returns: string };
@@ -21030,7 +21086,8 @@ export type Database = {
         | 'legal_acceptance_required'
         | 'suspended'
         | 'banned'
-        | 'waitlisted';
+        | 'waitlisted'
+        | 'birth_date_missing';
       ad_format: 'wide' | 'portrait' | 'side_box' | 'list_card';
       ad_label: 'sponsored' | 'ad' | 'house';
       age_band: 'under_13' | '13_to_15' | '16_to_17' | '18_plus' | 'unknown';
@@ -21436,6 +21493,7 @@ export const Constants = {
         'suspended',
         'banned',
         'waitlisted',
+        'birth_date_missing',
       ],
       ad_format: ['wide', 'portrait', 'side_box', 'list_card'],
       ad_label: ['sponsored', 'ad', 'house'],
