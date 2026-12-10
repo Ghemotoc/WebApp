@@ -4,7 +4,8 @@
  * names, or a line asking the reader to pick one. On phones and tablets it takes the whole width
  * while something is open, under a "Back to the Inbox" link (CLAUDE.md rule 21: one thing at a
  * time below 1024 px).
- * Who shows it: InboxPage. What it calls: InboxChatPanel and InboxNotePanel.
+ * Who shows it: InboxPage. What it calls: InboxChatPanel, InboxNotePanel and InboxDecisionPanel
+ * (a decision about the reader's post, board E17).
  */
 import { Link } from 'react-router';
 
@@ -15,6 +16,7 @@ import { inboxHref, type InboxFilter } from '../lib/inboxItems';
 import { useInboxTranslation } from '../registerInboxTranslations';
 
 import { InboxChatPanel } from './InboxChatPanel';
+import { InboxDecisionPanel } from './InboxDecisionPanel';
 import { InboxNotePanel } from './InboxNotePanel';
 
 /** What the panel needs. */
@@ -31,7 +33,7 @@ export interface InboxPanelProps {
 /**
  * What sits inside the panel.
  *
- * @returns the chat, the note or the line asking to pick one
+ * @returns the chat, the decision, the note or the line asking to pick one
  */
 function PanelInside(props: InboxPanelProps) {
   const { t } = useInboxTranslation();
@@ -42,6 +44,11 @@ function PanelInside(props: InboxPanelProps) {
         handle={props.chatHandle}
         afterBlockTo={inboxHref({ filter: props.filter })}
       />
+    );
+  }
+  if (props.note !== null && props.note.kind === 'moderation_decision') {
+    return (
+      <InboxDecisionPanel key={props.note.id} notification={props.note} onOpen={props.onOpenNote} />
     );
   }
   if (props.note !== null) {

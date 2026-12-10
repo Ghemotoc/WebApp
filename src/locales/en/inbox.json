@@ -60,5 +60,31 @@
     "missing": "Write a reply first.",
     "sent": "Reply posted in the chapter's notes.",
     "failed": "The reply couldn't be posted. Try again in a moment."
+  },
+  "decision": {
+    "titles": {
+      "comment": "Decision about a comment",
+      "story": "Decision about a story",
+      "chapter": "Decision about a chapter",
+      "forum_post": "Decision about a post",
+      "forum_thread": "Decision about a thread",
+      "message": "Decision about a message",
+      "profile": "Decision about the profile",
+      "picture": "Decision about a picture",
+      "other": "Decision about a post",
+      "account": "Decision about the account"
+    },
+    "from": "From the moderation team · always sent",
+    "on": "On",
+    "decision": "Decision",
+    "why": "Why",
+    "decidedBy": "Decided by",
+    "byPerson": "A person on the team, {{date}}",
+    "wrong": "Think it's wrong?",
+    "howToAsk": "Ask within 6 months. A different moderator looks again.",
+    "ask": "Ask for another look",
+    "history": "Reports and decisions",
+    "notFound": "The details of this decision are in",
+    "loadFailed": "The decision couldn't load here. It is also in"
   }
 }

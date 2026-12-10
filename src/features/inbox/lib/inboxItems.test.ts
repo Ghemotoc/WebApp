@@ -110,6 +110,8 @@ describe('the Inbox address', () => {
       '/inbox?show=messages&chat=bookfox',
     );
     expect(inboxHref({ filter: 'notes', note: 'n1' })).toBe('/inbox?show=notes&note=n1');
+    expect(inboxHref({ filter: 'everything', panel: 'settings' })).toBe('/inbox?panel=settings');
+    expect(inboxHref({ filter: 'everything', dialog: 'new-chat' })).toBe('/inbox?dialog=new-chat');
   });
 });
 
@@ -118,5 +120,9 @@ describe('opensInPanel', () => {
     expect(opensInPanel(note)).toBe(true);
     expect(opensInPanel({ ...note, kind: 'new_chapter', commentId: null })).toBe(false);
     expect(opensInPanel({ ...note, commentId: null })).toBe(false);
+  });
+
+  it('a decision about a post opens beside the list, with its reasons (board E17)', () => {
+    expect(opensInPanel({ ...note, kind: 'moderation_decision', commentId: null })).toBe(true);
   });
 });
