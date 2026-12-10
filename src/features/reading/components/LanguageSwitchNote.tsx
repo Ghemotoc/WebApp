@@ -117,6 +117,35 @@ function placeFor(paragraph: HTMLElement): Place {
   };
 }
 
+/** Where the job stands while it keeps the paragraph in place. */
+interface Hold {
+  /** When to give up (performance.now()); a text drawn late pushes it back. */
+  lastsUntil: number;
+  /** The paragraph being held, or null before it is drawn. */
+  paragraph: HTMLElement | null;
+  /** When the hold started, or null when it hasn't yet. */
+  foundAt: number | null;
+  /** Frames in a row the paragraph has stayed in its place. */
+  framesInPlace: number;
+}
+
+/**
+ * Starts the hold again when the text on screen was swapped for another after it started: the
+ * page of the language left behind can still be up for a moment, and the new paragraph needs its
+ * own full hold (CI, 10 Dec 2026: the reader ended up at the top of the chapter).
+ *
+ * @param hold - where the job stands, changed in place
+ * @param paragraph - the paragraph found on this frame
+ * @param now - the time now, from performance.now()
+ */
+function followNewParagraph(hold: Hold, paragraph: HTMLElement, now: number) {
+  if (paragraph === hold.paragraph) return;
+  if (hold.paragraph !== null) hold.lastsUntil = Math.max(hold.lastsUntil, now + timeToHold + 1000);
+  hold.paragraph = paragraph;
+  hold.foundAt = null;
+  hold.framesInPlace = 0;
+}
+
 /** What a reader does to scroll the page themselves. */
 const readerScrollEvents = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
 
@@ -137,8 +166,12 @@ function useBackToParagraph(block: number | null) {
   useEffect(() => {
     if (block === null) return undefined;
     const startedAt = performance.now();
-    let foundAt: number | null = null;
-    let framesInPlace = 0;
+    const hold: Hold = {
+      lastsUntil: startedAt + mostTimeToTry,
+      paragraph: null,
+      foundAt: null,
+      framesInPlace: 0,
+    };
     let frame = 0;
     /** One frame of the job: finds the paragraph, puts it back if it moved, and goes on or stops. */
     function keepParagraphInPlace() {
@@ -147,26 +180,27 @@ function useBackToParagraph(block: number | null) {
       const paragraph = blockAtOrBefore(block);
       // Step 1: the new text may still be drawing, so wait for it.
       if (paragraph === null) {
-        if (now - startedAt < mostTimeToTry) frame = requestAnimationFrame(keepParagraphInPlace);
+        if (now < hold.lastsUntil) frame = requestAnimationFrame(keepParagraphInPlace);
         return;
       }
+      followNewParagraph(hold, paragraph, now);
       // The hold starts once the paragraph itself is drawn. An earlier one only counts after a
       // while, for a translation that is shorter than the chapter the reader came from (CI, 6 Dec
       // 2026: the job settled on an early paragraph while the rest of the text was still coming).
-      foundAt ??= holdStart(paragraph, block, now - startedAt) ? now : null;
+      hold.foundAt ??= holdStart(paragraph, block, now - startedAt) ? now : null;
       // Step 2: put the paragraph under the bars, unless it is already there. While the page is
       // still too short to reach it, it doesn't count as in place: what is drawn below makes room.
       const place = placeFor(paragraph);
       if (Math.abs(window.scrollY - place.top) > closeEnough) {
         window.scrollTo({ top: place.top, behavior: 'instant' });
-        framesInPlace = 0;
+        hold.framesInPlace = 0;
       } else if (place.isReachable) {
-        framesInPlace += 1;
+        hold.framesInPlace += 1;
       }
       // Step 3: done once it has been held for a while and has then stayed put for a few frames
       // (CI, 24 Nov 2026: the rest of the page moved the reader after an earlier, shorter job).
-      const isSettled = hasSettled(foundAt, now, framesInPlace);
-      if (!isSettled && now - startedAt < mostTimeToTry) {
+      const isSettled = hasSettled(hold.foundAt, now, hold.framesInPlace);
+      if (!isSettled && now < hold.lastsUntil) {
         frame = requestAnimationFrame(keepParagraphInPlace);
       }
     }

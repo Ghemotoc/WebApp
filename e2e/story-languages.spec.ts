@@ -202,9 +202,12 @@ test.describe('one story in several languages (TRANSLATE-1b)', () => {
     await expect(
       page.getByText('You stay on chapter 2. Your choice is remembered for this story.'),
     ).toBeAttached();
-    // The same paragraph, in Romanian, is back at the top of the screen.
-    await expect(page.locator('[data-block="8"]')).toBeInViewport();
-    await expect(page.locator('[data-block="2"]')).not.toBeInViewport();
+    // The same paragraph, in Romanian, is back at the top of the screen. The reader keeps trying
+    // for up to fifteen seconds while the rest of the page is still drawing (LanguageSwitchNote's
+    // mostTimeToTry), so the check waits as long (CI, 10 Dec 2026: five seconds ran out first).
+    const restoreTime = { timeout: 15_000 };
+    await expect(page.locator('[data-block="8"]')).toBeInViewport(restoreTime);
+    await expect(page.locator('[data-block="2"]')).not.toBeInViewport(restoreTime);
   });
 
   test('a chapter that is not translated yet points to the original', async ({ browser }) => {
