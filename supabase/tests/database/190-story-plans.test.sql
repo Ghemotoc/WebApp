@@ -78,10 +78,11 @@ select is(public.update_story_plan('statia-meteo-seed01',
   'the writer changes the logline and the word target');
 select is(public.update_story_plan('statia-meteo-seed01', '{"series_name": "Munții"}') ->> 'outcome', 'ok',
   'and then the series name, on its own');
-select is((public.story_plan('statia-meteo-seed01') -> 'plan') - 'updated_at',
+-- The areas shown come from the category (NEWLOOK-8a-2); 485-newlook-8a2-poetry-plan tests them.
+select is((public.story_plan('statia-meteo-seed01') -> 'plan') - 'updated_at' - 'areas',
   '{"logline": "O stație meteo pe un munte.", "series_name": "Munții", "word_target": 60000,
     "writing_status": "planning", "publishing_route": "undecided", "linked_project_label": "",
-    "linked_project_url": ""}'::jsonb,
+    "linked_project_url": "", "target_unit": "words", "poem_kind": ""}'::jsonb,
   'each change saved by itself, trimmed, and the fields not given kept their values');
 select is(public.update_story_plan('statia-meteo-seed01',
   '{"writing_status": "drafting", "publishing_route": "serial_here", "linked_project_label": "Panou",
@@ -102,7 +103,8 @@ values ('00000000-0000-4000-9000-000000000001', '00000000-0000-4000-8000-0000000
   'Unu', 'Cinci cuvinte sunt aici acum.', 5);
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
 select is((public.story_plan('statia-meteo-seed01') -> 'chapters') - 'recent',
-  '{"words_written": 5, "chapter_count": 1, "published_count": 0}'::jsonb,
+  '{"words_written": 5, "lines_written": 1, "chapter_count": 1, "published_count": 0,
+    "draft_count": 1, "scheduled_count": 0}'::jsonb,
   'the words written count the drafts, with the chapters and how many are published');
 select ok(public.story_plan('statia-meteo-seed01')::text not like '%00000000-0000-4000-8000-%',
   'story_plan() never answers a user ID');
