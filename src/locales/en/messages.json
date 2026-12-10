@@ -149,9 +149,9 @@
   },
   "deleteChat": {
     "button": "Delete chat",
-    "title": "Delete this chat?",
-    "body": "It goes from your messages straight away. When {{name}} deletes it too, the messages are gone for good.",
-    "confirm": "Delete the chat",
+    "title": "Delete the chat with {{name}}?",
+    "body": "It leaves the Inbox now. {{name}} keeps a copy until they delete it too; then the messages are gone for good.",
+    "confirm": "Delete chat",
     "deleting": "Deleting…",
     "cancel": "Keep the chat",
     "close": "Close",

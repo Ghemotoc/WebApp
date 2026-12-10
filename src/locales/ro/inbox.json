@@ -49,7 +49,8 @@
     "back": "Înapoi la Inbox",
     "profile": "Profil",
     "chatLabel": "Conversație cu {{name}}",
-    "noteLabel": "Notă de la {{name}}"
+    "noteLabel": "Notă de la {{name}}",
+    "moreFor": "Mai multe pentru conversația cu {{name}}"
   },
   "note": {
     "openIn": "Deschide în capitolul {{number}}",
@@ -86,5 +87,34 @@
     "history": "Rapoarte și decizii",
     "notFound": "Detaliile acestei decizii sunt în",
     "loadFailed": "Decizia nu s-a putut încărca aici. O găsești și în"
+  },
+  "newChat": {
+    "button": "Chat nou",
+    "title": "Chat nou",
+    "close": "Închide",
+    "to": "Către",
+    "toHint": "Persoanele pe care le urmărești și care pot primi un mesaj de la tine. Scrie ca să restrângi lista.",
+    "peopleFound": "Persoane găsite",
+    "nobodyFound": "Nimeni cu acest nume printre persoanele pe care le urmărești.",
+    "pickSomeone": "Alege cui îi scrii.",
+    "writeSomething": "Scrie mai întâi un mesaj.",
+    "cancel": "Anulează"
+  },
+  "settings": {
+    "title": "Setări Inbox",
+    "savedAtOnce": "Se salvează imediat ce le schimbi",
+    "back": "Înapoi la conversație",
+    "messages": "Mesaje",
+    "emails": "Emailuri",
+    "emailsTipLabel": "Despre emailurile care pleacă mereu",
+    "emailsTip": "Deciziile despre postări și emailurile despre cont, siguranță și cele legale pleacă mereu. Fără emailuri de marketing sub 18 ani.",
+    "newMessages": "Mesaje noi",
+    "byEmail": "Pe email",
+    "off": "Oprit",
+    "emailFor": "Email pentru {{label}}",
+    "everyOther": "Orele de liniște și celelalte emailuri:",
+    "notificationsLink": "Setări › Notificări",
+    "loadFailed": "Setările nu s-au putut încărca. Încearcă din nou peste puțin timp.",
+    "saveFailed": "Nu s-a putut salva. Încearcă din nou."
   }
 }
