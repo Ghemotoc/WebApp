@@ -5,10 +5,11 @@
  * story and Story settings, S1-E3-01 and S1-E3-06), so a change here is the same change there
  * (one place for both sides). The logline, series name, word target, writing status and
  * publishing route are the plan's own and private. Every field saves by itself. Laid out as board
- * E21 draws it (user stories bundle 6): flat under a fine line, the four short fields in two
- * columns, every field at most 480 px wide.
- * Who uses it: AtAGlance. What it calls: useStoryPlan's saveStory and savePlan, and
- * useStoryChoiceOptions for the genres and audiences.
+ * E21 draws it (NEWLOOK-8a, the kit's .afg): one form in two columns, 24 px apart and 16 px between
+ * rows (one column under 640 px): Title and Genre, Rating (segments) and Writing status, Word
+ * target and Publishing route, the Logline across both, then Series name with its hint.
+ * Who uses it: AtAGlance. What it calls: useStoryPlan's saveStory and savePlan,
+ * useStoryChoiceOptions for the genres and ratings, and the Plan*Field components.
  */
 import {
   publishingRoutes,
@@ -21,6 +22,7 @@ import { useStoryChoiceOptions } from '../hooks/useStoryChoiceOptions';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { AtlasFlatSection } from './AtlasFlatSection';
+import { PlanSegmentField } from './PlanSegmentField';
 import { PlanSelectField } from './PlanSelectField';
 import { PlanTextField } from './PlanTextField';
 import { WordTargetField } from './WordTargetField';
@@ -38,12 +40,21 @@ export interface StoryDetailsSectionProps {
   savePlan: SavePlan;
 }
 
-/** The four short fields in two columns: genre, audience, writing status and word target. */
-function ShortFields({ page, saveStory, savePlan }: StoryDetailsSectionProps) {
+/** The story's own three: its title, genre and rating, which Story settings shares. */
+function StoryOwnFields({ page, saveStory }: Omit<StoryDetailsSectionProps, 'savePlan'>) {
   const { t } = useAtlasTranslation();
   const { genreOptions, audienceOptions } = useStoryChoiceOptions();
   return (
-    <div className="grid max-w-[480px] grid-cols-1 gap-4 sm:grid-cols-2">
+    <>
+      <PlanTextField
+        id="atlas-title"
+        label={t('details.title')}
+        maxLength={120}
+        isValid={(title) => title.trim() !== ''}
+        invalidMessage={t('details.titleRequired')}
+        savedValue={page.story.title}
+        save={async (title) => saveStory('title', title)}
+      />
       {genreOptions.length > 0 && (
         <PlanSelectField
           id="atlas-genre"
@@ -54,14 +65,22 @@ function ShortFields({ page, saveStory, savePlan }: StoryDetailsSectionProps) {
           isLabelAbove
         />
       )}
-      <PlanSelectField
+      <PlanSegmentField
         id="atlas-audience"
         label={t('details.audience')}
         options={audienceOptions}
         savedValue={page.story.rating}
         save={async (rating) => saveStory('rating', rating)}
-        isLabelAbove
       />
+    </>
+  );
+}
+
+/** The plan's own short fields: writing status, word target and publishing route. */
+function PlanShortFields({ page, savePlan }: Omit<StoryDetailsSectionProps, 'saveStory'>) {
+  const { t } = useAtlasTranslation();
+  return (
+    <>
       <PlanSelectField
         id="atlas-writing-status"
         label={t('details.writingStatus')}
@@ -77,33 +96,6 @@ function ShortFields({ page, saveStory, savePlan }: StoryDetailsSectionProps) {
         savedTarget={page.plan.wordTarget}
         save={async (target) => savePlan('wordTarget', target)}
       />
-    </div>
-  );
-}
-
-/**
- * Renders the section.
- *
- * @returns "Story details" under a fine line: the shared hint, the title, the four short fields,
- *   the publishing route, the logline and the series name (board E21)
- */
-export function StoryDetailsSection({ page, saveStory, savePlan }: StoryDetailsSectionProps) {
-  const { t } = useAtlasTranslation();
-  return (
-    <AtlasFlatSection headingId="atlas-details-heading" heading={t('details.heading')}>
-      <p className="m-0 type-meta">{t('details.sharedHint')}</p>
-      <div className="max-w-[480px]">
-        <PlanTextField
-          id="atlas-title"
-          label={t('details.title')}
-          maxLength={120}
-          isValid={(title) => title.trim() !== ''}
-          invalidMessage={t('details.titleRequired')}
-          savedValue={page.story.title}
-          save={async (title) => saveStory('title', title)}
-        />
-      </div>
-      <ShortFields page={page} saveStory={saveStory} savePlan={savePlan} />
       <PlanSelectField
         id="atlas-publishing-route"
         label={t('details.publishingRoute')}
@@ -115,19 +107,38 @@ export function StoryDetailsSection({ page, saveStory, savePlan }: StoryDetailsS
         save={async (route) => savePlan('publishingRoute', route as PlanFields['publishingRoute'])}
         isLabelAbove
       />
-      <div className="flex max-w-[480px] flex-col gap-4">
-        <PlanTextField
-          id="atlas-logline"
-          label={t('details.logline')}
-          hint={t('details.loglineHint')}
-          isMultiline
-          maxLength={400}
-          savedValue={page.plan.logline}
-          save={async (logline) => savePlan('logline', logline)}
-        />
+    </>
+  );
+}
+
+/**
+ * Renders the section.
+ *
+ * @returns "Story details": the shared hint, then the two-column form (board E21)
+ */
+export function StoryDetailsSection({ page, saveStory, savePlan }: StoryDetailsSectionProps) {
+  const { t } = useAtlasTranslation();
+  return (
+    <AtlasFlatSection headingId="atlas-details-heading" heading={t('details.heading')}>
+      <p className="m-0 type-meta">{t('details.sharedHint')}</p>
+      <div className="grid min-w-0 grid-cols-1 items-start gap-x-6 gap-y-4 min-[640px]:grid-cols-2">
+        <StoryOwnFields page={page} saveStory={saveStory} />
+        <PlanShortFields page={page} savePlan={savePlan} />
+        <div className="min-[640px]:col-span-2">
+          <PlanTextField
+            id="atlas-logline"
+            label={t('details.logline')}
+            hint={t('details.loglineHint')}
+            isMultiline
+            maxLength={400}
+            savedValue={page.plan.logline}
+            save={async (logline) => savePlan('logline', logline)}
+          />
+        </div>
         <PlanTextField
           id="atlas-series-name"
           label={t('details.seriesName')}
+          hint={t('details.seriesNameHint')}
           maxLength={120}
           savedValue={page.plan.seriesName}
           save={async (name) => savePlan('seriesName', name)}

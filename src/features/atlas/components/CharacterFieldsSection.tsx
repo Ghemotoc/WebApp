@@ -10,6 +10,7 @@
  */
 import { useState } from 'react';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 
@@ -23,8 +24,8 @@ import { AtlasFlatSection } from './AtlasFlatSection';
 function FieldRow({ field, onToggle }: { field: CharacterField; onToggle: () => void }) {
   const { t } = useAtlasTranslation();
   return (
-    <li className="flex items-center justify-between gap-2">
-      <span className="min-w-0 type-body font-semibold break-words text-ink-heading">
+    <li className="flex items-center justify-between gap-3 border-t border-border py-2">
+      <span className="min-w-0 type-label font-semibold break-words text-ink-heading">
         {field.name}
         {field.isHidden && (
           <span className="block type-meta font-normal">{t('fieldsSection.removedNote')}</span>
@@ -35,6 +36,33 @@ function FieldRow({ field, onToggle }: { field: CharacterField; onToggle: () => 
         <span className="sr-only"> {field.name}</span>
       </Button>
     </li>
+  );
+}
+
+/**
+ * The list of fields, or a line saying there are none yet.
+ *
+ * @param props.fields - the story's character fields
+ * @param props.onToggle - called with a field to hide it or bring it back
+ * @returns the list or the empty line
+ */
+function FieldList({
+  fields,
+  onToggle,
+}: {
+  fields: CharacterField[];
+  onToggle: (field: CharacterField) => void;
+}) {
+  const { t } = useAtlasTranslation();
+  if (fields.length === 0) {
+    return <p className="m-0 type-body text-ink-muted">{t('fieldsSection.none')}</p>;
+  }
+  return (
+    <ul className="m-0 flex list-none flex-col p-0">
+      {fields.map((field) => (
+        <FieldRow key={field.id} field={field} onToggle={() => onToggle(field)} />
+      ))}
+    </ul>
   );
 }
 
@@ -71,24 +99,15 @@ export function CharacterFieldsSection({ slug }: { slug: string }) {
   return (
     <AtlasFlatSection headingId="atlas-fields-heading" heading={t('fieldsSection.heading')}>
       <p className="m-0 type-meta">{t('fieldsSection.hint')}</p>
-      {fields.length === 0 && (
-        <p className="m-0 type-body text-ink-muted">{t('fieldsSection.none')}</p>
-      )}
-      {fields.length > 0 && (
-        <ul className="m-0 flex list-none flex-col gap-1 p-0">
-          {fields.map((field) => (
-            <FieldRow key={field.id} field={field} onToggle={() => toggle(field)} />
-          ))}
-        </ul>
-      )}
+      <FieldList fields={fields} onToggle={toggle} />
       <form
-        className="flex items-center gap-2"
+        className="flex items-center gap-3 border-t border-border pt-2"
         onSubmit={(event) => {
           event.preventDefault();
           void add();
         }}
       >
-        {/* The label is for screen readers; the box says "New field" until the writer types. */}
+        {/* The label is for screen readers; the box shows an example until the writer types. */}
         <label htmlFor="atlas-new-field" className="sr-only">
           {t('fieldsSection.name')}
         </label>
@@ -96,12 +115,13 @@ export function CharacterFieldsSection({ slug }: { slug: string }) {
           id="atlas-new-field"
           type="text"
           maxLength={60}
-          placeholder={t('fieldsSection.name')}
+          placeholder={t('fieldsSection.placeholder')}
           value={newName}
           onChange={(event) => setNewName(event.target.value)}
           className="field-box h-11 min-w-0 flex-1 px-4 font-body type-body"
         />
         <Button type="submit" variant="secondary">
+          <ActionIcon name="plus" />
           {t('fieldsSection.add')}
         </Button>
       </form>

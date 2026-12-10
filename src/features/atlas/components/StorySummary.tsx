@@ -1,24 +1,28 @@
 /**
- * StorySummary: the story card at the top of the at-a-glance page (story S1-E17-06; redrawn as
- * board E21 in user stories bundle 6).
+ * StorySummary: the lilac hero at the top of the at-a-glance paper (story S1-E17-06; redrawn in
+ * NEWLOOK-8a as board E21 draws it, the kit's .athero).
  *
- * One box with two halves. Left: the 120 px cover, the title, the logline and a meta line with the
- * writer's own writing status first in bold, then the genre, the audience and the publishing
- * route ("Drafting · Fiction · 13+ · Chapter by chapter"). Right: Words (the numbers, a bar and
- * the percentage) and Chapters (the count, how many are out and Manage chapters). On a phone the
- * halves stack.
+ * Three columns from 1440 px: the 120 px cover; the writer's handle as a kicker, the title, the
+ * logline in Literata and a meta line with the writer's own writing status first in bold, then
+ * the genre, the audience and the publishing route ("Drafting · Mystery · Young Adult · Chapter
+ * by chapter on ghemotoc"); then the numbers: Words (the big number, "of 40,000 · 79% of the
+ * target" and a bar), Chapters ("16 · 15 published, 1 draft") and a small quiet "Manage
+ * chapters". Between 1024 and 1440 px the numbers drop under the words; on a phone everything
+ * stacks.
  * Who uses it: AtAGlance. What it calls: StoryCoverArt and DrawnCover for the cover, MetaLine,
- * WordsProgress and ChaptersAtAGlance.
+ * useMyNames (the handle), useStoryKindName, WordsProgress and ChaptersAtAGlance.
  */
 import { useTranslation } from 'react-i18next';
 
 import { resolveCoverChoice } from '@/components/covers/automaticCover';
 import { DrawnCover } from '@/components/covers/DrawnCover';
 import { MetaLine } from '@/components/ui/MetaLine';
+import { useMyNames } from '@/features/account/hooks/useMyNames';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 import type { MyStory } from '@/features/writing/api/stories';
 
 import type { StoryPlanPage } from '../api/storyPlans';
+import { useStoryKindName } from '../hooks/useStoryKindName';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { ChaptersAtAGlance } from './ChaptersAtAGlance';
@@ -27,7 +31,7 @@ import { WordsProgress } from './WordsProgress';
 /** The cover, once the writer's story list has loaded (it holds the cover's choice). */
 function SummaryCover({ story }: { story: MyStory | undefined }) {
   if (story === undefined) return null;
-  const coverClasses = 'w-24 shrink-0 self-start sm:w-[120px]';
+  const coverClasses = 'w-24 shrink-0 self-start min-[640px]:w-[120px]';
   return (
     <StoryCoverArt
       story={story}
@@ -45,27 +49,33 @@ function SummaryCover({ story }: { story: MyStory | undefined }) {
   );
 }
 
-/** The title, the logline and the meta line beside the cover. */
-function SummaryText({ page }: { page: StoryPlanPage }) {
+/** The handle kicker, the title, the logline and the meta line beside the cover. */
+function SummaryText({ page, story }: { page: StoryPlanPage; story: MyStory | undefined }) {
   const { t } = useAtlasTranslation();
   const { t: tWriting } = useTranslation('writing');
+  const { names } = useMyNames();
+  // The first genre once the writer's story list has loaded (it holds the genres), else the
+  // category the plan already knows.
+  const kindName = useStoryKindName({
+    genreSlugs: story?.genreSlugs ?? [],
+    categorySlug: page.story.categorySlug,
+  });
   const { plan } = page;
   return (
-    <div className="flex min-w-0 flex-1 flex-col gap-2">
-      <h2 id="atlas-summary-title" className="m-0 type-heading break-words text-ink-heading">
+    <div className="flex min-w-0 flex-col">
+      {typeof names?.handle === 'string' && names.handle !== '' && (
+        <p className="m-0 eyebrow">{names.handle}</p>
+      )}
+      <h2 id="atlas-summary-title" className="m-0 mt-1 type-h2 break-words text-ink-heading">
         {page.story.title}
       </h2>
-      <p className="m-0 type-body break-words text-ink-muted">
+      <p className="m-0 my-2 font-story type-long break-words text-ink">
         {plan.logline === '' ? t('summary.noLogline') : plan.logline}
       </p>
       <MetaLine
         facts={[
           { text: t(`writingStatus.${plan.writingStatus}`), kind: 'state' },
-          {
-            text: tWriting(`categories.${page.story.categorySlug}`, {
-              defaultValue: page.story.categorySlug,
-            }),
-          },
+          { text: kindName },
           { text: tWriting(`rating.${page.story.rating}`) },
           { text: t(`publishingRoute.${plan.publishingRoute}`) },
         ]}
@@ -75,24 +85,22 @@ function SummaryText({ page }: { page: StoryPlanPage }) {
 }
 
 /**
- * Renders the card.
+ * Renders the hero.
  *
  * @param props.page - the plan, from story_plan()
  * @param props.story - the same story from the writer's list (for the cover); undefined while loading
- * @returns the box with the story on the left and its words and chapters on the right
+ * @returns the lilac box with the cover, the story and its numbers
  */
 export function StorySummary({ page, story }: { page: StoryPlanPage; story: MyStory | undefined }) {
   const { t } = useAtlasTranslation();
   return (
     <section
       aria-label={t('summary.heading')}
-      className="grid min-w-0 items-center gap-8 rounded-card border border-border bg-surface p-6 shadow-card md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-12 lg:p-8"
+      className="grid min-w-0 items-center gap-6 rounded-card border border-hero-line bg-hero p-6 min-[640px]:grid-cols-[120px_minmax(0,1fr)] min-[1440px]:grid-cols-[120px_minmax(0,1fr)_260px]"
     >
-      <div className="flex min-w-0 flex-col gap-4 sm:flex-row">
-        <SummaryCover story={story} />
-        <SummaryText page={page} />
-      </div>
-      <div className="flex min-w-0 flex-col gap-4">
+      <SummaryCover story={story} />
+      <SummaryText page={page} story={story} />
+      <div className="flex min-w-0 flex-col gap-4 min-[640px]:col-start-2 min-[1440px]:col-start-3">
         <WordsProgress
           wordsWritten={page.chapters.wordsWritten}
           wordTarget={page.plan.wordTarget}

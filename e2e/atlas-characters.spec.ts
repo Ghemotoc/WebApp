@@ -205,7 +205,7 @@ test.describe('Story Atlas characters (S1-E17-08 to S1-E17-13)', () => {
     await expect(fields.getByRole('listitem')).toContainText('Turned by');
     // The cast count and the recently edited characters (S1-E17-06; G10a: the five edited last,
     // each with its role).
-    await expect(page.getByRole('link', { name: 'Open characters (2)' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Open characters' })).toBeVisible();
     await expect(page.getByRole('list', { name: 'Characters · edited recently' })).toContainText(
       'Protagonist',
     );

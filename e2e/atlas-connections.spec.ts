@@ -13,7 +13,7 @@
  *   the width and, zoomed in, scrolls inside its own region while the page doesn't (S1-E17-15);
  * - a card dragged to an empty spot keeps its place, Arrange for me puts it back, and a card
  *   dropped on another opens Add a relationship with both picked (G10b2);
- * - "Add a relationship" in the top bar of another Atlas page opens this page with the form open,
+ * - "Add a relationship" at the head of this page opens the form at its foot (NEWLOOK-8a moved it out of the top bar),
  *   and the page is called Relationships (CALM-9a);
  * - the family tree opens on a character with a family and puts generations top to bottom with
  *   partners side by side, "Include turned or made" counts makers, "Whose tree" picks any
@@ -234,8 +234,8 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
       section.getByText('Ana is the parent of Vali', { exact: true }).first(),
     ).toBeVisible();
     await expect(section.getByText('Raised him alone.')).toBeVisible();
-    // The top bar's Add a relationship opens the same dialog here; Esc closes it.
-    await page.getByRole('link', { name: 'Add a relationship' }).click();
+    // ?add=relationship (the First steps link, NEWLOOK-8a) opens the same dialog here; Esc closes it.
+    await page.goto(`${page.url().split('?')[0]}?add=relationship`);
     await expect(page.getByRole('dialog', { name: 'Add a relationship' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog', { name: 'Add a relationship' })).toBeHidden();
@@ -251,17 +251,17 @@ test.describe('Story Atlas connections (S1-E17-14 to S1-E17-16)', () => {
     await page.context().close();
   });
 
-  test('Add a relationship in the top bar brings the form at the foot of the Relationships page', async ({
+  test('Add a relationship at the head of the Relationships page brings the form at its foot', async ({
     browser,
   }) => {
-    const page = await openAs(browser, 'adult_writer', `${planAddress}/characters`);
-    await page.getByRole('link', { name: 'Add a relationship' }).click();
+    const page = await openAs(browser, 'adult_writer', `${planAddress}/connections`);
     await expect(page.getByRole('heading', { name: 'Relationships', level: 1 })).toBeVisible();
+    await page.getByRole('link', { name: 'Add a relationship' }).click();
     // The form takes the focus on its first picker, and ?add=1 leaves the address.
     const form = page.getByRole('region', { name: 'Add a relationship', exact: true });
     await expect(form.getByLabel('Character', { exact: true })).toBeFocused();
     await expect(page).toHaveURL(/\/connections$/);
-    // The bar keeps the button on this page too (board E25); a second press works again.
+    // The head keeps the link (board E25, NEWLOOK-8a); a second press works again.
     await page.locator('body').click({ position: { x: 5, y: 5 } });
     await page.getByRole('link', { name: 'Add a relationship' }).click();
     await expect(form.getByLabel('Character', { exact: true })).toBeFocused();

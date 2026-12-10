@@ -3,8 +3,8 @@
  * S1-E17-08; drawn in bundle CALM-9a, boards D01 and E21), with a plain message when the character
  * couldn't be made, or the Premium note when a free writer is at the free plan's limit (PREMIUM-1).
  *
- * Who uses it: CharactersPage (under the title, as the main button) and AtlasTopBar (the top row
- * of every other Atlas page, through AtlasNewCharacter). What it calls: the create function it is given.
+ * Who uses it: CharactersPage (the page's main button; the Atlas top bar had one too until
+ * NEWLOOK-8a). What it calls: the create function it is given.
  */
 import { useState } from 'react';
 
@@ -22,7 +22,7 @@ import { useAtlasTranslation } from '../registerAtlasTranslations';
  * Renders the button and, after a failure, the message under it.
  *
  * @param props.onCreate - makes a character and opens its sheet; throws when it can't
- * @param props.isMain - true where it is the page's main action (At a glance's top bar, board E21)
+ * @param props.isMain - true where it is the page's main action (Characters, board E22)
  * @param props.isCompact - true to show the icon alone, its name kept for screen readers
  * @param props.icon - the icon beside the name: a person with a plus (board E21) or a plain plus
  *   (the Characters page, board E22)

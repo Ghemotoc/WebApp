@@ -7,8 +7,10 @@
  * relationships (user stories bundle 6, story 6.6, board E25). The Map view holds the map, the
  * list of relationships in words and the "Add a relationship" form at its foot
  * (ConnectionsMapView); the family tree has its own "Add a relationship" (story 6.7, board E26). The old List view
- * (?view=list) opens the map, whose list is under it. "Add a relationship" in the top bar comes
- * here with ?add=1, which brings the form into view and puts the focus on its first picker. With
+ * (?view=list) opens the map, whose list is under it. "Add a relationship" at the right of the
+ * heading (board E25; it was in the Atlas top bar until NEWLOOK-8a) and At a glance's "First
+ * steps" card come here with ?add=1, which brings the form into view and puts the focus on its
+ * first picker. With
  * fewer than two characters the page points to the Characters page instead. Only the writer sees
  * any of it.
  * Who calls it: src/app/router.tsx (loaded only when a writer opens it). What it calls:
@@ -18,6 +20,8 @@
 import { useEffect } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { useSession } from '@/features/auth/hooks/useSession';
@@ -51,7 +55,7 @@ function useConnectionsView() {
 }
 
 /**
- * ?add=1 (the top bar's "Add a relationship"): shows the map, brings the form into view and puts
+ * ?add=1 (the heading's "Add a relationship"): shows the map, brings the form into view and puts
  * the focus on its first picker, then takes ?add=1 out of the address so a second press works too.
  */
 function useAddFromTopBar() {
@@ -65,6 +69,24 @@ function useAddFromTopBar() {
       document.getElementById('atlas-relationship-from')?.focus({ preventScroll: true });
     });
   }, [isAsked, setSearchParams]);
+}
+
+/**
+ * "Add a relationship" at the right of the heading (board E25): brings the form at the foot of the
+ * map into view (?add=1). Quiet for now, because the form's own "Add relationship" is the page's
+ * main button until NEWLOOK-8b redraws E25 (DoD: one main button a view).
+ */
+function AddRelationshipLink({ slug }: { slug: string }) {
+  const { t } = useAtlasTranslation();
+  return (
+    <Link
+      to={`/plan/s/${slug}/connections?add=1`}
+      className={buttonClassName({ variant: 'secondary' })}
+    >
+      <ActionIcon name="plus" />
+      {t('connections.add.open')}
+    </Link>
+  );
 }
 
 /** Map and Family tree, the switch between the two views of the same relationships. */
@@ -153,7 +175,12 @@ export function ConnectionsPage() {
       {cast === null && <Notice tone="error">{t('notFound')}</Notice>}
       {cast !== undefined && cast !== null && (
         <>
-          <AtlasPageHeading title={t('connections.heading')} />
+          <AtlasPageHeading
+            title={t('connections.heading')}
+            action={
+              cast.characters.length >= 2 ? <AddRelationshipLink slug={storySlug} /> : undefined
+            }
+          />
           <ConnectionsBody slug={storySlug} cast={cast} />
         </>
       )}

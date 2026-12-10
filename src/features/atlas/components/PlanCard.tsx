@@ -8,9 +8,8 @@
  * whole card opens the story's plan on At a glance: the title is the link, and its ::after
  * stretches over the card, so a screen reader hears the title alone and a click anywhere works.
  * Who uses it: PlanShelf. What it calls: StoryCoverArt and DrawnCover for the cover, MetaLine,
- * lib/planRowFacts.ts for the facts, useGenres for the genre's name, timeAgo for "edited …".
+ * lib/planRowFacts.ts for the facts, useStoryKindName for the genre's name, timeAgo for "edited …".
  */
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import type { DrawnCoverChoice } from '@/components/covers/coverDesigns';
@@ -18,11 +17,10 @@ import { DrawnCover } from '@/components/covers/DrawnCover';
 import { type MetaFact, MetaLine } from '@/components/ui/MetaLine';
 import { timeAgo } from '@/features/comments/lib/timeAgo';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
-import { genreName } from '@/features/writing/api/genres';
 import type { MyStory } from '@/features/writing/api/stories';
-import { useGenres } from '@/features/writing/hooks/useGenres';
 
 import type { StoryPlanSummary } from '../api/storyPlanList';
+import { useStoryKindName } from '../hooks/useStoryKindName';
 import { atlasEntryAddress } from '../lib/atlasSections';
 import { type PlanCardFacts, planCardFacts } from '../lib/planRowFacts';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
@@ -35,21 +33,6 @@ export interface PlanCardProps {
   plan: StoryPlanSummary;
   /** The drawn cover to show when there is no uploaded one. */
   cover: DrawnCoverChoice;
-}
-
-/**
- * The kind of story in one word: its first genre, or its category when it has none ("Poetry",
- * "Essays"), as the board's "Drafting · Mystery" line names it.
- *
- * @returns the name in the interface language
- */
-function useKindName(story: MyStory): string {
-  const { i18n } = useTranslation();
-  const { t: tWriting } = useTranslation('writing');
-  const { genres } = useGenres();
-  const firstGenre = genres.find((genre) => genre.slug === story.genreSlugs[0]);
-  if (firstGenre !== undefined) return genreName(firstGenre, i18n.language);
-  return tWriting(`categories.${story.categorySlug}`, { defaultValue: story.categorySlug });
 }
 
 /**
@@ -120,7 +103,7 @@ function WordsMeter({ percent }: { percent: number }) {
 export function PlanCard({ story, plan, cover }: PlanCardProps) {
   const { t } = useAtlasTranslation();
   const facts = planCardFacts(plan, story.categorySlug);
-  const kindName = useKindName(story);
+  const kindName = useStoryKindName(story);
   const numbersLine = useNumbersLine(facts);
   return (
     <li className="relative grid grid-cols-[80px_minmax(0,1fr)] items-start gap-4 rounded-field bg-paper p-4">

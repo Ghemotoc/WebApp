@@ -16330,6 +16330,55 @@ COMMENT ON FUNCTION "public"."atlas_picture_upload_allowed"("object_name" "text"
 
 
 
+CREATE OR REPLACE FUNCTION "public"."atlas_section_counts"("story_slug" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  target_story_id uuid;
+begin
+  -- Step 1: a signed-in writer and their own live story (the same gate as story_plan()).
+  if caller_id is null then
+    raise exception 'Sign in to see your plan.' using errcode = 'insufficient_privilege';
+  end if;
+  target_story_id := public.my_live_story_id(story_slug);
+  if target_story_id is null then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+
+  -- Step 2: one count per section, each read the way its own page reads it.
+  return jsonb_build_object(
+    'outcome', 'ok',
+    'characters', (select count(*) from public.book_characters(target_story_id)),
+    'relationships', (select count(*) from public.book_relationships(target_story_id)),
+    'world', (select count(*) from public.book_bible_entries(target_story_id)),
+    -- The Storyline board shows one card per live chapter.
+    'storyline', (
+      select count(*) from public.chapters
+      where chapters.story_id = target_story_id and chapters.deleted_at is null
+    ),
+    -- Ideas still open: a note marked done leaves the count (it stays on the page under Done).
+    'ideas', (
+      select count(*) from public.book_ideas(target_story_id) as ideas where ideas.done_at is null
+    ),
+    -- How many areas readers can see ("3 on"); 0 when the plan is fully private.
+    'readers', coalesce((
+      select cardinality(story_plans.public_areas) from public.story_plans
+      where story_plans.story_id = target_story_id
+    ), 0)
+  );
+end;
+$$;
+
+
+ALTER FUNCTION "public"."atlas_section_counts"("story_slug" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."atlas_section_counts"("story_slug" "text") IS 'How many things each Story Atlas section of one of the caller''s live stories holds: characters, relationships, world entries, chapters, open ideas and areas readers see (NEWLOOK-8a, boards E21 to E34).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."atlas_snippet"("haystack" "text", "needle" "text") RETURNS "text"
     LANGUAGE "plpgsql" IMMUTABLE
     SET "search_path" TO ''
@@ -82238,6 +82287,11 @@ GRANT ALL ON FUNCTION "public"."atlas_picture_is_public"("object_name" "text") T
 
 REVOKE ALL ON FUNCTION "public"."atlas_picture_upload_allowed"("object_name" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."atlas_picture_upload_allowed"("object_name" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."atlas_section_counts"("story_slug" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."atlas_section_counts"("story_slug" "text") TO "authenticated";
 
 
 

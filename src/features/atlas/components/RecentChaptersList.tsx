@@ -1,16 +1,17 @@
 /**
  * RecentChaptersList: "Chapters" on the at-a-glance page: the chapters edited last (story
- * S1-E17-06; redrawn as board E21 in user stories bundle 6).
+ * S1-E17-06; redrawn in NEWLOOK-8a as board E21's right column draws it, the kit's .words).
  *
- * Flat under a fine line with "Edited recently" under the heading. Each row: the chapter's number
- * and title as a link to the editor, then a meta line with its planning state in bold (Idea to
+ * A white box with "Edited recently" under the heading. Each row is one link to the editor, with
+ * a line under it and a chevron at its right: the chapter's number and title in bold, then a meta line with its planning state in bold (Idea to
  * Done, S1-E17-24) once it has a plan, when it went out ("Published today", "Published 9 Oct"),
  * when it will ("Scheduled for Thu 18:00") or that it is a draft, and a draft's last save ("saved
  * 10 minutes ago"). Dates use the interface language (DoD: locale-aware dates).
- * Who uses it: AtAGlance. What it calls: AtlasFlatSection, MetaLine and timeAgo.
+ * Who uses it: AtAGlance. What it calls: AtlasFlatSection, MetaLine, ChevronRightIcon and timeAgo.
  */
 import { Link } from 'react-router';
 
+import { ChevronRightIcon } from '@/components/icons/ChevronRightIcon';
 import { type MetaFact, MetaLine } from '@/components/ui/MetaLine';
 import { timeAgo } from '@/features/comments/lib/timeAgo';
 
@@ -94,14 +95,19 @@ function ChapterRow({ chapter, slug }: { chapter: RecentChapter; slug: string })
     });
   }
   return (
-    <li className="flex flex-col gap-1 border-t border-hairline py-3">
+    <li className="border-b border-border">
       <Link
         to={`/write/s/${slug}/c/${chapter.code}`}
-        className="type-body font-semibold break-words text-ink-heading no-underline hover:underline"
+        className="flex min-h-14 items-center gap-3 px-1 py-3 text-ink no-underline hover:bg-tint"
       >
-        {chapterName(chapter, t)}
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="type-label font-semibold break-words text-ink-heading">
+            {chapterName(chapter, t)}
+          </span>
+          <MetaLine facts={facts} />
+        </span>
+        <ChevronRightIcon className="shrink-0 text-ink-muted" />
       </Link>
-      <MetaLine facts={facts} />
     </li>
   );
 }
@@ -120,6 +126,7 @@ export function RecentChaptersList({ page }: { page: StoryPlanPage }) {
       headingId="atlas-chapters-glance-heading"
       heading={t('chapters.heading')}
       note={t('glance.editedRecently')}
+      look="box"
     >
       <ul aria-label={t('chapters.recentList')} className="m-0 list-none p-0">
         {page.chapters.recent.map((chapter) => (

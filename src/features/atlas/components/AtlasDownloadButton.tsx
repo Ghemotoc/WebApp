@@ -1,7 +1,7 @@
 /**
- * AtlasDownloadButton: "Download" at the top of At a glance, the Atlas home (story PREMIUM-3;
- * board E43). It opens "Download the Atlas". A quiet button, because New character is At a
- * glance's main one (DoD: one main button a screen).
+ * AtlasDownloadButton: "Download" in the Story Atlas top bar (story PREMIUM-3; board E43). It
+ * opens "Download the Atlas". A quiet button on every Atlas page since NEWLOOK-8a (boards E21 to
+ * E34 draw it in every bar), so a page's own main button stays its one main button.
  * Who uses it: AtlasTopBar. What it calls: AtlasDownloadDialog.
  */
 import { useState } from 'react';
