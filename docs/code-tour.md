@@ -740,7 +740,7 @@ nightly run-storage-sweep → run_storage_sweep() → pg_net → supabase/functi
 
 The schedule itself is `docs/retention.md`; every keep time is a setting (`*_keep_*`, `unconfirmed_account_days`). Deleting a row never deletes its file, so a table that points at Storage files must also be read by `storage_files_to_sweep()`. This is the first Supabase Edge Function: the logic is in `sweep.ts` (plain TypeScript, tested by Vitest), and `index.ts` only hands it Deno's settings. Tests: `212`, `supabase/functions/storage-sweep/sweep.test.ts`.
 
-**Link preview cards (NEWLOOK-13b; boards P02 to P04, P07).** A shared story, chapter, adult writer's profile, public space or thread shows a drawn 1200 × 630 card in chat apps and on social sites. The cards are drawn ahead of time, on each change, and kept as files, so a shared link never waits for a drawing:
+**Link preview cards (NEWLOOK-13b; boards P02 to P05, P07).** A shared story, chapter, adult writer's profile, public space, thread, website page (home, help, guide), landing page, the sign-up page or an invite link shows a drawn 1200 × 630 card in chat apps and on social sites. The cards are drawn ahead of time, on each change, and kept as files, so a shared link never waits for a drawing:
 
 ```
 stories / chapters / profiles / spaces / forum_threads / moderated_items change → link_card_mark_*() triggers → link_cards.stale
@@ -752,9 +752,14 @@ a shared link → server/link-preview.ts → get_link_preview() → card { path,
 a profile     → server/profile-head.ts → profile_search_head() → card (adults with open profiles only)
 a space/thread → server/space-head.ts → space_search_head() → the space's or thread's card, or the
                card that names nothing for a private space or class (one per language, link_card_fixed_subject())
+cms_versions / landing_page_versions / landing_pages change → link_card_mark_website_change(), link_card_mark_landing_change()
+hourly mark-website-link-cards → link_card_mark_website_due() (versions go live on a date, not on a change)
+a website page → server/website-head.ts → website_link_card() → the help page's or guide's card, else the site card
+a landing page → server/landing-preview.ts → landing_link_card() → the page's card in the address's language
+/sign-up, /join/<code> → server/join-head.ts → website_link_card('join' | 'invite') (an invite link also says noindex)
 ```
 
-What a card may show is decided in the database (`link_card_story_details()`, `link_card_writer_details()`, `link_card_chapter_details()`, `link_card_space_details()`, `link_card_thread_details()`), never in the function: Young Adult and Adult stories draw the plain cover, an Adult story adds "For mature readers", a writer card has no likes, reads or followers, and an under-18's profile has no card, a chapter card never shows the chapter's text, a classic's chapters share the classic's card, and a space or thread card never names who posted. The card words come from `src/locales/<language>/linkCards.json`. A card whose words use letters the fonts lack (Arabic, Chinese, emoji) is saved as undrawable and the page keeps the colour square. Tests: `498`, `499`, `supabase/functions/link-cards/*.test.ts`, `server/link-preview.test.ts`, `server/profile-head.test.ts`, `server/space-head.test.ts`.
+What a card may show is decided in the database (`link_card_story_details()`, `link_card_writer_details()`, `link_card_chapter_details()`, `link_card_space_details()`, `link_card_thread_details()`), never in the function: Young Adult and Adult stories draw the plain cover, an Adult story adds "For mature readers", a writer card has no likes, reads or followers, and an under-18's profile has no card, a chapter card never shows the chapter's text, a classic's chapters share the classic's card, a space or thread card never names who posted, and a website card never copies an offer or an age (`link_card_one_a_language_details()`, `link_card_help_details()`, `link_card_guide_details()`, `link_card_landing_details()`). The card words come from `src/locales/<language>/linkCards.json`. A card whose words use letters the fonts lack (Arabic, Chinese, emoji) is saved as undrawable and the page keeps the colour square. Tests: `498`, `499`, `500`, `supabase/functions/link-cards/*.test.ts`, `server/link-preview.test.ts`, `server/profile-head.test.ts`, `server/space-head.test.ts`, `server/website-head.test.ts`, `server/landing-preview.test.ts`, `server/join-head.test.ts`.
 
 ### One journey through the whole epic (S1-E13-QA)
 

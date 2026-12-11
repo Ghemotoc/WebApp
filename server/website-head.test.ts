@@ -8,7 +8,9 @@ import {
   documentTitleOf,
   handleWebsitePage,
   homeExtraTags,
+  linkCardRequestOf,
   parseWebsiteAddress,
+  pictureTagsOf,
   plainWordsOf,
   visibleWordsHtml,
   visibleWordsOf,
@@ -252,6 +254,60 @@ describe('homeExtraTags', () => {
       { ...page, siteName: '</script><b>' },
     );
     expect(tags.join('')).not.toContain('</script><b>');
+  });
+});
+
+describe('link cards (NEWLOOK-13b, board P05)', () => {
+  it('asks for a help page’s and a guide’s own card, and the site card for every other page', () => {
+    const place = null;
+    expect(linkCardRequestOf({ kind: 'help_page', entryKey: 'reporting', place })).toEqual({
+      kind: 'help_page',
+      key: 'reporting',
+    });
+    expect(
+      linkCardRequestOf({ kind: 'guide', areaKey: 'start', entryKey: 'first-chapter', place }),
+    ).toEqual({ kind: 'guide', key: 'first-chapter' });
+    for (const address of [
+      { kind: 'home_page', place },
+      { kind: 'help_home', place },
+      { kind: 'guides_home', place },
+      { kind: 'guide_area', entryKey: 'start', place },
+    ] as WebsiteAddress[]) {
+      expect(linkCardRequestOf(address)).toEqual({ kind: 'home_page', key: null });
+    }
+  });
+
+  it('shows the drawn card with its size and alt text when there is one', () => {
+    const card = { url: 'https://db.example.test/card.png', alt: 'Example: read and write.' };
+    const tags = pictureTagsOf(
+      { ...romanianHome, card },
+      { siteName: 'Brand', origin: 'https://example.test' },
+    );
+    expect(tags).toContain('<meta property="og:image" content="https://db.example.test/card.png">');
+    expect(tags).toContain('<meta property="og:image:alt" content="Example: read and write.">');
+    expect(tags).toContain('<meta name="twitter:card" content="summary_large_image">');
+    expect(tags.join('')).not.toContain('share.png');
+  });
+
+  it('keeps the site’s share picture while no card is drawn', () => {
+    const tags = pictureTagsOf(
+      { ...romanianHome, card: null },
+      { siteName: 'Brand', origin: 'https://example.test' },
+    );
+    expect(tags).toContain(
+      '<meta property="og:image" content="https://example.test/link-previews/share.png">',
+    );
+  });
+
+  it('writes the drawn card into the page the handler sends', async () => {
+    const card = { url: 'https://db.example.test/site-ro.png', alt: 'Example: scrie aici.' };
+    const response = await handleWebsitePage(
+      new Request('https://example.test/ro/ro'),
+      fakeHost({ ...romanianHome, card }),
+    );
+    const html = await response.text();
+    expect(html).toContain('og:image" content="https://db.example.test/site-ro.png"');
+    expect(html).not.toContain('share.png');
   });
 });
 

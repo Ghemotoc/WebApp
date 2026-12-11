@@ -51,7 +51,20 @@
     "privateSpaceLine": "Doar pentru membri. Un membru poate trimite o invitație.",
     "classes": "Clase",
     "classTitle": "O clasă pe {{site}}",
-    "classLine": "Deschide linkul și intră cu codul primit de la profesor."
+    "classLine": "Deschide linkul și intră cu codul primit de la profesor.",
+    "siteKinds": "Povești · Poezii · Piese · Eseuri",
+    "help": "Ajutor",
+    "guide": "Ghid de scris",
+    "guideMinutes": "Ghid de scris · {{minutes}} min",
+    "landingKinds": {
+      "contest": "Concurs de scriere",
+      "campaign": "Campanie",
+      "information": "Informații"
+    },
+    "joinFree": "Înscrie-te gratuit",
+    "invitation": "O invitație",
+    "inviteTitle": "Vino să citești și să scrii pe {{site}}.",
+    "acceptInvitation": "Acceptă invitația"
   },
   "alt": {
     "story": "{{title}} de {{writer}}, o poveste pe {{site}}.",
@@ -63,6 +76,12 @@
     "space": "{{name}}, un spațiu public pe {{site}}.",
     "thread": "{{title}} O discuție în {{space}}.",
     "privateSpace": "Un spațiu privat pe {{site}}.",
-    "class": "O clasă pe {{site}}."
+    "class": "O clasă pe {{site}}.",
+    "site": "{{site}}: {{headline}}",
+    "help": "{{title}}, o pagină de ajutor pe {{site}}.",
+    "guide": "{{title}}, un ghid de scris pe {{site}}.",
+    "landing": "{{title}} pe {{site}}.",
+    "join": "Înscrie-te gratuit pe {{site}}: {{headline}}",
+    "invite": "O invitație pe {{site}}."
   }
 }

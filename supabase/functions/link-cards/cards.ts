@@ -13,9 +13,11 @@
  * - a writer card shows no likes, reads or followers (numbers that move fast);
  * - every card has alt text.
  * Who calls it: worker.ts (cardTreeFor, cardAltText). What it calls: the cover palette in
- * server/link-preview-palette.ts.
+ * server/link-preview-palette.ts and the website cards' words in website-words.ts.
  */
 import { linkPreviewPalette } from '../../../server/link-preview-palette.ts';
+
+import { websiteCardTexts } from './website-words.ts';
 
 /** The card's size in pixels (board P07: Facebook's large card, 1.91:1). */
 export const CARD_WIDTH = 1200;
@@ -104,6 +106,83 @@ export interface NoNameCardDetails {
   language: 'ro' | 'en';
 }
 
+/**
+ * The home page's words as link_card_home_words() gives them: the live home page's content
+ * fields, as stored (CMS values may be anything, so they are read with textOf()).
+ */
+export interface HomeWords {
+  headlineFirst?: unknown;
+  headlineSecond?: unknown;
+  lede?: unknown;
+  search?: unknown;
+}
+
+/** The site's own card (board P05 "Home"): the home page's words and two classics' covers. */
+export interface SiteCardDetails {
+  kind: 'site';
+  language: 'ro' | 'en';
+  home: HomeWords;
+  /** Up to two Everyone classics' details, as link_card_story_details() gives them. */
+  covers: StoryCardDetails[] | null;
+}
+
+/** The sign-up page's card (board P05, raspberry): a call to join, with no offer line. */
+export interface JoinCardDetails {
+  kind: 'join';
+  language: 'ro' | 'en';
+  home: HomeWords;
+}
+
+/** An invite link's card (board P05, deep plum): the invitation, with no offer line. */
+export interface InviteCardDetails {
+  kind: 'invite';
+  language: 'ro' | 'en';
+}
+
+/** A help page's card (board P05, lilac), from its live version (link_card_help_details()). */
+export interface HelpCardDetails {
+  kind: 'help';
+  language: 'ro' | 'en';
+  title: unknown;
+  /** The page's first 1,200 characters of Markdown. */
+  body: string;
+  search: unknown;
+}
+
+/** A writing guide's card (board P05, pink), from its live version (link_card_guide_details()). */
+export interface GuideCardDetails {
+  kind: 'guide';
+  language: 'ro' | 'en';
+  title: unknown;
+  summary: unknown;
+  minutes: unknown;
+  search: unknown;
+  /** The guide's area's live title, or null. */
+  area: string | null;
+}
+
+/** A landing page's card in one language (board P05, the page's own colour). */
+export interface LandingCardDetails {
+  kind: 'landing';
+  language: 'ro' | 'en';
+  page_type: 'contest' | 'campaign' | 'information';
+  theme: unknown;
+  hero: {
+    ro: { title?: unknown; intro?: unknown } | null;
+    en: { title?: unknown; intro?: unknown } | null;
+  };
+  search: { hidden?: unknown; ro?: unknown; en?: unknown } | null;
+}
+
+/** The website's cards (13b part 3, board P05). */
+export type WebsiteCardDetails =
+  | SiteCardDetails
+  | JoinCardDetails
+  | InviteCardDetails
+  | HelpCardDetails
+  | GuideCardDetails
+  | LandingCardDetails;
+
 /** What one card shows. */
 export type CardDetails =
   | StoryCardDetails
@@ -111,7 +190,8 @@ export type CardDetails =
   | ChapterCardDetails
   | SpaceCardDetails
   | ThreadCardDetails
-  | NoNameCardDetails;
+  | NoNameCardDetails
+  | WebsiteCardDetails;
 
 /** The card words of one language (src/locales/<language>/linkCards.json). */
 export interface CardWords {
@@ -147,6 +227,15 @@ export interface CardWords {
     classes: string;
     classTitle: string;
     classLine: string;
+    siteKinds: string;
+    help: string;
+    guide: string;
+    guideMinutes: string;
+    landingKinds: Record<string, string>;
+    joinFree: string;
+    invitation: string;
+    inviteTitle: string;
+    acceptInvitation: string;
   };
   alt: {
     story: string;
@@ -159,6 +248,12 @@ export interface CardWords {
     thread: string;
     privateSpace: string;
     class: string;
+    site: string;
+    help: string;
+    guide: string;
+    landing: string;
+    join: string;
+    invite: string;
   };
 }
 
@@ -370,6 +465,7 @@ export function canDrawCard(details: CardDetails): boolean {
 function cardTexts(details: CardDetails): string[] {
   if (details.kind === 'writer') return [details.name, details.line ?? ''];
   if (isStoryCard(details)) return [details.title, details.writer, details.blurb ?? '', details.genre ?? ''];
+  if (isWebsiteCard(details)) return websiteCardTexts(details);
   return moreCardTexts(details);
 }
 
@@ -379,7 +475,9 @@ function cardTexts(details: CardDetails): string[] {
  * @param details - what the card shows
  * @returns the texts
  */
-function moreCardTexts(details: Exclude<CardDetails, StoryCardDetails | WriterCardDetails>): string[] {
+function moreCardTexts(
+  details: Exclude<CardDetails, StoryCardDetails | WriterCardDetails | WebsiteCardDetails>,
+): string[] {
   switch (details.kind) {
     case 'chapter':
       return [details.story_title, details.writer, details.title ?? '', details.genre ?? ''];
@@ -400,4 +498,17 @@ function moreCardTexts(details: Exclude<CardDetails, StoryCardDetails | WriterCa
  */
 export function isStoryCard(details: CardDetails): details is StoryCardDetails {
   return details.kind === 'story' || details.kind === 'classic';
+}
+
+/** The website's card kinds (13b part 3). */
+const websiteKinds: ReadonlySet<string> = new Set(['site', 'join', 'invite', 'help', 'guide', 'landing']);
+
+/**
+ * Whether a card is one of the website's (the site, sign-up, invite, help, guide or landing card).
+ *
+ * @param details - what the card shows
+ * @returns true for a website card
+ */
+export function isWebsiteCard(details: CardDetails): details is WebsiteCardDetails {
+  return websiteKinds.has(details.kind);
 }
