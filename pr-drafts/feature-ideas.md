@@ -10,6 +10,14 @@ Format when sent: a user story (As a, I want, so that), Given/When/Then criteria
 
 ## Sent
 
+### Sent 11 Dec 2026 (doc "Product: feature ideas", by category; Notion skipped, deleted 27 Nov)
+
+11 ideas, IDEA-20261211-1 to 11: pick one from my want-to-read list, a "Newly added classics" shelf, a cuttings drawer for passages I take out, a note when a character has been away for a while, "Try it now" at the end of a writing guide, tell me when my story is linked in a forum, a "New here" mark on a member's first posts, show a model answer to the class with the name hidden, ask staff to correct my date of birth, screen readers hear when a page has finished loading, school reading shelves for Sweden, Denmark and Norway.
+
+### Sent 10 Dec 2026 (doc "Product: feature ideas", by category; written by another run, listed here so nothing repeats)
+
+11 ideas, IDEA-20261210-1 to 11: read a story with one friend, peek at the first paragraph from a story card, a story timeline that checks ages and dates, revision passes, how my writing changed, thank everyone who commented on a chapter, a weekly prompt inside a space, show where a hand-in matches a classic, a short wait before a new contact can message a teen, hear where I am in a chapter with one key, Sámi letters and a Sámi shelf.
+
 ### Sent 7 Dec 2026 (doc "Product: feature ideas", by category; Notion skipped, deleted 27 Nov)
 
 12 ideas, IDEA-20261207-1 to 12: reading settings remembered for each story, help me find a story I half remember, a one-line hook on story cards, a narrator for each chapter, a short note from the judges on each contest entry, follow a comment thread without replying, a round-robin story in a space, a story plan frame with an assignment, quiet mode for messages, mentions and comments, the sentence being read aloud is highlighted, a dyslexia-friendly preset, British or American English for the interface.
