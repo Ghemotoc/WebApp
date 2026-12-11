@@ -22,7 +22,9 @@ import { runSql } from './support/database';
 
 // Made-up words no seeded story uses, so the only close spelling is this spec's story.
 const title = 'The Quillwhistle Orchidaceous';
-const misspelt = 'orchidaceos';
+// The typo changes a letter early in the word: a late one ("orchidaceos") shares the English
+// stem "orchidac" with the title, so search would find the story without a correction.
+const misspelt = 'orcidaceous';
 const corrected = 'orchidaceous';
 const shortened = 'quillwhist';
 
