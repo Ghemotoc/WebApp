@@ -247,7 +247,7 @@ export function bigCat(brand: CardBrand, onDark: boolean): CardNode {
 }
 
 /** The raspberry of the main button and of the sign-up card (board .lp-cta, .lpc.rasp). */
-export const RASPBERRY = '#BA1650';
+export const RASPBERRY = '#CA064B';
 
 /**
  * The card's one call to action, drawn like the site's main button (board .lp-cta, canvas
