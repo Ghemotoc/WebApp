@@ -303,7 +303,12 @@
     "byWriter": "by {{name}}",
     "matureReaders": "For mature readers",
     "picture": "Picture: {{alt}}",
-    "quoted": "“{{passage}}”"
+    "quoted": "“{{passage}}”",
+    "shareStory": "{{genre}} by {{name}}. Read free on {{site}}.",
+    "shareStoryMature": "{{genre}} for mature readers by {{name}}. Read it on {{site}}.",
+    "shareChapter": "{{chapter}} of {{title}}, by {{name}}. Read it free on {{site}}.",
+    "shareClassic": "{{title}} by {{name}}. Read the whole classic free on {{site}}.",
+    "storyWord": "story"
   },
   "likes": {
     "like": "Like this chapter",
