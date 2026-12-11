@@ -158,6 +158,13 @@
     "linkAction": "Confirm the school address: {{link}}",
     "linkNotYou": "Didn’t ask for this? Ignore this email and nothing changes. The link stops working after a while."
   },
+  "ageProof": {
+    "guardianSubject": "{{name}} asks you to confirm their age on {{productName}}",
+    "guardianBody": "{{name}} gave your email as their parent or guardian. Their face age check didn’t match the date of birth on their account, and they don’t have an ID of their own, so we need your help to confirm their age. Until then they can only read.",
+    "guardianAction": "Send a photo of your ID and of their birth certificate, both whole with nothing covered: {{link}}",
+    "guardianPrivacy": "A person on our team checks both files and we delete them as soon as we decide, within 30 days at the latest. We keep only the result.",
+    "guardianDeadline": "The link works until {{deadline}}. Not their parent or guardian? Open the link and choose Not for me, or ignore this email."
+  },
   "supportTickets": {
     "acknowledgementSubject": "Request received [#{{number}}] · {{productName}}",
     "acknowledgementBody": "Thank you for writing to us. Your request is #{{number}}: “{{subject}}”.\n\nA person on our support team reads every request. We usually answer within one working day, and always within one month.\n\nTo add something, reply to this email and keep [#{{number}}] in the subject.",

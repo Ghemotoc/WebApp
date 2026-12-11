@@ -438,6 +438,11 @@ verify_jwt = false
 verify_jwt = false
 static_files = ["./functions/link-cards/fonts/*.woff", "./functions/link-cards/brand/*.svg"]
 
+# Proof of age's upload addresses for a parent or guardian (DIDIT-1b): they have no account, so
+# the link's token in the request is the check, not a user's session.
+[functions.age-proofs]
+verify_jwt = false
+
 [analytics]
 enabled = true
 port = 54327

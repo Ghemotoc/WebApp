@@ -68,6 +68,9 @@ select results_eq(
        ('ad_slots', 30::bigint),
        ('age_check_attempts', 0::bigint),
        ('age_check_sessions', 0::bigint),
+       -- Proof of age files and parent or guardian links: the member's own only (DIDIT-1b).
+       ('age_proof_files', 0::bigint),
+       ('age_proof_guardian_links', 0::bigint),
        ('appeals', 0::bigint),
        -- A student's own "due tomorrow" reminders (MUST-1d).
        ('assignment_reminders', 0::bigint),

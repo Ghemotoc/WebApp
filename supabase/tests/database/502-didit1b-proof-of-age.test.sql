@@ -92,14 +92,17 @@ select is((select count(*)::integer from public.age_proof_files), 0,
 
 /* ---------- 3. The parent or guardian route ---------- */
 
+-- The member's own email, read while still the owner: members can't read auth.users.
+select set_config('test.own_email',
+  (select lower(email) from auth.users where id = '00000000-0000-4000-8000-000000000006'), true);
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000006');
 select throws_ok(
   $$ select public.begin_guardian_age_proof('parent@example.com', 'en', pg_temp.hash('g-1'), 'not-a-signature') $$,
   '42501', null, 'a link our server didn''t sign is refused');
 select throws_ok(
   $$ select public.begin_guardian_age_proof(
-       (select email from auth.users where id = auth.uid()), 'en', pg_temp.hash('g-own'),
-       pg_temp.signed('guardian|' || auth.uid() || '|' || (select lower(email) from auth.users where id = auth.uid())
+       current_setting('test.own_email'), 'en', pg_temp.hash('g-own'),
+       pg_temp.signed('guardian|' || auth.uid() || '|' || current_setting('test.own_email')
          || '|en|' || pg_temp.hash('g-own'))) $$,
   '23514', 'That''s the email of this account.', 'the account''s own email is refused');
 select is(public.begin_guardian_age_proof('Parent@Example.com', 'en', pg_temp.hash('g-1'),
@@ -189,8 +192,11 @@ select throws_ok(
        where handle = 'failed_check'), 'passed_13', 'Birth certificate readable and matches.') $$,
   '23514', 'Delete the proof first.', 'a decision is refused while a file is still in Storage');
 select set_config('storage.allow_delete_query', 'true', true);
+-- The staff screen deletes each file through Storage, by the name admin_open_age_proof() gives.
 delete from storage.objects where bucket_id = 'age-proofs'
-  and name in (select object_name from public.age_proof_files);
+  and name in (select public.admin_open_age_proof((file ->> 'file_id')::uuid)
+    from jsonb_array_elements(public.admin_manual_age_check((select request_id
+      from public.admin_manual_age_checks() where handle = 'failed_check')) #> '{proof,files}') as file);
 select is(public.admin_decide_manual_age_check((select request_id from public.admin_manual_age_checks()
   where handle = 'failed_check'), 'passed_13', 'Birth certificate readable and matches.') ->> 'result',
   '13_or_over', 'allowed: age_proofs_delete_staff: once the moderator deleted the files, the decision stores 13 or over');
