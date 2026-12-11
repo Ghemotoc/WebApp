@@ -16,12 +16,53 @@
       "nonfiction_essays": "Non-ficțiune",
       "poetry": "Poezie",
       "plays": "Teatru"
-    }
+    },
+    "chapterNumbered": "Capitolul {{number}}",
+    "chapterOf": "Capitolul {{number}} din {{total}}",
+    "poemNumbered": "Poezia {{number}}",
+    "poemOf": "Poezia {{number}} din {{total}}",
+    "chapterKinds": {
+      "chapter": "Capitol",
+      "prologue": "Prolog",
+      "epilogue": "Epilog",
+      "foreword": "Cuvânt înainte",
+      "preface": "Prefață",
+      "introduction": "Introducere",
+      "afterword": "Postfață",
+      "authors_note": "Nota autorului",
+      "appendix": "Anexă",
+      "notes": "Note",
+      "glossary": "Glosar",
+      "acknowledgements": "Mulțumiri",
+      "references": "Bibliografie",
+      "part": "Parte",
+      "interlude": "Interludiu"
+    },
+    "minutes_one": "{{count}} min de citit",
+    "minutes_few": "{{count}} min de citit",
+    "minutes_other": "{{count}} de min de citit",
+    "storyBy": "{{story}} · de {{writer}}",
+    "together": "Împreună",
+    "publicSpace": "Împreună · spațiu public",
+    "threadIn": "Discuție în {{space}}",
+    "membersPost": "Oricine citește · membrii scriu",
+    "anyonePosts": "Oricine citește și scrie",
+    "privateSpaceTitle": "Un spațiu privat",
+    "privateSpaceLine": "Doar pentru membri. Un membru poate trimite o invitație.",
+    "classes": "Clase",
+    "classTitle": "O clasă pe {{site}}",
+    "classLine": "Deschide linkul și intră cu codul primit de la profesor."
   },
   "alt": {
     "story": "{{title}} de {{writer}}, o poveste pe {{site}}.",
     "matureStory": "{{title}} de {{writer}}, o poveste pentru cititori maturi pe {{site}}.",
     "classic": "{{title}} de {{author}}, un clasic pe {{site}}.",
-    "writer": "{{name}} scrie pe {{site}}: {{stories}}."
+    "writer": "{{name}} scrie pe {{site}}: {{stories}}.",
+    "chapter": "{{chapter}}, {{title}}, din {{story}} de {{writer}}.",
+    "untitledChapter": "{{chapter}} din {{story}} de {{writer}}.",
+    "space": "{{name}}, un spațiu public pe {{site}}.",
+    "thread": "{{title}} O discuție în {{space}}.",
+    "privateSpace": "Un spațiu privat pe {{site}}.",
+    "class": "O clasă pe {{site}}."
   }
 }

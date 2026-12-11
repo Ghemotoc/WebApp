@@ -31,7 +31,9 @@ grant execute on all functions in schema pg_temp to anon, authenticated, service
 -- adult_writer's All ages "Stația meteo" (slug statia-meteo-seed01) and its card's ID.
 create temporary table answers (step text primary key, value jsonb);
 grant all on answers to service_role;
-create function pg_temp.story_card() returns uuid language sql as $$
+-- Security definer: the test reads the card's ID while acting as service_role too, and that role
+-- may only call the link card functions, not read the table (as in production).
+create function pg_temp.story_card() returns uuid language sql security definer as $$
   select id from public.link_cards
   where subject_kind = 'story' and subject_id = '00000000-0000-4000-9000-000000000001';
 $$;

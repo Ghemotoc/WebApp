@@ -740,19 +740,21 @@ nightly run-storage-sweep → run_storage_sweep() → pg_net → supabase/functi
 
 The schedule itself is `docs/retention.md`; every keep time is a setting (`*_keep_*`, `unconfirmed_account_days`). Deleting a row never deletes its file, so a table that points at Storage files must also be read by `storage_files_to_sweep()`. This is the first Supabase Edge Function: the logic is in `sweep.ts` (plain TypeScript, tested by Vitest), and `index.ts` only hands it Deno's settings. Tests: `212`, `supabase/functions/storage-sweep/sweep.test.ts`.
 
-**Link preview cards (NEWLOOK-13b; boards P02, P03, P07).** A shared story or adult writer's profile shows a drawn 1200 × 630 card in chat apps and on social sites. The cards are drawn ahead of time, on each change, and kept as files, so a shared link never waits for a drawing:
+**Link preview cards (NEWLOOK-13b; boards P02 to P04, P07).** A shared story, chapter, adult writer's profile, public space or thread shows a drawn 1200 × 630 card in chat apps and on social sites. The cards are drawn ahead of time, on each change, and kept as files, so a shared link never waits for a drawing:
 
 ```
-stories / chapters / profiles / moderated_items change → link_card_mark_*() triggers → link_cards.stale
+stories / chapters / profiles / spaces / forum_threads / moderated_items change → link_card_mark_*() triggers → link_cards.stale
 every 2 minutes run-link-card-worker → run_link_card_worker() → pg_net → supabase/functions/link-cards/index.ts
   → worker.ts: link_card_worker_claim() (what each card may show, by the P07 rules; withdrawn files deleted at once)
-  → drawings.ts + cards.ts (plain trees) → satori via npm:@vercel/og (index.ts, fonts in fonts/) → PNG
+  → drawings.ts, more-drawings.ts, card-parts.ts + cards.ts (plain trees) → satori via npm:@vercel/og (index.ts, fonts in fonts/) → PNG
   → Storage upload to link-cards/<random>.png → link_card_worker_save()
 a shared link → server/link-preview.ts → get_link_preview() → card { path, alt } → og:image 1200 × 630
 a profile     → server/profile-head.ts → profile_search_head() → card (adults with open profiles only)
+a space/thread → server/space-head.ts → space_search_head() → the space's or thread's card, or the
+               card that names nothing for a private space or class (one per language, link_card_fixed_subject())
 ```
 
-What a card may show is decided in the database (`link_card_story_details()`, `link_card_writer_details()`), never in the function: Young Adult and Adult stories draw the plain cover, an Adult story adds "For mature readers", a writer card has no likes, reads or followers, and an under-18's profile has no card. The card words come from `src/locales/<language>/linkCards.json`. A card whose words use letters the fonts lack (Arabic, Chinese, emoji) is saved as undrawable and the page keeps the colour square. Tests: `498`, `supabase/functions/link-cards/*.test.ts`, `server/link-preview.test.ts`, `server/profile-head.test.ts`.
+What a card may show is decided in the database (`link_card_story_details()`, `link_card_writer_details()`, `link_card_chapter_details()`, `link_card_space_details()`, `link_card_thread_details()`), never in the function: Young Adult and Adult stories draw the plain cover, an Adult story adds "For mature readers", a writer card has no likes, reads or followers, and an under-18's profile has no card, a chapter card never shows the chapter's text, a classic's chapters share the classic's card, and a space or thread card never names who posted. The card words come from `src/locales/<language>/linkCards.json`. A card whose words use letters the fonts lack (Arabic, Chinese, emoji) is saved as undrawable and the page keeps the colour square. Tests: `498`, `499`, `supabase/functions/link-cards/*.test.ts`, `server/link-preview.test.ts`, `server/profile-head.test.ts`, `server/space-head.test.ts`.
 
 ### One journey through the whole epic (S1-E13-QA)
 

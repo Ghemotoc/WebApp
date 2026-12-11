@@ -6,14 +6,14 @@
  * Cloudflare runs every file under functions/ next to the built site; [[path]] matches /forums/ and
  * everything below it. The logic lives in server/space-head.ts, shared with local development and
  * the tests: for a space's page or one of its threads it asks space_search_head() whether the
- * space is fully public, and adds noindex when it isn't. The forums' list at "/forums" itself gets
+ * space is fully public, and adds noindex when it isn't, plus the drawn link card (NEWLOOK-13b). The forums' list at "/forums" itself gets
  * its title, description, canonical link and heading from server/app-page-head.ts (SEO-FIX-2).
  * Every other address (the staff forums) goes out unchanged. The app then starts in the browser as on any other address.
  * Settings: VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, the same public values the app is built
  * with (see functions/s/[[path]].ts). Without them a space's page goes out as noindex.
  */
 import { handleAppPage, parseAppPageAddress } from '../../server/app-page-head';
-import { fetchSpaceSearchable, handleSpacePage } from '../../server/space-head';
+import { fetchSpaceHead, handleSpacePage } from '../../server/space-head';
 import { withSecurityHeaders } from '../../server/security-headers';
 
 /** What Cloudflare passes to a Pages Function; only these parts are used. */
@@ -46,13 +46,14 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
   // Step 2: a space's page or thread, noindex unless the space is fully public (GROWTH-4).
   const answer = await handleSpacePage(context.request, {
     fetchIndexHtml,
-    isSearchable: (spaceSlug) =>
-      fetchSpaceSearchable(
+    findHead: (spaceSlug, threadNumber) =>
+      fetchSpaceHead(
         {
           supabaseUrl: context.env.VITE_SUPABASE_URL ?? '',
           anonKey: context.env.VITE_SUPABASE_ANON_KEY ?? '',
         },
         spaceSlug,
+        threadNumber,
       ),
   });
   // The security headers (QA-1c): Cloudflare's _headers file doesn't reach a function's answer.
