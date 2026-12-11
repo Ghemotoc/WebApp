@@ -70,7 +70,7 @@ values
    'Dragons.');
 insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count,
   status, published_title, published_body, published_word_count, first_published_at)
-select stories.id, stories.user_id, 'q495' || right(stories.id::text, 3), 1, 'One', 'x', 1,
+select stories.id, stories.user_id, 'q4950' || right(stories.id::text, 3), 1, 'One', 'x', 1,
        'published', 'One', 'Text.', 1, now() - interval '1 day'
 from public.stories where stories.slug like '%-qa495';
 update public.story_search_documents set meaning = pg_temp.direction(10)::extensions.halfvec(1024),

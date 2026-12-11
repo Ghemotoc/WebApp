@@ -18050,7 +18050,7 @@ COMMENT ON FUNCTION "public"."brand_slot_json"("brand_row" "public"."brand_asset
 
 
 
-CREATE OR REPLACE FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text" DEFAULT NULL::"text", "category_slug" "text" DEFAULT NULL::"text", "completion" "public"."completion_status" DEFAULT NULL::"public"."completion_status", "language" "text" DEFAULT NULL::"text", "sort_order" "text" DEFAULT NULL::"text", "page_size" integer DEFAULT 21, "page_offset" integer DEFAULT 0, "popular_in" "text" DEFAULT NULL::"text", "story_rating" "public"."story_rating" DEFAULT NULL::"public"."story_rating", "story_length" "text" DEFAULT NULL::"text", "genre_slug" "text" DEFAULT NULL::"text", "languages_first" "text" DEFAULT NULL::"text", "highest_rating" "public"."story_rating" DEFAULT NULL::"public"."story_rating", "left_out_labels" "public"."story_rating_reason"[] DEFAULT NULL::"public"."story_rating_reason"[]) RETURNS "jsonb"
+CREATE OR REPLACE FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text" DEFAULT NULL::"text", "category_slug" "text" DEFAULT NULL::"text", "completion" "public"."completion_status" DEFAULT NULL::"public"."completion_status", "language" "text" DEFAULT NULL::"text", "sort_order" "text" DEFAULT NULL::"text", "page_size" integer DEFAULT 21, "page_offset" integer DEFAULT 0, "popular_in" "text" DEFAULT NULL::"text", "story_rating" "public"."story_rating" DEFAULT NULL::"public"."story_rating", "story_length" "text" DEFAULT NULL::"text", "genre_slug" "text" DEFAULT NULL::"text", "languages_first" "text" DEFAULT NULL::"text", "highest_rating" "public"."story_rating" DEFAULT NULL::"public"."story_rating", "left_out_labels" "public"."story_rating_reason"[] DEFAULT NULL::"public"."story_rating_reason"[], "query_meaning" "text" DEFAULT NULL::"text") RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $_$
@@ -18065,6 +18065,9 @@ declare
   -- MARKETS-2d: the country whose ranking orders a popular list, or null for the overall one.
   ranked_country text;
   -- CLASSICS-ORDER: the languages whose stories come first, as a list (null: no such order).
+  -- SEARCH-2d: the stories closest in meaning to the search, closest first (null: none asked,
+  -- or the semantic_search switch is off).
+  meaning_ids uuid[];
   first_languages text[] := case when coalesce(btrim(languages_first), '') <> ''
     then string_to_array(replace(languages_first, ' ', ''), ',') end;
 begin
@@ -18103,6 +18106,12 @@ begin
       ranked_country := popular_in;
     end if;
   end if;
+  -- Step 1c (SEARCH-2d): with the semantic_search switch on and a query vector from the
+  -- /api/search Pages Function, the stories closest in meaning join the search's word matches.
+  if list_kind = 'search' and query_meaning is not null
+     and public.is_feature_enabled('semantic_search') then
+    meaning_ids := public.stories_closest_in_meaning(query_meaning);
+  end if;
   -- Step 2: the list once, numbered in the chosen order and counted in the same pass (QA-2a; it
   -- used to be read twice). Only one of the sort lines is switched on (the others are null for
   -- every row); the last two break ties: the newer story, then the address, so pages never
@@ -18110,7 +18119,8 @@ begin
   -- User story 1.8 (board A08): the Rating and Length filters narrow the list before it is
   -- numbered, so the total, the pages and the order all agree.
   with listed as (
-    select listed_rows.* from public.listed_stories(list_kind, list_key, category_slug, completion, language) as listed_rows
+    select listed_rows.* from public.listed_stories(list_kind, list_key, category_slug, completion, language,
+                                              meaning_ids) as listed_rows
     where public.story_matches_list_filters(listed_rows.id, listed_rows.rating, story_rating, story_length)
       -- S1-E3-01 (Robert, 26 Nov 2026): one genre, through the GIN index on genre_slugs.
       and (genre_slug is null or listed_rows.genre_slugs @> array[genre_slug])
@@ -18119,16 +18129,43 @@ begin
       and public.story_passes_reader_choices(listed_rows.rating, listed_rows.rating_reasons,
                                              highest_rating, left_out_labels)
   ),
+  -- Step 2a: a search's word score, read from the kept search row instead of building it again
+  -- for every story, and (SEARCH-2d) whether the words matched at all.
+  scored as (
+    select listed.*,
+      case when ordering = 'relevance' then
+        (case when public.search_fold(listed.title) like search_pattern then 2 else 0 end)
+        + ts_rank(coalesce(documents.document, ''::tsvector), search_terms) end as word_score,
+      case when ordering = 'relevance' and meaning_ids is not null then
+        documents.document @@ search_terms or documents.search_text like search_pattern
+        end as is_word_match
+    from listed
+    left join public.story_search_documents as documents
+      on ordering = 'relevance' and documents.story_id = listed.id
+  ),
+  -- Step 2b (SEARCH-2d): each word match's place among the word matches, best first.
+  placed as (
+    select scored.*,
+      case when scored.is_word_match then
+        rank() over (partition by scored.is_word_match order by scored.word_score desc) end
+        as word_place
+    from scored
+  ),
   numbered as (
     select listed.id, count(*) over () as list_total, row_number() over (order by
         -- CLASSICS-ORDER (Robert, 27 Nov 2026, 20:33 UTC): stories in the reader's languages
         -- first, then every other language, each part in the list's own order.
         case when first_languages is not null then listed.language_code = any(first_languages) end desc,
-        -- Relevance, as story_search_rank(): 2 for the term inside the title, plus the word rank,
-        -- read from the kept search row instead of building it again for every story.
-        case when ordering = 'relevance' then
-          (case when public.search_fold(listed.title) like search_pattern then 2 else 0 end)
-          + ts_rank(coalesce(documents.document, ''::tsvector), search_terms) end desc,
+        -- Relevance, as story_search_rank(): 2 for the term inside the title, plus the word rank
+        -- (word_score, worked out in "scored"). SEARCH-2d: with stories found by meaning, the two
+        -- orders are fused by Reciprocal Rank Fusion: 1 / (60 + place among the word matches)
+        -- plus 1 / (60 + place among the meaning matches), 60 being the usual constant.
+        case when ordering = 'relevance' and meaning_ids is null then listed.word_score end desc,
+        case when ordering = 'relevance' and meaning_ids is not null then
+          coalesce(1.0 / (60 + listed.word_place), 0)
+          + coalesce(1.0 / (60 + coalesce(array_position(meaning_ids, listed.id),
+                                          array_position(meaning_ids, listed.edition_of_story_id))), 0)
+          end desc,
         -- IDEAS-1e: "Most shared this week", by the last 7 days' chapter shares.
         case when ordering = 'shared' then public.story_shares_this_week(listed.id) end desc,
         -- MARKETS-2d: the country's own ranking first; a story with fewer than 5 readers there
@@ -18144,14 +18181,12 @@ begin
           then public.display_name(profiles.handle, profiles.pen_name) collate "ro-x-icu" end asc,
         listed.first_published_at desc nulls last,
         listed.slug) as position
-    from listed
+    from placed as listed
     join public.profiles on profiles.id = listed.user_id
     left join public.story_scores as scores on scores.story_id = listed.id
     left join public.story_country_scores as country_scores
       on ranked_country is not null and country_scores.story_id = listed.id
       and country_scores.country_code = ranked_country
-    left join public.story_search_documents as documents
-      on ordering = 'relevance' and documents.story_id = listed.id
   ),
   -- Step 3: the page's cards. The total comes from any row; an empty list or a page past the end
   -- counts again below.
@@ -18172,7 +18207,8 @@ begin
   -- Step 4: a page past the end has no rows to carry the total, so count it (rare).
   if total is null then
     select count(*) into total
-    from public.listed_stories(list_kind, list_key, category_slug, completion, language) as listed_rows
+    from public.listed_stories(list_kind, list_key, category_slug, completion, language,
+                                              meaning_ids) as listed_rows
     where public.story_matches_list_filters(listed_rows.id, listed_rows.rating, story_rating, story_length)
       and (genre_slug is null or listed_rows.genre_slugs @> array[genre_slug])
       and public.story_passes_reader_choices(listed_rows.rating, listed_rows.rating_reasons,
@@ -18183,10 +18219,10 @@ end;
 $_$;
 
 
-ALTER FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[]) OWNER TO "postgres";
+ALTER FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[], "query_meaning" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[]) IS 'One page of a story list (Discover shelves, category, tag and See all pages, search) with its total, in the reader''s sort; popular by default, optionally by one country''s ranking, one rating or ratings up to one, one length, one genre and without some labels, optionally with some languages first, two- or three-letter codes (S1-E5-01, S1-E5-02, S1-E5-03, MARKETS-2d, user stories 1.5 and 1.8, S1-E3-01, CLASSICS-ORDER, RTL-2).';
+COMMENT ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[], "query_meaning" "text") IS 'One page of a story list (Discover shelves, category, tag and See all pages, search) with its total, in the reader''s sort; popular by default, optionally by one country''s ranking, one rating or ratings up to one, one length, one genre and without some labels, optionally with some languages first, two- or three-letter codes, and for a search the stories closest in meaning (S1-E5-01, S1-E5-02, S1-E5-03, MARKETS-2d, user stories 1.5 and 1.8, S1-E3-01, CLASSICS-ORDER, RTL-2, SEARCH-2d).';
 
 
 
@@ -35920,7 +35956,7 @@ COMMENT ON FUNCTION "public"."list_page_target"("list_kind" "text", "list_key" "
 
 
 
-CREATE OR REPLACE FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text") RETURNS SETOF "public"."stories"
+CREATE OR REPLACE FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[] DEFAULT NULL::"uuid"[]) RETURNS SETOF "public"."stories"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $_$
@@ -36037,17 +36073,20 @@ begin
               on related.id = matched.id
               or related.id = matched.edition_of_story_id
               or related.edition_of_story_id = coalesce(matched.edition_of_story_id, matched.id)
-            where documents.document @@ search_terms or documents.search_text like search_pattern))
+            where documents.document @@ search_terms or documents.search_text like search_pattern
+              -- SEARCH-2d: the stories closest in meaning, found by browse_stories(), answer the
+              -- search too; every rule above still decides whether this reader sees them.
+              or documents.story_id = any (meaning_story_ids)))
       or (list_kind not in ('updated', 'new', 'popular', 'search')
           and public.list_holds_story(stories, list_kind, list_key)));
 end;
 $_$;
 
 
-ALTER FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[]) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text") IS 'Internal: the stories in a list this reader may see, after the filters (S1-E5-01, GAPS-6, COUNTRY-1).';
+COMMENT ON FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[]) IS 'Internal: the stories in a list this reader may see, after the filters; a search also takes the stories found by meaning (S1-E5-01, GAPS-6, COUNTRY-1, SEARCH-2d).';
 
 
 
@@ -37074,6 +37113,111 @@ ALTER FUNCTION "public"."may_spotlight_writer"("person_id" "uuid") OWNER TO "pos
 
 
 COMMENT ON FUNCTION "public"."may_spotlight_writer"("person_id" "uuid") IS 'Internal: the one rule for suggesting a writer to strangers: active, switch on, 16+ or 13-15 with the parent''s separate yes (S1-E5-11, S1-E2-03b; Robert, 6 Nov 2026).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."meaning_worker_claim"("worker_key" "text", "batch_size" integer DEFAULT 20) RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  due jsonb;
+begin
+  -- Step 1: only the worker, with the shared key.
+  if not public.meaning_worker_key_matches(worker_key) then
+    raise exception 'Not allowed.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: a story deleted or removed by moderators loses its vector at once.
+  update public.story_search_documents as documents
+  set meaning = null, meaning_stale = false
+  where documents.meaning is not null
+    and (not exists (select 1 from public.stories
+                     where stories.id = documents.story_id and stories.deleted_at is null)
+         or public.is_moderated_away('story', documents.story_id));
+  -- Step 3: the stale rows, oldest change first, with their words.
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'story_id', due_rows.story_id, 'text', due_rows.words, 'version', md5(due_rows.words))
+           order by due_rows.updated_at), '[]'::jsonb)
+    into due
+  from (
+    select documents.story_id, documents.updated_at,
+           public.story_meaning_text(documents.story_id) as words
+    from public.story_search_documents as documents
+    where documents.meaning_stale
+      and not public.is_moderated_away('story', documents.story_id)
+    order by documents.updated_at
+    limit least(greatest(coalesce(batch_size, 20), 1), 50)
+  ) as due_rows
+  where coalesce(btrim(due_rows.words), '') <> '';
+  return due;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."meaning_worker_claim"("worker_key" "text", "batch_size" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."meaning_worker_claim"("worker_key" "text", "batch_size" integer) IS 'The stories whose meaning vectors are due, with their words, for the meaning worker only (SEARCH-2d).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."meaning_worker_key_matches"("worker_key" "text") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  secret text;
+begin
+  select decrypted_secret into secret from vault.decrypted_secrets where name = 'meaning_worker_key';
+  return secret is not null and secret <> '' and worker_key is not null and worker_key = secret;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."meaning_worker_key_matches"("worker_key" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."meaning_worker_key_matches"("worker_key" "text") IS 'Internal: checks the meaning worker''s key against the Vault secret meaning_worker_key (SEARCH-2d).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."meaning_worker_save"("worker_key" "text", "items" "jsonb") RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  item jsonb;
+  vector_value extensions.halfvec(1024);
+  saved integer := 0;
+  row_count integer;
+begin
+  -- Step 1: only the worker, with the shared key.
+  if not public.meaning_worker_key_matches(worker_key) then
+    raise exception 'Not allowed.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: each vector, only while the story's words are still the ones it was made from.
+  for item in select value from jsonb_array_elements(coalesce(items, '[]'::jsonb)) loop
+    begin
+      vector_value := (item -> 'meaning')::text::extensions.halfvec(1024);
+    exception when others then
+      raise exception 'Unknown meaning.' using errcode = 'invalid_parameter_value';
+    end;
+    update public.story_search_documents as documents
+    set meaning = vector_value, meaning_stale = false
+    where documents.story_id = (item ->> 'story_id')::uuid
+      and md5(coalesce(public.story_meaning_text(documents.story_id), '')) = item ->> 'version';
+    get diagnostics row_count = row_count;
+    saved := saved + row_count;
+  end loop;
+  return saved;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."meaning_worker_save"("worker_key" "text", "items" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."meaning_worker_save"("worker_key" "text", "items" "jsonb") IS 'Stores the meaning vectors the worker made, skipping any whose story words changed meanwhile (SEARCH-2d).';
 
 
 
@@ -51415,6 +51559,37 @@ COMMENT ON FUNCTION "public"."run_email_worker"() IS 'Internal: calls the email 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."run_meaning_worker"() RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  worker_url text;
+  worker_key text;
+begin
+  select decrypted_secret into worker_url from vault.decrypted_secrets where name = 'meaning_worker_url';
+  select decrypted_secret into worker_key from vault.decrypted_secrets where name = 'meaning_worker_key';
+  if coalesce(worker_url, '') = '' or coalesce(worker_key, '') = ''
+     or not public.is_feature_enabled('semantic_search')
+     or not exists (select 1 from public.story_search_documents where meaning_stale) then
+    return false;
+  end if;
+  perform net.http_post(
+    url := worker_url,
+    headers := jsonb_build_object('Authorization', 'Bearer ' || worker_key, 'Content-Type', 'application/json'),
+    body := '{}'::jsonb);
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."run_meaning_worker"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."run_meaning_worker"() IS 'Internal: calls the meaning worker through pg_net when vectors are due and semantic_search is on (SEARCH-2d); pg_cron every 10 minutes.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."run_notification_jobs"() RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -60747,6 +60922,43 @@ COMMENT ON FUNCTION "public"."stories_clear_hidden_presentation"() IS 'Trigger: 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."stories_closest_in_meaning"("query_meaning" "text") RETURNS "uuid"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  query_vector extensions.halfvec(1024);
+begin
+  -- Step 1: read the vector; anything else is refused.
+  begin
+    query_vector := query_meaning::extensions.halfvec(1024);
+  exception when others then
+    raise exception 'Unknown meaning.' using errcode = 'invalid_parameter_value';
+  end;
+  -- Step 2: the closest stories through the index, closest first.
+  return array(
+    select closest.story_id
+    from (
+      select documents.story_id,
+             documents.meaning operator(extensions.<=>) query_vector as distance
+      from public.story_search_documents as documents
+      where documents.meaning is not null
+      order by documents.meaning operator(extensions.<=>) query_vector
+      limit 40
+    ) as closest
+    where closest.distance <= 0.55
+    order by closest.distance);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."stories_closest_in_meaning"("query_meaning" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."stories_closest_in_meaning"("query_meaning" "text") IS 'Internal: the 40 stories closest in meaning to a query vector, within a cosine distance of 0.55 (SEARCH-2d).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."stories_cover_style_fits"() RETURNS "trigger"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -62275,6 +62487,47 @@ ALTER FUNCTION "public"."story_matches_search"("target" "public"."stories", "ter
 
 
 COMMENT ON FUNCTION "public"."story_matches_search"("target" "public"."stories", "term" "text") IS 'Internal: whether a story answers a search (S1-E5-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."story_meaning_mark_stale"() RETURNS "trigger"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+begin
+  if new.search_text is distinct from old.search_text then
+    new.meaning_stale := true;
+  end if;
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."story_meaning_mark_stale"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_meaning_mark_stale"() IS 'Internal: marks a story''s meaning vector stale when its search words change (SEARCH-2d).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."story_meaning_text"("target_story_id" "uuid") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select left(concat_ws('. ',
+           case when stories.title_hidden_at is null then stories.title end,
+           nullif(btrim(stories.blurb), ''),
+           (select string_agg(genres.name_en, ', ' order by genres.name_en)
+            from public.genres where genres.slug = any (stories.genre_slugs))), 2000)
+  from public.stories
+  where stories.id = target_story_id and stories.deleted_at is null;
+$$;
+
+
+ALTER FUNCTION "public"."story_meaning_text"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_meaning_text"("target_story_id" "uuid") IS 'Internal: a story''s title, blurb and genres, the words its meaning vector is made from (SEARCH-2d).';
 
 
 
@@ -72128,7 +72381,9 @@ CREATE TABLE IF NOT EXISTS "public"."story_search_documents" (
     "search_text" "text" DEFAULT ''::"text" NOT NULL,
     "document" "tsvector" DEFAULT ''::"tsvector" NOT NULL,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "meaning" "extensions"."halfvec"(1024),
+    "meaning_stale" boolean DEFAULT true NOT NULL
 );
 
 
@@ -72136,6 +72391,14 @@ ALTER TABLE "public"."story_search_documents" OWNER TO "postgres";
 
 
 COMMENT ON TABLE "public"."story_search_documents" IS 'kind: platform. Each story''s folded search text and word index, kept by triggers (QA-2a; search S1-E5-04).';
+
+
+
+COMMENT ON COLUMN "public"."story_search_documents"."meaning" IS 'The story''s title, blurb and genres as a bge-m3 vector, for meaning-based search; null until the worker makes it (SEARCH-2d).';
+
+
+
+COMMENT ON COLUMN "public"."story_search_documents"."meaning_stale" IS 'True when the story''s words changed since its meaning vector was made (SEARCH-2d).';
 
 
 
@@ -75750,6 +76013,14 @@ CREATE INDEX "story_revisions_user" ON "public"."story_revisions" USING "btree" 
 
 
 
+CREATE INDEX "story_search_documents_meaning_index" ON "public"."story_search_documents" USING "hnsw" ("meaning" "extensions"."halfvec_cosine_ops") WHERE ("meaning" IS NOT NULL);
+
+
+
+CREATE INDEX "story_search_documents_meaning_stale_index" ON "public"."story_search_documents" USING "btree" ("updated_at") WHERE "meaning_stale";
+
+
+
 CREATE INDEX "story_search_documents_text_trigram" ON "public"."story_search_documents" USING "gin" ("search_text" "extensions"."gin_trgm_ops");
 
 
@@ -77083,6 +77354,10 @@ CREATE OR REPLACE TRIGGER "story_marketing_refuse_user_id_change" BEFORE UPDATE 
 
 
 CREATE OR REPLACE TRIGGER "story_marketing_set_updated_at" BEFORE UPDATE ON "public"."story_marketing" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "story_meaning_stale_on_change" BEFORE UPDATE OF "search_text" ON "public"."story_search_documents" FOR EACH ROW EXECUTE FUNCTION "public"."story_meaning_mark_stale"();
 
 
 
@@ -84166,9 +84441,9 @@ REVOKE ALL ON FUNCTION "public"."brand_slot_json"("brand_row" "public"."brand_as
 
 
 
-REVOKE ALL ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[]) FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[]) TO "anon";
-GRANT ALL ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[]) TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[], "query_meaning" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[], "query_meaning" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."browse_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "sort_order" "text", "page_size" integer, "page_offset" integer, "popular_in" "text", "story_rating" "public"."story_rating", "story_length" "text", "genre_slug" "text", "languages_first" "text", "highest_rating" "public"."story_rating", "left_out_labels" "public"."story_rating_reason"[], "query_meaning" "text") TO "authenticated";
 
 
 
@@ -86573,7 +86848,7 @@ REVOKE ALL ON FUNCTION "public"."list_page_target"("list_kind" "text", "list_key
 
 
 
-REVOKE ALL ON FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text") FROM PUBLIC;
+REVOKE ALL ON FUNCTION "public"."listed_stories"("list_kind" "text", "list_key" "text", "category_slug" "text", "completion" "public"."completion_status", "language" "text", "meaning_story_ids" "uuid"[]) FROM PUBLIC;
 
 
 
@@ -86749,6 +87024,22 @@ GRANT ALL ON FUNCTION "public"."may_see_march_numbers"() TO "authenticated";
 
 
 REVOKE ALL ON FUNCTION "public"."may_spotlight_writer"("person_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."meaning_worker_claim"("worker_key" "text", "batch_size" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."meaning_worker_claim"("worker_key" "text", "batch_size" integer) TO "anon";
+GRANT ALL ON FUNCTION "public"."meaning_worker_claim"("worker_key" "text", "batch_size" integer) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."meaning_worker_key_matches"("worker_key" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."meaning_worker_save"("worker_key" "text", "items" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."meaning_worker_save"("worker_key" "text", "items" "jsonb") TO "anon";
+GRANT ALL ON FUNCTION "public"."meaning_worker_save"("worker_key" "text", "items" "jsonb") TO "authenticated";
 
 
 
@@ -88693,6 +88984,10 @@ REVOKE ALL ON FUNCTION "public"."run_email_worker"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."run_meaning_worker"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."run_notification_jobs"() FROM PUBLIC;
 
 
@@ -89907,6 +90202,10 @@ REVOKE ALL ON FUNCTION "public"."stories_classic_cover"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."stories_closest_in_meaning"("query_meaning" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."stories_cover_style_fits"() FROM PUBLIC;
 
 
@@ -90128,6 +90427,14 @@ REVOKE ALL ON FUNCTION "public"."story_matches_list_filters"("story_row_id" "uui
 
 
 REVOKE ALL ON FUNCTION "public"."story_matches_search"("target" "public"."stories", "term" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_meaning_mark_stale"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_meaning_text"("target_story_id" "uuid") FROM PUBLIC;
 
 
 
