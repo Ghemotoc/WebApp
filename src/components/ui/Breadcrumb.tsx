@@ -39,7 +39,7 @@ export interface BreadcrumbProps {
  * least 24 px tall, with a larger tap area (hit-target).
  */
 const stepLinkClassName =
-  'hit-target inline-flex min-h-6 min-w-0 items-center underline underline-offset-3 [overflow-wrap:anywhere]';
+  'hit-target inline-flex min-h-6 min-w-0 items-center underline underline-offset-3 wrap-anywhere';
 
 /**
  * Renders one step, with the chevron before it when it is not the first.
@@ -65,7 +65,7 @@ function BreadcrumbItem({
       {step.to === undefined ? (
         <span
           aria-current="page"
-          className={`min-w-0 font-semibold [overflow-wrap:anywhere] ${currentColour}`}
+          className={`min-w-0 font-semibold wrap-anywhere ${currentColour}`}
         >
           {step.label}
         </span>

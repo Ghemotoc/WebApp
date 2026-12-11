@@ -49,7 +49,7 @@ function PupilRow({ pupil, onReport }: { pupil: TablePupil; onReport: () => void
           >
             {initial}
           </span>
-          <span className="type-label text-ink-heading [overflow-wrap:anywhere]">
+          <span className="type-label text-ink-heading wrap-anywhere">
             {pupil.displayName}
           </span>
         </span>

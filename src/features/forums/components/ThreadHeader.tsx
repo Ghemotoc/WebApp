@@ -119,7 +119,7 @@ export function ThreadHeader({
     <header className="relative flex flex-col gap-3">
       <ForumBreadcrumb path={path} current={t('thread.crumb')} space={thread.space} />
       {/* A title with no spaces in it wraps instead of pushing the page sideways (rule 21). */}
-      <h1 className="m-0 type-display [overflow-wrap:anywhere]">{thread.title}</h1>
+      <h1 className="m-0 type-display wrap-anywhere">{thread.title}</h1>
       {thread.dueAt !== null && (
         <MetaLine
           facts={[

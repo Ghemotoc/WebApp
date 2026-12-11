@@ -118,7 +118,7 @@ export function StoryWriterCard({ writer, isOwner }: { writer: StoryWriter; isOw
       // min-w-0 and overflow-wrap:anywhere (inherited by every line inside): a very long name,
       // bio or category with no space still breaks, so the box never pushes the page sideways
       // at 320 px (size and fit rules, rule 21; break test).
-      className="flex min-w-0 flex-col gap-3 rounded-card bg-surface p-6 [overflow-wrap:anywhere]"
+      className="flex min-w-0 flex-col gap-3 rounded-card bg-surface p-6 wrap-anywhere"
     >
       <h2 id="story-writer-heading" className="sr-only">
         {t('storyPage.writerHeading')}

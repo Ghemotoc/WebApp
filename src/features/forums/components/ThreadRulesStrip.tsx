@@ -33,7 +33,7 @@ export function ThreadRulesStrip({ rules }: { rules: ForumThreadPointer | null }
       className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-card border border-panel-border bg-panel px-4 py-4"
     >
       <span className="type-meta font-semibold text-ink">{t('list.pinned')}</span>
-      <p className="m-0 min-w-0 flex-[1_1_360px] type-body leading-normal [overflow-wrap:anywhere] text-ink-muted">
+      <p className="m-0 min-w-0 flex-[1_1_360px] type-body leading-normal wrap-anywhere text-ink-muted">
         <Link
           to={`/forums/${rules.forumSlug}/${rules.number}`}
           className="font-semibold text-ink underline"

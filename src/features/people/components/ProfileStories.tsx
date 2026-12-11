@@ -47,7 +47,7 @@ function StoryPlace({ story, cover }: { story: ProfileStory; cover: DrawnCoverCh
             />
           }
         />
-        <span className="mt-2 block type-label font-semibold [overflow-wrap:anywhere] text-ink-heading">
+        <span className="mt-2 block type-label font-semibold wrap-anywhere text-ink-heading">
           {story.title}
         </span>
       </Link>
@@ -70,7 +70,7 @@ function ListsPlace({ handle }: { handle: string }) {
         <span className="type-label font-semibold">
           {t('overview.readingLists', { count: lists.length })}
         </span>
-        <span className="type-meta [overflow-wrap:anywhere] text-ink-muted">
+        <span className="type-meta wrap-anywhere text-ink-muted">
           {lists.map((list) => list.name).join(' · ')}
         </span>
       </Link>

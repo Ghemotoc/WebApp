@@ -81,7 +81,7 @@ export function CompetitionPreview(props: CompetitionPreviewProps) {
     <div className="flex flex-col gap-2 rounded-card border border-border bg-paper p-6">
       <MetaLine facts={[{ text: t('card.state.open'), kind: 'state' }, ...closes]} />
       {props.name.trim() !== '' && (
-        <p className="m-0 type-heading [overflow-wrap:anywhere]">{props.name}</p>
+        <p className="m-0 type-heading wrap-anywhere">{props.name}</p>
       )}
       <DatesLine {...props} />
       <CriteriaList id="competition-preview-criteria" criteria={shown} showOutcomes />

@@ -197,9 +197,11 @@ test.describe('the break test of the new look (NEWLOOK-QA)', () => {
     test.setTimeout(120_000);
     // Step 1: a title as long as the database takes, a 300-letter bio and a 400-letter comment,
     // each one word with no space to break at.
-    const titleWord = unbrokenWord(titleLimitInDatabase('stories_title_length') - 2);
-    const bioWord = unbrokenWord(300);
-    const commentWord = unbrokenWord(400);
+    // Each word starts with its own name, so the first 30 letters find that text and not
+    // another one (all three would otherwise share the same opening letters).
+    const titleWord = 'Title' + unbrokenWord(titleLimitInDatabase('stories_title_length') - 7);
+    const bioWord = 'Bio' + unbrokenWord(297);
+    const commentWord = 'Comment' + unbrokenWord(393);
     seedLongWords(titleWord, commentWord);
     runSql(`update public.profiles set bio = '${bioWord}' where id = ${writerIdSql};`);
     try {

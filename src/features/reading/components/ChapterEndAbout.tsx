@@ -187,17 +187,19 @@ export function ChapterEndAbout({ story, chapterTotal }: ChapterEndAboutProps) {
   const { t } = useTranslation('reading');
   const hasWriter = story.writer.classicAuthor === null;
   return (
+    // wrap-anywhere (inherited): a title, blurb or name typed as one long word breaks inside the
+    // box, so the reader never scrolls sideways at 320 px (size and fit rules; break test).
     <section
       aria-labelledby="chapter-end-about-title"
       data-testid="chapter-end-about"
-      className={`box-surface mt-10 grid grid-cols-[72px_minmax(0,1fr)] items-start gap-6 rounded-card p-5 min-[600px]:grid-cols-[96px_minmax(0,1fr)] min-[600px]:p-6 ${hasWriter ? 'min-[1280px]:grid-cols-[96px_minmax(0,1fr)_230px]' : ''}`}
+      className={`box-surface mt-10 grid grid-cols-[72px_minmax(0,1fr)] items-start wrap-anywhere gap-6 rounded-card p-5 min-[600px]:grid-cols-[96px_minmax(0,1fr)] min-[600px]:p-6 ${hasWriter ? 'min-[1280px]:grid-cols-[96px_minmax(0,1fr)_230px]' : ''}`}
     >
       <AboutCover story={story} />
       <div className="flex min-w-0 flex-col items-start gap-2">
         <h2 id="chapter-end-about-title" className="m-0 eyebrow">
           {t('reader.about.title')}
         </h2>
-        <p className="m-0 font-story type-heading font-semibold break-words">
+        <p className="m-0 max-w-full min-w-0 font-story type-heading font-semibold wrap-anywhere">
           <Link to={`/s/${story.slug}`} className="text-ink-heading no-underline hover:underline">
             {story.title}
           </Link>

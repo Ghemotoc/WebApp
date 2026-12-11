@@ -64,7 +64,7 @@ export function AccountOption(props: AccountOptionProps) {
       />
       <label htmlFor={inputId} className="flex min-w-0 flex-1 cursor-pointer flex-col">
         <span className="font-semibold text-ink">{name}</span>
-        <span className="type-body text-ink-muted [overflow-wrap:anywhere]">
+        <span className="type-body text-ink-muted wrap-anywhere">
           {detailsOf(props, alreadyLabel)}
         </span>
       </label>

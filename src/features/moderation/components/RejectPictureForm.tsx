@@ -92,7 +92,7 @@ function RejectFeedback(props: { message: string; language: string; isIncomplete
         <div className="flex flex-col gap-1">
           <p className="m-0 font-semibold text-ink-heading">{t('pictures.rejectPreview')}</p>
           <p
-            className="m-0 text-ink-muted [overflow-wrap:anywhere]"
+            className="m-0 text-ink-muted wrap-anywhere"
             {...languageAttributes(props.language)}
           >
             {props.message}

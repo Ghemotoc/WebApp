@@ -52,7 +52,7 @@ export function LockedThreadNote({ lock }: { lock: ForumThreadLock }) {
           {lock.next !== null && (
             <Link
               to={`/forums/${lock.next.forumSlug}/${lock.next.number}`}
-              className="inline-block max-w-full self-start py-3 type-body font-semibold [overflow-wrap:anywhere] text-link underline"
+              className="inline-block max-w-full self-start py-3 type-body font-semibold wrap-anywhere text-link underline"
             >
               {t('locked.goTo', { title: lock.next.title })}
             </Link>

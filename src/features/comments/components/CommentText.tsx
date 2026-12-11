@@ -38,7 +38,7 @@ export function CommentText({ text }: { text: string }) {
   // break, and only "anywhere" lets the boxes around the comment shrink below the word's width,
   // so the reader never runs past a 320 px window (size and fit rules, rule 21; break test).
   return (
-    <div className={`mt-2 ${typeStyle} text-ink [overflow-wrap:anywhere]`}>
+    <div className={`mt-2 ${typeStyle} text-ink wrap-anywhere`}>
       <SafeMarkdown text={text} elements={safeMarkdownElements.comment} components={components} />
     </div>
   );

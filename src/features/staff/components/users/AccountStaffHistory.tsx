@@ -28,7 +28,7 @@ function HistoryRow({ row }: { row: AuditLogEntry }) {
   const { t } = useTranslation('staff');
   const words = useAccountWords();
   return (
-    <li className="text-ink-muted [overflow-wrap:anywhere]">
+    <li className="text-ink-muted wrap-anywhere">
       {t('users.audit.line', {
         when: words.dateTime(row.createdAt),
         who: row.staffHandle === null ? t('auditLog.system') : `@${row.staffHandle}`,

@@ -74,7 +74,7 @@ function GuardianTick(props: {
         />
         <label
           htmlFor="guardian-proof-tick"
-          className="type-body text-ink [overflow-wrap:anywhere]"
+          className="type-body text-ink wrap-anywhere"
         >
           {t('guardian.tick', { name: props.name })}
         </label>

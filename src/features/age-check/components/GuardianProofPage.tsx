@@ -84,7 +84,7 @@ function GuardianBand({
   const card = (
     <>
       {/* A long @username has no break point: let it wrap so a 390 px screen never scrolls sideways. */}
-      <h2 className="m-0 type-title text-ink-heading [overflow-wrap:anywhere]">{heading}</h2>
+      <h2 className="m-0 type-title text-ink-heading wrap-anywhere">{heading}</h2>
       {children}
     </>
   );

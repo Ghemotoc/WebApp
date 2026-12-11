@@ -47,7 +47,7 @@ function factRows(
     {
       label: t('abuseEvidence.hash'),
       value: (
-        <code className="[overflow-wrap:anywhere]">
+        <code className="wrap-anywhere">
           {evidence.fileSha256 ?? t('abuseEvidence.notRecorded')}
         </code>
       ),

@@ -34,7 +34,7 @@ export function ProofFileField({ id, label, problem, isDisabled, onChange }: Pro
     <div className="flex flex-col gap-2">
       <label
         htmlFor={id}
-        className="type-label font-semibold text-ink-heading [overflow-wrap:anywhere]"
+        className="type-label font-semibold text-ink-heading wrap-anywhere"
       >
         {label}
       </label>

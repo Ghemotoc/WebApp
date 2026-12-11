@@ -62,7 +62,7 @@ function MessageWords({ body }: { body: string }) {
           <Link
             key={index}
             to={piece.path}
-            className="font-semibold text-inherit underline [overflow-wrap:anywhere]"
+            className="font-semibold text-inherit underline wrap-anywhere"
           >
             {piece.text}
           </Link>
