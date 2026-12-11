@@ -23,6 +23,8 @@ import { useLocation } from 'react-router';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
+import { guidesHomePath } from '@/features/guides/lib/guideAddresses';
+import { HintSlot } from '@/features/tips/components/HintSlot';
 
 import type { DashboardChapter, DashboardPeriod, WriterDashboard } from '../api/dashboard';
 import type { MyStory } from '../api/stories';
@@ -172,6 +174,8 @@ export function YourWritingPage() {
           storyTitles={storyTitles}
         />
       )}
+      {/* Board A16, H7: the hint for new members at the top, the first time on Write. */}
+      <HintSlot hintKey="write_guides" controlId="write-heading" linkTo={guidesHomePath} />
       {justCreated && <Notice tone="success">{t('yourWriting.created')}</Notice>}
       {chapterFailed && <Notice tone="warning">{t('errors.chapterCreateFailed')}</Notice>}
       {parts.hasStories && (

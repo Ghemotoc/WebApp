@@ -5962,6 +5962,48 @@ export type Database = {
         };
         Relationships: [];
       };
+      member_hints: {
+        Row: {
+          closed_at: string | null;
+          created_at: string;
+          hint_key: string;
+          id: string;
+          last_shown_on: string | null;
+          times_shown: number;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          closed_at?: string | null;
+          created_at?: string;
+          hint_key: string;
+          id?: string;
+          last_shown_on?: string | null;
+          times_shown?: number;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          closed_at?: string | null;
+          created_at?: string;
+          hint_key?: string;
+          id?: string;
+          last_shown_on?: string | null;
+          times_shown?: number;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'member_hints_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       member_last_active: {
         Row: {
           active_on: string;
@@ -15313,6 +15355,7 @@ export type Database = {
         Returns: boolean;
       };
       close_finished_safety_checks: { Args: { target_country: string }; Returns: undefined };
+      close_member_hint: { Args: { wanted_key: string }; Returns: undefined };
       close_unused_account: { Args: { target_user_id: string }; Returns: undefined };
       close_unused_accounts: { Args: Record<PropertyKey, never>; Returns: Json };
       closed_market_age_outcome: {
@@ -17072,6 +17115,7 @@ export type Database = {
         Args: { candidate: string; target_user_id: string };
         Returns: string;
       };
+      member_hint_key_is_known: { Args: { wanted_key: string }; Returns: boolean };
       message_age_group: {
         Args: {
           person: Omit<
@@ -17445,6 +17489,7 @@ export type Database = {
       };
       my_live_story_id: { Args: { story_slug: string }; Returns: string };
       my_login_methods: { Args: Record<PropertyKey, never>; Returns: Json };
+      my_member_hints: { Args: Record<PropertyKey, never>; Returns: Json };
       my_message_settings: { Args: Record<PropertyKey, never>; Returns: Json };
       my_moderator_mail: {
         Args: Record<PropertyKey, never>;
@@ -17667,6 +17712,7 @@ export type Database = {
       normalised_email: { Args: { email: string }; Returns: string };
       note_active_minute: { Args: { is_reading?: boolean }; Returns: Json };
       note_i_am_online: { Args: Record<PropertyKey, never>; Returns: undefined };
+      note_member_hint_shown: { Args: { wanted_key: string }; Returns: undefined };
       note_safety_contact_gap: { Args: { wanted_country_code: string }; Returns: undefined };
       notification_category: {
         Args: { kind: Database['public']['Enums']['notification_kind'] };

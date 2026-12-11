@@ -508,11 +508,12 @@
     },
     "writingDays": {
       "heading": "Zile de scris, repere și ținta de citit",
-      "intro": "Zilele de scris apar pe Acasă ca Săptămâna aceasta și în Spațiul scriitorilor cu luna de scris; Reperele lunii apar în Spațiul scriitorilor; ținta de citit apare pe Acasă și în Bibliotecă. Cifrele fiecărui membru rămân private: echipa nu le vede niciodată.",
+      "intro": "Zilele de scris apar pe Acasă ca Săptămâna aceasta și în Spațiul scriitorilor cu luna de scris; Reperele lunii apar în Spațiul scriitorilor; ținta de citit apare pe Acasă și în Bibliotecă; sfaturile pentru membrii noi apar pe Acasă în primele două săptămâni și lângă ce explică. Cifrele fiecărui membru rămân private: echipa nu le vede niciodată.",
       "switches": {
         "writing_days": "Arată zilele de scris și luna de scris",
         "writing_milestones": "Arată Repere luna aceasta",
-        "reading_goal": "Arată ținta de citit"
+        "reading_goal": "Arată ținta de citit",
+        "member_tips": "Arată sfaturile pentru membrii noi"
       },
       "shown": "Afișat",
       "hidden": "Ascuns"

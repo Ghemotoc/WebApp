@@ -31,7 +31,9 @@ function EmptyPageTop() {
   return (
     <header className="flex flex-col items-start gap-3">
       <p className="m-0 type-kicker">{t('writeEmpty.kicker')}</p>
-      <h1 className="m-0 type-display text-ink-heading">{t('writeEmpty.title')}</h1>
+      <h1 id="write-heading" className="m-0 type-display text-ink-heading">
+        {t('writeEmpty.title')}
+      </h1>
       <p className="m-0 type-lead text-ink">{t('writeEmpty.lead')}</p>
       <div className="mt-1 flex flex-wrap items-center gap-3">
         <Link to="/write/new" className={buttonClassName({ variant: 'primary' })}>
