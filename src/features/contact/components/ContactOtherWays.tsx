@@ -1,90 +1,52 @@
 /**
- * ContactOtherWays: "Other ways to reach us", the side column beside the Contact us form (G5b;
- * board J10 of the user stories, bundle 10).
+ * ContactOtherWays: "Other ways" at the foot of the Contact us card (story S1-E14-04; board J10 of
+ * the new look, NEWLOOK-12b, kit `.hjdocs`).
  *
- * Three rows straight on the page, split by fine lines (no card since bundle 10): the contact
- * email (from the brand config, never typed into code; decided 17 Oct 2026, 12:47), Report
- * something and the Help centre. A fourth, "Report a bug", shows to signed-in members while the
- * trial_feedback flag is on (bundle ABOUT-2, ContactBugRow). Each row is a link (the bug row a
- * button), at least 48 px tall, with a bold title and a short line under it; the title underlines on hover and focus. The board's "Press and partners"
- * address isn't a brand setting yet, so it waits (G5b follow-up).
- * Who shows it: ContactPage. What it calls: react-router's Link and ContactBugRow.
+ * Board values: a small "Other ways" label, then one link a line, each with a line icon: the
+ * contact address (mailto), "Report something, no account needed" (/report) and "Help: answers to
+ * common questions" (/help). While the trial's feedback is on, a signed-in member also gets
+ * "Report a bug" (ContactBugRow), drawn the same way. Every link is at least 44 px tall (CLAUDE.md
+ * rule 9).
+ * Who shows it: ContactPage. What it calls: brand (src/config/brand.ts) and ContactBugRow.
  */
-import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { brand } from '@/config/brand';
 
 import { ContactBugRow } from './ContactBugRow';
-
-/** Each row's look: the whole row is the link, at least 48 px tall (CLAUDE.md rule 9). */
-const rowClass = 'group flex min-h-12 flex-col gap-1 py-3 text-ink no-underline';
+import { OtherWayWords, otherWayClassName } from './OtherWayWords';
 
 /**
- * A row's words: the bold title and the short line under it.
+ * Renders the list.
  *
- * @returns the two lines
- */
-function RowWords({ title, line }: { title: string; line: string }) {
-  return (
-    <>
-      <span className="type-body font-semibold text-ink-heading group-hover:underline group-focus-visible:underline">
-        {title}
-      </span>
-      <span className="type-body break-words text-ink-muted">{line}</span>
-    </>
-  );
-}
-
-/**
- * One row of the list, with the fine line under every row but the last.
- *
- * @returns the list item
- */
-function Row({ children }: { children: ReactNode }) {
-  return <li className="border-b border-hairline last:border-b-0">{children}</li>;
-}
-
-/**
- * Renders the side column under its own heading.
- *
- * @returns the aside
+ * @returns a labelled list of links
  */
 export function ContactOtherWays() {
   const { t } = useTranslation('contact');
   return (
-    <aside
-      aria-labelledby="contact-other-ways"
-      className="flex min-w-0 flex-[1_1_260px] flex-col gap-2 lg:max-w-[320px]"
-    >
-      <h2
-        id="contact-other-ways"
-        className="m-0 font-heading type-subheading font-bold text-ink-heading"
-      >
+    <nav aria-labelledby="contact-other-ways" className="flex flex-col gap-1">
+      <p id="contact-other-ways" className="m-0 type-meta text-ink-muted">
         {t('otherWays.heading')}
-      </h2>
+      </p>
       <ul className="m-0 flex list-none flex-col p-0">
-        <Row>
-          <a href={`mailto:${brand.contactEmail}`} className={rowClass}>
-            <RowWords title={t('otherWays.emailTitle')} line={brand.contactEmail} />
+        <li>
+          <a href={`mailto:${brand.contactEmail}`} className={otherWayClassName}>
+            <OtherWayWords icon="mail">{brand.contactEmail}</OtherWayWords>
           </a>
-        </Row>
-        <Row>
-          <Link to="/report" className={rowClass}>
-            <RowWords title={t('otherWays.reportTitle')} line={t('otherWays.reportLine')} />
+        </li>
+        <li>
+          <Link to="/report" className={otherWayClassName}>
+            <OtherWayWords icon="flag">{t('otherWays.report')}</OtherWayWords>
           </Link>
-        </Row>
-        <Row>
-          <Link to="/help" className={rowClass}>
-            <RowWords title={t('otherWays.helpTitle')} line={t('otherWays.helpLine')} />
+        </li>
+        <li>
+          <Link to="/help" className={otherWayClassName}>
+            <OtherWayWords icon="info">{t('otherWays.help')}</OtherWayWords>
           </Link>
-        </Row>
-        <ContactBugRow
-          rowClassName={rowClass}
-          renderWords={(title, line) => <RowWords title={title} line={line} />}
-        />
+        </li>
+        <ContactBugRow />
       </ul>
-    </aside>
+    </nav>
   );
 }

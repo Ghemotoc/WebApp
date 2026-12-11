@@ -54,15 +54,7 @@ function RowInList({ children }: { children: ReactNode }) {
 function renderRow() {
   return renderWithProviders(
     <RowInList>
-      <ContactBugRow
-        rowClassName="row"
-        renderWords={(title, line) => (
-          <>
-            <span>{title}</span>
-            <span>{line}</span>
-          </>
-        )}
-      />
+      <ContactBugRow />
     </RowInList>,
     'en',
   );
@@ -78,8 +70,9 @@ describe('ContactBugRow', () => {
     setUp('member', 'on');
     renderRow();
 
-    const row = screen.getByRole('button', { name: /Report a bug/ });
-    expect(screen.getByText('Something not working? Tell us in a minute')).toBeInTheDocument();
+    const row = screen.getByRole('button', {
+      name: 'Report a bug: something not working? Tell us in a minute',
+    });
     fireEvent.click(row);
 
     expect(await screen.findByRole('dialog', { name: 'Report a bug panel' })).toBeInTheDocument();

@@ -70,11 +70,11 @@ test.describe('contact form (S1-E14-04)', () => {
     await openContact(page);
     const form = page.getByRole('form', { name: 'Send a message' });
     await expect(form.getByLabel('Email')).toHaveCount(0);
-    await expect(form.getByText(/We’ll reply to adult_writer@personas.test/)).toBeVisible();
+    await expect(form.getByText(/The answer goes to adult_writer@personas.test/)).toBeVisible();
     await form.getByLabel('What is it about?').selectOption({ label: 'A problem with an account' });
     await form.getByLabel('Message', { exact: true }).fill(`Signed-in test ${stamp}`);
     await form.getByRole('button', { name: 'Send message' }).click();
-    await expect(page.getByRole('heading', { name: 'Message sent' })).toBeVisible();
+    await expect(page.getByRole('status', { name: 'Message sent' })).toBeVisible();
     const staffCopy = await waitForEmail(brand.supportEmail, 15_000, 'Account problem');
     expect(staffCopy.Text).toContain(
       '@adult_writer (user ID 00000000-0000-4000-8000-000000000001)',
@@ -90,7 +90,7 @@ test.describe('contact form (S1-E14-04)', () => {
     await page.getByLabel('Email').fill(`bot-${stamp}@example.com`);
     await page.locator('#contact-website').fill('http://spam.example', { force: true });
     await page.getByRole('button', { name: 'Send message' }).click();
-    await expect(page.getByRole('heading', { name: 'Message sent' })).toBeVisible();
+    await expect(page.getByRole('status', { name: 'Message sent' })).toBeVisible();
     const after = await (await fetch('http://127.0.0.1:54324/api/v1/messages?limit=1')).json();
     expect((after as { total: number }).total).toBe((before as { total: number }).total);
   });
