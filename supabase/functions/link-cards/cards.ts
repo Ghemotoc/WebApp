@@ -380,9 +380,11 @@ export function isLightColour(hex: string): boolean {
 
 /**
  * The cover's background on a card. P07: no cover art from Young Adult and Adult stories, so
- * anything but an Everyone story draws the plain cover. A writer's drawn colour shows as chosen;
- * an automatic or uploaded cover draws in ink (a follow-up draws the automatic design's colour
- * and an Everyone story's picture, docs/board-fixes.md).
+ * anything but an Everyone story draws the plain cover. An Everyone story's cover shows the colour
+ * the site draws it in: a drawn cover the writer's colour, an automatic or uploaded one the
+ * automatic design's colour, which link_card_story_details() works out from the ID
+ * (automatic_cover_background(); Robert, 11 Dec 2026). Uploaded pictures are not drawn yet,
+ * on the site or here (docs/board-fixes.md).
  *
  * @param details - the story's details
  * @returns the background colour, or null for the plain cover
@@ -391,10 +393,8 @@ export function coverColourFor(details: Pick<StoryCardDetails, 'rating' | 'cover
   if (details.rating !== 'all_ages') return null;
   const background = details.cover.background ?? '';
   const palette: Record<string, string> = linkPreviewPalette;
-  if (details.cover.kind === 'drawn' && palette[background] !== undefined) {
-    return palette[background] ?? cardColours.ink;
-  }
-  return cardColours.ink;
+  // Ink only when the database sent no colour the palette knows (an older card's details).
+  return palette[background] ?? cardColours.ink;
 }
 
 /**

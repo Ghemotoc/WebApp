@@ -12,12 +12,14 @@
 -- - a card whose letters the fonts lack is kept without a file;
 -- - a writer's card only for an adult whose profile is open to everyone, with no fast numbers;
 -- - the sweep deletes a card file nothing shows, and keeps a replaced one for 30 days;
+-- - an automatic cover's card takes the automatic design's colour, worked out from the ID exactly
+--   as the site does (the same fixed IDs as src/components/covers/automaticCoverColour.test.ts);
 -- - only the service role calls the worker's functions; the job does nothing without its secrets.
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(30);
+select plan(32);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -203,7 +205,24 @@ select ok((select details ->> 'kind' = 'writer'
 select is(public.link_card_writer_details('00000000-0000-4000-8000-000000000002'), null,
   'a member under 18 never gets a writer card');
 
-/* ---------- 8. The job ---------- */
+/* ---------- 8. Automatic cover colours ---------- */
+
+-- The same IDs and colours as src/components/covers/automaticCoverColour.test.ts: if the app's
+-- automatic covers change, both tests point at automatic_cover_background().
+select is((select array_agg(public.automatic_cover_background(fixed.id::uuid) order by fixed.position)
+           from (values (1, '00000000-0000-4000-8000-000000000001'), (2, 'a4980000-0000-4000-8000-000000000001'),
+                        (3, 'ffffffff-ffff-4fff-bfff-ffffffffffff'), (4, '12345678-90ab-4cde-8f01-234567890abc'),
+                        (5, '9b2e7c1d-4a5f-4e6b-8c7d-0e1f2a3b4c5d')) as fixed (position, id)),
+  array['ink', 'pink', 'sky', 'pink', 'sky'],
+  'an automatic cover''s colour comes from the story ID exactly as the site works it out');
+update public.stories set cover_kind = 'automatic', cover_design = null, cover_background = null,
+  cover_accent = null, cover_tall_path = null, cover_square_path = null
+where id = '00000000-0000-4000-9000-000000000001';
+select is(public.link_card_story_details('00000000-0000-4000-9000-000000000001') -> 'cover' ->> 'background',
+  public.automatic_cover_background('00000000-0000-4000-9000-000000000001'),
+  'so a story with an automatic cover sends its automatic colour, not plain ink');
+
+/* ---------- 9. The job ---------- */
 
 select is(public.run_link_card_worker(), false,
   'the job does nothing while its Vault secrets are unset (locally and in CI)');

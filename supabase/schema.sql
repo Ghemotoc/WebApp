@@ -16963,7 +16963,6 @@ ALTER FUNCTION "public"."audit_log_rows"("action_prefix" "text", "staff_handle" 
 COMMENT ON FUNCTION "public"."audit_log_rows"("action_prefix" "text", "staff_handle" "text", "target_user_id" "uuid", "from_date" "date", "to_date" "date", "row_limit" integer, "row_offset" integer) IS 'Internal: the audit log search, newest first, with usernames instead of IDs and system rows (S1-E11-01, S1-E11-17).';
 
 
-
 CREATE OR REPLACE FUNCTION "public"."auto_solve_support_tickets"() RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -16994,6 +16993,33 @@ ALTER FUNCTION "public"."auto_solve_support_tickets"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."auto_solve_support_tickets"() IS 'Internal: solves support tickets left waiting for the person, with a polite email (S1-E11-13 criterion 7); pg_cron hourly.';
+
+
+CREATE OR REPLACE FUNCTION "public"."automatic_cover_background"("story_id" "uuid") RETURNS "text"
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+declare
+  id_text text := story_id::text;
+  hash bigint := 2166136261;
+  position_in_id integer;
+  -- The 7 designs an automatic cover may use, in automaticDesignKeys' order, by background only:
+  -- stripes ink, dots pink, grid sky, waves sky, starry ink, sparkles sky, twotone pink.
+  backgrounds constant text[] := array['ink', 'pink', 'sky', 'sky', 'ink', 'sky', 'pink'];
+begin
+  -- Step 1: FNV-1a over the ID's characters, 32 bits, seed 0, as hashText() does in the app.
+  for position_in_id in 1 .. length(id_text) loop
+    hash := hash # ascii(substr(id_text, position_in_id, 1));
+    hash := (hash * 16777619) % 4294967296;
+  end loop;
+  -- Step 2: the first choice over the list, as automaticDesignChoices() takes it.
+  return backgrounds[(hash % 7) + 1];
+end;
+$$;
+
+
+ALTER FUNCTION "public"."automatic_cover_background"("story_id" "uuid") OWNER TO "postgres";
+
 
 
 
@@ -36548,7 +36574,8 @@ begin
   card_language := public.link_card_language(story.language_code);
   -- Step 2: the details. Only an Everyone story's cover is drawn in its colour; Young Adult and
   -- Adult stories get the plain cover (P07: no cover art from those stories), which the drawing
-  -- reads from the rating.
+  -- reads from the rating. An automatic or uploaded cover sends the automatic design's colour,
+  -- the one the site draws for it (automatic_cover_background()).
   return jsonb_build_object(
     'kind', case when story.classic_author_id is null then 'story' else 'classic' end,
     'language', card_language,
@@ -36565,7 +36592,10 @@ begin
                         and chapters.deleted_at is null),
     'year', case when story.classic_author_id is not null then story.first_published_year end,
     'cover', jsonb_build_object(
-      'kind', story.cover_kind, 'background', story.cover_background, 'style', story.cover_style));
+      'kind', story.cover_kind,
+      'background', case when story.cover_kind = 'drawn' then story.cover_background
+                         else public.automatic_cover_background(story.id) end,
+      'style', story.cover_style));
 end;
 $$;
 
@@ -85666,6 +85696,9 @@ REVOKE ALL ON FUNCTION "public"."audit_log_rows"("action_prefix" "text", "staff_
 
 
 REVOKE ALL ON FUNCTION "public"."auto_solve_support_tickets"() FROM PUBLIC;
+
+
+REVOKE ALL ON FUNCTION "public"."automatic_cover_background"("story_id" "uuid") FROM PUBLIC;
 
 
 

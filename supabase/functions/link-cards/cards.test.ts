@@ -97,6 +97,17 @@ describe('the story card (board P02)', () => {
     expect(coverColourFor(story())).toBe(linkPreviewPalette.violet);
   });
 
+  it('draws an Everyone story’s automatic cover in the automatic design’s colour', () => {
+    const automatic = story({ cover: { kind: 'automatic', background: 'pink', style: null } });
+    expect(coverColourFor(automatic)).toBe(linkPreviewPalette.pink);
+  });
+
+  it('falls back to ink when the details carry no colour the palette knows', () => {
+    expect(coverColourFor(story({ cover: { kind: 'upload', background: null, style: null } }))).toBe(
+      linkPreviewPalette.ink,
+    );
+  });
+
   it('never draws a Young Adult or Adult story’s cover colours (P07): the plain cover instead', () => {
     expect(coverColourFor(story({ rating: '16_plus' }))).toBeNull();
     expect(coverColourFor(story({ rating: '18_plus' }))).toBeNull();
