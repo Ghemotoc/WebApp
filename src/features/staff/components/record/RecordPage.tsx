@@ -70,7 +70,7 @@ function RecordSections({ kind, sections }: Pick<RecordPageProps, 'kind' | 'sect
     sections.map((section) => ({ id: section.id, isOpenByDefault: section.isOpenByDefault })),
   );
   return (
-    <div className="flex min-w-0 flex-1 flex-col gap-6">
+    <div className="flex min-w-0 flex-1 flex-col gap-3">
       {/* Step 1: open or close every section at once. */}
       <ButtonRow>
         <Button variant="text" onClick={state.openAll}>
@@ -107,7 +107,7 @@ function ActionsBox({ children }: { children: ReactNode }) {
   return (
     <aside
       aria-labelledby="record-actions-heading"
-      className="order-first flex w-full min-w-0 flex-col gap-4 rounded-card border border-border bg-surface p-6 xl:sticky xl:top-24 xl:order-none xl:max-h-[calc(100dvh-8rem)] xl:w-[400px] xl:shrink-0 xl:overflow-y-auto"
+      className="order-first flex w-full min-w-0 flex-col gap-4 rounded-card bg-surface p-6 xl:sticky xl:top-24 xl:order-none xl:max-h-[calc(100dvh-8rem)] xl:w-[400px] xl:shrink-0 xl:overflow-y-auto"
     >
       <h2 id="record-actions-heading" className="m-0 type-subheading text-ink-heading">
         {t('record.whatYouCanDo')}
@@ -143,7 +143,7 @@ export function RecordPage({
         {intro}
       </div>
       {/* Step 2: sections on the left, the actions box on the right. */}
-      <div className="flex flex-col gap-8 xl:flex-row xl:items-start">
+      <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
         <RecordSections kind={kind} sections={sections} />
         {actions !== undefined && actions !== null && <ActionsBox>{actions}</ActionsBox>}
       </div>
