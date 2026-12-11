@@ -15,9 +15,11 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
+import { JoinBand } from '@/components/ui/JoinBand';
+import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
+import { brand } from '@/config/brand';
 
 import type { ParentLink } from '../../api/dataRequestParent';
 import { useParentLink } from '../../hooks/useParentLink';
@@ -45,26 +47,28 @@ function useLinkLanguage(link: ParentLink | undefined) {
 }
 
 /**
- * The page's card, with its heading and the contact line under it.
+ * The page's band: the board's title and lead at the left, the card with its heading and the
+ * contact line at the right.
  *
- * @returns the card
+ * @param heading - the card's heading, also the card's name for screen readers
+ * @param lead - the line under the title; the general one when left out
+ * @returns the band
  */
-function ParentCard({ heading, children }: { heading: string; children: ReactNode }) {
+function ParentCard({
+  heading,
+  lead,
+  children,
+}: {
+  heading: string;
+  lead?: string;
+  children: ReactNode;
+}) {
   const { t } = useDataRequestsTranslation();
-  return (
-    <section
-      aria-labelledby="data-request-parent-heading"
-      className="flex w-full max-w-[720px] flex-col gap-4 rounded-card border border-border bg-surface p-4 lg:p-8 shadow-card"
-    >
-      <div className="flex flex-col gap-2">
-        <Eyebrow>{t('parent.eyebrow')}</Eyebrow>
-        <h1
-          id="data-request-parent-heading"
-          className="m-0 font-heading type-title font-bold break-words text-ink-heading"
-        >
-          {heading}
-        </h1>
-      </div>
+  // Board H14 (NEWLOOK-11): the lilac band, "Was this asked?" at the left and the card at the
+  // right. Only one state's card shows at a time, so each draws the whole band.
+  const card = (
+    <>
+      <h2 className="m-0 type-title break-words text-ink-heading">{heading}</h2>
       {children}
       <p className="m-0 type-body text-ink-muted">
         {t('parent.questions')}{' '}
@@ -72,7 +76,19 @@ function ParentCard({ heading, children }: { heading: string; children: ReactNod
           {t('parent.contactUs')}
         </Link>
       </p>
-    </section>
+    </>
+  );
+  return (
+    <JoinBand
+      intro={
+        <JoinBandTitle
+          lines={[t('parent.band.title1'), t('parent.band.title2')]}
+          lead={lead ?? t('parent.band.lead', { productName: brand.productName })}
+        />
+      }
+      card={card}
+      cardLabel={heading}
+    />
   );
 }
 
@@ -84,8 +100,20 @@ function ParentCard({ heading, children }: { heading: string; children: ReactNod
 function ParentBody({ state }: { state: LinkState }) {
   const { t } = useDataRequestsTranslation();
   const link = state.link;
-  if (state.loadFailed) return <Notice tone="error">{t('parent.loadFailed')}</Notice>;
-  if (link === undefined) return <p className="m-0 text-ink-muted">{t('parent.loading')}</p>;
+  if (state.loadFailed) {
+    return (
+      <PageContainer className="pt-12 pb-6">
+        <Notice tone="error">{t('parent.loadFailed')}</Notice>
+      </PageContainer>
+    );
+  }
+  if (link === undefined) {
+    return (
+      <PageContainer className="pt-12 pb-6">
+        <p className="m-0 text-ink-muted">{t('parent.loading')}</p>
+      </PageContainer>
+    );
+  }
   if (link === null) {
     return (
       <ParentCard heading={t('parent.goneHeading')}>
@@ -95,7 +123,14 @@ function ParentBody({ state }: { state: LinkState }) {
   }
   if (link.link === 'check') {
     return (
-      <ParentCard heading={t('parent.checkHeading', { handle: link.handle })}>
+      <ParentCard
+        heading={t('parent.checkHeading', { handle: link.handle })}
+        lead={t('parent.band.checkLead', {
+          what: t(`parent.what.${link.requestType}`),
+          handle: link.handle,
+          productName: brand.productName,
+        })}
+      >
         <ParentCheckPanel
           link={link}
           isAnswering={state.isAnswering}
@@ -129,9 +164,9 @@ export function DataRequestParentPage() {
   const state = useParentLink(token);
   useLinkLanguage(state.link);
   return (
-    <PageContainer className="tmc-rise flex justify-center pt-12 pb-6">
+    <>
       <title>{t('parent.documentTitle')}</title>
       <ParentBody state={state} />
-    </PageContainer>
+    </>
   );
 }

@@ -168,8 +168,12 @@
     "saveFailed": "Nu am putut salva ziua de naștere. Verifică-ți conexiunea și încearcă din nou."
   },
   "ageCheck": {
+    "band": {
+      "title1": "O verificare",
+      "title2": "rapidă.",
+      "lead": "Vârsta se confirmă o singură dată, ca să se pornească setările de siguranță potrivite. {{productName}} nu vede niciodată fotografia."
+    },
     "documentTitle": "Confirmă vârsta",
-    "eyebrow": "Verificarea vârstei",
     "heading": "Confirmă vârsta",
     "intro13": "Verificăm că ai cel puțin 13 ani și dacă ai sub 18 ani, ca să primești setările de siguranță potrivite.",
     "intro18": "Verificăm că ai cel puțin 18 ani, ca să primești setările pentru adulți.",
@@ -218,6 +222,11 @@
       "unreachable": "Nu am putut ajunge la verificarea vârstei. Verifică-ți conexiunea și încearcă din nou."
     },
     "return": {
+      "band": {
+        "title1": "Înapoi de la",
+        "title2": "verificare.",
+        "lead": "Rezultatul ajunge aici în câteva secunde. Cititul rămâne deschis cât se termină ultimii pași."
+      },
       "documentTitle": "Verificarea vârstei",
       "checkingHeading": "Verificăm vârsta",
       "checkingBody": "Așteptăm rezultatul de la Yoti. Poate dura puțin. Ține pagina deschisă.",
@@ -388,6 +397,11 @@
       "removed": "Insigna ta de Profesor a fost retrasă. O poți cere din nou."
     },
     "confirm": {
+      "band": {
+        "title1": "Insigna de",
+        "title2": "profesor.",
+        "lead": "Clasele primesc spații private, fără reclame, pe care le vede doar clasa."
+      },
       "documentTitle": "Adresa de la școală · {{productName}}",
       "approved": "Apare pe profil și acum poți deschide spații de clasă.",
       "waiting_for_staff": "Un moderator verifică acum dacă adresa aparține unei școli. Răspunsul vine în notificări.",

@@ -16,7 +16,8 @@ import { Link, useLocation } from 'react-router';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
-import { PageContainer } from '@/components/ui/PageContainer';
+import { JoinBand } from '@/components/ui/JoinBand';
+import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
 import { cn } from '@/lib/utils';
 
 import { useTeacherEmailConfirm } from '../hooks/useTeacherEmailConfirm';
@@ -95,27 +96,35 @@ export function TeacherConfirmPage() {
   const state = useConfirmState(token);
   const isGood = state === 'approved' || state === 'waiting_for_staff';
   return (
-    <PageContainer className="flex justify-center py-8 md:py-12">
+    <>
       <title>{t('teacherBadge.confirm.documentTitle')}</title>
-      <section
-        aria-labelledby="teacher-confirm-heading"
-        className="flex w-full max-w-[640px] flex-col gap-6 rounded-card border border-border bg-surface p-6 shadow-card md:p-8"
-      >
-        {state !== 'checking' && <OutcomeIcon isGood={isGood} />}
-        {/* The heading and the line change once the link is checked, so they are read out. */}
-        <div className="flex flex-col gap-2" aria-live="polite">
-          <h1 id="teacher-confirm-heading" className="m-0 type-title break-words lg:type-display">
-            {t(`teacherBadge.confirm.headings.${state}`)}
-          </h1>
-          {state !== 'checking' && (
-            <p className="m-0 type-body leading-relaxed text-ink-muted">
-              {t(`teacherBadge.confirm.${state}`)}
-            </p>
-          )}
-        </div>
-        {state === 'waiting_for_staff' && <TeacherConfirmSteps />}
-        <NextLink state={state} />
-      </section>
-    </PageContainer>
+      {/* Board H15 (NEWLOOK-11): the lilac band, "Teacher badge." at the left and the outcome in
+          the card at the right. */}
+      <JoinBand
+        intro={
+          <JoinBandTitle
+            lines={[t('teacherBadge.confirm.band.title1'), t('teacherBadge.confirm.band.title2')]}
+            lead={t('teacherBadge.confirm.band.lead')}
+          />
+        }
+        card={
+          <>
+            {state !== 'checking' && <OutcomeIcon isGood={isGood} />}
+            {/* The heading and the line change once the link is checked, so they are read out. */}
+            <div className="flex flex-col gap-2" aria-live="polite">
+              <h2 className="m-0 type-title break-words text-ink-heading">
+                {t(`teacherBadge.confirm.headings.${state}`)}
+              </h2>
+              {state !== 'checking' && (
+                <p className="m-0 type-body text-ink-muted">{t(`teacherBadge.confirm.${state}`)}</p>
+              )}
+            </div>
+            {state === 'waiting_for_staff' && <TeacherConfirmSteps />}
+            <NextLink state={state} />
+          </>
+        }
+        cardLabel={t('teacherBadge.confirm.documentTitle')}
+      />
+    </>
   );
 }

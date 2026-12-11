@@ -168,8 +168,12 @@
     "saveFailed": "We couldn’t save your birthday. Check your connection and try again."
   },
   "ageCheck": {
+    "band": {
+      "title1": "One quick",
+      "title2": "check.",
+      "lead": "The age is confirmed once, so the right safety settings switch on. {{productName}} never sees the photo."
+    },
     "documentTitle": "Confirm age",
-    "eyebrow": "Age check",
     "heading": "Confirm age",
     "intro13": "We check that you’re 13 or over, and whether you’re under 18, so you get the right safety settings.",
     "intro18": "We check that you’re 18 or over, so you get the settings for adults.",
@@ -218,6 +222,11 @@
       "unreachable": "We couldn’t reach the age check. Check your connection and try again."
     },
     "return": {
+      "band": {
+        "title1": "Back from",
+        "title2": "the check.",
+        "lead": "The result arrives here in a few seconds. Reading stays open while the last steps finish."
+      },
       "documentTitle": "Age check",
       "checkingHeading": "Checking age",
       "checkingBody": "We’re waiting for the result from Yoti. This can take a moment. Keep this page open.",
@@ -388,6 +397,11 @@
       "removed": "Your Teacher badge was removed. You can ask for it again."
     },
     "confirm": {
+      "band": {
+        "title1": "Teacher",
+        "title2": "badge.",
+        "lead": "Classes get private spaces with no adverts, and only the class sees them."
+      },
       "documentTitle": "School address · {{productName}}",
       "approved": "It shows on the profile, and class spaces can now be opened.",
       "waiting_for_staff": "A moderator now checks that the address belongs to a school. The answer arrives in notifications.",

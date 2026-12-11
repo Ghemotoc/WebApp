@@ -1,7 +1,7 @@
 /**
- * OtherWaysToLogIn: the top of the log-in card, "Continue with Google / Apple / Microsoft" and
- * "Use a passkey", then "or" before the email form (story S1-E2-09; board SignIn.dc.html, "Other
- * ways to log in").
+ * OtherWaysToLogIn: the end of the log-in card, "or log in with" and one centred row of the
+ * Google, Apple and Microsoft tiles with "Use a passkey" at its end (story S1-E2-09; board H05,
+ * NEWLOOK-11: the email form comes first).
  *
  * Each part shows only while its flag is on: social_login for the providers, passkey_login for
  * the passkey (both off in March). With both off, nothing shows and the page is the S1-E2-05 form.
@@ -68,7 +68,7 @@ function useOtherWays(onSignedIn: () => void) {
  * Renders the other ways, or nothing while both flags are off.
  *
  * @param props.onSignedIn - what happens after a passkey log-in (SignInPage goes home)
- * @returns the buttons and the "or" divider
+ * @returns the "or log in with" divider and the buttons
  */
 export function OtherWaysToLogIn({ onSignedIn }: { onSignedIn: () => void }) {
   const { t } = useAuthTranslation();
@@ -78,30 +78,37 @@ export function OtherWaysToLogIn({ onSignedIn }: { onSignedIn: () => void }) {
   const ways = useOtherWays(onSignedIn);
   if (!isSocialLoginOn && !isPasskeyLoginOn) return null;
 
+  const passkey = isPasskeyLoginOn && (
+    <Button
+      variant="secondary"
+      className="h-12"
+      disabled={ways.isBusy}
+      onClick={() => void ways.logInWithPasskey()}
+    >
+      <ActionIcon name="lock" size={20} />
+      {t('passkey.use')}
+    </Button>
+  );
+  // Board H05 (NEWLOOK-11): after the email form, "or log in with" and one centred row of the
+  // providers' tiles, with the passkey at its end.
   return (
     <>
+      <OrDivider label={t('social.orLogInWith')} />
       <div role="group" aria-label={t('social.logInGroup')} className="flex flex-col gap-3">
-        {isSocialLoginOn && (
+        {isSocialLoginOn ? (
           <SocialButtons
+            look="row"
             groupLabel={t('social.providersGroup')}
             isBusy={ways.isBusy}
             onChoose={(provider) => void ways.logInWith(provider)}
-          />
-        )}
-        {isPasskeyLoginOn && (
-          <Button
-            variant="secondary"
-            size="lg"
-            disabled={ways.isBusy}
-            onClick={() => void ways.logInWithPasskey()}
           >
-            <ActionIcon name="lock" size={20} />
-            {t('passkey.use')}
-          </Button>
+            {passkey}
+          </SocialButtons>
+        ) : (
+          <div className="flex justify-center">{passkey}</div>
         )}
       </div>
       {ways.problem !== null && <Notice tone="error">{t(ways.problem)}</Notice>}
-      <OrDivider label={t('social.or')} />
     </>
   );
 }

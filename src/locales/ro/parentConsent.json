@@ -1,6 +1,10 @@
 {
+  "band": {
+    "title1": "Aproape",
+    "title2": "gata.",
+    "lead": "Un părinte sau tutore își dă acordul înainte să se deschidă publicarea, comentariile, postările și mesajele. Cititul rămâne deschis între timp."
+  },
   "documentTitle": "Roagă un părinte sau tutore",
-  "eyebrow": "Sub 16 ani · după verificarea vârstei",
   "heading": "Roagă un părinte sau tutore",
   "intro": "Ai sub 16 ani, așa că un părinte sau tutore trebuie să fie de acord. Îi trimitem un link pe email.",
   "emailLabel": "Email",
@@ -39,8 +43,12 @@
     "unavailable": "Nu am putut trimite emailul. Încearcă din nou peste puțin timp."
   },
   "parent": {
+    "band": {
+      "title1": "Un da de la",
+      "title2": "un părinte.",
+      "lead": "{{productName}} e un loc gratuit unde se scriu și se citesc povești, poezii, piese de teatru și non-ficțiune. Pentru un membru tânăr, un părinte sau tutore își dă acordul mai întâi."
+    },
     "documentTitle": "Părinte sau tutore",
-    "eyebrow": "Părinte sau tutore",
     "heading": "Copilul tău vrea să intre pe {{productName}}",
     "intro": "Cineva s-a înscris cu {{email}} ca @{{handle}} și a dat adresa ta ca părinte sau tutore. Ne-a spus că s-a născut în {{year}} și a trecut verificarea vârstei. Contul rămâne limitat până răspunzi.",
     "whatHeading": "Ce este {{productName}}",
@@ -94,6 +102,11 @@
     "stillData": "să-ți descarci datele sau să-ți ștergi contul, mai jos."
   },
   "spotlight": {
+    "band": {
+      "title1": "Recomandat",
+      "title2": "cititorilor?",
+      "lead": "O recomandare arată altor cititori numele de utilizator sau pseudonimul, avatarul și poveștile publicate. {{productName}} nu arată niciodată emailul sau vârsta."
+    },
     "documentTitle": "Recomandări către alți cititori",
     "heading": "Putem recomanda contul copilului dvs. altor cititori?",
     "intro": "@{{handle}} ar vrea să recomandăm contul și poveștile sale altor cititori. Are sub 16 ani, așa că facem asta doar dacă spuneți da.",

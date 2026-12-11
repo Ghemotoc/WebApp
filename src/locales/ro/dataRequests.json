@@ -233,8 +233,13 @@
     }
   },
   "parent": {
+    "band": {
+      "title1": "A fost",
+      "title2": "cerut?",
+      "lead": "Înainte ca {{productName}} să predea sau să schimbe datele unui membru tânăr, un părinte sau tutore răspunde o dată.",
+      "checkLead": "O cerere a solicitat {{what}} contului @{{handle}}. Un singur răspuns îi spune lui {{productName}} dacă merge mai departe."
+    },
     "documentTitle": "Cererea de date a copilului tău",
-    "eyebrow": "Pentru părinte sau tutore",
     "loading": "Se încarcă…",
     "loadFailed": "Nu am putut încărca pagina. Verifică conexiunea și încearcă din nou.",
     "goneHeading": "Linkul nu mai merge",

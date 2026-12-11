@@ -233,8 +233,13 @@
     }
   },
   "parent": {
+    "band": {
+      "title1": "Was this",
+      "title2": "asked?",
+      "lead": "Before {{productName}} hands over or changes the data of a young member, a parent or guardian answers once.",
+      "checkLead": "A request asked for {{what}} of the account @{{handle}}. One answer tells {{productName}} whether to go ahead."
+    },
     "documentTitle": "Your child’s data request",
-    "eyebrow": "For a parent or guardian",
     "loading": "Loading…",
     "loadFailed": "We couldn’t load this page. Check your connection and try again.",
     "goneHeading": "This link no longer works",

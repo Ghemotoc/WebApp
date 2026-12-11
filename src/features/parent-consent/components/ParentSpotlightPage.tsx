@@ -15,9 +15,10 @@ import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
-import { Eyebrow } from '@/components/ui/Eyebrow';
+import { JoinBand } from '@/components/ui/JoinBand';
+import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
 import { Notice } from '@/components/ui/Notice';
-import { PageContainer } from '@/components/ui/PageContainer';
+import { brand } from '@/config/brand';
 import { errorShownByHook } from '@/lib/errorShownByHook';
 
 import type { SpotlightRequestDetails } from '../api/parentConsent';
@@ -114,25 +115,28 @@ export function ParentSpotlightPage() {
   const state = useSpotlightRequest(token);
   useParentLanguage(state.request);
   const heading = state.request === null ? t('parent.goneHeading') : t('spotlight.heading');
+  // Board H13 (NEWLOOK-11): the lilac band, "Suggest to readers?" at the left and the card with
+  // the question at the right.
+  const card = (
+    <>
+      <h2 className="m-0 type-title text-ink-heading">{heading}</h2>
+      <SpotlightBody state={state} />
+      <ContactLine />
+    </>
+  );
   return (
-    <PageContainer className="tmc-rise flex justify-center pt-12 pb-6">
+    <>
       <title>{t('spotlight.documentTitle')}</title>
-      <section
-        aria-labelledby="parent-spotlight-heading"
-        className="flex w-full max-w-[720px] flex-col gap-4 rounded-card border border-border bg-surface p-4 lg:p-8 shadow-card"
-      >
-        <div className="flex flex-col gap-2">
-          <Eyebrow>{t('parent.eyebrow')}</Eyebrow>
-          <h1
-            id="parent-spotlight-heading"
-            className="m-0 font-heading type-title font-bold text-ink-heading"
-          >
-            {heading}
-          </h1>
-        </div>
-        <SpotlightBody state={state} />
-        <ContactLine />
-      </section>
-    </PageContainer>
+      <JoinBand
+        intro={
+          <JoinBandTitle
+            lines={[t('spotlight.band.title1'), t('spotlight.band.title2')]}
+            lead={t('spotlight.band.lead', { productName: brand.productName })}
+          />
+        }
+        card={card}
+        cardLabel={heading}
+      />
+    </>
   );
 }
