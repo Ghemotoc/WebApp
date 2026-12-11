@@ -241,7 +241,10 @@ async function sendLink(
  * @returns the answer; 404 for an unknown address; 503 without the secret
  * Errors: none thrown; nothing is logged.
  */
-export async function handleAgeProof(request: Request, options: AgeProofOptions): Promise<Response> {
+export async function handleAgeProof(
+  request: Request,
+  options: AgeProofOptions,
+): Promise<Response> {
   const path = new URL(request.url).pathname.replace(/^\/api\/age-proof\//, '');
   // Step 1: without the secret nothing can be signed.
   if (!options.secret) return fail('unavailable');
