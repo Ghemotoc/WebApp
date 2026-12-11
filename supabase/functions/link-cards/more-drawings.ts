@@ -20,6 +20,7 @@ import {
   kicker,
   READING_FONT,
   twoLines,
+  withoutEndStop,
   wordsColumn,
 } from './card-parts.ts';
 import {
@@ -244,8 +245,8 @@ export function moreCardAltText(details: MoreCardDetails, cardWords: CardWords, 
     case 'chapter': {
       const values = {
         chapter: chapterPlace(details, cardWords),
-        title: details.title ?? '',
-        story: details.story_title,
+        title: withoutEndStop(details.title ?? ''),
+        story: withoutEndStop(details.story_title),
         writer: details.writer,
       };
       return fillIn(details.title === null ? alt.untitledChapter : alt.chapter, values);
