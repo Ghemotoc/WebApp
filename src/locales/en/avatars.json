@@ -26,7 +26,8 @@
     },
     "choice": "{{part}}: {{choice}}",
     "credit": "Avatar art: “Avatar Illustration System” by Micah Lanier, CC BY 4.0, drawn with DiceBear.",
-    "creditLink": "About the licence"
+    "creditLink": "About the licence",
+    "unsaved": "Changed, not saved yet."
   },
   "parts": {
     "hair": "Hairstyle",
