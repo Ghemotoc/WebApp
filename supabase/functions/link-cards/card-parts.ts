@@ -163,11 +163,11 @@ export function brandMark(brand: CardBrand, onDark: boolean): CardNode {
       marginLeft: 'auto',
       fontFamily: WORDMARK_FONT,
       fontWeight: 700,
-      fontSize: 32,
-      lineHeight: '36px',
+      fontSize: 38,
+      lineHeight: '42px',
     },
     [
-      { type: 'img', props: { src: onDark ? brand.logoOnDark : brand.logo, width: 36, height: 40 } },
+      { type: 'img', props: { src: onDark ? brand.logoOnDark : brand.logo, width: 42, height: 46 } },
       brand.name,
     ],
   );
@@ -183,7 +183,7 @@ export function brandMark(brand: CardBrand, onDark: boolean): CardNode {
  */
 export function cardFoot(factsLine: string, brand: CardBrand, onDark: boolean): CardNode {
   return box({ alignItems: 'center', justifyContent: 'space-between', gap: 24, minHeight: 48 }, [
-    words({ fontWeight: 600, fontSize: 22, lineHeight: '28px' }, factsLine),
+    words({ fontWeight: 600, fontSize: 26, lineHeight: '32px' }, factsLine),
     brandMark(brand, onDark),
   ]);
 }
@@ -206,7 +206,7 @@ export const COLUMN_GAP = 64;
 export function wordsColumn(top: CardNode[], foot: CardNode, leftWidth: number): CardNode {
   const width = leftWidth === 0 ? INNER_WIDTH : INNER_WIDTH - leftWidth - COLUMN_GAP;
   return box({ flexDirection: 'column', justifyContent: 'space-between', width, flexShrink: 0, height: 486 }, [
-    box({ flexDirection: 'column', gap: 20, width, marginTop: 'auto', marginBottom: 'auto' }, top),
+    box({ flexDirection: 'column', gap: 16, width, marginTop: 'auto', marginBottom: 'auto' }, top),
     foot,
   ]);
 }
@@ -223,15 +223,15 @@ export function factChips(labels: string[]): CardNode {
     labels.map((label) =>
       box(
         {
-          height: 48,
-          padding: '0 18px',
+          height: 56,
+          padding: '0 20px',
           alignItems: 'center',
           borderRadius: 12,
           background: cardColours.white,
           border: `1px solid ${cardColours.line}`,
           color: cardColours.ink,
           fontWeight: 600,
-          fontSize: 20,
+          fontSize: 24,
         },
         label,
       ),
@@ -255,14 +255,43 @@ export function cardTitle(title: string, colour: string): CardNode {
 }
 
 /**
- * Two lines of a blurb or a writer's line, cut with an ellipsis after the second (board .lp-l).
+ * The words column beside a story's 300 px cover (1040 - 300 - 64), the narrowest a two-line
+ * text sits in, used when a caller doesn't say how wide its column is.
+ */
+const NARROWEST_WORDS_WIDTH = 676;
+
+/**
+ * Cuts a text at a word so it fits about two lines of 32 px Inter in a column, adding "…" when
+ * anything was left out (canvas Version 45: "cut at a word"). The count is an estimate (Inter
+ * averages about 0.55 em a letter); satori's two-line clamp stays behind it as the guard.
+ *
+ * @param text - the words
+ * @param columnWidth - the column's width in pixels
+ * @returns the text, whole or cut at a word with "…"
+ */
+export function cutAtWord(text: string, columnWidth: number): string {
+  const lettersALine = Math.floor(columnWidth / (32 * 0.55));
+  const budget = lettersALine * 2 - 2;
+  const trimmed = text.trim();
+  if (trimmed.length <= budget) return trimmed;
+  // The last whole word inside the budget, without a dangling comma or full stop before "…".
+  const cut = trimmed.slice(0, budget + 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  const wordsKept = lastSpace > 0 ? cut.slice(0, lastSpace) : cut.slice(0, budget);
+  return `${wordsKept.replace(/[\s,;:.–—-]+$/u, '')}…`;
+}
+
+/**
+ * Two lines of a blurb or a writer's line, cut at a word with "…" after the second (board .lp-l,
+ * 32/44 since canvas Version 45).
  *
  * @param text - the words
  * @param colour - their colour
+ * @param columnWidth - the words column's width, when the caller knows it
  * @returns the paragraph
  */
-export function twoLines(text: string, colour: string): CardNode {
-  return words({ fontSize: 26, lineHeight: '38px', color: colour, lineClamp: 2 }, text);
+export function twoLines(text: string, colour: string, columnWidth = NARROWEST_WORDS_WIDTH): CardNode {
+  return words({ fontSize: 32, lineHeight: '44px', color: colour, lineClamp: 2 }, cutAtWord(text, columnWidth));
 }
 
 /**
@@ -301,7 +330,7 @@ export function iconCircle(iconShapes: string): CardNode {
  */
 export function kicker(text: string): CardNode {
   return words(
-    { fontWeight: 600, fontSize: 20, lineHeight: '24px', letterSpacing: 3.2, textTransform: 'uppercase' },
+    { fontWeight: 600, fontSize: 24, lineHeight: '28px', letterSpacing: 3.84, textTransform: 'uppercase' },
     text,
   );
 }

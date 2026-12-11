@@ -429,17 +429,18 @@ export function coverTitleSize(title: string, coverWidth: number): number {
 }
 
 /**
- * The title's size beside the cover: the board's 68 px, smaller for longer titles so the whole
+ * The title's size beside the cover: the board's 76 px (canvas Version 45), smaller for longer titles so the whole
  * title fits the 676 px column (it is never cut).
  *
  * @param title - the story's title
  * @returns { fontSize, lineHeight } in pixels
  */
 export function cardTitleSize(title: string): { fontSize: number; lineHeight: number } {
-  if (title.length <= 24) return { fontSize: 68, lineHeight: 76 };
-  if (title.length <= 48) return { fontSize: 56, lineHeight: 66 };
-  if (title.length <= 80) return { fontSize: 44, lineHeight: 52 };
-  return { fontSize: 36, lineHeight: 44 };
+  // Canvas Version 45 (Robert, 11 Dec 2026): bigger words, so a card shown small still reads.
+  if (title.length <= 24) return { fontSize: 76, lineHeight: 82 };
+  if (title.length <= 48) return { fontSize: 64, lineHeight: 72 };
+  if (title.length <= 80) return { fontSize: 50, lineHeight: 58 };
+  return { fontSize: 40, lineHeight: 48 };
 }
 
 /**

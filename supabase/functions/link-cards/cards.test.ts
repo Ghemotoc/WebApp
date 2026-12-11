@@ -25,6 +25,7 @@ import {
   type StoryCardDetails,
   type WriterCardDetails,
 } from './cards';
+import { cutAtWord } from './card-parts';
 import { cardAltText, cardTreeFor } from './drawings';
 
 /** A stand-in brand: tests never type the product's real name (CLAUDE.md, names are settings). */
@@ -197,6 +198,21 @@ describe('alt text (P07: every card has one)', () => {
   });
 });
 
+describe('two-line texts (canvas Version 45)', () => {
+  it('keeps a short text whole', () => {
+    expect(cutAtWord('A short line.', 676)).toBe('A short line.');
+  });
+
+  it('cuts a long text at a word, with no stray comma before the dots', () => {
+    const blurb = 'A girl who keeps the last lantern on the coast hears a ship, that is not there at all, every single night of the winter';
+    const cut = cutAtWord(blurb, 676);
+    expect(cut.endsWith('…')).toBe(true);
+    expect(blurb.startsWith(cut.slice(0, -1))).toBe(true);
+    expect(blurb.charAt(cut.length - 1)).toMatch(/[ ,]/);
+    expect(cut).not.toMatch(/[,\s]…$/);
+  });
+});
+
 describe('title sizes (DoD: a title is never cut)', () => {
   it('keeps the cover title at 10% of the cover’s width for a short title', () => {
     expect(coverTitleSize('Fog', 300)).toBe(30);
@@ -207,10 +223,10 @@ describe('title sizes (DoD: a title is never cut)', () => {
   });
 
   it('steps the card title down for longer titles', () => {
-    expect(cardTitleSize('Short').fontSize).toBe(68);
-    expect(cardTitleSize('A'.repeat(40)).fontSize).toBe(56);
-    expect(cardTitleSize('A'.repeat(70)).fontSize).toBe(44);
-    expect(cardTitleSize('A'.repeat(120)).fontSize).toBe(36);
+    expect(cardTitleSize('Short').fontSize).toBe(76);
+    expect(cardTitleSize('A'.repeat(40)).fontSize).toBe(64);
+    expect(cardTitleSize('A'.repeat(70)).fontSize).toBe(50);
+    expect(cardTitleSize('A'.repeat(120)).fontSize).toBe(40);
   });
 });
 

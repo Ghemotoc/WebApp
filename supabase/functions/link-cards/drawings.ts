@@ -56,7 +56,7 @@ export function storyCard(details: StoryCardDetails, cardWords: CardWords, brand
     cardWords.card[details.completion],
   ].filter((chip): chip is string => chip !== null && chip !== '');
   const top: CardNode[] = [factChips(chips), cardTitle(details.title, cardColours.ink)];
-  top.push(words({ fontWeight: 600, fontSize: 26, lineHeight: '32px' }, details.writer));
+  top.push(words({ fontWeight: 600, fontSize: 30, lineHeight: '36px' }, details.writer));
   if (details.blurb !== null) top.push(twoLines(details.blurb, cardColours.body));
   const isAdult = details.rating === '18_plus';
   // No "0 chapters" on a story whose chapters were all taken down again.
@@ -84,7 +84,7 @@ export function classicCard(details: StoryCardDetails, cardWords: CardWords, bra
   const top: CardNode[] = [
     kicker(cardWords.card.classic),
     cardTitle(details.title, cardColours.white),
-    words({ fontWeight: 600, fontSize: 26, lineHeight: '34px' }, byline),
+    words({ fontWeight: 600, fontSize: 30, lineHeight: '38px' }, byline),
   ];
   const chapters = details.chapter_count > 0 ? [chaptersPhrase(details, cardWords)] : [];
   const footFacts = [...chapters, cardWords.card.publicDomain].join(' · ');
