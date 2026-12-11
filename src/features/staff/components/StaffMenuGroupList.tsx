@@ -6,6 +6,7 @@
  * What it calls: StaffPinnedList (S1-E11-42), StaffMenuGroup for each group, StaffMenuIcon for the Fold button.
  */
 import { useTranslation } from 'react-i18next';
+import { NavLink } from 'react-router';
 
 import { StaffMenuIcon } from '@/components/icons/StaffMenuIcon';
 
@@ -13,6 +14,7 @@ import type { StaffMenuCounts } from '../api/staffMenuCounts';
 import type { OpenMenuGroups } from '../hooks/useStaffMenuState';
 import type { StaffAreaPage, StaffPageGroup } from '../staffAreas';
 
+import { staffMenuLinkClasses } from '../lib/staffMenuLinkClasses';
 import { StaffMenuGroup } from './StaffMenuGroup';
 import { StaffPinnedList } from './StaffPinnedList';
 
@@ -46,7 +48,12 @@ export function StaffMenuGroupList({
   if (groups.length === 0) return <p className="m-0 type-body text-ink-muted">{t('menu.empty')}</p>;
   return (
     <div className="flex flex-col gap-1">
-      {/* The pages this person pinned come first (S1-E11-42). */}
+      {/* Today, the staff front page, heads the menu (board S09); `end` keeps it from looking
+          open on every page under /staff. */}
+      <NavLink to="/staff" end className={staffMenuLinkClasses}>
+        {t('today.heading')}
+      </NavLink>
+      {/* The pages this person pinned come next (S1-E11-42). */}
       <StaffPinnedList pages={pages} />
       {groups.map((entry) => (
         <StaffMenuGroup
