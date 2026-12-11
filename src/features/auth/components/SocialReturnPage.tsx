@@ -7,13 +7,15 @@
  * connecting a provider, or say why not (a sign-up rule refused, the email already has an account,
  * the person never joined, or they pressed Cancel at the provider).
  * Who shows it: the router. What it calls: api/socialReturn.ts → settleSocialReturn().
+ * Layout (board H04, NEWLOOK-11): the lilac joining band, "Back from the log-in." at the left and
+ * the card with the message at the right.
  */
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link, Navigate } from 'react-router';
 
-import { EmptyState } from '@/components/ui/EmptyState';
-import { PageContainer } from '@/components/ui/PageContainer';
+import { JoinBand } from '@/components/ui/JoinBand';
+import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
 import { getSupabaseClient } from '@/lib/supabase';
 
 import {
@@ -28,7 +30,7 @@ function ActionLink({ to, label }: { to: string; label: string }) {
   return (
     <Link
       to={to}
-      className="inline-flex h-11 items-center rounded-full button-main px-4 type-body font-semibold no-underline"
+      className="inline-flex h-11 items-center self-start rounded-field button-main px-4 type-body font-semibold no-underline"
     >
       {label}
     </Link>
@@ -56,13 +58,11 @@ function OutcomeMessage({ outcome }: { outcome: Exclude<SocialReturnOutcome, { k
   const key = outcome.kind === 'refused' ? `refused.${outcome.rule}` : outcome.message;
   const action = actionOf[outcome.kind === 'refused' ? 'refused' : outcome.message];
   return (
-    <EmptyState
-      title={t(`socialReturn.${key}.heading`)}
-      description={t(`socialReturn.${key}.body`)}
-      action={
-        action === undefined ? undefined : <ActionLink to={action.to} label={t(action.labelKey)} />
-      }
-    />
+    <>
+      <h2 className="m-0 type-title text-ink-heading">{t(`socialReturn.${key}.heading`)}</h2>
+      <p className="m-0 type-body text-ink-muted">{t(`socialReturn.${key}.body`)}</p>
+      {action === undefined ? null : <ActionLink to={action.to} label={t(action.labelKey)} />}
+    </>
   );
 }
 
@@ -108,9 +108,18 @@ function SocialReturnBody() {
 export function SocialReturnPage() {
   const { t } = useAuthTranslation();
   return (
-    <PageContainer className="tmc-rise flex flex-col gap-4 pt-12 pb-6">
+    <>
       <title>{t('socialReturn.documentTitle')}</title>
-      <SocialReturnBody />
-    </PageContainer>
+      <JoinBand
+        intro={
+          <JoinBandTitle
+            lines={[t('socialReturn.band.title1'), t('socialReturn.band.title2')]}
+            lead={t('socialReturn.band.lead')}
+          />
+        }
+        card={<SocialReturnBody />}
+        cardLabel={t('socialReturn.documentTitle')}
+      />
+    </>
   );
 }

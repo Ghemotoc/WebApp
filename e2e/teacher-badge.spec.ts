@@ -163,7 +163,7 @@ test.describe('the Teacher badge (S1-E2-11)', () => {
     if (path === undefined) throw new Error('The email has no confirmation link.');
     await page.goto(path);
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Teacher badge added' }),
+      page.getByRole('heading', { level: 2, name: 'Teacher badge added' }),
     ).toBeVisible();
     expect(
       runSql(`select school_domain from public.teacher_checks
@@ -185,7 +185,7 @@ test.describe('the Teacher badge (S1-E2-11)', () => {
     const path = /\/teacher-check\/confirm#[A-Za-z0-9_-]+/.exec(email.Text)?.[0] ?? '';
     await page.goto(path);
     await expect(
-      page.getByRole('heading', { level: 1, name: 'School address confirmed' }),
+      page.getByRole('heading', { level: 2, name: 'School address confirmed' }),
     ).toBeVisible();
 
     const staff = await openAsModerator(browser);

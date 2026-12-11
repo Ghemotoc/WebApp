@@ -397,6 +397,11 @@
       "removed": "Insigna ta de Profesor a fost retrasă. O poți cere din nou."
     },
     "confirm": {
+      "band": {
+        "title1": "Insigna de",
+        "title2": "profesor.",
+        "lead": "Clasele primesc spații private, fără reclame, pe care le vede doar clasa."
+      },
       "documentTitle": "Adresa de la școală · {{productName}}",
       "approved": "Apare pe profil și acum poți deschide spații de clasă.",
       "waiting_for_staff": "Un moderator verifică acum dacă adresa aparține unei școli. Răspunsul vine în notificări.",

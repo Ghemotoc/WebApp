@@ -25,6 +25,7 @@ import { useEffect } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 
 import { JoinBand } from '@/components/ui/JoinBand';
+import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
 import { joinLeadClasses, joinTitleClasses } from '@/components/ui/joinBandStyles';
 import { JoinNotes } from '@/components/ui/JoinNotes';
 import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
@@ -136,8 +137,17 @@ function SignUpHeading(props: { joinsWaitlist: boolean }) {
  *
  * @returns the words beside the card
  */
-function SignUpIntro() {
+function SignUpIntro({ isSent }: { isSent: boolean }) {
   const { t } = useAuthTranslation();
+  // Board H08 (NEWLOOK-11): once the link is sent, the band says what happens next.
+  if (isSent) {
+    return (
+      <JoinBandTitle
+        lines={[t('signUp.sent.band.title1'), t('signUp.sent.band.title2')]}
+        lead={t('signUp.sent.band.lead')}
+      />
+    );
+  }
   return (
     <>
       <h1 className={joinTitleClasses}>
@@ -155,6 +165,23 @@ function SignUpIntro() {
         ]}
       />
     </>
+  );
+}
+
+/**
+ * "Already have an account? Log in" under the form (S1-E2-05).
+ *
+ * @returns the line
+ */
+function HaveAccountLine() {
+  const { t } = useAuthTranslation();
+  return (
+    <p className="m-0 type-body text-ink-muted">
+      {t('signIn.haveAccount')}{' '}
+      <Link to="/sign-in" className="text-link underline">
+        {t('signIn.logInLink')}
+      </Link>
+    </p>
   );
 }
 
@@ -192,9 +219,10 @@ export function SignUpPage() {
   const form = useSignUpForm(context, isAdultsOnly);
   const gateReason = inviteGateReason(isInviteOnly && !isWaitlistOn, codeUsed, invite);
 
+  const isSent = form.sentTo !== null;
   const card = (
     <>
-      <SignUpHeading joinsWaitlist={joinsWaitlist} />
+      {isSent ? null : <SignUpHeading joinsWaitlist={joinsWaitlist} />}
       <SignUpCardFlow
         gateReason={gateReason}
         inviteCode={codeUsed}
@@ -203,20 +231,14 @@ export function SignUpPage() {
         context={context}
         legalFailed={legalFailed}
       />
-      {/* "Already have an account? Log in" (S1-E2-05). */}
-      <p className="m-0 type-body text-ink-muted">
-        {t('signIn.haveAccount')}{' '}
-        <Link to="/sign-in" className="text-link underline">
-          {t('signIn.logInLink')}
-        </Link>
-      </p>
+      {isSent ? null : <HaveAccountLine />}
     </>
   );
   return (
     <>
       <title>{t('signUp.documentTitle')}</title>
       <JoinBand
-        intro={<SignUpIntro />}
+        intro={<SignUpIntro isSent={isSent} />}
         card={card}
         cardLabel={t(joinsWaitlist ? 'signUp.waitlist.heading' : 'signUp.heading')}
       />
