@@ -36572,10 +36572,11 @@ begin
   end if;
   story := public.story_as_shown(story);
   card_language := public.link_card_language(story.language_code);
-  -- Step 2: the details. Only an Everyone story's cover is drawn in its colour; Young Adult and
-  -- Adult stories get the plain cover (P07: no cover art from those stories), which the drawing
-  -- reads from the rating. An automatic or uploaded cover sends the automatic design's colour,
-  -- the one the site draws for it (automatic_cover_background()).
+  -- Step 2: the details. Every story's cover is drawn in its colour, except an Adult story with
+  -- sexual content or nudity, or an Erotica (18+) genre: that one gets the plain cover ('plain';
+  -- Robert, 11 Dec 2026, replacing P07's plain cover for every Young Adult and Adult story). An
+  -- automatic or uploaded cover sends the automatic design's colour, the one the site draws for
+  -- it (automatic_cover_background()).
   return jsonb_build_object(
     'kind', case when story.classic_author_id is null then 'story' else 'classic' end,
     'language', card_language,
@@ -36595,7 +36596,11 @@ begin
       'kind', story.cover_kind,
       'background', case when story.cover_kind = 'drawn' then story.cover_background
                          else public.automatic_cover_background(story.id) end,
-      'style', story.cover_style));
+      'style', story.cover_style,
+      'plain', story.rating = '18_plus' and (
+        story.rating_reasons && array['sexual_content', 'nudity']::public.story_rating_reason[]
+        or exists (select 1 from public.genres
+                   where genres.slug = any(story.genre_slugs) and genres.minimum_rating = '18_plus'))));
 end;
 $$;
 

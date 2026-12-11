@@ -14,12 +14,13 @@
 -- - the sweep deletes a card file nothing shows, and keeps a replaced one for 30 days;
 -- - an automatic cover's card takes the automatic design's colour, worked out from the ID exactly
 --   as the site does (the same fixed IDs as src/components/covers/automaticCoverColour.test.ts);
+-- - an Adult story's cover is plain only with sexual content or nudity (Robert, 11 Dec 2026);
 -- - only the service role calls the worker's functions; the job does nothing without its secrets.
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(32);
+select plan(34);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -221,6 +222,15 @@ where id = '00000000-0000-4000-9000-000000000001';
 select is(public.link_card_story_details('00000000-0000-4000-9000-000000000001') -> 'cover' ->> 'background',
   public.automatic_cover_background('00000000-0000-4000-9000-000000000001'),
   'so a story with an automatic cover sends its automatic colour, not plain ink');
+
+update public.stories set rating = '18_plus', rating_reasons = '{graphic_violence}'
+where id = '00000000-0000-4000-9000-000000000001';
+select is((public.link_card_story_details('00000000-0000-4000-9000-000000000001') -> 'cover' ->> 'plain')::boolean,
+  false, 'an Adult story without sexual content keeps its cover''s colour on its card');
+update public.stories set rating_reasons = '{sexual_content}'
+where id = '00000000-0000-4000-9000-000000000001';
+select is((public.link_card_story_details('00000000-0000-4000-9000-000000000001') -> 'cover' ->> 'plain')::boolean,
+  true, 'an Adult story with sexual content draws the plain cover');
 
 /* ---------- 9. The job ---------- */
 

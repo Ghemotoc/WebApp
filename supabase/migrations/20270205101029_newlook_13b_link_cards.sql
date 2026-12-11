@@ -21,8 +21,9 @@
 --   storage_files_to_sweep()      also sweeps card files nothing points to (a replaced card's
 --                                 file stays 30 days, because apps keep an old card a while)
 --
--- Never on a card (board P07): a user ID (file names are random), chapter text, cover art of a
--- Young Adult or Adult story, members under 18 or closed profiles, fast-moving numbers.
+-- Never on a card (board P07): a user ID (file names are random), chapter text, cover art of an
+-- Adult story with sexual content, nudity or an Erotica genre (Robert, 11 Dec 2026: every other
+-- story shows its cover), members under 18 or closed profiles, fast-moving numbers.
 
 /* ---------- 1. The cards ---------- */
 
@@ -273,7 +274,7 @@ revoke all on function public.automatic_cover_background(uuid) from public, anon
  * link_card_story_details: what a story's card shows (board P02, P03 classic), by the P07 rules.
  * Inputs: the story's ID.
  * Returns: { kind 'story' or 'classic', language, title, writer, blurb, rating, category_slug,
- *   genre, completion, chapter_count, year, cover { kind, background, style } }, or null when the
+ *   genre, completion, chapter_count, year, cover { kind, background, style, plain } }, or null when the
  *   story has no public preview (the same rules as get_link_preview()).
  * Never: chapter text, the user ID, a hidden title or cover (story_as_shown()).
  * Internal: link_card_details().
@@ -298,10 +299,11 @@ begin
   end if;
   story := public.story_as_shown(story);
   card_language := public.link_card_language(story.language_code);
-  -- Step 2: the details. Only an Everyone story's cover is drawn in its colour; Young Adult and
-  -- Adult stories get the plain cover (P07: no cover art from those stories), which the drawing
-  -- reads from the rating. An automatic or uploaded cover sends the automatic design's colour,
-  -- the one the site draws for it (automatic_cover_background()).
+  -- Step 2: the details. Every story's cover is drawn in its colour, except an Adult story with
+  -- sexual content or nudity, or an Erotica (18+) genre: that one gets the plain cover ('plain';
+  -- Robert, 11 Dec 2026, replacing P07's plain cover for every Young Adult and Adult story). An
+  -- automatic or uploaded cover sends the automatic design's colour, the one the site draws for
+  -- it (automatic_cover_background()).
   return jsonb_build_object(
     'kind', case when story.classic_author_id is null then 'story' else 'classic' end,
     'language', card_language,
@@ -321,7 +323,11 @@ begin
       'kind', story.cover_kind,
       'background', case when story.cover_kind = 'drawn' then story.cover_background
                          else public.automatic_cover_background(story.id) end,
-      'style', story.cover_style));
+      'style', story.cover_style,
+      'plain', story.rating = '18_plus' and (
+        story.rating_reasons && array['sexual_content', 'nudity']::public.story_rating_reason[]
+        or exists (select 1 from public.genres
+                   where genres.slug = any(story.genre_slugs) and genres.minimum_rating = '18_plus'))));
 end;
 $$;
 
