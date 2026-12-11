@@ -53,10 +53,13 @@
       "title": "Give class points",
       "intro": "The writer sees the points and the note, never who gave them. Classmates never see points on a chapter.",
       "pickFirst": "Pick how many points to give.",
-      "left_one": "{{left}} of {{count}} left",
-      "left_few": "{{left}} of {{count}} left",
-      "left_other": "{{left}} of {{count}} left",
       "until": "points can move until {{date}}",
+      "leftBig_one": "<big>{{left}} of {{count}}</big> left this week",
+      "leftBig_few": "<big>{{left}} of {{count}}</big> left this week",
+      "leftBig_other": "<big>{{left}} of {{count}}</big> left this week",
+      "unit_one": "point",
+      "unit_few": "points",
+      "unit_other": "points",
       "give_one": "Give {{count}} point",
       "give_few": "Give {{count}} points",
       "give_other": "Give {{count}} points",
@@ -64,7 +67,7 @@
       "takeBack": "Take the points back"
     },
     "received": {
-      "notesHeading": "Notes from classmates ({{count}})",
+      "notesHeading": "Notes from classmates · {{count}}",
       "reportNote": "a classmate’s note",
       "title": "Points this chapter received",
       "onlyYou": "Only you see this box.",
@@ -73,7 +76,8 @@
       "teacherPoints": "Teacher points",
       "outOf": "out of {{max}}",
       "noneYet": "None yet",
-      "footnote": "Notes from classmates come without names. Classmates never see points or notes on chapters, and only the teacher sees totals."
+      "footnote": "Notes from classmates come without names. Classmates never see points or notes on chapters, and only the teacher sees totals.",
+      "teacherSquares": "{{points}} of {{max}} teacher points"
     },
     "teacher": {
       "shown": "Teacher points: {{points}}",
@@ -106,8 +110,7 @@
     },
     "quoted": "“{{text}}”",
     "how": {
-      "title": "How class points work",
-      "body": "Everyone in the class gets {{budget}} points a week and can give up to {{cap}} to one chapter. Points are a quiet thank you: there are no totals, no lists and no ranks for pupils."
+      "line": "How class points work: everyone in the class gets {{budget}} points a week and can give up to {{cap}} to one chapter. Points are a quiet thank you: there are no totals, no lists and no ranks for pupils."
     },
     "about": {
       "title": "About these points",

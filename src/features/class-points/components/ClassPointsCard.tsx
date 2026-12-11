@@ -24,49 +24,13 @@ import { useClassPointsSummary } from '../hooks/useClassPoints';
 import { weekdayText } from '../lib/classPointsDates';
 import { useClassPointsTranslation } from '../registerClassPointsTranslations';
 
+import { PointSquares } from './PointSquares';
+
 /**
  * Board G03's box (NEWLOOK-10): the one box surface with its edge, 24 px inside, in the side
  * column; the competition stays the page's one coloured panel.
  */
 const cardClasses = 'flex flex-col gap-3 rounded-card border border-border bg-surface p-6';
-
-/**
- * The ten squares (board G03): one a point, the points still to give filled in Revolver, the
- * given ones a dashed outline. The row is one meter for screen readers ("3 of 10 points given
- * this week"); the squares themselves are pictures.
- *
- * @param props.budget - the week's points
- * @param props.left - the points still to give
- * @returns the meter
- */
-function PointSquares({ budget, left }: { budget: number; left: number }) {
-  const { t } = useClassPointsTranslation();
-  const given = budget - left;
-  const squares = Array.from({ length: budget }, (_, index) => index < left);
-  return (
-    <div
-      role="meter"
-      aria-label={t('card.meterLabel')}
-      aria-valuemin={0}
-      aria-valuemax={budget}
-      aria-valuenow={given}
-      aria-valuetext={t('card.meterText', { count: budget, given })}
-      className="flex flex-wrap gap-1"
-    >
-      {squares.map((isLeft, index) => (
-        <span
-          key={index}
-          aria-hidden="true"
-          className={
-            isLeft
-              ? 'size-6 rounded-cover bg-chip-on'
-              : 'size-6 rounded-cover border border-dashed border-control-border'
-          }
-        />
-      ))}
-    </div>
-  );
-}
 
 /**
  * "7 of 10 left · new points on Monday", the figure big (board G03).

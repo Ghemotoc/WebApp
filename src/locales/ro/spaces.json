@@ -565,7 +565,11 @@
     "count_other": "{{count}} de povești",
     "makePublic": "Fă-o publică",
     "makePublicLabel": "Fă-o publică: {{title}}",
-    "noAds": "Spațiile de clasă nu arată niciodată publicitate: nicio reclamă, niciun conținut sponsorizat și nicio mențiune a sponsorilor."
+    "noAds": "Spațiile de clasă nu arată niciodată publicitate: nicio reclamă, niciun conținut sponsorizat și nicio mențiune a sponsorilor.",
+    "howTitle": "Cum funcționează poveștile clasei",
+    "ruleShare": "Distribuie o poveste alege una dintre poveștile elevului și o marchează Doar clasa.",
+    "ruleRead": "Colegii o citesc în cititor; punctele clasei și punctele profesorului funcționează la finalul fiecărui capitol.",
+    "ruleStop": "Oprirea distribuirii se face din setările poveștii."
   },
   "storyClass": {
     "legend": "Împărtășește cu o clasă",
