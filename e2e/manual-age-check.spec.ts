@@ -4,10 +4,15 @@
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first). The
  * local server's /api/age-check/… always uses the Yoti stand-in, so nothing leaves the machine.
  * What it proves, for a throwaway adult account:
- * - after a failed check, the return page offers "Ask for a manual check"; asking shows "A person
- *   is checking your age." and the account stays read-only (criterion 7);
+ * - after a failed check, the return page offers "Ask for a manual check"; asking asks for one
+ *   document ("Next: one document", Send proof) and the account stays read-only (criterion 7;
+ *   DIDIT-1b);
+ * - the person sends a passport as proof of age and lands on "Proof received" (board H20, H22);
+ * - a parent or guardian opens their private link, sees the member named by @username and says
+ *   "Not for me" (board H21);
  * - a moderator sees the request on Users › Manual age checks with the year of birth and the Yoti
- *   attempts, and decides "18 or over" with a reason (criterion 8);
+ *   attempts, opens the proof (a logged read) and decides "18 or over" with a reason; deciding
+ *   deletes the file from Storage (criterion 8; DIDIT-1b, board S12);
  * - the person then sees "Age confirmed: 18 or over" with the method Manual check, and a
  *   notification that a person checked their age;
  * - support has no tab and is refused by the database (architecture 1.8.3);
@@ -35,6 +40,31 @@ const stamp = Date.now() % 100_000_000;
 const email = `manual-check-${stamp}@example.com`;
 const handle = `manual_check_${stamp}`;
 const password = 'a long and private passphrase';
+/** The parent's or guardian's link token for this run; the database keeps only its SHA-256. */
+const guardianToken = `e2e-guardian-${stamp}-${Math.random().toString(36).slice(2)}`;
+
+/** A 1 x 1 PNG, the smallest picture the proof form takes. */
+const tinyPng = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+  'base64',
+);
+
+/** The account's proof files still in the age-proofs bucket, as a count. */
+function proofFilesInStorage(): string {
+  return runSql(`
+    select count(*) from storage.objects
+    join public.age_proof_files on objects.bucket_id = 'age-proofs'
+      and objects.name = age_proof_files.object_name
+    where age_proof_files.user_id in (select id from public.profiles where handle = '${handle}');`).trim();
+}
+
+/** The kind and role of the account's proof rows, one line each: role|kind. */
+function proofRows(): string {
+  return runSql(`
+    select string_agg(concat_ws('|', role, coalesce(document_kind, '-')), ',' order by role)
+    from public.age_proof_files
+    where user_id in (select id from public.profiles where handle = '${handle}');`).trim();
+}
 
 /** The account's stored check, as one line of text: result|method. */
 function storedCheck(): string {
@@ -74,6 +104,11 @@ async function openAsStaff(browser: Browser, persona: SignInPersonaName, address
 /** Removes what the run left that can go: open requests, attempts, sessions and, if no audit row names it, the account. */
 function cleanUp() {
   runSql(`
+    delete from storage.objects where bucket_id = 'age-proofs' and name in (
+      select object_name from public.age_proof_files
+      where user_id in (select id from public.profiles where handle = '${handle}'));
+    delete from public.age_proof_files where user_id in (select id from public.profiles where handle = '${handle}');
+    delete from public.age_proof_guardian_links where user_id in (select id from public.profiles where handle = '${handle}');
     delete from public.manual_age_checks where user_id in (select id from public.profiles where handle = '${handle}');
     delete from public.age_check_attempts where user_id in (select id from public.profiles where handle = '${handle}');
     delete from public.age_check_sessions where user_id in (select id from public.profiles where handle = '${handle}');
@@ -106,13 +141,61 @@ test.describe('manual age checks (S1-E2-08b)', () => {
     await page.getByRole('link', { name: 'Fail' }).click();
     await expect(page.getByRole('heading', { name: 'We couldn’t confirm the age' })).toBeVisible();
     await page.getByRole('button', { name: 'Ask for a manual check' }).click();
-    await expect(page.getByText('A person is checking the age.')).toBeVisible();
+    // An open manual check asks for one document (DIDIT-1b, board H10b).
+    await expect(page.getByText('Next: one document')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Send proof' })).toBeVisible();
+    // A check that failed on Yoti's side isn't a face that disagreed with the date of birth.
+    await expect(page.getByRole('heading', { name: 'Age not confirmed' })).toHaveCount(0);
     // Asking changes no result: the account stays read-only until a person decides.
     expect(storedCheck()).toBe('failed|facial_estimation');
     // The start page shows the open request too, and no second "Ask" button.
     await page.goto('/age-check');
-    await expect(page.getByText('A person is checking the age.')).toBeVisible();
+    await expect(page.getByText('Next: one document')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Ask for a manual check' })).toHaveCount(0);
+  });
+
+  test('the person sends a passport as proof of age', async ({ browser }) => {
+    const page = await openAsMember(browser, '/age-check');
+    await page.getByRole('link', { name: 'Send proof' }).click();
+    await expect(page).toHaveURL(/\/age-check\/proof$/);
+    await expect(page.getByRole('radio', { name: /Own ID/ })).toBeChecked();
+    await page.getByRole('combobox', { name: 'Document' }).selectOption('passport');
+    await page
+      // Exact: the "What happens to the file" tip button also has "the file" in its name.
+      .getByLabel('The file', { exact: true })
+      .setInputFiles({ name: 'passport.png', mimeType: 'image/png', buffer: tinyPng });
+    await page.getByRole('button', { name: 'Send proof' }).click();
+    await expect(page).toHaveURL(/\/age-check\/proof\/sent$/);
+    await expect(page.getByText('Proof received', { exact: true })).toBeVisible();
+    expect(proofRows()).toBe('own_document|passport');
+    expect(proofFilesInStorage()).toBe('1');
+    // Still read-only: sending proof decides nothing.
+    expect(storedCheck()).toBe('failed|facial_estimation');
+  });
+
+  test('a parent or guardian opens the link and says it isn’t for them', async ({ browser }) => {
+    // The link the server would email (only its SHA-256 is stored), tied to the open check.
+    runSql(`
+      insert into public.age_proof_guardian_links
+        (user_id, manual_age_check_id, guardian_email, language, token_hash, expires_at)
+      select profiles.id, manual_age_checks.id, 'guardian-${stamp}@example.com', 'en',
+        encode(extensions.digest('${guardianToken}', 'sha256'), 'hex'), now() + interval '14 days'
+      from public.profiles
+      join public.manual_age_checks on manual_age_checks.user_id = profiles.id
+        and manual_age_checks.status = 'open'
+      where profiles.handle = '${handle}';`);
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    const page = await context.newPage();
+    await page.goto(`/age-check/guardian#${guardianToken}`);
+    // Named by @username, never a real name (Robert, 11 Dec 2026).
+    await expect(page.getByRole('heading', { name: `Proof of age for @${handle}` })).toBeVisible();
+    await expect(page.getByText('Show both whole documents, nothing covered.')).toBeVisible();
+    await page.getByRole('button', { name: 'Not for me' }).click();
+    await expect(page.getByRole('heading', { name: 'Thank you' })).toBeVisible();
+    const status = runSql(`select status from public.age_proof_guardian_links
+      where token_hash = encode(extensions.digest('${guardianToken}', 'sha256'), 'hex');`).trim();
+    expect(status).toBe('declined');
+    await context.close();
   });
 
   test('support has no tab and is refused', async ({ browser }) => {
@@ -134,6 +217,10 @@ test.describe('manual age checks (S1-E2-08b)', () => {
     // The year of birth (the one place staff see it) and the Yoti attempt.
     await expect(card.getByText(/1990/)).toBeVisible();
     await expect(card.getByText(/18 line, failed, selfie/)).toBeVisible();
+    // The proof loads only when asked for, because every look is logged (board S12).
+    await card.getByRole('button', { name: 'Show the proof' }).click();
+    await expect(card.getByText('Passport', { exact: true })).toBeVisible();
+    await expect(card.getByRole('button', { name: 'Open full size (logged)' })).toBeVisible();
     await card.getByRole('button', { name: 'Decide' }).click();
     await card.getByRole('combobox', { name: 'Decision' }).selectOption('passed_18');
     await card
@@ -142,6 +229,9 @@ test.describe('manual age checks (S1-E2-08b)', () => {
     await card.getByRole('button', { name: 'Save the decision' }).click();
     await expect(page.getByRole('heading', { name: `@${handle}` })).toHaveCount(0);
     expect(storedCheck()).toBe('18_or_over|manual');
+    // Deciding deleted the file and forgot its row (CLAUDE.md rule 5: kept only until staff decide).
+    expect(proofFilesInStorage()).toBe('0');
+    expect(proofRows()).toBe('');
   });
 
   test('the person sees the result and is told', async ({ browser }) => {
@@ -152,8 +242,8 @@ test.describe('manual age checks (S1-E2-08b)', () => {
     await expect(page.getByText(/checked your age by hand/)).toBeVisible();
   });
 
-  for (const view of everyView(['/age-check'])) {
-    test(`axe: the open request at ${view.width} px, ${view.theme}, ${view.language}`, async ({
+  for (const view of everyView(['/age-check', '/age-check/proof'])) {
+    test(`axe: ${view.address} with an open request at ${view.width} px, ${view.theme}, ${view.language}`, async ({
       browser,
     }) => {
       // An open request on a failed check, so the panel shows here and a card on the staff page.
@@ -166,6 +256,31 @@ test.describe('manual age checks (S1-E2-08b)', () => {
       const page = await openAsMember(browser, '/legal');
       await page.setViewportSize({ width: view.width, height: 1000 });
       await checkScreen(page, view);
+    });
+  }
+
+  for (const view of everyView(['/age-check/guardian'])) {
+    test(`axe: the parent's or guardian's page at ${view.width} px, ${view.theme}, ${view.language}`, async ({
+      browser,
+    }) => {
+      // A fresh link a view, in the view's language (the page takes the link's language).
+      const token = `${guardianToken}-${view.width}-${view.theme}-${view.language}`;
+      runSql(`
+        insert into public.manual_age_checks (user_id)
+          select id from public.profiles where handle = '${handle}'
+          on conflict do nothing;
+        insert into public.age_proof_guardian_links
+          (user_id, manual_age_check_id, guardian_email, language, token_hash, expires_at)
+        select profiles.id, manual_age_checks.id, 'guardian-${stamp}@example.com', '${view.language}',
+          encode(extensions.digest('${token}', 'sha256'), 'hex'), now() + interval '14 days'
+        from public.profiles
+        join public.manual_age_checks on manual_age_checks.user_id = profiles.id
+          and manual_age_checks.status = 'open'
+        where profiles.handle = '${handle}';`);
+      const context = await browser.newContext();
+      const page = await context.newPage();
+      await checkScreen(page, { ...view, address: `/age-check/guardian#${token}` });
+      await context.close();
     });
   }
 
