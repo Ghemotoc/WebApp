@@ -71,7 +71,7 @@ export function ReadHeader() {
       <p className="mt-3 mb-0 type-lead">
         {intro}{' '}
         <Link
-          to="/legal/terms#section-5"
+          to="/legal/terms#section-10"
           className="font-semibold text-link underline underline-offset-[3px]"
         >
           {t('discover.howRanking')}

@@ -2037,7 +2037,7 @@ browse_stories('popular' | 'rising', …, sort_order 'popular') orders by it; li
 get_story_page() → 'stats' {reads, likes, comments} → StoryAtGlance's Reads and Likes rows
 ```
 
-Popular is every list's default except New stories (newest), Recently updated and the follows shelf (last chapter). New and rising holds writers whose first story came out within `rising_writer_days`. Discover's shelf order is the public setting `discover_shelves`, read through `usePublicSettings().wordsOf()`. "How ranking works" links to the terms, section 5 (DSA art. 27), which `LegalSectionCard` gives the id `section-5`.
+Popular is every list's default except New stories (newest), Recently updated and the follows shelf (last chapter). New and rising holds writers whose first story came out within `rising_writer_days`. Discover's shelf order is the public setting `discover_shelves`, read through `usePublicSettings().wordsOf()`. "How ranking works" links to the terms, section 10 since Terms 1.0 (DSA art. 27), which `LegalSectionCard` gives the id `section-10`.
 
 Tests: `155-story-scores.test.sql`, `e2e/ranking.spec.ts`.
 
