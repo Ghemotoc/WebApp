@@ -3,8 +3,8 @@
 Writing certificates from class programmes (bundle CLASSES, part e; story S1-E8-12; boards
 Certificate-Participation and Certificate-Winner). Contests (S1-E12-02) will issue them too.
 
-- `api/certificates.ts`: the student's list (`my_certificates()`), the printed real name
-  (`set_certificate_printed_name()`) and the public check (`verify_certificate()`), with refusals
+- `api/certificates.ts`: the student's list (`my_certificates()`, printing the pen name or the
+  @username, CERT-1) and the public check (`verify_certificate()`), with refusals
   as `CertificateError`.
 - `api/classCertificates.ts`: the teacher's list and approval (`class_certificates()`,
   `issue_class_certificates()`) and the staff look-up and revoke (`admin_certificate()`,
@@ -19,7 +19,7 @@ Certificate-Participation and Certificate-Winner). Contests (S1-E12-02) will iss
 - `lib/certificateDate.ts`: dates (and the sheet's month and year) in the certificate's language; `lib/pickedResults.ts`: the
   teacher's choices as the list the database takes.
 - `components/MyCertificatesPage.tsx` (`/certificates`), `CertificatePage.tsx`
-  (`/certificates/:certificateId`) with `PrintedNameForm` and `CertificateSheet` (the A4 page the
+  (`/certificates/:certificateId`) with `CertificateNamePanel` and `CertificateSheet` (the A4 page the
   browser prints or saves as a PDF, drawn to board G16 with `CertificateSentence`, which the
   teacher's `CertificateLookPreview` shares), `VerifyCertificatePage.tsx` (`/verify`),
   `ClassCertificatesPage.tsx` (`/spaces/:spaceSlug/certificates`) with `ClassResultsForm`, and
@@ -28,7 +28,7 @@ Certificate-Participation and Certificate-Winner). Contests (S1-E12-02) will iss
   StaffCertificatesPage.tsx`.
 - Contest certificates (CONTESTS-13b2c; S1-E11-15 criterion 9) use the same list, page and sheet:
   `isContest` and `contestName` switch the sheet to the contest's sentence and one signature, and
-  the page leaves out `PrintedNameForm` (a real name only on a class certificate). Staff issue them
+  they print the pen name or @username like every certificate. Staff issue them
   from Staff › Contests (`src/features/contests/`).
 - Texts: the `certificates` namespace (`src/locales/*/certificates.json`), registered by
   `registerCertificatesTranslations.ts` when a certificate screen first renders.
@@ -40,7 +40,7 @@ Certificate-Participation and Certificate-Winner). Contests (S1-E12-02) will iss
   database checks every line against the competition's results.
 - The pages as boards G14 to G17 draw them (BOOKS-8, part 8c): `MyCertificatesPage` lists rows
   (a dot in the certificate's colour, the programme, one meta line); `CertificatePage` puts the
-  sheet beside `PrintedNameForm` ("Name and language"); `VerifyCertificatePage` shows
+  sheet beside `CertificateNamePanel` ("Name and language"); `VerifyCertificatePage` shows
   `CertificateCheckAnswer` (the class, school and teacher from `verify_certificate()`, never a
   pupil's name); `ClassCertificatesPage` shows the class's section tabs and
   `CertificateFormColumns`: the form (`CertificateEntryRows` for a competition's results, or

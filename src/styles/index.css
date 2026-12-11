@@ -2475,6 +2475,29 @@ html:has(.tmc-chapter-bar) {
   }
 }
 
+/* The teacher's export with real names (CERT-1, board G14 V55; ClassCertificateExport.tsx): a stack
+   of sheets that never shows on screen. On paper it starts at the top and each sheet takes its own
+   A4 page, instead of every sheet filling the same page as the single certificate does above. */
+.certificate-export {
+  display: none;
+}
+@media print {
+  .certificate-export {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto 0;
+  }
+  .certificate-export .certificate-sheet {
+    position: relative;
+    inset: auto;
+    min-height: 0;
+    break-after: page;
+  }
+  .certificate-export .certificate-sheet:last-child {
+    break-after: auto;
+  }
+}
+
 /*
  * The theme tiles in Settings › Appearance (bundle G2 THEMES; LookTiles.tsx): the theme's flat
  * page colour, drawn small (no gradients since 23 Nov 2026). Each tile carries data-look-swatch,

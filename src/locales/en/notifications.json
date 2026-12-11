@@ -77,7 +77,7 @@
     "signatureChangeRequested": "change the forum signature within 24 hours, or it will be removed.",
     "bannerChangeRequested": "change the banner picture of {{space}} within 24 hours, or it will be removed.",
     "certificateIssued": "your teacher signed a certificate for you in {{space}}. It’s in Certificates.",
-    "classArchived": "the class space “{{space}}” is archived. Save your own copies of its certificates within 30 days: then the real names printed on them are deleted.",
+    "classArchived": "the class space “{{space}}” is archived. Its certificates stay in Certificates and can still be exported with real names for printing.",
     "classCompetitionWon": "you are the Winner of the class competition in “{{space}}”. Congratulations!",
     "classReadersChoice": "classmates gave the chapters you entered the most class points in “{{space}}”: Readers’ choice.",
     "classCompetitionResults": "the results of the class competition in “{{space}}” are out.",

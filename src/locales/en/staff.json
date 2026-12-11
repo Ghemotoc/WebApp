@@ -1418,7 +1418,7 @@
     "documentTitle": "Certificates · Staff",
     "eyebrow": "Schools",
     "heading": "Certificates",
-    "intro": "Find a certificate by its code to see what it says and revoke it if it was made in error or after a rule breach. You never see the real name a student printed. Revoking is in the audit log and the check page then says “revoked”.",
+    "intro": "Find a certificate by its code to see what it says and revoke it if it was made in error or after a rule breach. Certificates show only the pen name or @username. Revoking is in the audit log and the check page then says “revoked”.",
     "codeLabel": "Certificate code",
     "find": "Find",
     "none": "No certificate has this code.",
@@ -1452,8 +1452,6 @@
       "programme": "We couldn’t revoke it. Try again.",
       "empty": "We couldn’t revoke it. Try again.",
       "archived": "We couldn’t revoke it. Try again.",
-      "name_deleted": "We couldn’t revoke it. Try again.",
-      "name_length": "We couldn’t revoke it. Try again.",
       "unreachable": "We couldn’t revoke it. Try again."
     }
   },
