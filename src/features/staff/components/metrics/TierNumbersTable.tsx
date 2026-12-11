@@ -32,13 +32,14 @@ function limitText(hours: number, t: TFunction<'staff'>): string {
 }
 
 /**
- * The rows as a table on wide screens and as label and value rows on phones.
+ * The rows as a table on wide screens and as label and value rows on phones. Also used by
+ * SearchNumbersTable (SEARCH-2e).
  *
  * @param props.headings - the column headings
  * @param props.rows - each tier's key and cells, in column order
  * @returns the table and the phone list
  */
-function TierRows({
+export function TierRows({
   headings,
   rows,
 }: {

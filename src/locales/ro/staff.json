@@ -1025,6 +1025,22 @@
         "retention_day_7": "Au revenit după 7 zile (%)",
         "retention_day_30": "Au revenit după 30 de zile (%)"
       }
+    },
+    "search": {
+      "eyebrow": "Căutare",
+      "heading": "Căutări fără niciun rezultat",
+      "intro": "Fiecare căutare din pagina Căutare se numără o dată, doar după mărime: niciodată cuvintele sau cine a căutat. Numărate de când a intrat căutarea inteligentă.",
+      "none": "Încă nicio căutare numărată",
+      "latest": "{{share}}% din căutările din această săptămână n-au găsit nimic ({{nothing}} din {{searches}})",
+      "columns": {
+        "week": "Săptămâna din",
+        "searches": "Căutări",
+        "foundNothing": "Fără rezultat",
+        "share": "Procent",
+        "correction": "Ortografie corectată",
+        "filters": "Filtre citite din cuvinte"
+      },
+      "unreachable": "Nu am putut încărca numerele căutării. Verifică conexiunea și încearcă din nou."
     }
   },
   "classics": {
