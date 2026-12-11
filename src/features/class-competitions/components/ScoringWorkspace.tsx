@@ -30,6 +30,7 @@ import { typedFromScores } from '../lib/typedScores';
 import { EntriesTable } from './EntriesTable';
 import { EntrantScoreCard } from './EntrantScoreCard';
 import { PublishFooter, type FooterOutcome } from './PublishFooter';
+import { ScoringAside } from './ScoringAside';
 
 /**
  * The saved scores as the fields' starting text, for every entrant.
@@ -156,19 +157,22 @@ export function ScoringWorkspace({ scoring }: { scoring: CompetitionScoring }) {
   if (entrant === undefined) return null;
   return (
     <>
-      <EntrantScoreCard
-        criteria={scoring.criteria}
-        entrant={entrant}
-        number={index + 1}
-        count={scoring.entrants.length}
-        typed={work.typed[entrant.handle] ?? {}}
-        onType={(criterionId, text) => work.type(entrant.handle, criterionId, text)}
-        ticks={ticks[entrant.handle] ?? {}}
-        onTick={(key, isTicked) =>
-          setTicks({ ...ticks, [entrant.handle]: { ...ticks[entrant.handle], [key]: isTicked } })
-        }
-        onMove={(step) => setIndex(index + step)}
-      />
+      <div className="grid items-start gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">
+        <EntrantScoreCard
+          criteria={scoring.criteria}
+          entrant={entrant}
+          number={index + 1}
+          count={scoring.entrants.length}
+          typed={work.typed[entrant.handle] ?? {}}
+          onType={(criterionId, text) => work.type(entrant.handle, criterionId, text)}
+          ticks={ticks[entrant.handle] ?? {}}
+          onTick={(key, isTicked) =>
+            setTicks({ ...ticks, [entrant.handle]: { ...ticks[entrant.handle], [key]: isTicked } })
+          }
+          onMove={(step) => setIndex(index + step)}
+        />
+        <ScoringAside areWinnersAllowed={scoring.areWinnersAllowed} />
+      </div>
       <EntriesTable
         criteria={scoring.criteria}
         entrants={scoring.entrants}

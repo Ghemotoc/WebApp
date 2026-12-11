@@ -189,7 +189,7 @@
     "entries_few": "{{count}} entries",
     "entries_other": "{{count}} entries",
     "introLow": "Score each entry against the criteria. Below grade 8, everyone who entered is a Contestant.",
-    "appNote": "The app never picks a winner. Totals and class points are there to help; the choice is yours. Same totals are marked, and nothing is chosen in advance.",
+    "appNote": "The app never picks a winner. Totals and class points are there to help. Same totals are marked, and nothing is chosen in advance.",
     "cardPosition": "Scoring {{number}} of {{count}}",
     "cardHeading": "{{name}} · {{story}}",
     "readEntry": "Read the entry",
@@ -216,7 +216,12 @@
     "saveDraft": "Save as draft",
     "draftSaved": "Scores saved. Nothing is published yet.",
     "publish": "Publish results",
-    "pickWinner": "Pick one Winner in the Result column."
+    "pickWinner": "Pick one Winner in the Result column.",
+    "asideLabel": "How results work",
+    "choiceTitle": "The choice is the teacher’s",
+    "readersChoiceTitle": "Readers’ choice",
+    "readersChoiceRule": "The pupil with the most class points who isn’t the Winner also gets a Readers’ choice certificate. It shows no numbers; a tie shares it. None below grade 8.",
+    "tableHint": "Scores can be changed here too. Below grade 8 the result is Contestant only."
   },
   "templates": {
     "documentTitle": "Criteria templates",
