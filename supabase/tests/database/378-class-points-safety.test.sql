@@ -254,9 +254,9 @@ select is(exists (select 1 from public.class_teacher_points where space_id = pg_
   false, 'and the points, notes and opens of that class are gone');
 select public.run_retention_jobs();
 select is((select array_agg(job_name order by job_name) from public.retention_runs
-           where job_name in ('purge_class_points', 'purge_class_certificate_names', 'purge_old_reading_minutes')),
-  array['purge_class_certificate_names', 'purge_class_points', 'purge_old_reading_minutes'],
-  'the nightly job runs the class points purge, and the certificate names and reading minutes purges again');
+           where job_name in ('purge_class_points', 'purge_old_reading_minutes')),
+  array['purge_class_points', 'purge_old_reading_minutes'],
+  'the nightly job runs the class points purge, and the reading minutes purge again (no certificate names to purge since CERT-1)');
 
 select * from finish();
 rollback;

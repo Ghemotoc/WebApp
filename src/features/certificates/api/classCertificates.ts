@@ -15,13 +15,19 @@ import { certificateLookJson, type CertificateLook } from '../lib/certificateLoo
 import {
   certificateErrorFrom,
   lookFrom,
+  myCertificateFrom,
   objectOf,
   resultOrNull,
   textOrNull,
   type CertificateResult,
+  type MyCertificate,
 } from './certificates';
 
-/** One certificate in the teacher's list. Never the student's printed name. */
+/**
+ * One certificate in the teacher's list. No real name is ever stored or read: the sheet prints the
+ * pen name, or the @username without one, and the teacher types real names only for an export
+ * (CERT-1, board G14 V55).
+ */
 export interface ClassCertificate {
   studentHandle: string;
   studentName: string;
@@ -32,6 +38,8 @@ export interface ClassCertificate {
   isRevoked: boolean;
   /** The colour and pattern it was signed with (G13a). */
   look: CertificateLook;
+  /** The certificate as its sheet draws it, for the export with real names (G14). */
+  sheet: MyCertificate;
 }
 
 /** One line of the results list the teacher approves. */
@@ -74,6 +82,8 @@ export function classCertificateFrom(value: Json): ClassCertificate {
     signedAt: String(row['signed_at']),
     isRevoked: row['is_revoked'] === true,
     look: lookFrom(row),
+    // The sheet reads the same keys as the pupil's own list; its printed name is the shown name.
+    sheet: myCertificateFrom({ ...row, pen_name: row['shown_name'] ?? `@${studentHandle}` }),
   };
 }
 

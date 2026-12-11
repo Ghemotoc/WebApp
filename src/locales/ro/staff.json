@@ -1418,7 +1418,7 @@
     "documentTitle": "Diplome · Echipa",
     "eyebrow": "Școli",
     "heading": "Diplome",
-    "intro": "Caută o diplomă după cod ca să vezi ce scrie pe ea și retrage-o dacă a fost emisă din greșeală sau după o încălcare a regulilor. Nu vezi niciodată numele real tipărit de elev. Retragerea apare în jurnalul de audit, iar pagina de verificare arată apoi „retrasă”.",
+    "intro": "Caută o diplomă după cod ca să vezi ce scrie pe ea și retrage-o dacă a fost emisă din greșeală sau după o încălcare a regulilor. Diplomele arată doar pseudonimul sau @numele de utilizator. Retragerea apare în jurnalul de audit, iar pagina de verificare arată apoi „retrasă”.",
     "codeLabel": "Codul diplomei",
     "find": "Caută",
     "none": "Nicio diplomă nu are acest cod.",
@@ -1452,8 +1452,6 @@
       "programme": "Nu am putut-o retrage. Încearcă din nou.",
       "empty": "Nu am putut-o retrage. Încearcă din nou.",
       "archived": "Nu am putut-o retrage. Încearcă din nou.",
-      "name_deleted": "Nu am putut-o retrage. Încearcă din nou.",
-      "name_length": "Nu am putut-o retrage. Încearcă din nou.",
       "unreachable": "Nu am putut-o retrage. Încearcă din nou."
     }
   },

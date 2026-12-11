@@ -4,8 +4,8 @@
 -- - the Winner gets the "You're the winner" notice with the competition, the teacher's name and
 --   the winning chapter; a Finalist, the teacher and a visitor get none;
 -- - closing it works once, only for the Winner, and the notice never comes back;
--- - the public check shows the class, school and teacher, and never the pupil's name, real or pen
---   (story S1-E8-12 criterion 6, which wins over board G17's "first name and last initial");
+-- - the public check shows the class, school and teacher, and the pupil's pen name or @username,
+--   never a real name (CERT-1; Robert, 11 Dec 2026; board G17 V55: "Given to @lia.writes …");
 -- - a revoked certificate says when it was revoked; an unknown code says so.
 -- No table or policy is added (one column on an existing table, read only through these
 -- functions), so there is no new policy to test. Personas: adult_writer (…01, pen name
@@ -111,18 +111,20 @@ insert into kept select 'winner_code', code from public.certificates
   where user_id = '00000000-0000-4000-8000-000000000001' and class_name = 'Clasa 9B diplome';
 insert into kept select 'finalist_code', code from public.certificates
   where user_id = '00000000-0000-4000-8000-000000000005' and class_name = 'Clasa 9B diplome';
-select pg_temp.sign_in('00000000-0000-4000-8000-000000000005');
-select public.set_certificate_printed_name(
-  (select id from public.certificates where code = pg_temp.kept('finalist_code')), 'Ana Maria Popescu');
+create temporary table shown (persona text, name text) on commit drop;
+insert into shown select id::text, coalesce(nullif(btrim(pen_name), ''), '@' || handle) from public.profiles
+  where id in ('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000005');
+grant select on shown to anon, authenticated;
 
 select pg_temp.sign_out();
 select is(public.verify_certificate(pg_temp.kept('finalist_code')) ->> 'class_name', 'Clasa 9B diplome',
           'a visitor sees the class the certificate came from');
-select ok(public.verify_certificate(pg_temp.kept('finalist_code'))::text not like '%Popescu%'
-          and public.verify_certificate(pg_temp.kept('finalist_code'))::text not like '%Ana%',
-          'the printed real name never reaches a visitor, not even in part');
-select ok(public.verify_certificate(lower(pg_temp.kept('winner_code')))::text not like '%Lia Scrie%',
-          'the pen name doesn''t show either, and the case of the code doesn''t matter');
+select is(public.verify_certificate(pg_temp.kept('finalist_code')) ->> 'shown_name',
+          (select name from shown where persona = '00000000-0000-4000-8000-000000000005'),
+          'it was given to the pen name or @username, never a real name (CERT-1; board G17 V55)');
+select is(public.verify_certificate(lower(pg_temp.kept('winner_code'))) ->> 'shown_name',
+          (select name from shown where persona = '00000000-0000-4000-8000-000000000001'),
+          'the case of the code doesn''t matter');
 select is(public.verify_certificate(pg_temp.kept('winner_code')) ->> 'teacher_name', 'teacher',
           'the check says who signed it');
 

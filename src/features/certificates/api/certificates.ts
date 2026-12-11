@@ -1,13 +1,14 @@
 /**
- * Writing certificates: the student's own list and their printed name, the teacher's results list
- * for a class, the public check of a code and the staff revoke (bundle CLASSES, part e; story
- * S1-E8-12).
+ * Writing certificates: the student's own list, the teacher's results list for a class, the
+ * public check of a code and the staff revoke (bundle CLASSES, part e; story S1-E8-12). Since
+ * CERT-1 every certificate prints the pen name, or the @username without one; no real name is
+ * stored (Robert, 11 Dec 2026, 14:11 UTC).
  *
  * Who calls it: hooks/useCertificates.ts and hooks/useClassCertificates.ts. What it calls next:
- * my_certificates(), set_certificate_printed_name(), verify_certificate(), class_certificates(),
+ * my_certificates(), verify_certificate(), class_certificates(),
  * issue_class_certificates(), admin_certificate() and admin_revoke_certificate() in
  * supabase/migrations/…_classes_e_certificates.sql. The database checks every rule (only the
- * class's teacher signs, only the student sees their printed name); this file only reads the
+ * class's teacher signs, only the student reads their own certificates); this file only reads the
  * answers and turns refusals into CertificateError.
  */
 import type { Enums, Json } from '@/lib/database.types';
@@ -49,16 +50,13 @@ export interface MyCertificate {
   teacherName: string;
   signedAt: string;
   isRevoked: boolean;
-  /** The real name the student typed, or null: the sheet then prints the pen name. */
-  printedName: string | null;
+  /** The name the sheet prints: the pen name, or the @username without one (CERT-1). */
   penName: string;
-  /** When the printed name is deleted (30 days after the class is archived), or null. */
-  nameDeletedOn: string | null;
   /** Who signs first for the company (the settings table). */
   signatoryName: string;
   /**
-   * True for a certificate from a writing contest (S1-E11-15; CONTESTS-13b2c): no class, no
-   * teacher and never a real name, only the pen name (CLAUDE.md rule 5).
+   * True for a certificate from a writing contest (S1-E11-15; CONTESTS-13b2c): no class and no
+   * teacher.
    */
   isContest: boolean;
   /** The contest's name in both languages, so the sheet prints the one it is in; null for a class. */
@@ -70,8 +68,9 @@ export interface MyCertificate {
 }
 
 /**
- * What anyone sees when they check a code: what it says, the class, the school and who signed it
- * (BOOKS-8c, user story 8.17). Never the pupil's name, real or pen (S1-E8-12 criterion 6).
+ * What anyone sees when they check a code: what it says, who it was given to (pen name or
+ * @username), the class, the school and who signed it (BOOKS-8c, user story 8.17; CERT-1, board
+ * G17 V55). Never a real name.
  */
 export interface CertificateCheck {
   status: 'valid' | 'revoked' | 'retired' | 'unknown';
@@ -81,6 +80,8 @@ export interface CertificateCheck {
   signedAt: string | null;
   className: string | null;
   teacherName: string | null;
+  /** The pen name or @username it was given to; null for an unknown code. */
+  shownName: string | null;
   /** True for a writing contest's certificate: no class and no teacher. */
   isContest: boolean;
   /** When it was withdrawn, for a revoked certificate; null otherwise. */
@@ -98,8 +99,6 @@ export type CertificateFailure =
   | 'archived'
   | 'missing'
   | 'revoked'
-  | 'name_deleted'
-  | 'name_length'
   | 'reason'
   | 'look'
   | 'crest'
@@ -130,8 +129,6 @@ const failureForHint: Record<string, CertificateFailure> = {
   'certificate:empty': 'empty',
   'certificate:missing': 'missing',
   'certificate:revoked': 'revoked',
-  'certificate:name_deleted': 'name_deleted',
-  'certificate:name_length': 'name_length',
   'certificate:reason': 'reason',
   'certificate:look': 'look',
   'certificate:crest': 'crest',
@@ -234,9 +231,7 @@ export function myCertificateFrom(value: Json): MyCertificate {
     teacherName: String(row['teacher_name'] ?? ''),
     signedAt: String(row['signed_at']),
     isRevoked: row['is_revoked'] === true,
-    printedName: textOrNull(row['printed_name']),
     penName: String(row['pen_name'] ?? ''),
-    nameDeletedOn: textOrNull(row['name_deleted_on']),
     signatoryName: String(row['signatory_name'] ?? ''),
     isContest: row['is_contest'] === true,
     contestName: contestNameFrom(row['contest_name']),
@@ -259,26 +254,6 @@ export async function listMyCertificates(client: AppSupabaseClient): Promise<MyC
 }
 
 /**
- * Writes or clears the real name a class certificate prints.
- *
- * @param client - the Supabase client
- * @param request - the certificate's ID and the name ("" clears it)
- * @returns the name as saved, or null when cleared
- * @throws CertificateError when refused (missing, revoked, name_deleted, name_length)
- */
-export async function setPrintedName(
-  client: AppSupabaseClient,
-  request: { certificateId: string; printedName: string },
-): Promise<string | null> {
-  const { data, error } = await client.rpc('set_certificate_printed_name', {
-    certificate_id: request.certificateId,
-    printed_name: request.printedName,
-  });
-  if (error) throw certificateErrorFrom(error);
-  return textOrNull(objectOf(data)['printed_name']);
-}
-
-/**
  * Reads the answer of verify_certificate().
  *
  * @param value - the answer
@@ -296,6 +271,7 @@ export function certificateCheckFrom(value: Json): CertificateCheck {
     signedAt: textOrNull(row['signed_at']),
     className: textOrNull(row['class_name']),
     teacherName: textOrNull(row['teacher_name']),
+    shownName: textOrNull(row['shown_name']),
     isContest: row['is_contest'] === true,
     revokedAt: textOrNull(row['revoked_at']),
   };

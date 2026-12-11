@@ -1,6 +1,6 @@
 /**
  * Tests for writing certificates on the screen side (bundle CLASSES, part e; story S1-E8-12):
- * reading the student's list, saving the printed name, the public check and the teacher's and
+ * reading the student's list (pen name or @username only, CERT-1), the public check and the teacher's and
  * staff's calls. Supabase is a small fake here; the database rules are in
  * supabase/tests/database/236-certificates.test.sql.
  */
@@ -14,7 +14,6 @@ import {
   certificateCheckFrom,
   certificateErrorFrom,
   listMyCertificates,
-  setPrintedName,
   verifyCertificate,
 } from './certificates';
 import {
@@ -46,9 +45,7 @@ const ownRow = {
   teacher_name: 'Doamna Ionescu',
   signed_at: '2027-06-01T09:00:00Z',
   is_revoked: false,
-  printed_name: null,
   pen_name: 'Ana Scrie',
-  name_deleted_on: null,
   signatory_name: 'The signatory',
 };
 
@@ -67,11 +64,11 @@ describe('certificateErrorFrom', () => {
 });
 
 describe('the student’s certificates', () => {
-  it('a certificate without a typed name keeps the pen name for printing', async () => {
+  it('a certificate prints the pen name, and carries no real name (CERT-1)', async () => {
     const { client } = fakeClient({ data: [ownRow] });
     const [certificate] = await listMyCertificates(client);
-    expect(certificate?.printedName).toBeNull();
     expect(certificate?.penName).toBe('Ana Scrie');
+    expect(Object.keys(certificate ?? {})).not.toContain('printedName');
     expect(certificate?.result).toBe('winner');
   });
 
@@ -100,24 +97,6 @@ describe('the student’s certificates', () => {
     });
     expect(certificate?.schoolName).toBeNull();
   });
-
-  it('saving a name sends only the certificate and the name', async () => {
-    const { client, rpc } = fakeClient({ data: { printed_name: 'Ana Popescu' } });
-    await expect(
-      setPrintedName(client, { certificateId: 'c1', printedName: 'Ana Popescu' }),
-    ).resolves.toBe('Ana Popescu');
-    expect(rpc).toHaveBeenCalledWith('set_certificate_printed_name', {
-      certificate_id: 'c1',
-      printed_name: 'Ana Popescu',
-    });
-  });
-
-  it('a name typed after the 30 days is refused in plain words', async () => {
-    const { client } = fakeClient({ error: { hint: 'certificate:name_deleted' } });
-    await expect(
-      setPrintedName(client, { certificateId: 'c1', printedName: 'Ana' }),
-    ).rejects.toMatchObject({ failure: 'name_deleted' });
-  });
 });
 
 describe('the public check', () => {
@@ -142,6 +121,11 @@ describe('the public check', () => {
       isContest: false,
     });
     expect(Object.keys(check)).not.toContain('givenTo');
+  });
+
+  it('a valid code names the pupil only by pen name or @username (CERT-1)', () => {
+    const check = certificateCheckFrom({ status: 'valid', shown_name: '@ana', result: 'winner' });
+    expect(check.shownName).toBe('@ana');
   });
 
   it('a revoked code says when it was revoked', () => {

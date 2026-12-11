@@ -314,9 +314,9 @@ describe('the notification email worker', () => {
     const [email] = await sendOnce([
       claimed({ delivery: 'required', unsubscribe_key: null, items: [archived] }),
     ]);
-    expect(email?.subject).toBe('Your class space is archived: keep copies of its certificates');
+    expect(email?.subject).toBe('Class space archived: the certificates stay');
     expect(email?.text).toContain('“Clasa a VII-a” is archived');
-    expect(email?.text).toContain('within 30 days');
+    expect(email?.text).toContain('can still be exported with real names');
     expect(email?.headers).toBeUndefined();
   });
 

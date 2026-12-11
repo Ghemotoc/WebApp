@@ -20,8 +20,8 @@
     "code": "cod {{code}}",
     "howTitle": "Cum funcționează diplomele",
     "howGiven": "Profesorii și concursurile {{productName}} le dau pentru programele și concursurile la care participi.",
-    "howPrint": "Deschide una ca să alegi numele tipărit și limba, apoi tipărește-o sau salveaz-o ca PDF.",
-    "howName": "Se tipărește numele de autor, dacă nu se adaugă un nume real; doar elevul și profesorul îl văd."
+    "howPrint": "Deschide una ca să alegi limba, apoi tipărește-o sau salveaz-o ca PDF.",
+    "howName": "Se tipărește pseudonimul sau, fără el, @numele de utilizator."
   },
   "page": {
     "documentTitle": "Diplomă: {{programme}}",
@@ -37,31 +37,8 @@
   "name": {
     "title": "Nume și limbă",
     "label": "Numele tipărit",
-    "hint": "Se tipărește pseudonimul, dacă nu adaugi un nume real. Numele real se păstrează doar cu această diplomă de clasă, niciodată pe profil.",
-    "save": "Salvează",
-    "saved": "Salvat.",
-    "deletesOn": "Numele se șterge pe {{date}}. Salvează o copie până atunci.",
-    "deleted": "Clasa a fost arhivată acum mai bine de 30 de zile, așa că numele a fost șters. Diploma are acum pseudonimul.",
-    "failures": {
-      "name_length": "Scrie numele în cel mult 80 de caractere.",
-      "name_deleted": "Numele de pe diplome se șterg la 30 de zile după arhivarea clasei.",
-      "revoked": "Această diplomă a fost retrasă.",
-      "missing": "Nu am găsit această diplomă.",
-      "not_allowed": "Conectează-te ca să schimbi diploma.",
-      "unreachable": "Nu am putut salva numele. Încearcă din nou.",
-      "teacher_only": "Nu am putut salva numele. Încearcă din nou.",
-      "not_member": "Nu am putut salva numele. Încearcă din nou.",
-      "result": "Nu am putut salva numele. Încearcă din nou.",
-      "programme": "Nu am putut salva numele. Încearcă din nou.",
-      "empty": "Nu am putut salva numele. Încearcă din nou.",
-      "archived": "Nu am putut salva numele. Încearcă din nou.",
-      "reason": "Nu am putut salva numele. Încearcă din nou.",
-      "look": "Nu am putut salva numele. Încearcă din nou.",
-      "crest": "Nu am putut salva numele. Încearcă din nou.",
-      "no_winners": "Nu am putut salva numele. Încearcă din nou.",
-      "readers_choice": "Nu am putut salva numele. Încearcă din nou.",
-      "competition_result": "Nu am putut salva numele. Încearcă din nou."
-    }
+    "rule": "Se tipărește pseudonimul sau, fără el, @numele de utilizator.",
+    "change": "Schimbă pseudonimul"
   },
   "sheet": {
     "label": "Diplomă",
@@ -98,14 +75,17 @@
     "givenInContest": "Acordată într-un concurs de scris {{productName}}.",
     "signedByTeacher": "Semnată de {{teacher}}, care conduce clasa, pe {{date}}.",
     "signedByProduct": "Semnată de {{productName}} pe {{date}}.",
-    "nameNote": "Numele elevului nu apare aici, pentru a-i proteja pe elevi.",
+    "nameNote": "Aici apare doar pseudonimul sau @numele de utilizator, ca să protejăm elevii.",
     "revokedOn": "Diploma a fost retrasă pe {{date}}, așa că nu mai este valabilă.",
     "cardTitle": "Verifică un cod",
     "codeHint": "Majusculele și cratimele nu contează.",
     "notePrivateTitle": "Elevii rămân privați",
-    "notePrivate": "Aici nu apare numele niciunui elev.",
+    "notePrivate": "Apare doar un pseudonim sau un @nume de utilizator.",
     "noteAccountTitle": "Fără cont",
-    "noteAccount": "Oricine poate verifica un cod."
+    "noteAccount": "Oricine poate verifica un cod.",
+    "givenToSchool": "Acordată lui {{name}}, în {{className}}, {{school}}.",
+    "givenToClass": "Acordată lui {{name}}, în {{className}}.",
+    "givenToContest": "Acordată lui {{name}} într-un concurs de scris {{productName}}."
   },
   "class": {
     "documentTitle": "Diplome: {{name}}",
@@ -137,8 +117,6 @@
       "archived": "Clasa este arhivată, așa că nu mai emite diplome.",
       "missing": "Nu am găsit această clasă.",
       "revoked": "Această diplomă a fost retrasă.",
-      "name_deleted": "Nu am putut semna diplomele. Încearcă din nou.",
-      "name_length": "Nu am putut semna diplomele. Încearcă din nou.",
       "reason": "Nu am putut semna diplomele. Încearcă din nou.",
       "unreachable": "Nu am putut semna diplomele. Încearcă din nou.",
       "look": "Alege o culoare și un model din listă.",
@@ -157,7 +135,16 @@
     "competitionNote": "Apar doar elevii care au participat, cu rezultatele publicate; aici nu se pot schimba. Verifică lista, apoi semnează.",
     "toSignLabel": "Diplome de semnat",
     "secondCertificate": "a doua diplomă",
-    "code": "cod {{code}}"
+    "code": "cod {{code}}",
+    "export": {
+      "title": "Exportă cu numele reale",
+      "intro": "Pentru tipărit la școală. Scrie numele aici; ajung doar în PDF-uri și {{productName}} nu le salvează niciodată.",
+      "realNameFor": "Numele real al lui {{handle}}",
+      "placeholder": "Prenume și nume",
+      "button": "Exportă PDF-urile",
+      "ruleName": "Diplomele elevilor au pseudonimul sau, fără el, @numele de utilizator.",
+      "ruleExport": "Doar profesorul le poate exporta cu numele reale, scrise la export și nesalvate niciodată."
+    }
   },
   "settingsCard": {
     "title": "Diplome",

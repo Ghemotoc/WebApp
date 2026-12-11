@@ -4,14 +4,15 @@
 --   name that isn't a student of the class are refused; every student named gets a certificate
 --   with a unique code and a notification (criteria 1 and 5);
 -- - approving again changes only a changed result;
--- - the teacher sees the class's certificates without printed names; the table's own policy lets
---   a student read only their own rows (allowed and denied);
--- - the student types and clears their real name, only on their own certificate (criterion 2);
--- - anyone checks a code and sees valid, revoked or "no longer available", never a name
---   (criteria 6 to 8);
+-- - the teacher sees the class's certificates with each pupil's pen name or @username, never a
+--   real name; the table's own policy lets a student read only their own rows (allowed and denied);
+-- - a certificate prints the pen name, or the @username without one, and no real name can be
+--   stored (CERT-1; Robert, 11 Dec 2026, 14:11 UTC);
+-- - anyone checks a code and sees valid, revoked or "no longer available", with the pen name or
+--   @username, never a real name (criteria 6 to 8; board G17 V55);
 -- - staff with Schools access revoke a certificate, logged; support staff can't (criterion 7);
--- - archiving the class tells the teacher in the app and by email; the printed names are deleted
---   30 days later by the retention job (criterion 3).
+-- - archiving the class tells the teacher in the app and by email; the certificates stay, and
+--   there is no printed name left to purge (criterion 3; CERT-1).
 -- Personas: adult_writer (…01), pending_check (…05), teacher (…07), moderator (…10, with the
 -- Schools permission), support (…11). Rolled back.
 begin;
@@ -106,7 +107,9 @@ select is((select count(*)::integer from public.space_moderation_log where actio
 
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000007');
 select is(jsonb_array_length(public.class_certificates('clasa-a-vii-a')), 2, 'the teacher sees the class''s certificates');
-select ok(not (public.class_certificates('clasa-a-vii-a') -> 0 ? 'printed_name'), 'but never a printed name');
+select ok(public.class_certificates('clasa-a-vii-a') -> 0 ? 'shown_name'
+          and not (public.class_certificates('clasa-a-vii-a') -> 0 ? 'printed_name'),
+  'with each pupil''s pen name or @username, never a printed name');
 select is((select count(*)::integer from public.certificates), 0, 'denied: certificates_select_own: the teacher can''t read the rows directly');
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000005');
 select is((select count(*)::integer from public.certificates), 1, 'allowed: certificates_select_own: a student reads their own certificate');
@@ -115,17 +118,20 @@ select is(pg_temp.hint_of($$select public.class_certificates('clasa-a-vii-a')$$)
 select pg_temp.sign_out();
 select throws_ok($$select count(*) from public.certificates$$, '42501', null, 'a visitor can''t read the table at all');
 
-/* ---------- 3. The student's printed name ---------- */
+/* ---------- 3. The name a certificate prints (CERT-1) ---------- */
 
+select pg_temp.as_postgres();
+create temporary table shown (name text) on commit drop;
+insert into shown select coalesce(nullif(btrim(pen_name), ''), '@' || handle) from public.profiles
+  where id = '00000000-0000-4000-8000-000000000005';
+grant select on shown to authenticated, anon;
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000005');
 select is(jsonb_array_length(public.my_certificates()), 1, 'the student sees it under My certificates');
-select is(public.my_certificates() -> 0 ->> 'printed_name', null, 'with no real name until they type one');
-select is(public.set_certificate_printed_name((select value::uuid from kept where name = 'own_id'), '  Ana   Popescu ') ->> 'printed_name',
-  'Ana Popescu', 'the student types their real name');
-select is(pg_temp.hint_of(format($$select public.set_certificate_printed_name(%L, repeat('a', 81))$$, (select value from kept where name = 'own_id'))),
-  'certificate:name_length', 'a name stays short');
-select is(pg_temp.hint_of(format($$select public.set_certificate_printed_name(%L, 'Altcineva')$$, (select value from kept where name = 'other_id'))),
-  'certificate:missing', 'nobody names someone else''s certificate');
+select is(public.my_certificates() -> 0 ->> 'pen_name', (select name from shown),
+  'it prints the pen name, or the @username without one');
+select ok(not (public.my_certificates() -> 0 ? 'printed_name'), 'and carries no real name');
+select hasnt_function('public', 'set_certificate_printed_name', 'nobody can store a real name on a certificate any more');
+select hasnt_column('public', 'certificates', 'printed_name', 'the certificates table has no place for one');
 
 /* ---------- 4. Anyone checks a code ---------- */
 
@@ -133,8 +139,8 @@ select pg_temp.sign_out();
 select is(public.verify_certificate((select value from kept where name = 'code')) ->> 'status', 'valid', 'a visitor checks a code');
 select is(public.verify_certificate(lower(' ' || (select value from kept where name = 'code'))) ->> 'result', 'winner',
   'in any case and with spaces, and sees the result');
-select ok(public.verify_certificate((select value from kept where name = 'code'))::text not like '%Popescu%',
-  'never the student''s name');
+select is(public.verify_certificate((select value from kept where name = 'code')) ->> 'shown_name', (select name from shown),
+  'and the pen name or @username it was given to, never a real name');
 select is(public.verify_certificate('CL99-AAAA-AA') ->> 'status', 'unknown', 'a made-up code is unknown');
 
 /* ---------- 5. Staff revoke ---------- */
@@ -153,10 +159,8 @@ select is(public.verify_certificate((select value from kept where name = 'code')
 select pg_temp.as_postgres();
 select is((select count(*)::integer from public.audit_log where action = 'certificate.revoked'), 1, 'revoking is in the audit log');
 
-/* ---------- 6. Archiving and the 30 days ---------- */
+/* ---------- 6. Archiving: the certificates stay ---------- */
 
-select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
-select public.set_certificate_printed_name((select value::uuid from kept where name = 'other_id'), 'Ion Ionescu');
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000007');
 select public.archive_class_space('clasa-a-vii-a');
 select is(pg_temp.hint_of($$select public.issue_class_certificates('clasa-a-vii-a', 'Cercul 2028', '[{"handle": "pending_check", "result": "winner"}]')$$),
@@ -168,9 +172,9 @@ select is((select count(*)::integer from public.email_outbox where user_id = '00
            and delivery = 'required'), 1, 'and by email, which can''t be switched off');
 
 update public.spaces set archived_at = now() - interval '31 days' where slug = 'clasa-a-vii-a';
-select is(public.purge_class_certificate_names(), 2, '30 days after archiving the retention job deletes the printed names');
-select is((select printed_name from public.certificates where id = (select value::uuid from kept where name = 'other_id')), null,
-  'it is gone');
+select hasnt_function('public', 'purge_class_certificate_names', 'there is no printed name left to purge after archiving');
+select is((select count(*)::integer from public.certificates where id in (select value::uuid from kept where name in ('own_id', 'other_id'))), 2,
+  '31 days after archiving the certificates stay');
 
 /* ---------- 7. Deleted with the account ---------- */
 
