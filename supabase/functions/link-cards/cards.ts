@@ -266,9 +266,15 @@ export interface CardWords {
 export interface CardBrand {
   /** The product name, from the BRAND_NAME secret. */
   name: string;
-  /** The logo for light cards and for dark ones, as data: addresses. */
+  /** The logo for light cards and for dark ones, as data: addresses (the site card's wordmark). */
   logo: string;
   logoOnDark: string;
+  /**
+   * The quiet cat alone, the brand mark at a card's bottom right, for light cards and dark ones
+   * (canvas Version 46, Robert, 11 Dec 2026), as data: addresses.
+   */
+  mark: string;
+  markOnDark: string;
 }
 
 /** One box or picture of a drawing, in the shape satori reads. */
@@ -429,18 +435,18 @@ export function coverTitleSize(title: string, coverWidth: number): number {
 }
 
 /**
- * The title's size beside the cover: the board's 76 px (canvas Version 45), smaller for longer titles so the whole
+ * The title's size beside the cover: the board's 84 px (canvas Version 46), smaller for longer titles so the whole
  * title fits the 676 px column (it is never cut).
  *
  * @param title - the story's title
  * @returns { fontSize, lineHeight } in pixels
  */
 export function cardTitleSize(title: string): { fontSize: number; lineHeight: number } {
-  // Canvas Version 45 (Robert, 11 Dec 2026): bigger words, so a card shown small still reads.
-  if (title.length <= 24) return { fontSize: 76, lineHeight: 82 };
-  if (title.length <= 48) return { fontSize: 64, lineHeight: 72 };
-  if (title.length <= 80) return { fontSize: 50, lineHeight: 58 };
-  return { fontSize: 40, lineHeight: 48 };
+  // Canvas Version 46 (Robert, 11 Dec 2026): bigger words, so a card shown small still reads.
+  if (title.length <= 24) return { fontSize: 84, lineHeight: 90 };
+  if (title.length <= 48) return { fontSize: 72, lineHeight: 78 };
+  if (title.length <= 80) return { fontSize: 48, lineHeight: 54 };
+  return { fontSize: 40, lineHeight: 46 };
 }
 
 /**

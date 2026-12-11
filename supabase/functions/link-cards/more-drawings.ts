@@ -77,14 +77,14 @@ export function chapterPlace(details: ChapterCardDetails, cardWords: CardWords):
 }
 
 /**
- * The big title's size on a chapter card: the board's 92 px for a short title (.lp-t.xl), the
+ * The big title's size on a chapter card: the board's 100 px for a short title (.lp-t.xl), the
  * story card's sizes for longer ones.
  *
  * @param title - the chapter's title
  * @returns the title box
  */
 function chapterTitle(title: string): CardNode {
-  const { fontSize, lineHeight } = title.length <= 16 ? { fontSize: 92, lineHeight: 96 } : cardTitleSize(title);
+  const { fontSize, lineHeight } = title.length <= 16 ? { fontSize: 100, lineHeight: 104 } : cardTitleSize(title);
   return words(
     { fontFamily: READING_FONT, fontWeight: 600, fontSize, lineHeight: `${lineHeight}px`, letterSpacing: -0.02 * fontSize },
     title,
@@ -92,13 +92,13 @@ function chapterTitle(title: string): CardNode {
 }
 
 /**
- * A thread's title, a size down from a page's (board .lp-t.m, 64 px), smaller when long.
+ * A thread's title, a size down from a page's (board .lp-t.m, 72 px), smaller when long.
  *
  * @param title - the thread's title
  * @returns the title box
  */
 function threadTitle(title: string): CardNode {
-  const { fontSize, lineHeight } = title.length <= 48 ? { fontSize: 64, lineHeight: 72 } : cardTitleSize(title);
+  const { fontSize, lineHeight } = title.length <= 48 ? { fontSize: 72, lineHeight: 78 } : cardTitleSize(title);
   return words(
     { fontFamily: READING_FONT, fontWeight: 600, fontSize, lineHeight: `${lineHeight}px`, letterSpacing: -0.02 * fontSize },
     title,
@@ -132,7 +132,7 @@ export function chapterCard(details: ChapterCardDetails, cardWords: CardWords, b
   const place = chapterPlace(details, cardWords);
   const top: CardNode[] = details.title === null ? [chapterTitle(place)] : [kicker(place), chapterTitle(details.title)];
   const storyLine = fillIn(cardWords.card.storyBy, { story: details.story_title, writer: details.writer });
-  top.push(words({ fontWeight: 600, fontSize: 30, lineHeight: '38px' }, storyLine));
+  top.push(words({ fontWeight: 600, fontSize: 34, lineHeight: '42px' }, storyLine));
   const { minutes_one: one, minutes_few: few, minutes_other: other } = cardWords.card;
   const facts = [countPhrase(details.language, { one, few, other }, details.minutes)];
   if (details.genre !== null && details.genre !== '') facts.push(details.genre);

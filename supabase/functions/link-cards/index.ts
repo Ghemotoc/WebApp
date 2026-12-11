@@ -108,8 +108,19 @@ async function cardBrand(): Promise<CardBrand | null> {
   const name = (Deno.env.get('BRAND_NAME') ?? '').trim();
   if (name === '') return null;
   const toDataAddress = (bytes: Uint8Array) => `data:image/svg+xml;base64,${btoa(String.fromCharCode(...bytes))}`;
-  const [light, dark] = await Promise.all([readOwnFile('brand/emblem-light.svg'), readOwnFile('brand/emblem-dark.svg')]);
-  return { name, logo: toDataAddress(light), logoOnDark: toDataAddress(dark) };
+  const [light, dark, mark, markOnDark] = await Promise.all([
+    readOwnFile('brand/emblem-light.svg'),
+    readOwnFile('brand/emblem-dark.svg'),
+    readOwnFile('brand/cat-revolver.svg'),
+    readOwnFile('brand/cat-cream.svg'),
+  ]);
+  return {
+    name,
+    logo: toDataAddress(light),
+    logoOnDark: toDataAddress(dark),
+    mark: toDataAddress(mark),
+    markOnDark: toDataAddress(markOnDark),
+  };
 }
 
 /**

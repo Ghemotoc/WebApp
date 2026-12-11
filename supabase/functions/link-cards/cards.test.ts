@@ -29,7 +29,7 @@ import { cutAtWord } from './card-parts';
 import { cardAltText, cardTreeFor } from './drawings';
 
 /** A stand-in brand: tests never type the product's real name (CLAUDE.md, names are settings). */
-const brand: CardBrand = { name: 'Example', logo: 'data:image/svg+xml;base64,AA==', logoOnDark: 'data:image/svg+xml;base64,AB==' };
+const brand: CardBrand = { name: 'Example', logo: 'data:image/svg+xml;base64,AA==', logoOnDark: 'data:image/svg+xml;base64,AB==', mark: 'data:image/svg+xml;base64,AC==', markOnDark: 'data:image/svg+xml;base64,AD==' };
 const english: CardWords = englishWords;
 const romanian: CardWords = romanianWords;
 
@@ -89,7 +89,7 @@ describe('the story card (board P02)', () => {
   it('shows the category, genre and status chips, the title, the writer, the blurb and the chapters', () => {
     const texts = textsOf(cardTreeFor(story(), english, brand));
     expect(texts).toEqual(
-      expect.arrayContaining(['Fiction', 'Fantasy', 'Ongoing', 'The Lantern Keeper', 'Mara Ilie', '15 chapters', 'Example']),
+      expect.arrayContaining(['Fiction', 'Fantasy', 'Ongoing', 'The Lantern Keeper', 'Mara Ilie', '15 chapters']),
     );
     expect(texts.join(' ')).toContain('last lantern');
   });
@@ -138,9 +138,11 @@ describe('the story card (board P02)', () => {
     expect(card.props.style?.background).toBe(cardColours.lilac);
   });
 
-  it('carries the brand’s logo and name, never a typed product name', () => {
-    const pictures = nodesOf(cardTreeFor(story(), english, brand)).filter((node) => node.type === 'img');
-    expect(pictures.map((picture) => picture.props.src)).toEqual([brand.logo]);
+  it('carries the quiet cat alone as its brand mark, never a typed product name (Version 46)', () => {
+    const card = cardTreeFor(story(), english, brand);
+    const pictures = nodesOf(card).filter((node) => node.type === 'img');
+    expect(pictures.map((picture) => picture.props.src)).toEqual([brand.mark]);
+    expect(textsOf(card)).not.toContain('Example');
   });
 
   it('writes the chapter count in Romanian plural forms', () => {
@@ -165,7 +167,7 @@ describe('the classic card (board P03)', () => {
     expect(texts).toContain('Ioan Slavici · 1881');
     expect(texts).toContain('Public domain');
     const pictures = nodesOf(card).filter((node) => node.type === 'img');
-    expect(pictures.map((picture) => picture.props.src)).toEqual([brand.logoOnDark]);
+    expect(pictures.map((picture) => picture.props.src)).toEqual([brand.markOnDark]);
   });
 });
 
@@ -228,9 +230,9 @@ describe('title sizes (DoD: a title is never cut)', () => {
   });
 
   it('steps the card title down for longer titles', () => {
-    expect(cardTitleSize('Short').fontSize).toBe(76);
-    expect(cardTitleSize('A'.repeat(40)).fontSize).toBe(64);
-    expect(cardTitleSize('A'.repeat(70)).fontSize).toBe(50);
+    expect(cardTitleSize('Short').fontSize).toBe(84);
+    expect(cardTitleSize('A'.repeat(40)).fontSize).toBe(72);
+    expect(cardTitleSize('A'.repeat(70)).fontSize).toBe(48);
     expect(cardTitleSize('A'.repeat(120)).fontSize).toBe(40);
   });
 });
