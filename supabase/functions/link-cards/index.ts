@@ -17,8 +17,9 @@
  *    (the same key). Until both are set the job does nothing and pages keep the colour square.
  * Supabase gives every Edge Function SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.
  *
- * Fonts: Inter 400 and 600, Literata 600 and Funnel Display 700 as WOFF files in fonts/ (the
- * drawing library reads TTF, OTF and WOFF, not WOFF2), from Fontsource, SIL Open Font Licence
+ * Fonts: Inter 400 and 600, Literata 600 and Funnel Display 700 as WOFF files in fonts/, one a
+ * weight with every letter set merged in (the drawing library reads TTF, OTF and WOFF, not
+ * WOFF2; scripts/link-cards/merge-card-fonts.py), from Fontsource, SIL Open Font Licence
  * (fonts/OFL-*.txt). The logo is the site's emblem (public/brand), copied to brand/.
  */
 // @ts-expect-error Deno resolves npm: imports; the repository's type check (Node) can't.
@@ -49,19 +50,24 @@ interface CardFont {
   style: 'normal';
 }
 
-/** The font files: family, file prefix and weight; each in every letter set it has. */
-const fontFiles: Array<{ name: string; prefix: string; weight: 400 | 600 | 700; sets: string[] }> = [
-  { name: 'Inter', prefix: 'inter', weight: 400, sets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext', 'greek', 'greek-ext', 'vietnamese'] },
-  { name: 'Inter', prefix: 'inter', weight: 600, sets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext', 'greek', 'greek-ext', 'vietnamese'] },
-  { name: 'Literata', prefix: 'literata', weight: 600, sets: ['latin', 'latin-ext', 'cyrillic', 'cyrillic-ext', 'greek', 'greek-ext', 'vietnamese'] },
-  { name: 'Funnel Display', prefix: 'funnel-display', weight: 700, sets: ['latin', 'latin-ext'] },
+/**
+ * The font files: family, file prefix and weight. Each is ONE file holding every letter set
+ * (latin, latin-ext, cyrillic, greek, vietnamese; Funnel Display latin only), merged by
+ * scripts/link-cards/merge-card-fonts.py: given separate letter-set files the drawing library
+ * fell back between them letter by letter, drawing Ă in the wrong weight and Ț as a box.
+ */
+const fontFiles: Array<{ name: string; prefix: string; weight: 400 | 600 | 700 }> = [
+  { name: 'Inter', prefix: 'inter', weight: 400 },
+  { name: 'Inter', prefix: 'inter', weight: 600 },
+  { name: 'Literata', prefix: 'literata', weight: 600 },
+  { name: 'Funnel Display', prefix: 'funnel-display', weight: 700 },
 ];
 
 /**
  * Reads one static file of this function. Deployed functions find them beside this file; the
  * plain relative path is the fallback some runtimes use.
  *
- * @param relativePath - the path inside this folder, such as "fonts/inter-latin-400-normal.woff"
+ * @param relativePath - the path inside this folder, such as "fonts/inter-400.woff"
  * @returns the bytes
  */
 async function readOwnFile(relativePath: string): Promise<Uint8Array> {
@@ -82,13 +88,11 @@ let loadedFonts: Promise<CardFont[]> | null = null;
  */
 function cardFonts(): Promise<CardFont[]> {
   if (loadedFonts === null) {
-    const reads = fontFiles.flatMap((family) =>
-      family.sets.map(async (set): Promise<CardFont> => {
-        const bytes = await readOwnFile(`fonts/${family.prefix}-${set}-${family.weight}-normal.woff`);
-        const data = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
-        return { name: family.name, data, weight: family.weight, style: 'normal' };
-      }),
-    );
+    const reads = fontFiles.map(async (family): Promise<CardFont> => {
+      const bytes = await readOwnFile(`fonts/${family.prefix}-${family.weight}.woff`);
+      const data = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+      return { name: family.name, data, weight: family.weight, style: 'normal' };
+    });
     loadedFonts = Promise.all(reads);
   }
   return loadedFonts;
