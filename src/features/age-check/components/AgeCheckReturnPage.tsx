@@ -22,6 +22,7 @@ import { useSession } from '@/features/auth/hooks/useSession';
 import type { MyAgeCheck } from '../api/ageCheck';
 import { useMyAgeCheck } from '../hooks/useMyAgeCheck';
 import { returnOutcome } from '../lib/returnOutcome';
+import { useAgeProofTranslation } from '../registerAgeProofTranslations';
 
 import { AgeCheckResultSummary } from './AgeCheckResultSummary';
 import { ManualCheckPanel } from './ManualCheckPanel';
@@ -44,6 +45,29 @@ function Message({ heading, body }: { heading: string; body: string }) {
       <h2 className="m-0 type-title text-ink-heading">{heading}</h2>
       <p className="m-0 type-body text-ink-muted">{body}</p>
     </div>
+  );
+}
+
+/**
+ * A failed check: "Age not confirmed" with Send proof when proof may be sent (DIDIT-1b, board H10b:
+ * the face and the date of birth didn't match, so one document settles it), else try again and
+ * the manual check.
+ *
+ * @returns the message block
+ */
+function FailedMessage({ check }: { check: MyAgeCheck }) {
+  const { t } = useTranslation('account');
+  if (check.proof?.canSend === true) return <NoMatchMessage check={check} />;
+  return (
+    <>
+      <Message
+        heading={t('ageCheck.return.failedHeading')}
+        body={t('ageCheck.return.failedBody')}
+      />
+      {check.canStart ? <StartAgeCheckButton label={t('ageCheck.return.tryAgain')} /> : null}
+      {/* Still not working: a manual check (part 08b, criterion 7). */}
+      <ManualCheckPanel check={check} />
+    </>
   );
 }
 
@@ -71,21 +95,7 @@ function ReturnMessage(props: { check: MyAgeCheck; wasCancelled: boolean; hasWai
   if (outcome === 'adult' || outcome === 'teen' || outcome === 'teen_with_adult_year') {
     return <PassedMessage check={props.check} offerDocument={outcome === 'teen_with_adult_year'} />;
   }
-  if (outcome === 'failed') {
-    return (
-      <>
-        <Message
-          heading={t('ageCheck.return.failedHeading')}
-          body={t('ageCheck.return.failedBody')}
-        />
-        {props.check.canStart ? (
-          <StartAgeCheckButton label={t('ageCheck.return.tryAgain')} />
-        ) : null}
-        {/* Still not working: a manual check (part 08b, criterion 7). */}
-        <ManualCheckPanel check={props.check} />
-      </>
-    );
-  }
+  if (outcome === 'failed') return <FailedMessage check={props.check} />;
   const stopped = outcome === 'cancelled' ? 'cancelled' : 'notFinished';
   return (
     <>
@@ -94,6 +104,27 @@ function ReturnMessage(props: { check: MyAgeCheck; wasCancelled: boolean; hasWai
         body={t(`ageCheck.return.${stopped}Body`)}
       />
       <StartAgeCheckButton label={t('ageCheck.return.startAgain')} />
+    </>
+  );
+}
+
+/**
+ * "Age not confirmed" (board H10b): what happened in one line, without the estimate, then the
+ * proof panel (Send proof, or "Proof received" once sent).
+ *
+ * @returns the block
+ */
+function NoMatchMessage({ check }: { check: MyAgeCheck }) {
+  const { t } = useAgeProofTranslation();
+  return (
+    <>
+      <div className="flex flex-col gap-2">
+        <h2 className="m-0 type-title text-ink-heading">{t('needed.heading')}</h2>
+        {check.method === 'facial_estimation' ? (
+          <p className="m-0 type-body text-ink-muted">{t('needed.result')}</p>
+        ) : null}
+      </div>
+      <ManualCheckPanel check={check} />
     </>
   );
 }

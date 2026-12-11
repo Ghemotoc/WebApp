@@ -9,6 +9,8 @@
  * - a refused request: the reason staff gave;
  * - when one may be asked: the line and the button (request_manual_age_check()).
  * A passed manual check needs nothing here: the page shows the result like any other.
+ * While proof of age may be sent (DIDIT-1b), ProofNeededPanel takes the panel's place: Send
+ * proof, "Proof received" or the refusal with "Send another document".
  */
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
@@ -19,6 +21,8 @@ import { requireClient } from '@/features/account/hooks/useMyNames';
 import { useSession } from '@/features/auth/hooks/useSession';
 
 import { myAgeCheckQueryKey, requestManualAgeCheck, type MyAgeCheck } from '../api/ageCheck';
+
+import { ProofNeededPanel } from './ProofNeededPanel';
 
 /**
  * The button and its line, for someone who may ask.
@@ -62,6 +66,8 @@ function AskForManualCheck() {
 export function ManualCheckPanel({ check }: { check: MyAgeCheck }) {
   const { t } = useTranslation('account');
   const manual = check.manualCheck;
+  // Proof of age (DIDIT-1b): one document settles an open or refused check.
+  if (check.proof?.canSend === true) return <ProofNeededPanel check={check} />;
   if (manual?.status === 'open') {
     return (
       <Notice tone="info" title={t('ageCheck.manual.openTitle')}>

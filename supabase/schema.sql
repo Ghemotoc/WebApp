@@ -1477,6 +1477,8 @@ CREATE OR REPLACE FUNCTION "public"."account_deletion_rules"() RETURNS TABLE("ta
     ('account_last_used', 'delete', 1, null),
     ('age_check_attempts', 'delete', 1, null),
     ('age_check_sessions', 'delete', 1, null),
+    ('age_proof_files', 'delete', 1, 'the files themselves leave Storage through the sweep (storage_files_to_sweep())'),
+    ('age_proof_guardian_links', 'delete', 1, null),
     ('appeals', 'kept', 0, 'a moderation record, kept as long as its statement of reasons and case (docs/retention.md)'),
     ('blocks', 'own_step', 0, 'deleted both ways: who the person blocked and who blocked them'),
     ('canva_connections', 'delete', 1, null),
@@ -5890,8 +5892,9 @@ declare
   before_result public.age_check_result;
   after_result public.age_check_result;
   clean_reason text := btrim(coalesce(reason, ''));
+  deleted_on timestamptz;
 begin
-  -- Step 1: who may decide, and a decision with a reason (canvas 2.3).
+  -- Step 1: who may decide, and a decision with a reason (canvas 2.3, board S12).
   if not public.staff_may('users', 'act') then
     raise exception 'Only staff who handle accounts may decide manual age checks.'
       using errcode = 'insufficient_privilege', hint = 'not_allowed';
@@ -5903,17 +5906,28 @@ begin
     raise exception 'Write a reason (up to 1,000 characters).'
       using errcode = 'check_violation', hint = 'reason_needed';
   end if;
-  -- Step 2: the request must still be open.
+  -- Step 2: the request must still be open, and its proof files already deleted.
   select * into request from public.manual_age_checks
   where manual_age_checks.id = request_id and manual_age_checks.status = 'open'
   for update;
   if not found then
     raise exception 'This manual check is already decided.' using errcode = 'check_violation', hint = 'not_open';
   end if;
-  -- Step 3: the decision on the request, and the result on the profile.
+  if exists (select 1 from public.age_proof_files
+             join storage.objects on objects.bucket_id = 'age-proofs' and objects.name = age_proof_files.object_name
+             where age_proof_files.manual_age_check_id = request.id) then
+    raise exception 'Delete the proof first.' using errcode = 'check_violation', hint = 'proof_not_deleted';
+  end if;
+  -- Step 3: the decision on the request, and the proof's rows go with their deletion date.
+  deleted_on := case when request.proof_sent_at is null then null
+                     else coalesce(request.proof_deleted_at, now()) end;
+  perform public.drop_waiting_proof_files(request.id);
   update public.manual_age_checks
-  set status = decision, decision_reason = clean_reason, decided_at = now()
+  set status = decision, decision_reason = clean_reason, decided_at = now(), proof_deleted_at = deleted_on
   where manual_age_checks.id = request.id;
+  update public.age_proof_guardian_links set status = 'replaced'
+  where age_proof_guardian_links.manual_age_check_id = request.id and age_proof_guardian_links.status = 'sent';
+  -- Step 4: the result on the profile (a pass is stored as a manual check).
   select age_check_result into before_result from public.profiles where profiles.id = request.user_id;
   after_result := public.manual_decision_result(decision, before_result);
   if decision <> 'refused' then
@@ -5921,10 +5935,12 @@ begin
     set age_check_result = after_result, age_checked_at = now(), age_check_method = 'manual'
     where profiles.id = request.user_id;
   end if;
-  -- Step 4: the audit log and the person's notification.
+  -- Step 5: the audit log, the ticket's answer and the member's notification.
   perform public.log_staff_action('manual_age_check.decided', 'manual_age_checks', request.id::text,
     request.user_id, clean_reason, jsonb_build_object('age_check_result', before_result),
-    jsonb_build_object('age_check_result', after_result, 'decision', decision));
+    jsonb_build_object('age_check_result', after_result, 'decision', decision,
+      'proof_route', request.proof_route));
+  perform public.answer_age_check_ticket(request.user_id, decision, clean_reason, deleted_on);
   perform public.notify(request.user_id, 'age_check_decided', null, '{}'::jsonb);
   return jsonb_build_object('outcome', 'ok', 'result', after_result);
 end;
@@ -5934,7 +5950,7 @@ $$;
 ALTER FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text") IS 'Staff: decides one manual age check with a reason; logged and the person told (S1-E2-08b).';
+COMMENT ON FUNCTION "public"."admin_decide_manual_age_check"("request_id" "uuid", "decision" "text", "reason" "text") IS 'Staff: decides one manual age check once its proof is deleted; logged, the ticket answered and the person told (S1-E2-08b, DIDIT-1b).';
 
 
 
@@ -7718,7 +7734,77 @@ COMMENT ON FUNCTION "public"."admin_log_referral"("target_case_id" "uuid", "auth
 
 
 
-CREATE OR REPLACE FUNCTION "public"."admin_manual_age_checks"() RETURNS TABLE("request_id" "uuid", "handle" "text", "birth_year" integer, "birth_month" integer, "age_band" "public"."age_band", "age_check_result" "public"."age_check_result", "requested_at" timestamp with time zone, "answer_by" "date", "attempts" "jsonb")
+CREATE OR REPLACE FUNCTION "public"."admin_manual_age_check"("request_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  request public.manual_age_checks;
+  person public.profiles;
+begin
+  -- Step 1: the Users area, and the request.
+  if not public.staff_may('users', 'act') then
+    raise exception 'Only staff who handle accounts may see manual age checks.'
+      using errcode = 'insufficient_privilege', hint = 'not_allowed';
+  end if;
+  select * into request from public.manual_age_checks where manual_age_checks.id = admin_manual_age_check.request_id;
+  if not found then
+    raise exception 'No such manual age check.' using errcode = 'no_data_found', hint = 'not_found';
+  end if;
+  select * into person from public.profiles where profiles.id = request.user_id;
+  perform public.log_staff_action('sensitive_read.manual_age_check', 'manual_age_checks',
+    request.id::text, request.user_id);
+  -- Step 2: what staff need to decide, and nothing more (board S12).
+  return jsonb_build_object(
+    'request_id', request.id,
+    'status', request.status,
+    'handle', person.handle,
+    'birth_date', person.birth_date,
+    'age', case when person.birth_date is not null
+                then extract(year from age((now() at time zone 'Europe/Bucharest')::date, person.birth_date))::integer end,
+    'country_code', person.country_code,
+    'age_check_result', person.age_check_result,
+    'age_checked_at', person.age_checked_at,
+    'age_check_method', person.age_check_method,
+    'requested_at', request.created_at,
+    'account_state', public.account_state(person.id),
+    'ticket_id', public.open_age_check_ticket_of(person.id),
+    'proof', jsonb_build_object(
+      'route', request.proof_route,
+      'sent_at', request.proof_sent_at,
+      'deleted_at', request.proof_deleted_at,
+      'guardian_confirmed', request.guardian_confirmed,
+      'delete_by', case when request.proof_sent_at is not null and request.proof_deleted_at is null
+                        then public.age_proof_delete_by(request.proof_sent_at) end,
+      'files', coalesce((
+        select jsonb_agg(jsonb_build_object('file_id', files.id, 'role', files.role,
+                 'document_kind', files.document_kind) order by files.role desc)
+        from public.age_proof_files as files
+        where files.manual_age_check_id = request.id), '[]'::jsonb)),
+    'decision', case when request.status <> 'open'
+                     then jsonb_build_object('reason', request.decision_reason, 'decided_at', request.decided_at) end,
+    'earlier', coalesce((
+      select jsonb_agg(jsonb_build_object('handle', others.handle, 'status', others.status,
+               'decided_at', others.decided_at) order by others.decided_at desc)
+      from (select profiles.handle, checks.status, checks.decided_at
+            from public.manual_age_checks as checks
+            join public.profiles on profiles.id = checks.user_id
+            where checks.status <> 'open' and checks.decided_at > now() - interval '7 days'
+              and checks.id <> request.id
+            order by checks.decided_at desc
+            limit 10) as others), '[]'::jsonb));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_manual_age_check"("request_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_manual_age_check"("request_id" "uuid") IS 'Staff: one manual age check with its proof for the record page; each read logged (DIDIT-1b, board S12).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_manual_age_checks"() RETURNS TABLE("request_id" "uuid", "handle" "text", "birth_year" integer, "birth_month" integer, "age_band" "public"."age_band", "age_check_result" "public"."age_check_result", "requested_at" timestamp with time zone, "answer_by" "date", "attempts" "jsonb", "has_proof" boolean, "proof_expired" boolean)
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -7730,14 +7816,17 @@ begin
     raise exception 'Only staff who handle accounts may see manual age checks.'
       using errcode = 'insufficient_privilege', hint = 'not_allowed';
   end if;
-  -- Step 2: each open request with what staff need to decide, nothing more.
+  -- Step 2: each open request, the ones whose proof ran out first, then the oldest.
   for request in
     select manual_age_checks.id, manual_age_checks.user_id, manual_age_checks.created_at,
-      profiles.handle, profiles.birth_year, profiles.birth_month, profiles.age_check_result
+      manual_age_checks.proof_deleted_at, profiles.handle, profiles.birth_year, profiles.birth_month,
+      profiles.age_check_result,
+      exists (select 1 from public.age_proof_files
+              where age_proof_files.manual_age_check_id = manual_age_checks.id) as holds_proof
     from public.manual_age_checks
     join public.profiles on profiles.id = manual_age_checks.user_id and profiles.deleted_at is null
     where manual_age_checks.status = 'open'
-    order by manual_age_checks.created_at
+    order by (manual_age_checks.proof_deleted_at is not null) desc, manual_age_checks.created_at
   loop
     -- Seeing the year of birth is a sensitive read, logged per account.
     perform public.log_staff_action('sensitive_read.manual_age_check', 'manual_age_checks',
@@ -7752,6 +7841,8 @@ begin
     requested_at := request.created_at;
     answer_by := public.working_days_after(request.created_at, 5);
     attempts := public.age_check_attempt_history(request.user_id);
+    has_proof := request.holds_proof;
+    proof_expired := request.proof_deleted_at is not null;
     return next;
   end loop;
 end;
@@ -7761,7 +7852,7 @@ $$;
 ALTER FUNCTION "public"."admin_manual_age_checks"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_manual_age_checks"() IS 'Staff: the open manual age checks with the year of birth and attempt history; each read logged (S1-E2-08b).';
+COMMENT ON FUNCTION "public"."admin_manual_age_checks"() IS 'Staff: the open manual age checks with the year of birth, attempts and proof state; each read logged (S1-E2-08b, DIDIT-1b).';
 
 
 
@@ -15510,6 +15601,61 @@ COMMENT ON FUNCTION "public"."age_on"("birth_date" "date", "on_date" "date") IS 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."age_proof_can_send"("person" "public"."profiles") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select person.id is not null and person.deleted_at is null and (
+    exists (select 1 from public.manual_age_checks
+            where manual_age_checks.user_id = person.id and manual_age_checks.status = 'open')
+    or (person.age_check_result = 'failed' and coalesce((
+          select latest.status = 'refused' from public.manual_age_checks as latest
+          where latest.user_id = person.id
+          order by latest.created_at desc
+          limit 1), false)));
+$$;
+
+
+ALTER FUNCTION "public"."age_proof_can_send"("person" "public"."profiles") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."age_proof_can_send"("person" "public"."profiles") IS 'Internal: whether a member may send proof of age now (DIDIT-1b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."age_proof_delete_by"("sent_at" timestamp with time zone) RETURNS "date"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select (sent_at + make_interval(days => public.keep_setting('age_proof_keep_days', 30)))::date;
+$$;
+
+
+ALTER FUNCTION "public"."age_proof_delete_by"("sent_at" timestamp with time zone) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."age_proof_delete_by"("sent_at" timestamp with time zone) IS 'Internal: the latest day a proof-of-age file sent at a moment is deleted (DIDIT-1b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."age_proof_upload_allowed"("object_name" "text") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+  select coalesce(object_name, '') ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(jpe?g|png|webp|pdf)$'
+    and split_part(object_name, '.', 1) <> (select auth.uid())::text
+    and public.age_proof_can_send(
+      (select profiles from public.profiles where profiles.id = (select auth.uid())));
+$_$;
+
+
+ALTER FUNCTION "public"."age_proof_upload_allowed"("object_name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."age_proof_upload_allowed"("object_name" "text") IS 'True for a member who may send proof of age, under a random file name (DIDIT-1b).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."country_age_rules" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "country_code" "text" NOT NULL,
@@ -15707,6 +15853,59 @@ ALTER FUNCTION "public"."another_appeals_decider_exists"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."another_appeals_decider_exists"() IS 'Internal: true when someone besides the caller may decide appeals (S1-E10-07).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."answer_age_check_ticket"("person_id" "uuid", "decision" "text", "reason" "text", "deleted_on" timestamp with time zone) RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  ticket public.support_tickets;
+  reply public.support_canned_replies;
+  body text;
+  result_words text;
+begin
+  -- Step 1: the open age-check ticket, if the member has one.
+  select * into ticket from public.support_tickets
+  where support_tickets.id = public.open_age_check_ticket_of(person_id) for update;
+  if not found then
+    return;
+  end if;
+  -- Step 2: the canned reply in the ticket's language, filled in.
+  select * into reply from public.support_canned_replies
+  where support_canned_replies.id = case when decision = 'refused'
+      then '6d1f6f0e-3c55-4b8e-9a3e-1b2f4c7d8e02'::uuid else '6d1f6f0e-3c55-4b8e-9a3e-1b2f4c7d8e01'::uuid end
+    and support_canned_replies.deleted_at is null;
+  if found then
+    result_words := case when decision = 'passed_18' then '18+' else '13+' end;
+    body := case when ticket.language = 'en' then reply.body_en else reply.body_ro end;
+    body := replace(replace(replace(body, '{{result}}', result_words), '{{reason}}', coalesce(reason, '')),
+      '{{deleted_on}}', to_char(coalesce(deleted_on, now()) at time zone 'Europe/Bucharest', 'YYYY-MM-DD'));
+    -- Like every canned reply, it greets the member by {{name}}: the pen name they chose, or else
+    -- @username, never a real name (Robert, 11 Dec 2026).
+    body := replace(body, '{{name}}', coalesce((select coalesce(nullif(btrim(profiles.pen_name), ''), '@' || profiles.handle)
+      from public.profiles where profiles.id = person_id), ''));
+    insert into public.support_ticket_messages (ticket_id, kind, author_user_id, body, channel, is_automatic)
+    values (ticket.id, 'staff_reply', null, body, 'in_app', true);
+  end if;
+  -- Step 3: a pass ends the ticket; a refusal leaves it waiting on the member.
+  if decision <> 'refused' then
+    update public.support_tickets set status = 'solved', solved_at = now(), last_message_at = now()
+    where support_tickets.id = ticket.id;
+    perform public.record_support_event(ticket.id, 'status', to_jsonb(ticket.status), to_jsonb('solved'::text));
+  else
+    update public.support_tickets set status = 'pending_on_user', last_message_at = now()
+    where support_tickets.id = ticket.id;
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."answer_age_check_ticket"("person_id" "uuid", "decision" "text", "reason" "text", "deleted_on" timestamp with time zone) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."answer_age_check_ticket"("person_id" "uuid", "decision" "text", "reason" "text", "deleted_on" timestamp with time zone) IS 'Internal: the automatic answer on a member''s age-check ticket after a manual decision (DIDIT-1b).';
 
 
 
@@ -17179,6 +17378,69 @@ ALTER FUNCTION "public"."begin_age_check"("yoti_session_id" "text", "threshold" 
 
 
 COMMENT ON FUNCTION "public"."begin_age_check"("yoti_session_id" "text", "threshold" smallint, "signature" "text") IS 'Our server links a new Yoti age check session to the caller, replacing any older one (S1-E2-08).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."begin_guardian_age_proof"("guardian_email" "text", "language" "text", "token_hash" "text", "signature" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  me uuid := (select auth.uid());
+  wanted_email text := lower(btrim(coalesce(begin_guardian_age_proof.guardian_email, '')));
+  person public.profiles;
+  waiting public.age_proof_guardian_links;
+  check_id uuid;
+  new_link public.age_proof_guardian_links;
+begin
+  -- Step 1: signed in, and the request came from our server.
+  if me is null or not public.age_check_is_signed(
+      'guardian|' || me || '|' || wanted_email || '|' || coalesce(begin_guardian_age_proof.language, '')
+        || '|' || coalesce(begin_guardian_age_proof.token_hash, ''), signature) then
+    raise exception 'This request wasn''t signed by our server.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: only while proof is needed, with a language and an address that make sense.
+  select * into person from public.profiles where profiles.id = me for update;
+  if not public.age_proof_can_send(person) then
+    raise exception 'Proof of age isn''t needed now.' using errcode = 'check_violation', hint = 'not_available';
+  end if;
+  if begin_guardian_age_proof.language is null or begin_guardian_age_proof.language not in ('en', 'ro') then
+    raise exception 'Unknown language.' using errcode = 'check_violation', hint = 'unknown_language';
+  end if;
+  if char_length(wanted_email) not between 6 and 254 or wanted_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then
+    raise exception 'Check the email.' using errcode = 'check_violation', hint = 'bad_email';
+  end if;
+  -- Step 3: never the account's own address, and no flood of emails (board H20b).
+  if exists (select 1 from auth.users where users.id = me and lower(users.email) = wanted_email) then
+    raise exception 'That''s the email of this account.' using errcode = 'check_violation', hint = 'own_email';
+  end if;
+  select * into waiting from public.age_proof_guardian_links
+  where age_proof_guardian_links.user_id = me and age_proof_guardian_links.status = 'sent' for update;
+  if waiting.created_at > now() - interval '1 minute' then
+    raise exception 'Wait a minute before sending again.' using errcode = 'check_violation', hint = 'too_soon';
+  end if;
+  -- Step 4: the old link stops working; the new one goes to the open manual check.
+  update public.age_proof_guardian_links set status = 'replaced' where age_proof_guardian_links.id = waiting.id;
+  check_id := public.open_manual_age_check_for_proof(me);
+  insert into public.age_proof_guardian_links (user_id, manual_age_check_id, guardian_email, language,
+    token_hash, expires_at)
+  values (me, check_id, wanted_email, begin_guardian_age_proof.language,
+    lower(begin_guardian_age_proof.token_hash),
+    now() + make_interval(days => public.keep_setting('age_proof_link_days', 14)))
+  returning * into new_link;
+  return jsonb_build_object(
+    'outcome', 'ok',
+    'handle', person.handle,
+    'display_name', coalesce(nullif(btrim(person.pen_name), ''), '@' || person.handle),
+    'expires_at', new_link.expires_at);
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."begin_guardian_age_proof"("guardian_email" "text", "language" "text", "token_hash" "text", "signature" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."begin_guardian_age_proof"("guardian_email" "text", "language" "text", "token_hash" "text", "signature" "text") IS 'Stores a signed proof-of-age link for a parent or guardian of the signed-in member (DIDIT-1b, board H20b).';
 
 
 
@@ -26651,6 +26913,8 @@ CREATE OR REPLACE FUNCTION "public"."data_export_tables"() RETURNS TABLE("table_
     ('account_last_used', true, null),
     ('age_check_attempts', true, null),
     ('age_check_sessions', false, 'a short-lived link to a Yoti session, deleted once the result is stored; the result is in the account part'),
+    ('age_proof_files', false, 'a proof-of-age document is deleted as soon as staff decide; only the result is kept, and it is in the account part'),
+    ('age_proof_guardian_links', false, 'holds a parent''s or guardian''s email and a link token, not the member''s own data; deleted with the account'),
     ('appeals', true, null),
     ('blocks', true, null),
     ('canva_connections', false, 'holds the keys to the person''s own Canva account, which must never leave the server'),
@@ -27252,6 +27516,42 @@ ALTER FUNCTION "public"."decider_of_statement"("target" "public"."statements_of_
 
 
 COMMENT ON FUNCTION "public"."decider_of_statement"("target" "public"."statements_of_reasons") IS 'Internal: the moderator who made the decision a statement is about (S1-E10-07).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."decline_guardian_age_proof"("token" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  link public.age_proof_guardian_links;
+  state text;
+  ticket_id uuid;
+begin
+  -- Step 1: a working link ends.
+  link := public.guardian_link_by_token(token);
+  state := public.guardian_link_state(link);
+  if state <> 'ok' then
+    return jsonb_build_object('outcome', state);
+  end if;
+  update public.age_proof_guardian_links set status = 'declined', answered_at = now()
+  where age_proof_guardian_links.id = link.id;
+  -- Step 2: a note for the team on the open age-check ticket, when there is one.
+  ticket_id := public.open_age_check_ticket_of(link.user_id);
+  if ticket_id is not null then
+    insert into public.support_ticket_messages (ticket_id, kind, author_user_id, body, channel, is_automatic)
+    values (ticket_id, 'internal_note', null,
+      'The person the proof-of-age link went to chose "Not for me". The link no longer works.', 'in_app', true);
+  end if;
+  return jsonb_build_object('outcome', 'ok');
+end;
+$$;
+
+
+ALTER FUNCTION "public"."decline_guardian_age_proof"("token" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."decline_guardian_age_proof"("token" "text") IS 'A parent or guardian says the proof-of-age link isn''t for them; the team gets a note (DIDIT-1b, board H21).';
 
 
 
@@ -28159,6 +28459,21 @@ ALTER FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_downvote
 
 
 COMMENT ON FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_downvote" boolean) IS 'Adds or takes away the caller''s private downvote on a comment they may read; never answers a count (S1-E6-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."drop_waiting_proof_files"("check_id" "uuid") RETURNS "void"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  delete from public.age_proof_files where age_proof_files.manual_age_check_id = check_id;
+$$;
+
+
+ALTER FUNCTION "public"."drop_waiting_proof_files"("check_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."drop_waiting_proof_files"("check_id" "uuid") IS 'Internal: forgets a manual age check''s proof files so the sweep deletes them (DIDIT-1b).';
 
 
 
@@ -32475,6 +32790,117 @@ COMMENT ON FUNCTION "public"."guard_identity_link"() IS 'Trigger on auth.identit
 
 
 
+CREATE OR REPLACE FUNCTION "public"."guardian_age_proof_request"("token" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  link public.age_proof_guardian_links;
+  person public.profiles;
+  state text;
+begin
+  -- Step 1: the link and whether it still works.
+  select * into link from public.age_proof_guardian_links
+  where age_proof_guardian_links.token_hash = encode(extensions.digest(coalesce(token, ''), 'sha256'), 'hex');
+  state := public.guardian_link_state(link);
+  if state = 'gone' then
+    return jsonb_build_object('outcome', 'gone');
+  end if;
+  -- Step 2: only what the page names: the member's username and display name.
+  select * into person from public.profiles where profiles.id = link.user_id;
+  return jsonb_build_object(
+    'outcome', state,
+    'language', link.language,
+    'handle', person.handle,
+    'display_name', coalesce(nullif(btrim(person.pen_name), ''), '@' || person.handle),
+    'expires_at', link.expires_at);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."guardian_age_proof_request"("token" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."guardian_age_proof_request"("token" "text") IS 'What a parent or guardian sees from a proof-of-age link, read with its token (DIDIT-1b, board H21).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."age_proof_guardian_links" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "manual_age_check_id" "uuid" NOT NULL,
+    "guardian_email" "text" NOT NULL,
+    "language" "text" NOT NULL,
+    "token_hash" "text" NOT NULL,
+    "status" "text" DEFAULT 'sent'::"text" NOT NULL,
+    "issued_names" "text"[] DEFAULT '{}'::"text"[] NOT NULL,
+    "expires_at" timestamp with time zone NOT NULL,
+    "answered_at" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "age_proof_guardian_links_email_shape" CHECK (((("char_length"("guardian_email") >= 6) AND ("char_length"("guardian_email") <= 254)) AND ("guardian_email" ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'::"text"))),
+    CONSTRAINT "age_proof_guardian_links_language_known" CHECK (("language" = ANY (ARRAY['en'::"text", 'ro'::"text"]))),
+    CONSTRAINT "age_proof_guardian_links_status_known" CHECK (("status" = ANY (ARRAY['sent'::"text", 'used'::"text", 'declined'::"text", 'replaced'::"text"]))),
+    CONSTRAINT "age_proof_guardian_links_two_names" CHECK (("cardinality"("issued_names") = ANY (ARRAY[0, 2])))
+);
+
+
+ALTER TABLE "public"."age_proof_guardian_links" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."age_proof_guardian_links" IS 'kind: user_action
+A private link a member sent to a parent or guardian to send proof of age for them (DIDIT-1b, boards H20b and H21). Only the token''s SHA-256 is kept.';
+
+
+
+COMMENT ON COLUMN "public"."age_proof_guardian_links"."user_id" IS 'The member the parent or guardian helps; never shown publicly (rule 15).';
+
+
+
+COMMENT ON COLUMN "public"."age_proof_guardian_links"."guardian_email" IS 'Personal data: only the member and our server read it; never logged (rule 12). Deleted with the row 30 days after the link ends.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."guardian_link_by_token"("raw_token" "text") RETURNS "public"."age_proof_guardian_links"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select * from public.age_proof_guardian_links
+  where age_proof_guardian_links.token_hash = encode(extensions.digest(coalesce(raw_token, ''), 'sha256'), 'hex')
+  for update;
+$$;
+
+
+ALTER FUNCTION "public"."guardian_link_by_token"("raw_token" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."guardian_link_by_token"("raw_token" "text") IS 'Internal: finds a parent''s or guardian''s proof-of-age link by its token (DIDIT-1b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."guardian_link_state"("link" "public"."age_proof_guardian_links") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when link.id is null or link.status = 'replaced' then 'gone'
+    when not exists (select 1 from public.profiles
+                     where profiles.id = link.user_id and profiles.deleted_at is null) then 'gone'
+    when link.status = 'used' then 'used'
+    when link.status = 'declined' then 'declined'
+    when link.expires_at <= now() then 'expired'
+    else 'ok'
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."guardian_link_state"("link" "public"."age_proof_guardian_links") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."guardian_link_state"("link" "public"."age_proof_guardian_links") IS 'Internal: whether a proof-of-age link still works (DIDIT-1b).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."handle_new_auth_user"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -33929,6 +34355,42 @@ ALTER FUNCTION "public"."issue_class_certificates"("slug" "text", "programme_nam
 
 
 COMMENT ON FUNCTION "public"."issue_class_certificates"("slug" "text", "programme_name" "text", "results" "jsonb", "look" "jsonb") IS 'The class''s teacher approves and signs a programme''s results with a look; each student gets a certificate (S1-E8-12, G13a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."issue_guardian_age_proof_names"("token" "text", "guardian_id_ending" "text", "certificate_ending" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  link public.age_proof_guardian_links;
+  state text;
+  names text[];
+begin
+  -- Step 1: a working link and two known endings.
+  link := public.guardian_link_by_token(token);
+  state := public.guardian_link_state(link);
+  if state <> 'ok' then
+    return jsonb_build_object('outcome', state);
+  end if;
+  if lower(coalesce(guardian_id_ending, '')) !~ '^(jpe?g|png|webp|pdf)$'
+     or lower(coalesce(certificate_ending, '')) !~ '^(jpe?g|png|webp|pdf)$' then
+    raise exception 'Unknown file ending.' using errcode = 'check_violation', hint = 'unknown_ending';
+  end if;
+  -- Step 2: two random names, remembered on the link (a new pair replaces an unsent one).
+  names := array[gen_random_uuid()::text || '.' || lower(guardian_id_ending),
+                 gen_random_uuid()::text || '.' || lower(certificate_ending)];
+  update public.age_proof_guardian_links set issued_names = names
+  where age_proof_guardian_links.id = link.id;
+  return jsonb_build_object('outcome', 'ok', 'guardian_id', names[1], 'birth_certificate', names[2]);
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."issue_guardian_age_proof_names"("token" "text", "guardian_id_ending" "text", "certificate_ending" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."issue_guardian_age_proof_names"("token" "text", "guardian_id_ending" "text", "certificate_ending" "text") IS 'Edge Function only: two file names for a parent''s or guardian''s proof of age (DIDIT-1b).';
 
 
 
@@ -35578,6 +36040,41 @@ ALTER FUNCTION "public"."language_moderator_counts"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."language_moderator_counts"() IS 'Each language with how many moderators read it; owner and admin only (S1-E11-05).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."latest_age_proof"("person" "public"."profiles") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'can_send', public.age_proof_can_send(person),
+    'route', latest.proof_route,
+    'sent_at', latest.proof_sent_at,
+    'delete_by', case when latest.proof_sent_at is not null and latest.proof_deleted_at is null
+                      then public.age_proof_delete_by(latest.proof_sent_at) end,
+    'deleted_at', latest.proof_deleted_at,
+    'ticket_id', public.open_age_check_ticket_of(person.id),
+    'guardian', (
+      select jsonb_build_object('email', links.guardian_email, 'status', links.status,
+        'expires_at', links.expires_at, 'sent_at', links.created_at)
+      from public.age_proof_guardian_links as links
+      where links.user_id = person.id and links.status in ('sent', 'declined')
+      order by links.created_at desc
+      limit 1))
+  from (select 1) as anchor
+  left join lateral (
+    select * from public.manual_age_checks
+    where manual_age_checks.user_id = person.id
+    order by manual_age_checks.created_at desc
+    limit 1) as latest on true;
+$$;
+
+
+ALTER FUNCTION "public"."latest_age_proof"("person" "public"."profiles") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."latest_age_proof"("person" "public"."profiles") IS 'Internal: a member''s proof of age as their pages show it (DIDIT-1b).';
 
 
 
@@ -39172,7 +39669,7 @@ begin
   if not found then
     return jsonb_build_object('outcome', 'not_found');
   end if;
-  -- Step 2: what the account state says about the check, and the manual route.
+  -- Step 2: what the account state says about the check, the manual route and the proof.
   state := public.account_state(person.id);
   return jsonb_build_object(
     'outcome', 'ok',
@@ -39187,7 +39684,8 @@ begin
       where age_check_sessions.user_id = person.id and age_check_sessions.expires_at > now()),
     'needs_check', state in ('age_check_pending', 'age_check_failed'),
     'can_ask_manual', public.age_check_can_ask_manual(person),
-    'manual_check', public.latest_manual_age_check(person.id));
+    'manual_check', public.latest_manual_age_check(person.id),
+    'proof', public.latest_age_proof(person));
 end;
 $$;
 
@@ -43338,6 +43836,26 @@ COMMENT ON FUNCTION "public"."one_saved_view_is_valid"("saved_view" "jsonb") IS 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."open_age_check_ticket_of"("person_id" "uuid") RETURNS "uuid"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select support_tickets.id from public.support_tickets
+  where support_tickets.requester_user_id = person_id
+    and 'age-check' = any (support_tickets.tags)
+    and support_tickets.status not in ('solved', 'closed')
+  order by support_tickets.created_at desc
+  limit 1;
+$$;
+
+
+ALTER FUNCTION "public"."open_age_check_ticket_of"("person_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."open_age_check_ticket_of"("person_id" "uuid") IS 'Internal: a member''s open age-check support ticket (DIDIT-1b).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -43504,6 +44022,31 @@ ALTER FUNCTION "public"."open_forum_post_downvote_case"("target" "public"."forum
 
 
 COMMENT ON FUNCTION "public"."open_forum_post_downvote_case"("target" "public"."forum_posts") IS 'Internal: opens a lowest-tier case once a forum post has enough counted downvotes (GAPS-16c, S1-E6-04).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."open_manual_age_check_for_proof"("person_id" "uuid") RETURNS "uuid"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  open_id uuid;
+begin
+  select manual_age_checks.id into open_id from public.manual_age_checks
+  where manual_age_checks.user_id = person_id and manual_age_checks.status = 'open'
+  for update;
+  if open_id is null then
+    insert into public.manual_age_checks (user_id) values (person_id) returning id into open_id;
+  end if;
+  return open_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."open_manual_age_check_for_proof"("person_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."open_manual_age_check_for_proof"("person_id" "uuid") IS 'Internal: the open manual age check a proof goes to, opened when needed (DIDIT-1b).';
 
 
 
@@ -46455,6 +46998,48 @@ ALTER FUNCTION "public"."purge_old_age_check_attempts"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."purge_old_age_check_attempts"() IS 'Removes age check attempts older than 6 months (S1-E2-08b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."purge_old_age_proofs"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  forgotten integer;
+  keep_days integer := public.keep_setting('age_proof_keep_days', 30);
+begin
+  -- Step 1: files past their time, or of an account that was deleted.
+  with old_checks as (
+    update public.manual_age_checks set proof_deleted_at = now()
+    where manual_age_checks.proof_deleted_at is null and manual_age_checks.proof_sent_at is not null
+      and (manual_age_checks.proof_sent_at < now() - make_interval(days => keep_days)
+           or exists (select 1 from public.profiles
+                      where profiles.id = manual_age_checks.user_id and profiles.deleted_at is not null))
+    returning manual_age_checks.id
+  ), gone as (
+    delete from public.age_proof_files
+    where age_proof_files.manual_age_check_id in (select id from old_checks)
+       or age_proof_files.created_at < now() - make_interval(days => keep_days)
+    returning 1
+  )
+  select count(*)::integer into forgotten from gone;
+  -- Step 2: links 30 days after they were used, declined, replaced or ran out.
+  delete from public.age_proof_guardian_links
+  where greatest(age_proof_guardian_links.expires_at,
+                 coalesce(age_proof_guardian_links.answered_at, age_proof_guardian_links.expires_at))
+        < now() - make_interval(days => keep_days)
+     or (age_proof_guardian_links.status in ('used', 'declined', 'replaced')
+         and age_proof_guardian_links.updated_at < now() - make_interval(days => keep_days));
+  return forgotten;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."purge_old_age_proofs"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."purge_old_age_proofs"() IS 'Nightly: forgets proof-of-age files older than 30 days and old guardian links; the sweep deletes the files (DIDIT-1b).';
 
 
 
@@ -62185,6 +62770,11 @@ CREATE OR REPLACE FUNCTION "public"."storage_files_to_sweep"("max_files" integer
                           where link_cards.previous_file_path = objects.name
                             and link_cards.replaced_at > now() - make_interval(
                               days => public.keep_setting('link_card_keep_days', 30))))))
+    -- A proof of age that no check holds goes after one hour (DIDIT-1b).
+    or (objects.bucket_id = 'age-proofs'
+        and objects.created_at < now() - interval '1 hour'
+        and not exists (select 1 from public.age_proof_files
+                        where age_proof_files.object_name = objects.name))
     -- A suspected abuse image goes at once, whatever its age (ADMIN-2e2b).
     or exists (select 1 from public.picture_checks
                join public.abuse_image_evidence on abuse_image_evidence.picture_id = picture_checks.id
@@ -65315,6 +65905,55 @@ COMMENT ON FUNCTION "public"."strip_combining_marks"("name" "text") IS 'Removes 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."submit_age_proof"("document_kind" "text", "object_name" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  person public.profiles;
+  check_id uuid;
+begin
+  -- Step 1: a signed-in member who may send proof now.
+  if (select auth.uid()) is null then
+    raise exception 'Sign in to send proof of age.' using errcode = 'insufficient_privilege';
+  end if;
+  select * into person from public.profiles where profiles.id = (select auth.uid()) for update;
+  if not public.age_proof_can_send(person) then
+    raise exception 'Proof of age isn''t needed now.' using errcode = 'check_violation', hint = 'not_available';
+  end if;
+  if submit_age_proof.document_kind is null or submit_age_proof.document_kind not in
+      ('passport', 'id_card', 'driving_licence', 'birth_certificate', 'school_card') then
+    raise exception 'Pick the kind of document.' using errcode = 'check_violation', hint = 'unknown_kind';
+  end if;
+  -- Step 2: the file is there and is the member's own.
+  if not exists (select 1 from storage.objects
+                 where objects.bucket_id = 'age-proofs' and objects.name = submit_age_proof.object_name
+                   and objects.owner_id = person.id::text) then
+    raise exception 'Upload the file first.' using errcode = 'check_violation', hint = 'no_file';
+  end if;
+  -- Step 3: the open check takes this file; an earlier one goes (the sweep deletes it) and a
+  -- link sent to a parent or guardian stops working.
+  check_id := public.open_manual_age_check_for_proof(person.id);
+  perform public.drop_waiting_proof_files(check_id);
+  update public.age_proof_guardian_links set status = 'replaced'
+  where age_proof_guardian_links.user_id = person.id and age_proof_guardian_links.status = 'sent';
+  insert into public.age_proof_files (user_id, manual_age_check_id, object_name, role, document_kind)
+  values (person.id, check_id, submit_age_proof.object_name, 'own_document', submit_age_proof.document_kind);
+  update public.manual_age_checks
+  set proof_route = 'own', proof_sent_at = now(), proof_deleted_at = null, guardian_confirmed = false
+  where manual_age_checks.id = check_id;
+  return jsonb_build_object('outcome', 'ok', 'delete_by', public.age_proof_delete_by(now()));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."submit_age_proof"("document_kind" "text", "object_name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."submit_age_proof"("document_kind" "text", "object_name" "text") IS 'A member sends one document as proof of age to the manual age check (DIDIT-1b, board H20).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."submit_appeal"("statement_reference" "text", "explanation" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -65407,6 +66046,53 @@ ALTER FUNCTION "public"."submit_contact_ticket"("payload" "text", "signature" "t
 
 
 COMMENT ON FUNCTION "public"."submit_contact_ticket"("payload" "text", "signature" "text") IS 'Saves a Contact us message or a trial bug report as a support ticket, signed by our server (S1-E11-13; TRIAL-1).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."submit_guardian_age_proof"("token" "text", "is_guardian" boolean) RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  link public.age_proof_guardian_links;
+  state text;
+  check_id uuid;
+begin
+  -- Step 1: a working link, the tick and both files in the bucket.
+  link := public.guardian_link_by_token(token);
+  state := public.guardian_link_state(link);
+  if state <> 'ok' then
+    return jsonb_build_object('outcome', state);
+  end if;
+  if not coalesce(is_guardian, false) then
+    raise exception 'Tick that you are the parent or guardian.' using errcode = 'check_violation', hint = 'tick_needed';
+  end if;
+  if cardinality(link.issued_names) <> 2 or (
+       select count(*) from storage.objects
+       where objects.bucket_id = 'age-proofs' and objects.name = any (link.issued_names)) <> 2 then
+    raise exception 'Upload both files first.' using errcode = 'check_violation', hint = 'no_file';
+  end if;
+  -- Step 2: the files go to the member's open manual check, replacing what it held.
+  check_id := public.open_manual_age_check_for_proof(link.user_id);
+  perform public.drop_waiting_proof_files(check_id);
+  insert into public.age_proof_files (user_id, manual_age_check_id, object_name, role)
+  values (link.user_id, check_id, link.issued_names[1], 'guardian_id'),
+         (link.user_id, check_id, link.issued_names[2], 'birth_certificate');
+  update public.manual_age_checks
+  set proof_route = 'guardian', proof_sent_at = now(), proof_deleted_at = null, guardian_confirmed = true
+  where manual_age_checks.id = check_id;
+  -- Step 3: the link is used once.
+  update public.age_proof_guardian_links set status = 'used', answered_at = now()
+  where age_proof_guardian_links.id = link.id;
+  return jsonb_build_object('outcome', 'ok', 'delete_by', public.age_proof_delete_by(now()));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."submit_guardian_age_proof"("token" "text", "is_guardian" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."submit_guardian_age_proof"("token" "text", "is_guardian" boolean) IS 'A parent or guardian sends their ID and the member''s birth certificate with the link (DIDIT-1b, board H21).';
 
 
 
@@ -70548,6 +71234,33 @@ COMMENT ON COLUMN "public"."age_check_sessions"."threshold" IS 'The age line thi
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."age_proof_files" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "manual_age_check_id" "uuid" NOT NULL,
+    "object_name" "text" NOT NULL,
+    "role" "text" NOT NULL,
+    "document_kind" "text",
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "age_proof_files_kind_known" CHECK (((("role" = 'own_document'::"text") AND ("document_kind" = ANY (ARRAY['passport'::"text", 'id_card'::"text", 'driving_licence'::"text", 'birth_certificate'::"text", 'school_card'::"text"]))) OR (("role" <> 'own_document'::"text") AND ("document_kind" IS NULL)))),
+    CONSTRAINT "age_proof_files_name_shape" CHECK (("object_name" ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(jpe?g|png|webp|pdf)$'::"text")),
+    CONSTRAINT "age_proof_files_role_known" CHECK (("role" = ANY (ARRAY['own_document'::"text", 'guardian_id'::"text", 'birth_certificate'::"text"])))
+);
+
+
+ALTER TABLE "public"."age_proof_files" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."age_proof_files" IS 'kind: user_action
+One proof-of-age file a manual age check holds, until staff decide or 30 days pass (DIDIT-1b). A file in the age-proofs bucket with no row here is swept.';
+
+
+
+COMMENT ON COLUMN "public"."age_proof_files"."user_id" IS 'The member whose age the file proves; never shown publicly (rule 15).';
+
+
+
 CREATE SEQUENCE IF NOT EXISTS "public"."appeal_reference_seq"
     START WITH 1
     INCREMENT BY 1
@@ -72365,7 +73078,12 @@ CREATE TABLE IF NOT EXISTS "public"."manual_age_checks" (
     "decided_at" timestamp with time zone,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "proof_route" "text",
+    "proof_sent_at" timestamp with time zone,
+    "proof_deleted_at" timestamp with time zone,
+    "guardian_confirmed" boolean DEFAULT false NOT NULL,
     CONSTRAINT "manual_age_checks_decided_together" CHECK (((("status" = 'open'::"text") = ("decided_at" IS NULL)) AND (("status" = 'open'::"text") = ("decision_reason" IS NULL)))),
+    CONSTRAINT "manual_age_checks_proof_route_known" CHECK ((("proof_route" IS NULL) OR ("proof_route" = ANY (ARRAY['own'::"text", 'guardian'::"text"])))),
     CONSTRAINT "manual_age_checks_reason_length" CHECK ((("decision_reason" IS NULL) OR (("char_length"("decision_reason") >= 1) AND ("char_length"("decision_reason") <= 1000)))),
     CONSTRAINT "manual_age_checks_status_known" CHECK (("status" = ANY (ARRAY['open'::"text", 'passed_13'::"text", 'passed_18'::"text", 'refused'::"text"])))
 );
@@ -72380,6 +73098,22 @@ A request for a manual age check after a failed Yoti check, and the staff decisi
 
 
 COMMENT ON COLUMN "public"."manual_age_checks"."user_id" IS 'The person asking; never shown publicly (rule 15).';
+
+
+
+COMMENT ON COLUMN "public"."manual_age_checks"."proof_route" IS 'Who sent the proof: own (the member''s document) or guardian (a parent''s or guardian''s ID and the birth certificate); kept as the method (DIDIT-1b).';
+
+
+
+COMMENT ON COLUMN "public"."manual_age_checks"."proof_sent_at" IS 'When the latest proof arrived; the files go 30 days after it at the latest (DIDIT-1b).';
+
+
+
+COMMENT ON COLUMN "public"."manual_age_checks"."proof_deleted_at" IS 'When the proof files were deleted: at the decision, or by the nightly job after 30 days (DIDIT-1b).';
+
+
+
+COMMENT ON COLUMN "public"."manual_age_checks"."guardian_confirmed" IS 'The parent or guardian ticked that they are the member''s parent or guardian (board H21).';
 
 
 
@@ -74100,7 +74834,7 @@ CREATE TABLE IF NOT EXISTS "public"."support_ticket_messages" (
     "is_automatic" boolean DEFAULT false NOT NULL,
     CONSTRAINT "support_ticket_messages_body_length" CHECK ((("char_length"("btrim"("body")) >= 1) AND ("char_length"("btrim"("body")) <= 10000))),
     CONSTRAINT "support_ticket_messages_email_message_id_length" CHECK (("char_length"("email_message_id") <= 998)),
-    CONSTRAINT "support_ticket_messages_staff_have_an_author" CHECK ((("kind" = 'from_requester'::"public"."support_message_kind") OR ("author_user_id" IS NOT NULL) OR (("kind" = 'staff_reply'::"public"."support_message_kind") AND "is_automatic")))
+    CONSTRAINT "support_ticket_messages_staff_have_an_author" CHECK ((("kind" = 'from_requester'::"public"."support_message_kind") OR ("author_user_id" IS NOT NULL) OR (("kind" = ANY (ARRAY['staff_reply'::"public"."support_message_kind", 'internal_note'::"public"."support_message_kind"])) AND "is_automatic")))
 );
 
 
@@ -74486,6 +75220,26 @@ ALTER TABLE ONLY "public"."age_check_sessions"
 
 ALTER TABLE ONLY "public"."age_check_sessions"
     ADD CONSTRAINT "age_check_sessions_yoti_session_id_key" UNIQUE ("yoti_session_id");
+
+
+
+ALTER TABLE ONLY "public"."age_proof_files"
+    ADD CONSTRAINT "age_proof_files_object_name_key" UNIQUE ("object_name");
+
+
+
+ALTER TABLE ONLY "public"."age_proof_files"
+    ADD CONSTRAINT "age_proof_files_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."age_proof_guardian_links"
+    ADD CONSTRAINT "age_proof_guardian_links_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."age_proof_guardian_links"
+    ADD CONSTRAINT "age_proof_guardian_links_token_hash_key" UNIQUE ("token_hash");
 
 
 
@@ -76206,6 +76960,22 @@ CREATE INDEX "age_check_attempts_user_id_created_at" ON "public"."age_check_atte
 
 
 
+CREATE INDEX "age_proof_files_check_idx" ON "public"."age_proof_files" USING "btree" ("manual_age_check_id");
+
+
+
+CREATE INDEX "age_proof_files_user_idx" ON "public"."age_proof_files" USING "btree" ("user_id");
+
+
+
+CREATE UNIQUE INDEX "age_proof_guardian_links_one_sent" ON "public"."age_proof_guardian_links" USING "btree" ("user_id") WHERE ("status" = 'sent'::"text");
+
+
+
+CREATE INDEX "age_proof_guardian_links_user_idx" ON "public"."age_proof_guardian_links" USING "btree" ("user_id", "created_at" DESC);
+
+
+
 CREATE UNIQUE INDEX "appeals_one_open_per_statement" ON "public"."appeals" USING "btree" ("statement_id") WHERE ("status" = 'open'::"public"."appeal_status");
 
 
@@ -77770,6 +78540,22 @@ CREATE OR REPLACE TRIGGER "age_check_sessions_set_updated_at" BEFORE UPDATE ON "
 
 
 
+CREATE OR REPLACE TRIGGER "age_proof_files_refuse_user_id_change" BEFORE UPDATE ON "public"."age_proof_files" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('user_id');
+
+
+
+CREATE OR REPLACE TRIGGER "age_proof_files_set_updated_at" BEFORE UPDATE ON "public"."age_proof_files" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "age_proof_guardian_links_refuse_user_id_change" BEFORE UPDATE ON "public"."age_proof_guardian_links" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('user_id');
+
+
+
+CREATE OR REPLACE TRIGGER "age_proof_guardian_links_set_updated_at" BEFORE UPDATE ON "public"."age_proof_guardian_links" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
 CREATE OR REPLACE TRIGGER "appeals_refuse_user_id_change" BEFORE UPDATE ON "public"."appeals" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('user_id');
 
 
@@ -79233,6 +80019,26 @@ ALTER TABLE ONLY "public"."age_check_attempts"
 
 ALTER TABLE ONLY "public"."age_check_sessions"
     ADD CONSTRAINT "age_check_sessions_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."age_proof_files"
+    ADD CONSTRAINT "age_proof_files_manual_age_check_id_fkey" FOREIGN KEY ("manual_age_check_id") REFERENCES "public"."manual_age_checks"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."age_proof_files"
+    ADD CONSTRAINT "age_proof_files_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."age_proof_guardian_links"
+    ADD CONSTRAINT "age_proof_guardian_links_manual_age_check_id_fkey" FOREIGN KEY ("manual_age_check_id") REFERENCES "public"."manual_age_checks"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."age_proof_guardian_links"
+    ADD CONSTRAINT "age_proof_guardian_links_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
 
 
@@ -81607,6 +82413,28 @@ CREATE POLICY "age_check_sessions_select_own" ON "public"."age_check_sessions" F
 
 
 COMMENT ON POLICY "age_check_sessions_select_own" ON "public"."age_check_sessions" IS 'Allows a person to read their own open age check session, so the return page knows a result is on its way (S1-E2-08).';
+
+
+
+ALTER TABLE "public"."age_proof_files" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "age_proof_files_select_own" ON "public"."age_proof_files" FOR SELECT TO "authenticated" USING (("user_id" = ( SELECT "auth"."uid"() AS "uid")));
+
+
+
+COMMENT ON POLICY "age_proof_files_select_own" ON "public"."age_proof_files" IS 'Allows a member to read the rows of their own proof-of-age files (DIDIT-1b).';
+
+
+
+ALTER TABLE "public"."age_proof_guardian_links" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "age_proof_guardian_links_select_own" ON "public"."age_proof_guardian_links" FOR SELECT TO "authenticated" USING (("user_id" = ( SELECT "auth"."uid"() AS "uid")));
+
+
+
+COMMENT ON POLICY "age_proof_guardian_links_select_own" ON "public"."age_proof_guardian_links" IS 'Allows a member to read the proof-of-age links they sent to a parent or guardian (DIDIT-1b).';
 
 
 
@@ -84741,6 +85569,11 @@ GRANT ALL ON FUNCTION "public"."admin_log_referral"("target_case_id" "uuid", "au
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_manual_age_check"("request_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_manual_age_check"("request_id" "uuid") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_manual_age_checks"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_manual_age_checks"() TO "authenticated";
 
@@ -84823,6 +85656,11 @@ GRANT ALL ON FUNCTION "public"."admin_on_call_alerts"() TO "authenticated";
 
 REVOKE ALL ON FUNCTION "public"."admin_on_call_rota"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_on_call_rota"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_open_age_proof"("file_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_open_age_proof"("file_id" "uuid") TO "authenticated";
 
 
 
@@ -85708,6 +86546,19 @@ REVOKE ALL ON FUNCTION "public"."age_check_threshold_for"("person" "public"."pro
 
 
 
+REVOKE ALL ON FUNCTION "public"."age_proof_can_send"("person" "public"."profiles") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."age_proof_delete_by"("sent_at" timestamp with time zone) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."age_proof_upload_allowed"("object_name" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."age_proof_upload_allowed"("object_name" "text") TO "authenticated";
+
+
+
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."country_age_rules" TO "service_role";
 GRANT SELECT ON TABLE "public"."country_age_rules" TO "anon";
 GRANT SELECT ON TABLE "public"."country_age_rules" TO "authenticated";
@@ -85747,6 +86598,10 @@ REVOKE ALL ON FUNCTION "public"."announce_writer_rank"("person_id" "uuid", "reac
 
 
 REVOKE ALL ON FUNCTION "public"."another_appeals_decider_exists"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."answer_age_check_ticket"("person_id" "uuid", "decision" "text", "reason" "text", "deleted_on" timestamp with time zone) FROM PUBLIC;
 
 
 
@@ -85933,6 +86788,11 @@ GRANT ALL ON FUNCTION "public"."because_you_read"() TO "authenticated";
 
 REVOKE ALL ON FUNCTION "public"."begin_age_check"("yoti_session_id" "text", "threshold" smallint, "signature" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."begin_age_check"("yoti_session_id" "text", "threshold" smallint, "signature" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."begin_guardian_age_proof"("guardian_email" "text", "language" "text", "token_hash" "text", "signature" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."begin_guardian_age_proof"("guardian_email" "text", "language" "text", "token_hash" "text", "signature" "text") TO "authenticated";
 
 
 
@@ -87263,6 +88123,12 @@ REVOKE ALL ON FUNCTION "public"."decider_of_statement"("target" "public"."statem
 
 
 
+REVOKE ALL ON FUNCTION "public"."decline_guardian_age_proof"("token" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."decline_guardian_age_proof"("token" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."decline_guardian_age_proof"("token" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."default_email_delivery"("kind" "public"."notification_kind") FROM PUBLIC;
 
 
@@ -87394,6 +88260,10 @@ GRANT ALL ON FUNCTION "public"."dismiss_space_welcome"("slug" "text") TO "authen
 
 REVOKE ALL ON FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_downvote" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."downvote_comment"("comment_id" "uuid", "should_downvote" boolean) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."drop_waiting_proof_files"("check_id" "uuid") FROM PUBLIC;
 
 
 
@@ -87937,6 +88807,25 @@ REVOKE ALL ON FUNCTION "public"."guard_identity_link"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."guardian_age_proof_request"("token" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."guardian_age_proof_request"("token" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."guardian_age_proof_request"("token" "text") TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."age_proof_guardian_links" TO "service_role";
+GRANT SELECT ON TABLE "public"."age_proof_guardian_links" TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."guardian_link_by_token"("raw_token" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."guardian_link_state"("link" "public"."age_proof_guardian_links") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."handle_new_auth_user"() FROM PUBLIC;
 
 
@@ -88174,6 +89063,11 @@ GRANT ALL ON FUNCTION "public"."issue_class_certificates"("slug" "text", "progra
 
 
 
+REVOKE ALL ON FUNCTION "public"."issue_guardian_age_proof_names"("token" "text", "guardian_id_ending" "text", "certificate_ending" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."issue_guardian_age_proof_names"("token" "text", "guardian_id_ending" "text", "certificate_ending" "text") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."issue_statement_of_reasons"("recipient_id" "uuid", "chosen_action" "public"."statement_action", "ground" "public"."statement_ground", "ground_key" "text", "facts" "text", "about" "jsonb") FROM PUBLIC;
 
 
@@ -88398,6 +89292,10 @@ REVOKE ALL ON FUNCTION "public"."landing_youngest_ratings"("content" "jsonb") FR
 
 REVOKE ALL ON FUNCTION "public"."language_moderator_counts"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."language_moderator_counts"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."latest_age_proof"("person" "public"."profiles") FROM PUBLIC;
 
 
 
@@ -89511,6 +90409,10 @@ GRANT ALL ON FUNCTION "public"."onboarding_topics"("wanted_language" "text") TO 
 
 
 
+REVOKE ALL ON FUNCTION "public"."open_age_check_ticket_of"("person_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid") FROM PUBLIC;
 
 
@@ -89526,6 +90428,10 @@ REVOKE ALL ON FUNCTION "public"."open_downvote_case"("target" "public"."comments
 
 
 REVOKE ALL ON FUNCTION "public"."open_forum_post_downvote_case"("target" "public"."forum_posts") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."open_manual_age_check_for_proof"("person_id" "uuid") FROM PUBLIC;
 
 
 
@@ -89963,6 +90869,10 @@ REVOKE ALL ON FUNCTION "public"."purge_old_account_staff_notes"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."purge_old_age_check_attempts"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."purge_old_age_proofs"() FROM PUBLIC;
 
 
 
@@ -92435,6 +93345,11 @@ REVOKE ALL ON FUNCTION "public"."storyline_chapters_json"("target_story_id" "uui
 
 
 
+REVOKE ALL ON FUNCTION "public"."submit_age_proof"("document_kind" "text", "object_name" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."submit_age_proof"("document_kind" "text", "object_name" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."submit_appeal"("statement_reference" "text", "explanation" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."submit_appeal"("statement_reference" "text", "explanation" "text") TO "authenticated";
 
@@ -92443,6 +93358,12 @@ GRANT ALL ON FUNCTION "public"."submit_appeal"("statement_reference" "text", "ex
 REVOKE ALL ON FUNCTION "public"."submit_contact_ticket"("payload" "text", "signature" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."submit_contact_ticket"("payload" "text", "signature" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."submit_contact_ticket"("payload" "text", "signature" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."submit_guardian_age_proof"("token" "text", "is_guardian" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."submit_guardian_age_proof"("token" "text", "is_guardian" boolean) TO "anon";
+GRANT ALL ON FUNCTION "public"."submit_guardian_age_proof"("token" "text", "is_guardian" boolean) TO "authenticated";
 
 
 
@@ -93035,6 +93956,11 @@ GRANT SELECT ON TABLE "public"."age_check_attempts" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."age_check_sessions" TO "service_role";
 GRANT SELECT ON TABLE "public"."age_check_sessions" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."age_proof_files" TO "service_role";
+GRANT SELECT ON TABLE "public"."age_proof_files" TO "authenticated";
 
 
 
@@ -93929,6 +94855,34 @@ ALTER DEFAULT PRIVILEGES FOR ROLE "postgres" IN SCHEMA "public" GRANT REFERENCES
 
 
 
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_open_age_proof"("file_id" "uuid") RETURNS "text"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  proof public.age_proof_files;
+begin
+  if not public.staff_may('users', 'act') then
+    raise exception 'Only staff who handle accounts may open proof of age.'
+      using errcode = 'insufficient_privilege', hint = 'not_allowed';
+  end if;
+  select * into proof from public.age_proof_files where age_proof_files.id = admin_open_age_proof.file_id;
+  if not found then
+    raise exception 'There is no proof to open.' using errcode = 'check_violation', hint = 'no_proof';
+  end if;
+  perform public.log_staff_action('sensitive_read.age_proof_opened', 'age_proof_files', proof.id::text, proof.user_id);
+  return proof.object_name;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_open_age_proof"("file_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_open_age_proof"("file_id" "uuid") IS 'Staff: a proof-of-age file''s name for a short view; each view logged (DIDIT-1b, board S12).';
 
 
 

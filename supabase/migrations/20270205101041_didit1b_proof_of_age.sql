@@ -1224,9 +1224,9 @@ revoke execute on function public.purge_old_age_proofs() from public, anon, auth
 select cron.schedule('purge-old-age-proofs', '23 3 * * *', 'select public.purge_old_age_proofs()');
 
 /**
- * storage_files_to_sweep: as in ADMIN-2e2b, plus (DIDIT-1b) any proof-of-age file that no row of
- * age_proof_files points at, one hour after it was uploaded (an upload in progress is never caught,
- * and nothing waits 24 hours).
+ * storage_files_to_sweep: as in NEWLOOK-13b (link cards), plus (DIDIT-1b) any proof-of-age file
+ * that no row of age_proof_files points at, one hour after it was uploaded (an upload in progress
+ * is never caught, and nothing waits 24 hours).
  */
 create or replace function public.storage_files_to_sweep(max_files integer default 500)
 returns table (bucket_id text, name text)
@@ -1251,7 +1251,14 @@ as $$
         or (objects.bucket_id = 'teacher-proofs'
           and not exists (select 1 from public.teacher_checks
                           where teacher_checks.proof_path = objects.name
-                            and teacher_checks.decided_at is null))))
+                            and teacher_checks.decided_at is null))
+        -- NEWLOOK-13b: a card file no card shows, past its 30 days if it was replaced.
+        or (objects.bucket_id = 'link-cards'
+          and not exists (select 1 from public.link_cards where link_cards.file_path = objects.name)
+          and not exists (select 1 from public.link_cards
+                          where link_cards.previous_file_path = objects.name
+                            and link_cards.replaced_at > now() - make_interval(
+                              days => public.keep_setting('link_card_keep_days', 30))))))
     -- A proof of age that no check holds goes after one hour (DIDIT-1b).
     or (objects.bucket_id = 'age-proofs'
         and objects.created_at < now() - interval '1 hour'
