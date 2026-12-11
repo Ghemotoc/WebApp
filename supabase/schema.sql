@@ -19244,7 +19244,6 @@ CREATE TABLE IF NOT EXISTS "public"."certificates" (
     "school_name" "text",
     "teacher_name" "text",
     "code" "text" NOT NULL,
-    "printed_name" "text",
     "signed_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "revoked_at" timestamp with time zone,
     "revoke_reason" "text",
@@ -19269,7 +19268,6 @@ END) STORED NOT NULL,
     CONSTRAINT "certificates_look_crest_colours_is_known" CHECK (("look_crest_colours" = ANY (ARRAY['own'::"text", 'white'::"text"]))),
     CONSTRAINT "certificates_look_pattern_is_known" CHECK (("look_pattern" = ANY (ARRAY['none'::"text", 'stripes'::"text", 'dots'::"text", 'grid'::"text", 'waves'::"text", 'starry'::"text", 'arches'::"text", 'rings'::"text", 'forestwaves'::"text"]))),
     CONSTRAINT "certificates_look_seal_is_known" CHECK (("look_seal" = ANY (ARRAY['cat'::"text", 'crest'::"text"]))),
-    CONSTRAINT "certificates_printed_name_length" CHECK ((("printed_name" IS NULL) OR (("char_length"("printed_name") >= 1) AND ("char_length"("printed_name") <= 80)))),
     CONSTRAINT "certificates_programme_length" CHECK ((("char_length"("programme_name") >= 1) AND ("char_length"("programme_name") <= 120))),
     CONSTRAINT "certificates_revoke_reason_length" CHECK ((("revoke_reason" IS NULL) OR (("char_length"("revoke_reason") >= 1) AND ("char_length"("revoke_reason") <= 500))))
 );
@@ -19364,22 +19362,6 @@ COMMENT ON FUNCTION "public"."certificate_look_from"("look" "jsonb", OUT "colour
 
 
 
-CREATE OR REPLACE FUNCTION "public"."certificate_name_deleted_on"("target" "public"."certificates") RETURNS timestamp with time zone
-    LANGUAGE "sql" STABLE SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-  select spaces.archived_at + interval '30 days'
-  from public.spaces where spaces.id = target.space_id;
-$$;
-
-
-ALTER FUNCTION "public"."certificate_name_deleted_on"("target" "public"."certificates") OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."certificate_name_deleted_on"("target" "public"."certificates") IS 'Internal: when a class certificate''s printed name is deleted (S1-E8-12).';
-
-
-
 CREATE OR REPLACE FUNCTION "public"."certificate_result_from"("typed" "text") RETURNS "public"."certificate_result"
     LANGUAGE "plpgsql" IMMUTABLE
     SET "search_path" TO ''
@@ -19398,6 +19380,22 @@ ALTER FUNCTION "public"."certificate_result_from"("typed" "text") OWNER TO "post
 
 
 COMMENT ON FUNCTION "public"."certificate_result_from"("typed" "text") IS 'Internal: a certificate result from the teacher''s list (S1-E8-12).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."certificate_shown_name"("target" "public"."certificates") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(nullif(btrim(profiles.pen_name), ''), '@' || profiles.handle)
+  from public.profiles where profiles.id = target.user_id;
+$$;
+
+
+ALTER FUNCTION "public"."certificate_shown_name"("target" "public"."certificates") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."certificate_shown_name"("target" "public"."certificates") IS 'Internal: the name a certificate prints and its check shows: the pen name, or @username without one (CERT-1).';
 
 
 
@@ -21474,12 +21472,20 @@ declare
   space public.spaces := public.space_for_power(slug, 'settings');
 begin
   return coalesce((
-    select jsonb_agg(jsonb_build_object('student', public.forum_person_json(certificates.user_id),
+    select jsonb_agg(jsonb_build_object('id', certificates.id,
+             'student', public.forum_person_json(certificates.user_id),
+             'handle', (select profiles.handle from public.profiles where profiles.id = certificates.user_id),
+             'shown_name', public.certificate_shown_name(certificates),
              'programme_name', certificates.programme_name, 'result', certificates.result,
+             'class_name', certificates.class_name, 'school_name', certificates.school_name,
+             'teacher_name', certificates.teacher_name,
+             'signatory_name', (select settings.value #>> '{}' from public.settings
+                                where settings.key = 'certificate_signatory_name'),
              'code', certificates.code, 'signed_at', certificates.signed_at,
              'is_revoked', certificates.revoked_at is not null,
              'look_colour', certificates.look_colour, 'look_pattern', certificates.look_pattern,
-             'look_seal', certificates.look_seal, 'look_crest_colours', certificates.look_crest_colours)
+             'look_seal', certificates.look_seal, 'look_crest_colours', certificates.look_crest_colours,
+             'crest', public.certificate_crest_json(certificates))
            order by certificates.signed_at desc, certificates.programme_name)
     from public.certificates where certificates.space_id = space.id), '[]'::jsonb);
 end;
@@ -39818,16 +39824,14 @@ begin
   if caller_id is null then
     raise exception 'Log in to see your certificates.' using errcode = 'insufficient_privilege';
   end if;
-  -- Step 2: their own certificates, class and contest alike.
+  -- Step 2: their own certificates, class and contest alike, each with the name it prints.
   return coalesce((
     select jsonb_agg(jsonb_build_object('id', certificates.id, 'code', certificates.code,
              'programme_name', certificates.programme_name, 'result', certificates.result,
              'class_name', certificates.class_name, 'school_name', certificates.school_name,
              'teacher_name', certificates.teacher_name, 'signed_at', certificates.signed_at,
              'is_revoked', certificates.revoked_at is not null,
-             'printed_name', certificates.printed_name,
-             'pen_name', public.display_name(profiles.handle, profiles.pen_name),
-             'name_deleted_on', public.certificate_name_deleted_on(certificates),
+             'pen_name', public.certificate_shown_name(certificates),
              'signatory_name', (select settings.value #>> '{}' from public.settings
                                 where settings.key = 'certificate_signatory_name'),
              'is_contest', certificates.contest_id is not null,
@@ -39837,7 +39841,7 @@ begin
              'look_seal', certificates.look_seal, 'look_crest_colours', certificates.look_crest_colours,
              'crest', public.certificate_crest_json(certificates))
            order by certificates.signed_at desc)
-    from public.certificates join public.profiles on profiles.id = certificates.user_id
+    from public.certificates
     where certificates.user_id = caller_id), '[]'::jsonb);
 end;
 $$;
@@ -46660,31 +46664,6 @@ ALTER FUNCTION "public"."purge_abuse_image_evidence"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."purge_abuse_image_evidence"() IS 'Job: deletes suspected abuse image evidence past its keep time without a legal hold (ADMIN-2e2b).';
-
-
-
-CREATE OR REPLACE FUNCTION "public"."purge_class_certificate_names"() RETURNS integer
-    LANGUAGE "plpgsql" SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-declare
-  removed_count integer;
-begin
-  update public.certificates set printed_name = null
-  where certificates.printed_name is not null
-    and (certificates.space_id is null
-         or exists (select 1 from public.spaces where spaces.id = certificates.space_id
-                    and spaces.archived_at < now() - interval '30 days'));
-  get diagnostics removed_count = row_count;
-  return removed_count;
-end;
-$$;
-
-
-ALTER FUNCTION "public"."purge_class_certificate_names"() OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."purge_class_certificate_names"() IS 'Internal retention job: deletes class certificates'' printed names 30 days after archiving (S1-E8-12).';
 
 
 
@@ -53565,7 +53544,7 @@ begin
     'purge_unconfirmed_accounts', 'purge_expired_exports', 'purge_deleted_pictures',
     'purge_old_staff_records', 'purge_old_audit_log', 'fold_old_daily_totals',
     'purge_abuse_image_evidence', 'blank_old_scrambled_ips',
-    'purge_old_reading_minutes', 'purge_class_certificate_names', 'purge_class_points',
+    'purge_old_reading_minutes', 'purge_class_points',
     'purge_old_staff_recent_records']
   loop
     execute format('select public.%I()', job_name) into removed_count;
@@ -56216,45 +56195,6 @@ ALTER FUNCTION "public"."set_block"("target_handle" "text", "should_block" boole
 
 
 COMMENT ON FUNCTION "public"."set_block"("target_handle" "text", "should_block" boolean) IS 'Blocks or unblocks a person by username; the other person isn''t told (S1-E5-05).';
-
-
-
-CREATE OR REPLACE FUNCTION "public"."set_certificate_printed_name"("certificate_id" "uuid", "printed_name" "text") RETURNS "jsonb"
-    LANGUAGE "plpgsql" SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-declare
-  caller_id uuid := (select auth.uid());
-  target public.certificates;
-  clean_name text := nullif(btrim(regexp_replace(coalesce(printed_name, ''), '\s+', ' ', 'g')), '');
-begin
-  if caller_id is null then
-    raise exception 'Log in to change your certificate.' using errcode = 'insufficient_privilege';
-  end if;
-  select * into target from public.certificates
-  where certificates.id = certificate_id and certificates.user_id = caller_id for update;
-  if target.id is null or target.space_id is null then
-    raise exception 'There is no such certificate.' using errcode = 'no_data_found', hint = 'certificate:missing';
-  end if;
-  if target.revoked_at is not null then
-    raise exception 'This certificate was revoked.' using errcode = 'check_violation', hint = 'certificate:revoked';
-  end if;
-  if public.certificate_name_deleted_on(target) < now() then
-    raise exception 'Printed names are deleted 30 days after the class is archived.' using errcode = 'check_violation', hint = 'certificate:name_deleted';
-  end if;
-  if char_length(clean_name) > 80 then
-    raise exception 'Write the name in 80 characters or fewer.' using errcode = 'check_violation', hint = 'certificate:name_length';
-  end if;
-  update public.certificates set printed_name = clean_name where certificates.id = target.id;
-  return jsonb_build_object('printed_name', clean_name);
-end;
-$$;
-
-
-ALTER FUNCTION "public"."set_certificate_printed_name"("certificate_id" "uuid", "printed_name" "text") OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."set_certificate_printed_name"("certificate_id" "uuid", "printed_name" "text") IS 'The student writes or clears the real name their class certificate prints (S1-E8-12 criterion 2).';
 
 
 
@@ -68630,13 +68570,14 @@ declare
   clean_code text := public.clean_certificate_code(code);
   target public.certificates;
 begin
-  -- Step 1: a certificate with this code: what it says and who signed it, never the pupil's name.
+  -- Step 1: a certificate with this code: what it says, who it was given to and who signed it.
   select * into target from public.certificates where certificates.code = clean_code;
   if target.id is not null then
     return jsonb_build_object('status', public.certificate_status(target),
       'programme_name', target.programme_name, 'result', target.result,
       'school_name', target.school_name, 'class_name', target.class_name,
       'teacher_name', target.teacher_name, 'is_contest', target.contest_id is not null,
+      'shown_name', public.certificate_shown_name(target),
       'signed_at', target.signed_at, 'revoked_at', target.revoked_at);
   end if;
   -- Step 2: a deleted certificate's code, kept so it never says "unknown" by mistake.
@@ -68651,7 +68592,7 @@ $$;
 ALTER FUNCTION "public"."verify_certificate"("code" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."verify_certificate"("code" "text") IS 'Public: whether a certificate code is valid, revoked or no longer available, with the programme, result, class, school, teacher and dates; never the pupil''s name (S1-E8-12; BOOKS-8c, user story 8.17).';
+COMMENT ON FUNCTION "public"."verify_certificate"("code" "text") IS 'Public: whether a certificate code is valid, revoked or no longer available, with the programme, result, class, school, teacher, dates and the pen name or @username it prints; never a real name (S1-E8-12; BOOKS-8c; CERT-1).';
 
 
 
@@ -87056,11 +86997,11 @@ REVOKE ALL ON FUNCTION "public"."certificate_look_from"("look" "jsonb", OUT "col
 
 
 
-REVOKE ALL ON FUNCTION "public"."certificate_name_deleted_on"("target" "public"."certificates") FROM PUBLIC;
-
-
-
 REVOKE ALL ON FUNCTION "public"."certificate_result_from"("typed" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."certificate_shown_name"("target" "public"."certificates") FROM PUBLIC;
 
 
 
@@ -90858,10 +90799,6 @@ REVOKE ALL ON FUNCTION "public"."purge_abuse_image_evidence"() FROM PUBLIC;
 
 
 
-REVOKE ALL ON FUNCTION "public"."purge_class_certificate_names"() FROM PUBLIC;
-
-
-
 REVOKE ALL ON FUNCTION "public"."purge_class_points"() FROM PUBLIC;
 
 
@@ -92037,11 +91974,6 @@ GRANT ALL ON FUNCTION "public"."set_adults_may_message"("allowed" boolean) TO "a
 
 REVOKE ALL ON FUNCTION "public"."set_block"("target_handle" "text", "should_block" boolean) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_block"("target_handle" "text", "should_block" boolean) TO "authenticated";
-
-
-
-REVOKE ALL ON FUNCTION "public"."set_certificate_printed_name"("certificate_id" "uuid", "printed_name" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."set_certificate_printed_name"("certificate_id" "uuid", "printed_name" "text") TO "authenticated";
 
 
 

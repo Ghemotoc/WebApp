@@ -1285,7 +1285,6 @@ export type Database = {
           look_crest_colours: string;
           look_pattern: string;
           look_seal: string;
-          printed_name: string | null;
           programme_name: string;
           result: Database['public']['Enums']['certificate_result'];
           revoke_reason: string | null;
@@ -1299,11 +1298,10 @@ export type Database = {
           updated_at: string;
           user_id: string;
           certificate_crest_json: Json | null;
-          certificate_name_deleted_on: string | null;
+          certificate_shown_name: string | null;
           certificate_status: string | null;
         };
-        ComputedFields:
-          'certificate_crest_json' | 'certificate_name_deleted_on' | 'certificate_status';
+        ComputedFields: 'certificate_crest_json' | 'certificate_shown_name' | 'certificate_status';
         Insert: {
           award_slot?: never;
           class_name?: string | null;
@@ -1316,7 +1314,6 @@ export type Database = {
           look_crest_colours?: string;
           look_pattern?: string;
           look_seal?: string;
-          printed_name?: string | null;
           programme_name: string;
           result: Database['public']['Enums']['certificate_result'];
           revoke_reason?: string | null;
@@ -1342,7 +1339,6 @@ export type Database = {
           look_crest_colours?: string;
           look_pattern?: string;
           look_seal?: string;
-          printed_name?: string | null;
           programme_name?: string;
           result?: Database['public']['Enums']['certificate_result'];
           revoke_reason?: string | null;
@@ -15078,7 +15074,11 @@ export type Database = {
         Returns: Json;
       };
       certificate_look_from: { Args: { look: Json }; Returns: Record<string, unknown> };
-      certificate_name_deleted_on: {
+      certificate_result_from: {
+        Args: { typed: string };
+        Returns: Database['public']['Enums']['certificate_result'];
+      };
+      certificate_shown_name: {
         Args: {
           target: Omit<
             Database['public']['Tables']['certificates']['Row'],
@@ -15086,10 +15086,6 @@ export type Database = {
           >;
         };
         Returns: string;
-      };
-      certificate_result_from: {
-        Args: { typed: string };
-        Returns: Database['public']['Enums']['certificate_result'];
       };
       certificate_status: {
         Args: {
@@ -18723,7 +18719,6 @@ export type Database = {
         Returns: string[];
       };
       purge_abuse_image_evidence: { Args: Record<PropertyKey, never>; Returns: number };
-      purge_class_certificate_names: { Args: Record<PropertyKey, never>; Returns: number };
       purge_class_points: { Args: Record<PropertyKey, never>; Returns: number };
       purge_closed_accounts: { Args: Record<PropertyKey, never>; Returns: number };
       purge_deleted_chapters: { Args: Record<PropertyKey, never>; Returns: number };
@@ -19787,10 +19782,6 @@ export type Database = {
       series_suggestions: { Args: Record<PropertyKey, never>; Returns: Json };
       set_adults_may_message: { Args: { allowed: boolean }; Returns: undefined };
       set_block: { Args: { should_block: boolean; target_handle: string }; Returns: Json };
-      set_certificate_printed_name: {
-        Args: { certificate_id: string; printed_name: string };
-        Returns: Json;
-      };
       set_chapter_character_present: {
         Args: { chapter_code: string; character_id: string; is_present: boolean };
         Returns: Json;
