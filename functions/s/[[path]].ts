@@ -7,11 +7,13 @@
  * and the tests: it takes the app's index.html, asks get_link_preview() what a visitor who isn't
  * logged in may see, and writes the Open Graph tags, the story page's JSON-LD, noindex for a
  * writer's chapter and, for a classic's chapter, its heading and text (SEO-FIX-2,
- * server/chapter-text-html.ts) into the page. The app then starts in the browser as on any other address.
+ * server/chapter-text-html.ts) and, for a book page, its title and contents (SEO-FIX-3,
+ * server/book-contents-html.ts) into the page. The app then starts in the browser as on any other address.
  * Settings: VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, the same public values the app is built
  * with (Cloudflare → Workers & Pages → the Pages project → Settings → Variables and Secrets; Pages
  * gives them to Functions as well as to the build). Without them the page goes out without tags.
  */
+import { fetchBookContents } from '../../server/book-contents-html';
 import { fetchChapterBody } from '../../server/chapter-text-html';
 import { fetchLinkPreview, handleSharedLink } from '../../server/link-preview';
 import { withSecurityHeaders } from '../../server/security-headers';
@@ -44,6 +46,8 @@ export const onRequestGet = async (context: PagesContext): Promise<Response> => 
     findPreview: (address) => fetchLinkPreview(settings, address),
     // A classic's chapter text, written into the first HTML (SEO-FIX-2).
     findChapterBody: (address) => fetchChapterBody(settings, address),
+    // A book page's title and contents, with links to a classic's chapters (SEO-FIX-3).
+    findBookContents: (storySlug) => fetchBookContents(settings, storySlug),
   });
   // The security headers (QA-1c): Cloudflare's _headers file doesn't reach a function's answer.
   return withSecurityHeaders(answer, context.env.VITE_SUPABASE_URL ?? '');

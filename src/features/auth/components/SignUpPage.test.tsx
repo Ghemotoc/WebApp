@@ -359,9 +359,7 @@ describe('the date of birth (DOB-1)', () => {
     fillForm();
     bornYearsAgo(17);
     fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
-    expect(
-      await screen.findByText(/This early test is for invited adults only/),
-    ).toBeInTheDocument();
+    expect(await screen.findByText(/Right now .* is for adults only/)).toBeInTheDocument();
     expect(signUp).not.toHaveBeenCalled();
   });
 

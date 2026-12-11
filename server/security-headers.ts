@@ -119,8 +119,12 @@ export function securityHeaders(supabaseUrl: string): Record<string, string> {
   };
 }
 
+/** How long browsers and crawlers keep a file from /assets/, whose name changes with its contents. */
+export const HASHED_ASSET_CACHE = 'public, max-age=31536000, immutable';
+
 /**
- * The dist/_headers file for Cloudflare Pages: the headers above on every address.
+ * The dist/_headers file for Cloudflare Pages: the headers above on every address, and a year's
+ * caching for the files in /assets/ (SEO-FIX-3).
  *
  * @param supabaseUrl - VITE_SUPABASE_URL the app is built with
  * @returns the file's text
@@ -133,6 +137,12 @@ export function cloudflareHeadersFile(supabaseUrl: string): string {
     '# Written by vite.config.ts from server/security-headers.ts at build time (QA-1c). Do not edit.',
     '/*',
     ...lines,
+    // SEO-FIX-3: Vite names every file in /assets/ after its contents, so a file there never
+    // changes. Cloudflare's default (four hours, then check again) made Google fetch the same
+    // scripts again and again: 85% of its crawl requests were scripts, not pages (Search Console
+    // crawl stats, 11 Dec 2026). A year and "immutable" tell browsers and crawlers to keep them.
+    '/assets/*',
+    `  Cache-Control: ${HASHED_ASSET_CACHE}`,
     '',
   ].join('\n');
 }
