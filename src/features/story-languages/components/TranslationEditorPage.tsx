@@ -37,6 +37,7 @@ import { PhoneTranslateNotice } from './PhoneTranslateNotice';
 import { SideBySidePapers } from './SideBySidePapers';
 import { TranslationEditorHeader } from './TranslationEditorHeader';
 import { languageAttributes } from '@/lib/text-direction';
+import { useTitleLimitHint } from '@/components/ui/titleLimit';
 
 /** The outcomes that are good news; the rest are shown as problems. */
 const goodOutcomes: readonly TranslationOutcome[] = ['saved', 'published'];
@@ -77,6 +78,7 @@ function EditorCard(props: {
 }) {
   const { t } = useStoryLanguagesTranslation();
   const { editor, place } = props;
+  const titleHint = useTitleLimitHint(editor.state.title, MAXIMUM_CHAPTER_TITLE_LENGTH);
   const { source } = props.draft;
   const language = languageOwnName(source.languageCode);
   return (
@@ -87,6 +89,7 @@ function EditorCard(props: {
         {...languageAttributes(source.languageCode)}
         value={editor.state.title}
         maxLength={MAXIMUM_CHAPTER_TITLE_LENGTH}
+        hint={titleHint}
         autoComplete="off"
         onChange={(event) => editor.setTitle(event.target.value)}
         className="max-w-[480px]"

@@ -1,5 +1,6 @@
 {
   "yearBeforeChrist": "{{year}} BC",
+  "titleLimit": "Titles can be up to {{max}} characters.",
   "home": {
     "documentTitle": "{{productName}}",
     "eyebrow": "For writers and readers",

@@ -1,5 +1,6 @@
 {
   "yearBeforeChrist": "{{year}} î.Hr.",
+  "titleLimit": "Titlurile pot avea cel mult {{max}} de caractere.",
   "home": {
     "documentTitle": "{{productName}}",
     "eyebrow": "Pentru scriitori și cititori",

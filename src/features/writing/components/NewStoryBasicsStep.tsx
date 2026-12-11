@@ -22,6 +22,7 @@ import type { SetStoryAnswer, StoryAnswers, StoryFieldErrors } from '../hooks/st
 import { GenrePickerField } from './GenrePickerField';
 import { SetInCountriesField } from './SetInCountriesField';
 import { TagInput } from './TagInput';
+import { useTitleLimitHint } from '@/components/ui/titleLimit';
 
 /** What the step needs. */
 export interface NewStoryBasicsStepProps {
@@ -34,6 +35,7 @@ export interface NewStoryBasicsStepProps {
 function TitleAndBlurb({ answers, errors, set }: NewStoryBasicsStepProps) {
   const { t } = useTranslation('writing');
   const words = answers.categorySlug === 'poetry' ? 'newStory.poetry' : 'newStory';
+  const titleHint = useTitleLimitHint(answers.title, MAXIMUM_TITLE_LENGTH);
   return (
     <>
       <TextInput
@@ -41,6 +43,7 @@ function TitleAndBlurb({ answers, errors, set }: NewStoryBasicsStepProps) {
         label={t(`${words}.title`)}
         value={answers.title}
         maxLength={MAXIMUM_TITLE_LENGTH}
+        hint={titleHint}
         autoComplete="off"
         onChange={(event) => set('title', event.target.value)}
         errorMessage={errors.title === undefined ? undefined : t(errors.title)}

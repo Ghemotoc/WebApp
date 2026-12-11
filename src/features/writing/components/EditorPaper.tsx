@@ -32,6 +32,7 @@ import { minutesForWords } from '@/features/reading/lib/chapterEndLine';
 import { chapterHeading } from '@/lib/chapter-kinds';
 import { languageAttributes } from '@/lib/text-direction';
 import { MAXIMUM_CHAPTER_TITLE_LENGTH } from '@/schemas/chapter';
+import { TitleLimitLine } from '@/components/ui/TitleLimitLine';
 
 import type { ChapterKindState } from '../hooks/useChapterKind';
 import type { ChapterLayoutState } from '../hooks/useChapterLayout';
@@ -177,10 +178,17 @@ function ChapterTitleField(props: EditorPaperProps) {
         value={props.title}
         maxLength={MAXIMUM_CHAPTER_TITLE_LENGTH}
         autoComplete="off"
+        aria-describedby="chapter-title-limit"
         {...languageAttributes(props.language)}
         onChange={(event) => props.onTitleChange(event.target.value)}
         onBlur={props.onTitleBlur}
         className="tmc-editor-title min-h-11 w-full border-0 bg-transparent p-0 text-ink-heading"
+      />
+      {/* TITLES-1: says why the field stopped, only once the title is 200 characters long. */}
+      <TitleLimitLine
+        id="chapter-title-limit"
+        value={props.title}
+        maximum={MAXIMUM_CHAPTER_TITLE_LENGTH}
       />
     </>
   );

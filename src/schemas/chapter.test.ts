@@ -33,8 +33,12 @@ describe('chapterDraftSchema', () => {
     expect(chapterDraftSchema.safeParse({ ...good, body: 'x \\\\<script>' }).success).toBe(false);
   });
 
-  it('refuses an over-long title or body', () => {
-    expect(chapterDraftSchema.safeParse({ ...good, title: 't'.repeat(121) }).success).toBe(false);
+  it('takes a title of 200 characters and refuses 201 (TITLES-1)', () => {
+    expect(chapterDraftSchema.safeParse({ ...good, title: 't'.repeat(200) }).success).toBe(true);
+    expect(chapterDraftSchema.safeParse({ ...good, title: 't'.repeat(201) }).success).toBe(false);
+  });
+
+  it('refuses an over-long body', () => {
     expect(chapterDraftSchema.safeParse({ ...good, body: 'a'.repeat(100_001) }).success).toBe(
       false,
     );

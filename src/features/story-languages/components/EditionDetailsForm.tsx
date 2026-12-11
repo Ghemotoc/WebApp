@@ -19,6 +19,7 @@ import type { StoryLanguage } from '../api/storyLanguages';
 import { useEditionDetails } from '../hooks/useEditionDetails';
 import { useStoryLanguagesTranslation } from '../registerStoryLanguagesTranslations';
 import { languageAttributes } from '@/lib/text-direction';
+import { useTitleLimitHint } from '@/components/ui/titleLimit';
 
 /**
  * Renders the card.
@@ -29,6 +30,7 @@ import { languageAttributes } from '@/lib/text-direction';
 export function EditionDetailsForm({ edition }: { edition: StoryLanguage }) {
   const { t } = useStoryLanguagesTranslation();
   const form = useEditionDetails(edition);
+  const titleHint = useTitleLimitHint(form.title, MAXIMUM_TITLE_LENGTH);
   const language = languageOwnName(edition.languageCode);
   return (
     <section
@@ -55,6 +57,7 @@ export function EditionDetailsForm({ edition }: { edition: StoryLanguage }) {
           {...languageAttributes(edition.languageCode)}
           value={form.title}
           maxLength={MAXIMUM_TITLE_LENGTH}
+          hint={titleHint}
           autoComplete="off"
           onChange={(event) => form.setTitle(event.target.value)}
         />
