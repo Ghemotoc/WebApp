@@ -97,7 +97,7 @@ The plan says to decide the mobile approach in iteration 2. These are the realis
 | i18n | i18next with `ro` and `en` JSON files | CI fails on missing keys |
 | Backend | Our own Supabase project in the EU (West EU, Ireland, eu-west-1) from day one, opened in Robert's name and moved to the company (section 1.11) | Decided 17 Oct 2026, 11:20 (replaces Q37, Lovable's database first). Claude Code builds first; every schema change goes through a migration from day one. S1-E1-06 is no longer needed |
 | Database rules | Postgres row-level security plus a few `security definer` functions for actions that span tables | Tested with pgTAP |
-| Search | Postgres full-text search with the `romanian` and `english` configurations and `unaccent` | Enough for Stage 1; no search service needed |
+| Search | Postgres full-text search with the `romanian` and `english` configurations and `unaccent`, plus the dictionary of each story's own language (SEARCH-2b) and close spellings with `pg_trgm` (SEARCH-2a) | Enough for Stage 1; no search service needed |
 | Scheduled jobs | `pg_cron` | Ranking, age rule changes on 1 January, retention purges, scheduled chapters |
 | Age check | Yoti Age Verification Service: hosted page opened in the system browser, result by signed webhook to an edge function | Decided 16 Oct 2026; price, buffer and contract **OPEN** (S1-E2-08) |
 | Teaser and link previews | An edge function that renders a small HTML page with Open Graph tags for `/s/:story/:chapter` | A single-page app alone can't give WhatsApp or TikTok a preview |

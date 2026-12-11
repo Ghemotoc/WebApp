@@ -29,4 +29,5 @@ and one row per story.
   match.
 
 The database half is `supabase/migrations/…_s1_e5_04_search.sql`, with the typo fixes in
-`…_search_2a_typo_fixes.sql`.
+`…_search_2a_typo_fixes.sql` and word forms in every story language in
+`…_search_2b_word_forms.sql`.
