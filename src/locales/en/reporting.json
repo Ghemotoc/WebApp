@@ -1,6 +1,5 @@
 {
   "dialog": {
-    "eyebrow": "Report",
     "title": {
       "profile": "Report this profile",
       "story": "Report this story",
@@ -21,13 +20,13 @@
       "story_series": "Report this series"
     },
     "anonymous": "{{item}}. They won’t see who reported it.",
-    "whatIsWrong": "What’s wrong?",
+    "whatIsWrong": "Why?",
     "pickOne": "Pick the reason that fits best.",
     "reasonMissing": "Choose a reason first.",
     "details": "Anything else? (optional)",
     "detailsHint": "Tell us anything that helps us check. At most {{max}} characters.",
     "detailsTooLong": "That’s too long. Keep it under 2,000 characters.",
-    "aPersonReads": "A person on our team reads every report. Nothing changes until we’ve checked it.",
+    "aPersonReads": "A person on the team reads it and says what was decided.",
     "messageContext": "We’ll send this message and up to 20 messages before it, so the person who checks can see what happened.",
     "close": "Close",
     "cancel": "Cancel",
