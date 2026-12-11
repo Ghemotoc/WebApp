@@ -31,6 +31,7 @@ import { useFoundSpaces } from '@/features/spaces/hooks/useSpaces';
 
 import { useFoundWritersList } from '../hooks/useSearchGroupList';
 import { useSearchSuggestion } from '../hooks/useSearchSuggestion';
+import { useSearchMeaning } from '../hooks/useSearchMeaning';
 import { useSearchUnderstanding } from '../hooks/useSearchUnderstanding';
 import {
   correctionFor,
@@ -39,6 +40,7 @@ import {
   paramsForTab,
   paramsKeepingTypedTerm,
   searchTabs,
+  sortInUse,
   storiesRequest,
   tabFrom,
   type SearchTab,
@@ -188,10 +190,11 @@ function countText(total: number | null, hasMore = false): string {
  *
  * @param term - the search term
  * @param request - the stories list with its filters
+ * @param isReady - false while the stories wait for the words' meaning (SEARCH-2d)
  * @returns the four lists
  */
-function useSearchTabs(term: string, request: ListRequest) {
-  const stories = useStoryList(request);
+function useSearchTabs(term: string, request: ListRequest, isReady: boolean) {
+  const stories = useStoryList(request, isReady);
   const writers = useFoundWritersList(term);
   const together = useForumSearch({ term, forumSlug: null, authorHandle: null });
   const spaces = useFoundSpaces(term, spacesPageSize);
@@ -212,6 +215,8 @@ interface ShownSearch {
   applied: AppliedSearch | null;
   /** True while the page still waits on what the words mean or on a suggestion: nothing shows. */
   isSettling: boolean;
+  /** False while the stories wait for the words' meaning (SEARCH-2d). */
+  isReady: boolean;
 }
 
 /**
@@ -220,7 +225,8 @@ interface ShownSearch {
  *
  * @param term - the words as typed, from the address
  * @param params - the address's query string
- * @returns the applied search (or null), the words, the list and whether it is known yet
+ * @returns the applied search (or null), the words, the list, whether it is known yet and
+ *   whether the words' meaning is (SEARCH-2d)
  */
 function useUnderstoodSearch(term: string, params: URLSearchParams) {
   const isExact = params.get(exactParam) === '1';
@@ -228,8 +234,11 @@ function useUnderstoodSearch(term: string, params: URLSearchParams) {
   const applied = applyUnderstanding(understanding, params);
   const words = applied === null ? term : applied.words;
   const baseRequest = storiesRequest(words, params);
-  const request = applied === null ? baseRequest : requestWithUnderstanding(baseRequest, applied);
-  return { applied, words, baseRequest, request, isKnown };
+  const filtered = applied === null ? baseRequest : requestWithUnderstanding(baseRequest, applied);
+  // SEARCH-2d: with Best match, the words' meaning finds stories worded differently too.
+  const meaning = useSearchMeaning(words, sortInUse(filtered) === 'relevance');
+  const request = { ...filtered, queryMeaning: meaning.queryMeaning };
+  return { applied, words, baseRequest, request, isKnown, isMeaningKnown: meaning.isKnown };
 }
 
 /**
@@ -245,12 +254,14 @@ function useShownSearch(term: string, params: URLSearchParams): ShownSearch {
   // Step 1: the filters read from the words, and the stories for the words left.
   const understood = useUnderstoodSearch(term, params);
   const { applied, words, baseRequest, request: typedRequest } = understood;
-  const typedStories = useStoryList(typedRequest);
+  const isReady = understood.isMeaningKnown;
+  const typedStories = useStoryList(typedRequest, isReady);
   const { suggestion, isKnown } = useSearchSuggestion(words);
   // Step 2: whether to correct, and how. Until the suggestion is known, an empty result waits,
   // so "No stories match" doesn't flash before the corrected results.
-  const isSettling = !understood.isKnown || (typedStories.total === 0 && !isKnown);
-  const shown = { term: words, request: typedRequest, baseRequest, applied, isSettling };
+  const isUnderstood = understood.isKnown && isReady;
+  const isSettling = !isUnderstood || (typedStories.total === 0 && !isKnown);
+  const shown = { term: words, request: typedRequest, baseRequest, applied, isSettling, isReady };
   const kind = correctionFor({ suggestion, typedTotal: typedStories.total, params });
   if (kind === null || suggestion === null) return { ...shown, correction: null };
   // Step 3: the corrected words go back in place of the typed ones, filters' words kept.
@@ -263,8 +274,9 @@ function useShownSearch(term: string, params: URLSearchParams): ShownSearch {
     suggestionAddress: `/search?${paramsForSuggestion(params, correctedTerm).toString()}`,
   };
   // Step 4: "Did you mean" leaves the typed search on screen; a replacement searches anew.
-  if (kind === 'offer') return { ...shown, correction, isSettling: !understood.isKnown };
-  const request = { ...typedRequest, key: suggestion };
+  if (kind === 'offer') return { ...shown, correction, isSettling: !isUnderstood };
+  // The meaning was the typed words'; the corrected words search by words alone.
+  const request = { ...typedRequest, key: suggestion, queryMeaning: null };
   return { ...shown, term: suggestion, request, correction, isSettling: false };
 }
 
@@ -281,7 +293,7 @@ export function SearchResults({ term }: { term: string }) {
   const shown = useShownSearch(term, params);
   // SEARCH-2c: when every word was a filter, the other tabs still search for the words as typed.
   const peopleTerm = shown.term.trim() === '' ? term : shown.term;
-  const lists = useSearchTabs(peopleTerm, shown.request);
+  const lists = useSearchTabs(peopleTerm, shown.request, shown.isReady);
   const counts: Record<SearchTab, string> = {
     stories: countText(lists.stories.total),
     writers: countText(lists.writers.total),
