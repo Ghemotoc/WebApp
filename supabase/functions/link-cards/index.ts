@@ -2,7 +2,7 @@
  * Supabase Edge Function link-cards: draws the link preview cards (NEWLOOK-13b, boards P02, P03
  * and P07; Robert, 11 Dec 2026, 07:01 UTC: "Supabase, on each change"). The logic is in
  * worker.ts (what to draw and keep), drawings.ts and cards.ts (what a card holds), all shared
- * with the tests; this file only wires in the drawing library, the fonts, the logo and the
+ * with the tests; this file only wires in the drawing library, the fonts, the cat and the
  * secrets.
  *
  * Who calls it: the database, every 2 minutes while a card is due and no batch is running
@@ -19,10 +19,10 @@
  *    (the same key). Until both are set the job does nothing and pages keep the colour square.
  * Supabase gives every Edge Function SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.
  *
- * Fonts: Inter 400 and 600, Literata 600 and Funnel Display 700 as WOFF files in fonts/, one a
+ * Fonts: Inter 400 and 600 and Literata 600 as WOFF files in fonts/, one a
  * weight with every letter set merged in (the drawing library reads TTF, OTF and WOFF, not
  * WOFF2; scripts/link-cards/merge-card-fonts.py), from Fontsource, SIL Open Font Licence
- * (fonts/OFL-*.txt). The logo is the site's emblem (public/brand), copied to brand/.
+ * (fonts/OFL-*.txt). The brand is the quiet cat from the brand kit, in brand/.
  */
 // @ts-expect-error Deno resolves npm: imports; the repository's type check (Node) can't.
 import { ImageResponse } from 'npm:@vercel/og@^0';
@@ -54,7 +54,7 @@ interface CardFont {
 
 /**
  * The font files: family, file prefix and weight. Each is ONE file holding every letter set
- * (latin, latin-ext, cyrillic, greek, vietnamese; Funnel Display latin only), merged by
+ * (latin, latin-ext, cyrillic, greek, vietnamese), merged by
  * scripts/link-cards/merge-card-fonts.py: given separate letter-set files the drawing library
  * fell back between them letter by letter, drawing Ă in the wrong weight and Ț as a box.
  */
@@ -62,7 +62,6 @@ const fontFiles: Array<{ name: string; prefix: string; weight: 400 | 600 | 700 }
   { name: 'Inter', prefix: 'inter', weight: 400 },
   { name: 'Inter', prefix: 'inter', weight: 600 },
   { name: 'Literata', prefix: 'literata', weight: 600 },
-  { name: 'Funnel Display', prefix: 'funnel-display', weight: 700 },
 ];
 
 /**
@@ -101,8 +100,8 @@ function cardFonts(): Promise<CardFont[]> {
 }
 
 /**
- * The brand the cards carry: the name from the BRAND_NAME secret and the emblem by day and on
- * the deep plum card. Null while the secret is unset, so the worker answers "not set up".
+ * The brand the cards carry: the name from the BRAND_NAME secret (for the alt texts and a class
+ * card's title) and the quiet cat, revolver on light cards and cream on dark ones. Null while the secret is unset, so the worker answers "not set up".
  *
  * @returns the brand, or null
  */
@@ -110,16 +109,12 @@ async function cardBrand(): Promise<CardBrand | null> {
   const name = (Deno.env.get('BRAND_NAME') ?? '').trim();
   if (name === '') return null;
   const toDataAddress = (bytes: Uint8Array) => `data:image/svg+xml;base64,${btoa(String.fromCharCode(...bytes))}`;
-  const [light, dark, mark, markOnDark] = await Promise.all([
-    readOwnFile('brand/emblem-light.svg'),
-    readOwnFile('brand/emblem-dark.svg'),
+  const [mark, markOnDark] = await Promise.all([
     readOwnFile('brand/cat-revolver.svg'),
     readOwnFile('brand/cat-cream.svg'),
   ]);
   return {
     name,
-    logo: toDataAddress(light),
-    logoOnDark: toDataAddress(dark),
     mark: toDataAddress(mark),
     markOnDark: toDataAddress(markOnDark),
   };

@@ -84,7 +84,7 @@ function fakeProject(answers: FakeAnswers, drawing: Uint8Array = pngBytes) {
     supabaseUrl: 'https://project.example',
     serviceRoleKey: 'service-key',
     workerKey: 'worker-key',
-    brand: { name: 'Example', logo: 'data:,a', logoOnDark: 'data:,b', mark: 'data:,c', markOnDark: 'data:,d' },
+    brand: { name: 'Example', mark: 'data:,c', markOnDark: 'data:,d' },
     wordsByLanguage: { en: englishWords, ro: romanianWords },
     draw: async () => drawing,
     newName: () => `00000000-0000-4000-8000-00000000000${(nameNumber += 1)}`,

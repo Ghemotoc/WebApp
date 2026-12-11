@@ -15,11 +15,12 @@ import {
   bigCat,
   cardFoot,
   cardFrame,
+  cardTitle,
   coverOf,
   FACE_SIZE,
   iconCircle,
   kicker,
-  READING_FONT,
+  oneLineKicker,
   twoLines,
   withoutEndStop,
   wordsColumn,
@@ -78,52 +79,37 @@ export function chapterPlace(details: ChapterCardDetails, cardWords: CardWords):
   return fillIn(details.is_poem ? card.poemOf : card.chapterOf, values);
 }
 
+/** The chapter card's big title for a short title (board .lp-t.xl), the thread's (.lp-t.m). */
+const XL_TITLE = { fontSize: 100, lineHeight: 104 };
+const MEDIUM_TITLE = { fontSize: 72, lineHeight: 78 };
+
 /**
- * The big title's size on a chapter card: the board's 100 px for a short title (.lp-t.xl), the
- * story card's sizes for longer ones.
+ * A chapter's title: the board's 100 px for a short one (.lp-t.xl), the story card's sizes for
+ * longer ones, never more than three lines.
  *
  * @param title - the chapter's title
- * @returns the title box
+ * @param columnWidth - the words' width
+ * @returns the title
  */
-function chapterTitle(title: string): CardNode {
-  const { fontSize, lineHeight } = title.length <= 16 ? { fontSize: 100, lineHeight: 104 } : cardTitleSize(title);
-  return words(
-    { fontFamily: READING_FONT, fontWeight: 600, fontSize, lineHeight: `${lineHeight}px`, letterSpacing: -0.02 * fontSize },
-    title,
-  );
+function chapterTitle(title: string, columnWidth: number): CardNode {
+  return cardTitle(title, cardColours.ink, columnWidth, title.length <= 16 ? XL_TITLE : cardTitleSize(title));
 }
 
 /**
  * A thread's title, a size down from a page's (board .lp-t.m, 72 px), smaller when long.
  *
  * @param title - the thread's title
- * @returns the title box
+ * @param columnWidth - the words' width
+ * @returns the title
  */
-function threadTitle(title: string): CardNode {
-  const { fontSize, lineHeight } = title.length <= 48 ? { fontSize: 72, lineHeight: 78 } : cardTitleSize(title);
-  return words(
-    { fontFamily: READING_FONT, fontWeight: 600, fontSize, lineHeight: `${lineHeight}px`, letterSpacing: -0.02 * fontSize },
-    title,
-  );
+function threadTitle(title: string, columnWidth: number): CardNode {
+  return cardTitle(title, cardColours.ink, columnWidth, title.length <= 48 ? MEDIUM_TITLE : cardTitleSize(title));
 }
 
 /**
- * A page's title on a card with an icon (board .lp-t, sized by cardTitleSize()).
- *
- * @param title - the title
- * @returns the title box
- */
-function pageTitle(title: string): CardNode {
-  const { fontSize, lineHeight } = cardTitleSize(title);
-  return words(
-    { fontFamily: READING_FONT, fontWeight: 600, fontSize, lineHeight: `${lineHeight}px`, letterSpacing: -0.02 * fontSize },
-    title,
-  );
-}
-
-/**
- * A chapter's card (board P02, sky): the story's cover, the chapter's place, its title, the story
- * and writer, then minutes and genre. A chapter with no title shows its place as the title.
+ * A chapter's card (board P02, sky, canvas Version 48): the story's cover, the chapter's place, its
+ * title, the story and writer, then Read chapter beside the minutes. A chapter with no title
+ * shows its place as the title.
  *
  * @param details - the chapter's details
  * @param cardWords - the card's words
@@ -131,22 +117,46 @@ function pageTitle(title: string): CardNode {
  * @returns the card
  */
 export function chapterCard(details: ChapterCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
+  const width = wordsWidthBeside(CHAPTER_COVER_WIDTH);
   const place = chapterPlace(details, cardWords);
-  const top: CardNode[] = details.title === null ? [chapterTitle(place)] : [kicker(place), chapterTitle(details.title)];
+  const top: CardNode[] =
+    details.title === null ? [chapterTitle(place, width)] : [kicker(place), chapterTitle(details.title, width)];
   const storyLine = fillIn(cardWords.card.storyBy, { story: details.story_title, writer: details.writer });
   top.push(words({ fontWeight: 600, fontSize: 34, lineHeight: '42px' }, storyLine));
   const { minutes_one: one, minutes_few: few, minutes_other: other } = cardWords.card;
-  const facts = [countPhrase(details.language, { one, few, other }, details.minutes)];
-  if (details.genre !== null && details.genre !== '') facts.push(details.genre);
+  const minutes = countPhrase(details.language, { one, few, other }, details.minutes);
+  const foot = cardFoot(cardWords.card.actions.readChapter, minutes);
   const cover = { title: details.story_title, rating: details.rating, cover: details.cover, classicAuthor: null };
-  return cardFrame(cardColours.sky, cardColours.ink, [
-    coverOf(cover, CHAPTER_COVER_WIDTH),
-    wordsColumn(top, cardFoot(facts.join(' · ')), CHAPTER_COVER_WIDTH),
-  ], bigCat(brand, false));
+  return cardFrame(
+    cardColours.sky,
+    cardColours.ink,
+    [coverOf(cover, CHAPTER_COVER_WIDTH), wordsColumn(top, foot, CHAPTER_COVER_WIDTH)],
+    bigCat(brand, false),
+  );
 }
 
 /**
- * A public space's card (board P04, green): its name, its description and who may post.
+ * A card with a line icon in a white circle on the left and the words beside it (board P04).
+ *
+ * @param parts - the colour, icon, words and foot
+ * @param brand - the brand
+ * @returns the card
+ */
+function circleCard(
+  parts: { background: string; icon: string; top: CardNode[]; foot: CardNode },
+  brand: CardBrand,
+): CardNode {
+  return cardFrame(
+    parts.background,
+    cardColours.ink,
+    [iconCircle(parts.icon), wordsColumn(parts.top, parts.foot, FACE_SIZE)],
+    bigCat(brand, false),
+  );
+}
+
+/**
+ * A public space's card (board P04, green, Version 48): "Public space", its name, its description,
+ * then Open space beside who may post.
  *
  * @param details - the space's details
  * @param cardWords - the card's words
@@ -154,18 +164,17 @@ export function chapterCard(details: ChapterCardDetails, cardWords: CardWords, b
  * @returns the card
  */
 export function spaceCard(details: SpaceCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
-  const top: CardNode[] = [kicker(cardWords.card.publicSpace), pageTitle(details.name)];
-  if (details.line !== null) top.push(twoLines(details.line, cardColours.body, wordsWidthBeside(FACE_SIZE)));
+  const width = wordsWidthBeside(FACE_SIZE);
+  const top: CardNode[] = [kicker(cardWords.card.publicSpace), cardTitle(details.name, cardColours.ink, width)];
+  if (details.line !== null) top.push(twoLines(details.line, cardColours.body, width));
   const posting = details.posting === 'anyone' ? cardWords.card.anyonePosts : cardWords.card.membersPost;
-  return cardFrame(cardColours.green, cardColours.ink, [
-    iconCircle(icons.people),
-    wordsColumn(top, cardFoot(posting), FACE_SIZE),
-  ], bigCat(brand, false));
+  const foot = cardFoot(cardWords.card.actions.openSpace, posting);
+  return circleCard({ background: cardColours.green, icon: icons.people, top, foot }, brand);
 }
 
 /**
- * A thread's card (board P04, green): "Thread in <space>" and the thread's title. Never a post's
- * words or who wrote it.
+ * A thread's card (board P04, green, Version 48): "Thread · <space>" on one line, the thread's
+ * title and Join the talk. Never a post's words or who wrote it.
  *
  * @param details - the thread's details
  * @param cardWords - the card's words
@@ -173,19 +182,19 @@ export function spaceCard(details: SpaceCardDetails, cardWords: CardWords, brand
  * @returns the card
  */
 export function threadCard(details: ThreadCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
+  const width = wordsWidthBeside(FACE_SIZE);
   const top: CardNode[] = [
-    kicker(fillIn(cardWords.card.threadIn, { space: details.space_name })),
-    threadTitle(details.title),
+    oneLineKicker(fillIn(cardWords.card.threadIn, { space: details.space_name }), width),
+    threadTitle(details.title, width),
   ];
-  return cardFrame(cardColours.green, cardColours.ink, [
-    iconCircle(icons.reply),
-    wordsColumn(top, cardFoot(cardWords.card.publicSpace), FACE_SIZE),
-  ], bigCat(brand, false));
+  const foot = cardFoot(cardWords.card.actions.joinTalk, '');
+  return circleCard({ background: cardColours.green, icon: icons.reply, top, foot }, brand);
 }
 
 /**
- * A card that names nothing (board P04): "A private space" on the box colour, or "A class on
- * <site>" on pink. The same picture serves every private space or class in a language.
+ * A card that names nothing (board P04, Version 48): "Private space", "Members only" and Log in to
+ * open on the box colour, or "Class", "A class on <site>" and Join class on pink. The same picture
+ * serves every private space or class in a language.
  *
  * @param details - the kind and language
  * @param cardWords - the card's words
@@ -195,16 +204,16 @@ export function threadCard(details: ThreadCardDetails, cardWords: CardWords, bra
 export function noNameCard(details: NoNameCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const { card } = cardWords;
   const isClass = details.kind === 'class';
+  const width = wordsWidthBeside(FACE_SIZE);
   const title = isClass ? fillIn(card.classTitle, { site: brand.name }) : card.privateSpaceTitle;
   const top: CardNode[] = [
-    kicker(isClass ? card.classes : card.together),
-    pageTitle(title),
-    twoLines(isClass ? card.classLine : card.privateSpaceLine, cardColours.body, wordsWidthBeside(FACE_SIZE)),
+    kicker(isClass ? card.classes : card.privateSpace),
+    cardTitle(title, cardColours.ink, width),
+    twoLines(isClass ? card.classLine : card.privateSpaceLine, cardColours.body, width),
   ];
-  return cardFrame(isClass ? cardColours.pink : cardColours.box, cardColours.ink, [
-    iconCircle(isClass ? icons.graduation : icons.lock),
-    wordsColumn(top, cardFoot(''), FACE_SIZE),
-  ], bigCat(brand, false));
+  const foot = cardFoot(isClass ? card.actions.joinClass : card.actions.logInToOpen, '');
+  const background = isClass ? cardColours.pink : cardColours.box;
+  return circleCard({ background, icon: isClass ? icons.graduation : icons.lock, top, foot }, brand);
 }
 
 /**

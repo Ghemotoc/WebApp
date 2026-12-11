@@ -15,7 +15,6 @@ import {
   COVER_WIDTH,
   coverOf,
   FACE_SIZE,
-  factChips,
   kicker,
   READING_FONT,
   storyCover,
@@ -44,8 +43,25 @@ import { moreCardAltText, moreCardTree } from './more-drawings.ts';
 import { websiteCardAltText, websiteCardTree } from './website-drawings.ts';
 
 /**
- * A story's card (board P02): chips, title, writer, two lines of blurb, then chapters and status,
- * or "For mature readers" for an Adult story.
+ * The kicker of a story's card (board P02, Version 48): its genre (or category), then
+ * "For mature readers" on an Adult story, or the story's state otherwise ("Mystery · Ongoing").
+ *
+ * @param details - the story's details
+ * @param cardWords - the card's words
+ * @returns the kicker's words
+ */
+function storyKicker(details: StoryCardDetails, cardWords: CardWords): string {
+  const category = details.category_slug === null ? null : (cardWords.card.categories[details.category_slug] ?? null);
+  const kind = details.genre !== null && details.genre !== '' ? details.genre : category;
+  const state = details.rating === '18_plus' ? cardWords.card.forMatureReaders : cardWords.card[details.completion];
+  return [kind, state].filter((part): part is string => part !== null && part !== '').join(' · ');
+}
+
+/**
+ * A story's card (board P02, canvas Version 48): genre and state, the title, "by" the writer, then
+ * Start reading with the chapters beside it. The blurb goes in the page's description instead,
+ * where it reads at any size. An Adult story's card says "For mature readers" and gives its state
+ * in the foot.
  *
  * @param details - the story's details
  * @param cardWords - the card's words
@@ -53,29 +69,30 @@ import { websiteCardAltText, websiteCardTree } from './website-drawings.ts';
  * @returns the card
  */
 export function storyCard(details: StoryCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
-  const chips = [
-    details.category_slug === null ? null : (cardWords.card.categories[details.category_slug] ?? null),
-    details.genre,
-    cardWords.card[details.completion],
-  ].filter((chip): chip is string => chip !== null && chip !== '');
-  const top: CardNode[] = [factChips(chips), cardTitle(details.title, cardColours.ink, true)];
-  top.push(words({ fontWeight: 600, fontSize: 34, lineHeight: '40px' }, details.writer));
-  if (details.blurb !== null) top.push(twoLines(details.blurb, cardColours.body, wordsWidthBeside(COVER_WIDTH)));
+  const width = wordsWidthBeside(COVER_WIDTH);
+  const top: CardNode[] = [
+    kicker(storyKicker(details, cardWords)),
+    cardTitle(details.title, cardColours.ink, width),
+    words({ fontWeight: 600, fontSize: 34, lineHeight: '42px' }, fillIn(cardWords.card.by, { writer: details.writer })),
+  ];
   const isAdult = details.rating === '18_plus';
   // No "0 chapters" on a story whose chapters were all taken down again.
   const footFacts = details.chapter_count > 0 ? [chaptersPhrase(details, cardWords)] : [];
-  if (isAdult) footFacts.push(cardWords.card.forMatureReaders);
+  if (isAdult) footFacts.push(cardWords.card[details.completion]);
+  const foot = cardFoot(cardWords.card.actions.startReading, footFacts.join(' · '));
   // P02: an Adult story's card sits on the Isabelline box colour, the others on lilac.
   const background = isAdult ? cardColours.box : cardColours.lilac;
-  return cardFrame(background, cardColours.ink, [
-    coverOf(storyCover(details), COVER_WIDTH),
-    wordsColumn(top, cardFoot(footFacts.join(' · ')), COVER_WIDTH),
-  ], bigCat(brand, false));
+  return cardFrame(
+    background,
+    cardColours.ink,
+    [coverOf(storyCover(details), COVER_WIDTH), wordsColumn(top, foot, COVER_WIDTH)],
+    bigCat(brand, false),
+  );
 }
 
 /**
- * A classic's card (board P03): deep plum, "Classic", title, author and year, then chapters and
- * "Public domain" (the source and licence stay on the page).
+ * A classic's card (board P03, Version 48): deep plum, "Classic", title, author and year, then
+ * Read free beside "Public domain" (the source and licence stay on the page).
  *
  * @param details - the classic's details
  * @param cardWords - the card's words
@@ -86,20 +103,21 @@ export function classicCard(details: StoryCardDetails, cardWords: CardWords, bra
   const byline = details.year === null ? details.writer : `${details.writer} · ${details.year}`;
   const top: CardNode[] = [
     kicker(cardWords.card.classic),
-    cardTitle(details.title, cardColours.white),
+    cardTitle(details.title, cardColours.white, wordsWidthBeside(COVER_WIDTH)),
     words({ fontWeight: 600, fontSize: 34, lineHeight: '42px' }, byline),
   ];
-  const chapters = details.chapter_count > 0 ? [chaptersPhrase(details, cardWords)] : [];
-  const footFacts = [...chapters, cardWords.card.publicDomain].join(' · ');
-  return cardFrame(cardColours.ink, cardColours.white, [
-    coverOf(storyCover(details), COVER_WIDTH),
-    wordsColumn(top, cardFoot(footFacts), COVER_WIDTH),
-  ], bigCat(brand, true));
+  const foot = cardFoot(cardWords.card.actions.readFree, cardWords.card.publicDomain);
+  return cardFrame(
+    cardColours.ink,
+    cardColours.white,
+    [coverOf(storyCover(details), COVER_WIDTH), wordsColumn(top, foot, COVER_WIDTH)],
+    bigCat(brand, true),
+  );
 }
 
 /**
- * A writer's card (board P03): the initial in a white circle, the name, their line, then their
- * stories and chapters. Never likes, reads or followers (P07).
+ * A writer's card (board P03, Version 48): "Writer", the name, their line, then See stories beside
+ * their stories and chapters. Never likes, reads or followers (P07).
  *
  * @param details - the writer's details
  * @param cardWords - the card's words
@@ -107,8 +125,34 @@ export function classicCard(details: StoryCardDetails, cardWords: CardWords, bra
  * @returns the card
  */
 export function writerCard(details: WriterCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
+  const width = wordsWidthBeside(FACE_SIZE);
+  const top: CardNode[] = [kicker(cardWords.card.writer), cardTitle(details.name, cardColours.ink, width, XL_TITLE)];
+  if (details.line !== null) top.push(twoLines(details.line, cardColours.body, width));
+  // Only counts above nought: a new writer's card shows their name and line alone.
+  const counts: string[] = [];
+  if (details.story_count > 0) counts.push(storiesPhrase(details, cardWords));
+  if (details.chapter_count > 0) counts.push(chaptersPhrase(details, cardWords));
+  const foot = cardFoot(cardWords.card.actions.seeStories, counts.join(' · '));
+  return cardFrame(
+    cardColours.sky,
+    cardColours.ink,
+    [writerFace(details), wordsColumn(top, foot, FACE_SIZE)],
+    bigCat(brand, false),
+  );
+}
+
+/** The writer's name is the big title of the profile card (board .lp-t.xl). */
+const XL_TITLE = { fontSize: 100, lineHeight: 104 };
+
+/**
+ * The writer's initial in a white circle (board .lp-av).
+ *
+ * @param details - the writer's details
+ * @returns the circle
+ */
+function writerFace(details: WriterCardDetails): CardNode {
   const initial = Array.from(details.name)[0]?.toLocaleUpperCase(details.language) ?? '';
-  const face = box(
+  return box(
     {
       width: FACE_SIZE,
       height: FACE_SIZE,
@@ -125,15 +169,6 @@ export function writerCard(details: WriterCardDetails, cardWords: CardWords, bra
     },
     initial,
   );
-  const top: CardNode[] = [cardTitle(details.name, cardColours.ink)];
-  if (details.line !== null) top.push(twoLines(details.line, cardColours.body, wordsWidthBeside(FACE_SIZE)));
-  // Only counts above nought: a new writer's card shows their name and line alone.
-  const chips: string[] = [];
-  if (details.story_count > 0) chips.push(storiesPhrase(details, cardWords));
-  if (details.chapter_count > 0) chips.push(chaptersPhrase(details, cardWords));
-  if (chips.length > 0) top.push(factChips(chips));
-  const column = wordsColumn(top, cardFoot(''), FACE_SIZE);
-  return cardFrame(cardColours.sky, cardColours.ink, [face, column], bigCat(brand, false));
 }
 
 /**
