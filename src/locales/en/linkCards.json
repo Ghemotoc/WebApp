@@ -1,0 +1,27 @@
+{
+  "card": {
+    "chapters_one": "{{count}} chapter",
+    "chapters_few": "{{count}} chapters",
+    "chapters_other": "{{count}} chapters",
+    "stories_one": "{{count}} story",
+    "stories_few": "{{count}} stories",
+    "stories_other": "{{count}} stories",
+    "ongoing": "Ongoing",
+    "completed": "Completed",
+    "forMatureReaders": "For mature readers",
+    "classic": "Classic",
+    "publicDomain": "Public domain",
+    "categories": {
+      "fiction": "Fiction",
+      "nonfiction_essays": "Non-fiction",
+      "poetry": "Poetry",
+      "plays": "Plays"
+    }
+  },
+  "alt": {
+    "story": "{{title}} by {{writer}}, a story on {{site}}.",
+    "matureStory": "{{title}} by {{writer}}, a story for mature readers on {{site}}.",
+    "classic": "{{title}} by {{author}}, a classic on {{site}}.",
+    "writer": "{{name}}, a writer on {{site}}: {{stories}}."
+  }
+}
