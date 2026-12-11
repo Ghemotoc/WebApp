@@ -106,8 +106,8 @@
     "tag": "#{{tag}}"
   },
   "correction": {
-    "didYouMean": "Did you mean <link>{{suggestion}}</link>?",
+    "didYouMean": "Did you mean <go>{{suggestion}}</go>?",
     "showing": "Showing results for <strong>{{suggestion}}</strong>.",
-    "searchInstead": "Search for <link>{{typed}}</link> instead"
+    "searchInstead": "Search for <go>{{typed}}</go> instead"
   }
 }
