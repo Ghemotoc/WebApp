@@ -10,7 +10,7 @@
  * find it (S1-E11-46).
  * Who shows it: CaseList.
  */
-import type { TFunction } from 'i18next';
+import type { MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
@@ -18,35 +18,33 @@ import { queueRowMark } from '@/features/staff/hooks/useQueueKeys';
 
 import type { QueueCase } from '../api/moderationQueue';
 
+import { claimedText, reasonText } from './caseWords';
 import { CaseSignals } from './CaseSignals';
 import { DeadlineLabel } from './DeadlineLabel';
-
-/**
- * What was reported: the reason (or the source for an order or a picture) and the item.
- *
- * @param theCase - the case
- * @param t - the moderation translator
- * @returns the heading words
- */
-function reasonText(theCase: QueueCase, t: TFunction<'moderation'>): string {
-  if (theCase.source !== 'report') return t(`sources.${theCase.source}`);
-  return theCase.topReason === null ? t('reasons.none') : t(`reasons.${theCase.topReason}`);
-}
 
 /** A table cell: 12 px by 16 px; under 768 px the cells stack (board S02, NEWLOOK-14). */
 const cellClasses = 'px-4 py-3 align-top max-md:block max-md:py-1';
 
+/** What a row needs. */
+interface CaseRowProps {
+  theCase: QueueCase;
+  /** True while this case is open in the side panel. */
+  isOpen: boolean;
+  /** Opens this case in the side panel (board S02). */
+  onOpen: (caseId: string) => void;
+}
+
 /**
- * Who holds the case, in a few words: "You", the moderator's username or "Not claimed".
+ * Opens the side panel when a click lands on the row itself, not on its link: the link keeps
+ * opening the full case page, which is also the keyboard's way in.
  *
- * @param theCase - the case
- * @param t - the moderation translations
- * @returns the words for the Claimed cell
+ * @param event - the click
+ * @param open - opens the panel
  */
-function claimedText(theCase: QueueCase, t: TFunction<'moderation'>): string {
-  if (theCase.claimedByMe) return t('claims.cellMine');
-  if (theCase.claimedByHandle === null) return t('claims.cellNone');
-  return `@${theCase.claimedByHandle}`;
+function openUnlessLink(event: MouseEvent<HTMLTableRowElement>, open: () => void) {
+  const target = event.target as HTMLElement;
+  if (target.closest('a, button') !== null) return;
+  open();
 }
 
 /**
@@ -56,7 +54,7 @@ function claimedText(theCase: QueueCase, t: TFunction<'moderation'>): string {
  * @param props.theCase - the case
  * @returns a table row
  */
-export function CaseRow({ theCase }: { theCase: QueueCase }) {
+export function CaseRow({ theCase, isOpen, onOpen }: CaseRowProps) {
   const { t } = useTranslation('moderation');
   const account =
     theCase.reportedHandle === null
@@ -66,7 +64,12 @@ export function CaseRow({ theCase }: { theCase: QueueCase }) {
           ageBand: t(`ageBands.${theCase.reportedAgeBand}`),
         });
   return (
-    <tr className="border-b border-border last:border-b-0 max-md:block max-md:py-2">
+    // Step 0: a click anywhere else on the row shows the case in the side panel (board S02).
+    <tr
+      aria-current={isOpen ? 'true' : undefined}
+      onClick={(event) => openUnlessLink(event, () => onOpen(theCase.id))}
+      className={`cursor-pointer border-b border-border last:border-b-0 max-md:block max-md:py-2 ${isOpen ? 'bg-(--staff-pick)' : ''}`}
+    >
       {/* Step 1: the code opens the case; the tier says how long the team has. */}
       <td className={`${cellClasses} whitespace-nowrap`}>
         <Link
