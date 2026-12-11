@@ -68,7 +68,7 @@ test.describe('report dialog (S1-E10-01)', () => {
     await expect(dialog.getByText('@adult_writer. They won’t see who reported it.')).toBeVisible();
     await expect(dialog.getByRole('radio')).toHaveCount(13);
     const labels = await dialog
-      .getByRole('group', { name: 'What’s wrong?' })
+      .getByRole('group', { name: 'Why?' })
       .locator('label')
       .allInnerTexts();
     expect(labels).toEqual(reasonLabels);

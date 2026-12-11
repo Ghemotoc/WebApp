@@ -732,6 +732,10 @@ The app follows the decision or the DoD rule on the right; the boards still draw
 | J11-Report (NEWLOOK-12b) | The number in Funnel Display 700 (kit `.hjnum`) | Literata 600 in the title size: Funnel Display is the wordmark's only (NEWLOOK-1a) |
 | J11-Report (NEWLOOK-12b) | Name 1fr and Email 180 px side by side (kit `.hjtwo`) | Two equal columns from 600 px: 180 px is too narrow for an address and its hint |
 | J11-Report (NEWLOOK-12b) | Nothing under the card's meta line | One more meta line: what we keep from the name and email and for how long, with the Privacy notice link (GDPR art. 13); the old side column's "What happens next" and "Have an account?" are gone, as drawn |
+| J12-ReportForm (NEWLOOK-12b) | "Report The Salt Mine Choir" | "Report this story" (the kind, S1-E10-01), with the item's name in the line under it beside "They won't see who reported it", which the board leaves out |
+| J12-ReportForm (NEWLOOK-12b) | Ten reasons under "Why?" | The thirteen reasons of the database enum (S1-E10-01), with the chosen reason's hint under them |
+| J12-ReportForm (NEWLOOK-12b) | No helplines in the dialog | "Is someone in danger right now?" stays above the form (S1-E10-13a: a report is never the tool for an emergency) |
+| J12-ReportForm (NEWLOOK-12b) | The copied-work fields alone at the right | "Anything else? (optional)" stays under them for every reason, and a message adds what goes with it (S1-E9-02) |
 | J08-Legal (bundle 10) | The document's opening summary as plain text | Kept in a tinted box like each section's short version, so the summary and the full sections read apart |
 | J08-Legal (NEWLOOK-12b) | No document title over the parts; only the list's current link names the document | The title stays as a heading for screen readers only, so the page's outline names the document |
 | J08-Legal (NEWLOOK-12b) | The parts start straight after the status note | The document's own "In short" list comes first, as a box like the parts (it is in every legal text) |

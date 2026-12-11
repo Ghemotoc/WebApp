@@ -1,6 +1,5 @@
 {
   "dialog": {
-    "eyebrow": "Raportare",
     "title": {
       "profile": "Raportează acest profil",
       "story": "Raportează această poveste",
@@ -21,13 +20,13 @@
       "story_series": "Raportează seria"
     },
     "anonymous": "{{item}}. Nu va vedea cine a raportat.",
-    "whatIsWrong": "Ce nu e în regulă?",
+    "whatIsWrong": "De ce?",
     "pickOne": "Alege motivul care se potrivește cel mai bine.",
     "reasonMissing": "Alege mai întâi un motiv.",
     "details": "Altceva? (opțional)",
     "detailsHint": "Spune-ne orice ne ajută să verificăm. Cel mult {{max}} de caractere.",
     "detailsTooLong": "E prea lung. Păstrează sub 2.000 de caractere.",
-    "aPersonReads": "O persoană din echipa noastră citește fiecare raportare. Nimic nu se schimbă până nu verificăm.",
+    "aPersonReads": "Un om din echipă o citește și spune ce s-a decis.",
     "messageContext": "Vom trimite acest mesaj și până la 20 de mesaje dinaintea lui, ca persoana care verifică să vadă ce s-a întâmplat.",
     "close": "Închide",
     "cancel": "Renunță",
