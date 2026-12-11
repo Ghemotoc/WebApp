@@ -1,6 +1,6 @@
 /**
  * Unit tests for the link preview cards' drawings (NEWLOOK-13b, boards P02, P03 and P07): what
- * each card holds, the P07 rules (no cover art from Young Adult or Adult stories, "For mature
+ * each card holds, the P07 rules (no cover colour on an Adult story with sexual content, "For mature
  * readers", no fast-moving numbers on a writer card, alt text on every card) and the letters the
  * fonts can draw. The drawing library itself only runs in the Edge Function, so these read the
  * plain trees drawings.ts builds.
@@ -108,8 +108,20 @@ describe('the story card (board P02)', () => {
     );
   });
 
-  it('never draws a Young Adult or Adult story’s cover colours (P07): the plain cover instead', () => {
-    expect(coverColourFor(story({ rating: '16_plus' }))).toBeNull();
+  it('draws a Young Adult or 16+ story’s cover in its own colour (Robert, 11 Dec 2026)', () => {
+    expect(coverColourFor(story({ rating: '13_plus' }))).toBe(linkPreviewPalette.violet);
+    expect(coverColourFor(story({ rating: '16_plus' }))).toBe(linkPreviewPalette.violet);
+  });
+
+  it('draws an Adult story’s cover in its colour unless it is marked plain (sexual content)', () => {
+    const adultCover = { kind: 'drawn', background: 'violet', style: 'label' };
+    expect(coverColourFor(story({ rating: '18_plus', cover: { ...adultCover, plain: false } }))).toBe(
+      linkPreviewPalette.violet,
+    );
+    expect(coverColourFor(story({ rating: '18_plus', cover: { ...adultCover, plain: true } }))).toBeNull();
+  });
+
+  it('keeps the plain cover for any Adult story whose details carry no plain flag', () => {
     expect(coverColourFor(story({ rating: '18_plus' }))).toBeNull();
   });
 

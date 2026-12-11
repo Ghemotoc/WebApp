@@ -8,7 +8,8 @@
  * objects ({ type, props }) and never imports the drawing library.
  *
  * The P07 rules this file keeps (the database keeps the rest, link_card_*_details()):
- * - a Young Adult or Adult story draws the plain cover, never its colours or picture;
+ * - an Adult story with sexual content or nudity, or an Erotica genre, draws the plain cover
+ *   (Robert, 11 Dec 2026; every other story shows its cover's colour);
  * - an Adult story adds "For mature readers";
  * - a writer card shows no likes, reads or followers (numbers that move fast);
  * - every card has alt text.
@@ -50,7 +51,11 @@ export interface StoryCardDetails {
   completion: 'ongoing' | 'completed';
   chapter_count: number;
   year: number | null;
-  cover: { kind: string; background: string | null; style: string | null };
+  /**
+   * plain: the cover is drawn plain, never in its colour (an Adult story with sexual content or
+   * nudity, or an Erotica genre; Robert, 11 Dec 2026). Older details leave it out.
+   */
+  cover: { kind: string; background: string | null; style: string | null; plain?: boolean };
 }
 
 /** A writer's details as link_card_writer_details() gives them. */
@@ -379,18 +384,20 @@ export function isLightColour(hex: string): boolean {
 }
 
 /**
- * The cover's background on a card. P07: no cover art from Young Adult and Adult stories, so
- * anything but an Everyone story draws the plain cover. An Everyone story's cover shows the colour
- * the site draws it in: a drawn cover the writer's colour, an automatic or uploaded one the
- * automatic design's colour, which link_card_story_details() works out from the ID
- * (automatic_cover_background(); Robert, 11 Dec 2026). Uploaded pictures are not drawn yet,
- * on the site or here (docs/board-fixes.md).
+ * The cover's background on a card: the colour the site draws the cover in, whatever the rating
+ * (Robert, 11 Dec 2026, replacing P07's plain cover for every Young Adult and Adult story). Only
+ * an Adult story with sexual content or nudity, or an Erotica genre, draws the plain cover, as
+ * link_card_story_details() marks it ('plain'); a card from before that flag keeps the plain cover
+ * for any Adult story, so nothing older shows more than it did. A drawn cover shows the writer's
+ * colour, an automatic or uploaded one the automatic design's colour (automatic_cover_background()).
+ * Uploaded pictures are not drawn yet, on the site or here (docs/board-fixes.md).
  *
  * @param details - the story's details
  * @returns the background colour, or null for the plain cover
  */
 export function coverColourFor(details: Pick<StoryCardDetails, 'rating' | 'cover'>): string | null {
-  if (details.rating !== 'all_ages') return null;
+  const isPlain = details.cover.plain ?? details.rating === '18_plus';
+  if (isPlain) return null;
   const background = details.cover.background ?? '';
   const palette: Record<string, string> = linkPreviewPalette;
   // Ink only when the database sent no colour the palette knows (an older card's details).
