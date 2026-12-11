@@ -79,7 +79,7 @@ test.describe('moderation queue (S1-E10-03a)', () => {
     expect(links[0]).toBe('TCO-0001');
     expect(links).toContain(reference);
 
-    const row = page.getByRole('listitem').filter({ hasText: reference });
+    const row = page.getByRole('row').filter({ hasText: reference });
     await expect(row).toContainText('7 days');
     await expect(row).toContainText('6 d 23 h left');
     await expect(row).toContainText('Spam');
