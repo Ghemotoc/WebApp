@@ -195,6 +195,23 @@ async function expectMoveUnavailable(page: Page, title: string, move: string) {
  * move a few steps, hold over the other card, then let go. `whileHeld` runs before the drop, so
  * a test can look at the landing gap.
  */
+/** The cards drawn as the faint outline a picked-up card leaves in its old place (board E28). */
+function liftedCards(page: Page): Locator {
+  return page.locator('[data-testid="atlas-board-card"][class*="opacity-45"]');
+}
+
+/**
+ * Drags a published chapter and waits for the note that asks first (board E28). A release that
+ * lands nowhere changes nothing and asks nothing, so when no note comes the card is dragged again,
+ * as a person would; the note itself must then show.
+ */
+async function dragUntilAsked(page: Page, fromTitle: string, ontoTitle: string, question: Locator) {
+  await expect(async () => {
+    await dragCard(page, fromTitle, ontoTitle);
+    await expect(question).toBeVisible({ timeout: 3000 });
+  }).toPass({ timeout: 30_000 });
+}
+
 async function dragCard(
   page: Page,
   fromTitle: string,
@@ -218,7 +235,10 @@ async function dragCard(
     // Held over the upper part of the other card, so the dragged card lands in front of it.
     await page.mouse.move(onto.x + onto.width / 2, onto.y + 5, { steps: 12 });
     try {
+      // Both signs of a live drag: the landing gap, and the picked-up card's faint outline in its
+      // old place (BoardCard, opacity-45), so a gap left from the last drop is never taken for one.
       await expect(gap).toBeVisible({ timeout: 1500 });
+      await expect(liftedCards(page)).toHaveCount(1, { timeout: 1500 });
     } catch (noGap) {
       // Says what the page looked like, so a failure can be traced without a trace file.
       const state = await page.evaluate(() => ({
@@ -408,7 +428,9 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     await question.getByRole('button', { name: 'Put it back' }).click();
     await expect(question).toBeHidden();
     await expect.poll(bookOrder).toBe('Furtuna,Calmul,Zorii');
-    await dragCard(page, 'Zorii', 'Furtuna');
+    // The second drag starts right after the note closes; on a busy runner it can be released
+    // before the board takes it up (#823 shard 1 hung here once, then passed in 7 s on retry).
+    await dragUntilAsked(page, 'Zorii', 'Furtuna', question);
     await question.getByRole('button', { name: 'Move it' }).click();
     await expect.poll(() => columnTitles(page, 'Act I')).toEqual(['Zorii', 'Furtuna']);
     await expect.poll(bookOrder).toBe('Zorii,Furtuna,Calmul');
