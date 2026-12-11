@@ -38,8 +38,9 @@ select is((public.schedule_chapter(pg_temp.code(), now() + interval '1 day')) ->
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000007');
 select public.follow_writer('adult_writer', true);
 
--- 2. Before its time: nothing anywhere.
-select ok(public.get_story_page('statia-meteo-seed01')::text not like '%Release checklist secret%',
+-- 2. Before its time: nothing anywhere. The page itself answers null while the story has no
+-- readable chapter yet, which hides the scheduled one too, so a missing page counts as hidden.
+select ok(coalesce(public.get_story_page('statia-meteo-seed01')::text, '') not like '%Release checklist secret%',
   'before its time, the story page''s chapter list leaves the scheduled chapter out');
 select ok(pg_temp.chapter_as_reader(pg_temp.code()) not like '%Words nobody may read yet%',
   'before its time, a follower can''t open the scheduled chapter by its address');
