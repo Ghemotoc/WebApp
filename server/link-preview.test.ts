@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
   escapeHtml,
   handleSharedLink,
+  linkCardFrom,
   parseSharedAddress,
   previewColour,
   previewText,
@@ -355,6 +356,33 @@ describe('the page a shared link serves', () => {
     expect(html).not.toContain('link-previews/sky.png');
   });
 
+  it('shows the story’s drawn link card as a large picture with its alt text (NEWLOOK-13b)', async () => {
+    const withCard: LinkPreview = {
+      ...chapterPreview,
+      card: {
+        url: 'https://project.example/storage/v1/object/public/link-cards/abc.png',
+        alt: 'Stația meteo de "Lia"',
+      },
+    };
+    const { html } = await open('/s/statia-meteo', withCard);
+    expect(html).toContain(
+      '<meta property="og:image" content="https://project.example/storage/v1/object/public/link-cards/abc.png">',
+    );
+    expect(html).toContain('<meta property="og:image:width" content="1200">');
+    expect(html).toContain('<meta property="og:image:height" content="630">');
+    expect(html).toContain(
+      '<meta property="og:image:alt" content="Stația meteo de &quot;Lia&quot;">',
+    );
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
+    expect(html).not.toContain('/link-previews/');
+  });
+
+  it('keeps the colour square while no card is drawn', async () => {
+    const { html } = await open('/s/statia-meteo', { ...chapterPreview, card: null });
+    expect(html).toContain('/link-previews/');
+    expect(html).toContain('<meta name="twitter:card" content="summary">');
+  });
+
   it('marks an unknown or hidden address noindex and adds no preview', async () => {
     const { response, html } = await open('/s/nu-exista', null);
     expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
@@ -366,5 +394,19 @@ describe('the page a shared link serves', () => {
     const { response, html } = await open('/s/statia-meteo', new Error('offline'));
     expect(response.status).toBe(200);
     expect(html).toBe(indexHtml);
+  });
+});
+
+describe('linkCardFrom', () => {
+  it('builds the card’s public address in the link-cards bucket', () => {
+    expect(linkCardFrom('https://project.example', { path: 'abc.png', alt: 'A card' })).toEqual({
+      url: 'https://project.example/storage/v1/object/public/link-cards/abc.png',
+      alt: 'A card',
+    });
+  });
+
+  it('gives nothing while no card is drawn', () => {
+    expect(linkCardFrom('https://project.example', null)).toBeNull();
+    expect(linkCardFrom('https://project.example', undefined)).toBeNull();
   });
 });

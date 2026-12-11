@@ -126,6 +126,40 @@ export interface LinkPreview {
    * the picture itself (IDEAS-2f); null otherwise, and the preview keeps the cover colour.
    */
   picture: { address: PicturePreviewAddress; alt: string } | null;
+  /**
+   * The story's drawn link card (NEWLOOK-13b, boards P02 and P03): its public address in the
+   * link-cards bucket and its alt text, or null (or left out) while none is drawn, and the
+   * preview keeps the colour square.
+   */
+  card?: LinkCard | null;
+}
+
+/** A drawn 1200 × 630 link card (NEWLOOK-13b). */
+export interface LinkCard {
+  url: string;
+  alt: string;
+}
+
+/** The size of a drawn link card (supabase/functions/link-cards/cards.ts, board P07). */
+const LINK_CARD_WIDTH = 1200;
+const LINK_CARD_HEIGHT = 630;
+
+/**
+ * A drawn card's public address, from the database's { path, alt }.
+ *
+ * @param supabaseUrl - the project's address
+ * @param card - what the database gave, or null
+ * @returns the card, or null
+ */
+export function linkCardFrom(
+  supabaseUrl: string,
+  card: { path: string; alt: string } | null | undefined,
+): LinkCard | null {
+  if (card === null || card === undefined || card.path === '') return null;
+  return {
+    url: `${supabaseUrl}/storage/v1/object/public/link-cards/${encodeURIComponent(card.path)}`,
+    alt: card.alt,
+  };
 }
 
 /** Where the database is: the same public values the app is built with. */
@@ -207,6 +241,8 @@ interface PreviewRow {
   first_published_at?: string | null;
   updated_at?: string | null;
   editions?: { slug: string; language_code: string }[] | null;
+  // NEWLOOK-13b: the drawn link card, null while none is drawn.
+  card?: { path: string; alt: string } | null;
 }
 
 /**
@@ -248,7 +284,14 @@ export async function fetchLinkPreview(
         });
   // Step 4: a link to one picture that may be shared shows the picture itself (IDEAS-2f).
   const picture = await findSharedPicture(settings, address, row.hides_text);
-  return { ...previewFromRow(row), isChapter: address.chapterCode !== null, passage, picture };
+  const card = linkCardFrom(settings.supabaseUrl, row.card);
+  return {
+    ...previewFromRow(row),
+    isChapter: address.chapterCode !== null,
+    passage,
+    picture,
+    card,
+  };
 }
 
 /**
@@ -601,7 +644,8 @@ function languageLinksFor(preview: LinkPreview, origin: string): string[] {
 
 /**
  * The preview's picture tags: the shared picture itself for a link to a picture that may be
- * shared (IDEAS-2f), otherwise the plain square in the cover's colour.
+ * shared (IDEAS-2f), then the story's drawn card (NEWLOOK-13b, P07: 1200 × 630, large card),
+ * otherwise the plain square in the cover's colour.
  *
  * @param preview - the story's preview
  * @param origin - the site's origin
@@ -616,12 +660,30 @@ function imageTagsFor(preview: LinkPreview, origin: string): string[] {
       `<meta name="twitter:card" content="summary_large_image">`,
     ];
   }
+  if (preview.card !== null && preview.card !== undefined) return linkCardTags(preview.card);
   const image = `${origin}/link-previews/${previewColour(preview)}.png`;
   return [
     `<meta property="og:image" content="${escapeHtml(image)}">`,
     `<meta property="og:image:width" content="${PREVIEW_IMAGE_SIDE}">`,
     `<meta property="og:image:height" content="${PREVIEW_IMAGE_SIDE}">`,
     `<meta name="twitter:card" content="summary">`,
+  ];
+}
+
+/**
+ * The picture tags of a drawn link card: its address, size and alt text, and the large card on
+ * X (board P07). Shared by story pages and profiles (server/profile-head.ts).
+ *
+ * @param card - the drawn card
+ * @returns the og:image and twitter:card tags
+ */
+export function linkCardTags(card: LinkCard): string[] {
+  return [
+    `<meta property="og:image" content="${escapeHtml(card.url)}">`,
+    `<meta property="og:image:width" content="${LINK_CARD_WIDTH}">`,
+    `<meta property="og:image:height" content="${LINK_CARD_HEIGHT}">`,
+    `<meta property="og:image:alt" content="${escapeHtml(card.alt)}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
   ];
 }
 

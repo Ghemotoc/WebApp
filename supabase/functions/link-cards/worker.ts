@@ -1,0 +1,276 @@
+/**
+ * The link-cards worker: draws the link preview cards that are due and keeps them as files
+ * (NEWLOOK-13b; Robert, 11 Dec 2026, 07:01 UTC: "Supabase, on each change").
+ *
+ * What it does, in order, for each call from the database:
+ * 1. refuses any call without the worker key (LINK_CARD_WORKER_KEY here, link_card_worker_key in
+ *    the Vault);
+ * 2. asks the database which cards are due (link_card_worker_claim()), with what each may show;
+ * 3. deletes at once the files of cards that may no longer exist (a story deleted or hidden, a
+ *    profile closed or turned under 18);
+ * 4. draws each due card, checks it is a PNG under 600 KB (board P07: WhatsApp's limit) and
+ *    uploads it under a new random name (apps keep a link's old card a while);
+ * 5. points the cards at their new files (link_card_worker_save()) and deletes the drawings the
+ *    database didn't take, because the details changed while they were drawn.
+ * Never logged: titles, names, file names or keys (CLAUDE.md rule 12); only counts.
+ * Who calls it: index.ts in this folder, which the database calls every 2 minutes through pg_net
+ * (run_link_card_worker(), job run-link-card-worker). Tested by worker.test.ts with a fake
+ * drawing and a fake fetch.
+ */
+import { cardAltText, cardTreeFor } from './drawings.ts';
+import { canDrawCard } from './cards.ts';
+import type { CardBrand, CardDetails, CardNode, CardWords } from './cards.ts';
+
+/** The public bucket the cards live in (migration 20270205101029). */
+export const CARD_BUCKET = 'link-cards';
+
+/** The largest card file (board P07: WhatsApp shows no picture over 600 KB). */
+export const MAX_CARD_BYTES = 600 * 1024;
+
+/** One card the database says is due. */
+export interface DueCard {
+  card_id: string;
+  version: string;
+  details: CardDetails;
+}
+
+/** What the worker needs from its host. */
+export interface WorkerOptions {
+  supabaseUrl: string;
+  serviceRoleKey: string;
+  workerKey: string | undefined;
+  brand: CardBrand | null;
+  /** The card words of each language. */
+  wordsByLanguage: Record<'ro' | 'en', CardWords>;
+  /** Turns a card's tree into PNG bytes (satori and resvg in index.ts; a fake in the tests). */
+  draw: (tree: CardNode) => Promise<Uint8Array>;
+  /** A new file name; crypto.randomUUID() in index.ts. */
+  newName: () => string;
+  fetchFunction?: typeof fetch;
+}
+
+/** How a run went. */
+export interface WorkerResult {
+  drawn: number;
+  /** Cards whose words use letters the fonts lack: kept without a picture. */
+  undrawable: number;
+  saved: number;
+  failed: number;
+  withdrawn: number;
+}
+
+/** One drawn card, ready to save. */
+interface DrawnCard {
+  card_id: string;
+  version: string;
+  file_path: string;
+  alt_text: string;
+}
+
+/** A card that can't be drawn, saved without a picture so it isn't tried again. */
+interface UndrawableCard {
+  card_id: string;
+  version: string;
+  undrawable: true;
+}
+
+/**
+ * The headers every call to the project carries: the service role key (CLAUDE.md rule 2: it
+ * lives only in Edge Functions).
+ *
+ * @param options - the worker's options
+ * @returns the headers
+ */
+function serviceHeaders(options: WorkerOptions): Record<string, string> {
+  return {
+    apikey: options.serviceRoleKey,
+    Authorization: `Bearer ${options.serviceRoleKey}`,
+    'Content-Type': 'application/json',
+  };
+}
+
+/**
+ * Calls one of the worker's database functions.
+ *
+ * @param options - the worker's options
+ * @param name - the function's name
+ * @param body - its arguments
+ * @returns its JSON answer
+ * @throws Error when the database answers with an error
+ */
+async function callDatabase(options: WorkerOptions, name: string, body: unknown): Promise<unknown> {
+  const fetchFunction = options.fetchFunction ?? fetch;
+  const response = await fetchFunction(`${options.supabaseUrl}/rest/v1/rpc/${name}`, {
+    method: 'POST',
+    headers: serviceHeaders(options),
+    body: JSON.stringify(body),
+  });
+  if (!response.ok) throw new Error(`${name} answered ${response.status}`);
+  return response.json();
+}
+
+/**
+ * Deletes card files from the bucket. A failure is only counted: the nightly storage sweep
+ * deletes any file no card points to.
+ *
+ * @param options - the worker's options
+ * @param names - the files
+ * @returns true when the call worked (or there was nothing to delete)
+ */
+export async function deleteCardFiles(options: WorkerOptions, names: string[]): Promise<boolean> {
+  if (names.length === 0) return true;
+  const fetchFunction = options.fetchFunction ?? fetch;
+  const response = await fetchFunction(`${options.supabaseUrl}/storage/v1/object/${CARD_BUCKET}`, {
+    method: 'DELETE',
+    headers: serviceHeaders(options),
+    body: JSON.stringify({ prefixes: names }),
+  }).catch(() => null);
+  return response?.ok === true;
+}
+
+/**
+ * True when the bytes start with the PNG signature.
+ *
+ * @param bytes - a drawing
+ * @returns true for a PNG
+ */
+export function isPng(bytes: Uint8Array): boolean {
+  const signature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+  return signature.every((value, index) => bytes[index] === value);
+}
+
+/**
+ * Draws one card and uploads it.
+ *
+ * @param options - the worker's options
+ * @param brand - the brand
+ * @param due - the card
+ * @returns the drawn card, or null when it could not be drawn or kept
+ */
+export async function drawAndUpload(options: WorkerOptions, brand: CardBrand, due: DueCard): Promise<DrawnCard | null> {
+  // Step 1: the drawing, in the card's language.
+  const cardWords = options.wordsByLanguage[due.details.language];
+  const bytes = await options.draw(cardTreeFor(due.details, cardWords, brand)).catch(() => null);
+  if (bytes === null || !isPng(bytes) || bytes.length > MAX_CARD_BYTES) return null;
+  // Step 2: the file, under a new random name (never a user ID, architecture 1.6). Apps cache a
+  // card's picture for a long time, so the file never changes once it is kept.
+  const fileName = `${options.newName()}.png`;
+  const fetchFunction = options.fetchFunction ?? fetch;
+  const response = await fetchFunction(`${options.supabaseUrl}/storage/v1/object/${CARD_BUCKET}/${fileName}`, {
+    method: 'POST',
+    headers: {
+      apikey: options.serviceRoleKey,
+      Authorization: `Bearer ${options.serviceRoleKey}`,
+      'Content-Type': 'image/png',
+      'Cache-Control': 'public, max-age=31536000, immutable',
+    },
+    // A copy on its own ArrayBuffer, the body type fetch takes.
+    body: new Uint8Array(bytes),
+  }).catch(() => null);
+  if (response?.ok !== true) return null;
+  return {
+    card_id: due.card_id,
+    version: due.version,
+    file_path: fileName,
+    alt_text: cardAltText(due.details, cardWords, brand.name),
+  };
+}
+
+/**
+ * Draws every due card of one claim and saves them.
+ *
+ * @param options - the worker's options
+ * @param brand - the brand
+ * @param dueCards - the cards
+ * @returns the counts
+ */
+async function drawDueCards(options: WorkerOptions, brand: CardBrand, dueCards: DueCard[]): Promise<Omit<WorkerResult, 'withdrawn'>> {
+  // Step 1: set aside the cards whose letters the fonts lack; they keep the colour square.
+  const undrawable: UndrawableCard[] = dueCards
+    .filter((due) => !canDrawCard(due.details))
+    .map((due) => ({ card_id: due.card_id, version: due.version, undrawable: true }));
+  const drawable = dueCards.filter((due) => canDrawCard(due.details));
+  // Step 2: draw the others one after another (each takes 30 to 50 ms of processor time).
+  const drawn: DrawnCard[] = [];
+  for (const due of drawable) {
+    const card = await drawAndUpload(options, brand, due);
+    if (card !== null) drawn.push(card);
+  }
+  // Step 3: point the cards at their files; delete the drawings the database didn't take.
+  let saved = 0;
+  const items: Array<DrawnCard | UndrawableCard> = [...drawn, ...undrawable];
+  if (items.length > 0) {
+    const answer = (await callDatabase(options, 'link_card_worker_save', { items })) as {
+      saved: number;
+      unused: string[];
+    };
+    saved = answer.saved;
+    await deleteCardFiles(options, answer.unused);
+  }
+  return {
+    drawn: drawn.length,
+    undrawable: undrawable.length,
+    saved,
+    failed: drawable.length - drawn.length,
+  };
+}
+
+/**
+ * Compares the key a caller gave with the real one, taking the same time whatever they gave
+ * (as storage-sweep does).
+ *
+ * @param given - the key in the call
+ * @param expected - the worker key
+ * @returns true when they are the same
+ */
+export function isSameKey(given: string, expected: string): boolean {
+  const givenBytes = new TextEncoder().encode(given);
+  const expectedBytes = new TextEncoder().encode(expected);
+  let difference = givenBytes.length ^ expectedBytes.length;
+  for (let index = 0; index < expectedBytes.length; index += 1) {
+    difference |= (givenBytes[index] ?? 0) ^ (expectedBytes[index] ?? 0);
+  }
+  return difference === 0;
+}
+
+/**
+ * True once the function has its key, the project's address and the service role key (set by
+ * hand at go-live, index.ts); until then every call is refused.
+ *
+ * @param options - the worker's options
+ * @returns true when set up
+ */
+function isSetUp(options: WorkerOptions): boolean {
+  return (options.workerKey ?? '') !== '' && options.serviceRoleKey !== '' && options.supabaseUrl !== '';
+}
+
+/**
+ * Answers one call from the database.
+ *
+ * @param request - the call from run_link_card_worker(), with "Authorization: Bearer <key>"
+ * @param options - the worker's options
+ * @returns { drawn, undrawable, saved, failed, withdrawn } as JSON; 405 for anything but POST, 503 while a
+ *   key or the brand is not set, 401 for a wrong key, 502 when the database couldn't be reached
+ */
+export async function handleLinkCards(request: Request, options: WorkerOptions): Promise<Response> {
+  // Step 1: only a POST with the right key, once everything is set up.
+  if (request.method !== 'POST') return Response.json({ error: 'post_only' }, { status: 405 });
+  if (!isSetUp(options) || options.brand === null) return Response.json({ error: 'not_set_up' }, { status: 503 });
+  const given = (request.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
+  if (!isSameKey(given, options.workerKey ?? '')) return Response.json({ error: 'not_allowed' }, { status: 401 });
+  try {
+    // Step 2: the due cards, and the files of withdrawn ones, deleted at once.
+    const claim = (await callDatabase(options, 'link_card_worker_claim', { batch_size: 25 })) as {
+      due: DueCard[];
+      withdrawn: string[];
+    };
+    await deleteCardFiles(options, claim.withdrawn);
+    // Step 3: draw, keep and point.
+    const counts = await drawDueCards(options, options.brand, claim.due);
+    return Response.json({ ...counts, withdrawn: claim.withdrawn.length });
+  } catch (error) {
+    // Only the status goes to the log: never a title, a name or a key.
+    console.error('link-cards: the database call failed', error instanceof Error ? error.message : 'unknown');
+    return Response.json({ error: 'database_failed' }, { status: 502 });
+  }
+}

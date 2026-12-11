@@ -292,7 +292,7 @@ Things that need a secret or talk to another company (email, the picture check, 
 | `server/security-headers.ts` | The Content Security Policy and the other security headers. `vite.config.ts` writes them into `dist/_headers` for Cloudflare and sends them from `vite preview`, so every e2e test runs under them; the `/s/` and `/c/` functions add them to their own answers. A new outside address the app loads must be added here and in `scripts/check-third-party.ts` (rule 7) | QA-1c |
 | `supabase/config.toml` | Local Supabase settings; also read by Supabase's GitHub integration | S1-E1-01 |
 | `supabase/migrations/` | Every schema change, as SQL files. The only way the database changes (CLAUDE.md rule 3). Staging gets them from Supabase's GitHub integration when main changes | S1-E1-02 onwards |
-| `supabase/functions/` | Edge functions (Deno), the only code that may hold the service role key; logic in a plain file next to `index.ts` so Vitest can test it | S1-E13-04 (`storage-sweep`) |
+| `supabase/functions/` | Edge functions (Deno), the only code that may hold the service role key; logic in a plain file next to `index.ts` so Vitest can test it | S1-E13-04 (`storage-sweep`), NEWLOOK-13b (`link-cards`) |
 | `supabase/tests/` | pgTAP database tests: an allowed and a denied test for every policy, plus the CI guards (`001` RLS on every table, `002` table kinds and `user_id`, `003` table grants match the policies) | S1-E1-02 onwards |
 | `supabase/seed.sql` | The 16 synthetic seed personas (accounts, profiles, staff roles); never real data | S1-E1-02 |
 | `supabase/README.md` | The database conventions every migration follows, the account gate and the persona list with the shared test password | S1-E1-02 |
@@ -739,6 +739,20 @@ nightly run-storage-sweep → run_storage_sweep() → pg_net → supabase/functi
 ```
 
 The schedule itself is `docs/retention.md`; every keep time is a setting (`*_keep_*`, `unconfirmed_account_days`). Deleting a row never deletes its file, so a table that points at Storage files must also be read by `storage_files_to_sweep()`. This is the first Supabase Edge Function: the logic is in `sweep.ts` (plain TypeScript, tested by Vitest), and `index.ts` only hands it Deno's settings. Tests: `212`, `supabase/functions/storage-sweep/sweep.test.ts`.
+
+**Link preview cards (NEWLOOK-13b; boards P02, P03, P07).** A shared story or adult writer's profile shows a drawn 1200 × 630 card in chat apps and on social sites. The cards are drawn ahead of time, on each change, and kept as files, so a shared link never waits for a drawing:
+
+```
+stories / chapters / profiles / moderated_items change → link_card_mark_*() triggers → link_cards.stale
+every 2 minutes run-link-card-worker → run_link_card_worker() → pg_net → supabase/functions/link-cards/index.ts
+  → worker.ts: link_card_worker_claim() (what each card may show, by the P07 rules; withdrawn files deleted at once)
+  → drawings.ts + cards.ts (plain trees) → satori via npm:@vercel/og (index.ts, fonts in fonts/) → PNG
+  → Storage upload to link-cards/<random>.png → link_card_worker_save()
+a shared link → server/link-preview.ts → get_link_preview() → card { path, alt } → og:image 1200 × 630
+a profile     → server/profile-head.ts → profile_search_head() → card (adults with open profiles only)
+```
+
+What a card may show is decided in the database (`link_card_story_details()`, `link_card_writer_details()`), never in the function: Young Adult and Adult stories draw the plain cover, an Adult story adds "For mature readers", a writer card has no likes, reads or followers, and an under-18's profile has no card. The card words come from `src/locales/<language>/linkCards.json`. A card whose words use letters the fonts lack (Arabic, Chinese, emoji) is saved as undrawable and the page keeps the colour square. Tests: `498`, `supabase/functions/link-cards/*.test.ts`, `server/link-preview.test.ts`, `server/profile-head.test.ts`.
 
 ### One journey through the whole epic (S1-E13-QA)
 

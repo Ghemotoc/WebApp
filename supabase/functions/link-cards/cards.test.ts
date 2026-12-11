@@ -1,0 +1,207 @@
+/**
+ * Unit tests for the link preview cards' drawings (NEWLOOK-13b, boards P02, P03 and P07): what
+ * each card holds, the P07 rules (no cover art from Young Adult or Adult stories, "For mature
+ * readers", no fast-moving numbers on a writer card, alt text on every card) and the letters the
+ * fonts can draw. The drawing library itself only runs in the Edge Function, so these read the
+ * plain trees drawings.ts builds.
+ */
+import { describe, expect, it } from 'vitest';
+
+import englishWords from '../../../src/locales/en/linkCards.json';
+import romanianWords from '../../../src/locales/ro/linkCards.json';
+import { linkPreviewPalette } from '../../../server/link-preview-palette';
+
+import {
+  canDrawCard,
+  cardColours,
+  cardTitleSize,
+  coverColourFor,
+  coverTitleSize,
+  countPhrase,
+  type CardBrand,
+  type CardChild,
+  type CardNode,
+  type CardWords,
+  type StoryCardDetails,
+  type WriterCardDetails,
+} from './cards';
+import { cardAltText, cardTreeFor } from './drawings';
+
+/** A stand-in brand: tests never type the product's real name (CLAUDE.md, names are settings). */
+const brand: CardBrand = { name: 'Example', logo: 'data:image/svg+xml;base64,AA==', logoOnDark: 'data:image/svg+xml;base64,AB==' };
+const english: CardWords = englishWords;
+const romanian: CardWords = romanianWords;
+
+/** An Everyone story with a drawn violet cover. */
+function story(overrides: Partial<StoryCardDetails> = {}): StoryCardDetails {
+  return {
+    kind: 'story',
+    language: 'en',
+    title: 'The Lantern Keeper',
+    writer: 'Mara Ilie',
+    blurb: 'A girl who keeps the last lantern on the coast hears a ship that is not there.',
+    rating: 'all_ages',
+    category_slug: 'fiction',
+    genre: 'Fantasy',
+    completion: 'ongoing',
+    chapter_count: 15,
+    year: null,
+    cover: { kind: 'drawn', background: 'violet', style: 'label' },
+    ...overrides,
+  };
+}
+
+/** A writer with a line. */
+function writer(overrides: Partial<WriterCardDetails> = {}): WriterCardDetails {
+  return { kind: 'writer', language: 'en', name: 'Mara Ilie', line: 'Sea stories and small towns.', story_count: 3, chapter_count: 41, ...overrides };
+}
+
+/**
+ * Every word a card draws, in order, so tests can ask what a reader would see.
+ *
+ * @param child - a card or part of one
+ * @returns the texts
+ */
+function textsOf(child: CardChild | CardChild[] | undefined): string[] {
+  if (child === undefined) return [];
+  if (Array.isArray(child)) return child.flatMap((part) => textsOf(part));
+  if (typeof child === 'string') return [child];
+  return textsOf(child.props.children);
+}
+
+/**
+ * Every node of a card, depth first.
+ *
+ * @param node - the card
+ * @returns the nodes
+ */
+function nodesOf(node: CardChild): CardNode[] {
+  if (typeof node === 'string') return [];
+  const children = node.props.children;
+  let list: CardChild[] = [];
+  if (Array.isArray(children)) list = children;
+  else if (children !== undefined) list = [children];
+  return [node, ...list.flatMap((child) => nodesOf(child))];
+}
+
+describe('the story card (board P02)', () => {
+  it('shows the category, genre and status chips, the title, the writer, the blurb and the chapters', () => {
+    const texts = textsOf(cardTreeFor(story(), english, brand));
+    expect(texts).toEqual(
+      expect.arrayContaining(['Fiction', 'Fantasy', 'Ongoing', 'The Lantern Keeper', 'Mara Ilie', '15 chapters', 'Example']),
+    );
+    expect(texts.join(' ')).toContain('last lantern');
+  });
+
+  it('draws an Everyone story’s drawn cover in its own colour', () => {
+    expect(coverColourFor(story())).toBe(linkPreviewPalette.violet);
+  });
+
+  it('never draws a Young Adult or Adult story’s cover colours (P07): the plain cover instead', () => {
+    expect(coverColourFor(story({ rating: '16_plus' }))).toBeNull();
+    expect(coverColourFor(story({ rating: '18_plus' }))).toBeNull();
+  });
+
+  it('says "For mature readers" on an Adult story and sits it on the box colour', () => {
+    const card = cardTreeFor(story({ rating: '18_plus' }), english, brand);
+    expect(textsOf(card).join(' ')).toContain('15 chapters · For mature readers');
+    expect(card.props.style?.background).toBe(cardColours.box);
+  });
+
+  it('keeps a Young Adult story on lilac without the mature line', () => {
+    const card = cardTreeFor(story({ rating: '13_plus' }), english, brand);
+    expect(textsOf(card).join(' ')).not.toContain('For mature readers');
+    expect(card.props.style?.background).toBe(cardColours.lilac);
+  });
+
+  it('carries the brand’s logo and name, never a typed product name', () => {
+    const pictures = nodesOf(cardTreeFor(story(), english, brand)).filter((node) => node.type === 'img');
+    expect(pictures.map((picture) => picture.props.src)).toEqual([brand.logo]);
+  });
+
+  it('writes the chapter count in Romanian plural forms', () => {
+    const texts = textsOf(cardTreeFor(story({ language: 'ro', chapter_count: 20 }), romanian, brand));
+    expect(texts.join(' ')).toContain('20 de capitole');
+    expect(countPhrase('ro', { one: '{{count}} capitol', few: '{{count}} capitole', other: '{{count}} de capitole' }, 1)).toBe(
+      '1 capitol',
+    );
+    expect(countPhrase('ro', { one: '{{count}} capitol', few: '{{count}} capitole', other: '{{count}} de capitole' }, 3)).toBe(
+      '3 capitole',
+    );
+  });
+});
+
+describe('the classic card (board P03)', () => {
+  it('is deep plum with white words, "Classic", the author and year and "Public domain"', () => {
+    const classic = story({ kind: 'classic', title: 'Moara cu noroc', writer: 'Ioan Slavici', year: 1881 });
+    const card = cardTreeFor(classic, english, brand);
+    const texts = textsOf(card).join(' ');
+    expect(card.props.style?.background).toBe(cardColours.ink);
+    expect(texts).toContain('Classic');
+    expect(texts).toContain('Ioan Slavici · 1881');
+    expect(texts).toContain('Public domain');
+    const pictures = nodesOf(card).filter((node) => node.type === 'img');
+    expect(pictures.map((picture) => picture.props.src)).toEqual([brand.logoOnDark]);
+  });
+});
+
+describe('the writer card (board P03)', () => {
+  it('shows the name, the line and the story and chapter counts', () => {
+    const texts = textsOf(cardTreeFor(writer(), english, brand)).join(' ');
+    expect(texts).toContain('Mara Ilie');
+    expect(texts).toContain('Sea stories and small towns.');
+    expect(texts).toContain('3 stories');
+    expect(texts).toContain('41 chapters');
+  });
+
+  it('shows no likes, reads or followers, numbers that move fast (P07)', () => {
+    const texts = textsOf(cardTreeFor(writer(), english, brand)).join(' ').toLowerCase();
+    expect(texts).not.toMatch(/like|read|follow/);
+  });
+});
+
+describe('alt text (P07: every card has one)', () => {
+  it('names the story, its writer and the site', () => {
+    expect(cardAltText(story(), english, brand.name)).toBe('The Lantern Keeper by Mara Ilie, a story on Example.');
+  });
+
+  it('says a mature story is for mature readers', () => {
+    expect(cardAltText(story({ rating: '18_plus' }), english, brand.name)).toContain('for mature readers');
+  });
+
+  it('names a writer and their stories in Romanian', () => {
+    expect(cardAltText(writer({ language: 'ro' }), romanian, brand.name)).toBe('Mara Ilie scrie pe Example: 3 povești.');
+  });
+});
+
+describe('title sizes (DoD: a title is never cut)', () => {
+  it('keeps the cover title at 10% of the cover’s width for a short title', () => {
+    expect(coverTitleSize('Fog', 300)).toBe(30);
+  });
+
+  it('shrinks a very long cover title only down to 11 px', () => {
+    expect(coverTitleSize('A'.repeat(2000), 300)).toBe(11);
+  });
+
+  it('steps the card title down for longer titles', () => {
+    expect(cardTitleSize('Short').fontSize).toBe(68);
+    expect(cardTitleSize('A'.repeat(40)).fontSize).toBe(56);
+    expect(cardTitleSize('A'.repeat(70)).fontSize).toBe(44);
+    expect(cardTitleSize('A'.repeat(120)).fontSize).toBe(36);
+  });
+});
+
+describe('letters the card fonts can draw', () => {
+  it('draws Latin with Romanian letters, Cyrillic, Greek and Vietnamese', () => {
+    expect(canDrawCard(story({ title: 'Țara de dincolo de negură' }))).toBe(true);
+    expect(canDrawCard(story({ title: 'Война и мир' }))).toBe(true);
+    expect(canDrawCard(story({ title: 'Οδύσσεια' }))).toBe(true);
+    expect(canDrawCard(story({ title: 'Truyện Kiều' }))).toBe(true);
+  });
+
+  it('refuses Arabic, Chinese and emoji, so the page keeps the colour square', () => {
+    expect(canDrawCard(story({ title: 'ألف ليلة وليلة' }))).toBe(false);
+    expect(canDrawCard(writer({ name: '李白' }))).toBe(false);
+    expect(canDrawCard(story({ blurb: 'A story about the sea 🌊' }))).toBe(false);
+  });
+});

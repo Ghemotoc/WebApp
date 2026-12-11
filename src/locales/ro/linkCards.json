@@ -1,0 +1,27 @@
+{
+  "card": {
+    "chapters_one": "{{count}} capitol",
+    "chapters_few": "{{count}} capitole",
+    "chapters_other": "{{count}} de capitole",
+    "stories_one": "{{count}} poveste",
+    "stories_few": "{{count}} povești",
+    "stories_other": "{{count}} de povești",
+    "ongoing": "În curs",
+    "completed": "Încheiată",
+    "forMatureReaders": "Pentru cititori maturi",
+    "classic": "Clasic",
+    "publicDomain": "Domeniu public",
+    "categories": {
+      "fiction": "Ficțiune",
+      "nonfiction_essays": "Non-ficțiune",
+      "poetry": "Poezie",
+      "plays": "Teatru"
+    }
+  },
+  "alt": {
+    "story": "{{title}} de {{writer}}, o poveste pe {{site}}.",
+    "matureStory": "{{title}} de {{writer}}, o poveste pentru cititori maturi pe {{site}}.",
+    "classic": "{{title}} de {{author}}, un clasic pe {{site}}.",
+    "writer": "{{name}} scrie pe {{site}}: {{stories}}."
+  }
+}

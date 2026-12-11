@@ -432,6 +432,12 @@ deno_version = 2
 [functions.storage-sweep]
 verify_jwt = false
 
+# The link preview cards (NEWLOOK-13b): the database calls it with the worker key, not a user's
+# session. Its fonts and the emblem ship with it as static files.
+[functions.link-cards]
+verify_jwt = false
+static_files = ["./functions/link-cards/fonts/*.woff", "./functions/link-cards/brand/*.svg"]
+
 [analytics]
 enabled = true
 port = 54327
