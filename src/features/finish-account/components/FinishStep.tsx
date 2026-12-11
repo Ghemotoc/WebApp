@@ -1,6 +1,6 @@
 /**
  * FinishStep: one numbered part of the Finish account card (DOB-1b, board H17): the number in a
- * round mark (Revolver by day, violet #7B3A91 at night: the selected-control colour), or a green
+ * round mark (Revolver by day, violet #7F319A at night: the selected-control colour), or a green
  * tick once the part is done, with the part's content beside it.
  *
  * Who uses it: FinishAccountPage, for "Confirm the email" and "Date of birth".

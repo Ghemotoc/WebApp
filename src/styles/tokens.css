@@ -5,7 +5,7 @@
  * (bundle G1 TOKENS): the handoff doc's "Design tokens and themes" tab and the canvas boards
  * (design/README.md links both). Light is "Lilac mist", the default theme; night is black, white
  * and grey (bundle NIGHT-1, Robert, 8 Nov 2026) on one flat near-black page since NIGHT-2 (Robert,
- * 22 Nov 2026), with each theme's button colour kept on black (Valentino #7B3A91 in Lilac mist;
+ * 22 Nov 2026), with each theme's button colour kept on black (Valentino #7F319A in Lilac mist;
  * the flat themes bundle, Robert, 23 Nov 2026). No gradient, mesh or glow in any theme: every
  * page is one flat colour (Robert, 23 Nov 2026, 18:09 UTC). The staff area has its own flat beige set
  * by day, with no purple, so staff always know where they are (handoff, Staff tab), and the same
@@ -29,13 +29,13 @@
  * values and the night values of the two blocks below. Where an older comment in those blocks
  * names an earlier colour, the value beside it is the new look's, and this list wins:
  * - day: white page #FFFFFF, Isabelline boxes #F4F0EC with the #E4DCD3 line, every other line
- *   #E4DCD3, a matte lilac top bar #F6F2FA with a #E6DCEF line and no blur, headings Revolver
- *   #2A0E33, body #33283A, meta #5F5266, the control edge #6F5A78, raspberry #BA1650 for the main
- *   button (pressed #8F0F3D) and links, Revolver for a selected chip and a pressed quiet button,
+ *   #E4DCD3, a matte lilac top bar #F6F1FB with a #E6DCEF line and no blur, headings Revolver
+ *   #2A0E33, body #33283A, meta #5F5266, the control edge #6F5A78, raspberry #CA064B for the main
+ *   button (pressed #9C0239) and links, Revolver for a selected chip and a pressed quiet button,
  *   the focus ring Revolver with a white gap, story text Revolver;
  * - night: black #0E0E10 page, #141416 top bar, #18181B boxes with #232327 cards inside, #2A2A2F
  *   lines, the control edge #6B6B75, white headings and body, meta #A1A1AA, links #FF6B9A, the
- *   raspberry main button (pressed #D0245F), violet #7B3A91 only for a selected control, story
+ *   raspberry main button (pressed #D0245F), violet #7F319A only for a selected control, story
  *   text #ECE7EF, the focus ring white;
  * - nothing is glass any more: --nav-blur is none in every set, boxes have no shadow, and only
  *   pop-overs, dialogs and covers cast one (--shadow-popover, --shadow-dialog, --shadow-cover).
@@ -72,10 +72,10 @@
   /* What bg-surface paints: the one solid box surface, never see-through (no glass outside the
      nav bars, the flat themes bundle, Robert, 23 Nov 2026, 19:26 UTC). */
   --surface-glass: var(--surface-box);
-  --tint: #f6f2fa;
+  --tint: #f6f1fb;
   /* Selected words in a chapter (NEWLOOK-5b, boards B12 and B14, kit .sel): raspberry at 16%. */
-  --chapter-selection: rgba(186, 22, 80, 0.16);
-  --panel: #f6f2fa;
+  --chapter-selection: rgba(202, 6, 75, 0.16);
+  --panel: #f6f1fb;
   --panel-border: #e6dcef;
   /* The footer band (NEWLOOK-2; every board's footer, kit .foot): Revolver by day, #141416 at
      night, with every word on it white (Robert, 27 Nov 2026: text on a dark fill is #FFFFFF). */
@@ -84,15 +84,15 @@
   /* The coloured cards of the new look (NEWLOOK-3; kit --card-sky, --card-yellow, --on-card):
      sky for Home's New chapter block, yellow for its Writing card, both with Revolver words; pink
      for the landing's Together band (NEWLOOK-3b, kit --card-pink). */
-  --card-sky: #b7e7fc;
+  --card-sky: #b4e8ff;
   --card-yellow: #f5c700;
   --card-pink: #ffd3f0;
   /* The Library's first bookshelf band (NEWLOOK-6; kit --card-lilac, board C01 Reading now). */
-  --card-lilac: #f6f2fa;
+  --card-lilac: #f6f1fb;
   --on-card: #2a0e33;
   /* The lilac hero box and its edge (NEWLOOK-4d; kit --hero, --hero-line): the visitor's sign-up
      band at the foot of a guide (board A14 .vband), the same lilac as the top bar. */
-  --hero: #f6f2fa;
+  --hero: #f6f1fb;
   --hero-line: #e6dcef;
   /* The dark hero band at the top of the Classics page (NEWLOOK-4e; board A18 .clhero): Revolver
      by day (the footer's band, so high contrast swaps it with the footer) with white words; the
@@ -102,7 +102,7 @@
   --hero-card: #fffdf8;
   /* The "Report a bug" tab's words and edge (NEWLOOK-2, kit .bugtab). */
   --bug-tab-ink: #5b2a6e;
-  --nav-glass: #f6f2fa;
+  --nav-glass: #f6f1fb;
   /* The bright rim of every glass surface (handoff: --glass-border). */
   --glass-border: #e6dcef;
   /* The main website's glass rim (--lg-rim, engage-grow-hub): raised pills and glass boxes (GLASS-3). */
@@ -123,9 +123,9 @@
    */
   /* Only the top bar at rest still paints this see-through white: it is a nav bar, the one glass
      left (boxes paint --surface-box since the flat themes bundle, 23 Nov 2026). */
-  --lg-card-bg: linear-gradient(#f6f2fa, #f6f2fa);
+  --lg-card-bg: linear-gradient(#f6f1fb, #f6f1fb);
   /* Floating bars and the current nav pill: near-solid white, one even fill. */
-  --lg-float-bg: linear-gradient(#f6f2fa, #f6f2fa);
+  --lg-float-bg: linear-gradient(#f6f1fb, #f6f1fb);
   /* Boxes are never blurred; only the nav bars are glass (Robert, 23 Nov 2026, 19:26 UTC). */
   --lg-blur: none;
   --lg-blur-narrow: none;
@@ -147,8 +147,8 @@
   --meta: #5f5266;
   /* Kickers share the heading colour (one colour set for text, Robert, 23 Nov 2026, 14:46 UTC). */
   --eyebrow: #2a0e33;
-  --link: #ba1650;
-  --link-hover: #8f0f3d;
+  --link: #ca064b;
+  --link-hover: #9c0239;
   --destructive: #b00020;
 
   /* Accents and actions. No strong yellow anywhere, a soft honey tint at most (rulebook 6). */
@@ -167,7 +167,7 @@
   /* The theme accent (buttons, active tab, bars, dots, switches, the logo): Lilac mist is plum.
      Bundle G2 sets one per theme (Robert, 7 Nov 2026, 17:52 and 18:44); at night it is a light
      Valentino #C4A6CE (23 Nov 2026). */
-  --accent: #ba1650;
+  --accent: #ca064b;
   --accent-deep: #2a0e33;
   /* The sleeping-cat logo and the wordmark: Revolver #2A0E33 in the main look (bundle LOGO-2;
      Robert, 11 Nov 2026: "In the main theme, we only use revolver ... also for the text next to
@@ -178,17 +178,17 @@
      #48125D, replacing the 11 Nov Revolver button (the simplified design, CALM-1; the cream text
      reads at 12.9:1 on it). Both ends are the same colour, so the fill is flat. The other looks
      keep their own accent gradient until CALM-2 makes every main button flat. */
-  --plum-from: #ba1650;
-  --plum-to: #ba1650;
+  --plum-from: #ca064b;
+  --plum-to: #ca064b;
   /* Text on the main buttons: pure white, as on every dark fill (Robert, 27 Nov 2026: text on a
      dark background is always pure white; it replaces the website's cream #fbf7ec). */
   --on-plum: #ffffff;
   /* Hover, press and current page: the brighter plum of the logo (GLASS-2). Every other look
      uses its own accent made a little lighter, as light as white text still reads at 4.5:1. */
-  --plum-hover-from: #8f0f3d;
-  --plum-hover-to: #8f0f3d;
+  --plum-hover-from: #9c0239;
+  --plum-hover-to: #9c0239;
   /* The segmented control's recessed track and its water bubble (bundle G3). */
-  --track: #f6f2fa;
+  --track: #f6f1fb;
   --bubble: rgba(255, 255, 255, 1);
   /*
    * The tab bar's current page, written on the bubble: the theme's link colour by day. At night
@@ -385,7 +385,7 @@
    * Night (bundle NIGHT-1; Robert, 8 Nov 2026, 11:19 to 12:33 UTC, DESIGN thread, canvas v117 to
    * v124): monochrome black, white and grey, the same with every theme, for members and staff.
    * Links, selected tabs, progress bars, dots and rings are white or grey. Main buttons were cobalt
-   * #0047AB; since 23 Nov 2026 they are Valentino #7B3A91, or each theme's own colour (below).
+   * #0047AB; since 23 Nov 2026 they are Valentino #7F319A, or each theme's own colour (below).
    *
    * Flat night (NIGHT-2; Robert, 22 Nov 2026, "rebuild the dark mode so it looks nice"; night
    * design file, kit "NIGHT, REBUILT"): one flat near-black page #0E0E10 with no galaxy, glows or
@@ -454,7 +454,7 @@
   --primary: #f2f2f3;
   --on-primary: #0e0e10;
   /* A chip or tab that is on: white with near-black text. */
-  --chip-on: #7b3a91;
+  --chip-on: #7f319a;
   --chip-on-text: #ffffff;
   /* Accent text, such as the current chapter's dot: a light Valentino #C4A6CE, 8.2:1 on a box
      (Robert, 23 Nov 2026: purple at night too, no more cobalt). */
@@ -462,12 +462,12 @@
   --accent-deep: #0e0e10;
   /* The logo and wordmark are soft white at night (Robert, 7 Nov 2026, 19:36). */
   --logo: #f2f2f3;
-  /* Main buttons: flat Valentino #7B3A91, a lighter #8F4FA6 on hover, with white labels (Robert,
+  /* Main buttons: flat Valentino #7F319A, a lighter #8F4FA6 on hover, with white labels (Robert,
      23 Nov 2026, 18:19 UTC: "purple at night too"; replaces the cobalt of NIGHT-1). The white
      label reads at 7.4:1, and 5.5:1 on the hover. Other themes keep their own colour at night
      (the night theme blocks below). */
-  --plum-from: #ba1650;
-  --plum-to: #ba1650;
+  --plum-from: #ca064b;
+  --plum-to: #ca064b;
   --on-plum: #ffffff;
   --plum-hover-from: #d0245f;
   --plum-hover-to: #d0245f;
@@ -496,7 +496,7 @@
   --control-border: #6b6b75;
   /* A pressed quiet button (Following) at night: a near-white fill with dark text, because a
      coloured fill would look like the main button (canvas v38; CALM-1b). */
-  --quiet-pressed-bg: #7b3a91;
+  --quiet-pressed-bg: #7f319a;
   --quiet-pressed-hover: #8f4fa6;
   --quiet-pressed-text: #ffffff;
   /* The box surface at night: solid #18181B with a #2A2A2F edge (NIGHT-2; was dark glass). */
@@ -656,8 +656,8 @@
  */
 [data-look-swatch='lilac'] {
   --paper: #ffffff;
-  --accent: #ba1650;
-  --plum-to: #ba1650;
+  --accent: #ca064b;
+  --plum-to: #ca064b;
 }
 
 /*
@@ -669,7 +669,7 @@
  */
 :root:not([data-theme='night'], [data-contrast='more']):is(:not([data-look]), [data-look='lilac']) {
   /* The new look's matte lilac top bar (NEWLOOK-1a): one flat colour, no blur. */
-  --nav-bar-bg: linear-gradient(#f6f2fa, #f6f2fa);
+  --nav-bar-bg: linear-gradient(#f6f1fb, #f6f1fb);
 }
 
 /* The staff top bar is frosted Isabelline by day too (staff canvas v12: rgba(250, 248, 246, .85));
@@ -1303,7 +1303,7 @@
 }
 
 /* High contrast at night: plain black, white text, white edges; main buttons are Valentino
-   #7B3A91 (cobalt until 23 Nov 2026), which carries white text at 7.4:1, with a white rim so their
+   #7F319A (cobalt until 23 Nov 2026), which carries white text at 7.4:1, with a white rim so their
    shape shows on black (CONTRAST-1). */
 [data-contrast='more'] [data-theme='night'],
 [data-contrast='more'][data-theme='night'] {
@@ -1379,8 +1379,8 @@
   --accent: #c4a6ce;
   --accent-deep: #000000;
   --logo: #ffffff;
-  --plum-from: #7b3a91;
-  --plum-to: #7b3a91;
+  --plum-from: #7f319a;
+  --plum-to: #7f319a;
   --on-plum: #ffffff;
   --plum-hover-from: #652f77;
   --plum-hover-to: #652f77;

@@ -4,7 +4,7 @@
  * colour the two lines like the main company website: one line Revolver, one line violet).
  *
  * Since the new look (NEWLOOK-3b; board A02, approved by Robert 4 Dec 2026, 19:39 UTC) that is
- * Revolver (#2A0E33, --heading) then raspberry (#BA1650, the link colour; #FF6B9A at night), in
+ * Revolver (#2A0E33, --heading) then raspberry (#CA064B, the link colour; #FF6B9A at night), in
  * place of the website's violet of LOGO-2. The gold underline under one chosen word (S1-E11-06) is gone; the
  * stored "underlined word" stays in older page versions but nothing draws it.
  * The two lines are blocks with a space between, so the heading reads as one sentence.
