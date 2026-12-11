@@ -2025,6 +2025,7 @@
     "title": "Caută orice",
     "label": "Caută în evidențele echipei",
     "close": "Închide",
+    "footer": "Apare doar ce poate deschide rolul. Căutarea unui email intră în jurnal.",
     "hint": "Scrie cel puțin 2 caractere: un nume de utilizator, un pseudonim, un titlu de poveste, un cod ca R-2318 sau un număr de solicitare. Enter deschide un cod exact.",
     "searching": "Se caută…",
     "nothing": "Nu am găsit nimic pentru „{{query}}”.",

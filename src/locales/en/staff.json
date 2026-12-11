@@ -2025,6 +2025,7 @@
     "title": "Find anything",
     "label": "Search staff records",
     "close": "Close",
+    "footer": "Only what the role can open is shown. Searching an email is logged.",
     "hint": "Type at least 2 characters: a username, a pen name, a story title, a code such as R-2318, or a ticket number. Enter opens an exact code.",
     "searching": "Searching…",
     "nothing": "Nothing found for “{{query}}”.",
