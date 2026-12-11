@@ -27,6 +27,7 @@ The database runs a few jobs on a timer with `pg_cron`. Each is a named job, cre
 | `run-storage-sweep` | 04:17 every day | `run_storage_sweep()` | when files no row points at are due (`storage_files_to_sweep()`), calls the `storage-sweep` Edge Function through pg_net, which deletes them through the Storage API; does nothing while the Vault lacks `storage_sweep_url` or `storage_sweep_key` | S1-E13-04 |
 | `send-reading-reminders` | every 5 minutes | `send_reading_reminders()` | sends one in-app "a few minutes of reading today?" a day to a reader who asked for it and is short of their target at their chosen time, on their own clock; never in quiet hours for under-18s, never by email | IDEAS-1b |
 | `end-comment-pauses` | every 5 minutes | `end_comment_pauses()` | opens new comments again on every story whose writer's pause has run out (`stories.comments_paused_until`), and leaves the writer one quiet `comments_resumed` note in the app (no email, no push); a story deleted or with comments turned off in the meantime gets no note | CALM-8 |
+| `run-meaning-worker` | every 10 minutes | `run_meaning_worker()` | when a story's title, blurb or genres changed, calls `/api/embed-stories` through pg_net with the meaning worker's key; the worker makes the new bge-m3 vectors with Cloudflare Workers AI (20 a run) and saves them; does nothing while the `semantic_search` switch is off or the Vault lacks `meaning_worker_url` or `meaning_worker_key` | SEARCH-2d |
 
 ## See what ran
 

@@ -108,6 +108,12 @@ export interface ListRequest {
    * the reader doesn't want to see, or empty/absent for none.
    */
   leftOutLabels?: readonly StoryRatingReason[];
+  /**
+   * The meaning of a search's words as a bge-m3 vector, a JSON array as text (SEARCH-2d), or
+   * null/absent to search by words alone. Only the search list with the Best match sort uses it,
+   * and only while the semantic_search switch is on (the database checks the switch too).
+   */
+  queryMeaning?: string | null;
 }
 
 /** "Popular in › Everywhere": the overall ranking (MARKETS-2d). */
@@ -393,6 +399,18 @@ function languageArguments(
 }
 
 /**
+ * The meaning input browse_stories() gets: only on a search, only when known (SEARCH-2d).
+ *
+ * @param request - the list
+ * @returns query_meaning, or nothing
+ */
+function meaningArgument(request: ListRequest): { query_meaning?: string } {
+  if (request.kind !== 'search') return {};
+  const queryMeaning = request.queryMeaning ?? null;
+  return queryMeaning === null ? {} : { query_meaning: queryMeaning };
+}
+
+/**
  * Reads one page of a list.
  *
  * @param client - the shared Supabase client
@@ -426,6 +444,7 @@ export async function fetchStoryList(
     ...(request.sortOrder === null ? {} : { sort_order: request.sortOrder }),
     ...(popularIn === null ? {} : { popular_in: popularIn }),
     ...rangeFilterArguments(request),
+    ...meaningArgument(request),
     page_size: page.pageSize,
     page_offset: page.offset,
   });
