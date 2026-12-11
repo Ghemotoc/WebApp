@@ -103,7 +103,9 @@ async function openAsStaff(browser: Browser, persona: SignInPersonaName, address
 
 /** Removes what the run left that can go: open requests, attempts, sessions and, if no audit row names it, the account. */
 function cleanUp() {
+  // Storage refuses a direct delete unless the session says it means it (as pgTAP 502 does).
   runSql(`
+    select set_config('storage.allow_delete_query', 'true', false);
     delete from storage.objects where bucket_id = 'age-proofs' and name in (
       select object_name from public.age_proof_files
       where user_id in (select id from public.profiles where handle = '${handle}'));
