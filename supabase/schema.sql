@@ -23293,6 +23293,29 @@ COMMENT ON FUNCTION "public"."closed_market_age_outcome_for_age"("country_code" 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."closest_search_word"("folded_word" "text") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    SET "pg_trgm.similarity_threshold" TO '0.3'
+    AS $$
+  select coalesce(
+    (select search_words.word from public.search_words where search_words.word = folded_word),
+    (select search_words.word from public.search_words
+     where search_words.word operator(extensions.%) folded_word
+       and abs(char_length(search_words.word) - char_length(folded_word)) <= 2
+     order by extensions.similarity(search_words.word, folded_word) desc,
+              search_words.story_count desc, search_words.word
+     limit 1));
+$$;
+
+
+ALTER FUNCTION "public"."closest_search_word"("folded_word" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."closest_search_word"("folded_word" "text") IS 'Internal: the known story word closest to a typed word, or null (SEARCH-2a).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."cms_band_problems"("band" "jsonb", "field_prefix" "text", "has_points" boolean) RETURNS "text"[]
     LANGUAGE "plpgsql" IMMUTABLE
     SET "search_path" TO ''
@@ -25546,6 +25569,39 @@ COMMENT ON FUNCTION "public"."copy_moderation"("old_item_id" "uuid", "new_item_i
 
 
 
+CREATE OR REPLACE FUNCTION "public"."corrected_search_word"("typed_word" "text") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  folded text := public.search_fold(typed_word);
+  closest text;
+begin
+  -- Step 1: words too short to correct, numbers and punctuation stay as typed.
+  if char_length(folded) < 3 or folded !~ '^[[:alpha:]]+$' then
+    return typed_word;
+  end if;
+  -- Step 2: a known word stays as typed; an unknown one with no close spelling too.
+  closest := public.closest_search_word(folded);
+  if closest is null or closest = folded then
+    return typed_word;
+  end if;
+  -- Step 3: the closest spelling, capitalised like the typed word ("Prejudise" → "Prejudice").
+  if left(typed_word, 1) <> lower(left(typed_word, 1)) then
+    return upper(left(closest, 1)) || substr(closest, 2);
+  end if;
+  return closest;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."corrected_search_word"("typed_word" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."corrected_search_word"("typed_word" "text") IS 'Internal: a typed word, or the closest known spelling of it (SEARCH-2a).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."count_links"("body" "text") RETURNS integer
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -25558,6 +25614,34 @@ ALTER FUNCTION "public"."count_links"("body" "text") OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."count_links"("body" "text") IS 'Internal: how many http, https or mailto links a text holds (S1-E10-12).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."count_search_word"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if tg_op = 'INSERT' then
+    -- Step 1: one more story uses the word.
+    insert into public.search_words (word, story_count) values (new.word, 1)
+    on conflict (word) do update
+      set story_count = public.search_words.story_count + 1, updated_at = now();
+  else
+    -- Step 2: one story fewer; a word no story uses leaves the list.
+    update public.search_words set story_count = story_count - 1, updated_at = now()
+    where search_words.word = old.word;
+    delete from public.search_words where search_words.word = old.word and search_words.story_count <= 0;
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."count_search_word"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."count_search_word"() IS 'Internal: keeps search_words counts in step with story_search_words (SEARCH-2a).';
 
 
 
@@ -47084,6 +47168,7 @@ CREATE OR REPLACE FUNCTION "public"."refresh_story_search_document"("target_stor
     AS $$
 declare
   folded text;
+  new_words text[];
 begin
   -- Step 1: the same text search has always used (story_search_text(), S1-E5-04).
   folded := coalesce(public.story_search_text(target_story_id), '');
@@ -47094,6 +47179,16 @@ begin
   from public.stories where stories.id = target_story_id
   on conflict (story_id) do update
     set search_text = excluded.search_text, document = excluded.document, updated_at = now();
+  -- Step 3 (SEARCH-2a): its words for "Did you mean": old ones out, new ones in (the triggers
+  -- on story_search_words keep the counts).
+  new_words := public.search_words_of(folded);
+  delete from public.story_search_words
+  where story_search_words.story_id = target_story_id and not (story_search_words.word = any (new_words));
+  insert into public.story_search_words (story_id, word)
+  select stories.id, wanted.word
+  from public.stories cross join unnest(new_words) as wanted(word)
+  where stories.id = target_story_id
+  on conflict (story_id, word) do nothing;
 end;
 $$;
 
@@ -52615,6 +52710,22 @@ COMMENT ON FUNCTION "public"."search_like_pattern"("term" "text") IS 'Internal: 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."search_name_is_close"("folded_term" "text", "folded_name" "text") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select char_length(folded_term) >= 4
+    and extensions.word_similarity(folded_term, coalesce(folded_name, '')) >= 0.5;
+$$;
+
+
+ALTER FUNCTION "public"."search_name_is_close"("folded_term" "text", "folded_name" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."search_name_is_close"("folded_term" "text", "folded_name" "text") IS 'Internal: whether a typed term is a close spelling of part of a name (SEARCH-2a).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."search_query"("term" "text") RETURNS "tsquery"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -52748,12 +52859,50 @@ COMMENT ON FUNCTION "public"."search_story"("story_slug" "text", "query" "text")
 
 
 
+CREATE OR REPLACE FUNCTION "public"."search_suggestion"("term" "text") RETURNS "text"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  typed_words text[];
+  corrected text;
+begin
+  -- Step 1: nothing to suggest for a very short or very long term.
+  if char_length(public.search_fold(term)) < 2 or char_length(term) > 200 then
+    return null;
+  end if;
+  -- Step 2: each word as typed, at most 12, then each one corrected.
+  typed_words := (regexp_split_to_array(btrim(term), '\s+'))[1:12];
+  select string_agg(public.corrected_search_word(typed.word), ' ' order by typed.position)
+  into corrected
+  from unnest(typed_words) with ordinality as typed(word, position);
+  -- Step 3: no change, no suggestion.
+  if corrected is null or public.search_fold(corrected) = public.search_fold(term) then
+    return null;
+  end if;
+  -- Step 4: only a suggestion that finds a story this reader may see (doc safety rule 2).
+  if not exists (select 1 from public.listed_stories('search', corrected, null, null, null)) then
+    return null;
+  end if;
+  return corrected;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."search_suggestion"("term" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."search_suggestion"("term" "text") IS 'Did you mean: the search with unknown words swapped for the closest words stories use, only when it finds a story the reader may see (SEARCH-2a).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."search_tags"("term" "text", "page_size" integer DEFAULT 21, "page_offset" integer DEFAULT 0) RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
 declare
   wanted_rows integer := least(greatest(coalesce(page_size, 21), 1), 60);
+  folded text := public.search_fold(term);
   total integer;
   page jsonb;
 begin
@@ -52761,24 +52910,31 @@ begin
   if coalesce(page_offset, 0) < 0 then
     raise exception 'The page can''t start before the first tag.' using errcode = 'invalid_parameter_value';
   end if;
-  if char_length(public.search_fold(term)) < 2 then
+  if char_length(folded) < 2 then
     return jsonb_build_object('total', 0, 'tags', '[]'::jsonb);
   end if;
-  -- Step 2: approved tags with a matching name in any language, counted over the visible stories;
-  -- then the count and one page.
+  -- Step 2: approved tags with a matching or closely spelled name in any language, counted over
+  -- the visible stories; then the count and one page, names that contain the term first.
   with found_tags as (
-    select tags.name, count(*)::integer as story_count
+    select tags.name, count(*)::integer as story_count,
+      (tags.normalised_name like public.search_like_pattern(term)
+        or exists (select 1 from public.tag_names
+          where tag_names.tag_id = tags.id and tag_names.normalised_name like public.search_like_pattern(term))) as contains
     from public.tags
     join public.story_tags on story_tags.tag_id = tags.id
     join public.listed_stories('popular', null, null, null, null) as visible on visible.id = story_tags.story_id
     where tags.status = 'approved'
       and (tags.normalised_name like public.search_like_pattern(term)
+        or public.search_name_is_close(folded, tags.normalised_name)
         or exists (select 1 from public.tag_names
-          where tag_names.tag_id = tags.id and tag_names.normalised_name like public.search_like_pattern(term)))
+          where tag_names.tag_id = tags.id
+            and (tag_names.normalised_name like public.search_like_pattern(term)
+              or public.search_name_is_close(folded, tag_names.normalised_name))))
     group by tags.id, tags.name
   ),
   ordered as (
-    select found_tags.*, row_number() over (order by found_tags.story_count desc, found_tags.name) as position
+    select found_tags.*, row_number() over (order by found_tags.contains desc,
+      found_tags.story_count desc, found_tags.name) as position
     from found_tags
   )
   select (select count(*)::integer from found_tags),
@@ -52795,7 +52951,25 @@ $$;
 ALTER FUNCTION "public"."search_tags"("term" "text", "page_size" integer, "page_offset" integer) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."search_tags"("term" "text", "page_size" integer, "page_offset" integer) IS 'Approved tags whose name in any language answers a search, with the stories the reader may see (S1-E5-04).';
+COMMENT ON FUNCTION "public"."search_tags"("term" "text", "page_size" integer, "page_offset" integer) IS 'Approved tags whose name in any language answers a search, or is a close spelling of it, with the stories the reader may see (S1-E5-04, SEARCH-2a).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."search_words_of"("folded" "text") RETURNS "text"[]
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $_$
+  select coalesce(array_agg(distinct pieces.word), '{}')
+  from regexp_split_to_table(coalesce(folded, ''), '[^[:alnum:]]+') as pieces(word)
+  where char_length(pieces.word) between 3 and 40
+    and pieces.word !~ '^[0-9]+$';
+$_$;
+
+
+ALTER FUNCTION "public"."search_words_of"("folded" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."search_words_of"("folded" "text") IS 'Internal: the distinct words of a folded text, 3 to 40 letters, numbers left out (SEARCH-2a).';
 
 
 
@@ -52816,23 +52990,28 @@ begin
   if char_length(folded) < 2 then
     return jsonb_build_object('total', 0, 'writers', '[]'::jsonb);
   end if;
-  -- Step 2: the writers of the stories this reader may see, whose names contain the term; then
-  -- the count and one page, best match first.
+  -- Step 2: the writers of the stories this reader may see, whose names contain the term or are
+  -- a close spelling of it; then the count and one page, best match first.
   with found_writers as (
     select profiles.handle, public.display_name(profiles.handle, profiles.pen_name) as display_name,
       public.bio_for_caller(profiles) as bio, count(*)::integer as story_count,
       (public.search_fold(profiles.handle) like folded || '%'
-        or public.search_fold(profiles.pen_name) like folded || '%') as starts_with
+        or public.search_fold(profiles.pen_name) like folded || '%') as starts_with,
+      (public.search_fold(profiles.handle) like public.search_like_pattern(term)
+        or public.search_fold(profiles.pen_name) like public.search_like_pattern(term)) as contains
     from public.listed_stories('popular', null, null, null, null) as visible
     join public.profiles on profiles.id = visible.user_id
     where not public.is_moderated_away('profile', profiles.id)
       and (public.search_fold(profiles.handle) like public.search_like_pattern(term)
-        or public.search_fold(profiles.pen_name) like public.search_like_pattern(term))
+        or public.search_fold(profiles.pen_name) like public.search_like_pattern(term)
+        -- SEARCH-2a: a close spelling ("arora" finds aurora.v).
+        or public.search_name_is_close(folded, public.search_fold(profiles.handle))
+        or public.search_name_is_close(folded, public.search_fold(profiles.pen_name)))
     group by profiles.id
   ),
   ordered as (
-    select found_writers.*, row_number() over (order by found_writers.starts_with desc,
-      found_writers.story_count desc, found_writers.handle) as position
+    select found_writers.*, row_number() over (order by found_writers.contains desc,
+      found_writers.starts_with desc, found_writers.story_count desc, found_writers.handle) as position
     from found_writers
   )
   select (select count(*)::integer from found_writers),
@@ -52849,7 +53028,7 @@ $$;
 ALTER FUNCTION "public"."search_writers"("term" "text", "page_size" integer, "page_offset" integer) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."search_writers"("term" "text", "page_size" integer, "page_offset" integer) IS 'Writers whose username or pen name answers a search, with a story the reader may see (S1-E5-04).';
+COMMENT ON FUNCTION "public"."search_writers"("term" "text", "page_size" integer, "page_offset" integer) IS 'Writers whose username or pen name answers a search, or is a close spelling of it, with a story the reader may see (S1-E5-04, SEARCH-2a).';
 
 
 
@@ -70869,6 +71048,23 @@ Countries asked for safety contacts that had no row: a counter per country for s
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."search_words" (
+    "word" "text" NOT NULL,
+    "story_count" integer DEFAULT 0 NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "search_words_count_not_negative" CHECK (("story_count" >= 0)),
+    CONSTRAINT "search_words_word_length" CHECK ((("char_length"("word") >= 3) AND ("char_length"("word") <= 40)))
+);
+
+
+ALTER TABLE "public"."search_words" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."search_words" IS 'kind: platform. Every word a story uses and how many stories use it, for "Did you mean" (SEARCH-2a).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."settings" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "key" "text" NOT NULL,
@@ -71567,6 +71763,22 @@ ALTER TABLE "public"."story_search_documents" OWNER TO "postgres";
 
 
 COMMENT ON TABLE "public"."story_search_documents" IS 'kind: platform. Each story''s folded search text and word index, kept by triggers (QA-2a; search S1-E5-04).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."story_search_words" (
+    "story_id" "uuid" NOT NULL,
+    "word" "text" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "story_search_words_word_length" CHECK ((("char_length"("word") >= 3) AND ("char_length"("word") <= 40)))
+);
+
+
+ALTER TABLE "public"."story_search_words" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."story_search_words" IS 'kind: platform. Each story''s distinct folded search words, kept with story_search_documents; they feed search_words (SEARCH-2a).';
 
 
 
@@ -73269,6 +73481,11 @@ ALTER TABLE ONLY "public"."sanctions"
 
 
 
+ALTER TABLE ONLY "public"."search_words"
+    ADD CONSTRAINT "search_words_pkey" PRIMARY KEY ("word");
+
+
+
 ALTER TABLE ONLY "public"."settings"
     ADD CONSTRAINT "settings_key_key" UNIQUE ("key");
 
@@ -73566,6 +73783,11 @@ ALTER TABLE ONLY "public"."story_scores"
 
 ALTER TABLE ONLY "public"."story_search_documents"
     ADD CONSTRAINT "story_search_documents_pkey" PRIMARY KEY ("story_id");
+
+
+
+ALTER TABLE ONLY "public"."story_search_words"
+    ADD CONSTRAINT "story_search_words_pkey" PRIMARY KEY ("story_id", "word");
 
 
 
@@ -74812,6 +75034,10 @@ CREATE INDEX "safety_contacts_last_checked_by_user_id_fk_idx" ON "public"."safet
 
 
 CREATE INDEX "sanctions_by_account" ON "public"."sanctions" USING "btree" ("user_id", "kind") WHERE ("lifted_at" IS NULL);
+
+
+
+CREATE INDEX "search_words_trigram" ON "public"."search_words" USING "gin" ("word" "extensions"."gin_trgm_ops");
 
 
 
@@ -76548,6 +76774,10 @@ CREATE OR REPLACE TRIGGER "story_search_on_tag_change" AFTER UPDATE OF "name", "
 
 
 CREATE OR REPLACE TRIGGER "story_search_on_tag_name_change" AFTER INSERT OR DELETE OR UPDATE ON "public"."tag_names" FOR EACH ROW EXECUTE FUNCTION "public"."story_search_from_tag"();
+
+
+
+CREATE OR REPLACE TRIGGER "story_search_words_count" AFTER INSERT OR DELETE ON "public"."story_search_words" FOR EACH ROW EXECUTE FUNCTION "public"."count_search_word"();
 
 
 
@@ -78816,6 +79046,11 @@ ALTER TABLE ONLY "public"."story_search_documents"
 
 
 
+ALTER TABLE ONLY "public"."story_search_words"
+    ADD CONSTRAINT "story_search_words_story_id_fkey" FOREIGN KEY ("story_id") REFERENCES "public"."stories"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."story_series_item_uses"
     ADD CONSTRAINT "story_series_item_uses_first_appearance_chapter_id_fkey" FOREIGN KEY ("first_appearance_chapter_id") REFERENCES "public"."chapters"("id") ON DELETE SET NULL;
 
@@ -80665,6 +80900,17 @@ COMMENT ON POLICY "sanctions_select_moderation" ON "public"."sanctions" IS 'Allo
 
 
 
+ALTER TABLE "public"."search_words" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "search_words_select_staff" ON "public"."search_words" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('stories'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+COMMENT ON POLICY "search_words_select_staff" ON "public"."search_words" IS 'Allows staff who may view stories to read the word list; readers only ever see a suggestion through search_suggestion() (SEARCH-2a).';
+
+
+
 ALTER TABLE "public"."settings" ENABLE ROW LEVEL SECURITY;
 
 
@@ -81148,6 +81394,17 @@ CREATE POLICY "story_search_documents_select_staff" ON "public"."story_search_do
 
 
 COMMENT ON POLICY "story_search_documents_select_staff" ON "public"."story_search_documents" IS 'Allows staff who may view stories to read the search rows; members search through browse_stories() (QA-2a).';
+
+
+
+ALTER TABLE "public"."story_search_words" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "story_search_words_select_staff" ON "public"."story_search_words" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('stories'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+COMMENT ON POLICY "story_search_words_select_staff" ON "public"."story_search_words" IS 'Allows staff who may view stories to read the words; readers only ever see a suggestion through search_suggestion() (SEARCH-2a).';
 
 
 
@@ -84257,6 +84514,10 @@ REVOKE ALL ON FUNCTION "public"."closed_market_age_outcome_for_age"("country_cod
 
 
 
+REVOKE ALL ON FUNCTION "public"."closest_search_word"("folded_word" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."cms_band_problems"("band" "jsonb", "field_prefix" "text", "has_points" boolean) FROM PUBLIC;
 
 
@@ -84532,7 +84793,15 @@ REVOKE ALL ON FUNCTION "public"."copy_moderation"("old_item_id" "uuid", "new_ite
 
 
 
+REVOKE ALL ON FUNCTION "public"."corrected_search_word"("typed_word" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."count_links"("body" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."count_search_word"() FROM PUBLIC;
 
 
 
@@ -88197,6 +88466,10 @@ REVOKE ALL ON FUNCTION "public"."search_like_pattern"("term" "text") FROM PUBLIC
 
 
 
+REVOKE ALL ON FUNCTION "public"."search_name_is_close"("folded_term" "text", "folded_name" "text") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."search_query"("term" "text") FROM PUBLIC;
 
 
@@ -88216,8 +88489,18 @@ GRANT ALL ON FUNCTION "public"."search_story"("story_slug" "text", "query" "text
 
 
 
+REVOKE ALL ON FUNCTION "public"."search_suggestion"("term" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."search_suggestion"("term" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."search_suggestion"("term" "text") TO "authenticated";
+
+
+
 GRANT ALL ON FUNCTION "public"."search_tags"("term" "text", "page_size" integer, "page_offset" integer) TO "anon";
 GRANT ALL ON FUNCTION "public"."search_tags"("term" "text", "page_size" integer, "page_offset" integer) TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."search_words_of"("folded" "text") FROM PUBLIC;
 
 
 
@@ -90820,6 +91103,11 @@ GRANT SELECT ON TABLE "public"."safety_contact_gaps" TO "authenticated";
 
 
 
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."search_words" TO "service_role";
+GRANT SELECT ON TABLE "public"."search_words" TO "authenticated";
+
+
+
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."settings" TO "service_role";
 GRANT SELECT ON TABLE "public"."settings" TO "anon";
 GRANT SELECT ON TABLE "public"."settings" TO "authenticated";
@@ -90972,6 +91260,11 @@ GRANT SELECT ON TABLE "public"."story_scores" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."story_search_documents" TO "service_role";
 GRANT SELECT ON TABLE "public"."story_search_documents" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."story_search_words" TO "service_role";
+GRANT SELECT ON TABLE "public"."story_search_words" TO "authenticated";
 
 
 

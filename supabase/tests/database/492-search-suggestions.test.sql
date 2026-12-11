@@ -50,8 +50,9 @@ where id = '00000000-0000-4000-9492-00000000000a';
 -- An approved tag on it, for the Tags tab.
 insert into public.tags (id, name, normalised_name, status)
 values ('00000000-0000-4000-9492-0000000000a1', 'lighthouses', 'lighthouses', 'approved');
-insert into public.story_tags (story_id, tag_id)
-values ('00000000-0000-4000-9492-00000000000a', '00000000-0000-4000-9492-0000000000a1');
+insert into public.story_tags (story_id, tag_id, user_id)
+values ('00000000-0000-4000-9492-00000000000a', '00000000-0000-4000-9492-0000000000a1',
+        '00000000-0000-4000-8000-000000000001');
 
 select ok((select story_count from public.search_words where word = 'prejudice') >= 1,
   'a story''s words reach the word list with a count');

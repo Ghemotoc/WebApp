@@ -4,7 +4,8 @@
  *
  * The address keeps everything, so a search can be shared and Back works: ?q= the term, ?in= the
  * tab (stories when missing), and for stories ?sort=, ?status=, ?language=, ?rating= and ?length=
- * as the See all page uses them (listAddresses.ts). Kept apart from the components so a component file exports only
+ * as the See all page uses them (listAddresses.ts); ?exact=1 keeps the words as typed, uncorrected
+ * (SEARCH-2a). Kept apart from the components so a component file exports only
  * components.
  * Who uses it: SearchResults, SearchStoriesTab and SearchFilterFields.
  * What it calls: requestFromAddress() and listAddress() for the story list's own address rules.
@@ -20,6 +21,12 @@ export type SearchTab = (typeof searchTabs)[number];
 
 /** The sorts board A08 offers: Best match, Most read and Newest chapter. */
 export const searchSorts: readonly SortOrder[] = ['relevance', 'popular', 'updated'];
+
+/**
+ * The address flag "Search for … instead" sets, so the page keeps the words as typed and corrects
+ * nothing (SEARCH-2a, board A08c).
+ */
+export const exactParam = 'exact';
 
 /**
  * The tab the address asks for; anything else is Stories.
@@ -76,9 +83,10 @@ export function filtersOn(request: ListRequest): number {
  *
  * @param next - the search list with its new filters
  * @param tab - the tab on screen
+ * @param isExact - whether the reader asked for the words as typed ("Search for … instead")
  * @returns the query string to put in the address
  */
-export function paramsFor(next: ListRequest, tab: SearchTab): URLSearchParams {
+export function paramsFor(next: ListRequest, tab: SearchTab, isExact = false): URLSearchParams {
   // Step 1: the See all address already writes q, sort, status, language, rating and length by
   // its own rules.
   // Only the part after "?" is wanted, so no host is needed to read it.
@@ -89,6 +97,8 @@ export function paramsFor(next: ListRequest, tab: SearchTab): URLSearchParams {
   if (params.get('sort') === 'relevance') params.delete('sort');
   // Step 3: the tab, unless it is the first one.
   if (tab !== 'stories') params.set('in', tab);
+  // Step 4: a new filter keeps "the words as typed", so the search isn't corrected again.
+  if (isExact) params.set(exactParam, '1');
   return params;
 }
 
@@ -103,5 +113,67 @@ export function paramsForTab(params: URLSearchParams, tab: SearchTab): URLSearch
   const next = new URLSearchParams(params);
   if (tab === 'stories') next.delete('in');
   else next.set('in', tab);
+  return next;
+}
+
+/** What the page does with a suggestion (SEARCH-2a). */
+export type SearchCorrection =
+  /** The typed search found no story: show the corrected search's results (board A08c). */
+  | 'replace'
+  /** The typed search found stories: offer "Did you mean …?" above them (board A08b). */
+  | 'offer';
+
+/** What decides the correction. */
+export interface CorrectionInputs {
+  /** The corrected search, or null when there is none. */
+  suggestion: string | null;
+  /** How many stories the typed search found, or null while it loads. */
+  typedTotal: number | null;
+  /** The address's query string. */
+  params: URLSearchParams;
+}
+
+/**
+ * Whether and how the page corrects a search.
+ *
+ * @param inputs - the suggestion, the typed search's count and the address
+ * @returns 'replace', 'offer', or null for no correction
+ */
+export function correctionFor({
+  suggestion,
+  typedTotal,
+  params,
+}: CorrectionInputs): SearchCorrection | null {
+  // Step 1: no suggestion, or the stories still loading: nothing to say yet.
+  if (suggestion === null || typedTotal === null) return null;
+  // Step 2: the reader asked for the words as typed, so the page only offers the suggestion.
+  if (params.get(exactParam) === '1') return 'offer';
+  // Step 3: nothing found as typed: the corrected results take the typed search's place.
+  return typedTotal === 0 ? 'replace' : 'offer';
+}
+
+/**
+ * The query string for "Search for … instead": the same search, words as typed, corrected never.
+ *
+ * @param params - the address's query string now
+ * @returns the new query string
+ */
+export function paramsKeepingTypedTerm(params: URLSearchParams): URLSearchParams {
+  const next = new URLSearchParams(params);
+  next.set(exactParam, '1');
+  return next;
+}
+
+/**
+ * The query string for "Did you mean …?": the corrected words, keeping the tab and the filters.
+ *
+ * @param params - the address's query string now
+ * @param suggestion - the corrected search
+ * @returns the new query string
+ */
+export function paramsForSuggestion(params: URLSearchParams, suggestion: string): URLSearchParams {
+  const next = new URLSearchParams(params);
+  next.set('q', suggestion);
+  next.delete(exactParam);
   return next;
 }

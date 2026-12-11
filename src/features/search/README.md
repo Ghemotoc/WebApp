@@ -16,6 +16,10 @@ and one row per story.
 - `api/search.ts`: `search_writers()` and `search_tags()`. Stories come through the story list
   machinery (`browse_stories('search', term)`), so ratings, blocks and moderation are checked in
   one place. Together comes from the forums' `search_forum_posts()` (`useForumSearch`).
+- `hooks/useSearchSuggestion.ts` and `components/SearchCorrectionLine.tsx`: typo fixes (SEARCH-2a,
+  boards A08b and A08c): `search_suggestion()` gives the corrected words; with nothing found as
+  typed every tab shows them under "Showing results for …", otherwise "Did you mean …?" sits above
+  the stories.
 - `hooks/useSearchGroupList.ts`: writers and tags, 24 a page with Load more (the Writers tab and the
   writers and tags See all pages).
 - `components/`: `SearchForm` (the field, a round × to clear, and Search), `SearchPage`,
@@ -24,4 +28,5 @@ and one row per story.
   The stories See all page is the shared `StoryListPage` at `/search/stories`, sorted by best
   match.
 
-The database half is `supabase/migrations/…_s1_e5_04_search.sql`.
+The database half is `supabase/migrations/…_s1_e5_04_search.sql`, with the typo fixes in
+`…_search_2a_typo_fixes.sql`.

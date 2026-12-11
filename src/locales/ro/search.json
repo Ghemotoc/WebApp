@@ -104,5 +104,10 @@
   "trending": {
     "heading": "Etichete în tendințe",
     "tag": "#{{tag}}"
+  },
+  "correction": {
+    "didYouMean": "Ai vrut să scrii <link>{{suggestion}}</link>?",
+    "showing": "Se afișează rezultatele pentru <strong>{{suggestion}}</strong>.",
+    "searchInstead": "Caută <link>{{typed}}</link> așa cum ai scris"
   }
 }
