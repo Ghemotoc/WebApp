@@ -17,7 +17,11 @@
     "logIn": "Intră",
     "listLabel": "Diplome",
     "contestPlace": "concurs {{productName}}",
-    "code": "cod {{code}}"
+    "code": "cod {{code}}",
+    "howTitle": "Cum funcționează diplomele",
+    "howGiven": "Profesorii și concursurile {{productName}} le dau pentru programele și concursurile la care participi.",
+    "howPrint": "Deschide una ca să alegi numele tipărit și limba, apoi tipărește-o sau salveaz-o ca PDF.",
+    "howName": "Se tipărește numele de autor, dacă nu se adaugă un nume real; doar elevul și profesorul îl văd."
   },
   "page": {
     "documentTitle": "Diplomă: {{programme}}",
