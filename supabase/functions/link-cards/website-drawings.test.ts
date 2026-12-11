@@ -33,8 +33,8 @@ const romanian: CardWords = romanianWords;
 
 /** The home page's words, as the home page holds them. */
 const home: HomeWords = {
-  headlineFirst: 'Read and write stories',
-  headlineSecond: 'with readers who care.',
+  headlineFirst: 'Read more. Write more.',
+  headlineSecond: 'Talk about it.',
   lede: 'A free home for stories: classics and new writers, a calm editor and kind notes chapter by chapter.',
 };
 
@@ -145,7 +145,7 @@ function wordsOf(card: CardNode): string {
 describe('the site card (board P05 "Home")', () => {
   it('shows the home page headline and Join free, with no wordmark (Version 48)', () => {
     const texts = wordsOf(cardTreeFor(site(), english, brand));
-    expect(texts).toContain('Read and write stories with readers who care. Join free');
+    expect(texts).toContain('Read more. Write more. Talk about it. Join free');
     expect(texts).not.toContain('A free home for stories');
     expect(texts).not.toContain('Example');
   });
@@ -171,11 +171,31 @@ describe('the site card (board P05 "Home")', () => {
   });
 
   it('gives the words the whole card when there is no cover', () => {
-    expect(wordsOf(cardTreeFor(site({ covers: null }), english, brand))).toContain('Read and write stories');
+    expect(wordsOf(cardTreeFor(site({ covers: null }), english, brand))).toContain('Read more. Write more.');
   });
 
-  it('reads "Example: read and write stories with readers who care." as alt text', () => {
-    expect(cardAltText(site(), english, 'Example')).toBe('Example: read and write stories with readers who care.');
+  it('breaks the headline at its sentences, never inside one (Version 57)', () => {
+    const lines = textsOf(cardTreeFor(site(), english, brand));
+    expect(lines).toContain('Talk about it.');
+    expect(lines.some((line) => line === 'Read more. Write more.' || line === 'Write more.')).toBe(true);
+  });
+
+  it('reads "Example: read more, write more, talk about it." as alt text (Version 57)', () => {
+    expect(cardAltText(site(), english, 'Example')).toBe('Example: read more, write more, talk about it.');
+  });
+
+  it('reads one sentence as it is, its first letter small, after the colon', () => {
+    const oneSentence = { ...home, headlineFirst: 'Read and write stories', headlineSecond: 'with readers who care.' };
+    expect(cardAltText(site({ home: oneSentence }), english, 'Example')).toBe(
+      'Example: read and write stories with readers who care.',
+    );
+  });
+
+  it('reads the Romanian headline as one phrase too', () => {
+    const romanianHome = { ...home, headlineFirst: 'Citește mai mult. Scrie mai mult.', headlineSecond: 'Vorbește despre ele.' };
+    expect(cardAltText(site({ home: romanianHome, language: 'ro' }), romanian, 'Example')).toContain(
+      'citește mai mult, scrie mai mult, vorbește despre ele.',
+    );
   });
 });
 
@@ -264,7 +284,7 @@ describe('the sign-up and invite cards (board P05)', () => {
     const texts = wordsOf(card);
     expect(card.props.style?.background).toBe('#BA1650');
     expect(texts).toContain('Join free');
-    expect(texts).toContain('Read and write stories with readers who care.');
+    expect(texts).toContain('Read more. Write more. Talk about it.');
   });
 
   it('carries no offer line: no "No card needed", no free months, no age', () => {
@@ -284,7 +304,7 @@ describe('the sign-up and invite cards (board P05)', () => {
 
   it('has the board’s alt texts', () => {
     expect(cardAltText({ kind: 'join', language: 'en', home }, english, 'Example')).toBe(
-      'Join Example free: read and write stories with readers who care.',
+      'Join Example free: read more, write more, talk about it.',
     );
     expect(cardAltText({ kind: 'invite', language: 'en' }, english, 'Example')).toBe('An invitation to join Example.');
   });

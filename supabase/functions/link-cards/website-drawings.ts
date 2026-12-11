@@ -17,6 +17,7 @@ import {
   cardFoot,
   cardFrame,
   cardTitle,
+  cardTitleInLines,
   coverStack,
   FACE_SIZE,
   iconCircle,
@@ -45,7 +46,7 @@ import {
   type WebsiteCardDetails,
 } from './cards.ts';
 import { linkPreviewPalette } from '../../../server/link-preview-palette.ts';
-import { guideMinutes, guideWords, helpWords, homeHeadline, landingWords } from './website-words.ts';
+import { guideMinutes, guideWords, helpWords, homeHeadline, homeHeadlineLines, landingWords } from './website-words.ts';
 
 
 /** The line icons of board P05, on a 24 px grid. */
@@ -86,7 +87,7 @@ export function siteCard(details: SiteCardDetails, cardWords: CardWords, brand: 
   const covers = siteCovers(details);
   // One cover alone takes only its own width, so the words sit beside it (Mac job BT).
   const leftWidth = covers === null ? 0 : covers.width;
-  const title = cardTitle(homeHeadline(details.home), cardColours.ink, wordsWidthBeside(leftWidth), 'sentence');
+  const title = cardTitleInLines(homeHeadlineLines(details.home), cardColours.ink, wordsWidthBeside(leftWidth), 'sentence');
   const column = wordsColumn([title], cardFoot(cardWords.card.joinFree, ''), leftWidth);
   const parts = covers === null ? [column] : [covers.stack, column];
   return cardFrame(cardColours.white, cardColours.ink, parts, bigCat(brand, false));
@@ -193,7 +194,7 @@ export function landingCard(details: LandingCardDetails, cardWords: CardWords, b
  * @returns the card
  */
 export function joinCard(details: JoinCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
-  const title = cardTitle(homeHeadline(details.home), cardColours.white, wordsWidthBeside(0));
+  const title = cardTitleInLines(homeHeadlineLines(details.home), cardColours.white, wordsWidthBeside(0));
   const foot = cardFoot(cardWords.card.joinFree, '', true);
   return cardFrame(RASPBERRY, cardColours.white, [wordsColumn([title], foot, 0)], bigCat(brand, true));
 }
@@ -242,17 +243,48 @@ export function websiteCardTree(details: WebsiteCardDetails, cardWords: CardWord
 }
 
 /**
- * The headline as the end of a sentence after a colon: its first letter small unless the word is
- * all capitals or a single letter ("Read and write…" → "read and write…").
+ * One word with its first letter small unless the word is all capitals or a single letter
+ * ("Read" → "read", "UK" stays).
+ *
+ * @param word - the word
+ * @param language - the card's language
+ * @returns the word
+ */
+function smallFirstLetter(word: string, language: string): string {
+  if (word.length < 2 || word === word.toLocaleUpperCase(language)) return word;
+  return `${word.charAt(0).toLocaleLowerCase(language)}${word.slice(1)}`;
+}
+
+/**
+ * One sentence with its first letter small (smallFirstLetter() on its first word).
+ *
+ * @param sentence - the sentence
+ * @param language - the card's language
+ * @returns the sentence
+ */
+function withSmallStart(sentence: string, language: string): string {
+  const [firstWord = '', ...rest] = sentence.split(' ');
+  return [smallFirstLetter(firstWord, language), ...rest].join(' ');
+}
+
+/**
+ * The headline as the end of a sentence after a colon: its first letter small, and short
+ * sentences joined into one with commas ("Read more. Write more. Talk about it." → "read more,
+ * write more, talk about it.", board P05 alt text, canvas Version 57).
  *
  * @param headline - the home page's headline
  * @param language - the card's language
  * @returns the words
  */
 function afterColon(headline: string, language: string): string {
-  const firstWord = headline.split(' ')[0] ?? '';
-  if (firstWord.length < 2 || firstWord === firstWord.toLocaleUpperCase(language)) return headline;
-  return `${headline.charAt(0).toLocaleLowerCase(language)}${headline.slice(1)}`;
+  const sentences = headline.split(/(?<=[.!?])\s+/u).filter((sentence) => sentence !== '');
+  if (sentences.length < 2) return withSmallStart(headline, language);
+  // Every sentence but the last loses its full stop, so the commas read as one list.
+  const parts = sentences.map((sentence, index) => {
+    const small = withSmallStart(sentence, language);
+    return index === sentences.length - 1 ? small : small.replace(/[.!?]$/u, '');
+  });
+  return parts.join(', ');
 }
 
 /**

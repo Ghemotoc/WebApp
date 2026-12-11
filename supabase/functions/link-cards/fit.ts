@@ -241,6 +241,51 @@ export function fitTitle(title: string, width: number, start: TitleStart = 'norm
   return { lines, ...smallest };
 }
 
+/** The most lines a page's own breaks may give a title ("Read more." / "Write more." / "Talk about it."). */
+const PAGE_LINES_MOST = 3;
+
+/**
+ * The biggest step at which every one of some lines fits on one line.
+ *
+ * @param lines - the lines
+ * @param width - the room in pixels
+ * @param start - where the steps start
+ * @returns the size and lines, or null when they don't fit even at the smallest step
+ */
+function biggestStepForLines(lines: string[], width: number, start: TitleStart): FittedLines | null {
+  for (const step of titleStepsFor(start)) {
+    if (lines.every((line) => fitsOneLine(line, titleStyle(step.fontSize), width))) return { lines, ...step };
+  }
+  return null;
+}
+
+/**
+ * A title the page already breaks into lines (the home page's two headline lines, canvas
+ * Version 57: "Read more. Write more." / "Talk about it."): one line at the biggest step where it
+ * fits; else the page's own lines; else those lines broken at each sentence's end, as the home
+ * page's hero shows them ("Read more." / "Write more." / "Talk about it."); else fitTitle().
+ *
+ * @param pageLines - the page's lines, empty ones left out by the caller
+ * @param width - the room in pixels
+ * @param start - where its steps start
+ * @returns the size and lines
+ */
+export function fitTitleInLines(pageLines: string[], width: number, start: TitleStart = 'normal'): FittedLines {
+  const lines = pageLines.map((line) => line.trim()).filter((line) => line !== '');
+  const whole = lines.join(' ');
+  // One line reads best, so it wins whenever the whole title fits on one.
+  const oneLine = biggestStepForLines([whole], width, start);
+  if (oneLine !== null) return oneLine;
+  // Then the page's own break, then each sentence on its own line, at most three lines.
+  const sentenceLines = lines.flatMap((line) => line.split(/(?<=[.!?])\s+/u));
+  for (const candidate of [lines, sentenceLines]) {
+    if (candidate.length < 2 || candidate.length > PAGE_LINES_MOST) continue;
+    const fitted = biggestStepForLines(candidate, width, start);
+    if (fitted !== null) return fitted;
+  }
+  return fitTitle(whole, width, start);
+}
+
 /** The quote steps (board .lp-q, Version 50). */
 const QUOTE_STEPS: { fontSize: number; lineHeight: number }[] = [
   { fontSize: 76, lineHeight: 84 },

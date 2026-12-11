@@ -11,6 +11,7 @@ import {
   fitLine,
   fitQuote,
   fitTitle,
+  fitTitleInLines,
   LINE_STYLE,
   textWidth,
   titleStyle,
@@ -64,6 +65,29 @@ describe('titles (one line wherever possible)', () => {
     const fitted = fitTitle(title, TITLE_ROOM);
     expect(fitted.lines).toHaveLength(2);
     expect(fitted.lines[1]).toMatch(/…$/);
+  });
+});
+
+describe('titles the page already breaks (the home headline, Version 57)', () => {
+  it('keeps the page’s break when both lines fit: "Read more. Write more." / "Talk about it."', () => {
+    const fitted = fitTitleInLines(['Read more. Write more.', 'Talk about it.'], 1000, 'sentence');
+    expect(fitted.lines).toEqual(['Read more. Write more.', 'Talk about it.']);
+  });
+
+  it('puts each sentence on its own line when a page line is too wide, as the home hero does', () => {
+    const fitted = fitTitleInLines(['Read more. Write more.', 'Talk about it.'], TITLE_ROOM, 'sentence');
+    expect(fitted.lines).toEqual(['Read more.', 'Write more.', 'Talk about it.']);
+  });
+
+  it('puts a short title on one line', () => {
+    expect(fitTitleInLines(['Read.', 'Write.'], TITLE_ROOM, 'sentence').lines).toEqual(['Read. Write.']);
+  });
+
+  it('falls back to balanced lines when a page line is too long for one', () => {
+    const long = 'Read every story in every language and every genre we have';
+    const fitted = fitTitleInLines([long, 'Talk.'], TITLE_ROOM, 'sentence');
+    expect(fitted.lines.length).toBeLessThanOrEqual(2);
+    expect(fitted.lines[0]).not.toBe(long);
   });
 });
 

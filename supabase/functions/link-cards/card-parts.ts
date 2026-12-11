@@ -26,6 +26,8 @@ import {
   fitQuote,
   fitsOneLine,
   fitTitle,
+  fitTitleInLines,
+  type FittedLines,
   LINE_HEIGHT,
   LINE_STYLE,
   textWidth,
@@ -423,7 +425,36 @@ export function cardTitle(
   columnWidth: number = NARROWEST_WORDS_WIDTH,
   start: TitleStart = 'normal',
 ): CardNode {
-  const fitted = fitTitle(title, columnWidth + CAT_CLEARANCE, start);
+  return titleNode(fitTitle(title, columnWidth + CAT_CLEARANCE, start), colour);
+}
+
+/**
+ * A card's title that the page already breaks into lines (the home page's headline, canvas
+ * Version 57): one line when it fits, else the page's own lines (fitTitleInLines()).
+ *
+ * @param pageLines - the page's lines
+ * @param colour - the words' colour
+ * @param columnWidth - the words column's width
+ * @param start - where its steps start
+ * @returns the title
+ */
+export function cardTitleInLines(
+  pageLines: string[],
+  colour: string,
+  columnWidth: number = NARROWEST_WORDS_WIDTH,
+  start: TitleStart = 'normal',
+): CardNode {
+  return titleNode(fitTitleInLines(pageLines, columnWidth + CAT_CLEARANCE, start), colour);
+}
+
+/**
+ * Draws fitted title lines in Literata 600 and remembers the node as a title (isTitle()).
+ *
+ * @param fitted - the size and lines
+ * @param colour - the words' colour
+ * @returns the title
+ */
+function titleNode(fitted: FittedLines, colour: string): CardNode {
   const node = measuredLines(fitted.lines, {
     fontFamily: READING_FONT,
     fontWeight: 600,

@@ -40,13 +40,25 @@ export interface TitleAndLine {
 }
 
 /**
- * The home page's headline as one sentence ("Read and write stories" + "with readers who care.").
+ * The home page's headline as one line of words ("Read more. Write more." + "Talk about it.",
+ * canvas Version 57).
  *
  * @param home - the home page's words
  * @returns the headline
  */
 export function homeHeadline(home: HomeWords): string {
-  return `${textOf(home.headlineFirst)} ${textOf(home.headlineSecond)}`.trim();
+  return homeHeadlineLines(home).join(' ');
+}
+
+/**
+ * The home page's headline in the page's own two lines, empty ones left out, so a card can break
+ * where the page does ("Read more. Write more." / "Talk about it.", canvas Version 57).
+ *
+ * @param home - the home page's words
+ * @returns the lines
+ */
+export function homeHeadlineLines(home: HomeWords): string[] {
+  return [textOf(home.headlineFirst).trim(), textOf(home.headlineSecond).trim()].filter((line) => line !== '');
 }
 
 /**
