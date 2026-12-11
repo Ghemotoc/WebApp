@@ -17,6 +17,7 @@
       "signals": "Signals",
       "user": "Account",
       "deadline": "Deadline",
+      "claimed": "Claimed",
       "decision": "Decision"
     },
     "filters": {
@@ -392,6 +393,8 @@
     "release": "Release",
     "refused": "Someone else claimed this case less than an hour ago. Ask them, or try again later.",
     "pill": "Claimed by @{{handle}}",
+    "cellMine": "You",
+    "cellNone": "Not claimed",
     "pillMine": "Claimed by you",
     "claimedNote": "Claimed."
   },

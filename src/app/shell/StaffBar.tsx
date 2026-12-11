@@ -104,7 +104,7 @@ export function StaffBar({
             <span className="type-label text-ink">{staffName}</span>
             <span className="type-meta text-ink-muted">{roleLabel}</span>
           </span>
-          <Button variant="secondary" onClick={onSignOut}>
+          <Button variant="secondary" size="small" onClick={onSignOut}>
             {t('staff.signOut')}
           </Button>
         </div>
