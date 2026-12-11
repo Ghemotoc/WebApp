@@ -14504,6 +14504,7 @@ export type Database = {
         };
       };
       auto_solve_support_tickets: { Args: Record<PropertyKey, never>; Returns: number };
+      automatic_cover_background: { Args: { story_id: string }; Returns: string };
       avatar_recipe_valid: { Args: { recipe: Json }; Returns: boolean };
       avatar_upload_allowed: { Args: { object_name: string }; Returns: boolean };
       banned_account_items: {

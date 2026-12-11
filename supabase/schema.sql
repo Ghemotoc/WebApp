@@ -16963,6 +16963,7 @@ ALTER FUNCTION "public"."audit_log_rows"("action_prefix" "text", "staff_handle" 
 COMMENT ON FUNCTION "public"."audit_log_rows"("action_prefix" "text", "staff_handle" "text", "target_user_id" "uuid", "from_date" "date", "to_date" "date", "row_limit" integer, "row_offset" integer) IS 'Internal: the audit log search, newest first, with usernames instead of IDs and system rows (S1-E11-01, S1-E11-17).';
 
 
+
 CREATE OR REPLACE FUNCTION "public"."auto_solve_support_tickets"() RETURNS integer
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -16995,6 +16996,7 @@ ALTER FUNCTION "public"."auto_solve_support_tickets"() OWNER TO "postgres";
 COMMENT ON FUNCTION "public"."auto_solve_support_tickets"() IS 'Internal: solves support tickets left waiting for the person, with a polite email (S1-E11-13 criterion 7); pg_cron hourly.';
 
 
+
 CREATE OR REPLACE FUNCTION "public"."automatic_cover_background"("story_id" "uuid") RETURNS "text"
     LANGUAGE "plpgsql" IMMUTABLE
     SET "search_path" TO ''
@@ -17019,8 +17021,6 @@ $$;
 
 
 ALTER FUNCTION "public"."automatic_cover_background"("story_id" "uuid") OWNER TO "postgres";
-
-
 
 
 CREATE OR REPLACE FUNCTION "public"."avatar_upload_allowed"("object_name" "text") RETURNS boolean
@@ -85696,6 +85696,7 @@ REVOKE ALL ON FUNCTION "public"."audit_log_rows"("action_prefix" "text", "staff_
 
 
 REVOKE ALL ON FUNCTION "public"."auto_solve_support_tickets"() FROM PUBLIC;
+
 
 
 REVOKE ALL ON FUNCTION "public"."automatic_cover_background"("story_id" "uuid") FROM PUBLIC;
