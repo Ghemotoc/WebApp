@@ -19339,6 +19339,23 @@ export type Database = {
       scrub_error_text: { Args: { max_length: number; raw_text: string }; Returns: string };
       scrub_route_path: { Args: { raw_path: string }; Returns: string };
       search_dictionary_for: { Args: { language_code: string }; Returns: unknown };
+      search_filter_phrases_in: {
+        Args: { folded_words: string[] };
+        Returns: {
+          filter_value: string;
+          kind: string;
+          start_at: number;
+          word_count: number;
+        }[];
+      };
+      search_filter_words: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          filter_value: string;
+          kind: string;
+          phrase: string;
+        }[];
+      };
       search_fold: { Args: { raw_text: string }; Returns: string };
       search_forum_posts: {
         Args: {

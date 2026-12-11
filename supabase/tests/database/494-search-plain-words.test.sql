@@ -79,7 +79,7 @@ values ('00000000-0000-4000-9494-00000000000a', '00000000-0000-4000-8000-0000000
         'A title that reads like filters.');
 insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count,
   status, published_title, published_body, published_word_count, first_published_at)
-values ('00000000-0000-4000-9494-00000000000a', '00000000-0000-4000-8000-000000000001', 'q494cha', 1,
+values ('00000000-0000-4000-9494-00000000000a', '00000000-0000-4000-8000-000000000001', 'q494chap', 1,
         'One', 'x', 1, 'published', 'One', 'Text.', 1, now() - interval '1 day');
 update public.stories set last_chapter_published_at = now() - interval '1 day'
 where slug = 'title-qa494';
