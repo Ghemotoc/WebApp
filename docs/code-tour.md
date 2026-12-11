@@ -3567,3 +3567,11 @@ When a search holds a misspelt word, the Search page offers the closest spelling
 - **The suggestion:** `search_suggestion(term)` → `corrected_search_word()` per word → `closest_search_word()` (pg_trgm similarity 0.3 or more, at most 2 letters longer or shorter, the most used word wins). It answers only when the corrected search finds a story the reader may see (`listed_stories('search', …)`), so a suggestion never points at a story above their age, by a blocked writer or hidden by a moderator. `search_writers()` and `search_tags()` also match close spellings (`search_name_is_close()`), names that contain the words first.
 - **The page:** `SearchResults` → `useSearchSuggestion()` → `fetchSearchSuggestion()`. `correctionFor()` in `lib/searchFilters.ts` decides: nothing found as typed → every tab shows the corrected search and `SearchCorrectionLine` draws "Showing results for …" with "Search for … instead" (`?exact=1` keeps the words as typed); stories found → "Did you mean …?" above them.
 - Tests: `492-search-suggestions.test.sql`, `src/features/search/lib/searchFilters.test.ts`, `e2e/search-suggestions.spec.ts`.
+
+## Word forms in every story language (SEARCH-2b)
+
+A story is found by other forms of its words in its own language ("chevaux" finds a French story about a "cheval"), not only in Romanian and English.
+
+- **The data:** migration `…101024_search_2b_word_forms.sql`. `search_dictionary_for(language_code)` maps a story's two- or three-letter language to one of Postgres's 28 word-form dictionaries (null for a language without one). `story_search_vector()` builds each story's `story_search_documents.document`: Romanian, English, plain whole words and the story's own language. The trigger `story_search_on_story_change` now also watches `language_code`, so a change of language rebuilds the row at once.
+- **The words typed:** `search_query(term)` ORs the term's query in plain words and every dictionary (Romanian and English first), so any reader, a visitor included, finds a story by its own language's word forms. `search_fold()` now also drops Arabic and Hebrew vowel marks and the Arabic tatweel, so a title written with them is found without them.
+- Tests: `493-search-word-forms.test.sql`.
