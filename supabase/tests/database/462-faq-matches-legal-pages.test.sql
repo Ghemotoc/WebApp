@@ -6,6 +6,7 @@
 -- no live website copy (home page, questions, help pages, landing pages such as About us) brings
 -- back a promise the legal pages dropped (Yoti, the waiting list, invitation-only joining, sponsors
 -- paying for the site, AI crawlers "blocked"). content/legal/promises.json lists those promises.
+-- The "Who can join?" answer names no fixed age since AGEFREE-1 (Robert, 10 Dec 2026).
 begin;
 
 create extension if not exists pgtap with schema extensions;
@@ -31,7 +32,7 @@ select is(
 select is(
   (select live.content ->> 'answer' from public.website_content('question', 'RO', 'en') as live
    where live.entry_key = 'who-can-join'),
-  'Anyone 18 or over, from any country, without an invitation. Under-18s can join once the age check is ready. The minimum age will then be 13, and younger members may need a parent or guardian to agree first, depending on the country they live in.',
+  'Anyone 18 or over, from any country, without an invitation. Under-18s can join once the age check is ready. The minimum age depends on the country you live in, and younger members may need a parent or guardian to agree first.',
   'the answer to "Who can join?" matches the published Terms (18 or over, no invitation)');
 reset role;
 

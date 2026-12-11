@@ -47,6 +47,7 @@ import romanianWriting from '../src/locales/ro/writing.json';
 
 import { parseSpot, type SpotRange } from '../src/lib/chapter-blocks.ts';
 import { chapterTextHtml } from './chapter-text-html.ts';
+import { bookContentsHtml, type BookChapter } from './book-contents-html.ts';
 import {
   shortenForDescription,
   statementPageTitle,
@@ -145,6 +146,11 @@ export interface SharedLinkHost {
    * server/chapter-text-html.ts). Asked only for an indexable chapter; left out, no text is added.
    */
   findChapterBody?: (address: { storySlug: string; chapterCode: string }) => Promise<string | null>;
+  /**
+   * A book's readable chapters in reading order (SEO-FIX-3, server/book-contents-html.ts). Asked
+   * only for an indexable book page; left out, no contents are added.
+   */
+  findBookContents?: (storySlug: string) => Promise<BookChapter[]>;
 }
 
 /** The size of the pictures in public/link-previews/ (scripts/make-link-preview-images.ts). */
@@ -835,11 +841,57 @@ export async function handleSharedLink(request: Request, host: SharedLinkHost): 
   const siteName = siteNameOf(html);
   const withHead = injectIntoHead(html, pageTitle(preview, siteName), tags);
   const chapterText = await indexableChapterText(address, preview, host);
-  const rootContent = `${chapterText}${visibleStatementFor(preview, siteName)}`;
+  const bookContents = await indexableBookContents(address, preview, host);
+  const rootContent = `${chapterText}${bookContents}${visibleStatementFor(preview, siteName)}`;
   return new Response(injectIntoRoot(withHead, rootContent), {
     status: page.status,
     headers,
   });
+}
+
+/**
+ * True when search engines may list the book's chapters: the same rules isIndexable() applies to
+ * a chapter (a classic's, not hidden in any country, its text open to visitors), read for the
+ * book page (SEO-FIX-3).
+ *
+ * @param preview - the book page's preview
+ * @returns true when each chapter of the contents may be a link
+ */
+function chaptersMayBeListed(preview: LinkPreview): boolean {
+  return isIndexable({ ...preview, isChapter: true, passage: null });
+}
+
+/**
+ * A book page's heading and contents as HTML for the app's root (SEO-FIX-3): Google listed book
+ * pages as duplicates while the first HTML held only the short statement.
+ *
+ * @param address - the shared address
+ * @param preview - its preview
+ * @param host - the host's reads
+ * @returns the HTML, or an empty text for a chapter, a book page that may not be listed, a host
+ *   without the read, or when the database can't be reached (the page still loads)
+ */
+async function indexableBookContents(
+  address: SharedAddress,
+  preview: LinkPreview,
+  host: SharedLinkHost,
+): Promise<string> {
+  // Step 1: only a book page's own address, and only one search engines may list.
+  if (address.chapterCode !== null || host.findBookContents === undefined) return '';
+  if (preview.isChapter || !isIndexable(preview)) return '';
+  // Step 2: its contents; a failed read leaves the page as it was before.
+  try {
+    const chapters = await host.findBookContents(address.storySlug);
+    const book = {
+      title: preview.title,
+      slug: address.storySlug,
+      languageCode: preview.languageCode,
+    };
+    return bookContentsHtml(book, chapters, chaptersMayBeListed(preview));
+  } catch {
+    console.warn('Link preview: the contents could not be read; the page went out without them.');
+    return '';
+  }
 }
 
 /**
