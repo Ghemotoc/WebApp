@@ -192,9 +192,9 @@ describe('the site card (board P05 "Home")', () => {
   });
 
   it('reads the Romanian headline as one phrase too', () => {
-    const romanianHome = { ...home, headlineFirst: 'Citește mai mult. Scrie mai mult.', headlineSecond: 'Vorbește despre ele.' };
+    const romanianHome = { ...home, headlineFirst: 'Citește mai mult. Scrie mai mult.', headlineSecond: 'Discută-le mai mult.' };
     expect(cardAltText(site({ home: romanianHome, language: 'ro' }), romanian, 'Example')).toContain(
-      'citește mai mult, scrie mai mult, vorbește despre ele.',
+      'citește mai mult, scrie mai mult, discută-le mai mult.',
     );
   });
 });
