@@ -67,7 +67,7 @@ export function useRequestAccountDeletion() {
 }
 
 /**
- * "Keep account".
+ * "Keep the account".
  *
  * @returns TanStack Query's mutation
  */

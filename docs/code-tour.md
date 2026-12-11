@@ -674,16 +674,16 @@ Nothing is uploaded or kept: the file is made in the tab and saved straight away
 ## Delete my account (S1-E13-03)
 
 ```
-/settings#delete-account → DeleteAccountSection → "Delete my account"         src/features/account-deletion/
+/settings#delete-account → DeleteAccountSection → "Delete account"            src/features/account-deletion/
   → DeleteAccountDialog (type the username to confirm, NEWLOOK-12b) → ConfirmLogIn while the log-in is old (password, passkey or a provider with mode=confirm, back with ?delete=confirm)
   → useRequestAccountDeletion → request_account_deletion() (account_signed_in_recently())
       hide_closing_account(): profile, stories, comments and forum posts marked deleted at once
       → account_deletions row (delete_after, reason 'requested')
-  → AccountClosingGate (in AppLayout) → ClosingAccountPage: "Keep my account" → cancel_account_deletion()
+  → AccountClosingGate (in AppLayout) → ClosingAccountPage (JoinBand, J18): "Keep the account" → cancel_account_deletion()
 nightly purge-closed-accounts → purge_closed_accounts() → delete_account_data()
   → delete_account_stories() + delete_account_conversation() (content_is_held_for_moderation() keeps what a case holds)
   → every 'delete' table of account_deletion_rules() → erase_closed_account() (the tombstone)
-/delete-account (DeleteAccountPage) → the steps, or /settings#delete-account when signed in
+/delete-account (DeleteAccountPage, JoinBand + JoinStepList, J19) → the steps, or /settings#delete-account when signed in
 ```
 
 ### Accounts nobody uses (INACTIVE-1, INACTIVE-2)
@@ -693,7 +693,7 @@ the app, once a minute while open → note_active_minute() → account_last_used
 nightly close-unused-accounts (02:35 UTC) → close_unused_accounts()
   → for each live account that isn't staff, the classics account, banned, under an abuse image
     evidence hold or already closing, and unused for a year or more:
-      account_last_used_on(): latest of made, last log-in, app open, "Keep account"
+      account_last_used_on(): latest of made, last log-in, app open, "Keep the account"
       unused_account_nudges_due(): 1, 2, 3 years, then every 3 months from 4 years
       unused_account_step(): none | 'nudge' | 'notice' (at 5 years) | 'close' (30 days after the notice)
   → send_unused_account_notice() → notifications (account_unused_nudge / account_unused_month, always emailed)

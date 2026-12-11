@@ -33,7 +33,7 @@
  * The account notices (Terms, the country question, username, age check, consent and sanctions)
  * live in AccountNotices, at the top of <main> (MARKETS-1 split them out).
  * Deleting an account (S1-E13-03): AccountClosingGate swaps the notices and the page for the
- * closing-account page ("Keep account" or "Log out") while the account waits to be deleted.
+ * closing-account page ("Keep the account" or "Log out") while the account waits to be deleted.
  * Members only (TRIAL-WALL): SignedOutGate, the outermost of the gates in PageGates, sends a
  * signed-out visitor to the home page while the members_only flag is on (Read stays open as a preview).
  * The waiting list (WAITLIST-1): WaitlistGate, inside it, swaps them for the holding page while

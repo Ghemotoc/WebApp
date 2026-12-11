@@ -7,7 +7,7 @@
  *   asks to log in again when the last log-in is old; after logging in again with the password,
  *   pressing delete before the username is typed says what is missing and deletes nothing, and
  *   with the username typed the account closes at once (the closing page
- *   on every page, the profile marked deleted) and "Keep account" brings it back;
+ *   on every page, the profile marked deleted) and "Keep the account" brings it back;
  * - criterion 5: /delete-account explains how to delete an account on the website, and opens
  *   Settings › Delete account when signed in;
  * - axe at 390, 768 and 1440 px, light and night, ro and en, on the confirmation, the website
@@ -90,12 +90,12 @@ test.describe('Delete account', () => {
     await dialog.getByRole('button', { name: 'Delete in 14 days' }).click();
     // Step 4: the account closes at once, and the closing page is on every page.
     await expect(page.getByRole('heading', { name: 'Account closing' })).toBeVisible();
-    await expect(page.getByText(/We delete it for good on \d+ \w+ \d{4}/)).toBeVisible();
+    await expect(page.getByText(/Deleted for good on \d+ \w+ \d{4}/)).toBeVisible();
     expect(runSql(`select account_state('${leaverId}')::text;`).trim()).toBe('deleted');
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Account closing' })).toBeVisible();
-    // Step 5: "Keep account" brings everything back.
-    await page.getByRole('button', { name: 'Keep account' }).click();
+    // Step 5: "Keep the account" brings everything back.
+    await page.getByRole('button', { name: 'Keep the account' }).click();
     await expect(page.getByRole('heading', { name: 'Account closing' })).toHaveCount(0);
     expect(
       runSql(`select deleted_at is null from public.profiles where id = '${leaverId}';`).trim(),
@@ -110,7 +110,10 @@ test.describe('Delete account', () => {
     const visitor = await browser.newPage();
     await visitor.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
     await visitor.goto('/delete-account');
-    await expect(visitor.getByRole('heading', { name: 'Delete account' })).toBeVisible();
+    await expect(
+      visitor.getByRole('heading', { level: 1, name: 'Delete an account.' }),
+    ).toBeVisible();
+    await expect(visitor.getByRole('list', { name: 'How' }).getByRole('listitem')).toHaveCount(3);
     await expect(
       visitor.locator('#main').getByRole('link', { name: 'Log in', exact: true }),
     ).toBeVisible();
@@ -162,7 +165,7 @@ test.describe('Delete account', () => {
         await useSessionInBrowser(page.context(), (await signInPersona('failed_check')).session);
         await checkScreen(page, view);
         await expect(
-          page.getByRole('button', { name: /Keep account|Păstrez contul/ }),
+          page.getByRole('button', { name: /Keep the account|Păstrez contul/ }),
         ).toBeVisible();
       });
     }

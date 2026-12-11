@@ -8,7 +8,7 @@
  * device), and so do the legal pages, which the closing page doesn't replace.
  * The two kinds of closing (Robert, 11 Nov 2026, 19:43 UTC):
  *   - 'requested': the person chose "Delete my account". Every page shows the closing page until
- *     they choose "Keep account", so a stray click can't undo a deletion they asked for.
+ *     they choose "Keep the account", so a stray click can't undo a deletion they asked for.
  *   - 'unused': the nightly job closed it after 5 years. The closing page shows only at
  *     ACCOUNT_CLOSING_PATH, where the closing email's link lands and the data can be downloaded
  *     without keeping the account. Opening any other page means the person is using the site
