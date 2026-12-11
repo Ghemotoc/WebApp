@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { Button } from '@/components/ui/Button';
 import { MAXIMUM_CHAPTER_TITLE_LENGTH } from '@/schemas/chapter';
+import { TitleLimitLine } from '@/components/ui/TitleLimitLine';
 import { useManageChaptersTranslation } from '../registerManageChaptersTranslations';
 
 /** What the form needs. */
@@ -63,6 +64,7 @@ export function RenameChapterForm({
         type="text"
         value={newTitle}
         maxLength={MAXIMUM_CHAPTER_TITLE_LENGTH}
+        aria-describedby={`${inputId}-limit`}
         onChange={(event) => setNewTitle(event.target.value)}
         onKeyDown={(event) => {
           if (event.key === 'Escape') onCancel();
@@ -73,6 +75,12 @@ export function RenameChapterForm({
       <Button variant="text" className="px-4 no-underline" onClick={onCancel}>
         {t('manageChapters:cancel')}
       </Button>
+      {/* TITLES-1: says why the field stopped, only once the title is 200 characters long. */}
+      <TitleLimitLine
+        id={`${inputId}-limit`}
+        value={newTitle}
+        maximum={MAXIMUM_CHAPTER_TITLE_LENGTH}
+      />
     </form>
   );
 }

@@ -62,10 +62,16 @@ describe('newStorySchema', () => {
     expect(issues?.some(([path]) => path === 'cover.accent')).toBe(true);
   });
 
-  it('refuses an eleventh tag and a title over 120 characters', () => {
+  it('refuses an eleventh tag and a title over 200 characters (TITLES-1)', () => {
     const tags = Array.from({ length: 11 }, (_, index) => `tag ${index}`);
     expect(newStorySchema.safeParse({ ...good, tags }).success).toBe(false);
-    expect(newStorySchema.safeParse({ ...good, title: 'a'.repeat(121) }).success).toBe(false);
+    expect(newStorySchema.safeParse({ ...good, title: 'a'.repeat(201) }).success).toBe(false);
+  });
+
+  it('takes a title of exactly 200 characters with spaces (TITLES-1)', () => {
+    const title = 'A long title '.repeat(16).slice(0, 199) + 'e';
+    expect(title).toHaveLength(200);
+    expect(newStorySchema.safeParse({ ...good, title }).success).toBe(true);
   });
 
   it('asks for a rating and an AI answer before saving (S1-E3-06)', () => {

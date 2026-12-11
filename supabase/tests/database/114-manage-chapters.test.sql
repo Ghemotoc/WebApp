@@ -82,7 +82,7 @@ select results_eq(
   'readers see the new title at once, with ș corrected, no "Edited on", and the version moved on'
 );
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
-select throws_ok($$ select public.rename_chapter(pg_temp.code_of('A'), repeat('x', 121)) $$, '23514', null, 'a title over 120 characters is refused');
+select throws_ok($$ select public.rename_chapter(pg_temp.code_of('A'), repeat('x', 201)) $$, '23514', null, 'a title over 200 characters is refused (TITLES-1)');
 
 -- 4. Delete: the published chapter goes, readers lose it and the story goes private.
 select is((public.delete_chapter(pg_temp.code_of('Bunica și vremea'))) ->> 'outcome', 'ok', 'the writer deletes the published chapter');

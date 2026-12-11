@@ -18,8 +18,8 @@ import {
 import { MAXIMUM_TAG_LENGTH, MAXIMUM_TAGS, normaliseTag } from '@/features/writing/lib/tags';
 import type { Database } from '@/lib/database.types';
 
-/** The title's limits (board 4.2: maxlength 120). */
-export const MAXIMUM_TITLE_LENGTH = 120;
+/** The title's limit: 200 characters with spaces, as on Amazon KDP (Robert, 11 Dec 2026, TITLES-1; board 4.2 said 120). */
+export const MAXIMUM_TITLE_LENGTH = 200;
 
 /** The blurb's limit (board 4.2: "of 500 characters"). */
 export const MAXIMUM_BLURB_LENGTH = 500;

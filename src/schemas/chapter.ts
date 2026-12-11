@@ -23,8 +23,8 @@ import { embedReferenceCount, MAXIMUM_EMBEDS_PER_CHAPTER } from '@/lib/chapter-e
 import { footnotesIn, MAXIMUM_FOOTNOTE_LENGTH } from '@/lib/chapter-footnotes';
 import { normaliseRomanianLetters } from '@/lib/romanian-text';
 
-/** The chapter title's limit (the database constraint). */
-export const MAXIMUM_CHAPTER_TITLE_LENGTH = 120;
+/** The chapter title's limit: 200 characters with spaces (Robert, 11 Dec 2026, TITLES-1; the database constraint matches). */
+export const MAXIMUM_CHAPTER_TITLE_LENGTH = 200;
 
 /** The body's limit in characters (the setting chapter_max_characters; proposal 100,000). */
 export const MAXIMUM_CHAPTER_CHARACTERS = 100_000;
