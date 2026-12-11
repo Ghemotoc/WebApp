@@ -417,7 +417,7 @@ Supabase emails supabase/templates/confirmation.html (Mailpit locally)
 / (home). /setup stays for an account made before 25 Oct 2026 without a username (next section)
 ```
 
-Beside the form, `SignUpHero` shows the four benefits with line icons; under both, `SignUpWhatNext` previews what can come after "Create account" (confirm the email, the Yoti age check only while `adults_only` is off, and the too-young refusal), with no buttons (LOOK-6; rows since CALM-9e).
+Since NEWLOOK-11 (board H01) the page is a `JoinBand`: the left column holds the "Say hi. Stay up. Read on." title, a lead line and two short `JoinNotes`, and the card on the right holds the "Join free" heading and the form. The old benefits list, steps and "what you might see next" rows are gone (NEWLOOK-11).
 
 ## The country from the connection (S1-E2-10)
 

@@ -178,11 +178,12 @@ describe('SignUpPage while the test is invite only', () => {
     expect(screen.queryByLabelText(/pen name/i)).not.toBeInTheDocument();
   });
 
-  it('leaves out the age check step while the test is for adults only', () => {
+  it('shows the join band beside the form, with no steps and no age check step', () => {
     inviteAnswer('valid');
     openSignUp('/join/GOOD');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Say hi.');
     expect(screen.queryByText('Age check')).not.toBeInTheDocument();
-    expect(screen.getByText('Profile')).toBeInTheDocument();
+    expect(screen.queryByText('Profile')).not.toBeInTheDocument();
   });
 });
 
@@ -502,7 +503,7 @@ describe('SignUpPage with the waiting list (WAITLIST-1)', () => {
   it('still takes a code in the address, which skips the queue', () => {
     waitlistFlags();
     openSignUp('/join/GOOD');
-    expect(screen.getByRole('heading', { name: 'Create an account' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Join free' })).toBeInTheDocument();
     expect(screen.getByText(/Invitation accepted/)).toBeInTheDocument();
     expect(
       screen.queryByRole('radiogroup', { name: 'What do you want to do here?' }),
