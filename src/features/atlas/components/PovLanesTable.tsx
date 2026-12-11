@@ -139,12 +139,14 @@ function Lane({
 export function PovLanesTable({ storyline, tellers, markOf, labelOf }: PovLanesTableProps) {
   const { t } = useAtlasTranslation();
   // The box takes the focus so a keyboard can scroll it sideways; it is named after its table.
+  // `relative` keeps the cells' sr-only words (absolutely placed) inside the box: without a placed
+  // ancestor they hang from the page itself, past the box's clip, and widen the page on a phone.
   return (
     <div
       tabIndex={0}
       role="region"
       aria-labelledby="atlas-lanes-caption"
-      className="tmc-focus max-w-full overflow-x-auto"
+      className="tmc-focus relative max-w-full overflow-x-auto"
     >
       {/* Fixed layout: every chapter column the same width, whatever its act heading spans. */}
       <table className="w-full min-w-190 table-fixed border-separate border-spacing-1">
