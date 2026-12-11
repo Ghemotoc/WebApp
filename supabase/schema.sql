@@ -90199,6 +90199,12 @@ GRANT ALL ON FUNCTION "public"."record_chapter_share"("story_slug" "text", "chap
 
 
 
+REVOKE ALL ON FUNCTION "public"."record_face_age_check"("yoti_session_id" "text", "estimated_age" integer, "signature" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."record_face_age_check"("yoti_session_id" "text", "estimated_age" integer, "signature" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."record_face_age_check"("yoti_session_id" "text", "estimated_age" integer, "signature" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."record_forum_thread_view"("thread_number" bigint) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."record_forum_thread_view"("thread_number" bigint) TO "anon";
 GRANT ALL ON FUNCTION "public"."record_forum_thread_view"("thread_number" bigint) TO "authenticated";
@@ -93923,12 +93929,6 @@ ALTER DEFAULT PRIVILEGES FOR ROLE "postgres" IN SCHEMA "public" GRANT REFERENCES
 
 
 
-
-
-
-REVOKE ALL ON FUNCTION "public"."record_face_age_check"("yoti_session_id" "text", "estimated_age" integer, "signature" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."record_face_age_check"("yoti_session_id" "text", "estimated_age" integer, "signature" "text") TO "anon";
-GRANT ALL ON FUNCTION "public"."record_face_age_check"("yoti_session_id" "text", "estimated_age" integer, "signature" "text") TO "authenticated";
 
 
 
