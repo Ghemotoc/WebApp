@@ -234,7 +234,9 @@ test.describe('fixes from the staging check (17 Oct 2026)', () => {
   }) => {
     await page.goto('/some/page/that/does/not/exist');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lost the thread.');
-    await expect(page.getByRole('heading', { level: 2 })).toHaveText('This page isn’t here');
+    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(
+      'This page isn’t here',
+    );
     // The card's search field opens Search with the words typed (board J29, NEWLOOK-12b).
     const search = page.getByRole('main').getByRole('searchbox', { name: /^Search / });
     await search.fill('lighthouse');
