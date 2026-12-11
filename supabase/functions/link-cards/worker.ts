@@ -29,10 +29,12 @@ export const MAX_CARD_BYTES = 600 * 1024;
 
 /**
  * How many cards one call claims and draws. An Edge Function call has about 2 s of processor time
- * and a website card takes up to 150 ms with its fonts; a Mac test with 25 a call hit the limit
- * (546 WORKER_LIMIT), so run_link_card_worker() sends one call for every 6 due cards instead.
+ * and a card takes up to 300 ms with its fonts and the cat mark; Mac tests hit the limit (546
+ * WORKER_LIMIT) with 25 a call and, now and then, with 6, so run_link_card_worker() sends one call
+ * for every 4 due cards. A call the limit stops leaves its cards claimed for 5 minutes, then the
+ * next run takes them again.
  */
-export const CARDS_A_CALL = 6;
+export const CARDS_A_CALL = 4;
 
 /** One card the database says is due. */
 export interface DueCard {

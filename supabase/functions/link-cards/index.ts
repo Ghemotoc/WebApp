@@ -123,6 +123,9 @@ async function cardBrand(): Promise<CardBrand | null> {
   };
 }
 
+/** The brand, read once for each running copy of the function rather than for every call. */
+const brandOnce = cardBrand().catch(() => null);
+
 /**
  * Draws one card's tree as a 1200 × 630 PNG.
  *
@@ -139,7 +142,7 @@ Deno.serve(async (request) =>
     supabaseUrl: Deno.env.get('SUPABASE_URL') ?? '',
     serviceRoleKey: Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
     workerKey: Deno.env.get('LINK_CARD_WORKER_KEY'),
-    brand: await cardBrand().catch(() => null),
+    brand: await brandOnce,
     wordsByLanguage: cardWordsByLanguage,
     draw: drawCard,
     newName: () => crypto.randomUUID(),

@@ -36646,7 +36646,7 @@ begin
   for card in
     select * from public.link_cards
     where link_cards.stale
-      and (link_cards.claimed_at is null or link_cards.claimed_at < now() - interval '10 minutes')
+      and (link_cards.claimed_at is null or link_cards.claimed_at < now() - interval '5 minutes')
     order by link_cards.updated_at
     limit least(greatest(coalesce(batch_size, 25), 1), 50)
     for update skip locked
@@ -52643,12 +52643,12 @@ begin
   select decrypted_secret into worker_url from vault.decrypted_secrets where name = 'link_card_worker_url';
   select decrypted_secret into worker_key from vault.decrypted_secrets where name = 'link_card_worker_key';
   select count(*) into due_count from (
-    select 1 from public.link_cards where link_cards.stale limit 24) as due;
+    select 1 from public.link_cards where link_cards.stale limit 16) as due;
   if coalesce(worker_url, '') = '' or coalesce(worker_key, '') = '' or due_count = 0 then
     return false;
   end if;
-  -- Step 2: one call for every 6 due cards (the batch the function claims), at most 4.
-  for call_number in 1 .. ceil(due_count / 6.0)::integer loop
+  -- Step 2: one call for every 4 due cards (the batch the function claims), at most 4.
+  for call_number in 1 .. ceil(due_count / 4.0)::integer loop
     perform net.http_post(
       url := worker_url,
       headers := jsonb_build_object('Authorization', 'Bearer ' || worker_key, 'Content-Type', 'application/json'),
@@ -52662,7 +52662,7 @@ $$;
 ALTER FUNCTION "public"."run_link_card_worker"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."run_link_card_worker"() IS 'Internal: calls the link-cards Edge Function through pg_net when cards are due, one call for every 6 (at most 4) (NEWLOOK-13b); pg_cron every 2 minutes.';
+COMMENT ON FUNCTION "public"."run_link_card_worker"() IS 'Internal: calls the link-cards Edge Function through pg_net when cards are due, one call for every 4 (at most 4) (NEWLOOK-13b); pg_cron every 2 minutes.';
 
 
 
