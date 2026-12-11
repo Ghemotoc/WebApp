@@ -314,6 +314,17 @@ function afterColon(headline: string, language: string): string {
 }
 
 /**
+ * A title without the full stop or ellipsis it ends with, so the alt text's own ending follows it
+ * cleanly ("A home for writing." → "A home for writing on Example.", not "writing. on Example.").
+ *
+ * @param title - a page's title
+ * @returns the title
+ */
+function withoutEndStop(title: string): string {
+  return title.replace(/[.…]+$/u, '');
+}
+
+/**
  * The alt text of one of the website's cards (board P05, "Alt text" lines).
  *
  * @param details - what the card shows
@@ -331,10 +342,10 @@ export function websiteCardAltText(details: WebsiteCardDetails, cardWords: CardW
     case 'invite':
       return fillIn(alt.invite, { site: siteName });
     case 'help':
-      return fillIn(alt.help, { title: helpWords(details).title, site: siteName });
+      return fillIn(alt.help, { title: withoutEndStop(helpWords(details).title), site: siteName });
     case 'guide':
-      return fillIn(alt.guide, { title: guideWords(details).title, site: siteName });
+      return fillIn(alt.guide, { title: withoutEndStop(guideWords(details).title), site: siteName });
     default:
-      return fillIn(alt.landing, { title: landingWords(details).title, site: siteName });
+      return fillIn(alt.landing, { title: withoutEndStop(landingWords(details).title), site: siteName });
   }
 }

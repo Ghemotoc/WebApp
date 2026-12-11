@@ -166,7 +166,7 @@ describe('the help page card (board P05, lilac)', () => {
     expect(card.props.style?.background).toBe(cardColours.lilac);
     expect(texts).toContain('Help');
     expect(texts).toContain('Before you join');
-    expect(texts).toContain('Who it is for What the site is');
+    expect(texts).toContain('Who it is for. What the site is');
     expect(texts).not.toContain('##');
   });
 
@@ -225,6 +225,14 @@ describe('the landing page card (board P05, the page’s colour)', () => {
 
   it('has its title in the alt text', () => {
     expect(cardAltText(landing(), english, 'Example')).toBe('The Winter Story Contest on Example.');
+  });
+
+  it('leaves the title’s own full stop out of the alt text', () => {
+    const hero = { ro: { title: 'Un loc pentru scris și citit.', intro: '' }, en: { title: 'A home for writing.', intro: '' } };
+    expect(cardAltText(landing({ hero }), english, 'Example')).toBe('A home for writing on Example.');
+    expect(cardAltText(landing({ hero, language: 'ro' }), romanian, 'Example')).toBe(
+      'Un loc pentru scris și citit pe Example.',
+    );
   });
 });
 

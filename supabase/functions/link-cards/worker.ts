@@ -27,6 +27,13 @@ export const CARD_BUCKET = 'link-cards';
 /** The largest card file (board P07: WhatsApp shows no picture over 600 KB). */
 export const MAX_CARD_BYTES = 600 * 1024;
 
+/**
+ * How many cards one call claims and draws. An Edge Function call has about 2 s of processor time
+ * and a website card takes up to 150 ms with its fonts; a Mac test with 25 a call hit the limit
+ * (546 WORKER_LIMIT), so run_link_card_worker() sends one call for every 6 due cards instead.
+ */
+export const CARDS_A_CALL = 6;
+
 /** One card the database says is due. */
 export interface DueCard {
   card_id: string;
@@ -177,6 +184,21 @@ export async function drawAndUpload(options: WorkerOptions, brand: CardBrand, du
 }
 
 /**
+ * Fills the product name into the words staff wrote as "{{productName}}" (CMS text never holds the
+ * name itself, decided 17 Oct 2026, 12:47), as the website does before it shows them (withBrand()).
+ *
+ * @param due - one due card
+ * @param productName - the brand's name
+ * @returns the card with the name filled in
+ */
+export function withProductName(due: DueCard, productName: string): DueCard {
+  // JSON-escaped, so a name with a quote or a backslash can't break the details apart.
+  const escapedName = JSON.stringify(productName).slice(1, -1);
+  const filled = JSON.stringify(due.details).split('{{productName}}').join(escapedName);
+  return { ...due, details: JSON.parse(filled) as CardDetails };
+}
+
+/**
  * Draws every due card of one claim and saves them.
  *
  * @param options - the worker's options
@@ -184,7 +206,12 @@ export async function drawAndUpload(options: WorkerOptions, brand: CardBrand, du
  * @param dueCards - the cards
  * @returns the counts
  */
-async function drawDueCards(options: WorkerOptions, brand: CardBrand, dueCards: DueCard[]): Promise<Omit<WorkerResult, 'withdrawn'>> {
+async function drawDueCards(
+  options: WorkerOptions,
+  brand: CardBrand,
+  claimedCards: DueCard[],
+): Promise<Omit<WorkerResult, 'withdrawn'>> {
+  const dueCards = claimedCards.map((due) => withProductName(due, brand.name));
   // Step 1: set aside the cards whose letters the fonts lack; they keep the colour square.
   const undrawable: UndrawableCard[] = dueCards
     .filter((due) => !canDrawCard(due.details))
@@ -260,7 +287,7 @@ export async function handleLinkCards(request: Request, options: WorkerOptions):
   if (!isSameKey(given, options.workerKey ?? '')) return Response.json({ error: 'not_allowed' }, { status: 401 });
   try {
     // Step 2: the due cards, and the files of withdrawn ones, deleted at once.
-    const claim = (await callDatabase(options, 'link_card_worker_claim', { batch_size: 25 })) as {
+    const claim = (await callDatabase(options, 'link_card_worker_claim', { batch_size: CARDS_A_CALL })) as {
       due: DueCard[];
       withdrawn: string[];
     };

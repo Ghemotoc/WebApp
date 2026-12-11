@@ -154,7 +154,7 @@ describe('websiteHeadFrom', () => {
     );
     expect(head.title).toBe('Raportare');
     expect(head.tabTitle).toBe('Raportare');
-    expect(head.description.startsWith('Cum raportezi Apasă Raportează sau scrie-ne.')).toBe(true);
+    expect(head.description.startsWith('Cum raportezi. Apasă Raportează sau scrie-ne.')).toBe(true);
     expect(head.description.length).toBeLessThanOrEqual(161);
     expect(head.description.endsWith('…')).toBe(true);
   });
@@ -195,7 +195,7 @@ describe('visibleWordsOf', () => {
       title: 'Raportare',
       body: '## Cum\n\nApasă **Raportează**.',
     });
-    expect(words).toEqual({ heading: 'Raportare', paragraphs: ['Cum Apasă Raportează.'] });
+    expect(words).toEqual({ heading: 'Raportare', paragraphs: ['Cum. Apasă Raportează.'] });
   });
 
   it('gives nothing when the page has no heading, so no empty <main> is written', () => {
@@ -217,7 +217,7 @@ describe('visibleWordsOf', () => {
 describe('plainWordsOf', () => {
   it('drops Markdown marks and keeps link text', () => {
     expect(plainWordsOf('# Title\n\n- one *two*\n> quote [link](/x) `code`')).toBe(
-      'Title one two quote link code',
+      'Title. one two quote link code',
     );
   });
 });

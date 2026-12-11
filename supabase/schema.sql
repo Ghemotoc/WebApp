@@ -36013,12 +36013,12 @@ begin
   if not found or not public.link_card_cms_version_counts(version_row) then
     return null;
   end if;
-  -- The area's title as visitors read it today, in the guide's language or English.
+  -- The area's title as visitors read it today, only in the guide's own language: a Romanian
+  -- card never mixes in an English area name (areas staff haven't translated stay off the card).
   select live.content ->> 'title' into area_title
   from public.cms_live_versions('guide_area') as live
   where live.entry_key = version_row.content ->> 'area' and live.market_code is null
-    and live.language_code in (version_row.language_code, 'en')
-  order by (live.language_code = version_row.language_code) desc
+    and live.language_code = version_row.language_code
   limit 1;
   return jsonb_build_object(
     'kind', 'guide',
@@ -52602,17 +52602,23 @@ CREATE OR REPLACE FUNCTION "public"."run_link_card_worker"() RETURNS boolean
 declare
   worker_url text;
   worker_key text;
+  due_count integer;
 begin
+  -- Step 1: nothing to do without both secrets or without a due card.
   select decrypted_secret into worker_url from vault.decrypted_secrets where name = 'link_card_worker_url';
   select decrypted_secret into worker_key from vault.decrypted_secrets where name = 'link_card_worker_key';
-  if coalesce(worker_url, '') = '' or coalesce(worker_key, '') = ''
-     or not exists (select 1 from public.link_cards where link_cards.stale) then
+  select count(*) into due_count from (
+    select 1 from public.link_cards where link_cards.stale limit 24) as due;
+  if coalesce(worker_url, '') = '' or coalesce(worker_key, '') = '' or due_count = 0 then
     return false;
   end if;
-  perform net.http_post(
-    url := worker_url,
-    headers := jsonb_build_object('Authorization', 'Bearer ' || worker_key, 'Content-Type', 'application/json'),
-    body := '{}'::jsonb);
+  -- Step 2: one call for every 6 due cards (the batch the function claims), at most 4.
+  for call_number in 1 .. ceil(due_count / 6.0)::integer loop
+    perform net.http_post(
+      url := worker_url,
+      headers := jsonb_build_object('Authorization', 'Bearer ' || worker_key, 'Content-Type', 'application/json'),
+      body := '{}'::jsonb);
+  end loop;
   return true;
 end;
 $$;
@@ -52621,7 +52627,7 @@ $$;
 ALTER FUNCTION "public"."run_link_card_worker"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."run_link_card_worker"() IS 'Internal: calls the link-cards Edge Function through pg_net when cards are due (NEWLOOK-13b); pg_cron every 2 minutes.';
+COMMENT ON FUNCTION "public"."run_link_card_worker"() IS 'Internal: calls the link-cards Edge Function through pg_net when cards are due, one call for every 6 (at most 4) (NEWLOOK-13b); pg_cron every 2 minutes.';
 
 
 
