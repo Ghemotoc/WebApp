@@ -39,6 +39,10 @@ export function ForgotPasswordPage() {
   return (
     <AuthCard
       documentTitle={t('forgot.documentTitle')}
+      band={{
+        titleLines: [t('forgot.band.title1'), t('forgot.band.title2')],
+        lead: t('forgot.band.lead'),
+      }}
       heading={request.hasSent ? t('forgot.sentHeading') : t('forgot.heading')}
       intro={
         request.hasSent ? t('forgot.sentBody', { email: request.email.trim() }) : t('forgot.body')

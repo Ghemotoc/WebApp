@@ -85,6 +85,10 @@ export function ResetPasswordPage() {
   return (
     <AuthCard
       documentTitle={t('reset.documentTitle')}
+      band={{
+        titleLines: [t('reset.band.title1'), t('reset.band.title2')],
+        lead: t('reset.band.lead'),
+      }}
       heading={t(texts.heading)}
       intro={texts.intro === undefined ? undefined : t(texts.intro)}
     >
