@@ -276,9 +276,11 @@ revoke all on function public.automatic_cover_background(uuid) from public, anon
  * link_card_story_details: what a story's card shows (board P02, P03 classic), by the P07 rules.
  * Inputs: the story's ID.
  * Returns: { kind 'story' or 'classic', language, title, writer, blurb, rating, category_slug,
- *   genre, completion, chapter_count, year, cover { kind, background, style, plain } }, or null when the
- *   story has no public preview (the same rules as get_link_preview()).
- * Never: chapter text, the user ID, a hidden title or cover (story_as_shown()).
+ *   genre, completion, chapter_count, year, opening, cover { kind, background, style, plain } }, or
+ *   null when the story has no public preview (the same rules as get_link_preview()). opening is
+ *   the start of a classic's first published chapter (public domain, read whole by visitors), null
+ *   for a writer's story.
+ * Never: a writer's chapter text, the user ID, a hidden title or cover (story_as_shown()).
  * Internal: link_card_details().
  */
 create or replace function public.link_card_story_details(story_id uuid)
@@ -321,6 +323,13 @@ begin
                       where chapters.story_id = story.id and chapters.status = 'published'
                         and chapters.deleted_at is null),
     'year', case when story.classic_author_id is not null then story.first_published_year end,
+    -- Canvas Version 49 (Robert, 11 Dec 2026): a classic's card quotes its opening line, so the
+    -- start of its first published chapter goes along; the drawing finds the first sentence.
+    'opening', case when story.classic_author_id is not null then
+      (select left(chapters.published_body, 1200) from public.chapters
+       where chapters.story_id = story.id and chapters.status = 'published' and chapters.deleted_at is null
+         and not public.is_moderated_away('chapter', chapters.id)
+       order by chapters.position limit 1) end,
     'cover', jsonb_build_object(
       'kind', story.cover_kind,
       'background', case when story.cover_kind = 'drawn' then story.cover_background

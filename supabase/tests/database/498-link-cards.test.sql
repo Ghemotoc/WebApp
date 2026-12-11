@@ -21,7 +21,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(35);
+select plan(36);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -232,6 +232,8 @@ update public.stories set rating_reasons = '{sexual_content}'
 where id = '00000000-0000-4000-9000-000000000001';
 select is((public.link_card_story_details('00000000-0000-4000-9000-000000000001') -> 'cover' ->> 'plain')::boolean,
   true, 'an Adult story with sexual content draws the plain cover');
+select is(public.link_card_story_details('00000000-0000-4000-9000-000000000001') ->> 'opening', null,
+  'a writer''s story sends none of its chapter text to the card (only a classic quotes its opening line)');
 
 /* ---------- 9. The job ---------- */
 

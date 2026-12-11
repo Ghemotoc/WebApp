@@ -20,6 +20,7 @@ import {
   FACE_SIZE,
   iconCircle,
   kicker,
+  kickerFits,
   oneLineKicker,
   twoLines,
   withoutEndStop,
@@ -28,7 +29,6 @@ import {
 } from './card-parts.ts';
 import {
   cardColours,
-  cardTitleSize,
   countPhrase,
   fillIn,
   words,
@@ -79,31 +79,26 @@ export function chapterPlace(details: ChapterCardDetails, cardWords: CardWords):
   return fillIn(details.is_poem ? card.poemOf : card.chapterOf, values);
 }
 
-/** The chapter card's big title for a short title (board .lp-t.xl), the thread's (.lp-t.m). */
-const XL_TITLE = { fontSize: 100, lineHeight: 104 };
-const MEDIUM_TITLE = { fontSize: 72, lineHeight: 78 };
-
 /**
- * A chapter's title: the board's 100 px for a short one (.lp-t.xl), the story card's sizes for
- * longer ones, never more than three lines.
+ * A chapter's title: one line at the biggest size that fits, from 84 px down (P07, Version 50).
  *
  * @param title - the chapter's title
  * @param columnWidth - the words' width
  * @returns the title
  */
 function chapterTitle(title: string, columnWidth: number): CardNode {
-  return cardTitle(title, cardColours.ink, columnWidth, title.length <= 16 ? XL_TITLE : cardTitleSize(title));
+  return cardTitle(title, cardColours.ink, columnWidth);
 }
 
 /**
- * A thread's title, a size down from a page's (board .lp-t.m, 72 px), smaller when long.
+ * A thread's title: a sentence, so its sizes start a step lower, at 72 px (board .lp-t.m, P07).
  *
  * @param title - the thread's title
  * @param columnWidth - the words' width
  * @returns the title
  */
 function threadTitle(title: string, columnWidth: number): CardNode {
-  return cardTitle(title, cardColours.ink, columnWidth, title.length <= 48 ? MEDIUM_TITLE : cardTitleSize(title));
+  return cardTitle(title, cardColours.ink, columnWidth, 'sentence');
 }
 
 /**
@@ -125,7 +120,7 @@ export function chapterCard(details: ChapterCardDetails, cardWords: CardWords, b
   top.push(words({ fontWeight: 600, fontSize: 34, lineHeight: '42px' }, storyLine));
   const { minutes_one: one, minutes_few: few, minutes_other: other } = cardWords.card;
   const minutes = countPhrase(details.language, { one, few, other }, details.minutes);
-  const foot = cardFoot(cardWords.card.actions.readChapter, minutes);
+  const foot = cardFoot(cardWords.card.actions.readChapter, minutes, false, width);
   const cover = { title: details.story_title, rating: details.rating, cover: details.cover, classicAuthor: null };
   return cardFrame(
     cardColours.sky,
@@ -168,7 +163,7 @@ export function spaceCard(details: SpaceCardDetails, cardWords: CardWords, brand
   const top: CardNode[] = [kicker(cardWords.card.publicSpace), cardTitle(details.name, cardColours.ink, width)];
   if (details.line !== null) top.push(twoLines(details.line, cardColours.body, width));
   const posting = details.posting === 'anyone' ? cardWords.card.anyonePosts : cardWords.card.membersPost;
-  const foot = cardFoot(cardWords.card.actions.openSpace, posting);
+  const foot = cardFoot(cardWords.card.actions.openSpace, posting, false, width);
   return circleCard({ background: cardColours.green, icon: icons.people, top, foot }, brand);
 }
 
@@ -183,10 +178,11 @@ export function spaceCard(details: SpaceCardDetails, cardWords: CardWords, brand
  */
 export function threadCard(details: ThreadCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const width = wordsWidthBeside(FACE_SIZE);
-  const top: CardNode[] = [
-    oneLineKicker(fillIn(cardWords.card.threadIn, { space: details.space_name }), width),
-    threadTitle(details.title, width),
-  ];
+  // "Thread · <space>" when it fits on one line; otherwise the space's name alone, so a long name
+  // isn't cut after its first word (Mac job BT: "DISCUȚIE · FANTASY…").
+  const threadIn = fillIn(cardWords.card.threadIn, { space: details.space_name });
+  const kickerText = kickerFits(threadIn, width) ? threadIn : details.space_name;
+  const top: CardNode[] = [oneLineKicker(kickerText, width), threadTitle(details.title, width)];
   const foot = cardFoot(cardWords.card.actions.joinTalk, '');
   return circleCard({ background: cardColours.green, icon: icons.reply, top, foot }, brand);
 }

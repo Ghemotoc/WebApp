@@ -162,10 +162,11 @@ describe('the cards that name nothing (board P04, P07)', () => {
     expect(wordsOf(card)).toContain('Log in to open');
   });
 
-  it('keeps a long space name in the thread kicker to one line, cut at a word', () => {
+  it('keeps a long space name in the thread kicker to one line: "Thread" drops, the name is cut', () => {
     const name = 'The very long circle of fantasy writers who meet on Thursdays';
     const texts = wordsOf(cardTreeFor(thread({ space_name: name }), english, brand));
-    expect(texts).toContain('Thread · The very long…');
+    expect(texts).not.toContain('Thread ·');
+    expect(texts).toContain('The very long circle of…');
   });
 
   it('draws a class on pink with no school, teacher or pupil', () => {

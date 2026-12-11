@@ -88,6 +88,7 @@
     "story": "{{title}} de {{writer}}, o poveste pe {{site}}.",
     "matureStory": "{{title}} de {{writer}}, o poveste pentru cititori maturi pe {{site}}.",
     "classic": "{{title}} de {{author}}, un clasic pe {{site}}.",
+    "classicQuote": "„{{quote}}” Din {{title}} de {{author}}.",
     "writer": "{{name}} scrie pe {{site}}: {{stories}}.",
     "chapter": "{{chapter}}, {{title}}, din {{story}} de {{writer}}.",
     "untitledChapter": "{{chapter}} din {{story}} de {{writer}}.",

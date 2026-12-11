@@ -18,6 +18,15 @@ Robert, 11 Dec 2026: "Supabase, on each change").
   WOFF2), from Fontsource, under the SIL Open Font Licence (`fonts/OFL-*.txt`). Each weight is one
   file with every letter set merged in by `scripts/link-cards/merge-card-fonts.py`: with separate
   letter-set files satori drew Ă in the wrong weight and Ț as an empty box.
+- `fit.ts` (Version 50, the sizing system): measures words with the fonts' real advance widths in
+  `font-widths.ts` (made by `scripts/link-cards/make-card-font-widths.py` from the same WOFF files;
+  run it again whenever the fonts change) plus a 2% margin for kerning, then steps a title down
+  (large 100, normal 84, sentence 72, then 76, 68, 60), breaks it into two balanced lines and
+  only then cuts it with "…". Quotes break at the comma, colon or semicolon nearest the middle.
+  Tested by `fit.test.ts`.
+- `opening-line.ts` (Version 49): the classic card's quote, the first sentence of the first
+  published chapter cut at a word under 60 characters. The database sends the chapter's start
+  (`opening` in `link_card_story_details()`) only for classics, never a writer's text.
 - `brand/`: the quiet cat from the brand kit (`cat-revolver.svg`, `cat-cream.svg`), drawn big
   and cropped by every card's bottom-right corner (canvas Versions 47 and 48). The product's name comes from the
   `BRAND_NAME` secret, never from code.

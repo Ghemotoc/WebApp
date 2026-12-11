@@ -51,6 +51,8 @@ export interface StoryCardDetails {
   completion: 'ongoing' | 'completed';
   chapter_count: number;
   year: number | null;
+  /** The start of a classic's first chapter, for its quote (canvas Version 49); null for a story. */
+  opening?: string | null;
   /**
    * plain: the cover is drawn plain, never in its colour (an Adult story with sexual content or
    * nudity, or an Erotica genre; Robert, 11 Dec 2026). Older details leave it out.
@@ -261,6 +263,7 @@ export interface CardWords {
     story: string;
     matureStory: string;
     classic: string;
+    classicQuote: string;
     writer: string;
     chapter: string;
     untitledChapter: string;
