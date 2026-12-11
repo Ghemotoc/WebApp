@@ -47,15 +47,17 @@ function openCard(finish: FinishAccount, saveDate = vi.fn(async () => 'active'))
 describe('FinishAccountCard', () => {
   it('says two things while both are owed, one thing once a part is done', () => {
     openCard({ ...dateOnly, needsEmail: true, emailSentAt: new Date().toISOString() });
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Two things before posting',
-    );
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Two things before posting' }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/Link sent to lia@example.com/)).toBeInTheDocument();
   });
 
   it('shows the email part as done, and asks only for the date', () => {
     openCard(dateOnly);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('One thing before posting');
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'One thing before posting' }),
+    ).toBeInTheDocument();
     expect(screen.getByText('Email confirmed')).toBeInTheDocument();
     expect(screen.getByRole('group', { name: /Date of birth/ })).toBeInTheDocument();
   });

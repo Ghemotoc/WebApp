@@ -53,6 +53,10 @@ export function FinishAccountCard({ finish, nextPath, saveDate, resend }: Finish
   return (
     <AuthCard
       documentTitle={t('finishAccount.documentTitle')}
+      band={{
+        titleLines: [t('finishAccount.band.title1'), t('finishAccount.band.title2')],
+        lead: t('finishAccount.band.lead'),
+      }}
       heading={heading}
       intro={t('finishAccount.intro')}
     >
