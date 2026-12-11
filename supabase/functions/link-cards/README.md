@@ -19,7 +19,7 @@ Robert, 11 Dec 2026: "Supabase, on each change").
   file with every letter set merged in by `scripts/link-cards/merge-card-fonts.py`: with separate
   letter-set files satori drew Ă in the wrong weight and Ț as an empty box.
 - `brand/`: the emblem, copied from `public/brand` (the site card's wordmark), and the quiet cat
-  (`cat-revolver.svg`, `cat-cream.svg`), the mark at every card's bottom right (canvas Version 46). The product's name comes from the
+  (`cat-revolver.svg`, `cat-cream.svg`), drawn big and cropped by every card's bottom-right corner except the site card (canvas Version 47). The product's name comes from the
   `BRAND_NAME` secret, never from code.
 
 Set up by hand at go-live: `docs/runbooks/scheduled-jobs.md` (`run-link-card-worker`) and the

@@ -270,8 +270,8 @@ export interface CardBrand {
   logo: string;
   logoOnDark: string;
   /**
-   * The quiet cat alone, the brand mark at a card's bottom right, for light cards and dark ones
-   * (canvas Version 46, Robert, 11 Dec 2026), as data: addresses.
+   * The quiet cat, drawn big and cropped by a card's bottom-right corner behind the words, for
+   * light cards and dark ones (canvas Version 47, Robert, 11 Dec 2026), as data: addresses.
    */
   mark: string;
   markOnDark: string;

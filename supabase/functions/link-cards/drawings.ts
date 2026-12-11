@@ -8,6 +8,7 @@
  * more-drawings.ts and website-drawings.ts, and the shared helpers in cards.ts.
  */
 import {
+  bigCat,
   cardFoot,
   cardFrame,
   cardTitle,
@@ -21,6 +22,7 @@ import {
   twoLines,
   withoutEndStop,
   wordsColumn,
+  wordsWidthBeside,
 } from './card-parts.ts';
 import {
   box,
@@ -58,7 +60,7 @@ export function storyCard(details: StoryCardDetails, cardWords: CardWords, brand
   ].filter((chip): chip is string => chip !== null && chip !== '');
   const top: CardNode[] = [factChips(chips), cardTitle(details.title, cardColours.ink, true)];
   top.push(words({ fontWeight: 600, fontSize: 34, lineHeight: '40px' }, details.writer));
-  if (details.blurb !== null) top.push(twoLines(details.blurb, cardColours.body));
+  if (details.blurb !== null) top.push(twoLines(details.blurb, cardColours.body, wordsWidthBeside(COVER_WIDTH)));
   const isAdult = details.rating === '18_plus';
   // No "0 chapters" on a story whose chapters were all taken down again.
   const footFacts = details.chapter_count > 0 ? [chaptersPhrase(details, cardWords)] : [];
@@ -67,8 +69,8 @@ export function storyCard(details: StoryCardDetails, cardWords: CardWords, brand
   const background = isAdult ? cardColours.box : cardColours.lilac;
   return cardFrame(background, cardColours.ink, [
     coverOf(storyCover(details), COVER_WIDTH),
-    wordsColumn(top, cardFoot(footFacts.join(' · '), brand, false), COVER_WIDTH),
-  ]);
+    wordsColumn(top, cardFoot(footFacts.join(' · ')), COVER_WIDTH),
+  ], bigCat(brand, false));
 }
 
 /**
@@ -91,8 +93,8 @@ export function classicCard(details: StoryCardDetails, cardWords: CardWords, bra
   const footFacts = [...chapters, cardWords.card.publicDomain].join(' · ');
   return cardFrame(cardColours.ink, cardColours.white, [
     coverOf(storyCover(details), COVER_WIDTH),
-    wordsColumn(top, cardFoot(footFacts, brand, true), COVER_WIDTH),
-  ]);
+    wordsColumn(top, cardFoot(footFacts), COVER_WIDTH),
+  ], bigCat(brand, true));
 }
 
 /**
@@ -124,13 +126,14 @@ export function writerCard(details: WriterCardDetails, cardWords: CardWords, bra
     initial,
   );
   const top: CardNode[] = [cardTitle(details.name, cardColours.ink)];
-  if (details.line !== null) top.push(twoLines(details.line, cardColours.body));
+  if (details.line !== null) top.push(twoLines(details.line, cardColours.body, wordsWidthBeside(FACE_SIZE)));
   // Only counts above nought: a new writer's card shows their name and line alone.
   const chips: string[] = [];
   if (details.story_count > 0) chips.push(storiesPhrase(details, cardWords));
   if (details.chapter_count > 0) chips.push(chaptersPhrase(details, cardWords));
   if (chips.length > 0) top.push(factChips(chips));
-  return cardFrame(cardColours.sky, cardColours.ink, [face, wordsColumn(top, cardFoot('', brand, false), FACE_SIZE)]);
+  const column = wordsColumn(top, cardFoot(''), FACE_SIZE);
+  return cardFrame(cardColours.sky, cardColours.ink, [face, column], bigCat(brand, false));
 }
 
 /**

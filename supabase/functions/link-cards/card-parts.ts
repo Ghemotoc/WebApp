@@ -1,7 +1,7 @@
 /**
  * The pieces every link preview card is built from (boards P02 to P05, kit .lpc and .lp-*): the
  * frame, a cover, the round icon or face, the words column, chips, the title, two lines of
- * words and the foot with the brand. Sizes, colours and fonts are the board kit's
+ * words, the foot and the big cat in the corner. Sizes, colours and fonts are the board kit's
  * (design/boards/newlook/kit/ag.css).
  *
  * Who calls it: drawings.ts (story, classic, writer) and more-drawings.ts (chapter, spaces and
@@ -39,16 +39,28 @@ export const INTERFACE_FONT = 'Inter';
 export const WORDMARK_FONT = 'Funnel Display';
 
 /**
- * The card's frame: its colour, padding and the two columns (board .lpc).
+ * The card's frame: its colour, padding and the two columns (board .lpc), with the big cat
+ * cropped by its bottom-right corner behind the words when the card has one (canvas Version 47).
  *
  * @param background - the card's colour
  * @param textColour - its words' colour
  * @param children - the left column and the words
+ * @param cat - the big cat (bigCat()), or null for a card that carries the wordmark instead
  * @returns the card
  */
-export function cardFrame(background: string, textColour: string, children: CardNode[]): CardNode {
+export function cardFrame(
+  background: string,
+  textColour: string,
+  children: CardNode[],
+  cat: CardNode | null = null,
+): CardNode {
+  // satori paints in order, so the cat goes first and the words are drawn over it (board
+  // .lp-bigcat z-index 0, the words z-index 1). The frame hides the part past its corner.
+  const parts = cat === null ? children : [cat, ...children];
   return box(
     {
+      position: 'relative',
+      overflow: 'hidden',
       width: CARD_WIDTH,
       height: CARD_HEIGHT,
       padding: `${CARD_PADDING_Y}px ${CARD_PADDING_X}px`,
@@ -58,7 +70,7 @@ export function cardFrame(background: string, textColour: string, children: Card
       fontFamily: INTERFACE_FONT,
       alignItems: 'center',
     },
-    children,
+    parts,
   );
 }
 
@@ -155,37 +167,47 @@ function coverByline(author: string, colour: string | null, coverWidth: number):
   );
 }
 
-/** The quiet cat's drawing box (its SVG viewBox), so the mark keeps its shape at 72 px tall. */
-const MARK_HEIGHT = 72;
-const MARK_WIDTH = Math.round((MARK_HEIGHT * 1094) / 1189);
+/** The big cat's width and its height from the quiet cat's SVG viewBox (1094 × 1189). */
+export const BIG_CAT_WIDTH = 300;
+const BIG_CAT_HEIGHT = Math.round((BIG_CAT_WIDTH * 1189) / 1094);
+/** How far the cat runs past the card's right and bottom edges (board .lp-bigcat). */
+const BIG_CAT_PAST_RIGHT = 48;
+const BIG_CAT_PAST_BOTTOM = 84;
+/** The room the words keep clear on their right so no word runs under the cat (board .lp-txt). */
+export const CAT_CLEARANCE = 170;
 
 /**
- * The brand mark at the card's bottom right: the quiet cat alone, 72 px tall, with no name
- * (board .lp-brand, canvas Version 46, Robert, 11 Dec 2026). The name stays in the alt text.
+ * The brand: one big quiet cat cropped by the card's bottom-right corner, as on the brand kit's
+ * posts (board .lp-bigcat, canvas Version 47, Robert, 11 Dec 2026; it replaces Version 46's small
+ * cat in the foot). The revolver cat on light cards, the cream cat on dark ones; the name stays
+ * in the alt text.
  *
  * @param brand - the brand
  * @param onDark - true on a dark card, which takes the cream cat
- * @returns the mark
+ * @returns the cat, placed by the frame
  */
-export function brandMark(brand: CardBrand, onDark: boolean): CardNode {
-  return box({ alignItems: 'center', marginLeft: 'auto', flexShrink: 0 }, [
-    { type: 'img', props: { src: onDark ? brand.markOnDark : brand.mark, width: MARK_WIDTH, height: MARK_HEIGHT } },
-  ]);
+export function bigCat(brand: CardBrand, onDark: boolean): CardNode {
+  return {
+    type: 'img',
+    props: {
+      src: onDark ? brand.markOnDark : brand.mark,
+      width: BIG_CAT_WIDTH,
+      height: BIG_CAT_HEIGHT,
+      style: { position: 'absolute', right: -BIG_CAT_PAST_RIGHT, bottom: -BIG_CAT_PAST_BOTTOM },
+    },
+  };
 }
 
 /**
- * The card's foot: one line of facts and the brand (board .lp-foot, .lp-fl).
+ * The card's foot: one line of facts, which may wrap (board .lp-foot, .lp-fl, Version 47). A card
+ * with no facts has no foot at all.
  *
  * @param factsLine - the facts, or an empty text
- * @param brand - the brand
- * @param onDark - true on a dark card
- * @returns the foot
+ * @returns the foot, or null for none
  */
-export function cardFoot(factsLine: string, brand: CardBrand, onDark: boolean): CardNode {
-  return box({ alignItems: 'center', justifyContent: 'space-between', gap: 24, minHeight: 48 }, [
-    words({ fontWeight: 600, fontSize: 30, lineHeight: '36px', whiteSpace: 'nowrap' }, factsLine),
-    brandMark(brand, onDark),
-  ]);
+export function cardFoot(factsLine: string): CardNode | null {
+  if (factsLine === '') return null;
+  return words({ fontWeight: 600, fontSize: 30, lineHeight: '36px' }, factsLine);
 }
 
 /** The card's inner width: 1200 px less 72 px padding each side (board .lpc, Version 46). */
@@ -194,19 +216,39 @@ export const INNER_WIDTH = CARD_WIDTH - 2 * CARD_PADDING_X;
 export const COLUMN_GAP = 64;
 
 /**
- * The words column: the top block centred in the room left, the foot at the bottom (board
- * .lp-txt, .lp-top). Its width is set, not left to flex: satori lets a long line of words push a
- * column past the card's edge, which cut a blurb and the brand off the first drawings.
+ * How wide the words run beside a left column: the card's inside less that column and the gap,
+ * less the room kept clear of the big cat (canvas Version 47: the words stop 170 px short of the
+ * column's right edge, so none runs under the cat in the corner).
+ *
+ * @param leftWidth - the left column's width (a cover, a circle), or 0 for a card without one
+ * @param clearsCat - true (the default) when the card has the big cat
+ * @returns the width in pixels
+ */
+export function wordsWidthBeside(leftWidth: number, clearsCat = true): number {
+  const width = leftWidth === 0 ? INNER_WIDTH : INNER_WIDTH - leftWidth - COLUMN_GAP;
+  return clearsCat ? width - CAT_CLEARANCE : width;
+}
+
+/**
+ * The words column: the top block and the foot as one block, centred top to bottom in the room
+ * left (board .lp-txt, .lp-top). Its width is set, not left to flex: satori lets a long line of
+ * words push a column past the card's edge, which cut a blurb off the first drawings.
  *
  * @param top - the top block's parts
- * @param foot - the foot
+ * @param foot - the foot, or null for none
  * @param leftWidth - the left column's width (a cover, a circle), or 0 for a card without one
+ * @param clearsCat - true (the default) to keep the words clear of the big cat
  * @returns the column
  */
-export function wordsColumn(top: CardNode[], foot: CardNode, leftWidth: number): CardNode {
+export function wordsColumn(top: CardNode[], foot: CardNode | null, leftWidth: number, clearsCat = true): CardNode {
   const width = leftWidth === 0 ? INNER_WIDTH : INNER_WIDTH - leftWidth - COLUMN_GAP;
+  // Canvas Version 47: the words stop 170 px short of the column's right edge, so none runs
+  // under the cat in the corner.
+  const wordsWidth = clearsCat ? width - CAT_CLEARANCE : width;
   // Canvas Version 46: the words and the foot are one block, centred top to bottom so it lines
   // up with the cover, 36 px between them, never taller than the card's inside.
+  const parts = [box({ flexDirection: 'column', gap: 16, width: wordsWidth }, top)];
+  if (foot !== null) parts.push(box({ width: wordsWidth }, [foot]));
   return box(
     {
       flexDirection: 'column',
@@ -217,7 +259,7 @@ export function wordsColumn(top: CardNode[], foot: CardNode, leftWidth: number):
       maxHeight: WORDS_MAX_HEIGHT,
       flexShrink: 0,
     },
-    [box({ flexDirection: 'column', gap: 16, width }, top), foot],
+    parts,
   );
 }
 
@@ -280,10 +322,10 @@ export function withoutEndStop(title: string): string {
 }
 
 /**
- * The words column beside a story's 300 px cover (1056 - 300 - 64), the narrowest a two-line
- * text sits in, used when a caller doesn't say how wide its column is.
+ * The words beside a story's 300 px cover, clear of the big cat (1056 - 300 - 64 - 170), the
+ * narrowest a two-line text sits in, used when a caller doesn't say how wide its column is.
  */
-const NARROWEST_WORDS_WIDTH = 692;
+const NARROWEST_WORDS_WIDTH = 522;
 
 /** The two-line text's size (board .lp-l, 36/48 since canvas Version 46). */
 const TWO_LINE_SIZE = 36;

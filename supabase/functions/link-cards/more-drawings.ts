@@ -12,6 +12,7 @@
  * card-parts.ts and the shared helpers in cards.ts.
  */
 import {
+  bigCat,
   cardFoot,
   cardFrame,
   coverOf,
@@ -22,6 +23,7 @@ import {
   twoLines,
   withoutEndStop,
   wordsColumn,
+  wordsWidthBeside,
 } from './card-parts.ts';
 import {
   cardColours,
@@ -139,8 +141,8 @@ export function chapterCard(details: ChapterCardDetails, cardWords: CardWords, b
   const cover = { title: details.story_title, rating: details.rating, cover: details.cover, classicAuthor: null };
   return cardFrame(cardColours.sky, cardColours.ink, [
     coverOf(cover, CHAPTER_COVER_WIDTH),
-    wordsColumn(top, cardFoot(facts.join(' · '), brand, false), CHAPTER_COVER_WIDTH),
-  ]);
+    wordsColumn(top, cardFoot(facts.join(' · ')), CHAPTER_COVER_WIDTH),
+  ], bigCat(brand, false));
 }
 
 /**
@@ -153,12 +155,12 @@ export function chapterCard(details: ChapterCardDetails, cardWords: CardWords, b
  */
 export function spaceCard(details: SpaceCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const top: CardNode[] = [kicker(cardWords.card.publicSpace), pageTitle(details.name)];
-  if (details.line !== null) top.push(twoLines(details.line, cardColours.body));
+  if (details.line !== null) top.push(twoLines(details.line, cardColours.body, wordsWidthBeside(FACE_SIZE)));
   const posting = details.posting === 'anyone' ? cardWords.card.anyonePosts : cardWords.card.membersPost;
   return cardFrame(cardColours.green, cardColours.ink, [
     iconCircle(icons.people),
-    wordsColumn(top, cardFoot(posting, brand, false), FACE_SIZE),
-  ]);
+    wordsColumn(top, cardFoot(posting), FACE_SIZE),
+  ], bigCat(brand, false));
 }
 
 /**
@@ -177,8 +179,8 @@ export function threadCard(details: ThreadCardDetails, cardWords: CardWords, bra
   ];
   return cardFrame(cardColours.green, cardColours.ink, [
     iconCircle(icons.reply),
-    wordsColumn(top, cardFoot(cardWords.card.publicSpace, brand, false), FACE_SIZE),
-  ]);
+    wordsColumn(top, cardFoot(cardWords.card.publicSpace), FACE_SIZE),
+  ], bigCat(brand, false));
 }
 
 /**
@@ -197,12 +199,12 @@ export function noNameCard(details: NoNameCardDetails, cardWords: CardWords, bra
   const top: CardNode[] = [
     kicker(isClass ? card.classes : card.together),
     pageTitle(title),
-    twoLines(isClass ? card.classLine : card.privateSpaceLine, cardColours.body),
+    twoLines(isClass ? card.classLine : card.privateSpaceLine, cardColours.body, wordsWidthBeside(FACE_SIZE)),
   ];
   return cardFrame(isClass ? cardColours.pink : cardColours.box, cardColours.ink, [
     iconCircle(isClass ? icons.graduation : icons.lock),
-    wordsColumn(top, cardFoot('', brand, false), FACE_SIZE),
-  ]);
+    wordsColumn(top, cardFoot(''), FACE_SIZE),
+  ], bigCat(brand, false));
 }
 
 /**
