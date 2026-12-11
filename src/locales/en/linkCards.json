@@ -88,6 +88,7 @@
     "story": "{{title}} by {{writer}}, a story on {{site}}.",
     "matureStory": "{{title}} by {{writer}}, a story for mature readers on {{site}}.",
     "classic": "{{title}} by {{author}}, a classic on {{site}}.",
+    "classicQuote": "“{{quote}}” From {{title}} by {{author}}.",
     "writer": "{{name}}, a writer on {{site}}: {{stories}}.",
     "chapter": "{{chapter}}, {{title}}, of {{story}} by {{writer}}.",
     "untitledChapter": "{{chapter}} of {{story}} by {{writer}}.",

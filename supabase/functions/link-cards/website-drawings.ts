@@ -22,7 +22,7 @@ import {
   iconCircle,
   kicker,
   RASPBERRY,
-  STACK_WIDTH,
+  stackWidthOf,
   storyCover,
   twoLines,
   withoutEndStop,
@@ -47,8 +47,6 @@ import {
 import { linkPreviewPalette } from '../../../server/link-preview-palette.ts';
 import { guideMinutes, guideWords, helpWords, homeHeadline, landingWords } from './website-words.ts';
 
-/** The site card's title (board .lp-t.m, 72/78). */
-const MEDIUM_TITLE = { fontSize: 72, lineHeight: 78 };
 
 /** The line icons of board P05, on a 24 px grid. */
 const icons = {
@@ -68,10 +66,11 @@ const icons = {
  * @param details - the site card's details
  * @returns the covers, or null for none
  */
-function siteCovers(details: SiteCardDetails): CardNode | null {
+function siteCovers(details: SiteCardDetails): { stack: CardNode; width: number } | null {
   const drawable = (details.covers ?? []).filter((cover) => canDrawCard(cover)).slice(0, 2);
   if (drawable.length === 0) return null;
-  return coverStack(drawable.map((cover) => ({ ...storyCover(cover), classicAuthor: null })));
+  const stack = coverStack(drawable.map((cover) => ({ ...storyCover(cover), classicAuthor: null })));
+  return { stack, width: stackWidthOf(drawable.length) };
 }
 
 /**
@@ -85,10 +84,11 @@ function siteCovers(details: SiteCardDetails): CardNode | null {
  */
 export function siteCard(details: SiteCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const covers = siteCovers(details);
-  const leftWidth = covers === null ? 0 : STACK_WIDTH;
-  const title = cardTitle(homeHeadline(details.home), cardColours.ink, wordsWidthBeside(leftWidth), MEDIUM_TITLE);
+  // One cover alone takes only its own width, so the words sit beside it (Mac job BT).
+  const leftWidth = covers === null ? 0 : covers.width;
+  const title = cardTitle(homeHeadline(details.home), cardColours.ink, wordsWidthBeside(leftWidth), 'sentence');
   const column = wordsColumn([title], cardFoot(cardWords.card.joinFree, ''), leftWidth);
-  const parts = covers === null ? [column] : [covers, column];
+  const parts = covers === null ? [column] : [covers.stack, column];
   return cardFrame(cardColours.white, cardColours.ink, parts, bigCat(brand, false));
 }
 

@@ -25,7 +25,6 @@ import {
   type StoryCardDetails,
   type WriterCardDetails,
 } from './cards';
-import { cutAtWord } from './card-parts';
 import { cardAltText, cardTreeFor } from './drawings';
 
 /** A stand-in brand: tests never type the product's real name (CLAUDE.md, names are settings). */
@@ -138,8 +137,11 @@ describe('the story card (board P02)', () => {
 
   it('says "For mature readers" on an Adult story and sits it on the box colour', () => {
     const card = cardTreeFor(story({ rating: '18_plus' }), english, brand);
-    expect(textsOf(card)[1]).toBe('Fantasy · For mature readers');
-    expect(textsOf(card).join(' ')).toContain('15 chapters · Ongoing');
+    // "Fantasy · For mature readers" is wider than the column, so the kind drops and the
+    // safety words stay (Version 50: a kicker keeps one line and drops its second part first,
+    // but safety words never drop).
+    expect(textsOf(card)[1]).toBe('For mature readers');
+    expect(textsOf(card).join(' ')).toContain('15 chapters');
     expect(card.props.style?.background).toBe(cardColours.box);
   });
 
@@ -174,17 +176,35 @@ describe('the story card (board P02)', () => {
   });
 });
 
-describe('the classic card (board P03)', () => {
-  it('is deep plum with white words, "Classic", the author and year and "Public domain"', () => {
-    const classic = story({ kind: 'classic', title: 'Moara cu noroc', writer: 'Ioan Slavici', year: 1881 });
+describe('the classic card (board P03, Version 49)', () => {
+  const opening = 'Omul să fie mulțumit cu sărăcia sa, căci, dacă e vorba, nu bogăția, ci liniștea colibei tale te face fericit.';
+
+  it('is deep plum with the opening line as a big quote, then title · author and Read free', () => {
+    const classic = story({ kind: 'classic', title: 'Moara cu noroc', writer: 'Ioan Slavici', year: 1881, opening });
     const card = cardTreeFor(classic, english, brand);
     const texts = textsOf(card).join(' ');
     expect(card.props.style?.background).toBe(cardColours.ink);
-    expect(texts).toContain('Classic');
-    expect(texts).toContain('Ioan Slavici · 1881');
-    expect(texts).toContain('Public domain');
+    expect(texts).toContain('\u201C');
+    expect(texts).toContain('Omul să fie mulțumit');
+    expect(texts).toContain('Moara cu noroc · Ioan Slavici');
+    expect(texts).toContain('Read free');
+    expect(texts).not.toContain('Public domain');
     const pictures = nodesOf(card).filter((node) => node.type === 'img');
     expect(pictures.map((picture) => picture.props.src)).toEqual([brand.markOnDark]);
+  });
+
+  it('falls back to "Classic", the title and the author when there is no opening line', () => {
+    const classic = story({ kind: 'classic', title: 'Moara cu noroc', writer: 'Ioan Slavici', year: 1881 });
+    const texts = textsOf(cardTreeFor(classic, english, brand)).join(' ');
+    expect(texts).toContain('Classic');
+    expect(texts).toContain('Moara cu noroc');
+    expect(texts).toContain('Ioan Slavici');
+  });
+
+  it('quotes the opening line in the alt text', () => {
+    const classic = story({ kind: 'classic', title: 'Moara cu noroc', writer: 'Ioan Slavici', year: 1881, opening });
+    const alt = cardAltText(classic, english, brand.name);
+    expect(alt).toMatch(/^\u201COmul să fie mulțumit cu sărăcia sa, căci, dacă e vorba,.*\u201D From Moara cu noroc by Ioan Slavici\.$/);
   });
 });
 
@@ -219,21 +239,6 @@ describe('alt text (P07: every card has one)', () => {
 
   it('names a writer and their stories in Romanian', () => {
     expect(cardAltText(writer({ language: 'ro' }), romanian, brand.name)).toBe('Mara Ilie scrie pe Example: 3 povești.');
-  });
-});
-
-describe('two-line texts (canvas Version 45)', () => {
-  it('keeps a short text whole', () => {
-    expect(cutAtWord('A short line.', 676)).toBe('A short line.');
-  });
-
-  it('cuts a long text at a word, with no stray comma before the dots', () => {
-    const blurb = 'A girl who keeps the last lantern on the coast hears a ship, that is not there at all, every single night of the winter';
-    const cut = cutAtWord(blurb, 676);
-    expect(cut.endsWith('…')).toBe(true);
-    expect(blurb.startsWith(cut.slice(0, -1))).toBe(true);
-    expect(blurb.charAt(cut.length - 1)).toMatch(/[ ,]/);
-    expect(cut).not.toMatch(/[,\s]…$/);
   });
 });
 

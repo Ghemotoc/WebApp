@@ -9,6 +9,7 @@
  */
 import {
   bigCat,
+  bigQuote,
   cardFoot,
   cardFrame,
   cardTitle,
@@ -16,6 +17,8 @@ import {
   coverOf,
   FACE_SIZE,
   kicker,
+  kickerFits,
+  oneLineKicker,
   READING_FONT,
   storyCover,
   twoLines,
@@ -40,6 +43,7 @@ import {
   type WriterCardDetails,
 } from './cards.ts';
 import { moreCardAltText, moreCardTree } from './more-drawings.ts';
+import { openingLine } from './opening-line.ts';
 import { websiteCardAltText, websiteCardTree } from './website-drawings.ts';
 
 /**
@@ -50,11 +54,17 @@ import { websiteCardAltText, websiteCardTree } from './website-drawings.ts';
  * @param cardWords - the card's words
  * @returns the kicker's words
  */
-function storyKicker(details: StoryCardDetails, cardWords: CardWords): string {
+function storyKicker(details: StoryCardDetails, cardWords: CardWords, columnWidth: number): string {
   const category = details.category_slug === null ? null : (cardWords.card.categories[details.category_slug] ?? null);
   const kind = details.genre !== null && details.genre !== '' ? details.genre : category;
-  const state = details.rating === '18_plus' ? cardWords.card.forMatureReaders : cardWords.card[details.completion];
-  return [kind, state].filter((part): part is string => part !== null && part !== '').join(' · ');
+  const isAdult = details.rating === '18_plus';
+  const state = isAdult ? cardWords.card.forMatureReaders : cardWords.card[details.completion];
+  const both = [kind, state].filter((part): part is string => part !== null && part !== '').join(' · ');
+  if (kickerFits(both, columnWidth)) return both;
+  // Too long for one line (Mac job BT: "FAMILY · FOR MATURE / READERS" wrapped): an Adult story
+  // keeps "For mature readers", which must never be lost; any other keeps its genre.
+  if (isAdult || kind === null || kind === '') return state;
+  return kind;
 }
 
 /**
@@ -71,7 +81,7 @@ function storyKicker(details: StoryCardDetails, cardWords: CardWords): string {
 export function storyCard(details: StoryCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const width = wordsWidthBeside(COVER_WIDTH);
   const top: CardNode[] = [
-    kicker(storyKicker(details, cardWords)),
+    oneLineKicker(storyKicker(details, cardWords, width), width),
     cardTitle(details.title, cardColours.ink, width),
     words({ fontWeight: 600, fontSize: 34, lineHeight: '42px' }, fillIn(cardWords.card.by, { writer: details.writer })),
   ];
@@ -79,7 +89,7 @@ export function storyCard(details: StoryCardDetails, cardWords: CardWords, brand
   // No "0 chapters" on a story whose chapters were all taken down again.
   const footFacts = details.chapter_count > 0 ? [chaptersPhrase(details, cardWords)] : [];
   if (isAdult) footFacts.push(cardWords.card[details.completion]);
-  const foot = cardFoot(cardWords.card.actions.startReading, footFacts.join(' · '));
+  const foot = cardFoot(cardWords.card.actions.startReading, footFacts.join(' · '), false, width);
   // P02: an Adult story's card sits on the Isabelline box colour, the others on lilac.
   const background = isAdult ? cardColours.box : cardColours.lilac;
   return cardFrame(
@@ -91,8 +101,10 @@ export function storyCard(details: StoryCardDetails, cardWords: CardWords, brand
 }
 
 /**
- * A classic's card (board P03, Version 48): deep plum, "Classic", title, author and year, then
- * Read free beside "Public domain" (the source and licence stay on the page).
+ * A classic's card (board P03, canvas Version 49, Robert, 11 Dec 2026): no cover; on deep plum,
+ * the pink quote mark and the work's opening line big in white, then its title and author small on
+ * one line ("A Christmas Carol · Charles Dickens"), then Read free; the cream cat in the corner. A
+ * classic whose first chapter has no prose to quote shows its title big in the quote's place.
  *
  * @param details - the classic's details
  * @param cardWords - the card's words
@@ -100,18 +112,28 @@ export function storyCard(details: StoryCardDetails, cardWords: CardWords, brand
  * @returns the card
  */
 export function classicCard(details: StoryCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
-  const byline = details.year === null ? details.writer : `${details.writer} · ${details.year}`;
-  const top: CardNode[] = [
-    kicker(cardWords.card.classic),
-    cardTitle(details.title, cardColours.white, wordsWidthBeside(COVER_WIDTH)),
-    words({ fontWeight: 600, fontSize: 34, lineHeight: '42px' }, byline),
-  ];
-  const foot = cardFoot(cardWords.card.actions.readFree, cardWords.card.publicDomain);
-  return cardFrame(
-    cardColours.ink,
-    cardColours.white,
-    [coverOf(storyCover(details), COVER_WIDTH), wordsColumn(top, foot, COVER_WIDTH)],
-    bigCat(brand, true),
+  const width = wordsWidthBeside(0);
+  const opening = openingLine(details.opening);
+  const source = `${details.title} · ${details.writer}`;
+  const top: CardNode[] =
+    opening === null
+      ? [kicker(cardWords.card.classic), cardTitle(details.title, cardColours.white, width), sourceLine(details.writer)]
+      : [...bigQuote(opening, cardColours.white, width), sourceLine(source)];
+  const foot = cardFoot(cardWords.card.actions.readFree, '', false, width);
+  return cardFrame(cardColours.ink, cardColours.white, [wordsColumn(top, foot, 0)], bigCat(brand, true));
+}
+
+/**
+ * The small line under a classic's quote: its title and author (board .lp-src, Inter 600 26/32,
+ * a little faded, 8 px above). One line, cut at a word with "…" when long.
+ *
+ * @param text - the words
+ * @returns the line
+ */
+function sourceLine(text: string): CardNode {
+  return words(
+    { fontWeight: 600, fontSize: 26, lineHeight: '32px', opacity: 0.85, marginTop: -8, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
+    text,
   );
 }
 
@@ -126,13 +148,13 @@ export function classicCard(details: StoryCardDetails, cardWords: CardWords, bra
  */
 export function writerCard(details: WriterCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const width = wordsWidthBeside(FACE_SIZE);
-  const top: CardNode[] = [kicker(cardWords.card.writer), cardTitle(details.name, cardColours.ink, width, XL_TITLE)];
+  const top: CardNode[] = [kicker(cardWords.card.writer), cardTitle(details.name, cardColours.ink, width, 'large')];
   if (details.line !== null) top.push(twoLines(details.line, cardColours.body, width));
   // Only counts above nought: a new writer's card shows their name and line alone.
   const counts: string[] = [];
   if (details.story_count > 0) counts.push(storiesPhrase(details, cardWords));
   if (details.chapter_count > 0) counts.push(chaptersPhrase(details, cardWords));
-  const foot = cardFoot(cardWords.card.actions.seeStories, counts.join(' · '));
+  const foot = cardFoot(cardWords.card.actions.seeStories, counts.join(' · '), false, width);
   return cardFrame(
     cardColours.sky,
     cardColours.ink,
@@ -141,8 +163,6 @@ export function writerCard(details: WriterCardDetails, cardWords: CardWords, bra
   );
 }
 
-/** The writer's name is the big title of the profile card (board .lp-t.xl). */
-const XL_TITLE = { fontSize: 100, lineHeight: 104 };
 
 /**
  * The writer's initial in a white circle (board .lp-av).
@@ -202,7 +222,10 @@ export function cardAltText(details: CardDetails, cardWords: CardWords, siteName
     return fillIn(cardWords.alt.writer, { name: details.name, site: siteName, stories });
   }
   if (details.kind === 'classic') {
-    return fillIn(cardWords.alt.classic, { title: withoutEndStop(details.title), author: details.writer, site: siteName });
+    // Canvas Version 49: the quote, then where it is from ("“Marley was dead: to begin with.” From …").
+    const opening = openingLine(details.opening);
+    const values = { title: withoutEndStop(details.title), author: details.writer, site: siteName, quote: opening ?? '' };
+    return fillIn(opening === null ? cardWords.alt.classic : cardWords.alt.classicQuote, values);
   }
   if (isWebsiteCard(details)) return websiteCardAltText(details, cardWords, siteName);
   if (isStoryCard(details)) {

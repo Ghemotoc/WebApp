@@ -36592,6 +36592,13 @@ begin
                       where chapters.story_id = story.id and chapters.status = 'published'
                         and chapters.deleted_at is null),
     'year', case when story.classic_author_id is not null then story.first_published_year end,
+    -- Canvas Version 49 (Robert, 11 Dec 2026): a classic's card quotes its opening line, so the
+    -- start of its first published chapter goes along; the drawing finds the first sentence.
+    'opening', case when story.classic_author_id is not null then
+      (select left(chapters.published_body, 1200) from public.chapters
+       where chapters.story_id = story.id and chapters.status = 'published' and chapters.deleted_at is null
+         and not public.is_moderated_away('chapter', chapters.id)
+       order by chapters.position limit 1) end,
     'cover', jsonb_build_object(
       'kind', story.cover_kind,
       'background', case when story.cover_kind = 'drawn' then story.cover_background
