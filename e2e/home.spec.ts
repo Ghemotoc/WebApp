@@ -25,7 +25,9 @@ test('the home page opens in Romanian with the CMS headline and the product name
   await page.goto('/');
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Scrie povești. Fii citit.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Citește mai mult. Scrie mai mult. Discută cu lumea.',
+  );
   await expect(page).toHaveTitle(brand.productName);
 });
 

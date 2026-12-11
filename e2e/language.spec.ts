@@ -22,8 +22,8 @@ import {
 import { signInPersona, useSessionInBrowser } from './support/personas';
 
 /** The home heading in each language. */
-const romanianHeading = 'Scrie povești. Fii citit.';
-const englishHeading = 'Write stories. Get read.';
+const romanianHeading = 'Citește mai mult. Scrie mai mult. Discută cu lumea.';
+const englishHeading = 'Read more. Write more. Talk about it.';
 
 test.describe('a browser set to English', () => {
   test.use({ locale: 'en-GB' });

@@ -5,6 +5,8 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
+import { sentencesOf } from '@/lib/sentences';
+
 import { HeadlineLines } from './HeadlineLines';
 
 describe('HeadlineLines', () => {
@@ -20,5 +22,27 @@ describe('HeadlineLines', () => {
     expect(container.querySelector('svg')).toBeNull();
     // The heading still reads as one sentence.
     expect(screen.getByRole('heading')).toHaveTextContent('Write freely. Get read.');
+  });
+
+  it('puts each sentence of the first line on its own line (canvas Version 57)', () => {
+    render(
+      <h1>
+        <HeadlineLines first="Read more. Write more." second="Talk about it." />
+      </h1>,
+    );
+    expect(screen.getByText('Read more.')).toHaveClass('block', 'text-ink-heading');
+    expect(screen.getByText('Write more.')).toHaveClass('block', 'text-ink-heading');
+    expect(screen.getByText('Talk about it.')).toHaveClass('text-link');
+    expect(screen.getByRole('heading')).toHaveTextContent('Read more. Write more. Talk about it.');
+  });
+
+  it('keeps a first line of one sentence whole, with its comma', () => {
+    const texts = (line: string) => sentencesOf(line).map((sentence) => sentence.text);
+    expect(texts('Write here, chapter by chapter')).toEqual(['Write here, chapter by chapter']);
+    expect(texts('Citește mai mult. Scrie mai mult.')).toEqual([
+      'Citește mai mult.',
+      'Scrie mai mult.',
+    ]);
+    expect(new Set(sentencesOf('More. More.').map((sentence) => sentence.key)).size).toBe(2);
   });
 });

@@ -190,7 +190,7 @@ export const homePageContentSchema = z.object({
   communityBand: homeBandSchema.optional(),
   firstStoryBand: homeBandSchema.optional(),
   appsBand: homeBandSchema.optional(),
-  /** The line under the hero's buttons ("No card needed. 18 or over for now…"). */
+  /** The line under the hero's buttons ("Free to read and write."). */
   heroNote: z.string().default(''),
   /** The facts line in the lilac strip under the hero. */
   factsLine: z.string().default(''),

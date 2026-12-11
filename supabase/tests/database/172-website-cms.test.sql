@@ -49,7 +49,7 @@ where content_kind = 'home_page' and market_code is null and language_code = 'ro
 
 set local role anon;
 select is((select content ->> 'headlineFirst' from public.website_content('home_page', 'RO', 'ro')),
-  'Scrie povești.', 'a visitor from Romania reads the Romanian home page');
+  'Citește mai mult. Scrie mai mult.', 'a visitor from Romania reads the Romanian home page');
 select is((select coalesce(market_code, 'shared') || ':' || language_code from public.website_content('home_page', 'GB', 'en')),
   'shared:en', 'a country with no wording of its own gets the shared page');
 select is((select language_code from public.website_content('home_page', null, 'ro')),
@@ -93,7 +93,7 @@ insert into kept (label, id) values ('broken_draft',
   public.admin_save_cms_draft('home_page', 'home', 'RO', 'ro',
     (select value from kept where label = 'ro_home') || '{"lede": "", "eyebrow": "Un rând mult prea lung pentru locul de deasupra titlului paginii"}'::jsonb));
 select is((select content ->> 'headlineFirst' from public.website_content('home_page', 'RO', 'ro')),
-  'Scrie povești.', 'a draft changes nothing on the website');
+  'Citește mai mult. Scrie mai mult.', 'a draft changes nothing on the website');
 select throws_ok($$ select public.admin_publish_cms_version((select id from kept where label = 'broken_draft')) $$,
   '23514', null, 'an empty or too-long field stops the publish');
 select matches(
@@ -110,7 +110,7 @@ select is(public.admin_publish_cms_version((select id from public.cms_versions
     where content_kind = 'home_page' and market_code is null and language_code = 'ro' and status = 'draft')),
   public.romania_today() + 1, 'a version for tomorrow is scheduled for tomorrow');
 select is((select content ->> 'headlineFirst' from public.website_content('home_page', 'RO', 'ro')),
-  'Scrie povești.', 'and the current version stays up until then');
+  'Citește mai mult. Scrie mai mult.', 'and the current version stays up until then');
 
 -- Today: live within the transaction.
 select public.admin_save_cms_draft('home_page', 'home', '', 'ro',
@@ -122,7 +122,7 @@ select is((select content ->> 'headlineFirst' from public.website_content('home_
   'Scrie azi.', 'and visitors see it at once');
 reset role;
 select ok(exists (select 1 from public.audit_log where action = 'website.published'
-    and before_values -> 'content' ->> 'headlineFirst' = 'Scrie povești.'
+    and before_values -> 'content' ->> 'headlineFirst' = 'Citește mai mult. Scrie mai mult.'
     and after_values -> 'content' ->> 'headlineFirst' = 'Scrie azi.'
     and after_values ->> 'market' is null and after_values ->> 'language' = 'ro'),
   'the publish is logged with the place (no country: the shared page), language and before and after copy');
@@ -135,7 +135,7 @@ select lives_ok($$ select public.admin_restore_cms_version((select id from publi
   'the owner restores version 1');
 select is((select content ->> 'headlineFirst' from public.cms_versions
     where content_kind = 'home_page' and market_code is null and language_code = 'ro' and status = 'draft'),
-  'Scrie povești.', 'it comes back as a draft');
+  'Citește mai mult. Scrie mai mult.', 'it comes back as a draft');
 select is((select content ->> 'headlineFirst' from public.website_content('home_page', 'RO', 'ro')),
   'Scrie azi.', 'and the website doesn''t change until it is published');
 select throws_ok($$ select public.admin_remove_cms_entry('home_page', 'home', 'RO', 'ro') $$,
