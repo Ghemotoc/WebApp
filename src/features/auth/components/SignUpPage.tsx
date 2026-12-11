@@ -3,8 +3,9 @@
  *
  * Who shows it: the router, at /sign-up and at /join/<code> (an invite link, S1-E11-17); the top
  * bar's "Join for free" links here.
- * Layout (design/boards/Main.dc.html): two columns on wide screens (the hero, then the card), one
- * column on a phone, with the card after the hero.
+ * Layout (board H01, NEWLOOK-11): the lilac joining band (JoinBand): at the left the big title
+ * "Say hi. Stay up. Read on.", the lead line and two notes; at the right the white card. One
+ * column under 1024 px, the card after the words.
  * What the card shows, in order of priority:
  * 1. while invite_only is on and there is no working invitation: InviteGate (off since
  *    OPEN-SIGNUP, Robert, 2 Dec 2026: anyone may join, and a code from a link is optional);
@@ -23,7 +24,9 @@ import { useTranslation } from 'react-i18next';
 import { useEffect } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 
-import { PageContainer } from '@/components/ui/PageContainer';
+import { JoinBand } from '@/components/ui/JoinBand';
+import { joinLeadClasses, joinTitleClasses } from '@/components/ui/joinBandStyles';
+import { JoinNotes } from '@/components/ui/JoinNotes';
 import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 import { useLegalVersions } from '@/features/legal/hooks/useLegalVersions';
 import { chooseLegalVersion } from '@/features/legal/lib/chooseLegalVersion';
@@ -39,9 +42,6 @@ import { rememberPathAfterSignUp } from '../lib/pathAfterSignUp';
 
 import type { InviteGateReason } from './InviteGate';
 import { SignUpCardFlow } from './SignUpCardFlow';
-import { SignUpHero } from './SignUpHero';
-import { SignUpWhatNext } from './SignUpWhatNext';
-import { SignUpSteps } from './SignUpSteps';
 import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /**
@@ -121,13 +121,40 @@ function SignUpHeading(props: { joinsWaitlist: boolean }) {
   const { t } = useAuthTranslation();
   return (
     <div className="flex flex-col gap-2">
-      <h2 id="sign-up-heading" className="m-0 font-heading type-title font-bold text-ink-heading">
+      <h2 id="sign-up-heading" className="m-0 type-title text-ink-heading">
         {t(props.joinsWaitlist ? 'signUp.waitlist.heading' : 'signUp.heading')}
       </h2>
       <p className="m-0 text-ink-muted">
         {t(props.joinsWaitlist ? 'signUp.waitlist.subheading' : 'signUp.subheading')}
       </p>
     </div>
+  );
+}
+
+/**
+ * The band's left column (board H01): the three-line title, the lead line and two notes.
+ *
+ * @returns the words beside the card
+ */
+function SignUpIntro() {
+  const { t } = useAuthTranslation();
+  return (
+    <>
+      <h1 className={joinTitleClasses}>
+        {t('signUp.band.title1')}
+        <br />
+        {t('signUp.band.title2')}
+        <br />
+        {t('signUp.band.title3')}
+      </h1>
+      <p className={joinLeadClasses}>{t('signUp.band.lead')}</p>
+      <JoinNotes
+        notes={[
+          { title: t('signUp.band.freeTitle'), text: t('signUp.band.free') },
+          { title: t('signUp.band.personTitle'), text: t('signUp.band.person') },
+        ]}
+      />
+    </>
   );
 }
 
@@ -165,36 +192,34 @@ export function SignUpPage() {
   const form = useSignUpForm(context, isAdultsOnly);
   const gateReason = inviteGateReason(isInviteOnly && !isWaitlistOn, codeUsed, invite);
 
+  const card = (
+    <>
+      <SignUpHeading joinsWaitlist={joinsWaitlist} />
+      <SignUpCardFlow
+        gateReason={gateReason}
+        inviteCode={codeUsed}
+        isCodeIgnored={isCodeIgnored}
+        form={form}
+        context={context}
+        legalFailed={legalFailed}
+      />
+      {/* "Already have an account? Log in" (S1-E2-05). */}
+      <p className="m-0 type-body text-ink-muted">
+        {t('signIn.haveAccount')}{' '}
+        <Link to="/sign-in" className="text-link underline">
+          {t('signIn.logInLink')}
+        </Link>
+      </p>
+    </>
+  );
   return (
-    <PageContainer className="tmc-rise flex flex-col pt-12 pb-6">
+    <>
       <title>{t('signUp.documentTitle')}</title>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] gap-12">
-        <SignUpHero />
-        <section
-          aria-labelledby="sign-up-heading"
-          className="flex w-full max-w-[480px] flex-col gap-4 justify-self-center rounded-card border border-border bg-surface p-8 shadow-card"
-        >
-          <SignUpSteps includesAgeCheck={!isAdultsOnly} />
-          <SignUpHeading joinsWaitlist={joinsWaitlist} />
-          <SignUpCardFlow
-            gateReason={gateReason}
-            inviteCode={codeUsed}
-            isCodeIgnored={isCodeIgnored}
-            form={form}
-            context={context}
-            legalFailed={legalFailed}
-          />
-          {/* "Already have an account? Log in" (S1-E2-05). */}
-          <p className="m-0 type-body text-ink-muted">
-            {t('signIn.haveAccount')}{' '}
-            <Link to="/sign-in" className="text-link underline">
-              {t('signIn.logInLink')}
-            </Link>
-          </p>
-        </section>
-      </div>
-      {/* What can happen after "Create account" (board 2.1; LOOK-6). */}
-      <SignUpWhatNext isAdultsOnly={isAdultsOnly} />
-    </PageContainer>
+      <JoinBand
+        intro={<SignUpIntro />}
+        card={card}
+        cardLabel={t(joinsWaitlist ? 'signUp.waitlist.heading' : 'signUp.heading')}
+      />
+    </>
   );
 }
