@@ -10,6 +10,7 @@
 import { useTranslation } from 'react-i18next';
 
 import { Notice } from '@/components/ui/Notice';
+import { dateLocaleFor } from '@/lib/romania-time';
 
 import { percentOf, type SearchWeek } from '../../api/searchMeasures';
 import { useSearchMeasures } from '../../hooks/useSearchMeasures';
@@ -46,7 +47,10 @@ export function SearchNumbersTable() {
   const { t, i18n } = useTranslation('staff');
   const { weeks, failed } = useSearchMeasures();
   const latestLine = useLatestLine(weeks?.[0]);
-  const dates = new Intl.DateTimeFormat(i18n.language, { day: 'numeric', month: 'short' });
+  const dates = new Intl.DateTimeFormat(dateLocaleFor(i18n.language), {
+    day: 'numeric',
+    month: 'short',
+  });
   const cellsOf = (week: SearchWeek) => {
     const share = percentOf(week.foundNothing, week.searches);
     return [
