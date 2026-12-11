@@ -1268,7 +1268,7 @@
     "documentTitle": "Manual age checks",
     "eyebrow": "Users",
     "heading": "Manual age checks",
-    "intro": "People whose age check didn’t work and who asked for a person to check. Answer within 5 working days. You see the year of birth here only to decide; every request shown is logged. There is never a photo or a document.",
+    "intro": "People whose age check didn’t work and who asked for a person to check. Answer within 5 working days. You see the year of birth here only to decide; every request shown is logged. A proof of age is deleted when you decide, and after 30 days at the latest.",
     "notAllowed": "Only the owner, admins and moderators handle manual age checks.",
     "none": "No one is waiting for a manual age check.",
     "birth": "Year of birth",
@@ -1301,6 +1301,31 @@
       "not_allowed": "This role can’t do this.",
       "refused": "That didn’t work: the request may already be decided. Reload the page.",
       "unreachable": "We couldn’t reach the database. Try again in a moment."
+    },
+    "proof": {
+      "heading": "Proof of age",
+      "show": "Show the proof",
+      "routeOwn": "Sent by the member",
+      "routeGuardian": "Sent by a parent or guardian, who ticked that they are the parent or guardian",
+      "roles": {
+        "guardian_id": "Parent or guardian ID",
+        "birth_certificate": "Birth certificate"
+      },
+      "kinds": {
+        "passport": "Passport",
+        "id_card": "ID card",
+        "driving_licence": "Driving licence",
+        "birth_certificate": "Birth certificate",
+        "school_card": "School card with the date of birth"
+      },
+      "open": "Open full size (logged)",
+      "logged": "The audit log records every view. The link works for one minute.",
+      "deleteBy": "Deleted by {{date}} at the latest",
+      "deciding": "Deciding deletes the file. After 30 days the system deletes it anyway and moves the check to the top.",
+      "expired": "Proof deleted after 30 days, before anyone decided.",
+      "none": "No proof waiting.",
+      "loadFailed": "The proof couldn’t load. Try again in a moment.",
+      "openFailed": "The file couldn’t open. Try again in a moment."
     }
   },
   "teacherChecks": {

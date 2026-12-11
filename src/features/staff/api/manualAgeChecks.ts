@@ -4,11 +4,15 @@
  *
  * Who calls it: hooks/useManualAgeChecks.ts.
  * What it calls next: admin_manual_age_checks() and admin_decide_manual_age_check()
- * (…_s1_e2_08b_manual_age_checks.sql). The database checks the role (owner, admin, moderator),
- * logs each year of birth shown and writes the decision to the audit log.
+ * (…_s1_e2_08b_manual_age_checks.sql, DIDIT-1b), and api/ageProofs.ts to delete a proof of age
+ * before the decision. The database checks the role (owner, admin, moderator), logs each year of
+ * birth shown, refuses a decision while a proof file remains and writes the decision to the audit
+ * log.
  */
 import type { Database } from '@/lib/database.types';
 import type { AppSupabaseClient } from '@/lib/supabase';
+
+import { deleteManualCheckProof } from './ageProofs';
 
 /** One finished Yoti check in the history. */
 export interface AgeCheckAttempt {
@@ -29,6 +33,10 @@ export interface ManualAgeCheckRequest {
   requestedAt: string;
   answerBy: string;
   attempts: AgeCheckAttempt[];
+  /** A proof of age waits to be looked at (DIDIT-1b). */
+  hasProof: boolean;
+  /** The nightly job deleted the proof after 30 days before anyone decided; listed first. */
+  isProofExpired: boolean;
 }
 
 /** What staff can decide. */
@@ -77,20 +85,29 @@ export async function listManualAgeChecks(
     requestedAt: row.requested_at,
     answerBy: row.answer_by,
     attempts: row.attempts as unknown as AgeCheckAttempt[],
+    hasProof: row.has_proof,
+    isProofExpired: row.proof_expired,
   }));
 }
 
 /**
- * Records a decision on one request.
+ * Records a decision on one request, after deleting its proof of age.
  *
  * @param client - the shared Supabase client
  * @param change - the request, the decision and the reason the person will read
- * Errors: throws ManualAgeCheckError with the reason the database gave.
+ * Errors: throws ManualAgeCheckError with the reason the database gave; unreachable when the
+ *   files couldn't be deleted (the decision then waits, and the files stay for a retry).
  */
 export async function decideManualAgeCheck(
   client: AppSupabaseClient,
   change: { requestId: string; decision: ManualDecision; reason: string },
 ): Promise<void> {
+  // Step 1: the files go first (board S12: "Deciding deletes the file"); the database refuses the
+  // decision while one is still in the bucket.
+  await deleteManualCheckProof(client, change.requestId).catch(() => {
+    throw new ManualAgeCheckError('unreachable');
+  });
+  // Step 2: the decision, its reason and the result on the account.
   const { error } = await client.rpc('admin_decide_manual_age_check', {
     request_id: change.requestId,
     decision: change.decision,
