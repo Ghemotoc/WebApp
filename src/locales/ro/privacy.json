@@ -31,7 +31,8 @@
     "only_me": "Doar eu",
     "people_i_follow": "Oamenii pe care îi urmăresc",
     "everyone": "Oricine",
-    "hint": "Biblioteca ta sunt poveștile de pe rafturile Citesc acum, Păstrate pentru mai târziu și Terminate. Când o pot vedea și alții, apare pe profilul tău."
+    "hint": "Biblioteca ta sunt poveștile de pe rafturile Citesc acum, Păstrate pentru mai târziu și Terminate. Când o pot vedea și alții, apare pe profilul tău.",
+    "publicFrom18": "Toată lumea e posibil de la 18 ani."
   },
   "libraryNote": {
     "only_me": {
