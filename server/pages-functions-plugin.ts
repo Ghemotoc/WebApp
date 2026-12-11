@@ -22,6 +22,8 @@
  * /api/parent-consent/… (server/parent-consent.ts, S1-E2-03: signed with PARENTAL_CONSENT_SECRET,
  * the same value the tests put in the local Vault; the emails go to Mailpit),
  * /api/data-request-parent/… (server/data-request-parent.ts, ADMIN-2c3: the same secret and Mailpit),
+ * /api/age-proof/… (server/age-proof.ts, DIDIT-1b: the parent or guardian link, signed with
+ * AGE_CHECK_SECRET; the email goes to Mailpit),
  * /api/teacher-check/… (server/teacher-check.ts, S1-E2-11: signed with TEACHER_CHECK_SECRET, the
  * same value the tests put in the local Vault; the link goes to Mailpit) and
  * POST /api/waitlist-alerts (server/waitlist-alerts.ts, WAITLIST-2: one staff email for each new
@@ -60,6 +62,7 @@ import { loadEnv, type Connect, type Plugin } from 'vite';
 import { brandDefaults } from '../src/config/brand.ts';
 
 import { handleAgeCheck } from './age-check.ts';
+import { handleAgeProof } from './age-proof.ts';
 import { handleCanva } from './canva.ts';
 import { handleContact, sendWithMailpit } from './contact.ts';
 import { handleDataRequestParent } from './data-request-parent.ts';
@@ -518,6 +521,14 @@ function signedLinkHandlerFor(
       handleDataRequestParent(withLocalOrigin(request), {
         ...notificationEmailOptions(environment),
         secret: process.env.PARENTAL_CONSENT_SECRET,
+      });
+  }
+  if ((url ?? '').startsWith('/api/age-proof/')) {
+    // Proof of age's parent or guardian link (DIDIT-1b): the age check's local secret and Mailpit.
+    return (request) =>
+      handleAgeProof(withLocalOrigin(request), {
+        ...notificationEmailOptions(environment),
+        secret: process.env.AGE_CHECK_SECRET,
       });
   }
   if ((url ?? '').startsWith('/api/teacher-check/')) {

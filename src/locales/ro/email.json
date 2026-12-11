@@ -158,6 +158,13 @@
     "linkAction": "Confirmă adresa de la școală: {{link}}",
     "linkNotYou": "Nu ai cerut asta? Ignoră acest email și nu se schimbă nimic. Linkul nu mai funcționează după o vreme."
   },
+  "ageProof": {
+    "guardianSubject": "{{name}} te roagă să-i confirmi vârsta pe {{productName}}",
+    "guardianBody": "{{name}} a dat adresa ta ca părinte sau tutore. Verificarea vârstei după chip nu s-a potrivit cu data nașterii din cont și nu are un act de identitate al său, așa că avem nevoie de ajutorul tău ca să-i confirmăm vârsta. Până atunci poate doar să citească.",
+    "guardianAction": "Trimite o fotografie a actului tău de identitate și a certificatului său de naștere, ambele întregi, fără nimic acoperit: {{link}}",
+    "guardianPrivacy": "O persoană din echipă verifică ambele fișiere și le ștergem imediat ce decidem, cel târziu după 30 de zile. Păstrăm doar rezultatul.",
+    "guardianDeadline": "Linkul funcționează până pe {{deadline}}. Nu ești părintele sau tutorele său? Deschide linkul și alege Nu e pentru mine sau ignoră acest email."
+  },
   "supportTickets": {
     "acknowledgementSubject": "Cerere primită [#{{number}}] · {{productName}}",
     "acknowledgementBody": "Îți mulțumim că ne-ai scris. Cererea ta este #{{number}}: „{{subject}}”.\n\nO persoană din echipa de asistență citește fiecare cerere. De obicei răspundem într-o zi lucrătoare și întotdeauna în cel mult o lună.\n\nCa să adaugi ceva, răspunde la acest email și păstrează [#{{number}}] în subiect.",
