@@ -271,6 +271,7 @@
       "heading": "How can we help?",
       "intro": "Short guides to writing, reading and staying safe here, and answers to the questions people ask most.",
       "questions": "Popular questions",
+      "inThisPage": "In this page",
       "back": "Help pages",
       "notFoundHeading": "We can’t find that help page",
       "notFound": "It may have moved or been taken down. All help pages are on the Help page.",
@@ -286,14 +287,11 @@
       "updatedLine_other": "Updated {{date}} · {{count}} min read",
       "stillStuck": {
         "heading": "Still stuck?",
-        "supportTitle": "Ask the support team",
-        "supportLine": "A person reads every request. We usually answer within one working day.",
-        "contactTitle": "Contact us",
-        "contactLine": "Questions about {{productName}}, partners and schools.",
-        "reportTitle": "Report something",
-        "reportLine": "You can report without an account.",
-        "safetyTitle": "How we keep people safe",
-        "safetyLine": "Ages, messages, ratings and reports."
+        "line": "A person answers every request.",
+        "askForHelp": "Ask for help",
+        "contact": "Contact us",
+        "report": "Report something",
+        "safetyLink": "How people are kept safe: the community guidelines"
       }
     },
     "moreHelp": {

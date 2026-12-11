@@ -1,57 +1,78 @@
 /**
- * HelpStillStuck: the "Still stuck?" panel on the Help centre, four ways to reach a person or a
- * safety page (G5b; board Help, beside Popular questions).
+ * HelpStillStuck: the "Still stuck?" box on the Help centre and beside a help page: the ways to
+ * reach a person (G5b; since NEWLOOK-12b the kit's `.lbox.hlstuck`, boards J25 and J26).
  *
- * These are navigation links, like the footer, so their words are interface text from the locale
- * files rather than CMS text. Each row is one link: a bold title and a short line under it, set
- * straight on the page with a fine line between rows (bundle 10, board J25: no card, no chevron).
- * Who shows it: HelpCentrePage. What it calls: react-router's Link.
+ * On the Help centre (board J25): the heading, "A person answers every request.", Ask for help as
+ * the main button with Contact us and Report something as quiet ones under it, then a link to the
+ * community guidelines. Beside a help page (board J26, `isCompact`): the heading, the line and a
+ * quiet Ask for help only, because the article holds the page's main action. These are navigation
+ * links, like the footer, so their words are interface text from the locale files rather than CMS
+ * text.
+ * Who shows it: HelpCentrePage and HelpPageView. What it calls: react-router's Link and
+ * buttonClassName.
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import { brand } from '@/config/brand';
+import { buttonClassName } from '@/components/ui/buttonStyles';
 
-/** The four rows, in the board's order. */
-const stillStuckLinks = [
-  { href: '/support/new', key: 'support' },
-  { href: '/contact', key: 'contact' },
-  { href: '/report', key: 'report' },
-  { href: '/legal/guidelines', key: 'safety' },
-] as const;
+/** What the box needs. */
+export interface HelpStillStuckProps {
+  /** True beside a help page: Ask for help only, as a quiet button. */
+  isCompact?: boolean;
+}
 
 /**
- * Renders the panel under its own heading.
+ * The buttons of the full box: Ask for help first and main, then the two quiet ones.
  *
- * @returns the section
+ * @returns the column of buttons
  */
-export function HelpStillStuck() {
+function StillStuckButtons() {
   const { t } = useTranslation();
   return (
-    <section aria-labelledby="help-still-stuck" className="flex flex-col gap-3">
-      <h2
-        id="help-still-stuck"
-        className="m-0 font-heading type-heading font-bold text-ink-heading"
-      >
+    <div className="flex flex-col gap-2">
+      <Link to="/support/new" className={buttonClassName({ variant: 'primary' }, 'w-full')}>
+        {t('website.help.stillStuck.askForHelp')}
+      </Link>
+      <Link to="/contact" className={buttonClassName({ variant: 'secondary' }, 'w-full')}>
+        {t('website.help.stillStuck.contact')}
+      </Link>
+      <Link to="/report" className={buttonClassName({ variant: 'secondary' }, 'w-full')}>
+        {t('website.help.stillStuck.report')}
+      </Link>
+    </div>
+  );
+}
+
+/**
+ * Renders the box under its own heading.
+ *
+ * @param props.isCompact - true beside a help page
+ * @returns the section
+ */
+export function HelpStillStuck({ isCompact = false }: HelpStillStuckProps) {
+  const { t } = useTranslation();
+  return (
+    <section
+      aria-labelledby="help-still-stuck"
+      className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-paper p-6"
+    >
+      <h2 id="help-still-stuck" className="m-0 font-heading type-subheading text-ink-heading">
         {t('website.help.stillStuck.heading')}
       </h2>
-      <ul className="m-0 flex list-none flex-col border-t border-hairline p-0">
-        {stillStuckLinks.map((link) => (
-          <li key={link.key} className="border-b border-hairline">
-            <Link
-              to={link.href}
-              className="group flex min-h-12 flex-col gap-1 py-3 text-ink no-underline"
-            >
-              <span className="type-label font-semibold text-ink-heading group-hover:underline">
-                {t(`website.help.stillStuck.${link.key}Title`)}
-              </span>
-              <span className="type-meta text-ink-muted">
-                {t(`website.help.stillStuck.${link.key}Line`, { productName: brand.productName })}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <p className="m-0 type-meta text-ink-muted">{t('website.help.stillStuck.line')}</p>
+      {isCompact ? (
+        <Link to="/support/new" className={buttonClassName({ variant: 'secondary' }, 'w-fit')}>
+          {t('website.help.stillStuck.askForHelp')}
+        </Link>
+      ) : (
+        <>
+          <StillStuckButtons />
+          <Link to="/legal/guidelines" className="w-fit type-body text-link underline">
+            {t('website.help.stillStuck.safetyLink')}
+          </Link>
+        </>
+      )}
     </section>
   );
 }
