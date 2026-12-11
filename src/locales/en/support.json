@@ -23,7 +23,7 @@
   "list": {
     "documentTitle": "Support requests",
     "title": "Support requests",
-    "intro": "Ask our support team for help with your account, writing, reading or anything else. A person answers every request.",
+    "intro": "Help with the account, writing, reading or anything else. A person answers every request.",
     "write": "Ask for help",
     "empty": "You haven’t asked for help yet.",
     "loadFailed": "We couldn’t load your requests. Check your connection and try again.",
@@ -37,15 +37,16 @@
       "solved": "Solved",
       "closed": "Closed"
     },
-    "reportHeading": "To report a story, a comment or something illegal",
-    "reportText": "Use the report form instead. It’s faster, because it goes straight to the moderators.",
-    "reportLink": "Report something"
+    "reportText": "To report a story, a comment or something illegal, use Report on it instead: it goes straight to the moderators.",
+    "reportLink": "Report something",
+    "open": "Open",
+    "openRequest": "Open {{subject}}"
   },
   "new": {
     "documentTitle": "Ask for help",
     "title": "Ask for help",
-    "intro": "Tell us what happened. Don’t include passwords or someone else’s private details.",
-    "safety": "If someone is in danger right now, call 112. To report something you saw here, use Report on it instead.",
+    "intro": "Say what happened. No passwords or other people’s private details.",
+    "safety": "Call 112. To report something seen here, use Report on it instead.",
     "category": "What is it about?",
     "subject": "Subject",
     "body": "Message",
@@ -309,6 +310,7 @@
   },
   "breadcrumb": {
     "label": "Where you are",
-    "settings": "Settings"
+    "settings": "Settings",
+    "account": "Account"
   }
 }
