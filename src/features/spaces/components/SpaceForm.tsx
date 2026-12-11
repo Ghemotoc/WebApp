@@ -13,16 +13,20 @@
  * Who uses it: NewSpacePage and SpaceSettingsPage, which say what happens on "Create space" or
  * "Save changes". What it calls: SpaceNameField, SpaceBannerChoice, SpaceRadioGroup.
  */
-import { useId, useState, type FormEvent } from 'react';
+import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
 
 import { ButtonRow } from '@/components/ui/ButtonRow';
 import { Button } from '@/components/ui/Button';
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
+import { SettingsBox } from '@/components/ui/SettingsBox';
+import { SettingsColumns } from '@/components/ui/SettingsColumns';
 import { Textarea } from '@/components/ui/Textarea';
 
 import type { SpaceAgeGroup, SpaceError, SpaceSettings } from '../api/spaces';
 import { spaceFailureText } from '../lib/spaceFailures';
+import { spaceFormBoxIds } from '../lib/spaceFormBoxIds';
 import { useSpacesTranslation } from '../registerSpacesTranslations';
 
 import { SpaceBannerChoice } from './SpaceBannerChoice';
@@ -46,39 +50,17 @@ export interface SpaceFormProps {
   isRunning: boolean;
   /** Where "Cancel" goes. */
   cancelTo: string;
-}
-
-/** The "Who can join" box: the age rules in plain words (the board's lilac panel). */
-function WhoJoinsBox() {
-  const { t } = useSpacesTranslation();
-  return (
-    <section
-      aria-labelledby="space-who-joins"
-      className="flex flex-col gap-2 rounded-card bg-tint px-4 py-4"
-    >
-      <h2 id="space-who-joins" className="m-0 type-body font-bold text-ink-heading">
-        {t('form.whoJoins')}
-      </h2>
-      <p className="m-0 type-body text-ink-muted">{t('form.whoJoinsText')}</p>
-      <p className="m-0 type-body text-ink-muted">{t('form.whoJoinsTurning16')}</p>
-    </section>
-  );
-}
-
-/** In a class space's form: why there are no choices (only the class reads and posts). */
-function ClassSpaceBox() {
-  const { t } = useSpacesTranslation();
-  return (
-    <section
-      aria-labelledby="space-class-note"
-      className="flex flex-col gap-2 rounded-card bg-tint px-4 py-4"
-    >
-      <h2 id="space-class-note" className="m-0 type-body font-bold text-ink-heading">
-        {t('form.classTitle')}
-      </h2>
-      <p className="m-0 type-body text-ink-muted">{t('form.classText')}</p>
-    </section>
-  );
+  /** The meta line under "Who can join and post"; the general age rule when left out. */
+  whoHint?: string;
+  /**
+   * The side column of the settings layout (boards F07 and F10), drawn from the settings as they
+   * are typed, so a preview follows the form. Without it the boxes stand alone.
+   */
+  side?: (settings: SpaceSettings) => ReactNode;
+  /** A line beside the buttons, such as what happens after "Create space". */
+  saveNote?: string;
+  /** What opens the About box before the name, such as a teacher's "Kind of space" (board F07). */
+  aboutLead?: ReactNode;
 }
 
 /**
@@ -131,8 +113,8 @@ function SpaceChoices({
         value={settings.joining}
         onChange={(joining) => change({ joining })}
         options={[
-          { value: 'approve', label: t('form.joiningApprove') },
-          { value: 'open', label: t('form.joiningOpen') },
+          { value: 'approve', label: t('form.joiningApprove'), note: t('form.joiningApproveNote') },
+          { value: 'open', label: t('form.joiningOpen'), note: t('form.joiningOpenNote') },
         ]}
       />
     </>
@@ -177,6 +159,85 @@ function SpaceTexts({
 }
 
 /**
+ * The form's three boxes (boards F07 and F10): About (name, description, rules), Look (the
+ * banner) and Who can join and post (the age rule and the choices, or a class space's note).
+ *
+ * @returns the boxes
+ */
+function SpaceFormBoxes({
+  props,
+  settings,
+  change,
+  nameProblem,
+}: {
+  props: SpaceFormProps;
+  settings: SpaceSettings;
+  change: (patch: Partial<SpaceSettings>) => void;
+  nameProblem: Parameters<typeof SpaceNameField>[0]['sentProblem'];
+}) {
+  const { t } = useSpacesTranslation();
+  const isClass = props.isClass === true;
+  return (
+    <>
+      <SettingsBox
+        id={spaceFormBoxIds.about}
+        heading={t('form.aboutTitle')}
+        hint={t('form.aboutHint')}
+      >
+        {props.aboutLead}
+        <SpaceNameField
+          value={settings.name}
+          onChange={(name) => change({ name })}
+          ownName={props.ownName}
+          sentProblem={nameProblem}
+        />
+        <SpaceTexts settings={settings} change={change} />
+      </SettingsBox>
+      <SettingsBox
+        id={spaceFormBoxIds.look}
+        heading={t('form.lookTitle')}
+        hint={t('form.lookHint')}
+      >
+        <SpaceBannerChoice value={settings.banner} onChange={(banner) => change({ banner })} />
+      </SettingsBox>
+      {/* A class space has no choices: only the class reads and posts (spaces_class_is_private). */}
+      <SettingsBox
+        id={spaceFormBoxIds.who}
+        heading={isClass ? t('form.classTitle') : t('form.whoTitle')}
+        hint={isClass ? t('form.classText') : (props.whoHint ?? t('form.whoJoinsText'))}
+      >
+        {!isClass && <p className="m-0 type-meta text-ink-muted">{t('form.whoJoinsTurning16')}</p>}
+        {!isClass && <SpaceChoices settings={settings} ageGroup={props.ageGroup} change={change} />}
+      </SettingsBox>
+    </>
+  );
+}
+
+/**
+ * The buttons under the boxes: the main one, Cancel as a quiet button, and the line beside them.
+ *
+ * @returns the row
+ */
+function SpaceSaveRow({ props }: { props: SpaceFormProps }) {
+  const { t } = useSpacesTranslation();
+  return (
+    <div className="flex flex-col gap-3">
+      <ButtonRow>
+        <Button type="submit" disabled={props.isRunning}>
+          {props.submitLabel}
+        </Button>
+        <Link to={props.cancelTo} className={buttonClassName({ variant: 'secondary' })}>
+          {t('form.cancel')}
+        </Link>
+      </ButtonRow>
+      {props.saveNote !== undefined && (
+        <p className="m-0 type-meta text-ink-muted">{props.saveNote}</p>
+      )}
+    </div>
+  );
+}
+
+/**
  * Renders the form.
  *
  * @returns the fields, the refusal and the two buttons
@@ -201,36 +262,20 @@ export function SpaceForm(props: SpaceFormProps) {
     void props.onSubmit({ ...settings, readers }).catch(errorShownByHook);
   }
 
-  return (
-    <form onSubmit={send} className="flex flex-col gap-6">
-      <SpaceNameField
-        value={settings.name}
-        onChange={(name) => change({ name })}
-        ownName={props.ownName}
-        sentProblem={nameProblem}
-      />
-      <SpaceTexts settings={settings} change={change} />
-      <SpaceBannerChoice value={settings.banner} onChange={(banner) => change({ banner })} />
-      {props.isClass === true ? (
-        <ClassSpaceBox />
-      ) : (
-        <>
-          <WhoJoinsBox />
-          <SpaceChoices settings={settings} ageGroup={props.ageGroup} change={change} />
-        </>
-      )}
+  const boxes = (
+    <>
+      <SpaceFormBoxes props={props} settings={settings} change={change} nameProblem={nameProblem} />
       {general !== null && <Notice tone="error">{general}</Notice>}
-      <ButtonRow>
-        <Button type="submit" disabled={props.isRunning}>
-          {props.submitLabel}
-        </Button>
-        <Link
-          to={props.cancelTo}
-          className="inline-flex h-11 items-center rounded-full button-glass px-4 type-body font-semibold no-underline"
-        >
-          {t('form.cancel')}
-        </Link>
-      </ButtonRow>
+      <SpaceSaveRow props={props} />
+    </>
+  );
+  return (
+    <form onSubmit={send}>
+      {props.side === undefined ? (
+        <div className="flex flex-col gap-5">{boxes}</div>
+      ) : (
+        <SettingsColumns side={props.side(settings)}>{boxes}</SettingsColumns>
+      )}
     </form>
   );
 }

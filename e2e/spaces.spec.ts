@@ -74,7 +74,7 @@ test.describe('spaces people create (FORUMS-2a, S1-E8-06)', () => {
     await name.fill('Fantasy writers’ circle');
     await expect(page.getByText('Another space has this name. Try another.')).toBeVisible();
     await name.fill(newSpaceName);
-    await expect(page.getByText('This name is available.')).toBeVisible();
+    await expect(page.getByText('This name is free.')).toBeVisible();
     await page.getByLabel('Description').fill('Short science fiction under 5,000 words.');
     await page.getByLabel('Rules (optional)').fill('Stories under 5,000 words only.\nBe kind.');
     await page.getByRole('button', { name: 'Create space' }).click();

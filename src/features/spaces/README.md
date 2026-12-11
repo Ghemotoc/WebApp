@@ -24,8 +24,11 @@ Each space owns one hidden forum, so its threads reuse the forums feature (`Thre
   banner, in the colour that reads on it; G8b), the forums' `ThreadList`,
   `SpaceRequestsCard`, `SpaceRulesCard` and `SpaceRunsCard`.
 - `components/NewSpacePage.tsx` (`/spaces/new`) and `SpaceSettingsPage.tsx`
-  (`/spaces/:spaceSlug/settings`), both with `SpaceFormCard` and `SpaceForm` (`SpaceNameField`,
-  `SpaceBannerChoice`, `SpaceRadioGroup`).
+  (`/spaces/:spaceSlug/settings`), both with `SpaceForm` (`SpaceNameField`, `SpaceBannerChoice`,
+  `SpaceRadioGroup`) in three boxes (About, Look, Who can join and post; ids in
+  `lib/spaceFormBoxIds.ts`). Create a space (board F07, NEWLOOK-9b) lays them in the settings
+  layout (`SettingsColumns`, `SettingsBox`, `SettingsAnchorMenu` in `src/components/ui/`) with
+  `NewSpaceSide`: the title, a menu of the boxes and a preview of the list row.
 - `components/SpaceNewThreadPage.tsx` (`/spaces/:spaceSlug/new`): the forums' `NewThreadForm` on
   the space's forum.
 - `api/spaceModeration.ts` and `hooks/useSpaceModeration.ts` (part b): `space_moderators()`,
