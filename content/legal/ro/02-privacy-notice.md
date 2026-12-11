@@ -1,14 +1,12 @@
 # Notă de confidențialitate
 
-**Ciornă de traducere, 17 octombrie 2026, neverificată de un avocat**
-
-> Aceasta este traducerea în română a primei ciorne în engleză. Nu a fost verificată de un avocat și nu este finală. Robert o citește înainte de lansare, iar un avocat român verifică ambele versiuni.
+**Versiunea 1.0, 10 decembrie 2026. Un avocat o verifică înainte de lansare.**
 
 ## Pe scurt
 
-- Colectăm cât de puțin putem: emailul, numele de utilizator, anul nașterii și ce alegi să publici.
+- Colectăm cât de puțin putem: emailul, numele de utilizator, data nașterii și ce alegi să publici.
 - Le folosim ca să-ți administrăm contul, să-i ținem pe oameni în siguranță și să respectăm legea. Nu le folosim niciodată ca să alegem reclame și nu te urmărim.
-- Cei sub 16 ani au nevoie de acordul unui părinte sau tutore.
+- Sub vârsta de acord din țara ta (16 ani în România), e nevoie și de acordul unui părinte sau tutore.
 - Câteva companii ne ajută, cele mai multe în UE. Fiecare este numită aici.
 - Îți poți vedea, descărca, corecta și șterge datele. Poți face și o plângere la IMY, autoritatea suedeză pentru protecția datelor, sau la cea din țara ta.
 
@@ -35,9 +33,9 @@ Această notă se poate schimba. Dacă facem o schimbare importantă, îți spun
 
 **Pe scurt**
 
-- Emailul, parola, anul nașterii (și luna nașterii, dacă ne-a trebuit), numele de utilizator și pseudonimul, dacă adaugi unul. Îți păstrăm parola într-o formă pe care nu o poate citi nimeni.
+- Emailul, parola, data nașterii, numele de utilizator și pseudonimul, dacă adaugi unul. Îți păstrăm parola într-o formă pe care nu o poate citi nimeni.
 - Ce scrii, comentezi și trimiți în mesaje și imaginile pe care le încarci.
-- Rezultatul verificării vârstei la Didit: a trecut sau nu. Niciodată fotografia.
+- În Regatul Unit, Australia și Brazilia, rezultatul verificării vârstei la Didit: a trecut sau nu. Niciodată fotografia.
 - Țara în care locuiești, pe care o alegi când te înscrii (îți propunem țara pe care o arată conexiunea), și provincia sau statul, dacă au reguli de vârstă proprii, cum ar fi Quebec. O folosim ca să aplicăm vârstele stabilite de lege acolo unde locuiești.
 - Județul pe care îl alegi, dacă alegi unul.
 
@@ -47,7 +45,7 @@ Colectăm cât de puțin putem. Iată tot.
 
 Ce ne dai tu:
 
-- Contul tău: adresa de email, parola (o păstrăm într-o formă amestecată pe care nu o poate citi nimeni, nici măcar noi), anul nașterii și luna nașterii doar dacă ne trebuie ca să aflăm dacă ai sub sau peste 13 ori 16 ani. Nu îți cerem niciodată data completă a nașterii sau numele legal.
+- Contul tău: adresa de email, parola (o păstrăm într-o formă amestecată pe care nu o poate citi nimeni, nici măcar noi) și data nașterii. Nu îți cerem niciodată numele legal.
 - Pro, dacă îl ai gratuit: de ce l-ai primit (un link de invitație sau înscrierea până pe 31 decembrie 2026) și data la care se termină. Nimeni altcineva de pe ghemotoc nu îl vede.
 - Profilul tău: numele de utilizator, pseudonimul dacă adaugi unul, descrierea dacă adaugi una, avatarul desenat pe care îl construiești (alegerile tale, niciodată o fotografie; nu se încarcă nimic), limba interfeței, cum arată site-ul pentru tine (tema, luminos sau noapte, temele de sezon pornite sau oprite), județul sau regiunea pe care o alegi (opțional) și categoriile și etichetele care îți plac.
 - Luna ta de naștere, dacă o adaugi: doar luna, niciodată ziua sau anul. Doar tu o vezi și o folosim doar ca să-ți urăm „La mulți ani” în luna ta. O poți șterge oricând din Setări.
@@ -55,12 +53,13 @@ Ce ne dai tu:
 - Ce faci: aprecieri, urmăriri, biblioteca ta și unde ai ajuns într-o poveste, plus voturile negative private (doar echipa noastră le poate vedea). Citirile sunt numărate pe zi, ca totaluri, nu ca o listă cu cine ce a citit.
 - Când ne contactezi: mesajele către suport, raportările pe care le faci, contestațiile și cererile despre date.
 - Înainte să te înscrii, dacă ne ceri să-ți spunem când deschidem în țara ta: adresa ta de email, țara conexiunii tale și limba paginii.
-- Extra, dacă vrei: dacă ceri o insignă de Profesor, adresa de email a școlii sau dovada pe care o trimiți (ștergem dovada după ce am verificat-o). Dacă ceri un certificat de scriere, numele pe care vrei să fie tipărit pe el.
+- Extra, dacă vrei: dacă ceri o insignă de Profesor, adresa de email a școlii sau dovada pe care o trimiți (ștergem dovada după ce am verificat-o).
+- Dovada vârstei, doar dacă ți-o cerem: documentul pe care ni-l trimiți ca un om din echipa noastră să-ți verifice vârsta, de exemplu pașaportul, cartea de identitate sau certificatul de naștere. O folosim doar ca să-ți confirmăm vârsta și o ștergem imediat ce decidem, în cel mult 30 de zile.
 
 Ce primim de la alții:
 
 - Didit: rezultatul verificării vârstei („13 ani sau peste”, „18 ani sau peste” sau nereușită), cum s-a făcut (estimare din selfie, act de identitate sau verificare făcută de un om) și data. Niciodată fotografia, actul sau o vârstă estimată.
-- Părintele sau tutorele tău, dacă ai sub 16 ani: adresa lui de email și răspunsul lui, cu data și versiunea acestei note pe care a văzut-o.
+- Părintele sau tutorele tău, dacă ai sub vârsta de acord din țara ta: adresa lui de email și răspunsul lui, cu data și versiunea acestei note pe care a văzut-o.
 - Google, Apple sau Microsoft, dacă te conectezi cu ele: adresa ta de email și, doar dacă permiți, numele tău. Ele nu ne spun vârsta ta.
 - Conexiunea ta: când te înscrii, îți citim țara din conexiunea la internet ca să ți-o propunem și păstrăm doar codul țării. Pentru siguranță îți păstrăm adresa IP doar într-o formă amestecată, timp de 30 de zile. Dacă un cont nou se înscrie de pe aceeași adresă amestecată ca un cont interzis în ultimele 30 de zile, un moderator se uită la el; nimeni nu este blocat din cauza asta, pentru că școlile și familiile folosesc aceeași conexiune.
 - Cum funcționează aplicația pentru tine: de fiecare dată când aplicația cere ceva serverelor noastre, notăm ce fel de cerere a fost, dacă a mers, codul erorii, cât a durat, pagina pe care erai și versiunea aplicației, cu ID-ul contului tău dacă ești conectat. Niciodată ce ai trimis sau ce ai văzut. Doar proprietarul și administratorii se pot uita, fiecare privire la cererile unei persoane se notează, iar după 30 de zile ștergem totul.
@@ -70,11 +69,11 @@ Ce primim de la alții:
 
 ID-ul tău de utilizator. Fiecare cont primește un ID aleatoriu și permanent care leagă tot ce creezi pe ghemotoc. Nimeni altcineva nu îl vede vreodată. Îl găsești în propriile descărcări ale datelor tale.
 
-Ce nu colectăm niciodată: numele tău legal (doar dacă ceri un certificat), data completă a nașterii, locul exact în care te afli, contactele tale și niciun selfie sau act de identitate.
+Ce nu colectăm niciodată: numele tău legal (certificatele arată pseudonimul sau numele tău de utilizator; un profesor care tipărește certificate pentru clasă cu numele reale le scrie chiar în momentul tipăririi, iar noi nu le păstrăm), locul exact în care te afli, contactele tale sau vreun selfie. Singurul document pe care îl păstrăm vreodată este dovada vârstei pe care ne-o trimiți pentru o verificare făcută de un om, iar o ștergem imediat ce decidem (vezi „Dovada vârstei” mai jos).
 
-Ce trebuie să ne dai. Până pornim verificarea vârstei, ca să creăm un cont avem nevoie de adresa ta de email, o parolă sau un link de conectare și anul nașterii, din care trebuie să reiasă că ai 18 ani sau peste. Fără acestea nu îți putem deschide un cont. Restul depinde de tine.
+Ce trebuie să ne dai. Ca să creăm un cont avem nevoie de adresa ta de email, o parolă sau un link de conectare și data nașterii. Dacă ai sub vârsta de acord din țara ta, avem nevoie și de acordul părintelui sau tutorelui tău. Fără acestea nu îți putem deschide un cont. Restul depinde de tine.
 
-Ce trebuie să ne dai. Ca să creăm un cont avem nevoie de adresa ta de email, o parolă sau un link de conectare, anul nașterii și o verificare a vârstei și, dacă ai sub 16 ani, acordul părintelui sau tutorelui tău. Fără acestea nu îți putem deschide un cont. Restul depinde de tine.
+Verificarea vârstei în Regatul Unit, Australia și Brazilia. Dacă te înscrii din una dintre aceste țări, ai nevoie și de o verificare a vârstei cu Didit.
 
 ## 3. De ce le folosim
 
@@ -89,13 +88,19 @@ Ce trebuie să ne dai. Ca să creăm un cont avem nevoie de adresa ta de email, 
 
 Legea spune că avem nevoie de un motiv valabil, numit „temei legal”, pentru fiecare fel în care îți folosim datele. Iată fiecare folosire și motivul ei.
 
-Administrarea contului și afișarea textelor tale. Crearea contului, Pro-ul gratuit, dacă îl ai, afișarea poveștilor, comentariilor și postărilor tale cititorilor pe care îi permit setările tale, mesajele, notificările, biblioteca și setările tale. Temei legal: contractul dintre noi: acestea sunt lucrurile pentru care te-ai înscris când ai acceptat Termenii (art. 6 alin. (1) lit. (b) din GDPR). Dacă ai sub 16 ani, trebuie să fie de acord și părintele sau tutorele tău.
+Administrarea contului și afișarea textelor tale. Crearea contului, Pro-ul gratuit, dacă îl ai, afișarea poveștilor, comentariilor și postărilor tale cititorilor pe care îi permit setările tale, mesajele, notificările, biblioteca și setările tale. Temei legal: contractul dintre noi: acestea sunt lucrurile pentru care te-ai înscris când ai acceptat Termenii (art. 6 alin. (1) lit. (b) din GDPR). Dacă ai sub vârsta de acord din țara ta, trebuie să fie de acord și părintele sau tutorele tău.
 
-Verificarea vârstei. Anul nașterii, verificarea Didit și protecțiile potrivite vârstei tale. Temei legal: acordul tău, pe care îl dai pe ecranul de acord al Didit înainte de verificare.
+Data nașterii. O folosim ca să aplicăm regulile de vârstă în ziua potrivită: ce povești poți vedea, protecțiile pentru cei sub 18 ani și, acolo unde țara ta o cere, pasul cu părintele sau tutorele. Îți cerem data completă pentru că doar anul nu ne poate spune ziua exactă în care împlinești 13, 16 sau 18 ani. Temei legal: contractul cu tine (art. 6 alin. (1) lit. (b) din GDPR) și obligațiile noastre legale de a-i proteja pe minori (art. 6 alin. (1) lit. (c) din GDPR; art. 28 din DSA).
 
-Acordul părintelui sau tutorelui pentru cei sub 16 ani. Cererea lui, înregistrarea lui și verificarea cererii unui părinte față de el. Temei legal: legea ne obligă să-l obținem și să putem arăta că l-am obținut.
+Verificarea vârstei. Doar dacă te înscrii din Regatul Unit, Australia sau Brazilia, unde legea cere o verificare reală a vârstei: Didit îți verifică vârsta, iar noi păstrăm rezultatul, cum s-a făcut și când. În alte țări îi cerem Didit o verificare doar dacă avem motive serioase să credem că o dată a nașterii e falsă (Termenii, secțiunea 2). Temei legal: obligația noastră legală în acele țări și acordul tău explicit, pe ecranul Didit, pentru estimarea din selfie (art. 9 alin. (2) lit. (a) din GDPR).
 
-Recomandarea scriitorilor altor cititori. Afișarea numelui de utilizator sau a pseudonimului, a avatarului și a poveștilor publicate în liste precum Scriitori noi în ascensiune și Scriitori de urmărit, doar cât timp opțiunea „Recomandă-mă pe mine și poveștile mele altor oameni” e pornită în Setări › Confidențialitate. E pornită pentru adulți și oprită pentru cei sub 18 ani. Dacă ai sub 16 ani, trebuie să spună da și părintele sau tutorele tău, separat de acordul pentru cont, iar acesta își poate retrage acordul oricând. Temei legal: consimțământul tău și, sub 16 ani, al părintelui sau tutorelui tău.
+Dovada vârstei. Dacă trebuie să-ți verificăm vârsta de mână, de exemplu pentru că o verificare a vârstei nu se potrivește cu data nașterii pe care ai dat-o sau pentru că avem motive serioase să credem că o dată a nașterii e falsă, contul tău poate doar să citească, deschidem un tichet de asistență și îți cerem o dovadă a vârstei, de exemplu pașaportul, cartea de identitate sau certificatul de naștere. Merge orice document oficial care arată data nașterii, pentru că nu toată lumea de vârsta ta are carte de identitate. Trimite documentul întreg, nu o copie cu părți acoperite sau tăiate, ca să putem vedea că e autentic. Ne uităm doar la data nașterii și la autenticitatea documentului, nu copiem nimic altceva din el și îl folosim doar ca să-ți confirmăm vârsta. Un om din echipa noastră o verifică, iar fișierul îl ștergem imediat ce decidem, în cel mult 30 de zile. Păstrăm doar rezultatul, data și cine a decis. Temei legal: obligația noastră legală de a-i proteja pe minori (art. 6 alin. (1) lit. (c) din GDPR; art. 28 din DSA) și contractul cu tine (art. 6 alin. (1) lit. (b) din GDPR).
+
+Membrii înscriși înainte de versiunea 1.0. Data viitoare când te conectezi, îți cerem data completă a nașterii și, dacă nu ai făcut-o încă, să-ți confirmi adresa de email. Apoi ștergem vechile câmpuri pentru an și lună.
+
+Acordul părintelui sau tutorelui sub vârsta de acord din țara ta. Cererea lui, înregistrarea lui și verificarea cererii unui părinte față de el. Temei legal: legea ne obligă să-l obținem și să putem arăta că l-am obținut.
+
+Recomandarea scriitorilor altor cititori. Afișarea numelui de utilizator sau a pseudonimului, a avatarului și a poveștilor publicate în liste precum Scriitori noi în ascensiune și Scriitori de urmărit, doar cât timp opțiunea „Recomandă-mă pe mine și poveștile mele altor oameni” e pornită în Setări › Confidențialitate. E pornită pentru adulți și oprită pentru cei sub 18 ani. Dacă ai sub vârsta de acord din țara ta, trebuie să spună da și părintele sau tutorele tău, separat de acordul pentru cont, iar acesta își poate retrage acordul oricând. Temei legal: consimțământul tău și, sub vârsta de acord din țara ta, al părintelui sau tutorelui tău.
 
 Siguranța oamenilor. Citirea raportărilor, verificarea fiecărei imagini la încărcare, moderarea, avertismentele și suspendările, motivările și contestațiile. Temei legal: obligațiile noastre legale din legislația UE privind platformele și interesul nostru legitim de a ține ghemotoc în siguranță, mai ales pentru tineri.
 
@@ -113,7 +118,7 @@ Să-ți spunem când deschidem în țara ta. Înainte să ai un cont, îți poț
 
 Răspunsurile către tine. Cererile de suport și cererile despre date. Temei legal: pentru suport, contractul dintre noi: acestea sunt lucrurile pentru care te-ai înscris când ai acceptat Termenii (art. 6 alin. (1) lit. (b) din GDPR); pentru cererile despre date, obligația noastră legală de a răspunde cererilor despre datele tale.
 
-Insigne de Profesor și certificate. Verificarea faptului că predai și tipărirea numelui tău pe un certificat pe care îl ceri. Temei legal: acordul tău.
+Insigne de Profesor și certificate. Verificarea faptului că predai și tipărirea certificatelor cu pseudonimul sau numele tău de utilizator. Temei legal: acordul tău pentru insigna de Profesor; contractul cu tine pentru certificate (art. 6 alin. (1) lit. (b) din GDPR).
 
 Păstrarea postărilor de pe forum după ștergerea unui cont. Ca discuțiile să aibă în continuare sens, postările rămân sub „Utilizator șters”. Temei legal: interesul nostru legitim de a păstra discuțiile ușor de citit. Ne poți cere să scoatem informațiile personale din ele.
 
@@ -121,7 +126,7 @@ Păstrarea evidențelor în caz de dispută. Păstrarea raportărilor și decizi
 
 Numărarea a ce funcționează. Numărăm citirile, capitolele terminate, înscrierile, membrii activi, minutele petrecute în aplicație și citind și cititorii care revin ca totaluri, fără cookie-uri și fără să urmărim pe nimeni. Pentru asta păstrăm o singură dată pentru fiecare membru: ultima zi în care ai folosit aplicația, înlocuită în fiecare zi, niciodată o listă a zilelor sau a paginilor. Se șterge la 35 de zile după ultima ta vizită. Temei legal: interesul nostru legitim.
 
-Ștergerea conturilor pe care nu le folosește nimeni. Mai păstrăm și ultima zi în care te-ai conectat sau ai folosit aplicația, înlocuită de fiecare dată. Cât timp nimeni nu folosește un cont, îți trimitem un e-mail de reamintire o dată pe an și la fiecare 3 luni în al cincilea an. Dacă nimeni nu îl folosește timp de 5 ani, îți scriem că se închide în 30 de zile. În ziua în care se închide îți trimitem un link pentru descărcarea unei copii a datelor, care funcționează 14 zile după ce te conectezi; apoi contul este șters, cu tot ce e în el, la fel ca atunci când îl ștergi tu. Dacă te conectezi și folosești site-ul oricând până atunci, contul rămâne; doar descărcarea copiei nu îl păstrează. Arhiva de povești. Când un cont nefolosit este șters, păstrăm poveștile, capitolele și Atlasul lor (nu și imaginile) într-o arhivă privată încă 5 ani, ca autorul să le poată primi înapoi. Împreună cu ele păstrăm ce ne ajută să recunoaștem autorul: o formă amestecată a adresei de email (un hash, niciodată adresa însăși), anul nașterii, pseudonimul și numele de utilizator. Nimeni nu citește arhiva, nici echipa noastră. Un cont nou cu aceeași adresă de email confirmată primește poveștile înapoi dacă spune anul nașterii și pseudonimul, numele de utilizator sau titlul unei povești; trei încercări greșite blochează formularul o zi. Arhiva este ștearsă după 5 ani, când poveștile sunt aduse înapoi, când ne ceri să o ștergem sau dacă firma își încetează activitatea. Nimic nu se arhivează când îți ștergi singur contul. Temei legal pentru arhivă: interesul nostru legitim, și al autorului, de a nu-i pierde munca (art. 6 alin. (1) lit. (f) din GDPR); te poți opune oricând. Temei legal: păstrăm datele personale doar cât e nevoie de ele (art. 5 alin. (1) lit. (e) din GDPR).
+Ștergerea conturilor pe care nu le folosește nimeni. Mai păstrăm și ultima zi în care te-ai conectat sau ai folosit aplicația, înlocuită de fiecare dată. Cât timp nimeni nu folosește un cont, îți trimitem un e-mail de reamintire o dată pe an și la fiecare 3 luni în al cincilea an. Dacă nimeni nu îl folosește timp de 5 ani, îți scriem că se închide în 30 de zile. În ziua în care se închide îți trimitem un link pentru descărcarea unei copii a datelor, care funcționează 14 zile după ce te conectezi; apoi contul este șters, cu tot ce e în el, la fel ca atunci când îl ștergi tu. Dacă te conectezi și folosești site-ul oricând până atunci, contul rămâne; doar descărcarea copiei nu îl păstrează. Arhiva de povești. Când un cont nefolosit este șters, păstrăm poveștile, capitolele și Atlasul lor (nu și imaginile) într-o arhivă privată încă 5 ani, ca autorul să le poată primi înapoi. Împreună cu ele păstrăm ce ne ajută să recunoaștem autorul: o formă amestecată a adresei de email (un hash, niciodată adresa însăși), data nașterii, pseudonimul și numele de utilizator. Nimeni nu citește arhiva, nici echipa noastră. Un cont nou cu aceeași adresă de email confirmată primește poveștile înapoi dacă spune data nașterii și pseudonimul, numele de utilizator sau titlul unei povești; trei încercări greșite blochează formularul o zi. Arhiva este ștearsă după 5 ani, când poveștile sunt aduse înapoi, când ne ceri să o ștergem sau dacă firma își încetează activitatea. Nimic nu se arhivează când îți ștergi singur contul. Temei legal pentru arhivă: interesul nostru legitim, și al autorului, de a nu-i pierde munca (art. 6 alin. (1) lit. (f) din GDPR); te poți opune oricând. Temei legal: păstrăm datele personale doar cât e nevoie de ele (art. 5 alin. (1) lit. (e) din GDPR).
 
 Sugestii din lectură. Când termini o poveste, ea poate conta, ca total fără nume, pentru „Povești asemănătoare”: povești pe care le-au terminat 5 sau mai mulți dintre aceiași cititori. Descoperă îți arată apoi „Pentru că ai citit” din poveștile pe care le-ai terminat. Este pornită pentru adulți și oprită pentru cei sub 18 ani, iar o poți opri sau porni din Setări › Confidențialitate. Temei legal: interesul nostru legitim și alegerea ta pentru membrii sub 18 ani.
 
@@ -129,7 +134,7 @@ Acolo unde ne bazăm pe interesul legitim, te poți opune, cum explicăm în „
 
 Retragerea acordului. Acolo unde ne bazăm pe acordul tău (doar pentru extra opționale), îl poți retrage oricând scriind la [emailul pentru confidențialitate] sau prin Contactează-ne. Retragerea nu face ilegal ce am făcut înainte. Ca să nu-ți mai folosim datele pentru administrarea contului, șterge-ți contul.
 
-Sub 16 ani. În România poți fi de acord singur cu folosirea datelor tale de la 16 ani. Sub această vârstă trebuie să fie de acord și un părinte sau tutore. Îi trimitem un link pe email; până când este de acord, contul tău poate doar să citească. Un părinte sau tutore își poate retrage acordul oricând. Contul tău poate atunci doar să citească și vă spunem amândurora ce urmează.
+Sub vârsta de acord din țara ta. Locul în care trăiești stabilește vârsta de la care poți fi de acord singur cu folosirea datelor tale: 16 ani în România și vârstele din „Vârste pe țări” în alte țări. Sub această vârstă trebuie să fie de acord și un părinte sau tutore. Îi trimitem un link pe email; până când este de acord, contul tău poate doar să citească. Un părinte sau tutore își poate retrage oricând acordul. Atunci contul tău poate doar să citească și vă spunem amândurora ce urmează.
 
 Protecții pentru cei sub 18 ani. Dacă ai sub 18 ani, setările tale pornesc de la cele mai private alegeri. Adulții nu pot trimite niciodată mesaje cuiva sub 16 ani. Dacă ai 16 sau 17 ani, mesajele de la adulți sunt oprite dacă nu le pornești tu și doar tu poți face asta. Nimic de pe ghemotoc nu îi spune unui adult câți ani ai. Nu primești emailuri de marketing, iar notificările au ore de liniște.
 
@@ -151,9 +156,9 @@ Ce nu facem niciodată. Nu îți vindem datele. Nu le folosim ca să alegem recl
 
 **Text complet**
 
-Alți oameni de pe ghemotoc. Ce publici apare sub pseudonimul sau numele tău de utilizator pentru cititorii pe care îi permit setările și clasificările tale. Oamenii cărora le trimiți mesaje îți văd mesajele. Membrii spațiilor și ai claselor văd ce postezi în acel spațiu, iar profesorul tău vede ce împarți cu clasa. Scriitorii își văd cititorii doar ca totaluri; sub cinci cititori văd „mai puțin de 5”. Nimeni altcineva nu îți vede adresa de email, vârsta, anul nașterii sau rezultatul verificării vârstei.
+Alți oameni de pe ghemotoc. Ce publici apare sub pseudonimul sau numele tău de utilizator pentru cititorii pe care îi permit setările și clasificările tale. Oamenii cărora le trimiți mesaje îți văd mesajele. Membrii spațiilor și ai claselor văd ce postezi în acel spațiu, iar profesorul tău vede ce împarți cu clasa. Scriitorii își văd cititorii doar ca totaluri; sub cinci cititori văd „mai puțin de 5”. Nimeni altcineva nu îți vede adresa de email, vârsta, data nașterii sau rezultatul verificării vârstei.
 
-Echipa noastră. Doar cei din echipă care au nevoie pentru munca lor, iar fiecare consultare este înregistrată. Citesc mesajele private doar când mesajele fac parte dintr-o raportare sau când legea o cere. În timpul unei verificări manuale a vârstei, persoana din echipă care se ocupă de ea îți vede anul nașterii.
+Echipa noastră. Doar cei din echipă care au nevoie pentru munca lor, iar fiecare consultare este înregistrată. Citesc mesajele private doar când mesajele fac parte dintr-o raportare sau când legea o cere. În timpul unei verificări a vârstei făcute de un om, persoana din echipă care se ocupă de ea îți vede data nașterii și dovada vârstei pe care o trimiți. Nimeni altcineva din echipă nu o vede, iar fiecare consultare este înregistrată.
 
 Companiile care lucrează pentru noi. Aceste companii folosesc datele doar după instrucțiunile noastre, cu un contract care le protejează (un acord de prelucrare a datelor):
 
@@ -163,11 +168,13 @@ Companiile care lucrează pentru noi. Aceste companii folosesc datele doar după
 - Cloudflare (găzduirea site-ului, prin Cloudflare Pages), o companie americană acoperită de Cadrul UE-SUA privind protecția datelor (Data Privacy Framework).
 - Brevo (trimiterea emailurilor noastre), în UE.
 
+- Cloudflare Workers AI (căutarea inteligentă). Când cauți, Cloudflare transformă cuvintele căutate, precum și titlurile, descrierile și etichetele publice ale poveștilor, în numere, ca să găsim povești care înseamnă același lucru chiar și când cuvintele diferă sau sunt scrise greșit. Le prelucrează doar pentru noi, nu păstrează nimic și nu se antrenează niciodată pe ele. Nu trimitem niciodată textul capitolelor, mesaje private sau ceva despre tine. Cloudflare este acoperită de Cadrul UE–SUA privind protecția datelor.
+
 Servicii pe care alegi să le folosești. Când te conectezi cu Google, Apple sau Microsoft ori apeși play pe muzică sau un videoclip de pe Spotify, Apple Music, YouTube, Vimeo sau Loom, acea companie primește date după propriile ei reguli de confidențialitate. Nimic nu se încarcă de la aceste servicii până nu alegi să le folosești.
 
 Școli. Dacă ești într-un spațiu de clasă, școala primește informațiile de care se ocupă profesorul pentru clasă, cum ar fi notele și observațiile.
 
-Părintele sau tutorele tău. Dacă ai sub 16 ani, primește cererea de acord și poate cere datele tale în numele tău.
+Părintele sau tutorele tău. Dacă ai sub vârsta de acord din țara ta, primește cererea de acord și poate cere datele tale în numele tău.
 
 Autorități. Împărtășim date cu poliția, procurorii, instanțele, Post- och telestyrelsen (PTS), IMY sau alte autorități doar când legea o cere sau când viața ori siguranța cuiva este în pericol.
 
@@ -247,6 +254,7 @@ Cereri și suport
 Extra, dacă vrei
 
 - Dovada pentru insigna de Profesor: ștearsă imediat ce am verificat-o. Păstrăm doar cum ai cerut, decizia noastră, data și cine a decis.
+- Dovada vârstei: ștearsă imediat ce am decis, în cel mult 30 de zile. Păstrăm doar rezultatul, data și cine a decis.
 - Certificatele: șterse când îți este șters contul. Codul certificatului arată atunci „nu mai este disponibil”.
 
 Evidențe pe care legea ne obligă să le păstrăm
@@ -276,7 +284,7 @@ Ai aceste drepturi asupra datelor tale. Folosirea lor este gratuită.
 
 Cum ceri. Folosește Setări, Contactează-ne sau [emailul pentru confidențialitate]. Răspundem în cel mult o lună. Dacă o cerere este complicată, s-ar putea să avem nevoie de încă până la două luni și îți spunem în prima lună. Dacă nu ceri din contul tău conectat, verificăm mai întâi că ești cine spui că ești, printr-un link trimis la adresa de email a contului tău sau cerându-ți să te conectezi. Nu îți trimitem niciodată datele la altă adresă.
 
-Dacă ai între 13 și 15 ani. Îți poți descărca singur datele din propriul cont. Un părinte sau tutore le poate cere și el în numele tău; îl verificăm mai întâi față de înregistrarea acordului.
+Dacă ai sub vârsta de acord din țara ta. Îți poți descărca singur datele din propriul cont. Un părinte sau tutore le poate cere și el în numele tău; îl verificăm mai întâi față de înregistrarea acordului.
 
 Plângeri. Dacă crezi că am greșit ceva, te rugăm să ne spui mai întâi nouă. Poți face oricând o plângere la Integritetsskyddsmyndigheten (IMY), autoritatea suedeză pentru protecția datelor (imy.se), sau la autoritatea din țara în care locuiești ori lucrezi, de exemplu ANSPDCP în România (dataprotection.ro).
 

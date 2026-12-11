@@ -703,7 +703,7 @@ Removing one passage instead of the whole story is also in line with DSA art. 14
 - **Legal basis decided (16 Oct 2026, late evening, Q15): consent.** Under-16s need a parent's or guardian's consent (GDPR Art 8), so S1-E2-03 is on from launch. Consent must be as easy to withdraw as to give (Art 7(3)); what happens to an account when consent is withdrawn is on the lawyer's list (section 6).
 - **Rights built in:** export (Art 15 and 20), deletion in the app and on the web (Art 17 and app store rules), correction in settings (Art 16), objection where relevant (Art 21).
 - **Retention schedule** in `docs/retention.md`, enforced by `pg_cron` jobs. IP addresses are scrambled and kept 30 days (decided 16 Oct 2026, late evening, Q48).
-- **Real names on class certificates (decided 17 Oct 2026, 12:44):** the one place a legal name is stored. A student may print their real name with the school name on a class certificate; the name is stored only with that certificate and deleted 30 days after the class is archived, and the teacher is told in the app and by email to keep their own copies before then. Every other certificate uses the pen name (S1-E8-12, S1-E13-04).
+- **Names on class certificates (Robert, 11 Dec 2026; replaces 17 Oct 2026, 12:44):** no legal name is stored. Pupils' certificates show the pen name (which may be a real name if the pupil chooses) or the username. Only the teacher can export class certificates with real names, typed in at export and never stored (S1-E8-12, S1-E13-04).
 - **Staff access** on a need-to-know basis; interns and part-time moderators sign confidentiality terms before getting access (Q47).
 
 ### 1.11 Environments

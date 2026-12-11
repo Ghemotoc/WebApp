@@ -126,3 +126,24 @@ Points for the review that came up while putting the drafts in the Legal centre.
 ### Found while building SEARCH-2d: search by meaning (11 Dec 2026)
 
 - **Cloudflare Workers AI as a new use of a processor.** With the `semantic_search` switch on, two things go to Cloudflare Workers AI (model bge-m3) to be turned into lists of numbers: each published story's title, blurb and genre names, and the words a reader types in search. Nothing else about the reader goes with them (no account, no address of ours), Workers AI keeps neither, and we store the story's numbers only, never the words typed. Please confirm Cloudflare's data processing agreement covers Workers AI, the Privacy notice line that names it (in the Privacy 1.0 draft), whether a search typed by a 13 to 15-year-old needs anything more, and the transfer question already open for Cloudflare Pages. The switch stays off until the Privacy notice line is live.
+
+### Terms and Community guidelines 1.0: full date of birth and best-practice terms (10 Dec 2026)
+
+- **A full date of birth for everyone.** From the DOB-1 release every member gives a full date of birth, self-declared (Robert, 9 Dec 2026), instead of a year of birth. Is that proportionate under GDPR art. 5(1)(c), when a year and month would cover most age rules? The Privacy notice gives age changes on the exact day as the reason.
+- **Self-declared age.** Outside the UK, Australia and Brazil, the date of birth is the only age signal, and under-18s join on it, with the parent or guardian step below the country's consent age (Robert, 10 Dec 2026). Is that enough under DSA art. 28 and the Commission's guidelines on minors (C/2025/5519), including for Adult stories and the Erotica genre?
+- **UK Online Safety Act.** Does written Adult content (Erotica) on a user-to-user service need highly effective age assurance, and does Didit's selfie estimate meet Ofcom's standard? Sign-up from the UK stays closed until Didit is live.
+- **Brazil, Law 15.211/2025 (ECA Digital).** Does it apply to ghemotoc with few Brazilian users, and what age check and parental supervision does it need? Sign-up from Brazil stays closed until Didit is live.
+- **Australia.** Is ghemotoc an "age-restricted social media platform" under the social media minimum age law? This decides whether under-16s there may join at all. Sign-up from Australia stays closed until Didit is live.
+- **Closing an account for a false date of birth.** Terms 1.0 section 2: a member who can't confirm their age within 14 days, or whose date was false, loses the account. Is that fair under Directive 93/13 and Swedish consumer law, and what notice must come first?
+- **Cloudflare Workers AI for smart search.** Please confirm it is a processor that keeps no inputs and doesn't train on them, the transfer basis, and whether search words count as personal data. Smart search stays off until the Privacy notice names it.
+- **Three copyright strikes.** Terms 1.0 section 7: each confirmed breach is a strike for 12 months, and three live strikes close the account. Is that fair under DSA art. 23 and Swedish consumer law?
+
+### Proof of age held by us (11 Dec 2026)
+
+When an age check doesn't match the date of birth, or staff have good reason to think a date of birth is false, the member uploads proof of age (passport, ID card, birth certificate or another official document) through a support ticket; staff check it and the file is deleted at the decision, within 30 days at most (Robert, 11 Dec 2026).
+
+1. Is the contract plus legal obligation (GDPR art. 6(1)(b) and (c); DSA art. 28) the right basis, or is consent needed, given that the documents of 13 to 17-year-olds are involved?
+2. Is 30 days at most an acceptable storage limit (GDPR art. 5(1)(e)), and does a document with a photo count as biometric data under GDPR art. 9 when staff only look at it?
+3. For the UK (Online Safety Act) and Australia, does a manual document check by our staff count as "highly effective" age assurance, or must the fallback also go through a certified provider?
+4. Robert (11 Dec 2026) asks for the whole, unredacted document so staff can spot a fake. Is that proportionate under GDPR art. 5(1)(c) when only the date of birth is needed, given the national ID numbers on such documents (Romanian CNP, Law 190/2018 art. 4; Swedish personnummer) and the 30-day maximum before deletion? Would asking members to cover the ID number only be safer?
+5. Class certificates with real names (Robert, 11 Dec 2026): pupils' certificates show the pen name or username; only the teacher can export them with real names. The teacher types the names in the browser and saves the sheets through the browser's own "Save as PDF"; no name reaches our servers (WEB builder, CERT-1). Please confirm ghemotoc is then neither controller nor processor for those names, and say whether the school agreement should still mention it.
