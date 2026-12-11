@@ -390,6 +390,10 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
   test('a move that renumbers published chapters asks first, by drag or by button', async ({
     browser,
   }) => {
+    // Two drags, two notes and three saves: on a busy CI runner a drag that starts while the last
+    // drop settles is picked up again (dragCard), and the whole test ran past 30 s twice (#823,
+    // shard 4), though it passes on a quieter machine. It gets three times the time, not fewer steps.
+    test.slow();
     const page = await openAs(browser, 'adult_writer', storylineAddress);
     await expect.poll(() => columnTitles(page, 'Act I')).toEqual(['Furtuna']);
     // While held, a dashed gap opens where the card will land; Zorii is the epilogue, so it has
