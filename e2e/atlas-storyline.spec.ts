@@ -197,15 +197,16 @@ async function dragCard(
   whileHeld?: () => Promise<void>,
 ) {
   const cardOf = (title: string) => page.getByTestId('atlas-board-card').filter({ hasText: title });
-  const from = await cardOf(fromTitle).boundingBox();
-  const onto = await cardOf(ontoTitle).boundingBox();
-  if (from === null || onto === null) throw new Error('a card is not on screen');
   const gap = page.getByTestId('atlas-board-gap');
   // dnd-kit works out what the pointer is over on its own frame, after the move, and a drag
   // started while the last drop is still settling does not pick the card up. So the test lets
   // go only once the landing gap shows, as a person would, and picks the card up again when no
-  // gap came: a release with no gap lands nowhere and changes nothing.
+  // gap came: a release with no gap lands nowhere and changes nothing. Each try measures the two
+  // cards again, because a note opening or closing over the board moves them.
   await expect(async () => {
+    const from = await cardOf(fromTitle).boundingBox();
+    const onto = await cardOf(ontoTitle).boundingBox();
+    if (from === null || onto === null) throw new Error('a card is not on screen');
     await page.mouse.move(from.x + 16, from.y + 20);
     await page.mouse.down();
     await page.mouse.move(from.x + 30, from.y + 30, { steps: 4 });
@@ -214,10 +215,21 @@ async function dragCard(
     try {
       await expect(gap).toBeVisible({ timeout: 1500 });
     } catch (noGap) {
+      // Says what the page looked like, so a failure can be traced without a trace file.
+      const state = await page.evaluate(() => ({
+        focused: document.activeElement?.id ?? document.activeElement?.tagName,
+        scrollY: window.scrollY,
+        lifted: document.querySelectorAll('[data-testid="atlas-board-card"][class*="opacity"]')
+          .length,
+      }));
       await page.mouse.up();
-      throw noGap;
+      throw new Error(
+        `no landing gap: from ${JSON.stringify(from)}, onto ${JSON.stringify(onto)}, ` +
+          `page ${JSON.stringify(state)}`,
+        { cause: noGap },
+      );
     }
-  }).toPass();
+  }).toPass({ timeout: 15_000 });
   if (whileHeld !== undefined) await whileHeld();
   await page.mouse.up();
 }
