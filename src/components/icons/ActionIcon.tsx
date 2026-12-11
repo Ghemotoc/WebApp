@@ -179,6 +179,8 @@ const drawings = {
       <path d="M12 7v5l3 2" />
     </>
   ),
+  // A document with a folded corner and two lines (board J08's status note, NEWLOOK-12b).
+  document: <path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5" />,
   // A recent search: a clock with an arrow turning back (board A07, NEWLOOK-4c).
   history: <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2" />,
   // Copy: two squares, one over the other (History's "Copy its text", board D20, NEWLOOK-7b).
