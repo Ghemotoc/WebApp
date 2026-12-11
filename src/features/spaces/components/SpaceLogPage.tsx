@@ -3,17 +3,20 @@
  * its owner, its moderators and our moderation team, newest first, 50 at a time (bundle FORUMS-2,
  * part b; story S1-E8-07 criterion 2: "all space moderator actions are logged and visible to the
  * space owner and platform moderators"). Bundle BOOKS-7 draws it as board F12: the row of the
- * space's pages, a "Who" drop-down and a table, "Show 50 older" under it.
+ * space's pages, a "Who" drop-down and a table, "Show 50 older" under it. NEWLOOK-9b (board F12):
+ * the settings layout's side column (SpaceToolsLayout), the log in one box, "Every action, newest
+ * first".
  *
  * Our moderation team shows as "The moderation team", never by name. Who shows it: the router;
  * "Moderation log" on the space's header and in the row of its pages links here, for the owner and
  * our moderation team. Anyone else is told the log is the owner's; the database checks again
  * (space_log()). What it calls: useSpace → space_page(); useSpaceLog → space_log();
- * SpaceToolsHeader, SpaceLogWhoSelect and SpaceLogTable.
+ * SpaceToolsLayout, SpaceFormCard, SpaceLogWhoSelect and SpaceLogTable.
  */
 import { useState } from 'react';
 import { useParams } from 'react-router';
 
+import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
 
@@ -25,7 +28,8 @@ import { useSpacesTranslation } from '../registerSpacesTranslations';
 import { SpaceLogTable } from './SpaceLogTable';
 import { SpaceLogWhoSelect } from './SpaceLogWhoSelect';
 import { SpaceNotFound } from './SpaceNotFound';
-import { SpaceToolsHeader } from './SpaceToolsHeader';
+import { SpaceFormCard } from './SpaceFormCard';
+import { SpaceToolsLayout } from './SpaceToolsLayout';
 
 /**
  * The log, for the owner and our moderation team.
@@ -54,14 +58,14 @@ function LogList({ space }: { space: Space }) {
         <SpaceLogTable entries={log.entries} space={space} />
       )}
       {log.hasMore && (
-        <button
-          type="button"
-          className="h-11 w-full rounded-full button-glass px-6 type-label font-semibold"
+        <Button
+          variant="secondary"
+          className="self-start"
           disabled={log.isLoadingMore}
           onClick={log.showMore}
         >
           {t('log.showMore')}
-        </button>
+        </Button>
       )}
     </div>
   );
@@ -78,18 +82,24 @@ export function SpaceLogPage() {
   const read = useSpace(spaceSlug);
   const space = read.data;
   return (
-    <PageContainer className="flex flex-col gap-12 pt-8 pb-20">
+    <PageContainer className="flex flex-col gap-6 pt-10 pb-20">
       {read.isError && <Notice tone="error">{t('space.loadFailed')}</Notice>}
       {space === null && <SpaceNotFound />}
       {space !== undefined && space !== null && (
-        <>
-          <SpaceToolsHeader space={space} title={t('log.title')} intro={t('log.intro')} />
+        <SpaceToolsLayout space={space} title={t('log.title')} intro={t('log.intro')}>
           {space.viewer.canReadLog ? (
-            <LogList space={space} />
+            <SpaceFormCard
+              title={t('log.boxTitle')}
+              intro={t('log.boxHint')}
+              headingLevel="h2"
+              headingId="space-log-heading"
+            >
+              <LogList space={space} />
+            </SpaceFormCard>
           ) : (
             <Notice tone="info">{t('log.notAllowed')}</Notice>
           )}
-        </>
+        </SpaceToolsLayout>
       )}
     </PageContainer>
   );

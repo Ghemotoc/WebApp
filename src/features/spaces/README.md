@@ -39,8 +39,9 @@ Each space owns one hidden forum, so its threads reuse the forums feature (`Thre
   `SpaceAddModerator`, `SpacePowerChoices`); `SpaceToolLinks` on the header;
   `SpaceMembersPage.tsx` (`/spaces/:spaceSlug/members`, with `SpaceMemberRow`) and
   `SpaceLogPage.tsx` (`/spaces/:spaceSlug/log`, with `SpaceLogTable`, `SpaceLogLine` and
-  `SpaceLogWhoSelect`). Bundle BOOKS-7 (boards F10 to F12) adds `SpaceToolsHeader` and
-  `SpaceSectionNav` at the top of each page that runs a space, the members page's
+  `SpaceLogWhoSelect`). Bundle BOOKS-7 (boards F10 to F12) adds
+  `SpaceSectionNav` to each page that runs a space (since NEWLOOK-9b in `SpaceToolsLayout`, the
+  settings layout's side column with `SpaceListPreview`), the members page's
   `SpaceMembersList`, `SpaceMemberMore`, `SpaceMemberReasonForm`, `SpaceMemberInviteForm`,
   `hooks/useMemberFacts.ts`, `hooks/useSpaceMemberChanges.ts` and `SpaceBlockedList` (blocks in `api/spaceBlocks.ts`,
   `hooks/useSpaceBlocks.ts`), and `SpaceModeratorInviteNote` on the space's page, where an invited

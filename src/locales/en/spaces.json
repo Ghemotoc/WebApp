@@ -164,7 +164,7 @@
     "bannerHint": "One of the colours, or your own picture. Picture size: 2800 × 400 px (7 to 1). Keep words and the main shapes inside the middle box: cards and phones show only that part.",
     "bannerGuide": "Shows on every screen and on cards",
     "bannerChosen": "Chosen: {{name}}",
-    "editIntro": "Only the owner, a moderator given the settings power and our moderation team can change these.",
+    "editIntro": "The owner, moderators with the settings power and the {{productName}} moderators can change these.",
     "aboutTitle": "About",
     "lead": "Anyone can create a space and becomes its owner.",
     "aboutHint": "Name, description and rules are needed. Everything here can be changed later.",
@@ -330,7 +330,7 @@
   },
   "log": {
     "title": "Moderation log",
-    "intro": "Everything the owner, the moderators and our moderation team have done in this space, newest first. Only the owner and our moderation team can read it.",
+    "intro": "Approvals, removals, hidden posts with the reason, rule changes, pins and powers.",
     "empty": "Nothing has happened yet.",
     "loadFailed": "We couldn’t load the log.",
     "showMore": "Show 50 older",
@@ -397,7 +397,9 @@
     "anyone": "Anyone",
     "who": "Who",
     "when": "When",
-    "what": "What happened"
+    "what": "What happened",
+    "boxTitle": "Every action, newest first",
+    "boxHint": "Only the owner and the {{productName}} moderators see this log."
   },
   "bannerPicture": {
     "title": "Banner picture",
