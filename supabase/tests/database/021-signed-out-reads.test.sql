@@ -217,6 +217,7 @@ select results_eq(
        ('legal_documents', (select count(*) from public.legal_documents)),
        ('manual_age_checks', 0::bigint),
        ('markets', (select count(*) from public.markets)),
+       ('member_hints', 0::bigint),
        ('member_last_active', 0::bigint),
        ('messages', 0::bigint),
        ('moderated_items', 0::bigint),
