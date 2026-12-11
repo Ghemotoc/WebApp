@@ -23,6 +23,7 @@ import { useForumIndex } from '../hooks/useForumIndex';
 import {
   forumRadioChoices,
   forumSearchAddress,
+  forumSearchFromAddress,
   spaceFilterOptions,
 } from '../lib/forumSearchAddress';
 import { useForumsTranslation } from '../registerForumsTranslations';
@@ -178,9 +179,15 @@ export function ForumSearchFilters({ query }: { query: ForumSearchQuery }) {
     label: t(`search.sort.${sort}`),
   }));
 
-  /** Opens the search with one choice changed. */
-  function open(next: ForumSearchQuery) {
-    void navigate(forumSearchAddress(next));
+  /**
+   * Opens the search with one choice changed. The other choices are read from the address as it
+   * is now, not from `query`: React Router renders a new address inside a transition, so a second
+   * choice made quickly after the first (Any forum, then an author) would otherwise be built on
+   * the render before it and bring the first choice back.
+   */
+  function open(change: Partial<ForumSearchQuery>) {
+    const current = forumSearchFromAddress(new URLSearchParams(window.location.search));
+    void navigate(forumSearchAddress({ ...current, ...change }));
   }
 
   return (
@@ -196,13 +203,13 @@ export function ForumSearchFilters({ query }: { query: ForumSearchQuery }) {
         name={`${id}-forum`}
         choices={forumChoices}
         chosen={query.forumSlug ?? ''}
-        onPick={(value) => open({ ...query, forumSlug: value === '' ? null : value })}
+        onPick={(value) => open({ forumSlug: value === '' ? null : value })}
       />
       {/* A new address starts the field afresh from it. */}
       <AuthorFilter
         key={query.authorHandle ?? ''}
         query={query}
-        onApply={(author) => open({ ...query, authorHandle: author })}
+        onApply={(author) => open({ authorHandle: author })}
       />
       <RadioGroup
         legend={t('search.sortLabel')}
@@ -210,7 +217,7 @@ export function ForumSearchFilters({ query }: { query: ForumSearchQuery }) {
         choices={sortChoices}
         chosen={query.sort ?? 'best'}
         onPick={(value) =>
-          open({ ...query, sort: forumSearchSorts.find((sort) => sort === value) ?? 'best' })
+          open({ sort: forumSearchSorts.find((sort) => sort === value) ?? 'best' })
         }
       />
     </section>
