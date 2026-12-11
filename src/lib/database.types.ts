@@ -18815,6 +18815,7 @@ export type Database = {
       };
       refresh_sitemap_rows: { Args: Record<PropertyKey, never>; Returns: number };
       refresh_story_search_document: { Args: { target_story_id: string }; Returns: undefined };
+      refresh_story_search_words: { Args: { target_story_id: string }; Returns: undefined };
       refresh_writer_rank: { Args: { person_id: string }; Returns: undefined };
       register_atlas_picture: { Args: { target_path: string }; Returns: string };
       register_brand_picture: { Args: { target_path: string }; Returns: string };
@@ -20588,6 +20589,7 @@ export type Database = {
         Returns: Json;
       };
       story_family_ids: { Args: { target_story_id: string }; Returns: string[] };
+      story_feeds_search: { Args: { target_story_id: string }; Returns: boolean };
       story_follow_state: { Args: { story_slug: string }; Returns: Json };
       story_follower_count_of: { Args: { target_story_id: string }; Returns: number };
       story_genre_name: {

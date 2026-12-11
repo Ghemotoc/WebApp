@@ -37201,14 +37201,13 @@ begin
   if not public.meaning_worker_key_matches(worker_key) then
     raise exception 'Not allowed.' using errcode = 'insufficient_privilege';
   end if;
-  -- Step 2: a story deleted or removed by moderators loses its vector at once.
+  -- Step 2: a story gone, unpublished or removed by moderators has no vector (the triggers drop
+  --   it at once; this catches anything older).
   update public.story_search_documents as documents
-  set meaning = null, meaning_stale = false
+  set meaning = null, meaning_stale = true
   where documents.meaning is not null
-    and (not exists (select 1 from public.stories
-                     where stories.id = documents.story_id and stories.deleted_at is null)
-         or public.is_moderated_away('story', documents.story_id));
-  -- Step 3: the stale rows, oldest change first, with their words.
+    and not public.story_feeds_search(documents.story_id);
+  -- Step 3: the stale rows of stories that feed search, oldest change first, with their words.
   select coalesce(jsonb_agg(jsonb_build_object(
            'story_id', due_rows.story_id, 'text', due_rows.words, 'version', md5(due_rows.words))
            order by due_rows.updated_at), '[]'::jsonb)
@@ -37218,11 +37217,11 @@ begin
            public.story_meaning_text(documents.story_id) as words
     from public.story_search_documents as documents
     where documents.meaning_stale
-      and not public.is_moderated_away('story', documents.story_id)
+      and public.story_feeds_search(documents.story_id)
+      and coalesce(btrim(public.story_meaning_text(documents.story_id)), '') <> ''
     order by documents.updated_at
     limit least(greatest(coalesce(batch_size, 20), 1), 50)
-  ) as due_rows
-  where coalesce(btrim(due_rows.words), '') <> '';
+  ) as due_rows;
   return due;
 end;
 $$;
@@ -37231,7 +37230,7 @@ $$;
 ALTER FUNCTION "public"."meaning_worker_claim"("worker_key" "text", "batch_size" integer) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."meaning_worker_claim"("worker_key" "text", "batch_size" integer) IS 'The stories whose meaning vectors are due, with their words, for the meaning worker only (SEARCH-2d).';
+COMMENT ON FUNCTION "public"."meaning_worker_claim"("worker_key" "text", "batch_size" integer) IS 'The stories whose meaning vectors are due, with their words, for the meaning worker only; only stories that feed search (SEARCH-2d, SEARCH-2-QA).';
 
 
 
@@ -47410,7 +47409,6 @@ CREATE OR REPLACE FUNCTION "public"."refresh_story_search_document"("target_stor
     AS $$
 declare
   folded text;
-  new_words text[];
 begin
   -- Step 1: the same text search has always used (story_search_text(), S1-E5-04).
   folded := coalesce(public.story_search_text(target_story_id), '');
@@ -47420,16 +47418,8 @@ begin
   from public.stories where stories.id = target_story_id
   on conflict (story_id) do update
     set search_text = excluded.search_text, document = excluded.document, updated_at = now();
-  -- Step 3 (SEARCH-2a): its words for "Did you mean": old ones out, new ones in (the triggers
-  -- on story_search_words keep the counts).
-  new_words := public.search_words_of(folded);
-  delete from public.story_search_words
-  where story_search_words.story_id = target_story_id and not (story_search_words.word = any (new_words));
-  insert into public.story_search_words (story_id, word)
-  select stories.id, wanted.word
-  from public.stories cross join unnest(new_words) as wanted(word)
-  where stories.id = target_story_id
-  on conflict (story_id, word) do nothing;
+  -- Step 3 (SEARCH-2a, SEARCH-2-QA): its words for "Did you mean", only while it feeds search.
+  perform public.refresh_story_search_words(target_story_id);
 end;
 $$;
 
@@ -47437,7 +47427,52 @@ $$;
 ALTER FUNCTION "public"."refresh_story_search_document"("target_story_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."refresh_story_search_document"("target_story_id" "uuid") IS 'Rebuilds one story''s search row from story_search_text() (QA-2a), with its words (SEARCH-2a) and its language''s word forms (SEARCH-2b).';
+COMMENT ON FUNCTION "public"."refresh_story_search_document"("target_story_id" "uuid") IS 'Rebuilds one story''s search row from story_search_text() (QA-2a), with its words (SEARCH-2a, only while story_feeds_search(), SEARCH-2-QA) and its language''s word forms (SEARCH-2b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."refresh_story_search_words"("target_story_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  new_words text[];
+begin
+  -- Step 1: a story that doesn't feed search has no words in the list and no vector (rules 3
+  --   and 5). Stale, so a vector is made again if it comes back.
+  if not public.story_feeds_search(target_story_id) then
+    delete from public.story_search_words where story_search_words.story_id = target_story_id;
+    update public.story_search_documents
+    set meaning = null, meaning_stale = true
+    where story_search_documents.story_id = target_story_id
+      and (story_search_documents.meaning is not null or not story_search_documents.meaning_stale);
+    return;
+  end if;
+  -- Step 2: its words from the search text already kept: old ones out, new ones in (the triggers
+  --   on story_search_words keep the counts).
+  new_words := public.search_words_of(
+    (select documents.search_text from public.story_search_documents as documents
+     where documents.story_id = target_story_id));
+  delete from public.story_search_words
+  where story_search_words.story_id = target_story_id
+    and not (story_search_words.word = any (coalesce(new_words, '{}')));
+  insert into public.story_search_words (story_id, word)
+  select target_story_id, wanted.word
+  from unnest(coalesce(new_words, '{}')) as wanted(word)
+  on conflict (story_id, word) do nothing;
+  -- Step 3: a story that feeds search again (published, restored) gets a vector made.
+  update public.story_search_documents
+  set meaning_stale = true
+  where story_search_documents.story_id = target_story_id
+    and story_search_documents.meaning is null and not story_search_documents.meaning_stale;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."refresh_story_search_words"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."refresh_story_search_words"("target_story_id" "uuid") IS 'Internal: keeps one story''s "Did you mean" words and meaning vector in step with story_feeds_search() (SEARCH-2-QA).';
 
 
 
@@ -61982,6 +62017,28 @@ COMMENT ON FUNCTION "public"."story_family_ids"("target_story_id" "uuid") IS 'In
 
 
 
+CREATE OR REPLACE FUNCTION "public"."story_feeds_search"("target_story_id" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.stories
+    where stories.id = target_story_id
+      and stories.deleted_at is null
+      and stories.visibility = 'public'
+      and not stories.class_only
+      and not public.is_moderated_away('story', stories.id)
+      and public.story_has_readable_chapter(stories.id));
+$$;
+
+
+ALTER FUNCTION "public"."story_feeds_search"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_feeds_search"("target_story_id" "uuid") IS 'Internal: true while a story is published, public and not hidden or removed by staff, so its words may feed search (SEARCH-2-QA, safety rules 3 and 5).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."story_follow_state"("story_slug" "text") RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -63455,6 +63512,83 @@ ALTER FUNCTION "public"."story_search_vector"("folded" "text", "language_code" "
 
 
 COMMENT ON FUNCTION "public"."story_search_vector"("folded" "text", "language_code" "text") IS 'Internal: a story''s words in Romanian, English, plain and its own language''s word forms (SEARCH-2b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."story_search_words_from_chapter"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if tg_op in ('INSERT', 'UPDATE') then
+    perform public.refresh_story_search_words(new.story_id);
+  end if;
+  if tg_op = 'DELETE' or (tg_op = 'UPDATE' and old.story_id is distinct from new.story_id) then
+    perform public.refresh_story_search_words(old.story_id);
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."story_search_words_from_chapter"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_search_words_from_chapter"() IS 'Internal: refreshes a story''s search words when a chapter''s state changes (SEARCH-2-QA).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."story_search_words_from_moderation"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  changed public.moderated_items;
+  affected_story_id uuid;
+begin
+  -- Step 1: the row that changed (the old one when it was deleted).
+  if tg_op = 'DELETE' then
+    changed := old;
+  else
+    changed := new;
+  end if;
+  -- Step 2: the story it belongs to; other kinds of item don't touch search.
+  if changed.item_type = 'story' then
+    affected_story_id := changed.item_id;
+  elsif changed.item_type = 'chapter' then
+    select chapters.story_id into affected_story_id
+    from public.chapters where chapters.id = changed.item_id;
+  end if;
+  if affected_story_id is not null then
+    perform public.refresh_story_search_words(affected_story_id);
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."story_search_words_from_moderation"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_search_words_from_moderation"() IS 'Internal: refreshes a story''s search words when staff hide, remove or restore it or one of its chapters (SEARCH-2-QA).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."story_search_words_from_story_state"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.refresh_story_search_words(new.id);
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."story_search_words_from_story_state"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."story_search_words_from_story_state"() IS 'Internal: refreshes a story''s search words when it is deleted, made private or shared with a class only (SEARCH-2-QA).';
 
 
 
@@ -77550,6 +77684,18 @@ CREATE OR REPLACE TRIGGER "story_search_words_count" AFTER INSERT OR DELETE ON "
 
 
 
+CREATE OR REPLACE TRIGGER "story_search_words_on_chapter_change" AFTER INSERT OR DELETE OR UPDATE OF "status", "deleted_at", "story_id", "translation_of_chapter_id" ON "public"."chapters" FOR EACH ROW EXECUTE FUNCTION "public"."story_search_words_from_chapter"();
+
+
+
+CREATE OR REPLACE TRIGGER "story_search_words_on_moderation" AFTER INSERT OR DELETE OR UPDATE OF "restored_at", "state" ON "public"."moderated_items" FOR EACH ROW EXECUTE FUNCTION "public"."story_search_words_from_moderation"();
+
+
+
+CREATE OR REPLACE TRIGGER "story_search_words_on_story_state_change" AFTER UPDATE OF "deleted_at", "visibility", "class_only" ON "public"."stories" FOR EACH ROW WHEN ((("old"."deleted_at" IS DISTINCT FROM "new"."deleted_at") OR ("old"."visibility" IS DISTINCT FROM "new"."visibility") OR ("old"."class_only" IS DISTINCT FROM "new"."class_only"))) EXECUTE FUNCTION "public"."story_search_words_from_story_state"();
+
+
+
 CREATE OR REPLACE TRIGGER "story_series_item_uses_refuse_user_id_change" BEFORE UPDATE ON "public"."story_series_item_uses" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('user_id');
 
 
@@ -88612,6 +88758,10 @@ REVOKE ALL ON FUNCTION "public"."refresh_story_search_document"("target_story_id
 
 
 
+REVOKE ALL ON FUNCTION "public"."refresh_story_search_words"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."refresh_writer_rank"("person_id" "uuid") FROM PUBLIC;
 
 
@@ -90462,6 +90612,10 @@ REVOKE ALL ON FUNCTION "public"."story_family_ids"("target_story_id" "uuid") FRO
 
 
 
+REVOKE ALL ON FUNCTION "public"."story_feeds_search"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
 GRANT ALL ON FUNCTION "public"."story_follow_state"("story_slug" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."story_follow_state"("story_slug" "text") TO "authenticated";
 
@@ -90691,6 +90845,18 @@ REVOKE ALL ON FUNCTION "public"."story_search_texts"("target_story_id" "uuid") F
 
 
 REVOKE ALL ON FUNCTION "public"."story_search_vector"("folded" "text", "language_code" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_search_words_from_chapter"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_search_words_from_moderation"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."story_search_words_from_story_state"() FROM PUBLIC;
 
 
 
