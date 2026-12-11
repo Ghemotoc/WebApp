@@ -10,8 +10,13 @@
  * rows (DoD: lists of labels and values have a 1 px line between rows).
  */
 
-/** The box round the table. Add `hidden lg:block` or the like where a page swaps in cards. */
-export const staffTableBox = 'overflow-hidden rounded-card border border-border bg-paper';
+/**
+ * The box round the table. Add `hidden lg:block` or the like where a page swaps in cards.
+ * It scrolls sideways when a wide table meets a narrow box (the story list's ten columns at
+ * 1440 px, Mac run BE), so no column is cut off out of reach; the links and buttons inside let
+ * the keyboard scroll it, and the corners still clip the rows.
+ */
+export const staffTableBox = 'overflow-x-auto rounded-card border border-border bg-paper';
 
 /** The table itself. */
 export const staffTable = 'w-full border-collapse type-body text-ink';
@@ -31,3 +36,10 @@ export const staffTableRow = `${staffTableRowLine} align-top`;
 
 /** A body cell. */
 export const staffTableCell = 'px-4 py-3';
+
+/** A column name in a table with many columns (the story list): 12 px each side instead of 16. */
+export const staffTableHeadingTight =
+  'px-3 py-3 text-left type-meta font-semibold whitespace-nowrap text-ink-muted';
+
+/** A body cell in a table with many columns. */
+export const staffTableCellTight = 'px-3 py-3';
