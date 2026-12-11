@@ -29,6 +29,7 @@
     "bundle:check": "tsx scripts/check-bundle-size.ts",
     "third-party:check": "tsx scripts/check-third-party.ts",
     "issues:sync": "tsx scripts/sync-story-issues.ts",
+    "indexnow:submit": "tsx scripts/indexnow-submit.ts",
     "emails:build": "tsx scripts/build-auth-email-templates.ts",
     "demo:build": "tsx scripts/build-demo-content.ts",
     "demo:compare-parts": "tsx scripts/compare-demo-parts.ts",

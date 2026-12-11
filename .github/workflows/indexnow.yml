@@ -1,0 +1,45 @@
+# Tells Bing and the other IndexNow search engines about the site's addresses (bundle INDEXNOW-1;
+# Robert, 11 Dec 2026). Google doesn't use IndexNow; it keeps reading the sitemap.
+#
+# Who starts it: every morning at 06:15 UTC, sending the addresses changed in the last two days;
+# or a person, from the Actions tab > "IndexNow" > "Run workflow", with "Send every address" ticked
+# for a full run (about 50,000 addresses, in batches of 10,000).
+# What it runs: scripts/indexnow-submit.ts, which reads the live sitemap and checks the live
+# /indexnow-key.txt before it sends anything. It reads no database and needs no secret.
+name: IndexNow
+
+on:
+  schedule:
+    - cron: '15 6 * * *'
+  workflow_dispatch:
+    inputs:
+      send_all:
+        description: 'Send every address in the sitemap'
+        type: boolean
+        default: false
+      dry_run:
+        description: "Only count, don't send"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    name: Send addresses to IndexNow
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run indexnow:submit
+        env:
+          # The site's origin, when it isn't https:// plus the brand's site domain (src/config/brand.ts).
+          SITE_ORIGIN: ${{ vars.SITE_ORIGIN }}
+          INDEXNOW_ALL: ${{ inputs.send_all }}
+          DRY_RUN: ${{ inputs.dry_run }}

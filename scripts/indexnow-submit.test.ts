@@ -1,0 +1,73 @@
+/**
+ * Tests for the IndexNow submission (bundle INDEXNOW-1): it sends exactly the sitemap's
+ * addresses, only the recently changed ones on a daily run, in batches IndexNow accepts.
+ */
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+import { describe, expect, it } from 'vitest';
+
+import {
+  BATCH_SIZE,
+  addressesIn,
+  addressesToSend,
+  batchesOf,
+  twoDaysBefore,
+} from './indexnow-submit';
+
+const sitemap = `<?xml version="1.0"?><urlset>
+<url><loc>https://example.test/discover</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://example.test/s/old?a=1&amp;b=2</loc><lastmod>2026-11-01</lastmod></url>
+<url><loc>https://example.test/ro/ro/help</loc></url>
+</urlset>`;
+
+describe('addressesIn', () => {
+  it('reads each address with its day, unescaping "&amp;"', () => {
+    expect(addressesIn(sitemap)).toEqual([
+      { url: 'https://example.test/discover', changedOn: '2026-12-11' },
+      { url: 'https://example.test/s/old?a=1&b=2', changedOn: '2026-11-01' },
+      { url: 'https://example.test/ro/ro/help', changedOn: null },
+    ]);
+  });
+
+  it('reads the files of a sitemap index', () => {
+    const index =
+      '<sitemapindex><sitemap><loc>https://example.test/sitemaps/1.xml</loc></sitemap></sitemapindex>';
+    expect(addressesIn(index)).toEqual([
+      { url: 'https://example.test/sitemaps/1.xml', changedOn: null },
+    ]);
+  });
+});
+
+describe('addressesToSend', () => {
+  it('sends every address on a full run', () => {
+    expect(addressesToSend(addressesIn(sitemap), null)).toHaveLength(3);
+  });
+
+  it('sends only addresses changed on or after the day on a daily run', () => {
+    expect(addressesToSend(addressesIn(sitemap), '2026-12-09')).toEqual([
+      'https://example.test/discover',
+    ]);
+  });
+});
+
+describe('batchesOf', () => {
+  it('never puts more than 10,000 addresses in one batch', () => {
+    const urls = Array.from(
+      { length: BATCH_SIZE * 2 + 5 },
+      (_, index) => `https://example.test/${index}`,
+    );
+    expect(batchesOf(urls).map((batch) => batch.length)).toEqual([BATCH_SIZE, BATCH_SIZE, 5]);
+  });
+});
+
+describe('the key and the default day', () => {
+  it('keeps a key IndexNow accepts in public/indexnow-key.txt', () => {
+    const keyPath = fileURLToPath(new URL('../public/indexnow-key.txt', import.meta.url));
+    expect(readFileSync(keyPath, 'utf8').trim()).toMatch(/^[a-zA-Z0-9-]{8,128}$/);
+  });
+
+  it('starts a daily run two days back', () => {
+    expect(twoDaysBefore(new Date('2026-12-11T06:00:00Z'))).toBe('2026-12-09');
+  });
+});
