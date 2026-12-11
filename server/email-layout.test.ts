@@ -54,7 +54,7 @@ describe('the branded email layout', () => {
   it('draws one raspberry button and shows its full link as text under it', () => {
     const html = renderEmailHtml('en', confirmation(), brand);
     const link = 'https://product.test/auth/confirm?token_hash=abc&amp;type=email';
-    expect(html).toContain('background:#BA1650');
+    expect(html).toContain('background:#CA064B');
     expect(html).toContain('color:#FFFFFF;text-decoration:none');
     expect(html.split(`href="${link}"`)).toHaveLength(3);
     expect(html).toContain(`Or paste this link into your browser:<br><a href="${link}"`);
@@ -64,7 +64,7 @@ describe('the branded email layout', () => {
     const html = renderEmailHtml('en', confirmation(), brand);
     expect(html).toContain('max-width:600px');
     expect(html).toContain('background:#FFFFFF;border:1px solid #E6DCEF;border-radius:16px');
-    expect(html).toContain('<body style="margin:0;padding:0;background:#F6F2FA');
+    expect(html).toContain('<body style="margin:0;padding:0;background:#F6F1FB');
   });
 
   it('shows the PNG logo from the site with the product name beside it', () => {
@@ -125,7 +125,7 @@ describe('lines with a link', () => {
       url: 'https://product.test/unsubscribe?key=k',
     });
     expect(html).toBe(
-      '<a href="https://product.test/unsubscribe?key=k" style="color:#BA1650">Stop these emails with one click</a>',
+      '<a href="https://product.test/unsubscribe?key=k" style="color:#CA064B">Stop these emails with one click</a>',
     );
   });
 

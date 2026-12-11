@@ -4,8 +4,8 @@
  *
  * What it draws (the new look's board E01, NEWLOOK-13a, "taken from the agreed Join card"): a
  * 600 px table layout that email apps understand (no flexbox, no grid, every style inline), on the
- * lilac band #F6F2FA: the logo and the product name, one white card (a 1 px #E6DCEF edge, 16 px
- * corners) holding the heading in Literata, the words in Inter, one raspberry button (#BA1650 with
+ * lilac band #F6F1FB: the logo and the product name, one white card (a 1 px #E6DCEF edge, 16 px
+ * corners) holding the heading in Literata, the words in Inter, one raspberry button (#CA064B with
  * white words, 12 px corners) or a code, the full link as text under the button, then the footer
  * under the card (the support address or the unsubscribe lines; no company line since Robert's
  * answer of 27 Nov 2026).
@@ -23,17 +23,17 @@
 
 /** The colours of the new look's boards E01 to E05 (NEWLOOK-13a), day mode only. */
 const colours = {
-  page: '#F6F2FA',
+  page: '#F6F1FB',
   card: '#FFFFFF',
   cardEdge: '#E6DCEF',
   rule: '#E4DCD3',
   codeBox: '#F4F0EC',
-  button: '#BA1650',
+  button: '#CA064B',
   buttonText: '#FFFFFF',
   heading: '#2A0E33',
   body: '#33283A',
   muted: '#5F5266',
-  link: '#BA1650',
+  link: '#CA064B',
 };
 
 /** The font stacks of the boards; email apps without the web fonts fall back to Georgia or Arial. */

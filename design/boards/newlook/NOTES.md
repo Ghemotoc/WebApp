@@ -3690,7 +3690,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - Redrawn from the staff canvas Today board: the removal-order banner, the shift note, one Needs you list across every area, sorted by deadline, and the numbers folded away.
 - In the agreed look: the matte lilac top bar and side menu with the plum Staff strip and Staff tag, the white page, Isabelline boxes, Literata headings and Open the order as the one raspberry button.
 - Dates move to the demo day, Friday 20 November; the manual age check is Didit’s (Robert, 2 Dec); the menu has no Waiting list (deleted 30 Nov).
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - The staff home after signing in with a ghemotoc.tech account. It lists only what the role can act on; view-only staff see no area with personal data.
@@ -3710,7 +3710,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - A picked row takes the lilac fill and is announced as pressed; the staff canvas’s plum bar on its left edge goes (no left accent bars).
 - Tabs, buttons and fields take the agreed 12 px corners and plum selected state; Claim (or Open the case) is the one raspberry button.
 - Robert is the one signed in, so his cases say You; the copied-work case is now “Glass Harbour”, so it isn’t confused with The Salt Mine Choir.
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - Most urgent first: the removal order (1 hour), then Same day, 48 hours and 7 days. A deadline under 8 hours is in the warning colour with a clock.
@@ -3729,7 +3729,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - Redrawn from the staff canvas case (Record page): the reported content and the reporter’s note open, the account, our own records, the reporter, the statement of reasons and the history folded.
 - Sections are Isabelline boxes with 20 px Literata headings and a chevron; What you can do stays beside them, with Decide as the one raspberry button.
 - Dates move to the demo week (reported Thursday 19 November, 22:14; claimed Friday 08:41). The statement of reasons drops “your” (interface copy has no possessives).
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - Opened from the queue or from Today. Everything a moderator needs to decide is open; the rest folds. In Play each heading opens and closes its section.
@@ -3748,7 +3748,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - Reset pen name becomes Change details…: staff may change a member’s username, pen name, bio, picture, country and language, each with a reason, an audit-log row and a notice to the member (Robert, 28 Nov).
 - The age check line names Didit (Robert, 2 Dec); the plan line follows the free Pro for everyone who joins by 31 December (Robert, 2 Dec).
 - Ban… is the one danger button, outlined in the warning colour; Open the case is the one raspberry button.
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - Opened from Users, a case or Find. The user ID shows shortened with Copy; it never appears on the member site.
@@ -3767,7 +3767,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - Newest first now really is newest first (the staff canvas listed the oldest first under that label).
 - Status words for sanctions (Suspended, Restricted) are in the warning colour with an icon; Open the account is the one raspberry button.
 - Ages show as age groups only: 18 or over, or Waiting for a check while Didit hasn’t decided.
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - Who can open it follows the roles table: owners, admins and moderators act, support only views, and view-only staff never see it (personal data). Every view of the list is logged and there is no export.
@@ -3785,7 +3785,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - The preview shows today’s agreed home page hero (Read and write stories with readers who care., Join free and Start reading) instead of the old invite-only words; the draft changes one thing, 1,084 classics to 1,120.
 - Languages are the five launch languages: English (main), Română, Svenska, Dansk and Norsk bokmål, each with how complete it is.
 - The preview follows the frame: by day in the day frame, at night in the night frame, with By day and At night to switch it.
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - English is the main language. A translation shows to visitors only once every text the English page has is filled; until then they read the English page (LOCALISE-2).
@@ -3804,7 +3804,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - Who can join follows the decisions since 27 Nov: Open sign-up replaces Invite only, the Waiting list switch goes, Adults only says it switches off once Didit is live, and Pro for early members holds the 31 December offer.
 - Ads and sponsors becomes Ads (off until AdSense approves; non-personalised only) and Payments is new (off until the company exists).
 - The unsaved change is marked “Not saved” in words on its row; the save bar asks for the reason before Save, the one raspberry button.
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - Only admins and the owner change settings. Each change applies within a minute of Save and goes in the audit log with the reason and the before and after values.
@@ -3821,7 +3821,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - Redrawn from the staff canvas Find: the box over the dimmed page, the scope buttons, results grouped by kind with the first one picked, and the keys along the foot.
 - Results all match what was typed (night): the account, its two cases, the story under the removal order and a support ticket; the staff canvas mixed in pages that didn’t match.
 - The picked result takes the lilac fill and shows Enter; the scopes are the agreed segmented buttons.
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - Ctrl K, or the Find field in the bar, opens it from any staff page; Esc closes it and puts the focus back.
@@ -3838,7 +3838,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - Ratings are the new three, Everyone, Young Adult and Adult (Robert, 3 Dec), and the category column shows the category and the genre (Fiction · Mystery).
 - The staff canvas said “Filter: with open reports” over stories with none; it now sorts by open reports, then the latest update.
 - Open reports are in the warning colour with a flag, so they don’t rely on colour alone.
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - Fold the menu at the foot of the side menu; the rail remembers it. The open page’s group has the plum fill; hover or focus names each icon.
@@ -3855,7 +3855,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - Authors and reviewers are named by their staff usernames (robert_ghemotoc, ana_ghemotoc; Robert, 1 Dec) instead of [author] and [reviewer].
 - The guides match the member Guides pages: the published ones are live there, and the ones still in review (Point of view, Writing a good blurb) aren’t.
 - Due for review is empty on the demo day, since the first guides went live in November; the canvas showed one due a year early.
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - Content editors write and review guides; only admins and the owner publish them (GUIDES-1). Nobody reviews their own guide.
@@ -3873,7 +3873,7 @@ Handover doc: https://claude.ai/artifact/Gdg2wzYfxJ1TVhZbastvwJ
 - The guide in review is Point of view by ana_ghemotoc, reviewed by robert_ghemotoc; its classic example is Ion by Liviu Rebreanu from the library.
 - Approve is the one raspberry button for the reviewer; Publish is quiet until the guide is approved.
 - The preview follows the frame (by day or at night), with By day and At night to switch it; the Try it box takes the agreed yellow card.
-- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7B3A91 for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
+- At night the page takes the agreed night colours (#0E0E10 page, #141416 bar and menu, #18181B boxes, plum-violet #7F319A for the open page); warnings turn amber (#FFC98A on #2A2118), as the staff canvas set, so they never look like the raspberry button.
 
 **What it does**
 - Content editors write and review; only admins and the owner publish (GUIDES-1). Nobody approves their own guide; sending a guide back needs a note.

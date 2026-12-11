@@ -57,7 +57,7 @@ describe('cover designs', () => {
       'lilac',
       'pink',
     ]);
-    expect(newLookCoverPalette.raspberry).toBe('#BA1650');
+    expect(newLookCoverPalette.raspberry).toBe('#CA064B');
     expect(newLookCoverPalette.ink).toBe('#2A0E33');
     expect(newLookCoverPalette.pink).toBe('#FFD3F0');
     expect(classicCoverColourKeys).toEqual(writerColourKeys);

@@ -4,7 +4,7 @@
  * it guards that the glass is gone and the new look's buttons stay as drawn.
  *
  * It reads the two style files as text and checks the rules a later change could quietly drop:
- * the main look's raspberry main button #BA1650 with white words and its pressed #8F0F3D, a hover
+ * the main look's raspberry main button #CA064B with white words and its pressed #9C0239, a hover
  * and press colour in every look, the quiet button white with the control edge, nothing blurred
  * anywhere (the nav bars lost their frosting in the new look), the coloured bands flat, and the
  * staff area kept flat. Colour contrast itself is tested in token-contrast.test.ts.
@@ -45,17 +45,17 @@ function blockAfter(css: string, selectorStart: string): string {
 describe('the main website glass on this app (GLASS-2)', () => {
   it("gives the main look's main button one flat raspberry and pure white words", () => {
     const mainLook = blockAfter(tokensCss, ':root,');
-    // The new look (NEWLOOK-1a, Rules › Colours): raspberry #BA1650, pressed #8F0F3D; it replaces
+    // The new look (NEWLOOK-1a, Rules › Colours): raspberry #CA064B, pressed #9C0239; it replaces
     // the flat plum #48125D of 20 Nov 2026 (CALM-1).
-    expect(mainLook).toContain('--plum-from: #ba1650;');
-    expect(mainLook).toContain('--plum-to: #ba1650;');
+    expect(mainLook).toContain('--plum-from: #ca064b;');
+    expect(mainLook).toContain('--plum-to: #ca064b;');
     expect(mainLook).toContain('--on-plum: #ffffff;');
-    expect(mainLook).toContain('--plum-hover-from: #8f0f3d;');
+    expect(mainLook).toContain('--plum-hover-from: #9c0239;');
   });
 
   it('keeps the raspberry main button at night, pressed #D0245F', () => {
     const nightLook = blockAfter(tokensCss, "[data-theme='night'] {");
-    expect(nightLook).toContain('--plum-to: #ba1650;');
+    expect(nightLook).toContain('--plum-to: #ca064b;');
     expect(nightLook).toContain('--plum-hover-to: #d0245f;');
   });
 
@@ -105,7 +105,7 @@ describe('the main website glass on this app (GLASS-2)', () => {
     // look keeps --lg-float-bg. The blur reads --nav-blur, which is none in every member set.
     expect(floatingBar).toContain('background-image: var(--nav-bar-bg, var(--lg-float-bg));');
     expect(floatingBar).toContain('backdrop-filter: var(--nav-blur);');
-    expect(tokensCss).toContain('--nav-bar-bg: linear-gradient(#f6f2fa, #f6f2fa);');
+    expect(tokensCss).toContain('--nav-bar-bg: linear-gradient(#f6f1fb, #f6f1fb);');
   });
 
   it('blurs nothing at all: the nav bars lost their frosting in the new look', () => {

@@ -477,9 +477,9 @@
 /*
  * Buttons (bundle G3 COMPONENTS; flattened in CALM-2; the new look, NEWLOOK-1a, Rules ›
  * Components). Three kinds, and one main button on a view:
- * - button-main is the one next step (Publish, Continue, Join free): raspberry #BA1650 with white
+ * - button-main is the one next step (Publish, Continue, Join free): raspberry #CA064B with white
  *   words in every theme, day and night; hover, press and the current page take the pressed
- *   raspberry (--plum-hover-to: #8F0F3D by day, #D0245F at night). No sheen, rim or shadow.
+ *   raspberry (--plum-hover-to: #9C0239 by day, #D0245F at night). No sheen, rim or shadow.
  * - button-glass is the quiet button (Follow, Share, Add to a bookshelf): the white field fill,
  *   the 3:1 control edge and Revolver words; the lilac tint on hover.
  * - The text button lives in buttonStyles.ts ('text' variant): ink, underlined.
@@ -556,7 +556,7 @@
 /*
  * The quiet button in the new look (NEWLOOK-1a, Rules › Components): the white field fill
  * (#141416 at night) with the 3:1 control edge and Revolver words (white at night); the lilac
- * tint on hover. Pressed, it turns Revolver with white words (violet #7B3A91 at night), through
+ * tint on hover. Pressed, it turns Revolver with white words (violet #7F319A at night), through
  * --quiet-pressed-*. The name stays button-glass so every caller takes the new look at once.
  */
 @utility button-glass {
@@ -985,7 +985,7 @@ dialog.box-surface
 }
 
 /*
- * The website top bar (NEWLOOK-2, kit/ag.css `.bar`): one flat strip, the matte lilac #F6F2FA with
+ * The website top bar (NEWLOOK-2, kit/ag.css `.bar`): one flat strip, the matte lilac #F6F1FB with
  * the #E6DCEF line by day and #141416 with the #2A2A2F line at night. No blur and no shadow: nothing
  * is glass in the new look (Robert, 4 Dec 2026).
  */
