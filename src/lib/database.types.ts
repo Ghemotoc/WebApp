@@ -8529,6 +8529,31 @@ export type Database = {
           },
         ];
       };
+      search_counts: {
+        Row: {
+          counted_on: string;
+          result_size: string;
+          searches: number;
+          with_correction: number;
+          with_filters: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          counted_on: string;
+          result_size: string;
+          searches?: number;
+          with_correction?: number;
+          with_filters?: number;
+        };
+        Update: {
+          counted_on?: string;
+          result_size?: string;
+          searches?: number;
+          with_correction?: number;
+          with_filters?: number;
+        };
+        Relationships: [];
+      };
       search_words: {
         Row: {
           created_at: string;
@@ -13689,6 +13714,7 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      admin_search_measures: { Args: { week_count?: number }; Returns: Json };
       admin_search_pages: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -15822,6 +15848,10 @@ export type Database = {
       copy_moderation: { Args: { new_item_id: string; old_item_id: string }; Returns: undefined };
       corrected_search_word: { Args: { typed_word: string }; Returns: string };
       count_links: { Args: { body: string }; Returns: number };
+      count_search: {
+        Args: { result_size: string; used_correction: boolean; used_filters: boolean };
+        Returns: undefined;
+      };
       count_words: { Args: { body: string }; Returns: number };
       country_has_ranking: { Args: { country: string }; Returns: boolean };
       counts_for_metrics: { Args: { person_id: string }; Returns: boolean };
@@ -18396,6 +18426,7 @@ export type Database = {
       purge_old_notifications: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_public_notices: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_reading_minutes: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_old_search_counts: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_staff_recent_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_staff_records: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_support_tickets: { Args: Record<PropertyKey, never>; Returns: number };

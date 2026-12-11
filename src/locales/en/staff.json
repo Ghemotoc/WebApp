@@ -1025,6 +1025,22 @@
         "retention_day_7": "Came back after 7 days (%)",
         "retention_day_30": "Came back after 30 days (%)"
       }
+    },
+    "search": {
+      "eyebrow": "Search",
+      "heading": "Searches that found nothing",
+      "intro": "Each search on the Search page counts once, by size only: never the words or who searched. Counted since the smart search went in.",
+      "none": "No searches counted yet",
+      "latest": "{{share}}% of searches this week found nothing ({{nothing}} of {{searches}})",
+      "columns": {
+        "week": "Week of",
+        "searches": "Searches",
+        "foundNothing": "Found nothing",
+        "share": "Share",
+        "correction": "Corrected spelling",
+        "filters": "Filters read from words"
+      },
+      "unreachable": "We couldn’t load the search numbers. Check your connection and try again."
     }
   },
   "classics": {

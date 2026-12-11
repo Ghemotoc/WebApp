@@ -22,6 +22,10 @@ The rule (S1-E15-03): every event the code sends is a row here and a line in `sr
 | `guide_opened` | a writing guide's page opens | `guide`: the guide's address, which staff chose (never who reads it) | `src/features/guides/components/GuidePage.tsx` | GUIDES-6 |
 | `guide_exercise_started` | someone presses a guide's Try it button ("Start a draft", or "Join to try it" for a visitor) | `guide`: the guide's address | `src/features/guides/components/GuideTryIt.tsx` | GUIDES-6 |
 | `guide_signup_started` | a visitor presses Join in the sign-up band at a guide's foot | `guide`: the guide's address | `src/features/guides/components/GuideJoinBand.tsx` | GUIDES-6 |
+| `search_performed` | a search on the Search page finishes (once per search and set of filters) | `result_size`: `none`, `few` (1 to 5) or `many` (6 or more); `used_correction` and `used_filters`: `yes` or `no`; `mode`: `words` or `meaning` (never the words) | `src/features/search/hooks/useSearchMeasure.ts` | SEARCH-2e |
+| `search_filter_removed` | someone takes off a filter the page read from their words | `kind`: which filter (`genre`, `language`, `completion` and the like), never the words | `src/features/search/components/SearchResults.tsx` | SEARCH-2e |
+
+The same three facts as `search_performed` are also counted in our own database (`count_search()`, table `search_counts`), so the staff Metrics page shows the weekly share of searches that found nothing even while analytics is off (SEARCH-2e).
 
 The provider adds the events up by day, so the guide numbers ("Guide readers who join", spec "Guides") are daily totals per guide, never a person's path.
 

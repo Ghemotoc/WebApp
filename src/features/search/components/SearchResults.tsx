@@ -14,8 +14,9 @@
  * close spelling that does, every tab shows the corrected search, with "Showing results for …"
  * and "Search for … instead" (board A08c); when they find stories, "Did you mean …?" sits above
  * them (board A08b). The address keeps the words as typed.
+ * Each finished search is counted once, by size only (SEARCH-2e, useSearchMeasure()).
  * Who uses it: SearchPage. What it calls: useStoryList(), useSearchSuggestion(),
- * useFoundWritersList(), useForumSearch() and useFoundSpaces().
+ * useFoundWritersList(), useForumSearch(), useFoundSpaces() and useSearchMeasure().
  */
 import type { ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
@@ -28,10 +29,12 @@ import { useStoryList } from '@/features/discovery/hooks/useStoryList';
 import { ForumSearchResultRow } from '@/features/forums/components/ForumSearchResultRow';
 import { useForumSearch } from '@/features/forums/hooks/useForumSearch';
 import { useFoundSpaces } from '@/features/spaces/hooks/useSpaces';
+import { trackEvent } from '@/lib/analytics/track';
 
 import { useFoundWritersList } from '../hooks/useSearchGroupList';
 import { useSearchSuggestion } from '../hooks/useSearchSuggestion';
 import { useSearchMeaning } from '../hooks/useSearchMeaning';
+import { useSearchMeasure } from '../hooks/useSearchMeasure';
 import { useSearchUnderstanding } from '../hooks/useSearchUnderstanding';
 import {
   correctionFor,
@@ -281,6 +284,27 @@ function useShownSearch(term: string, params: URLSearchParams): ShownSearch {
 }
 
 /**
+ * Counts the search on screen once its stories are in (SEARCH-2e): the size of the result and
+ * whether a correction, filters read from the words or meaning were used. Never the words.
+ *
+ * @param shown - the search on screen
+ * @param storyCount - how many stories it found, or null while they load
+ */
+function useMeasureShownSearch(shown: ShownSearch, storyCount: number | null) {
+  const usedMeaning = typeof shown.request.queryMeaning === 'string';
+  // The meaning arrives after the words, so it stays out of the key: one search, one count.
+  const searchKey = JSON.stringify({ ...shown.request, queryMeaning: null });
+  useSearchMeasure({
+    searchKey,
+    storyCount,
+    isSettling: shown.isSettling,
+    usedCorrection: shown.correction?.kind === 'replace',
+    usedFilters: shown.applied !== null,
+    usedMeaning,
+  });
+}
+
+/**
  * Renders the tabs and the open one.
  *
  * @param props.term - the search term from the address
@@ -294,6 +318,7 @@ export function SearchResults({ term }: { term: string }) {
   // SEARCH-2c: when every word was a filter, the other tabs still search for the words as typed.
   const peopleTerm = shown.term.trim() === '' ? term : shown.term;
   const lists = useSearchTabs(peopleTerm, shown.request, shown.isReady);
+  useMeasureShownSearch(shown, lists.stories.total);
   const counts: Record<SearchTab, string> = {
     stories: countText(lists.stories.total),
     writers: countText(lists.writers.total),
@@ -307,8 +332,11 @@ export function SearchResults({ term }: { term: string }) {
     const change = { next, shown: shown.request, base: shown.baseRequest, applied: shown.applied };
     setParams(paramsForChange({ ...change, term, tab, isExact, params }), { replace: true });
   };
-  const removeFilter = (kind: UnderstoodKind) =>
+  const removeFilter = (kind: UnderstoodKind) => {
+    // SEARCH-2e: which kind of filter was taken off tells staff where the reading goes wrong.
+    trackEvent('search_filter_removed', { kind });
     setParams(paramsWithoutFilter(params, kind), { replace: true });
+  };
   const chooseTab = (next: SearchTab) => setParams(paramsForTab(params, next), { replace: true });
   return (
     <div className="flex flex-col gap-12">
