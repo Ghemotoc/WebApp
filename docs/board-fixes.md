@@ -693,7 +693,6 @@ The app follows the decision or the DoD rule on the right; the boards still draw
 | J19-DeleteAccountPublic (NEWLOOK-12b) | Step 3 "Log in again to confirm, then choose Delete in 14 days or Delete now"; "Delete account is the last card" | "Type the username to confirm, then choose Delete in 14 days." (J17 asks for the username; logging in again comes first only when the last log-in is old) and "the last box" (the new look's word for a Settings card) |
 | J19-DeleteAccountPublic (NEWLOOK-12b) | Forum posts stay under "Deleted user" | "Deleted account", the name the forums show today, as on J16 |
 | J27-SettingsPlan (NEWLOOK-12a) | "Nothing to pay and no card asked for." | "Nothing to pay." The public copy rule (Robert, 10 Dec 2026) drops card wording; Settings is not public, but the line says the same without it |
-| J29-NotFound (bundle 10) | "Search ghemotoc" (quiet) before "Go to Read" (main) | "Go to Read" first, then Search (DoD, design books item 8: the main button comes first in a row) |
 | J10-Contact (NEWLOOK-12b) | "The username and user ID go with the message, never the year of birth or the age check." | "…never the date of birth…": every member gives the full date since DOB-1 |
 | J10-Contact (NEWLOOK-12b) | Three lines under Other ways | A signed-in member also gets "Report a bug: something not working? Tell us in a minute" while the trial's feedback is on (ABOUT-2), drawn like the others |
 | J10-Contact (NEWLOOK-12b) | The visitor's form shows no email field | A visitor types the address the answer goes to (S1-E14-04); a signed-in member sees the board's line instead |
@@ -720,6 +719,9 @@ The app follows the decision or the DoD rule on the right; the boards still draw
 | J25-Help, A02 (NEWLOOK-12b) | Popular questions drawn with the first one open | Built as drawn (Inter 600, a chevron that turns over, fine lines), closed until opened; the home page's questions use the same list |
 | J26-HelpArticle (NEWLOOK-12b) | Numbered steps in big plum circles | The page body is CMS Markdown: a numbered list draws as a plain numbered list, the same in every help page |
 | J26-HelpArticle (NEWLOOK-12b) | "In this page" always shown | Shown only when the page has section headings; each link jumps to its heading |
+| J28-Unsubscribe (NEWLOOK-12b) | "For lia.writes@example.com: replies, new chapters…" | The kinds of email only: the page works signed out from the key in the link, and never shows the address (CLAUDE.md rule 12; anyone holding the link would see it) |
+| J28-Unsubscribe (NEWLOOK-12b) | Lead "Everything still shows under the bell." | "Everything still shows in the Inbox.": notifications and messages are one Inbox since NEWLOOK-9a (board E11), and the bell is gone |
+| J29-NotFound (NEWLOOK-12b) | Search field with no button | Built as drawn; Enter opens Search with the words typed (Search itself when the field is blank), and the field is named "Search ghemotoc" for screen readers through the brand setting |
 | J08-Legal (bundle 10) | The document's opening summary as plain text | Kept in a tinted box like each section's short version, so the summary and the full sections read apart |
 | J08-Legal (NEWLOOK-12b) | No document title over the parts; only the list's current link names the document | The title stays as a heading for screen readers only, so the page's outline names the document |
 | J08-Legal (NEWLOOK-12b) | The parts start straight after the status note | The document's own "In short" list comes first, as a box like the parts (it is in every legal text) |

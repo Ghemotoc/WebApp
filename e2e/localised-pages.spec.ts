@@ -130,7 +130,7 @@ test.describe('Website pages by country and language (LOCALISE-1)', () => {
     for (const address of ['/fr/en', '/se/ro', '/ro/en/no-such-page']) {
       const page = await openWithChoice(browser, address, 'en');
       await expect(
-        page.getByRole('heading', { level: 1, name: 'We can’t find that page' }),
+        page.getByRole('heading', { level: 2, name: 'This page isn’t here' }),
       ).toBeVisible();
       await page.context().close();
     }

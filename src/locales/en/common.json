@@ -185,10 +185,15 @@
   },
   "notFound": {
     "documentTitle": "Page not found",
-    "heading": "We can’t find that page",
-    "body": "It may have moved, or the story was made private. Try searching, or go back to Read.",
-    "search": "Search {{productName}}",
-    "goDiscover": "Go to Read"
+    "titleLine1": "Lost the",
+    "titleLine2": "thread.",
+    "lead": "The address doesn’t lead anywhere. The rest of {{productName}} is one click away.",
+    "heading": "This page isn’t here",
+    "body": "It may have moved, or the story was made private.",
+    "searchLabel": "Search {{productName}}",
+    "searchPlaceholder": "Search stories, writers and Together",
+    "goDiscover": "Go to Read",
+    "goHome": "Go to Home"
   },
   "errorPage": {
     "documentTitle": "Something went wrong",
