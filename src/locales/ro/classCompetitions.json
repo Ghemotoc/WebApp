@@ -103,7 +103,6 @@
     "datesHint": "Sfârșitul este înainte de închiderea clasei. Orele sunt după ceasul acestui dispozitiv ({{zone}}).",
     "skippedHourNote": "Ora aceasta nu există în ziua aleasă, pentru că ceasul se dă înainte. Va fi {{time}}.",
     "criteriaHeading": "Criterii de notare",
-    "criteriaIntro": "Între 1 și 6 criterii. Elevii văd fiecare criteriu întreg de la început. Total: {{total}} puncte.",
     "criterion": "Criteriul {{number}}",
     "label": "Nume",
     "labelHint": "De exemplu „Limbaj”.",
@@ -149,7 +148,18 @@
     "missingName": "Dă-i concursului un nume.",
     "missingCriterion": "Adaugă un criteriu cu nume și cel puțin un rezultat al învățării.",
     "running": "„{{name}}” e în desfășurare. Se ține un singur concurs odată, iar elevii s-au înscris deja la acesta, deci nu se mai poate schimba.",
-    "seeRunning": "Vezi-l pe pagina clasei"
+    "seeRunning": "Vezi-l pe pagina clasei",
+    "lead": "Stabilește criteriile după care sunt judecați elevii. Doar profesorul vede pagina aceasta.",
+    "detailsTitle": "Detalii",
+    "detailsHint": "Numele pe care îl văd elevii și când se deschid și se închid înscrierile.",
+    "criteriaHint": "Între 1 și 6 criterii. Elevii văd fiecare criteriu întreg de la început.",
+    "previewHint": "Panoul așa cum îl va vedea clasa, actualizat pe măsură ce se scrie.",
+    "soFarTitle": "Criteriile de până acum",
+    "soFarTotal_one": "{{total}} puncte într-un criteriu",
+    "soFarTotal_few": "{{total}} puncte în {{count}} criterii",
+    "soFarTotal_other": "{{total}} de puncte în {{count}} de criterii",
+    "soFarNote": "Totalul se adună pe măsură ce criteriile se schimbă. Într-o clasă se desfășoară un singur concurs o dată.",
+    "lockNote": "Criteriile se pot schimba până se înscrie primul elev; apoi se blochează, ca toți să fie judecați la fel."
   },
   "scoring": {
     "documentTitle": "Rezultate · {{name}}",
