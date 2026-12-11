@@ -11,7 +11,9 @@
  * 4. draws each due card, checks it is a PNG under 600 KB (board P07: WhatsApp's limit) and
  *    uploads it under a new random name (apps keep a link's old card a while);
  * 5. points the cards at their new files (link_card_worker_save()) and deletes the drawings the
- *    database didn't take, because the details changed while they were drawn.
+ *    database didn't take, because the details changed while they were drawn;
+ * 6. when its batch was full, calls the function again for the next one, so batches run one
+ *    after another and never several at once.
  * Never logged: titles, names, file names or keys (CLAUDE.md rule 12); only counts.
  * Who calls it: index.ts in this folder, which the database calls every 2 minutes through pg_net
  * (run_link_card_worker(), job run-link-card-worker). Tested by worker.test.ts with a fake
@@ -29,12 +31,17 @@ export const MAX_CARD_BYTES = 600 * 1024;
 
 /**
  * How many cards one call claims and draws. An Edge Function call has about 2 s of processor time
- * and a card takes up to 300 ms with its fonts and the cat mark; Mac tests hit the limit (546
- * WORKER_LIMIT) with 25 a call and, now and then, with 6, so run_link_card_worker() sends one call
- * for every 4 due cards. A call the limit stops leaves its cards claimed for 5 minutes, then the
- * next run takes them again.
+ * and a card takes up to 300 ms with its fonts and the cat; Mac tests hit the limit (546
+ * WORKER_LIMIT) with 25 a call and, now and then, with 6, and when several calls ran at once. So
+ * the calls run one after another (each one asks for the next, see handleLinkCards), 4 cards each.
+ * A call the limit stops leaves its cards claimed for 5 minutes, then a later run takes them again.
  */
 export const CARDS_A_CALL = 4;
+/**
+ * The cards the first call of a fresh copy of the function draws: loading the fonts and the
+ * drawing library takes processor time of its own, and a cold call of 4 hit the limit (Mac job BS).
+ */
+export const CARDS_FIRST_CALL = 2;
 
 /** One card the database says is due. */
 export interface DueCard {
@@ -56,6 +63,16 @@ export interface WorkerOptions {
   /** A new file name; crypto.randomUUID() in index.ts. */
   newName: () => string;
   fetchFunction?: typeof fetch;
+  /** How many cards this call claims (CARDS_A_CALL, or CARDS_FIRST_CALL in a fresh copy). */
+  batchSize?: number;
+  /**
+   * Runs the drawing after the answer is sent (EdgeRuntime.waitUntil in index.ts), so pg_net's
+   * call never waits on it and never times out. Without it (the tests) the call waits and answers
+   * with the counts.
+   */
+  runLater?: (task: Promise<unknown>) => void;
+  /** Asks the function for the next batch once this one is done (index.ts calls itself). */
+  callNext?: () => Promise<unknown>;
 }
 
 /** How a run went. */
@@ -274,32 +291,66 @@ function isSetUp(options: WorkerOptions): boolean {
 }
 
 /**
- * Answers one call from the database.
+ * Draws one batch: claims the due cards, deletes the files of withdrawn ones, draws and saves the
+ * rest, then asks for the next batch when this one was full (more are likely due). Only one batch
+ * runs at a time, so the function never runs several copies against the processor limit.
  *
- * @param request - the call from run_link_card_worker(), with "Authorization: Bearer <key>"
  * @param options - the worker's options
- * @returns { drawn, undrawable, saved, failed, withdrawn } as JSON; 405 for anything but POST, 503 while a
+ * @param brand - the brand
+ * @returns the counts of this batch
+ */
+async function runOneBatch(options: WorkerOptions, brand: CardBrand): Promise<WorkerResult> {
+  const batchSize = options.batchSize ?? CARDS_A_CALL;
+  // Step 1: the due cards, and the files of withdrawn ones, deleted at once.
+  const claim = (await callDatabase(options, 'link_card_worker_claim', { batch_size: batchSize })) as {
+    due: DueCard[];
+    withdrawn: string[];
+  };
+  await deleteCardFiles(options, claim.withdrawn);
+  // Step 2: draw, keep and point.
+  const counts = await drawDueCards(options, brand, claim.due);
+  // Step 3: a full batch means more may wait, so the next call starts now rather than at the next
+  // two-minute run. A failed hand-over only waits for that run.
+  if (claim.due.length >= batchSize && options.callNext !== undefined) {
+    await options.callNext().catch(() => console.error('link-cards: the next batch could not be asked for'));
+  }
+  return { ...counts, withdrawn: claim.withdrawn.length };
+}
+
+/**
+ * Answers one call from the database (or from the function's own previous batch).
+ *
+ * @param request - the call, with "Authorization: Bearer <key>"
+ * @param options - the worker's options
+ * @returns 202 { started } at once when the drawing runs later (runLater), otherwise
+ *   { drawn, undrawable, saved, failed, withdrawn } as JSON; 405 for anything but POST, 503 while a
  *   key or the brand is not set, 401 for a wrong key, 502 when the database couldn't be reached
  */
 export async function handleLinkCards(request: Request, options: WorkerOptions): Promise<Response> {
   // Step 1: only a POST with the right key, once everything is set up.
   if (request.method !== 'POST') return Response.json({ error: 'post_only' }, { status: 405 });
-  if (!isSetUp(options) || options.brand === null) return Response.json({ error: 'not_set_up' }, { status: 503 });
+  const brand = options.brand;
+  if (!isSetUp(options) || brand === null) return Response.json({ error: 'not_set_up' }, { status: 503 });
   const given = (request.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
   if (!isSameKey(given, options.workerKey ?? '')) return Response.json({ error: 'not_allowed' }, { status: 401 });
+  // Step 2: on the server, answer at once and draw afterwards.
+  if (options.runLater !== undefined) {
+    options.runLater(runOneBatch(options, brand).catch(logDatabaseFailure));
+    return Response.json({ started: true }, { status: 202 });
+  }
   try {
-    // Step 2: the due cards, and the files of withdrawn ones, deleted at once.
-    const claim = (await callDatabase(options, 'link_card_worker_claim', { batch_size: CARDS_A_CALL })) as {
-      due: DueCard[];
-      withdrawn: string[];
-    };
-    await deleteCardFiles(options, claim.withdrawn);
-    // Step 3: draw, keep and point.
-    const counts = await drawDueCards(options, options.brand, claim.due);
-    return Response.json({ ...counts, withdrawn: claim.withdrawn.length });
+    return Response.json(await runOneBatch(options, brand));
   } catch (error) {
-    // Only the status goes to the log: never a title, a name or a key.
-    console.error('link-cards: the database call failed', error instanceof Error ? error.message : 'unknown');
+    logDatabaseFailure(error);
     return Response.json({ error: 'database_failed' }, { status: 502 });
   }
+}
+
+/**
+ * Logs that a batch failed. Only the message goes to the log: never a title, a name or a key.
+ *
+ * @param error - what was thrown
+ */
+function logDatabaseFailure(error: unknown): void {
+  console.error('link-cards: the database call failed', error instanceof Error ? error.message : 'unknown');
 }

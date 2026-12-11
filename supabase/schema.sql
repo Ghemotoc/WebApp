@@ -52637,23 +52637,26 @@ CREATE OR REPLACE FUNCTION "public"."run_link_card_worker"() RETURNS boolean
 declare
   worker_url text;
   worker_key text;
-  due_count integer;
+  is_due boolean;
+  is_running boolean;
 begin
-  -- Step 1: nothing to do without both secrets or without a due card.
+  -- Step 1: nothing to do without both secrets, without a due card, or while a batch runs (its
+  -- cards were claimed moments ago; a batch the processor limit stopped stops counting after 90 s).
   select decrypted_secret into worker_url from vault.decrypted_secrets where name = 'link_card_worker_url';
   select decrypted_secret into worker_key from vault.decrypted_secrets where name = 'link_card_worker_key';
-  select count(*) into due_count from (
-    select 1 from public.link_cards where link_cards.stale limit 16) as due;
-  if coalesce(worker_url, '') = '' or coalesce(worker_key, '') = '' or due_count = 0 then
+  select exists (select 1 from public.link_cards where link_cards.stale) into is_due;
+  select exists (
+    select 1 from public.link_cards where link_cards.claimed_at > now() - interval '90 seconds'
+  ) into is_running;
+  if coalesce(worker_url, '') = '' or coalesce(worker_key, '') = '' or not is_due or is_running then
     return false;
   end if;
-  -- Step 2: one call for every 4 due cards (the batch the function claims), at most 4.
-  for call_number in 1 .. ceil(due_count / 4.0)::integer loop
-    perform net.http_post(
-      url := worker_url,
-      headers := jsonb_build_object('Authorization', 'Bearer ' || worker_key, 'Content-Type', 'application/json'),
-      body := '{}'::jsonb);
-  end loop;
+  -- Step 2: one call; the function chains the rest. 30 s for its answer, which comes at once.
+  perform net.http_post(
+    url := worker_url,
+    headers := jsonb_build_object('Authorization', 'Bearer ' || worker_key, 'Content-Type', 'application/json'),
+    body := '{}'::jsonb,
+    timeout_milliseconds := 30000);
   return true;
 end;
 $$;
@@ -52662,7 +52665,7 @@ $$;
 ALTER FUNCTION "public"."run_link_card_worker"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."run_link_card_worker"() IS 'Internal: calls the link-cards Edge Function through pg_net when cards are due, one call for every 4 (at most 4) (NEWLOOK-13b); pg_cron every 2 minutes.';
+COMMENT ON FUNCTION "public"."run_link_card_worker"() IS 'Internal: calls the link-cards Edge Function through pg_net when cards are due and no batch is running; the function chains its batches one after another (NEWLOOK-13b); pg_cron every 2 minutes.';
 
 
 
@@ -76654,6 +76657,10 @@ CREATE INDEX "legal_document_versions_document_id_idx" ON "public"."legal_docume
 
 
 CREATE INDEX "library_entries_story_id" ON "public"."library_entries" USING "btree" ("story_id");
+
+
+
+CREATE INDEX "link_cards_claimed_index" ON "public"."link_cards" USING "btree" ("claimed_at") WHERE ("claimed_at" IS NOT NULL);
 
 
 

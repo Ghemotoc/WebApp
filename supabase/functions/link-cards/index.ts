@@ -5,8 +5,10 @@
  * with the tests; this file only wires in the drawing library, the fonts, the logo and the
  * secrets.
  *
- * Who calls it: the database, every 2 minutes while a card is due (run_link_card_worker(), job
- * run-link-card-worker, through pg_net) with the worker key. Nobody else.
+ * Who calls it: the database, every 2 minutes while a card is due and no batch is running
+ * (run_link_card_worker(), job run-link-card-worker, through pg_net) with the worker key, and
+ * the function itself for the next batch after a full one. It answers at once (202) and draws
+ * afterwards (EdgeRuntime.waitUntil), so pg_net never waits on a drawing. Nobody else.
  *
  * Set up by hand at go-live (docs/runbooks/scheduled-jobs.md):
  * 1. `npx supabase functions deploy link-cards --no-verify-jwt` (the worker key is the check, not
@@ -30,7 +32,7 @@ import romanianWords from '../../../src/locales/ro/linkCards.json' with { type: 
 
 import { CARD_HEIGHT, CARD_WIDTH } from './cards.ts';
 import type { CardBrand, CardNode, CardWords } from './cards.ts';
-import { handleLinkCards } from './worker.ts';
+import { CARDS_A_CALL, CARDS_FIRST_CALL, handleLinkCards } from './worker.ts';
 
 /** The parts of Deno's global this file uses (declared here so the repository's type check reads it). */
 declare const Deno: {
@@ -137,14 +139,43 @@ async function drawCard(tree: CardNode): Promise<Uint8Array> {
   return new Uint8Array(await image.arrayBuffer());
 }
 
-Deno.serve(async (request) =>
-  handleLinkCards(request, {
-    supabaseUrl: Deno.env.get('SUPABASE_URL') ?? '',
+/** The Edge Runtime's hook for work after the answer (Supabase background tasks). */
+const edgeRuntime = (globalThis as { EdgeRuntime?: { waitUntil: (task: Promise<unknown>) => void } }).EdgeRuntime;
+
+/** True until this copy of the function has served its first call (a cold copy draws fewer cards). */
+let isFreshCopy = true;
+
+/**
+ * Asks this function for the next batch. The call answers at once (202), so this waits only for
+ * that answer, not for the drawing.
+ *
+ * @param supabaseUrl - the project's address
+ * @param workerKey - the worker key
+ * @returns the answer
+ */
+function callNextBatch(supabaseUrl: string, workerKey: string): Promise<Response> {
+  return fetch(`${supabaseUrl}/functions/v1/link-cards`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${workerKey}`, 'Content-Type': 'application/json' },
+    body: '{}',
+  });
+}
+
+Deno.serve(async (request) => {
+  const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
+  const workerKey = Deno.env.get('LINK_CARD_WORKER_KEY');
+  const batchSize = isFreshCopy ? CARDS_FIRST_CALL : CARDS_A_CALL;
+  isFreshCopy = false;
+  return handleLinkCards(request, {
+    supabaseUrl,
     serviceRoleKey: Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
-    workerKey: Deno.env.get('LINK_CARD_WORKER_KEY'),
+    workerKey,
     brand: await brandOnce,
     wordsByLanguage: cardWordsByLanguage,
     draw: drawCard,
     newName: () => crypto.randomUUID(),
-  }),
-);
+    batchSize,
+    runLater: edgeRuntime === undefined ? undefined : (task) => edgeRuntime.waitUntil(task),
+    callNext: () => callNextBatch(supabaseUrl, workerKey ?? ''),
+  });
+});

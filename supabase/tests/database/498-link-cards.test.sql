@@ -10,6 +10,7 @@
 -- - a chapter published makes the card due again; a claim with nothing changed draws nothing;
 -- - a story moderators hid loses its card at once (its file is withdrawn for deletion);
 -- - a card whose letters the fonts lack is kept without a file;
+-- - the job sends nothing while a batch is running;
 -- - a writer's card only for an adult whose profile is open to everyone, with no fast numbers;
 -- - the sweep deletes a card file nothing shows, and keeps a replaced one for 30 days;
 -- - an automatic cover's card takes the automatic design's colour, worked out from the ID exactly
@@ -20,7 +21,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(34);
+select plan(35);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -236,6 +237,18 @@ select is((public.link_card_story_details('00000000-0000-4000-9000-000000000001'
 
 select is(public.run_link_card_worker(), false,
   'the job does nothing while its Vault secrets are unset (locally and in CI)');
+
+-- With the secrets set and a card due, a card claimed moments ago means a batch is running, so
+-- the job sends nothing (batches run one after another; Mac job BS).
+select vault.create_secret('http://localhost:54321/functions/v1/link-cards', 'link_card_worker_url')
+  where not exists (select 1 from vault.secrets where name = 'link_card_worker_url');
+select vault.create_secret('test-worker-key', 'link_card_worker_key')
+  where not exists (select 1 from vault.secrets where name = 'link_card_worker_key');
+update public.link_cards set stale = true;
+update public.link_cards set claimed_at = now()
+where id = (select id from public.link_cards order by id limit 1);
+select is(public.run_link_card_worker(), false,
+  'the job sends nothing while a batch is running (a card claimed in the last 90 seconds)');
 
 select * from finish();
 rollback;
