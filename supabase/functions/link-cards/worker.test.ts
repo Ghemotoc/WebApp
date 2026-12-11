@@ -139,6 +139,32 @@ describe('handleLinkCards', () => {
     });
   });
 
+  it('answers 202 at once and draws afterwards when it can run work after the answer', async () => {
+    const due: DueCard = { card_id: 'card-1', version: 'v1', details: storyDetails() };
+    const { options, calls } = fakeProject({ due: [due] });
+    const later: Promise<unknown>[] = [];
+    const answer = await handleLinkCards(callWith('worker-key'), { ...options, runLater: (task) => later.push(task) });
+    expect(answer.status).toBe(202);
+    await Promise.all(later);
+    expect(calls.some((call) => call.url.endsWith('/rpc/link_card_worker_save'))).toBe(true);
+  });
+
+  it('asks for the next batch only after a full one, so batches run one after another', async () => {
+    const due = (id: string): DueCard => ({ card_id: id, version: 'v1', details: storyDetails() });
+    let nextCalls = 0;
+    const callNext = async () => {
+      nextCalls += 1;
+    };
+    const full = fakeProject({ due: [due('card-1'), due('card-2')] });
+    await handleLinkCards(callWith('worker-key'), { ...full.options, batchSize: 2, callNext });
+    expect(nextCalls).toBe(1);
+    const short = fakeProject({ due: [due('card-3')] });
+    await handleLinkCards(callWith('worker-key'), { ...short.options, batchSize: 2, callNext });
+    expect(nextCalls).toBe(1);
+    const claim = short.calls.find((call) => call.url.endsWith('/rpc/link_card_worker_claim'));
+    expect(claim?.body).toEqual({ batch_size: 2 });
+  });
+
   it('deletes the files of withdrawn cards and the drawings the database did not take', async () => {
     const due: DueCard = { card_id: 'card-1', version: 'v1', details: storyDetails() };
     const { options, calls } = fakeProject({ due: [due], withdrawn: ['old.png'], unused: ['late.png'] });

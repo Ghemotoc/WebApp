@@ -57,6 +57,8 @@ comment on table public.link_cards is
   'kind: platform. One link preview card a story or writer: the drawn file in the public link-cards bucket, its alt text and whether it is due again (NEWLOOK-13b). Never read by visitors directly: get_link_preview() and profile_search_head() give the file.';
 
 create index link_cards_due_index on public.link_cards (updated_at) where stale;
+-- run_link_card_worker() asks every 2 minutes whether a batch is running (a card claimed lately).
+create index link_cards_claimed_index on public.link_cards (claimed_at) where claimed_at is not null;
 
 create trigger link_cards_set_updated_at before update on public.link_cards
   for each row execute function public.set_updated_at();
@@ -536,11 +538,12 @@ grant execute on function public.link_card_worker_save(jsonb) to service_role;
  * run_link_card_worker: asks the link-cards Edge Function to draw the cards that are due, through
  * pg_net, with the Vault secrets link_card_worker_url and link_card_worker_key (the function holds
  * the same key as LINK_CARD_WORKER_KEY). Does nothing while either secret is unset (locally and
- * in CI) or when no card is due. One call draws at most 4 cards (an Edge Function call has about
- * 2 s of processor time; a card with its fonts and the cat mark takes up to 300 ms, and Mac tests
- * hit the limit at 25 and, now and then, at 6), so it sends one call for every 4 due cards, at
- * most 4 at a time; the claims skip each other's rows. Returns: true when a call was sent. Internal: pg_cron, every 2 minutes, so a card
- * is ready within a few minutes of a change.
+ * in CI), when no card is due, or while a batch is running (a card claimed in the last 90
+ * seconds). It sends ONE call: the function answers at once and draws afterwards, then calls
+ * itself for the next batch while batches come back full, so batches run one after another
+ * (Mac job BS: several calls at once hit the processor limit, and pg_net's default 5 s wait ran
+ * out). Returns: true when a call was sent. Internal: pg_cron, every 2 minutes, so a card is
+ * ready within a few minutes of a change.
  */
 create or replace function public.run_link_card_worker()
 returns boolean
@@ -551,29 +554,32 @@ as $$
 declare
   worker_url text;
   worker_key text;
-  due_count integer;
+  is_due boolean;
+  is_running boolean;
 begin
-  -- Step 1: nothing to do without both secrets or without a due card.
+  -- Step 1: nothing to do without both secrets, without a due card, or while a batch runs (its
+  -- cards were claimed moments ago; a batch the processor limit stopped stops counting after 90 s).
   select decrypted_secret into worker_url from vault.decrypted_secrets where name = 'link_card_worker_url';
   select decrypted_secret into worker_key from vault.decrypted_secrets where name = 'link_card_worker_key';
-  select count(*) into due_count from (
-    select 1 from public.link_cards where link_cards.stale limit 16) as due;
-  if coalesce(worker_url, '') = '' or coalesce(worker_key, '') = '' or due_count = 0 then
+  select exists (select 1 from public.link_cards where link_cards.stale) into is_due;
+  select exists (
+    select 1 from public.link_cards where link_cards.claimed_at > now() - interval '90 seconds'
+  ) into is_running;
+  if coalesce(worker_url, '') = '' or coalesce(worker_key, '') = '' or not is_due or is_running then
     return false;
   end if;
-  -- Step 2: one call for every 4 due cards (the batch the function claims), at most 4.
-  for call_number in 1 .. ceil(due_count / 4.0)::integer loop
-    perform net.http_post(
-      url := worker_url,
-      headers := jsonb_build_object('Authorization', 'Bearer ' || worker_key, 'Content-Type', 'application/json'),
-      body := '{}'::jsonb);
-  end loop;
+  -- Step 2: one call; the function chains the rest. 30 s for its answer, which comes at once.
+  perform net.http_post(
+    url := worker_url,
+    headers := jsonb_build_object('Authorization', 'Bearer ' || worker_key, 'Content-Type', 'application/json'),
+    body := '{}'::jsonb,
+    timeout_milliseconds := 30000);
   return true;
 end;
 $$;
 
 comment on function public.run_link_card_worker() is
-  'Internal: calls the link-cards Edge Function through pg_net when cards are due, one call for every 4 (at most 4) (NEWLOOK-13b); pg_cron every 2 minutes.';
+  'Internal: calls the link-cards Edge Function through pg_net when cards are due and no batch is running; the function chains its batches one after another (NEWLOOK-13b); pg_cron every 2 minutes.';
 revoke all on function public.run_link_card_worker() from public, anon, authenticated;
 
 -- Naming the job makes this safe to run again: cron.schedule replaces a job of the same name.
