@@ -1,6 +1,6 @@
 /**
  * PrintedNameForm: the "Name and language" panel beside a certificate (bundle CLASSES, part e;
- * story S1-E8-12 criteria 2 and 4; board G16, bundle BOOKS-8, part 8c).
+ * story S1-E8-12 criteria 2 and 4; board G16, bundle BOOKS-8, part 8c; in a white box with the line beside the sheet since the new look, NEWLOOK-10).
  *
  * Why a real name: a class certificate may print the member's real name with the school's name; it
  * is stored only with that certificate and deleted 30 days after the class is archived (decided
@@ -134,7 +134,10 @@ export function PrintedNameForm({ certificate, language, onLanguageChange }: Pri
   }
 
   return (
-    <section aria-labelledby="name-and-language-heading" className="flex min-w-0 flex-col gap-2">
+    <section
+      aria-labelledby="name-and-language-heading"
+      className="flex min-w-0 flex-col gap-4 rounded-card border border-border bg-paper p-5"
+    >
       <h2 id="name-and-language-heading" className="m-0 type-subheading text-ink-heading">
         {t('name.title')}
       </h2>

@@ -3,11 +3,10 @@
  * G02-ClassInvite, user story 8.2).
  *
  * Who shows it: ClassInvitePanel, once the code is known to work.
- * What it shows: for a signed-in pupil, "Join the class" (the main button) and "Not now" (a text
+ * What it shows: for a signed-in pupil, "Join the class" (the main button) and "Not now" (a quiet
  * button back to Together); joining opens the class when the pupil can read it. For a visitor,
- * "Get in to join" and "Create an account with this code", which opens sign-up at /join/<code>:
- * the class code joins the class as the account is made (IDEAS-3c), whether or not sign-up is by
- * invitation (OPEN-SIGNUP; Robert, 2 Dec 2026).
+ * Join free, which opens sign-up at /join/<code> so the class code joins the class as the account
+ * is made (IDEAS-3c), and Log in (NEWLOOK-10; open sign-up, Robert, 2 Dec 2026).
  * What it calls: useJoinClass's join() (held by the panel, so its answer outlives the preview),
  * useSession.
  */
@@ -29,29 +28,24 @@ type Joining = ReturnType<typeof useJoinClass>;
 const togetherAddress = '/forums';
 
 /**
- * "Get in to join" for a signed-out visitor, and the way to make an account.
+ * Join free and Log in for a signed-out visitor (board G02 note, NEWLOOK-10: sign-up is open, so
+ * the line about joining by invitation is gone).
  *
  * @param props.code - the code from the link
- * @returns the two ways in and the note under them
+ * @returns the two ways in
  */
 function SignedOutJoin({ code }: { code: string }) {
   const { t } = useSpacesTranslation();
   return (
-    <>
-      <ButtonRow>
-        <Link to="/sign-in" className={buttonClassName({ size: 'lg' })}>
-          {t('joinClass.logIn')}
-        </Link>
-        {/* The code goes with the new account, so it joins the class straight away. */}
-        <Link
-          to={`/join/${encodeURIComponent(code)}`}
-          className={buttonClassName({ variant: 'secondary', size: 'lg' })}
-        >
-          {t('joinClass.signUpWithCode')}
-        </Link>
-      </ButtonRow>
-      <p className="m-0 type-body text-ink-muted">{t('joinClass.signUpWithCodeNote')}</p>
-    </>
+    <ButtonRow>
+      {/* The code goes with the new account, so it joins the class straight away (IDEAS-3c). */}
+      <Link to={`/join/${encodeURIComponent(code)}`} className={buttonClassName({ size: 'lg' })}>
+        {t('joinClass.joinFree')}
+      </Link>
+      <Link to="/sign-in" className={buttonClassName({ variant: 'secondary', size: 'lg' })}>
+        {t('joinClass.logIn')}
+      </Link>
+    </ButtonRow>
   );
 }
 
@@ -80,7 +74,10 @@ export function ClassJoinActions({ code, joining }: { code: string; joining: Joi
         <Button type="button" size="lg" disabled={joining.isRunning} onClick={join}>
           {t('joinClass.join')}
         </Button>
-        <Link to={togetherAddress} className={buttonClassName({ variant: 'text' })}>
+        <Link
+          to={togetherAddress}
+          className={buttonClassName({ variant: 'secondary', size: 'lg' })}
+        >
           {t('joinClass.notNow')}
         </Link>
       </ButtonRow>

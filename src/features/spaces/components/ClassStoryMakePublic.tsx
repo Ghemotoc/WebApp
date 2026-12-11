@@ -42,6 +42,7 @@ export function ClassStoryMakePublic({
       <Button
         type="button"
         variant="secondary"
+        size="small"
         disabled={setClass.isRunning}
         aria-label={t('classStories.makePublicLabel', { title: storyTitle })}
         onClick={makePublic}

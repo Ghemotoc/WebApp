@@ -3,9 +3,6 @@
     "pupilTitle_one": "{{count}} punct de dat săptămâna aceasta",
     "pupilTitle_few": "{{count}} puncte de dat săptămâna aceasta",
     "pupilTitle_other": "{{count}} de puncte de dat săptămâna aceasta",
-    "left_one": "Mai e {{left}} din {{count}}",
-    "left_few": "Mai sunt {{left}} din {{count}}",
-    "left_other": "Mai sunt {{left}} din {{count}}",
     "teacherTitle": "Punctele în clasă sunt pornite",
     "teacherBody": "Elevii dau puncte capitolelor colegilor. Doar profesorul vede totalurile.",
     "openTable": "Deschide punctele clasei",
@@ -23,7 +20,10 @@
     "points_other": "{{count}} de puncte",
     "move": "Mută",
     "moveLabel": "Mută punctele date poveștii {{title}}",
-    "moveNote": "Punctele nedate nu se reportează. Punctele date pot fi mutate până duminică la 23:59."
+    "moveNote": "Punctele nedate nu se reportează. Punctele date pot fi mutate până duminică la 23:59.",
+    "leftBig_one": "Mai e <big>{{left}} din {{count}}</big>",
+    "leftBig_few": "Mai sunt <big>{{left}} din {{count}}</big>",
+    "leftBig_other": "Mai sunt <big>{{left}} din {{count}}</big>"
   },
   "settings": {
     "title": "Puncte de la colegi și de la profesor",
@@ -53,10 +53,13 @@
       "title": "Dă puncte de clasă",
       "intro": "Autorul vede punctele și nota, dar niciodată cine le-a dat. Colegii nu văd niciodată punctele unui capitol.",
       "pickFirst": "Alege câte puncte dai.",
-      "left_one": "Mai ai {{left}} din {{count}}",
-      "left_few": "Mai ai {{left}} din {{count}}",
-      "left_other": "Mai ai {{left}} din {{count}}",
       "until": "punctele se pot muta până {{date}}",
+      "leftBig_one": "Mai sunt <big>{{left}} din {{count}}</big> săptămâna aceasta",
+      "leftBig_few": "Mai sunt <big>{{left}} din {{count}}</big> săptămâna aceasta",
+      "leftBig_other": "Mai sunt <big>{{left}} din {{count}}</big> săptămâna aceasta",
+      "unit_one": "punct",
+      "unit_few": "puncte",
+      "unit_other": "de puncte",
       "give_one": "Dă {{count}} punct",
       "give_few": "Dă {{count}} puncte",
       "give_other": "Dă {{count}} de puncte",
@@ -64,7 +67,7 @@
       "takeBack": "Retrage punctele"
     },
     "received": {
-      "notesHeading": "Note de la colegi ({{count}})",
+      "notesHeading": "Note de la colegi · {{count}}",
       "reportNote": "notița unui coleg",
       "title": "Punctele primite de capitol",
       "onlyYou": "Doar tu vezi caseta aceasta.",
@@ -73,7 +76,8 @@
       "teacherPoints": "Puncte de la profesor",
       "outOf": "din {{max}}",
       "noneYet": "Încă niciunul",
-      "footnote": "Notele de la colegi vin fără nume. Colegii nu văd niciodată punctele sau notele de pe capitole și doar profesorul vede totalurile."
+      "footnote": "Notele de la colegi vin fără nume. Colegii nu văd niciodată punctele sau notele de pe capitole și doar profesorul vede totalurile.",
+      "teacherSquares": "{{points}} din {{max}} puncte de la profesor"
     },
     "teacher": {
       "shown": "Puncte de la profesor: {{points}}",
@@ -106,8 +110,7 @@
     },
     "quoted": "„{{text}}”",
     "how": {
-      "title": "Cum funcționează punctele de clasă",
-      "body": "Fiecare elev din clasă primește {{budget}} puncte pe săptămână și poate da cel mult {{cap}} unui capitol. Punctele sunt un mulțumesc discret: elevii nu văd totaluri, liste sau clasamente."
+      "line": "Cum funcționează punctele de clasă: fiecare elev din clasă primește {{budget}} puncte pe săptămână și poate da cel mult {{cap}} unui capitol. Punctele sunt un mulțumesc discret: elevii nu văd totaluri, liste sau clasamente."
     },
     "about": {
       "title": "Despre aceste puncte",
@@ -221,6 +224,7 @@
     "intro": "Totaluri pentru clasă, niciodată pentru un singur elev.",
     "given": "Puncte date în clasă",
     "givenValue": "{{given}} din {{possible}}",
+    "givenBar": "{{given}} din {{possible}} puncte ale clasei date",
     "notes": "Note de la colegi",
     "chapters": "Capitole împărtășite",
     "chaptersValue_one": "{{count}} de luni încoace",
@@ -234,7 +238,7 @@
     "off": "Punctele în clasă sunt oprite. Pornește-le din setările clasei."
   },
   "pupils": {
-    "intro": "Punctele de la profesor și punctele în clasă, alăturate. Doar tu vezi pagina aceasta. Cine a dat puncte în clasă rămâne privat, chiar și pentru tine.",
+    "intro": "Punctele de la profesor și punctele de clasă, una lângă alta. Cine a dat puncte de clasă rămâne privat, chiar și față de profesor.",
     "sortLabel": "Sortează",
     "sort": {
       "name": "Pseudonim, de la A la Z",
@@ -256,7 +260,13 @@
       "teacher": "Sortat după punctele de la profesor. Fără numere de loc: tabelul e un ghid, nu un clasament. Se văd {{shown}} din {{count}} elevi.",
       "class": "Sortat după punctele în clasă. Fără numere de loc: tabelul e un ghid, nu un clasament. Se văd {{shown}} din {{count}} elevi."
     },
-    "showMore": "Arată încă {{count}}"
+    "showMore": "Arată încă {{count}}",
+    "onlyYou": "Doar tu vezi pagina aceasta",
+    "boxHint": "Semestrul acesta. Fără numere de clasament: tabelul e un ghid, nu un clasament.",
+    "whoTitle": "Cine ce vede",
+    "whoPupils": "Un elev vede doar punctele de pe capitolele scrise de el.",
+    "whoGivers": "Cine a dat puncte de clasă rămâne privat; echipa de moderare poate verifica după o raportare.",
+    "whoModerators": "Un moderator poate șterge puncte date și îi spune profesorului ce a hotărât."
   },
   "pupilReport": {
     "title": "Raportează punctele · {{name}}",

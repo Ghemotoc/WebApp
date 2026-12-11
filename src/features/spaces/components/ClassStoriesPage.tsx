@@ -4,10 +4,11 @@
  *
  * Who shows it: the router, at /spaces/:spaceSlug/stories; the class page's "Open the stories"
  * and its "Stories" tab lead here.
- * What it shows (board G04): the breadcrumb, the title, "Class only · 6 stories", the line on who
- * can read them, "Share a story" for a member who may post, the Class and Stories tabs, then every
- * story as a row; a writer's own story has "Make public" at its end. Under the list, the line that
- * class spaces never show advertising (story S1-E12-04: no ads in class spaces).
+ * What it shows (board G04, NEWLOOK-10): the breadcrumb, the title, "Class only · 6 stories", the
+ * lead on who can read them, "Share a story" for a member who may post and the Class and Stories
+ * tabs, then every story as a row; a writer's own story has "Make public" at its end. Beside the
+ * list from 1200 px (under it below), the white box "How class stories work" with four rules,
+ * the last that class spaces never show advertising (story S1-E12-04).
  * What it calls: useSpace() for the class, useClassSpaceStories() → class_space_stories() (an
  * empty list to anyone who may not read the class), useMyNames() for whose stories are whose,
  * ShareClassStory, ClassSectionTabs, ClassStoryRow and ClassStoryMakePublic.
@@ -43,7 +44,10 @@ function StoryRows({ stories }: { stories: ListedStory[] }) {
   const covers = designsForRow(stories);
   const myHandle = names?.handle ?? null;
   return (
-    <ul className="m-0 flex list-none flex-col p-0" aria-label={t('classStories.title')}>
+    <ul
+      className="m-0 flex list-none flex-col border-t border-hairline p-0"
+      aria-label={t('classStories.title')}
+    >
       {stories.map((story, index) => (
         <ClassStoryRow
           key={story.slug}
@@ -82,22 +86,23 @@ function StoriesHeader({
 }) {
   const { t } = useSpacesTranslation();
   return (
-    <header className="flex flex-col items-start gap-2">
-      <h1 className="page-title m-0 break-words">{t('classStories.title')}</h1>
+    <header className="flex flex-col items-start gap-3">
+      <h1 className="m-0 type-display break-words text-ink-heading">{t('classStories.title')}</h1>
       <MetaLine
         facts={[
           { text: t('classPage.classOnly'), kind: 'state' },
           { text: t('classStories.count', { count }) },
         ]}
       />
-      <p className="m-0 max-w-[34em] type-body text-ink-muted">
-        {t('classStories.note', { name })}
-      </p>
+      <p className="m-0 type-lead text-ink">{t('classStories.note', { name })}</p>
       {canShare && (
-        <div className="pt-4">
+        <div className="pt-2">
           <ShareClassStory classSlug={slug} />
         </div>
       )}
+      <div className="pt-2">
+        <ClassSectionTabs slug={slug} />
+      </div>
     </header>
   );
 }
@@ -121,6 +126,35 @@ function StoriesBody({ slug }: { slug: string }) {
 }
 
 /**
+ * "How class stories work": the white box beside the list (board G04, kit .lbox and .forules).
+ *
+ * @returns the aside
+ */
+function HowClassStoriesWork() {
+  const { t } = useSpacesTranslation();
+  const rules = [
+    t('classStories.ruleShare'),
+    t('classStories.ruleRead'),
+    t('classStories.ruleStop'),
+    t('classStories.noAds'),
+  ];
+  return (
+    <aside aria-labelledby="class-stories-how" className="min-w-0">
+      <section className="flex flex-col gap-3 rounded-card border border-border bg-paper p-6">
+        <h2 id="class-stories-how" className="m-0 type-subheading text-ink-heading">
+          {t('classStories.howTitle')}
+        </h2>
+        <ul className="m-0 grid list-disc gap-2 pl-5 type-body text-ink">
+          {rules.map((rule) => (
+            <li key={rule}>{rule}</li>
+          ))}
+        </ul>
+      </section>
+    </aside>
+  );
+}
+
+/**
  * Renders the page.
  *
  * @returns the class's stories with the way to share one
@@ -134,13 +168,16 @@ export function ClassStoriesPage() {
   // Step 1: only a member who may post in a class that isn't locked shares a story (as G03).
   const canShare = space.data?.viewer.canPost === true && space.data.isLocked !== true;
   return (
-    <PageContainer className="flex flex-col gap-12 py-8">
+    <PageContainer className="flex flex-col gap-6 py-8">
       <title>{t('classStories.documentTitle', { name })}</title>
       <SpaceBreadcrumb space={{ slug: spaceSlug, name }} current={t('classStories.crumb')} />
-      <StoriesHeader slug={spaceSlug} name={name} count={count} canShare={canShare} />
-      <ClassSectionTabs slug={spaceSlug} />
-      <StoriesBody slug={spaceSlug} />
-      <p className="m-0 max-w-none type-meta text-ink-muted">{t('classStories.noAds')}</p>
+      <div className="grid items-start gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">
+        <div className="flex min-w-0 flex-col gap-8">
+          <StoriesHeader slug={spaceSlug} name={name} count={count} canShare={canShare} />
+          <StoriesBody slug={spaceSlug} />
+        </div>
+        <HowClassStoriesWork />
+      </div>
     </PageContainer>
   );
 }

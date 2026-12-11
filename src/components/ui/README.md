@@ -12,6 +12,7 @@ The shared building blocks every screen uses, one component per file. Built by S
 | `Select` | The one drop-down style (only as wide as its longest option, 44 px, 14 px chevron) |
 | `TextInput`, `Textarea`, `SearchInput` | Labelled fields with hints and errors linked for screen readers; 48 px tall with a 14 px radius (`field-box`, G3) |
 | `InfoTooltip` | The one tooltip pattern: a 32 px "i" button that opens on hover, focus or tap, closes with Escape and describes its field (S1-E2-02) |
+| `JoinBand`, `JoinNotes` | The lilac joining page: a band down to the footer with the words and two notes (white, yellow) at the left and one white card at the right; `joinBandStyles.ts` holds the title and lead classes (NEWLOOK-10, boards G01, G02, G17) |
 | `FactTip` | A short fact in the meta style with a 24 px "i" after it whose light box holds the why (canvas Version 41, "use the i when possible to save space"); the tip is never the only copy of a needed step. Search filters, Library, Add to a bookshelf, Writing totals, Chapters |
 | `InfoPill` | Six information pill tones (pills tell) |
 | `Chip` | A switchable filter (chips do): grey glass, tick plus aria-pressed when selected |

@@ -3,9 +3,10 @@
  * story 8.3).
  *
  * Who shows it: ClassSpaceContent.
- * What it shows (board G03): the banner strip (7 to 1), the class's name as the page title, one
- * meta line "Private · Only the class can see this space · 28 pupils · teacher Ms Ionescu", the
- * description, and "Share a story" for a member who may post. No box around it.
+ * What it shows (board G03; NEWLOOK-10 as the space page F08): the banner strip (7 to 1, 16 px
+ * corners and a hairline), the class's name in the display type, one meta line "Private · Only
+ * the class can see this space · 28 pupils · teacher Ms Ionescu", the description in the lead
+ * type, and "Share a story" for a member who may post. No box around it.
  * Beyond the board: Leave space for a pupil, the tool links of anyone else who runs the class and
  * Report for everyone but the teacher (CLAUDE.md rule 6) sit in a quiet row under it.
  * The teacher (BOOKS-8 part 8b; board G08, user story 8.8) reads "Private · 28 pupils · grade 9"
@@ -132,24 +133,23 @@ export function ClassSpaceHeader({ space }: { space: Space }) {
   const isTeacher = space.viewer.membership === 'owner';
   const canShare = space.viewer.canPost && !space.isLocked && !isTeacher;
   return (
-    <header className="flex flex-col gap-12">
-      <div className="relative aspect-[7/1] w-full overflow-hidden rounded-card" aria-hidden="true">
+    <header aria-labelledby="space-title" className="flex flex-col items-start gap-3">
+      <div
+        className="relative aspect-[7/1] w-full overflow-hidden rounded-card border border-hairline"
+        aria-hidden="true"
+      >
         <SpaceBannerBand banner={space.banner} pictureUrl={pictureUrl} />
       </div>
-      <div className="flex flex-col gap-3">
-        <h1 id="space-title" className="page-title m-0 break-words">
-          {space.name}
-        </h1>
-        <MetaLine facts={facts} />
-        {space.description !== '' && (
-          <p className="m-0 max-w-[34em] type-body break-words text-ink-muted">
-            {space.description}
-          </p>
-        )}
-        <div className="flex flex-col gap-6 pt-3">
-          {canShare && <ShareClassStory classSlug={space.slug} />}
-          {isTeacher ? <ClassTeacherActions space={space} /> : <ClassHeaderTools space={space} />}
-        </div>
+      <h1 id="space-title" className="m-0 type-display break-words text-ink-heading">
+        {space.name}
+      </h1>
+      <MetaLine facts={facts} />
+      {space.description !== '' && (
+        <p className="m-0 max-w-[66ch] type-lead break-words text-ink-muted">{space.description}</p>
+      )}
+      <div className="mt-1 flex flex-col gap-4">
+        {canShare && <ShareClassStory classSlug={space.slug} />}
+        {isTeacher ? <ClassTeacherActions space={space} /> : <ClassHeaderTools space={space} />}
       </div>
     </header>
   );

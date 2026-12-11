@@ -1,14 +1,16 @@
 /**
- * CompetitionPreview: "What pupils see", beside the competition form (bundle BOOKS-8, part 8b;
- * board G11-CompetitionNew, user story 8.11: "the competition panel exactly as the class will see
- * it, updating as the teacher types").
+ * CompetitionPreview: the panel inside the "What pupils see" box of the competition form (bundle
+ * BOOKS-8, part 8b; board G11-CompetitionNew, user story 8.11: "the competition panel exactly as
+ * the class will see it, updating as the teacher types"; the new look, NEWLOOK-10: a white panel
+ * with the line).
  *
  * What it shows: the class page's competition panel drawn from what is typed so far: "Open ·
  * Closes …", the name, the dates and who picks, every criterion with its outcomes, the total, the
  * pupils' "Join the competition" (drawn, not pressable: nothing can be joined from a preview) and
  * the joining note. Empty fields show nothing rather than placeholder words.
- * Who shows it: CompetitionFormPage. What it calls: CriteriaList and MetaLine.
+ * Who shows it: CompetitionForm, in its SettingsBox. What it calls: CriteriaList and MetaLine.
  */
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { MetaLine } from '@/components/ui/MetaLine';
 import { formatLocalDayAndTime } from '@/lib/local-time';
 
@@ -76,25 +78,17 @@ export function CompetitionPreview(props: CompetitionPreviewProps) {
           },
         ];
   return (
-    <section aria-labelledby="competition-preview" className="flex flex-col gap-3">
-      <h2 id="competition-preview" className="m-0 type-subheading">
-        {t('form.previewTitle')}
-      </h2>
-      <div className="flex flex-col gap-2 rounded-card bg-surface-solid p-6 md:p-8">
-        <MetaLine facts={[{ text: t('card.state.open'), kind: 'state' }, ...closes]} />
-        {props.name.trim() !== '' && (
-          <p className="m-0 type-heading [overflow-wrap:anywhere]">{props.name}</p>
-        )}
-        <DatesLine {...props} />
-        <CriteriaList id="competition-preview-criteria" criteria={shown} showOutcomes />
-        <span
-          aria-hidden="true"
-          className="mt-4 inline-flex h-11 w-fit items-center rounded-full button-glass px-4 type-label"
-        >
-          {t('card.join')}
-        </span>
-        <p className="m-0 type-meta">{t('card.joinNote')}</p>
-      </div>
-    </section>
+    <div className="flex flex-col gap-2 rounded-card border border-border bg-paper p-6">
+      <MetaLine facts={[{ text: t('card.state.open'), kind: 'state' }, ...closes]} />
+      {props.name.trim() !== '' && (
+        <p className="m-0 type-heading [overflow-wrap:anywhere]">{props.name}</p>
+      )}
+      <DatesLine {...props} />
+      <CriteriaList id="competition-preview-criteria" criteria={shown} showOutcomes />
+      <span aria-hidden="true" className={buttonClassName({ variant: 'secondary' }, 'mt-4 w-fit')}>
+        {t('card.join')}
+      </span>
+      <p className="m-0 type-meta">{t('card.joinNote')}</p>
+    </div>
   );
 }

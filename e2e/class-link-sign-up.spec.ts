@@ -5,7 +5,7 @@
  * Who runs it: `npm run test:e2e` (Supabase with Mailpit started first; sign-up is open since
  * OPEN-SIGNUP, Robert, 2 Dec 2026, so the code is optional but still joins the class).
  * What it proves:
- * - a signed-out student opens the class link, picks "Create an account with this code", signs up
+ * - a signed-out student opens the class link, picks "Join free", signs up
  *   with no other invitation and is a member of the class when the account is made (criterion 1);
  * - once the code's places are used up, the same link no longer joins the class: the page says
  *   the code isn't needed and shows the sign-up form (criterion 2, as changed by OPEN-SIGNUP);
@@ -92,7 +92,11 @@ test.describe('the class link as the invitation (IDEAS-3c)', () => {
   test('a student signs up through the class link and is in the class', async ({ page }) => {
     await openSignedOut(page, `/class/${onePlace}`);
     await expect(page.getByRole('heading', { level: 1, name: className })).toBeVisible();
-    await page.getByRole('link', { name: 'Create an account with this code' }).click();
+    // The card's Join free, not the top bar's: the class code goes with this one.
+    await page
+      .getByRole('region', { name: 'You’re invited to the class space' })
+      .getByRole('link', { name: 'Join free' })
+      .click();
     await expect(page).toHaveURL(new RegExp(`/join/${onePlace}$`));
     // The class code is the invitation: the form opens without asking for another code.
     await page.getByLabel('Email', { exact: true }).fill(studentEmail);
@@ -130,8 +134,13 @@ test.describe('the class link as the invitation (IDEAS-3c)', () => {
       page,
     }) => {
       await checkScreen(page, { ...view, address: `/class/${fivePlaces}` });
+      // The invitation's main link says "Join free" since the new look (board G01, NEWLOOK-10).
+      // From 1024 px the top bar shows its own "Join free" too, so the check looks in the card.
+      const invitation = page.getByRole('region', {
+        name: /You’re invited to the class space|Ești invitat în spațiul clasei/,
+      });
       await expect(
-        page.getByRole('link', { name: /Create an account|Creează un cont/ }),
+        invitation.getByRole('link', { name: /Join free|Înscrie-te gratuit/ }),
       ).toBeVisible();
     });
   }

@@ -2,10 +2,10 @@
  * GivePointsForm: a pupil gives this week's points to a classmate's chapter (bundle CLASS-POINTS,
  * part 1; story S1-E8-13; bundle BOOKS-8, board G05-ClassGive, user story 8.5).
  *
- * What it shows (board G05): "Points" with 1, 2 and 3 as chips (never more than the weekly cap
- * for one chapter, and a choice the pupil can't afford this week is greyed out), "What worked
- * (optional)" with a count of the characters used, then "7 of 10 left · points can move until
- * Sunday" and "Give 2 points". Points can move until the week ends, so once the pupil gave some
+ * What it shows (board G05, NEWLOOK-10): 1, 2 and 3 points as big tiles (never more than the
+ * weekly cap for one chapter, and a choice the pupil can't afford this week is greyed out), "What
+ * worked (optional)" with a count of the characters used, then "Give 2 points" beside "7 of 10
+ * left this week" (the figure big) and the ten squares, and "points can move until Sunday". Points can move until the week ends, so once the pupil gave some
  * a "None" chip takes them back. Nothing is picked at first; pressing the button then says to pick
  * (DoD: a member form never greys out its button). No counter of what classmates gave ever shows
  * here (criterion 8).
@@ -14,6 +14,7 @@
  */
 import type { TFunction } from 'i18next';
 import { type FormEvent, useState } from 'react';
+import { Trans } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
 import { ChoiceChips, type ChoiceOption } from '@/components/ui/ChoiceChips';
@@ -25,6 +26,8 @@ import type { ChapterGiving } from '../api/classPoints';
 import { useGiveClassPoints } from '../hooks/useClassPoints';
 import { dayText, lastDayBefore } from '../lib/classPointsDates';
 import { useClassPointsTranslation } from '../registerClassPointsTranslations';
+
+import { PointSquares } from './PointSquares';
 
 /** What the form needs. */
 export interface GivePointsFormProps {
@@ -47,16 +50,21 @@ function giveOptions(
   giving: ChapterGiving,
   noneLabel: string,
   pointsLabel: (count: number) => string,
+  unitLabel: (count: number) => string,
 ): ChoiceOption[] {
   // What the pupil could give this chapter: what is left this week plus what it already has.
   const affordable = giving.left + giving.given;
   const options: ChoiceOption[] = [];
   // Zero only takes points back, so it shows only when there is something to take back.
-  if (giving.given > 0) options.push({ value: '0', label: noneLabel });
+  if (giving.given > 0) {
+    options.push({ value: '0', label: noneLabel, figure: '0', unit: noneLabel });
+  }
   for (let amount = 1; amount <= giving.cap; amount += 1) {
     options.push({
       value: String(amount),
       label: pointsLabel(amount),
+      figure: String(amount),
+      unit: unitLabel(amount),
       isDisabled: amount > affordable,
     });
   }
@@ -95,22 +103,27 @@ function GiveFooter({
 }) {
   const { t, i18n } = useClassPointsTranslation();
   return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-      {/* The meta-line class draws MetaLine's look; the component itself would add one more file
-          to the chapter reader's preload list (bundle budget). */}
-      <ul className="meta-line">
-        <li className="font-semibold text-ink">
-          {t('chapter.give.left', { count: giving.budget, left: giving.left })}
-        </li>
-        <li>
-          {t('chapter.give.until', {
-            date: dayText(lastDayBefore(giving.resetsOn), i18n.language),
-          })}
-        </li>
-      </ul>
-      <Button type="submit" disabled={isRunning}>
-        {buttonText(points, t)}
-      </Button>
+    <div className="flex flex-col gap-2">
+      <div className="flex flex-wrap items-center gap-4">
+        <Button type="submit" disabled={isRunning}>
+          {buttonText(points, t)}
+        </Button>
+        <p className="m-0 flex flex-wrap items-baseline gap-x-2 type-meta">
+          <Trans
+            t={t}
+            i18nKey="chapter.give.leftBig"
+            count={giving.budget}
+            values={{ left: giving.left }}
+            components={{ big: <b className="type-title" /> }}
+          />
+        </p>
+        <PointSquares budget={giving.budget} left={giving.left} />
+      </div>
+      <p className="m-0 type-meta">
+        {t('chapter.give.until', {
+          date: dayText(lastDayBefore(giving.resetsOn), i18n.language),
+        })}
+      </p>
     </div>
   );
 }
@@ -158,8 +171,11 @@ export function GivePointsForm({ chapterId, giving }: GivePointsFormProps) {
   const choiceId = `class-points-choice-${chapterId}`;
   const missing = useMissingField(points === null, choiceId);
 
-  const options = giveOptions(giving, t('chapter.give.none'), (count) =>
-    t('chapter.give.points', { count }),
+  const options = giveOptions(
+    giving,
+    t('chapter.give.none'),
+    (count) => t('chapter.give.points', { count }),
+    (count) => t('chapter.give.unit', { count }),
   );
 
   /**
@@ -183,7 +199,7 @@ export function GivePointsForm({ chapterId, giving }: GivePointsFormProps) {
       <div id={choiceId} tabIndex={-1} className="outline-none">
         <ChoiceChips
           label={t('chapter.give.label')}
-          isLabelVisible
+          look="tiles"
           options={options}
           value={points === null ? nothingPicked : String(points)}
           onChange={(value) => setPoints(Number(value))}

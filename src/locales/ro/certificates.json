@@ -17,7 +17,11 @@
     "logIn": "Intră",
     "listLabel": "Diplome",
     "contestPlace": "concurs {{productName}}",
-    "code": "cod {{code}}"
+    "code": "cod {{code}}",
+    "howTitle": "Cum funcționează diplomele",
+    "howGiven": "Profesorii și concursurile {{productName}} le dau pentru programele și concursurile la care participi.",
+    "howPrint": "Deschide una ca să alegi numele tipărit și limba, apoi tipărește-o sau salveaz-o ca PDF.",
+    "howName": "Se tipărește numele de autor, dacă nu se adaugă un nume real; doar elevul și profesorul îl văd."
   },
   "page": {
     "documentTitle": "Diplomă: {{programme}}",
@@ -95,7 +99,13 @@
     "signedByTeacher": "Semnată de {{teacher}}, care conduce clasa, pe {{date}}.",
     "signedByProduct": "Semnată de {{productName}} pe {{date}}.",
     "nameNote": "Numele elevului nu apare aici, pentru a-i proteja pe elevi.",
-    "revokedOn": "Diploma a fost retrasă pe {{date}}, așa că nu mai este valabilă."
+    "revokedOn": "Diploma a fost retrasă pe {{date}}, așa că nu mai este valabilă.",
+    "cardTitle": "Verifică un cod",
+    "codeHint": "Majusculele și cratimele nu contează.",
+    "notePrivateTitle": "Elevii rămân privați",
+    "notePrivate": "Aici nu apare numele niciunui elev.",
+    "noteAccountTitle": "Fără cont",
+    "noteAccount": "Oricine poate verifica un cod."
   },
   "class": {
     "documentTitle": "Diplome: {{name}}",

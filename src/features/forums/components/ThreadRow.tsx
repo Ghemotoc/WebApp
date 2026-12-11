@@ -11,7 +11,7 @@
  * are words): a signed-in reader with nothing new hears "No new posts" instead.
  * A deleted account shows as "Deleted account" with no link; a user ID never.
  * An unread thread's link opens at its first new post (S1-E8-04 criterion 2).
- * Who uses it: ThreadList. What it calls: PersonAvatar, MetaLine, boldNumber and the forum helpers.
+ * Who uses it: ThreadList and ClassThreadRow (board G03). What it calls: PersonAvatar, MetaLine, boldNumber and the forum helpers.
  */
 import { Link } from 'react-router';
 
@@ -34,12 +34,19 @@ type Translate = ReturnType<typeof useForumsTranslation>['t'];
  *
  * @returns the facts
  */
-function threadFacts(thread: ForumThreadSummary, t: Translate, language: string): MetaFact[] {
+function threadFacts(
+  thread: ForumThreadSummary,
+  t: Translate,
+  language: string,
+  extraStates: MetaFact[],
+): MetaFact[] {
   const facts: MetaFact[] = [];
   // A state goes first and in bold, and the word carries it (CALM-2, MetaLine).
   if (thread.isSticky) facts.push({ text: t('list.pinned'), kind: 'state' });
   if (thread.isLocked) facts.push({ text: t('list.locked'), kind: 'state' });
   if (thread.isAnswered) facts.push({ text: t('list.answered'), kind: 'state' });
+  // A caller's own states, such as a class homework's due moment (board G03).
+  facts.push(...extraStates);
   facts.push({ text: t('list.by', { name: nameOf(thread.author, t('person.deleted')) }) });
   facts.push(
     thread.isLocked
@@ -105,14 +112,18 @@ function ReplyNumbers({ thread }: { thread: ForumThreadSummary }) {
  *
  * @param props.forumSlug - the forum's address, for the thread's link
  * @param props.thread - the thread
+ * @param props.extraStates - more bold states after Pinned and Locked (a class's "Due today,
+ *   18:00", ClassThreadRow), none by default
  * @returns one list item
  */
 export function ThreadRow({
   forumSlug,
   thread,
+  extraStates = [],
 }: {
   forumSlug: string;
   thread: ForumThreadSummary;
+  extraStates?: MetaFact[];
 }) {
   const { t, i18n } = useForumsTranslation();
   // An unread thread opens at its first new post (S1-E8-04 criterion 2).
@@ -136,7 +147,7 @@ export function ThreadRow({
         >
           {thread.title}
         </Link>
-        <MetaLine facts={threadFacts(thread, t, i18n.language)} />
+        <MetaLine facts={threadFacts(thread, t, i18n.language, extraStates)} />
       </div>
       <ReplyNumbers thread={thread} />
     </li>
