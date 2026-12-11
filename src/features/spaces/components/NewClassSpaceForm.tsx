@@ -1,17 +1,20 @@
 /**
  * NewClassSpaceForm: "Create a class space" for a teacher with the badge, at
- * /spaces/new?kind=class (bundle BOOKS-8, part 8b; board G07-ClassNew, user story 8.7).
+ * /spaces/new?kind=class (bundle BOOKS-8, part 8b; board G07-ClassNew, user story 8.7; the new
+ * look, NEWLOOK-10).
  *
- * What it shows: the page title and its line, then two columns on wide screens (the form at
- * 1.8 parts, "What the grade changes" at 1 part, 64 px apart), one column on tablets and phones.
- * The form: class name, grade, school and description, the Class points switch (off for every
- * new class, S1-E8-16 criterion 1) and "Create the class" with Cancel. "Create the class" names
+ * What it shows, in the settings layout of board G07 (SettingsColumns): the side column holds the
+ * title, its line, a menu of the two boxes and "What the grade changes" (ClassGradeGuide); beside
+ * it, the "About the class" box (class name, grade, school and description), the "Class points"
+ * box with its switch (off for every new class, S1-E8-16 criterion 1) and the save row,
+ * "Create the class" with Cancel and the line on what happens next. "Create the class" names
  * what is missing in words rather than being greyed out (DoD). Once made, the class page opens
  * with the class's first code and link (user story 8.7: "Creating it opens the class with the
  * class code and an invite link to share").
  * Who shows it: NewSpacePage, when a teacher asked for a class space.
- * What it calls: ClassNewFields, ClassGradeGuide, Switch; useStartClass → create_class_space(),
- * set_class_points() and make_class_invite().
+ * What it calls: ClassNewFields, ClassGradeGuide, SettingsColumns, SettingsBox,
+ * SettingsAnchorMenu, Switch; useStartClass → create_class_space(), set_class_points() and
+ * make_class_invite().
  */
 import { useId, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
@@ -20,6 +23,9 @@ import { Button } from '@/components/ui/Button';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { ButtonRow } from '@/components/ui/ButtonRow';
 import { Notice } from '@/components/ui/Notice';
+import { SettingsAnchorMenu } from '@/components/ui/SettingsAnchorMenu';
+import { SettingsBox } from '@/components/ui/SettingsBox';
+import { SettingsColumns } from '@/components/ui/SettingsColumns';
 import { Switch } from '@/components/ui/Switch';
 import { errorShownByHook } from '@/lib/errorShownByHook';
 
@@ -31,6 +37,9 @@ import { useSpacesTranslation } from '../registerSpacesTranslations';
 
 import { ClassGradeGuide } from './ClassGradeGuide';
 import { ClassNewFields } from './ClassNewFields';
+
+/** The ids of the form's two boxes, which the side menu links to. */
+const boxIds = { about: 'class-about', points: 'class-points' } as const;
 
 /** A new class's fields before the teacher types. */
 const emptyValues: ClassNewValues = { name: '', grade: '', school: '', description: '' };
@@ -69,7 +78,8 @@ function classSettings(values: ClassNewValues): SpaceSettings {
 }
 
 /**
- * The Class points switch in its box (board G07): the name and what it does at the left.
+ * The "Class points" box (board G07): one row, the name and what it does at the left and the
+ * switch at the right (kit .setrow).
  *
  * @param props.isOn - whether points start on
  * @param props.onToggle - flips it
@@ -79,15 +89,67 @@ function ClassPointsStart({ isOn, onToggle }: { isOn: boolean; onToggle: () => v
   const { t } = useSpacesTranslation();
   const hintId = useId();
   return (
-    <div className="flex items-center justify-between gap-4 rounded-card border border-border bg-surface p-4">
-      <div className="flex min-w-0 flex-col">
-        <span className="type-label text-ink-heading">{t('classNew.points')}</span>
-        <span id={hintId} className="type-meta">
-          {t('classNew.pointsHint')}
-        </span>
+    <SettingsBox id={boxIds.points} heading={t('classNew.points')}>
+      <div className="flex items-center justify-between gap-6">
+        <div className="flex min-w-0 flex-col">
+          <span className="type-label font-semibold text-ink-heading">{t('classNew.points')}</span>
+          <span id={hintId} className="type-meta text-ink-muted">
+            {t('classNew.pointsHint')}
+          </span>
+        </div>
+        <Switch label={t('classNew.points')} isOn={isOn} onToggle={onToggle} describedBy={hintId} />
       </div>
-      <Switch label={t('classNew.points')} isOn={isOn} onToggle={onToggle} describedBy={hintId} />
+    </SettingsBox>
+  );
+}
+
+/**
+ * The save row under the boxes (board G07, kit .setsave): "Create the class", Cancel as a quiet
+ * button and the line on what happens next.
+ *
+ * @param props.isRunning - true while the class is being made
+ * @returns the row
+ */
+function ClassSaveRow({ isRunning }: { isRunning: boolean }) {
+  const { t } = useSpacesTranslation();
+  return (
+    <div className="flex flex-col gap-3 border-t border-hairline pt-4">
+      <ButtonRow>
+        <Button type="submit" disabled={isRunning}>
+          {t('classNew.create')}
+        </Button>
+        <Link to="/spaces" className={buttonClassName({ variant: 'secondary' })}>
+          {t('classNew.cancel')}
+        </Link>
+      </ButtonRow>
+      <p className="m-0 type-meta text-ink-muted">{t('classNew.saveNote')}</p>
     </div>
+  );
+}
+
+/**
+ * The side column (board G07): the title, its line, the menu of the boxes and "What the grade
+ * changes".
+ *
+ * @returns the side column's parts
+ */
+function ClassNewSide() {
+  const { t } = useSpacesTranslation();
+  return (
+    <>
+      <header className="flex flex-col gap-2">
+        <h1 className="m-0 type-display text-ink-heading">{t('classNew.title')}</h1>
+        <p className="m-0 type-meta text-ink-muted">{t('classNew.intro')}</p>
+      </header>
+      <SettingsAnchorMenu
+        label={t('classNew.title')}
+        anchors={[
+          { id: boxIds.about, label: t('classNew.aboutTitle') },
+          { id: boxIds.points, label: t('classNew.points') },
+        ]}
+      />
+      <ClassGradeGuide />
+    </>
   );
 }
 
@@ -133,39 +195,33 @@ function ClassNewForm() {
   }
 
   return (
-    <form onSubmit={send} noValidate className="flex flex-col gap-6">
-      <ClassNewFields values={values} change={change} missing={missing} nameProblem={nameProblem} />
-      <ClassPointsStart isOn={withPoints} onToggle={() => setWithPoints((isOn) => !isOn)} />
-      {general !== null && <Notice tone="error">{general}</Notice>}
-      <ButtonRow>
-        <Button type="submit" disabled={starting.isRunning}>
-          {t('classNew.create')}
-        </Button>
-        <Link to="/spaces" className={buttonClassName({ variant: 'text' })}>
-          {t('classNew.cancel')}
-        </Link>
-      </ButtonRow>
+    <form onSubmit={send} noValidate>
+      <SettingsColumns side={<ClassNewSide />}>
+        <SettingsBox
+          id={boxIds.about}
+          heading={t('classNew.aboutTitle')}
+          hint={t('classNew.aboutHint')}
+        >
+          <ClassNewFields
+            values={values}
+            change={change}
+            missing={missing}
+            nameProblem={nameProblem}
+          />
+        </SettingsBox>
+        <ClassPointsStart isOn={withPoints} onToggle={() => setWithPoints((isOn) => !isOn)} />
+        {general !== null && <Notice tone="error">{general}</Notice>}
+        <ClassSaveRow isRunning={starting.isRunning} />
+      </SettingsColumns>
     </form>
   );
 }
 
 /**
- * Renders the title, its line and the two columns.
+ * Renders the form in its two columns.
  *
  * @returns the page's content under the breadcrumb
  */
 export function NewClassSpaceForm() {
-  const { t } = useSpacesTranslation();
-  return (
-    <div className="flex flex-col gap-12 lg:gap-16">
-      <header className="flex flex-col gap-2">
-        <h1 className="page-title">{t('classNew.title')}</h1>
-        <p className="m-0 max-w-[34em] type-body text-ink-muted">{t('classNew.intro')}</p>
-      </header>
-      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)] lg:gap-16">
-        <ClassNewForm />
-        <ClassGradeGuide />
-      </div>
-    </div>
-  );
+  return <ClassNewForm />;
 }
