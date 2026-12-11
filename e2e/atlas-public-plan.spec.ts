@@ -111,6 +111,43 @@ async function publicCharacterNames(browser: Browser, persona: SignInPersonaName
   return names.map((name) => name.trim());
 }
 
+/**
+ * The innermost elements whose box ends past the screen's right edge, for a failure message.
+ *
+ * @param page - the page at phone width
+ * @returns up to five "tag.classes" names, or an empty string
+ */
+async function elementsPastTheEdge(page: Page): Promise<string> {
+  return page.evaluate(() => {
+    // An element inside a box that clips or scrolls sideways doesn't widen the page.
+    const isClipped = (element: Element): boolean => {
+      for (
+        let box = element.parentElement;
+        box !== null && box !== document.body;
+        box = box.parentElement
+      ) {
+        if (getComputedStyle(box).overflowX !== 'visible') return true;
+      }
+      return false;
+    };
+    const past = [...document.querySelectorAll('body *')].filter(
+      (element) =>
+        element.getBoundingClientRect().right > window.innerWidth + 1 && !isClipped(element),
+    );
+    // Keep only the innermost: an element none of whose children also reach past the edge.
+    const innermost = past.filter(
+      (element) => !past.some((other) => element.contains(other) && other !== element),
+    );
+    return innermost
+      .slice(0, 5)
+      .map(
+        (element) =>
+          `${element.tagName.toLowerCase()}.${String(element.getAttribute('class') ?? '').slice(0, 120)}`,
+      )
+      .join(' | ');
+  });
+}
+
 test.describe('Story Atlas for readers (S1-E17-32 to S1-E17-35)', () => {
   test.describe.configure({ mode: 'serial' });
   test.beforeAll(() => {
@@ -270,7 +307,9 @@ test.describe('Story Atlas for readers (S1-E17-32 to S1-E17-35)', () => {
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
       );
-      expect(overflow, `${address} scrolls sideways`).toBeLessThanOrEqual(0);
+      // On a failure, name the innermost elements that reach past the screen's right edge.
+      const widest = overflow > 0 ? await elementsPastTheEdge(page) : '';
+      expect(overflow, `${address} scrolls sideways: ${widest}`).toBeLessThanOrEqual(0);
       await page.context().close();
     }
     // The story and the character get their names back, so the tests after this one read the

@@ -157,22 +157,26 @@ function BoardMoveHint() {
 /**
  * Focus follows the moved card once the board has redrawn with it in its new place: its grip
  * while the keyboard holds it picked up, so the arrow keys keep moving it, else the card itself.
+ * While a move waits for the writer's answer the note's "Put it back" holds the focus instead
+ * (BoardMoveNotice), so this waits until the note closes.
  *
  * @param storyline - the board as drawn now (a new one after each move)
  * @param movedCode - the card moved last, or null
  * @param pickedCode - the card the keyboard holds, or null
+ * @param isWaiting - whether a move waits for the writer's answer
  */
 function useFocusMovedCard(
   storyline: Storyline,
   movedCode: string | null,
   pickedCode: string | null,
+  isWaiting: boolean,
 ) {
   useEffect(() => {
-    if (movedCode === null) return;
+    if (movedCode === null || isWaiting) return;
     const gripId = `atlas-board-grip-${movedCode}`;
     const targetId = pickedCode === movedCode ? gripId : `atlas-board-card-${movedCode}`;
     document.getElementById(targetId)?.focus();
-  }, [storyline, movedCode, pickedCode]);
+  }, [storyline, movedCode, pickedCode, isWaiting]);
 }
 
 /** Over the board: the plain message after a failed move, and the note for a waiting move. */
@@ -244,7 +248,7 @@ export function ChapterBoard({
   const keyboard = useKeyboardPickUp(labelOf);
   const { pickedCode } = keyboard.pickUp;
 
-  useFocusMovedCard(storyline, movedCode, pickedCode);
+  useFocusMovedCard(storyline, movedCode, pickedCode, moves.pendingMove !== null);
 
   /** Moves a card and remembers it for the focus. */
   function move(code: string, target: BoardTarget) {
