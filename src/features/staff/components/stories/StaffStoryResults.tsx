@@ -24,6 +24,14 @@ import { wantsNewTab } from '../../lib/wantsNewTab';
 import { useStaffStoryWords } from '../../hooks/useStaffStoryWords';
 import { ShortUserId } from '../users/ShortUserId';
 import { languageAttributes } from '@/lib/text-direction';
+import {
+  staffTable,
+  staffTableBox,
+  staffTableCell,
+  staffTableHead,
+  staffTableHeading,
+  staffTableRow,
+} from '../../lib/staffTableClasses';
 
 /** What the results need to open a row in the side panel. */
 interface RowOpening {
@@ -141,38 +149,40 @@ function StoriesTable({ stories, openId, onOpen }: { stories: StaffStoryRow[] } 
   const { t } = useTranslation('staff');
   const { headings, cellsOf } = useColumns();
   return (
-    <table className="hidden w-full border-collapse type-body xl:table">
-      <caption className="sr-only">{t('stories.resultsHeading')}</caption>
-      <thead>
-        <tr className="border-b border-border text-left text-ink-muted">
-          {[t('stories.columns.story'), ...headings].map((heading) => (
-            <th key={heading} scope="col" className="py-2 pr-4 font-semibold">
-              {heading}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {stories.map((story) => (
-          // A click anywhere on the row opens it; the title link is the keyboard's way in.
-          <tr
-            key={story.id}
-            aria-current={story.id === openId ? 'true' : undefined}
-            onClick={() => onOpen(story.id)}
-            className={`cursor-pointer border-b border-border align-top ${story.id === openId ? 'bg-surface' : ''}`}
-          >
-            <td className="max-w-[220px] py-3 pr-4">
-              <StoryCell story={story} onOpen={onOpen} />
-            </td>
-            {cellsOf(story).map((cell, index) => (
-              <td key={headings[index]} className="py-3 pr-4">
-                {cell}
-              </td>
+    <div className={`hidden xl:block ${staffTableBox}`}>
+      <table className={staffTable}>
+        <caption className="sr-only">{t('stories.resultsHeading')}</caption>
+        <thead className={staffTableHead}>
+          <tr>
+            {[t('stories.columns.story'), ...headings].map((heading) => (
+              <th key={heading} scope="col" className={staffTableHeading}>
+                {heading}
+              </th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {stories.map((story) => (
+            // A click anywhere on the row opens it; the title link is the keyboard's way in.
+            <tr
+              key={story.id}
+              aria-current={story.id === openId ? 'true' : undefined}
+              onClick={() => onOpen(story.id)}
+              className={`cursor-pointer ${staffTableRow} ${story.id === openId ? 'bg-(--staff-pick)' : ''}`}
+            >
+              <td className={`max-w-[220px] ${staffTableCell}`}>
+                <StoryCell story={story} onOpen={onOpen} />
+              </td>
+              {cellsOf(story).map((cell, index) => (
+                <td key={headings[index]} className={staffTableCell}>
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
