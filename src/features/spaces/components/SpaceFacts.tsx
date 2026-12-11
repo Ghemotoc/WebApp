@@ -49,10 +49,19 @@ function spaceFacts(space: Space, t: ReturnType<typeof useSpacesTranslation>['t'
  * Renders the line.
  *
  * @param props.space - the space
- * @param props.before - facts to show first, such as "214 members · run by inkwolf"
+ * @param props.before - facts to show first, such as "Class space"
+ * @param props.after - facts to show last, such as "214 members"
  * @returns a meta line of three to six facts
  */
-export function SpaceFacts({ space, before = [] }: { space: Space; before?: MetaFact[] }) {
+export function SpaceFacts({
+  space,
+  before = [],
+  after = [],
+}: {
+  space: Space;
+  before?: MetaFact[];
+  after?: MetaFact[];
+}) {
   const { t } = useSpacesTranslation();
-  return <MetaLine facts={[...before, ...spaceFacts(space, t)]} />;
+  return <MetaLine facts={[...before, ...spaceFacts(space, t), ...after]} />;
 }

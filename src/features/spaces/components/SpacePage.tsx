@@ -4,9 +4,10 @@
  *
  * Who shows it: the router; every space row, the forum index's Spaces card and a space thread's
  * breadcrumb link here. Anyone can read a space the database lets them see.
- * What it shows, as on the board: the breadcrumb, the header (SpaceHeaderCard), the space's
- * threads with "New thread" (the forums' ThreadList on the space's own forum), and beside them
- * the owner's requests (owner only), the rules and who runs it. Where only members may read, a
+ * What it shows, as on board F08 (NEWLOOK-9b): the breadcrumb and the header (SpaceHeaderCard,
+ * which holds "New thread" and "Joined"), the space's threads (the forums' ThreadList on the
+ * space's own forum, without its own start link), and beside them the owner's requests (owner
+ * only), the rules, who runs it and the box ad. Where only members may read, a
  * reader outside it sees a note instead of the threads (criterion 5).
  * Moderators (part b, S1-E8-07) show in "Who runs it", and the requests card shows for anyone
  * holding the members power. In a class space (bundle CLASSES, part a; S1-E8-11), a member whose
@@ -15,14 +16,14 @@
  * BOOKS-8 a class space has its own page, ClassSpaceContent (board G03). The owner's welcome note shows at the top for a
  * new member until "Got it" (SpaceWelcomeNote; bundle 14d IDEAS-3, part d). Above it, the
  * moderator the owner offered the space to sees the offer with Accept and Decline
- * (SpaceHandoverOffer, part e). Not yet, as noted in docs/board-fixes.md: Share and the ad slot.
+ * (SpaceHandoverOffer, part e). Share and Report stay buttons in the header until the More menu
+ * (docs/board-fixes.md).
  * What it calls: useSpace → space_page().
  */
 import { useParams } from 'react-router';
 
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
-import { useSession } from '@/features/auth/hooks/useSession';
 import { ThreadList } from '@/features/forums/components/ThreadList';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 
@@ -60,7 +61,6 @@ function postingNoteKey(space: Space): string | null {
  */
 function SpaceThreads({ space }: { space: Space }) {
   const { t } = useSpacesTranslation();
-  const { userId } = useSession();
   if (space.viewer.waitsForAccount) {
     return <Notice tone="info">{t('threads.waitsForAccount')}</Notice>;
   }
@@ -69,51 +69,57 @@ function SpaceThreads({ space }: { space: Space }) {
   return (
     <ThreadList
       forumSlug={space.forumSlug}
-      startAddress={`/spaces/${space.slug}/new`}
       note={noteKey === null ? undefined : t(noteKey)}
-      canStart={userId === null || space.viewer.canPost}
+      canStart={false}
     />
   );
 }
 
 /**
- * The space, once it has loaded.
+ * The space, once it has loaded (board F08): the header and threads on the left, the side
+ * column on the right from 1200 px (400 px wide, 48 px apart, as every new-look page with a side
+ * column), stacked below on smaller screens.
  *
- * @returns the breadcrumb, the header and the two columns
+ * @returns the two columns
  */
 function SpaceContent({ space }: { space: Space }) {
   const { t } = useSpacesTranslation();
   return (
-    <>
-      <SpaceBreadcrumb current={space.name} />
-      <SpaceHeaderCard space={space} />
-      {/* CALM-9b (board simplified F08): 2.4 to 1 from 1024 px, 56 px apart. */}
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,2.4fr)_minmax(0,1fr)] lg:items-start lg:gap-12">
-        <div className="flex min-w-0 flex-col gap-8">
-          <SpaceHandoverOffer space={space} />
-          <SpaceModeratorInviteNote space={space} />
-          <SpaceWelcomeNote space={space} />
-          {space.isLocked && (
-            <Notice
-              tone="info"
-              title={t(space.isArchived ? 'classSpace.archivedTitle' : 'classSpace.lockedTitle')}
-            >
-              {t('classSpace.lockedText')}
-            </Notice>
-          )}
-          <SpaceThreads space={space} />
-          {/* A public space's ad slot; a class space never has one (Q70; the server agrees). */}
-          <PageAdSlot pageKey="space" position={1} context={{ spaceSlug: space.slug }} />
+    <div className="grid items-start gap-12 min-[1200px]:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="flex min-w-0 flex-col gap-10">
+        <div className="flex flex-col gap-4">
+          <SpaceBreadcrumb current={space.name} />
+          <SpaceHeaderCard space={space} />
         </div>
-        <aside className="flex flex-col gap-8">
-          {space.joining === 'approve' && space.kind === 'open' && (
-            <SpaceRequestsCard space={space} />
-          )}
-          <SpaceRulesCard space={space} />
-          <SpaceRunsCard space={space} />
-        </aside>
+        <SpaceHandoverOffer space={space} />
+        <SpaceModeratorInviteNote space={space} />
+        <SpaceWelcomeNote space={space} />
+        {space.isLocked && (
+          <Notice
+            tone="info"
+            title={t(space.isArchived ? 'classSpace.archivedTitle' : 'classSpace.lockedTitle')}
+          >
+            {t('classSpace.lockedText')}
+          </Notice>
+        )}
+        <SpaceThreads space={space} />
       </div>
-    </>
+      <aside className="flex min-w-0 flex-col gap-5" aria-label={t('rules.title')}>
+        {space.joining === 'approve' && space.kind === 'open' && (
+          <SpaceRequestsCard space={space} />
+        )}
+        <SpaceRulesCard space={space} />
+        <SpaceRunsCard space={space} />
+        {/* A public space's box ad at the foot of the side column (board F08); a class space
+            never has one (Q70; the server agrees). */}
+        <PageAdSlot
+          pageKey="space"
+          position={1}
+          context={{ spaceSlug: space.slug }}
+          isSpaceReserved={false}
+        />
+      </aside>
+    </div>
   );
 }
 
@@ -137,7 +143,7 @@ export function SpacePage() {
   const { spaceSlug = '' } = useParams();
   const read = useSpace(spaceSlug);
   return (
-    <PageContainer className="flex flex-col gap-6 py-8">
+    <PageContainer className="flex flex-col gap-6 pt-10 pb-12">
       {read.isError && <Notice tone="error">{t('space.loadFailed')}</Notice>}
       {read.data === null && <SpaceNotFound />}
       {read.data !== undefined && read.data !== null && <SpaceOrClass space={read.data} />}

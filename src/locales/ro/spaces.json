@@ -40,7 +40,8 @@
     "back": "Înapoi la spații",
     "loadFailed": "Nu am putut încărca spațiul. Încearcă din nou peste puțin timp.",
     "membersLink": "Membri",
-    "logLink": "Jurnalul moderării"
+    "logLink": "Jurnalul moderării",
+    "ownerLine": "proprietar"
   },
   "join": {
     "join": "Intră în spațiu",
@@ -55,7 +56,13 @@
     "noteModerator": "Ajuți la moderarea acestui spațiu.",
     "noteOwner": "Tu conduci acest spațiu.",
     "noteOtherGroup": "Spațiul primește membri din altă grupă de vârstă, așa că îl poți citi, dar nu poți intra.",
-    "noteNotActive": "Contul nu poate intra încă în spații."
+    "noteNotActive": "Contul nu poate intra încă în spații.",
+    "joined": "Te-ai alăturat",
+    "leaveTitle": "Părăsești {{name}}?",
+    "leaveTextApprove": "Discuțiile și răspunsurile deja postate rămân. Proprietarul verifică fiecare cerere, așa că revenirea înseamnă o cerere nouă.",
+    "leaveTextOpen": "Discuțiile și răspunsurile deja postate rămân. Oricine din grupa de vârstă poate intra din nou.",
+    "stay": "Rămân",
+    "leaveConfirm": "Părăsește"
   },
   "threads": {
     "membersOnly": "Aici postează doar membrii. Intră în spațiu ca să începi o discuție sau să răspunzi.",
@@ -66,13 +73,14 @@
   "rules": {
     "title": "Regulile spațiului",
     "none": "Încă nu există reguli.",
-    "guidelines": "Regulile comunității se aplică și aici."
+    "guidelines": "Regulile comunității {{productName}} se aplică și aici.",
+    "setBy": "Stabilite de proprietar."
   },
   "runs": {
     "title": "Cine îl conduce",
     "owner": "A creat spațiul",
-    "note": "Echipa noastră de moderare poate interveni în orice spațiu.",
-    "moderator": "Moderează: {{powers}}"
+    "note": "Fiecare acțiune a unui moderator este înregistrată.",
+    "moderator": "Moderator · {{powers}}"
   },
   "requests": {
     "title": "Cereri de intrare",

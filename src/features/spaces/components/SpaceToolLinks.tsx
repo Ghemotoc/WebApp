@@ -8,12 +8,13 @@
  */
 import { Link } from 'react-router';
 
+import { buttonClassName } from '@/components/ui/buttonStyles';
+
 import type { Space } from '../api/spaces';
 import { useSpacesTranslation } from '../registerSpacesTranslations';
 
-/** The pill-shaped link style, as the board's header buttons. */
-const toolLink =
-  'inline-flex h-12 items-center rounded-full button-glass px-4 type-body font-semibold no-underline';
+/** The quiet button's look, as the header's other buttons (board F08, NEWLOOK-9b). */
+const toolLink = buttonClassName({ variant: 'secondary' });
 
 /** One link: where it goes and its words' key. */
 interface ToolLink {
@@ -49,12 +50,12 @@ export function SpaceToolLinks({ space }: { space: Space }) {
   const links = toolLinksFor(space);
   if (links.length === 0) return null;
   return (
-    <div className="flex flex-wrap gap-2 md:justify-end">
+    <>
       {links.map((link) => (
         <Link key={link.to} to={link.to} className={toolLink}>
           {t(link.labelKey)}
         </Link>
       ))}
-    </div>
+    </>
   );
 }
