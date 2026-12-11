@@ -180,7 +180,8 @@ function RequestsList({
 /** The section's look: a card on the space's page, plain on the members page (board F11). */
 const sectionClasses = {
   card: 'flex flex-col gap-2 rounded-card border border-border bg-surface px-6 py-4',
-  plain: 'flex flex-col gap-2',
+  // Board F11 (NEWLOOK-9b): a box of the settings layout, as SettingsBox.
+  plain: 'flex min-w-0 scroll-mt-6 flex-col gap-4 rounded-card bg-surface px-6 py-6',
 };
 
 /**

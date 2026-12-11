@@ -40,7 +40,8 @@
     "back": "Înapoi la spații",
     "loadFailed": "Nu am putut încărca spațiul. Încearcă din nou peste puțin timp.",
     "membersLink": "Membri",
-    "logLink": "Jurnalul moderării"
+    "logLink": "Jurnalul moderării",
+    "ownerLine": "proprietar"
   },
   "join": {
     "join": "Intră în spațiu",
@@ -55,7 +56,13 @@
     "noteModerator": "Ajuți la moderarea acestui spațiu.",
     "noteOwner": "Tu conduci acest spațiu.",
     "noteOtherGroup": "Spațiul primește membri din altă grupă de vârstă, așa că îl poți citi, dar nu poți intra.",
-    "noteNotActive": "Contul nu poate intra încă în spații."
+    "noteNotActive": "Contul nu poate intra încă în spații.",
+    "joined": "Te-ai alăturat",
+    "leaveTitle": "Părăsești {{name}}?",
+    "leaveTextApprove": "Discuțiile și răspunsurile deja postate rămân. Proprietarul verifică fiecare cerere, așa că revenirea înseamnă o cerere nouă.",
+    "leaveTextOpen": "Discuțiile și răspunsurile deja postate rămân. Oricine din grupa de vârstă poate intra din nou.",
+    "stay": "Rămân",
+    "leaveConfirm": "Părăsește"
   },
   "threads": {
     "membersOnly": "Aici postează doar membrii. Intră în spațiu ca să începi o discuție sau să răspunzi.",
@@ -66,13 +73,14 @@
   "rules": {
     "title": "Regulile spațiului",
     "none": "Încă nu există reguli.",
-    "guidelines": "Regulile comunității se aplică și aici."
+    "guidelines": "Regulile comunității {{productName}} se aplică și aici.",
+    "setBy": "Stabilite de proprietar."
   },
   "runs": {
     "title": "Cine îl conduce",
     "owner": "A creat spațiul",
-    "note": "Echipa noastră de moderare poate interveni în orice spațiu.",
-    "moderator": "Moderează: {{powers}}"
+    "note": "Fiecare acțiune a unui moderator este înregistrată.",
+    "moderator": "Moderator · {{powers}}"
   },
   "requests": {
     "title": "Cereri de intrare",
@@ -101,7 +109,7 @@
     "introUnknown": "Avem nevoie de grupa ta de vârstă înainte să poți crea un spațiu.",
     "logIn": "Intră ca să creezi un spațiu.",
     "name": "Nume",
-    "nameHint": "Fiecare nume poate fi folosit o singură dată. Poți numi un spațiu după o carte sau un autor.",
+    "nameHint": "Fiecare nume poate fi folosit o singură dată. Un spațiu poate purta numele unei cărți sau al unui autor.",
     "nameAvailable": "Numele este liber.",
     "nameChecking": "Verificăm numele…",
     "description": "Descriere",
@@ -136,7 +144,7 @@
     "postingAnyone": "Oricine are cont",
     "postingAnyoneNote": "Oricine din grupa de vârstă a spațiului. Potrivit pentru discuții deschise.",
     "postingMembers": "Doar membrii",
-    "postingMembersNote": "Cititorii pot citi în continuare. Doar membrii pot începe discuții și răspunde.",
+    "postingMembersNote": "Oricine poate citi în continuare. Doar membrii încep discuții și răspund.",
     "joining": "Cum se intră",
     "joiningApprove": "Aprob eu fiecare cerere",
     "joiningOpen": "Oricine poate intra imediat",
@@ -156,13 +164,29 @@
     "bannerHint": "Una dintre culori sau o imagine a ta. Mărimea imaginii: 2800 × 400 px (7 la 1). Ține cuvintele și formele principale în caseta din mijloc: cardurile și telefoanele arată doar acea parte.",
     "bannerGuide": "Se vede pe orice ecran și pe carduri",
     "bannerChosen": "Ales: {{name}}",
-    "editIntro": "Doar proprietarul, un moderator cu dreptul de a schimba setările și echipa noastră de moderare le pot schimba.",
-    "aboutTitle": "Despre"
+    "editIntro": "Proprietarul, moderatorii cu dreptul de a schimba setările și moderatorii {{productName}} le pot schimba.",
+    "aboutTitle": "Despre",
+    "lead": "Oricine poate crea un spațiu și devine proprietarul lui.",
+    "aboutHint": "Numele, descrierea și regulile sunt necesare. Totul se poate schimba mai târziu.",
+    "lookTitle": "Aspect",
+    "lookHint": "Imaginile sunt verificate înainte să apară; până atunci spațiul arată culoarea bannerului.",
+    "whoTitle": "Cine se alătură și cine postează",
+    "whoHint16": "Spațiile țin grupele de vârstă separat. Pentru că ai cel puțin 16 ani, spațiul primește membri de la 16 ani, iar oricine, cu sau fără cont, îl poate citi.",
+    "whoHintUnder16": "Spațiile țin grupele de vârstă separat. Pentru că ai sub 16 ani, spațiul primește membri sub 16 ani, iar tu alegi cine îl poate citi.",
+    "joiningApproveNote": "Proprietarul sau un moderator răspunde fiecărei cereri.",
+    "joiningOpenNote": "Butonul Intră adaugă membrul pe loc.",
+    "menuLabel": "Părțile formularului",
+    "previewTitle": "Cum apare în liste",
+    "previewNote": "Culoarea bannerului apare ca o mică pătrățică. Un logo îi ia locul după ce este verificat.",
+    "previewName": "Numele spațiului",
+    "createNote": "Spațiul se deschide imediat după ce este creat, gata să trimiți linkul sau să inviți membri.",
+    "kindClassNeedsBadge": "Are nevoie de insigna de profesor."
   },
   "newThread": {
     "eyebrow": "Discuție nouă",
     "heading": "Discuție nouă",
-    "cannotPost": "Încă nu poți posta în acest spațiu. Întoarce-te la spațiu ca să intri în el."
+    "cannotPost": "Încă nu poți posta în acest spațiu. Întoarce-te la spațiu ca să intri în el.",
+    "seeSpace": "Vezi spațiul"
   },
   "failures": {
     "signed_out": "Intră mai întâi în cont.",
@@ -306,7 +330,7 @@
   },
   "log": {
     "title": "Jurnalul moderării",
-    "intro": "Tot ce au făcut în acest spațiu cine l-a creat, cei care moderează și echipa noastră de moderare, de la cel mai nou. Doar cine a creat spațiul și echipa noastră de moderare îl pot citi.",
+    "intro": "Aprobări, eliminări, postări ascunse cu motivul, schimbări de reguli, fixări și puteri.",
     "empty": "Nu s-a întâmplat nimic încă.",
     "loadFailed": "Nu am putut încărca jurnalul.",
     "showMore": "Arată 50 mai vechi",
@@ -373,7 +397,9 @@
     "anyone": "Oricine",
     "who": "Cine",
     "when": "Când",
-    "what": "Ce s-a întâmplat"
+    "what": "Ce s-a întâmplat",
+    "boxTitle": "Fiecare acțiune, de la cea mai nouă",
+    "boxHint": "Doar proprietarul și moderatorii {{productName}} văd acest jurnal."
   },
   "bannerPicture": {
     "title": "Imaginea de banner",

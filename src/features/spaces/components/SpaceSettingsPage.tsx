@@ -7,7 +7,10 @@
  * saving, for anyone holding the settings power (the owner, a moderator given it, or our
  * moderation team; part b, S1-E8-07), then the Logo card (G8b) and the Banner picture card
  * (part c) for the same people while picture uploads are on. The page title is "Space settings"
- * under the space's name, as on board SpaceSettings (G8b). Under them, the Moderators card for the owner and our
+ * in the side column of the settings layout (SpaceToolsLayout, board F10, NEWLOOK-9b), with the
+ * menu of the space's pages and "How it shows in lists"; the boxes fill the main column, the
+ * form's (About, Look, Who can join and post, then Save changes) first, then the logo and banner
+ * picture, the welcome note, Moderators and Hand the space over. Under them, the Moderators card for the owner and our
  * moderation team (SpaceModeratorsCard). In a class space (bundle CLASSES, part a; S1-E8-11), the
  * class invite card for anyone holding the members power (ClassInviteCard). Part b adds, in a
  * class space, the members still waiting to read (ClassWaitingCard, same power) and the lock at the
@@ -41,12 +44,11 @@ import { ClassSchoolCard } from './ClassSchoolCard';
 import { ClassWaitingCard } from './ClassWaitingCard';
 import { SpaceBannerPictureCard } from './SpaceBannerPictureCard';
 import { SpaceForm } from './SpaceForm';
-import { SpaceFormCard } from './SpaceFormCard';
 import { SpaceHandoverCard } from './SpaceHandoverCard';
 import { SpaceLogoCard } from './SpaceLogoCard';
 import { SpaceModeratorsCard } from './SpaceModeratorsCard';
 import { SpaceNotFound } from './SpaceNotFound';
-import { SpaceToolsHeader } from './SpaceToolsHeader';
+import { SpaceToolsLayout } from './SpaceToolsLayout';
 import { SpaceWelcomeNoteCard } from './SpaceWelcomeNoteCard';
 
 /**
@@ -71,7 +73,7 @@ function settingsOf(space: Space): SpaceSettings {
  * The form, for the space's owner.
  *
  * @param props.space - the space
- * @returns the card with the form and the saved note
+ * @returns the form's boxes (About, Look, Who can join and post) and the saved note
  */
 function SettingsForm({ space }: { space: Space }) {
   const { t } = useSpacesTranslation();
@@ -86,7 +88,7 @@ function SettingsForm({ space }: { space: Space }) {
   }
 
   return (
-    <SpaceFormCard title={t('form.aboutTitle')} headingLevel="h2" headingId="space-about-heading">
+    <div className="flex flex-col gap-4">
       <div aria-live="polite">{isSaved && <Notice tone="success">{t('form.saved')}</Notice>}</div>
       <SpaceForm
         initial={settingsOf(space)}
@@ -99,7 +101,7 @@ function SettingsForm({ space }: { space: Space }) {
         isRunning={updating.isRunning}
         cancelTo={`/spaces/${space.slug}`}
       />
-    </SpaceFormCard>
+    </div>
   );
 }
 
@@ -175,8 +177,8 @@ function SettingsCards({ space }: { space: Space }) {
     <>
       <ClassCards space={space} />
       {canManage && <SettingsForm key={space.slug} space={space} />}
-      {canManage && <SpaceWelcomeNoteCard key={`welcome-${space.slug}`} space={space} />}
       {canManage && <SpacePictureCards space={space} />}
+      {canManage && <SpaceWelcomeNoteCard key={`welcome-${space.slug}`} space={space} />}
       {canAppoint && <SpaceModeratorsCard space={space} />}
       {/* IDEAS-3e: only the owner may hand the space over. */}
       {space.viewer.canHandOver && <SpaceHandoverCard space={space} />}
@@ -195,15 +197,19 @@ export function SpaceSettingsPage() {
   const read = useSpace(spaceSlug);
   const space = read.data;
   return (
-    <PageContainer className="flex flex-col gap-12 pt-8 pb-20">
+    <PageContainer className="flex flex-col gap-6 pt-10 pb-20">
       {read.isError && <Notice tone="error">{t('space.loadFailed')}</Notice>}
       {space === null && <SpaceNotFound />}
       {space !== undefined && space !== null && (
-        <>
-          {/* Board F10 (bundle BOOKS-7): the shared header with the row of the space's pages. */}
-          <SpaceToolsHeader space={space} title={t('space.settings')} intro={t('form.editIntro')} />
+        // Board F10 (NEWLOOK-9b): the settings layout, the space's side column on the left.
+        <SpaceToolsLayout
+          space={space}
+          title={t('space.settings')}
+          crumb={t('sections.settings')}
+          intro={t('form.editIntro')}
+        >
           <SettingsCards space={space} />
-        </>
+        </SpaceToolsLayout>
       )}
     </PageContainer>
   );

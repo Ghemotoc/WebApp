@@ -1,5 +1,5 @@
 /**
- * useSpaceNameCheck: "This name is available." under the create form's name field (bundle
+ * useSpaceNameCheck: "This name is free." under the create form's name field (bundle
  * FORUMS-2, part a; story S1-E8-06; board 5.3).
  *
  * Who calls it: SpaceNameField. What it calls: ../api/spaces.ts checkSpaceName() →

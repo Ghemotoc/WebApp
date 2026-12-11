@@ -8,7 +8,7 @@
  * Who shows it: the router; "Members" on the space's header and in the row of its pages links
  * here, for the owner, moderators with the members power and our moderation team. Anyone else is
  * told they can't manage members; the database checks again (space_member_list() and the rest).
- * What it calls: useSpace → space_page(); SpaceToolsHeader, SpaceRequestsCard, SpaceMembersList
+ * What it calls: useSpace → space_page(); SpaceToolsLayout, SpaceRequestsCard, SpaceMembersList
  * and SpaceBlockedList.
  */
 import { useParams } from 'react-router';
@@ -24,7 +24,7 @@ import { SpaceBlockedList } from './SpaceBlockedList';
 import { SpaceMembersList } from './SpaceMembersList';
 import { SpaceNotFound } from './SpaceNotFound';
 import { SpaceRequestsCard } from './SpaceRequestsCard';
-import { SpaceToolsHeader } from './SpaceToolsHeader';
+import { SpaceToolsLayout } from './SpaceToolsLayout';
 
 /**
  * Renders the page.
@@ -45,13 +45,15 @@ export function SpaceMembersPage() {
     );
   }
   return (
-    <PageContainer className="flex flex-col gap-16 pt-8 pb-20">
-      <SpaceToolsHeader
+    <PageContainer className="flex flex-col gap-6 pt-10 pb-20">
+      {/* Board F11 (NEWLOOK-9b): the settings layout, each section a box. */}
+      <SpaceToolsLayout
         space={space}
         title={t('members.title')}
         intro={t('members.introCount', { count: space.memberCount })}
-      />
-      <MembersSections space={space} />
+      >
+        <MembersSections space={space} />
+      </SpaceToolsLayout>
     </PageContainer>
   );
 }

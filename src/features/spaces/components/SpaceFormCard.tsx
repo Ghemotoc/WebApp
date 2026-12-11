@@ -5,7 +5,10 @@
  * The page's main card (headingLevel 'h1') follows the boards' page header: the eyebrow, the page
  * title in Funnel Display at up to 72 px and the lead line sit above a glass card with 28 px
  * corners, up to 760 px wide, that holds the form. Every other card on the page (headingLevel
- * 'h2') carries its heading inside it, with an eyebrow when it adds something.
+ * 'h2') carries its heading inside it, with an eyebrow when it adds something; since NEWLOOK-9b
+ * (board F10) it is drawn as the settings layout's box (the kit's .setcard, as SettingsBox): an
+ * Isabelline box with 16 px corners, no edge or shadow, the heading in the heading type and the
+ * intro as a meta line.
  * Who uses it: NewSpacePage and SpaceSettingsPage (the settings form, then the welcome note,
  * logo, banner picture and Moderators cards, each with a second-level heading of its own).
  */
@@ -26,9 +29,12 @@ interface SpaceFormCardProps {
   children: ReactNode;
 }
 
-/** The glass card's own classes. */
+/** The page's main card (NewSpacePage's refusals): the older card, up to 760 px wide. */
 const cardClasses =
   'flex max-w-[760px] flex-col gap-6 rounded-card border border-border bg-surface p-4 shadow-card md:p-8';
+
+/** A box of the settings layout (board F10, the kit's .setcard; SettingsBox draws the same). */
+const boxClasses = 'flex min-w-0 scroll-mt-6 flex-col gap-4 rounded-card bg-surface px-6 py-6';
 
 /**
  * Renders the card.
@@ -61,16 +67,13 @@ export function SpaceFormCard({
     );
   }
   return (
-    <section aria-labelledby={headingId} className={cardClasses}>
-      <div className="flex flex-col gap-2">
+    <section aria-labelledby={headingId} className={boxClasses}>
+      <div className="flex flex-col gap-1">
         {eyebrow !== undefined && <Eyebrow>{eyebrow}</Eyebrow>}
-        <h2
-          id={headingId}
-          className="m-0 font-heading type-heading leading-tight font-bold text-ink-heading"
-        >
+        <h2 id={headingId} className="m-0 type-heading">
           {title}
         </h2>
-        {intro !== undefined && <p className="m-0 type-body text-ink-muted">{intro}</p>}
+        {intro !== undefined && <p className="m-0 type-meta text-ink-muted">{intro}</p>}
       </div>
       {children}
     </section>

@@ -40,7 +40,8 @@
     "back": "Back to the spaces",
     "loadFailed": "We couldn’t load this space. Try again in a moment.",
     "membersLink": "Members",
-    "logLink": "Moderation log"
+    "logLink": "Moderation log",
+    "ownerLine": "owner"
   },
   "join": {
     "join": "Join space",
@@ -55,7 +56,13 @@
     "noteModerator": "You help moderate this space.",
     "noteOwner": "You run this space.",
     "noteOtherGroup": "This space takes members from another age group, so you can read it but not join.",
-    "noteNotActive": "This account can’t join spaces yet."
+    "noteNotActive": "This account can’t join spaces yet.",
+    "joined": "Joined",
+    "leaveTitle": "Leave {{name}}?",
+    "leaveTextApprove": "Threads and replies already posted stay. The owner checks each request, so joining again means asking again.",
+    "leaveTextOpen": "Threads and replies already posted stay. Joining again is open to anyone in the age group.",
+    "stay": "Stay",
+    "leaveConfirm": "Leave"
   },
   "threads": {
     "membersOnly": "Only members can post here. Join to start a thread or reply.",
@@ -66,13 +73,14 @@
   "rules": {
     "title": "Space rules",
     "none": "The owner hasn’t written any rules yet.",
-    "guidelines": "The community guidelines apply here too."
+    "guidelines": "The {{productName}} community guidelines apply here too.",
+    "setBy": "Set by the owner."
   },
   "runs": {
     "title": "Who runs it",
     "owner": "Owner",
-    "note": "Our moderation team can take action in any space.",
-    "moderator": "Moderator: {{powers}}"
+    "note": "Every moderator action is logged.",
+    "moderator": "Moderator · {{powers}}"
   },
   "requests": {
     "title": "Requests to join",
@@ -101,8 +109,8 @@
     "introUnknown": "We need to know your age group before you can start a space.",
     "logIn": "Get in to create a space.",
     "name": "Name",
-    "nameHint": "Each name can only be used once. You can name a space after a book or an author.",
-    "nameAvailable": "This name is available.",
+    "nameHint": "Each name can only be used once. A space can be named after a book or an author.",
+    "nameAvailable": "This name is free.",
     "nameChecking": "Checking the name…",
     "description": "Description",
     "rules": "Rules (optional)",
@@ -134,9 +142,9 @@
     "readersEverybodyNote": "Anyone can read it, but only under-16s can join or post.",
     "posting": "Who can post",
     "postingAnyone": "Anyone with an account",
-    "postingAnyoneNote": "Anyone in your space’s age group. Good for open discussion.",
+    "postingAnyoneNote": "Anyone in the space’s age group. Good for open discussion.",
     "postingMembers": "Members only",
-    "postingMembersNote": "Readers can still read. Only members can start threads and reply.",
+    "postingMembersNote": "Everyone can still read. Only members start threads and reply.",
     "joining": "How people join",
     "joiningApprove": "I approve each request",
     "joiningOpen": "Anyone can join straight away",
@@ -156,13 +164,29 @@
     "bannerHint": "One of the colours, or your own picture. Picture size: 2800 × 400 px (7 to 1). Keep words and the main shapes inside the middle box: cards and phones show only that part.",
     "bannerGuide": "Shows on every screen and on cards",
     "bannerChosen": "Chosen: {{name}}",
-    "editIntro": "Only the owner, a moderator given the settings power and our moderation team can change these.",
-    "aboutTitle": "About"
+    "editIntro": "The owner, moderators with the settings power and the {{productName}} moderators can change these.",
+    "aboutTitle": "About",
+    "lead": "Anyone can create a space and becomes its owner.",
+    "aboutHint": "Name, description and rules are needed. Everything here can be changed later.",
+    "lookTitle": "Look",
+    "lookHint": "Pictures are checked before they show; until then the space shows its banner colour.",
+    "whoTitle": "Who can join and post",
+    "whoHint16": "Spaces keep age groups apart. Because you’re 16 or over, this space takes members 16 and over, and anyone, with or without an account, can read it.",
+    "whoHintUnder16": "Spaces keep age groups apart. Because you’re under 16, this space takes members under 16, and you choose who can read it.",
+    "joiningApproveNote": "The owner or a moderator answers each request.",
+    "joiningOpenNote": "Join adds a member at once.",
+    "menuLabel": "Parts of the form",
+    "previewTitle": "How it shows in lists",
+    "previewNote": "The banner colour shows as a small tile. A logo takes its place once it is checked.",
+    "previewName": "Space name",
+    "createNote": "The space opens as soon as it is made, ready to share the link or invite members.",
+    "kindClassNeedsBadge": "Needs a Teacher badge."
   },
   "newThread": {
     "eyebrow": "New thread",
     "heading": "New thread",
-    "cannotPost": "You can’t post in this space yet. Go back to the space to join it."
+    "cannotPost": "You can’t post in this space yet. Go back to the space to join it.",
+    "seeSpace": "See the space"
   },
   "failures": {
     "signed_out": "Log in first.",
@@ -306,7 +330,7 @@
   },
   "log": {
     "title": "Moderation log",
-    "intro": "Everything the owner, the moderators and our moderation team have done in this space, newest first. Only the owner and our moderation team can read it.",
+    "intro": "Approvals, removals, hidden posts with the reason, rule changes, pins and powers.",
     "empty": "Nothing has happened yet.",
     "loadFailed": "We couldn’t load the log.",
     "showMore": "Show 50 older",
@@ -373,7 +397,9 @@
     "anyone": "Anyone",
     "who": "Who",
     "when": "When",
-    "what": "What happened"
+    "what": "What happened",
+    "boxTitle": "Every action, newest first",
+    "boxHint": "Only the owner and the {{productName}} moderators see this log."
   },
   "bannerPicture": {
     "title": "Banner picture",
