@@ -1,17 +1,14 @@
 /**
  * SupportFrame: the frame of the member's support pages since NEWLOOK-12b (boards J15, J20 and
- * J21): Settings' two columns, with "Settings" and the menu at the side (Account open, because
- * support requests belong to that group) and, beside them, the trail "Settings / Account /
- * Support requests / …", then the page's own title row and content.
+ * J21): Settings' frame with Account open, because support requests belong to that group, and the
+ * trail "Settings / Account / Support requests / …".
  *
  * Who uses it: MySupportPage, NewSupportRequestPage and MySupportTicketPage.
- * What it calls: PageContainer, SettingsColumns, SettingsSideMenu and SupportBreadcrumb.
+ * What it calls: SettingsSubPage (features/account) and SupportBreadcrumb.
  */
 import type { ReactNode } from 'react';
 
-import { PageContainer } from '@/components/ui/PageContainer';
-import { SettingsColumns } from '@/components/ui/SettingsColumns';
-import { SettingsSideMenu } from '@/features/account/components/SettingsSideMenu';
+import { SettingsSubPage } from '@/features/account/components/SettingsSubPage';
 
 import { SupportBreadcrumb } from './SupportBreadcrumb';
 
@@ -31,14 +28,12 @@ export interface SupportFrameProps {
  */
 export function SupportFrame({ documentTitle, current, children }: SupportFrameProps) {
   return (
-    <PageContainer className="tmc-rise relative pt-12 pb-6">
-      <title>{documentTitle}</title>
-      <SettingsColumns side={<SettingsSideMenu open="account" />}>
-        <div className="flex min-w-0 flex-col gap-6">
-          <SupportBreadcrumb current={current} />
-          {children}
-        </div>
-      </SettingsColumns>
-    </PageContainer>
+    <SettingsSubPage
+      documentTitle={documentTitle}
+      open="account"
+      trail={<SupportBreadcrumb current={current} />}
+    >
+      {children}
+    </SettingsSubPage>
   );
 }

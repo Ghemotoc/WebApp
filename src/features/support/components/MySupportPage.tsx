@@ -18,6 +18,7 @@ import { buttonClassName } from '@/components/ui/buttonStyles';
 import { MetaLine } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
+import { SettingsPageHead } from '@/components/ui/SettingsPageHead';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { dayAndTime } from '@/lib/dayAndTime';
 
@@ -29,7 +30,6 @@ import { useSupportTranslation } from '../registerSupportTranslations';
 import { ReportInsteadCard } from './ReportInsteadCard';
 import { SignedOutLine } from './SignedOutLine';
 import { SupportFrame } from './SupportFrame';
-import { SupportHead } from './SupportHead';
 
 /**
  * One request in the box (kit `.setrow`): the subject and its meta line, then a quiet Open whose
@@ -111,9 +111,9 @@ export function MySupportPage() {
   ) : undefined;
   return (
     <SupportFrame documentTitle={t('list.documentTitle')}>
-      <SupportHead title={t('list.title')} action={askForHelp}>
+      <SettingsPageHead title={t('list.title')} action={askForHelp}>
         <p className="m-0 type-meta text-ink-muted">{t('list.intro')}</p>
-      </SupportHead>
+      </SettingsPageHead>
       {isKnown && userId === null && <SignedOutLine />}
       {isSignedIn && <SignedInList />}
       <ReportInsteadCard />
