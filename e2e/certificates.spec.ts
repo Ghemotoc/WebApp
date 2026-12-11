@@ -198,7 +198,7 @@ test.describe('writing certificates (CLASSES-e, S1-E8-12)', () => {
     await expect(page).not.toHaveTitle('crest script ran');
     await page.getByRole('button', { name: 'Approve and sign' }).click();
     await expect(page.getByText('Signed: 1 certificate made or changed.')).toBeVisible();
-    await expect(page.getByText(certificate().code, { exact: true })).toBeVisible();
+    await expect(page.getByText(`code ${certificate().code}`, { exact: true })).toBeVisible();
     await page.context().close();
   });
 
