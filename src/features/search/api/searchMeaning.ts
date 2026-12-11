@@ -8,7 +8,7 @@
  */
 
 /** How long the page waits for the meaning before searching by words alone. */
-export const meaningWaitMs = 800;
+export const meaningWaitMs = 300;
 
 /**
  * Reads the meaning vector of a search's words.
