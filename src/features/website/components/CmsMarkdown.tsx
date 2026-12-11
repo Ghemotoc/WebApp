@@ -6,14 +6,18 @@
  * HTML (CLAUDE.md rule 8). Links to our own pages stay in the app; any other link opens with
  * rel="nofollow ugc noopener" and only when it is an http, https or mailto address
  * (src/lib/safe-links.ts). Headings start at h2, because the page has its own h1 (S1-E11-12:
- * one h1 and real headings). The product name placeholder is filled from the brand config.
+ * one h1 and real headings). The product name placeholder is filled from the brand config. Each
+ * h2 carries an id from its words (lib/cmsHeadings.ts), so the "In this page" box beside a help
+ * page can link to it (NEWLOOK-12b, board J26).
  */
-import type { ComponentPropsWithoutRef } from 'react';
+import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import Markdown, { type Components } from 'react-markdown';
 
 import { brand } from '@/config/brand';
 import { fillBrandTokens } from '@/features/legal/lib/fillBrandTokens';
 import { isAllowedLink } from '@/lib/safe-links';
+
+import { headingAnchor, textOfChildren } from '../lib/cmsHeadings';
 
 import { WebsiteLink } from './WebsiteLink';
 import { languageAttributes } from '@/lib/text-direction';
@@ -53,14 +57,26 @@ function CmsLink({ href, children }: ComponentPropsWithoutRef<'a'>) {
   );
 }
 
+/**
+ * A section heading: an h2 with an id from its words, the target of an "In this page" link.
+ *
+ * @returns the heading
+ */
+function SectionHeading({ children }: { children?: ReactNode }) {
+  return (
+    <h2
+      id={headingAnchor(textOfChildren(children))}
+      className="m-0 scroll-mt-24 font-heading type-heading text-ink-heading"
+    >
+      {children}
+    </h2>
+  );
+}
+
 /** How each Markdown element looks; h1 becomes h2 so the page keeps one h1. */
 const cmsComponents: Components = {
-  h1: ({ children }) => (
-    <h2 className="m-0 font-heading type-heading font-bold text-ink-heading">{children}</h2>
-  ),
-  h2: ({ children }) => (
-    <h2 className="m-0 font-heading type-heading font-bold text-ink-heading">{children}</h2>
-  ),
+  h1: ({ children }) => <SectionHeading>{children}</SectionHeading>,
+  h2: ({ children }) => <SectionHeading>{children}</SectionHeading>,
   h3: ({ children }) => (
     <h3 className="m-0 font-heading type-long font-bold text-ink-heading">{children}</h3>
   ),

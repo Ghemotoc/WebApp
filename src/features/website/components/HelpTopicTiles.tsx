@@ -1,6 +1,7 @@
 /**
- * HelpTopicTiles: the Help centre's sections as glass tiles, each with its help pages as links
- * (G5b; board Help, the grid of topics under "How can we help?").
+ * HelpTopicTiles: the Help centre's sections as tiles, each with its help pages as links (G5b;
+ * board Help, the grid of topics under "How can we help?"; since NEWLOOK-12b the flat Isabelline
+ * tiles of board J25, kit `.hltile`).
  *
  * The board draws one tile per topic. Our topics are the sections staff give each help page in
  * the CMS, so a tile is a section heading with that section's pages under it; the pages keep their
@@ -41,14 +42,14 @@ function pagesBySection(
 export function HelpTopicTiles({ pages }: { pages: ParsedEntry<HelpPageContent>[] }) {
   if (pages.length === 0) return null;
   return (
-    <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 xl:grid-cols-4">
+    <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
       {pagesBySection(pages).map(([section, sectionPages]) => (
         <li
           key={section}
           {...languageAttributes(sectionPages[0]?.languageCode)}
-          className="flex min-w-0 flex-col gap-3 rounded-card border border-border bg-surface p-6 shadow-card"
+          className="flex min-w-0 flex-col gap-3 rounded-card bg-surface p-6"
         >
-          <h2 className="m-0 font-heading type-subheading font-bold text-ink-heading">
+          <h2 className="m-0 font-heading type-subheading text-ink-heading">
             {withBrand(section)}
           </h2>
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
@@ -56,7 +57,7 @@ export function HelpTopicTiles({ pages }: { pages: ParsedEntry<HelpPageContent>[
               <li key={page.entryKey}>
                 <WebsiteLink
                   to={`/help/${page.entryKey}`}
-                  className="inline-flex min-h-6 items-center py-1 text-link underline"
+                  className="inline-flex min-h-6 items-center type-body break-words text-link underline underline-offset-3"
                 >
                   {withBrand(page.content.title)}
                 </WebsiteLink>

@@ -325,8 +325,10 @@
   },
   "first": {
     "heading": "Descarcă întâi poveștile",
-    "body": "După ce contul e șters, poveștile tale dispar definitiv. Salvează acum fiecare poveste și planul ei ca fișiere Word. Rămâi la acest pas.",
-    "button": "Descarcă întâi poveștile"
+    "body": "Poveștile șterse dispar definitiv.",
+    "button": "Descarcă întâi",
+    "details": "Fiecare poveste și planul ei ca fișiere Word, într-un ZIP. Pagina rămâne aici între timp.",
+    "start": "Descarcă poveștile"
   },
   "storyDownload": {
     "title": "Descarcă {{title}}",

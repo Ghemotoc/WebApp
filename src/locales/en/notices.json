@@ -1,10 +1,10 @@
 {
   "documentTitle": "Report illegal content · {{productName}}",
-  "heading": "Report illegal content",
-  "intro": "Anyone can use this form, with or without an account. Tell us where the content is and why you think it breaks the law. A person on our team reads every report.",
-  "contactPoint": "This form is our contact point for authorities, including for removal orders under Regulation (EU) 2021/784. We accept reports and orders in English and Romanian, and we act on removal orders within one hour.",
+  "title": "Report it.",
+  "lead": "Anyone can use this form, with or without an account. Say where the content is and why it breaks the law.",
+  "contactPoint": "Is someone in danger right now? Call these first. This form is also the contact point for authorities, including removal orders under Regulation (EU) 2021/784, in English and Romanian.",
   "form": {
-    "heading": "Report",
+    "heading": "Report illegal content",
     "kind": "What kind of content is it?",
     "required": "required",
     "optional": "optional",
@@ -21,7 +21,7 @@
     "website": "Leave this field empty",
     "send": "Send report",
     "sending": "Sending…",
-    "aPersonReads": "A person reads every report.",
+    "aPersonReads": "A person reads every report: a receipt first, then the decision and how to ask for another look.",
     "problems": {
       "kind_missing": "Choose what kind of content it is.",
       "url_missing": "Paste the exact link to the content.",
@@ -60,21 +60,7 @@
     "again": "Send another report",
     "home": "Back to {{productName}}"
   },
-  "next": {
-    "heading": "What happens next",
-    "steps": {
-      "receipt": "We email you a receipt with a reference number.",
-      "check": "A person on our team checks the content against the law and our rules.",
-      "decision": "We email you our decision and how to ask us to look again."
-    }
-  },
-  "account": {
-    "heading": "Have an account?",
-    "body": "Log in and use the Report button on the story, chapter or profile. It fills in the link for you.",
-    "logIn": "Get in"
-  },
   "details": {
-    "heading": "Contact details",
     "body": "We use your name and email only to handle this report. We keep them for 3 years after your report is closed, then delete them.",
     "privacy": "Read the Privacy notice"
   }

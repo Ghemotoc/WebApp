@@ -1,7 +1,8 @@
 /**
- * MailBreadcrumb: "Settings / Moderator mail / …" at the top of the member's moderator mail pages
- * (user stories bundle 10, boards J22, J23 and J24; it replaces the "‹ Settings" back link of
- * bundle G8c).
+ * MailBreadcrumb: "Settings / Privacy and safety / Moderator mail / …" at the top of the member's
+ * moderator mail pages (user stories bundle 10, boards J22, J23 and J24; it replaces the
+ * "‹ Settings" back link of bundle G8c; the Privacy and safety step since NEWLOOK-12b, where
+ * the pages sit inside that Settings group).
  *
  * On the list the trail ends at "Moderator mail"; on a thread or the form it adds that page as the
  * last step.
@@ -25,8 +26,11 @@ export interface MailBreadcrumbProps {
  */
 export function MailBreadcrumb({ current }: MailBreadcrumbProps) {
   const { t } = useMailTranslation();
-  // Step 1: Settings, where the moderator mail is linked from.
-  const steps: BreadcrumbStep[] = [{ label: t('breadcrumb.settings'), to: '/settings' }];
+  // Step 1: Settings, then its Privacy and safety group, where the moderator mail is linked from.
+  const steps: BreadcrumbStep[] = [
+    { label: t('breadcrumb.settings'), to: '/settings' },
+    { label: t('breadcrumb.privacy'), to: '/settings#privacy' },
+  ];
   // Step 2: the list is a link only when a page below it is open.
   if (current === undefined) {
     steps.push({ label: t('list.title') });

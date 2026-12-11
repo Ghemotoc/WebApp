@@ -325,8 +325,10 @@
   },
   "first": {
     "heading": "Download stories first",
-    "body": "Once your account is deleted, your stories are gone for good. Save every story and its plan as Word files now. You’ll stay on this step.",
-    "button": "Download stories first"
+    "body": "Deleted stories are gone for good.",
+    "button": "Download first",
+    "details": "Every story and its plan as Word files, in one ZIP. The page stays here meanwhile.",
+    "start": "Download stories"
   },
   "storyDownload": {
     "title": "Download {{title}}",

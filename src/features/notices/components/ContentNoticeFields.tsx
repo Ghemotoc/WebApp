@@ -35,8 +35,9 @@ function NotifierFields({ draft, problems, onChange }: NoticeFieldsProps) {
   const messageFor = useProblemMessage();
   const isRequired = !isContactOptional(draft.kind);
   return (
-    // One under the other, as on board J11 (bundle 10).
-    <div className="flex flex-col gap-4">
+    // Side by side from 600 px, as on board J11 (kit `.hjtwo`); the board's 180 px email column
+    // is too narrow for an address and its hint, so the two share the row (docs/board-fixes.md).
+    <div className="grid gap-4 min-[600px]:grid-cols-2">
       <TextInput
         id="notice-name"
         label={labelFor('form.name', isRequired)}

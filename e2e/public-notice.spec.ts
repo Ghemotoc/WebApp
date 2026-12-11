@@ -15,6 +15,8 @@
  *   alert is logged;
  * - moderators see the order on the queue, its notice on the case page, and the unmatched notices
  *   to check by hand, which they close with a note;
+ * - the emergency number and the children's helpline for the visitor's country sit under the
+ *   title as two notes (NEWLOOK-12b, board J11), and "Wrong country?" changes them;
  * - the page passes axe and doesn't scroll sideways at 390, 768 and 1440 px.
  * Test data: synthetic @example.com addresses and addresses we don't host, so no seed case
  * changes; the rows are removed at the end.
@@ -40,9 +42,7 @@ async function openReportForm(page: Page) {
   await page.clock.install({ time: Date.now() - 10_000 });
   await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
   await page.goto('/report');
-  await expect(
-    page.getByRole('heading', { name: 'Report illegal content', level: 1 }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Report it.', level: 1 })).toBeVisible();
 }
 
 /** Opens a staff address in English as the moderator persona. */
@@ -83,7 +83,7 @@ test.describe('public report form (S1-E10-02)', () => {
     await page.getByRole('contentinfo').getByRole('link', { name: 'Report a problem' }).click();
     await expect(page).toHaveURL(/\/report$/);
 
-    const form = page.getByRole('form', { name: 'Report' });
+    const form = page.getByRole('form', { name: 'Report illegal content' });
     await form.getByRole('button', { name: 'Send report' }).click();
     await expect(form.getByText('Choose what kind of content it is.')).toBeVisible();
     await expect(form.getByText('Paste the exact link to the content.')).toBeVisible();
@@ -96,7 +96,7 @@ test.describe('public report form (S1-E10-02)', () => {
 
   test('a visitor sends a notice and the receipt carries the reference', async ({ page }) => {
     await openReportForm(page);
-    const form = page.getByRole('form', { name: 'Report' });
+    const form = page.getByRole('form', { name: 'Report illegal content' });
     await form
       .getByLabel('What kind of content is it? (required)')
       .selectOption({ label: 'Copyright' });
@@ -124,7 +124,7 @@ test.describe('public report form (S1-E10-02)', () => {
 
   test('child sexual content can be reported without a name or email', async ({ page }) => {
     await openReportForm(page);
-    const form = page.getByRole('form', { name: 'Report' });
+    const form = page.getByRole('form', { name: 'Report illegal content' });
     await form
       .getByLabel('What kind of content is it? (required)')
       .selectOption({ label: 'Sexual content involving a minor' });
@@ -216,6 +216,22 @@ test.describe('public report form (S1-E10-02)', () => {
     await card.getByLabel('What did you find?').fill('Not hosted by us; nothing to remove.');
     await card.getByRole('button', { name: 'Close the notice' }).click();
     await expect(card).toHaveCount(0);
+  });
+
+  test('the emergency number and the children’s helpline sit under the title as two notes', async ({
+    page,
+  }) => {
+    await page.setExtraHTTPHeaders({ 'X-Fake-Country': 'GB' });
+    await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
+    await page.goto('/report');
+    const notes = page.getByRole('list', { name: 'Is someone in danger right now?' });
+    await expect(notes.getByRole('listitem')).toHaveCount(2);
+    await expect(notes.getByRole('listitem').first()).toContainText('999');
+    await expect(notes.getByRole('listitem').first()).toContainText('Emergency, United Kingdom');
+    // "Wrong country?" swaps both notes for the chosen country's numbers.
+    await page.getByRole('combobox', { name: 'Wrong country?' }).selectOption('RO');
+    await expect(notes.getByRole('listitem').first()).toContainText('112');
+    await expect(notes).toContainText('116 111');
   });
 
   for (const view of everyView(['/report'])) {

@@ -1,8 +1,9 @@
 /**
  * ContactForm: topic, message, email (for a visitor) and Send (story S1-E14-04).
  *
- * Board: none of its own; it follows the public report form's layout (NoticeForm, 7.3): one card,
- * a drop-down for the topic (board J10, bundle 10), a textarea, the "a person reads every message" line. A hidden
+ * Board J10 (NEWLOOK-12b): inside ContactPage's card, under its "Send a message" heading, the
+ * drop-down for the topic, the message with its "At most 4,000 characters." hint, where the answer
+ * goes (or the email field for a visitor) and the full-width Send message button. A hidden
  * "website" field is the honeypot (Q10d): real people never see it (it is visually hidden and
  * out of the tab order, and its label says to leave it empty); a bot that fills it gets a
  * reference and nothing is sent. No doodles on contact and reporting screens (DoD).
@@ -107,7 +108,7 @@ function SenderField({
   if (sender !== null) {
     return (
       <p className="m-0 type-meta text-ink-muted">
-        {t('form.signedInAs', { email: sender.email, handle: sender.handle ?? '' })}
+        {t('form.signedInAs', { email: sender.email })}
       </p>
     );
   }
@@ -226,14 +227,9 @@ export function ContactForm({ sender, language, isSending, failure, onSend }: Co
       noValidate
       onSubmit={handleSubmit}
       aria-labelledby="contact-form-heading"
-      className="relative flex flex-col gap-4 rounded-card border border-border bg-surface p-4 lg:p-8 shadow-card"
+      // The card around it is ContactPage's (board J10): the form itself draws no box.
+      className="relative flex flex-col gap-4"
     >
-      <h2
-        id="contact-form-heading"
-        className="m-0 font-heading type-heading font-bold text-ink-heading"
-      >
-        {t('form.heading')}
-      </h2>
       <TopicSelect chosen={topic} onChoose={setTopic} />
       <MessageField message={message} onChange={setMessage} problem={problem} />
       <SenderField sender={sender} email={email} onEmailChange={setEmail} problem={problem} />
@@ -243,13 +239,10 @@ export function ContactForm({ sender, language, isSending, failure, onSend }: Co
           {t(`failures.${failure}`, { supportEmail: brand.supportEmail })}
         </Notice>
       )}
-      {/* Send, then the promise under it in the small meta size, as on the board. */}
-      <div className="flex flex-col items-start gap-3">
-        <Button type="submit" size="lg" disabled={isSending}>
-          {t(isSending ? 'form.sending' : 'form.send')}
-        </Button>
-        <p className="m-0 type-meta text-ink-muted">{t('form.aPersonReads')}</p>
-      </div>
+      {/* Send, the card's full width at the hero size, as on the board (kit .btn-w.big). */}
+      <Button type="submit" size="hero" className="w-full" disabled={isSending}>
+        {t(isSending ? 'form.sending' : 'form.send')}
+      </Button>
     </form>
   );
 }

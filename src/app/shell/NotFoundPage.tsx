@@ -1,46 +1,99 @@
 /**
- * NotFoundPage: "We can't find that page", for any address the app doesn't know (story S1-E2-QA,
- * from Robert's staging check, 17 Oct 2026; redrawn in bundle 10, board J29).
+ * NotFoundPage: "This page isn't here", for any address the app doesn't know (story S1-E2-QA,
+ * from Robert's staging check, 17 Oct 2026; redrawn in bundle 10 and, on the joining band, in
+ * NEWLOOK-12b, board J29).
  *
- * As on the board: one centred card (NoticeCard) with the heading, one line and two ways on. The
- * main button, "Go to Read", comes first and the quiet "Search {{productName}}" second (the board
- * draws Search first; the DoD puts a row's main button first, ButtonRow, so the decision wins and
- * the mismatch is in docs/board-fixes.md). No orb and no "Error 404" eyebrow since bundle 10.
+ * As on board J29: the lilac band with "Lost the thread." and a lead at the left, and a white card
+ * at the right with the heading, one line, a search field (Enter opens Search with the words), the
+ * main "Go to Read" and the quiet "Go to Home" under it, both as wide as the card.
  * Who shows it: the router's catch-all route (src/app/router.tsx).
+ * What it calls: JoinBand, JoinBandTitle, SearchInput and buttonClassName.
  */
+import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 
-import { SearchIcon } from '@/components/icons/SearchIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
-import { NoticeCard } from '@/components/ui/NoticeCard';
+import { JoinBand } from '@/components/ui/JoinBand';
+import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
+import { SearchInput } from '@/components/ui/SearchInput';
 import { brand } from '@/config/brand';
+
+/**
+ * The search field in the card: Enter opens Search with the words typed, or Search itself when
+ * the field is blank.
+ *
+ * @returns the search form
+ */
+function NotFoundSearch() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const [words, setWords] = useState('');
+
+  /** Opens Search with the typed words. */
+  function handleSubmit(event: FormEvent) {
+    event.preventDefault();
+    const term = words.trim();
+    void navigate(term === '' ? '/search' : `/search?q=${encodeURIComponent(term)}`);
+  }
+
+  return (
+    <form role="search" onSubmit={handleSubmit}>
+      <SearchInput
+        id="not-found-search"
+        label={t('notFound.searchLabel', { productName: brand.productName })}
+        placeholder={t('notFound.searchPlaceholder')}
+        value={words}
+        onChange={(event) => setWords(event.target.value)}
+      />
+    </form>
+  );
+}
+
+/**
+ * The card: the heading, the line, the search and the two ways on.
+ *
+ * @returns the card's content
+ */
+function NotFoundCard() {
+  const { t } = useTranslation();
+  return (
+    <>
+      <h2 id="not-found-heading" className="m-0 type-title text-ink-heading">
+        {t('notFound.heading')}
+      </h2>
+      <p className="m-0 type-body text-ink-muted">{t('notFound.body')}</p>
+      <NotFoundSearch />
+      <Link to="/discover" className={buttonClassName({ size: 'hero' }, 'w-full')}>
+        {t('notFound.goDiscover')}
+      </Link>
+      <Link to="/" className={buttonClassName({ variant: 'secondary' }, 'w-full')}>
+        {t('notFound.goHome')}
+      </Link>
+    </>
+  );
+}
 
 /**
  * Renders the page.
  *
- * @returns the "page not found" card
+ * @returns the "page not found" band
  */
 export function NotFoundPage() {
   const { t } = useTranslation();
-
   return (
-    <NoticeCard
-      heading={t('notFound.heading')}
-      headingId="not-found-heading"
-      documentTitle={t('notFound.documentTitle')}
-    >
-      <p className="m-0 type-body text-ink-muted">{t('notFound.body')}</p>
-      {/* The main way on first, then the quiet search, both on the left (ButtonRow rule). */}
-      <div className="flex flex-wrap gap-3">
-        <Link to="/discover" className={buttonClassName({ size: 'lg' })}>
-          {t('notFound.goDiscover')}
-        </Link>
-        <Link to="/search" className={buttonClassName({ variant: 'secondary', size: 'lg' })}>
-          <SearchIcon size={18} />
-          {t('notFound.search', { productName: brand.productName })}
-        </Link>
-      </div>
-    </NoticeCard>
+    <>
+      <title>{t('notFound.documentTitle')}</title>
+      <JoinBand
+        intro={
+          <JoinBandTitle
+            lines={[t('notFound.titleLine1'), t('notFound.titleLine2')]}
+            lead={t('notFound.lead', { productName: brand.productName })}
+          />
+        }
+        card={<NotFoundCard />}
+        cardLabel={t('notFound.heading')}
+      />
+    </>
   );
 }

@@ -94,5 +94,8 @@
     "skip": "Sari peste reguli",
     "done": "Gata",
     "guidelines": "Regulile comunității (se deschid într-o filă nouă)"
+  },
+  "notes": {
+    "line": "{{kind}}, {{country}}"
   }
 }

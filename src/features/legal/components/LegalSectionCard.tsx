@@ -2,10 +2,11 @@
  * LegalSectionCard: one numbered section of a legal document (story S1-E14-01; board J08 of the
  * user stories, bundle 10).
  *
- * Board values (J08-Legal): the heading "1. Who we are", the short version in a tinted box with the
- * label "In short", then the full text folded under a fine line ("Full text"), opened with a click
- * or the keyboard (a real <details>, so it needs no script and a
- * screen reader says whether it is open). The summary row is 44 px tall (CLAUDE.md rule 9).
+ * Board values (J08-Legal, NEWLOOK-12b; kit `.setcard.lgpart`): each part is a box with the heading
+ * "1. Who runs the site", the short version first on the white inner box under the label "In short"
+ * (kit `.lgshort`), then a small quiet "Full text" button with a chevron that opens the full text
+ * under it. The button is a real <details> summary, so it needs no script and a screen reader says
+ * whether it is open; it is 36 px tall (24 px minimum, CLAUDE.md rule 9).
  * Each numbered section has the address part #section-<number>, so a link can open one section,
  * for example Discover's "How ranking works" (/legal/terms#section-5, S1-E5-03; DSA art. 27). The
  * text arrives after the page, so the section scrolls itself into view and opens its full text
@@ -20,6 +21,9 @@ import { useEffect, useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
+import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon';
+import { buttonClassName } from '@/components/ui/buttonStyles';
+
 import type { LegalSection } from '../lib/parseLegalDocument';
 
 import { LegalMarkdown } from './LegalMarkdown';
@@ -33,15 +37,15 @@ interface LegalSectionCardProps {
 }
 
 /**
- * The short version in the board's tinted box, under the label "In short".
+ * The short version on the board's white inner box, under the label "In short" (kit `.lgshort`).
  *
  * @returns the box
  */
 function LegalShortBox({ section, textLanguage }: LegalSectionCardProps) {
   const { t } = useTranslation('legal');
   return (
-    <div className="flex flex-col gap-1 rounded-field bg-tint p-4">
-      <p className="m-0 type-label font-semibold text-ink-heading">{t('shortVersion')}</p>
+    <div className="flex flex-col gap-2 rounded-field bg-surface-inner px-5 py-4">
+      <p className="m-0 eyebrow">{t('shortVersion')}</p>
       <LegalMarkdown markdown={section.shortMarkdown} language={textLanguage} />
     </div>
   );
@@ -94,7 +98,7 @@ export function LegalSectionCard({ section, textLanguage }: LegalSectionCardProp
       ref={sectionRef}
       id={anchor ?? undefined}
       aria-labelledby={titleId}
-      className="flex min-w-0 flex-col gap-3"
+      className="flex min-w-0 scroll-mt-6 flex-col gap-3 rounded-card bg-surface px-6 py-6"
     >
       {/* Step 1: the numbered heading, as on the board ("1. Who we are"). */}
       <h3
@@ -104,13 +108,23 @@ export function LegalSectionCard({ section, textLanguage }: LegalSectionCardProp
       >
         {numberedTitle(section)}
       </h3>
-      {/* Step 2: the short version, then the full text folded under a fine line. */}
+      {/* Step 2: the short version first, then the full text folded under the quiet button. */}
       <LegalShortBox section={section} textLanguage={textLanguage} />
-      <details open={isNamed || undefined} className="border-t border-hairline pt-2">
-        <summary className="flex min-h-11 cursor-pointer items-center type-body font-semibold text-ink-heading">
+      <details open={isNamed || undefined} className="group flex flex-col">
+        <summary
+          className={buttonClassName(
+            { variant: 'secondary', size: 'small' },
+            'w-fit cursor-pointer list-none [&::-webkit-details-marker]:hidden',
+          )}
+        >
           {t('fullText')}
+          {/* The chevron turns when the text is open. */}
+          <ChevronDownIcon
+            size={18}
+            className="transition-transform group-open:rotate-180 motion-reduce:transition-none"
+          />
         </summary>
-        <div className="pt-2 pb-4">
+        <div className="pt-4">
           <LegalMarkdown markdown={section.fullMarkdown} language={textLanguage} />
         </div>
       </details>

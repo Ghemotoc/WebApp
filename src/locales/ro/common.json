@@ -185,10 +185,15 @@
   },
   "notFound": {
     "documentTitle": "Pagina nu a fost găsită",
-    "heading": "Nu găsim pagina asta",
-    "body": "Poate a fost mutată sau povestea a devenit privată. Încearcă o căutare sau întoarce-te la Citește.",
-    "search": "Caută pe {{productName}}",
-    "goDiscover": "Mergi la Citește"
+    "titleLine1": "Ai pierdut",
+    "titleLine2": "firul.",
+    "lead": "Adresa nu duce nicăieri. Restul {{productName}} e la un clic distanță.",
+    "heading": "Pagina asta nu e aici",
+    "body": "Poate a fost mutată sau povestea a devenit privată.",
+    "searchLabel": "Caută pe {{productName}}",
+    "searchPlaceholder": "Caută povești, scriitori și Împreună",
+    "goDiscover": "Mergi la Citește",
+    "goHome": "Mergi la Acasă"
   },
   "errorPage": {
     "documentTitle": "A apărut o problemă",
@@ -271,6 +276,7 @@
       "heading": "Cu ce te putem ajuta?",
       "intro": "Ghiduri scurte despre scris, citit și siguranță aici, plus răspunsuri la întrebările puse cel mai des.",
       "questions": "Întrebări frecvente",
+      "inThisPage": "Pe această pagină",
       "back": "Pagini de ajutor",
       "notFoundHeading": "Nu găsim această pagină de ajutor",
       "notFound": "Poate a fost mutată sau scoasă. Toate paginile de ajutor sunt pe pagina Ajutor.",
@@ -286,14 +292,11 @@
       "updatedLine_other": "Actualizat pe {{date}} · {{count}} de minute de citit",
       "stillStuck": {
         "heading": "Tot nu ai găsit?",
-        "supportTitle": "Întreabă echipa de ajutor",
-        "supportLine": "Un om citește fiecare cerere. De obicei răspundem într-o zi lucrătoare.",
-        "contactTitle": "Contactează-ne",
-        "contactLine": "Întrebări despre {{productName}}, parteneri și școli.",
-        "reportTitle": "Raportează ceva",
-        "reportLine": "Poți raporta și fără cont.",
-        "safetyTitle": "Cum îi ținem pe oameni în siguranță",
-        "safetyLine": "Vârste, mesaje, clasificări și raportări."
+        "line": "Un om răspunde la fiecare cerere.",
+        "askForHelp": "Cere ajutor",
+        "contact": "Contactează-ne",
+        "report": "Raportează ceva",
+        "safetyLink": "Cum îi ținem pe oameni în siguranță: regulile comunității"
       }
     },
     "moreHelp": {

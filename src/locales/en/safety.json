@@ -94,5 +94,8 @@
     "skip": "Skip the rules",
     "done": "Done",
     "guidelines": "Community guidelines (opens in a new tab)"
+  },
+  "notes": {
+    "line": "{{kind}}, {{country}}"
   }
 }

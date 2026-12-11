@@ -8,11 +8,13 @@
  * The compact row (SafetyContactCompactRow, bundle 10, board J11) is one line, "112 · Emergency
  * number", with the opening hours under it in small type, for the public report form's side column; a contact without a number (an online
  * reporting line) shows its name as the link to its official site.
- * Who shows it: SafetyContactsBlock.
+ * Who shows it: SafetyContactsBlock; SafetyContactNotes (NEWLOOK-12b) borrows PhoneNumber for its
+ * notes. The hours come from lib/openingHours.ts.
  */
 import { useTranslation } from 'react-i18next';
 
 import type { SafetyContact } from '../api/safetyContacts';
+import { openingHoursFor } from '../lib/openingHours';
 import { isTouchDevice, telephoneHref } from '../lib/phoneLink';
 
 /** The number's look in the full row: big and bold, easy to read out. */
@@ -24,7 +26,7 @@ const bigNumberClasses = 'font-heading type-heading font-bold text-ink-heading';
  * @param props.classes - the number's look (big in the full row, bold body text in the compact one)
  * @returns a tel: link on touch devices, a selectable span elsewhere
  */
-function PhoneNumber({
+export function PhoneNumber({
   phoneNumber,
   label,
   classes = bigNumberClasses,
@@ -46,19 +48,6 @@ function PhoneNumber({
     );
   }
   return <span className={`${classes} select-all`}>{phoneNumber}</span>;
-}
-
-/**
- * Picks the opening hours in the page's language.
- *
- * @param contact - the contact
- * @param language - the page's language
- * @returns the Romanian hours on a Romanian page when staff wrote them (S1-E10-13b), else the
- *   English ones, or null when the contact has none
- */
-function openingHoursFor(contact: SafetyContact, language: string): string | null {
-  if (language.startsWith('ro') && contact.openingHoursRo !== null) return contact.openingHoursRo;
-  return contact.openingHours;
 }
 
 /**
