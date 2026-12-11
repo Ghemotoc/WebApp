@@ -146,7 +146,8 @@ const STACK_COVER_WIDTH = 200;
 
 /**
  * Two covers that overlap, the second forward, 110 px right and 140 px down (board .lp-stack), so
- * the words keep their room (the site card). One cover alone sits at the top left.
+ * the words keep their room (the site card). One cover alone is centred top to bottom, level with
+ * the words.
  *
  * @param covers - one or two covers to draw
  * @returns the stack
@@ -157,7 +158,10 @@ export function coverStack(covers: CoverInput[]): CardNode {
       coverOf(cover, STACK_COVER_WIDTH),
     ]),
   );
-  return box({ position: 'relative', width: stackWidthOf(covers.length), height: STACK_HEIGHT, flexShrink: 0 }, placed);
+  // One cover alone is only its own 2:3 height, so the frame's centring puts it level with the
+  // words; two need the room for the second cover's 140 px drop.
+  const height = covers.length >= 2 ? STACK_HEIGHT : STACK_COVER_WIDTH * 1.5;
+  return box({ position: 'relative', width: stackWidthOf(covers.length), height, flexShrink: 0 }, placed);
 }
 
 /**
