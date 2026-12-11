@@ -34,10 +34,10 @@ export function AtlasSearchParts({ ticked, onChange }: AtlasSearchPartsProps) {
 
   return (
     <section
-      aria-labelledby="atlas-search-parts-heading"
+      aria-labelledby="atlas-parts-heading"
       className="flex flex-col gap-3 rounded-card border border-border bg-editor-paper p-6"
     >
-      <h2 id="atlas-search-parts-heading" className="m-0 type-subheading text-ink-heading">
+      <h2 id="atlas-parts-heading" className="m-0 type-subheading text-ink-heading">
         {t('search.side.heading')}
       </h2>
       <fieldset className="m-0 flex flex-col border-0 border-b border-border p-0 pb-4">

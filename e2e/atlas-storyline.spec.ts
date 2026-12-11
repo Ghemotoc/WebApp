@@ -261,7 +261,11 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     const storm = page.getByTestId('atlas-board-card').filter({ hasText: 'Furtuna' });
     await expect(storm).toContainText('Chapter 1');
     // The new look's card (board E28, NEWLOOK-8b): what readers see first, then who tells it.
-    await expect(storm).toContainText('Published · Chapter 1');
+    // MetaLine draws the middot with CSS, so the two facts are read as list items.
+    await expect(storm.getByRole('list').first().getByRole('listitem')).toHaveText([
+      'Published',
+      'Chapter 1',
+    ]);
     await expect(storm).toContainText('Told by Ana');
     await expect(storm).toContainText('4 words');
     // Story 6.9: the in-world date shows on the Timeline, not on the card.
@@ -269,7 +273,10 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
     const calm = page.getByTestId('atlas-board-card').filter({ hasText: 'Calmul' });
     await expect(calm).toContainText('Chapter 2');
     await expect(calm).not.toContainText('Published');
-    await expect(calm).toContainText('Draft · Chapter 2');
+    await expect(calm.getByRole('list').first().getByRole('listitem')).toHaveText([
+      'Draft',
+      'Chapter 2',
+    ]);
     await expect(page.getByTestId('atlas-board-card').filter({ hasText: 'Zorii' })).toContainText(
       'Epilogue',
     );
