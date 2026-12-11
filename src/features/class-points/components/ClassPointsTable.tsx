@@ -49,9 +49,7 @@ function PupilRow({ pupil, onReport }: { pupil: TablePupil; onReport: () => void
           >
             {initial}
           </span>
-          <span className="type-label text-ink-heading wrap-anywhere">
-            {pupil.displayName}
-          </span>
+          <span className="type-label text-ink-heading wrap-anywhere">{pupil.displayName}</span>
         </span>
       </th>
       <td className={cellClasses}>{pupil.teacherPoints}</td>

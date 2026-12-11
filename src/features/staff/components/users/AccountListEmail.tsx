@@ -27,8 +27,7 @@ interface AccountListEmailProps {
 export function AccountListEmail({ account, shownEmail, onShow }: AccountListEmailProps) {
   const { t } = useTranslation('staff');
   // Step 1: shown already: the address itself, long ones wrapping instead of widening the table.
-  if (shownEmail !== undefined)
-    return <span className="wrap-anywhere">{shownEmail}</span>;
+  if (shownEmail !== undefined) return <span className="wrap-anywhere">{shownEmail}</span>;
   // Step 2: no email at all (an account made by staff tools or the seed).
   if (account.emailMasked === null) return <span>{t('users.list.noEmail')}</span>;
   // Step 3: the mask and the logged "Show", named for the account so a screen reader can tell

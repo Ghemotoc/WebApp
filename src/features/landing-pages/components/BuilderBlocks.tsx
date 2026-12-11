@@ -123,9 +123,7 @@ function Entries(props: BuilderBlockProps) {
           >
             {isSteps && <StepNumber position={position} />}
             <div className="flex min-w-0 flex-col gap-1">
-              <h3 className="m-0 type-heading text-ink-heading wrap-anywhere">
-                {entry.title}
-              </h3>
+              <h3 className="m-0 type-heading text-ink-heading wrap-anywhere">{entry.title}</h3>
               <p className="m-0 type-body text-ink-muted wrap-anywhere">{entry.body}</p>
             </div>
           </li>

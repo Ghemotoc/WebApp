@@ -32,10 +32,7 @@ export function ProofFileField({ id, label, problem, isDisabled, onChange }: Pro
   const problemId = `${id}-problem`;
   return (
     <div className="flex flex-col gap-2">
-      <label
-        htmlFor={id}
-        className="type-label font-semibold text-ink-heading wrap-anywhere"
-      >
+      <label htmlFor={id} className="type-label font-semibold text-ink-heading wrap-anywhere">
         {label}
       </label>
       <input
