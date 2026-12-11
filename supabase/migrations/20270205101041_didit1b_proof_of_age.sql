@@ -1272,14 +1272,14 @@ $$;
  * (tests 210 and 211 fail when a user_content or user_action table is missing from either). The
  * files aren't exported: a proof document lives only until staff decide, and only the result is
  * kept. Deleting an account deletes both tables' rows; the sweep then removes the files.
- * Everything else in both lists is unchanged from 20270205100812.
+ * Everything else in both lists is unchanged from 20270205101008 (the latest copy).
  */
-create or replace function public.data_export_tables()
-returns table (table_name text, is_included boolean, why_left_out text)
-language sql
-immutable
-set search_path = ''
-as $$
+CREATE OR REPLACE FUNCTION public.data_export_tables()
+ RETURNS TABLE(table_name text, is_included boolean, why_left_out text)
+ LANGUAGE sql
+ IMMUTABLE
+ SET search_path TO ''
+AS $$
   values
     ('account_deletions', true, null),
     ('account_last_used', true, null),
@@ -1319,6 +1319,7 @@ as $$
     ('email_outbox', false, 'copies of notifications waiting to be emailed; the notifications themselves are included'),
     ('email_unsubscribe_keys', false, 'a secret key for the one-click unsubscribe link'),
     ('finished_thanks', true, null),
+    ('follows_series', true, null),
     ('follows_stories', true, null),
     ('follows_users', true, null),
     ('forum_post_revisions', true, null),
@@ -1346,6 +1347,7 @@ as $$
     ('picture_checks', true, null),
     ('quote_cards', true, null),
     ('rate_limit_events', false, 'a security counter kept for two days'),
+    ('reading_goals', true, null),
     ('reading_habits', true, null),
     ('reading_list_stories', true, null),
     ('reading_lists', true, null),
@@ -1375,6 +1377,9 @@ as $$
     ('story_marketing', true, null),
     ('story_plan_acts', true, null),
     ('story_plans', true, null),
+    ('story_series', true, null),
+    ('story_series_stories', true, null),
+    ('story_series_item_uses', true, null),
     ('story_tags', true, null),
     ('teacher_checks', true, null),
     ('topic_follows', true, null),
@@ -1382,15 +1387,17 @@ as $$
     ('waitlist_entries', true, null),
     ('writer_spotlights', true, null),
     ('writing_days', true, null),
+    ('writing_habits', true, null),
     ('writer_ranks', false, 'worked out from the person''s published chapters, which are in the export; the rank itself shows on the profile');
-$$;
+$$
+;
 
-create or replace function public.account_deletion_rules()
-returns table (table_name text, action text, step integer, why text)
-language sql
-immutable
-set search_path = ''
-as $$
+CREATE OR REPLACE FUNCTION public.account_deletion_rules()
+ RETURNS TABLE(table_name text, action text, step integer, why text)
+ LANGUAGE sql
+ IMMUTABLE
+ SET search_path TO ''
+AS $$
   values
     ('account_deletions', 'kept', 0, 'the record that the account was deleted, with no personal data in it'),
     ('account_last_used', 'delete', 1, null),
@@ -1431,6 +1438,7 @@ as $$
     ('email_unsubscribe_keys', 'delete', 1, null),
     ('exports', 'delete', 1, null),
     ('finished_thanks', 'delete', 1, null),
+    ('follows_series', 'delete', 1, null),
     ('follows_stories', 'delete', 1, null),
     ('follows_users', 'own_step', 0, 'deleted both ways: whom the person followed and who followed them'),
     ('forum_post_revisions', 'own_step', 0, 'deleted with the account''s posts, unless a case holds the post'),
@@ -1458,6 +1466,7 @@ as $$
     ('picture_checks', 'own_step', 0, 'deleted unless a case or an authority''s order keeps the picture'),
     ('quote_cards', 'delete', 1, null),
     ('rate_limit_events', 'delete', 1, null),
+    ('reading_goals', 'delete', 1, null),
     ('reading_habits', 'delete', 1, null),
     ('reading_list_stories', 'delete', 1, null),
     ('reading_lists', 'delete', 2, null),
@@ -1487,6 +1496,9 @@ as $$
     ('story_marketing', 'delete', 1, null),
     ('story_plan_acts', 'delete', 2, null),
     ('story_plans', 'delete', 3, null),
+    ('story_series', 'delete', 2, null),
+    ('story_series_stories', 'delete', 1, null),
+    ('story_series_item_uses', 'delete', 1, null),
     ('story_tags', 'own_step', 0, 'deleted with their story, unless the story is kept for a case'),
     ('teacher_checks', 'delete', 1, null),
     ('topic_follows', 'delete', 1, null),
@@ -1494,5 +1506,7 @@ as $$
     ('waitlist_entries', 'delete', 1, null),
     ('writer_ranks', 'delete', 1, null),
     ('writer_spotlights', 'delete', 1, null),
-    ('writing_days', 'delete', 1, null);
-$$;
+    ('writing_days', 'delete', 1, null),
+    ('writing_habits', 'delete', 1, null);
+$$
+;

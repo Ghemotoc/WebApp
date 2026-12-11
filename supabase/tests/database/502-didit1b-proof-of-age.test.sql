@@ -92,7 +92,8 @@ select is((select count(*)::integer from public.age_proof_files), 0,
 
 /* ---------- 3. The parent or guardian route ---------- */
 
--- The member's own email, read while still the owner: members can't read auth.users.
+-- The member's own email, read as the owner (reset role first): members can't read auth.users.
+reset role;
 select set_config('test.own_email',
   (select lower(email) from auth.users where id = '00000000-0000-4000-8000-000000000006'), true);
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000006');
