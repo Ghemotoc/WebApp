@@ -56,7 +56,7 @@ export function StaffPinButton({ pages }: StaffPinButtonProps) {
 
   // Step 2: the toggle, then the "6 pinned" line when the person tried to pin a seventh page.
   return (
-    <div className="flex flex-wrap items-center gap-3 px-4 pt-4 md:px-8">
+    <div className="flex flex-wrap items-center gap-3 px-6 pt-4 md:px-8 lg:px-16">
       <Button
         type="button"
         variant="secondary"

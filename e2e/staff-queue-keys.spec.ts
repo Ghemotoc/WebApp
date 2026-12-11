@@ -90,19 +90,15 @@ test.describe('the Report queue keys (S1-E11-46)', () => {
 
     // Claimed, with Undo.
     await expect(page.getByText('Claimed.')).toBeVisible();
-    await expect(
-      caseLinks(page)
-        .filter({ hasText: reference })
-        .locator('xpath=ancestor::li')
-        .getByText('Claimed by you'),
-    ).toBeVisible();
+    // The queue is a table (board S02): the row's Claimed cell names the claimer, "You" here.
+    const claimedCell = caseLinks(page)
+      .filter({ hasText: reference })
+      .locator('xpath=ancestor::tr')
+      .getByRole('cell')
+      .last();
+    await expect(claimedCell).toHaveText('You');
     await page.getByRole('button', { name: 'Undo' }).click();
-    await expect(
-      caseLinks(page)
-        .filter({ hasText: reference })
-        .locator('xpath=ancestor::li')
-        .getByText('Claimed by you'),
-    ).toHaveCount(0);
+    await expect(claimedCell).toHaveText('Not claimed');
   });
 
   test('? lists the keys, and its switch turns them off and on', async ({ browser }) => {
