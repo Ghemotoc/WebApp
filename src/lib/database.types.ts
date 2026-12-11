@@ -7079,6 +7079,7 @@ export type Database = {
           age_check_threshold_for: number | null;
           bio_for_caller: string | null;
           checks_personal_details_of: boolean | null;
+          face_check_minimum_age: number | null;
           message_age_group: string | null;
           message_audience_of: Database['public']['Enums']['message_audience'] | null;
           message_email_choices: Json | null;
@@ -7092,6 +7093,7 @@ export type Database = {
           | 'age_check_threshold_for'
           | 'bio_for_caller'
           | 'checks_personal_details_of'
+          | 'face_check_minimum_age'
           | 'message_age_group'
           | 'message_audience_of'
           | 'message_email_choices'
@@ -11682,6 +11684,7 @@ export type Database = {
           created_at: string;
           email_message_id: string | null;
           id: string;
+          is_automatic: boolean;
           kind: Database['public']['Enums']['support_message_kind'];
           ticket_id: string;
           updated_at: string;
@@ -11694,6 +11697,7 @@ export type Database = {
           created_at?: string;
           email_message_id?: string | null;
           id?: string;
+          is_automatic?: boolean;
           kind: Database['public']['Enums']['support_message_kind'];
           ticket_id: string;
           updated_at?: string;
@@ -11705,6 +11709,7 @@ export type Database = {
           created_at?: string;
           email_message_id?: string | null;
           id?: string;
+          is_automatic?: boolean;
           kind?: Database['public']['Enums']['support_message_kind'];
           ticket_id?: string;
           updated_at?: string;
@@ -16300,6 +16305,25 @@ export type Database = {
       export_support_tickets_of: { Args: { owner_id: string }; Returns: Json };
       export_tables_of: { Args: { owner_id: string }; Returns: Json };
       export_upload_allowed: { Args: { object_name: string }; Returns: boolean };
+      face_age_check_result: {
+        Args: {
+          adult_face_age: number;
+          country_minimum: number;
+          date_age: number;
+          face_age: number;
+          margin: number;
+        };
+        Returns: Database['public']['Enums']['age_check_result'];
+      };
+      face_check_minimum_age: {
+        Args: {
+          person: Omit<
+            Database['public']['Tables']['profiles']['Row'],
+            Database['public']['Tables']['profiles']['ComputedFields']
+          >;
+        };
+        Returns: number;
+      };
       featured_candidate_rows: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -17997,6 +18021,7 @@ export type Database = {
         }[];
       };
       one_saved_view_is_valid: { Args: { saved_view: Json }; Returns: boolean };
+      open_age_proof_ticket: { Args: { person_id: string }; Returns: undefined };
       open_data_request_parent_copy: { Args: { token: string }; Returns: Json };
       open_downvote_case: {
         Args: {
@@ -18873,6 +18898,10 @@ export type Database = {
       record_chapter_share: {
         Args: { chapter_code: string; story_slug: string };
         Returns: boolean;
+      };
+      record_face_age_check: {
+        Args: { estimated_age: number; signature: string; yoti_session_id: string };
+        Returns: Json;
       };
       record_forum_thread_view: { Args: { thread_number: number }; Returns: boolean };
       record_passage_share: {
