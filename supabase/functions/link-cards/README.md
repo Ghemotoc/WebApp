@@ -12,7 +12,9 @@ Robert, 11 Dec 2026: "Supabase, on each change").
   words): what each card holds, as plain trees, so Vitest checks the P07 rules without drawing.
   Tested by `cards.test.ts` and `more-drawings.test.ts`.
 - `fonts/`: Inter 400 and 600, Literata 600 and Funnel Display 700 as WOFF (satori can't read
-  WOFF2), from Fontsource, under the SIL Open Font Licence (`fonts/OFL-*.txt`).
+  WOFF2), from Fontsource, under the SIL Open Font Licence (`fonts/OFL-*.txt`). Each weight is one
+  file with every letter set merged in by `scripts/link-cards/merge-card-fonts.py`: with separate
+  letter-set files satori drew Ă in the wrong weight and Ț as an empty box.
 - `brand/`: the emblem, copied from `public/brand`. The product's name comes from the
   `BRAND_NAME` secret, never from code.
 

@@ -81,9 +81,14 @@ select is(public.get_link_preview('statia-meteo-seed01', 'card4992') #>> '{card,
 /* ---------- 2. Spaces and threads ---------- */
 
 -- fantasy-writers-circle is open and for 16 and over (fully public); young-poets is for under-16s.
+-- refuse_space_writer() checks who is posting, so the thread is written as adult_writer, who may
+-- post in an open space.
+select set_config('request.jwt.claims',
+  '{"sub":"00000000-0000-4000-8000-000000000001","role":"authenticated"}', true);
 insert into public.forum_threads (id, user_id, forum_id, title)
 values ('f4990000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000001',
   '00000000-0000-4000-a000-000000000a11', 'Ce sistem de magie folosiți?');
+select set_config('request.jwt.claims', '', true);
 create temporary table thread_number as
 select forum_threads.thread_number as value from public.forum_threads where id = 'f4990000-0000-4000-8000-000000000001';
 grant select on thread_number to anon;
