@@ -41,7 +41,6 @@ import { ClassSchoolCard } from './ClassSchoolCard';
 import { ClassWaitingCard } from './ClassWaitingCard';
 import { SpaceBannerPictureCard } from './SpaceBannerPictureCard';
 import { SpaceForm } from './SpaceForm';
-import { SpaceFormCard } from './SpaceFormCard';
 import { SpaceHandoverCard } from './SpaceHandoverCard';
 import { SpaceLogoCard } from './SpaceLogoCard';
 import { SpaceModeratorsCard } from './SpaceModeratorsCard';
@@ -71,7 +70,7 @@ function settingsOf(space: Space): SpaceSettings {
  * The form, for the space's owner.
  *
  * @param props.space - the space
- * @returns the card with the form and the saved note
+ * @returns the form's boxes (About, Look, Who can join and post) and the saved note
  */
 function SettingsForm({ space }: { space: Space }) {
   const { t } = useSpacesTranslation();
@@ -86,7 +85,7 @@ function SettingsForm({ space }: { space: Space }) {
   }
 
   return (
-    <SpaceFormCard title={t('form.aboutTitle')} headingLevel="h2" headingId="space-about-heading">
+    <div className="flex flex-col gap-4">
       <div aria-live="polite">{isSaved && <Notice tone="success">{t('form.saved')}</Notice>}</div>
       <SpaceForm
         initial={settingsOf(space)}
@@ -99,7 +98,7 @@ function SettingsForm({ space }: { space: Space }) {
         isRunning={updating.isRunning}
         cancelTo={`/spaces/${space.slug}`}
       />
-    </SpaceFormCard>
+    </div>
   );
 }
 
