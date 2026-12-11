@@ -78,10 +78,12 @@ function SectionBody() {
 export function DeleteAccountSection() {
   const { t } = useAccountDeletionTranslation();
   return (
+    // Under 1,024 px the phone header's pills cover the top 68 px, so a jump to #delete-account
+    // stops 160 px down: the Legal centre link just above stays clear of them (WCAG 2.5.8).
     <section
       id="delete-account"
       aria-labelledby="settings-delete-account-heading"
-      className="flex scroll-mt-24 flex-col gap-4 rounded-card border border-border bg-surface p-6 shadow-card"
+      className="flex scroll-mt-24 flex-col max-lg:scroll-mt-40 gap-4 rounded-card border border-border bg-surface p-6 shadow-card"
     >
       <h2
         id="settings-delete-account-heading"
