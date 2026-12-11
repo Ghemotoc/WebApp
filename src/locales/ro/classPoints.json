@@ -53,10 +53,13 @@
       "title": "Dă puncte de clasă",
       "intro": "Autorul vede punctele și nota, dar niciodată cine le-a dat. Colegii nu văd niciodată punctele unui capitol.",
       "pickFirst": "Alege câte puncte dai.",
-      "left_one": "Mai ai {{left}} din {{count}}",
-      "left_few": "Mai ai {{left}} din {{count}}",
-      "left_other": "Mai ai {{left}} din {{count}}",
       "until": "punctele se pot muta până {{date}}",
+      "leftBig_one": "Mai sunt <big>{{left}} din {{count}}</big> săptămâna aceasta",
+      "leftBig_few": "Mai sunt <big>{{left}} din {{count}}</big> săptămâna aceasta",
+      "leftBig_other": "Mai sunt <big>{{left}} din {{count}}</big> săptămâna aceasta",
+      "unit_one": "punct",
+      "unit_few": "puncte",
+      "unit_other": "de puncte",
       "give_one": "Dă {{count}} punct",
       "give_few": "Dă {{count}} puncte",
       "give_other": "Dă {{count}} de puncte",
@@ -64,7 +67,7 @@
       "takeBack": "Retrage punctele"
     },
     "received": {
-      "notesHeading": "Note de la colegi ({{count}})",
+      "notesHeading": "Note de la colegi · {{count}}",
       "reportNote": "notița unui coleg",
       "title": "Punctele primite de capitol",
       "onlyYou": "Doar tu vezi caseta aceasta.",
@@ -73,7 +76,8 @@
       "teacherPoints": "Puncte de la profesor",
       "outOf": "din {{max}}",
       "noneYet": "Încă niciunul",
-      "footnote": "Notele de la colegi vin fără nume. Colegii nu văd niciodată punctele sau notele de pe capitole și doar profesorul vede totalurile."
+      "footnote": "Notele de la colegi vin fără nume. Colegii nu văd niciodată punctele sau notele de pe capitole și doar profesorul vede totalurile.",
+      "teacherSquares": "{{points}} din {{max}} puncte de la profesor"
     },
     "teacher": {
       "shown": "Puncte de la profesor: {{points}}",
@@ -106,8 +110,7 @@
     },
     "quoted": "„{{text}}”",
     "how": {
-      "title": "Cum funcționează punctele de clasă",
-      "body": "Fiecare elev din clasă primește {{budget}} puncte pe săptămână și poate da cel mult {{cap}} unui capitol. Punctele sunt un mulțumesc discret: elevii nu văd totaluri, liste sau clasamente."
+      "line": "Cum funcționează punctele de clasă: fiecare elev din clasă primește {{budget}} puncte pe săptămână și poate da cel mult {{cap}} unui capitol. Punctele sunt un mulțumesc discret: elevii nu văd totaluri, liste sau clasamente."
     },
     "about": {
       "title": "Despre aceste puncte",

@@ -8,7 +8,9 @@
  * Look: the same as Chip (the new look, NEWLOOK-1a: a 12 px rounded rectangle, white with the
  * control edge, Inter 600 13/18, 36 px tall with a 44 px touch target; the chosen one Revolver
  * with a tick, never colour alone). A disabled choice is dashed and greyed, as on the
- * board's "coming" languages.
+ * board's "coming" languages. The `tiles` look (NEWLOOK-10, board G05's .clpick) draws each
+ * choice as a 104 by 88 px tile with its figure big over its unit ("2" over "points"), chosen in
+ * Revolver; the accessible name stays the whole label.
  * Who uses it: the new story form (language, category) and story settings; later Discover's
  * sort and the rating picker (S1-E3-06), and the reader's reading settings (S1-E4-02).
  */
@@ -27,6 +29,9 @@ export interface ChoiceOption {
   isDisabled?: boolean;
   /** The option's own language when it differs from the page (WCAG 3.1.2). */
   lang?: string;
+  /** For the tiles look: the big figure ("2") and the word under it ("points"). */
+  figure?: string;
+  unit?: string;
 }
 
 /** What a ChoiceChips group needs. */
@@ -37,6 +42,8 @@ export interface ChoiceChipsProps {
   /** Shows the visible label as an eyebrow (the eyebrow style), as form section labels are drawn. */
   isLabelEyebrow?: boolean;
   options: ChoiceOption[];
+  /** Chips (the default) or big tiles with a figure (board G05). */
+  look?: 'chips' | 'tiles';
   value: string;
   onChange: (value: string) => void;
   /** Text under the chips, linked with aria-describedby (a hint or an error). */
@@ -73,6 +80,48 @@ function chipClasses(isChosen: boolean, isDisabled: boolean): string {
   );
 }
 
+/** The classes for a tile in each state (board G05, kit .clpick). */
+function tileClasses(isChosen: boolean, isDisabled: boolean): string {
+  return cn(
+    'grid h-22 w-26 place-items-center content-center rounded-field border font-body type-meta',
+    isChosen && 'border-chip-on bg-chip-on text-chip-on-text',
+    !isChosen && !isDisabled && 'border-control-border bg-paper text-ink-heading hover:bg-tint',
+    isDisabled && 'cursor-not-allowed border-dashed border-dashed-border bg-panel text-ink-muted',
+  );
+}
+
+/** What a tile or chip shows: the big figure over its unit, or the tick and the label. */
+function ChipContent({
+  option,
+  isChosen,
+  isTile,
+}: {
+  option: ChoiceOption;
+  isChosen: boolean;
+  isTile: boolean;
+}) {
+  if (isTile && option.figure !== undefined && option.unit !== undefined) {
+    return (
+      <>
+        <b className="type-title">{option.figure}</b> <span>{option.unit}</span>
+      </>
+    );
+  }
+  return (
+    <>
+      {isChosen && <CheckIcon />}
+      {option.dotColour !== undefined && (
+        <span
+          aria-hidden="true"
+          className="inline-block size-2.5 rounded-full"
+          style={{ backgroundColor: option.dotColour }}
+        />
+      )}
+      {option.label}
+    </>
+  );
+}
+
 /** The label's classes: hidden, plain or an eyebrow (DoD: form section labels are eyebrows). */
 function labelClasses(isVisible: boolean, isEyebrow: boolean): string {
   if (!isVisible) return 'sr-only';
@@ -86,6 +135,7 @@ function ChoiceChip({
   option,
   isChosen,
   isTabStop,
+  isTile,
   onPick,
   onKeyDown,
 }: {
@@ -93,6 +143,7 @@ function ChoiceChip({
   option: ChoiceOption;
   isChosen: boolean;
   isTabStop: boolean;
+  isTile: boolean;
   onPick: () => void;
   onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void;
 }) {
@@ -107,17 +158,13 @@ function ChoiceChip({
       tabIndex={isTabStop ? 0 : -1}
       onClick={onPick}
       onKeyDown={onKeyDown}
-      className={chipClasses(isChosen, option.isDisabled === true)}
+      className={
+        isTile
+          ? tileClasses(isChosen, option.isDisabled === true)
+          : chipClasses(isChosen, option.isDisabled === true)
+      }
     >
-      {isChosen && <CheckIcon />}
-      {option.dotColour !== undefined && (
-        <span
-          aria-hidden="true"
-          className="inline-block size-2.5 rounded-full"
-          style={{ backgroundColor: option.dotColour }}
-        />
-      )}
-      {option.label}
+      <ChipContent option={option} isChosen={isChosen} isTile={isTile} />
     </button>
   );
 }
@@ -132,6 +179,7 @@ export function ChoiceChips({
   isLabelVisible = false,
   isLabelEyebrow = false,
   options,
+  look = 'chips',
   value,
   onChange,
   description,
@@ -166,7 +214,7 @@ export function ChoiceChips({
         role="radiogroup"
         aria-labelledby={labelId}
         aria-describedby={descriptionId}
-        className="flex flex-wrap gap-2"
+        className={cn('flex flex-wrap', look === 'tiles' ? 'gap-3' : 'gap-2')}
       >
         {options.map((option, index) => (
           <ChoiceChip
@@ -176,6 +224,7 @@ export function ChoiceChips({
             isChosen={option.value === value}
             // Tab lands on the chosen chip, or the first one when nothing is chosen yet.
             isTabStop={option.value === value || (chosenIndex === -1 && index === 0)}
+            isTile={look === 'tiles'}
             onPick={() => pick(index)}
             onKeyDown={(event) => handleKeyDown(event, index)}
           />

@@ -565,7 +565,11 @@
     "count_other": "{{count}} stories",
     "makePublic": "Make public",
     "makePublicLabel": "Make public: {{title}}",
-    "noAds": "Class spaces never show advertising of any kind: no ads, no sponsored items and no sponsor credits."
+    "noAds": "Class spaces never show advertising of any kind: no ads, no sponsored items and no sponsor credits.",
+    "howTitle": "How class stories work",
+    "ruleShare": "Share a story picks one of the pupil’s stories and marks it Class only.",
+    "ruleRead": "Classmates read it in the reader; class points and the teacher’s points work at the end of each chapter.",
+    "ruleStop": "Stopping sharing is in the story’s settings."
   },
   "storyClass": {
     "legend": "Share with a class",
