@@ -164,14 +164,8 @@ const drawings = {
   ),
   // Replies: a speech bubble (bundle G8d).
   comment: <path d="M4 5h16v11H9l-5 4z" />,
-  // Open book and bar chart: the Home box of tips for new members, beside the genres tip and the
-  // story stats tip (board A16; the comment tip uses comment above).
-  openBook: (
-    <>
-      <path d="M12 7c-2-1.6-5-2.2-9-2v13c4-.2 7 .4 9 2 2-1.6 5-2.2 9-2V5c-4-.2-7 .4-9 2z" />
-      <path d="M12 7v13" />
-    </>
-  ),
+  // Bar chart: the story stats tip in the Home box of tips for new members (board A16; the genres
+  // tip uses openBook and the comment tip uses comment, above).
   chart: <path d="M4 20V10M10 20V4M16 20v-7M2 20h20" />,
   // Follows: a person (bundle G8d).
   person: (
