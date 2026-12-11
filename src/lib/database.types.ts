@@ -19338,6 +19338,7 @@ export type Database = {
       };
       scrub_error_text: { Args: { max_length: number; raw_text: string }; Returns: string };
       scrub_route_path: { Args: { raw_path: string }; Returns: string };
+      search_dictionary_for: { Args: { language_code: string }; Returns: unknown };
       search_fold: { Args: { raw_text: string }; Returns: string };
       search_forum_posts: {
         Args: {
@@ -20673,6 +20674,7 @@ export type Database = {
           title: string;
         }[];
       };
+      story_search_vector: { Args: { folded: string; language_code: string }; Returns: unknown };
       story_series_line: { Args: { story_slug: string }; Returns: Json };
       story_share_points: {
         Args: Record<PropertyKey, never>;
