@@ -485,6 +485,8 @@ Yoti → /age-check/return (AgeCheckReturnPage) → my_age_check() every 2 s →
 
 `AgeCheckNotice` in `AppLayout` links an account that waits for a check to `/age-check` (hidden while `adults_only` is on). While `YOTI` isn't "real", `server/age-check/stub.ts` plays Yoti with its own page. Tests: `199` in `supabase/tests/database/`, `server/age-check.test.ts`, `src/features/age-check/lib/returnOutcome.test.ts`, `e2e/age-check.spec.ts`.
 
+With `AGE_CHECK_SERVICE=didit` (DIDIT-1), Didit takes Yoti's place: `server/age-check/didit.ts` starts the 13+ or 16+ face-only workflow (my_age_check()'s `face_minimum_age`), checks Didit's HMAC signature and fetches the decision; the estimate goes once, signed, to `record_face_age_check()`, which judges it against the date of birth (`face_age_check_result()`) and stores only the result. A mismatch keeps the account read-only and opens a manual check plus a support ticket (`open_age_proof_ticket()`). Tests: `501` in `supabase/tests/database/`, `server/age-check/didit.test.ts`.
+
 When a check fails (S1-E2-08b), `ManualCheckPanel` offers "Ask for a manual check":
 
 ```

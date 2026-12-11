@@ -1,7 +1,7 @@
 -- Database tests for the age rules by country (bundle MARKETS-1, stories S1-E2-20 to S1-E2-22;
 -- Robert, 6 Nov 2026: Romanian and English speakers everywhere, each country's own ages).
 -- What it proves:
--- - the 57 seeded rules load; a region's rule wins over its country's, an unlisted country gets
+-- - the 58 seeded rules load (57 researched, Brazil added in DIDIT-1); a region's rule wins over its country's, an unlisted country gets
 --   the strictest default ("ZZ");
 -- - age_rule_outcome(): a 14-year-old is fine in the UK and in Quebec, needs a parent in Romania
 --   and is blocked in Australia;
@@ -41,12 +41,13 @@ update public.profiles set birth_year = extract(year from now())::integer - 15, 
 
 /* ---------- 1. The rules ---------- */
 
-select is((select count(*)::integer from public.country_age_rules), 57, 'the 57 researched rules are seeded');
+select is((select count(*)::integer from public.country_age_rules), 58,
+  'the 57 researched rules and Brazil''s (DIDIT-1) are seeded');
 select is((public.age_rule_for('CA', 'QC')).parental_consent_below, 14::smallint,
   'a region''s rule wins over its country''s (Quebec: 14)');
 select is((public.age_rule_for('CA', 'ON')).parental_consent_below, 13::smallint,
   'a region without its own rule follows the country (Canada: 13)');
-select is((public.age_rule_for('BR', '')).country_code, 'ZZ',
+select is((public.age_rule_for('JP', '')).country_code, 'ZZ',
   'an unlisted country gets the strictest default');
 select is(array[public.age_rule_outcome(extract(year from now())::integer - 15, null, 'GB', ''),
                 public.age_rule_outcome(extract(year from now())::integer - 15, null, 'CA', 'QC'),
@@ -76,7 +77,7 @@ select is(public.sign_up_market_outcome('GB', extract(year from now())::integer 
 /* ---------- 3. Who may read and write the rules ---------- */
 
 select pg_temp.sign_out();
-select ok((select count(*) from public.country_age_rules) = 57,
+select ok((select count(*) from public.country_age_rules) = 58,
   'allowed: country_age_rules_select_public lets a visitor read every rule');
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000004');
 select throws_ok($$ update public.country_age_rules set minimum_age = 10 $$, '42501', null,

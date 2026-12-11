@@ -27,9 +27,15 @@ export const ageCheckFailureSchema = z.object({ error: z.enum(ageCheckFailures) 
 export const ageCheckMethods = ['facial_estimation', 'id_document'] as const;
 export type AgeCheckMethod = (typeof ageCheckMethods)[number];
 
-/** A finished check as our server stores it: passed or failed, and how. */
+/**
+ * A finished check as our server reads it: passed or failed, and how. A Didit face check that
+ * passed also carries the estimated age in whole years (DIDIT-1), which our server hands once to
+ * record_face_age_check() so the database compares it with the date of birth itself (Robert,
+ * 11 Dec 2026: "Supabase does it again"). It is never stored or logged (CLAUDE.md rule 5).
+ */
 export const ageCheckResultSchema = z.object({
   outcome: z.enum(['passed', 'failed']),
+  estimatedAge: z.number().int().min(1).max(120).optional(),
   method: z.enum(ageCheckMethods),
 });
 
