@@ -1279,7 +1279,8 @@ $$;
  * (tests 210 and 211 fail when a user_content or user_action table is missing from either). The
  * files aren't exported: a proof document lives only until staff decide, and only the result is
  * kept. Deleting an account deletes both tables' rows; the sweep then removes the files.
- * Everything else in both lists is unchanged from 20270205101008 (the latest copy).
+ * Everything else in both lists is unchanged from 20270205101021 (the latest copy, with A16's
+ * member_hints).
  */
 CREATE OR REPLACE FUNCTION public.data_export_tables()
  RETURNS TABLE(table_name text, is_included boolean, why_left_out text)
@@ -1344,6 +1345,7 @@ AS $$
     ('library_entries', true, null),
     ('live_session_reminders', true, null),
     ('manual_age_checks', true, null),
+    ('member_hints', true, null),
     ('member_last_active', true, null),
     ('messages', true, null),
     ('moderator_mail_messages', true, null),
@@ -1463,6 +1465,7 @@ AS $$
     ('library_entries', 'delete', 1, null),
     ('live_session_reminders', 'delete', 1, null),
     ('manual_age_checks', 'delete', 1, null),
+    ('member_hints', 'delete', 1, null),
     ('member_last_active', 'delete', 1, null),
     ('messages', 'own_step', 0, 'the person''s own messages are deleted, unless reported and still held (S1-E9-02)'),
     ('moderator_mail_messages', 'kept', 0, 'a moderation record, purged a year after the thread was last updated (docs/retention.md)'),
