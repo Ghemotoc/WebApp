@@ -24,7 +24,7 @@ create table public.search_counts (
   with_correction integer not null default 0,
   -- How many of them read filters from plain words (SEARCH-2c).
   with_filters integer not null default 0,
-  primary key (counted_on, result_size),
+  constraint search_counts_pkey primary key (counted_on, result_size),
   constraint search_counts_size_known check (result_size in ('none', 'few', 'many')),
   constraint search_counts_not_negative check (
     searches >= 0 and with_correction >= 0 and with_filters >= 0)
@@ -76,7 +76,9 @@ begin
     (now() at time zone 'Europe/Bucharest')::date, count_search.result_size, 1,
     case when coalesce(used_correction, false) then 1 else 0 end,
     case when coalesce(used_filters, false) then 1 else 0 end)
-  on conflict (counted_on, result_size) do update
+  -- The constraint is named because the parameter shares the column's name, and a column list
+  -- here would be ambiguous between the two (error 42702).
+  on conflict on constraint search_counts_pkey do update
     set searches = counts.searches + 1,
         with_correction = counts.with_correction + excluded.with_correction,
         with_filters = counts.with_filters + excluded.with_filters;
