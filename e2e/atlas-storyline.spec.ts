@@ -128,9 +128,14 @@ function seedAll() {
 }
 
 /** Opens an address in English as a persona, in a fresh browser context. */
-async function openAs(browser: Browser, persona: SignInPersonaName, path: string): Promise<Page> {
+async function openAs(
+  browser: Browser,
+  persona: SignInPersonaName,
+  path: string,
+  viewport = { width: 1440, height: 1000 },
+): Promise<Page> {
   runSql(`update public.profiles set locale = 'en' where handle = '${persona}';`);
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  const context = await browser.newContext({ viewport });
   await useSessionInBrowser(context, (await signInPersona(persona)).session);
   await context.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
   const page = await context.newPage();
@@ -530,8 +535,12 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
   test('on a phone the lanes table scrolls sideways inside its box, not the page', async ({
     browser,
   }) => {
-    const page = await openAs(browser, 'adult_writer', storylineAddress);
-    await page.setViewportSize({ width: 390, height: 844 });
+    // Opened at phone width from the start, as a person on a phone would: a page opened wide and
+    // then narrowed can still hold the wide layout for a moment while it measures again.
+    const page = await openAs(browser, 'adult_writer', storylineAddress, {
+      width: 390,
+      height: 844,
+    });
     await showView(page, 'Point of view');
     const box = page.getByRole('region', { name: 'Chapters by point-of-view character' });
     await expect(box).toBeVisible();

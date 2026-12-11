@@ -33,6 +33,18 @@ export async function elementsPastTheEdge(page: Page): Promise<string> {
     const innermost = past.filter(
       (element) => !past.some((other) => element.contains(other) && other !== element),
     );
+    // Nothing's box reaches past the edge, yet the page is wider: name the elements whose own
+    // content is wider than the screen instead (an inline width, a pseudo-element, a transform).
+    if (innermost.length === 0) {
+      return [...document.querySelectorAll('body *')]
+        .filter((element) => element.scrollWidth > window.innerWidth + 1)
+        .slice(-5)
+        .map(
+          (element) =>
+            `${element.tagName.toLowerCase()}.${String(element.getAttribute('class') ?? '').slice(0, 80)} (scrollWidth ${element.scrollWidth})`,
+        )
+        .join(' | ');
+    }
     return innermost
       .slice(0, 5)
       .map(
