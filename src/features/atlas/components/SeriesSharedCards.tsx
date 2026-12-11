@@ -5,7 +5,7 @@
  * tree, Story world, Ideas): the area's name, then its count in bold and its first names
  * ("8 · Mara Rus, Teo Stan, Mrs Dobre and 5 more"). Each card opens the area in Book 1, where the
  * series' items show marked "From the series". A note under them says what stays with each book.
- * It shows only once series_atlas() counts what the series shares (the 8b database part).
+ * series_atlas() counts what the series shares since the 8b database part (series_shared_json()).
  * Who uses it: SeriesAtlasPage. What it calls: nothing beyond the atlas locale files.
  */
 import { Link } from 'react-router';

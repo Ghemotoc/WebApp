@@ -56,6 +56,14 @@ describe('resultsInParts', () => {
     ]);
   });
 
+  it('keeps relationships under Relationships, apart from Characters (board E34)', () => {
+    const withLinks = [result('character', 'Ana'), result('relationship', 'Ana & Bogdan')];
+    expect(resultsInParts(withLinks, ['relationships']).map((each) => each.title)).toEqual([
+      'Ana & Bogdan',
+    ]);
+    expect(resultsInParts(withLinks, ['characters']).map((each) => each.title)).toEqual(['Ana']);
+  });
+
   it('keeps nothing when no part is ticked', () => {
     expect(resultsInParts(every, [])).toEqual([]);
   });

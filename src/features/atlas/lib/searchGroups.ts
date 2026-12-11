@@ -35,6 +35,7 @@ export function groupSearchResults(results: SearchResult[]): SearchGroup[] {
 /** The parts of the plan "Search in" lists, in its order (board E34). */
 export const searchParts = [
   'characters',
+  'relationships',
   'world',
   'chapters',
   'ideas',
@@ -46,6 +47,7 @@ export type SearchPart = (typeof searchParts)[number];
 /** The part each kind of result belongs to. */
 const partOfKind: Record<AtlasItemKind, SearchPart> = {
   character: 'characters',
+  relationship: 'relationships',
   entry: 'world',
   chapter: 'chapters',
   scene: 'chapters',

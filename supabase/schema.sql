@@ -52412,8 +52412,8 @@ begin
           where chapters.code = ranked.ref and chapters.story_id = target_story_id) end,
         'snippet', public.atlas_snippet(
           public.search_snippet_source(ranked.haystack, ranked.title, wanted), wanted))
-      order by array_position(array['character', 'entry', 'chapter', 'scene', 'idea', 'event',
-        'marketing'], ranked.kind), ranked.place)
+      order by array_position(array['character', 'relationship', 'entry', 'chapter', 'scene',
+        'idea', 'event', 'marketing'], ranked.kind), ranked.place)
     from (
       select texts.*, row_number() over (partition by texts.kind
         order by public.atlas_fold(texts.title), texts.ref) as place
@@ -52430,7 +52430,7 @@ $$;
 ALTER FUNCTION "public"."search_story"("story_slug" "text", "query" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."search_story"("story_slug" "text", "query" "text") IS 'One search across the caller''s story: characters, bible, chapters, scenes, ideas, events, marketing, with a chapter''s number (S1-E17-30; story 6.15).';
+COMMENT ON FUNCTION "public"."search_story"("story_slug" "text", "query" "text") IS 'One search across the caller''s story: characters, relationships, bible, chapters, scenes, ideas, events, marketing, with a chapter''s number (S1-E17-30; story 6.15; NEWLOOK-8b).';
 
 
 
@@ -52984,7 +52984,7 @@ begin
   if target_series_id is null then
     return jsonb_build_object('outcome', 'not_found');
   end if;
-  -- Step 2: the series and its books, in order.
+  -- Step 2: the series, its books in order with their character counts, and what it shares.
   return (select jsonb_build_object(
     'outcome', 'ok',
     'series', jsonb_build_object('id', series.id, 'slug', series.slug, 'name', series.name,
@@ -52996,11 +52996,18 @@ begin
           'rating', stories.rating,
           'chapterCount', (select count(*) from public.chapters
                            where chapters.story_id = stories.id and chapters.deleted_at is null
-                             and chapters.translation_of_chapter_id is null))
+                             and chapters.translation_of_chapter_id is null),
+          -- "8 series characters, 2 only in this book": the cast the book shows, split by
+          -- whether a character belongs to the series or to the book alone.
+          'seriesCharacterCount', (select count(*) from public.book_characters(stories.id) as shown
+                                   where shown.series_id is not null),
+          'ownCharacterCount', (select count(*) from public.book_characters(stories.id) as shown
+                                where shown.series_id is null))
         order by books.position)
       from public.story_series_stories as books
       join public.stories on stories.id = books.story_id and stories.deleted_at is null
-      where books.series_id = series.id), '[]'::jsonb))
+      where books.series_id = series.id), '[]'::jsonb),
+    'shared', public.series_shared_json(series.id))
     from public.story_series as series where series.id = target_series_id);
 end;
 $$;
@@ -53009,7 +53016,7 @@ $$;
 ALTER FUNCTION "public"."series_atlas"("series_slug" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."series_atlas"("series_slug" "text") IS 'The writer''s series Atlas home: the series and its books in order (PREMIUM-2a, board E40).';
+COMMENT ON FUNCTION "public"."series_atlas"("series_slug" "text") IS 'The writer''s series Atlas home: the series, its books in order with their character counts, and what the series shares (PREMIUM-2a; NEWLOOK-8b, board E40).';
 
 
 
@@ -53228,6 +53235,43 @@ ALTER FUNCTION "public"."series_shared_characters"("target_series_id" "uuid") OW
 
 
 COMMENT ON FUNCTION "public"."series_shared_characters"("target_series_id" "uuid") IS 'Internal: the series characters in every book a reader may see, for "In every book" (PREMIUM-2d).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."series_shared_json"("target_series_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'characters', jsonb_build_object(
+      'count', (select count(*) from public.story_characters as cast_member
+                where cast_member.series_id = target_series_id),
+      'names', coalesce((select jsonb_agg(firsts.name order by firsts.name)
+                         from (select cast_member.name from public.story_characters as cast_member
+                               where cast_member.series_id = target_series_id
+                               order by cast_member.name limit 3) as firsts), '[]'::jsonb)),
+    'relationships', jsonb_build_object(
+      'count', (select count(*) from public.story_character_relationships as links
+                where links.series_id = target_series_id),
+      'names', '[]'::jsonb),
+    'world', jsonb_build_object(
+      'count', (select count(*) from public.story_bible_entries as entries
+                where entries.series_id = target_series_id),
+      'names', coalesce((select jsonb_agg(firsts.title order by firsts.title)
+                         from (select entries.title from public.story_bible_entries as entries
+                               where entries.series_id = target_series_id
+                               order by entries.title limit 3) as firsts), '[]'::jsonb)),
+    'ideas', jsonb_build_object(
+      'count', (select count(*) from public.story_ideas as ideas
+                where ideas.series_id = target_series_id),
+      'names', '[]'::jsonb));
+$$;
+
+
+ALTER FUNCTION "public"."series_shared_json"("target_series_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."series_shared_json"("target_series_id" "uuid") IS 'Internal: what a series shares across its books, counted with up to three names (NEWLOOK-8b, board E40).';
 
 
 
@@ -62270,6 +62314,14 @@ CREATE OR REPLACE FUNCTION "public"."story_search_texts"("target_story_id" "uuid
       public.jsonb_values_text(cast_member.custom_values))
   from public.book_characters(target_story_id) as cast_member
   union all
+  -- Relationships (NEWLOOK-8b): "Mara & Ion", both names, the custom labels and the note.
+  select 'relationship', links.id::text, concat(from_character.name, ' & ', to_character.name), null,
+    concat_ws(' ', from_character.name, to_character.name, links.custom_label,
+      links.reverse_label, links.note)
+  from public.book_relationships(target_story_id) as links
+  join public.story_characters as from_character on from_character.id = links.from_character_id
+  join public.story_characters as to_character on to_character.id = links.to_character_id
+  union all
   -- Bible entries: the title, the tags and the text.
   select 'entry', entries.id::text, entries.title, null,
     concat_ws(' ', entries.title, array_to_string(entries.tags, ' '), entries.body)
@@ -62318,7 +62370,7 @@ $$;
 ALTER FUNCTION "public"."story_search_texts"("target_story_id" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."story_search_texts"("target_story_id" "uuid") IS 'Internal: every searchable item of one story, with the text to search (S1-E17-30).';
+COMMENT ON FUNCTION "public"."story_search_texts"("target_story_id" "uuid") IS 'Internal: every searchable item of one story, with the text to search (S1-E17-30; relationships since NEWLOOK-8b).';
 
 
 
@@ -87803,6 +87855,10 @@ REVOKE ALL ON FUNCTION "public"."series_listed_book"("target_story_id" "uuid") F
 
 
 REVOKE ALL ON FUNCTION "public"."series_shared_characters"("target_series_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."series_shared_json"("target_series_id" "uuid") FROM PUBLIC;
 
 
 

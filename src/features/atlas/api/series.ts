@@ -43,8 +43,8 @@ export interface SeriesAtlasBook extends SeriesBookLink {
   chapterCount: number;
   /**
    * "8 series characters, 2 only in this book" (board E40): how many series characters the book
-   * uses and how many characters are its own. Left out until series_atlas() counts them (the 8b
-   * database part); the card then shows no line.
+   * uses and how many characters are its own. Counted by series_atlas() since the 8b database
+   * part (migration 20270205101019); a book without them shows no line.
    */
   seriesCharacterCount?: number;
   ownCharacterCount?: number;
@@ -69,7 +69,7 @@ export interface SeriesShared {
 export interface SeriesAtlas {
   series: { id: string; slug: string; name: string; showsOnReaderPage: boolean };
   books: SeriesAtlasBook[];
-  /** What the series shares; left out until series_atlas() counts it (the 8b database part). */
+  /** What the series shares, from series_shared_json() (the 8b database part); none shows no card. */
   shared?: SeriesShared;
 }
 

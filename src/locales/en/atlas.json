@@ -933,6 +933,7 @@
     "failed": "We couldn’t search the story. Check your connection and try again.",
     "kinds": {
       "character": "Characters",
+      "relationship": "Relationships",
       "entry": "Story world entries",
       "chapter": "Chapters",
       "scene": "Scenes",
@@ -945,6 +946,7 @@
       "legend": "Parts of the plan",
       "parts": {
         "characters": "Characters",
+        "relationships": "Relationships",
         "world": "Story world",
         "chapters": "Chapters",
         "ideas": "Questions and ideas",

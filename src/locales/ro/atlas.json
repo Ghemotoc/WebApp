@@ -933,6 +933,7 @@
     "failed": "N-am putut căuta în poveste. Verifică conexiunea și încearcă din nou.",
     "kinds": {
       "character": "Personaje",
+      "relationship": "Relații",
       "entry": "Intrări din lumea poveștii",
       "chapter": "Capitole",
       "scene": "Scene",
@@ -945,6 +946,7 @@
       "legend": "Părți din plan",
       "parts": {
         "characters": "Personaje",
+        "relationships": "Relații",
         "world": "Lumea poveștii",
         "chapters": "Capitole",
         "ideas": "Întrebări și idei",
