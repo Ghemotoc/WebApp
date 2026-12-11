@@ -157,7 +157,10 @@ test.describe('Landing pages (S1-E11-14)', () => {
   test('an unknown address shows Not found', async ({ browser }) => {
     const visitor = await openAs(browser, null, '/c/nothing-here-e2e', 'en');
     await expect(visitor.getByRole('heading', { level: 1 })).not.toHaveText('The autumn contest');
-    await expect(visitor.getByText(/can’t find|not found/i).first()).toBeVisible();
+    // Board J29 (NEWLOOK-12b): Not found is the joining band with its own card heading.
+    await expect(
+      visitor.getByRole('heading', { level: 2, name: 'This page isn’t here' }),
+    ).toBeVisible();
   });
 
   test('a moderator is told the Website area isn’t theirs', async ({ browser }) => {
