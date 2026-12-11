@@ -2,11 +2,13 @@
  * The branded HTML layout every member email uses (story S1-E11-19; boards E01 to E05, the Emails
  * page of the member design file, approved by Robert).
  *
- * What it draws: a 600 px table layout that email apps understand (no flexbox, no grid, every style
- * inline), on a white page: the logo and the product name, one card (#F4F0EC, a 1 px #E4DCD3 edge,
- * 16 px corners) holding the heading, the words, one pill button (#48125D with #FBF7EC text) or a
- * code, the full link as text under the button, then the footer under the card (the support
- * address or the unsubscribe lines; no company line since Robert's answer of 27 Nov 2026).
+ * What it draws (the new look's board E01, NEWLOOK-13a, "taken from the agreed Join card"): a
+ * 600 px table layout that email apps understand (no flexbox, no grid, every style inline), on the
+ * lilac band #F6F2FA: the logo and the product name, one white card (a 1 px #E6DCEF edge, 16 px
+ * corners) holding the heading in Literata, the words in Inter, one raspberry button (#BA1650 with
+ * white words, 12 px corners) or a code, the full link as text under the button, then the footer
+ * under the card (the support address or the unsubscribe lines; no company line since Robert's
+ * answer of 27 Nov 2026).
  * The link note doubles as the hidden preheader, the first line an inbox shows. Under 480 px wide
  * the card's padding shrinks and the button fills the width, so nothing scrolls sideways on a
  * phone. Emails are drawn in day colours only: email apps decide their own dark mode (board E01).
@@ -19,22 +21,25 @@
  * What it calls: nothing; it only builds text.
  */
 
-/** The colours of boards E01 to E05, day mode only. */
+/** The colours of the new look's boards E01 to E05 (NEWLOOK-13a), day mode only. */
 const colours = {
-  page: '#FFFFFF',
-  card: '#F4F0EC',
-  cardEdge: '#E4DCD3',
-  button: '#48125D',
-  buttonText: '#FBF7EC',
+  page: '#F6F2FA',
+  card: '#FFFFFF',
+  cardEdge: '#E6DCEF',
+  rule: '#E4DCD3',
+  codeBox: '#F4F0EC',
+  button: '#BA1650',
+  buttonText: '#FFFFFF',
   heading: '#2A0E33',
-  body: '#24133A',
-  muted: '#4A3E60',
-  link: '#3D4290',
+  body: '#33283A',
+  muted: '#5F5266',
+  link: '#BA1650',
 };
 
-/** The font stacks of the boards; email apps without the web fonts fall back to Helvetica or Arial. */
+/** The font stacks of the boards; email apps without the web fonts fall back to Georgia or Arial. */
 const fonts = {
-  heading: "'Funnel Display','Helvetica Neue',Helvetica,Arial,sans-serif",
+  wordmark: "'Funnel Display','Helvetica Neue',Helvetica,Arial,sans-serif",
+  heading: 'Literata,Georgia,serif',
   body: "Inter,'Helvetica Neue',Helvetica,Arial,sans-serif",
 };
 
@@ -51,7 +56,7 @@ export interface LinkedLine {
   url?: string;
 }
 
-/** The pill button and the address it opens. */
+/** The button and the address it opens. */
 export interface EmailAction {
   label: string;
   url: string;
@@ -192,7 +197,7 @@ export function linkedLineHtml(line: LinkedLine): string {
  * @returns an HTML paragraph
  */
 function bodyParagraph(html: string): string {
-  return `<p style="margin:0 0 16px;font:400 16px/25px ${fonts.body};color:${colours.body}">${html}</p>`;
+  return `<p style="margin:0 0 16px;font:400 16px/26px ${fonts.body};color:${colours.body}">${html}</p>`;
 }
 
 /**
@@ -201,45 +206,48 @@ function bodyParagraph(html: string): string {
  * @returns an HTML paragraph
  */
 function smallParagraph(html: string, size: 'note' | 'footer'): string {
-  const font = size === 'note' ? '14px/22px' : '12px/18px';
-  const margin = size === 'note' ? '0 0 8px' : '0 0 6px';
+  // Board E01: the link note and the footer are both 13/18 in the small-print colour.
+  const font = '13px/18px';
+  const margin = size === 'note' ? '0 0 16px' : '0 0 4px';
   return `<p style="margin:${margin};font:400 ${font} ${fonts.body};color:${colours.muted}">${html}</p>`;
 }
 
 /**
- * The round-up's list: a plum dot before each line and a fine rule between lines (board E03).
+ * The round-up's list: a raspberry dot before each line and a fine rule between lines (board E03).
  *
  * @returns an HTML table, or nothing for an empty list
  */
 function listHtml(items: string[]): string {
   if (items.length === 0) return '';
   const rows = items.map((item, index) => {
-    const rule = index < items.length - 1 ? `border-bottom:1px solid ${colours.cardEdge};` : '';
+    const rule = index < items.length - 1 ? `border-bottom:1px solid ${colours.rule};` : '';
     const dot = `<div style="width:8px;height:8px;border-radius:4px;background:${colours.button}"></div>`;
-    return `<tr><td style="padding:14px 0;${rule}"><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr><td width="18" style="vertical-align:top;padding-top:8px">${dot}</td><td style="font:400 16px/25px ${fonts.body};color:${colours.body}">${textWithBreaks(item)}</td></tr></table></td></tr>`;
+    return `<tr><td style="padding:14px 0;${rule}"><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr><td width="18" style="vertical-align:top;padding-top:9px">${dot}</td><td style="font:400 16px/26px ${fonts.body};color:${colours.body}">${textWithBreaks(item)}</td></tr></table></td></tr>`;
   });
   return `<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:0 0 20px">${rows.join('')}</table>`;
 }
 
 /**
- * The pill button, then the full link as text so it can be copied when the button doesn't work.
+ * The raspberry button (48 px tall, 12 px corners, board E01), then the full link as text so it
+ * can be copied when the button doesn't work.
  *
  * @returns the button and the full link, as two HTML parts, so the link note can sit between them
  */
 function actionHtml(action: EmailAction): { button: string; fullLink: string } {
   const url = escapeHtml(action.url);
-  const button = `<table role="presentation" cellpadding="0" cellspacing="0" class="email-button" style="margin:8px 0 20px"><tr><td style="border-radius:999px;background:${colours.button};text-align:center;padding:14px 28px"><a href="${url}" style="display:inline-block;font:600 16px/20px ${fonts.body};color:${colours.buttonText};text-decoration:none">${escapeHtml(action.label)}</a></td></tr></table>`;
-  const fullLink = `<p style="margin:0 0 16px;font:400 13px/20px ${fonts.body};color:${colours.muted}">${escapeHtml(action.pasteLabel)}<br><a href="${url}" style="color:${colours.link};word-break:break-all">${url}</a></p>`;
+  const button = `<table role="presentation" cellpadding="0" cellspacing="0" class="email-button" style="margin:0 0 16px"><tr><td style="border-radius:12px;background:${colours.button};text-align:center;padding:14px 28px"><a href="${url}" style="display:inline-block;font:600 16px/20px ${fonts.body};color:${colours.buttonText};text-decoration:none">${escapeHtml(action.label)}</a></td></tr></table>`;
+  const fullLink = `<p style="margin:0 0 16px;font:400 13px/18px ${fonts.body};color:${colours.muted}">${escapeHtml(action.pasteLabel)}<br><a href="${url}" style="color:${colours.link};word-break:break-all">${url}</a></p>`;
   return { button, fullLink };
 }
 
 /**
- * The code Supabase made, in large spaced digits that are easy to read and type.
+ * The code Supabase made, in large spaced digits on an Isabelline box (board E02, kit `.emcode`),
+ * easy to read and type.
  *
  * @returns an HTML paragraph
  */
 function codeHtml(code: { label: string; value: string }): string {
-  return `<p style="margin:8px 0 20px"><span style="font:400 14px/22px ${fonts.body};color:${colours.muted}">${escapeHtml(code.label)}</span><br><strong style="display:inline-block;margin-top:8px;font:700 32px/40px ${fonts.body};letter-spacing:8px;color:${colours.heading}">${escapeHtml(code.value)}</strong></p>`;
+  return `<p style="margin:8px 0 20px"><span style="font:400 13px/18px ${fonts.body};color:${colours.muted}">${escapeHtml(code.label)}</span><br><strong style="display:inline-block;margin-top:8px;padding:14px 22px;border-radius:12px;background:${colours.codeBox};font:700 36px/40px ${fonts.wordmark};letter-spacing:3px;color:${colours.heading}">${escapeHtml(code.value)}</strong></p>`;
 }
 
 /**
@@ -258,7 +266,7 @@ function linkNoteHtml(content: EmailContent): string {
  */
 function cardInsideHtml(content: EmailContent): string {
   const parts = [
-    `<h1 class="email-heading" style="margin:0 0 16px;font:700 28px/34px ${fonts.heading};color:${colours.heading}">${escapeHtml(content.heading)}</h1>`,
+    `<h1 class="email-heading" style="margin:0 0 16px;font:600 28px/34px ${fonts.heading};color:${colours.heading}">${escapeHtml(content.heading)}</h1>`,
     ...content.paragraphs.map((paragraph) => bodyParagraph(textWithLinks(paragraph))),
     listHtml(content.listItems ?? []),
   ];
@@ -274,12 +282,12 @@ function cardInsideHtml(content: EmailContent): string {
   // Step 2: "if it wasn't you", under a fine rule, then the sign-off.
   if (content.notYou !== undefined) {
     parts.push(
-      `<hr style="border:0;border-top:1px solid ${colours.cardEdge};margin:24px 0 20px">`,
-      `<p style="margin:0 0 16px;font:400 14px/22px ${fonts.body};color:${colours.muted}">${escapeHtml(content.notYou)}</p>`,
+      `<hr style="border:0;border-top:1px solid ${colours.rule};margin:4px 0 16px">`,
+      `<p style="margin:0 0 16px;font:400 13px/18px ${fonts.body};color:${colours.muted}">${escapeHtml(content.notYou)}</p>`,
     );
   }
   parts.push(
-    `<p style="margin:0;font:600 15px/22px ${fonts.body};color:${colours.body}">${escapeHtml(content.signOff)}</p>`,
+    `<p style="margin:0;font:600 15px/22px ${fonts.body};color:${colours.heading}">${escapeHtml(content.signOff)}</p>`,
   );
   return parts.filter((part) => part !== '').join('\n');
 }
@@ -297,7 +305,7 @@ function lineWithLinkedWord(line: string, word: string, url: string): string {
   if (position < 0) return escapeHtml(line);
   const before = escapeHtml(line.slice(0, position));
   const after = escapeHtml(line.slice(position + word.length));
-  return `${before}<a href="${escapeHtml(url)}" style="color:${colours.muted}">${escapeHtml(word)}</a>${after}`;
+  return `${before}<a href="${escapeHtml(url)}" style="color:${colours.link}">${escapeHtml(word)}</a>${after}`;
 }
 
 /**
@@ -320,14 +328,15 @@ function footerHtml(content: EmailContent, brand: EmailBrand): string {
 }
 
 /**
- * The logo row above the card: the PNG emblem and the product name in Funnel Display.
+ * The logo row above the card: the PNG emblem (26 × 28) and the product name in Funnel Display
+ * 22/24 (board E01, kit `.emlogo`).
  *
  * @returns HTML
  */
 function logoRowHtml(brand: EmailBrand): string {
   // alt is empty: the product name sits beside it as text, so a reader hears it once.
-  const logo = `<img src="${escapeHtml(brand.logoUrl)}" width="30" height="33" alt="" style="display:block;border:0">`;
-  return `<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="vertical-align:middle;padding-right:10px">${logo}</td><td style="vertical-align:middle;font:700 24px/1 ${fonts.heading};color:${colours.heading};letter-spacing:-0.2px">${escapeHtml(brand.productName)}</td></tr></table>`;
+  const logo = `<img src="${escapeHtml(brand.logoUrl)}" width="26" height="28" alt="" style="display:block;border:0">`;
+  return `<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="vertical-align:middle;padding-right:8px">${logo}</td><td style="vertical-align:middle;font:700 22px/24px ${fonts.wordmark};color:${colours.heading}">${escapeHtml(brand.productName)}</td></tr></table>`;
 }
 
 /**
@@ -341,13 +350,13 @@ function logoRowHtml(brand: EmailBrand): string {
 export function renderEmailBody(content: EmailContent, brand: EmailBrand): string {
   const preheader = `<div style="display:none;max-height:0;overflow:hidden;mso-hide:all">${escapeHtml(content.preheader)}</div>`;
   return `${preheader}
-<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:${colours.page}"><tr><td style="padding:40px 0 44px">
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:${colours.page}"><tr><td style="padding:28px 0 32px">
 <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:600px;margin:0 auto">
-<tr><td class="email-gutter" style="padding:0 8px 20px">${logoRowHtml(brand)}</td></tr>
-<tr><td class="email-gutter" style="padding:0 8px"><table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:${colours.card};border:1px solid ${colours.cardEdge};border-radius:16px"><tr><td class="email-card" style="padding:40px 40px 32px">
+<tr><td class="email-gutter" style="padding:0 20px 16px">${logoRowHtml(brand)}</td></tr>
+<tr><td class="email-gutter" style="padding:0 20px"><table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:${colours.card};border:1px solid ${colours.cardEdge};border-radius:16px"><tr><td class="email-card" style="padding:32px 32px 28px">
 ${cardInsideHtml(content)}
 </td></tr></table></td></tr>
-<tr><td class="email-gutter" style="padding:20px 8px 0">
+<tr><td class="email-gutter" style="padding:16px 24px 0">
 ${footerHtml(content, brand)}
 </td></tr>
 </table>
@@ -355,10 +364,10 @@ ${footerHtml(content, brand)}
 }
 
 /**
- * The phone rules (board E01, frame 3): smaller padding and a full-width button under 480 px.
+ * The phone rules (board E01, frame 4): smaller padding and a full-width button under 480 px.
  * Email apps that drop <style> still get the 600 px layout, which shrinks with the window.
  */
-const phoneStyles = `@media (max-width:480px){.email-gutter{padding-left:12px!important;padding-right:12px!important}.email-card{padding:28px 20px 24px!important}.email-heading{font-size:24px!important;line-height:30px!important}.email-button{width:100%!important}.email-button a{display:block!important}}`;
+const phoneStyles = `@media (max-width:480px){.email-gutter{padding-left:12px!important;padding-right:12px!important}.email-card{padding:24px 20px 20px!important}.email-heading{font-size:24px!important;line-height:30px!important}.email-button{width:100%!important}.email-button a{display:block!important}}`;
 
 /**
  * The whole HTML document around one or more bodies.

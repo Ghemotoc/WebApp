@@ -386,7 +386,7 @@ describe('the notification email worker', () => {
     expect(html).toContain('href="https://site.test/notifications"');
     expect(html).toContain('>See everything on Product</a>');
     expect(html).toContain(
-      `<a href="https://site.test/unsubscribe?key=${unsubscribeKey}" style="color:#3D4290">Stop these emails with one click</a>`,
+      `<a href="https://site.test/unsubscribe?key=${unsubscribeKey}" style="color:#BA1650">Stop these emails with one click</a>`,
     );
     expect(html).not.toContain('https://company.test');
     expect(html).toContain('src="https://site.test/brand/email-logo.png"');

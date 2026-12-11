@@ -41,7 +41,9 @@ const password = 'a long and private passphrase';
  * @returns the code
  */
 function codeFromEmail(html: string): string {
-  const match = /letter-spacing:8px[^>]*>(\d{6})</.exec(html);
+  // The code is the one six-digit word in bold (since NEWLOOK-13a, board E05: a big Revolver code
+  // on an Isabelline tile).
+  const match = /<strong[^>]*>(\d{6})<\/strong>/.exec(html);
   if (match?.[1] === undefined) throw new Error('No code in the email.');
   return match[1];
 }
