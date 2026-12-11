@@ -8460,6 +8460,34 @@ COMMENT ON FUNCTION "public"."admin_on_call_rota"() IS 'Staff: the on-call rota,
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_open_age_proof"("file_id" "uuid") RETURNS "text"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  proof public.age_proof_files;
+begin
+  if not public.staff_may('users', 'act') then
+    raise exception 'Only staff who handle accounts may open proof of age.'
+      using errcode = 'insufficient_privilege', hint = 'not_allowed';
+  end if;
+  select * into proof from public.age_proof_files where age_proof_files.id = admin_open_age_proof.file_id;
+  if not found then
+    raise exception 'There is no proof to open.' using errcode = 'check_violation', hint = 'no_proof';
+  end if;
+  perform public.log_staff_action('sensitive_read.age_proof_opened', 'age_proof_files', proof.id::text, proof.user_id);
+  return proof.object_name;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_open_age_proof"("file_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_open_age_proof"("file_id" "uuid") IS 'Staff: a proof-of-age file''s name for a short view; each view logged (DIDIT-1b, board S12).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_open_contest"("target_contest_id" "uuid") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -94855,34 +94883,6 @@ ALTER DEFAULT PRIVILEGES FOR ROLE "postgres" IN SCHEMA "public" GRANT REFERENCES
 
 
 
-
-
-
-CREATE OR REPLACE FUNCTION "public"."admin_open_age_proof"("file_id" "uuid") RETURNS "text"
-    LANGUAGE "plpgsql" SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-declare
-  proof public.age_proof_files;
-begin
-  if not public.staff_may('users', 'act') then
-    raise exception 'Only staff who handle accounts may open proof of age.'
-      using errcode = 'insufficient_privilege', hint = 'not_allowed';
-  end if;
-  select * into proof from public.age_proof_files where age_proof_files.id = admin_open_age_proof.file_id;
-  if not found then
-    raise exception 'There is no proof to open.' using errcode = 'check_violation', hint = 'no_proof';
-  end if;
-  perform public.log_staff_action('sensitive_read.age_proof_opened', 'age_proof_files', proof.id::text, proof.user_id);
-  return proof.object_name;
-end;
-$$;
-
-
-ALTER FUNCTION "public"."admin_open_age_proof"("file_id" "uuid") OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."admin_open_age_proof"("file_id" "uuid") IS 'Staff: a proof-of-age file''s name for a short view; each view logged (DIDIT-1b, board S12).';
 
 
 

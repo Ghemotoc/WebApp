@@ -498,6 +498,24 @@ Staff › Users › Manual age checks (src/features/staff/components/age-checks/
 
 Three nightly jobs belong here too: `invite_new_adults_to_age_check()` (someone now 18 who holds only "13 or over"), `erase_unchecked_accounts()` (the 14-day clean-up) and `purge_old_age_check_attempts()`. Tests: `200` in `supabase/tests/database/`, `e2e/manual-age-check.spec.ts`.
 
+Proof of age (DIDIT-1b, ADR 0010) follows a Didit mismatch:
+
+```
+ProofNeededPanel "Send proof" → /age-check/proof (AgeProofPage, "Whose ID")
+  own:      OwnProofForm → api/ageProof.ts sendOwnAgeProof() → Storage age-proofs (random name)
+            → submit_age_proof() → age_proof_files + manual_age_checks.proof_* → /age-check/proof/sent
+  guardian: GuardianLinkForm → POST /api/age-proof/guardian-link (server/age-proof.ts)
+            → begin_guardian_age_proof(), signed → age_proof_guardian_links → email (send-email)
+            → /age-check/guardian#<token> (GuardianProofPage) → guardian_age_proof_request()
+            → age-proofs Edge Function → issue_guardian_age_proof_names() → two signed uploads
+            → submit_guardian_age_proof() (or decline_guardian_age_proof(), "Not for me")
+Staff › Manual age checks → ManualCheckProofPanel → admin_manual_age_check() → admin_open_age_proof()
+  → a 60-second signed address; "Save the decision" → api/ageProofs.ts deleteManualCheckProof()
+  → admin_decide_manual_age_check() (refuses while a file remains) → answer_age_check_ticket()
+```
+
+The nightly `purge_old_age_proofs()` and the Storage sweep make sure no file stays past 30 days. Tests: `502` in `supabase/tests/database/`, `server/age-proof.test.ts`, `supabase/functions/age-proofs/uploads.test.ts`.
+
 ## Parental consent (S1-E2-03, ADR 0011)
 
 An under-16 whose age check passed asks a parent or guardian:
