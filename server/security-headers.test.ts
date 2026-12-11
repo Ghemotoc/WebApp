@@ -78,6 +78,13 @@ describe('security headers', () => {
     expect(file).toContain('  Content-Security-Policy: default-src');
   });
 
+  it('lets browsers and crawlers keep the app’s named files for a year', () => {
+    const lines = cloudflareHeadersFile('https://abc.supabase.co').split('\n');
+    const assetsAt = lines.indexOf('/assets/*');
+    expect(assetsAt).toBeGreaterThan(lines.indexOf('/*'));
+    expect(lines[assetsAt + 1]).toBe('  Cache-Control: public, max-age=31536000, immutable');
+  });
+
   it('adds the headers to a function’s answer and keeps its status and body', async () => {
     const answer = withSecurityHeaders(
       new Response('<p>hi</p>', { status: 200, headers: { 'Content-Type': 'text/html' } }),
