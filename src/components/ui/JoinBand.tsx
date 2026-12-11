@@ -23,6 +23,8 @@ export interface JoinBandProps {
   card: ReactNode;
   /** The card's accessible name (the board names each card, such as "Find the class"). */
   cardLabel: string;
+  /** Anything that follows the two columns on the lilac (the closing page's data download). */
+  below?: ReactNode;
 }
 
 /**
@@ -31,7 +33,7 @@ export interface JoinBandProps {
  * @param props - see JoinBandProps
  * @returns the lilac band with the words and the card
  */
-export function JoinBand({ intro, card, cardLabel }: JoinBandProps) {
+export function JoinBand({ intro, card, cardLabel, below }: JoinBandProps) {
   return (
     // -mb-24 takes back the footer's 96 px top margin, so the lilac meets the footer.
     <div className="-mb-24 bg-hero">
@@ -44,6 +46,7 @@ export function JoinBand({ intro, card, cardLabel }: JoinBandProps) {
           {card}
         </section>
       </PageContainer>
+      {below !== undefined && <PageContainer className="pb-20">{below}</PageContainer>}
     </div>
   );
 }

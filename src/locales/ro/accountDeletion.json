@@ -41,30 +41,55 @@
   },
   "closing": {
     "heading": "Contul se închide",
-    "body": "Îl ștergem definitiv pe {{date}}. Până atunci, nimeni nu-ți poate vedea profilul, poveștile sau comentariile.",
-    "changeMind": "Te-ai răzgândit? Păstrează-ți contul și totul revine cum era.",
     "keep": "Păstrez contul",
     "logOut": "Deconectează-te",
     "keepFailed": "Nu am putut păstra contul. Încearcă din nou peste un minut.",
     "kept": "Bine ai revenit. Contul e din nou deschis.",
-    "unusedBody": "Am închis contul pentru că nimeni nu s-a mai conectat de 5 ani. Îl ștergem definitiv pe {{date}}.",
     "unusedChoices": "Mai jos poți descărca o copie a datelor. Descărcarea nu păstrează contul. Ca să-l păstrezi, alege Păstrez contul sau mergi mai departe pe orice altă pagină. După ce contul este șters, poveștile și Atlasul lor rămân 5 ani într-o arhivă privată; un cont nou cu aceeași adresă de email le poate aduce înapoi din Setări.",
-    "keeping": "Redeschidem contul…"
+    "keeping": "Redeschidem contul…",
+    "title": "Se închide.",
+    "lead": "Contul e închis. Dacă te conectezi până pe {{date}}, îl poți păstra.",
+    "unusedLead": "Nimeni nu s-a mai conectat de 5 ani, așa că contul e închis. Dacă te conectezi până pe {{date}}, îl poți păstra.",
+    "notes": {
+      "daysTitle_one": "{{count}} zi",
+      "daysTitle_few": "{{count}} zile",
+      "daysTitle_other": "{{count}} de zile",
+      "daysText": "Apoi totul se șterge definitiv.",
+      "mindTitle": "Te-ai răzgândit?",
+      "mindText": "Păstrează contul: nu se pierde nimic."
+    },
+    "stateTitle": "Se șterge definitiv pe {{date}}",
+    "stateText": "Până atunci nimeni nu poate vedea profilul, poveștile sau comentariile. Dacă păstrezi contul, totul revine cum era."
   },
   "page": {
-    "heading": "Șterge contul",
-    "intro": "Îți poți șterge contul aici, pe site, fără aplicație.",
+    "heading": "Șterge un cont",
     "stepsLabel": "Cum",
+    "logIn": "Conectează-te",
+    "noAccess": "Nu te poți conecta? Scrie la {{email}}.",
+    "title": "Șterge contul",
+    "titleLine1": "Șterge",
+    "titleLine2": "un cont.",
+    "lead": "Ștergerea merge aici, pe site, fără aplicație. Poveștile se pot descărca înainte.",
+    "notes": {
+      "storiesTitle": "Întâi poveștile?",
+      "storiesText": "Descarcă-le din Setări, la Date și descărcări.",
+      "daysTitle_one": "{{count}} zi de gândire",
+      "daysTitle_few": "{{count}} zile de gândire",
+      "daysTitle_other": "{{count}} de zile de gândire",
+      "daysText_one": "Șterge în {{count}} zi lasă {{count}} zi pentru răzgândire.",
+      "daysText_few": "Șterge în {{count}} zile lasă {{count}} zile pentru răzgândire.",
+      "daysText_other": "Șterge în {{count}} de zile lasă {{count}} de zile pentru răzgândire.",
+      "staysTitle": "Ce rămâne",
+      "staysText": "Postările din forum, sub „Cont șters”, fără profil."
+    },
     "steps": {
       "logIn": "Conectează-te.",
-      "open": "Deschide Setări › Cont › Șterge contul.",
-      "confirm": "Alege Șterge contul, scrie numele de utilizator ca să confirmi, apoi alege Șterge în 14 zile."
-    },
-    "after_one": "Contul tău se închide imediat și îl ștergem definitiv după {{count}} zi. Până atunci, te poți conecta și poți anula.",
-    "after_few": "Contul tău se închide imediat și îl ștergem definitiv după {{count}} zile. Până atunci, te poți conecta și poți anula.",
-    "after_other": "Contul tău se închide imediat și îl ștergem definitiv după {{count}} de zile. Până atunci, te poți conecta și poți anula.",
-    "logIn": "Conectează-te",
-    "noAccess": "Nu te poți conecta? Scrie-ne la {{email}} și te ajutăm.",
-    "title": "Șterge contul"
+      "openBold": "Deschide Setări, apoi Cont.",
+      "openRest": "Șterge contul e ultima casetă.",
+      "confirmBold": "Scrie numele de utilizator ca să confirmi,",
+      "confirmRest_one": "apoi alege Șterge în {{count}} zi.",
+      "confirmRest_few": "apoi alege Șterge în {{count}} zile.",
+      "confirmRest_other": "apoi alege Șterge în {{count}} de zile."
+    }
   }
 }

@@ -3,7 +3,7 @@
  * ordinary page again (bundle INACTIVE-2; Robert, 11 Nov 2026, 19:43 UTC: someone who only
  * downloads their data is still deleted, someone who goes on to use the site is kept).
  *
- * It asks the database once to keep the account ("Keep account" without the button), and shows a
+ * It asks the database once to keep the account ("Keep the account" without the button), and shows a
  * short line while that runs. When it worked, every cached answer is read again, the account
  * reads as open and AccountClosingGate shows the page the person asked for. When it failed, it
  * says so with a button to try again, so nobody is left on an empty page.
@@ -19,7 +19,7 @@ import { useCancelAccountDeletion } from '../hooks/useAccountDeletion';
 import { useAccountDeletionTranslation } from '../registerAccountDeletionTranslations';
 
 /**
- * Renders the "opening the account again" line, or the failure with "Keep account".
+ * Renders the "opening the account again" line, or the failure with "Keep the account".
  *
  * @returns the short page shown while the account is kept
  */

@@ -113,7 +113,7 @@ test.describe('An account closed for not being used', () => {
     const page = await context.newPage();
     await page.goto('/account-closing');
     await expect(page.getByRole('heading', { name: 'Account closing' })).toBeVisible();
-    await expect(page.getByText(/nobody had logged in for 5 years/)).toBeVisible();
+    await expect(page.getByText(/Nobody had logged in for 5 years/)).toBeVisible();
     // Step 2: Download data is there, without Download stories, and makes the copy.
     const panel = page.locator('#download-my-data');
     await expect(panel.getByRole('heading', { name: 'Download data' })).toBeVisible();

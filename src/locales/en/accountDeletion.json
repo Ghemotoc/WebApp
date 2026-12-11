@@ -41,30 +41,55 @@
   },
   "closing": {
     "heading": "Account closing",
-    "body": "We delete it for good on {{date}}. Until then, nobody can see your profile, your stories or your comments.",
-    "changeMind": "Changed your mind? Keep your account and everything comes back as it was.",
-    "keep": "Keep account",
+    "keep": "Keep the account",
     "logOut": "Log out",
     "keepFailed": "We couldn’t keep the account. Try again in a minute.",
     "kept": "Welcome back. The account is open again.",
-    "unusedBody": "We closed the account because nobody had logged in for 5 years. We delete it for good on {{date}}.",
-    "unusedChoices": "You can download a copy of the data below. Downloading doesn’t keep the account. To keep it, choose Keep account or go on to any other page. After the account is deleted, the stories and their Story Atlas stay in a private archive for 5 years; a new account with the same email address can bring them back from Settings.",
-    "keeping": "Opening the account again…"
+    "unusedChoices": "You can download a copy of the data below. Downloading doesn’t keep the account. To keep it, choose Keep the account or go on to any other page. After the account is deleted, the stories and their Story Atlas stay in a private archive for 5 years; a new account with the same email address can bring them back from Settings.",
+    "keeping": "Opening the account again…",
+    "title": "Closing.",
+    "lead": "The account is closed. Logging in before {{date}} can still keep it.",
+    "unusedLead": "Nobody had logged in for 5 years, so the account is closed. Logging in before {{date}} can still keep it.",
+    "notes": {
+      "daysTitle_one": "{{count}} day",
+      "daysTitle_few": "{{count}} days",
+      "daysTitle_other": "{{count}} days",
+      "daysText": "Then everything is deleted for good.",
+      "mindTitle": "Changed the mind?",
+      "mindText": "Keep the account: nothing is lost."
+    },
+    "stateTitle": "Deleted for good on {{date}}",
+    "stateText": "Until then nobody can see the profile, stories or comments. Keeping the account brings everything back as it was."
   },
   "page": {
-    "heading": "Delete account",
-    "intro": "You can delete your account here on the website, without the app.",
+    "heading": "Delete an account",
     "stepsLabel": "How",
+    "logIn": "Log in",
+    "noAccess": "Can’t log in? Write to {{email}}.",
+    "title": "Delete account",
+    "titleLine1": "Delete an",
+    "titleLine2": "account.",
+    "lead": "Deleting works here on the website, without an app. Stories can be downloaded first.",
+    "notes": {
+      "storiesTitle": "Stories first?",
+      "storiesText": "Download them in Settings, under Data and downloads.",
+      "daysTitle_one": "{{count}} day to think",
+      "daysTitle_few": "{{count}} days to think",
+      "daysTitle_other": "{{count}} days to think",
+      "daysText_one": "Delete in {{count}} day leaves {{count}} day to change the mind.",
+      "daysText_few": "Delete in {{count}} days leaves {{count}} days to change the mind.",
+      "daysText_other": "Delete in {{count}} days leaves {{count}} days to change the mind.",
+      "staysTitle": "What stays",
+      "staysText": "Forum posts, under “Deleted account” with no profile."
+    },
     "steps": {
       "logIn": "Log in.",
-      "open": "Open Settings › Account › Delete account.",
-      "confirm": "Choose Delete account, type the username to confirm, then choose Delete in 14 days."
-    },
-    "after_one": "Your account closes straight away and we delete it for good {{count}} day later. Until then, you can log in and cancel.",
-    "after_few": "Your account closes straight away and we delete it for good {{count}} days later. Until then, you can log in and cancel.",
-    "after_other": "Your account closes straight away and we delete it for good {{count}} days later. Until then, you can log in and cancel.",
-    "logIn": "Log in",
-    "noAccess": "Can’t log in? Write to us at {{email}} and we’ll help.",
-    "title": "Delete account"
+      "openBold": "Open Settings, then Account.",
+      "openRest": "Delete account is the last box.",
+      "confirmBold": "Type the username to confirm,",
+      "confirmRest_one": "then choose Delete in {{count}} day.",
+      "confirmRest_few": "then choose Delete in {{count}} days.",
+      "confirmRest_other": "then choose Delete in {{count}} days."
+    }
   }
 }

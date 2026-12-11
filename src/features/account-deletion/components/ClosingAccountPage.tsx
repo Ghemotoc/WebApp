@@ -1,24 +1,30 @@
 /**
  * ClosingAccountPage: what a closing account sees until it is deleted for good or kept (story
- * S1-E13-03; board Settings 6.3: "If you change your mind, log in before then and cancel").
+ * S1-E13-03; board J18-AccountClosing, NEWLOOK-12b).
  *
- * It says when the account is deleted for good and offers "Keep account" (everything comes
- * back as it was) and "Log out". Below, the person can still download a copy of their data
- * (GDPR art. 15 and 20; bundle INACTIVE-2): downloading doesn't keep the account. An account
- * that closed because nobody used it for 5 years reads its own first lines, which say so.
- * Nothing else of the app is shown: the account can't write, and its profile, stories and
- * comments are hidden from everyone. Drawn as board J18 (bundle 10): one centred card
- * (NoticeCard), with the data download under it.
+ * On the joining band as board J18 draws it: "Closing." with a lead naming the last day to keep
+ * the account and two notes (the days left, "Changed the mind?") at the left; at the right the
+ * "Account closing" card with the state box ("Deleted for good on …"), "Keep the account" and
+ * "Log out". Below, on the lilac, the person can still download a copy of their data (GDPR
+ * art. 15 and 20; bundle INACTIVE-2): downloading doesn't keep the account. An account that
+ * closed because nobody used it for 5 years reads its own lead and a line in the card that say
+ * so. Nothing else of the app is shown: the account can't write, and its profile, stories and
+ * comments are hidden from everyone. Board J18 also draws "Delete now"; it comes with its own
+ * pull request (docs/board-fixes.md).
  * Who shows it: AccountClosingGate. What it calls: useCancelAccountDeletion, signOutHere
- * (features/auth) for "Log out", which then goes to the home page, and DownloadMyDataSection
- * (features/data-export), loaded only here so the first load of every other page stays small.
+ * (features/auth) for "Log out", which then goes to the home page, JoinBand and its parts, and
+ * DownloadMyDataSection (features/data-export), loaded only here so the first load of every
+ * other page stays small.
  */
 import { lazy, Suspense } from 'react';
 import { useNavigate } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
+import { JoinBand } from '@/components/ui/JoinBand';
+import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
+import { JoinNotes } from '@/components/ui/JoinNotes';
+import { JoinState } from '@/components/ui/JoinState';
 import { Notice } from '@/components/ui/Notice';
-import { NoticeCard } from '@/components/ui/NoticeCard';
 import { requireClient } from '@/features/account/hooks/useMyNames';
 import { signOutHere } from '@/features/auth/api/signIn';
 import { formatLocalDate } from '@/lib/local-time';
@@ -42,46 +48,102 @@ interface ClosingAccountPageProps {
   reason: ClosingReason;
 }
 
+/** One day in milliseconds, for the days left. */
+const dayInMs = 24 * 60 * 60 * 1000;
+
 /**
- * Renders the page.
+ * The whole days left until the final deletion, at least 1 while the account is still closing.
  *
- * @returns the closing-account page
+ * @param deleteAfter - when the account is deleted for good (ISO time)
+ * @returns the days left
  */
-export function ClosingAccountPage({ deleteAfter, reason }: ClosingAccountPageProps) {
+function daysLeftUntil(deleteAfter: string): number {
+  return Math.max(1, Math.ceil((new Date(deleteAfter).getTime() - Date.now()) / dayInMs));
+}
+
+/** The band's words at the left: "Closing.", the lead and the two notes. */
+function ClosingIntro({ deleteAfter, reason }: ClosingAccountPageProps) {
+  const { t, i18n } = useAccountDeletionTranslation();
+  const date = formatLocalDate(new Date(deleteAfter), i18n.language);
+  const daysLeft = daysLeftUntil(deleteAfter);
+  return (
+    <>
+      <JoinBandTitle
+        lines={[t('closing.title')]}
+        lead={t(reason === 'unused' ? 'closing.unusedLead' : 'closing.lead', { date })}
+      />
+      <JoinNotes
+        notes={[
+          {
+            title: t('closing.notes.daysTitle', { count: daysLeft }),
+            text: t('closing.notes.daysText'),
+          },
+          { title: t('closing.notes.mindTitle'), text: t('closing.notes.mindText') },
+        ]}
+      />
+    </>
+  );
+}
+
+/** The card: the heading, the state box, the unused account's line and the two buttons. */
+function ClosingCard({ deleteAfter, reason }: ClosingAccountPageProps) {
   const { t, i18n } = useAccountDeletionTranslation();
   const navigate = useNavigate();
   const keep = useCancelAccountDeletion();
-  const isUnused = reason === 'unused';
   const date = formatLocalDate(new Date(deleteAfter), i18n.language);
   const logOut = async () => {
     await signOutHere(await requireClient());
     void navigate('/');
   };
   return (
-    <NoticeCard
-      heading={t('closing.heading')}
-      headingId="closing-heading"
+    <>
+      <h2 id="closing-heading" className="m-0 type-title">
+        {t('closing.heading')}
+      </h2>
+      <JoinState
+        icon="clock"
+        title={t('closing.stateTitle', { date })}
+        text={t('closing.stateText')}
+      />
+      {/* Only an unused account learns here that downloading doesn't keep it. */}
+      {reason === 'unused' && (
+        <p className="m-0 type-body text-ink-muted">{t('closing.unusedChoices')}</p>
+      )}
+      {keep.isError && <Notice tone="error">{t('closing.keepFailed')}</Notice>}
+      <div className="flex flex-col gap-3">
+        <Button
+          size="lg"
+          className="w-full"
+          disabled={keep.isPending}
+          onClick={() => keep.mutate()}
+        >
+          {t('closing.keep')}
+        </Button>
+        <Button size="lg" variant="secondary" className="w-full" onClick={() => void logOut()}>
+          {t('closing.logOut')}
+        </Button>
+      </div>
+    </>
+  );
+}
+
+/**
+ * Renders the page.
+ *
+ * @returns the closing-account page
+ */
+export function ClosingAccountPage({ deleteAfter, reason }: ClosingAccountPageProps) {
+  const { t } = useAccountDeletionTranslation();
+  return (
+    <JoinBand
+      intro={<ClosingIntro deleteAfter={deleteAfter} reason={reason} />}
+      card={<ClosingCard deleteAfter={deleteAfter} reason={reason} />}
+      cardLabel={t('closing.heading')}
       below={
         <Suspense fallback={null}>
           <DownloadMyDataSection hidesStoriesBlock />
         </Suspense>
       }
-    >
-      <p className="m-0 type-body text-ink-muted">
-        {t(isUnused ? 'closing.unusedBody' : 'closing.body', { date })}
-      </p>
-      <p className="m-0 type-body text-ink-muted">
-        {t(isUnused ? 'closing.unusedChoices' : 'closing.changeMind')}
-      </p>
-      {keep.isError && <Notice tone="error">{t('closing.keepFailed')}</Notice>}
-      <div className="flex flex-wrap gap-3">
-        <Button size="lg" disabled={keep.isPending} onClick={() => keep.mutate()}>
-          {t('closing.keep')}
-        </Button>
-        <Button size="lg" variant="secondary" onClick={() => void logOut()}>
-          {t('closing.logOut')}
-        </Button>
-      </div>
-    </NoticeCard>
+    />
   );
 }
