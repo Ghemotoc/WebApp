@@ -1,23 +1,20 @@
 /**
  * ClassInvitePanel: the class invite at /class/:code (story S1-E8-11 criterion 5; board
- * G02-ClassInvite, user story 8.2).
+ * G02-ClassInvite, user story 8.2; the joining page's card since NEWLOOK-10).
  *
- * Who shows it: JoinClassPage, when the address carries a code.
- * What it shows (board G02): one box running the column's width with "Class space" as the meta
- * line, the class's name as the page title, the line about the class and "Join the class" with
- * the text button "Not now" (back to Together); under it "What the class sees about you".
- * The board's school and teacher in the meta line and "Ms Ionescu invited you" are left out:
- * class_invite_preview() shows only the class's name before joining, so a code can never reveal
- * the school or the teacher (S1-E8-11; docs/board-fixes.md, G8e and BOOKS-8).
- * A signed-out visitor gets "Get in to join" and, while sign-up is by invitation, "Create an
- * account with this code" (IDEAS-3c); a pupil whose account isn't ready yet (a parent still to
- * agree) is told they are in and will read once it is. An ended or unknown code is said plainly.
+ * Who shows it: JoinClassPage, inside JoinBand's card when the address carries a code; the page's
+ * left column shows ClassInviteTitle (its own file).
+ * What it shows (board G02): "You're invited to the class space", the line about the class,
+ * "Join the class" with "Not now", then the box "What the class sees". The board's school and
+ * teacher under the title and "Ms Ionescu invited you" are left out: class_invite_preview() shows
+ * only the class's name before joining, so a code can never reveal the school or the teacher
+ * (S1-E8-11; docs/board-fixes.md, G8e and BOOKS-8).
+ * A signed-out visitor gets Join free and Log in (open sign-up, Robert, 2 Dec 2026); a pupil whose
+ * account isn't ready yet (a parent still to agree) is told they are in and will read once it is.
+ * An ended or unknown code is said plainly.
  * What it calls: useClassInvitePreview → class_invite_preview(); useJoinClass →
  * join_class_space(); ClassJoinActions.
  */
-import { useState } from 'react';
-
-import { MetaLine } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
 
 import { useClassInvitePreview, useJoinClass } from '../hooks/useClassSpaces';
@@ -25,16 +22,12 @@ import { useSpacesTranslation } from '../registerSpacesTranslations';
 
 import { ClassJoinActions } from './ClassJoinActions';
 
-/** The box the invite sits in: the one box surface, 48 px inside on desktops (board G02). */
-const panelClasses =
-  'flex flex-col gap-4 rounded-card border border-border bg-surface p-6 shadow-card md:p-8 lg:p-12';
-
 /**
- * What the box says under the title: checking, ended, unknown, a load error, the "you're in"
+ * What the card says under its heading: checking, ended, unknown, a load error, the "you're in"
  * note, or the line and the buttons.
  *
  * @param props.code - the code from the link
- * @returns the box's body
+ * @returns the card's body
  */
 function InviteBody({ code }: { code: string }) {
   const { t } = useSpacesTranslation();
@@ -60,45 +53,26 @@ function InviteBody({ code }: { code: string }) {
 }
 
 /**
- * The box's title: the class's name once the code is known to work, otherwise "Join a class".
- * The name is remembered, because joining may use the code's last place and the preview then
- * says it ended while the box should still name the class.
+ * Renders the invite card's contents.
  *
  * @param props.code - the code from the link
- * @returns the h1
- */
-function InviteTitle({ code }: { code: string }) {
-  const { t } = useSpacesTranslation();
-  const preview = useClassInvitePreview(code);
-  const [className, setClassName] = useState<string | null>(null);
-  const validName = preview.data?.status === 'valid' ? preview.data.space.name : null;
-  if (validName !== null && validName !== className) setClassName(validName);
-  return <h1 className="page-title m-0 break-words">{className ?? t('joinClass.title')}</h1>;
-}
-
-/**
- * Renders the invite and the privacy note under it.
- *
- * @param props.code - the code from the link
- * @returns the box and the "What the class sees about you" section
+ * @returns the heading, the invite and the "What the class sees" box
  */
 export function ClassInvitePanel({ code }: { code: string }) {
   const { t } = useSpacesTranslation();
   return (
-    <div className="flex flex-col gap-12">
-      <section aria-labelledby="class-invite-title" className={panelClasses}>
-        <MetaLine facts={[{ text: t('joinClass.metaClassSpace'), kind: 'state' }]} />
-        <div id="class-invite-title">
-          <InviteTitle code={code} />
-        </div>
-        <InviteBody code={code} />
-      </section>
-      <section aria-labelledby="class-invite-seen" className="flex flex-col gap-2">
-        <h2 id="class-invite-seen" className="m-0 type-subheading text-ink-heading">
+    <>
+      <h2 className="m-0 type-title text-ink-heading">{t('joinClass.invitedTitle')}</h2>
+      <InviteBody code={code} />
+      <section
+        aria-labelledby="class-invite-seen"
+        className="flex flex-col gap-1 rounded-field bg-surface px-5 py-4"
+      >
+        <h3 id="class-invite-seen" className="m-0 type-label font-semibold text-ink-heading">
           {t('joinClass.seenTitle')}
-        </h2>
-        <p className="m-0 type-body text-ink-muted">{t('joinClass.seenBody')}</p>
+        </h3>
+        <p className="m-0 type-body text-ink">{t('joinClass.seenBody')}</p>
       </section>
-    </div>
+    </>
   );
 }
