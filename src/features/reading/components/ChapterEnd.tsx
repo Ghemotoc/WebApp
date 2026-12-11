@@ -140,7 +140,9 @@ export function ChapterEnd(props: { chapter: ReaderChapter; story: StoryPageData
   return (
     <>
       <ChapterEndLine chapter={chapter} story={story} />
-      <div className="mt-3 flex flex-wrap items-center gap-3">
+      {/* data-chapter-end: the join prompt for visitors waits until this row is in sight
+        (board A19: never mid-chapter; features/join-prompt/hooks/useJoinPromptTiming.ts). */}
+      <div data-chapter-end className="mt-3 flex flex-wrap items-center gap-3">
         <LikeButton address={{ storySlug: chapter.story.slug, chapterCode: chapter.code }} />
         <ChapterCommentsButton />
         <span className="hidden flex-1 min-[600px]:block" aria-hidden="true" />
