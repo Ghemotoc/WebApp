@@ -27,9 +27,9 @@ import { languageAttributes } from '@/lib/text-direction';
 import {
   staffTable,
   staffTableBox,
-  staffTableCell,
+  staffTableCellTight,
   staffTableHead,
-  staffTableHeading,
+  staffTableHeadingTight,
   staffTableRow,
 } from '../../lib/staffTableClasses';
 
@@ -155,7 +155,7 @@ function StoriesTable({ stories, openId, onOpen }: { stories: StaffStoryRow[] } 
         <thead className={staffTableHead}>
           <tr>
             {[t('stories.columns.story'), ...headings].map((heading) => (
-              <th key={heading} scope="col" className={staffTableHeading}>
+              <th key={heading} scope="col" className={staffTableHeadingTight}>
                 {heading}
               </th>
             ))}
@@ -170,11 +170,11 @@ function StoriesTable({ stories, openId, onOpen }: { stories: StaffStoryRow[] } 
               onClick={() => onOpen(story.id)}
               className={`cursor-pointer ${staffTableRow} ${story.id === openId ? 'bg-(--staff-pick)' : ''}`}
             >
-              <td className={`max-w-[220px] ${staffTableCell}`}>
+              <td className={`max-w-[220px] ${staffTableCellTight}`}>
                 <StoryCell story={story} onOpen={onOpen} />
               </td>
               {cellsOf(story).map((cell, index) => (
-                <td key={headings[index]} className={staffTableCell}>
+                <td key={headings[index]} className={staffTableCellTight}>
                   {cell}
                 </td>
               ))}
