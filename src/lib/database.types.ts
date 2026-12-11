@@ -2796,8 +2796,10 @@ export type Database = {
           user_id: string | null;
           cms_content_problems: string[] | null;
           cms_live_content_of: Json | null;
+          link_card_cms_version_counts: boolean | null;
         };
-        ComputedFields: 'cms_content_problems' | 'cms_live_content_of';
+        ComputedFields:
+          'cms_content_problems' | 'cms_live_content_of' | 'link_card_cms_version_counts';
         Insert: {
           content?: NonNullable<Json>;
           content_kind: string;
@@ -5697,6 +5699,55 @@ export type Database = {
             referencedColumns: ['id'];
           },
         ];
+      };
+      link_cards: {
+        Row: {
+          alt_text: string | null;
+          claimed_at: string | null;
+          created_at: string;
+          drawn_at: string | null;
+          drawn_version: string | null;
+          file_path: string | null;
+          id: string;
+          previous_file_path: string | null;
+          replaced_at: string | null;
+          stale: boolean;
+          subject_id: string;
+          subject_kind: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          alt_text?: string | null;
+          claimed_at?: string | null;
+          created_at?: string;
+          drawn_at?: string | null;
+          drawn_version?: string | null;
+          file_path?: string | null;
+          id?: string;
+          previous_file_path?: string | null;
+          replaced_at?: string | null;
+          stale?: boolean;
+          subject_id: string;
+          subject_kind: string;
+          updated_at?: string;
+        };
+        Update: {
+          alt_text?: string | null;
+          claimed_at?: string | null;
+          created_at?: string;
+          drawn_at?: string | null;
+          drawn_version?: string | null;
+          file_path?: string | null;
+          id?: string;
+          previous_file_path?: string | null;
+          replaced_at?: string | null;
+          stale?: boolean;
+          subject_id?: string;
+          subject_kind?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
       };
       list_page_backgrounds: {
         Row: {
@@ -16852,6 +16903,7 @@ export type Database = {
         Returns: Json;
       };
       landing_json_list: { Args: { value: Json }; Returns: Json };
+      landing_link_card: { Args: { page_slug: string; wanted_language?: string }; Returns: Json };
       landing_page: { Args: { page_slug: string }; Returns: Json };
       landing_page_live_version: {
         Args: { target_page_id: string };
@@ -16959,6 +17011,45 @@ export type Database = {
       like_state_of: { Args: { target_chapter_id: string }; Returns: Json };
       like_story: { Args: { should_like: boolean; story_slug: string }; Returns: Json };
       likeable_story_id: { Args: { story_slug: string }; Returns: string };
+      link_card_chapter_details: { Args: { target_chapter_id: string }; Returns: Json };
+      link_card_cms_version_counts: {
+        Args: {
+          version_row: Omit<
+            Database['public']['Tables']['cms_versions']['Row'],
+            Database['public']['Tables']['cms_versions']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
+      link_card_details: { Args: { kind: string; subject: string }; Returns: Json };
+      link_card_fixed_details: { Args: { kind: string; subject: string }; Returns: Json };
+      link_card_fixed_language: { Args: { subject: string }; Returns: string };
+      link_card_fixed_subject: { Args: { card_language: string }; Returns: string };
+      link_card_guide_details: { Args: { version_id: string }; Returns: Json };
+      link_card_help_details: { Args: { version_id: string }; Returns: Json };
+      link_card_home_words: { Args: { card_language: string }; Returns: Json };
+      link_card_landing_details: { Args: { subject: string }; Returns: Json };
+      link_card_landing_subject: {
+        Args: { card_language: string; version_id: string };
+        Returns: string;
+      };
+      link_card_language: { Args: { language_code: string }; Returns: string };
+      link_card_mark: {
+        Args: { create_row: boolean; kind: string; subject: string };
+        Returns: undefined;
+      };
+      link_card_mark_space_threads: { Args: { target_space_id: string }; Returns: undefined };
+      link_card_mark_story_chapters: { Args: { target_story_id: string }; Returns: undefined };
+      link_card_mark_website_due: { Args: Record<PropertyKey, never>; Returns: number };
+      link_card_of: { Args: { kind: string; subject: string }; Returns: Json };
+      link_card_one_a_language_details: { Args: { kind: string; subject: string }; Returns: Json };
+      link_card_site_covers: { Args: { card_language: string }; Returns: Json };
+      link_card_space_details: { Args: { target_space_id: string }; Returns: Json };
+      link_card_story_details: { Args: { story_id: string }; Returns: Json };
+      link_card_thread_details: { Args: { target_thread_id: string }; Returns: Json };
+      link_card_worker_claim: { Args: { batch_size?: number }; Returns: Json };
+      link_card_worker_save: { Args: { items: Json }; Returns: Json };
+      link_card_writer_details: { Args: { person_id: string }; Returns: Json };
       list_default_sort: { Args: { list_kind: string }; Returns: string };
       list_holds_story: {
         Args: {
@@ -19236,6 +19327,7 @@ export type Database = {
       run_confirm_reminder_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_daily_metrics: { Args: Record<PropertyKey, never>; Returns: number };
       run_email_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
+      run_link_card_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_meaning_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_notification_jobs: { Args: Record<PropertyKey, never>; Returns: number };
       run_retention_jobs: { Args: Record<PropertyKey, never>; Returns: number };
@@ -20133,7 +20225,10 @@ export type Database = {
         };
         Returns: Database['public']['Enums']['space_power'][];
       };
-      space_search_head: { Args: { wanted_slug: string }; Returns: Json };
+      space_search_head: {
+        Args: { wanted_slug: string; wanted_thread_number?: number };
+        Returns: Json;
+      };
       space_show_forum_post: { Args: { post_id: string; reason: string }; Returns: undefined };
       space_slug_for: { Args: { name: string }; Returns: string };
       space_viewer_json: {
@@ -21091,6 +21186,10 @@ export type Database = {
           show_from: string;
           show_until: string;
         }[];
+      };
+      website_link_card: {
+        Args: { wanted_key?: string; wanted_kind: string; wanted_language?: string };
+        Returns: Json;
       };
       website_places: {
         Args: Record<PropertyKey, never>;

@@ -31905,7 +31905,13 @@ begin
     'first_published_at', story.first_published_at,
     'updated_at', greatest(story.updated_at, story.last_chapter_published_at),
     'editions', public.story_public_editions(story),
-    'chapter', chapter_part);
+    'chapter', chapter_part,
+    -- 13b-2: a chapter's link shows its own card (board P02, sky); a classic's chapter, or a
+    -- chapter whose card isn't drawn yet, the story's.
+    'card', case
+      when chapter.id is not null then coalesce(public.link_card_of('chapter', chapter.id),
+                                                public.link_card_of('story', story.id))
+      else public.link_card_of('story', story.id) end);
 end;
 $$;
 
@@ -31913,7 +31919,7 @@ $$;
 ALTER FUNCTION "public"."get_link_preview"("story_slug" "text", "chapter_code" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."get_link_preview"("story_slug" "text", "chapter_code" "text") IS 'S1-E4-04, S1-E11-36, CALM-9s: a story''s public details for link previews, search tags and the story footer, the same for every rating; never the user ID, an age or chapter text.';
+COMMENT ON FUNCTION "public"."get_link_preview"("story_slug" "text", "chapter_code" "text") IS 'S1-E4-04, S1-E11-36, CALM-9s, NEWLOOK-13b: a story''s public details and drawn link card (a chapter''s own card for a chapter''s link) for link previews, search tags and the story footer, the same for every rating; never the user ID, an age or chapter text.';
 
 
 
@@ -34991,6 +34997,26 @@ COMMENT ON FUNCTION "public"."landing_json_list"("value" "jsonb") IS 'A landing 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."landing_link_card"("page_slug" "text", "wanted_language" "text" DEFAULT 'ro'::"text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select public.link_card_of('landing', public.link_card_landing_subject(live.id,
+           case when wanted_language = 'ro' then 'ro' else 'en' end))
+  from public.landing_pages as pages
+  cross join lateral public.landing_page_live_version(pages.id) as live
+  where pages.slug = lower(btrim(page_slug)) and pages.archived_at is null and live.id is not null
+    and (live.take_down_on is null or live.take_down_on > public.romania_today());
+$$;
+
+
+ALTER FUNCTION "public"."landing_link_card"("page_slug" "text", "wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."landing_link_card"("page_slug" "text", "wanted_language" "text") IS 'The drawn link card of a landing page''s live version in one language, as { path, alt } (NEWLOOK-13b, board P05).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."landing_page"("page_slug" "text") RETURNS "jsonb"
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -35846,6 +35872,880 @@ ALTER FUNCTION "public"."likeable_story_id"("story_slug" "text") OWNER TO "postg
 
 COMMENT ON FUNCTION "public"."likeable_story_id"("story_slug" "text") IS 'Internal: the first edition of the story behind an address, when the caller may see its page (bundle 2).';
 
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_chapter_details"("target_chapter_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  chapter public.chapters;
+  source_chapter public.chapters;
+  story_details jsonb;
+begin
+  -- Step 1: a chapter visitors may open (published, live, not hidden by moderators).
+  select * into chapter from public.chapters where chapters.id = target_chapter_id;
+  if not found or not public.chapter_is_readable(chapter.id) then
+    return null;
+  end if;
+  -- Step 2: its story by the story card's rules; a classic's chapters get no card of their own.
+  story_details := public.link_card_story_details(chapter.story_id);
+  if story_details is null or story_details ->> 'kind' <> 'story' then
+    return null;
+  end if;
+  -- Step 3: the chapter's place counts in the first edition, as the reader does (get_chapter()),
+  -- so a translated chapter has the same number as the chapter it translates.
+  select * into source_chapter from public.chapters
+  where chapters.id = coalesce(chapter.translation_of_chapter_id, chapter.id);
+  return jsonb_build_object(
+    'kind', 'chapter',
+    'language', story_details -> 'language',
+    'story_title', story_details -> 'title',
+    'writer', story_details -> 'writer',
+    'genre', story_details -> 'genre',
+    'rating', story_details -> 'rating',
+    'cover', story_details -> 'cover',
+    'chapter_kind', source_chapter.kind,
+    'kind_number', case when source_chapter.kind = 'chapter' then
+      public.chapter_kind_number_through(source_chapter.story_id, source_chapter.position) end,
+    -- CALM-6: "of N" only while the writer has marked a last chapter.
+    'last_kind_number', public.story_last_kind_number(source_chapter.story_id),
+    'is_poem', chapter.is_poem,
+    'title', nullif(btrim(chapter.published_title), ''),
+    -- 200 words a minute, at least one, as get_chapter() works it out.
+    'minutes', greatest(1, ceil(coalesce(chapter.published_word_count, chapter.word_count)::numeric / 200))::integer);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_chapter_details"("target_chapter_id" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_cms_version_counts"("version_row" "public"."cms_versions") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select version_row.status = 'published' and version_row.market_code is null
+    and not version_row.is_removal and version_row.language_code in ('ro', 'en')
+    and (version_row.show_from > public.romania_today()
+         or exists (select 1 from public.cms_live_versions(version_row.content_kind) as live
+                    where live.id = version_row.id));
+$$;
+
+
+ALTER FUNCTION "public"."link_card_cms_version_counts"("version_row" "public"."cms_versions") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_details"("kind" "text", "subject" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case kind
+    when 'story' then public.link_card_story_details(subject)
+    when 'writer' then public.link_card_writer_details(subject)
+    when 'chapter' then public.link_card_chapter_details(subject)
+    when 'space' then public.link_card_space_details(subject)
+    when 'thread' then public.link_card_thread_details(subject)
+    when 'private_space' then public.link_card_fixed_details(kind, subject)
+    when 'class' then public.link_card_fixed_details(kind, subject)
+    when 'site' then public.link_card_one_a_language_details(kind, subject)
+    when 'join' then public.link_card_one_a_language_details(kind, subject)
+    when 'invite' then public.link_card_one_a_language_details(kind, subject)
+    when 'help' then public.link_card_help_details(subject)
+    when 'guide' then public.link_card_guide_details(subject)
+    when 'landing' then public.link_card_landing_details(subject)
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_details"("kind" "text", "subject" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_fixed_details"("kind" "text", "subject" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when subject = public.link_card_fixed_subject('ro') then jsonb_build_object('kind', kind, 'language', 'ro')
+    when subject = public.link_card_fixed_subject('en') then jsonb_build_object('kind', kind, 'language', 'en')
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_fixed_details"("kind" "text", "subject" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_fixed_language"("subject" "uuid") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case
+    when subject = public.link_card_fixed_subject('ro') then 'ro'
+    when subject = public.link_card_fixed_subject('en') then 'en'
+  end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_fixed_language"("subject" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_fixed_subject"("card_language" "text") RETURNS "uuid"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select md5('link-card-fixed:' || card_language)::uuid;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_fixed_subject"("card_language" "text") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_guide_details"("version_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  version_row public.cms_versions;
+  area_title text;
+begin
+  select * into version_row from public.cms_versions
+  where cms_versions.id = version_id and cms_versions.content_kind = 'guide';
+  if not found or not public.link_card_cms_version_counts(version_row) then
+    return null;
+  end if;
+  -- The area's title as visitors read it today, in the guide's language or English.
+  select live.content ->> 'title' into area_title
+  from public.cms_live_versions('guide_area') as live
+  where live.entry_key = version_row.content ->> 'area' and live.market_code is null
+    and live.language_code in (version_row.language_code, 'en')
+  order by (live.language_code = version_row.language_code) desc
+  limit 1;
+  return jsonb_build_object(
+    'kind', 'guide',
+    'language', version_row.language_code,
+    'title', version_row.content -> 'title',
+    'summary', version_row.content -> 'summary',
+    'minutes', version_row.content -> 'minutes',
+    'search', version_row.content -> 'search',
+    'area', area_title);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_guide_details"("version_id" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_help_details"("version_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  version_row public.cms_versions;
+begin
+  select * into version_row from public.cms_versions
+  where cms_versions.id = version_id and cms_versions.content_kind = 'help_page';
+  if not found or not public.link_card_cms_version_counts(version_row) then
+    return null;
+  end if;
+  return jsonb_build_object(
+    'kind', 'help',
+    'language', version_row.language_code,
+    'title', version_row.content -> 'title',
+    -- The description needs only the first lines; a long page's whole text never travels.
+    'body', left(coalesce(version_row.content ->> 'body', ''), 1200),
+    'search', version_row.content -> 'search');
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_help_details"("version_id" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_home_words"("card_language" "text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'headlineFirst', live.content -> 'headlineFirst',
+    'headlineSecond', live.content -> 'headlineSecond',
+    'lede', live.content -> 'lede',
+    'search', live.content -> 'search')
+  from public.cms_live_versions('home_page') as live
+  where live.entry_key = 'home' and live.market_code is null and live.language_code in (card_language, 'en')
+  order by (live.language_code = card_language) desc
+  limit 1;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_home_words"("card_language" "text") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_landing_details"("subject" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  version_row public.landing_page_versions;
+  found_version_id uuid;
+  card_language text;
+  page_type text;
+  hero jsonb;
+begin
+  -- Step 1: which version and language the made-up ID stands for (published versions are few).
+  -- PL/pgSQL takes a row variable only on its own in an INTO list, so the row is read after.
+  select versions.id, wanted.language into found_version_id, card_language
+  from public.landing_page_versions as versions
+  cross join unnest(array['ro', 'en']) as wanted(language)
+  where versions.status = 'published'
+    and public.link_card_landing_subject(versions.id, wanted.language) = subject
+  limit 1;
+  if card_language is null then
+    return null;
+  end if;
+  select * into version_row from public.landing_page_versions where id = found_version_id;
+  -- Step 2: the page is live (or waiting) with this version, and not taken down.
+  select pages.page_type into page_type from public.landing_pages as pages
+  where pages.id = version_row.page_id and pages.archived_at is null;
+  if page_type is null
+     or (version_row.take_down_on is not null and version_row.take_down_on <= public.romania_today())
+     or not (version_row.show_from > public.romania_today()
+             or (public.landing_page_live_version(version_row.page_id)).id = version_row.id) then
+    return null;
+  end if;
+  -- Step 3: the hero block, the one the page's words come from.
+  select block into hero
+  from jsonb_array_elements(case when jsonb_typeof(version_row.content -> 'blocks') = 'array'
+                                 then version_row.content -> 'blocks' else '[]'::jsonb end) as block
+  where block ->> 'kind' = 'hero'
+  limit 1;
+  return jsonb_build_object(
+    'kind', 'landing',
+    'language', card_language,
+    'page_type', page_type,
+    'theme', version_row.content -> 'theme',
+    'hero', jsonb_build_object(
+      'ro', jsonb_build_object('title', hero #> '{ro,title}', 'intro', hero #> '{ro,intro}'),
+      'en', jsonb_build_object('title', hero #> '{en,title}', 'intro', hero #> '{en,intro}')),
+    'search', version_row.content -> 'search');
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_landing_details"("subject" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_landing_subject"("version_id" "uuid", "card_language" "text") RETURNS "uuid"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select md5('link-card-landing:' || version_id::text || ':' || card_language)::uuid;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_landing_subject"("version_id" "uuid", "card_language" "text") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_language"("language_code" "text") RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select case when language_code = 'ro' then 'ro' else 'en' end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_language"("language_code" "text") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_mark"("kind" "text", "subject" "uuid", "create_row" boolean) RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: an existing card is due again.
+  update public.link_cards set stale = true
+  where link_cards.subject_kind = kind and link_cards.subject_id = subject and not link_cards.stale;
+  if found or not create_row then
+    return;
+  end if;
+  -- Step 2: a first card, when the caller says one may exist.
+  insert into public.link_cards (subject_kind, subject_id)
+  values (kind, subject)
+  on conflict on constraint link_cards_one_per_subject do nothing;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_mark"("kind" "text", "subject" "uuid", "create_row" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_mark"("kind" "text", "subject" "uuid", "create_row" boolean) IS 'Internal: marks a link card due, adding its row when asked (NEWLOOK-13b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_mark_chapter_change"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  may_have_card boolean;
+begin
+  perform public.link_card_mark('story', new.story_id, false);
+  perform public.link_card_mark('writer', new.user_id, false);
+  -- A classic's chapters share the classic's card, so they get no row (there are thousands).
+  may_have_card := new.status = 'published' and new.deleted_at is null and not exists (
+    select 1 from public.stories
+    where stories.id = new.story_id and stories.classic_author_id is not null);
+  perform public.link_card_mark('chapter', new.id, may_have_card);
+  perform public.link_card_mark_story_chapters(new.story_id);
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_mark_chapter_change"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_mark_landing_change"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  changed_page_id uuid;
+begin
+  -- Step 1: which page; a published version gets its two cards.
+  if tg_table_name = 'landing_page_versions' then
+    changed_page_id := new.page_id;
+    if new.status = 'published' then
+      insert into public.link_cards (subject_kind, subject_id)
+      values ('landing', public.link_card_landing_subject(new.id, 'ro')),
+             ('landing', public.link_card_landing_subject(new.id, 'en'))
+      on conflict on constraint link_cards_one_per_subject do update set stale = true;
+    end if;
+  else
+    changed_page_id := new.id;
+  end if;
+  -- Step 2: every card of the page is due again (archiving withdraws them).
+  update public.link_cards set stale = true
+  where link_cards.subject_kind = 'landing' and not link_cards.stale
+    and link_cards.subject_id in (
+      select public.link_card_landing_subject(versions.id, wanted.language)
+      from public.landing_page_versions as versions
+      cross join unnest(array['ro', 'en']) as wanted(language)
+      where versions.page_id = changed_page_id);
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_mark_landing_change"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_mark_moderation_change"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  changed public.moderated_items;
+begin
+  changed := coalesce(new, old);
+  if changed.item_type = 'story' then
+    perform public.link_card_mark('story', changed.item_id, false);
+    perform public.link_card_mark_story_chapters(changed.item_id);
+  elsif changed.item_type = 'profile' then
+    perform public.link_card_mark('writer', changed.item_id, false);
+  elsif changed.item_type = 'chapter' then
+    perform public.link_card_mark('chapter', changed.item_id, false);
+  elsif changed.item_type = 'space' then
+    perform public.link_card_mark('space', changed.item_id, false);
+    perform public.link_card_mark_space_threads(changed.item_id);
+  elsif changed.item_type = 'forum_thread' then
+    perform public.link_card_mark('thread', changed.item_id, false);
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_mark_moderation_change"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_mark_profile_change"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.link_card_mark('writer', new.id, false);
+  update public.link_cards set stale = true
+  where not link_cards.stale
+    and ((link_cards.subject_kind = 'story'
+          and link_cards.subject_id in (select stories.id from public.stories where stories.user_id = new.id))
+      or (link_cards.subject_kind = 'chapter'
+          and link_cards.subject_id in (select chapters.id from public.chapters where chapters.user_id = new.id)));
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_mark_profile_change"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_mark_space_change"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.link_card_mark('space', new.id, public.space_is_searchable(new.id));
+  perform public.link_card_mark_space_threads(new.id);
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_mark_space_change"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_mark_space_threads"("target_space_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  update public.link_cards set stale = true
+  where link_cards.subject_kind = 'thread' and not link_cards.stale
+    and link_cards.subject_id in (
+      select forum_threads.id from public.forum_threads
+      join public.forums on forums.id = forum_threads.forum_id
+      where forums.space_id = target_space_id);
+  if public.space_is_searchable(target_space_id) then
+    insert into public.link_cards (subject_kind, subject_id)
+    select 'thread', forum_threads.id from public.forum_threads
+    join public.forums on forums.id = forum_threads.forum_id
+    where forums.space_id = target_space_id and forum_threads.deleted_at is null
+    on conflict on constraint link_cards_one_per_subject do nothing;
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_mark_space_threads"("target_space_id" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_mark_story_change"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.link_card_mark('story', new.id, new.first_published_at is not null);
+  perform public.link_card_mark('writer', new.user_id, new.first_published_at is not null);
+  perform public.link_card_mark_story_chapters(new.id);
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_mark_story_change"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_mark_story_chapters"("target_story_id" "uuid") RETURNS "void"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  update public.link_cards set stale = true
+  where link_cards.subject_kind = 'chapter' and not link_cards.stale
+    and link_cards.subject_id in (
+      select chapters.id from public.chapters
+      join public.stories on stories.id = chapters.story_id
+      where stories.id = target_story_id or stories.edition_of_story_id = target_story_id);
+$$;
+
+
+ALTER FUNCTION "public"."link_card_mark_story_chapters"("target_story_id" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_mark_thread_change"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.link_card_mark('thread', new.id, new.deleted_at is null and exists (
+    select 1 from public.forums
+    where forums.id = new.forum_id and forums.space_id is not null
+      and public.space_is_searchable(forums.space_id)));
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_mark_thread_change"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_mark_website_change"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  card_kind text := case new.content_kind when 'help_page' then 'help' when 'guide' then 'guide' end;
+begin
+  if card_kind is not null then
+    -- Step 1: a version that has a card gets one, due at once.
+    if public.link_card_cms_version_counts(new) then
+      insert into public.link_cards (subject_kind, subject_id) values (card_kind, new.id)
+      on conflict on constraint link_cards_one_per_subject do update set stale = true;
+    end if;
+    -- Step 2: every card of the same entry is due again.
+    update public.link_cards set stale = true
+    where link_cards.subject_kind = card_kind and not link_cards.stale
+      and link_cards.subject_id in (select versions.id from public.cms_versions as versions
+                                    where versions.content_kind = new.content_kind
+                                      and versions.entry_key = new.entry_key);
+  elsif new.content_kind = 'home_page' then
+    update public.link_cards set stale = true
+    where link_cards.subject_kind in ('site', 'join') and not link_cards.stale;
+  elsif new.content_kind = 'guide_area' then
+    update public.link_cards set stale = true
+    where link_cards.subject_kind = 'guide' and not link_cards.stale;
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_mark_website_change"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_mark_website_due"() RETURNS integer
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with marked as (
+    update public.link_cards set stale = true
+    where link_cards.subject_kind in ('site', 'join', 'help', 'guide', 'landing')
+      and not link_cards.stale
+      and (link_cards.file_path is not null or link_cards.subject_kind in ('site', 'join'))
+    returning 1
+  )
+  select count(*)::integer from marked;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_mark_website_due"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_mark_website_due"() IS 'Makes the drawn website link cards due again each hour, as versions go live or are replaced on a date (NEWLOOK-13b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_of"("kind" "text", "subject" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object('path', link_cards.file_path, 'alt', link_cards.alt_text)
+  from public.link_cards
+  where link_cards.subject_kind = kind and link_cards.subject_id = subject
+    and link_cards.file_path is not null;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_of"("kind" "text", "subject" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_one_a_language_details"("kind" "text", "subject" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  card_language text := public.link_card_fixed_language(subject);
+  home jsonb;
+begin
+  if card_language is null then
+    return null;
+  end if;
+  -- The invitation card's words are the card's own (the locale files): it names no offer.
+  if kind = 'invite' then
+    return jsonb_build_object('kind', kind, 'language', card_language);
+  end if;
+  home := public.link_card_home_words(card_language);
+  if home is null then
+    return null;
+  end if;
+  if kind = 'join' then
+    return jsonb_build_object('kind', kind, 'language', card_language, 'home', home);
+  end if;
+  return jsonb_build_object('kind', kind, 'language', card_language, 'home', home,
+    'covers', public.link_card_site_covers(card_language));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_one_a_language_details"("kind" "text", "subject" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_site_covers"("card_language" "text") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(picked.details order by picked.position), '[]'::jsonb)
+  from (
+    -- Step 1: a short list of candidates in order, so the details are worked out for a few rows
+    -- only (thousands of classics are loaded).
+    select candidates.position, story_card.details
+    from (
+      select stories.id, row_number() over (
+        order by (stories.language_code = card_language) desc, stories.created_at, stories.id) as position
+      from public.stories
+      where stories.classic_author_id is not null and stories.deleted_at is null
+        and stories.rating = 'all_ages'
+      order by (stories.language_code = card_language) desc, stories.created_at, stories.id
+      limit 20
+    ) as candidates
+    -- Step 2: the two first whose story card may be drawn (live, listed, not hidden).
+    cross join lateral (select public.link_card_story_details(candidates.id) as details) as story_card
+    where story_card.details is not null
+    order by candidates.position
+    limit 2
+  ) as picked;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_site_covers"("card_language" "text") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_space_details"("target_space_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  -- A space has no language of its own; its card is drawn in its owner's interface language.
+  select case when public.space_is_searchable(spaces.id) then jsonb_build_object(
+      'kind', 'space',
+      'language', public.link_card_language(profiles.locale),
+      'name', spaces.name,
+      'line', nullif(btrim(spaces.description), ''),
+      'posting', spaces.posting) end
+  from public.spaces
+  join public.profiles on profiles.id = spaces.user_id
+  where spaces.id = target_space_id;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_space_details"("target_space_id" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_story_details"("story_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  story public.stories;
+  card_language text;
+begin
+  -- Step 1: a live story with a public preview, as get_link_preview() decides.
+  select * into story from public.stories
+  where stories.id = story_id and stories.deleted_at is null and stories.first_published_at is not null;
+  if not found or story.visibility = 'private' or story.class_only
+     or public.is_moderated_away('story', story.id) then
+    return null;
+  end if;
+  story := public.story_as_shown(story);
+  card_language := public.link_card_language(story.language_code);
+  -- Step 2: the details. Only an Everyone story's cover is drawn in its colour; Young Adult and
+  -- Adult stories get the plain cover (P07: no cover art from those stories), which the drawing
+  -- reads from the rating.
+  return jsonb_build_object(
+    'kind', case when story.classic_author_id is null then 'story' else 'classic' end,
+    'language', card_language,
+    'title', story.title,
+    'writer', (select public.story_writer_name(story.id, profiles.handle, profiles.pen_name)
+               from public.profiles where profiles.id = story.user_id),
+    'blurb', nullif(btrim(story.blurb), ''),
+    'rating', story.rating,
+    'category_slug', (select categories.slug from public.categories where categories.id = story.category_id),
+    'genre', public.story_genre_name(story.id, card_language),
+    'completion', story.completion_status,
+    'chapter_count', (select count(*) from public.chapters
+                      where chapters.story_id = story.id and chapters.status = 'published'
+                        and chapters.deleted_at is null),
+    'year', case when story.classic_author_id is not null then story.first_published_year end,
+    'cover', jsonb_build_object(
+      'kind', story.cover_kind, 'background', story.cover_background, 'style', story.cover_style));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_story_details"("story_id" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_thread_details"("target_thread_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case
+      when forum_threads.deleted_at is null
+        and public.space_is_searchable(spaces.id)
+        and not public.is_moderated_away('forum_thread', forum_threads.id)
+      then jsonb_build_object(
+        'kind', 'thread',
+        'language', public.link_card_language(profiles.locale),
+        'title', forum_threads.title,
+        'space_name', spaces.name) end
+  from public.forum_threads
+  join public.forums on forums.id = forum_threads.forum_id
+  join public.spaces on spaces.id = forums.space_id
+  join public.profiles on profiles.id = spaces.user_id
+  where forum_threads.id = target_thread_id;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_thread_details"("target_thread_id" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_worker_claim"("batch_size" integer DEFAULT 25) RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  card public.link_cards;
+  details jsonb;
+  version text;
+  due jsonb := '[]'::jsonb;
+  withdrawn jsonb := '[]'::jsonb;
+begin
+  for card in
+    select * from public.link_cards
+    where link_cards.stale
+      and (link_cards.claimed_at is null or link_cards.claimed_at < now() - interval '10 minutes')
+    order by link_cards.updated_at
+    limit least(greatest(coalesce(batch_size, 25), 1), 50)
+    for update skip locked
+  loop
+    details := public.link_card_details(card.subject_kind, card.subject_id);
+    -- Step 1: no card allowed any more: forget the file now (no 30-day grace) and say which.
+    if details is null then
+      if card.file_path is not null then
+        withdrawn := withdrawn || to_jsonb(card.file_path);
+      end if;
+      update public.link_cards
+      set file_path = null, alt_text = null, drawn_version = null, stale = false, claimed_at = null,
+          previous_file_path = coalesce(card.file_path, card.previous_file_path),
+          replaced_at = case when card.file_path is null then card.replaced_at end
+      where link_cards.id = card.id;
+      continue;
+    end if;
+    version := md5(details::text);
+    -- Step 2: drawn (or found undrawable) from the same details already: nothing to draw.
+    if card.drawn_version = version then
+      update public.link_cards set stale = false, claimed_at = null where link_cards.id = card.id;
+      continue;
+    end if;
+    -- Step 3: due for drawing.
+    update public.link_cards set claimed_at = now() where link_cards.id = card.id;
+    due := due || jsonb_build_object('card_id', card.id, 'version', version, 'details', details);
+  end loop;
+  return jsonb_build_object('due', due, 'withdrawn', withdrawn);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_worker_claim"("batch_size" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_worker_claim"("batch_size" integer) IS 'The link cards due for drawing with what each may show, and the files of withdrawn cards; service role only (NEWLOOK-13b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_worker_save"("items" "jsonb") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  item jsonb;
+  card public.link_cards;
+  new_file text;
+  new_alt text;
+  saved integer := 0;
+  unused jsonb := '[]'::jsonb;
+begin
+  for item in select value from jsonb_array_elements(coalesce(items, '[]'::jsonb)) loop
+    -- Step 1: a well-formed file name and alt text (P07: every card has alt text). A card the
+    -- worker can't draw (its words use letters the card fonts don't have, such as Arabic or
+    -- Chinese) comes back as "undrawable": it keeps no file, so the page shows the colour square.
+    if coalesce((item ->> 'undrawable')::boolean, false) then
+      new_file := null;
+      new_alt := null;
+    else
+      new_file := item ->> 'file_path';
+      new_alt := btrim(coalesce(item ->> 'alt_text', ''));
+      if new_file is null or new_file !~ '^[0-9a-f-]{36}\.png$' then
+        raise exception 'Unknown file name.' using errcode = 'invalid_parameter_value';
+      end if;
+      if new_alt = '' or char_length(new_alt) > 300 then
+        raise exception 'Alt text is needed, at most 300 characters.' using errcode = 'invalid_parameter_value';
+      end if;
+    end if;
+    -- Step 2: only while the card still shows what the file was drawn from.
+    select * into card from public.link_cards where link_cards.id = (item ->> 'card_id')::uuid for update;
+    if not found or md5(coalesce(public.link_card_details(card.subject_kind, card.subject_id)::text, ''))
+                    <> item ->> 'version' then
+      if new_file is not null then
+        unused := unused || to_jsonb(new_file);
+      end if;
+      continue;
+    end if;
+    -- Step 3: the new file; the one it replaces is kept 30 days for apps that cached it.
+    update public.link_cards
+    set file_path = new_file, alt_text = new_alt, drawn_version = item ->> 'version',
+        drawn_at = now(), stale = false, claimed_at = null,
+        previous_file_path = coalesce(card.file_path, card.previous_file_path),
+        replaced_at = case when card.file_path is not null then now() else card.replaced_at end
+    where link_cards.id = card.id;
+    saved := saved + 1;
+  end loop;
+  return jsonb_build_object('saved', saved, 'unused', unused);
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."link_card_worker_save"("items" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."link_card_worker_save"("items" "jsonb") IS 'Points link cards at their newly drawn files, keeping a replaced file 30 days; service role only (NEWLOOK-13b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."link_card_writer_details"("person_id" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  person public.profiles;
+  shown_stories uuid[];
+begin
+  -- Step 1: only an adult whose profile is open to everyone.
+  if not public.profile_is_searchable(person_id) then
+    return null;
+  end if;
+  select * into person from public.profiles where profiles.id = person_id;
+  -- Step 2: the stories a visitor sees on the profile: public, published, not a class's or a
+  -- classic's, not moderated away.
+  select coalesce(array_agg(stories.id), '{}') into shown_stories
+  from public.stories
+  where stories.user_id = person_id and stories.deleted_at is null
+    and stories.first_published_at is not null and stories.visibility = 'public'
+    and not stories.class_only and stories.classic_author_id is null
+    and not public.is_moderated_away('story', stories.id);
+  -- Step 3: the details.
+  return jsonb_build_object(
+    'kind', 'writer',
+    'language', public.link_card_language(person.locale),
+    'name', public.display_name(person.handle, person.pen_name),
+    'line', nullif(btrim(person.headline), ''),
+    'story_count', cardinality(shown_stories),
+    'chapter_count', (select count(*) from public.chapters
+                      where chapters.story_id = any (shown_stories) and chapters.status = 'published'
+                        and chapters.deleted_at is null));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."link_card_writer_details"("person_id" "uuid") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."list_default_sort"("list_kind" "text") RETURNS "text"
@@ -44277,6 +45177,7 @@ CREATE OR REPLACE FUNCTION "public"."profile_search_head"("wanted_handle" "text"
 declare
   person public.profiles;
   is_open boolean;
+  is_searchable boolean;
 begin
   -- Step 1: the live profile behind the username; none, or one a moderator hid, has no head.
   select * into person from public.profile_for_handle(wanted_handle);
@@ -44285,11 +45186,13 @@ begin
   end if;
   -- Step 2: the bio only when its owner shows the whole profile to everyone (S1-E13-01).
   is_open := public.profile_audience_of(person) = 'everyone';
-  -- Step 3: the answer; indexable only for an adult (profile_is_searchable()).
+  is_searchable := public.profile_is_searchable(person.id);
+  -- Step 3: the answer; indexable and with a card only for an adult (profile_is_searchable()).
   return jsonb_build_object(
     'display_name', public.display_name(person.handle, person.pen_name),
     'bio', case when is_open then coalesce(person.bio, '') else '' end,
-    'indexable', public.profile_is_searchable(person.id));
+    'indexable', is_searchable,
+    'card', case when is_searchable then public.link_card_of('writer', person.id) end);
 end;
 $$;
 
@@ -44297,7 +45200,7 @@ $$;
 ALTER FUNCTION "public"."profile_search_head"("wanted_handle" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."profile_search_head"("wanted_handle" "text") IS 'A profile''s name, open bio and whether search engines may index it, for the page head (GROWTH-3).';
+COMMENT ON FUNCTION "public"."profile_search_head"("wanted_handle" "text") IS 'A profile''s name, open bio, whether search engines may index it and its drawn link card, for the page head (GROWTH-3, NEWLOOK-13b).';
 
 
 
@@ -51689,6 +52592,36 @@ ALTER FUNCTION "public"."run_email_worker"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."run_email_worker"() IS 'Internal: calls the email worker through pg_net when emails are due (S1-E7-02); pg_cron every 5 minutes.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."run_link_card_worker"() RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  worker_url text;
+  worker_key text;
+begin
+  select decrypted_secret into worker_url from vault.decrypted_secrets where name = 'link_card_worker_url';
+  select decrypted_secret into worker_key from vault.decrypted_secrets where name = 'link_card_worker_key';
+  if coalesce(worker_url, '') = '' or coalesce(worker_key, '') = ''
+     or not exists (select 1 from public.link_cards where link_cards.stale) then
+    return false;
+  end if;
+  perform net.http_post(
+    url := worker_url,
+    headers := jsonb_build_object('Authorization', 'Bearer ' || worker_key, 'Content-Type', 'application/json'),
+    body := '{}'::jsonb);
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."run_link_card_worker"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."run_link_card_worker"() IS 'Internal: calls the link-cards Edge Function through pg_net when cards are due (NEWLOOK-13b); pg_cron every 2 minutes.';
 
 
 
@@ -59191,21 +60124,49 @@ COMMENT ON FUNCTION "public"."space_powers_of_caller"("target" "public"."spaces"
 
 
 
-CREATE OR REPLACE FUNCTION "public"."space_search_head"("wanted_slug" "text") RETURNS "jsonb"
-    LANGUAGE "sql" STABLE SECURITY DEFINER
+CREATE OR REPLACE FUNCTION "public"."space_search_head"("wanted_slug" "text", "wanted_thread_number" bigint DEFAULT NULL::bigint) RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select jsonb_build_object('indexable', coalesce((
-    select public.space_is_searchable(spaces.id) from public.spaces
-    where spaces.slug = wanted_slug and spaces.deleted_at is null
-    limit 1), false));
+declare
+  space public.spaces;
+  is_searchable boolean;
+  card jsonb;
+begin
+  -- Step 1: the live space behind the slug; none has no card and stays out of search.
+  select * into space from public.spaces
+  where spaces.slug = wanted_slug and spaces.deleted_at is null
+  limit 1;
+  if not found then
+    return jsonb_build_object('indexable', false, 'card', null);
+  end if;
+  is_searchable := public.space_is_searchable(space.id);
+  -- Step 2: a fully public space: the thread's card, else the space's.
+  if is_searchable then
+    if wanted_thread_number is not null then
+      select public.link_card_of('thread', forum_threads.id) into card
+      from public.forum_threads
+      join public.forums on forums.id = forum_threads.forum_id
+      where forums.space_id = space.id and forum_threads.thread_number = wanted_thread_number
+        and forum_threads.deleted_at is null
+      limit 1;
+    end if;
+    card := coalesce(card, public.link_card_of('space', space.id));
+  -- Step 3: any other live space: the card that names nothing (P07).
+  elsif not public.is_moderated_away('space', space.id) then
+    card := public.link_card_of(
+      case when space.kind = 'class' then 'class' else 'private_space' end,
+      public.link_card_fixed_subject('ro'));
+  end if;
+  return jsonb_build_object('indexable', is_searchable, 'card', card);
+end;
 $$;
 
 
-ALTER FUNCTION "public"."space_search_head"("wanted_slug" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."space_search_head"("wanted_slug" "text", "wanted_thread_number" bigint) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."space_search_head"("wanted_slug" "text") IS 'Whether a space''s pages may be listed by search engines, by slug (GROWTH-4).';
+COMMENT ON FUNCTION "public"."space_search_head"("wanted_slug" "text", "wanted_thread_number" bigint) IS 'Whether a space''s pages may be listed by search engines, and the link card its links show (the space''s or thread''s, or one that names nothing for a private space or class), by slug (GROWTH-4, NEWLOOK-13b).';
 
 
 
@@ -60979,7 +61940,14 @@ CREATE OR REPLACE FUNCTION "public"."storage_files_to_sweep"("max_files" integer
         or (objects.bucket_id = 'teacher-proofs'
           and not exists (select 1 from public.teacher_checks
                           where teacher_checks.proof_path = objects.name
-                            and teacher_checks.decided_at is null))))
+                            and teacher_checks.decided_at is null))
+        -- NEWLOOK-13b: a card file no card shows, past its 30 days if it was replaced.
+        or (objects.bucket_id = 'link-cards'
+          and not exists (select 1 from public.link_cards where link_cards.file_path = objects.name)
+          and not exists (select 1 from public.link_cards
+                          where link_cards.previous_file_path = objects.name
+                            and link_cards.replaced_at > now() - make_interval(
+                              days => public.keep_setting('link_card_keep_days', 30))))))
     -- A suspected abuse image goes at once, whatever its age (ADMIN-2e2b).
     or exists (select 1 from public.picture_checks
                join public.abuse_image_evidence on abuse_image_evidence.picture_id = picture_checks.id
@@ -67056,6 +68024,41 @@ COMMENT ON FUNCTION "public"."website_content"("wanted_kind" "text", "visitor_co
 
 
 
+CREATE OR REPLACE FUNCTION "public"."website_link_card"("wanted_kind" "text", "wanted_key" "text" DEFAULT NULL::"text", "wanted_language" "text" DEFAULT 'ro'::"text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  card_language text := case when wanted_language = 'ro' then 'ro' else 'en' end;
+  site_card jsonb := public.link_card_of('site', public.link_card_fixed_subject(card_language));
+  card jsonb;
+begin
+  if wanted_kind in ('join', 'invite') then
+    return public.link_card_of(wanted_kind, public.link_card_fixed_subject(card_language));
+  end if;
+  if wanted_kind in ('help_page', 'guide') then
+    -- The version visitors read today, in the card's language or English.
+    select public.link_card_of(case wanted_kind when 'help_page' then 'help' else 'guide' end, live.id)
+    into card
+    from public.cms_live_versions(wanted_kind) as live
+    where live.entry_key = wanted_key and live.market_code is null
+      and live.language_code in (card_language, 'en')
+    order by (live.language_code = card_language) desc
+    limit 1;
+  end if;
+  -- P05: the site card is the home page's and every other page's fallback.
+  return coalesce(card, site_card);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."website_link_card"("wanted_kind" "text", "wanted_key" "text", "wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."website_link_card"("wanted_kind" "text", "wanted_key" "text", "wanted_language" "text") IS 'The drawn link card of a website page (the site card as fallback), the join card or the invitation card, as { path, alt } (NEWLOOK-13b, board P05).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."website_places"() RETURNS TABLE("country_code" "text", "languages" "text"[], "listed_languages" "text"[])
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -70998,6 +72001,33 @@ Which story sits on which shelf of a reader''s library (S1-E4-03). Private to th
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."link_cards" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "subject_kind" "text" NOT NULL,
+    "subject_id" "uuid" NOT NULL,
+    "file_path" "text",
+    "alt_text" "text",
+    "drawn_version" "text",
+    "drawn_at" timestamp with time zone,
+    "previous_file_path" "text",
+    "replaced_at" timestamp with time zone,
+    "stale" boolean DEFAULT true NOT NULL,
+    "claimed_at" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "link_cards_file_name" CHECK ((("file_path" IS NULL) OR ("file_path" ~ '^[0-9a-f-]{36}\.png$'::"text"))),
+    CONSTRAINT "link_cards_file_with_alt" CHECK ((("file_path" IS NULL) = ("alt_text" IS NULL))),
+    CONSTRAINT "link_cards_kind_known" CHECK (("subject_kind" = ANY (ARRAY['story'::"text", 'writer'::"text", 'chapter'::"text", 'space'::"text", 'thread'::"text", 'private_space'::"text", 'class'::"text", 'site'::"text", 'help'::"text", 'guide'::"text", 'landing'::"text", 'join'::"text", 'invite'::"text"])))
+);
+
+
+ALTER TABLE "public"."link_cards" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."link_cards" IS 'kind: platform. One link preview card a story, writer, chapter, public space, thread, help page or writing guide version or landing page version (per language) has, plus the cards one a language: private space, class, site, join and invitation. The drawn file in the public link-cards bucket, its alt text and whether it is due again (NEWLOOK-13b). Never read by visitors directly: get_link_preview(), profile_search_head(), space_search_head(), website_link_card() and landing_link_card() give the file.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."list_page_backgrounds" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "category_id" "uuid",
@@ -73997,6 +75027,16 @@ ALTER TABLE ONLY "public"."library_entries"
 
 
 
+ALTER TABLE ONLY "public"."link_cards"
+    ADD CONSTRAINT "link_cards_one_per_subject" UNIQUE ("subject_kind", "subject_id");
+
+
+
+ALTER TABLE ONLY "public"."link_cards"
+    ADD CONSTRAINT "link_cards_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."list_page_backgrounds"
     ADD CONSTRAINT "list_page_backgrounds_one_per_place" UNIQUE NULLS NOT DISTINCT ("category_id", "tag_id", "market_country");
 
@@ -75576,6 +76616,10 @@ CREATE INDEX "library_entries_story_id" ON "public"."library_entries" USING "btr
 
 
 
+CREATE INDEX "link_cards_due_index" ON "public"."link_cards" USING "btree" ("updated_at") WHERE "stale";
+
+
+
 CREATE INDEX "list_page_backgrounds_tag_id_idx" ON "public"."list_page_backgrounds" USING "btree" ("tag_id");
 
 
@@ -77049,6 +78093,46 @@ CREATE OR REPLACE TRIGGER "legal_documents_set_updated_at" BEFORE UPDATE ON "pub
 
 
 CREATE OR REPLACE TRIGGER "library_entries_set_updated_at" BEFORE UPDATE ON "public"."library_entries" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "link_card_on_chapter_change" AFTER INSERT OR UPDATE OF "status", "deleted_at", "published_title", "position", "kind", "is_last", "is_poem", "published_word_count", "own_rating" ON "public"."chapters" FOR EACH ROW EXECUTE FUNCTION "public"."link_card_mark_chapter_change"();
+
+
+
+CREATE OR REPLACE TRIGGER "link_card_on_landing_page_change" AFTER UPDATE OF "archived_at", "page_type" ON "public"."landing_pages" FOR EACH ROW EXECUTE FUNCTION "public"."link_card_mark_landing_change"();
+
+
+
+CREATE OR REPLACE TRIGGER "link_card_on_landing_version_change" AFTER INSERT OR UPDATE OF "status", "content", "show_from", "take_down_on" ON "public"."landing_page_versions" FOR EACH ROW EXECUTE FUNCTION "public"."link_card_mark_landing_change"();
+
+
+
+CREATE OR REPLACE TRIGGER "link_card_on_moderation_change" AFTER INSERT OR DELETE OR UPDATE ON "public"."moderated_items" FOR EACH ROW EXECUTE FUNCTION "public"."link_card_mark_moderation_change"();
+
+
+
+CREATE OR REPLACE TRIGGER "link_card_on_profile_change" AFTER UPDATE OF "handle", "pen_name", "headline", "profile_visible_to", "birth_date", "birth_year", "birth_month", "age_check_result", "deleted_at" ON "public"."profiles" FOR EACH ROW EXECUTE FUNCTION "public"."link_card_mark_profile_change"();
+
+
+
+CREATE OR REPLACE TRIGGER "link_card_on_space_change" AFTER INSERT OR UPDATE OF "name", "description", "kind", "age_group", "readers", "posting", "deleted_at", "archived_at", "user_id" ON "public"."spaces" FOR EACH ROW EXECUTE FUNCTION "public"."link_card_mark_space_change"();
+
+
+
+CREATE OR REPLACE TRIGGER "link_card_on_story_change" AFTER INSERT OR UPDATE ON "public"."stories" FOR EACH ROW EXECUTE FUNCTION "public"."link_card_mark_story_change"();
+
+
+
+CREATE OR REPLACE TRIGGER "link_card_on_thread_change" AFTER INSERT OR UPDATE OF "title", "deleted_at" ON "public"."forum_threads" FOR EACH ROW EXECUTE FUNCTION "public"."link_card_mark_thread_change"();
+
+
+
+CREATE OR REPLACE TRIGGER "link_card_on_website_change" AFTER INSERT OR UPDATE OF "status", "content", "show_from", "show_until", "is_removal", "market_code", "language_code" ON "public"."cms_versions" FOR EACH ROW EXECUTE FUNCTION "public"."link_card_mark_website_change"();
+
+
+
+CREATE OR REPLACE TRIGGER "link_cards_set_updated_at" BEFORE UPDATE ON "public"."link_cards" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
 
@@ -81329,6 +82413,17 @@ ALTER TABLE "public"."library_entries" ENABLE ROW LEVEL SECURITY;
 
 
 CREATE POLICY "library_entries_select_own" ON "public"."library_entries" FOR SELECT TO "authenticated" USING (("user_id" = ( SELECT "auth"."uid"() AS "uid")));
+
+
+
+ALTER TABLE "public"."link_cards" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "link_cards_select_staff" ON "public"."link_cards" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('website_cms'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+COMMENT ON POLICY "link_cards_select_staff" ON "public"."link_cards" IS 'Allows staff with the Website area to read the link cards; visitors and members read none (NEWLOOK-13b).';
 
 
 
@@ -86962,6 +88057,12 @@ GRANT ALL ON FUNCTION "public"."landing_json_list"("value" "jsonb") TO "authenti
 
 
 
+REVOKE ALL ON FUNCTION "public"."landing_link_card"("page_slug" "text", "wanted_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."landing_link_card"("page_slug" "text", "wanted_language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."landing_link_card"("page_slug" "text", "wanted_language" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."landing_page"("page_slug" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."landing_page"("page_slug" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."landing_page"("page_slug" "text") TO "authenticated";
@@ -87101,6 +88202,140 @@ GRANT ALL ON FUNCTION "public"."like_story"("story_slug" "text", "should_like" b
 
 
 REVOKE ALL ON FUNCTION "public"."likeable_story_id"("story_slug" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_chapter_details"("target_chapter_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_cms_version_counts"("version_row" "public"."cms_versions") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_details"("kind" "text", "subject" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_fixed_details"("kind" "text", "subject" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_fixed_language"("subject" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_fixed_subject"("card_language" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_guide_details"("version_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_help_details"("version_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_home_words"("card_language" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_landing_details"("subject" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_landing_subject"("version_id" "uuid", "card_language" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_language"("language_code" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_mark"("kind" "text", "subject" "uuid", "create_row" boolean) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_mark_chapter_change"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_mark_landing_change"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_mark_moderation_change"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_mark_profile_change"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_mark_space_change"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_mark_space_threads"("target_space_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_mark_story_change"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_mark_story_chapters"("target_story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_mark_thread_change"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_mark_website_change"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_mark_website_due"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_of"("kind" "text", "subject" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_one_a_language_details"("kind" "text", "subject" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_site_covers"("card_language" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_space_details"("target_space_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_story_details"("story_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_thread_details"("target_thread_id" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_worker_claim"("batch_size" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."link_card_worker_claim"("batch_size" integer) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_worker_save"("items" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."link_card_worker_save"("items" "jsonb") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."link_card_writer_details"("person_id" "uuid") FROM PUBLIC;
 
 
 
@@ -89277,6 +90512,10 @@ REVOKE ALL ON FUNCTION "public"."run_email_worker"() FROM PUBLIC;
 
 
 
+REVOKE ALL ON FUNCTION "public"."run_link_card_worker"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."run_meaning_worker"() FROM PUBLIC;
 
 
@@ -90274,9 +91513,9 @@ REVOKE ALL ON FUNCTION "public"."space_powers_of_caller"("target" "public"."spac
 
 
 
-REVOKE ALL ON FUNCTION "public"."space_search_head"("wanted_slug" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."space_search_head"("wanted_slug" "text") TO "anon";
-GRANT ALL ON FUNCTION "public"."space_search_head"("wanted_slug" "text") TO "authenticated";
+REVOKE ALL ON FUNCTION "public"."space_search_head"("wanted_slug" "text", "wanted_thread_number" bigint) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."space_search_head"("wanted_slug" "text", "wanted_thread_number" bigint) TO "anon";
+GRANT ALL ON FUNCTION "public"."space_search_head"("wanted_slug" "text", "wanted_thread_number" bigint) TO "authenticated";
 
 
 
@@ -91301,6 +92540,12 @@ GRANT ALL ON FUNCTION "public"."website_content"("wanted_kind" "text", "visitor_
 
 
 
+REVOKE ALL ON FUNCTION "public"."website_link_card"("wanted_kind" "text", "wanted_key" "text", "wanted_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."website_link_card"("wanted_kind" "text", "wanted_key" "text", "wanted_language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."website_link_card"("wanted_kind" "text", "wanted_key" "text", "wanted_language" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."website_places"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."website_places"() TO "anon";
 GRANT ALL ON FUNCTION "public"."website_places"() TO "authenticated";
@@ -91915,6 +93160,11 @@ GRANT SELECT ON TABLE "public"."legal_document_versions" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."library_entries" TO "service_role";
 GRANT SELECT ON TABLE "public"."library_entries" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."link_cards" TO "service_role";
+GRANT SELECT ON TABLE "public"."link_cards" TO "authenticated";
 
 
 
