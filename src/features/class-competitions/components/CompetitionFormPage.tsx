@@ -3,8 +3,9 @@
  * or changes one nobody entered yet (bundle CLASS-POINTS, part 2; stories S1-E8-15 criteria 1 to
  * 4 and S1-E8-19; laid out as board G11-CompetitionNew by BOOKS-8 part 8b, user story 8.11).
  *
- * What it shows: the breadcrumb, "New class competition" (or "Change the competition") and the
- * form with its preview (CompetitionForm). While another competition runs and pupils have entered
+ * What it shows: the breadcrumb, then the form (CompetitionForm), whose side column carries "New
+ * class competition" (or "Change the competition"; board G11, NEWLOOK-10); the pages without a
+ * form show the title above their note. While another competition runs and pupils have entered
  * it, the page says one is already running, names it and links to the class, instead of a
  * greyed-out button on the class page (user story 8.11). Anyone but the class's teacher is told
  * the page is the teacher's. Plain page, no doodles, no ads.
@@ -26,6 +27,17 @@ import { useClassCompetitionsTranslation } from '../registerClassCompetitionsTra
 import { CompetitionForm } from './CompetitionForm';
 
 /**
+ * The page's title on its own, for the pages without the form (the form puts it in its side
+ * column, board G11).
+ *
+ * @param props.title - the title
+ * @returns the heading
+ */
+function PageTitle({ title }: { title: string }) {
+  return <h1 className="m-0 type-display text-ink-heading">{title}</h1>;
+}
+
+/**
  * Why there is no form: a competition is running and pupils entered it (one runs at a time, user
  * story 8.11), or the class has no school year yet.
  *
@@ -39,6 +51,7 @@ function NoFormNote({ slug, runningName }: { slug: string; runningName: string |
     runningName === null ? t('card.needsGrade') : t('form.running', { name: runningName });
   return (
     <div className="flex flex-col items-start gap-3">
+      <PageTitle title={t(runningName === null ? 'form.titleNew' : 'form.titleEdit')} />
       <p className="m-0 max-w-[34em] type-body text-ink-muted">{note}</p>
       <Link to={`/spaces/${slug}`} className="font-semibold text-link underline">
         {t(runningName === null ? 'form.backToClass' : 'form.seeRunning')}
@@ -91,7 +104,12 @@ function FormBody({ space }: { space: Space | null | undefined }) {
   const { t } = useClassCompetitionsTranslation();
   if (space === undefined || space === null) return null;
   if (space.kind !== 'class' || space.viewer.membership !== 'owner') {
-    return <p className="m-0 text-ink-muted">{t('form.teacherOnly')}</p>;
+    return (
+      <div className="flex flex-col gap-3">
+        <PageTitle title={t('form.titleNew')} />
+        <p className="m-0 text-ink-muted">{t('form.teacherOnly')}</p>
+      </div>
+    );
   }
   return <TeacherForm space={space} />;
 }
@@ -109,12 +127,9 @@ export function CompetitionFormPage() {
   const name = space.data?.name ?? '';
   const title = t(running === null ? 'form.titleNew' : 'form.titleEdit');
   return (
-    <PageContainer className="flex flex-col gap-12 py-8">
+    <PageContainer className="flex flex-col gap-6 py-8">
       <title>{t('form.documentTitle', { name })}</title>
       <SpaceBreadcrumb space={{ slug: spaceSlug, name }} current={title} />
-      <header className="flex flex-col gap-2">
-        <h1 className="page-title">{title}</h1>
-      </header>
       <FormBody space={space.data} />
     </PageContainer>
   );

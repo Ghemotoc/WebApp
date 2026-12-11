@@ -1,13 +1,14 @@
 /**
  * CompetitionForm: the form for a new class competition, or one nobody entered yet (bundle
  * CLASS-POINTS, part 2; stories S1-E8-15 criteria 1 to 4 and S1-E8-19; redrawn by BOOKS-8 part
- * 8b, board G11-CompetitionNew, user story 8.11).
+ * 8b, board G11-CompetitionNew, user story 8.11; the new look, NEWLOOK-10).
  *
- * What it shows: two columns from 1024 px, the form at 1.5 parts and "What pupils see"
- * (CompetitionPreview) at 1 part, 64 px apart; one column on tablets and phones. The form: the
- * name, Starts and Ends side by side (each a date and a time on the teacher's own clock,
- * CALM-7d), "Grading criteria" with the total as the teacher types, the templates, "How the
- * winner is picked", then "Open the competition" and Cancel. The button says what is missing in
+ * What it shows, in the settings layout of board G11 (SettingsColumns): the side column holds the
+ * title, its line, a menu of the four boxes and "Criteria so far" with the total as the teacher
+ * types; beside it four boxes: "Details" (the name, Starts and Ends, each a date and a time on the
+ * teacher's own clock, CALM-7d), "Grading criteria" (the templates, the criteria and Save as
+ * template), "How the winner is picked" and "What pupils see" (CompetitionPreview), then
+ * "Open the competition", Cancel and the line on when criteria lock. The button says what is missing in
  * words (a name, or a criterion with a name and one outcome) instead of being greyed out (DoD);
  * the database checks everything again, dates included.
  * Who shows it: CompetitionFormPage. What it calls: useSaveCompetition →
@@ -21,6 +22,9 @@ import { Button } from '@/components/ui/Button';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { ButtonRow } from '@/components/ui/ButtonRow';
 import { Notice } from '@/components/ui/Notice';
+import { SettingsAnchorMenu } from '@/components/ui/SettingsAnchorMenu';
+import { SettingsBox } from '@/components/ui/SettingsBox';
+import { SettingsColumns } from '@/components/ui/SettingsColumns';
 
 import type { Criterion, RunningCompetition } from '../api/classCompetitions';
 import { useSaveCompetition } from '../hooks/useClassCompetitions';
@@ -45,6 +49,14 @@ export interface CompetitionFormProps {
   current: RunningCompetition | null;
 }
 
+/** The ids of the form's four boxes, which the side menu links to. */
+const boxIds = {
+  details: 'competition-details',
+  criteria: 'competition-criteria',
+  winner: 'competition-winner',
+  preview: 'competition-preview-box',
+} as const;
+
 /**
  * What is missing before the competition can open, as locale keys (user story 8.11: "needs a
  * name, dates and at least one criterion with one outcome").
@@ -65,7 +77,8 @@ function missingParts(details: CompetitionDetails, criteria: Criterion[]): strin
 }
 
 /**
- * "How the winner is picked": the tinted box under the criteria (board G11).
+ * "How the winner is picked" (board G11): its box with the rules and what the class's grade
+ * changes.
  *
  * @returns the box
  */
@@ -73,24 +86,21 @@ function WinnerRules(props: { className: string; grade: number; areWinnersAllowe
   const { t } = useClassCompetitionsTranslation();
   const gradeKey = props.areWinnersAllowed ? 'form.winnerGrade' : 'form.winnerGradeLow';
   return (
-    <section
-      aria-labelledby="winner-rules"
-      className="flex flex-col gap-2 rounded-card bg-tint p-4"
-    >
-      <h3 id="winner-rules" className="m-0 type-label text-ink-heading">
-        {t('form.winnerTitle')}
-      </h3>
-      <p className="m-0 max-w-[34em] type-body text-ink">
-        {t('form.winnerBody')} {t(gradeKey, { name: props.className, grade: props.grade })}
-      </p>
-    </section>
+    <SettingsBox id={boxIds.winner} heading={t('form.winnerTitle')}>
+      <div className="flex flex-col gap-2">
+        <p className="m-0 type-body text-ink">{t('form.winnerBody')}</p>
+        <p className="m-0 type-meta text-ink-muted">
+          {t(gradeKey, { name: props.className, grade: props.grade })}
+        </p>
+      </div>
+    </SettingsBox>
   );
 }
 
 /**
- * The criteria part: heading with the live total, the templates and the editor.
+ * "Grading criteria" (board G11): its box with the templates, the editor and Save as template.
  *
- * @returns the section
+ * @returns the box
  */
 function CriteriaSection(props: {
   slug: string;
@@ -99,25 +109,84 @@ function CriteriaSection(props: {
 }) {
   const { t } = useClassCompetitionsTranslation();
   return (
-    <section
-      aria-labelledby="criteria-heading"
-      className="flex flex-col gap-4 border-t border-border pt-8"
+    <SettingsBox
+      id={boxIds.criteria}
+      heading={t('form.criteriaHeading')}
+      hint={t('form.criteriaHint')}
     >
-      <div className="flex flex-col gap-1">
-        <h2 id="criteria-heading" className="m-0 type-heading">
-          {t('form.criteriaHeading')}
-        </h2>
-        <p className="m-0 type-meta" aria-live="polite">
-          {t('form.criteriaIntro', { total: maxTotal(props.criteria) })}
-        </p>
-      </div>
       <TemplatePicker
         slug={props.slug}
         onUse={(template) => props.onChange(copiedCriteria(template.criteria))}
       />
       <CriteriaEditor idPrefix="competition" criteria={props.criteria} onChange={props.onChange} />
       <SaveAsTemplate criteria={props.criteria} />
-    </section>
+    </SettingsBox>
+  );
+}
+
+/**
+ * The side column (board G11): the title, its line, the menu of the boxes and "Criteria so far",
+ * whose total follows what is typed.
+ *
+ * @returns the side column's parts
+ */
+function CompetitionSide({ title, criteria }: { title: string; criteria: Criterion[] }) {
+  const { t } = useClassCompetitionsTranslation();
+  const named = criteria.filter((criterion) => criterion.label.trim() !== '').length;
+  return (
+    <>
+      <header className="flex flex-col gap-2">
+        <h1 className="m-0 type-display text-ink-heading">{title}</h1>
+        <p className="m-0 type-meta text-ink-muted">{t('form.lead')}</p>
+      </header>
+      <SettingsAnchorMenu
+        label={title}
+        anchors={[
+          { id: boxIds.details, label: t('form.detailsTitle') },
+          { id: boxIds.criteria, label: t('form.criteriaHeading') },
+          { id: boxIds.winner, label: t('form.winnerTitle') },
+          { id: boxIds.preview, label: t('form.previewTitle') },
+        ]}
+      />
+      <section
+        aria-labelledby="criteria-so-far"
+        className="flex flex-col gap-1 rounded-card border border-border bg-paper p-5"
+      >
+        <h2 id="criteria-so-far" className="m-0 type-label font-semibold text-ink-heading">
+          {t('form.soFarTitle')}
+        </h2>
+        <p className="m-0 type-subheading text-ink-heading" aria-live="polite">
+          {t('form.soFarTotal', { total: maxTotal(criteria), count: named })}
+        </p>
+        <p className="m-0 type-meta text-ink-muted">{t('form.soFarNote')}</p>
+      </section>
+    </>
+  );
+}
+
+/**
+ * "What pupils see" (board G11): its box with the panel drawn from what is typed.
+ *
+ * @returns the box
+ */
+function PreviewBox(props: {
+  details: CompetitionDetails;
+  criteria: Criterion[];
+  teacherName: string;
+  areWinnersAllowed: boolean;
+}) {
+  const { t } = useClassCompetitionsTranslation();
+  return (
+    <SettingsBox id={boxIds.preview} heading={t('form.previewTitle')} hint={t('form.previewHint')}>
+      <CompetitionPreview
+        name={props.details.name}
+        startsAt={momentOf(props.details.starts)}
+        endsAt={momentOf(props.details.ends)}
+        criteria={props.criteria}
+        teacherName={props.teacherName}
+        areWinnersAllowed={props.areWinnersAllowed}
+      />
+    </SettingsBox>
   );
 }
 
@@ -143,33 +212,46 @@ function FormFooter(props: {
         )}
         {props.failure !== null && <Notice tone="error">{t(`failures.${props.failure}`)}</Notice>}
       </div>
-      <ButtonRow>
-        <Button type="submit" disabled={props.isRunning}>
-          {t(props.isNew ? 'form.submitNew' : 'form.submitEdit')}
-        </Button>
-        <Link to={`/spaces/${props.slug}`} className={buttonClassName({ variant: 'text' })}>
-          {t('form.cancel')}
-        </Link>
-      </ButtonRow>
+      <div className="flex flex-col gap-3 border-t border-hairline pt-4">
+        <ButtonRow>
+          <Button type="submit" disabled={props.isRunning}>
+            {t(props.isNew ? 'form.submitNew' : 'form.submitEdit')}
+          </Button>
+          <Link to={`/spaces/${props.slug}`} className={buttonClassName({ variant: 'secondary' })}>
+            {t('form.cancel')}
+          </Link>
+        </ButtonRow>
+        <p className="m-0 type-meta text-ink-muted">{t('form.lockNote')}</p>
+      </div>
     </>
   );
 }
 
 /**
- * Renders the form and the preview.
+ * The details the form starts with: empty with default moments for a new competition, or the
+ * saved ones.
  *
- * @returns the two columns
+ * @param current - the competition to change, or null
+ * @returns the name and the two moments
+ */
+function startingDetails(current: RunningCompetition | null): CompetitionDetails {
+  if (current === null) return { name: '', ...defaultMomentFields(new Date()) };
+  return { name: current.name, ...savedMomentFields(current.startsAt, current.endsAt) };
+}
+
+/**
+ * Renders the form in its two columns.
+ *
+ * @returns the form
  */
 export function CompetitionForm(props: CompetitionFormProps) {
   const { slug, current } = props;
+  const { t } = useClassCompetitionsTranslation();
+  const title = t(current === null ? 'form.titleNew' : 'form.titleEdit');
   const navigate = useNavigate();
   const saver = useSaveCompetition();
-  const [details, setDetails] = useState<CompetitionDetails>(() =>
-    current === null
-      ? { name: '', ...defaultMomentFields(new Date()) }
-      : { name: current.name, ...savedMomentFields(current.startsAt, current.endsAt) },
-  );
-  const [criteria, setCriteria] = useState<Criterion[]>(() =>
+  const [details, setDetails] = useState(() => startingDetails(current));
+  const [criteria, setCriteria] = useState(() =>
     current === null ? [emptyCriterion()] : current.criteria,
   );
   const [wasSent, setWasSent] = useState(false);
@@ -194,13 +276,25 @@ export function CompetitionForm(props: CompetitionFormProps) {
   }
 
   return (
-    <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
-      <form noValidate onSubmit={save} className="flex min-w-0 flex-col gap-8">
-        <CompetitionDetailsFields details={details} onChange={setDetails} />
+    <form noValidate onSubmit={save}>
+      <SettingsColumns side={<CompetitionSide title={title} criteria={criteria} />}>
+        <SettingsBox
+          id={boxIds.details}
+          heading={t('form.detailsTitle')}
+          hint={t('form.detailsHint')}
+        >
+          <CompetitionDetailsFields details={details} onChange={setDetails} />
+        </SettingsBox>
         <CriteriaSection slug={slug} criteria={criteria} onChange={setCriteria} />
         <WinnerRules
           className={props.className}
           grade={props.grade}
+          areWinnersAllowed={props.areWinnersAllowed}
+        />
+        <PreviewBox
+          details={details}
+          criteria={criteria}
+          teacherName={props.teacherName}
           areWinnersAllowed={props.areWinnersAllowed}
         />
         <FormFooter
@@ -210,15 +304,7 @@ export function CompetitionForm(props: CompetitionFormProps) {
           isRunning={saver.isRunning}
           isNew={current === null}
         />
-      </form>
-      <CompetitionPreview
-        name={details.name}
-        startsAt={momentOf(details.starts)}
-        endsAt={momentOf(details.ends)}
-        criteria={criteria}
-        teacherName={props.teacherName}
-        areWinnersAllowed={props.areWinnersAllowed}
-      />
-    </div>
+      </SettingsColumns>
+    </form>
   );
 }

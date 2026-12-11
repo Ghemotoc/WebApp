@@ -43,7 +43,7 @@ function CriterionItem({
       <p className="m-0 type-label font-semibold break-words text-ink-heading">{criterion.label}</p>
       {/* The figure big and the word small, read together as "10 points". */}
       <p className="m-0 flex items-baseline gap-2 type-meta text-ink-muted">
-        <span className="type-title text-ink-heading">{criterion.maxPoints}</span>
+        <span className="type-title text-ink-heading">{criterion.maxPoints}</span>{' '}
         {t('criteria.pointsWord', { count: criterion.maxPoints })}
       </p>
       <p className="m-0 type-body break-words text-ink">{criterion.description}</p>

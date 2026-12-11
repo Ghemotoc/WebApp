@@ -29,7 +29,7 @@ export function ClassStoryWordRow({ story }: { story: ListedStory }) {
         to={`/s/${story.slug}`}
         className="flex min-h-14 items-center gap-3 px-1 py-3 text-ink no-underline hover:bg-tint"
       >
-        <span className="grid min-w-0 flex-1 gap-0.5">
+        <span className="grid min-w-0 flex-1">
           <span className="type-body font-semibold break-words text-ink-heading">
             {story.title}
           </span>

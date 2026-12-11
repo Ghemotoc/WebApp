@@ -134,9 +134,8 @@ test.describe('the class link as the invitation (IDEAS-3c)', () => {
       page,
     }) => {
       await checkScreen(page, { ...view, address: `/class/${fivePlaces}` });
-      await expect(
-        page.getByRole('link', { name: /Create an account|Creează un cont/ }),
-      ).toBeVisible();
+      // The invitation's main link says "Join free" since the new look (board G01, NEWLOOK-10).
+      await expect(page.getByRole('link', { name: /Join free|Înscrie-te gratuit/ })).toBeVisible();
     });
   }
 });

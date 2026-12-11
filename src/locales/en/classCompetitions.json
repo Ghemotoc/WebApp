@@ -103,7 +103,6 @@
     "datesHint": "The end comes before the class closes. Times are on this device’s clock ({{zone}}).",
     "skippedHourNote": "That time does not exist on that day because the clocks go forward. It will be {{time}}.",
     "criteriaHeading": "Grading criteria",
-    "criteriaIntro": "1 to 6 criteria. Pupils see every criterion in full from the start. Total: {{total}} points.",
     "criterion": "Criterion {{number}}",
     "label": "Name",
     "labelHint": "For example “Language”.",
@@ -149,7 +148,18 @@
     "missingName": "Give the competition a name.",
     "missingCriterion": "Add a criterion with a name and at least one learning outcome.",
     "running": "“{{name}}” is running. One competition runs at a time, and pupils have entered this one, so it can’t change.",
-    "seeRunning": "See it on the class page"
+    "seeRunning": "See it on the class page",
+    "lead": "Set the criteria pupils are judged by. Only the teacher sees this page.",
+    "detailsTitle": "Details",
+    "detailsHint": "The name pupils see, and when entries open and close.",
+    "criteriaHint": "1 to 6 criteria. Pupils see every criterion in full from the start.",
+    "previewHint": "The panel as the class will see it, updating as it is typed.",
+    "soFarTitle": "Criteria so far",
+    "soFarTotal_one": "{{total}} points in {{count}} criterion",
+    "soFarTotal_few": "{{total}} points in {{count}} criteria",
+    "soFarTotal_other": "{{total}} points in {{count}} criteria",
+    "soFarNote": "The total adds up as criteria change. One competition runs at a time in a class.",
+    "lockNote": "Criteria can change until the first pupil enters; then they lock, so everyone is judged the same way."
   },
   "scoring": {
     "documentTitle": "Results · {{name}}",
