@@ -39,7 +39,7 @@
       "claimedAnyone": "By anyone",
       "claimedNobody": "Not claimed",
       "search": "Search cases",
-      "searchPlaceholder": "Case reference or username"
+      "searchPlaceholder": "Reference or username"
     },
     "showing": "Cases shown: {{count}}, most urgent first."
   },

@@ -39,7 +39,7 @@
       "claimedAnyone": "De oricine",
       "claimedNobody": "Nepreluate",
       "search": "Caută cazuri",
-      "searchPlaceholder": "Referința cazului sau numele de utilizator"
+      "searchPlaceholder": "Referință sau utilizator"
     },
     "showing": "Cazuri afișate: {{count}}, cele mai urgente primele."
   },
