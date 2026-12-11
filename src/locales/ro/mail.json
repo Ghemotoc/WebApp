@@ -9,18 +9,20 @@
   "list": {
     "documentTitle": "Mesaje către moderatori",
     "title": "Mesaje către moderatori",
-    "intro": "Mesaje cu echipa de moderare. Fiecare ajunge în căsuța comună a echipei, niciodată la un singur moderator, și răspunde un om.",
+    "intro": "Mesaje cu echipa de moderare. Ajung în căsuța comună a echipei, niciodată la un singur moderator, și răspunde un om.",
     "write": "Scrie moderatorilor",
     "empty": "Încă nu le-ai scris moderatorilor.",
     "loadFailed": "Nu am putut încărca mesajele. Verifică-ți conexiunea și încearcă din nou.",
     "noAccount": "Fără cont? Folosește <report>formularul public de raportare</report> sau <contact>Contactează-ne</contact>.",
-    "linkedTo": "legat de {{decision}}"
+    "linkedTo": "despre {{decision}}",
+    "open": "Deschide",
+    "openThread": "Deschide {{subject}}"
   },
   "new": {
     "documentTitle": "Scrie moderatorilor",
     "title": "Scrie moderatorilor",
-    "intro": "Spune-ne despre ce e vorba. Nu include parole sau date private ale altcuiva.",
-    "about": "Legat de decizia {{reference}}. Echipa va vedea despre ce decizie e vorba.",
+    "intro": "Spune despre ce e vorba. Fără parole sau datele private ale altor oameni.",
+    "about": "Legat de decizia {{reference}}. Echipa vede despre ce decizie e vorba.",
     "subject": "Subiect",
     "body": "Mesaj",
     "bodyHint": "Până la 4.000 de caractere.",
@@ -28,7 +30,7 @@
     "sending": "Se trimite…",
     "sent": "Trimis. Referința ta este {{reference}}. Te anunțăm când îți răspunde echipa.",
     "open": "Deschide conversația",
-    "suspendedNote": "Poți scrie chiar dacă ești suspendat. Ca să contești oficial o decizie, folosește „Contestă decizia” pe pagina de raportări și decizii.",
+    "suspendedNote": "Poți scrie chiar și cu contul suspendat. Ca să contești oficial, folosește Contestă decizia pe <reports>Raportări și decizii</reports>.",
     "cancel": "Anulează",
     "missingSubject": "Scrie mai întâi un subiect.",
     "missingBody": "Scrie mai întâi un mesaj."
@@ -88,6 +90,7 @@
   },
   "breadcrumb": {
     "label": "Unde ești",
-    "settings": "Setări"
+    "settings": "Setări",
+    "privacy": "Confidențialitate și siguranță"
   }
 }

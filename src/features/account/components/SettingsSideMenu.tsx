@@ -4,7 +4,7 @@
  * the "Settings" title and the menu with that group marked open.
  *
  * Signed out, only the title shows: the menu's groups would all ask to log in.
- * Who uses it: SupportFrame (features/support). What it calls: useSession and SettingsNav.
+ * Who uses it: SettingsSubPage. What it calls: useSession and SettingsNav.
  */
 import { useTranslation } from 'react-i18next';
 

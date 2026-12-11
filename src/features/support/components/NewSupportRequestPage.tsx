@@ -22,6 +22,7 @@ import { Notice } from '@/components/ui/Notice';
 import { Select } from '@/components/ui/Select';
 import { TextInput } from '@/components/ui/TextInput';
 import { Textarea } from '@/components/ui/Textarea';
+import { SettingsPageHead } from '@/components/ui/SettingsPageHead';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useMissingField } from '@/lib/forms/useMissingField';
 
@@ -31,7 +32,6 @@ import { useSupportTranslation } from '../registerSupportTranslations';
 
 import { SignedOutLine } from './SignedOutLine';
 import { SupportFrame } from './SupportFrame';
-import { SupportHead } from './SupportHead';
 
 /**
  * What shows once the request is sent: the number and the way to the ticket.
@@ -164,9 +164,9 @@ export function NewSupportRequestPage() {
   const { userId, isKnown } = useSession();
   return (
     <SupportFrame documentTitle={t('new.documentTitle')} current={t('new.title')}>
-      <SupportHead title={t('new.title')}>
+      <SettingsPageHead title={t('new.title')}>
         <p className="m-0 type-meta text-ink-muted">{t('new.intro')}</p>
-      </SupportHead>
+      </SettingsPageHead>
       {isKnown && userId === null && <SignedOutLine />}
       {isKnown && userId !== null && <NewRequestForm />}
       <SafetyNote />

@@ -18,6 +18,7 @@ import { Link, useParams } from 'react-router';
 import { MetaLine } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
+import { SettingsPageHead } from '@/components/ui/SettingsPageHead';
 
 import type { MyTicket } from '../api/supportTickets';
 import { useMyTicket } from '../hooks/useMySupport';
@@ -25,7 +26,6 @@ import { ticketStatusPill } from '../lib/ticketStatusPill';
 import { useSupportTranslation } from '../registerSupportTranslations';
 
 import { SupportFrame } from './SupportFrame';
-import { SupportHead } from './SupportHead';
 import { SupportReplyForm } from './SupportReplyForm';
 import { TicketMessageList, type TicketMessageItem } from './TicketMessageList';
 
@@ -62,7 +62,7 @@ function LoadedTicket({
   const pill = ticketStatusPill(ticket.status, lastFromTeam);
   return (
     <div className="flex min-w-0 flex-col gap-6">
-      <SupportHead title={ticket.subject}>
+      <SettingsPageHead title={ticket.subject}>
         <MetaLine
           facts={[
             { text: t(`list.states.${pill.state}`), kind: 'state' },
@@ -70,7 +70,7 @@ function LoadedTicket({
             { text: t(`categories.${ticket.category}`) },
           ]}
         />
-      </SupportHead>
+      </SettingsPageHead>
       <TicketMessageList messages={items} label={t('ticket.messagesLabel')} layout="blocks" />
       {ticket.mergedInto !== null && (
         <p className="m-0 text-ink-muted">
