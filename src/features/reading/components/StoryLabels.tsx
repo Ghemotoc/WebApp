@@ -176,11 +176,16 @@ function labelRowsFor(
  */
 function LabelGrid({ pairs }: { pairs: LabelPair[] }) {
   return (
-    <dl className="m-0 grid">
+    <dl className="m-0 grid min-w-0">
       {pairs.map((pair) => (
-        <div key={pair.label} className="flex justify-between gap-4 border-b border-border py-2">
-          <dt className="type-meta text-ink-muted">{pair.label}</dt>
-          <dd className="m-0 text-right font-semibold break-words text-ink">{pair.value}</dd>
+        <div
+          key={pair.label}
+          className="flex min-w-0 justify-between gap-4 border-b border-border py-2"
+        >
+          <dt className="min-w-0 type-meta break-words text-ink-muted">{pair.label}</dt>
+          <dd className="m-0 min-w-0 text-right font-semibold break-words text-ink">
+            {pair.value}
+          </dd>
         </div>
       ))}
     </dl>
@@ -196,8 +201,8 @@ function LabelGrid({ pairs }: { pairs: LabelPair[] }) {
 export function StoryLabels({ story }: { story: StoryPageData }) {
   const { t, i18n } = useTranslation('reading');
   return (
-    <section aria-labelledby="story-labels-heading" className="grid content-start gap-4">
-      <h2 id="story-labels-heading" className="m-0 type-heading text-ink-heading">
+    <section aria-labelledby="story-labels-heading" className="grid min-w-0 content-start gap-4">
+      <h2 id="story-labels-heading" className="m-0 type-heading break-words text-ink-heading">
         {t('storyPage.labelsHeading')}
       </h2>
       <LabelGrid pairs={labelRowsFor(story, t, i18n.language)} />

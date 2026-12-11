@@ -31,6 +31,9 @@ export const PSEUDO_LOCALE_PROCESSOR_NAME = 'pseudoLocale';
  */
 const longWordLetters = 'șțăîâéñüøå';
 
+/** The longest padding word, in letters (see longWord). */
+const longestPaddingWord = 18;
+
 /** How much longer each text gets: 40% (the size and fit rules, item 1). */
 const growth = 0.4;
 
@@ -77,15 +80,20 @@ export function isPseudoLocaleOn(): boolean {
 }
 
 /**
- * Builds the long unbroken word that pads a text.
+ * Builds the long words that pad a text.
  *
- * @param length - how many letters it needs
- * @returns that many letters, cycling through longWordLetters
+ * @param length - how many characters it needs
+ * @returns that many characters: letters cycling through longWordLetters, in words of at most
+ *   longestPaddingWord letters
  */
 function longWord(length: number): string {
   let word = '';
   for (let index = 0; index < length; index += 1) {
-    word += longWordLetters[index % longWordLetters.length];
+    // Every 19th character is a space, so no padding word is longer than 18 letters: as long as
+    // a long real compound ("Datenschutzerklärung"), never one 80-letter word no language has,
+    // which would test the padding rather than the layout. Never a space at the very end.
+    const isBreak = (index + 1) % (longestPaddingWord + 1) === 0 && index !== length - 1;
+    word += isBreak ? ' ' : longWordLetters[index % longWordLetters.length];
   }
   return word;
 }

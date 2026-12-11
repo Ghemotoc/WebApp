@@ -9,9 +9,15 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 import { cn } from '@/lib/utils';
 
-/** The classes for each variant and size. */
+/**
+ * The classes for each variant and size. A label stays on one line from 600 px; below that it may
+ * wrap to a second line inside the button (centred, never wider than its row) rather than push
+ * the page sideways (size and fit rules, Robert, 11 Dec 2026: a call to action wraps, never
+ * shrinks; rule 21: nothing scrolls sideways). A short label never wraps, so most buttons look
+ * the same at every width.
+ */
 export const buttonStyles = cva(
-  'inline-flex items-center justify-center gap-2 rounded-field font-body font-semibold whitespace-nowrap no-underline disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
+  'inline-flex max-w-full items-center justify-center gap-2 rounded-field text-center font-body font-semibold whitespace-normal no-underline min-[600px]:whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
   {
     variants: {
       variant: {

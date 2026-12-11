@@ -32,6 +32,15 @@ describe('the long-word pseudo-locale', () => {
     expect(lastWord.length).toBeGreaterThanOrEqual(10);
   });
 
+  it('pads a long text with words no longer than 18 letters, like a long real compound', () => {
+    const text =
+      'Download a copy of everything you wrote, every comment you posted and every list you made, as one file you can keep';
+    const longer = lengthenForPseudoLocale(text);
+    expect(longer.length).toBeGreaterThanOrEqual(Math.ceil(text.length * 1.4));
+    const padding = longer.slice(text.length + 2, -1);
+    for (const word of padding.split(' ')) expect(word.length).toBeLessThanOrEqual(18);
+  });
+
   it('gives a one-word label at least two extra letters', () => {
     expect(lengthenForPseudoLocale('Save')).toBe('[Save șț]');
   });

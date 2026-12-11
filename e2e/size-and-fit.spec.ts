@@ -168,9 +168,13 @@ async function storyTitleProblem(page: Page): Promise<string | null> {
   const isCut = await heading.evaluate((element) => {
     const style = getComputedStyle(element);
     const clamped = style.webkitLineClamp !== 'none' && style.webkitLineClamp !== '';
+    // Overflow only cuts the title when the heading hides it: a tall font's accents reaching a
+    // pixel past a tight line height still show (sideways scroll is checked on its own).
+    const hides = (value: string) => value === 'hidden' || value === 'clip';
     const overflows =
-      element.scrollWidth > element.clientWidth + 1 ||
-      element.scrollHeight > element.clientHeight + 2;
+      (hides(style.overflowX) || hides(style.overflowY)) &&
+      (element.scrollWidth > element.clientWidth + 1 ||
+        element.scrollHeight > element.clientHeight + 2);
     return style.textOverflow === 'ellipsis' || clamped || overflows;
   });
   return isCut ? "the story page's title is cut" : null;

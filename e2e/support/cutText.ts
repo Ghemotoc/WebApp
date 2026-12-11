@@ -106,10 +106,17 @@ async function markCuts(page: Page): Promise<FoundCut[]> {
 
       /** The nearest element whose accessible name carries the text: the element if none. */
       function nameOwner(element: Element): Element {
-        const named = element.closest(
-          'a[href], button, [role="button"], [role="link"], [role="tab"], h1, h2, h3, h4, h5, h6, [role="heading"], [aria-label], [aria-labelledby]',
-        );
-        return named ?? element;
+        const namedSelector =
+          'a[href], button, [role="button"], [role="link"], [role="tab"], h1, h2, h3, h4, h5, h6, [role="heading"], [aria-label], [aria-labelledby]';
+        // A landmark or group with a label ("Chapter" on a nav) names the area, not the words
+        // inside it: a screen reader still reads those words on their own, so skip past it.
+        const areaSelector =
+          'nav, section, aside, main, form, header, footer, dialog, ul, ol, [role="region"], [role="navigation"], [role="group"], [role="list"], [role="dialog"], [role="toolbar"], [role="tablist"], [role="menu"]';
+        let candidate = element.closest(namedSelector);
+        while (candidate !== null && candidate.matches(areaSelector)) {
+          candidate = candidate.parentElement?.closest(namedSelector) ?? null;
+        }
+        return candidate ?? element;
       }
 
       // Walk the page once and mark every cut, up to the limit.
