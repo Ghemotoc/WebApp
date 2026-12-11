@@ -127,5 +127,12 @@
     "list": "Listă",
     "quote": "Ghilimele",
     "send": "Avion de hârtie"
+  },
+  "columns": {
+    "guide": "Ghid",
+    "guide_area": "Domeniu",
+    "guide_author": "Autor",
+    "state": "Unde a ajuns",
+    "actions": "Acțiuni"
   }
 }
