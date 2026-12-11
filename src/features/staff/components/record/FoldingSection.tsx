@@ -43,29 +43,28 @@ export function FoldingSection({
   const bodyId = useId();
   const headingId = useId();
   return (
-    <section
-      aria-labelledby={headingId}
-      className="flex flex-col gap-4 border-b border-border pb-6 last:border-b-0"
-    >
+    <section aria-labelledby={headingId} className="flex flex-col rounded-card bg-surface">
       {/* Step 1: the heading is a button, so the whole line opens and closes the section. */}
-      <h2 id={headingId} className="m-0 type-heading text-ink-heading">
+      {/* Board S03 (NEWLOOK-14): an Isabelline box whose 64 px heading row holds the title in
+          Literata 20 and, while closed, the one-line summary beside it in meta text. */}
+      <h2 id={headingId} className="m-0 type-subheading text-ink-heading">
         <button
           type="button"
           aria-expanded={isOpen}
           aria-controls={bodyId}
           onClick={onToggle}
-          className="flex min-h-11 w-full items-center justify-between gap-4 rounded-field text-left text-ink-heading"
+          className="flex min-h-16 w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-card px-6 py-4 text-left text-ink-heading"
         >
           <span>{title}</span>
-          <ChevronDownIcon size={20} className={isOpen ? 'rotate-180' : undefined} />
+          {/* Step 2: a closed section says in one line what it holds. */}
+          {!isOpen && summary !== undefined && summary !== '' && (
+            <span className="flex-1 type-meta text-ink-muted">{summary}</span>
+          )}
+          <ChevronDownIcon size={20} className={`ml-auto ${isOpen ? 'rotate-180' : ''}`} />
         </button>
       </h2>
-      {/* Step 2: a closed section says in one line what it holds. */}
-      {!isOpen && summary !== undefined && summary !== '' && (
-        <p className="m-0 -mt-2 type-meta text-ink-muted">{summary}</p>
-      )}
       {/* Step 3: the body stays mounted while closed, hidden from sight and screen readers. */}
-      <div id={bodyId} hidden={!isOpen} className="flex flex-col gap-6">
+      <div id={bodyId} hidden={!isOpen} className="flex flex-col gap-6 px-6 pb-6">
         {children}
       </div>
     </section>

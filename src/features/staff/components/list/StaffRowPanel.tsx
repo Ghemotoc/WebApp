@@ -72,14 +72,14 @@ export function StaffRowPanel({ title, fullPageHref, onClose, children }: StaffR
     <aside
       aria-labelledby={headingId}
       data-row-panel
-      className="order-first flex w-full min-w-0 flex-col gap-4 self-stretch rounded-card border border-border bg-surface p-6 xl:sticky xl:top-24 xl:order-none xl:max-h-[calc(100dvh-8rem)] xl:w-[480px] xl:shrink-0 xl:self-start xl:overflow-y-auto"
+      className="order-first flex w-full min-w-0 flex-col gap-4 self-stretch rounded-card bg-surface p-6 xl:sticky xl:top-24 xl:order-none xl:max-h-[calc(100dvh-8rem)] xl:w-[420px] xl:shrink-0 xl:self-start xl:overflow-y-auto"
     >
       <div className="flex items-start justify-between gap-4">
         <h2
           id={headingId}
           ref={headingRef}
           tabIndex={-1}
-          className="m-0 min-w-0 type-heading text-ink-heading focus:outline-none"
+          className="m-0 min-w-0 type-card-title text-ink-heading focus:outline-none"
         >
           {title}
         </h2>
