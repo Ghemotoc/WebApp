@@ -25,6 +25,23 @@ import { AvatarDrawing } from './AvatarDrawing';
 import { AvatarEditorTabs } from './AvatarEditorTabs';
 
 /**
+ * True when two recipes pick different parts or colours. The keys are compared one by one, so
+ * their order in the object does not matter.
+ *
+ * @param first - one recipe
+ * @param second - the other
+ * @returns whether they differ
+ */
+function recipesDiffer(first: AvatarRecipe, second: AvatarRecipe): boolean {
+  const keys = new Set([...Object.keys(first), ...Object.keys(second)]);
+  for (const key of keys) {
+    const part = key as keyof AvatarRecipe;
+    if (JSON.stringify(first[part]) !== JSON.stringify(second[part])) return true;
+  }
+  return false;
+}
+
+/**
  * The builder itself, once the saved recipe is known.
  *
  * @returns the preview, the editor and the buttons
@@ -34,6 +51,9 @@ function AvatarBuilder({ handle, saved }: { handle: string; saved: AvatarRecipe 
   const draft = useAvatarDraft(saved ?? startingRecipe);
   const saving = useSaveAvatarRecipe(handle);
   const [outcome, setOutcome] = useState<'saved' | 'initials' | null>(null);
+  // A change not saved yet says so under the preview (NEWLOOK-12a, board J01b: "Changed, not
+  // saved yet."), so nobody leaves thinking the new face is already showing.
+  const isUnsaved = recipesDiffer(draft.draft, saved ?? startingRecipe);
 
   /** Saves the draft, or (null) goes back to the initials; a refusal shows its message. */
   async function save(recipe: AvatarRecipe | null) {
@@ -52,9 +72,14 @@ function AvatarBuilder({ handle, saved }: { handle: string; saved: AvatarRecipe 
         <span className="avatar-picture relative inline-flex size-40 flex-none rounded-full bg-panel">
           <AvatarDrawing recipe={draft.draft} alt={t('builder.previewAlt')} className="size-full" />
         </span>
-        <p className="m-0 type-body text-ink-muted">
-          {saved === null ? t('builder.showingInitials') : t('builder.showingAvatar')}
-        </p>
+        <div aria-live="polite" className="flex flex-col items-center gap-1 text-center">
+          {isUnsaved && (
+            <p className="m-0 type-label font-semibold text-ink-heading">{t('builder.unsaved')}</p>
+          )}
+          <p className="m-0 type-body text-ink-muted">
+            {saved === null ? t('builder.showingInitials') : t('builder.showingAvatar')}
+          </p>
+        </div>
       </div>
       {/* Step 2: the tabs of tiles and swatches, the buttons and the art's credit. */}
       <div className="flex min-w-0 flex-1 flex-col gap-4">

@@ -26,7 +26,8 @@
     },
     "choice": "{{part}}: {{choice}}",
     "credit": "Desenele avatarelor: „Avatar Illustration System” de Micah Lanier, CC BY 4.0, desenate cu DiceBear.",
-    "creditLink": "Despre licență"
+    "creditLink": "Despre licență",
+    "unsaved": "Schimbat, încă nesalvat."
   },
   "parts": {
     "hair": "Coafura",
