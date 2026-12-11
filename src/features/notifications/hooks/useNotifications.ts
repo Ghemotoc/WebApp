@@ -1,7 +1,7 @@
 /**
  * useNotifications: the signed-in person's notifications, a page at a time (story S1-E7-01).
  *
- * Who calls it: NotificationsPage. What it calls: api/notifications.ts → my_notifications().
+ * Who calls it: useInbox (NEWLOOK-9a). What it calls: api/notifications.ts → my_notifications().
  * The counts (unread, and one per filter chip) come from the first page, which is always the
  * newest.
  */

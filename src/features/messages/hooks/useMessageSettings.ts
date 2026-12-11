@@ -2,8 +2,8 @@
  * The hooks that change Messages for the caller: who may message them, "Let adults message me"
  * and Delete chat (story S1-E9-04), and message emails with quiet hours (IDEAS-2 idea 6).
  *
- * Who calls them: MessageSettingsSection (Settings › Messages) and DeleteChatControl (About this
- * chat). What they call: api/messages.ts. After a change, every Messages query and the setup
+ * Who calls them: MessageSettingsSection (Settings › Messages), the Inbox's settings panel and
+ * InboxChatMoreMenu (Delete chat; NEWLOOK-9a). What they call: api/messages.ts. After a change, every Messages query and the setup
  * steps' copy of the switch (S1-E2-06) are read again, so every screen agrees.
  */
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -31,7 +31,7 @@ import { messagesKeys } from './useMessages';
 export function useSaveMessageSettings() {
   const queryClient = useQueryClient();
   const { userId } = useSession();
-  /** After a save, the notice, About this chat and the setup steps read the setting again. */
+  /** After a save, the Inbox's rules line, its chats and the setup steps read the setting again. */
   const refresh = async () => {
     await queryClient.invalidateQueries({ queryKey: messagesKeys.settings });
     await queryClient.invalidateQueries({ queryKey: myOnboardingQueryKey(userId) });

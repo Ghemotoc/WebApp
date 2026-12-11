@@ -85,8 +85,12 @@ test.describe('statements of reasons (S1-E10-04)', () => {
     await expect(stored).toContainText('Your bio advertises a paid service.');
 
     // Step 3: the teacher reads it, with the rule, how it was found and the Appeal button.
+    // In the Inbox (NEWLOOK-9a, board E17) the decision opens beside the list with its reasons;
+    // "Reports and decisions" leads to the full history.
     const teacherPage = await openAs(browser, 'teacher', '/notifications');
     await teacherPage.getByRole('link', { name: 'Read the reasons' }).first().click();
+    await expect(teacherPage.getByRole('heading', { name: /^Decision about/ })).toBeVisible();
+    await teacherPage.getByRole('link', { name: 'Reports and decisions' }).click();
     await expect(teacherPage).toHaveURL(/\/my-reports/);
     const decision = teacherPage.getByRole('article').filter({ hasText: 'Account warned' });
     await expect(decision).toContainText('Your bio advertises a paid service.');

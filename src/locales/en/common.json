@@ -61,7 +61,6 @@
       "editChapter": "Edit chapter",
       "character": "Character",
       "reading": "Reading",
-      "chat": "Chat",
       "newThread": "New thread",
       "thread": "Thread"
     }
@@ -99,6 +98,11 @@
     "write": "Write",
     "notificationsManyUnread": "Notifications, {{number}} new",
     "messagesManyUnread": "Messages, {{number}} chats with new messages",
+    "inbox": "Inbox",
+    "inboxUnread_one": "Inbox, {{count}} new",
+    "inboxUnread_few": "Inbox, {{count}} new",
+    "inboxUnread_other": "Inbox, {{count}} new",
+    "inboxManyUnread": "Inbox, {{number}} new",
     "logIn": "Log in",
     "joinFree": "Join free",
     "search": "Search",

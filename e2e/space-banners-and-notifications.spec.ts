@@ -133,9 +133,15 @@ test.describe('space banners and join notifications (FORUMS-2c)', () => {
     await page.goto(`${spaceAddress}/settings`);
     await card.getByRole('button', { name: 'Use the colour instead' }).click();
     await expect(card.getByText('The space uses its colour.', { exact: true })).toBeVisible();
-    // The replaced picture's file is gone from Storage too.
+    // The replaced picture's file is gone from Storage too. Only this space's folder counts: class
+    // crests (certificates.spec) share the bucket and may still hold files from an earlier spec.
     await expect
-      .poll(() => runSql(`select count(*) from storage.objects where bucket_id = 'space-banners'`))
+      .poll(() =>
+        runSql(
+          `select count(*) from storage.objects
+            where bucket_id = 'space-banners' and name like '${spaceId}/%'`,
+        ),
+      )
       .toBe('0');
     await page.goto(spaceAddress);
     await expect(page.getByTestId('space-banner-band')).toBeVisible();

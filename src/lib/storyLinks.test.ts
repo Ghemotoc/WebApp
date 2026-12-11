@@ -72,7 +72,7 @@ describe('links and addresses', () => {
 
   it('builds the Messages address for a share link', () => {
     expect(messagesAddressForLink('https://example.test/s/my-story/abcd1234/p3-5', site)).toBe(
-      '/messages?share=%2Fs%2Fmy-story%2Fabcd1234%2Fp3-5',
+      '/inbox?show=messages&share=%2Fs%2Fmy-story%2Fabcd1234%2Fp3-5',
     );
     expect(messagesAddressForLink('https://evil.test/s/my-story', site)).toBeNull();
   });

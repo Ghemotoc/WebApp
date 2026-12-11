@@ -3,8 +3,8 @@
  * screen is online?" (story S1-E13-01; board 6.3: "people you follow see a small dot by your name
  * while you're using" the app).
  *
- * Who calls them: PresenceHeartbeat (in AppLayout) and OnlineDot's parents (the profile header,
- * the chat header and the chat list).
+ * Who calls them: PresenceHeartbeat (in AppLayout) and the profile's band, which writes "Online"
+ * in words (NEWLOOK-6). The chat dots left with the old Messages page (NEWLOOK-9a).
  * What they call: note_i_am_online() and who_is_online() through api/privacy.ts.
  */
 import { useQuery } from '@tanstack/react-query';

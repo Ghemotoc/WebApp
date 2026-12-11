@@ -3,7 +3,7 @@
  * caller's own setting (story S1-E9-01). The top bar's unread count is in useUnreadMessageCount.ts,
  * so every page doesn't download these (bundle G8c).
  *
- * Who calls them: MessagesPage and its parts. What they call:
+ * Who calls them: the Inbox (NEWLOOK-9a: useInbox, InboxChatPanel, New chat) and ChatParts. What they call:
  * api/messages.ts. New messages arrive by asking again: every 5 seconds while a chat is open,
  * every 15 seconds for the list and every minute for the top bar, and whenever the person comes
  * back to the tab (the same choice as the notification bell, READ-3; Realtime can replace it

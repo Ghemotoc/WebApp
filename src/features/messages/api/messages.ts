@@ -2,7 +2,7 @@
  * Private messages: the chats list, one chat, sending, answering a request, reading and the
  * caller's own message setting (story S1-E9-01; who may write is S1-E9-03).
  *
- * Who calls it: the hooks in ../hooks (the /messages pages; the top bar's count has its own
+ * Who calls it: the hooks in ../hooks (the Inbox's chats; the top bar's count has its own
  * small hook, useUnreadMessageCount).
  * What it calls next: my_conversations(), conversation_with(), send_message(),
  * answer_message_request(), say_no_thanks_to_request() (IDEAS-2), mark_conversation_read() and

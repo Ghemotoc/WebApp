@@ -111,7 +111,7 @@ export function ProfileBandActions({ profile }: { profile: WriterProfile }) {
       <div className="flex flex-wrap items-center gap-4">
         {canMessage && (
           <Link
-            to={`/messages/${profile.handle}`}
+            to={`/inbox?show=messages&chat=${encodeURIComponent(profile.handle)}`}
             aria-label={t('profile.messageLabel', { name: profile.displayName })}
             className={bandLink}
           >
