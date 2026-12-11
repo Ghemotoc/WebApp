@@ -222,6 +222,11 @@
       "unreachable": "Nu am putut ajunge la verificarea vârstei. Verifică-ți conexiunea și încearcă din nou."
     },
     "return": {
+      "band": {
+        "title1": "Înapoi de la",
+        "title2": "verificare.",
+        "lead": "Rezultatul ajunge aici în câteva secunde. Cititul rămâne deschis cât se termină ultimii pași."
+      },
       "documentTitle": "Verificarea vârstei",
       "checkingHeading": "Verificăm vârsta",
       "checkingBody": "Așteptăm rezultatul de la Yoti. Poate dura puțin. Ține pagina deschisă.",
