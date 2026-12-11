@@ -6,7 +6,8 @@
  * finish or cancel; ?cancelled=1 marks a cancel.
  * What it shows: "Checking your age" while the result is on its way (it reads my_age_check()
  * every 2 seconds and stops waiting after a minute), then one of the messages lib/returnOutcome.ts
- * picks, each with its next step. The result itself arrives only by Yoti's signed notification,
+ * picks, each with its next step, in the card of the lilac joining band (board H10,
+ * NEWLOOK-11). The result itself arrives only by Yoti's signed notification,
  * never from this page or its address (criterion 4).
  */
 import { useEffect, useState } from 'react';
@@ -14,7 +15,8 @@ import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
 
 import { Notice } from '@/components/ui/Notice';
-import { PageContainer } from '@/components/ui/PageContainer';
+import { JoinBand } from '@/components/ui/JoinBand';
+import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
 import { useSession } from '@/features/auth/hooks/useSession';
 
 import type { MyAgeCheck } from '../api/ageCheck';
@@ -39,8 +41,8 @@ const giveUpAfterMs = 60_000;
 function Message({ heading, body }: { heading: string; body: string }) {
   return (
     <div className="flex flex-col gap-2">
-      <h1 className="m-0 font-heading type-heading font-bold text-ink-heading">{heading}</h1>
-      <p className="m-0 text-ink-muted">{body}</p>
+      <h2 className="m-0 type-title text-ink-heading">{heading}</h2>
+      <p className="m-0 type-body text-ink-muted">{body}</p>
     </div>
   );
 }
@@ -140,22 +142,36 @@ export function AgeCheckReturnPage() {
     return () => window.clearTimeout(timer);
   }, []);
 
+  // Board H10 (NEWLOOK-11): the lilac band with "Back from the check." at the left and the
+  // card with the outcome at the right.
+  const card = (
+    <>
+      {isKnown && userId === null ? (
+        <p className="m-0 type-body text-ink-muted">{t('ageCheck.signedOut')}</p>
+      ) : null}
+      {loadFailed ? <Notice tone="error">{t('ageCheck.loadFailed')}</Notice> : null}
+      {check != null ? (
+        <ReturnMessage
+          check={check}
+          wasCancelled={searchParams.get('cancelled') === '1'}
+          hasWaited={hasWaited}
+        />
+      ) : null}
+    </>
+  );
   return (
-    <PageContainer className="tmc-rise flex justify-center pt-12 pb-6">
+    <>
       <title>{t('ageCheck.return.documentTitle')}</title>
-      <section className="flex w-full max-w-[560px] flex-col gap-4 rounded-card border border-border bg-surface p-4 lg:p-8 shadow-card">
-        {isKnown && userId === null ? (
-          <p className="m-0 text-ink-muted">{t('ageCheck.signedOut')}</p>
-        ) : null}
-        {loadFailed ? <Notice tone="error">{t('ageCheck.loadFailed')}</Notice> : null}
-        {check != null ? (
-          <ReturnMessage
-            check={check}
-            wasCancelled={searchParams.get('cancelled') === '1'}
-            hasWaited={hasWaited}
+      <JoinBand
+        intro={
+          <JoinBandTitle
+            lines={[t('ageCheck.return.band.title1'), t('ageCheck.return.band.title2')]}
+            lead={t('ageCheck.return.band.lead')}
           />
-        ) : null}
-      </section>
-    </PageContainer>
+        }
+        card={card}
+        cardLabel={t('ageCheck.return.documentTitle')}
+      />
+    </>
   );
 }

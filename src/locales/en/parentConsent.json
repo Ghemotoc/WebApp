@@ -1,6 +1,10 @@
 {
+  "band": {
+    "title1": "Almost",
+    "title2": "there.",
+    "lead": "A parent or guardian agrees before publishing, comments, posts and messages open. Reading stays open meanwhile."
+  },
   "documentTitle": "Ask a parent or guardian",
-  "eyebrow": "Under 16 · after the age check",
   "heading": "Ask a parent or guardian",
   "intro": "You’re under 16, so a parent or guardian needs to agree. We’ll email them a link.",
   "emailLabel": "Email",
@@ -39,8 +43,12 @@
     "unavailable": "We couldn’t send the email. Try again in a moment."
   },
   "parent": {
+    "band": {
+      "title1": "A yes from",
+      "title2": "a parent.",
+      "lead": "{{productName}} is a free place to write and read stories, poems, plays and non-fiction. For a young member, a parent or guardian agrees first."
+    },
     "documentTitle": "Parent or guardian",
-    "eyebrow": "Parent or guardian",
     "heading": "Your child wants to join {{productName}}",
     "intro": "Someone signed up with {{email}} as @{{handle}} and gave your email as their parent or guardian. They told us they were born in {{year}}, and they passed an age check. Their account stays limited until you answer.",
     "whatHeading": "What {{productName}} is",
@@ -94,6 +102,11 @@
     "stillData": "download your data or delete your account, below."
   },
   "spotlight": {
+    "band": {
+      "title1": "Suggest to",
+      "title2": "readers?",
+      "lead": "A suggestion shows the username or pen name, the avatar and the published stories to other readers. {{productName}} never shows the email or the age."
+    },
     "documentTitle": "Suggestions to other readers",
     "heading": "May we suggest your child to other readers?",
     "intro": "@{{handle}} would like us to suggest them and their stories to other readers. They’re under 16, so we only do this if you say yes.",

@@ -9,14 +9,15 @@
  * - while the parent hasn't answered: ConsentSentPanel with the deadline (criterion 4);
  * - after a yes: "Your account is ready" (criterion 2);
  * - after a withdrawal: the account is read-only (criterion 5).
- * Signed out, it asks the writer to log in. Plain page: no doodles near the form.
+ * Signed out, it asks the writer to log in. Layout (board H11, NEWLOOK-11): the lilac joining
+ * band, "Almost there." at the left and the card at the right.
  */
 import { useState } from 'react';
 import { Link } from 'react-router';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
-import { PageContainer } from '@/components/ui/PageContainer';
+import { JoinBand } from '@/components/ui/JoinBand';
+import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { formatLocalDate } from '@/lib/local-time';
 
@@ -156,25 +157,25 @@ function ParentConsentCardBody() {
  */
 export function ParentConsentPage() {
   const { t } = useParentConsentTranslation();
+  // Board H11 (NEWLOOK-11): the lilac band with "Almost there." at the left and the card with the
+  // form or the answer's state at the right.
+  const card = (
+    <>
+      <div className="flex flex-col gap-2">
+        <h2 className="m-0 type-title text-ink-heading">{t('heading')}</h2>
+        <p className="m-0 type-body text-ink-muted">{t('intro')}</p>
+      </div>
+      <ParentConsentCardBody />
+    </>
+  );
   return (
-    <PageContainer className="tmc-rise flex justify-center pt-12 pb-6">
+    <>
       <title>{t('documentTitle')}</title>
-      <section
-        aria-labelledby="parent-consent-heading"
-        className="flex w-full max-w-[640px] flex-col gap-4 rounded-card border border-border bg-surface p-4 lg:p-8 shadow-card"
-      >
-        <div className="flex flex-col gap-2">
-          <Eyebrow>{t('eyebrow')}</Eyebrow>
-          <h1
-            id="parent-consent-heading"
-            className="m-0 font-heading type-title font-bold text-ink-heading"
-          >
-            {t('heading')}
-          </h1>
-          <p className="m-0 text-ink-muted">{t('intro')}</p>
-        </div>
-        <ParentConsentCardBody />
-      </section>
-    </PageContainer>
+      <JoinBand
+        intro={<JoinBandTitle lines={[t('band.title1'), t('band.title2')]} lead={t('band.lead')} />}
+        card={card}
+        cardLabel={t('heading')}
+      />
+    </>
   );
 }

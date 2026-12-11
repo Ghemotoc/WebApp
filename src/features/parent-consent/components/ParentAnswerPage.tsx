@@ -16,9 +16,10 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
+import { JoinBand } from '@/components/ui/JoinBand';
+import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
 import { Notice } from '@/components/ui/Notice';
-import { PageContainer } from '@/components/ui/PageContainer';
+import { brand } from '@/config/brand';
 
 import type { ConsentRequestDetails } from '../api/parentConsent';
 import { useConsentRequest } from '../hooks/useConsentRequest';
@@ -56,23 +57,26 @@ function useRequestLanguage(request: ConsentRequestDetails | null | undefined) {
  */
 function AnswerCard({ heading, children }: { heading: string; children: ReactNode }) {
   const { t } = useParentConsentTranslation();
-  return (
-    <section
-      aria-labelledby="parent-answer-heading"
-      className="flex w-full max-w-[720px] flex-col gap-4 rounded-card border border-border bg-surface p-4 lg:p-8 shadow-card"
-    >
-      <div className="flex flex-col gap-2">
-        <Eyebrow>{t('parent.eyebrow')}</Eyebrow>
-        <h1
-          id="parent-answer-heading"
-          className="m-0 font-heading type-title font-bold text-ink-heading"
-        >
-          {heading}
-        </h1>
-      </div>
+  // Board H12 (NEWLOOK-11): the lilac band, "A yes from a parent." at the left and the card at
+  // the right. Only one state's card shows at a time, so each draws the whole band.
+  const card = (
+    <>
+      <h2 className="m-0 type-title text-ink-heading">{heading}</h2>
       {children}
       <ContactLine />
-    </section>
+    </>
+  );
+  return (
+    <JoinBand
+      intro={
+        <JoinBandTitle
+          lines={[t('parent.band.title1'), t('parent.band.title2')]}
+          lead={t('parent.band.lead', { productName: brand.productName })}
+        />
+      }
+      card={card}
+      cardLabel={heading}
+    />
   );
 }
 
@@ -183,9 +187,9 @@ export function ParentAnswerPage() {
   const state = useConsentRequest(token);
   useRequestLanguage(state.request);
   return (
-    <PageContainer className="tmc-rise flex justify-center pt-12 pb-6">
+    <>
       <title>{t('parent.documentTitle')}</title>
       <ParentAnswerBody state={state} />
-    </PageContainer>
+    </>
   );
 }

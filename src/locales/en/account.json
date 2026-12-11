@@ -222,6 +222,11 @@
       "unreachable": "We couldn’t reach the age check. Check your connection and try again."
     },
     "return": {
+      "band": {
+        "title1": "Back from",
+        "title2": "the check.",
+        "lead": "The result arrives here in a few seconds. Reading stays open while the last steps finish."
+      },
       "documentTitle": "Age check",
       "checkingHeading": "Checking age",
       "checkingBody": "We’re waiting for the result from Yoti. This can take a moment. Keep this page open.",
