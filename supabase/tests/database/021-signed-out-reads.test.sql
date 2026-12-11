@@ -269,6 +269,8 @@ select results_eq(
        ('safety_contact_gaps', 0::bigint),
        ('safety_contacts', (select count(*) from public.safety_contacts)),
        ('sanctions', 0::bigint),
+       -- The words stories use, for "Did you mean": staff only (SEARCH-2a).
+       ('search_words', 0::bigint),
        ('settings', (select count(*) from public.settings where is_public)),
        ('sign_in_failures', 0::bigint),
        -- Scrambled sign-up IPs: moderation staff only (ADMIN-2f2).
@@ -323,6 +325,8 @@ select results_eq(
        ('story_scores', 0::bigint),
        -- Stored search rows: staff only, visitors search through browse_stories() (QA-2a).
        ('story_search_documents', 0::bigint),
+       -- Each story's search words: staff only (SEARCH-2a).
+       ('story_search_words', 0::bigint),
        -- A writer's series and their books: the writer and moderators only; visitors read
        -- public_series() (PREMIUM-2a).
        ('story_series', 0::bigint),
