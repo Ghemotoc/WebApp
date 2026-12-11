@@ -4,8 +4,8 @@
  *
  * What it shows: "New thread" (the main button: homework and news go to the class as threads),
  * "Invite pupils" (quiet; opens the code and link in class settings) and "Class settings" with
- * the settings icon as a text button. "Class log" follows as a text button: the board has no
- * place for it, and the teacher reads the class's log there (S1-E8-07).
+ * the settings icon as a quiet button (NEWLOOK-10, board G08). "Class log" follows as a text
+ * button: the board has no place for it, and the teacher reads the class's log there (S1-E8-07).
  * Who shows it: ClassSpaceHeader, for the class's teacher. What it calls: nothing; each page and
  * the database check again (architecture 1.8.1).
  */
@@ -42,7 +42,7 @@ export function ClassTeacherActions({ space }: { space: Space }) {
           {t('classPage.invitePupils')}
         </Link>
       )}
-      <Link to={`${base}/settings`} className={buttonClassName({ variant: 'text' }, 'ml-3')}>
+      <Link to={`${base}/settings`} className={buttonClassName({ variant: 'secondary' })}>
         <ActionIcon name="settings" />
         {t('classPage.classSettings')}
       </Link>

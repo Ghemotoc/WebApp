@@ -3,9 +3,6 @@
     "pupilTitle_one": "{{count}} point to give this week",
     "pupilTitle_few": "{{count}} points to give this week",
     "pupilTitle_other": "{{count}} points to give this week",
-    "left_one": "{{left}} of {{count}} left",
-    "left_few": "{{left}} of {{count}} left",
-    "left_other": "{{left}} of {{count}} left",
     "teacherTitle": "Class points are on",
     "teacherBody": "Pupils give points to classmates’ chapters. Only the teacher sees the totals.",
     "openTable": "Open class points",
@@ -23,7 +20,10 @@
     "points_other": "{{count}} points",
     "move": "Move",
     "moveLabel": "Move the points given to {{title}}",
-    "moveNote": "Unspent points don’t carry over. Points given can be moved until Sunday at 23:59."
+    "moveNote": "Unspent points don’t carry over. Points given can be moved until Sunday at 23:59.",
+    "leftBig_one": "<big>{{left}} of {{count}}</big> left",
+    "leftBig_few": "<big>{{left}} of {{count}}</big> left",
+    "leftBig_other": "<big>{{left}} of {{count}}</big> left"
   },
   "settings": {
     "title": "Points from classmates and the teacher",
@@ -221,6 +221,7 @@
     "intro": "Totals for the class, never for one pupil here.",
     "given": "Class points given",
     "givenValue": "{{given}} of {{possible}}",
+    "givenBar": "{{given}} of {{possible}} class points given",
     "notes": "Notes from classmates",
     "chapters": "Chapters shared",
     "chaptersValue_one": "{{count}} since Monday",

@@ -51,10 +51,14 @@
     "total_one": "Total {{count}} point",
     "total_few": "Total {{count}} points",
     "total_other": "Total {{count}} points",
-    "outcomesLabel": "What {{label}} needs"
+    "outcomesLabel": "What {{label}} needs",
+    "pointsWord_one": "point",
+    "pointsWord_few": "points",
+    "pointsWord_other": "points"
   },
   "winner": {
     "eyebrow": "Winner",
+    "stateLine": "{{state}} · {{name}}",
     "noWinnerEyebrow": "Results",
     "noWinner": "Results are out. Every entrant is a Contestant.",
     "chapterLink": "{{chapter}}, in {{story}}",
