@@ -1,0 +1,57 @@
+{
+  "onboarding": {
+    "homeTips": {
+      "regionLabel": "Sfaturi pentru membrii noi",
+      "heading": "Nou aici? Trei lucruri bune de știut",
+      "hide": "Ascunde sfaturile",
+      "genres": {
+        "title": "Găsește următoarea poveste preferată",
+        "text": "La Citește există câte un raft pentru fiecare gen, de la romantic la mister. Urmărește unul și te așteaptă în Bibliotecă.",
+        "link": "Vezi genurile"
+      },
+      "comments": {
+        "title": "Decide cine are voie să comenteze",
+        "text": "Toată lumea, doar urmăritorii sau nimeni: alegi pentru fiecare poveste și poți opri comentariile noi oricând.",
+        "link": "Setări pentru comentarii"
+      },
+      "stats": {
+        "title": "Vezi cum te descoperă cititorii",
+        "text": "Statisticile poveștii numără citirile, comentariile și urmăritorii pentru fiecare capitol. Cifrele mici apar ca Mai puțin de 5, ca niciun cititor să nu iasă în evidență.",
+        "link": "Deschide statisticile"
+      }
+    },
+    "hints": {
+      "gotIt": "Am înțeles",
+      "read_genres": {
+        "title": "Alege un gen, găsește un raft.",
+        "text": "Fiecare gen are un raft, ca într-o librărie."
+      },
+      "story_comments": {
+        "title": "Cine poate comenta?",
+        "text": "Alegi pentru fiecare poveste și poți opri comentariile noi oricând ai nevoie de o pauză."
+      },
+      "story_stats": {
+        "title": "Orice poveste mare a pornit de la zero.",
+        "text": "La început, cifrele cresc încet. Sub 5 apare Mai puțin de 5, ca nimeni să nu afle cine a citit."
+      },
+      "editor_drafts": {
+        "title": "Scrie liniștit. Nimic nu e public încă.",
+        "text": "Ciorna se salvează pe măsură ce scrii. Cititorii văd capitolul doar după Publică sau la ora programată."
+      },
+      "comment_box": {
+        "title": "Comentariul pe care scriitorii nu-l uită.",
+        "text": "Spune ce a mers și unde te-a pierdut un rând. Blând și precis contează mai mult decât lung.",
+        "link": "Regulile comunității"
+      },
+      "profile_safety": {
+        "title": "Ceva nu pare în regulă? Două butoane te ajută.",
+        "text": "Raportează și Blochează sunt pe fiecare profil, poveste și comentariu."
+      },
+      "write_guides": {
+        "title": "Te-ai blocat la o scenă?",
+        "text": "Ghidurile de scriere merg de la blocajul scriitorului la punctul de vedere, fiecare cu un mic exercițiu.",
+        "link": "Ghiduri de scriere"
+      }
+    }
+  }
+}

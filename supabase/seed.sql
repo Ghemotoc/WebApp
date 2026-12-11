@@ -462,3 +462,10 @@ where not exists (select 1 from public.featured_picks where removed_at is null);
 -- ads behave for the day the flag goes off again. supabase/tests/database/470-ads-paused.test.sql
 -- switches it on inside its own transaction to prove the pause.
 update public.feature_flags set is_enabled = false where key = 'ads_paused';
+
+-- Tips for new members stay off locally and in CI (board A16): every seed persona was made on the
+-- day the database was reset, so with the switch on each one would see the Home box and the hints
+-- on pages the older end-to-end tests check word by word. The live switch is on (migration
+-- …101021); e2e/member-tips.spec.ts and supabase/tests/database/490-member-hints.test.sql switch it
+-- on for themselves.
+update public.feature_flags set is_enabled = false where key = 'member_tips';

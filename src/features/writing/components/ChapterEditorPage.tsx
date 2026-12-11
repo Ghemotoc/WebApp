@@ -43,6 +43,7 @@ import { chapterHeading, chapterUnitOf, type ChapterUnit } from '@/lib/chapter-k
 import { ChapterPlanPanel } from '@/features/atlas/components/ChapterPlanPanel';
 import { ChapterWordsLine } from '@/features/atlas/components/ChapterWordsLine';
 import { useOnlineStatus } from '@/features/offline/hooks/useOnlineStatus';
+import { HintSlot } from '@/features/tips/components/HintSlot';
 
 import type { MyChapter } from '../api/chapters';
 import type { MyStory } from '../api/stories';
@@ -428,12 +429,16 @@ function PaperColumn(props: {
   restoredNotice: string | null;
   /** The story's language, which the title and the text are written in (RTL-1). */
   language: string;
+  /** True once the chapter is published: the hint for new members has done its job (A16, H4). */
+  isPublished: boolean;
 }) {
   const { chapter, loaded } = props;
   // Under 1024 px the paper carries the heading, Kind and Layout itself (board D05, header A).
   const isWide = useIsWideEditor();
   return (
     <div className="flex min-w-0 flex-col gap-4">
+      {/* Board A16, H4: the hint for new members under the top bar, until a chapter is out. */}
+      <HintSlot hintKey="editor_drafts" controlId="chapter-title" isDone={props.isPublished} />
       <AboveThePaper
         loaded={loaded}
         conflict={props.conflict}
@@ -739,6 +744,7 @@ function EditorColumns(props: EditorColumnsProps) {
           onOpenHistory={editorHistory.openHistory}
           restoredNotice={editorHistory.restoredNotice}
           language={props.language}
+          isPublished={props.publishing.state.status === 'published'}
         />
         <SideColumns side="right" {...sides} />
       </div>

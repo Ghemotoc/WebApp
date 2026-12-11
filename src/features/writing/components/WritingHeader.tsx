@@ -85,7 +85,9 @@ export function WritingHeader({
   const lead = showsDetails ? writingLead(t, storyCount, waiting, readers) : '';
   return (
     <header className="flex flex-col items-start gap-3">
-      <h1 className="m-0 type-display text-ink-heading">{t('yourWriting.heading')}</h1>
+      <h1 id="write-heading" className="m-0 type-display text-ink-heading">
+        {t('yourWriting.heading')}
+      </h1>
       {lead !== '' && <p className="m-0 type-lead text-ink">{lead}</p>}
       {showsDetails && <HeaderButtons draft={draft} />}
     </header>
