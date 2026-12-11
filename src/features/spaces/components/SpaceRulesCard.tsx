@@ -3,10 +3,12 @@
  * FORUMS-2, part a; S1-E8-06 criterion 1; the board's side card).
  * Board F08 of the website new look (NEWLOOK-9b): a box with a hairline edge (the kit's .lbox),
  * the subheading, the owner's rules as a numbered list, then one meta line: "Set by the owner."
- * and the community guidelines as a link.
+ * and the community guidelines as a link. On New thread in a space (board F09) a "See the space"
+ * link closes the box (`footer`).
  * Who shows it: SpacePage and SpaceNewThreadPage. What it calls: nothing; the rules come with the
  * space.
  */
+import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 
 import type { Space } from '../api/spaces';
@@ -16,9 +18,10 @@ import { useSpacesTranslation } from '../registerSpacesTranslations';
  * Renders the section.
  *
  * @param props.space - the space
+ * @param props.footer - what closes the box, such as "See the space" (board F09); none by default
  * @returns the section with the owner's rules, or a note that there are none
  */
-export function SpaceRulesCard({ space }: { space: Space }) {
+export function SpaceRulesCard({ space, footer }: { space: Space; footer?: ReactNode }) {
   const { t } = useSpacesTranslation();
   return (
     <section
@@ -44,6 +47,7 @@ export function SpaceRulesCard({ space }: { space: Space }) {
           {t('rules.guidelines')}
         </Link>
       </p>
+      {footer}
     </section>
   );
 }

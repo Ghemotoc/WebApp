@@ -185,7 +185,8 @@
   "newThread": {
     "eyebrow": "New thread",
     "heading": "New thread",
-    "cannotPost": "You can’t post in this space yet. Go back to the space to join it."
+    "cannotPost": "You can’t post in this space yet. Go back to the space to join it.",
+    "seeSpace": "See the space"
   },
   "failures": {
     "signed_out": "Log in first.",

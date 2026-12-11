@@ -185,7 +185,8 @@
   "newThread": {
     "eyebrow": "Discuție nouă",
     "heading": "Discuție nouă",
-    "cannotPost": "Încă nu poți posta în acest spațiu. Întoarce-te la spațiu ca să intri în el."
+    "cannotPost": "Încă nu poți posta în acest spațiu. Întoarce-te la spațiu ca să intri în el.",
+    "seeSpace": "Vezi spațiul"
   },
   "failures": {
     "signed_out": "Intră mai întâi în cont.",
