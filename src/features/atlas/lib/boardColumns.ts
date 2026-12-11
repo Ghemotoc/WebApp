@@ -134,3 +134,62 @@ export function chaptersAfterMove(
   }
   return moved;
 }
+
+/** What the note over the board says about a move that waits for the writer (board E28). */
+export interface WaitingMoveSummary {
+  title: string;
+  /** True when readers can already read the moved chapter. */
+  isPublished: boolean;
+  /** The moved chapter's number now and after the move. */
+  fromNumber: number;
+  toNumber: number;
+  /** The act it goes to, or null for "No act"; equal to sameAct's act when it stays in its act. */
+  actId: string | null;
+  isSameAct: boolean;
+  /** The other chapters whose numbers change: their numbers now, and in the same order after. */
+  othersFrom: number[];
+  othersTo: number[];
+}
+
+/**
+ * Works out what a waiting move does to the chapter numbers, for "Move a published chapter?"
+ * ("Corina counts too is published as chapter 9. In Act 3 it becomes chapter 11, and chapters 10
+ * and 11 become 9 and 10.").
+ *
+ * @param chapters - the chapters in book order, as saved
+ * @param move - the moved chapter, its new act and every chapter's code in the new order
+ * @returns the summary, or null when the moved chapter has no number (a prologue or epilogue)
+ */
+export function waitingMoveSummary(
+  chapters: StorylineChapter[],
+  move: { chapterCode: string; actId: string | null; order: string[] },
+): WaitingMoveSummary | null {
+  // Step 1: the numbers before and after the move.
+  const moved = chapters.find((chapter) => chapter.code === move.chapterCode);
+  const before = chapterNumbers(chapters);
+  const after = chapterNumbers(chaptersAfterMove(chapters, move));
+  const fromNumber = before.get(move.chapterCode);
+  const toNumber = after.get(move.chapterCode);
+  if (moved === undefined || fromNumber === undefined || toNumber === undefined) return null;
+  // Step 2: every other numbered chapter whose number changes, in the order they are now.
+  const othersFrom: number[] = [];
+  const othersTo: number[] = [];
+  for (const chapter of chapters) {
+    const now = before.get(chapter.code);
+    const then = after.get(chapter.code);
+    if (chapter.code === move.chapterCode || now === undefined || then === undefined) continue;
+    if (now === then) continue;
+    othersFrom.push(now);
+    othersTo.push(then);
+  }
+  return {
+    title: moved.title,
+    isPublished: moved.status === 'published',
+    fromNumber,
+    toNumber,
+    actId: move.actId,
+    isSameAct: moved.actId === move.actId,
+    othersFrom,
+    othersTo,
+  };
+}

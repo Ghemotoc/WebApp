@@ -46,5 +46,7 @@ export function BoardCardMenu({ title, ...moves }: BoardCardMenuProps) {
     label: t(`storyline.board.moves.${item.key}`),
     onSelect: item.onMove,
   }));
-  return <RowMoreMenu label={t('storyline.board.moves.group', { title })} items={items} />;
+  return (
+    <RowMoreMenu label={t('storyline.board.moves.group', { title })} items={items} isCompact />
+  );
 }

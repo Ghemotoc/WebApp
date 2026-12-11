@@ -167,7 +167,15 @@ test.describe('one story in several languages (TRANSLATE-1b)', () => {
       );
       expect(Math.abs(top - 140)).toBeLessThan(8);
     }).toPass();
-    await page.getByRole('button', { name: 'Read in: English' }).click();
+    // The switch and the list are opened from the keyboard, not with a click: a click lets
+    // Playwright scroll the control into view first, and for a control in the sticky chapter bar
+    // that scroll goes to where the bar sits in the page's flow, up near the top. The reader then
+    // lost the paragraph before the switch even opened (Mac debug run, 11 Dec 2026: paragraph 8
+    // was first on screen, and at the first pointerdown paragraph 4 was). Focusing without a
+    // scroll and pressing Enter leaves the reader where they are, as a real click would.
+    const readInButton = page.getByRole('button', { name: 'Read in: English' });
+    await readInButton.evaluate((button) => (button as HTMLElement).focus({ preventScroll: true }));
+    await page.keyboard.press('Enter');
     // Board B07: one row per language, the one on screen ticked, its note on a second line; the
     // list says the chapter stays the same.
     const list = page.getByRole('navigation', { name: 'Read in' });
@@ -195,7 +203,11 @@ test.describe('one story in several languages (TRANSLATE-1b)', () => {
       }
       requestAnimationFrame(knockOnceRomanianIsDrawn);
     }, `/s/${slug}/langro02`);
-    await list.getByRole('link', { name: /Română/ }).click();
+    // Opened from the keyboard for the same reason as the switch above.
+    await list
+      .getByRole('link', { name: /Română/ })
+      .evaluate((link) => (link as HTMLElement).focus({ preventScroll: true }));
+    await page.keyboard.press('Enter');
     await expect(page).toHaveURL(`/s/${slug}/langro02`);
     await expect(page.getByRole('heading', { level: 1, name: 'Capitolul 2' })).toBeVisible();
     await expect(page.locator('.tmc-chapter-text')).toHaveAttribute('lang', 'ro');

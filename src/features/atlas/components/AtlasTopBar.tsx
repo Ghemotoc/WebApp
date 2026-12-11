@@ -8,8 +8,9 @@
  * story) and Write (the same story's chapters, so "Story Atlas" and "Write" sit side by side,
  * S1-E17 notes). The story picker moved to the left column (AtlasFrame), and New character and
  * Add a relationship moved to the pages that make them: Characters' and Relationships' own main
- * buttons, and At a glance's "First steps" card (boards E21, E22, E25). The search page has its
- * own wide bar, so the bar's field stays out there. New story lives on /plan (board E20).
+ * buttons, and At a glance's "First steps" card (boards E21, E22, E25). On the search page the
+ * field holds the query, the page's only search field (board E34). New story lives on /plan
+ * (board E20).
  * Who uses it: AtlasFrame. What it calls: useMyStories (the title in the breadcrumb), Breadcrumb,
  * AtlasSearchBox and AtlasDownloadButton.
  */
@@ -24,7 +25,6 @@ import { useAtlasTranslation } from '../registerAtlasTranslations';
 
 import { AtlasDownloadButton } from './AtlasDownloadButton';
 import { AtlasSearchBox } from './AtlasSearchBox';
-import type { AtlasSection } from './AtlasSectionNav';
 
 /** The quiet buttons' look (the kit's .btn-quiet). */
 const quietButton = buttonClassName({ variant: 'secondary' });
@@ -34,26 +34,16 @@ const quietButton = buttonClassName({ variant: 'secondary' });
  *
  * @param props.slug - the story open now
  * @param props.writeAddress - where "Write" goes: the latest chapter, or the chapter list
- * @param props.section - the Story Atlas section open now, or null on the search page
  * @returns the breadcrumb, the search field and the three buttons
  */
-export function AtlasTopBar({
-  slug,
-  writeAddress,
-  section,
-}: {
-  slug: string;
-  writeAddress: string;
-  section: AtlasSection | null;
-}) {
+export function AtlasTopBar({ slug, writeAddress }: { slug: string; writeAddress: string }) {
   const { t } = useAtlasTranslation();
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-3 px-4 pt-5 min-[640px]:px-6 min-[1024px]:px-8">
       <div className="min-w-0 flex-1 basis-64">
         <AtlasBreadcrumb slug={slug} />
       </div>
-      {/* The search page has its own wide bar, so the bar's field stays out there. */}
-      {section !== null && <AtlasSearchBox slug={slug} />}
+      <AtlasSearchBox slug={slug} />
       <div className="flex flex-wrap items-center gap-3">
         <AtlasDownloadButton storySlug={slug} />
         <Link to={`/s/${slug}`} className={quietButton}>

@@ -22,3 +22,14 @@ export function useSectionName(slug: string): (section: AtlasSection) => string 
   const counts = useAtlasSectionCounts(slug);
   return (section) => t(sectionNameKey(section, counts?.categorySlug));
 }
+
+/**
+ * Says whether the story open now is a book of poems, whose acts are called parts (board E38).
+ *
+ * @param slug - the story's address
+ * @returns true for a book of poems; false for any other category, or while the category loads
+ */
+export function useIsPoetryBook(slug: string): boolean {
+  const counts = useAtlasSectionCounts(slug);
+  return counts?.categorySlug === 'poetry';
+}

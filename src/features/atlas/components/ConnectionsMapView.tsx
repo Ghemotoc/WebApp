@@ -5,11 +5,12 @@
  * Top to bottom, as the board draws it: "Show categories", the map and its key ("Category colours"
  * under it, where the writer picks each category's colour, saved on the story), then
  * "Relationships" with the count and every relationship in words (each with Delete, which offers
- * "Removed. Undo" for 8 seconds, "Keep private" and "Readers see it from", story 6.14), then
- * "Add a relationship" with the form side by side (the page's one main button). The category switches filter the map and the list
- * together. The hint above the form shows for the first three visits, then folds away.
+ * "Removed. Undo" for 8 seconds, "Keep private" and "Readers see it from", story 6.14). The
+ * category switches filter the map and the list together. "Add a relationship" is the page's
+ * heading button, which opens a dialog (boards E24 and E25, NEWLOOK-8b); the form no longer sits
+ * at the foot of the map.
  * Who uses it: ConnectionsPage. What it calls: RelationshipMap, RelationshipList,
- * ItemVisibilityControls, AddRelationshipForm, useRelationshipChangers and useRelationshipColour.
+ * ItemVisibilityControls, useRelationshipChangers and useRelationshipColour.
  */
 import { useState } from 'react';
 
@@ -17,11 +18,9 @@ import type { StoryCast } from '../api/characters';
 import { useRelationshipChangers } from '../hooks/useRelationshipChangers';
 import { useRelationshipColour } from '../hooks/useRelationshipColour';
 import type { RelationshipWords } from '../hooks/useRelationshipWords';
-import { countAtlasVisit, showsAddHints } from '../lib/addHintVisits';
 import { categoryOf, type RelationshipCategory } from '../lib/relationshipCategories';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
-import { AddRelationshipForm } from './AddRelationshipForm';
 import { ItemVisibilityControls } from './ItemVisibilityControls';
 import { RelationshipList } from './RelationshipList';
 import { RelationshipMap } from './RelationshipMap';
@@ -80,37 +79,8 @@ function RelationshipsSection({
   );
 }
 
-/** "Add a relationship": the form at the foot of the page, its pickers side by side. */
-function AddRelationshipSection({ slug, cast }: { slug: string; cast: StoryCast }) {
-  const { t } = useAtlasTranslation();
-  const { relate } = useRelationshipChangers(slug);
-  // The hint shows for the first three visits to Story Atlas on this device (story 6.6).
-  const [visits] = useState(countAtlasVisit);
-  return (
-    <section
-      id="atlas-add-relationship"
-      aria-labelledby="atlas-add-relationship-heading"
-      className="flex min-w-0 flex-col gap-4 border-t border-hairline pt-6"
-    >
-      <h2
-        id="atlas-add-relationship-heading"
-        className="m-0 font-heading type-heading font-bold text-ink-heading"
-      >
-        {t('connections.add.heading')}
-      </h2>
-      <AddRelationshipForm
-        idPrefix="atlas-relationship"
-        cast={cast}
-        layout="row"
-        showsHint={showsAddHints(visits)}
-        onAdd={relate}
-      />
-    </section>
-  );
-}
-
 /**
- * Renders the map, the list and the form.
+ * Renders the map and the list.
  *
  * @returns the Map view
  */
@@ -134,7 +104,6 @@ export function ConnectionsMapView({ slug, cast, words, addressOf }: Connections
         words={words}
         hiddenCategories={hiddenCategories}
       />
-      <AddRelationshipSection slug={slug} cast={cast} />
     </div>
   );
 }

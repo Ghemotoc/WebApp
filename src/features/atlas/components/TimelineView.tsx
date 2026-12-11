@@ -2,11 +2,13 @@
  * TimelineView: the story's in-world timeline (story S1-E17-20; redrawn by user stories bundle 6,
  * story 6.10, board E29).
  *
- * Two columns from 1024 px (1.3 to 1): on the left the hint and one list of events and dated
- * chapters, earliest first by sort value, each row saying "Event" or "Chapter" in words; on the
- * right "Add an event" and "Chapters without a date". On a phone the columns stack.
- * Who uses it: StorylinePage. What it calls: lib/timeline.ts, TimelineEventItem,
- * TimelineChapterItem, AddEventForm and UndatedChapters.
+ * On the paper, one list of events and dated chapters, earliest first by sort value, each row
+ * saying "Event" or "Chapter" in words (TimelineView; its hint sits beside the view switch, as
+ * board E29 draws it). Beside the paper, in the Atlas's right-hand column, "Add an event" and the
+ * sky "Chapters without a date" box (TimelineSide, AtlasFrame's aside: from 1440 px a column of
+ * its own, under the paper below that).
+ * Who uses it: StorylinePage. What it calls: lib/timeline.ts, usePlanVisibility (the chapter an
+ * event waits for), TimelineEventItem, TimelineChapterItem, AddEventForm and UndatedChapters.
  */
 import type {
   NewStoryEvent,
@@ -16,6 +18,7 @@ import type {
   StorylineChapter,
   StoryEventChange,
 } from '../api/storyline';
+import { usePlanVisibility } from '../hooks/usePlanVisibility';
 import { timelineItems, undatedChapters } from '../lib/timeline';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
@@ -29,7 +32,6 @@ export interface TimelineViewProps {
   slug: string;
   storyline: Storyline;
   labelOf: (code: string) => string;
-  addEvent: (event: NewStoryEvent) => Promise<void>;
   saveEvent: (eventId: string, change: StoryEventChange) => Promise<void>;
   /** Deletes an event and hands back the removed row. */
   removeEvent: (eventId: string) => Promise<RemovedStoryEvent>;
@@ -52,11 +54,35 @@ function useTellerOf(storyline: Storyline) {
   };
 }
 
+/**
+ * The chapter number each event waits for ("Readers see it from"), from the plan's switches.
+ *
+ * @returns a lookup from an event's id to the chapter number, or null when it waits for none
+ */
+function useLearnedIn(slug: string) {
+  const { visibility } = usePlanVisibility(slug);
+  return (eventId: string): number | null => {
+    const chapterCode = visibility?.items[eventId]?.showFrom ?? null;
+    if (chapterCode === null) return null;
+    const chapter = visibility?.chapters.find((candidate) => candidate.code === chapterCode);
+    return chapter?.position ?? null;
+  };
+}
+
 /** One event's row, with Undo putting it back exactly as it was (the server keeps the row). */
-function EventRow({ event, props }: { event: StoryEvent; props: TimelineViewProps }) {
+function EventRow({
+  event,
+  learnedIn,
+  props,
+}: {
+  event: StoryEvent;
+  learnedIn: number | null;
+  props: TimelineViewProps;
+}) {
   return (
     <TimelineEventItem
       event={event}
+      learnedIn={learnedIn}
       save={async (change) => props.saveEvent(event.id, change)}
       remove={async () => props.removeEvent(event.id)}
       putBack={props.putBackEvent}
@@ -65,15 +91,19 @@ function EventRow({ event, props }: { event: StoryEvent; props: TimelineViewProp
   );
 }
 
-/** The hint and the sorted list (or a line saying it is empty). */
-function TimelineList(props: TimelineViewProps) {
+/**
+ * Renders the sorted list (or a line saying it is empty), at most 880 px wide like the board's.
+ *
+ * @returns the list
+ */
+export function TimelineView(props: TimelineViewProps) {
   const { t } = useAtlasTranslation();
   const { slug, storyline, labelOf } = props;
   const tellerOf = useTellerOf(storyline);
+  const learnedIn = useLearnedIn(slug);
   const items = timelineItems(storyline.chapters, storyline.events);
   return (
-    <div className="flex min-w-0 flex-col gap-3">
-      <p className="m-0 type-meta text-ink-muted">{t('storyline.timeline.hint')}</p>
+    <div className="flex max-w-220 min-w-0 flex-col gap-3">
       {items.length === 0 && (
         <p className="m-0 type-body text-ink-muted">{t('storyline.timeline.empty')}</p>
       )}
@@ -86,7 +116,12 @@ function TimelineList(props: TimelineViewProps) {
       >
         {items.map((item) =>
           item.type === 'event' ? (
-            <EventRow key={`event-${item.event.id}`} event={item.event} props={props} />
+            <EventRow
+              key={`event-${item.event.id}`}
+              event={item.event}
+              learnedIn={learnedIn(item.event.id)}
+              props={props}
+            />
           ) : (
             <TimelineChapterItem
               key={`chapter-${item.chapter.code}`}
@@ -102,26 +137,30 @@ function TimelineList(props: TimelineViewProps) {
   );
 }
 
+/** What the side column needs. */
+export interface TimelineSideProps {
+  slug: string;
+  storyline: Storyline;
+  labelOf: (code: string) => string;
+  addEvent: (event: NewStoryEvent) => Promise<void>;
+}
+
 /**
- * Renders the timeline.
+ * Renders "Add an event" and "Chapters without a date", for AtlasFrame's right-hand column.
  *
- * @returns the list on the left, and the form and the undated chapters on the right
+ * @returns the aside with the form and the sky box
  */
-export function TimelineView(props: TimelineViewProps) {
+export function TimelineSide({ slug, storyline, labelOf, addEvent }: TimelineSideProps) {
   const { t } = useAtlasTranslation();
-  const { slug, storyline, labelOf } = props;
   return (
-    <div className="grid min-w-0 items-start gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-      <TimelineList {...props} />
-      <aside aria-label={t('storyline.timeline.sideLabel')} className="flex min-w-0 flex-col gap-8">
-        <AddEventForm onAdd={props.addEvent} />
-        <UndatedChapters
-          slug={slug}
-          chapters={storyline.chapters}
-          undated={undatedChapters(storyline.chapters)}
-          labelOf={labelOf}
-        />
-      </aside>
-    </div>
+    <aside aria-label={t('storyline.timeline.sideLabel')} className="flex min-w-0 flex-col gap-4">
+      <AddEventForm onAdd={addEvent} />
+      <UndatedChapters
+        slug={slug}
+        chapters={storyline.chapters}
+        undated={undatedChapters(storyline.chapters)}
+        labelOf={labelOf}
+      />
+    </aside>
   );
 }

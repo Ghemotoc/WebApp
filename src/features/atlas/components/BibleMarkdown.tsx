@@ -84,24 +84,39 @@ function linkComponent(slug: string, index: LinkIndex | null): Components['a'] {
 }
 
 /**
+ * Picks the text's type: the readers' page (E36), the writer's page (E27) or the body size.
+ *
+ * @returns the classes for the text's box
+ */
+function textStyleOf(readsLikePage: boolean, isReaderPage: boolean): string {
+  if (isReaderPage) return 'type-lead font-story';
+  if (readsLikePage) return 'type-long font-story';
+  return 'type-body leading-[1.6]';
+}
+
+/**
  * Renders the text.
  *
  * @param props.text - the entry's text as stored
  * @param props.readsLikePage - true on the writer's entry page (story 6.8, board E27: Literata at
  *   17/28, as a page of the story); left out, the text keeps the body size
+ * @param props.isReaderPage - true on the readers' entry page (board E36: Literata at 18/30 with
+ *   14 px between paragraphs, the size readers meet in the story itself)
  * @returns the text as HTML
  */
 export function BibleMarkdown({
   text,
   readsLikePage = false,
+  isReaderPage = false,
 }: {
   text: string;
   readsLikePage?: boolean;
+  isReaderPage?: boolean;
 }) {
   // The links resolve against the open story's names (S1-E17-31), or on a readers' page
   // against its public items only (S1-E17-32).
   const { slug, index, isLoaded } = useCrossLinks();
-  const textStyle = readsLikePage ? 'type-long font-story' : 'type-body leading-[1.6]';
+  const textStyle = textStyleOf(readsLikePage, isReaderPage);
   return (
     <div className={`flex flex-col gap-3 break-words text-ink ${textStyle}`}>
       <SafeMarkdown

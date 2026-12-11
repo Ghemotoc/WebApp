@@ -2,8 +2,9 @@
  * PublicSheetSection: one part of a character's sheet that the writer opened to readers (user
  * stories bundle 6, story 6.18, board E37).
  *
- * Basics is a grid of short facts (label over value, four across on wide screens), with the
- * writer's own opened fields and the first appearance after them. A part of longer text (Look and
+ * Basics is a list of short facts, each a row with its label at the left and its value beside it
+ * between hairlines (board E37, NEWLOOK-8b), with the writer's own opened fields and the first
+ * appearance after them. A part of longer text (Look and
  * voice, Inside, In the story) reads as paragraphs: one field alone is just its words, as the
  * board draws it; two or more each get their label above. Pronouns sit in the page's head, so
  * Basics leaves them out. Who uses it: PublicCharacter. What it calls: sheetGroups.
@@ -42,11 +43,10 @@ function useGroupFacts(group: SheetGroup, character: StoryCharacter): SheetFact[
     }));
 }
 
-/** One fact: its label over its value; in the Basics grid, with a hairline above (board E37). */
-function FactItem({ fact, isRuled = false }: { fact: SheetFact; isRuled?: boolean }) {
-  const ruleClasses = isRuled ? 'border-t border-hairline py-3' : '';
+/** One fact in a longer part: its label over its value. */
+function FactItem({ fact }: { fact: SheetFact }) {
   return (
-    <div className={`flex min-w-0 flex-col gap-1 ${ruleClasses}`}>
+    <div className="flex min-w-0 flex-col gap-1">
       <dt className="type-meta text-ink-muted">{fact.label}</dt>
       <dd className="m-0 type-body wrap-anywhere whitespace-pre-line text-ink-heading">
         {fact.value}
@@ -55,12 +55,21 @@ function FactItem({ fact, isRuled = false }: { fact: SheetFact; isRuled?: boolea
   );
 }
 
-/** Basics: short facts in a grid, label over value. */
-function FactGrid({ facts }: { facts: SheetFact[] }) {
+/**
+ * Basics: one row a fact, the label in a 180 px column and the value beside it, a hairline
+ * between rows (kit .kvl, board E37); on a phone the value drops under its label.
+ */
+function FactRows({ facts }: { facts: SheetFact[] }) {
   return (
-    <dl className="m-0 grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+    <dl className="m-0 flex flex-col">
       {facts.map((fact) => (
-        <FactItem key={fact.key} fact={fact} isRuled />
+        <div
+          key={fact.key}
+          className="grid min-w-0 grid-cols-1 gap-x-4 gap-y-1 border-b border-hairline py-2 last:border-b-0 sm:grid-cols-[180px_minmax(0,1fr)]"
+        >
+          <dt className="type-label font-semibold text-ink-heading">{fact.label}</dt>
+          <dd className="m-0 type-body wrap-anywhere whitespace-pre-line text-ink">{fact.value}</dd>
+        </div>
       ))}
     </dl>
   );
@@ -95,11 +104,14 @@ export function PublicSheetSection({ group, character, extraFacts = [] }: Public
   if (facts.length === 0) return null;
   const headingId = `atlas-public-sheet-${group}`;
   return (
-    <section aria-labelledby={headingId} className="flex min-w-0 flex-col gap-4">
-      <h3 id={headingId} className="m-0 font-heading type-subheading font-bold text-ink-heading">
+    <section aria-labelledby={headingId} className="flex min-w-0 flex-col gap-3">
+      <h3
+        id={headingId}
+        className="m-0 font-heading type-subheading font-semibold text-ink-heading"
+      >
         {t(`characters.groups.${group}`)}
       </h3>
-      {group === 'basics' ? <FactGrid facts={facts} /> : <FactParagraphs facts={facts} />}
+      {group === 'basics' ? <FactRows facts={facts} /> : <FactParagraphs facts={facts} />}
     </section>
   );
 }

@@ -100,25 +100,31 @@ test.describe('Story Atlas search, cross-links and "Mentioned in" (S1-E17-30, 31
     await expect(page.getByRole('searchbox', { name: 'Search this story' })).toBeVisible();
     await search(page, 'far');
     await expect(page).toHaveURL(new RegExp(`/plan/s/${slug}/search\\?q=far$`));
+    // Each group's name with its count beside it (board E34, NEWLOOK-8b).
     await expect(page.locator('h2[id^="atlas-search-"]')).toHaveText([
-      'Characters (1)',
-      'Story world entries (1)',
-      'Questions and ideas (1)',
-      'Marketing notes (1)',
+      'Characters 1',
+      'Story world entries 1',
+      'Questions and ideas 1',
+      'Marketing notes 1',
     ]);
     // The count line is the page's live region, announced when results arrive (story 6.15).
     const statusLine = page.getByTestId('atlas-search-status');
     await expect(statusLine).toHaveAttribute('role', 'status');
     await expect(statusLine).toHaveText('4 results for “far”');
-    const marketing = page.getByRole('region', { name: 'Marketing notes (1)' });
+    const marketing = page.getByRole('region', { name: 'Marketing notes 1' });
     await expect(marketing.getByRole('link', { name: 'Back-cover blurb' })).toBeVisible();
     await expect(marketing.locator('mark')).toHaveText('far');
-    // The search page has one search field, the wide bar, with its own "Search" button.
+    // The search page has one search field, the top bar's, holding the query (board E34).
     await expect(page.getByRole('searchbox', { name: 'Search this story' })).toHaveCount(1);
+    await expect(page.getByRole('searchbox', { name: 'Search this story' })).toHaveValue('far');
+    // "Search in" narrows the results by part, every part ticked to start.
+    const parts = page.getByRole('group', { name: 'Parts of the plan' });
+    await parts.getByRole('checkbox', { name: 'Marketing' }).uncheck();
+    await expect(page.getByRole('region', { name: 'Marketing notes 1' })).toHaveCount(0);
+    await expect(statusLine).toHaveText('3 results for “far”');
     // Accents don't matter, and the manuscript is searched.
-    await page.getByRole('searchbox', { name: 'Search this story' }).fill('stefan');
-    await page.getByRole('button', { name: 'Search', exact: true }).click();
-    const chapters = page.getByRole('region', { name: 'Chapters (1)' });
+    await search(page, 'stefan');
+    const chapters = page.getByRole('region', { name: 'Chapters 1' });
     await expect(chapters.locator('mark')).toHaveText('Ștefan');
     await expect(chapters.locator('mark')).toHaveCSS('font-weight', '600');
     // A chapter shows with its number, and the snippet doesn't repeat its title (board E34).
@@ -133,7 +139,7 @@ test.describe('Story Atlas search, cross-links and "Mentioned in" (S1-E17-30, 31
   }) => {
     const page = await openAs(browser, 'adult_writer', `/plan/s/${slug}/search?q=stins`);
     await page
-      .getByRole('region', { name: 'Questions and ideas (1)' })
+      .getByRole('region', { name: 'Questions and ideas 1' })
       .getByRole('link', { name: 'Cine a stins farul?' })
       .click();
     await expect(page.getByRole('radio', { name: 'Both (1)' })).toBeChecked();
@@ -149,8 +155,7 @@ test.describe('Story Atlas search, cross-links and "Mentioned in" (S1-E17-30, 31
       'Type at least 2 letters to search.',
     );
     // An empty bar still searches, and says how much to type (design books item 9).
-    await page.getByRole('searchbox', { name: 'Search this story' }).fill('');
-    await page.getByRole('button', { name: 'Search', exact: true }).click();
+    await search(page, '');
     await expect(page).toHaveURL(new RegExp(`/plan/s/${slug}/search\\?q=$`));
     await expect(page.getByTestId('atlas-search-status')).toHaveText(
       'Type at least 2 letters to search.',

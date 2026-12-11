@@ -1,12 +1,14 @@
 /**
- * SegmentedControl: a few choices side by side in a recessed track, with a white "water bubble"
- * that slides to the picked one (bundle G3 COMPONENTS; handoff "Segmented control": nav, genre
- * bars, font picker, view switches, rating picker; motion "Water bubble", 280 ms ease-out).
+ * SegmentedControl: a few choices side by side on a white track with the control edge, the picked
+ * one filled Revolver (violet at night) with white words, the fill sliding to it (bundle G3
+ * COMPONENTS; handoff "Segmented control": nav, genre bars, font picker, view switches, rating
+ * picker; motion 280 ms ease-out; drawn as the new look's kit .seg since NEWLOOK-8b).
  *
  * It is a radio group (handoff accessibility rules): each segment is a real radio button, hidden,
  * inside a visible label, so arrow keys move between segments, Space picks, and a screen reader
- * hears the group's name and "2 of 3". The picked segment sits on the bubble in bold, so the
- * choice shows by shape and weight, not colour alone (WCAG 1.4.1). Every segment is 44 px tall.
+ * hears the group's name and "2 of 3". The picked segment sits on a filled box, so the choice
+ * shows by shape, not colour alone (WCAG 1.4.1). Every segment is 36 px tall in Inter 600 13/18,
+ * like a chip (boards E25 and E28).
  * On a narrow screen the segments share the width in equal columns and may wrap their words; the
  * bubble follows the picked segment wherever it is. Reduce motion makes the slide instant
  * (index.css). The bubble is measured from the picked label, again whenever the control resizes.
@@ -97,7 +99,7 @@ const bubbleClass = 'segmented-bubble absolute rounded-field';
 function trackLayoutClass(isFullWidth: boolean, hasFixedColumns: boolean): string {
   if (hasFixedColumns) return 'inline-grid self-start';
   if (isFullWidth) return 'grid';
-  return 'grid sm:inline-flex sm:self-start sm:rounded-field';
+  return 'grid sm:inline-flex sm:self-start';
 }
 
 /**
@@ -139,7 +141,7 @@ export function SegmentedControl<Value extends string>({
         style={gridColumns}
         className={cn(
           // overflow-visible: the track never scrolls or shows a scrollbar (canvas v38; CALM-1b).
-          'segmented-track relative gap-1 overflow-visible rounded-card p-1',
+          'segmented-track relative gap-1 overflow-visible rounded-field p-1',
           trackLayoutClass(isFullWidth, hasFixedColumns),
         )}
       >
@@ -154,9 +156,11 @@ export function SegmentedControl<Value extends string>({
               {...languageAttributes(option.lang)}
               data-segment
               className={cn(
-                'relative z-[1] inline-flex min-h-11 cursor-pointer items-center justify-center rounded-field px-2 text-center type-body leading-tight text-ink sm:px-4',
+                'relative z-[1] inline-flex min-h-9 cursor-pointer items-center justify-center rounded-field px-3 text-center type-meta font-semibold',
                 'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-(--focus-ring)',
-                isPicked ? 'font-semibold' : 'font-normal',
+                // The picked segment sits on the Revolver fill (violet at night) in white; the
+                // others are ink on the white track (the kit's .seg; NEWLOOK-8b).
+                isPicked ? 'text-(--quiet-pressed-text)' : 'text-ink-heading',
               )}
             >
               <input

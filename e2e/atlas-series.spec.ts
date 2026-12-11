@@ -80,7 +80,11 @@ test.describe('A writer’s series (PREMIUM-2a)', () => {
     const page = await openAs(browser, 'adult_writer', '/plan');
     await page.getByRole('button', { name: 'Make a series' }).click();
     const dialog = page.getByRole('dialog', { name: 'Make a series' });
-    await expect(dialog.getByText('2 plans already call this series “Salt Mine”.')).toBeVisible();
+    await expect(
+      dialog.getByText(
+        'Two plans already call this series “Salt Mine”. Both books are ticked below.',
+      ),
+    ).toBeVisible();
     await expect(dialog.getByRole('checkbox', { name: 'Corul din mină' })).toBeChecked();
     await expect(dialog.getByRole('checkbox', { name: 'Lacul de sub Turda' })).toBeChecked();
     await dialog.getByLabel('Name of the series').fill('Cărțile minei e2e');

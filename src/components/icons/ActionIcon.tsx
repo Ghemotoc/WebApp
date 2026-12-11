@@ -23,7 +23,8 @@
  * lists (books, PREMIUM-2b, board E42); and the missing parts of a classic (missing, boards B21
  * and B22); and the story lists' "Filter and sort" (filter, NEWLOOK-4b); and the chapter editor's
  * History and "Copy its text" (history, copy, board D20, NEWLOOK-7b); and Story Atlas's "Make a
- * series" and the "Free while we test" note (folder, gift, board E20, NEWLOOK-8a).
+ * series" and the "Free while we test" note (folder, gift, board E20, NEWLOOK-8a); and the premium
+ * note (gem, board E44, NEWLOOK-8b).
  */
 import type { SVGProps } from 'react';
 
@@ -141,6 +142,14 @@ const drawings = {
     <>
       <path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" />
       <path d="M5 17a3 3 0 0 1 3-3h10" />
+    </>
+  ),
+  // An open book, two pages from the spine: the story world on "What readers see" (NEWLOOK-8b,
+  // board E33).
+  openBook: (
+    <>
+      <path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z" />
+      <path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z" />
     </>
   ),
   // Books on a shelf, two upright and one leaning: "From the series" on Story Atlas lists
@@ -469,6 +478,8 @@ const drawings = {
       <path d="M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0" />
     </>
   ),
+  // Gem: the premium note, once premium closes (NEWLOOK-8b, board E44).
+  gem: <path d="M6 3h12l4 6-10 12L2 9zM2 9h20M10 3 8 9l4 12 4-12-2-6" />,
 } as const;
 
 /** The icons there are. */

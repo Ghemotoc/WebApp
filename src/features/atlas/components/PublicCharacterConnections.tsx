@@ -2,14 +2,12 @@
  * PublicCharacterConnections: how one character is connected to the others readers can see
  * (user stories bundle 6, story 6.18, board E37).
  *
- * Rows between hairlines: the relationship in words as a link to the other character's page,
- * and its category under it ("Family", "Allies"). The plan only carries relationships between
+ * Rows between hairlines (kit .rels, board E37): the relationship in words as a link to the other
+ * character's page, and its category in bold at the row's end ("Family", "Allies"). The plan only carries relationships between
  * characters readers can see, so every row's other character has a page. Who uses it:
- * PublicCharacter. What it calls: MetaLine, useRelationshipWords and categoryOf.
+ * PublicCharacter. What it calls: useRelationshipWords, categoryOf and PlanGuardPill.
  */
 import { Link } from 'react-router';
-
-import { MetaLine } from '@/components/ui/MetaLine';
 
 import type { PublicPlan } from '../api/publicPlan';
 import { useRelationshipWords } from '../hooks/useRelationshipWords';
@@ -45,10 +43,10 @@ export function PublicCharacterConnections({
   if (own.length === 0) return null;
   // Step 2: one row each, the sentence told from this character's side where it can be.
   return (
-    <section aria-labelledby="atlas-public-links-heading" className="flex min-w-0 flex-col gap-4">
+    <section aria-labelledby="atlas-public-links-heading" className="flex min-w-0 flex-col gap-3">
       <h3
         id="atlas-public-links-heading"
-        className="m-0 font-heading type-subheading font-bold text-ink-heading"
+        className="m-0 font-heading type-subheading font-semibold text-ink-heading"
       >
         {t('publicPlan.character.connections')}
       </h3>
@@ -59,25 +57,20 @@ export function PublicCharacterConnections({
           return (
             <li
               key={relationship.id}
-              className="flex min-w-0 flex-col gap-1 border-t border-hairline py-3"
+              className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 border-t border-hairline py-2 first:border-t-0"
             >
               <Link
                 to={`${base}/characters/${otherId}`}
-                className="self-start type-label font-semibold wrap-anywhere text-ink-heading no-underline hover:underline"
+                className="min-w-0 flex-1 type-body wrap-anywhere text-ink no-underline hover:underline"
               >
                 {words.sentence(relationship, characterId)}
               </Link>
-              <MetaLine
-                facts={[
-                  {
-                    text: t(`connections.categories.${categoryOf(relationship.kind)}`),
-                    kind: 'state',
-                  },
-                ]}
-              />
-              <div className="self-start empty:hidden">
+              <div className="empty:hidden">
                 <PlanGuardPill guard={plan.itemGuards[relationship.id]} />
               </div>
+              <span className="type-meta font-semibold text-ink-heading">
+                {t(`connections.categories.${categoryOf(relationship.kind)}`)}
+              </span>
             </li>
           );
         })}

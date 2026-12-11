@@ -19245,6 +19245,7 @@ export type Database = {
       series_join_choices: { Args: { series_slug: string; story_slug: string }; Returns: Json };
       series_listed_book: { Args: { target_story_id: string }; Returns: boolean };
       series_shared_characters: { Args: { target_series_id: string }; Returns: Json };
+      series_shared_json: { Args: { target_series_id: string }; Returns: Json };
       series_slug_for: { Args: { name: string }; Returns: string };
       series_suggestions: { Args: Record<PropertyKey, never>; Returns: Json };
       set_adults_may_message: { Args: { allowed: boolean }; Returns: undefined };

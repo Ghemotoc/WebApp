@@ -6,7 +6,7 @@
  * editor). The top bar runs across it. Under it, from 1024 px, a 240 px left column holds the
  * story picker, "The plan" and its sections (and, on every page but At a glance, the yellow Words
  * card), and the page's own content sits on a white sheet of paper beside it, 32 px apart (the
- * kit's .ed.at and .atpaper). At a glance adds a 300 px right column from 1440 px (board E21);
+ * kit's .ed.at and .atpaper). At a glance (board E21) and the storyline's Timeline (board E29) add a 300 px right column from 1440 px;
  * between 1024 and 1440 px that column drops under the paper. Under 1024 px the sections are one
  * line that scrolls sideways above the paper. A signed-out visitor sees the content only (the page
  * says why), with no bar or menu.
@@ -40,7 +40,7 @@ export interface AtlasFrameProps {
   section: AtlasSection | null;
   /** False while nobody is signed in: then only the content shows. */
   showsChrome: boolean;
-  /** The right-hand column (At a glance only, board E21), or nothing. */
+  /** The right-hand column (At a glance, board E21, and the Timeline, board E29), or nothing. */
   aside?: ReactNode;
   /** The page's own content, drawn on the paper. */
   children: ReactNode;
@@ -70,7 +70,7 @@ export function AtlasFrame({
   const hasAside = aside !== undefined;
   return (
     <div className="tmc-rise min-h-dvh bg-editor-page pb-8">
-      <AtlasTopBar slug={slug} writeAddress={writeAddress} section={section} />
+      <AtlasTopBar slug={slug} writeAddress={writeAddress} />
       <div
         className={cn(
           'grid min-w-0 items-start gap-6 px-4 pt-5 min-[640px]:px-6 min-[1024px]:grid-cols-[240px_minmax(0,1fr)] min-[1024px]:gap-8 min-[1024px]:px-8',

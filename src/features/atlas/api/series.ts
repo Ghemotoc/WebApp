@@ -41,12 +41,36 @@ export interface SeriesAtlasBook extends SeriesBookLink {
   completionStatus: string;
   rating: string;
   chapterCount: number;
+  /**
+   * "8 series characters, 2 only in this book" (board E40): how many series characters the book
+   * uses and how many characters are its own. Counted by series_atlas() since the 8b database
+   * part (migration 20270205101019); a book without them shows no line.
+   */
+  seriesCharacterCount?: number;
+  ownCharacterCount?: number;
+}
+
+/** One shared area of a series: how many items, and the first few names (board E40). */
+export interface SeriesSharedArea {
+  count: number;
+  /** Up to three names to show after the count; empty for areas listed by count only. */
+  names: string[];
+}
+
+/** What a series shares across its books, for "Shared by the series" (board E40). */
+export interface SeriesShared {
+  characters: SeriesSharedArea;
+  relationships: SeriesSharedArea;
+  world: SeriesSharedArea;
+  ideas: SeriesSharedArea;
 }
 
 /** The series Atlas home, for its writer. */
 export interface SeriesAtlas {
   series: { id: string; slug: string; name: string; showsOnReaderPage: boolean };
   books: SeriesAtlasBook[];
+  /** What the series shares, from series_shared_json() (the 8b database part); none shows no card. */
+  shared?: SeriesShared;
 }
 
 /** One book on the reader's series page (board B20). */

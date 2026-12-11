@@ -20,6 +20,10 @@ describe('itemAddress', () => {
     expect(itemAddress('farul', item('chapter', 'c1'))).toBe('/write/s/farul/c/c1');
   });
 
+  it('opens a relationship on the Relationships page', () => {
+    expect(itemAddress('farul', item('relationship', 'l1'))).toBe('/plan/s/farul/connections');
+  });
+
   it('opens a scene in its chapter', () => {
     expect(itemAddress('farul', item('scene', 's1', 'c2'))).toBe('/write/s/farul/c/c2');
   });

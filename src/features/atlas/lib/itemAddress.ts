@@ -9,7 +9,7 @@
 
 /** The kinds of item search, links and mentions can point to. */
 export type AtlasItemKind =
-  'character' | 'entry' | 'chapter' | 'scene' | 'idea' | 'event' | 'marketing';
+  'character' | 'relationship' | 'entry' | 'chapter' | 'scene' | 'idea' | 'event' | 'marketing';
 
 /** One item, as the database names it. */
 export interface AtlasItemReference {
@@ -25,8 +25,8 @@ export interface AtlasItemReference {
  *
  * @param slug - the story's address
  * @param item - the item
- * @returns the address: a character's sheet, a bible entry, a chapter's (or a scene's chapter's)
- *   editor, the idea on the Ideas page with every note shown, the timeline, or the marketing
+ * @returns the address: a character's sheet, the Relationships page, a bible entry, a chapter's
+ *   (or a scene's chapter's) editor, the idea on the Ideas page with every note shown, the timeline, or the marketing
  *   field
  */
 export function itemAddress(slug: string, item: AtlasItemReference): string {
@@ -34,6 +34,9 @@ export function itemAddress(slug: string, item: AtlasItemReference): string {
   switch (item.kind) {
     case 'character':
       return `${plan}/characters/${item.ref}`;
+    case 'relationship':
+      // The Relationships page's map, with the list of relationships under it (NEWLOOK-8b).
+      return `${plan}/connections`;
     case 'entry':
       return `${plan}/world/${item.ref}`;
     case 'chapter':

@@ -37,6 +37,9 @@ export interface SheetProps {
   /** Beside the page at the right (the default), in the middle of the screen, or in the
    *  bottom-right corner (the "Report a bug" panel), from 600 px. */
   placement?: 'side' | 'centre' | 'corner';
+  /** Centre only: 640 px wide instead of 520, for a dialog holding a list with controls beside
+   *  each row (Make a series, board E39, kit .dlg.wide). */
+  isWide?: boolean;
   children: ReactNode;
 }
 
@@ -75,6 +78,7 @@ export function Sheet({
   title,
   subtitle,
   placement = 'side',
+  isWide = false,
   children,
 }: SheetProps) {
   const { t } = useTranslation();
@@ -93,7 +97,11 @@ export function Sheet({
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
-      className={cn(sharedClasses, placementClasses[placement])}
+      className={cn(
+        sharedClasses,
+        placementClasses[placement],
+        isWide && placement === 'centre' && 'min-[600px]:w-[640px]',
+      )}
       onClose={onClose}
     >
       <div className="flex flex-col gap-4 p-6">

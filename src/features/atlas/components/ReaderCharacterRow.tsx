@@ -1,20 +1,20 @@
 /**
- * ReaderCharacterRow: one character on "What readers can see" (story S1-E17-32; redrawn by user
+ * ReaderCharacterRow: one character on "What readers see" (story S1-E17-32; redrawn by user
  * stories bundle 6, story 6.14, board E33).
  *
  * A hairline row, as board E33 draws it: the character's face (their picture, or a circle of
- * initials), the name as a link to the sheet, a meta line with the role in bold and what readers
- * see ("From the start · Basics, Look and voice", "From chapter 9: Corina counts too · Basics" or
- * "Kept private"), and a quiet "Change" at the end, which opens the same controls the sheet has
- * under the row: "Keep private", "Readers see it from" and the sheet's part switches.
- * Who uses it: ReaderCharactersList. What it calls: readerSummaryOf, CharacterFace, MetaLine,
+ * initials), the name as a link to the sheet with the role under it, then at the right what
+ * readers see ("From the start · Basics, Look and voice", "From chapter 9: Corina counts too ·
+ * Basics" or "Kept private" in bold) and "Change" as a text button. "Change" opens the same
+ * controls the sheet has under the row: "Keep private", "Readers see it from" and the sheet's
+ * part switches (the board's Change opens the sheet; docs/board-fixes.md says why it stays here).
+ * Who uses it: ReaderCharactersList. What it calls: readerSummaryOf, CharacterFace,
  * ItemVisibilityControls and SheetPartsControls.
  */
 import { useState } from 'react';
 import { Link } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
-import { MetaLine } from '@/components/ui/MetaLine';
 
 import type { CharacterField, StoryCharacter } from '../api/characters';
 import type { PlanVisibility } from '../api/readerView';
@@ -58,11 +58,12 @@ function useSummaryLine(summary: ReaderSummary): string {
   return `${from} · ${partsLine}`;
 }
 
-/** The face, the name, the meta line and "Change". */
+/** The face, the name with the role, what readers see and "Change". */
 function RowHead({
   slug,
   character,
   line,
+  isPrivate,
   isOpen,
   controlsId,
   onChange,
@@ -70,36 +71,39 @@ function RowHead({
   slug: string;
   character: StoryCharacter;
   line: string;
+  isPrivate: boolean;
   isOpen: boolean;
   controlsId: string;
   onChange: () => void;
 }) {
   const { t } = useAtlasTranslation();
+  // "Kept private" stands out in bold, as the board draws it; other summaries are quiet meta.
+  const lineClass = isPrivate ? 'font-semibold text-ink-heading' : 'text-ink-muted';
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
       <CharacterFace id={character.id} name={character.name} character={character} />
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
+      <div className="flex min-w-0 flex-1 basis-40 flex-col">
         <Link
           id={`atlas-reader-name-${character.id}`}
           to={`/plan/s/${slug}/characters/${character.id}`}
-          className="type-body font-semibold wrap-anywhere text-ink-heading no-underline hover:underline"
+          className="type-label font-semibold wrap-anywhere text-ink-heading no-underline hover:underline"
         >
           {character.name}
         </Link>
-        <MetaLine
-          facts={[{ text: t(`characters.role.${character.role}`), kind: 'state' }, { text: line }]}
-        />
+        <span className="type-meta text-ink-muted">{t(`characters.role.${character.role}`)}</span>
       </div>
-      <Button
-        variant="secondary"
-        className="shrink-0"
-        aria-expanded={isOpen}
-        aria-controls={controlsId}
-        aria-label={t('readers.characters.changeNamed', { name: character.name })}
-        onClick={onChange}
-      >
-        {t(isOpen ? 'readers.characters.done' : 'readers.characters.change')}
-      </Button>
+      <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-x-3 gap-y-1">
+        <span className={`type-meta ${lineClass}`}>{line}</span>
+        <Button
+          variant="text"
+          aria-expanded={isOpen}
+          aria-controls={controlsId}
+          aria-label={t('readers.characters.changeNamed', { name: character.name })}
+          onClick={onChange}
+        >
+          {t(isOpen ? 'readers.characters.done' : 'readers.characters.change')}
+        </Button>
+      </div>
     </div>
   );
 }
@@ -133,6 +137,7 @@ export function ReaderCharacterRow({
         slug={slug}
         character={character}
         line={line}
+        isPrivate={summary.kind === 'private'}
         isOpen={isOpen}
         controlsId={controlsId}
         onChange={() => setIsOpen(!isOpen)}

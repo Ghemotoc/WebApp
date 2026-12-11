@@ -9,13 +9,14 @@
  * Who uses it: AtAGlance (books of poems). What it calls: useStoryline (the acts and chapters the
  * Order of poems board reads) and AddActForm.
  */
+import { useState } from 'react';
 import { Link } from 'react-router';
 
 import type { StorylineChapter } from '../api/storyline';
 import { useStoryline } from '../hooks/useStoryline';
 import { useAtlasTranslation } from '../registerAtlasTranslations';
 
-import { AddActForm } from './AddActForm';
+import { AddActButton, AddActForm } from './AddActForm';
 import { AtlasFlatSection } from './AtlasFlatSection';
 
 /** One part's box: its name, how many poems, and the poems as links. */
@@ -53,6 +54,8 @@ function PartBox({ slug, name, poems }: { slug: string; name: string; poems: Sto
 export function BookPartsSection({ slug }: { slug: string }) {
   const { t } = useAtlasTranslation();
   const { storyline } = useStoryline(slug);
+  // "Add a part" opens the small name form above the parts (board E38).
+  const [isAddingPart, setAddingPart] = useState(false);
   if (storyline === undefined || storyline === null) return null;
   // The poems in book order, then grouped by part; poems in no part come last.
   const inOrder = [...storyline.chapters].sort((first, second) => first.position - second.position);
@@ -62,8 +65,11 @@ export function BookPartsSection({ slug }: { slug: string }) {
       headingId="atlas-book-parts-heading"
       heading={t('poetry.parts.heading')}
       note={t('poetry.parts.note')}
-      aside={<AddActForm slug={slug} isPart />}
+      aside={<AddActButton isPart onOpen={() => setAddingPart(true)} />}
     >
+      {isAddingPart && (
+        <AddActForm slug={slug} isPart isOpen onClose={() => setAddingPart(false)} />
+      )}
       <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 min-[640px]:grid-cols-2 min-[1024px]:grid-cols-3">
         {storyline.acts.map((part) => (
           <PartBox

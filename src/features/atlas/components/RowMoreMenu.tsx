@@ -14,6 +14,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 
 import { ActionIcon } from '@/components/icons/ActionIcon';
+import { cn } from '@/lib/utils';
 
 /** One action in the menu. */
 export interface RowMoreMenuItem {
@@ -30,6 +31,8 @@ export interface RowMoreMenuProps {
   /** The button's and the menu's name, saying whose actions they are ("More for Mara is born"). */
   label: string;
   items: RowMoreMenuItem[];
+  /** True for the board card's smaller 32 px "…" (board E28); 44 px otherwise. */
+  isCompact?: boolean;
 }
 
 /** Moves focus between the menu's items with the arrow keys, Home and End. */
@@ -93,7 +96,7 @@ function MenuItem({ item, onDone }: { item: RowMoreMenuItem; onDone: () => void 
  *
  * @returns the button and its menu
  */
-export function RowMoreMenu({ label, items }: RowMoreMenuProps) {
+export function RowMoreMenu({ label, items, isCompact = false }: RowMoreMenuProps) {
   const menuId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const { isOpen, setIsOpen, wrapperRef, menuRef } = useMenuState();
@@ -104,8 +107,8 @@ export function RowMoreMenu({ label, items }: RowMoreMenuProps) {
   };
   return (
     <div ref={wrapperRef} className="relative flex-none">
-      {/* The "…" has no words, so its name says whose actions it holds (WCAG 4.1.2); 44 px is
-          over the 24 px smallest target (WCAG 2.5.8). */}
+      {/* The "…" has no words, so its name says whose actions it holds (WCAG 4.1.2); 44 px, or
+          32 px on a board card, is over the 24 px smallest target (WCAG 2.5.8). */}
       <button
         ref={buttonRef}
         type="button"
@@ -119,7 +122,10 @@ export function RowMoreMenu({ label, items }: RowMoreMenuProps) {
           event.preventDefault();
           setIsOpen(true);
         }}
-        className="grid size-11 cursor-pointer place-items-center rounded-full text-ink-muted hover:bg-tint hover:text-ink-heading"
+        className={cn(
+          'grid cursor-pointer place-items-center rounded-full text-ink-muted hover:bg-tint hover:text-ink-heading',
+          isCompact ? 'size-8' : 'size-11',
+        )}
       >
         <ActionIcon name="more" size={20} />
       </button>

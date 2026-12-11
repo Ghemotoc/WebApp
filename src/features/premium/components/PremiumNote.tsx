@@ -6,9 +6,11 @@
  * optional second line (such as "Everything you already made stays"), and "What premium adds". It
  * shows right under the button that was pressed, never over the writer's work, and buttons stay
  * pressable (design books item 9). No blurred charts, no made-up numbers. While premium is open to
- * all it never shows; PremiumTestNotice does instead.
+ * all it never shows; PremiumTestNotice does instead. Drawn as board E44 draws it (NEWLOOK-8b): the
+ * lilac box with the gem icon, "Premium · <sentence>" on one line, then the quieter line and the
+ * raspberry "What premium adds".
  * Who shows it: FreeLimitNotice now; the series Atlas, the Atlas download and Story stats once
- * premium closes. What it calls: nothing.
+ * premium closes. What it calls: ActionIcon.
  */
 import { Link } from 'react-router';
 
@@ -37,20 +39,18 @@ export function PremiumNote({ sentence, detail }: PremiumNoteProps) {
     <div
       role="note"
       data-testid="premium-note"
-      className="flex flex-col gap-2 rounded-card border border-border bg-surface px-4 py-4"
+      className="flex items-start gap-3 rounded-card border border-hero-line bg-hero px-4 py-4"
     >
-      <span className="inline-flex items-center gap-2 type-meta font-semibold text-link">
-        <ActionIcon name="star" size={16} />
-        {t('label')}
-      </span>
-      <p className="m-0 type-body text-ink">{sentence}</p>
-      {detail !== undefined && <p className="m-0 type-meta text-ink-muted">{detail}</p>}
-      <Link
-        to={premiumHelpPath}
-        className="w-fit type-label font-semibold text-ink-heading underline"
-      >
-        {t('whatPremiumAdds')}
-      </Link>
+      <ActionIcon name="gem" size={18} className="mt-1 shrink-0 text-ink-heading" />
+      <div className="flex min-w-0 flex-col gap-1">
+        <p className="m-0 type-body text-ink">
+          <strong className="font-semibold text-ink-heading">{t('label')}</strong> · {sentence}
+        </p>
+        {detail !== undefined && <p className="m-0 type-meta text-ink-muted">{detail}</p>}
+        <Link to={premiumHelpPath} className="w-fit type-body text-link underline">
+          {t('whatPremiumAdds')}
+        </Link>
+      </div>
     </div>
   );
 }

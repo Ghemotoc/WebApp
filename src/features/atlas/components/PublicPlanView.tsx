@@ -86,8 +86,8 @@ export function PublicPlanView(props: PublicPlanViewProps) {
   );
   return (
     <ReaderLinksContext.Provider value={links}>
-      {/* Board E35: the tabs sit 16 px under the title, the area 64 px under the tabs (32 on a phone). */}
-      <div className="flex min-w-0 flex-col gap-8 lg:gap-16">
+      {/* Board E35: the tabs sit 40 px under the lead, the area 40 px under the tabs (32 on the scale). */}
+      <div className="flex min-w-0 flex-col gap-8">
         <PublicPlanNav base={base} areas={plan.areas} current={props.area} />
         <AreaContent {...props} />
       </div>
