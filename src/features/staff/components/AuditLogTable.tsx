@@ -21,6 +21,14 @@ import type { Json } from '@/lib/database.types';
 
 import type { AuditLogEntry } from '../api/auditLog';
 import { dateLocaleFor } from '../../../lib/romania-time';
+import {
+  staffTable,
+  staffTableBox,
+  staffTableCell,
+  staffTableHead,
+  staffTableHeading,
+  staffTableRow,
+} from '../lib/staffTableClasses';
 
 /**
  * Values as one line of text, for a cell.
@@ -150,28 +158,33 @@ export function AuditLogTable({ entries }: { entries: AuditLogEntry[] }) {
 
   return (
     <>
-      <table className="hidden w-full border-collapse type-body lg:table">
-        <thead>
-          <tr className="border-b border-border text-left text-ink-muted">
-            {headings.map((heading) => (
-              <th key={heading} scope="col" className="py-2 pr-4 font-semibold">
-                {heading}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {entries.map((entry) => (
-            <tr key={entry.id} className="border-b border-border align-top">
-              {cellsOf(entry).map((cell, index) => (
-                <td key={headings[index]} className="py-3 pr-4 [overflow-wrap:anywhere]">
-                  {cell}
-                </td>
+      <div className={`hidden lg:block ${staffTableBox}`}>
+        <table className={staffTable}>
+          <thead className={staffTableHead}>
+            <tr>
+              {headings.map((heading) => (
+                <th key={heading} scope="col" className={staffTableHeading}>
+                  {heading}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {entries.map((entry) => (
+              <tr key={entry.id} className={staffTableRow}>
+                {cellsOf(entry).map((cell, index) => (
+                  <td
+                    key={headings[index]}
+                    className={`${staffTableCell} [overflow-wrap:anywhere]`}
+                  >
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <ul className="m-0 flex list-none flex-col gap-4 p-0 lg:hidden">
         {entries.map((entry) => (
           <li key={entry.id} className="rounded-card border border-border bg-surface p-4">

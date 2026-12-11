@@ -15,6 +15,14 @@ import { monthChange } from '../../lib/investorCsv';
 
 import { MetricsCard } from './MetricsCard';
 import { dateLocaleFor } from '../../../../lib/romania-time';
+import {
+  staffTable,
+  staffTableBox,
+  staffTableCell,
+  staffTableHead,
+  staffTableHeading,
+  staffTableRow,
+} from '../../lib/staffTableClasses';
 
 /** The numbers compared, in order, and how each is read from a month. */
 const comparedNumbers: { key: string; read: (month: InvestorMonth) => number | null }[] = [
@@ -43,31 +51,33 @@ type ComparedRow = { key: string; cells: [string, string, string, string] };
 function ComparedRows({ headings, rows }: { headings: string[]; rows: ComparedRow[] }) {
   return (
     <>
-      <table className="hidden w-full border-collapse type-body md:table">
-        <thead>
-          <tr className="border-b border-border text-left text-ink-muted">
-            {headings.map((heading) => (
-              <th key={heading} scope="col" className="py-2 pr-4 font-semibold">
-                {heading}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.key} className="border-b border-border align-top">
-              <th scope="row" className="py-3 pr-4 text-left font-normal text-ink">
-                {row.cells[0]}
-              </th>
-              {row.cells.slice(1).map((cell, index) => (
-                <td key={headings[index + 1]} className="py-3 pr-4 text-ink">
-                  {cell}
-                </td>
+      <div className={`hidden md:block ${staffTableBox}`}>
+        <table className={staffTable}>
+          <thead className={staffTableHead}>
+            <tr>
+              {headings.map((heading) => (
+                <th key={heading} scope="col" className={staffTableHeading}>
+                  {heading}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.key} className={staffTableRow}>
+                <th scope="row" className={`${staffTableCell} text-left font-normal text-ink`}>
+                  {row.cells[0]}
+                </th>
+                {row.cells.slice(1).map((cell, index) => (
+                  <td key={headings[index + 1]} className={`${staffTableCell} text-ink`}>
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <ul className="m-0 flex list-none flex-col gap-4 p-0 md:hidden">
         {rows.map((row) => (
           <li key={row.key} className="flex flex-col gap-2 rounded-card border border-border p-4">

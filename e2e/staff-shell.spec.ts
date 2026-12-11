@@ -224,7 +224,7 @@ test.describe('admin shell (S1-E11-01)', () => {
     ).toBe(exportsBefore + 1);
   });
 
-  test('the staff look matches the member site, with the plum Staff strip (S1-E11-40)', async ({
+  test('the staff look matches the member site, with the Revolver Staff strip (S1-E11-40, board S01)', async ({
     browser,
   }) => {
     const ownerPage = await openAs(browser, 'owner', '/staff');
@@ -232,10 +232,11 @@ test.describe('admin shell (S1-E11-01)', () => {
     // Step 1: the page is white by day, as on member pages (staff canvas v12).
     const frame = ownerPage.locator('[data-area="staff"]');
     await expect(frame).toHaveCSS('background-color', 'rgb(255, 255, 255)');
-    // Step 2: a 4 px plum strip runs along the top of the top bar, with the Staff tag beside the logo.
+    // Step 2: a 4 px Revolver strip (#2A0E33, board S01) runs along the top of the top bar, with the
+    // Staff tag beside the logo.
     const bar = ownerPage.locator('[data-area="staff"] header').first();
     await expect(bar).toHaveCSS('border-top-width', '4px');
-    await expect(bar).toHaveCSS('border-top-color', 'rgb(72, 18, 93)');
+    await expect(bar).toHaveCSS('border-top-color', 'rgb(42, 14, 51)');
     await expect(bar.getByText('Staff', { exact: true })).toBeVisible();
     await ownerPage.context().close();
   });

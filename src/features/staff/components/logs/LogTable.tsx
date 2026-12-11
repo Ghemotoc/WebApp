@@ -9,6 +9,14 @@
 import type { ReactNode } from 'react';
 
 import { LabelRows } from '@/components/ui/LabelRows';
+import {
+  staffTable,
+  staffTableBox,
+  staffTableCell,
+  staffTableHead,
+  staffTableHeading,
+  staffTableRow,
+} from '../../lib/staffTableClasses';
 
 /** One row: a key for React and its cells, in the same order as the headings. */
 export interface LogTableRow {
@@ -35,29 +43,34 @@ export function LogTable({ caption, headings, rows, emptyNote }: LogTableProps) 
   if (rows.length === 0) return <p className="m-0 text-ink-muted">{emptyNote}</p>;
   return (
     <>
-      <table className="hidden w-full border-collapse type-body lg:table">
-        <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr className="border-b border-border text-left text-ink-muted">
-            {headings.map((heading) => (
-              <th key={heading} scope="col" className="py-2 pr-4 font-semibold">
-                {heading}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.key} className="border-b border-border align-top">
-              {row.cells.map((cell, index) => (
-                <td key={headings[index]} className="py-3 pr-4 [overflow-wrap:anywhere]">
-                  {cell}
-                </td>
+      <div className={`hidden lg:block ${staffTableBox}`}>
+        <table className={staffTable}>
+          <caption className="sr-only">{caption}</caption>
+          <thead className={staffTableHead}>
+            <tr>
+              {headings.map((heading) => (
+                <th key={heading} scope="col" className={staffTableHeading}>
+                  {heading}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.key} className={staffTableRow}>
+                {row.cells.map((cell, index) => (
+                  <td
+                    key={headings[index]}
+                    className={`${staffTableCell} [overflow-wrap:anywhere]`}
+                  >
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <ul aria-label={caption} className="m-0 flex list-none flex-col gap-4 p-0 lg:hidden">
         {rows.map((row) => (
           <li key={row.key} className="rounded-card border border-border bg-surface p-4">
