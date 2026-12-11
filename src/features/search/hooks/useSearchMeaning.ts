@@ -4,8 +4,8 @@
  *
  * Who calls it: SearchResults. What it calls: fetchSearchMeaning() → /api/search.
  * Only the "Best match" sort uses meaning (the other sorts order by date or reads), so it is
- * asked for only then. The list waits until the meaning is known, at most about 800 ms, so the
- * results don't reorder in front of the reader.
+ * asked for only then. The list waits until the meaning is known, at most 300 ms (safety rule 7
+ * of the SEARCH-2 doc), so the results don't reorder in front of the reader.
  */
 import { useQuery } from '@tanstack/react-query';
 
