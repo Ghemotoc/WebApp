@@ -271,6 +271,9 @@ test.describe('manual age checks (S1-E2-08b)', () => {
         insert into public.manual_age_checks (user_id)
           select id from public.profiles where handle = '${handle}'
           on conflict do nothing;
+        -- One waiting link a member: the previous view's link makes way, as a new email would.
+        update public.age_proof_guardian_links set status = 'replaced'
+        where status = 'sent' and user_id in (select id from public.profiles where handle = '${handle}');
         insert into public.age_proof_guardian_links
           (user_id, manual_age_check_id, guardian_email, language, token_hash, expires_at)
         select profiles.id, manual_age_checks.id, 'guardian-${stamp}@example.com', '${view.language}',
