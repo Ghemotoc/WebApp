@@ -27,7 +27,7 @@ import { cardAltText, cardTreeFor } from './drawings';
 import { landingCardColour } from './website-drawings';
 
 /** A stand-in brand: tests never type the product's real name (CLAUDE.md, names are settings). */
-const brand: CardBrand = { name: 'Example', logo: 'data:image/svg+xml;base64,AA==', logoOnDark: 'data:image/svg+xml;base64,AB==', mark: 'data:image/svg+xml;base64,AC==', markOnDark: 'data:image/svg+xml;base64,AD==' };
+const brand: CardBrand = { name: 'Example', mark: 'data:image/svg+xml;base64,AC==', markOnDark: 'data:image/svg+xml;base64,AD==' };
 const english: CardWords = englishWords;
 const romanian: CardWords = romanianWords;
 
@@ -143,12 +143,11 @@ function wordsOf(card: CardNode): string {
 }
 
 describe('the site card (board P05 "Home")', () => {
-  it('shows the name, the home page headline and introduction and the four kinds of writing', () => {
+  it('shows the home page headline and Join free, with no wordmark (Version 48)', () => {
     const texts = wordsOf(cardTreeFor(site(), english, brand));
-    expect(texts).toContain('Example');
-    expect(texts).toContain('Read and write stories with readers who care.');
-    expect(texts).toContain('A free home for stories');
-    expect(texts).toContain('Stories · Poems · Plays · Essays');
+    expect(texts).toContain('Read and write stories with readers who care. Join free');
+    expect(texts).not.toContain('A free home for stories');
+    expect(texts).not.toContain('Example');
   });
 
   it('draws two classics’ covers beside the words', () => {
@@ -165,10 +164,10 @@ describe('the site card (board P05 "Home")', () => {
     expect(canDrawCard(site({ covers }))).toBe(true);
   });
 
-  it('keeps the wordmark and has no big cat in the corner (Version 47)', () => {
+  it('carries the big cat in the corner as its brand (Version 48)', () => {
     const card = cardTreeFor(site(), english, brand);
     const pictures = nodesOf(card).filter((node) => node.type === 'img');
-    expect(pictures.some((picture) => picture.props.style?.position === 'absolute')).toBe(false);
+    expect(pictures.map((picture) => picture.props.src)).toEqual([brand.mark]);
   });
 
   it('gives the words the whole card when there is no cover', () => {
@@ -204,7 +203,7 @@ describe('the help page card (board P05, lilac)', () => {
 });
 
 describe('the writing guide card (board P05, pink)', () => {
-  it('shows "Writing guide · 6 min", the title, the summary and the area', () => {
+  it('shows "Writing guide · 6 min", the title, the summary and Read guide (Version 48)', () => {
     const card = cardTreeFor(guide(), english, brand);
     const texts = wordsOf(card);
     expect(card.props.style?.background).toBe(cardColours.pink);
@@ -212,7 +211,8 @@ describe('the writing guide card (board P05, pink)', () => {
     expect(texts).toContain('Beating writer’s block');
     // Two lines of 36 px beside the circle, clear of the cat: the summary is cut at a word.
     expect(texts).toContain('Small habits that get a stuck chapter');
-    expect(texts).toContain('Getting started');
+    expect(texts).toContain('Read guide');
+    expect(texts).not.toContain('Getting started');
   });
 
   it('says only "Writing guide" when the guide gives no reading time', () => {
@@ -278,7 +278,7 @@ describe('the sign-up and invite cards (board P05)', () => {
   it('invites in the card’s language on deep plum', () => {
     const card = cardTreeFor({ kind: 'invite', language: 'ro' }, romanian, brand);
     expect(card.props.style?.background).toBe(cardColours.ink);
-    expect(wordsOf(card)).toContain('Vino să citești și să scrii pe Example.');
+    expect(wordsOf(card)).toContain('Citește și scrie pe Example.');
     expect(wordsOf(card)).toContain('Acceptă invitația');
   });
 

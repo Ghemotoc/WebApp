@@ -36,7 +36,6 @@ export const FACE_SIZE = 240;
 /** The fonts the drawing loads under these names (index.ts). */
 export const READING_FONT = 'Literata';
 export const INTERFACE_FONT = 'Inter';
-export const WORDMARK_FONT = 'Funnel Display';
 
 /**
  * The card's frame: its colour, padding and the two columns (board .lpc), with the big cat
@@ -129,6 +128,27 @@ export function coverOf(input: CoverInput, coverWidth: number): CardNode {
   );
 }
 
+/** Two overlapping covers (board .lp-stack, Version 48): 200 px wide in a 310 × 440 room. */
+export const STACK_WIDTH = 310;
+const STACK_HEIGHT = 440;
+const STACK_COVER_WIDTH = 200;
+
+/**
+ * Two covers that overlap, the second forward, 110 px right and 140 px down (board .lp-stack), so
+ * the words keep their room (the site card). One cover alone sits at the top left.
+ *
+ * @param covers - one or two covers to draw
+ * @returns the stack
+ */
+export function coverStack(covers: CoverInput[]): CardNode {
+  const placed = covers.slice(0, 2).map((cover, index) =>
+    box({ position: 'absolute', left: index === 0 ? 0 : 110, top: index === 0 ? 0 : 140 }, [
+      coverOf(cover, STACK_COVER_WIDTH),
+    ]),
+  );
+  return box({ position: 'relative', width: STACK_WIDTH, height: STACK_HEIGHT, flexShrink: 0 }, placed);
+}
+
 /**
  * A story's or classic's details as a cover to draw.
  *
@@ -198,16 +218,49 @@ export function bigCat(brand: CardBrand, onDark: boolean): CardNode {
   };
 }
 
+/** The raspberry of the main button and of the sign-up card (board .lp-cta, .lpc.rasp). */
+export const RASPBERRY = '#BA1650';
+
 /**
- * The card's foot: one line of facts, which may wrap (board .lp-foot, .lp-fl, Version 47). A card
- * with no facts has no foot at all.
+ * The card's one call to action, drawn like the site's main button (board .lp-cta, canvas
+ * Version 48, Robert, 11 Dec 2026): raspberry with white words, or white with raspberry words on
+ * a raspberry card. A picture, not a link: the whole card is the link in a chat.
  *
- * @param factsLine - the facts, or an empty text
- * @returns the foot, or null for none
+ * @param label - its words
+ * @param isOnRaspberry - true on a raspberry card
+ * @returns the button
  */
-export function cardFoot(factsLine: string): CardNode | null {
-  if (factsLine === '') return null;
-  return words({ fontWeight: 600, fontSize: 30, lineHeight: '36px' }, factsLine);
+export function actionButton(label: string, isOnRaspberry: boolean): CardNode {
+  return box(
+    {
+      alignItems: 'center',
+      flexShrink: 0,
+      height: 68,
+      padding: '0 32px',
+      borderRadius: 14,
+      background: isOnRaspberry ? cardColours.white : RASPBERRY,
+      color: isOnRaspberry ? RASPBERRY : cardColours.white,
+      fontWeight: 600,
+      fontSize: 28,
+      lineHeight: 1,
+    },
+    label,
+  );
+}
+
+/**
+ * The card's foot: the call to action, then the short facts beside it, which wrap under it when
+ * long (board .lp-foot, .lp-fl, Version 48).
+ *
+ * @param label - the call to action's words
+ * @param factsLine - the facts, or an empty text for none
+ * @param isOnRaspberry - true on a raspberry card
+ * @returns the foot
+ */
+export function cardFoot(label: string, factsLine: string, isOnRaspberry = false): CardNode {
+  const parts: CardNode[] = [actionButton(label, isOnRaspberry)];
+  if (factsLine !== '') parts.push(words({ fontWeight: 600, fontSize: 30, lineHeight: '36px' }, factsLine));
+  return box({ alignItems: 'center', gap: 28, flexWrap: 'wrap' }, parts);
 }
 
 /** The card's inner width: 1200 px less 72 px padding each side (board .lpc, Version 46). */
@@ -263,47 +316,60 @@ export function wordsColumn(top: CardNode[], foot: CardNode | null, leftWidth: n
   );
 }
 
+/** A title's size and line height in pixels. */
+export interface TitleSize {
+  fontSize: number;
+  lineHeight: number;
+}
+
+/** The title sizes from the biggest down (board .lp-t.xl, .lp-t, .lp-t.m, then smaller steps). */
+const TITLE_STEPS: TitleSize[] = [
+  { fontSize: 100, lineHeight: 104 },
+  { fontSize: 84, lineHeight: 90 },
+  { fontSize: 72, lineHeight: 78 },
+  { fontSize: 64, lineHeight: 70 },
+  { fontSize: 56, lineHeight: 62 },
+  { fontSize: 48, lineHeight: 54 },
+  { fontSize: 40, lineHeight: 46 },
+];
+/** The smallest step, for a title too long for three lines even then. */
+const SMALLEST_TITLE: TitleSize = { fontSize: 40, lineHeight: 46 };
+
 /**
- * The chips above a story's title: category, genre and status (board .lp-facts).
+ * The biggest title size, from the one asked for down, at which the title takes at most three
+ * lines in its column, so a long title never pushes the words into the card's padding (Mac job BS:
+ * a guide's 35-letter title ran to four lines beside the circle). The count is an estimate on the
+ * safe side: Literata 600 averages about 0.62 em a letter, and wrapping at words leaves lines
+ * about 15% short.
  *
- * @param labels - the chips' words
- * @returns the row of chips
+ * @param title - the title
+ * @param wanted - the size the card asks for
+ * @param columnWidth - the words' width
+ * @returns the size
  */
-export function factChips(labels: string[]): CardNode {
-  return box(
-    { gap: 12, flexWrap: 'wrap' },
-    labels.map((label) =>
-      box(
-        {
-          height: 64,
-          padding: '0 22px',
-          alignItems: 'center',
-          borderRadius: 12,
-          background: cardColours.white,
-          border: `1px solid ${cardColours.line}`,
-          color: cardColours.ink,
-          fontWeight: 600,
-          fontSize: 28,
-        },
-        label,
-      ),
-    ),
-  );
+export function fitTitleSize(title: string, wanted: TitleSize, columnWidth: number): TitleSize {
+  const steps = TITLE_STEPS.filter((step) => step.fontSize <= wanted.fontSize);
+  const fits = steps.find((step) => Math.ceil((title.length * 0.62 * step.fontSize) / (columnWidth * 0.85)) <= 3);
+  return fits ?? SMALLEST_TITLE;
 }
 
 /**
- * The big title beside the cover (board .lp-t), sized so the whole title fits.
+ * The big title beside the cover or circle (board .lp-t), sized so the whole title fits in at
+ * most three lines.
  *
  * @param title - the title
  * @param colour - its colour
- * @param isBelowChips - true when fact chips sit above it (the story card)
+ * @param columnWidth - the words' width (wordsWidthBeside())
+ * @param wanted - the size the card asks for; by default the size for the title's length
  * @returns the title
  */
-export function cardTitle(title: string, colour: string, isBelowChips = false): CardNode {
-  const sized = cardTitleSize(title);
-  // Under fact chips the title is a size down (board .lp-facts ~ .lp-t, 72/78), so the chips,
-  // title, writer and blurb still fit the card's height.
-  const { fontSize, lineHeight } = isBelowChips && sized.fontSize > 72 ? { fontSize: 72, lineHeight: 78 } : sized;
+export function cardTitle(
+  title: string,
+  colour: string,
+  columnWidth: number = NARROWEST_WORDS_WIDTH,
+  wanted: TitleSize = cardTitleSize(title),
+): CardNode {
+  const { fontSize, lineHeight } = fitTitleSize(title, wanted, columnWidth);
   return words(
     { fontFamily: READING_FONT, fontWeight: 600, fontSize, lineHeight: `${lineHeight}px`, letterSpacing: -0.02 * fontSize, color: colour },
     title,
@@ -404,4 +470,23 @@ export function kicker(text: string): CardNode {
     { fontWeight: 600, fontSize: 28, lineHeight: '32px', letterSpacing: 4.48, textTransform: 'uppercase' },
     text,
   );
+}
+
+/**
+ * A kicker kept to one line, cut at a word with "…" (a thread's "Thread · <space>" names a space a
+ * member called anything; Mac job BS saw a long name wrap the kicker). Capitals at 28 px with
+ * 0.16 em spacing average about 22 px a letter.
+ *
+ * @param text - the kicker's words
+ * @param columnWidth - the words' width
+ * @returns the kicker
+ */
+export function oneLineKicker(text: string, columnWidth: number): CardNode {
+  const budget = Math.floor(columnWidth / 22);
+  const trimmed = text.trim();
+  if (trimmed.length <= budget) return kicker(trimmed);
+  const cut = trimmed.slice(0, budget);
+  const lastSpace = cut.lastIndexOf(' ');
+  const kept = lastSpace > 0 ? cut.slice(0, lastSpace) : cut;
+  return kicker(`${kept.replace(/[\s,;:.·–—-]+$/u, '')}…`);
 }

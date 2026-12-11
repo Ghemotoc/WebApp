@@ -222,17 +222,18 @@ export interface CardWords {
     minutes_few: string;
     minutes_other: string;
     storyBy: string;
-    together: string;
+    by: string;
+    writer: string;
     publicSpace: string;
     threadIn: string;
     membersPost: string;
     anyonePosts: string;
+    privateSpace: string;
     privateSpaceTitle: string;
     privateSpaceLine: string;
     classes: string;
     classTitle: string;
     classLine: string;
-    siteKinds: string;
     help: string;
     guide: string;
     guideMinutes: string;
@@ -241,6 +242,20 @@ export interface CardWords {
     invitation: string;
     inviteTitle: string;
     acceptInvitation: string;
+    /** The one call to action on every card (canvas Version 48). */
+    actions: {
+      startReading: string;
+      readChapter: string;
+      seeStories: string;
+      readFree: string;
+      openSpace: string;
+      joinTalk: string;
+      logInToOpen: string;
+      joinClass: string;
+      readAnswers: string;
+      readGuide: string;
+      landing: Record<string, string>;
+    };
   };
   alt: {
     story: string;
@@ -266,9 +281,6 @@ export interface CardWords {
 export interface CardBrand {
   /** The product name, from the BRAND_NAME secret. */
   name: string;
-  /** The logo for light cards and for dark ones, as data: addresses (the site card's wordmark). */
-  logo: string;
-  logoOnDark: string;
   /**
    * The quiet cat, drawn big and cropped by a card's bottom-right corner behind the words, for
    * light cards and dark ones (canvas Version 47, Robert, 11 Dec 2026), as data: addresses.

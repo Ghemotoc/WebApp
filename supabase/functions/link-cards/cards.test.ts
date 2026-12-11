@@ -29,7 +29,7 @@ import { cutAtWord } from './card-parts';
 import { cardAltText, cardTreeFor } from './drawings';
 
 /** A stand-in brand: tests never type the product's real name (CLAUDE.md, names are settings). */
-const brand: CardBrand = { name: 'Example', logo: 'data:image/svg+xml;base64,AA==', logoOnDark: 'data:image/svg+xml;base64,AB==', mark: 'data:image/svg+xml;base64,AC==', markOnDark: 'data:image/svg+xml;base64,AD==' };
+const brand: CardBrand = { name: 'Example', mark: 'data:image/svg+xml;base64,AC==', markOnDark: 'data:image/svg+xml;base64,AD==' };
 const english: CardWords = englishWords;
 const romanian: CardWords = romanianWords;
 
@@ -86,12 +86,22 @@ function nodesOf(node: CardChild): CardNode[] {
 }
 
 describe('the story card (board P02)', () => {
-  it('shows the category, genre and status chips, the title, the writer, the blurb and the chapters', () => {
+  it('shows the genre and state, the title, by the writer, Start reading and the chapters (Version 48)', () => {
     const texts = textsOf(cardTreeFor(story(), english, brand));
-    expect(texts).toEqual(
-      expect.arrayContaining(['Fiction', 'Fantasy', 'Ongoing', 'The Lantern Keeper', 'Mara Ilie', '15 chapters']),
-    );
-    expect(texts.join(' ')).toContain('last lantern');
+    // The first words are the title on the cover's paper label.
+    expect(texts).toEqual(['The Lantern Keeper', 'Fantasy · Ongoing', 'The Lantern Keeper', 'by Mara Ilie', 'Start reading', '15 chapters']);
+  });
+
+  it('leaves the blurb to the page description, and names the category when there is no genre', () => {
+    const texts = textsOf(cardTreeFor(story({ genre: null }), english, brand));
+    expect(texts.join(' ')).not.toContain('last lantern');
+    expect(texts[1]).toBe('Fiction · Ongoing');
+  });
+
+  it('draws Start reading as the raspberry main button with white words', () => {
+    const card = cardTreeFor(story(), english, brand);
+    const button = nodesOf(card).find((node) => node.props.children === 'Start reading');
+    expect(button?.props.style).toMatchObject({ background: '#BA1650', color: cardColours.white, height: 68 });
   });
 
   it('draws an Everyone story’s drawn cover in its own colour', () => {
@@ -128,7 +138,8 @@ describe('the story card (board P02)', () => {
 
   it('says "For mature readers" on an Adult story and sits it on the box colour', () => {
     const card = cardTreeFor(story({ rating: '18_plus' }), english, brand);
-    expect(textsOf(card).join(' ')).toContain('15 chapters · For mature readers');
+    expect(textsOf(card)[1]).toBe('Fantasy · For mature readers');
+    expect(textsOf(card).join(' ')).toContain('15 chapters · Ongoing');
     expect(card.props.style?.background).toBe(cardColours.box);
   });
 
@@ -138,7 +149,7 @@ describe('the story card (board P02)', () => {
     expect(card.props.style?.background).toBe(cardColours.lilac);
   });
 
-  it('carries one big cat cropped by the bottom-right corner, never a typed product name (Version 47)', () => {
+  it('carries one big cat cropped by the bottom-right corner, never a typed product name (Version 47, 48)', () => {
     const card = cardTreeFor(story(), english, brand);
     const pictures = nodesOf(card).filter((node) => node.type === 'img');
     expect(pictures.map((picture) => picture.props.src)).toEqual([brand.mark]);

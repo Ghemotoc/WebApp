@@ -26,7 +26,7 @@ import { cardAltText, cardTreeFor } from './drawings';
 import { chapterPlace } from './more-drawings';
 
 /** A stand-in brand: tests never type the product's real name (CLAUDE.md, names are settings). */
-const brand: CardBrand = { name: 'Example', logo: 'data:image/svg+xml;base64,AA==', logoOnDark: 'data:image/svg+xml;base64,AB==', mark: 'data:image/svg+xml;base64,AC==', markOnDark: 'data:image/svg+xml;base64,AD==' };
+const brand: CardBrand = { name: 'Example', mark: 'data:image/svg+xml;base64,AC==', markOnDark: 'data:image/svg+xml;base64,AD==' };
 const english: CardWords = englishWords;
 const romanian: CardWords = romanianWords;
 
@@ -103,15 +103,16 @@ describe('where a chapter sits', () => {
 });
 
 describe('the chapter card (board P02, sky)', () => {
-  it('shows the place, the title, the story and writer, the reading time and the genre', () => {
+  it('shows the place, the title, the story and writer, Read chapter and the reading time (Version 48)', () => {
     const card = cardTreeFor(chapter(), english, brand);
     const texts = wordsOf(card);
     expect(card.props.style?.background).toBe(cardColours.sky);
     expect(texts).toContain('Chapter 15 of 15');
     expect(texts).toContain('The Harbour');
     expect(texts).toContain('The Lantern Keeper · by Mara Ilie');
+    expect(texts).toContain('Read chapter');
     expect(texts).toContain('9 min read');
-    expect(texts).toContain('Fantasy');
+    expect(texts).not.toContain('Fantasy');
   });
 
   it('uses the place as the title when the chapter has none', () => {
@@ -144,10 +145,11 @@ describe('the space and thread cards (board P04, green)', () => {
     expect(wordsOf(cardTreeFor(space({ posting: 'anyone' }), english, brand))).toContain('Anyone can read and post');
   });
 
-  it('shows a thread’s title and its space', () => {
+  it('shows a thread’s title, its space and Join the talk', () => {
     const texts = wordsOf(cardTreeFor(thread(), english, brand));
     expect(texts).toContain('Who keeps the last lantern?');
-    expect(texts).toContain('Thread in Sea stories');
+    expect(texts).toContain('Thread · Sea stories');
+    expect(texts).toContain('Join the talk');
     expect(cardAltText(thread(), english, brand.name)).toContain('Sea stories');
   });
 });
@@ -156,7 +158,14 @@ describe('the cards that name nothing (board P04, P07)', () => {
   it('draws a private space on the box colour with no name', () => {
     const card = cardTreeFor({ kind: 'private_space', language: 'en' }, english, brand);
     expect(card.props.style?.background).toBe(cardColours.box);
-    expect(wordsOf(card)).toContain('A private space');
+    expect(wordsOf(card)).toContain('Private space Members only');
+    expect(wordsOf(card)).toContain('Log in to open');
+  });
+
+  it('keeps a long space name in the thread kicker to one line, cut at a word', () => {
+    const name = 'The very long circle of fantasy writers who meet on Thursdays';
+    const texts = wordsOf(cardTreeFor(thread({ space_name: name }), english, brand));
+    expect(texts).toContain('Thread · The very long…');
   });
 
   it('draws a class on pink with no school, teacher or pupil', () => {

@@ -17,25 +17,23 @@ import {
   cardFoot,
   cardFrame,
   cardTitle,
-  coverOf,
+  coverStack,
   FACE_SIZE,
   iconCircle,
   kicker,
-  READING_FONT,
+  RASPBERRY,
+  STACK_WIDTH,
   storyCover,
   twoLines,
   withoutEndStop,
-  WORDMARK_FONT,
   wordsColumn,
   wordsWidthBeside,
 } from './card-parts.ts';
 import {
-  box,
   canDrawCard,
   cardColours,
   fillIn,
   isLightColour,
-  words,
   type CardBrand,
   type CardNode,
   type CardWords,
@@ -47,15 +45,10 @@ import {
   type WebsiteCardDetails,
 } from './cards.ts';
 import { linkPreviewPalette } from '../../../server/link-preview-palette.ts';
-import { guideMinutes, guideWords, helpWords, homeHeadline, homeLede, landingWords } from './website-words.ts';
+import { guideMinutes, guideWords, helpWords, homeHeadline, landingWords } from './website-words.ts';
 
-/** The raspberry of the sign-up card and the invite card's button (board .lpc.rasp, .lp-cta). */
-const RASPBERRY = '#BA1650';
-
-/** The site card's covers: 160 px wide, 20 px apart, the second 56 px lower (board .lp-two). */
-const SITE_COVER_WIDTH = 160;
-const SITE_COVER_GAP = 20;
-const SITE_COVERS_WIDTH = SITE_COVER_WIDTH * 2 + SITE_COVER_GAP;
+/** The site card's title (board .lp-t.m, 72/78). */
+const MEDIUM_TITLE = { fontSize: 72, lineHeight: 78 };
 
 /** The line icons of board P05, on a 24 px grid. */
 const icons = {
@@ -69,35 +62,7 @@ const icons = {
 } as const;
 
 /**
- * A heading a size down from a story's (board .lp-t.m, 72 px), smaller when long.
- *
- * @param title - the words
- * @param colour - their colour
- * @returns the heading
- */
-function mediumTitle(title: string, colour: string): CardNode {
-  if (title.length > 48) return cardTitle(title, colour);
-  return words(
-    { fontFamily: READING_FONT, fontWeight: 600, fontSize: 72, lineHeight: '78px', letterSpacing: -1.44, color: colour },
-    title,
-  );
-}
-
-/**
- * The logo and the product name, big, at the top of the site card (board .lp-word).
- *
- * @param brand - the brand
- * @returns the wordmark
- */
-function wordmark(brand: CardBrand): CardNode {
-  return box({ alignItems: 'center', gap: 16, fontFamily: WORDMARK_FONT, fontWeight: 700, fontSize: 48, lineHeight: '52px' }, [
-    { type: 'img', props: { src: brand.logo, width: 54, height: 60 } },
-    brand.name,
-  ]);
-}
-
-/**
- * The site card's two covers, the second a little lower (board .lp-two). A classic whose words
+ * The site card's two classics, overlapping (board .lp-stack, Version 48). A classic whose words
  * the fonts can't draw is left out; with no cover left the words take the whole card.
  *
  * @param details - the site card's details
@@ -106,15 +71,12 @@ function wordmark(brand: CardBrand): CardNode {
 function siteCovers(details: SiteCardDetails): CardNode | null {
   const drawable = (details.covers ?? []).filter((cover) => canDrawCard(cover)).slice(0, 2);
   if (drawable.length === 0) return null;
-  const covers = drawable.map((cover, index) =>
-    box({ marginTop: index === 1 ? 56 : 0 }, [coverOf({ ...storyCover(cover), classicAuthor: null }, SITE_COVER_WIDTH)]),
-  );
-  return box({ gap: SITE_COVER_GAP, alignItems: 'flex-start', flexShrink: 0 }, covers);
+  return coverStack(drawable.map((cover) => ({ ...storyCover(cover), classicAuthor: null })));
 }
 
 /**
- * The site's own card (board P05 "Home"): the wordmark, the home page's headline and introduction,
- * the four kinds of writing, and two classics' covers on the right.
+ * The site's own card (board P05 "Home", canvas Version 48): two classics overlapping on the left,
+ * the home page's headline and Join free. The cat in the corner is the brand, so no wordmark.
  *
  * @param details - the home page's words and the covers
  * @param cardWords - the card's words
@@ -122,40 +84,41 @@ function siteCovers(details: SiteCardDetails): CardNode | null {
  * @returns the card
  */
 export function siteCard(details: SiteCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
-  const top: CardNode[] = [wordmark(brand), mediumTitle(homeHeadline(details.home), cardColours.ink)];
-  const lede = homeLede(details.home);
-  if (lede !== '') top.push(twoLines(lede, cardColours.body));
-  const foot = cardFoot(cardWords.card.siteKinds);
   const covers = siteCovers(details);
-  // The site card carries the wordmark and no big cat (canvas Version 47), so its words need
-  // no room kept clear on the right.
-  if (covers === null) return cardFrame(cardColours.white, cardColours.ink, [wordsColumn(top, foot, 0, false)]);
-  // The words come first here, so the column's room is the card less the covers and the gap.
-  const column = wordsColumn(top, foot, SITE_COVERS_WIDTH, false);
-  return cardFrame(cardColours.white, cardColours.ink, [column, covers]);
+  const leftWidth = covers === null ? 0 : STACK_WIDTH;
+  const title = cardTitle(homeHeadline(details.home), cardColours.ink, wordsWidthBeside(leftWidth), MEDIUM_TITLE);
+  const column = wordsColumn([title], cardFoot(cardWords.card.joinFree, ''), leftWidth);
+  const parts = covers === null ? [column] : [covers, column];
+  return cardFrame(cardColours.white, cardColours.ink, parts, bigCat(brand, false));
 }
 
 /**
- * A card with an icon circle on the left (board P05 help, guide and landing cards).
+ * A card with an icon circle on the left (board P05 help, guide and landing cards, Version 48):
+ * kicker, title, one line, then its call to action.
  *
- * @param parts - the colours, icon, kicker, title, line and foot words
+ * @param parts - the colour, icon, kicker, title, line and the call to action's words
  * @param brand - the brand
  * @returns the card
  */
 function iconCard(
-  parts: { background: string; icon: string; kickerText: string; title: string; line: string; foot: string },
+  parts: { background: string; icon: string; kickerText: string; title: string; line: string; action: string },
   brand: CardBrand,
 ): CardNode {
   // Dark words on a light colour, white on a dark one (the landing page's theme may be either).
   const isLight = isLightColour(parts.background);
   const textColour = isLight ? cardColours.ink : cardColours.white;
-  const top: CardNode[] = [kicker(parts.kickerText), cardTitle(parts.title, textColour)];
+  const width = wordsWidthBeside(FACE_SIZE);
+  const top: CardNode[] = [kicker(parts.kickerText), cardTitle(parts.title, textColour, width)];
   const lineColour = isLight ? cardColours.body : cardColours.white;
-  if (parts.line !== '') top.push(twoLines(parts.line, lineColour, wordsWidthBeside(FACE_SIZE)));
-  return cardFrame(parts.background, textColour, [
-    iconCircle(parts.icon),
-    wordsColumn(top, cardFoot(parts.foot), FACE_SIZE),
-  ], bigCat(brand, !isLight));
+  if (parts.line !== '') top.push(twoLines(parts.line, lineColour, width));
+  const isOnRaspberry = parts.background.toUpperCase() === RASPBERRY;
+  const foot = cardFoot(parts.action, '', isOnRaspberry);
+  return cardFrame(
+    parts.background,
+    textColour,
+    [iconCircle(parts.icon), wordsColumn(top, foot, FACE_SIZE)],
+    bigCat(brand, !isLight),
+  );
 }
 
 /**
@@ -169,12 +132,13 @@ function iconCard(
 export function helpCard(details: HelpCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   const { title, line } = helpWords(details);
   const kickerText = cardWords.card.help;
-  return iconCard({ background: cardColours.lilac, icon: icons.help, kickerText, title, line, foot: '' }, brand);
+  const action = cardWords.card.actions.readAnswers;
+  return iconCard({ background: cardColours.lilac, icon: icons.help, kickerText, title, line, action }, brand);
 }
 
 /**
- * A writing guide's card (board P05, pink): "Writing guide · 6 min", the title, its summary and
- * its area at the foot.
+ * A writing guide's card (board P05, pink, Version 48): "Writing guide · 6 min", the title, its
+ * summary and Read guide.
  *
  * @param details - the guide's details
  * @param cardWords - the card's words
@@ -185,8 +149,8 @@ export function guideCard(details: GuideCardDetails, cardWords: CardWords, brand
   const { title, line } = guideWords(details);
   const minutes = guideMinutes(details);
   const kickerText = minutes === null ? cardWords.card.guide : fillIn(cardWords.card.guideMinutes, { minutes });
-  const foot = details.area ?? '';
-  return iconCard({ background: cardColours.pink, icon: icons.guide, kickerText, title, line, foot }, brand);
+  const action = cardWords.card.actions.readGuide;
+  return iconCard({ background: cardColours.pink, icon: icons.guide, kickerText, title, line, action }, brand);
 }
 
 /**
@@ -215,38 +179,13 @@ export function landingCard(details: LandingCardDetails, cardWords: CardWords, b
   const { title, line } = landingWords(details);
   const kickerText = cardWords.card.landingKinds[details.page_type] ?? '';
   const background = landingCardColour(details.theme);
-  return iconCard({ background, icon: icons[details.page_type], kickerText, title, line, foot: '' }, brand);
+  const action = cardWords.card.actions.landing[details.page_type] ?? cardWords.card.actions.landing.information ?? '';
+  return iconCard({ background, icon: icons[details.page_type], kickerText, title, line, action }, brand);
 }
 
 /**
- * The button drawn on the sign-up and invite cards (board .lp-cta). A picture, not a link: the
- * whole card is the link in a chat.
- *
- * @param label - its words
- * @param colours - its fill and words' colour
- * @returns the button
- */
-function callButton(label: string, colours: { fill: string; text: string }): CardNode {
-  return box(
-    {
-      alignSelf: 'flex-start',
-      alignItems: 'center',
-      height: 76,
-      marginTop: 12,
-      padding: '0 40px',
-      borderRadius: 16,
-      background: colours.fill,
-      color: colours.text,
-      fontWeight: 600,
-      fontSize: 30,
-    },
-    label,
-  );
-}
-
-/**
- * The sign-up page's card (board P05, raspberry): "Join free", the site's headline and the
- * button. No offer line (see the file header).
+ * The sign-up page's card (board P05, raspberry, Version 48): the site's headline and Join free,
+ * white on the raspberry. No offer line (see the file header).
  *
  * @param details - the home page's words
  * @param cardWords - the card's words
@@ -254,17 +193,14 @@ function callButton(label: string, colours: { fill: string; text: string }): Car
  * @returns the card
  */
 export function joinCard(details: JoinCardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
-  const top: CardNode[] = [
-    kicker(cardWords.card.joinFree),
-    cardTitle(homeHeadline(details.home), cardColours.white),
-    callButton(cardWords.card.joinFree, { fill: cardColours.white, text: RASPBERRY }),
-  ];
-  return cardFrame(RASPBERRY, cardColours.white, [wordsColumn(top, cardFoot(''), 0)], bigCat(brand, true));
+  const title = cardTitle(homeHeadline(details.home), cardColours.white, wordsWidthBeside(0));
+  const foot = cardFoot(cardWords.card.joinFree, '', true);
+  return cardFrame(RASPBERRY, cardColours.white, [wordsColumn([title], foot, 0)], bigCat(brand, true));
 }
 
 /**
- * An invite link's card (board P05, deep plum): "An invitation", "Come and read and write on
- * <site>." and the button. No offer line (see the file header).
+ * An invite link's card (board P05, deep plum, Version 48): "Invitation", "Read and write on
+ * <site>." and Accept invitation. No offer line (see the file header).
  *
  * @param cardWords - the words of the card's language (the details hold only the language)
  * @param brand - the brand
@@ -274,10 +210,10 @@ export function inviteCard(cardWords: CardWords, brand: CardBrand): CardNode {
   const { card } = cardWords;
   const top: CardNode[] = [
     kicker(card.invitation),
-    cardTitle(fillIn(card.inviteTitle, { site: brand.name }), cardColours.white),
-    callButton(card.acceptInvitation, { fill: RASPBERRY, text: cardColours.white }),
+    cardTitle(fillIn(card.inviteTitle, { site: brand.name }), cardColours.white, wordsWidthBeside(0)),
   ];
-  return cardFrame(cardColours.ink, cardColours.white, [wordsColumn(top, cardFoot(''), 0)], bigCat(brand, true));
+  const foot = cardFoot(card.acceptInvitation, '');
+  return cardFrame(cardColours.ink, cardColours.white, [wordsColumn(top, foot, 0)], bigCat(brand, true));
 }
 
 /**
