@@ -19,7 +19,7 @@ export interface BackCoverWords {
   /** "For readers of" in the writer's language. */
   forReadersOf: string;
   comparableTitles: string;
-  /** "inkwolf · ghemotoc", or '' while the name isn't known. */
+  /** The pen name, a middot and the product name (brand config), or '' while it isn't known. */
   byline: string;
 }
 
