@@ -77,11 +77,13 @@ test.describe('admin shell (S1-E11-01)', () => {
   });
 
   test('each staff persona sees only the areas its role allows', async ({ browser }) => {
+    // Today, the staff front page, heads every menu (board S09, NEWLOOK-14).
     // Featured (LOOK-4a), Logs (LOGS-1) and Waitlist (WAITLIST-1) are for the owner and admins only.
     // Writers’ hub (GAPS-12c) is for staff with the contests area: the owner and admins.
     // Page builder (S1-E11-34, CMS-2b) is for the owner, admins and moderators.
     const ownerPage = await openAs(browser, 'owner', '/staff');
     expect(await menuLinks(ownerPage)).toEqual([
+      'Today',
       'Moderation',
       'Pictures to check',
       'Moderator mail',
@@ -115,6 +117,7 @@ test.describe('admin shell (S1-E11-01)', () => {
 
     const adminPage = await openAs(browser, 'admin', '/staff');
     expect(await menuLinks(adminPage)).toEqual([
+      'Today',
       'Moderation',
       'Pictures to check',
       'Moderator mail',
@@ -149,6 +152,7 @@ test.describe('admin shell (S1-E11-01)', () => {
     // checks permission, Schools (S1-E2-11), and builds landing pages in the Page builder (S1-E11-34).
     const moderatorPage = await openAs(browser, 'moderator', '/staff');
     expect(await menuLinks(moderatorPage)).toEqual([
+      'Today',
       'Moderation',
       'Pictures to check',
       'Moderator mail',
@@ -168,6 +172,7 @@ test.describe('admin shell (S1-E11-01)', () => {
     // and support handle Data requests (S1-E11-09).
     const supportPage = await openAs(browser, 'support', '/staff');
     expect(await menuLinks(supportPage)).toEqual([
+      'Today',
       'Safety contacts',
       'On call',
       'Users',
@@ -178,7 +183,7 @@ test.describe('admin shell (S1-E11-01)', () => {
 
     // The content editor's one area is writing guides (GUIDES-4; Robert, 28 Nov 2026).
     const editorPage = await openAs(browser, 'editor', '/staff/audit-log');
-    expect(await menuLinks(editorPage)).toEqual(['Guides']);
+    expect(await menuLinks(editorPage)).toEqual(['Today', 'Guides']);
     await expect(
       editorPage.getByText('Only an owner or admin can see the audit log.'),
     ).toBeVisible();
