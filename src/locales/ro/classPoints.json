@@ -238,7 +238,7 @@
     "off": "Punctele în clasă sunt oprite. Pornește-le din setările clasei."
   },
   "pupils": {
-    "intro": "Punctele de la profesor și punctele în clasă, alăturate. Doar tu vezi pagina aceasta. Cine a dat puncte în clasă rămâne privat, chiar și pentru tine.",
+    "intro": "Punctele de la profesor și punctele de clasă, una lângă alta. Cine a dat puncte de clasă rămâne privat, chiar și față de profesor.",
     "sortLabel": "Sortează",
     "sort": {
       "name": "Pseudonim, de la A la Z",
@@ -260,7 +260,13 @@
       "teacher": "Sortat după punctele de la profesor. Fără numere de loc: tabelul e un ghid, nu un clasament. Se văd {{shown}} din {{count}} elevi.",
       "class": "Sortat după punctele în clasă. Fără numere de loc: tabelul e un ghid, nu un clasament. Se văd {{shown}} din {{count}} elevi."
     },
-    "showMore": "Arată încă {{count}}"
+    "showMore": "Arată încă {{count}}",
+    "onlyYou": "Doar tu vezi pagina aceasta",
+    "boxHint": "Semestrul acesta. Fără numere de clasament: tabelul e un ghid, nu un clasament.",
+    "whoTitle": "Cine ce vede",
+    "whoPupils": "Un elev vede doar punctele de pe capitolele scrise de el.",
+    "whoGivers": "Cine a dat puncte de clasă rămâne privat; echipa de moderare poate verifica după o raportare.",
+    "whoModerators": "Un moderator poate șterge puncte date și îi spune profesorului ce a hotărât."
   },
   "pupilReport": {
     "title": "Raportează punctele · {{name}}",

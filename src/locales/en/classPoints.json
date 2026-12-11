@@ -238,7 +238,7 @@
     "reportedValue_few": "{{count}}, being checked"
   },
   "pupils": {
-    "intro": "Teacher points and class points side by side. Only you see this page. Who gave class points stays private, even from you.",
+    "intro": "Teacher points and class points side by side. Who gave class points stays private, even from the teacher.",
     "sortLabel": "Sort",
     "sort": {
       "name": "Pen name, A to Z",
@@ -260,7 +260,13 @@
       "teacher": "Sorted by teacher points. No rank numbers: the table is a guide, not a ranking. {{shown}} of {{count}} pupils shown.",
       "class": "Sorted by class points. No rank numbers: the table is a guide, not a ranking. {{shown}} of {{count}} pupils shown."
     },
-    "showMore": "Show {{count}} more"
+    "showMore": "Show {{count}} more",
+    "onlyYou": "Only you see this page",
+    "boxHint": "This term. No rank numbers: the table is a guide, not a ranking.",
+    "whoTitle": "Who sees what",
+    "whoPupils": "A pupil sees only the points on the chapters they wrote.",
+    "whoGivers": "Who gave class points stays private; the moderation team can check it after a report.",
+    "whoModerators": "A moderator can remove gifts and tells the teacher what was decided."
   },
   "pupilReport": {
     "title": "Report points · {{name}}",
