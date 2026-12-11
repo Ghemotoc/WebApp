@@ -146,7 +146,7 @@ describe('the social return page', () => {
     const { client, called } = fakeClient({ isSignedIn: true });
     expect(await settleSocialReturn(client, { ...plainReturn, mode: 'confirm' })).toEqual({
       kind: 'go',
-      to: '/settings#delete-account',
+      to: '/settings?delete=confirm#delete-account',
     });
     expect(called).not.toContain('cancel_social_sign_up');
   });
