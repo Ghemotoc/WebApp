@@ -51,7 +51,11 @@ export function AuthCard({ documentTitle, band, heading, intro, children }: Auth
   return (
     <>
       <title>{documentTitle}</title>
-      <JoinBand intro={<JoinBandTitle lines={band.titleLines} lead={band.lead} />} card={card} cardLabel={heading} />
+      <JoinBand
+        intro={<JoinBandTitle lines={band.titleLines} lead={band.lead} />}
+        card={card}
+        cardLabel={heading}
+      />
     </>
   );
 }
