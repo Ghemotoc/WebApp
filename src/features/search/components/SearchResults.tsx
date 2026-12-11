@@ -31,10 +31,10 @@ import { useFoundSpaces } from '@/features/spaces/hooks/useSpaces';
 
 import { useFoundWritersList } from '../hooks/useSearchGroupList';
 import { useSearchSuggestion } from '../hooks/useSearchSuggestion';
+import { useSearchUnderstanding } from '../hooks/useSearchUnderstanding';
 import {
   correctionFor,
   exactParam,
-  paramsFor,
   paramsForSuggestion,
   paramsForTab,
   paramsKeepingTypedTerm,
@@ -43,6 +43,15 @@ import {
   tabFrom,
   type SearchTab,
 } from '../lib/searchFilters';
+import {
+  applyUnderstanding,
+  paramsForChange,
+  paramsWithoutFilter,
+  requestWithUnderstanding,
+  termWithCorrectedWords,
+  type AppliedSearch,
+  type UnderstoodKind,
+} from '../lib/searchUnderstanding';
 import { useSearchTranslation } from '../registerSearchTranslations';
 
 import type { SearchCorrectionInfo } from './SearchCorrectionLine';
@@ -191,47 +200,72 @@ function useSearchTabs(term: string, request: ListRequest) {
 
 /** What the page searches for and what it says about it. */
 interface ShownSearch {
-  /** The words every tab searches for: the typed ones, or the corrected ones (board A08c). */
+  /** The words every tab searches for: the typed ones, the corrected ones (board A08c), or the
+   * ones left once filters are read from them (SEARCH-2c). */
   term: string;
-  /** The stories list for those words, with the address's filters. */
+  /** The stories list for those words, with the address's filters and the ones read. */
   request: ListRequest;
+  /** The same list with the address's filters only, so a change keeps the read ones as chips. */
+  baseRequest: ListRequest;
   correction: SearchCorrectionInfo | null;
-  /** True while the typed search found nothing and the suggestion is still on its way. */
+  /** The filters read from the words, or null when none applies (SEARCH-2c). */
+  applied: AppliedSearch | null;
+  /** True while the page still waits on what the words mean or on a suggestion: nothing shows. */
   isSettling: boolean;
 }
 
 /**
- * Decides which words the tabs search for (SEARCH-2a). The typed search's stories list is read
- * first; when it finds nothing and a suggestion is known, the corrected words take its place.
+ * The words to search for and their stories list, once the filters named in plain words are read
+ * (SEARCH-2c, board A08b).
  *
  * @param term - the words as typed, from the address
  * @param params - the address's query string
- * @returns the words, their stories list and the correction to show
+ * @returns the applied search (or null), the words, the list and whether it is known yet
+ */
+function useUnderstoodSearch(term: string, params: URLSearchParams) {
+  const isExact = params.get(exactParam) === '1';
+  const { understanding, isKnown } = useSearchUnderstanding(term, !isExact);
+  const applied = applyUnderstanding(understanding, params);
+  const words = applied === null ? term : applied.words;
+  const baseRequest = storiesRequest(words, params);
+  const request = applied === null ? baseRequest : requestWithUnderstanding(baseRequest, applied);
+  return { applied, words, baseRequest, request, isKnown };
+}
+
+/**
+ * Decides which words the tabs search for. First the filters the words name (SEARCH-2c), then the
+ * typed search's stories; when they find nothing and a suggestion is known, the corrected words
+ * take their place (SEARCH-2a).
+ *
+ * @param term - the words as typed, from the address
+ * @param params - the address's query string
+ * @returns the words, their stories list and what to show about them
  */
 function useShownSearch(term: string, params: URLSearchParams): ShownSearch {
-  // Step 1: the typed search's stories (the same query the Stories tab reads when nothing is
-  // corrected, so it is fetched once) and the suggestion.
-  const typedRequest = storiesRequest(term, params);
+  // Step 1: the filters read from the words, and the stories for the words left.
+  const understood = useUnderstoodSearch(term, params);
+  const { applied, words, baseRequest, request: typedRequest } = understood;
   const typedStories = useStoryList(typedRequest);
-  const { suggestion, isKnown } = useSearchSuggestion(term);
+  const { suggestion, isKnown } = useSearchSuggestion(words);
   // Step 2: whether to correct, and how. Until the suggestion is known, an empty result waits,
   // so "No stories match" doesn't flash before the corrected results.
-  const isSettling = typedStories.total === 0 && !isKnown;
+  const isSettling = !understood.isKnown || (typedStories.total === 0 && !isKnown);
+  const shown = { term: words, request: typedRequest, baseRequest, applied, isSettling };
   const kind = correctionFor({ suggestion, typedTotal: typedStories.total, params });
-  if (kind === null || suggestion === null) {
-    return { term, request: typedRequest, correction: null, isSettling };
-  }
+  if (kind === null || suggestion === null) return { ...shown, correction: null };
+  // Step 3: the corrected words go back in place of the typed ones, filters' words kept.
+  const correctedTerm = applied === null ? suggestion : termWithCorrectedWords(applied, suggestion);
   const correction: SearchCorrectionInfo = {
     kind,
-    typed: term,
+    typed: words,
     suggestion,
     typedAddress: `/search?${paramsKeepingTypedTerm(params).toString()}`,
-    suggestionAddress: `/search?${paramsForSuggestion(params, suggestion).toString()}`,
+    suggestionAddress: `/search?${paramsForSuggestion(params, correctedTerm).toString()}`,
   };
-  // Step 3: "Did you mean" leaves the typed search on screen; a replacement searches anew.
-  if (kind === 'offer') return { term, request: typedRequest, correction, isSettling: false };
+  // Step 4: "Did you mean" leaves the typed search on screen; a replacement searches anew.
+  if (kind === 'offer') return { ...shown, correction, isSettling: !understood.isKnown };
   const request = { ...typedRequest, key: suggestion };
-  return { term: suggestion, request, correction, isSettling: false };
+  return { ...shown, term: suggestion, request, correction, isSettling: false };
 }
 
 /**
@@ -245,7 +279,9 @@ export function SearchResults({ term }: { term: string }) {
   const [params, setParams] = useSearchParams();
   const tab = tabFrom(params);
   const shown = useShownSearch(term, params);
-  const lists = useSearchTabs(shown.term, shown.request);
+  // SEARCH-2c: when every word was a filter, the other tabs still search for the words as typed.
+  const peopleTerm = shown.term.trim() === '' ? term : shown.term;
+  const lists = useSearchTabs(peopleTerm, shown.request);
   const counts: Record<SearchTab, string> = {
     stories: countText(lists.stories.total),
     writers: countText(lists.writers.total),
@@ -255,8 +291,12 @@ export function SearchResults({ term }: { term: string }) {
   // A new filter or tab rewrites the address in place: no history entry per click. The address
   // keeps the words as typed, and "Search for … instead" if the reader chose it.
   const isExact = params.get(exactParam) === '1';
-  const changeStories = (next: ListRequest) =>
-    setParams(paramsFor({ ...next, key: term }, tab, isExact), { replace: true });
+  const changeStories = (next: ListRequest) => {
+    const change = { next, shown: shown.request, base: shown.baseRequest, applied: shown.applied };
+    setParams(paramsForChange({ ...change, term, tab, isExact, params }), { replace: true });
+  };
+  const removeFilter = (kind: UnderstoodKind) =>
+    setParams(paramsWithoutFilter(params, kind), { replace: true });
   const chooseTab = (next: SearchTab) => setParams(paramsForTab(params, next), { replace: true });
   return (
     <div className="flex flex-col gap-12">
@@ -280,12 +320,14 @@ export function SearchResults({ term }: { term: string }) {
           list={lists.stories}
           correction={shown.correction}
           isSettling={shown.isSettling}
+          understood={shown.applied?.filters ?? []}
+          onRemoveFilter={removeFilter}
           onChange={changeStories}
         />
       )}
-      {tab === 'writers' && <WritersTab term={shown.term} list={lists.writers} />}
-      {tab === 'together' && <TogetherTab term={shown.term} list={lists.together} />}
-      {tab === 'spaces' && <SpacesTab term={shown.term} list={lists.spaces} />}
+      {tab === 'writers' && <WritersTab term={peopleTerm} list={lists.writers} />}
+      {tab === 'together' && <TogetherTab term={peopleTerm} list={lists.together} />}
+      {tab === 'spaces' && <SpacesTab term={peopleTerm} list={lists.spaces} />}
     </div>
   );
 }

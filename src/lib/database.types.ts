@@ -20902,6 +20902,7 @@ export type Database = {
       };
       trending_tags: { Args: { how_many?: number }; Returns: Json };
       unblock_space_member: { Args: { handle: string; slug: string }; Returns: Json };
+      understand_search: { Args: { term: string }; Returns: Json };
       undo_decision_for_appeal: {
         Args: {
           appeal_reference: string;

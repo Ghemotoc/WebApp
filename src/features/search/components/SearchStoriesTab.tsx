@@ -9,6 +9,8 @@
  * No banner sits between results (Robert, 20 Nov 2026, 17:43). With nothing found: "No stories
  * match “salt”", three suggestions and Clear filters. A misspelt search (SEARCH-2a) adds
  * "Did you mean …?" or the "Showing results for …" box above the heading (SearchCorrectionLine).
+ * A search in plain words (SEARCH-2c, board A08b) puts the filters it named above them, as chips
+ * the reader can take off (SearchUnderstoodChips), and the heading drops the words: "3 stories".
  * Who uses it: SearchResults. What it calls: useStoryList() (the 'search' list, so ratings,
  * blocks and moderation stay in the database) and SearchFilterFields.
  */
@@ -25,10 +27,12 @@ import type { ListRequest } from '@/features/discovery/api/storyLists';
 import type { useStoryList } from '@/features/discovery/hooks/useStoryList';
 
 import { filtersOn, searchSorts, sortInUse } from '../lib/searchFilters';
+import type { UnderstoodFilter, UnderstoodKind } from '../lib/searchUnderstanding';
 import { useSearchTranslation } from '../registerSearchTranslations';
 
 import { SearchCorrectionLine, type SearchCorrectionInfo } from './SearchCorrectionLine';
 import { SearchFilterFields } from './SearchFilterFields';
+import { SearchUnderstoodChips } from './SearchUnderstoodChips';
 import { StoryResultRow } from './StoryResultRow';
 
 /** What the tab needs. */
@@ -40,6 +44,10 @@ export interface SearchStoriesTabProps {
   correction: SearchCorrectionInfo | null;
   /** True while an empty result waits for the suggestion: nothing shows yet. */
   isSettling: boolean;
+  /** The filters read from the words (SEARCH-2c); empty when none. */
+  understood: readonly UnderstoodFilter[];
+  /** Takes one read filter off. */
+  onRemoveFilter: (kind: UnderstoodKind) => void;
   onChange: (next: ListRequest) => void;
 }
 
@@ -81,14 +89,20 @@ function NoStories({
   term,
   request,
   correction,
+  understood,
+  onRemoveFilter,
   onChange,
-}: Pick<SearchStoriesTabProps, 'term' | 'request' | 'correction' | 'onChange'>) {
+}: Omit<SearchStoriesTabProps, 'list' | 'isSettling'>) {
   const { t } = useSearchTranslation();
+  const isFiltered = understood.length > 0;
   return (
     <div className="flex flex-col gap-4 border-t border-hairline pt-6">
+      <SearchUnderstoodChips filters={understood} onRemove={onRemoveFilter} />
       {/* After "Search for … instead", the suggestion still stands above (SEARCH-2a). */}
       <SearchCorrectionLine correction={correction} />
-      <h3 className="m-0 type-subheading text-ink-heading">{t('stories.none', { term })}</h3>
+      <h3 className="m-0 type-subheading text-ink-heading">
+        {isFiltered ? t('stories.noneFiltered') : t('stories.none', { term })}
+      </h3>
       <ul className="m-0 flex list-disc flex-col gap-2 pl-6 type-body text-ink-muted">
         <li>{t('stories.tipSpelling')}</li>
         <li>{t('stories.tipFewer')}</li>
@@ -139,21 +153,25 @@ function SortSelect({ request, onChange }: Pick<SearchStoriesTabProps, 'request'
  * @returns the results column
  */
 function StoryRows(props: SearchStoriesTabProps) {
-  const { term, request, list, correction, onChange } = props;
+  const { term, request, list, correction, understood, onChange } = props;
   const { t } = useSearchTranslation();
   const headingId = useId();
   if (list.loadFailed) return <Notice tone="error">{t('page.loadFailed')}</Notice>;
   if (!list.isLoaded || list.total === null || props.isSettling) return null;
-  if (list.total === 0) {
-    return <NoStories term={term} request={request} correction={correction} onChange={onChange} />;
-  }
+  if (list.total === 0) return <NoStories {...props} />;
   const covers = designsForRow(list.stories);
+  // SEARCH-2c: once filters are read from the words, the heading counts without the words.
+  const heading =
+    understood.length > 0
+      ? t('stories.headingFiltered', { count: list.total })
+      : t('stories.heading', { count: list.total, term });
   return (
     <div className="flex flex-col gap-4">
+      <SearchUnderstoodChips filters={understood} onRemove={props.onRemoveFilter} />
       <SearchCorrectionLine correction={correction} />
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pb-4">
         <h2 id={headingId} aria-live="polite" className="m-0 type-h2 text-ink-heading">
-          {t('stories.heading', { count: list.total, term })}
+          {heading}
         </h2>
         <SortSelect request={request} onChange={onChange} />
       </div>

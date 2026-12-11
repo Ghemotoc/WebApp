@@ -96,7 +96,11 @@
     "none": "No stories match “{{term}}”",
     "tipSpelling": "Check the spelling.",
     "tipFewer": "Use fewer or shorter words.",
-    "tipTag": "Search for a tag, such as “fantasy”."
+    "tipTag": "Search for a tag, such as “fantasy”.",
+    "headingFiltered_one": "{{count}} story",
+    "headingFiltered_few": "{{count}} stories",
+    "headingFiltered_other": "{{count}} stories",
+    "noneFiltered": "No stories match these filters"
   },
   "scope": {
     "label": "Search in"
@@ -109,5 +113,10 @@
     "didYouMean": "Did you mean <go>{{suggestion}}</go>?",
     "showing": "Showing results for <strong>{{suggestion}}</strong>.",
     "searchInstead": "Search for <go>{{typed}}</go> instead"
+  },
+  "understood": {
+    "label": "Filters read from the search",
+    "title": "Filters:",
+    "remove": "Remove filter {{filter}}"
   }
 }
