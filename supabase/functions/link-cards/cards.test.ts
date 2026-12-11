@@ -138,10 +138,16 @@ describe('the story card (board P02)', () => {
     expect(card.props.style?.background).toBe(cardColours.lilac);
   });
 
-  it('carries the quiet cat alone as its brand mark, never a typed product name (Version 46)', () => {
+  it('carries one big cat cropped by the bottom-right corner, never a typed product name (Version 47)', () => {
     const card = cardTreeFor(story(), english, brand);
     const pictures = nodesOf(card).filter((node) => node.type === 'img');
     expect(pictures.map((picture) => picture.props.src)).toEqual([brand.mark]);
+    const cat = pictures[0];
+    expect(cat?.props.width).toBe(300);
+    expect(cat?.props.style).toMatchObject({ position: 'absolute', right: -48, bottom: -84 });
+    // The cat is drawn first, so the words are painted over it.
+    const parts = Array.isArray(card.props.children) ? card.props.children : [];
+    expect(parts[0]).toBe(cat);
     expect(textsOf(card)).not.toContain('Example');
   });
 

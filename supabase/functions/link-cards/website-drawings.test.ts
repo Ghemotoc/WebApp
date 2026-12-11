@@ -118,6 +118,21 @@ function textsOf(child: CardChild | CardChild[] | undefined): string[] {
 }
 
 /**
+ * Every node of a card, depth first.
+ *
+ * @param node - the card
+ * @returns the nodes
+ */
+function nodesOf(node: CardChild): CardNode[] {
+  if (typeof node === 'string') return [];
+  const children = node.props.children;
+  let list: CardChild[] = [];
+  if (Array.isArray(children)) list = children;
+  else if (children !== undefined) list = [children];
+  return [node, ...list.flatMap((child) => nodesOf(child))];
+}
+
+/**
  * The words of a card, joined.
  *
  * @param card - the card
@@ -148,6 +163,12 @@ describe('the site card (board P05 "Home")', () => {
     expect(wordsOf(card)).not.toContain('ألف');
     expect(wordsOf(card)).toContain('A Christmas Carol');
     expect(canDrawCard(site({ covers }))).toBe(true);
+  });
+
+  it('keeps the wordmark and has no big cat in the corner (Version 47)', () => {
+    const card = cardTreeFor(site(), english, brand);
+    const pictures = nodesOf(card).filter((node) => node.type === 'img');
+    expect(pictures.some((picture) => picture.props.style?.position === 'absolute')).toBe(false);
   });
 
   it('gives the words the whole card when there is no cover', () => {
@@ -189,7 +210,8 @@ describe('the writing guide card (board P05, pink)', () => {
     expect(card.props.style?.background).toBe(cardColours.pink);
     expect(texts).toContain('Writing guide · 6 min');
     expect(texts).toContain('Beating writer’s block');
-    expect(texts).toContain('Small habits that get a stuck chapter moving again.');
+    // Two lines of 36 px beside the circle, clear of the cat: the summary is cut at a word.
+    expect(texts).toContain('Small habits that get a stuck chapter');
     expect(texts).toContain('Getting started');
   });
 

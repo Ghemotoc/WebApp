@@ -13,6 +13,7 @@
  * card-parts.ts, the words in website-words.ts and the shared helpers in cards.ts.
  */
 import {
+  bigCat,
   cardFoot,
   cardFrame,
   cardTitle,
@@ -26,6 +27,7 @@ import {
   withoutEndStop,
   WORDMARK_FONT,
   wordsColumn,
+  wordsWidthBeside,
 } from './card-parts.ts';
 import {
   box,
@@ -123,11 +125,13 @@ export function siteCard(details: SiteCardDetails, cardWords: CardWords, brand: 
   const top: CardNode[] = [wordmark(brand), mediumTitle(homeHeadline(details.home), cardColours.ink)];
   const lede = homeLede(details.home);
   if (lede !== '') top.push(twoLines(lede, cardColours.body));
-  const foot = words({ fontWeight: 600, fontSize: 30, lineHeight: '36px', whiteSpace: 'nowrap' }, cardWords.card.siteKinds);
+  const foot = cardFoot(cardWords.card.siteKinds);
   const covers = siteCovers(details);
-  if (covers === null) return cardFrame(cardColours.white, cardColours.ink, [wordsColumn(top, foot, 0)]);
+  // The site card carries the wordmark and no big cat (canvas Version 47), so its words need
+  // no room kept clear on the right.
+  if (covers === null) return cardFrame(cardColours.white, cardColours.ink, [wordsColumn(top, foot, 0, false)]);
   // The words come first here, so the column's room is the card less the covers and the gap.
-  const column = wordsColumn(top, foot, SITE_COVERS_WIDTH);
+  const column = wordsColumn(top, foot, SITE_COVERS_WIDTH, false);
   return cardFrame(cardColours.white, cardColours.ink, [column, covers]);
 }
 
@@ -146,11 +150,12 @@ function iconCard(
   const isLight = isLightColour(parts.background);
   const textColour = isLight ? cardColours.ink : cardColours.white;
   const top: CardNode[] = [kicker(parts.kickerText), cardTitle(parts.title, textColour)];
-  if (parts.line !== '') top.push(twoLines(parts.line, isLight ? cardColours.body : cardColours.white));
+  const lineColour = isLight ? cardColours.body : cardColours.white;
+  if (parts.line !== '') top.push(twoLines(parts.line, lineColour, wordsWidthBeside(FACE_SIZE)));
   return cardFrame(parts.background, textColour, [
     iconCircle(parts.icon),
-    wordsColumn(top, cardFoot(parts.foot, brand, !isLight), FACE_SIZE),
-  ]);
+    wordsColumn(top, cardFoot(parts.foot), FACE_SIZE),
+  ], bigCat(brand, !isLight));
 }
 
 /**
@@ -254,7 +259,7 @@ export function joinCard(details: JoinCardDetails, cardWords: CardWords, brand: 
     cardTitle(homeHeadline(details.home), cardColours.white),
     callButton(cardWords.card.joinFree, { fill: cardColours.white, text: RASPBERRY }),
   ];
-  return cardFrame(RASPBERRY, cardColours.white, [wordsColumn(top, cardFoot('', brand, true), 0)]);
+  return cardFrame(RASPBERRY, cardColours.white, [wordsColumn(top, cardFoot(''), 0)], bigCat(brand, true));
 }
 
 /**
@@ -272,7 +277,7 @@ export function inviteCard(cardWords: CardWords, brand: CardBrand): CardNode {
     cardTitle(fillIn(card.inviteTitle, { site: brand.name }), cardColours.white),
     callButton(card.acceptInvitation, { fill: RASPBERRY, text: cardColours.white }),
   ];
-  return cardFrame(cardColours.ink, cardColours.white, [wordsColumn(top, cardFoot('', brand, true), 0)]);
+  return cardFrame(cardColours.ink, cardColours.white, [wordsColumn(top, cardFoot(''), 0)], bigCat(brand, true));
 }
 
 /**
