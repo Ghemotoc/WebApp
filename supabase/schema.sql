@@ -3553,7 +3553,7 @@ END),
     CONSTRAINT "stories_rank_badge_tag_ids_check" CHECK ((("rank_badge_tag_ids" IS NULL) OR ("cardinality"("rank_badge_tag_ids") <= 3))),
     CONSTRAINT "stories_set_in_countries_are_codes" CHECK ((("cardinality"("set_in_countries") <= 5) AND ("array_to_string"("set_in_countries", ','::"text") ~ '^([A-Z]{2}(,[A-Z]{2})*)?$'::"text"))),
     CONSTRAINT "stories_slug_shape" CHECK ((("slug" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::"text") AND ("char_length"("slug") <= 80))),
-    CONSTRAINT "stories_title_length" CHECK ((("char_length"("btrim"("title")) >= 1) AND ("char_length"("btrim"("title")) <= 120)))
+    CONSTRAINT "stories_title_length" CHECK ((("char_length"("btrim"("title")) >= 1) AND ("char_length"("btrim"("title")) <= 200)))
 );
 
 
@@ -3698,6 +3698,10 @@ COMMENT ON CONSTRAINT "stories_cover_design_is_approved" ON "public"."stories" I
 
 
 COMMENT ON CONSTRAINT "stories_cover_style_fits_kind" ON "public"."stories" IS 'An automatic cover is a Label; a drawn cover is Label, Big title or Initial; an upload is Picture or Custom (CALM-4).';
+
+
+
+COMMENT ON CONSTRAINT "stories_title_length" ON "public"."stories" IS 'A title has 1 to 200 characters, spaces included: the Kindle Direct Publishing limit (TITLES-1; Robert, 11 Dec 2026).';
 
 
 
@@ -14103,7 +14107,7 @@ CREATE TABLE IF NOT EXISTS "public"."chapters" (
     "show_line_numbers" boolean DEFAULT false NOT NULL,
     "own_rating" "public"."story_rating",
     CONSTRAINT "chapters_code_shape" CHECK (("code" ~ '^[a-z0-9]{8}$'::"text")),
-    CONSTRAINT "chapters_draft_title_length" CHECK (("char_length"("draft_title") <= 120)),
+    CONSTRAINT "chapters_draft_title_length" CHECK (("char_length"("draft_title") <= 200)),
     CONSTRAINT "chapters_draft_version_positive" CHECK (("draft_version" >= 1)),
     CONSTRAINT "chapters_kind_known" CHECK (("kind" = ANY ("public"."chapter_kinds"()))),
     CONSTRAINT "chapters_layout_known" CHECK (("layout" = ANY (ARRAY['prose'::"text", 'play'::"text", 'poem'::"text"]))),
@@ -14176,6 +14180,10 @@ COMMENT ON COLUMN "public"."chapters"."show_line_numbers" IS 'Readers see a poem
 
 
 COMMENT ON COLUMN "public"."chapters"."own_rating" IS 'A poem''s own rating, never lower than its book''s; null means the same as the book (board D15, NEWLOOK-7b). Checked by chapter_is_readable(). Set with set_chapter_rating().';
+
+
+
+COMMENT ON CONSTRAINT "chapters_draft_title_length" ON "public"."chapters" IS 'A chapter title has up to 200 characters, spaces included (TITLES-1; Robert, 11 Dec 2026).';
 
 
 
@@ -21269,9 +21277,9 @@ CREATE OR REPLACE FUNCTION "public"."check_story_basics"("clean_title" "text", "
 declare
   chosen_category_id uuid;
 begin
-  -- Step 1: the title and the blurb fit their limits (S1-E3-01).
-  if char_length(clean_title) not between 1 and 120 then
-    raise exception 'A title needs 1 to 120 characters (S1-E3-01).' using errcode = 'check_violation';
+  -- Step 1: the title and the blurb fit their limits (S1-E3-01; titles up to 200, TITLES-1).
+  if char_length(clean_title) not between 1 and 200 then
+    raise exception 'A title needs 1 to 200 characters (TITLES-1).' using errcode = 'check_violation';
   end if;
   if char_length(clean_blurb) > 500 then
     raise exception 'A blurb can have at most 500 characters (S1-E3-01).' using errcode = 'check_violation';
@@ -50763,8 +50771,9 @@ begin
   if refusal is not null then
     return jsonb_build_object('outcome', refusal);
   end if;
-  if char_length(clean_title) > 120 then
-    raise exception 'A chapter title can have at most 120 characters (S1-E3-02a).' using errcode = 'check_violation';
+  -- A title of up to 200 characters, spaces included (TITLES-1; Robert, 11 Dec 2026).
+  if char_length(clean_title) > 200 then
+    raise exception 'A chapter title can have at most 200 characters (TITLES-1).' using errcode = 'check_violation';
   end if;
   update public.chapters set
     draft_title = clean_title,
@@ -53958,9 +53967,10 @@ begin
   if chapter.draft_version <> expected_version then
     return jsonb_build_object('status', 'conflict', 'version', chapter.draft_version, 'saved_at', chapter.draft_saved_at);
   end if;
-  -- Step 4: the rules (rule 8): length, no HTML, safe links, ş/ţ corrected; then pictures and cards.
-  if char_length(clean_title) > 120 then
-    raise exception 'A chapter title can have at most 120 characters (S1-E3-02a).' using errcode = 'check_violation';
+  -- Step 4: the rules (rule 8): length (titles up to 200, TITLES-1), no HTML, safe links, ş/ţ
+  -- corrected; then pictures and cards.
+  if char_length(clean_title) > 200 then
+    raise exception 'A chapter title can have at most 200 characters (TITLES-1).' using errcode = 'check_violation';
   end if;
   clean_body := public.check_chapter_text(body);
   perform public.check_chapter_pictures(clean_body, caller_id);
