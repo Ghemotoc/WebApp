@@ -397,6 +397,11 @@
       "removed": "Your Teacher badge was removed. You can ask for it again."
     },
     "confirm": {
+      "band": {
+        "title1": "Teacher",
+        "title2": "badge.",
+        "lead": "Classes get private spaces with no adverts, and only the class sees them."
+      },
       "documentTitle": "School address · {{productName}}",
       "approved": "It shows on the profile, and class spaces can now be opened.",
       "waiting_for_staff": "A moderator now checks that the address belongs to a school. The answer arrives in notifications.",

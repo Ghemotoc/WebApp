@@ -73,9 +73,9 @@ export function CheckYourEmail({
         >
           <ActionIcon name="mail" size={28} />
         </span>
-        <h3 className="m-0 min-w-0 font-heading type-heading font-bold text-ink-heading">
+        <h2 className="m-0 min-w-0 type-title text-ink-heading">
           {t(joinsWaitlist ? 'signUp.sent.waitlistHeading' : 'signUp.sent.heading')}
-        </h3>
+        </h2>
       </div>
       <p className="m-0 text-ink-muted">{t(bodyKey(isLinkSignUp, joinsWaitlist), { email })}</p>
       {/* On the list: confirming the email keeps the place; staff let people in (WAITLIST-1). */}

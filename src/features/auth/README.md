@@ -6,7 +6,7 @@ Who is signed in, signing up, confirming the email, logging in and out, and pass
 
 Sign-up (S1-E2-01):
 
-- `components/SignUpPage.tsx`: `/sign-up` and `/join/<code>` (board 2.1): the hero and the card. While `invite_only` is on and there is no working invite, the card shows `InviteGate` (off since OPEN-SIGNUP, Robert, 2 Dec 2026: a code is optional, a working one is still used and a dead one is dropped with a note); once sent, `CheckYourEmail`; otherwise the steps and `SignUpForm`. `hooks/useInviteGateForm.ts` keeps the gate's code field: an empty code gets its own error, and after a code that didn't work the field keeps it, takes the focus and shows why (S1-E2-QA).
+- `components/SignUpPage.tsx`: `/sign-up` and `/join/<code>` (board 2.1): the hero and the card. While `invite_only` is on and there is no working invite, the card shows `InviteGate` (off since OPEN-SIGNUP, Robert, 2 Dec 2026: a code is optional, a working one is still used and a dead one is dropped with a note); once sent, `CheckYourEmail`, and the band says "Check the email." (board H08, NEWLOOK-11); otherwise the steps and `SignUpForm`. `hooks/useInviteGateForm.ts` keeps the gate's code field: an empty code gets its own error, and after a code that didn't work the field keeps it, takes the focus and shows why (S1-E2-QA).
 - `components/SignUpForm.tsx` with `PasswordFields`, `DateOfBirthField` and `TermsCheckbox`; `hooks/useSignUpForm.ts` holds the answers and runs the checks.
 - `components/ConfirmEmailPage.tsx`: `/auth/confirm`, where the confirmation and log-in emails land, drawn in the shared `AuthCard` on the lilac band (board H03, NEWLOOK-11); a used link offers "Sign up again".
 - `components/AccountLinks.tsx`: the top bar's "Join for free" while signed out.
@@ -37,7 +37,7 @@ Google, Apple, Microsoft and passkeys (S1-E2-09), behind the `social_login` and 
 
 - `components/SocialSignUp.tsx`: "or sign up with" under the sign-up form, with `SocialButtons` in its `row` look (one centred row of the providers' own logos, `src/assets/brands/`, boards H01 and H05, NEWLOOK-11) and the age line; `useSignUpForm.continueWith()` checks everything but the email and password first.
 - `components/OtherWaysToLogIn.tsx`: after the log-in form, `OrDivider` ("or log in with"), then the providers' tiles with "Use a passkey" at the end of the same row (board H05, NEWLOOK-11). `SignInPage` sits in `JoinBand` like the sign-up page.
-- `components/SocialReturnPage.tsx`: `/auth/social-return`, where the providers send the person back; `api/socialReturn.ts` decides what happens.
+- `components/SocialReturnPage.tsx`: `/auth/social-return`, where the providers send the person back, on the lilac joining band (board H04, NEWLOOK-11); `api/socialReturn.ts` decides what happens.
 - `api/socialSignIn.ts`: leaving for a provider, the answers kept in sessionStorage, `finish_social_sign_up()`, `cancel_social_sign_up()` and the passkey log-in.
 - `api/staffSignIn.ts` (S1-E2-07c): `finish_staff_sign_in()`, which makes or recognises a staff account after a Google sign-in on the staff domain (the return page then goes to `/staff`), and `is_staff_email()`, which lets the sign-up form refuse a staff address in words.
 - Settings › Ways to log in lives in `src/features/account/` (`LoginMethodsSection`).
