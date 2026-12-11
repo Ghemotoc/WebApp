@@ -13,6 +13,7 @@
  * answers a user ID.
  */
 import type { AppSupabaseClient } from '@/lib/supabase';
+import type { SearchPart, SearchUnderstanding } from '../lib/searchUnderstanding';
 
 /** A writer a search found. */
 export interface FoundWriter {
@@ -162,4 +163,51 @@ export async function fetchSearchSuggestion(
   const { data, error } = await client.rpc('search_suggestion', { term });
   if (error !== null) throw new Error(`Could not read the search suggestion: ${error.message}`);
   return typeof data === 'string' && data.trim() !== '' ? data : null;
+}
+
+/**
+ * What the database reads in a search in plain words: the filters it names and the words left
+ * (SEARCH-2c, board A08b).
+ *
+ * @param client - the shared Supabase client
+ * @param term - what the reader typed
+ * @returns the parts in the order typed, or null when no filter is named, the search is a story's
+ *   title, or it is too long to read
+ * Errors: throws when the database can't be reached.
+ */
+export async function fetchSearchUnderstanding(
+  client: AppSupabaseClient,
+  term: string,
+): Promise<SearchUnderstanding | null> {
+  const { data, error } = await client.rpc('understand_search', { term });
+  if (error !== null) throw new Error(`Could not read the search: ${error.message}`);
+  return understandingFrom(data);
+}
+
+/** The part kinds the database may send back. */
+const partKinds: readonly SearchPart['kind'][] = [
+  'words',
+  'filler',
+  'genre',
+  'language',
+  'completion',
+  'rating',
+];
+
+/**
+ * Checks the database's answer, keeping only parts of a known shape.
+ *
+ * @param data - understand_search()'s answer
+ * @returns the understanding, or null when there is none
+ */
+function understandingFrom(data: unknown): SearchUnderstanding | null {
+  if (data === null || typeof data !== 'object' || !('parts' in data)) return null;
+  const parts: SearchPart[] = [];
+  for (const part of entriesOf(data.parts)) {
+    const kind = partKinds.find((each) => each === part.kind);
+    if (kind === undefined) continue;
+    const value = typeof part.value === 'string' ? part.value : null;
+    parts.push({ kind, text: textOf(part.text), value });
+  }
+  return parts.length === 0 ? null : { parts };
 }
