@@ -21,7 +21,8 @@
     "landingPages": "Landing pages",
     "search": "Search and sharing",
     "branding": "Branding",
-    "listPages": "Genre and tag pages"
+    "listPages": "Genre and tag pages",
+    "joinPrompt": "Join prompt"
   },
   "picker": {
     "label": "Language and country",
@@ -396,6 +397,38 @@
     "failures": {
       "not_allowed": "Only staff with the website area can see this.",
       "unreachable": "We couldn’t reach the database. Check your connection and try again."
+    }
+  },
+  "joinPrompt": {
+    "heading": "Join prompt for visitors",
+    "intro": "The line under the join prompt's text, such as an offer with an end date. A language with no line live shows the English one; a line past its end shows nowhere.",
+    "savedLabel": "Promotion lines",
+    "liveNoEnd": "Live now, no end",
+    "liveUntil": "Live now, until {{until}}",
+    "startsOn": "From {{from}}",
+    "ended": "Ended {{until}}",
+    "editLabel": "Edit the {{language}} line",
+    "removeLabel": "Remove the {{language}} line",
+    "newHeading": "New line",
+    "editHeading": "Change the line",
+    "language": "Language",
+    "words": "Line",
+    "wordsHint": "At most {{count}} characters.",
+    "missingWords": "Write the line.",
+    "showsFromDate": "Shows from",
+    "showsFromTime": "At",
+    "showsFromNote": "Left empty, it shows from now.",
+    "endsDate": "Ends on",
+    "endsTime": "At",
+    "endsNote": "Left empty, it shows until it is removed.",
+    "save": "Save line",
+    "cancel": "Cancel",
+    "saved": "Line saved.",
+    "removed": "Line removed.",
+    "failures": {
+      "notAllowed": "Changing the join prompt needs the website area.",
+      "refused": "The line wasn't saved: check the language, the words and that it ends after it starts.",
+      "failed": "Something went wrong. Try again."
     }
   }
 }

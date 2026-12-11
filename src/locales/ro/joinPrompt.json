@@ -1,0 +1,17 @@
+{
+  "dialog": {
+    "heading": "Păstrează fiecare poveste începută",
+    "body": "Salvează locul din fiecare carte și urmărește scriitori. Gratuit, într-un minut.",
+    "join": "Înscrie-te gratuit",
+    "orJoinWith": "sau înscrie-te cu",
+    "otherWays": "Înscrie-te altfel",
+    "joinWithGoogle": "Înscrie-te cu Google",
+    "joinWithApple": "Înscrie-te cu Apple",
+    "joinWithMicrosoft": "Înscrie-te cu Microsoft",
+    "haveAccount": "Ești deja membru?",
+    "logIn": "Conectează-te",
+    "notNow": "Nu acum",
+    "covers": "Povești de început",
+    "coverName": "{{title}} de {{writer}}"
+  }
+}
