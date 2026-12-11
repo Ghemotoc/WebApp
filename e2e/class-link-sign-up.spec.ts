@@ -135,7 +135,13 @@ test.describe('the class link as the invitation (IDEAS-3c)', () => {
     }) => {
       await checkScreen(page, { ...view, address: `/class/${fivePlaces}` });
       // The invitation's main link says "Join free" since the new look (board G01, NEWLOOK-10).
-      await expect(page.getByRole('link', { name: /Join free|Înscrie-te gratuit/ })).toBeVisible();
+      // From 1024 px the top bar shows its own "Join free" too, so the check looks in the card.
+      const invitation = page.getByRole('region', {
+        name: /You’re invited to the class space|Ești invitat în spațiul clasei/,
+      });
+      await expect(
+        invitation.getByRole('link', { name: /Join free|Înscrie-te gratuit/ }),
+      ).toBeVisible();
     });
   }
 });
