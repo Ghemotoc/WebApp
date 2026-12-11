@@ -92,7 +92,10 @@ test.describe('the age check', () => {
 
   test('explains both methods and passes with an ID document', async ({ browser }) => {
     const page = await openSignedIn(browser, '/age-check');
-    await expect(page.getByRole('heading', { level: 1, name: 'Confirm age' })).toBeVisible();
+    // Since board H09 (NEWLOOK-11) the band's "One quick check." is the h1 and the card says
+    // "Confirm age".
+    await expect(page.getByRole('heading', { level: 1, name: 'One quick check.' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Confirm age' })).toBeVisible();
     await expect(page.getByText('Quick selfie')).toBeVisible();
     await expect(page.getByText('Use an ID document')).toBeVisible();
     await expect(page.getByText('Never your photo or your document.')).toBeVisible();

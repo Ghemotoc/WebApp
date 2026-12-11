@@ -7,12 +7,12 @@
  * The page's one h1 is the band's title, as on the sign-up and log-in pages.
  * Who uses it: ForgotPasswordPage, ResetPasswordPage and ConfirmEmailPage. SignUpPage and
  * SignInPage draw JoinBand themselves, because their band holds more.
- * What it calls: JoinBand and its shared title and lead styles.
+ * What it calls: JoinBand and JoinBandTitle.
  */
 import type { ReactNode } from 'react';
 
 import { JoinBand } from '@/components/ui/JoinBand';
-import { joinLeadClasses, joinTitleClasses } from '@/components/ui/joinBandStyles';
+import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
 
 /** The band's words at the left: the big title, one line of it per entry, and the lead. */
 export interface AuthBandWords {
@@ -34,29 +34,6 @@ interface AuthCardProps {
 }
 
 /**
- * Renders the band's title, one line per entry, and the lead.
- *
- * @param band - the words
- * @returns the h1 and the lead paragraph
- */
-function AuthBandIntro({ band }: { band: AuthBandWords }) {
-  return (
-    <>
-      <h1 className={joinTitleClasses}>
-        {band.titleLines.map((line, index) => (
-          <span key={line} className="block">
-            {/* A space between the lines, so the title reads as one sentence when copied. */}
-            {index > 0 && ' '}
-            {line}
-          </span>
-        ))}
-      </h1>
-      <p className={joinLeadClasses}>{band.lead}</p>
-    </>
-  );
-}
-
-/**
  * Renders the band with the card.
  *
  * @returns the page
@@ -74,7 +51,7 @@ export function AuthCard({ documentTitle, band, heading, intro, children }: Auth
   return (
     <>
       <title>{documentTitle}</title>
-      <JoinBand intro={<AuthBandIntro band={band} />} card={card} cardLabel={heading} />
+      <JoinBand intro={<JoinBandTitle lines={band.titleLines} lead={band.lead} />} card={card} cardLabel={heading} />
     </>
   );
 }
