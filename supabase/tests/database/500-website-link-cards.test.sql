@@ -71,7 +71,7 @@ select is(length(public.link_card_details('help', 'c5000000-0000-4000-8000-00000
 
 create temporary table live_guide on commit drop as
 select live.id, live.content from public.cms_live_versions('guide') as live
-where live.market_code is null and live.language_code in ('ro', 'en')
+where live.market_code is null and live.language_code = 'en'
 limit 1;
 
 select isnt((select pg_temp.card_stale('guide', id) from live_guide), null,
@@ -79,7 +79,7 @@ select isnt((select pg_temp.card_stale('guide', id) from live_guide), null,
 select is((select public.link_card_details('guide', id) ->> 'title' from live_guide),
   (select content ->> 'title' from live_guide), 'the guide card names its guide');
 select isnt((select public.link_card_details('guide', id) ->> 'area' from live_guide), null,
-  'and its area');
+  'and its area, in the guide''s language');
 
 /* ---------- 4. Landing pages ---------- */
 
@@ -105,8 +105,8 @@ select is(public.link_card_details('landing',
 
 /* ---------- 5. What makes cards due again ---------- */
 
-select pg_temp.draw('site', public.link_card_fixed_subject('ro'), 'site-ro.png');
-select pg_temp.draw('join', public.link_card_fixed_subject('ro'), 'join-ro.png');
+select pg_temp.draw('site', public.link_card_fixed_subject('ro'), 'a5000000-0000-4000-8000-000000000001.png');
+select pg_temp.draw('join', public.link_card_fixed_subject('ro'), 'a5000000-0000-4000-8000-000000000002.png');
 update public.cms_versions set content = content || '{"lede": "Altă introducere."}'::jsonb
 where id = (select id from public.cms_live_versions('home_page') as live
             where live.entry_key = 'home' and live.market_code is null and live.language_code = 'ro');
@@ -114,25 +114,25 @@ select ok(pg_temp.card_stale('site', public.link_card_fixed_subject('ro'))
   and pg_temp.card_stale('join', public.link_card_fixed_subject('ro')),
   'a home page change makes the site and join cards due again');
 
-select pg_temp.draw('help', 'c5000000-0000-4000-8000-000000000001', 'help-ro.png');
+select pg_temp.draw('help', 'c5000000-0000-4000-8000-000000000001', 'a5000000-0000-4000-8000-000000000003.png');
 select ok(public.link_card_mark_website_due() >= 1
   and pg_temp.card_stale('help', 'c5000000-0000-4000-8000-000000000001'),
   'the hourly job makes a drawn website card due again');
 
 /* ---------- 6. What visitors get ---------- */
 
-select pg_temp.draw('site', public.link_card_fixed_subject('ro'), 'site-ro.png');
-select pg_temp.draw('join', public.link_card_fixed_subject('ro'), 'join-ro.png');
-select pg_temp.draw('help', 'c5000000-0000-4000-8000-000000000001', 'help-ro.png');
+select pg_temp.draw('site', public.link_card_fixed_subject('ro'), 'a5000000-0000-4000-8000-000000000001.png');
+select pg_temp.draw('join', public.link_card_fixed_subject('ro'), 'a5000000-0000-4000-8000-000000000002.png');
+select pg_temp.draw('help', 'c5000000-0000-4000-8000-000000000001', 'a5000000-0000-4000-8000-000000000003.png');
 select pg_temp.draw('landing', public.link_card_landing_subject('c5000000-0000-4000-8000-000000000011', 'ro'),
-  'landing-ro.png');
+  'a5000000-0000-4000-8000-000000000004.png');
 
 set local role anon;
-select is(public.website_link_card('help_page', 'link-card-help', 'ro') ->> 'path', 'help-ro.png',
+select is(public.website_link_card('help_page', 'link-card-help', 'ro') ->> 'path', 'a5000000-0000-4000-8000-000000000003.png',
   'a visitor gets a help page''s own card');
-select is(public.website_link_card('help_page', 'no-such-page', 'ro') ->> 'path', 'site-ro.png',
+select is(public.website_link_card('help_page', 'no-such-page', 'ro') ->> 'path', 'a5000000-0000-4000-8000-000000000001.png',
   'and the site card for a page without one');
-select is(public.landing_link_card('card-de-concurs', 'ro') ->> 'path', 'landing-ro.png',
+select is(public.landing_link_card('card-de-concurs', 'ro') ->> 'path', 'a5000000-0000-4000-8000-000000000004.png',
   'a visitor gets a landing page''s card in the address''s language');
 select throws_ok($$ select public.link_card_details('site', '00000000-0000-4000-8000-000000000000') $$,
   '42501', null, 'a visitor can''t read a card''s details');

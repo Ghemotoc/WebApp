@@ -241,12 +241,12 @@ begin
   if not found or not public.link_card_cms_version_counts(version_row) then
     return null;
   end if;
-  -- The area's title as visitors read it today, in the guide's language or English.
+  -- The area's title as visitors read it today, only in the guide's own language: a Romanian
+  -- card never mixes in an English area name (areas staff haven't translated stay off the card).
   select live.content ->> 'title' into area_title
   from public.cms_live_versions('guide_area') as live
   where live.entry_key = version_row.content ->> 'area' and live.market_code is null
-    and live.language_code in (version_row.language_code, 'en')
-  order by (live.language_code = version_row.language_code) desc
+    and live.language_code = version_row.language_code
   limit 1;
   return jsonb_build_object(
     'kind', 'guide',

@@ -490,8 +490,11 @@ grant execute on function public.link_card_worker_save(jsonb) to service_role;
  * run_link_card_worker: asks the link-cards Edge Function to draw the cards that are due, through
  * pg_net, with the Vault secrets link_card_worker_url and link_card_worker_key (the function holds
  * the same key as LINK_CARD_WORKER_KEY). Does nothing while either secret is unset (locally and
- * in CI) or when no card is due. Returns: true when the call was sent. Internal: pg_cron, every
- * 2 minutes, so a card is ready within a few minutes of a change.
+ * in CI) or when no card is due. One call draws at most 6 cards (an Edge Function call has about
+ * 2 s of processor time and a card takes up to 150 ms with its fonts; a Mac test hit the limit at
+ * 25), so it sends one call for every 6 due cards, at most 4 at a time; the claims skip each
+ * other's rows. Returns: true when a call was sent. Internal: pg_cron, every 2 minutes, so a card
+ * is ready within a few minutes of a change.
  */
 create or replace function public.run_link_card_worker()
 returns boolean
@@ -502,23 +505,29 @@ as $$
 declare
   worker_url text;
   worker_key text;
+  due_count integer;
 begin
+  -- Step 1: nothing to do without both secrets or without a due card.
   select decrypted_secret into worker_url from vault.decrypted_secrets where name = 'link_card_worker_url';
   select decrypted_secret into worker_key from vault.decrypted_secrets where name = 'link_card_worker_key';
-  if coalesce(worker_url, '') = '' or coalesce(worker_key, '') = ''
-     or not exists (select 1 from public.link_cards where link_cards.stale) then
+  select count(*) into due_count from (
+    select 1 from public.link_cards where link_cards.stale limit 24) as due;
+  if coalesce(worker_url, '') = '' or coalesce(worker_key, '') = '' or due_count = 0 then
     return false;
   end if;
-  perform net.http_post(
-    url := worker_url,
-    headers := jsonb_build_object('Authorization', 'Bearer ' || worker_key, 'Content-Type', 'application/json'),
-    body := '{}'::jsonb);
+  -- Step 2: one call for every 6 due cards (the batch the function claims), at most 4.
+  for call_number in 1 .. ceil(due_count / 6.0)::integer loop
+    perform net.http_post(
+      url := worker_url,
+      headers := jsonb_build_object('Authorization', 'Bearer ' || worker_key, 'Content-Type', 'application/json'),
+      body := '{}'::jsonb);
+  end loop;
   return true;
 end;
 $$;
 
 comment on function public.run_link_card_worker() is
-  'Internal: calls the link-cards Edge Function through pg_net when cards are due (NEWLOOK-13b); pg_cron every 2 minutes.';
+  'Internal: calls the link-cards Edge Function through pg_net when cards are due, one call for every 6 (at most 4) (NEWLOOK-13b); pg_cron every 2 minutes.';
 revoke all on function public.run_link_card_worker() from public, anon, authenticated;
 
 -- Naming the job makes this safe to run again: cron.schedule replaces a job of the same name.

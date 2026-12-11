@@ -9,7 +9,15 @@ import englishWords from '../../../src/locales/en/linkCards.json';
 import romanianWords from '../../../src/locales/ro/linkCards.json';
 
 import type { StoryCardDetails } from './cards';
-import { MAX_CARD_BYTES, handleLinkCards, isPng, isSameKey, type DueCard, type WorkerOptions } from './worker';
+import {
+  MAX_CARD_BYTES,
+  handleLinkCards,
+  isPng,
+  isSameKey,
+  withProductName,
+  type DueCard,
+  type WorkerOptions,
+} from './worker';
 
 /** A call the fake fetch saw. */
 interface SeenCall {
@@ -183,5 +191,14 @@ describe('isSameKey and isPng', () => {
   it('knows a PNG by its signature', () => {
     expect(isPng(pngBytes)).toBe(true);
     expect(isPng(new Uint8Array([0xff, 0xd8, 0xff]))).toBe(false);
+  });
+});
+
+describe('withProductName', () => {
+  it('fills the product name staff wrote as a placeholder, quotes and all', () => {
+    const due: DueCard = { card_id: 'card-1', version: 'v1', details: storyDetails('What {{productName}} can do') };
+    const filled = withProductName(due, 'Example "Books"');
+    expect(filled.details).toMatchObject({ title: 'What Example "Books" can do' });
+    expect(filled.version).toBe('v1');
   });
 });
