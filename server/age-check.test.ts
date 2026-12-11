@@ -114,6 +114,26 @@ describe('a notification', () => {
     expect(sent).toMatchObject({ yoti_session_id: 's1', outcome: 'passed', method: 'id_document' });
     expect(sent.signature).toBe(await hmacHex('result|s1|passed|id_document', 'test-secret'));
   });
+
+  it('sends a face estimate once, signed, for the database to judge against the date of birth', async () => {
+    const calls = fakeDatabase();
+    const faceService = {
+      ...service,
+      readNotification: async () => 's1',
+      fetchResult: async () =>
+        ({ outcome: 'passed', method: 'facial_estimation', estimatedAge: 27 }) as const,
+    };
+    const response = await handleNotification('{}', new Headers(), ready, faceService);
+    expect(await response.json()).toEqual({ stored: true });
+    expect(calls).toHaveLength(1);
+    expect(calls[0]?.address).toContain('/rpc/record_face_age_check');
+    const sent = JSON.parse(String(calls[0]?.init?.body)) as Record<string, unknown>;
+    expect(sent).toEqual({
+      yoti_session_id: 's1',
+      estimated_age: 27,
+      signature: await hmacHex('face|s1|27', 'test-secret'),
+    });
+  });
 });
 
 describe('the stand-in in real mode', () => {
