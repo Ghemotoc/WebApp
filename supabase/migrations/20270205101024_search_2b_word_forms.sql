@@ -28,7 +28,8 @@
  * Why: Arabic and Hebrew are mostly written without vowel marks, and a classic's title often has
  * them, so "كتاب" must find "كِتَاب". The marks dropped: Arabic U+0610-U+061A, U+064B-U+065F,
  * U+0670 and U+06D6-U+06ED, the Arabic tatweel U+0640 (a stretching line, not a letter), and Hebrew
- * points and cantillation U+0591-U+05C7. Letters are never touched.
+ * points and cantillation U+0591-U+05C7 (not the maqaf, paseq, sof pasuq or nun hafukha, which are
+ * punctuation). Letters are never touched.
  * Where it fits: every search compares folded text (story_search_text(), search_like_pattern(),
  * search_query()).
  */
@@ -40,7 +41,7 @@ set search_path = ''
 as $$
   select regexp_replace(
     public.normalise_tag(raw_text),
-    '[ؐ-ًؚ-ٰٟۖ-ۭـ֑-ׇ]',
+    '[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]',
     '',
     'g'
   );
