@@ -14,17 +14,29 @@
  *     without keeping the account. Opening any other page means the person is using the site
  *     again, so the account is kept (KeepByUsing).
  * Who uses it: AppLayout, around the notices and <Outlet />, inside MaintenanceGate.
- * What it calls: useMyAccountDeletion; ClosingAccountPage; KeepByUsing.
+ * What it calls: useMyAccountDeletion; ClosingAccountPage and KeepByUsing, each fetched only for
+ * a closing account, so they and the accountDeletion texts in both languages (about 3 KB
+ * compressed) stay out of every member's first download (the budgets in
+ * scripts/check-bundle-size.ts; NEWLOOK-9a).
  */
-import type { ReactNode } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 
 import { ACCOUNT_CLOSING_PATH } from '@/lib/account-closing-path';
 
 import { useMyAccountDeletion } from '../hooks/useAccountDeletion';
 
-import { ClosingAccountPage } from './ClosingAccountPage';
-import { KeepByUsing } from './KeepByUsing';
+/** The closing page, in its own file, fetched the first time it is needed. */
+const ClosingAccountPage = lazy(async () => {
+  const module = await import('./ClosingAccountPage');
+  return { default: module.ClosingAccountPage };
+});
+
+/** The "opening the account again" step, in its own file, fetched the first time it is needed. */
+const KeepByUsing = lazy(async () => {
+  const module = await import('./KeepByUsing');
+  return { default: module.KeepByUsing };
+});
 
 /** Pages a closing account can still open: logging in as someone else, and the legal texts. */
 const openPathPrefixes = ['/sign-in', '/join', '/legal', '/auth/'];
@@ -42,11 +54,18 @@ export function AccountClosingGate({ children }: { children: ReactNode }) {
   // Step 1: an open account, a signed-out visitor or a page that stays reachable: the page itself.
   if (deletion.data?.state !== 'closing' || isOpenPath) return <>{children}</>;
   // Step 2: an unused account on any page but the download page is being used again: keep it.
+  // Nothing shows for the moment the code takes to arrive, rather than the page behind it.
   if (deletion.data.reason === 'unused' && pathname !== ACCOUNT_CLOSING_PATH) {
-    return <KeepByUsing />;
+    return (
+      <Suspense fallback={null}>
+        <KeepByUsing />
+      </Suspense>
+    );
   }
   // Step 3: otherwise the closing page.
   return (
-    <ClosingAccountPage deleteAfter={deletion.data.deleteAfter} reason={deletion.data.reason} />
+    <Suspense fallback={null}>
+      <ClosingAccountPage deleteAfter={deletion.data.deleteAfter} reason={deletion.data.reason} />
+    </Suspense>
   );
 }

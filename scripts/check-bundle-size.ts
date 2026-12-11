@@ -46,6 +46,10 @@ import { gzipSync } from 'node:zlib';
  * texts (auth.json, 5 KB compressed) now load with the auth screens only
  * (src/features/auth/registerAuthTranslations.ts), which brings the first load to 277 and the
  * reader to 350; the budgets stay where they are, so the next features have that room.
+ * NEWLOOK-9a, 11 Dec 2026: DOB-1 and the Inbox button took the reader to 353.8 KB. The
+ * closing-account page and its step for unused accounts (with the accountDeletion texts in both
+ * languages) now load only for a closing account (AccountClosingGate), which brings the first load
+ * to 277 and the reader to 351; the budgets stay.
  */
 export const budgetsInKilobytes = { firstLoad: 281, chapterReader: 353 };
 
