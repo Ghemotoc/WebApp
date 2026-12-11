@@ -77,7 +77,10 @@ export function SpaceBlockedList({ space }: { space: Space }) {
   const list = blocked.data ?? [];
   if (list.length === 0 && !unblocking.isDone && !blocked.isError) return null;
   return (
-    <section aria-labelledby="space-blocked-heading" className="flex flex-col gap-4">
+    <section
+      aria-labelledby="space-blocked-heading"
+      className="flex min-w-0 scroll-mt-6 flex-col gap-4 rounded-card bg-surface px-6 py-6"
+    >
       <div className="flex flex-col gap-1">
         <h2
           id="space-blocked-heading"

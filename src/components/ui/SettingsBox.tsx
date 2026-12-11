@@ -29,7 +29,7 @@ export function SettingsBox({ id, heading, hint, children }: SettingsBoxProps) {
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className="flex min-w-0 scroll-mt-6 flex-col gap-3 rounded-card bg-surface px-6 py-6 md:px-7"
+      className="flex min-w-0 scroll-mt-6 flex-col gap-3 rounded-card bg-surface px-6 py-6"
     >
       <div className="flex flex-col gap-1">
         <h2 id={`${id}-heading`} className="m-0 type-heading">

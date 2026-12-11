@@ -105,7 +105,7 @@ test.describe('space moderators (FORUMS-2b, S1-E8-07)', () => {
     await expect(page.getByText('You’re a moderator now.')).toBeVisible();
     await expect(invite).toHaveCount(0);
     const runs = page.getByRole('region', { name: 'Who runs it' });
-    await expect(runs.getByText('Moderator: threads and members')).toBeVisible();
+    await expect(runs.getByText('Moderator · threads and members')).toBeVisible();
     await page.context().close();
   });
 
