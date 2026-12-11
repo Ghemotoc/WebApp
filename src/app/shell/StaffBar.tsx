@@ -70,8 +70,9 @@ export function StaffBar({
   return (
     // The staff top bar (board S01, NEWLOOK-14): one matte lilac bar across the full width, 72 px
     // under the 4 px Staff strip, so staff always know they are in the admin site. Nothing is glass
-    // in the new look, so it has no blur; it sits below the notch on phones (CALM-1).
-    <header className="sticky top-0 z-30 border-t-4 border-b border-t-(--staff-strip) border-b-(--panel-border) bg-(image:--nav-bar-bg) pt-[env(safe-area-inset-top)]">
+    // in the new look, so it has no blur; it sits below the notch on phones (CALM-1). It stays put
+    // only from 1024 px: on a phone its wrapped rows would cover the page under it (axe target-size).
+    <header className="z-30 border-t-4 lg:sticky lg:top-0 border-b border-t-(--staff-strip) border-b-(--panel-border) bg-(image:--nav-bar-bg) pt-[env(safe-area-inset-top)]">
       <Island
         aria-label={hasLinks ? t('staff.navigation') : undefined}
         className="flex min-h-18 flex-wrap items-center gap-x-5 gap-y-2 px-6 py-2"

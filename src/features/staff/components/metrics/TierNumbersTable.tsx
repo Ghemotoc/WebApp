@@ -18,6 +18,14 @@ import type { TierNumbers } from '../../api/metricsOverview';
 import { shareInTime, tierTotals } from '../../lib/tierShares';
 
 import { MetricsCard } from './MetricsCard';
+import {
+  staffTable,
+  staffTableBox,
+  staffTableCell,
+  staffTableHead,
+  staffTableHeading,
+  staffTableRow,
+} from '../../lib/staffTableClasses';
 
 /**
  * A tier's time limit as words: "1 hour", "24 hours", "7 days".
@@ -48,28 +56,30 @@ export function TierRows({
 }) {
   return (
     <>
-      <table className="hidden w-full border-collapse type-body md:table">
-        <thead>
-          <tr className="border-b border-border text-left text-ink-muted">
-            {headings.map((heading) => (
-              <th key={heading} scope="col" className="py-2 pr-4 font-semibold">
-                {heading}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.key} className="border-b border-border align-top">
-              {row.cells.map((cell, index) => (
-                <td key={headings[index]} className="py-3 pr-4 text-ink">
-                  {cell}
-                </td>
+      <div className={`hidden md:block ${staffTableBox}`}>
+        <table className={staffTable}>
+          <thead className={staffTableHead}>
+            <tr>
+              {headings.map((heading) => (
+                <th key={heading} scope="col" className={staffTableHeading}>
+                  {heading}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.key} className={staffTableRow}>
+                {row.cells.map((cell, index) => (
+                  <td key={headings[index]} className={`${staffTableCell} text-ink`}>
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <ul className="m-0 flex list-none flex-col gap-4 p-0 md:hidden">
         {rows.map((row) => (
           <li key={row.key} className="rounded-card border border-border p-4">
