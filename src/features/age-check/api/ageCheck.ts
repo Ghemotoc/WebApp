@@ -68,6 +68,11 @@ export interface AgeProofState {
   /** The latest day the file is deleted (yyyy-mm-dd), while it is still kept. */
   deleteBy: string | null;
   deletedAt: string | null;
+  /**
+   * The member's open age-check support ticket, opened by itself when a face didn't match the
+   * date of birth (DIDIT-1a); null for a manual check asked by hand after a failed check.
+   */
+  ticketId: string | null;
   /** The latest link to a parent or guardian, while it waits or after "Not for me". */
   guardian: { email: string; status: 'sent' | 'declined'; expiresAt: string } | null;
 }
@@ -79,6 +84,7 @@ interface AgeProofRow {
   sent_at: string | null;
   delete_by: string | null;
   deleted_at: string | null;
+  ticket_id: string | null;
   guardian: { email: string; status: 'sent' | 'declined'; expires_at: string } | null;
 }
 
@@ -103,6 +109,8 @@ function proofFrom(row: AgeProofRow | null | undefined): AgeProofState | null {
     sentAt: row.sent_at,
     deleteBy: row.delete_by,
     deletedAt: row.deleted_at,
+    // Older answers (before DIDIT-1b's ticket field) have no ticket_id: read it as none.
+    ticketId: row.ticket_id ?? null,
     guardian,
   };
 }

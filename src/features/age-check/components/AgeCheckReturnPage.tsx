@@ -57,7 +57,11 @@ function Message({ heading, body }: { heading: string; body: string }) {
  */
 function FailedMessage({ check }: { check: MyAgeCheck }) {
   const { t } = useTranslation('account');
-  if (check.proof?.canSend === true) return <NoMatchMessage check={check} />;
+  // "Age not confirmed" (board H10b) only after a face that didn't match the date of birth,
+  // which opens an age-check ticket by itself; a check that failed for another reason keeps the
+  // old message, and the manual check panel below asks for proof once a manual check is open.
+  const isFaceMismatch = check.proof?.canSend === true && check.proof.ticketId !== null;
+  if (isFaceMismatch) return <NoMatchMessage check={check} />;
   return (
     <>
       <Message
