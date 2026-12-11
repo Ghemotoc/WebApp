@@ -15,6 +15,9 @@ import { CaseRow } from './CaseRow';
 interface CaseListProps {
   cases: QueueCase[];
   isLoading: boolean;
+  /** The case open in the side panel, if any (board S02). */
+  openId: string | null;
+  onOpen: (caseId: string) => void;
 }
 
 /**
@@ -22,7 +25,7 @@ interface CaseListProps {
  *
  * @returns the section with its heading, the count line and the rows
  */
-export function CaseList({ cases, isLoading }: CaseListProps) {
+export function CaseList({ cases, isLoading, openId, onOpen }: CaseListProps) {
   const { t } = useTranslation('moderation');
   return (
     <section aria-labelledby="cases-heading" className="flex flex-col gap-4">
@@ -60,7 +63,12 @@ export function CaseList({ cases, isLoading }: CaseListProps) {
             </thead>
             <tbody className="max-md:block">
               {cases.map((theCase) => (
-                <CaseRow key={theCase.id} theCase={theCase} />
+                <CaseRow
+                  key={theCase.id}
+                  theCase={theCase}
+                  isOpen={theCase.id === openId}
+                  onOpen={onOpen}
+                />
               ))}
             </tbody>
           </table>
