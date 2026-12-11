@@ -205,7 +205,10 @@ describe('the page a shared link serves', () => {
     const statement =
       'Citește gratuit Stația meteo, o poveste din genul mister de Lia Scrie, pe Brand. Bunica notează vremea.';
     expect(html).toContain(`<meta name="description" content="${statement}">`);
-    expect(html).toContain(`<meta property="og:description" content="${statement}">`);
+    // NEWLOOK-13b, canvas Version 48: the card's line says what it is, then what to do.
+    expect(html).toContain(
+      '<meta property="og:description" content="Bunica notează vremea. Mister de Lia Scrie. Citește gratuit pe Brand.">',
+    );
     expect(html).toContain('<title>Stația meteo de Lia Scrie, Mister, Brand</title>');
     const [work, trail] = [
       ...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g),

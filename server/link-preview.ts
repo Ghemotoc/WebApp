@@ -8,8 +8,9 @@
  * logged in may see (get_link_preview(), never the tables; a classic chapter's text comes from
  * get_chapter(), SEO-FIX-2) and writes into the page's <head>:
  * - <title>, the description, the Open Graph tags (og:title, og:description, og:image, og:url,
- *   og:site_name), the Twitter card and a canonical link, so every app shows the same card: title,
- *   pen name, category, blurb and a plain picture in the drawn cover's colour (plum otherwise);
+ *   og:site_name), the Twitter card and a canonical link, so every app shows the same card: the
+ *   title, one line on what the link is and what to do (cardDescription(), NEWLOOK-13b) and the
+ *   drawn link card (or a plain picture in the cover's colour while it isn't drawn yet);
  * - for story pages, JSON-LD (schema.org CreativeWork) with the title, blurb, pen name, category
  *   (`genre`) and tags (`keywords`), and a keywords meta tag with the category and tags;
  * - for unknown addresses, shared passages and chapters visitors get no text from (16+ and 18+),
@@ -65,6 +66,7 @@ import {
   type PicturePreviewAddress,
 } from './picture-preview.ts';
 import { fetchSharedPassage } from './shared-passage.ts';
+import { shareLine } from './share-line.ts';
 
 /**
  * A shared address: a story page (/s/<story>), a chapter (/s/<story>/<chapter>) or a spot in a
@@ -537,6 +539,34 @@ export function pageDescription(preview: LinkPreview, siteName: string): string 
 }
 
 /**
+ * The line under a shared link's card (og:description and twitter:description): what the link is,
+ * then what to do, at most 140 characters (canvas Version 48, NEWLOOK-13b; server/share-line.ts).
+ * A shared passage keeps its quoted words (S1-E4-11) and a story without a writer's name keeps the
+ * preview's own words. Search engines keep pageDescription() in <meta name="description">.
+ *
+ * @param preview - the story's preview
+ * @param siteName - the product's name
+ * @returns the line as plain text
+ */
+export function cardDescription(preview: LinkPreview, siteName: string): string {
+  if (preview.passage !== null || preview.writerName === null) {
+    return previewText(preview).description;
+  }
+  const facts = {
+    title: preview.title,
+    chapterTitle: preview.chapterTitle,
+    writerName: preview.writerName,
+    genre: preview.genre ?? categoryName(preview),
+    blurb: preview.blurb,
+    isMature: preview.rating === '18_plus',
+    // A classic's author has no username here (GROWTH-4 reads it the same way).
+    isClassic: preview.writerHandle === null,
+    isChapter: preview.isChapter,
+  };
+  return shareLine(facts, previewWords(preview.languageCode), siteName);
+}
+
+/**
  * The page's <title>: "Title by pen name, genre, site" for a story page that carries the
  * statement (CALM-9s); the link preview's title otherwise.
  *
@@ -740,6 +770,7 @@ export function headTagsFor(
 ): string {
   const { title } = previewText(preview);
   const description = pageDescription(preview, page.siteName);
+  const cardLine = cardDescription(preview, page.siteName);
   const tags = [
     `<meta name="description" content="${escapeHtml(description)}">`,
     ...keywordTagsFor(preview),
@@ -747,11 +778,11 @@ export function headTagsFor(
     `<meta property="og:type" content="${preview.isChapter ? 'article' : 'book'}">`,
     `<meta property="og:site_name" content="${escapeHtml(page.siteName)}">`,
     `<meta property="og:title" content="${escapeHtml(title)}">`,
-    `<meta property="og:description" content="${escapeHtml(description)}">`,
+    `<meta property="og:description" content="${escapeHtml(cardLine)}">`,
     `<meta property="og:url" content="${escapeHtml(page.url)}">`,
     ...imageTagsFor(preview, page.origin),
     `<meta name="twitter:title" content="${escapeHtml(title)}">`,
-    `<meta name="twitter:description" content="${escapeHtml(description)}">`,
+    `<meta name="twitter:description" content="${escapeHtml(cardLine)}">`,
   ];
   // An unlisted story is shared by its link only, so it is noindex (S1-E11-36).
   // CALM-9s: an app-only story is noindex as well, with no structured data; a country-hidden
