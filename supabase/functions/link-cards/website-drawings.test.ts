@@ -249,7 +249,7 @@ describe('the writing guide card (board P05, pink)', () => {
 describe('the landing page card (board P05, the page’s colour)', () => {
   it('draws a contest on its theme’s colour with white words', () => {
     const card = cardTreeFor(landing(), english, brand);
-    expect(card.props.style?.background).toBe('#BA1650');
+    expect(card.props.style?.background).toBe('#CA064B');
     expect(card.props.style?.color).toBe(cardColours.white);
     expect(wordsOf(card)).toContain('Writing contest');
     expect(wordsOf(card)).toContain('The Winter Story Contest');
@@ -282,7 +282,7 @@ describe('the sign-up and invite cards (board P05)', () => {
   it('asks people to join, with the site’s headline and the button', () => {
     const card = cardTreeFor({ kind: 'join', language: 'en', home }, english, brand);
     const texts = wordsOf(card);
-    expect(card.props.style?.background).toBe('#BA1650');
+    expect(card.props.style?.background).toBe('#CA064B');
     expect(texts).toContain('Join free');
     expect(texts).toContain('Read more. Write more. Talk about it.');
   });

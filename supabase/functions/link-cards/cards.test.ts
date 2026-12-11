@@ -100,7 +100,7 @@ describe('the story card (board P02)', () => {
   it('draws Start reading as the raspberry main button with white words', () => {
     const card = cardTreeFor(story(), english, brand);
     const button = nodesOf(card).find((node) => node.props.children === 'Start reading');
-    expect(button?.props.style).toMatchObject({ background: '#BA1650', color: cardColours.white, height: 68 });
+    expect(button?.props.style).toMatchObject({ background: '#CA064B', color: cardColours.white, height: 68 });
   });
 
   it('draws an Everyone story’s drawn cover in its own colour', () => {
