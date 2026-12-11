@@ -95,7 +95,13 @@
     "signedByTeacher": "Signed by the teacher {{teacher}} on {{date}}.",
     "signedByProduct": "Signed by {{productName}} on {{date}}.",
     "nameNote": "The pupil’s name doesn’t show here, to protect pupils.",
-    "revokedOn": "This certificate was withdrawn on {{date}}, so it is no longer valid."
+    "revokedOn": "This certificate was withdrawn on {{date}}, so it is no longer valid.",
+    "cardTitle": "Check a code",
+    "codeHint": "Capitals and dashes don’t matter.",
+    "notePrivateTitle": "Pupils stay private",
+    "notePrivate": "No pupil’s name shows here.",
+    "noteAccountTitle": "No account needed",
+    "noteAccount": "Anyone can check a code."
   },
   "class": {
     "documentTitle": "Certificates: {{name}}",
