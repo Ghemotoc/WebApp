@@ -89,7 +89,7 @@ test.describe('spaces people create (FORUMS-2a, S1-E8-06)', () => {
     const page = await openAs(browser, 'blocker', fantasyAddress);
     await expect(page.getByText('The owner approves new members.')).toBeVisible();
     await expect(page.getByText(/Only members can post here/)).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Start a thread' })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'New thread' })).toHaveCount(0);
     await page.getByRole('button', { name: 'Join space' }).click();
     // A space that approves requests takes an optional note first (IDEAS-3d).
     await page.getByRole('button', { name: 'Send request' }).click();
@@ -109,7 +109,7 @@ test.describe('spaces people create (FORUMS-2a, S1-E8-06)', () => {
   test('the new member starts a thread in the space', async ({ browser }) => {
     const page = await openAs(browser, 'blocker', fantasyAddress);
     await expect(page.getByText('You’re a member of this space.')).toBeVisible();
-    await page.getByRole('link', { name: 'Start a thread' }).click();
+    await page.getByRole('link', { name: 'New thread' }).click();
     await expect(page).toHaveURL(/\/spaces\/fantasy-writers-circle\/new$/);
     await page.getByLabel('Title').fill(threadTitle);
     await page

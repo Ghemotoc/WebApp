@@ -2807,6 +2807,7 @@ The app draws no doodles, stickers or hand-drawn icons anywhere (Robert, 7 Nov 2
 - How a click travels: "Join space" (`SpaceJoinActions`) → `useMembership().join()` → `join_space()` → a `space_members` row, `active` for an open space and `pending` where the owner approves → the owner's `SpaceRequestsCard` → `decide_space_join_request()`.
 - Who may read, join and post is decided in SQL, once: `space_may_read()`, `space_may_join()`, `space_may_post()` (from `age_band()`: under 16, or 16 and over). Posting is checked by the `refuse_space_writer` trigger on `forum_threads` and `forum_posts`, so no forum write function needed to change; its hints (`space:join`, `space:pending`, `space:age`) become plain words in `forumWriteErrorFrom()`.
 - `space_json()` leaves the age group out for anyone outside it, so an adult never learns a space is for under-16s.
+- The page (board F08, NEWLOOK-9b): "New thread" lives in the header row (`SpaceJoinActions`), so the space's `ThreadList` hides its own start link; "Joined" opens `SpaceLeaveDialog` (Stay, Leave) before `leave_space()`.
 - Tests: `supabase/tests/database/227-spaces.test.sql`, `src/features/spaces/api/spaces.test.ts`, `e2e/spaces.spec.ts`.
 
 ## Space moderators (S1-E8-07; FORUMS-2b)

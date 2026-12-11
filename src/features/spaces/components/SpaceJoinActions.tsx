@@ -1,19 +1,25 @@
 /**
- * SpaceJoinActions: "Join space", "Request sent" with "Take back request", or "Leave space", and
- * the line under it that says what happens (bundle FORUMS-2, part a; S1-E8-06 criteria 3 and 4;
- * the board's header buttons and {{joinNote}}).
+ * SpaceJoinActions: the space header's row of buttons and the line under it (bundle FORUMS-2,
+ * part a; S1-E8-06 criteria 3 and 4; redrawn for board F08 of the website new look, NEWLOOK-9b).
  *
- * What the reader sees depends on the database's answer (space_viewer_json()): signed out, a
- * link to log in; the owner, "You run this space"; a member, "Leave space"; a pending request,
- * "Take back request"; someone who may join, "Join space" with how joining works here; anyone
- * else, why they can't join. In a space that approves each request, "Join space" opens a short
- * note to send with it (SpaceJoinRequestForm; bundle 14d IDEAS-3, part d). The note is a polite live region, so a screen reader hears the
- * change after a click.
- * Who shows it: SpaceHeaderCard. What it calls: useMembership → join_space(), leave_space().
+ * The row, left to right: "New thread" (the main button) for anyone who may post; then the
+ * membership button: a pressed quiet "Joined" for a member or moderator, which asks before
+ * leaving (SpaceLeaveDialog); "Take back request" for a pending request; "Join space" (the main
+ * button when the reader can't post yet) for someone who may join; then whatever the header adds
+ * (Share, Report, the moderators' links). Signed out, the row is one "Get in to join" link.
+ * The line under it says what happens (the database's answer, space_viewer_json()): the owner,
+ * "You run this space"; a member, "You're a member of this space"; and so on. It is a polite live
+ * region, so a screen reader hears the change after a click. In a space that approves each
+ * request, "Join space" opens a short note to send with it (SpaceJoinRequestForm; IDEAS-3d).
+ * Who shows it: SpaceHeaderCard. What it calls: useMembership → join_space(), leave_space();
+ * SpaceLeaveDialog.
  */
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
+import { ButtonRow } from '@/components/ui/ButtonRow';
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { nameOf } from '@/features/forums/lib/forumPeople';
@@ -24,6 +30,7 @@ import { spaceFailureText } from '../lib/spaceFailures';
 import { useSpacesTranslation } from '../registerSpacesTranslations';
 
 import { SpaceJoinRequestForm } from './SpaceJoinRequestForm';
+import { SpaceLeaveDialog } from './SpaceLeaveDialog';
 import { errorShownByHook } from '@/lib/errorShownByHook';
 
 /**
@@ -46,9 +53,11 @@ function noteKeyFor(space: Space): string {
 }
 
 /**
- * The one button that fits the reader's membership.
+ * The membership button: Joined (asks before leaving), Take back request, or Join space.
  *
- * @returns Join, Take back request, Leave, or nothing (the owner, or someone who can't join)
+ * @param props.space - the space
+ * @param props.membership - the join and leave actions
+ * @returns the button, or nothing for the owner and for someone who may not join
  */
 function MembershipButton({
   space,
@@ -58,17 +67,38 @@ function MembershipButton({
   membership: ReturnType<typeof useMembership>;
 }) {
   const { t } = useSpacesTranslation();
+  const [isLeaveOpen, setIsLeaveOpen] = useState(false);
   const viewer = space.viewer;
-  const isIn = viewer.membership === 'member' || viewer.membership === 'moderator';
-  if (isIn || viewer.membership === 'pending') {
-    const label = isIn ? t('join.leave') : t('join.cancelRequest');
+  // A moderator is a member too (S1-E8-07), and can leave like one.
+  if (viewer.membership === 'member' || viewer.membership === 'moderator') {
+    return (
+      <>
+        <Button
+          variant="secondary"
+          aria-pressed="true"
+          aria-haspopup="dialog"
+          onClick={() => setIsLeaveOpen(true)}
+        >
+          {t('join.joined')}
+        </Button>
+        <SpaceLeaveDialog
+          space={space}
+          isOpen={isLeaveOpen}
+          onClose={() => setIsLeaveOpen(false)}
+          onLeave={() => void membership.leave().catch(errorShownByHook)}
+          isLeaving={membership.isRunning}
+        />
+      </>
+    );
+  }
+  if (viewer.membership === 'pending') {
     return (
       <Button
         variant="secondary"
         onClick={() => void membership.leave().catch(errorShownByHook)}
         disabled={membership.isRunning}
       >
-        {label}
+        {t('join.cancelRequest')}
       </Button>
     );
   }
@@ -76,6 +106,7 @@ function MembershipButton({
   if (space.joining === 'approve') return <SpaceJoinRequestForm membership={membership} />;
   return (
     <Button
+      variant={viewer.canPost ? 'secondary' : undefined}
       onClick={() => void membership.join().catch(errorShownByHook)}
       disabled={membership.isRunning}
     >
@@ -85,30 +116,39 @@ function MembershipButton({
 }
 
 /**
- * Renders the buttons and the note.
+ * Renders the row and the line under it.
  *
  * @param props.space - the space
- * @returns the actions column
+ * @param props.extras - what follows the membership button (Share, Report, the moderators' links)
+ * @returns the buttons, the line and any failure
  */
-export function SpaceJoinActions({ space }: { space: Space }) {
+export function SpaceJoinActions({ space, extras }: { space: Space; extras?: ReactNode }) {
   const { t } = useSpacesTranslation();
   const { userId, isKnown } = useSession();
   const membership = useMembership(space.slug);
   if (!isKnown) return null;
   if (userId === null)
     return (
-      <Link
-        to="/sign-in"
-        className="inline-flex h-12 items-center rounded-full button-main px-4 type-body font-semibold no-underline"
-      >
-        {t('join.logIn')}
-      </Link>
+      <ButtonRow>
+        <Link to="/sign-in" className={buttonClassName()}>
+          {t('join.logIn')}
+        </Link>
+        {extras}
+      </ButtonRow>
     );
   const owner = nameOf(space.owner, t('row.ownerDeleted'));
   return (
-    <div className="flex flex-col items-start gap-2 md:items-end">
-      <MembershipButton space={space} membership={membership} />
-      <p aria-live="polite" className="m-0 type-body text-ink-muted md:text-right">
+    <div className="flex flex-col gap-3">
+      <ButtonRow>
+        {space.viewer.canPost && (
+          <Link to={`/spaces/${space.slug}/new`} className={buttonClassName()}>
+            {t('newThread.heading')}
+          </Link>
+        )}
+        <MembershipButton space={space} membership={membership} />
+        {extras}
+      </ButtonRow>
+      <p aria-live="polite" className="m-0 type-meta text-ink-muted">
         {t(noteKeyFor(space), { owner })}
       </p>
       {membership.failure !== null && (
