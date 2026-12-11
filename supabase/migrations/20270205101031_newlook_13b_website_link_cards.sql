@@ -278,12 +278,14 @@ set search_path = ''
 as $$
 declare
   version_row public.landing_page_versions;
+  found_version_id uuid;
   card_language text;
   page_type text;
   hero jsonb;
 begin
   -- Step 1: which version and language the made-up ID stands for (published versions are few).
-  select versions.*, wanted.language into version_row, card_language
+  -- PL/pgSQL takes a row variable only on its own in an INTO list, so the row is read after.
+  select versions.id, wanted.language into found_version_id, card_language
   from public.landing_page_versions as versions
   cross join unnest(array['ro', 'en']) as wanted(language)
   where versions.status = 'published'
@@ -292,6 +294,7 @@ begin
   if card_language is null then
     return null;
   end if;
+  select * into version_row from public.landing_page_versions where id = found_version_id;
   -- Step 2: the page is live (or waiting) with this version, and not taken down.
   select pages.page_type into page_type from public.landing_pages as pages
   where pages.id = version_row.page_id and pages.archived_at is null;
