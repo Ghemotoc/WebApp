@@ -63,17 +63,13 @@
     "groupsLabel": "Secțiunile setărilor",
     "myReportsLink": "Raportări trimise",
     "groups": {
+      "account": "Cont",
       "profile": "Profil",
-      "appearance": "Aspect",
-      "reading": "Lectură",
-      "language": "Limbă",
-      "account": "E-mail și conectare",
-      "privacy": "Confidențialitate",
+      "reading": "Citire și aspect",
+      "privacy": "Confidențialitate și siguranță",
       "notifications": "Notificări",
-      "messages": "Mesaje",
-      "download-my-data": "Descarcă datele",
-      "support": "Ajutor și asistență",
-      "delete-account": "Șterge contul"
+      "plan": "Plan",
+      "download-my-data": "Date și descărcări"
     },
     "certificatesLink": "Certificate"
   },

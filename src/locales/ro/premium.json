@@ -29,5 +29,58 @@
     "ideas": "{{count}} din {{limit}} idei în planul gratuit",
     "detail_groups": "{{count}} din {{limit}} grupuri în planul gratuit",
     "acts": "{{count}} din {{limit}} acte în planul gratuit"
+  },
+  "plan": {
+    "heading": "Plan",
+    "hint": "Prețurile arată cât va costa fiecare plan după ce încep plățile.",
+    "loadFailed": "Planul nu s-a încărcat. Reîncarcă pagina ca să încerci din nou.",
+    "free": "Gratuit",
+    "pro": {
+      "invite_link": "Pro, gratuit 24 de luni",
+      "early_member": "Pro, gratuit 12 luni"
+    },
+    "why": {
+      "invite_link": "Intrat printr-o invitație · până la {{date}}",
+      "early_member": "Oricine se alătură până la 31 decembrie 2026 · până la {{date}}"
+    },
+    "openToAll": "Fiecare funcție Premium e deschisă tuturor până încep plățile. Nimic de plătit.",
+    "compareTitle": "Compară planurile",
+    "compareHint": "Gratuit, Pro și Premium, fiecare pentru cititori, scriitori sau ambele",
+    "compare": "Compară planurile",
+    "caption": "Gratuit, Pro și Premium comparate",
+    "what": "Ce",
+    "names": {
+      "free": "Gratuit",
+      "pro": "Pro",
+      "premium": "Premium"
+    },
+    "rows": {
+      "adverts": {
+        "label": "Reclame",
+        "free": "Da, niciodată după ce citești",
+        "pro": "Da, niciodată după ce citești",
+        "premium": "Niciuna"
+      },
+      "shelves": {
+        "label": "Rafturi",
+        "free": "3, câte zece cărți",
+        "pro": "10",
+        "premium": "Fără limită"
+      },
+      "single": {
+        "label": "Cititor sau Scriitor",
+        "free": "–",
+        "pro": "5,99 € pe lună sau 59 € pe an",
+        "premium": "9,99 € pe lună sau 99 € pe an"
+      },
+      "both": {
+        "label": "Cititor și Scriitor",
+        "free": "–",
+        "pro": "9,99 € pe lună sau 99 € pe an",
+        "premium": "14,99 € pe lună sau 149,99 € pe an"
+      }
+    },
+    "afterTitle": "După lunile gratuite.",
+    "after": "După ce încep plățile, membrii intrați până la 31 decembrie pot scoate reclamele pentru circa 2 € pe lună."
   }
 }

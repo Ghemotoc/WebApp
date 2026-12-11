@@ -106,17 +106,20 @@ test('a person logs in, sees their devices and logs the others out', async ({ br
     // Two devices log in.
     const phone = await openSignIn(browser);
     await logIn(phone, account.email, firstPassword);
-    await expect(phone.getByRole('button', { name: 'Account' })).toBeVisible();
+    await expect(phone.getByRole('button', { name: /^Account and settings/ })).toBeVisible();
     const laptop = await openSignIn(browser);
     await logIn(laptop, account.email, firstPassword);
-    await expect(laptop.getByRole('button', { name: 'Account' })).toBeVisible();
+    await expect(laptop.getByRole('button', { name: /^Account and settings/ })).toBeVisible();
     expect(sessionCount(account.email)).toBe('2');
 
     // The laptop opens Settings through the account menu.
-    await laptop.getByRole('button', { name: 'Account' }).click();
+    await laptop.getByRole('button', { name: /^Account and settings/ }).click();
     await laptop.getByRole('link', { name: 'Settings' }).click();
-    // The devices sit in the "Email and sign-in" group (PROFILE-1).
-    await laptop.getByRole('link', { name: 'Email and sign-in' }).click();
+    // The devices sit in the Account group (board J07; NEWLOOK-12a).
+    await laptop
+      .getByRole('navigation', { name: 'Settings sections' })
+      .getByRole('link', { name: 'Account' })
+      .click();
     const devices = laptop.getByRole('region', { name: 'Signed-in devices' });
     await expect(devices.getByText('This device')).toBeVisible();
     await expect(devices.getByRole('listitem')).toHaveCount(2);
@@ -129,7 +132,7 @@ test('a person logs in, sees their devices and logs the others out', async ({ br
     expect(sessionCount(account.email)).toBe('1');
 
     // The account menu logs this device out too.
-    await laptop.getByRole('button', { name: 'Account' }).click();
+    await laptop.getByRole('button', { name: /^Account and settings/ }).click();
     await laptop.getByRole('button', { name: 'Log out' }).click();
     await expect(laptop.getByRole('banner').locator('a[href="/sign-in"]')).toBeVisible();
   } finally {
@@ -150,7 +153,7 @@ test('a password reset by email logs other devices out and sends a "password cha
     // Another device is logged in before the reset.
     const otherDevice = await openSignIn(browser);
     await logIn(otherDevice, account.email, firstPassword);
-    await expect(otherDevice.getByRole('button', { name: 'Account' })).toBeVisible();
+    await expect(otherDevice.getByRole('button', { name: /^Account and settings/ })).toBeVisible();
 
     // "Forgot the password?" sends the link, with the same words for any address.
     const page = await openSignIn(browser);
@@ -189,7 +192,7 @@ test('a password reset by email logs other devices out and sends a "password cha
     // The new password works on a fresh device.
     const fresh = await openSignIn(browser);
     await logIn(fresh, account.email, newPassword);
-    await expect(fresh.getByRole('button', { name: 'Account' })).toBeVisible();
+    await expect(fresh.getByRole('button', { name: /^Account and settings/ })).toBeVisible();
   } finally {
     removeTestAccount(account.email);
   }

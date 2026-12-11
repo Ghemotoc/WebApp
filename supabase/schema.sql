@@ -54237,12 +54237,19 @@ CREATE OR REPLACE FUNCTION "public"."set_library_audience"("audience" "public"."
     AS $$
 declare
   caller_id uuid := public.require_live_profile();
+  caller public.profiles;
 begin
   -- Step 1: a choice is needed.
   if audience is null then
     raise exception 'Choose who can see your library.' using errcode = 'check_violation';
   end if;
-  -- Step 2: save it.
+  -- Step 2: under 18 the shelves never show to everyone (board J03; Robert, 4 Dec 2026).
+  select * into caller from public.profiles where profiles.id = caller_id;
+  if audience = 'everyone' and public.message_age_group(caller) <> 'adult' then
+    raise exception 'Shelves can be public from 18.'
+      using errcode = 'check_violation', hint = 'library_public_from_18';
+  end if;
+  -- Step 3: save it.
   update public.profiles set library_visible_to = audience where profiles.id = caller_id;
 end;
 $$;
@@ -54251,7 +54258,7 @@ $$;
 ALTER FUNCTION "public"."set_library_audience"("audience" "public"."library_audience") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."set_library_audience"("audience" "public"."library_audience") IS 'Saves who sees the caller''s library shelves (S1-E13-01).';
+COMMENT ON FUNCTION "public"."set_library_audience"("audience" "public"."library_audience") IS 'Saves who sees the caller''s library shelves; everyone only from 18 (S1-E13-01, NEWLOOK-12a).';
 
 
 

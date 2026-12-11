@@ -63,17 +63,13 @@
     "groupsLabel": "Settings sections",
     "myReportsLink": "Reports sent",
     "groups": {
+      "account": "Account",
       "profile": "Profile",
-      "appearance": "Appearance",
-      "reading": "Reading",
-      "language": "Language",
-      "account": "Email and sign-in",
-      "privacy": "Privacy",
+      "reading": "Reading and look",
+      "privacy": "Privacy and safety",
       "notifications": "Notifications",
-      "messages": "Messages",
-      "download-my-data": "Download data",
-      "support": "Help and support",
-      "delete-account": "Delete account"
+      "plan": "Plan",
+      "download-my-data": "Data and downloads"
     },
     "certificatesLink": "Certificates"
   },

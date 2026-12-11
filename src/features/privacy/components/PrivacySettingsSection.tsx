@@ -6,7 +6,7 @@
  * can message you", "Show when I'm online", "Suggest me and my stories to other people"
  * (SuggestMeSwitch, LOOK-4c), "Suggestions from my reading" (ReadingSuggestionsSwitch,
  * S1-E15-06), "Ask before I share contact details" (PersonalDetailsSwitch, MUST-1b), "Who can see
- * your library", "Your reading level" (Hidden, the
+ * your library" (Everyone only from 18, NEWLOOK-12a, board J03), "Your reading level" (Hidden, the
  * default for everyone, or "Show it on my profile"; G7a) and "How long we keep things"
  * (HowLongWeKeep, IDEAS-2a). Every choice saves at
  * once. Who can message you belongs to Messages (S1-E9-04), so here it is one line with Change,
@@ -100,6 +100,14 @@ function PrivacySwitches({
 function PrivacyChoices({ settings }: { settings: PrivacySettings }) {
   const { t } = usePrivacyTranslation();
   const saving = useSavePrivacySettings();
+  // Under 18 the shelves never show to everyone, so that choice isn't offered and the hint says
+  // when it opens (NEWLOOK-12a, board J03; set_library_audience() refuses it too).
+  const libraryChoices = settings.isUnder18
+    ? libraryAudiences.filter((choice) => choice !== 'everyone')
+    : libraryAudiences;
+  const libraryHint = settings.isUnder18
+    ? `${t('library.hint')} ${t('library.publicFrom18')}`
+    : t('library.hint');
   return (
     <>
       {settings.isUnder18 && <Notice tone="info">{t('settings.under18')}</Notice>}
@@ -121,8 +129,8 @@ function PrivacyChoices({ settings }: { settings: PrivacySettings }) {
         <AudienceRadios
           name="library-audience"
           legend={t('library.legend')}
-          hint={t('library.hint')}
-          choices={libraryAudiences}
+          hint={libraryHint}
+          choices={libraryChoices}
           labelOf={(choice) => t(`library.${choice}`)}
           under18Default="only_me"
           saved={settings.libraryAudience}

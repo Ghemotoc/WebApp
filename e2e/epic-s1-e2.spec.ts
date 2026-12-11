@@ -99,24 +99,27 @@ test.describe('epic S1-E2 journeys', () => {
       await expect(page.getByText('Saved.')).toBeVisible();
 
       // Log out, then back in through the log-in screen (S1-E2-05).
-      await page.getByRole('button', { name: 'Account' }).click();
+      await page.getByRole('button', { name: /^Account and settings/ }).click();
       await page.getByRole('button', { name: 'Log out' }).click();
       await expect(page.getByRole('banner').locator('a[href="/sign-in"]')).toBeVisible();
       await logInWithScreen(page, address, firstPassword);
 
       // Settings: names, country and this device (S1-E2-04, S1-E2-10, S1-E2-05).
-      await page.getByRole('button', { name: 'Account' }).click();
+      await page.getByRole('button', { name: /^Account and settings/ }).click();
       await page.getByRole('link', { name: 'Settings' }).click();
       await expect(page.getByText(`Signed in as Epic Writer · @epic.${stamp}`)).toBeVisible();
       await expect(page.getByText('Romania', { exact: true })).toBeVisible();
-      // The devices sit in the "Email and sign-in" group (PROFILE-1).
-      await page.getByRole('link', { name: 'Email and sign-in' }).click();
+      // The devices sit in the Account group (board J07; NEWLOOK-12a).
+      await page
+        .getByRole('navigation', { name: 'Settings sections' })
+        .getByRole('link', { name: 'Account' })
+        .click();
       await expect(
         page.getByRole('region', { name: 'Signed-in devices' }).getByText('This device'),
       ).toBeVisible();
 
       // Reset the password by email and log in with the new one (S1-E2-05).
-      await page.getByRole('button', { name: 'Account' }).click();
+      await page.getByRole('button', { name: /^Account and settings/ }).click();
       await page.getByRole('button', { name: 'Log out' }).click();
       await page.goto('/forgot-password');
       await page.getByLabel('Email', { exact: true }).fill(address);
@@ -126,7 +129,7 @@ test.describe('epic S1-E2 journeys', () => {
       await page.getByLabel('Confirm new password').fill(newPassword);
       await page.getByRole('button', { name: 'Save new password' }).click();
       await expect(page.getByRole('heading', { name: 'New password saved.' })).toBeVisible();
-      await page.getByRole('button', { name: 'Account' }).click();
+      await page.getByRole('button', { name: /^Account and settings/ }).click();
       await page.getByRole('button', { name: 'Log out' }).click();
       await logInWithScreen(page, address, newPassword);
     } finally {

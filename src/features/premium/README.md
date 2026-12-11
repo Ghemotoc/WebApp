@@ -8,5 +8,6 @@ The one premium check and the free plan's limits (PREMIUM-1, 30 Nov 2026).
 - `components/PremiumNote.tsx`: the Premium note shown instead of a premium feature once premium closes (board E44).
 - `components/FreeLimitNotice.tsx`: the count against the free limit above a list ("3 of 5 characters"); says nothing while premium is open to all, unless the list is already over the limit.
 - `components/FreeLimitRefusal.tsx`: the plain message when the database refused an add at the limit.
+- `components/PlanSettingsSection.tsx` and `PlanCompareTable.tsx`: Settings › Plan (NEWLOOK-12a, board J27): the member's plan (Free, or free Pro until a date and why), "Free while we test." while premium is open to all, and Compare plans, a table of Free, Pro and Premium with the prices of 2 Dec 2026 from the locale files. No button buys anything: there are no payments until the company exists.
 
 The database is the boundary: every limit is checked in the add functions (`create_story_character`, `create_bible_entry`, `add_story_idea`, `add_character_detail`, `add_plan_act`), never only on screen. Nothing already made is hidden or deleted. Ads are not part of this check.

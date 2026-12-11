@@ -205,9 +205,11 @@ export function DownloadMyStoriesBlock() {
   // to Settings, which brings the whole group's top into view.
   useScrollToHash(isKnown, 'download-my-stories');
   return (
+    // Under 1,024 px the phone header's pills cover the top 68 px, so a jump here stops 160 px
+    // down: the button just above the block stays clear of them (WCAG 2.5.8, as #delete-account).
     <div
       id="download-my-stories"
-      className="flex scroll-mt-24 flex-col gap-3 border-t border-border pt-6"
+      className="flex scroll-mt-24 flex-col max-lg:scroll-mt-40 gap-3 border-t border-border pt-6"
     >
       <h3 className="m-0 font-heading type-subheading font-bold text-ink-heading">
         {t('stories.heading')}
