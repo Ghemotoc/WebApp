@@ -17,6 +17,7 @@
       "signals": "Semnale",
       "user": "Cont",
       "deadline": "Termen",
+      "claimed": "Preluat",
       "decision": "Decizie"
     },
     "filters": {
@@ -392,6 +393,8 @@
     "release": "Eliberează",
     "refused": "Altcineva a preluat cazul acum mai puțin de o oră. Întreabă-l sau încearcă mai târziu.",
     "pill": "Preluat de @{{handle}}",
+    "cellMine": "Tu",
+    "cellNone": "Nepreluat",
     "pillMine": "Preluat de tine",
     "claimedNote": "Preluat."
   },

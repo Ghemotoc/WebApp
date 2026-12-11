@@ -130,14 +130,16 @@ export function StaffLayout() {
         // Find anything, Ctrl K or Cmd K (S1-E11-43), right after the Staff tag (board S01).
         startSlot={<StaffSearchButton pages={menuItems} />}
       />
-      <SafetyContactWarningBanner
-        canSee={access.areas.some((area) => area.area === 'safety_contacts')}
-      />
       {/* The side menu beside the page from 1024 px; above it, behind "Menu", on smaller screens. */}
       {/* Full width (board S01): the lilac menu column runs from the bar to the footer. */}
       <div className="flex w-full flex-1 flex-col lg:flex-row">
         <StaffSideMenu pages={menuItems} />
         <main id="main" tabIndex={-1} className="min-w-0 flex-1 focus:outline-none">
+          {/* The unchecked safety contacts warning sits in the page column, so the lilac menu
+              meets the top bar with nothing between them (board S01). */}
+          <SafetyContactWarningBanner
+            canSee={access.areas.some((area) => area.area === 'safety_contacts')}
+          />
           {/* "Pin to menu" above a page that has a place in the menu (S1-E11-42). */}
           <StaffPinButton pages={menuItems} />
           <Outlet />

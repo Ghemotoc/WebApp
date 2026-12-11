@@ -119,7 +119,8 @@ test.describe('staff dashboard and side menu (DASH-1)', () => {
   test('the side menu groups the areas, and folds behind "Menu" on a phone', async ({
     browser,
   }) => {
-    // Wide screen: the five group headings, Safety first, and no Menu button.
+    // Wide screen: the six group headings (Community since NEWLOOK-14), Safety first, and no
+    // Menu button.
     const owner = await openAs(browser, 'owner', '/staff');
     const menu = owner.getByRole('navigation', { name: 'Staff' });
     // Each heading may end with its number of waiting items (S1-E11-41), so match the start.
@@ -127,6 +128,7 @@ test.describe('staff dashboard and side menu (DASH-1)', () => {
       /^Safety/,
       /^People/,
       /^Content/,
+      /^Community/,
       /^Website/,
       /^System/,
     ]);
