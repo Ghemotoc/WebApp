@@ -147,42 +147,40 @@ revoke all on function public.search_filter_words() from public;
 /* ---------- 2. Reading a search ---------- */
 
 /**
- * search_filter_word_at: the longest phrase of search_filter_words() that starts at one word of a
- * search, of a kind not read yet.
- * Inputs: folded_words (the search's words, folded), start_at (the first word, from 1),
- * taken_kinds (the filter kinds already read). Returns: one row (kind, filter_value, word_count),
- * or none when no phrase starts there.
- * Errors: none. Where it fits: understand_search(), once per word.
- * Why longest first: "young adult fantasy" is one genre, not the genre "Young adult" and a word.
+ * search_filter_phrases_in: every phrase of search_filter_words() found anywhere in a search.
+ * Inputs: folded_words (the search's words, folded). Returns: one row a phrase found (start_at,
+ * the first word from 1; word_count, 1 to 4; kind; filter_value).
+ * Errors: none. Where it fits: understand_search(), once per search; it then picks, word by word,
+ * the longest phrase of a kind not read yet.
+ * Why one call: search_filter_words() folds every phrase, so it is read once per search, not once
+ * per word (a search took about 65 ms when it was read per word; Mac job AT, 11 Dec 2026).
  */
-create or replace function public.search_filter_word_at(
-  folded_words text[], start_at integer, taken_kinds text[]
-)
-returns table (kind text, filter_value text, word_count integer)
+create or replace function public.search_filter_phrases_in(folded_words text[])
+returns table (start_at integer, word_count integer, kind text, filter_value text)
 language sql
 stable
 set search_path = ''
 as $$
-  select vocabulary.kind, vocabulary.filter_value, lengths.word_count
-  from generate_series(least(4, cardinality(folded_words) - start_at + 1), 1, -1)
-    as lengths (word_count)
-  join public.search_filter_words() as vocabulary
-    on vocabulary.phrase = array_to_string(
-         folded_words[start_at : start_at + lengths.word_count - 1], ' ')
-  where not (vocabulary.kind = any (taken_kinds))
-  -- Longest phrase first; at the same length a genre wins over a category, a language, a status,
-  -- a length and a rating ("science fiction" is a genre before "fiction" is a category).
-  order by lengths.word_count desc,
-           array_position(
-             array['genre', 'category', 'language', 'completion', 'length', 'rating', 'filler'],
-             vocabulary.kind)
-  limit 1;
+  with vocabulary as materialized (
+    select * from public.search_filter_words()
+  ),
+  pieces as (
+    select starts.start_at, lengths.word_count,
+           array_to_string(
+             folded_words[starts.start_at : starts.start_at + lengths.word_count - 1], ' ') as phrase
+    from generate_series(1, cardinality(folded_words)) as starts (start_at)
+    cross join generate_series(1, 4) as lengths (word_count)
+    where starts.start_at + lengths.word_count - 1 <= cardinality(folded_words)
+  )
+  select pieces.start_at, pieces.word_count, vocabulary.kind, vocabulary.filter_value
+  from pieces
+  join vocabulary on vocabulary.phrase = pieces.phrase;
 $$;
 
-comment on function public.search_filter_word_at(text[], integer, text[]) is
-  'Internal: the longest filter phrase starting at one word of a search (SEARCH-2c).';
+comment on function public.search_filter_phrases_in(text[]) is
+  'Internal: every filter phrase found in a search, by where it starts and how many words it has (SEARCH-2c).';
 
-revoke all on function public.search_filter_word_at(text[], integer, text[]) from public;
+revoke all on function public.search_filter_phrases_in(text[]) from public;
 
 /**
  * understand_search: a search split into the filters it names and the words left to search for.
@@ -206,12 +204,13 @@ as $$
 declare
   typed_words text[];
   folded_words text[];
-  start_at integer := 1;
+  word_place integer := 1;
   found_kind text;
   found_value text;
   found_count integer;
   taken_kinds text[] := '{}';
   parts jsonb := '[]'::jsonb;
+  found_phrases jsonb;
 begin
   -- Step 1: nothing to read, or too long to be a request in plain words.
   if term is null or char_length(public.search_fold(term)) < 2 then
@@ -233,29 +232,44 @@ begin
   select array_agg(public.search_fold(typed.word) order by typed.place)
     into folded_words
   from unnest(typed_words) with ordinality as typed (word, place);
-  -- Step 4: word by word, the longest phrase search understands, or the word itself.
-  while start_at <= cardinality(typed_words) loop
+  -- Step 4: every phrase search understands, found in one pass.
+  select coalesce(jsonb_agg(to_jsonb(phrase_found)), '[]'::jsonb)
+    into found_phrases
+  from public.search_filter_phrases_in(folded_words) as phrase_found;
+  -- Step 5: word by word, the longest phrase of a kind not read yet, or the word itself. At the
+  -- same length a genre wins over a category, a language, a status, a length and a rating
+  -- ("science fiction" is a genre before "fiction" is a category); "young adult fantasy" is one
+  -- genre, not the genre "Young adult" and a word.
+  while word_place <= cardinality(typed_words) loop
     found_kind := null;
     select phrase.kind, phrase.filter_value, phrase.word_count
       into found_kind, found_value, found_count
-    from public.search_filter_word_at(folded_words, start_at, taken_kinds) as phrase;
+    from jsonb_to_recordset(found_phrases)
+      as phrase (start_at integer, word_count integer, kind text, filter_value text)
+    where phrase.start_at = word_place
+      and not (phrase.kind = any (taken_kinds))
+    order by phrase.word_count desc,
+             array_position(
+               array['genre', 'category', 'language', 'completion', 'length', 'rating', 'filler'],
+               phrase.kind)
+    limit 1;
     if found_kind is null then
       parts := parts || jsonb_build_array(jsonb_build_object(
-        'kind', 'words', 'text', typed_words[start_at], 'value', null));
-      start_at := start_at + 1;
+        'kind', 'words', 'text', typed_words[word_place], 'value', null));
+      word_place := word_place + 1;
     else
       parts := parts || jsonb_build_array(jsonb_build_object(
         'kind', found_kind,
-        'text', array_to_string(typed_words[start_at : start_at + found_count - 1], ' '),
+        'text', array_to_string(typed_words[word_place : word_place + found_count - 1], ' '),
         'value', found_value));
       -- One filter of each kind: a second genre word stays a word to search for.
       if found_kind <> 'filler' then
         taken_kinds := taken_kinds || found_kind;
       end if;
-      start_at := start_at + found_count;
+      word_place := word_place + found_count;
     end if;
   end loop;
-  -- Step 5: only joining words and plain words: nothing understood, so the search stays as typed.
+  -- Step 6: only joining words and plain words: nothing understood, so the search stays as typed.
   if cardinality(taken_kinds) = 0 then
     return null;
   end if;

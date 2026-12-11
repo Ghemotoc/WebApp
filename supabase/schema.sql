@@ -52625,6 +52625,149 @@ COMMENT ON FUNCTION "public"."search_dictionary_for"("language_code" "text") IS 
 
 
 
+CREATE OR REPLACE FUNCTION "public"."search_filter_phrases_in"("folded_words" "text"[]) RETURNS TABLE("start_at" integer, "word_count" integer, "kind" "text", "filter_value" "text")
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  with vocabulary as materialized (
+    select * from public.search_filter_words()
+  ),
+  pieces as (
+    select starts.start_at, lengths.word_count,
+           array_to_string(
+             folded_words[starts.start_at : starts.start_at + lengths.word_count - 1], ' ') as phrase
+    from generate_series(1, cardinality(folded_words)) as starts (start_at)
+    cross join generate_series(1, 4) as lengths (word_count)
+    where starts.start_at + lengths.word_count - 1 <= cardinality(folded_words)
+  )
+  select pieces.start_at, pieces.word_count, vocabulary.kind, vocabulary.filter_value
+  from pieces
+  join vocabulary on vocabulary.phrase = pieces.phrase;
+$$;
+
+
+ALTER FUNCTION "public"."search_filter_phrases_in"("folded_words" "text"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."search_filter_phrases_in"("folded_words" "text"[]) IS 'Internal: every filter phrase found in a search, by where it starts and how many words it has (SEARCH-2c).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."search_filter_words"() RETURNS TABLE("phrase" "text", "kind" "text", "filter_value" "text")
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $_$
+  -- Genres: the English and Romanian names, and the English plural of a one-word name
+  -- ("mysteries", "romances").
+  select public.search_fold(names.name), 'genre', names.slug
+  from (
+    select genres.slug, genres.name_en as name from public.genres
+    union all
+    select genres.slug, genres.name_ro from public.genres
+    union all
+    select genres.slug,
+           case when genres.name_en ~ 'y$' then regexp_replace(genres.name_en, 'y$', 'ies')
+                else genres.name_en || 's' end
+    from public.genres
+    where genres.name_en !~ '\s' and genres.name_en !~ 's$'
+  ) as names
+  union all
+  -- Languages: the English name, the Romanian name and the language's own name.
+  select public.search_fold(languages.name), 'language', languages.code
+  from (values
+    ('en', 'English'), ('en', 'engleză'), ('en', 'engleza'),
+    ('ro', 'Romanian'), ('ro', 'română'), ('ro', 'româna'),
+    ('fr', 'French'), ('fr', 'franceză'), ('fr', 'français'),
+    ('de', 'German'), ('de', 'germană'), ('de', 'Deutsch'),
+    ('es', 'Spanish'), ('es', 'spaniolă'), ('es', 'español'),
+    ('it', 'Italian'), ('it', 'italiană'), ('it', 'italiano'),
+    ('pt', 'Portuguese'), ('pt', 'portugheză'), ('pt', 'português'),
+    ('sv', 'Swedish'), ('sv', 'suedeză'), ('sv', 'svenska'),
+    ('da', 'Danish'), ('da', 'daneză'), ('da', 'dansk'),
+    ('nb', 'Norwegian'), ('nb', 'norvegiană'), ('nb', 'norsk'),
+    ('fi', 'Finnish'), ('fi', 'finlandeză'), ('fi', 'suomi'),
+    ('nl', 'Dutch'), ('nl', 'olandeză'), ('nl', 'Nederlands'),
+    ('pl', 'Polish'), ('pl', 'poloneză'), ('pl', 'polski'),
+    ('cs', 'Czech'), ('cs', 'cehă'), ('cs', 'čeština'),
+    ('hu', 'Hungarian'), ('hu', 'maghiară'), ('hu', 'magyar'),
+    ('el', 'Greek'), ('el', 'greacă'),
+    ('ru', 'Russian'), ('ru', 'rusă'),
+    ('uk', 'Ukrainian'), ('uk', 'ucraineană'),
+    ('bg', 'Bulgarian'), ('bg', 'bulgară'),
+    ('sr', 'Serbian'), ('sr', 'sârbă'),
+    ('hr', 'Croatian'), ('hr', 'croată'),
+    ('tr', 'Turkish'), ('tr', 'turcă'), ('tr', 'Türkçe'),
+    ('ar', 'Arabic'), ('ar', 'arabă'),
+    ('he', 'Hebrew'), ('he', 'ebraică'),
+    ('fa', 'Persian'), ('fa', 'persană'),
+    ('hi', 'Hindi'),
+    ('ja', 'Japanese'), ('ja', 'japoneză'),
+    ('zh', 'Chinese'), ('zh', 'chineză'),
+    ('ko', 'Korean'), ('ko', 'coreeană'),
+    ('la', 'Latin'), ('la', 'latină'),
+    ('ga', 'Irish'), ('ga', 'irlandeză'),
+    ('is', 'Icelandic'), ('is', 'islandeză')
+  ) as languages (code, name)
+  union all
+  -- Categories, lengths, status, ratings and joining words, in English and Romanian. A length is
+  -- the Search page's Length filter: short is under 10 chapters, long 10 or more.
+  select public.search_fold(words.phrase), words.kind, words.filter_value
+  from (values
+    ('poetry', 'category', 'poetry'), ('poems', 'category', 'poetry'),
+    ('poem', 'category', 'poetry'), ('poezie', 'category', 'poetry'),
+    ('poezii', 'category', 'poetry'), ('poeme', 'category', 'poetry'),
+    ('plays', 'category', 'plays'), ('theatre', 'category', 'plays'),
+    ('teatru', 'category', 'plays'), ('piese de teatru', 'category', 'plays'),
+    ('non-fiction', 'category', 'nonfiction_essays'), ('nonfiction', 'category', 'nonfiction_essays'),
+    ('essays', 'category', 'nonfiction_essays'), ('non-ficțiune', 'category', 'nonfiction_essays'),
+    ('eseuri', 'category', 'nonfiction_essays'),
+    ('fiction', 'category', 'fiction'), ('ficțiune', 'category', 'fiction'),
+    ('short', 'length', 'short'), ('scurt', 'length', 'short'), ('scurtă', 'length', 'short'),
+    ('scurte', 'length', 'short'), ('scurți', 'length', 'short'),
+    ('long', 'length', 'long'), ('lung', 'length', 'long'), ('lungă', 'length', 'long'),
+    ('lungi', 'length', 'long'),
+    ('finished', 'completion', 'completed'), ('completed', 'completion', 'completed'),
+    ('complete', 'completion', 'completed'), ('ended', 'completion', 'completed'),
+    ('terminat', 'completion', 'completed'), ('terminată', 'completion', 'completed'),
+    ('terminate', 'completion', 'completed'), ('încheiat', 'completion', 'completed'),
+    ('încheiată', 'completion', 'completed'), ('finalizat', 'completion', 'completed'),
+    ('finalizată', 'completion', 'completed'), ('finalizate', 'completion', 'completed'),
+    ('completă', 'completion', 'completed'),
+    ('ongoing', 'completion', 'ongoing'), ('unfinished', 'completion', 'ongoing'),
+    ('in progress', 'completion', 'ongoing'), ('în curs', 'completion', 'ongoing'),
+    ('neterminat', 'completion', 'ongoing'), ('neterminată', 'completion', 'ongoing'),
+    ('neterminate', 'completion', 'ongoing'),
+    -- Ratings: only phrases that name a rating, never a theme word ("young adult" is a genre).
+    ('adult', 'rating', '18_plus'), ('adults', 'rating', '18_plus'),
+    ('for adults', 'rating', '18_plus'), ('18+', 'rating', '18_plus'),
+    ('pentru adulți', 'rating', '18_plus'), ('adulți', 'rating', '18_plus'),
+    ('16+', 'rating', '16_plus'), ('13+', 'rating', '13_plus'),
+    ('all ages', 'rating', 'all_ages'), ('for everyone', 'rating', 'all_ages'),
+    ('toate vârstele', 'rating', 'all_ages'), ('pentru toate vârstele', 'rating', 'all_ages'),
+    -- Joining words: dropped once a filter is read, so "fantasy in french about dragons"
+    -- searches for "dragons".
+    ('in', 'filler', null), ('about', 'filler', null), ('with', 'filler', null),
+    ('a', 'filler', null), ('an', 'filler', null), ('the', 'filler', null),
+    ('of', 'filler', null), ('on', 'filler', null), ('and', 'filler', null),
+    ('story', 'filler', null), ('stories', 'filler', null), ('book', 'filler', null),
+    ('books', 'filler', null), ('novel', 'filler', null), ('novels', 'filler', null),
+    ('written', 'filler', null),
+    ('în', 'filler', null), ('despre', 'filler', null), ('cu', 'filler', null),
+    ('o', 'filler', null), ('un', 'filler', null), ('din', 'filler', null),
+    ('de', 'filler', null), ('și', 'filler', null), ('poveste', 'filler', null),
+    ('povești', 'filler', null), ('carte', 'filler', null), ('cărți', 'filler', null),
+    ('scrisă', 'filler', null), ('scrise', 'filler', null)
+  ) as words (phrase, kind, filter_value);
+$_$;
+
+
+ALTER FUNCTION "public"."search_filter_words"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."search_filter_words"() IS 'Internal: the phrases search reads as filters (genre, category, language, status, length, rating) or joining words (SEARCH-2c).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."search_fold"("raw_text" "text") RETURNS "text"
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -64607,6 +64750,94 @@ ALTER FUNCTION "public"."unblock_space_member"("slug" "text", "handle" "text") O
 
 
 COMMENT ON FUNCTION "public"."unblock_space_member"("slug" "text", "handle" "text") IS 'Lets someone a space blocked ask to join again; logged (BOOKS-7).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."understand_search"("term" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  typed_words text[];
+  folded_words text[];
+  word_place integer := 1;
+  found_kind text;
+  found_value text;
+  found_count integer;
+  taken_kinds text[] := '{}';
+  parts jsonb := '[]'::jsonb;
+  found_phrases jsonb;
+begin
+  -- Step 1: nothing to read, or too long to be a request in plain words.
+  if term is null or char_length(public.search_fold(term)) < 2 then
+    return null;
+  end if;
+  typed_words := regexp_split_to_array(btrim(term), '\s+');
+  if cardinality(typed_words) > 12 then
+    return null;
+  end if;
+  -- Step 2: a title match wins: a story the reader may see that has exactly these words as its
+  -- title is what they are looking for.
+  if exists (
+    select 1 from public.listed_stories('search', term, null, null, null) as listed
+    where public.search_fold(listed.title) = public.search_fold(term)
+  ) then
+    return null;
+  end if;
+  -- Step 3: each word folded the way search compares words.
+  select array_agg(public.search_fold(typed.word) order by typed.place)
+    into folded_words
+  from unnest(typed_words) with ordinality as typed (word, place);
+  -- Step 4: every phrase search understands, found in one pass.
+  select coalesce(jsonb_agg(to_jsonb(phrase_found)), '[]'::jsonb)
+    into found_phrases
+  from public.search_filter_phrases_in(folded_words) as phrase_found;
+  -- Step 5: word by word, the longest phrase of a kind not read yet, or the word itself. At the
+  -- same length a genre wins over a category, a language, a status, a length and a rating
+  -- ("science fiction" is a genre before "fiction" is a category); "young adult fantasy" is one
+  -- genre, not the genre "Young adult" and a word.
+  while word_place <= cardinality(typed_words) loop
+    found_kind := null;
+    select phrase.kind, phrase.filter_value, phrase.word_count
+      into found_kind, found_value, found_count
+    from jsonb_to_recordset(found_phrases)
+      as phrase (start_at integer, word_count integer, kind text, filter_value text)
+    where phrase.start_at = word_place
+      and not (phrase.kind = any (taken_kinds))
+    order by phrase.word_count desc,
+             array_position(
+               array['genre', 'category', 'language', 'completion', 'length', 'rating', 'filler'],
+               phrase.kind)
+    limit 1;
+    if found_kind is null then
+      parts := parts || jsonb_build_array(jsonb_build_object(
+        'kind', 'words', 'text', typed_words[word_place], 'value', null));
+      word_place := word_place + 1;
+    else
+      parts := parts || jsonb_build_array(jsonb_build_object(
+        'kind', found_kind,
+        'text', array_to_string(typed_words[word_place : word_place + found_count - 1], ' '),
+        'value', found_value));
+      -- One filter of each kind: a second genre word stays a word to search for.
+      if found_kind <> 'filler' then
+        taken_kinds := taken_kinds || found_kind;
+      end if;
+      word_place := word_place + found_count;
+    end if;
+  end loop;
+  -- Step 6: only joining words and plain words: nothing understood, so the search stays as typed.
+  if cardinality(taken_kinds) = 0 then
+    return null;
+  end if;
+  return jsonb_build_object('parts', parts);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."understand_search"("term" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."understand_search"("term" "text") IS 'A search split into the filters it names (genre, category, language, status, length, rating) and the words left to search for; null when none or a title match (SEARCH-2c).';
 
 
 
@@ -88547,6 +88778,14 @@ REVOKE ALL ON FUNCTION "public"."search_dictionary_for"("language_code" "text") 
 
 
 
+REVOKE ALL ON FUNCTION "public"."search_filter_phrases_in"("folded_words" "text"[]) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."search_filter_words"() FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."search_fold"("raw_text" "text") FROM PUBLIC;
 
 
@@ -90185,6 +90424,12 @@ GRANT ALL ON FUNCTION "public"."trending_tags"("how_many" integer) TO "authentic
 
 REVOKE ALL ON FUNCTION "public"."unblock_space_member"("slug" "text", "handle" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."unblock_space_member"("slug" "text", "handle" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."understand_search"("term" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."understand_search"("term" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."understand_search"("term" "text") TO "authenticated";
 
 
 
