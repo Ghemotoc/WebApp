@@ -11599,6 +11599,47 @@ COMMENT ON FUNCTION "public"."admin_search_audit_log"("action_prefix" "text", "s
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_search_measures"("week_count" integer DEFAULT 8) RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  weeks integer := least(greatest(coalesce(week_count, 8), 1), 26);
+  first_week date;
+begin
+  -- Step 1: owner and admins only, like the March numbers.
+  if not public.may_see_march_numbers() then
+    raise exception 'Only the owner and admins can see these numbers.'
+      using errcode = 'insufficient_privilege', hint = 'not_allowed';
+  end if;
+  -- Step 2: weeks start on Monday, the Romanian calendar's first day.
+  first_week := date_trunc('week', (now() at time zone 'Europe/Bucharest')::date)::date
+    - (weeks - 1) * 7;
+  return coalesce((
+    select jsonb_agg(week_totals order by week_totals.week_start desc)
+    from (
+      select date_trunc('week', counts.counted_on)::date as week_start,
+             sum(counts.searches)::integer as searches,
+             sum(counts.searches) filter (where counts.result_size = 'none')::integer
+               as found_nothing,
+             sum(counts.with_correction)::integer as with_correction,
+             sum(counts.with_filters)::integer as with_filters
+      from public.search_counts as counts
+      where counts.counted_on >= first_week
+      group by 1
+    ) as week_totals
+  ), '[]'::jsonb);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_search_measures"("week_count" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_search_measures"("week_count" integer) IS 'The staff Metrics page: searches a week, how many found nothing and how many used a correction or read filters; owner and admins only (SEARCH-2e).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_search_pages"() RETURNS TABLE("page_kind" "text", "market_code" "text", "language_code" "text", "address" "text", "content" "jsonb")
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -25650,6 +25691,39 @@ ALTER FUNCTION "public"."count_links"("body" "text") OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."count_links"("body" "text") IS 'Internal: how many http, https or mailto links a text holds (S1-E10-12).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."count_search"("result_size" "text", "used_correction" boolean, "used_filters" boolean) RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: three sizes only.
+  if result_size is null or result_size not in ('none', 'few', 'many') then
+    raise exception 'Unknown result size.' using errcode = 'invalid_parameter_value';
+  end if;
+  -- Step 2: add one to today's row, Romanian time like the other daily totals.
+  insert into public.search_counts as counts
+    (counted_on, result_size, searches, with_correction, with_filters)
+  values (
+    (now() at time zone 'Europe/Bucharest')::date, count_search.result_size, 1,
+    case when coalesce(used_correction, false) then 1 else 0 end,
+    case when coalesce(used_filters, false) then 1 else 0 end)
+  -- The constraint is named because the parameter shares the column's name, and a column list
+  -- here would be ambiguous between the two (error 42702).
+  on conflict on constraint search_counts_pkey do update
+    set searches = counts.searches + 1,
+        with_correction = counts.with_correction + excluded.with_correction,
+        with_filters = counts.with_filters + excluded.with_filters;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."count_search"("result_size" "text", "used_correction" boolean, "used_filters" boolean) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."count_search"("result_size" "text", "used_correction" boolean, "used_filters" boolean) IS 'Adds one finished search to today''s totals by result size; never the words or who (SEARCH-2e).';
 
 
 
@@ -45489,6 +45563,30 @@ ALTER FUNCTION "public"."purge_old_reading_minutes"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."purge_old_reading_minutes"() IS 'Job step: deletes reading minutes older than reading_minutes_keep_days (IDEAS-1b).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."purge_old_search_counts"() RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  keep_years integer := coalesce(
+    public.setting_value('daily_metrics_keep_years') #>> '{}', '3')::integer;
+  removed integer;
+begin
+  delete from public.search_counts
+  where counted_on < (now() at time zone 'Europe/Bucharest')::date - make_interval(years => keep_years);
+  get diagnostics removed = row_count;
+  return removed;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."purge_old_search_counts"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."purge_old_search_counts"() IS 'Internal: deletes search totals older than daily_metrics_keep_years (SEARCH-2e).';
 
 
 
@@ -71622,6 +71720,24 @@ Countries asked for safety contacts that had no row: a counter per country for s
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."search_counts" (
+    "counted_on" "date" NOT NULL,
+    "result_size" "text" NOT NULL,
+    "searches" integer DEFAULT 0 NOT NULL,
+    "with_correction" integer DEFAULT 0 NOT NULL,
+    "with_filters" integer DEFAULT 0 NOT NULL,
+    CONSTRAINT "search_counts_not_negative" CHECK ((("searches" >= 0) AND ("with_correction" >= 0) AND ("with_filters" >= 0))),
+    CONSTRAINT "search_counts_size_known" CHECK (("result_size" = ANY (ARRAY['none'::"text", 'few'::"text", 'many'::"text"])))
+);
+
+
+ALTER TABLE "public"."search_counts" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."search_counts" IS 'kind: platform. How many searches each day found nothing, 1 to 5 or 6 or more stories, and how many used a corrected spelling or filters read from words: totals only, never the words or who searched (SEARCH-2e).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."search_words" (
     "word" "text" NOT NULL,
     "story_count" integer DEFAULT 0 NOT NULL,
@@ -74062,6 +74178,11 @@ ALTER TABLE ONLY "public"."safety_contacts"
 
 ALTER TABLE ONLY "public"."sanctions"
     ADD CONSTRAINT "sanctions_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."search_counts"
+    ADD CONSTRAINT "search_counts_pkey" PRIMARY KEY ("counted_on", "result_size");
 
 
 
@@ -81496,6 +81617,13 @@ COMMENT ON POLICY "sanctions_select_moderation" ON "public"."sanctions" IS 'Allo
 
 
 
+ALTER TABLE "public"."search_counts" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "search_counts_select_march_numbers" ON "public"."search_counts" FOR SELECT TO "authenticated" USING (( SELECT "public"."may_see_march_numbers"() AS "may_see_march_numbers"));
+
+
+
 ALTER TABLE "public"."search_words" ENABLE ROW LEVEL SECURITY;
 
 
@@ -83565,6 +83693,11 @@ GRANT ALL ON FUNCTION "public"."admin_search_audit_log"("action_prefix" "text", 
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_search_measures"("week_count" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_search_measures"("week_count" integer) TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_search_pages"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_search_pages"() TO "authenticated";
 
@@ -85394,6 +85527,12 @@ REVOKE ALL ON FUNCTION "public"."corrected_search_word"("typed_word" "text") FRO
 
 
 REVOKE ALL ON FUNCTION "public"."count_links"("body" "text") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."count_search"("result_size" "text", "used_correction" boolean, "used_filters" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."count_search"("result_size" "text", "used_correction" boolean, "used_filters" boolean) TO "anon";
+GRANT ALL ON FUNCTION "public"."count_search"("result_size" "text", "used_correction" boolean, "used_filters" boolean) TO "authenticated";
 
 
 
@@ -88157,6 +88296,10 @@ REVOKE ALL ON FUNCTION "public"."purge_old_public_notices"() FROM PUBLIC;
 
 
 REVOKE ALL ON FUNCTION "public"."purge_old_reading_minutes"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."purge_old_search_counts"() FROM PUBLIC;
 
 
 
@@ -91750,6 +91893,11 @@ GRANT SELECT ON TABLE "public"."safety_contact_checks" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."safety_contact_gaps" TO "service_role";
 GRANT SELECT ON TABLE "public"."safety_contact_gaps" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."search_counts" TO "service_role";
+GRANT SELECT ON TABLE "public"."search_counts" TO "authenticated";
 
 
 
