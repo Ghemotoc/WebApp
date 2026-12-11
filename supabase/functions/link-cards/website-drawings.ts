@@ -67,7 +67,7 @@ const icons = {
 } as const;
 
 /**
- * A heading a size down from a story's (board .lp-t.m, 64 px), smaller when long.
+ * A heading a size down from a story's (board .lp-t.m, 72 px), smaller when long.
  *
  * @param title - the words
  * @param colour - their colour
@@ -76,7 +76,7 @@ const icons = {
 function mediumTitle(title: string, colour: string): CardNode {
   if (title.length > 48) return cardTitle(title, colour);
   return words(
-    { fontFamily: READING_FONT, fontWeight: 600, fontSize: 64, lineHeight: '72px', letterSpacing: -1.28, color: colour },
+    { fontFamily: READING_FONT, fontWeight: 600, fontSize: 72, lineHeight: '78px', letterSpacing: -1.44, color: colour },
     title,
   );
 }
@@ -123,7 +123,7 @@ export function siteCard(details: SiteCardDetails, cardWords: CardWords, brand: 
   const top: CardNode[] = [wordmark(brand), mediumTitle(homeHeadline(details.home), cardColours.ink)];
   const lede = homeLede(details.home);
   if (lede !== '') top.push(twoLines(lede, cardColours.body));
-  const foot = words({ fontWeight: 600, fontSize: 26, lineHeight: '32px' }, cardWords.card.siteKinds);
+  const foot = words({ fontWeight: 600, fontSize: 30, lineHeight: '36px', whiteSpace: 'nowrap' }, cardWords.card.siteKinds);
   const covers = siteCovers(details);
   if (covers === null) return cardFrame(cardColours.white, cardColours.ink, [wordsColumn(top, foot, 0)]);
   // The words come first here, so the column's room is the card less the covers and the gap.

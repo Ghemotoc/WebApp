@@ -22,6 +22,12 @@ import {
   type StoryCardDetails,
 } from './cards.ts';
 
+/** The card's padding top and bottom, and left and right (board .lpc, canvas Version 46). */
+export const CARD_PADDING_Y = 56;
+export const CARD_PADDING_X = 72;
+/** The tallest the words may run: the card less its padding (board .lp-txt max-height). */
+export const WORDS_MAX_HEIGHT = 630 - 2 * CARD_PADDING_Y;
+
 /** The cover's width on a story or classic card (the board's .lp-left .cv, 300 px). */
 export const COVER_WIDTH = 300;
 /** The circle on a writer's card (board .lp-av, 240 px). */
@@ -45,7 +51,7 @@ export function cardFrame(background: string, textColour: string, children: Card
     {
       width: CARD_WIDTH,
       height: CARD_HEIGHT,
-      padding: '72px 80px',
+      padding: `${CARD_PADDING_Y}px ${CARD_PADDING_X}px`,
       gap: 64,
       background,
       color: textColour,
@@ -149,29 +155,22 @@ function coverByline(author: string, colour: string | null, coverWidth: number):
   );
 }
 
+/** The quiet cat's drawing box (its SVG viewBox), so the mark keeps its shape at 72 px tall. */
+const MARK_HEIGHT = 72;
+const MARK_WIDTH = Math.round((MARK_HEIGHT * 1094) / 1189);
+
 /**
- * The logo and product name at the card's bottom right (board .lp-brand).
+ * The brand mark at the card's bottom right: the quiet cat alone, 72 px tall, with no name
+ * (board .lp-brand, canvas Version 46, Robert, 11 Dec 2026). The name stays in the alt text.
  *
  * @param brand - the brand
- * @param onDark - true on the deep plum card, which takes the light logo
+ * @param onDark - true on a dark card, which takes the cream cat
  * @returns the mark
  */
 export function brandMark(brand: CardBrand, onDark: boolean): CardNode {
-  return box(
-    {
-      alignItems: 'center',
-      gap: 12,
-      marginLeft: 'auto',
-      fontFamily: WORDMARK_FONT,
-      fontWeight: 700,
-      fontSize: 38,
-      lineHeight: '42px',
-    },
-    [
-      { type: 'img', props: { src: onDark ? brand.logoOnDark : brand.logo, width: 42, height: 46 } },
-      brand.name,
-    ],
-  );
+  return box({ alignItems: 'center', marginLeft: 'auto', flexShrink: 0 }, [
+    { type: 'img', props: { src: onDark ? brand.markOnDark : brand.mark, width: MARK_WIDTH, height: MARK_HEIGHT } },
+  ]);
 }
 
 /**
@@ -184,13 +183,13 @@ export function brandMark(brand: CardBrand, onDark: boolean): CardNode {
  */
 export function cardFoot(factsLine: string, brand: CardBrand, onDark: boolean): CardNode {
   return box({ alignItems: 'center', justifyContent: 'space-between', gap: 24, minHeight: 48 }, [
-    words({ fontWeight: 600, fontSize: 26, lineHeight: '32px' }, factsLine),
+    words({ fontWeight: 600, fontSize: 30, lineHeight: '36px', whiteSpace: 'nowrap' }, factsLine),
     brandMark(brand, onDark),
   ]);
 }
 
-/** The card's inner width: 1200 px less 80 px padding each side (board .lpc). */
-export const INNER_WIDTH = CARD_WIDTH - 160;
+/** The card's inner width: 1200 px less 72 px padding each side (board .lpc, Version 46). */
+export const INNER_WIDTH = CARD_WIDTH - 2 * CARD_PADDING_X;
 /** The gap between the left column and the words (board .lpc, 64 px). */
 export const COLUMN_GAP = 64;
 
@@ -206,10 +205,20 @@ export const COLUMN_GAP = 64;
  */
 export function wordsColumn(top: CardNode[], foot: CardNode, leftWidth: number): CardNode {
   const width = leftWidth === 0 ? INNER_WIDTH : INNER_WIDTH - leftWidth - COLUMN_GAP;
-  return box({ flexDirection: 'column', justifyContent: 'space-between', width, flexShrink: 0, height: 486 }, [
-    box({ flexDirection: 'column', gap: 16, width, marginTop: 'auto', marginBottom: 'auto' }, top),
-    foot,
-  ]);
+  // Canvas Version 46: the words and the foot are one block, centred top to bottom so it lines
+  // up with the cover, 36 px between them, never taller than the card's inside.
+  return box(
+    {
+      flexDirection: 'column',
+      justifyContent: 'center',
+      alignSelf: 'center',
+      gap: 36,
+      width,
+      maxHeight: WORDS_MAX_HEIGHT,
+      flexShrink: 0,
+    },
+    [box({ flexDirection: 'column', gap: 16, width }, top), foot],
+  );
 }
 
 /**
@@ -224,15 +233,15 @@ export function factChips(labels: string[]): CardNode {
     labels.map((label) =>
       box(
         {
-          height: 56,
-          padding: '0 20px',
+          height: 64,
+          padding: '0 22px',
           alignItems: 'center',
           borderRadius: 12,
           background: cardColours.white,
           border: `1px solid ${cardColours.line}`,
           color: cardColours.ink,
           fontWeight: 600,
-          fontSize: 24,
+          fontSize: 28,
         },
         label,
       ),
@@ -245,10 +254,14 @@ export function factChips(labels: string[]): CardNode {
  *
  * @param title - the title
  * @param colour - its colour
+ * @param isBelowChips - true when fact chips sit above it (the story card)
  * @returns the title
  */
-export function cardTitle(title: string, colour: string): CardNode {
-  const { fontSize, lineHeight } = cardTitleSize(title);
+export function cardTitle(title: string, colour: string, isBelowChips = false): CardNode {
+  const sized = cardTitleSize(title);
+  // Under fact chips the title is a size down (board .lp-facts ~ .lp-t, 72/78), so the chips,
+  // title, writer and blurb still fit the card's height.
+  const { fontSize, lineHeight } = isBelowChips && sized.fontSize > 72 ? { fontSize: 72, lineHeight: 78 } : sized;
   return words(
     { fontFamily: READING_FONT, fontWeight: 600, fontSize, lineHeight: `${lineHeight}px`, letterSpacing: -0.02 * fontSize, color: colour },
     title,
@@ -267,13 +280,16 @@ export function withoutEndStop(title: string): string {
 }
 
 /**
- * The words column beside a story's 300 px cover (1040 - 300 - 64), the narrowest a two-line
+ * The words column beside a story's 300 px cover (1056 - 300 - 64), the narrowest a two-line
  * text sits in, used when a caller doesn't say how wide its column is.
  */
-const NARROWEST_WORDS_WIDTH = 676;
+const NARROWEST_WORDS_WIDTH = 692;
+
+/** The two-line text's size (board .lp-l, 36/48 since canvas Version 46). */
+const TWO_LINE_SIZE = 36;
 
 /**
- * Cuts a text at a word so it fits about two lines of 32 px Inter in a column, adding "…" when
+ * Cuts a text at a word so it fits about two lines of 36 px Inter in a column, adding "…" when
  * anything was left out (canvas Version 45: "cut at a word"). The count is an estimate on the
  * safe side (Inter averages about 0.55 em a letter; 0.6 is used, as a 0.55 count let the clamp cut
  * an English word); satori's two-line clamp stays behind it as the guard.
@@ -283,7 +299,7 @@ const NARROWEST_WORDS_WIDTH = 676;
  * @returns the text, whole or cut at a word with "…"
  */
 export function cutAtWord(text: string, columnWidth: number): string {
-  const lettersALine = Math.floor(columnWidth / (32 * 0.6));
+  const lettersALine = Math.floor(columnWidth / (TWO_LINE_SIZE * 0.6));
   const budget = lettersALine * 2 - 2;
   const trimmed = text.trim();
   if (trimmed.length <= budget) return trimmed;
@@ -296,7 +312,7 @@ export function cutAtWord(text: string, columnWidth: number): string {
 
 /**
  * Two lines of a blurb or a writer's line, cut at a word with "…" after the second (board .lp-l,
- * 32/44 since canvas Version 45).
+ * 36/48 since canvas Version 46).
  *
  * @param text - the words
  * @param colour - their colour
@@ -304,7 +320,7 @@ export function cutAtWord(text: string, columnWidth: number): string {
  * @returns the paragraph
  */
 export function twoLines(text: string, colour: string, columnWidth = NARROWEST_WORDS_WIDTH): CardNode {
-  return words({ fontSize: 32, lineHeight: '44px', color: colour, lineClamp: 2 }, cutAtWord(text, columnWidth));
+  return words({ fontSize: 36, lineHeight: '48px', color: colour, lineClamp: 2 }, cutAtWord(text, columnWidth));
 }
 
 /**
@@ -343,7 +359,7 @@ export function iconCircle(iconShapes: string): CardNode {
  */
 export function kicker(text: string): CardNode {
   return words(
-    { fontWeight: 600, fontSize: 24, lineHeight: '28px', letterSpacing: 3.84, textTransform: 'uppercase' },
+    { fontWeight: 600, fontSize: 28, lineHeight: '32px', letterSpacing: 4.48, textTransform: 'uppercase' },
     text,
   );
 }

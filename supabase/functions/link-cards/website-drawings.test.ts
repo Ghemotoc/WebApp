@@ -27,7 +27,7 @@ import { cardAltText, cardTreeFor } from './drawings';
 import { landingCardColour } from './website-drawings';
 
 /** A stand-in brand: tests never type the product's real name (CLAUDE.md, names are settings). */
-const brand: CardBrand = { name: 'Example', logo: 'data:image/svg+xml;base64,AA==', logoOnDark: 'data:image/svg+xml;base64,AB==' };
+const brand: CardBrand = { name: 'Example', logo: 'data:image/svg+xml;base64,AA==', logoOnDark: 'data:image/svg+xml;base64,AB==', mark: 'data:image/svg+xml;base64,AC==', markOnDark: 'data:image/svg+xml;base64,AD==' };
 const english: CardWords = englishWords;
 const romanian: CardWords = romanianWords;
 

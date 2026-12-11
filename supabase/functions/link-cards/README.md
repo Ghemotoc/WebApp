@@ -18,7 +18,8 @@ Robert, 11 Dec 2026: "Supabase, on each change").
   WOFF2), from Fontsource, under the SIL Open Font Licence (`fonts/OFL-*.txt`). Each weight is one
   file with every letter set merged in by `scripts/link-cards/merge-card-fonts.py`: with separate
   letter-set files satori drew Ă in the wrong weight and Ț as an empty box.
-- `brand/`: the emblem, copied from `public/brand`. The product's name comes from the
+- `brand/`: the emblem, copied from `public/brand` (the site card's wordmark), and the quiet cat
+  (`cat-revolver.svg`, `cat-cream.svg`), the mark at every card's bottom right (canvas Version 46). The product's name comes from the
   `BRAND_NAME` secret, never from code.
 
 Set up by hand at go-live: `docs/runbooks/scheduled-jobs.md` (`run-link-card-worker`) and the
