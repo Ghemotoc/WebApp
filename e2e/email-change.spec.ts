@@ -102,7 +102,7 @@ async function logIn(page: Page, address: string) {
   await page.locator('#sign-in-email').fill(address);
   await page.locator('#sign-in-password').fill(password);
   await page.locator('form button[type="submit"]').click();
-  await expect(page.getByRole('button', { name: 'Account' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Account and settings/ })).toBeVisible();
 }
 
 test.describe('email address in Settings (S1-E2-05)', () => {
@@ -166,7 +166,7 @@ test.describe('email address in Settings (S1-E2-05)', () => {
     // Settings shows the new address, and the account logs in with it.
     await page.goto('/settings#account');
     await expect(panel.getByText(newAddress, { exact: true })).toBeVisible();
-    await page.getByRole('button', { name: 'Account' }).click();
+    await page.getByRole('button', { name: /^Account and settings/ }).click();
     await page.getByRole('button', { name: 'Log out', exact: true }).click();
     await logIn(page, newAddress);
   });

@@ -60,7 +60,7 @@ test.describe('getting around as a writer (NAV-1)', () => {
     const page = await openAsWriter(browser, '/discover');
     // Step 1: the menu's first row is the person's card, one link to their own public profile,
     // named by its words: the name, the @username and "View public profile" (DESIGN, 26 Nov 2026).
-    await page.getByRole('button', { name: 'Account' }).click();
+    await page.getByRole('button', { name: /^Account and settings/ }).click();
     const profileLink = page
       .locator('#account-menu-panel')
       .getByRole('link', { name: /@adult_writer View public profile$/ });
@@ -70,7 +70,7 @@ test.describe('getting around as a writer (NAV-1)', () => {
     await profileLink.click();
     await expect(page).toHaveURL(/\/u\/adult_writer$/);
     // Step 2: "Edit profile" opens the Profile group of Settings.
-    await page.getByRole('button', { name: 'Account' }).click();
+    await page.getByRole('button', { name: /^Account and settings/ }).click();
     await page.locator('#account-menu-panel').getByRole('link', { name: 'Edit profile' }).click();
     await expect(page).toHaveURL(/\/settings#profile$/);
     await page.context().close();

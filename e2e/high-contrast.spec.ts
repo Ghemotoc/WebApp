@@ -103,9 +103,9 @@ test.describe('Settings › Appearance: High contrast (CONTRAST-1)', () => {
     });
     expect(drawn.page).toBe('rgb(255, 255, 255)');
     expect(drawn.blobs).toBe('none');
-    // Since bundle 10 (board J05) a Settings panel is flat: it paints no fill of its own, so the
-    // plain white page shows through, with no glass image or blur.
-    expect(drawn.card).toBe('rgba(0, 0, 0, 0)');
+    // Since NEWLOOK-12a (boards J01 to J34) each Settings panel is a box again (bg-surface):
+    // high contrast makes that box plain white like the page, with no glass image or blur.
+    expect(drawn.card).toBe('rgb(255, 255, 255)');
     expect(drawn.cardImage).toBe('none');
     expect(drawn.cardBlur).toBe('none');
     expect(drawn.text).toBe('rgb(0, 0, 0)');

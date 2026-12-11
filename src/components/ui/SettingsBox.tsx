@@ -4,8 +4,11 @@
  * hairline above each (kit `.setrow`).
  *
  * The box is a section named by its heading, with an id the side menu links to; it keeps clear of
- * the top of the window when the menu scrolls to it. Who uses it: SpaceForm, SpaceSettingsPage
- * (NEWLOOK-9b). What it calls: nothing.
+ * the top of the window when the menu scrolls to it. Under 1,024 px the phone header's pills float
+ * over the top 68 px of the page, so the box stops 160 px down there: what sits just above it (the
+ * Legal centre link above Delete account) stays clear of the pills and can still be tapped (WCAG
+ * 2.5.8 target size; Mac run of NEWLOOK-12a). Who uses it: the space and class forms (NEWLOOK-9b,
+ * NEWLOOK-10), the Settings page groups (NEWLOOK-12a) and story settings. What it calls: nothing.
  */
 import type { ReactNode } from 'react';
 
@@ -29,7 +32,7 @@ export function SettingsBox({ id, heading, hint, children }: SettingsBoxProps) {
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className="flex min-w-0 scroll-mt-6 flex-col gap-3 rounded-card bg-surface px-6 py-6"
+      className="flex min-w-0 scroll-mt-6 flex-col max-lg:scroll-mt-40 gap-3 rounded-card bg-surface px-6 py-6"
     >
       <div className="flex flex-col gap-1">
         <h2 id={`${id}-heading`} className="m-0 type-heading">
