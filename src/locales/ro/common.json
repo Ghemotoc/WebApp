@@ -185,10 +185,15 @@
   },
   "notFound": {
     "documentTitle": "Pagina nu a fost găsită",
-    "heading": "Nu găsim pagina asta",
-    "body": "Poate a fost mutată sau povestea a devenit privată. Încearcă o căutare sau întoarce-te la Citește.",
-    "search": "Caută pe {{productName}}",
-    "goDiscover": "Mergi la Citește"
+    "titleLine1": "Ai pierdut",
+    "titleLine2": "firul.",
+    "lead": "Adresa nu duce nicăieri. Restul {{productName}} e la un clic distanță.",
+    "heading": "Pagina asta nu e aici",
+    "body": "Poate a fost mutată sau povestea a devenit privată.",
+    "searchLabel": "Caută pe {{productName}}",
+    "searchPlaceholder": "Caută povești, scriitori și Împreună",
+    "goDiscover": "Mergi la Citește",
+    "goHome": "Mergi la Acasă"
   },
   "errorPage": {
     "documentTitle": "A apărut o problemă",
