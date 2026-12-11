@@ -48,6 +48,27 @@ function joinPrompt(page: Page) {
   return page.getByRole('dialog', { name: 'Keep every story you start' });
 }
 
+/**
+ * Opens /classics as the visit's second reading page. The prompt's code loads after the page
+ * itself, so this first waits until it has counted the page on screen; going on before that
+ * would leave /classics the first page counted, and the prompt would wait its 60 seconds.
+ *
+ * @param page - a visitor's page on a first reading page
+ */
+async function openSecondReadingPage(page: Page) {
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const visit = JSON.parse(sessionStorage.getItem('joinPrompt.visit') ?? '{}') as {
+          pagesSeen?: number;
+        };
+        return visit.pagesSeen ?? 0;
+      }),
+    )
+    .toBeGreaterThanOrEqual(1);
+  await page.goto('/classics');
+}
+
 test.describe('the join prompt for visitors (board A19)', () => {
   test.describe.configure({ mode: 'serial' });
   test.beforeAll(() => resetJoinPrompt(true));
@@ -60,7 +81,7 @@ test.describe('the join prompt for visitors (board A19)', () => {
     const page = await openAsVisitor(browser, '/discover');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(joinPrompt(page)).toBeHidden();
-    await page.goto('/classics');
+    await openSecondReadingPage(page);
     const dialog = joinPrompt(page);
     await expect(dialog).toBeVisible({ timeout: 15_000 });
     // Join free is the one main action and holds the focus as it opens.
@@ -81,7 +102,7 @@ test.describe('the join prompt for visitors (board A19)', () => {
 
   test('Not now keeps it closed on the next pages', async ({ browser }) => {
     const page = await openAsVisitor(browser, '/discover');
-    await page.goto('/classics');
+    await openSecondReadingPage(page);
     await joinPrompt(page).getByRole('button', { name: 'Not now' }).click();
     await expect(joinPrompt(page)).toBeHidden();
     const notNow = await page.evaluate(() => localStorage.getItem('joinPrompt.notNow'));
@@ -89,7 +110,7 @@ test.describe('the join prompt for visitors (board A19)', () => {
     // A new visit on this device stays quiet for 3 days.
     await page.evaluate(() => sessionStorage.clear());
     await page.goto('/discover');
-    await page.goto('/classics');
+    await openSecondReadingPage(page);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(joinPrompt(page)).toBeHidden();
     await page.context().close();
@@ -97,7 +118,7 @@ test.describe('the join prompt for visitors (board A19)', () => {
 
   test('Escape closes it for this visit only', async ({ browser }) => {
     const page = await openAsVisitor(browser, '/discover');
-    await page.goto('/classics');
+    await openSecondReadingPage(page);
     await expect(joinPrompt(page)).toBeVisible({ timeout: 15_000 });
     await page.keyboard.press('Escape');
     await expect(joinPrompt(page)).toBeHidden();
@@ -131,7 +152,7 @@ test.describe('the join prompt for visitors (board A19)', () => {
     await staffContext.close();
     // Step 2: the newest live English line is the one a visitor reads.
     const page = await openAsVisitor(browser, '/discover');
-    await page.goto('/classics');
+    await openSecondReadingPage(page);
     await expect(joinPrompt(page).getByText(staffLine)).toBeVisible({ timeout: 15_000 });
     await page.context().close();
   });
