@@ -34,8 +34,11 @@ const components: Components = {
 export function CommentText({ text }: { text: string }) {
   // A long comment gets the bigger reading size; a short one keeps the interface size.
   const typeStyle = text.length >= LONG_COMMENT_CHARACTERS ? 'type-long' : 'type-body';
+  // overflow-wrap:anywhere, not only break-words: a 400-letter word with no space must still
+  // break, and only "anywhere" lets the boxes around the comment shrink below the word's width,
+  // so the reader never runs past a 320 px window (size and fit rules, rule 21; break test).
   return (
-    <div className={`mt-2 ${typeStyle} break-words text-ink`}>
+    <div className={`mt-2 ${typeStyle} text-ink [overflow-wrap:anywhere]`}>
       <SafeMarkdown text={text} elements={safeMarkdownElements.comment} components={components} />
     </div>
   );
