@@ -68,15 +68,19 @@ function groupsOpenOnTheirOwn(
 }
 
 /**
- * The side menu column's classes. Folded, the menu is a 64 px rail, so the page gets the width
- * (criterion 4).
+ * The side menu column's classes. From 1024 px the menu is the lilac column of board S01 beside the
+ * page (248 px, the bar's colour with its line on the right, so the page sits in one L-shaped
+ * frame); folded, it is the 72 px rail of board S09, so the page gets the width (criterion 4).
+ * Under 1024 px it is a row above the page with the "Menu" button.
  *
  * @param isFolded - whether the person folded the menu
  * @returns the classes
  */
 function menuColumnClasses(isFolded: boolean): string {
-  if (isFolded) return 'px-4 pt-6 md:px-8 lg:w-auto lg:shrink-0 lg:px-4';
-  return 'px-4 pt-6 md:px-8 xl:px-16 lg:w-64 lg:shrink-0 lg:pr-0';
+  const wide =
+    'lg:shrink-0 lg:border-r lg:border-(--panel-border) lg:bg-(--nav-glass) lg:pt-4 lg:pb-6';
+  if (isFolded) return `px-4 pt-6 md:px-8 ${wide} lg:w-18 lg:px-3`;
+  return `px-4 pt-6 md:px-8 ${wide} lg:w-62 lg:px-3`;
 }
 
 /**
@@ -120,14 +124,14 @@ export function StaffSideMenu({ pages }: StaffSideMenuProps) {
 
   return (
     <aside className={menuColumnClasses(menu.isFolded)}>
-      <nav aria-label={t('staff.navigation')} className="flex flex-col gap-3">
+      <nav aria-label={t('staff.navigation')} className="flex flex-col gap-3 lg:sticky lg:top-24">
         {/* Step 3: the button only phones and tablets see; wide screens always show the menu. */}
         <button
           type="button"
           aria-expanded={isPhoneMenuOpen}
           aria-controls="staff-side-menu-groups"
           onClick={() => setIsPhoneMenuOpen((open) => !open)}
-          className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-(--control-border) bg-surface px-4 font-semibold text-ink-heading lg:hidden"
+          className="inline-flex min-h-11 w-fit items-center gap-2 rounded-field border border-(--control-border) bg-(--field) px-4 font-semibold text-ink-heading lg:hidden"
         >
           {tStaff('menu.toggle')}
           {/* The chevron turns over while the menu is open (a plain icon, DoD design rules). */}

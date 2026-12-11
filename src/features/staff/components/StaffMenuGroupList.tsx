@@ -59,11 +59,11 @@ export function StaffMenuGroupList({
         />
       ))}
       {/* Folding is for wide screens only: phones already hide the menu behind "Menu". */}
-      <div className="mt-4 hidden border-t border-border pt-2 lg:block">
+      <div className="mt-6 hidden lg:block">
         <button
           type="button"
           onClick={onFold}
-          className="flex min-h-11 w-full items-center gap-3 rounded-field px-3 type-body text-ink hover:bg-tint"
+          className="flex min-h-11 w-full items-center gap-3 rounded-field px-3 type-body text-ink-muted hover:bg-paper"
         >
           <StaffMenuIcon name="fold" />
           {t('menu.fold')}
