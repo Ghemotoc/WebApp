@@ -3,7 +3,7 @@
  * user stories, bundle 10).
  *
  * Board values (J08-Legal, NEWLOOK-12b; kit `.setcard.lgpart`): each part is a box with the heading
- * "1. Who runs ghemotoc", the short version first on the white inner box under the label "In short"
+ * "1. Who runs the site", the short version first on the white inner box under the label "In short"
  * (kit `.lgshort`), then a small quiet "Full text" button with a chevron that opens the full text
  * under it. The button is a real <details> summary, so it needs no script and a screen reader says
  * whether it is open; it is 36 px tall (24 px minimum, CLAUDE.md rule 9).
