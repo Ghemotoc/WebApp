@@ -11,16 +11,19 @@
  * POST names the key and that file; an engine fetches the file and checks the two match. The key is
  * public by design (it only proves the list comes from someone who can put files on the site).
  * Which addresses: exactly the sitemap's (server/sitemap.ts, sitemap_entries()), so nothing a
- * search engine may not list is ever sent. With --all, every address; otherwise only those whose
- * <lastmod> is on or after --since (default: two days ago, so a missed daily run is caught up).
- * Who calls it: .github/workflows/indexnow.yml, every morning and by hand ("Run workflow").
+ * search engine may not list is ever sent. With INDEXNOW_ALL, every address; otherwise those whose
+ * <lastmod> is on or after INDEXNOW_SINCE (default: two days ago, so missed runs are caught up).
+ * Each address goes once per change: the sent log (INDEXNOW_SENT_LOG, kept between runs by the
+ * workflow's cache) remembers what was sent with which day, so hourly runs send only new changes.
+ * Who calls it: .github/workflows/indexnow.yml, every hour and by hand ("Run workflow").
  * What it calls: the live /sitemap.xml and its /sitemaps/<n>.xml files, then api.indexnow.org.
  * Settings: SITE_ORIGIN (default: https:// plus brandDefaults.siteDomain from src/config/brand.ts,
  * so the domain is never written here), INDEXNOW_ALL ("true" for every address), INDEXNOW_SINCE
- * (a day, YYYY-MM-DD) and DRY_RUN ("true" to only print the counts).
+ * (a day, YYYY-MM-DD), INDEXNOW_SENT_LOG (the sent log's path; none means no memory between
+ * runs) and DRY_RUN ("true" to only print the counts).
  * Never logged: anything about members; it prints only counts and the engine's answer codes.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import { brandDefaults } from '../src/config/brand';
@@ -62,17 +65,68 @@ export function addressesIn(xml: string): SitemapAddress[] {
 
 /**
  * Keeps the addresses to send: every one with "all", otherwise those changed on or after a day.
- * An address without a day is sent only with "all", so a daily run doesn't resend it every time.
+ * An address without a day is sent only with "all", so a regular run doesn't resend it every time.
  *
  * @param addresses - the sitemap's addresses
  * @param since - the first day to send (YYYY-MM-DD), or null for every address
- * @returns the addresses to send
+ * @returns the addresses to send, with their days
  */
-export function addressesToSend(addresses: SitemapAddress[], since: string | null): string[] {
-  if (since === null) return addresses.map((address) => address.url);
-  return addresses
-    .filter((address) => address.changedOn !== null && address.changedOn >= since)
-    .map((address) => address.url);
+export function addressesToSend(
+  addresses: SitemapAddress[],
+  since: string | null,
+): SitemapAddress[] {
+  if (since === null) return addresses;
+  return addresses.filter((address) => address.changedOn !== null && address.changedOn >= since);
+}
+
+/**
+ * One line of the sent log: the address and the day it had changed when it was sent. A page that
+ * changes again gets a new day in the sitemap, so it is sent again; one that hasn't is not.
+ *
+ * @param address - the address
+ * @returns the log line
+ */
+export function sentLogLine(address: SitemapAddress): string {
+  return `${address.changedOn ?? '-'} ${address.url}`;
+}
+
+/**
+ * Leaves out the addresses an earlier run already sent with the same day (Robert, 11 Dec 2026:
+ * IndexNow every hour). The sitemap's days have no hours, so without this an hourly run would send
+ * the same pages 24 times a day, and the engines may count that as spam.
+ *
+ * @param addresses - the addresses due
+ * @param sentLines - the sent log's lines from earlier runs
+ * @returns the addresses not sent yet
+ */
+export function notYetSent(addresses: SitemapAddress[], sentLines: Set<string>): SitemapAddress[] {
+  return addresses.filter((address) => !sentLines.has(sentLogLine(address)));
+}
+
+/**
+ * Reads the sent log, kept between runs by the workflow's cache.
+ *
+ * @param path - the log's path, or "" for none
+ * @returns its lines (none when there is no log yet)
+ */
+function readSentLog(path: string): Set<string> {
+  if (path === '' || !existsSync(path)) return new Set();
+  return new Set(
+    readFileSync(path, 'utf8')
+      .split('\n')
+      .filter((line) => line !== ''),
+  );
+}
+
+/**
+ * Writes the sent log back: what earlier runs sent that is still in the window, plus this run's.
+ *
+ * @param path - the log's path, or "" for none
+ * @param due - every address in this run's window (sent now or before)
+ */
+function writeSentLog(path: string, due: SitemapAddress[]): void {
+  if (path === '') return;
+  writeFileSync(path, `${due.map(sentLogLine).join('\n')}\n`);
 }
 
 /**
@@ -90,7 +144,7 @@ export function batchesOf(urls: string[]): string[][] {
 }
 
 /**
- * The day two days before a moment, as YYYY-MM-DD (the default --since).
+ * The day two days before a moment, as YYYY-MM-DD (the default INDEXNOW_SINCE).
  *
  * @param now - the moment the run starts
  * @returns the day
@@ -185,15 +239,18 @@ async function main(): Promise<void> {
       ? null
       : process.env.INDEXNOW_SINCE || twoDaysBefore(new Date());
   const dryRun = process.env.DRY_RUN === 'true';
-  // Step 2: the key, confirmed live, and the addresses to send.
+  const sentLogPath = process.env.INDEXNOW_SENT_LOG ?? '';
+  // Step 2: the key, confirmed live, and the addresses due that no earlier run sent.
   const key = await confirmedKey(origin);
-  const urls = addressesToSend(await readSitemap(origin), since);
+  const due = addressesToSend(await readSitemap(origin), since);
+  const urls = notYetSent(due, readSentLog(sentLogPath)).map((address) => address.url);
   console.log(
-    `${urls.length} addresses to send${since === null ? ' (all)' : ` (changed since ${since})`}.`,
+    `${urls.length} new addresses to send of ${due.length}${since === null ? ' (all)' : ` changed since ${since}`}.`,
   );
-  if (dryRun || urls.length === 0) return;
-  // Step 3: one POST per batch of 10,000.
+  if (dryRun) return;
+  // Step 3: one POST per batch of 10,000, then the log, so a failed run sends them again.
   for (const batch of batchesOf(urls)) await submitBatch(origin, key, batch);
+  writeSentLog(sentLogPath, due);
 }
 
 // Run only when called as a script, not when the tests import this file.

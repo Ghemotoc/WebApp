@@ -1,8 +1,9 @@
 # Tells Bing and the other IndexNow search engines about the site's addresses (bundle INDEXNOW-1;
 # Robert, 11 Dec 2026). Google doesn't use IndexNow; it keeps reading the sitemap.
 #
-# Who starts it: every morning at 06:15 UTC, sending the addresses changed in the last two days;
-# or a person, from the Actions tab > "IndexNow" > "Run workflow", with "Send every address" ticked
+# Who starts it: every hour (Robert, 11 Dec 2026), sending the addresses changed in the last two
+# days that no earlier run sent with the same day (the sent log, kept in the Actions cache); or a
+# person, from the Actions tab > "IndexNow" > "Run workflow", with "Send every address" ticked
 # for a full run (about 50,000 addresses, in batches of 10,000).
 # What it runs: scripts/indexnow-submit.ts, which reads the live sitemap and checks the live
 # /indexnow-key.txt before it sends anything. It reads no database and needs no secret.
@@ -10,7 +11,7 @@ name: IndexNow
 
 on:
   schedule:
-    - cron: '15 6 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       send_all:
@@ -25,6 +26,11 @@ on:
 permissions:
   contents: read
 
+# One run at a time, so two runs never read and write the sent log together.
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
 jobs:
   submit:
     name: Send addresses to IndexNow
@@ -37,9 +43,22 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # The sent log from the last run: the newest cache whose key starts with "indexnow-sent-".
+      - uses: actions/cache/restore@v4
+        with:
+          path: .indexnow-sent.txt
+          key: indexnow-sent-${{ github.run_id }}
+          restore-keys: indexnow-sent-
       - run: npm run indexnow:submit
         env:
           # The site's origin, when it isn't https:// plus the brand's site domain (src/config/brand.ts).
           SITE_ORIGIN: ${{ vars.SITE_ORIGIN }}
           INDEXNOW_ALL: ${{ inputs.send_all }}
           DRY_RUN: ${{ inputs.dry_run }}
+          INDEXNOW_SENT_LOG: .indexnow-sent.txt
+      # Keep this run's log for the next run (caches are immutable, so each run saves a new one).
+      - if: ${{ inputs.dry_run != true }}
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow-sent.txt
+          key: indexnow-sent-${{ github.run_id }}

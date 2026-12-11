@@ -22,3 +22,4 @@ Thumbs.db
 # Claude Code worktrees
 .claude/worktrees/
 scripts/mutation/results.json
+.indexnow-sent.txt

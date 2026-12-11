@@ -12,6 +12,8 @@ import {
   addressesIn,
   addressesToSend,
   batchesOf,
+  notYetSent,
+  sentLogLine,
   twoDaysBefore,
 } from './indexnow-submit';
 
@@ -40,14 +42,27 @@ describe('addressesIn', () => {
 });
 
 describe('addressesToSend', () => {
-  it('sends every address on a full run', () => {
+  it('keeps every address on a full run', () => {
     expect(addressesToSend(addressesIn(sitemap), null)).toHaveLength(3);
   });
 
   it('sends only addresses changed on or after the day on a daily run', () => {
-    expect(addressesToSend(addressesIn(sitemap), '2026-12-09')).toEqual([
+    expect(addressesToSend(addressesIn(sitemap), '2026-12-09').map((a) => a.url)).toEqual([
       'https://example.test/discover',
     ]);
+  });
+});
+
+describe('notYetSent', () => {
+  const page = { url: 'https://example.test/discover', changedOn: '2026-12-11' };
+
+  it('leaves out a page an earlier run sent with the same day', () => {
+    expect(notYetSent([page], new Set([sentLogLine(page)]))).toEqual([]);
+  });
+
+  it('sends a page again once it changes on a later day', () => {
+    const changed = { ...page, changedOn: '2026-12-12' };
+    expect(notYetSent([changed], new Set([sentLogLine(page)]))).toEqual([changed]);
   });
 });
 
