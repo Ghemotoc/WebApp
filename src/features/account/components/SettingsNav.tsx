@@ -12,7 +12,8 @@
  * The person's reports and certificates have their own pages, so the menu also links to them
  * ("Reports sent" and "Certificates") under a fine line; the boards leave them out
  * (docs/board-fixes.md).
- * Who shows it: SettingsPage. What it calls: React Router's Link.
+ * Who shows it: SettingsPage, and SettingsSideMenu on the support pages (NEWLOOK-12b, boards J15,
+ * J20 and J21). What it calls: React Router's Link.
  */
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -26,8 +27,9 @@ const pageLinkClassName =
 /** What the menu needs. */
 export interface SettingsNavProps {
   open: SettingsGroupKey;
-  /** Called when a person picks a group, so the page can move the focus to it. */
-  onPick: () => void;
+  /** Called when a person picks a group, so the page can move the focus to it; left out on a
+   * page outside Settings, where the link simply opens the group. */
+  onPick?: () => void;
 }
 
 /**
@@ -43,7 +45,7 @@ function SettingsNavItem({
 }: {
   groupKey: SettingsGroupKey;
   isOpen: boolean;
-  onPick: () => void;
+  onPick?: () => void;
 }) {
   const { t } = useTranslation('account');
   // The open group gets the selected fill and weight; the others tint softly on hover.
@@ -52,7 +54,8 @@ function SettingsNavItem({
     : 'font-normal text-ink hover:bg-tint';
   return (
     <Link
-      to={{ hash: groupKey }}
+      // The full address, so the menu also works on a page outside Settings (/support).
+      to={{ pathname: '/settings', hash: groupKey }}
       aria-current={isOpen ? 'true' : undefined}
       onClick={onPick}
       className={`flex min-h-11 items-center rounded-field px-4 type-label no-underline ${look}`}

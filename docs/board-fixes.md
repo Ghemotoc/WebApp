@@ -736,6 +736,10 @@ The app follows the decision or the DoD rule on the right; the boards still draw
 | J12-ReportForm (NEWLOOK-12b) | Ten reasons under "Why?" | The thirteen reasons of the database enum (S1-E10-01), with the chosen reason's hint under them |
 | J12-ReportForm (NEWLOOK-12b) | No helplines in the dialog | "Is someone in danger right now?" stays above the form (S1-E10-13a: a report is never the tool for an emergency) |
 | J12-ReportForm (NEWLOOK-12b) | The copied-work fields alone at the right | "Anything else? (optional)" stays under them for every reason, and a message adds what goes with it (S1-E9-02) |
+| J15-SupportRequests (NEWLOOK-12b) | Rows with only the subject and the state | Each row keeps its meta line (state, number, last change) and an Open button named with the subject ("Open Can't change my pen name"), so a screen reader hears which request opens (WCAG 2.4.6) |
+| J15/J20/J21 (NEWLOOK-12b) | The Settings menu at the side for everyone | A visitor who isn't signed in sees only the "Settings" title at the side: the menu's groups need an account. The page itself says to log in |
+| J20-AskForHelp (NEWLOOK-12b) | A grey note under the form with "Call 112" alone | The note keeps its bold "In danger right now?" before "Call 112", so it reads on its own for someone who skips the form (S1-E10-13a) |
+| J21-OneRequest (NEWLOOK-12b) | The breadcrumb Settings › Account › Support requests › Request | Built as drawn; "Account" opens Settings at the Account group (`/settings#account`), since support has no group of its own in the 12a Settings |
 | J08-Legal (bundle 10) | The document's opening summary as plain text | Kept in a tinted box like each section's short version, so the summary and the full sections read apart |
 | J08-Legal (NEWLOOK-12b) | No document title over the parts; only the list's current link names the document | The title stays as a heading for screen readers only, so the page's outline names the document |
 | J08-Legal (NEWLOOK-12b) | The parts start straight after the status note | The document's own "In short" list comes first, as a box like the parts (it is in every legal text) |
