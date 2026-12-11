@@ -229,7 +229,7 @@ select is((select array_agg(column_name::text order by column_name::text)
 select is(pg_get_function_identity_arguments('public.count_search(text, boolean, boolean)'::regprocedure),
   'result_size text, used_correction boolean, used_filters boolean',
   'rule 4: counting a search takes its size and two yes-or-no answers only');
-select is(pg_temp.refusal($$select public.count_search('quillmarrow', false, false)$$), '23514',
+select is(pg_temp.refusal($$select public.count_search('quillmarrow', false, false)$$), '22023',
   'rule 4: words sent as a size are refused, so they are never kept');
 
 select * from finish();
