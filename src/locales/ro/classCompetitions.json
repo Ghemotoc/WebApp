@@ -189,7 +189,7 @@
     "entries_few": "{{count}} lucrări",
     "entries_other": "{{count}} de lucrări",
     "introLow": "Notează fiecare lucrare după criterii. Sub clasa a VIII-a, toți cei înscriși sunt Concurenți.",
-    "appNote": "Aplicația nu alege niciodată un câștigător. Totalurile și punctele clasei te ajută; alegerea îți aparține. Totalurile egale sunt marcate și nimic nu e ales dinainte.",
+    "appNote": "Aplicația nu alege niciodată un câștigător. Totalurile și punctele de clasă sunt doar un ajutor. Totalurile egale sunt marcate și nimic nu e ales dinainte.",
     "cardPosition": "Notezi {{number}} din {{count}}",
     "cardHeading": "{{name}} · {{story}}",
     "readEntry": "Citește lucrarea",
@@ -216,7 +216,12 @@
     "saveDraft": "Salvează ca ciornă",
     "draftSaved": "Punctajele au fost salvate. Încă nu e nimic publicat.",
     "publish": "Publică rezultatele",
-    "pickWinner": "Alege un Câștigător în coloana Rezultat."
+    "pickWinner": "Alege un Câștigător în coloana Rezultat.",
+    "asideLabel": "Cum funcționează rezultatele",
+    "choiceTitle": "Alegerea e a profesorului",
+    "readersChoiceTitle": "Alegerea cititorilor",
+    "readersChoiceRule": "Elevul cu cele mai multe puncte de clasă care nu e Câștigătorul primește și o diplomă Alegerea cititorilor. Nu arată niciun număr; la egalitate o împart. Niciuna sub clasa a VIII-a.",
+    "tableHint": "Punctajele se pot schimba și aici. Sub clasa a VIII-a rezultatul e doar Concurent."
   },
   "templates": {
     "documentTitle": "Șabloane de criterii",

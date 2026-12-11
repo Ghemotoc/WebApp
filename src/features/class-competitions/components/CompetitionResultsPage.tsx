@@ -3,8 +3,8 @@
  * entries and publishes the results, and later reads them back (bundle CLASS-POINTS, part 2;
  * story S1-E8-17; redrawn by BOOKS-8 part 8b, board G12-CompetitionResults, user story 8.12).
  *
- * What it shows: "Results: <name>", "Scoring · Ended 31 October · 5 entries", what to do and that
- * the app never picks; then, while it is being scored, the ScoringWorkspace (one entry at a time,
+ * What it shows (board G12, the new look, NEWLOOK-10): "Scoring · Ended 31 October · 5 entries"
+ * above "Results: <name>" and, while it is being scored, what to do; then the ScoringWorkspace (one entry at a time,
  * every entry in a table, entrants by name and never by points: nobody is ranked); once
  * published, a read-only table of each entrant's result and criteria total. Before the
  * competition ends it says scores open later; anyone but the class's teacher is told the page is
@@ -141,26 +141,6 @@ function ResultsFacts({ scoring }: { scoring: CompetitionScoring }) {
 }
 
 /**
- * What the teacher does here, and that the app never picks (board G12).
- *
- * @param props.scoring - the competition, while it is being scored
- * @returns the intro and the tinted note
- */
-function ScoringIntro({ scoring }: { scoring: CompetitionScoring }) {
-  const { t } = useClassCompetitionsTranslation();
-  return (
-    <>
-      <p className="m-0 max-w-[34em] type-body text-ink-muted">
-        {t(scoring.areWinnersAllowed ? 'scoring.intro' : 'scoring.introLow')}
-      </p>
-      <p className="m-0 max-w-none rounded-card bg-tint p-4 type-body text-ink">
-        {t('scoring.appNote')}
-      </p>
-    </>
-  );
-}
-
-/**
  * The page's body: nothing while loading, why the read failed, or the competition.
  *
  * @param props.competitionId - the competition's ID from the address
@@ -181,7 +161,7 @@ function ResultsBody({ competitionId }: { competitionId: string }) {
 }
 
 /**
- * The title, the facts and, while it is being scored, what to do.
+ * The facts above the title, the title and, while it is being scored, what to do (board G12).
  *
  * @param props.scoring - the competition, or undefined while it loads
  * @returns the header
@@ -189,16 +169,24 @@ function ResultsBody({ competitionId }: { competitionId: string }) {
 function ResultsHeader({ scoring }: { scoring: CompetitionScoring | undefined }) {
   const { t } = useClassCompetitionsTranslation();
   if (scoring === undefined) {
-    return <h1 className="m-0 page-title break-words">{t('scoring.titlePublished')}</h1>;
+    return (
+      <h1 className="m-0 type-display break-words text-ink-heading">
+        {t('scoring.titlePublished')}
+      </h1>
+    );
   }
   const isScoring = scoring.phase === 'judging' && scoring.entrants.length > 0;
   return (
     <header className="flex flex-col gap-3">
-      <h1 className="m-0 page-title break-words">
+      <ResultsFacts scoring={scoring} />
+      <h1 className="m-0 type-display break-words text-ink-heading">
         {t('scoring.titleResults', { name: scoring.name })}
       </h1>
-      <ResultsFacts scoring={scoring} />
-      {isScoring && <ScoringIntro scoring={scoring} />}
+      {isScoring && (
+        <p className="m-0 type-lead text-ink">
+          {t(scoring.areWinnersAllowed ? 'scoring.intro' : 'scoring.introLow')}
+        </p>
+      )}
     </header>
   );
 }
@@ -216,7 +204,7 @@ export function CompetitionResultsPage() {
   // The competition's name once it has loaded; the class's name until then.
   const name = scoring?.name ?? className;
   return (
-    <PageContainer className="flex flex-col gap-12 py-8">
+    <PageContainer className="flex flex-col gap-10 py-8">
       <title>{t('scoring.documentTitle', { name })}</title>
       <div className="flex flex-col gap-4">
         <SpaceBreadcrumb space={{ slug: spaceSlug, name: className }} current={name} />

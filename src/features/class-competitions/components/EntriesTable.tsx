@@ -170,10 +170,16 @@ export function EntriesTable(props: EntriesTableProps) {
   }
   const shared = sharedTotals(totals);
   return (
-    <section aria-labelledby="entries-heading" className="flex flex-col gap-4">
-      <h2 id="entries-heading" className="m-0 type-heading">
-        {t('scoring.tableHeading')}
-      </h2>
+    <section
+      aria-labelledby="entries-heading"
+      className="flex min-w-0 flex-col gap-4 rounded-card bg-surface p-6"
+    >
+      <div className="flex flex-col gap-1">
+        <h2 id="entries-heading" className="m-0 type-heading text-ink-heading">
+          {t('scoring.tableHeading')}
+        </h2>
+        <p className="m-0 type-meta text-ink-muted">{t('scoring.tableHint')}</p>
+      </div>
       {/* A region the keyboard can scroll, so a narrow phone never scrolls the page sideways. */}
       <div
         role="region"
