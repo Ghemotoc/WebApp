@@ -256,6 +256,7 @@
    * - ink on white: a line icon in the white circle a login method sits in, and the address
    *   under a QR code (scanners need the code on white);
    * - ink on a light swatch: the tick on a pale colour choice;
+   * - ink on a white button over a coloured note: Got it on a tip for new members (board A16);
    * - the swatch edge: the faint ring that keeps a pale colour choice visible on the page.
    */
   --ink-on-white: #1d1a20;
@@ -1658,6 +1659,8 @@
   --color-on-note: var(--on-note);
   --color-primary: var(--primary);
   --color-on-primary: var(--on-primary);
+  /* Got it on a tip for new members: Revolver words on a white button, day and night (A16). */
+  --color-ink-on-light: var(--ink-on-light);
   /* The main button's gradient and its text (bundle G3: the theme accent, plum in Lilac mist). */
   --color-plum-from: var(--plum-from);
   --color-plum-to: var(--plum-to);

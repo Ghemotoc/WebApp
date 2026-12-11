@@ -26,12 +26,13 @@
  * PersonalDetailsNote, which asks before words that look like contact details go out (MUST-1b);
  * and RulesWalkthrough, before an under-18's first comment (MUST-1c).
  */
-import { useEffect, useId, useRef, type ReactNode, type RefObject } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from 'react';
 
 import { Button } from '@/components/ui/Button';
 import { FieldProblem } from '@/components/ui/FieldProblem';
 import { PersonalDetailsNote } from '@/features/privacy/components/PersonalDetailsNote';
 import { RulesWalkthrough } from '@/features/safety/components/RulesWalkthrough';
+import { HintSlot } from '@/features/tips/components/HintSlot';
 import type { ChapterAddress } from '@/features/reading/api/likes';
 import { useMissingField } from '@/lib/forms/useMissingField';
 import { formatLocalDayAndTime } from '@/lib/local-time';
@@ -358,6 +359,52 @@ function describedByOf(...ids: (string | false)[]): string | undefined {
 }
 
 /**
+ * The box's state for what the composer is for: the chapter, a reply or a paragraph.
+ *
+ * @param props - the composer's props
+ * @param textBoxRef - the text box, which the state focuses after a refusal
+ * @returns useCommentComposer's state
+ */
+function useComposerFor(
+  props: CommentComposerProps,
+  textBoxRef: RefObject<HTMLTextAreaElement | null>,
+): CommentComposerState {
+  return useCommentComposer({
+    textBoxRef,
+    address: props.address,
+    replyToId: props.replyTo?.commentId,
+    paragraph: props.paragraph,
+    quote: props.quote,
+    onDone: props.onDone,
+  });
+}
+
+/**
+ * The hint for new members under the chapter's own box, once the box has had focus (board A16,
+ * H5); posting the first comment ends it.
+ *
+ * @param props.isShown - true for the chapter's box after its first focus
+ * @param props.fieldId - the box's id, which the hint describes
+ * @param props.composer - the box's state, for "just posted"
+ * @returns the hint's place, or nothing
+ */
+function CommentBoxHint(props: {
+  isShown: boolean;
+  fieldId: string;
+  composer: CommentComposerState;
+}) {
+  if (!props.isShown) return null;
+  return (
+    <HintSlot
+      hintKey="comment_box"
+      controlId={props.fieldId}
+      linkTo="/legal/guidelines"
+      isDone={props.composer.justPosted}
+    />
+  );
+}
+
+/**
  * Renders the form.
  *
  * @returns the composer
@@ -368,14 +415,7 @@ export function CommentComposer(props: CommentComposerProps) {
   const counterId = useId();
   const missingId = useId();
   const textBoxRef = useRef<HTMLTextAreaElement>(null);
-  const composer = useCommentComposer({
-    textBoxRef,
-    address: props.address,
-    replyToId: props.replyTo?.commentId,
-    paragraph: props.paragraph,
-    quote: props.quote,
-    onDone: props.onDone,
-  });
+  const composer = useComposerFor(props, textBoxRef);
   useFocusWhenAsked(textBoxRef, props.focusOnMount === true);
   const isOnParagraph = props.paragraph !== undefined || props.isOnParagraph === true;
   const limitNumber = useCommentLimit(isOnParagraph);
@@ -386,6 +426,7 @@ export function CommentComposer(props: CommentComposerProps) {
   // A reply and a paragraph's comment get the smaller box, with no placeholder or kind line.
   const isCompact = isReply || props.paragraph !== undefined;
   const isCounterShown = counterIsShown(isCompact, composer.text);
+  const [hasHadFocus, setHasHadFocus] = useState(false);
   const describedBy = describedByOf(isCounterShown && counterId, missing.isShown && missingId);
   return (
     <form
@@ -403,11 +444,13 @@ export function CommentComposer(props: CommentComposerProps) {
         placeholder={isCompact ? undefined : t('composer.placeholder')}
         aria-describedby={describedBy}
         aria-invalid={missing.isShown ? true : undefined}
+        onFocus={() => setHasHadFocus(true)}
         className="w-full resize-y rounded-field border border-control-border bg-field px-3 py-2 type-body text-ink"
       />
       <FieldProblem id={missingId} isShown={missing.isShown}>
         {t('composer.missing')}
       </FieldProblem>
+      <CommentBoxHint isShown={!isCompact && hasHadFocus} fieldId={fieldId} composer={composer} />
       <ComposerQuestions composer={composer} />
       <ComposerControls
         composer={composer}

@@ -28,7 +28,7 @@ export const milestoneKeys = ['first_5000', 'notes_10', 'contest_entry', 'goal']
 export type MilestoneKey = (typeof milestoneKeys)[number];
 
 /** The staff switches (feature flags) on Staff › Hub › Writing days; reading_goal is the Library's. */
-export type WritingFeature = 'writing_days' | 'writing_milestones' | 'reading_goal';
+export type WritingFeature = 'writing_days' | 'writing_milestones' | 'reading_goal' | 'member_tips';
 
 /** What my_writing_days() answers. */
 const writingDaysSchema = z.object({

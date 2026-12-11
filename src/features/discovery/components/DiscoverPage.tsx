@@ -27,7 +27,7 @@
  * What it calls: ReadHeader, FeaturedBand, ReadSideColumn, DiscoverShelf (useStoryShelf →
  * browse_stories()), PopularShelf, RisingWritersCards and BecauseYouReadShelf.
  */
-import { Fragment } from 'react';
+import { Fragment, type MouseEvent } from 'react';
 import { Link } from 'react-router';
 
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -39,6 +39,8 @@ import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { usePublicSettings } from '@/features/flags/hooks/usePublicSettings';
 import { BecauseYouReadShelf } from '@/features/suggestions/components/BecauseYouReadShelf';
+import { HintSlot } from '@/features/tips/components/HintSlot';
+import { useStopHint } from '@/features/tips/hooks/useStopHint';
 import { useStoryCategories } from '@/features/writing/hooks/useStoryCategories';
 
 import { everyLanguage, type ListKind } from '../api/storyLists';
@@ -95,14 +97,32 @@ function shelfCanShow(word: string, isSignedIn: boolean): boolean {
 function GenreShelves() {
   const { t } = useDiscoveryTranslation();
   const { categories } = useStoryCategories();
-  return categories.map((category) => (
-    <DiscoverShelf
-      key={category.slug}
-      title={t(`categories.${category.slug}`, { ns: 'writing' })}
-      request={plainList('category', category.slug)}
-      cardLines="writer"
-    />
-  ));
+  const stopHint = useStopHint('read_genres');
+  /**
+   * Opening a genre's list stops the tip for new members above the shelves (board A16, H1).
+   *
+   * @param event - a click anywhere in the genre shelves
+   */
+  function noteGenreOpened(event: MouseEvent<HTMLDivElement>) {
+    if (event.target instanceof Element && event.target.closest('a[href*="/discover/"]') !== null) {
+      stopHint();
+    }
+  }
+  return (
+    // A group the hint can point at; Read has no genre chips (Robert, 20 Nov 2026), so the hint
+    // sits above the genre shelves (docs/board-fixes.md, A16).
+    <div id="read-genre-shelves" className="flex flex-col gap-10" onClickCapture={noteGenreOpened}>
+      <HintSlot hintKey="read_genres" controlId="read-genre-shelves" />
+      {categories.map((category) => (
+        <DiscoverShelf
+          key={category.slug}
+          title={t(`categories.${category.slug}`, { ns: 'writing' })}
+          request={plainList('category', category.slug)}
+          cardLines="writer"
+        />
+      ))}
+    </div>
+  );
 }
 
 /**

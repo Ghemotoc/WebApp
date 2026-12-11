@@ -74,7 +74,10 @@ function useTiles(stats: StoryStats, isComparing: boolean): TotalTile[] {
 export function StatsTotals({ stats, isComparing }: { stats: StoryStats; isComparing: boolean }) {
   const tiles = useTiles(stats, isComparing);
   return (
-    <ul className="m-0 grid list-none grid-cols-2 gap-6 p-0 md:grid-cols-3 lg:grid-cols-5">
+    <ul
+      id="story-stats-totals"
+      className="m-0 grid list-none grid-cols-2 gap-6 p-0 md:grid-cols-3 lg:grid-cols-5"
+    >
       {tiles.map((tile) => (
         <li key={tile.label} className="flex min-w-0 flex-col gap-1 border-t border-hairline pt-4">
           <span className="type-meta">{tile.label}</span>
