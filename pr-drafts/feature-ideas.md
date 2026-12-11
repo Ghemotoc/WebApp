@@ -12,7 +12,7 @@ Format when sent: a user story (As a, I want, so that), Given/When/Then criteria
 
 ### Sent 11 Dec 2026 (doc "Product: feature ideas", by category; Notion skipped, deleted 27 Nov)
 
-11 ideas, IDEA-20261211-1 to 11: pick one from my want-to-read list, a "Newly added classics" shelf, a cuttings drawer for passages I take out, a note when a character has been away for a while, "Try it now" at the end of a writing guide, tell me when my story is linked in a forum, a "New here" mark on a member's first posts, show a model answer to the class with the name hidden, ask staff to correct my date of birth, screen readers hear when a page has finished loading, school reading shelves for Sweden, Denmark and Norway.
+11 ideas, IDEA-20261211-1 to 11: pick one from my want-to-read list, a "Newly added classics" shelf, a cuttings drawer for passages I take out, a note when a character has been away for a while, compare two of my stories in Story stats, tell me when my story is linked in a forum, a "New here" mark on a member's first posts, show a model answer to the class with the name hidden, ask staff to correct my date of birth, screen readers hear when a page has finished loading, school reading shelves for Sweden, Denmark and Norway.
 
 ### Sent 10 Dec 2026 (doc "Product: feature ideas", by category; written by another run, listed here so nothing repeats)
 
