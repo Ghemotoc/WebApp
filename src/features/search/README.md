@@ -22,7 +22,7 @@ and one row per story.
   the stories.
 - `hooks/useSearchUnderstanding.ts`, `lib/searchUnderstanding.ts` and
   `components/SearchUnderstoodChips.tsx`: filters read from plain words (SEARCH-2c, board A08b):
-  `understand_search()` reads genre, language, status and rating words; they apply as filters,
+  `understand_search()` reads genre, category, language, status, length and rating words; they apply as filters,
   show as chips above the stories, and a chip's cross takes one off (`plain=` in the address).
 - `hooks/useSearchGroupList.ts`: writers and tags, 24 a page with Load more (the Writers tab and the
   writers and tags See all pages).

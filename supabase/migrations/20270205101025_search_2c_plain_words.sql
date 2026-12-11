@@ -6,8 +6,9 @@
 -- fantasy stories, and the Search page shows Fantasy, Completed and French as filters the reader
 -- can take off. It is a fixed list of words, no AI and no outside service:
 --   search_filter_words()   every phrase search understands, with what it means: a genre (its
---                           English and Romanian names, from public.genres), a language (its
---                           English, Romanian and own name), a status (finished, ongoing, …), a
+--                           English and Romanian names, from public.genres), a category (poetry,
+--                           plays, non-fiction, fiction), a language (its English, Romanian and own
+--                           name), a status (finished, ongoing, …), a length (short, long), a
 --                           rating (adult, all ages, 16+, …) or a joining word (in, about, …)
 --   understand_search()     splits a search into those parts, longest phrase first, one of each
 --                           kind; null when nothing is understood or when the whole search is the
@@ -22,9 +23,9 @@
 /**
  * search_filter_words: every phrase search reads as a filter, folded as search compares it.
  * Inputs: none. Returns: one row per phrase: phrase (folded, words joined by one space), kind
- * ('genre', 'language', 'completion', 'rating' or 'filler' for a joining word dropped once a
- * filter is read) and filter_value (the genre slug, language code, completion status or rating;
- * null for a joining word).
+ * ('genre', 'category', 'language', 'completion', 'length', 'rating' or 'filler' for a joining
+ * word dropped once a filter is read) and filter_value (the genre slug, category slug, language
+ * code, completion status, 'short' or 'long', or rating; null for a joining word).
  * Errors: none. Where it fits: understand_search().
  * Why a fixed list: the plan's rule-based reader (EUR 0, nothing leaves the database); genres come
  * from the genres table, so a new genre is understood the day it is added.
@@ -87,9 +88,23 @@ as $$
     ('is', 'Icelandic'), ('is', 'islandeză')
   ) as languages (code, name)
   union all
-  -- Status, ratings and joining words, in English and Romanian.
+  -- Categories, lengths, status, ratings and joining words, in English and Romanian. A length is
+  -- the Search page's Length filter: short is under 10 chapters, long 10 or more.
   select public.search_fold(words.phrase), words.kind, words.filter_value
   from (values
+    ('poetry', 'category', 'poetry'), ('poems', 'category', 'poetry'),
+    ('poem', 'category', 'poetry'), ('poezie', 'category', 'poetry'),
+    ('poezii', 'category', 'poetry'), ('poeme', 'category', 'poetry'),
+    ('plays', 'category', 'plays'), ('theatre', 'category', 'plays'),
+    ('teatru', 'category', 'plays'), ('piese de teatru', 'category', 'plays'),
+    ('non-fiction', 'category', 'nonfiction_essays'), ('nonfiction', 'category', 'nonfiction_essays'),
+    ('essays', 'category', 'nonfiction_essays'), ('non-ficțiune', 'category', 'nonfiction_essays'),
+    ('eseuri', 'category', 'nonfiction_essays'),
+    ('fiction', 'category', 'fiction'), ('ficțiune', 'category', 'fiction'),
+    ('short', 'length', 'short'), ('scurt', 'length', 'short'), ('scurtă', 'length', 'short'),
+    ('scurte', 'length', 'short'), ('scurți', 'length', 'short'),
+    ('long', 'length', 'long'), ('lung', 'length', 'long'), ('lungă', 'length', 'long'),
+    ('lungi', 'length', 'long'),
     ('finished', 'completion', 'completed'), ('completed', 'completion', 'completed'),
     ('complete', 'completion', 'completed'), ('ended', 'completion', 'completed'),
     ('terminat', 'completion', 'completed'), ('terminată', 'completion', 'completed'),
@@ -125,7 +140,7 @@ as $$
 $$;
 
 comment on function public.search_filter_words() is
-  'Internal: the phrases search reads as filters (genre, language, status, rating) or joining words (SEARCH-2c).';
+  'Internal: the phrases search reads as filters (genre, category, language, status, length, rating) or joining words (SEARCH-2c).';
 
 revoke all on function public.search_filter_words() from public;
 
@@ -155,10 +170,12 @@ as $$
     on vocabulary.phrase = array_to_string(
          folded_words[start_at : start_at + lengths.word_count - 1], ' ')
   where not (vocabulary.kind = any (taken_kinds))
-  -- Longest phrase first; at the same length a genre wins over a language, a status and a rating.
+  -- Longest phrase first; at the same length a genre wins over a category, a language, a status,
+  -- a length and a rating ("science fiction" is a genre before "fiction" is a category).
   order by lengths.word_count desc,
-           array_position(array['genre', 'language', 'completion', 'rating', 'filler'],
-                          vocabulary.kind)
+           array_position(
+             array['genre', 'category', 'language', 'completion', 'length', 'rating', 'filler'],
+             vocabulary.kind)
   limit 1;
 $$;
 
@@ -171,7 +188,8 @@ revoke all on function public.search_filter_word_at(text[], integer, text[]) fro
  * understand_search: a search split into the filters it names and the words left to search for.
  * Inputs: term (the search as typed). Returns: { "parts": [{ "kind", "text", "value" }, …] } in
  * the order typed, where kind is 'words' (searched as typed), 'filler' (a joining word), 'genre',
- * 'language', 'completion' or 'rating' (value: the slug, code, status or rating) and text is the
+ * 'category', 'language', 'completion', 'length' or 'rating' (value: the slug, code, status,
+ * length or rating) and text is the
  * words as typed; or null when no filter is read, the search is over 12 words, or the whole search
  * is the title of a story the reader may see (a title match wins: "Fantasy in French" stays a
  * title search when a story has that title).
@@ -246,7 +264,7 @@ end;
 $$;
 
 comment on function public.understand_search(text) is
-  'A search split into the filters it names (genre, language, status, rating) and the words left to search for; null when none or a title match (SEARCH-2c).';
+  'A search split into the filters it names (genre, category, language, status, length, rating) and the words left to search for; null when none or a title match (SEARCH-2c).';
 
 revoke all on function public.understand_search(text) from public;
 grant execute on function public.understand_search(text) to anon, authenticated;
