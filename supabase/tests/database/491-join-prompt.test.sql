@@ -62,6 +62,22 @@ insert into public.join_prompt_promotions (language_code, words, shows_from, end
   ('ro', 'Ended in Romanian.', now() - interval '2 days', now() - interval '1 day'),
   ('ro', 'Later in Romanian.', now() + interval '1 day', null);
 
+-- The local seed has no staff pick or classic rated All ages, so the test makes its own: a story
+-- by the adult writer (18+, "Suggest me" on) with one published chapter, picked by an admin.
+update public.profiles set suggest_me = true where id = '00000000-0000-4000-8000-000000000001';
+insert into public.stories (id, user_id, title, slug, rating, language_code, category_id, first_published_at)
+values ('00000000-0000-4000-9491-00000000000a', '00000000-0000-4000-8000-000000000001', 'Picked A',
+        'picked-a-qa491', 'all_ages', 'en', (select id from public.categories where slug = 'fiction'),
+        now() - interval '5 days');
+insert into public.chapters (story_id, user_id, code, position, draft_title, draft_body, word_count,
+  status, published_title, published_body, published_word_count, first_published_at)
+values ('00000000-0000-4000-9491-00000000000a', '00000000-0000-4000-8000-000000000001', 'q491aaa1', 1,
+        'One', 'x', 1, 'published', 'One', 'Text.', 1, now() - interval '1 day');
+update public.stories set last_chapter_published_at = now() - interval '1 day'
+where id = '00000000-0000-4000-9491-00000000000a';
+insert into public.featured_picks (story_id, position, user_id)
+values ('00000000-0000-4000-9491-00000000000a', 1, '00000000-0000-4000-8000-000000000009');
+
 /* ---------- 2. What a visitor reads ---------- */
 
 select pg_temp.sign_out();
@@ -76,6 +92,9 @@ select cmp_ok(jsonb_array_length(public.join_prompt_now('en') -> 'covers'), '>',
   'the dialog gets covers to show');
 select cmp_ok(jsonb_array_length(public.join_prompt_now('en') -> 'covers'), '<=', 5,
   'five at most');
+
+-- Checked past row-level security: a visitor can't read featured_picks, and needn't.
+reset role;
 select is(
   (select count(*)::integer
    from jsonb_array_elements(public.join_prompt_now('en') -> 'covers') as cover
@@ -85,7 +104,6 @@ select is(
                        and featured_picks.removed_at is null)),
   0, 'every cover is a staff pick rated All ages');
 
-reset role;
 update public.stories set rating = '13_plus'
 where stories.id in (select featured_picks.story_id from public.featured_picks where removed_at is null);
 select pg_temp.sign_out();
