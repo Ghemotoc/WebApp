@@ -2,17 +2,18 @@
  * SettingsGroupPanel: the panels of one Settings group (bundle PROFILE-1, 6 Nov 2026; Robert,
  * 11:21 UTC: Settings was "very long, you need to scroll a lot").
  *
- * Which panels sit in which group, in menu order:
+ * Which panels sit in which group, in menu order (the seven groups of boards J01 to J34,
+ * NEWLOOK-12a):
+ * - Account: email address, ways to log in (hidden while their flags are off), signed-in devices,
+ *   the interface and reading languages (J06), Canva (connected apps), Help and support (support
+ *   requests and the Legal centre, J14) and Delete account (J16);
  * - Profile: the Account panel (username, pen name and country), About you, Your avatar, Forum
  *   signature, What you like, Birthday and the Teacher badge;
- * - Appearance: the theme and light or night mode (bundle G2 THEMES);
- * - Reading: how chapters look, the reader's layout, reading days and offline reading (READSET-1);
- * - Language: the interface language and the reading languages (MARKETS-2c);
- * - Email and sign-in (key "account"): email address, ways to log in (hidden while their flags
- *   are off), signed-in devices and Canva;
- * - Privacy (with what a parent agreed to, and Blocked accounts); Notifications; Messages;
- * - Download my data (with data requests and, when some wait, Archived stories); Help and support (support requests and the Legal
- *   centre); Delete account.
+ * - Reading and look: the theme (J05), then how chapters look, the reader's layout, reading days
+ *   and offline reading (READSET-1, J34);
+ * - Privacy and safety: privacy, what a parent agreed to, Messages (J09) and Blocked accounts;
+ * - Notifications; Plan (J27);
+ * - Data and downloads (with data requests and, when some wait, Archived stories).
  * The anchors other screens link to are listed per group in lib/settingsGroups.ts; keep the two
  * in step. Only the open group is drawn, so the others don't load their data.
  * Who shows it: SettingsPage. What it calls: each feature's settings panel.
@@ -35,6 +36,7 @@ import { AvatarBuilderSection } from '@/features/avatars/components/AvatarBuilde
 import { InitialsColourSection } from '@/features/avatars/components/InitialsColourSection';
 import { PrivacySettingsSection } from '@/features/privacy/components/PrivacySettingsSection';
 import { SupportRequestsSection } from '@/features/support/components/SupportRequestsSection';
+import { PlanSettingsSection } from '@/features/premium/components/PlanSettingsSection';
 import { TeacherBadgeSection } from '@/features/teacher-badge/components/TeacherBadgeSection';
 import { AppearanceSettingsSection } from '@/features/theme/components/AppearanceSettingsSection';
 import { LanguageSettingsSection } from '@/features/language/components/LanguageSettingsSection';
@@ -105,18 +107,6 @@ function ProfileGroup({ account, names }: { account: LoadedAccount; names: Loade
 
 /** The groups that need nothing but the signed-in person, each with its panels. */
 const plainGroups: Record<Exclude<SettingsGroupKey, 'profile'>, () => ReactNode> = {
-  // The theme and mode, saved on the account (bundle G2 THEMES).
-  appearance: () => <AppearanceSettingsSection />,
-  // How chapters look, Reader layout, Reading days and Offline reading (READSET-1, board J34).
-  reading: () => <ReadingSettingsGroup />,
-  // The interface language; the footer has the other menu (S1-E1-04; bundle FIX-3).
-  language: () => (
-    <>
-      <LanguageSettingsSection />
-      {/* The story languages the member reads, for the story lists (MARKETS-2c). */}
-      <ReadingLanguagesSection />
-    </>
-  ),
   account: () => (
     <>
       {/* Every signed-in account sees and can change its own address, minors included. */}
@@ -124,8 +114,25 @@ const plainGroups: Record<Exclude<SettingsGroupKey, 'profile'>, () => ReactNode>
       {/* Google, Apple, Microsoft and passkeys (S1-E2-09); hidden while their flags are off. */}
       <LoginMethodsSection />
       <SignedInDevicesSection />
-      {/* Canva, while it can be used or is still connected (S1-E3-12). */}
+      {/* The interface language; the footer has the other menu (S1-E1-04; bundle FIX-3). */}
+      <LanguageSettingsSection />
+      {/* The story languages the member reads, for the story lists (MARKETS-2c). */}
+      <ReadingLanguagesSection />
+      {/* Canva, while it can be used or is still connected (S1-E3-12; J06 "Connected apps"). */}
       <CanvaSettingsSection />
+      {/* Asking the support team for help, and their answers (S1-E11-13; ADMIN-2h1; J14). */}
+      <SupportRequestsSection />
+      <LegalLinksSection />
+      {/* Close the account now, deleted for good 14 days later (S1-E13-03; J16). */}
+      <DeleteAccountSection />
+    </>
+  ),
+  reading: () => (
+    <>
+      {/* The theme and mode, saved on the account (bundle G2 THEMES; J05). */}
+      <AppearanceSettingsSection />
+      {/* How chapters look, Reader layout, Reading days and Offline reading (READSET-1, J34). */}
+      <ReadingSettingsGroup />
     </>
   ),
   privacy: () => (
@@ -134,12 +141,15 @@ const plainGroups: Record<Exclude<SettingsGroupKey, 'profile'>, () => ReactNode>
       <PrivacySettingsSection />
       {/* What a parent or guardian agreed to, for a member who needed it (IDEAS-2 idea 8). */}
       <ParentConsentSummary />
+      {/* Who can start a chat and adult messages at 16 and 17 (S1-E9-04; J09). */}
+      <MessageSettingsSection />
       <BlockedAccountsSection />
     </>
   ),
   // What we email, per kind (S1-E7-02); every email's footer links to it.
   notifications: () => <NotificationEmailsSection />,
-  messages: () => <MessageSettingsSection />,
+  // The member's plan and Compare plans, with no buy button (J27).
+  plan: () => <PlanSettingsSection />,
   'download-my-data': () => (
     <>
       {/* Stories of a closed account with this email, to bring back. Shown only when some wait,
@@ -151,15 +161,6 @@ const plainGroups: Record<Exclude<SettingsGroupKey, 'profile'>, () => ReactNode>
       <MyDataRequestsSection />
     </>
   ),
-  support: () => (
-    <>
-      {/* Asking the support team for help, and their answers (S1-E11-13; ADMIN-2h1). */}
-      <SupportRequestsSection />
-      <LegalLinksSection />
-    </>
-  ),
-  // Close the account now, deleted for good 14 days later (S1-E13-03).
-  'delete-account': () => <DeleteAccountSection />,
 };
 
 /**

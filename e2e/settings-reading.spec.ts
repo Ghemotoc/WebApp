@@ -87,11 +87,15 @@ test.describe('Settings › Reading (READSET-1)', () => {
   });
   test.afterAll(cleanUp);
 
-  test('Reading follows Appearance and holds the four sections', async ({ browser }) => {
+  test('Reading and look holds the theme and the four sections', async ({ browser }) => {
     const page = await openReadingSettings(browser);
     const menu = page.getByRole('navigation', { name: 'Settings sections' });
-    const names = await menu.getByRole('link').allInnerTexts();
-    expect(names.indexOf('Reading')).toBe(names.indexOf('Appearance') + 1);
+    // The theme sits first in Reading and look (board J05; NEWLOOK-12a).
+    await expect(menu.getByRole('link', { name: 'Reading and look' })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+    await expect(page.locator('#appearance')).toBeVisible();
     for (const heading of ['Reader layout', 'Reading days', 'Offline reading']) {
       await expect(page.getByRole('heading', { name: heading })).toBeVisible();
     }

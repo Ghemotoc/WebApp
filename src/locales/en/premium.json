@@ -29,5 +29,58 @@
     "ideas": "{{count}} of {{limit}} ideas on the free plan",
     "detail_groups": "{{count}} of {{limit}} groups on the free plan",
     "acts": "{{count}} of {{limit}} acts on the free plan"
+  },
+  "plan": {
+    "heading": "Plan",
+    "hint": "Prices show what each plan will cost once payments start.",
+    "loadFailed": "The plan could not be loaded. Reload the page to try again.",
+    "free": "Free",
+    "pro": {
+      "invite_link": "Pro, free for 24 months",
+      "early_member": "Pro, free for 12 months"
+    },
+    "why": {
+      "invite_link": "Joined through an invitation · until {{date}}",
+      "early_member": "Everyone who joins by 31 December 2026 · until {{date}}"
+    },
+    "openToAll": "Every Premium feature is open to everyone until payments start. Nothing to pay.",
+    "compareTitle": "Compare the plans",
+    "compareHint": "Free, Pro and Premium, each for readers, writers or both",
+    "compare": "Compare plans",
+    "caption": "Free, Pro and Premium compared",
+    "what": "What",
+    "names": {
+      "free": "Free",
+      "pro": "Pro",
+      "premium": "Premium"
+    },
+    "rows": {
+      "adverts": {
+        "label": "Adverts",
+        "free": "Yes, never based on reading",
+        "pro": "Yes, never based on reading",
+        "premium": "None"
+      },
+      "shelves": {
+        "label": "Bookshelves",
+        "free": "3, ten books each",
+        "pro": "10",
+        "premium": "No limit"
+      },
+      "single": {
+        "label": "Reader or Writer",
+        "free": "–",
+        "pro": "€5.99 a month or €59 a year",
+        "premium": "€9.99 a month or €99 a year"
+      },
+      "both": {
+        "label": "Reader and Writer",
+        "free": "–",
+        "pro": "€9.99 a month or €99 a year",
+        "premium": "€14.99 a month or €149.99 a year"
+      }
+    },
+    "afterTitle": "After the free months.",
+    "after": "Once payments start, members who joined by 31 December can remove adverts for about €2 a month."
   }
 }

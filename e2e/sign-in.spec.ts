@@ -115,8 +115,11 @@ test('a person logs in, sees their devices and logs the others out', async ({ br
     // The laptop opens Settings through the account menu.
     await laptop.getByRole('button', { name: 'Account' }).click();
     await laptop.getByRole('link', { name: 'Settings' }).click();
-    // The devices sit in the "Email and sign-in" group (PROFILE-1).
-    await laptop.getByRole('link', { name: 'Email and sign-in' }).click();
+    // The devices sit in the Account group (board J07; NEWLOOK-12a).
+    await laptop
+      .getByRole('navigation', { name: 'Settings sections' })
+      .getByRole('link', { name: 'Account' })
+      .click();
     const devices = laptop.getByRole('region', { name: 'Signed-in devices' });
     await expect(devices.getByText('This device')).toBeVisible();
     await expect(devices.getByRole('listitem')).toHaveCount(2);

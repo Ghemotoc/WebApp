@@ -109,8 +109,11 @@ test.describe('epic S1-E2 journeys', () => {
       await page.getByRole('link', { name: 'Settings' }).click();
       await expect(page.getByText(`Signed in as Epic Writer · @epic.${stamp}`)).toBeVisible();
       await expect(page.getByText('Romania', { exact: true })).toBeVisible();
-      // The devices sit in the "Email and sign-in" group (PROFILE-1).
-      await page.getByRole('link', { name: 'Email and sign-in' }).click();
+      // The devices sit in the Account group (board J07; NEWLOOK-12a).
+      await page
+        .getByRole('navigation', { name: 'Settings sections' })
+        .getByRole('link', { name: 'Account' })
+        .click();
       await expect(
         page.getByRole('region', { name: 'Signed-in devices' }).getByText('This device'),
       ).toBeVisible();
