@@ -7,7 +7,8 @@
  * on screen (the field and icon make the purpose clear) but always present for screen readers.
  * Typed or pasted ş and ţ become ș and ț straight away (CLAUDE.md rule 4; S1-E1-04), so a
  * search for "ştiri" finds "știri".
- * Who uses it: Search (S1-E5-04) and the staff Users screen (S1-E11-02).
+ * The Help centre's band uses the 64 px field (`isLarge`, board J25, kit `.hlsearch`, NEWLOOK-12b).
+ * Who uses it: Search (S1-E5-04), the Help centre and the staff Users screen (S1-E11-02).
  */
 import type { ChangeEvent, InputHTMLAttributes, Ref } from 'react';
 
@@ -28,6 +29,18 @@ export interface SearchInputProps extends InputHTMLAttributes<HTMLInputElement> 
   isCompact?: boolean;
   /** True to show the label above the field (the Characters filter, board E22); hidden otherwise. */
   isLabelShown?: boolean;
+  /** True for the 64 px field of the Help centre's band (board J25, NEWLOOK-12b). */
+  isLarge?: boolean;
+}
+
+/**
+ * The field's height and left padding for its size.
+ *
+ * @returns the classes
+ */
+function fieldSizeClasses(isCompact: boolean, isLarge: boolean): string {
+  if (isLarge) return 'h-16 pl-14 type-long';
+  return isCompact ? 'h-11 pl-12' : 'h-13 pl-12';
 }
 
 /**
@@ -42,6 +55,7 @@ export function SearchInput({
   ref,
   isCompact = false,
   isLabelShown = false,
+  isLarge = false,
   ...inputProps
 }: SearchInputProps) {
   /** Corrects Romanian letters, then hands the change to the form. */
@@ -69,7 +83,7 @@ export function SearchInput({
         type="search"
         className={cn(
           'w-full rounded-field in-data-[area=staff]:rounded-full border border-control-border bg-field pr-4 font-body type-body text-ink',
-          isCompact ? 'h-11 pl-12' : 'h-13 pl-12',
+          fieldSizeClasses(isCompact, isLarge),
         )}
         {...inputProps}
         onChange={handleChange}

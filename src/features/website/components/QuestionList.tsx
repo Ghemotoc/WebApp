@@ -5,11 +5,13 @@
  * Each question is a native <details> and <summary>, so it opens by keyboard and screen readers
  * announce it as expandable without extra code. All the questions in one list share a `name`, so
  * the browser keeps only one open at a time: opening a question closes the one before (an
- * exclusive accordion; G5b, board Website-Home, where one answer shows at a time). The "+" turns
- * into a "×" while open. Answers are safe Markdown (CmsMarkdown). Each question's id is its key,
+ * exclusive accordion; G5b, board Website-Home, where one answer shows at a time). Since
+ * NEWLOOK-12b the rows follow the kit's `.hlq` (boards A02 and J25): the question in Inter 600 with
+ * a chevron at the end that turns over while open, a fine line under each row and over the first. Answers are safe Markdown (CmsMarkdown). Each question's id is its key,
  * so a link such as #faq-class-space opens the right one.
  * Who uses it: WebsiteHomePage and HelpCentrePage. What it calls next: CmsMarkdown.
  */
+import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon';
 import type { QuestionContent } from '@/schemas/websiteContent';
 
 import type { ParsedEntry } from '../hooks/useWebsiteContent';
@@ -35,25 +37,24 @@ export function QuestionList({ questions, groupName }: QuestionListProps) {
     (first, second) => first.content.position - second.content.position,
   );
   return (
-    <ul className="m-0 flex list-none flex-col p-0">
+    <ul className="m-0 flex list-none flex-col border-t border-hairline p-0">
       {ordered.map((entry) => (
         <li key={entry.entryKey} className="border-b border-hairline">
           <details
             id={`faq-${entry.entryKey}`}
             name={groupName}
             {...languageAttributes(entry.languageCode)}
-            className="group py-4"
+            className="group"
           >
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-heading type-long font-bold text-ink-heading">
+            <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 type-long font-semibold text-ink-heading">
               {withBrand(entry.content.question)}
-              <span
+              <ChevronDownIcon
                 aria-hidden="true"
-                className="type-heading leading-none transition-transform group-open:rotate-45 motion-reduce:transition-none"
-              >
-                +
-              </span>
+                size={20}
+                className="shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+              />
             </summary>
-            <div className="pt-2">
+            <div className="pb-5">
               <CmsMarkdown markdown={entry.content.answer} language={entry.languageCode} />
             </div>
           </details>
