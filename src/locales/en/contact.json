@@ -1,9 +1,14 @@
 {
   "documentTitle": "Contact us · {{productName}}",
-  "heading": "Write to us",
-  "intro": "A question, a problem with your account, or something about your data: a person on our team reads every message and replies by email within one month, usually much sooner.",
-  "reportInstead": "Reporting a story, comment or profile? Use the Report button next to it, so it reaches our moderators straight away. Reporting without an account, and how to reach us about legal matters, is on the",
-  "reportInsteadLink": "contact and company details page",
+  "titleLine1": "Write",
+  "titleLine2": "to us.",
+  "lead": "A question, a problem with the account or something about data: a person reads every message and answers by email.",
+  "notes": {
+    "reportTitle": "Reporting something?",
+    "reportText": "Use Report beside it: it reaches the moderators straight away.",
+    "timeTitle": "Within a month",
+    "timeText": "Usually much sooner."
+  },
   "form": {
     "heading": "Send a message",
     "topic": "What is it about?",
@@ -14,21 +19,20 @@
       "other": "Something else"
     },
     "message": "Message",
-    "messageHint": "Say what happened and what you’d like us to do. At most {{max}} characters.",
+    "messageHint": "At most {{max}} characters.",
     "messageMissing": "Write the message first.",
     "messageTooLong": "That’s too long. Keep it under 4,000 characters.",
     "email": "Email",
     "emailHint": "We reply to this address and send you a reference.",
     "emailInvalid": "Check the email address.",
-    "signedInAs": "We’ll reply to {{email}}, the address of your account @{{handle}}. Your username and user ID go with the message, so we can find your account; never your year of birth or age check.",
+    "signedInAs": "The answer goes to {{email}}. The username and user ID go with the message, never the date of birth or the age check.",
     "website": "Leave this field empty",
     "send": "Send message",
-    "sending": "Sending…",
-    "aPersonReads": "A person reads every message. We reply within one month."
+    "sending": "Sending…"
   },
   "sent": {
     "heading": "Message sent",
-    "body": "Thanks. We’ve emailed you a receipt with your reference, {{reference}}. Keep it in case you write again about the same thing.",
+    "body": "A receipt with reference {{reference}} is on its way. Keep it in case of writing again about the same thing.",
     "again": "Send another message"
   },
   "failures": {
@@ -37,13 +41,9 @@
     "unreachable": "We couldn’t reach our server. Check your connection and try again."
   },
   "otherWays": {
-    "heading": "Other ways to reach us",
-    "emailTitle": "Email",
-    "reportTitle": "Report something",
-    "reportLine": "No account needed",
-    "helpTitle": "Help centre",
-    "helpLine": "Answers to common questions",
-    "bugTitle": "Report a bug",
-    "bugLine": "Something not working? Tell us in a minute"
+    "heading": "Other ways",
+    "report": "Report something, no account needed",
+    "help": "Help: answers to common questions",
+    "bug": "Report a bug: something not working? Tell us in a minute"
   }
 }

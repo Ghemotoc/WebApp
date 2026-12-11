@@ -3,53 +3,104 @@
  * S1-E14-04; DSA art. 12: a contact point for users, by electronic means and user-friendly;
  * GDPR art. 12(2)).
  *
- * Reached from the footer, Settings and the contact and company details page. A line points
- * reports of content to the Report button and the legal contact page (decided 23 Oct 2026, Q10h).
- * After sending: "Message sent" with the reference the emails carry (the reference is made by
- * the function and not stored, Q10c; there is no request list, Q10g).
- * Beside the form sits "Other ways to reach us" (G5b, board Contact).
+ * Since NEWLOOK-12b it is board J10 on the lilac joining page (JoinBand): at the left "Write to
+ * us.", the lead and two notes (reports go to the Report button beside the thing, Q10h; an answer
+ * within a month); at the right one card with "Send a message", the form, and "Other ways" at its
+ * foot. After sending, the card says "Message sent" with the reference the emails carry (the
+ * reference is made by the function and not stored, Q10c; there is no request list, Q10g).
+ * Reached from the footer, Settings and the contact and company details page.
  * Who shows it: the router. What it calls: useContactForm → api/contact.ts → POST /api/contact,
- * and ContactOtherWays.
+ * ContactForm and ContactOtherWays.
  */
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
 
 import { Button } from '@/components/ui/Button';
-import { PageContainer } from '@/components/ui/PageContainer';
+import { JoinBand } from '@/components/ui/JoinBand';
+import { JoinBandTitle } from '@/components/ui/JoinBandTitle';
+import { JoinNotes } from '@/components/ui/JoinNotes';
+import { JoinState } from '@/components/ui/JoinState';
+import { writtenLanguageFor } from '@/schemas/interfaceLanguages';
 
 import { useContactForm } from '../hooks/useContactForm';
 import { registerContactTranslations } from '../registerContactTranslations';
 
 import { ContactForm } from './ContactForm';
 import { ContactOtherWays } from './ContactOtherWays';
-import { writtenLanguageFor } from '@/schemas/interfaceLanguages';
 
 /**
- * "Message sent", with the reference and a way to write again.
+ * "Message sent", with the reference and a way to write again (kit `.hjstate` with the green
+ * round, then the quiet button).
  *
- * @returns the confirmation panel
+ * @returns the confirmation
  */
 function MessageSent({ reference, onAgain }: { reference: string; onAgain: () => void }) {
   const { t } = useTranslation('contact');
   return (
-    <section
-      role="status"
-      aria-labelledby="contact-sent-heading"
-      className="flex flex-col gap-4 rounded-card border border-border bg-surface p-4 lg:p-8 shadow-card"
-    >
-      <h2
-        id="contact-sent-heading"
-        className="m-0 font-heading type-heading font-bold text-ink-heading"
-      >
-        {t('sent.heading')}
-      </h2>
-      <p className="m-0 text-ink-muted">{t('sent.body', { reference })}</p>
+    <div role="status" aria-label={t('sent.heading')} className="flex flex-col gap-4">
+      <JoinState
+        icon="check"
+        isDone
+        title={t('sent.heading')}
+        text={t('sent.body', { reference })}
+      />
       <div>
         <Button variant="secondary" onClick={onAgain}>
           {t('sent.again')}
         </Button>
       </div>
-    </section>
+    </div>
+  );
+}
+
+/**
+ * The words at the left: the title, the lead and the two notes.
+ *
+ * @returns the band's left column
+ */
+function ContactIntro() {
+  const { t } = useTranslation('contact');
+  return (
+    <>
+      <JoinBandTitle lines={[t('titleLine1'), t('titleLine2')]} lead={t('lead')} />
+      <JoinNotes
+        notes={[
+          { title: t('notes.reportTitle'), text: t('notes.reportText') },
+          { title: t('notes.timeTitle'), text: t('notes.timeText') },
+        ]}
+      />
+    </>
+  );
+}
+
+/**
+ * The card: the heading, the form or "Message sent", then "Other ways".
+ *
+ * @returns the card's contents
+ */
+function ContactCard() {
+  const { t, i18n } = useTranslation('contact');
+  const form = useContactForm();
+  const language = writtenLanguageFor(i18n.language);
+  return (
+    <>
+      <h2 id="contact-form-heading" className="m-0 type-title text-ink-heading">
+        {t('form.heading')}
+      </h2>
+      {form.reference !== null ? (
+        <MessageSent reference={form.reference} onAgain={form.reset} />
+      ) : (
+        form.isSenderKnown && (
+          <ContactForm
+            sender={form.sender ?? null}
+            language={language}
+            isSending={form.isSending}
+            failure={form.failure}
+            onSend={form.send}
+          />
+        )
+      )}
+      <ContactOtherWays />
+    </>
   );
 }
 
@@ -62,44 +113,10 @@ export function ContactPage() {
   const { i18n } = useTranslation();
   registerContactTranslations(i18n);
   const { t } = useTranslation('contact');
-  const form = useContactForm();
-  const language = writtenLanguageFor(i18n.language);
   return (
-    <PageContainer className="flex flex-col gap-8 pt-12 pb-6">
+    <>
       <title>{t('documentTitle')}</title>
-      {/* The board's header (J10, bundle 10): the heading and its lead, with no eyebrow. */}
-      <div className="flex flex-col gap-2">
-        <h1 className="m-0 type-title lg:type-display text-ink-heading">{t('heading')}</h1>
-        <p className="m-0 type-body text-ink-muted">{t('intro')}</p>
-      </div>
-      {/* Reports of content go to the Report button, not here (Q10h); a small note, as drawn. */}
-      <p className="m-0 type-meta text-ink-muted">
-        {t('reportInstead')}{' '}
-        <Link to="/legal/contact" className="text-link underline">
-          {t('reportInsteadLink')}
-        </Link>
-        .
-      </p>
-      {/* The form, with "Other ways to reach us" beside it on a wide screen and under it on a
-          phone (G5b, board Contact). */}
-      <div className="flex flex-wrap items-start gap-x-12 gap-y-8">
-        <div className="min-w-0 flex-[999_1_560px] lg:max-w-[720px]">
-          {form.reference !== null ? (
-            <MessageSent reference={form.reference} onAgain={form.reset} />
-          ) : (
-            form.isSenderKnown && (
-              <ContactForm
-                sender={form.sender ?? null}
-                language={language}
-                isSending={form.isSending}
-                failure={form.failure}
-                onSend={form.send}
-              />
-            )
-          )}
-        </div>
-        <ContactOtherWays />
-      </div>
-    </PageContainer>
+      <JoinBand intro={<ContactIntro />} card={<ContactCard />} cardLabel={t('form.heading')} />
+    </>
   );
 }

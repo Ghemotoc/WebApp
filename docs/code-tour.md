@@ -1322,8 +1322,9 @@ Tests: `164` to `169` in `supabase/tests/database/`, `server/picture-check/*.tes
 
 ```
 footer "Contact us" · Settings › Legal · /legal/contact "Write to us" · "Ask a moderator to check it"
-  │  /contact (router) → ContactPage → ContactForm                        src/features/contact/
-  │     topic chips, the message, the email (a visitor) or the account's email (signed in),
+  │  /contact (router) → ContactPage (JoinBand, board J10) → ContactForm   src/features/contact/
+  │     in the card under "Send a message", then ContactOtherWays (OtherWayWords, ContactBugRow);
+  │     the topic, the message, the email (a visitor) or the account's email (signed in),
   │     the hidden honeypot field; checked with src/schemas/contact.ts
   │  useContactForm → api/contact.ts → POST /api/contact (JSON)
   ▼

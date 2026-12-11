@@ -694,6 +694,9 @@ The app follows the decision or the DoD rule on the right; the boards still draw
 | J19-DeleteAccountPublic (NEWLOOK-12b) | Forum posts stay under "Deleted user" | "Deleted account", the name the forums show today, as on J16 |
 | J27-SettingsPlan (NEWLOOK-12a) | "Nothing to pay and no card asked for." | "Nothing to pay." The public copy rule (Robert, 10 Dec 2026) drops card wording; Settings is not public, but the line says the same without it |
 | J29-NotFound (bundle 10) | "Search ghemotoc" (quiet) before "Go to Read" (main) | "Go to Read" first, then Search (DoD, design books item 8: the main button comes first in a row) |
+| J10-Contact (NEWLOOK-12b) | "The username and user ID go with the message, never the year of birth or the age check." | "…never the date of birth…": every member gives the full date since DOB-1 |
+| J10-Contact (NEWLOOK-12b) | Three lines under Other ways | A signed-in member also gets "Report a bug: something not working? Tell us in a minute" while the trial's feedback is on (ABOUT-2), drawn like the others |
+| J10-Contact (NEWLOOK-12b) | The visitor's form shows no email field | A visitor types the address the answer goes to (S1-E14-04); a signed-in member sees the board's line instead |
 | J11-Report (bundle 10) | Field labels without "(required)"; the kind list without the removal-order choice | The labels keep "(required)" and the kind drop-down keeps "A removal order from an authority" (S1-E10-02: the one report form is also the TCO contact point); the form keeps a heading for screen readers |
 | J08-Legal (bundle 10) | The document's opening summary as plain text | Kept in a tinted box like each section's short version, so the summary and the full sections read apart |
 | J08-Legal (NEWLOOK-12b) | No document title over the parts; only the list's current link names the document | The title stays as a heading for screen readers only, so the page's outline names the document |
