@@ -302,8 +302,9 @@ begin
 end;
 $_$;
 
-comment on function public.listed_stories(text, text, text, public.completion_status, text) is
-  'Internal: the stories in a list this reader may see, after the filters (S1-E5-01, GAPS-6, COUNTRY-1).';
+comment on function public.listed_stories(text, text, text, public.completion_status, text, uuid[]) is
+  'Internal: the stories in a list this reader may see, after the filters; a search also takes the stories found by meaning (S1-E5-01, GAPS-6, COUNTRY-1, SEARCH-2d).';
+revoke all on function public.listed_stories(text, text, text, public.completion_status, text, uuid[]) from public;
 
 -- Step 6: the writer's profile and the featured picks, which read stories themselves.
 
@@ -357,9 +358,6 @@ as $$
     and not public.story_hidden_here(raw.hidden_in_countries, raw.user_id);
 $$;
 
-comment on function public.listed_stories(text, text, text, public.completion_status, text, uuid[]) is
-  'Internal: the stories in a list this reader may see, after the filters; a search also takes the stories found by meaning (S1-E5-01, GAPS-6, COUNTRY-1, SEARCH-2d).';
-revoke all on function public.listed_stories(text, text, text, public.completion_status, text, uuid[]) from public;
 
 drop function public.browse_stories(text, text, text, public.completion_status, text, text, integer, integer, text, public.story_rating, text, text, text, public.story_rating, public.story_rating_reason[]);
 
