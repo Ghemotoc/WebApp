@@ -19,6 +19,7 @@ import {
   READING_FONT,
   storyCover,
   twoLines,
+  withoutEndStop,
   wordsColumn,
 } from './card-parts.ts';
 import {
@@ -163,12 +164,12 @@ export function cardAltText(details: CardDetails, cardWords: CardWords, siteName
     return fillIn(cardWords.alt.writer, { name: details.name, site: siteName, stories });
   }
   if (details.kind === 'classic') {
-    return fillIn(cardWords.alt.classic, { title: details.title, author: details.writer, site: siteName });
+    return fillIn(cardWords.alt.classic, { title: withoutEndStop(details.title), author: details.writer, site: siteName });
   }
   if (isWebsiteCard(details)) return websiteCardAltText(details, cardWords, siteName);
   if (isStoryCard(details)) {
     const template = details.rating === '18_plus' ? cardWords.alt.matureStory : cardWords.alt.story;
-    return fillIn(template, { title: details.title, writer: details.writer, site: siteName });
+    return fillIn(template, { title: withoutEndStop(details.title), writer: details.writer, site: siteName });
   }
   return moreCardAltText(details, cardWords, siteName);
 }

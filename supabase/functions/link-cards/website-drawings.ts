@@ -23,6 +23,7 @@ import {
   READING_FONT,
   storyCover,
   twoLines,
+  withoutEndStop,
   WORDMARK_FONT,
   wordsColumn,
 } from './card-parts.ts';
@@ -311,17 +312,6 @@ function afterColon(headline: string, language: string): string {
   const firstWord = headline.split(' ')[0] ?? '';
   if (firstWord.length < 2 || firstWord === firstWord.toLocaleUpperCase(language)) return headline;
   return `${headline.charAt(0).toLocaleLowerCase(language)}${headline.slice(1)}`;
-}
-
-/**
- * A title without the full stop or ellipsis it ends with, so the alt text's own ending follows it
- * cleanly ("A home for writing." → "A home for writing on Example.", not "writing. on Example.").
- *
- * @param title - a page's title
- * @returns the title
- */
-function withoutEndStop(title: string): string {
-  return title.replace(/[.…]+$/u, '');
 }
 
 /**

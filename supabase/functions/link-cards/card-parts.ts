@@ -135,8 +135,9 @@ function coverByline(author: string, colour: string | null, coverWidth: number):
   return words(
     {
       position: 'absolute',
-      left: 0,
-      right: 0,
+      // The label's own side inset, so a long name never touches the cover's edge.
+      left: coverWidth * 0.096,
+      right: coverWidth * 0.096,
       bottom: coverWidth * 1.5 * 0.05,
       textAlign: 'center',
       fontWeight: 600,
@@ -255,6 +256,17 @@ export function cardTitle(title: string, colour: string): CardNode {
 }
 
 /**
+ * A title without the full stop or ellipsis it ends with, so the alt text's own ending follows it
+ * cleanly ("A home for writing." → "A home for writing on Example.", not "writing. on Example.").
+ *
+ * @param title - a story's, chapter's or page's title
+ * @returns the title
+ */
+export function withoutEndStop(title: string): string {
+  return title.replace(/[.…]+$/u, '');
+}
+
+/**
  * The words column beside a story's 300 px cover (1040 - 300 - 64), the narrowest a two-line
  * text sits in, used when a caller doesn't say how wide its column is.
  */
@@ -262,15 +274,16 @@ const NARROWEST_WORDS_WIDTH = 676;
 
 /**
  * Cuts a text at a word so it fits about two lines of 32 px Inter in a column, adding "…" when
- * anything was left out (canvas Version 45: "cut at a word"). The count is an estimate (Inter
- * averages about 0.55 em a letter); satori's two-line clamp stays behind it as the guard.
+ * anything was left out (canvas Version 45: "cut at a word"). The count is an estimate on the
+ * safe side (Inter averages about 0.55 em a letter; 0.6 is used, as a 0.55 count let the clamp cut
+ * an English word); satori's two-line clamp stays behind it as the guard.
  *
  * @param text - the words
  * @param columnWidth - the column's width in pixels
  * @returns the text, whole or cut at a word with "…"
  */
 export function cutAtWord(text: string, columnWidth: number): string {
-  const lettersALine = Math.floor(columnWidth / (32 * 0.55));
+  const lettersALine = Math.floor(columnWidth / (32 * 0.6));
   const budget = lettersALine * 2 - 2;
   const trimmed = text.trim();
   if (trimmed.length <= budget) return trimmed;

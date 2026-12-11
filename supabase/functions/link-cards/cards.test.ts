@@ -185,6 +185,11 @@ describe('the writer card (board P03)', () => {
 });
 
 describe('alt text (P07: every card has one)', () => {
+  it('drops a story title’s own full stop before the alt text goes on', () => {
+    const alt = cardAltText(story({ title: 'The winter of 1977.' }), english, 'Example');
+    expect(alt).toBe('The winter of 1977 by Mara Ilie, a story on Example.');
+  });
+
   it('names the story, its writer and the site', () => {
     expect(cardAltText(story(), english, brand.name)).toBe('The Lantern Keeper by Mara Ilie, a story on Example.');
   });
