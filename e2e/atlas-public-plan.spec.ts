@@ -28,6 +28,7 @@ import { expect, test } from './support/test';
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { expectNoDoodles } from './support/noDoodles';
+import { elementsPastTheEdge } from './support/pastTheEdge';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
 
 const writerId = '00000000-0000-4000-8000-000000000001';
@@ -109,43 +110,6 @@ async function publicCharacterNames(browser: Browser, persona: SignInPersonaName
   const names = await page.getByTestId('atlas-public-character-name').allInnerTexts();
   await page.context().close();
   return names.map((name) => name.trim());
-}
-
-/**
- * The innermost elements whose box ends past the screen's right edge, for a failure message.
- *
- * @param page - the page at phone width
- * @returns up to five "tag.classes" names, or an empty string
- */
-async function elementsPastTheEdge(page: Page): Promise<string> {
-  return page.evaluate(() => {
-    // An element inside a box that clips or scrolls sideways doesn't widen the page.
-    const isClipped = (element: Element): boolean => {
-      for (
-        let box = element.parentElement;
-        box !== null && box !== document.body;
-        box = box.parentElement
-      ) {
-        if (getComputedStyle(box).overflowX !== 'visible') return true;
-      }
-      return false;
-    };
-    const past = [...document.querySelectorAll('body *')].filter(
-      (element) =>
-        element.getBoundingClientRect().right > window.innerWidth + 1 && !isClipped(element),
-    );
-    // Keep only the innermost: an element none of whose children also reach past the edge.
-    const innermost = past.filter(
-      (element) => !past.some((other) => element.contains(other) && other !== element),
-    );
-    return innermost
-      .slice(0, 5)
-      .map(
-        (element) =>
-          `${element.tagName.toLowerCase()}.${String(element.getAttribute('class') ?? '').slice(0, 120)}`,
-      )
-      .join(' | ');
-  });
 }
 
 test.describe('Story Atlas for readers (S1-E17-32 to S1-E17-35)', () => {

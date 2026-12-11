@@ -38,6 +38,7 @@ import { expect, test } from './support/test';
 import { checkScreen, everyView, LANGUAGE_STORAGE_KEY } from './support/accessibility';
 import { runSql } from './support/database';
 import { expectNoDoodles } from './support/noDoodles';
+import { elementsPastTheEdge } from './support/pastTheEdge';
 import { signInPersona, useSessionInBrowser, type SignInPersonaName } from './support/personas';
 import { openChapterPlan } from './support/chapterEditor';
 
@@ -529,7 +530,9 @@ test.describe('Story Atlas storyline (S1-E17-19 to S1-E17-22)', () => {
       view: window.innerWidth,
     }));
     expect(widths.scroll).toBeGreaterThan(widths.client);
-    expect(widths.page).toBeLessThanOrEqual(widths.view);
+    // On a failure, name the innermost elements that reach past the screen's right edge.
+    const widest = widths.page > widths.view ? await elementsPastTheEdge(page) : '';
+    expect(widths.page, `the page scrolls sideways: ${widest}`).toBeLessThanOrEqual(widths.view);
     await page.context().close();
   });
 

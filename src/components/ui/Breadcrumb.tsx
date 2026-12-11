@@ -39,7 +39,7 @@ export interface BreadcrumbProps {
  * least 24 px tall, with a larger tap area (hit-target).
  */
 const stepLinkClassName =
-  'hit-target inline-flex min-h-6 items-center underline underline-offset-3';
+  'hit-target inline-flex min-h-6 min-w-0 items-center underline underline-offset-3 [overflow-wrap:anywhere]';
 
 /**
  * Renders one step, with the chevron before it when it is not the first.
