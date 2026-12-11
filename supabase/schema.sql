@@ -43374,7 +43374,8 @@ begin
   perform public.record_support_event(new_ticket.id, 'created', null,
     jsonb_build_object('channel', 'in_app', 'automatic', true));
   -- Step 4: the automatic message, from the canned reply staff can edit, greeting the member
-  -- by {{name}} like every canned reply (their pen name, or their username).
+  -- by {{name}} like every canned reply: the username they chose, never a real name or pen name
+  -- (Robert, 11 Dec 2026: we never keep real names).
   select * into reply from public.support_canned_replies
   where support_canned_replies.id = '2cc63418-aefb-434d-aa47-d8ad153116a8'
     and support_canned_replies.deleted_at is null;
@@ -43382,8 +43383,7 @@ begin
     insert into public.support_ticket_messages (ticket_id, kind, author_user_id, body, channel, is_automatic)
     values (new_ticket.id, 'staff_reply', null,
       replace(case when ticket_language = 'en' then reply.body_en else reply.body_ro end, '{{name}}',
-        (select public.display_name(profiles.handle, profiles.pen_name) from public.profiles
-         where profiles.id = person_id)), 'in_app', true);
+        (select profiles.handle from public.profiles where profiles.id = person_id)), 'in_app', true);
   end if;
 end;
 $$;
