@@ -19,6 +19,7 @@ const waiting: MyAgeCheck = {
   needsCheck: true,
   canAskManual: false,
   manualCheck: null,
+  proof: null,
 };
 
 describe('the return page', () => {

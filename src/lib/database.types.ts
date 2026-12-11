@@ -448,6 +448,117 @@ export type Database = {
           },
         ];
       };
+      age_proof_files: {
+        Row: {
+          created_at: string;
+          document_kind: string | null;
+          id: string;
+          manual_age_check_id: string;
+          object_name: string;
+          role: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          document_kind?: string | null;
+          id?: string;
+          manual_age_check_id: string;
+          object_name: string;
+          role: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          document_kind?: string | null;
+          id?: string;
+          manual_age_check_id?: string;
+          object_name?: string;
+          role?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'age_proof_files_manual_age_check_id_fkey';
+            columns: ['manual_age_check_id'];
+            isOneToOne: false;
+            referencedRelation: 'manual_age_checks';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'age_proof_files_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      age_proof_guardian_links: {
+        Row: {
+          answered_at: string | null;
+          created_at: string;
+          expires_at: string;
+          guardian_email: string;
+          id: string;
+          issued_names: string[];
+          language: string;
+          manual_age_check_id: string;
+          status: string;
+          token_hash: string;
+          updated_at: string;
+          user_id: string;
+          guardian_link_state: string | null;
+        };
+        ComputedFields: 'guardian_link_state';
+        Insert: {
+          answered_at?: string | null;
+          created_at?: string;
+          expires_at: string;
+          guardian_email: string;
+          id?: string;
+          issued_names?: string[];
+          language: string;
+          manual_age_check_id: string;
+          status?: string;
+          token_hash: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          answered_at?: string | null;
+          created_at?: string;
+          expires_at?: string;
+          guardian_email?: string;
+          id?: string;
+          issued_names?: string[];
+          language?: string;
+          manual_age_check_id?: string;
+          status?: string;
+          token_hash?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'age_proof_guardian_links_manual_age_check_id_fkey';
+            columns: ['manual_age_check_id'];
+            isOneToOne: false;
+            referencedRelation: 'manual_age_checks';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'age_proof_guardian_links_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       appeals: {
         Row: {
           created_at: string;
@@ -5973,7 +6084,11 @@ export type Database = {
           created_at: string;
           decided_at: string | null;
           decision_reason: string | null;
+          guardian_confirmed: boolean;
           id: string;
+          proof_deleted_at: string | null;
+          proof_route: string | null;
+          proof_sent_at: string | null;
           status: string;
           updated_at: string;
           user_id: string;
@@ -5983,7 +6098,11 @@ export type Database = {
           created_at?: string;
           decided_at?: string | null;
           decision_reason?: string | null;
+          guardian_confirmed?: boolean;
           id?: string;
+          proof_deleted_at?: string | null;
+          proof_route?: string | null;
+          proof_sent_at?: string | null;
           status?: string;
           updated_at?: string;
           user_id: string;
@@ -5992,7 +6111,11 @@ export type Database = {
           created_at?: string;
           decided_at?: string | null;
           decision_reason?: string | null;
+          guardian_confirmed?: boolean;
           id?: string;
+          proof_deleted_at?: string | null;
+          proof_route?: string | null;
+          proof_sent_at?: string | null;
           status?: string;
           updated_at?: string;
           user_id?: string;
@@ -7077,9 +7200,11 @@ export type Database = {
           age_check_can_ask_manual: boolean | null;
           age_check_can_start_for: boolean | null;
           age_check_threshold_for: number | null;
+          age_proof_can_send: boolean | null;
           bio_for_caller: string | null;
           checks_personal_details_of: boolean | null;
           face_check_minimum_age: number | null;
+          latest_age_proof: Json | null;
           message_age_group: string | null;
           message_audience_of: Database['public']['Enums']['message_audience'] | null;
           message_email_choices: Json | null;
@@ -7091,9 +7216,11 @@ export type Database = {
           | 'age_check_can_ask_manual'
           | 'age_check_can_start_for'
           | 'age_check_threshold_for'
+          | 'age_proof_can_send'
           | 'bio_for_caller'
           | 'checks_personal_details_of'
           | 'face_check_minimum_age'
+          | 'latest_age_proof'
           | 'message_age_group'
           | 'message_audience_of'
           | 'message_email_choices'
@@ -13298,6 +13425,7 @@ export type Database = {
         };
         Returns: string;
       };
+      admin_manual_age_check: { Args: { request_id: string }; Returns: Json };
       admin_manual_age_checks: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -13308,6 +13436,8 @@ export type Database = {
           birth_month: number;
           birth_year: number;
           handle: string;
+          has_proof: boolean;
+          proof_expired: boolean;
           request_id: string;
           requested_at: string;
         }[];
@@ -13390,6 +13520,7 @@ export type Database = {
         }[];
       };
       admin_on_call_rota: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_open_age_proof: { Args: { file_id: string }; Returns: string };
       admin_open_contest: { Args: { target_contest_id: string }; Returns: undefined };
       admin_open_data_request: {
         Args: {
@@ -14340,6 +14471,17 @@ export type Database = {
         Returns: number;
       };
       age_on: { Args: { birth_date: string; on_date: string }; Returns: number };
+      age_proof_can_send: {
+        Args: {
+          person: Omit<
+            Database['public']['Tables']['profiles']['Row'],
+            Database['public']['Tables']['profiles']['ComputedFields']
+          >;
+        };
+        Returns: boolean;
+      };
+      age_proof_delete_by: { Args: { sent_at: string }; Returns: string };
+      age_proof_upload_allowed: { Args: { object_name: string }; Returns: boolean };
       age_rule_for: {
         Args: { country_code: string; region_code?: string };
         Returns: {
@@ -14407,6 +14549,10 @@ export type Database = {
         Returns: undefined;
       };
       another_appeals_decider_exists: { Args: Record<PropertyKey, never>; Returns: boolean };
+      answer_age_check_ticket: {
+        Args: { decision: string; deleted_on: string; person_id: string; reason: string };
+        Returns: undefined;
+      };
       answer_data_request: {
         Args: { is_mine: boolean; request_reference: string };
         Returns: string;
@@ -14523,6 +14669,10 @@ export type Database = {
       because_you_read: { Args: Record<PropertyKey, never>; Returns: Json };
       begin_age_check: {
         Args: { signature: string; threshold: number; yoti_session_id: string };
+        Returns: Json;
+      };
+      begin_guardian_age_proof: {
+        Args: { guardian_email: string; language: string; signature: string; token_hash: string };
         Returns: Json;
       };
       begin_parental_consent: {
@@ -16170,6 +16320,7 @@ export type Database = {
         };
         Returns: string;
       };
+      decline_guardian_age_proof: { Args: { token: string }; Returns: Json };
       default_email_delivery: {
         Args: { kind: Database['public']['Enums']['notification_kind'] };
         Returns: Database['public']['Enums']['email_delivery'];
@@ -16204,6 +16355,7 @@ export type Database = {
         Args: { comment_id: string; should_downvote: boolean };
         Returns: boolean;
       };
+      drop_waiting_proof_files: { Args: { check_id: string }; Returns: undefined };
       edit_forum_post: { Args: { body: string; post_id: string; title?: string }; Returns: Json };
       edition_chapter_code: {
         Args: { edition_id: string; first_edition_id: string; source_chapter_id: string };
@@ -16643,6 +16795,39 @@ export type Database = {
         Args: { birthday_month: number; greeting_day: string; joined_at: string };
         Returns: string;
       };
+      guardian_age_proof_request: { Args: { token: string }; Returns: Json };
+      guardian_link_by_token: {
+        Args: { raw_token: string };
+        Returns: {
+          answered_at: string | null;
+          created_at: string;
+          expires_at: string;
+          guardian_email: string;
+          id: string;
+          issued_names: string[];
+          language: string;
+          manual_age_check_id: string;
+          status: string;
+          token_hash: string;
+          updated_at: string;
+          user_id: string;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'age_proof_guardian_links';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      guardian_link_state: {
+        Args: {
+          link: Omit<
+            Database['public']['Tables']['age_proof_guardian_links']['Row'],
+            Database['public']['Tables']['age_proof_guardian_links']['ComputedFields']
+          >;
+        };
+        Returns: string;
+      };
       has_chapter_out_after: {
         Args: { after_position: number; target_story_id: string };
         Returns: boolean;
@@ -16828,6 +17013,10 @@ export type Database = {
         Args: { look?: Json; programme_name: string; results: Json; slug: string };
         Returns: Json;
       };
+      issue_guardian_age_proof_names: {
+        Args: { certificate_ending: string; guardian_id_ending: string; token: string };
+        Returns: Json;
+      };
       issue_statement_of_reasons: {
         Args: {
           about: Json;
@@ -16991,6 +17180,15 @@ export type Database = {
           moderators: number;
           status: Database['public']['Enums']['language_status'];
         }[];
+      };
+      latest_age_proof: {
+        Args: {
+          person: Omit<
+            Database['public']['Tables']['profiles']['Row'],
+            Database['public']['Tables']['profiles']['ComputedFields']
+          >;
+        };
+        Returns: Json;
       };
       latest_legal_version: {
         Args: { document_slug: string; wanted_language: string };
@@ -18021,6 +18219,7 @@ export type Database = {
         }[];
       };
       one_saved_view_is_valid: { Args: { saved_view: Json }; Returns: boolean };
+      open_age_check_ticket_of: { Args: { person_id: string }; Returns: string };
       open_age_proof_ticket: { Args: { person_id: string }; Returns: undefined };
       open_data_request_parent_copy: { Args: { token: string }; Returns: Json };
       open_downvote_case: {
@@ -18041,6 +18240,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      open_manual_age_check_for_proof: { Args: { person_id: string }; Returns: string };
       open_picture_case: {
         Args: {
           is_match: boolean;
@@ -18536,6 +18736,7 @@ export type Database = {
       purge_expired_exports: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_account_staff_notes: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_age_check_attempts: { Args: Record<PropertyKey, never>; Returns: number };
+      purge_old_age_proofs: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_audit_log: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_call_log: { Args: Record<PropertyKey, never>; Returns: number };
       purge_old_chapter_autosaves: { Args: Record<PropertyKey, never>; Returns: number };
@@ -20918,8 +21119,10 @@ export type Database = {
       };
       storyline_chapters_json: { Args: { target_story_id: string }; Returns: Json };
       strip_combining_marks: { Args: { name: string }; Returns: string };
+      submit_age_proof: { Args: { document_kind: string; object_name: string }; Returns: Json };
       submit_appeal: { Args: { explanation: string; statement_reference: string }; Returns: Json };
       submit_contact_ticket: { Args: { payload: string; signature: string }; Returns: number };
+      submit_guardian_age_proof: { Args: { is_guardian: boolean; token: string }; Returns: Json };
       submit_public_notice: {
         Args: { payload: string; signature: string };
         Returns: {

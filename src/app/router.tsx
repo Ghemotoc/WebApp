@@ -375,8 +375,9 @@ const accountDeletionRoutes: RouteObject[] = [
 ];
 
 /**
- * The age check with Yoti (S1-E2-08): the start page and where Yoti sends the person back. Each is
- * loaded when opened.
+ * The age check (S1-E2-08, DIDIT-1a): the start page and where the check sends the person back,
+ * then proof of age (DIDIT-1b) for a member and for their parent or guardian. Each is loaded when
+ * opened.
  */
 const ageCheckRoutes: RouteObject[] = [
   {
@@ -394,6 +395,33 @@ const ageCheckRoutes: RouteObject[] = [
       const { AgeCheckReturnPage } =
         await import('@/features/age-check/components/AgeCheckReturnPage');
       return { Component: AgeCheckReturnPage };
+    },
+  },
+  // Proof of age (DIDIT-1b, boards H20, H20b and H22): sending a document, then "Proof received".
+  {
+    path: '/age-check/proof',
+    HydrateFallback: PageFallback,
+    lazy: async () => {
+      const { AgeProofPage } = await import('@/features/age-check/components/AgeProofPage');
+      return { Component: AgeProofPage };
+    },
+  },
+  {
+    path: '/age-check/proof/sent',
+    HydrateFallback: PageFallback,
+    lazy: async () => {
+      const { ProofSentPage } = await import('@/features/age-check/components/ProofSentPage');
+      return { Component: ProofSentPage };
+    },
+  },
+  // The parent's or guardian's page from the proof-of-age email (board H21): works signed out.
+  {
+    path: '/age-check/guardian',
+    HydrateFallback: PageFallback,
+    lazy: async () => {
+      const { GuardianProofPage } =
+        await import('@/features/age-check/components/GuardianProofPage');
+      return { Component: GuardianProofPage };
     },
   },
 ];

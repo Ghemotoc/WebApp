@@ -193,11 +193,13 @@ select throws_ok(
        where handle = 'failed_check'), 'passed_13', 'Birth certificate readable and matches.') $$,
   '23514', 'Delete the proof first.', 'a decision is refused while a file is still in Storage');
 select set_config('storage.allow_delete_query', 'true', true);
--- The staff screen deletes each file through Storage, by the name admin_open_age_proof() gives.
-delete from storage.objects where bucket_id = 'age-proofs'
-  and name in (select public.admin_open_age_proof((file ->> 'file_id')::uuid)
-    from jsonb_array_elements(public.admin_manual_age_check((select request_id
-      from public.admin_manual_age_checks() where handle = 'failed_check')) #> '{proof,files}') as file);
+-- The staff screen deletes each file through Storage, by the name admin_open_age_proof() gives
+-- (once per file: the materialised list is read once, so each file's opening is logged once).
+with names as materialized (
+  select public.admin_open_age_proof((file ->> 'file_id')::uuid) as name
+  from jsonb_array_elements(public.admin_manual_age_check((select request_id
+    from public.admin_manual_age_checks() where handle = 'failed_check')) #> '{proof,files}') as file)
+delete from storage.objects where bucket_id = 'age-proofs' and name in (select names.name from names);
 select is(public.admin_decide_manual_age_check((select request_id from public.admin_manual_age_checks()
   where handle = 'failed_check'), 'passed_13', 'Birth certificate readable and matches.') ->> 'result',
   '13_or_over', 'allowed: age_proofs_delete_staff: once the moderator deleted the files, the decision stores 13 or over');
@@ -209,8 +211,8 @@ select is((select row(status, proof_route, proof_deleted_at is not null)::text f
 select is((select count(*)::integer from public.age_proof_files where user_id = '00000000-0000-4000-8000-000000000006'), 0,
   'the file rows are gone');
 select is((select count(*)::integer from public.audit_log
-  where action = 'sensitive_read.age_proof_opened' and target_user_id = '00000000-0000-4000-8000-000000000006'), 1,
-  'the view is logged as a sensitive read');
+  where action = 'sensitive_read.age_proof_opened' and target_user_id = '00000000-0000-4000-8000-000000000006'), 3,
+  'each opening is logged as a sensitive read: the view, then each of the two files to delete it');
 select is((select status::text from public.support_tickets
   where requester_user_id = '00000000-0000-4000-8000-000000000006' and 'age-check' = any (tags)), 'solved',
   'the age-check ticket gets the answer and closes');
