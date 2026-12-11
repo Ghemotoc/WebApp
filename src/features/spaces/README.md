@@ -73,13 +73,14 @@ Each space owns one hidden forum, so its threads reuse the forums feature (`Thre
   the settings.
 - `api/classStories.ts` and `hooks/useClassStories.ts` (bundle CLASSES, part c; S1-E8-11):
   sharing a story only with a class (`story_class_share()`, `set_story_class()`) and the class's
-  list (`class_space_stories()`); `StoryClassCard` in Story settings, `ClassSharedStories` (rows of
-  `ClassStoryRow`) and `ShareClassStory` on the class page and `ClassStoriesPage` at
-  `/spaces/<slug>/stories` (BOOKS-8, board G04: the same rows, "Share a story", the tabs and
+  list (`class_space_stories()`); `StoryClassCard` in Story settings, `ClassSharedStories` (a white box of
+  `ClassStoryWordRow`, words only, since NEWLOOK-10) and `ShareClassStory` on the class page and
+  `ClassStoriesPage` at `/spaces/<slug>/stories` (BOOKS-8, board G04: `ClassStoryRow` with covers, "Share a story", the tabs and
   `ClassStoryMakePublic` on the writer's own story).
 - `ClassSpaceContent` (bundle BOOKS-8, board G03): a class space's own page, chosen by `SpacePage`
   for a class: `ClassSpaceHeader`, `ClassSectionTabs` ("Class · Stories 6"), the competition
-  panel, the class points box, `ClassThreads` (with `ClassThreadRow`) and the Winner card. The
+  panel, the class points box, `ClassThreads` (with `ClassThreadRow`, the forum's `ThreadRow` with the homework's due moment
+  since NEWLOOK-10) and the Winner card (yellow since NEWLOOK-10). The
   teacher's page (BOOKS-8b, board G08) adds `ClassTeacherActions` (the class log, invite and
   settings links) and the class points feature's `ClassWeekCard`.
 - `archiveClassSpace()` in `api/classTools.ts` and `useArchiveClass()` (bundle CLASSES, part d):

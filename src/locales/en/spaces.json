@@ -789,16 +789,7 @@
     "newThread": "New thread",
     "threadsFailed": "We couldn’t load the threads. Check the connection and try again.",
     "noThreads": "No threads yet.",
-    "moreThreads": "Show more threads",
-    "pinned": "Pinned",
-    "locked": "Locked",
     "due": "Due {{day}}",
-    "by": "by {{name}}",
-    "lastReply": "last reply {{time}}",
-    "replies_one": "{{count}} reply",
-    "replies_few": "{{count}} replies",
-    "replies_other": "{{count}} replies",
-    "new": "New",
     "classOnly": "Class only",
     "chapters_one": "{{count}} chapter",
     "chapters_few": "{{count}} chapters",
@@ -815,7 +806,9 @@
     "classSettings": "Class settings",
     "classLog": "Class log",
     "newCodeTitle": "The class is ready. Share its code",
-    "newCodeIntro": "Pupils join with this code or link. You can make a new code any time in class settings; the old one then stops working."
+    "newCodeIntro": "Pupils join with this code or link. You can make a new code any time in class settings; the old one then stops working.",
+    "sideLabel": "Class points and stories",
+    "sideLabelTeacher": "This week"
   },
   "classNew": {
     "crumb": "New class space",

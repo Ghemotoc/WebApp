@@ -2,9 +2,9 @@
  * ClassStoryRow: one story shared with a class, as a row (bundle BOOKS-8; boards G03-Class and
  * G04-ClassStories, user stories 8.3 and 8.4).
  *
- * Who shows it: ClassSharedStories (the class page's right column) and ClassStoriesPage.
- * What it shows: a small cover, the title, then "Class only" in bold, the pen name and the number
- * of chapters; the cover and words are one link to the story. On the stories page a writer's own
+ * Who shows it: ClassStoriesPage (the class page's side box uses ClassStoryWordRow since NEWLOOK-10).
+ * What it shows: a small cover, the title, then the pen name, "Class only" in bold and the number
+ * of chapters (in the boards' order since NEWLOOK-10); the cover and words are one link to the story. On the stories page a writer's own
  * story adds "Make public" at the right end (board G04; under the row on phones, so the title
  * keeps its width), outside the link so the two never nest.
  * What it calls: StoryCoverArt and DrawnCover.
@@ -63,8 +63,8 @@ export function ClassStoryRow({
           </span>
           <MetaLine
             facts={[
-              { text: t('classPage.classOnly'), kind: 'state' },
               { text: story.writer.displayName },
+              { text: t('classPage.classOnly'), kind: 'state' },
               { text: t('classPage.chapters', { count: story.chapterCount }) },
             ]}
           />

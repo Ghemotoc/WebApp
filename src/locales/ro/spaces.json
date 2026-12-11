@@ -789,16 +789,7 @@
     "newThread": "Discuție nouă",
     "threadsFailed": "Nu am putut încărca discuțiile. Verifică conexiunea și încearcă din nou.",
     "noThreads": "Încă nu există discuții.",
-    "moreThreads": "Arată mai multe discuții",
-    "pinned": "Fixată",
-    "locked": "Închisă",
     "due": "Termen {{day}}",
-    "by": "de {{name}}",
-    "lastReply": "ultimul răspuns {{time}}",
-    "replies_one": "{{count}} răspuns",
-    "replies_few": "{{count}} răspunsuri",
-    "replies_other": "{{count}} de răspunsuri",
-    "new": "Nou",
     "classOnly": "Doar clasa",
     "chapters_one": "{{count}} capitol",
     "chapters_few": "{{count}} capitole",
@@ -815,7 +806,9 @@
     "classSettings": "Setările clasei",
     "classLog": "Jurnalul clasei",
     "newCodeTitle": "Clasa e gata. Trimite-le codul",
-    "newCodeIntro": "Elevii intră cu acest cod sau link. Poți face oricând un cod nou în setările clasei; cel vechi nu mai merge apoi."
+    "newCodeIntro": "Elevii intră cu acest cod sau link. Poți face oricând un cod nou în setările clasei; cel vechi nu mai merge apoi.",
+    "sideLabel": "Punctele clasei și poveștile",
+    "sideLabelTeacher": "Săptămâna aceasta"
   },
   "classNew": {
     "crumb": "Spațiu nou de clasă",

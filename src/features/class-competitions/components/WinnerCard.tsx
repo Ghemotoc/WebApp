@@ -8,11 +8,16 @@
  * also reads their own result. Below the 8th grade there is no Winner, so it says the results
  * are out and every entrant is a Contestant. The teacher gets the links to the results and to
  * the certificates, which open with this competition's results filled in (S1-E8-17).
- * Who shows it: ClassLatestWinner. What it calls: nothing.
+ * The new look (NEWLOOK-10, kit .clwin): the yellow card with the cover-card ink, the award icon
+ * before "Winner · Autumn short story contest", the title in the 24 px heading and "Read the
+ * chapter" as a small quiet button. The board's 96 px cover waits until class_competitions()
+ * sends the winning story's cover (docs/board-fixes.md).
+ * Who shows it: ClassLatestWinner. What it calls: ActionIcon, buttonClassName.
  */
 import { Link } from 'react-router';
 
-import { MetaLine } from '@/components/ui/MetaLine';
+import { ActionIcon } from '@/components/icons/ActionIcon';
+import { buttonClassName } from '@/components/ui/buttonStyles';
 
 import type { WinnerCardData } from '../api/classCompetitions';
 import { useClassCompetitionsTranslation } from '../registerClassCompetitionsTranslations';
@@ -32,24 +37,23 @@ export interface WinnerCardProps {
  */
 function WinnerLines({ card }: { card: WinnerCardData }) {
   const { t } = useClassCompetitionsTranslation();
-  if (card.winner === null)
-    return <p className="m-0 type-body text-ink-muted">{t('winner.noWinner')}</p>;
+  if (card.winner === null) return <p className="m-0 type-body">{t('winner.noWinner')}</p>;
   const chapter = card.winningChapter;
   if (chapter === null) {
-    return <p className="m-0 type-subheading text-ink-heading">{card.winner}</p>;
+    return <h3 className="m-0 mt-1 type-heading text-on-card">{card.winner}</h3>;
   }
   const address = `/s/${chapter.storySlug}/${chapter.chapterCode}`;
   return (
     <>
-      <p className="m-0 type-subheading text-ink-heading">
-        <Link to={address} className="text-ink-heading no-underline hover:underline">
+      <h3 className="m-0 mt-1 type-heading break-words text-on-card">
+        <Link to={address} className="text-on-card no-underline hover:underline">
           {chapter.storyTitle}
         </Link>
-      </p>
-      <p className="m-0 type-meta text-ink-muted">{t('winner.by', { name: card.winner })}</p>
+      </h3>
+      <p className="m-0 type-body">{t('winner.by', { name: card.winner })}</p>
       <Link
         to={address}
-        className="flex min-h-11 w-fit items-center type-body font-semibold text-ink-heading underline"
+        className={buttonClassName({ variant: 'secondary', size: 'small' }, 'mt-3 w-fit')}
       >
         {t('winner.readChapter')}
       </Link>
@@ -66,13 +70,11 @@ function MyResult({ card }: { card: WinnerCardData }) {
   const { t } = useClassCompetitionsTranslation();
   if (card.myResult === null) return null;
   return (
-    <div className="flex flex-col gap-1 border-t border-border pt-3">
-      <p className="m-0 font-semibold text-ink">
+    <div className="mt-2 flex flex-col gap-1 border-t border-on-card/20 pt-3">
+      <p className="m-0 font-semibold">
         {t('winner.myResult', { result: t(`results.${card.myResult}`) })}
       </p>
-      {card.isMyReadersChoice && (
-        <p className="m-0 type-body text-ink-muted">{t('winner.myReadersChoice')}</p>
-      )}
+      {card.isMyReadersChoice && <p className="m-0 type-body">{t('winner.myReadersChoice')}</p>}
     </div>
   );
 }
@@ -89,29 +91,32 @@ export function WinnerCard({ card, slug, isTeacher }: WinnerCardProps) {
   return (
     <section
       aria-label={t('winner.regionLabel', { state, name: card.name })}
-      className="flex flex-col gap-1 rounded-card bg-surface-solid p-6"
+      className="flex flex-col rounded-card bg-card-yellow p-6 text-on-card"
     >
-      {/* "Winner" in bold, then the competition's name, as one meta line (board G03). */}
-      <MetaLine facts={[{ text: state, kind: 'state' }, { text: card.name }]} />
+      {/* The award icon, then "Winner · Autumn short story contest" (kit .clwk, board G03). */}
+      <p className="m-0 flex items-center gap-2 type-meta font-semibold">
+        <ActionIcon name="award" />
+        {t('winner.stateLine', { state, name: card.name })}
+      </p>
       <WinnerLines card={card} />
       {card.readersChoice.length > 0 && (
-        <p className="m-0 type-body text-ink-muted">
-          <span className="font-semibold text-ink">{t('winner.readersChoice')}</span>{' '}
+        <p className="m-0 mt-2 type-body">
+          <span className="font-semibold">{t('winner.readersChoice')}</span>{' '}
           {card.readersChoice.join(', ')}
         </p>
       )}
       <MyResult card={card} />
       {isTeacher && (
-        <div className="flex flex-wrap gap-x-4 gap-y-2 pt-1">
+        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
           <Link
             to={`/spaces/${slug}/competition/${card.id}/results`}
-            className="font-semibold text-link underline"
+            className="font-semibold text-on-card underline underline-offset-3"
           >
             {t('winner.seeResults')}
           </Link>
           <Link
             to={`/spaces/${slug}/certificates?competition=${card.id}`}
-            className="font-semibold text-link underline"
+            className="font-semibold text-on-card underline underline-offset-3"
           >
             {t('winner.issueCertificates')}
           </Link>

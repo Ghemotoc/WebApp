@@ -14,6 +14,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { ButtonRow } from '@/components/ui/ButtonRow';
@@ -85,7 +86,7 @@ export function PupilControls({ competition, children }: ControlsProps & { child
         )}
         {children}
       </ButtonRow>
-      <p className="m-0 type-meta text-ink-muted">{t('card.joinNote')}</p>
+      <p className="m-0 type-meta text-on-card">{t('card.joinNote')}</p>
       <div aria-live="polite">
         {action.failure !== null && (
           <Notice tone="error">{t(`failures.${action.failure.failure}`)}</Notice>
@@ -116,7 +117,11 @@ export function TeacherControls(props: TeacherControlsProps) {
           {entriesLabel}
         </Link>
         {competition.canEdit && (
-          <Link to={`/spaces/${slug}/competition`} className={buttonClassName({ variant: 'text' })}>
+          <Link
+            to={`/spaces/${slug}/competition`}
+            className={buttonClassName({ variant: 'secondary' })}
+          >
+            <ActionIcon name="pen" />
             {t('card.edit')}
           </Link>
         )}

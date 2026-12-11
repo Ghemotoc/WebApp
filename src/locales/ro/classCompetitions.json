@@ -51,10 +51,14 @@
     "total_one": "Total {{count}} punct",
     "total_few": "Total {{count}} puncte",
     "total_other": "Total {{count}} de puncte",
-    "outcomesLabel": "Ce cere criteriul {{label}}"
+    "outcomesLabel": "Ce cere criteriul {{label}}",
+    "pointsWord_one": "punct",
+    "pointsWord_few": "puncte",
+    "pointsWord_other": "de puncte"
   },
   "winner": {
     "eyebrow": "Câștigător",
+    "stateLine": "{{state}} · {{name}}",
     "noWinnerEyebrow": "Rezultate",
     "noWinner": "Rezultatele au apărut. Fiecare elev înscris este Concurent.",
     "chapterLink": "{{chapter}}, din {{story}}",

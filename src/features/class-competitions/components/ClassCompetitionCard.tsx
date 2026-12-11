@@ -17,6 +17,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
+import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon';
 import { Button } from '@/components/ui/Button';
 import { MetaLine, type MetaFact } from '@/components/ui/MetaLine';
 import { Notice } from '@/components/ui/Notice';
@@ -34,9 +36,11 @@ import { CriteriaList } from './CriteriaList';
 const cardClasses =
   'flex flex-col gap-3 rounded-card border border-border bg-surface px-6 py-4 shadow-card';
 
-/** Board G03: the competition is the page's one raised panel, 32 px inside (24 on a phone). */
-const panelClasses =
-  'flex flex-col gap-2 rounded-card border border-border bg-surface p-6 shadow-card md:p-8';
+/**
+ * Boards G03 and G08 (NEWLOOK-10, kit `.clcomp`): the competition is the page's one sky panel,
+ * flat with no edge, 32 px inside on a desktop (24 on a phone), the words in the card ink.
+ */
+const panelClasses = 'flex flex-col gap-4 rounded-card bg-card-sky p-6 text-on-card lg:p-8';
 
 /**
  * The meta line above the name: where the competition stands, in bold, and its next moment.
@@ -54,25 +58,31 @@ function PhaseLine({ competition }: { competition: RunningCompetition }) {
   } else {
     facts.push({ text: t('card.phase.judging') });
   }
-  return <MetaLine facts={facts} />;
+  return (
+    <div className="flex items-center gap-2">
+      <ActionIcon name="award" />
+      <MetaLine facts={facts} />
+    </div>
+  );
 }
 
 /**
  * "What each criterion needs": opens and closes the learning outcomes (board G03).
  *
- * @returns the text button
+ * @returns the quiet button with its chevron (boards G03 and G08)
  */
 function OutcomesToggle({ isOpen, onToggle }: { isOpen: boolean; onToggle: () => void }) {
   const { t } = useClassCompetitionsTranslation();
   return (
     <Button
       type="button"
-      variant="text"
+      variant="secondary"
       aria-expanded={isOpen}
       aria-controls="class-competition-criteria"
       onClick={onToggle}
     >
       {t('card.outcomesToggle')}
+      <ChevronDownIcon className={isOpen ? 'rotate-180' : undefined} />
     </Button>
   );
 }
@@ -111,10 +121,10 @@ function RunningCard({ competitions, slug, teacherName, pupilCount }: RunningCar
   return (
     <section aria-labelledby="class-competition-heading" className={panelClasses}>
       <PhaseLine competition={competition} />
-      <h2 id="class-competition-heading" className="m-0 type-heading text-ink-heading">
+      <h2 id="class-competition-heading" className="m-0 type-title break-words text-on-card">
         {competition.name}
       </h2>
-      <p className="m-0 max-w-[34em] type-body text-ink">
+      <p className="m-0 max-w-none type-body text-on-card">
         {t('card.dates', { start: moment(competition.startsAt), end: moment(competition.endsAt) })}{' '}
         {t(pickKey, { teacher: teacherName })}
       </p>
@@ -123,7 +133,7 @@ function RunningCard({ competitions, slug, teacherName, pupilCount }: RunningCar
         criteria={competition.criteria}
         showOutcomes={showOutcomes}
       />
-      <div className="pt-4">
+      <div>
         {isTeacher ? (
           <TeacherControls competition={competition} slug={slug} pupilCount={pupilCount}>
             {toggle}
