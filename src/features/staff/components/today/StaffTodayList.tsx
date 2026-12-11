@@ -1,6 +1,6 @@
 /**
- * StaffTodayList: the Today page's open removal orders and its Needs you list (story S1-E11-44,
- * criteria 1 to 3).
+ * StaffTodayList: the Today page's open removal orders and its Needs you table (story S1-E11-44,
+ * criteria 1 to 3; board S01 in NEWLOOK-14).
  *
  * Who shows it: StaffHomePage. What it calls: useStaffToday → staff_today(), which lists only
  * what the person may act on, at most 50 items, removal orders first, then the soonest deadline.
@@ -39,6 +39,50 @@ function NothingWaits({ lastClosedAt }: { lastClosedAt: Date | null }) {
 }
 
 /**
+ * Renders the waiting items as board S01's table: a bordered box with the column names on the
+ * Isabelline fill, one row per item, and "Most urgent first" at its foot. Under 768 px the column
+ * names hide and each row's cells stack, so nothing scrolls sideways (CLAUDE.md rule 21).
+ *
+ * @param props.items - the waiting items, most urgent first
+ * @returns the table
+ */
+function TodayTable({ items }: { items: TodayItem[] }) {
+  const { t } = useTranslation('staff');
+  const headClasses =
+    'px-4 py-3 text-left type-meta font-semibold whitespace-nowrap text-ink-muted';
+  return (
+    <div className="overflow-hidden rounded-card border border-border bg-paper">
+      <table className="w-full border-collapse max-md:block">
+        <thead className="border-b border-border bg-surface max-md:sr-only">
+          <tr>
+            <th scope="col" className={headClasses}>
+              {t('today.area')}
+            </th>
+            <th scope="col" className={headClasses}>
+              {t('today.what')}
+            </th>
+            <th scope="col" className={headClasses}>
+              {t('today.deadline')}
+            </th>
+            <th scope="col" className={headClasses}>
+              {t('today.action')}
+            </th>
+          </tr>
+        </thead>
+        <tbody className="max-md:block">
+          {items.map((item) => (
+            <TodayRow key={`${item.kind}:${item.recordId}`} item={item} />
+          ))}
+        </tbody>
+      </table>
+      <p className="m-0 border-t border-border px-4 py-3 type-meta text-ink-muted">
+        {t('today.mostUrgentFirst')}
+      </p>
+    </div>
+  );
+}
+
+/**
  * Renders the list's body: loading, failed, empty or the rows.
  *
  * @param props.items - the waiting items other than removal orders, or null while loading
@@ -65,13 +109,7 @@ function ListBody({
     );
   }
   if (items.length === 0) return <NothingWaits lastClosedAt={lastClosedAt} />;
-  return (
-    <ul className="m-0 list-none p-0">
-      {items.map((item) => (
-        <TodayRow key={`${item.kind}:${item.recordId}`} item={item} />
-      ))}
-    </ul>
-  );
+  return <TodayTable items={items} />;
 }
 
 /**
@@ -91,13 +129,13 @@ export function StaffTodayList() {
       {orders.map((order) => (
         <RemovalOrderNotice key={order.recordId} order={order} />
       ))}
-      <section
-        aria-labelledby="staff-today-needs-you"
-        className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6"
-      >
-        <h2 id="staff-today-needs-you" className="m-0 type-heading text-ink-heading">
-          {t('today.needsYou')}
-        </h2>
+      <section aria-labelledby="staff-today-needs-you" className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-baseline gap-3">
+          <h2 id="staff-today-needs-you" className="m-0 type-h2 text-ink-heading">
+            {t('today.needsYou')}
+          </h2>
+          <p className="m-0 type-meta text-ink-muted">{t('today.onlyYourAreas')}</p>
+        </div>
         <ListBody items={waiting} loadFailed={loadFailed} lastClosedAt={lastClosedAt} />
       </section>
     </>
