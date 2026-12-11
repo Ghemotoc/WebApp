@@ -35,8 +35,8 @@ Country from the connection (S1-E2-10):
 
 Google, Apple, Microsoft and passkeys (S1-E2-09), behind the `social_login` and `passkey_login` flags:
 
-- `components/SocialSignUp.tsx`: "or sign up with" under the sign-up form, with `SocialButtons` (the providers' own logos, `src/assets/brands/`) and the age line; `useSignUpForm.continueWith()` checks everything but the email and password first.
-- `components/OtherWaysToLogIn.tsx`: the providers and "Use a passkey" above the log-in form, then `OrDivider`.
+- `components/SocialSignUp.tsx`: "or sign up with" under the sign-up form, with `SocialButtons` in its `row` look (one centred row of the providers' own logos, `src/assets/brands/`, boards H01 and H05, NEWLOOK-11) and the age line; `useSignUpForm.continueWith()` checks everything but the email and password first.
+- `components/OtherWaysToLogIn.tsx`: after the log-in form, `OrDivider` ("or log in with"), then the providers' tiles with "Use a passkey" at the end of the same row (board H05, NEWLOOK-11). `SignInPage` sits in `JoinBand` like the sign-up page.
 - `components/SocialReturnPage.tsx`: `/auth/social-return`, where the providers send the person back; `api/socialReturn.ts` decides what happens.
 - `api/socialSignIn.ts`: leaving for a provider, the answers kept in sessionStorage, `finish_social_sign_up()`, `cancel_social_sign_up()` and the passkey log-in.
 - `api/staffSignIn.ts` (S1-E2-07c): `finish_staff_sign_in()`, which makes or recognises a staff account after a Google sign-in on the staff domain (the return page then goes to `/staff`), and `is_staff_email()`, which lets the sign-up form refuse a staff address in words.

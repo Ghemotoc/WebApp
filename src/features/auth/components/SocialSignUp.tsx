@@ -28,6 +28,7 @@ export function SocialSignUp({ form }: { form: ReturnType<typeof useSignUpForm> 
     <>
       <OrDivider label={t('social.orSignUpWith')} />
       <SocialButtons
+        look="row"
         groupLabel={t('social.signUpGroup')}
         isBusy={form.isSending}
         onChoose={(provider) => void form.continueWith(provider)}
