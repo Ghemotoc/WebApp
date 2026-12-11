@@ -15,7 +15,7 @@
  *   manages roles; the moderator persona logs in and is told the page is for owners and admins.
  * - Fixes from Robert's staging check (17 Oct 2026): the invite field's empty-code and wrong-code
  *   errors (kept code, focus, aria-invalid, aria-describedby); a refused legal read fails at once
- *   instead of after ~7 seconds of retries; an unknown address says "We can't find that page".
+ *   instead of after ~7 seconds of retries; an unknown address says "This page isn’t here".
  * The axe runs for every screen of the epic, at 390, 768 and 1440 px, live in each story's own
  * spec (the new "page not found" screen's axe is here); docs/epic-reports/S1-E2.md lists them.
  * Test data: seed personas and one synthetic @example.com account, removed afterwards.
