@@ -28,23 +28,14 @@
   },
   "status": {
     "label": "Starea documentului",
-    "draft": "Ciornă: un avocat român o verifică înainte de lansare",
-    "reviewed": "Verificat de un avocat",
     "version": "Versiunea {{version}}",
     "updated": "Actualizat la {{date}}",
     "bothLanguages": "În română și engleză"
   },
-  "translationDraft": "Traducerea în română este o ciornă și nu a fost verificată de un avocat.",
   "fallbackLanguage": "Acest text nu este încă disponibil în limba ta, așa că îl arătăm în engleză.",
   "summaryHeading": "Pe scurt",
   "shortVersion": "Pe scurt",
   "fullText": "Text complet",
-  "history": {
-    "heading": "Istoricul versiunilor",
-    "item": "Versiunea {{version}} · {{date}}",
-    "draft": "Ciornă",
-    "note": "Fiecare versiune rămâne aici, în română și engleză. Găsești aceste pagini și la înscriere și în Setări."
-  },
   "loadFailed": {
     "title": "Nu am putut încărca această pagină",
     "body": "Verifică conexiunea și încearcă din nou.",

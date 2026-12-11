@@ -4,13 +4,14 @@
  * Who uses it: LegalCentrePage, once the versions have loaded.
  * What it shows: the main column of board J08 (NEWLOOK-12b; the side column with the list of
  * documents is LegalCentrePage's). The document's title for screen readers (the list's current
- * link shows it on screen, as drawn); the board's one-line introduction; the status note (draft,
- * version, date, languages) with its document icon; notes when the text is a draft translation or
- * is shown in English because the reader's language has none yet (drafting notes stay off the
- * page, AUDIT-1); the document's own "In short" as a box; then each part as a box (kit
- * `.setcard.lgpart`), its short version first and the full text folded under it; then the version
- * history and "Questions or a report?" as two more boxes, which the board leaves out
- * (docs/board-fixes.md).
+ * link shows it on screen, as drawn); the board's one-line introduction; the status note (version,
+ * date, languages) with its document icon; a note when the text is shown in English because the
+ * reader's language has none yet (drafting notes stay off the page, AUDIT-1); the document's own
+ * "In short" as a box; then each part as a box (kit `.setcard.lgpart`), its short version first and
+ * the full text folded under it; then "Questions or a report?" as one more box, which the board
+ * leaves out (docs/board-fixes.md).
+ * No "Draft" label, lawyer note or version history shows to readers (Robert, 9 Dec 2026, LEGAL-3a:
+ * nothing public says "draft"; earlier versions stay in the database and the acceptance records).
  * What it calls: fillBrandTokens (brand values from src/config/brand.ts) and parseLegalDocument.
  */
 import { useTranslation } from 'react-i18next';
@@ -29,7 +30,6 @@ import { LegalMarkdown } from './LegalMarkdown';
 import { LegalSectionCard } from './LegalSectionCard';
 import { CountryLegalSections } from './CountryLegalSections';
 import { LegalQuestions } from './LegalQuestions';
-import { LegalVersionHistory } from './LegalVersionHistory';
 import { languageAttributes } from '@/lib/text-direction';
 
 /** What the view needs. */
@@ -40,8 +40,8 @@ interface LegalDocumentViewProps {
 }
 
 /**
- * The status line under the title: draft or checked, version, date and languages (a meta line
- * since CALM-9d).
+ * The status line under the title: version, date and languages (a meta line since CALM-9d).
+ * It carries no draft or checked state (Robert, 9 Dec 2026, LEGAL-3a).
  *
  * @returns a labelled meta line
  */
@@ -51,15 +51,11 @@ function LegalStatusPills({ chosen }: Pick<LegalDocumentViewProps, 'chosen'>) {
   const hasBothLanguages = ['ro', 'en'].every((language) =>
     history[0]?.languages.includes(language),
   );
-  // CALM-9d: one meta line, the draft or checked state first in bold, then the facts.
+  // CALM-9d: one meta line of facts, the version first.
   return (
     <MetaLine
       label={t('status.label')}
       facts={[
-        {
-          text: current.is_lawyer_reviewed ? t('status.reviewed') : t('status.draft'),
-          kind: 'state',
-        },
         { text: t('status.version', { version: current.version_label }) },
         {
           text: t('status.updated', { date: formatLegalDate(current.published_at, i18n.language) }),
@@ -92,7 +88,7 @@ function LegalDocumentHeader({ chosen }: Pick<LegalDocumentViewProps, 'chosen'>)
         {fillBrandTokens(chosen.current.title, brand)}
       </h2>
       <p className="m-0 type-body">{t('lead')}</p>
-      {/* The status note (kit .notice): the document icon, then the draft state and the facts. */}
+      {/* The status note (kit .notice): the document icon, then the facts. */}
       <div className="flex items-start gap-3 rounded-card bg-surface px-5 py-4">
         {/* The icon sits in a box as tall as one line of text, so it lines up with the first line. */}
         <span className="flex h-6 shrink-0 items-center text-ink-heading">
@@ -115,13 +111,11 @@ export function LegalDocumentView({ documentSlug, chosen }: LegalDocumentViewPro
   // Step 1: fill the brand values, then cut the text into its parts.
   const body = fillBrandTokens(current.body_markdown, brand);
   const parsed = parseLegalDocument(body);
-  const isDraftTranslation = current.language === 'ro' && !current.is_lawyer_reviewed;
 
   return (
     <section aria-labelledby="legal-document-title" className="flex min-w-0 flex-col gap-5">
       <LegalDocumentHeader chosen={chosen} />
-      {/* Step 2: notes about the text itself. */}
-      {isDraftTranslation && <Notice tone="warning">{t('translationDraft')}</Notice>}
+      {/* Step 2: a note when the text is in English because the reader's language has none yet. */}
       {chosen.isFallbackLanguage && <Notice tone="info">{t('fallbackLanguage')}</Notice>}
       {/* Step 3: the document's own summary, in the white inner box every part's short version uses. */}
       <section aria-labelledby="legal-summary-heading" className={legalBoxClassName}>
@@ -142,10 +136,7 @@ export function LegalDocumentView({ documentSlug, chosen }: LegalDocumentViewPro
       ))}
       {/* "Your country" and "Ages by country", under the privacy notice and the terms (MARKETS-1). */}
       {(documentSlug === 'privacy' || documentSlug === 'terms') && <CountryLegalSections />}
-      {/* Step 5: the version history and the questions, the old side column, as two boxes. */}
-      <div className={legalBoxClassName}>
-        <LegalVersionHistory history={chosen.history} />
-      </div>
+      {/* Step 5: the questions, the old side column, as one more box. */}
       <div className={legalBoxClassName}>
         <LegalQuestions />
       </div>
