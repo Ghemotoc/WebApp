@@ -194,9 +194,15 @@ test.describe('the private reading streak (IDEAS-1 part b)', () => {
   });
 
   test('the reminder reads gently and opens the Library’s note', async ({ browser }) => {
-    runSql(
-      `insert into public.notifications (user_id, kind) values ('${editorId}', 'reading_reminder');`,
-    );
+    // The test before turns the editor's reminder on for 20:15. After that time on the reader's
+    // clock, send_reading_reminders() (every five minutes) sends a real one too, and the page would
+    // show two. Mark today's reminder as sent and clear any already sent, so exactly one shows
+    // whatever the hour CI runs at.
+    runSql(`update public.reading_habits
+      set last_reminded_on = (now() at time zone reading_habits.time_zone)::date
+      where user_id = '${editorId}';
+      delete from public.notifications where user_id = '${editorId}' and kind = 'reading_reminder';
+      insert into public.notifications (user_id, kind) values ('${editorId}', 'reading_reminder');`);
     const page = await openAs(browser, 'editor', '/notifications');
     await expect(page.getByText('a few minutes of reading today?')).toBeVisible();
     await page.getByRole('link', { name: 'Open the library' }).first().click();
