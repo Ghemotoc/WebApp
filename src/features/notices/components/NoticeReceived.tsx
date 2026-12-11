@@ -3,7 +3,9 @@
  * receipt went (story S1-E10-02; DSA art. 16(4): confirmation of receipt; Regulation (EU)
  * 2021/784 art. 15: an order's time of receipt).
  *
- * Focus moves to its heading when it appears, so a screen reader reads the reference at once.
+ * It takes the form's place in JoinBand's card (board J11, NEWLOOK-12b), its heading in the
+ * card title's size. Focus moves to its heading when it appears, so a screen reader reads the
+ * reference at once.
  * Who shows it: NoticePage, after a send. What it calls: nothing.
  */
 import { useEffect, useRef } from 'react';
@@ -61,15 +63,12 @@ export function NoticeReceived({ sent, answer, language, onAgain }: NoticeReceiv
   const isOrder = sent.kind === 'removal_order';
   const [lineKey, lineValues] = receiptLine(sent, answer);
   return (
-    <section
-      aria-labelledby="notice-received-heading"
-      className="flex flex-col gap-4 rounded-card border border-border bg-surface p-4 lg:p-8 shadow-card"
-    >
+    <section aria-labelledby="notice-received-heading" className="flex flex-col gap-4">
       <h2
         id="notice-received-heading"
         ref={headingRef}
         tabIndex={-1}
-        className="m-0 font-heading type-heading font-bold text-ink-heading"
+        className="m-0 type-title text-ink-heading"
       >
         {t('received.heading')}
       </h2>
