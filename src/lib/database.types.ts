@@ -5293,6 +5293,37 @@ export type Database = {
         };
         Relationships: [];
       };
+      join_prompt_promotions: {
+        Row: {
+          created_at: string;
+          ends_at: string | null;
+          id: string;
+          language_code: string;
+          shows_from: string;
+          updated_at: string;
+          words: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          ends_at?: string | null;
+          id?: string;
+          language_code: string;
+          shows_from?: string;
+          updated_at?: string;
+          words: string;
+        };
+        Update: {
+          created_at?: string;
+          ends_at?: string | null;
+          id?: string;
+          language_code?: string;
+          shows_from?: string;
+          updated_at?: string;
+          words?: string;
+        };
+        Relationships: [];
+      };
       landing_page_reminders: {
         Row: {
           created_at: string;
@@ -12967,6 +12998,7 @@ export type Database = {
         Returns: string;
       };
       admin_issue_contest_certificates: { Args: { target_contest_id: string }; Returns: Json };
+      admin_join_prompt_promotions: { Args: Record<PropertyKey, never>; Returns: Json };
       admin_landing_picture_states: { Args: { target_page_id: string }; Returns: Json };
       admin_lift_sanction: {
         Args: { reason_given: string; target_sanction_id: string };
@@ -13380,6 +13412,7 @@ export type Database = {
         Args: { reason_given: string; target_role_id: string };
         Returns: boolean;
       };
+      admin_remove_join_prompt_promotion: { Args: { promotion_id: string }; Returns: undefined };
       admin_remove_name_word: { Args: { target_word_id: string }; Returns: boolean };
       admin_remove_nudge_word: { Args: { target_word_id: string }; Returns: boolean };
       admin_remove_on_call_shift: {
@@ -13542,6 +13575,16 @@ export type Database = {
           new_show_from?: string;
           new_text: string;
           text_key: string;
+        };
+        Returns: string;
+      };
+      admin_save_join_prompt_promotion: {
+        Args: {
+          new_ends_at?: string;
+          new_shows_from?: string;
+          new_words: string;
+          promotion_id?: string;
+          wanted_language: string;
         };
         Returns: string;
       };
@@ -16652,6 +16695,9 @@ export type Database = {
         Returns: undefined;
       };
       join_other_items: { Args: { book_id: string; same_name_ids: string[] }; Returns: Json[] };
+      join_prompt_cover_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
+      join_prompt_now: { Args: { wanted_language: string }; Returns: Json };
+      join_prompt_promotion_now: { Args: { wanted_language: string }; Returns: string };
       join_same_name_characters: {
         Args: { book_id: string; target_series_id: string };
         Returns: Json[];

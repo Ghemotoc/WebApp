@@ -7062,6 +7062,36 @@ COMMENT ON FUNCTION "public"."admin_issue_contest_certificates"("target_contest_
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_join_prompt_promotions"() RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if not public.staff_may('website_cms', 'view') then
+    raise exception 'Only staff with the website area can see the join prompt.' using errcode = 'insufficient_privilege';
+  end if;
+  return coalesce((
+    select jsonb_agg(jsonb_build_object(
+             'id', promotions.id,
+             'language_code', promotions.language_code,
+             'words', promotions.words,
+             'shows_from', promotions.shows_from,
+             'ends_at', promotions.ends_at,
+             'is_live', promotions.shows_from <= now()
+                        and (promotions.ends_at is null or promotions.ends_at > now()))
+           order by promotions.language_code, promotions.shows_from desc)
+    from public.join_prompt_promotions as promotions), '[]'::jsonb);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_join_prompt_promotions"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_join_prompt_promotions"() IS 'Staff with the website area: every promotion line of the join prompt, live or not (board A19).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_landing_picture_states"("target_page_id" "uuid") RETURNS "jsonb"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -9564,6 +9594,34 @@ COMMENT ON FUNCTION "public"."admin_remove_custom_role"("target_role_id" "uuid",
 
 
 
+CREATE OR REPLACE FUNCTION "public"."admin_remove_join_prompt_promotion"("promotion_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  before_values jsonb;
+begin
+  if not public.staff_may('website_cms', 'act') then
+    raise exception 'Only staff with the website area can change the join prompt.' using errcode = 'insufficient_privilege';
+  end if;
+  delete from public.join_prompt_promotions where join_prompt_promotions.id = promotion_id
+  returning to_jsonb(join_prompt_promotions) into before_values;
+  if before_values is null then
+    raise exception 'That promotion line is not there any more.' using errcode = 'no_data_found';
+  end if;
+  perform public.log_staff_action('join_prompt.promotion_removed', 'join_prompt_promotions', promotion_id::text,
+    null, null, before_values, null);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_remove_join_prompt_promotion"("promotion_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_remove_join_prompt_promotion"("promotion_id" "uuid") IS 'Staff with the website area: takes a promotion line of the join prompt away, in the audit log (board A19).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."admin_remove_name_word"("target_word_id" "uuid") RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -11070,6 +11128,56 @@ ALTER FUNCTION "public"."admin_save_interface_text"("text_key" "text", "locale" 
 
 
 COMMENT ON FUNCTION "public"."admin_save_interface_text"("text_key" "text", "locale" "text", "new_text" "text", "file_placeholders" "text"[], "brand_names" "text"[], "new_show_from" "date") IS 'Saves the draft of one interface text key in one locale; owner and admin only (S1-E11-18).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid" DEFAULT NULL::"uuid", "new_shows_from" timestamp with time zone DEFAULT NULL::timestamp with time zone, "new_ends_at" timestamp with time zone DEFAULT NULL::timestamp with time zone) RETURNS "uuid"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  before_values jsonb;
+  saved_id uuid;
+begin
+  -- Step 1: website staff only (decided 17 Oct 2026, 19:19: website copy is admin-only).
+  if not public.staff_may('website_cms', 'act') then
+    raise exception 'Only staff with the website area can change the join prompt.' using errcode = 'insufficient_privilege';
+  end if;
+  -- Step 2: only an interface language a visitor can read the dialog in.
+  if not exists (select 1 from public.languages
+                 where languages.code = wanted_language and languages.is_interface) then
+    raise exception 'Pick a language the website is shown in.' using errcode = 'check_violation';
+  end if;
+  -- Step 3: a new line, or the change of one that is there.
+  if promotion_id is null then
+    insert into public.join_prompt_promotions (language_code, words, shows_from, ends_at)
+    values (wanted_language, btrim(new_words), coalesce(new_shows_from, now()), new_ends_at)
+    returning id into saved_id;
+  else
+    select to_jsonb(promotions) into before_values
+    from public.join_prompt_promotions as promotions where promotions.id = promotion_id for update;
+    if before_values is null then
+      raise exception 'That promotion line is not there any more.' using errcode = 'no_data_found';
+    end if;
+    update public.join_prompt_promotions
+    set language_code = wanted_language, words = btrim(new_words),
+        shows_from = coalesce(new_shows_from, now()), ends_at = new_ends_at
+    where join_prompt_promotions.id = promotion_id
+    returning id into saved_id;
+  end if;
+  -- Step 4: the audit log, before and after.
+  perform public.log_staff_action('join_prompt.promotion_saved', 'join_prompt_promotions', saved_id::text,
+    null, null, before_values,
+    (select to_jsonb(promotions) from public.join_prompt_promotions as promotions where promotions.id = saved_id));
+  return saved_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid", "new_shows_from" timestamp with time zone, "new_ends_at" timestamp with time zone) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid", "new_shows_from" timestamp with time zone, "new_ends_at" timestamp with time zone) IS 'Staff with the website area: writes or changes a promotion line of the join prompt, in the audit log (board A19).';
 
 
 
@@ -33798,6 +33906,94 @@ ALTER FUNCTION "public"."join_other_items"("book_id" "uuid", "same_name_ids" "uu
 
 
 COMMENT ON FUNCTION "public"."join_other_items"("book_id" "uuid", "same_name_ids" "uuid"[]) IS 'Internal: a joining book''s own items that have no same-name partner in the series (PREMIUM-2c, board E41).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."join_prompt_cover_ids"() RETURNS SETOF "uuid"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with classics_account as (
+    select profiles.id from public.profiles
+    where profiles.handle = (public.setting_value('classics_account_handle') #>> '{}')
+      and profiles.deleted_at is null
+  ),
+  candidates as (
+    select stories.id, stories.user_id, stories.hidden_in_countries,
+           stories.user_id in (select classics_account.id from classics_account) as is_classic
+    from public.stories
+    -- Board A19: All ages only ("Everyone"), so never 13+, 16+ or 18+, and never Erotica, which
+    -- locks a story at 18+ (S1-E3-01).
+    where stories.rating = 'all_ages'
+      and stories.deleted_at is null
+      and stories.visibility = 'public'
+      and not stories.class_only
+      and (stories.user_id in (select classics_account.id from classics_account)
+           or exists (select 1 from public.featured_picks
+                      where featured_picks.story_id = stories.id and featured_picks.removed_at is null))
+    order by random()
+    limit 40
+  )
+  select candidates.id
+  from candidates
+  where public.featured_ineligible_reason(candidates.id) is null
+    -- Board A19: writers aged 18 or over only; the classics account has no age.
+    and (candidates.is_classic or public.age_band_of(candidates.user_id) = '18_plus')
+    -- COUNTRY-1: never a story hidden in the visitor's country.
+    and not public.story_hidden_here(candidates.hidden_in_countries, candidates.user_id)
+  limit 5;
+$$;
+
+
+ALTER FUNCTION "public"."join_prompt_cover_ids"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."join_prompt_cover_ids"() IS 'Internal: five stories at random for the join prompt''s covers: classics and staff picks rated All ages by writers aged 18 or over (board A19).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."join_prompt_now"("wanted_language" "text") RETURNS "jsonb"
+    LANGUAGE "sql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'promotion', public.join_prompt_promotion_now(wanted_language),
+    'covers', coalesce((select jsonb_agg(public.story_card_json(picked.id))
+                        from public.join_prompt_cover_ids() as picked (id)), '[]'::jsonb));
+$$;
+
+
+ALTER FUNCTION "public"."join_prompt_now"("wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."join_prompt_now"("wanted_language" "text") IS 'The join prompt for visitors: the promotion line live in the language and five covers at random (board A19).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."join_prompt_promotion_now"("wanted_language" "text") RETURNS "text"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with chosen_language as (
+    select case
+      when exists (select 1 from public.join_prompt_promotions
+                   where join_prompt_promotions.language_code = wanted_language) then wanted_language
+      else 'en' end as code
+  )
+  select join_prompt_promotions.words
+  from public.join_prompt_promotions, chosen_language
+  where join_prompt_promotions.language_code = chosen_language.code
+    and join_prompt_promotions.shows_from <= now()
+    and (join_prompt_promotions.ends_at is null or join_prompt_promotions.ends_at > now())
+  order by join_prompt_promotions.shows_from desc
+  limit 1;
+$$;
+
+
+ALTER FUNCTION "public"."join_prompt_promotion_now"("wanted_language" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."join_prompt_promotion_now"("wanted_language" "text") IS 'Internal: the join prompt''s promotion line live now in a language (English when the language has none), or null (board A19).';
 
 
 
@@ -69622,6 +69818,40 @@ Work queued for another story''s job or edge function (architecture B16); IDs on
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."join_prompt_promotions" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "language_code" "text" NOT NULL,
+    "words" "text" NOT NULL,
+    "shows_from" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "ends_at" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "join_prompt_promotions_ends_after_start" CHECK ((("ends_at" IS NULL) OR ("ends_at" > "shows_from"))),
+    CONSTRAINT "join_prompt_promotions_language_is_bcp47" CHECK (("language_code" ~ '^[a-z]{2,3}(-[A-Z]{2})?$'::"text")),
+    CONSTRAINT "join_prompt_promotions_words_length" CHECK ((("char_length"("btrim"("words")) >= 1) AND ("char_length"("btrim"("words")) <= 120)))
+);
+
+
+ALTER TABLE "public"."join_prompt_promotions" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."join_prompt_promotions" IS 'kind: platform
+The promotion line of the join prompt for visitors, per language, with the moment it starts and ends (board A19). Website copy staff edit in Staff › Website › Join prompt; the audit log says who wrote it.';
+
+
+
+COMMENT ON COLUMN "public"."join_prompt_promotions"."language_code" IS 'The interface language the line is written in (BCP 47, as the interface text).';
+
+
+
+COMMENT ON COLUMN "public"."join_prompt_promotions"."shows_from" IS 'When the line starts to show.';
+
+
+
+COMMENT ON COLUMN "public"."join_prompt_promotions"."ends_at" IS 'When it stops by itself; null keeps it until staff take it away.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."landing_page_reminders" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -72631,6 +72861,11 @@ ALTER TABLE ONLY "public"."jobs"
 
 
 
+ALTER TABLE ONLY "public"."join_prompt_promotions"
+    ADD CONSTRAINT "join_prompt_promotions_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."landing_page_reminders"
     ADD CONSTRAINT "landing_page_reminders_one_per_page" UNIQUE ("user_id", "page_id");
 
@@ -74240,6 +74475,10 @@ CREATE INDEX "jobs_unprocessed_idx" ON "public"."jobs" USING "btree" ("kind", "r
 
 
 
+CREATE INDEX "join_prompt_promotions_language_idx" ON "public"."join_prompt_promotions" USING "btree" ("language_code", "shows_from");
+
+
+
 CREATE INDEX "landing_page_reminders_page_id_fk_idx" ON "public"."landing_page_reminders" USING "btree" ("page_id");
 
 
@@ -75697,6 +75936,10 @@ CREATE OR REPLACE TRIGGER "jobs_set_updated_at" BEFORE UPDATE ON "public"."jobs"
 
 
 CREATE OR REPLACE TRIGGER "jobs_statement_of_reasons" BEFORE INSERT ON "public"."jobs" FOR EACH ROW WHEN (("new"."kind" = 'statement_of_reasons_needed'::"text")) EXECUTE FUNCTION "public"."statement_from_job"();
+
+
+
+CREATE OR REPLACE TRIGGER "join_prompt_promotions_set_updated_at" BEFORE UPDATE ON "public"."join_prompt_promotions" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
 
@@ -79877,6 +80120,17 @@ COMMENT ON POLICY "jobs_select_staff" ON "public"."jobs" IS 'Allows staff with t
 
 
 
+ALTER TABLE "public"."join_prompt_promotions" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "join_prompt_promotions_select_staff" ON "public"."join_prompt_promotions" FOR SELECT TO "authenticated" USING (( SELECT "public"."staff_may"('website_cms'::"text", 'view'::"text") AS "staff_may"));
+
+
+
+COMMENT ON POLICY "join_prompt_promotions_select_staff" ON "public"."join_prompt_promotions" IS 'Staff with the website area read every promotion line (board A19). Visitors read only the live line through join_prompt_now(); changes go through the admin_ functions.';
+
+
+
 ALTER TABLE "public"."landing_page_reminders" ENABLE ROW LEVEL SECURITY;
 
 
@@ -81929,6 +82183,11 @@ GRANT ALL ON FUNCTION "public"."admin_issue_contest_certificates"("target_contes
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_join_prompt_promotions"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_join_prompt_promotions"() TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_landing_picture_states"("target_page_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_landing_picture_states"("target_page_id" "uuid") TO "authenticated";
 
@@ -82255,6 +82514,11 @@ GRANT ALL ON FUNCTION "public"."admin_remove_custom_role"("target_role_id" "uuid
 
 
 
+REVOKE ALL ON FUNCTION "public"."admin_remove_join_prompt_promotion"("promotion_id" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_remove_join_prompt_promotion"("promotion_id" "uuid") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."admin_remove_name_word"("target_word_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_remove_name_word"("target_word_id" "uuid") TO "authenticated";
 
@@ -82447,6 +82711,11 @@ GRANT ALL ON FUNCTION "public"."admin_save_house_ad"("target_house_ad_id" "uuid"
 
 REVOKE ALL ON FUNCTION "public"."admin_save_interface_text"("text_key" "text", "locale" "text", "new_text" "text", "file_placeholders" "text"[], "brand_names" "text"[], "new_show_from" "date") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."admin_save_interface_text"("text_key" "text", "locale" "text", "new_text" "text", "file_placeholders" "text"[], "brand_names" "text"[], "new_show_from" "date") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid", "new_shows_from" timestamp with time zone, "new_ends_at" timestamp with time zone) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."admin_save_join_prompt_promotion"("wanted_language" "text", "new_words" "text", "promotion_id" "uuid", "new_shows_from" timestamp with time zone, "new_ends_at" timestamp with time zone) TO "authenticated";
 
 
 
@@ -85433,6 +85702,20 @@ REVOKE ALL ON FUNCTION "public"."join_merge_entry"("series_item_id" "uuid", "boo
 
 
 REVOKE ALL ON FUNCTION "public"."join_other_items"("book_id" "uuid", "same_name_ids" "uuid"[]) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."join_prompt_cover_ids"() FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."join_prompt_now"("wanted_language" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."join_prompt_now"("wanted_language" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."join_prompt_now"("wanted_language" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."join_prompt_promotion_now"("wanted_language" "text") FROM PUBLIC;
 
 
 
@@ -90348,6 +90631,11 @@ GRANT SELECT ON TABLE "public"."identity_link_requests" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."jobs" TO "service_role";
 GRANT SELECT ON TABLE "public"."jobs" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."join_prompt_promotions" TO "service_role";
+GRANT SELECT ON TABLE "public"."join_prompt_promotions" TO "authenticated";
 
 
 
