@@ -2,7 +2,8 @@
  * StaffHomePage: /staff, the Today page (story S1-E11-44, STAFF-2; it replaces the DASH-1 front
  * page of area cards and tiles, staff redesign approved by Robert, 27 Nov 2026).
  *
- * Who shows it: the router, inside StaffLayout. What it shows, top to bottom: the title "Today";
+ * Who shows it: the router, inside StaffLayout. Drawn as board S01 (NEWLOOK-14). What it shows,
+ * top to bottom: the title "Today" with the date and how many things wait (TodaySummaryLine);
  * any open removal order with its time left; the Needs you list of waiting items from the areas
  * the person can act on (StaffTodayList → staff_today()); the Numbers box, closed by default and
  * remembered (TodayNumbersBox → staff_dashboard()); and, for owners and anyone named in
@@ -17,6 +18,7 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { PictureOpeningsPanel } from './PictureOpeningsPanel';
 import { StaffTodayList } from './today/StaffTodayList';
 import { TodayNumbersBox } from './today/TodayNumbersBox';
+import { TodaySummaryLine } from './today/TodaySummaryLine';
 
 /**
  * Renders the page.
@@ -27,9 +29,13 @@ export function StaffHomePage() {
   const { t } = useTranslation('staff');
 
   return (
-    <PageContainer className="flex max-w-[960px] flex-col gap-6 pt-8 pb-8 lg:pt-6">
+    <PageContainer className="flex max-w-[1120px] flex-col gap-6 pt-8 pb-18">
       <title>{t('today.documentTitle')}</title>
-      <h1 className="m-0 type-title text-ink-heading">{t('today.heading')}</h1>
+      {/* The title and the line under it: the date and how many things wait (board S01). */}
+      <header className="flex flex-col gap-2">
+        <h1 className="m-0 type-title text-ink-heading">{t('today.heading')}</h1>
+        <TodaySummaryLine />
+      </header>
       <StaffTodayList />
       <TodayNumbersBox />
       <PictureOpeningsPanel />
