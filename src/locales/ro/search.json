@@ -106,8 +106,8 @@
     "tag": "#{{tag}}"
   },
   "correction": {
-    "didYouMean": "Ai vrut să scrii <link>{{suggestion}}</link>?",
+    "didYouMean": "Ai vrut să scrii <go>{{suggestion}}</go>?",
     "showing": "Se afișează rezultatele pentru <strong>{{suggestion}}</strong>.",
-    "searchInstead": "Caută <link>{{typed}}</link> așa cum ai scris"
+    "searchInstead": "Caută <go>{{typed}}</go> așa cum ai scris"
   }
 }

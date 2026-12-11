@@ -27,6 +27,8 @@ export interface SearchCorrectionInfo {
 }
 
 /** The link look of the board's `.lk` and `.sqdym a`: the link colour, underlined 3 px below. */
+// The locale texts mark the link with <go>, never <link>: the translation parser reads <link> as
+// the empty HTML element of that name and leaves the words outside it (an empty, nameless link).
 const linkClass = 'text-link underline underline-offset-[3px]';
 
 /**
@@ -45,7 +47,7 @@ export function SearchCorrectionLine({ correction }: { correction: SearchCorrect
           t={t}
           i18nKey="correction.didYouMean"
           values={{ suggestion: correction.suggestion }}
-          components={{ link: <Link to={correction.suggestionAddress} className={linkClass} /> }}
+          components={{ go: <Link to={correction.suggestionAddress} className={linkClass} /> }}
         />
       </p>
     );
@@ -65,7 +67,7 @@ export function SearchCorrectionLine({ correction }: { correction: SearchCorrect
           t={t}
           i18nKey="correction.searchInstead"
           values={{ typed: correction.typed }}
-          components={{ link: <Link to={correction.typedAddress} className={linkClass} /> }}
+          components={{ go: <Link to={correction.typedAddress} className={linkClass} /> }}
         />
       </p>
     </div>
