@@ -6,9 +6,9 @@
  * night, the kit's `.chip.on`) with a cross: "Fantasy ×", "Completed ×", "French ×". Pressing one
  * takes that filter off, and its words are searched for again. Each chip is named "Remove filter
  * Fantasy", as the board names it. The chips follow the board's order (genre, status, language,
- * rating), whatever the order typed.
- * Who uses it: SearchStoriesTab. What it calls: useGenres() for the genre's name; the parent
- * changes the address.
+ * rating, with category after genre and length after language), whatever the order typed.
+ * Who uses it: SearchStoriesTab. What it calls: useGenres() for the genre's name, the writing and
+ * search locale files for the other names; the parent changes the address.
  */
 import { useTranslation } from 'react-i18next';
 
@@ -28,7 +28,14 @@ export interface SearchUnderstoodChipsProps {
 }
 
 /** The board's order of the chips. */
-const chipOrder: readonly UnderstoodKind[] = ['genre', 'completion', 'language', 'rating'];
+const chipOrder: readonly UnderstoodKind[] = [
+  'genre',
+  'category',
+  'completion',
+  'language',
+  'length',
+  'rating',
+];
 
 /**
  * The words on one chip, in the interface language.
@@ -37,6 +44,7 @@ const chipOrder: readonly UnderstoodKind[] = ['genre', 'completion', 'language',
  */
 function useFilterLabel(): (filter: UnderstoodFilter) => string {
   const { t: tWriting, i18n } = useTranslation('writing');
+  const { t } = useSearchTranslation();
   const { genres } = useGenres();
   const language = i18n.language;
   return (filter) => {
@@ -47,6 +55,8 @@ function useFilterLabel(): (filter: UnderstoodFilter) => string {
     }
     if (filter.kind === 'language') return languageNameIn(filter.value, language);
     if (filter.kind === 'completion') return tWriting(`status.${filter.value}`);
+    if (filter.kind === 'category') return tWriting(`categories.${filter.value}`);
+    if (filter.kind === 'length') return t(`filters.lengths.${filter.value}`);
     return tWriting(`rating.${filter.value}`);
   };
 }

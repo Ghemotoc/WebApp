@@ -7,8 +7,8 @@
  * - a filter is APPLIED: it shows as a chip and narrows the stories;
  * - unless the reader took its chip off (?plain= lists those kinds): its words go back into the
  *   search, as typed;
- * - or the address already sets that filter (?status=, ?language=, ?genre=, ?rating=), because the
- *   reader picked it in the filter column: the address wins, and the word is dropped;
+ * - or the address already sets that filter (?status=, ?language=, ?genre=, ?category=, ?length=,
+ *   ?rating=), because the reader picked it: the address wins, and the word is dropped;
  * - "Search for … instead" (?exact=1) reads nothing: the words stay exactly as typed.
  * The address keeps the words as typed, so a shared link reads the same way.
  * Kept apart from the components so a component file exports only components.
@@ -20,13 +20,21 @@ import {
   everywhereRanking,
   type CompletionStatus,
   type ListRequest,
+  type StoryLength,
 } from '@/features/discovery/api/storyLists';
 import type { StoryRating } from '@/schemas/story';
 
 import { exactParam, paramsFor, type SearchTab } from './searchFilters';
 
 /** The kinds of filter a search in plain words can name. */
-export const understoodKinds = ['genre', 'language', 'completion', 'rating'] as const;
+export const understoodKinds = [
+  'genre',
+  'category',
+  'language',
+  'completion',
+  'length',
+  'rating',
+] as const;
 
 /** One kind of filter read from the words. */
 export type UnderstoodKind = (typeof understoodKinds)[number];
@@ -37,7 +45,8 @@ export interface SearchPart {
   kind: 'words' | 'filler' | UnderstoodKind;
   /** The words as typed. */
   text: string;
-  /** The genre slug, language code, status or rating; null for words and joining words. */
+  /** The genre or category slug, language code, status, length or rating; null for words and
+   * joining words. */
   value: string | null;
 }
 
@@ -71,16 +80,20 @@ export const plainParam = 'plain';
 /** The address parameter that sets each kind of filter from the filter column. */
 const addressParamFor: Record<UnderstoodKind, string> = {
   genre: 'genre',
+  category: 'category',
   language: 'language',
   completion: 'status',
+  length: 'length',
   rating: 'rating',
 };
 
 /** The story list field each kind of filter sets. */
 const fieldFor = {
   genre: 'genreSlug',
+  category: 'categorySlug',
   language: 'languageCode',
   completion: 'completion',
+  length: 'storyLength',
   rating: 'storyRating',
 } as const satisfies Record<UnderstoodKind, keyof ListRequest>;
 
@@ -88,7 +101,7 @@ const fieldFor = {
  * Whether a kind is one of the filter kinds (not words or a joining word).
  *
  * @param kind - a part's kind
- * @returns true for genre, language, completion and rating
+ * @returns true for genre, category, language, completion, length and rating
  */
 function isUnderstoodKind(kind: string): kind is UnderstoodKind {
   return understoodKinds.some((each) => each === kind);
@@ -170,12 +183,7 @@ export function applyUnderstanding(
 export function requestWithUnderstanding(base: ListRequest, applied: AppliedSearch): ListRequest {
   // Step 1: each applied filter sets its field.
   const request: ListRequest = { ...base };
-  for (const filter of applied.filters) {
-    if (filter.kind === 'completion') request.completion = filter.value as CompletionStatus;
-    if (filter.kind === 'rating') request.storyRating = filter.value as StoryRating;
-    if (filter.kind === 'genre') request.genreSlug = filter.value;
-    if (filter.kind === 'language') request.languageCode = filter.value;
-  }
+  for (const filter of applied.filters) setFilterField(request, filter);
   if (applied.words.trim() !== '') return request;
   // Step 2: no words left: the most read stories with these filters, in every language unless
   // one is named, ranked everywhere (not by the reader's country).
@@ -189,6 +197,22 @@ export function requestWithUnderstanding(base: ListRequest, applied: AppliedSear
     popularIn: everywhereRanking,
     languageCode: request.languageCode ?? everyLanguage,
   };
+}
+
+/**
+ * Sets the story list field one applied filter names. The database only sends values from its
+ * own lists (understand_search()), so each value is one the list accepts.
+ *
+ * @param request - the list to change
+ * @param filter - the applied filter
+ */
+function setFilterField(request: ListRequest, filter: UnderstoodFilter): void {
+  if (filter.kind === 'completion') request.completion = filter.value as CompletionStatus;
+  if (filter.kind === 'rating') request.storyRating = filter.value as StoryRating;
+  if (filter.kind === 'length') request.storyLength = filter.value as StoryLength;
+  if (filter.kind === 'genre') request.genreSlug = filter.value;
+  if (filter.kind === 'category') request.categorySlug = filter.value;
+  if (filter.kind === 'language') request.languageCode = filter.value;
 }
 
 /**

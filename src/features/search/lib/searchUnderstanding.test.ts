@@ -99,6 +99,37 @@ describe('requestWithUnderstanding', () => {
   });
 });
 
+describe('category and length', () => {
+  it('a category and a length read from "poezii scurte despre mare" set their fields', () => {
+    const poems: SearchUnderstanding = {
+      parts: [
+        { kind: 'category', text: 'poezii', value: 'poetry' },
+        { kind: 'length', text: 'scurte', value: 'short' },
+        { kind: 'filler', text: 'despre', value: null },
+        { kind: 'words', text: 'mare', value: null },
+      ],
+    };
+    const params = new URLSearchParams();
+    const applied = applyUnderstanding(poems, params);
+    if (applied === null) throw new Error('expected filters');
+    expect(applied.words).toBe('mare');
+    const request = requestWithUnderstanding(storiesRequest(applied.words, params), applied);
+    expect(request).toMatchObject({ categorySlug: 'poetry', storyLength: 'short', key: 'mare' });
+  });
+
+  it('a length picked in the filter column wins over the word', () => {
+    const long: SearchUnderstanding = {
+      parts: [
+        { kind: 'length', text: 'long', value: 'long' },
+        { kind: 'words', text: 'sea', value: null },
+      ],
+    };
+    const applied = applyUnderstanding(long, new URLSearchParams('length=short'));
+    expect(applied?.filters).toEqual([]);
+    expect(applied?.words).toBe('sea');
+  });
+});
+
 describe('termWithCorrectedWords', () => {
   it('puts the corrected word in place, keeping the filters where they were typed', () => {
     const applied = applyUnderstanding(understanding, new URLSearchParams());

@@ -15,7 +15,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(14);
+select plan(17);
 
 -- The parts of a reading as "kind:value" (or "kind:text" for words), in the order typed.
 create function pg_temp.parts_of(term text) returns text language sql as $$
@@ -50,6 +50,15 @@ select is(pg_temp.parts_of('povești fantasy terminate'),
 select is(pg_temp.parts_of('ongoing mysteries for adults'),
   'completion:ongoing genre:mystery rating:18_plus',
   'an English plural names its genre, and "for adults" names a rating');
+select is(pg_temp.parts_of('poezii scurte despre mare'),
+  'category:poetry length:short filler:despre words:mare',
+  'a category and a length are read, and "mare" is searched for (doc, SEARCH-2c)');
+select is(pg_temp.parts_of('completed fantasy stories in French'),
+  'completion:completed genre:fantasy filler:stories filler:in language:fr',
+  'every word is a filter or a joining word, so no words are left to search for (doc, SEARCH-2c)');
+select is(pg_temp.parts_of('science fiction plays'),
+  'genre:science_fiction category:plays',
+  'a two-word genre wins over the category word inside it');
 
 /* ---------- 2. Nothing to read ---------- */
 
