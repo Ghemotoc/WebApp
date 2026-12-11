@@ -9,8 +9,10 @@
  * product name. For these addresses this handler takes the app's index.html, asks
  * website_content() for the live page a visitor from this country sees (never a draft) and writes
  * into the page's <head>: the <title> ("<page title> · <site name>"), the description, a canonical
- * link, the Open Graph and Twitter tags with the site's large share picture
- * (public/link-previews/share.png, S1-E11-38) and the page's language on <html>. The home page
+ * link, the Open Graph and Twitter tags with the page's drawn link card (NEWLOOK-13b, board P05:
+ * a help page's or guide's own card, else the site card, from website_link_card()) or, while none
+ * is drawn, the site's large share picture (public/link-previews/share.png, S1-E11-38) and the
+ * page's language on <html>. The home page
  * also carries the organisation and website data (schema.org) and the search engines'
  * verification codes staff entered in Staff › Settings (S1-E11-38). Staff may fill in a
  * search title and description for each page (src/schemas/websiteContent.ts, pageSearchSchema);
@@ -32,7 +34,8 @@
  * Who calls it: functions/index.ts, functions/help/[[path]].ts, functions/guides/[[path]].ts and
  * each market's functions/<country>/[[path]].ts on Cloudflare Pages, and
  * server/pages-functions-plugin.ts locally (npm run dev, npm run preview and the end-to-end tests).
- * What it calls: the Supabase REST endpoint /rest/v1/rpc/website_content with the public anon key,
+ * What it calls: the Supabase REST endpoints /rest/v1/rpc/website_content and website_link_card
+ * with the public anon key,
  * the shared helpers in server/link-preview.ts, and src/lib/searchWords.ts for the words (shared
  * with Staff › Website › Search and sharing, S1-E11-39).
  * Never logged: the request, the visitor or any page text (CLAUDE.md rule 12).
@@ -41,8 +44,11 @@ import {
   escapeHtml,
   injectIntoHead,
   injectIntoRoot,
+  linkCardFrom,
+  linkCardTags,
   siteNameOf,
   type DatabaseSettings,
+  type LinkCard,
 } from './link-preview.ts';
 import { countryOfConnection } from './signup-context.ts';
 import {
@@ -118,6 +124,12 @@ export interface WebsiteHead {
    * the reason the share card says "article".
    */
   article?: GuideArticleData;
+  /**
+   * The page's drawn link card (NEWLOOK-13b, board P05): a help page's or a guide's own card, or
+   * the site card for every other page. Null or left out while none is drawn, and the page keeps
+   * the site's share picture.
+   */
+  card?: LinkCard | null;
 }
 
 /** A heading and its paragraphs, as plain text (never HTML). */
@@ -330,6 +342,27 @@ export async function fetchWebsiteHead(
   address: WebsiteAddress,
   place: WebsitePlace,
 ): Promise<WebsiteHead | null> {
+  const head = await fetchPageHead(settings, address, place);
+  // NEWLOOK-13b: the drawn card joins the head; a card that can't be read leaves the share picture.
+  if (head !== null) head.card = await websiteLinkCardOrNull(settings, address, head.language);
+  return head;
+}
+
+/**
+ * The database part of a page's head, before its drawn card: the help centre from the locale
+ * files, the guides from server/guide-head.ts, the home page and help pages from website_content().
+ *
+ * @param settings - the Supabase address and public anon key
+ * @param address - the website address
+ * @param place - the country and language to read the page in
+ * @returns the head, or null when there is no live page
+ * Errors: throws when the database answers with an error or can't be reached.
+ */
+async function fetchPageHead(
+  settings: DatabaseSettings,
+  address: WebsiteAddress,
+  place: WebsitePlace,
+): Promise<WebsiteHead | null> {
   // SEO-FIX-1: the help centre's words are interface text, read from the locale files.
   if (address.kind === 'help_home') return helpHomeHead(place);
   // The writing guides read their own kinds (server/guide-head.ts, GUIDES-2).
@@ -361,6 +394,58 @@ export async function fetchWebsiteHead(
   // Step 3: the home page also carries the search engines' verification codes (S1-E11-38).
   if (head.homeExtras !== null) head.homeExtras = await fetchVerificationCodes(settings);
   return head;
+}
+
+/**
+ * What website_link_card() is asked for one address: a help page and a guide have cards of their
+ * own; every other page (the home page, the help centre, the guides' home, areas and authors)
+ * shares the site card (board P05).
+ *
+ * @param address - the website address
+ * @returns the kind and key to ask for
+ */
+export function linkCardRequestOf(address: WebsiteAddress): { kind: string; key: string | null } {
+  if (address.kind === 'help_page') return { kind: 'help_page', key: address.entryKey };
+  if (address.kind === 'guide') return { kind: 'guide', key: address.entryKey };
+  return { kind: 'home_page', key: null };
+}
+
+/**
+ * Asks the database for a website page's drawn card (NEWLOOK-13b).
+ *
+ * @param settings - the Supabase address and public anon key
+ * @param address - the website address
+ * @param language - the page's language; the cards exist in Romanian and English
+ * @returns the card, or null while none is drawn or when the database can't answer (the page then
+ *   keeps the site's share picture: the card is a nicety)
+ */
+export async function websiteLinkCardOrNull(
+  settings: DatabaseSettings,
+  address: WebsiteAddress,
+  language: string,
+): Promise<LinkCard | null> {
+  const wanted = linkCardRequestOf(address);
+  try {
+    const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/website_link_card`, {
+      method: 'POST',
+      headers: {
+        apikey: settings.anonKey,
+        Authorization: `Bearer ${settings.anonKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        wanted_kind: wanted.kind,
+        wanted_key: wanted.key,
+        wanted_language: language,
+      }),
+    });
+    if (!response.ok) throw new Error(`website_link_card answered ${response.status}`);
+    const card = (await response.json()) as { path: string; alt: string } | null;
+    return linkCardFrom(settings.supabaseUrl, card);
+  } catch {
+    console.warn('Website head: the link card could not be read; the share picture stays.');
+    return null;
+  }
 }
 
 /** One market as the REST endpoint answers it. */
@@ -505,6 +590,29 @@ export function homeExtraTags(
 }
 
 /**
+ * The page's picture tags: its drawn link card when there is one (NEWLOOK-13b, board P05),
+ * otherwise the site's share picture (S1-E11-38).
+ *
+ * @param head - the page's head
+ * @param page - the site's name and origin
+ * @returns the og:image and twitter:card tags
+ */
+export function pictureTagsOf(
+  head: WebsiteHead,
+  page: { siteName: string; origin: string },
+): string[] {
+  if (head.card !== null && head.card !== undefined) return linkCardTags(head.card);
+  const picture = `${page.origin}${SHARE_PICTURE}`;
+  return [
+    `<meta property="og:image" content="${escapeHtml(picture)}">`,
+    `<meta property="og:image:width" content="${SHARE_PICTURE_WIDTH}">`,
+    `<meta property="og:image:height" content="${SHARE_PICTURE_HEIGHT}">`,
+    `<meta property="og:image:alt" content="${escapeHtml(page.siteName)}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+  ];
+}
+
+/**
  * Everything the head adds to the page's <head>.
  *
  * @param head - the page's head
@@ -516,7 +624,6 @@ export function websiteHeadTags(
   head: WebsiteHead,
   page: { url: string; siteName: string; origin: string; alternates?: PageAlternate[] },
 ): string {
-  const picture = `${page.origin}${SHARE_PICTURE}`;
   const tags = [
     `<link rel="canonical" href="${escapeHtml(page.url)}">`,
     // A guide is an article to share cards (GUIDES-3); every other page is the website.
@@ -524,11 +631,7 @@ export function websiteHeadTags(
     `<meta property="og:site_name" content="${escapeHtml(page.siteName)}">`,
     `<meta property="og:title" content="${escapeHtml(head.title)}">`,
     `<meta property="og:url" content="${escapeHtml(page.url)}">`,
-    `<meta property="og:image" content="${escapeHtml(picture)}">`,
-    `<meta property="og:image:width" content="${SHARE_PICTURE_WIDTH}">`,
-    `<meta property="og:image:height" content="${SHARE_PICTURE_HEIGHT}">`,
-    `<meta property="og:image:alt" content="${escapeHtml(page.siteName)}">`,
-    `<meta name="twitter:card" content="summary_large_image">`,
+    ...pictureTagsOf(head, page),
     `<meta name="twitter:title" content="${escapeHtml(head.title)}">`,
   ];
   // Step 1: the description only when there are words for it.

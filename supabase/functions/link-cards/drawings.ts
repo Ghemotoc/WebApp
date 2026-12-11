@@ -2,10 +2,10 @@
  * The card drawings of NEWLOOK-13b part 1: a story (board P02, lilac), a classic (P03, deep plum)
  * and a writer (P03, sky), each card's alt text (P07: every card has one), and the one place that
  * picks the drawing for any card (the chapter, space, thread and no-name cards of part 2 are in
- * more-drawings.ts).
+ * more-drawings.ts, the website's cards of part 3 in website-drawings.ts).
  *
- * Who calls it: worker.ts (cardTreeFor, cardAltText). What it calls: the pieces in card-parts.ts
- * and more-drawings.ts, and the shared helpers in cards.ts.
+ * Who calls it: worker.ts (cardTreeFor, cardAltText). What it calls: the pieces in card-parts.ts,
+ * more-drawings.ts and website-drawings.ts, and the shared helpers in cards.ts.
  */
 import {
   cardFoot,
@@ -27,6 +27,7 @@ import {
   chaptersPhrase,
   fillIn,
   isStoryCard,
+  isWebsiteCard,
   storiesPhrase,
   words,
   type CardBrand,
@@ -37,6 +38,7 @@ import {
   type WriterCardDetails,
 } from './cards.ts';
 import { moreCardAltText, moreCardTree } from './more-drawings.ts';
+import { websiteCardAltText, websiteCardTree } from './website-drawings.ts';
 
 /**
  * A story's card (board P02): chips, title, writer, two lines of blurb, then chapters and status,
@@ -140,6 +142,7 @@ export function writerCard(details: WriterCardDetails, cardWords: CardWords, bra
  */
 export function cardTreeFor(details: CardDetails, cardWords: CardWords, brand: CardBrand): CardNode {
   if (details.kind === 'writer') return writerCard(details, cardWords, brand);
+  if (isWebsiteCard(details)) return websiteCardTree(details, cardWords, brand);
   if (!isStoryCard(details)) return moreCardTree(details, cardWords, brand);
   if (details.kind === 'classic') return classicCard(details, cardWords, brand);
   return storyCard(details, cardWords, brand);
@@ -162,6 +165,7 @@ export function cardAltText(details: CardDetails, cardWords: CardWords, siteName
   if (details.kind === 'classic') {
     return fillIn(cardWords.alt.classic, { title: details.title, author: details.writer, site: siteName });
   }
+  if (isWebsiteCard(details)) return websiteCardAltText(details, cardWords, siteName);
   if (isStoryCard(details)) {
     const template = details.rating === '18_plus' ? cardWords.alt.matureStory : cardWords.alt.story;
     return fillIn(template, { title: details.title, writer: details.writer, site: siteName });

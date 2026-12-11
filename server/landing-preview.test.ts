@@ -118,6 +118,22 @@ describe('landingPreviewFrom', () => {
 });
 
 describe('handleLandingLink', () => {
+  it('a page with a drawn card shows the card, large, with its own alt text (NEWLOOK-13b)', async () => {
+    const card = { url: 'https://db.example.test/landing-ro.png', alt: 'Poezie pe Example.' };
+    const response = await handleLandingLink(
+      new Request('https://example.test/ro/ro/c/poezie'),
+      fakeHost({ title: 'Poezie', description: '', colour: 'gold', isHidden: false, card }),
+    );
+    const html = await response.text();
+    expect(html).toContain(
+      '<meta property="og:image" content="https://db.example.test/landing-ro.png">',
+    );
+    expect(html).toContain('<meta property="og:image:width" content="1200">');
+    expect(html).toContain('<meta property="og:image:alt" content="Poezie pe Example.">');
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
+    expect(html).not.toContain('/link-previews/gold.png');
+  });
+
   it('a live page gets its title, the Open Graph tags and the theme’s picture, all escaped', async () => {
     const response = await handleLandingLink(
       new Request('https://example.test/c/poezie?utm=x'),

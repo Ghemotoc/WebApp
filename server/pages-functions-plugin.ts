@@ -71,6 +71,7 @@ import { fetchProfileHead, handleProfilePage, parseProfileAddress } from './prof
 import { handleAppPage, parseAppPageAddress } from './app-page-head.ts';
 import { fetchChapterBody } from './chapter-text-html.ts';
 import { fetchSpaceHead, handleSpacePage, parseSpaceAddress } from './space-head.ts';
+import { fetchJoinCard, handleJoinPage, parseJoinAddress } from './join-head.ts';
 import { fetchLinkPreview, handleSharedLink, parseSharedAddress } from './link-preview.ts';
 import { databaseSitemapHost, handleSitemapFiles, sitemapPageFrom } from './sitemap.ts';
 import {
@@ -203,6 +204,13 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
         findHead: (spaceSlug, threadNumber) => fetchSpaceHead(settings, spaceSlug, threadNumber),
       });
     }
+    // The sign-up page and invite links show the join and invitation cards (NEWLOOK-13b).
+    if (parseJoinAddress(new URL(request.url).pathname) !== null) {
+      return handleJoinPage(request, {
+        fetchIndexHtml,
+        findCard: (page) => fetchJoinCard(settings, page),
+      });
+    }
     // A landing page at /c/<name> has a preview of its own (S1-E11-14; CONTESTS-13a2c).
     if (parseLandingAddress(new URL(request.url).pathname) !== null) {
       return handleLandingLink(request, {
@@ -226,7 +234,7 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
  *
  * @param url - the request's address
  * @returns true for /s/…, /c/<name>, /u/<handle> (GROWTH-3), a space's page or thread (GROWTH-4),
- *   /discover and /forums (SEO-FIX-2),
+ *   /discover and /forums (SEO-FIX-2), /sign-up and /join/<code> (NEWLOOK-13b),
  *   / and /help/<address>, and for the
  *   home and help pages with a country and language in front ("/se/sv/help/<address>", LOCALISE-1)
  */
@@ -238,6 +246,7 @@ function isPreviewAddress(url: string | undefined): boolean {
     parseProfileAddress(pathname) !== null ||
     parseSpaceAddress(pathname) !== null ||
     parseAppPageAddress(pathname) !== null ||
+    parseJoinAddress(pathname) !== null ||
     parseWebsiteAddress(pathname) !== null
   );
 }

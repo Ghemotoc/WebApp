@@ -8,9 +8,12 @@ Robert, 11 Dec 2026: "Supabase, on each change").
 - `worker.ts`: what a run does: claim the due cards, draw, check, upload, save, delete unused and
   withdrawn files. Tested by `worker.test.ts` with a fake drawing and a fake fetch.
 - `drawings.ts` (story, classic, writer), `more-drawings.ts` (chapter, public space, thread,
-  private space, class), `card-parts.ts` (the shared pieces) and `cards.ts` (types, colours,
+  private space, class), `website-drawings.ts` (site, help page, guide, landing page, join,
+  invitation; board P05), `card-parts.ts` (the shared pieces) and `cards.ts` (types, colours,
   words): what each card holds, as plain trees, so Vitest checks the P07 rules without drawing.
-  Tested by `cards.test.ts` and `more-drawings.test.ts`.
+  `website-words.ts` picks a website card's words the same way the page heads do
+  (`src/lib/searchWords.ts`). Tested by `cards.test.ts`, `more-drawings.test.ts` and
+  `website-drawings.test.ts`.
 - `fonts/`: Inter 400 and 600, Literata 600 and Funnel Display 700 as WOFF (satori can't read
   WOFF2), from Fontsource, under the SIL Open Font Licence (`fonts/OFL-*.txt`). Each weight is one
   file with every letter set merged in by `scripts/link-cards/merge-card-fonts.py`: with separate
