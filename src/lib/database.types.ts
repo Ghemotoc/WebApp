@@ -11118,6 +11118,8 @@ export type Database = {
         Row: {
           created_at: string;
           document: unknown;
+          meaning: unknown;
+          meaning_stale: boolean;
           search_text: string;
           story_id: string;
           updated_at: string;
@@ -11126,6 +11128,8 @@ export type Database = {
         Insert: {
           created_at?: string;
           document?: unknown;
+          meaning?: unknown;
+          meaning_stale?: boolean;
           search_text?: string;
           story_id: string;
           updated_at?: string;
@@ -11133,6 +11137,8 @@ export type Database = {
         Update: {
           created_at?: string;
           document?: unknown;
+          meaning?: unknown;
+          meaning_stale?: boolean;
           search_text?: string;
           story_id?: string;
           updated_at?: string;
@@ -14643,6 +14649,7 @@ export type Database = {
           page_offset?: number;
           page_size?: number;
           popular_in?: string;
+          query_meaning?: string;
           sort_order?: string;
           story_length?: string;
           story_rating?: Database['public']['Enums']['story_rating'];
@@ -16966,6 +16973,7 @@ export type Database = {
           language: string;
           list_key: string;
           list_kind: string;
+          meaning_story_ids?: string[];
         };
         Returns: {
           ai_disclosure: Database['public']['Enums']['ai_disclosure'];
@@ -17202,6 +17210,9 @@ export type Database = {
       may_see_case: { Args: { case_is_safeguarding: boolean }; Returns: boolean };
       may_see_march_numbers: { Args: Record<PropertyKey, never>; Returns: boolean };
       may_spotlight_writer: { Args: { person_id: string }; Returns: boolean };
+      meaning_worker_claim: { Args: { batch_size?: number; worker_key: string }; Returns: Json };
+      meaning_worker_key_matches: { Args: { worker_key: string }; Returns: boolean };
+      meaning_worker_save: { Args: { items: Json; worker_key: string }; Returns: number };
       member_country_codes: { Args: Record<PropertyKey, never>; Returns: string[] };
       member_country_problem: {
         Args: { candidate: string; target_user_id: string };
@@ -19193,6 +19204,7 @@ export type Database = {
       run_confirm_reminder_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_daily_metrics: { Args: Record<PropertyKey, never>; Returns: number };
       run_email_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
+      run_meaning_worker: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_notification_jobs: { Args: Record<PropertyKey, never>; Returns: number };
       run_retention_jobs: { Args: Record<PropertyKey, never>; Returns: number };
       run_storage_sweep: { Args: Record<PropertyKey, never>; Returns: boolean };
@@ -20410,6 +20422,7 @@ export type Database = {
           name: string;
         }[];
       };
+      stories_closest_in_meaning: { Args: { query_meaning: string }; Returns: string[] };
       stories_export_choice_problem: {
         Args: {
           anything_chosen: boolean;
@@ -20618,6 +20631,7 @@ export type Database = {
         };
         Returns: boolean;
       };
+      story_meaning_text: { Args: { target_story_id: string }; Returns: string };
       story_missing_parts: { Args: { story_slug: string }; Returns: Json };
       story_more_signals: {
         Args: Record<PropertyKey, never>;
