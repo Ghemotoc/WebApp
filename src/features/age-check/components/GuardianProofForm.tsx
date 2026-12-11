@@ -72,7 +72,10 @@ function GuardianTick(props: {
           onChange={(event) => props.onChange(event.target.checked)}
           className="mt-1 size-6 shrink-0 cursor-pointer accent-(--link)"
         />
-        <label htmlFor="guardian-proof-tick" className="type-body text-ink">
+        <label
+          htmlFor="guardian-proof-tick"
+          className="type-body text-ink [overflow-wrap:anywhere]"
+        >
           {t('guardian.tick', { name: props.name })}
         </label>
       </div>
