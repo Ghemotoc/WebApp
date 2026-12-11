@@ -469,3 +469,7 @@ update public.feature_flags set is_enabled = false where key = 'ads_paused';
 -- …101021); e2e/member-tips.spec.ts and supabase/tests/database/490-member-hints.test.sql switch it
 -- on for themselves.
 update public.feature_flags set is_enabled = false where key = 'member_tips';
+-- The join prompt for visitors stays off locally and in CI too (board A19): it opens on the second
+-- reading page a visitor opens, over pages the older end-to-end tests click through. The live
+-- switch is on (migration …101022); e2e/join-prompt.spec.ts switches it on for itself.
+update public.feature_flags set is_enabled = false where key = 'join_prompt';

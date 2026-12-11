@@ -28,6 +28,8 @@
  * name; it replaced the Messages icon and the bell of S1-E7-01 and CALM-2.
  * Investor numbers (S1-E15-04): ActiveMinutesCounter says "here" once a minute while someone is
  * signed in, for the day's totals; it draws nothing.
+ * The join prompt for visitors (board A19): LazyJoinPromptHost loads it only for a visitor who
+ * isn't logged in, after the page.
  * Pictures (S1-E10-05): usePendingPictureRetry asks once per signed-in visit for the check of any
  * picture whose services were down when it was uploaded.
  * The account notices (Terms, the country question, username, age check, consent and sanctions)
@@ -72,6 +74,7 @@ import { InboxHeaderLink } from '@/features/inbox/components/InboxHeaderLink';
 import { OfflineBanner } from '@/features/offline/components/OfflineBanner';
 import { PresenceHeartbeat } from '@/features/privacy/components/PresenceHeartbeat';
 import { useSession } from '@/features/auth/hooks/useSession';
+import { LazyJoinPromptHost } from '@/features/join-prompt/components/LazyJoinPromptHost';
 import { usePendingPictureRetry } from '@/features/pictures/hooks/usePictures';
 import { NoticeStrip } from '@/features/website/components/NoticeStrip';
 import { DesktopOnlyGate } from '@/features/trial/components/DesktopOnlyGate';
@@ -222,6 +225,7 @@ export function AppLayout() {
         {/* "Show when I'm online": a beat a minute, only while switched on (S1-E13-01). */}
         <PresenceHeartbeat />
         <ActiveMinutesCounter />
+        <LazyJoinPromptHost />
         {/* On a story's pages the footer starts with the story statement (CALM-9s). */}
         <Footer
           about={

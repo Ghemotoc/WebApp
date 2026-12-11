@@ -17,6 +17,7 @@
 --   admin_join_prompt_promotions()         staff with the website area: every line
 --   admin_save_join_prompt_promotion(...)  staff: write or change a line (audit log)
 --   admin_remove_join_prompt_promotion()   staff: take a line away (audit log)
+--   feature flag join_prompt               on from the start; staff switch it in Settings › Flags
 -- Who calls it: src/features/join-prompt (the dialog) and its staff tab in Staff › Website.
 -- Tests: 491-join-prompt.test.sql.
 
@@ -69,6 +70,15 @@ values
    timestamp '2026-12-31 23:59:00' at time zone 'Europe/Stockholm'),
   ('ro', 'Intră până pe 31 decembrie: Pro gratuit 12 luni.', now(),
    timestamp '2026-12-31 23:59:00' at time zone 'Europe/Stockholm');
+
+-- Step 2b: the switch, on from the start (board A19 approved for every visitor). The seed turns it
+-- off, so the older end-to-end tests of visitor pages see no dialog; e2e/join-prompt.spec.ts turns
+-- it on for itself.
+insert into public.feature_flags (key, is_enabled, is_public, description)
+values
+  ('join_prompt', true, true,
+   'While on, a visitor who isn''t logged in sees the join prompt once a visit on reading pages (board A19).')
+on conflict (key) do nothing;
 
 -- Step 3: what the dialog reads.
 -- join_prompt_promotion_now: the line live now in a language.

@@ -21,7 +21,8 @@
     "landingPages": "Pagini de prezentare",
     "search": "Căutare și distribuire",
     "branding": "Identitate vizuală",
-    "listPages": "Pagini de gen și etichetă"
+    "listPages": "Pagini de gen și etichetă",
+    "joinPrompt": "Invitație de înscriere"
   },
   "picker": {
     "label": "Limba și țara",
@@ -396,6 +397,38 @@
     "failures": {
       "not_allowed": "Doar personalul cu acces la site poate vedea asta.",
       "unreachable": "Nu am putut ajunge la baza de date. Verifică conexiunea și încearcă din nou."
+    }
+  },
+  "joinPrompt": {
+    "heading": "Invitație de înscriere pentru vizitatori",
+    "intro": "Rândul de sub textul invitației, de exemplu o ofertă cu dată de încheiere. O limbă fără rând activ arată rândul în engleză; un rând expirat nu apare nicăieri.",
+    "savedLabel": "Rânduri de promoție",
+    "liveNoEnd": "Activ acum, fără sfârșit",
+    "liveUntil": "Activ acum, până la {{until}}",
+    "startsOn": "De la {{from}}",
+    "ended": "Încheiat {{until}}",
+    "editLabel": "Modifică rândul în {{language}}",
+    "removeLabel": "Șterge rândul în {{language}}",
+    "newHeading": "Rând nou",
+    "editHeading": "Modifică rândul",
+    "language": "Limbă",
+    "words": "Rând",
+    "wordsHint": "Cel mult {{count}} de caractere.",
+    "missingWords": "Scrie rândul.",
+    "showsFromDate": "Apare de la",
+    "showsFromTime": "Ora",
+    "showsFromNote": "Lăsat gol, apare de acum.",
+    "endsDate": "Se încheie pe",
+    "endsTime": "Ora",
+    "endsNote": "Lăsat gol, apare până e șters.",
+    "save": "Salvează rândul",
+    "cancel": "Anulează",
+    "saved": "Rând salvat.",
+    "removed": "Rând șters.",
+    "failures": {
+      "notAllowed": "Pentru a schimba invitația e nevoie de zona website.",
+      "refused": "Rândul nu a fost salvat: verifică limba, textul și ca sfârșitul să fie după început.",
+      "failed": "Ceva nu a mers. Încearcă din nou."
     }
   }
 }

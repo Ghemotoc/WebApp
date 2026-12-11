@@ -3549,3 +3549,11 @@ The Home box for a member's first two weeks and seven one-time hints in place (d
 - **One click:** Got it → `MemberHint` → `useCloseHint()` → `close_member_hint(key)` → the row's `closed_at`; the cache changes at once, so the hint leaves before the answer comes back. A hint that shows calls `note_member_hint_shown(key)` once a day; at three days without an answer it stops.
 - **Where the hints sit:** `HintSlot` beside the genre shelves on Read, the comment row in story settings, the totals in Story stats, the chapter title in the editor, the comment box (after its first focus), Block on another member's profile and the heading on Write. `useHintTurn` lets only one show at a time.
 - Tests: `490-member-hints.test.sql`, `src/features/tips/lib/hintRules.test.ts`, `src/features/tips/hooks/useHintTurn.test.tsx`, `e2e/member-tips.spec.ts`.
+
+## Join prompt for visitors (board A19)
+
+One dialog that leads a visitor who isn't logged in to a free account: five covers, "Keep every story you start", the staff's promotion line, Join free and Log in, and "Not now". Folder `src/features/join-prompt/` (its README lists every file).
+
+- **The data:** `join_prompt_promotions` (the promotion line per language, with when it starts and ends; staff only) and the flag `join_prompt` (on; the seed turns it off). Migration `…101022_newlook_a19_join_prompt.sql`: `join_prompt_now(language)` gives a visitor the live line and five covers; `admin_join_prompt_promotions()`, `admin_save_join_prompt_promotion()` and `admin_remove_join_prompt_promotion()` serve Staff › Website › Join prompt.
+- **When it opens:** `AppLayout` → `LazyJoinPromptHost` (visitors only, flag on) → `JoinPromptHost` → `useJoinPromptTiming` (rules in `lib/joinPromptRules.ts`: reading pages only, once a visit, after 60 s or on the second page, in the reader at the chapter's end (`data-chapter-end` in `ChapterEnd`), never while typing; "Not now" 3 days, quiet after the third) → `JoinPromptDialog` → `fetchJoinPrompt()` → `join_prompt_now()`. Everything about timing stays in the browser's storage; nothing is sent.
+- Tests: `491-join-prompt.test.sql`, `src/features/join-prompt/lib/joinPromptRules.test.ts`, `e2e/join-prompt.spec.ts`.

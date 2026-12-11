@@ -29,6 +29,7 @@ import { useMyStaffAccess } from '@/features/staff/hooks/useMyStaffAccess';
 import { cn } from '@/lib/utils';
 
 import { BrandingTab } from '@/features/branding/components/staff/BrandingTab';
+import { JoinPromptTab } from '@/features/join-prompt/components/staff/JoinPromptTab';
 import { LandingPagesTab } from '@/features/landing-pages/components/staff/LandingPagesTab';
 import { InterfaceTextTab } from '@/features/interface-text/components/InterfaceTextTab';
 
@@ -59,6 +60,8 @@ const tabs = [
   { area: 'branding', href: '/staff/website/branding', labelKey: 'tabs.branding' },
   // G12b: the band colour at the top of each genre and tag page, everywhere or per market.
   { area: 'list-pages', href: '/staff/website/list-pages', labelKey: 'tabs.listPages' },
+  // The join prompt's promotion line (board A19).
+  { area: 'join-prompt', href: '/staff/website/join-prompt', labelKey: 'tabs.joinPrompt' },
 ] as const;
 
 /** The email templates are the keys of the email namespace (S1-E11-19). */
@@ -110,6 +113,8 @@ function WebsiteEditors({ area }: { area: string | undefined }) {
   if (area === 'branding') return <BrandingTab />;
   // Genre and tag pages have their own market choice, with "Everywhere" (bundle G12b).
   if (area === 'list-pages') return <ListBackgroundsTab />;
+  // The join prompt's line is per language, with dates, not per market (board A19).
+  if (area === 'join-prompt') return <JoinPromptTab />;
   if (area === 'emails') {
     return (
       <div className="flex flex-col gap-4">
