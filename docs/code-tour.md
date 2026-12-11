@@ -675,7 +675,7 @@ Nothing is uploaded or kept: the file is made in the tab and saved straight away
 
 ```
 /settings#delete-account → DeleteAccountSection → "Delete my account"         src/features/account-deletion/
-  → DeleteAccountConfirm → ConfirmLogIn while the log-in is old (password, passkey or a provider with mode=confirm)
+  → DeleteAccountDialog (type the username to confirm, NEWLOOK-12b) → ConfirmLogIn while the log-in is old (password, passkey or a provider with mode=confirm, back with ?delete=confirm)
   → useRequestAccountDeletion → request_account_deletion() (account_signed_in_recently())
       hide_closing_account(): profile, stories, comments and forum posts marked deleted at once
       → account_deletions row (delete_after, reason 'requested')
@@ -3123,7 +3123,7 @@ The account gate is the one place minors are held back: while `adults_only` is o
 ## Downloads and privacy: the guide, saving stories before deleting, how long we keep things (IDEAS-2a)
 
 - "READ ME FIRST" guide: `makeDataExport()` (and a staff copy's ZIP, `runDataRequestCopy.ts`) calls `exportGuideFile()` in `src/features/data-export/lib/exportGuide.ts`, which writes a plain-text page in the person's language from the `guide.*` keys in `dataExport.json`; `buildExportZip()` puts it first. `exportGuide.test.ts` reads the newest `data_export_tables()` and `export_tables_of()` from the migrations and fails when an exported table has no line in both languages.
-- "Download your stories first": `DownloadStoriesFirst` (data-export) inside `DeleteAccountConfirm` makes every story's files with Download my stories' defaults, without leaving the delete step; it shows only to someone with stories.
+- "Download your stories first": `DownloadStoriesFirst` (data-export) is the first row of Settings › Delete account (board J16): "Download first" opens the line and "Download stories" makes every story's files with Download my stories' defaults; it shows only to someone with stories.
 - "How long we keep things": `HowLongWeKeep` at the foot of Settings › Privacy → `useRetentionPeriods()` → `retention_periods()`, which reads the same settings the clean-up jobs use, so a staff change shows at once.
 - Migration `…_ideas2_a_how_long_we_keep.sql`. Tests: `supabase/tests/database/279-retention-periods.test.sql`, `src/features/data-export/lib/exportGuide.test.ts`, `e2e/downloads-and-privacy.spec.ts`.
 

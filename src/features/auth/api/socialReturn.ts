@@ -11,7 +11,8 @@
  *    that is already set up unless connected from Settings, criterion 5);
  * 2. connecting from Settings (mode=link): back to Settings › Ways to log in;
  * 3. not signed in: something went wrong on the way; signed in after logging in again to confirm
- *    deleting the account (mode=confirm, S1-E13-03): back to Settings › Delete account;
+ *    deleting the account (mode=confirm, S1-E13-03): back to Settings › Delete account with
+ *    ?delete=confirm, which opens the dialog again;
  * 3c. a staff account on the staff domain (made now on its first Google sign-in): straight to
  *     /staff, with any kept answers dropped (S1-E2-07c; Robert, 1 Dec 2026);
  * 4. the sign-up form kept answers: finish the sign-up, or cancel it when a rule refuses;
@@ -125,7 +126,8 @@ export async function settleSocialReturn(
   const { data } = await client.auth.getSession();
   if (data.session === null) return { kind: 'say', message: 'failed' };
   // Case 3b: a log-in again to confirm deleting the account: back to that panel (S1-E13-03).
-  if (address.mode === 'confirm') return { kind: 'go', to: '/settings#delete-account' };
+  if (address.mode === 'confirm')
+    return { kind: 'go', to: '/settings?delete=confirm#delete-account' };
   // Case 3c: staff go straight to the staff site; they never become members.
   if (await finishStaffSignIn(client)) {
     takeKeptAnswers();

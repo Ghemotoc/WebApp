@@ -207,7 +207,10 @@ test.describe('epic S1-E13 journeys', () => {
     // Step 1: teen_17 has just logged in, so Delete my account is offered straight away.
     const { context, page } = await openSettings(browser, 'teen_17', 'delete-account');
     const panel = page.locator('#delete-account');
-    await panel.getByRole('button', { name: 'Delete account' }).click();
+    await panel.getByRole('button', { name: 'Delete account', exact: true }).click();
+    const dialog = page.getByRole('alertdialog', { name: 'Delete the account?' });
+    await dialog.getByRole('textbox', { name: 'Type teen_17 to confirm' }).fill('teen_17');
+    await dialog.getByRole('button', { name: 'Delete in 14 days' }).click();
     // Step 2: the closing page stands in front of Settings (S1-E13-03). It keeps Download my data,
     // so nobody loses their data by closing (INACTIVE-2), and nothing else of Settings.
     await expect(page.getByRole('heading', { name: 'Account closing' })).toBeVisible();

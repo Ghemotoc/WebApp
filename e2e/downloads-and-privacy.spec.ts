@@ -5,7 +5,7 @@
  * What it proves:
  * - idea 1: the Download my data ZIP starts with "READ ME FIRST.txt" in the person's language,
  *   naming the files and every group of the data file;
- * - idea 2: a writer on the Delete your account step gets "Download stories first", makes
+ * - idea 2: a writer on Settings › Delete account gets "Download stories first" (board J16), makes
  *   their files there and stays on the same step; someone without stories doesn't see it;
  * - idea 5: Settings › Privacy › "How long we keep things" shows each period from the settings,
  *   and a period staff change shows the next time it is opened;
@@ -95,14 +95,14 @@ test.describe('Downloads and privacy (IDEAS-2a)', () => {
     test.setTimeout(60_000);
     const page = await openSettings(browser, 'adult_writer', 'delete-account');
     const panel = page.locator('#delete-account');
-    await expect(panel.getByRole('heading', { name: 'Delete account?' })).toBeVisible();
-    // Step 1: the step is above the delete controls; it makes the files in place.
-    await panel.getByRole('button', { name: 'Download stories first' }).click();
+    // Step 1: the first row of Delete account (board J16) opens its line and makes the files
+    // in place.
+    await panel.getByRole('button', { name: 'Download first' }).click();
+    await panel.getByRole('button', { name: 'Download stories' }).click();
     await expect(panel.getByText('The files are ready.')).toBeVisible({ timeout: 30_000 });
     await expect(panel.getByRole('button', { name: 'Download ZIP' })).toBeVisible();
-    // Step 2: nothing was lost: the same step, and the account is still open.
-    await expect(panel.getByRole('heading', { name: 'Delete account?' })).toBeVisible();
-    await expect(panel.getByRole('button', { name: 'Keep account' })).toBeVisible();
+    // Step 2: nothing was lost: the rest of the section, and the account is still open.
+    await expect(panel.getByRole('button', { name: 'Delete account', exact: true })).toBeVisible();
     expect(
       runSql(
         `select deleted_at is null from public.profiles where handle = 'adult_writer';`,
@@ -114,9 +114,9 @@ test.describe('Downloads and privacy (IDEAS-2a)', () => {
   test('someone without stories doesn’t get the step', async ({ browser }) => {
     const page = await openSettings(browser, 'failed_check', 'delete-account');
     const panel = page.locator('#delete-account');
-    await expect(panel.getByRole('heading', { name: 'Delete account?' })).toBeVisible();
-    await expect(panel.getByText('Download data first')).toBeVisible();
-    await expect(panel.getByRole('button', { name: 'Download stories first' })).toHaveCount(0);
+    await expect(panel.getByRole('button', { name: 'Delete account', exact: true })).toBeVisible();
+    await expect(panel.getByText('What stays')).toBeVisible();
+    await expect(panel.getByRole('button', { name: 'Download first' })).toHaveCount(0);
     await page.context().close();
   });
 

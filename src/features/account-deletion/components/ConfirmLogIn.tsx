@@ -7,7 +7,7 @@
  * the account has one. A log-in from the last few minutes is what lets "Delete account" work
  * (request_account_deletion() checks it again), so nobody can delete an account on a device left
  * signed in.
- * Who shows it: DeleteAccountConfirm, while the last log-in is too old. What it calls:
+ * Who shows it: DeleteAccountDialog, while the last log-in is too old. What it calls:
  * useLoginMethods (features/account) and useConfirmLogIn.
  */
 import { useState, type FormEvent } from 'react';

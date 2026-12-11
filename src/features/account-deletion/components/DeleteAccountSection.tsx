@@ -1,97 +1,111 @@
 /**
- * DeleteAccountSection: "Delete account" in Settings (story S1-E13-03; board Settings 6.3, the
- * Delete account tab, drawn here as a panel on the one Settings page like the others; GDPR
- * art. 17; Apple guideline 5.1.1(v)).
+ * DeleteAccountSection: "Delete account" in Settings › Account (story S1-E13-03; board
+ * J16-SettingsDelete, NEWLOOK-12b; GDPR art. 17; Apple guideline 5.1.1(v)).
  *
- * Top to bottom as on the board: the heading, that the account closes at once and is deleted for
- * good 14 days later, that stories go with it, "download the data first", "Delete account",
- * and the line that the website has a deletion page too (/delete-account). "Delete account"
- * opens the confirmation (DeleteAccountConfirm). The section has id "delete-account", so
- * /delete-account and a provider's return after "Log in again" open it.
- * Who shows it: SettingsPage. What it calls: useMyAccountDeletion.
+ * Top to bottom as on the board: the heading and its line (the account closes at once and is
+ * deleted for good 14 days later; logging in before then cancels it), then three rows with a
+ * hairline above each: "Download stories first" (DownloadStoriesFirst, only for a writer with
+ * stories), "Delete the account" with "Delete account", which opens the dialog
+ * (DeleteAccountDialog, board J17), and "What stays". The section has id "delete-account", so
+ * /delete-account opens it; a provider's return after "Log in again" adds ?delete=confirm, which
+ * opens the dialog straight away (socialReturn.ts).
+ * Who shows it: SettingsGroupPanel. What it calls: useMyAccountDeletion, SettingsBox, SettingsRow.
  */
 import { useState } from 'react';
 
+import { ActionIcon } from '@/components/icons/ActionIcon';
 import { Button } from '@/components/ui/Button';
 import { Notice } from '@/components/ui/Notice';
-import { brand } from '@/config/brand';
+import { SettingsBox } from '@/components/ui/SettingsBox';
+import { DownloadStoriesFirst } from '@/features/data-export/components/DownloadStoriesFirst';
+import { SettingsRow } from '@/features/writing/components/SettingsRow';
 
 import { useMyAccountDeletion } from '../hooks/useAccountDeletion';
 import { useAccountDeletionTranslation } from '../registerAccountDeletionTranslations';
 
-import { DeleteAccountConfirm } from './DeleteAccountConfirm';
+import { DeleteAccountDialog } from './DeleteAccountDialog';
 
-/** "You might want to download your data first", with the link to that panel. */
-function DownloadFirstLine() {
-  const { t } = useAccountDeletionTranslation();
-  return (
-    <p className="m-0 text-ink-muted">
-      {t('settings.downloadFirstBefore')}{' '}
-      <a href="#download-my-data" className="text-link underline">
-        {t('settings.downloadFirstLink')}
-      </a>
-      {t('settings.downloadFirstAfter')}
-    </p>
-  );
+/** The search part a provider's return carries when the person was confirming a deletion. */
+export const confirmDeleteSearch = 'delete=confirm';
+
+/**
+ * Says whether the page was opened by a provider's return from "Log in again", and takes the
+ * mark off the address so a reload doesn't open the dialog again.
+ *
+ * @returns true when the dialog should open straight away
+ */
+function cameBackToConfirm(): boolean {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('delete') !== 'confirm') return false;
+  params.delete('delete');
+  const search = params.toString();
+  const address = `${window.location.pathname}${search === '' ? '' : `?${search}`}${window.location.hash}`;
+  window.history.replaceState(window.history.state, '', address);
+  return true;
 }
 
-/** The panel's body: the first panel, then the confirmation once "Delete account" is pressed. */
-function SectionBody() {
+/** What the rows need. */
+interface SectionRowsProps {
+  /** "Delete account": opens the dialog. */
+  onDelete: () => void;
+}
+
+/** The three rows, once the account's state is known and it is open. */
+function SectionRows({ onDelete }: SectionRowsProps) {
   const { t } = useAccountDeletionTranslation();
   const deletion = useMyAccountDeletion();
-  // Opened straight away when the person comes back from logging in again with a provider.
-  const [isConfirming, setIsConfirming] = useState(
-    () => window.location.hash === '#delete-account',
-  );
   if (deletion.isError) return <Notice tone="error">{t('settings.loadFailed')}</Notice>;
   // A closing account sees the closing page instead of Settings (AccountClosingGate).
   if (deletion.data === undefined || deletion.data.state !== 'open') return null;
-  const { deletionDays, signedInRecently } = deletion.data;
   return (
     <>
-      <p className="m-0 text-ink-muted">{t('settings.intro', { count: deletionDays })}</p>
-      <p className="m-0 text-ink-muted">{t('settings.storiesLine')}</p>
-      <DownloadFirstLine />
-      {isConfirming ? (
-        <DeleteAccountConfirm
-          deletionDays={deletionDays}
-          signedInRecently={signedInRecently}
-          onKeep={() => setIsConfirming(false)}
-        />
-      ) : (
-        <Button variant="destructive" className="w-fit" onClick={() => setIsConfirming(true)}>
+      <DownloadStoriesFirst />
+      <SettingsRow
+        id="delete-the-account"
+        label={t('settings.deleteLabel')}
+        hint={t('settings.deleteHint')}
+      >
+        <Button variant="destructive" onClick={onDelete}>
+          <ActionIcon name="bin" size={20} />
           {t('settings.start')}
         </Button>
-      )}
-      <p className="m-0 type-body text-ink-muted">
-        {t('settings.webRoute', { address: `${brand.siteDomain}/delete-account` })}
-      </p>
+      </SettingsRow>
+      <SettingsRow id="what-stays" label={t('settings.staysLabel')} hint={t('settings.staysHint')}>
+        {null}
+      </SettingsRow>
     </>
   );
 }
 
 /**
- * Renders the section.
+ * Renders the section and, once "Delete account" is pressed, the dialog.
  *
  * @returns the section
  */
 export function DeleteAccountSection() {
   const { t } = useAccountDeletionTranslation();
+  const deletion = useMyAccountDeletion();
+  const [isDialogOpen, setIsDialogOpen] = useState(cameBackToConfirm);
+  const openState = deletion.data?.state === 'open' ? deletion.data : null;
   return (
-    // Under 1,024 px the phone header's pills cover the top 68 px, so a jump to #delete-account
-    // stops 160 px down: the Legal centre link just above stays clear of them (WCAG 2.5.8).
-    <section
-      id="delete-account"
-      aria-labelledby="settings-delete-account-heading"
-      className="flex scroll-mt-24 flex-col max-lg:scroll-mt-40 gap-4 rounded-card border border-border bg-surface p-6 shadow-card"
-    >
-      <h2
-        id="settings-delete-account-heading"
-        className="m-0 font-heading type-heading font-bold text-ink-heading"
+    <>
+      <SettingsBox
+        id="delete-account"
+        heading={t('settings.heading')}
+        hint={t('settings.intro', { count: openState?.deletionDays ?? 14 })}
       >
-        {t('settings.heading')}
-      </h2>
-      <SectionBody />
-    </section>
+        <SectionRows onDelete={() => setIsDialogOpen(true)} />
+      </SettingsBox>
+      {/* Drawn only while open, so its date and typed name start afresh each time; it sits
+          outside the box so the box's row lines don't reach it. */}
+      {isDialogOpen && openState !== null && (
+        <DeleteAccountDialog
+          isOpen
+          deletionDays={openState.deletionDays}
+          signedInRecently={openState.signedInRecently}
+          onClose={() => setIsDialogOpen(false)}
+        />
+      )}
+    </>
   );
 }

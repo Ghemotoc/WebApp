@@ -1,36 +1,27 @@
 {
   "settings": {
     "heading": "Delete account",
-    "intro_one": "Your account closes straight away. We delete it for good {{count}} day later. You can cancel by logging in before then.",
-    "intro_few": "Your account closes straight away. We delete it for good {{count}} days later. You can cancel by logging in before then.",
-    "intro_other": "Your account closes straight away. We delete it for good {{count}} days later. You can cancel by logging in before then.",
-    "storiesLine": "Your stories and chapters are deleted with your account.",
-    "downloadFirstBefore": "You might want to",
-    "downloadFirstLink": "download the data",
-    "downloadFirstAfter": " first.",
+    "intro_one": "The account closes at once and is deleted for good {{count}} day later. Logging in before then cancels it.",
+    "intro_few": "The account closes at once and is deleted for good {{count}} days later. Logging in before then cancels it.",
+    "intro_other": "The account closes at once and is deleted for good {{count}} days later. Logging in before then cancels it.",
     "start": "Delete account",
-    "webRoute": "No app? You can also delete your account on our website, at {{address}}.",
-    "loadFailed": "We couldn’t check your account. Reload the page to try again."
+    "loadFailed": "We couldn’t check your account. Reload the page to try again.",
+    "deleteLabel": "Delete the account",
+    "deleteHint": "Stories, chapters and comments go with it.",
+    "staysLabel": "What stays",
+    "staysHint": "Forum posts, under “Deleted account” with no profile. Reports and moderation decisions, for as long as the law asks, without the profile."
   },
   "confirm": {
-    "heading": "Delete account?",
-    "body": "Your account closes now and nobody can see your profile. We delete it for good on {{date}}. If you change your mind, log in before then and cancel.",
-    "consequencesLabel": "What happens",
-    "consequences": {
-      "content": "Your stories, chapters, drafts, comments and messages are deleted.",
-      "legalCase": "If something you posted is part of an open legal case, we keep only that until the case ends.",
-      "records": "Reports and moderation decisions about your account are kept for the time our retention schedule sets, without your profile."
-    },
-    "downloadFirst": "Download data first",
+    "heading": "Delete the account?",
+    "body": "The account closes now and is deleted for good on {{date}}. Logging in before then cancels it.",
     "logInAgainLabel": "Log in again to confirm",
     "logInAgainHint": "So nobody else can delete your account on a device you left signed in.",
     "otherWays": "Log in again with",
     "passwordLabel": "Or the password",
     "passwordButton": "Log in",
     "passkey": "Use a passkey",
-    "confirmed": "You logged in again. You can delete your account now.",
-    "keep": "Keep account",
-    "delete": "Delete account",
+    "confirmed": "Logged in again.",
+    "keep": "Keep the account",
     "failures": {
       "wrongPassword": "That password isn’t right. Try again.",
       "cancelled": "The passkey prompt was closed. Try again when you’re ready.",
@@ -38,7 +29,15 @@
       "signInAgain": "That log-in was a while ago. Log in again to confirm.",
       "staffAccount": "This is a staff account. Ask an owner to remove your staff role first.",
       "deleteFailed": "We couldn’t delete the account. Try again in a minute."
-    }
+    },
+    "forumPosts": "Forum posts stay under “Deleted account” with no profile.",
+    "typeLabel": "Type {{handle}} to confirm",
+    "typeMissing": "Type {{handle}} to confirm first.",
+    "typeWrong": "That isn’t {{handle}}. Type the username exactly.",
+    "close": "Close",
+    "delete_one": "Delete in {{count}} day",
+    "delete_few": "Delete in {{count}} days",
+    "delete_other": "Delete in {{count}} days"
   },
   "closing": {
     "heading": "Account closing",
@@ -58,8 +57,8 @@
     "stepsLabel": "How",
     "steps": {
       "logIn": "Log in.",
-      "open": "Open Settings › Delete account.",
-      "confirm": "Log in again to confirm, then choose Delete account."
+      "open": "Open Settings › Account › Delete account.",
+      "confirm": "Choose Delete account, type the username to confirm, then choose Delete in 14 days."
     },
     "after_one": "Your account closes straight away and we delete it for good {{count}} day later. Until then, you can log in and cancel.",
     "after_few": "Your account closes straight away and we delete it for good {{count}} days later. Until then, you can log in and cancel.",

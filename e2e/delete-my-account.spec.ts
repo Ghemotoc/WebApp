@@ -3,8 +3,10 @@
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first).
  * What it proves:
- * - criterion 1: in Settings, "Delete account" asks to log in again when the last log-in is
- *   old; after logging in again with the password the account closes at once (the closing page
+ * - criterion 1: in Settings, "Delete account" opens "Delete the account?" (board J17), which
+ *   asks to log in again when the last log-in is old; after logging in again with the password,
+ *   pressing delete before the username is typed says what is missing and deletes nothing, and
+ *   with the username typed the account closes at once (the closing page
  *   on every page, the profile marked deleted) and "Keep account" brings it back;
  * - criterion 5: /delete-account explains how to delete an account on the website, and opens
  *   Settings › Delete account when signed in;
@@ -64,23 +66,35 @@ test.describe('Delete account', () => {
     await context.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
     const page = await context.newPage();
     await page.goto('/settings#delete-account');
-    const panel = page.locator('#delete-account');
-    await expect(panel.getByRole('heading', { name: 'Delete account?' })).toBeVisible();
-    await expect(panel.getByText('Log in again to confirm')).toBeVisible();
-    await expect(panel.getByRole('button', { name: 'Delete account' })).toHaveCount(0);
+    await page
+      .locator('#delete-account')
+      .getByRole('button', { name: 'Delete account', exact: true })
+      .click();
+    const dialog = page.getByRole('alertdialog', { name: 'Delete the account?' });
+    await expect(dialog.getByText('Log in again to confirm')).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Delete in 14 days' })).toHaveCount(0);
     // Step 2: logging in again with the password lets the person delete (criterion 1).
     setFreshMinutes(10);
-    await panel.getByLabel('Or the password').fill(personaPassword);
-    await panel.getByRole('button', { name: 'Log in', exact: true }).click();
-    await expect(panel.getByText('You logged in again.')).toBeVisible();
-    await panel.getByRole('button', { name: 'Delete account' }).click();
-    // Step 3: the account closes at once, and the closing page is on every page.
+    await dialog.getByLabel('Or the password').fill(personaPassword);
+    await dialog.getByRole('button', { name: 'Log in', exact: true }).click();
+    await expect(dialog.getByText('Logged in again.')).toBeVisible();
+    const usernameField = dialog.getByRole('textbox', { name: 'Type failed_check to confirm' });
+    await expect(usernameField).toBeVisible();
+    // Step 3: pressed before the username is typed, it says what is missing and deletes nothing
+    // (NEWLOOK-12b, board J17).
+    await dialog.getByRole('button', { name: 'Delete in 14 days' }).click();
+    await expect(dialog.getByText('Type failed_check to confirm first.')).toBeVisible();
+    await expect(usernameField).toBeFocused();
+    expect(runSql(`select account_state('${leaverId}')::text;`).trim()).not.toBe('deleted');
+    await usernameField.fill('failed_check');
+    await dialog.getByRole('button', { name: 'Delete in 14 days' }).click();
+    // Step 4: the account closes at once, and the closing page is on every page.
     await expect(page.getByRole('heading', { name: 'Account closing' })).toBeVisible();
     await expect(page.getByText(/We delete it for good on \d+ \w+ \d{4}/)).toBeVisible();
     expect(runSql(`select account_state('${leaverId}')::text;`).trim()).toBe('deleted');
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Account closing' })).toBeVisible();
-    // Step 4: "Keep account" brings everything back.
+    // Step 5: "Keep account" brings everything back.
     await page.getByRole('button', { name: 'Keep account' }).click();
     await expect(page.getByRole('heading', { name: 'Account closing' })).toHaveCount(0);
     expect(
@@ -118,8 +132,14 @@ test.describe('Delete account', () => {
       // The account's own language wins (S1-E1-04), so it is set to the view's.
       runSql(`update public.profiles set locale = '${view.language}' where id = '${leaverId}';`);
       await useSessionInBrowser(page.context(), (await signInPersona('failed_check')).session);
-      await checkScreen(page, view);
-      await expect(page.locator('#delete-account')).toBeVisible();
+      // The dialog (board J17) is what is checked, opened from the section's button.
+      await checkScreen(page, view, async (settingsPage) => {
+        await settingsPage
+          .locator('#delete-account')
+          .getByRole('button', { name: /^(Delete account|Șterge contul)$/ })
+          .click();
+        await expect(settingsPage.getByRole('alertdialog')).toBeVisible();
+      });
     });
   }
 
