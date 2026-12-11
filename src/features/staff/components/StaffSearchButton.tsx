@@ -86,7 +86,6 @@ export function StaffSearchButton({ pages }: StaffSearchButtonProps) {
         type="button"
         onClick={open}
         aria-keyshortcuts="Control+K Meta+K"
-        aria-label={`${t('search.field')} (${t('search.shortcut')})`}
         className="flex h-11 min-w-0 flex-[1_1_240px] items-center gap-3 rounded-field border border-(--control-border) bg-(--field) pr-2 pl-3 text-left type-body text-ink-muted lg:ml-6 lg:max-w-120"
       >
         <SearchIcon />
