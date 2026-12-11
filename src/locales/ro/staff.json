@@ -1815,6 +1815,7 @@
     "safety": "Siguranță",
     "people": "Oameni",
     "content": "Conținut",
+    "community": "Comunitate",
     "website": "Site",
     "system": "Sistem"
   },
@@ -1970,6 +1971,7 @@
   },
   "search": {
     "button": "Caută orice",
+    "field": "Caută o pagină, un cont, un caz sau o poveste",
     "shortcut": "Ctrl K",
     "title": "Caută orice",
     "label": "Caută în evidențele echipei",

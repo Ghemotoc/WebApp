@@ -108,8 +108,9 @@ export function StaffLayout() {
 
   // Step 5: staff get the bar, the side menu with their own areas, the page and the footer.
   const menuItems = pagesForAreas(access.areas.map((area) => area.area));
-  // data-area="staff" swaps in the staff colours (tokens.css): the member Lilac mist by day, pure
-  // black and grey at night (S1-E11-40); bg-paper paints them over the member background.
+  // data-area="staff" swaps in the staff colours (tokens.css): the new look by day and at night,
+  // pinned whatever look the member picked (NEWLOOK-14); bg-paper paints them over the member
+  // background.
   return (
     <div data-area="staff" className="flex min-h-dvh flex-col bg-paper text-ink">
       <a
@@ -126,14 +127,15 @@ export function StaffLayout() {
         roleLabel={roleLabel(access.roles, tStaff)}
         // No language menu up here: the staff footer has it (Robert, 9 Nov 2026, bundle FIX-3).
         onSignOut={() => void signOutAndLeave(navigate)}
-        // Find anything, Ctrl K or Cmd K (S1-E11-43).
-        endSlot={<StaffSearchButton pages={menuItems} />}
+        // Find anything, Ctrl K or Cmd K (S1-E11-43), right after the Staff tag (board S01).
+        startSlot={<StaffSearchButton pages={menuItems} />}
       />
       <SafetyContactWarningBanner
         canSee={access.areas.some((area) => area.area === 'safety_contacts')}
       />
       {/* The side menu beside the page from 1024 px; above it, behind "Menu", on smaller screens. */}
-      <div className="mx-auto flex w-full max-w-[1408px] flex-1 flex-col lg:flex-row">
+      {/* Full width (board S01): the lilac menu column runs from the bar to the footer. */}
+      <div className="flex w-full flex-1 flex-col lg:flex-row">
         <StaffSideMenu pages={menuItems} />
         <main id="main" tabIndex={-1} className="min-w-0 flex-1 focus:outline-none">
           {/* "Pin to menu" above a page that has a place in the menu (S1-E11-42). */}

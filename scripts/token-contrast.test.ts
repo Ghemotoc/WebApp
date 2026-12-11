@@ -240,8 +240,9 @@ describe('design token contrast', () => {
     expect(themes.night.get('chip-on')).toBe('#7b3a91');
     expect(themes.light.get('quiet-pressed-bg')).toBe('#2a0e33');
     expect(themes.light.get('chip-on')).toBe('#2a0e33');
-    // Staff keep their own set until the staff bundle (NEWLOOK-14).
-    expect(themes.staffLight.get('body')).toBe('#4a3e60');
+    // The staff area takes the same muted text since NEWLOOK-14.
+    expect(themes.staffLight.get('body')).toBe('#5f5266');
+    expect(themes.staffNight.get('quiet-pressed-bg')).toBe('#7b3a91');
   });
 
   it('draws eyebrows in the heading colour by day and white at night, never gold (one colour set for text, Robert, 23 Nov 2026)', () => {
@@ -293,27 +294,23 @@ describe('design token contrast', () => {
     }
   });
 
-  it('draws staff at night in pure black and grey, with amber kept for warnings (staff night, Robert, 22 Nov 2026)', () => {
+  it('draws staff at night in the new look night, with amber kept for warnings (NEWLOOK-14, boards S01 to S11)', () => {
     const staffNight = themes.staffNight;
-    // Black page, grey cards and a near-white main button with dark text: no cobalt.
-    expect(staffNight.get('paper')).toBe('#000000');
-    expect(staffNight.get('surface')).toBe('#161616');
-    expect(staffNight.get('plum-to')).toBe('#f5f5f5');
-    expect(staffNight.get('on-plum')).toBe('#111113');
-    // Amber #FFC98A is the only hue: warnings, errors and destructive actions.
-    expect(staffNight.get('warning-text')).toBe('#ffc98a');
-    expect(staffNight.get('error-text')).toBe('#ffc98a');
+    // The #0E0E10 page, #141416 bar and menu, #18181B boxes and the raspberry main button.
+    expect(staffNight.get('paper')).toBe('#0e0e10');
+    expect(staffNight.get('surface')).toBe('#18181b');
+    expect(staffNight.get('nav-glass')).toBe('#141416');
+    expect(staffNight.get('plum-to')).toBe('#ba1650');
+    expect(staffNight.get('on-plum')).toBe('#ffffff');
+    // Violet marks the open page and a selected control; the Staff strip takes it too.
+    expect(staffNight.get('staff-strip')).toBe('#7b3a91');
+    // Amber #FFC98A on #2A2118 is the warning and the destructive colour (staff canvas).
+    expect(staffNight.get('staff-warn')).toBe('#ffc98a');
+    expect(staffNight.get('staff-warn-bg')).toBe('#2a2118');
     expect(staffNight.get('destructive')).toBe('#ffc98a');
-    // Every other colour the staff night block sets is a grey: its red, green and blue are within
-    // 8 of each other (#111113 and #8E8E94 are the cool greys the member night uses too).
-    const hues = [...staffNightTokens.values()]
-      .filter((value) => /^#[0-9a-f]{6}$/i.test(value))
-      .filter((value) => value.toLowerCase() !== '#ffc98a')
-      .filter((value) => {
-        const channels = [1, 3, 5].map((start) => parseInt(value.slice(start, start + 2), 16));
-        return Math.max(...channels) - Math.min(...channels) > 8;
-      });
-    expect(hues).toEqual([]);
+    expect(contrastRatio('#ffc98a', '#2a2118')).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio('#ffc98a', staffNight.get('paper') ?? '')).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio('#ffc98a', staffNight.get('surface') ?? '')).toBeGreaterThanOrEqual(4.5);
   });
 
   it("draws the thread in each look's own accent by day and white at night (CALM-1; NEWLOOK-1a)", () => {
@@ -384,19 +381,29 @@ describe('design token contrast', () => {
     }
   });
 
-  it('draws the staff area by day in the member colours, with the plum Staff strip (S1-E11-40)', () => {
-    // Staff redesign, approved by Robert 27 Nov 2026, 18:36 UTC (staff canvas v12).
+  it('draws the staff area by day in the new look, with the Revolver Staff strip (NEWLOOK-14)', () => {
+    // Boards S01 to S11: the member colours, with the matte lilac bar and side menu.
     expect(themes.staffLight.get('paper')).toBe('#ffffff');
     expect(themes.staffLight.get('surface-box')).toBe('#f4f0ec');
     expect(themes.staffLight.get('line-box')).toBe('#e4dcd3');
-    expect(themes.staffLight.get('plum-to')).toBe('#48125d');
-    expect(themes.staffLight.get('staff-strip')).toBe('#48125d');
+    expect(themes.staffLight.get('plum-to')).toBe('#ba1650');
+    expect(themes.staffLight.get('nav-glass')).toBe('#f6f2fa');
+    expect(themes.staffLight.get('staff-strip')).toBe('#2a0e33');
+    expect(themes.staffLight.get('staff-pick')).toBe('#f6f2fa');
+    // The warning red on its pale fill and on the page (an open removal order, a near deadline).
+    for (const background of ['#fbeaec', '#ffffff', '#f6f2fa', '#f4f0ec']) {
+      expect(
+        contrastRatio(themes.staffLight.get('staff-warn') ?? '', background),
+      ).toBeGreaterThanOrEqual(4.5);
+    }
   });
 
-  it('keeps purple out of the staff area at night', () => {
-    const staffNightColours = [...themes.staffNight.values()];
-    expect(staffNightColours).not.toContain('#672786');
-    expect(staffNightColours).not.toContain('#48125d');
+  it('keeps the old staff plum out of the staff area', () => {
+    for (const colours of [themes.staffLight, themes.staffNight]) {
+      for (const token of ['plum-to', 'primary', 'chip-on', 'staff-strip', 'focus-ring', 'link']) {
+        expect({ token, value: colours.get(token) }).not.toEqual({ token, value: '#48125d' });
+      }
+    }
   });
 
   it('never uses gold as small text on light backgrounds (it reaches only about 1.6:1 on paper)', () => {

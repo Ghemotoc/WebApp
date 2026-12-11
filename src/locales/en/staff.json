@@ -1815,6 +1815,7 @@
     "safety": "Safety",
     "people": "People",
     "content": "Content",
+    "community": "Community",
     "website": "Website",
     "system": "System"
   },
@@ -1970,6 +1971,7 @@
   },
   "search": {
     "button": "Find anything",
+    "field": "Find a page, account, case or story",
     "shortcut": "Ctrl K",
     "title": "Find anything",
     "label": "Search staff records",

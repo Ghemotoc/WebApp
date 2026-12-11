@@ -70,7 +70,7 @@ test.describe('Find anything (S1-E11-43)', () => {
   }) => {
     const page = await openAs(browser, 'owner', '/staff/audit-log');
     // Step 1: the top bar's button opens it with the focus in the field.
-    const button = page.getByRole('button', { name: /^Find anything/ });
+    const button = page.getByRole('button', { name: /^Find a page, account, case or story/ });
     await button.click();
     await expect(searchDialog(page)).toBeVisible();
     await expect(page.getByRole('searchbox', { name: 'Search staff records' })).toBeFocused();
