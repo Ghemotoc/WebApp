@@ -62,7 +62,7 @@ test.describe('Together and spaces (BOOKS-7)', () => {
     await expect(
       more.getByRole('button', { name: 'Ask to join Fantasy writers’ circle' }),
     ).toBeVisible();
-    await more.getByLabel('Sort spaces').selectOption({ label: 'Most members' });
+    await more.getByRole('radio', { name: 'Most members' }).check();
     await expect(
       more.getByText('Spaces for members 16 and over, the most members first'),
     ).toBeVisible();

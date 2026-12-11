@@ -118,7 +118,11 @@ function TogetherTab({ term, list }: { term: string; list: ReturnType<typeof use
       emptyText={list.results.length === 0 ? t('tabs.noneTogether', { term }) : null}
     >
       {list.results.map((result) => (
-        <ForumSearchResultRow key={`${result.threadNumber}-${result.postNumber}`} result={result} />
+        <ForumSearchResultRow
+          key={`${result.threadNumber}-${result.postNumber}`}
+          result={result}
+          term={term}
+        />
       ))}
     </MoreRows>
   );

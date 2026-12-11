@@ -183,9 +183,11 @@ test.describe('space banners and join notifications (FORUMS-2c)', () => {
       'teacher',
       '/forums/search?q=maps&forum=space-banner-club-e2e',
     );
-    const filter = page.getByLabel('Forum', { exact: true });
-    await expect(filter).toHaveValue('space-banner-club-e2e');
-    await expect(filter.locator('option', { hasText: `Space: ${spaceName}` })).toHaveCount(1);
+    // Board F02 (NEWLOOK-9b): the forums are radios in "Narrow it down", the space picked.
+    const filters = page.getByRole('region', { name: 'Narrow it down' });
+    const spaceChoice = filters.getByRole('radio', { name: `Space: ${spaceName}` });
+    await expect(spaceChoice).toHaveCount(1);
+    await expect(spaceChoice).toBeChecked();
     await page.context().close();
   });
 

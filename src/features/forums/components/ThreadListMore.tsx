@@ -32,7 +32,7 @@ export function ThreadListMore({
 }: ThreadListMoreProps) {
   const { t } = useForumsTranslation();
   return (
-    <div className="flex flex-wrap items-center gap-3 border-t border-border px-4 py-4 md:px-6">
+    <div className="flex flex-wrap items-center gap-4">
       {hasMore && (
         <Button variant="secondary" onClick={onShowMore} disabled={isLoadingMore}>
           {t('list.showMore')}

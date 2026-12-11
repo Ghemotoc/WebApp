@@ -121,6 +121,8 @@ export interface ForumThreadHeader {
   viewCount: number;
   /** A class assignment's due moment (ISO), or null (MUST-1d; a moment since CALM-7d). */
   dueAt: string | null;
+  /** The first post new to the reader when the page loaded (board F05), or null. */
+  firstUnreadPost: number | null;
   /** Pinned to the top of its forum by a moderator (S1-E8-05). */
   isSticky: boolean;
   /** Null while open; when and why the moderation team locked it (S1-E8-05). */
@@ -193,6 +195,8 @@ export interface ForumThreadSummary {
   isUnread: boolean | null;
   /** The first post new to the reader, where the list opens it; null when none is. */
   firstUnreadPost: number | null;
+  /** How many posts are new to the reader (board F03's "3 new"); 0 when none, null for a visitor. */
+  newCount: number | null;
   /** Pinned to the top of its forum (S1-E8-05). */
   isSticky: boolean;
   /** Locked: readable, no replies (S1-E8-05). */
@@ -385,6 +389,7 @@ function headerFrom(row: JsonObject): ForumThreadHeader {
     lastPostAt: String(row['last_post_at']),
     viewCount: Number(row['view_count'] ?? 0),
     dueAt: typeof row['due_at'] === 'string' ? row['due_at'] : null,
+    firstUnreadPost: typeof row['first_unread_post'] === 'number' ? row['first_unread_post'] : null,
     isSticky: row['is_sticky'] === true,
     lock: lockFrom(row['lock']),
     canReply: row['can_reply'] === true,
@@ -460,6 +465,7 @@ function summaryFrom(row: JsonObject): ForumThreadSummary {
     lastPoster: personFrom(row['last_poster']),
     isUnread: typeof row['is_unread'] === 'boolean' ? row['is_unread'] : null,
     firstUnreadPost: typeof row['first_unread_post'] === 'number' ? row['first_unread_post'] : null,
+    newCount: typeof row['new_count'] === 'number' ? row['new_count'] : null,
     isSticky: row['is_sticky'] === true,
     isLocked: row['is_locked'] === true,
     isAnswered: row['is_answered'] === true,

@@ -75,7 +75,8 @@ test.describe('forum threads and posts (FORUMS-1b, S1-E8-02)', () => {
 
   test('a member starts a thread and lands on it as post #1', async ({ browser }) => {
     const page = await openAs(browser, 'adult_writer', '/forums/first-chapters');
-    await page.getByRole('link', { name: 'Start a thread' }).click();
+    // Board F03 (NEWLOOK-9b): the forum page starts a thread from its header button.
+    await page.getByRole('link', { name: 'New thread', exact: true }).click();
     await expect(page).toHaveURL(/\/forums\/first-chapters\/new$/);
     await page.getByLabel('Title').fill(threadTitle);
     await page

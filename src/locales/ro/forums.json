@@ -3,7 +3,7 @@
   "eyebrow_few": "{{count, number}} discuții",
   "eyebrow_other": "{{count, number}} de discuții",
   "title": "Împreună",
-  "intro": "Pune întrebări despre scris, fă schimb de păreri și cunoaște alți scriitori. Oricine poate citi forumurile. Ca să scrii, ai nevoie de un cont.",
+  "intro": "Pune întrebări despre scris, fă schimb de păreri și cunoaște alți scriitori. Oricine poate citi forumurile. Ca să postezi, ai nevoie de un cont.",
   "loadFailed": "Nu am putut încărca forumurile. Verifică-ți conexiunea și încearcă din nou.",
   "empty": "Încă nu există forumuri.",
   "forumCount_one": "{{count}} forum",
@@ -24,8 +24,8 @@
   "rules": {
     "title": "Regulile forumului, pe scurt",
     "first": "Comentează textul, nu persoana care l-a scris.",
-    "second": "Nu trimite mesaje celor care ți-au cerut să nu le scrii.",
-    "third": "Fiecare mesaj are un buton de raportare. Un om citește fiecare raport.",
+    "second": "Nu trimite mesaje celor care au cerut să nu primească mesaje.",
+    "third": "Fiecare mesaj are Raportează. Un om citește fiecare raport.",
     "guidelines": "Citește regulile comunității"
   },
   "forum": {
@@ -33,16 +33,15 @@
     "inside": "Subforumuri",
     "noThreads": "Încă nu sunt discuții aici.",
     "notFound": "Nu există niciun forum la această adresă.",
-    "back": "Înapoi la forumuri"
+    "back": "Înapoi la forumuri",
+    "beforePosting": "Înainte să postezi aici"
   },
   "list": {
     "heading": "Discuții",
     "start": "Începe o discuție",
-    "startedBy": "Începută de {{name}}",
     "replies_one": "{{count, number}} răspuns",
     "replies_few": "{{count, number}} răspunsuri",
     "replies_other": "{{count, number}} de răspunsuri",
-    "lastReply": "Ultimul mesaj {{time}}, de {{name}}",
     "showMore": "Arată mai multe discuții",
     "loadFailed": "Nu am putut încărca discuțiile. Verifică-ți conexiunea și încearcă din nou.",
     "logInToStart": "Intră ca să începi o discuție",
@@ -53,19 +52,25 @@
     "sortLabel": "Ordinea firelor",
     "sort": {
       "latest": "Activitate recentă",
-      "newest": "Cele mai noi",
+      "newest": "Cele mai noi fire",
       "replies": "Cele mai multe răspunsuri"
     },
     "shownOf_one": "{{shown, number}} din {{count, number}} fir",
     "shownOf_few": "{{shown, number}} din {{count, number}} fire",
-    "shownOf_other": "{{shown, number}} din {{count, number}} de fire"
+    "shownOf_other": "{{shown, number}} din {{count, number}} de fire",
+    "by": "de {{name}}",
+    "lastReplyAgo": "ultimul răspuns {{time}}",
+    "readOnly": "doar de citit",
+    "newCount_one": "{{count, number}} nouă",
+    "newCount_few": "{{count, number}} noi",
+    "newCount_other": "{{count, number}} de noi"
   },
   "person": {
     "deleted": "Cont șters",
     "starter": "A început discuția"
   },
   "thread": {
-    "startedBy": "Începută de <author>{{name}}</author> pe {{date}}",
+    "startedBy": "Începută de <author>{{name}}</author> · {{date}}",
     "replies_one": "{{count, number}} răspuns",
     "replies_few": "{{count, number}} răspunsuri",
     "replies_other": "{{count, number}} de răspunsuri",
@@ -85,7 +90,7 @@
     },
     "help": {
       "title": "Ceva nu e în regulă?",
-      "text": "Apasă Raportează la orice mesaj. Un om din echipa noastră citește fiecare raport și îți spune ce am hotărât."
+      "text": "Apasă Raportează la orice mesaj. Un om din echipă citește fiecare raport și spune ce s-a hotărât."
     },
     "reportLabel": "discuția „{{title}}”",
     "follow": {
@@ -95,7 +100,13 @@
       "hintOn": "Primești o notificare când răspunde cineva.",
       "failed": "Nu a mers. Încearcă din nou."
     },
-    "due": "Termen: {{day}}"
+    "due": "Termen: {{day}}",
+    "views_one": "{{count, number}} vizualizare",
+    "views_few": "{{count, number}} vizualizări",
+    "views_other": "{{count, number}} de vizualizări",
+    "crumb": "Discuție",
+    "firstNew": "Prima postare nouă",
+    "newSince": "Nou de la ultima vizită"
   },
   "post": {
     "label": "Mesajul {{number}}, de {{name}}",
@@ -188,7 +199,8 @@
       "body": "Titlul și postarea rămân pe acest dispozitiv până le postezi.",
       "keep": "Scrie mai departe",
       "leave": "Pleacă"
-    }
+    },
+    "draftNote": "Ciorna rămâne pe acest dispozitiv până la postare."
   },
   "failures": {
     "signed_out": "Intră mai întâi în cont.",
@@ -234,10 +246,11 @@
     "markAll": "Marchează tot ca citit",
     "mark": "Marchează ca citit",
     "markLabel": "Marchează ca citit: {{name}}",
-    "markFailed": "Nu am putut marca drept citit. Încearcă din nou."
+    "markFailed": "Nu am putut marca drept citit. Încearcă din nou.",
+    "newPosts": "Postări noi"
   },
   "newForYou": {
-    "eyebrow": "De la ultima vizită",
+    "eyebrow": "de la ultima vizită",
     "heading": "Noutăți pentru tine",
     "note": "Fiecare link se deschide la prima postare pe care n-ai citit-o.",
     "count_one": "{{count}} nouă",
@@ -294,12 +307,12 @@
     "label": "Caută în discuții și mesaje",
     "submit": "Caută",
     "forum": "Forum",
-    "allForums": "Toate forumurile",
+    "allForums": "Orice forum",
     "author": "Autor",
     "authorPlaceholder": "Nume de utilizator",
     "title": "Caută în forumuri",
     "tooShort": "Scrie cel puțin 2 litere ca să cauți.",
-    "none": "Nu am găsit nimic pentru „{{term}}”. Încearcă alt cuvânt sau caută în toate forumurile.",
+    "none": "Nimic nu se potrivește cu „{{term}}”. Încearcă mai puține cuvinte sau Orice forum.",
     "loadFailed": "Nu am putut căuta în forumuri. Verifică-ți conexiunea și încearcă din nou.",
     "showMore": "Arată mai multe rezultate",
     "kindThread": "Discuție",
@@ -308,18 +321,22 @@
     "sortLabel": "Ordine",
     "sort": {
       "best": "Cele mai potrivite",
-      "newest": "Cele mai noi",
+      "newest": "Cele mai noi întâi",
       "replies": "Cele mai multe răspunsuri"
     },
     "resultsFor_one": "{{count, number}} rezultat pentru „{{term}}”",
     "resultsFor_few": "{{count, number}} rezultate pentru „{{term}}”",
     "resultsFor_other": "{{count, number}} de rezultate pentru „{{term}}”",
     "orderNote": {
-      "best": "Întâi titlurile firelor, apoi postările",
+      "best": "Întâi titlurile firelor, apoi postările. Fiecare deschide firul la postarea aceea.",
       "newest": "Cele mai noi întâi",
       "replies": "Întâi firele cu cele mai multe răspunsuri"
     },
-    "replyTitle": "Re: {{title}}"
+    "replyTitle": "Re: {{title}}",
+    "narrow": "Restrânge căutarea",
+    "shownOf_one": "{{shown, number}} din {{count, number}} rezultat",
+    "shownOf_few": "{{shown, number}} din {{count, number}} rezultate",
+    "shownOf_other": "{{shown, number}} din {{count, number}} de rezultate"
   },
   "space": {
     "spaces": "Spații"
@@ -457,15 +474,29 @@
     "failed": "Nu a mers. Încearcă din nou.",
     "help": {
       "title": "Cum funcționează voturile",
-      "text": "Toată lumea vede voturile pozitive. Voturile negative sunt private. Nu apar niciodată ca scor. Îi ajută doar pe moderatori să găsească postările de verificat."
+      "text": "Toată lumea vede voturile pozitive. Voturile negative sunt private: nu apar niciodată ca scor și îi ajută doar pe moderatori să găsească postările de verificat."
     }
   },
   "beforePost": {
     "title": "Înainte să postezi",
-    "text": "Comentează textul, nu persoana care l-a scris. Păstrează pentru tine adresa, școala și numărul de telefon. Fiecare mesaj are un buton de raportare."
+    "text": "Comentează textul, nu persoana care l-a scris. Păstrează pentru tine adresa, școala și numărul de telefon. Fiecare mesaj are un buton de raportare.",
+    "first": "Comentează textul, nu persoana care l-a scris.",
+    "second": "Păstrează pentru tine adresa de acasă, școala și numărul de telefon.",
+    "third": "Fiecare mesaj are un buton de raportare."
   },
   "header": {
     "newThread": "Fir nou",
-    "getIn": "Intră ca să postezi"
+    "getIn": "Intră în cont ca să postezi"
+  },
+  "prompt": {
+    "eyebrow": "Tema săptămânii",
+    "endsToday": "se încheie azi",
+    "endsIn_one": "se încheie într-o zi",
+    "endsIn_few": "se încheie în {{count}} zile",
+    "endsIn_other": "se încheie în {{count}} de zile",
+    "tried_one": "{{count, number}} scriitor a încercat-o",
+    "tried_few": "{{count, number}} scriitori au încercat-o",
+    "tried_other": "{{count, number}} de scriitori au încercat-o",
+    "talk": "Vorbește despre temă"
   }
 }

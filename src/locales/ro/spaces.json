@@ -714,7 +714,10 @@
     "ask": "Cere să intri",
     "askLabel": "Cere să intri în {{name}}",
     "asked": "Cerere trimisă",
-    "askedLabel": "Ai cerut să intri în {{name}}. Apasă ca să retragi cererea."
+    "askedLabel": "Ai cerut să intri în {{name}}. Apasă ca să retragi cererea.",
+    "shownOf_one": "{{shown, number}} din {{count, number}} spațiu",
+    "shownOf_few": "{{shown, number}} din {{count, number}} spații",
+    "shownOf_other": "{{shown, number}} din {{count, number}} de spații"
   },
   "invite": {
     "title": "Ajuți la conducerea spațiului {{name}}?",
@@ -814,5 +817,15 @@
     "title": "Școala",
     "save": "Salvează școala",
     "saved": "Salvat."
+  },
+  "mini": {
+    "membersOnly": "postează doar membrii",
+    "anyonePosts": "oricine poate posta"
+  },
+  "how": {
+    "title": "Cum funcționează spațiile",
+    "join": "Intră adaugă un membru pe loc. Cere să intri trimite o cerere la care răspunde proprietarul sau un moderator; până atunci butonul arată Cerere trimisă.",
+    "ages": "Spațiile țin grupele de vârstă separat: cei sub 16 ani văd doar spații pentru sub 16 ani, iar adulții văd unul doar dacă proprietarul l-a deschis pentru toți.",
+    "classes": "Spațiile claselor nu apar aici: le văd doar elevii și profesorul, la Te-ai alăturat."
   }
 }
