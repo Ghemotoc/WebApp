@@ -31,7 +31,8 @@
     "only_me": "Only me",
     "people_i_follow": "People I follow",
     "everyone": "Everyone",
-    "hint": "Your library is the stories on your Reading, Saved for later and Finished shelves. When other people can see it, it shows on your profile."
+    "hint": "Your library is the stories on your Reading, Saved for later and Finished shelves. When other people can see it, it shows on your profile.",
+    "publicFrom18": "Everyone is possible from 18."
   },
   "libraryNote": {
     "only_me": {

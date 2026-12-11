@@ -140,6 +140,8 @@ test.describe('epic S1-E13 journeys', () => {
     await expect(section.getByLabel('Show when I’m online')).not.toBeChecked();
     // Step 2: kid_14_ok shows their library to people they follow, saved at once.
     const library = section.getByRole('group', { name: 'Who can see the library' });
+    // Under 18 the shelves are never public (NEWLOOK-12a, board J03): no Everyone choice.
+    await expect(library.getByRole('radio', { name: 'Everyone' })).toHaveCount(0);
     await library.getByRole('radio', { name: 'People I follow' }).check();
     await expect
       .poll(() =>
