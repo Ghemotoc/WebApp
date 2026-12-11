@@ -269,6 +269,8 @@ select results_eq(
        ('safety_contact_gaps', 0::bigint),
        ('safety_contacts', (select count(*) from public.safety_contacts)),
        ('sanctions', 0::bigint),
+       -- Search totals: the owner and admins only (SEARCH-2e).
+       ('search_counts', 0::bigint),
        -- The words stories use, for "Did you mean": staff only (SEARCH-2a).
        ('search_words', 0::bigint),
        ('settings', (select count(*) from public.settings where is_public)),

@@ -3593,3 +3593,12 @@ A story is found by other forms of its words in its own language ("chevaux" find
 - **The page:** `SearchResults` → `useSearchMeaning()` → `fetchSearchMeaning()` → GET `/api/search?q=` (`functions/api/search.ts`), only with the switch on and the Best match sort. The list waits for it at most about 800 ms; the vector goes to `browse_stories()` as `queryMeaning` on the list request. The words are never logged, stored or cached.
 - **Set up by hand (GO-LIVE):** on the Pages project a Workers AI binding named `AI` and the secret `MEANING_WORKER_KEY`; in the Vault `meaning_worker_url` (the site's `/api/embed-stories`) and `meaning_worker_key` (the same key); then the switch, once the Privacy notice line is live.
 - Tests: `495-search-meaning.test.sql`, `server/meaning-search.test.ts`, `src/features/search/api/searchMeaning.test.ts`, `src/features/discovery/api/storyLists.test.ts`.
+
+## Search measures (SEARCH-2e)
+
+How often search finds nothing, so staff can tell whether the smart search helps. Each finished search counts once, by size only (nothing, 1 to 5, 6 or more), with whether a corrected spelling or filters read from the words were used: never the words, never who.
+
+- **The data:** migration `…101027_search_2e_measures.sql`. `search_counts` (one row a Romanian day and size, totals only), `count_search()` (anyone may add one), `admin_search_measures()` (weeks, owner and admins only, like the March numbers) and `purge_old_search_counts()` (pg_cron `purge-old-search-counts`, 3 years, `daily_metrics_keep_years`).
+- **The page:** `SearchResults` → `useMeasureShownSearch()` → `useSearchMeasure()` → `countSearch()` → `count_search()`, once the stories are in, and the `search_performed` analytics event with the same facts. Taking off a filter read from the words sends `search_filter_removed` (its kind only).
+- **Staff:** Metrics → `MetricsOverviewSections` → `SearchNumbersTable` → `useSearchMeasures()` → `admin_search_measures()`: this week's share that found nothing, then eight weeks.
+- Tests: `496-search-measures.test.sql`, `src/features/search/api/searchMeasure.test.ts`, `src/features/staff/api/searchMeasures.test.ts`.
