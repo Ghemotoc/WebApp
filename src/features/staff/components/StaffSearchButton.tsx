@@ -1,8 +1,9 @@
 /**
- * StaffSearchButton: "Find anything" in the staff top bar, and Ctrl K (Cmd K on a Mac) from any
- * staff page (story S1-E11-43, criterion 1).
+ * StaffSearchButton: the find field in the staff top bar ("Find a page, account, case or story",
+ * board S01, NEWLOOK-14), and Ctrl K (Cmd K on a Mac) from any staff page (story S1-E11-43,
+ * criterion 1).
  *
- * Who uses it: StaffLayout, as the staff bar's end slot.
+ * Who uses it: StaffLayout, as the staff bar's start slot, right after the Staff tag.
  * How it works: the button and the key both open StaffSearchDialog; when the dialog closes, the
  * focus goes back to what had it before (the button, or the place the key was pressed).
  * What it calls: StaffSearchDialog; the menu's page names come from staffAreas.ts.
@@ -10,7 +11,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Button } from '@/components/ui/Button';
+import { SearchIcon } from '@/components/icons/SearchIcon';
 
 import type { StaffAreaPage } from '../staffAreas';
 
@@ -79,10 +80,21 @@ export function StaffSearchButton({ pages }: StaffSearchButtonProps) {
   const namedPages = pages.map((page) => ({ href: page.href, label: t(page.labelKey) }));
   return (
     <>
-      <Button variant="secondary" onClick={open} aria-keyshortcuts="Control+K Meta+K">
-        {t('search.button')}
-        <kbd className="ml-2 type-meta text-ink-muted">{t('search.shortcut')}</kbd>
-      </Button>
+      {/* Drawn as the board's find field (S01, NEWLOOK-14): a 480 px field-shaped button with the
+          search icon, the hint and the shortcut key at its end; it narrows on smaller screens. */}
+      <button
+        type="button"
+        onClick={open}
+        aria-keyshortcuts="Control+K Meta+K"
+        aria-label={`${t('search.field')} (${t('search.shortcut')})`}
+        className="flex h-11 min-w-0 flex-[1_1_240px] items-center gap-3 rounded-field border border-(--control-border) bg-(--field) pr-2 pl-3 text-left type-body text-ink-muted lg:ml-6 lg:max-w-120"
+      >
+        <SearchIcon />
+        <span className="min-w-0 flex-1 truncate">{t('search.field')}</span>
+        <kbd className="inline-flex h-6 items-center rounded-cover border border-border bg-paper px-2 type-meta font-semibold whitespace-nowrap text-ink-muted">
+          {t('search.shortcut')}
+        </kbd>
+      </button>
       <StaffSearchDialog isOpen={isOpen} onClose={close} pages={namedPages} />
     </>
   );
