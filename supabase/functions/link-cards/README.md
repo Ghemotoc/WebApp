@@ -1,14 +1,16 @@
 # link-cards
 
-The Edge Function that draws the link preview cards (NEWLOOK-13b; boards P02, P03 and P07;
+The Edge Function that draws the link preview cards (NEWLOOK-13b; boards P02 to P04 and P07;
 Robert, 11 Dec 2026: "Supabase, on each change").
 
 - `index.ts`: Deno wiring only: the drawing library (satori through `npm:@vercel/og`), the fonts,
   the emblem and the secrets.
 - `worker.ts`: what a run does: claim the due cards, draw, check, upload, save, delete unused and
   withdrawn files. Tested by `worker.test.ts` with a fake drawing and a fake fetch.
-- `drawings.ts` and `cards.ts`: what each card holds, as plain trees, so Vitest checks the P07
-  rules without drawing. Tested by `cards.test.ts`.
+- `drawings.ts` (story, classic, writer), `more-drawings.ts` (chapter, public space, thread,
+  private space, class), `card-parts.ts` (the shared pieces) and `cards.ts` (types, colours,
+  words): what each card holds, as plain trees, so Vitest checks the P07 rules without drawing.
+  Tested by `cards.test.ts` and `more-drawings.test.ts`.
 - `fonts/`: Inter 400 and 600, Literata 600 and Funnel Display 700 as WOFF (satori can't read
   WOFF2), from Fontsource, under the SIL Open Font Licence (`fonts/OFL-*.txt`).
 - `brand/`: the emblem, copied from `public/brand`. The product's name comes from the

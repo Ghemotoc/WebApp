@@ -1,0 +1,307 @@
+/**
+ * The pieces every link preview card is built from (boards P02 to P05, kit .lpc and .lp-*): the
+ * frame, a cover, the round icon or face, the words column, chips, the title, two lines of
+ * words and the foot with the brand. Sizes, colours and fonts are the board kit's
+ * (design/boards/newlook/kit/ag.css).
+ *
+ * Who calls it: drawings.ts (story, classic, writer) and more-drawings.ts (chapter, spaces and
+ * threads, the cards that name nothing). What it calls: the shared helpers in cards.ts.
+ */
+import {
+  box,
+  CARD_HEIGHT,
+  CARD_WIDTH,
+  cardColours,
+  cardTitleSize,
+  coverColourFor,
+  coverTitleSize,
+  isLightColour,
+  words,
+  type CardBrand,
+  type CardNode,
+  type StoryCardDetails,
+} from './cards.ts';
+
+/** The cover's width on a story or classic card (the board's .lp-left .cv, 300 px). */
+export const COVER_WIDTH = 300;
+/** The circle on a writer's card (board .lp-av, 240 px). */
+export const FACE_SIZE = 240;
+
+/** The fonts the drawing loads under these names (index.ts). */
+export const READING_FONT = 'Literata';
+export const INTERFACE_FONT = 'Inter';
+export const WORDMARK_FONT = 'Funnel Display';
+
+/**
+ * The card's frame: its colour, padding and the two columns (board .lpc).
+ *
+ * @param background - the card's colour
+ * @param textColour - its words' colour
+ * @param children - the left column and the words
+ * @returns the card
+ */
+export function cardFrame(background: string, textColour: string, children: CardNode[]): CardNode {
+  return box(
+    {
+      width: CARD_WIDTH,
+      height: CARD_HEIGHT,
+      padding: '72px 80px',
+      gap: 64,
+      background,
+      color: textColour,
+      fontFamily: INTERFACE_FONT,
+      alignItems: 'center',
+    },
+    children,
+  );
+}
+
+/** What a cover on a card is drawn from: a story's, or a chapter's story's. */
+export interface CoverInput {
+  title: string;
+  rating: StoryCardDetails['rating'];
+  cover: StoryCardDetails['cover'];
+  /** A classic's author, drawn at the cover's foot; null for a member's story. */
+  classicAuthor: string | null;
+}
+
+/**
+ * A story's cover: its colour (or the plain cover) with the title on the paper label, and the
+ * author's name at the foot for a classic (board .cv, .cv b, .cv .by).
+ *
+ * @param input - the title, rating, cover and a classic's author
+ * @param coverWidth - the cover's width (300 px on a story card, 260 px on a chapter card)
+ * @returns the cover
+ */
+export function coverOf(input: CoverInput, coverWidth: number): CardNode {
+  const colour = coverColourFor(input);
+  const isPlain = colour === null;
+  const label = words(
+    {
+      position: 'absolute',
+      left: coverWidth * 0.096,
+      right: coverWidth * 0.096,
+      top: coverWidth * 1.5 * 0.12,
+      padding: `${coverWidth * 0.05}px ${coverWidth * 0.04}px`,
+      borderRadius: 4,
+      background: isPlain ? cardColours.box : cardColours.label,
+      color: cardColours.ink,
+      fontFamily: READING_FONT,
+      fontWeight: 600,
+      fontSize: coverTitleSize(input.title, coverWidth),
+      lineHeight: 1.25,
+      textAlign: 'center',
+    },
+    input.title,
+  );
+  const parts: CardNode[] = [label];
+  if (input.classicAuthor !== null) parts.push(coverByline(input.classicAuthor, colour, coverWidth));
+  return box(
+    {
+      position: 'relative',
+      width: coverWidth,
+      height: coverWidth * 1.5,
+      flexShrink: 0,
+      borderRadius: 8,
+      background: colour ?? cardColours.white,
+      border: isPlain ? `1px solid ${cardColours.line}` : 'none',
+      boxShadow: '0 18px 40px rgba(42,14,51,0.24)',
+    },
+    parts,
+  );
+}
+
+/**
+ * A story's or classic's details as a cover to draw.
+ *
+ * @param details - the story's details
+ * @returns the cover's input
+ */
+export function storyCover(details: StoryCardDetails): CoverInput {
+  const classicAuthor = details.kind === 'classic' ? details.writer : null;
+  return { title: details.title, rating: details.rating, cover: details.cover, classicAuthor };
+}
+
+/**
+ * The author's name at the foot of a classic's cover, dark on a light colour.
+ *
+ * @param author - the author's name
+ * @param colour - the cover's colour, or null for the plain cover
+ * @param coverWidth - the cover's width
+ * @returns the line
+ */
+function coverByline(author: string, colour: string | null, coverWidth: number): CardNode {
+  const isDark = colour !== null && !isLightColour(colour);
+  return words(
+    {
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      bottom: coverWidth * 1.5 * 0.05,
+      textAlign: 'center',
+      fontWeight: 600,
+      fontSize: Math.round(coverWidth * 0.052),
+      lineHeight: 1.3,
+      color: isDark ? cardColours.white : cardColours.ink,
+    },
+    author,
+  );
+}
+
+/**
+ * The logo and product name at the card's bottom right (board .lp-brand).
+ *
+ * @param brand - the brand
+ * @param onDark - true on the deep plum card, which takes the light logo
+ * @returns the mark
+ */
+export function brandMark(brand: CardBrand, onDark: boolean): CardNode {
+  return box(
+    {
+      alignItems: 'center',
+      gap: 12,
+      marginLeft: 'auto',
+      fontFamily: WORDMARK_FONT,
+      fontWeight: 700,
+      fontSize: 32,
+      lineHeight: '36px',
+    },
+    [
+      { type: 'img', props: { src: onDark ? brand.logoOnDark : brand.logo, width: 36, height: 40 } },
+      brand.name,
+    ],
+  );
+}
+
+/**
+ * The card's foot: one line of facts and the brand (board .lp-foot, .lp-fl).
+ *
+ * @param factsLine - the facts, or an empty text
+ * @param brand - the brand
+ * @param onDark - true on a dark card
+ * @returns the foot
+ */
+export function cardFoot(factsLine: string, brand: CardBrand, onDark: boolean): CardNode {
+  return box({ alignItems: 'center', justifyContent: 'space-between', gap: 24, minHeight: 48 }, [
+    words({ fontWeight: 600, fontSize: 22, lineHeight: '28px' }, factsLine),
+    brandMark(brand, onDark),
+  ]);
+}
+
+/** The card's inner width: 1200 px less 80 px padding each side (board .lpc). */
+export const INNER_WIDTH = CARD_WIDTH - 160;
+/** The gap between the left column and the words (board .lpc, 64 px). */
+export const COLUMN_GAP = 64;
+
+/**
+ * The words column: the top block centred in the room left, the foot at the bottom (board
+ * .lp-txt, .lp-top). Its width is set, not left to flex: satori lets a long line of words push a
+ * column past the card's edge, which cut a blurb and the brand off the first drawings.
+ *
+ * @param top - the top block's parts
+ * @param foot - the foot
+ * @param leftWidth - the left column's width (a cover, a circle), or 0 for a card without one
+ * @returns the column
+ */
+export function wordsColumn(top: CardNode[], foot: CardNode, leftWidth: number): CardNode {
+  const width = leftWidth === 0 ? INNER_WIDTH : INNER_WIDTH - leftWidth - COLUMN_GAP;
+  return box({ flexDirection: 'column', justifyContent: 'space-between', width, flexShrink: 0, height: 486 }, [
+    box({ flexDirection: 'column', gap: 20, width, marginTop: 'auto', marginBottom: 'auto' }, top),
+    foot,
+  ]);
+}
+
+/**
+ * The chips above a story's title: category, genre and status (board .lp-facts).
+ *
+ * @param labels - the chips' words
+ * @returns the row of chips
+ */
+export function factChips(labels: string[]): CardNode {
+  return box(
+    { gap: 12, flexWrap: 'wrap' },
+    labels.map((label) =>
+      box(
+        {
+          height: 48,
+          padding: '0 18px',
+          alignItems: 'center',
+          borderRadius: 12,
+          background: cardColours.white,
+          border: `1px solid ${cardColours.line}`,
+          color: cardColours.ink,
+          fontWeight: 600,
+          fontSize: 20,
+        },
+        label,
+      ),
+    ),
+  );
+}
+
+/**
+ * The big title beside the cover (board .lp-t), sized so the whole title fits.
+ *
+ * @param title - the title
+ * @param colour - its colour
+ * @returns the title
+ */
+export function cardTitle(title: string, colour: string): CardNode {
+  const { fontSize, lineHeight } = cardTitleSize(title);
+  return words(
+    { fontFamily: READING_FONT, fontWeight: 600, fontSize, lineHeight: `${lineHeight}px`, letterSpacing: -0.02 * fontSize, color: colour },
+    title,
+  );
+}
+
+/**
+ * Two lines of a blurb or a writer's line, cut with an ellipsis after the second (board .lp-l).
+ *
+ * @param text - the words
+ * @param colour - their colour
+ * @returns the paragraph
+ */
+export function twoLines(text: string, colour: string): CardNode {
+  return words({ fontSize: 26, lineHeight: '38px', color: colour, lineClamp: 2 }, text);
+}
+
+/**
+ * A line icon in a white circle, the left column of a card with no cover (board .lp-circle):
+ * 240 px round, a 104 px icon drawn in ink with 1.3 px lines on a 24 px grid. The icon is an SVG
+ * picture, so satori draws it as the boards do.
+ *
+ * @param iconShapes - the icon's SVG shapes (paths and circles) on a 24 × 24 grid
+ * @returns the circle
+ */
+export function iconCircle(iconShapes: string): CardNode {
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 24 24" fill="none" ` +
+    `stroke="${cardColours.ink}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">` +
+    `${iconShapes}</svg>`;
+  const source = `data:image/svg+xml;base64,${btoa(svg)}`;
+  return box(
+    {
+      width: FACE_SIZE,
+      height: FACE_SIZE,
+      flexShrink: 0,
+      borderRadius: FACE_SIZE / 2,
+      background: cardColours.white,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    [{ type: 'img', props: { src: source, width: 104, height: 104 } }],
+  );
+}
+
+/**
+ * The small capitals line above a card's title (board .lp-k).
+ *
+ * @param text - the words
+ * @returns the line
+ */
+export function kicker(text: string): CardNode {
+  return words(
+    { fontWeight: 600, fontSize: 20, lineHeight: '24px', letterSpacing: 3.2, textTransform: 'uppercase' },
+    text,
+  );
+}

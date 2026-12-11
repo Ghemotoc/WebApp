@@ -70,7 +70,7 @@ import { fetchLandingPreview, handleLandingLink, parseLandingAddress } from './l
 import { fetchProfileHead, handleProfilePage, parseProfileAddress } from './profile-head.ts';
 import { handleAppPage, parseAppPageAddress } from './app-page-head.ts';
 import { fetchChapterBody } from './chapter-text-html.ts';
-import { fetchSpaceSearchable, handleSpacePage, parseSpaceAddress } from './space-head.ts';
+import { fetchSpaceHead, handleSpacePage, parseSpaceAddress } from './space-head.ts';
 import { fetchLinkPreview, handleSharedLink, parseSharedAddress } from './link-preview.ts';
 import { databaseSitemapHost, handleSitemapFiles, sitemapPageFrom } from './sitemap.ts';
 import {
@@ -200,7 +200,7 @@ function sharedLinkHandler(readIndexHtml: ReadIndexHtml, environment: Record<str
     if (parseSpaceAddress(new URL(request.url).pathname) !== null) {
       return handleSpacePage(request, {
         fetchIndexHtml,
-        isSearchable: (spaceSlug) => fetchSpaceSearchable(settings, spaceSlug),
+        findHead: (spaceSlug, threadNumber) => fetchSpaceHead(settings, spaceSlug, threadNumber),
       });
     }
     // A landing page at /c/<name> has a preview of its own (S1-E11-14; CONTESTS-13a2c).

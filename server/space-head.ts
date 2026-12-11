@@ -12,20 +12,38 @@
  * and in an X-Robots-Tag header, when it isn't. A class, a space for under-16s, an unknown name and
  * a space the database can't answer for all stay out. The forums staff run (/forums/<slug>/...)
  * pass through unchanged: they are open to everyone.
+ * Link previews (NEWLOOK-13b, board P04): the same answer carries the drawn card for the address,
+ * which goes into og:image. A public space's page shows the space's card, its thread the thread's
+ * card; a private space or class shows a card that names nothing (P07), never the space's name.
  * Who calls it: functions/spaces/[[path]].ts and functions/forums/[[path]].ts on Cloudflare
  * Pages, and server/pages-functions-plugin.ts locally.
  * What it calls: the Supabase REST endpoint /rest/v1/rpc/space_search_head with the public anon
  * key, and injectIntoHead() in server/link-preview.ts.
  * Never logged: the request, the visitor or any space's name (CLAUDE.md rule 12).
  */
-import { injectIntoHead, type DatabaseSettings } from './link-preview.ts';
+import {
+  injectIntoHead,
+  linkCardFrom,
+  linkCardTags,
+  type DatabaseSettings,
+  type LinkCard,
+} from './link-preview.ts';
+
+/** What the database says about a space's address: may it be listed, and its drawn card. */
+export interface SpaceHead {
+  indexable: boolean;
+  card: LinkCard | null;
+}
 
 /** What the handler needs from its host (Cloudflare or the local plugin). */
 export interface SpaceHeadHost {
   /** The app's index.html as the host would serve it. */
   fetchIndexHtml: () => Promise<Response>;
-  /** Whether the space with this slug may be listed; throws when the database can't answer. */
-  isSearchable: (spaceSlug: string) => Promise<boolean>;
+  /**
+   * What the database says about a space's page (threadNumber null) or one of its threads;
+   * throws when the database can't answer.
+   */
+  findHead: (spaceSlug: string, threadNumber: number | null) => Promise<SpaceHead>;
 }
 
 /** A space's slug: lower-case letters and digits in words joined by hyphens, as in the database. */
@@ -33,6 +51,9 @@ const spaceSlugPattern = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 /** The addresses under /spaces/ that are not a space (the list itself and "Start a space"). */
 const notASpace = new Set(['', 'new']);
+
+/** A thread's number in its address: digits only, as the router reads them. */
+const threadNumberPattern = /^[1-9][0-9]{0,15}$/;
 
 /**
  * Reads the space a path belongs to.
@@ -57,23 +78,39 @@ export function parseSpaceAddress(pathname: string): string | null {
   return null;
 }
 
+/**
+ * Reads a thread's number from a space forum's thread address (/forums/space-<slug>/<number>).
+ *
+ * @param pathname - the request's path
+ * @returns the number, or null for any other address (the space's page, its forum, "new")
+ */
+export function parseThreadNumber(pathname: string): number | null {
+  const parts = pathname.replace(/\/+$/, '').split('/');
+  if (parts[1] !== 'forums' || parts.length !== 4) return null;
+  const number = parts[3] ?? '';
+  return threadNumberPattern.test(number) ? Number(number) : null;
+}
+
 /** The shape space_search_head() answers with. */
 interface SpaceHeadRow {
   indexable?: boolean;
+  card?: { path: string; alt: string } | null;
 }
 
 /**
- * Asks the database whether a space may be listed.
+ * Asks the database whether a space may be listed, and for the address's drawn card.
  *
  * @param settings - the Supabase address and public anon key
  * @param spaceSlug - the space's slug
- * @returns true only for a fully public space
+ * @param threadNumber - the thread's number, or null for the space's own pages
+ * @returns indexable only for a fully public space, and the card (null while none is drawn)
  * Errors: throws when the database answers with an error or can't be reached.
  */
-export async function fetchSpaceSearchable(
+export async function fetchSpaceHead(
   settings: DatabaseSettings,
   spaceSlug: string,
-): Promise<boolean> {
+  threadNumber: number | null,
+): Promise<SpaceHead> {
   // Step 1: call the public read through Supabase's REST endpoint, as a visitor (the anon key).
   const response = await fetch(`${settings.supabaseUrl}/rest/v1/rpc/space_search_head`, {
     method: 'POST',
@@ -82,17 +119,20 @@ export async function fetchSpaceSearchable(
       Authorization: `Bearer ${settings.anonKey}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ wanted_slug: spaceSlug }),
+    body: JSON.stringify({ wanted_slug: spaceSlug, wanted_thread_number: threadNumber }),
   });
   if (!response.ok) throw new Error(`space_search_head answered ${response.status}`);
-  // Step 2: anything but a clear yes counts as no.
+  // Step 2: anything but a clear yes counts as no; the card is only ever a drawn picture.
   const row = (await response.json()) as SpaceHeadRow | null;
-  return row?.indexable === true;
+  return {
+    indexable: row?.indexable === true,
+    card: linkCardFrom(settings.supabaseUrl, row?.card),
+  };
 }
 
 /**
- * Answers a request for a space's page or thread with the app's page, and noindex when the space
- * may not be listed.
+ * Answers a request for a space's page or thread with the app's page: noindex when the space may
+ * not be listed, and the drawn card's picture tags when there is one.
  *
  * @param request - the incoming GET request
  * @param host - how to read index.html and ask about the space
@@ -102,25 +142,28 @@ export async function fetchSpaceSearchable(
 export async function handleSpacePage(request: Request, host: SpaceHeadHost): Promise<Response> {
   // Step 1: the page itself; a staff forum or any other address goes out as it is.
   const page = await host.fetchIndexHtml();
-  const spaceSlug = parseSpaceAddress(new URL(request.url).pathname);
+  const pathname = new URL(request.url).pathname;
+  const spaceSlug = parseSpaceAddress(pathname);
   if (spaceSlug === null || !page.ok) return page;
-  // Step 2: ask about the space; an error counts as "not listed".
-  let searchable = false;
+  // Step 2: ask about the space; an error counts as "not listed" with no card.
+  let head: SpaceHead = { indexable: false, card: null };
   try {
-    searchable = await host.isSearchable(spaceSlug);
+    head = await host.findHead(spaceSlug, parseThreadNumber(pathname));
   } catch {
     console.warn('Space head: the database could not be reached; the page went out as noindex.');
   }
-  if (searchable) return page;
-  // Step 3: noindex in the page and the header. The page's text changes, so the static file's
-  // length and version tag no longer apply.
+  if (head.indexable && head.card === null) return page;
+  // Step 3: the tags. The page's text changes, so the static file's length and version tag no
+  // longer apply.
+  const tags = head.card === null ? [] : linkCardTags(head.card);
+  if (!head.indexable) tags.unshift('<meta name="robots" content="noindex">');
   const html = await page.text();
   const headers = new Headers(page.headers);
   headers.set('Content-Type', 'text/html; charset=utf-8');
   headers.delete('Content-Length');
   headers.delete('ETag');
-  headers.set('X-Robots-Tag', 'noindex');
-  return new Response(injectIntoHead(html, null, '<meta name="robots" content="noindex">'), {
+  if (!head.indexable) headers.set('X-Robots-Tag', 'noindex');
+  return new Response(injectIntoHead(html, null, tags.join('\n    ')), {
     status: page.status,
     headers,
   });

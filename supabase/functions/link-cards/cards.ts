@@ -28,6 +28,8 @@ export const cardColours = {
   white: '#FFFFFF',
   lilac: '#F6F2FA',
   sky: '#B7E7FC',
+  green: '#D9F2DF',
+  pink: '#FFD3F0',
   label: '#FFFDF8',
   box: '#F4F0EC',
   line: '#E4DCD3',
@@ -59,8 +61,57 @@ export interface WriterCardDetails {
   chapter_count: number;
 }
 
+/** A chapter's details as link_card_chapter_details() gives them (13b-2, board P02 sky). */
+export interface ChapterCardDetails {
+  kind: 'chapter';
+  language: 'ro' | 'en';
+  story_title: string;
+  writer: string;
+  genre: string | null;
+  rating: StoryCardDetails['rating'];
+  cover: StoryCardDetails['cover'];
+  /** prologue, epilogue, … or chapter (chapter_kinds()). */
+  chapter_kind: string;
+  /** The number among chapters of the kind "chapter", or null for any other kind. */
+  kind_number: number | null;
+  /** "of N": the marked last chapter's number, or null while none is marked (CALM-6). */
+  last_kind_number: number | null;
+  is_poem: boolean;
+  title: string | null;
+  minutes: number;
+}
+
+/** A public space's details as link_card_space_details() gives them (board P04, green). */
+export interface SpaceCardDetails {
+  kind: 'space';
+  language: 'ro' | 'en';
+  name: string;
+  line: string | null;
+  posting: 'anyone' | 'members';
+}
+
+/** A thread's details as link_card_thread_details() gives them (board P04, green). */
+export interface ThreadCardDetails {
+  kind: 'thread';
+  language: 'ro' | 'en';
+  title: string;
+  space_name: string;
+}
+
+/** A card that names nothing: a private space or a class (board P04). */
+export interface NoNameCardDetails {
+  kind: 'private_space' | 'class';
+  language: 'ro' | 'en';
+}
+
 /** What one card shows. */
-export type CardDetails = StoryCardDetails | WriterCardDetails;
+export type CardDetails =
+  | StoryCardDetails
+  | WriterCardDetails
+  | ChapterCardDetails
+  | SpaceCardDetails
+  | ThreadCardDetails
+  | NoNameCardDetails;
 
 /** The card words of one language (src/locales/<language>/linkCards.json). */
 export interface CardWords {
@@ -77,8 +128,38 @@ export interface CardWords {
     classic: string;
     publicDomain: string;
     categories: Record<string, string>;
+    chapterNumbered: string;
+    chapterOf: string;
+    poemNumbered: string;
+    poemOf: string;
+    chapterKinds: Record<string, string>;
+    minutes_one: string;
+    minutes_few: string;
+    minutes_other: string;
+    storyBy: string;
+    together: string;
+    publicSpace: string;
+    threadIn: string;
+    membersPost: string;
+    anyonePosts: string;
+    privateSpaceTitle: string;
+    privateSpaceLine: string;
+    classes: string;
+    classTitle: string;
+    classLine: string;
   };
-  alt: { story: string; matureStory: string; classic: string; writer: string };
+  alt: {
+    story: string;
+    matureStory: string;
+    classic: string;
+    writer: string;
+    chapter: string;
+    untitledChapter: string;
+    space: string;
+    thread: string;
+    privateSpace: string;
+    class: string;
+  };
 }
 
 /** The brand the card carries: read from the Edge Function's secrets, never written in code. */
@@ -169,7 +250,7 @@ export function countPhrase(
  * @param cardWords - the card's words
  * @returns "15 chapters"
  */
-export function chaptersPhrase(details: CardDetails, cardWords: CardWords): string {
+export function chaptersPhrase(details: StoryCardDetails | WriterCardDetails, cardWords: CardWords): string {
   const { chapters_one: one, chapters_few: few, chapters_other: other } = cardWords.card;
   return countPhrase(details.language, { one, few, other }, details.chapter_count);
 }
@@ -211,7 +292,7 @@ export function isLightColour(hex: string): boolean {
  * @param details - the story's details
  * @returns the background colour, or null for the plain cover
  */
-export function coverColourFor(details: StoryCardDetails): string | null {
+export function coverColourFor(details: Pick<StoryCardDetails, 'rating' | 'cover'>): string | null {
   if (details.rating !== 'all_ages') return null;
   const background = details.cover.background ?? '';
   const palette: Record<string, string> = linkPreviewPalette;
@@ -276,9 +357,47 @@ const pictographs = /\p{Extended_Pictographic}/u;
  * @returns true when the card can be drawn
  */
 export function canDrawCard(details: CardDetails): boolean {
-  const texts =
-    details.kind === 'writer'
-      ? [details.name, details.line ?? '']
-      : [details.title, details.writer, details.blurb ?? '', details.genre ?? ''];
-  return texts.every((text) => drawableText.test(text) && !pictographs.test(text));
+  return cardTexts(details).every((text) => drawableText.test(text) && !pictographs.test(text));
+}
+
+/**
+ * Every word a card draws from its details (the card's own words come from the locale files,
+ * which the fonts always hold).
+ *
+ * @param details - what the card shows
+ * @returns the texts
+ */
+function cardTexts(details: CardDetails): string[] {
+  if (details.kind === 'writer') return [details.name, details.line ?? ''];
+  if (isStoryCard(details)) return [details.title, details.writer, details.blurb ?? '', details.genre ?? ''];
+  return moreCardTexts(details);
+}
+
+/**
+ * The words a chapter, space, thread or no-name card draws from its details.
+ *
+ * @param details - what the card shows
+ * @returns the texts
+ */
+function moreCardTexts(details: Exclude<CardDetails, StoryCardDetails | WriterCardDetails>): string[] {
+  switch (details.kind) {
+    case 'chapter':
+      return [details.story_title, details.writer, details.title ?? '', details.genre ?? ''];
+    case 'space':
+      return [details.name, details.line ?? ''];
+    case 'thread':
+      return [details.title, details.space_name];
+    default:
+      return [];
+  }
+}
+
+/**
+ * Whether a card is a story's or a classic's (both share one details shape).
+ *
+ * @param details - what the card shows
+ * @returns true for a story or classic card
+ */
+export function isStoryCard(details: CardDetails): details is StoryCardDetails {
+  return details.kind === 'story' || details.kind === 'classic';
 }
