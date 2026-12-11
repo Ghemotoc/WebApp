@@ -8529,6 +8529,28 @@ export type Database = {
           },
         ];
       };
+      search_words: {
+        Row: {
+          created_at: string;
+          story_count: number;
+          updated_at: string;
+          word: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          story_count?: number;
+          updated_at?: string;
+          word: string;
+        };
+        Update: {
+          created_at?: string;
+          story_count?: number;
+          updated_at?: string;
+          word?: string;
+        };
+        Relationships: [];
+      };
       settings: {
         Row: {
           created_at: string;
@@ -11120,6 +11142,36 @@ export type Database = {
             foreignKeyName: 'story_search_documents_story_id_fkey';
             columns: ['story_id'];
             isOneToOne: true;
+            referencedRelation: 'stories';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      story_search_words: {
+        Row: {
+          created_at: string;
+          story_id: string;
+          updated_at: string;
+          word: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          story_id: string;
+          updated_at?: string;
+          word: string;
+        };
+        Update: {
+          created_at?: string;
+          story_id?: string;
+          updated_at?: string;
+          word?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'story_search_words_story_id_fkey';
+            columns: ['story_id'];
+            isOneToOne: false;
             referencedRelation: 'stories';
             referencedColumns: ['id'];
           },
@@ -15414,6 +15466,7 @@ export type Database = {
         Args: { age: number; country_code: string; region_code?: string };
         Returns: string;
       };
+      closest_search_word: { Args: { folded_word: string }; Returns: string };
       cms_band_problems: {
         Args: { band: Json; field_prefix: string; has_points: boolean };
         Returns: string[];
@@ -15760,6 +15813,7 @@ export type Database = {
       conversation_messages_json: { Args: { chat_id: string; reader_id: string }; Returns: Json };
       conversation_with: { Args: { other_handle: string }; Returns: Json };
       copy_moderation: { Args: { new_item_id: string; old_item_id: string }; Returns: undefined };
+      corrected_search_word: { Args: { typed_word: string }; Returns: string };
       count_links: { Args: { body: string }; Returns: number };
       count_words: { Args: { body: string }; Returns: number };
       country_has_ranking: { Args: { country: string }; Returns: boolean };
@@ -19297,6 +19351,10 @@ export type Database = {
         Returns: Json;
       };
       search_like_pattern: { Args: { term: string }; Returns: string };
+      search_name_is_close: {
+        Args: { folded_name: string; folded_term: string };
+        Returns: boolean;
+      };
       search_query: { Args: { term: string }; Returns: unknown };
       search_snippet_source: {
         Args: { haystack: string; title: string; wanted: string };
@@ -19304,10 +19362,12 @@ export type Database = {
       };
       search_spaces: { Args: { how_many?: number; skip?: number; term: string }; Returns: Json };
       search_story: { Args: { query: string; story_slug: string }; Returns: Json };
+      search_suggestion: { Args: { term: string }; Returns: string };
       search_tags: {
         Args: { page_offset?: number; page_size?: number; term: string };
         Returns: Json;
       };
+      search_words_of: { Args: { folded: string }; Returns: string[] };
       search_writers: {
         Args: { page_offset?: number; page_size?: number; term: string };
         Returns: Json;

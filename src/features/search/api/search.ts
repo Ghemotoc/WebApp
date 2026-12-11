@@ -5,8 +5,9 @@
  * src/features/discovery/api/storyLists.ts.
  *
  * Who calls it: hooks/useSearchResults.ts.
- * What it calls next: search_writers() and search_tags() (…_s1_e5_04_search.sql), and
- * trending_tags() (…_books_a07_trending_tags.sql). Both leave out
+ * What it calls next: search_writers() and search_tags() (…_s1_e5_04_search.sql; close spellings
+ * since SEARCH-2a), search_suggestion() (…_search_2a_typo_fixes.sql), and
+ * trending_tags() (…_books_a07_trending_tags.sql). All of them leave out
  * what this reader may not see: writers with no story the reader may see (so readers' own
  * accounts are never listed), both sides of a block, and anything a moderator hid. Neither
  * answers a user ID.
@@ -141,4 +142,24 @@ export async function fetchTrendingTags(
   const { data, error } = await client.rpc('trending_tags', { how_many: howMany });
   if (error !== null) throw new Error(`Could not read the trending tags: ${error.message}`);
   return Array.isArray(data) ? data.filter((name): name is string => typeof name === 'string') : [];
+}
+
+/**
+ * The same search with each misspelt word swapped for the closest word the listed stories use,
+ * for "Did you mean …?" and "Showing results for …" (SEARCH-2a, boards A08b and A08c).
+ *
+ * @param client - the shared Supabase client
+ * @param term - what the reader typed
+ * @returns the corrected search, or null when nothing needs correcting or the corrected search
+ *   would find no story this reader may see (the database checks that, so a suggestion never
+ *   points at a story above the reader's age, a blocked writer or a hidden story)
+ * Errors: throws when the database can't be reached.
+ */
+export async function fetchSearchSuggestion(
+  client: AppSupabaseClient,
+  term: string,
+): Promise<string | null> {
+  const { data, error } = await client.rpc('search_suggestion', { term });
+  if (error !== null) throw new Error(`Could not read the search suggestion: ${error.message}`);
+  return typeof data === 'string' && data.trim() !== '' ? data : null;
 }

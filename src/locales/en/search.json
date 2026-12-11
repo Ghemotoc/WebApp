@@ -104,5 +104,10 @@
   "trending": {
     "heading": "Trending tags",
     "tag": "#{{tag}}"
+  },
+  "correction": {
+    "didYouMean": "Did you mean <go>{{suggestion}}</go>?",
+    "showing": "Showing results for <strong>{{suggestion}}</strong>.",
+    "searchInstead": "Search for <go>{{typed}}</go> instead"
   }
 }

@@ -10,8 +10,12 @@
  * database leaves out what this reader may not see (ratings, age groups, classes, blocks,
  * moderation), so the page adds no rules; the filter column says ratings above the reader's age
  * never show.
- * Who uses it: SearchPage. What it calls: useStoryList(), useFoundWritersList(),
- * useForumSearch() and useFoundSpaces().
+ * A misspelt search (SEARCH-2a): when the words as typed find no story and the database knows a
+ * close spelling that does, every tab shows the corrected search, with "Showing results for …"
+ * and "Search for … instead" (board A08c); when they find stories, "Did you mean …?" sits above
+ * them (board A08b). The address keeps the words as typed.
+ * Who uses it: SearchPage. What it calls: useStoryList(), useSearchSuggestion(),
+ * useFoundWritersList(), useForumSearch() and useFoundSpaces().
  */
 import type { ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
@@ -26,9 +30,14 @@ import { useForumSearch } from '@/features/forums/hooks/useForumSearch';
 import { useFoundSpaces } from '@/features/spaces/hooks/useSpaces';
 
 import { useFoundWritersList } from '../hooks/useSearchGroupList';
+import { useSearchSuggestion } from '../hooks/useSearchSuggestion';
 import {
+  correctionFor,
+  exactParam,
   paramsFor,
+  paramsForSuggestion,
   paramsForTab,
+  paramsKeepingTypedTerm,
   searchTabs,
   storiesRequest,
   tabFrom,
@@ -36,6 +45,7 @@ import {
 } from '../lib/searchFilters';
 import { useSearchTranslation } from '../registerSearchTranslations';
 
+import type { SearchCorrectionInfo } from './SearchCorrectionLine';
 import { SearchStoriesTab } from './SearchStoriesTab';
 import { SpaceResultRow } from './SpaceResultRow';
 import { WriterResultRow } from './WriterResultRow';
@@ -179,6 +189,51 @@ function useSearchTabs(term: string, request: ListRequest) {
   return { stories, writers, together, spaces };
 }
 
+/** What the page searches for and what it says about it. */
+interface ShownSearch {
+  /** The words every tab searches for: the typed ones, or the corrected ones (board A08c). */
+  term: string;
+  /** The stories list for those words, with the address's filters. */
+  request: ListRequest;
+  correction: SearchCorrectionInfo | null;
+  /** True while the typed search found nothing and the suggestion is still on its way. */
+  isSettling: boolean;
+}
+
+/**
+ * Decides which words the tabs search for (SEARCH-2a). The typed search's stories list is read
+ * first; when it finds nothing and a suggestion is known, the corrected words take its place.
+ *
+ * @param term - the words as typed, from the address
+ * @param params - the address's query string
+ * @returns the words, their stories list and the correction to show
+ */
+function useShownSearch(term: string, params: URLSearchParams): ShownSearch {
+  // Step 1: the typed search's stories (the same query the Stories tab reads when nothing is
+  // corrected, so it is fetched once) and the suggestion.
+  const typedRequest = storiesRequest(term, params);
+  const typedStories = useStoryList(typedRequest);
+  const { suggestion, isKnown } = useSearchSuggestion(term);
+  // Step 2: whether to correct, and how. Until the suggestion is known, an empty result waits,
+  // so "No stories match" doesn't flash before the corrected results.
+  const isSettling = typedStories.total === 0 && !isKnown;
+  const kind = correctionFor({ suggestion, typedTotal: typedStories.total, params });
+  if (kind === null || suggestion === null) {
+    return { term, request: typedRequest, correction: null, isSettling };
+  }
+  const correction: SearchCorrectionInfo = {
+    kind,
+    typed: term,
+    suggestion,
+    typedAddress: `/search?${paramsKeepingTypedTerm(params).toString()}`,
+    suggestionAddress: `/search?${paramsForSuggestion(params, suggestion).toString()}`,
+  };
+  // Step 3: "Did you mean" leaves the typed search on screen; a replacement searches anew.
+  if (kind === 'offer') return { term, request: typedRequest, correction, isSettling: false };
+  const request = { ...typedRequest, key: suggestion };
+  return { term: suggestion, request, correction, isSettling: false };
+}
+
 /**
  * Renders the tabs and the open one.
  *
@@ -189,16 +244,19 @@ export function SearchResults({ term }: { term: string }) {
   const { t } = useSearchTranslation();
   const [params, setParams] = useSearchParams();
   const tab = tabFrom(params);
-  const request = storiesRequest(term, params);
-  const lists = useSearchTabs(term, request);
+  const shown = useShownSearch(term, params);
+  const lists = useSearchTabs(shown.term, shown.request);
   const counts: Record<SearchTab, string> = {
     stories: countText(lists.stories.total),
     writers: countText(lists.writers.total),
     together: countText(lists.together.results?.length ?? null, lists.together.hasMore),
     spaces: countText(lists.spaces.total),
   };
-  // A new filter or tab rewrites the address in place: no history entry per click.
-  const changeStories = (next: ListRequest) => setParams(paramsFor(next, tab), { replace: true });
+  // A new filter or tab rewrites the address in place: no history entry per click. The address
+  // keeps the words as typed, and "Search for … instead" if the reader chose it.
+  const isExact = params.get(exactParam) === '1';
+  const changeStories = (next: ListRequest) =>
+    setParams(paramsFor({ ...next, key: term }, tab, isExact), { replace: true });
   const chooseTab = (next: SearchTab) => setParams(paramsForTab(params, next), { replace: true });
   return (
     <div className="flex flex-col gap-12">
@@ -217,15 +275,17 @@ export function SearchResults({ term }: { term: string }) {
       />
       {tab === 'stories' && (
         <SearchStoriesTab
-          term={term}
-          request={request}
+          term={shown.term}
+          request={shown.request}
           list={lists.stories}
+          correction={shown.correction}
+          isSettling={shown.isSettling}
           onChange={changeStories}
         />
       )}
-      {tab === 'writers' && <WritersTab term={term} list={lists.writers} />}
-      {tab === 'together' && <TogetherTab term={term} list={lists.together} />}
-      {tab === 'spaces' && <SpacesTab term={term} list={lists.spaces} />}
+      {tab === 'writers' && <WritersTab term={shown.term} list={lists.writers} />}
+      {tab === 'together' && <TogetherTab term={shown.term} list={lists.together} />}
+      {tab === 'spaces' && <SpacesTab term={shown.term} list={lists.spaces} />}
     </div>
   );
 }

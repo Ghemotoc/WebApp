@@ -7,7 +7,8 @@
  * "Sorted by best match", one row per story, then "Show more results". Below 1024 px:
  * "Filter and sort · 1" opens the same fields in a sheet, with the number of filters on.
  * No banner sits between results (Robert, 20 Nov 2026, 17:43). With nothing found: "No stories
- * match “salt”", three suggestions and Clear filters.
+ * match “salt”", three suggestions and Clear filters. A misspelt search (SEARCH-2a) adds
+ * "Did you mean …?" or the "Showing results for …" box above the heading (SearchCorrectionLine).
  * Who uses it: SearchResults. What it calls: useStoryList() (the 'search' list, so ratings,
  * blocks and moderation stay in the database) and SearchFilterFields.
  */
@@ -26,6 +27,7 @@ import type { useStoryList } from '@/features/discovery/hooks/useStoryList';
 import { filtersOn, searchSorts, sortInUse } from '../lib/searchFilters';
 import { useSearchTranslation } from '../registerSearchTranslations';
 
+import { SearchCorrectionLine, type SearchCorrectionInfo } from './SearchCorrectionLine';
 import { SearchFilterFields } from './SearchFilterFields';
 import { StoryResultRow } from './StoryResultRow';
 
@@ -34,6 +36,10 @@ export interface SearchStoriesTabProps {
   term: string;
   request: ListRequest;
   list: ReturnType<typeof useStoryList>;
+  /** What to say about a misspelt search, or null (SEARCH-2a). */
+  correction: SearchCorrectionInfo | null;
+  /** True while an empty result waits for the suggestion: nothing shows yet. */
+  isSettling: boolean;
   onChange: (next: ListRequest) => void;
 }
 
@@ -65,15 +71,23 @@ function FilterSheet({ request, onChange }: Pick<SearchStoriesTabProps, 'request
 }
 
 /**
- * "No stories match …", three suggestions and Clear filters when any is on.
+ * "No stories match …", three suggestions and Clear filters when any is on; "Did you mean …?" above
+ * them when the reader kept a misspelt search as typed.
  *
  * @param props - the term, the list and how to change it
  * @returns the empty state
  */
-function NoStories({ term, request, onChange }: Omit<SearchStoriesTabProps, 'list'>) {
+function NoStories({
+  term,
+  request,
+  correction,
+  onChange,
+}: Pick<SearchStoriesTabProps, 'term' | 'request' | 'correction' | 'onChange'>) {
   const { t } = useSearchTranslation();
   return (
     <div className="flex flex-col gap-4 border-t border-hairline pt-6">
+      {/* After "Search for … instead", the suggestion still stands above (SEARCH-2a). */}
+      <SearchCorrectionLine correction={correction} />
       <h3 className="m-0 type-subheading text-ink-heading">{t('stories.none', { term })}</h3>
       <ul className="m-0 flex list-disc flex-col gap-2 pl-6 type-body text-ink-muted">
         <li>{t('stories.tipSpelling')}</li>
@@ -124,15 +138,19 @@ function SortSelect({ request, onChange }: Pick<SearchStoriesTabProps, 'request'
  * @param props - the term, the list and how to change it
  * @returns the results column
  */
-function StoryRows({ term, request, list, onChange }: SearchStoriesTabProps) {
+function StoryRows(props: SearchStoriesTabProps) {
+  const { term, request, list, correction, onChange } = props;
   const { t } = useSearchTranslation();
   const headingId = useId();
   if (list.loadFailed) return <Notice tone="error">{t('page.loadFailed')}</Notice>;
-  if (!list.isLoaded || list.total === null) return null;
-  if (list.total === 0) return <NoStories term={term} request={request} onChange={onChange} />;
+  if (!list.isLoaded || list.total === null || props.isSettling) return null;
+  if (list.total === 0) {
+    return <NoStories term={term} request={request} correction={correction} onChange={onChange} />;
+  }
   const covers = designsForRow(list.stories);
   return (
     <div className="flex flex-col gap-4">
+      <SearchCorrectionLine correction={correction} />
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pb-4">
         <h2 id={headingId} aria-live="polite" className="m-0 type-h2 text-ink-heading">
           {t('stories.heading', { count: list.total, term })}
