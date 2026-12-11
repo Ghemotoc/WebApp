@@ -51,8 +51,8 @@ on conflict (key) do nothing;
 insert into public.support_canned_replies (id, title, body_ro, body_en) values (
   '2cc63418-aefb-434d-aa47-d8ad153116a8',
   'Age check: proof of age',
-  E'Bună,\n\nVerificarea vârstei după chip nu s-a potrivit cu data nașterii din cont, așa că deocamdată contul poate citi, dar nu poate scrie. Nu s-a închis nimic.\n\nCa să-l deschidem din nou, avem nevoie de o dovadă a vârstei: un pașaport, o carte de identitate, un permis de conducere, un certificat de naștere sau o legitimație de școală pe care se vede data nașterii. O poți trimite din pagina Verificarea vârstei. Poți acoperi tot în afară de fotografie și data nașterii.\n\nCum o folosim: conform GDPR, folosim documentul doar ca să confirmăm vârsta și îl ștergem imediat după ce decidem, cel târziu după 30 de zile. Păstrăm doar rezultatul.\n\nEchipa de suport',
-  E'Hello,\n\nThe face age check didn''t match the date of birth on the account, so for now the account can read but not write. Nothing has been closed.\n\nTo open it again, we need proof of age: a passport, ID card, driving licence, birth certificate or school card that shows the date of birth. Send it from the Age check page. You can cover everything except the photo and the date of birth.\n\nHow we use it: under the GDPR we use the document only to confirm the age, and we delete it as soon as we decide, after 30 days at the latest. We keep only the result.\n\nThe support team'
+  E'Bună, {{name}},\n\nVerificarea vârstei după chip nu s-a potrivit cu data nașterii din cont, așa că deocamdată contul poate citi, dar nu poate scrie. Nu s-a închis nimic.\n\nCa să-l deschidem din nou, avem nevoie de o dovadă a vârstei: un pașaport, o carte de identitate, un permis de conducere, un certificat de naștere sau o legitimație de școală pe care se vede data nașterii. O poți trimite din pagina Verificarea vârstei. Poți acoperi tot în afară de fotografie și data nașterii.\n\nCum o folosim: conform GDPR, folosim documentul doar ca să confirmăm vârsta și îl ștergem imediat după ce decidem, cel târziu după 30 de zile. Păstrăm doar rezultatul.\n\nEchipa de suport',
+  E'Hi {{name}},\n\nThe face age check didn''t match the date of birth on the account, so for now the account can read but not write. Nothing has been closed.\n\nTo open it again, we need proof of age: a passport, ID card, driving licence, birth certificate or school card that shows the date of birth. Send it from the Age check page. You can cover everything except the photo and the date of birth.\n\nHow we use it: under the GDPR we use the document only to confirm the age, and we delete it as soon as we decide, after 30 days at the latest. We keep only the result.\n\nThe support team'
 ) on conflict (id) do nothing;
 
 /* ---------- 2. An automatic reply has no author ---------- */
@@ -292,14 +292,17 @@ begin
   returning * into new_ticket;
   perform public.record_support_event(new_ticket.id, 'created', null,
     jsonb_build_object('channel', 'in_app', 'automatic', true));
-  -- Step 4: the automatic message, from the canned reply staff can edit.
+  -- Step 4: the automatic message, from the canned reply staff can edit, greeting the member
+  -- by {{name}} like every canned reply (their pen name, or their username).
   select * into reply from public.support_canned_replies
   where support_canned_replies.id = '2cc63418-aefb-434d-aa47-d8ad153116a8'
     and support_canned_replies.deleted_at is null;
   if found then
     insert into public.support_ticket_messages (ticket_id, kind, author_user_id, body, channel, is_automatic)
     values (new_ticket.id, 'staff_reply', null,
-      case when ticket_language = 'en' then reply.body_en else reply.body_ro end, 'in_app', true);
+      replace(case when ticket_language = 'en' then reply.body_en else reply.body_ro end, '{{name}}',
+        (select public.display_name(profiles.handle, profiles.pen_name) from public.profiles
+         where profiles.id = person_id)), 'in_app', true);
   end if;
 end;
 $$;

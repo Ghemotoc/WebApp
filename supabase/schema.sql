@@ -1763,7 +1763,13 @@ begin
            profile_row.country_code, profile_row.legal_region_code) in ('blocked', 'under_minimum') then
     return 'minor_not_admitted';
   end if;
-  if profile_row.age_check_result = 'pending' and not (adults_only and band = '18_plus') then
+  -- The check waits only where it is needed: with the date-of-birth rules on, only in the
+  -- age_check_countries, whose law doesn't accept a typed date (DIDIT-1; Robert, 11 Dec 2026).
+  if profile_row.age_check_result = 'pending'
+     and not (adults_only and band = '18_plus')
+     and (not public.is_feature_enabled('date_of_birth_rules')
+          or coalesce(public.setting_value('age_check_countries'), '[]'::jsonb)
+             ? upper(coalesce(profile_row.country_code, ''))) then
     return 'age_check_pending';
   end if;
 
@@ -29402,6 +29408,57 @@ COMMENT ON FUNCTION "public"."export_upload_allowed"("object_name" "text") IS 'T
 
 
 
+CREATE OR REPLACE FUNCTION "public"."face_age_check_result"("date_age" integer, "face_age" integer, "country_minimum" integer, "margin" integer, "adult_face_age" integer) RETURNS "public"."age_check_result"
+    LANGUAGE "plpgsql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+begin
+  -- Step 1: nothing to compare, or a face below the country's minimum age.
+  if date_age is null or face_age is null or face_age < country_minimum then
+    return 'failed';
+  end if;
+  -- Step 2: an adult date of birth.
+  if date_age >= 18 then
+    if face_age >= adult_face_age then
+      return '18_or_over';
+    end if;
+    if date_age - face_age <= margin then
+      return '13_or_over';
+    end if;
+    return 'failed';
+  end if;
+  -- Step 3: a date under 18 must be close to the face, older or younger.
+  if abs(face_age - date_age) <= margin then
+    return '13_or_over';
+  end if;
+  return 'failed';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."face_age_check_result"("date_age" integer, "face_age" integer, "country_minimum" integer, "margin" integer, "adult_face_age" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."face_age_check_result"("date_age" integer, "face_age" integer, "country_minimum" integer, "margin" integer, "adult_face_age" integer) IS 'Internal: what a face age estimate says about the age a date of birth gives (DIDIT-1; Robert, 11 Dec 2026).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."face_check_minimum_age"("person" "public"."profiles") RETURNS integer
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select greatest(coalesce(country_rule.minimum_age, 13), coalesce(country_rule.signup_blocked_below, 0))
+  from public.age_rule_for(person.country_code, person.legal_region_code) as country_rule;
+$$;
+
+
+ALTER FUNCTION "public"."face_check_minimum_age"("person" "public"."profiles") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."face_check_minimum_age"("person" "public"."profiles") IS 'The lowest age a face may look in the person''s country: minimum age or sign-up block, whichever is higher (DIDIT-1).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."featured_candidate_rows"() RETURNS TABLE("story_id" "uuid", "slug" "text", "title" "text", "writer_handle" "text", "writer_pen_name" "text", "rank" integer, "rank_change" integer, "score" double precision, "reads_7d" bigint, "read_through" double precision, "followers" bigint, "first_published_at" timestamp with time zone, "rating" "public"."story_rating", "category_slug" "text", "is_new_writer" boolean, "ineligible_reason" "text")
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -39123,6 +39180,7 @@ begin
     'checked_at', person.age_checked_at,
     'method', person.age_check_method,
     'threshold', public.age_check_threshold_for(person),
+    'face_minimum_age', public.face_check_minimum_age(person),
     'can_start', public.age_check_can_start_for(person),
     'is_checking', exists (
       select 1 from public.age_check_sessions
@@ -43277,6 +43335,64 @@ ALTER FUNCTION "public"."one_saved_view_is_valid"("saved_view" "jsonb") OWNER TO
 
 
 COMMENT ON FUNCTION "public"."one_saved_view_is_valid"("saved_view" "jsonb") IS 'Internal: true when one saved staff list view has the shape the list pages write (S1-E11-54).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  ticket_language text;
+  subject_text text;
+  reply public.support_canned_replies;
+  new_ticket public.support_tickets;
+begin
+  -- Step 1: the manual check staff decide, unless one is already open.
+  if not exists (select 1 from public.manual_age_checks
+                 where manual_age_checks.user_id = person_id and manual_age_checks.status = 'open') then
+    insert into public.manual_age_checks (user_id) values (person_id);
+  end if;
+  -- Step 2: one open age-check ticket at a time.
+  if exists (select 1 from public.support_tickets
+             where support_tickets.requester_user_id = person_id
+               and 'age-check' = any (support_tickets.tags)
+               and support_tickets.status not in ('solved', 'closed')) then
+    return;
+  end if;
+  -- Step 3: the ticket in the member's language, waiting on them, high priority.
+  select public.written_language_for(profiles.locale) into ticket_language
+  from public.profiles where profiles.id = person_id;
+  ticket_language := coalesce(ticket_language, 'ro');
+  subject_text := coalesce(public.setting_value('age_check_proof_ticket_subject') ->> ticket_language,
+                           'Age check');
+  insert into public.support_tickets (requester_user_id, language, subject, channel, status, priority,
+    category, tags)
+  values (person_id, ticket_language, subject_text, 'in_app', 'pending_on_user', 'high', 'account',
+    array['age-check'])
+  returning * into new_ticket;
+  perform public.record_support_event(new_ticket.id, 'created', null,
+    jsonb_build_object('channel', 'in_app', 'automatic', true));
+  -- Step 4: the automatic message, from the canned reply staff can edit, greeting the member
+  -- by {{name}} like every canned reply (their pen name, or their username).
+  select * into reply from public.support_canned_replies
+  where support_canned_replies.id = '2cc63418-aefb-434d-aa47-d8ad153116a8'
+    and support_canned_replies.deleted_at is null;
+  if found then
+    insert into public.support_ticket_messages (ticket_id, kind, author_user_id, body, channel, is_automatic)
+    values (new_ticket.id, 'staff_reply', null,
+      replace(case when ticket_language = 'en' then reply.body_en else reply.body_ro end, '{{name}}',
+        (select public.display_name(profiles.handle, profiles.pen_name) from public.profiles
+         where profiles.id = person_id)), 'in_app', true);
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid") IS 'Internal: after a face age check that doesn''t match, opens a manual age check and a ticket asking for proof of age (DIDIT-1).';
 
 
 
@@ -47932,6 +48048,75 @@ ALTER FUNCTION "public"."record_chapter_share"("story_slug" "text", "chapter_cod
 
 
 COMMENT ON FUNCTION "public"."record_chapter_share"("story_slug" "text", "chapter_code" "text") IS 'Counts one share of a chapter the caller may read; never records who (S1-E4-05).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."record_face_age_check"("yoti_session_id" "text", "estimated_age" integer, "signature" "text") RETURNS "jsonb"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  session_row public.age_check_sessions;
+  person public.profiles;
+  today date := (now() at time zone 'Europe/Bucharest')::date;
+  date_age integer;
+  judged public.age_check_result;
+  stored public.age_check_result;
+begin
+  -- Step 1: only our server's signed payload counts.
+  if not public.age_check_is_signed(
+       'face|' || record_face_age_check.yoti_session_id || '|' || record_face_age_check.estimated_age,
+       signature) then
+    raise exception 'Only our server can record an age check.' using errcode = 'insufficient_privilege';
+  end if;
+  if estimated_age is null or estimated_age not between 1 and 120 then
+    raise exception 'Unknown age.' using errcode = 'check_violation', hint = 'unknown_age';
+  end if;
+  -- Step 2: the session must be open; an expired one is simply forgotten.
+  delete from public.age_check_sessions
+  where age_check_sessions.yoti_session_id = record_face_age_check.yoti_session_id
+  returning * into session_row;
+  if not found or session_row.expires_at <= now() then
+    return jsonb_build_object('outcome', 'not_found');
+  end if;
+  -- Step 3: the age the date of birth gives today; with only a year, the youngest it can be.
+  select * into person from public.profiles where profiles.id = session_row.user_id for update;
+  date_age := coalesce(public.age_on(person.birth_date, today),
+                       extract(year from today)::integer - person.birth_year - 1);
+  -- Step 4: the decision, with the country's own lowest joining age: its minimum age, or the age
+  -- below which sign-up is blocked when that is higher (16 in Australia).
+  judged := public.face_age_check_result(
+    date_age,
+    estimated_age,
+    public.face_check_minimum_age(person),
+    coalesce((public.setting_value('age_check_face_margin'))::integer, 3),
+    coalesce((public.setting_value('age_check_adult_face_age'))::integer, 18));
+  -- Step 5: only the result, its date and its method reach the profile (rule 5). A later
+  -- mismatch doesn't undo an earlier pass, as with every other check.
+  stored := case
+    when judged = 'failed' and person.age_check_result in ('13_or_over', '18_or_over')
+      then person.age_check_result
+    else judged
+  end;
+  update public.profiles
+  set age_check_result = stored, age_checked_at = now(), age_check_method = 'facial_estimation'
+  where profiles.id = person.id;
+  insert into public.age_check_attempts (user_id, threshold, outcome, method)
+  values (person.id, session_row.threshold, case when judged = 'failed' then 'failed' else 'passed' end,
+    'facial_estimation');
+  -- Step 6: a mismatch keeps the account read-only and asks for proof (never closes it).
+  if stored = 'failed' then
+    perform public.open_age_proof_ticket(person.id);
+  end if;
+  return jsonb_build_object('outcome', 'ok', 'result', stored);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."record_face_age_check"("yoti_session_id" "text", "estimated_age" integer, "signature" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."record_face_age_check"("yoti_session_id" "text", "estimated_age" integer, "signature" "text") IS 'Our server passes on a Didit face age estimate once; the database judges it against the date of birth and stores only the result (DIDIT-1).';
 
 
 
@@ -73911,9 +74096,10 @@ CREATE TABLE IF NOT EXISTS "public"."support_ticket_messages" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "email_message_id" "text",
+    "is_automatic" boolean DEFAULT false NOT NULL,
     CONSTRAINT "support_ticket_messages_body_length" CHECK ((("char_length"("btrim"("body")) >= 1) AND ("char_length"("btrim"("body")) <= 10000))),
     CONSTRAINT "support_ticket_messages_email_message_id_length" CHECK (("char_length"("email_message_id") <= 998)),
-    CONSTRAINT "support_ticket_messages_staff_have_an_author" CHECK ((("kind" = 'from_requester'::"public"."support_message_kind") OR ("author_user_id" IS NOT NULL)))
+    CONSTRAINT "support_ticket_messages_staff_have_an_author" CHECK ((("kind" = 'from_requester'::"public"."support_message_kind") OR ("author_user_id" IS NOT NULL) OR (("kind" = 'staff_reply'::"public"."support_message_kind") AND "is_automatic")))
 );
 
 
@@ -73926,6 +74112,10 @@ The messages of a support ticket, with staff''s internal notes (S1-E11-13 criter
 
 
 COMMENT ON COLUMN "public"."support_ticket_messages"."email_message_id" IS 'The Message-ID of an email that arrived in this ticket; threads answers and drops repeats (S1-E11-13).';
+
+
+
+COMMENT ON COLUMN "public"."support_ticket_messages"."is_automatic" IS 'A reply the system wrote by itself (DIDIT-1: the proof-of-age request), so it has no staff author.';
 
 
 
@@ -87395,6 +87585,14 @@ GRANT ALL ON FUNCTION "public"."export_upload_allowed"("object_name" "text") TO 
 
 
 
+REVOKE ALL ON FUNCTION "public"."face_age_check_result"("date_age" integer, "face_age" integer, "country_minimum" integer, "margin" integer, "adult_face_age" integer) FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."face_check_minimum_age"("person" "public"."profiles") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."featured_candidate_rows"() FROM PUBLIC;
 
 
@@ -89309,6 +89507,10 @@ REVOKE ALL ON FUNCTION "public"."onboarding_is_due"("target_user_id" "uuid") FRO
 REVOKE ALL ON FUNCTION "public"."onboarding_topics"("wanted_language" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."onboarding_topics"("wanted_language" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."onboarding_topics"("wanted_language" "text") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."open_age_proof_ticket"("person_id" "uuid") FROM PUBLIC;
 
 
 
@@ -93720,6 +93922,12 @@ ALTER DEFAULT PRIVILEGES FOR ROLE "postgres" IN SCHEMA "public" GRANT REFERENCES
 
 
 
+
+
+
+REVOKE ALL ON FUNCTION "public"."record_face_age_check"("yoti_session_id" "text", "estimated_age" integer, "signature" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."record_face_age_check"("yoti_session_id" "text", "estimated_age" integer, "signature" "text") TO "anon";
+GRANT ALL ON FUNCTION "public"."record_face_age_check"("yoti_session_id" "text", "estimated_age" integer, "signature" "text") TO "authenticated";
 
 
 
