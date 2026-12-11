@@ -23,8 +23,9 @@
  * lists (books, PREMIUM-2b, board E42); and the missing parts of a classic (missing, boards B21
  * and B22); and the story lists' "Filter and sort" (filter, NEWLOOK-4b); and the chapter editor's
  * History and "Copy its text" (history, copy, board D20, NEWLOOK-7b); and Story Atlas's "Make a
- * series" and the "Free while we test" note (folder, gift, board E20, NEWLOOK-8a); and the premium
- * note (gem, board E44, NEWLOOK-8b).
+ * series" and the "Free while we test" note (folder, gift, board E20, NEWLOOK-8a); the premium
+ * note (gem, board E44, NEWLOOK-8b); and the Home box of tips for new members (openBook, comment,
+ * chart, board A16).
  */
 import type { SVGProps } from 'react';
 
@@ -163,6 +164,9 @@ const drawings = {
   ),
   // Replies: a speech bubble (bundle G8d).
   comment: <path d="M4 5h16v11H9l-5 4z" />,
+  // Bar chart: the story stats tip in the Home box of tips for new members (board A16; the genres
+  // tip uses openBook and the comment tip uses comment, above).
+  chart: <path d="M4 20V10M10 20V4M16 20v-7M2 20h20" />,
   // Follows: a person (bundle G8d).
   person: (
     <>

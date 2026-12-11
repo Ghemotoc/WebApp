@@ -21,6 +21,8 @@ import { useTranslation } from 'react-i18next';
 
 import { CompactSegments } from '@/components/ui/CompactSegments';
 import { Select } from '@/components/ui/Select';
+import { HintSlot } from '@/features/tips/components/HintSlot';
+import { useStopHint } from '@/features/tips/hooks/useStopHint';
 
 import type { SetStoryAnswer, StoryAnswers } from '../hooks/storyAnswers';
 import { settingsRowHintId } from '../lib/settingsRowIds';
@@ -60,8 +62,11 @@ function commentChoiceOf(answers: StoryAnswers): CommentChoice {
 function CommentAudienceField({ answers, set }: Pick<StoryStatusSectionProps, 'answers' | 'set'>) {
   const { t } = useTranslation('writing');
   const choice = commentChoiceOf(answers);
+  const stopHint = useStopHint('story_comments');
   /** Nobody turns comments off and keeps the audience for when they come back on. */
   function pick(value: string) {
+    // The tip for new members under this row stops once the writer chose (board A16, H2).
+    stopHint();
     if (value === 'nobody') {
       set('commentsEnabled', false);
       return;
@@ -70,21 +75,29 @@ function CommentAudienceField({ answers, set }: Pick<StoryStatusSectionProps, 'a
     set('commentAudience', value === 'followers' ? 'followers' : 'everyone');
   }
   return (
-    <SettingsRow id="story-comments" label={t('comments.label')} hint={t(`comments.${choice}Note`)}>
-      <Select
-        id="story-comments-audience"
+    <>
+      <SettingsRow
+        id="story-comments"
         label={t('comments.label')}
-        options={[
-          { value: 'everyone', label: t('comments.everyone') },
-          { value: 'followers', label: t('comments.followers') },
-          { value: 'nobody', label: t('comments.nobody') },
-        ]}
-        value={choice}
-        onChange={pick}
-        placement="form"
-        descriptionId={settingsRowHintId('story-comments')}
-      />
-    </SettingsRow>
+        hint={t(`comments.${choice}Note`)}
+      >
+        <Select
+          id="story-comments-audience"
+          label={t('comments.label')}
+          options={[
+            { value: 'everyone', label: t('comments.everyone') },
+            { value: 'followers', label: t('comments.followers') },
+            { value: 'nobody', label: t('comments.nobody') },
+          ]}
+          value={choice}
+          onChange={pick}
+          placement="form"
+          descriptionId={settingsRowHintId('story-comments')}
+        />
+      </SettingsRow>
+      {/* Board A16, H2: the hint for new members under Who can comment, the first time. */}
+      <HintSlot hintKey="story_comments" controlId="story-comments-audience" />
+    </>
   );
 }
 

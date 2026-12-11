@@ -5,7 +5,8 @@
  *
  * Two columns from 1200 px (the board's main column and a 400 px side column, 48 px apart); one
  * column below, the side cards after the main ones.
- * Main column, top to bottom: the 48 px greeting; the writer's own invitations (writer of the
+ * Main column, top to bottom: the 48 px greeting; the tips for new members for the first two weeks
+ * (board A16, LazyHomeTips); the writer's own invitations (writer of the
  * week, GAPS-12e; a home-page comment, GAPS-13) when there are any; the sky New chapter block
  * with its 140 px cover; What people are saying as two posts; Since the last visit; New from
  * writers you follow; Because you read with "Why this row?"; the page's one wide banner after
@@ -24,6 +25,7 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { brand } from '@/config/brand';
 import { PageAdSlot } from '@/features/ads/components/PageAdSlot';
 import { BecauseYouReadShelf } from '@/features/suggestions/components/BecauseYouReadShelf';
+import { LazyHomeTips } from '@/features/tips/components/LazyHomeTips';
 import { HomeShelves } from '@/features/website/components/HomeShelves';
 
 import { useHubTranslation } from '../registerHubTranslations';
@@ -51,6 +53,8 @@ function MainColumn({ now }: { now: Date }) {
   return (
     <div className="flex min-w-0 flex-col gap-10">
       <HomeGreeting now={now} />
+      {/* Board A16: the tips for new members, the first two weeks only (features/tips). */}
+      <LazyHomeTips />
       <HubSpotlightInvitations />
       <HubHomeCommentInvitations />
       <HomeNewChapter />

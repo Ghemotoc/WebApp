@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { GuideCardGrid } from '@/features/guides/components/GuideCard';
 import { useGuides } from '@/features/guides/hooks/useGuides';
+import { useStopHint } from '@/features/tips/hooks/useStopHint';
 import { pickedGuides } from '@/features/guides/lib/arrangeGuides';
 import { guidesHomePath } from '@/features/guides/lib/guideAddresses';
 import { WebsiteLink } from '@/features/website/components/WebsiteLink';
@@ -30,6 +31,8 @@ const writePageGuides = 3;
 export function FirstStoryGuides() {
   const { t } = useTranslation('writing');
   const state = useGuides();
+  // Opening a guide from here ends the Write page's hint for new members (board A16, H7).
+  const stopHint = useStopHint('write_guides');
   // Step 1: the picks for the Write page, and each area's name for the cards' meta line.
   const guides = pickedGuides(state.guides, 'write', writePageGuides);
   const areaTitles = new Map(state.areas.map((area) => [area.entryKey, area.content.title]));
@@ -37,7 +40,13 @@ export function FirstStoryGuides() {
   const isLoaded = state.isLoaded || state.readFailed;
   if (!isLoaded || guides.length === 0) return null;
   return (
-    <section aria-labelledby="write-empty-guides" className="flex flex-col gap-4">
+    <section
+      aria-labelledby="write-empty-guides"
+      className="flex flex-col gap-4"
+      onClickCapture={(event) => {
+        if (event.target instanceof Element && event.target.closest('a') !== null) stopHint();
+      }}
+    >
       <div className="flex flex-wrap items-baseline justify-between gap-4">
         <h2 id="write-empty-guides" className="m-0 type-h2 text-ink-heading">
           {t('writeEmpty.guides.heading')}

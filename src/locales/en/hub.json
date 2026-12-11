@@ -508,11 +508,12 @@
     },
     "writingDays": {
       "heading": "Writing days, milestones and reading goal",
-      "intro": "Writing days show on Home as This week and on the Writers’ hub with the writing month; Milestones this month show on the Writers’ hub; the reading goal shows on Home and in the Library. Each member’s numbers stay private: staff never see them.",
+      "intro": "Writing days show on Home as This week and on the Writers’ hub with the writing month; Milestones this month show on the Writers’ hub; the reading goal shows on Home and in the Library; tips for new members show on Home for the first two weeks and beside what they explain. Each member’s numbers stay private: staff never see them.",
       "switches": {
         "writing_days": "Show writing days and the writing month",
         "writing_milestones": "Show Milestones this month",
-        "reading_goal": "Show the reading goal"
+        "reading_goal": "Show the reading goal",
+        "member_tips": "Show tips for new members"
       },
       "shown": "Shown",
       "hidden": "Hidden"

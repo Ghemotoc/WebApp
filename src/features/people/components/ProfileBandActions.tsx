@@ -3,7 +3,8 @@
  * `.plinks`; NEWLOOK-6): the one main button, then a row of small underlined words.
  *
  * For someone else's profile: Follow, or "✓ Following" (raspberry, the page's main button), then
- * Message (only when the database says this reader may write to them), Share, Report and Block.
+ * Message (only when the database says this reader may write to them), Share, Report and Block,
+ * with the safety hint for new members under them the first time (board A16, H6).
  * For one's own: "Edit profile" and Share. A reader who blocks this person sees Unblock instead,
  * with what blocking means. A visitor sees "Log in to follow" and Share.
  * Who uses it: ProfileBand. What it calls: FollowButton, ProfileShareButton, ReportButton,
@@ -17,6 +18,7 @@ import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { ReportButton } from '@/features/reporting/components/ReportButton';
+import { HintSlot } from '@/features/tips/components/HintSlot';
 import { errorShownByHook } from '@/lib/errorShownByHook';
 
 import type { WriterProfile } from '../api/writerProfile';
@@ -66,6 +68,7 @@ function OtherPersonLinks({ profile }: { profile: WriterProfile }) {
         look="onCard"
       />
       <Button
+        id="profile-block-button"
         variant="text"
         className="hit-target h-6 type-meta font-normal text-on-card hover:text-on-card"
         aria-haspopup="dialog"
@@ -94,6 +97,7 @@ export function ProfileBandActions({ profile }: { profile: WriterProfile }) {
   const { userId } = useSession();
   if (profile.iBlocked) return <BlockedActions profile={profile} />;
   const canMessage = profile.canMessage === true && !profile.isMe;
+  const isSomeoneElse = userId !== null && !profile.isMe;
   return (
     <div className="flex flex-col items-start gap-2 min-[1024px]:items-end">
       {profile.isMe ? (
@@ -119,8 +123,10 @@ export function ProfileBandActions({ profile }: { profile: WriterProfile }) {
           </Link>
         )}
         <ProfileShareButton handle={profile.handle} name={profile.displayName} isOnBand />
-        {userId !== null && !profile.isMe && <OtherPersonLinks profile={profile} />}
+        {isSomeoneElse && <OtherPersonLinks profile={profile} />}
       </div>
+      {/* Board A16, H6: the safety hint for new members, the first time on someone's profile. */}
+      {isSomeoneElse && <HintSlot hintKey="profile_safety" controlId="profile-block-button" />}
       {profile.canMessage === false && !profile.isMe && (
         <p className="m-0 type-meta text-on-card">
           {t('profile.notTakingMessages', { name: profile.displayName })}

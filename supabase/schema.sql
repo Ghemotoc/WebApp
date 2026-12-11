@@ -1528,6 +1528,7 @@ CREATE OR REPLACE FUNCTION "public"."account_deletion_rules"() RETURNS TABLE("ta
     ('library_entries', 'delete', 1, null),
     ('live_session_reminders', 'delete', 1, null),
     ('manual_age_checks', 'delete', 1, null),
+    ('member_hints', 'delete', 1, null),
     ('member_last_active', 'delete', 1, null),
     ('messages', 'own_step', 0, 'the person''s own messages are deleted, unless reported and still held (S1-E9-02)'),
     ('moderator_mail_messages', 'kept', 0, 'a moderation record, purged a year after the thread was last updated (docs/retention.md)'),
@@ -13090,12 +13091,13 @@ CREATE OR REPLACE FUNCTION "public"."admin_set_writing_feature_shown"("feature_k
 declare
   was_on boolean;
 begin
-  -- Step 1: the Writers' hub staff only, and only these three switches.
+  -- Step 1: the Writers' hub staff only, and only these four switches.
   if not public.staff_may('contests', 'act') then
     raise exception 'Only contest staff can switch writing days.' using errcode = 'insufficient_privilege';
   end if;
-  if feature_key is null or feature_key not in ('writing_days', 'writing_milestones', 'reading_goal') then
-    raise exception 'Only writing_days, writing_milestones and reading_goal switch here.' using errcode = 'check_violation';
+  if feature_key is null
+     or feature_key not in ('writing_days', 'writing_milestones', 'reading_goal', 'member_tips') then
+    raise exception 'Only writing_days, writing_milestones, reading_goal and member_tips switch here.' using errcode = 'check_violation';
   end if;
   -- Step 2: the flag as it was, locked, then the change and its log line together.
   select feature_flags.is_enabled into was_on from public.feature_flags
@@ -13112,7 +13114,7 @@ $$;
 ALTER FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) IS 'Contest staff: switch the writing days week, the milestones or the reading goal on or off, logged like a Settings flag (NEWLOOK-3c, reading goal).';
+COMMENT ON FUNCTION "public"."admin_set_writing_feature_shown"("feature_key" "text", "turn_on" boolean) IS 'Contest staff: switch the writing days week, the milestones, the reading goal or the tips for new members on or off, logged like a Settings flag (NEWLOOK-3c, reading goal, A16).';
 
 
 
@@ -23031,6 +23033,34 @@ COMMENT ON FUNCTION "public"."close_finished_safety_checks"("target_country" "te
 
 
 
+CREATE OR REPLACE FUNCTION "public"."close_member_hint"("wanted_key" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+begin
+  if caller_id is null or public.is_staff_account(caller_id) then
+    raise exception 'Log in to close tips.' using errcode = 'insufficient_privilege';
+  end if;
+  if not coalesce(public.member_hint_key_is_known(wanted_key), false) then
+    raise exception 'No tip has this name.' using errcode = 'check_violation';
+  end if;
+  insert into public.member_hints (user_id, hint_key, closed_at)
+  values (caller_id, wanted_key, now())
+  on conflict (user_id, hint_key) do update
+    set closed_at = coalesce(member_hints.closed_at, now());
+end;
+$$;
+
+
+ALTER FUNCTION "public"."close_member_hint"("wanted_key" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."close_member_hint"("wanted_key" "text") IS 'Closes a tip for new members for good for the caller (board A16).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."close_unused_account"("target_user_id" "uuid") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -26337,6 +26367,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_tables"() RETURNS TABLE("table_
     ('library_entries', true, null),
     ('live_session_reminders', true, null),
     ('manual_age_checks', true, null),
+    ('member_hints', true, null),
     ('member_last_active', true, null),
     ('messages', true, null),
     ('moderator_mail_messages', true, null),
@@ -36877,6 +36908,22 @@ COMMENT ON FUNCTION "public"."member_handle_problem"("target_user_id" "uuid", "c
 
 
 
+CREATE OR REPLACE FUNCTION "public"."member_hint_key_is_known"("wanted_key" "text") RETURNS boolean
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$
+  select wanted_key in ('home_tips', 'read_genres', 'story_comments', 'story_stats', 'editor_drafts',
+                        'comment_box', 'profile_safety', 'write_guides');
+$$;
+
+
+ALTER FUNCTION "public"."member_hint_key_is_known"("wanted_key" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."member_hint_key_is_known"("wanted_key" "text") IS 'True for the Home box and the seven hints of board A16; the table''s check says the same.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."message_age_group"("person" "public"."profiles") RETURNS "text"
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
@@ -38654,6 +38701,41 @@ ALTER FUNCTION "public"."my_login_methods"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."my_login_methods"() IS 'The caller''s ways to log in, for Settings (S1-E2-09).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."my_member_hints"() RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+begin
+  if caller_id is null then
+    raise exception 'Log in to see tips.' using errcode = 'insufficient_privilege';
+  end if;
+  return jsonb_build_object(
+    'is_shown', public.is_feature_enabled('member_tips'),
+    'is_staff', public.is_staff_account(caller_id),
+    'joined_on', (select to_char((profiles.created_at at time zone 'Europe/Bucharest')::date, 'YYYY-MM-DD')
+                  from public.profiles where profiles.id = caller_id),
+    'today', to_char(public.romania_today(), 'YYYY-MM-DD'),
+    'hints', coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'key', member_hints.hint_key,
+               'times_shown', member_hints.times_shown,
+               'last_shown_on', to_char(member_hints.last_shown_on, 'YYYY-MM-DD'),
+               'is_closed', member_hints.closed_at is not null)
+             order by member_hints.hint_key)
+      from public.member_hints where member_hints.user_id = caller_id), '[]'::jsonb));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."my_member_hints"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_member_hints"() IS 'The caller''s tips for new members: the staff switch, the day the account was made, today and each tip''s state (board A16).';
 
 
 
@@ -40775,6 +40857,42 @@ ALTER FUNCTION "public"."note_i_am_online"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."note_i_am_online"() IS 'Records that the caller is online, only while their online status is on (S1-E13-01).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."note_member_hint_shown"("wanted_key" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  caller_id uuid := (select auth.uid());
+  today date := public.romania_today();
+begin
+  -- Step 1: a signed-in member; staff never see tips (CLAUDE.md, staff view-only).
+  if caller_id is null or public.is_staff_account(caller_id) then
+    raise exception 'Log in to see tips.' using errcode = 'insufficient_privilege';
+  end if;
+  if not coalesce(public.member_hint_key_is_known(wanted_key), false) then
+    raise exception 'No tip has this name.' using errcode = 'check_violation';
+  end if;
+  -- Step 2: the first day makes the row; a later day adds one, up to three; the same day,
+  -- a closed hint or a hint already shown three times changes nothing.
+  insert into public.member_hints (user_id, hint_key, times_shown, last_shown_on)
+  values (caller_id, wanted_key, 1, today)
+  on conflict (user_id, hint_key) do update
+    set times_shown = member_hints.times_shown + 1,
+        last_shown_on = today
+    where member_hints.closed_at is null
+      and member_hints.times_shown < 3
+      and member_hints.last_shown_on is distinct from today;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."note_member_hint_shown"("wanted_key" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."note_member_hint_shown"("wanted_key" "text") IS 'Counts a day on which a tip for new members showed to the caller, once a day and at most three days (board A16).';
 
 
 
@@ -69783,6 +69901,44 @@ COMMENT ON COLUMN "public"."manual_age_checks"."user_id" IS 'The person asking; 
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."member_hints" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "hint_key" "text" NOT NULL,
+    "times_shown" smallint DEFAULT 0 NOT NULL,
+    "last_shown_on" "date",
+    "closed_at" timestamp with time zone,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "member_hints_known_key" CHECK (("hint_key" = ANY (ARRAY['home_tips'::"text", 'read_genres'::"text", 'story_comments'::"text", 'story_stats'::"text", 'editor_drafts'::"text", 'comment_box'::"text", 'profile_safety'::"text", 'write_guides'::"text"]))),
+    CONSTRAINT "member_hints_times_shown_range" CHECK ((("times_shown" >= 0) AND ("times_shown" <= 3)))
+);
+
+
+ALTER TABLE "public"."member_hints" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."member_hints" IS 'kind: user_action
+Which tips for new members a member has seen and closed: a key, how many days it showed (at most 3) and when it was closed. Personal data: the member''s own; nobody else reads it (board A16).';
+
+
+
+COMMENT ON COLUMN "public"."member_hints"."hint_key" IS 'home_tips (the Home box) or one of the seven hints in place (H1 to H7 of the brief).';
+
+
+
+COMMENT ON COLUMN "public"."member_hints"."times_shown" IS 'How many days the hint showed without an answer; at 3 it stops for good.';
+
+
+
+COMMENT ON COLUMN "public"."member_hints"."last_shown_on" IS 'The last day (Romania time) it showed, so one day counts once.';
+
+
+
+COMMENT ON COLUMN "public"."member_hints"."closed_at" IS 'When Got it, Hide these tips or the thing it explains closed it for good; null while open.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."member_last_active" (
     "user_id" "uuid" NOT NULL,
     "active_on" "date" NOT NULL,
@@ -72607,6 +72763,16 @@ ALTER TABLE ONLY "public"."markets"
 
 ALTER TABLE ONLY "public"."markets"
     ADD CONSTRAINT "markets_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."member_hints"
+    ADD CONSTRAINT "member_hints_one_per_key" UNIQUE ("user_id", "hint_key");
+
+
+
+ALTER TABLE ONLY "public"."member_hints"
+    ADD CONSTRAINT "member_hints_pkey" PRIMARY KEY ("id");
 
 
 
@@ -75606,6 +75772,14 @@ CREATE OR REPLACE TRIGGER "markets_set_updated_at" BEFORE UPDATE ON "public"."ma
 
 
 
+CREATE OR REPLACE TRIGGER "member_hints_refuse_user_id_change" BEFORE UPDATE ON "public"."member_hints" FOR EACH ROW EXECUTE FUNCTION "public"."refuse_user_id_change"('user_id');
+
+
+
+CREATE OR REPLACE TRIGGER "member_hints_set_updated_at" BEFORE UPDATE ON "public"."member_hints" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
 CREATE OR REPLACE TRIGGER "member_last_active_set_updated_at" BEFORE UPDATE ON "public"."member_last_active" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -77453,6 +77627,11 @@ ALTER TABLE ONLY "public"."live_sessions"
 
 ALTER TABLE ONLY "public"."manual_age_checks"
     ADD CONSTRAINT "manual_age_checks_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."member_hints"
+    ADD CONSTRAINT "member_hints_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
 
 
@@ -79864,6 +80043,17 @@ CREATE POLICY "markets_select_public" ON "public"."markets" FOR SELECT TO "authe
 
 
 COMMENT ON POLICY "markets_select_public" ON "public"."markets" IS 'Allows anyone, signed out included, to read which countries are open; nothing in it is personal (S1-E2-10).';
+
+
+
+ALTER TABLE "public"."member_hints" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "member_hints_select_own" ON "public"."member_hints" FOR SELECT TO "authenticated" USING (("user_id" = ( SELECT "auth"."uid"() AS "uid")));
+
+
+
+COMMENT ON POLICY "member_hints_select_own" ON "public"."member_hints" IS 'The member reads their own tips'' state; nobody else (board A16). Changes go through note_member_hint_shown() and close_member_hint().';
 
 
 
@@ -83829,6 +84019,11 @@ REVOKE ALL ON FUNCTION "public"."close_finished_safety_checks"("target_country" 
 
 
 
+REVOKE ALL ON FUNCTION "public"."close_member_hint"("wanted_key" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."close_member_hint"("wanted_key" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."close_unused_account"("target_user_id" "uuid") FROM PUBLIC;
 
 
@@ -85700,6 +85895,11 @@ REVOKE ALL ON FUNCTION "public"."member_handle_problem"("target_user_id" "uuid",
 
 
 
+REVOKE ALL ON FUNCTION "public"."member_hint_key_is_known"("wanted_key" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."member_hint_key_is_known"("wanted_key" "text") TO "authenticated";
+
+
+
 REVOKE ALL ON FUNCTION "public"."message_age_group"("person" "public"."profiles") FROM PUBLIC;
 
 
@@ -85949,6 +86149,11 @@ REVOKE ALL ON FUNCTION "public"."my_live_story_id"("story_slug" "text") FROM PUB
 REVOKE ALL ON FUNCTION "public"."my_login_methods"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_login_methods"() TO "anon";
 GRANT ALL ON FUNCTION "public"."my_login_methods"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."my_member_hints"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_member_hints"() TO "authenticated";
 
 
 
@@ -86266,6 +86471,11 @@ GRANT ALL ON FUNCTION "public"."note_active_minute"("is_reading" boolean) TO "au
 
 REVOKE ALL ON FUNCTION "public"."note_i_am_online"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."note_i_am_online"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."note_member_hint_shown"("wanted_key" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."note_member_hint_shown"("wanted_key" "text") TO "authenticated";
 
 
 
@@ -90200,6 +90410,11 @@ GRANT SELECT ON TABLE "public"."live_sessions" TO "authenticated";
 
 GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."manual_age_checks" TO "service_role";
 GRANT SELECT ON TABLE "public"."manual_age_checks" TO "authenticated";
+
+
+
+GRANT REFERENCES,TRIGGER,TRUNCATE,MAINTAIN ON TABLE "public"."member_hints" TO "service_role";
+GRANT SELECT ON TABLE "public"."member_hints" TO "authenticated";
 
 
 
