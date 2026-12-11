@@ -17,7 +17,11 @@
     "logIn": "Get in",
     "listLabel": "Certificates",
     "contestPlace": "{{productName}} contest",
-    "code": "code {{code}}"
+    "code": "code {{code}}",
+    "howTitle": "How certificates work",
+    "howGiven": "Teachers and {{productName}} contests give them for programmes and contests taken part in.",
+    "howPrint": "Open one to choose the printed name and the language, then print it or save a PDF.",
+    "howName": "The pen name prints unless a real name is added; only the pupil and the teacher see it."
   },
   "page": {
     "documentTitle": "Certificate: {{programme}}",

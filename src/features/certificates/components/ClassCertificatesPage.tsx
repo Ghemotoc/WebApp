@@ -43,7 +43,10 @@ function SignedCertificates({ slug }: { slug: string }) {
   const { t } = useCertificatesTranslation();
   const read = useClassCertificates(slug);
   return (
-    <section aria-labelledby="signed-certificates-heading" className="flex flex-col gap-4">
+    <section
+      aria-labelledby="signed-certificates-heading"
+      className="flex flex-col gap-4 rounded-card bg-surface p-6"
+    >
       <h2 id="signed-certificates-heading" className="m-0 type-heading text-ink-heading">
         {t('class.issuedTitle')}
       </h2>
@@ -212,7 +215,6 @@ function ClassCertificatesBody({ slug, space }: { slug: string; space: Space | n
   }
   return (
     <>
-      <ClassSectionTabs slug={slug} isTeacher />
       <NewResults space={space} />
       <SignedCertificates slug={slug} />
     </>
@@ -230,12 +232,19 @@ export function ClassCertificatesPage() {
   const space = useSpace(spaceSlug);
   const name = space.data?.name ?? '';
   return (
-    <PageContainer className="flex max-w-[1280px] flex-col gap-8 pt-6 pb-12 md:gap-12 lg:gap-16 lg:pt-12 lg:pb-20">
+    <PageContainer className="flex flex-col gap-10 py-8">
       <title>{t('class.documentTitle', { name })}</title>
       <SpaceBreadcrumb space={{ slug: spaceSlug, name }} current={t('class.title')} />
-      <header className="flex flex-col gap-2">
-        <h1 className="m-0 page-title break-words">{t('class.title')}</h1>
-        <p className="m-0 max-w-[34em] type-body text-ink-muted">{t('class.pageIntro')}</p>
+      {/* The header of board G14: the title, the class, the lead line and the class's sections. */}
+      <header className="flex flex-col items-start gap-3">
+        <h1 className="m-0 type-display break-words text-ink-heading">{t('class.title')}</h1>
+        {name !== '' && <MetaLine facts={[{ text: name }]} />}
+        <p className="m-0 type-lead text-ink">{t('class.pageIntro')}</p>
+        {space.data?.viewer.membership === 'owner' && (
+          <div className="pt-2">
+            <ClassSectionTabs slug={spaceSlug} isTeacher />
+          </div>
+        )}
       </header>
       <ClassCertificatesBody slug={spaceSlug} space={space.data} />
     </PageContainer>
