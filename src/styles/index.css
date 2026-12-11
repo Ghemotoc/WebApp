@@ -46,6 +46,21 @@
   --focus-ring: var(--band-text);
 }
 
+/*
+ * Links on the sky, yellow and pink cards (NEWLOOK-QA, 11 Dec 2026). COLOURS-1 (+20% saturation,
+ * Robert, canvas V56) made raspberry #ca064b too light for these fills: 4.38:1 on sky, 4.35:1 on
+ * pink and 3.59:1 on yellow, under the WCAG 2.2 AA 4.5:1 that axe checks. Inside these cards a
+ * link takes the card's own word colour (--on-card: Revolver by day, 13:1 or more; white at
+ * night) and keeps its underline, so it still reads as a link. The lilac card keeps raspberry
+ * (5.19:1). The pairs on-card/card-* are in contrast-pairs.ts; docs/board-fixes.md has the row.
+ */
+.bg-card-sky,
+.bg-card-yellow,
+.bg-card-pink {
+  --link: var(--on-card);
+  --link-hover: var(--on-card);
+}
+
 @utility eyebrow {
   font-family: var(--font-eyebrow);
   font-size: 12px;
