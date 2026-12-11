@@ -49,8 +49,8 @@ const paperColour = { light: 'rgb(255, 255, 255)', night: 'rgb(14, 14, 16)' };
 
 /** The home heading in each language. */
 const homeHeading = {
-  ro: 'Scrie povești. Fii citit.',
-  en: 'Write stories. Get read.',
+  ro: 'Citește mai mult. Scrie mai mult. Discută cu lumea.',
+  en: 'Read more. Write more. Talk about it.',
 };
 
 /** Waits until every entrance animation has finished, so checks see the final colours. */

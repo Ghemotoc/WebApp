@@ -54,7 +54,9 @@ test.describe('Website CMS (S1-E11-06, S1-E11-10, S1-E11-12, S1-E5-08)', () => {
 
   test('a visitor reads the home page from the CMS', async ({ browser }) => {
     const page = await openAs(browser, null, '/', 'ro');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Scrie povești. Fii citit.');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Citește mai mult. Scrie mai mult. Discută cu lumea.',
+    );
     // The age line under the buttons comes from the CMS too; the safety lines it replaced are
     // no longer drawn on the landing (NEWLOOK-3b, board A02).
     // The same age words also close the "Start in 3 steps" first step, so take the hero's line.

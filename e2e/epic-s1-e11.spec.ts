@@ -245,7 +245,7 @@ test.describe('epic S1-E11 journeys', () => {
     // whatever their interface language (decided 17 Oct 2026, 19:16).
     const american = await openAsVisitor(browser, '/', 'ro', 'US');
     await expect(american.getByRole('heading', { level: 1 })).toHaveText(
-      'Write stories. Get read.',
+      'Read more. Write more. Talk about it.',
     );
   });
 
