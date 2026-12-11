@@ -3,12 +3,13 @@
  *
  * Who uses it: LegalCentrePage, once the versions have loaded.
  * What it shows: two columns from a tablet up, as on board J08 (user stories, bundle 10). The main
- * column holds the title and the board's one-line introduction; the status line (draft, version,
- * date, languages); notes when the text is a draft translation, when it is shown in English because
- * the reader's language has none yet (drafting notes stay off the page, AUDIT-1); the document's own
- * "In short" in the same tinted box as each section's; then the sections one under another, each
- * with its full text folded. The side column holds the version history and "Questions or a
- * report?". On a phone the side column follows the main one.
+ * column holds the title and the board's one-line introduction; the status line (version, date,
+ * languages); a note when the text is shown in English because the reader's language has none yet
+ * (drafting notes stay off the page, AUDIT-1); the document's own "In short" in the same tinted box
+ * as each section's; then the sections one under another, each with its full text folded. The side
+ * column holds "Questions or a report?". On a phone the side column follows the main one.
+ * No "Draft" label, lawyer note or version history shows to readers (Robert, 9 Dec 2026: nothing
+ * public says "draft"; earlier versions stay in the database and the acceptance records).
  * What it calls: fillBrandTokens (brand values from src/config/brand.ts) and parseLegalDocument.
  */
 import { useTranslation } from 'react-i18next';
@@ -26,7 +27,6 @@ import { LegalMarkdown } from './LegalMarkdown';
 import { LegalSectionCard } from './LegalSectionCard';
 import { CountryLegalSections } from './CountryLegalSections';
 import { LegalQuestions } from './LegalQuestions';
-import { LegalVersionHistory } from './LegalVersionHistory';
 import { languageAttributes } from '@/lib/text-direction';
 
 /** What the view needs. */
@@ -37,8 +37,8 @@ interface LegalDocumentViewProps {
 }
 
 /**
- * The status line under the title: draft or checked, version, date and languages (a meta line
- * since CALM-9d).
+ * The status line under the title: version, date and languages (a meta line since CALM-9d).
+ * It carries no draft or checked state (Robert, 9 Dec 2026).
  *
  * @returns a labelled meta line
  */
@@ -48,15 +48,11 @@ function LegalStatusPills({ chosen }: Pick<LegalDocumentViewProps, 'chosen'>) {
   const hasBothLanguages = ['ro', 'en'].every((language) =>
     history[0]?.languages.includes(language),
   );
-  // CALM-9d: one meta line, the draft or checked state first in bold, then the facts.
+  // CALM-9d: one meta line of facts, the version first.
   return (
     <MetaLine
       label={t('status.label')}
       facts={[
-        {
-          text: current.is_lawyer_reviewed ? t('status.reviewed') : t('status.draft'),
-          kind: 'state',
-        },
         { text: t('status.version', { version: current.version_label }) },
         {
           text: t('status.updated', { date: formatLegalDate(current.published_at, i18n.language) }),
@@ -102,7 +98,6 @@ export function LegalDocumentView({ documentSlug, chosen }: LegalDocumentViewPro
   // Step 1: fill the brand values, then cut the text into its parts.
   const body = fillBrandTokens(current.body_markdown, brand);
   const parsed = parseLegalDocument(body);
-  const isDraftTranslation = current.language === 'ro' && !current.is_lawyer_reviewed;
 
   return (
     <div className="flex flex-wrap items-start gap-x-16 gap-y-12">
@@ -111,8 +106,7 @@ export function LegalDocumentView({ documentSlug, chosen }: LegalDocumentViewPro
         className="flex min-w-0 flex-[999_1_560px] flex-col gap-8 lg:max-w-[760px]"
       >
         <LegalDocumentHeader documentSlug={documentSlug} chosen={chosen} />
-        {/* Notes about the text itself. */}
-        {isDraftTranslation && <Notice tone="warning">{t('translationDraft')}</Notice>}
+        {/* A note when the text is in English because the reader's language has none yet. */}
         {chosen.isFallbackLanguage && <Notice tone="info">{t('fallbackLanguage')}</Notice>}
         {/* The document's own summary, in the tinted box every section's short version uses. */}
         <div className="flex flex-col gap-1 rounded-field bg-tint p-4">
@@ -134,7 +128,6 @@ export function LegalDocumentView({ documentSlug, chosen }: LegalDocumentViewPro
         aria-label={t('sideColumnLabel')}
         className="flex min-w-0 flex-[1_1_260px] flex-col gap-12 lg:max-w-[360px]"
       >
-        <LegalVersionHistory history={chosen.history} />
         <LegalQuestions />
       </aside>
     </div>

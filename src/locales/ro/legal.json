@@ -7,7 +7,7 @@
     "terms": {
       "tab": "Termeni",
       "name": "Termenii",
-      "intro": "Acordul dintre tine și {{productName}}. Citește versiunea scurtă din fiecare casetă. Textul complet este sub ea, ca ciornă pe care un avocat român o verifică înainte de lansare."
+      "intro": "Acordul dintre tine și {{productName}}. Citește versiunea scurtă din fiecare casetă. Textul complet este sub ea."
     },
     "privacy": {
       "tab": "Nota de confidențialitate",
@@ -32,23 +32,14 @@
   },
   "status": {
     "label": "Starea documentului",
-    "draft": "Ciornă: un avocat român o verifică înainte de lansare",
-    "reviewed": "Verificat de un avocat",
     "version": "Versiunea {{version}}",
     "updated": "Actualizat la {{date}}",
     "bothLanguages": "În română și engleză"
   },
-  "translationDraft": "Traducerea în română este o ciornă și nu a fost verificată de un avocat.",
   "fallbackLanguage": "Acest text nu este încă disponibil în limba ta, așa că îl arătăm în engleză.",
   "summaryHeading": "Pe scurt",
   "shortVersion": "Pe scurt",
   "fullText": "Text complet",
-  "history": {
-    "heading": "Istoricul versiunilor",
-    "item": "Versiunea {{version}} · {{date}}",
-    "draft": "Ciornă",
-    "note": "Fiecare versiune rămâne aici, în română și engleză. Găsești aceste pagini și la înscriere și în Setări."
-  },
   "loading": "Se încarcă documentul…",
   "loadFailed": {
     "title": "Nu am putut încărca această pagină",
