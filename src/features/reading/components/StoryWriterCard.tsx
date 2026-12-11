@@ -115,7 +115,10 @@ export function StoryWriterCard({ writer, isOwner }: { writer: StoryWriter; isOw
     // the writer in the box's first line, so "The writer" is a heading for screen readers only.
     <section
       aria-labelledby="story-writer-heading"
-      className="flex flex-col gap-3 rounded-card bg-surface p-6"
+      // min-w-0 and overflow-wrap:anywhere (inherited by every line inside): a very long name,
+      // bio or category with no space still breaks, so the box never pushes the page sideways
+      // at 320 px (size and fit rules, rule 21; break test).
+      className="flex min-w-0 flex-col gap-3 rounded-card bg-surface p-6 [overflow-wrap:anywhere]"
     >
       <h2 id="story-writer-heading" className="sr-only">
         {t('storyPage.writerHeading')}

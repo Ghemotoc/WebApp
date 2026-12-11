@@ -33,7 +33,7 @@ export function StorySideColumn({ story }: { story: StoryPageData }) {
     // of its own (kit `.w1024 .srows>aside`).
     <aside
       aria-label={t('storyPage.sideColumnLabel')}
-      className="grid content-start gap-6 min-[1024px]:col-span-2 min-[1024px]:grid-cols-2 min-[1200px]:col-span-1 min-[1200px]:grid-cols-1"
+      className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-6 min-[1024px]:col-span-2 min-[1024px]:grid-cols-2 min-[1200px]:col-span-1 min-[1200px]:grid-cols-1"
     >
       {/* A classic's author has no account: board B21 has no author box, and the author's name
           and translator sit in the hero (StoryHero), the source under the blurb (ClassicCredit). */}
