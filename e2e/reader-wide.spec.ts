@@ -82,6 +82,10 @@ async function openChapter(browser: Browser, width: number): Promise<Page> {
     'en',
   ] as const);
   const page = await context.newPage();
+  // Reduce motion stops the bar's and the rails' fades (src/styles/index.css), so axe measures
+  // the colours the page settles on, as checkScreen does; a fade caught half-way read as low
+  // contrast on the chapter bar after the scroll in the rails test.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(chapterPath);
   await expect(page.getByRole('heading', { level: 1, name: 'Capitolul lat' })).toBeVisible();
   return page;
