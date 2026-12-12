@@ -305,7 +305,7 @@ Because everything we store is needed for {{productName}} to work, the law doesn
 
 Every new script or stored item is checked before it goes live, so this list stays true.
 $legal_text$,
-  false, false, '2026-12-12T05:30:00Z'
+  false, false, '2026-12-12T05:00:00Z'
 from public.legal_documents where legal_documents.slug = 'privacy';
 
 insert into public.legal_document_versions (
@@ -607,7 +607,7 @@ Pentru că tot ce păstrăm este necesar ca {{productName}} să funcționeze, le
 
 Fiecare script nou sau element păstrat nou este verificat înainte să apară, ca această listă să rămână adevărată.
 $legal_text$,
-  false, false, '2026-12-12T05:30:00Z'
+  false, false, '2026-12-12T05:00:00Z'
 from public.legal_documents where legal_documents.slug = 'privacy';
 
 -- Writing right now (home page faces row): the Privacy notice 1.1 above is what makes it lawful to show,
