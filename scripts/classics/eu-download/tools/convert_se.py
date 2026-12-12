@@ -122,8 +122,17 @@ def table_blocks(table):
         if len(cells) == 2 and ("z3998:persona" in types_of(cells[0]) or not cell_text(cells[0])):
             text = speaker_line(cell_text(cells[0]), cell_text(cells[1]))
         else:
-            # Step 2: any other table (a cast list, a data table) keeps its cells in order.
-            text = ", ".join(filter(None, (cell_text(cell) for cell in cells)))
+            # Step 2: any other table (a cast list, a data table, Falstaff's tavern bill) keeps its
+            # cells in order. A comma separates them only where the cell doesn't already end in
+            # punctuation, so "Item, A capon," and "2s. 2d." don't become "A capon,, 2s." (12 Dec 2026).
+            text = ""
+            for piece in filter(None, (cell_text(cell) for cell in cells)):
+                if not text:
+                    text = piece
+                elif text[-1] in ",;:.!?":
+                    text += " " + piece
+                else:
+                    text += ", " + piece
         if text:
             blocks.append(text)
     return blocks
@@ -181,10 +190,18 @@ def blocks_of(node, depth):
                     blocks.append(f"### {text}")
             elif child.name == "header":
                 # A byline or note under the title ("By David Garrick, Esq.") is text too.
+                # A paragraph that is the section's own title (a stanza's "I" in a poem) is
+                # already its ### heading, so it isn't written twice (12 Dec 2026).
+                own_title = heading_of(node)
                 for paragraph in child.find_all("p", recursive=False):
                     text = tidy_paragraph(inline(paragraph))
-                    if text:
+                    if text and text != own_title:
                         blocks.append(text)
+                # An epigraph set in the header (Béranger above Poe's "The Fall of the House of
+                # Usher") is the author's choice of text, so it stays as a quotation (12 Dec 2026:
+                # the converter used to drop it).
+                for epigraph in child.find_all("blockquote", recursive=False):
+                    blocks.extend(quote(blocks_of(epigraph, depth)))
         elif name == "p":
             text = tidy_paragraph(inline(child))
             if text:

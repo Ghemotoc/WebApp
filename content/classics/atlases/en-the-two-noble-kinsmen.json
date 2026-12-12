@@ -1,0 +1,73 @@
+{
+  "id": "en-the-two-noble-kinsmen", "author": "William Shakespeare", "title": "The Two Noble Kinsmen",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "Palamon", "role": "protagonist", "gender": "he",
+     "sheet": {"occupation": "A Theban nobleman, nephew of King Creon", "personality": "Passionate and fierce.", "arc": "Captured by Theseus, he falls in love with Emilia at first sight and fights his cousin for her."}},
+    {"name": "Arcite", "role": "protagonist", "gender": "he",
+     "sheet": {"occupation": "A Theban nobleman, nephew of King Creon", "personality": "Courteous and brave.", "arc": "Released and banished, he returns in disguise to serve Emilia, wins the tournament and dies."}},
+    {"name": "Emilia", "role": "deuteragonist", "gender": "she", "sheet": {"occupation": "Hippolyta's sister", "personality": "Thoughtful; she cherishes a past friendship with a girl and cannot choose between the cousins."}},
+    {"name": "Theseus", "role": "supporting", "gender": "he", "sheet": {"occupation": "Duke of Athens"}},
+    {"name": "Hippolyta", "speaker": ["Hippolita"], "role": "minor", "gender": "she", "sheet": {"occupation": "Queen of the Amazons, Theseus's bride"}},
+    {"name": "Pirithous", "speaker": ["Perithous"], "role": "minor", "gender": "he", "sheet": {"occupation": "Theseus's dearest friend"}},
+    {"name": "The Jailer's Daughter", "speaker": ["Daughter"], "role": "supporting", "gender": "she",
+     "sheet": {"occupation": "Daughter of Palamon's jailer", "arc": "Falls in love with Palamon, frees him, is abandoned in the woods and goes mad."}},
+    {"name": "The Jailer", "speaker": ["Iailor"], "role": "minor", "gender": "he", "sheet": {"occupation": "Keeper of the prison"}},
+    {"name": "The Wooer", "speaker": ["Wooer"], "role": "minor", "gender": "he", "sheet": {"occupation": "The Jailer's Daughter's suitor", "backstory": "Pretends to be Palamon to cure her."}},
+    {"name": "The Doctor", "speaker": ["Doctor"], "role": "minor", "gender": "he", "sheet": {"occupation": "Treats the Daughter's madness"}},
+    {"name": "Gerrold", "speaker": ["Schoolmaster"], "role": "minor", "gender": "he", "sheet": {"occupation": "A pompous schoolmaster who leads the countrymen's morris dance"}},
+    {"name": "The Three Queens", "speaker": ["1. Queen", "2. Queen", "3. Queen", "All Queens"], "role": "minor", "gender": "she", "sheet": {"occupation": "Widows whose husbands died fighting Creon and lie unburied"}},
+    {"name": "The Countrymen", "speaker": ["1. Countreyman", "2. Countreyman", "3. Countreyman", "4. Countreyman"], "role": "minor", "gender": "he", "sheet": {"occupation": "Villagers who dance for Theseus"}},
+    {"name": "Valerius", "role": "minor", "gender": "he", "sheet": {"occupation": "A Theban nobleman"}},
+    {"name": "Creon", "role": "mentioned", "gender": "he", "sheet": {"occupation": "Tyrant King of Thebes, uncle of the kinsmen"}}
+  ],
+  "relationships": [
+    {"from": "Palamon", "to": "Arcite", "kind": "cousin_of", "cousin_degree": 1, "note": "Sworn friends until they see Emilia."},
+    {"from": "Palamon", "to": "Arcite", "kind": "enemy_of", "from_chapter": "Act II, Scene II"},
+    {"from": "Palamon", "to": "Emilia", "kind": "loves", "from_chapter": "Act II, Scene II"},
+    {"from": "Arcite", "to": "Emilia", "kind": "loves", "from_chapter": "Act II, Scene II"},
+    {"from": "Creon", "to": "Palamon", "kind": "custom", "custom_label": "uncle of", "reverse_label": "nephew of"},
+    {"from": "Creon", "to": "Arcite", "kind": "custom", "custom_label": "uncle of", "reverse_label": "nephew of"},
+    {"from": "Theseus", "to": "Hippolyta", "kind": "partner_of"},
+    {"from": "Hippolyta", "to": "Emilia", "kind": "sibling_of"},
+    {"from": "Theseus", "to": "Pirithous", "kind": "friend_of"},
+    {"from": "Theseus", "to": "Creon", "kind": "enemy_of"},
+    {"from": "The Jailer", "to": "The Jailer's Daughter", "kind": "parent_of"},
+    {"from": "The Jailer's Daughter", "to": "Palamon", "kind": "loves"},
+    {"from": "The Wooer", "to": "The Jailer's Daughter", "kind": "loves"},
+    {"from": "Arcite", "to": "Theseus", "kind": "works_for", "note": "In disguise, as Emilia's attendant.", "from_chapter": "Act II, Scene V"},
+    {"from": "Palamon", "to": "Emilia", "kind": "partner_of", "note": "Given to him after Arcite's death.", "from_chapter": "Act V, Scene IV"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [{"title": "What the play is about", "body": "Two cousins and devoted friends, Palamon and Arcite, are taken prisoner by Theseus of Athens. From their cell they both fall in love with Emilia, and their friendship turns to rivalry. Meanwhile the jailer's daughter, in love with Palamon, sets him free and goes mad when he leaves her."}]},
+    {"preset": "world", "entries": [
+      {"title": "Athens", "body": "Theseus's city, where the play begins with a wedding interrupted by three mourning queens.", "tags": ["place"]},
+      {"title": "Thebes", "body": "Ruled by the tyrant Creon, whom Theseus defeats.", "tags": ["place"]},
+      {"title": "The prison", "body": "Where the cousins first see Emilia in the garden below.", "tags": ["place"]},
+      {"title": "The forest", "body": "Where the cousins meet to fight and the Jailer's Daughter wanders mad.", "tags": ["place"]},
+      {"title": "The temples", "body": "Before the tournament Arcite prays to Mars, Palamon to Venus and Emilia to Diana.", "tags": ["place"]},
+      {"title": "The pillar", "body": "The tournament's rule: the loser and his knights are to be executed.", "tags": ["object"]}]},
+    {"preset": "themes", "entries": [
+      {"title": "Friendship and love", "body": "Love for one woman destroys a friendship sworn for life."},
+      {"title": "Chance and the gods", "body": "Each god answers the prayer made to it, in a way no one expected."},
+      {"title": "Madness and love", "body": "The Jailer's Daughter's madness mirrors the cousins' more 'noble' folly."}]},
+    {"preset": "sources", "entries": [{"title": "Where the story comes from", "body": "Based on Chaucer's Knight's Tale from The Canterbury Tales. Written about 1613 to 1614 with John Fletcher; first printed in 1634. The text here follows the Oxford 1908 edition by C. F. Tucker Brooke."}]}
+  ],
+  "events": [
+    {"chapter": "Prologue", "title": "Prologue", "from_chapter": "", "description": "The speaker presents a story from Chaucer."},
+    {"chapter": "Act I, Scene I", "title": "The three queens", "description": "Three widowed queens interrupt Theseus's wedding to beg him to make war on Creon, who will not let them bury their husbands. He agrees."},
+    {"chapter": "Act I, Scene II", "title": "The cousins at Thebes", "description": "Palamon and Arcite despise their uncle Creon but agree to fight for Thebes."},
+    {"chapter": "Act I, Scene IV", "title": "Taken prisoner", "description": "After the victory the wounded cousins are found and taken to Athens as prisoners."},
+    {"chapter": "Act II, Scene II", "title": "Emilia in the garden", "description": "The cousins swear eternal friendship in prison, then both see Emilia and quarrel bitterly over her."},
+    {"chapter": "Act II, Scene IV", "title": "The Daughter's love", "description": "The Jailer's Daughter confesses she loves Palamon and resolves to free him."},
+    {"chapter": "Act II, Scene V", "title": "Arcite in disguise", "description": "Banished, Arcite returns in disguise, wins at the games and is made Emilia's attendant."},
+    {"chapter": "Act III, Scene I", "title": "Meeting in the forest", "description": "The escaped Palamon finds Arcite in the woods; they agree to fight."},
+    {"chapter": "Act III, Scene V", "title": "The morris dance", "description": "The schoolmaster's countrymen, with the mad Daughter, dance for Theseus."},
+    {"chapter": "Act III, Scene VI", "title": "The fight interrupted", "description": "Theseus finds the cousins fighting and condemns them; the women plead, and he sets a tournament in a month instead, with death for the loser."},
+    {"chapter": "Act IV, Scene III", "title": "The Doctor's cure", "description": "The Doctor advises the Wooer to court the Daughter as Palamon."},
+    {"chapter": "Act V, Scene I", "title": "Prayers", "description": "Arcite prays to Mars, Palamon to Venus, Emilia to Diana."},
+    {"chapter": "Act V, Scene III", "title": "The tournament", "description": "Emilia will not watch; she hears reports as Arcite wins."},
+    {"chapter": "Act V, Scene IV", "title": "Arcite's fall", "description": "Palamon is at the block when news comes that Arcite's horse has thrown and crushed him. Dying, Arcite gives Emilia to his cousin."},
+    {"chapter": "Epilogue", "title": "Epilogue", "description": "The speaker asks the audience to be kind."}
+  ]
+}

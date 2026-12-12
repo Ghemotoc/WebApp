@@ -19,6 +19,10 @@
 -- A chapter's "kind" (CHAPTER-KINDS: prologue, epilogue, …) is set, or corrected on a second run.
 -- A collection we only partly have also lists its missing parts (missing_parts; B21, B22).
 -- Followers are not told (tell_followers false), so the load sends no notifications.
+-- Sources (Robert, 12 Dec 2026: no classic may say "Source to be added"): a story found with no
+-- classic_works row gets one from the pack, and a row with an empty source takes the pack's source;
+-- a source staff already saved is never overwritten. A work with "details_only": true only has its
+-- details saved this way: it is never created and its chapters are left as they are.
 -- pg_temp.repair_classic_chapter(saved, new_title, new_body, owner): gives a loaded classic chapter
 -- the pack's text and title. A live chapter changes at once and keeps the earlier text among its
 -- versions (chapter_revisions), the way admin_fix_classic_typo() does; a draft changes in place.
@@ -95,10 +99,15 @@ begin
   on conflict (name) do nothing;
   select classic_authors.id into author_id from public.classic_authors where classic_authors.name = work ->> 'author';
   -- Step 3: the story, found again by title and author when an earlier part already made it.
+  -- The first classics (the demo top-up of 24 Oct 2026) were published before Staff › Classics
+  -- and have no classic_works row, so the row is not required here; Step 3c adds it.
   select stories.id into saved_story_id from public.stories
-  join public.classic_works on classic_works.story_id = stories.id
   where stories.classic_author_id = author_id and stories.title = clean_title
     and stories.deleted_at is null and stories.edition_of_story_id is null;
+  -- A work sent only for its details is never created here (Step 3d keeps its text alone).
+  if saved_story_id is null and coalesce((work ->> 'details_only')::boolean, false) then
+    return clean_title || ': not found, nothing to save';
+  end if;
   -- The work's form: Plays exists from FORMS-1 (27 Nov 2026); a database without it yet files a
   -- play under Fiction, and the next run moves it.
   if not exists (select 1 from public.categories where categories.slug = work ->> 'category') then
@@ -134,6 +143,31 @@ begin
     values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
       'Bulk load of public-domain classics (Robert, 26 Nov 2026)', public.classic_work_json(saved_story_id));
   end if;
+  -- Step 3c: no classic should say "Source to be added." (Robert, 12 Dec 2026). A story found
+  -- without its classic_works row gets one, and a row whose source is empty takes the pack's.
+  -- A source staff already saved is never overwritten.
+  if saved_story_id is not null and not exists (select 1 from public.classic_works
+       where classic_works.story_id = saved_story_id) then
+    insert into public.classic_works (story_id, kind, original_language, source_title, source_url,
+      first_published_year, added_by_user_id, details_checked,
+      translator_name, translator_died_year, translation_rights)
+    values (saved_story_id, (work ->> 'kind')::public.classic_kind,
+      coalesce(work ->> 'original_language', work ->> 'language'),
+      work ->> 'source_title', work ->> 'source_url', (work ->> 'first_published')::integer, owner_id, true,
+      work ->> 'translator_name', (work ->> 'translator_died_year')::integer, work ->> 'translation_rights');
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
+    values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
+      'Source and details added to an early classic (Robert, 12 Dec 2026)', public.classic_work_json(saved_story_id));
+  elsif saved_story_id is not null and nullif(btrim(coalesce(work ->> 'source_url', '')), '') is not null
+        and exists (select 1 from public.classic_works where classic_works.story_id = saved_story_id
+                    and (nullif(btrim(coalesce(classic_works.source_title, '')), '') is null
+                         or nullif(btrim(coalesce(classic_works.source_url, '')), '') is null)) then
+    update public.classic_works set source_title = work ->> 'source_title', source_url = work ->> 'source_url'
+    where classic_works.story_id = saved_story_id;
+    insert into public.audit_log (user_id, action, target_type, target_id, target_user_id, reason, after_values)
+    values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
+      'Missing source added (Robert, 12 Dec 2026)', public.classic_work_json(saved_story_id));
+  end if;
   -- Step 3b: a work still protected in some countries (Orwell in the United States, Peter Pan in
   -- the United Kingdom; Robert, 27 Nov 2026) is hidden there through COUNTRY-1's column, which
   -- also keeps it out of sitemaps and marks its pages noindex (CALM-9s). This runs on every part,
@@ -149,6 +183,10 @@ begin
     values (owner_id, 'classics.work_saved', 'stories', saved_story_id::text, classics_id,
       'Hidden where still under copyright (Robert, 27 Nov 2026)',
       jsonb_build_object('hidden_in_countries', work -> 'hidden_in_countries'));
+  end if;
+  -- Step 3d: a work that only needed its details (Step 3c) keeps its text as it is.
+  if coalesce((work ->> 'details_only')::boolean, false) then
+    return clean_title || ': details saved';
   end if;
   -- Step 4: the chapters this part carries, each checked like a writer's chapter.
   -- CHAPTER-KINDS: each chapter may name its kind ("prologue", "epilogue", …; chapter_kinds()),
