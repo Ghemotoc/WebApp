@@ -1,0 +1,71 @@
+{
+  "id": "en-coriolanus", "author": "William Shakespeare", "title": "Coriolanus",
+  "public_areas": ["characters", "relationship_map", "family_tree", "bible", "timeline"],
+  "characters": [
+    {"name": "Coriolanus", "speaker": ["Coriolanus", "Marcius"], "role": "protagonist", "gender": "he",
+     "sheet": {"also_known_as": "Caius Marcius", "occupation": "A Roman general", "personality": "Fearless in battle, proud, and openly contemptuous of the common people.",
+               "arc": "Earns the name Coriolanus by taking the city of Corioles, fails to win the people's votes, is banished, joins his enemy and spares Rome at his mother's plea.",
+               "key_lines": "\"You common cry of curs!\"; \"There is a world elsewhere.\""}},
+    {"name": "Volumnia", "role": "deuteragonist", "gender": "she", "sheet": {"occupation": "Coriolanus's mother", "personality": "Fierce and proud; she raised her son for war."}},
+    {"name": "Menenius Agrippa", "speaker": ["Menenius"], "role": "supporting", "gender": "he", "sheet": {"occupation": "An old patrician, Coriolanus's friend", "personality": "Humorous, talkative and a skilled peacemaker."}},
+    {"name": "Tullus Aufidius", "speaker": ["Aufidius"], "role": "antagonist", "gender": "he", "sheet": {"occupation": "General of the Volscians", "backstory": "Coriolanus's great rival in war."}},
+    {"name": "Virgilia", "role": "minor", "gender": "she", "sheet": {"occupation": "Coriolanus's wife", "personality": "Quiet and gentle; 'my gracious silence', he calls her."}},
+    {"name": "Young Marcius", "role": "mentioned", "gender": "he", "sheet": {"occupation": "Coriolanus's small son"}},
+    {"name": "Valeria", "role": "minor", "gender": "she", "sheet": {"occupation": "A friend of Virgilia"}},
+    {"name": "Sicinius Velutus", "speaker": ["Sicinius"], "role": "antagonist", "gender": "he", "sheet": {"occupation": "Tribune of the people"}},
+    {"name": "Junius Brutus", "speaker": ["Brutus"], "role": "antagonist", "gender": "he", "sheet": {"occupation": "Tribune of the people"}},
+    {"name": "Cominius", "role": "supporting", "gender": "he", "sheet": {"occupation": "A Roman general and consul"}},
+    {"name": "Titus Lartius", "speaker": ["Lartius"], "role": "minor", "gender": "he", "sheet": {"occupation": "A Roman general"}},
+    {"name": "The Citizens", "speaker": ["First Citizen", "Second Citizen", "Third Citizen", "Fourth Citizen", "Citizens", "Citizen"], "role": "minor", "gender": "they", "sheet": {"occupation": "The hungry plebeians of Rome"}},
+    {"name": "The Volscian servingmen", "speaker": ["First Servingman", "Second Servingman", "Third Servingman", "First Servingman+Second Servingman"], "role": "minor", "gender": "he", "sheet": {"occupation": "Servants in Aufidius's house"}}
+  ],
+  "relationships": [
+    {"from": "Volumnia", "to": "Coriolanus", "kind": "parent_of", "note": "The strongest bond in the play."},
+    {"from": "Coriolanus", "to": "Virgilia", "kind": "partner_of"},
+    {"from": "Coriolanus", "to": "Young Marcius", "kind": "parent_of"},
+    {"from": "Virgilia", "to": "Young Marcius", "kind": "parent_of"},
+    {"from": "Virgilia", "to": "Valeria", "kind": "friend_of"},
+    {"from": "Menenius Agrippa", "to": "Coriolanus", "kind": "mentors", "note": "Like a father to him."},
+    {"from": "Cominius", "to": "Coriolanus", "kind": "ally_of"},
+    {"from": "Titus Lartius", "to": "Coriolanus", "kind": "ally_of"},
+    {"from": "Tullus Aufidius", "to": "Coriolanus", "kind": "enemy_of"},
+    {"from": "Tullus Aufidius", "to": "Coriolanus", "kind": "ally_of", "note": "Welcomes him as a partner against Rome, then resents him.", "from_chapter": "Act IV, Scene V"},
+    {"from": "Sicinius Velutus", "to": "Coriolanus", "kind": "enemy_of"},
+    {"from": "Junius Brutus", "to": "Coriolanus", "kind": "enemy_of"},
+    {"from": "Sicinius Velutus", "to": "Junius Brutus", "kind": "ally_of"},
+    {"from": "Coriolanus", "to": "The Citizens", "kind": "resents"},
+    {"from": "Tullus Aufidius", "to": "Coriolanus", "kind": "killed", "note": "With his conspirators.", "from_chapter": "Act V, Scene VI"}
+  ],
+  "world": [
+    {"preset": "premise", "entries": [{"title": "What the play is about", "body": "Caius Marcius, Rome's greatest soldier, wins the name Coriolanus in war but cannot bring himself to court the common people for their votes. Banished by the tribunes, he joins his old enemy Aufidius and marches on Rome, until his mother begs him to spare it."}]},
+    {"preset": "history", "entries": [
+      {"title": "Early Rome", "body": "Set in the early Roman Republic, about 490 BC, soon after the tribunes of the people were created to give the plebeians a voice.", "tags": ["history"]}]},
+    {"preset": "world", "entries": [
+      {"title": "Rome", "body": "A city split between patricians and hungry plebeians, with corn prices driving riots.", "tags": ["place"]},
+      {"title": "Corioles", "body": "Volscian city that Marcius takes almost single-handed.", "tags": ["place"]},
+      {"title": "Antium", "body": "Aufidius's home, where the banished Coriolanus goes in disguise.", "tags": ["place"]},
+      {"title": "The fable of the belly", "body": "Menenius calms the rioters with a parable: the senate is the belly that feeds the whole body.", "tags": ["image"]},
+      {"title": "The gown of humility", "body": "A would-be consul must wear it and show his wounds to the people to ask for their 'voices'.", "tags": ["object"]}]},
+    {"preset": "themes", "entries": [
+      {"title": "Politics and the people", "body": "Class war, food shortages and manipulation by tribunes and patricians alike."},
+      {"title": "Pride", "body": "Coriolanus's greatness and his downfall come from the same refusal to bend."},
+      {"title": "Mothers and sons", "body": "Volumnia made the warrior, and only she can unmake him."}]},
+    {"preset": "sources", "entries": [{"title": "Where the story comes from", "body": "Closely based on Plutarch's Life of Caius Martius Coriolanus in North's translation. Written about 1608; first printed in 1623."}]}
+  ],
+  "events": [
+    {"chapter": "Act I, Scene I", "title": "The corn riot", "from_chapter": "", "description": "Starving citizens riot. Menenius tells them the fable of the belly; Marcius insults them. War with the Volscians is announced."},
+    {"chapter": "Act I, Scene III", "title": "The women at home", "description": "Volumnia rejoices that her son goes to war; Virgilia fears for him."},
+    {"chapter": "Act I, Scene IV", "title": "Alone inside Corioles", "description": "Marcius chases the enemy through the gates, which shut behind him; he fights his way out."},
+    {"chapter": "Act I, Scene VIII", "title": "Marcius and Aufidius", "description": "The two rivals fight; Aufidius's men drag him away."},
+    {"chapter": "Act I, Scene IX", "title": "A new name", "description": "Cominius gives Marcius the name Coriolanus for his victory."},
+    {"chapter": "Act II, Scene III", "title": "The gown of humility", "description": "Coriolanus grudgingly asks the citizens for their votes; the tribunes persuade them to take them back."},
+    {"chapter": "Act III, Scene I", "title": "Riot in the market-place", "description": "Coriolanus rages against the tribunes' power; they call for his death."},
+    {"chapter": "Act III, Scene II", "title": "Volumnia's advice", "description": "His mother persuades him to go back and speak mildly."},
+    {"chapter": "Act III, Scene III", "title": "Banished", "description": "Goaded by the word 'traitor', Coriolanus explodes and is banished. He banishes Rome in return."},
+    {"chapter": "Act IV, Scene V", "title": "To Aufidius", "description": "Disguised, Coriolanus comes to Aufidius's house in Antium and offers his services against Rome."},
+    {"chapter": "Act V, Scene II", "title": "Menenius turned away", "description": "Coriolanus refuses to see his old friend."},
+    {"chapter": "Act V, Scene III", "title": "The mother's plea", "description": "Volumnia, Virgilia and his son kneel before him. He holds her by the hand, silent, and gives way: Rome is spared."},
+    {"chapter": "Act V, Scene IV", "title": "Rome rejoices", "description": "The tribunes learn the city is saved."},
+    {"chapter": "Act V, Scene VI", "title": "Death in Corioles", "description": "Aufidius calls him a traitor and a 'boy of tears'; the conspirators kill Coriolanus."}
+  ]
+}
