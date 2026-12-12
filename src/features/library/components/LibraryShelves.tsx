@@ -26,6 +26,7 @@ import type { ListedStory } from '@/features/discovery/api/storyLists';
 import type { DrawnCoverChoice } from '@/components/covers/coverDesigns';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 import { chapterOfPhrase } from '@/lib/chapter-kinds';
+import { coverWriterName } from '@/lib/coverWriterName';
 
 import {
   libraryShelves,
@@ -83,7 +84,7 @@ function LibraryStoryCard(props: {
   return (
     <StoryCard
       title={story.title}
-      writer={story.writer.displayName}
+      writer={coverWriterName(story.writer)}
       metaLine={`${category} · ${progress}${newChapter}`}
       cover={cover}
       href={`/s/${story.slug}`}

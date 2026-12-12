@@ -23,6 +23,7 @@ import { RankChip } from '@/features/forums/components/RankChip';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 
 import { languageOwnName } from '@/lib/language-names';
+import { coverWriterName } from '@/lib/coverWriterName';
 
 import type { ListedStory } from '../api/storyLists';
 import { translatorCredit } from '../lib/readCardLines';
@@ -134,7 +135,7 @@ export function ListedStoryCard(props: {
   return (
     <StoryCard
       title={story.title}
-      writer={story.writer.displayName}
+      writer={coverWriterName(story.writer)}
       language={story.languageCode}
       metaLine={props.metaLine ?? defaultMeta}
       secondLine={props.secondLine}

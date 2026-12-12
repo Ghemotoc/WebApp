@@ -14,6 +14,7 @@ import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 
 import type { DrawnCoverChoice } from '@/components/covers/coverDesigns';
 import type { ListedStory } from '@/features/discovery/api/storyLists';
+import { coverWriterName } from '@/lib/coverWriterName';
 
 import type { CardPlace } from '../api/library';
 import { useLibraryTranslation } from '../registerLibraryTranslations';
@@ -49,7 +50,7 @@ export function BookshelfBook({ story, cover }: { story: ListedStory; cover: Dra
   const drawn = (
     <DrawnCover
       title={story.title}
-      penName={story.writer.displayName}
+      penName={coverWriterName(story.writer)}
       choice={cover}
       size="tile"
       isDecorative

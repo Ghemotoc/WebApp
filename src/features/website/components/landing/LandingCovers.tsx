@@ -18,6 +18,7 @@ import { DrawnCover } from '@/components/covers/DrawnCover';
 import type { ListRequest } from '@/features/discovery/api/storyLists';
 import { useStoryShelf } from '@/features/discovery/hooks/useStoryShelf';
 import { useShuffledOnce } from '@/lib/shuffle';
+import { coverWriterName } from '@/lib/coverWriterName';
 
 /** How many covers a band draws (board A02). */
 const coverCount = 3;
@@ -69,7 +70,7 @@ export function LandingCovers({
           >
             <DrawnCover
               title={story.title}
-              penName={story.writer.displayName}
+              penName={coverWriterName(story.writer)}
               choice={resolveCoverChoice(story)}
               size="card"
               isDecorative

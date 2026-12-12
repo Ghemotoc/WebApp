@@ -21,6 +21,7 @@ import { useTranslation } from 'react-i18next';
 
 import { coverTitleFit } from '@/lib/cover-title';
 import { cn } from '@/lib/utils';
+import { coverWriterName } from '@/lib/coverWriterName';
 
 import { useStoryCoverPicture } from '../hooks/usePictures';
 
@@ -33,7 +34,7 @@ export interface StoryCoverArtProps {
     coverStyle?: string | null;
     /** The title and pen name the Picture label shows. */
     title?: string;
-    writer?: { displayName: string };
+    writer?: { handle?: string; displayName: string };
   };
   /** The drawn cover to show for drawn and automatic covers, and as the fall-back. */
   drawn: ReactNode;
@@ -77,7 +78,7 @@ function PictureLabel({ story }: { story: StoryCoverArtProps['story'] }) {
       {story.writer !== undefined && (
         <>
           {' '}
-          <span className="cover-words-by">{story.writer.displayName}</span>
+          <span className="cover-words-by">{coverWriterName(story.writer)}</span>
         </>
       )}
     </span>

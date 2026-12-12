@@ -12,6 +12,7 @@ import { resolveCoverChoice } from '@/components/covers/automaticCover';
 import { DrawnCover } from '@/components/covers/DrawnCover';
 import type { ListedStory } from '@/features/discovery/api/storyLists';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
+import { coverWriterName } from '@/lib/coverWriterName';
 
 import { useJoinPromptTranslation } from '../registerJoinPromptTranslations';
 
@@ -50,7 +51,7 @@ export function JoinPromptCovers({ stories, onFollow }: JoinPromptCoversProps) {
               drawn={
                 <DrawnCover
                   title={story.title}
-                  penName={story.writer.displayName}
+                  penName={coverWriterName(story.writer)}
                   choice={resolveCoverChoice(story)}
                   size="tile"
                   isDecorative
