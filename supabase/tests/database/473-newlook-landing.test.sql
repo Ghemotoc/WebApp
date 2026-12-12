@@ -18,7 +18,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(19);
+select plan(20);
 
 /* ---------- 1. Version 1 and the checks ---------- */
 
@@ -130,8 +130,10 @@ select ok((select bool_and(choice ->> 'title' in ('Landing open', 'Landing secon
            from generate_series(1, 20),
                 jsonb_array_elements(public.landing_passage('en', null) -> 'choices') as choice),
   'HERO-1: a wrong choice is never a classic rated older, hidden in a country or removed');
-select is(jsonb_array_length(public.landing_passage('en', 'landing-473-second') -> 'choices'), 2,
-  'HERO-1: fewer choices when the pool is that small (the page then shows the source)');
+select is(jsonb_array_length(public.landing_passage('en', 'landing-473-second') -> 'choices'), 3,
+  'HERO-1: Another passage still offers three choices: the skipped classic can be a wrong one');
+select isnt(public.landing_passage('en', 'landing-473-second') ->> 'story_slug', 'landing-473-second',
+  'HERO-1: the skipped classic is never the answer');
 select throws_ok($$ select * from public.landing_paragraphs('x') $$, '42501', null,
   'denied: the paragraph helper stays closed to visitors');
 reset role;

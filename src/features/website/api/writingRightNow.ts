@@ -24,7 +24,7 @@ export interface WritingFace {
 
 /** Who is writing right now. */
 export interface WritingRightNow {
-  /** How many members saved a chapter draft in the last 15 minutes (a total only). */
+  /** How many members saved a chapter draft in the last 7 days (a total only). */
   count: number;
   /** Up to six faces, latest save first. */
   faces: WritingFace[];
