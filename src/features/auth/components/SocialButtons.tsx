@@ -19,7 +19,8 @@ import appleLogo from '@/assets/brands/apple.svg';
 import googleLogo from '@/assets/brands/google.svg';
 import microsoftLogo from '@/assets/brands/microsoft.svg';
 
-import { socialProviders, type SocialProvider } from '../api/socialSignIn';
+import type { SocialProvider } from '../api/socialSignIn';
+import { useSocialProviders } from '../hooks/useSocialProviders';
 import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
 /** Each provider's logo file. */
@@ -44,7 +45,7 @@ interface SocialButtonsProps {
   onChoose: (provider: SocialProvider) => void;
   /** True while a sign-up or log-in is on its way, so a second press does nothing. */
   isBusy: boolean;
-  /** Which providers to show; all three by default. */
+  /** Which providers to show; by default the ones switched on (useSocialProviders, SOCIAL-1). */
   providers?: SocialProvider[];
   /** "row": logo tiles in one centred row (join and log in); "list": labelled buttons. */
   look?: 'row' | 'list';
@@ -67,7 +68,7 @@ const lookClasses = {
 };
 
 /**
- * Renders the three buttons.
+ * Renders a button for each provider shown.
  *
  * @returns a labelled group of buttons
  */
@@ -75,16 +76,20 @@ export function SocialButtons({
   groupLabel,
   onChoose,
   isBusy,
-  providers = socialProviders,
+  providers,
   look = 'list',
   children,
 }: SocialButtonsProps) {
   const { t } = useAuthTranslation();
+  const switchedOn = useSocialProviders();
+  // Settings › Delete account passes the connected providers; every other caller shows the ones
+  // switched on, so Apple stays hidden until its developer account exists (SOCIAL-1).
+  const shownProviders = providers ?? switchedOn;
   const classes = lookClasses[look];
   const isRow = look === 'row';
   return (
     <div role="group" aria-label={groupLabel} className={classes.group}>
-      {providers.map((provider) => (
+      {shownProviders.map((provider) => (
         <button
           key={provider}
           type="button"

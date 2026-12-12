@@ -1,6 +1,7 @@
 /**
  * JoinPromptSocialLinks: "or join with" and the Google, Apple and Microsoft tiles at the end of
- * the join prompt (board A19, kit `.hjor` and `.hjsoc`), only while the social_login flag is on.
+ * the join prompt (board A19, kit `.hjor` and `.hjsoc`), only for the providers switched on
+ * (social_login and each provider's own switch, SOCIAL-1).
  *
  * Each tile is a link to the Join page, not a sign-in of its own: joining with Google still asks
  * for the date of birth and the Terms first (DOB-1b, useSignUpForm.continueWith), which only the
@@ -14,16 +15,17 @@ import appleLogo from '@/assets/brands/apple.svg';
 import googleLogo from '@/assets/brands/google.svg';
 import microsoftLogo from '@/assets/brands/microsoft.svg';
 import { OrDivider } from '@/features/auth/components/OrDivider';
-import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
+import { useSocialProviders } from '@/features/auth/hooks/useSocialProviders';
+import type { SocialProvider } from '@/features/auth/api/socialSignIn';
 
 import { useJoinPromptTranslation } from '../registerJoinPromptTranslations';
 
 /** The three tiles: each logo and its accessible name. */
-const tiles = [
+const tiles: { key: SocialProvider; logo: string; labelKey: string }[] = [
   { key: 'google', logo: googleLogo, labelKey: 'dialog.joinWithGoogle' },
   { key: 'apple', logo: appleLogo, labelKey: 'dialog.joinWithApple' },
-  { key: 'microsoft', logo: microsoftLogo, labelKey: 'dialog.joinWithMicrosoft' },
-] as const;
+  { key: 'azure', logo: microsoftLogo, labelKey: 'dialog.joinWithMicrosoft' },
+];
 
 /** What the tiles need. */
 interface JoinPromptSocialLinksProps {
@@ -40,8 +42,10 @@ interface JoinPromptSocialLinksProps {
  */
 export function JoinPromptSocialLinks({ joinPath, onFollow }: JoinPromptSocialLinksProps) {
   const { t } = useJoinPromptTranslation();
-  const { isOn } = useFeatureFlags();
-  if (!isOn('social_login', false)) return null;
+  const switchedOn = useSocialProviders();
+  // Only the providers set up and switched on get a tile (SOCIAL-1); none means no divider either.
+  const shownTiles = tiles.filter((tile) => switchedOn.includes(tile.key));
+  if (shownTiles.length === 0) return null;
   return (
     <>
       <OrDivider label={t('dialog.orJoinWith')} />
@@ -49,7 +53,7 @@ export function JoinPromptSocialLinks({ joinPath, onFollow }: JoinPromptSocialLi
         aria-label={t('dialog.otherWays')}
         className="m-0 flex list-none flex-wrap items-center justify-center gap-3 p-0"
       >
-        {tiles.map((tile) => (
+        {shownTiles.map((tile) => (
           <li key={tile.key}>
             <Link
               to={joinPath}
