@@ -434,7 +434,15 @@ verify_jwt = false
 
 # The link preview cards (NEWLOOK-13b): the database calls it with the worker key, not a user's
 # session. Its fonts and the emblem ship with it as static files.
+# enabled = false: Supabase's GitHub integration bundles functions on Supabase's side, where the
+# upload limit is 5 MB, and this function (with @vercel/og's renderer and the fonts) is larger, so
+# deploying it from main failed with "413 request entity too large" at the switch-over
+# (12 Dec 2026). Skipping it keeps main's deploy green; shared links show the plain preview
+# picture until it is deployed by hand: set enabled = true in a local copy and run
+# `npx supabase functions deploy link-cards --use-docker` (local bundling allows 20 MB), then add
+# the secrets and Vault entries listed in its README. Follow-up: shrink the bundle under 5 MB.
 [functions.link-cards]
+enabled = false
 verify_jwt = false
 static_files = ["./functions/link-cards/fonts/*.woff", "./functions/link-cards/brand/*.svg"]
 
