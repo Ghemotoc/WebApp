@@ -7187,6 +7187,7 @@ export type Database = {
           reading_languages: string[] | null;
           region_code: string | null;
           rules_walkthrough_seen_at: string | null;
+          shows_in_writing_now: boolean | null;
           shows_online_status: boolean;
           shows_reader_level: boolean;
           signature: string | null;
@@ -7281,6 +7282,7 @@ export type Database = {
           reading_languages?: string[] | null;
           region_code?: string | null;
           rules_walkthrough_seen_at?: string | null;
+          shows_in_writing_now?: boolean | null;
           shows_online_status?: boolean;
           shows_reader_level?: boolean;
           signature?: string | null;
@@ -7346,6 +7348,7 @@ export type Database = {
           reading_languages?: string[] | null;
           region_code?: string | null;
           rules_walkthrough_seen_at?: string | null;
+          shows_in_writing_now?: boolean | null;
           shows_online_status?: boolean;
           shows_reader_level?: boolean;
           signature?: string | null;
@@ -14949,6 +14952,7 @@ export type Database = {
           reading_languages: string[] | null;
           region_code: string | null;
           rules_walkthrough_seen_at: string | null;
+          shows_in_writing_now: boolean | null;
           shows_online_status: boolean;
           shows_reader_level: boolean;
           signature: string | null;
@@ -17683,6 +17687,7 @@ export type Database = {
           reading_languages: string[] | null;
           region_code: string | null;
           rules_walkthrough_seen_at: string | null;
+          shows_in_writing_now: boolean | null;
           shows_online_status: boolean;
           shows_reader_level: boolean;
           signature: string | null;
@@ -18612,6 +18617,7 @@ export type Database = {
           reading_languages: string[] | null;
           region_code: string | null;
           rules_walkthrough_seen_at: string | null;
+          shows_in_writing_now: boolean | null;
           shows_online_status: boolean;
           shows_reader_level: boolean;
           signature: string | null;
@@ -19941,6 +19947,7 @@ export type Database = {
         Args: { is_shown: boolean; series_slug: string };
         Returns: undefined;
       };
+      set_shows_in_writing_now: { Args: { should_show: boolean }; Returns: undefined };
       set_shows_online_status: { Args: { should_show: boolean }; Returns: undefined };
       set_shows_reader_level: { Args: { should_show: boolean }; Returns: undefined };
       set_space_banner_picture: { Args: { picture_id?: string; slug: string }; Returns: Json };
@@ -20011,6 +20018,7 @@ export type Database = {
         Returns: undefined;
       };
       shown_count: { Args: { total: number }; Returns: number };
+      shows_in_writing_now_of: { Args: { person_id: string }; Returns: boolean };
       sign_in_pause_until: { Args: { email_hash: string }; Returns: string };
       sign_out_everywhere: { Args: { target_user_id: string }; Returns: undefined };
       sign_up_age: {
@@ -21617,6 +21625,7 @@ export type Database = {
         Args: { goal: number; month_start: string; writer_id: string };
         Returns: Json;
       };
+      writing_right_now: { Args: Record<PropertyKey, never>; Returns: Json };
       writing_run_length: { Args: { last_day: string; written: string[] }; Returns: number };
       writing_run_of: { Args: { today: string; writer_id: string }; Returns: Json };
       writing_streak: { Args: { today: string; writer_id: string }; Returns: number };

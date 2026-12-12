@@ -23,6 +23,7 @@ import {
   saveLibraryAudience,
   saveProfileAudience,
   saveChecksPersonalDetails,
+  saveShowsInWritingNow,
   saveSuggestsFromReading,
   saveReaderLevelVisibility,
   saveShowsOnlineStatus,
@@ -85,6 +86,8 @@ function usePrivacyRefresh() {
     await queryClient.invalidateQueries({ queryKey: [risingWritersQueryKey] });
     await queryClient.invalidateQueries({ queryKey: [readerLevelQueryKey] });
     await queryClient.invalidateQueries({ queryKey: [suggestionsQueryKey] });
+    // HERO-2: the home page's faces strip follows "Show me in Writing right now".
+    await queryClient.invalidateQueries({ queryKey: ['writing-right-now'] });
   };
 }
 
@@ -93,7 +96,8 @@ function usePrivacyRefresh() {
  *
  * @returns saveProfile(audience), saveLibrary(audience), saveOnline(shouldShow),
  *   saveSuggest(shouldSuggest), saveReaderLevel(visibility, G7a), savePersonalDetails(shouldCheck,
- *   MUST-1b), saveReadingSuggestions(shouldSuggest, S1-E15-06), isSaving and hasFailed
+ *   MUST-1b), saveReadingSuggestions(shouldSuggest, S1-E15-06), saveWritingNow(shouldShow, HERO-2),
+ *   isSaving and hasFailed
  */
 export function useSavePrivacySettings() {
   const refresh = usePrivacyRefresh();
@@ -104,6 +108,7 @@ export function useSavePrivacySettings() {
   const readerLevel = usePrivacySave<ReaderLevelVisibility>(saveReaderLevelVisibility, refresh);
   const personalDetails = usePrivacySave<boolean>(saveChecksPersonalDetails, refresh);
   const readingSuggestions = usePrivacySave<boolean>(saveSuggestsFromReading, refresh);
+  const writingNow = usePrivacySave<boolean>(saveShowsInWritingNow, refresh);
   const mutations = [
     profile,
     library,
@@ -112,11 +117,13 @@ export function useSavePrivacySettings() {
     readerLevel,
     personalDetails,
     readingSuggestions,
+    writingNow,
   ];
   return {
     savePersonalDetails: (shouldCheck: boolean) => personalDetails.mutateAsync(shouldCheck),
     saveReadingSuggestions: (shouldSuggest: boolean) =>
       readingSuggestions.mutateAsync(shouldSuggest),
+    saveWritingNow: (shouldShow: boolean) => writingNow.mutateAsync(shouldShow),
     saveReaderLevel: (visibility: ReaderLevelVisibility) => readerLevel.mutateAsync(visibility),
     saveSuggest: (shouldSuggest: boolean) => suggest.mutateAsync(shouldSuggest),
     saveProfile: (audience: ProfileAudience) => profile.mutateAsync(audience),
