@@ -12,7 +12,7 @@
  * The checks, so nobody can take over an account with an email they don't own:
  * 1. Supabase Auth says the provider verified the email: identity_data.email_verified is true.
  *    Supabase Auth fills it from each provider's own signal (Google email_verified, Discord
- *    verified, Apple always verified; internal/api/external.go and provider/*.go in supabase/auth).
+ *    verified, Apple always verified; internal/api/external.go and the provider files in supabase/auth).
  * 2. Microsoft ("azure") must also send xms_edov (email domain owner verified) as true: without it
  *    Supabase Auth trusts any email Microsoft sends, the "nOAuth" risk with multi-tenant apps. The
  *    claim is optional in Azure: until it is added to the app's token configuration, Microsoft
