@@ -34,7 +34,7 @@ in 13a2a; Remind me in 13a2b; the link preview (`server/landing-preview.ts`) and
   close with the contact line under the heading (NEWLOOK-3d).
 - `components/PlanCardsBlock.tsx`, `components/PlanTableBlock.tsx` and `lib/planBlocks.ts`: the
   Plans page's Plan cards and Plan table (bundle PLANS-1, board A10b), read from plain lines in
-  ordinary text fields; the page itself, `/c/plans`, is seeded by `…101116_plans_page_and_offer_banner.sql`.
+  ordinary text fields; the page itself, `/c/plans`, is seeded by `…101124_plans_page_and_offer_banner.sql`.
 - `lib/blocks.ts`: adding, moving and changing blocks without a server; `lib/problemLabels.ts`:
   names the fields the server says to fix.
 
