@@ -14,6 +14,7 @@
 import { useLoginMethodsTranslation } from '@/features/account/registerLoginMethodsTranslations';
 
 import { Notice } from '@/components/ui/Notice';
+import { useSocialProviders } from '@/features/auth/hooks/useSocialProviders';
 import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
 
 import { countLoginMethods, type MyLoginMethods } from '../api/loginMethods';
@@ -72,12 +73,18 @@ export function LoginMethodsSection() {
   const { t } = useLoginMethodsTranslation();
   const flags = useFeatureFlags();
   const login = useLoginMethods();
-  const isSocialLoginOn = flags.isOn('social_login', false);
+  // The providers switched on (SOCIAL-1): Apple stays hidden until its developer account exists.
+  const switchedOnProviders = useSocialProviders();
+  const isSocialLoginOn = switchedOnProviders.length > 0;
   const isPasskeyLoginOn = flags.isOn('passkey_login', false);
   // While only adults may join there is no age check (adults_only; WAITLIST-2, Robert, 21 Nov
   // 2026: "the Yoti thing needs to disappear"), so the line about it stays hidden.
   const isAgeCheckOn = !flags.isOn('adults_only', true);
-  const rows = useLoginMethodRows(login, { isSocialLoginOn, isPasskeyLoginOn, lastWayNoteId });
+  const rows = useLoginMethodRows(login, {
+    switchedOnProviders,
+    isPasskeyLoginOn,
+    lastWayNoteId,
+  });
   const { methods } = login;
   if (!isSocialLoginOn && !isPasskeyLoginOn && !hasSomethingConnected(methods)) return null;
 
