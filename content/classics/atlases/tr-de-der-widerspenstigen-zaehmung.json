@@ -1,0 +1,411 @@
+{
+  "id": "tr-de-der-widerspenstigen-zaehmung",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Petruchio",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Edelmann aus Verona",
+        "origin": "Verona",
+        "personality": "Laut, schlagfertig, selbstsicher und theatralisch.",
+        "wants": "Eine reiche Frau, und danach eine gehorsame.",
+        "key_lines": "\"Ich kam zur reichen Heirat her nach Padua\"; \"Erst küsse mich, Käthchen, dann wollen wir gehn.\""
+      }
+    },
+    {
+      "name": "Katharina",
+      "role": "deuteragonist",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Käthchen",
+        "occupation": "Baptistas ältere Tochter",
+        "origin": "Padua",
+        "personality": "Scharfzüngig und wild; alle um sie herum nennen sie eine Widerspenstige.",
+        "arc": "Gegen ihren Willen verheiratet, von Petruchio ausgehungert und ständig widersprochen, beendet sie das Stück mit einer langen Rede über den Gehorsam der Ehefrau.",
+        "key_lines": "\"Nennt Ihr mich Wespe, fürchtet meinen Stachel!\""
+      }
+    },
+    {
+      "name": "Bianca",
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Baptistas jüngere Tochter",
+        "origin": "Padua",
+        "personality": "Vor anderen sanft und mild, im Stillen eigenwillig.",
+        "backstory": "Sie darf nicht heiraten, bevor ihre ältere Schwester verheiratet ist."
+      }
+    },
+    {
+      "name": "Baptista",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Baptista Minola",
+        "occupation": "Ein reicher Edelmann in Padua"
+      }
+    },
+    {
+      "name": "Lucentio",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Cambio (seine Verkleidung als Lehrer)",
+        "occupation": "Ein junger Student aus Pisa",
+        "wants": "Bianca, um die er als ihr Lateinlehrer verkleidet wirbt."
+      }
+    },
+    {
+      "name": "Tranio",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Lucentios Diener",
+        "backstory": "Tauscht mit seinem Herrn die Rolle und spielt vor aller Welt Lucentio."
+      }
+    },
+    {
+      "name": "Hortensio",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Licio (seine Verkleidung als Musiklehrer)",
+        "occupation": "Ein Freier Biancas",
+        "backstory": "Petruchios alter Freund; er gibt Bianca auf und heiratet eine Witwe."
+      }
+    },
+    {
+      "name": "Gremio",
+      "speaker": [
+        "Gremio",
+        "Gremio und Tranio"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein alter, reicher Freier Biancas"
+      }
+    },
+    {
+      "name": "Grumio",
+      "speaker": [
+        "Grumio",
+        "Grumio und Biondello"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Petruchios Diener",
+        "personality": "Ein komischer Diener, der alles wörtlich nimmt."
+      }
+    },
+    {
+      "name": "Biondello",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Lucentios zweiter Diener"
+      }
+    },
+    {
+      "name": "Vincentio",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Lucentios Vater, ein alter Edelmann aus Pisa"
+      }
+    },
+    {
+      "name": "Der Magister",
+      "speaker": [
+        "Magister"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein reisender Schulmeister, den man überredet, Vincentio zu spielen"
+      }
+    },
+    {
+      "name": "Die Witwe",
+      "speaker": [
+        "Witwe"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Eine reiche Witwe, die Hortensio heiratet"
+      }
+    },
+    {
+      "name": "Christoph Schlau",
+      "speaker": [
+        "Schlau"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein betrunkener Kesselflicker",
+        "backstory": "Ein Lord findet ihn schlafend vor einer Schenke und lässt ihn zum Spaß glauben, er sei ein Lord. Das Stück von Katharina und Petruchio wird für ihn gespielt."
+      }
+    },
+    {
+      "name": "Der Lord",
+      "speaker": [
+        "Lord"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Edelmann, der Schlau den Streich spielt"
+      }
+    },
+    {
+      "name": "Curtis",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Diener in Petruchios Landhaus"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Baptista",
+      "to": "Katharina",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Baptista",
+      "to": "Bianca",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Katharina",
+      "to": "Bianca",
+      "kind": "sibling_of",
+      "note": "Katharina grollt ihrer Schwester, dem Liebling der Familie."
+    },
+    {
+      "from": "Petruchio",
+      "to": "Katharina",
+      "kind": "partner_of",
+      "note": "Im dritten Aufzug nach einem Handel mit ihrem Vater verheiratet.",
+      "from_chapter": "Dritter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Lucentio",
+      "to": "Bianca",
+      "kind": "loves"
+    },
+    {
+      "from": "Lucentio",
+      "to": "Bianca",
+      "kind": "partner_of",
+      "note": "Heimlich verheiratet.",
+      "from_chapter": "Fünfter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Hortensio",
+      "to": "Die Witwe",
+      "kind": "partner_of",
+      "from_chapter": "Fünfter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Petruchio",
+      "to": "Hortensio",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Gremio",
+      "to": "Bianca",
+      "kind": "custom",
+      "custom_label": "wirbt um",
+      "reverse_label": "umworben von"
+    },
+    {
+      "from": "Hortensio",
+      "to": "Bianca",
+      "kind": "custom",
+      "custom_label": "wirbt um",
+      "reverse_label": "umworben von"
+    },
+    {
+      "from": "Vincentio",
+      "to": "Lucentio",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Tranio",
+      "to": "Lucentio",
+      "kind": "works_for"
+    },
+    {
+      "from": "Biondello",
+      "to": "Lucentio",
+      "kind": "works_for"
+    },
+    {
+      "from": "Grumio",
+      "to": "Petruchio",
+      "kind": "works_for"
+    },
+    {
+      "from": "Curtis",
+      "to": "Petruchio",
+      "kind": "works_for"
+    },
+    {
+      "from": "Der Magister",
+      "to": "Vincentio",
+      "kind": "custom",
+      "custom_label": "gibt sich aus als",
+      "reverse_label": "gespielt von"
+    },
+    {
+      "from": "Der Lord",
+      "to": "Christoph Schlau",
+      "kind": "custom",
+      "custom_label": "spielt einen Streich",
+      "reverse_label": "hereingelegt von"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es im Stück geht",
+          "body": "Ein Kesselflicker wird zu dem Glauben verleitet, er sei ein Lord, und man führt ihm ein Stück vor. Darin kommt Petruchio nach Padua, um die wilde Katharina ihres Geldes wegen zu heiraten, und macht sich daran, sie zu \"zähmen\", während die Freier ihrer Schwester Bianca in einer Reihe von Verkleidungen wetteifern."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Padua",
+          "body": "Eine Universitätsstadt reicher Väter, Freier und Handel um Mitgiften.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Petruchios Landhaus",
+          "body": "Wohin Petruchio Katharina nach der Hochzeit bringt und ihr Essen und Schlaf verweigert, immer unter dem Vorwand, es sei zu ihrem Besten.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die Rahmenhandlung vor der Schenke",
+          "body": "Das Stück beginnt vor einer Dorfschenke mit Christoph Schlau, der den Rest als ein für ihn gespieltes Stück verfolgt. Nach dem ersten Aufzug verschwindet er.",
+          "tags": [
+            "Rahmenhandlung"
+          ]
+        },
+        {
+          "title": "Die Wette",
+          "body": "Beim letzten Festmahl wetten die drei Ehemänner, wessen Frau kommt, wenn man sie ruft.",
+          "tags": [
+            "Ereignis"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Ehe und Geld",
+          "body": "Töchter werden Freiern danach zugeteilt, was sie mitbringen und bekommen."
+        },
+        {
+          "title": "Verkleidung und Rollenspiel",
+          "body": "Diener spielen Herren, Freier spielen Lehrer, ein Kesselflicker spielt einen Lord. Ist Katharinas Schlussrede eine weitere Rolle?"
+        },
+        {
+          "title": "Macht in der Ehe",
+          "body": "Das Ende ist als schlichte Lektion in Gehorsam gelesen worden, als Ironie und als privates Spiel des Paares; Inszenierungen streiten noch heute darüber."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Die Bianca-Handlung stammt aus George Gascoignes Supposes (1566), nach Ariost. Die Zähmungsgeschichte war ein Volksmärchen. Um 1590 bis 1592 entstanden, 1623 zuerst gedruckt. Die deutsche Übersetzung stammt von Wolf Graf Baudissin."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Einleitung",
+      "title": "Der Streich mit dem Kesselflicker",
+      "from_chapter": "",
+      "description": "Ein Lord findet Christoph Schlau betrunken und schlafend und lässt ihn in sein Haus tragen, damit er als \"Lord\" erwacht. Schlau wird überredet, er sei fünfzehn Jahre lang wahnsinnig gewesen. Schauspieler kommen, um eine Komödie für ihn aufzuführen."
+    },
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Lucentio sieht Bianca",
+      "description": "Lucentio kommt nach Padua und verliebt sich in Bianca. Baptista erklärt, Bianca dürfe nicht vor Katharina heiraten. Lucentio und Tranio tauschen die Rollen."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Petruchio kommt",
+      "description": "Petruchio kommt nach Padua, um reich zu heiraten, und willigt ein, um Katharina zu werben. Hortensio will sich als Musiklehrer einschleichen."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Die Werbung",
+      "description": "Petruchio und Katharina tauschen Beleidigungen. Er erzählt ihrem Vater, sie habe eingewilligt, ihn am Sonntag zu heiraten."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Die Lehrstunden",
+      "description": "Lucentio und Hortensio, als Lehrer verkleidet, wetteifern während ihrer Stunden um Bianca."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Die Hochzeit",
+      "description": "Petruchio kommt zu spät und lächerlich gekleidet, benimmt sich in der Kirche unerhört und führt Katharina vor dem Festmahl fort."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Die Zähmung beginnt",
+      "description": "In seinem Landhaus findet Petruchio an jedem Gericht und jedem Bett etwas auszusetzen, sodass Katharina weder Essen noch Schlaf bekommt."
+    },
+    {
+      "chapter": "Vierter Aufzug, Dritte Szene",
+      "title": "Haube und Kleid",
+      "description": "Petruchio verwirft die neuen Kleider, die er für Katharina bestellt hat, und verkündet, dass sie ihren Vater besuchen werden."
+    },
+    {
+      "chapter": "Vierter Aufzug, Fünfte Szene",
+      "title": "Sonne und Mond",
+      "description": "Unterwegs gibt Katharina nach und stimmt zu, dass die Sonne der Mond ist, wenn Petruchio es sagt. Sie treffen den wirklichen Vincentio."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Der wirkliche Vater kommt",
+      "description": "Vincentio trifft auf den falschen Vincentio. Lucentio gesteht, dass er Bianca geheiratet hat, und alles wird verziehen."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Die Wette",
+      "description": "Beim Festmahl wetten die Ehemänner auf den Gehorsam ihrer Frauen. Nur Katharina kommt, als man sie ruft, und hält den anderen Frauen eine Rede über die Pflicht."
+    }
+  ],
+  "title": "Der Widerspenstigen Zähmung",
+  "author": "William Shakespeare"
+}
