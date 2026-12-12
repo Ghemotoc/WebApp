@@ -51,11 +51,15 @@ const buttonClassName =
 
 /** The 20 px "i" inside a fact box; the ::after layer widens the touch area to 28 px. */
 const smallButtonClassName =
-  "relative inline-flex size-5 items-center justify-center rounded-full border border-control-border bg-field font-body type-kicker font-semibold text-ink-heading after:absolute after:-inset-1 after:content-['']";
+  "relative inline-flex size-5 items-center justify-center rounded-full border border-control-border bg-field font-body type-kicker font-semibold normal-case tracking-normal text-ink-heading after:absolute after:-inset-1 after:content-['']";
 
-/** The 24 px "i" after a short fact (kit .hjtip: 1 px control edge, 12 px Inter 600). */
+/**
+ * The 24 px "i" after a short fact (kit .hjtip: 1 px control edge, 12 px Inter 600). The kicker
+ * type capitalises and spaces its letters, so normal-case and tracking-normal keep the board's
+ * lower-case "i" (the staff sign-in check, NEWLOOK-14, found a capital "I").
+ */
 const factButtonClassName =
-  'ml-2 inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-control-border bg-field font-body type-kicker font-semibold text-ink';
+  'ml-2 inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-control-border bg-field font-body type-kicker font-semibold normal-case tracking-normal text-ink';
 
 /** The dark tooltip beside a field or in a fact box. */
 const darkBoxClassName =
