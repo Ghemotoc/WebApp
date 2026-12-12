@@ -4,7 +4,7 @@
  *
  * Both are quiet buttons, so the page's own main button (the hero's raspberry "Join free") stays
  * the one main action on screen (one main button a view, CLAUDE.md, Designs). On a narrow screen
- * the phone header keeps the one "Get in" button (GETIN-1, AccountLinks).
+ * the phone header keeps one "Log in" button (AccountLinks).
  * Who uses it: AppLayout's wide top bar, signed out. Where it goes: /sign-in and /sign-up.
  */
 import { useTranslation } from 'react-i18next';

@@ -6,7 +6,7 @@
  * membership button: a pressed quiet "Joined" for a member or moderator, which asks before
  * leaving (SpaceLeaveDialog); "Take back request" for a pending request; "Join space" (the main
  * button when the reader can't post yet) for someone who may join; then whatever the header adds
- * (Share, Report, the moderators' links). Signed out, the row is one "Get in to join" link.
+ * (Share, Report, the moderators' links). Signed out, the row is one "Log in to join" link.
  * The line under it says what happens (the database's answer, space_viewer_json()): the owner,
  * "You run this space"; a member, "You're a member of this space"; and so on. It is a polite live
  * region, so a screen reader hears the change after a click. In a space that approves each

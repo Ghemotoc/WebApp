@@ -81,7 +81,7 @@ test('while invite_only is on, sign-up without a code explains it is by invitati
   runSql(`update public.feature_flags set is_enabled = true where key = 'invite_only';`);
   try {
     await openInEnglish(page, '/');
-    // The header's log-in link ("Log in" on a computer, NEWLOOK-2; "Get in" on a phone, GETIN-1)
+    // The header's log-in link ("Log in" on a computer and on a phone)
     // opens log-in; sign-up is one line under its form.
     await page.getByRole('banner').locator('a[href="/sign-in"]').click();
     await expect(page.getByRole('heading', { name: 'Log in', exact: true })).toBeVisible();
@@ -106,7 +106,7 @@ test('an ended invitation says it is not needed, and the form still shows (OPEN-
       'This invitation link no longer works, but you don’t need one: create an account below.',
     ),
   ).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Create account' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Join free' })).toBeVisible();
 });
 
 test('an invited adult signs up, confirms the email from Mailpit and is confirmed', async ({
@@ -121,13 +121,13 @@ test('an invited adult signs up, confirms the email from Mailpit and is confirme
     await fillSignUp(page, address, '123456789');
     await page.getByLabel('Confirm password').fill('12345678');
     await expect(page.getByText('The passwords don’t match yet.')).toBeVisible();
-    await page.getByRole('button', { name: 'Create account' }).click();
+    await page.getByRole('button', { name: 'Join free' }).click();
     await expect(page.getByText('Use at least 10 characters.')).toBeVisible();
 
     // A good password, pasted into both fields (pasting is allowed).
     await fillSignUp(page, address, 'a long and private passphrase');
     await expect(page.getByText('The passwords match.')).toBeVisible();
-    await page.getByRole('button', { name: 'Create account' }).click();
+    await page.getByRole('button', { name: 'Join free' }).click();
     await expect(
       page.getByRole('status').getByText(new RegExp(`We sent a link to ${address}`)),
     ).toBeVisible();
@@ -176,7 +176,7 @@ test('a leaked password is refused (the check answers from a fixed list in tests
   const address = newAddress();
   await openInEnglish(page, `/join/${workingInvite}`);
   await fillSignUp(page, address, 'Password1234');
-  await page.getByRole('button', { name: 'Create account' }).click();
+  await page.getByRole('button', { name: 'Join free' }).click();
   await expect(page.getByText(/so someone could guess it/)).toBeVisible();
   expect(runSql(`select count(*) from auth.users where email = '${address}'`)).toBe('0');
 });
@@ -185,7 +185,7 @@ test('a throwaway email address is refused in plain words (ADMIN-2f1)', async ({
   const address = `sign-up-${Date.now()}@mailinator.com`;
   await openInEnglish(page, `/join/${workingInvite}`);
   await fillSignUp(page, address, 'a long and private passphrase');
-  await page.getByRole('button', { name: 'Create account' }).click();
+  await page.getByRole('button', { name: 'Join free' }).click();
   await expect(page.getByText(/hands out throwaway addresses/)).toBeVisible();
   expect(runSql(`select count(*) from auth.users where email = '${address}'`)).toBe('0');
 });

@@ -7,7 +7,7 @@
  * or is unknown: the field keeps the code, is marked invalid and carries the reason as its error
  * (linked with aria-describedby). An empty code gets its own error. The code typed here goes into
  * the address (/join/<code>), the same link an admin hands out, so nothing is stored anywhere.
- * Look (bundle G6): "Continue" is the card's main button, full width, as "Create account" is.
+ * Look (bundle G6): "Continue" is the card's main button, full width, as "Join free" is.
  * Who uses it: SignUpCardFlow. The database refuses a sign-up without a working invite anyway.
  * What it calls: hooks/useInviteGateForm.ts.
  */

@@ -134,7 +134,7 @@ test.describe('follows (S1-E6-05)', () => {
     await expect(
       page.getByText('Followers are counted publicly; only Lia Scrie sees who they are.'),
     ).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Get in to follow' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Log in to follow' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'See who follows you' })).toHaveCount(0);
     await page.context().close();
   });
