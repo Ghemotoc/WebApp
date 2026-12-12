@@ -16,6 +16,7 @@ import { designsForRow, resolveCoverChoice } from '@/components/covers/automatic
 import { PlaceholderShelf } from '@/components/ui/PlaceholderShelf';
 import { Shelf } from '@/components/ui/Shelf';
 import type { ShelfToolbarPlacement } from '@/components/ui/ShelfToolbar';
+import { useShuffledOnce } from '@/lib/shuffle';
 
 import type { ListRequest, ListedStory } from '../api/storyLists';
 import { useStoryShelf } from '../hooks/useStoryShelf';
@@ -57,6 +58,12 @@ export interface DiscoverShelfProps {
    * shelf stays, so its controls stay where the reader left them (LOOK-3).
    */
   emptyNote?: string;
+  /**
+   * True shows the row's stories in a new random order on every page load (the home page's
+   * Completed row; Robert's decision card, 12 Dec 2026). Left out, the list's own order stays,
+   * so Trending keeps its ranking.
+   */
+  isShuffled?: boolean;
   /** Six covers in view from 1200 px instead of five (the Classics page, board A18). */
   coversPerRow?: 5 | 6;
 }
@@ -108,9 +115,12 @@ export function DiscoverShelf({
   cardLines,
   headerAction,
   coversPerRow,
+  isShuffled = false,
 }: DiscoverShelfProps) {
   const { t, i18n } = useDiscoveryTranslation();
   const { shelf } = useStoryShelf(request);
+  // The row's order: this page load's shuffle, or the list's own order (see isShuffled).
+  const stories = useShuffledOnce(shelf?.stories, isShuffled);
   // Step 1: while the first page loads, the heading and grey cover shapes after 300 ms.
   if (shelf === null) {
     return (
@@ -151,7 +161,7 @@ export function DiscoverShelf({
       anchorId={anchorId}
       headerAction={headerAction}
       {...(coversPerRow === undefined ? {} : { coversPerRow })}
-      items={storyItems(shelf.stories, cardLines, t, i18n.language)}
+      items={storyItems(stories, cardLines, t, i18n.language)}
     />
   );
 }

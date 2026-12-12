@@ -97,6 +97,8 @@ export function CompletedShelf() {
       anchorId="completed"
       title={t('website.completed')}
       request={shelfRequest('completed')}
+      // A new mix on every page load (Robert's decision card, 12 Dec 2026); Trending stays ranked.
+      isShuffled
     />
   );
 }
