@@ -6,7 +6,7 @@
  * (`sketch`), and the database keeps it with the account from then on, so it no longer depends on
  * this browser (supabase/migrations/…_keepit_1_home_sketch_kept_at_sign_up.sql). This file only
  * bridges the few minutes before the account exists.
- * Who calls it: LandingWriteSketch (keepSketch), api/signUp.ts (readKeptSketch, forgetKeptSketch).
+ * Who calls it: LandingWriteSketch (keepFormattedSketch), api/signUp.ts (readKeptSketch, forgetKeptSketch).
  * Privacy: the text stays in this browser's storage only until the sign-up sends it, or 30 days.
  */
 
@@ -29,7 +29,7 @@ const KEEP_FOR_MILLISECONDS = 30 * 24 * 60 * 60 * 1000;
 /** The longest title a chapter takes (TITLES-1) and the longest text the database keeps. */
 export const SKETCH_TITLE_LIMIT = 200;
 export const SKETCH_TEXT_LIMIT = 8000;
-const SKETCH_BODY_LIMIT = 10000;
+export const SKETCH_BODY_LIMIT = 10000;
 
 /** Characters that mean something in Markdown, escaped so plain typing stays plain text. */
 const markdownCharacters = /[\\`*_[\]<>#~|!]/g;
@@ -38,7 +38,7 @@ const markdownCharacters = /[\\`*_[\]<>#~|!]/g;
  * A play's speech typed as "MARA: words": a name of at most four words and 40 characters, a colon,
  * then the line (the same reading as pastedParagraphToPlay() in the editor, playDocument.ts).
  */
-const playSpeechLine = /^([^\s:][^:]{0,39}):\s+(\S.*)$/;
+export const playSpeechLine = /^([^\s:][^:]{0,39}):\s+(\S.*)$/;
 
 /**
  * Escapes one piece of plain text so Markdown reads it as plain text.
@@ -115,12 +115,43 @@ export function keepSketch(
   sketch: { title: string; text: string; layout: SketchLayout },
   storage: Storage | null = browserStorage(),
 ): boolean {
-  const title = sketch.title.replace(/\s+/g, ' ').trim().slice(0, SKETCH_TITLE_LIMIT);
   const body = plainTextToChapterMarkdown(sketch.text.slice(0, SKETCH_TEXT_LIMIT), sketch.layout);
+  return keepFormattedSketch({ title: sketch.title, body, layout: sketch.layout }, storage);
+}
+
+/**
+ * Cuts chapter Markdown to the database's limit at the last paragraph that fits, so a cut never
+ * leaves half a bold mark or half a link behind.
+ *
+ * @param body - the chapter Markdown
+ * @returns the Markdown, at most SKETCH_BODY_LIMIT characters
+ */
+export function fitSketchBody(body: string): string {
+  if (body.length <= SKETCH_BODY_LIMIT) return body;
+  const cut = body.slice(0, SKETCH_BODY_LIMIT);
+  const lastBreak = cut.lastIndexOf('\n\n');
+  return lastBreak > 0 ? cut.slice(0, lastBreak) : cut;
+}
+
+/**
+ * Keeps a sketch whose text is already chapter Markdown: the home page's editor with its
+ * formatting toolbar (bold, headings, quotes, lists, scene breaks and links; Robert, 12 Dec 2026:
+ * the try-it editor gets every tool on the canvas, and the kept draft keeps the formatting).
+ *
+ * @param sketch - the title, the chapter Markdown and the layout
+ * @param storage - the storage to use (tests pass their own)
+ * @returns true when a sketch was kept
+ */
+export function keepFormattedSketch(
+  sketch: KeptSketch,
+  storage: Storage | null = browserStorage(),
+): boolean {
+  const title = sketch.title.replace(/\s+/g, ' ').trim().slice(0, SKETCH_TITLE_LIMIT);
+  const body = sketch.body.trim();
   // Step 1: nothing typed, nothing kept (and an older sketch is left alone).
   if (storage === null || (title === '' && body === '')) return false;
-  // Step 2: the escapes can make the text longer; the database keeps up to 10,000 characters.
-  const kept = { title, body: body.slice(0, SKETCH_BODY_LIMIT), layout: sketch.layout };
+  // Step 2: the database keeps up to 10,000 characters, cut at a paragraph.
+  const kept = { title, body: fitSketchBody(body), layout: sketch.layout };
   try {
     storage.setItem(KEPT_SKETCH_KEY, JSON.stringify({ ...kept, keptAt: Date.now() }));
     return true;

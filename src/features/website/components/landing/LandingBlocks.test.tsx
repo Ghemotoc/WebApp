@@ -7,7 +7,8 @@
  * and the class points figure. The covers are stubbed: their lists are covered by e2e specs.
  * Who runs it: `npm test` (Vitest).
  */
-import { fireEvent, screen } from '@testing-library/react';
+import type { Editor } from '@tiptap/core';
+import { act, fireEvent, screen } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
@@ -84,11 +85,14 @@ function draw(element: ReactElement) {
 }
 
 describe('LandingStoryParts', () => {
-  it('opens on Write with the small editor, whose word count follows the typing', () => {
+  it('opens on Write with the small editor, whose word count follows the typing', async () => {
     draw(<LandingStoryParts parts={parts} language="en" />);
     expect(screen.getByRole('tab', { name: 'Write' })).toHaveAttribute('aria-selected', 'true');
-    fireEvent.change(screen.getByRole('textbox', { name: 'Story text' }), {
-      target: { value: 'Once upon a time' },
+    // The story field is a TipTap editor; TipTap hangs itself on its own element (dom.editor).
+    const storyField = await screen.findByRole('textbox', { name: 'Story text' });
+    const editor = (storyField as HTMLElement & { editor?: Editor }).editor;
+    act(() => {
+      editor?.commands.insertContent('Once upon a time');
     });
     expect(screen.getByText('4 words')).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Keep it: join free' })).toHaveAttribute(
