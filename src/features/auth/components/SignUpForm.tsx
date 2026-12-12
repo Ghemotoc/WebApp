@@ -3,7 +3,8 @@
  *
  * Fields, in board H01d's order (join layout brief, Robert, 12 Dec 2026, 07:34 UTC): email; one
  * password (no second copy, and no emailed-link choice: that lives on Log in); the username, with
- * the same live "is it free?" check as setup (Robert, 25 Oct 2026); the full date of birth with
+ * the same live "is it free?" check as setup (Robert, 25 Oct 2026) and, as the board draws it, no
+ * hint under it; the full date of birth with
  * "A false date of birth closes the account." (DOB-1, SignUpBirthDate, boards H01d and H01e); the
  * Terms line right above "Join free", with no tick-box (TermsLine, LEGAL 12 Dec 2026). No country
  * is asked: it comes from the connection (AUD-2; Robert, 12 Dec 2026, Terms of use 1.1). The pen
@@ -90,7 +91,6 @@ export function SignUpForm({ form, ageCheckCountries, isAgeCheckLive }: SignUpFo
         currentHandle={null}
         savedOutcome={(problems.handle as HandleOutcome | undefined) ?? null}
         waitingDays={0}
-        hint={t('signUp.handleHint')}
       />
       <SignUpBirthDate
         form={form}

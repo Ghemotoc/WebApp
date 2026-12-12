@@ -55,9 +55,9 @@
     "textareaLabel": "Comentariu",
     "searchLabel": "Caută povești",
     "searchPlaceholder": "Caută povești, scriitori și etichete",
-    "tooltipLabel": "Anul nașterii",
-    "tooltipButton": "De ce te întrebăm anul nașterii",
-    "tooltipText": "Te întrebăm anul și uneori luna ca să alegem setările de siguranță potrivite."
+    "tooltipLabel": "Data nașterii",
+    "tooltipButton": "De ce se cere data nașterii",
+    "tooltipText": "Clasificările o folosesc ca să arate poveștile potrivite vârstei. Nu o vede nimeni altcineva."
   },
   "pills": {
     "plum": "Ficțiune",

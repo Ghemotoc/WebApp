@@ -23,6 +23,7 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { SettingsColumns } from '@/components/ui/SettingsColumns';
 
 import { ReportQuestionsSection } from '@/features/reporting/components/ReportQuestionsSection';
+import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
 
 import { settingsPanelId, useSettingsGroup } from '../hooks/useSettingsGroup';
 import { useMyNames } from '../hooks/useMyNames';
@@ -95,7 +96,8 @@ function SettingsSide({ account }: { account: ReturnType<typeof useMyNames> }) {
 function SettingsBody({ account }: { account: ReturnType<typeof useMyNames> }) {
   const { t } = useTranslation('account');
   if (!account.isKnown) return <PagePlaceholder shape="text" isInsidePage />;
-  if (!account.isSignedIn) return <p className="m-0 text-ink-muted">{t('settings.signedOut')}</p>;
+  // A visitor goes straight to log in and comes back here (Robert, 12 Dec 2026).
+  if (!account.isSignedIn) return <SignInRedirect />;
   if (account.loadFailed || account.names === null) {
     return <Notice tone="error">{t('errors.loadFailed')}</Notice>;
   }

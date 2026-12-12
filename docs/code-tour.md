@@ -866,7 +866,12 @@ Tests: `203` in `supabase/tests/database/`, `src/features/auth/api/socialReturn.
 ## Logging in (S1-E2-05)
 
 ```
+a members-only page opened signed out (Write, New story, the editor, Manage chapters,
+Story settings, chapter comments, Settings, account setup; join page fixes, 12 Dec 2026)
+  │  components/SignInRedirect → /sign-in?next=<that page> (lib/nextPath.ts signInPathFor)
+  ▼
 /sign-in (SignInPage → SignInForm)                     src/features/auth/
+  │  after logging in, pathAfterSignIn(next) opens that page again (paths on this site only)
   │  useSignInForm → api/signIn.ts signInWithPassword()
   │     1. lib/emailHash.ts: SHA-256 of the email, in the browser
   │     2. sign_in_pause_until(hash)  → paused? stop here (the same for any email)

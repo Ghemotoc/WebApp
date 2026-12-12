@@ -6,7 +6,9 @@
  * and hidden from screen readers; the label says "Username".
  * The status line is a polite live region, so a screen reader hears the answer once the check
  * finishes, without moving focus. The hint and the status are linked with aria-describedby.
- * Who uses it: SetupForm (onboarding step 1) and AccountNamesSection. What it calls: hooks/useHandleCheck.ts.
+ * The hint is optional: the Join card (board H01d) shows only the status line under the field.
+ * Who uses it: SetupForm (onboarding step 1), AccountNamesSection and SignUpForm. What it calls:
+ * hooks/useHandleCheck.ts.
  */
 import { useTranslation } from 'react-i18next';
 
@@ -29,7 +31,8 @@ export interface HandleFieldProps {
   /** What saving answered, when it refused; it wins over the live check. */
   savedOutcome: HandleOutcome | null;
   waitingDays: number;
-  hint: string;
+  /** The line under the status, such as the length rule; left out where the board draws none. */
+  hint?: string;
 }
 
 /**
@@ -60,6 +63,8 @@ export function HandleField(props: HandleFieldProps) {
   const { id, value, onChange, hint } = props;
   const status = useStatus(props);
   const isRefused = status.outcome !== null && status.outcome !== 'ok';
+  // The status line always describes the field; the hint only when there is one.
+  const describedBy = hint === undefined ? `${id}-status` : `${id}-status ${id}-hint`;
 
   return (
     <div className="flex flex-col gap-2">
@@ -84,7 +89,7 @@ export function HandleField(props: HandleFieldProps) {
           autoComplete="username"
           autoCapitalize="none"
           spellCheck={false}
-          aria-describedby={`${id}-status ${id}-hint`}
+          aria-describedby={describedBy}
           aria-invalid={isRefused ? true : undefined}
           className={cn(
             'h-12 w-full field-box pr-4 pl-8 font-body type-body',
@@ -103,9 +108,11 @@ export function HandleField(props: HandleFieldProps) {
         {status.text}
       </p>
       {canAskForReview(status.outcome) && <AskForReviewLink name={value} />}
-      <p id={`${id}-hint`} className="m-0 type-meta text-ink-muted">
-        {hint}
-      </p>
+      {hint !== undefined && (
+        <p id={`${id}-hint`} className="m-0 type-meta text-ink-muted">
+          {hint}
+        </p>
+      )}
     </div>
   );
 }
