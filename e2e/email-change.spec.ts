@@ -89,9 +89,7 @@ async function signUpAndConfirm(page: Page) {
   await page.getByLabel('Email', { exact: true }).fill(oldAddress);
   await page.getByRole('textbox', { name: 'Username' }).fill(username);
   await page.getByLabel('Password', { exact: true }).fill(password);
-  await page.getByLabel('Confirm password').fill(password);
   await fillBirthDate(page, '1990-03-14');
-  await page.getByRole('checkbox').check();
   await page.getByRole('button', { name: 'Join free' }).click();
   await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();
   await page.goto(appPathFromEmail((await waitForEmail(oldAddress)).HTML));

@@ -79,6 +79,10 @@
  * (text-[15px], text-sm): src/test/designRules.test.ts fails the build when one does.
  *   type-figure      Literata 120/120, 600, -0.03em: one big number, the live count on a campaign
  *                    landing page (board A10's .count .n, NEWLOOK-3d)
+ *   type-display-hero Literata 112/104, 600, -0.03em: the Join and Log in titles from 1360 px
+ *                    (boards H01d and H05, kit `.hjl h1`; join layout brief, 12 Dec 2026)
+ *   type-display-hero-m Literata 88/88, 600, -0.03em: Join's three-line title from 1360 px
+ *                    (canvas V78, kit `.hjl h1.m`)
  *   type-display-1   Literata 72/72, 600, -0.03em: the landing hero's big line
  *   type-display-2   Literata 56/60, 600, -0.02em: a hero on an inner landing page
  *   type-display     Literata 48/52, 600, -0.02em: the one page title on wide screens (d-3)
@@ -105,6 +109,24 @@
   font-family: var(--font-heading);
   font-size: 120px;
   line-height: 120px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--heading);
+}
+
+@utility type-display-hero {
+  font-family: var(--font-heading);
+  font-size: 112px;
+  line-height: 104px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--heading);
+}
+
+@utility type-display-hero-m {
+  font-family: var(--font-heading);
+  font-size: 88px;
+  line-height: 88px;
   font-weight: 600;
   letter-spacing: -0.03em;
   color: var(--heading);

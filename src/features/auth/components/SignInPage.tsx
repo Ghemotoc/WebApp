@@ -3,8 +3,9 @@
  *
  * Who shows it: the router, at /sign-in; the top bar's "Log in" and sign-up's "Already have an
  * account? Log in" link here.
- * Layout (board H05, NEWLOOK-11): the lilac joining band (JoinBand), with "Welcome back." and a
- * lead line at the left and the white card at the right.
+ * Layout (board H05, NEWLOOK-11; join layout brief, 12 Dec 2026): the lilac joining band
+ * (JoinBand, centred), with "Welcome back." and a lead line at the left and the 480 px card beside
+ * it, 64 px apart.
  * What the card shows: the "Log in" heading, email and password (with Show / Hide), "Forgot the
  * password?", "Log in", "Email me a log-in link", then "or log in with" and the Google, Apple,
  * Microsoft and passkey tiles (OtherWaysToLogIn, S1-E2-09, only while their flags are on), and
@@ -17,7 +18,11 @@ import { useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 
 import { JoinBand } from '@/components/ui/JoinBand';
-import { joinLeadClasses, joinTitleClasses } from '@/components/ui/joinBandStyles';
+import {
+  joinHeroBlockClasses,
+  joinHeroLeadClasses,
+  joinHeroTitleClasses,
+} from '@/components/ui/joinBandStyles';
 
 import { useSignInForm } from '../hooks/useSignInForm';
 import { pathAfterSignIn } from '../lib/nextPath';
@@ -26,18 +31,22 @@ import { OtherWaysToLogIn } from './OtherWaysToLogIn';
 import { SignInForm } from './SignInForm';
 import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
 
-/** The band's words at the left (board H05): "Welcome back." and the lead line. */
+/**
+ * The band's words at the left (board H05): "Welcome back." and the lead line, in the Join page's
+ * left block (join layout brief, 12 Dec 2026). The board's two speech bubbles wait for real copy:
+ * its samples name a member and a live count we don't have yet (board-fixes row).
+ */
 function SignInIntro() {
   const { t } = useAuthTranslation();
   return (
-    <>
-      <h1 className={joinTitleClasses}>
+    <div className={joinHeroBlockClasses}>
+      <h1 className={joinHeroTitleClasses}>
         {t('signIn.band.title1')}
         <br />
         {t('signIn.band.title2')}
       </h1>
-      <p className={joinLeadClasses}>{t('signIn.band.lead')}</p>
-    </>
+      <p className={joinHeroLeadClasses}>{t('signIn.band.lead')}</p>
+    </div>
   );
 }
 
@@ -75,7 +84,7 @@ export function SignInPage() {
   return (
     <>
       <title>{t('signIn.documentTitle')}</title>
-      <JoinBand intro={<SignInIntro />} card={card} cardLabel={t('signIn.heading')} />
+      <JoinBand intro={<SignInIntro />} card={card} cardLabel={t('signIn.heading')} isCentred />
     </>
   );
 }

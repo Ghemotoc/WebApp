@@ -10,9 +10,10 @@
  *
  * What it checks (the allowed values come from Rules › Type, Spacing and Components, and
  * src/styles/index.css):
- * - font sizes: the type scale, 120 (the live count's one figure), 72, 56, 48, 34, 28, 24, 20, 18, 17, 15, 13 and 12 px;
+ * - font sizes: the type scale, 120 (the live count's one figure), 112 and 88 (the Log in and
+ *   Join titles), 72, 56, 48, 34, 28, 24, 20, 18, 17, 15, 13 and 12 px;
  * - font weights: 400 and 600, and 700 for the wordmark (no 500, 800 or 900);
- * - corners: 0, 6 (covers), 12 (buttons, fields, chips), 16 (boxes) and 20 px (dialogs), and
+ * - corners: 0, 4 (a speech bubble's tail corner), 6 (covers), 12 (buttons, fields, chips), 16 (boxes) and 20 px (dialogs), and
  *   full round (half the element's height or more: faces, dots and switches);
  * - gaps, padding and margins: 0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 72, 80 and 96 px.
  * What it leaves out: elements hidden from view or kept only for screen readers, the reader's
@@ -41,9 +42,9 @@ export interface LookIssue {
 
 /** The allowed values, passed into the page as plain arrays. */
 const lookRules = {
-  fontSizes: [120, 72, 56, 48, 34, 28, 24, 20, 18, 17, 15, 13, 12],
+  fontSizes: [120, 112, 88, 72, 56, 48, 34, 28, 24, 20, 18, 17, 15, 13, 12],
   fontWeights: [400, 600, 700],
-  corners: [0, 6, 12, 16, 20],
+  corners: [0, 4, 6, 12, 16, 20],
   spacing: [0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 72, 80, 96],
 };
 
