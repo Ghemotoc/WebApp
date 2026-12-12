@@ -116,9 +116,7 @@ export function SuggestionShelf({
           <ListedStoryCard
             story={story}
             cover={covers[index] ?? resolveCoverChoice(story)}
-            {...(whyStyle === 'line'
-              ? { metaLine: story.writer.displayName, pillSet: 'none' as const }
-              : {})}
+            {...(whyStyle === 'line' ? { metaLine: '', pillSet: 'none' as const } : {})}
           />
         ),
       }))}

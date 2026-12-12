@@ -83,6 +83,7 @@ function LibraryStoryCard(props: {
   return (
     <StoryCard
       title={story.title}
+      writer={story.writer.displayName}
       metaLine={`${category} · ${progress}${newChapter}`}
       cover={cover}
       href={`/s/${story.slug}`}

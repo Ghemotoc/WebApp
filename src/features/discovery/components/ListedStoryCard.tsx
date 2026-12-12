@@ -25,7 +25,7 @@ import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 import { languageOwnName } from '@/lib/language-names';
 
 import type { ListedStory } from '../api/storyLists';
-import { writerCredit } from '../lib/readCardLines';
+import { translatorCredit } from '../lib/readCardLines';
 import { useDiscoveryTranslation } from '../registerDiscoveryTranslations';
 
 /**
@@ -124,15 +124,19 @@ export function ListedStoryCard(props: {
 }) {
   const { story, cover } = props;
   const { t } = useDiscoveryTranslation();
-  const writerLine = writerCredit(story, t);
+  // Canvas V92: the writer is drawn on the cover; under it only the facts ("12 chapters", with
+  // "Translated by …" first for a translation).
+  const facts = [translatorCredit(story, t), t('card.chapters', { count: story.chapterCount })];
+  const defaultMeta = facts.filter((fact) => fact !== '').join(' · ');
   // Boards A04 and A05 draw no pills (NEWLOOK-4): Read's rows turn them off and the list pages
   // keep only the language tags, the one fact the card has no words for.
   const pillSet = props.pillSet ?? 'every';
   return (
     <StoryCard
       title={story.title}
+      writer={story.writer.displayName}
       language={story.languageCode}
-      metaLine={props.metaLine ?? t('card.meta', { writer: writerLine, count: story.chapterCount })}
+      metaLine={props.metaLine ?? defaultMeta}
       secondLine={props.secondLine}
       cover={cover}
       href={`/s/${story.slug}`}

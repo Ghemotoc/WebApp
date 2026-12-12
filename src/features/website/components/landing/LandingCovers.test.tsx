@@ -1,7 +1,6 @@
 /**
  * Tests for LandingCovers (Robert, 12 Dec 2026: the classics and the Read band's covers shuffle
- * on every refresh and each one links to its book; canvas V91: the title and the writer under
- * every cover).
+ * on every refresh and each one links to its book).
  */
 import { screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
@@ -12,7 +11,7 @@ import { renderWithProviders } from '@/test/renderWithProviders';
 
 import { LandingCovers } from './LandingCovers';
 
-/** Five stories with only the fields the covers read. */
+/** Five stories with only the fields the covers read (the writer is drawn on the label, V92). */
 const stories = ['one', 'two', 'three', 'four', 'five'].map(
   (slug) =>
     ({
@@ -39,13 +38,13 @@ function renderCovers() {
 }
 
 describe('LandingCovers', () => {
-  it('shows three covers, each a link to its story with the title and the writer under it', () => {
+  it('shows three covers, each a link to its story named by the title', () => {
     renderCovers();
     const links = screen.getAllByRole('link');
     expect(links).toHaveLength(3);
     for (const link of links) {
       const slug = link.getAttribute('href')?.replace('/s/', '') ?? '';
-      expect(link).toHaveAccessibleName(`Title ${slug} @writer_${slug}`);
+      expect(link).toHaveAccessibleName(`Title ${slug}`);
     }
   });
 

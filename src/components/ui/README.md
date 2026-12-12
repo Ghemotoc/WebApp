@@ -26,7 +26,6 @@ The shared building blocks every screen uses, one component per file. Built by S
 | `Badge` | An earned or identity mark (writing rank, reading level): a flat 28 px pill on the box surface with an optional 14 px icon, the name and a hidden prefix for screen readers (CALM-7a; replaces the G7a glass tag) |
 | `Tabs` | A tablist whose chosen tab is bold in the link colour, no underline bar; long rows wrap (G3) |
 | `StoryCard` | One story in a row: the cover at its column's width, then the title and meta line, all one link; an optional 2 px progress line for Continue reading (CALM-4) |
-| `CoverCaption` | The title and the writer (pen name or @username) under a lone cover that stands for a story, inside its link; `isSmall` under covers narrower than 110 px (canvas V91, TITLES-V91) |
 | `Hero` and `Meter` | The one glass panel at the top of a page (padding 40 px, 24 px under 900 px) and its 2 px progress line, a `role="meter"` with the value in words (CALM-4) |
 | `Sheet` | A glass panel for one short task: a native dialog with a title and Close ×, hairline rows, a bottom sheet on phones and beside the page from 600 px (CALM-4), or centred with `placement="centre"` and a `subtitle` line (board D06, Publish chapter) |
 | `Switch` | The one on and off switch: `role="switch"`, a 52 × 32 px track, a 26 px knob, primary when on; `SwitchButton` draws it (CALM-4) |

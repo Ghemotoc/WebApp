@@ -63,11 +63,7 @@ export function PublicBookshelfBand({ list, places, index }: PublicBookshelfBand
       <ul className={cn(bookshelfPlacesGrid, colour)}>
         {books.map((story, position) => (
           <li key={story.slug} className="min-w-0">
-            <BookshelfBook
-              story={story}
-              cover={covers[position] ?? resolveCoverChoice(story)}
-              hasCaption
-            />
+            <BookshelfBook story={story} cover={covers[position] ?? resolveCoverChoice(story)} />
           </li>
         ))}
       </ul>
