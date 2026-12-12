@@ -3,12 +3,14 @@
  * `.jpcov`): real stories picked at random, each a link to its story page.
  *
  * Who shows it: JoinPromptDialog. What it calls: StoryCoverArt and DrawnCover, as every card does.
- * Each link is named "Title by writer"; the cover itself is decoration.
+ * Each link is named "Title by writer"; the cover itself is decoration. Under each cover the
+ * title and the writer, small (CoverCaption, canvas V91: covers this narrow take the small title).
  */
 import { Link } from 'react-router';
 
 import { resolveCoverChoice } from '@/components/covers/automaticCover';
 import { DrawnCover } from '@/components/covers/DrawnCover';
+import { CoverCaption } from '@/components/ui/CoverCaption';
 import type { ListedStory } from '@/features/discovery/api/storyLists';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 
@@ -41,7 +43,7 @@ export function JoinPromptCovers({ stories, onFollow }: JoinPromptCoversProps) {
               title: story.title,
               writer: story.writer.displayName,
             })}
-            className="block rounded-cover"
+            className="block rounded-cover no-underline"
           >
             <StoryCoverArt
               story={story}
@@ -56,6 +58,7 @@ export function JoinPromptCovers({ stories, onFollow }: JoinPromptCoversProps) {
                 />
               }
             />
+            <CoverCaption title={story.title} writer={story.writer.displayName} isSmall />
           </Link>
         </li>
       ))}

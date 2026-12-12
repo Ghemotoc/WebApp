@@ -22,7 +22,7 @@ import { bookshelfBandColour } from '../lib/bookshelfBandColours';
 import { readingListAddress } from '../lib/readingListAddress';
 import { useLibraryTranslation } from '../registerLibraryTranslations';
 
-import { BookshelfBook, ReadingThread } from './BookshelfPlaces';
+import { BookshelfBook } from './BookshelfPlaces';
 import { EmptyPlace, bookshelfPlacesGrid } from './EmptyPlace';
 
 /** What one band needs. */
@@ -85,8 +85,12 @@ export function BookshelfBand({ list, places, index, readingPlaces }: BookshelfB
       <ul className={cn(bookshelfPlacesGrid, bookshelfBandColour(index))}>
         {books.map((story, position) => (
           <li key={story.slug} className="min-w-0">
-            <BookshelfBook story={story} cover={covers[position] ?? resolveCoverChoice(story)} />
-            <ReadingThread place={readingPlaces[story.slug]} />
+            <BookshelfBook
+              story={story}
+              cover={covers[position] ?? resolveCoverChoice(story)}
+              place={readingPlaces[story.slug]}
+              hasCaption
+            />
           </li>
         ))}
         {/* Step 2: the free places, each a dashed Empty that leads to Read. */}

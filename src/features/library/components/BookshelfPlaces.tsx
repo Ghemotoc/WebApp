@@ -3,13 +3,15 @@
  * website new look in NEWLOOK-6): one book (its cover as a link to the story, BookshelfBook) and
  * the 2 px reading thread under it (ReadingThread). The free places are EmptyPlace.
  * Each book is one link named by every word drawn on its cover. Covers this small show the title
- * only (DrawnCover under 100 px), so nothing is cut off.
+ * only (DrawnCover under 100 px), so nothing is cut off. In the bands the link also holds the
+ * reading thread and the title and writer under the cover (CoverCaption, canvas V91, board C01).
  * Who uses it: BookshelfBand (the Library's coloured bands) and BookshelfBooks (a bookshelf's own
  * page). What it calls: DrawnCover and StoryCoverArt for uploaded covers.
  */
 import { Link } from 'react-router';
 
 import { DrawnCover } from '@/components/covers/DrawnCover';
+import { CoverCaption } from '@/components/ui/CoverCaption';
 import { StoryCoverArt } from '@/features/pictures/components/StoryCoverArt';
 
 import type { DrawnCoverChoice } from '@/components/covers/coverDesigns';
@@ -42,22 +44,41 @@ export function ReadingThread({ place }: { place: CardPlace | undefined }) {
  *
  * @param props.story - the story
  * @param props.cover - its drawn cover's design, so neighbours never share one
+ * @param props.hasCaption - true in the bands: the thread, the title and the writer under the
+ *   cover, inside the link (a bookshelf's own page writes its own lines, BookshelfBooks)
+ * @param props.place - the reader's place, for the thread, when hasCaption
  * @returns the link
  */
-export function BookshelfBook({ story, cover }: { story: ListedStory; cover: DrawnCoverChoice }) {
+export function BookshelfBook({
+  story,
+  cover,
+  hasCaption = false,
+  place,
+}: {
+  story: ListedStory;
+  cover: DrawnCoverChoice;
+  hasCaption?: boolean;
+  place?: CardPlace;
+}) {
   const { t } = useLibraryTranslation();
   const drawn = (
     <DrawnCover title={story.title} choice={cover} size="tile" isDecorative className="w-full" />
   );
-  // The cover draws the title alone (board C01); the link's name adds the pen name, so a voice
-  // user can say the title they see and a screen reader hears who wrote it (WCAG 2.5.3).
+  // The link's name is the title and the pen name, the words under the cover in the bands, so a
+  // voice user can say the title they see and a screen reader hears who wrote it (WCAG 2.5.3).
   return (
     <Link
       to={`/s/${story.slug}`}
       aria-label={t('lists.coverLink', { title: story.title, penName: story.writer.displayName })}
-      className="block"
+      className="block no-underline"
     >
       <StoryCoverArt story={story} drawn={drawn} className="w-full" />
+      {hasCaption && (
+        <>
+          <ReadingThread place={place} />
+          <CoverCaption title={story.title} writer={story.writer.displayName} isSmall />
+        </>
+      )}
     </Link>
   );
 }

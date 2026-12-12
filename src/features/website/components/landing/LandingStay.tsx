@@ -19,7 +19,7 @@ import { LandingCovers } from './LandingCovers';
 
 /** Each card's top colour, how its picture sits and where its link goes (the board's links). */
 const cardLooks = [
-  { top: 'bg-card-pink items-end', address: '/classics' },
+  { top: 'bg-card-pink items-start', address: '/classics' },
   { top: 'bg-card-sky items-center', address: '/help' },
   { top: 'bg-card-yellow items-center', address: '/class' },
 ] as const;
@@ -39,7 +39,7 @@ function CardTop({
   stay: HomeStay;
   figure: { value: string; label: string } | null;
 }): ReactNode {
-  if (place === 0) return <LandingCovers kind="classics" coverClassName="w-20" />;
+  if (place === 0) return <LandingCovers kind="classics" coverClassName="w-20" isSmallCaption />;
   if (place === 1) {
     return (
       <div className="flex w-full flex-col gap-3">
@@ -102,7 +102,7 @@ export function LandingStay({
               key={card.title}
               className="flex flex-col overflow-hidden rounded-card border border-hairline"
             >
-              <div className={`flex h-56 justify-center p-6 ${look.top}`}>
+              <div className={`flex min-h-56 justify-center p-6 ${look.top}`}>
                 <CardTop place={place} stay={stay} figure={figure} />
               </div>
               <div className="flex flex-1 flex-col gap-2 p-6">
