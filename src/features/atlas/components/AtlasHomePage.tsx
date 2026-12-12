@@ -3,16 +3,15 @@
  * redrawn in user stories bundle 6, story 6.1, and in the new look, NEWLOOK-8a).
  *
  * As drawn: the trail "Writing › Story Atlas", "Story Atlas" in display type with its lead line,
- * New story (the page's one main button) and Make a series (quiet, PREMIUM-2a, board E39), the
- * "Free while we test" note for series, then the plans on three coloured shelves by the writer's
+ * New story (the page's one main button) and Make a series (quiet, PREMIUM-2a, board E39; no
+ * plan note since V87, Robert, 12 Dec 2026), then the plans on three coloured shelves by the writer's
  * own writing status: lilac In progress across the page, then yellow Finished and sky On hold
  * side by side, the newest edit first in each (lib/planGroups.ts; my_story_plans() sorts them).
  * Every story has a plan, published or not; a card opens that story's plan on At a glance. New
  * story goes to the usual New story form, which comes back to the new story's plan (S1-E17-01).
  * A writer with no stories yet gets "Plan your first story". Only the writer sees any of it.
  * Who calls it: src/app/router.tsx. What it calls: useMyStories (titles, genres and covers),
- * useMyStoryPlans → my_story_plans() (the plans' own fields), PlanShelf, MakeSeriesDialog,
- * PremiumTestNotice.
+ * useMyStoryPlans → my_story_plans() (the plans' own fields), PlanShelf and MakeSeriesDialog.
  */
 import { useState } from 'react';
 import { Link } from 'react-router';
@@ -24,7 +23,6 @@ import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Notice } from '@/components/ui/Notice';
 import { PageContainer } from '@/components/ui/PageContainer';
-import { PremiumTestNotice } from '@/features/premium/components/PremiumTestNotice';
 import type { MyStory } from '@/features/writing/api/stories';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
@@ -87,9 +85,6 @@ function HomeHeader() {
           <ActionIcon name="folder" />
           {t('series.make')}
         </Button>
-      </div>
-      <div className="mt-1 max-w-[560px]">
-        <PremiumTestNotice sentence={t('series.premiumSentence')} />
       </div>
     </header>
   );

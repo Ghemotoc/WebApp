@@ -4,7 +4,8 @@
  *
  * What it proves:
  * - from the Atlas list, Make a series suggests the old plans' series name with both books ticked,
- *   and Next makes the series and opens its Atlas, books in order, with "Free while we test";
+ *   and Next makes the series and opens its Atlas, books in order, with no plan notice (V87,
+ *   Robert, 12 Dec 2026: no "Free while we test" on a member page);
  * - Earlier and Later change the order (and so the order readers see);
  * - the reader's series page lists the books; a reader of 15 never sees the 16+ book; the second
  *   book's story page says "Book 2 of …";
@@ -91,7 +92,8 @@ test.describe('A writer’s series (PREMIUM-2a)', () => {
     await dialog.getByRole('button', { name: 'Next: what the books bring' }).click();
     await expect(page).toHaveURL(new RegExp(`${seriesAddress}$`));
     await expect(page.getByRole('heading', { level: 1, name: 'Cărțile minei e2e' })).toBeVisible();
-    await expect(page.getByText('Free while we test.').first()).toBeVisible();
+    await expect(page.getByText('Free while we test.')).toHaveCount(0);
+    await expect(page.getByText(/part of premium/)).toHaveCount(0);
     expect(bookOrder()).toBe('series-e2e-one,series-e2e-two');
     await page.context().close();
   });

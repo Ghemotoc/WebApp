@@ -6,8 +6,8 @@
  * button ("New entry in <section>", which makes one there and opens it for editing), then a quiet
  * list of its entries, or "No entries yet.". The open entry carries aria-current, the tint and
  * semibold type, not colour alone. "Manage sections" is a text button at the foot.
- * Under the list, FreeLimitNotice says where the story stands against the free plan's 30 entries,
- * and a refused add shows the Premium note (PREMIUM-1). In a book of a series each entry says
+ * A refused add shows the Premium note under the list (PREMIUM-1); nothing counts entries against a
+ * plan before that (V87, Robert, 12 Dec 2026). In a book of a series each entry says
  * "From the series" or "This book only" under its title (PREMIUM-2b, board E42).
  * Who uses it: BiblePage. What it calls: the onCreateEntry prop (useStoryBible's createEntry).
  */
@@ -18,7 +18,6 @@ import { ActionIcon } from '@/components/icons/ActionIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 import { Notice } from '@/components/ui/Notice';
 import { freeLimitHint } from '@/features/premium/api/premium';
-import { FreeLimitNotice } from '@/features/premium/components/FreeLimitNotice';
 import { FreeLimitRefusal } from '@/features/premium/components/FreeLimitRefusal';
 import { cn } from '@/lib/utils';
 
@@ -150,7 +149,6 @@ export function BibleContents({ slug, bible, openEntryId, onCreateEntry }: Bible
         {failure === 'other' && <Notice tone="error">{t('bible.contents.createFailed')}</Notice>}
         {failure === 'freeLimit' && <FreeLimitRefusal kind="world_entries" />}
       </div>
-      <FreeLimitNotice kind="world_entries" count={bible.entries.length} />
       <ul className="m-0 flex list-none flex-col gap-3 p-0">
         {bible.sections.map((section) => (
           <ContentsSection

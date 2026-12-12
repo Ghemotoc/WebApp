@@ -4,15 +4,15 @@
  *
  * Who shows it: the router, at /library/lists/:listId.
  * What it shows, top to bottom (board C02, NEWLOOK-6): the trail "Library › name"; the name at
- * the display size; a meta line saying how full it is and who sees it ("6 of 10 books · Only
- * you"); for the owner, the row of actions (ReadingListOwnerTools: Find stories, Rename, Delete
+ * the display size; a meta line saying how many stories it holds and who sees it ("6 stories ·
+ * Only you"; V86, no plan limit); for the owner, the row of actions (ReadingListOwnerTools: Find stories, Rename, Delete
  * bookshelf, then who sees it); for anyone else looking at a public bookshelf, whose it is and the
  * Report action (CLAUDE.md rule 6); then the books in their lilac band (BookshelfBooks), and for
  * the owner the line on the books' order and who sees a bookshelf.
  * A private bookshelf, a deleted one, one moderators took away and a mistyped address all show
  * the same "There is no such bookshelf", so nobody learns that a private one exists.
  * What it calls: useReadingList → reading_list(), whose covers leave out what this reader may not
- * see (ratings, blocks, moderation); useBookshelfLimits for the places on a bookshelf;
+ * see (ratings, blocks, moderation);
  * useLibraryOverview → my_library() for the owner's place in each story.
  */
 import { Link, useParams } from 'react-router';
@@ -27,7 +27,6 @@ import { brand } from '@/config/brand';
 import { ReportButton } from '@/features/reporting/components/ReportButton';
 
 import type { ReadingListDetails } from '../api/readingLists';
-import { useBookshelfLimits } from '../hooks/useBookshelfLimits';
 import { useLibraryOverview } from '../hooks/useLibraryOverview';
 import { useReadingList } from '../hooks/useReadingLists';
 import { isReadingListId } from '../lib/readingListAddress';
@@ -85,14 +84,12 @@ function OwnerLine({ list }: { list: ReadingListDetails }) {
 }
 
 /**
- * The meta line above the name: how full the bookshelf is for the owner ("3 of 10 books"), or how
- * many stories it holds for anyone else, then who sees it.
+ * The meta line above the name: how many stories the bookshelf holds ("6 stories"; V86: no plan
+ * limit, for the owner too), then who sees it.
  */
-function ListFacts({ list, places }: { list: ReadingListDetails; places: number }) {
+function ListFacts({ list }: { list: ReadingListDetails }) {
   const { t } = useLibraryTranslation();
-  const howFull = list.isOwn
-    ? t('lists.books', { filled: list.storyCount, count: places })
-    : t('lists.count', { count: list.storyCount });
+  const howFull = t('lists.count', { count: list.storyCount });
   const seenBy = t(list.isPublic ? 'lists.seenBy.public' : 'lists.seenBy.onlyYou');
   return (
     <div aria-live="polite">
@@ -102,14 +99,14 @@ function ListFacts({ list, places }: { list: ReadingListDetails; places: number 
 }
 
 /** The top of the page: breadcrumb, the meta line, the name and, for a visitor, whose it is. */
-function ListHeader({ list, places }: { list: ReadingListDetails; places: number }) {
+function ListHeader({ list }: { list: ReadingListDetails }) {
   return (
     <header className="flex flex-col gap-2">
       <ListBreadcrumb name={list.name} />
       <h1 className="m-0 mt-2 type-title break-words text-ink-heading min-[1024px]:type-display-1">
         {list.name}
       </h1>
-      <ListFacts list={list} places={places} />
+      <ListFacts list={list} />
       {!list.isOwn && <OwnerLine list={list} />}
     </header>
   );
@@ -125,7 +122,6 @@ function BookshelfNote() {
 function KnownAddressPage({ listId }: { listId: string }) {
   const { t } = useLibraryTranslation();
   const { list, loadFailed } = useReadingList(listId);
-  const limits = useBookshelfLimits();
   // The owner's own places draw the reading threads and "Chapter 14 of 15" (my_library()).
   const { overview } = useLibraryOverview();
   if (loadFailed) return <Notice tone="error">{t('lists.loadFailed')}</Notice>;
@@ -136,13 +132,9 @@ function KnownAddressPage({ listId }: { listId: string }) {
       <title>
         {t('lists.page.documentTitle', { name: list.name, productName: brand.productName })}
       </title>
-      <ListHeader list={list} places={limits.books} />
+      <ListHeader list={list} />
       {list.isOwn && <ReadingListOwnerTools list={list} />}
-      <BookshelfBooks
-        list={list}
-        places={limits.books}
-        readingPlaces={list.isOwn ? (overview?.places ?? {}) : {}}
-      />
+      <BookshelfBooks list={list} readingPlaces={list.isOwn ? (overview?.places ?? {}) : {}} />
       {list.isOwn && <BookshelfNote />}
     </>
   );

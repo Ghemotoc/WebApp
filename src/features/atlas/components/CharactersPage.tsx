@@ -25,7 +25,6 @@ import { NavIcon } from '@/components/icons/NavIcon';
 import { buttonClassName } from '@/components/ui/buttonStyles';
 
 import { Notice } from '@/components/ui/Notice';
-import { FreeLimitNotice } from '@/features/premium/components/FreeLimitNotice';
 import { useSession } from '@/features/auth/hooks/useSession';
 import { useMyStories } from '@/features/writing/hooks/useMyStories';
 import { PagePlaceholder } from '@/components/ui/PagePlaceholder';
@@ -112,8 +111,8 @@ function BackToCast({ slug }: { slug: string }) {
 }
 
 /**
- * The list column: where the cast stands against the free plan, then the rows the series filter
- * keeps (PREMIUM-2b, board E42).
+ * The list column: the rows the series filter keeps (PREMIUM-2b, board E42). No line counts the
+ * cast against a plan (V87, Robert, 12 Dec 2026).
  */
 function CastColumn({
   slug,
@@ -131,8 +130,6 @@ function CastColumn({
   const shown = filterBySeries(cast.characters, seriesFilter);
   return (
     <>
-      {/* Where the cast stands against the free plan's 5 characters (PREMIUM-1, board E44). */}
-      <FreeLimitNotice kind="characters" count={cast.characters.length} />
       {shown.length === 0 && cast.characters.length > 0 ? (
         <p className="m-0 type-body text-ink-muted">{t('series.items.noMatch')}</p>
       ) : (
