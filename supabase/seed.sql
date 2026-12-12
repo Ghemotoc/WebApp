@@ -481,7 +481,7 @@ update public.feature_flags set is_enabled = false where key = 'join_prompt';
 update public.feature_flags set is_enabled = false where key = 'date_of_birth_rules';
 update public.feature_flags set is_enabled = true where key = 'adults_only';
 -- Social sign-in and passkeys stay off locally and in CI too (SOCIAL-1): the live switches turn
--- social_login, social_login_google and passkey_login on (migration …101057), but the older tests
+-- social_login, social_login_google and passkey_login on (migration …101101), but the older tests
 -- expect the March state with no provider or passkey buttons. e2e/ways-to-log-in.spec.ts switches
 -- them on for itself.
 update public.feature_flags set is_enabled = false
