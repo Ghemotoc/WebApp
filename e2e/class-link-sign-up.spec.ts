@@ -102,9 +102,7 @@ test.describe('the class link as the invitation (IDEAS-3c)', () => {
     await page.getByLabel('Email', { exact: true }).fill(studentEmail);
     await page.getByRole('textbox', { name: 'Username' }).fill(`class.link.${stamp}`);
     await page.getByLabel('Password', { exact: true }).fill('a long enough passphrase');
-    await page.getByLabel('Confirm password').fill('a long enough passphrase');
     await fillBirthDate(page, '1990-03-14');
-    await page.getByRole('checkbox').check();
     await page.getByRole('button', { name: 'Join free' }).click();
     await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();
     // Criterion 1: the account is a member of the class from the start.
