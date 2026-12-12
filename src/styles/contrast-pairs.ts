@@ -144,6 +144,27 @@ const textPairs: ContrastPair[] = [
     minimumRatio: 4.5,
     usedFor: 'story text',
   },
+  // V82 (Robert, 12 Dec 2026): the chosen paper colours the whole reading area, so the text,
+  // meta lines and links under the chapter (its end, comments, About this story) sit on it too.
+  ...['story-paper', 'reading-paper-white', 'reading-paper-grey'].flatMap(
+    (paper): ContrastPair[] => [
+      { foreground: 'ink', background: paper, minimumRatio: 4.5, usedFor: 'text on the paper' },
+      {
+        foreground: 'heading',
+        background: paper,
+        minimumRatio: 4.5,
+        usedFor: 'headings on the paper',
+      },
+      {
+        foreground: 'meta',
+        background: paper,
+        minimumRatio: 4.5,
+        usedFor: 'meta lines on the paper',
+      },
+      { foreground: 'link', background: paper, minimumRatio: 4.5, usedFor: 'links on the paper' },
+      { foreground: 'story-ink', background: paper, minimumRatio: 4.5, usedFor: 'story text' },
+    ],
+  ),
   { foreground: 'on-gold', background: 'gold', minimumRatio: 4.5, usedFor: 'count badges' },
   {
     foreground: 'on-note',

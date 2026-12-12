@@ -834,9 +834,16 @@ Tests: `202` in `supabase/tests/database/`, `e2e/onboarding.spec.ts`, `api/regio
 
 All behind the `social_login` and `passkey_login` flags (off in March). Since SOCIAL-1 each
 provider also has its own switch (`social_login_google`, `social_login_microsoft`,
-`social_login_apple`): `useSocialProviders` (src/features/auth/hooks/) lists the ones on, and every
-screen that draws a provider button reads it, so Apple stays hidden until its developer account
-exists. A provider only replaces the
+`social_login_apple`, and `social_login_discord` since SOCIAL-2): `useSocialProviders`
+(src/features/auth/hooks/) lists the ones on, and every screen that draws a provider button reads
+it, so Apple stays hidden until its developer account exists and Discord until Privacy 1.2.
+
+Log-in codes (SOCIAL-2, flag `email_code_login`): "Email me a link" and "Email me a code" on Log in
+send the same email (server/send-email.ts adds the code under the button), so the cards
+`LogInLinkSent` and `LogInCodeStep` switch without a new send. `useLogInCode` → `verifyLogInCode()`
+(src/features/auth/api/signIn.ts) → `auth.verifyOtp({ type: 'email' })`; Supabase answers the same
+for a wrong and an old code, so `isCodePastLifetime()` (src/features/auth/lib/logInCode.ts) tells
+them apart, and wrong codes count in the same 5-tries pause as wrong passwords. A provider only replaces the
 password: the rest of the sign-up form, and the same database rules, still apply.
 
 ```
@@ -859,7 +866,12 @@ Tests: `203` in `supabase/tests/database/`, `src/features/auth/api/socialReturn.
 ## Logging in (S1-E2-05)
 
 ```
+a members-only page opened signed out (Write, New story, the editor, Manage chapters,
+Story settings, chapter comments, Settings, account setup; join page fixes, 12 Dec 2026)
+  │  components/SignInRedirect → /sign-in?next=<that page> (lib/nextPath.ts signInPathFor)
+  ▼
 /sign-in (SignInPage → SignInForm)                     src/features/auth/
+  │  after logging in, pathAfterSignIn(next) opens that page again (paths on this site only)
   │  useSignInForm → api/signIn.ts signInWithPassword()
   │     1. lib/emailHash.ts: SHA-256 of the email, in the browser
   │     2. sign_in_pause_until(hash)  → paused? stop here (the same for any email)
@@ -983,7 +995,7 @@ Tests: `supabase/tests/database/159-birthday-and-anniversary.test.sql`, `src/fea
   │  Unpublish (with a reason) → admin_unpublish_classic()
   ▼
 every admin_* function checks staff_may('classics') (owner, admin) and writes the audit log
-readers: get_story_page() → story_classic_author() → "Text from: <source edition>" (StorySideColumn)
+readers: get_story_page() → story_classic_author() → the source and licence under the blurb (ClassicCredit)
 ```
 
 Tests: `supabase/tests/database/160-classic-works.test.sql`, `src/features/staff/lib/splitClassicText.test.ts`, `src/features/staff/lib/publicDomain.test.ts`, `e2e/classics.spec.ts`.
@@ -1586,14 +1598,20 @@ the fact boxes (StoryFactChips: the category as a link to its list, the state, t
 the rating with its (i)), the title, the writer with followers and Follow, Read in, and on the
 right StoryHeroActions (the main button, the reader's thread "Chapter 14 · 93% · 1 min left",
 Add to library, Follow story and, until NEWLOOK-5b, Like);
-then three columns: StoryAtGlance (the "Story numbers" group: Chapters, Reads, Likes, Updates
-from lib/updateRhythm.ts; then Share, Report and Block), the blurb, and StoryChapterList (the
-first two and last three chapters and the reader's own, the rest folded, lib/chapterFolding.ts;
-StoryChapterRow draws each row with its tick, percentage or New);
-then Tags (StoryTagChips) and Ranked (RankBadges), Shared by the writer (StoryWorldLinks) and
-StoryLabels ("Labels from the writer" with "First published": a classic's first_published_year,
-copied from classic_works by a trigger, or the year of first_published_at; the content note
-under it), and StorySideColumn (the writer's card and the advert in StoryAdSlot);
+then three columns: StoryAtGlance (the "Story numbers" group: Chapters, Words, Reads, Likes,
+Updates from lib/updateRhythm.ts; then Share, Report and Block), the blurb, and StoryChapterList
+(the first two and last three chapters and the reader's own, the rest folded,
+lib/chapterFolding.ts; StoryChapterRow draws each row with its words under the title, and its
+tick, percentage or New). The words (V85) are the published text's, chapters.published_word_count,
+set by every publish and by the classics loader, read through get_story_page()'s chapter list and
+written by lib/storyWords.ts ("2,140 words", "2.140 de cuvinte"); the reader's bar and the Next
+line at a chapter's end take the same counts, so they need no extra request;
+then the lower band in three columns (design version V83): on the left Tags (StoryTagChips),
+Ranked (RankBadges) and StoryLabels ("Labels from the writer" with "First published": a
+classic's first_published_year, copied from classic_works by a trigger, or the year of
+first_published_at; the content note under it); in the middle StoryMiddleColumn (Shared by the
+writer, StoryWorldLinks, or a classic's About this edition, then the one advert in StoryAdSlot,
+centred in a 360 px box); on the right StorySideColumn (the writer's card);
 the Report link is Lane C's shared
 <ReportButton itemType="story"> → report_item('story', id), S1-E10-01)
 ```
@@ -2468,7 +2486,7 @@ One search field finds stories, writers and tags, in Romanian and English, with 
 - Contents in the chapter bar (user story 2.2, board B02): `ChapterContentsControl` (the list icon, shown when the story has more than one chapter) opens `ChapterContentsPlace`, the story's published chapters from `get_story_page()` with the current one marked (aria-current and "You are here") and scrolled into the middle of the list, in `ToolPanel` in `ChapterReading`: the panel column right of the text from 1024 px (NEWLOOK-5b, boards B18 and B22), the bottom sheet below. `useReaderTools` keeps Contents, Reading settings and a paragraph's comments to one at a time.
 - On screen 3.5 everyone who reaches the reader gets Aa, "Reading settings", in the chapter bar (`ReadingSettingsControl`). It doesn't hold the settings: `hooks/useReaderTools.ts` keeps whether they are open (closed by default, never at the same time as a paragraph's comments), and `ChapterReading` passes `ReadingSettingsBar` (loaded on the first press) into `ChapterBar`'s slot, so the settings open as a second bar under the progress line at every width (board B04-ReaderSettings, NEWLOOK-5b; it replaced the side-column panel of CALM-5 and BOOKS B04). The bar's groups are in `ReadingSettingsBarGroups.tsx`: Text size (A− and A+, 14 to 28 px), Typeface (Literata, Inter, OpenDyslexic, Atkinson), Paper (White, Sepia, Grey, Black with swatches, `reading_settings.paper`) and Night mode (the site's own night mode, `features/theme/hooks/useNightMode.ts`, the same as the footer's button); More options opens `ReadingSettingsMoreRow`: Line spacing, Line width, Time left (In the bar or On the page, `reading_settings.time_left`, CALM-5), Night by the clock (with `NightHours`), the reading ruler and Use the device's size. The small tracks are `src/components/ui/CompactSegments.tsx` (radio groups in the kit's `.seg` look). Signed out, the settings are kept in the browser instead of the account (`lib/browserReadingSettings.ts`).
 - How a change travels: the panel calls `change()` in `useReadingSettings`, which replaces the cached settings at once (so the text changes straight away) and saves the whole set 600 ms later → `save_reading_settings()` → `reading_settings` (one row per reader). Another device reads the row when the chapter opens.
-- How the text gets its look: `useReadingLook` joins the settings with the device's own text size (the page's root font size, read once; 20 px at the normal 16, 17 px on phones under 600 px, CALM-5) and puts CSS variables (`--reading-font-size` and so on) on the box around the text; `src/styles/index.css` reads them in `.tmc-chapter-text--reader`. Every paper puts the whole chapter on a sheet, `.tmc-reading-page` (bundle G7d; BOOKS B04): Sepia is the story paper (`--story-paper`), White and Grey use `--reading-paper-white` and `--reading-paper-grey` by day, and Black is the story paper with `data-theme="night"`, so it reuses the night tokens and gets the dark paper. At night, and with high contrast, every paper follows the site's own colours. The dyslexia-friendly font is OpenDyslexic (`--font-dyslexia`) and the serif is Literata (`--font-story`).
+- How the text gets its look: `useReadingLook` joins the settings with the device's own text size (the page's root font size, read once; 20 px at the normal 16, 17 px on phones under 600 px, CALM-5) and puts CSS variables (`--reading-font-size` and so on) on the box around the text; `src/styles/index.css` reads them in `.tmc-chapter-text--reader`. The chosen paper colours the whole reading area under the bars, edge to edge and behind the advert rails, and the text sits in no inner box (V82, Robert, 12 Dec 2026): `ChapterReading`'s row carries `.tmc-reading-area` and the paper's class, and the chapter's own column, `.tmc-reading-page`, has no padding, corner or shadow (bundle G7d; BOOKS B04). Sepia is the story paper (`--story-paper`), White and Grey use `--reading-paper-white` and `--reading-paper-grey` by day, and Black is the story paper with `data-theme="night"`, so it reuses the night tokens and gets the dark paper, with story text in `--story-ink` (#ECE7EF). At night, and with high contrast, every paper follows the site's own colours. The dyslexia-friendly font is OpenDyslexic (`--font-dyslexia`) and the serif is Literata (`--font-story`).
 - The row is readable by its owner only. Tests: `supabase/tests/database/180-reading-settings.test.sql`, `src/features/reading/lib/readingStyle.test.ts`, `e2e/reading-settings.spec.ts`.
 - Settings › Reading (READSET-1, board J34-SettingsReading): `/settings#reading`, the group after Appearance (`lib/settingsGroups.ts` in the account feature), drawn by `components/settings-page/ReadingSettingsGroup.tsx`. `ChapterLookSettings` shows a preview passage on the chosen paper and Paper, Typeface, Text size and Time left through the same `useReadingSettings` as Aa, so both places change the one `reading_settings` row (Night mode stays in Appearance and Aa). `ReaderLayoutSettings` (from 768 px) sets `side_panel` (WIDE-1): whether panels open in the reader's right-hand column or under the bar; since NEWLOOK-5b the reader has no button for it (board B02 draws none). `ReadingDaysSettings` and `ReadingDaysForm` (in `src/features/reading-habit/components/`) hold the reading streak's target, reminder and "Turn off and delete the minutes", each change saving on its own; `OfflineReadingNote` is a note until the apps. Its words are the `settingsReading` namespace. Test: `e2e/settings-reading.spec.ts`.
 

@@ -2,7 +2,8 @@
  * joinBandStyles: the class names a joining page's words use (NEWLOOK-10; kit `.cljoin h1` and
  * `.cljoin .lead`), shared by every page drawn on JoinBand.
  *
- * Who uses it: JoinClassPage, ClassInvitePanel and VerifyCertificatePage. What it calls: nothing.
+ * Who uses it: JoinClassPage, ClassInvitePanel, VerifyCertificatePage, SignInPage and
+ * JoinHeroWithBubbles (the Join page). What it calls: nothing.
  */
 
 /** The big title at the left: 48 px, then 72 px from 1200 px wide. */
@@ -15,13 +16,11 @@ export const joinLeadClasses = 'm-0 max-w-[500px] type-lead text-ink';
 /**
  * The Join and Log in left column (boards H01d and H05, join layout brief of 12 Dec 2026): a
  * 680 px block from 1360 px that the speech bubbles float in, hidden under 600 px where the card
- * fills the screen (kept for screen readers, so the page keeps its h1).
+ * fills the screen (kept for screen readers, so the page keeps its h1). Join's block grows to
+ * hold its floating bubbles (at least 470 px, JoinHeroWithBubbles sets it).
  */
 export const joinHeroBlockClasses =
   'relative flex min-w-0 flex-col gap-6 max-[599px]:sr-only min-[1360px]:min-h-[420px] min-[1360px]:w-[680px]';
-
-/** Join's left block is taller (470 px), for its three-line title and lower bubble (V78). */
-export const joinHeroBlockTallClasses = `${joinHeroBlockClasses} min-[1360px]:min-h-[470px]`;
 
 /** Log in's title: 48 px on phones, 72 px from 1024 px, 112 px from 1360 px (kit `.hjl h1`). */
 export const joinHeroTitleClasses =

@@ -1,6 +1,6 @@
 /**
  * InfoTooltip: the one tooltip pattern for short explanations, such as why sign-up asks for the
- * year of birth (story S1-E2-02; Definition of Done, design rules, tooltip pattern; WCAG 2.2, 1.4.13).
+ * date of birth (story S1-E2-02; Definition of Done, design rules, tooltip pattern; WCAG 2.2, 1.4.13).
  *
  * How it behaves:
  * - a 32 px "i" button (above the 24 px minimum target) opens it on hover, on keyboard focus and
@@ -23,7 +23,7 @@ import { useState, type KeyboardEvent } from 'react';
 export interface InfoTooltipProps {
   /** The tooltip's id; the field it explains lists it in aria-describedby. */
   tooltipId: string;
-  /** The button's accessible name, for example "Why we ask for your year of birth". */
+  /** The button's accessible name, for example "Why the date of birth is asked". */
   buttonLabel: string;
   /** The explanation itself. */
   text: string;

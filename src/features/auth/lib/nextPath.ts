@@ -7,6 +7,8 @@
  * Why it checks: the address can be written by anyone, so an unchecked value could send a person
  * who just logged in to another website (an "open redirect", OWASP ASVS 5.1.5). Only a path on
  * this site is accepted; everything else goes to the home page, as before DASH-1.
+ * signInPathFor builds the other end: the log-in address that returns to a page, used by
+ * SignInRedirect when a visitor opens a members-only page (JOIN-FIX, Robert, 12 Dec 2026).
  */
 
 /** Where a log-in goes when the address names no safe page. */
@@ -26,6 +28,16 @@ export function pathAfterSignIn(next: string | null): string {
   // Step 3: control characters (a tab or a line break) can hide either trick, so refuse them too.
   if (hasControlCharacter(next)) return homePath;
   return next;
+}
+
+/**
+ * The log-in page's address that returns to a given page.
+ *
+ * @param returnPath - the page to come back to, such as "/write/new" or "/settings#profile"
+ * @returns "/sign-in?next=" followed by the page, written safely for an address
+ */
+export function signInPathFor(returnPath: string): string {
+  return `/sign-in?next=${encodeURIComponent(returnPath)}`;
 }
 
 /**

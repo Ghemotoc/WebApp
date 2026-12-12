@@ -125,7 +125,6 @@
     }
   },
   "notFound": "We can’t find this chapter on this account.",
-  "signedOut": "Log in to write.",
   "errors": {
     "titleTooLong": "A chapter title can have at most {{max}} characters.",
     "bodyTooLong": "A chapter can have at most {{max}} characters. Split it into two chapters.",

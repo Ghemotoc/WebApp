@@ -7,14 +7,15 @@
  * (JoinBand, centred), with "Welcome back." and a lead line at the left and the 480 px card beside
  * it, 64 px apart.
  * What the card shows: the "Log in" heading, email and password (with Show / Hide), "Forgot the
- * password?", "Log in", "Email me a log-in link", then "or log in with" and the Google, Apple,
- * Microsoft and passkey tiles (OtherWaysToLogIn, S1-E2-09, only while their flags are on), and
- * "New here? Join for free".
+ * password?", "Log in", "Email me a link" and "Email me a code" (SOCIAL-2), then "or log in with"
+ * and the provider and passkey tiles (OtherWaysToLogIn, S1-E2-09, each only while its switch is
+ * on), and "New here? Join for free". After "Email me a link" the card becomes "Check your email"
+ * (LogInLinkSent, board H05b); after "Email me a code", "Type the code" (LogInCodeStep, H05c).
  * What it calls: useSignInForm → api/signIn.ts. After a successful log-in it goes to the page named
  * by `?next=` when that is a page on this site (lib/nextPath.ts; the admin site's "Sign in again",
  * DASH-1), otherwise to the home page.
  */
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 
 import { JoinBand } from '@/components/ui/JoinBand';
@@ -24,9 +25,13 @@ import {
   joinHeroTitleClasses,
 } from '@/components/ui/joinBandStyles';
 
+import { useFeatureFlags } from '@/features/flags/hooks/useFeatureFlags';
+
 import { useSignInForm } from '../hooks/useSignInForm';
 import { pathAfterSignIn } from '../lib/nextPath';
 
+import { LogInCodeStep } from './LogInCodeStep';
+import { LogInLinkSent } from './LogInLinkSent';
 import { OtherWaysToLogIn } from './OtherWaysToLogIn';
 import { SignInForm } from './SignInForm';
 import { useAuthTranslation } from '@/features/auth/registerAuthTranslations';
@@ -63,16 +68,20 @@ export function SignInPage() {
   // Only a page on this site; anything else goes home (lib/nextPath.ts).
   const nextPath = pathAfterSignIn(searchParams.get('next'));
 
+  // "Email me a code" shows only while its switch is on (SOCIAL-2; off means the old one button).
+  const isCodeLoginOn = useFeatureFlags().isOn('email_code_login', false);
+  const goOn = useCallback(() => void navigate(nextPath), [navigate, nextPath]);
+
   // Logged in: go to that page, where the database decides what the person may do.
   useEffect(() => {
-    if (form.message?.kind === 'signed_in') void navigate(nextPath);
-  }, [form.message, navigate, nextPath]);
+    if (form.message?.kind === 'signed_in') goOn();
+  }, [form.message, goOn]);
 
-  const card = (
+  const formCard = (
     <>
       <h2 className="m-0 type-title">{t('signIn.heading')}</h2>
-      <SignInForm form={form} />
-      <OtherWaysToLogIn onSignedIn={() => void navigate(nextPath)} />
+      <SignInForm form={form} isCodeLoginOn={isCodeLoginOn} />
+      <OtherWaysToLogIn onSignedIn={goOn} />
       <p className="m-0 type-body text-ink-muted">
         {t('signIn.newHere')}{' '}
         <Link to="/sign-up" className="text-link underline">
@@ -81,6 +90,10 @@ export function SignInPage() {
       </p>
     </>
   );
+  // The card for the step the person is on: the form, "Check your email" or "Type the code".
+  let card = formCard;
+  if (form.step === 'link_sent') card = <LogInLinkSent form={form} isCodeLoginOn={isCodeLoginOn} />;
+  if (form.step === 'code') card = <LogInCodeStep form={form} onSignedIn={goOn} />;
   return (
     <>
       <title>{t('signIn.documentTitle')}</title>
