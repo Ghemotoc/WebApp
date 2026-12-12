@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.1, 12 decembrie 2026. Un avocat o verifică înainte de lansare.**
+**Versiunea 1.2, 12 decembrie 2026. Un avocat o verifică înainte de lansare.**
 
 ## Pe scurt
 
@@ -60,7 +60,7 @@ Ce primim de la alții:
 
 - Didit: rezultatul verificării vârstei („13 ani sau peste”, „18 ani sau peste” sau nereușită), cum s-a făcut (estimare din selfie, act de identitate sau verificare făcută de un om) și data. Niciodată fotografia, actul sau o vârstă estimată.
 - Părintele sau tutorele tău, dacă ai sub vârsta de acord din țara ta: adresa lui de email și răspunsul lui, cu data și versiunea acestei note pe care a văzut-o.
-- Google, Apple sau Microsoft, dacă te conectezi cu ele: adresa ta de email și, doar dacă permiți, numele tău. Ele nu ne spun vârsta ta.
+- Google, Apple, Microsoft sau Discord, dacă te conectezi cu ele: adresa ta de email și, doar dacă permiți, numele tău (de la Discord, numele de utilizator). Ele nu ne spun vârsta ta.
 - Conexiunea ta: când te înscrii, îți citim țara din conexiunea la internet ca să ți-o propunem și păstrăm doar codul țării. Pentru siguranță îți păstrăm adresa IP doar într-o formă amestecată, timp de 30 de zile. Dacă un cont nou se înscrie de pe aceeași adresă amestecată ca un cont interzis în ultimele 30 de zile, un moderator se uită la el; nimeni nu este blocat din cauza asta, pentru că școlile și familiile folosesc aceeași conexiune.
 - Cum funcționează aplicația pentru tine: de fiecare dată când aplicația cere ceva serverelor noastre, notăm ce fel de cerere a fost, dacă a mers, codul erorii, cât a durat, pagina pe care erai și versiunea aplicației, cu ID-ul contului tău dacă ești conectat. Niciodată ce ai trimis sau ce ai văzut. Doar proprietarul și administratorii se pot uita, fiecare privire la cererile unei persoane se notează, iar după 30 de zile ștergem totul.
 - Alți oameni: raportări despre tine sau conținutul tău și, într-un spațiu de clasă, ce adaugă profesorul tău.
@@ -132,6 +132,14 @@ Sugestii din lectură. Când termini o poveste, ea poate conta, ca total fără 
 
 Scriu acum. Dacă ai 18 ani sau mai mult și profilul tău e deschis tuturor, avatarul tău poate apărea în rândul „scriu acum” de pe prima pagină dacă ai scris în ultimele 7 zile (ai salvat sau ai publicat un capitol). Când nu a scris nimeni, rândul nu apare. Fiecare față duce la profilul tău. Nu arată niciodată ce scrii, iar numărul de lângă rând e un total. E pornit pentru adulți, nu apare niciodată pentru cei sub 18 ani și îl poți opri oricând din Setări › Confidențialitate („Arată-mă în Scriu acum”). Oamenii pe care i-ai blocat nu te văd niciodată acolo. Nu păstrăm nimic nou pentru asta, în afară de această alegere. Temei legal: interesul nostru legitim de a arăta că aici scriu oameni reali, și te poți opune oprindu-l.
 
+Amintirea pentru profesori semestrul viitor. Dacă ne ceri pe pagina Clase să-ți amintim semestrul viitor, păstrăm adresa de email a școlii doar ca să-ți trimitem o singură amintire în prima săptămână a semestrului următor, apoi o ștergem. Dacă nu confirmi adresa, o ștergem după 30 de zile. Nu o folosim pentru nimic altceva. Temei legal: consimțământul tău, pe care îl poți retrage oricând prin linkul din email sau prin Contactează-ne.
+
+Cuvintele tale pe paginile noastre. Uneori întrebăm un cititor dacă putem arăta un scurt citat dintr-un comentariu al lui pe paginile noastre, de exemplu pe o pagină de prezentare. Întrebăm doar membrii care au vârsta la care pot fi de acord singuri în țara lor (vezi „Vârste pe țări”). Arătăm citatul doar după ce spui da în notificarea pe care ți-o trimitem, cu numele de utilizator sau pseudonimul și avatarul tău. Membrii sub 18 ani nu apar niciodată cu nume sau chip. Poți retrage acordul oricând din notificare sau prin Contactează-ne, iar citatul dispare de pe paginile noastre într-un minut. Temei legal: consimțământul tău.
+
+Chei de acces (passkeys). Dacă adaugi o cheie de acces, păstrăm doar cheia ei publică și un nume pentru ea, ca să-ți poți deosebi cheile. Amprenta, fața sau blocarea ecranului nu părăsesc niciodată dispozitivul tău.
+
+Linkuri și coduri de conectare. Dacă te conectezi cu un link sau un cod, ți-l trimitem prin email, prin Brevo, la adresa contului. Merge o singură dată și expiră după o oră.
+
 Acolo unde ne bazăm pe interesul legitim, te poți opune, cum explicăm în „Drepturile tale”.
 
 Retragerea acordului. Acolo unde ne bazăm pe acordul tău (doar pentru extra opționale), îl poți retrage oricând scriind la [emailul pentru confidențialitate] sau prin Contactează-ne. Retragerea nu face ilegal ce am făcut înainte. Ca să nu-ți mai folosim datele pentru administrarea contului, șterge-ți contul.
@@ -172,7 +180,9 @@ Companiile care lucrează pentru noi. Aceste companii folosesc datele doar după
 
 - Cloudflare Workers AI (căutarea inteligentă). Când cauți, Cloudflare transformă cuvintele căutate, precum și titlurile, descrierile și etichetele publice ale poveștilor, în numere, ca să găsim povești care înseamnă același lucru chiar și când cuvintele diferă sau sunt scrise greșit. Le prelucrează doar pentru noi, nu păstrează nimic și nu se antrenează niciodată pe ele. Nu trimitem niciodată textul capitolelor, mesaje private sau ceva despre tine. Cloudflare este acoperită de Cadrul UE–SUA privind protecția datelor.
 
-Servicii pe care alegi să le folosești. Când te conectezi cu Google, Apple sau Microsoft ori apeși play pe muzică sau un videoclip de pe Spotify, Apple Music, YouTube, Vimeo sau Loom, acea companie primește date după propriile ei reguli de confidențialitate. Nimic nu se încarcă de la aceste servicii până nu alegi să le folosești.
+Servicii pe care alegi să le folosești. Când te conectezi cu Google, Apple, Microsoft sau Discord, acea companie primește date după propriile ei reguli de confidențialitate. Nimic nu se încarcă de la ele până nu apeși butonul lor.
+
+Playere de muzică și video. Când apeși play pe muzică sau un videoclip de pe Spotify, Apple Music, YouTube, Vimeo sau Loom, acea companie primește date după propriile ei reguli de confidențialitate. Nimic nu se încarcă de la aceste servicii până nu apeși play.
 
 Școli. Dacă ești într-un spațiu de clasă, școala primește informațiile de care se ocupă profesorul pentru clasă, cum ar fi notele și observațiile.
 
@@ -258,6 +268,8 @@ Extra, dacă vrei
 - Dovada pentru insigna de Profesor: ștearsă imediat ce am verificat-o. Păstrăm doar cum ai cerut, decizia noastră, data și cine a decis.
 - Dovada vârstei: ștearsă imediat ce am decis, în cel mult 30 de zile. Păstrăm doar rezultatul, data și cine a decis.
 - Certificatele: șterse când îți este șters contul. Codul certificatului arată atunci „nu mai este disponibil”.
+- Amintirea pentru semestrul viitor: adresa de email a școlii e ștearsă după ce trimitem amintirea sau după 30 de zile dacă nu o confirmi.
+- Citatele de pe paginile noastre: scoase în cel mult un minut după ce îți retragi acordul. Păstrăm răspunsul tău, da sau nu, cât timp există contul.
 
 Evidențe pe care legea ne obligă să le păstrăm
 

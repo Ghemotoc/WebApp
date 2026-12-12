@@ -1,6 +1,6 @@
 # Termeni de utilizare
 
-**Versiunea 1.1, 12 decembrie 2026. Un avocat o verifică înainte de lansare.**
+**Versiunea 1.2, 12 decembrie 2026. Un avocat o verifică înainte de lansare.**
 
 ## Pe scurt
 
@@ -61,7 +61,7 @@ Dacă ai sub vârsta de acord din țara ta. Locul în care trăiești stabileșt
 
 Membrii înscriși înainte de 1.0. Data viitoare când te conectezi, îți cerem să-ți confirmi adresa de email, dacă nu ai făcut-o, și să ne dai data completă a nașterii. Între timp poți citi în continuare, dar nu poți publica, comenta sau trimite mesaje până nu le faci pe amândouă.
 
-Conectarea cu Google, Apple sau Microsoft. Aceste servicii nu ne spun câți ani ai, așa că data nașterii și, acolo unde se aplică, verificarea vârstei rămân valabile.
+Conectarea cu Google, Apple, Microsoft sau Discord. Aceste servicii nu ne spun câți ani ai, așa că data nașterii și, acolo unde se aplică, verificarea vârstei rămân valabile.
 
 Profesori. Adulții pot cere o insignă de Profesor confirmând o adresă de email a școlii sau trimițând o dovadă că predau. Echipa noastră o verifică și apoi șterge dovada. Insigna îți permite să creezi spații de clasă. Nu este o verificare a trecutului unei persoane.
 

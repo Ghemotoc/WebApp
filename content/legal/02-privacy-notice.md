@@ -1,6 +1,6 @@
 # Privacy notice
 
-**Version 1.1, 12 December 2026. A lawyer reviews it before launch.**
+**Version 1.2, 12 December 2026. A lawyer reviews it before launch.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -62,7 +62,7 @@ What we get from others:
 
 - Didit: the result of your age check (“13 or over”, “18 or over” or failed), how it was done (selfie estimate, ID document or a check by a person) and the date. Never the photo, the document or an estimated age.
 - Your parent or guardian, if you’re under your country’s age for consent: their email address and their answer, with the date and the version of this notice they saw.
-- Google, Apple or Microsoft, if you sign in with them: your email address and, only if you allow it, your name. They don’t tell us your age.
+- Google, Apple, Microsoft or Discord, if you sign in with them: your email address and, only if you allow it, your name (from Discord, your username). They don’t tell us your age.
 - Your connection: when you sign up, we read your country from your internet connection to suggest it, and keep only the country code. For security we keep your IP address only in a scrambled form, for 30 days. If a new account signs up from the same scrambled address as an account banned in the last 30 days, a moderator looks at it; nobody is blocked because of it, since schools and families share connections.
 - How the app works for you: each time the app asks our servers for something, we note what kind of request it was, whether it worked, its error code, how long it took, the page you were on and the app version, with your account’s ID if you’re signed in. Never what you sent or what you saw. Only the owner and administrators can look, each look at one person’s requests is logged, and we delete it all after 30 days.
 - Other people: reports about you or your content, and, in a class space, what your teacher adds.
@@ -134,6 +134,14 @@ Suggestions from reading. When you finish a story, it can count, as a total with
 
 Writing right now. If you’re 18 or over and your profile is open to everyone, your avatar can appear in the “writing right now” row on the home page if you’ve written in the last 7 days (saved or published a chapter). When nobody has, the row doesn’t show. Each face links to your profile. It never shows what you’re writing, and the number beside the row is a total. It is on for adults, never shown for anyone under 18, and you can turn it off at any time in Settings › Privacy (“Show me in Writing right now”). People you’ve blocked never see you there. We store nothing new for it apart from that choice. Legal basis: our legitimate interest in showing that real people write here, and you can object by turning it off.
 
+Reminding teachers next term. If you ask us on the Classes page to remind you next term, we keep the school email address you give us only to send you one reminder in the first week of next term, then we delete it. If you don’t confirm the address, we delete it after 30 days. We use it for nothing else. Legal basis: your consent, which you can withdraw at any time through the link in our email or Contact us.
+
+Your words on our pages. We sometimes ask a reader whether we may show a short quote from one of their comments on our pages, such as a landing page. We ask only members old enough to agree for themselves in their country (see “Ages by country”). We show the quote only after you say yes to the notice we send you, with your username or pen name and avatar. Members under 18 are never shown with a name or face. You can withdraw at any time from the notice or through Contact us, and the quote leaves our pages within a minute. Legal basis: your consent.
+
+Passkeys. If you add a passkey, we keep only its public key and a name for it, so you can tell your passkeys apart. Your fingerprint, face or screen lock never leaves your device.
+
+Sign-in links and codes. If you sign in with a link or a code, we email it to your account’s address through Brevo. It works once and expires after an hour.
+
 Where we rely on legitimate interest, you can object, as explained in “Your rights”.
 
 Withdrawing consent. Where we rely on your consent (only for optional extras), you can withdraw it at any time by writing to [privacy email] or through Contact us. Withdrawing doesn’t make what we did before unlawful. To stop us using your data to run your account, delete your account.
@@ -174,7 +182,9 @@ Companies that work for us. These companies handle data only on our instructions
 
 - Cloudflare Workers AI (smart search). When you search, Cloudflare turns your search words, and the public titles, blurbs and tags of stories, into numbers so we can find stories that mean the same thing even when the words differ or are misspelt. It processes them only for us, keeps nothing and never trains on them. We never send chapter text, private messages or anything about you. Cloudflare is covered by the EU–US Data Privacy Framework.
 
-Services you choose to use. When you sign in with Google, Apple or Microsoft, or press play on music or a video from Spotify, Apple Music, YouTube, Vimeo or Loom, that company gets data under its own privacy rules. Nothing loads from these services until you choose to use them.
+Services you choose to use. When you sign in with Google, Apple, Microsoft or Discord, that company gets data under its own privacy rules. Nothing loads from them until you press their button.
+
+Music and video players. When you press play on music or a video from Spotify, Apple Music, YouTube, Vimeo or Loom, that company gets data under its own privacy rules. Nothing loads from these services until you press play.
 
 Schools. If you’re in a class space, the school receives the information the teacher handles for the class, such as grades and feedback.
 
@@ -260,6 +270,8 @@ Optional extras
 - Teacher badge proof: deleted as soon as we’ve checked it. We keep only how you asked, our decision, the date and who decided.
 - Proof of age: deleted as soon as we’ve decided, within 30 days at the latest. We keep only the result, the date and who decided.
 - Certificates: deleted when your account is deleted. The certificate’s code then shows “no longer available”.
+- Remind me next term: the school email address is deleted once the reminder is sent, or after 30 days if you don’t confirm it.
+- Quotes on our pages: removed within a minute of withdrawing. We keep your yes or no while your account exists.
 
 Records the law makes us keep
 
@@ -335,6 +347,7 @@ Every new script or stored item is checked before it goes live, so this list sta
 ## Drafting notes for the lawyer
 
 - Version 1.0 (10 December 2026): full date of birth instead of year of birth (Robert, 9 Dec 2026), with the reason given for minimisation (GDPR art. 5(1)(c)); Didit only in the UK, Australia and Brazil, its lines hidden until it is live and those countries stay closed until then (Robert, 10 Dec 2026); parent or guardian consent and the under-18 protections shown, because under-18s join from this release (Robert, 10 Dec 2026), with the consent age taken from the member's country (GDPR art. 8) instead of a fixed 16; existing members asked at their next sign-in; Cloudflare Workers AI named as processor for smart search, which stays off until this version is live. Proof of age (Robert, 11 Dec 2026): when an age check doesn't match the date of birth, the member sends proof of age through a support ticket; staff check it and the file is deleted at the decision, 30 days at most (GDPR art. 5(1)(c) and (e)); the old "never any ID document" promise is replaced. Certificates (Robert, 11 Dec 2026): pupils get certificates with their pen name or username only; a teacher may export class certificates with real names. Read here (DESIGN's reading, not Robert's words) as names typed by the teacher at export and never stored, which removes the 17 Oct 2026 exception that stored a pupil's real name for 30 days; if the names are ever stored or generated on our servers, this notice must say so (lawyer question). The whole, unredacted document is asked for (Robert, 11 Dec 2026) so staff can spot a fake; minimisation rests on looking only at the date of birth and authenticity, copying nothing else and deleting the file at the decision (lawyer question on national ID numbers). Update the record of processing, the retention schedule and the DPIA in the same release. Lawyer questions: docs/for-the-lawyer.md, "Terms and Community guidelines 1.0".
+- Version 1.2 (12 December 2026, approved by Robert at 07:30 UTC): "Remind me next term" and reader quotes on consent (GDPR art. 6(1)(a)), quotes asked only of members at or over their country's consent age (art. 8); sign-in lines shown, now that Google sign-in and passkeys are live, with Discord added (Facebook dropped by Robert, 12 Dec 2026); passkeys and sign-in links and codes named. The music and video sentence moves to its own paragraph so it stays hidden while players are off. Flags remind_next_term, reader_quotes and social_login_discord go on with this version. Lawyer questions: docs/for-the-lawyer.md, "Privacy 1.2".
 
 - Version 0.3 (3 December 2026): invitation removed from "What you must give us" (open sign-up, 2 Dec 2026); free Pro (reason and end date, `profiles.pro_until` and `profiles.pro_reason`) added to account data on the contract basis, GDPR art. 6(1)(b); Didit replaces Yoti in the hidden age-check lines, with no claims about data location or retention until Didit's data processing agreement confirms them (GDPR art. 13(1)(e) and (f), art. 28, art. 44 to 46); the hidden ads line names Google AdSense in limited ads mode.
 - AdSense (Robert, 3 Dec 2026: standard non-personalised ads with a consent banner, replacing limited ads chosen earlier the same day): Google acts as a separate controller for the ad request. Its non-personalised ads use cookies for frequency capping and fraud prevention, which needs consent (ePrivacy art. 5(3); Law 506/2004 art. 4(5)), collected through Google's free Privacy and messaging consent banner (an IAB TCF certified consent platform); without consent AdSense serves limited ads. The version that switches the ad network on must also change section 7's "That's why there's no cookie banner" line, which is live and true while the network is off. Lawyer: whether a member under 16 can give this consent alone (GDPR art. 8 by analogy) or should always get limited ads.

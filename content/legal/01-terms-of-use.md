@@ -1,6 +1,6 @@
 # Terms of use
 
-**Version 1.1, 12 December 2026. A lawyer reviews it before launch.**
+**Version 1.2, 12 December 2026. A lawyer reviews it before launch.**
 
 > Version 1.0 is a full rewrite built on the best patterns in 20 platforms’ terms (notes in the project files, 04_legal-drafts/2026-12-10_reference-terms-22-platforms_notes.md). It goes live with the date of birth sign-up (bundle DOB-1) and the new look, in the same release.
 
@@ -63,7 +63,7 @@ If you’re below your country’s age for consent. Where you live sets the age 
 
 Members who joined before 1.0. The next time you sign in, we ask you to confirm your email address if you haven’t, and to give your full date of birth. You can keep reading meanwhile, but you can’t post, comment or message until both are done.
 
-Signing in with Google, Apple or Microsoft. These services don’t tell us how old you are, so the date of birth and, where it applies, the age check still apply.
+Signing in with Google, Apple, Microsoft or Discord. These services don’t tell us how old you are, so the date of birth and, where it applies, the age check still apply.
 
 Teachers. Adults can ask for a Teacher badge by confirming a school email address or sending proof that they teach. Our staff check it and then delete the proof. The badge lets you create class spaces. It is not a background check.
 

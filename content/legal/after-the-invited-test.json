@@ -22,18 +22,6 @@
         }
       },
       {
-        "feature": "social_login",
-        "sections": [],
-        "passages": {
-          "en": [
-            "Signing in with Google, Apple or Microsoft."
-          ],
-          "ro": [
-            "Conectarea cu Google, Apple sau Microsoft."
-          ]
-        }
-      },
-      {
         "feature": "media_embeds",
         "sections": [],
         "passages": {
@@ -105,28 +93,16 @@
         }
       },
       {
-        "feature": "social_login_and_media_embeds",
-        "sections": [],
-        "passages": {
-          "en": [
-            "Google, Apple or Microsoft, if you sign in with them",
-            "Services you choose to use. When you sign in with Google"
-          ],
-          "ro": [
-            "Google, Apple sau Microsoft, dacă te conectezi cu ele",
-            "Servicii pe care alegi să le folosești. Când te conectezi cu Google"
-          ]
-        }
-      },
-      {
         "feature": "media_embeds",
         "sections": [],
         "passages": {
           "en": [
-            "Music and video. Songs and videos from other services"
+            "Music and video. Songs and videos from other services",
+            "Music and video players. When you press play"
           ],
           "ro": [
-            "Muzică și video. Melodiile și videoclipurile de la alte servicii"
+            "Muzică și video. Melodiile și videoclipurile de la alte servicii",
+            "Playere de muzică și video. Când apeși play"
           ]
         }
       },
