@@ -4,8 +4,9 @@
  *
  * A heading in Literata 600 20/26 (`type-subheading`) with a meta line beside it on the same
  * baseline, 32 px under the text:
- *   - B05, with a next chapter out: "Next: chapter 15, The lamp room" and "New today · 12 min"
- *     ("New today" in bold; an older chapter shows its short date);
+ *   - B05, with a next chapter out: "Next: chapter 15, The lamp room" and "New today · 2,480
+ *     words · 12 min" ("New today" in bold; an older chapter shows its short date; the words
+ *     since V85, Robert, 12 Dec 2026);
  *   - B06, after the chapter the writer marked as the last: "That's the end of the story" and
  *     "Completed · 9 chapters · 18.6k words" (the words once the story page's facts are in).
  * After the latest chapter so far (B02) there is no line. Until the story page's chapter list
@@ -60,7 +61,7 @@ function StoryEndLine({ chapter, story }: { chapter: ReaderChapter; story: Story
 }
 
 /**
- * B05: the next chapter's place and title, when it came out and its minutes.
+ * B05: the next chapter's place and title, when it came out, its words and its minutes.
  *
  * @returns the line, or nothing until the chapter list has the next chapter
  */
@@ -86,6 +87,7 @@ function NextChapterLine({ chapter, story }: { chapter: ReaderChapter; story: St
           {' · '}
         </>
       )}
+      {facts.words !== null && `${facts.words} · `}
       {facts.minutes}
     </LineBox>
   );

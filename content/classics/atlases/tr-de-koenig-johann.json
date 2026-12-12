@@ -1,0 +1,418 @@
+{
+  "id": "tr-de-koenig-johann",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "König Johann",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von England",
+        "personality": "Unsicher seines Anspruchs, trotzig gegenüber Rom und fähig, den Tod eines Kindes zu befehlen.",
+        "arc": "Vom trotzigen König zum verängstigten Herrscher, der sich dem Papst unterwirft und an Gift stirbt."
+      }
+    },
+    {
+      "name": "Philipp der Bastard",
+      "speaker": [
+        "Bastard"
+      ],
+      "role": "deuteragonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Philipp Faulconbridge; Sir Richard Plantagenet",
+        "occupation": "Unehelicher Sohn König Richard Löwenherz'",
+        "personality": "Witzig, unverblümt und vaterlandstreu; er spottet über den Eigennutz, der die Großen lenkt.",
+        "key_lines": "\"Dies England lag noch nie und wird auch nie / Zu eines Siegers stolzen Füßen liegen\""
+      }
+    },
+    {
+      "name": "Arthur",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Herzog von Bretagne",
+        "occupation": "Johanns junger Neffe, mit einem Gegenanspruch auf den Thron"
+      }
+    },
+    {
+      "name": "Constanze",
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Arthurs Mutter",
+        "key_lines": "\"Gram füllt die Stelle des entfernten Kindes\""
+      }
+    },
+    {
+      "name": "Königin Eleonore",
+      "speaker": [
+        "Eleonore"
+      ],
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Eleonore von Aquitanien",
+        "occupation": "Johanns Mutter, Witwe König Heinrichs II."
+      }
+    },
+    {
+      "name": "Hubert",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Hubert de Burgh",
+        "occupation": "Kämmerer des Königs, Arthurs Wächter",
+        "arc": "Er soll Arthur blenden und töten, bringt es aber nicht über sich."
+      }
+    },
+    {
+      "name": "König Philipp von Frankreich",
+      "speaker": [
+        "König Philipp"
+      ],
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von Frankreich, Unterstützer von Arthurs Anspruch"
+      }
+    },
+    {
+      "name": "Louis der Dauphin",
+      "speaker": [
+        "Louis"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Sohn König Philipps"
+      }
+    },
+    {
+      "name": "Blanca von Kastilien",
+      "speaker": [
+        "Blanca"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Johanns Nichte, mit Louis vermählt, um einen Frieden zu besiegeln"
+      }
+    },
+    {
+      "name": "Kardinal Pandulpho",
+      "speaker": [
+        "Pandulpho"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Legat des Papstes"
+      }
+    },
+    {
+      "name": "Der Erzherzog von Österreich",
+      "speaker": [
+        "Österreich"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Verbündeter Frankreichs",
+        "backstory": "Trägt die Löwenhaut von Richard Löwenherz, den er getötet haben soll."
+      }
+    },
+    {
+      "name": "Graf von Salisbury",
+      "speaker": [
+        "Salisbury"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein englischer Lord"
+      }
+    },
+    {
+      "name": "Graf von Pembroke",
+      "speaker": [
+        "Pembroke",
+        "Pembroke und Bigot"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein englischer Lord"
+      }
+    },
+    {
+      "name": "Prinz Heinrich",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Johanns Sohn, nachmals König Heinrich III."
+      }
+    },
+    {
+      "name": "Lady Faulconbridge",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Mutter des Bastards"
+      }
+    },
+    {
+      "name": "Robert Faulconbridge",
+      "speaker": [
+        "Robert"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Halbbruder des Bastards"
+      }
+    },
+    {
+      "name": "König Richard Löwenherz",
+      "role": "mentioned",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Johanns verstorbener älterer Bruder, König von England"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Königin Eleonore",
+      "to": "König Johann",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Königin Eleonore",
+      "to": "König Richard Löwenherz",
+      "kind": "parent_of"
+    },
+    {
+      "from": "König Johann",
+      "to": "König Richard Löwenherz",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "König Richard Löwenherz",
+      "to": "Philipp der Bastard",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Lady Faulconbridge",
+      "to": "Philipp der Bastard",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Lady Faulconbridge",
+      "to": "Robert Faulconbridge",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Constanze",
+      "to": "Arthur",
+      "kind": "parent_of"
+    },
+    {
+      "from": "König Johann",
+      "to": "Prinz Heinrich",
+      "kind": "parent_of"
+    },
+    {
+      "from": "König Philipp von Frankreich",
+      "to": "Louis der Dauphin",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Louis der Dauphin",
+      "to": "Blanca von Kastilien",
+      "kind": "partner_of",
+      "from_chapter": "Zweiter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "König Johann",
+      "to": "Arthur",
+      "kind": "enemy_of",
+      "note": "Arthur, Sohn von Johanns älterem Bruder Gottfried, hat einen starken Anspruch auf die Krone."
+    },
+    {
+      "from": "König Philipp von Frankreich",
+      "to": "Arthur",
+      "kind": "ally_of"
+    },
+    {
+      "from": "Hubert",
+      "to": "König Johann",
+      "kind": "works_for"
+    },
+    {
+      "from": "Philipp der Bastard",
+      "to": "König Johann",
+      "kind": "ally_of"
+    },
+    {
+      "from": "Philipp der Bastard",
+      "to": "Der Erzherzog von Österreich",
+      "kind": "killed",
+      "from_chapter": "Dritter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Kardinal Pandulpho",
+      "to": "König Johann",
+      "kind": "enemy_of",
+      "note": "Belegt ihn mit dem Bann und schließt später Frieden.",
+      "from_chapter": "Dritter Aufzug, Erste Szene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es im Stück geht",
+          "body": "König Johanns Recht auf den Thron wird von seinem Neffen Arthur angefochten, den Frankreich unterstützt. Kriege, gebrochene Bündnisse und ein Streit mit dem Papst folgen; Arthur stirbt, die Lords fallen ab, und Johann wird vergiftet. Durch alles hindurch hält Johanns tapferer, spöttischer Neffe, der Bastard, England zusammen."
+        }
+      ]
+    },
+    {
+      "preset": "history",
+      "entries": [
+        {
+          "title": "Die wirklichen Ereignisse",
+          "body": "Folgt locker Johanns Regierung (1199 bis 1216): dem Anspruch Arthurs von Bretagne, dem Krieg mit Philipp II. von Frankreich, dem Streit mit Papst Innozenz III. und Johanns Tod. Die Magna Carta wird nie erwähnt.",
+          "tags": [
+            "Geschichte"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Angers",
+          "body": "Eine französische Stadt, deren Bürger keinem der beiden Könige die Tore öffnen, bis einer sich bewährt hat.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Eigennutz",
+          "body": "Das Wort des Bastards für den Eigennutz, der Könige ihre Eide um eines Vorteils willen brechen lässt.",
+          "tags": [
+            "Idee"
+          ]
+        },
+        {
+          "title": "Die Löwenhaut",
+          "body": "Österreich trägt das Fell von Richard Löwenherz; der Bastard nimmt an ihm Rache.",
+          "tags": [
+            "Gegenstand"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Rechtmäßigkeit",
+          "body": "Wer hat das Recht zu herrschen, und wie viel zählt das Recht, wenn die Macht entscheidet?"
+        },
+        {
+          "title": "England und Treue",
+          "body": "Die Vaterlandsliebe des Bastards überdauert die Fehler des Königs, dem er dient."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Beruht auf dem anonymen Stück The Troublesome Reign of King John (1591) und Holinsheds Chronik. Um 1595 bis 1596 entstanden, 1623 zuerst gedruckt. Die deutsche Übersetzung stammt von August Wilhelm Schlegel."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Die Forderung und der Bastard",
+      "from_chapter": "",
+      "description": "Frankreich fordert die Krone für Arthur. Johann schlichtet einen Erbstreit zwischen zwei Brüdern, und der ältere, Philipp, gibt seine Ländereien auf, um als Sohn von Richard Löwenherz anerkannt zu werden."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Vor Angers",
+      "description": "Das englische und das französische Heer kämpfen vor Angers, ohne dass eines siegt."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Ein Frieden durch Heirat",
+      "description": "Die Könige schließen Frieden, indem sie Blanca mit dem Dauphin vermählen, und lassen Arthur fallen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Der Bann",
+      "description": "Johann trotzt dem päpstlichen Legaten Pandulpho und wird gebannt; Frankreich bricht den neuen Frieden."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Arthur gefangen",
+      "description": "Der Bastard tötet Österreich; Arthur wird gefangen genommen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Johanns Wink an Hubert",
+      "description": "Johann deutet Hubert an, dass Arthur sterben muss."
+    },
+    {
+      "chapter": "Dritter Aufzug, Vierte Szene",
+      "title": "Constanzes Gram",
+      "description": "Constanze beklagt ihren verlorenen Sohn. Pandulpho drängt den Dauphin, in England einzufallen."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Hubert verschont Arthur",
+      "description": "Arthur fleht Hubert an, der gekommen ist, ihm die Augen auszubrennen; Hubert bringt es nicht über sich."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Falsche Todesnachricht",
+      "description": "Johann hört vom Zorn der Lords und bereut den Befehl. Seine Mutter und Constanze sind tot, und die Franzosen sind gelandet."
+    },
+    {
+      "chapter": "Vierter Aufzug, Dritte Szene",
+      "title": "Arthurs Sprung",
+      "description": "Bei der Flucht springt Arthur von der Burgmauer und stirbt. Die Lords glauben, er sei ermordet worden, und gehen zu den Franzosen über."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Johann unterwirft sich Rom",
+      "description": "Johann übergibt Pandulpho seine Krone und empfängt sie als Lehnsmann des Papstes zurück."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Vierte Szene",
+      "title": "Die Lords kehren zurück",
+      "description": "Gewarnt, dass der Dauphin sie töten will, kehren die englischen Lords zu Johann zurück."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Siebente Szene",
+      "title": "Johanns Tod",
+      "description": "Von einem Mönch vergiftet, stirbt Johann bei der Abtei Swinstead. Prinz Heinrich folgt ihm nach, und der Bastard schwört, England werde bestehen, wenn es sich selbst treu bleibt."
+    }
+  ],
+  "title": "König Johann",
+  "author": "William Shakespeare"
+}

@@ -1,0 +1,409 @@
+{
+  "id": "tr-de-mass-fuer-mass",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Vincentio, Herzog von Wien",
+      "speaker": [
+        "Herzog"
+      ],
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Pater Ludwig (seine Verkleidung)",
+        "occupation": "Herzog von Wien",
+        "personality": "Wachsam und verschwiegen; er lenkt die Ereignisse aus der Mönchskutte heraus.",
+        "arc": "Er gibt vor, die Stadt zu verlassen, beobachtet seinen Statthalter verkleidet und fädelt jede Wendung des letzten Aufzugs ein."
+      }
+    },
+    {
+      "name": "Isabella",
+      "speaker": [
+        "Isabella",
+        "Isabblla"
+      ],
+      "role": "protagonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Eine Novizin, die eben ins Kloster eintreten will",
+        "personality": "Leidenschaftlich, beredt und unbeugsam im Glauben.",
+        "key_lines": "\"Ach, 's ist groß, / Des Riesen Kraft besitzen; doch tyrannisch, / Dem Riesen gleich sie brauchen.\""
+      }
+    },
+    {
+      "name": "Angelo",
+      "speaker": [
+        "Angelo",
+        "Angelo und Escalus"
+      ],
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Statthalter während des Herzogs Abwesenheit",
+        "personality": "Kalt, streng und nach außen rein; die Versuchung entlarvt ihn als Heuchler.",
+        "backstory": "Er löste seine Verlobung mit Mariane, als ihre Mitgift verloren ging."
+      }
+    },
+    {
+      "name": "Claudio",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein junger Edelmann, Isabellas Bruder",
+        "backstory": "Zum Tod verurteilt, weil seine Verlobte Julia vor der Ehe von ihm schwanger wurde.",
+        "key_lines": "\"Ja! Aber sterben! Gehn, wer weiß, wohin\""
+      }
+    },
+    {
+      "name": "Julia",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Claudios Geliebte, schwanger von ihm"
+      }
+    },
+    {
+      "name": "Mariane",
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Angelos verlassene Verlobte"
+      }
+    },
+    {
+      "name": "Lucio",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Wüstling",
+        "personality": "Witzig, verleumderisch und Claudio treu; er schmäht den Herzog dem 'Mönch' ins Gesicht."
+      }
+    },
+    {
+      "name": "Escalus",
+      "speaker": [
+        "Escalus",
+        "Escalos"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein alter, milder Herr vom Staatsrat und Gehilfe des Angelo"
+      }
+    },
+    {
+      "name": "Der Schließer",
+      "speaker": [
+        "Schliesser"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Kerkermeister",
+        "personality": "Menschlich und hilfsbereit."
+      }
+    },
+    {
+      "name": "Pompejus",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Bierzapfer und Kuppler, später Gehilfe des Scharfrichters"
+      }
+    },
+    {
+      "name": "Frau Überley",
+      "speaker": [
+        "Kupplerin"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Eine Kupplerin"
+      }
+    },
+    {
+      "name": "Elbogen",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein einfältiger Gerichtsdiener"
+      }
+    },
+    {
+      "name": "Grauslich",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Der Scharfrichter"
+      }
+    },
+    {
+      "name": "Bernardino",
+      "speaker": [
+        "Bernardin"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein betrunkener Gefangener, der sich weigert, heute hingerichtet zu werden"
+      }
+    },
+    {
+      "name": "Pater Peter",
+      "speaker": [
+        "Peter"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Mönch, der dem Herzog hilft"
+      }
+    },
+    {
+      "name": "Pater Thomas",
+      "speaker": [
+        "Mönch"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Leiht dem Herzog seine Kutte"
+      }
+    },
+    {
+      "name": "Schaum",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein alberner junger Mensch"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Isabella",
+      "to": "Claudio",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Claudio",
+      "to": "Julia",
+      "kind": "loves",
+      "note": "Durch heimlichen Vertrag verlobt."
+    },
+    {
+      "from": "Angelo",
+      "to": "Mariane",
+      "kind": "custom",
+      "custom_label": "verließ",
+      "reverse_label": "verlassen von"
+    },
+    {
+      "from": "Angelo",
+      "to": "Mariane",
+      "kind": "partner_of",
+      "note": "Auf Befehl des Herzogs verheiratet.",
+      "from_chapter": "Fünfter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Mariane",
+      "to": "Angelo",
+      "kind": "loves"
+    },
+    {
+      "from": "Angelo",
+      "to": "Isabella",
+      "kind": "custom",
+      "custom_label": "will erpressen",
+      "reverse_label": "weist ab",
+      "from_chapter": "Zweiter Aufzug, Vierte Szene"
+    },
+    {
+      "from": "Angelo",
+      "to": "Vincentio, Herzog von Wien",
+      "kind": "works_for"
+    },
+    {
+      "from": "Escalus",
+      "to": "Vincentio, Herzog von Wien",
+      "kind": "works_for"
+    },
+    {
+      "from": "Der Schließer",
+      "to": "Vincentio, Herzog von Wien",
+      "kind": "works_for"
+    },
+    {
+      "from": "Lucio",
+      "to": "Claudio",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Lucio",
+      "to": "Vincentio, Herzog von Wien",
+      "kind": "custom",
+      "custom_label": "verleumdet",
+      "reverse_label": "verleumdet von"
+    },
+    {
+      "from": "Pompejus",
+      "to": "Frau Überley",
+      "kind": "works_for"
+    },
+    {
+      "from": "Pompejus",
+      "to": "Grauslich",
+      "kind": "works_for",
+      "from_chapter": "Vierter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Vincentio, Herzog von Wien",
+      "to": "Isabella",
+      "kind": "custom",
+      "custom_label": "hält an um",
+      "reverse_label": "umworben von",
+      "from_chapter": "Fünfter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Pater Peter",
+      "to": "Vincentio, Herzog von Wien",
+      "kind": "ally_of"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Der Herzog von Wien übergibt die Macht dem strengen Angelo und verschwindet, nur um verkleidet zuzusehen. Angelo verurteilt Claudio wegen Unzucht vor der Ehe zum Tod und bietet dann an, ihn zu verschonen, wenn Claudios Schwester Isabella, eine Novizin, sich ihm hingibt."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Wien",
+          "body": "Eine Stadt, in der alte Gesetze gegen das Laster seit Jahren nicht mehr angewandt werden und die Bordelle blühen.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Das Gefängnis",
+          "body": "Wo ein großer Teil des Stücks spielt, unter Verurteilten, Kerkermeistern und einem Scharfrichter.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Marianes Haus",
+          "body": "Das einsame Haus, in dem Mariane seit Jahren wartet.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Bettlist und Kopftausch",
+          "body": "Mariane nimmt Isabellas Platz in Angelos Bett ein; statt Claudios Kopf wird der des am Fieber gestorbenen Piraten Ragozyn geschickt.",
+          "tags": [
+            "Ereignis"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Gerechtigkeit und Gnade",
+          "body": "Der Titel stammt aus der Bergpredigt: Mit welcherlei Maß ihr messet, wird euch gemessen werden."
+        },
+        {
+          "title": "Macht und Heuchelei",
+          "body": "Angelo, der unbestechlich schien, wird verdorben, sobald er die Macht hält."
+        },
+        {
+          "title": "Begierde und Gesetz",
+          "body": "Soll der Staat das private Begehren regeln? Das Stück zeigt, wie Zügellosigkeit und Härte beide scheitern."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Nach einer Novelle aus Giraldi Cinthios Hecatommithi und George Whetstones Stück Promos and Cassandra (1578). Um 1603 bis 1604 geschrieben; zuerst 1623 gedruckt. Die deutsche Übersetzung stammt von Wolf Graf Baudissin."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Angelo an der Macht",
+      "description": "Der Herzog überlässt Angelo die Herrschaft über Wien während seiner Abwesenheit, mit Escalus als Gehilfen."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Claudio verhaftet",
+      "description": "Claudio wird ins Gefängnis geführt, nach einem alten Gesetz verurteilt, weil Julia von ihm schwanger ist. Er schickt Lucio zu seiner Schwester."
+    },
+    {
+      "chapter": "Erster Aufzug, Vierte Szene",
+      "title": "Der Herzog verkleidet sich",
+      "description": "Der Herzog leiht sich eine Mönchskutte, um zu beobachten, wie Angelo regiert."
+    },
+    {
+      "chapter": "Erster Aufzug, Fünfte Szene",
+      "title": "Lucio holt Isabella",
+      "description": "Lucio findet Isabella im Kloster und drängt sie, für ihren Bruder zu bitten."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Isabella bittet",
+      "description": "Isabella fleht um Gnade; Angelo wird von ihr erregt."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Vierte Szene",
+      "title": "Angelos Handel",
+      "description": "Angelo bietet Claudios Leben gegen Isabellas Leib und sagt, niemand würde ihr glauben, wenn sie es erzählte."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Claudios Angst",
+      "description": "Claudio fleht seine Schwester an, ihn zu retten; sie weigert sich voller Zorn. Der 'Mönch' schlägt die Bettlist mit Mariane vor."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Mariane willigt ein",
+      "description": "In ihrem Haus willigt Mariane ein, Isabellas Platz einzunehmen."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Angelo bricht sein Wort",
+      "description": "Obwohl er glaubt, Isabella habe sich gefügt, befiehlt Angelo dennoch Claudios Hinrichtung."
+    },
+    {
+      "chapter": "Vierter Aufzug, Dritte Szene",
+      "title": "Ein anderer Kopf",
+      "description": "Bernardino weigert sich zu sterben; statt seiner wird Angelo der Kopf eines am Fieber gestorbenen Piraten geschickt. Isabella erfährt, Claudio sei tot."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Der Herzog kehrt zurück",
+      "description": "Isabella und Mariane klagen Angelo an; der Herzog gibt sich zu erkennen. Angelo muss Mariane heiraten und wird auf die Bitten der Frauen verschont; Claudio erweist sich als lebend; Lucio muss die Frau heiraten, der er Unrecht tat; und der Herzog bittet Isabella um ihre Hand. Sie antwortet nicht."
+    }
+  ],
+  "title": "Maß für Maß",
+  "author": "William Shakespeare"
+}

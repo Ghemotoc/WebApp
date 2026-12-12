@@ -1,0 +1,411 @@
+{
+  "id": "tr-de-othello",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Othello",
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Der Mohr von Venedig",
+        "occupation": "Feldherr im Dienst der Republik Venedig",
+        "origin": "Nordafrika; ein Mohr, der sein Leben als Soldat verbracht hat",
+        "personality": "Edel, würdevoll und offenherzig, ein gebieterischer Anführer, aber vertrauensselig und, einmal gereizt, maßlos eifersüchtig.",
+        "backstory": "Als junger Mann gefangen und in die Sklaverei verkauft, stieg er zum größten Feldherrn Venedigs auf. Desdemona gewann er, indem er ihr die Geschichte seines Lebens erzählte.",
+        "key_lines": "\"Sie liebte mich, weil ich Gefahr bestand; / Ich liebte sie um ihres Mitleids willen\"; \"einem, der nicht klug, doch zu sehr liebte\""
+      }
+    },
+    {
+      "name": "Jago",
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Othellos Fähnrich",
+        "origin": "Venedig",
+        "personality": "Klug, zynisch und jedem gegenüber gewinnend; alle nennen ihn den ehrlichen Jago.",
+        "wants": "Rache an Othello, der ihn übergangen und Cassio zum Leutnant gemacht hat; er deutet auch anderen Groll an.",
+        "key_lines": "\"Ich bin nicht, was ich bin!\"; \"Oh, bewahrt Euch, Herr, vor Eifersucht, / Dem grüngeaugten Scheusal\""
+      }
+    },
+    {
+      "name": "Desdemona",
+      "role": "deuteragonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Eine venezianische Adlige",
+        "origin": "Venedig",
+        "personality": "Mutig, warmherzig und treu; sie trotzt ihrem Vater, um den Mann zu heiraten, den sie liebt.",
+        "backstory": "Tochter des Senators Brabantio. Zu Beginn des Stücks hat sie Othello heimlich geheiratet."
+      }
+    },
+    {
+      "name": "Cassio",
+      "speaker": [
+        "Cassio",
+        "Casio"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Michael Cassio",
+        "occupation": "Othellos Leutnant",
+        "origin": "Florenz",
+        "personality": "Höflich, schön und treu, aber er verträgt keinen Wein."
+      }
+    },
+    {
+      "name": "Emilia",
+      "speaker": [
+        "Emilia",
+        "Emila"
+      ],
+      "role": "supporting",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Emilie",
+        "occupation": "Desdemonas Begleiterin",
+        "origin": "Venedig",
+        "personality": "Welterfahren, offen und ihrer Herrin zugetan.",
+        "backstory": "Jagos Frau."
+      }
+    },
+    {
+      "name": "Rodrigo",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein reicher junger Venezianer",
+        "personality": "Töricht und leicht zu lenken.",
+        "wants": "Desdemona, um die er vergeblich geworben hat."
+      }
+    },
+    {
+      "name": "Brabantio",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein venezianischer Senator",
+        "backstory": "Desdemonas Vater."
+      }
+    },
+    {
+      "name": "Der Herzog von Venedig",
+      "speaker": [
+        "Herzog"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Herrscher von Venedig"
+      }
+    },
+    {
+      "name": "Lodovico",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein venezianischer Edler, Verwandter des Brabantio"
+      }
+    },
+    {
+      "name": "Gratiano",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein venezianischer Edler, Bruder des Brabantio"
+      }
+    },
+    {
+      "name": "Montano",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Statthalter von Cypern vor Othello"
+      }
+    },
+    {
+      "name": "Bianca",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Eine Kurtisane in Cypern",
+        "backstory": "In Cassio verliebt."
+      }
+    },
+    {
+      "name": "Der Narr",
+      "speaker": [
+        "Narr"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Othellos Diener"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Othello",
+      "to": "Desdemona",
+      "kind": "partner_of",
+      "note": "Kurz vor Beginn des Stücks heimlich verheiratet."
+    },
+    {
+      "from": "Jago",
+      "to": "Emilia",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Brabantio",
+      "to": "Desdemona",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Gratiano",
+      "to": "Brabantio",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Lodovico",
+      "to": "Brabantio",
+      "kind": "custom",
+      "custom_label": "verwandt mit",
+      "reverse_label": "verwandt mit"
+    },
+    {
+      "from": "Jago",
+      "to": "Othello",
+      "kind": "works_for",
+      "note": "Sein Fähnrich; insgeheim hasst er ihn."
+    },
+    {
+      "from": "Cassio",
+      "to": "Othello",
+      "kind": "works_for",
+      "note": "Sein Leutnant."
+    },
+    {
+      "from": "Emilia",
+      "to": "Desdemona",
+      "kind": "works_for"
+    },
+    {
+      "from": "Der Narr",
+      "to": "Othello",
+      "kind": "works_for"
+    },
+    {
+      "from": "Jago",
+      "to": "Othello",
+      "kind": "resents",
+      "note": "Weil er Cassio ihm vorgezogen hat."
+    },
+    {
+      "from": "Jago",
+      "to": "Cassio",
+      "kind": "resents"
+    },
+    {
+      "from": "Rodrigo",
+      "to": "Desdemona",
+      "kind": "loves"
+    },
+    {
+      "from": "Bianca",
+      "to": "Cassio",
+      "kind": "loves"
+    },
+    {
+      "from": "Jago",
+      "to": "Rodrigo",
+      "kind": "custom",
+      "custom_label": "benutzt",
+      "reverse_label": "benutzt von",
+      "note": "Nimmt sein Geld mit dem Versprechen, ihm Desdemona zu gewinnen."
+    },
+    {
+      "from": "Brabantio",
+      "to": "Othello",
+      "kind": "enemy_of",
+      "note": "Beschuldigt ihn, seine Tochter mit Zauberei gewonnen zu haben."
+    },
+    {
+      "from": "Othello",
+      "to": "Cassio",
+      "kind": "resents",
+      "note": "Glaubt schließlich, Cassio sei Desdemonas Liebhaber.",
+      "from_chapter": "Dritter Aufzug, Dritte Szene"
+    },
+    {
+      "from": "Jago",
+      "to": "Rodrigo",
+      "kind": "killed",
+      "note": "Ersticht ihn, um ihn zum Schweigen zu bringen.",
+      "from_chapter": "Fünfter Aufzug, Erste Szene"
+    },
+    {
+      "from": "Othello",
+      "to": "Desdemona",
+      "kind": "killed",
+      "note": "Erstickt sie in ihrem Bett.",
+      "from_chapter": "Fünfter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Jago",
+      "to": "Emilia",
+      "kind": "killed",
+      "note": "Ersticht sie, als sie seinen Anschlag enthüllt.",
+      "from_chapter": "Fünfter Aufzug, Zweite Szene"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Othello, ein maurischer Feldherr, hat Desdemona geheiratet, die Tochter eines Senators. Sein Fähnrich Jago, der ihn hasst, bearbeitet sein Vertrauen mit Lügen und einem gestohlenen Taschentuch, bis Othello glaubt, seine Frau sei ihm untreu, mit tödlichen Folgen."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Venedig",
+          "body": "Eine reiche, stolze Republik, regiert von einem Herzog und Senatoren. Sie verlässt sich auf Othello als Soldaten, während manche ihrer Bürger auf ihn als Fremden herabsehen.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Cypern",
+          "body": "Ein venezianischer Inselposten, von einer türkischen Flotte bedroht. Ein Sturm zerschlägt die Türken, bevor sie ankommen, und der Rest des Stücks spielt in der Garnison dort, fern der Heimat.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Das Taschentuch",
+          "body": "Othellos erstes Geschenk an Desdemona, mit Erdbeeren bestickt. Er erzählt ihr, eine ägyptische Zauberin habe es seiner Mutter gegeben. Jago macht es zu seinem Beweis.",
+          "tags": [
+            "Gegenstand"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Eifersucht",
+          "body": "Wie Argwohn, einmal gesät, sich von allem nährt und zur Gewissheit wächst."
+        },
+        {
+          "title": "Ein Fremder sein",
+          "body": "Othello wird als Feldherr geehrt und als Mohr beschimpft. Das Stück zeigt, wie das Vorurteil Jago seine Werkzeuge liefert."
+        },
+        {
+          "title": "Ehrlichkeit und guter Ruf",
+          "body": "Alle nennen Jago ehrlich. Cassio trauert um seinen verlorenen Ruf, und Desdemonas guter Name wird durch eine Lüge zerstört."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Die Handlung stammt aus einer Novelle in Giovanni Battista Giraldi Cinthios Hecatommithi (1565). Das Stück wurde um 1604 zuerst gespielt und 1622 zuerst gedruckt. Die deutsche Übersetzung stammt von Wolf Graf Baudissin."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Jago weckt Brabantio",
+      "from_chapter": "",
+      "description": "In den nächtlichen Straßen Venedigs sagt Jago Rodrigo, er hasse Othello, weil er Cassio befördert hat. Zusammen wecken sie den Senator Brabantio und sagen ihm roh, seine Tochter sei mit dem Mohren durchgebrannt."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Othello wird gerufen",
+      "description": "Jago warnt Othello, dass Brabantio ihn sucht. Othello tritt Brabantios Bewaffneten gelassen entgegen. Der Herzog hat ihn in dringender Sache in den Senat gerufen."
+    },
+    {
+      "chapter": "Erster Aufzug, Dritte Szene",
+      "title": "Vor dem Senat",
+      "description": "Die Türken segeln nach Cypern. Brabantio beschuldigt Othello der Zauberei. Othello erzählt, wie er Desdemona gewann, und sie bekennt ihre Liebe zu ihm. Othello wird nach Cypern geschickt, und Desdemona geht mit. Jago rät Rodrigo, seine Güter zu verkaufen und zu folgen."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Ankunft in Cypern",
+      "description": "Ein Sturm zerschlägt die türkische Flotte. Cassio, dann Desdemona mit Jago und Emilia, dann Othello landen wohlbehalten in Cypern. Jago plant, Othello glauben zu machen, Cassio liebe Desdemona."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Eine Nacht der Feier",
+      "description": "Ein Herold verkündet eine Festnacht zur Feier des Endes der Türkengefahr und der Hochzeit Othellos."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Dritte Szene",
+      "title": "Cassios Schande",
+      "description": "Jago macht Cassio betrunken und hetzt Rodrigo auf ihn. Cassio verwundet Montano in einer Rauferei, und Othello nimmt ihm sein Amt. Jago rät Cassio, Desdemona um Fürsprache zu bitten."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Cassio sucht Hilfe",
+      "description": "Cassio bittet Emilia, ihm ein Gespräch mit Desdemona zu verschaffen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Othello im Dienst",
+      "description": "Othello schickt Briefe nach Venedig und geht die Befestigungen besichtigen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Dritte Szene",
+      "title": "Die Saat der Eifersucht",
+      "description": "Desdemona verspricht, Cassio zu helfen. Jago lenkt Othellos Blick darauf, wie Cassio sie verlässt, und sät mit Andeutungen und Warnungen Argwohn. Emilia hebt Desdemonas verlorenes Taschentuch auf und gibt es Jago. Othello verlangt Beweise, und Jago behauptet, Cassio spreche im Schlaf von Desdemona und habe ihr Taschentuch. Othello schwört Rache und macht Jago zu seinem Leutnant."
+    },
+    {
+      "chapter": "Dritter Aufzug, Vierte Szene",
+      "title": "Das verlorene Taschentuch",
+      "description": "Othello verlangt von Desdemona das Taschentuch und erzählt ihr von seinem Zauber. Sie findet es nicht und bittet weiter für Cassio. Cassio gibt Bianca ein Taschentuch, das er in seinem Zimmer gefunden hat, und bittet sie, die Stickerei nachzuarbeiten."
+    },
+    {
+      "chapter": "Vierter Aufzug, Erste Szene",
+      "title": "Othellos Anfall",
+      "description": "Jagos Worte treiben Othello in einen Anfall. Versteckt sieht Othello Cassio über Bianca lachen und glaubt, er prahle mit Desdemona; Bianca wirft Cassio das Taschentuch zurück. Othello beschließt, seine Frau zu töten. Lodovico kommt aus Venedig und sieht entsetzt, wie Othello sie schlägt."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "„Metze“",
+      "description": "Othello verhört Emilia und nennt Desdemona dann ins Gesicht eine Metze. Desdemona wendet sich fassungslos an Jago um Trost. Jago überredet Rodrigo, Cassio zu töten."
+    },
+    {
+      "chapter": "Vierter Aufzug, Dritte Szene",
+      "title": "Das Lied von der Weide",
+      "description": "Zu Bett geschickt, singt Desdemona ein trauriges Lied von der Weide, während Emilia sie auskleidet, und die beiden Frauen sprechen über Ehemänner und Treue."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Erste Szene",
+      "title": "Ein Hinterhalt im Dunkeln",
+      "description": "Rodrigo greift Cassio an und wird verwundet. Jago verwundet Cassio von hinten, ersticht dann Rodrigo, um ihn zum Schweigen zu bringen, und beschuldigt Bianca."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Das Schlafgemach",
+      "description": "Othello erstickt Desdemona in ihrem Bett. Emilia schlägt Alarm und entlarvt, als sie die Wahrheit über das Taschentuch erfährt, ihren Mann; Jago tötet sie. Othello begreift, was er getan hat, verwundet Jago und tötet sich selbst. Cassio wird Statthalter von Cypern."
+    }
+  ],
+  "title": "Othello",
+  "author": "William Shakespeare"
+}

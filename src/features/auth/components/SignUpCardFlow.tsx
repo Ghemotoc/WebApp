@@ -5,12 +5,14 @@
  * In order of priority:
  * 1. while the invite is being checked: "Checking your invitation…";
  * 2. while invite_only is on and there is no working invitation: InviteGate;
- * 3. otherwise the "Invitation accepted" note (or, with sign-up open, a note that a dead link's
- *    code isn't needed, OPEN-SIGNUP), a legal-texts error if they couldn't load, and
+ * 3. otherwise the "Invitation accepted" box (JoinState, board H02) (or, with sign-up
+ *    open, a note that a dead link's code isn't needed, OPEN-SIGNUP), a legal-texts error if
+ *    they couldn't load, and
  *    SignUpCardBody (the form, the age refusal or "Check your email").
  * Who shows it: SignUpPage, inside the card.
  */
 
+import { JoinState } from '@/components/ui/JoinState';
 import { Notice } from '@/components/ui/Notice';
 
 import type { SignUpContext } from '../api/signUp';
@@ -48,7 +50,15 @@ export function SignUpCardFlow(props: SignUpCardFlowProps) {
   return (
     <>
       {props.inviteCode !== null && form.sentTo === null && (
-        <Notice tone="success">{t('invite.accepted')}</Notice>
+        // Board H02: the tick box with what the invitation brings and its code, read out once.
+        <div role="status">
+          <JoinState
+            icon="check"
+            title={t('invite.accepted')}
+            text={t('invite.acceptedPro', { code: props.inviteCode })}
+            isDone
+          />
+        </div>
       )}
       {props.isCodeIgnored && form.sentTo === null && (
         <Notice tone="info">{t('invite.notNeeded')}</Notice>

@@ -17,9 +17,10 @@
  * paper label near the top (80.8% of the width, 9.6% each side, 12% from the top, 4 px corners)
  * holding the title alone; Big title sets the title large at the top left on the plain colour;
  * Initial sets the Big title's words over the title's first letter, huge and faint, cropped by the
- * right edge and the foot. The pen name is drawn only where a place passes one (the story page's
- * big cover, board B01), centred at the foot; shelf and list covers leave it to the words under
- * them. Every size inside is in cqi (1% of the cover's width; the cover-* classes in index.css),
+ * right edge and the foot. The writer (pen name, else @username; a classic's author) sits under
+ * the title, after a short raspberry line, wherever a place passes one (canvas V92, Robert,
+ * 12 Dec 2026, option C: "it should show like that everywhere"), so the cover alone carries the
+ * title and the writer and nothing is written under it. Every size inside is in cqi (1% of the cover's width; the cover-* classes in index.css),
  * so a cover looks the same at every width; under 100 px it shows the title only, because the
  * title is written beside it. The title font is Literata 600 unless the writer picked another
  * (choice.titleFont). These replace the per-size padding and title tables of S1-E3-01; `size`
@@ -55,7 +56,7 @@ export type DrawnCoverSize = 'tile' | 'preview' | 'card' | 'shelf' | 'wall';
 /** What a DrawnCover needs. */
 export interface DrawnCoverProps {
   title: string;
-  /** The pen name or username shown under the title; left out on picker tiles. */
+  /** The pen name or @username drawn under the title (canvas V92); left out on picker tiles. */
   penName?: string;
   choice: DrawnCoverChoice;
   size: DrawnCoverSize;
@@ -107,14 +108,15 @@ interface CoverWordsProps {
 }
 
 /**
- * The pen name at the cover's foot, only where a place passes one (the story page's big cover,
- * board B01 .cv .by). The space before it keeps the title and pen name apart in the text a screen
- * reader or a voice user's link name reads ("Title Pen"), not "TitlePen" (WCAG 2.5.3).
+ * The writer under the title (canvas V92, kit/ag.css .cv b .lby): a short raspberry line, then the
+ * pen name or @username in Inter 400. The space before it keeps the title and the writer apart in
+ * the text a screen reader or a voice user's link name reads ("Title Pen"), not "TitlePen"
+ * (WCAG 2.5.3).
  *
- * @returns the pen name, or nothing
+ * @returns the writer line, or nothing when the place passes no writer
  */
-function PenNameAtFoot({ penName }: { penName?: string }) {
-  if (penName === undefined) return null;
+function WriterLine({ penName }: { penName?: string }) {
+  if (penName === undefined || penName.trim() === '') return null;
   return (
     <>
       {' '}
@@ -127,16 +129,14 @@ function PenNameAtFoot({ penName }: { penName?: string }) {
  * Label: the paper label near the top with the title alone (Literata 600 at 10cqi, board Q01). The
  * label is always paper with dark ink, so it reads at 4.5:1 on every colour and pattern.
  *
- * @returns the label, and the pen name at the foot when one is passed
+ * @returns the label, with the writer under the title when one is passed
  */
 function LabelWords({ title, penName }: CoverWordsProps) {
   return (
-    <>
-      <span className="cover-label">
-        <span className="cover-words-title">{title}</span>
-      </span>
-      <PenNameAtFoot penName={penName} />
-    </>
+    <span className="cover-label">
+      <span className="cover-words-title">{title}</span>
+      <WriterLine penName={penName} />
+    </span>
   );
 }
 
@@ -148,12 +148,10 @@ function LabelWords({ title, penName }: CoverWordsProps) {
  */
 function BigTitleWords({ title, penName }: CoverWordsProps) {
   return (
-    <>
-      <span className="cover-inner cover-big">
-        <span className="cover-words-title">{title}</span>
-      </span>
-      <PenNameAtFoot penName={penName} />
-    </>
+    <span className="cover-inner cover-big">
+      <span className="cover-words-title">{title}</span>
+      <WriterLine penName={penName} />
+    </span>
   );
 }
 
@@ -183,8 +181,8 @@ function InitialWords({ title, penName }: CoverWordsProps) {
       </span>
       <span className="cover-inner cover-initial">
         <span className="cover-words-title">{title}</span>
+        <WriterLine penName={penName} />
       </span>
-      <PenNameAtFoot penName={penName} />
     </>
   );
 }

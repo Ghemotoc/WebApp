@@ -208,8 +208,9 @@ test.describe('play reader (LAYOUTS-3)', () => {
       await page.goto(`/s/${slug}/${code}`);
       await expect(page.locator('.tmc-play-say').first()).toBeVisible();
       await page.waitForLoadState('networkidle');
-      // The reading paper's own 32 px corners and 56 px padding come from the reader before this
-      // bundle (the wide reader, WIDE, redraws it), so only the paper itself is left out: the
+      // The chapter's column and the parts just inside it (named "div[chapter-page] > …") are
+      // left out, as since before the wide reader (WIDE); since V82 (Robert, 12 Dec 2026) the
+      // column itself has no corners or padding, as the paper fills the reading area. The
       // Characters box, the bar's button and everything else on the page are measured.
       const issues = (await findLookIssues(page)).filter(
         (issue) => !issue.element.includes('div[chapter-page] '),

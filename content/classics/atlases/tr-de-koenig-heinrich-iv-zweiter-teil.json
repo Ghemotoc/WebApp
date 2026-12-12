@@ -1,0 +1,465 @@
+{
+  "id": "tr-de-koenig-heinrich-iv-zweiter-teil",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Sir John Falstaff",
+      "speaker": [
+        "Falstaff"
+      ],
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein alternder Ritter, jetzt berühmt dafür, Percy \"getötet\" zu haben",
+        "personality": "Noch immer witzig, doch älter, kränker und gieriger.",
+        "arc": "Er hofft auf Großes, wenn der Prinz König ist, und wird öffentlich verstoßen.",
+        "key_lines": "\"Ich bin nicht bloß selbst witzig, sondern auch Ursache, daß andre Witz haben.\""
+      }
+    },
+    {
+      "name": "Prinz Heinrich",
+      "speaker": [
+        "Prinz Heinrich",
+        "Prinz Heinrich und Poins",
+        "König"
+      ],
+      "role": "protagonist",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Heinrich, Prinz von Wales; nachmals König Heinrich V.",
+        "occupation": "Thronerbe",
+        "arc": "Nimmt beim Tod seines Vaters die Krone und wirft sein altes Leben ab.",
+        "key_lines": "\"Ich kenn' dich, Alter, nicht\""
+      }
+    },
+    {
+      "name": "König Heinrich IV.",
+      "speaker": [
+        "König Heinrich"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von England, jetzt krank und schlaflos",
+        "key_lines": "\"Schwer ruht das Haupt, das eine Krone drückt.\""
+      }
+    },
+    {
+      "name": "Der Oberrichter",
+      "speaker": [
+        "Oberrichter"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Der höchste Richter Englands",
+        "backstory": "Hat einst den Prinzen ins Gefängnis geschickt; der Prinz behält ihn im Amt."
+      }
+    },
+    {
+      "name": "Friedensrichter Schaal",
+      "speaker": [
+        "Schaal"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Friedensrichter auf dem Lande in Glostershire",
+        "personality": "Ein törichter alter Mann, der mit seiner wilden Jugend an Falstaffs Seite prahlt."
+      }
+    },
+    {
+      "name": "Friedensrichter Stille",
+      "speaker": [
+        "Stille"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Schaals Vetter, ein Friedensrichter auf dem Lande"
+      }
+    },
+    {
+      "name": "Frau Hurtig",
+      "speaker": [
+        "Wirtin"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Wirtin der Schenke zum wilden Schweinskopf",
+        "backstory": "Sagt, Falstaff habe ihr die Ehe versprochen."
+      }
+    },
+    {
+      "name": "Dortchen Lakenreißer",
+      "speaker": [
+        "Dortchen"
+      ],
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Eine Dirne, die Falstaff zugetan ist"
+      }
+    },
+    {
+      "name": "Pistol",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Falstaffs Fähnrich",
+        "personality": "Ein polternder Großsprecher, der in Brocken alter Theaterstücke redet."
+      }
+    },
+    {
+      "name": "Bardolph",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Falstaffs rotnasiger Gefolgsmann"
+      }
+    },
+    {
+      "name": "Poins",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Prinz Heinrichs Kumpan"
+      }
+    },
+    {
+      "name": "Der Erzbischof von York",
+      "speaker": [
+        "Erzbischof"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Anführer des neuen Aufstands"
+      }
+    },
+    {
+      "name": "Prinz Johann von Lancaster",
+      "speaker": [
+        "Prinz Johann"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Prinz Heinrichs jüngerer Bruder",
+        "personality": "Kalt und listig; er bringt die Aufständischen mit einem Trick dazu, ihr Heer zu entlassen."
+      }
+    },
+    {
+      "name": "Der Graf von Northumberland",
+      "speaker": [
+        "Northumberland"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Percys trauernder Vater"
+      }
+    },
+    {
+      "name": "Lady Percy",
+      "role": "minor",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Percys Witwe"
+      }
+    },
+    {
+      "name": "Der Graf von Warwick",
+      "speaker": [
+        "Warwick"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ratgeber des Königs"
+      }
+    },
+    {
+      "name": "Das Gerücht",
+      "speaker": [
+        "Gerücht"
+      ],
+      "role": "minor",
+      "gender": "they",
+      "sheet": {
+        "species": "Eine allegorische Gestalt, \"ganz mit Zungen bemalt\"",
+        "occupation": "Spricht den Prolog"
+      }
+    },
+    {
+      "name": "Heinrich Percy, genannt Heißsporn",
+      "role": "mentioned",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Heißsporn",
+        "life_status": "Im ersten Teil bei Shrewsbury von Prinz Heinrich getötet"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "König Heinrich IV.",
+      "to": "Prinz Heinrich",
+      "kind": "parent_of"
+    },
+    {
+      "from": "König Heinrich IV.",
+      "to": "Prinz Johann von Lancaster",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Prinz Heinrich",
+      "to": "Prinz Johann von Lancaster",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Prinz Heinrich",
+      "to": "Sir John Falstaff",
+      "kind": "friend_of",
+      "note": "Der Prinz verstößt ihn am Tag seiner Krönung."
+    },
+    {
+      "from": "Prinz Heinrich",
+      "to": "Sir John Falstaff",
+      "kind": "custom",
+      "custom_label": "verbannt",
+      "reverse_label": "verbannt von",
+      "from_chapter": "Fünfter Aufzug, Fünfte Szene"
+    },
+    {
+      "from": "Prinz Heinrich",
+      "to": "Poins",
+      "kind": "friend_of"
+    },
+    {
+      "from": "Friedensrichter Schaal",
+      "to": "Sir John Falstaff",
+      "kind": "friend_of",
+      "note": "Alte Bekannte aus ihren Tagen an den Londoner Rechtsschulen."
+    },
+    {
+      "from": "Friedensrichter Schaal",
+      "to": "Friedensrichter Stille",
+      "kind": "cousin_of",
+      "cousin_degree": 1
+    },
+    {
+      "from": "Dortchen Lakenreißer",
+      "to": "Sir John Falstaff",
+      "kind": "loves"
+    },
+    {
+      "from": "Pistol",
+      "to": "Sir John Falstaff",
+      "kind": "works_for"
+    },
+    {
+      "from": "Bardolph",
+      "to": "Sir John Falstaff",
+      "kind": "works_for"
+    },
+    {
+      "from": "Der Oberrichter",
+      "to": "Sir John Falstaff",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Der Graf von Northumberland",
+      "to": "Heinrich Percy, genannt Heißsporn",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Lady Percy",
+      "to": "Heinrich Percy, genannt Heißsporn",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Der Erzbischof von York",
+      "to": "König Heinrich IV.",
+      "kind": "enemy_of"
+    },
+    {
+      "from": "Prinz Johann von Lancaster",
+      "to": "Der Erzbischof von York",
+      "kind": "custom",
+      "custom_label": "überlistet",
+      "reverse_label": "überlistet von",
+      "from_chapter": "Vierter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Der Graf von Warwick",
+      "to": "König Heinrich IV.",
+      "kind": "works_for"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es im Stück geht",
+          "body": "Der Aufstand geht nach Shrewsbury weiter, doch die eigentliche Geschichte ist das Altern: ein sterbender König, ein alt gewordener Falstaff und Prinz Heinrich, der sich darauf vorbereitet, König zu werden. Als er als Heinrich V. gekrönt ist, verstößt er Falstaff öffentlich."
+        }
+      ]
+    },
+    {
+      "preset": "history",
+      "entries": [
+        {
+          "title": "Die wirklichen Ereignisse",
+          "body": "Umfasst 1403 bis 1413: den Aufstand des Erzbischofs von York, seinen Verrat im Gaultree-Forst, den Tod Heinrichs IV. in der Jerusalemkammer und die Krönung Heinrichs V.",
+          "tags": [
+            "Geschichte"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Glostershire",
+          "body": "Friedensrichter Schaals Obstgarten und Hof, wo Falstaff Soldaten aushebt und alte Männer sich erinnern, \"die Glocken um Mitternacht\" gehört zu haben.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Der Gaultree-Forst",
+          "body": "Wo Prinz Johann den Aufständischen Abhilfe verspricht und sie dann verhaften lässt, sobald sie ihr Heer entlassen haben.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die Jerusalemkammer",
+          "body": "Heinrich wurde prophezeit, er werde in Jerusalem sterben; er stirbt in einem Zimmer dieses Namens.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die Krone auf dem Kissen",
+          "body": "Der Prinz hält seinen Vater für tot und nimmt die Krone von seinem Bett.",
+          "tags": [
+            "Gegenstand"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Alter und Tod",
+          "body": "Krankheit, Erinnerung und Zeit sind überall."
+        },
+        {
+          "title": "Recht und Herrschaft",
+          "body": "Der Prinz wählt den Oberrichter statt Falstaff zu seinem Führer."
+        },
+        {
+          "title": "Gerücht und Wahrheit",
+          "body": "Das Stück beginnt damit, dass das Gerücht die falsche Nachricht von einem Sieg der Aufständischen verbreitet."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Beruht auf Holinsheds Chronik und The Famous Victories of Henry V. Um 1597 bis 1598 entstanden, 1600 zuerst gedruckt. Die deutsche Übersetzung stammt von August Wilhelm Schlegel."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Prolog",
+      "title": "Das Gerücht spricht",
+      "from_chapter": "",
+      "description": "Das Gerücht verbreitet die falsche Nachricht, Percy habe bei Shrewsbury gesiegt."
+    },
+    {
+      "chapter": "Erster Aufzug, Erste Szene",
+      "title": "Northumberland erfährt die Wahrheit",
+      "description": "Northumberland hört, dass sein Sohn tot ist, und schwört Rache."
+    },
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Falstaff und der Oberrichter",
+      "description": "Der Oberrichter tadelt Falstaff für den Raub bei Gadshill und dafür, dass er den Prinzen verführt."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Erste Szene",
+      "title": "Verhaftung wegen Schulden",
+      "description": "Frau Hurtig will Falstaff verhaften lassen; er überredet sie, ihm noch mehr zu leihen."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Dritte Szene",
+      "title": "Northumberland flieht",
+      "description": "Lady Percy überredet Northumberland, sich den Aufständischen nicht anzuschließen; er geht nach Schottland."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Vierte Szene",
+      "title": "Der Prinz belauscht Falstaff",
+      "description": "Als Küfer verkleidet hören der Prinz und Poins, wie Falstaff bei Dortchen Lakenreißer über sie spottet."
+    },
+    {
+      "chapter": "Dritter Aufzug, Erste Szene",
+      "title": "Schwer ruht das Haupt",
+      "description": "Der schlaflose König grübelt über die Krone und die Aufständischen."
+    },
+    {
+      "chapter": "Dritter Aufzug, Zweite Szene",
+      "title": "Werbung in Glostershire",
+      "description": "Falstaff nimmt Bestechungsgeld, um die besten Rekruten von Schaals Liste freizulassen."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Der Gaultree-Forst",
+      "description": "Prinz Johann verspricht den Aufständischen Abhilfe; sobald ihr Heer sich aufgelöst hat, lässt er die Anführer verhaften und hinrichten."
+    },
+    {
+      "chapter": "Vierter Aufzug, Vierte Szene",
+      "title": "Die Krone",
+      "description": "Der Prinz nimmt seinem schlafenden Vater die Krone. Der König erwacht, tadelt ihn, versöhnt sich mit ihm und stirbt.",
+      "date": "1413"
+    },
+    {
+      "chapter": "Fünfter Aufzug, Zweite Szene",
+      "title": "Der neue König und der Richter",
+      "description": "Der Prinz, nun Heinrich V., behält den Oberrichter im Amt."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Dritte Szene",
+      "title": "Die Nachricht erreicht Falstaff",
+      "description": "In Schaals Obstgarten bringt Pistol die Nachricht, dass der Prinz König ist; Falstaff eilt nach London und erwartet Gunst."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Fünfte Szene",
+      "title": "Ich kenn' dich, Alter, nicht",
+      "description": "Beim Krönungszug verstößt der neue König Falstaff und verbannt ihn aus seiner Nähe."
+    },
+    {
+      "chapter": "Epilog",
+      "title": "Ein Versprechen auf mehr",
+      "description": "Der Sprecher verspricht, dass die Geschichte mit Falstaff in Frankreich weitergehen wird."
+    }
+  ],
+  "title": "König Heinrich IV. Zweiter Teil",
+  "author": "William Shakespeare"
+}
