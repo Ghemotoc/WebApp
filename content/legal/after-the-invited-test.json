@@ -137,6 +137,34 @@
             "Înscrierea dintr-o țară în care încă nu ne-am deschis"
           ]
         }
+      },
+      {
+        "feature": "remind_next_term",
+        "sections": [],
+        "passages": {
+          "en": [
+            "Reminding teachers next term. If you ask us",
+            "Remind me next term: the school email address"
+          ],
+          "ro": [
+            "Amintirea pentru profesori semestrul viitor. Dacă ne ceri",
+            "Amintirea pentru semestrul viitor: adresa de email a școlii"
+          ]
+        }
+      },
+      {
+        "feature": "reader_quotes",
+        "sections": [],
+        "passages": {
+          "en": [
+            "Your words on our pages. We sometimes ask a reader",
+            "Quotes on our pages: removed within a minute"
+          ],
+          "ro": [
+            "Cuvintele tale pe paginile noastre. Uneori întrebăm",
+            "Citatele de pe paginile noastre: scoase"
+          ]
+        }
       }
     ]
   },

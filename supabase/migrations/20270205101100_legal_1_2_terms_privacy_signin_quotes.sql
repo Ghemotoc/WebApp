@@ -821,10 +821,6 @@ Suggestions from reading. When you finish a story, it can count, as a total with
 
 Writing right now. If you’re 18 or over and your profile is open to everyone, your avatar can appear in the “writing right now” row on the home page if you’ve written in the last 7 days (saved or published a chapter). When nobody has, the row doesn’t show. Each face links to your profile. It never shows what you’re writing, and the number beside the row is a total. It is on for adults, never shown for anyone under 18, and you can turn it off at any time in Settings › Privacy (“Show me in Writing right now”). People you’ve blocked never see you there. We store nothing new for it apart from that choice. Legal basis: our legitimate interest in showing that real people write here, and you can object by turning it off.
 
-Reminding teachers next term. If you ask us on the Classes page to remind you next term, we keep the school email address you give us only to send you one reminder in the first week of next term, then we delete it. If you don’t confirm the address, we delete it after 30 days. We use it for nothing else. Legal basis: your consent, which you can withdraw at any time through the link in our email or Contact us.
-
-Your words on our pages. We sometimes ask a reader whether we may show a short quote from one of their comments on our pages, such as a landing page. We ask only members old enough to agree for themselves in their country (see “Ages by country”). We show the quote only after you say yes to the notice we send you, with your username or pen name and avatar. Members under 18 are never shown with a name or face. You can withdraw at any time from the notice or through Contact us, and the quote leaves our pages within a minute. Legal basis: your consent.
-
 Passkeys. If you add a passkey, we keep only its public key and a name for it, so you can tell your passkeys apart. Your fingerprint, face or screen lock never leaves your device.
 
 Sign-in links and codes. If you sign in with a link or a code, we email it to your account’s address through Brevo. It works once and expires after an hour.
@@ -938,8 +934,6 @@ Optional extras
 - Teacher badge proof: deleted as soon as we’ve checked it. We keep only how you asked, our decision, the date and who decided.
 - Proof of age: deleted as soon as we’ve decided, within 30 days at the latest. We keep only the result, the date and who decided.
 - Certificates: deleted when your account is deleted. The certificate’s code then shows “no longer available”.
-- Remind me next term: the school email address is deleted once the reminder is sent, or after 30 days if you don’t confirm it.
-- Quotes on our pages: removed within a minute of withdrawing. We keep your yes or no while your account exists.
 
 Records the law makes us keep
 
@@ -1136,10 +1130,6 @@ Sugestii din lectură. Când termini o poveste, ea poate conta, ca total fără 
 
 Scriu acum. Dacă ai 18 ani sau mai mult și profilul tău e deschis tuturor, avatarul tău poate apărea în rândul „scriu acum” de pe prima pagină dacă ai scris în ultimele 7 zile (ai salvat sau ai publicat un capitol). Când nu a scris nimeni, rândul nu apare. Fiecare față duce la profilul tău. Nu arată niciodată ce scrii, iar numărul de lângă rând e un total. E pornit pentru adulți, nu apare niciodată pentru cei sub 18 ani și îl poți opri oricând din Setări › Confidențialitate („Arată-mă în Scriu acum”). Oamenii pe care i-ai blocat nu te văd niciodată acolo. Nu păstrăm nimic nou pentru asta, în afară de această alegere. Temei legal: interesul nostru legitim de a arăta că aici scriu oameni reali, și te poți opune oprindu-l.
 
-Amintirea pentru profesori semestrul viitor. Dacă ne ceri pe pagina Clase să-ți amintim semestrul viitor, păstrăm adresa de email a școlii doar ca să-ți trimitem o singură amintire în prima săptămână a semestrului următor, apoi o ștergem. Dacă nu confirmi adresa, o ștergem după 30 de zile. Nu o folosim pentru nimic altceva. Temei legal: consimțământul tău, pe care îl poți retrage oricând prin linkul din email sau prin Contactează-ne.
-
-Cuvintele tale pe paginile noastre. Uneori întrebăm un cititor dacă putem arăta un scurt citat dintr-un comentariu al lui pe paginile noastre, de exemplu pe o pagină de prezentare. Întrebăm doar membrii care au vârsta la care pot fi de acord singuri în țara lor (vezi „Vârste pe țări”). Arătăm citatul doar după ce spui da în notificarea pe care ți-o trimitem, cu numele de utilizator sau pseudonimul și avatarul tău. Membrii sub 18 ani nu apar niciodată cu nume sau chip. Poți retrage acordul oricând din notificare sau prin Contactează-ne, iar citatul dispare de pe paginile noastre într-un minut. Temei legal: consimțământul tău.
-
 Chei de acces (passkeys). Dacă adaugi o cheie de acces, păstrăm doar cheia ei publică și un nume pentru ea, ca să-ți poți deosebi cheile. Amprenta, fața sau blocarea ecranului nu părăsesc niciodată dispozitivul tău.
 
 Linkuri și coduri de conectare. Dacă te conectezi cu un link sau un cod, ți-l trimitem prin email, prin Brevo, la adresa contului. Merge o singură dată și expiră după o oră.
@@ -1253,8 +1243,6 @@ Extra, dacă vrei
 - Dovada pentru insigna de Profesor: ștearsă imediat ce am verificat-o. Păstrăm doar cum ai cerut, decizia noastră, data și cine a decis.
 - Dovada vârstei: ștearsă imediat ce am decis, în cel mult 30 de zile. Păstrăm doar rezultatul, data și cine a decis.
 - Certificatele: șterse când îți este șters contul. Codul certificatului arată atunci „nu mai este disponibil”.
-- Amintirea pentru semestrul viitor: adresa de email a școlii e ștearsă după ce trimitem amintirea sau după 30 de zile dacă nu o confirmi.
-- Citatele de pe paginile noastre: scoase în cel mult un minut după ce îți retragi acordul. Păstrăm răspunsul tău, da sau nu, cât timp există contul.
 
 Evidențe pe care legea ne obligă să le păstrăm
 
@@ -1326,18 +1314,11 @@ $legal_text$,
   false, false, '2026-12-12T07:30:00Z'
 from public.legal_documents where legal_documents.slug = 'privacy';
 
--- Step: switch on the features Privacy 1.2 now covers (Robert, 12 Dec 2026, 07:30 UTC).
--- remind_next_term: the "Remind me next term" box on /c/teachers (DESIGN canvas V72).
--- reader_quotes: "Ask to show" reader quotes on landing pages, offered only to members at or over
---   their country's consent age (GDPR art. 8). Discord sign-in: social_login_discord (SOCIAL-2).
--- An upsert, so the order against the migrations that first add these flags doesn't matter: their
--- "on conflict do nothing" inserts never switch them back off.
+-- Step: switch on Discord sign-in, which Privacy 1.2 now names (Robert, 12 Dec 2026, 07:30 UTC; SOCIAL-2).
+-- An upsert, so the order against SOCIAL-2's "on conflict do nothing" insert doesn't matter.
+-- remind_next_term and reader_quotes stay off: their Privacy lines are hidden until they are built.
 insert into public.feature_flags (key, is_enabled, is_public, description)
 values
-  ('remind_next_term', true, true,
-   'While on, teachers can ask on /c/teachers to be reminded next term; the school email is kept for one reminder, then deleted (Privacy 1.2).'),
-  ('reader_quotes', true, true,
-   'While on, staff can ask readers at or over their country''s consent age to show a quote on landing pages; shown only after they say yes (Privacy 1.2).'),
   ('social_login_discord', true, true,
    'While on, members can sign in and sign up with Discord (SOCIAL-2; named in Privacy 1.2).')
 on conflict (key) do update set is_enabled = true;
