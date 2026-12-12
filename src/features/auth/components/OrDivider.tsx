@@ -1,5 +1,5 @@
 /**
- * OrDivider: the thin line with a word in the middle ("or", "or sign up with") between two ways
+ * OrDivider: the thin line with a word in the middle ("or", "or join with") between two ways
  * of signing in (story S1-E2-09; boards SignIn.dc.html and Main.dc.html).
  *
  * It is only decoration: each group around it has its own label, so screen readers skip it.

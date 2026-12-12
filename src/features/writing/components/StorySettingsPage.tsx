@@ -33,6 +33,7 @@ import { displayName } from '@/features/account/lib/nameRules';
 import { StoryContestCard } from '@/features/contests/components/StoryContestCard';
 import { StoryClassCard } from '@/features/spaces/components/StoryClassCard';
 import { RankBadgePicker } from '@/features/tags/components/RankBadgePicker';
+import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
 
 import type { MyStory } from '../api/stories';
 import { useMyStories } from '../hooks/useMyStories';
@@ -243,7 +244,8 @@ function SettingsBody({
 }) {
   const { t } = useTranslation('writing');
   if (!writing.isKnown) return <PagePlaceholder shape="text" isInsidePage />;
-  if (!writing.isSignedIn) return <p className="m-0 text-ink-muted">{t('newStory.signedOut')}</p>;
+  // A visitor goes straight to log in and comes back here (Robert, 12 Dec 2026).
+  if (!writing.isSignedIn) return <SignInRedirect />;
   if (story === undefined) return <Notice tone="error">{t('settings.notFound')}</Notice>;
   return <SettingsForm story={story} penName={penName} />;
 }

@@ -179,9 +179,8 @@ test.describe('ways to log in', () => {
   }) => {
     setFlags(true);
     await openSignedOut(page, `/join/${workingInvite}`);
-    await expect(
-      page.getByText('They only replace your password.', { exact: false }),
-    ).toBeVisible();
+    // The age line under the providers (Robert, 12 Dec 2026): the date of birth is still asked.
+    await expect(page.getByText('We’ll still ask you to confirm the date of birth.')).toBeVisible();
 
     // Nothing filled in: the form says what is missing and stays here.
     await page.getByRole('button', { name: 'Continue with Google' }).click();

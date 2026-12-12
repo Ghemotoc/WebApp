@@ -17,6 +17,8 @@
  * What it calls: useNewStoryForm (the answers, checks and create_story()), useStoryFormOptions
  * (languages and categories), useMyNames (the pen name for the preview), useNewStorySteps and
  * useStepWizard (the steps).
+ * A visitor who isn't logged in goes straight to the log-in page, which comes back here
+ * (SignInRedirect; Robert, 12 Dec 2026).
  * Errors: a read-only account or a failed save shows a plain message above the buttons.
  */
 import { useState } from 'react';
@@ -27,6 +29,7 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { useStepWizard } from '@/components/ui/useStepWizard';
 import { useMyNames } from '@/features/account/hooks/useMyNames';
 import { displayName } from '@/features/account/lib/nameRules';
+import { SignInRedirect } from '@/features/auth/components/SignInRedirect';
 import { GuideExerciseNote } from '@/features/guides/components/GuideExerciseNote';
 import { PromptNote } from '@/features/hub/components/PromptNote';
 
@@ -112,14 +115,8 @@ export function NewStoryPage() {
   const { form, options, steps, wizard, isLastStep, missingSteps, next, back, create } =
     useNewStoryWizard(penName);
 
-  if (isKnown && !isSignedIn) {
-    return (
-      <PageContainer className="tmc-rise pt-12 pb-6">
-        <title>{t('newStory.documentTitle')}</title>
-        <p className="m-0 text-ink-muted">{t('newStory.signedOut')}</p>
-      </PageContainer>
-    );
-  }
+  // A visitor goes straight to log in and comes back here afterwards (Robert, 12 Dec 2026).
+  if (isKnown && !isSignedIn) return <SignInRedirect />;
 
   return (
     <PageContainer className="tmc-rise pt-10 pb-6">

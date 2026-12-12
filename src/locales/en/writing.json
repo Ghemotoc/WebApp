@@ -71,7 +71,6 @@
     "creating": "Creating…",
     "notActive": "Your account can’t create stories yet. Confirm your email and choose a username, or wait until it opens to your age group.",
     "createFailed": "We couldn’t save your story. Check your connection and try again.",
-    "signedOut": "Log in to start a story.",
     "tagWaiting": "(waiting for approval)",
     "suggestedTags": "Suggested tags",
     "addSuggestedTag": "Add the tag {{tag}}",
