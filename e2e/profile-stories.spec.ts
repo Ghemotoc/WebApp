@@ -6,7 +6,7 @@
  * What it proves:
  * - Both lists ongoing and completed stories; Ongoing and Completed each keep only their own,
  *   and the choice stays in the address, so a reload keeps it;
- * - a signed-in reader gets Follow story on every row, a visitor none (one "Get in to follow"
+ * - a signed-in reader gets Follow story on every row, a visitor none (one "Log in to follow"
  *   beside the name is enough);
  * - the page passes axe and never scrolls sideways at 390, 768 and 1440 px, by day and at night,
  *   in Romanian and English.

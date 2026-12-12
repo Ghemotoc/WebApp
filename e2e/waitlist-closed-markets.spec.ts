@@ -117,7 +117,7 @@ test.describe('sign-ups from a country outside the markets (MARKETS-2b; every co
     await fillBirthDate(page, '1990-03-14');
     await page.getByRole('radio', { name: 'Read' }).click();
     await page.getByRole('checkbox', { name: /I agree to the/ }).check();
-    await page.getByRole('button', { name: 'Create account' }).click();
+    await page.getByRole('button', { name: 'Join free' }).click();
     await expect(page.getByRole('heading', { name: 'You’re on the list' })).toBeVisible();
 
     // The account waits on the list with Sweden as its country.

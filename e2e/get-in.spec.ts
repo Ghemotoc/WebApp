@@ -2,20 +2,17 @@
  * The header's way in for a visitor.
  *
  * What it proves, at 390, 768 and 1440 px, in English and Romanian:
- * - under 1024 px the phone header shows one "Get in" ("Intră") button (bundle GETIN-1; Robert,
- *   13 Nov 2026);
+ * - under 1024 px the phone header shows one "Log in" ("Conectează-te") button (Robert, 12 Dec
+ *   2026, AUDIT-2: the boards' words replace GETIN-1's "Get in");
  * - from 1024 px the website top bar shows "Log in" and "Join free" instead, as quiet buttons
  *   (NEWLOOK-2, board A02 of the website new look);
  * - the button sits on one row with the logo and nothing scrolls sideways (CLAUDE.md rule 21);
- * - "Get in" opens the log-in page, where "Join for free" under the form leads to sign-up.
+ * - the phone's "Log in" opens the log-in page, where "Join for free" under the form leads to sign-up.
  * Test data: the home page as a visitor; nothing is changed.
  */
 import { expect, test } from './support/test';
 
 import { LANGUAGE_STORAGE_KEY, screenWidths } from './support/accessibility';
-
-/** The phone header's button in each interface language. */
-const getInName = { en: 'Get in', ro: 'Intră' } as const;
 
 /** The top bar's two links in each interface language (NEWLOOK-2). */
 const barNames = {
@@ -24,15 +21,14 @@ const barNames = {
 } as const;
 
 /**
- * The header's way in: "Log in" on the website top bar from 1024 px, "Get in" on the phone header.
+ * The header's way in: "Log in" at every width (on the top bar from 1024 px, on the phone header
+ * below it).
  *
  * @param language - the interface language
- * @param isWide - whether the window is 1024 px or wider
  * @returns the link's name
  */
-function wayInName(language: 'en' | 'ro', isWide: boolean): string {
-  if (isWide) return barNames[language].logIn;
-  return getInName[language];
+function wayInName(language: 'en' | 'ro'): string {
+  return barNames[language].logIn;
 }
 
 /**
@@ -60,7 +56,7 @@ for (const width of screenWidths) {
       await page.goto('/');
       const header = page.getByRole('banner');
       const isWide = width >= 1024;
-      const getIn = header.getByRole('link', { name: wayInName(language, isWide), exact: true });
+      const getIn = header.getByRole('link', { name: wayInName(language), exact: true });
       await expect(getIn).toBeVisible();
 
       // Step 2: a phone has the one way in; a computer has Log in and Join free.
@@ -81,12 +77,14 @@ for (const width of screenWidths) {
   }
 }
 
-test('"Get in" opens log-in, and sign-up is one line under the form', async ({ page }) => {
-  // Step 1: a visitor on a phone presses "Get in".
+test('the phone\'s "Log in" opens log-in, and sign-up is one line under the form', async ({
+  page,
+}) => {
+  // Step 1: a visitor on a phone presses "Log in".
   await page.setViewportSize({ width: 390, height: 800 });
   await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
   await page.goto('/');
-  await page.getByRole('banner').getByRole('link', { name: 'Get in', exact: true }).click();
+  await page.getByRole('banner').getByRole('link', { name: 'Log in', exact: true }).click();
 
   // Step 2: log-in comes first.
   await expect(page).toHaveURL(/\/sign-in$/);

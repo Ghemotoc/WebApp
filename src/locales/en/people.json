@@ -70,7 +70,7 @@
     "followingStory": "Following story",
     "followSeries": "Follow the series",
     "followingSeries": "Following the series",
-    "logIn": "Get in to follow",
+    "logIn": "Log in to follow",
     "readOnly": "This account can’t follow anyone yet.",
     "failed": "We couldn’t save that, so it’s back as it was. Try again.",
     "unfollowed": "You no longer follow {{name}}.",

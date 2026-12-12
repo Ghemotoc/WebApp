@@ -4,7 +4,7 @@
   "signedOut": {
     "title": "Păstrează o bibliotecă",
     "body": "Intră în cont ca să păstrezi povești pentru mai târziu și să continui de unde ai rămas, pe orice dispozitiv.",
-    "logIn": "Intră"
+    "logIn": "Intră în cont"
   },
   "loadFailed": "Biblioteca nu s-a putut încărca. Verifică conexiunea și încearcă din nou.",
   "continue": {
@@ -85,7 +85,7 @@
     "label": "Bibliotecă",
     "none": "Nu e în bibliotecă",
     "saveFailed": "Nu s-a salvat, așa că raftul a revenit cum era. Încearcă din nou.",
-    "logIn": "Intră ca s-o păstrezi",
+    "logIn": "Intră în cont ca s-o păstrezi",
     "addToLibrary": "Adaugă în bibliotecă",
     "inLibrary": "În bibliotecă",
     "readAgain": "Citește din nou",

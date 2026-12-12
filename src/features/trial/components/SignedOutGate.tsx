@@ -1,6 +1,6 @@
 /**
  * SignedOutGate: while the members_only flag is on, a signed-out visitor who opens any page but
- * the home page and the few open ones is sent to the home page, where "Get in" is (TRIAL-WALL;
+ * the home page and the few open ones is sent to the home page, where "Log in" is (TRIAL-WALL;
  * Robert, 23 Nov 2026: "If I'm not logged in, I should only be able to see the main page where
  * it says get in. That's it, nothing else.").
  *

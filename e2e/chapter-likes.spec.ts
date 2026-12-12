@@ -7,7 +7,7 @@
  *   count goes from 0 to 1; tapping again takes it back (first criterion);
  * - the like reaches the table the popularity job reads (second criterion; the job's own sum is
  *   proved in database test 148);
- * - a visitor sees the count and a "Get in to like" link; a read-only account is told why it
+ * - a visitor sees the count and a "Log in to like" link; a read-only account is told why it
  *   can't like;
  * - the button changes before the database answers and goes back, with a note, when the database
  *   says no (design books item 13, "Small moments");
