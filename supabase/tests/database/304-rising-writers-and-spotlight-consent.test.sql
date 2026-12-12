@@ -21,7 +21,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(41);
+select plan(42);
 
 create function pg_temp.sign_in(persona_id text) returns void language sql as $$
   select set_config('role', 'authenticated', true),
@@ -216,6 +216,15 @@ select pg_temp.sign_in('00000000-0000-4000-8000-000000000001');
 select ok(not ('adult_writer' = any (pg_temp.rising())), 'a writer isn''t suggested to themselves');
 select pg_temp.sign_in('00000000-0000-4000-8000-000000000015');
 select ok(not ('blocked' = any (pg_temp.rising())), 'nobody across a block is suggested (rule 6)');
+-- SWITCHFIX-1: the classics account's books were loaded recently, but it isn't a rising member.
+-- adult_writer stands in for it while the setting points at it.
+select pg_temp.as_postgres();
+update public.settings set value = '"adult_writer"'::jsonb where key = 'classics_account_handle';
+select pg_temp.sign_out();
+select ok(not ('adult_writer' = any (pg_temp.rising())),
+  'the classics account is never one of the new and rising writers');
+select pg_temp.as_postgres();
+update public.settings set value = '"clasice"'::jsonb where key = 'classics_account_handle';
 
 select * from finish();
 rollback;
