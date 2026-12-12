@@ -1,12 +1,12 @@
 -- Database tests for open sign-up and the first members' Pro (OPEN-SIGNUP; Robert, 2 Dec 2026:
 -- the invite-only link is removed; invite-link joiners get Pro for 24 months, everyone who joins
--- by 31 Dec 2026 gets Pro for 12 months; Pro is every feature, with non-personalised ads).
+-- by 31 Jan 2027 gets Pro for 12 months (OFFER-1; it was 31 Dec 2026); Pro is every feature, with non-personalised ads).
 -- What it proves:
 -- - sign-up is open: invite_only and the waiting list are off, and no code is needed;
 -- - a sign-up without a code gets 12 months of Pro (early_member);
 -- - a sign-up with a working invite link uses one of its places and gets 24 months (invite_link);
 -- - a code that ended is ignored: the sign-up goes on, gets 12 months and takes no place;
--- - after 31 Dec 2026 a sign-up without a code gets no Pro, and an invite link still gets 24 months;
+-- - after 31 Jan 2027 a sign-up without a code gets no Pro, and an invite link still gets 24 months;
 -- - has_pro(), can_use_premium() (with premium no longer open to all) and my_premium() follow
 --   Pro; Pro never makes a reader ad-free (is_premium_reader() stays false);
 -- - profiles_select_own: a member reads their own Pro (allowed) and never another's (denied), and
@@ -95,7 +95,7 @@ select pg_temp.platform_invite('PROINVITE01', 2);
 select pg_temp.platform_invite('ENDEDINVITE1', 2);
 update public.invites set revoked_at = now() where code_hash = public.invite_code_hash('ENDEDINVITE1');
 
-/* ---------- 2. Pro at sign-up, by 31 Dec 2026 ---------- */
+/* ---------- 2. Pro at sign-up, by 31 Jan 2027 ---------- */
 
 select lives_ok($$ select pg_temp.sign_up('no_code', pg_temp.sign_up_data('no_code', 'RO')) $$,
   'a sign-up without any code makes the account');
@@ -114,7 +114,7 @@ select is(pg_temp.places_taken('ENDEDINVITE1'), 0, 'the ended invite gives up no
 select results_eq($$ select * from pg_temp.pro_of('ended_code') $$, $$ values ('early_member'::text, 12::numeric) $$,
   'and the person gets the early member''s 12 months');
 
-/* ---------- 3. Pro at sign-up, after 31 Dec 2026 ---------- */
+/* ---------- 3. Pro at sign-up, after 31 Jan 2027 ---------- */
 
 update public.settings set value = to_jsonb((now() - interval '1 minute')::text)
 where key = 'pro_early_member_until';

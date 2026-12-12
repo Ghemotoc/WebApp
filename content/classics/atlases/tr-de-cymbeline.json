@@ -1,0 +1,437 @@
+{
+  "id": "tr-de-cymbeline",
+  "public_areas": [
+    "characters",
+    "relationship_map",
+    "family_tree",
+    "bible",
+    "timeline"
+  ],
+  "characters": [
+    {
+      "name": "Imogen",
+      "role": "protagonist",
+      "gender": "she",
+      "sheet": {
+        "also_known_as": "Fidelio (ihre Verkleidung als Page)",
+        "occupation": "Prinzessin von Britannien, Cymbelines Tochter",
+        "personality": "Treu, tapfer, aufbrausend und liebevoll.",
+        "arc": "Heimlich verheiratet, verleumdet, von ihrem Gatten zum Tod bestimmt, überlebt sie verkleidet und vergibt allen."
+      }
+    },
+    {
+      "name": "Leonatus Posthumus",
+      "speaker": [
+        "Posthumus"
+      ],
+      "role": "deuteragonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Edelmann, am Hof Cymbelines erzogen, Imogens Gemahl",
+        "backstory": "Bei der Geburt verwaist; verbannt, weil er Imogen geheiratet hat.",
+        "arc": "Durch eine List glaubt er Imogen untreu, befiehlt ihren Tod, bereut dann und kämpft für Britannien."
+      }
+    },
+    {
+      "name": "Cymbeline",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "König von Britannien",
+        "personality": "Leicht von seiner ränkevollen Königin gelenkt."
+      }
+    },
+    {
+      "name": "Jachimo",
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein italienischer Edelmann, Philarios Freund",
+        "personality": "Zynisch und listig; er wettet, dass er Imogen verführen kann."
+      }
+    },
+    {
+      "name": "Die Königin",
+      "speaker": [
+        "Königin"
+      ],
+      "role": "antagonist",
+      "gender": "she",
+      "sheet": {
+        "occupation": "Cymbelines zweite Gemahlin",
+        "wants": "Den Thron für ihren Sohn Cloten; heimlich plant sie Gift."
+      }
+    },
+    {
+      "name": "Cloten",
+      "role": "antagonist",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Sohn der Königin von ihrem ersten Gemahl",
+        "personality": "Roh, eitel und dumm; er stellt Imogen nach."
+      }
+    },
+    {
+      "name": "Pisanio",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Posthumus' treuer Diener",
+        "backstory": "Er weigert sich, Imogen zu töten, und hilft ihr, sich zu verkleiden."
+      }
+    },
+    {
+      "name": "Bellarius",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Morgan",
+        "occupation": "Ein verbannter Lord, der in einer Höhle in den walisischen Bergen lebt",
+        "backstory": "Raubte vor zwanzig Jahren die beiden kleinen Söhne des Königs und zog sie als seine eigenen auf."
+      }
+    },
+    {
+      "name": "Guiderius",
+      "speaker": [
+        "Guiderius",
+        "Guiderius und Arviragus"
+      ],
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Polydor",
+        "occupation": "Cymbelines älterer Sohn, als Bergbewohner aufgewachsen"
+      }
+    },
+    {
+      "name": "Arviragus",
+      "role": "supporting",
+      "gender": "he",
+      "sheet": {
+        "also_known_as": "Cadwall",
+        "occupation": "Cymbelines jüngerer Sohn, als Bergbewohner aufgewachsen"
+      }
+    },
+    {
+      "name": "Cajus Lucius",
+      "speaker": [
+        "Lucius"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Römischer Gesandter und Feldherr"
+      }
+    },
+    {
+      "name": "Philario",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Posthumus' Freund und Gastgeber in Rom"
+      }
+    },
+    {
+      "name": "Cornelius",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "occupation": "Ein Arzt, der der Königin statt Gift einen Schlaftrunk gibt"
+      }
+    },
+    {
+      "name": "Sicilius Leonatus",
+      "speaker": [
+        "Sicilius"
+      ],
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "life_status": "Tot; erscheint als Geist",
+        "occupation": "Posthumus' Vater"
+      }
+    },
+    {
+      "name": "Jupiter",
+      "role": "minor",
+      "gender": "he",
+      "sheet": {
+        "species": "König der Götter",
+        "occupation": "Schwebt in Posthumus' Traum auf einem Adler herab"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Cymbeline",
+      "to": "Imogen",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Cymbeline",
+      "to": "Guiderius",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Cymbeline",
+      "to": "Arviragus",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Imogen",
+      "to": "Guiderius",
+      "kind": "sibling_of",
+      "note": "Sie begegnen sich, ohne es zu wissen.",
+      "from_chapter": "Fünfter Aufzug, Fünfte Szene"
+    },
+    {
+      "from": "Imogen",
+      "to": "Arviragus",
+      "kind": "sibling_of",
+      "from_chapter": "Fünfter Aufzug, Fünfte Szene"
+    },
+    {
+      "from": "Guiderius",
+      "to": "Arviragus",
+      "kind": "sibling_of"
+    },
+    {
+      "from": "Cymbeline",
+      "to": "Die Königin",
+      "kind": "partner_of"
+    },
+    {
+      "from": "Die Königin",
+      "to": "Cloten",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Imogen",
+      "to": "Leonatus Posthumus",
+      "kind": "partner_of",
+      "note": "Heimlich verheiratet."
+    },
+    {
+      "from": "Sicilius Leonatus",
+      "to": "Leonatus Posthumus",
+      "kind": "parent_of"
+    },
+    {
+      "from": "Bellarius",
+      "to": "Guiderius",
+      "kind": "custom",
+      "custom_label": "Ziehvater von",
+      "reverse_label": "aufgezogen von"
+    },
+    {
+      "from": "Bellarius",
+      "to": "Arviragus",
+      "kind": "custom",
+      "custom_label": "Ziehvater von",
+      "reverse_label": "aufgezogen von"
+    },
+    {
+      "from": "Jachimo",
+      "to": "Leonatus Posthumus",
+      "kind": "custom",
+      "custom_label": "betrügt",
+      "reverse_label": "betrogen von",
+      "from_chapter": "Zweiter Aufzug, Vierte Szene"
+    },
+    {
+      "from": "Cloten",
+      "to": "Imogen",
+      "kind": "custom",
+      "custom_label": "stellt nach",
+      "reverse_label": "verschmäht"
+    },
+    {
+      "from": "Pisanio",
+      "to": "Leonatus Posthumus",
+      "kind": "works_for"
+    },
+    {
+      "from": "Pisanio",
+      "to": "Imogen",
+      "kind": "ally_of"
+    },
+    {
+      "from": "Cornelius",
+      "to": "Die Königin",
+      "kind": "works_for"
+    },
+    {
+      "from": "Guiderius",
+      "to": "Cloten",
+      "kind": "killed",
+      "from_chapter": "Vierter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Imogen",
+      "to": "Cajus Lucius",
+      "kind": "works_for",
+      "note": "Als der Page Fidelio.",
+      "from_chapter": "Vierter Aufzug, Zweite Szene"
+    },
+    {
+      "from": "Philario",
+      "to": "Leonatus Posthumus",
+      "kind": "friend_of"
+    }
+  ],
+  "world": [
+    {
+      "preset": "premise",
+      "entries": [
+        {
+          "title": "Worum es geht",
+          "body": "Im alten Britannien heiratet Prinzessin Imogen heimlich den nicht ebenbürtigen Posthumus, der verbannt wird. In Rom wettet er mit dem Bösewicht Jachimo, dass sie ihm treu bleibt, und wird durch eine List glauben gemacht, sie sei es nicht. Verkleidung, Gift, ein kopfloser Leichnam, ein römischer Einfall und zwei verlorene Prinzen führen zu einer der vollsten und glücklichsten Wiedererkennungsszenen Shakespeares."
+        }
+      ]
+    },
+    {
+      "preset": "world",
+      "entries": [
+        {
+          "title": "Das alte Britannien",
+          "body": "Cymbelines Hof, der sich weigert, Rom Tribut zu zahlen.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Rom",
+          "body": "Wo Posthumus seine Wette mit Jachimo eingeht.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Milford Hafen",
+          "body": "Ein Hafen in Cambria (Wales), wohin Imogen in der Hoffnung reist, Posthumus zu treffen.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die Höhle des Bellarius",
+          "body": "In den walisischen Bergen, wo die verlorenen Prinzen aufgewachsen sind.",
+          "tags": [
+            "Ort"
+          ]
+        },
+        {
+          "title": "Die Kiste",
+          "body": "Jachimo versteckt sich in einer Kiste in Imogens Schlafgemach, um 'Beweise' zu sammeln.",
+          "tags": [
+            "Gegenstand"
+          ]
+        },
+        {
+          "title": "Armband und Ring",
+          "body": "Liebespfänder, die Imogen und Posthumus tauschen; Jachimo stiehlt das Armband.",
+          "tags": [
+            "Gegenstand"
+          ]
+        },
+        {
+          "title": "Der Schlaftrunk",
+          "body": "Die Königin hält ihn für Gift; er lässt Imogen nur tot erscheinen.",
+          "tags": [
+            "Gegenstand"
+          ]
+        }
+      ]
+    },
+    {
+      "preset": "themes",
+      "entries": [
+        {
+          "title": "Vertrauen und Verleumdung",
+          "body": "Posthumus glaubt den Lügen eines Fremden mehr als seiner Frau."
+        },
+        {
+          "title": "Wahrer Adel",
+          "body": "Die in einer Höhle aufgewachsenen Prinzen zeigen königliches Wesen, ohne es zu wissen."
+        },
+        {
+          "title": "Vergebung",
+          "body": "Am Ende wird allen verziehen."
+        }
+      ]
+    },
+    {
+      "preset": "sources",
+      "entries": [
+        {
+          "title": "Woher die Geschichte stammt",
+          "body": "Verbindet britische Geschichte aus Holinsheds Chronik mit einer Wettgeschichte aus Boccaccios Decamerone (Zweiter Tag, neunte Geschichte). Um 1609 bis 1610 geschrieben; zuerst 1623 gedruckt. Die deutsche Übersetzung stammt von Dorothea Tieck."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "chapter": "Erster Aufzug, Zweite Szene",
+      "title": "Posthumus verbannt",
+      "description": "Cymbeline verbannt Posthumus, weil er Imogen geheiratet hat. Die Liebenden tauschen Armband und Ring."
+    },
+    {
+      "chapter": "Erster Aufzug, Fünfte Szene",
+      "title": "Die Wette",
+      "description": "In Rom wettet Jachimo mit Posthumus, dass er Imogen verführen kann."
+    },
+    {
+      "chapter": "Erster Aufzug, Sechste Szene",
+      "title": "Das 'Gift' der Königin",
+      "description": "Der Arzt Cornelius gibt der Königin statt des gewünschten Gifts einen Schlaftrunk."
+    },
+    {
+      "chapter": "Erster Aufzug, Siebente Szene",
+      "title": "Jachimo versucht Imogen",
+      "description": "Jachimo verleumdet Posthumus und macht Imogen Anträge; sie weist ihn ab. Er bittet sie, eine Kiste für ihn zu verwahren."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Zweite Szene",
+      "title": "Die Kiste",
+      "description": "Jachimo kriecht aus der Kiste, prägt sich das Schlafgemach und ein Mal auf Imogens Brust ein und nimmt ihr Armband."
+    },
+    {
+      "chapter": "Zweiter Aufzug, Vierte Szene",
+      "title": "Falscher Beweis",
+      "description": "Jachimos 'Beweis' überzeugt Posthumus, dass er seine Frau verloren hat."
+    },
+    {
+      "chapter": "Dritter Aufzug, Vierte Szene",
+      "title": "Imogen verschont",
+      "description": "Pisanio zeigt Imogen den Befehl ihres Gatten, sie zu töten, und hilft ihr dann, sich als Knabe zu verkleiden."
+    },
+    {
+      "chapter": "Dritter Aufzug, Sechste Szene",
+      "title": "Die Höhle",
+      "description": "Halb verhungert betritt 'Fidelio' die Höhle des Bellarius und der beiden jungen Männer, die sie willkommen heißen."
+    },
+    {
+      "chapter": "Vierter Aufzug, Zweite Szene",
+      "title": "Clotens Kopf",
+      "description": "Guiderius tötet Cloten und schlägt ihm den Kopf ab. Imogen erwacht aus dem Schlaftrunk neben dem kopflosen Leichnam in Posthumus' Kleidern, hält ihren Gatten für tot und schließt sich dem römischen Feldherrn Lucius an."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Dritte Szene",
+      "title": "Die Schlacht",
+      "description": "Bellarius und die Prinzen wenden mit dem als Bauer verkleideten Posthumus die Schlacht gegen die Römer."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Vierte Szene",
+      "title": "Posthumus' Gesicht",
+      "description": "Im Kerker träumt Posthumus von seiner toten Familie und von Jupiter, der auf einem Adler herabschwebt."
+    },
+    {
+      "chapter": "Fünfter Aufzug, Fünfte Szene",
+      "title": "Jeder Knoten gelöst",
+      "description": "Der Tod und die Bosheit der Königin werden bekannt, Jachimo gesteht, Imogen und Posthumus finden sich wieder, Bellarius gibt die Prinzen zurück, und Cymbeline schließt Frieden mit Rom."
+    }
+  ],
+  "title": "Cymbeline",
+  "author": "William Shakespeare"
+}

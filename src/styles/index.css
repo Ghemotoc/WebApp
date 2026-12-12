@@ -344,7 +344,8 @@
  *   cover-big         Big title: the title large at the top left (.cv.bigt b: 17cqi/1.04, 9% in)
  *   cover-initial     Initial: the Big title's words over one big faint letter (.cv .ini: 112cqi,
  *                     8% past the right edge and 16% past the foot)
- *   cover-words-by    the pen name, where a place asks for it: centred at the foot (.cv .by)
+ *   cover-words-by    the writer under the title, after a short raspberry line (canvas V92,
+ *                     kit/ag.css .cv b .lby), wherever a place passes one
  * The title's size comes from --fit (src/lib/cover-title.ts: x0.85 from 19 characters, x0.72 from
  * 29, x0.62 from 41, then smaller until the longest word and every line fit) and never goes below
  * 11 px; only at that floor does a word too long for its line break. Under 100 px a cover is a
@@ -403,21 +404,38 @@
   font-size: max(11px, calc(10cqi * var(--fit, 1)));
   line-height: 1.25;
 }
-/* The pen name, only where a place passes one (the story page's big cover, board B01): centred
-   5% from the foot, Inter 600 at 5.2cqi, in the words' colour (.cv .by; NEWLOOK-1b re-check).
-   Shelf and list covers draw none, because the name is written under them. */
+/* The writer under the title (canvas V92, Robert, 12 Dec 2026, option C; kit/ag.css .cv b .lby):
+   Inter 400 at 7cqi (never under 10 px) in ink on the paper label, 1em below the title, after a
+   short raspberry line (20% of the label, 1.5 px, centred, 0.9em above the name). On Big title and
+   Initial the line sits at the left in the words' own colour. */
 .cover-words-by {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 5%;
-  z-index: 2;
   display: block;
-  text-align: center;
+  margin-top: 1em;
   font-family: var(--font-body);
-  font-size: max(11px, 5.2cqi);
+  font-size: max(10px, 7cqi);
   line-height: 1.3;
-  font-weight: 600;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+  color: #2a0e33;
+  overflow-wrap: anywhere;
+}
+.cover-words-by::before {
+  content: '';
+  display: block;
+  width: 20%;
+  margin: 0 auto 0.9em;
+  border-top: 1.5px solid #ca064b;
+}
+.cover-big .cover-words-by,
+.cover-initial .cover-words-by {
+  color: inherit;
+  font-size: max(10px, 7.5cqi);
+}
+.cover-big .cover-words-by::before,
+.cover-initial .cover-words-by::before {
+  margin-left: 0;
+  border-top-color: currentColor;
 }
 .cover-inner {
   position: absolute;
@@ -454,9 +472,6 @@
   pointer-events: none;
 }
 @container (max-width: 99px) {
-  .cover-words-by {
-    display: none;
-  }
   .cover-label .cover-words-title {
     font-size: calc(10cqi * var(--fit, 1));
   }
