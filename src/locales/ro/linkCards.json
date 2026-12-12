@@ -103,5 +103,8 @@
     "landing": "{{title}} pe {{site}}.",
     "join": "Înscrie-te gratuit pe {{site}}: {{headline}}",
     "invite": "O invitație pe {{site}}."
+  },
+  "pageDescription": {
+    "thread": "{{title}} Intră în discuție în {{space}} pe {{site}}."
   }
 }

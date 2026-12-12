@@ -103,5 +103,8 @@
     "landing": "{{title}} on {{site}}.",
     "join": "Join {{site}} free: {{headline}}",
     "invite": "An invitation to join {{site}}."
+  },
+  "pageDescription": {
+    "thread": "{{title}} Join the talk in {{space}} on {{site}}."
   }
 }

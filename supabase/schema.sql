@@ -61069,36 +61069,45 @@ declare
   is_searchable boolean;
   card jsonb;
   space_description text;
+  found_thread_id uuid;
+  thread_details jsonb;
 begin
   -- Step 1: the live space behind the slug; none has no card and stays out of search.
   select * into space from public.spaces
   where spaces.slug = wanted_slug and spaces.deleted_at is null
   limit 1;
   if not found then
-    return jsonb_build_object('indexable', false, 'card', null, 'description', null);
+    return jsonb_build_object('indexable', false, 'card', null, 'description', null, 'thread', null);
   end if;
   is_searchable := public.space_is_searchable(space.id);
-  -- Step 2: a fully public space: the thread's card, else the space's card and description.
+  -- Step 2: a fully public space: the thread's card and details (title and space name, for the
+  -- page's description), else the space's card and description.
   if is_searchable then
     if wanted_thread_number is not null then
-      select public.link_card_of('thread', forum_threads.id) into card
+      select forum_threads.id into found_thread_id
       from public.forum_threads
       join public.forums on forums.id = forum_threads.forum_id
       where forums.space_id = space.id and forum_threads.thread_number = wanted_thread_number
         and forum_threads.deleted_at is null
       limit 1;
+      if found_thread_id is not null then
+        card := public.link_card_of('thread', found_thread_id);
+        -- Null for a thread moderators hid, which then gets the space's words.
+        thread_details := public.link_card_thread_details(found_thread_id);
+      end if;
     end if;
-    if card is null then
-      card := public.link_card_of('space', space.id);
+    if thread_details is null then
       space_description := nullif(btrim(space.description), '');
     end if;
+    card := coalesce(card, public.link_card_of('space', space.id));
   -- Step 3: any other live space: the card that names nothing (P07), and no description.
   elsif not public.is_moderated_away('space', space.id) then
     card := public.link_card_of(
       case when space.kind = 'class' then 'class' else 'private_space' end,
       public.link_card_fixed_subject('ro'));
   end if;
-  return jsonb_build_object('indexable', is_searchable, 'card', card, 'description', space_description);
+  return jsonb_build_object('indexable', is_searchable, 'card', card, 'description', space_description,
+    'thread', thread_details);
 end;
 $$;
 
@@ -61106,7 +61115,7 @@ $$;
 ALTER FUNCTION "public"."space_search_head"("wanted_slug" "text", "wanted_thread_number" bigint) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."space_search_head"("wanted_slug" "text", "wanted_thread_number" bigint) IS 'Whether a space''s pages may be listed by search engines, the link card its links show (the space''s or thread''s, or one that names nothing for a private space or class) and a fully public space''s description for its own page''s og:description, by slug (GROWTH-4, NEWLOOK-13b, LINKCARDS-FIT Version 97).';
+COMMENT ON FUNCTION "public"."space_search_head"("wanted_slug" "text", "wanted_thread_number" bigint) IS 'Whether a space''s pages may be listed by search engines, the link card its links show (the space''s or thread''s, or one that names nothing for a private space or class) and a fully public space''s description or public thread''s title and space name for the page''s og:description, by slug (GROWTH-4, NEWLOOK-13b, LINKCARDS-FIT Version 97).';
 
 
 

@@ -8,14 +8,15 @@
 -- - a chapter's shared link carries the chapter's card, and the story's card until it is drawn;
 -- - a fully public space and its threads have cards; a space for under-16s has none of its own;
 -- - space_search_head() gives a public space's page its card, a thread its own card, and any
---   other space the card that names nothing (P07), never its name;
+--   other space the card that names nothing (P07), never its name; a thread's page also gets
+--   the thread's title for its og:description, not the space's description (Version 97);
 -- - renaming a space makes its card and its threads' cards due again;
 -- - a thread moderators hid loses its card's details.
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(18);
+select plan(20);
 
 -- Security definer: the test reads cards while acting as service_role, which may only call the
 -- link card functions, not read the table (as in production).
@@ -113,8 +114,13 @@ select is(public.space_search_head('fantasy-writers-circle') #>> '{card,path}',
   'aaaaaaaa-4990-4000-8000-000000000003.png', 'a visitor gets a public space''s card on its page');
 select is(public.space_search_head('fantasy-writers-circle', (select value from thread_number)) #>> '{card,path}',
   'aaaaaaaa-4990-4000-8000-000000000004.png', 'and a thread''s own card on the thread');
+select is(public.space_search_head('fantasy-writers-circle', (select value from thread_number)) #>> '{thread,title}',
+  'Ce sistem de magie folosiți?',
+  'a thread''s page gets its title for og:description (LINKCARDS-FIT, Version 97)');
+select is(public.space_search_head('fantasy-writers-circle', (select value from thread_number)) ->> 'description', null,
+  'and not the space''s description');
 select is(public.space_search_head('young-poets'),
-  '{"indexable": false, "card": {"path": "aaaaaaaa-4990-4000-8000-000000000005.png", "alt": "Alt private_space"}, "description": null}'::jsonb,
+  '{"indexable": false, "card": {"path": "aaaaaaaa-4990-4000-8000-000000000005.png", "alt": "Alt private_space"}, "description": null, "thread": null}'::jsonb,
   'a space for under-16s stays out of search and shows the card that names nothing (P07)');
 reset role;
 

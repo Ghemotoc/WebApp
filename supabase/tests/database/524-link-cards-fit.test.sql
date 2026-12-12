@@ -7,7 +7,7 @@
 -- - the story card's writer and the writer card's name follow it;
 -- - a public space's card details no longer carry its description (Version 97), and
 --   space_search_head() sends the description for the space's own page only, never for a space
---   for under-16s;
+--   for under-16s (499 checks a thread's page gets the thread's title instead);
 -- - the drawing's version is 'v96'.
 -- No table or policy is added, so there is no new allowed and denied pair (CLAUDE.md rule 1); the
 -- link_cards policy keeps its tests in 498.

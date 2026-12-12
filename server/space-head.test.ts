@@ -10,6 +10,7 @@ import {
   handleSpacePage,
   parseSpaceAddress,
   parseThreadNumber,
+  threadDescription,
   type SpaceHead,
   type SpaceHeadHost,
 } from './space-head';
@@ -28,7 +29,8 @@ function fakeHost(answer: FakeAnswer, asked: string[] = []): SpaceHeadHost {
     findHead: async (spaceSlug, threadNumber) => {
       asked.push(threadNumber === null ? spaceSlug : `${spaceSlug}#${threadNumber}`);
       if (answer instanceof Error) throw answer;
-      if (typeof answer === 'boolean') return { indexable: answer, card: null, description: null };
+      if (typeof answer === 'boolean')
+        return { indexable: answer, card: null, description: null, thread: null };
       return answer;
     },
   };
@@ -107,7 +109,12 @@ describe('handleSpacePage', () => {
       url: 'https://db.example.test/storage/v1/object/public/link-cards/t.png',
       alt: 'A thread in Cercul.',
     };
-    const page = await open('/forums/space-cercul/3', { indexable: true, card, description: null });
+    const page = await open('/forums/space-cercul/3', {
+      indexable: true,
+      card,
+      description: null,
+      thread: null,
+    });
     expect(page.html).toContain(`<meta property="og:image" content="${card.url}">`);
     expect(page.html).toContain('<meta property="og:image:alt" content="A thread in Cercul.">');
     expect(page.html).not.toContain('noindex');
@@ -119,7 +126,12 @@ describe('handleSpacePage', () => {
       url: 'https://db.example.test/storage/v1/object/public/link-cards/class-ro.png',
       alt: 'A class.',
     };
-    const page = await open('/spaces/clasa-a-noua', { indexable: false, card, description: null });
+    const page = await open('/spaces/clasa-a-noua', {
+      indexable: false,
+      card,
+      description: null,
+      thread: null,
+    });
     expect(page.html).toContain('<meta name="robots" content="noindex">');
     expect(page.html).toContain('class-ro.png');
     expect(page.html).not.toContain('clasa-a-noua');
@@ -128,7 +140,12 @@ describe('handleSpacePage', () => {
 
   it('puts a public space’s description in its page head, since its card no longer draws it (Version 97)', async () => {
     const description = 'For people who write fantasy: magic systems, invented worlds & folklore.';
-    const page = await open('/spaces/cercul', { indexable: true, card: null, description });
+    const page = await open('/spaces/cercul', {
+      indexable: true,
+      card: null,
+      description,
+      thread: null,
+    });
     const line = 'For people who write fantasy: magic systems, invented worlds &amp; folklore.';
     expect(page.html).toContain(`<meta property="og:description" content="${line}">`);
     expect(page.html).toContain(`<meta name="twitter:description" content="${line}">`);
@@ -141,9 +158,34 @@ describe('handleSpacePage', () => {
       indexable: false,
       card: null,
       description: 'Poems.',
+      thread: null,
     });
     expect(page.html).not.toContain('og:description');
     expect(page.robots).toBe('noindex');
+  });
+
+  it('gives a public thread’s page its title, its space and Join the talk, never a post (P04)', async () => {
+    const thread = {
+      title: 'Which town would you set a winter story in?',
+      spaceName: 'Set in Romania',
+      language: 'en' as const,
+    };
+    const page = await open('/forums/space-set-in-romania/4', {
+      indexable: true,
+      card: null,
+      description: null,
+      thread,
+    });
+    expect(page.html).toContain(
+      '<meta property="og:description" content="Which town would you set a winter story in? Join the talk in Set in Romania on Brand.">',
+    );
+  });
+
+  it('closes a thread title without a mark, and words it in Romanian for a Romanian space', () => {
+    const thread = { title: 'Orașe de iarnă', spaceName: 'Cercul', language: 'ro' as const };
+    expect(threadDescription(thread, 'Brand')).toBe(
+      'Orașe de iarnă. Intră în discuție în Cercul pe Brand.',
+    );
   });
 
   it('shortens a long description to whole words', () => {
