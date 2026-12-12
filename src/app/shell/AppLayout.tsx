@@ -45,6 +45,8 @@
  * (FocusHeader: Back and a title, no tab bar) and every other page gets header B (PhoneHeader)
  * with the floating TabBar; shellScreens.ts lists which is which. Only one header is drawn at a
  * time (useIsNarrowScreen), so the page never holds two "Main" navigations.
+ * Scroll (BUGS, 12 Dec 2026): PageScrollRestoration, in PageGates, opens each new page at its
+ * top and puts the place back on Back or Forward.
  * Every header floats over the page however far it scrolls (NAV-1, Robert, 10 Nov 2026): it is
  * sticky, and `scroll-padding-top` in src/styles/index.css keeps anchors and focus below it.
  * A page that draws its own bar (the reader's chapter bar, CALM-5) says so through

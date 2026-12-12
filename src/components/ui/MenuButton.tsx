@@ -8,15 +8,20 @@
  * button, Tab or a press outside closes it. An item is a link (it opens its address), a button
  * (it runs its action) or, with isChecked, one choice of a set (role menuitemradio with a tick,
  * so the current choice is never told by colour alone).
- * Who uses it: TopBar's VisitorMenus and LanguageMenu. What it calls: menuKeyboard.
+ * With opensOnHover (the top bar's visitor menus; BUGS, Robert, 12 Dec 2026), a mouse resting on
+ * the button opens the menu too, and leaving closes it (useHoverMenu); keys and taps are unchanged.
+ * Focus moves without scrolling the page (preventScroll), because the top bar is sticky and sits
+ * inside the page's scroll-padding-top.
+ * Who uses it: TopBar's VisitorMenus and LanguageMenu. What it calls: menuKeyboard, useHoverMenu.
  */
-import { useId, type ReactNode } from 'react';
+import { useId, type ReactNode, type RefObject } from 'react';
 import { Link } from 'react-router';
 
 import { CheckIcon } from '@/components/icons/CheckIcon';
 import { cn } from '@/lib/utils';
 
 import { moveMenuFocus, useMenuState } from './menuKeyboard';
+import { useHoverMenu } from './useHoverMenu';
 
 /** One entry in the menu. */
 export interface MenuButtonItem {
@@ -46,6 +51,8 @@ export interface MenuButtonProps {
   /** Which edge the menu lines up with, and whether it opens above (the footer) or below. */
   align?: 'start' | 'end';
   opensUpwards?: boolean;
+  /** Whether a mouse resting on the button opens the menu (the top bar's visitor menus). */
+  opensOnHover?: boolean;
 }
 
 /** The classes every item shares. */
@@ -93,6 +100,47 @@ function MenuEntry({ item, onDone }: { item: MenuButtonItem; onDone: () => void 
   );
 }
 
+/** What the open menu needs from its button. */
+interface MenuPanelProps extends Pick<
+  MenuButtonProps,
+  'label' | 'items' | 'align' | 'opensUpwards'
+> {
+  menuRef: RefObject<HTMLDivElement | null>;
+  menuId: string;
+  /** Closes the menu and leaves the focus where it goes next (Tab). */
+  onClose: () => void;
+  /** Closes the menu and puts the focus back on the button (Escape, or a choice). */
+  onCloseToButton: () => void;
+}
+
+/** The open menu: its items, and the keys that move between them or close it. */
+function MenuPanel(props: MenuPanelProps) {
+  const { menuRef, menuId, label, items, align, opensUpwards } = props;
+  return (
+    <div
+      ref={menuRef}
+      id={menuId}
+      role="menu"
+      tabIndex={-1}
+      aria-label={label}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') props.onCloseToButton();
+        else if (event.key === 'Tab') props.onClose();
+        else moveMenuFocus(event, menuRef.current);
+      }}
+      className={cn(
+        'absolute z-40 flex w-56 flex-col gap-1 rounded-card border border-border bg-surface p-2 shadow-popover',
+        align === 'end' ? 'right-0' : 'left-0',
+        opensUpwards === true ? 'bottom-full mb-2' : 'top-full mt-2',
+      )}
+    >
+      {items.map((item) => (
+        <MenuEntry key={item.key} item={item} onDone={props.onCloseToButton} />
+      ))}
+    </div>
+  );
+}
+
 /**
  * Renders the button and, while open, its menu.
  *
@@ -110,23 +158,34 @@ export function MenuButton({
   triggerClassName,
   align = 'start',
   opensUpwards = false,
+  opensOnHover = false,
 }: MenuButtonProps) {
   const menuId = useId();
-  const { isOpen, setIsOpen, wrapperRef, menuRef } = useMenuState();
-  // Closes the menu and puts focus back on its button (Escape, or after a choice).
+  const menuState = useMenuState();
+  const { isOpen, setIsOpen, wrapperRef, menuRef } = menuState;
+  const hover = useHoverMenu(menuState, opensOnHover);
+  // Closes the menu and puts focus back on its button (Escape, or after a choice), without
+  // scrolling the page (BUGS, 12 Dec 2026).
   const closeToButton = () => {
     setIsOpen(false);
-    wrapperRef.current?.querySelector<HTMLButtonElement>('button[aria-haspopup]')?.focus();
+    wrapperRef.current
+      ?.querySelector<HTMLButtonElement>('button[aria-haspopup]')
+      ?.focus({ preventScroll: true });
   };
   return (
-    <div ref={wrapperRef} className="relative flex-none">
+    <div
+      ref={wrapperRef}
+      className="relative flex-none"
+      onPointerEnter={hover.onPointerEnter}
+      onPointerLeave={hover.onPointerLeave}
+    >
       <button
         type="button"
         aria-label={isLabelTheButtonName ? label : undefined}
         aria-haspopup="menu"
         aria-expanded={isOpen}
         aria-controls={isOpen ? menuId : undefined}
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={hover.onButtonClick}
         onKeyDown={(event) => {
           if (event.key !== 'ArrowDown') return;
           event.preventDefault();
@@ -137,27 +196,16 @@ export function MenuButton({
         {children}
       </button>
       {isOpen && (
-        <div
-          ref={menuRef}
-          id={menuId}
-          role="menu"
-          tabIndex={-1}
-          aria-label={label}
-          onKeyDown={(event) => {
-            if (event.key === 'Escape') closeToButton();
-            else if (event.key === 'Tab') setIsOpen(false);
-            else moveMenuFocus(event, menuRef.current);
-          }}
-          className={cn(
-            'absolute z-40 flex w-56 flex-col gap-1 rounded-card border border-border bg-surface p-2 shadow-popover',
-            align === 'end' ? 'right-0' : 'left-0',
-            opensUpwards ? 'bottom-full mb-2' : 'top-full mt-2',
-          )}
-        >
-          {items.map((item) => (
-            <MenuEntry key={item.key} item={item} onDone={closeToButton} />
-          ))}
-        </div>
+        <MenuPanel
+          menuRef={menuRef}
+          menuId={menuId}
+          label={label}
+          items={items}
+          align={align}
+          opensUpwards={opensUpwards}
+          onClose={() => setIsOpen(false)}
+          onCloseToButton={closeToButton}
+        />
       )}
     </div>
   );

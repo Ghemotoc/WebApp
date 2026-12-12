@@ -43,25 +43,34 @@ export function moveMenuFocus(event: KeyboardEvent<HTMLElement>, menu: HTMLEleme
   const next = nextIndexByKey[event.key];
   if (next === undefined) return;
   event.preventDefault();
-  items[next]?.focus();
+  // preventScroll: the menu sits in the sticky top bar, inside the page's scroll-padding-top, so a
+  // plain focus() made the browser scroll the page up to "show" it (BUGS, Robert, 12 Dec 2026).
+  items[next]?.focus({ preventScroll: true });
 }
 
 /**
  * The open state: closes on a press outside, and focuses the first item (or the ticked one) when
- * the menu opens.
+ * the menu opens, unless it opened because a mouse rested on it (`focusesOnOpenRef` set to false
+ * by MenuButton's hover), so a passing pointer never pulls the focus away.
  *
- * @returns whether it is open, the setter and the refs for the wrapper and the menu
+ * @returns whether it is open, the setter, the refs for the wrapper and the menu, and the flag
+ *   that says whether the next opening moves the focus into the menu
  */
 export function useMenuState() {
   const [isOpen, setIsOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const focusesOnOpenRef = useRef(true);
   useEffect(() => {
     if (!isOpen) return undefined;
     // Step 1: focus the ticked item of a choice, or else the first item, so the arrow keys work.
-    const items = shownMenuItems(menuRef.current);
-    const ticked = items.find((item) => item.getAttribute('aria-checked') === 'true');
-    (ticked ?? items[0])?.focus();
+    // preventScroll keeps the page where it is (the top bar sits inside scroll-padding-top).
+    if (focusesOnOpenRef.current) {
+      const items = shownMenuItems(menuRef.current);
+      const ticked = items.find((item) => item.getAttribute('aria-checked') === 'true');
+      (ticked ?? items[0])?.focus({ preventScroll: true });
+    }
+    focusesOnOpenRef.current = true;
     // Step 2: a press anywhere outside the menu and its button closes it.
     const closeOutside = (event: PointerEvent) => {
       if (!wrapperRef.current?.contains(event.target as Node)) setIsOpen(false);
@@ -69,5 +78,5 @@ export function useMenuState() {
     document.addEventListener('pointerdown', closeOutside);
     return () => document.removeEventListener('pointerdown', closeOutside);
   }, [isOpen]);
-  return { isOpen, setIsOpen, wrapperRef, menuRef };
+  return { isOpen, setIsOpen, wrapperRef, menuRef, focusesOnOpenRef };
 }

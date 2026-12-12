@@ -321,6 +321,15 @@
         "prose": "Proză",
         "poem": "Poezie",
         "play": "Piesă",
+        "layoutLabel": "Așezare",
+        "poemPlaceholder": "Scrie un vers, apoi apasă Enter pentru următorul. Nimic nu se salvează până nu te înscrii.",
+        "playPlaceholder": "MARA: numele personajului, apoi ce spune. Nimic nu se salvează până nu te înscrii.",
+        "textSize": "Mărimea textului",
+        "sizes": {
+          "small": "Mică",
+          "medium": "Medie",
+          "large": "Mare"
+        },
         "titleLabel": "Titlul capitolului",
         "titlePlaceholder": "Titlul capitolului",
         "textLabel": "Textul poveștii",
