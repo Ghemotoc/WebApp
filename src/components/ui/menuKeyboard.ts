@@ -48,9 +48,12 @@ export function moveMenuFocus(event: KeyboardEvent<HTMLElement>, menu: HTMLEleme
   items[next]?.focus({ preventScroll: true });
 }
 
+/** The document event a menu sends as it opens, so any other open menu closes (one at a time). */
+const menuOpenedEvent = 'ghemotoc:menu-opened';
+
 /**
- * The open state: closes on a press outside, and focuses the first item (or the ticked one) when
- * the menu opens, unless it opened because a mouse rested on it (`focusesOnOpenRef` set to false
+ * The open state: closes on a press outside or when another menu opens, and focuses the first
+ * item (or the ticked one) when the menu opens, unless it opened because a mouse rested on it (`focusesOnOpenRef` set to false
  * by MenuButton's hover), so a passing pointer never pulls the focus away.
  *
  * @returns whether it is open, the setter, the refs for the wrapper and the menu, and the flag
@@ -76,7 +79,19 @@ export function useMenuState() {
       if (!wrapperRef.current?.contains(event.target as Node)) setIsOpen(false);
     };
     document.addEventListener('pointerdown', closeOutside);
-    return () => document.removeEventListener('pointerdown', closeOutside);
+    // Step 3: only one menu is open at a time (BUGS, Robert, 12 Dec 2026: a clicked Together menu
+    // stayed open while hovering Classes opened a second one over it). Say this menu opened, and
+    // close it when another one says the same.
+    const wrapper = wrapperRef.current;
+    document.dispatchEvent(new CustomEvent(menuOpenedEvent, { detail: wrapper }));
+    const closeWhenAnotherOpens = (event: Event) => {
+      if ((event as CustomEvent<HTMLElement | null>).detail !== wrapper) setIsOpen(false);
+    };
+    document.addEventListener(menuOpenedEvent, closeWhenAnotherOpens);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener(menuOpenedEvent, closeWhenAnotherOpens);
+    };
   }, [isOpen]);
   return { isOpen, setIsOpen, wrapperRef, menuRef, focusesOnOpenRef };
 }

@@ -3,7 +3,8 @@
  * 12 Dec 2026: the top bar's menus open on hover, and clicking them no longer scrolls the page).
  * Proves: a mouse resting on the button opens the menu without moving the focus, leaving closes
  * it after a short wait, a click pins a hover-opened menu, touch doesn't open it by hovering, and
- * opening by click focuses the first item with preventScroll.
+ * opening by click focuses the first item with preventScroll, and only one menu is open at a time
+ * (a clicked menu closes when the mouse opens the next one).
  * Who runs it: `npm test` (Vitest).
  */
 import { act, fireEvent, screen } from '@testing-library/react';
@@ -34,6 +35,29 @@ function drawMenu() {
   const router = createMemoryRouter([{ path: '/', element }], { initialEntries: ['/'] });
   renderWithProviders(<RouterProvider router={router} />, 'en');
   return screen.getByRole('button', { name: 'Read' });
+}
+
+/** Draws the Together and Classes menus side by side, both opening on hover. */
+function drawTwoMenus() {
+  const menu = (label: string, itemLabel: string) => (
+    <MenuButton
+      label={label}
+      isLabelTheButtonName
+      opensOnHover
+      triggerClassName=""
+      items={[{ key: itemLabel, label: itemLabel, to: `/${itemLabel}` }]}
+    >
+      {label}
+    </MenuButton>
+  );
+  const element = (
+    <>
+      {menu('Together', 'Forums')}
+      {menu('Classes', 'Teachers')}
+    </>
+  );
+  const router = createMemoryRouter([{ path: '/', element }], { initialEntries: ['/'] });
+  renderWithProviders(<RouterProvider router={router} />, 'en');
 }
 
 afterEach(() => {
@@ -83,5 +107,15 @@ describe('MenuButton with opensOnHover', () => {
     fireEvent.click(button);
     expect(screen.getByRole('menuitem', { name: 'Discover' })).toHaveFocus();
     expect(focusSpy).toHaveBeenCalledWith({ preventScroll: true });
+  });
+
+  it('closes a clicked menu when the mouse opens the next one, so they never overlap', () => {
+    drawTwoMenus();
+    fireEvent.click(screen.getByRole('button', { name: 'Together' }));
+    expect(screen.getByRole('menu', { name: 'Together' })).toBeInTheDocument();
+    const classesWrapper = screen.getByRole('button', { name: 'Classes' }).parentElement;
+    fireEvent.pointerEnter(classesWrapper as HTMLElement, { pointerType: 'mouse' });
+    expect(screen.getByRole('menu', { name: 'Classes' })).toBeInTheDocument();
+    expect(screen.queryByRole('menu', { name: 'Together' })).not.toBeInTheDocument();
   });
 });
