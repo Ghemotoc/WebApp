@@ -1,17 +1,139 @@
 /*
- * AUDIT-1: assignment reminders leave with a deleted account.
+ * AUDIT-1: assignment reminders leave with a deleted account, and come with the data download.
  *
- * What it does: re-creates account_deletion_rules() (last written by 20270205101041_didit1b_proof_of_age)
- * with one more row, assignment_reminders, action 'delete'. delete_account_data() deletes every
- * 'delete' table by user_id in its step 3 loop, so nothing else has to change.
+ * What it does: re-creates account_deletion_rules() and data_export_tables() (both last written by
+ * 20270205101041_didit1b_proof_of_age) with one more row each, assignment_reminders: action
+ * 'delete', and included in the export. delete_account_data() deletes every 'delete' table by
+ * user_id in its step 3 loop, and the export reads every included table by user_id, so nothing
+ * else has to change. Test 214 keeps the two lists matching.
  * Why: the after-go-live audit (finding 4) found that assignment_reminders, the "due tomorrow"
  * reminders a student was sent (MUST-1d), had no deletion rule. The table says "kind: platform", so
  * the existing coverage test (211) skipped it, but each row links a student to an assignment: it is
  * personal data and must go when the account goes (GDPR art. 17). The nightly purge still removes
  * rows 30 days after the due date as before.
- * Who calls it: delete_account_data() (S1-E13-03), and the coverage tests 211 and
- * 507-audit-auditor.
+ * Who calls it: delete_account_data() (S1-E13-03), the data download (S1-E13-02), and the
+ * coverage tests 211, 214 and 507-audit-auditor.
  */
+CREATE OR REPLACE FUNCTION public.data_export_tables()
+ RETURNS TABLE(table_name text, is_included boolean, why_left_out text)
+ LANGUAGE sql
+ IMMUTABLE
+ SET search_path TO ''
+AS $$
+  values
+    ('account_deletions', true, null),
+    ('account_last_used', true, null),
+    ('age_check_attempts', true, null),
+    ('age_check_sessions', false, 'a short-lived link to a Yoti session, deleted once the result is stored; the result is in the account part'),
+    ('age_proof_files', false, 'a proof-of-age document is deleted as soon as staff decide; only the result is kept, and it is in the account part'),
+    ('age_proof_guardian_links', false, 'holds a parent''s or guardian''s email and a link token, not the member''s own data; deleted with the account'),
+    ('appeals', true, null),
+    ('assignment_reminders', true, null),
+    ('blocks', true, null),
+    ('canva_connections', false, 'holds the keys to the person''s own Canva account, which must never leave the server'),
+    ('certificates', true, null),
+    ('chapter_embeds', true, null),
+    ('chapter_likes', true, null),
+    ('chapter_moves', true, null),
+    ('chapter_plan_characters', true, null),
+    ('chapter_plans', true, null),
+    ('chapter_revisions', true, null),
+    ('chapter_scenes', true, null),
+    ('chapters', true, null),
+    ('class_chapter_opens', true, null),
+    ('class_competition_criteria', true, null),
+    ('class_competition_entrants', true, null),
+    ('class_competition_results', true, null),
+    ('class_competition_scores', true, null),
+    ('class_competitions', true, null),
+    ('class_criteria_templates', true, null),
+    ('class_point_gifts', true, null),
+    ('class_teacher_points', true, null),
+    ('comment_downvotes', true, null),
+    ('comment_reactions', true, null),
+    ('comments', true, null),
+    ('customisation_change_requests', true, null),
+    ('consents', true, null),
+    ('conversation_members', true, null),
+    ('contest_entries', true, null),
+    ('conversations', true, null),
+    ('email_outbox', false, 'copies of notifications waiting to be emailed; the notifications themselves are included'),
+    ('email_unsubscribe_keys', false, 'a secret key for the one-click unsubscribe link'),
+    ('finished_thanks', true, null),
+    ('follows_series', true, null),
+    ('follows_stories', true, null),
+    ('follows_users', true, null),
+    ('forum_post_revisions', true, null),
+    ('forum_posts', true, null),
+    ('forum_read_marks', true, null),
+    ('forum_post_votes', true, null),
+    ('forum_thread_follows', true, null),
+    ('forum_thread_reads', true, null),
+    ('forum_threads', true, null),
+    ('home_comment_picks', true, null),
+    ('identity_link_requests', false, 'a ten-minute step while connecting a way to log in; the ways to log in are in the account part'),
+    ('invites', true, null),
+    ('landing_page_reminders', true, null),
+    ('learning_path_progress', true, null),
+    ('library_entries', true, null),
+    ('live_session_reminders', true, null),
+    ('manual_age_checks', true, null),
+    ('member_hints', true, null),
+    ('member_last_active', true, null),
+    ('messages', true, null),
+    ('moderator_mail_messages', true, null),
+    ('moderator_mail_threads', true, null),
+    ('notification_email_settings', true, null),
+    ('notifications', true, null),
+    ('parental_consents', true, null),
+    ('picture_checks', true, null),
+    ('quote_cards', true, null),
+    ('rate_limit_events', false, 'a security counter kept for two days'),
+    ('reading_goals', true, null),
+    ('reading_habits', true, null),
+    ('reading_list_stories', true, null),
+    ('reading_lists', true, null),
+    ('reading_minutes', true, null),
+    ('reading_positions', true, null),
+    ('reading_preferences', true, null),
+    ('reading_settings', true, null),
+    ('remembered_places', true, null),
+    ('report_detail_requests', true, null),
+    ('reports', true, null),
+    ('space_join_notes', true, null),
+    ('space_members', true, null),
+    ('space_moderation_log', true, null),
+    ('space_blocks', true, null),
+    ('spaces', true, null),
+    ('statements_of_reasons', true, null),
+    ('stories', true, null),
+    ('story_archives', false, 'the stories of a closed account, kept for their writer; a person who brings them back gets them as their own stories'),
+    ('story_bible_entries', true, null),
+    ('story_bible_sections', true, null),
+    ('story_character_fields', true, null),
+    ('story_character_relationships', true, null),
+    ('story_characters', true, null),
+    ('story_events', true, null),
+    ('story_ideas', true, null),
+    ('story_likes', true, null),
+    ('story_marketing', true, null),
+    ('story_plan_acts', true, null),
+    ('story_plans', true, null),
+    ('story_series', true, null),
+    ('story_series_stories', true, null),
+    ('story_series_item_uses', true, null),
+    ('story_tags', true, null),
+    ('teacher_checks', true, null),
+    ('topic_follows', true, null),
+    ('username_approvals', false, 'a moderator''s note that a name was refused by mistake; the name itself is in the profile'),
+    ('waitlist_entries', true, null),
+    ('writer_spotlights', true, null),
+    ('writing_days', true, null),
+    ('writing_habits', true, null),
+    ('writer_ranks', false, 'worked out from the person''s published chapters, which are in the export; the rank itself shows on the profile');
+$$
+;
+
 CREATE OR REPLACE FUNCTION public.account_deletion_rules()
  RETURNS TABLE(table_name text, action text, step integer, why text)
  LANGUAGE sql

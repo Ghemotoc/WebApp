@@ -26959,6 +26959,7 @@ CREATE OR REPLACE FUNCTION "public"."data_export_tables"() RETURNS TABLE("table_
     ('age_proof_files', false, 'a proof-of-age document is deleted as soon as staff decide; only the result is kept, and it is in the account part'),
     ('age_proof_guardian_links', false, 'holds a parent''s or guardian''s email and a link token, not the member''s own data; deleted with the account'),
     ('appeals', true, null),
+    ('assignment_reminders', true, null),
     ('blocks', true, null),
     ('canva_connections', false, 'holds the keys to the person''s own Canva account, which must never leave the server'),
     ('certificates', true, null),
