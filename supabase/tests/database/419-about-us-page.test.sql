@@ -38,9 +38,9 @@ select ok(
 -- 4. "Who can join?" is open sign-up: no invitation and no waiting list (SIGNUP-2, FAQ-LEGAL-1).
 select ok(
   strpos((public.landing_page('about')->'content')::text,
-    'Anyone 18 or over, from any country, without an invitation.') > 0
+    'Anyone old enough for the country they live in, without an invitation.') > 0
   and (public.landing_page('about')->'content')::text !~* '(waiting list|lista de așteptare)',
-  'the About us page says anyone 18 or over can join, with no waiting list');
+  'the About us page says anyone old enough for their country can join, with no waiting list (OFFER-1)');
 
 -- 5. The live version passes the editor's publish checks, so staff can change and publish it.
 reset role;

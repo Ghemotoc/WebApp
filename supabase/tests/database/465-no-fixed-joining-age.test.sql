@@ -24,7 +24,7 @@ select is(
 select is(
   (select live.content ->> 'answer' from public.website_content('question', 'RO', 'ro') as live
    where live.entry_key = 'who-can-join' and live.language_code = 'ro'),
-  'Oricine are cel puțin 18 ani, din orice țară, fără invitație. Cei sub 18 ani se vor putea înscrie când verificarea vârstei e gata. Vârsta minimă depinde de țara în care locuiești, iar membrii mai tineri pot avea nevoie de acordul unui părinte sau tutore.',
+  'Oricine are vârsta potrivită pentru țara în care locuiește, fără invitație. Vârsta minimă depinde de țară („Vârste pe țări”, în Termeni), iar sub vârsta de acord din țara ta trebuie să fie de acord întâi un părinte sau tutore. Înscrierea din Regatul Unit, Australia și Brazilia se deschide când verificarea vârstei e gata acolo.',
   '"Cine se poate înscrie?" says the minimum age depends on the country');
 
 -- 3. The help page about downloading data starts without "from 13".
