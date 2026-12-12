@@ -149,12 +149,14 @@ export function PlanTableBlock({ block, language }: PlanTableBlockProps) {
       <h2 id={headingId} className="m-0 type-h2 text-ink-heading">
         {wordsOf(block, language, 'heading')}
       </h2>
-      {/* Step 2: the table, in a region a keyboard can scroll on a phone (kit .pltablewrap). */}
+      {/* Step 2: the table, in a region a keyboard can scroll on a phone (kit .pltablewrap).
+          "relative" makes the region the box its sr-only words are placed in, so those
+          absolutely placed words scroll inside it instead of widening the page at 390 px. */}
       <div
         role="region"
         aria-labelledby={headingId}
         tabIndex={0}
-        className="overflow-x-auto rounded-card border border-border"
+        className="relative overflow-x-auto rounded-card border border-border"
       >
         <table className="w-full min-w-[640px] table-fixed border-separate border-spacing-0">
           <colgroup>
