@@ -1,6 +1,6 @@
 # Privacy notice
 
-**Version 1.0, 10 December 2026. A lawyer reviews it before launch.**
+**Version 1.1, 12 December 2026. A lawyer reviews it before launch.**
 
 > This is a first draft for a Romanian lawyer (avocat) to review before launch. It is not final and it is not legal advice.
 
@@ -132,6 +132,8 @@ Deleting accounts nobody uses. We also keep the last day you logged in or used t
 
 Suggestions from reading. When you finish a story, it can count, as a total with no names, towards "Stories like this": stories that 5 or more of the same readers finished. Discover then shows "Because you read" from the stories you finished. It is on for adults and off for anyone under 18, and you can turn it off or on in Settings › Privacy. Legal basis: our legitimate interest, and your choice for members under 18.
 
+Writing right now. If you’re 18 or over and your profile is open to everyone, your avatar can appear in the “writing right now” row on the home page while you’ve saved a chapter draft in the last 15 minutes. Each face links to your profile. It never shows what you’re writing, and the number beside the row is a total. It is on for adults, never shown for anyone under 18, and you can turn it off at any time in Settings › Privacy (“Show me in Writing right now”). People you’ve blocked never see you there. We store nothing new for it apart from that choice. Legal basis: our legitimate interest in showing that real people write here, and you can object by turning it off.
+
 Where we rely on legitimate interest, you can object, as explained in “Your rights”.
 
 Withdrawing consent. Where we rely on your consent (only for optional extras), you can withdraw it at any time by writing to [privacy email] or through Contact us. Withdrawing doesn’t make what we did before unlawful. To stop us using your data to run your account, delete your account.
@@ -158,7 +160,7 @@ What we never do. We don’t sell your data. We don’t use it to choose ads, fo
 
 **Full text**
 
-Other people on ghemotoc. What you publish is shown under your pen name or username to the readers your settings and ratings allow. The people you message see your messages. Space and class members see what you post in that space, and your teacher sees what you share with the class. Writers see their readers only as totals; below five readers they see “fewer than 5”. Nobody else sees your email address, your age, your date of birth or your age check result.
+Other people on ghemotoc. What you publish is shown under your pen name or username to the readers your settings and ratings allow. The people you message see your messages. Space and class members see what you post in that space, and your teacher sees what you share with the class. If you’re an adult and haven’t turned it off, visitors can see that you’re writing right now (section 3), never what you write. Writers see their readers only as totals; below five readers they see “fewer than 5”. Nobody else sees your email address, your age, your date of birth or your age check result.
 
 Our staff. Only staff who need it for their job, and each look is logged. They read private messages only when the messages are part of a report or the law requires it. During an age check by a person, the staff member handling it sees your date of birth and any proof of age you send. Nobody else on our team does, and each look is logged.
 

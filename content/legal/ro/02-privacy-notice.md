@@ -1,6 +1,6 @@
 # Notă de confidențialitate
 
-**Versiunea 1.0, 10 decembrie 2026. Un avocat o verifică înainte de lansare.**
+**Versiunea 1.1, 12 decembrie 2026. Un avocat o verifică înainte de lansare.**
 
 ## Pe scurt
 
@@ -130,6 +130,8 @@ Numărarea a ce funcționează. Numărăm citirile, capitolele terminate, înscr
 
 Sugestii din lectură. Când termini o poveste, ea poate conta, ca total fără nume, pentru „Povești asemănătoare”: povești pe care le-au terminat 5 sau mai mulți dintre aceiași cititori. Descoperă îți arată apoi „Pentru că ai citit” din poveștile pe care le-ai terminat. Este pornită pentru adulți și oprită pentru cei sub 18 ani, iar o poți opri sau porni din Setări › Confidențialitate. Temei legal: interesul nostru legitim și alegerea ta pentru membrii sub 18 ani.
 
+Scriu acum. Dacă ai 18 ani sau mai mult și profilul tău e deschis tuturor, avatarul tău poate apărea în rândul „scriu acum” de pe prima pagină cât timp ai salvat o ciornă de capitol în ultimele 15 minute. Fiecare față duce la profilul tău. Nu arată niciodată ce scrii, iar numărul de lângă rând e un total. E pornit pentru adulți, nu apare niciodată pentru cei sub 18 ani și îl poți opri oricând din Setări › Confidențialitate („Arată-mă în Scriu acum”). Oamenii pe care i-ai blocat nu te văd niciodată acolo. Nu păstrăm nimic nou pentru asta, în afară de această alegere. Temei legal: interesul nostru legitim de a arăta că aici scriu oameni reali, și te poți opune oprindu-l.
+
 Acolo unde ne bazăm pe interesul legitim, te poți opune, cum explicăm în „Drepturile tale”.
 
 Retragerea acordului. Acolo unde ne bazăm pe acordul tău (doar pentru extra opționale), îl poți retrage oricând scriind la [emailul pentru confidențialitate] sau prin Contactează-ne. Retragerea nu face ilegal ce am făcut înainte. Ca să nu-ți mai folosim datele pentru administrarea contului, șterge-ți contul.
@@ -156,7 +158,7 @@ Ce nu facem niciodată. Nu îți vindem datele. Nu le folosim ca să alegem recl
 
 **Text complet**
 
-Alți oameni de pe ghemotoc. Ce publici apare sub pseudonimul sau numele tău de utilizator pentru cititorii pe care îi permit setările și clasificările tale. Oamenii cărora le trimiți mesaje îți văd mesajele. Membrii spațiilor și ai claselor văd ce postezi în acel spațiu, iar profesorul tău vede ce împarți cu clasa. Scriitorii își văd cititorii doar ca totaluri; sub cinci cititori văd „mai puțin de 5”. Nimeni altcineva nu îți vede adresa de email, vârsta, data nașterii sau rezultatul verificării vârstei.
+Alți oameni de pe ghemotoc. Ce publici apare sub pseudonimul sau numele tău de utilizator pentru cititorii pe care îi permit setările și clasificările tale. Oamenii cărora le trimiți mesaje îți văd mesajele. Membrii spațiilor și ai claselor văd ce postezi în acel spațiu, iar profesorul tău vede ce împarți cu clasa. Dacă ești adult și nu ai oprit opțiunea, vizitatorii pot vedea că scrii acum (secțiunea 3), niciodată ce scrii. Scriitorii își văd cititorii doar ca totaluri; sub cinci cititori văd „mai puțin de 5”. Nimeni altcineva nu îți vede adresa de email, vârsta, data nașterii sau rezultatul verificării vârstei.
 
 Echipa noastră. Doar cei din echipă care au nevoie pentru munca lor, iar fiecare consultare este înregistrată. Citesc mesajele private doar când mesajele fac parte dintr-o raportare sau când legea o cere. În timpul unei verificări a vârstei făcute de un om, persoana din echipă care se ocupă de ea îți vede data nașterii și dovada vârstei pe care o trimiți. Nimeni altcineva din echipă nu o vede, iar fiecare consultare este înregistrată.
 
