@@ -90,7 +90,7 @@ test.describe('country from the connection (S1-E2-10)', () => {
     try {
       await openSignUpFrom(page, 'RO');
       await fillSignUp(page, address, '1990-03-14');
-      await page.getByRole('button', { name: 'Create account' }).click();
+      await page.getByRole('button', { name: 'Join free' }).click();
       await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();
       expect(
         runSql(
@@ -118,7 +118,7 @@ test.describe('country from the connection (S1-E2-10)', () => {
     try {
       await openSignUpFrom(page, 'GB');
       await fillSignUp(page, address, '1990-03-14');
-      await page.getByRole('button', { name: 'Create account' }).click();
+      await page.getByRole('button', { name: 'Join free' }).click();
       await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();
       expect(
         runSql(
@@ -139,7 +139,7 @@ test.describe('country from the connection (S1-E2-10)', () => {
     try {
       for (const country of ['GB', 'XX']) {
         await openSignUpFrom(page, country, '/sign-up');
-        await expect(page.getByRole('button', { name: 'Create account' })).toBeVisible();
+        await expect(page.getByRole('button', { name: 'Join free' })).toBeVisible();
         await expect(page).toHaveURL(/\/sign-up$/);
       }
     } finally {
@@ -161,7 +161,7 @@ test.describe('country from the connection (S1-E2-10)', () => {
     try {
       await openSignUpFrom(page, 'AU', '/sign-up');
       await fillSignUp(page, address, bornYearsAgo(14));
-      await page.getByRole('button', { name: 'Create account' }).click();
+      await page.getByRole('button', { name: 'Join free' }).click();
       await expect(page.getByText(/isn’t open to under-16s in Australia yet/)).toBeVisible();
       expect(runSql(`select count(*) from auth.users where email = '${address}'`)).toBe('0');
     } finally {

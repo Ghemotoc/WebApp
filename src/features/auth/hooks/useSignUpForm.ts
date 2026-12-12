@@ -2,7 +2,7 @@
  * useSignUpForm: the sign-up form's answers, its checks and sending it (stories S1-E2-01, S1-E2-02).
  *
  * Who calls it: SignUpForm (src/features/auth/components/).
- * What it calls, in order, when the person presses "Create account":
+ * What it calls, in order, when the person presses "Join free":
  * 1. the form rules (src/schemas/signUp.ts): every field at once, so all problems show together;
  * 2. the leaked-password check (lib/passwordLeak.ts), for a password sign-up;
  * 3. api/signUp.ts → Supabase Auth → the sign-up trigger, which checks everything again.

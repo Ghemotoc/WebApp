@@ -228,7 +228,7 @@ describe('the sign-up form', () => {
     fillForm();
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: '123456789' } });
     fireEvent.change(screen.getByLabelText('Confirm password'), { target: { value: '123456789' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
     expect(await screen.findByText('Use at least 10 characters.')).toBeInTheDocument();
     expect(signUp).not.toHaveBeenCalled();
   });
@@ -237,7 +237,7 @@ describe('the sign-up form', () => {
     vi.mocked(checkPasswordLeak).mockResolvedValue('leaked');
     openSignUp('/join/GOOD');
     fillForm();
-    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
     expect(
       await screen.findByText(/on a list of leaked passwords, so someone could guess it/),
     ).toBeInTheDocument();
@@ -247,7 +247,7 @@ describe('the sign-up form', () => {
   it('sends the invite, the date of birth, the legal versions shown and the language, then says to check the email', async () => {
     openSignUp('/join/GOOD');
     fillForm();
-    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
     await waitFor(() => expect(signUp).toHaveBeenCalled());
     expect(vi.mocked(signUp).mock.calls[0]?.[2]).toEqual({
       inviteCode: 'GOOD',
@@ -274,7 +274,7 @@ describe('the sign-up form', () => {
   it('sends the chosen username with the account (S1-E2-04)', async () => {
     openSignUp('/join/GOOD');
     fillForm();
-    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
     await waitFor(() => expect(signUp).toHaveBeenCalled());
     expect(vi.mocked(signUp).mock.calls[0]?.[1]).toMatchObject({ handle: 'new.writer' });
   });
@@ -283,7 +283,7 @@ describe('the sign-up form', () => {
     vi.mocked(checkHandle).mockResolvedValue('taken');
     openSignUp('/join/GOOD');
     fillForm();
-    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
     expect(await screen.findAllByText(/Someone already has this username/)).not.toHaveLength(0);
     expect(signUp).not.toHaveBeenCalled();
   });
@@ -338,7 +338,7 @@ describe('the date of birth (DOB-1)', () => {
     openSignUp('/join/GOOD');
     fillForm();
     typeBirthDate('14', '', '1990');
-    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
     expect(
       await screen.findByText('Fill in the day, the month and the year of birth.'),
     ).toBeInTheDocument();
@@ -350,7 +350,7 @@ describe('the date of birth (DOB-1)', () => {
     openSignUp('/join/GOOD');
     fillForm();
     typeBirthDate('30', '2', '1990');
-    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
     expect(
       await screen.findByText(/This date doesn’t exist or is in the future/),
     ).toBeInTheDocument();
@@ -364,7 +364,7 @@ describe('the date of birth (DOB-1)', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(
       'Sorry, you can’t create an account right now.',
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
     expect(
       await screen.findByText(
         'We don’t keep anything you typed. You can try again once you turn 13.',
@@ -378,7 +378,7 @@ describe('the date of birth (DOB-1)', () => {
     openSignUp('/join/GOOD');
     fillForm();
     bornYearsAgo(17);
-    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
     expect(await screen.findByText(/Right now .* is for adults only/)).toBeInTheDocument();
     expect(signUp).not.toHaveBeenCalled();
   });
@@ -401,7 +401,7 @@ describe('the date of birth (DOB-1)', () => {
     openSignUp('/join/GOOD');
     await connectionCountryKnown();
     fillForm();
-    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
     expect(
       await screen.findByRole('heading', { name: 'Joining from the UK opens soon' }),
     ).toBeInTheDocument();
@@ -434,7 +434,7 @@ describe('the country, from the connection only (AUD-2)', () => {
     await connectionCountryKnown();
     fillForm();
     bornYearsAgo(15);
-    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
     expect(await screen.findByText(/isn’t open to under-16s in Australia yet/)).toBeInTheDocument();
     expect(signUp).not.toHaveBeenCalled();
   });
@@ -484,7 +484,7 @@ describe('SignUpPage with the waiting list (WAITLIST-1)', () => {
     waitlistFlags();
     openSignUp('/sign-up');
     fillWaitlistForm();
-    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
     expect(await screen.findByText('Choose write, read or both.')).toBeInTheDocument();
     expect(signUp).not.toHaveBeenCalled();
   });
@@ -495,7 +495,7 @@ describe('SignUpPage with the waiting list (WAITLIST-1)', () => {
     fillWaitlistForm();
     fireEvent.click(screen.getByRole('radio', { name: 'Write' }));
     fireEvent.click(screen.getByRole('checkbox', { name: /occasional news/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
     await waitFor(() => expect(signUp).toHaveBeenCalled());
     expect(vi.mocked(signUp).mock.calls[0]?.[1]).toMatchObject({
       waitlistInterest: 'write',

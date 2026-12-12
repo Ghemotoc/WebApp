@@ -121,10 +121,10 @@ test.describe('the waiting list (WAITLIST-1)', () => {
     await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
     await page.goto('/sign-up');
     await expect(page.getByRole('heading', { name: 'Join the waiting list' })).toBeVisible();
-    await page.getByRole('button', { name: 'Create account' }).click();
+    await page.getByRole('button', { name: 'Join free' }).click();
     await expect(page.getByText('Choose write, read or both.')).toBeVisible();
     await fillWaitlistSignUp(page, email, handle);
-    await page.getByRole('button', { name: 'Create account' }).click();
+    await page.getByRole('button', { name: 'Join free' }).click();
     await expect(page.getByRole('heading', { name: 'You’re on the list' })).toBeVisible();
 
     // Step 2: the confirmation email is the waiting list's, and confirming leaves them waiting.

@@ -135,7 +135,7 @@ function WriterStoryRows({ profile, choice }: WriterStoryRowsProps) {
             key={story.slug}
             story={story}
             cover={covers[index] ?? resolveCoverChoice(story)}
-            // As on the profile: a visitor has one "Get in to follow" beside the name already.
+            // As on the profile: a visitor has one "Log in to follow" beside the name already.
             showsFollow={userId !== null && !profile.isMe}
           />
         ))}

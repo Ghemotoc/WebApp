@@ -128,7 +128,7 @@ test.describe('possible returning users (ADMIN-2f2)', () => {
     await page.addInitScript((key) => localStorage.setItem(key, 'en'), LANGUAGE_STORAGE_KEY);
     await page.goto(`/join/${workingInvite}`);
     await fillSignUp(page, address);
-    await page.getByRole('button', { name: 'Create account' }).click();
+    await page.getByRole('button', { name: 'Join free' }).click();
     await expect(page.getByRole('status').getByText(/We sent a link to/)).toBeVisible();
 
     // Step 2: never a block; only the scrambled values are kept, never the address.

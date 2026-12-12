@@ -159,7 +159,7 @@ test.describe('ways to log in', () => {
     await expect(page.getByRole('button', { name: 'Log in', exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: /Continue with|Use a passkey/ })).toHaveCount(0);
     await page.goto(`/join/${workingInvite}`);
-    await expect(page.getByRole('button', { name: 'Create account' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Join free' })).toBeVisible();
     await expect(page.getByRole('button', { name: /Continue with/ })).toHaveCount(0);
 
     const { session } = await signInPersona('adult_writer');

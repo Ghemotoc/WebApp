@@ -7,7 +7,7 @@
  * A toggle button: aria-pressed says whether the reader follows, and "Following" carries a tick
  * so the state never rests on colour alone (DoD pills and chips). It is always the quiet button;
  * pressed, it shows the filled look (CALM-1b, canvas v38). Its accessible name names what
- * is followed ("Follow Ana Pop": the visible words, then the name for screen readers). Signed out, it is a "Get in to follow" link instead. A
+ * is followed ("Follow Ana Pop": the visible words, then the name for screen readers). Signed out, it is a "Log in to follow" link instead. A
  * read-only account (for example under 18 during the invited test) is told why it can't follow.
  * Nothing shows while the target can't be seen (a block, a hidden story).
  * Unfollowing happens at once and offers "Undo" for 8 seconds in the shared undo note instead of
