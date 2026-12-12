@@ -6,7 +6,7 @@
  *
  * LEGAL (12 Dec 2026, 07:10 UTC): Discord stays switched OFF until the Privacy notice 1.2 names
  * it. 1.2 merged first (migration …101100) and already added social_login_discord, switched on,
- * so this file (numbered 101103, above it) leaves that row as it is. It uses Supabase's plain redirect only (no SDK, pixel or script)
+ * so this file (numbered 101108, above it) leaves that row as it is. It uses Supabase's plain redirect only (no SDK, pixel or script)
  * and the least Discord gives (identify + email). Email codes need no new Privacy line, so they go
  * live now. Robert finished the Discord app and Supabase's Discord provider at 07:17 UTC.
  *
