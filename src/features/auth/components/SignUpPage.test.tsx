@@ -116,11 +116,7 @@ function fillForm() {
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'new.writer@example.com' } });
   fireEvent.change(screen.getByLabelText('Username'), { target: { value: 'new.writer' } });
   fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'a long passphrase' } });
-  fireEvent.change(screen.getByLabelText('Confirm password'), {
-    target: { value: 'a long passphrase' },
-  });
   typeBirthDate('14', '3', '1990');
-  fireEvent.click(screen.getByRole('checkbox'));
 }
 
 /**
@@ -194,16 +190,18 @@ describe('SignUpPage while the test is invite only', () => {
     expect(screen.getByLabelText('Email')).toBeInTheDocument();
     expect(screen.getByLabelText('Username')).toBeInTheDocument();
     expect(screen.getByLabelText('Password')).toBeInTheDocument();
-    expect(screen.getByLabelText('Confirm password')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Confirm password')).not.toBeInTheDocument();
     expect(screen.getByRole('group', { name: /Date of birth/ })).toBeInTheDocument();
-    expect(screen.getByRole('checkbox')).not.toBeChecked();
+    // No tick-box: the Terms line sits above "Join free" (LEGAL, 12 Dec 2026).
+    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+    expect(screen.getByText(/By joining you agree to the/)).toBeInTheDocument();
     expect(screen.queryByLabelText(/pen name/i)).not.toBeInTheDocument();
   });
 
   it('shows the join band beside the form, with no steps and no age check step', () => {
     inviteAnswer('valid');
     openSignUp('/join/GOOD');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Say hi.');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Read more.');
     expect(screen.queryByText('Age check')).not.toBeInTheDocument();
     expect(screen.queryByText('Profile')).not.toBeInTheDocument();
   });
@@ -212,22 +210,10 @@ describe('SignUpPage while the test is invite only', () => {
 describe('the sign-up form', () => {
   beforeEach(() => inviteAnswer('valid'));
 
-  it('says whether the two passwords match before the person continues', () => {
-    openSignUp('/join/GOOD');
-    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'a long passphrase' } });
-    fireEvent.change(screen.getByLabelText('Confirm password'), { target: { value: 'a long' } });
-    expect(screen.getByText('The passwords don’t match yet.')).toBeInTheDocument();
-    fireEvent.change(screen.getByLabelText('Confirm password'), {
-      target: { value: 'a long passphrase' },
-    });
-    expect(screen.getByText('The passwords match.')).toBeInTheDocument();
-  });
-
   it('refuses a 9-character password with a plain message', async () => {
     openSignUp('/join/GOOD');
     fillForm();
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: '123456789' } });
-    fireEvent.change(screen.getByLabelText('Confirm password'), { target: { value: '123456789' } });
     fireEvent.click(screen.getByRole('button', { name: 'Join free' }));
     expect(await screen.findByText('Use at least 10 characters.')).toBeInTheDocument();
     expect(signUp).not.toHaveBeenCalled();
@@ -288,11 +274,11 @@ describe('the sign-up form', () => {
     expect(signUp).not.toHaveBeenCalled();
   });
 
-  it('offers an emailed log-in link instead of a password', () => {
+  it('has no emailed-link choice: Email me a link and Email me a code live on Log in (board H01d)', () => {
     openSignUp('/join/GOOD');
-    fireEvent.click(screen.getByRole('button', { name: 'Email me a log-in link instead' }));
-    expect(screen.queryByLabelText('Password')).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Use a password instead' })).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Email me a log-in link instead' }),
+    ).not.toBeInTheDocument();
   });
 
   it('links to the Terms and the Privacy notice in a new tab', () => {
@@ -450,18 +436,14 @@ describe('SignUpPage with the waiting list (WAITLIST-1)', () => {
     });
   }
 
-  /** Fills the form as fillForm() does, ticking the terms box by its name (two boxes now). */
+  /** Fills the form as fillForm() does (the news box stays its own choice). */
   function fillWaitlistForm() {
     fireEvent.change(screen.getByLabelText('Email'), {
       target: { value: 'new.writer@example.com' },
     });
     fireEvent.change(screen.getByLabelText('Username'), { target: { value: 'new.writer' } });
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'a long passphrase' } });
-    fireEvent.change(screen.getByLabelText('Confirm password'), {
-      target: { value: 'a long passphrase' },
-    });
     typeBirthDate('14', '3', '1990');
-    fireEvent.click(screen.getByRole('checkbox', { name: /I agree to the/ }));
   }
 
   it('shows the form without a code, headed "Join the waiting list"', () => {

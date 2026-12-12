@@ -52,9 +52,7 @@ async function signUpWith(page: Page, link: string, email: string) {
     .getByRole('textbox', { name: 'Username' })
     .fill(email.replace(/@.*/, '').replace(/[^a-z0-9]+/g, '.'));
   await page.getByLabel('Password', { exact: true }).fill('a long enough passphrase');
-  await page.getByLabel('Confirm password').fill('a long enough passphrase');
   await fillBirthDate(page, '1990-03-14');
-  await page.getByRole('checkbox').check();
   await page.getByRole('button', { name: 'Join free' }).click();
   await expect(page.getByRole('status').getByText(/We sent a link/)).toBeVisible();
 }

@@ -62,9 +62,7 @@ async function fillSignUp(page: Page, address: string, password: string) {
   await page.getByLabel('Email', { exact: true }).fill(address);
   await page.getByRole('textbox', { name: 'Username' }).fill(usernameFor(address));
   await page.getByLabel('Password', { exact: true }).fill(password);
-  await page.getByLabel('Confirm password').fill(password);
   await fillBirthDate(page, '1990-03-14');
-  await page.getByRole('checkbox').check();
 }
 
 /** Opens a page in English. */
@@ -117,16 +115,13 @@ test('an invited adult signs up, confirms the email from Mailpit and is confirme
     await openInEnglish(page, `/join/${workingInvite}`);
     await expect(page.getByText('Invitation accepted. Create an account below.')).toBeVisible();
 
-    // A 9-character password and a mismatch are caught before anything is sent.
+    // A 9-character password is caught before anything is sent.
     await fillSignUp(page, address, '123456789');
-    await page.getByLabel('Confirm password').fill('12345678');
-    await expect(page.getByText('The passwords don’t match yet.')).toBeVisible();
     await page.getByRole('button', { name: 'Join free' }).click();
     await expect(page.getByText('Use at least 10 characters.')).toBeVisible();
 
-    // A good password, pasted into both fields (pasting is allowed).
+    // A good password (one field since board H01d; pasting is allowed).
     await fillSignUp(page, address, 'a long and private passphrase');
-    await expect(page.getByText('The passwords match.')).toBeVisible();
     await page.getByRole('button', { name: 'Join free' }).click();
     await expect(
       page.getByRole('status').getByText(new RegExp(`We sent a link to ${address}`)),

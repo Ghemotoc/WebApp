@@ -61,9 +61,7 @@ async function fillSignUp(page: Page, address: string) {
     .getByRole('textbox', { name: 'Username' })
     .fill(address.replace(/@.*/, '').replace(/[^a-z0-9]+/g, '.'));
   await page.getByLabel('Password', { exact: true }).fill('a long and private passphrase');
-  await page.getByLabel('Confirm password').fill('a long and private passphrase');
   await fillBirthDate(page, '1990-03-14');
-  await page.getByRole('checkbox').check();
 }
 
 /** Opens an address in English as the moderator. */
