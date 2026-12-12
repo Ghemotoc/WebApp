@@ -4535,3 +4535,23 @@
 {"id": "tr-fr-les-plaintes-d-une-amoureuse", "author": "William Shakespeare", "title": "Les Plaintes d’une amoureuse", "genres": ["narrative_poetry"], "tags": ["love", "betrayal", "youth", "17th century"]}
 {"id": "tr-ro-visul-unei-nopti-de-vara", "author": "William Shakespeare", "title": "Visul unei nopți de vară", "genres": ["plays", "romantic_comedy"], "tags": ["love", "magic", "humour", "16th century"]}
 {"id": "tr-ro-tragedia-lui-othello", "author": "William Shakespeare", "title": "Tragedia lui Othello", "genres": ["plays"], "tags": ["jealousy", "betrayal", "love", "17th century"]}
+{"id": "classic-01-capra-cu-trei-iezi", "author": "Ion Creangă", "title": "Capra cu trei iezi", "genres": ["fairy_tales", "childrens_fiction"], "tags": ["family", "animals", "childhood", "folk tradition", "19th century"]}
+{"id": "classic-02-punguta-cu-doi-bani", "author": "Ion Creangă", "title": "Punguța cu doi bani", "genres": ["fairy_tales", "childrens_fiction"], "tags": ["animals", "injustice", "humour", "folk tradition", "19th century"]}
+{"id": "classic-03-ursul-pacalit-de-vulpe", "author": "Ion Creangă", "title": "Ursul păcălit de vulpe", "genres": ["fairy_tales", "childrens_fiction"], "tags": ["animals", "humour", "folk tradition", "19th century"]}
+{"id": "classic-04-fata-babei-si-fata-mosneagului", "author": "Ion Creangă", "title": "Fata babei și fata moșneagului", "genres": ["fairy_tales"], "tags": ["family", "morality", "magic", "folk tradition", "19th century"]}
+{"id": "classic-05-danila-prepeleac", "author": "Ion Creangă", "title": "Dănilă Prepeleac", "genres": ["fairy_tales"], "tags": ["humour", "the supernatural", "rural life", "folk tradition", "19th century"]}
+{"id": "classic-06-luceafarul", "author": "Mihai Eminescu", "title": "Luceafărul", "genres": ["narrative_poetry", "love_poetry"], "tags": ["love", "myth", "loneliness", "19th century"]}
+{"id": "classic-07-floare-albastra", "author": "Mihai Eminescu", "title": "Floare albastră", "genres": ["love_poetry"], "tags": ["love", "nature", "memory", "19th century"]}
+{"id": "classic-08-sara-pe-deal", "author": "Mihai Eminescu", "title": "Sara pe deal", "genres": ["love_poetry", "nature_poetry"], "tags": ["love", "rural life", "nature", "19th century"]}
+{"id": "classic-09-lacul", "author": "Mihai Eminescu", "title": "Lacul", "genres": ["love_poetry", "nature_poetry"], "tags": ["love", "nature", "dreams", "19th century"]}
+{"id": "classic-10-d-l-goe", "author": "Ion Luca Caragiale", "title": "D-l Goe...", "genres": ["short_stories"], "tags": ["humour", "childhood", "social class", "19th century"]}
+{"id": "classic-11-bubico", "author": "Ion Luca Caragiale", "title": "Bubico", "genres": ["short_stories"], "tags": ["humour", "animals", "social class", "19th century"]}
+{"id": "classic-12-iarna-pe-ulita", "author": "George Coșbuc", "title": "Iarna pe uliță", "genres": ["nature_poetry", "poetry_for_children"], "tags": ["childhood", "seasons", "rural life", "19th century"]}
+{"id": "classic-13-balada-unui-greier-mic", "author": "George Topîrceanu", "title": "Balada unui greier mic", "genres": ["humorous_poetry", "poetry_for_children"], "tags": ["seasons", "animals", "melancholy", "20th century"]}
+{"id": "classic-14-neghinita", "author": "Barbu Ștefănescu Delavrancea", "title": "Neghiniță", "genres": ["fairy_tales", "childrens_fiction"], "tags": ["family", "heroes", "folk tradition", "20th century"]}
+{"id": "classic-15-a-christmas-carol", "author": "Charles Dickens", "title": "A Christmas Carol", "genres": ["ghost_stories"], "tags": ["morality", "poverty", "the supernatural", "wealth", "19th century"]}
+{"id": "classic-16-the-raven", "author": "Edgar Allan Poe", "title": "The Raven", "genres": ["narrative_poetry"], "tags": ["grief", "the supernatural", "melancholy", "19th century"]}
+{"id": "classic-17-the-fall-of-the-house-of-usher", "author": "Edgar Allan Poe", "title": "The Fall of the House of Usher", "genres": ["gothic", "horror"], "tags": ["madness", "family", "the supernatural", "19th century"]}
+{"id": "classic-18-the-yellow-wallpaper", "author": "Charlotte Perkins Gilman", "title": "The Yellow Wallpaper", "genres": ["short_stories"], "tags": ["madness", "women's lives", "marriage", "19th century"]}
+{"id": "classic-20-goblin-market", "author": "Christina Rossetti", "title": "Goblin Market", "genres": ["narrative_poetry"], "tags": ["desire", "family", "the supernatural", "19th century"]}
+{"id": "classic-19-the-rime-of-the-ancient-mariner", "author": "Samuel Taylor Coleridge", "title": "The Rime of the Ancient Mariner", "genres": ["narrative_poetry"], "tags": ["the sea", "guilt", "the supernatural", "18th century"]}
