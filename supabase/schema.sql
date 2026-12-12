@@ -57407,7 +57407,7 @@ $$;
 ALTER FUNCTION "public"."set_my_country"("country_code" "text", "region_code" "text") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."set_my_country"("country_code" "text", "region_code" "text") IS 'A member sets the country (and region) they live in, after checking its age rule; a new consent need starts 14 days'' grace (MARKETS-1).';
+COMMENT ON FUNCTION "public"."set_my_country"("country_code" "text", "region_code" "text") IS 'Retired for members (AUD-2; Robert, 12 Dec 2026): the country comes from the connection at sign-up, and staff correct it on request through admin_set_member_detail().';
 
 
 
@@ -92137,7 +92137,6 @@ GRANT ALL ON FUNCTION "public"."set_my_birthday"("wanted_month" integer) TO "aut
 
 
 REVOKE ALL ON FUNCTION "public"."set_my_country"("country_code" "text", "region_code" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."set_my_country"("country_code" "text", "region_code" "text") TO "authenticated";
 
 
 

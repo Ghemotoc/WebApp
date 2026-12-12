@@ -12,8 +12,6 @@ const answers: SignUpDataAnswers = {
   birthMonth: '3',
   birthYear: '1990',
   handle: 'new.writer',
-  country: 'RO',
-  legalRegion: '',
   waitlistInterest: 'read',
   newsEmails: false,
 };
@@ -40,6 +38,13 @@ describe('signUpData', () => {
     const data = signUpData(answers, contextWith(false, 'GOOD'));
     expect(data).toMatchObject({ birth_date: '1990-03-04' });
     expect(data).not.toHaveProperty('birth_year');
+  });
+
+  it('sends no typed country: the database reads the connection’s signed token (AUD-2)', () => {
+    const data = signUpData(answers, contextWith(false, 'GOOD'));
+    expect(data).not.toHaveProperty('country');
+    expect(data).not.toHaveProperty('legal_region');
+    expect(data).toHaveProperty('signup_context', null);
   });
 
   it('sends nothing about the waiting list while it is off', () => {

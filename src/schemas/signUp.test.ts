@@ -24,10 +24,8 @@ const goodAnswers = {
 };
 
 describe('the sign-up rules', () => {
-  it('asks for the country the person lives in (MARKETS-1)', () => {
-    expect(findSignUpProblems({ ...goodAnswers, country: '' })).toEqual({
-      country: 'signUp.errors.countryMissing',
-    });
+  it('asks nothing about the country: an unknown connection country is fine (AUD-2)', () => {
+    expect(findSignUpProblems({ ...goodAnswers, country: '' })).toEqual({});
   });
 
   it('accepts complete answers', () => {

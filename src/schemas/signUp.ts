@@ -35,9 +35,12 @@ export const signUpSchema = z
     birthDay: z.string(),
     birthMonth: z.string(),
     birthYear: z.string(),
-    // The country the person lives in, which sets the ages that apply (MARKETS-1, S1-E2-20).
-    country: z.string().regex(/^[A-Z]{2}$/, 'signUp.errors.countryMissing'),
-    // A region with its own age law (Quebec, Florida …), or '' for the rest of the country.
+    // The country of the connection, never asked (AUD-2; Robert, 12 Dec 2026, 05:21 UTC): the form
+    // uses it only to refuse early as the database will; '' when the connection's country is
+    // unknown. The database reads the signed token instead, never this value.
+    country: z.string().regex(/^([A-Z]{2})?$/),
+    // A region with its own age law (Quebec, Florida …); always '' until AUD-2b reads it from the
+    // connection.
     legalRegion: z.string(),
     acceptsTerms: z.literal(true, 'signUp.errors.termsNotAccepted'),
     // While the waiting list is on (WAITLIST-1): "write, read or both", '' until answered. The

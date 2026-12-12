@@ -228,14 +228,13 @@ test.describe('onboarding (S1-E2-06)', () => {
     expect(profileValue(accounts.adult, 'onboarded_at is not null')).toBe('t');
   });
 
-  test('a person in Sweden sees their country named and no Romanian counties', async ({
-    browser,
-  }) => {
+  test('a person in Sweden sees no country named and no Romanian counties', async ({ browser }) => {
     // COUNTRY-2 (trial bug, 26 Nov 2026): the county list follows the country on the profile, and
-    // a country with no counties listed shows no county field at all.
+    // a country with no counties listed shows no county field at all. AUD-2 (Robert, 12 Dec 2026):
+    // the country itself is never shown.
     const page = await openAs(browser, accounts.sweden, '/setup');
     await expect(page.getByRole('heading', { name: 'Name and language' })).toBeVisible();
-    await expect(page.getByText(/from your connection: Sweden\./)).toBeVisible();
+    await expect(page.getByText(/Sweden/)).toHaveCount(0);
     await expect(page.getByLabel('County (optional)')).toHaveCount(0);
     await page.close();
   });
