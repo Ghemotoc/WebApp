@@ -81,6 +81,16 @@ describe('the social return page', () => {
     );
   });
 
+  it('says the email already has an account when Supabase hides the reason on a log-in', () => {
+    const address = readSocialReturnAddress({
+      search:
+        '?error=server_error&error_code=unexpected_failure&error_description=Error+creating+identity',
+      hash: '',
+    });
+    expect(messageForError(address)).toBe('alreadyHasAccount');
+    expect(messageForError({ ...plainReturn, errorCode: 'unexpected_failure' })).toBe('failed');
+  });
+
   it('drops kept answers after an error, so they are never used twice', async () => {
     window.sessionStorage.setItem('social-sign-up-answers', '{"handle":"ana"}');
     const { client } = fakeClient({ isSignedIn: true });

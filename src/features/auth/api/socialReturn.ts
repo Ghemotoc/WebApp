@@ -76,6 +76,19 @@ export function readSocialReturnAddress(location: {
 }
 
 /**
+ * True when Supabase Auth could not save the provider identity: its generic answer when a database
+ * trigger (guard_identity_link) refused it.
+ *
+ * @param address - the parts of the address
+ * @returns whether the identity was refused
+ */
+function isIdentityRefused(address: SocialReturnAddress): boolean {
+  const saidCreatingIdentity =
+    address.errorDescription?.toLowerCase().includes('error creating identity') === true;
+  return address.errorCode === 'unexpected_failure' && saidCreatingIdentity;
+}
+
+/**
  * Turns an error from the way back into the message to show (case 1).
  *
  * @param address - the parts of the address
@@ -86,6 +99,10 @@ export function messageForError(address: SocialReturnAddress): SocialReturnMessa
   if (address.errorDescription?.includes('identity_link_not_requested') === true) {
     return 'alreadyHasAccount';
   }
+  // Supabase Auth hides the trigger's text on a log-in (live, 12 Dec 2026): it answers only
+  // unexpected_failure with "Error creating identity". The one trigger that refuses a new identity
+  // is guard_identity_link(), so this too means the email has an account set up already.
+  if (isIdentityRefused(address)) return 'alreadyHasAccount';
   // Connecting a provider account that already belongs to someone else.
   if (address.errorCode === 'identity_already_exists') return 'linkTaken';
   // The person pressed Cancel at the provider.
