@@ -10,7 +10,9 @@
  *   when they leave the page or the tab is hidden. Opening a chapter without scrolling saves
  *   nothing, so a quick look never overwrites a place further on.
  * - The kind of screen (phone, tablet, computer) comes from the window width only.
- * Who calls it: ChapterReaderPage, for a signed-in reader with the text on screen.
+ * - A signed-out visitor's place is kept in this browser instead (placeBeforeSignIn), and saved
+ *   once they sign in, so the story is in their Library (BUGS, Robert, 12 Dec 2026).
+ * Who calls it: ChapterReading, with the text on screen.
  * What it calls: src/features/library/api/library.ts → my_place_in_chapter() and
  *   save_reading_position(), which also puts the story on the "Reading" shelf.
  */
@@ -22,6 +24,8 @@ import { useSession } from '@/features/auth/hooks/useSession';
 import { fetchPlaceInChapter, saveReadingPosition } from '@/features/library/api/library';
 import { libraryQueryKey } from '@/features/library/libraryQueryKey';
 import { deviceKindFor } from '@/features/library/lib/deviceKind';
+
+import { keepPlaceBeforeSignIn } from '../lib/placeBeforeSignIn';
 
 /** How long scrolling has to stop before the place is saved. */
 const saveDelayMilliseconds = 3000;
@@ -45,7 +49,7 @@ export function isPlaceWorthOffering(percent: number): boolean {
  * @param storySlug - the story's address
  * @param chapterCode - the chapter's code
  * @param progress - how far through the text the reader is now, 0 to 100 (useReadingProgress)
- * @param isShowingText - true once a signed-in reader has the whole text on screen
+ * @param isShowingText - true once the reader has the whole text on screen
  * @returns savedPercent: the place to offer (null when there is none worth offering); placePercent:
  *   the saved place whatever it is (null when there is none), for going straight back (IDEAS-1 a)
  */
@@ -57,6 +61,8 @@ export function useSavedPlace(
 ) {
   const { userId, isKnown } = useSession();
   const canSave = isShowingText && isKnown && userId !== null;
+  // A signed-out visitor reading: their place waits in this browser for the sign-in.
+  const keepsForSignIn = isShowingText && isKnown && userId === null;
   // Step 1: the place saved before this visit, read once.
   const place = useQuery({
     queryKey: [libraryQueryKey, 'place', storySlug, chapterCode, userId],
@@ -76,21 +82,23 @@ export function useSavedPlace(
   // Step 3: the save itself. A failed save only loses a place, so it goes to the console for
   // developers and the reader is not interrupted.
   const save = useCallback(() => {
-    if (!canSave || !hasMoved.current) return;
+    if (!hasMoved.current) return;
+    const placeNow = {
+      storySlug,
+      chapterCode,
+      percent: latestProgress.current,
+      deviceKind: deviceKindFor(window.innerWidth),
+    };
+    if (keepsForSignIn) keepPlaceBeforeSignIn(placeNow);
+    if (!canSave) return;
     void (async () => {
       try {
-        const client = await requireClient();
-        await saveReadingPosition(client, {
-          storySlug,
-          chapterCode,
-          percent: latestProgress.current,
-          deviceKind: deviceKindFor(window.innerWidth),
-        });
+        await saveReadingPosition(await requireClient(), placeNow);
       } catch (error) {
         console.warn('The reading place was not saved.', error);
       }
     })();
-  }, [canSave, storySlug, chapterCode]);
+  }, [canSave, keepsForSignIn, storySlug, chapterCode]);
   useSaveTriggers(save, progress);
   const savedPercent = place.data?.percent ?? null;
   return {

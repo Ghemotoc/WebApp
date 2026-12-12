@@ -311,9 +311,6 @@
     }
   },
   "teacherBadge": {
-    "heading": "Ești profesor?",
-    "stepLine": "Pasul {{step}} din {{total}} · pentru adulți (18+) · opțional",
-    "intro": "Cu o insignă de Profesor poți crea spații private de clasă pentru elevii tăi. Un spațiu de clasă îl văd doar tu și elevii care au codul tău de invitație. Poți sări peste acest pas și îl poți face mai târziu.",
     "wayLegend": "Cum vrei să arăți că predai?",
     "ways": {
       "school_email": {
@@ -361,8 +358,6 @@
       "too_big": "Fișierul are peste 10 MB. Alege unul mai mic.",
       "no_file": "Alege mai întâi un fișier."
     },
-    "skip": "Nu ești profesor? Sari peste",
-    "goToDiscover": "Mergi la Citește",
     "settings": {
       "heading": "Insigna de Profesor",
       "intro": "Cu o insignă de Profesor poți crea spații private de clasă pentru elevii tăi. Pe profilul tău apare „Profesor”.",

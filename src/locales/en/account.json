@@ -311,9 +311,6 @@
     }
   },
   "teacherBadge": {
-    "heading": "Are you a teacher?",
-    "stepLine": "Step {{step}} of {{total}} · for adults (18+) · optional",
-    "intro": "Get a Teacher badge and you can create private class spaces for your students. Only you and students with your invite code can see a class space. You can skip this and do it later.",
     "wayLegend": "How do you want to show you teach?",
     "ways": {
       "school_email": {
@@ -361,8 +358,6 @@
       "too_big": "This file is bigger than 10 MB. Choose a smaller one.",
       "no_file": "Choose a file first."
     },
-    "skip": "Not a teacher? Skip this",
-    "goToDiscover": "Go to Read",
     "settings": {
       "heading": "Teacher badge",
       "intro": "With a Teacher badge you can create private class spaces for your students. It shows as “Teacher” on your profile.",

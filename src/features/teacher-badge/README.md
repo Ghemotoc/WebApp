@@ -4,7 +4,7 @@ The person's side of the Teacher badge (story S1-E2-11; board Onboarding 2.5, st
 
 - `api/teacherBadge.ts`: `my_teacher_check()`, the school email link (`POST /api/teacher-check/link`, `server/teacher-check.ts`, which emails the link and keeps only the domain), `confirm_teacher_email(token)` and the proof (prepared without location data, uploaded to the private `teacher-proofs` bucket under a random name, then `submit_teacher_proof()`).
 - `hooks/useMyTeacherCheck.ts`: the badge and both ways; `hooks/useTeacherEmailConfirm.ts`: opening the link, once per token.
-- `components/TeacherStep.tsx`: onboarding step 3 ("Are you a teacher?"), with "Not a teacher? Skip this" and "Go to Discover".
+- Setup no longer asks "Are you a teacher?" (BUGS, Robert, 12 Dec 2026; the onboarding step 3 for adults, `TeacherStep`, is gone): the badge is asked for only in Settings › Teacher badge.
 - `components/TeacherBadgeSection.tsx`: Settings › Teacher badge (`#teacher-badge`, where the notifications link).
 - `components/TeacherBadgePanel.tsx`: what both show: `TeacherBadgeStatus` (the badge, a waiting request, a reason), then `TeacherBadgeForm` (`WayPicker`, `SchoolEmailWay` or `ProofWay`) and `SentNote`.
 - `components/TeacherConfirmPage.tsx` (`/teacher-check/confirm#<token>`): the emailed link, signed in or not: the lilac joining band (board H15, NEWLOOK-11) with a card whose heading names the outcome, with `TeacherConfirmSteps` ("What happens next") while a moderator still has to check (G8e).

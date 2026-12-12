@@ -5,8 +5,10 @@
  * Who shows it: OnboardingPage, while setup is due. What it shows:
  * - step 1, NameStep (username if missing, language, county);
  * - step 2, LikesStep (what they like to read and write, topics);
- * - step 3, SafetyStep for the 13-to-15 and 16-to-17 age groups (criterion 3), or TeacherStep,
- *   "Are you a teacher?", for adults (S1-E2-11; optional, and skipping it stores nothing).
+ * - step 3, SafetyStep, only for the 13-to-15 and 16-to-17 age groups (criterion 3).
+ * Adults get two steps. Setup never asks whether someone is a teacher (BUGS, Robert, 12 Dec 2026:
+ * "You should not ask that"; it replaces S1-E2-11's optional step 3 for adults): a teacher asks
+ * for the Teacher badge in Settings › Teacher badge.
  * Finishing calls finish_onboarding() and goes to Discover. When the step changes, focus moves
  * to the new step's heading, so a keyboard or screen reader user starts at its top (WCAG 2.4.3).
  */
@@ -14,7 +16,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
-import { TeacherStep } from '@/features/teacher-badge/components/TeacherStep';
 import { takePathAfterSignUp } from '@/features/auth/lib/pathAfterSignUp';
 
 import type { MyOnboarding } from '../api/onboarding';
@@ -27,24 +28,23 @@ import { StepHeader } from './StepHeader';
 import { errorShownByHook } from '@/lib/errorShownByHook';
 
 /** Which step 3 the person gets, by age group, or none. */
-type StepThree = 'safety' | 'teacher' | null;
+type StepThree = 'safety' | null;
 
 /** The heading key of steps 1 and 2, then of each kind of step 3. */
 const stepHeadingKeys = ['onboarding.name.heading', 'onboarding.likes.heading'];
 const stepThreeHeadingKeys = {
   safety: 'onboarding.safety.heading',
-  teacher: 'teacherBadge.heading',
 };
 
 /**
- * Which step 3 the person gets: the safety step for under-18s (S1-E2-06 criterion 3), the
- * Teacher badge step for adults (S1-E2-11 criterion 1), none while the age group is unknown.
+ * Which step 3 the person gets: the safety step for under-18s (S1-E2-06 criterion 3), and none
+ * for adults or while the age group is unknown (no teacher question, BUGS, 12 Dec 2026).
  *
- * @returns 'safety', 'teacher' or null
+ * @returns 'safety' or null
  */
 function stepThreeFor(onboarding: MyOnboarding): StepThree {
-  if (onboarding.ageBand === '13_to_15' || onboarding.ageBand === '16_to_17') return 'safety';
-  return onboarding.ageBand === '18_plus' ? 'teacher' : null;
+  const isUnder18 = onboarding.ageBand === '13_to_15' || onboarding.ageBand === '16_to_17';
+  return isUnder18 ? 'safety' : null;
 }
 
 /**
@@ -120,9 +120,6 @@ export function OnboardingSteps(props: {
       )}
       {step === 3 && stepThree === 'safety' && (
         <SafetyStep onboarding={props.onboarding} state={props.state} onFinish={onFinish} />
-      )}
-      {step === 3 && stepThree === 'teacher' && (
-        <TeacherStep onFinish={onFinish} isFinishing={props.state.isSaving} />
       )}
     </section>
   );

@@ -1,19 +1,19 @@
 /**
- * The Teacher badge in a real browser (story S1-E2-11; board Onboarding 2.5, step 3 for adults,
- * and board AdminSchools 8.9, "Verify teachers").
+ * The Teacher badge in a real browser (story S1-E2-11; Settings › Teacher badge and board
+ * AdminSchools 8.9, "Verify teachers"). Setup no longer asks "Are you a teacher?" (BUGS, Robert,
+ * 12 Dec 2026), so every way in starts from Settings.
  *
  * Who runs it: `npm run test:e2e`, and CI on every pull request (Supabase started first). Emails
  * go to the local mail catcher (Mailpit); nothing reaches a real inbox.
  * What it proves, with throwaway adult accounts:
- * - a new adult gets "Are you a teacher?" as step 3; a personal address is refused, a .edu.ro
- *   address gets a link by email, and opening it gives the badge, which the profile shows
- *   (criteria 1 to 3);
+ * - from Settings, a personal address is refused, a .edu.ro address gets a link by email, and
+ *   opening it gives the badge, which the profile shows (criteria 2 and 3);
  * - another school address waits for staff; a moderator with the teacher checks permission says
  *   "Not yet" with a reason, which the person reads in Settings (criteria 4 and 5);
  * - a proof is uploaded from Settings; the moderator opens it (logged), approves, and the file is
  *   gone (criteria 4 to 6);
  * - the moderator removes a badge with a reason, and Settings says so (criterion 7);
- * - step 3 and Verify teachers pass axe at 390, 768 and 1440 px, light and night, Romanian and
+ * - Settings › Teacher badge and Verify teachers pass axe at 390, 768 and 1440 px, light and night, Romanian and
  *   English.
  * Test data: @example.com accounts and made-up school domains unique to each run, the local
  * signing secret in Vault and a 1 by 1 pixel PNG. Accounts the audit log names keep their profile
@@ -128,34 +128,28 @@ test.describe('the Teacher badge (S1-E2-11)', () => {
         where not exists (select 1 from vault.secrets where name = 'teacher_check_secret');
       select vault.update_secret(id, 'local-e2e-teacher-secret') from vault.secrets where name = 'teacher_check_secret';
       update public.profiles set locale = 'en' where handle = 'moderator';`);
-    createAdult(accounts.school, true);
+    createAdult(accounts.school, false);
     createAdult(accounts.other, false);
     createAdult(accounts.proof, false);
-    createAdult(accounts.axe, true);
+    createAdult(accounts.axe, false);
   });
 
   test.afterAll(cleanUp);
 
-  test('a new adult confirms a .edu.ro address in step 3 and gets the badge', async ({
+  test('an adult confirms a .edu.ro address from Settings and gets the badge', async ({
     browser,
   }) => {
-    const page = await openAs(browser, accounts.school, '/setup');
-    await page.getByRole('button', { name: 'Next' }).click();
-    await page.getByRole('button', { name: 'Next' }).click();
-    await expect(page.getByText('Step 3 of 3 · for adults (18+) · optional')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Are you a teacher?' })).toBeFocused();
+    const page = await openAs(browser, accounts.school, '/settings#teacher-badge');
+    const section = page.getByRole('region', { name: 'Teacher badge' });
 
     // A personal address is refused before anything is sent (criterion 2).
-    const field = page.getByRole('textbox', { name: 'School email address' });
+    const field = section.getByRole('textbox', { name: 'School email address' });
     await field.fill('ana.pop@gmail.com');
-    await expect(page.getByText(/This looks like a personal address/).first()).toBeVisible();
+    await expect(section.getByText(/This looks like a personal address/).first()).toBeVisible();
     await field.fill(trustedAddress);
-    await expect(page.getByText('Looks like a school address.')).toBeVisible();
-    await page.getByRole('button', { name: 'Send link' }).click();
-    await expect(page.getByText(`Link sent to ${trustedAddress}`)).toBeVisible();
-    await expect(page.getByText('Teacher badge · pending')).toBeVisible();
-    await page.getByRole('button', { name: 'Go to Read' }).click();
-    await expect(page).toHaveURL(/\/discover$/);
+    await expect(section.getByText('Looks like a school address.')).toBeVisible();
+    await section.getByRole('button', { name: 'Send link' }).click();
+    await expect(section.getByText(`Link sent to ${trustedAddress}`)).toBeVisible();
 
     // The emailed link gives the badge at once for .edu.ro (criterion 3); only the domain is kept.
     const email = await waitForEmail(trustedAddress, 15_000);
@@ -261,7 +255,7 @@ test.describe('the Teacher badge (S1-E2-11)', () => {
     await expect(page.getByText('Teacher', { exact: true })).toHaveCount(0);
   });
 
-  for (const view of everyView(['/setup', '/staff/schools/teachers'])) {
+  for (const view of everyView(['/settings#teacher-badge', '/staff/schools/teachers'])) {
     test(`axe: ${view.address} at ${view.width} px, ${view.theme}, ${view.language}`, async ({
       browser,
       page,
@@ -276,16 +270,12 @@ test.describe('the Teacher badge (S1-E2-11)', () => {
         runSql(`update public.profiles set locale = 'en' where handle = 'moderator';`);
         return;
       }
-      // Step 3 for a new adult: the account's own language wins (S1-E1-04).
+      // Settings › Teacher badge: the account's own language wins (S1-E1-04).
       runSql(
         `update public.profiles set locale = '${view.language}' where handle = '${accounts.axe.handle}';`,
       );
-      const setup = await openAs(browser, accounts.axe, '/');
-      await checkScreen(setup, view, async (screen) => {
-        await screen.getByRole('button', { name: /^(Next|Mai departe)$/ }).click();
-        await screen.getByRole('button', { name: /^(Next|Mai departe)$/ }).click();
-        await expect(screen.getByText(/(Step|Pasul) 3 (of|din) 3/)).toBeVisible();
-      });
+      const settings = await openAs(browser, accounts.axe, view.address);
+      await checkScreen(settings, view);
     });
   }
 });
