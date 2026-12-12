@@ -40,8 +40,10 @@ function limitText(hours: number, t: TFunction<'staff'>): string {
 }
 
 /**
- * The rows as a table on wide screens and as label and value rows on phones. Also used by
- * SearchNumbersTable (SEARCH-2e).
+ * The rows as a table from 1024 px and as label and value rows below it. Also used by
+ * SearchNumbersTable (SEARCH-2e), whose six columns don't fit beside the staff side menu at
+ * 768 px: a table there would scroll sideways with nothing to focus (axe scrollable-region-focusable),
+ * so the switch sits at 1024 px like the other staff tables.
  *
  * @param props.headings - the column headings
  * @param props.rows - each tier's key and cells, in column order
@@ -56,7 +58,7 @@ export function TierRows({
 }) {
   return (
     <>
-      <div className={`hidden md:block ${staffTableBox}`}>
+      <div className={`hidden lg:block ${staffTableBox}`}>
         <table className={staffTable}>
           <thead className={staffTableHead}>
             <tr>
@@ -80,7 +82,7 @@ export function TierRows({
           </tbody>
         </table>
       </div>
-      <ul className="m-0 flex list-none flex-col gap-4 p-0 md:hidden">
+      <ul className="m-0 flex list-none flex-col gap-4 p-0 lg:hidden">
         {rows.map((row) => (
           <li key={row.key} className="rounded-card border border-border p-4">
             <LabelRows
